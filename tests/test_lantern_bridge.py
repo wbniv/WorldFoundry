@@ -24,7 +24,7 @@ CATALOG = ROOT / "wftools/wf_attr_edit/target/release/catalog"
 OAS2OAD = ROOT / "wftools/oas2oad-rs/target/release/oas2oad"
 PREP = ROOT / "wftools/prep/prep"
 TYPE = "LanternBridgeSettings"
-FIELDS = {"Camera motion": (0, 1, 0), "Window and lantern lights": (0, 1, 1), "Time of day": (0, 4, 0)}
+FIELDS = {"Camera motion": (0, 1, 0), "Window and lantern lights": (0, 1, 1), "Trees": (1, 6, 1), "Time of day": (0, 4, 0)}
 
 
 def test_clock_tower_trim_has_no_coplanar_overlaps(monkeypatch):
@@ -55,8 +55,24 @@ def test_bridge_has_a_continuous_deck_and_no_flush_overlaps(monkeypatch):
         assert left[2:][::-1] == right[:2]
 
 
+def test_tree_slider_controls_whole_willows():
+    layout, town = level_modules.load("lantern_bridge", "layout", "town")
+    assert len(layout.WILLOWS) == FIELDS["Trees"][1]
+    scene = town.Town()
+    for tree in range(len(layout.WILLOWS)):
+        town.willow(scene, tree)
+        for name in (f"WillowTrunk{tree}", *layout.willow_groups(tree)):
+            mesh, origin, cell = scene.models[name]
+            assert cell == layout.WILLOW_CELL0 + tree
+            if name.startswith("WillowTrunk"):
+                continue
+            # Even the lowest tip stays above the paving at maximum sway.
+            for x, y, z in mesh.vertices:
+                assert origin[2] + z - .063 * abs(y) - .051 * abs(x) > .02
+
+
 def test_willow_cutouts_survive_packing(monkeypatch):
-    """All three swaying groups need two-sided leaves and holes in the actual game atlas."""
+    """Each tree’s three swaying groups need two-sided leaves and holes in the actual game atlas."""
     monkeypatch.syspath_prepend(str(ROOT / "scripts"))
     from audit_face_hand import chunks, find_models
     from clock_dependencies import dependencies
@@ -71,7 +87,7 @@ def test_willow_cutouts_survive_packing(monkeypatch):
             if tag == b"MATL":
                 flags.extend(bits for bits, _, name in struct.iter_unpack("<II256s", model[a:b])
                              if name.rstrip(b"\0") == b"willow.tga")
-    assert flags == [2 | 8 | 16] * 3  # textured, double-sided, alpha cutout
+    assert flags == [2 | 8 | 16] * (3 * FIELDS["Trees"][1])  # textured, double-sided, alpha cutout
 
     _, _, a, b = next(c for c in chunks(data, start + 8, end) if c[0] == b"PERM")
     assets = {struct.unpack_from("<I", data, i)[0]: data[i + 4:j]

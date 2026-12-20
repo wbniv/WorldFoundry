@@ -36,7 +36,23 @@ DIAL = {'x': 0.0, 'y': 5.93, 'z': 8.2, 'r': 1.4}
 POOL = {'x': 7.0, 'y': -3.5, 'size': 2.2, 'rim_h': 0.35, 'rim_w': 0.25, 'water_z': 0.15}   # raised; the carp hides below it
 
 BRIDGE = {'x': -8.5, 'y0': -13.0, 'y1': -5.0, 'w': 3.4, 'arch_r': 2.6, 'arch_cz': -1.0, 'deck': 0.5}
-WILLOW = (12.8, -3.6)
+# Live Trees slider reveals these sites in order. Each trunk and its three
+# swaying groups share one visibility cell. Positions are the trunk bases.
+WILLOWS = (  # x, y, scale, heading in radians
+    (12.8, -3.6, 1.0, 0.0),      # landing
+    (-12.7, -4.2, .78, .7),      # west of the bridge
+    (17.6, .05, .65, 2.85),       # basin
+    (-19.8, -14.2, .92, 1.8),    # near bank, west
+    (19.5, -14.1, .88, -.5),     # near bank, east
+    (-6.5, 17.1, .72, 2.9),      # behind the western roofs
+)
+WILLOW_CELL0 = 230
+
+
+def willow_groups(tree):
+    return tuple(f'Willow{tree * 3 + group}' for group in range(3))
+
+
 LANDING = (16.0, -6.0)
 
 # Houses: (centre x, centre y, width, depth, wall height). White walls, dark tile roofs, the ridge along the

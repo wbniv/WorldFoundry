@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-20](https://github.com/wbniv/WorldFoundry/commit/93b97f764) | Document the Lantern Bridge desktop rebuild and separate earlier Android evidence |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/5be9979af) | Lantern Bridge: acceptance pass, all six checks met |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/bd096c69a) | Lantern Bridge and Gompa: the Pixel runs the gompa3 Clocks build |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/e21fa016c) | Lantern Bridge: deployed in the 3D Clocks package (cast1, tablet) |
@@ -9,6 +10,10 @@
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/44abad632) | Plan the Lantern Bridge Chinese water-town cuckoo clock (idea 21) |
 
 <!--history-meta v1
+93b97f764	author	Will Norris
+93b97f764	added	16
+93b97f764	deleted	2
+93b97f764	files	1
 5be9979af	author	Will Norris
 5be9979af	added	28
 5be9979af	deleted	7

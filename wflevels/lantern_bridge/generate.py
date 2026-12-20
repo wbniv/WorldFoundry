@@ -100,6 +100,7 @@ actor('Sky', 'matte', **{'Matte Type': 'Color', 'Background Color': 0xa9c4d4})
 PROBE = os.environ.get('LANTERN_NO_SETTINGS') == '1'
 holder = None if PROBE else actor('LanternBridgeSettings', 'lanternbridgesettings', **{'Editor Label': 'Lantern Bridge'})
 
+willow_sprays = {name for tree in range(len(L.WILLOWS)) for name in L.willow_groups(tree)}
 town = build()
 check(town.models)
 rest, _ = tl.frame(10, 8, 0)
@@ -108,7 +109,7 @@ for name, (m, at, cell) in town.models.items():
     mesh.from_pydata(m.vertices, [], m.faces)
     mesh.update()
     lit = name.startswith(('LitWindows', 'LanternLit', 'LanternReflections'))
-    spray = name in ('Willow0', 'Willow1', 'Willow2')
+    spray = name in willow_sprays
     mesh.materials.append(foliage if spray else glow if lit else material)
     uv = mesh.uv_layers.new(name='UVMap')
     for poly, color in zip(mesh.polygons, m.colors):

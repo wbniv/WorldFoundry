@@ -170,7 +170,7 @@ def camera(minute, second, still):
 
 
 # ---- the frame ----------------------------------------------------------------------------------------------------
-def frame(hour, minute, second, still=0, lights=1):
+def frame(hour, minute, second, still=0, lights=1, trees=1):
     w, cells = {}, {}
     tm = minute * 60 + second
     sod = hour * 3600 + tm
@@ -297,9 +297,12 @@ def frame(hour, minute, second, still=0, lights=1):
     w['Boat', 'c'] = 0.5 + 0.5 * sm((q - 270) / 60) + 0.5 * sm((q - 570) / 30)
 
     # life: the willow sways in three pieces, the lanterns swing, the water glints drift
-    for i in range(3):
-        w[f'Willow{i}', 'a'] = 0.010 * sinr(tm / 7 + i * 0.31)
-        w[f'Willow{i}', 'b'] = 0.008 * cosr(tm / 9 + i * 0.23)
+    for tree in range(len(L.WILLOWS)):
+        cells[L.WILLOW_CELL0 + tree] = int(tree < trees)
+        if tree < trees:
+            for i, name in enumerate(L.willow_groups(tree)):
+                w[name, 'a'] = .010 * sinr(tm / 7 + i * .31 + tree * .17)
+                w[name, 'b'] = .008 * cosr(tm / 9 + i * .23 + tree * .17)
     for i in range(len(L.LANTERNS)):
         a, b = 0.02 * sinr(tm / 2.3 + i * 0.37), 0.015 * cosr(tm / 2.9 + i * 0.21)
         for name in (f'Lantern{i}', f'LanternLit{i}'):

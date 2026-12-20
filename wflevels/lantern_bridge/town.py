@@ -403,14 +403,21 @@ def _spray(mesh, start, angle, reach, width, drop, tile):
         mesh.face([top[0], bottom[0], bottom[1], top[1]], (tile, v0, v1))
 
 
-def willow(t):
-    x, y = L.WILLOW
-    trunk = t.mesh('WillowTrunk')
-    _limb(trunk, [(x, y, 0, .46), (x-.06, y, .48, .31), (x-.38, y-.14, 2.45, .24),
-                  (x-.18, y-.32, 3.55, .19), (x, y-.4, 4.65, .14), (x-.12, y-.44, 5.84, .035)], 9, 'bark')
-    crown = (x, y - .4, 5.3)
-    for g in range(3):
-        leaves = t.mesh(f'Willow{g}', crown)
+def willow(t, tree):
+    x, y, scale, heading = L.WILLOWS[tree]
+    cell = L.WILLOW_CELL0 + tree
+    c, s = scale * math.cos(heading), scale * math.sin(heading)
+
+    def orient(u, v, z):
+        return (c*u - s*v, s*u + c*v, scale*z)
+
+    trunk = t.mesh(f'WillowTrunk{tree}', (x, y, 0), cell)
+    _limb(trunk, [(0, 0, 0, .46), (-.06, 0, .48, .31), (-.38, -.14, 2.45, .24),
+                  (-.18, -.32, 3.55, .19), (0, -.4, 4.65, .14), (-.12, -.44, 5.84, .035)], 9, 'bark')
+    dx, dy, height = orient(0, -.4, 5.3)
+    crown = (x + dx, y + dy, height)
+    for g, name in enumerate(L.willow_groups(tree)):
+        leaves = t.mesh(name, crown, cell)
         for j in range(3):
             # Offset each fork in height and azimuth to leave windows onto the canal.
             k = 3 * j + g
@@ -418,17 +425,19 @@ def willow(t):
             dx, dy = math.cos(a), math.sin(a)
             r = 1.04 + .27 * math.sin(5 * k)
             h = .31 * math.cos(3 * k) + .11 * j
-            _limb(trunk, [(x-.18, y-.32, 3.48 + .08*k, .12),
-                          (x + .66*r*dx, y-.4 + .66*r*dy, 4.67 + h, .086),
-                          (x + r*dx, y-.4 + r*dy, 5.3 + h, .033)], 5, 'twig')
+            _limb(trunk, [(-.18, -.32, 3.48 + .08*k, .12),
+                          (.66*r*dx, -.4 + .66*r*dy, 4.67 + h, .086),
+                          (r*dx, -.4 + r*dy, 5.3 + h, .033)], 5, 'twig')
             tip = (r*dx, r*dy, h)
             for i, offset in enumerate((-.94, -.34, .28, 1.03)):
-                drop = 2.65 + .95 * math.sin(2.4*k + 4*i) + .28*i
+                drop = 2.95 + .95 * math.sin(2.4*k + 4*i) + .28*i
                 _spray(leaves, tip, a + offset, .86 + .19 * math.cos(i + k),
                        .67 + .13 * math.sin(k + 2*i), drop, (i + k) % 4)
             # Shorter shoots spread from the leader over the limb ends.
             _spray(leaves, (-.12, -.04, .56 + .07 * math.cos(k)), a, 1.21, 1.17, 1.56 + .22 * math.sin(k), k % 4)
             _spray(leaves, tip, a + .15, 1.16, 1.15, 1.54, (k + 1) % 4)
+        leaves.vertices = [orient(*v) for v in leaves.vertices]
+    trunk.vertices = [orient(*v) for v in trunk.vertices]
 
 
 def jetty_and_boat(t):
@@ -599,7 +608,8 @@ def build():
     houses(t)
     bridge(t)
     pool(t)
-    willow(t)
+    for tree in range(len(L.WILLOWS)):
+        willow(t, tree)
     jetty_and_boat(t)
     lanterns(t)
     troupe(t)

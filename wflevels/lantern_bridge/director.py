@@ -24,10 +24,10 @@ TAU = math.tau
 CELLS = ['t', 'sod', 'hr', 'mi', 'sc', 'mday', 'sh', 'wave', 'x', 'y', 'z', 'c', 'f', 'u', 'k', 'n', 'go', 'dance',
          'walk', 'nod', 'shake', 'strike', 'rock', 'lid', 'cx', 'cz', 'cb', 'end', 'q', 'day', 'warm', 'px', 'py', 'pc',
          'ps', 'bx', 'by', 'bc', 'bz', 'tilt', 'spin', 'tq', 'hold', 'uu', 'u2', 'g']
-WORDS = ['sm', 'frac', 'mod', 'wx', 'wy', 'wz', 'wa', 'wb', 'wc', 'path', 'head', 'solo', 'still', 'lights', 'hands',
+WORDS = ['sm', 'frac', 'mod', 'wx', 'wy', 'wz', 'wa', 'wb', 'wc', 'path', 'head', 'solo', 'still', 'lights', 'trees', 'hands',
          'dragon', 'pearl', 'lion-l', 'lion-r', 'drummer', 'carp', 'boat', 'life', 'sky', 'cam', 'front', 'tick']
 CELL0 = 600
-SETTINGS = (('still', 'Camera motion', 0), ('lights', 'Window and lantern lights', 1))
+SETTINGS = (('still', 'Camera motion', 0), ('lights', 'Window and lantern lights', 1), ('trees', 'Trees', 1))
 
 
 def n(x: float) -> str:
@@ -237,10 +237,13 @@ def world_words(ix):
         f'  .5 .5 {get("q")} 270 - 60 / lb-sm * + .5 {get("q")} 570 - 30 / lb-sm * + {boat} lb-wc ;',
         ': lb-life',
     ]
-    for i in range(3):
-        wl = ix[f'Willow{i}']
-        out += [f'  {get("t")} 7 / {n(i * 0.31)} + sin-rev .01 * {wl} lb-wa',
-                f'  {get("t")} 9 / {n(i * 0.23)} + cos-rev .008 * {wl} lb-wb']
+    for tree in range(len(L.WILLOWS)):
+        out.append(f'  lb-trees {tree} > if 1 {L.WILLOW_CELL0 + tree} lb!')
+        for i, name in enumerate(L.willow_groups(tree)):
+            phase = tree * .17
+            out += [f'    {get("t")} 7 / {n(i * .31 + phase)} + sin-rev .01 * {ix[name]} lb-wa',
+                    f'    {get("t")} 9 / {n(i * .23 + phase)} + cos-rev .008 * {ix[name]} lb-wb']
+        out.append(f'  else 0 {L.WILLOW_CELL0 + tree} lb! then')
     for i in range(len(L.LANTERNS)):
         a, b = ix[f'Lantern{i}'], ix[f'LanternLit{i}']
         out += [f'  {get("t")} 2.3 / {n(i * 0.37)} + sin-rev .02 * dup {a} lb-wa {b} lb-wa',
@@ -334,7 +337,8 @@ def script(ix, fields):
 ACTORS = (['minute_hand', 'hour_hand'] + [f'Dragon{k}' for k in range(L.DRAGON_SEGMENTS)]
           + [f'Carrier{k}' for k in range(L.DRAGON_SEGMENTS)]
           + ['PearlBearer', 'PearlPole', 'LionL', 'LionLHead', 'LionR', 'LionRHead', 'Drummer', 'Sticks', 'Carp',
-             'LidL', 'LidR', 'Boat', 'Willow0', 'Willow1', 'Willow2']
+             'LidL', 'LidR', 'Boat']
+          + [name for tree in range(len(L.WILLOWS)) for name in L.willow_groups(tree)]
           + [f'Lantern{i}' for i in range(len(L.LANTERNS))] + [f'LanternLit{i}' for i in range(len(L.LANTERNS))]
           + ['WaterGlints', 'LanternReflections', 'LanternSkyDay', 'LanternSkyWarm', 'Sun', 'Ambient',
              'Camera', 'cs_wide', 'LookAt', 'LanternBridgeSettings'])

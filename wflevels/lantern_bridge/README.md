@@ -28,7 +28,9 @@ The deck follows a continuous curve over a 24-segment arch. The stone ring proje
 
 [Before](../../docs/diagnostics/lantern-bridge-2026-12-20/willow/before.png) · [After](../../docs/diagnostics/lantern-bridge-2026-12-20/willow/after.png) · Journey at 10:03:14
 
-Nine tapered forks support 54 curved leaf sprays. Three groups sway independently with the original director timing. The trunk and twigs use separate bark tiles. Blender scales the foliage to 512 × 256 for the existing 1024 × 1024 permanent texture page. The two-sided cutout material lets the canal show through the leaves.
+Hold OK for one second and adjust **Lantern Bridge → Trees** from **1 to 6**. The default keeps the original willow by the landing. Higher values add the west bridge approach, basin, west and east ends of the near bank, then the rear waterfront. The setting takes effect during the same run. Use Journey to see all six sites. [Compare one and six trees across the front view and Journey](../../docs/diagnostics/lantern-bridge-2026-12-20/willow/trees.jpg).
+
+The full-size willow’s hanging sprays extend 30 cm farther down. The shorter crown shoots keep their original length. Nine tapered forks support 54 curved leaf sprays. Three groups sway independently with the original director timing. The trunk and twigs use separate bark tiles. Blender scales the foliage to 512 × 256 for the existing 1024 × 1024 permanent texture page. The two-sided cutout material lets the canal show through the leaves.
 
 Use Journey at 10:03:20 for the close pass. The packed-level test checks all three materials and verifies that each spray contains holes and visible pixels.
 
@@ -45,5 +47,5 @@ scripts/in-linux-container.sh bash -c 'xvfb-run -a -s "-screen 0 1280x720x24" py
 ```
 
 The engine must know the `LanternBridgeSettings` type (`scripts/build-wf-game-container.sh`). Hold OK for one
-second for the settings: Camera motion (Journey or Still), Window and lantern lights, Time of day, Show framerate, Mipmapping and the About sheet. `LANTERN_NO_SETTINGS=1`
+second for the settings: Camera motion (Journey or Still), Window and lantern lights, Trees, Time of day, Show framerate, Mipmapping and the About sheet. `LANTERN_NO_SETTINGS=1`
 builds a probe without the holder, for an engine that predates the type; the director then uses the defaults.

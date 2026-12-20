@@ -4,6 +4,7 @@ TYPEHEADER(Lantern Bridge Settings,LanternBridgeSettings)
     PROPERTY_SHEET_HEADER(Lantern Bridge,1)
     TYPEENTRYINT32(Camera motion,,0,1,0,"Journey|Still",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Tour the water town or hold the front view of the square")
     TYPEENTRYINT32(Window and lantern lights,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Light the windows and lanterns at dusk")
+    TYPEENTRYINT32(Trees,,1,6,1,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Number of willows around the canal and village")
     PROPERTY_SHEET_FOOTER
     @include clocktime.inc
     @include global_settings.inc

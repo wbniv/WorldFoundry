@@ -135,6 +135,10 @@ Rebuild everything with `python3 layout_data.py && python3 build_layout.py && py
 
 ### Current desktop build · 20 December 2026
 
+The live **Trees** slider ranges from 1 to 6 and starts at 1. The landing willow’s hanging sprays are 30 cm longer. The additional five trees vary in scale, orientation and sway phase. Each visibility cell (230–235) controls a trunk and three leaf groups. All six trees share the same cutout texture. With all sites included the export has 98 actors and 17,988 town triangles before the sky.
+
+### Bridge and single willow reference
+
 [Revision 60a6a05d7](https://github.com/wbniv/WorldFoundry/commit/60a6a05d7) has 78 actors and 14,308 town triangles before the sky. The bridge uses 1,300 triangles, up from 1,040. Its continuous deck follows the arch, with open stone rails and a projecting ring of arch stones. Nine willow forks carry 54 curved sprays in the three existing sway groups.
 
 The 512 × 256 foliage texture fits on the existing 1024 × 1024 permanent page beside the 512 × 512 town atlas and three sky layers. The packed-level test checks double-sided alpha cutouts and verifies transparent and visible pixels in each of the four sprays.
@@ -179,6 +183,7 @@ A `LanternBridgeSettings` holder ending in `@include global_settings.inc`, with 
 |---|---|---|
 | Sound | On / Off | On, shown only once there is sound |
 | Window and lantern lights | On / Off | On |
+| Trees | 1–6, live | 1 |
 | Camera motion | Journey / Still | Journey |
 | Show framerate | On / Off | Off (the global sheet) |
 

@@ -16,6 +16,7 @@ village.md, Acceptance 3 (HOWTO T4):
 """
 from __future__ import annotations
 
+import json
 import subprocess
 import sys
 import tempfile
@@ -45,7 +46,7 @@ HOST = (mm.HOST
         .replace('eval("mm-tick")', 'eval("lb-tick")'))
 assert HOST.count("lb-tick") == 1 and "(int)id == 178" in HOST and '"V %d' in HOST, "the Minute Machine host changed: patch points not found"
 CONSTANTS = ["X_POS", "Y_POS", "Z_POS", "ROTATION_A", "ROTATION_B", "ROTATION_C", "WALL_HOUR", "WALL_MINUTE", "WALL_SECOND"]
-FIELDS = {"Camera motion": 129, "Window and lantern lights": 130, "Time of day": 131}
+FIELDS = json.loads((ROOT / "wflevels/lantern_bridge/actor-map.json").read_text())["fields"]
 AXES = {"x": "X_POS", "y": "Y_POS", "z": "Z_POS", "a": "ROTATION_A", "b": "ROTATION_B", "c": "ROTATION_C"}
 
 
@@ -162,6 +163,13 @@ def run(tmp: Path):
                 count += 1
                 compare(f"{h:02}:{m:02}:{s:06.3f} still={still} lights={lights}", host.frame(h, m, s),
                         tl.frame(h, m, s, still=still, lights=lights), ids, ix, bad, worst)
+        # Switch both ways in a single VM, then remove all overrides to check the default.
+        host.settings(0, 1)
+        for trees in (1, 6, 2, 5, 4, 3, 1):
+            host.proc.stdin.write(f"P {ix['LanternBridgeSettings']} {FIELDS['Trees']} {trees}\n")
+            compare(f"trees={trees}", host.frame(10, 3, 14), tl.frame(10, 3, 14, trees=trees),
+                    ids, ix, bad, worst)
+            count += 1
         bad += time_of_day(host, ix)
         host.proc.stdin.write("Q\n")                               # no settings object: the defaults apply
         count += 1
