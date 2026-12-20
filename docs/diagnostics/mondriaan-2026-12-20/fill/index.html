@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pier Boogie · Hemisphere fill</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f4e9;color:#181818;font:16px/1.4 system-ui,sans-serif}
+main{width:min(96%,1280px,calc((100vh - 185px)*1.7778));min-width:min(96%,760px);margin:2vh auto}
+header,nav,footer,fieldset{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem}
+header,nav,footer{justify-content:space-between}
+h1{font-size:clamp(20px,2vw,30px);letter-spacing:-.04em;margin:0}
+small{font-weight:700;letter-spacing:.08em}
+nav{margin:12px 0}
+select,button,fieldset{font:inherit;border:2px solid;background:white;color:inherit;padding:.4rem .7rem;cursor:pointer}
+fieldset{margin:0;padding:0;gap:0}
+input{position:absolute;opacity:0}
+span{display:block;padding:.4rem 1rem;cursor:pointer;font-weight:650}
+input:checked+span{background:#083aa5;color:white}
+input:focus-visible+span{outline:3px solid #e62908;outline-offset:1px}
+button{background:#ffce3a;font-weight:650;touch-action:none;user-select:none}
+button[aria-pressed=true]{background:#181818;color:white}
+figure{margin:0;position:relative;aspect-ratio:16/9;outline:2px solid}
+img{position:absolute;inset:0;width:100%;height:100%}
+footer{margin-top:.7rem;font-size:.92rem}
+output{font-weight:bold}
+</style>
+<main>
+<header><h1>Pier Boogie · Hemisphere fill</h1><small>DESKTOP GL &nbsp; / &nbsp; 0 SCENE TEXTURES</small></header>
+<nav aria-label="Compare lighting">
+<select aria-label="View">
+<option value="day">Day</option><option value="dusk">Dusk</option>
+<option value="NightArabic">Night · Arabic</option><option value="FullFront">50 workshops</option>
+<option value="journey">Journey</option>
+</select>
+<fieldset aria-label="Hemisphere fill">
+<label><input type="radio" name="fill" value="off"><span>0%</span></label>
+<label><input type="radio" name="fill" value="half" checked><span>50% default</span></label>
+<label><input type="radio" name="fill" value="on"><span>100%</span></label>
+</fieldset>
+<button aria-pressed="false">Hold for 0%</button>
+</nav>
+<figure>
+<img id="off" src="off/day.png" alt="Standard lighting">
+<img id="half" src="half/day.png" alt="Half strength">
+<img id="on" src="on/day.png" alt="Full strength" hidden>
+</figure>
+<footer><output aria-live="polite"></output>Compare the roof edges and the shadows beneath the piers. The dial and sky stay fixed.</footer>
+</main>
+<script>
+const view=document.querySelector('select'), images=document.querySelectorAll('img');
+const compare=document.querySelector('button'), statusLine=document.querySelector('output');
+function display(held=false){
+  const active=held?'off':document.querySelector('input:checked').value;
+  for(const image of images)image.hidden=image.id!==active;
+  compare.setAttribute('aria-pressed',String(held));
+  statusLine.textContent=view.selectedOptions[0].text+' · '+({off:0,half:50,on:100}[active])+'%';
+}
+view.onchange=()=>{
+  for(const image of images)image.src=image.id+'/'+view.value+'.png';
+  display();
+};
+document.querySelector('fieldset').onchange=()=>display();
+compare.onpointerdown=e=>{compare.setPointerCapture(e.pointerId);display(true)};
+compare.onlostpointercapture=compare.onblur=()=>display();
+compare.onkeydown=e=>{if(e.key===' '||e.key==='Enter')display(true)};
+compare.onkeyup=()=>display();
+display();
+</script>
+</html>

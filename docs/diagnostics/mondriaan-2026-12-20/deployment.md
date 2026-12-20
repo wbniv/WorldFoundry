@@ -2,6 +2,10 @@
 
 20 December 2026 · [Implementation](../../plans/2026-12-19-mondriaan-cuckoo-village.md) · [Desktop gallery](index.html)
 
+The [21-clock release and hemisphere fill results](fill/README.md#release-verification) supersede the original 20-clock build described below.
+
+## Original deployment
+
 The Android package `org.worldfoundry.game.clocks` lists Pier Boogie last, at index 19. Its saved level ID is `mondriaan_cuckoo_village`. The first 19 standalones came from revision `6129513fd` to isolate concurrent Lantern Bridge edits. The new standalone with rotation enabled is 19,390,464 bytes.
 
 ## Review outcome

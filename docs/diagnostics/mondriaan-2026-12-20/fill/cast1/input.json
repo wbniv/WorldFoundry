@@ -1,0 +1,144 @@
+[
+  {
+    "at": 12,
+    "key": "DPAD_CENTER",
+    "action": "hold",
+    "ms": 1900
+  },
+  {
+    "at": 15,
+    "key": "DPAD_RIGHT",
+    "action": "hold",
+    "ms": 135
+  },
+  {
+    "at": 16,
+    "capture": "still"
+  },
+  {
+    "at": 18,
+    "key": "DPAD_UP",
+    "action": "hold",
+    "ms": 135
+  },
+  {
+    "at": 19,
+    "key": "DPAD_DOWN",
+    "action": "hold",
+    "ms": 135
+  },
+  {
+    "at": 20,
+    "key": "DPAD_RIGHT",
+    "action": "hold",
+    "ms": 135
+  },
+  {
+    "at": 21,
+    "key": "DPAD_LEFT",
+    "action": "hold",
+    "ms": 950
+  },
+  {
+    "at": 23,
+    "key": "DPAD_RIGHT",
+    "action": "hold",
+    "ms": 135
+  },
+  {
+    "at": 24,
+    "key": "DPAD_RIGHT",
+    "action": "hold",
+    "ms": 135
+  },
+  {
+    "at": 26,
+    "capture": "time"
+  },
+  {
+    "at": 28,
+    "key": "BACK",
+    "action": "hold",
+    "ms": 135
+  },
+  {
+    "at": 35,
+    "capture": "initial"
+  },
+  {
+    "at": 86,
+    "key": "DPAD_CENTER",
+    "action": "hold",
+    "ms": 1900
+  },
+  {
+    "at": 89,
+    "key": "DPAD_DOWN",
+    "action": "hold",
+    "ms": 2250
+  },
+  {
+    "at": 92,
+    "key": "DPAD_RIGHT",
+    "action": "hold",
+    "ms": 4900
+  },
+  {
+    "at": 98,
+    "key": "DPAD_RIGHT",
+    "action": "hold",
+    "ms": 4900
+  },
+  {
+    "at": 105,
+    "capture": "fill-form"
+  },
+  {
+    "at": 107,
+    "key": "BACK",
+    "action": "hold",
+    "ms": 135
+  },
+  {
+    "at": 114,
+    "capture": "fill-scene"
+  },
+  {
+    "at": 168,
+    "key": "DPAD_CENTER",
+    "action": "hold",
+    "ms": 1900
+  },
+  {
+    "at": 171,
+    "key": "DPAD_DOWN",
+    "action": "hold",
+    "ms": 2250
+  },
+  {
+    "at": 174,
+    "key": "DPAD_LEFT",
+    "action": "hold",
+    "ms": 4900
+  },
+  {
+    "at": 180,
+    "key": "DPAD_LEFT",
+    "action": "hold",
+    "ms": 4900
+  },
+  {
+    "at": 187,
+    "capture": "restore-form"
+  },
+  {
+    "at": 189,
+    "key": "BACK",
+    "action": "hold",
+    "ms": 135
+  },
+  {
+    "at": 196,
+    "capture": "restore-scene"
+  }
+]

@@ -1,0 +1,39 @@
+{
+ "shots": {
+  "day": {
+   "view": 1,
+   "date": "2026-12-20",
+   "clock": "10:08:00.000",
+   "fill": 50,
+   "camera_error_mm": 0.0
+  },
+  "dusk": {
+   "view": 1,
+   "date": "2026-12-20",
+   "clock": "18:08:00.000",
+   "fill": 50,
+   "camera_error_mm": 0.0
+  },
+  "NightArabic": {
+   "view": 1,
+   "date": "2026-12-20",
+   "clock": "22:08:00.000",
+   "fill": 50,
+   "camera_error_mm": 0.0
+  },
+  "FullFront": {
+   "view": 1,
+   "date": "2026-12-20",
+   "clock": "10:00:12.000",
+   "fill": 50,
+   "camera_error_mm": 0.0
+  },
+  "journey": {
+   "view": 0,
+   "date": "2026-12-20",
+   "clock": "10:02:00.000",
+   "fill": 50,
+   "camera_error_mm": 0.0017602737401034574
+  }
+ }
+}

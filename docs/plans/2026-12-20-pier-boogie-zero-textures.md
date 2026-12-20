@@ -8,19 +8,19 @@
 
 ## Second consumer of the materials and renderer subsystem
 
-**The [unsupported-renderer check](2026-12-20-material-shaders.md#unsupported-renderer-verification--20-december-2026) passed locally.** All 72 panel interiors matched the standard material and each run reported IMPA once. Use the integrated fallback fix when starting the standard-material comparison.
+**50% fill selected.** Pier Boogie now uses the standard material on top of the [verified fallback](2026-12-20-material-shaders.md#unsupported-renderer-verification--20-december-2026) in `44e64469f`. Its new **Hemisphere fill** slider defaults to 50%. [Compare 0%, 50% and 100%](../diagnostics/mondriaan-2026-12-20/fill/index.html) · [Reproduction and results](../diagnostics/mondriaan-2026-12-20/fill/README.md)
 
 The [evidence recorded in `eebddd8bc`](../diagnostics/midnight-painters-2026-12-20/deployment.md) covers Cast1, Pixel 8 Pro, Chrome with SwiftShader, macOS and iOS Simulator. Desktop GL also passed. Cast2 is queued behind personal use. Cast2 playback, hardware WebGL and physical iOS comparisons can proceed independently of Pier Boogie. Engine edits still require Will’s explicit approval.
 
-1. **Test the standard path first.** Run the solid desktop reference below unchanged, then re-export it with the integrated tools. Follow the final contract for standard materials. Check slot order, colour bytes, lit and prelit flags, the tower’s 11 slots and the sky fades on mailbox 3051. Verify that plain draws need no image or dummy texture. Compare captures and draw counts on supported backends. Report discrepancies to the subsystem owner before adjusting the artwork.
-2. **Try one lighting improvement.** Test whether a little light from the sky and ground makes shaded walls easier to distinguish from the underside of the piers. Use the vertical component of the world-space face normal to blend sky and ground fill derived from the current light colours. Blend this into the existing ambient term with one live strength control, default zero. Keep direct lighting, opacity, hard edges, prelit surfaces and the palette fixed. Add no texture maps. Reject washed-out primaries, clipped ivory or dark blue that reads as black.
-3. **Isolate the shader comparison.** Keep both surface and sky solid. In one running build compare standard → proposed fill → standard with the same Still camera, time and settings. Use the cast1 timing protocol below and log the strength in each window. Review daylight, dusk, night, 50 houses and a full moving lap. Check that the dial stays readable and adjacent planes of equal colour and orientation match. Retest textured Impasto and another standard clock for regressions. Keep the experiment opt-in pending visual and FPS review.
+1. **Standard path verified.** The unchanged village reproduced the reference images outside the FPS counter. The re-export before adding the setting reproduced the standalone hash. The packed regression checks colour bytes, flags and slot order for all 144 meshes. No dummy images are authored. Metal still uses its shared fallback binding for unused texture slots.
+2. **Live lighting implemented.** Only lit, untextured standard surfaces receive the fill. The renderer uses the face normal relative to world up to tint ambient light. Compare the shaded walls against the underside of the piers. Direct lighting, opacity, hard edges, prelit surfaces and the palette stay fixed. Review the results for washed-out primaries, clipped ivory or dark blue that reads as black.
+3. **Shader comparison.** Keep both surface and sky solid. In one running build compare standard → proposed fill → standard with the same Still camera, time and settings. Use the cast1 timing protocol below and log the strength in each window. Review daylight, dusk, night, 50 houses and a full moving lap. Check that the dial stays readable and adjacent planes of equal colour and orientation match. Retest textured Impasto and another standard clock for regressions. The complete Day run and visual review support 50% as the default.
 
 ## Desktop reference before integration
 
-Run D already exists as a level-only build on the existing renderer. The packed audit found **zero scene texture references** in 423 material records across 144 models, including all three sky domes. The standalone fell from 19,390,464 to 5,724,160 bytes (70.5%). Empty packing records remain. Runtime allocations, live switches and device performance are unverified. The original 20-clock APK used the textured village.
+Run D already exists as a level-only build on the existing renderer. The packed audit found **zero scene texture references** in 423 material records across 144 models, including all three sky domes. The standalone fell from 19,390,464 to 5,724,160 bytes (70.5%). Empty packing records remain. This reference predates the lighting control. The original 20-clock APK used the textured village.
 
-The solid version loses the wood grain and the horizon gradient, most visibly at dusk. The sky still fades between three prelit colours. [Capture settings](../diagnostics/mondriaan-2026-12-20/solid/summary.json) · [Solid standalone](../../wflevels/mondriaan_cuckoo_village-standalone.iff) · SHA-256 `e311fd84ec9ad1768057c2eaf611abddebce1116968f14b764cf6a46f96e67bc`
+The solid version loses the wood grain and the horizon gradient, most visibly at dusk. The sky still fades between three prelit colours. [Capture settings](../diagnostics/mondriaan-2026-12-20/solid/summary.json) · Solid standalone at `52fbbbd3a` · SHA-256 `e311fd84ec9ad1768057c2eaf611abddebce1116968f14b764cf6a46f96e67bc`
 
 | Textured reference | Solid materials |
 |---|---|
@@ -30,7 +30,7 @@ The solid version loses the wood grain and the horizon gradient, most visibly at
 | ![Full village, textured](../diagnostics/mondriaan-2026-12-20/FullFront.png) | ![Full village, solid](../diagnostics/mondriaan-2026-12-20/solid/FullFront.png) |
 | ![Journey, textured](../diagnostics/mondriaan-2026-12-20/journey.png) | ![Journey, solid](../diagnostics/mondriaan-2026-12-20/solid/journey.png) |
 
-## Deployed PERM texture map
+## Original release PERM texture map
 
 These are the actual cooked pages from revision `5c733a456`. The same bytes occur in the deployed APK with SHA-256 beginning `edd959fa4c6e`. The figures use the game's row order, with the origin at top left. Solid black outside the tiles is unused space. The [interactive viewer](2026-12-20-pier-boogie-zero-textures/atlas.html) shows the full pages, the paint tile alone and each mip. Click to pin a pixel sample.
 
@@ -79,12 +79,13 @@ Start with the median RGB555 colour inside each swatch's sampled UV rectangle, e
 
 ## Asset verification checklist
 
-The desktop reference covers the solid assets. Open checks include integration, draw counts and device review.
+The asset checks cover the solid version. The separate texture comparison runs A, B and C below remain proposed.
 
 ### 1. Prove the material path on the tower
 
-- [ ] Use the [generator](../../wflevels/mondriaan_cuckoo_village/generate.py) to export the tower and dial with unlinked Principled Base Color inputs. The [Blender exporter](../../wftools/wf_blender/export_level.py) packs these values as RGB bytes. Read back the resulting material records to catch channel swaps or an unintended colour-space conversion.
-- [ ] Reuse one slot per distinct colour and lighting mode used by each mesh. The [scene](../../wflevels/mondriaan_cuckoo_village/scene.py) uses 17 combinations across the village and 11 on the tower alone. Preserve the `+` prefix as prelit, keep ordinary faces lit and retain winding and culling. Check draw counts early because the textured tower uses only two slots.
+- [x] Use the [generator](../../wflevels/mondriaan_cuckoo_village/generate.py) to export the tower and dial with unlinked Principled Base Color inputs. The [Blender exporter](../../wftools/wf_blender/export_level.py) packs these values as RGB bytes. Read back the resulting material records to catch channel swaps or an unintended colour-space conversion.
+- [x] Reuse one slot per distinct colour and lighting mode used by each mesh. The [scene](../../wflevels/mondriaan_cuckoo_village/scene.py) uses 17 combinations across the village and 11 on the tower alone. Preserve the `+` prefix as prelit, keep ordinary faces lit and retain winding and culling.
+- [ ] Compare draw counts because the textured tower uses only two slots.
 - [ ] Apply the same mapping to all 141 generated models. Keep the 19,702 model triangles, placement, visibility, animations and calendar logic fixed. Run the [coplanar face checks](../howto/cuckoo-clock-village.md#prevent-flicker-before-export) on each variant separately.
 
 ### 2. Replace the sky and remove the image inputs
@@ -100,7 +101,9 @@ The desktop reference covers the solid assets. Open checks include integration, 
 - [ ] Check whether the loader still reserves or uploads empty pages. Report those allocations independently. If an engine change is needed to eliminate them, document the exact dependency and seek approval first.
 - [ ] Rebuild from clean inputs with rotation enabled. Verify the standalone bytes inside the 21-clock APK, its stored alignment, loading art and settings. Launch directly and through the chooser and screensaver preview. Preserve the level ID, position and saved preferences.
 
-## Compare on cast1 after integration
+## Separate texture comparisons on cast1
+
+This is the original experimental design. The release uses solid surfaces and sky. The [completed Cast1 run](../diagnostics/mondriaan-2026-12-20/fill/README.md#cast1--live-comparison) varied only hemisphere fill. It cannot establish the individual cost of the old paint and sky textures.
 
 The asset comparisons below isolate texture removal. Leave the proposed lighting control at zero throughout these runs.
 
@@ -118,7 +121,7 @@ Use a single comparison build with two live settings on `MondriaanSettings`. **S
 3. Lead with FPS over time. Record missed refreshes, draws, triangles and material switches where available. The old 48.33 FPS result predates the geometry fixes and used Journey. Establish a fresh A in each series.
 4. Measure size, first presentation, PSS and graphics memory separately using clean A-only and D-only builds. The comparison build keeps both sets of assets resident. Use three fresh launches per build with the same camera and settings, and report medians and ranges.
 
-## Visual review and decision
+## Original visual review criteria
 
 | Matched view | Check |
 |---|---|

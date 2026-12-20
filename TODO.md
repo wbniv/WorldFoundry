@@ -4,7 +4,8 @@
 
 - [T4] **Pier Boogie · Mondriaan cuckoo village.** [Clock 20](docs/plans/2026-12-19-mondriaan-cuckoo-village.md) is in 3D Clocks. [Deployment and captures](docs/diagnostics/mondriaan-2026-12-20/deployment.md).
   - [x] Moving-camera review of the tower, piers and plaza, device verification and final visual review. Will tested and closed all three.
-  - [ ] [Test solid materials in Pier Boogie](docs/plans/2026-12-20-pier-boogie-zero-textures.md) as the second consumer. The unsupported-renderer check passed locally. Desktop zero-texture reference captured. Verify standard rendering first, then compare plain-material lighting with live controls and matched FPS windows.
+  - [x] [Verify solid materials and live hemisphere fill on desktop](docs/diagnostics/mondriaan-2026-12-20/fill/README.md) as the second consumer of the shared renderer.
+  - [x] [Cast1 Day comparison](docs/diagnostics/mondriaan-2026-12-20/fill/README.md#cast1--live-comparison), moving camera, macOS Metal and hardware WebGL 2. Selected 50% fill.
 
 
 
@@ -729,7 +730,6 @@ _Auto-added from plan "Out of scope"/"Deferred" sections at commit time. Triage 
 - [ ] **(triage)** Rewriting history to remove the 0.9 GB of old `.iff` versions already in `.git`. That would mean force-pushing every branch and recovering every worktree and session. — _from [2026-12-18-stop-tracking-built-levels.md](docs/plans/2026-12-18-stop-tracking-built-levels.md)_  <!-- fp:3d1affd011569c98 -->
 - [ ] **(triage)** Fixing the builds of levels that cannot be rebuilt. Each one gets its own TODO item under D2. — _from [2026-12-18-stop-tracking-built-levels.md](docs/plans/2026-12-18-stop-tracking-built-levels.md)_  <!-- fp:b09792c5de7461a7 -->
 - [ ] **(triage)** The 49 fixtures and 1990s originals outside `wflevels/` (1.2 MB). They are inputs, not build output. — _from [2026-12-18-stop-tracking-built-levels.md](docs/plans/2026-12-18-stop-tracking-built-levels.md)_  <!-- fp:9c2d13f47ab0da8b -->
-- [verify] **2026-12-20-pier-boogie-zero-textures** — Verification section present but no PASS recorded — run + record the steps. _from [2026-12-20-pier-boogie-zero-textures.md](docs/plans/2026-12-20-pier-boogie-zero-textures.md)_  <!-- fp:6c48355d9b725b23 -->
 <!-- END auto-captured-deferrals -->
 - [ ] **(triage)** A second machine, and the rule that picks one for each minute (D10). — _from [2026-11-21-sixty-second-chain-reaction.md](docs/plans/2026-11-21-sixty-second-chain-reaction.md)_  <!-- fp:9ef908da50e937e2 -->
 - [ ] **(triage)** Sound (D8). — _from [2026-11-21-sixty-second-chain-reaction.md](docs/plans/2026-11-21-sixty-second-chain-reaction.md)_  <!-- fp:208c993d9c8f6dc6 -->
