@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-20](https://github.com/wbniv/WorldFoundry/commit/fe3e01d90) | Compare six game engines and plan offline mesh reuse for Wind Orchard |
 | [2026-12-20](https://github.com/wbniv/WorldFoundry/commit/af034a2c0) | Expand Shackleton Shift with illustrated layouts, material references and a movement rehearsal |
 | [2026-12-20](https://github.com/wbniv/WorldFoundry/commit/93b97f764) | Document the Lantern Bridge desktop rebuild and separate earlier Android evidence |
 | [2026-12-20](https://github.com/wbniv/WorldFoundry/commit/abe032272) | Classify the completed Pier Boogie material work as a feature in the plan index |
@@ -161,6 +162,10 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+fe3e01d90	author	Will Norris
+fe3e01d90	added	1
+fe3e01d90	deleted	0
+fe3e01d90	files	1
 af034a2c0	author	Will Norris
 af034a2c0	added	1
 af034a2c0	deleted	0

@@ -5,6 +5,14 @@
 
 **Design priority — the dragon.** During the reference review, look for the dragon and record what the sources show. In the first composition studies, show where viewers will spot it from the Still view and how the Journey reveals it. Review its silhouette, scale and movement with Will before settling its role in the village.
 
+### Animation requirements
+
+Treat skating and dragon flight as full-body performances. Review a short motion study of each in step 06 before building the crowd or finalising the flight path.
+
+- **Skaters** transfer weight onto a supporting blade, push sideways with the other foot, glide and recover. Bend knees, counterbalance with the arms and lean into turns with crossovers. Match blade contact to travel so the supporting foot tracks its edge without slipping sideways. Vary pace, stride and pauses across the pond.
+- **Flying dragon** moves through powered strokes, glides and banked turns. Articulate shoulders, elbows, wrists and wing tips. Let the body respond to each downstroke and the neck and tail follow the turn with a delay. Check that the wings clear the scenery and the dial stays legible throughout the flight.
+- **Background** moves on slower, independent cycles. Test the combined scene from Still and Journey, with separate live switches for skaters, dragon and background effects. Review close-ups for contact and articulation, then watch the full scene at TV distance for distracting repetition.
+
 **Design question** — How can the viewer discover small stories across a winter landscape while still reading the time from across the room?
 
 ```text
