@@ -148,6 +148,8 @@
 #include "midnightpainterssettings.hp"
         	
 #include "mondriaansettings.hp"
+        	
+#include "shackletonsettings.hp"
 
 
 

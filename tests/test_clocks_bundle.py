@@ -37,6 +37,7 @@ def test_roster_has_the_intended_browsing_order():
         'lighthouse', 'anamorphic_shards', 'hour_tree', 'corolla_gauge', 'dutch_cuckoo_village',
         'mirror_haze', 'globe_sun_ring', 'lava_lamp', 'monastery_village',
         'lantern_bridge', 'iceland_cuckoo_village', 'mondriaan_cuckoo_village', 'midnight_painters',
+        'shackleton_shift_cuckoo_village',
     ]
 
 

@@ -1,0 +1,23 @@
+TYPEHEADER(Shackleton Settings,ShackletonSettings)
+    @include settings.inc
+    PROPERTY_SHEET_HEADER(Shackleton Shift,1)
+    TYPEENTRYINT32(Camera motion,,0,1,0,"Journey|Still",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Circle the base or hold the front view")
+    TYPEENTRYINT32(Houses,,0,12,6,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Outlying laboratories and workshops")
+    TYPEENTRYINT32(Parade,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Quarter solos and the hour parade")
+    TYPEENTRYINT32(Window lights,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Light workshop windows after dusk")
+    TYPEENTRYINT32(Numerals,,0,2,0,"None|Roman|Arabic",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Marks only, Roman I to XII or Arabic 00 to 23")
+    PROPERTY_SHEET_FOOTER
+    PROPERTY_SHEET_HEADER(Movement,1)
+    TYPEENTRYINT32(Rover traffic,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Run the freight rover")
+    TYPEENTRYINT32(Cargo handling,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Transfer cargo with the crane")
+    TYPEENTRYINT32(Excavation,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Run the twin bucket drums")
+    TYPEENTRYINT32(EVA crew,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Send workers on inspection rounds")
+    TYPEENTRYINT32(Relay tracking,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Steer the dish")
+    TYPEENTRYINT32(Airlock cycle,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Cycle the outer hatch")
+    TYPEENTRYINT32(Bay gestures,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Move tools between shows")
+    TYPEENTRYINT32(Work lamps,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Illuminate work areas after dusk")
+    PROPERTY_SHEET_FOOTER
+    @include clocktime.inc
+    @include global_settings.inc
+    @include about_settings.inc
+TYPEFOOTER

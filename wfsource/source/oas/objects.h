@@ -88,6 +88,7 @@ enum EActorKind {
         BaselineSettings_KIND,
         MidnightPaintersSettings_KIND,
         MondriaanSettings_KIND,
+        ShackletonSettings_KIND,
 	};
 
 
