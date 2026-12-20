@@ -5,6 +5,7 @@ import sys
 from unittest.mock import patch
 from pathlib import Path
 
+import numpy as np
 import pytest
 import level_modules
 
@@ -31,10 +32,7 @@ def check_director(tmp_path, monkeypatch):
     )
     ix = json.loads((HERE / "actor-map.json").read_text())["indices"]
     owner = json.loads(
-        (
-            ROOT
-            / "wflevels/midnight_painters/settings-capabilities.json"
-        ).read_text()
+        (ROOT / "wflevels/midnight_painters/settings-capabilities.json").read_text()
     )["objects"][0]
     fields = {s["key"]: int(s["id"]) for s in owner["settings"]}
     vm = village_vm.mm
@@ -151,11 +149,22 @@ def check_director(tmp_path, monkeypatch):
 def test_painted_sites():
     with patch.dict(sys.modules), patch.object(sys, "path", list(sys.path)):
         sys.modules.pop("layout_data", None)
-        layout, scene = level_modules.load("midnight_painters", "layout", "scene")
+        layout, scene, relief = level_modules.load(
+            "midnight_painters", "layout", "scene", "relief"
+        )
         layout.D.validate()
         models = scene.build().models
         assert len([k for k in models if k.startswith("Cypress")]) == 96
         assert len([k for k in models if k.startswith("House")]) == 24
+        selected = {
+            name
+            for name, (mesh, _, _) in models.items()
+            if any(relief.surface(name, key) != "oil" for key in set(mesh.colors))
+        }
+        assert selected == relief.FEATURE_TREES | {"Harvest0", "Harvest1", "Square1"}
+        assert relief.surface("Square1", "shingle") == "oil"
+        assert relief.surface("Harvest0", "straw") == "oil"
+        assert relief.surface("Cypress0", "frond") == "oil"
         for name, (mesh, origin, cell) in models.items():
             assert len(mesh.faces) == len(mesh.colors)
             assert len(mesh.vertices) == len(mesh.uvs)
@@ -166,12 +175,30 @@ def test_painted_sites():
                     for i in range(3)
                 ), name
             if name.startswith("Cypress"):
-                assert set(mesh.colors) == {"needles"}
+                assert set(mesh.colors) == {"needles", "frond"}
             if name.startswith("Harvest"):
-                assert set(mesh.colors) == {"hay"}
+                assert set(mesh.colors) == {"hay", "straw"}
                 west, south, east, north = layout.D.village
                 for x, y, z in mesh.vertices:
                     assert not (
                         west <= x + origin[0] <= east
                         and south <= y + origin[1] <= north
                     )
+
+
+def test_relief_matches_pigment_uvs():
+
+    materials, relief = level_modules.load("midnight_painters", "materials", "relief")
+    size = 192
+    rgb = np.random.default_rng(42).random((size, size, 3), dtype=np.float32)
+    data = relief.bake(rgb, materials.SWATCHES)
+    assert np.isfinite(data).all() and 0 <= data.min() <= data.max() <= 1
+    for key in materials.SWATCHES:
+        u, v = materials.paint_uv(key, 0.5, 0.5)
+        x, y = int(size * u), int(size * v)
+        patch = data[y - 8 : y + 8, x - 8 : x + 8]
+        if key in relief.ACCENTS:
+            assert patch[:, :, 2].mean() > 0.1
+            assert patch[:, :, :2].std() > 0.01
+        else:
+            assert np.allclose(patch, (128 / 255, 128 / 255, 0))

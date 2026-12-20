@@ -358,6 +358,7 @@ def tuft(m, site, tree=False):
             )
     m.poly([point(i, len(rings) - 1) for i in range(n)], key)
     # Short, tapered branches and loose locks break the contour of the core.
+    key = "frond" if tree else "straw"  # Keep narrow silhouettes matte.
     for k in range(4 if tree else 8):
         a = k * 2.40 + x
         f = 0.19 + 0.11 * k if tree else 0.02

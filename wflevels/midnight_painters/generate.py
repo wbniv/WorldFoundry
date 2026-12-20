@@ -15,6 +15,7 @@ OAS = ROOT / "wfsource/source/oas"
 sys.path[:0] = [str(ROOT / "wftools"), str(HERE)]
 import layout as L  # noqa: E402
 import timeline as tl  # noqa: E402
+import relief  # noqa: E402
 import director  # noqa: E402
 from scene import build  # noqa: E402
 import sky_dome
@@ -144,6 +145,29 @@ atlas.file_format = "TARGA_RAW"
 atlas.save()
 next(n for n in paint.node_tree.nodes if n.type == "TEX_IMAGE").image = atlas
 
+# Keep the pigment mip chain intact. Pack slopes into the ordinary texture page.
+size = 512
+small = atlas.copy()
+small.scale(size, size)
+rgba = np.empty((size, size, 4), dtype=np.float32)
+small.pixels.foreach_get(rgba.ravel())
+rgba[:, :, :3] = relief.bake(rgba[:, :, :3], SWATCHES)
+ridge = bpy.data.images.new("ridge.tga", width=size, height=size, alpha=False)
+ridge.colorspace_settings.name = "Non-Color"
+ridge.pixels.foreach_set(rgba.ravel())
+ridge.filepath_raw = str(HERE / "ridge.tga")
+ridge.file_format = "TARGA_RAW"
+ridge.save()
+accents = {}
+for key, (strength, gloss, roughness) in relief.ACCENTS.items():
+    mat = paint.copy()
+    mat.name = "Impasto " + key
+    mat.wf_shader_picker = "IMPA"
+    mat.wf_relief = "ridge.tga"
+    mat.wf_STRN, mat.wf_GLOS, mat.wf_RGHN = strength, gloss, roughness
+    accents[key] = mat
+
+
 sky_dome.build(
     ROOT,
     HERE,
@@ -185,14 +209,22 @@ for name, (m, at, cell) in scene.models.items():
     mesh.update()
     mesh.materials.append({"glow": glow, "plain": material}[material_for(name)])
     surfaces = {}
-    for key, mat in [("glass", glow), ("canvas", picture), ("oil", paint)]:
-        if key in m.colors or (key == "oil" and set(m.colors).intersection(SWATCHES)):
-            surfaces[key] = len(mesh.materials)
+    for key in set(m.colors):
+        pigment = relief.DETAILS.get(key, key)
+        if pigment in SWATCHES:
+            surfaces[key] = relief.surface(name, key)
+        elif key in ("glass", "canvas"):
+            surfaces[key] = key
+    slots = {}
+    for key, mat in {"glass": glow, "canvas": picture, "oil": paint, **accents}.items():
+        if key in surfaces.values():
+            slots[key] = len(mesh.materials)
             mesh.materials.append(mat)
     uv = mesh.uv_layers.new(name="UVMap")
     for poly, color in zip(mesh.polygons, m.colors, strict=True):
+        poly.material_index = slots.get(surfaces.get(color), 0)
+        color = relief.DETAILS.get(color, color)
         mapped = color in SWATCHES
-        poly.material_index = surfaces.get("oil" if mapped else color, 0)
         for i in poly.loop_indices:
             j = mesh.loops[i].vertex_index
             if color == "canvas":

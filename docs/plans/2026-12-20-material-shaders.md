@@ -8,9 +8,9 @@ An artist should be able to put thick, glossy paint on a haystack, a thinner coa
 
 ## Desktop verification
 
-The [reproduction steps](../howto/shaders.md#verify-material-shaders-on-desktop-gl) exercise Blender export and import, Textile packing, model loading and live GL rendering. The six panel interiors matched exactly between static and streamed draws. Reloading `IMPA` changed only the four active slots. Invalid GLSL, missing uniforms, incorrect uniform types and an unknown FOURCC left the working shader intact. Reset reproduced the original panel pixels.
+**PASS · Linux desktop GL, 20 December 2026.** The [reproduction steps](../howto/shaders.md#verify-material-shaders-on-desktop-gl) exercise Blender export and import, Textile packing, model loading and live GL rendering. The six panel interiors matched exactly between static and streamed draws. Reloading `IMPA` changed only the four active slots. Invalid GLSL, missing uniforms, incorrect uniform types and an unknown FOURCC left the working shader intact. Reset reproduced the original panel pixels.
 
-This checkpoint uses a synthetic relief map. Village art, production packing costs, performance measurements and other backends remain open. The Cast1 presentation test used a separate build made before this work.
+After the synthetic test, [Midnight Painters](../../wflevels/midnight_painters/README.md#selective-impasto) gained nine material assignments. The standalone build grew by 12 KiB. Five fixed-camera views showed relief changes against a zero-strength control. Performance measurements and other backends remain open. The Cast1 presentation test used a separate build made before this work.
 
 ## What the experiment established
 
@@ -177,4 +177,4 @@ Only add another registry entry when its inputs or lighting model differ. Use th
 
 For another artist-led village, begin with the [village HOWTO](../howto/cuckoo-clock-village.md) and a catalog of the artist's work. Identify which visible features require geometry, texture, lighting or animation. Use the smallest combination that reproduces those features.
 
-**Next decision** — Review the desktop result before authorizing another backend. Measure packaging cost before adopting impasto as a village default.
+**Next decision** — Review the desktop result before authorizing another backend. Review the village captures before tuning further.

@@ -19,6 +19,7 @@ ROOM = (-165, -165, -65, 165, 165, 170)
 HITHER, YON, FOV_V = 0.12, 300, 60
 FRONT = D.eye + D.aim
 REVIEW = {k: a + b for k, (a, b) in D.views.items() if k != "Show"}
+REVIEW["Detail"] = (-49, -27, 1.75, -49, -22, 1.6)
 LAPS_PER_QUARTER, LAP_EASE = 4, 0.08
 HOLD_HOUR, HOLD_QUARTER = 24, 8
 VIEW_MAILBOX = 690

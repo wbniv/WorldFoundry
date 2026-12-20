@@ -18,6 +18,14 @@ For the night show, launch with `WF_WALL_CLOCK=2026-12-19T21:59:58@1`. Without a
 
 Journey makes four eased laps each quarter and holds at the clock during the show. Still keeps that composition. Houses adds one farm for every two cottages. Cypresses adds individual trees up to 96. The 37 stacks stay beyond the village boundary in every mode. Time of day changes the sky and light independently of the clock.
 
+## Selective impasto
+
+Linux desktop GL uses the [relief bake](relief.py) for the bodies of the 37 haystacks, six cypresses framing the square and southern approach, and the café’s yellow plaster. Strength is 80%, 51% and 35% respectively. The loose straw and branch tips retain their original shading to avoid highlights along their UV seams. The terrain uses the same hay pigment as the stacks and stays flat.
+
+The 512 × 512 linear companion map fits the existing permanent texture page. Both IFF builds grew by 12,288 bytes with the new material slots and extra review camera. The dial, sky and animated figures retain their original materials.
+
+For visual review, pass `Detail Cafe Cypresses Farm hour` after the output directory in the capture command below. Mailbox 690 value 8 selects the close haystack view. Use `--level PATH` to capture a separate reference build at the same poses.
+
 ## Verification
 
 ```sh

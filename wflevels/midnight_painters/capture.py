@@ -42,7 +42,7 @@ def shots():
     return out
 
 
-def run(engine, name, spec, out, port, indices):
+def run(engine, name, spec, out, port, indices, level):
     hour, minute, second = spec.get(
         "clock", (10, 5, 0.0)
     )  # 10:05:00: between shows, no hold
@@ -53,7 +53,7 @@ def run(engine, name, spec, out, port, indices):
     env = dict(os.environ, WF_WALL_CLOCK=f"2026-12-12T{stamp}@0", WF_REST_PORT="0")
     cmd = [
         str(engine),
-        "-L" + str(ROOT / f"wflevels/{L.LEVEL}-standalone.iff"),
+        "-L" + str(level.resolve()),
         "-rate20",
         f"-width={WIDTH}",
         f"-height={HEIGHT}",
@@ -137,6 +137,9 @@ def main():
     parser.add_argument(
         "--engine", type=Path, default=Path("/build/wf-game/src/engine/wf_game")
     )
+    parser.add_argument(
+        "--level", type=Path, default=ROOT / f"wflevels/{L.LEVEL}-standalone.iff"
+    )
     parser.add_argument("--port", type=int, default=17960)
     args = parser.parse_args()
     out = args.out.resolve()
@@ -148,7 +151,7 @@ def main():
     summary = json.loads(summary_path.read_text()) if summary_path.exists() else {}
     for i, name in enumerate(names):
         summary.setdefault("shots", {})[name] = run(
-            args.engine, name, table[name], out, args.port + i, indices
+            args.engine, name, table[name], out, args.port + i, indices, args.level
         )
         summary_path.write_text(json.dumps(summary, indent=1) + "\n")
 
