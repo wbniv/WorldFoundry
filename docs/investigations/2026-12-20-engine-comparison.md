@@ -1,6 +1,6 @@
 # World Foundry and the game engine market
 
-**Competitive analysis · six engines.** World Foundry’s strongest case is a team that wants to build, edit and inspect a running 3D world together. Its biggest disadvantage is the amount of engineering a new team must supply before artists and designers can work independently.
+**Competitive analysis · six engines.** World Foundry’s strongest case is a team that wants to build, edit and inspect a running 3D world together. Its engineering practices make changes measurable. The clearest opportunity is to let artists and designers complete more revisions independently.
 
 ![The World Foundry editor with a selected object, transform gizmo, scene list and properties](../../tests/screenshots/wfedit_gizmo.png)
 
@@ -8,9 +8,13 @@
 
 ## 01 · Where World Foundry can compete
 
-**Godot is the closest overall competitor.** It combines source access with a general editor, established 2D and 3D workflows, scripting and a broad export story. **PlayCanvas is the closest competitor for browser collaboration.** Unreal and Unity set a higher standard for production across disciplines. Bevy poses a different question for programmers who want to own the architecture. How much of a custom engine can they assemble from existing parts?
+**Godot is the closest overall competitor.** It combines source access with a general editor, established 2D and 3D workflows, scripting and a broad export story. **PlayCanvas is the closest competitor for browser collaboration.** Unreal and Unity offer broader integrated tools for artists, designers and other specialists, reducing the need for teams to build their own editors. Bevy poses a different question for programmers who want to own the architecture. How much of a custom engine can they assemble from existing parts?
 
 World Foundry has an unusual combination of reusable object descriptions, a running game inside a shared editor, script and property changes during play, and the ability to package and test a project on several device families. Its best pitch is to show one design change travelling from author to teammate to target device, then demonstrate that the result survives a rebuild. That last step needs proof for each type of change.
+
+**Two questions guide the comparison.** How reliably can a team prove a change works? How much of that change can a specialist make, preview and ship independently? World Foundry has strong evidence for the first question. The second reveals where better tools would save time. The available evidence cannot rank the engineering standards of the six teams.
+
+[Six specialist workflows](#what-specialists-can-do-independently) · [Engineering evidence](#engineering-quality-and-development-practices) · [First production trial](#a-first-production-trial)
 
 ### Which engine would I shortlist?
 
@@ -35,6 +39,8 @@ The practical consequence is a procurement question. For a mainstream engine, as
 ### Scope and evidence
 
 20 December 2026 · World Foundry branch `2026-new-level`, baseline `c12e24bcc` · Unreal Engine 5 family · Unity 6.0 · Godot 4 stable · PlayCanvas Engine 2.25.0 for the local capture · Bevy’s public documentation and examples. These are product families with different release cycles. Screenshot captions identify older visual material.
+
+21 December 2026 update · The specialist workflows and engineering assessment include World Foundry evidence through commit 18163bd12. The original comparison retains its December 20 baseline.
 
 I reviewed World Foundry implementation files, build configuration, test captures and project reports. I used vendor manuals, examples and terms for the other engines. **Implemented** means there is a relevant code path. **Demonstrated** means there is a concrete example or test. **Gap** means I found no comparable supported workflow in the audited paths. Library features, community plugins and proposals receive separate treatment. No matched performance or usability trial was conducted.
 
@@ -146,6 +152,21 @@ An engine’s architecture determines the unit of work that can be reused, revie
 | Diagnose a broken action | [Live debugging](../plans/2026-05-03-debug-bridge-gap-features.md), [script debugger proposal](../plans/2026-05-03-script-debugger-dap.md) and [lifetime diagnostics](../plans/2026-11-13-engine-lifetime-diagnostics.md). | Compare [Blueprint breakpoints](https://dev.epicgames.com/documentation/en-us/unreal-engine/blueprint-debugging-example-in-unreal-engine), [Unity managed debugging](https://docs.unity3d.com/6000.0/Documentation/Manual/ManagedCodeDebugging.html) and [Godot’s debugger](https://docs.godotengine.org/en/stable/tutorials/scripting/debug/debugger_panel.html). The missing link is a trace from an object value to the writer, source line and previous value. |
 
 **Why this matters.** Changing the door’s tint is cheap in most engines. Replacing its model after another designer has edited its lock and a programmer has changed the script is the expensive operation. A reliable, comprehensible reimport will benefit almost every 3D project. The test should include an interrupted save and a clean checkout by someone else.
+
+### What specialists can do independently
+
+The locked door above gives six people a common task. A technical artist changes the finish, an animator adjusts the handle, a designer places the doors, a cinematographer stages the reveal, a sound designer mixes the latch and a producer checks the dependency. An engineer can already implement many of these effects. The practical test is who can revise them next week.
+
+| Specialist and competitive reference | World Foundry today | First improvement and acceptance test |
+|---|---|---|
+| **Technical artist** · Unreal [Material Editor](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-material-editor-user-guide) and Unity [Shader Graph](https://docs.unity3d.com/Packages/com.unity.shadergraph@17.0/manual/index.html) | [Registered materials](../howto/shaders.md) expose effects through Blender. A new effect still requires a shader implementation. | Start with live parameter previews and named material instances. Change the finish of one door, show its inherited values and fallback, then reopen the level and verify the other nine doors are unchanged. |
+| **Animator** · Unreal [Animation Blueprints](https://dev.epicgames.com/documentation/en-us/unreal-engine/animation-blueprints-in-unreal-engine) and [retargeting](https://dev.epicgames.com/documentation/unreal-engine/animation-retargeting-in-unreal-engine), Unity [blend trees](https://docs.unity3d.com/6000.0/Documentation/Manual/class-BlendTree.html) | [Animation channels](../../wfsource/source/anim/), deformers and scripted poses support motion. The audit found no general blend or retargeting editor. | Expose a clip scrubber, event markers and a two-clip blend. Align a hand with the handle, interrupt the reach and resume without a jump. Then test reuse on a second character rig and report unmapped bones. |
+| **Level designer** · Unity [prefabs](https://docs.unity3d.com/6000.0/Documentation/Manual/CreatingPrefabs.html) and [tree painting](https://docs.unity3d.com/6000.0/Documentation/Manual/terrain-Trees.html), Unreal [World Partition](https://dev.epicgames.com/documentation/en-us/unreal-engine/world-partition-in-unreal-engine) | Shared meshes preserve separate actors. Generators often assemble the hierarchy, interaction and collision. | Add linked object groups with visible overrides. Replace a handle on ten doors across two levels while preserving one local lock rule. For outdoor work, paint a seeded foliage patch, undo it and compare the placement list after reimport. |
+| **Cinematographer** · Unreal [Sequencer](https://dev.epicgames.com/documentation/en-us/unreal-engine/cinematics-and-movie-making-in-unreal-engine) and Unity [Timeline](https://docs.unity3d.com/Packages/com.unity.timeline@1.8/manual/index.html) | Camera paths and scripted events can coordinate a shot. A shared visual timeline for editing shots and cues was missing from the workflows reviewed. | Expose camera cuts, animation and audio cues on one time ruler. Move the reveal by two seconds, scrub backward and replay. Verify the exported camera pose and a single latch cue at the revised time. |
+| **Sound designer** · Unreal [audio tools](https://dev.epicgames.com/documentation/unreal-engine/audio-in-unreal-engine-5) and Unity [Audio Mixer](https://docs.unity3d.com/6000.0/Documentation/Manual/AudioMixer.html) | The [indexed sound effect call](../../wfsource/source/audio/sfx_library.hp) plays WAV effects without a position. Music and audio-device code also exist. | Let the designer attach a source to the handle, audition distance falloff and route it to a group. Walk past two doors, mute the effects group and verify music continues unchanged. |
+| **Producer or technical lead** · [Fab](https://www.fab.com/) and the [Unity Asset Store](https://assetstore.unity.com/) | World Foundry has an asset browser and project manifests. An external package can still require a maintainer to establish provenance and target compatibility. | Show source, licence, version, owner, supported targets and dependants together. Import a door kit, identify every affected level before upgrading, then roll back and reproduce the previous build. |
+
+These are proposed tests. Run each with a specialist who did not build the tool. Record elapsed time, requests for engineering help, manual file edits and any lost changes after reopening. Compare the same task on each shortlisted engine and list any required plugins. A successful preview is only the first checkpoint. The packaged level must retain the edit.
 
 ## 04 · Gameplay, simulation and player experience
 
@@ -276,6 +297,22 @@ Record engine version, build flags, hardware, renderer, refresh, quality setting
 
 **Two release risks stand out for World Foundry.** First, prove a supported Windows build and distribution path before targeting mainstream PC games. A Linux executable and an earlier [Steam plan](../plans/2026-04-17-steam.md) do not settle Windows compatibility, Steamworks integration or controller certification. Second, build an external adoption test. A developer unfamiliar with the repository should be able to install the tools, open an example, change a mechanic, diagnose an error and export a working build using published instructions.
 
+### Engineering quality and development practices
+
+**World Foundry’s strongest engineering evidence is the ability to trace a change from source through a packed level to a measured result on a device.** The December 21 mesh sweep is a useful example. The team checked 1,217 actor bindings and compared fixed frames across 18 levels. A bad packing step surfaced during a load test. Tests for the clownfish fins and Pier Boogie also caught assumptions about a one-to-one relationship between actors and packed models. Those are different failure modes, and a file-size comparison alone would have missed them.
+
+| Practice | Evidence in World Foundry | What to verify next |
+|---|---|---|
+| **Reproducible builds and regression testing** | The [clock build check](../../scripts/clocks-levels.sh) detects stale generated files. [Build-node tests](../../tests/test_build_node.py) and [dependency tests](../../tests/test_clock_dependencies.py) exercise incremental rebuild decisions. | Build on two clean machines with recorded tool versions. Compare output hashes, explain any nondeterministic fields and verify that editing one shared input rebuilds exactly its dependants. |
+| **Cross-platform renderer verification** | The [Impasto results](../plans/2026-12-20-impasto-all-platforms.md) distinguish desktop and Android runs, Chrome WebGL context recovery, macOS and iOS Simulator. | Publish one matrix per shader with reference frames, tolerated differences and fallback results. Separate physical iOS from simulation and hardware WebGL from software rendering. |
+| **Live A/B tests on physical hardware** | [Gompa on Cast1](2026-12-20-material-overrides.md#live-comparison-in-gompa) measured **29.45 → 29.40 → 29.46 FPS** for original, shared and original dancers in one process. Six extra draws produced no clear FPS change in that view. | Preserve the camera, pose, settings and complete windows. Repeat on another device class and expose which actors account for the extra draws. |
+| **Offline optimization and binary validation** | The [mesh sweep](2026-12-21-level-mesh-sweep.md) saved **950 KiB net** across 69 top-level files. The [verifier](2026-12-21-level-mesh-sweep/verify.py) checked asset slots, references and effective materials. | Turn the checks into a reusable build report that names affected actors and distinguishes raw model bytes, aligned file size and bundle size. Measure runtime memory separately. |
+| **Concurrent editing** | A [CRDT shared document](../../engine/crdt/wfcrdt.hpp) and [synchronization tests](../../engine/crdt/wfcrdt_sync_test.cpp) cover how edits converge. A merged document can still reference a deleted asset. | Disconnect one author, delete the shared handle and edit its placement offline. Reconnect, resolve the conflict, save and rebuild. Both clients must agree on a valid result or show the same recoverable error. |
+| **Schema-driven authoring** | [Settings generation](../../scripts/gen-settings-capabilities.py) produces controls from object definitions. [Catalog tests](../../tests/test_settings_capabilities_catalog.py) check the generated interface. | Change a field’s range and default once. Verify the editor, packaged form and remote control agree on the label, accepted values, persisted value and reset behaviour. |
+| **Investigations with measured evidence** | The [renderer investigation](../plans/2026-12-20-material-shaders.md) and [level inventory](2026-12-21-level-mesh-sweep/levels.csv) preserve decisions and measurements that another developer can inspect. | Have a second developer reproduce one reported result from a clean checkout using only the recorded revision, inputs, commands and pass criteria. Publish deviations alongside the result. |
+
+The project records expose more internal detail for World Foundry than vendor manuals provide for the other engines. To compare engineering outcomes fairly, give each team the same broken asset reference, shader fallback and interrupted release. Measure detection, diagnosis, recovery and whether the next build catches a recurrence. Keep those results separate from the time a specialist needs to make an edit.
+
 ## 07 · Licensing, ecosystem and total cost
 
 ### Who owns which obligations?
@@ -326,6 +363,14 @@ Estimate **total cost over the planned support period** as labour for developmen
 | 3 | **Portable project creation and release.** A documented starter project, reproducible tool versions, automated export and platform support matrix. | A second machine produces working builds from a fresh checkout. Publish results by OS, architecture, renderer and real-device coverage. |
 | 4 | **Reusable player-facing systems.** Input actions and rebinding, focus navigation, localization, save schemas, migrations and audio groups. | A second game reuses a controller menu, language switch and save upgrade without duplicating game-specific code. |
 | 5 | **Collaborative editing that survives production failures.** Track source ownership, asset versions, offline changes, conflicts and rebuilds. | Disconnect one author, change a shared asset, reconnect, save and rebuild. Both users see the same valid scene or a clear recoverable conflict. |
+
+### A first production trial
+
+1. **Make changes traceable.** Give each reusable object a stable identity. Show the source asset, instances, overrides and build dependencies from a selected actor. Start with the ten-door change and include one deliberately broken reference.
+2. **Give specialists a complete edit cycle.** Use the existing schema and live controls for material instances first. Follow with clip and camera scrubbing, then audio routing. Require each edit to survive save, reopen and a clean build before adding more controls.
+3. **Prove the handoff.** Have a second author modify the shared object during a disconnect. Once the team resolves the change, rebuild on another machine and run a fixed capture on the target. A producer should be able to identify the changed dependency and roll it back.
+
+Prioritize the task that repeatedly needs an engineer or loses work. If specialists can complete the task through Blender and the current editor, keep that workflow and invest in the next demonstrated gap.
 
 ### Select deeper capabilities by product
 
