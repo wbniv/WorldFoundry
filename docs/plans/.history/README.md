@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-20](https://github.com/wbniv/WorldFoundry/commit/9fe48b667) | Export FOURCC material shaders and render and reload impasto on desktop GL |
 | [2026-12-20](https://github.com/wbniv/WorldFoundry/commit/5c733a456) | Add Pier Boogie to 3D Clocks and catch coplanar village faces before export |
 | [2026-12-20](https://github.com/wbniv/WorldFoundry/commit/6129513fd) | Plan index: add the Midnight Painters plan |
 | [2026-12-19](https://github.com/wbniv/WorldFoundry/commit/a0f498101) | Plan index: add the Night halo plan; drop the three triage lines the hook captured |
@@ -148,6 +149,10 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+9fe48b667	author	Will Norris
+9fe48b667	added	1
+9fe48b667	deleted	0
+9fe48b667	files	1
 5c733a456	author	Will Norris
 5c733a456	added	1
 5c733a456	deleted	0

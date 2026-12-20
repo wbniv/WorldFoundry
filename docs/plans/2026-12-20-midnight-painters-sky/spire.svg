@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -80 900 510" width="900" height="510">
+<title>Clock tower front elevations at equal scale</title>
+<rect y="-80" width="900" height="510" fill="#18294b"/>
+<g fill="none" stroke="#697fa2" stroke-dasharray="5 6"><path d="M30 -16H875 M30 196H875 M30 267H875"/></g>
+<defs>
+<g id="base" stroke="#111d38" stroke-width="3">
+<path fill="#8793b1" d="M-156 354v-63h312v63"/>
+<path fill="#364b75" d="M-166 291l24-22h284l24 22z"/>
+<path fill="#b9c4ce" d="M-65 354V247L0 196 65 247V354"/>
+<path fill="#35466a" d="M-13 354v-29q13-17 26 0v29"/>
+<path fill="#162946" d="M-133 354v-39h22v39m12 0v-39h22v39m154 0v-39h22v39m12 0v-39h22v39"/>
+</g>
+<g id="face" stroke="#12233e" stroke-width="3"><circle cy="267.4" r="30" fill="#ffe594"/><path d="M-14 259L0 267.4 10 248" fill="none" stroke-width="4"/><rect x="-11" y="213" width="22" height="20" fill="#385871"/></g>
+</defs>
+<use href="#base" x="216"/><path d="M144 248L216 193 288 248" stroke-width="8" stroke="#344e79" fill="none"/><use href="#face" x="216"/>
+<use href="#base" x="625"/>
+<g stroke="#101e37" stroke-width="3">
+<path fill="#516994" d="M550 249l75-53 75 53-68-27z"/>
+<path fill="#cad4dc" d="M586 354v-113l16-35v-22h46v22l16 35v113"/>
+<path fill="#8299b7" d="M602 184L613 154 625 -16 637 154 648 184Z"/>
+<path fill="#34496d" d="M625 -16L628 154 630 184H648L637 154Z"/>
+<path fill="#a5bbd2" stroke="none" d="M604 182L614 154 624 4 617 154 611 182Z"/>
+<path d="M598 184h54" stroke-width="5"/>
+<path fill="#263853" d="M612 204v-10q4-7 8 0v10zm18 0v-10q4-7 8 0v10z"/>
+<path fill="#35466a" d="M612 354v-29q13-17 26 0v29"/>
+</g><use href="#face" x="625"/>
+<g font-family="sans-serif" fill="#fff0cc" font-size="17">
+<text x="30" y="-46" letter-spacing="2">FRONT ELEVATIONS  /  SAME SCALE</text>
+<path d="M642 154H870" stroke="#9db3cb" stroke-dasharray="4 4"/>
+<text x="870" y="146" text-anchor="end">1.2 m wide at 10 m</text>
+<text x="870" y="-24" text-anchor="end">18.5 m tip</text><text x="870" y="188" text-anchor="end">7.9 m ridge</text><text x="870" y="259" text-anchor="end">4.33 m dial</text>
+<g text-anchor="middle" font-size="21"><text x="216" y="399">Current gable</text><text x="625" y="399">Proposed church spire</text></g></g>
+</svg>
