@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-20](https://github.com/wbniv/WorldFoundry/commit/2f40ff316) | Specify skating and dragon flight studies and index the Bruegel outline |
 | [2026-12-20](https://github.com/wbniv/WorldFoundry/commit/fe3e01d90) | Compare six game engines and plan offline mesh reuse for Wind Orchard |
 | [2026-12-20](https://github.com/wbniv/WorldFoundry/commit/af034a2c0) | Expand Shackleton Shift with illustrated layouts, material references and a movement rehearsal |
 | [2026-12-20](https://github.com/wbniv/WorldFoundry/commit/93b97f764) | Document the Lantern Bridge desktop rebuild and separate earlier Android evidence |
@@ -162,6 +163,10 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+2f40ff316	author	Will Norris
+2f40ff316	added	1
+2f40ff316	deleted	0
+2f40ff316	files	1
 fe3e01d90	author	Will Norris
 fe3e01d90	added	1
 fe3e01d90	deleted	0
