@@ -17,13 +17,23 @@ Format per entry:
 
 **Status:** FIXED [`66361db79`](https://github.com/wbniv/WorldFoundry/commit/66361db791434cc386434502539270945a201f97)
 
-**Symptom:** Two five-step runs of Lantern Bridge under Linux GLX produced six scene clears and sixteen buffer swaps. Each run swapped twice before drawing and twice at unload. Destroying the display added two more swaps. Qbert Practice reproduced the same sequence.
+**Symptom:** **Six scenes, sixteen swaps.** While investigating a brief flash in Lantern Bridge, we traced two five-step runs on Linux GLX. In each run the camera needed two steps to acquire its first shot. The engine drew on the remaining three. Qbert Practice produced exactly the same trace.
 
-**Root cause:** The [original game loop](https://github.com/wbniv/WorldFoundry/blob/a2784f6ef/wfsource/source/game/game.cc#L281-L343) gated drawing on `ValidView()` but called `PageFlip()` after the gate. It also flipped twice after the loop to flush order tables. The [GL destructor](https://github.com/wbniv/WorldFoundry/blob/a2784f6ef/wfsource/source/gfx/gl/display.cc#L376-L382) repeated the operation. On Linux [each flip submitted a swap](https://github.com/wbniv/WorldFoundry/blob/a2784f6ef/wfsource/source/gfx/gl/display.cc#L689-L697). All three paths were present in the first Git import on 2010-05-01, before the 2026 frame-step refactor.
+| Across both runs of one level | Scene clears | Swaps before | Swaps after |
+|---|---:|---:|---:|
+| Waiting for the camera, two steps per run | 0 | 4 | 0 |
+| Drawing the scene, three steps per run | 6 | 6 | 6 |
+| Unloading each level | 0 | 4 | 0 |
+| Destroying the display once at exit | 0 | 2 | 0 |
+| **Total** | **6** | **16** | **6** |
 
-**Why dormant:** Once the camera has a valid shot, ordinary steps draw before swapping. Counting rendered frames alone misses extra swaps at the boundaries. A trace of GL clears, event polls and swaps exposed them.
+**Root cause:** The [game loop](https://github.com/wbniv/WorldFoundry/blob/a2784f6eff294ee8da27052230216a8d28ddc364/wfsource/source/game/game.cc#L281-L343) checked `ValidView()` before drawing, then called `PageFlip()` outside that check to get the next time delta. At level exit it called `PageFlip()` twice more to flush pending order tables. The [display destructor](https://github.com/wbniv/WorldFoundry/blob/a2784f6eff294ee8da27052230216a8d28ddc364/wfsource/source/gfx/gl/display.cc#L376-L382) called it once or twice depending on `_drawPage`. On Linux [every call submitted a buffer swap](https://github.com/wbniv/WorldFoundry/blob/a2784f6eff294ee8da27052230216a8d28ddc364/wfsource/source/gfx/gl/display.cc#L689-L697), even when the caller only wanted timing or cleanup.
 
-**Fix:** Drain queued draws at `RenderEnd()`. On a skipped step, keep polling events and advancing time. Remove the teardown flips. The same ten steps now produce six clears and six swaps, or zero engine swaps when the host owns presentation.
+**Origin:** All three paths appear in the [first Git import on 2010-05-01](https://github.com/wbniv/WorldFoundry/commit/a2784f6eff294ee8da27052230216a8d28ddc364). Following `git blame` back through May 2026 shows why the lines look newer. Two refactors moved the calls into [`StepFrame`](https://github.com/wbniv/WorldFoundry/commit/aa65b79cd99301d8c749997723be608cce5b6a4b) and [`UnloadLevel`](https://github.com/wbniv/WorldFoundry/commit/86636182b6c17771d4ff06db583fd976825e9159). A [window-close fix](https://github.com/wbniv/WorldFoundry/commit/987e80fecb52fcdead6680c0cbbb4753233b555c) guarded the existing destructor calls. The repository cannot date the bug any further back.
+
+**Why dormant:** Once the camera has a shot, each ordinary step draws before swapping. A capture counter at `RenderEnd()` sees six completed scenes and misses all ten extra swaps. Tracing `glClear`, `XPending` and `glXSwapBuffers` together exposed the sequence. Even with the host responsible for presentation, the engine still swapped six times during teardown alone.
+
+**Fix:** Finish queued draws in `RenderEnd()` while the level is alive. On a step without a view, `SkipFrame()` polls events and advances time without presenting. Unload and destruction no longer swap. The [regression test](../tests/test_game_shutdown.py#L22) uses a [GLX trace](../tests/frame_presentation_trace.c) to check the exact order, including an unload before the first draw. All ten engine-driven steps still poll events. With the host driving presentation, the engine now makes zero swaps.
 
 **Diff** (presentation decision in `wfsource/source/game/game.cc`, [full patch](https://github.com/wbniv/WorldFoundry/commit/66361db791434cc386434502539270945a201f97.diff)):
 
