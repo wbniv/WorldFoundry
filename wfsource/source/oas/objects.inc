@@ -150,6 +150,8 @@
 #include "mondriaansettings.hp"
         	
 #include "shackletonsettings.hp"
+        	
+#include "windorchardsettings.hp"
 
 
 

@@ -1,6 +1,6 @@
 # Mesh reuse during level creation and export
 
-**Proposed · 20 December 2026.** Start with the existing Mesh Name field. The first three stages use the existing player and asset format. Stop as soon as the project meets its size, visual and performance goals. No engine work is authorized by this plan.
+**Integrated on `2026-new-level` · 20 December 2026.** See the [21-clock comparison and measurements](../investigations/2026-12-20-wind-orchard/results.md). Mesh reuse is an exporter operation. Wind Orchard adds a native settings actor after Shackleton and keeps the existing renderer. The measurement set predates the addition of Shackleton as clock 22. The table below records the starting point.
 
 ## What the current player does
 
@@ -15,7 +15,7 @@ Suppose 100 independently placed actors in one asset slot all use `tree.iff`. On
 
 ## 1. Reuse the source directly
 
-- [ ] Establish a baseline from a pinned checkout. Save object names, mesh references, packed bytes, material assignments and reference views. Use [Metronome Forest](2026-11-24-metronome-forest.md) for moving objects and a fixed group of decorative posts for static geometry.
+- [x] Establish a baseline from a pinned checkout. Save object names, mesh references, packed bytes, material assignments and reference views. Use [Metronome Forest](2026-11-24-metronome-forest.md) for moving objects and a fixed group of decorative posts for static geometry.
 - [ ] Define each interchangeable mesh once at its local origin. In Blender use linked duplicates. In a generator create several objects referencing the same mesh data. In hand-authored levels repeat the same Mesh Name. Keep scripts, collision, visibility and placement per object.
 - [ ] Verify one packed ID per filename per slot. Confirm equal geometry and material bindings after export, including a clean rebuild. Never assign the same filename to different geometry to force sharing.
 
@@ -23,9 +23,9 @@ Suppose 100 independently placed actors in one asset slot all use `tree.iff`. On
 
 ## 2. Make blank Mesh Name mean automatic export and reuse
 
-**Proposed authoring rule.** A creator can model normally and leave Mesh Name blank. The exporter writes the mesh, finds identical exports and supplies the resolved filename in the generated level. Linked duplicates remain convenient but optional. An explicit name requests a stable filename and still receives content checks.
+**Authoring rule.** A creator can model normally and leave Mesh Name blank. The exporter writes the mesh, finds identical exports and supplies the resolved filename in the generated level. Linked duplicates remain convenient but optional. An explicit name requests a stable filename and still receives content checks.
 
-**Current behaviour.** [The Blender exporter](../../wftools/wf_blender/export_level.py) generates names for new meshes from the object name or shared-library datablock name. Its reuse cache keys on the Blender mesh datablock name. It does not compare the serialized bytes of independently authored copies. The importer stores an empty `wf_original_mesh_name` for actors without a mesh. Its bounding-box helper can have polygons. Preserve that distinction separately from the editable field.
+**Before this change.** [The Blender exporter](../../wftools/wf_blender/export_level.py) generates names for new meshes from the object name or shared-library datablock name. Its reuse cache keys on the Blender mesh datablock name. It does not compare the serialized bytes of independently authored copies. The importer stores an empty `wf_original_mesh_name` for actors without a mesh. Its bounding-box helper can have polygons. Preserve that distinction separately from the editable field.
 
 | Author input | Proposed exporter result |
 |---|---|
@@ -43,8 +43,8 @@ Suppose 100 independently placed actors in one asset slot all use `tree.iff`. On
 ### Export checks
 
 - [ ] First produce a read-only report grouped by level and asset slot. Include object, source name, candidate canonical name, number of copies, bytes and exclusion reason. The [historical census](../investigations/2026-12-20-wind-orchard/mesh_census.csv) compares complete model bytes within levels. It does not resolve slot lifetimes or external identity dependencies.
-- [ ] Compare the actual exported representation. Use a digest to find candidates and confirm byte equality. Include materials, texture bindings, UVs, winding, normals, animation and deformation data. Recheck after packing. Leave ambiguous references unchanged.
-- [ ] Select a deterministic canonical name and rewrite generated references only when safe. Preserve source files, explicit external names and actor identity. Report case collisions and reject different data targeting the same normalized name. Avoid moving a room asset into permanent memory merely to collapse duplicates.
+- [x] Compare the actual exported representation. Use immutable byte keys for hashed lookup and full equality. Include materials, texture bindings, UVs, winding, normals, animation and deformation data. Recheck after packing. Leave ambiguous references unchanged.
+- [x] Select a deterministic canonical name and rewrite generated references only when safe. Preserve source files, explicit external names and actor identity. Report case collisions and reject different data targeting the same normalized name. Avoid moving a room asset into permanent memory merely to collapse duplicates.
 - [ ] Test linked versus independent duplicates, a one-byte material change, different rooms, case variants, scripted references and two successive clean exports. Verify that the second pass makes no further changes.
 
 ## 3. Merge static decorations only when it helps

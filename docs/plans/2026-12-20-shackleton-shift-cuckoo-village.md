@@ -1,12 +1,14 @@
 # Shackleton Shift
 
-**Moon Base Village, second study · 20 December 2026 · Concept review**
+**Moon Base Village · 20 December 2026 · Clock 22 in 3D Clocks**
 
 [Open the interactive review](2026-12-20-shackleton-shift-cuckoo-village/concept.html) · [Previous Moon Colony study](2026-12-01-moon-colony-cuckoo-village.md) · [Village HOWTO](../howto/cuckoo-clock-village.md)
 
 ![Shift change, with a lit crew hatch and four utility carts on a wheel-marked apron](2026-12-20-shackleton-shift-cuckoo-village/shift.png)
 
-**Awaiting design review** · Proposed level ID `shackleton_shift_cuckoo_village` · Display name **Shackleton Shift**
+**Implemented.** [Shackleton Shift](../../wflevels/shackleton_shift_cuckoo_village/README.md) is entry 22 in the [clock roster](../../wflevels/clocks-menu.manifest). The [level guide](../../wflevels/shackleton_shift_cuckoo_village/README.md#cast1-playback) records Cast1 playback on the original 22-clock build. The study below preserves the design targets and proposed experiments.
+
+[Full front view](../diagnostics/shackleton-shift-2026-12-20/FullFront.png) · [Night with Arabic numerals](../diagnostics/shackleton-shift-2026-12-20/NightArabic.png) · [Journey](../diagnostics/shackleton-shift-2026-12-20/journey.png)
 
 > “use realistic parts to construct the moon town”
 
@@ -316,7 +318,7 @@ Record actual MIPMAP_TEXTURES inputs and verify the cooked levels of detail on t
 
 Rebuild the browser study with `task village:mockups -- docs/plans/2026-12-20-shackleton-shift-cuckoo-village`. The planar checks cover all 13 counts, dial size, lanes, marks, freight track and camera segments against conservative equipment footprints. The model remains a schematic with a simple grade.
 
-## Implementation phases
+## Original implementation sequence
 
 1. Review the composition and the noon rehearsal. Resolve the inspection head silhouette at TV distance.
 2. After design approval, block the ground, pressure spine and gantry in the level. Verify the camera and the show first.

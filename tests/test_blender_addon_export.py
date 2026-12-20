@@ -395,3 +395,12 @@ def test_packed_pictures_are_exported(tmp_path: Path, wf_core_so: Path) -> None:
                              str(REPO), str(tmp_path), str(wf_core_so.parent)],
                             capture_output=True, text=True, timeout=180)
     assert result.returncode == 0 and 'PACKED TEXTURES OK' in result.stdout, result.stdout[-3000:] + result.stderr[-3000:]
+
+
+def test_mesh_reuse(tmp_path: Path, wf_core_so: Path) -> None:
+    blender = _blender_bin()
+    result = subprocess.run([str(blender), '--background', '--factory-startup', '--python-exit-code', '1',
+                             '--python', str(REPO/'tests/blender_runner/mesh_reuse.py'), '--',
+                             str(REPO), str(tmp_path), str(wf_core_so.parent)],
+                            capture_output=True, text=True, timeout=180)
+    assert result.returncode == 0 and 'MESH REUSE OK' in result.stdout, result.stdout[-3000:] + result.stderr[-3000:]

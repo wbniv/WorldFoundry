@@ -293,6 +293,10 @@ ConstructOadObject(int32 type, const SObjectStartupData* startData)
 			if(!(startData->objectData->oadFlags & (1<<OADFLAG_TEMPLATE_OBJECT))) 
 				object = OadShackletonSettings(startData); 
 			break;
+        	case Actor::WindOrchardSettings_KIND:
+			if(!(startData->objectData->oadFlags & (1<<OADFLAG_TEMPLATE_OBJECT))) 
+				object = OadWindOrchardSettings(startData); 
+			break;
 
 
 
@@ -569,6 +573,9 @@ ConstructTemplateObject(int32 type, const SObjectStartupData* startData)
 			break;
         	case Actor::ShackletonSettings_KIND:
 			object = OadShackletonSettings(startData); 
+			break;
+        	case Actor::WindOrchardSettings_KIND:
+			object = OadWindOrchardSettings(startData); 
 			break;
 
 

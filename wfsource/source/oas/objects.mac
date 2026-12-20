@@ -97,6 +97,7 @@ OBJECTSHEADER
         OBJECTENTRY(MidnightPaintersSettings,0)
         OBJECTENTRY(MondriaanSettings,0)
         OBJECTENTRY(ShackletonSettings,0)
+        OBJECTENTRY(WindOrchardSettings,0)
 OBJECTSFOOTER
 
 @*============================================================================

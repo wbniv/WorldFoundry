@@ -72,8 +72,7 @@ def actor(name, mesh, pose=None, kind='platform'):
     obj['wf_Visibility Mailbox'] = 1
     filename = mesh.name + '.iff'
     assert len(filename) <= 30, filename
-    obj['wf_Mesh Name'] = filename
-    obj['wf_original_mesh_name'] = filename
+    obj['wf_Mesh Name'] = ''  # automatic mesh naming and content reuse
     return obj
 
 
