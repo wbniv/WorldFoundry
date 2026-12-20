@@ -2,6 +2,21 @@
 
 Will reported on 20 December 2026 that the lower-right quarter of the screen appeared to be replaced for one or a few frames. The camera faced the clock tower. No recording of the original event is available. The separate overlap inside the five tower bays has its own geometry regression in [test_lantern_bridge.py](../../tests/test_lantern_bridge.py).
 
+## Presentation fix on Cast1
+
+On 20 December 2026 the coordinator verified installation of the full Clocks APK in J‑3bc1d3c34afe. Its SHA-256 was `5b33544e6afc9125508679ae793b73690f3e7470c0c8e03ef3825a860febde92`. The launch intent selected `lantern_bridge`, the log recorded presentation of generation 1, and the 44.95-second recording showed the camera travelling along the canal toward the bridge and clock tower.
+
+The first full installation ran out of device storage. For a controlled rotation test, J‑a3737e520f76 installed a temporary two-level package with identical native libraries. In J‑d809e54daec5 the screensaver presented four generations in process 7619.
+
+| Device time | Level |
+|---|---|
+| 10:06:46 | Lantern Bridge |
+| 10:07:46 | Minute Machine |
+| 10:08:47 | Lantern Bridge |
+| 10:09:47 | Minute Machine |
+
+J‑eec5c2c24055 restored the original ten-minute idle timeout. The full installation above followed that test. These checks cover startup, playback and level changes. The cause of the reported flash remains unknown.
+
 ## Reproduce the camera view
 
 The [Journey](../../wflevels/lantern_bridge/timeline.py) returns to its front pose four times per quarter-hour. Between 08:15 and 08:30 the first eight seconds are held, followed by four 223-second laps. This puts the front pose at 08:18:51 Bangkok time, near the initial report. The actual incident time is uncertain. The corresponding pass in the next quarter is 08:33:51. Also check the approach over the near bank and the departure toward the bridge.

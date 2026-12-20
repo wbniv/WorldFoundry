@@ -49,7 +49,7 @@ In each cycle, two steps preceded the first scene draw, then three steps rendere
 
 Removing the swaps exposed a desktop shutdown race. A first-step quit could clear the REST server pointer while the listener thread was starting. [Listener startup](../../engine/stubs/rest_api.cc#L311) now waits for a successful start or bind failure. Five consecutive first-step quits exited cleanly. The Android screensaver builds disable this server.
 
-All four Linux shutdown and presentation tests passed in Release and in the debug build with ASan and UBSan. A separate menu → level → menu run produced 19 clears, each followed by one swap. The Android screensaver native library linked for both `armeabi-v7a` and `arm64-v8a`. The patched build has yet to be tested on Cast1.
+All four Linux shutdown and presentation tests passed in Release and in the debug build with ASan and UBSan. A separate menu → level → menu run produced 19 clears, each followed by one swap. The Android screensaver native library linked for both `armeabi-v7a` and `arm64-v8a`. [Cast1 verification](../diagnostics/lantern-bridge-2026-12-20/README.md#presentation-fix-on-cast1) covered startup and playback with the full APK and three automatic transitions with a two-level package using the same native libraries.
 
 ## Other checks
 
