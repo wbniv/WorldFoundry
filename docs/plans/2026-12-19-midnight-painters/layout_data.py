@@ -57,6 +57,7 @@ def gate(site):
 
 # Core clock house plus painted doorways in low side wings.
 clock = [5, 6.3, 6.5, 4.6, 7.9, 0, 'clock']
+spire = dict(eave=8.5, bend=10, tip=25.0, base=2.3, neck=1.2, centre_y=5.13)
 wings = [(x, 5.3, 2.8, 2.6, 2.6, 0, 'wing') for x in (-.05, 10.05)]
 bays = [(x, 3.86) for x in (-.72, .62, 9.38, 10.72)]
 dial, radius, hatch = [5, 3.95, 4.33], 1.5, [5, 3.94, 6.55]
@@ -132,7 +133,7 @@ groups = [
     (-58,-19,9.3),(-40,21,9.2),(55,18,9.3),(57,42,8.7),
     (-16,-17,7.3),(27,53,9.4),(-33,82,8.5),(23,-30,8)
 ]
-eye, aim = (0,-12,3.32), (0,4,3.3)
+eye, aim = (0,-20,3.32), (0,4,10.05)
 views = {
     'Show': [eye, aim],
     'Café': [(-9.15, -.48, 1.71),(-3.5,1.92,2.08)],
@@ -146,7 +147,7 @@ route = [eye,(5,-10,6.2),(11,-6,12),(21,1,13),(38,2,14),(52,-6,13),
          (60,-20,13),(33,-25,14),(28,-1,15),(38,23,22),(52,41,24),
          (34,59,24),(9,69,23),(-19,54,22),(-13,37,21),views['Ridge'][0],
          (-13,20,14),(-33,13,16),(-53,-4,14),(-56,-31,14),(-39,-40,15),
-         (-24,-21,13),(-14,-11,9),(-8,-12,6.4),(-4,-12,3.32),eye]
+         (-24,-21,13),(-14,-11,9),(-8,-12,6.4),(-2,-12,3.9),eye]
 
 def ground(y):
     return max(0, min(y,village[3])-rise_start)*grade
@@ -157,7 +158,7 @@ def seg_distance(pt, a, b):
     return math.hypot(*(x-t*y for x,y in zip(u,v)))
 
 def building_sites():
-    return [(x,y,math.hypot(w,d)/2,h) for x,y,w,d,h,*_ in houses+[clock,cafe]+wings]
+    return [(x,y,math.hypot(w,d)/2,spire["tip"] if kind=="clock" else h) for x,y,w,d,h,_,kind in houses+[clock,cafe]+wings]
 
 def cypress_sites():
     sites=[]
@@ -245,5 +246,5 @@ if __name__=='__main__':
     (HERE/'cypresses.inc').write_text(
         f'TYPEENTRYINT32(Cypresses,,{cfg["min"]},{cfg["max"]},{cfg["default"]},"",'
         'SHOW_AS_SLIDER|SHOW_AS_LIVE,"Number of cypress trees along the lanes and fields")\n')
-    names='village cafe tables terrace drives cypresses settings bounds rise_start grade houses clock wings bays dial radius hatch marks stacks roads trees views route'
+    names='village cafe tables terrace drives cypresses settings bounds rise_start grade houses clock spire wings bays dial radius hatch marks stacks roads trees views route'
     (HERE/'layout.json').write_text(json.dumps({key:globals()[key] for key in names.split()},indent=1)+'\n')

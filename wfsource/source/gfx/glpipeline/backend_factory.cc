@@ -169,6 +169,9 @@ public:
     void SetAlphaCutout(bool e) override { _state.cutout=e; _backend.SetAlphaCutout(e); }
     void SetTextureModulation(bool e) override
     { _state.textureModulation=e; _backend.SetTextureModulation(e); }
+    bool SupportsPaintedSky() const override { return _backend.SupportsPaintedSky(); }
+    void SetPaintedSky(float hour, float relief, float stars) override
+    { _backend.SetPaintedSky(hour, relief, stars); }
     void SetMaterialShader(const wfshader::Binding& shader) override
     { _state.shader = shader; _backend.SetMaterialShader(shader); }
     bool ReloadMaterialShader(const std::string& code, const std::string& v,

@@ -174,11 +174,37 @@ def script(ix, fields):
     out += tod.choice_word("mc", who, fields[tod.FIELD]) + tod.seconds_word(
         "mc", "mc-hr mc@ 3600 * mc-mi mc@ 60 * + mc-sc mc@ +"
     )
-    out += day_night.sky_forth("mc-sky", "mc", ix, "PaintSky", LIGHTS, L.SKY)
     out += camera_words(ix) + cast(ix)
 
     def setting(label, default):
         return f"{who} {fields[label]} property@ if else drop {default} then"
+
+    night, day, stars, oil = L.SKY
+    # Mailboxes 573..575 are the SKYI hour, strength and night-star weight.
+    # The engine writes capability 576 once. A prelit backend leaves it zero.
+    out += [
+        ": mc-sky",
+        "mc-look-sod mc-s mc!",
+        f"mc-s mc@ {day_night.DAWN:g} - 3600 / mc-sm 1 mc-s mc@ {day_night.DUSK:g} - 3600 / mc-sm - * mc-f mc!",
+        "mc-f mc@ 1 mc-f mc@ - * 4 * mc-w mc!",
+        "mc-s mc@ 3600 / 573 mc!",
+        f"{setting('Sky relief', 20)} 100 / 574 mc!",
+        "1 mc-s mc@ 18000 - 1800 / mc-sm - mc-s mc@ 66600 - 1800 / mc-sm +",
+        f"{setting('Night stars', 1)} * 575 mc!",
+        f"576 mc@ {setting('Painted sky', 1)} * {oil} mc!",
+        f"{oil} mc@ if 0 {night} mc! 0 {day} mc! 0 {stars} mc! else",
+        f"mc-f mc@ .999 < if 1 else 0 then {night} mc!",
+        f"mc-f mc@ .001 > if 1 else 0 then {day} mc!",
+        f"575 mc@ 0 > if 1 else 0 then {stars} mc!",
+        f"mc-f mc@ 3051 {ix['PaintSkyDay']} write-actor-mailbox",
+        f"575 mc@ 3051 {ix['PaintSkyStars']} write-actor-mailbox then",
+    ]
+    for actor, dark, bright, warm in LIGHTS:
+        for cell, a, b, c in zip(day_night.RGB, dark, bright, warm):
+            out.append(
+                f"{a} mc-f mc@ {b - a:.4f} * + mc-w mc@ {c} * + {cell} {ix[actor]} write-actor-mailbox"
+            )
+    out.append(";")
 
     out += [": mc-visible > if 1 else 0 then ;", ": mc-density"]
     for label, count, start, default in [

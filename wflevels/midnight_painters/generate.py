@@ -18,7 +18,7 @@ import timeline as tl  # noqa: E402
 import relief  # noqa: E402
 import director  # noqa: E402
 from scene import build  # noqa: E402
-import sky_dome
+import painted_sky
 from materials import SWATCHES, paint_uv, SIZE, material_for, pixels, uv_material  # noqa: E402
 import wf_blender  # noqa: E402
 import wf_core  # noqa: E402
@@ -168,37 +168,13 @@ for key, (strength, gloss, roughness) in relief.ACCENTS.items():
     accents[key] = mat
 
 
-sky_dome.build(
-    ROOT,
-    HERE,
-    "textures/day.png",
-    "PaintSky",
-    L.SKY,
-    radius=80,
-    centre_z=0,
-    height=42,
-    horizon_v=0.80,
-)
-# Keep the shared matte layers, opacity curves and lighting. The stars have
-# their own painted map because tinting the day clouds cannot reveal them.
-night = bpy.data.images["PaintSkyNight"]
-source = bpy.data.images.load(str(HERE / "textures/night.png"))
-night.scale(2048, 512)
-source.scale(*night.size)
-rgba = np.empty(night.size[0] * night.size[1] * 4, dtype=np.float32)
-source.pixels.foreach_get(rgba)
-night.pixels.foreach_set(
-    sky_dome._seamless(rgba.reshape(night.size[1], night.size[0], 4)).ravel()
-)
+painted_sky.build(ROOT, HERE, L.SKY)
+# Preserve the original painting on the four joined canvases.
+night = bpy.data.images.load(str(HERE / "textures/night.png"))
+night.scale(512, 128)
+night.filepath_raw = str(HERE / "canvas.tga")
+night.file_format = "TARGA_RAW"
 night.save()
-# Frame the cluster between the two eddies behind the tower. Rotate the
-# matte geometry only, keeping the painter panels on the same original UVs.
-from mathutils import Matrix
-
-bpy.data.objects["PaintSkyNight"].data.transform(
-    Matrix.Rotation(-0.19 * math.tau, 4, "Z")
-)
-
 picture = glow.copy()
 picture.name = "JoinedNight"
 next(n for n in picture.node_tree.nodes if n.type == "TEX_IMAGE").image = night

@@ -108,8 +108,8 @@ def gable_roof(m, cx, cy, z0, w, d, rh, rot, key, end_key=None, front_gable=Fals
     for side in (-1, 1):
         u, v, b = P(0, side * (d / 2 + o), z0 - 0.062)
         box(m, u, v, b, w + 2 * o, 0.075, 0.085, rot, "ink")
-    m.poly([P(x0, y0, z0), P(x1, y0, z0), P(x1, 0, zr), P(x0, 0, zr)], key)
-    m.poly([P(x1, y1, z0), P(x0, y1, z0), P(x0, 0, zr), P(x1, 0, zr)], key)
+    m.poly([P(eave, y0, z0), P(x1, y0, z0), P(x1, 0, zr), P(eave, 0, zr)], key)
+    m.poly([P(x1, y1, z0), P(eave, y1, z0), P(eave, 0, zr), P(x1, 0, zr)], key)
     m.poly(
         [P(-w / 2, d / 2, z0), P(-w / 2, -d / 2, z0), P(-w / 2, 0, zr)], end_key or key
     )
@@ -193,6 +193,66 @@ def landscape(s):
     s.add("Roads", m)
 
 
+def steeple(m, x):
+    """Project the face just clear of the gable, behind the dial and owl."""
+    sp = D.spire
+    y, w = sp["centre_y"], sp["base"]
+    front = y - w / 2
+    box(m, x, y, 2.28, 3.9, w, 3.74, 0, "stucco")
+    box(m, x, y + 0.004, 6.02, w, w, sp["eave"] - 6.02, 0, "stucco")
+    for side in (-1, 1):
+        box(m, x + side * 1.88, front, 2.28, 0.12, 0.09, 3.74, 0, "ivory")
+        # Sloping shoulders carry the broad clock face into the belfry.
+        a, b = side * 1.95, side * w / 2
+        m.poly(
+            [(x + a, front, 6.02), (x + b, front, 6.02), (x + b, front, 6.88)][::-side],
+            "stucco",
+        )
+        m.poly(
+            [
+                (x + a, front, 6.02),
+                (x + a, front + w, 6.02),
+                (x + b, front + w, 6.88),
+                (x + b, front, 6.88),
+            ][::side],
+            "shingle",
+        )
+    for turn in range(4):
+        P = _turn(x, y + 0.004, turn * 90)
+        for u in (-0.39, 0.39):
+            v = -w / 2 - 0.018
+            arch = [P(u - 0.21, v, 7.41), P(u + 0.21, v, 7.41)]
+            for i in range(9):
+                t = math.pi * i / 8
+                arch.append(P(u + 0.21 * math.cos(t), v, 8.01 + 0.24 * math.sin(t)))
+            m.poly(arch, "ink")
+    box(m, x, y, 8.34, 2.48, 2.48, 0.16, 0, "ink")
+
+    def ring(width, z):
+        r = width / 2
+        return [
+            (x + a * r, y + b * r, z)
+            for a, b in (
+                (-0.65, -1),
+                (0.65, -1),
+                (1, -0.65),
+                (1, 0.65),
+                (0.65, 1),
+                (-0.65, 1),
+                (-1, 0.65),
+                (-1, -0.65),
+            )
+        ]
+
+    base, bend = ring(w, sp["eave"]), ring(sp["neck"], sp["bend"])
+    for i, pigment in enumerate(
+        ("slate", "blue", "ink", "slate", "blue", "lake", "slate", "sky")
+    ):
+        j = (i + 1) % 8
+        m.poly([base[i], base[j], bend[j], bend[i]], pigment)
+        m.poly([bend[i], bend[j], (x, y, sp["tip"])], pigment)
+
+
 def house(s, site, name, cell=1):
     x, y, w, d, h, a, kind = site
     m = Mesh()
@@ -214,6 +274,9 @@ def house(s, site, name, cell=1):
         wall,
         front_gable=kind == "clock",
     )
+
+    if kind == "clock":
+        steeple(m, x)
 
     def detail(u, v, b, W, D, H, c):
         box(m, *P(u, v, z + b), W, D, H, a, c)

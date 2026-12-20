@@ -23,7 +23,7 @@ REVIEW["Detail"] = (-49, -27, 1.75, -49, -22, 1.6)
 LAPS_PER_QUARTER, LAP_EASE = 4, 0.08
 HOLD_HOUR, HOLD_QUARTER = 24, 8
 VIEW_MAILBOX = 690
-SKY = (570, 571, 572)
+SKY = (570, 571, 572, 577)  # Night, Day, Stars, SKYI
 TREES, HOUSES, WHEAT = 400, 500, 530
 # Track successive farms around the plain and come back to the painters.
 targets = [

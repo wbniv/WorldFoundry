@@ -258,7 +258,13 @@ Level::RenderMeshMattes()
 		return;
 	RendererBackend& backend = RendererBackendGet();
 	const Vector3 eye = _camera->GetRenderCamera().GetPosition()[3];
-	backend.SetMattePass(true);
+	if (_paintedSky) {
+        // The director derives all three inputs from the effective time of day.
+        backend.SetPaintedSky(_mailboxes.ReadMailbox(573).AsFloat(),
+                              _mailboxes.ReadMailbox(574).AsFloat(),
+                              _mailboxes.ReadMailbox(575).AsFloat());
+    }
+    backend.SetMattePass(true);
 	for(Actor* matte : _meshMattes)
 	{
 		if(!matte->isVisible())
@@ -1089,7 +1095,11 @@ Level::Level
 	wfview::levelSettings()=view;const auto& overrides=wfview::argumentOverrides();
 	wfview::source()=(overrides.authoredAspect>=0.0f||overrides.maximumAspect>=0.0f)?"argument":(authoredFound||maximumFound)?"level":"default";
 	if(const auto* settings=_runtimeProperties.schema("LevelRenderSettings"))applyStainedGlassLight(*settings);
-	wfglobals::applyAtLoad(_runtimeProperties);   // Show framerate and the other global settings
+	if (_runtimeProperties.schema("MidnightPaintersSettings")) {
+        _paintedSky = RendererBackendGet().SupportsPaintedSky();
+        _mailboxes.WriteMailbox(576, Scalar(_paintedSky ? 1 : 0, 0));
+    }
+    wfglobals::applyAtLoad(_runtimeProperties);   // Show framerate and the other global settings
 	wfoptions::registerRuntimeOptions(_runtimeProperties);
 
 	if ( !_camera )

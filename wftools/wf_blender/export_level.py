@@ -517,7 +517,7 @@ def _packed_texture_writes(objects, directory: str):
             image = _material_image(mat)
             if image is not None and image.packed_file:
                 used[image.name_full] = image
-            if mat is not None and mat.get('wf_shader') == 'IMPA':
+            if mat is not None and mat.get('wf_shader') in ('IMPA', 'SKYI'):
                 companion_files.add(str(mat.get('wf_relief', '')))
             if mat is not None and mat.get('wf_texture_palette', False):
                 companion_files.add(str(mat.get('wf_palette_texture', '')))

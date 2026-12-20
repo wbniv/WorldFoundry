@@ -175,12 +175,37 @@ static const char* kFS =
     "out vec4 frag;\n"
     "uniform sampler2D u_tex;\n"
     "\n"
-    "#ifdef WF_IMPASTO\n"
-    "in vec3 v_paintEye, v_paintNormal;\n"
-    "uniform vec3 u_light_dir[3], u_light_color[3];\n"
+    "\n"
+    "#if defined(WF_SKYI) || defined(WF_IMPASTO)\n"
     "uniform vec3 u_impasto;\n"
     "uniform sampler2D u_relief;\n"
     "uniform vec4 u_reliefUV;\n"
+    "vec2 slopes(vec3 data) { return (255.0 * data.xy - 128.0) / 120.0; }\n"
+    "#endif\n"
+    "#ifdef WF_SKYI\n"
+    "uniform vec3 u_middleBlue;\n"
+    "vec3 paintedSky(vec3 pigment) {\n"
+    "    vec2 uv = v_uv * u_reliefUV.xy + u_reliefUV.zw;\n"
+    "    vec3 data = texture(u_relief, uv).rgb;\n"
+    "    vec2 pixel = uv * vec2(textureSize(u_relief, 0));\n"
+    "    float fade = 1.0 - smoothstep(1.5, 6.0, max(length(dFdx(pixel)),length(dFdy(pixel))));\n"
+    "    // Light is anchored in panorama coordinates. The camera never moves the glint.\n"
+    "    float a = u_impasto.x * 0.26179939;\n"
+    "    vec2 light = vec2(cos(a), -0.7 + 0.25*sin(a));\n"
+    "    float raised = dot(slopes(data),normalize(light))*fade*u_impasto.y;\n"
+    "    vec3 blue = u_middleBlue * (0.42 + 1.25*pigment.r);\n"
+    "    blue += vec3(0.63,0.65,0.56)*smoothstep(0.46,1.0,pigment.r);\n"
+    "    blue += vec3(-0.02,0.05,0.09)*(pigment.b-pigment.r);\n"
+    "    blue += raised * vec3(0.68,0.83,0.95);\n"
+    "    // The B channel is exclusively night paint, including the surrounding rings.\n"
+    "    float mask = min(data.b * 255.0/248.0, 1.0);\n"
+    "    vec3 gold = mix(vec3(0.96,0.65,0.16),vec3(1.0,0.99,0.78),smoothstep(0.55,1.0,mask));\n"
+    "    return mix(blue,gold,mask*u_impasto.z);\n"
+    "}\n"
+    "#endif\n"
+    "#ifdef WF_IMPASTO\n"
+    "in vec3 v_paintEye, v_paintNormal;\n"
+    "uniform vec3 u_light_dir[3], u_light_color[3];\n"
     "\n"
     "vec3 impasto(vec3 albedo) {\n"
     "    vec2 uv = v_uv * u_reliefUV.xy + u_reliefUV.zw;\n"
@@ -202,7 +227,7 @@ static const char* kFS =
     "    if (min(dot(T,T), dot(B,B)) < 1e-24) return vec3(0.0);\n"
     "    vec3 data = textureGrad(u_relief, uv, dx, dy).rgb;\n"
     "    // Linear RGB555 expands by shifting left three bits. 128 is neutral.\n"
-    "    vec2 slope = (255.0 * data.xy - 128.0) / 120.0;\n"
+    "    vec2 slope = slopes(data);\n"
     "    vec3 raised = normalize(N + amount * 1.7 * (normalize(T) * slope.x + normalize(B) * slope.y));\n"
     "    vec3 V = normalize(-v_paintEye);\n"
     "    vec3 delta = vec3(0.0);\n"
@@ -285,6 +310,9 @@ static const char* kFS =
     "        vec3 albedo = v_palette_dark.a > 0.5 ? mix(v_palette_dark.rgb, v_palette_light, clamp((texel.r - 0.08) / 0.85, 0.0, 1.0)) : ((WF_TEX_MODE & 2) != 0 ? texel.rgb * v_color : mix(v_color, texel.rgb, is_white));\n"
     "#endif\n"
     "        c = vec4(albedo * WF_LIT, 1.0);\n"
+    "#ifdef WF_SKYI\n"
+    "        c = vec4(paintedSky(texel.rgb), 1.0);\n"
+    "#endif\n"
     "#ifdef WF_IMPASTO\n"
     "        c.rgb += impasto(albedo) * is_white;\n"
     "#endif\n"
@@ -610,6 +638,33 @@ public:
         Flush();
         _mipmapped = enabled;
     }
+#if defined(__LINUX__) && !defined(__ANDROID__) && !defined(__EMSCRIPTEN__)
+    bool SupportsPaintedSky() const override { return true; }
+    void SetPaintedSky(float hour, float relief, float stars) override
+    {
+        Flush();
+        _skyHour = std::clamp(hour,0.f,24.f);
+        _skyRelief = std::clamp(relief,0.f,1.f);
+        _skyStars = std::clamp(stars,0.f,1.f);
+        // Interpolate once per frame in linear light, including the midnight seam.
+        struct Key { float h; int rgb[3]; };
+        static constexpr Key keys[] = {
+            {0,{20,38,91}}, {5,{20,38,91}}, {5.5,{37,62,128}},
+            {6.25,{100,154,198}}, {12,{67,143,202}}, {17.5,{56,107,171}},
+            {18.1,{48,73,134}}, {18.5,{32,55,110}}, {19,{20,38,91}}, {24,{20,38,91}}
+        };
+        const Key* b = keys+1;
+        while (b->h < _skyHour) ++b;
+        const Key& a = *(b-1);
+        float t = (_skyHour-a.h)/(b->h-a.h);
+        t = t*t*(3.f-2.f*t);
+        for (int i=0; i<3; ++i) {
+            float x = std::pow(a.rgb[i]/255.f,2.2f);
+            float y = std::pow(b->rgb[i]/255.f,2.2f);
+            _middleBlue[i] = std::pow(x+(y-x)*t,1.f/2.2f);
+        }
+    }
+#endif
     void SetMaterialShader(const wfshader::Binding& shader) override
     {
         if (shader.code == wfshader::STND && _shader.code == wfshader::STND) return;
@@ -1157,7 +1212,7 @@ public:
         _prog        = 0;
         _opaqueProg = 0;
         _opaqueTexProg = 0;
-        _impastoProg = _noPaletteProg = 0;
+        _skyProg = _impastoProg = _noPaletteProg = 0;
         _indexedPaletteTexture = 0;
         _indexedPaletteRevision = 0;
         _uniforms = ProgramUniforms{};
@@ -1398,7 +1453,7 @@ private:
     GLuint _prog     = 0;
     struct ProgramUniforms
     {
-        GLint impasto=-1, relief=-1, reliefUV=-1;
+        GLint middleBlue=-1, impasto=-1, relief=-1, reliefUV=-1;
         GLint mvp=-1, mv=-1, tex=-1, useTex=-1, alphaCutout=-1;
         GLint indexed=-1, indexPalette=-1;
         GLint lighting=-1, compact=-1, ambient=-1, lightDir=-1, lightColor=-1;
@@ -1414,6 +1469,9 @@ private:
     // PrepareNoPaletteProgram when the level opts in); levels whose eligible
     // batches all carry palette geometry never create it.
     GLuint _noPaletteProg = 0;
+    GLuint _skyProg = 0;
+    ProgramUniforms _skyUniforms;
+    float _skyHour=0, _skyRelief=0, _skyStars=0, _middleBlue[3]={};
     GLuint _impastoProg = 0;
     ProgramUniforms _impastoUniforms;
     wfshader::Binding _shader;
@@ -1516,6 +1574,7 @@ private:
         uniforms.absorb     = glGetUniformLocation(program, "u_absorb");
         uniforms.toonBands  = glGetUniformLocation(program, "u_toon_bands");
         uniforms.caustic    = glGetUniformLocation(program, "u_caustic");
+        uniforms.middleBlue = glGetUniformLocation(program, "u_middleBlue");
         uniforms.impasto = glGetUniformLocation(program, "u_impasto");
         uniforms.relief = glGetUniformLocation(program, "u_relief");
         uniforms.reliefUV = glGetUniformLocation(program, "u_reliefUV");
@@ -1680,7 +1739,15 @@ private:
             if (!warned) std::fprintf(stderr,"IMPA unavailable for this backend, style or pass, using STND\n");
             warned = true;
         }
-        if (paint)
+        const bool sky = _shader.code == wfshader::SKYI && _shader.relief &&
+                         SupportsPaintedSky() && _mattePass && opaqueTex && !_indexedPaletteEnabled;
+        if (sky) {
+            if (!_skyProg) {
+                _skyProg = LinkBuiltinProgram("#define WF_OPAQUE 1\n#define WF_TEX_MODE 1\n#define WF_NO_PALETTE 1\n#define WF_SKYI 1\n");
+                _skyUniforms = FetchUniformLocations(_skyProg);
+            }
+        }
+        else if (paint)
         {
             if (!_impastoProg)
             {
@@ -1707,13 +1774,16 @@ private:
                 wf_profile::count(wf_profile::MixedPaletteDraws);
         }
         else if (opaque) InitOpaqueProgram();
-        glUseProgram(paint ? _impastoProg : noPalette ? _noPaletteProg : opaqueTex ? _opaqueTexProg : opaque ? _opaqueProg : _prog);
-        const ProgramUniforms& uniforms = paint ? _impastoUniforms
+        glUseProgram(sky ? _skyProg : paint ? _impastoProg : noPalette ? _noPaletteProg : opaqueTex ? _opaqueTexProg : opaque ? _opaqueProg : _prog);
+        const ProgramUniforms& uniforms = sky ? _skyUniforms : paint ? _impastoUniforms
                                         : noPalette ? _noPaletteUniforms
                                         : opaqueTex ? _opaqueTexUniforms
                                         : opaque ? _opaqueUniforms : _uniforms;
-        if (paint) {
-            glUniform3f(uniforms.impasto, _shader.strength, _shader.gloss, _shader.roughness);
+        if (sky || paint) {
+            if (sky) {
+                glUniform3fv(uniforms.middleBlue,1,_middleBlue);
+                glUniform3f(uniforms.impasto,_skyHour,_skyRelief*_shader.strength,_skyStars);
+            } else glUniform3f(uniforms.impasto, _shader.strength, _shader.gloss, _shader.roughness);
             glUniform4f(uniforms.reliefUV, _shader.scaleU, _shader.scaleV, _shader.offsetU, _shader.offsetV);
             glActiveTexture(GL_TEXTURE2);
             _shader.relief->SetGLTexture();

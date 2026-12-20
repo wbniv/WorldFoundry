@@ -39,6 +39,28 @@ def shots():
         ("journey", (10, 2, 0)),
     ]:
         out[name] = dict(view=1 if name in ("day", "dusk") else 0, clock=clock)
+    for key, h, m in [
+        ("midnight", 0, 0),
+        ("first", 5, 0),
+        ("sunrise", 5, 30),
+        ("dawn", 6, 15),
+        ("midday", 12, 0),
+        ("evening", 17, 30),
+        ("twilight", 18, 6),
+        ("sunset", 18, 30),
+        ("bluehour", 18, 45),
+        ("night", 19, 0),
+        ("late", 23, 0),
+    ]:
+        out[key] = dict(view=1, clock=(h, m, 0))
+    for key, prop, value, h in [
+        ("nostars", "Night stars", 0, 23),
+        ("flat", "Sky relief", 0, 23),
+        ("fallback", "Painted sky", 0, 23),
+        ("daynostars", "Night stars", 0, 12),
+        ("fallbackday", "Painted sky", 0, 12),
+    ]:
+        out[key] = dict(view=1, clock=(h, 0, 0), setting=f"{prop}={value}")
     return out
 
 
@@ -69,6 +91,8 @@ def run(engine, name, spec, out, port, indices, level):
         "--debug-port",
         str(port),
     ]
+    if "setting" in spec:
+        cmd.append("--property=MidnightPaintersSettings." + spec["setting"])
     cam = indices["Camera"]
     with path.with_suffix(".log").open("w") as log:
         proc = subprocess.Popen(

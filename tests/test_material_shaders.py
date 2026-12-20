@@ -93,3 +93,16 @@ def test_both_readers_reject_invalid_records(decoder):
 def test_incompatible_materials(flags,opacity):
     with pytest.raises(ValueError,match='panel MSHD slot 0'):
         sh.encode([(paint(.5)[0],flags,'base.tga',opacity)],chunk,'panel')
+
+
+def test_sky_requires_prelit_and_keeps_pigment_at_zero_relief(decoder):
+    sky = {'wf_shader': 'SKYI', 'wf_relief': 'skymarks.tga', 'wf_STRN': 0}
+    data = sh.encode([(sky, 6, 'blue.tga', 1)], chunk, 'dome')[8:]
+    mat = dict(flags=6, tex='blue.tga')
+    sh.decode(data, [mat], 'dome')
+    assert mat['shader']['wf_shader'] == 'SKYI'
+    assert mat['shader']['wf_STRN'] == 0
+    assert decoder(data, 1).returncode == 0
+    for flags, alpha in [(2, 1), (6, .6), (6 | 16, 1)]:
+        with pytest.raises(ValueError):
+            sh.encode([(sky, flags, 'blue.tga', alpha)], chunk, 'dome')

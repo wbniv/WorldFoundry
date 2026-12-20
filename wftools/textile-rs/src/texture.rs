@@ -57,7 +57,7 @@ fn relief_maps(mut slots: &[u8]) -> Option<Vec<String>> {
     while !slots.is_empty() {
         let (shader, mut inputs) = take(&mut slots)?;
         if shader == b"STND" && inputs.is_empty() { continue; }
-        if shader != b"IMPA" { return None; }
+        if shader != b"IMPA" && shader != b"SKYI" { return None; }
         let mut relief = None;
         while !inputs.is_empty() {
             let (tag, value) = take(&mut inputs)?;

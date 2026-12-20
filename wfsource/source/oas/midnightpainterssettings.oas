@@ -5,6 +5,9 @@ TYPEHEADER(Midnight Painters Settings,MidnightPaintersSettings)
     TYPEENTRYINT32(Houses,,0,24,12,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Two cottages and one farmhouse per group")
     TYPEENTRYINT32(Cypresses,,0,96,64,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Number of cypress trees along the lanes and fields")
     TYPEENTRYINT32(Haystacks,,0,2,2,"Bare|Sparse|Full",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Harvest stacks in the fields")
+    TYPEENTRYINT32(Painted sky,,0,1,1,"Prelit|Impasto",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Choose prelit layers or the desktop painted sky")
+    TYPEENTRYINT32(Sky relief,,0,100,20,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Raised paint on the sky currents")
+    TYPEENTRYINT32(Night stars,,0,1,1,"Off|On",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Painted stars and halos after dusk")
     PROPERTY_SHEET_FOOTER
     @include clocktime.inc
     @include global_settings.inc

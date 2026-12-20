@@ -28,7 +28,7 @@ inline bool decode(const unsigned char* p, size_t bytes, size_t count,
         bytes -= length+8;
         if (slot.code == STND) {
             if (length) return false;
-        } else if (slot.code == IMPA) {
+        } else if (slot.code == IMPA || slot.code == SKYI) {
             unsigned seen = 0;
             while (length) {
                 if (length < 8) return false;

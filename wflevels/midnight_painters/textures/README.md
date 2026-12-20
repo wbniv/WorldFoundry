@@ -16,8 +16,8 @@ The atlas is cooked at 1024 × 1024. Each UV patch leaves 3.5% of its cell unuse
 
 ![Cloud study](day.png)
 
-[Day prompt](day.txt) · The shared dome makes the 1024 × 256 day texture and a 512 × 256 twilight tint. Review the horizon in the lane and from the terrace.
+[Day prompt](day.txt) · Original daylight reference. The [current sky](../painted_sky.py) generates its own starless pigment, slope field and separate halo mask.
 
 ![Star field](night.png)
 
-[Night prompt](night.txt) · The separate 2048 × 512 night painting wraps around the dome. A rotation of the sky geometry frames the stars above the cypresses. The four canvases reuse adjacent sections of the same map. Their borders, hands, dial and moving star use a separate 512 × 512 palette for legibility.
+[Night prompt](night.txt) · The four canvases use adjacent sections of this painting at 512 × 128. Sky colour and star visibility leave this artwork unchanged. Their borders, hands, dial and moving star use a separate 512 × 512 palette for legibility.

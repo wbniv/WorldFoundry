@@ -139,9 +139,37 @@ def check_director(tmp_path, monkeypatch):
         set_field("Camera motion", 1)
         set_field("Time of day", 4)
         p = sample(10, 8, 0)
-        assert p["Camera", "Y_POS"] == layout.FRONT[1]
+        assert p["Camera", "Y_POS"] == pytest.approx(layout.FRONT[1])
         assert cell(layout.SKY[0]) == 1
         assert p["HandMinute", "ROTATION_B"] == pytest.approx(8 / 60)
+        # The matte follows the time override, not the displayed hand positions.
+        assert cell(573) == 23 and cell(575) == 1
+        set_field("Time of day", 0)
+        for h, m, s, weight in [
+            (5, 0, 0, 1),
+            (5, 15, 0, 0.5),
+            (5, 30, 0, 0),
+            (12, 0, 0, 0),
+            (18, 29, 59, 0),
+            (18, 30, 0, 0),
+            (18, 45, 0, 0.5),
+            (19, 0, 0, 1),
+            (23, 59, 59, 1),
+            (0, 0, 0, 1),
+        ]:
+            sample(h, m, s)
+            assert cell(575) == pytest.approx(weight, abs=1e-4)
+            assert cell(573) == pytest.approx(h + m / 60 + s / 3600, abs=1e-4)
+            assert cell(layout.SKY[2]) == int(weight > 0)
+        for preset, expected in enumerate([6.25, 12, 18.1, 23], 1):
+            set_field("Time of day", preset)
+            sample(3, 0, 0)
+            assert cell(573) == pytest.approx(expected)
+            assert cell(575) == int(preset == 4)
+        set_field("Night stars", 0)
+        set_field("Sky relief", 75)
+        sample(1, 0, 0)
+        assert cell(575) == 0 and cell(574) == pytest.approx(0.75)
     finally:
         host.close()
 
@@ -156,6 +184,22 @@ def test_painted_sites():
         models = scene.build().models
         assert len([k for k in models if k.startswith("Cypress")]) == 96
         assert len([k for k in models if k.startswith("House")]) == 24
+        tower, origin, _ = models["Square0"]
+        points = [
+            (x + origin[0], y + origin[1], z + origin[2]) for x, y, z in tower.vertices
+        ]
+        assert max(p[2] for p in points) == 25.0
+        for height, width in [(10, 1.2), (25.0, 0)]:
+            xs = [x for x, y, z in points if z == height]
+            assert max(xs) - min(xs) == pytest.approx(width)
+        # Check both endpoints in the held shot, with at least 5% sky above.
+        import math
+
+        ex, ey, ez, _, ay, az = layout.FRONT
+        pitch = math.atan2(az - ez, ay - ey)
+        for y, z in [(layout.D.spire["centre_y"], 25.0), (-0.8, 0)]:
+            angle = math.atan2(z - ez, y - ey) - pitch
+            assert abs(math.tan(angle)) < 0.9 * math.tan(math.radians(layout.FOV_V / 2))
         selected = {
             name
             for name, (mesh, _, _) in models.items()
@@ -202,3 +246,18 @@ def test_relief_matches_pigment_uvs():
             assert patch[:, :, :2].std() > 0.01
         else:
             assert np.allclose(patch, (128 / 255, 128 / 255, 0))
+
+
+def test_painted_sky_separates_stars_from_strokes(monkeypatch):
+    monkeypatch.syspath_prepend(str(HERE))
+    sky = level_modules.load("midnight_painters", "painted_sky")
+    pigment = sky.currents(512)
+    data = sky.companion(pigment)
+    assert data.shape == (64, 256, 3)
+    assert np.isfinite(data).all()
+    assert 0 < np.count_nonzero(data[:, :, 2]) < data[:, :, 2].size // 3
+    monkeypatch.setattr(sky, "STARS", ())
+    starless = sky.companion(pigment)
+    assert not starless[:, :, 2].any()
+    np.testing.assert_array_equal(data[:, :, :2], starless[:, :, :2])
+    np.testing.assert_array_equal(pigment, sky.currents(512))

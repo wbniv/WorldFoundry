@@ -188,6 +188,16 @@ function build(){
   L.houses.slice(0,count()).forEach((site,i)=>{id=site[6]==='farm'?8:0;building(site,i)})
   id=0
   building(L.clock,1);L.wings.forEach(building)
+  const sp=L.spire, sx=L.clock[0], sy=sp.centre_y
+  box(sx,sy,4,3.9,2.3,2.05,0xc2c5c3)
+  box(sx,sy,6,sp.base,sp.base,sp.eave-6,0xc2c5c3)
+  const ring=(w,z)=>[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>[sx+a*w/2,sy+b*w/2,z])
+  const low=ring(sp.base,sp.eave), neck=ring(sp.neck,sp.bend)
+  for(let i=0;i<4;i++){
+    const j=(i+1)%4, shade=[1,.55,.73,1.14][i]
+    face([low[i],low[j],neck[j],neck[i]],0x476594,shade)
+    face([neck[i],neck[j],[sx,sy,sp.tip]],0x516e9a,shade)
+  }
   for(const [x,y] of L.bays)rect(x,y,0,.9,1.84,0x354268)
   const [cx,cy,cz]=L.dial
   id=1;circle(cx,cy,cz,L.radius,0xffdf6a)

@@ -72,7 +72,13 @@ PY
 
 See [the bridge implementation](../../engine/stubs/debug_server.cc), [Python client](../../tests/debug_bridge_client.py) and [reload regression tests](../../tests/test_phase_b.py).
 
-## Try impasto on the haystacks and café
+## Try the painted sky
+
+Run `wflevels/midnight_painters/run.sh` with the [current desktop build](../../wflevels/midnight_painters/README.md). In Level Settings select Still, then Night. Switch Painted sky between Prelit and Impasto. Vary Sky relief and toggle Night stars. Choose Day to check that stars and their halos disappear completely.
+
+The `SKYI` material uses an opaque prelit mesh matte. Its `RLF ` companion packs slopes in red and green and a star mask in blue. The material strength scales the live relief control. The Midnight Painters director writes effective hours, relief and star weight into mailboxes 573–575. The engine indicates support in 576. The prelit layers use the same camera-centred geometry and independent night timing. The scoped reload example below applies to `IMPA` only.
+
+## Try the original impasto experiment on the haystacks and café
 
 These commands assume the existing experimental worktree and its local build. Start from the main checkout. The three extra controls and the comparison captures live in that worktree.
 

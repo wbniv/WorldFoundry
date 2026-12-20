@@ -1,7 +1,7 @@
 """Material shader registry and the ordered MODL/MSHD wire format."""
 import struct
 
-SHADERS = {'STND': 'Standard', 'IMPA': 'Impasto'}
+SHADERS = {'STND': 'Standard', 'IMPA': 'Impasto', 'SKYI': 'Painted sky'}
 # DIFF is inherited from MATL. The remaining inputs are in wire order.
 RELIEF = 'RLF '
 CONTROLS = {'STRN': ('Strength', .60), 'GLOS': ('Gloss', .30), 'RGHN': ('Roughness', .80)}
@@ -45,7 +45,11 @@ def chunks(data):
         yield tag, data[begin:begin+size]
 
 
-def validate_surface(flags, texture, opacity):
+def validate_surface(flags, texture, opacity, tag='IMPA'):
+    if tag == 'SKYI':
+        if not texture or flags & 6 != 6 or flags & (16 | 32 | 64 | 128 | 2048) or opacity != 1:
+            raise ValueError('SKYI requires an opaque prelit sky texture')
+        return
     if not texture or not flags & 2 or flags & (4 | 16 | 32 | 64 | 128 | 2048) or opacity != 1:
         raise ValueError('IMPA requires a lit opaque base texture without palette or repetition')
 
@@ -60,9 +64,9 @@ def encode(slots, write, model):
             encoded.append(write(tag, b''))
             continue
         try:
-            if tag != 'IMPA':
+            if tag not in ('IMPA', 'SKYI'):
                 raise ValueError(f'unknown shader {tag!r}')
-            validate_surface(flags, tex, opacity)
+            validate_surface(flags, tex, opacity, tag)
             name = props.get('wf_relief', '').encode('ascii')
             if not 0 < len(name) < 256 or not name.decode('ascii').isprintable():
                 raise ValueError(f'invalid or missing {RELIEF!r} texture')
@@ -86,8 +90,8 @@ def decode(data, materials, model):
             if i >= len(materials):
                 raise ValueError('extra slot')
             mat = materials[i]
-            if tag == 'IMPA':
-                validate_surface(mat['flags'], mat['tex'], mat.get('opacity', 1))
+            if tag in ('IMPA', 'SKYI'):
+                validate_surface(mat['flags'], mat['tex'], mat.get('opacity', 1), tag)
                 props = {'wf_shader': tag}
                 seen = set()
                 for code, payload in chunks(body):

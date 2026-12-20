@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-20](https://github.com/wbniv/WorldFoundry/commit/227d225fc) | Plan the two-slope church spire and time-dependent painted sky for Midnight Painters |
 | [2026-12-20](https://github.com/wbniv/WorldFoundry/commit/9fe48b667) | Export FOURCC material shaders and render and reload impasto on desktop GL |
 | [2026-12-20](https://github.com/wbniv/WorldFoundry/commit/5c733a456) | Add Pier Boogie to 3D Clocks and catch coplanar village faces before export |
 | [2026-12-20](https://github.com/wbniv/WorldFoundry/commit/6129513fd) | Plan index: add the Midnight Painters plan |
@@ -149,6 +150,10 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+227d225fc	author	Will Norris
+227d225fc	added	1
+227d225fc	deleted	0
+227d225fc	files	1
 9fe48b667	author	Will Norris
 9fe48b667	added	1
 9fe48b667	deleted	0

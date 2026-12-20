@@ -2,7 +2,7 @@
 
 The standalone 3D clock follows the [Auvers plan](../../docs/plans/2026-12-19-midnight-painters.md). The [concept and catalogue](../../docs/investigations/van-gogh-clock-concept.md) explain the paintings behind the village. Version 0.2.0 uses [painted maps](textures/README.md), jointed painters and sliding owl shutters. The [renderer study](../../docs/investigations/midnight-painters-rendering.md) evaluates further work. The Android clock roster is unchanged.
 
-![The owl and the painters at ten at night](../../docs/plans/2026-12-19-midnight-painters/engine/hour.png)
+![The owl and the painters at ten at night](../../docs/plans/2026-12-20-midnight-painters-sky/hour.png)
 
 ## Run from the repository root
 
@@ -22,9 +22,22 @@ Journey makes four eased laps each quarter and holds at the clock during the sho
 
 Linux desktop GL uses the [relief bake](relief.py) for the bodies of the 37 haystacks, six cypresses framing the square and southern approach, and the café’s yellow plaster. Strength is 80%, 51% and 35% respectively. The loose straw and branch tips retain their original shading to avoid highlights along their UV seams. The terrain uses the same hay pigment as the stacks and stays flat.
 
-The 512 × 512 linear companion map fits the existing permanent texture page. Both IFF builds grew by 12,288 bytes with the new material slots and extra review camera. The dial, sky and animated figures retain their original materials.
+The 512 × 512 linear companion map fits the existing permanent texture page. Both IFF builds grew by 12,288 bytes with the new material slots and extra review camera. The dial and animated figures retain their original materials.
 
 For visual review, pass `Detail Cafe Cypresses Farm hour` after the output directory in the capture command below. Mailbox 690 value 8 selects the close haystack view. Use `--level PATH` to capture a separate reference build at the same poses.
+
+## Church and painted sky
+
+The [church elevation](../../docs/plans/2026-12-20-midnight-painters-sky.md) keeps the owl hatch and dial at their original heights. The spire narrows from 2.3 m at the 8.5 m eaves to 1.2 m at 10 m, then rises another 15 m to a single point. The front camera looks up from the southern approach. The final waypoint avoids a cypress on the way back into the hold.
+
+The [panorama generator](painted_sky.py) follows two large currents in the front view with short brushstrokes. The starless 2048 × 512 pigment and the 1024 × 256 map of slopes and star paint share their UVs. The canvas painting remains independent.
+
+- **Painted sky** selects the desktop GL material or the prelit comparison. Other backends use the prelit domes.
+- **Sky relief** sets the strength from 0 to 100, initially 20. Setting zero preserves the time palette and stars.
+- **Night stars** controls the cores and halos. They fade in from 18:30 to 19:00 and out from 05:00 to 05:30. The clock show keeps its own moving star.
+- **Time of day** selects Local, Dawn, Day, Dusk or Night independently of the clock hands. The prelit fallback follows the shared daylight fade and the same star schedule.
+
+Pass `midnight first sunrise dawn midday evening twilight sunset bluehour night late` to capture the time sequence. Compare `late` with `flat nostars fallback` and `midday` with `daynostars fallbackday`.
 
 ## Verification
 

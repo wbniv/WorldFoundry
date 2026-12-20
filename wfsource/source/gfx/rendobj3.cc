@@ -401,13 +401,13 @@ RenderObject3D::RenderObject3D(Memory& memory, binistream& input,int32 userData,
         } else {
             for (int i=0; i<materialCount; ++i) {
                 const auto& slot = slots[i];
-                if (slot.code == wfshader::STND || !slot.strength) continue;
+                if (slot.code == wfshader::STND || (slot.code == wfshader::IMPA && !slot.strength)) continue;
                 Material& mat = materials[i];
                 const auto& base = mat._texture;
                 if (!mat._texturePixelMap || base.w<2 || base.h<2 || mat.GetOpacity()!=1 ||
-                    mat.GetMaterialFlags() & (Material::TEXTURE_PALETTE | Material::TEXTURE_INDEXED |
-                        Material::LIGHTING_PRELIT | Material::TEXTURE_MODULATE | Material::ALPHA_CUTOUT)) {
-                    std::fprintf(stderr,"MSHD model %d slot %d incompatible IMPA surface, using STND\n",userData,i);
+                    bool(mat.GetMaterialFlags() & Material::LIGHTING_PRELIT) != (slot.code == wfshader::SKYI) ||
+                    mat.GetMaterialFlags() & (Material::TEXTURE_PALETTE | Material::TEXTURE_INDEXED | Material::TEXTURE_MODULATE | Material::ALPHA_CUTOUT)) {
+                    std::fprintf(stderr,"MSHD model %d slot %d incompatible shader surface, using STND\n",userData,i);
                     continue;
                 }
                 const auto map = callbacks.LookupTexture(slot.relief,userData);

@@ -376,11 +376,12 @@ class WF_PT_material_shader(bpy.types.Panel):
     def draw(self, context):
         mat = context.material
         self.layout.prop(mat, 'wf_shader_picker')
-        if mat.get('wf_shader') == 'IMPA':
+        if mat.get('wf_shader') in ('IMPA', 'SKYI'):
             self.layout.prop(mat, 'wf_relief')
             if not mat.get('wf_relief'):
                 self.layout.label(text="Relief texture required", icon='ERROR')
-            for code in shaders.CONTROLS:
+            controls = ("STRN",) if mat.get("wf_shader") == "SKYI" else shaders.CONTROLS
+            for code in controls:
                 self.layout.prop(mat, 'wf_' + code, slider=True)
             self.layout.label(text="Preview in World Foundry")
 
