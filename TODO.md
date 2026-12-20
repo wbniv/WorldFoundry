@@ -6,6 +6,7 @@
   - [x] Moving-camera review of the tower, piers and plaza, device verification and final visual review. Will tested and closed all three.
   - [x] [Verify solid materials and live hemisphere fill on desktop](docs/diagnostics/mondriaan-2026-12-20/fill/README.md) as the second consumer of the shared renderer.
   - [x] [Cast1 Day comparison](docs/diagnostics/mondriaan-2026-12-20/fill/README.md#cast1--live-comparison), moving camera, macOS Metal and hardware WebGL 2. Selected 50% fill.
+  - [ ] Measure texture removal performance independently of hemisphere fill. [Cast1 comparison plan](docs/plans/2026-12-20-pier-boogie-zero-textures.md#separate-texture-comparisons-on-cast1)
 
 
 
