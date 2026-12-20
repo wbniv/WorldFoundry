@@ -48,11 +48,10 @@
 		$3000011l { 'STR' "unit_box_smb_axe.iff" }  // IFF RM0 000:011
 		$3000012l { 'STR' "flagpole_pole.iff" }  // IFF RM0 000:012
 		$3000013l { 'STR' "unit_box_smb_flag.iff" }  // IFF RM0 000:013
-		$3000014l { 'STR' "unit_box_smb_castle_001.iff" }  // IFF RM0 000:014
-		$3000015l { 'STR' "unit_box_smb_pole.iff" }  // IFF RM0 000:015
-		$3000016l { 'STR' "unit_box_smb_castle_door.iff" }  // IFF RM0 000:016
-		$3000017l { 'STR' "unit_box_smb_trigger.iff" }  // IFF RM0 000:017
-		$3000018l { 'STR' "w1_4_abor_surface.iff" }  // IFF RM0 000:018
+		$3000014l { 'STR' "unit_box_smb_pole.iff" }  // IFF RM0 000:014
+		$3000015l { 'STR' "unit_box_smb_castle_door.iff" }  // IFF RM0 000:015
+		$3000016l { 'STR' "unit_box_smb_trigger.iff" }  // IFF RM0 000:016
+		$3000017l { 'STR' "w1_4_abor_surface.iff" }  // IFF RM0 000:017
 	}
 	{ 'ALGN' .align(2048) }
 	{ 'LVL' [ "smb_w1_4.lvl" ] }
@@ -94,11 +93,10 @@
 		{ 'ASS' $3000011l [ "../smb/unit_box_smb_axe.iff" ] }  // IFF RM0 000:011
 		{ 'ASS' $3000012l [ "../smb/flagpole_pole.iff" ] }  // IFF RM0 000:012
 		{ 'ASS' $3000013l [ "../smb/unit_box_smb_flag.iff" ] }  // IFF RM0 000:013
-		{ 'ASS' $3000014l [ "../smb/unit_box_smb_castle_001.iff" ] }  // IFF RM0 000:014
-		{ 'ASS' $3000015l [ "../smb/unit_box_smb_pole.iff" ] }  // IFF RM0 000:015
-		{ 'ASS' $3000016l [ "../smb/unit_box_smb_castle_door.iff" ] }  // IFF RM0 000:016
-		{ 'ASS' $3000017l [ "../smb/unit_box_smb_trigger.iff" ] }  // IFF RM0 000:017
-		{ 'ASS' $3000018l [ "../smb/w1_4_abor_surface.iff" ] }  // IFF RM0 000:018
+		{ 'ASS' $3000014l [ "../smb/unit_box_smb_pole.iff" ] }  // IFF RM0 000:014
+		{ 'ASS' $3000015l [ "../smb/unit_box_smb_castle_door.iff" ] }  // IFF RM0 000:015
+		{ 'ASS' $3000016l [ "../smb/unit_box_smb_trigger.iff" ] }  // IFF RM0 000:016
+		{ 'ASS' $3000017l [ "../smb/w1_4_abor_surface.iff" ] }  // IFF RM0 000:017
 	}
 	{ 'ALGN' .align(2048) }
 }

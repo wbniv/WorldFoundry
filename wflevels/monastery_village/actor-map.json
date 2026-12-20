@@ -222,7 +222,19 @@
     "Line2": 220,
     "GompaSkyNight": 221,
     "GompaSkyDay": 222,
-    "GompaSkyWarm": 223
+    "GompaSkyWarm": 223,
+    "DancerBody0": 224,
+    "Mask0": 225,
+    "DancerBody1": 226,
+    "Mask1": 227,
+    "DancerBody2": 228,
+    "Mask2": 229,
+    "DancerBody3": 230,
+    "Mask3": 231,
+    "DancerBody4": 232,
+    "Mask4": 233,
+    "DancerBody5": 234,
+    "Mask5": 235
   },
   "fields": {
     "MovementClass": 2,
@@ -327,10 +339,11 @@
     "Smaller terrace earth": 145,
     "Waterfall streaks": 146,
     "Simplified waterfall": 147,
-    "Time of day": 149,
-    "Show framerate": 151,
-    "Maximum surface height": 152,
-    "Mipmapping": 153,
-    "About": 155
+    "Dancer models": 148,
+    "Time of day": 150,
+    "Show framerate": 152,
+    "Maximum surface height": 153,
+    "Mipmapping": 154,
+    "About": 156
   }
 }

@@ -4,3 +4,4 @@
 # See docs/plans/2026-06-03-smb-shared-mesh-dir.md.
 MESH_DIR=../smb
 MESH_REF_PREFIX=../smb/
+SHARE_MODELS=1

@@ -108,6 +108,9 @@ not a claim that every existing level has already implemented every control.
       changed inputs rebuild their dependants, and unrelated assets do not rebuild.
 - [ ] Build and inspect the standalone level; run it on the desktop and fix
       missing assets, export errors and visual or script problems.
+- [ ] Check [repeated meshes](../level-building.md#repeated-meshes) within each room and PERM.
+      Verify actor bindings and appearance at the same time, camera and random seed.
+      Measure the packed standalone and bundle separately, including sector padding.
 - [ ] For every Clocks and Aquarium level, verify the cooked textures fit in one
       combined permanent (PERM) texture slot, with no separate room texture
       pages. Record the actual PERM page width and height and its GPU memory

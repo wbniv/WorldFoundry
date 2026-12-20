@@ -1,0 +1,315 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Level mesh savings · World Foundry</title>
+<style>
+*{box-sizing:border-box}body{background:#faf9f5;color:#152c3d;margin:0;font:17px/1.6 system-ui,sans-serif}main{max-width:1080px;margin:auto;padding:4vw 4vw 80px}h1{font:700 clamp(36px,5.2vw,64px)/1.06 Georgia,serif;letter-spacing:-.035em;margin:.4em 0}h2{margin:2em 0 .7em;border-top:1px solid #c7d6d3;padding-top:.7em;line-height:1.2}h3,header{font-size:13px;letter-spacing:.09em;text-transform:uppercase}header,a{color:#076b66;font-weight:650}p,li{max-width:84ch}li{margin-bottom:.85em}h1+p{font-size:1.16em}section{background:#133343;color:white;border-radius:14px;padding:18px 4% 25px;margin:2em 0}section h3{color:#98dace} .bar{display:grid;grid-template-columns:minmax(120px,25%) 1fr 86px;align-items:center;margin:.7em 0;font-size:15px}.bar div{background:#ffffff12;border-radius:4px}.bar i{display:block;height:14px;background:#70d2bb;border-radius:4px}.bar b{text-align:right;font-variant-numeric:tabular-nums}.scroll,pre{overflow:auto}table{font-size:15px;border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%;background:white}th,td{padding:10px 12px;text-align:right;border-bottom:1px solid #dae3e3}th{background:#193948;color:white;font-size:13px}td:first-child,th:first-child,td:nth-child(2):nth-last-child(2){text-align:left}tbody tr:hover{background:#e8f6ee}td:last-child{color:#00665d;font-weight:650}pre{color:#daf7ed;background:#163445;padding:1.2em;font-size:14px}code{overflow-wrap:anywhere}a{text-underline-offset:3px}@media(max-width:600px){body{font-size:15px}main{padding:24px 16px}.bar{font-size:13px}}
+</style><main><header>World Foundry &nbsp; / &nbsp; Investigations &nbsp; / &nbsp; 21 Dec 2026</header><h1>Where the level files got smaller</h1>
+<p><strong>21 December 2026 · World Foundry</strong><br />
+The 69 top-level standalone files shrank by <strong>972,800 bytes (950 KiB)</strong>. Sharing removed 292 packed models from 18 levels and saved 1,026,048 bytes. Keeping both dancer sets for live testing in Cloudgate Gompa added 53,248 bytes. The other 50 standalone files were unchanged.</p>
+<section><h3>Gross savings by source · bytes</h3><div class="bar"><span>Shackleton Shift</span><div><i style="width:100.000%"></i></div><b>569,344</b></div><div class="bar"><span>Balcony Window</span><div><i style="width:39.209%"></i></div><b>223,232</b></div><div class="bar"><span>Aquarium levels</span><div><i style="width:24.820%"></i></div><b>141,312</b></div><div class="bar"><span>Other levels</span><div><i style="width:16.187%"></i></div><b>92,160</b></div></section><h2>What contributed to the saving</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Change</th>
+<th style="text-align: right;">Model copies removed</th>
+<th style="text-align: right;">Packed bytes saved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Identical models within a room or permanent slot</td>
+<td style="text-align: right;">261</td>
+<td style="text-align: right;">929,792</td>
+</tr>
+<tr>
+<td>Six groups differing only in RGB</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">96,256</td>
+</tr>
+<tr>
+<td>Gompa comparison</td>
+<td style="text-align: right;">−7</td>
+<td style="text-align: right;">−53,248</td>
+</tr>
+<tr>
+<td><strong>Net</strong></td>
+<td style="text-align: right;"><strong>285</strong></td>
+<td style="text-align: right;"><strong>972,800</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Shackleton Shift contributed <strong>569,344 bytes</strong>, over half the gross savings. Its labs, axles and other repeated parts explain the large difference. Balcony Window removed the most copies, 146. The two clownfish levels each shed a 1,248-byte fin model without crossing a 2,048-byte sector boundary. Their file sizes stayed the same.</p>
+<h2>Packed bundles</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Bundle</th>
+<th style="text-align: right;">Before</th>
+<th style="text-align: right;">After</th>
+<th style="text-align: right;">Bytes saved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Clocks · 22 levels</td>
+<td style="text-align: right;">236,138,496</td>
+<td style="text-align: right;">235,583,488</td>
+<td style="text-align: right;"><strong>555,008</strong></td>
+</tr>
+<tr>
+<td>Aquarium menu</td>
+<td style="text-align: right;">60,422,144</td>
+<td style="text-align: right;">60,280,832</td>
+<td style="text-align: right;">141,312</td>
+</tr>
+<tr>
+<td>Main CD</td>
+<td style="text-align: right;">5,597,184</td>
+<td style="text-align: right;">5,576,704</td>
+<td style="text-align: right;">20,480</td>
+</tr>
+<tr>
+<td>SMB menu</td>
+<td style="text-align: right;">3,362,816</td>
+<td style="text-align: right;">3,360,768</td>
+<td style="text-align: right;">2,048</td>
+</tr>
+</tbody>
+</table></div>
+<p>These are separate repacks with the same shell, font and manifest on each side. Main CD and SMB both contain World 1-4. The bundles also contain levels counted below, so adding these numbers would count some savings twice. These measurements cover uncompressed game files. APK compression, runtime memory and frame rate were outside this measurement.</p>
+<h2>Results by level</h2>
+<p>Each row counts one standalone file. Models count packed assets. Actors count independent model references checked before and after the change.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th style="text-align: right;">Models before</th>
+<th style="text-align: right;">Models after</th>
+<th style="text-align: right;">Actors</th>
+<th style="text-align: right;">Bytes before</th>
+<th style="text-align: right;">Bytes after</th>
+<th style="text-align: right;">Saved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shackleton shift cuckoo village</td>
+<td style="text-align: right;">97</td>
+<td style="text-align: right;">52</td>
+<td style="text-align: right;">97</td>
+<td style="text-align: right;">17,942,528</td>
+<td style="text-align: right;">17,373,184</td>
+<td style="text-align: right;">569,344</td>
+</tr>
+<tr>
+<td>Balcony window</td>
+<td style="text-align: right;">220</td>
+<td style="text-align: right;">74</td>
+<td style="text-align: right;">220</td>
+<td style="text-align: right;">2,564,096</td>
+<td style="text-align: right;">2,340,864</td>
+<td style="text-align: right;">223,232</td>
+</tr>
+<tr>
+<td>Aquarium thai reef anime</td>
+<td style="text-align: right;">38</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">9,324,544</td>
+<td style="text-align: right;">9,232,384</td>
+<td style="text-align: right;">92,160</td>
+</tr>
+<tr>
+<td>Aquarium plants</td>
+<td style="text-align: right;">43</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">4,585,472</td>
+<td style="text-align: right;">4,560,896</td>
+<td style="text-align: right;">24,576</td>
+</tr>
+<tr>
+<td>Aquarium thai reef</td>
+<td style="text-align: right;">38</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">9,547,776</td>
+<td style="text-align: right;">9,523,200</td>
+<td style="text-align: right;">24,576</td>
+</tr>
+<tr>
+<td>Mondriaan cuckoo village</td>
+<td style="text-align: right;">82</td>
+<td style="text-align: right;">77</td>
+<td style="text-align: right;">144</td>
+<td style="text-align: right;">5,623,808</td>
+<td style="text-align: right;">5,605,376</td>
+<td style="text-align: right;">18,432</td>
+</tr>
+<tr>
+<td>Qbert practice</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">370,688</td>
+<td style="text-align: right;">352,256</td>
+<td style="text-align: right;">18,432</td>
+</tr>
+<tr>
+<td>Minute machine</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">37</td>
+<td style="text-align: right;">79</td>
+<td style="text-align: right;">4,177,920</td>
+<td style="text-align: right;">4,165,632</td>
+<td style="text-align: right;">12,288</td>
+</tr>
+<tr>
+<td>Condo 639 640</td>
+<td style="text-align: right;">91</td>
+<td style="text-align: right;">79</td>
+<td style="text-align: right;">91</td>
+<td style="text-align: right;">2,435,072</td>
+<td style="text-align: right;">2,426,880</td>
+<td style="text-align: right;">8,192</td>
+</tr>
+<tr>
+<td>Condo 639 640 touch</td>
+<td style="text-align: right;">94</td>
+<td style="text-align: right;">82</td>
+<td style="text-align: right;">94</td>
+<td style="text-align: right;">2,430,976</td>
+<td style="text-align: right;">2,422,784</td>
+<td style="text-align: right;">8,192</td>
+</tr>
+<tr>
+<td>Condo 639 640 tour</td>
+<td style="text-align: right;">91</td>
+<td style="text-align: right;">79</td>
+<td style="text-align: right;">91</td>
+<td style="text-align: right;">2,420,736</td>
+<td style="text-align: right;">2,412,544</td>
+<td style="text-align: right;">8,192</td>
+</tr>
+<tr>
+<td>Train loops</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">5,115,904</td>
+<td style="text-align: right;">5,107,712</td>
+<td style="text-align: right;">8,192</td>
+</tr>
+<tr>
+<td>Mexican cuckoo village</td>
+<td style="text-align: right;">51</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">51</td>
+<td style="text-align: right;">653,312</td>
+<td style="text-align: right;">649,216</td>
+<td style="text-align: right;">4,096</td>
+</tr>
+<tr>
+<td>Marble-madness-2</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">51,200</td>
+<td style="text-align: right;">49,152</td>
+<td style="text-align: right;">2,048</td>
+</tr>
+<tr>
+<td>Moon site01</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">2,996,224</td>
+<td style="text-align: right;">2,994,176</td>
+<td style="text-align: right;">2,048</td>
+</tr>
+<tr>
+<td>Smb w1 4</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">29</td>
+<td style="text-align: right;">73</td>
+<td style="text-align: right;">131,072</td>
+<td style="text-align: right;">129,024</td>
+<td style="text-align: right;">2,048</td>
+</tr>
+<tr>
+<td>Aquarium</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">6,531,072</td>
+<td style="text-align: right;">6,531,072</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Aquarium idle</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">79,872</td>
+<td style="text-align: right;">79,872</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td><strong>18 levels</strong></td>
+<td style="text-align: right;"><strong>1,016</strong></td>
+<td style="text-align: right;"><strong>724</strong></td>
+<td style="text-align: right;"><strong>1,217</strong></td>
+<td style="text-align: right;"><strong>76,982,272</strong></td>
+<td style="text-align: right;"><strong>75,956,224</strong></td>
+<td style="text-align: right;"><strong>1,026,048</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>The full top-level set went from 333,187,072 to 332,214,272 bytes and from 2,890 to 2,605 packed models. The <a href="2026-12-21-level-mesh-sweep/levels.csv">complete inventory</a> also covers eight nested fixtures. The nested Marble Madness 2 copy saved another 2,048 bytes and three models, excluded above. The seven original full-CD levels had no identical models within a single asset slot.</p>
+<p>The separate Aquarium screensaver builds inherit their tanks’ settings. Planted Urchin and the two reef variants together saved another 141,312 bytes in those copies. The standalone Planted Tank screensaver dropped from 208,896 to 206,848 bytes in a controlled rebuild with seven fewer models. A stale local build used different inputs, so the control used today’s sources with sharing disabled. These generated variants and local benchmark or spike files are outside the tracked standalone total.</p>
+<h2>What happened to the 42 clock groups?</h2>
+<p>All six RGB-only groups from the <a href="2026-12-20-material-overrides.md">earlier clock audit</a> now share models. The other 36 groups still need distinct appearances. Twenty change texture, five change texture and opacity, seven change UVs, two change RGB and opacity and two have other render-state differences. Gompa’s test masks add one further UV group. None of those appearance differences counted as an exact duplicate.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Clock</th>
+<th>What changed</th>
+<th style="text-align: right;">Additional bytes saved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shackleton Shift</td>
+<td>Ten labs used three colors after exact sharing. One model now carries all three via actor color.</td>
+<td style="text-align: right;">57,344</td>
+</tr>
+<tr>
+<td>Pier Boogie</td>
+<td>Two keepers and two groups of three arms retain their jacket colors.</td>
+<td style="text-align: right;">18,432</td>
+</tr>
+<tr>
+<td>Minute Machine</td>
+<td>All 24 dominoes share one model and keep the color gradient.</td>
+<td style="text-align: right;">12,288</td>
+</tr>
+<tr>
+<td>Train Loops</td>
+<td>Both locomotives share one model with independent body and trim colors.</td>
+<td style="text-align: right;">8,192</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <a href="../../wflevels/clock_common/model_colors.py">clock generator helper</a> puts varying solid colors in the first three material slots, updates face indices and emits one-time actor color writes through mailboxes 3037–3039. The director reserves cell 1812 to avoid repeating the writes. Forty actors receive overrides. No engine code changed.</p>
+<h2>Gompa keeps the comparison</h2>
+<p><strong>Shared</strong> is the default. Only Gompa offers <strong>Level Settings → Dancer models → Original</strong> for testing. Shared uses six body actors referencing a single model, plus six textured masks. The <a href="2026-12-20-material-overrides/check_split.py">six reconstructions</a> preserve every oriented triangle and material. Keeping both modes takes 63,320,064 bytes. A shared-only build used 63,133,696 bytes, 135,168 fewer than the matched original-only control. That potential saving is excluded from the totals. <a href="2026-12-20-material-overrides.md#live-comparison-in-gompa">Live comparison and measurements</a>.</p>
+<h2>Verification and reproduction</h2>
+<ol>
+<li>The baseline was <code>44cfae98d</code>. The <a href="2026-12-21-level-mesh-sweep/verify.py">verifier</a> reads the compiled actor table, room IDs and model data. Across all 77 tracked standalones the final scan found <strong>zero byte-identical model copies in the same slot</strong>. The original redundant model payloads in the top-level files totaled 922,536 bytes before asset records and sector alignment.</li>
+<li>In levels with only identical models, the compiled actor data matched byte for byte after normalizing mesh IDs. Older packs retained their original scripts, texture pages and other compiled data to avoid unrelated toolchain changes. The compiler now applies the same sharing rule on future builds. For RGB variants the verifier replayed the packed color writes and compared oriented triangles with their complete vertex and material bytes.</li>
+<li>Linux desktop captures compared frame 12 at 800 × 450 with a fixed wall clock of 12:00:10 and <code>-rate20</code>. The comparison excluded the FPS overlay. Planted Tank and the two reefs used seed 42, with random seed on entry disabled for Planted Tank. All 18 pairs matched outside the overlay.</li>
+<li>Rebuild levcomp before rebuilding affected levels. Run the following from the repository root. The baseline revision must be available locally.</li>
+</ol>
+<pre><code class="language-sh">cargo build --release --manifest-path wftools/levcomp-rs/Cargo.toml
+python3 docs/investigations/2026-12-21-level-mesh-sweep/verify.py
+python3 docs/investigations/2026-12-20-material-overrides/check_split.py
+</code></pre>
+<p>For new assets, leave Mesh Name blank for automatic reuse or explicitly name the shared file. For existing assets with independent source names, opt in with <code>SHARE_MODELS=1</code> in <code>mesh.flags</code> after checking external name references. The <a href="../../wftools/levcomp-rs/src/asset_registry.rs">compiler</a> keeps the first filename and compares complete model bytes separately for each slot. The individual source files remain editable. The <a href="../plans/2026-12-20-offline-mesh-reuse.md">workflow notes</a> describe the authoring choices.</p></main></html>

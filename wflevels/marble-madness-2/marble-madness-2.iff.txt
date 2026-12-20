@@ -27,10 +27,7 @@
 		$3000001l { 'STR' "mm1_start.iff" }  // IFF RM0 000:001
 		$3000002l { 'STR' "mm1_ramp1.iff" }  // IFF RM0 000:002
 		$3000003l { 'STR' "mm1_corner.iff" }  // IFF RM0 000:003
-		$3000004l { 'STR' "mm1_xbridge.iff" }  // IFF RM0 000:004
-		$3000005l { 'STR' "mm1_landing.iff" }  // IFF RM0 000:005
-		$3000006l { 'STR' "mm1_ramp2.iff" }  // IFF RM0 000:006
-		$3000007l { 'STR' "mm1_goal.iff" }  // IFF RM0 000:007
+		$3000004l { 'STR' "mm1_ramp2.iff" }  // IFF RM0 000:004
 	}
 	{ 'ALGN' .align(2048) }
 	{ 'LVL' [ "marble-madness-2.lvl" ] }
@@ -51,10 +48,7 @@
 		{ 'ASS' $3000001l [ "mm1_start.iff" ] }  // IFF RM0 000:001
 		{ 'ASS' $3000002l [ "mm1_ramp1.iff" ] }  // IFF RM0 000:002
 		{ 'ASS' $3000003l [ "mm1_corner.iff" ] }  // IFF RM0 000:003
-		{ 'ASS' $3000004l [ "mm1_xbridge.iff" ] }  // IFF RM0 000:004
-		{ 'ASS' $3000005l [ "mm1_landing.iff" ] }  // IFF RM0 000:005
-		{ 'ASS' $3000006l [ "mm1_ramp2.iff" ] }  // IFF RM0 000:006
-		{ 'ASS' $3000007l [ "mm1_goal.iff" ] }  // IFF RM0 000:007
+		{ 'ASS' $3000004l [ "mm1_ramp2.iff" ] }  // IFF RM0 000:004
 	}
 	{ 'ALGN' .align(2048) }
 }

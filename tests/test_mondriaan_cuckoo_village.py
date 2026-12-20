@@ -232,16 +232,16 @@ def test_packed_scene_has_only_solid_materials(monkeypatch):
     start = data.index(b"LVAS")
     end = start + 8 + struct.unpack_from("<I", data, start + 4)[0]
     models = list(find_models(data, start, end))
-    assert len(models) == 144  # 141 village models and three sky domes
-    packed = []
-    for _, model in models:
+    assert len(models) == 77
+    packed = {}
+    for header, model in models:
         table, = [model[a:b] for tag, _, a, b in chunks(model, 8, len(model)) if tag == b"MATL"]
         assert table
         slots = []
         for flags, color, name in struct.iter_unpack("<II256s", table):
             assert flags in (0, 4) and not name.strip(b"\0")
             slots.append((flags, color))
-        packed.append(slots)
+        packed[struct.unpack_from("<I", data, header - 4)[0]] = slots
 
     # The three prelit domes precede the scene in the Blender export. Each
     # mesh assigns slots in order of first use, including lit/prelit twins.
@@ -254,7 +254,24 @@ def test_packed_scene_has_only_solid_materials(monkeypatch):
                 color = bytes(scene.PALETTE[key.lstrip("+")])
                 slots.append((4 if key.startswith("+") else 0, int.from_bytes(color, "big")))
             expected.append(slots)
-    assert packed == expected
+    # Resolve the compiled actor bindings and apply the one-time jacket colors.
+    level, = [data[a:b] for tag, _, a, b in chunks(data, start + 8, end) if tag == b"LVL\0"]
+    count, table = struct.unpack_from("<II", level, 4)
+    actors = {}
+    for index, offset in enumerate(struct.unpack_from(f"<{count}I", level, table)):
+        if struct.unpack_from("<H", level, offset + 66)[0] >= 16:
+            asset = struct.unpack_from("<I", level, offset + 80)[0]
+            if asset in packed:
+                actors[index] = packed[asset].copy()
+    assert len(actors) == 144
+    init = level.split(b"1812 read-mailbox 0 = if\n")[1].split(b"1 1812 write-mailbox then")[0]
+    assert len(init.splitlines()) == 5
+    for line in init.splitlines():
+        rgb, mailbox, index, op = line.split()
+        assert mailbox == b"3037" and op == b"write-actor-mailbox"
+        slots = actors[int(index)]
+        slots[0] = (slots[0][0], int(rgb))
+    assert list(actors.values()) == expected
 
     # The packer may emit blank page headers and a minimal empty permanent page.
     tables = 0

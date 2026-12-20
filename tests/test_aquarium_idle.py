@@ -178,8 +178,9 @@ class Game:
         self.cli = BridgeClient("127.0.0.1", PORT, timeout=20.0)
         self.cli.send({"op": "pause"})
 
-    def actor(self, mesh: str) -> int:
-        rx = re.compile(r"actor idx=(\d+) mesh=" + re.escape(mesh) + r" ")
+    def actor(self, mesh: str, *, expected_index=None) -> int:
+        index = r"\d+" if expected_index is None else str(expected_index)
+        rx = re.compile(r"actor idx=(" + index + ") mesh=" + re.escape(mesh) + r" ")
         deadline = time.time() + 15
         while time.time() < deadline:
             m = rx.search(self.log_path.read_text(errors="replace"))
@@ -240,9 +241,14 @@ def test_idle_moves_parts_not_physics_and_blends_with_swimming():
     g = Game(IFF, "aquarium_idle")
     try:
         player = g.actor(clownfish.PLAYER_MESH.replace("-", "_") + ".iff")
-        part = {n: g.actor(n.replace("-", "_") + ".iff") for n in clownfish.PART_NAMES}
+        objects = _objects(LEV.read_text(errors="replace"))
+        # Both fins use the same packed model. Check their independent actor IDs.
+        part = {}
+        for name in clownfish.PART_NAMES:
+            model = "clownfish-pec-near" if name == "clownfish-pec-far" else name
+            part[name] = g.actor(model.replace("-", "_") + ".iff", expected_index=list(objects).index(name) + 1)
         # The indices baked into the Director are the ones the engine assigned.
-        script = _str(_objects(LEV.read_text(errors="replace"))["Director"], "Script") or ""
+        script = _str(objects["Director"], "Script") or ""
         for n, i in part.items():
             assert f": fish-actor-{clownfish.ROLES[n]} {i} ;" in script, f"{n} is runtime actor {i}; header disagrees"
         assert f": fish-actor-player {player} ;" in script

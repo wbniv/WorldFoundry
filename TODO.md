@@ -233,7 +233,6 @@
 
 ## Parked
 
-- [T4] **Shared geometry for Gompa's dancers.** Parked 2026‑12‑17 (Will). The six dancer meshes have identical positions and faces, but their palette-only `LRIG` uses the deformation path, which writes face normals; the unmerged `feat/shared-model-geometry` branch rejects `LRIG`. Review integration and the proposed independent per-actor palette operation, including material ownership, copies and renderer caches. Obtain Will's explicit permission before new engine changes beyond the branch's existing work and merge conflict resolution. Compare memory and FPS on cast1 with a live shared/unshared setting in the same running build, a fixed camera and recorded settings; if that switch needs new engine code, seek permission first. Preserve the normal scene defaults. [Plan and investigation](docs/plans/2026-12-12-gompa-dancer-shared-geometry.md).
 - [T4] **Advent: yaw switch for the buildings (camera plan Phase Y).** Parked 2026‑12‑12 (Will). Will 2026‑12‑03: the buildings' tilt of up to 0.8° should be switchable ("why not?"). Needs per-building actor origins so a mesh actor turns about its own origin, plus the heading write; the all-off review level must be exactly square and a cast1 profile recorded. See [plan](docs/plans/2026-12-03-advent-camera.md).
 - [T4] **Cloudgate Gompa, realistic version.** Added 2026‑12‑02 (Will): after the handcrafted level ships, a realistic-materials variant of the same village. Decisions in the [plan](docs/plans/2026-12-02-himalayan-monastery-cuckoo-village.md).
 
@@ -306,6 +305,7 @@
 
 ## Done
 
+- ✅ 2026‑12‑21 — [Gompa dancer comparison](docs/investigations/2026-12-20-material-overrides.md#live-comparison-in-gompa). Cast1 Original → Split → Original measured 29.45 → 29.40 → 29.46 FPS. One shared body plus six masks saved 135,168 bytes in isolated builds and added six draws. Gompa alone retains Original for testing. Shared is the default.
 - ✅ 2026‑12‑20 — [German sky](docs/plans/2026-12-18-day-night-module-adoption.md#the-german-sky-on-the-shared-builder-as-a-live-setting) switches live between Original (default) and Shared.
 - ✅ 2026‑12‑20 — [ok-press] Cause: the coordinator's keep-awake WAKEUP cancels a held key; proved with a control. Request filed. See [plan](docs/plans/2026-12-03-advent-building-detail.md#where-it-stands).
 - ✅ 2026‑12‑19 — [clocks-level-drift] Not drift: tooling broke. 3 fixes, .blend untracked, .lev updated; clocks-check and aquarium-check pass. See [plan](docs/plans/2026-12-18-stop-tracking-built-levels.md#phase-0-results-20261219).

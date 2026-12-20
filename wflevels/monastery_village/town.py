@@ -647,18 +647,38 @@ def clouds(t):
 
 
 # ---- the cast ---------------------------------------------------------------------------------------------------
-def dancer(t, k):
-    robes = ('robe',) * 6
-    m = t.mesh(f'Dancer{k}', visibility=L.SOLO_CELL if k == 0 else L.DANCER_CELL)
-    cone(m, 0, 0, 0, 1.1, .6, .2, robes[k % 6])
+def dancer_mask(m, k):
+    ellipsoid(m, (0, -.14, 1.62), (.17, .08, .2), ('orange', 'yakpale', 'horn', 'green', 'yellow', 'blue')[k % 6], 8, 5)   # a calm carved mask
+
+
+def dancer_geometry(m, mask=None):
+    cone(m, 0, 0, 0, 1.1, .6, .2, 'robe')
     cone(m, 0, 0, 0, .2, .62, .6, 'gold')
-    cone(m, 0, 0, 1.1, 1.45, .22, .16, robes[(k + 1) % 6])
-    box(m, -.95, -.05, 1.15, .95, .05, 1.28, robes[k % 6])           # sleeves, wide, so a spin reads
+    cone(m, 0, 0, 1.1, 1.45, .22, .16, 'robe')
+    box(m, -.95, -.05, 1.15, .95, .05, 1.28, 'robe')           # sleeves, wide, so a spin reads
     box(m, -.95, -.05, 1.28, -.7, .05, 1.34, 'gold')
     box(m, .7, -.05, 1.28, .95, .05, 1.34, 'gold')
     ellipsoid(m, (0, 0, 1.62), (.2, .2, .22), 'skin', 8, 5)
-    ellipsoid(m, (0, -.14, 1.62), (.17, .08, .2), ('orange', 'yakpale', 'horn', 'green', 'yellow', 'blue')[k % 6], 8, 5)   # a calm carved mask
+    if mask is not None:
+        dancer_mask(m, mask)
     cone(m, 0, 0, 1.78, 2.05, .2, .06, 'robe', 8)
+
+
+def dancer(t, k):
+    dancer_geometry(t.mesh(f'Dancer{k}', visibility=L.SOLO_CELL if k == 0 else L.DANCER_CELL), k)
+
+
+def split_dancers():
+    """Keep each rigid mask in the body coordinate system, including the pivot."""
+    cast = Town()
+    body = cast.shared('DancerBody')
+    dancer_geometry(body)
+    at = (*L.DOOR, L.COURT_Z + .04)
+    for k in range(L.DANCERS):
+        cell = L.SPLIT_SOLO_CELL if k == 0 else L.SPLIT_DANCER_CELL
+        cast.place(f'DancerBody{k}', body, at, cell)
+        dancer_mask(cast.mesh(f'Mask{k}', at, cell), k)
+    return cast
 
 
 def drummer(t):

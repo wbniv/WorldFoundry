@@ -487,7 +487,11 @@ For repeated geometry with the same material bindings, use linked duplicates in 
 
 The [compiler](../wftools/levcomp-rs/src/asset_registry.rs) registers a filename once per asset slot, ignoring ASCII case. Different slots have separate lifetimes. This saves packed assets. Each mesh actor still gets its own runtime render object. For scenery that never moves or switches independently, consider merging compatible geometry in small spatial groups offline. Check culling, material runs, collision and references before accepting the change.
 
-**Proposed exporter behaviour.** Leave Mesh Name blank on real geometry to request automatic naming and exact content reuse. An explicit filename would still be checked for conflicting data. Today independently authored duplicates can still produce separate files. See the [mesh reuse plan](plans/2026-12-20-offline-mesh-reuse.md) for the matching rules and imported helper exclusions.
+**Blender export.** Leave **Mesh Name** blank on real geometry for automatic naming and reuse of identical exports. Use an explicit filename when the name matters. The exporter checks for conflicting data under the same name. See the [mesh reuse plan](plans/2026-12-20-offline-mesh-reuse.md) for the matching rules and imported helper exclusions.
+
+**Existing levels with different filenames.** Check scripts, tests and tools for lookups by filename or numeric asset ID. If the names can safely change, set `SHARE_MODELS=1` in the level’s `mesh.flags`. The build passes `--share-models` to levcomp. It keeps the first filename for each byte-identical model within a room or the permanent slot. Source files remain independent. Identify each actor by its own name or index when several actors use one model.
+
+**Color variants.** When only solid RGB values differ, the [clock generator helper](../wflevels/clock_common/model_colors.py) can move up to three varying materials into slots 0–2 and initialize their colors once per actor. Reserve mailbox 1812 for the helper. Preserve distinct UVs, texture bindings, opacity and shaders. Check the resulting material on each face and compare captures with the same camera, clock and random seed. The [level sweep](investigations/2026-12-21-level-mesh-sweep.md) shows per-level results and explains how sector alignment affects savings.
 
 ### Labels for runtime-editable objects
 

@@ -14,6 +14,8 @@ import addon_utils
 import bpy
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / "clock_common"))
+from model_colors import share_colors  # noqa: E402
 REPO = HERE.parent.parent
 sys.path.insert(0, str(HERE))
 import forth      # noqa: E402
@@ -152,7 +154,10 @@ for i in range(tl.DOMINO_COUNT - 1):
 for k in range(4):
     for c in range(tl.DRUM_SIZES[k] - 1):
         assert indices[f'card_{k}_{c + 1}'] - indices[f'card_{k}_{c}'] == 1, 'a drum\'s cards must be contiguous'
-bpy.data.objects['Director']['wf_Script'] = forth.director_script(indices)
+bpy.data.objects['Director']['wf_Script'] = share_colors(
+    bpy.data.objects, indices, forth.director_script(indices), "mm-tick",
+    [([f"domino_{i:02d}" for i in range(tl.DOMINO_COUNT)], [0])],
+)
 
 (HERE / 'actor-map.json').write_text(json.dumps(dict(indices=indices, reference=REFERENCE), indent=1) + '\n')
 animated = len([n for n in parts.all_meshes()])

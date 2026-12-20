@@ -45,7 +45,7 @@ HOST = (mm.HOST
 assert HOST.count("mg-tick") == 1 and "(int)id == 178" in HOST and '"V %d' in HOST, "the Minute Machine host changed: patch points not found"
 CONSTANTS = ["X_POS", "Y_POS", "Z_POS", "ROTATION_A", "ROTATION_B", "ROTATION_C", "WALL_HOUR", "WALL_MINUTE", "WALL_SECOND", "WALL_DAY"]
 
-FIELDS = {"Camera motion": 129, "Window lights": 130, "Snowfall": 131, "Houses": 134, "Prayer wheels": 135, "Cloud sea": 136, "Flag flapping speed": 137, "Chimney smoke": 138, "Cliffs and court": 139, "Terraces": 140, "Retaining walls": 141, "Waterfall": 142, "Prayer flags": 143, "Smaller terrace stone": 144, "Smaller terrace earth": 145, "Waterfall streaks": 146, "Simplified waterfall": 147, "Time of day": 148}
+FIELDS = {"Camera motion": 129, "Window lights": 130, "Snowfall": 131, "Houses": 134, "Prayer wheels": 135, "Cloud sea": 136, "Flag flapping speed": 137, "Chimney smoke": 138, "Cliffs and court": 139, "Terraces": 140, "Retaining walls": 141, "Waterfall": 142, "Prayer flags": 143, "Smaller terrace stone": 144, "Smaller terrace earth": 145, "Waterfall streaks": 146, "Simplified waterfall": 147, "Dancer models": 148, "Time of day": 150}
 AXES = {"x": "X_POS", "y": "Y_POS", "z": "Z_POS", "a": "ROTATION_A", "b": "ROTATION_B", "c": "ROTATION_C"}
 
 
@@ -60,7 +60,7 @@ class Host:
         for label, value in (("Camera motion", still), ("Window lights", lights), ("Snowfall", snow), ("Houses", houses),
                              ("Prayer wheels", wheels), ("Cloud sea", cloud), ("Flag flapping speed", flag_speed), ("Chimney smoke", smoke)):
             self.proc.stdin.write(f"P {who} {FIELDS[label]} {value}\n")
-        for label in L.PERFORMANCE_VISIBILITY:
+        for label in (*L.PERFORMANCE_VISIBILITY, 'Dancer models'):
             self.proc.stdin.write(f"P {who} {FIELDS[label]} {(effects or {}).get(label, 1)}\n")
         for label in ('Smaller terrace stone', 'Smaller terrace earth'):
             self.proc.stdin.write(f"P {who} {FIELDS[label]} {(effects or {}).get(label, 0)}\n")
@@ -222,20 +222,20 @@ def run(tmp: Path):
                 key = (ix[actor], ids[AXES[axis]])
                 assert abs(before_missed[3][key] - after_missed[3][key]) < 1e-5, (actor, axis)
         delayed = host.frame(11, 0, 55, reset_scene=False, level_time=25)
-        assert delayed[4][1831] == 0 and delayed[4][L.DANCER_CELL] == 1
+        assert delayed[4][1831] == 0 and delayed[4][L.SPLIT_DANCER_CELL] == 1
         finished = host.frame(11, 1, 46, reset_scene=False, level_time=76)
-        assert finished[4][1830] == -1 and finished[4][L.DANCER_CELL] == 0
+        assert finished[4][1830] == -1 and finished[4][L.SPLIT_DANCER_CELL] == 0
         on_schedule = host.frame(11, 15, 0, reset_scene=False, level_time=910)
         assert on_schedule[4][1830] % 4 == 1 and on_schedule[4][1831] == 0
         interrupted = host.frame(11, 0, 5, level_time=5)
         held_show = host.frame(11, 5, 5, reset_scene=False, level_time=5)
         assert interrupted[4][1831] == held_show[4][1831] == 5
-        for actor in ('Camera', 'LookAt', 'Dancer0'):
+        for actor in ('Camera', 'LookAt', 'DancerBody0'):
             for axis in ('x', 'y', 'z'):
                 key = (ix[actor], ids[AXES[axis]])
                 assert abs(interrupted[3][key] - held_show[3][key]) < 1e-5, (actor, axis)
         continuing = host.frame(11, 5, 6, reset_scene=False, level_time=6)
-        assert continuing[4][1831] == 6 and continuing[4][L.DANCER_CELL] == 1
+        assert continuing[4][1831] == 6 and continuing[4][L.SPLIT_DANCER_CELL] == 1
         before = host.frame(10, 8, 10, level_time=5)
         after = host.frame(10, 8, 40, reset_scene=False, level_time=5)
         for actor in ('Camera', 'LookAt'):
@@ -270,6 +270,14 @@ def run(tmp: Path):
                     compare(f"{h:02}:{m:02} time of day {choice} still={still}", host.frame(h, m, s),
                             tl.frame(h, m, s, day=WINTER, still=still, effects={'Time of day': choice}), ids, ix, bad, worst)
                     count += 1
+        for minute, second in ((0, 10), (45, 4), (5, 0)):
+            for step, mode in enumerate((1, 0, 1)):
+                effects = {'Dancer models': mode}
+                host.settings(0, 1, 0, effects=effects)
+                got = host.frame(12, minute, second, reset_scene=(step == 0), level_time=0)
+                compare(f"dancers {minute=} {mode=}", got,
+                        tl.frame(12, minute, second, day=WINTER, effects=effects), ids, ix, bad, worst)
+                count += 1
         for setting in L.PERFORMANCE_VISIBILITY:
             host.settings(0, 1, 0, effects={setting: 0})
             compare(f"{setting} off", host.frame(18, 5, 0.0), tl.frame(18, 5, 0.0, day=WINTER, effects={setting: 0}), ids, ix, bad, worst)

@@ -41,6 +41,9 @@ pub struct AssetRegistry {
     entries: Vec<(String, i32)>,
     /// (filename_lowercase, room) → packed asset ID.
     by_name: HashMap<(String, i32), i32>,
+    /// Opt-in for levels with no external dependencies on individual model names.
+    model_dir: Option<std::path::PathBuf>,
+    by_model: HashMap<(i32, Vec<u8>), i32>,
     /// Next index per (room, type).  Key = (room as i32, type).
     next_index: HashMap<(i32, i32), i32>,
 }
@@ -50,8 +53,14 @@ impl AssetRegistry {
         Self {
             entries: Vec::new(),
             by_name: HashMap::new(),
+            model_dir: None,
+            by_model: HashMap::new(),
             next_index: HashMap::new(),
         }
+    }
+
+    pub fn share_models_in(&mut self, dir: &std::path::Path) {
+        self.model_dir = Some(dir.to_owned());
     }
 
     /// Register or look up an IFF mesh asset in a specific room slot.
@@ -70,6 +79,27 @@ impl AssetRegistry {
         if let Some(&id) = self.by_name.get(&key) {
             return id;
         }
+        // Compare the complete exported file, including all material and rig data.
+        // Preserve first-use order and never move an asset between residency slots.
+        if let Some(dir) = &self.model_dir {
+            if let Ok(bytes) = std::fs::read(dir.join(&lowered)) {
+                if bytes.starts_with(b"MODL") {
+                    let model = (room, bytes);
+                    if let Some(&id) = self.by_model.get(&model) {
+                        self.by_name.insert(key, id);
+                        return id;
+                    }
+                    let id = self.register(key, room);
+                    self.by_model.insert(model, id);
+                    return id;
+                }
+            }
+        }
+        self.register(key, room)
+    }
+
+    fn register(&mut self, key: (String, i32), room: i32) -> i32 {
+        let lowered = key.0.clone();
         let id = pack(room, TYPE_IFF, self.next_index(room, TYPE_IFF));
         self.by_name.insert(key, id);
         self.entries.push((lowered, id));
@@ -164,4 +194,39 @@ pub fn pack(room: i32, typ: i32, index: i32) -> i32 {
     let type_bits = (typ as u32) & 0xFF;
     let idx_bits  = (index as u32) & 0xFFF;
     ((type_bits << 24) | (room_bits << 12) | idx_bits) as i32
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn sharing_is_opt_in_and_local_to_a_residency_slot() {
+        let dir = std::env::temp_dir().join(format!("levcomp-models-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        for (file, bytes) in [
+            ("a.iff", b"MODL\x04\0\0\0abcd"),
+            ("b.iff", b"MODL\x04\0\0\0abcd"),
+            ("c.iff", b"MODL\x04\0\0\0abce"),
+            ("d.iff", b"DATA\x04\0\0\0abcd"),
+            ("e.iff", b"DATA\x04\0\0\0abcd"),
+        ] {
+            std::fs::write(dir.join(file), bytes).unwrap();
+        }
+        let mut normal = AssetRegistry::new();
+        assert_ne!(normal.add_iff("a.iff"), normal.add_iff("b.iff"));
+
+        let mut shared = AssetRegistry::new();
+        shared.share_models_in(&dir);
+        let first = shared.add_iff_room("A.iff", 0);
+        assert_eq!(first, shared.add_iff_room("b.iff", 0));
+        assert_eq!(first, shared.add_iff_room("B.iff", 0));
+        assert_eq!(first + 1, shared.add_iff_room("c.iff", 0));
+        assert_ne!(first, shared.add_iff_room("b.iff", 1));
+        assert_ne!(first, shared.add_iff("b.iff"));
+        assert_ne!(shared.add_iff("d.iff"), shared.add_iff("e.iff"));
+        assert_eq!(shared.entries().len(), 6);
+        assert_eq!(shared.entries()[0].0, "a.iff");
+        std::fs::remove_dir_all(dir).unwrap();
+    }
 }

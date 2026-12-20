@@ -8,7 +8,7 @@
 
 Wind Orchard shares the mainline registry with [Shackleton Shift](../../wflevels/shackleton_shift_cuckoo_village/README.md), clock 22 in the bundle. See [how to run Wind Orchard](2026-12-20-wind-orchard/results.md#running-wind-orchard).
 
-The [desktop measurements](2026-12-20-wind-orchard/results.md) cover all 21 previous clocks, the new exporter and live post switching. The original design and alternatives follow.
+The [desktop measurements](2026-12-20-wind-orchard/results.md) cover all 21 previous clocks, the new exporter and live post switching. The [Gompa comparison](#the-same-body-with-six-masks) extends the investigation to models with different appearances.
 
 ![Cloudgate Gompa in World Foundry, with the clock tower above repeated houses and prayer flags](../plans/2026-12-15-gompa-village-climb/engine/still-24.png)
 
@@ -129,9 +129,9 @@ Bevy’s [automatic instancing example](https://bevy.org/examples/shaders/automa
 
 ![Creator and exporter prepare shared assets and static scenery before any optional GPU work](2026-12-20-wind-orchard/paths.svg)
 
-**Blender workflow.** Leave Mesh Name blank on real rotor geometry. The exporter writes one file per distinct exported model and fill in the references automatically. If one matching rotor is named `rotor.iff`, prefer that name. Repeated explicit names must agree byte for byte or fail before overwriting anything. Imported helper boxes remain excluded. The [export plan](../plans/2026-12-20-offline-mesh-reuse.md) covers conflicts and order-independent tests.
+**Blender workflow.** Leave Mesh Name blank on real rotor geometry. The exporter writes one file per distinct exported model and fills in the references automatically. If one matching rotor is named `rotor.iff`, prefer that name. Repeated explicit names must agree byte for byte or fail before overwriting anything. Imported helper boxes remain excluded. The [export plan](../plans/2026-12-20-offline-mesh-reuse.md) covers conflicts and order-independent tests.
 
-**Reusing `rotor.iff` is sufficient for asset reuse in one slot.** The [exporter](../../wftools/wf_blender/export_level.py) reuses linked mesh datablocks. The [compiler](../../wftools/levcomp-rs/src/asset_registry.rs) looks up the lowercased filename and room slot. A hundred references in that slot can resolve to one packed model. The creator supplies placement and independent behaviour with existing actors.
+**Reusing `rotor.iff` is sufficient for asset reuse in one slot.** The [exporter](../../wftools/wf_blender/export_level.py) reuses linked meshes and independently created byte-identical exports. The [compiler](../../wftools/levcomp-rs/src/asset_registry.rs) looks up the lowercased filename and room slot. A hundred references in that slot can resolve to one packed model. The creator supplies placement and independent behaviour with existing actors.
 
 [Actor binding](../../wfsource/source/game/actor.cc) still constructs an individual render object. The [mesh reader](../../wfsource/source/gfx/rendobj3.cc) allocates its own vertex and material arrays. On GL, changing the model-view matrix flushes pending geometry. Packed size, live geometry memory and draw count therefore need separate measurements.
 
@@ -141,6 +141,16 @@ Bevy’s [automatic instancing example](https://bevy.org/examples/shaders/automa
 | Export | Implemented exact duplicate detection with full byte and binding checks. Bake compatible fixed decorations in small cells. | Existing meshes. A static merge trades independent control and potentially memory for fewer submissions. |
 | Compile | Preserve asset slot lifetimes and validate dependencies. Report candidate groups and exclusions offline. | No runtime duplicate search. |
 | Only if justified | Prepare group membership, bounds and fixed transforms offline for an approved instancing experiment. | The renderer must still handle changing poses, view visibility, exceptional state and actual GPU submission. |
+
+### The same body with six masks
+
+**29.45 → 29.40 → 29.46 engine FPS** on cast1 at the same moment in Cloudgate Gompa’s hour show. Six dancers can reuse one body model while keeping six separately textured masks. The Split-only build saved 135,168 bytes and added six draws per frame. The FPS difference was smaller than the variation within each run. Shared (called Split in the captures) is now the default. Only Gompa keeps Original for live testing. [See the full level sweep](2026-12-21-level-mesh-sweep.md).
+
+Across 22 clocks, 42 groups had the same vertex positions and faces but different appearances. Six groups differed only in material color. The dancers differed in mask UV coordinates, so a color override would have lost texture detail. The existing exporter handled the separated bodies without a new geometry format.
+
+![Split dancers in the Journey camera](2026-12-20-material-overrides/journey.png)
+
+[Investigation](2026-12-20-material-overrides.md) · [Cast1 settings and scenes](2026-12-20-material-overrides/cast1/scenes.jpg) · [18 FPS windows](2026-12-20-material-overrides/cast1/windows.csv)
 
 ### Conditional renderer experiment
 

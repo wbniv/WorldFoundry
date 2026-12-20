@@ -21,7 +21,7 @@ sys.path[:0] = [str(ROOT / 'wftools'), str(HERE), str(HERE.parent / 'clock_commo
 import layout as L  # noqa: E402
 import timeline as tl  # noqa: E402
 import director  # noqa: E402
-from town import build  # noqa: E402
+from town import build, split_dancers  # noqa: E402
 from materials import COLORS, SIZE, pixels, uv_material  # noqa: E402
 import flags  # noqa: E402
 import flagtex  # noqa: E402
@@ -264,6 +264,16 @@ def build_mesh(name, m):
     return mesh
 
 
+def costume_rig(obj, mesh):
+    # A neutral existing palette rig changes only the robe material's
+    # instance palette; all position weights are zero.
+    obj['wf_lion_rig'] = True
+    for attribute, kind in (('wf_lion_region', 'INT'), ('wf_lion_weight', 'FLOAT'),
+                            ('wf_lion_pivot', 'FLOAT_VECTOR')):
+        if attribute not in mesh.attributes:
+            mesh.attributes.new(attribute, kind, 'POINT')
+
+
 shared = {}                 # one datablock (so one .iff) per shared mesh: the houses' shapes, the wheel and its turner
 for name, (m, at, cell) in town.models.items():
     if name == 'TerracesOptimized':
@@ -295,13 +305,7 @@ for name, (m, at, cell) in town.models.items():
         rotc = c
     obj = actor(name, 'platform', pos, mesh, **{'Visibility Mailbox': cell})
     if name.startswith(('Dancer', 'Drummer', 'Cymbalist')):
-        # A neutral existing palette rig changes only the robe material's
-        # instance palette; all position weights are zero.
-        obj['wf_lion_rig'] = True
-        for attribute, kind in (('wf_lion_region', 'INT'), ('wf_lion_weight', 'FLOAT'),
-                                ('wf_lion_pivot', 'FLOAT_VECTOR')):
-            if attribute not in mesh.attributes:
-                mesh.attributes.new(attribute, kind, 'POINT')
+        costume_rig(obj, mesh)
     obj.rotation_euler = (0, 0, rotc * math.tau)
     if name.startswith(('Dancer', 'Drummer')):
         obj.location = (L.DOOR[0], L.DOOR[1], L.COURT_Z + .04)
@@ -361,6 +365,15 @@ sky_dome.build(ROOT, HERE, 'gompa-panorama-source.png', 'GompaSky', L.SKY_CELLS,
                # GOMPA_FLAT_NADIR=0 keeps the cloud sea's texture at the nadir (the plan's wish; a visual change, not
                # yet Will's choice): the shipped level keeps the builder's default flattening
                flat_nadir=os.environ.get('GOMPA_FLAT_NADIR', '1') != '0')
+# Append comparison actors after the original scene to preserve its actor indices.
+for name, (model, at, cell) in split_dancers().models.items():
+    if id(model) not in shared:
+        shared[id(model)] = build_mesh(name, model)
+    mesh = shared[id(model)]
+    obj = actor(name, 'platform', at, mesh, **{'Visibility Mailbox': cell})
+    if name.startswith('DancerBody'):
+        costume_rig(obj, mesh)
+
 indices = {obj.name: i for i, obj in enumerate(bpy.context.scene.objects, 1)}
 missing = [n for n in director.ACTORS if n not in indices]
 assert not missing, f'actors the director writes are missing: {missing}'

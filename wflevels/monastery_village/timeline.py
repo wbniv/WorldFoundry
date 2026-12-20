@@ -906,6 +906,9 @@ def program():
     set_('sf', solo(sc))
     set_('sf2', sm((sc - 1) / 2.5) * (1 - sm((sc - 5.5) / 2.5)))       # a solo's own walk out and back
     ex, ey = cx, cy + 2.4                           # the entry point on the ring, straight out from the doorway
+    set_('split', prop(None, 'Dancer models', 1))
+    split = P.var('split') > .5
+    original = P.var('split') < .5
     for k in range(L.DANCERS):
         off = (5 - 2 * (k // 2)) / 12.0 * (1 if k % 2 == 0 else -1)      # the ring slot, counted from the entry (+ CCW, - CW)
         arc = abs(off) * 8.5                                              # seconds of arc at 2 m/s
@@ -920,16 +923,24 @@ def program():
             py = ite(P.var(pa) > 0, cy + 2.4 * sinr(ang), dy + (ey - dy) * P.var(pl))
             spin = (1.5 if k % 2 == 0 else -1.5) * P.var('ts')
             if k == 0:
-                w(name, 'x', ite(show, px, dx + (cx - dx) * P.var('sf2')))
-                w(name, 'y', ite(show, py, dy + (cy - dy) * P.var('sf2')))
-                w(name, 'c', ite(show, spin, 1.7 * sc))
-            else:
-                w(name, 'x', px)
-                w(name, 'y', py)
-                w(name, 'c', spin)
-            w(name, 'z', L.COURT_Z + .04 + 0.05 * absx(sinr(P.var('ts') / 0.6 + k * .13)))
-    P.cell(L.DANCER_CELL, ite(show, 1, 0))
-    P.cell(L.SOLO_CELL, ite(show | in45, 1, 0))
+                px = ite(show, px, dx + (cx - dx) * P.var('sf2'))
+                py = ite(show, py, dy + (cy - dy) * P.var('sf2'))
+                spin = ite(show, spin, 1.7 * sc)
+            z = L.COURT_Z + .04 + 0.05 * absx(sinr(P.var('ts') / 0.6 + k * .13))
+            # One pose per performer. Write the active actors in the same tick as visibility.
+            for axis, value in zip('xycz', (px, py, spin, z)):
+                set_('dance' + axis, value)
+            with P.when(original):
+                for axis in 'xycz':
+                    w(name, axis, P.var('dance' + axis))
+            with P.when(split):
+                for axis in 'xycz':
+                    for part in ('DancerBody', 'Mask'):
+                        w(f'{part}{k}', axis, P.var('dance' + axis))
+    P.cell(L.DANCER_CELL, ite(show & original, 1, 0))
+    P.cell(L.SOLO_CELL, ite((show | in45) & original, 1, 0))
+    P.cell(L.SPLIT_DANCER_CELL, ite(show & split, 1, 0))
+    P.cell(L.SPLIT_SOLO_CELL, ite((show | in45) & split, 1, 0))
 
     # the drummer plays on his mark on the hour and at half past
     mx_, my_ = 10.5, 4.0
@@ -1202,12 +1213,12 @@ def hour_frame(hour, sec, **k):
 def selftest():
     w, cells = frame(10, 8, 0)
     assert abs(w['minute_hand', 'b'] - 48 / 360) < 1e-9 and abs(w['hour_hand', 'b'] - 304 / 360) < 1e-9
-    assert cells[L.DANCER_CELL] == 0 and cells[L.SOLO_CELL] == 0 and cells[L.DRUM_CELL] == 0
+    assert cells[L.SPLIT_DANCER_CELL] == 0 and cells[L.SPLIT_SOLO_CELL] == 0 and cells[L.DRUM_CELL] == 0
     assert abs(w['HornL', 3040] - L.HORN_REST) < 1e-9
     # the hour show at noon: dancers visible, the horns out, twelve head lifts and none after
     for sec in (0.0, 12.0, 23.9):
-        assert frame(12, 0, sec)[1][L.DANCER_CELL] == 1
-    assert frame(12, 0, 12.0)[0]['HornL', 3040] > 0.99 and frame(12, 0, 30.0)[1][L.DANCER_CELL] == 0
+        assert frame(12, 0, sec)[1][L.SPLIT_DANCER_CELL] == 1
+    assert frame(12, 0, 12.0)[0]['HornL', 3040] > 0.99 and frame(12, 0, 30.0)[1][L.SPLIT_DANCER_CELL] == 0
 
     def lifts(h):
         up = False
@@ -1223,21 +1234,21 @@ def selftest():
     assert frame(12, 0, 30.0)[0]['Yak0Head', 'a'] == 0
     # solos
     assert frame(10, 15, 3.0)[0]['HornL', 3040] > 0.9 and frame(10, 30, 3.0)[1][L.DRUM_CELL] == 1
-    assert frame(10, 45, 3.0)[1][L.SOLO_CELL] == 1 and frame(10, 45, 3.0)[1][L.DANCER_CELL] == 0
+    assert frame(10, 45, 3.0)[1][L.SPLIT_SOLO_CELL] == 1 and frame(10, 45, 3.0)[1][L.SPLIT_DANCER_CELL] == 0
     # dancers never closer than half a metre to one another through the show
     near = 9.9
     for i in range(1100, 1400, 5):
         p = frame(10, 0, i / 100)[0]
         for a in range(L.DANCERS):
             for b in range(a + 1, L.DANCERS):
-                d = math.dist((p[f'Dancer{a}', 'x'], p[f'Dancer{a}', 'y']), (p[f'Dancer{b}', 'x'], p[f'Dancer{b}', 'y']))
+                d = math.dist((p[f'DancerBody{a}', 'x'], p[f'DancerBody{a}', 'y']), (p[f'DancerBody{b}', 'x'], p[f'DancerBody{b}', 'y']))
                 near = min(near, d)
     assert near > 1.2, near
     walk = 9.9
     for i in range(150, 2350, 5):
         p = frame(10, 0, i / 100)[0]
-        out = [a for a in range(L.DANCERS) if p[f'Dancer{a}', 'y'] < 10.8]          # those not still inside the hall wall
-        walk = min([walk] + [math.dist((p[f'Dancer{a}', 'x'], p[f'Dancer{a}', 'y']), (p[f'Dancer{b}', 'x'], p[f'Dancer{b}', 'y']))
+        out = [a for a in range(L.DANCERS) if p[f'DancerBody{a}', 'y'] < 10.8]          # those not still inside the hall wall
+        walk = min([walk] + [math.dist((p[f'DancerBody{a}', 'x'], p[f'DancerBody{a}', 'y']), (p[f'DancerBody{b}', 'x'], p[f'DancerBody{b}', 'y']))
                              for a in out for b in out if a < b])
     assert walk > .9, walk
     # day and night
@@ -1264,7 +1275,7 @@ def selftest():
     assert abs(frame(12, 0, 4.0)[0]['DoorL', 'c'] + OPEN) < 1e-6 and abs(frame(12, 0, 4.0)[0]['DoorR', 'c'] - OPEN) < 1e-6
     assert frame(10, 8, 0)[0]['DoorL', 'c'] == 0 and frame(12, 0, 30)[0]['DoorR', 'c'] == 0 and abs(frame(10, 30, 3.5)[0]['DoorL', 'c']) > .2
     # dancers wait inside the hall wall, so nobody stands in a closed doorway
-    assert frame(12, 0, 0.5)[0]['Dancer3', 'y'] > 11.5 and frame(12, 0, 23.9)[0]['Dancer3', 'y'] > 11.5
+    assert frame(12, 0, 0.5)[0]['DancerBody3', 'y'] > 11.5 and frame(12, 0, 23.9)[0]['DancerBody3', 'y'] > 11.5
     # the stable yak walks out in the 8 s before the hour, stands at its mark for the count, and is back in by the show's end
     out_x, home_x = L.YAK_STABLE[0] - YAK_OUT, L.YAK_STABLE[0]
     yak_x = lambda hour, sec: hour_frame(hour, sec)[0]['Yak0', 'x']

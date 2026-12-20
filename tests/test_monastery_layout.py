@@ -226,8 +226,8 @@ def show_sight(world, segments=SHOW, back=0.0):
             cam = [c - (k - c) / n * back for c, k in zip(cam, look)]
             targets = []
             for k in range(L.DANCERS):
-                if cells[L.DANCER_CELL] or (k == 0 and cells[L.SOLO_CELL]):
-                    x, y, z = (w[f"Dancer{k}", a] for a in "xyz")
+                if cells[L.SPLIT_DANCER_CELL] or (k == 0 and cells[L.SPLIT_SOLO_CELL]):
+                    x, y, z = (w[f"DancerBody{k}", a] for a in "xyz")
                     if y < L.HALL[1] - .2:                              # out of the doorway
                         targets += [(f"Dancer{k}", (x, y, z + DANCER_HEAD), DANCER_H, .25), (f"Dancer{k}", (x, y, z + DANCER_CHEST), DANCER_H, .3)]
             if targets or cells[L.DRUM_CELL]:

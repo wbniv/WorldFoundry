@@ -1,0 +1,112 @@
+[
+  {
+    "at": 14,
+    "key": "DPAD_CENTER",
+    "action": "hold",
+    "ms": 1900
+  },
+  {
+    "at": 17,
+    "key": "DPAD_RIGHT",
+    "action": "hold",
+    "ms": 135
+  },
+  {
+    "at": 18,
+    "capture": "still"
+  },
+  {
+    "at": 19,
+    "key": "DPAD_DOWN",
+    "action": "hold",
+    "ms": 4100
+  },
+  {
+    "at": 24,
+    "key": "DPAD_LEFT",
+    "action": "hold",
+    "ms": 135
+  },
+  {
+    "at": 26,
+    "capture": "original-form"
+  },
+  {
+    "at": 28,
+    "key": "BACK",
+    "action": "hold",
+    "ms": 135
+  },
+  {
+    "at": 35,
+    "capture": "original"
+  },
+  {
+    "at": 90,
+    "key": "DPAD_CENTER",
+    "action": "hold",
+    "ms": 1900
+  },
+  {
+    "at": 93,
+    "key": "DPAD_DOWN",
+    "action": "hold",
+    "ms": 4100
+  },
+  {
+    "at": 98,
+    "key": "DPAD_RIGHT",
+    "action": "hold",
+    "ms": 135
+  },
+  {
+    "at": 100,
+    "capture": "split-form"
+  },
+  {
+    "at": 102,
+    "key": "BACK",
+    "action": "hold",
+    "ms": 135
+  },
+  {
+    "at": 109,
+    "capture": "split"
+  },
+  {
+    "at": 164,
+    "key": "DPAD_CENTER",
+    "action": "hold",
+    "ms": 1900
+  },
+  {
+    "at": 167,
+    "key": "DPAD_DOWN",
+    "action": "hold",
+    "ms": 4100
+  },
+  {
+    "at": 172,
+    "key": "DPAD_LEFT",
+    "action": "hold",
+    "ms": 135
+  },
+  {
+    "at": 174,
+    "capture": "restored-form"
+  },
+  {
+    "at": 176,
+    "key": "BACK",
+    "action": "hold",
+    "ms": 135
+  },
+  {
+    "at": 183,
+    "capture": "restored"
+  },
+  {
+    "at": 237,
+    "capture": "final"
+  }
+]

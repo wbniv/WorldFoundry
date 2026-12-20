@@ -86,8 +86,8 @@ def script(ix, fields):
     costume_palettes = ((0x4b1012, 0xf5c77c), (0x664000, 0xffdf76),
                         (0x102c68, 0x9bcdf3), (0x164926, 0xb7de7e),
                         (0x48205b, 0xe9b9ee), (0x76350e, 0xffc075))
-    poses = ' '.join(f"0 0 0 0 {dark} {light} {ix[f'Dancer{i}']} lion-pose"
-                     for i, (dark, light) in enumerate(costume_palettes))
+    poses = ' '.join(f"0 0 0 0 {dark} {light} {ix[f'{prefix}{i}']} lion-pose"
+                     for prefix in ('Dancer', 'DancerBody') for i, (dark, light) in enumerate(costume_palettes))
     poses += f" 0 0 0 0 {0x4b1012} {0xf5c77c} {ix['Drummer']} lion-pose"
     poses += f" 0 0 0 0 {0x102c68} {0x9bcdf3} {ix['Cymbalist']} lion-pose"
     helpers += ': mg-costume-palettes 1811 mg@ 0 = if ' + poses + ' 1 1811 mg! then ;\n'

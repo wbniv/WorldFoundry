@@ -40,27 +40,25 @@
 		$300000el { 'STR' "reef_tall.iff" }  // IFF RM0 000:00e
 		$300000fl { 'STR' "rockcolliderleft.iff" }  // IFF RM0 000:00f
 		$3000010l { 'STR' "rockcolliderarch.iff" }  // IFF RM0 000:010
-		$3000011l { 'STR' "rockcolliderright.iff" }  // IFF RM0 000:011
-		$3000012l { 'STR' "rockcolliderledge.iff" }  // IFF RM0 000:012
-		$3000013l { 'STR' "rockcolliderpillars.iff" }  // IFF RM0 000:013
-		$3000014l { 'STR' "rockcollidertall.iff" }  // IFF RM0 000:014
-		$3000015l { 'STR' "reef_boxfish.iff" }  // IFF RM0 000:015
-		$3000016l { 'STR' "reef_humbug.iff" }  // IFF RM0 000:016
-		$3000017l { 'STR' "seafan.iff" }  // IFF RM0 000:017
-		$3000018l { 'STR' "featherstar.iff" }  // IFF RM0 000:018
-		$3000019l { 'STR' "nudibranch.iff" }  // IFF RM0 000:019
-		$300001al { 'STR' "wormcrowns.iff" }  // IFF RM0 000:01a
-		$300001bl { 'STR' "featherdusters.iff" }  // IFF RM0 000:01b
-		$300001cl { 'STR' "flowerpotcoral.iff" }  // IFF RM0 000:01c
-		$300001dl { 'STR' "leathercoral.iff" }  // IFF RM0 000:01d
-		$300001el { 'STR' "giantclam.iff" }  // IFF RM0 000:01e
-		$300001fl { 'STR' "guardcrab.iff" }  // IFF RM0 000:01f
-		$3000020l { 'STR' "shrimpone.iff" }  // IFF RM0 000:020
-		$3000021l { 'STR' "shrimptwo.iff" }  // IFF RM0 000:021
-		$3000022l { 'STR' "hermitcrab.iff" }  // IFF RM0 000:022
-		$3000023l { 'STR' "kit_zoanthid.iff" }  // IFF RM0 000:023
-		$3000024l { 'STR' "kit_cups.iff" }  // IFF RM0 000:024
-		$3000025l { 'STR' "kit_crust.iff" }  // IFF RM0 000:025
+		$3000011l { 'STR' "rockcolliderledge.iff" }  // IFF RM0 000:011
+		$3000012l { 'STR' "rockcolliderpillars.iff" }  // IFF RM0 000:012
+		$3000013l { 'STR' "rockcollidertall.iff" }  // IFF RM0 000:013
+		$3000014l { 'STR' "reef_boxfish.iff" }  // IFF RM0 000:014
+		$3000015l { 'STR' "reef_humbug.iff" }  // IFF RM0 000:015
+		$3000016l { 'STR' "seafan.iff" }  // IFF RM0 000:016
+		$3000017l { 'STR' "featherstar.iff" }  // IFF RM0 000:017
+		$3000018l { 'STR' "nudibranch.iff" }  // IFF RM0 000:018
+		$3000019l { 'STR' "wormcrowns.iff" }  // IFF RM0 000:019
+		$300001al { 'STR' "featherdusters.iff" }  // IFF RM0 000:01a
+		$300001bl { 'STR' "flowerpotcoral.iff" }  // IFF RM0 000:01b
+		$300001cl { 'STR' "leathercoral.iff" }  // IFF RM0 000:01c
+		$300001dl { 'STR' "giantclam.iff" }  // IFF RM0 000:01d
+		$300001el { 'STR' "guardcrab.iff" }  // IFF RM0 000:01e
+		$300001fl { 'STR' "shrimpone.iff" }  // IFF RM0 000:01f
+		$3000020l { 'STR' "hermitcrab.iff" }  // IFF RM0 000:020
+		$3000021l { 'STR' "kit_zoanthid.iff" }  // IFF RM0 000:021
+		$3000022l { 'STR' "kit_cups.iff" }  // IFF RM0 000:022
+		$3000023l { 'STR' "kit_crust.iff" }  // IFF RM0 000:023
 	}
 	{ 'ALGN' .align(2048) }
 	{ 'LVL' [ "aquarium_thai_reef.lvl" ] }
@@ -98,27 +96,25 @@
 		{ 'ASS' $300000el [ "reef_tall.iff" ] }  // IFF RM0 000:00e
 		{ 'ASS' $300000fl [ "rockcolliderleft.iff" ] }  // IFF RM0 000:00f
 		{ 'ASS' $3000010l [ "rockcolliderarch.iff" ] }  // IFF RM0 000:010
-		{ 'ASS' $3000011l [ "rockcolliderright.iff" ] }  // IFF RM0 000:011
-		{ 'ASS' $3000012l [ "rockcolliderledge.iff" ] }  // IFF RM0 000:012
-		{ 'ASS' $3000013l [ "rockcolliderpillars.iff" ] }  // IFF RM0 000:013
-		{ 'ASS' $3000014l [ "rockcollidertall.iff" ] }  // IFF RM0 000:014
-		{ 'ASS' $3000015l [ "reef_boxfish.iff" ] }  // IFF RM0 000:015
-		{ 'ASS' $3000016l [ "reef_humbug.iff" ] }  // IFF RM0 000:016
-		{ 'ASS' $3000017l [ "seafan.iff" ] }  // IFF RM0 000:017
-		{ 'ASS' $3000018l [ "featherstar.iff" ] }  // IFF RM0 000:018
-		{ 'ASS' $3000019l [ "nudibranch.iff" ] }  // IFF RM0 000:019
-		{ 'ASS' $300001al [ "wormcrowns.iff" ] }  // IFF RM0 000:01a
-		{ 'ASS' $300001bl [ "featherdusters.iff" ] }  // IFF RM0 000:01b
-		{ 'ASS' $300001cl [ "flowerpotcoral.iff" ] }  // IFF RM0 000:01c
-		{ 'ASS' $300001dl [ "leathercoral.iff" ] }  // IFF RM0 000:01d
-		{ 'ASS' $300001el [ "giantclam.iff" ] }  // IFF RM0 000:01e
-		{ 'ASS' $300001fl [ "guardcrab.iff" ] }  // IFF RM0 000:01f
-		{ 'ASS' $3000020l [ "shrimpone.iff" ] }  // IFF RM0 000:020
-		{ 'ASS' $3000021l [ "shrimptwo.iff" ] }  // IFF RM0 000:021
-		{ 'ASS' $3000022l [ "hermitcrab.iff" ] }  // IFF RM0 000:022
-		{ 'ASS' $3000023l [ "kit_zoanthid.iff" ] }  // IFF RM0 000:023
-		{ 'ASS' $3000024l [ "kit_cups.iff" ] }  // IFF RM0 000:024
-		{ 'ASS' $3000025l [ "kit_crust.iff" ] }  // IFF RM0 000:025
+		{ 'ASS' $3000011l [ "rockcolliderledge.iff" ] }  // IFF RM0 000:011
+		{ 'ASS' $3000012l [ "rockcolliderpillars.iff" ] }  // IFF RM0 000:012
+		{ 'ASS' $3000013l [ "rockcollidertall.iff" ] }  // IFF RM0 000:013
+		{ 'ASS' $3000014l [ "reef_boxfish.iff" ] }  // IFF RM0 000:014
+		{ 'ASS' $3000015l [ "reef_humbug.iff" ] }  // IFF RM0 000:015
+		{ 'ASS' $3000016l [ "seafan.iff" ] }  // IFF RM0 000:016
+		{ 'ASS' $3000017l [ "featherstar.iff" ] }  // IFF RM0 000:017
+		{ 'ASS' $3000018l [ "nudibranch.iff" ] }  // IFF RM0 000:018
+		{ 'ASS' $3000019l [ "wormcrowns.iff" ] }  // IFF RM0 000:019
+		{ 'ASS' $300001al [ "featherdusters.iff" ] }  // IFF RM0 000:01a
+		{ 'ASS' $300001bl [ "flowerpotcoral.iff" ] }  // IFF RM0 000:01b
+		{ 'ASS' $300001cl [ "leathercoral.iff" ] }  // IFF RM0 000:01c
+		{ 'ASS' $300001dl [ "giantclam.iff" ] }  // IFF RM0 000:01d
+		{ 'ASS' $300001el [ "guardcrab.iff" ] }  // IFF RM0 000:01e
+		{ 'ASS' $300001fl [ "shrimpone.iff" ] }  // IFF RM0 000:01f
+		{ 'ASS' $3000020l [ "hermitcrab.iff" ] }  // IFF RM0 000:020
+		{ 'ASS' $3000021l [ "kit_zoanthid.iff" ] }  // IFF RM0 000:021
+		{ 'ASS' $3000022l [ "kit_cups.iff" ] }  // IFF RM0 000:022
+		{ 'ASS' $3000023l [ "kit_crust.iff" ] }  // IFF RM0 000:023
 	}
 	{ 'ALGN' .align(2048) }
 }

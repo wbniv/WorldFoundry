@@ -75,6 +75,7 @@ echo "[2/5] levcomp-rs  $LEVEL.lev.bin  →  $LEVEL.lvl + asset.inc + $LEVEL.iff
 # See docs/plans/2026-06-03-smb-shared-mesh-dir.md.
 MESH_DIR="."
 MESH_REF_PREFIX=""
+SHARE_MODELS=0
 if [[ -f "$LEVEL_DIR/mesh.flags" ]]; then
   # shellcheck disable=SC1091
   source "$LEVEL_DIR/mesh.flags"
@@ -85,6 +86,7 @@ LEVCOMP_ARGS=("$LEVEL.lev.bin" "$OBJECTS_LC" "$LEVEL.lvl" "$OAD_DIR"
   --iff-txt "$LEVEL.iff.txt"
   --textile-ini "$LEVEL.ini")
 [[ -n "$MESH_REF_PREFIX" ]] && LEVCOMP_ARGS+=(--mesh-ref-prefix "$MESH_REF_PREFIX")
+[[ "$SHARE_MODELS" == 1 ]] && LEVCOMP_ARGS+=(--share-models)
 # shellcheck disable=SC2206
 [[ -n "${WF_LEVCOMP_ARGS:-}" ]] && LEVCOMP_ARGS+=(${WF_LEVCOMP_ARGS})
 "$LEVCOMP" "${LEVCOMP_ARGS[@]}"

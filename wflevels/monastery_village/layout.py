@@ -504,6 +504,7 @@ DAWN, DUSK = 19800.0, 63000.0
 LIGHTS = (('Sun', (.20, .24, .36), (.78, .76, .69), (.14, .05, 0.)),
           ('Ambient', (.30, .32, .42), (.62, .62, .60), (.05, .02, 0.)))
 DANCER_CELL, SOLO_CELL, DRUM_CELL, SNOW_CELL0 = 230, 231, 232, 240
+SPLIT_DANCER_CELL, SPLIT_SOLO_CELL = 235, 236
 SKY_CELLS = (284, 285, 286)
 # Visibility mailboxes of the movers and the settings-driven scenery. Each walker has its own cell, so it can go in at a
 # door or down the well on its own (the caravan walks 3 m apart). Houses, their lit windows and the prayer wheels have

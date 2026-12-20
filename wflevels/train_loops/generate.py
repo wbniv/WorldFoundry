@@ -9,6 +9,8 @@ from pathlib import Path
 import bpy
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / "clock_common"))
+from model_colors import share_colors  # noqa: E402
 ROOT = HERE.parent.parent
 sys.path[:0] = [str(ROOT/'wftools'), str(ROOT/'wflevels/clock_common'), str(HERE)]
 import wf_blender
@@ -274,7 +276,10 @@ for component in range(6):
     target = 'cs_wide' if component < 3 else 'LookAt'
     lines.append(f'    tl-c{component} {axes[component%3]} {idx[target]} write-actor-mailbox')
 lines += ['  then', ';\ntl-tick\n']
-director['wf_Script']='\n'.join(lines)
+director['wf_Script'] = share_colors(
+    bpy.data.objects, idx, '\n'.join(lines), "tl-tick",
+    [(["HourEngine", "MinuteEngine"], [1, 4])],
+)
 (HERE/'actor-map.json').write_text(json.dumps({'indices':idx,'camera_drift_field':drift,
     'vehicles':[{'name':name,'kind':kind,'loop':loop,'offset_radians':offset} for name,kind,loop,offset in vehicles]},indent=2)+'\n')
 bpy.ops.wf.export_level(filepath=str(HERE/'train_loops.lev'))

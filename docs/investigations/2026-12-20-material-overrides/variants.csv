@@ -1,0 +1,52 @@
+level,slot,varying_fields,models,distinct_payloads,position_face_bytes_repeated,color_slots,names
+minute_machine,RM0,color,24,24,4416,0,domino_00.iff domino_01.iff domino_02.iff domino_03.iff domino_04.iff domino_05.iff domino_06.iff domino_07.iff domino_08.iff domino_09.iff domino_10.iff domino_11.iff domino_12.iff domino_13.iff domino_14.iff domino_15.iff domino_16.iff domino_17.iff domino_18.iff domino_19.iff domino_20.iff domino_21.iff domino_22.iff domino_23.iff
+train_loops,RM0,color,2,2,5656,1 4,hourengine.iff minuteengine.iff
+cuckoo_village,PERM,texture+OPAC,3,3,86056,,alpineskyday.iff alpineskynight.iff alpineskywarm.iff
+cuckoo_village,PERM,texture+OPAC,3,3,86056,,alpinedomeday.iff alpinedomenight.iff alpinedomewarm.iff
+moon_lantern,RM0,texture,2,2,13464,,moon0.iff moon16.iff
+moon_lantern,RM0,texture,2,2,13464,,moon1.iff moon17.iff
+moon_lantern,RM0,texture,2,2,13464,,moon18.iff moon2.iff
+moon_lantern,RM0,texture,2,2,13464,,moon19.iff moon3.iff
+moon_lantern,RM0,texture,2,2,13464,,moon20.iff moon4.iff
+moon_lantern,RM0,texture,2,2,13464,,moon21.iff moon5.iff
+moon_lantern,RM0,texture,2,2,13464,,moon22.iff moon6.iff
+moon_lantern,RM0,texture,2,2,13464,,moon23.iff moon7.iff
+moon_lantern,RM0,texture,2,2,13464,,moon24.iff moon8.iff
+moon_lantern,RM0,texture,2,2,13464,,moon25.iff moon9.iff
+moon_lantern,RM0,texture,2,2,13464,,moon10.iff moon26.iff
+moon_lantern,RM0,texture,2,2,13464,,moon11.iff moon27.iff
+moon_lantern,RM0,texture,2,2,13464,,moon12.iff moon28.iff
+moon_lantern,RM0,texture,2,2,13464,,moon13.iff moon29.iff
+moon_lantern,RM0,texture,2,2,13464,,moon14.iff moon30.iff
+moon_lantern,RM0,texture,2,2,13464,,moon15.iff moon31.iff
+dutch_cuckoo_village,PERM,texture+OPAC,3,3,86056,,dutchskyday.iff dutchskynight.iff dutchskywarm.iff
+monastery_village,PERM,texture+OPAC,3,3,86056,,gompaskyday.iff gompaskynight.iff gompaskywarm.iff
+monastery_village,RM0,texture,2,2,42808,,terraces.iff terracesoptimized.iff
+monastery_village,RM0,texture,2,2,31744,,terracesides.iff terracesidessmall.iff
+monastery_village,RM0,flags+OPAC,2,2,384,,cloudlayer0.iff cloudsea.iff
+monastery_village,RM0,uv,6,6,51080,,dancer0.iff dancer1.iff dancer2.iff dancer3.iff dancer4.iff dancer5.iff
+monastery_village,RM0,uv,2,2,4424,,villager0.iff villager1.iff
+lantern_bridge,PERM,texture+OPAC,3,3,86056,,lanternskyday.iff lanternskynight.iff lanternskywarm.iff
+lantern_bridge,RM0,uv,2,2,3388,,lionl.iff lionr.iff
+lantern_bridge,RM0,uv,2,2,10260,,lionlhead.iff lionrhead.iff
+iceland_cuckoo_village,PERM,texture,3,3,86056,,icelandskyday.iff icelandskynight.iff icelandskywarm.iff
+iceland_cuckoo_village,PERM,texture,3,3,7208,,icelandskylowday.iff icelandskylownight.iff icelandskylowwarm.iff
+mondriaan_cuckoo_village,PERM,color+OPAC,3,3,86056,0,pierskyday.iff pierskynight.iff pierskywarm.iff
+mondriaan_cuckoo_village,RM0,color,2,2,3704,0,keeper0.iff keeper2.iff
+mondriaan_cuckoo_village,RM0,color,3,3,3232,0,arm00.iff arm10.iff arm20.iff
+mondriaan_cuckoo_village,RM0,color,3,3,3232,0,arm01.iff arm11.iff arm21.iff
+midnight_painters,PERM,texture+MSHD+OPAC,4,4,129084,,paintskyday.iff paintskynight.iff paintskyoil.iff paintskystars.iff
+midnight_painters,RM0,uv,4,4,10632,,arms0.iff arms1.iff arms2.iff arms3.iff
+midnight_painters,RM0,uv,4,4,720,,panel0.iff panel1.iff panel2.iff panel3.iff
+shackleton_shift_cuckoo_village,PERM,color+OPAC,3,3,86056,0,lunarskyday.iff lunarskynight.iff lunarskywarm.iff
+shackleton_shift_cuckoo_village,RM0,uv,4,2,26112,,ground0.iff ground1.iff ground2.iff ground3.iff
+shackleton_shift_cuckoo_village,RM0,exact,2,1,0,,hab0.iff hab1.iff
+shackleton_shift_cuckoo_village,RM0,exact,12,1,0,,port0.iff port1.iff port10.iff port11.iff port2.iff port3.iff port4.iff port5.iff port6.iff port7.iff port8.iff port9.iff
+shackleton_shift_cuckoo_village,RM0,color,10,3,32800,5,lab10.iff lab11.iff lab2.iff lab3.iff lab4.iff lab5.iff lab6.iff lab7.iff lab8.iff lab9.iff
+shackleton_shift_cuckoo_village,RM0,exact,2,1,0,,hatch0.iff hatch1.iff
+shackleton_shift_cuckoo_village,RM0,exact,5,1,0,,array0.iff array1.iff array2.iff array3.iff array4.iff
+shackleton_shift_cuckoo_village,RM0,exact,8,1,0,,axle00.iff axle01.iff axle10.iff axle11.iff axle20.iff axle21.iff axle30.iff axle31.iff
+shackleton_shift_cuckoo_village,RM0,exact,6,1,0,,wheel00.iff wheel01.iff wheel02.iff wheel10.iff wheel11.iff wheel12.iff
+shackleton_shift_cuckoo_village,RM0,exact,2,1,0,,drum0.iff drum1.iff
+shackleton_shift_cuckoo_village,RM0,exact,4,1,0,,leg00.iff leg01.iff leg10.iff leg11.iff
+shackleton_shift_cuckoo_village,RM0,exact,2,1,0,,suit0.iff suit1.iff

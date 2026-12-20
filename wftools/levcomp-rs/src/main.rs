@@ -36,7 +36,7 @@ use std::process;
 const VERSION: &str = env!("CARGO_PKG_VERSION");
 
 fn usage() -> ! {
-    eprintln!("Usage: levcomp <input.lev.bin> <objects.lc> <output.lvl> [<oad_dir>] [--mesh-dir <dir>] [--iff-txt <path>] [--no-default-settings] [--textile-ini <path>]");
+    eprintln!("Usage: levcomp <input.lev.bin> <objects.lc> <output.lvl> [<oad_dir>] [--mesh-dir <dir>] [--share-models] [--iff-txt <path>] [--no-default-settings] [--textile-ini <path>]");
     eprintln!("       levcomp decompile <input.iff> <objects.lc> [--oad-dir <dir>] [-o <output.lev>] [--list | --level <tag|index>]");
     eprintln!();
     eprintln!("  oad_dir:        directory of compiled <class>.oad files (optional).");
@@ -45,6 +45,7 @@ fn usage() -> ! {
     eprintln!("  --no-default-settings: do not append a default LevelSettings holder to a level that");
     eprintln!("                  has none (default: appended when oad_dir holds global_settings.inc,");
     eprintln!("                  so every level offers the global settings such as Show framerate).");
+    eprintln!("  --share-models: pack byte-identical MODL files once per asset slot.");
     eprintln!("  --mesh-dir:     directory containing mesh .iff files (optional).");
     eprintln!("  --mesh-ref-prefix: path prefix prepended to mesh file-include refs in the");
     eprintln!("                  .iff.txt (e.g. \"../smb/\" for a shared mesh dir; default none).");
@@ -157,6 +158,7 @@ fn main() {
     let mut mesh_dir_str: Option<String> = None;
     let mut iff_txt_str: Option<String> = None;
     let mut textile_ini_str: Option<String> = None;
+    let mut share_models = false;
     let mut no_default_settings = false;
     let mut mesh_ref_prefix = String::new();
     {
@@ -174,6 +176,8 @@ fn main() {
                 i += 1;
                 if i >= args.len() { usage(); }
                 iff_txt_str = Some(args[i].clone());
+            } else if args[i] == "--share-models" {
+                share_models = true;
             } else if args[i] == "--no-default-settings" {
                 no_default_settings = true;
             } else if args[i] == "--textile-ini" {
@@ -330,6 +334,10 @@ fn main() {
 
     // Build asset registry — populated during OAD serialization inside write().
     let mut assets = asset_registry::AssetRegistry::new();
+
+    if share_models {
+        assets.share_models_in(mesh_dir.unwrap_or_else(|| Path::new(".")));
+    }
 
     let mut plan = lvl_writer::LevelPlan {
         objects: &objects,

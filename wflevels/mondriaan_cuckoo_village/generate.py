@@ -9,6 +9,8 @@ import sys
 import bpy
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / "clock_common"))
+from model_colors import share_colors  # noqa: E402
 ROOT = HERE.parents[1]
 OAS = ROOT / "wfsource/source/oas"
 sys.path[:0] = [str(ROOT / "wftools"), str(HERE)]
@@ -160,7 +162,12 @@ fields = {f["key"]: f["index"] for f in catalog["fields"] if f["width"]}
 indices = {obj.name: i for i, obj in enumerate(bpy.context.scene.objects, 1)}
 missing = [nm for nm in director.ACTORS if nm not in indices]
 assert not missing, f"actors the director writes are missing: {missing}"
-direct["wf_Script"] = director.script(indices, fields)
+direct["wf_Script"] = share_colors(
+    bpy.data.objects, indices, director.script(indices, fields), "mc-tick",
+    [(["Keeper0", "Keeper2"], [0]),
+     (["Arm00", "Arm10", "Arm20"], [0]),
+     (["Arm01", "Arm11", "Arm21"], [0])],
+)
 (HERE / "actor-map.json").write_text(json.dumps({"indices": indices}, indent=2) + "\n")
 bpy.ops.wf.export_level(filepath=str(HERE / f"{L.LEVEL}.lev"))
 tris = {nm: m.triangles() for nm, (m, _, _) in scene.models.items()}

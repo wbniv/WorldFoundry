@@ -30,7 +30,7 @@ FIELDS = {"Camera motion": (0, 1, 0), "Window lights": (0, 1, 1), "Snowfall": (0
           "Flag flapping speed": (0, 200, 100), "Chimney smoke": (0, 1, 1), "Cliffs and court": (0, 1, 1),
           "Terraces": (0, 1, 1), "Retaining walls": (0, 1, 1), "Waterfall": (0, 1, 1), "Prayer flags": (0, 1, 1),
           "Smaller terrace stone": (0, 1, 0), "Smaller terrace earth": (0, 1, 0),
-          "Waterfall streaks": (0, 1, 1), "Simplified waterfall": (0, 1, 1), "Time of day": (0, 4, 0)}
+          "Waterfall streaks": (0, 1, 1), "Simplified waterfall": (0, 1, 1), "Dancer models": (0, 1, 1), "Time of day": (0, 4, 0)}
 
 
 def test_the_reference_model_checks_itself():
@@ -74,7 +74,7 @@ def test_time_of_day_changes_the_look_and_nothing_that_keeps_time():
                 elif not key[0].startswith(("Vulture", "Smoke")):
                     assert value == real[0][key], (choice, key)
             assert [cells[c] for c in windows] == [then_cells[c] for c in windows], choice
-            assert all(cells[c] == real[1][c] for c in (L.DANCER_CELL, L.SOLO_CELL, L.DRUM_CELL)), choice
+            assert all(cells[c] == real[1][c] for c in (L.SPLIT_DANCER_CELL, L.SPLIT_SOLO_CELL, L.DRUM_CELL)), choice
 
 
 def test_chimney_smoke_setting_hides_and_stops_its_animation():
@@ -554,3 +554,21 @@ def test_the_overshot_wheel_is_fed_by_its_flume_and_the_fall_is_tall():
     b0, b1 = (tl.frame(10, 4, s_)[0]["WaterWheel", "b"] for s_ in (40.0, 41.0))
     assert side * (b1 - b0) > 0, "the wheel turns the way Will confirmed for a pour on this side"
     assert tl.frame(10, 4, 40.0)[0]["MillWheel", "b"] == b0, "the prayer drum on the axle turns with the wheel"
+
+
+def test_split_masks_and_bodies_follow_the_original_pose_and_visibility():
+    layout, timeline = level_modules.load("monastery_village", "layout", "timeline")
+    for minute, second in ((0, 1), (0, 9.5), (0, 19), (0, 23), (45, 4), (45, 11), (5, 0)):
+        original, old = timeline.frame(12, minute, second, effects={"Dancer models": 0})
+        split, new = timeline.frame(12, minute, second)
+        for full, parts in ((layout.DANCER_CELL, layout.SPLIT_DANCER_CELL),
+                            (layout.SOLO_CELL, layout.SPLIT_SOLO_CELL)):
+            assert old[full] == new[parts]
+            assert old[parts] == new[full] == 0
+        for i in range(layout.DANCERS):
+            for axis in "xycz":
+                key = (f"Dancer{i}", axis)
+                assert key not in split
+                for name in (f"DancerBody{i}", f"Mask{i}"):
+                    assert (name, axis) not in original
+                    assert split.get((name, axis)) == original.get(key)

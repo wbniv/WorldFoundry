@@ -28,7 +28,8 @@ ENTRYPOINTS = {
 }
 ASSET_EXTENSIONS = {".png", ".jpg", ".jpeg", ".ttf", ".otf", ".fth", ".json", ".csv", ".blend"}
 EXTERNAL = {"PIL", "addon_utils", "bmesh", "bpy", "bpy_extras", "mathutils", "numpy", "wf_blender", "wf_core"}
-SHARED = {"moon_phase": "wflevels/clock_common/moon_phase.py",
+SHARED = {"model_colors": "wflevels/clock_common/model_colors.py",
+          "moon_phase": "wflevels/clock_common/moon_phase.py",
           "moon_geometry": "wflevels/clock_common/moon_geometry.py",
           "moon_forth": "wflevels/clock_common/moon_forth.py",
           "clock_mesh": "wflevels/clock_common/clock_mesh.py",

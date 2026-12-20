@@ -2,6 +2,14 @@
 
 **Integrated on `2026-new-level` · 20 December 2026.** See the [21-clock comparison and measurements](../investigations/2026-12-20-wind-orchard/results.md). Mesh reuse is an exporter operation. Wind Orchard adds a native settings actor after Shackleton and keeps the existing renderer. The measurement set predates the addition of Shackleton as clock 22. The table below records the starting point.
 
+**Standard authoring workflow.** Leave Mesh Name blank for automatic reuse of byte-identical exports. Keep explicit references when names have external meaning. For different appearances, see the [material override audit](../investigations/2026-12-20-material-overrides.md) before introducing a new geometry format. Never discard material, UV, color or rig differences to make exports compare equal.
+
+## Existing levels with distinct filenames
+
+The [December 21 sweep](../investigations/2026-12-21-level-mesh-sweep.md) enables `SHARE_MODELS=1` in a level’s `mesh.flags` when nothing outside the level needs to look up a removed model name. This passes `--share-models` to levcomp. It compares whole exported model files within each room and PERM separately, keeps the first filename and assigns contiguous IDs. Explicit source names remain editable. Leave this off for assets referenced by external name or ID. Inspect debug tools for assumptions about the number of actors per filename.
+
+For solid color variants, the [clock helper](../../wflevels/clock_common/model_colors.py) moves the varying slots into the first three positions and emits one-time writes through the director. Reserve cell 1812 in clocks using this helper. Recheck effective material values per actor and compare fixed captures after changes.
+
 ## What the current player does
 
 Suppose 100 independently placed actors in one asset slot all use `tree.iff`. One filename is sufficient to pack that model once. Moving one tree does not require a new mesh. The loader can still allocate 100 sets of vertices, and a view containing all 100 actors can still require 100 draws for one opaque material run per actor. A hidden actor, an extra material or a different rendering path changes that count.
