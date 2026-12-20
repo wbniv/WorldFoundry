@@ -125,6 +125,11 @@ def check_director(tmp_path, monkeypatch):
                 assert cell(layout.BIRD) == 1
             sample(hour, 0, 1.1 + count * 1.4)
             assert cell(layout.BIRD) == 0
+        assert cell(layout.HEMISPHERE_FILL) == 0.5
+        for percent in (0, 100, 50, 0):
+            set_field("Hemisphere fill", percent)
+            sample(10, 8, 0)
+            assert cell(layout.HEMISPHERE_FILL) == pytest.approx(percent / 100)
         set_field("Camera motion", 1)
         p = sample(10, 8, 0)
         assert [p["Camera", a + "_POS"] for a in "XYZ"] == pytest.approx(
@@ -228,14 +233,28 @@ def test_packed_scene_has_only_solid_materials(monkeypatch):
     end = start + 8 + struct.unpack_from("<I", data, start + 4)[0]
     models = list(find_models(data, start, end))
     assert len(models) == 144  # 141 village models and three sky domes
-    materials = set()
+    packed = []
     for _, model in models:
         table, = [model[a:b] for tag, _, a, b in chunks(model, 8, len(model)) if tag == b"MATL"]
         assert table
+        slots = []
         for flags, color, name in struct.iter_unpack("<II256s", table):
             assert flags in (0, 4) and not name.strip(b"\0")
-            materials.add((flags, color))
-    assert {(4, 0xEFEFEF), (4, 0x212121), (0, 0xE62908), (4, 0x083AA5)} <= materials
+            slots.append((flags, color))
+        packed.append(slots)
+
+    # The three prelit domes precede the scene in the Blender export. Each
+    # mesh assigns slots in order of first use, including lit/prelit twins.
+    expected = [[(4, rgb)] for rgb in (0x10276B, 0x94BDEF, 0xFFCA91)]
+    with patch.dict(sys.modules), patch.object(sys, "path", list(sys.path)):
+        _, scene = level_modules.load("mondriaan_cuckoo_village", "layout", "scene")
+        for mesh, _, _ in scene.build().models.values():
+            slots = []
+            for key in dict.fromkeys(mesh.colors):
+                color = bytes(scene.PALETTE[key.lstrip("+")])
+                slots.append((4 if key.startswith("+") else 0, int.from_bytes(color, "big")))
+            expected.append(slots)
+    assert packed == expected
 
     # The packer may emit blank page headers and a minimal empty permanent page.
     tables = 0

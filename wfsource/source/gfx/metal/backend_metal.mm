@@ -171,6 +171,7 @@ struct Uniforms {
     float4x4 mvp;
     float4x4 mv;
     float3   ambient;
+    float4   hemisphere;
     int      lighting;
     float4   light_dir[3];
     float4   light_color[3];
@@ -203,6 +204,13 @@ vertex VertexOut wf_vs(VertexIn v                  [[stage_in]],
         o.paintNormal = N;
 #endif
         float3 lit = u.ambient;
+#ifdef WF_STYLE
+        if (u.hemisphere.w > 0.0) {
+            float sky = 0.5 + 0.5 * dot(N, u.hemisphere.xyz);
+            float3 tint = mix(float3(0.82, 0.74, 0.66), float3(1.0, 1.06, 1.14), sky);
+            lit *= mix(float3(1.0), tint, u.hemisphere.w);
+        }
+#endif
         for (int i = 0; i < 3; ++i) {
             lit += u.light_color[i].xyz *
                    max(0.0, dot(N, u.light_dir[i].xyz));
@@ -410,6 +418,7 @@ struct Uniforms
     simd::float4x4 mvp;
     simd::float4x4 mv;
     simd::float3   ambient;
+    simd::float4   hemisphere;
     int32_t        lighting;
     simd::float4   light_dir[3];
     simd::float4   light_color[3];
@@ -1133,6 +1142,10 @@ private:
     {
         u.mvp = Float16ToSimd(_mvp);
         u.mv  = Float16ToSimd(_mv);
+        // The camera view saved for labels also preserves world +Z in eye
+        // space across object transforms and translucent replay.
+        const float fill = !_curTexture && _shader.code == wfshader::STND ? HemisphereFill() : 0.f;
+        u.hemisphere = simd::float4{_textView[8], _textView[9], _textView[10], fill};
         u.ambient  = simd::float3{ _ambient[0], _ambient[1], _ambient[2] };
         // A prelit batch is unlit by definition: its vertex colors are final.
         u.lighting = (_lightingEnabled && !_curPrelit) ? 1 : 0;
@@ -1350,7 +1363,7 @@ private:
         }
 
         // SetStyleShading flushes whenever activity changes, so one batch has one program.
-        const bool styled = RBStyleShadingActive(_style);
+        const bool styled = RBStyleShadingActive(_style) || (u.lighting && u.hemisphere.w > 0.f);
         if (_indexedPaletteEnabled && !EnsureIndexedPipelines()) std::abort();
         // Text and images have their own alpha; an untextured batch has no holes.
         if (id<MTLRenderPipelineState> paint = BindPaint(u)) {

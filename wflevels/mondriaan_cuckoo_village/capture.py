@@ -45,7 +45,7 @@ def shots():
     return out
 
 
-def run(engine, name, spec, out, port, indices):
+def run(engine, name, spec, out, port, indices, fill):
     hour, minute, second = spec.get(
         "clock", (10, 5, 0.0)
     )  # 10:05:00: between shows, no hold
@@ -73,6 +73,8 @@ def run(engine, name, spec, out, port, indices):
         "--debug-port",
         str(port),
     ]
+    if fill is not None:
+        cmd.append(f"--property=MondriaanSettings.Hemisphere fill={fill}")
     if name == "Empty":
         cmd.append("--property=MondriaanSettings.Houses=0")
     if name in ("Full", "FullFront"):
@@ -139,7 +141,7 @@ def run(engine, name, spec, out, port, indices):
     if max(high - low for low, high in extrema) < 30:
         raise RuntimeError(f"{name}: no visible scene: {extrema}")
     print(f"{path}  camera vs timeline.py: {worst * 1000:.1f} mm", flush=True)
-    return dict(view=view, date=date, clock=stamp, camera_error_mm=worst * 1000)
+    return dict(view=view, date=date, clock=stamp, fill=fill, camera_error_mm=worst * 1000)
 
 
 def main():
@@ -150,7 +152,10 @@ def main():
         "--engine", type=Path, default=Path("/build/wf-game/src/engine/wf_game")
     )
     parser.add_argument("--port", type=int, default=18070)
+    parser.add_argument("--fill", type=int, metavar="PERCENT", help="Hemisphere fill (0–100)")
     args = parser.parse_args()
+    if args.fill is not None and not 0 <= args.fill <= 100:
+        parser.error("--fill must be between 0 and 100")
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
     indices = json.loads((HERE / "actor-map.json").read_text())["indices"]
@@ -160,7 +165,7 @@ def main():
     summary = json.loads(summary_path.read_text()) if summary_path.exists() else {}
     for i, name in enumerate(names):
         summary.setdefault("shots", {})[name] = run(
-            args.engine, name, table[name], out, args.port + i, indices
+            args.engine, name, table[name], out, args.port + i, indices, args.fill
         )
         summary_path.write_text(json.dumps(summary, indent=1) + "\n")
 

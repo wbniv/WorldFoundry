@@ -201,6 +201,7 @@ def script(ix, fields):
     out += [
         ": mc-visible > if 1 else 0 then ;",
         ": mc-density",
+        f"{setting('Hemisphere fill', 50)} 100 / {L.HEMISPHERE_FILL} mc!",
         f"{setting('Houses', 30)} {put('count')}",
         f"{setting('Window lights', 1)} {put('lit')}",
         f"{setting('Water glints', 1)} {L.GLINTS} mc!",

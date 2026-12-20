@@ -92,6 +92,24 @@ int main(int argc, char** argv) {
         glUniform1i(glGetUniformLocation(p,"u_fog"),0);
         glUniform1i(glGetUniformLocation(p,"u_lighting"),1);
         glUniform3f(glGetUniformLocation(p,"u_ambient"),0.4f,0.4f,0.4f);
+        // The same eye-space normal faces sky, wall and ground as the view
+        // changes. Half strength interpolates, zero restores the original.
+        auto checkFill = [&](float y, float z, float strength, int blue) {
+            glUniform4f(glGetUniformLocation(p,"u_hemisphere"),0,y,z,strength);
+            glDrawArrays(GL_TRIANGLES,0,3);
+            glReadPixels(8,8,1,1,GL_RGBA,GL_UNSIGNED_BYTE,rgba);
+            if (int(rgba[2]) < blue-1 || int(rgba[2]) > blue+1) {
+                std::cerr << "hemisphere blue " << int(rgba[2]) << " expected " << blue;
+                return false;
+            }
+            return true;
+        };
+        if (!checkFill(0,1,1,116) || !checkFill(1,0,1,92) || !checkFill(0,-1,1,67)
+            || !checkFill(0,-1,0.5f,85) || !checkFill(0,-1,0,102)) return 11;
+        glUniform1i(glGetUniformLocation(p,"u_lighting"),0);
+        if (!checkFill(0,-1,1,255)) return 12;
+        glUniform1i(glGetUniformLocation(p,"u_lighting"),1);
+        if (!checkFill(0,1,0,102)) return 13;
         glUniform1i(glGetUniformLocation(p,"u_toon_bands"),3);
         glDrawArrays(GL_TRIANGLES,0,3); glFinish(); glReadPixels(8,8,1,1,GL_RGBA,GL_UNSIGNED_BYTE,rgba);
         if (!(rgba[0] >= 80 && rgba[0] <= 90)) { std::cerr << "toon pixel " << int(rgba[0]); return 9; }

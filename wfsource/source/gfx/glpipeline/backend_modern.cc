@@ -93,6 +93,7 @@ static const char* kVS =
     "uniform int  u_lighting;\n"
     "uniform int  u_static_compact;\n"
     "uniform vec3 u_ambient;\n"
+    "uniform vec4 u_hemisphere;\n"
     "uniform vec3 u_light_dir[3];\n"
     "uniform vec3 u_light_color[3];\n"
     "uniform int   u_fog;\n"
@@ -130,6 +131,11 @@ static const char* kVS =
     "        v_paintNormal = N;\n"
     "#endif\n"
     "        vec3 lit = u_ambient;\n"
+    "        if (u_hemisphere.w > 0.0) {\n"
+    "            float sky = 0.5 + 0.5 * dot(N, u_hemisphere.xyz);\n"
+    "            vec3 tint = mix(vec3(0.82, 0.74, 0.66), vec3(1.0, 1.06, 1.14), sky);\n"
+    "            lit *= mix(vec3(1.0), tint, u_hemisphere.w);\n"
+    "        }\n"
     "        for (int i = 0; i < 3; ++i) {\n"
     "            lit += u_light_color[i] * max(0.0, dot(N, u_light_dir[i]));\n"
     "        }\n"
@@ -1436,7 +1442,7 @@ private:
         GLint middleBlue=-1, impasto=-1, relief=-1, reliefUV=-1;
         GLint mvp=-1, mv=-1, tex=-1, useTex=-1, alphaCutout=-1;
         GLint indexed=-1, indexPalette=-1;
-        GLint lighting=-1, compact=-1, ambient=-1, lightDir=-1, lightColor=-1;
+        GLint lighting=-1, compact=-1, ambient=-1, hemisphere=-1, lightDir=-1, lightColor=-1;
         GLint fog=-1, fogColor=-1, fogStart=-1, fogEnd=-1;
         GLint eyeToWorld=-1, absorb=-1, toonBands=-1, caustic=-1;   // WF_STYLE only
     };
@@ -1543,6 +1549,7 @@ private:
         uniforms.alphaCutout = glGetUniformLocation(program, "u_alpha_cutout");
         uniforms.lighting   = glGetUniformLocation(program, "u_lighting");
         uniforms.compact    = glGetUniformLocation(program, "u_static_compact");
+        uniforms.hemisphere = glGetUniformLocation(program, "u_hemisphere");
         uniforms.ambient    = glGetUniformLocation(program, "u_ambient");
         uniforms.lightDir   = glGetUniformLocation(program, "u_light_dir");
         uniforms.lightColor = glGetUniformLocation(program, "u_light_color");
@@ -1784,6 +1791,10 @@ private:
         glUniform1i(uniforms.lighting, (_lightingEnabled && !_curPrelit) ? 1 : 0);
         glUniform1i(uniforms.compact, compactDraw ? 1 : 0);
         glUniform3fv(uniforms.ambient, 1, _ambient);
+        // The camera view saved for labels also preserves world +Z in eye
+        // space across object transforms and translucent replay.
+        const float fill = !_curTexture && _shader.code == wfshader::STND ? HemisphereFill() : 0.f;
+        glUniform4f(uniforms.hemisphere, _textView[8], _textView[9], _textView[10], fill);
         glUniform3fv(uniforms.lightDir,   RB_MAX_LIGHTS, &_lightDir[0][0]);
         glUniform3fv(uniforms.lightColor, RB_MAX_LIGHTS, &_lightColor[0][0]);
         glUniform1i(uniforms.fog, _fogEnabled ? 1 : 0);

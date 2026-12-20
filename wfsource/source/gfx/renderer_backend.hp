@@ -149,6 +149,13 @@ public:
 
     virtual bool SupportsPaintedSky() const { return false; }
     virtual void SetPaintedSky(float /*hour*/, float /*relief*/, float /*stars*/) {}
+    // Level-wide, sampled during camera setup before drawing any batches.
+    virtual void SetHemisphereFill(float strength)
+    {
+        _hemisphereFill = strength > 0.f ? (strength < 1.f ? strength : 1.f) : 0.f;
+    }
+    float HemisphereFill() const { return _hemisphereFill; }
+
     virtual void SetSurfaceRelief(float /*scale*/) {}
     // Backends without material programs keep drawing the base material.
     // Report each unsupported FOURCC once over this renderer's lifetime.
@@ -347,6 +354,7 @@ public:
     virtual void StaticMeshGpuSplit(size_t& vertex, size_t& index) const { vertex = 0; index = 0; }
 
 private:
+    float _hemisphereFill = 0.f;
     std::vector<unsigned> _reportedShaders;
 };
 

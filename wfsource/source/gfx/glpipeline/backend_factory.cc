@@ -173,6 +173,7 @@ public:
     bool SupportsPaintedSky() const override { return _backend.SupportsPaintedSky(); }
     void SetPaintedSky(float hour, float relief, float stars) override
     { _backend.SetPaintedSky(hour, relief, stars); }
+    void SetHemisphereFill(float strength) override { _backend.SetHemisphereFill(strength); }
     void SetSurfaceRelief(float scale) override { _surfaceRelief = scale; }
     void SetMaterialShader(const wfshader::Binding& shader) override
     {

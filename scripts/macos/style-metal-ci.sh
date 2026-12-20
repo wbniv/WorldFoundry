@@ -236,3 +236,38 @@ for name in ("flat-surface", "flat-sky", "night"):
         raise SystemExit(f"No change for {name}")
 PY
 fi
+
+# Compare the standard untextured pipeline with a fixed camera, clock and sky.
+if [ "${WF_METAL_PIER:-0}" = 1 ]; then
+    export WF_WALL_CLOCK=2026-12-20T10:08:00@0
+    for fill in 0 50 100 default; do
+        args=("--property=MondriaanSettings.Camera motion=1" "--property=MondriaanSettings.Time of day=2")
+        if [ "$fill" != default ]; then
+            args+=("--property=MondriaanSettings.Hemisphere fill=$fill")
+        fi
+        capture "$HEAD_BIN" "$CM_BUILD_DIR/wfsource/source/game" \
+            "$OUT/scene/pier-$fill.png" "$OUT/logs/pier-$fill.log" \
+            --frame-step-smoke=30 --cycles=1 -rate20 --no-fps -width=1280 -height=720 \
+            --vram-width=4096 --vram-height=2048 --vram-slot-width=2048 --vram-slot-height=1024 \
+            --vram-perm-width=2048 --vram-perm-height=2048 "${args[@]}" \
+            "-L$CM_BUILD_DIR/wflevels/mondriaan_cuckoo_village-standalone.iff"
+    done
+    python3 - "$OUT/scene" <<'PY'
+import sys
+from pathlib import Path
+sys.path.insert(0, "tests")
+from compare_renderer_frames import read_png
+
+def frame(fill):
+    w, h, rgb = read_png(Path(sys.argv[1]) / f"pier-{fill}.png")
+    assert (w, h) == (1280, 720)
+    return rgb[:w * 670 * 3]  # Exclude the FPS overlay.
+
+off, half, full, default = map(frame, (0, 50, 100, "default"))
+changed = sum(off[i:i+3] != full[i:i+3] for i in range(0, len(off), 3))
+print(f"Metal Pier Boogie full fill changed {changed} pixels")
+assert changed > 10000
+assert max(abs(a + b - 2*m) for a, b, m in zip(off, full, half)) <= 2
+assert default == half
+PY
+fi

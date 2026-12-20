@@ -9,6 +9,7 @@ TYPEHEADER(Mondriaan Settings,MondriaanSettings)
     TYPEENTRYINT32(Pier lights,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Run a beat along the pier")
     TYPEENTRYINT32(Seasonal events,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Birthday blocks on March 7")
     TYPEENTRYINT32(Numerals,,0,2,0,"None|Roman|Arabic",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Marks only, Roman I to XII or Arabic 00 to 23")
+    TYPEENTRYINT32(Hemisphere fill,,0,100,50,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Blend sky and ground light on solid surfaces (%)")
     PROPERTY_SHEET_FOOTER
     @include clocktime.inc
     @include global_settings.inc

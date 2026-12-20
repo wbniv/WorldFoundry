@@ -73,6 +73,13 @@ def test_style_program_keeps_the_style_math():
         assert needle in text, f"style program lost {needle!r}"
 
 
+def test_hemisphere_fill_uses_style_only_for_lit_solid_batches():
+    source = BACKEND.read_text()
+    assert "u . hemisphere . w" in " ".join(preprocess(kmsl(), {"WF_STYLE"}))
+    assert "u.lighting && u.hemisphere.w > 0.f" in source
+    assert "!_curTexture && _shader.code == wfshader::STND" in source
+
+
 def test_host_builds_and_selects_both_programs():
     source = BACKEND.read_text()
     assert '@"WF_STYLE"' in source and "preprocessorMacros" in source
@@ -121,7 +128,7 @@ def test_paint_variants_only_use_their_own_inputs():
     assert "return PaintPipeline(true) != nil" in source
 
 
-def test_compile_paint_variants_with_apple_toolchain(tmp_path):
+def test_compile_material_variants_with_apple_toolchain(tmp_path):
     import shutil
     import subprocess
     import pytest
@@ -131,9 +138,10 @@ def test_compile_paint_variants_with_apple_toolchain(tmp_path):
     shader = tmp_path / "paint.metal"
     shader.write_text(kmsl())
     for sdk in ("macosx", "iphoneos"):
-        for variant in ("WF_IMPASTO", "WF_SKYI"):
+        for variant in ("WF_IMPASTO", "WF_SKYI", "WF_STYLE"):
+            defines = [] if variant == "WF_STYLE" else ["-DWF_PAINT=1"]
             subprocess.run(
-                ["xcrun", "--sdk", sdk, "metal", "-c", "-DWF_PAINT=1", "-D" + variant + "=1",
+                ["xcrun", "--sdk", sdk, "metal", "-c", *defines, "-D" + variant + "=1",
                  str(shader), "-o", str(tmp_path / f"{sdk}-{variant}.air")],
                 check=True, timeout=60,
             )
