@@ -42,6 +42,7 @@
 #import <QuartzCore/CAMetalLayer.h>
 
 #include <gfx/renderer_backend.hp>
+#include <gfx/painted_sky.h>
 #include <gfx/authored_view.hp>
 #include <game/bitmap_text.hp>
 #include <game/loading_events.h>
@@ -153,6 +154,10 @@ struct VertexOut {
     float  opacity;
     float4 palette_dark;
     float3 palette_light;
+#ifdef WF_IMPASTO
+    float3 paintEye;
+    float3 paintNormal;
+#endif
 #ifdef WF_STYLE
     float3 absorb;
     float3 caustic;
@@ -193,6 +198,10 @@ vertex VertexOut wf_vs(VertexIn v                  [[stage_in]],
 
     if (u.lighting != 0) {
         float3 N = normalize((u.mv * float4(v.normal, 0.0)).xyz);
+#ifdef WF_IMPASTO
+        o.paintEye = (u.mv * float4(v.pos, 1.0)).xyz;
+        o.paintNormal = N;
+#endif
         float3 lit = u.ambient;
         for (int i = 0; i < 3; ++i) {
             lit += u.light_color[i].xyz *
@@ -223,9 +232,86 @@ vertex VertexOut wf_vs(VertexIn v                  [[stage_in]],
     return o;
 }
 
+#ifdef WF_PAINT
+// Three float4s match the host's SIMD buffer at fragment index 2.
+struct Paint {
+    float4 uv;
+    float4 params;
+    float4 middleBlue;
+};
+
+float2 paintSlope(float3 data)
+{
+    // The atlas expands each RGB555 component by shifting left three bits.
+    return (255.0 * data.xy - 128.0) / 120.0;
+}
+#endif
+
+#ifdef WF_IMPASTO
+float3 impasto(VertexOut v, float3 albedo, constant Uniforms& u, constant Paint& paint,
+               texture2d<float> relief, sampler smp)
+{
+    float2 uv = v.uv * paint.uv.xy + paint.uv.zw;
+    float2 size = float2(relief.get_width(), relief.get_height());
+    float2 dx = dfdx(uv), dy = dfdy(uv);
+    float3 px = dfdx(v.paintEye), py = dfdy(v.paintEye);
+    float footprint = max(length(size * dx), length(size * dy));
+    float amount = paint.params.x * (1.0 - smoothstep(1.5, 8.0, footprint));
+    float det = dx.x * dy.y - dx.y * dy.x;
+    if (amount <= 0.0 || abs(det) < 1e-12) return float3(0.0);
+
+    // Preserve mirrored UVs and reject degenerate tangent frames before normalizing.
+    float3 N = normalize(v.paintNormal);
+    float3 T = (px * dy.y - py * dx.y) * sign(det);
+    float3 B = (py * dx.x - px * dy.x) * sign(det);
+    T -= N * dot(T, N);
+    B -= N * dot(B, N);
+    if (min(dot(T,T), dot(B,B)) < 1e-24) return float3(0.0);
+    float3 data = relief.sample(smp, uv, gradient2d(dx, dy)).rgb;
+    float2 slope = paintSlope(data);
+    float3 raised = normalize(N + amount * 1.7 * (normalize(T) * slope.x + normalize(B) * slope.y));
+    float3 V = normalize(-v.paintEye);
+    float3 delta = float3(0.0);
+    for (int i = 0; i < 3; ++i) {
+        float3 L = u.light_dir[i].xyz;
+        float diffuse = max(0.0, dot(raised, L));
+        float3 H = L + V;
+        float gloss = max(0.0, dot(raised, H) * rsqrt(max(dot(H,H), 1e-6)));
+        float glint = paint.params.y * amount * data.b * diffuse * pow(gloss, mix(96.0, 8.0, paint.params.z));
+        delta += u.light_color[i].xyz * (albedo * (diffuse - max(0.0, dot(N, L))) + glint);
+    }
+    return delta;
+}
+#endif
+
+#ifdef WF_SKYI
+float3 paintedSky(float2 baseUV, float3 pigment, constant Paint& paint,
+                  texture2d<float> relief, sampler smp)
+{
+    float2 uv = baseUV * paint.uv.xy + paint.uv.zw;
+    float3 data = relief.sample(smp, uv).rgb;
+    float2 pixel = uv * float2(relief.get_width(), relief.get_height());
+    float fade = 1.0 - smoothstep(1.5, 6.0, max(length(dfdx(pixel)), length(dfdy(pixel))));
+    float a = paint.params.x * 0.26179939;
+    float2 light = float2(cos(a), -0.7 + 0.25 * sin(a));
+    float raised = dot(paintSlope(data), normalize(light)) * fade * paint.params.y;
+    float3 blue = paint.middleBlue.rgb * (0.42 + 1.25 * pigment.r);
+    blue += float3(0.63,0.65,0.56) * smoothstep(0.46,1.0,pigment.r);
+    blue += float3(-0.02,0.05,0.09) * (pigment.b - pigment.r);
+    blue += raised * float3(0.68,0.83,0.95);
+    float mask = min(data.b * 255.0 / 248.0, 1.0);
+    float3 gold = mix(float3(0.96,0.65,0.16),float3(1.0,0.99,0.78),smoothstep(0.55,1.0,mask));
+    return mix(blue, gold, mask * paint.params.z);
+}
+#endif
+
 fragment float4 wf_fs(VertexOut v                  [[stage_in]],
                       constant Uniforms& u         [[buffer(1)]],
                       texture2d<float> tex         [[texture(0)]],
+#ifdef WF_PAINT
+                      constant Paint& paint        [[buffer(2)]],
+                      texture2d<float> relief      [[texture(2)]],
+#endif
 #ifdef WF_INDEXED_PALETTE
                       texture2d<float> index_palette [[texture(1)]],
 #endif
@@ -287,6 +373,12 @@ fragment float4 wf_fs(VertexOut v                  [[stage_in]],
 #endif
         float3 albedo=v.palette_dark.a>0.5 ? mix(v.palette_dark.xyz,v.palette_light,clamp((sample.r-.08)/.85,0.0,1.0)) : ((u.use_tex & 2)!=0 ? sample*v.color : mix(v.color,sample,is_white));
         c=float4(albedo*WF_LIT,1.0);
+#ifdef WF_IMPASTO
+        c.rgb += impasto(v, albedo, u, paint, relief, smp) * is_white;
+#endif
+#ifdef WF_SKYI
+        c.rgb = paintedSky(v.uv, sample, paint, relief, smp);
+#endif
     }
     if (u.fog != 0) {
 #ifdef WF_STYLE
@@ -498,6 +590,22 @@ public:
     {
         if (_indexedPaletteEnabled != enabled) Flush();
         _indexedPaletteEnabled = enabled;
+    }
+    bool SupportsPaintedSky() const override
+    {
+        // A failed SKYI compile must leave the director on its prelit domes.
+        return PaintPipeline(true) != nil;
+    }
+    void SetPaintedSky(float hour, float relief, float stars) override
+    {
+        Flush();
+        _sky.update(hour, relief, stars);
+    }
+    void SetMaterialShader(const wfshader::Binding& shader) override
+    {
+        if (shader == _shader) return;
+        Flush();
+        _shader = shader;
     }
     void SetClearColor(float r, float g, float b) override
     {
@@ -798,6 +906,11 @@ private:
     id<MTLDepthStencilState> _matteDepth = nil;
     bool _overlay = false;
     bool _mattePass = false;
+    wfshader::Binding _shader;
+    wfshader::PaintedSky _sky;
+    mutable id<MTLRenderPipelineState> _paintPipelines[2] = {};
+    mutable bool _paintAttempted[2] = {};
+    bool _paintReported[2] = {};
     bool _bitmapPass=false, _bitmapImage=false;
     RBTextureHandle _bitmapHandle=NULL;
     float _textView[16]={};
@@ -1045,6 +1158,73 @@ private:
         u._pad        = _indexedPaletteEnabled ? 1 : 0;
     }
 
+    id<MTLRenderPipelineState> PaintPipeline(bool sky) const
+    {
+        if (!_inited) return nil;
+        if (_paintAttempted[sky]) return _paintPipelines[sky];
+        _paintAttempted[sky] = true;
+        NSError* error = nil;
+        NSString* variant = sky ? @"WF_SKYI" : @"WF_IMPASTO";
+        MTLCompileOptions* options = [[MTLCompileOptions alloc] init];
+        options.preprocessorMacros = @{ @"WF_PAINT": @1, variant: @1 };
+        id<MTLLibrary> library = [_device newLibraryWithSource:[NSString stringWithUTF8String:kMSL]
+                                                       options:options error:&error];
+        if (library) {
+            MTLRenderPipelineDescriptor* pd = [[MTLRenderPipelineDescriptor alloc] init];
+            id<MTLFunction> vs = [library newFunctionWithName:@"wf_vs"];
+            id<MTLFunction> fs = [library newFunctionWithName:@"wf_fs"];
+            pd.vertexFunction = vs;
+            pd.fragmentFunction = fs;
+            pd.vertexDescriptor = _vertexDescriptor;
+            pd.colorAttachments[0].pixelFormat = MTLPixelFormatBGRA8Unorm;
+            pd.depthAttachmentPixelFormat = kDepthFormat;
+            _paintPipelines[sky] = [_device newRenderPipelineStateWithDescriptor:pd error:&error];
+#if !__has_feature(objc_arc)
+            [vs release];
+            [fs release];
+            [pd release];
+            [library release];
+#endif
+        }
+#if !__has_feature(objc_arc)
+        [options release];
+#endif
+        if (!_paintPipelines[sky]) NSLog(@"wf_game: Metal %@ unavailable: %@", variant, error);
+        return _paintPipelines[sky];
+    }
+
+    // The loader rejects palette, modulated, blended and cutout paint materials.
+    // Recheck draw state here because a runtime override can change it.
+    id<MTLRenderPipelineState> BindPaint(const Uniforms& u)
+    {
+        if (!_shader.relief || _bitmapPass || _overlay || _opacity < 1.f ||
+            _alphaCutout || _indexedPaletteEnabled || _paletteEnabled || u.use_tex != 1)
+            return nil;
+        const bool sky = _shader.code == wfshader::SKYI;
+        if (sky) {
+            if (!_mattePass || !_curPrelit) return nil;
+        } else if (_shader.code != wfshader::IMPA || _shader.strength <= 0 ||
+                   _mattePass || !u.lighting || RBStyleShadingActive(_style)) return nil;
+
+        RBTextureHandle map = _shader.relief->GetTextureHandle();
+        if (!map) return nil;
+        id<MTLRenderPipelineState> pipeline = PaintPipeline(sky);
+        if (!pipeline) return nil;
+        if (!_paintReported[sky]) {
+            std::fprintf(stderr, "Metal material %s bound for draw\n", sky ? "SKYI" : "IMPA");
+            _paintReported[sky] = true;
+        }
+        const simd::float4 paint[3] = {
+            {_shader.scaleU, _shader.scaleV, _shader.offsetU, _shader.offsetV},
+            sky ? simd::float4{_sky.hour, _sky.relief * _shader.strength, _sky.stars, 0.f}
+                : simd::float4{_shader.strength, _shader.gloss, _shader.roughness, 0.f},
+            {_sky.middleBlue[0], _sky.middleBlue[1], _sky.middleBlue[2], 0.f}
+        };
+        [_encoder setFragmentBytes:paint length:sizeof(paint) atIndex:2];
+        [_encoder setFragmentTexture:HandleToTex(map) atIndex:2];
+        return pipeline;
+    }
+
     bool EnsureIndexedPipelines()
     {
         if (_indexedPipeline) return true;
@@ -1173,7 +1353,9 @@ private:
         const bool styled = RBStyleShadingActive(_style);
         if (_indexedPaletteEnabled && !EnsureIndexedPipelines()) std::abort();
         // Text and images have their own alpha; an untextured batch has no holes.
-        if (_alphaCutout && !_bitmapPass && u.use_tex != 0) {
+        if (id<MTLRenderPipelineState> paint = BindPaint(u)) {
+            [_encoder setRenderPipelineState:paint];
+        } else if (_alphaCutout && !_bitmapPass && u.use_tex != 0) {
             id<MTLRenderPipelineState> cutout = CutoutPipeline(_indexedPaletteEnabled, styled, _opacity < 1.0f);
             if (!cutout) std::abort();
             [_encoder setRenderPipelineState:cutout];

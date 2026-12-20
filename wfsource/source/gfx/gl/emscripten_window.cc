@@ -95,27 +95,45 @@ KeyCallback(int eventType, const EmscriptenKeyboardEvent* e, void* /*userData*/)
 
 //==============================================================================
 
-static EM_BOOL
-VisibilityCallback(int /*eventType*/, const EmscriptenVisibilityChangeEvent* e,
-                   void* /*userData*/)
+// Visibility and context loss can overlap. Resume only after both clear.
+static bool hidden = false, contextLost = false, paused = false;
+static void UpdatePause()
 {
-    // v2 (plan Phase 7): pausing the main loop is the suspend mechanism — the
-    // browser stops calling WebTick, so StepFrame isn't run while backgrounded
-    // (no torn-down-context renders, no wasted CPU). The first frame after
-    // resume gets a large dt, but StepFrame already clamps to 100 ms. (Before
-    // any loop is registered these are harmless no-ops.) HALNotify* is kept for
-    // HAL-level state; on web HALIsSuspended() stays driven by it but the
-    // suspended branch in StepFrame is unreachable because the loop is paused.
-    if (e->hidden)
-    {
+    if (paused == (hidden || contextLost)) return;
+    paused = hidden || contextLost;
+    if (paused) {
         emscripten_pause_main_loop();
         HALNotifySuspend();
-    }
-    else
-    {
+    } else {
         HALNotifyResume();
         emscripten_resume_main_loop();
     }
+}
+
+static EM_BOOL ContextLost(int, const void*, void*)
+{
+    contextLost = true;
+    UpdatePause();
+    return EM_TRUE;  // Prevent default so the browser can restore the context.
+}
+
+extern void ModernBackendContextLost();
+extern void WFInitGL();
+static EM_BOOL ContextRestored(int, const void*, void*)
+{
+    emscripten_webgl_make_context_current(_webglContext);
+    ModernBackendContextLost();  // Invalidate programs, mesh buffers and atlas handles.
+    WFInitGL();
+    contextLost = false;
+    UpdatePause();
+    return EM_FALSE;
+}
+
+static EM_BOOL
+VisibilityCallback(int, const EmscriptenVisibilityChangeEvent* e, void*)
+{
+    hidden = e->hidden;
+    UpdatePause();
     return EM_FALSE;
 }
 
@@ -165,6 +183,9 @@ InitWindow( int /*xPos*/, int /*yPos*/, int /*xSize*/, int /*ySize*/ )
         return false;
     }
     emscripten_webgl_make_context_current(_webglContext);
+
+    emscripten_set_webglcontextlost_callback("#canvas", nullptr, EM_FALSE, ContextLost);
+    emscripten_set_webglcontextrestored_callback("#canvas", nullptr, EM_FALSE, ContextRestored);
 
     // Same fixed surface size mesa.cc passes to XCreateWindow; the canvas
     // CSS may scale it, the GL framebuffer stays at this resolution.
@@ -273,6 +294,8 @@ HALCloseWindow(void)
 {
     if (_webglContext)
     {
+        emscripten_set_webglcontextlost_callback("#canvas", nullptr, EM_FALSE, nullptr);
+        emscripten_set_webglcontextrestored_callback("#canvas", nullptr, EM_FALSE, nullptr);
         emscripten_webgl_destroy_context(_webglContext);
         _webglContext = 0;
     }

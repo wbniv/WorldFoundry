@@ -71,6 +71,7 @@ function drawPlan(eye,target) {
   c.fillStyle='#af7950';c.fillRect(l,b,r-l,t-b)
   c.fillStyle='#ffda56';c.fillRect(l,b+.65,r-l,t-b-.65)
   for(const [x,y] of L.tables)oval(x,y,.36,.36,'#fcf6db')
+  let farmNumber=0
   for(const [i,[x,y,w,d,h,deg,k]] of [...L.houses.slice(0,count()),L.clock,L.cafe,...L.wings].entries()){
     c.save();c.translate(x,y);c.rotate(deg*Math.PI/180)
     c.fillStyle='#2d37564d';c.fillRect(.45-w/2,-d/2-.48,w,d)
@@ -87,7 +88,7 @@ function drawPlan(eye,target) {
     c.strokeStyle=ink;c.lineWidth=.09;c.strokeRect(-a,-b,2*a,2*b)
     path([[-a,0],[a,0]],null,'#a3b3bc',.1)
     c.restore()
-    if(k==='farm')label(x,y+4.45,'F'+(i+1)/3,2.75,'#fff8dc','#803c27ec')
+    if(k==='farm')label(x,y+4.45,'F'+(++farmNumber),2.75,'#fff8dc','#803c27ec')
     else if(k==='cafe')label(x,y,'CAFÉ',country?2.4:1.14,ink,'#ffe379')
     else if(k==='clock')label(x,y,'CLOCK',country?2.25:.86,'#ffe89a',ink)
     else if(!country&&get('numbers').checked && k!=='wing')label(x,y,i+1,.86,'white')

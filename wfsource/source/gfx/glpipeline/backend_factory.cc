@@ -48,6 +48,7 @@ class CompositingBackend : public RendererBackend
     };
     enum { MAX_TRIANGLES = 8192, MAX_STATES = 64 };
     RendererBackend& _backend;
+    float _surfaceRelief = 1.f;
     Memory& _memory;
     Triangle* _triangles = NULL;
     int32 _count = 0, _stateCount = 0;
@@ -172,8 +173,14 @@ public:
     bool SupportsPaintedSky() const override { return _backend.SupportsPaintedSky(); }
     void SetPaintedSky(float hour, float relief, float stars) override
     { _backend.SetPaintedSky(hour, relief, stars); }
+    void SetSurfaceRelief(float scale) override { _surfaceRelief = scale; }
     void SetMaterialShader(const wfshader::Binding& shader) override
-    { _state.shader = shader; _backend.SetMaterialShader(shader); }
+    {
+        // Snapshot the effective strength so replay never scales a binding twice.
+        _state.shader = shader;
+        if (shader.code == wfshader::IMPA) _state.shader.strength *= _surfaceRelief;
+        _backend.SetMaterialShader(_state.shader);
+    }
     bool ReloadMaterialShader(const std::string& code, const std::string& v,
                               const std::string& f, std::string& log) override
     { Drain(); return _backend.ReloadMaterialShader(code,v,f,log); }

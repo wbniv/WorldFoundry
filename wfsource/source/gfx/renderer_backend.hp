@@ -148,6 +148,7 @@ public:
     // Opt-in shared grayscale texture palette; disabled materials keep old rendering.
     virtual bool SupportsPaintedSky() const { return false; }
     virtual void SetPaintedSky(float /*hour*/, float /*relief*/, float /*stars*/) {}
+    virtual void SetSurfaceRelief(float /*scale*/) {}
     virtual void SetMaterialShader(const wfshader::Binding&) {}
     virtual bool ReloadMaterialShader(const std::string&, const std::string&, const std::string&, std::string& log)
     { log = "material reload unavailable on this backend"; return false; }

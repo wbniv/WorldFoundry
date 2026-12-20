@@ -850,7 +850,7 @@ const L={
   "Houses": {
    "min": 0,
    "max": 24,
-   "default": 12,
+   "default": 16,
    "live": true
   }
  },
@@ -990,15 +990,6 @@ const L={
    "loft"
   ],
   [
-   -55,
-   47,
-   8.4,
-   4.7,
-   4.9,
-   -16,
-   "farm"
-  ],
-  [
    19.2,
    -4.6,
    3.1,
@@ -1017,12 +1008,12 @@ const L={
    "cottage"
   ],
   [
-   15,
-   85,
-   9.2,
-   4.2,
-   5.45,
-   12,
+   -55,
+   47,
+   8.4,
+   4.7,
+   4.9,
+   -16,
    "farm"
   ],
   [
@@ -1033,6 +1024,15 @@ const L={
    3.6,
    -8,
    "loft"
+  ],
+  [
+   15,
+   85,
+   9.2,
+   4.2,
+   5.45,
+   12,
+   "farm"
   ],
   [
    -9.53,
@@ -1062,15 +1062,6 @@ const L={
    "loft"
   ],
   [
-   -21.4,
-   6,
-   2.7,
-   2.5,
-   3.4,
-   22,
-   "cottage"
-  ],
-  [
    -58,
    6,
    8.8,
@@ -1078,6 +1069,15 @@ const L={
    5.2,
    9,
    "farm"
+  ],
+  [
+   -21.4,
+   6,
+   2.7,
+   2.5,
+   3.4,
+   22,
+   "cottage"
   ]
  ],
  "clock": [
@@ -2308,6 +2308,7 @@ function drawPlan(eye,target) {
   c.fillStyle='#af7950';c.fillRect(l,b,r-l,t-b)
   c.fillStyle='#ffda56';c.fillRect(l,b+.65,r-l,t-b-.65)
   for(const [x,y] of L.tables)oval(x,y,.36,.36,'#fcf6db')
+  let farmNumber=0
   for(const [i,[x,y,w,d,h,deg,k]] of [...L.houses.slice(0,count()),L.clock,L.cafe,...L.wings].entries()){
     c.save();c.translate(x,y);c.rotate(deg*Math.PI/180)
     c.fillStyle='#2d37564d';c.fillRect(.45-w/2,-d/2-.48,w,d)
@@ -2324,7 +2325,7 @@ function drawPlan(eye,target) {
     c.strokeStyle=ink;c.lineWidth=.09;c.strokeRect(-a,-b,2*a,2*b)
     path([[-a,0],[a,0]],null,'#a3b3bc',.1)
     c.restore()
-    if(k==='farm')label(x,y+4.45,'F'+(i+1)/3,2.75,'#fff8dc','#803c27ec')
+    if(k==='farm')label(x,y+4.45,'F'+(++farmNumber),2.75,'#fff8dc','#803c27ec')
     else if(k==='cafe')label(x,y,'CAFÉ',country?2.4:1.14,ink,'#ffe379')
     else if(k==='clock')label(x,y,'CLOCK',country?2.25:.86,'#ffe89a',ink)
     else if(!country&&get('numbers').checked && k!=='wing')label(x,y,i+1,.86,'white')
@@ -2684,7 +2685,7 @@ const on=id=>get(id).getAttribute('aria-pressed')==='true'
 let camera='Show'
 let country=true
 const cypressCount=()=>Number(get('cypresses').value)
-const drives=()=>L.drives.slice(0,Math.floor(count()/3))
+const drives=()=>L.drives.slice(0,L.houses.slice(0,count()).filter(site=>site[6]==='farm').length)
 for(const [key,cfg] of Object.entries(L.settings)){
   const slider=get(key.toLowerCase())
   slider.min=cfg.min;slider.max=cfg.max

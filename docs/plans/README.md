@@ -591,3 +591,4 @@ rows on commit.*
 | [Material shaders in World Foundry](2026-12-20-material-shaders.md) | Per-material FOURCC selection, Blender and IFF integration and scoped impasto reload. | Desktop GL verified | Feature |
 | [Pier Boogie with zero scene textures](2026-12-20-pier-boogie-zero-textures.md) | Preserves the deployed PERM pages and solid desktop reference. Second consumer after Impasto and the shared renderer are complete. | Waiting | Investigation |
 | [The Midnight Painters · A church spire beneath a Starry Night sky](2026-12-20-midnight-painters-sky.md) | A tall church spire framed by a painted sky with shifting blues, selective impasto and stars confined to night. | Desktop GL verified | Feature |
+| [Impasto on every World Foundry renderer](2026-12-20-impasto-all-platforms.md) | Bring live material and sky relief to GLES, WebGL and Metal, with matched checks against desktop GL. | Android and web tested, Apple verification pending | Platform |

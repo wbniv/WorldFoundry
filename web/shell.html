@@ -197,6 +197,9 @@
       // overrides as well as the transient slot — without them the PERM texture
       // overflows the 256-pixel default and aborts at load (texture.cc:74).
       var LEVEL_ARGS = {
+        'midnight_painters-standalone': ['--vram-width=4096', '--vram-height=2048',
+                                         '--vram-slot-width=2048', '--vram-slot-height=1024',
+                                         '--vram-perm-width=2048', '--vram-perm-height=2048'],
         'moon_site01-standalone': ['--vram-width=4096', '--vram-height=2048',
                                    '--vram-slot-width=1024', '--vram-slot-height=1024',
                                    '--vram-perm-width=1024', '--vram-perm-height=512'],

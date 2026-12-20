@@ -16,12 +16,13 @@
 	int32 shadowPageOffset;                 /* offset in page data for this objects page */
 	int32 TemplateObject;        /* Default: 0 */
     int32 Cameramotion;               /* Minumum: 0 Maximum: 1 Default: 0 */
-    int32 Houses;               /* Minumum: 0 Maximum: 24 Default: 12 */
+    int32 Houses;               /* Minumum: 0 Maximum: 24 Default: 16 */
     int32 Cypresses;               /* Minumum: 0 Maximum: 96 Default: 64 */
     int32 Haystacks;               /* Minumum: 0 Maximum: 2 Default: 2 */
     int32 Paintedsky;               /* Minumum: 0 Maximum: 1 Default: 1 */
-    int32 Skyrelief;               /* Minumum: 0 Maximum: 100 Default: 20 */
+    int32 Skyrelief;               /* Minumum: 0 Maximum: 100 Default: 95 */
     int32 Nightstars;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Surfacerelief;               /* Minumum: 0 Maximum: 100 Default: 100 */
 	int32 Timeofday;               /* Minumum: 0 Maximum: 4 Default: 0 */
 	int32 Showframerate;               /* Minumum: 0 Maximum: 1 Default: 1 */
 	int32 Maximumsurfaceheight;               /* Minumum: 0 Maximum: 4320 Default: 0 */

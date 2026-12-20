@@ -191,3 +191,48 @@ for kind, name, verdict in rows:
 json.dump(out, open(sys.argv[2], 'w'), indent=2)
 PY
 echo "$(stamp) style-metal: done; results in $OUT"
+
+# Set WF_METAL_IMPASTO=1 to exercise the two runtime-compiled paint pipelines.
+if [ "${WF_METAL_IMPASTO:-0}" = 1 ]; then
+    export WF_WALL_CLOCK=2026-12-12T12:00:00@0
+    for pose in painted flat-surface flat-sky night; do
+        surface=100; sky=95; hour=2
+        case "$pose" in
+            flat-surface) surface=0 ;;
+            flat-sky) sky=0 ;;
+            night) hour=4 ;;
+        esac
+        log="$OUT/logs/impasto-$pose.log"
+        capture "$HEAD_BIN" "$CM_BUILD_DIR/wfsource/source/game" "$OUT/scene/impasto-$pose.png" "$log" \
+            --frame-step-smoke=30 --cycles=1 -rate20 --no-fps -width=1280 -height=720 \
+            --vram-width=4096 --vram-height=2048 --vram-slot-width=2048 --vram-slot-height=1024 \
+            --vram-perm-width=2048 --vram-perm-height=2048 \
+            "--property=MidnightPaintersSettings.Camera motion=1" \
+            "--property=MidnightPaintersSettings.Time of day=$hour" \
+            "--property=MidnightPaintersSettings.Surface relief=$surface" \
+            "--property=MidnightPaintersSettings.Sky relief=$sky" \
+            "-L$CM_BUILD_DIR/wflevels/midnight_painters-standalone.iff"
+        grep -q 'Metal material SKYI bound for draw' "$log"
+        if [ "$surface" = 0 ]; then
+            if grep -q 'Metal material IMPA bound for draw' "$log"; then exit 1; fi
+        else
+            grep -q 'Metal material IMPA bound for draw' "$log"
+        fi
+    done
+    python3 - "$OUT/scene" <<'PY'
+import sys
+from pathlib import Path
+sys.path.insert(0, "tests")
+from compare_renderer_frames import read_png
+def frame(name):
+    return read_png(Path(sys.argv[1]) / ("impasto-" + name + ".png"))
+w, h, base = frame("painted")
+for name in ("flat-surface", "flat-sky", "night"):
+    width, height, pixels = frame(name)
+    assert (w, h) == (width, height)
+    changed = sum(base[i:i+3] != pixels[i:i+3] for i in range(0, len(base), 3))
+    print(f"Metal impasto {name}: {changed} changed pixels")
+    if not changed:
+        raise SystemExit(f"No change for {name}")
+PY
+fi

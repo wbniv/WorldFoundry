@@ -1095,7 +1095,8 @@ Level::Level
 	wfview::levelSettings()=view;const auto& overrides=wfview::argumentOverrides();
 	wfview::source()=(overrides.authoredAspect>=0.0f||overrides.maximumAspect>=0.0f)?"argument":(authoredFound||maximumFound)?"level":"default";
 	if(const auto* settings=_runtimeProperties.schema("LevelRenderSettings"))applyStainedGlassLight(*settings);
-	if (_runtimeProperties.schema("MidnightPaintersSettings")) {
+	_hasPaintControls = _runtimeProperties.schema("MidnightPaintersSettings") != nullptr;
+    if (_hasPaintControls) {
         _paintedSky = RendererBackendGet().SupportsPaintedSky();
         _mailboxes.WriteMailbox(576, Scalar(_paintedSky ? 1 : 0, 0));
     }
@@ -1716,6 +1717,8 @@ Level::RenderScene()
 {
     // Restore texture levels before any renderer batches can bind the page.
     _theAssetManager->RestoreMipLevels();
+    // Reset to authored strengths when the next level has no live controls.
+    RendererBackendGet().SetSurfaceRelief(_hasPaintControls ? _mailboxes.ReadMailbox(578).AsFloat() : 1.f);
     wf_profile::begin(wf_profile::Render);
     if(_bitmapPresenter)_bitmapPresenter->BeginLabels();
 	DBSTREAM1( cdebug << "Level::RenderScene" << std::endl; )

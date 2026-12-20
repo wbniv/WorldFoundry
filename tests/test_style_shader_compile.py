@@ -18,6 +18,14 @@ def _shader(name, source):
                    if (m := re.match(r'^\s*("(?:[^"\\]|\\.)*")', line)))
 
 
+def variants():
+    opaque = "#define WF_OPAQUE 1\n"
+    textured = opaque + "#define WF_TEX_MODE 1\n"
+    ordinary = textured + "#define WF_NO_PALETTE 1\n"
+    return ("", opaque, textured, ordinary,
+            ordinary + "#define WF_IMPASTO 1\n", ordinary + "#define WF_SKYI 1\n")
+
+
 @pytest.mark.skipif(not os.environ.get("DISPLAY"), reason="requires an X11 GL context")
 def test_builtin_style_variants_compile_and_link(tmp_path):
     source = BACKEND.read_text()
@@ -99,11 +107,10 @@ int main(int argc, char** argv) {
     binary = tmp_path / "compile"
     subprocess.run(["c++", "-std=c++17", str(runner), "-lGL", "-lX11", "-o", str(binary)], check=True, timeout=30)
     for style in (False, True):
-        for defines in ("", "#define WF_OPAQUE 1\n", "#define WF_OPAQUE 1\n#define WF_TEX_MODE 1\n",
-                        "#define WF_OPAQUE 1\n#define WF_TEX_MODE 1\n#define WF_NO_PALETTE 1\n"):
+        for defines in variants():
             prefix = "#version 330 core\n" + ("#define WF_STYLE 1\n" if style else "")
             vs, fs = tmp_path / "shader.vert", tmp_path / "shader.frag"
-            vs.write_text(prefix + vertex)
+            vs.write_text(prefix + defines + vertex)
             fs.write_text(prefix + defines + fragment)
             cmd = [str(binary), str(vs), str(fs)]
             if style and not defines:
@@ -151,10 +158,9 @@ int main(int argc, char** argv) {
     binary = tmp_path / "compile-es"
     subprocess.run(["c++", "-std=c++17", str(runner), "-lEGL", "-lGLESv2", "-o", str(binary)], check=True, timeout=30)
     for style in (False, True):
-        for defines in ("", "#define WF_OPAQUE 1\n", "#define WF_OPAQUE 1\n#define WF_TEX_MODE 1\n",
-                        "#define WF_OPAQUE 1\n#define WF_TEX_MODE 1\n#define WF_NO_PALETTE 1\n"):
+        for defines in variants():
             prefix = "#version 300 es\nprecision highp float;\nprecision highp int;\n" + ("#define WF_STYLE 1\n" if style else "")
             vs, fs = tmp_path / "shader.vert", tmp_path / "shader.frag"
-            vs.write_text(prefix + vertex)
+            vs.write_text(prefix + defines + vertex)
             fs.write_text(prefix + defines + fragment)
             subprocess.run([str(binary), str(vs), str(fs)], check=True, timeout=30)

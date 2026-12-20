@@ -5,7 +5,7 @@ const on=id=>get(id).getAttribute('aria-pressed')==='true'
 let camera='Show'
 let country=true
 const cypressCount=()=>Number(get('cypresses').value)
-const drives=()=>L.drives.slice(0,Math.floor(count()/3))
+const drives=()=>L.drives.slice(0,L.houses.slice(0,count()).filter(site=>site[6]==='farm').length)
 for(const [key,cfg] of Object.entries(L.settings)){
   const slider=get(key.toLowerCase())
   slider.min=cfg.min;slider.max=cfg.max

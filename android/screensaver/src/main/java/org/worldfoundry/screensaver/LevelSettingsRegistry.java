@@ -84,7 +84,8 @@ final class LevelSettingsRegistry {
             new Entry("monastery_village", "monastery-village", "Cloudgate Gompa"),
             new Entry("lantern_bridge", "lantern-bridge", "Lantern Bridge"),
             new Entry("iceland_cuckoo_village", "iceland-cuckoo-village", "Yule Lads' Cove"),
-            new Entry("mondriaan_cuckoo_village", "mondriaan-cuckoo-village", "Pier Boogie"))); // clocks flavor
+            new Entry("mondriaan_cuckoo_village", "mondriaan-cuckoo-village", "Pier Boogie"),
+            new Entry("midnight_painters", "midnight-painters", "The Midnight Painters"))); // clocks flavor
 
     private LevelSettingsRegistry() { }
 

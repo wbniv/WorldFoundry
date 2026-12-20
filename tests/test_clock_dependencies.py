@@ -24,6 +24,7 @@ def test_all_clock_about_art_sources_are_build_dependencies():
         assert ROOT / artwork in paths, clock
         assert ROOT / "scripts/about_art.py" in paths, clock
     for clock, artwork in {
+        "midnight_painters": "docs/investigations/cuckoo-village-concepts/van-gogh-auvers.png",
         "train_loops": "docs/plans/2026-11-23-train-loops/concept-mockup.png",
         "monastery_village": "docs/plans/2026-12-02-himalayan-monastery-cuckoo-village/bridge-view.png",
         "iceland_cuckoo_village": "docs/plans/2026-12-02-icelandic-cuckoo-village/village-day.png",

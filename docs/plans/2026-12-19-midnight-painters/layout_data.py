@@ -47,9 +47,10 @@ farms = [
     (15, -40, 8.7, 4.5, 4.9, -21, 'farm'),
     (-58, 6, 8.8, 4.4, 5.2, 9, 'farm'),
 ]
-# Stable placement order, one farm per pair of village cottages.
-houses = [site for i,farm in enumerate(farms) for site in (*cottages[2*i:2*i+2],farm)]
-assert len(cottages) == 2*len(farms)
+# Keep the first twelve sites. Fill the village before revealing more farms.
+houses = [site for i,farm in enumerate(farms[:4]) for site in (*cottages[2*i:2*i+2],farm)]
+houses.extend(cottages[8:12])
+houses.extend(site for pair in zip(farms[4:], cottages[12:], strict=True) for site in pair)
 def gate(site):
     x,y,_,d,_,rot,_=site
     r=d/2+4
@@ -186,7 +187,7 @@ def cypress_sites():
 
 cypresses=cypress_sites()
 settings={'Cypresses':{'min':0,'max':len(cypresses),'default':min(64,len(cypresses)),'live':True},
-          'Houses':{'min':0,'max':len(houses),'default':len(houses)//2,'live':True}}
+          'Houses':{'min':0,'max':len(houses),'default':16,'live':True}}
 
 def validate():
     problems = checks.house_problems(houses, bounds, [(-1.5,3.95,11.45,6.6),(1.75,4,8.25,8.6),(-6,-2,5,.4)])
