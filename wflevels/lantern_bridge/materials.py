@@ -13,10 +13,11 @@ COLORS = {
     'red': (176, 38, 34), 'gold': (214, 166, 58), 'green': (46, 132, 84), 'jade': (92, 176, 120),
     'cream': (240, 230, 200), 'dark': (34, 32, 32), 'water': (66, 104, 104), 'poolwater': (52, 96, 102),
     'ripple': (150, 186, 180), 'glow': (255, 196, 110), 'blue': (52, 92, 168), 'plum': (122, 52, 98),
-    'yellow': (232, 186, 52), 'skin': (222, 178, 140), 'black': (22, 20, 20), 'leaf': (104, 150, 70),
+    'yellow': (232, 186, 52), 'skin': (222, 178, 140), 'black': (22, 20, 20), 'twig': (102, 79, 53),
     'bark': (92, 72, 56), 'lionred': (196, 44, 40), 'liongold': (226, 172, 48), 'pants': (236, 220, 170),
     'orange': (236, 132, 40), 'pearl': (246, 226, 150), 'earth': (122, 112, 90), 'fringe': (250, 240, 220),
     'canopy': (40, 40, 44), 'reflect': (255, 170, 80), 'grass': (96, 128, 70), 'brass': (178, 136, 66),
+    'limestone': (196, 190, 172), 'ashlar': (165, 161, 149), 'walkway': (166, 159, 140),
 }
 TILE = 64
 SIZE = 512
@@ -35,6 +36,10 @@ def _shade(key, x, y, rng):
         off = (x + (row % 2) * 16) % 32
         if y % 16 == 0 or off == 0:
             s *= .74
+    elif key == 'walkway':
+        # Longitudinal seams and one transverse joint per deck panel.
+        if x % 16 == 0 or y < 4:
+            s *= .78
     elif key in ('wood', 'darkwood'):
         s *= .9 + .1 * math.sin(y * .5 + .6 * math.sin(x * .15))
     elif key == 'lattice':
@@ -46,8 +51,12 @@ def _shade(key, x, y, rng):
         s *= .82 + .22 * abs(math.sin(cell * 1.7 + y * .2))
     elif key in ('water', 'poolwater'):
         s *= .93 + .1 * math.sin(.18 * x + .5 * y + math.sin(x * .3))
-    elif key == 'leaf':
-        s *= .8 + .3 * abs(math.sin(x * .9 + y * .13))
+    elif key in ('bark', 'twig'):
+        # Narrow grooves wander along the trunk without changing the atlas layout.
+        grain = x + 1.4 * math.sin(.11*y + .35*x) + .6 * math.sin(.23*y - .16*x)
+        s *= .98 + .22 * math.sin(.82*grain) + .12 * math.sin(2.1*grain)
+        if math.cos(.82*grain) > .89:
+            s *= .63
     elif key in ('lionred', 'liongold'):
         s *= .9 + .1 * math.sin(y * .8)
     return s

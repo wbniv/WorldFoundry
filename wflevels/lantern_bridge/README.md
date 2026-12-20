@@ -16,8 +16,26 @@ the quarters. [Plan](../../docs/plans/2026-12-02-chinese-water-town-cuckoo-villa
 | `generate.py`, `build.sh` | the Blender export and the build (Blender container, then levcomp and iffcomp) |
 | `capture.py` | desktop captures at any local time |
 | `lantern-panorama-source.png` | the skydome panorama (Codex, `gpt-6.1-terra`), tinted for dusk and night by `clock_common/sky_dome.py` |
+| [willow.png](willow.png) | Four original willow sprays with an alpha channel, generated with OpenAI image generation on 20 December 2026. |
 
-Build, test and capture (from the repository root):
+## Stone bridge
+
+[Before](../../docs/diagnostics/lantern-bridge-2026-12-20/bridge/before.png) · [After](../../docs/diagnostics/lantern-bridge-2026-12-20/bridge/after.png) · Journey at 10:03:38
+
+The deck follows a continuous curve over a 24-segment arch. The stone ring projects 7 cm on both sides. Open balustrades follow the deck with bevelled caps. The bridge uses 1,300 triangles including the lantern posts, up from 1,040. The build checks the underside of the exported geometry at 17 points across the boat’s beam.
+
+## Willow at the landing
+
+[Before](../../docs/diagnostics/lantern-bridge-2026-12-20/willow/before.png) · [After](../../docs/diagnostics/lantern-bridge-2026-12-20/willow/after.png) · Journey at 10:03:14
+
+Nine tapered forks support 54 curved leaf sprays. Three groups sway independently with the original director timing. The trunk and twigs use separate bark tiles. Blender scales the foliage to 512 × 256 for the existing 1024 × 1024 permanent texture page. The two-sided cutout material lets the canal show through the leaves.
+
+Use Journey at 10:03:20 for the close pass. The packed-level test checks all three materials and verifies that each spray contains holes and visible pixels.
+
+## Build, test and capture
+
+Run from the repository root.
+
 
 ```sh
 bash wflevels/lantern_bridge/build.sh

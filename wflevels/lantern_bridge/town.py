@@ -2,7 +2,7 @@
 
 Pure Python (no Blender), so the build can check winding and budgets. Every model is (Mesh, origin, visibility
 cell); a moving actor is modelled about its pivot, facing -y (the camera) at heading 0, as the director poses
-it. Colours are material keys in materials.COLORS. Original procedural assets.
+it. Colours are atlas keys, except for the willow spray UV strips. Original procedural assets.
 """
 import math
 from pathlib import Path
@@ -278,34 +278,79 @@ def bridge(t):
     x0, x1 = b['x'] - b['w'] / 2, b['x'] + b['w'] / 2
     cy = (b['y0'] + b['y1']) / 2
     half = (b['y1'] - b['y0']) / 2
-    crown = b['arch_cz'] + b['arch_r']
-    top_mid = crown + b['deck']
-    n = 26
-    for i in range(n):
-        ya, yb = b['y0'] + 2 * half * i / n, b['y0'] + 2 * half * (i + 1) / n
-        ym = (ya + yb) / 2
-        u = (ym - cy) / half
-        top = top_mid * (1 - u * u)
-        dy = abs(ym - cy)
-        bottom = b['arch_cz'] + math.sqrt(b['arch_r'] ** 2 - dy * dy) if dy < b['arch_r'] else -1.8
-        if top - bottom < 0.15:
-            bottom = top - 0.15
-        box(m, x0, ya, bottom, x1, yb, top, 'stone')
-        for xa, xb in ((x0, x0 + 0.22), (x1 - 0.22, x1)):
-            box(m, xa, ya, top, xb, yb, top + 0.55, 'quay')
-    # the arch's ring of voussoirs on both faces
-    for x in (x0 - 0.03, x1 + 0.03):
-        for k in range(14):
-            a0, a1 = math.pi * k / 14, math.pi * (k + 1) / 14
-            r0, r1 = b['arch_r'], b['arch_r'] + 0.35
-            pts = [(cy + r0 * math.cos(a0), b['arch_cz'] + r0 * math.sin(a0)), (cy + r1 * math.cos(a0), b['arch_cz'] + r1 * math.sin(a0)),
-                   (cy + r1 * math.cos(a1), b['arch_cz'] + r1 * math.sin(a1)), (cy + r0 * math.cos(a1), b['arch_cz'] + r0 * math.sin(a1))]
-            face_out(m, [(x, y, z) for y, z in pts], 'pave' if k % 2 else 'stone', (1 if x > b['x'] else -1, 0, 0))
+    radius, spring = b['arch_r'], b['arch_cz']
+    rise = spring + radius + b['deck']
+
+    def deck(y):
+        return rise * (1 - ((y - cy) / half) ** 2)
+
+    # The soffit, projecting arch stones and spandrels meet on the same radial
+    # cuts. Only the outside skin is drawn, with no partitions between spans.
+    def arc(r, angle):
+        return cy + r * math.sin(angle), spring + r * math.cos(angle)
+
+    rim = radius + .34
+    lip = .07
+    cuts = [math.pi * (i / 24 - .5) for i in range(25)]
+    for i, (a, b_angle) in enumerate(zip(cuts, cuts[1:])):
+        ia, ib = arc(radius, a), arc(radius, b_angle)
+        oa, ob = arc(rim, a), arc(rim, b_angle)
+        m.face([(x0-lip, *ia), (x0-lip, *ib), (x1+lip, *ib), (x1+lip, *ia)], 'quay')
+        for x, sign in ((x0, -1), (x1, 1)):
+            edge = x + sign * lip
+            stone = 'limestone' if i % 4 in (0, 3) else 'ashlar'
+            face_out(m, [(edge, *p) for p in (ia, ib, ob, oa)], stone, (sign, 0, 0))
+            face_out(m, [(edge, *oa), (edge, *ob), (x, *ob), (x, *oa)], 'ashlar', (0, 0, 1))
+            face_out(m, [(x, *oa), (x, *ob), (x, ob[0], deck(ob[0])),
+                         (x, oa[0], deck(oa[0]))], 'stone', (sign, 0, 0))
+
+    for sign in (-1, 1):
+        end, shoulder = cy + sign * half, cy + sign * rim
+        jamb = cy + sign * radius
+        for x, side in ((x0, -1), (x1, 1)):
+            edge = x + side * lip
+            face_out(m, [(edge, jamb, spring), (edge, shoulder, spring),
+                         (edge, shoulder, -1.8), (edge, jamb, -1.8)], 'ashlar', (side, 0, 0))
+            face_out(m, [(x, shoulder, spring), (edge, shoulder, spring),
+                         (edge, shoulder, -1.8), (x, shoulder, -1.8)], 'quay', (0, sign, 0))
+            for j in range(4):
+                ya = shoulder + (end - shoulder) * j / 4
+                yb = shoulder + (end - shoulder) * (j + 1) / 4
+                face_out(m, [(x, ya, -1.8), (x, yb, -1.8), (x, yb, deck(yb)),
+                             (x, ya, deck(ya))], 'stone', (side, 0, 0))
+        face_out(m, [(x0-lip, jamb, -1.8), (x1+lip, jamb, -1.8), (x1+lip, jamb, spring),
+                     (x0-lip, jamb, spring)], 'quay', (0, -sign, 0))
+
+    # A continuous walking surface and two swept handrails with bevelled shoulders.
+    ys = [cy + half * (i / 12 - 1) for i in range(25)]
+    profile = [(-.13, .39), (.13, .39), (.13, .50), (.08, .55), (-.08, .55), (-.13, .50)]
+    # Reuse every spandrel vertex on the deck edge to avoid daylight through the joint.
+    deck_ys = ([cy - half + (half - rim) * i / 4 for i in range(4)] +
+               [arc(rim, a)[0] for a in cuts] +
+               [cy + rim + (half - rim) * i / 4 for i in range(1, 5)])
+    for ya, yb in zip(deck_ys, deck_ys[1:]):
+        m.face([(x0, ya, deck(ya)), (x1, ya, deck(ya)),
+                (x1, yb, deck(yb)), (x0, yb, deck(yb))], 'walkway')
+    for x in (x0 + .1, x1 - .1):
+        sections = [[(x + dx, y, deck(y) + h) for dx, h in profile] for y in ys]
+        m.face(sections[0], 'ashlar')
+        m.face(sections[-1][::-1], 'ashlar')
+        for near, far in zip(sections, sections[1:]):
+            for k in range(len(profile)):
+                m.face([near[k-1], far[k-1], far[k], near[k]], 'ashlar' if k in (1, 2, 0) else 'limestone')
+        for i, y in enumerate(ys[::2]):
+            # Lean the ends of each upright with the deck so no corners poke through the cap.
+            width = .095 if i in (0, 6, 12) else .072
+            y = min(ys[-1] - .18, max(ys[0] + .18, y))
+            foot = [(x + dx, y + dy, deck(y + dy) - .04)
+                    for dx, dy in ((-width, -width), (width, -width), (width, width), (-width, width))]
+            for k in range(4):
+                p, q = foot[k-1], foot[k]
+                m.face([p, q, (*q[:2], q[2] + .47), (*p[:2], p[2] + .47)], 'ashlar')
     for x, y, reach in L.LANTERN_POSTS:
-        u = (y - cy) / half
-        top = top_mid * (1 - u * u) + 0.55
-        box(m, x - 0.08, y - 0.08, top, x + 0.08, y + 0.08, 3.75, 'darkwood')
-        box(m, x - 0.05, min(y, y + reach) - 0.05, 3.62, x + 0.05, max(y, y + reach) + 0.05, 3.72, 'darkwood')
+        top = deck(y) + .55
+        box(m, x - .08, y - .08, top - .04, x + .08, y + .08, 3.75, 'darkwood')
+        box(m, x - .05, min(y, y + reach) - .05, 3.62, x + .05, max(y, y + reach) + .05, 3.72, 'darkwood')
 
 
 def pool(t):
@@ -332,22 +377,58 @@ def pool(t):
         bar(carp, (0.38, sy * 0.06, -0.06), (0.5, sy * 0.16, -0.16), 0.015, 'gold')
 
 
+def _limb(mesh, nodes, sides, wood):
+    """Taper the wood through successive horizontal rings along a rising limb."""
+    rings = [[(x + radius * math.cos(TAU * k / sides), y + radius * math.sin(TAU * k / sides), z)
+              for k in range(sides)] for x, y, z, radius in nodes]
+    for bottom, top in zip(rings, rings[1:]):
+        for k in range(sides):
+            mesh.face([bottom[k-1], bottom[k], top[k], top[k-1]], wood)
+    mesh.face(rings[-1], wood)
+
+
+def _spray(mesh, start, angle, reach, width, drop, tile):
+    """An arch at the shoulder trails into a hanging tip. Keep the UV rows in this order."""
+    x, y, z = start
+    dx, dy = math.cos(angle), math.sin(angle)
+    rows = []
+    # Distance from the limb, fraction of the drop and texture row from the stem.
+    for distance, fall, v in ((0, 0, .005), (.49, .085, .13), (.82, .24, .29),
+                              (1, .55, .57), (1.08, 1, .995)):
+        cx, cy = x + reach * distance * dx, y + reach * distance * dy
+        edge = [(cx - side * width * dy, cy + side * width * dx, z - drop * fall)
+                for side in (-.5, .5)]
+        rows.append((edge, v))
+    for (top, v0), (bottom, v1) in zip(rows, rows[1:]):
+        mesh.face([top[0], bottom[0], bottom[1], top[1]], (tile, v0, v1))
+
+
 def willow(t):
     x, y = L.WILLOW
     trunk = t.mesh('WillowTrunk')
-    bar(trunk, (x, y, 0), (x - 0.3, y - 0.2, 3.2), 0.5, 'bark')
-    bar(trunk, (x - 0.3, y - 0.2, 3.2), (x + 0.2, y - 0.6, 5.2), 0.36, 'bark')
-    bar(trunk, (x - 0.3, y - 0.2, 3.0), (x - 1.2, y + 0.3, 4.8), 0.26, 'bark')
-    crown = (x, y - 0.4, 5.3)
+    _limb(trunk, [(x, y, 0, .46), (x-.06, y, .48, .31), (x-.38, y-.14, 2.45, .24),
+                  (x-.18, y-.32, 3.55, .19), (x, y-.4, 4.65, .14), (x-.12, y-.44, 5.84, .035)], 9, 'bark')
+    crown = (x, y - .4, 5.3)
     for g in range(3):
-        m = t.mesh(f'Willow{g}', crown)
-        ellipsoid(m, (0.4 * math.cos(g * 2.1), 0.4 * math.sin(g * 2.1), 0.2), (1.5, 1.5, 0.8), 'leaf', 9, 5)
-        for k in range(16):
-            a = TAU * (k + g / 3) / 16
-            r = 0.9 + 1.2 * ((k * 7 + g * 3) % 5) / 4
-            sx, sy = r * math.cos(a), r * math.sin(a)
-            length = 2.6 + 1.3 * ((k * 3 + g) % 4) / 3
-            bar(m, (sx, sy, 0.1), (sx * 1.08, sy * 1.08, -length), 0.13, 'leaf')
+        leaves = t.mesh(f'Willow{g}', crown)
+        for j in range(3):
+            # Offset each fork in height and azimuth to leave windows onto the canal.
+            k = 3 * j + g
+            a = TAU * k / 9 + .12 * math.sin(4 * k)
+            dx, dy = math.cos(a), math.sin(a)
+            r = 1.04 + .27 * math.sin(5 * k)
+            h = .31 * math.cos(3 * k) + .11 * j
+            _limb(trunk, [(x-.18, y-.32, 3.48 + .08*k, .12),
+                          (x + .66*r*dx, y-.4 + .66*r*dy, 4.67 + h, .086),
+                          (x + r*dx, y-.4 + r*dy, 5.3 + h, .033)], 5, 'twig')
+            tip = (r*dx, r*dy, h)
+            for i, offset in enumerate((-.94, -.34, .28, 1.03)):
+                drop = 2.65 + .95 * math.sin(2.4*k + 4*i) + .28*i
+                _spray(leaves, tip, a + offset, .86 + .19 * math.cos(i + k),
+                       .67 + .13 * math.sin(k + 2*i), drop, (i + k) % 4)
+            # Shorter shoots spread from the leader over the limb ends.
+            _spray(leaves, (-.12, -.04, .56 + .07 * math.cos(k)), a, 1.21, 1.17, 1.56 + .22 * math.sin(k), k % 4)
+            _spray(leaves, tip, a + .15, 1.16, 1.15, 1.54, (k + 1) % 4)
 
 
 def jetty_and_boat(t):

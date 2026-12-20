@@ -56,8 +56,17 @@ def check(models):
     boat = models['Boat'][0]
     top = max(v[2] for v in boat.vertices) + L.WATER_Z + 0.03
     beam = max(abs(v[1]) for v in boat.vertices)
-    b = L.BRIDGE
-    soffit = b['arch_cz'] + math.sqrt(b['arch_r'] ** 2 - (abs(L.BOAT_Y - (b['y0'] + b['y1']) / 2) + beam) ** 2)
+    # Sample the actual straight chords of the arch. An ideal circle overstates
+    # headroom between vertices, especially near the sides of the opening.
+    bridge, origin, _ = models['Bridge']
+    arch = BVHTree.FromPolygons([Vector(p) + Vector(origin) for p in bridge.vertices], bridge.faces)
+    soffit = math.inf
+    for i in range(17):
+        y = L.BOAT_Y + beam * (i / 8 - 1)
+        hit, _, _, _ = arch.ray_cast(Vector((L.BRIDGE['x'], y, L.WATER_Z)), Vector((0, 0, 1)))
+        if hit is None:
+            raise ValueError(f'Gap under the bridge at y={y:.3f}')
+        soffit = min(soffit, hit.z)
     if top > soffit - 0.15:
         raise ValueError(f'the boat ({top:.2f} m) does not clear the arch ({soffit:.2f} m)')
     print(f'Boat clearance under the bridge: {soffit - top:.2f} m')

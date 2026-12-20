@@ -48,6 +48,19 @@ glow.name = 'LanternBridge-glow'
 glow['wf_prelit'] = True
 
 
+# Four transparent sprays share the remaining 512 x 256 region of the 1024-square page.
+sprays = bpy.data.images.load(str(HERE / 'willow.png'))
+sprays.scale(512, 256)
+sprays.filepath_raw = str(HERE / 'willow.tga')
+sprays.file_format = 'TARGA_RAW'
+sprays.save()
+foliage = material.copy()
+foliage.name = 'LanternBridge-willow'
+foliage.node_tree.nodes.get(tex.name).image = sprays
+foliage['wf_double_sided'] = True
+foliage['wf_alpha_cutout'] = True
+
+
 def actor(name, cls, at=(0, 0, 0), data=None, bounds=None, **fields):
     obj = bpy.data.objects.new(name, data)
     bpy.context.scene.collection.objects.link(obj)
@@ -95,9 +108,17 @@ for name, (m, at, cell) in town.models.items():
     mesh.from_pydata(m.vertices, [], m.faces)
     mesh.update()
     lit = name.startswith(('LitWindows', 'LanternLit', 'LanternReflections'))
-    mesh.materials.append(glow if lit else material)
+    spray = name in ('Willow0', 'Willow1', 'Willow2')
+    mesh.materials.append(foliage if spray else glow if lit else material)
     uv = mesh.uv_layers.new(name='UVMap')
     for poly, color in zip(mesh.polygons, m.colors):
+        if spray:
+            # Inset the spray edges to avoid sampling the neighbouring tile.
+            tile, top, bottom = color
+            left, right = (tile + .012) / 4, (tile + .988) / 4
+            for i, point in zip(poly.loop_indices, ((left, top), (left, bottom), (right, bottom), (right, top))):
+                uv.data[i].uv = point
+            continue
         # Project along the dominant normal so roofs and walls keep their pattern's scale.
         axes = sorted(range(3), key=lambda j: abs(poly.normal[j]))[:2]
         axes.sort()

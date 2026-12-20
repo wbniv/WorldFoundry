@@ -7,6 +7,7 @@ build time (wflevels/lantern_bridge/clearance.py, inside Blender).
 import json
 from pathlib import Path
 import re
+import struct
 import subprocess
 import sys
 import tempfile
@@ -36,6 +37,56 @@ def test_clock_tower_trim_has_no_coplanar_overlaps(monkeypatch):
     wall = scene.models["BackWall"][0]
     assert {"stone", "white", "red"} <= set(wall.colors)
     assert coplanar_overlaps(wall) == []
+
+
+def test_bridge_has_a_continuous_deck_and_no_flush_overlaps(monkeypatch):
+    monkeypatch.syspath_prepend(str(ROOT / "docs/howto/cuckoo-clock-village/smoke-and-translucency"))
+    from zfight import check_scene
+    layout, town = level_modules.load("lantern_bridge", "layout", "town")
+    scene = town.Town()
+    town.bridge(scene)
+    mesh, origin, _ = scene.models["Bridge"]
+    check_scene([("Bridge", mesh, origin)])
+    panels = [[mesh.vertices[i] for i in face] for face, key in zip(mesh.faces, mesh.colors)
+              if key == "walkway"]
+    assert panels[0][0][1] == layout.BRIDGE["y0"]
+    assert panels[-1][-1][1] == layout.BRIDGE["y1"]
+    for left, right in zip(panels, panels[1:]):
+        assert left[2:][::-1] == right[:2]
+
+
+def test_willow_cutouts_survive_packing(monkeypatch):
+    """All three swaying groups need two-sided leaves and holes in the actual game atlas."""
+    monkeypatch.syspath_prepend(str(ROOT / "scripts"))
+    from audit_face_hand import chunks, find_models
+    from clock_dependencies import dependencies
+
+    assert ROOT / "wflevels/lantern_bridge/willow.png" in dependencies("lantern_bridge")
+    data = (ROOT / "wflevels/lantern_bridge-standalone.iff").read_bytes()
+    start = data.index(b"LVAS")
+    end = start + 8 + struct.unpack_from("<I", data, start + 4)[0]
+    flags = []
+    for _, model in find_models(data, start, end):
+        for tag, _, a, b in chunks(model, 8, len(model)):
+            if tag == b"MATL":
+                flags.extend(bits for bits, _, name in struct.iter_unpack("<II256s", model[a:b])
+                             if name.rstrip(b"\0") == b"willow.tga")
+    assert flags == [2 | 8 | 16] * 3  # textured, double-sided, alpha cutout
+
+    _, _, a, b = next(c for c in chunks(data, start + 8, end) if c[0] == b"PERM")
+    assets = {struct.unpack_from("<I", data, i)[0]: data[i + 4:j]
+              for tag, _, i, j in chunks(data, a, b) if tag == b"ASS\0"}
+    page, table = assets[0x01ffffff], assets[0x05ffffff]
+    assert struct.unpack_from("<HHB", page, 12) == (1024, 1024, 16)
+    entries = (struct.unpack_from("<34s4H", table, 12 + n * 48)
+               for n in range(struct.unpack_from("<I", table, 8)[0]))
+    x, y, w, h = next(rect for name, *rect in entries if name.rstrip(b"\0") == b"willow.tga")
+    assert (w, h) == (512, 256)
+    for col in range(x, x + w, 128):
+        # Textile encodes a hole as a zero texel. Check every spray independently.
+        holes = sum(struct.unpack_from("<128H", page, 18 + 2 * (1024 * row + col)).count(0)
+                    for row in range(y, y + h))
+        assert 0 < holes < 128 * h
 
 
 def test_the_reference_model_checks_itself():
