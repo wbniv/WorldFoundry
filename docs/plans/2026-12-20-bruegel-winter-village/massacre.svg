@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 78" width="1200" height="78">
+<title>Measured palette from massacre.jpg by coverage</title>
+<rect x="0" width="100" height="78" fill="#f9f3ed"/>
+<g fill="#181818" text-anchor="middle" font-family="monospace" font-size="18">
+<text x="50" y="33">#f9f3ed</text>
+<text x="50" y="58">22.4%</text></g>
+<rect x="100" width="100" height="78" fill="#e7ddd4"/>
+<g fill="#181818" text-anchor="middle" font-family="monospace" font-size="18">
+<text x="150" y="33">#e7ddd4</text>
+<text x="150" y="58">11.2%</text></g>
+<rect x="200" width="100" height="78" fill="#adc0bd"/>
+<g fill="#181818" text-anchor="middle" font-family="monospace" font-size="18">
+<text x="250" y="33">#adc0bd</text>
+<text x="250" y="58">10.8%</text></g>
+<rect x="300" width="100" height="78" fill="#8d4014"/>
+<g fill="#ffffff" text-anchor="middle" font-family="monospace" font-size="18">
+<text x="350" y="33">#8d4014</text>
+<text x="350" y="58">7.6%</text></g>
+<rect x="400" width="100" height="78" fill="#7fa3a0"/>
+<g fill="#181818" text-anchor="middle" font-family="monospace" font-size="18">
+<text x="450" y="33">#7fa3a0</text>
+<text x="450" y="58">7.4%</text></g>
+<rect x="500" width="100" height="78" fill="#642f11"/>
+<g fill="#ffffff" text-anchor="middle" font-family="monospace" font-size="18">
+<text x="550" y="33">#642f11</text>
+<text x="550" y="58">6.8%</text></g>
+<rect x="600" width="100" height="78" fill="#3b2312"/>
+<g fill="#ffffff" text-anchor="middle" font-family="monospace" font-size="18">
+<text x="650" y="33">#3b2312</text>
+<text x="650" y="58">6.7%</text></g>
+<rect x="700" width="100" height="78" fill="#ad5822"/>
+<g fill="#ffffff" text-anchor="middle" font-family="monospace" font-size="18">
+<text x="750" y="33">#ad5822</text>
+<text x="750" y="58">6.3%</text></g>
+<rect x="800" width="100" height="78" fill="#757861"/>
+<g fill="#ffffff" text-anchor="middle" font-family="monospace" font-size="18">
+<text x="850" y="33">#757861</text>
+<text x="850" y="58">5.7%</text></g>
+<rect x="900" width="100" height="78" fill="#54543e"/>
+<g fill="#ffffff" text-anchor="middle" font-family="monospace" font-size="18">
+<text x="950" y="33">#54543e</text>
+<text x="950" y="58">5.4%</text></g>
+<rect x="1000" width="100" height="78" fill="#1e0908"/>
+<g fill="#ffffff" text-anchor="middle" font-family="monospace" font-size="18">
+<text x="1050" y="33">#1e0908</text>
+<text x="1050" y="58">4.9%</text></g>
+<rect x="1100" width="100" height="78" fill="#be915f"/>
+<g fill="#181818" text-anchor="middle" font-family="monospace" font-size="18">
+<text x="1150" y="33">#be915f</text>
+<text x="1150" y="58">4.7%</text></g>
+</svg>

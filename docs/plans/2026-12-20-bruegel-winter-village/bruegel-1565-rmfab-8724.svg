@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 78" width="1200" height="78">
+<title>Measured palette from bruegel-1565-rmfab-8724.jpg by coverage</title>
+<rect x="0" width="100" height="78" fill="#d6ba83"/>
+<g fill="#181818" text-anchor="middle" font-family="monospace" font-size="18">
+<text x="50" y="33">#d6ba83</text>
+<text x="50" y="58">19.3%</text></g>
+<rect x="100" width="100" height="78" fill="#c9ae78"/>
+<g fill="#181818" text-anchor="middle" font-family="monospace" font-size="18">
+<text x="150" y="33">#c9ae78</text>
+<text x="150" y="58">16.3%</text></g>
+<rect x="200" width="100" height="78" fill="#e1c896"/>
+<g fill="#181818" text-anchor="middle" font-family="monospace" font-size="18">
+<text x="250" y="33">#e1c896</text>
+<text x="250" y="58">10.1%</text></g>
+<rect x="300" width="100" height="78" fill="#ba9f69"/>
+<g fill="#181818" text-anchor="middle" font-family="monospace" font-size="18">
+<text x="350" y="33">#ba9f69</text>
+<text x="350" y="58">9.9%</text></g>
+<rect x="400" width="100" height="78" fill="#a68b5a"/>
+<g fill="#181818" text-anchor="middle" font-family="monospace" font-size="18">
+<text x="450" y="33">#a68b5a</text>
+<text x="450" y="58">7.4%</text></g>
+<rect x="500" width="100" height="78" fill="#8f764a"/>
+<g fill="#ffffff" text-anchor="middle" font-family="monospace" font-size="18">
+<text x="550" y="33">#8f764a</text>
+<text x="550" y="58">6.5%</text></g>
+<rect x="600" width="100" height="78" fill="#786038"/>
+<g fill="#ffffff" text-anchor="middle" font-family="monospace" font-size="18">
+<text x="650" y="33">#786038</text>
+<text x="650" y="58">6.2%</text></g>
+<rect x="700" width="100" height="78" fill="#614a27"/>
+<g fill="#ffffff" text-anchor="middle" font-family="monospace" font-size="18">
+<text x="750" y="33">#614a27</text>
+<text x="750" y="58">6.0%</text></g>
+<rect x="800" width="100" height="78" fill="#4a3518"/>
+<g fill="#ffffff" text-anchor="middle" font-family="monospace" font-size="18">
+<text x="850" y="33">#4a3518</text>
+<text x="850" y="58">5.8%</text></g>
+<rect x="900" width="100" height="78" fill="#32200c"/>
+<g fill="#ffffff" text-anchor="middle" font-family="monospace" font-size="18">
+<text x="950" y="33">#32200c</text>
+<text x="950" y="58">5.4%</text></g>
+<rect x="1000" width="100" height="78" fill="#1b0b08"/>
+<g fill="#ffffff" text-anchor="middle" font-family="monospace" font-size="18">
+<text x="1050" y="33">#1b0b08</text>
+<text x="1050" y="58">4.0%</text></g>
+<rect x="1100" width="100" height="78" fill="#f2dfb4"/>
+<g fill="#181818" text-anchor="middle" font-family="monospace" font-size="18">
+<text x="1150" y="33">#f2dfb4</text>
+<text x="1150" y="58">3.0%</text></g>
+</svg>
