@@ -1,0 +1,173 @@
+"""Exercise the built Clocks directors' live settings in the shipped zForth VM.
+
+This checks the output actors and mailboxes, not just the schema or generated
+source text. The separate desktop palette check covers Corolla's indexed art.
+"""
+import ast
+import json
+import math
+import re
+import shutil
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tests"))
+import verify_minute_machine_forth as vm  # noqa: E402
+
+LEVELS = {
+    "bamboo_tipper_pond": ("BambooPondSettings", "bp-tick"),
+    "triple_axis_tourbillon": ("TourbillonSettings", "tb-tick"),
+    "moon_lantern": ("MoonLanternSettings", "ml-tick"),
+    "metronome_forest": ("MetronomeForestSettings", "mf-tick"),
+    "lighthouse": ("LighthouseSettings", "lh-tick"),
+    "hour_tree": ("HourTreeSettings", "ht-tick"),
+    "corolla_gauge": ("CorollaGaugeSettings", "cg-tick"),
+    "mirror_haze": ("MirrorHazeSettings", "mh-tick"),
+}
+SCRIPT = re.compile(r'''\{ 'STR' \{ 'NAME' "Script" \} \{ 'STR' ("(?:\\.|[^"\\])*") \} \}''')
+
+
+def director(level):
+    source = (ROOT / "wflevels" / level / f"{level}.lev").read_text()
+    scripts = SCRIPT.findall(source)
+    assert len(scripts) == 1, (level, len(scripts))
+    return ast.literal_eval(scripts[0])
+
+
+class Generator:
+    def __init__(self, level):
+        self.level = level
+
+    def default_indices(self):
+        return json.loads((ROOT / "wflevels" / self.level / "actor-map.json").read_text())["indices"]
+
+    def definitions(self, _indices):
+        return ": fish-deform 171 sys ;\n" + director(self.level)
+
+
+def host_source(tick):
+    host = vm.HOST.replace(
+        "static std::vector<W> writes;",
+        "static std::vector<W> writes;\nstatic std::map<std::pair<int,int>, float> props;",
+    )
+    host = host.replace(
+        "mbx[i] = v; }",
+        "mbx[i] = v; writes.push_back({-1, i, v}); }",
+        1,
+    )
+    host = host.replace(
+        "else if ((int)id == 178) { zf_pop(c); zf_pop(c); zf_push(c, 0.0f); zf_push(c, 0.0f); }",
+        """else if ((int)id == 178) { int f = (int)zf_pop(c); int a = (int)zf_pop(c);
+    auto p = props.find({a, f}); zf_push(c, p == props.end() ? 0.0f : p->second);
+    zf_push(c, p == props.end() ? 0.0f : 1.0f); }""",
+    )
+    host = host.replace(
+        "else if ((int)id == 172)",
+        "else if ((int)id == 171) { zf_pop(c); zf_pop(c); zf_pop(c); }\n  else if ((int)id == 172)",
+    )
+    host = host.replace(
+        "else if (line[0] == 'T') {",
+        """else if (line[0] == 'P') { int a, f; float v; sscanf(line + 2, "%d %d %f", &a, &f, &v); props[{a, f}] = v; }
+    else if (line[0] == 'Q') { props.clear(); }
+    else if (line[0] == 'T') {""",
+    )
+    host = host.replace('eval("mm-tick")', f'eval("{tick}")')
+    return host
+
+
+class Clock(vm.Host):
+    def setting(self, owner, field, value):
+        self.proc.stdin.write(f"P {owner} {field} {value}\n")
+
+    def clear(self):
+        self.proc.stdin.write("Q\n")
+
+    def time(self, ids):
+        for name, value in (("TIME", 15), ("DELTA_TIME", 1 / 60), ("WALL_DAY", 1), ("WALL_UTC_OFFSET", 0)):
+            if name in ids:
+                self.proc.stdin.write(f"M {ids[name]} {value}\n")
+
+
+def fields(level):
+    obj = json.loads((ROOT / "wflevels" / level / "settings-capabilities.json").read_text())["objects"][0]
+    return obj["owner"], {field["key"]: int(field["id"]) for field in obj["settings"]}
+
+
+def frame(clock, ids, owner, field, value):
+    clock.clear()
+    clock.setting(owner, field, value)
+    clock.time(ids)
+    status, dsp, rsp, writes = clock.frame(15)
+    assert (status, dsp, rsp) == (0, 0, 0)
+    return writes
+
+
+@pytest.mark.skipif(shutil.which("cc") is None or shutil.which("c++") is None,
+                    reason="needs the zForth VM's C and C++ compilers")
+@pytest.mark.parametrize("level", LEVELS)
+def test_live_clock_settings_change_the_director_output(level, tmp_path):
+    type_name, tick = LEVELS[level]
+    script = director(level)
+    constants = sorted(set(re.findall(r"INDEXOF_([A-Z0-9_]+)", script)))
+    ids, actors = vm.build_with(tmp_path, host_source(tick), constants, Generator(level))
+    owner, field_ids = fields(level)
+    assert actors[type_name] == owner
+    clock = Clock(tmp_path, ids)
+    try:
+        moving = frame(clock, ids, owner, field_ids["Camera drift"], 0)
+        still = frame(clock, ids, owner, field_ids["Camera drift"], 1)
+        camera = [(actors["cs_wide"], ids[axis]) for axis in ("X_POS", "Y_POS", "Z_POS")]
+        camera = [key for key in camera if key in moving and key in still]
+        assert camera, level
+        assert any(abs(moving[key] - still[key]) > 0.001 for key in camera), level
+
+        if level == "bamboo_tipper_pond":
+            water_on = frame(clock, ids, owner, field_ids["Water motion"], 1)
+            water_off = frame(clock, ids, owner, field_ids["Water motion"], 0)
+            key = actors["PondWater"], ids["ROTATION_C"]
+            assert abs(water_on[key]) > 0.01 and abs(water_off[key]) < 0.001
+            ripples_on = frame(clock, ids, owner, field_ids["Ripples"], 1)
+            ripples_off = frame(clock, ids, owner, field_ids["Ripples"], 0)
+            assert ripples_on[(-1, 870)] != 0 and ripples_off[(-1, 870)] == 0
+            small = frame(clock, ids, owner, field_ids["Koi size"], 0)
+            large = frame(clock, ids, owner, field_ids["Koi size"], 2)
+            key = actors["Koi"], ids["X_SCALE"]
+            assert small[key] == pytest.approx(0.75) and large[key] == pytest.approx(1.35)
+        elif level == "lighthouse":
+            water_on = frame(clock, ids, owner, field_ids["Water motion"], 1)
+            water_off = frame(clock, ids, owner, field_ids["Water motion"], 0)
+            assert water_on[(-1, 870)] != 0 and water_off[(-1, 870)] == 0
+        elif level == "mirror_haze":
+            haze_on = frame(clock, ids, owner, field_ids["Haze"], 1)
+            haze_off = frame(clock, ids, owner, field_ids["Haze"], 0)
+            assert haze_on[(-1, 840)] != 0 and haze_off[(-1, 840)] == 0
+    finally:
+        clock.close()
+
+
+@pytest.mark.skipif(shutil.which("cc") is None or shutil.which("c++") is None,
+                    reason="needs the zForth VM's C and C++ compilers")
+@pytest.mark.parametrize("level", LEVELS)
+def test_clock_director_runs_through_noon_and_midnight(level, tmp_path):
+    """Exercise the built director at both sides of the two hour boundaries."""
+    _, tick = LEVELS[level]
+    constants = sorted(set(re.findall(r"INDEXOF_([A-Z0-9_]+)", director(level))))
+    ids, _ = vm.build_with(tmp_path, host_source(tick), constants, Generator(level))
+    clock = Clock(tmp_path, ids)
+    try:
+        snapshots = []
+        for sod in (11 * 3600 + 59 * 60 + 59, 12 * 3600, 23 * 3600 + 59 * 60 + 59, 0):
+            clock.time(ids)
+            status, dsp, rsp, writes = clock.frame(sod)
+            assert (status, dsp, rsp) == (0, 0, 0), (level, sod)
+            assert writes and all(math.isfinite(v) for v in writes.values()), (level, sod)
+            snapshots.append(writes)
+        for before, after in ((0, 1), (2, 3)):
+            common = snapshots[before].keys() & snapshots[after].keys()
+            assert any(abs(snapshots[before][key] - snapshots[after][key]) > 0.0001
+                       for key in common), (level, before, after)
+    finally:
+        clock.close()
