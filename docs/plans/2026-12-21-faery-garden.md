@@ -1,5 +1,7 @@
 # Færy Garden · clock village outline
 
+[**Cottage walk and flower review**](2026-12-21-faery-garden-review/index.html) · Overhead routes, expanded housing, 100 clock studies, palettes, model catalog and PERM pages.
+
 **Menu title** — **Færy Garden** · **Phase 1** — Village and daily life · [**Phase 2** — Engine lighting · **Phase 3** — Garden glow](2026-12-21-faery-garden-lighting.md)
 
 > “faery (use ligature in menu) garden”<br>

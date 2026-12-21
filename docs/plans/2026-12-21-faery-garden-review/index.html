@@ -1,0 +1,1063 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>Færy Garden · The cottage walk</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    html {
+      scroll-padding-top: 75px;
+    }
+    body {
+      margin: auto;
+      background: #0e1823;
+      color: #edf3e6;
+      font: 17px/1.55 system-ui;
+      max-width: 1380px;
+      padding: 0 4vw 90px;
+    }
+    h1,
+    h2,
+    h3 {
+      font: normal 48px/1.08 Georgia;
+      margin: 18px 0;
+      color: #fff2d6;
+    }
+    h1 {
+      font-size: clamp(46px, 6vw, 90px);
+    }
+    h2 {
+      font-size: 42px;
+    }
+    h3 {
+      font-size: 26px;
+    }
+    p {
+      max-width: 86ch;
+    }
+    header {
+      padding: 38px 0 14px;
+    }
+    small,
+    b,
+    a,
+    label,
+    summary {
+      color: #ffdc99;
+    }
+    small {
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    section {
+      padding: 34px 0;
+      border-top: 1px solid #354654;
+    }
+    nav,
+    .row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      background: #0e1823f7;
+      z-index: 5;
+      padding: 12px 0;
+      gap: 20px;
+      font-size: 15px;
+    }
+    a {
+      text-underline-offset: 4px;
+    }
+    .split {
+      display: grid;
+      grid-template-columns: 2.1fr 1fr;
+      gap: 24px;
+    }
+    button,
+    input,
+    select {
+      font: inherit;
+      accent-color: #f9c270;
+    }
+    button,
+    select,
+    input[type="search"] {
+      color: inherit;
+      background: #223449;
+      border: 1px solid #4f6473;
+      padding: 6px 12px;
+      border-radius: 9px;
+    }
+    select,
+    button,
+    summary {
+      cursor: pointer;
+    }
+    button:hover,
+    .active {
+      border-color: #ffdc99;
+      background: #364550;
+    }
+    svg,
+    img,
+    video {
+      display: block;
+      width: 100%;
+      border-radius: 14px;
+    }
+    aside,
+    article {
+      background: #172636;
+      border-radius: 16px;
+      padding: 20px;
+    }
+    table {
+      font-size: 15px;
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+    }
+    td,
+    th {
+      padding: 8px;
+      border-bottom: 1px solid #39505b;
+      text-align: left;
+    }
+    th {
+      color: #ffda99;
+    }
+    details {
+      margin: 16px 0;
+    }
+    .scroll {
+      overflow: auto;
+    }
+    #map {
+      background: #152e31;
+    }
+    #map text {
+      font: 14px system-ui;
+      paint-order: stroke;
+      stroke: #10262a;
+      stroke-width: 4;
+      fill: white;
+    }
+    input[type="range"] {
+      max-width: 100%;
+    }
+    @media (max-width: 850px) {
+      .split {
+        display: block;
+      }
+      nav {
+        position: relative;
+      }
+      h2 {
+        font-size: 34px;
+      }
+    }
+  </style>
+  <header>
+    <small>World Foundry · 21 December 2026 · Level design review</small>
+    <h1>Færy Garden</h1>
+    <p>
+      Follow the lights from the pond to the cottage doors. Swing back under the
+      oak in time for the hour flowers.
+    </p>
+  </header>
+  <nav>
+    <a href="#walk">Garden map</a><a href="#houses">Cottages</a
+    ><a href="#settings">Live settings</a><a href="#dial">Clock studio</a
+    ><a href="#beds">Flower beds</a><a href="#palettes">Palettes</a
+    ><a href="#models">Models</a><a href="#atlas">PERM</a
+    ><a href="#film">Cast1</a>
+  </nav>
+  <section id="walk">
+    <small>01 / Camera study</small>
+    <h2>Beyond the pond</h2>
+    <div class="split">
+      <div>
+        <svg id="map" viewBox="-530 -350 1060 690"></svg>
+        <div class="row">
+          <label
+            >View
+            <select id="route">
+              <option value="1">Cottage walk</option>
+              <option value="0">Journey</option>
+              <option value="2">Still</option>
+            </select></label
+          ><input
+            id="along"
+            aria-label="Tour position"
+            type="range"
+            min="0"
+            max="800"
+            value="88"
+            style="flex: 1"
+          /><button id="play">Play</button>
+        </div>
+        <div id="read"></div>
+      </div>
+      <aside>
+        <b style="color: #94e3ff">Blue · Journey today</b>
+        <p id="now"></p>
+        <b>Amber · Proposed walk</b>
+        <p id="next"></p>
+        <label
+          >Houses <output id="n"></output> / 16
+          <input id="density" type="range" min="0" max="16" value="16"
+        /></label>
+        <p>
+          Solid roofs mark existing sites. Dashed circles show additional sites.
+          The fan gives the approximate horizontal field of view. Scrub to move
+          the camera.
+        </p>
+      </aside>
+    </div>
+    <details id="surveyView">
+      <summary>Preview this viewpoint in 3D</summary>
+      <canvas
+        id="perspective"
+        width="960"
+        height="540"
+        style="
+          background: linear-gradient(#385865, #97b6a6 48%, #466542 52%);
+          width: 100%;
+          border-radius: 15px;
+        "
+      ></canvas>
+      <p>
+        Static framing study using mesh geometry and flat colours. Pause the
+        tour or drag the slider to inspect a still. The proposed walk lifts
+        house 4 above a simple support. Ground, water, sky, animation, clock
+        hands and lighting are omitted.
+      </p>
+    </details>
+    <details>
+      <summary>Eye and aim coordinates in metres</summary>
+      <div id="coords"></div>
+    </details>
+  </section>
+  <section id="houses">
+    <small>02 / Village density</small>
+    <h2>Room for sixteen cottages</h2>
+    <p>
+      Raise the live <b>Houses</b> slider from 0–8 to <b>0–16</b>. Use twelve
+      for the proposed preset. The existing level starts with seven. Keep the
+      first eight footprints. Raise the fourth cottage above the falls. Add four
+      west and four east, alternating banks so intermediate counts look
+      balanced. Mirror the door trims and vary cap colours, widths and spots.
+    </p>
+    <p>
+      Keep Journey and Still. Add Cottage walk as a third choice and make it the
+      proposed default. Give each pass about 4 minutes 52 seconds, with the same
+      three eased laps per quarter and front holds of 24 seconds on the hour and
+      8 seconds at other quarters. Preserve the clock view for the count.
+    </p>
+    <p>
+      The renderer reads eight cottage spill lights through
+      <code>level.cc</code>. Use the eight closest visible, lit doors for those
+      slots with a soft handoff. All sixteen sets of panes can still glow. The
+      proposed selection runs in the level script and keeps the current renderer
+      limit. Reuse the first eight dusk thresholds for the second bank. Pair
+      each window switch with its house.
+    </p>
+    <div id="sites"></div>
+  </section>
+  <script src="survey.js"></script>
+  <script src="map.js"></script>
+  <style>
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(203px, 1fr));
+      gap: 13px;
+    }
+    .grid button {
+      font-size: 15px;
+      line-height: 1.4;
+      text-align: left;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      background: #172535;
+    }
+    .grid button:hover,
+    .grid button.active {
+      outline: 2px solid #ffdf8b;
+    }
+    .grid span {
+      font-size: 14px;
+      color: #c9d4df;
+    }
+    .grid svg,
+    #face svg {
+      background: #0c1421;
+    }
+    dialog {
+      margin: auto;
+      border: 1px solid #59757a;
+      border-radius: 18px;
+      padding: 20px;
+      color: inherit;
+      background: #192b38;
+      width: min(630px, 95vw);
+    }
+    dialog::backdrop {
+      background: #050f1bc9;
+    }
+    #face {
+      width: min(54vh, 100%);
+      margin: auto;
+    }
+    dialog .row {
+      justify-content: center;
+      margin: 10px 0;
+    }
+    #selection {
+      text-align: center;
+    }
+    .chip {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      vertical-align: middle;
+      border: 1px solid #93a3a3;
+      border-radius: 50%;
+      margin-right: 6px;
+    }
+    .chips td {
+      white-space: nowrap;
+      font-size: 13px;
+    }
+
+    .catalog th {
+      position: sticky;
+      top: var(--nav-height, 48px);
+      background: #25384a;
+      cursor: pointer;
+    }
+    .catalog .scroll {
+      overflow: visible;
+    }
+    .catalog .mini {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      padding: 0 10px 0 0;
+      width: 100%;
+      border: 1px solid transparent;
+      background: #142433;
+      color: #fee3af;
+    }
+    .mini canvas {
+      width: 116px;
+      height: 84px;
+      background: radial-gradient(#263e4a, #0a1421);
+      border-radius: 8px;
+    }
+    .catalog .mini:hover {
+      border-color: #f5c97a;
+    }
+    .catalog td:first-child,
+    .catalog th:first-child {
+      background: #152637;
+    }
+    .catalog th:first-child {
+      z-index: 2;
+    }
+    .catalog th {
+      z-index: 1;
+    }
+    #mesh {
+      touch-action: none;
+      cursor: grab;
+      border-radius: 12px;
+      max-height: 50vh;
+      object-fit: contain;
+    }
+    #mesh:active {
+      cursor: grabbing;
+    }
+    #desc {
+      font-size: 15px;
+      text-align: center;
+    }
+    .maps {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .maps a {
+      display: block;
+      font-size: 11px;
+      text-align: center;
+      text-decoration: none;
+      min-width: 83px;
+    }
+    .maps img {
+      width: 86px;
+      height: 46px;
+      object-fit: contain;
+      border-radius: 4px;
+      background: #091421;
+      margin: auto;
+    }
+    .maps a:hover {
+      text-decoration: underline;
+    }
+    .maps a:hover img {
+      outline: 1px solid #ffce68;
+    }
+    .catalog .mini {
+      padding-right: 6px;
+    }
+    .catalog td {
+      font-size: 14px;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+    .catalog .mini {
+      max-width: 220px;
+      line-height: 1.2;
+      text-align: left;
+    }
+    .catalog .mini canvas {
+      flex: none;
+      width: 96px;
+      height: 70px;
+    }
+    .catalog th {
+      font-size: 14px;
+    }
+    .catalog td:nth-child(5) {
+      min-width: 124px;
+    }
+    .catalog td:nth-child(11),
+    .catalog td:nth-child(12) {
+      width: 14%;
+    }
+    .catalog .maps a {
+      min-width: 0;
+      width: 110px;
+    }
+    @media (max-width: 1250px) {
+      .catalog .mini {
+        flex-direction: column;
+        gap: 4px;
+        text-align: center;
+        padding: 5px;
+      }
+      .catalog td,
+      .catalog th {
+        padding: 5px;
+      }
+      .catalog td:nth-child(11),
+      .catalog td:nth-child(12) {
+        width: 10%;
+      }
+    }
+    @media (max-width: 1080px) {
+      .catalog table,
+      .catalog tbody {
+        display: block;
+      }
+      .catalog thead {
+        display: none;
+      }
+      .catalog tr {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+        border-bottom: 1px solid #507984;
+        padding: 14px 0;
+      }
+      .catalog td {
+        border: 0;
+      }
+      .catalog td:nth-child(1),
+      .catalog td:nth-child(5),
+      .catalog td:nth-child(11),
+      .catalog td:nth-child(12) {
+        grid-column: span 2;
+        width: auto;
+      }
+      .catalog td:first-child {
+        grid-row: span 2;
+      }
+      .catalog td:before {
+        content: attr(data-label);
+        display: block;
+        font-size: 12px;
+        color: #b9ccda;
+      }
+      .catalog td:first-child:before {
+        display: none;
+      }
+      .catalog .mini canvas {
+        width: 116px;
+        height: 84px;
+      }
+      .catalog .mini {
+        max-width: 100%;
+      }
+      .catalog td:nth-child(5) {
+        order: 5;
+      }
+      .catalog td:nth-child(11),
+      .catalog td:nth-child(12) {
+        order: 6;
+      }
+    }
+    @media (max-width: 460px) {
+      .catalog td:nth-child(5) {
+        grid-column: 1/-1;
+      }
+      .catalog .mini canvas {
+        width: 95px;
+        height: 69px;
+      }
+    }
+    .catalog td:nth-child(10) {
+      white-space: nowrap;
+    }
+    .catalog .mini {
+      flex-direction: column;
+      text-align: center;
+      gap: 3px;
+      padding: 4px;
+    }
+    .catalog td:first-child {
+      min-width: 135px;
+    }
+    #plots text {
+      fill: #ebf9f6;
+      font: 17px system-ui;
+      text-anchor: middle;
+      paint-order: stroke;
+      stroke: #132c32;
+      stroke-width: 4;
+    }
+    #amounts label {
+      display: block;
+      margin: 10px 0;
+    }
+    #amounts input {
+      display: block;
+      width: 100%;
+    }
+    #swatches {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(490px, 100%), 1fr));
+      gap: 10px;
+    }
+    #swatches button {
+      text-align: left;
+      padding: 12px;
+    }
+    .petals {
+      display: grid;
+      grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+      gap: 3px;
+      align-items: center;
+      margin-top: 6px;
+      text-align: center;
+    }
+    .petals canvas {
+      width: 100%;
+      display: block;
+    }
+    .petals span {
+      font: 12px monospace;
+      display: block;
+    }
+    #bigRow {
+      background: #132333;
+      border-radius: 15px;
+      margin-top: 15px;
+      padding: 12px;
+    }
+    @media (max-width: 820px) {
+      #bigRow .petals {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+    .catalog tr:hover {
+      background: #283c4d;
+    }
+  </style>
+  <section id="dial">
+    <small>03 / Dial and garland</small>
+    <h2>Four flowers tell the quarters</h2>
+    <p>
+      Choose a card to enlarge it. Change the markers and surround
+      independently, turn on numerals or test the twelve glowing hour flowers.
+      The marker sheet isolates the dial. The surround sheet keeps the original
+      dashes. These are vector design studies drawn to the level’s proportions.
+    </p>
+    <div class="row">
+      <button id="open">Compare my pair</button
+      ><a href="#markers">50 marker sets</a><a href="#wreaths">50 surrounds</a
+      ><span id="pair"></span>
+    </div>
+    <dialog id="studio">
+      <div class="row">
+        <select id="mark" aria-label="Marker design"></select
+        ><select id="ring" aria-label="Surround design"></select>
+      </div>
+      <div id="face"></div>
+      <p id="selection"></p>
+      <div class="row">
+        <select id="numbers" aria-label="Numerals">
+          <option>Plain</option>
+          <option>Roman</option>
+          <option>Arabic</option></select
+        ><label><input type="checkbox" id="hours" /> Hour show</label
+        ><label>Time <input type="time" id="time" value="10:08" /></label>
+      </div>
+      <div class="row">
+        <button id="reset">Current design</button
+        ><button id="done">Keep pair &amp; close</button>
+      </div>
+    </dialog>
+    <h3 id="markers">M01–M50 · Hour markers</h3>
+    <p>
+      Read the large flower first. It replaces the strokes at 12, 3, 6 and 9.
+      The second species marks the other eight hours. I’d start with
+      <b>M07</b> for the strong outline and pale petals against midnight blue.
+    </p>
+    <div class="grid" id="ms"></div>
+    <h3 id="wreaths">W01–W50 · Around the oak clock</h3>
+    <p>
+      Replace the current 28 pink and cream flowers and their foliage. Leave the
+      twelve separate counting flowers above the garland in draw order. Try
+      <b>W24</b> for an open frame with two groups of flowers.
+    </p>
+    <div class="grid" id="ws"></div>
+  </section>
+  <script src="clock.js"></script>
+  <section id="beds">
+    <small>04 / Reuse the existing geometry</small>
+    <h2>Plant the whole village</h2>
+    <p>
+      Give each flower family its own population and palette. Keep the original
+      twelve counting flowers tied to the clock. Grow more of that same
+      seven-petal shape along the lanes with a separate switch for its glow. The
+      oak, bridge, pond and wreath each have their own planting surface.
+    </p>
+    <div id="populations"></div>
+    <p>
+      These are proposed art limits. The defaults double the bank flowers and
+      triple the bell stems. Each three-flower bank group costs 226 triangles
+      including its foliage and stems. A single hour flower costs 58, a
+      nine-bell stalk 566. Reuse the prototypes and vary yaw and scale. Check
+      visible cost and package size at the high end before setting production
+      limits.
+    </p>
+    <h3 id="scatter">Where do the flowers grow?</h3>
+    <p>
+      This study uses the
+      <a href="../../../wflevels/scatter.py">same seeded placement helper</a> as
+      <a href="../2026-12-21-crabs/scatter.html">Crabs</a>. Move the sliders to
+      add flowers to the current garden. Compare the three layouts or increase
+      spacing. The preview reports how many fit.
+    </p>
+    <div class="split">
+      <svg
+        id="plots"
+        viewBox="-530 -310 1060 620"
+        style="background: #122e31"
+      ></svg>
+      <aside>
+        <div class="row">
+          <label
+            >Layout
+            <select id="seed">
+              <option>1</option>
+              <option>2</option>
+              <option>3</option>
+            </select></label
+          >
+          <label
+            >Gap
+            <select id="spacing">
+              <option>0.10 m</option>
+              <option selected>0.25 m</option>
+              <option>0.55 m</option>
+            </select></label
+          >
+        </div>
+        <div id="amounts"></div>
+        <label
+          ><input type="checkbox" id="rejected" /> Scatter preview · rejected
+          samples</label
+        >
+        <p>
+          <button id="maxPlant">Maximum</button>
+          <button id="basePlant">Proposed defaults</button>
+        </p>
+        <div id="fit"></div>
+      </aside>
+    </div>
+    <p>
+      Each dot marks an extra group, stem, flower or pad. Outlines show usable
+      areas. White rings mark house exclusions. The pale lines trace the camera
+      routes. Select Layout 1 and a 0.10 m gap to see the maximum. At wider gaps
+      the sampler may run out of sites. Keep the last valid placement and report
+      the shortfall.
+    </p>
+    <details>
+      <summary>Placement rules and implementation</summary>
+      <ol>
+        <li>
+          Use four irregular dry polygons and one pond polygon. Seed each by
+          layout, stable patch ID and family. Reserve the largest footprint
+          before varying the scale. Exclude existing planting, the oak, bench,
+          falls, thresholds, the camera corridor and all 16 cottage sites, even
+          when a house is hidden. Keep tall bells out of the checked door views.
+          Test faery landing sites and the full animated flight paths during
+          implementation.
+        </li>
+        <li>
+          Fit bell stems first, then trios on the banks, then single hour
+          blooms. Use footprint radii of 0.84, 0.80 and 0.54 m respectively and
+          keep the pad with both lily layers inside a 0.48 m circle. Use scaled
+          copies that fit those envelopes. The sampler checks the whole circle
+          against edges, exclusions and earlier plants. Interleave patches so
+          lower counts keep both lanes populated.
+        </li>
+        <li>
+          For densities below today’s, remove groups in a stable order. Above
+          today’s, reveal prefixes of the precomputed lists. Keep position and
+          heading unchanged as colours change. Generate three seed layouts and
+          three gap choices offline, store transforms once per layout and reuse
+          geometry. Show accepted and rejected samples through Scatter preview.
+          Keep this debug overlay off in normal playback.
+        </li>
+        <li>
+          For the canopy, scatter on each crown’s local surface and project
+          accepted roots onto foliage. For the rails use two narrow strips in
+          arch space with a support check against the posts. For wreaths, use
+          the chosen design’s arc bands in dial space and exclude the face and
+          the counting petals. Scale crowded flowers down before sampling. Keep
+          animated hour flowers and hour markers exactly aligned to the clock.
+        </li>
+        <li>
+          Expose counts independently of the existing Water, Foliage, Hour
+          flowers and other motion switches. Split the flower parts from the
+          bridge, crown, wreath backing and pads so reducing a count leaves its
+          supporting object intact. New decorative hour flowers have their own
+          visibility gates and material. They never read the hour count or
+          activate a cottage fixture.
+        </li>
+      </ol>
+      <p>
+        Run <code>python3 planting.py</code> after the inventory survey to
+        regenerate these nine layouts. Each uses the Crabs limit of 1,500
+        attempts per family and patch. The diagram previews the free-standing
+        plants. Rail, crown and dial placements remain surface studies.
+      </p>
+    </details>
+    <h3 id="palettes">A different palette for every flower family</h3>
+    <p>
+      Pick a family. Each row below is one complete colour scheme for it. Select
+      a row to try it in the larger preview. The first five expand the original
+      palette study. Seven further schemes include warm, cool, pale and
+      high-contrast sets. Each family has an independent selector, plus
+      Original. Keep the gold centres and green leaves.
+    </p>
+    <div class="row">
+      <label
+        >Family
+        <select id="family"></select></label
+      ><label
+        >Scheme
+        <select id="scheme"></select></label
+      ><button id="saveSwatches">Download all colours</button>
+    </div>
+    <div id="bigRow"></div>
+    <p id="rowText"></p>
+    <div id="swatches"></div>
+    <details>
+      <summary>Original petal colours and the first five base palettes</summary>
+      <div class="row">
+        <label
+          >Preview palette
+          <select id="palette"></select
+        ></label>
+      </div>
+      <svg viewBox="0 0 1000 142" id="patch"></svg>
+      <p>
+        Each row counts the current petal surfaces by colour. The two layers on
+        each of nine lily pads count separately. The eight swaying stems carry
+        nine bells each. The hour petals retain their emission, and all centres
+        keep the existing pollen gold <b>#FFBD44</b>.
+      </p>
+      <div id="flowers" class="chips"></div>
+    </details>
+    <p>
+      Apply the palette to flower materials only. A pink dress, cap and petal
+      must be independently coloured. The palette menu above previews colour
+      combinations in this document. In the level, the proposed Petal palette
+      setting would let you change colours while the garden continues running.
+      First test whether the renderer can change a petal material independently
+      of the stems and leaves. If runtime binding is unavailable, separate only
+      the petal triangles, put each colour variant behind its own visibility
+      switch and measure the packed cost before shipping. Keep centres, leaves
+      and stems shared. Avoid duplicating the garden for every palette.
+    </p>
+  </section>
+  <section id="settings">
+    <small>05 / Live level controls</small>
+    <h2>What starts on</h2>
+    <p>
+      Proposed defaults below apply to a fresh garden. Keep saved choices when
+      the player returns. Review IDs identify design candidates. Ship the chosen
+      pair and the original styles, with the two selectors independent of hour
+      counting and numerals.
+    </p>
+    <div id="controls"></div>
+    <h3>Build and verify</h3>
+    <ol>
+      <li>
+        Extend the Færy settings schema, regenerate the settings and Android
+        metadata, then implement the route in layout.py, timeline.py and
+        director.py. Derive the route length from the selected knots. Retain
+        Still and the original Journey for comparison. Test the transition into
+        every quarter from either route.
+      </li>
+      <li>
+        Make the cottages, windows and light assignments respond to the slider
+        in the same frame. Sites 1–16 use house gates 400–415 and window gates
+        430–445. Rank the active spill sources into the existing eight slots at
+        300–331. Fade a departing source before reusing its slot. Recheck the
+        bridge foundations and the rock shelf beneath house 4.
+      </li>
+      <li>
+        Separate the twelve marks from the Dial mesh. On the 3.465 m face
+        radius, put them at 3.003 m with radii about 0.21 m and 0.35 m. Keep the
+        small marks out of the minute hand’s sweep and depth-separate all
+        layers. Preserve the 4 m radius of the animated hour flowers and the
+        surrounding foliage at about 4.19 m. Check all twelve hour counts as
+        well as 00, 06, 12 and 18 with both numeral sets.
+      </li>
+      <li>
+        Run the route with 0, 7, 8, 12 and 16 houses. Require a sustained,
+        unobstructed doorway and cap for each enabled house. Check the full
+        moving scene for foliage, faery, roof and hill intersections. Confirm no
+        sudden turns or light popping, even as houses disappear. Check the
+        busiest frame at night on Cast1 at viewing distance.
+      </li>
+      <li>
+        At a matched camera pose, show FPS for engineering checks. After 20
+        seconds of warm-up, compare three ten-second windows per change on
+        desktop GL, Cast1 and Cast2. Record each level setting, FPS over time,
+        package size, texture use and visible triangle counts. Repeat with each
+        flower density, light selection and marker layer. Remove counters for
+        the share recording.
+      </li>
+    </ol>
+  </section>
+  <section id="models">
+    <small>06 / Built level inventory</small>
+    <h2>Every mesh in the garden</h2>
+    <details>
+      <summary>Could Faery0–5 share a model?</summary>
+      <p>
+        Yes, with separate appearance and animation data. All six exports have
+        781 vertices, 1,114 triangles and six poses each. The generator varies
+        the upper wing length parameter between 1.55, 1.70 and 1.85 m, and the
+        wing width parameter from 0.29 to 0.44 m. The collector and gardener
+        have different hand positions for the cup in pose five. Vertex colours
+        encode the costume, hair, skin and wings. These differences keep the six
+        rows distinct in this inventory.
+      </p>
+      <p>
+        Prototype a shared body and common pose data with separate wing shapes,
+        cup poses and colour assignments. Keep six actors, their paths, tools
+        and animation weights independent. Compare the resulting exports against
+        the current 636,912 bytes across six files. If sharing needs
+        per-instance colour or morph support beyond the current loader, scope
+        that engine change separately for approval. Sharing geometry alone does
+        not reduce the triangles drawn for six visible residents.
+      </p>
+    </details>
+    <p id="summary"></p>
+    <p>
+      Select a miniature to open the rotating model. Drag the model to turn or
+      tilt it by hand. Sort by any heading or search for a mesh, texture,
+      material or shader.
+      <a href="unique.csv" download>64 shapes CSV</a> ·
+      <a href="models.csv" download>108 exports CSV</a>
+    </p>
+    <p>
+      One row per distinct set of triangles. Matching uses the exact exported
+      coordinates and ignores position, vertex order, UV seams, colour and
+      texture assignments. Scale, local rotation and triangle winding are
+      retained. Select any texture image to see the original map at full size.
+    </p>
+    <p>
+      Open a miniature to see all its exports. The selector in the viewer lists
+      their actor numbers. The model’s source colours, textures and file details
+      follow the selection.
+    </p>
+    <div class="row">
+      <select id="sortModels" aria-label="Sort models">
+        <option value="1">Most uses first</option>
+        <option value="0">Name A–Z</option>
+        <option value="2">Most triangles</option>
+        <option value="3">Most vertices</option>
+        <option value="9">Most bytes</option>
+      </select>
+      <input
+        id="find"
+        type="search"
+        placeholder="Try Cap, LMAP or pink"
+        aria-label="Search models"
+      /><span id="count"></span>
+    </div>
+    <div class="catalog" id="catalog"></div>
+    <dialog id="viewer">
+      <h3 id="modelTitle"></h3>
+      <canvas
+        width="760"
+        height="560"
+        style="width: 100%; background: #0d1925"
+        id="mesh"
+      ></canvas>
+      <div class="row">
+        <label
+          >Turn
+          <input
+            id="yaw"
+            step="0.1"
+            type="range"
+            min="-180"
+            max="180"
+            value="25" /></label
+        ><label
+          >Tilt
+          <input id="pitch" type="range" min="-90" max="90" value="15" /></label
+        ><label><input type="checkbox" id="edges" /> Wireframe</label>
+      </div>
+      <div class="row">
+        <label
+          >Export
+          <select id="variant"></select
+        ></label>
+        <div id="variantMaps" class="maps"></div>
+      </div>
+      <div id="desc"></div>
+      <div class="row">
+        <button id="spin">Pause</button><button id="prev">Previous</button
+        ><button id="close">Close</button><button id="following">Next</button>
+      </div>
+    </dialog>
+    <p>
+      Geometry counts use each shape once. File bytes count the listed exports,
+      including identical copies. Each group lists all of its textures. The
+      export totals include every optional house, numeral set and sky.
+      Visibility and culling change the per-frame cost. Slots are per-mesh
+      materials. Gate is the visibility mailbox. UV2 counts secondary
+      coordinates. Poses include the base when morph data is present. File sizes
+      include the IFF headers. The inspector uses base geometry and flat
+      colours, with neutral shading for textured surfaces. It omits textures,
+      animation, lighting and transparency.
+    </p>
+  </section>
+  <section id="atlas">
+    <small>07 / Texture residency</small>
+    <h2>PERM texture maps</h2>
+    <p>
+      Click either packed page for its full resolution. The preview shows the
+      colour channels. The large black areas are unused packing space. The
+      garden’s terrain atlas lives on a separate mipmapped page.
+    </p>
+    <a href="Perm.png"
+      ><img
+        src="Perm.png"
+        alt="PERM base texture packing, with irradiance and three skies"
+    /></a>
+    <h3>Perm.tga · 2048 × 768 · 3 MiB</h3>
+    <div id="textures"></div>
+    <div class="split" style="margin-top: 22px">
+      <a href="Perm.miptex1.png"
+        ><img
+          src="Perm.miptex1.png"
+          alt="Mipmapped texture page for the garden"
+      /></a>
+      <aside>
+        <h3>Perm.miptex1.tga</h3>
+        <p>2048 × 2048 · 8 MiB</p>
+        <p>
+          The four surface tiles cover moss, pond, oak and stone. UV2 supplies
+          irradiance for Garden, Bridge, OldOak and Bench. The material colours
+          of the existing flowers require no flower texture atlas.
+        </p>
+        <p>Open the smaller packed mip levels</p>
+        <a href="Perm.miptex1.mip1.png">1024² · 2 MiB</a><br /><a
+          href="Perm.miptex1.mip2.png"
+          >512² · 512 KiB</a
+        ><br /><a href="Perm.miptex1.mip3.png">256² · 128 KiB</a>
+        <p>
+          Five pages total <b>13.625 MiB</b> of 16-bit pixels, before headers,
+          palette and renderer uploads.
+        </p>
+      </aside>
+    </div>
+  </section>
+  <script src="geometry.js"></script>
+  <script src="inventory.js"></script>
+  <script src="planting.js"></script>
+  <script src="flowers.js"></script>
+  <section id="film">
+    <small>08 / Verification</small>
+    <h2>Night on Cast1</h2>
+    <div id="movie">
+      <video controls preload="metadata" src="Faery-Garden-Cast1.mp4"></video>
+      <p>
+        <a href="Faery-Garden-Cast1.mp4" download>Download Cast1 MP4</a> · 1920
+        × 1080 · 41.14 s · 186 frames · silent
+      </p>
+      <p>
+        The recording uses the existing Clocks bundle, with the live Night
+        preview, Journey and the framerate overlay hidden. The proposed walk and
+        flowers are design studies.
+      </p>
+      <p>
+        The capture averaged 4.5 FPS, so movement looks choppy. Job
+        J‑d3bc9bb58c6d recorded the garden before the app lost the foreground.
+        The coordinator marked the session failed. All 186 frames were checked
+        in a contact sheet, and the original video stream was retained without
+        interpolation. The recording rate alone cannot establish game
+        performance. Local lighting time and the FPS display were restored.
+      </p>
+    </div>
+  </section>
+  <footer>
+    <p>
+      <a href="../2026-12-21-faery-garden.md">Village outline</a> ·
+      <a href="../2026-12-21-faery-garden-lighting.md">Lighting plan</a> ·
+      <a href="../../diagnostics/faery-garden-2026-12-21/cast1-lighting.md"
+        >Previous Cast1 measurements</a
+      >
+      · <a href="survey.py">Survey source</a> · <a href="../../howto/area-placement.md">Area placement HOWTO</a>
+    </p>
+    <p>
+      Regenerate the inventory from this directory with
+      <code>OPENBLAS_NUM_THREADS=1 python3 survey.py</code> after building the
+      level. The script cross-checks the asset list, actor IDs, mesh face counts
+      and morph counts. Atlas previews are PNG conversions of the five Perm TGA
+      pages.
+    </p>
+  </footer>
+</html>

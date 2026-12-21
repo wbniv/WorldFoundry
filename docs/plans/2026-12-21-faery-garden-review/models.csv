@@ -1,0 +1,109 @@
+Mesh,Actor,Triangles,Vertices,Slots,Textures,Shader,UV2,Poses,IFF bytes,Gate,Source colours / tiles,Shape representative,File representative
+GardenSkyNight,11,2944,1623,1,gardenskynight.tga,—,0,0,62800,570,sky,GardenSkyNight,GardenSkyNight
+GardenSkyDay,12,2944,1623,1,gardenskyday.tga,—,0,0,62820,571,sky,GardenSkyNight,GardenSkyDay
+GardenSkyWarm,13,2944,1623,1,gardenskywarm.tga,—,0,0,62820,572,sky,GardenSkyNight,GardenSkyWarm
+Garden,14,368,1088,2,"garden.tga, irradiance.tga","LMAP, WATR",1088,0,34264,1,"moss, pond",Garden,Garden
+Hills0,15,1368,1908,6,—,—,0,0,58352,1,"dark, leaf, pine, pink, sage, wood",Hills0,Hills0
+Hills1,16,1368,1908,6,—,—,0,0,58352,1,"dark, leaf, pine, pink, sage, wood",Hills1,Hills1
+Hills2,17,1484,2072,6,—,—,0,0,63216,1,"dark, leaf, pine, pink, sage, wood",Hills2,Hills2
+Hills3,18,1426,1990,6,—,—,0,0,60784,1,"dark, leaf, pine, pink, sage, wood",Hills3,Hills3
+Hills4,19,1426,1990,6,—,—,0,0,60784,1,"dark, leaf, pine, pink, sage, wood",Hills4,Hills4
+Hills5,20,1426,1990,6,—,—,0,0,60784,1,"dark, leaf, pine, pink, sage, wood",Hills5,Hills5
+Flowers0,21,2712,4284,9,—,—,0,0,126920,1,"cream, dark, gold, leaf, lilac, lime, peach, pink, rose",Flowers0,Flowers0
+Flowers1,22,2712,4284,9,—,—,0,0,126920,1,"cream, dark, gold, leaf, lilac, lime, peach, pink, rose",Flowers1,Flowers1
+Flowers2,23,2712,4284,9,—,—,0,0,126920,1,"cream, dark, gold, leaf, lilac, lime, peach, pink, rose",Flowers2,Flowers2
+Flowers3,24,2712,4284,9,—,—,0,0,126920,1,"cream, dark, gold, leaf, lilac, lime, peach, pink, rose",Flowers3,Flowers3
+Flowers4,25,2712,4284,9,—,—,0,0,126920,1,"cream, dark, gold, leaf, lilac, lime, peach, pink, rose",Flowers4,Flowers4
+Flowers5,26,2712,4284,9,—,—,0,0,126920,1,"cream, dark, gold, leaf, lilac, lime, peach, pink, rose",Flowers5,Flowers5
+Lilies,27,1671,2529,4,—,—,0,0,75152,1,"blush, gold, leaf, pink",Lilies,Lilies
+Ripple0,28,24,60,1,—,—,0,0,1928,521,foam,Ripple0,Ripple0
+Ripple1,29,24,60,1,—,—,0,0,1928,521,foam,Ripple0,Ripple0
+Ripple2,30,24,60,1,—,—,0,0,1928,521,foam,Ripple0,Ripple0
+Ripple3,31,24,60,1,—,—,0,0,1928,521,foam,Ripple0,Ripple0
+Ripple4,32,24,60,1,—,—,0,0,1928,521,foam,Ripple0,Ripple0
+Ripple5,33,24,60,1,—,—,0,0,1928,521,foam,Ripple0,Ripple0
+Cap0,34,721,1120,11,garden.tga,—,0,0,35584,400,"+ivory, brown, cream, gold, ink, red, rim, stone, straw, umber, wood",Cap0,Cap0
+Window0,35,24,50,1,—,EMIS,0,0,1716,430,+sun,Window0,Window0
+Cap1,36,721,1120,11,garden.tga,—,0,0,35584,401,"+ivory, brown, cream, gold, ink, plum, rim, stone, straw, umber, wood",Cap0,Cap1
+Window1,37,24,50,1,—,EMIS,0,0,1716,431,+sun,Window0,Window0
+Cap2,38,721,1120,11,garden.tga,—,0,0,35584,402,"+ivory, brown, cream, gold, ink, rim, rose, stone, straw, umber, wood",Cap2,Cap2
+Window2,39,24,50,1,—,EMIS,0,0,1716,432,+sun,Window2,Window2
+Cap3,40,721,1120,11,garden.tga,—,0,0,35584,403,"+ivory, brown, cream, gold, ink, peach, rim, stone, straw, umber, wood",Cap0,Cap3
+Window3,41,24,50,1,—,EMIS,0,0,1716,433,+sun,Window0,Window0
+Cap4,42,721,1120,11,garden.tga,—,0,0,35584,404,"+ivory, brown, cream, gold, ink, red, rim, stone, straw, umber, wood",Cap4,Cap4
+Window4,43,24,50,1,—,EMIS,0,0,1716,434,+sun,Window4,Window4
+Cap5,44,721,1120,11,garden.tga,—,0,0,35584,405,"+ivory, brown, cream, gold, ink, plum, rim, stone, straw, umber, wood",Cap2,Cap5
+Window5,45,24,50,1,—,EMIS,0,0,1716,435,+sun,Window2,Window2
+Cap6,46,721,1120,11,garden.tga,—,0,0,35584,406,"+ivory, brown, cream, gold, ink, peach, rim, stone, straw, umber, wood",Cap0,Cap3
+Window6,47,24,50,1,—,EMIS,0,0,1716,436,+sun,Window0,Window0
+Cap7,48,721,1120,11,garden.tga,—,0,0,35584,407,"+ivory, brown, cream, gold, ink, rim, rose, stone, straw, umber, wood",Cap0,Cap7
+Window7,49,24,50,1,—,EMIS,0,0,1716,437,+sun,Window0,Window0
+OldOak,50,951,2739,7,"garden.tga, irradiance.tga",LMAP,2739,0,86516,1,"+ivory, brown, gold, oak, rim, umber, wood",OldOak,OldOak
+Crown0,51,4394,6903,7,—,—,0,0,202704,1,"blush, dark, gold, leaf, lime, pink, white",Crown0,Crown0
+Crown1,52,4394,6903,7,—,—,0,0,202704,1,"blush, dark, gold, leaf, lime, pink, white",Crown1,Crown1
+Crown2,53,4394,6903,7,—,—,0,0,202704,1,"blush, dark, gold, leaf, lime, pink, white",Crown2,Crown2
+Crown3,54,4394,6903,7,—,—,0,0,202704,1,"blush, dark, gold, leaf, lime, pink, white",Crown3,Crown3
+Crown4,55,4394,6903,7,—,—,0,0,202704,1,"blush, dark, gold, leaf, lime, pink, white",Crown4,Crown4
+Dial,56,272,421,3,—,—,0,0,13104,1,"+ink, +ivory, rim",Dial,Dial
+HandHour,57,12,19,1,—,—,0,0,848,1,+ivory,HandHour,HandHour
+HandMinute,58,12,19,1,—,—,0,0,848,1,+ivory,HandMinute,HandMinute
+Labels510,59,70,175,1,—,—,0,0,5056,510,+ivory,Labels510,Labels510
+Labels511,60,242,498,1,—,—,0,0,14184,511,+ivory,Labels511,Labels511
+Labels512,61,190,392,1,—,—,0,0,11224,512,+ivory,Labels512,Labels512
+Hour0,62,58,93,2,—,EMIS,0,0,3292,470,"+blush, gold",Hour0,Hour0
+Hour1,63,58,93,2,—,EMIS,0,0,3292,471,"+blush, gold",Hour0,Hour0
+Hour2,64,58,93,2,—,EMIS,0,0,3292,472,"+blush, gold",Hour0,Hour0
+Hour3,65,58,93,2,—,EMIS,0,0,3292,473,"+blush, gold",Hour0,Hour0
+Hour4,66,58,93,2,—,EMIS,0,0,3292,474,"+blush, gold",Hour0,Hour0
+Hour5,67,58,93,2,—,EMIS,0,0,3292,475,"+blush, gold",Hour0,Hour0
+Hour6,68,58,93,2,—,EMIS,0,0,3292,476,"+blush, gold",Hour0,Hour0
+Hour7,69,58,93,2,—,EMIS,0,0,3292,477,"+blush, gold",Hour0,Hour0
+Hour8,70,58,93,2,—,EMIS,0,0,3292,478,"+blush, gold",Hour0,Hour0
+Hour9,71,58,93,2,—,EMIS,0,0,3292,479,"+blush, gold",Hour0,Hour0
+Hour10,72,58,93,2,—,EMIS,0,0,3292,480,"+blush, gold",Hour0,Hour0
+Hour11,73,58,93,2,—,EMIS,0,0,3292,481,"+blush, gold",Hour0,Hour0
+Wreath,74,2408,3612,5,—,—,0,0,107304,1,"cream, gold, leaf, lime, pink",Wreath,Wreath
+Bridge,75,1824,3408,4,"garden.tga, irradiance.tga",LMAP,3408,0,111416,1,"gold, rose, stone, wood",Bridge,Bridge
+Cascade,76,2908,4191,6,garden.tga,—,0,0,125464,1,"dark, foam, moss, sage, sky, stream",Cascade,Cascade
+Fall0,77,40,70,1,—,—,0,0,2296,521,pearl,Fall0,Fall0
+Fall1,78,40,70,1,—,—,0,0,2296,521,pearl,Fall1,Fall1
+Fall2,79,40,70,1,—,—,0,0,2296,521,pearl,Fall2,Fall2
+Fall3,80,40,70,1,—,—,0,0,2296,521,pearl,Fall3,Fall3
+Bell0,81,566,789,4,—,—,0,0,24552,1,"gold, leaf, lilac, lime",Bell0,Bell0
+Bell1,82,566,789,4,—,—,0,0,24552,1,"gold, leaf, lime, pink",Bell1,Bell1
+Bell2,83,566,789,4,—,—,0,0,24552,1,"gold, leaf, lilac, lime",Bell2,Bell2
+Bell3,84,566,789,4,—,—,0,0,24552,1,"gold, leaf, lime, pink",Bell3,Bell3
+Bell4,85,566,789,4,—,—,0,0,24552,1,"gold, leaf, lilac, lime",Bell4,Bell4
+Bell5,86,566,789,4,—,—,0,0,24552,1,"gold, leaf, lime, pink",Bell1,Bell1
+Bell6,87,566,789,4,—,—,0,0,24552,1,"gold, leaf, lilac, lime",Bell0,Bell0
+Bell7,88,566,789,4,—,—,0,0,24552,1,"gold, leaf, lime, pink",Bell1,Bell1
+Bench,89,136,264,5,"garden.tga, irradiance.tga",LMAP,264,0,10152,1,"cream, leaf, lime, oak, wood",Bench,Bench
+Laundry,90,16,33,1,—,—,0,0,1216,523,ivory,Laundry,Laundry
+Boat,91,378,522,2,—,—,0,0,16112,1,"leaf, rose",Boat,Boat
+Porch,92,42,58,1,—,EMIS,0,0,2052,524,+sun,Porch,Porch
+Spark0,93,30,42,1,—,EMIS,0,0,1572,520,+sun,Spark0,Spark0
+Spark1,94,30,42,1,—,EMIS,0,0,1572,520,+sun,Spark0,Spark0
+Spark2,95,30,42,1,—,EMIS,0,0,1572,520,+sun,Spark0,Spark0
+Spark3,96,30,42,1,—,EMIS,0,0,1572,520,+sun,Spark0,Spark0
+Spark4,97,30,42,1,—,EMIS,0,0,1572,520,+sun,Spark0,Spark0
+Spark5,98,30,42,1,—,EMIS,0,0,1572,520,+sun,Spark0,Spark0
+Spark6,99,30,42,1,—,EMIS,0,0,1572,520,+sun,Spark0,Spark0
+Spark7,100,30,42,1,—,EMIS,0,0,1572,520,+sun,Spark0,Spark0
+Spark8,101,30,42,1,—,EMIS,0,0,1572,520,+sun,Spark0,Spark0
+Spark9,102,30,42,1,—,EMIS,0,0,1572,520,+sun,Spark0,Spark0
+Spark10,103,30,42,1,—,EMIS,0,0,1572,520,+sun,Spark0,Spark0
+Spark11,104,30,42,1,—,EMIS,0,0,1572,520,+sun,Spark0,Spark0
+Spark12,105,30,42,1,—,EMIS,0,0,1572,520,+sun,Spark0,Spark0
+Spark13,106,30,42,1,—,EMIS,0,0,1572,520,+sun,Spark0,Spark0
+Faery0,107,1114,781,1,—,—,0,6,106152,450,"blue, brown, gold, ivory, pearl, skin, sky, umber, white",Faery0,Faery0
+Tool0,108,78,107,2,—,—,0,0,3752,460,"rim, sky",Tool0,Tool0
+Faery1,109,1114,781,1,—,—,0,6,106152,451,"gold, ivory, leaf, lime, pearl, tan, umber, white",Faery1,Faery1
+Tool1,110,58,82,2,—,—,0,0,2992,461,"sage, wood",Tool1,Tool1
+Faery2,111,1114,781,1,—,—,0,6,106152,452,"blush, gold, ivory, pearl, red, skin, straw, umber, white",Faery2,Faery2
+Tool2,112,152,210,3,—,—,0,0,7080,462,"ivory, rim, wood",Tool2,Tool2
+Faery3,113,1114,781,1,—,—,0,6,106152,453,"gold, ivory, lilac, pearl, plum, skin, umber, white",Faery3,Faery3
+Tool3,114,12,19,1,—,—,0,0,848,463,blush,Tool3,Tool3
+Faery4,115,1114,781,1,—,—,0,6,106152,454,"brown, gold, ivory, peach, pearl, tan, umber, white",Faery4,Faery4
+Tool4,116,168,232,1,—,—,0,0,7208,464,rose,Tool4,Tool4
+Faery5,117,1114,781,1,—,—,0,6,106152,455,"gold, ivory, pearl, rim, skin, sun, umber, white",Faery5,Faery5
+Tool5,118,134,195,3,—,EMIS,0,0,6620,465,"+sun, rim, wood",Tool5,Tool5
