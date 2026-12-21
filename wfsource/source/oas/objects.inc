@@ -158,6 +158,8 @@
 #include "bruegelsettings.hp"
         	
 #include "faerysettings.hp"
+        	
+#include "beechsettings.hp"
 
 
 

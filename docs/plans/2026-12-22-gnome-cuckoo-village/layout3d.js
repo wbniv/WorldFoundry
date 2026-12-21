@@ -43,6 +43,7 @@ function paint(){
    mesh.setMatrixAt(0,m);
    mesh.instanceMatrix.needsUpdate=true;
   }
+  if(layer.startsWith('ClockBird'))mesh.visible=layer==='ClockBird'+$('#bird').selectedIndex;
   if(layer==='homes')mesh.count=(n/96)*Number($('#count').value);
   if(layer==='woods')mesh.visible=$('#trees').checked;
  }
@@ -61,14 +62,15 @@ const views=[
  ['Woodland',[0,-253,392],[0,0,0]],
  ...Object.keys(layout.trips).map((k,i)=>[k,...layout.cameras[i]]),
  ['Door 28',...layout.burrow.door],
- ['Underground',...layout.burrow.section]
+ ['Underground',...layout.burrow.section],
+ ['Bird',[-6.56,-3.7,5.48],[-6.56,-.92,5.37]]
 ];
 function look(p){
  const v=p.clone().sub(target);distance=v.length();yaw=Math.atan2(v.x,v.z);pitch=Math.asin(v.y/distance);
 }
 function setView(i){
  const [name,eye,focus]=views[i];label=name;
- if(i>=8&&Number($('#count').value)<layout.burrow.site)$('#count').value=layout.burrow.site;
+ if((name==="Door 28"||name==="Underground")&&Number($('#count').value)<layout.burrow.site)$('#count').value=layout.burrow.site;
  target=vec(...focus);look(vec(...eye));
  $('#trees').checked=i<3;$('#routes').checked=i===3;
  document.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('active',i===j));resize();
@@ -95,10 +97,10 @@ canvas.ondblclick=e=>{
  const hit=ray.intersectObjects(groups.filter(g=>g.mesh.visible).map(g=>g.mesh))[0];
  if(hit&&hit.distance>.3){target=hit.point;look(camera.position);paint()}
 };
-document.querySelectorAll('input').forEach(n=>n.oninput=()=>{
+document.querySelectorAll('input,select').forEach(n=>n.oninput=()=>{
  if(label==='Underground'&&Number($('#count').value)<layout.burrow.site)setView(2);
  else paint();
 });
 new ResizeObserver(resize).observe(canvas);
-setView(location.hash==='#burrow'?9:0);
+setView(location.hash==='#bird'?views.length-1:location.hash==='#burrow'?9:0);
 setInterval(()=>{if(!document.hidden)paint()},1000);

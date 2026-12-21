@@ -101,6 +101,7 @@ OBJECTSHEADER
         OBJECTENTRY(CrabSettings,0)
         OBJECTENTRY(BruegelSettings,0)
         OBJECTENTRY(FaerySettings,0)
+        OBJECTENTRY(BeechSettings,0)
 OBJECTSFOOTER
 
 @*============================================================================

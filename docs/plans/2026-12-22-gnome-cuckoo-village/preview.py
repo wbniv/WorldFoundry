@@ -1,6 +1,6 @@
 """Standalone Blender blockout. Standard materials and a camera review loop."""
 
-import json, math, os, sys
+import json, math, os, sys, subprocess
 from pathlib import Path
 from mathutils import Vector, Matrix
 import bpy
@@ -116,6 +116,7 @@ sky_dome.build(
     solid_colors=((205, 219, 220),) * 3,
 )
 
+holder = actor("BeechSettings", "beechsettings")
 materials = {}
 
 
@@ -132,6 +133,10 @@ def material(c):
 
 # Retain the origin of each moving part. Static geometry can be centred in batches.
 moving = {"VillageMinute", "VillageHour", "HearthMinute", "HearthHour", "foreground"}
+
+
+# Gate every batch, including the separate beak, on the same species choice.
+bird_gates = {f"ClockBird{i}": 700 + i for i in range(3)}
 
 
 def emit():
@@ -154,7 +159,9 @@ def emit():
             slots[color] = len(slots)
             data.materials.append(material(color))
         face.material_index = slots[color]
-    actor(name, "platform", center, data)
+    obj = actor(name, "platform", center, data)
+    if group["layer"] in bird_gates:
+        obj["wf_Visibility Mailbox"] = bird_gates[group["layer"]]
     serial += 1
     vertices, faces, colors = [], [], []
 
@@ -181,6 +188,19 @@ for group in json.loads((OUT.parent / "primitives.json").read_text()):
         if len(faces) > 1800:
             emit()
     emit()
+fields = {
+    f["key"]: f["index"]
+    for f in json.loads(
+        subprocess.check_output(
+            [
+                ROOT / "wftools/wf_attr_edit/target/release/catalog",
+                holder["wf_schema_path"],
+            ],
+            text=True,
+        )
+    )["fields"]
+    if f["width"]
+}
 idx = {o.name: i for i, o in enumerate(bpy.context.scene.objects, 1)}
 lines = [f"{idx['cs_main']} INDEXOF_CAMSHOT write-mailbox"]
 # Use the local clock with fractional seconds, including the desktop test override.
@@ -240,10 +260,16 @@ lines.extend(
         " bb-seconds 45 < if bb-view2 else",
         " bb-seconds 52.5 < if bb-view3 else bb-wide then then then then then then",
         ";",
+        f": bb-setting {idx[holder.name]} swap property@ if else drop 0 then ;",
         "bb-tour",
         "",
     ]
 )
+
+lines.append(f"{fields['Clock bird']} bb-setting")
+for species, gate in enumerate(bird_gates.values()):
+    lines.append(f"dup {species} = if 1 else 0 then {gate} write-mailbox")
+lines.append("drop")
 direct["wf_Script"] = "\n".join(lines)
 (OUT / "textile.flags").write_text(
     "PAGEX=1024\nPAGEY=1024\nPERMPAGEX=2048\nPERMPAGEY=2048\n"

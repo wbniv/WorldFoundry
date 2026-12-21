@@ -95,6 +95,7 @@
         CrabSettings_KIND,
         BruegelSettings_KIND,
         FaerySettings_KIND,
+        BeechSettings_KIND,
 
 
 

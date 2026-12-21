@@ -98,11 +98,37 @@ clock('Village',cx,cy+.13*r,cz,r);
 // A recess in the left buttress remains outside the new dial.
 rod([-6.56,1,5.37],[-6.56,-.48,5.37],1.05,wood);
 rod([-6.56,-.49,5.37],[-6.56,-.55,5.37],.88,0x301e14);
-oval(-6.56,-.62,5.26,.49,.38,.54,0x92624b);
-oval(-6.47,-.87,5.2,.373,.21,.36,0xe36721);
-oval(-6.42,-.78,5.68,.34,.3,.31,bark);
-oval(-6.29,-1.05,5.74,.075,.051,.075,0x111111);
-rod([-6.16,-.9,5.67],[-5.82,-.93,5.67],.111,gold,cone);
+// Clock bird IDs match BeechSettings. Keep all parts of a species on its layer.
+const feather=new T.SphereGeometry(1,8,5),bill=new T.ConeGeometry(1,1,7);
+function clockBird(id){
+ const saved=layer;
+ layer='ClockBird'+id;
+ const robin=id===0,baltimore=id===1,ink=0x191c23;
+ const chest=robin?0xe66b21:baltimore?0xff8215:0xffd52b;
+ const crown=robin?0x89654c:baltimore?ink:chest;
+ const plume=(x,y,z,w,d,h,c)=>oval(-6.56+x,-.92+y,5.32+z,w,d,h,c,feather);
+ // A round robin with an orange face, or a long-backed oriole with dark wings.
+ const reach=robin?.48:.63, head=robin?.16:.30;
+ plume(-reach,.10,robin?-.19:-.24,robin?.23:.38,.09,.083,robin?bark:ink);
+ plume(-.04,0,-.09,reach,.33,robin?.48:.38,robin?0x977454:chest);
+ plume(.08,-.165,-.23,.34,.19,robin?.31:.20,robin?0xe6d6b3:chest);
+ plume(.16,-.215,.015,.30,.17,robin?.32:.23,chest);
+ plume(head,-.04,.30,robin?.32:.285,.28,robin?.31:.26,crown);
+ if(robin)plume(.25,-.22,.245,.225,.14,.226,chest);
+ if(baltimore)plume(.30,-.22,.18,.239,.15,.215,ink);
+ if(id===2)plume(.472,-.21,.315,.161,.090,.056,ink);
+ plume(head+.073,-.32,.344,.068,.05,.068,robin?ink:0x090c13);
+ plume(head+.09,-.366,.367,.022,.015,.022,0xfff7de);
+ rod([-6.56+head+.227,-1,5.61],[-6.56+head+(robin?.48:.605),-1.05,5.60],.085,
+     id===2?0xd36047:robin?0x49352c:0x88939b,bill);
+ plume(-.29,-.24,-.055,robin?.235:.38,.145,robin?.18:.21,robin?0x77503b:ink);
+ if(!robin){
+  plume(-.40,-.37,-.107,.165,.028,.037,baltimore?0xfff4df:chest);
+  if(baltimore)plume(-.32,-.38,-.012,.163,.025,.036,0xfff4df);
+ }
+ layer=saved;
+}
+for(let species=0;species<3;species++)clockBird(species);
 function worker(x,y,z,i,seated=false){
  const woman=i===1||i===3||i===4;
  const coat=[0x344d69,0x316768,0x885134,0x68485d,0x356454][i];

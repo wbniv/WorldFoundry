@@ -8,6 +8,9 @@ if [[ -z "${WF_IN_CONTAINER:-}" ]]; then
 fi
 source scripts/level-build.sh
 wf_level_build "$0" "$@"
+if [[ ! -x wftools/wf_attr_edit/target/release/catalog ]]; then
+  cargo build -q --release --locked --manifest-path wftools/wf_attr_edit/Cargo.toml --bin catalog
+fi
 export WF_LEVEL_OUT_DIR=/build/beech WF_LEVEL_DIR=/build/beech/gnome_preview
 blender --background --python-exit-code 1 --python "$here/preview.py"
 bash wftools/wf_blender/build_level_binary.sh gnome_preview

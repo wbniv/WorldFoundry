@@ -95,6 +95,7 @@ int collisionTable[] =
         	0,	// CrabSettings
         	0,	// BruegelSettings
         	0,	// FaerySettings
+        	0,	// BeechSettings
 	
 };
 

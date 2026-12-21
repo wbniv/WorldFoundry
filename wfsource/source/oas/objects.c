@@ -309,6 +309,10 @@ ConstructOadObject(int32 type, const SObjectStartupData* startData)
 			if(!(startData->objectData->oadFlags & (1<<OADFLAG_TEMPLATE_OBJECT))) 
 				object = OadFaerySettings(startData); 
 			break;
+        	case Actor::BeechSettings_KIND:
+			if(!(startData->objectData->oadFlags & (1<<OADFLAG_TEMPLATE_OBJECT))) 
+				object = OadBeechSettings(startData); 
+			break;
 
 
 
@@ -597,6 +601,9 @@ ConstructTemplateObject(int32 type, const SObjectStartupData* startData)
 			break;
         	case Actor::FaerySettings_KIND:
 			object = OadFaerySettings(startData); 
+			break;
+        	case Actor::BeechSettings_KIND:
+			object = OadBeechSettings(startData); 
 			break;
 
 

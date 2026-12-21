@@ -1,0 +1,7 @@
+TYPEHEADER(Beech Settings,BeechSettings)
+    @include settings.inc
+    PROPERTY_SHEET_HEADER(Under the Beech,1)
+    TYPEENTRYINT32(Clock bird,,0,2,0,"European robin|Baltimore oriole|Eurasian golden oriole",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Choose the bird in the clock recess")
+    PROPERTY_SHEET_FOOTER
+    @include global_settings.inc
+TYPEFOOTER

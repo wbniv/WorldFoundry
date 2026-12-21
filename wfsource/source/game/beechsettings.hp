@@ -1,0 +1,15 @@
+#ifndef _BeechSettings_HP
+#define _BeechSettings_HP
+#include "actor.hp"
+class BeechSettings : public Actor {
+public:
+    BeechSettings(const SObjectStartupData* startupData);
+    virtual ~BeechSettings() {}
+    virtual EActorKind kind() const;
+    virtual void update();
+    virtual bool CanRender() const;
+    virtual bool CanUpdate() const;
+    virtual void OnPropertiesChanged(const std::uint32_t*, size_t) override {}
+};
+Actor* OadBeechSettings(const SObjectStartupData* startupData);
+#endif

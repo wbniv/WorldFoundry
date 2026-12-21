@@ -122,6 +122,10 @@ For production, give each featured doorway a footprint below ground, an entrance
 
 ### Engine preview
 
+[Compare the three clock birds in 3D](2026-12-22-gnome-cuckoo-village/layout.html#bird). Use **Clock bird** to switch species in the browser or in the desktop preview’s Under the Beech settings. The European robin follows painting 03. The Baltimore oriole has a black hood, orange breast and white wing bars. The Eurasian golden oriole has a yellow head, dark eye stripe and red bill. Snow cover leaves the selection alone.
+
+The preview shows perched models. The hourly performance will use the same clock, perch and counting sequence for all three. Switching birds mid-count should preserve the pose and beat.
+
 [Tree clock](2026-12-22-gnome-cuckoo-village/checks/view-02.png) · [Door 28](2026-12-22-gnome-cuckoo-village/checks/view-08.png) · [Halfway down](2026-12-22-gnome-cuckoo-village/checks/view-12.png) · [Underground](2026-12-22-gnome-cuckoo-village/checks/view-17.png) · [Neighbourhood](2026-12-22-gnome-cuckoo-village/checks/view-56.png)
 
 The tree dial is **1.2 m across**. That is eight bareheaded gnomes, five with their caps on, or ten mantel clocks. Both pairs of hands read the same local wall time. Compare the two at 10:08 above and at 15:30 below. The little hand is halfway from three to four at half past. The minute hand points down.
@@ -301,7 +305,7 @@ Each new loop gets a four-minute slot and returns to the held eye. The following
 
 <!-- layout -->
 
-Still and the show share the eye (0, −20, 8.75) looking at (0, 0, 8.75). Dial centre (0, −1.4, 10.4), radius 6. The shared check estimates 55.7% of picture height. At 16:9 the held width at the face is about 38.2 units. Check physical screens and narrower aspects. Keep the robin to the lower left and the workers clear below the rim.
+Still and the show share the eye (0, −20, 8.75) looking at (0, 0, 8.75). Dial centre (0, −1.4, 10.4), radius 6. The shared check estimates 55.7% of picture height. At 16:9 the held width at the face is about 38.2 units. Check physical screens and narrower aspects. Keep the selected bird to the lower left and the workers clear below the rim.
 
 The original four-minute neighbourhood loop remains a local test route. It passes through the west stores at 42 s, hare bank at 86, rear tree at 123, east carpentry at 164, feeding ledge at 209 and home at 240. Aim at activity with a level horizon. Approach the front before each show, hold through settlement and rejoin gently. The path is provisional. Test swept near-plane clearance, capped backs and actual projected occlusion along the interpolated route.
 
@@ -315,7 +319,7 @@ The four workers live in open bays even with Houses at zero. The mender and lamp
 | Left bench | Mender with a round spool of thread | :30 plants a heel to pull thread, then winds it back. Two hands converge on a fixed prop target. |
 | Right bench | Joiner with a broad mallet | :45 taps a sticking latch free and turns home. Keep the other hand clear. |
 | Right store | Lamp carrier with a square, glowing lantern | Starts the hour, raises the lamp and removes a cap to pass the root. Use a separate cap with matched hand and head transforms. |
-| Bark recess | Robin with a rust breast | A rigid wooden shutter slides aside. POSE neck bob, beak and tail counterbalance each count. |
+| Bark recess | Selected clock bird | A rigid wooden shutter slides aside. POSE neck bob, beak and tail counterbalance each count. |
 | West bank | Resting hare | One ear turns toward the lantern. Limit the effect to the edge of the held shot. |
 
 Use [POSE](../howto/pose-rigging.md) for connected limbs. Bind facing −Y, up +Z, zero local roll on aligned test bones. A −0.05 turn X hip pulse takes the boot forward and up. Check isolated left and right joints, head nod and tip travel at four headings before choreography. Record actual bind axes, hinge directions and roll per bone after export. Measure foot drift in the bend and turnaround. Use rigid pivots for doors, hands and hatch.
@@ -325,9 +329,9 @@ Use [POSE](../howto/pose-rigging.md) for connected limbs. Bind facing −Y, up +
 | Local cue | Action |
 |---|---|
 | :15, :30, :45 | One 8 s solo. Step 0–2, work 2–5, recover and return 5–8. Others stay visible. |
-| :00 + 0–3 s | Lamp carrier steps out first. A trapdoor opens beside the workbench. The robin emerges from its own recess. |
+| :00 + 0–3 s | Lamp carrier steps out first. A trapdoor opens beside the workbench. The selected bird emerges from its recess. |
 | 3–10 s | They step down to Y −2 in sequence, then travel 1.5 units left together. Each bay has its own low arch on the same root. Offset the low points for successive bows. The keeper goes first and the carrier last. |
-| 10–15 s | The carrier lifts the cap clear. The robin tilts its head sideways, the hare turns an ear and the lamp reveals a bowl of oats. |
+| 10–15 s | The carrier lifts the cap clear. The bird tilts its head sideways, the hare turns an ear and the lamp reveals a bowl of oats. |
 | 15–24 s | Return in reverse along the same lane without overtaking. The shutter closes after the last call. Land every actor at its bay. |
 
 On the hour call local hour modulo 12, mapping zero to 12. First at +1.0 s, then every 1.4 s, last possible +16.4 s. Bob visibly even when muted. The greeting cannot add another count. Sample directly from local wall time. Resume and jumps choose the current pose with no backlog. Write timeline.py before the zForth director and compare against the real VM.
@@ -336,7 +340,7 @@ On the hour call local hour modulo 12, mapping zero to 12. First at +1.0 s, the
 sequenceDiagram
     Clock->>Camera: Arrive before boundary
     Clock->>Workers: Solo or procession
-    Clock->>Robin: Hour count at scheduled instants
+    Clock->>Bird: Hour count at scheduled instants
     Workers->>Workers: Duck in order and return
     Clock->>Camera: Release after settlement
 ~~~
@@ -377,6 +381,7 @@ Use the shared woodland skydome beyond the full path within far clip. Local dawn
 | Field | Proposed default | Range and purpose |
 |---|---|---|
 | Camera motion | Journey | Journey or Still |
+| Clock bird | European robin | European robin, Baltimore oriole or Eurasian golden oriole. Live, independent of season. |
 | Time of day | Local | Local, Dawn, Day, Dusk, Night. Preview lighting only. |
 | Houses | 96 | 0–96 in placement order. Compare 0, 32, 64 and 96. |
 | Underground view | Via Journey | Add a fixed Underground camera for lighting tests when door 28 is visible. |
@@ -418,7 +423,7 @@ About uses the shared form, inline bold title and description, then engine contr
 | Dial blank, rim, two hands, hub, recess, slider | 950 combined | C and plain colours |
 | Keeper, mender, joiner, carrier with removable cap | 1,100 each | B |
 | Spoon, oats, bowl, spool, thread, mallet, latch, lantern | 650 combined | B |
-| Robin, hare, mouse | 650, 1,600, 300 | B |
+| Clock bird (one visible), hare, mouse | 650, 1,600, 300 | B |
 | Fern, twig, shaving, snow patch, prints, shoe, carrot | 12–120 each | C |
 | Woodland dome | 768 | D |
 
@@ -481,7 +486,7 @@ Will reviews each gate before proceeding. Runs are planning estimates.
 |---|---|---|---|
 | 1 | Desktop blockout at 96 entrances, check door 28 and both dials. Sweep all four full loops next. | Baseline Journey | T3 geometry, 2. Prepare poses. |
 | 2 | Verify clock model and director timing. Animate the fire on Standard. After approval, migrate Færy Garden and test the shared lighting path with the hearth and lantern. | Dial and timing | T3 time logic, 2. Record calls. |
-| 3 | Four workers and robin clear root and floor | Peak parade | T4 rigging, 3. Kit UVs. |
+| 3 | Four workers and all three bird choices clear root and floor | Peak parade | T4 rigging, 3. Kit UVs. |
 | 3A | After design and explicit engine approval, implement WATERCOLOR on desktop GL. Review a moving comparison against Standard using the same bark, snow, door, sleeve, feather and clock hand. | Prepare the identical scene for Android. | T4 graphics, 1–2 runs. Prepare repeatable camera and pose samples. |
 | 3B | Bring the renderer to GLES, WebGL 2 and Metal. Verify static and streamed paths, unsupported fallback, zero strength, switching and context recovery. | Record FPS over time, memory and mips. Isolate each wash component with live switches. | T4 graphics, 2–3 runs. Parallel cultural review. |
 | 4 | Approve kit, colour and atlas | PERM and houses | T3 content, 3. About copy. |
