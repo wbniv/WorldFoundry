@@ -1,14 +1,32 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Shackleton Shift · 50 lunar clocks</title>
+<title>Shackleton Shift · Lunar clock studies</title>
 <style>
 *{box-sizing:border-box}body{background:#0c121a;color:#e6eef5;margin:auto;padding:4vw;max-width:1700px;font:16px/1.5 system-ui}header{max-width:800px}b,a,small{color:#78e3d2}h1{font-size:clamp(36px,5.6vw,80px);letter-spacing:-.05em;line-height:1;margin:20px 0}p{color:#afc0d1}nav{display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:15px 0;position:sticky;top:0;background:#0c121af5;z-index:1}button,select,input{font:inherit;background:#1b2938;color:white;border:1px solid #40566f;border-radius:9px;padding:7px;cursor:pointer;color-scheme:dark}button[aria-pressed=true]{background:#83e6d3;color:#091624}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(295px,100%),1fr));gap:16px}article{border:1px solid #2a3948;background:#121e2c;border-radius:16px;overflow:hidden}svg{width:100%;display:block;background:radial-gradient(ellipse at 50% 70%,#263a50,#0a1019 78%)}section{padding:18px}h2{font-size:21px;margin:5px 0 0}section p{font-size:15px;margin:6px 0}article button{float:right;margin-left:8px}main.far{grid-template-columns:repeat(auto-fit,minmax(155px,1fr))}.far p,.far small{display:none}.far h2{font-size:15px}.far section{padding:8px}output{margin-left:auto;color:#90b3ce}svg text{font-family:monospace;font-weight:bold;text-anchor:middle;dominant-baseline:central}summary{cursor:pointer}article[hidden]{display:none}
+body.study{padding-top:2vw}.study header{max-width:980px}.study header>p:first-of-type,.study details,body:not(.study) .intro{display:none}
+.study h1{font-size:clamp(30px,4vw,56px);margin:10px 0}.intro{margin:8px 0}
+.study main:not(.far){grid-template-columns:repeat(3,minmax(0,1fr))}
+.study main:not(.far) h2{font-size:clamp(17px,1.6vw,25px)}
+.study main:not(.far) svg{max-height:36vh}
+.study article.original{border-color:#76b7ad}
+.study .far h2{font-size:14px;line-height:1.3;overflow-wrap:anywhere}
+.study .far button{padding:4px 7px}
+@media(min-width:1120px){.study main.far{grid-template-columns:repeat(7,minmax(0,1fr))}}
+nav{gap:8px}nav button{padding:7px 12px}input[type=range]{accent-color:#78e3d2;flex:1;min-width:110px;max-width:260px;padding:0}
+@media(max-width:900px){.study main:not(.far){grid-template-columns:repeat(2,minmax(0,1fr))}nav{font-size:14px}}
+@media(max-width:540px){.study main:not(.far){grid-template-columns:1fr}nav{position:static}nav button{padding:5px}}
+body.single .intro,body:not(.single) .selected-note{display:none}
+body.single main:not(.far){grid-template-columns:minmax(0,740px);justify-content:center}
+body.single main:not(.far) svg{max-height:55vh}
+.selected-note{margin:8px 0}
 </style>
-<header><b>SHACKLETON SHIFT　/　DESIGN STUDY　 01–50</b><h1>Time at the lunar pole</h1>
+<header><b>SHACKLETON SHIFT　/　INSTRUMENT STUDIES</b><h1 id="focus">Time at the lunar pole</h1>
 <p>Ten ways to tell time, each with five different instrument housings. Set a common local time, try the distant view and pin the designs you want to compare. These are interactive front elevations for the existing 3.48 m clock above the airlock.</p>
+<p class="intro">Six variations each on <b>35 Reactor crown</b> and <b>50 Polar dawn</b>. Drag the time slider to see a full day. Pin any faces to compare them. A mint outline marks each original.</p>
+<p class="selected-note"><b>Selected for Shackleton Shift.</b> The gold portion traces the 24-hour day, half lit at noon. The cyan rim marks minutes. Drag the slider to preview the change.</p>
 <details><summary>Design notes and shortlist</summary><p>Start with <b>02 Docking lock</b> for a direct replacement using the existing hand actors, <b>11 Eclipse</b> for a floating hour ring, and <b>36 Rangefinder</b> for a digital readout visible across the base. The warm mark tracks hours, the cool mark tracks minutes. Displays with numbers use 24-hour time unless labelled as a 12-hour dial.</p><p>Use opaque, prelit panels at distinct depths. Check silhouettes in the opening approach, at dusk and above the doors on both TVs. Keep the current numeral options for analog designs. Test alternate readouts as prototypes before changing any settings. The gallery uses vector drawings, with no assumption of runtime glow or new engine support.</p>
 <a href="../diagnostics/shackleton-shift-2026-12-20/FullFront.png">Current clock approach</a></details></header>
-<nav><label>Time <input id="time" type="time" value="10:08"></label><select id="family" aria-label="Instrument family"><option value="-1">All families</option></select><button id="far" aria-pressed="false">Distant view</button><button id="only" aria-pressed="false">Pinned only</button><output></output></nav>
-<main></main>
+<nav><button data-view="all">01–50</button><button data-view="35-50">Both studies</button><button data-view="35">35 · Crown</button><button data-view="50">50 · Dawn</button><button data-view="50E">50E · Selected</button><label>Time <input id="time" type="time" value="10:08"></label><input id="slider" type="range" min="0" max="1439" aria-label="Minute of day"><select id="family" aria-label="Instrument family"><option value="-1">All families</option></select><button id="far" aria-pressed="false">Distant view</button><button id="only" aria-pressed="false">Pinned only</button><output></output></nav>
+<p id="empty" hidden>Turn off Pinned only and select a star to compare clocks.</p><main></main>
 <script>
 const families=[
 ['Docking arms','A short hour blade and a long minute needle meet at the coupling.','Axial spindle|Docking lock|Vector plate|Survey truss|Compass rose'],
@@ -59,23 +77,171 @@ function render(k,H,M){
  if(i===6)f+=repeat(12,t=>rot(30*t,path('M-6 -43L-13 -78H13L6 -43Z',bg,2,t<(H%12||12)?gold:rim)))+circle(35,grey)+txt(0,-5,pad(M),ice,33)+txt(0,17,'MIN',white,9)
  if(i===7)f+=rect(-65,-24,130,48,rim,6)+txt(0,0,stamp,white,39)+dot(77,m,ice,5)+txt(0,39,'LOCAL',gold,10)
  if(i===8)f+=repeat(2,n=>pos(0,n?27:-27,rect(-74,-20,148,40,rim,5)+rect(-23,-19,46,38,bg)+repeat(3,t=>txt((t-1)*48,0,pad(((n?M:H)+t-1+(n?60:24))%(n?60:24)),t===1?(n?ice:gold):grey,t===1?30:16))+path('M-6 -20H6L0 -14Z',white,1,white)+txt(0,n?34:-34,n?'MIN':'HOUR',white,9)))
- if(i===9)f+=pos(0,9,rot(-180,arc(67,180,grey,2))+rot(-90+(H+M/60)*7.5,pos(0,-67,circle(8,gold,1,gold)))+path('M-74 0H74',grey,2)+txt(0,-24,stamp,white,27)+rect(-60,25,120,4,rim)+rect(-60,25,2*M,4,ice)+txt(0,44,'0      MIN      60',ice,10))
+ if(i===9)f+=pos(0,9,rot(-90,arc(67,180,grey,2))+rot(-90+(H+M/60)*7.5,pos(0,-67,circle(8,gold,1,gold)))+path('M-74 0H74',grey,2)+txt(0,-24,stamp,white,27)+rect(-60,25,120,4,rim)+rect(-60,25,2*M,4,ice)+txt(0,44,'0      MIN      60',ice,10))
  return '<svg viewBox="-146 -116 292 232" role="img" aria-label="'+families[i][2].split('|')[j]+' at '+stamp+'">'+s+'<g transform="scale('+(j===3?.93:1)+')">'+f+'</g></svg>'
+}
+// Alternate instruments for the same 3.48 m opening.
+const studies=[
+ ['35A','Turbine','Swept vanes count hours clockwise from the top. The hub shows minutes.'],
+ ['35B','Fuel rods','Each hour lights a bank of three cells. Read the 24-hour time across the centre.'],
+ ['35C','Index wheel','One numbered socket marks the hour. The cyan pointer marks minutes.'],
+ ['35D','Twin circuits','Count the hour sectors on the outer ring. The blue arc fills over the hour.'],
+ ['35E','Iris shutter','One iris blade lights for each hour. Read minutes inside the aperture.'],
+ ['35F','Double shift','Inner lamps count the first 12 hours since midnight. Outer lamps count the next 12.'],
+ ['50A','Rim traverse','The sun crosses a crater skyline from midnight to midnight. Minutes fill the rail.'],
+ ['50B','Polar orbit','The sun orbits once a day, with noon at the top. The cyan satellite orbits every hour.'],
+ ['50C','Sun gate','The aperture fills until noon and closes by midnight. A pointer slides along the minute scale.'],
+ ['50D','Solar transit','The upper arc tracks the day and the lower arc tracks minutes. Both read left to right.'],
+ ['50E','Terminator','The illuminated area grows from midnight to midnight. A cyan perimeter arc tracks minutes.'],
+ ['50F','Survey window','A vertical sight line tracks the day across the ridge. Each cyan block marks five minutes.']
+]
+const copper='#dc803e',steel='#8ca2b6',pearl='#ffe2a3'
+const radial=fn=>repeat(12,t=>rot(t*30,fn(t)))
+const sweep=(r,start,angle,color,width)=>rot(start,arc(r,angle,color,width))
+const sun=(x,y,r)=>pos(x,y,circle(r+3,gold,1)+circle(r,pearl,1,gold))
+function housing(v){
+ const bolt=pos(0,-96,circle(3,bg,1,steel)+path('M-2 0H2',rim,1))
+ const fins=[
+   path('M-14 -85L-11 -105H8L15 -85Z',grey,1,rim)+rect(-6,-101,12,3,steel),
+   rect(-13,-105,26,26,grey,3)+rect(-10,-102,20,20,bg,2)+repeat(3,n=>rect(-7+6*n,-100,2,14,steel)),
+   path('M-15 -83V-99L-9 -105H9L15 -99V-83Z',steel,1,rim)+bolt,
+   path('M-17 -84L-13 -100H13L17 -84Z',grey,1,rim)+rect(-8,-98,16,3,steel),
+   path('M-18 -84L-7 -105H8L14 -84Z',steel,1,rim)+path('M-9 -88L-3 -101H3L8 -88Z',grey,1,grey),
+   rect(-11,-105,22,24,rim,4)+bolt
+ ]
+ return radial(()=>fins[v])+circle(89,grey,2,rim)+circle(84,'#060e18',3,bg)+circle(81,grey,.8)
+}
+function crown(v,H,M){
+ const h=H%12||12, stamp=pad(H)+':'+pad(M)
+ const lit=t=>t<h?gold:rim
+ const hub=circle(34,grey,1.5,bg)+txt(0,-5,pad(M),ice,35)+txt(0,17,'MIN',steel,9)
+ if(v===0) return radial(t=>
+    path('M-10 -39 Q-16 -56 -1 -78 L31 -71 Q10 -65 6 -38 Z',bg,2,lit(t))+
+    path('M-6 -45 Q-9 -60 2 -74',t<h?pearl:grey,1.4))+hub
+ if(v===1) return radial(t=>repeat(3,n=>
+    rect(-7,-77+7*n,14,5,t<h?[pearl,gold,copper][n]:rim)))+
+    circle(52,grey)+txt(0,0,stamp,white,28)+txt(0,-28,'24 H',gold,9)+txt(0,28,'LOCAL',steel,8)
+ if(v===2) return ticks(60,80,3,grey)+repeat(12,t=>{
+    const d=t*30, active=t===h%12
+    return rot(d,pos(0,-60,circle(11,active?pearl:grey,1,active?gold:rim)+rot(-d,txt(0,0,t||12,active?bg:white,13))))
+  })+rot(M*6,path('M-4 -80H4L0 -71Z',ice,1,ice))+circle(38,rim,4)+hub
+ if(v===3) return radial(t=>sweep(70,t*30,27,lit(t),16))+
+    circle(52,rim,6)+arc(52,M*6,ice,6)+dot(52,M*6,white,3)+
+    txt(0,-5,pad(h),gold,35)+txt(0,20,pad(M),ice,16)
+ if(v===4) return radial(t=>
+    path('M-19 -73L19 -73L-6 -34L-23 -27Z',bg,2,t<h?copper:rim)+
+    path('M-17 -70L14 -70L-21 -32Z',bg,.5,t<h?pearl:grey))+
+    circle(39,grey,2,bg)+hub
+ return radial(t=>rect(-9,-78,18,29,rim,4)+
+    rect(-6,-75,12,10,t<H-12?pearl:bg,5)+rect(-6,-62,12,10,t<H?gold:bg,5))+
+    circle(44,grey)+txt(0,-11,pad(H),gold,30)+path('M-26 5H26',grey)+txt(0,20,pad(M),ice,22)
+}
+function horizon(v,H,M){
+ const day=(H+M/60)/24, minute=M/60, stamp=pad(H)+':'+pad(M)
+ const degrees=day*180-90, phase=day*Math.PI
+ const rail=pos(0,47,rect(-52,-2,104,4,rim)+rect(-52,-2,104*minute,4,ice)+
+    repeat(13,t=>rect(-52+t*104/12,-3,1,6,bg)))
+ const ridge=path('M-77 0L-65 -12L-60 -10L-44 -25L-30 -12L-18 -15L-4 -6L14 -18L24 -13L42 -28L50 -22L57 -23L77 0Z',grey,1,rim)+
+    path('M-65 -12L-60 -10L-44 -25L-50 -12L-45 -14L-55 -5M14 -18L24 -13L42 -28L34 -10L38 -12L26 -4',steel,.5,steel)
+ if(v===0) return sweep(67,-90,180,grey,1.5)+sweep(67,-90,180*day,gold,2)+
+    repeat(13,t=>rot(t*15-90,rect(-.8,-78,1.6,t%3?4:8,steel)))+
+    ridge+path('M-76 0H76',pearl,1.5)+rot(degrees,sun(0,-67,7))+
+    txt(0,23,stamp,white,30)+rail
+ if(v===1) return circle(72,grey)+circle(54,'#3b96a6')+ticks(24,78,4,steel)+
+    dot(54,M*6,ice,5)+rot(day*360-180,sun(0,-72,6))+
+    circle(44,grey,1,rim)+path('M-40 16Q0 -24 40 16Q0 65 -40 16Z',grey,1,bg)+
+    path('M-40 16Q0 -24 40 16',ice,2)+txt(0,-14,stamp,white,21)+txt(0,20,'24 H',gold,9)
+ if(v===2){
+    const rise=58*Math.sin(phase)
+    return path('M-66 0A66 66 0 0 1 66 0',grey,2)+
+      repeat(11,t=>{const y=(10-t)*5.5+3,x=Math.sqrt(62*62-y*y)
+        return rect(-x,-y,2*x,3.8,y<=rise?(t<4?pearl:gold):rim)})+
+      rect(-73,0,146,2,pearl)+txt(0,22,stamp,white,29)+
+      pos(0,47,rect(-50,0,100,1,grey)+repeat(13,t=>rect(-50+t*100/12,0,1,t%3?4:8,steel))+
+        pos(-50+100*minute,0,path('M-4 -7H4L0 1Z',ice,1,ice)))
+ }
+ if(v===3) return sweep(65,-90,180,rim,8)+sweep(65,-90,180*day,gold,8)+
+    sweep(65,90,180,rim,8)+sweep(65,270-180*minute,180*minute,ice,8)+
+    ticks(24,79,5,grey)+rot(degrees,sun(0,-65,6))+dot(65,270-180*minute,ice,7)+
+    txt(0,-32,'24 H',gold,10)+txt(0,0,stamp,white,32)+txt(0,31,'MIN',ice,10)
+ if(v===4){
+    const x=120*day-60
+    const curve='M0 -60A60 60 0 0 0 0 60A'+Math.abs(x)+' 60 0 0 '+(x>=0?0:1)+' 0 -60Z'
+    return circle(73,rim,4)+arc(73,6*M,ice,4)+ticks(12,79,4,steel)+
+      circle(60,grey,1,rim)+path(curve,gold,1,gold)+
+      pos(-21,-34,circle(10,bg,1,bg)+circle(7,grey))+pos(20,38,circle(8,grey,1,bg))+
+      rect(-54,-17,108,34,bg,17)+txt(0,0,stamp,white,29)
+ }
+ const x=-60+120*day
+ return rect(-64,-40,128,40,rim,5)+
+    repeat(5,t=>txt(-58+29*t,-48,['00','06','12','18','24'][t],steel,8))+
+    sun(x,-28,5)+'<g transform="scale(.83)">'+ridge+'</g>'+
+    path('M'+x+' -39V3',gold,1.6)+rect(-64,0,128,2,grey)+
+    txt(0,22,stamp,white,29)+repeat(12,t=>rect(-47+8*t,45,6,8,t<Math.floor(M/5)?ice:rim))
+}
+function variation(index,H,M){
+ const [id,title]=studies[index], v=index%6
+ const face=index<6?crown(v,H,M):horizon(v,H,M)
+ return '<svg viewBox="-146 -116 292 232" role="img" aria-label="'+id+' '+title+' at '+pad(H)+':'+pad(M)+'">'+housing(v)+face+'</svg>'
+}
+function card(k,id,title,category,desc){
+ const el=document.createElement('article')
+ el.innerHTML='<div></div><section><button aria-pressed="false" aria-label="Pin '+title+'">☆</button><small>'+category.toUpperCase()+'</small><h2>'+id+'　'+title+'</h2><p>'+desc+'</p></section>'
+ el.querySelector('button').onclick=function(){
+   if(pins.has(k))pins.delete(k);else pins.add(k)
+   this.setAttribute('aria-pressed',pins.has(k))
+   this.textContent=pins.has(k)?'★':'☆'
+   update()
+ }
+ main.appendChild(el)
 }
 families.forEach(([name,desc,names],i)=>{
  family.add(new Option(name,i))
- names.split('|').forEach((title,j)=>{
- const k=i*5+j,card=document.createElement('article')
- card.innerHTML='<div></div><section><button aria-pressed="false" aria-label="Pin '+title+'">☆</button><small>'+name.toUpperCase()+'</small><h2>'+pad(k+1)+'　'+title+'</h2><p>'+desc+' '+mounts[j]+'.</p></section>'
- card.querySelector('button').onclick=function(){if(pins.has(k))pins.delete(k);else pins.add(k);this.setAttribute('aria-pressed',pins.has(k));this.textContent=pins.has(k)?'★':'☆';update()}
- main.appendChild(card)
- })})
-function update(){
- let n=0,[h,m]=(time.value||'10:08').split(':').map(Number)
- Array.from(main.children).forEach((c,k)=>{c.hidden=(family.value!=-1&&Math.floor(k/5)!=family.value)||(only.getAttribute('aria-pressed')==='true'&&!pins.has(k));if(!c.hidden){c.firstChild.innerHTML=render(k,h,m);n++}})
- document.querySelector('output').value=n+' shown · '+pins.size+' pinned'
-}
+ names.split('|').forEach((title,j)=>card(i*5+j,pad(i*5+j+1),title,name,desc+' '+mounts[j]+'.'))
+})
+studies.forEach(([id,name,desc],i)=>card(i+50,id,name,i<6?'35 · Reactor crown':'50 · Polar dawn',desc))
 const only=document.querySelector('#only'),far=document.querySelector('#far')
-for(let b of [only,far])b.onclick=()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');main.classList.toggle('far',far.getAttribute('aria-pressed')==='true');update()}
-time.oninput=family.onchange=update;update()
+const slider=document.querySelector('#slider'),tabs=document.querySelectorAll('[data-view]')
+const focus=document.querySelector('#focus')
+function update(){
+ const view=location.hash.slice(1), study=['35','50','35-50','50E'].includes(view)
+ const [h,m]=(time.value||'10:08').split(':').map(Number)
+ const pinned=only.getAttribute('aria-pressed')==='true'
+ let n=0
+ slider.value=h*60+m
+ family.hidden=study
+ document.body.classList.toggle('study',study)
+ document.body.classList.toggle('single',view==='50E'&&!pinned)
+ focus.textContent=({'50E':'50E · Terminator','35':'35 · Reactor crown','50':'50 · Polar dawn','35-50':'Twelve more lunar clocks'})[view]||'Time at the lunar pole'
+ for(const tab of tabs)tab.setAttribute('aria-pressed',tab.dataset.view===(study?view:'all'))
+ Array.from(main.children).forEach((c,k)=>{
+   const parent=k===34||k>=50&&k<56?'35':k===49||k>=56?'50':''
+   const match=view==='50E'?k>=50&&studies[k-50][0]===view:study?parent&&(view==='35-50'||view===parent):k<50&&(family.value==-1||Math.floor(k/5)==family.value)
+   c.hidden=pinned?!pins.has(k):!match
+   c.classList.toggle('original',k===34||k===49)
+   // In distant view put each reference at the end of its own row.
+   c.style.order=study&&k<50?(main.classList.contains('far')&&k===34?6:13):Math.max(0,k-50)+(k>=56?1:0)
+   if(!c.hidden){
+     c.firstChild.innerHTML=k<50?render(k,h,m):variation(k-50,h,m)
+     n++
+   }
+ })
+ document.querySelector('output').value=n+' shown · '+pins.size+' pinned'
+ document.querySelector('#empty').hidden=n!==0
+}
+for(const tab of tabs)tab.onclick=()=>{
+ only.setAttribute('aria-pressed','false')
+ family.value='-1'
+ location.hash=tab.dataset.view
+ window.scrollTo(0,0)
+ update()
+}
+for(const b of [only,far])b.onclick=()=>{
+ b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')
+ main.classList.toggle('far',far.getAttribute('aria-pressed')==='true')
+ update()
+}
+slider.oninput=()=>{time.value=pad(Math.floor(slider.value/60))+':'+pad(slider.value%60);update()}
+window.onhashchange=time.oninput=family.onchange=update
+update()
 </script></html>
