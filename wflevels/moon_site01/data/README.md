@@ -27,9 +27,10 @@ https://pgda.gsfc.nasa.gov/data/LOLA_5mpp/Site01/Site01_final_adj_5mpp_surf.tif
 - **CRS:** South polar stereographic (origin at lunar South Pole),
   spheroid radius 1 737 400 m, units = metres.
 - **Bounds (polar stereographic, metres):** X ∈ [−19000, −3000],
-  Y ∈ [−20000, −4000]. Centre of tile ≈ (−11000, −12000) m → ≈ 89.5° S,
-  227° E in lat/lon, the Connecting Ridge between Shackleton and de
-  Gerlache.
+  Y ∈ [−20000, −4000]. The geometric tile centre (−11000, −12000) m maps to
+  89.463163° S, 222.510447° E on Connecting Ridge between Shackleton and
+  de Gerlache. The centre of pixel (1600, 1600) is (−10997.5, −12002.5) m,
+  or 89.463158° S, 222.498015° E. See the [projection and station calculation](../../../docs/plans/2026-12-21-shackleton-sky.md).
 - **Elevation values:** metres above the lunar reference radius
   (1737.4 km), range −523.18 to +1959.50 m, mean +1139.06 m. The high
   ground around Shackleton is at ~+1950 m; the lows are inside crater

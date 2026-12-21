@@ -1,6 +1,8 @@
 # Shackleton Shift
 
-[Astronaut rig and gait checks](2026-12-21-shackleton-astronaut-rig.md) · Two independently posed suits.
+[Astronaut rig and gait checks](2026-12-21-shackleton-astronaut-rig.md) · [Astronomical sky and station data](2026-12-21-shackleton-sky.md)
+
+The planned station uses NASA Connecting Ridge Site 01 pixel (1600, 1600), 89.463158° S, 222.498015° E at +1,944.767 m. The approach faces grid +Y, bearing 137.501985° from lunar north. The sky follows UTC while 50E shows local time. This is the project’s chosen reference point within a NASA study area.
 
 **Moon Base Village · 20 December 2026 · Clock 22 in 3D Clocks**
 
