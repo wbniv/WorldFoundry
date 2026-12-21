@@ -1,5 +1,7 @@
 # <Village name>: a <place> cuckoo clock village
 
+> For an outline first, use the [short flowchart template](outline-template.md). Keep the outline above the detailed sections when expanding it.
+>
 > **How to use this template.** Copy it to `docs/plans/YYYY-MM-DD-<place>-cuckoo-village.md`, make the co-named bundle
 > directory `docs/plans/YYYY-MM-DD-<place>-cuckoo-village/`, and replace every `<...>`. Delete this box. Keep every
 > heading, so plans stay comparable; write "not applicable: <reason>" instead of removing one. Read the
