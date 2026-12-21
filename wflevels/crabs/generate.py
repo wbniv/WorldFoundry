@@ -163,8 +163,8 @@ def generate(out):
         name = name or kind
         m = crab(kind, size)
         obj = place(name, m, (x, y, z))
-        if kind == "Red":
-            obj["wf_Mesh Name"] = "red.iff"
+        if name != kind:
+            obj["wf_Mesh Name"] = kind.lower() + ".iff"
         bones = bind(obj, m)
         assert len(bones) == (29 if kind == "Blue" else 27)
         cast[name] = dict(kind=kind, size=size, pos=(x, y, z), bones=bones)
@@ -174,11 +174,14 @@ def generate(out):
         resident(kind, 0.67 if not i else 0.52, v.x, v.y)
     resident("Ghost", 0.8, 4, 3.25)
     resident("Bubbler", 0.49, 0.42, 1.39)
-    resident("Blue", 0.86, 0, -2, -0.5)
-    resident("Spider", 1.04, 4, -2.3, -0.6)
-    resident("Decorator", 0.91, -4, -2.38, -0.6)
+    resident("Blue", 0.86, 0, -2.55, -1.38)
+    resident("Spider", 1.04, 4, -2.3, -1.41)
+    resident("Decorator", 0.91, -4, -2.38, -1.41)
     for i, v in enumerate(layouts[0]["forest"]):
         resident("Red", 0.42, v.x, v.y, name="Red" + str(i))
+    resident("Fiddler", .67, -13.95, 1.83, name="Nursery")
+    resident("Female", .52, -12.55, 1.83, name="NurseryMate")
+    resident("Blue", .86, 13, -2.55, -1.38, name="Cove")
     sprig = Mesh()
     sprig.blade((0, 0, 0), 0.41, 0.08, 0.09, "cdf444")
     place("Sprig", sprig)
@@ -199,10 +202,18 @@ def generate(out):
     pellet = Mesh()
     pellet.ball((0, 0, 0), (0.066,) * 3, "d39558", 6, 3)
     place("Pellet", pellet, **{"Visibility Mailbox": 272})
-    surf = Mesh()
-    for i in range(60):
-        surf.ball(((i - 30) * 0.122, 0.06 * sin(i * 0.7), 0), (0.16, 0.1, 0.053), "fffbe2", 6, 3)
-    place("Wash", surf)
+    for name, geometry, opacity in (
+        ("Tide", shore.tide(), .19), ("Wash", shore.foam(), .78),
+        ("Glints", shore.glints(56), .57), ("Ripples", shore.glints(82), .38),
+        ("Caustics", shore.caustics(), .26),
+    ):
+        water = place(name, geometry)
+        water.data.materials[0]["wf_opacity"] = opacity
+    shade = Mesh()
+    shade.ball((0, 0, 0), (.59, .36, .008), "063459", 14, 3)
+    for name in ("BlueShade", "CoveShade"):
+        shadow = place(name, shade, **{"Mesh Name": "swimmer_shadow.iff"})
+        shadow.data.materials[0]["wf_opacity"] = .36
     bpy.context.view_layer.update()
     indices = {
         name: i + 1

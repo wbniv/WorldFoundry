@@ -45,12 +45,12 @@ li::marker{color:var(--accent)}
 <header>
 <small>World Foundry　 /　About copy review　 /　21 December 2026</small>
 <h1>About the levels</h1>
-<p>Proposed text for all 14 Aquarium tanks and 24 Clocks levels. Select an image for the full artwork. Expand a card’s review notes for the level files, design and change history.</p>
+<p>About text for all 14 Aquarium tanks and 24 Clocks levels. Select an image for the full artwork. Expand a card’s review notes for the level files, design and change history.</p>
 <details><summary>What this review covers</summary>
 <p>The <a href="../../wflevels/aquarium-menu.manifest">Aquarium</a> and <a href="../../wflevels/clocks-menu.manifest">Clocks</a> menus determine the order and titles. Descriptions follow the interactive levels in this checkout. Population settings can change the number of animals on screen. Some screensaver variants have different defaults.</p>
 <p>The review compares the exported scenes, settings and animation scripts. It includes an engine credit when the history links a change to the level. A technique can appear in several levels without each one getting credit for introducing it.</p>
-<p>All 37 embedded About thumbnails match their source pictures. <a href="#seahorse_grid">Seahorse Grid</a> uses a proposed frame from its standalone screensaver. The artwork can depict an earlier concept. The text follows the level itself.</p>
-<p>After approval, keep one copy of the text per level ID across the bundle and standalone builds. Preserve the existing titles, versions and artwork. Start the description on the same line as the large, bold level name. Follow it with any engine credit, then the featured techniques. Agree on the reader and layout changes before extending the current About format. Check text wrapping, scrolling and remote navigation on desktop and both TVs. The source notes below are for review only.</p>
+<p>All 38 playable levels now carry an About picture. <a href="#seahorse_grid">Seahorse Grid</a> uses a frame from its standalone screensaver. The artwork can depict an earlier concept. The text follows the level itself.</p>
+<p>The <a href="../../wflevels/about_copy.inc">shared text</a> uses each embedded card’s exact title as its key. The <a href="../../tests/test_bundle_about_copy.py">coverage test</a> checks both menu manifests for missing or duplicate titles. The TV and touch forms start the description beside the large, bold name, followed by any engine credit and the featured techniques. On TV, move right from the About tab and use Up and Down to scroll. Press OK to enlarge the artwork. On touch screens, swipe the text or tap the arrows to scroll and tap the thumbnail to enlarge it. The source notes below are for review only.</p>
 </details></header>
 <nav aria-label="Browse cards">
 <input type="search" placeholder="Search names and card text" aria-label="Search names and card text">
@@ -275,7 +275,7 @@ li::marker{color:var(--accent)}
 <article id="seahorse_grid" class="aquarium" data-type="Aquarium Engine contribution">
 <a class="art" href="../../android/screensaver/art-src/seahorse-grid-frame.png" aria-label="Enlarge Seahorse Grid artwork"><img src="../../android/screensaver/art-src/seahorse-grid-frame.png" alt="Seahorse Grid proposed screensaver frame" loading="lazy"></a>
 <section>
-<div class="meta"><a href="#seahorse_grid">Aquarium　14</a><span>Proposed artwork</span></div>
+<div class="meta"><a href="#seahorse_grid">Aquarium　14</a><span>v1.0.0</span></div>
 <div class="intro"><h2>Seahorse Grid</h2> <p>Twenty-four longsnout seahorses form four rows of six. Pairs begin their movements in sequence, while each animal beats its fins on a slightly different schedule.</p></div>
 <h3>Engine change</h3>
 <p>Running the animation script on each seahorse prompted an increase in the space for shared zForth definitions from 64 to 128 KiB.</p>
@@ -283,7 +283,7 @@ li::marker{color:var(--accent)}
 <ul><li>Paired timing</li><li>Animation crossfades</li><li>Body and fin models from Planted Tank</li></ul>
 </section>
 <details class="sources"><summary>Review notes &amp; sources</summary>
-<p>The current export has no embedded About card. The proposed picture comes from the standalone screensaver. Body animation is staggered by pair and fin phase by individual.</p>
+<p>The exported card uses a frame from the standalone screensaver. Body animation is staggered by pair and fin phase by individual.</p>
 <p><a href="../../wflevels/seahorse_grid/seahorse_grid.lev"><code>seahorse_grid.lev</code></a> · <a href="../../docs/plans/2026-10-19-seahorse-grid-animation-variety.md">Design</a></p>
 <p><a href="../../scripts/build-seahorse-grid-level.py">build-seahorse-grid-level.py</a> · <a href="../../wflevels/aquarium_tanks/seahorse.py">seahorse.py</a></p>
 <p>History　<a title="Run Seahorse Grid animation on each actor" href="https://github.com/wbniv/WorldFoundry/commit/310b1062dd35ed2613c7bf3ff53c920f619aca2e">310b1062d</a></p>

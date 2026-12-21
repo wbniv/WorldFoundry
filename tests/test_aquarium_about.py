@@ -19,10 +19,13 @@ import about_art  # noqa: E402
 import aquarium_about  # noqa: E402
 import tank_dependencies  # noqa: E402
 
-MENU = re.compile(r"^level (\w+)-standalone\.iff \| ([^|]+?) \|", re.M)
-NAMES = dict(MENU.findall((ROOT / "wflevels/aquarium-menu.manifest").read_text()))
+import level_manifest  # noqa: E402
+
+# The self-running grid uses the global-only LevelSettings holder.
+NAMES = {e.id: e.menu_name for e in level_manifest.read().entries if e.id != "seahorse_grid"}
 TANKS = list(NAMES)
-ROWS = runpy.run_path(str(ROOT / "scripts/gen-aquarium-settings-assets.py"))["ROWS"]
+ROWS = [row for row in runpy.run_path(str(ROOT / "scripts/gen-aquarium-settings-assets.py"))["ROWS"]
+        if row[1] != "LevelSettings"]
 VERSION = {tank: "1.0.0" for tank in TANKS}
 
 
@@ -31,7 +34,8 @@ def level(tank):
 
 
 def test_the_card_table_covers_the_menu_in_order_with_the_menu_names():
-    assert len(TANKS) == 12
+    assert len(TANKS) == 13
+    assert b"Level Settings\0" in level("seahorse_grid")
     assert {tank: card[0] for tank, card in aquarium_about.CARDS.items()} == NAMES
     assert list(aquarium_about.CARDS) == TANKS
 
@@ -98,6 +102,9 @@ def test_the_card_is_the_last_build_step_and_its_files_are_build_inputs(tank):
         script = (ROOT / "scripts/aquarium-levels.sh").read_text()
         assert script.count(step) == 2                # regenerate and update
         assert step in re.sub(r'"\s+"', "", (ROOT / "scripts/prepare-schema-view.py").read_text())
+    elif tank == "crabs":
+        assert (ROOT / "wflevels/crabs/aquarium.sh").read_text().rstrip().endswith(
+            "scripts/aquarium_about.py crabs build/crabs/crabs-standalone.iff wflevels/crabs-standalone.iff")
     else:
         assert (ROOT / "wflevels" / tank / "build.sh").read_text().rstrip().endswith(step)
     assert set(aquarium_about.inputs(tank)) <= set(tank_dependencies.dependencies(tank))

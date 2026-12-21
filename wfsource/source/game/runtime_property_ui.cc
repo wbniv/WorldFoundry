@@ -5,6 +5,7 @@
 #include <cmath>
 #include <hal/remote_back_arrow.h>
 #include "../../../engine/about_card.h"
+#include "../../../engine/about_layout.hpp"
 namespace propertyui {
 namespace { const bool registeredInput=[](){inputHandler()=&input;return true;}(); }
 namespace { bool desktopDragging=false; }
@@ -41,7 +42,7 @@ bool desktopPointer(int phase,float px,float py,int width,int height){
   if(focus>=0){ui.focus=focus;input(f,0);input(f,1);input(f,0);}return true;}
  if(f.list){const auto* field=f.field();if(!field)return true;
   for(const auto& r:drawnRows())if(r.option>=0&&(r.control=="list-option"||r.control=="list-option-numbered")){if(x>=r.x0&&x<r.x1&&y>=r.y0&&y<r.y1){f.edit.set(field->id,std::to_string(field->minimum+r.option));f.list=false;break;}}return true;}
- if(x>=225&&x<555&&y>=240){size_t start=f.section>5?f.section-5:0;int index=int((y-240)/85);if(index>=0&&index<6&&std::fmod(y-240,85.f)<68&&start+index<f.sections.size()){f.section=start+index;f.row=0;f.rail=false;}return true;}
+ if(x>=225&&x<555&&y>=240){size_t start=f.section>5?f.section-5:0;int index=int((y-240)/85);if(index>=0&&index<6&&std::fmod(y-240,85.f)<68&&start+index<f.sections.size()){f.aboutFirst=0;f.section=start+index;f.row=0;f.rail=false;}return true;}
  if(f.section>=f.sections.size())return true;
  for(const auto& r:drawnRows())if(x>=r.x0&&x<r.x1&&y>=r.y0&&y<r.y1&&r.control!="spacer"){
   auto* obj=f.edit.object();if(!obj)return true;const auto& rows=f.sections[f.section];for(size_t i=0;i<rows.size();++i)if(obj->fields[rows[i]].id==r.field){f.row=i;f.rail=false;break;}
@@ -101,7 +102,7 @@ void build(wfprops::Form& editor,bool phone,int w,int h,std::vector<PhonepadRect
    const float boxX=1100,boxW=560;
    auto boxLines=[&](const wfprops::Field& field){auto v=f.edit.draft.find(field.id);return wrapTwo(choiceText(field,v==f.edit.draft.end()?"":v->second),boxW-90,[&](const std::string& t){return textWidth(3,t);});};
    auto height=[&](size_t i){const auto& field=object->fields[rows[i]];const auto control=wfprops::presentation(field);float base=85.f;
-    if(control==wfprops::Control::About)base=300.f;
+    if(control==wfprops::Control::About)base=515.f;
     else if(control==wfprops::Control::Slider||control==wfprops::Control::SteppedSlider)base=128.f;
     else if(control==wfprops::Control::Chips)base=62.f+48.f*std::min(3,int((options(field).size()+columns(field)-1)/columns(field)));
     else if(wfprops::choiceList(control)&&boxLines(field).size()>1)base=118.f;
@@ -125,22 +126,49 @@ void build(wfprops::Form& editor,bool phone,int w,int h,std::vector<PhonepadRect
     std::string rowText=field.kind==9||radio||own?field.label:field.label+": "+value;
     if(underList)rowText=rowText.substr(0,20);
     // The About card is information, not a locked setting: no padlock (Will, 2026-12-12: "a padlock???").
-    item(focusedRow,600,y,1080,rowHeight-12,rowText,field.readonly&&control!=wfprops::Control::About);
+    const bool isCard=control==wfprops::Control::About;
+    if(isCard){
+     rect(600,y,1080,rowHeight-12,0x233e31ffu);
+     if(focusedRow)rect(600,y,6,rowHeight-12,0xffdf96ffu);
+    }else item(focusedRow,600,y,1080,rowHeight-12,rowText,field.readonly);
     DrawnRow drawn{field.id,wfprops::controlName(control),600,y,1680,y+rowHeight-12,1};
-    const uint32_t ink=field.readonly?0x9eb1a7ffu:0xf1f2e4ffu,boxFill=0x102621ffu,edge=0x5d7d66ffu;
+    const uint32_t ink=field.readonly&&!isCard?0x9eb1a7ffu:0xf1f2e4ffu,boxFill=0x102621ffu,edge=0x5d7d66ffu;
     auto frame=[&](float x,float yy,float width,float h){rect(x,yy,width,h,edge);rect(x+2,yy+2,width-4,h-4,boxFill);};
     if(underList){}
     else if(control==wfprops::Control::About){
-     // The level's own card (its ABUT chunk): name, version and the concept thumbnail, drawn as runs of
-     // one colour (one rectangle each). A level without a card shows just its sheet name.
-     const auto& card=wfabout::active();const float top=y+66;
+     const auto& card=wfabout::active();
      if(card.present()){
-      text(640,top+8,3,"Name: "+card.name,ink);text(640,top+68,3,"Version: "+card.version,ink);
-      text(640,top+128,3,"Artwork",ink);
-      const int cols=128,rowsN=72;const float cell=3.f,ox=1260,oy=y+22;
+      const auto* copy=wfabout::lookup(card.name);
+      const int cols=128,rowsN=72;
+      const float cell=2.4f,ox=1344,oy=y+24;
       rect(ox-3,oy-3,cols*cell+6,rowsN*cell+6,edge);
-      for(const auto& run:wfabout::runs(card,cols,rowsN))rect(ox+run.col*cell,oy+run.row*cell,run.length*cell,cell,(run.rgb<<8)|255u);
-     }else text(640,top+8,3,"This level carries no About card",ink);
+      for(const auto& run:wfabout::runs(card,cols,rowsN))
+       rect(ox+run.col*cell,oy+run.row*cell,run.length*cell,cell,(run.rgb<<8)|255u);
+      text(ox,oy+194,2.5f,"Version "+card.version,ink);
+      text(ox,oy+240,2.5f,"OK   View artwork",ink);
+      if(copy){
+       using Style=wfabout::Style;
+       auto font=[](Style style){return style==Style::Title?wfui::Title:wfui::Small;};
+       const auto layout=wfabout::layout(*copy,692,[&](Style style,const std::string& word){
+        return wfui::Width(font(style),word);
+       });
+       constexpr int visibleLines=13;
+       f.aboutLast=std::max(0,layout.rows-visibleLines);
+       f.aboutFirst=std::min(f.aboutFirst,f.aboutLast);
+       for(const auto& span:layout.spans){
+        int line=span.row-f.aboutFirst;
+        if(line<0||line>=visibleLines)continue;
+        drawText(glyphs,sx,sy,624+span.x,y+32+line*36,2.5f,span.text,
+                 span.style==Style::Heading?0xffdf96ffu:ink,font(span.style));
+       }
+       if(f.aboutLast){
+        text(ox,oy+304,2.5f,"Up / Down to scroll",ink);
+        const float track=442.f,thumb=track*visibleLines/layout.rows;
+        rect(1320,y+30,4,track,0x19382dffu);
+        rect(1320,y+30+(track-thumb)*f.aboutFirst/f.aboutLast,4,thumb,0xffdf96ffu);
+       }
+      }else text(624,y+30,3,card.name,ink);
+     }else text(624,y+30,3,"This level carries no About card",ink);
     }
     else if(wfprops::choiceList(control)){
      auto lines=boxLines(field);const float top=y+10,h=rowHeight-32;frame(boxX,top,boxW,h);float tx=boxX+16;
@@ -238,7 +266,7 @@ void build(wfprops::Form& editor,bool phone,int w,int h,std::vector<PhonepadRect
  }
  const auto* focused=f.field();
  if(!phone&&!f.drawer&&!f.rail&&focused&&!focused->help.empty()){
-   std::string help=focused->help;std::replace(help.begin(),help.end(),'\n',' ');
+   std::string help=wfprops::presentation(*focused)==wfprops::Control::About?"":focused->help;std::replace(help.begin(),help.end(),'\n',' ');
    // Wrap at words; reserve two lines above the persistent Apply/Cancel footer.
    for(int line=0;line<2&&!help.empty();++line){size_t length=std::min(size_t(84),help.size());if(length<help.size()){auto split=help.rfind(' ',length);if(split!=std::string::npos&&split>0)length=split;}text(600,791+line*22,2,help.substr(0,length),0xb6c7baffu);help.erase(0,length);while(!help.empty()&&help[0]==' ')help.erase(0,1);}
  }

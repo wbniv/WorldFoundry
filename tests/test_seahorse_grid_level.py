@@ -41,7 +41,7 @@ def test_abstract_level_keeps_one_seahorse_in_the_room_asset_table():
     blocks = source.split("\t{ 'OBJ'")
     names = [re.search(r"\{ 'NAME' \"([^\"]+)\" \}", block).group(1)
              for block in blocks[1:]]
-    assert len(names) == 58
+    assert len(names) == 59 and names[-1] == "Level Settings"
     assert {name for name in names if name.startswith("seahorse-")} == {
         f"seahorse-{n}-{part}" for n in range(24) for part in ("body", "fins")}
     room_body = next(block for block in blocks if "{ 'NAME' \"seahorse-0-body\" }" in block)

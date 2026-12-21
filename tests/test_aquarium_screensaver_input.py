@@ -160,12 +160,13 @@ def test_generated_player_variants_match_sources_and_manifest_order():
     assert tuple(re.findall(r"(?m)^level\s+(\S+)-standalone\.iff\s*\|", manifest)) == tanks
     for tank in tanks:
         name = builder["SCRIPT_NAMES"].get(tank, "screensaver_player.fth")
-        source = ROOT / "wflevels" / tank
+        source = builder["source_dir"](tank)
         driver_dir = ROOT / "wflevels" / "aquarium" if tank == "aquarium_tiger_barbs" else (
             ROOT / "wflevels" / "aquarium_thai_reef" if tank == "aquarium_thai_reef_anime" else source)
-        expected = builder["player_script"](
-            (source / f"{tank}.lev").read_text(), tank,
-            (driver_dir / name).read_text())
+        expected = (source / f"{tank}.lev").read_text()
+        if tank not in {"crabs", "seahorse_grid"}:
+            expected = builder["player_script"](expected, tank, (driver_dir / name).read_text())
+        expected = builder["rotation_timer"].inject(expected)
         if tank == "aquarium_plants":  # the Dream plays the Planted Tank as saltwater (Water type 1)
             expected = builder["planted_saltwater_variant"](expected)
         generated = ROOT / "wflevels" / f"{tank}_screensaver" / f"{tank}_screensaver.lev"

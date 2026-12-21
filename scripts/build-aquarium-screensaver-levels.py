@@ -25,6 +25,13 @@ LEVELS = ROOT / "wflevels"
 # The roster is wflevels/aquarium-menu.manifest, the one place a tank is added; its order is the
 # screensaver bundle's table-of-contents order, which the Dream's LevelCatalog.indexOf relies on.
 TANKS = level_manifest.read().ids
+SELF_RUNNING = {"crabs", "seahorse_grid"}
+
+
+def source_dir(tank: str) -> Path:
+    return ROOT / "build/crabs/crabs" if tank == "crabs" else LEVELS / tank
+
+
 SCRIPT_NAMES = {"aquarium": "aquarium_screensaver.fth",
                 "aquarium_tiger_barbs": "tiger_barbs_screensaver.fth",
                 "aquarium_sea_stars": "sea_stars_screensaver.fth",
@@ -113,7 +120,7 @@ def asset_names(asset_list: Path) -> set[str]:
 
 def dream_source_assets(tank: str) -> list[Path]:
     """Canonical level, wrapper, referenced meshes and their texture inputs."""
-    source = LEVELS / tank
+    source = source_dir(tank)
     asset_list = source / "asset.inc"
     paths = {source / (tank + ".lev"), source / (tank + "-standalone.iff.txt"),
              source / "textile.flags", source / "mesh.flags", asset_list}
@@ -130,25 +137,26 @@ def dream_source_assets(tank: str) -> list[Path]:
 
 
 def check_dream_assets(tank: str) -> None:
-    source = LEVELS / tank / "asset.inc"
+    source = source_dir(tank) / "asset.inc"
     target = LEVELS / (tank + "_screensaver") / "asset.inc"
     if asset_names(source) != asset_names(target):
         raise ValueError(f"{tank}: Dream mesh dependencies differ from the canonical level")
 
 
 def build(tank: str) -> Path:
-    source = LEVELS / tank
+    source = source_dir(tank)
     target_name = tank + "_screensaver"
     target = LEVELS / target_name
     target.mkdir(exist_ok=True)
     script_name = SCRIPT_NAMES.get(tank, "screensaver_player.fth")
     driver_source = LEVELS / "aquarium" if tank == "aquarium_tiger_barbs" else (
         LEVELS / "aquarium_thai_reef" if tank == "aquarium_thai_reef_anime" else source)
-    driver = (driver_source / script_name).read_text()
     source_lev = source / (tank + ".lev")
     if not source_lev.is_file():
         raise FileNotFoundError(f"{source_lev}: build the canonical tank first")
-    level_text = player_script(source_lev.read_text(), tank, driver)
+    level_text = source_lev.read_text()
+    if tank not in SELF_RUNNING:
+        level_text = player_script(level_text, tank, (driver_source / script_name).read_text())
     level_text = rotation_timer.inject(level_text)
     if tank == "aquarium_plants":
         level_text = planted_saltwater_variant(level_text)
@@ -275,18 +283,21 @@ def main() -> None:
         print(f"planted screensaver output: {build_planted(os.environ.get('WF_PLANTED_SKIP_BUNDLE') != '1')}", flush=True)
         return
     check_roster(TANKS)
+    if not args.tanks and not args.aquarium_only:
+        subprocess.run(["python3", "scripts/build-seahorse-grid-level.py"], cwd=ROOT, check=True)
     for tank in args.tanks or TANKS:
         print(f"Screensaver level: {tank}", flush=True)
         if args.incremental:
-            source = LEVELS / tank
+            source = source_dir(tank)
             driver_source = (LEVELS / "aquarium" if tank == "aquarium_tiger_barbs" else
                              LEVELS / "aquarium_thai_reef" if tank == "aquarium_thai_reef_anime" else source)
             inputs = [Path(__file__), ROOT / "scripts/level_asset_links.py", ROOT / "scripts/attach_indexed_palette.py", ROOT / "scripts/rotation_timer.py",
                       ROOT / "wftools/wf_blender/build_level_binary.sh",
                       ROOT / "wftools/iffcomp-rs/target/release/iffcomp",
                       ROOT / "wftools/levcomp-rs/target/release/levcomp",
-                      ROOT / "wftools/textile-rs/target/release/textile", *dream_source_assets(tank),
-                      driver_source / SCRIPT_NAMES.get(tank, "screensaver_player.fth")]
+                      ROOT / "wftools/textile-rs/target/release/textile", *dream_source_assets(tank)]
+            if tank not in SELF_RUNNING:
+                inputs.append(driver_source / SCRIPT_NAMES.get(tank, "screensaver_player.fth"))
             outputs = [LEVELS / (tank + "_screensaver.iff"), LEVELS / (tank + "_screensaver-standalone.iff"),
                        LEVELS / (tank + "_screensaver") / "asset.inc"]
             build_node.run(ROOT / "build-docker/build-nodes" / ("dream-" + tank + ".json"), inputs, outputs,
@@ -299,7 +310,6 @@ def main() -> None:
     if not args.tanks:
         bundles = [("aquarium", [LEVELS / (tank + "_screensaver-standalone.iff") for tank in TANKS])]
         if not args.aquarium_only:
-            subprocess.run(["python3", "scripts/build-seahorse-grid-level.py"], cwd=ROOT, check=True)
             bundles.append(("seahorse", [LEVELS / "seahorse_grid-standalone.iff"]))
         for flavor, levels in bundles:
             bundle = LEVELS / f"{flavor}-screensaver-cd.iff"

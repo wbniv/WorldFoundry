@@ -30,13 +30,13 @@ import level_manifest           # noqa: E402
 GROUP = DS.SCHOOL_N + 1          # the player and its residents
 
 
-def test_discus_is_the_last_manifest_entry():
+def test_discus_keeps_its_manifest_position():
     manifest = level_manifest.read()
-    assert manifest.ids[-1] == 'aquarium_discus'
-    assert manifest.ids[-2] == 'aquarium_sea_stars', 'append-only: no existing tank index moves'
-    assert len(manifest.ids) == len(set(manifest.ids)) == 12
-    last = [line for line in (LEVELS / 'aquarium-menu.manifest').read_text().splitlines() if line.startswith('level ')][-1]
-    assert [c.strip() for c in last.split('|')] == ['level aquarium_discus-standalone.iff', 'Discus', 'Discus']
+    assert manifest.ids[11:] == ('aquarium_discus', 'crabs', 'seahorse_grid')
+    assert manifest.ids[10] == 'aquarium_sea_stars', 'append-only: no existing tank index moves'
+    assert len(manifest.ids) == len(set(manifest.ids)) == 14
+    discus = [line for line in (LEVELS / 'aquarium-menu.manifest').read_text().splitlines() if line.startswith('level ')][11]
+    assert [c.strip() for c in discus.split('|')] == ['level aquarium_discus-standalone.iff', 'Discus', 'Discus']
 
 
 def test_species_entry_and_no_species_in_two_tanks():
@@ -145,7 +145,7 @@ def test_texture_fits_the_page_and_the_app_slot():
 def test_dream_variant_drives_the_player():
     spec = importlib.util.spec_from_file_location('ss_builder', ROOT / 'scripts/build-aquarium-screensaver-levels.py')
     builder = importlib.util.module_from_spec(spec); spec.loader.exec_module(builder)
-    assert builder.TANKS[-1] == 'aquarium_discus'
+    assert builder.TANKS[11] == 'aquarium_discus'
     name = builder.SCRIPT_NAMES['aquarium_discus']
     driver = (HERE / name).read_text()
     text = builder.player_script((HERE / 'aquarium_discus.lev').read_text(), 'aquarium_discus', driver)

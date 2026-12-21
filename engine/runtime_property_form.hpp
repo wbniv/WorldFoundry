@@ -18,6 +18,7 @@ struct Form {
     // An open choice list (presentation ChoiceList / NumberedChoiceList): the highlighted
     // option, counted from the field's minimum. Selecting writes the draft only.
     bool list=false, artwork=false;size_t listIndex=0;
+    int aboutFirst=0, aboutLast=0;
     int key=0;uint32_t previous=0;
     // Hold to repeat (docs/plans/2026-12-03-form-hold-to-repeat.md): the last direction pressed,
     // when it went down, and when its next repeat is due, in the caller's milliseconds.

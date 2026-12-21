@@ -27,6 +27,7 @@ CARDS = {
     "aquarium_thai_reef_anime": ("Gulf of Thailand Reef - Anime", "1.0.0", ART + "thai-reef-anime.png"),
     "aquarium_sea_stars": ("Sea Stars", "1.0.0", ART + "sea-stars.png"),
     "aquarium_discus": ("Discus", "1.0.0", ART + "discus.png"),
+    "crabs": ("Crabs", "1.0.0", ART + "crabs.png"),
 }
 
 

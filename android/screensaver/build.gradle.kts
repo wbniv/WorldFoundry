@@ -25,6 +25,8 @@ val aquariumLoadingArt = listOf(
     "docs/plans/2026-12-17-aquarium-title-concept-art/art/aquarium_thai_reef_anime.png" to "loading/aquarium_thai_reef_anime.png",
     "docs/plans/2026-12-17-aquarium-title-concept-art/art/aquarium_sea_stars.png" to "loading/aquarium_sea_stars.png",
     "docs/plans/2026-12-17-aquarium-title-concept-art/art/aquarium_discus.png" to "loading/aquarium_discus.png",
+    "docs/plans/2026-12-17-aquarium-title-concept-art/art/crabs.png" to "loading/crabs.png",
+    "docs/plans/2026-12-17-aquarium-title-concept-art/art/seahorse_grid.png" to "loading/seahorse_grid.png",
 )
 val copyAquariumLoadingArt by tasks.registering(Copy::class) {
     aquariumLoadingArt.forEach { (source, asset) ->

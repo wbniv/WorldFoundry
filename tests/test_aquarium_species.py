@@ -7,12 +7,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SPECIES = json.loads((ROOT / "wflevels/aquarium_species.json").read_text())
 TANKS = {k: v for k, v in SPECIES.items() if not k.startswith("_")}
-TWINS = {"aquarium_thai_reef_anime": "aquarium_thai_reef"}  # same roster, other style
+TWINS = {"aquarium_thai_reef_anime": "aquarium_thai_reef", "seahorse_grid": "aquarium_plants"}
 
 
 def test_every_manifest_tank_has_a_species_list():
     manifest = (ROOT / "wflevels/aquarium-menu.manifest").read_text()
-    ids = re.findall(r"^level (aquarium\w*?)-standalone\.iff", manifest, re.M)
+    ids = re.findall(r"^level (\w+)-standalone\.iff", manifest, re.M)
     assert ids and set(ids) == set(TANKS)
 
 

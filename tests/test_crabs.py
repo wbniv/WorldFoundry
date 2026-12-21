@@ -2,6 +2,7 @@
 
 import json
 import math
+import struct
 import subprocess
 import sys
 import types
@@ -37,6 +38,26 @@ def test_random_groups():
     assert not scatter("burrows", 42, POLY, 0, 0.3)[0]
     assert not scatter("burrows", 42, POLY, 4, 5, attempts=10)[0]
     assert sites == run(42)[0]
+
+
+def test_blue_crab_rigid_bindings_are_symmetric():
+    """A shell spine inherited the opposite finger when building the second side."""
+    if not (OUT / "blue.iff").is_file():
+        pytest.skip("run wflevels/crabs/build.sh")
+    bones = json.loads((OUT / "actor-map.json").read_text())["cast"]["Blue"]["bones"]
+    mesh = (OUT / "blue.iff").read_bytes()
+    start = mesh.index(b"POSE") + 8
+    version, count, joints, _ = struct.unpack_from("<4I", mesh, start)
+    assert version == 1 and joints == len(bones)
+    start += 16 + 52 * joints
+    weights = mesh[start:start + count * 8]
+    assert set(weights[4::8]) == {255}
+    owners = weights[::8]
+    for bone in bones:
+        if bone.startswith("l"):
+            left = bones.index(bone)
+            right = bones.index("r" + bone[1:])
+            assert owners.count(left) == owners.count(right) > 0, bone
 
 
 def test_exported_director(tmp_path):
@@ -127,12 +148,12 @@ def test_exported_director(tmp_path):
                 calls[int(row[1])] = list(map(float, row[2:]))
             if row[0] == "W":
                 writes[int(row[1]), int(row[2])] = float(row[3])
-        assert len(calls) == (15 if i < len(samples) else 9)
+        assert len(calls) == (18 if i < len(samples) else 12)
         for name, spec in data["cast"].items():
             if ix[name] not in calls:
                 continue
             channels = calls[ix[name]]
-            assert len(channels) == dict(Blue=97, Decorator=93).get(name, 91)
+            assert len(channels) == dict(Blue=97, Decorator=93).get(spec["kind"], 91)
             assert all(map(math.isfinite, channels))
         if i >= len(samples):
             layout = (i - len(samples)) % 3
@@ -187,13 +208,13 @@ def test_exported_director(tmp_path):
             f"M {ids['HARDWARE_JOYSTICK1_RAW']} {buttons}\nM 1906 {t}\nT\n"
         )
 
-    times = [i / 4 for i in range(481)]
+    times = [i / 4 for i in range(701)]
     tour = [camera_tick(t) for t in times]
     tour.extend([
-        camera_tick(120.1, buttons=8192), camera_tick(120.2, buttons=8192),
-        camera_tick(120.3), camera_tick(120.4, buttons=1), camera_tick(120.5),
-        camera_tick(121), camera_tick(128), camera_tick(137.5),
-        camera_tick(137.6, preview=1), camera_tick(155, view=0),
+        camera_tick(175.1, buttons=8192), camera_tick(175.2, buttons=8192),
+        camera_tick(175.3), camera_tick(175.4, buttons=1), camera_tick(175.5),
+        camera_tick(176), camera_tick(183), camera_tick(192.5),
+        camera_tick(192.6, preview=1), camera_tick(210, view=0),
     ])
     result = subprocess.run(
         [tmp_path / "host", tmp_path / "bootstrap.fth", tmp_path / "director.fth"],
@@ -214,14 +235,22 @@ def test_exported_director(tmp_path):
         eye, aim = xyz("Camera"), xyz("LookAt")
         assert eye == xyz("cs_wide")
         if i < len(times):
-            t = times[i] % 110
+            t = times[i] % 165
             if last:
                 assert math.dist(eye, last) < 1.65, times[i]
             last = eye
             if t in centres:
                 assert math.dist(xyz(centres[t]), aim) < .6
                 assert 1.4 < math.dist(eye, aim) < 2.7
-            if all(abs(t - c) >= 6.5 for c in centres):
+            for swimmer in ("Blue", "Cove"):
+                x, y, z = xyz(swimmer)
+                assert -1.44 < z <= -.88 and z + .75 < xyz("Tide")[2]
+                assert xyz(swimmer + "Shade") == pytest.approx([x+.11, y+.09, -1.419], abs=1e-5)
+            if t == 122:
+                assert abs(aim[0] + 13.25) < .2
+            if t == 150:
+                assert abs(aim[0] - xyz("Cove")[0]) < .01
+            if not 108 < t < 164 and all(abs(t - c) >= 6.5 for c in centres):
                 assert eye == pytest.approx(data["eye"], abs=1e-6)
                 assert aim == pytest.approx([0, 0, 0], abs=1e-6)
         elif i - len(times) < 4:

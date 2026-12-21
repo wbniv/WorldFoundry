@@ -108,7 +108,9 @@ def director_script(indices, fields, cast, layouts, eye, pellet_heights):
         idx = indices[name]
         size = spec["size"]
         tick.append(f"ct {(0.48 + i * 0.031):.4f} * {i * 0.153:.4f} + 360 putc")
-        if kind in ("Fiddler", "Female"):
+        if name in ("Nursery", "NurseryMate"):
+            tick.append(f"{spec['pos'][0]} 1.83 0 home ct .14 * sin-rev .09 * dup {size} / feet cx + 320 putc")
+        elif kind in ("Fiddler", "Female"):
             tick.append(sites("mud", i) + f" 0 home ct .19 * sin-rev .14 * dup {size} / feet cx + 320 putc")
         elif kind == "Red":
             j = int(name[3:])
@@ -130,16 +132,21 @@ def director_script(indices, fields, cast, layouts, eye, pellet_heights):
             tick.append(f"333 getc .25 + INDEXOF_ROTATION_C {idx} write-actor-mailbox")
         elif kind == "Blue":
             tick.append(
-                "ct 11 / sin-rev 1.78 * ct .14 * sin-rev .74 * -2.55 + ct 11 / cos-rev abs 328 putc 328 getc .79 * -.57 + home cx .86 / feet"
+                f"ct 11 / sin-rev 1.78 * {spec['pos'][0]} + ct .14 * sin-rev .59 * -2.77 + ct 11 / cos-rev abs 328 putc 328 getc .48 * -1.37 + home cx .86 / feet"
+            )
+            tick.append(
+                f"cx .11 + cy .09 + -1.419 {indices[name + 'Shade']} xyz"
             )
         elif kind == "Spider":
-            tick.append("ct .077 * sin-rev .43 * 4.34 + -2.44 -.59 home cx 1.04 / feet")
+            tick.append("ct .077 * sin-rev .43 * 4.34 + -2.44 -1.41 home cx 1.04 / feet")
         elif kind == "Decorator":
-            tick.append("ct .089 * cos-rev .39 * -4.15 + -2.44 -.59 home cx .91 / feet")
+            tick.append("ct .089 * cos-rev .39 * -4.15 + -2.44 -1.41 home cx .91 / feet")
             tick.append(
                 "ct 10 / part 362 putc 362 getc .24 - 4 * ease 362 getc .64 - 4 * ease - 304 getc * 361 putc"
             )
         tick.append(f"{idx} arrive")
+        if name in ("Nursery", "Cove"):
+            tick.append(f"{9 if name == 'Nursery' else 10} 5 look-here")
         if name in HEROES:
             k = HEROES.index(name)
             tick.append(f"{k + 1} {DISTANCES[k]} look-here")
@@ -176,7 +183,13 @@ def director_script(indices, fields, cast, layouts, eye, pellet_heights):
     tick.append(
         f"INDEXOF_X_POS {indices['Bubbler']} read-actor-mailbox 337 getc + INDEXOF_Y_POS {indices['Bubbler']} read-actor-mailbox 333 getc sin-rev 336 getc * + .15 335 getc .1 * - {indices['Pellet']} xyz"
     )
-    tick.append(f"0 332 getc 6 - 1.333333 * limit .5 * sin-rev 2.8 * .065 {indices['Wash']} xyz")
+    # A small swash continues between the larger pellet-clearing waves.
+    tick.append("ct .19 * sin-rev .16 * .18 + 332 getc 6 - 1.333333 * limit .5 * sin-rev 2.8 * + 339 putc")
+    tick.append(f"0 339 getc .022 {indices['Tide']} xyz")
+    tick.append(f"0 339 getc .036 {indices['Wash']} xyz")
+    tick.append(f"ct .107 * sin-rev .42 * ct .19 * sin-rev .22 * .052 {indices['Glints']} xyz")
+    tick.append(f"ct .073 * cos-rev .61 * ct .127 * sin-rev .34 * .063 {indices['Ripples']} xyz")
+    tick.append(f"ct .081 * sin-rev .32 * ct .104 * cos-rev .15 * -1.431 {indices['Caustics']} xyz")
     tick.append(f"{-eye[1]} {eye[2]} compose-view")
     tick.append(f"314 getc 315 getc 316 getc {indices['LookAt']} xyz")
     for camera in ("Camera", "cs_wide"):

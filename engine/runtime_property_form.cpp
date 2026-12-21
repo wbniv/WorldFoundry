@@ -7,6 +7,7 @@
 namespace wfprops {
 bool Form::begin(Registry& registry,uint32_t actor,uint32_t openingButtons){
     if(!edit.begin(registry,actor))return false;
+    aboutFirst=aboutLast=0;
     sections.clear();titles.clear();section=row=0;rail=adjust=drawer=list=artwork=false;listIndex=0;previous=openingButtons;repeatDirection=0;key=0;
     auto* object=edit.object();
     for(size_t i=0;i<object->fields.size();++i){const auto& f=object->fields[i];
@@ -70,6 +71,10 @@ void Form::act(uint32_t edge,bool repeat){if(!edit.open||sections.empty())return
         return;
     }
     const auto* focused=field();
+    if(!rail && focused && presentation(*focused)==Control::About){
+        if((edge&down) && aboutFirst<aboutLast){++aboutFirst;return;}
+        if((edge&up) && aboutFirst>0){--aboutFirst;return;}
+    }
     const Keys rule=focused?keys(*focused):Keys{};
     if(!rail&&focused&&!focused->readonly&&(adjust||rule.leftRightChange)&&(edge&(left|right))){
         const bool first=std::strtol(value().c_str(),nullptr,10)<=focused->minimum;
@@ -79,7 +84,7 @@ void Form::act(uint32_t edge,bool repeat){if(!edit.open||sections.empty())return
     // focusing the section rail. Up at the top provides an escape without
     // changing that value; open lists and editors have already handled Up.
     if((edge&up)&&!rail&&row==0&&sections.size()>1){if(!repeat){adjust=false;rail=true;}return;}
-    if(edge&(up|down)){adjust=false;int delta=edge&down?1:-1;if(rail){section=size_t(std::max(0,std::min(int(sections.size())-1,int(section)+delta)));row=0;}else if(section<sections.size()){int next=int(row)+delta;while(next>=0&&next<int(sections[section].size())){auto* o=edit.object();if(o&&o->fields[sections[section][next]].kind!=10)break;next+=delta;}row=size_t(std::max(0,std::min(int(sections[section].size())-1,next)));}}
+    if(edge&(up|down)){adjust=false;int delta=edge&down?1:-1;if(rail){aboutFirst=0;section=size_t(std::max(0,std::min(int(sections.size())-1,int(section)+delta)));row=0;}else if(section<sections.size()){int next=int(row)+delta;while(next>=0&&next<int(sections[section].size())){auto* o=edit.object();if(o&&o->fields[sections[section][next]].kind!=10)break;next+=delta;}row=size_t(std::max(0,std::min(int(sections[section].size())-1,next)));}}
     if(!repeat){if(edge&left)rail=true;if(edge&right)rail=false;}
     if(!(edge&1))return;if(rail){rail=false;return;}const auto* f=field();if(!f)return;
     if(presentation(*f)==Control::About){artwork=wfabout::active().present();return;}if(f->readonly)return;

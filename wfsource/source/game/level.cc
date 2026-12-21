@@ -1027,6 +1027,20 @@ Level::Level
 			                             editableCommonSize, model, error, editAll, editAll)) {
 				std::fprintf(stderr, "Invalid editable actor %d: %s\n", index, error.c_str()); std::abort();
 			}
+			// Global-only holders have no authored About field. Add a display
+			// row only when the level supplied artwork, without changing OAD data.
+			if (model.schema == "LevelSettings" && wfabout::active().present()) {
+				wfprops::Field sheet;
+				sheet.kind = 5;
+				sheet.label = "About";
+				model.fields.push_back(sheet);
+				wfprops::Field card;
+				card.kind = 11;
+				card.readonly = 1;
+				card.label = "About";
+				for (const auto& field : model.fields) card.id = std::max(card.id, field.id + 1);
+				model.fields.push_back(card);
+			}
 			model.apply = [descriptor, payload, payloadSize, common, editableCommonSize, pagesPtr = &pages, editAll]
 			    (const std::map<uint32_t, std::string>& values, std::string& reason) {
 				return wfprops::applyOadObject(descriptor.oad, descriptor.oadLength, descriptor.first,

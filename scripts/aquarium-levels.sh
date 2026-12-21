@@ -4,9 +4,7 @@
 # the committed inputs and compares every tracked file with the commit.
 #
 #   regenerate  in the Blender container (docker/Dockerfile.blender, scripts/in-linux-container.sh):
-#               the eight tanks of wflevels/aquarium-menu.manifest (the clownfish
-#               `aquarium` with task aquarium-level's recipe, the seven others with their
-#               build.sh), then wflevels/aquarium-cd.iff and wflevels/aquarium-menu-cd.iff
+#               the tanks of wflevels/aquarium-menu.manifest, then wflevels/aquarium-cd.iff and wflevels/aquarium-menu-cd.iff
 #               with cdpack. It writes tracked level files and local bundles in this tree.
 #   check       git archive of REF's inputs into a scratch directory, `regenerate` there,
 #               then scripts/level-outputs-compare.py: exits 1 with the list of stale
@@ -21,7 +19,7 @@ usage() {
 Usage: scripts/aquarium-levels.sh [-h|--help] regenerate|update [TANK]
        scripts/aquarium-levels.sh [-h|--help] check [--ref REF] [--keep]
 
-  regenerate    rebuild the eight Aquarium tanks and both aquarium bundles in the
+  regenerate    rebuild the Aquarium tanks and both aquarium bundles in the
                 Blender container and write tracked levels and local bundles here
                 (task aquarium-regenerate); commit changed levels
   update        rebuild changed tanks and bundles using content-based build nodes
@@ -41,6 +39,9 @@ EOF
 
 # The committed inputs a rebuild reads (git pathspecs); check archives exactly these.
 INPUTS=(wftools wfsource/source scripts docker wflevels/snowgoons-blender wflevels/discus_asset
+        wflevels/crabs wflevels/crabs-standalone.iff wflevels/scatter.py
+        android/screensaver/art-src/seahorse-grid-frame.png
+        wflevels/seahorse_grid wflevels/seahorse_grid.iff wflevels/seahorse_grid-standalone.iff
         wflevels/aquarium-menu.manifest ':(glob)wflevels/aquarium*/**' ':(glob)wflevels/aquarium*.iff')
 REGENERATE_CMD="task aquarium-regenerate"
 
@@ -123,6 +124,20 @@ regenerate_in_container() {
     for t in "${TANKS[@]}"; do
         [[ -z "$selected" || "$t" == "$selected" ]] || continue
         log "$t"
+        if [[ "$t" == seahorse_grid ]]; then
+            if [[ "$mode" == update ]]; then
+                step python3 scripts/update-seahorse-grid.py --level-only
+            else
+                step python3 scripts/build-seahorse-grid-level.py
+            fi
+            continue
+        fi
+        local recipe="wflevels/$t/build.sh" level_dir="wflevels/$t" binary="wflevels/$t.iff"
+        if [[ "$t" == crabs ]]; then
+            recipe=wflevels/crabs/aquarium.sh
+            level_dir=build/crabs/crabs
+            binary=build/crabs/crabs.iff
+        fi
         if [[ "$t" == aquarium_plants ]]; then
             step python3 scripts/update-plant-atlas.py
         fi
@@ -149,7 +164,7 @@ regenerate_in_container() {
                     local shared dependency
                     shared="$(python3 scripts/tank_dependencies.py "$t")" || return
                     while IFS= read -r dependency; do [[ -z "$dependency" ]] || inputs+=(--input "$dependency"); done <<< "$shared" ;;
-                aquarium_sea_stars)
+                aquarium_sea_stars|crabs)
                     local shared dependency
                     shared="$(python3 scripts/tank_dependencies.py "$t")" || return
                     while IFS= read -r dependency; do [[ -z "$dependency" ]] || inputs+=(--input "$dependency"); done <<< "$shared" ;;
@@ -159,14 +174,14 @@ regenerate_in_container() {
             [[ "$t" == aquarium_sea_stars ]] || excludes+=(--exclude '*screensaver*.fth')
             step python3 scripts/build_node.py --state "build-docker/build-nodes/tank-$t.json" \
                 "${inputs[@]}" --env WF_BUILD_BLENDER_VERSION --env WF_LEVCOMP_ARGS \
-                --schema-level "wflevels/$t/$t.lev" --trace-schemas \
-                --artifact-level "wflevels/$t/$t.lev" \
+                --schema-level "$level_dir/$t.lev" --trace-schemas \
+                --artifact-level "$level_dir/$t.lev" \
                 --env-prefix AQUARIUM_ --env-prefix TANK_ --env-prefix LIONFISH_ --env-prefix BETTA_ \
                 --env-prefix PLANTED_ --env-prefix SHRIMP_ \
                 "${excludes[@]}" --env WF_BUILD_PILLOW_VERSION \
-                --output "wflevels/$t/$t.lev" --output "wflevels/$t.iff" --output "wflevels/$t-standalone.iff" -- bash "wflevels/$t/build.sh"
+                --output "wflevels/$t/$t.lev" --output "$binary" --output "wflevels/$t-standalone.iff" -- bash "$recipe"
         else
-            step bash "wflevels/$t/build.sh"
+            step bash "$recipe"
         fi
     done
     if [[ -n "$selected" ]]; then log "done: $selected"; return; fi

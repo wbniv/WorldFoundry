@@ -4,6 +4,7 @@
 #include <cmath>
 #include <cstdlib>
 #include "../../../engine/about_card.h"
+#include "../../../engine/about_layout.hpp"
 
 namespace propertyui {
 namespace {
@@ -139,7 +140,8 @@ void renderForm(Canvas& c,wfprops::Form& form){
  if(form.artwork&&wfabout::active().present()){
   c.button(c.w-100,8,92,42,"Close",Kind::Back);return;
  }
- bool tablet=c.w>=650&&c.h>=500;
+ // Use the section menu if the final tab would fall below the rail.
+ bool tablet=c.w>=650&&c.h>=500&&int(form.titles.size())<=visible(92,c.h-125,60);
  c.label(18,49,24,object->title,ink,true,c.w-36);
  if(form.drawer){if(colour(form.field()))renderColour(c,form);else{c.label(18,125,18,"Editing with the system keyboard");c.button(16,c.h-75,c.w-32,55,"Close editor",Kind::Back);}return;}
  if(state.choiceMenu){renderChoice(c,form);return;}
@@ -158,6 +160,43 @@ void renderForm(Canvas& c,wfprops::Form& form){
  }else c.button(16,74,c.w-32,58,"Section: "+(form.section<form.titles.size()?form.titles[form.section]:"Properties")+"  v",Kind::SectionMenu,selected);
  if(form.section>=form.sections.size()){footer(c,false);return;}
  const auto& rows=form.sections[form.section];int shown=visible(top,bottom,82);
+ // About uses the same swipe and arrow state as the field list, in text lines.
+ if(rows.size()==1 && wfprops::presentation(object->fields[rows.front()])==wfprops::Control::About){
+  const auto& art=wfabout::active();
+  if(const auto* copy=wfabout::lookup(art.name)){
+   using Style=wfabout::Style;
+   auto size=[](Style style){return style==Style::Title?22.f:16.f;};
+   const auto layout=wfabout::layout(*copy,listW-28,[&](Style style,const std::string& word){
+    return wfui::Width(style==Style::Body?wfui::Body:wfui::BodyBold,word)*size(style)/36.f;
+   });
+   const float start=top+74;
+   const int count=visible(start,bottom,26);
+   const int last=std::max(0,layout.rows-count);
+   state.firstRow=std::max(0,std::min(state.firstRow,last));
+   c.box(listX,top,listW,bottom-top,card);
+   c.hit(listX,top,listW,68,Kind::Row,0);
+   for(const auto& run:wfabout::runs(art,48,27))
+    c.box(listX+10+run.col*2,top+7+run.row*2,run.length*2,2,(run.rgb<<8)|255u);
+   c.label(listX+116,top+21,15,"v"+art.version,muted);
+   c.label(listX+116,top+45,15,"Tap to enlarge",ink,false,listW-124);
+   for(const auto& span:layout.spans){
+    int line=span.row-state.firstRow;
+    if(line<0||line>=count)continue;
+    c.label(listX+12+span.x,start+13+line*26,size(span.style),span.text,
+            span.style==Style::Heading?accent:ink,span.style!=Style::Body);
+   }
+   if(last){
+    const float track=bottom-start,thumb=track*count/layout.rows;
+    c.box(listX+listW-6,start+(track-thumb)*state.firstRow/last,4,thumb,accent);
+    c.button(listX+listW-110,bottom,48,44,"^",Kind::ScrollUp);
+    c.button(listX+listW-54,bottom,48,44,"v",Kind::ScrollDown);
+    c.label(listX+8,bottom+22,15,"Swipe to scroll",muted,false,listW-124);
+   }
+   drawnRows().push_back({object->fields[rows.front()].id,"about",listX,top,listX+listW,top+68,layout.rows});
+   footer(c,false);
+   return;
+  }
+ }
  state.firstRow=std::max(0,std::min(state.firstRow,std::max(0,int(rows.size())-shown)));
  for(int i=state.firstRow;i<int(rows.size())&&i<state.firstRow+shown;++i){
   const auto& field=object->fields[rows[size_t(i)]];float y=top+(i-state.firstRow)*82;

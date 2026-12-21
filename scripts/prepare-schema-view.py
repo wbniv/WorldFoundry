@@ -148,7 +148,10 @@ def required_for_profile(profile: str, allow_stale: bool = False) -> set[str] | 
                      "python3 scripts/aquarium_about.py aquarium wflevels/aquarium-standalone.iff "
                      "wflevels/aquarium-standalone.iff")
         nodes = [(f"tank-{name}", ["bash", "-c", clownfish] if name == "aquarium"
-                  else ["bash", f"wflevels/{name}/build.sh"]) for name in ids]
+                  else ["bash", "wflevels/crabs/aquarium.sh"] if name == "crabs"
+                  else ["bash", f"wflevels/{name}/build.sh"]) for name in ids if name != "seahorse_grid"]
+        if "seahorse_grid" in ids:
+            nodes.append(("seahorse-grid", ["python3", "/src/scripts/build-seahorse-grid-level.py"]))
         if not nodes:
             return None
         direct = {"actor", "platform"}

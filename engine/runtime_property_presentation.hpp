@@ -32,6 +32,7 @@ inline Control presentation(const Field& f){
     case 8:return Control::Reference;
     case 9:return Control::Action;
     case 10:return Control::Spacer;
+    case 11:return Control::About; // display-only card on a global settings holder
     default:return Control::Structure;
     }
 }

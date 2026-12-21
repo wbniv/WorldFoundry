@@ -171,6 +171,10 @@ def crab(kind, size):
             )
     for sign, key in [(-1, "l"), (1, "r")]:
         if blue:
+            # Each side ends at a moving finger. Shell spines belong to the
+            # carapace even when the opposite claw was built just before them.
+            m.current = "root"
+            spine_start = len(m.points)
             for j in range(7):
                 m.rod(
                     (sign * 0.51, -0.27 + j * 0.06, z),
@@ -179,6 +183,7 @@ def crab(kind, size):
                     0.005,
                     body,
                 )
+            assert set(m.weights[spine_start:]) == {"root"}, f"{key} shell spines must be rigid"
         ex = sign * (0.12 if kind in ("Female", "Fiddler") else rx * 0.52)
         base = (ex, -0.30, z + 0.06)
         eye = (ex, -0.405, z + (0.37 if kind == "Ghost" else 0.24))

@@ -89,7 +89,11 @@ def test_regenerate_builds_every_tank_of_the_menu_bundle():
     tanks = [tank for tank in menu if tank != "aquarium"]
     assert "blender_create_aquarium.py" in script  # the clownfish tank, which has no build.sh
     for tank in tanks:
-        assert (ROOT / "wflevels" / tank / "build.sh").is_file()
+        if tank == "seahorse_grid":
+            assert "scripts/build-seahorse-grid-level.py" in script
+            assert (ROOT / "scripts/build-seahorse-grid-level.py").is_file()
+        else:
+            assert (ROOT / "wflevels" / tank / "build.sh").is_file()
 
 
 def test_help_exits_zero():

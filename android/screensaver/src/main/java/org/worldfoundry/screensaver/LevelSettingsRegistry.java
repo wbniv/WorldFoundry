@@ -64,6 +64,8 @@ final class LevelSettingsRegistry {
             new Entry("aquarium_tiger_barbs", "tiger-barbs", "Tiger Barbs"),               // aquarium flavor
             new Entry("aquarium_thai_reef", "thai-reef", "Gulf of Thailand Reef",
                       "aquarium_thai_reef_anime"),                                         // aquarium flavor
+            new Entry("crabs", "crabs", "Crabs"),
+            new Entry("seahorse_grid", "seahorse-grid", "Seahorse Grid"),
             new Entry("aquarium_discus", "discus", "Discus"),                              // aquarium flavor
             new Entry("minute_machine", "minute-machine", "Minute Machine"),             // clocks flavor
             new Entry("tide_harbour", "tide-harbour", "Tide Harbour"),

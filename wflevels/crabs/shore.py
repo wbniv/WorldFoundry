@@ -1,6 +1,6 @@
 """Terrain and dressing. The dry and submerged habitats meet at the foam strip."""
 
-from math import cos, sin, tau
+from math import cos, pi, sin, tau
 from random import Random
 
 from model import Mesh, rgb
@@ -16,13 +16,13 @@ PATCHES = {
 def shore():
     rng = Random(76)
     m = Mesh()
-    n = 90
+    n = 150
     for j in range(68):
         for i in range(n + 1):
-            x = (i - 45) * 0.3 + max(0, i - 82) * 1.5 - max(0, 8 - i) * 1.5
+            x = (i - 75) * 0.3 + max(0, i - 142) * 1.5 - max(0, 8 - i) * 1.5
             u = (j - 32) * 0.3 + max(0, j - 57) * 1.42 + min(0, j - 6)
             y = u + 0.21 * sin(x * 1.15) + 0.125 * cos(x * 2.43)
-            z = 0 if j >= 32 else -0.62
+            z = max(-1.44, min(0, u * 1.12))
             shade = rng.uniform(0.94, 1.05)
             if u >= 0:
                 mud = max(0, min(1, (-x - 1) * 0.75, (3.6 - u) * 1.4))
@@ -45,19 +45,11 @@ def shore():
             p = m.vertex((x, y, z), c)
             if i and j:
                 m.faces.append((p - n - 2, p - n - 1, p, p - 1))
-    for j in range(3):
-        for i in range(241):
-            x = (i - 120) * 0.104
-            y = 0.21 * sin(x * 1.15) + 0.125 * cos(x * 2.43) - j * 0.153
-            z = 0.014 - j * 0.19
-            width = (0.12 if not j else 0.048) * (0.7 + 0.27 * sin(x * 7 + j) + 0.27 * sin(x * 17))
-            m.vertex((x, y, z), rgb("ffffdf"))
-            p = m.vertex((x, y - width, z - 0.054), rgb("9ef2e0"))
-            if i and (not j or sin(x * 4 + j) > -0.46):
-                m.faces.append((p - 3, p - 2, p, p - 1))
-    for i in range(300):
-        x, y = rng.uniform(-11, 11), rng.uniform(-6, 6)
-        z = 0 if y > 0.15 else -0.62
+    for i in range(480):
+        x, y = rng.uniform(-18, 18), rng.uniform(-6, 6)
+        if -1.75 < y < 0.38:
+            continue
+        z = 0 if y > 0 else -1.44
         r = rng.uniform(0.018, 0.085)
         m.ball(
             (x, y, z + 0.011),
@@ -72,7 +64,7 @@ def shore():
 def dressing():
     m = Mesh()
     rng = Random(48)
-    for x, y in [(-8, 5.3), (-5.6, 5.85), (-2, 6.6)]:
+    for x, y in [(-16, 4.2), (-13, 5.4), (-10.5, 4.4), (-8, 5.3), (-5.6, 5.85), (-2, 6.6)]:
         m.rod((x, y, 0.5), (x - 0.55, y + 0.5, 4.7), 0.41, 0.72, "663725", 9)
         for j in range(7):
             a = j * tau / 7
@@ -80,8 +72,8 @@ def dressing():
             m.rod((x, y, 1.68), p, 0.24, 0.145, "925438")
             m.rod(p, (x + cos(a) * 1.63, y + sin(a) * 1.47, -0.05), 0.145, 0.08, "753623")
     # Mangrove foliage above and between the arching roots.
-    for i in range(32):
-        x, y = rng.uniform(-11, -0.8), rng.uniform(6.3, 9.4)
+    for i in range(52):
+        x, y = rng.uniform(-18, -0.8), rng.uniform(6.3, 9.4)
         r = rng.uniform(0.54, 1.46)
         m.ball(
             (x, y, rng.uniform(1.25, 2.4)),
@@ -91,14 +83,14 @@ def dressing():
             4,
         )
     for i in range(50):
-        x, y = rng.uniform(-9, 0), rng.uniform(3.5, 6.1)
+        x, y = rng.uniform(-17, 0), rng.uniform(3.5, 6.1)
         m.ball((x, y, 0.018), (0.18, 0.082, 0.021), rng.choice(["bb8226", "f4ba38", "8dad42"]), 6, 3)
     for i in range(31):
         x, y = rng.choice([(-7, 0), (-6.4, -4.8), (7.4, -1.2), (5, -5.1), (8, 3.7), (-8, 2.8), (1, 5.8)])
         x += rng.uniform(-1.3, 1.3)
         y += rng.uniform(-0.52, 0.52)
         r = rng.uniform(0.24, 0.89)
-        z = -0.64 if y < 0.2 else -0.01
+        z = -1.46 if y < -1.4 else min(-0.01, y * 1.12)
         m.ball(
             (x, y, z),
             (r, r * 0.8, r * 0.66),
@@ -116,8 +108,8 @@ def dressing():
             )
     for x, y in [(-6.5, -2), (-2.7, -4.5), (6, -4.4)]:
         for j in range(9):
-            a = (x + 0.12 * j, y + sin(j) * 0.25, -0.62)
-            b = (a[0] + rng.uniform(-0.32, 0.32), a[1], rng.uniform(-0.25, 0.48))
+            a = (x + 0.12 * j, y + sin(j) * 0.25, -1.44)
+            b = (a[0] + rng.uniform(-0.32, 0.32), a[1], rng.uniform(-1.07, -0.34))
             m.rod(a, b, 0.085, 0.045, "fb6b48")
             m.ball(b, (0.06,) * 3, "ffa465", 6, 3)
     # Foreshore wrack, shells, beach grass and dwarf fan corals.
@@ -133,7 +125,7 @@ def dressing():
             )
     for x, y in ((-2.8, -4.38), (-7.33, -3.6), (6.28, -4.67), (7.1, -2.68)):
         for j in range(6):
-            a = (x, y, -0.63)
+            a = (x, y, -1.45)
             for k in range(4):
                 b = (
                     a[0] + 0.053 * (j - 2.5) + rng.uniform(-0.07, 0.07),
@@ -143,10 +135,30 @@ def dressing():
                 m.rod(a, b, 0.064 - k * 0.01, 0.052 - k * 0.01, "dc4551", 5)
                 m.rod(b, (b[0] + rng.uniform(-0.17, 0.17), b[1], b[2] + 0.12), 0.035, 0.013, "ff987d", 5)
                 a = b
+    # Mangrove nursery and a sheltered cove with a sandstone arch.
+    for x in (-13.95, -12.55):
+        burrow(m, x, 1.83, 0.21)
+    for i in range(13):
+        a = pi * i / 12
+        m.ball((13 + 2.55 * cos(a), 1.52, 2.12 * sin(a)), (0.69, .79, .61),
+               rng.choice(["c27b50", "bb7951", "e9ae76"]), 8, 5)
+    for i in range(56):
+        x = rng.choice([-16.4, -10.6, 9.7, 16.1]) + rng.uniform(-1.35, 1.35)
+        y = rng.uniform(-5.6, -1.87)
+        r = rng.uniform(.16, .81)
+        m.ball((x, y, -1.44), (r, .84*r, .93*r), rng.choice(["28526b", "26877b", "446978"]), 7, 4)
+        for j in range(4):
+            m.blade((x + .5*r, y, -1.38), rng.uniform(.54, 1.7), .10, rng.uniform(-.46, .46),
+                    rng.choice(["76c848", "4dbf99", "e29549"]))
+    for i in range(52):
+        x = rng.uniform(9, 17)
+        y = rng.uniform(.45, 4.5)
+        r = rng.uniform(.06, .24)
+        m.ball((x, y, .012), (r, r*.68, r*.4), rng.choice(["fff2bf","ee896d","b57042"]), 7, 3)
     # Two burrows and a low step for the long-legged spider.
     for x, y, r in ((5.65, 3.33, 0.39), (0.42, 1.39, 0.21)):
         burrow(m, x, y, r)
-    m.ball((6.65, -2.656, -0.608), (0.38, 0.34, 0.208), "408895", 12, 8)
+    m.ball((6.65, -2.656, -1.428), (0.38, 0.34, 0.208), "408895", 12, 8)
     return m
 
 
@@ -181,3 +193,69 @@ def layout(seed):
                 decor.ball((x, y, 0.03), (0.129, 0.1, 0.07), "fff0ce", 7, 4)
                 decor.ball((x + cos(h) * 0.12, y + sin(h) * 0.12, 0.034), (0.06, 0.06, 0.04), "be6c59", 6, 3)
     return sites, decor, guide
+
+
+def tide():
+    """Thin moving sheet with a scalloped leading edge that travels up the beach."""
+    m = Mesh()
+    for i in range(161):
+        x = (i - 80) * .26
+        y = .21 * sin(x * 1.15) + .125 * cos(x * 2.43) + .08 * sin(5 * x)
+        for dy, colour in ((-14, "126b99"), (-1, "17bbc6"), (-.21, "70ede2"), (0, "cdfaf1")):
+            k = m.vertex((x, y + dy, 0), rgb(colour))
+            if i and dy != -14:
+                m.faces.append((k-5, k-4, k, k-1))
+    return m
+
+
+def foam():
+    m = Mesh()
+    for row in range(3):
+        for i in range(321):
+            x = (i - 160) * .13
+            y = .21 * sin(x * 1.15) + .125 * cos(x * 2.43) + .08 * sin(5 * x)
+            y -= row * (.135 + .056 * sin(x * 4 + row))
+            weight = sin(x * 3 + row * 5) + .63 * sin(x * 7) + .36 * sin(x * 27) + .72 - .69 * row
+            w = .069 * max(0, weight)
+            m.vertex((x, y, 0), rgb("fffde0"))
+            k = m.vertex((x, y - w, 0), rgb("95f1e1"))
+            if i and weight > 0:
+                m.faces.append((k-3, k-2, k, k-1))
+    return m
+
+
+def glints(seed):
+    """Tapered reflections in independent wave trains above the swimming channel."""
+    rng = Random(seed)
+    m = Mesh()
+    for _ in range(136):
+        x, y = rng.uniform(-20, 20), rng.uniform(-7.8, -.85)
+        length, phase = rng.uniform(.24, .96), rng.uniform(0, tau)
+        for i in range(6):
+            u = i / 5
+            p = x + length * u
+            q = y + .029 * sin(5*u + phase) + .014 * sin(p * 11)
+            w = .004 + .039 * sin(pi * u)
+            m.vertex((p, q, 0), rgb("effff8"))
+            k = m.vertex((p, q-w, 0), rgb("77e2dc"))
+            if i:
+                m.faces.append((k-3,k-2,k,k-1))
+    return m
+
+
+def caustics():
+    """Broken, tapered pools of refracted light drifting over the bottom."""
+    m = Mesh()
+    rng = Random(302)
+    for i in range(96):
+        x, y = rng.uniform(-17, 17), rng.uniform(-6.6, -1.93)
+        rx, ry = rng.uniform(.24, .85), rng.uniform(.16, .43)
+        angle = rng.uniform(0, tau)
+        for j in range(9):
+            a = angle + j * .61
+            radius = 1 + .18 * sin(a * 3 + x) + .12 * sin(a * 5 + y)
+            for r in (radius, radius + .09 * sin(pi * j / 8) ** 2 + .012):
+                k = m.vertex((x + rx*r*cos(a), y + ry*r*sin(a), 0), rgb("a8ffeb"))
+            if j:
+                m.faces.append((k-3, k-2, k, k-1))
+    return m

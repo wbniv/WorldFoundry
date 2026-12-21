@@ -916,8 +916,6 @@
 		{ 'I32' { 'NAME' "Write To Mailbox On Death" } { 'DATA' 0l } { 'STR' "0" } }
 		{ 'STR' { 'NAME' "Script" } { 'STR' "0 INDEXOF_INPUT write-mailbox\n" } }
 		{ 'I32' { 'NAME' "Script Controls Input" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "sea_urchin.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Animation Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1160l } { 'STR' "1160" } }
 		{ 'I32' { 'NAME' "Matte Type" } { 'DATA' 1l } { 'STR' "Color" } }  //None|Color|Image
@@ -1073,7 +1071,7 @@
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0(1.15.16) 0(1.15.16) 0(1.15.16)  //a,b,c
 		} }
-		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -0.0450000017881393(1.15.16) -0.0665000230073929(1.15.16) -0.9135048389434814(1.15.16) 0.3460000753402710(1.15.16) 0.0665000155568123(1.15.16) 0.6369997859001160(1.15.16)  //min(x,y,z)-max(x,y,z)
+		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -0.0726086348295212(1.15.16) -0.2048420906066895(1.15.16) -0.7965027093887329(1.15.16) 0.3421099781990051(1.15.16) 0.0664982497692108(1.15.16) 0.6398206353187561(1.15.16)  //min(x,y,z)-max(x,y,z)
 		} }
 		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "platform" } }
 		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "seahorse_f_body.iff" } }
@@ -1081,8 +1079,6 @@
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'I32' { 'NAME' "Moves Between Rooms" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "seahorse_f_body.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' -0.0011833776749026(1.15.16) } { 'STR' "-0.001183" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.0000031748460691(1.15.16) } { 'STR' "-0.000003" } }
@@ -1104,8 +1100,6 @@
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'I32' { 'NAME' "Moves Between Rooms" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "seahorse_f_fins.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.9806014847111058(1.15.16) } { 'STR' "-0.980601" } }
@@ -1118,7 +1112,7 @@
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0(1.15.16) 0(1.15.16) 0(1.15.16)  //a,b,c
 		} }
-		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -0.0450000017881393(1.15.16) -0.0665000230073929(1.15.16) -0.9135048389434814(1.15.16) 0.3460000753402710(1.15.16) 0.0664998963475227(1.15.16) 0.6369997859001160(1.15.16)  //min(x,y,z)-max(x,y,z)
+		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -0.0726086348295212(1.15.16) -0.2048420906066895(1.15.16) -0.7965027093887329(1.15.16) 0.3421099781990051(1.15.16) 0.0664981305599213(1.15.16) 0.6398206353187561(1.15.16)  //min(x,y,z)-max(x,y,z)
 		} }
 		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "platform" } }
 		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "seahorse_m_body.iff" } }
@@ -1126,8 +1120,6 @@
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'I32' { 'NAME' "Moves Between Rooms" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "seahorse_m_body.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' -0.0034414804188970(1.15.16) } { 'STR' "-0.003441" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.0000031747843240(1.15.16) } { 'STR' "-0.000003" } }
@@ -1149,8 +1141,6 @@
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'I32' { 'NAME' "Moves Between Rooms" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "seahorse_m_fins.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.9806014847111058(1.15.16) } { 'STR' "-0.980601" } }
@@ -1163,7 +1153,7 @@
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0(1.15.16) 0(1.15.16) 0(1.15.16)  //a,b,c
 		} }
-		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -0.0450000017881393(1.15.16) -0.0665000230073929(1.15.16) -0.9135048389434814(1.15.16) 0.3460000753402710(1.15.16) 0.0665000155568123(1.15.16) 0.6369997859001160(1.15.16)  //min(x,y,z)-max(x,y,z)
+		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -0.0726086348295212(1.15.16) -0.2048420906066895(1.15.16) -0.7965027093887329(1.15.16) 0.3421099781990051(1.15.16) 0.0664982497692108(1.15.16) 0.6398206353187561(1.15.16)  //min(x,y,z)-max(x,y,z)
 		} }
 		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "platform" } }
 		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "seahorse_f_body.iff" } }
@@ -1171,8 +1161,6 @@
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'I32' { 'NAME' "Moves Between Rooms" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "seahorse_f_body.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' -0.0011833776749026(1.15.16) } { 'STR' "-0.001183" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.0000031748460691(1.15.16) } { 'STR' "-0.000003" } }
@@ -1194,8 +1182,6 @@
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'I32' { 'NAME' "Moves Between Rooms" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "seahorse_f_fins.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.9806014847111058(1.15.16) } { 'STR' "-0.980601" } }
@@ -1208,7 +1194,7 @@
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0(1.15.16) 0(1.15.16) 0(1.15.16)  //a,b,c
 		} }
-		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -0.0450000017881393(1.15.16) -0.0665000230073929(1.15.16) -0.9135048389434814(1.15.16) 0.3460000753402710(1.15.16) 0.0664998963475227(1.15.16) 0.6369997859001160(1.15.16)  //min(x,y,z)-max(x,y,z)
+		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -0.0726086348295212(1.15.16) -0.2048420906066895(1.15.16) -0.7965027093887329(1.15.16) 0.3421099781990051(1.15.16) 0.0664981305599213(1.15.16) 0.6398206353187561(1.15.16)  //min(x,y,z)-max(x,y,z)
 		} }
 		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "platform" } }
 		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "seahorse_m_body.iff" } }
@@ -1216,8 +1202,6 @@
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'I32' { 'NAME' "Moves Between Rooms" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "seahorse_m_body.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' -0.0034414804188970(1.15.16) } { 'STR' "-0.003441" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.0000031747843240(1.15.16) } { 'STR' "-0.000003" } }
@@ -1239,8 +1223,6 @@
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'I32' { 'NAME' "Moves Between Rooms" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "seahorse_m_fins.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.9806014847111058(1.15.16) } { 'STR' "-0.980601" } }
@@ -1253,7 +1235,7 @@
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0(1.15.16) 0(1.15.16) 0(1.15.16)  //a,b,c
 		} }
-		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -0.0450000017881393(1.15.16) -0.0665000230073929(1.15.16) -0.9135048389434814(1.15.16) 0.3460000753402710(1.15.16) 0.0665000155568123(1.15.16) 0.6369997859001160(1.15.16)  //min(x,y,z)-max(x,y,z)
+		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -0.0726086348295212(1.15.16) -0.2048420906066895(1.15.16) -0.7965027093887329(1.15.16) 0.3421099781990051(1.15.16) 0.0664982497692108(1.15.16) 0.6398206353187561(1.15.16)  //min(x,y,z)-max(x,y,z)
 		} }
 		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "platform" } }
 		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "seahorse_f_body.iff" } }
@@ -1261,8 +1243,6 @@
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'I32' { 'NAME' "Moves Between Rooms" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "seahorse_f_body.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' -0.0011833776749026(1.15.16) } { 'STR' "-0.001183" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.0000031748460691(1.15.16) } { 'STR' "-0.000003" } }
@@ -1284,8 +1264,6 @@
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'I32' { 'NAME' "Moves Between Rooms" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "seahorse_f_fins.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.9806014847111058(1.15.16) } { 'STR' "-0.980601" } }
@@ -1298,7 +1276,7 @@
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0(1.15.16) 0(1.15.16) 0(1.15.16)  //a,b,c
 		} }
-		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -0.0450000017881393(1.15.16) -0.0665000230073929(1.15.16) -0.9135048389434814(1.15.16) 0.3460000753402710(1.15.16) 0.0664998963475227(1.15.16) 0.6369997859001160(1.15.16)  //min(x,y,z)-max(x,y,z)
+		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -0.0726086348295212(1.15.16) -0.2048420906066895(1.15.16) -0.7965027093887329(1.15.16) 0.3421099781990051(1.15.16) 0.0664981305599213(1.15.16) 0.6398206353187561(1.15.16)  //min(x,y,z)-max(x,y,z)
 		} }
 		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "platform" } }
 		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "seahorse_m_body.iff" } }
@@ -1306,8 +1284,6 @@
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'I32' { 'NAME' "Moves Between Rooms" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "seahorse_m_body.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' -0.0034414804188970(1.15.16) } { 'STR' "-0.003441" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.0000031747843240(1.15.16) } { 'STR' "-0.000003" } }
@@ -1329,8 +1305,6 @@
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'I32' { 'NAME' "Moves Between Rooms" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "seahorse_m_fins.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.9806014847111058(1.15.16) } { 'STR' "-0.980601" } }
@@ -1343,7 +1317,7 @@
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0(1.15.16) 0(1.15.16) 0(1.15.16)  //a,b,c
 		} }
-		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -0.0450000017881393(1.15.16) -0.0665000230073929(1.15.16) -0.9135048389434814(1.15.16) 0.3460000753402710(1.15.16) 0.0665000155568123(1.15.16) 0.6369997859001160(1.15.16)  //min(x,y,z)-max(x,y,z)
+		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -0.0726086348295212(1.15.16) -0.2048420906066895(1.15.16) -0.7965027093887329(1.15.16) 0.3421099781990051(1.15.16) 0.0664982497692108(1.15.16) 0.6398206353187561(1.15.16)  //min(x,y,z)-max(x,y,z)
 		} }
 		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "platform" } }
 		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "seahorse_f_body.iff" } }
@@ -1351,8 +1325,6 @@
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'I32' { 'NAME' "Moves Between Rooms" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "seahorse_f_body.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' -0.0011833776749026(1.15.16) } { 'STR' "-0.001183" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.0000031748460691(1.15.16) } { 'STR' "-0.000003" } }
@@ -1374,8 +1346,6 @@
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'I32' { 'NAME' "Moves Between Rooms" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "seahorse_f_fins.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.9806014847111058(1.15.16) } { 'STR' "-0.980601" } }
@@ -1388,7 +1358,7 @@
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0(1.15.16) 0(1.15.16) 0(1.15.16)  //a,b,c
 		} }
-		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -0.0450000017881393(1.15.16) -0.0665000230073929(1.15.16) -0.9135048389434814(1.15.16) 0.3460000753402710(1.15.16) 0.0664998963475227(1.15.16) 0.6369997859001160(1.15.16)  //min(x,y,z)-max(x,y,z)
+		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -0.0726086348295212(1.15.16) -0.2048420906066895(1.15.16) -0.7965027093887329(1.15.16) 0.3421099781990051(1.15.16) 0.0664981305599213(1.15.16) 0.6398206353187561(1.15.16)  //min(x,y,z)-max(x,y,z)
 		} }
 		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "platform" } }
 		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "seahorse_m_body.iff" } }
@@ -1396,8 +1366,6 @@
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'I32' { 'NAME' "Moves Between Rooms" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "seahorse_m_body.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' -0.0034414804188970(1.15.16) } { 'STR' "-0.003441" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.0000031747843240(1.15.16) } { 'STR' "-0.000003" } }
@@ -1419,8 +1387,6 @@
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'I32' { 'NAME' "Moves Between Rooms" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "seahorse_m_fins.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.9806014847111058(1.15.16) } { 'STR' "-0.980601" } }
@@ -1433,7 +1399,7 @@
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0(1.15.16) 0(1.15.16) 0(1.15.16)  //a,b,c
 		} }
-		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -0.0450000017881393(1.15.16) -0.0665000230073929(1.15.16) -0.9135048389434814(1.15.16) 0.3460000753402710(1.15.16) 0.0665000155568123(1.15.16) 0.6369997859001160(1.15.16)  //min(x,y,z)-max(x,y,z)
+		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -0.0726086348295212(1.15.16) -0.2048420906066895(1.15.16) -0.7965027093887329(1.15.16) 0.3421099781990051(1.15.16) 0.0664982497692108(1.15.16) 0.6398206353187561(1.15.16)  //min(x,y,z)-max(x,y,z)
 		} }
 		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "platform" } }
 		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "seahorse_f_body.iff" } }
@@ -1441,8 +1407,6 @@
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'I32' { 'NAME' "Moves Between Rooms" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "seahorse_f_body.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' -0.0011833776749026(1.15.16) } { 'STR' "-0.001183" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.0000031748460691(1.15.16) } { 'STR' "-0.000003" } }
@@ -1464,8 +1428,6 @@
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'I32' { 'NAME' "Moves Between Rooms" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "seahorse_f_fins.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.9806014847111058(1.15.16) } { 'STR' "-0.980601" } }
@@ -1478,7 +1440,7 @@
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0(1.15.16) 0(1.15.16) 0(1.15.16)  //a,b,c
 		} }
-		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -0.0450000017881393(1.15.16) -0.0665000230073929(1.15.16) -0.9135048389434814(1.15.16) 0.3460000753402710(1.15.16) 0.0664998963475227(1.15.16) 0.6369997859001160(1.15.16)  //min(x,y,z)-max(x,y,z)
+		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -0.0726086348295212(1.15.16) -0.2048420906066895(1.15.16) -0.7965027093887329(1.15.16) 0.3421099781990051(1.15.16) 0.0664981305599213(1.15.16) 0.6398206353187561(1.15.16)  //min(x,y,z)-max(x,y,z)
 		} }
 		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "platform" } }
 		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "seahorse_m_body.iff" } }
@@ -1486,8 +1448,6 @@
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'I32' { 'NAME' "Moves Between Rooms" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "seahorse_m_body.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' -0.0034414804188970(1.15.16) } { 'STR' "-0.003441" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.0000031747843240(1.15.16) } { 'STR' "-0.000003" } }
@@ -1509,8 +1469,6 @@
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'I32' { 'NAME' "Moves Between Rooms" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "seahorse_m_fins.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.9806014847111058(1.15.16) } { 'STR' "-0.980601" } }
@@ -1523,7 +1481,7 @@
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0(1.15.16) 0(1.15.16) 0(1.15.16)  //a,b,c
 		} }
-		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -0.0450000017881393(1.15.16) -0.0665000230073929(1.15.16) -0.9135048389434814(1.15.16) 0.3460000753402710(1.15.16) 0.0665000155568123(1.15.16) 0.6369997859001160(1.15.16)  //min(x,y,z)-max(x,y,z)
+		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -0.0726086348295212(1.15.16) -0.2048420906066895(1.15.16) -0.7965027093887329(1.15.16) 0.3421099781990051(1.15.16) 0.0664982497692108(1.15.16) 0.6398206353187561(1.15.16)  //min(x,y,z)-max(x,y,z)
 		} }
 		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "platform" } }
 		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "seahorse_f_body.iff" } }
@@ -1531,8 +1489,6 @@
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'I32' { 'NAME' "Moves Between Rooms" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "seahorse_f_body.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' -0.0011833776749026(1.15.16) } { 'STR' "-0.001183" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.0000031748460691(1.15.16) } { 'STR' "-0.000003" } }
@@ -1554,8 +1510,6 @@
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'I32' { 'NAME' "Moves Between Rooms" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "seahorse_f_fins.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.9806014847111058(1.15.16) } { 'STR' "-0.980601" } }
@@ -1568,7 +1522,7 @@
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0(1.15.16) 0(1.15.16) 0(1.15.16)  //a,b,c
 		} }
-		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -0.0450000017881393(1.15.16) -0.0665000230073929(1.15.16) -0.9135048389434814(1.15.16) 0.3460000753402710(1.15.16) 0.0664998963475227(1.15.16) 0.6369997859001160(1.15.16)  //min(x,y,z)-max(x,y,z)
+		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -0.0726086348295212(1.15.16) -0.2048420906066895(1.15.16) -0.7965027093887329(1.15.16) 0.3421099781990051(1.15.16) 0.0664981305599213(1.15.16) 0.6398206353187561(1.15.16)  //min(x,y,z)-max(x,y,z)
 		} }
 		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "platform" } }
 		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "seahorse_m_body.iff" } }
@@ -1576,8 +1530,6 @@
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'I32' { 'NAME' "Moves Between Rooms" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "seahorse_m_body.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' -0.0034414804188970(1.15.16) } { 'STR' "-0.003441" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.0000031747843240(1.15.16) } { 'STR' "-0.000003" } }
@@ -1599,8 +1551,6 @@
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'I32' { 'NAME' "Moves Between Rooms" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "seahorse_m_fins.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.9806014847111058(1.15.16) } { 'STR' "-0.980601" } }
@@ -1613,7 +1563,7 @@
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0(1.15.16) 0(1.15.16) 0(1.15.16)  //a,b,c
 		} }
-		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -0.0450000017881393(1.15.16) -0.0665000230073929(1.15.16) -0.9135048389434814(1.15.16) 0.3460000753402710(1.15.16) 0.0665000155568123(1.15.16) 0.6369997859001160(1.15.16)  //min(x,y,z)-max(x,y,z)
+		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -0.0726086348295212(1.15.16) -0.2048420906066895(1.15.16) -0.7965027093887329(1.15.16) 0.3421099781990051(1.15.16) 0.0664982497692108(1.15.16) 0.6398206353187561(1.15.16)  //min(x,y,z)-max(x,y,z)
 		} }
 		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "platform" } }
 		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "seahorse_f_body.iff" } }
@@ -1621,8 +1571,6 @@
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'I32' { 'NAME' "Moves Between Rooms" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "seahorse_f_body.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' -0.0011833776749026(1.15.16) } { 'STR' "-0.001183" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.0000031748460691(1.15.16) } { 'STR' "-0.000003" } }
@@ -1644,8 +1592,6 @@
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'I32' { 'NAME' "Moves Between Rooms" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "seahorse_f_fins.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.9806014847111058(1.15.16) } { 'STR' "-0.980601" } }
@@ -1658,7 +1604,7 @@
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0(1.15.16) 0(1.15.16) 0(1.15.16)  //a,b,c
 		} }
-		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -0.0450000017881393(1.15.16) -0.0665000230073929(1.15.16) -0.9135048389434814(1.15.16) 0.3460000753402710(1.15.16) 0.0664998963475227(1.15.16) 0.6369997859001160(1.15.16)  //min(x,y,z)-max(x,y,z)
+		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -0.0726086348295212(1.15.16) -0.2048420906066895(1.15.16) -0.7965027093887329(1.15.16) 0.3421099781990051(1.15.16) 0.0664981305599213(1.15.16) 0.6398206353187561(1.15.16)  //min(x,y,z)-max(x,y,z)
 		} }
 		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "platform" } }
 		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "seahorse_m_body.iff" } }
@@ -1666,8 +1612,6 @@
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'I32' { 'NAME' "Moves Between Rooms" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "seahorse_m_body.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' -0.0034414804188970(1.15.16) } { 'STR' "-0.003441" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.0000031747843240(1.15.16) } { 'STR' "-0.000003" } }
@@ -1689,8 +1633,6 @@
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'I32' { 'NAME' "Moves Between Rooms" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "seahorse_m_fins.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.9806014847111058(1.15.16) } { 'STR' "-0.980601" } }
@@ -1703,7 +1645,7 @@
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0(1.15.16) 0(1.15.16) 0(1.15.16)  //a,b,c
 		} }
-		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -0.0450000017881393(1.15.16) -0.0665000230073929(1.15.16) -0.9135048389434814(1.15.16) 0.3460000753402710(1.15.16) 0.0665000155568123(1.15.16) 0.6369997859001160(1.15.16)  //min(x,y,z)-max(x,y,z)
+		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -0.0726086348295212(1.15.16) -0.2048420906066895(1.15.16) -0.7965027093887329(1.15.16) 0.3421099781990051(1.15.16) 0.0664982497692108(1.15.16) 0.6398206353187561(1.15.16)  //min(x,y,z)-max(x,y,z)
 		} }
 		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "platform" } }
 		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "seahorse_f_body.iff" } }
@@ -1711,8 +1653,6 @@
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'I32' { 'NAME' "Moves Between Rooms" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "seahorse_f_body.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' -0.0011833776749026(1.15.16) } { 'STR' "-0.001183" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.0000031748460691(1.15.16) } { 'STR' "-0.000003" } }
@@ -1734,8 +1674,6 @@
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'I32' { 'NAME' "Moves Between Rooms" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "seahorse_f_fins.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.9806014847111058(1.15.16) } { 'STR' "-0.980601" } }
@@ -1748,7 +1686,7 @@
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0(1.15.16) 0(1.15.16) 0(1.15.16)  //a,b,c
 		} }
-		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -0.0450000017881393(1.15.16) -0.0665000230073929(1.15.16) -0.9135048389434814(1.15.16) 0.3460000753402710(1.15.16) 0.0664998963475227(1.15.16) 0.6369997859001160(1.15.16)  //min(x,y,z)-max(x,y,z)
+		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -0.0726086348295212(1.15.16) -0.2048420906066895(1.15.16) -0.7965027093887329(1.15.16) 0.3421099781990051(1.15.16) 0.0664981305599213(1.15.16) 0.6398206353187561(1.15.16)  //min(x,y,z)-max(x,y,z)
 		} }
 		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "platform" } }
 		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "seahorse_m_body.iff" } }
@@ -1756,8 +1694,6 @@
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'I32' { 'NAME' "Moves Between Rooms" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "seahorse_m_body.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' -0.0034414804188970(1.15.16) } { 'STR' "-0.003441" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.0000031747843240(1.15.16) } { 'STR' "-0.000003" } }
@@ -1779,8 +1715,6 @@
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'I32' { 'NAME' "Moves Between Rooms" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "seahorse_m_fins.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.9806014847111058(1.15.16) } { 'STR' "-0.980601" } }
@@ -1793,7 +1727,7 @@
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0(1.15.16) 0(1.15.16) 0(1.15.16)  //a,b,c
 		} }
-		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -0.0450000017881393(1.15.16) -0.0665000230073929(1.15.16) -0.9135048389434814(1.15.16) 0.3460000753402710(1.15.16) 0.0665000155568123(1.15.16) 0.6369997859001160(1.15.16)  //min(x,y,z)-max(x,y,z)
+		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -0.0726086348295212(1.15.16) -0.2048420906066895(1.15.16) -0.7965027093887329(1.15.16) 0.3421099781990051(1.15.16) 0.0664982497692108(1.15.16) 0.6398206353187561(1.15.16)  //min(x,y,z)-max(x,y,z)
 		} }
 		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "platform" } }
 		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "seahorse_f_body.iff" } }
@@ -1801,8 +1735,6 @@
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'I32' { 'NAME' "Moves Between Rooms" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "seahorse_f_body.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' -0.0011833776749026(1.15.16) } { 'STR' "-0.001183" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.0000031748460691(1.15.16) } { 'STR' "-0.000003" } }
@@ -1824,8 +1756,6 @@
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'I32' { 'NAME' "Moves Between Rooms" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "seahorse_f_fins.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.9806014847111058(1.15.16) } { 'STR' "-0.980601" } }
@@ -1838,7 +1768,7 @@
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0(1.15.16) 0(1.15.16) 0(1.15.16)  //a,b,c
 		} }
-		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -0.0450000017881393(1.15.16) -0.0665000230073929(1.15.16) -0.9135048389434814(1.15.16) 0.3460000753402710(1.15.16) 0.0664998963475227(1.15.16) 0.6369997859001160(1.15.16)  //min(x,y,z)-max(x,y,z)
+		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -0.0726086348295212(1.15.16) -0.2048420906066895(1.15.16) -0.7965027093887329(1.15.16) 0.3421099781990051(1.15.16) 0.0664981305599213(1.15.16) 0.6398206353187561(1.15.16)  //min(x,y,z)-max(x,y,z)
 		} }
 		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "platform" } }
 		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "seahorse_m_body.iff" } }
@@ -1846,8 +1776,6 @@
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'I32' { 'NAME' "Moves Between Rooms" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "seahorse_m_body.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' -0.0034414804188970(1.15.16) } { 'STR' "-0.003441" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.0000031747843240(1.15.16) } { 'STR' "-0.000003" } }
@@ -1869,8 +1797,6 @@
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'I32' { 'NAME' "Moves Between Rooms" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "seahorse_m_fins.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.9806014847111058(1.15.16) } { 'STR' "-0.980601" } }
@@ -1883,7 +1809,7 @@
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0(1.15.16) 0(1.15.16) 0(1.15.16)  //a,b,c
 		} }
-		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -0.0450000017881393(1.15.16) -0.0665000230073929(1.15.16) -0.9135048389434814(1.15.16) 0.3460000753402710(1.15.16) 0.0665000155568123(1.15.16) 0.6369997859001160(1.15.16)  //min(x,y,z)-max(x,y,z)
+		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -0.0726086348295212(1.15.16) -0.2048420906066895(1.15.16) -0.7965027093887329(1.15.16) 0.3421099781990051(1.15.16) 0.0664982497692108(1.15.16) 0.6398206353187561(1.15.16)  //min(x,y,z)-max(x,y,z)
 		} }
 		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "platform" } }
 		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "seahorse_f_body.iff" } }
@@ -1891,8 +1817,6 @@
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'I32' { 'NAME' "Moves Between Rooms" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "seahorse_f_body.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' -0.0011833776749026(1.15.16) } { 'STR' "-0.001183" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.0000031748460691(1.15.16) } { 'STR' "-0.000003" } }
@@ -1914,8 +1838,6 @@
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'I32' { 'NAME' "Moves Between Rooms" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "seahorse_f_fins.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.9806014847111058(1.15.16) } { 'STR' "-0.980601" } }
@@ -1928,7 +1850,7 @@
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0(1.15.16) 0(1.15.16) 0(1.15.16)  //a,b,c
 		} }
-		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -0.0450000017881393(1.15.16) -0.0665000230073929(1.15.16) -0.9135048389434814(1.15.16) 0.3460000753402710(1.15.16) 0.0664998963475227(1.15.16) 0.6369997859001160(1.15.16)  //min(x,y,z)-max(x,y,z)
+		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -0.0726086348295212(1.15.16) -0.2048420906066895(1.15.16) -0.7965027093887329(1.15.16) 0.3421099781990051(1.15.16) 0.0664981305599213(1.15.16) 0.6398206353187561(1.15.16)  //min(x,y,z)-max(x,y,z)
 		} }
 		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "platform" } }
 		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "seahorse_m_body.iff" } }
@@ -1936,8 +1858,6 @@
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'I32' { 'NAME' "Moves Between Rooms" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "seahorse_m_body.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' -0.0034414804188970(1.15.16) } { 'STR' "-0.003441" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.0000031747843240(1.15.16) } { 'STR' "-0.000003" } }
@@ -1959,8 +1879,6 @@
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'I32' { 'NAME' "Moves Between Rooms" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "seahorse_m_fins.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.9806014847111058(1.15.16) } { 'STR' "-0.980601" } }
@@ -1973,7 +1891,7 @@
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0(1.15.16) 0(1.15.16) 0(1.15.16)  //a,b,c
 		} }
-		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -0.0450000017881393(1.15.16) -0.0665000230073929(1.15.16) -0.9135048389434814(1.15.16) 0.3460000753402710(1.15.16) 0.0665000155568123(1.15.16) 0.6369997859001160(1.15.16)  //min(x,y,z)-max(x,y,z)
+		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -0.0726086348295212(1.15.16) -0.2048420906066895(1.15.16) -0.7965027093887329(1.15.16) 0.3421099781990051(1.15.16) 0.0664982497692108(1.15.16) 0.6398206353187561(1.15.16)  //min(x,y,z)-max(x,y,z)
 		} }
 		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "platform" } }
 		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "seahorse_f_body.iff" } }
@@ -1981,8 +1899,6 @@
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'I32' { 'NAME' "Moves Between Rooms" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "seahorse_f_body.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' -0.0011833776749026(1.15.16) } { 'STR' "-0.001183" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.0000031748460691(1.15.16) } { 'STR' "-0.000003" } }
@@ -2004,8 +1920,6 @@
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'I32' { 'NAME' "Moves Between Rooms" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "seahorse_f_fins.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.9806014847111058(1.15.16) } { 'STR' "-0.980601" } }
@@ -2018,7 +1932,7 @@
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0(1.15.16) 0(1.15.16) 0(1.15.16)  //a,b,c
 		} }
-		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -0.0450000017881393(1.15.16) -0.0665000230073929(1.15.16) -0.9135048389434814(1.15.16) 0.3460000753402710(1.15.16) 0.0664998963475227(1.15.16) 0.6369997859001160(1.15.16)  //min(x,y,z)-max(x,y,z)
+		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -0.0726086348295212(1.15.16) -0.2048420906066895(1.15.16) -0.7965027093887329(1.15.16) 0.3421099781990051(1.15.16) 0.0664981305599213(1.15.16) 0.6398206353187561(1.15.16)  //min(x,y,z)-max(x,y,z)
 		} }
 		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "platform" } }
 		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "seahorse_m_body.iff" } }
@@ -2026,8 +1940,6 @@
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'I32' { 'NAME' "Moves Between Rooms" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "seahorse_m_body.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' -0.0034414804188970(1.15.16) } { 'STR' "-0.003441" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.0000031747843240(1.15.16) } { 'STR' "-0.000003" } }
@@ -2049,8 +1961,6 @@
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'I32' { 'NAME' "Moves Between Rooms" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "seahorse_m_fins.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.9806014847111058(1.15.16) } { 'STR' "-0.980601" } }
@@ -2063,7 +1973,7 @@
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0(1.15.16) 0(1.15.16) 0(1.15.16)  //a,b,c
 		} }
-		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -0.0450000017881393(1.15.16) -0.0665000230073929(1.15.16) -0.9135048389434814(1.15.16) 0.3460000753402710(1.15.16) 0.0665000155568123(1.15.16) 0.6369997859001160(1.15.16)  //min(x,y,z)-max(x,y,z)
+		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -0.0726086348295212(1.15.16) -0.2048420906066895(1.15.16) -0.7965027093887329(1.15.16) 0.3421099781990051(1.15.16) 0.0664982497692108(1.15.16) 0.6398206353187561(1.15.16)  //min(x,y,z)-max(x,y,z)
 		} }
 		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "platform" } }
 		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "seahorse_f_body.iff" } }
@@ -2071,8 +1981,6 @@
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'I32' { 'NAME' "Moves Between Rooms" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "seahorse_f_body.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' -0.0011833776749026(1.15.16) } { 'STR' "-0.001183" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.0000031748460691(1.15.16) } { 'STR' "-0.000003" } }
@@ -2094,8 +2002,6 @@
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'I32' { 'NAME' "Moves Between Rooms" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "seahorse_f_fins.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.9806014847111058(1.15.16) } { 'STR' "-0.980601" } }
@@ -2108,7 +2014,7 @@
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0(1.15.16) 0(1.15.16) 0(1.15.16)  //a,b,c
 		} }
-		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -0.0450000017881393(1.15.16) -0.0665000230073929(1.15.16) -0.9135048389434814(1.15.16) 0.3460000753402710(1.15.16) 0.0664998963475227(1.15.16) 0.6369997859001160(1.15.16)  //min(x,y,z)-max(x,y,z)
+		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -0.0726086348295212(1.15.16) -0.2048420906066895(1.15.16) -0.7965027093887329(1.15.16) 0.3421099781990051(1.15.16) 0.0664981305599213(1.15.16) 0.6398206353187561(1.15.16)  //min(x,y,z)-max(x,y,z)
 		} }
 		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "platform" } }
 		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "seahorse_m_body.iff" } }
@@ -2116,8 +2022,6 @@
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'I32' { 'NAME' "Moves Between Rooms" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "seahorse_m_body.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' -0.0034414804188970(1.15.16) } { 'STR' "-0.003441" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.0000031747843240(1.15.16) } { 'STR' "-0.000003" } }
@@ -2139,13 +2043,20 @@
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'I32' { 'NAME' "Moves Between Rooms" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "seahorse_m_fins.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.9806014847111058(1.15.16) } { 'STR' "-0.980601" } }
 		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.5115798187012847(1.15.16) } { 'STR' "0.511580" } }
+	}
+	{ 'OBJ'
+		{ 'NAME' "Level Settings" }
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 0(1.15.16) 0(1.15.16) 0(1.15.16) } }
+		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0(1.15.16) 0(1.15.16) 0(1.15.16) } }
+		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -0.1000061035156250(1.15.16) -0.1000061035156250(1.15.16) -0.1000061035156250(1.15.16) 0.1000061035156250(1.15.16) 0.1000061035156250(1.15.16) 0.1000061035156250(1.15.16) } }
+		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "levelsettings" } }
+		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0(1.15.16) } }
+		{ 'I32' { 'NAME' "Model Type" } { 'STR' "None" } }
 	}
 
 }

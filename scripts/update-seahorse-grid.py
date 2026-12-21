@@ -42,6 +42,7 @@ def main():
     level = LEVELS / "seahorse_grid-standalone.iff"
     build_node.run(STATE / "seahorse-grid.json", [
         Path(__file__), ROOT / "scripts/build-seahorse-grid-level.py", ROOT / "scripts/level_asset_links.py",
+        ROOT / "scripts/about_art.py", ROOT / "android/screensaver/art-src/seahorse-grid-frame.png",
         ROOT / "wftools/wf_blender/build_level_binary.sh",
         ROOT / "wftools/iffcomp-rs/target/release/iffcomp", ROOT / "wftools/levcomp-rs/target/release/levcomp",
         ROOT / "wftools/textile-rs/target/release/textile", *source_assets()],
@@ -50,6 +51,8 @@ def main():
         ["WF_LEVCOMP_ARGS"], excludes=EXCLUDES, schema_level=LEVELS / "seahorse_grid/seahorse_grid.lev",
         allow_schema_only=True, trace_schemas=True)
     check_meshes()
+    if sys.argv[1:] == ["--level-only"]:
+        return
     bundle = LEVELS / "seahorse-screensaver-cd.iff"
     build_node.run(STATE / "seahorse-bundle.json", [PACKER, SHELL, FONT, level], [bundle],
                    [str(PACKER), str(SHELL), str(level), "-o", str(bundle)], [])

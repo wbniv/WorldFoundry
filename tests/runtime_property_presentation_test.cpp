@@ -6,6 +6,7 @@
 #include <game/runtime_property_ui.h>
 #include <game/runtime_property_controls.h>
 #include "../engine/about_card.h"
+#include "../engine/about_layout.hpp"
 #include <cassert>
 #include <cstdio>
 #include <cstdlib>
@@ -102,6 +103,24 @@ int main(int argc,char** argv){
   const std::string c1=rowsOf(withCard,0x1188ee,thumb);
   press(A);assert(f.artwork);assert(!f.back());assert(!f.artwork && f.field()->id==about->id);
   std::printf("about %s %s bare %zu card %zu thumbnail-rects %d bare-thumbnail-rects %d\n",c0.c_str(),c1.c_str(),bare,withCard,thumb,none);
+  // A long credit scrolls without moving focus off the card. Opening the
+  // picture and coming back must preserve the reading position.
+  wfabout::active().name="Tide Harbour";
+  draw();
+  assert(f.aboutFirst==0 && f.aboutLast>0);
+  for(int line=0;line<f.aboutLast;++line)press(Down);
+  assert(f.aboutFirst==f.aboutLast && f.field()==about);
+  press(A);assert(f.artwork);f.back();assert(f.aboutFirst==f.aboutLast);
+  while(f.aboutFirst>0){int before=f.aboutFirst;press(Up);assert(f.aboutFirst==before-1);}
+  assert(!f.rail && f.field()==about);
+  auto copy=wfabout::lookup("Tide Harbour");
+  assert(copy && *copy->credit);
+  auto layout=wfabout::layout(*copy,692,[](wfabout::Style style,const std::string& text){
+   return wfui::Width(style==wfabout::Style::Title?wfui::Title:wfui::Small,text);
+  });
+  assert(layout.spans[0].style==wfabout::Style::Title && layout.spans[1].style==wfabout::Style::Body);
+  assert(layout.spans[0].row==layout.spans[1].row && layout.spans[1].x>0);
+  assert(layout.spans.back().row==f.aboutLast+12);
   wfabout::reset();*about=saved;f.edit.set(about->id,"0");propertyui::syncText(f);}
  host.close();host.bind(nullptr);std::printf("done\n");
 }

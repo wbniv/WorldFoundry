@@ -11,6 +11,7 @@ from pathlib import Path
 import re
 import subprocess
 
+import about_art
 from level_asset_links import link_source_assets
 
 
@@ -168,6 +169,21 @@ def generate() -> Path:
         body_index = ordered.index(f"seahorse-{n}-body")
         output[body_index] = replace_script(output[body_index], body_script)
 
+    # Make the compiler's default global holder explicit for phone settings.
+    # Keep it last so the grid's actor indices stay fixed.
+    # Match levcomp's default_holder.rs bounding box exactly in 16.16.
+    radius = 6554 / 65536
+    box = " ".join(f"{value:.16f}(1.15.16)" for value in [-radius] * 3 + [radius] * 3)
+    output.append(f"""
+		{{ 'NAME' "Level Settings" }}
+		{{ 'VEC3' {{ 'NAME' "Position" }} {{ 'DATA' 0(1.15.16) 0(1.15.16) 0(1.15.16) }} }}
+		{{ 'EULR' {{ 'NAME' "Orientation" }} {{ 'DATA' 0(1.15.16) 0(1.15.16) 0(1.15.16) }} }}
+		{{ 'BOX3' {{ 'NAME' "Global Bounding Box" }} {{ 'DATA' {box} }} }}
+		{{ 'STR' {{ 'NAME' "Class Name" }} {{ 'DATA' "levelsettings" }} }}
+		{{ 'FX32' {{ 'NAME' "Mass" }} {{ 'DATA' 0(1.15.16) }} }}
+		{{ 'I32' {{ 'NAME' "Model Type" }} {{ 'STR' "None" }} }}
+	}}
+""")
     TARGET.mkdir(exist_ok=True)
     (TARGET / "seahorse_grid.lev").write_text(head + "\t{ 'OBJ'" + "\t{ 'OBJ'".join(output) + source[end:])
     (TARGET / "seahorse_grid-standalone.iff.txt").write_text(
@@ -181,7 +197,11 @@ def generate() -> Path:
         "*\n!.gitignore\n!seahorse_grid.lev\n!seahorse_grid-standalone.iff.txt\n")
     subprocess.run(["bash", "wftools/wf_blender/build_level_binary.sh", "seahorse_grid"],
                    cwd=ROOT, check=True)
-    return ROOT / "wflevels/seahorse_grid-standalone.iff"
+    level = ROOT / "wflevels/seahorse_grid-standalone.iff"
+    art = ROOT / "android/screensaver/art-src/seahorse-grid-frame.png"
+    card = about_art.pack("Seahorse Grid", "1.0.0", *about_art.cut_thumbnail(art), art)
+    level.write_bytes(about_art.attach(level.read_bytes(), card))
+    return level
 
 
 if __name__ == "__main__":

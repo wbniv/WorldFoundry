@@ -312,6 +312,10 @@ def dependencies(tank: str, common: Path = COMMON) -> list[Path]:
 def _dependencies(tank: str, common: Path = COMMON) -> list[Path]:
     if tank in {"aquarium", "aquarium_tiger_barbs", "aquarium_discus"}:
         return aquarium_family_dependencies(tank, common.parent)
+    if tank == "crabs":
+        directory = common.parent / "crabs"
+        return [common.parent / "scatter.py", *directory.glob("*.py"), directory / "movement.fth",
+                directory / "crabs-standalone.iff.txt", directory / "build.sh", directory / "aquarium.sh"]
     if tank == "aquarium_blue_shrimp":
         return shrimp_dependencies(common.parent / tank)
     if tank == "aquarium_arowana":
@@ -414,7 +418,7 @@ def _dependencies(tank: str, common: Path = COMMON) -> list[Path]:
 
 
 if __name__ == "__main__":
-    tanks = [*KINDS, "aquarium", "aquarium_tiger_barbs", "aquarium_discus", "aquarium_blue_shrimp", "aquarium_arowana", "aquarium_thai_reef", "aquarium_thai_reef_anime", "aquarium_sea_stars"]
+    tanks = [*KINDS, "aquarium", "aquarium_tiger_barbs", "aquarium_discus", "aquarium_blue_shrimp", "aquarium_arowana", "aquarium_thai_reef", "aquarium_thai_reef_anime", "aquarium_sea_stars", "crabs"]
     if len(sys.argv) != 2 or sys.argv[1] not in tanks:
         raise SystemExit("usage: tank_dependencies.py {" + "|".join(tanks) + "}")
     for dependency in dependencies(sys.argv[1]):

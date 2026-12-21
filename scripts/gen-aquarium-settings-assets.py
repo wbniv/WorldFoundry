@@ -35,6 +35,8 @@ ROWS = [
     ("thai-reef", "ReefSettings", "Gulf of Thailand Reef", ["aquarium_thai_reef", "aquarium_thai_reef_anime"]),
     ("sea-stars", "SeaStarsSettings", "Sea Stars", ["aquarium_sea_stars"]),
     ("discus", "DiscusSettings", "Discus", ["aquarium_discus"]),
+    ("crabs", "CrabSettings", "Crabs", ["crabs"]),
+    ("seahorse-grid", "LevelSettings", "Seahorse Grid", ["seahorse_grid"]),
 ]
 NAME = re.compile(r"""\{ 'NAME' "([^"]+)" \}""")
 CLASS = re.compile(r"""\{ 'NAME' "Class Name" \} \{ 'DATA' "(\w+)" \}""")

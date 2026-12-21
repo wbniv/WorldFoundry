@@ -91,7 +91,7 @@ def main():
             algae_wave=True,
             show_fps=True,
         ),
-        population=15,
+        population=18,
         red_population=8,
         warmup_windows=2,
         runs=[measure(name, args.parse_only) for name in ("8-start", "0", "4", "8-end")],

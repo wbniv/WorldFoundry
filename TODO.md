@@ -29,6 +29,8 @@
   - [ ] **Pilot · Lionfish** — Jaw and fin rays. Compare one feeding strike with the specialised rig. Require mouth contact and fin spread parity before replacing anything.
   - [ ] **Pilot · Sea Stars** — One brittle star arm. Test one chain for curl fidelity. Five arms at 16 joints each exceed the 30-bone limit. Retain the existing full animal unless a smaller rig matches it.
 
+- [ ] **Reinstall Advent Calendar on Cast1 after app housekeeping.** Use the coordinator to reinstall `advent-calendar` (`org.worldfoundry.game.advent`) and verify it appears in the launcher. The coordinator verified removal from both profiles (users 0 and 10) in J‑6fca7e3456bd to make room for 3D Clocks.
+
 - [ ] **Investigate returning the zForth dictionary to 64 KiB.** Revisit only after the [POSE catalog](docs/investigations/2026-12-21-pose-candidates.html) conversions are complete. Seahorse Grid prompted the increase to 128 KiB in [zfconf.h](engine/stubs/zfconf.h).
   - [ ] Measure peak dictionary use after bootstrap, level loads, switches and repeated reloads. Break down bytes by constants, shared words and actor scripts. Include Seahorse Grid and the largest converted levels.
   - [ ] Compare sharing word definitions, moving repeated script data into tables, emitting only referenced constants and reclaiming level-specific words on unload. Report whether all levels fit in 64 KiB with measured headroom and unchanged behaviour. See the [earlier audit](docs/investigations/2026-04-29-forth-compile-run-audit.md).

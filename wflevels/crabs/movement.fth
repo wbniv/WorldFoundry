@@ -19,7 +19,7 @@
   JOYSTICK_BUTTON_A key-edge if ct 318 putc then
   310 getc JOYSTICK_BUTTON_A = INDEXOF_HARDWARE_JOYSTICK1_RAW getc 0 = &
   ct 318 getc - .7 < & if
-    380 getc if 380 getc 312 putc then
+    380 getc 1 >= 380 getc 7 <= & if 380 getc 312 putc then
     312 getc 1 max 312 putc 1 313 getc - 313 putc
     1 387 putc
   then
@@ -39,20 +39,23 @@
 : tour-camera
   0 380 putc 0 381 putc 0 382 putc
   300 getc 8 = 313 getc 0 = & 302 getc 0 = & if
-    ct 110 / part 110 * 386 putc
+    ct 165 / part 165 * 386 putc
     1 10 visit 4 27.5 visit 6 45 visit
     1 65 visit 4 82.5 visit 6 95 visit
+    386 getc 122 - dup abs 14 < if 388 putc 9 380 putc else drop then
+    386 getc 150 - dup abs 14 < if 388 putc 10 380 putc else drop then
     380 getc 0 = if 0 387 putc then
     \ Returning from a manual shot waits for the next complete approach.
     387 getc if 0 380 putc then
     380 getc if
-      6.5 388 getc abs - 380 getc 4 = if 5 else 4 then / ease 381 putc
+      380 getc 8 > if 14 388 getc abs - 10 /
+      else 6.5 388 getc abs - 380 getc 4 = if 5 else 4 then / then ease 381 putc
       381 getc dup 1 swap - * 381 getc + 382 putc
     then
   then ;
 : look-here ( number distance -- )
   swap 313 getc if 312 getc else 380 getc then = if
-    317 putc cx 314 putc cy 315 putc cz -.6 max .3 + 316 putc
+    317 putc cx 314 putc cy 315 putc cz .3 + 316 putc
   else drop then ;
 : frame-crab ( aim-x aim-y aim-z eye-x back height -- )
   385 putc 384 putc 383 putc
@@ -65,6 +68,8 @@
       380 getc 1 = if .10 -.13 .085 -.41 1.20 .94 frame-crab then
       380 getc 4 = if 0 -.17 0 .20 1.22 2.27 frame-crab then
       380 getc 6 = if .06 -.08 .225 .33 1.78 1.30 frame-crab then
+      380 getc 9 = if .67 0 .04 -.5 2.4 2.9 frame-crab then
+      380 getc 10 = if 0 .65 .24 .28 4.2 3.45 frame-crab then
       314 getc 382 getc * 314 putc
       315 getc 382 getc * 315 putc
       316 getc 382 getc * 316 putc

@@ -1,5 +1,9 @@
 # Crabs
 
+On Android TV, choose **WF Crabs** as an independent screensaver or select
+**Crabs** inside **WF Aquarium**. Both open in Tour. Build them with
+`task build-crabs-apk` and `task build-aquarium-screensaver-apk` respectively.
+
 The standalone launcher uses the [shared WF badge](../../docs/reference/android-brand-badge.md#adding-a-standalone-android-screensaver).
 After changing either clean image in `android/screensaver/art-src/crabs-*.png`,
 run `python3 scripts/gen-screensaver-android-icons.py crabs`, then rebuild the APK.
@@ -7,16 +11,18 @@ The build checks the TV banner, adaptive foregrounds, square and round icons.
 Aquarium keeps its own launcher artwork.
 
 Run `task crabs` from the repository root. The level opens on a cutaway
-shore with 15 crabs. **Tour** starts wide, moves in on the fiddler’s wave,
+shore with 18 crabs. **Tour** starts wide, moves in on the fiddler’s wave,
 tracks the blue crab’s paddle stroke and follows the decorator’s sprig
-pickup. It returns to the shore between visits. [See the tour frames](../../docs/plans/2026-12-21-crabs/tour.jpg).
+pickup. The 165-second loop also visits a mangrove nursery to the west
+and a sheltered cove under a sandstone arch to the east. It returns to the
+central shore between visits. [See the tour frames](../../docs/plans/2026-12-21-crabs/tour.jpg).
 
 - Press **Right** or **Left** to visit the fiddler, ghost, sand bubbler,
   blue, Japanese spider, decorator and Christmas Island red crabs in order.
   A held direction moves once. Release it to move again. A manual shot
   takes over from the tour until you return to the wide view.
 - Tap **A / OK** to switch between the selected crab and the whole shore.
-  In Tour, tapping during a move selects that crab. Returning to the
+  During a signature close-up, tapping selects that crab. Returning to the
   shore waits for the next complete camera move.
   Hold it for a second to open **Crab Settings**. Back applies and closes.
 - Under **Shoreline**, set **View** to Tour, Wide or one of the seven
@@ -51,14 +57,21 @@ species are in the [review sheet](../../docs/plans/2026-12-21-crabs/views.jpg).
 
 [generate.py](generate.py) builds the scene in Blender. [model.py](model.py)
 makes a single weighted mesh for each crab, with a shared 27-joint hierarchy.
-The blue crab adds a joint in each paddle. The eight red actors reuse the same
-mesh asset. The Blender exporter supplies the bone order used by
+The blue crab adds a joint in each paddle. Its lateral spines bind to the
+root. Each blue crab uses the same mesh, as do the two pairs of fiddlers
+of matching sex and size and the eight red actors. The Blender exporter supplies the bone order used by
 [director.py](director.py) to write POSE channels. The director combines
 [movement.fth](movement.fth) with actor numbers, joint indices, settings
 fields and seeded sites. Inspect the generated `actor-map.json` and
 `director.fth` under `build/crabs/crabs/` when changing the template.
 
-[shore.py](shore.py) defines three patches. The shared
+[shore.py](shore.py) builds a sloping beach and a channel 1.44 units deep.
+Two moving groups of glints slide across the surface above the swimmers.
+Refracted light moves independently across the bottom, and each swimmer
+casts a shadow on the bed. A small swash moves continuously. A larger
+wave clears the pellets once per 27-second cycle.
+
+The level has three scatter patches. The shared
 [scatter helper](../scatter.py) draws circular group footprints inside a
 polygon with spacing, circular exclusions and an optional ground predicate.
 Its random stream is local to a seed and patch name. Each site includes a
