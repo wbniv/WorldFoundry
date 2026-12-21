@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-21](https://github.com/wbniv/WorldFoundry/commit/1ce82e674) | Author Crabs runtime placement with Blender volumes or scripted bounds |
 | [2026-12-21](https://github.com/wbniv/WorldFoundry/commit/ec6ce7656) | Show illustrated About pages for 24 Clocks and 14 Aquarium levels |
 | [2026-12-21](https://github.com/wbniv/WorldFoundry/commit/1b949a168) | Drive Shackleton’s Earth, Sun and star field from UTC at Connecting Ridge |
 | [2026-12-21](https://github.com/wbniv/WorldFoundry/commit/7b353cfdb) | Document POSE authoring, catalog 33 rigging candidates and plan the Shackleton astronaut replacement |
@@ -170,6 +171,11 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+1ce82e674	author	Will Norris
+1ce82e674	added	1
+1ce82e674	deleted	0
+1ce82e674	files	1
+1ce82e674	body	Sample shell, burrow and forest homes in the level director. Add live placement and profiling controls, show both outer habitats during the first minute and share the loading painting across Android packages.\n\nInclude the editable ActBox scene, camera map, regression tests and authoring guides.
 ec6ce7656	author	Will Norris
 ec6ce7656	added	1
 ec6ce7656	deleted	1
