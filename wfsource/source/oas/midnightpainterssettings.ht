@@ -23,6 +23,8 @@
     int32 Skyrelief;               /* Minumum: 0 Maximum: 100 Default: 95 */
     int32 Nightstars;               /* Minumum: 0 Maximum: 1 Default: 1 */
     int32 Surfacerelief;               /* Minumum: 0 Maximum: 100 Default: 100 */
+    int32 Sunbearing;               /* Minumum: 0 Maximum: 360 Default: 58 */
+    int32 Sweeplight;               /* Minumum: 0 Maximum: 1 Default: 0 */
 	int32 Timeofday;               /* Minumum: 0 Maximum: 4 Default: 0 */
 	int32 Showframerate;               /* Minumum: 0 Maximum: 1 Default: 1 */
 	int32 Maximumsurfaceheight;               /* Minumum: 0 Maximum: 4320 Default: 0 */

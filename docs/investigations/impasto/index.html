@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Under moving light · The Midnight Painters</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101a29;color:#f4ead0;font:16px/1.45 system-ui,sans-serif}
+main{width:min(1280px,95vw,145vh);margin:3vh auto}
+header,nav,footer{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+small{color:#ecbf5d;letter-spacing:.16em;font-size:.73rem;text-transform:uppercase;font-weight:700}
+h1{margin:0;font:normal clamp(1.7rem,3.4vw,3.1rem) Georgia,serif}
+fieldset{border:1px solid #425061;display:flex;border-radius:7px;margin:0;padding:3px}
+button{cursor:pointer;color:#e4e8ee;border:none;background:none;font:inherit;padding:.34em .7em;border-radius:4px}
+button[aria-pressed=true]{background:#f3ce79;color:#19212c}
+button:hover{box-shadow:inset 0 0 0 1px #c29f60}
+figure{margin:1.8vh 0;position:relative;aspect-ratio:16/9;overflow:hidden;--split:42%}
+img,figure input{position:absolute;width:100%;height:100%;inset:0;margin:0}
+#base{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+figure input{opacity:0;cursor:ew-resize;touch-action:none}
+figure:focus-within{outline:2px solid #f3ce79}
+i{position:absolute;left:var(--split);height:100%;width:2px;background:#ffecbd;pointer-events:none}
+i:after{content:"↔";position:absolute;top:49%;left:1px;transform:translate(-50%,-50%);font:24px/38px system-ui;text-align:center;background:#ffecbd;color:#101a29;border-radius:50%;width:38px}
+b{position:absolute;top:14px;padding:.3em .75em;border-radius:4px;background:#101a29d9;font-size:.88rem;font-weight:500}
+#left{left:14px}#right{right:14px}
+footer{font-size:.9rem;color:#c4cddb}
+p{margin:0}
+</style>
+<main>
+<header>
+<div><small>The Midnight Painters &nbsp; / &nbsp; OpenGL study</small><h1>Paint under changing light</h1></div>
+<nav>
+<fieldset aria-label="Camera" id="site"><button value="Detail">Haystack</button><button value="Cafe">Café</button><button value="Farm">Farm</button></fieldset>
+<fieldset aria-label="Sun bearing" id="angle"><button value="30">30°</button><button value="150">150°</button></fieldset>
+</nav>
+</header>
+<figure>
+<img id="raised" alt="Engine capture with raised brushstrokes">
+<img id="base" alt="Engine capture with flat pigment">
+<b id="left">Flat</b><b id="right">85% relief</b><i></i>
+<input id="wipe" type="range" min="0" max="100" value="42" aria-label="Width of the flat reference">
+</figure>
+<footer><p>Drag the divider to compare brushstrokes. Switch the sun bearing to see the highlights move.</p><p>10:08 AM &nbsp; · &nbsp; 1280 × 720 &nbsp; · &nbsp; Fixed camera</p></footer>
+</main>
+<script>
+const el = id => document.getElementById(id);
+const selection = {site:'Detail', angle:'30'};
+function show() {
+  const prefix = selection.site+'-'+selection.angle+'-';
+  el('raised').src = prefix+'85.png';
+  el('base').src = prefix+'0.png';
+  document.querySelectorAll('button').forEach(button => {
+    const key = button.parentNode.id;
+    button.setAttribute('aria-pressed',selection[key] === button.value);
+    button.onclick = () => {selection[key] = button.value; show()};
+  });
+}
+el('wipe').oninput = event => {
+  const position = event.target.value;
+  event.target.parentNode.style.setProperty('--split',position+'%');
+  el('left').hidden = position < 12;
+  el('right').hidden = position > 84;
+};
+show();
+</script>
+</html>

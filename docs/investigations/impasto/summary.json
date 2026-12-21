@@ -1,0 +1,112 @@
+{
+ "shots": {
+  "Detail-30-0": {
+   "view": 8,
+   "clock": "10:08:00.000",
+   "settings": {
+    "Sun bearing": 30,
+    "Impasto relief": 0
+   },
+   "camera_error_mm": 0.0
+  },
+  "Detail-30-85": {
+   "view": 8,
+   "clock": "10:08:00.000",
+   "settings": {
+    "Sun bearing": 30,
+    "Impasto relief": 85
+   },
+   "camera_error_mm": 0.0
+  },
+  "Detail-150-85": {
+   "view": 8,
+   "clock": "10:08:00.000",
+   "settings": {
+    "Sun bearing": 150,
+    "Impasto relief": 85
+   },
+   "camera_error_mm": 0.0
+  },
+  "Detail-150-0": {
+   "view": 8,
+   "clock": "10:08:00.000",
+   "settings": {
+    "Sun bearing": 150,
+    "Impasto relief": 0
+   },
+   "camera_error_mm": 0.0
+  },
+  "Cafe-30-0": {
+   "view": 2,
+   "clock": "10:08:00.000",
+   "settings": {
+    "Sun bearing": 30,
+    "Impasto relief": 0
+   },
+   "camera_error_mm": 0.0
+  },
+  "Cafe-30-85": {
+   "view": 2,
+   "clock": "10:08:00.000",
+   "settings": {
+    "Sun bearing": 30,
+    "Impasto relief": 85
+   },
+   "camera_error_mm": 0.0
+  },
+  "Cafe-150-0": {
+   "view": 2,
+   "clock": "10:08:00.000",
+   "settings": {
+    "Sun bearing": 150,
+    "Impasto relief": 0
+   },
+   "camera_error_mm": 0.0
+  },
+  "Cafe-150-85": {
+   "view": 2,
+   "clock": "10:08:00.000",
+   "settings": {
+    "Sun bearing": 150,
+    "Impasto relief": 85
+   },
+   "camera_error_mm": 0.0
+  },
+  "Farm-30-0": {
+   "view": 3,
+   "clock": "10:08:00.000",
+   "settings": {
+    "Sun bearing": 30,
+    "Impasto relief": 0
+   },
+   "camera_error_mm": 0.0
+  },
+  "Farm-30-85": {
+   "view": 3,
+   "clock": "10:08:00.000",
+   "settings": {
+    "Sun bearing": 30,
+    "Impasto relief": 85
+   },
+   "camera_error_mm": 0.0
+  },
+  "Farm-150-0": {
+   "view": 3,
+   "clock": "10:08:00.000",
+   "settings": {
+    "Sun bearing": 150,
+    "Impasto relief": 0
+   },
+   "camera_error_mm": 0.0
+  },
+  "Farm-150-85": {
+   "view": 3,
+   "clock": "10:08:00.000",
+   "settings": {
+    "Sun bearing": 150,
+    "Impasto relief": 85
+   },
+   "camera_error_mm": 0.0
+  }
+ }
+}

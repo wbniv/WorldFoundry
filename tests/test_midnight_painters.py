@@ -63,7 +63,9 @@ def check_director(tmp_path, monkeypatch):
             return {
                 (name, axis): writes[index, ids[axis]]
                 for name, index in ix.items()
-                for axis in ("X_POS", "Y_POS", "Z_POS", "ROTATION_A", "ROTATION_B")
+                for axis in (
+                    "X_POS", "Y_POS", "Z_POS", "ROTATION_A", "ROTATION_B", "ROTATION_C"
+                )
                 if (index, ids[axis]) in writes
             }
 
@@ -75,6 +77,23 @@ def check_director(tmp_path, monkeypatch):
         def set_field(key, value):
             host.proc.stdin.write(f"P {owner['owner']} {fields[key]} {value}\n")
 
+        def check_sun(second, degrees):
+            pose = sample(12, 0, second)
+            assert pose["Sun", "ROTATION_C"] == pytest.approx(degrees / 360, abs=1e-4)
+
+        check_sun(5, 58)
+        set_field("Sun bearing", 90)
+        check_sun(5, 90)
+        set_field("Sweep light", 1)
+        for second, degrees in [(5, 155), (15, 25), (25, 155), (60, 90)]:
+            check_sun(second, degrees)
+        set_field("Sun bearing", 350)
+        check_sun(5, 55)
+        set_field("Sun bearing", 10)
+        check_sun(15, 305)
+        set_field("Sweep light", 0)
+        check_sun(15, 10)
+        set_field("Sun bearing", 58)
         sample(12, 0, 0)
         assert cell(574) == pytest.approx(0.95, abs=1e-4)
         assert cell(578) == 1

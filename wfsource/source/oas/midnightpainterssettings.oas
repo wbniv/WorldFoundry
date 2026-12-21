@@ -9,6 +9,8 @@ TYPEHEADER(Midnight Painters Settings,MidnightPaintersSettings)
     TYPEENTRYINT32(Sky relief,,0,100,95,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Raised paint on the impasto sky")
     TYPEENTRYINT32(Night stars,,0,1,1,"Off|On",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Painted stars and halos after dusk")
     TYPEENTRYINT32(Surface relief,,0,100,100,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Scale impasto on selected surfaces independently of the sky")
+    TYPEENTRYINT32(Sun bearing,,0,360,58,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Direction of sunlight in degrees")
+    TYPEENTRYINT32(Sweep light,,0,1,0,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Swing the light over the paint once every 20 seconds")
     PROPERTY_SHEET_FOOTER
     @include clocktime.inc
     @include global_settings.inc

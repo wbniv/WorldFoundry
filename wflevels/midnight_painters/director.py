@@ -221,6 +221,9 @@ def script(ix, fields):
         ": mc-tick",
         f"INDEXOF_WALL_SECOND mc@ {put('sc')} INDEXOF_WALL_MINUTE mc@ {put('mi')} INDEXOF_WALL_HOUR mc@ {put('hr')}",
         "mc-density mc-show mc-sky",
+        # Three complete sweeps per minute, continuous across the wall-clock rollover.
+        f"{setting('Sun bearing', 58)} {setting('Sweep light', 0)} if "
+        f"{get('sc')} 20 / sin-rev 65 * + then 360 / mc-frac {ix['Sun']} mc-wc",
         f"{L.VIEW_MAILBOX} mc@ {put('v')}",
         f"{get('v')} 0 = if {setting('Camera motion', 0)} if mc-front else mc-cam then then",
         f"{get('v')} 1 = if mc-front then",
