@@ -167,6 +167,16 @@ def burrow(m, x, y, r):
     m.ball((x, y, 0.058), (r, r * 0.78, 0.054), "432329", 12, 4)
 
 
+def leaf(m, x, y):
+    m.ball((x + 0.12, y - 0.41, 0.046), (0.22, 0.12, 0.039), "d6b53b")
+    m.rod((x - 0.16, y - 0.41, 0.07), (x + 0.29, y - 0.41, 0.09), 0.015, 0.005, "8c6523")
+
+
+def shell_pair(m, x, y, h):
+    m.ball((x, y, 0.03), (0.129, 0.1, 0.07), "fff0ce", 7, 4)
+    m.ball((x + cos(h) * 0.12, y + sin(h) * 0.12, 0.034), (0.06, 0.06, 0.04), "be6c59", 6, 3)
+
+
 def layout(seed):
     sites = {}
     decor, guide = Mesh(), Mesh()
@@ -187,11 +197,9 @@ def layout(seed):
                 burrow(decor, x, y, 0.26)
             if name == "forest" and (x, y) == (selected[0].x, selected[0].y):
                 # The lead crab pauses to feed at this leaf before joining the group.
-                decor.ball((x + 0.12, y - 0.41, 0.046), (0.22, 0.12, 0.039), "d6b53b")
-                decor.rod((x - 0.16, y - 0.41, 0.07), (x + 0.29, y - 0.41, 0.09), 0.015, 0.005, "8c6523")
+                leaf(decor, x, y)
             if name == "shells":
-                decor.ball((x, y, 0.03), (0.129, 0.1, 0.07), "fff0ce", 7, 4)
-                decor.ball((x + cos(h) * 0.12, y + sin(h) * 0.12, 0.034), (0.06, 0.06, 0.04), "be6c59", 6, 3)
+                shell_pair(decor, x, y, h)
     return sites, decor, guide
 
 

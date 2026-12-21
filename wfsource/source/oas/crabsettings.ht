@@ -18,11 +18,22 @@
     int32 View;               /* Minumum: 0 Maximum: 8 Default: 8 */
     int32 Layout;               /* Minumum: 0 Maximum: 2 Default: 0 */
     int32 Scatterpreview;               /* Minumum: 0 Maximum: 1 Default: 0 */
+    int32 Placement;               /* Minumum: 0 Maximum: 2 Default: 0 */
+    int32 Seedmode;               /* Minumum: 0 Maximum: 1 Default: 0 */
+    int32 Seed;               /* Minumum: 1 Maximum: 65535 Default: 1 */
+    int32 Shellpairs;               /* Minumum: 0 Maximum: 14 Default: 14 */
+    int32 Mudresidents;               /* Minumum: 0 Maximum: 2 Default: 2 */
+    int32 Forestresidents;               /* Minumum: 0 Maximum: 8 Default: 8 */
+    int32 Minimumgap;               /* Minumum: 0 Maximum: 50 Default: 6 */
     int32 Walkandswim;               /* Minumum: 0 Maximum: 1 Default: 1 */
     int32 Clawactions;               /* Minumum: 0 Maximum: 1 Default: 1 */
     int32 Feedingmorph;               /* Minumum: 0 Maximum: 1 Default: 1 */
     int32 Algaewave;               /* Minumum: 0 Maximum: 1 Default: 1 */
     int32 Animatedreds;               /* Minumum: 0 Maximum: 8 Default: 8 */
+    int32 Rigupdates;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Crabmeshes;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Shoredressing;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Waterlayers;               /* Minumum: 0 Maximum: 1 Default: 1 */
 	int32 Showframerate;               /* Minumum: 0 Maximum: 1 Default: 1 */
 	int32 Maximumsurfaceheight;               /* Minumum: 0 Maximum: 4320 Default: 0 */
 	int32 Mipmapping;               /* Minumum: 0 Maximum: 1 Default: 1 */

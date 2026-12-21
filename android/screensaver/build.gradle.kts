@@ -37,6 +37,12 @@ val copyAquariumLoadingArt by tasks.registering(Copy::class) {
     }
     into(aquariumLoadingAssets)
 }
+val crabsLoadingAssets = layout.buildDirectory.dir("generated/loadingArt/crabs/assets")
+val copyCrabsLoadingArt by tasks.registering(Copy::class) {
+    val (source, asset) = aquariumLoadingArt.single { it.second == "loading/crabs.png" }
+    from(rootProject.file("../$source")) { into(asset.substringBeforeLast('/')) }
+    into(crabsLoadingAssets)
+}
 // WF Clocks (docs/plans/2026-11-21-tide-harbour-clock.md): the same, from wflevels/clocks-menu.manifest.
 // Test builds only (task build-clocks-two-entry-apk): -PwfClocksManifest=<manifest> and
 // -PwfClocksAssets=<dir holding its cd.iff> replace the shipped roster and bundle for that build.
@@ -211,6 +217,7 @@ android {
     sourceSets.getByName("aquarium").assets.srcDir(aquariumLoadingAssets)
     sourceSets.getByName("clocks").assets.setSrcDirs(listOf(clocksBundleAssets, clocksCatalogAssets, clocksLoadingAssets))
     sourceSets.getByName("crabs").assets.srcDir(layout.buildDirectory.dir("crabs-assets"))
+    sourceSets.getByName("crabs").assets.srcDir(crabsLoadingAssets)
     sourceSets.getByName("advent").assets.srcDir(adventAssets)
     // Lava lamp device runs (docs/plans/2026-11-26-lava-lamp.md, Phase 0 and 6): the tidespike activities (level 0 of
     // the bundle; N720 draws a fixed 1280 x 720 surface) on build/lavaspike-assets/cd.iff, packed by
@@ -232,3 +239,7 @@ tasks.matching { it.name.startsWith("mergeAquarium") && it.name.endsWith("Assets
     .configureEach { dependsOn(copyAquariumLoadingArt) }
 tasks.matching { it.name.contains("Aquarium") && it.name.contains("lintVital", ignoreCase = true) }
     .configureEach { dependsOn(copyAquariumLoadingArt) }
+tasks.matching { it.name.startsWith("mergeCrabs") && it.name.endsWith("Assets") }
+    .configureEach { dependsOn(copyCrabsLoadingArt) }
+tasks.matching { it.name.contains("Crabs") && it.name.contains("lintVital", ignoreCase = true) }
+    .configureEach { dependsOn(copyCrabsLoadingArt) }

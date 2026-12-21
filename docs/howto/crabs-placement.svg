@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 550" role="img" aria-labelledby="title desc">
+<title id="title">Crabs · Placement areas from above</title>
+<desc id="desc">Three gold rectangles contain eight forest homes, two burrows and fourteen shell pairs. A red circle reserves a rock and a red strip reserves the ghost crab route. Mint disks show the accepted footprints.</desc>
+<rect width="1160" height="550" rx="18" fill="#0d2331"/>
+<g font-family="system-ui,sans-serif" fill="#f2f7ec">
+<text x="52" y="50" font-size="27" font-weight="700">Crabs · Runtime homes</text>
+<text x="1105" y="48" font-size="19" text-anchor="end">Seed 1  /  6 cm gap  /  +Y ↑</text>
+<g font-size="19" font-weight="600">
+<text x="71" y="98">Forest · 8 red crabs</text>
+<text x="528" y="372">Mud · 2 burrows</text>
+<text x="715" y="308">Sand · 14 shell pairs</text>
+</g>
+<g font-size="18">
+<path d="M736 122h41" stroke="#ffcc72" stroke-width="4"/>
+<text x="797" y="128">Include</text>
+<path d="M736 162h41" stroke="#fa827b" stroke-width="4"/>
+<text x="797" y="168">Exclude · rock and ghost route</text>
+<circle cx="756" cy="202" r="12" fill="#205b56" stroke="#86eed1" stroke-width="2"/>
+<text x="797" y="208">Group footprint</text>
+</g>
+<g transform="translate(580 480) scale(.64 -.64)">
+<rect x="220" y="52" width="580" height="144" fill="#223c43" stroke="#ffcc72" stroke-width="4"/>
+<rect x="220" y="184" width="580" height="42" fill="#853d46" stroke="#fa827b" stroke-width="4"/>
+<g transform="translate(321 80)"><circle r="18" fill="#205b56" stroke="#86eed1" stroke-width="3"/><circle r="4" fill="#d5fff0"/></g>
+<g transform="translate(704 152)"><circle r="18" fill="#205b56" stroke="#86eed1" stroke-width="3"/><circle r="4" fill="#d5fff0"/></g>
+<g transform="translate(402 106)"><circle r="18" fill="#205b56" stroke="#86eed1" stroke-width="3"/><circle r="4" fill="#d5fff0"/></g>
+<g transform="translate(601 158)"><circle r="18" fill="#205b56" stroke="#86eed1" stroke-width="3"/><circle r="4" fill="#d5fff0"/></g>
+<g transform="translate(759 110)"><circle r="18" fill="#205b56" stroke="#86eed1" stroke-width="3"/><circle r="4" fill="#d5fff0"/></g>
+<g transform="translate(633 80)"><circle r="18" fill="#205b56" stroke="#86eed1" stroke-width="3"/><circle r="4" fill="#d5fff0"/></g>
+<g transform="translate(549 71)"><circle r="18" fill="#205b56" stroke="#86eed1" stroke-width="3"/><circle r="4" fill="#d5fff0"/></g>
+<g transform="translate(282 119)"><circle r="18" fill="#205b56" stroke="#86eed1" stroke-width="3"/><circle r="4" fill="#d5fff0"/></g>
+<g transform="translate(333 142)"><circle r="18" fill="#205b56" stroke="#86eed1" stroke-width="3"/><circle r="4" fill="#d5fff0"/></g>
+<g transform="translate(441 131)"><circle r="18" fill="#205b56" stroke="#86eed1" stroke-width="3"/><circle r="4" fill="#d5fff0"/></g>
+<g transform="translate(497 92)"><circle r="18" fill="#205b56" stroke="#86eed1" stroke-width="3"/><circle r="4" fill="#d5fff0"/></g>
+<g transform="translate(766 161)"><circle r="18" fill="#205b56" stroke="#86eed1" stroke-width="3"/><circle r="4" fill="#d5fff0"/></g>
+<g transform="translate(536 130)"><circle r="18" fill="#205b56" stroke="#86eed1" stroke-width="3"/><circle r="4" fill="#d5fff0"/></g>
+<g transform="translate(275 77)"><circle r="18" fill="#205b56" stroke="#86eed1" stroke-width="3"/><circle r="4" fill="#d5fff0"/></g>
+<rect x="-650" y="57" width="520" height="200" fill="#223c43" stroke="#ffcc72" stroke-width="4"/>
+<g transform="translate(-242 182)"><circle r="69" fill="#205b56" stroke="#86eed1" stroke-width="3"/><circle r="4" fill="#d5fff0"/></g>
+<g transform="translate(-552 132)"><circle r="69" fill="#205b56" stroke="#86eed1" stroke-width="3"/><circle r="4" fill="#d5fff0"/></g>
+<rect x="-795" y="280" width="710" height="300" fill="#223c43" stroke="#ffcc72" stroke-width="4"/>
+<circle cx="-560" cy="422" r="40" fill="#853d46" stroke="#fa827b" stroke-width="4"/>
+<g transform="translate(-332 339)"><circle r="55" fill="#205b56" stroke="#86eed1" stroke-width="3"/><circle r="4" fill="#d5fff0"/></g>
+<g transform="translate(-389 485)"><circle r="55" fill="#205b56" stroke="#86eed1" stroke-width="3"/><circle r="4" fill="#d5fff0"/></g>
+<g transform="translate(-671 492)"><circle r="55" fill="#205b56" stroke="#86eed1" stroke-width="3"/><circle r="4" fill="#d5fff0"/></g>
+<g transform="translate(-155 428)"><circle r="55" fill="#205b56" stroke="#86eed1" stroke-width="3"/><circle r="4" fill="#d5fff0"/></g>
+<g transform="translate(-452 344)"><circle r="55" fill="#205b56" stroke="#86eed1" stroke-width="3"/><circle r="4" fill="#d5fff0"/></g>
+<g transform="translate(-672 340)"><circle r="55" fill="#205b56" stroke="#86eed1" stroke-width="3"/><circle r="4" fill="#d5fff0"/></g>
+<g transform="translate(-514 513)"><circle r="55" fill="#205b56" stroke="#86eed1" stroke-width="3"/><circle r="4" fill="#d5fff0"/></g>
+<g transform="translate(-261 479)"><circle r="55" fill="#205b56" stroke="#86eed1" stroke-width="3"/><circle r="4" fill="#d5fff0"/></g>
+</g>
+<path d="M68 494v10h64v-10" stroke="#f2f7ec" stroke-width="3" fill="none"/>
+<text x="145" y="509" font-size="18">1 m</text>
+<text x="1100" y="509" font-size="18" text-anchor="end">Home positions before animation</text>
+</g></svg>

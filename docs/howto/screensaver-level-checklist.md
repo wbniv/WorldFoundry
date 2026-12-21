@@ -12,6 +12,12 @@ point, not a completed release audit of the Aquarium roster.
 
 ## Design and authoring
 
+- [ ] For [distributed groups](area-placement.md), identify the editable
+      source, build dependencies and playback mode. Show Include and Exclude
+      areas on the map. Move one area, rebuild and verify the intended group
+      follows. Check that independent groups keep their homes at a fixed seed.
+      Test zero population, overfill and camera fallback.
+
 - [ ] Define the scene, target devices, aspect ratios, normal defaults and what
       should remain interesting during long unattended viewing.
 - [ ] Start from the [editable baseline](../../wflevels/baseline/README.md) or

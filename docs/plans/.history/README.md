@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-21](https://github.com/wbniv/WorldFoundry/commit/ec6ce7656) | Show illustrated About pages for 24 Clocks and 14 Aquarium levels |
 | [2026-12-21](https://github.com/wbniv/WorldFoundry/commit/1b949a168) | Drive Shackleton’s Earth, Sun and star field from UTC at Connecting Ridge |
 | [2026-12-21](https://github.com/wbniv/WorldFoundry/commit/7b353cfdb) | Document POSE authoring, catalog 33 rigging candidates and plan the Shackleton astronaut replacement |
 | [2026-12-21](https://github.com/wbniv/WorldFoundry/commit/6ef2aa0a4) | Build a seven-species Crabs shoreline with shared rigs and seeded group placement |
@@ -169,6 +170,11 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+ec6ce7656	author	Will Norris
+ec6ce7656	added	1
+ec6ce7656	deleted	1
+ec6ce7656	files	1
+ec6ce7656	body	Share descriptions, engine credits and techniques across TV and touch. Include Crabs and Seahorse Grid in Aquarium alongside their standalone screensavers, expand the shoreline and fix the blue crab’s shell binding.
 1b949a168	author	Will Norris
 1b949a168	added	1
 1b949a168	deleted	0

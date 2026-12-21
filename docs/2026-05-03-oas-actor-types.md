@@ -60,6 +60,11 @@ Sections sorted alphabetically by class name.
 
 **Likely uses for arcade ports:** Generic trigger zone for level progression (Q✱bert level transitions, Pac-Man pellet-pickup zones, Space Invaders wave boundaries).
 
+**Placement authoring.** The [Crabs generator](../wflevels/crabs/placement.py)
+also reads ActBox and ActBoxOR mesh bounds from a dedicated Blender file.
+The [area placement guide](howto/area-placement.md) explains its custom
+properties. These volumes supply geometry at export and never update as triggers.
+
 ### `Activation Box Object Reference` — Mailbox-triggered camera switcher
 
 **Source:** `actboxor.oas`

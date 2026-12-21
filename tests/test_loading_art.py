@@ -142,12 +142,17 @@ def test_clock_title_is_concept_art_not_an_engine_capture(level):
     assert per_level_art()[level] == f"docs/plans/2026-12-17-aquarium-title-concept-art/art/{level}.png"
 
 
+def test_standalone_crabs_shares_the_aquarium_painting():
+    member = "assets/loading/crabs.png"
+    assert check.ASSETS["crabs"][member] == check.ASSETS["aquarium"][member]
+
+
 def test_title_hold_times():
     res = ROOT / "android/screensaver/src"
     def hold(flavor):
         text = (res / flavor / "res/values/loading.xml").read_text()
         return int(re.search(r'name="loading_title_min_ms">(\d+)<', text).group(1))
-    assert (hold("aquarium"), hold("clocks"), hold("main")) == (2000, 2000, 0)
+    assert (hold("aquarium"), hold("clocks"), hold("crabs"), hold("main")) == (2000, 2000, 2000, 0)
 
 
 def test_indicator_styles_are_keyed_by_level():

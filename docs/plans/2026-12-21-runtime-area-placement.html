@@ -1,0 +1,811 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Runtime area placement · World Foundry</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: #101c25;
+      color: #e0ebe9;
+      max-width: 1180px;
+      margin: auto;
+      padding: 3vw 4vw 8vw;
+      font: 17px/1.55 system-ui;
+    }
+    h1,
+    h2,
+    h3 {
+      font: normal 40px/1.12 Georgia;
+      color: #fff2cc;
+      margin: 20px 0;
+    }
+    h1 {
+      font-size: clamp(40px, 6vw, 75px);
+    }
+    h3 {
+      font-size: 26px;
+    }
+    a,
+    b,
+    strong,
+    summary {
+      color: #f5ce88;
+    }
+    p,
+    li {
+      max-width: 84ch;
+    }
+    section {
+      border-top: 1px solid #3d5459;
+      margin-top: 30px;
+      padding-top: 18px;
+    }
+    small {
+      color: #8cdcc7;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+    }
+    article {
+      background: #192f3a;
+      padding: 18px;
+      border-radius: 12px;
+    }
+    .demo {
+      display: grid;
+      grid-template-columns: minmax(0, 2.3fr) 1fr;
+      gap: 16px;
+    }
+    svg {
+      display: block;
+      width: 100%;
+      background: #0c1920;
+      border-radius: 10px;
+    }
+    label,
+    output {
+      display: block;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: #90e4c5;
+    }
+    button,
+    select,
+    input[type="number"] {
+      font: inherit;
+      color: #edf8ee;
+      background: #23414e;
+      border: 1px solid #699397;
+      border-radius: 6px;
+      padding: 4px 9px;
+    }
+    button,
+    summary {
+      cursor: pointer;
+    }
+    button:hover {
+      background: #386070;
+    }
+    input[type="number"] {
+      width: 100px;
+    }
+    .controls > * {
+      margin-bottom: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th,
+    td {
+      text-align: left;
+      vertical-align: top;
+      padding: 10px;
+      border-bottom: 1px solid #3a5359;
+    }
+    th {
+      color: #ffd48e;
+    }
+    code {
+      color: #aceaed;
+      overflow-wrap: anywhere;
+    }
+    pre {
+      white-space: pre-wrap;
+      padding: 16px;
+      background: #0c1920;
+      border-radius: 10px;
+    }
+    #result {
+      font-variant-numeric: tabular-nums;
+      font-size: 18px;
+    }
+    #tip {
+      font-size: 15px;
+      color: #b1c9cf;
+    }
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .flow b {
+      display: block;
+      margin-bottom: 8px;
+    }
+    @media (max-width: 780px) {
+      .demo,
+      .flow {
+        grid-template-columns: 1fr;
+      }
+      body {
+        font-size: 15px;
+      }
+      td,
+      th {
+        padding: 5px;
+        overflow-wrap: anywhere;
+      }
+      table {
+        table-layout: fixed;
+      }
+    }
+  </style>
+  <small>World Foundry · Design proposal · 21 December 2026</small>
+  <h1>Runtime area placement</h1>
+  <p>
+    <strong
+      >Give the level a planting area and a set of actors. Let it choose their
+      homes when the scene starts.</strong
+    >
+    Each visit can look different. A saved seed brings back exactly the same
+    arrangement for testing. Once placed, flowers can sway, crabs can walk away
+    from their burrows and the camera can move without disturbing the layout.
+  </p>
+  <p>
+    Crabs now runs a level-owned sampler with existing zForth operations.
+    Its three patches and pooled actors provide a working reference.
+    A shared native sampler remains an optional extension. Keep the boundaries and maximum population in the level. Rebuild
+    positions only when placement inputs change. Start with a single flat patch
+    and a fixed actor pool. The engine feature described here needs approval.
+    The interactive study below runs entirely in this page.
+  </p>
+  <section>
+    <small>01 · Try it</small>
+    <h2>Two shapes, two operations</h2>
+    <p>
+      Choose a rectangle or a circle. Mark it <b>Include</b> to allow homes or
+      <b>Exclude</b> to keep space clear. A patch can have several of each.
+      The entire group must fit within any one Include and avoid every Exclude.
+      Exclusions take priority in overlaps. The same patch shares one pool and
+      spacing check, even where its areas overlap.
+    </p>
+    <table>
+      <tr><th>Shape</th><th>Dimensions in local XY</th><th>Include</th><th>Exclude</th></tr>
+      <tr><td>Rectangle</td><td>Centre, width and depth along the local axes</td><td>Beach or flower bed</td><td>Path or building</td></tr>
+      <tr><td>Circle</td><td>Centre and radius</td><td>Colony or flower cluster</td><td>Rock or tree trunk</td></tr>
+    </table>
+    <h2>One patch, many visits</h2>
+    <article class="demo">
+      <div>
+        <svg
+          id="map"
+          viewBox="-45 -40 1090 630"
+          aria-label="Top view of a ten metre planting patch"
+        ></svg>
+        <p id="result" aria-live="polite"></p>
+        <div id="tip">
+          Gold outlines mark included areas. Coral marks exclusions.
+          Mint disks show group footprints and arrows show heading.
+          Switch either shape to see how many of the 48 groups fit.
+        </div>
+      </div>
+      <div class="controls">
+        <label>Include
+          <select id="include">
+            <option value="rect">Rectangle</option>
+            <option value="circle">Circle</option>
+            <option value="both">Both</option>
+          </select>
+        </label>
+        <label>Exclude
+          <select id="exclude">
+            <option value="both">Both</option>
+            <option value="rect">Rectangle</option>
+            <option value="circle">Circle</option>
+            <option value="none">None</option>
+          </select>
+        </label>
+        <label
+          >Group
+          <select id="kind">
+            <option>Bell stem</option>
+            <option>Bank trio</option>
+            <option>Burrow + crab</option>
+          </select></label
+        >
+        <label
+          >Seed <input type="number" id="seed" min="1" max="65535" value="1" />
+          <button id="next">Next</button></label
+        >
+        <label
+          >Groups <b id="nc"></b
+          ><input type="range" id="count" min="0" max="48" value="12"
+        /></label>
+        <label
+          >Footprint radius <b id="rc"></b
+          ><input type="range" id="radius" min="15" max="100" value="45"
+        /></label>
+        <label
+          >Gap <b id="gc"></b
+          ><input type="range" id="gap" min="0" max="80" value="25"
+        /></label>
+        <label
+          ><input id="debug" type="checkbox" /> Show rejected samples</label
+        >
+        <button id="crowd">Overfill</button> <button id="reset">Reset</button>
+      </div>
+    </article>
+    <details>
+      <summary>Inspect accepted groups and their stable indices</summary>
+      <div id="rows"></div>
+    </details>
+    <p>
+      Raise the count, then lower it. The first groups stay put. Increase the
+      gap to see the capacity drop. Change the seed for a fresh layout. The
+      group selector loads illustrative footprints. Choosing the actual radius
+      is an authoring decision. The demo always computes the maximum list and
+      displays its requested prefix.
+    </p>
+  </section>
+  <section>
+    <small>02 · Current behaviour</small>
+    <h2>What moves into the engine?</h2>
+    <p>
+      Today <a href="../../wflevels/scatter.py">scatter.py</a> returns XY
+      positions and headings to the generator.
+      <a href="../../wflevels/crabs/generate.py">Crabs exports</a> three sets of
+      combined scenery and diagnostic guides. Its
+      <a href="../../wflevels/crabs/director.py">director</a> selects a set and
+      reads matching home coordinates compiled into its script. Pooled mode reuses those sites with separate actors.
+      Runtime mode generates new sites from a seed without rebuilding.
+      The browser demo uses a separate illustrative random stream.
+    </p>
+    <table>
+      <tr>
+        <th>Approach</th>
+        <th>Good fit</th>
+        <th>Cost or limit</th>
+      </tr>
+      <tr>
+        <td>Existing baked layouts</td>
+        <td>
+          Hand-reviewed landmarks, lightmapped geometry and static scenery.
+        </td>
+        <td>
+          Every new arrangement needs authored data. Combined meshes can be
+          cheap to draw.
+        </td>
+      </tr>
+      <tr>
+        <td>Level-only trial</td>
+        <td>
+          Export a long accepted list and show a prefix using the existing actor
+          mailboxes. Test moving, hiding and reusing groups.
+        </td>
+        <td>
+          Restricted to exported sites. Cannot validate arbitrary new spacing or
+          exclusions with prefix selection alone.
+        </td>
+      </tr>
+      <tr>
+        <td><b>Runtime sampler</b></td>
+        <td>
+          Fresh seeds, adjustable footprints, variable populations and
+          repeatable rerolls.
+        </td>
+        <td>
+          Requires native implementation and bindings. Individual actors can
+          increase update and draw costs. Measure before replacing combined
+          scenery.
+        </td>
+      </tr>
+    </table>
+    <p>
+      Keep Python as the authoring and test tool. Carry the shape, constraints
+      and prototype references into the level. Use the ordinary renderer on
+      desktop, Android, Web and Metal. No renderer change is proposed for the
+      first milestone.
+    </p>
+  </section>
+  <section>
+    <small>03 · Lifecycle</small>
+    <h2>Build once, move only when needed</h2>
+    <div class="flow">
+      <article>
+        <b>1 · Author</b>Mark rectangles and circles as Include or Exclude. Group each plant
+        or burrow around one pivot. Size its disk for the largest rotation,
+        scale and sway.
+      </article>
+      <article>
+        <b>2 · Prepare</b>At level load, validate bounds, bind existing actor
+        IDs and allocate fixed-capacity site lists. Store the selected seed.
+      </article>
+      <article>
+        <b>3 · Solve</b>Generate candidates in stable order. Test edge
+        clearance, exclusions and neighbours. Cache accepted transforms and
+        a small rejection sample.
+      </article>
+      <article>
+        <b>4 · Publish</b>Apply the new homes together on a simulation boundary.
+        Hide surplus actors in bounds. Let animation run relative to each home.
+      </article>
+    </div>
+    <h3>What the level owns</h3>
+    <p>
+      Each patch has a stable numeric ID, a local origin and axes, a list of
+      areas and group families in priority order. Each area stores its shape,
+      operation, centre and dimensions. Sample once over the enclosing bounds
+      of the Include areas. Reject candidates outside all of them. A
+      family has a stable ID, footprint radius, minimum gap, maximum count and a
+      list of actor groups. Each member stores a local offset and orientation. A
+      site is a home transform plus a group index. Rotate offsets with the
+      group. Use one transform for a clump of flowers or the crab, burrow and
+      food leaf.
+    </p>
+    <p>
+      Start with flat local XY patches at an authored Z. Keep arbitrary polygons
+      and support callbacks in the offline Python tools. Terrain projection,
+      collision queries, actor creation and GPU instancing are outside the first
+      milestone.
+    </p>
+    <h3>Proposed script contract</h3>
+    <p>
+      These illustrative operations are new. For the prototype the level
+      generator can emit bounded registration calls into the director’s
+      initialization code. This avoids a new asset format while the data model
+      is under review.
+    </p>
+    <pre><code>Register patch and family definitions once at level start
+Request layout using patch ID, seed, gap and revision
+Advance pending work within the level update budget
+Read status, accepted count and attempted count
+For each active group, read home X, Y, Z and heading
+Commit the complete revision before the next render
+Release patch state at level unload</code></pre>
+    <p>
+      The native service owns sampling and cached transforms. The director owns
+      actor references, visibility, behaviour and home-relative motion. Return
+      positions in world metres and heading in turns at the script boundary.
+      Convert the existing Python radians once. Use a status enum and count so
+      that zero requested, capacity reached, sampling exhausted and invalid
+      input are distinguishable.
+    </p>
+    <p>
+      Use predeclared, noncolliding, movable platform actors with room-safe
+      starting locations for the first trial. Validate position and rotation
+      mailbox writes, visibility, shared mesh references and room membership. An
+      invisible actor can still cost simulation time. Skip its activity script
+      and keep it inside the room. A level designer can assemble one small
+      shared mesh per bank trio instead of allocating a separate actor per
+      petal.
+    </p>
+  </section>
+  <section>
+    <small>04 · Determinism</small>
+    <h2>What has to stay the same?</h2>
+    <p>
+      Use centimetre coordinates in the first prototype. Derive an independent
+      random stream from the level seed, patch ID and family ID. Freeze the
+      stream algorithm and acceptance rules with versioned test vectors. Use
+      fixed-width integer draws for X, Y and heading on every attempt, including
+      rejections. Keep colour and animation on independent streams.
+    </p>
+    <p>
+      The browser example uses a 31-bit multiplicative generator with multiplier
+      16,807 and modulus 2,147,483,647. It mixes the seed with patch 17 and a
+      family ID before the first draw. The candidate grid includes both ends of
+      the bounding box. This is a proposed sequence. Python currently uses
+      <code>Random(f"{seed}:{patch}")</code> and draws a heading only on
+      acceptance. Preserve existing art-directed seeds as explicit reference
+      layouts where needed. For new layouts, implement the specified stream in
+      the tools and native code and compare every accepted site.
+    </p>
+    <ol>
+      <li>
+        Require at least one Include. Reject unknown operations or shapes,
+        nonpositive dimensions, negative gaps, non-finite inputs, duplicate
+        IDs and out-of-room bounds before sampling. Define nonzero radii for
+        physical groups. Bound coordinate magnitudes and verify intermediate
+        products fit their integer types.
+      </li>
+      <li>
+        For a group disk of radius <code>r</code> and an area circle of
+        radius <code>R</code>, Include requires centre distance plus
+        <code>r</code> to be at most <code>R</code>. Exclude requires
+        centre distance of at least <code>R + r</code>.
+      </li>
+      <li>
+        For a rectangle, Include requires the centre to be inside with
+        clearance of at least <code>r</code> to every edge. For Exclude,
+        clamp the centre to the rectangle. The distance to that closest
+        point must be at least <code>r</code>. This also handles corners.
+        Accept exact tangency for both shapes. Use squared distances.
+      </li>
+      <li>
+        For neighbours require
+        <code>distance ≥ r_a + r_b + max(gap_a, gap_b)</code>. A shared
+        occupancy list covers overlapping patches. Use fixed priority and then
+        ID order. Start with a direct scan and add a spatial grid only if
+        profiling warrants it.
+      </li>
+      <li>
+        Stop at the declared family capacity or 1,500 attempts per family and
+        patch. Return the achieved count. Never reduce clearance to meet a
+        count. Keep the first 20 rejected points and a histogram by reason for
+        diagnostics.
+      </li>
+    </ol>
+    <p>
+      Reserve every family’s full list so increasing one count cannot displace
+      another. At low density this deliberately leaves gaps. Solve independent
+      patches separately. Rebuild all affected families together when
+      overlapping reservations change.
+    </p>
+  </section>
+  <section>
+    <small>05 · Live settings</small>
+    <h2>Changes while the clock runs</h2>
+    <table>
+      <tr>
+        <th>Control</th>
+        <th>Trial default</th>
+        <th>Action</th>
+      </tr>
+      <tr>
+        <td>Placement</td>
+        <td>Authored</td>
+        <td>
+          Compare Authored, Pooled and Runtime in one build.
+          Keep existing level defaults until acceptance.
+        </td>
+      </tr>
+      <tr>
+        <td>Seed</td>
+        <td>1 · fixed</td>
+        <td>
+          Expose 1–65,535. A new seed requests a replacement layout. Optional
+          “new on entry” chooses once per real level start and logs the
+          effective seed. Resume keeps it.
+        </td>
+      </tr>
+      <tr>
+        <td>Population per family</td>
+        <td>Current level count</td>
+        <td>
+          Show or hide the corresponding prefix immediately. Increasing beyond
+          the accepted count displays the shortfall.
+        </td>
+      </tr>
+      <tr>
+        <td>Spacing</td>
+        <td>Authored gap</td>
+        <td>
+          Coalesce slider changes and resample when settled. Retire obsolete
+          requests by revision.
+        </td>
+      </tr>
+      <tr>
+        <td>Palette and sway</td>
+        <td>Original colours and motion</td>
+        <td>
+          Update appearance and motion independently. Reuse the existing RGB
+          mailboxes where up to three solid material slots vary. Preserve
+          texture, emission and shader bindings.
+        </td>
+      </tr>
+      <tr>
+        <td>Scatter preview</td>
+        <td>Off</td>
+        <td>
+          Show boundaries, reserved disks, accepted sites, rejected samples,
+          effective seed, attempts and shortfall. Reuse pooled diagnostic
+          markers for the trial.
+        </td>
+      </tr>
+    </table>
+    <p>
+      Keep a pending list separate from the active one. Begin with a provisional
+      cap of 64 candidates per update across the level and measure worst-case
+      cost. Yield within expensive neighbour scans if needed. Publish only a
+      complete revision. Keep the previous layout on validation failure. On a
+      first-load failure use the authored scene. For a valid partial result
+      publish only the accepted groups. At zero count, hide all members
+      including associated lights.
+    </p>
+    <p>
+      Use immediate replacement in the editor. During playback defer a requested
+      reroll to a safe transition, such as the next level entry or a camera cut.
+      A continuous tour needs an explicit transition or per-group fade. Keep a
+      feeding crab attached to its original burrow until the action ends. Never
+      reshuffle on a frame tick, settings menu open, camera change or GPU
+      surface recreation.
+    </p>
+  </section>
+  <section>
+    <small>06 · First applications</small>
+    <h2>Start with the bells</h2>
+    <p>
+      <b>Færy Garden.</b> Start with one dry patch and a pool of bell stems.
+      Verify the original eight, the proposed 24 and the maximum 48 in the full
+      garden. Plant bank trios next, then decorative hour blooms and paired
+      lilies. Protect all sixteen house sites, door sightlines, landing points
+      and the camera corridor. Keep the twelve clock anchors fixed. Leave the
+      bridge, crown and wreath attached to their authored surfaces until support
+      projection is verified. See the
+      <a href="2026-12-21-faery-garden-review/index.html#scatter"
+        >garden distribution study</a
+      >.
+    </p>
+    <p>
+      <b>Crabs.</b> Start with rectangular areas for shells, mud and forest.
+      Exclude the ghost route with a rectangle and the forest rock with a
+      circle. Crabs uses reusable shell pairs and burrow groups.
+      Two mud residents and eight forest residents follow the sampled sites. A missing site hides its entire group and skips its
+      behaviour. Keep feeding targets, camera subjects and the lead crab’s leaf
+      consistent. A hero camera falls back to Wide if its subject has no site.
+    </p>
+    <h3>Implementation and sign-off</h3>
+    <ol>
+      <li>
+        <b>Level-only baseline.</b> Capture the current scene and a pooled,
+        precomputed equivalent. Verify actor motion, original materials and CPU
+        cost. Keep the same camera and clock.
+      </li>
+      <li>
+        <b>Native desktop trial, subject to approval.</b> Add a level-owned
+        sampler, registration and query bindings, bounded work scheduling,
+        diagnostics and cleanup. Test it first without graphics. Verify desktop
+        placement and repeated unloads before other platforms.
+      </li>
+      <li>
+        <b>Device parity.</b> Compare ordered integer transforms, rejection
+        totals and group IDs on desktop, Android, Web and Apple builds. Exercise
+        both shapes in both roles, overlaps, corners, tangencies, empty and overfull
+        requests, rapid edits, resume, rotation and cancellation.
+      </li>
+      <li>
+        <b>Performance gate.</b> Show FPS and capture three ten-second windows
+        after 20 seconds of warm-up at fixed camera, lighting and density. Also
+        capture startup and a live reroll separately. Compare authored, pooled
+        precomputed and runtime modes. Record settings, effective seed, active
+        actors, update counts, memory, draw calls and package size. Verify
+        steady frames perform zero sampling. Measure on Cast1 and Cast2 before
+        setting production caps.
+      </li>
+    </ol>
+    <p>
+      Ship the runtime option only after it preserves the original visual
+      baseline, produces repeatable results across targets and meets the agreed
+      device budget. Keep static groups baked where the actor overhead outweighs
+      the value of new layouts.
+    </p>
+    <p>
+      <a href="../howto/area-placement.md">Area placement HOWTO</a> ·
+      <a href="2026-12-21-crabs.md">Crabs plan</a> ·
+      <a href="../../wflevels/clock_common/model_colors.py"
+        >Actor colour helper</a
+      >
+    </p>
+  </section>
+  <script>
+    const el = (id) => document.getElementById(id);
+    // Local centimetres. The renderer and sampler read the same records.
+    function areasFor(include, exclude) {
+      const areas = [];
+      if (include !== "circle")
+        areas.push({op: "include", shape: "rect", x: 500, y: 275, w: 1000,
+                    d: include === "both" ? 300 : 550});
+      if (include !== "rect")
+        areas.push({op: "include", shape: "circle", x: 500, y: 275, r: 275});
+      if (exclude === "both" || exclude === "rect")
+        areas.push({op: "exclude", shape: "rect", x: 625, y: 275, w: 80, d: 550});
+      if (exclude === "both" || exclude === "circle")
+        areas.push({op: "exclude", shape: "circle", x: 380, y: 250, r: 73});
+      return areas;
+    }
+    function passes(area, x, y, r) {
+      const include = area.op === "include";
+      const dx = Math.abs(x - area.x), dy = Math.abs(y - area.y);
+      if (area.shape === "circle") {
+        const dist2 = dx * dx + dy * dy;
+        return include
+          ? r <= area.r && dist2 <= (area.r - r) ** 2
+          : dist2 >= (area.r + r) ** 2;
+      }
+      const u = dx - area.w / 2, v = dy - area.d / 2;
+      return include
+        ? u <= -r && v <= -r
+        : Math.max(0, u) ** 2 + Math.max(0, v) ** 2 >= r ** 2;
+    }
+    function drawArea(area) {
+      const style = area.op === "include"
+        ? 'fill="#1e4745" stroke="#ffc87a"'
+        : 'fill="#743e43" stroke="#ff967f"';
+      return area.shape === "circle"
+        ? `<circle cx="${area.x}" cy="${area.y}" r="${area.r}" ${style} stroke-width="3"/>`
+        : `<rect x="${area.x-area.w/2}" y="${area.y-area.d/2}" width="${area.w}" height="${area.d}" ${style} stroke-width="3"/>`;
+    }
+    let cache;
+    function solve(seed, kind, r, gap, areas) {
+      const includes = areas.filter(a => a.op === "include");
+      const excludes = areas.filter(a => a.op === "exclude");
+      const halfWidth = Math.max(...includes.map(a => a.r || a.w / 2));
+      const halfDepth = Math.max(...includes.map(a => a.r || a.d / 2));
+      let state =
+        1 + ((seed * 48271 + 17 * 1009 + (kind + 1) * 97) % 2147483646);
+      function draw(n) {
+        state = (state * 16807) % 2147483647;
+        return Math.floor((state * n) / 2147483647);
+      }
+      const accepted = [],
+        bad = [];
+      let tries = 0;
+      while (tries < 1500 && accepted.length < 48) {
+        tries++;
+        const x = 500 - halfWidth + draw(2 * halfWidth + 1),
+          y = 275 - halfDepth + draw(2 * halfDepth + 1),
+          angle = draw(65536);
+        if (
+          !includes.some(a => passes(a, x, y, r)) ||
+          !excludes.every(a => passes(a, x, y, r)) ||
+          accepted.some(
+            (p) => (p.x - x) ** 2 + (p.y - y) ** 2 < (2 * r + gap) ** 2,
+          )
+        ) {
+          if (bad.length < 20) bad.push([x, y]);
+          continue;
+        }
+        accepted.push({ x, y, angle });
+      }
+      return { accepted, bad, tries };
+    }
+    function render() {
+      const seed = Math.min(
+          65535,
+          Math.max(1, Math.trunc(+el("seed").value || 1)),
+        ),
+        kind = el("kind").selectedIndex;
+      const r = +el("radius").value,
+        gap = +el("gap").value,
+        n = +el("count").value;
+      const include = el("include").value, exclude = el("exclude").value;
+      const areas = areasFor(include, exclude);
+      const key = [seed, kind, r, gap, include, exclude].join(".");
+      if (cache?.key !== key) cache = { key, ...solve(seed, kind, r, gap, areas) };
+      const active = cache.accepted.slice(0, n);
+      el("nc").textContent = n;
+      el("rc").textContent = (r / 100).toFixed(2) + " m";
+      el("gc").textContent = (gap / 100).toFixed(2) + " m";
+      let svg = '<g transform="translate(0 550) scale(1 -1)">' +
+        areas.map(drawArea).join("");
+      active.forEach(({ x, y, angle }, i) => {
+        svg +=
+          '<g transform="translate(' +
+          x +
+          " " +
+          y +
+          ')"><circle r="' +
+          r +
+          '" fill="#31665e" stroke="#96f6cc" stroke-width="2"/><g transform="rotate(' +
+          (angle * 360) / 65536 +
+          ") scale(" +
+          r / 50 +
+          ')"><path stroke="white" stroke-width="3" fill="none" d="M0 0H43L35 7M43 0L35 -7"/>';
+        if (kind === 2)
+          svg +=
+            '<ellipse rx="19" ry="12" fill="#fa8561"/><path d="M-6 0L-23 19M-6 0L-23 -19M6 0L18 18M6 0L18 -18" stroke="#ff976b" stroke-width="5"/>';
+        else
+          for (const [dx, dy] of kind
+            ? [
+                [0, 15],
+                [-13, -9],
+                [13, -9],
+              ]
+            : [[0, 0]])
+            svg +=
+              '<circle cx="' +
+              dx +
+              '" cy="' +
+              dy +
+              '" r="' +
+              (kind ? 11 : 17) +
+              '" fill="' +
+              (kind ? "#ff9abb" : "#c4affe") +
+              '"/><circle cx="' +
+              dx +
+              '" cy="' +
+              dy +
+              '" r="5" fill="#ffe395"/>';
+        svg += "</g></g>";
+      });
+      if (el("debug").checked)
+        for (const [x, y] of cache.bad)
+          svg +=
+            '<path stroke="#ff6868" stroke-width="4" transform="translate(' +
+            x +
+            " " +
+            y +
+            ')" d="M-8 -8L8 8M8 -8L-8 8"/>';
+      el("map").innerHTML =
+        svg +
+        '</g><path stroke="#fff" stroke-width="3" d="M0 570H100"/><text x="110" y="577" font-size="23" fill="white">1 m</text>';
+      el("result").textContent =
+        active.length +
+        " of " +
+        n +
+        " groups visible · " +
+        cache.accepted.length +
+        " cached · " +
+        cache.tries +
+        " attempts" +
+        (n > active.length ? " · short by " + (n - active.length) : "");
+      el("rows").innerHTML =
+        "<table><tr><th>Index</th><th>X (m)</th><th>Y (m)</th><th>Heading</th></tr>" +
+        active
+          .map(
+            ({ x, y, angle }, i) =>
+              "<tr><td>" +
+              i +
+              "</td><td>" +
+              x / 100 +
+              "</td><td>" +
+              y / 100 +
+              "</td><td>" +
+              ((angle * 360) / 65536).toFixed(2) +
+              "°</td></tr>",
+          )
+          .join("") +
+        "</table>";
+    }
+    for (const id of ["include", "exclude", "kind", "seed", "count", "gap", "radius", "debug"])
+      el(id).oninput = render;
+    el("seed").onchange = () => {
+      el("seed").value = Math.min(
+        65535,
+        Math.max(1, Math.trunc(+el("seed").value || 1)),
+      );
+      render();
+    };
+    el("kind").onchange = () => {
+      el("radius").value = [45, 60, 69][el("kind").selectedIndex];
+      render();
+    };
+    el("next").onclick = () => {
+      el("seed").value = (+el("seed").value % 65535) + 1;
+      render();
+    };
+    el("crowd").onclick = () => {
+      el("count").value = 48;
+      el("radius").value = 85;
+      el("gap").value = 55;
+      el("debug").checked = true;
+      render();
+    };
+    el("reset").onclick = () => {
+      el("include").value = "rect";
+      el("exclude").value = "both";
+      el("kind").selectedIndex = 0;
+      el("seed").value = 1;
+      el("count").value = 12;
+      el("radius").value = 45;
+      el("gap").value = 25;
+      el("debug").checked = false;
+      render();
+    };
+    render();
+  </script>
+</html>

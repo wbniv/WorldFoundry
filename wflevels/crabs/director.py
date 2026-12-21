@@ -3,6 +3,8 @@
 from math import atan2, hypot, tau
 from pathlib import Path
 
+import placement
+
 HEROES = ("Fiddler", "Ghost", "Bubbler", "Blue", "Spider", "Decorator", "Red0")
 DISTANCES = (3.3, 3.25, 2.5, 3.6, 5.7, 3.6, 3.0)
 SETTINGS = (
@@ -14,6 +16,12 @@ SETTINGS = (
     "Feeding morph",
     "Algae wave",
     "Animated reds",
+    "Rig updates",
+    "Crab meshes",
+    "Shore dressing",
+    "Water layers",
+    "Placement", "Seed mode", "Seed", "Shell pairs", "Mud residents", "Forest residents", "Minimum gap",
+
 )
 
 
@@ -81,7 +89,7 @@ def poses(kind, bones):
     return "\n".join(lines)
 
 
-def director_script(indices, fields, cast, layouts, eye, pellet_heights):
+def director_script(indices, fields, cast, layouts, eye, pellet_heights, patches):
     code = (Path(__file__).parent / "movement.fth").read_text()
     code += f": option-c swap {indices['CrabSettings']} swap property@ if nip else drop then ;\n"
     # One compiled word per distinct pose. No dictionary growth with the size of the red colony.
@@ -93,28 +101,35 @@ def director_script(indices, fields, cast, layouts, eye, pellet_heights):
             words[body] = name
             code += f": {name}\n{body} ;\n"
         spec["word"] = words[body]
+    code += placement.sampler(patches)
     tick = []
-    for i, (field, default) in enumerate(zip(SETTINGS, (8, 0, 0, 1, 1, 1, 1, 8))):
-        tick.append(f"{fields[field]} {default} option-c {300 + i} putc")
+    # Visibility controls use the free range immediately after the pellet mailboxes.
+    for field, default, mailbox in zip(SETTINGS, (8, 0, 0, 1, 1, 1, 1, 8, 1, 1, 1, 1, 0, 0, 1, 14, 2, 8, 6),
+                                       (*range(300, 308), *range(273, 284)), strict=True):
+        tick.append(f"{fields[field]} {default} option-c {mailbox} putc")
+    tick.extend(placement.pool(indices, layouts))
     tick.append("input-crabs tour-camera")
-    for i in range(3):
-        tick.append(f"301 getc {i} = if 1 else 0 then dup {220 + i} putc 302 getc * {223 + i} putc")
-
-    def sites(tag, i):
-        return " ".join(f"{s.x:.5f} {s.y:.5f}" for s in (layout[tag][i] for layout in layouts)) + " placed"
+    # Missing central residents cancel their shot and leave the camera wide.
+    for subject, active in ((1, 650), (7, 652)):
+        tick.append(f"{active} getc 0 = if 380 getc {subject} = if 0 380 putc then "
+                    f"312 getc {subject} = if 0 313 putc then then")
 
     for i, (name, spec) in enumerate(cast.items()):
         kind = spec["kind"]
         idx = indices[name]
+        grouped = name in ("Fiddler", "Female") or kind == "Red"
+        if grouped:
+            group = 2 + int(name[3:]) if kind == "Red" else i
+            tick.append(f"{650+group} getc if")
         size = spec["size"]
         tick.append(f"ct {(0.48 + i * 0.031):.4f} * {i * 0.153:.4f} + 360 putc")
         if name in ("Nursery", "NurseryMate"):
             tick.append(f"{spec['pos'][0]} 1.83 0 home ct .14 * sin-rev .09 * dup {size} / feet cx + 320 putc")
         elif kind in ("Fiddler", "Female"):
-            tick.append(sites("mud", i) + f" 0 home ct .19 * sin-rev .14 * dup {size} / feet cx + 320 putc")
+            tick.append(f"{442+3*i} getc {443+3*i} getc 0 home ct .19 * sin-rev .14 * dup {size} / feet cx + 320 putc")
         elif kind == "Red":
             j = int(name[3:])
-            tick.append(sites("forest", j) + " 0 home")
+            tick.append(f"{448+3*j} getc {449+3*j} getc 0 home")
             tick.append(
                 f"ct 34 / {j * 0.008:.4f} + part .12 - 1.85 * limit .5 * sin-rev dup 1.42 * cx + 320 putc .50 * cy swap - 321 putc"
             )
@@ -150,11 +165,11 @@ def director_script(indices, fields, cast, layouts, eye, pellet_heights):
         if name in HEROES:
             k = HEROES.index(name)
             tick.append(f"{k + 1} {DISTANCES[k]} look-here")
-        if kind == "Red":
-            tick.append(f"307 getc {j} > if")
+        tick.append(f"273 getc 0 <> 307 getc {j} > & if" if kind == "Red" else "273 getc if")
         n = 10 + len(spec["bones"]) * 3 + 2 * (kind == "Decorator")
         tick.append(f"{spec['word']} 700 {n} 8 {idx} deform-block {800 + i} putc")
-        if kind == "Red":
+        tick.append("then")
+        if grouped:
             tick.append("then")
         if kind == "Blue":
             # Clear channels the alternate joint order wrote, including both rear paddles.

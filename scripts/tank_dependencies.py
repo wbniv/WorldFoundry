@@ -314,7 +314,8 @@ def _dependencies(tank: str, common: Path = COMMON) -> list[Path]:
         return aquarium_family_dependencies(tank, common.parent)
     if tank == "crabs":
         directory = common.parent / "crabs"
-        return [common.parent / "scatter.py", *directory.glob("*.py"), directory / "movement.fth",
+        return [common.parent / "scatter.py", *directory.glob("*.py"), directory / "movement.fth", directory / "placement.fth",
+                directory / "placement.blend",
                 directory / "crabs-standalone.iff.txt", directory / "build.sh", directory / "aquarium.sh"]
     if tank == "aquarium_blue_shrimp":
         return shrimp_dependencies(common.parent / tank)

@@ -1,6 +1,7 @@
 """Export Crabs as a World Foundry standalone level."""
 
 import json
+import os
 import subprocess
 import sys
 from math import cos, pi, sin
@@ -12,6 +13,7 @@ from mathutils import Vector
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path[:0] = [str(HERE), str(HERE.parent), str(ROOT / "wftools")]
+import placement  # noqa
 import shore  # noqa: E402
 import wf_blender  # noqa: E402
 import wf_core  # noqa: E402
@@ -106,6 +108,7 @@ def bind(obj, m):
 
 
 def generate(out):
+    patches = placement.load_patches(os.environ.get("CRABS_PLACEMENT", "blender"))
     bpy.ops.wm.read_factory_settings(use_empty=True)
     wf_blender.register()
     eye = (0, -5.65, 8.85)
@@ -150,7 +153,7 @@ def generate(out):
     )
     fields = {f["key"]: f["index"] for f in catalog["fields"] if f["width"]}
     place("Shore", shore.shore())
-    place("Garden", shore.dressing())
+    place("Garden", shore.dressing(), **{"Visibility Mailbox": 275})
     layouts = []
     for i in range(3):
         sites, decor, guide = shore.layout(i + 1)
@@ -162,7 +165,12 @@ def generate(out):
     def resident(kind, size, x, y, z=0, name=None):
         name = name or kind
         m = crab(kind, size)
-        obj = place(name, m, (x, y, z))
+        visible = 274
+        if name in ("Fiddler", "Female"):
+            visible = 640 + int(name == "Female")
+        elif kind == "Red":
+            visible = 642 + int(name[3:])
+        obj = place(name, m, (x, y, z), **{"Visibility Mailbox": visible})
         if name != kind:
             obj["wf_Mesh Name"] = kind.lower() + ".iff"
         bones = bind(obj, m)
@@ -207,20 +215,47 @@ def generate(out):
         ("Glints", shore.glints(56), .57), ("Ripples", shore.glints(82), .38),
         ("Caustics", shore.caustics(), .26),
     ):
-        water = place(name, geometry)
+        water = place(name, geometry, **{"Visibility Mailbox": 276})
         water.data.materials[0]["wf_opacity"] = opacity
     shade = Mesh()
     shade.ball((0, 0, 0), (.59, .36, .008), "063459", 14, 3)
     for name in ("BlueShade", "CoveShade"):
         shadow = place(name, shade, **{"Mesh Name": "swimmer_shadow.iff"})
         shadow.data.materials[0]["wf_opacity"] = .36
+    # Use the same authored bounds for the preview and the runtime sampler.
+    guide = Mesh()
+    for _, _, _, includes, excludes in patches:
+        for areas, colour in ((includes, "ffdf75"), (excludes, "fe534f")):
+            for x, y, *r in areas:
+                if len(r) == 1:
+                    offsets = [(r[0]*cos(i*pi/16), r[0]*sin(i*pi/16)) for i in range(32)]
+                else:
+                    w, h = r
+                    offsets = [(-w,-h), (w,-h), (w,h), (-w,h)]
+                points = [((x+dx)/100, (y+dy)/100, .14) for dx, dy in offsets]
+                for a, b in zip(points, points[1:]+points[:1]):
+                    guide.rod(a, b, .025, .025, colour)
+    place("RuntimeGuide", guide, **{"Visibility Mailbox": 617})
+    # Pool slots 0..13 shells, 14..15 central burrows, 16 lead red's leaf.
+    for i in range(17):
+        m = Mesh()
+        if i < 14:
+            shore.shell_pair(m, 0, 0, 0)
+            mesh_name = "shellpair.iff"
+        elif i < 16:
+            shore.burrow(m, 0, 0, .26)
+            mesh_name = "mudburrow.iff"
+        else:
+            shore.leaf(m, 0, 0)
+            mesh_name = "feeding_leaf.iff"
+        place(f"Site{i}", m, **{"Visibility Mailbox": 600 + i, "Mesh Name": mesh_name})
     bpy.context.view_layer.update()
     indices = {
         name: i + 1
         for i, name in enumerate(o.name for o in bpy.context.scene.objects if o.get("wf_schema_path"))
     }
     data = dict(
-        indices=indices, fields=fields, cast=cast, layouts=layouts, eye=eye, pellet_heights=pellet_heights
+        indices=indices, fields=fields, cast=cast, layouts=layouts, eye=eye, pellet_heights=pellet_heights, patches=patches
     )
     script = director_script(**data)
     (out / "director.fth").write_text(script)

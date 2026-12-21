@@ -40,15 +40,16 @@
   0 380 putc 0 381 putc 0 382 putc
   300 getc 8 = 313 getc 0 = & 302 getc 0 = & if
     ct 165 / part 165 * 386 putc
-    1 10 visit 4 27.5 visit 6 45 visit
-    1 65 visit 4 82.5 visit 6 95 visit
-    386 getc 122 - dup abs 14 < if 388 putc 9 380 putc else drop then
-    386 getc 150 - dup abs 14 < if 388 putc 10 380 putc else drop then
+    \ Both wings fit inside the first 50 s of a one-minute Aquarium rotation.
+    386 getc 13 - dup abs 11 < if 388 putc 9 380 putc else drop then
+    386 getc 37 - dup abs 11 < if 388 putc 10 380 putc else drop then
+    1 55 visit 4 71.5 visit 6 85 visit
+    1 110 visit 4 126.5 visit 6 145 visit
     380 getc 0 = if 0 387 putc then
     \ Returning from a manual shot waits for the next complete approach.
     387 getc if 0 380 putc then
     380 getc if
-      380 getc 8 > if 14 388 getc abs - 10 /
+      380 getc 8 > if 11 388 getc abs - 8 /
       else 6.5 388 getc abs - 380 getc 4 = if 5 else 4 then / then ease 381 putc
       381 getc dup 1 swap - * 381 getc + 382 putc
     then

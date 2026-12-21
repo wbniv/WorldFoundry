@@ -5,12 +5,27 @@ TYPEHEADER(Crab Settings,CrabSettings)
     TYPEENTRYINT32(Layout,,0,2,0,"1|2|3",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Repeatable layout for rocks and burrows")
     TYPEENTRYINT32(Scatter preview,,0,1,0,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Show placement outlines and sample sites")
     PROPERTY_SHEET_FOOTER
+    PROPERTY_SHEET_HEADER(Placement,1)
+    TYPEENTRYINT32(Placement,,0,2,0,"Authored|Pooled|Runtime",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Choose exported scenery, pooled sites or runtime placement")
+    TYPEENTRYINT32(Seed mode,,0,1,0,"Fixed|New on entry",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Keep a repeatable seed or choose once at level entry")
+    TYPEENTRYINT32(Seed,,1,65535,1,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Fixed runtime layout seed")
+    TYPEENTRYINT32(Shell pairs,,0,14,14,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Pairs on the eastern sand")
+    TYPEENTRYINT32(Mud residents,,0,2,2,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Central fiddlers with burrows")
+    TYPEENTRYINT32(Forest residents,,0,8,8,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Red crabs under the roots")
+    TYPEENTRYINT32(Minimum gap,,0,50,6,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Extra clearance between runtime groups in centimetres")
+    PROPERTY_SHEET_FOOTER
     PROPERTY_SHEET_HEADER(Animation,1)
     TYPEENTRYINT32(Walk and swim,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Cycle legs and paddles")
     TYPEENTRYINT32(Claw actions,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Move arms and pincers")
     TYPEENTRYINT32(Feeding morph,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Move the mouthparts")
     TYPEENTRYINT32(Algae wave,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Ripple the attached algae")
     TYPEENTRYINT32(Animated reds,,0,8,8,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Number of red crabs with moving joints")
+    PROPERTY_SHEET_FOOTER
+    PROPERTY_SHEET_HEADER(Profiling,1)
+    TYPEENTRYINT32(Rig updates,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Submit joint and morph poses for the crabs")
+    TYPEENTRYINT32(Crab meshes,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Draw the 18 crab bodies")
+    TYPEENTRYINT32(Shore dressing,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Draw the roots, rocks, vegetation and arch")
+    TYPEENTRYINT32(Water layers,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Draw the tide, foam, glints, ripples and caustics")
     PROPERTY_SHEET_FOOTER
     @include global_settings.inc
     @include about_settings.inc

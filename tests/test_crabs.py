@@ -72,7 +72,7 @@ def test_exported_director(tmp_path):
     source = (OUT / "director.fth").read_text().removesuffix("shore-tick\n")
     header = (
         ": r@ ' lit , 0 , ' pickr , ; immediate "
-        + ": deform-block 182 sys ; 8192 constant JOYSTICK_BUTTON_RIGHT 16384 constant JOYSTICK_BUTTON_LEFT 1 constant JOYSTICK_BUTTON_A\n"
+        + ": random 48231 ; : deform-block 182 sys ; 8192 constant JOYSTICK_BUTTON_RIGHT 16384 constant JOYSTICK_BUTTON_LEFT 1 constant JOYSTICK_BUTTON_A\n"
     )
     gen = types.SimpleNamespace(default_indices=lambda: ix, definitions=lambda _: header + source)
     host = vm.HOST.replace('eval("mm-tick")', 'eval("shore-tick")').replace(
@@ -86,7 +86,7 @@ def test_exported_director(tmp_path):
         for(int i=0;i<n;i++) printf(" %.9g",mbx[b+i]);
         printf("\\n"); zf_push(c,0);""",
     )
-    host = host.replace("mbx[i] = v; }", "mbx[i] = v; if(i>=220 && i<=272) writes.push_back({0, i, v}); }")
+    host = host.replace("mbx[i] = v; }", "mbx[i] = v; if(i>=220 && i<=291 || (i>=400 && i<=498) || (i>=600 && i<=659)) writes.push_back({0, i, v}); }")
     ids, _ = vm.build_with(
         tmp_path,
         host,
@@ -103,6 +103,13 @@ def test_exported_director(tmp_path):
         "Feeding morph": 1,
         "Algae wave": 1,
         "Animated reds": 8,
+        "Rig updates": 1,
+        "Crab meshes": 1,
+        "Shore dressing": 1,
+        "Water layers": 1,
+        "Placement": 0, "Seed mode": 0, "Seed": 1, "Shell pairs": 14,
+        "Mud residents": 2, "Forest residents": 8, "Minimum gap": 6,
+
     }
     commands = []
     # Check the completed fan, the advancing wash, the ebb and a second cycle.
@@ -213,8 +220,8 @@ def test_exported_director(tmp_path):
     tour.extend([
         camera_tick(175.1, buttons=8192), camera_tick(175.2, buttons=8192),
         camera_tick(175.3), camera_tick(175.4, buttons=1), camera_tick(175.5),
-        camera_tick(176), camera_tick(183), camera_tick(192.5),
-        camera_tick(192.6, preview=1), camera_tick(210, view=0),
+        camera_tick(176), camera_tick(190), camera_tick(202),
+        camera_tick(202.1, preview=1), camera_tick(210, view=0),
     ])
     result = subprocess.run(
         [tmp_path / "host", tmp_path / "bootstrap.fth", tmp_path / "director.fth"],
@@ -222,7 +229,7 @@ def test_exported_director(tmp_path):
     )
     shots = result.stdout.strip().split("END\n")
     assert len(shots) == len(tour)
-    centres = {10: "Fiddler", 27.5: "Blue", 45: "Decorator", 65: "Fiddler", 82.5: "Blue", 95: "Decorator"}
+    centres = {55: "Fiddler", 71.5: "Blue", 85: "Decorator", 110: "Fiddler", 126.5: "Blue", 145: "Decorator"}
     last = None
     for i, frame in enumerate(shots):
         assert "RESULT 0 dsp 0 rsp 0" in frame
@@ -246,19 +253,101 @@ def test_exported_director(tmp_path):
                 x, y, z = xyz(swimmer)
                 assert -1.44 < z <= -.88 and z + .75 < xyz("Tide")[2]
                 assert xyz(swimmer + "Shade") == pytest.approx([x+.11, y+.09, -1.419], abs=1e-5)
-            if t == 122:
+            if 10 <= t <= 16:
                 assert abs(aim[0] + 13.25) < .2
-            if t == 150:
+            if 34 <= t <= 40:
                 assert abs(aim[0] - xyz("Cove")[0]) < .01
-            if not 108 < t < 164 and all(abs(t - c) >= 6.5 for c in centres):
+            if not (2 < t < 24 or 26 < t < 48) and all(abs(t - c) >= 6.5 for c in centres):
                 assert eye == pytest.approx(data["eye"], abs=1e-6)
                 assert aim == pytest.approx([0, 0, 0], abs=1e-6)
         elif i - len(times) < 4:
             assert math.dist(eye, aim) == pytest.approx(3.3 * math.hypot(.55, .79))
         elif i - len(times) == 7:
-            assert math.dist(xyz("Blue"), aim) < .6
+            assert abs(aim[0] - xyz("Cove")[0]) < .01
         else:
             assert eye == pytest.approx(data["eye"], abs=1e-6)
+
+    # Toggle each cost independently without restarting or moving the camera.
+    controls = ("Rig updates", "Crab meshes", "Shore dressing", "Water layers")
+    toggles = [None, *controls, None]
+    inputs = commands[0].split("M 1906")[0]
+    for disabled in toggles:
+        inputs += "".join(f"A {ix['CrabSettings']} {fields[k]} {int(k != disabled)}\n" for k in controls)
+        inputs += camera_tick(13, view=0)
+    result = subprocess.run(
+        [tmp_path / "host", tmp_path / "bootstrap.fth", tmp_path / "director.fth"],
+        input=inputs, text=True, capture_output=True, check=True,
+    )
+    for disabled, frame in zip(toggles, result.stdout.strip().split("END\n"), strict=True):
+        assert "RESULT 0 dsp 0 rsp 0" in frame
+        assert frame.count("POSE ") == (0 if disabled == "Rig updates" else 18)
+        values = {int(line.split()[2]): float(line.split()[3]) for line in frame.splitlines()
+                  if line.startswith("W 0 ")}
+        assert [values[i] for i in range(273, 277)] == [int(k != disabled) for k in controls]
+
+    # Sample at a fixed clock to separate layout changes from ordinary movement.
+    # At most 3 * 1500 attempts, with 64 candidates per tick.
+    def trial(**changes):
+        return "".join(f"A {ix['CrabSettings']} {fields[k]} {v}\n" for k, v in changes.items())
+
+    steps = [trial(Placement=1), trial(Placement=2)]
+    steps += [""] * 71
+    steps += [trial(**{"Mud residents": 0, "Forest residents": 0, "Shell pairs": 0}),
+              trial(**{"Mud residents": 2, "Forest residents": 8, "Shell pairs": 14})]
+    steps += [trial(Seed=99, **{"Scatter preview": 1})] + [""] * 71
+    steps += [trial(Seed=1)] + [""] * 71
+    steps += [trial(Seed=65535, **{"Scatter preview": 0, "Minimum gap": 50})]
+    steps += [trial(**{"Scatter preview": 1})] + [""] * 71
+    steps += [trial(**{"Seed mode": 1})] + [""] * 71
+    log = subprocess.run(
+        [tmp_path / "host", tmp_path / "bootstrap.fth", tmp_path / "director.fth"],
+        input=commands[0].split("M 1906")[0] + "".join(s+"M 1906 55\nT\n" for s in steps),
+        text=True, capture_output=True, check=True,
+    )
+    state = {}
+    snapshots = []
+    for frame in log.stdout.strip().split("END\n"):
+        assert "RESULT 0 dsp 0 rsp 0" in frame
+        changes = [line.split() for line in frame.splitlines() if line.startswith("W ")]
+        assert sum(a == "0" and field == "485" for _, a, field, v in changes) <= 64
+        state.update({(int(a), int(field)): float(v) for _, a, field, v in changes})
+        snapshots.append((state.copy(), frame.count("POSE "), changes))
+    assert len(snapshots) == len(steps)
+    pooled, first, empty, restored, other, replay = [snapshots[i] for i in (0, 72, 73, 74, 146, 218)]
+    assert pooled[0][0, 288] == 1 and first[0][0, 288] == 2
+    assert first[1] == restored[1] == 18 and empty[1] == 8
+    assert all(empty[0][0, m] == 0 for m in range(600, 617))
+    assert all(empty[0][ix["LookAt"], ids[k + "_POS"]] == 0 for k in "XYZ")
+    assert all(not (a == "0" and field == "485") for _, a, field, v in first[2] + restored[2])
+
+    def homes(snapshot):
+        return [snapshot[0][0, m] for m in range(400, 472)]
+
+    assert homes(first) == homes(restored) == homes(replay)
+    assert homes(first) != homes(other)
+    deferred, crowded, fresh = snapshots[219], snapshots[291], snapshots[363]
+    assert homes(deferred) == homes(first) and deferred[0][0, 285] == 1
+    assert crowded[0][0, 285] == 65535 and crowded[0][0, 286] == 50
+    assert crowded[0][0, 287] == 4 and crowded[0][0, 291] < 8
+    assert crowded[0][0, 494] == 1500
+    assert crowded[1] == 8 + crowded[0][0, 290] + crowded[0][0, 291]
+    assert fresh[0][0, 285] == 48232  # deterministic stand-in for the engine's random word
+    for start, radius, count, includes, excludes in data["patches"]:
+        points = [homes(first)[3*i:3*i+2] for i in range(start, start+count)]
+        for i, (x, y) in enumerate(points):
+            assert all(math.dist((x, y), p) >= (2*radius + 6)/100 - 1e-5 for p in points[:i])
+
+            def clearance(area):
+                # Signed distance in centimetres, positive outside.
+                cx, cy, *size = area
+                dx, dy = abs(100*x-cx), abs(100*y-cy)
+                if len(size) == 1:
+                    return math.hypot(dx, dy) - size[0]
+                u, v = dx-size[0], dy-size[1]
+                return math.hypot(max(0, u), max(0, v)) + min(max(u, v), 0)
+
+            assert any(clearance(area) <= -radius+1e-3 for area in includes)
+            assert all(clearance(area) >= radius-1e-3 for area in excludes)
 
     paths = []
     for k, colour in [(1, "#c75c35"), (2, "#00776d")]:
@@ -274,3 +363,33 @@ def test_exported_director(tmp_path):
     <text x="40" y="368">2.30 s</text><text x="850" y="368">3.07 s</text>
     <text x="330" y="368">Maximum drift during stance {drift:.7f}</text>
     {"".join(paths)}</g></svg>""")
+
+
+def test_blender_placement_volumes():
+    """Editing a volume in memory must change the compiled patch, never the source file."""
+    script = """
+import bpy, sys
+sys.path.insert(0, 'wflevels/crabs')
+import placement
+scripted = placement.load_patches('scripted')
+original = placement.load_patches('blender')
+assert [p[:3] for p in original] == [p[:3] for p in scripted]
+box = next(o for o in bpy.context.scene.objects if o.get('placement_family') == 'shells'
+           and o.get('placement_operation') == 'Include')
+box.location.x += .25
+box['wf_schema_path'] = '//../../wfsource/source/oas/actboxor.oad'
+bpy.context.view_layer.update()
+edited = placement.from_scene(bpy.context.scene.objects)
+assert edited[0][3][0][0] == original[0][3][0][0] + 25
+assert edited[1:] == original[1:]
+assert placement.sampler(edited) != placement.sampler(original)
+box['placement_operation'] = 'Invalid'
+try:
+    placement.from_scene(bpy.context.scene.objects)
+except ValueError as exc:
+    assert box.name in str(exc)
+else:
+    raise AssertionError('invalid area accepted')
+"""
+    subprocess.run(["blender", "-b", "--factory-startup", "-t", "2", "--python-exit-code", "1",
+                    "--python-expr", script], cwd=ROOT, check=True)

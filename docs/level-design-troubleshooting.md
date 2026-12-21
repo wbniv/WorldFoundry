@@ -410,6 +410,26 @@ with the current levcomp if you hit it.
 
 ---
 
+## Moving an ActBox has no effect on the Crabs layout
+
+Check these in order before editing the script.
+
+1. Save the Blender file. Run `task crabs`
+   from the repository root. The default build reads `wflevels/crabs/placement.blend`.
+   If you edited a copy, supply its path in `CRABS_PLACEMENT`. The value
+   `scripted` bypasses Blender placement data.
+2. In **Crab Settings**, select **Placement → Runtime** and enable
+   **Shoreline → Scatter preview**. Authored and Pooled use the original
+   numbered layouts. Preview shows the runtime bounds in Wide view.
+3. If the outline is wrong, inspect `patches` in
+   `build/crabs/crabs/actor-map.json`. The values are centimetres.
+   Check the three [placement properties](howto/area-placement.md), mesh
+   schema and parent transform. The volume must cross Z = 0. A tag on a
+   regular gameplay actor has no effect outside this export workflow.
+4. If the outline is right but a group is missing, check its population,
+   footprint, gap and exclusions. At zero mud residents the fiddler
+   close-up intentionally returns to Wide. Keep the seed fixed during review.
+
 ## `ActBox` aborts the instant it fires — "attempt to write to mailbox #0"
 
 **Status: fixed.** [`actbox.cc:84`](../wfsource/source/game/actbox.cc) now writes the activator only when `Activated Actor Mailbox` is 2 or more, so the default 0 means "don't record". The entry below records the original failure.

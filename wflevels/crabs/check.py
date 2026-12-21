@@ -17,6 +17,8 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--port", type=int, default=17889)
     p.add_argument("--out", type=Path, default=ROOT / "build/crabs")
+    p.add_argument("--tour", action="store_true", help="Check both outer habitats before taking manual control")
+    p.add_argument("--placement", choices=("authored", "pooled", "runtime"), default="authored")
     args = p.parse_args()
     out = args.out.resolve()
     data = json.loads((out / "crabs/actor-map.json").read_text())
@@ -32,6 +34,7 @@ def main():
             ROOT / "engine/wf_game",
             "-L" + str(out / "crabs-standalone.iff"),
             "-rate10",
+            "--property=CrabSettings.Placement=" + str(("authored", "pooled", "runtime").index(args.placement)),
             "-width=1024",
             "-height=576",
             "--debug-bind",
@@ -48,15 +51,15 @@ def main():
     try:
         cli = BridgeClient(port=args.port, timeout=15)
         statuses = list(range(800, 800 + len(data["cast"])))
-        for mb in [1906, 310, 312, 313, 317, *range(300, 308), *statuses]:
+        for mb in [1906, 380, 381, 287, 288, 289, 290, 291, 310, 312, 313, 317, *range(300, 308), *statuses]:
             cli.watch(d, mb)
 
         def value(mb):
             with cli._lock:
                 return cli.mailbox_values.get((d, mb))
 
-        def until(condition):
-            deadline = time.monotonic() + 20
+        def until(condition, timeout=20):
+            deadline = time.monotonic() + timeout
             while not condition():
                 if proc.poll() is not None or time.monotonic() > deadline:
                     raise RuntimeError(str(cli.mailbox_values))
@@ -83,7 +86,15 @@ def main():
             until(lambda: value(310) == 0)
 
         until(lambda: (value(1906) or 0) > 0.5 and value(307) == 8)
-        shot("wide")
+        if args.placement != "authored":
+            until(lambda: value(288) == (2 if args.placement == "runtime" else 1), timeout=90)
+            assert [value(k) for k in (289, 290, 291)] == [14, 2, 8]
+        shot("wide" if args.placement == "authored" else args.placement)
+        if args.tour:
+            for t, subject, name in ((13, 9, "nursery"), (37, 10, "cove"), (55, 1, "wave")):
+                until(lambda: value(1906) >= t, timeout=150)
+                assert value(380) == subject and value(381) == 1
+                shot(name)
         for i, name in enumerate(("fiddler", "ghost", "bubbler", "blue", "spider", "decorator", "red"), 1):
             press(8192)
             assert value(312) == i and value(313) == 1

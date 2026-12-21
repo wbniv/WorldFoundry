@@ -59,6 +59,11 @@ explicit actor settings. Desktop evidence is
 [recorded here](diagnostics/baseline/default/README.md); Chromecast acceptance
 and integration into the main CD remain pending.
 
+For groups of plants, animals or scenery, see [area placement](howto/area-placement.md).
+The Crabs example has an editable Blender layout, a scripted source and
+three playback modes. The walkthrough follows an ActBox edit through
+export and seeded runtime placement.
+
 When starting a level, document its build dependency tree alongside the level:
 identify authored assets, imported generator and shared modules, scripts,
 schemas, tools and options; show the generated intermediates, level and bundle
@@ -1116,6 +1121,13 @@ directional `FieldFX` (wind/conveyor). It is the canonical *"when the player rea
 fire **this** mailbox"* primitive — you place it **at** the thing it guards, so the placement
 *is* the trigger region. (`ActBoxOR` is the sibling that activates a referenced **Object**,
 e.g. a CamShot — used for camera-zone switches.)
+
+**Using a volume as placement data.** In [Crabs](../wflevels/crabs/README.md#placement),
+the level generator reads tagged ActBox and ActBoxOR meshes from a separate
+[Blender scene](../wflevels/crabs/placement.blend). It compiles their world
+bounds into placement constraints and a guide mesh. The source volumes stay
+in the authoring file. This is a level-specific export step. For a gameplay
+trigger, export the actor with its activation fields as described above.
 
 > **ActBox fires under Jolt.** Its overlap test is `Activation::Activated()`
 > ([`activate.cc`](../wfsource/source/physics/activate.cc)) → `PhysicalAttributes::CheckCollision`

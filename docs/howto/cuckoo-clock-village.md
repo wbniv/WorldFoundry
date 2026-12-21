@@ -97,6 +97,20 @@ Guideline: let the tour reveal several districts with something happening in eac
 - **Standard:** at least as large as the existing villages, and larger is welcome, because the camera pans and tours through it (Will, 2026‑12‑01). The German village’s terrain is about 38 × 24 units. A first Moon layout at 16.4 × 13.4 was rejected as too small.
 - **Guideline:** let the ground run out to the skydome, with several districts and height changes for the camera to reveal.
 
+## Distributing flowers, trees and other groups
+
+**Guideline.** Start with the [area placement guide](area-placement.md).
+Show the placement areas on the overhead map alongside the camera path.
+A rectangular bed and circular grove can each include groups. A path or
+tree trunk can exclude them. Reserve door approaches, clock markers and
+performer routes before filling the remaining space.
+
+For a designer-editable example see [the Crabs Blender file](../../wflevels/crabs/placement.blend).
+Adapting its level script requires a pool and bindings for the village’s
+own models. For fixed sites or irregular outlines the offline Python
+helper can generate the layout during export. Record which source the
+build uses, how to replay the seed and what happens at zero population.
+
 ## World and light
 
 - **Standard:** day, dusk, night and dawn on local time, with dusk 17:30–18:30 and dawn 05:30–06:30. Windows come on with a fixed stagger.
