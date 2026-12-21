@@ -310,3 +310,65 @@ console.log(JSON.stringify(out));
             assert max(abs(a - b) for a, b in zip(got, want)) < 0.05, name      # degrees; data is 16.16
         joints_mm = [[x / dfrm_ref.MM for x in j] for j in ref['joints']]
         assert max(abs(a - b) for j, m in zip(joints_mm, mock[name]['P']) for a, b in zip(j, m)) < 0.1, name
+
+
+@pytest.mark.skipif(not shutil.which('blender'), reason='requires Blender')
+def test_sampling_restores_seahorse_pose_and_bounds(tmp_path):
+    """Mesh planning samples clips before BOX3 is read from the evaluated mesh."""
+    probe = tmp_path / 'sample.py'
+    probe.write_text("""
+import sys
+import types
+import bpy
+from pathlib import Path
+
+root = Path(sys.argv[-1])
+sys.path[:0] = [str(root / 'wflevels/aquarium_tanks'), str(root / 'wftools/wf_blender')]
+# The rig collector needs no compiled schema editor.
+sys.modules['wf_core'] = types.ModuleType('wf_core')
+import seahorse
+import export_level
+
+bpy.ops.wm.read_factory_settings(use_empty=True)
+scene = bpy.context.scene
+scene.render.fps = seahorse.FPS
+source = seahorse.body('f')
+mesh = bpy.data.meshes.new('body')
+mesh.from_pydata(source.vertices, [], source.faces)
+mesh.update()
+body = bpy.data.objects.new('body', mesh)
+scene.collection.objects.link(body)
+seahorse.add_vertex_groups(body, source)
+bpy.context.view_layer.update()
+rig, actions = seahorse.armature(bpy, 'rig', body)
+scene.frame_set(3, subframe=0.25)
+
+def state():
+    bpy.context.view_layer.update()
+    ad = rig.animation_data
+    return (scene.frame_current, scene.frame_subframe, ad.action, ad.use_nla,
+            [tuple(b.rotation_quaternion) for b in rig.pose.bones],
+            [tuple(corner) for corner in body.bound_box])
+
+before = state()
+clips = export_level._collect_dfrm_rig(body)['clips']
+assert [clip['name'] for clip in clips] == sorted(actions)
+assert state() == before, 'clip sampling changed the rest pose or bounds'
+
+# Also preserve a manually posed rig if sampling stops partway through.
+rig.pose.bones[0].rotation_quaternion = (0.8, 0.6, 0, 0)
+posed = state()
+assert posed[-1] != before[-1]
+def interrupt(matrix):
+    raise RuntimeError('interrupted sample')
+export_level._dfrm_module().decompose = interrupt
+try:
+    export_level._collect_dfrm_rig(body)
+except RuntimeError as exc:
+    assert str(exc) == 'interrupted sample'
+else:
+    raise AssertionError('expected a sampling error')
+assert state() == posed, 'failed export changed the authored pose or bounds'
+""")
+    subprocess.run(['blender', '-b', '--factory-startup', '-t', '2',
+                    '--python-exit-code', '1', '-P', str(probe), '--', str(ROOT)], check=True)

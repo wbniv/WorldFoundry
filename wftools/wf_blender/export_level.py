@@ -673,6 +673,13 @@ def _collect_dfrm_rig(blobj):
         fps = scene.render.fps / scene.render.fps_base
         saved = (ad.action, ad.use_nla, scene.frame_current, scene.frame_subframe,
                  getattr(ad, 'action_slot', None))
+        # Clearing an action leaves its last values on unkeyed channels.
+        # Preserve the authored channels directly, without decomposing a
+        # matrix (which can change Euler turns and negative scales).
+        channels = ('location', 'rotation_euler', 'rotation_quaternion',
+                    'rotation_axis_angle', 'scale')
+        pose = [(bone, [tuple(getattr(bone, key)) for key in channels])
+                for bone in arm.pose.bones]
         ad.use_nla = False
         try:
             for action in sorted(actions, key=lambda a: a.name):
@@ -697,6 +704,9 @@ def _collect_dfrm_rig(blobj):
             ad.action, ad.use_nla = saved[0], saved[1]
             if saved[0] is not None and saved[4] is not None:
                 ad.action_slot = saved[4]
+            for bone, values in pose:
+                for key, value in zip(channels, values):
+                    setattr(bone, key, value)
             scene.frame_set(saved[2], subframe=saved[3])
     return {'chains': chains, 'transforms': transforms, 'bindings': bindings, 'clips': clips}
 
