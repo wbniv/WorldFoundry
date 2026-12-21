@@ -1,5 +1,7 @@
 # UI font: Atkinson Hyperlegible Next everywhere, replacing `stb_easy_font`
 
+For current usage, see the [UI font HOWTO](../howto/ui-font.md).
+
 **Date:** 2026‑10‑17 · **Status:** approved (Will said yes to F2–F6, 2026‑10‑17); phases 0 to 4 implemented and verified (phase 3 on Chromecast 1, branch `ui-font-phase3`) · **TODO:** [T3] ui-font
 
 ## TL;DR

@@ -516,6 +516,8 @@ one. The label is export metadata rather than an OAS field.
 
 ### Settings actors
 
+For settings labels and About text, see the [UI font HOWTO](howto/ui-font.md) for character coverage and examples of TV and touch layouts.
+
 Place a settings actor in the level to expose its fields to runtime editing.
 `PlantedTankSettings` controls plant growth and contains **Hold seconds** in its
 Screensaver section (0–86,400 seconds, default 120). `JellyfishSettings` and
