@@ -123,7 +123,9 @@ cameras = [
 ]
 # The south edge of the original neighbourhood has space for a working section.
 # Keep the other homes as entrance markers until their districts are designed.
-site = 28
+# Keep the cutaway first without changing the seeded layout.
+houses.insert(0, houses.pop(27))
+site = 1
 sx, sy = houses[site - 1][:2]
 assert all(
     not (sx - 3 < x < sx + 14 and sy - 14 < y < sy + 5)

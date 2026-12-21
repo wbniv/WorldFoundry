@@ -105,9 +105,74 @@ def engine_views(items):
   path=f'{name}/checks/view-{second}.png'
   out+=f'<figure><a href="{path}"><img style="height:auto" src="{path}" alt="{title}"></a><figcaption>{title}</figcaption></figure>'
  return out+'</div>'
-body=body.replace('<!-- engine-home -->',engine_views([('08','Door 28 · a green door in the bank'),('12','The foreground moves away'),('17','The household beneath the roots')]))
+body=body.replace('<!-- engine-home -->',engine_views([('08','House 1 · the green door in the bank'),('12','The foreground moves away'),('17','The household beneath the roots')]))
 body=body.replace('<!-- engine-clocks -->',engine_views([('02','Tree clock · 10:08'),('17','Hearth clock · 10:08')])+engine_views([('15-30-02','Tree clock · 15:30'),('15-30-17','Hearth clock · 15:30')]))
 body=body.replace('<!-- paintings -->',paintings())
+body=body.replace('<!-- winter-controls -->','''
+<style>
+#weather{display:grid;grid-template-columns:minmax(300px,1fr) 2fr;gap:20px;background:#e1e7e6;padding:16px;font-size:16px}
+#weather label{display:flex;align-items:center;justify-content:space-between;gap:4px;margin:6px 0}
+#weather input[type=checkbox]{width:20px;height:20px;accent-color:#254636}
+#weather select,#weather input[type=date]{padding:5px;min-width:0}
+#weather fieldset{border:0;border-top:1px solid #a6b5b1;margin:12px 0 0;min-width:0;padding:6px 0 0}
+#weather fieldset:disabled{color:#596860}
+#weather figure{align-self:center}
+#weather img{height:auto;display:block}
+#weather output{display:block;font-weight:650;margin:10px 0 4px}
+@media(max-width:820px){#weather{grid-template-columns:100%}}
+</style>
+<div id="weather">
+  <div>
+    <small>Try the season settings</small>
+    <label>Test date <input type="date" value="2026-12-22"></label>
+    <label>Season <select id="season"><option>Automatic</option><option>Woodland</option><option>Winter</option></select></label>
+    <label>Seasonal events <input type="checkbox" id="events" checked></label>
+    <fieldset aria-label="Winter details">
+      <label>Snowfall <select id="flakes"><option>Off</option><option selected>Light</option><option>Moderate</option><option>Heavy</option></select></label>
+      <label>Snow accumulation <select id="depth"><option>Light</option><option selected>Moderate</option><option>Deep</option></select></label>
+      <label>Animal tracks <input type="checkbox" checked></label>
+      <label>Icicles <input type="checkbox" checked></label>
+      <label>Visible breath <input type="checkbox" checked></label>
+    </fieldset>
+  </div>
+  <figure>
+    <a><img width="1672" height="941" alt=""></a>
+    <figcaption><output aria-live="polite"></output>
+    The painting illustrates the season. The summary shows the selected effects. In the level, time of day stays independent.</figcaption>
+  </figure>
+</div>
+<script>
+(()=>{
+  const root=document.getElementById('weather'), get=s=>root.querySelector(s);
+  const date=get('input[type=date]'), details=get('fieldset'), image=get('img');
+  function refresh(){
+    const choice=get('#season').value, month=Number(date.value.split('-')[1]);
+    const automatic=choice==='Automatic', enabled=get('#events').checked;
+    if(automatic && enabled && !month){
+      details.disabled=true;
+      get('output').textContent='Choose a valid test date for Automatic.';
+      get('a').hidden=true;
+      return;
+    }
+    const winter=automatic ? enabled && (month===12 || month<=2) : choice==='Winter';
+    details.disabled=!winter;
+    get('a').hidden=false;
+    const file=''' + json.dumps(name+'/art/') + '''+(winter?'hour':'day')+'.png';
+    get('a').href=file;
+    image.src=file;
+    image.alt=winter?'Winter study at midnight with snow on the roots':'Woodland study in daylight with a leafy canopy';
+    const summary=[winter?'Winter':'Woodland'];
+    if(winter){
+      summary.push(get('#depth').value+' cover',get('#flakes').value==='Off'?'No snowfall':get('#flakes').value+' snowfall');
+      for(const box of details.querySelectorAll('input:checked')) summary.push(box.parentElement.textContent.trim());
+    }
+    summary.push(enabled?'Dated events allowed':'Dated events off');
+    get('output').textContent=summary.join(' · ');
+  }
+  root.addEventListener('input',refresh);
+  refresh();
+})();
+</script>''')
 body=body.replace('<!-- plates -->',cards([5,3,4],name+'/')+f'<p><a href="{name}/catalogue.html#p1">Compare the lantern scene and remaining pages →</a></p>')
 body=body.replace('<!-- woodland -->',world+'''<p>Dashed boundaries from the centre out · Original village, 10× and 20×. The full green field is 100×. Eight pale patches mark the outer settlements.</p>
 <label>Highlight a journey <select id="journey"><option>All routes</option><option>Hare bank</option><option>Windfall</option><option>Fern hollow</option><option>Winter stores</option></select></label>
@@ -153,7 +218,7 @@ with sync_playwright() as p:
   assert tab.locator('.plate:visible img').evaluate('n=>n.naturalWidth')==1672
  tab.select_option('#journey',label='Windfall')
  assert tab.locator('.trip').nth(1).evaluate('n=>n.style.opacity')=='1'
- for n in (0,32,64,96):
+ for n in (0,1,32,64,96):
   tab.fill('#population',str(n))
   assert tab.locator('.lot:visible').count()==n and tab.locator('.site:visible').count()==min(n,32)
  tab.set_viewport_size({'width':390,'height':800})

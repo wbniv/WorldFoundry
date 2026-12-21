@@ -1,10 +1,16 @@
 | Date | Change |
 |------|--------|
+| [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/6671e338a) | Give lights and mesh instances actor-local controls and migrate the garden and beech preview |
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/5868b2669) | Let Under the Beech switch between three clock birds |
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/054fd457a) | Plan Blender light and actor OAD controls for Under the Beech |
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/3cdc2b4e7) | Prototype Under the Beech in World Foundry and plan shared scene lighting |
 
 <!--history-meta v1
+6671e338a	author	Will Norris
+6671e338a	added	25
+6671e338a	deleted	10
+6671e338a	files	1
+6671e338a	body	Export native points, carry per-instance emission and reception through the renderer, and collect local lights without a garden-specific mailbox block. Add the beech fire and lantern controls, desktop comparison room, lighting guide and mailbox examples.
 5868b2669	author	Will Norris
 5868b2669	added	12
 5868b2669	deleted	7

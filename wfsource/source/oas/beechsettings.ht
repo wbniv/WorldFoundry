@@ -22,6 +22,14 @@
     int32 Hearthemission;        /* Default: 1 */
     int32 Lanternlight;        /* Default: 1 */
     int32 Lanternemission;        /* Default: 1 */
+    int32 Season;               /* Minumum: 0 Maximum: 2 Default: 0 */
+    int32 Seasonalevents;        /* Default: 1 */
+    int32 Snowfall;               /* Minumum: 0 Maximum: 3 Default: 1 */
+    int32 Snowaccumulation;               /* Minumum: 0 Maximum: 2 Default: 1 */
+    int32 Animaltracks;        /* Default: 1 */
+    int32 Icicles;        /* Default: 1 */
+    int32 Visiblebreath;        /* Default: 1 */
+    int32 Houses;               /* Minumum: 0 Maximum: 96 Default: 96 */
     int32 Bloom;               /* Minumum: 0 Maximum: 1 Default: 1 */
     int32 Bloomintensity;               /* Minumum: 0 Maximum: 200 Default: 65 */
     int32 Bloomradius;               /* Minumum: 0 Maximum: 100 Default: 65 */

@@ -55,6 +55,21 @@ moving = {"VillageMinute", "VillageHour", "HearthMinute", "HearthHour", "foregro
 bird_gates = {f"ClockBird{i}": 700 + i for i in range(3)}
 
 
+gates = dict(bird_gates, winter=710, snowFront=710, twigs=710,
+             summer=711, leaves=711, foreground=711, prints=712,
+             frontPrints=713, breath=714, burrow=715, HearthMinute=715, HearthHour=715)
+for i in range(3):
+    gates[f"drift{i}"] = 720 + i
+    gates[f"bank{i}"] = 726 + i
+    gates[f"doorFlakes{i}"] = 729 + i
+    gates[f"flakes{i}"] = 723 + i
+    gates[f"Flame{i}"] = 715
+for i in range(len(layout["houses"])):
+    for kind, base in (("home",800), ("cap",900), ("ice",1000)):
+        gates[f"{kind}{i}"] = base+i
+animated = []
+
+
 def emit():
     global vertices, faces, colors, serial
     if not faces:
@@ -81,8 +96,11 @@ def emit():
             data.materials.append(material(color))
         face.material_index = slots[color]
     obj = actor(name, "platform", center, data)
-    if group["layer"] in bird_gates:
-        obj["wf_Visibility Mailbox"] = bird_gates[group["layer"]]
+    layer = group["layer"]
+    if layer in gates:
+        obj["wf_Visibility Mailbox"] = gates[layer]
+    if layer.startswith(("flakes", "doorFlakes")) or layer in ("breath", "frontPrints", "snowFront"):
+        animated.append((layer, obj))
     if group["layer"] == "dials" or name.endswith(("Hour", "Minute")):
         obj["wf_Receive local light"] = "False"
     if name == "Lantern":
@@ -93,7 +111,10 @@ def emit():
 
 serial = 0
 vertices, faces, colors = [], [], []
-for group in json.loads((OUT.parent / "primitives.json").read_text()):
+# Merge the different primitive shapes of each entrance into one actor per gate.
+groups = json.loads((OUT.parent / "primitives.json").read_text())
+groups.sort(key=lambda g: g["layer"])
+for j, group in enumerate(groups):
     vs = group["vertices"]
     ix = group["indices"]
     src = [Vector(vs[i : i + 3]) for i in range(0, len(vs), 3)]
@@ -112,7 +133,8 @@ for group in json.loads((OUT.parent / "primitives.json").read_text()):
             colors.append(c)
         if len(faces) > 1800:
             emit()
-    emit()
+    if group["layer"] in ("Lantern", "TrailLantern") or j+1 == len(groups) or groups[j+1]["layer"] != group["layer"]:
+        emit()
 
 
 # Native Blender point lights and parent attachment exercise the exporter.
@@ -205,8 +227,10 @@ for i, pair in enumerate(layout["cameras"]):
 
 lines.extend(
     [
+        f": bb-setting {idx[holder.name]} swap property@ if else drop 0 then ;",
+        f": bb-houses {fields['Houses']} bb-setting ;",
         ": bb-tour",
-        " bb-seconds 7 < if -.45 bb-patch bb-clock else",
+        " bb-seconds 7 < bb-houses 0 = bb-seconds 22.5 < & | if -.45 bb-patch bb-clock else",
         " bb-seconds 22.5 < if -.45 bb-open 9 * - bb-patch bb-burrow else",
         " -.45 bb-patch",
         " bb-seconds 30 < if bb-view0 else",
@@ -214,16 +238,41 @@ lines.extend(
         " bb-seconds 45 < if bb-view2 else",
         " bb-seconds 52.5 < if bb-view3 else bb-wide then then then then then then",
         ";",
-        f": bb-setting {idx[holder.name]} swap property@ if else drop 0 then ;",
+
         f": bb-mode {fields['Camera']} bb-setting ;",
-        ": bb-view bb-mode 0 = if bb-tour else bb-mode 2 = if -9.45 bb-patch bb-home else -.45 bb-patch bb-mode 3 = if bb-lamp else bb-clock then then then ;",
+        ": bb-view bb-mode 0 = if bb-tour else bb-mode 2 = bb-houses 0 > & if -9.45 bb-patch bb-home else -.45 bb-patch bb-mode 3 = if bb-lamp else bb-clock then then then ;",
         "",
     ]
 )
 lines += [
     f": bb-t INDEXOF_TIME read-mailbox {fields['Flame motion']} bb-setting * ;",
-    ": bb-fire bb-mode 2 = if 1 else bb-mode 0 = bb-seconds 22.5 < & if bb-open else 0 then then ;",
+    ": bb-fire bb-houses 0 = if 0 else bb-mode 2 = if 1 else bb-mode 0 = bb-seconds 22.5 < & if bb-open else 0 then then then ;",
 ]
+# Day of the March-based Gregorian year, as in the Iceland village.
+# December starts at day 275. The leap day belongs to the end of winter.
+lines += [
+    ": bb-calendar INDEXOF_WALL_DAY read-mailbox 730425 + dup 146097 / floor 146097 * - dup 716 write-mailbox",
+    " dup 1460 / floor - 716 read-mailbox 36524 / floor + 716 read-mailbox 146096 / floor - 365 / floor",
+    " dup 365 * over 4 / floor + swap 100 / floor - 716 read-mailbox swap - 274 > ;",
+    f": bb-winter {fields['Season']} bb-setting dup 0 = if drop {fields['Seasonal events']} bb-setting if bb-calendar else 0 then else 2 = then ;",
+    ": bb-gate swap if 1 else 0 then swap write-mailbox ;",
+    ": bb-site dup bb-houses < if 1 else 0 then over 800 + write-mailbox",
+    " dup 800 + read-mailbox 710 read-mailbox * over 900 + write-mailbox",
+    f" dup 900 + read-mailbox {fields['Icicles']} bb-setting * swap 1000 + write-mailbox ;",
+    ": bb-time INDEXOF_TIME read-mailbox ;",
+    "bb-winter 710 bb-gate 1 710 read-mailbox - 711 write-mailbox",
+    f"710 read-mailbox {fields['Animal tracks']} bb-setting * 712 write-mailbox",
+    "bb-houses 0 > 715 bb-gate 715 read-mailbox 712 read-mailbox * 713 write-mailbox",
+    f"710 read-mailbox {fields['Visible breath']} bb-setting * 714 write-mailbox",
+]
+for i in range(3):
+    lines += [
+        f"{fields['Snow accumulation']} bb-setting {i} = if 710 read-mailbox else 0 then {720+i} write-mailbox",
+        f"{fields['Snowfall']} bb-setting {i} > if 710 read-mailbox else 0 then {723+i} write-mailbox",
+        f"715 read-mailbox {720+i} read-mailbox * {726+i} write-mailbox",
+        f"bb-fire 0 > if 0 else {723+i} read-mailbox then {729+i} write-mailbox",
+    ]
+lines.extend(f"{i} bb-site" for i in range(len(layout["houses"])))
 lines += tick + [
     "bb-view",
     f"bb-t .52 * sin-rev .12 * {lantern.location.x:.4f} + INDEXOF_X_POS {idx['Lantern']} write-actor-mailbox",
@@ -244,5 +293,27 @@ lines.append(f"{fields['Clock bird']} bb-setting")
 for species, gate in enumerate(bird_gates.values()):
     lines.append(f"dup {species} = if 1 else 0 then {gate} write-mailbox")
 lines.append("drop")
+for layer, obj in animated:
+    actor_id = idx[obj.name]
+    x, y, z = obj.location
+    lines.append(f"{gates[layer]} read-mailbox if")
+    if layer.startswith(("flakes", "doorFlakes")):
+        k = int(layer[-1])
+        lines += [
+            f"bb-time {0.17+.034*k:.3f} * dup floor - 6 * {z:.5f} swap - INDEXOF_Z_POS {actor_id} write-actor-mailbox",
+            f"bb-time {0.085+.012*k:.3f} * sin-rev .36 * {x:.5f} + INDEXOF_X_POS {actor_id} write-actor-mailbox",
+        ]
+    elif layer == "breath":
+        lines += [
+            "bb-time .39 * dup floor - dup",
+            f".52 * {x:.4f} + INDEXOF_X_POS {actor_id} write-actor-mailbox",
+            "dup .5 * sin-rev dup * .01 +",
+        ]
+        for axis in "XYZ":
+            lines.append(f"dup INDEXOF_{axis}_SCALE {actor_id} write-actor-mailbox")
+        lines.append(f"drop .29 * {z:.5f} + INDEXOF_Z_POS {actor_id} write-actor-mailbox")
+    else:
+        lines.append(f"INDEXOF_Z_POS {idx['foreground']} read-actor-mailbox {z+.45:.5f} + INDEXOF_Z_POS {actor_id} write-actor-mailbox")
+    lines.append("then")
 direct["wf_Script"] = "\n".join(lines)
 finish()

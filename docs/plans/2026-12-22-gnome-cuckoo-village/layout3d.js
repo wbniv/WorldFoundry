@@ -31,10 +31,34 @@ function paint(){
  const now=new Date();
  const minute=(now.getMinutes()+now.getSeconds()/60)/60;
  const hour=(now.getHours()%12+minute)/12;
- const showHome=Number($('#count').value)>=layout.burrow.site;
+ const count=Number($('#count').value),showHome=count>=layout.burrow.site;
+ const month=now.getMonth(),season=$('#season').value;
+ const winter=season==='Winter'||(season==='Automatic'&&$('#events').checked&&(month===11||month<2));
+ const t=performance.now()/1000,open=label==='Underground'&&showHome;
+ for(const id of ['snowfall','depth','ice','breath','tracks'])$('#'+id).disabled=!winter;
+ world.background.setHex(winter?0xcddbdc:0xe6e4cf);
  for(const {mesh,layer,n,rest} of groups){
-  if(layer==='burrow'||layer.startsWith('Hearth'))mesh.visible=showHome;
-  if(layer==='foreground')mesh.position.y=label==='Underground'&&showHome?-9:0;
+  const house=/^(home|cap|ice)([0-9]+)$/.exec(layer);
+  if(house)mesh.visible=Number(house[2])<count&&(house[1]==='home'||winter&&(house[1]==='cap'||$('#ice').checked));
+  if(layer==='burrow'||layer.startsWith('Hearth')||layer.startsWith('Flame'))mesh.visible=showHome;
+  if(['foreground','snowFront','frontPrints'].includes(layer))mesh.position.y=open?-9:0;
+  if(['winter','snowFront'].includes(layer))mesh.visible=winter;
+  if(['summer','foreground'].includes(layer))mesh.visible=!winter;
+  if(layer==='leaves'||layer==='twigs')mesh.visible=$('#trees').checked&&winter===(layer==='twigs');
+  if(layer.startsWith('drift'))mesh.visible=winter&&layer==='drift'+$('#depth').selectedIndex;
+  if(layer==='prints'||layer==='frontPrints')mesh.visible=winter&&$('#tracks').checked&&(layer==='prints'||showHome);
+  if(layer.startsWith('bank'))mesh.visible=winter&&showHome&&layer==='bank'+$('#depth').selectedIndex;
+  if(layer.startsWith('flakes')||layer.startsWith('doorFlakes')){
+   const k=Number(layer.slice(-1));
+   mesh.visible=winter&&k<$('#snowfall').selectedIndex&&!open;
+   mesh.position.y=-(t*(.17+.034*k)%1)*6;
+   mesh.position.x=.36*Math.sin(t*2*Math.PI*(.085+.012*k));
+  }
+  if(layer==='breath'){
+   mesh.visible=winter&&$('#breath').checked;
+   const phase=t*.39%1;
+   mesh.position.set(.52*phase,.29*phase,0);
+  }
   if(layer.endsWith('Minute')||layer.endsWith('Hour')){
    const turn=layer.endsWith('Minute')?minute:hour;
    const m=new T.Matrix4().makeRotationZ(-2*Math.PI*turn);
@@ -44,7 +68,7 @@ function paint(){
    mesh.instanceMatrix.needsUpdate=true;
   }
   if(layer.startsWith('ClockBird'))mesh.visible=layer==='ClockBird'+$('#bird').selectedIndex;
-  if(layer==='homes')mesh.count=(n/96)*Number($('#count').value);
+
   if(layer==='woods')mesh.visible=$('#trees').checked;
  }
  $('output').value=$('#count').value;
@@ -61,7 +85,7 @@ const views=[
  ['Neighbourhood',[-25,-38,32],[0,0,1]],
  ['Woodland',[0,-253,392],[0,0,0]],
  ...Object.keys(layout.trips).map((k,i)=>[k,...layout.cameras[i]]),
- ['Door 28',...layout.burrow.door],
+ ['Green door',...layout.burrow.door],
  ['Underground',...layout.burrow.section],
  ['Bird',[-6.56,-3.7,5.48],[-6.56,-.92,5.37]]
 ];
@@ -70,7 +94,7 @@ function look(p){
 }
 function setView(i){
  const [name,eye,focus]=views[i];label=name;
- if((name==="Door 28"||name==="Underground")&&Number($('#count').value)<layout.burrow.site)$('#count').value=layout.burrow.site;
+ if((name==='Green door'||name==='Underground')&&!Number($('#count').value))return setView(0);
  target=vec(...focus);look(vec(...eye));
  $('#trees').checked=i<3;$('#routes').checked=i===3;
  document.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('active',i===j));resize();
@@ -98,9 +122,9 @@ canvas.ondblclick=e=>{
  if(hit&&hit.distance>.3){target=hit.point;look(camera.position);paint()}
 };
 document.querySelectorAll('input,select').forEach(n=>n.oninput=()=>{
- if(label==='Underground'&&Number($('#count').value)<layout.burrow.site)setView(2);
+ if((label==='Green door'||label==='Underground')&&!Number($('#count').value))setView(0);
  else paint();
 });
 new ResizeObserver(resize).observe(canvas);
 setView(location.hash==='#bird'?views.length-1:location.hash==='#burrow'?9:0);
-setInterval(()=>{if(!document.hidden)paint()},1000);
+setInterval(()=>{if(!document.hidden)paint()},1000/24);

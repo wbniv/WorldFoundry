@@ -8,6 +8,14 @@ TYPEHEADER(Beech Settings,BeechSettings)
     TYPEENTRYBOOLEAN(Hearth emission,,1,SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Make the flame cores luminous")
     TYPEENTRYBOOLEAN(Lantern light,,1,SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Illuminate surfaces around the wick")
     TYPEENTRYBOOLEAN(Lantern emission,,1,SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Make the wick luminous")
+    TYPEENTRYINT32(Season,,0,2,0,"Automatic|Woodland|Winter",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Automatic follows the local winter calendar")
+    TYPEENTRYBOOLEAN(Seasonal events,,1,SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Allow calendar changes including automatic winter")
+    TYPEENTRYINT32(Snowfall,,0,3,1,"Off|Light|Moderate|Heavy",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Falling snow outdoors in winter")
+    TYPEENTRYINT32(Snow accumulation,,0,2,1,"Light|Moderate|Deep",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Settled snow in winter")
+    TYPEENTRYBOOLEAN(Animal tracks,,1,SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Tracks in the snow")
+    TYPEENTRYBOOLEAN(Icicles,,1,SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Ice on winter ledges")
+    TYPEENTRYBOOLEAN(Visible breath,,1,SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Cold air breath outdoors")
+    TYPEENTRYINT32(Houses,,0,96,96,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"The cutaway is the first home")
     PROPERTY_SHEET_FOOTER
     @include scenelighting.inc
     @include global_settings.inc

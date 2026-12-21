@@ -1,6 +1,7 @@
 function blockout(T,layout){
 const vec=(x,y,z)=>new T.Vector3(x,z,-y),tmp=new T.Object3D();
 const cube=new T.BoxGeometry(),ball=new T.SphereGeometry(1,10,6),rough=new T.DodecahedronGeometry(1),pole=new T.CylinderGeometry(1,1,1,14),cone=new T.ConeGeometry(1,1,14),oct=new T.CylinderGeometry(1,1,1,8),disc=new T.CylinderGeometry(1,1,1,56);
+const twig=new T.ConeGeometry(1,1,5);
 const rock=new T.IcosahedronGeometry(1), canopy=new T.OctahedronGeometry(1);
 // Truncate the buried half so the turf never hangs into the entrance ladder.
 const turf=rock.clone(),vertices=turf.getAttribute('position');
@@ -19,6 +20,7 @@ function rod(a,b,r,c,g=pole){
  item(g,p.addScaledVector(v,.5),[r,length,r],c,new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),v.normalize()));
 }
 const bark=0x704832,wood=0xa97142,dark=0x39261e,green=0x365542,gold=0xffbb49,cream=0xffe3af;
+const snow=0xf1ede4,shade=0xb5c8d4,ice=0xc0e2ef;
 let seed=2212;
 function rand(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
 const [x0,y0,x1,y1]=layout.footprint;
@@ -27,7 +29,12 @@ const [x0,y0,x1,y1]=layout.footprint;
 const {site,front}=layout.burrow, [hx,hy]=layout.houses[site-1];
 const left=hx-7,right=hx+18,near=front-13;
 function ground(l,b,r,t){
+ const saved=layer;
+ layer=saved==='foreground'?'snowFront':'winter';
+ box((l+r)/2,(b+t)/2,-.45,r-l,t-b,.88,0xd5dce1);
+ layer=saved==='foreground'?'foreground':'summer';
  box((l+r)/2,(b+t)/2,-.45,r-l,t-b,.88,0x899565);
+ layer=saved;
 }
 ground(x0,front,x1,y1);
 ground(x0,y0,x1,near);
@@ -35,8 +42,9 @@ ground(x0,near,left,front);
 ground(right,near,x1,front);
 layer='foreground';
 ground(left,near,right,front);
-layer='core';
+layer='summer';
 oval(0,-1,.008,13,7,.022,0xc99356);
+layer='core';
 box(0,3.5,1.49,20,7,3,bark);
 box(0,-.03,1.52,19.8,.1,2.86,0xcb9057);
 box(0,-1.46,.06,20,3,.12,wood);
@@ -47,7 +55,11 @@ for(const s of [-1,1]){
  rod([0,4,8],[s*6,2,4],2.15,bark);
  rod([s*6,2,4],[s*11,1,2],1.2,bark);
  rod([s*11,1,2],[s*14,-2,.12],.8,bark,cone);
+ layer='winter';
+ for(let i=0;i<11;i++)oval(s*(3+i*.91),.84,7.04-i*.405,1.46,.97,.58,snow,rock);
+ layer='summer';
  for(let i=0;i<10;i++)oval(s*(3+i*.92),.5+rand(),6.7-i*.41,1.4,.68,.64,0x687439,rough);
+ layer='core';
 }
 oval(0,3,4,7,3,3.55,bark,rough);
 rod([0,9,3],[0,9,16],9,bark);
@@ -60,7 +72,9 @@ rod([0,9,16],[0,9,213],9,bark);
 for(let i=0;i<8;i++){
  const x=36*Math.sin(i*2.4),y=7+36*Math.cos(i*2.4),z=141+i*11;
  rod([0,7,z-48],[x,y,z],4.2,bark,cone);
+ layer='leaves';
  oval(x,y,z,38,39,32,0x506c3f,rough);
+ layer='woods';
 }
 layer='core';
 const [cx,cy,cz]=layout.dial,r=layout.radius;
@@ -180,8 +194,8 @@ layout.marks.forEach(([x,y],i)=>{
  for(let h of [.6,1.15,1.7]){box(t,-.69,h,.9,.58,.08,wood);oval(t,-.62,h+.17,.17,.13,.17,h===.6?cream:0x547d93)}
 });
 // One small, sheltered entrance per household. The cap bends at the lintel.
-for(const [x,y,w,d,h,angle,kind] of layout.houses){
- layer='homes';
+for(const [i,[x,y,w,d,h,angle,kind]] of layout.houses.entries()){
+ layer='home'+i;
  const rad=angle*Math.PI/180,c=Math.cos(rad),s=Math.sin(rad);
  const q=new T.Quaternion().setFromAxisAngle(vec(0,0,1),rad);
  function part(g,u,v,z,W,D,H,col){item(g,vec(x+u*c-v*s,y+u*s+v*c,z),[W,H,D],col,q)}
@@ -193,6 +207,12 @@ for(const [x,y,w,d,h,angle,kind] of layout.houses){
  part(cube,0,-1.1,2.08,2.42,.9,.14,dark);
  part(cube,-.31,-1.5,.029,1.34,.54,.098,wood);
  part(pole,.77,.14,1.94,.17,.17,1.02,bark);
+ layer='cap'+i;
+ part(turf,0,.12,.05,w/1.66,d/1.66,h/.83,snow);
+ part(rock,0,-1.12,2.18,1.52,.62,.21,snow);
+ layer='ice'+i;
+ for(const u of [-1.08,.86,1.06])
+  rod([x+u*c+1.55*s,y+u*s-1.55*c,2.16],[x+u*c+1.55*s,y+u*s-1.55*c,1.81-.17*u],.07,ice,cone);
 }
 // One physical doorway at the surface, with the occupied rooms underneath.
 // Local x runs along the section. +Y runs into the bank. Z=0 is the plank floor.
@@ -325,13 +345,30 @@ for(let i=0;i<180;i++){
  const x=rand()*570-285,y=rand()*376-188,h=55+rand()*160,r=1+rand()*3;
  if(reserved(x,y,r)||Math.hypot(x,y)<43||layout.houses.some(a=>Math.hypot(a[0]-x,a[1]-y)<10))continue;
  rod([x,y,0],[x,y,h],r,bark);
+ layer='twigs';
+ for(const d of [-1,1]){
+  const start=h*(.17+.29*Math.abs(Math.sin(x+d))),span=8+r*2;
+  const joint=[x+span*d*.54,y+3*d,start+12];
+  rod([x,y,start],[x+span*d,y+6*d,start+22],r*.6,bark,twig);
+  rod(joint,[joint[0]+d*9,y-5,start+16],r*.32,bark,twig);
+  rod(joint,[joint[0]-d*2,y+5,start+26],r*.25,bark,twig);
+  rod([x,y,start+r*.45],[joint[0],joint[1],joint[2]+r*.29],r*.19,snow,twig);
+ }
+ layer='leaves';
  for(let j=0;j<4;j++)oval(x+rand()*18-9,y+rand()*18-9,h-10+rand()*19,13,15,21,j%2?0x59704b:0x687739,canopy);
+ layer="woods";
 }
-layer='floor';
+layer='summer';
 for(let i=0;i<840;i++){
  const x=rand()*590-295,y=rand()*390-195;
  if(reserved(x,y,4)||Math.abs(x)<16&&Math.abs(y)<18||layout.houses.some(h=>Math.hypot(h[0]-x,h[1]-y)<5))continue;
- oval(x,y,0,1+rand()*3,1+rand()*3,.3+rand()*2,rand()>.5?0x637645:0x9ba35a,rock);
+ const w=1+rand()*3,d=1+rand()*3,h=.3+rand()*2;
+ oval(x,y,0,w,d,h,rand()>.5?0x637645:0x9ba35a,rock);
+ for(let k=0;k<3;k++){
+  layer='drift'+k;
+  oval(x,y,0,w*(.8+k*.2),d*(.8+k*.2),h*(.3+k*.42),snow,rock);
+ }
+ layer='summer';
 }
 for(const [x,y] of layout.districts)oval(x,y,.01,22,18,.024,0xb6a873);
 // First-pass scale landmarks beside the far settlements.
@@ -361,12 +398,19 @@ for(let i=0;i<4;i++){
   rod([x-31,y+34,4],[x-23,y+46,14],1.64,bark,cone);
   worker(x,y,.04,2);
  }else if(i===2){
+  layer='winter';
+  for(let j=0;j<9;j++){
+   const tip=[x-6+Math.sin(j*7)*4,y+Math.cos(j*7)*3,3+j*.34];
+   rod([x-6,y,0],tip,.13,bark,cone);
+   oval(...tip,.21,.22,.24,0xb63337,rock);
+  }
+  layer='summer';
   for(let j=0;j<6;j++){
    const a=j*1.047,r=4+j*.45;
    rod([x-6,y,0],[x-6+Math.cos(a)*r,y+Math.sin(a)*r,12-j*.6],.45,0x4c7034,cone);
    for(let k=1;k<7;k++)oval(x-6+Math.cos(a)*r*k/6,y+Math.sin(a)*r*k/6,(12-j*.6)*k/6,1.37,1,.32,0x719442,rough)
   }
-  worker(x,y,0,1);
+  layer='landmarks';worker(x,y,0,1);
  }else{
   // Tall lace-up boots. Keep a human-size sole and give the shaft a deep cuff.
   for(const a of [x-1.6,x+.6]){
@@ -384,6 +428,45 @@ for(let i=0;i<4;i++){
    }
   }
   worker(x+2.07,y-.28,.04,3);
+ }
+}
+// Snow on the upper arc, clear of the minute hand and the bird.
+layer='winter';
+for(let i=-12;i<=12;i++){
+ const a=i*.064;
+ oval(cx+1.15*r*Math.sin(a),cy-.23,cz+1.15*r*Math.cos(a),.64,.58,.27+.11*Math.cos(i),snow,rock);
+}
+for(let k=0;k<3;k++){
+ layer='drift'+k;
+ for(const side of [-1,1]){
+  oval(side*10,-1.7,0,3+k,2+k*.6,.55+k*.6,snow,rock);
+  layer='bank'+k;
+  oval(hx+side*2.4,hy-1,0,1.46,.69,.26+.34*k,snow,rock);
+  layer='drift'+k;
+ }
+}
+const [ax,ay]=layout.districts[1];
+for(let j=0;j<16;j++){
+ layer='prints';
+ oval(ax+3+j*.42,ay-17.2+(j%2)*.29,.045,.18,.09,.019,0x8796a4,rock);
+ layer='frontPrints';
+ oval(hx-.63+(j%2)*.16,front-.24-j*.27,.002,.061,.1,.019,0x8796a4,rock);
+}
+layer='cap0';
+for(let i=0;i<17;i++)oval(hx-3+i*1.06,front+.4,.018,.95,.56,.12+.046*Math.cos(i),snow,rock);
+layer='breath';
+for(let j=0;j<4;j++)oval(ax+3.64+.15*j,ay-16,3.33+j*.095,.09+j*.022,.12,.09,shade,rock);
+// Repeated vertical cells let each band descend one cell before wrapping.
+for(let k=0;k<3;k++){
+ for(const [x,y,z] of [layout.eye,layout.burrow.door[0],...layout.cameras.map(c=>c[0])]){
+  const close=x===layout.burrow.door[0][0];
+  layer=(close?'doorFlakes':'flakes')+k;
+  for(let i=0;i<(close?9:48);i++){
+   const dx=(rand()-.5)*(close?6:26),dy=(close?1:4)+rand()*(close?2:14);
+   if(x===0&&Math.abs(dx)<6.7)continue;
+   const base=rand()*6,size=(.021+rand()*.031)*(close?.36:1);
+   for(let j=0;j<(close?2:5);j++)oval(x+dx,y+dy,base+j*6,size,size,size,snow,canopy);
+  }
  }
 }
 return batches;
