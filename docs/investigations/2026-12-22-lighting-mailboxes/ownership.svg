@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 444" role="img" aria-labelledby="title desc">
+<title id="title">Proposed lighting ownership</title>
+<desc id="desc">Blender initializes the actors. Director writes actor controls and a global fade. The renderer reads actors and the view settings each frame.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" orient="auto" refX="7" refY="4"><path d="M0 0L8 4L0 8Z" fill="#52726b"/></marker>
+<style>text{font-family:system-ui,sans-serif;fill:#163831;text-anchor:middle;font-size:17px}.h{font-size:20px;font-weight:700}.l{font-size:15px;fill:#48655e}.edge{stroke:#52726b;stroke-width:2;fill:none;marker-end:url(#arrow)}</style></defs>
+<rect width="920" height="444" rx="16" fill="#f4f3ec"/>
+<rect x="29" y="24" width="385" height="82" rx="10" fill="#dce9de"/>
+<text x="222" y="56" class="h">Blender + exporter</text><text x="222" y="83">Power, colour, range, parent, material</text>
+<rect x="506" y="24" width="385" height="82" rx="10" fill="#dce9de"/>
+<text x="698" y="56" class="h">Level director</text><text x="698" y="83">Time, movement, visibility, selection</text>
+<path class="edge" d="M157 106V181"/><path class="edge" d="M157 118H385V181"/><path class="edge" d="M584 160H285V181"/><path class="edge" d="M584 106V181"/><path class="edge" d="M791 106V181"/>
+<text x="224" y="147" class="l">Initialize once</text><text x="513" y="147" class="l">Actor writes</text><text x="718" y="147" class="l">Global fade</text>
+<rect x="29" y="184" width="612" height="100" rx="10" fill="#ffdfaa"/>
+<path stroke="#c18d43" d="M335 200V268"/>
+<text x="182" y="222" class="h">Point actor</text><text x="182" y="252">Transform, power, shadow</text>
+<text x="490" y="222" class="h">Mesh actor</text><text x="490" y="252">Emission scale, reception</text>
+<rect x="661" y="184" width="230" height="100" rx="10" fill="#d9e6f0"/>
+<text x="776" y="222" class="h">Level and view</text><text x="776" y="252">Fade, bloom, exposure</text>
+<path class="edge" d="M182 284V352"/><path class="edge" d="M490 284V352"/><path class="edge" d="M776 284V352"/>
+<text x="270" y="324" class="l">Light data</text><text x="573" y="324" class="l">Draw data</text><text x="706" y="324" class="l">Settings</text>
+<rect x="29" y="355" width="862" height="66" rx="10" fill="#163831"/>
+<text x="460" y="395" style="fill:white;font-size:20px;font-weight:600">Renderer reads the current values for each view</text>
+</svg>

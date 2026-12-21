@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who owns a light? · World Foundry</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#183831;--accent:#935012;--paper:#fffefa;--line:#d6ded6}
+body{background:var(--paper);color:var(--ink);margin:0;font:17px/1.61 system-ui,sans-serif}
+header{background:#12342e;color:#fffdf3;border-bottom:4px solid #eda54e}
+section,figure,p{margin:1em 0}
+.wrap{width:min(100% - 40px,970px);margin:auto}
+header .wrap{padding:40px 0 31px}
+.eyebrow,legend{font:700 12px system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#f8c479}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.14}
+h1{font-size:clamp(42px,6.6vw,72px);margin:13px 0 16px;letter-spacing:-.025em}
+.meta{color:#cde2d9;font-size:14px}
+nav{display:flex;gap:7px 20px;flex-wrap:wrap;margin-top:23px;font-size:14px}
+nav a{color:white}
+a{color:#00624f;text-underline-offset:3px;overflow-wrap:anywhere}
+a:hover{color:var(--accent)}nav a:hover{color:#f8c479}
+main.wrap{padding:9px 0 68px}
+main>p:first-child{font:24px/1.52 Georgia,serif;margin-top:1em}
+h2{margin:1.5em 0 .55em;padding-top:.7em;border-top:1px solid #afc5b9;font-size:clamp(30px,4vw,39px)}
+h3{margin:1.5em 0 .5em;font-size:clamp(24px,3.3vw,30px);color:#884510}
+img{display:block;max-width:100%;width:100%;border-radius:9px}
+p:has(>em:only-child){font-size:14px;color:#496159}
+.scroll{overflow-x:auto;margin:22px 0}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+th{text-align:left;background:#e6eee8;font-weight:650}
+th,td{border-bottom:1px solid var(--line);padding:10px 12px;vertical-align:top}
+tr:nth-child(even){background:#f6f7f2}td:has(img){width:50%;padding:7px 3px}
+code{background:#edf1ea;border-radius:4px;padding:.08em .25em;font-size:.9em;overflow-wrap:anywhere}
+pre{padding:20px;background:var(--ink);color:#fff9dd;border-radius:8px;overflow-x:auto}pre code{background:none}
+#probe{background:#143832;color:white;border-radius:12px;padding:22px 25px}
+.controls,.metrics{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+fieldset{border:0;margin:0;padding:0;min-width:0}legend{margin-bottom:10px}
+button{font:600 14px system-ui;color:white;background:transparent;border:1px solid #829e95;cursor:pointer;padding:9px 13px;margin:0 3px 6px 0;border-radius:6px}
+button[aria-pressed=true]{background:#ffcc81;color:#143832;border-color:#ffcc81}
+button:focus-visible{outline:3px solid white;outline-offset:2px}
+.metrics{margin:20px 0 16px;display:grid;grid-template-columns:repeat(4,1fr)}
+.metrics b{font-size:clamp(23px,3vw,34px);font-weight:550;display:block;font-variant-numeric:tabular-nums}
+.metrics span,.hint{font-size:13px;color:#cfe1db}
+.track{height:6px;background:#345a50;border-radius:4px;margin-top:6px}.track i{display:block;height:100%;background:#ffcc81;border-radius:4px}
+.metrics>div:first-child i{background:#7cd4bc}
+@media(max-width:680px){body{font-size:16px}.wrap{width:calc(100% - 30px)}#probe{padding:17px 13px}.metrics{grid-template-columns:repeat(2,1fr)}button{padding:9px 7px}th,td{padding:8px}table{min-width:540px}pre{font-size:14px}}
+@media print{header,#probe{background:white;color:#143832}nav,#probe{display:none}.meta,.eyebrow{color:#143832}body{font-size:11pt}h2,h3{break-after:avoid}tr,img,pre{break-inside:avoid}.scroll{overflow:visible}pre{white-space:pre-wrap}}
+</style></head><body>
+<header><div class="wrap"><div class="eyebrow">World Foundry &nbsp; / &nbsp; Investigations</div>
+<h1>Who owns a light?</h1><div class="meta">22 December 2026 &nbsp; · &nbsp; Lighting and mailbox scope &nbsp; · &nbsp; Revision 6671e338a</div>
+<nav><a href="#probe">Garden readings</a><a href="#system-and-actor-describe-different-things">Ownership</a><a href="#six-changes-worth-making">Six changes</a><a href="#implementation-order">Order of work</a><a href="#reproduce-the-measurements">Reproduce</a></nav>
+</div></header>
+<main class="wrap">
+<p><strong>Keep the mailbox ranges. Change who writes the values.</strong> The engine already gives each light its own power and each mesh its own emission. Færy Garden ties them together again in its director. At night, setting Emission to zero also turns off the light on eight doorsteps.</p>
+<p>The first fix belongs in the garden script. The most important engine fix is to preserve an actor’s live settings when its room reloads. Both are recommendations for review before WATERCOLOR. This investigation changes no engine or level behaviour.</p>
+<h2 id="what-the-garden-actually-does">What the garden actually does</h2>
+<p><a href="../howto/lighting/garden.png"><img alt="Færy Garden on desktop GL, with the keeper and the cottage lights" src="../howto/lighting/garden.png" /></a></p>
+<p><em>Færy Garden, desktop GL. This image identifies the scene. The readings below come from the director running in the zForth test host.</em></p>
+<p>The <strong>Emission</strong> slider controls luminous surfaces. <strong>Lantern light</strong> and <strong>Cottage spill</strong> control the pools of light. A useful test is to turn down the luminous surfaces while keeping both pools on. Today that changes all three.</p>
+
+<section id="probe" hidden>
+<div class="controls">
+<fieldset><legend>Local time</legend>
+<button data-time="17:58:26">Dusk · 17:58:26</button>
+<button data-time="23:00:04">Night · 23:00:04</button></fieldset>
+<fieldset><legend>Emission</legend>
+<button data-pct="100">100%</button>
+<button data-pct="50">50%</button>
+<button data-pct="0">0%</button></fieldset>
+</div>
+<div class="metrics" aria-live="polite"></div>
+<div class="hint">Measured director writes · Bars compare each value with its 100% reading at the selected time.</div>
+</section>
+
+
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Local time</th>
+<th style="text-align: right;">Emission</th>
+<th style="text-align: right;">Scene multiplier</th>
+<th style="text-align: right;">Wick power</th>
+<th style="text-align: right;">Active porches</th>
+<th style="text-align: right;">Highest porch power</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>17:58:26</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">0.2124</td>
+<td style="text-align: right;">2.9736</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0.8071</td>
+</tr>
+<tr>
+<td>17:58:26</td>
+<td style="text-align: right;">50%</td>
+<td style="text-align: right;">0.2124</td>
+<td style="text-align: right;">1.4868</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0.4036</td>
+</tr>
+<tr>
+<td>17:58:26</td>
+<td style="text-align: right;">0%</td>
+<td style="text-align: right;">0.2124</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>23:00:04</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">1.0000</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">3.8</td>
+</tr>
+<tr>
+<td>23:00:04</td>
+<td style="text-align: right;">50%</td>
+<td style="text-align: right;">1.0000</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">1.9</td>
+</tr>
+<tr>
+<td>23:00:04</td>
+<td style="text-align: right;">0%</td>
+<td style="text-align: right;">1.0000</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The global mailbox stayed constant at each time.</strong> In <a href="../../wflevels/faery_garden/director.py">the garden director</a>, <code>mc-density</code> computes the night factor as <code>(1 - daylight)^2</code> and sends it to <code>SCENE_EMISSION</code>. It also multiplies that factor by the Emission percentage and stores the result in global user cell 593. The wick and porch power calculations both read 593. At night, 100 × 0.14 gives 14 for the wick and 100 × 0.038 gives 3.8 for a fully lit porch. At zero, both products vanish.</p>
+<p><strong>Proposed result.</strong> At 23:00:04, changing only Emission should leave the wick at 14 and eight porches active, with a peak power of 3.8. The luminous surfaces and their halos should change. Preserve the existing dusk fade and default appearance.</p>
+<h2 id="system-and-actor-describe-different-things">System and actor describe different things</h2>
+<p><strong>System</strong> tells the author who defines the mailbox behaviour. <strong>Actor</strong> tells the script whose value it addresses. The same number can identify a system control on thousands of actors. A local system control uses the actor’s own implementation and requires no allocated user cell.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Scope</th>
+<th>Engine-defined system mailbox</th>
+<th>Script-defined user storage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Level</td>
+<td><code>SCENE_EMISSION</code> (1939) applies one multiplier to all emitters.</td>
+<td>Cell 593 currently holds the garden’s combined dimmer. The renderer has no contract with that cell.</td>
+</tr>
+<tr>
+<td>Actor</td>
+<td><code>POINT_POWER</code> (3052) on a Point or <code>EMISSION_SCALE</code> (3053) on a mesh.</td>
+<td>Local cells beginning at 2000, allocated on the actor when a script needs private state.</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="2026-12-22-lighting-mailboxes/ownership.svg"><img alt="Proposed ownership. Blender supplies defaults to actors. The director writes actor controls and an optional global fade. The renderer reads actor and scene state for the frame." src="2026-12-22-lighting-mailboxes/ownership.svg" /></a></p>
+<p>The <a href="../../engine/stubs/scripting_zforth.cc">zForth host</a> selects the current actor for <code>write-mailbox</code> and the specified actor for <code>write-actor-mailbox</code>. <a href="../../wfsource/source/game/actor.cc">ActorMailboxes</a> handles local system IDs. Global system IDs reach <a href="../../wfsource/source/game/mailbox.cc">LevelMailboxes</a>. A director can read and write another actor directly. The write reaches its handler immediately. A script that already ran reacts on its next update.</p>
+<p>In this example <code>wick</code>, <code>hearth</code> and <code>lantern</code> push actor indices. The first two lines copy half the wick’s intensity to a different light. The last two demonstrate progressively wider scope.</p>
+<pre><code class="language-forth">INDEXOF_POINT_POWER wick read-actor-mailbox
+0.5 * INDEXOF_POINT_POWER hearth write-actor-mailbox
+0 INDEXOF_EMISSION_SCALE lantern write-actor-mailbox
+0.5 INDEXOF_SCENE_EMISSION write-mailbox
+</code></pre>
+<p>Keep colour (3048–3050), power (3052), range (3055) and shadow (3056) on the light. Keep emission scale (3053) and local reception (3054) on the mesh instance. Reserve 1939 for an intentional scene-wide fade. Bloom, exposure and resolution belong to the view. The <a href="../reference/scripted-light-controls.md">script reference</a> lists ranges and examples.</p>
+<h2 id="six-changes-worth-making">Six changes worth making</h2>
+<h3 class="finding" id="1-let-the-porch-actors-supply-their-positions">1. Let the porch actors supply their positions</h3>
+<p><strong>Finding from source.</strong> The <a href="../../wflevels/faery_garden/generate.py">generator</a> places sixteen points. The director’s <code>spill_words</code> independently calculates their positions, fills 48 global user cells (1400–1447) and sets flag 1448. A moved lamp can illuminate its new doorstep while the director ranks it using its old position.</p>
+<p><strong>Proposal.</strong> Read <code>X_POS</code>, <code>Y_POS</code> and <code>Z_POS</code> from each unparented porch actor with <code>read-actor-mailbox</code>. Keep the window gates, camera test, nearest-eight selection and ninth-candidate fade in the director. Only the duplicate coordinates and initialization flag go away. These reads are suitable for the stationary porch actors. For a parented light, the renderer computes a world position from its parent and offset.</p>
+<p><strong>Check.</strong> Move a lit porch across the eighth-place boundary without changing the site table. The selected actors must follow the actual move. Exercise 0, 7, 8, 12 and 16 houses. Compare the cost of live reads before claiming a performance gain.</p>
+<h3 class="finding" id="2-separate-the-wicks-glow-from-the-light-it-casts">2. Separate the wick’s glow from the light it casts</h3>
+<p><strong>Measured in the garden.</strong> The shared dimmer in cell 593 makes independent comparisons impossible. The <a href="../howto/lighting.md">plain room study</a> already demonstrates that the renderer can move the pool without moving the luminous material.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Point by the left lamp</th>
+<th>Point moved right</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../howto/lighting/study_lit.png"><img alt="Left lamp emits and the wall is lit on the left" src="../howto/lighting/study_lit.png" /></a></td>
+<td><a href="../howto/lighting/study_move.png"><img alt="Left lamp still emits while the wall is lit on the right" src="../howto/lighting/study_move.png" /></a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Proposal.</strong> Apply the Emission percentage only to visible emission. Use the same clock-derived night factor for point lights, multiplied by their own power, visibility gates and selection fades. The existing <strong>Lantern light</strong> and <strong>Cottage spill</strong> controls remain independent.</p>
+<p><strong>Check.</strong> Repeat the recorded sweep. Then turn off only Lantern light. The wick should still glow, and the porches should stay lit. Turn off Cottage spill separately and verify the reverse.</p>
+<h3 class="finding" id="3-respect-blenders-authored-intensity">3. Respect Blender’s authored intensity</h3>
+<p><strong>Finding from source.</strong> The <a href="../plans/2026-12-22-gnome-cuckoo-village/preview.py">beech preview</a> sets both lanterns to 1.5 and the hearth to 1.2 in Blender. Its director writes those same constants every tick. An artist can change a Point and see that edit disappear on the first update.</p>
+<p><strong>Proposal.</strong> Keep <code>POINT_POWER</code> as an absolute intensity. First try generating the script’s base values from the same authored data the <a href="../../wftools/wf_blender/export_level.py">exporter</a> uses. Apply the switch and flicker to that fixed base. Never multiply last frame’s output repeatedly. If several independent controllers need to compose at runtime, evaluate a separate actor-local multiplier then.</p>
+<p><strong>Check.</strong> Author one lantern at twice the other’s intensity. Toggle both off and on, jump the clock and reload. The ratio should return to 2:1. Verify that the fire oscillates about the edited base without drift.</p>
+<h3 class="finding" id="4-attach-the-garden-light-to-the-lantern">4. Attach the garden light to the lantern</h3>
+<p><strong>Finding from source.</strong> The garden animates <code>Tool5</code>, then repeats the swing calculation to place <code>WickLight</code> with three position writes. The beech already exports a light attached to the carrying actor.</p>
+<p><strong>Proposal.</strong> Give the garden point a <code>Light parent</code> referencing <code>Tool5</code> and measure the wick offset in prop coordinates. Animate the prop once. Keep the bridge blocker and primary slot. Preserve the existing power gate when the prop is hidden. The <a href="../../wfsource/source/game/level.cc">level renderer</a> already applies the parent transform. This is an object attachment. Bone attachment remains outside the current exporter.</p>
+<p><strong>Check.</strong> Compare the wick centre against the existing motion at both swing extremes and under the bridge. Test the keeper’s absence, the handoff and a camera cut. Check for a detached pool or light from a hidden lantern.</p>
+<h3 class="finding" id="5-preserve-live-values-when-render-assets-reload">5. Preserve live values when render assets reload</h3>
+<p><strong>Risk identified in code.</strong> <a href="../../wfsource/source/game/actor.cc">Actor::BindAssets</a> reads emission scale and reception from the Mesh OAD when lighting is active. <a href="../../wfsource/source/room/actrooms.cc">Active room management</a> unbinds and rebinds stationary actors. Rebinding can overwrite a live mailbox edit. The single-room desktop captures do not exercise this path.</p>
+<p><strong>Proposed engine change.</strong> Initialize both values once on the actor from its OAD. On each bind, copy the current actor values into the new render object, as the engine already does with actor scale. Preserve writes made before a render object exists. A newly created actor starts from its authored defaults.</p>
+<p><strong>Check.</strong> On one of two actors sharing a mesh, write 0.25 to emission scale and disable reception once. Leave the room far enough to evict its assets, then return without another script write. Read back both mailboxes and capture both instances. The neighbour must remain unchanged.</p>
+<h3 class="finding" id="6-identify-scene-lighting-settings-explicitly">6. Identify scene lighting settings explicitly</h3>
+<p><strong>Risk identified in code.</strong> <a href="../../wfsource/source/game/level.cc">Level::ReadLightingControls</a> discovers a settings holder by looking for the label <code>Bloom intensity</code>. It then copies every stored field into a map keyed by name. A second settings holder can overwrite a value according to load or edit order.</p>
+<p><strong>Proposed engine change.</strong> Declare one owner for the shared <a href="../../wfsource/source/oas/scenelighting.inc">lighting settings</a> through the settings registry. Bind only the known lighting fields by stable identifiers. Diagnose duplicate ownership. Preserve automatic lighting for scenes containing points or emitters without a settings holder. A separate invisible <code>SceneLighting</code> actor would add no useful state.</p>
+<p><strong>Check.</strong> Load a bare room, a room with one Point, a room with emission alone, a level with a valid settings holder and one with an unrelated field called Bloom intensity. Verify live edits, duplicate-owner diagnostics and the ordinary scene’s pass bypass.</p>
+<h2 id="implementation-order">Implementation order</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Work</th>
+<th>Evidence needed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 · Level scripts</td>
+<td>Separate emission and point power, then replace the porch coordinate cache.</td>
+<td>Repeat the zForth sweep and move one porch across the selection boundary.</td>
+</tr>
+<tr>
+<td>2 · Authoring</td>
+<td>Derive base power from authored values and attach the garden wick to its prop.</td>
+<td>Edited power survives toggles. The light follows the swing and remains blocked by the bridge.</td>
+</tr>
+<tr>
+<td>3 · Engine review</td>
+<td>Preserve actor state through rebinding, then register the scene controls explicitly.</td>
+<td>Two-room regression and settings isolation tests. Obtain separate engine approval before implementation.</td>
+</tr>
+<tr>
+<td>4 · Renderer comparison</td>
+<td>Use the same camera, time, exposure and light state for Standard and WATERCOLOR.</td>
+<td>Compare appearance and FPS over time only after the controls operate independently.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="reproduce-the-measurements">Reproduce the measurements</h2>
+<p>Run the <a href="2026-12-22-lighting-mailboxes/probe.py">probe</a> from the repository root with Python and the C/C++ compilers used by the <a href="../../tests/test_faery_garden.py">garden test</a>. It compiles the clock test host in a temporary directory. It reads the garden’s actor map and settings, runs the generated director and records the last power write to each point per tick.</p>
+<pre><code class="language-sh">python3 docs/investigations/2026-12-22-lighting-mailboxes/probe.py
+</code></pre>
+<p>The <a href="2026-12-22-lighting-mailboxes/baseline.csv">baseline CSV</a> includes the return to 100%. Both times reproduced their initial readings. The run used 16 houses, six residents and enabled Window lights, Lantern light and Cottage spill. The test host supplies director defaults for the remaining properties. The readings describe script output before rendering. They establish neither perceived brightness nor a frame-rate change.</p></main>
+<script>
+const samples=[{"time": "17:58:26", "emission_pct": "100", "scene_multiplier": "0.2124", "cell_593": "21.2400", "wick_power": "2.9736", "active_porches": "4", "max_porch_power": "0.8071"}, {"time": "23:00:04", "emission_pct": "100", "scene_multiplier": "1.0000", "cell_593": "100.0000", "wick_power": "14.0000", "active_porches": "8", "max_porch_power": "3.8000"}, {"time": "17:58:26", "emission_pct": "50", "scene_multiplier": "0.2124", "cell_593": "10.6200", "wick_power": "1.4868", "active_porches": "4", "max_porch_power": "0.4036"}, {"time": "23:00:04", "emission_pct": "50", "scene_multiplier": "1.0000", "cell_593": "50.0000", "wick_power": "7.0000", "active_porches": "8", "max_porch_power": "1.9000"}, {"time": "17:58:26", "emission_pct": "0", "scene_multiplier": "0.2124", "cell_593": "0.0000", "wick_power": "0.0000", "active_porches": "0", "max_porch_power": "0.0000"}, {"time": "23:00:04", "emission_pct": "0", "scene_multiplier": "1.0000", "cell_593": "0.0000", "wick_power": "0.0000", "active_porches": "0", "max_porch_power": "0.0000"}, {"time": "17:58:26", "emission_pct": "100", "scene_multiplier": "0.2124", "cell_593": "21.2400", "wick_power": "2.9736", "active_porches": "4", "max_porch_power": "0.8071"}, {"time": "23:00:04", "emission_pct": "100", "scene_multiplier": "1.0000", "cell_593": "100.0000", "wick_power": "14.0000", "active_porches": "8", "max_porch_power": "3.8000"}];
+const panel=document.querySelector('#probe');
+const cols=[['scene_multiplier','Scene multiplier'],['wick_power','Wick power'],['active_porches','Active porches'],['max_porch_power','Peak porch power']];
+let time='23:00:04',pct='50';
+function show(){
+ const at=p=>samples.find(r=>r.time===time && r.emission_pct===p);
+ const row=at(pct), base=at('100');
+ panel.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.time===time||b.dataset.pct===pct));
+ panel.querySelector('.metrics').innerHTML=cols.map(([k,label])=>
+ '<div><span>'+label+'</span><b>'+Number(row[k])+'</b><div class="track"><i style="width:'+(100*row[k]/base[k])+'%"></i></div></div>').join('');
+}
+panel.querySelectorAll('button').forEach(b=>b.onclick=()=>{time=b.dataset.time||time;pct=b.dataset.pct||pct;show()});
+show();panel.hidden=false;
+</script></body></html>
