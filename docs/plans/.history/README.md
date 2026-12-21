@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-21](https://github.com/wbniv/WorldFoundry/commit/ec7ce6d44) | Compose morph targets, weighted joints and procedural waves in one CPU pose |
 | [2026-12-20](https://github.com/wbniv/WorldFoundry/commit/f21acebd4) | Classify the Bruegel village as a feature in the plan index |
 | [2026-12-20](https://github.com/wbniv/WorldFoundry/commit/2f40ff316) | Specify skating and dragon flight studies and index the Bruegel outline |
 | [2026-12-20](https://github.com/wbniv/WorldFoundry/commit/fe3e01d90) | Compare six game engines and plan offline mesh reuse for Wind Orchard |
@@ -164,6 +165,11 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+ec7ce6d44	author	Will Norris
+ec7ce6d44	added	1
+ec7ce6d44	deleted	0
+ec7ce6d44	files	1
+ec7ce6d44	body	Export bind data and wave attributes from Blender and drive the complete pose through a single zForth submission. Keep immutable rest geometry, isolate posed copies and update face normals after the final stage.\n\nAdd a runnable spotted ray, regression coverage for each stage combination, and the animation design and authoring guide.
 f21acebd4	author	Will Norris
 f21acebd4	added	1
 f21acebd4	deleted	1

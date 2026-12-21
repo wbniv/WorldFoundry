@@ -1,0 +1,247 @@
+"""Crabs layout and exported zForth tests. Build the level before testing its director."""
+
+import json
+import math
+import subprocess
+import sys
+import types
+from pathlib import Path
+from unittest.mock import patch
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "build/crabs/crabs"
+with patch.object(sys, "path", [str(ROOT / "wflevels"), *sys.path]):
+    from scatter import contains, scatter
+
+POLY = ((0, 0), (5, 0), (5, 1), (3, 1), (3, 5), (0, 5))
+
+
+def test_random_groups():
+    def run(seed):
+        return scatter(
+            "burrows", seed, POLY, 12, 0.23, 0.12, holes=[(1, 1, 0.52)], support=lambda x, y, r: y - r > 0.3
+        )
+
+    sites, _ = run(42)
+    assert len(sites) == 12
+    assert sites == run(42)[0] and sites != run(43)[0]
+    for i, s in enumerate(sites):
+        p = s.x, s.y
+        assert contains(POLY, *p, 0.23) and math.dist(p, (1, 1)) >= 0.75
+        assert s.y >= 0.53
+        assert all(math.dist(p, (t.x, t.y)) >= 0.58 for t in sites[:i])
+    assert not contains(POLY, 2.9, 0.9, 0.2)
+    assert not contains(POLY, 4, 2, 0.1)
+    assert not scatter("burrows", 42, POLY, 0, 0.3)[0]
+    assert not scatter("burrows", 42, POLY, 4, 5, attempts=10)[0]
+    assert sites == run(42)[0]
+
+
+def test_exported_director(tmp_path):
+    if not (OUT / "actor-map.json").is_file():
+        pytest.skip("run wflevels/crabs/build.sh")
+    # Reuse the repository zForth fixture with a recording kind-8 syscall.
+    import verify_minute_machine_forth as vm
+
+    data = json.loads((OUT / "actor-map.json").read_text())
+    ix = data["indices"]
+    fields = data["fields"]
+    source = (OUT / "director.fth").read_text().removesuffix("shore-tick\n")
+    header = (
+        ": r@ ' lit , 0 , ' pickr , ; immediate "
+        + ": deform-block 182 sys ; 8192 constant JOYSTICK_BUTTON_RIGHT 16384 constant JOYSTICK_BUTTON_LEFT 1 constant JOYSTICK_BUTTON_A\n"
+    )
+    gen = types.SimpleNamespace(default_indices=lambda: ix, definitions=lambda _: header + source)
+    host = vm.HOST.replace('eval("mm-tick")', 'eval("shore-tick")').replace(
+        "zf_pop(c); zf_pop(c); zf_push(c, 0.0f); zf_push(c, 0.0f);",
+        """int f=zf_pop(c), a=zf_pop(c);
+        zf_push(c,amb[{a,f}]); zf_push(c,1);
+      } else if ((int)id == 182) {
+        int a=zf_pop(c), kind=zf_pop(c), n=zf_pop(c), b=zf_pop(c);
+        if(kind!=8 || n>104 || b!=700) abort();
+        printf("POSE %d",a);
+        for(int i=0;i<n;i++) printf(" %.9g",mbx[b+i]);
+        printf("\\n"); zf_push(c,0);""",
+    )
+    host = host.replace("mbx[i] = v; }", "mbx[i] = v; if(i>=220 && i<=272) writes.push_back({0, i, v}); }")
+    ids, _ = vm.build_with(
+        tmp_path,
+        host,
+        ["X_POS", "Y_POS", "Z_POS", "ROTATION_C", "TIME", "HARDWARE_JOYSTICK1_RAW", "CAMSHOT"],
+        gen,
+    )
+    samples = [2.3 + i / 300 for i in range(231)]
+    settings = {
+        "View": 0,
+        "Layout": 0,
+        "Scatter preview": 0,
+        "Walk and swim": 1,
+        "Claw actions": 1,
+        "Feeding morph": 1,
+        "Algae wave": 1,
+        "Animated reds": 8,
+    }
+    commands = []
+    # Check the completed fan, the advancing wash, the ebb and a second cycle.
+    wash = [0.0, 23.7, 24.6, 25.5, 26.9, 27.0, 50.7, 53.9]
+    for t in samples + [3.0, 3.0, 3.0] + wash:
+        if len(commands) >= len(samples):
+            settings.update(
+                {
+                    "Layout": (len(commands) - len(samples)) % 3,
+                    "Scatter preview": 1,
+                    "View": 4,
+                    "Animated reds": 2,
+                    "Claw actions": 0,
+                    "Feeding morph": 0,
+                    "Algae wave": 0,
+                    "Walk and swim": 0,
+                }
+            )
+        commands.append(
+            "".join(f"A {ix['CrabSettings']} {fields[k]} {v}\n" for k, v in settings.items())
+            + f"M 1906 {t}\nT\n"
+        )
+    result = subprocess.run(
+        [tmp_path / "host", tmp_path / "bootstrap.fth", tmp_path / "director.fth"],
+        input="".join(commands),
+        text=True,
+        capture_output=True,
+        check=True,
+    )
+    frames = result.stdout.strip().split("END\n")
+    assert len(frames) == len(commands)
+    ghost = data["cast"]["Ghost"]
+    positions = {}
+    traces = []
+    layouts = []
+    for i, frame in enumerate(frames):
+        assert "RESULT 0 dsp 0 rsp 0" in frame, frame[-600:]
+        calls = {}
+        writes = {}
+        for line in frame.splitlines():
+            row = line.split()
+            if row[0] == "POSE":
+                calls[int(row[1])] = list(map(float, row[2:]))
+            if row[0] == "W":
+                writes[int(row[1]), int(row[2])] = float(row[3])
+        assert len(calls) == (15 if i < len(samples) else 9)
+        for name, spec in data["cast"].items():
+            if ix[name] not in calls:
+                continue
+            channels = calls[ix[name]]
+            assert len(channels) == dict(Blue=97, Decorator=93).get(name, 91)
+            assert all(map(math.isfinite, channels))
+        if i >= len(samples):
+            layout = (i - len(samples)) % 3
+            for j in range(3):
+                assert writes[0, 220 + j] == writes[0, 223 + j] == (layout == j)
+            if i >= len(samples) + 3:
+                t = wash[i - len(samples) - 3] % 27
+                filled = sum(writes[0, k] for k in range(230, 272))
+                if t == 0 or t >= 25.5:
+                    assert filled == 0
+                elif t < 24:
+                    assert filled == 42
+                else:
+                    assert 0 < filled < 42
+                continue
+            layouts.append(writes[ix["Fiddler"], ids["X_POS"]])
+            assert calls[ix["Decorator"]][-1] == 0 and calls[ix["Fiddler"]][0] == 0
+            assert writes[ix["LookAt"], ids["X_POS"]] == writes[ix["Blue"], ids["X_POS"]]
+            continue
+        # Reconstruct the right-front leg from the actual local Y turns.
+        x = writes[ix["Ghost"], ids["X_POS"]]
+        pose = calls[ix["Ghost"]]
+        a, b = [pose[11 + 3 * ghost["bones"].index(k)] * math.tau for k in ("r0", "r0shin")]
+        fx = x + 0.8 * (
+            0.357
+            + (0.76 * 1.13 - 0.357) * math.cos(a)
+            + 0.19 * math.sin(a)
+            + 0.24 * 1.13 * math.cos(a + b)
+            - 0.513 * math.sin(a + b)
+        )
+        z = 0.8 * (
+            0.34
+            - (0.76 * 1.13 - 0.357) * math.sin(a)
+            + 0.19 * math.cos(a)
+            - 0.24 * 1.13 * math.sin(a + b)
+            - 0.513 * math.cos(a + b)
+        )
+        phase = x / 0.8 / 0.32
+        if phase % 1 < 0.499:
+            positions.setdefault(int(phase), []).append(fx)
+        traces.append((samples[i], x, fx, z))
+    assert len(set(layouts)) == 3 and len(positions) > 10
+    drift = max(max(v) - min(v) for v in positions.values())
+    assert drift < 0.0002, drift
+    assert max(row[3] for row in traces) > 0.09
+    print(f"Ghost right front foot, {len(samples)} samples, maximum stance drift {drift:.7f}")
+    # Evaluate a full tour, its wrap and overrides against the actual actor tracks.
+    def camera_tick(t, view=8, preview=0, buttons=0):
+        return (
+            f"A {ix['CrabSettings']} {fields['View']} {view}\n"
+            f"A {ix['CrabSettings']} {fields['Scatter preview']} {preview}\n"
+            f"M {ids['HARDWARE_JOYSTICK1_RAW']} {buttons}\nM 1906 {t}\nT\n"
+        )
+
+    times = [i / 4 for i in range(481)]
+    tour = [camera_tick(t) for t in times]
+    tour.extend([
+        camera_tick(120.1, buttons=8192), camera_tick(120.2, buttons=8192),
+        camera_tick(120.3), camera_tick(120.4, buttons=1), camera_tick(120.5),
+        camera_tick(121), camera_tick(128), camera_tick(137.5),
+        camera_tick(137.6, preview=1), camera_tick(155, view=0),
+    ])
+    result = subprocess.run(
+        [tmp_path / "host", tmp_path / "bootstrap.fth", tmp_path / "director.fth"],
+        input=commands[0].split("M 1906")[0] + "".join(tour), text=True, capture_output=True, check=True,
+    )
+    shots = result.stdout.strip().split("END\n")
+    assert len(shots) == len(tour)
+    centres = {10: "Fiddler", 27.5: "Blue", 45: "Decorator", 65: "Fiddler", 82.5: "Blue", 95: "Decorator"}
+    last = None
+    for i, frame in enumerate(shots):
+        assert "RESULT 0 dsp 0 rsp 0" in frame
+        rows = [line.split() for line in frame.splitlines() if line.startswith("W ")]
+        writes = {(int(a), int(field)): float(v) for _, a, field, v in rows}
+
+        def xyz(name):
+            return [writes[ix[name], ids[k + "_POS"]] for k in "XYZ"]
+
+        eye, aim = xyz("Camera"), xyz("LookAt")
+        assert eye == xyz("cs_wide")
+        if i < len(times):
+            t = times[i] % 110
+            if last:
+                assert math.dist(eye, last) < 1.65, times[i]
+            last = eye
+            if t in centres:
+                assert math.dist(xyz(centres[t]), aim) < .6
+                assert 1.4 < math.dist(eye, aim) < 2.7
+            if all(abs(t - c) >= 6.5 for c in centres):
+                assert eye == pytest.approx(data["eye"], abs=1e-6)
+                assert aim == pytest.approx([0, 0, 0], abs=1e-6)
+        elif i - len(times) < 4:
+            assert math.dist(eye, aim) == pytest.approx(3.3 * math.hypot(.55, .79))
+        elif i - len(times) == 7:
+            assert math.dist(xyz("Blue"), aim) < .6
+        else:
+            assert eye == pytest.approx(data["eye"], abs=1e-6)
+
+    paths = []
+    for k, colour in [(1, "#c75c35"), (2, "#00776d")]:
+        pts = " ".join(
+            f"{40 + 1120 * (t - 2.3):.1f},{480 - 70 * row[k]:.3f}" for row in traces for t in [row[0]]
+        )
+        paths.append(f'<polyline points="{pts}" fill="none" stroke="{colour}" stroke-width="2.5"/>')
+    (OUT.parent / "stance.svg").write_text(f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 390">
+    <rect width="960" height="390" fill="#fffaed"/>
+    <g font-family="sans-serif" font-size="17">
+    <text x="40" y="34">Ghost crab · Sideways dash · X position in level units</text>
+    <text x="40" y="60" fill="#c75c35">Body</text><text x="108" y="60" fill="#00776d">Right front foot</text>
+    <text x="40" y="368">2.30 s</text><text x="850" y="368">3.07 s</text>
+    <text x="330" y="368">Maximum drift during stance {drift:.7f}</text>
+    {"".join(paths)}</g></svg>""")

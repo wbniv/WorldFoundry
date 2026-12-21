@@ -2062,6 +2062,29 @@ tasks:
     cmds:
       - scripts/in-linux-container.sh python3 -m pytest tests/test_poster_sea_stars.py -v
 
+  build-crabs:
+    desc: "Export the standalone Crabs shoreline into build/crabs"
+    cmds:
+      - bash wflevels/crabs/build.sh
+
+  crabs:
+    desc: "Build and play Crabs with the desktop engine"
+    deps: [build-crabs, ensure-build]
+    cmds:
+      - engine/wf_game -L"$PWD/build/crabs/crabs-standalone.iff" -width=1280 -height=720 {{.CLI_ARGS}}
+
+  test-crabs:
+    desc: "Check the scatter helper, exported zForth, all camera views and POSE submissions"
+    deps: [build-crabs, ensure-build]
+    cmds:
+      - python3 -m pytest -q -s tests/test_crabs.py
+      - python3 wflevels/crabs/check.py
+
+  poster-crabs:
+    desc: "Build and check How crabs move, a landscape A3 poster with seven original species drawings"
+    cmds:
+      - python3 docs/reference/crab-biomechanics-poster/make_poster.py
+
   poster-yak-walk:
     desc: "How a yak walks, A3 landscape poster (docs/plans/2026-12-15-yak-walk-poster.md): the reviewed layout, painting at full size, Forth read from the shipped monastery_village.lev -> docs/reference/yak-walk-poster/{poster.html,yak-walk-a3-landscape.pdf,poster.png,layout-review.json}; fails if the PDF is not one A3 landscape page or ink is within 6 mm of the bottom. Needs google-chrome or chromium, pdfinfo and pdftoppm"
     cmds:

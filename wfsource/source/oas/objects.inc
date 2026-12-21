@@ -152,6 +152,8 @@
 #include "shackletonsettings.hp"
         	
 #include "windorchardsettings.hp"
+        	
+#include "crabsettings.hp"
 
 
 

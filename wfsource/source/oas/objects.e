@@ -92,6 +92,7 @@
         MondriaanSettings_KIND,
         ShackletonSettings_KIND,
         WindOrchardSettings_KIND,
+        CrabSettings_KIND,
 
 
 

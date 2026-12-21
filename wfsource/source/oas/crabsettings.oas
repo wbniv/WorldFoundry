@@ -1,0 +1,17 @@
+TYPEHEADER(Crab Settings,CrabSettings)
+    @include settings.inc
+    PROPERTY_SHEET_HEADER(Shoreline,1)
+    TYPEENTRYINT32(View,,0,8,8,"Wide|Fiddler|Ghost|Bubbler|Blue|Spider|Decorator|Red|Tour",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Follow the signature moves, hold wide or follow one crab")
+    TYPEENTRYINT32(Layout,,0,2,0,"1|2|3",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Repeatable layout for rocks and burrows")
+    TYPEENTRYINT32(Scatter preview,,0,1,0,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Show placement outlines and sample sites")
+    PROPERTY_SHEET_FOOTER
+    PROPERTY_SHEET_HEADER(Animation,1)
+    TYPEENTRYINT32(Walk and swim,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Cycle legs and paddles")
+    TYPEENTRYINT32(Claw actions,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Move arms and pincers")
+    TYPEENTRYINT32(Feeding morph,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Move the mouthparts")
+    TYPEENTRYINT32(Algae wave,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Ripple the attached algae")
+    TYPEENTRYINT32(Animated reds,,0,8,8,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Number of red crabs with moving joints")
+    PROPERTY_SHEET_FOOTER
+    @include global_settings.inc
+    @include about_settings.inc
+TYPEFOOTER

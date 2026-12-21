@@ -595,4 +595,5 @@ rows on commit.*
 | [Shackleton Shift](2026-12-20-shackleton-shift-cuckoo-village.md) | Design a lunar village around a crew airlock with utility rovers, ridge power and a working clock. | [`c12e24bcc`](https://github.com/wbniv/WorldFoundry/commit/c12e24bcc) | Feature |
 | [Bruegel winter village](2026-12-20-bruegel-winter-village.md) | Outline the reference study, skating and dragon flight animation, village build and playback checks. | Outline awaiting review | Feature |
 | [Mesh reuse during level creation and export](2026-12-20-offline-mesh-reuse.md) | Reuse linked geometry, detect duplicate exports and measure static merges before considering renderer changes. | Proposed | Tooling |
+| [Crabs](2026-12-21-crabs.md) | Run 15 rigged crabs from seven species on one shoreline with seeded group placement and live animation controls. | Desktop implemented · TV pending | Feature |
 | [Unified mesh animation](2026-12-21-unified-animation.md) | Compose morphs, weighted joints and procedural waves on one actor with a runnable Blender ray. | CPU milestone verified on desktop | Feature |

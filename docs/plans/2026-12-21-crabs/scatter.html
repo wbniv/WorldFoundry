@@ -1,0 +1,59 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crabs · Placement study</title>
+<style>
+body{max-width:850px;margin:5vh auto;padding:0 4%;background:#112e33;color:#fff7e6;font:17px system-ui}
+h1{font:42px Georgia;margin:12px 0}small,output{color:#82decb}
+form{display:flex;gap:20px;flex-wrap:wrap;margin:24px 0}input{display:block;accent-color:#ef875c}
+button{background:#82decb;border:0;border-radius:6px;padding:12px;font:inherit}
+svg{width:100%;border-radius:12px;background:#224a50}p{line-height:1.55}
+</style>
+<small>CRABS &nbsp; / &nbsp; PLACEMENT STUDY</small>
+<h1>Burrows on the mudflat</h1>
+<p>The sand marks the allowed area. Each circle reserves space for a burrow and its crab. The rock stays clear.</p>
+<form>
+<label>Area width <output></output><input type=range min=200 max=780 value=650></label>
+<label>Burrows <output></output><input type=range min=1 max=150 value=45></label>
+<label>Minimum gap <output></output><input type=range min=0 max=65 value=16></label>
+<button type=button>New seed</button>
+</form>
+<svg viewBox="0 0 840 400" role="img" aria-label="Random burrow positions around a central rock">
+<rect id="patch" y="30" height="340" fill="#e9ca96"/>
+<circle cx="420" cy="200" r="50" fill="#63605a"/>
+<g id="holes" fill="#713e30" stroke="#bc754c" stroke-width="3"/>
+</svg>
+<p id="report" aria-live="polite"></p>
+<script>
+let seed = 17;
+const inputs = document.querySelectorAll('input');
+function draw(){
+  const [width,count,gap] = Array.from(inputs,input=>{
+    input.previousElementSibling.value = input.value;
+    return Number(input.value);
+  });
+  let state = seed;
+  function random(){
+    state = (Math.imul(1664525,state)+1013904223) >>> 0;
+    return state / 4294967296;
+  }
+  const left = 420-width/2;
+  const patch = document.querySelector('#patch');
+  patch.setAttribute('x',left);
+  patch.setAttribute('width',width);
+  const points = [];
+  for(let i=0;i<4000 && points.length<count;i++){
+    const x=left+11+random()*(width-22), y=41+random()*318;
+    if(Math.hypot(x-420,y-200)<61) continue;
+    if(points.some(([a,b])=>Math.hypot(x-a,y-b)<22+gap)) continue;
+    points.push([x,y]);
+  }
+  document.querySelector('#holes').innerHTML=points.map(([x,y])=>
+    '<circle cx="'+x+'" cy="'+y+'" r="9.5"/>').join('');
+  document.querySelector('#report').textContent=points.length+' of '+count+' placed · Seed '+seed+
+    (points.length<count?' · Trial limit reached. Widen the area or reduce the gap.':'');
+}
+document.querySelector('form').oninput=draw;
+document.querySelector('button').onclick=()=>{seed++;draw()};
+draw();
+</script>

@@ -1,0 +1,196 @@
+{
+  "platform": "Linux SDL offscreen GL",
+  "resolution": [
+    1024,
+    576
+  ],
+  "game_sha256": "9510da3b8a1ec7bd5d6456fb4f03a5270391ef7ad1a4f077a76e88adec6b6e69",
+  "level_sha256": "1a76874ccab7d1ae24cd17d0048981fe5b44ca346132feb5b8fdd3477eeb4707",
+  "settings": {
+    "view": "wide",
+    "layout_seed": 1,
+    "scatter_preview": false,
+    "walk_and_swim": true,
+    "claw_actions": true,
+    "feeding_morph": true,
+    "algae_wave": true,
+    "show_fps": true
+  },
+  "population": 15,
+  "red_population": 8,
+  "warmup_windows": 2,
+  "runs": [
+    {
+      "animated_reds": 8,
+      "deformations_per_frame": 15.0,
+      "mean_fps": 9.63,
+      "windows": [
+        {
+          "start_s": 10.006805823,
+          "end_s": 15.070676532,
+          "frames": 48,
+          "fps": 9.48
+        },
+        {
+          "start_s": 15.070676532,
+          "end_s": 20.091723336,
+          "frames": 49,
+          "fps": 9.76
+        },
+        {
+          "start_s": 20.091723336,
+          "end_s": 25.123351925,
+          "frames": 49,
+          "fps": 9.74
+        },
+        {
+          "start_s": 25.123351925,
+          "end_s": 30.127818064,
+          "frames": 49,
+          "fps": 9.79
+        },
+        {
+          "start_s": 30.127818064,
+          "end_s": 35.195728298,
+          "frames": 46,
+          "fps": 9.08
+        },
+        {
+          "start_s": 35.195728298,
+          "end_s": 40.215307858,
+          "frames": 50,
+          "fps": 9.96
+        }
+      ]
+    },
+    {
+      "animated_reds": 0,
+      "deformations_per_frame": 7.0,
+      "mean_fps": 16.67,
+      "windows": [
+        {
+          "start_s": 10.02013368,
+          "end_s": 15.065045815,
+          "frames": 83,
+          "fps": 16.45
+        },
+        {
+          "start_s": 15.065045815,
+          "end_s": 20.109381866,
+          "frames": 84,
+          "fps": 16.65
+        },
+        {
+          "start_s": 20.109381866,
+          "end_s": 25.133473858,
+          "frames": 84,
+          "fps": 16.72
+        },
+        {
+          "start_s": 25.133473858,
+          "end_s": 30.138174164,
+          "frames": 86,
+          "fps": 17.18
+        },
+        {
+          "start_s": 30.138174164,
+          "end_s": 35.14643469,
+          "frames": 81,
+          "fps": 16.17
+        },
+        {
+          "start_s": 35.14643469,
+          "end_s": 40.194176141,
+          "frames": 85,
+          "fps": 16.84
+        }
+      ]
+    },
+    {
+      "animated_reds": 4,
+      "deformations_per_frame": 11.0,
+      "mean_fps": 11.84,
+      "windows": [
+        {
+          "start_s": 10.059542389,
+          "end_s": 15.064607545,
+          "frames": 57,
+          "fps": 11.39
+        },
+        {
+          "start_s": 15.064607545,
+          "end_s": 20.07169702,
+          "frames": 58,
+          "fps": 11.58
+        },
+        {
+          "start_s": 20.07169702,
+          "end_s": 25.107754376,
+          "frames": 61,
+          "fps": 12.11
+        },
+        {
+          "start_s": 25.107754376,
+          "end_s": 30.144611171,
+          "frames": 63,
+          "fps": 12.51
+        },
+        {
+          "start_s": 30.144611171,
+          "end_s": 35.188143009,
+          "frames": 57,
+          "fps": 11.3
+        },
+        {
+          "start_s": 35.188143009,
+          "end_s": 40.223229285,
+          "frames": 61,
+          "fps": 12.11
+        }
+      ]
+    },
+    {
+      "animated_reds": 8,
+      "deformations_per_frame": 15.0,
+      "mean_fps": 9.77,
+      "windows": [
+        {
+          "start_s": 10.037062326,
+          "end_s": 15.063496789,
+          "frames": 48,
+          "fps": 9.55
+        },
+        {
+          "start_s": 15.063496789,
+          "end_s": 20.153318068,
+          "frames": 51,
+          "fps": 10.02
+        },
+        {
+          "start_s": 20.153318068,
+          "end_s": 25.187879611,
+          "frames": 48,
+          "fps": 9.53
+        },
+        {
+          "start_s": 25.187879611,
+          "end_s": 30.274613585,
+          "frames": 50,
+          "fps": 9.83
+        },
+        {
+          "start_s": 30.274613585,
+          "end_s": 35.329281491,
+          "frames": 50,
+          "fps": 9.89
+        },
+        {
+          "start_s": 35.329281491,
+          "end_s": 40.421028535,
+          "frames": 50,
+          "fps": 9.82
+        }
+      ]
+    }
+  ]
+}
