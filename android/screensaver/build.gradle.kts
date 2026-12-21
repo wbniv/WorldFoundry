@@ -129,6 +129,12 @@ android {
             versionCode = 4
             versionName = "0.4"
         }
+        create("choir") {
+            dimension = "dream"
+            applicationId = "org.worldfoundry.game.crabchoir"
+            versionCode = 3
+            versionName = "0.3"
+        }
         create("crabs") {
             dimension = "dream"
             applicationId = "org.worldfoundry.game.crabs"
@@ -216,6 +222,7 @@ android {
     sourceSets.getByName("aquarium").assets.srcDir(aquariumCatalogAssets)
     sourceSets.getByName("aquarium").assets.srcDir(aquariumLoadingAssets)
     sourceSets.getByName("clocks").assets.setSrcDirs(listOf(clocksBundleAssets, clocksCatalogAssets, clocksLoadingAssets))
+    sourceSets.getByName("choir").assets.srcDir(layout.buildDirectory.dir("choir-assets"))
     sourceSets.getByName("crabs").assets.srcDir(layout.buildDirectory.dir("crabs-assets"))
     sourceSets.getByName("crabs").assets.srcDir(crabsLoadingAssets)
     sourceSets.getByName("advent").assets.srcDir(adventAssets)
@@ -243,3 +250,7 @@ tasks.matching { it.name.startsWith("mergeCrabs") && it.name.endsWith("Assets") 
     .configureEach { dependsOn(copyCrabsLoadingArt) }
 tasks.matching { it.name.contains("Crabs") && it.name.contains("lintVital", ignoreCase = true) }
     .configureEach { dependsOn(copyCrabsLoadingArt) }
+
+// Include the instrument panel only in explicitly requested lab builds.
+if (providers.gradleProperty("soundCheck").orNull == "true")
+    android.sourceSets.getByName("choir").java.srcDir("src/soundCheck/java")

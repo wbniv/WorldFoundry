@@ -23,6 +23,11 @@
 #include <hal/_input.h>
 #include <hal/android/key_map.h>
 #include <hal/android/touch_controls.h>
+// Legacy color.hpi reached through level.hp still uses register.
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wregister"
+#include <game/level.hp>
+#pragma clang diagnostic pop
 #include <game/level_menu.h>
 #include <game/level_rotation.h>
 #include <game/loading_events.h>
@@ -433,7 +438,58 @@ static void applySurfaceCap(ANativeWindow* window) {
     appliedCap = cap;
 }
 
+// Only ChoirActivity, in the dedicated choir flavor/process, enables this input.
+namespace {
+std::mutex choirLock;
+std::atomic<bool> choirActive{false};
+float choirBands[8]{};
+int choirSequence = 0;
+float choirReport[10]{};
+bool choirReduced = false;
+std::chrono::steady_clock::time_point choirReceived;
+
+void pumpChoir() {
+    if (!choirActive.load() || !theLevel) return;
+    std::lock_guard<std::mutex> lock(choirLock);
+    const bool fresh = std::chrono::steady_clock::now() - choirReceived < std::chrono::milliseconds(300);
+    auto& boxes = theLevel->GetMailboxes();
+    if (choirSequence) {
+        // Read the previous Director tick before publishing the next input.
+        for (int i = 0; i < 8; ++i) choirReport[i] = boxes.ReadMailbox(330+i).AsFloat();
+        choirReport[8] = boxes.ReadMailbox(610).AsFloat();
+        choirReport[9] = boxes.ReadMailbox(320).AsFloat();
+        boxes.WriteMailbox(609, Scalar(float(choirSequence)));
+    }
+    for (int i = 0; i < 8; ++i)
+        boxes.WriteMailbox(600+i, Scalar(fresh ? choirBands[i] : 0.f));
+    boxes.WriteMailbox(608, choirReduced ? Scalar::one : Scalar::zero);
+}
+}
+
+extern "C" JNIEXPORT void JNICALL
+Java_org_worldfoundry_screensaver_ChoirActivity_nativeBands(JNIEnv* env, jclass, jfloatArray values, jboolean reduced, jint sequence) {
+    if (!values || env->GetArrayLength(values) != 8) return;
+    jfloat input[8];
+    env->GetFloatArrayRegion(values, 0, 8, input);
+    if (env->ExceptionCheck()) return;
+    std::lock_guard<std::mutex> lock(choirLock);
+    for (int i = 0; i < 8; ++i)
+        choirBands[i] = std::isfinite(input[i]) ? std::max(0.f, std::min(1.f, input[i])) : 0.f;
+    choirReceived = std::chrono::steady_clock::now();
+    choirSequence = sequence;
+    choirReduced = reduced == JNI_TRUE;
+    choirActive.store(true);
+}
+
+extern "C" JNIEXPORT void JNICALL
+Java_org_worldfoundry_screensaver_ChoirActivity_nativeReport(JNIEnv* env, jclass, jfloatArray report) {
+    if (!report || env->GetArrayLength(report) != 10) return;
+    std::lock_guard<std::mutex> lock(choirLock);
+    env->SetFloatArrayRegion(report, 0, 10, choirReport);
+}
+
 extern "C" void WFAndroidPumpEvents() {
+    pumpChoir();
     if (activeWindow) {
         applySurfaceCap(activeWindow);
         const int width = ANativeWindow_getWidth(activeWindow);

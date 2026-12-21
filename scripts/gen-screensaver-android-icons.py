@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the screensaver launcher icons and TV banners with the approved WF badge.
 
-Usage: gen-screensaver-android-icons.py [-h] [{all,aquarium,crabs,seahorse,clocks,planted}]
+Usage: gen-screensaver-android-icons.py [-h] [{all,aquarium,crabs,choir,seahorse,clocks,planted}]
 
 The aquarium icons and its "WF Aquarium" banner come from the approved artwork
 android/app/art-src/aquarium-icon-2026-10-03/artwork-betta-lowered.png (clownfish, tiger barb
@@ -105,6 +105,18 @@ def build_crabs() -> None:
     print(f"Wrote {target}")
 
 
+def build_choir() -> None:
+    frame = ROOT / "android/screensaver/art-src/choir-frame.png"
+    res = ROOT / "android/screensaver/src/choir/res"
+    write_icons(Image.open(frame).convert("RGB").crop((0, 170, 320, 490)), res)
+    banner = android_icons.banner({
+        "banner": frame, "banner_crop": (0, 0, 960, 540), "name": "WF Crab Choir",
+    })
+    target = res / "drawable/tv_banner.png"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    banner.save(target, optimize=True)
+
+
 def build_seahorse() -> None:
     frame = Image.open(SEAHORSE_FRAME).convert("RGB")
     if frame.size != (1280, 720):
@@ -158,7 +170,7 @@ def build_planted() -> None:
     print(f"Wrote {target}")
 
 
-FLAVORS = {"aquarium": build_aquarium, "crabs": build_crabs, "seahorse": build_seahorse, "clocks": build_clocks, "planted": build_planted}
+FLAVORS = {"aquarium": build_aquarium, "crabs": build_crabs, "choir": build_choir, "seahorse": build_seahorse, "clocks": build_clocks, "planted": build_planted}
 
 
 def main() -> None:

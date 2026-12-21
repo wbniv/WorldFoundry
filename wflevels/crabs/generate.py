@@ -266,4 +266,5 @@ def generate(out):
         raise RuntimeError(message)
 
 
-generate(Path(sys.argv[sys.argv.index("--") + 1]))
+if __name__ == "__main__":
+    generate(Path(sys.argv[sys.argv.index("--") + 1]))
