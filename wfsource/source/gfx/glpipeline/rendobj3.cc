@@ -94,7 +94,7 @@ RenderObject3D::StreamFaces(int firstFace, int endFace)
 		RendererBackendGet().SetAlphaCutout(globalRendererVariables.currentRenderMaterial->IsAlphaCutout());
         RendererBackendGet().SetTextureModulation((globalRendererVariables.currentRenderMaterial->GetMaterialFlags() & Material::TEXTURE_MODULATE) != 0);
         const Material& mat=*globalRendererVariables.currentRenderMaterial;
-        RendererBackendGet().SetMaterialShader(mat.Shader());
+        RendererBackendGet().SetMaterialShader(InstanceShader(mat));
         RendererBackendGet().SetTexturePalette((mat.GetMaterialFlags() & Material::TEXTURE_PALETTE)!=0, mat.PaletteDark(),mat.PaletteLight());
         RendererBackendGet().SetIndexedPalette((mat.GetMaterialFlags() & Material::TEXTURE_INDEXED)!=0);
         RendererBackendGet().SetMipmapped(mat.HasMipLevels());

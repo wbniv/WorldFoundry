@@ -3,7 +3,7 @@
 **Gnome cuckoo village · Concept review · 22 December 2026**<br>
 Proposed level ID `gnome_cuckoo_village` · New engine renderer **WATERCOLOR** · Awaiting review of the paintings and renderer scope.
 
-**Desktop layout review** · [Lighting ownership](#one-lighting-system-for-any-level) · [Blender inspectors](#proposed-blender-inspectors) · [Lantern glow](#the-carriers-lantern) · [Enter the underground home](#one-door-a-whole-household) · [World Foundry preview](#engine-preview) · [Animated firelight plan](#firelight-below-the-beech). Check scale, camera motion, clock timing and provisional character poses with Standard. Trial [WATERCOLOR](#watercolor-renderer) after those checks and before final art. [Implementation order](#implementation-phases).
+**Desktop layout review** · [Lighting ownership](#one-lighting-system-for-any-level) · [Blender inspectors](#blender-inspectors) · [Lantern glow](#the-carriers-lantern) · [Enter the underground home](#one-door-a-whole-household) · [World Foundry preview](#engine-preview) · [Animated firelight plan](#firelight-below-the-beech). Check scale, camera motion, clock timing and provisional character poses with Standard. Trial [WATERCOLOR](#watercolor-renderer) after those checks and before final art. [Implementation order](#implementation-phases).
 
 <!-- paintings -->
 
@@ -155,7 +155,16 @@ The [orbit study](2026-12-22-gnome-cuckoo-village/layout.html#burrow) uses the s
 
 ### Firelight below the beech
 
-**Proposed next pass.** In [the current cutaway](2026-12-22-gnome-cuckoo-village/checks/view-17.png) the fire is stationary. Start with visible motion on Standard. Then try Færy Garden’s glow in this small room and compare it again when WATERCOLOR is available.
+**Standard desktop preview · 22 December.** Three flame meshes change height and lean independently. The hot cores emit light into the bloom pass. A separate point illuminates the hearth. The carrier’s moving lantern and the trail lantern each have a point and luminous material. Both respond to the lantern controls. The clock hands and faces opt out of local light.
+
+| Default | Local light and emission disabled for this source |
+|---|---|
+| ![Hearth lit](2026-12-22-gnome-cuckoo-village/checks/hearth-on.png) | ![Hearth unlit](2026-12-22-gnome-cuckoo-village/checks/hearth-off.png) |
+| ![Lantern lit](2026-12-22-gnome-cuckoo-village/checks/lantern-on.png) | ![Lantern unlit](2026-12-22-gnome-cuckoo-village/checks/lantern-off.png) |
+
+Hold the underground view with `run_preview.sh --property=BeechSettings.Camera=2` or use `3` for the lantern. Set **Flame motion** off to stop the swing and flicker. Toggle each source’s emission and illumination separately. The counters here are startup samples.
+
+**Further visual checks**
 
 1. **Animate the silhouette.** Keep the coal bed and log ends fixed. Pivot three short flame meshes at their roots. Let a pale core rise out of an orange tongue, lean, shrink behind the log and reappear a little to one side. Offset their phases so the whole row never bows together. Drive the poses from elapsed time with smooth repeating curves. Review at normal speed and in slow motion. No frame-by-frame randomness or full-room flashing.
 2. **Make the flames luminous.** Give only the hot cores and a few embers their own `EMIS` material slots. Test `ESTR` below the [garden flame’s setting of 4](../../wflevels/faery_garden/generate.py) first. Keep **Scene bloom** off. Use a narrow bloom radius so a small warm fringe follows the visible flame. Hold exposure fixed. A white apron, a clock face and a pillow must never become light sources.
@@ -169,7 +178,9 @@ The [orbit study](2026-12-22-gnome-cuckoo-village/layout.html#burrow) uses the s
 
 ### One lighting system for any level
 
-**Design revision · engine work awaits approval.** Select the lantern in Blender to change its glow. Select the light under its handle to change the pool of light on the floor. Select the dial to keep it readable. Reserve level settings for decisions that affect the whole picture.
+**Implemented in the desktop preview and Færy Garden.** Follow the [lighting HOWTO](../howto/lighting.md) for the Blender recipe, seven controlled room comparisons and release checks. The [mailbox reference](../reference/scripted-light-controls.md) gives the targets and ranges for both lanterns and the hearth.
+
+Select the lantern in Blender to change its glow. Select the light under its handle to change the pool of light on the floor. Select the dial to keep it readable. Reserve level settings for decisions that affect the whole picture.
 
 #### What was in SceneLighting?
 
@@ -185,13 +196,15 @@ The long list of light positions, powers, blocker bounds and bloom settings belo
 
 #### Where the current implementation draws the line
 
-- The [Light OAD source](../../wfsource/source/oas/light.oas) describes ambient and directional light. The [Blender exporter](../../wftools/wf_blender/export_level.py) copies colour but maps a native Blender `POINT` on a Light actor to **Ambient**. The [Light actor](../../wfsource/source/game/light.cc) has no corresponding local point source today. Moving that point in Blender cannot move the garden’s pool of light.
-- [Material export](../../wftools/wf_blender/material_shaders.py) already supports `EMIS` and `ESTR` on individual slots. The artist can isolate the wick from the cage on one mesh. Two lanterns sharing that mesh still need independent switches when one is extinguished.
-- [Level](../../wfsource/source/game/level.cc) currently looks for `FaerySettings` and reads the garden’s mailbox addresses. [RBLighting](../../wfsource/source/gfx/renderer_backend.hp) carries one main light, a box blocker, up to eight fixtures and the scene controls. The [GL shader](../../wfsource/source/gfx/glpipeline/backend_modern.cc) currently fixes the warm colours and falloff. A new colour or range field needs a real path to the shader.
+- The [Blender exporter](../../wftools/wf_blender/export_level.py) sends native Point colour, energy divided by 4π and custom cutoff distance to the [Light OAD](../../wfsource/source/oas/light.oas). The default range is seven world units. Object parenting and **Linked light** both supply an actor and local offset. Bone attachments are unsupported.
+- Materials identify luminous slots with `EMIS` and `ESTR`. Each actor controls its own emission scale and reception. Two actors can share a model while only one glows.
+- [Level](../../wfsource/source/game/level.cc) gathers point actors and reads shared lighting controls. Færy Garden now chooses eight of sixteen porch lights in its director. The renderer reserves a separate primary slot for the moving lantern and its blocker.
+- The [plain room study](2026-12-22-gnome-cuckoo-village/light_study.py) passed seven desktop GL checks without a lighting director or authored settings object. Both lamps referenced `left.iff`. Moving the point, changing its colour, enabling the second emitter and disabling wall reception each produced the expected result. Emission alone activated the pass. Removing both sources bypassed it. Build with `build_preview.sh --study` and run [check_study.py](2026-12-22-gnome-cuckoo-village/check_study.py) with `/tmp/beech-study --capture` to launch the seven desktop scenes and verify fresh captures.
+- **Remaining checks** include sustained timings, fallback rendering, context recovery, GLES, WebGL 2 and Metal. The desktop study covers object parenting. A POSE attachment and the carrier’s full performance remain future work.
 
-#### Proposed Blender inspectors
+#### Blender inspectors
 
-These examples show proposed fields and trial values. The artist edits a value once. The exporter derives the corresponding OAD data from the native light or the actor’s World Foundry properties.
+The following are tuning examples. Select the native lamp for power, colour and distance. Use the actor properties for World Foundry controls.
 
 | Select in Blender | Example inspector values | What changes on screen |
 |---|---|---|
@@ -221,7 +234,7 @@ flowchart TD
 
 #### What remains at scene scope
 
-Extend the existing [LevelRenderSettings](../../wfsource/source/oas/levelrendersettings.oas) with an optional lighting group. There is no separate `SceneLighting` actor to place. Keep a single set of defaults when the group is absent. A point light can illuminate a room with bloom off. A glowing clock can bloom with zero point lights.
+The existing [LevelRenderSettings](../../wfsource/source/oas/levelrendersettings.oas) includes an optional lighting group. There is no separate `SceneLighting` actor to place. Keep a single set of defaults when the group is absent. A point light can illuminate a room with bloom off. A glowing clock can bloom with zero point lights.
 
 | Group | Contents |
 |---|---|
@@ -231,6 +244,8 @@ Extend the existing [LevelRenderSettings](../../wfsource/source/oas/levelrenders
 | Runtime only | A temporary list of enabled sources, world positions, colours, ranges, powers and blocker bounds for this view. Material emission and receiver flags travel with each draw. The renderer owns its targets. |
 
 #### Implementation and proof
+
+The original acceptance checklist follows. Use the desktop results above to distinguish verified behaviour from outstanding work.
 
 1. **Export individual sources.** Add Point to the Light schema and runtime. Check existing scenes for Blender points used as ambient fill and author those explicitly as Ambient before rebuilding. Preserve the current directional and ambient behaviour. Export an actor reference plus local offset for a moving source. Evaluate it after animation, including a POSE attachment where available. Diagnose a missing parent, invalid blocker or unsupported attachment during export.
 2. **Separate emission from reception.** Extend the common mesh actor properties with local-light reception and an instance emission multiplier. Default to receiving and a multiplier of one. Retain the existing material slots as the emission mask. Feed per-instance values into each submitted draw, including deferred draws. Keep shared geometry and materials immutable. Scripts animate actor-local values and the linked light directly. One flame can go out without duplicating its mesh or changing its neighbour.
@@ -485,7 +500,7 @@ Will reviews each gate before proceeding. Runs are planning estimates.
 | Phase | Deliverable and review gate | Cast1 measure | Tier, runs and parallel work |
 |---|---|---|---|
 | 1 | Desktop blockout at 96 entrances, check door 28 and both dials. Sweep all four full loops next. | Baseline Journey | T3 geometry, 2. Prepare poses. |
-| 2 | Verify clock model and director timing. Animate the fire on Standard. After approval, migrate Færy Garden and test the shared lighting path with the hearth and lantern. | Dial and timing | T3 time logic, 2. Record calls. |
+| 2 | Verify clock model and director timing. Animate the fire on Standard. Verify Færy Garden and test the shared lighting path with the hearth and lantern. | Dial and timing | T3 time logic, 2. Record calls. |
 | 3 | Four workers and all three bird choices clear root and floor | Peak parade | T4 rigging, 3. Kit UVs. |
 | 3A | After design and explicit engine approval, implement WATERCOLOR on desktop GL. Review a moving comparison against Standard using the same bark, snow, door, sleeve, feather and clock hand. | Prepare the identical scene for Android. | T4 graphics, 1–2 runs. Prepare repeatable camera and pose samples. |
 | 3B | Bring the renderer to GLES, WebGL 2 and Metal. Verify static and streamed paths, unsupported fallback, zero strength, switching and context recovery. | Record FPS over time, memory and mips. Isolate each wash component with live switches. | T4 graphics, 2–3 runs. Parallel cultural review. |

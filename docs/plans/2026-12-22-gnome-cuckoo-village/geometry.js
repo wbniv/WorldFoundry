@@ -163,7 +163,15 @@ function worker(x,y,z,i,seated=false){
  if(i===0&&!seated){rod([a,b,z+.25],[a,b,z+1.51],.045,wood);oval(a,b,z+1.59,.17,.08,.24,wood)}
  if(i===1){rod([a,b,z+.54],[a,b,z+1],.2,cream);for(let h of [.52,1])rod([a,b,z+h],[a,b,z+h+.06],.25,bark)}
  if(i===2){rod([a,b,z+.6],[a,b,z+1.15],.06,bark);box(a,b,z+1.16,.53,.22,.29,wood)}
- if(i===3){box(a,b,z+.61,.31,.27,.4,gold);for(let h of [.4,.83])box(a,b,z+h,.4,.34,.07,dark)}
+ if(i===3){
+  const saved=layer;
+  layer=layer==='core'?'Lantern':'TrailLantern';
+  box(a,b,z+.61,.25,.21,.35,0xffc651);
+  for(let h of [.4,.83])box(a,b,z+h,.4,.34,.07,dark);
+  for(let dx of [-.164,.164])for(let dy of [-.13,.13])
+   box(a+dx,b+dy,z+.61,.044,.04,.4,dark);
+  layer=saved;
+ }
 }
 layout.marks.forEach(([x,y],i)=>{
  box(x,-.12,1.28,2.2,.12,2.46,green);worker(x,y,.125,i);
@@ -255,9 +263,11 @@ function household(){
  for(const x of [6.36,8.3])block(x,.38,.72,.29,.24,1.07,cream);
  for(let i=-1;i<=1;i++){
   const x=7.33+i*.31;
+  layer='Flame'+(i+1);
   beam([x,.28,.21],[x+.074,.28,.94-Math.abs(i)*.23],.22,0xea5820,cone);
   beam([x,.18,.23],[x-.04,.18,.69-Math.abs(i)*.17],.136,gold,cone);
  }
+ layer='burrow';
  block(7.33,.177,1.439,1.59,.51,.082,green);
  clock('Hearth',...at(7.33,.183,2.14),.60);
 

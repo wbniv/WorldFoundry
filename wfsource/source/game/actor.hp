@@ -130,6 +130,8 @@ public:
 	inline const _Common* GetCommonBlockPtr() const;
 	inline const _Toolset* GetToolsetBlockPtr() const;
 	inline const _Mesh* GetMeshBlockPtr() const;
+    float _emissionScale = 1.f;
+    bool _receiveLocal = true;
 	inline const _ShadowPage* GetShadowPageBlockPtr() const;
 	inline int32 GetMeshName() const;
 	// each derived class includes

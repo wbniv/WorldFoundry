@@ -107,6 +107,9 @@ struct RBLighting {
     float reflection = 0, phase = 0;
     float fixtures[8][4] = {}; // position and power
     int fixtureCount = 0;
+    // Linear RGB and squared cutoff distance, in the same order as the sources.
+    float localTint[4] = {1.f,.39f,.08f,49.f};
+    float fixtureTint[8][4] = {};
 };
 class RendererBackend
 {

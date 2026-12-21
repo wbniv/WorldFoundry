@@ -27,7 +27,14 @@
     Scalar GetlightY() const { return Scalar::FromFixed32(lightY); }
 	fixed32 lightZ;         /* Minumum: ( ((long) -32768 * 65536.0)) Maximum: ( ((long) 32767 * 65536.0)) */
     Scalar GetlightZ() const { return Scalar::FromFixed32(lightZ); }
-	int32 lightType;               /* Minumum: 0 Maximum: 1 Default: 0 */
+	int32 lightType;               /* Minumum: 0 Maximum: 2 Default: 0 */
+    fixed32 Pointpower;         /* Minumum: ( ((long) 0 * 65536.0)) Maximum: ( ((long) 1024 * 65536.0)) */
+    Scalar GetPointpower() const { return Scalar::FromFixed32(Pointpower); }
+    fixed32 Pointrange;         /* Minumum: ( ((long) 0.01 * 65536.0)) Maximum: ( ((long) 1024 * 65536.0)) */
+    Scalar GetPointrange() const { return Scalar::FromFixed32(Pointrange); }
+    int32 Lightparent;                               /* index into master object list, = OBJECT_NULL if no reference */
+    int32 Lightblocker;                               /* index into master object list, = OBJECT_NULL if no reference */
+    int32 Primarylight;        /* Default: 0 */
 };
 /*============================================================================*/
 #endif         /* light_HT */

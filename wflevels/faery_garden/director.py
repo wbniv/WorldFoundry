@@ -96,7 +96,7 @@ def route_words(route, name, write):
     return out + [";"]
 
 
-def spill_words():
+def spill_words(ix):
     # 210..225 squared distances to lit thresholds in front of the camera.
     # Select a ninth source to fade both sides of the cutoff continuously.
     out = [": mc-sq dup * ;", ": mc-spill 1448 mc@ 0 = if"]
@@ -131,14 +131,17 @@ def spill_words():
       100001 251 mc@ 210 + mc!
       251 mc@ i 260 + mc! 250 mc@ i 270 + mc!
     loop
+    """
+    ]
+    first = ix["PorchLight0"]
+    assert all(ix[f"PorchLight{i}"] == first + i for i in range(16))
+    out += [
+        f"""
+    16 0 do 0 INDEXOF_POINT_POWER {first} i + write-actor-mailbox loop
     8 0 do
-      i 260 + mc@ 3 * 1400 + 252 mc!
-      i 4 * 300 + 253 mc!
-      252 mc@ mc@ 253 mc@ mc!
-      252 mc@ 1 + mc@ 253 mc@ 1 + mc!
-      252 mc@ 2 + mc@ 253 mc@ 2 + mc!
       278 mc@ i 270 + mc@ - 36 / mc-sm
-      i 260 + mc@ 430 + mc@ * 536 mc@ * 593 mc@ * .038 * 253 mc@ 3 + mc!
+      i 260 + mc@ 430 + mc@ * 536 mc@ * 593 mc@ * .038 *
+      INDEXOF_POINT_POWER i 260 + mc@ {first} + write-actor-mailbox
     loop ;
     """
     ]
@@ -164,7 +167,7 @@ def script(ix, fields, sites=None):
     )
     out += day_night.sky_forth("mc-sky", "mc", ix, "GardenSky", LIGHTS, L.SKY)
     out += planting.words(ix, setting, planting.beds() if sites is None else sites)
-    out += camera_words(ix) + motion(ix) + spill_words()
+    out += camera_words(ix) + motion(ix) + spill_words(ix)
     out += [
         ": mc-density",
         f"{setting('Dial markers')} dup 540 mc! 1 swap - 541 mc!",
@@ -183,37 +186,12 @@ def script(ix, fields, sites=None):
         f"{setting('Water')} {L.WATER} mc!",
         f"{setting('Foliage')} {L.FOLIAGE} mc!",
     ]
-    controls = [
-        ("Bloom", 1),
-        ("Bloom intensity", 65),
-        ("Bloom radius", 65),
-        ("Bloom threshold", 15),
-        ("Bloom softness", 50),
-        ("Bloom quality", 3),
-        ("Exposure", 100),
-        ("Scene bloom", 0),
-        ("Conserve energy", 0),
-        ("Lantern light", 1),
-        ("Lantern shadow", 1),
-        ("Baked light", 1),
-        ("Reflection", 1),
-        ("Emission", 100),
-        ("Lighting view", 0),
-    ]
-    for address, (label, default) in enumerate(controls, 580):
-        out.append(f"{setting(label, default)} {address} mc!")
-    out.append(f"{setting('Scene resolution', 0)} 599 mc!")
-    for address, key in enumerate(
-        ("Cottage spill", "Compact composite", "Cull distant lights"), 536
-    ):
-        out.append(f"{setting(key)} {address} mc!")
-    # Stone arch underside. The shadow volume is separate from camera occlusion.
-    for address, value in enumerate((3.5, 8, 2.85, 10.5, 10, 3.4), 530):
-        out.append(f"{value} {address} mc!")
-    out.append(f"1 {get('f')} - dup * 593 mc@ * 593 mc!")
+    wick = ix["WickLight"]
     out += [
-        f"{L.WATER} mc@ 592 mc@ * 592 mc!",
-        f"{get('sc')} .5 * mc-frac 6.283185 * 598 mc!",
+        f"{setting('Cottage spill')} 536 mc!",
+        f"{setting('Lantern light')} 589 mc!",
+        f"{setting('Lantern shadow')} INDEXOF_POINT_SHADOW {wick} write-actor-mailbox",
+        f"1 {get('f')} - dup * dup INDEXOF_SCENE_EMISSION mc! {setting('Emission', 100)} * 593 mc!",
     ]
     for i, (x, y, width, _) in enumerate(L.SITES):
         out.append(f"{get('count')} {i} > if 1 else 0 then {L.HOUSES + i} mc!")
@@ -388,12 +366,14 @@ def motion(ix):
                 f"{get('s')} {prop} mc-wb",
                 # Match the lamp centre to the animated prop, including pendulum tilt.
                 f"{get('w')} {get('s')} sin-rev .52 * - {put('w')}",
-                f"{get('x')} {get('yaw')} cos-rev {get('w')} * + 595 mc!",
-                f"{get('y')} {get('yaw')} sin-rev {get('w')} * + 596 mc!",
-                f"{get('z')} 1.38 + {get('lift')} .18 * - {get('s')} cos-rev .52 * - 597 mc!",
+                f"{get('x')} {get('yaw')} cos-rev {get('w')} * + {ix['WickLight']} mc-wx",
+                f"{get('y')} {get('yaw')} sin-rev {get('w')} * + {ix['WickLight']} mc-wy",
+                f"{get('z')} 1.38 + {get('lift')} .18 * - {get('s')} cos-rev .52 * - {ix['WickLight']} mc-wz",
             ]
         out += ["then"]
-    out.append(f"589 mc@ {L.TOOL + 5} mc@ * 593 mc@ * .14 * 589 mc!")
+    out.append(
+        f"589 mc@ {L.TOOL + 5} mc@ * 593 mc@ * .14 * INDEXOF_POINT_POWER {ix['WickLight']} write-actor-mailbox"
+    )
     out.append(
         f"48 0 do i 800 + mc@ if {now} 5 i 3 mc-mod + / i .15 * + sin-rev .008 * {L.FOLIAGE} mc@ * i {ix['Bell0']} + mc-wb then loop"
     )

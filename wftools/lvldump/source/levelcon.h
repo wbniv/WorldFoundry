@@ -53,7 +53,8 @@ enum	// These go in the lightType field of a Light OAD
 	// 0 = Directional, 1 = Ambient, per light.oas's "Directional|Ambient"
 	// enum-string list.  Locked by tests/test_light_type_enum.py.
 	DIRECTIONAL_LIGHT=0,
-	AMBIENT_LIGHT
+	AMBIENT_LIGHT,
+	POINT_LIGHT
 };
 
 /*============================================================================*/

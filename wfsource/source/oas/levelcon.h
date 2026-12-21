@@ -64,7 +64,8 @@ enum	// These go in the lightType field of a Light OAD
 	// See docs/plans/2026-09-20-engine-multi-directional-light-fix.md;
 	// locked by tests/test_light_type_enum.py.
 	DIRECTIONAL_LIGHT=0,
-	AMBIENT_LIGHT
+	AMBIENT_LIGHT,
+	POINT_LIGHT
 };
 
 /*============================================================================*/

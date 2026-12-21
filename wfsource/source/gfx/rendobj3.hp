@@ -79,6 +79,14 @@ public:
 	// next Render() picks up the new color. No-op if idx is out of range.
 	void SetMaterialColor(int idx, const Color& color);
 	void SetMaterialOpacity(int idx, float opacity);
+    float emissionScale = 1.f;
+    bool receiveLocal = true;
+    wfshader::Binding InstanceShader(const Material& material) const {
+        auto binding = material.Shader();
+        binding.receiveLocal = receiveLocal;
+        if (binding.code == wfshader::EMIS) binding.strength *= emissionScale;
+        return binding;
+    }
 	bool UpdateMaterialTextureRGBA8(int idx, int x, int y, int width, int height,
 	                                const unsigned char* pixels);
     void SetLionPalette(unsigned dark, unsigned light);

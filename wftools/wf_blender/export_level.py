@@ -1547,6 +1547,20 @@ def export_scene_to_lev(context, filepath: str, mesh_dir: str = "") -> tuple[boo
     # order, and object-reference fields are checked against the exported names
     # (wftools/wf_blender/actor_refs.py).
     refs = {"indices": _actor_refs_module().index_map(o.name for o in objects), "errors": []}
+    # Resolve ownership before walking the scene so Blender object order is immaterial.
+    by_name = {o.name: o for o in objects}
+    owners = {}
+    for owner in objects:
+        name = owner.get(_prop_key("Linked light"))
+        if not name:
+            continue
+        point = by_name.get(name)
+        if (point is None or point.type != 'LIGHT' or point.data.type != 'POINT'
+                or os.path.basename(point[SCHEMA_PATH_KEY]).lower() != "light.oad"):
+            return False, f"{owner.name}: Linked light {name!r} must be an exported Point light"
+        if name in owners or (point.parent and point.parent != owner) or point == owner:
+            return False, f"{name}: conflicting light parents for {owner.name}"
+        owners[name] = owner
     colour_mattes = color_matte_names(objects)
     if len(colour_mattes) > 1:
         return False, ("Export refused: a level holds at most one Color matte (the colour every frame "
@@ -1669,7 +1683,29 @@ def export_scene_to_lev(context, filepath: str, mesh_dir: str = "") -> tuple[boo
                 obj[_prop_key("lightRed")]   = float(obj.data.color[0])
                 obj[_prop_key("lightGreen")] = float(obj.data.color[1])
                 obj[_prop_key("lightBlue")]  = float(obj.data.color[2])
-                obj[_prop_key("lightType")]  = "Ambient" if obj.data.type == 'POINT' else "Directional"
+                if obj.data.type == 'POINT':
+                    obj[_prop_key("lightType")] = "Point"
+                    # Isotropic source, energy in watts -> intensity in W/sr.
+                    import math
+                    power = obj.data.energy / (4 * math.pi)
+                    radius = obj.data.cutoff_distance if obj.data.use_custom_distance else 7.0
+                    if not (0 <= power <= 1024 and .01 <= radius <= 1024):
+                        return False, f"{obj.name}: point power or cutoff outside Light OAD limits"
+                    obj[_prop_key("Point power")] = power
+                    obj[_prop_key("Point range")] = radius
+                    parent = obj.parent or owners.get(obj.name)
+                    if parent:
+                        if obj.parent_type != 'OBJECT' or parent.name not in refs["indices"]:
+                            return False, f"{obj.name}: attach the point to an exported actor (bone attachments unsupported)"
+                        offset = parent.matrix_world.to_quaternion().inverted() @ (
+                            obj.matrix_world.translation - parent.matrix_world.translation)
+                        obj[_prop_key("Light parent")] = parent.name
+                        for axis, value in zip("XYZ", offset):
+                            obj[_prop_key("light"+axis)] = value
+                    else:
+                        obj[_prop_key("Light parent")] = ""
+                else:
+                    obj[_prop_key("lightType")] = "Directional"
             else:
                 # A Light actor authored as a plain object without wf_light*
                 # properties (e.g. the qbert_practice fixture) used to get these
@@ -2096,6 +2132,9 @@ def _emit_lev_fields(obj, schema, fp, refs=None, *, mesh_emitted=False) -> list[
         elif kind == "ObjRef":
             sv = str(val)
             if refs is not None and actor_refs.dangling_reference(sv, refs["indices"]):
+                if name in ("Light parent", "Light blocker", "Linked light"):
+                    refs["errors"].append(f"{obj.name}.{name} references missing actor {sv}")
+                    continue
                 print(f"[wf_export] WARNING: {obj.name}.{name} names {sv!r}, which is not an "
                       "exported object; levcomp will write no object", file=sys.stderr)
             lines.append(

@@ -196,6 +196,9 @@ static const char* kFS =
     "layout(location=1) out vec4 source;\n"
     "uniform vec4 u_fixtureMin;\n"
     "uniform vec3 u_fixtureMax;\n"
+    "uniform vec4 u_localTint;\n"
+    "uniform vec4 u_fixtureTint[8];\n"
+    "uniform float u_receiveLocal;\n"
     "uniform vec4 u_fixtures[8];\n"
     "uniform int u_count;\n"
     "uniform vec2 u_water;\n"
@@ -369,21 +372,22 @@ static const char* kFS =
     "    vec3 normal=cross(dFdx(p),dFdy(p));\n"
     "    bool cull=u_fixtureMin.w>0.0;\n"
     "    float power=0.0;\n"
-    "    if(!cull || (d2<49.0 && u_local.w>0.0)){\n"
+    "    if(!cull || (d2<u_localTint.w && u_local.w>0.0)){\n"
     "        float incidence=max(0.0,dot(normal,ray)*inversesqrt(max(1e-16,dot(normal,normal)*d2)));\n"
-    "        power=u_local.w*incidence*visibility(p,ray)*max(0.0,1.0-d2/49.0)/(0.65+d2);\n"
+    "        power=u_local.w*incidence*visibility(p,ray)*max(0.0,1.0-d2/u_localTint.w)/(0.65+d2);\n"
     "    }\n"
-    "    vec3 spill=vec3(1.0,0.39,0.08)*power;\n"
+    "    vec3 spill=u_localTint.rgb*power;\n"
     "    if(!cull || (all(greaterThanEqual(p,u_fixtureMin.xyz)) && all(lessThanEqual(p,u_fixtureMax))))\n"
     "    for(int i=0;i<u_count;i++){\n"
     "        vec3 r=u_fixtures[i].xyz-p;\n"
     "        float dist=dot(r,r);\n"
-    "        if(cull && dist>=30.0) continue;\n"
+    "        if(cull && dist>=u_fixtureTint[i].w) continue;\n"
     "        float facing=max(0.0,dot(normal,r)*inversesqrt(max(1e-16,dot(normal,normal)*dist)));\n"
-    "        spill+=vec3(1.0,0.47,0.13)*u_fixtures[i].w*facing*max(0.0,1.0-dist/30.0)/(1.0+dist);\n"
+    "        spill+=u_fixtureTint[i].rgb*u_fixtures[i].w*facing*max(0.0,1.0-dist/u_fixtureTint[i].w)/(1.0+dist);\n"
     "    }\n"
+    "    spill*=u_receiveLocal;\n"
     "    vec3 glowReflection=vec3(0.0);\n"
-    "    if(u_water.x>0.0 && u_local.w>0.0){\n"
+    "    if(u_receiveLocal>0.0 && u_water.x>0.0 && u_local.w>0.0){\n"
     "        vec3 eye=-transpose(mat3(u_view))*v_position;\n"
     "        vec3 reflected=reflect(-normalize(eye),vec3(0,0,1));\n"
     "        float ripple=sin(18.0*p.y+u_water.y+sin(p.x*3.7))+0.5*sin(41.0*p.y-u_water.y);\n"
@@ -735,7 +739,6 @@ public:
     }
     void SetMaterialShader(const wfshader::Binding& shader) override
     {
-        if (shader.code == wfshader::STND && _shader.code == wfshader::STND) return;
         if (shader == _shader) return;
         Flush();
         _shader = shader;
@@ -755,26 +758,28 @@ public:
             auto loc=[&](const char* name){return glGetUniformLocation(_sceneProgram,name);};
             _sceneLoc={loc("u_view"),loc("u_local"),loc("u_count"),loc("u_fixtures[0]"),loc("u_water"),
                        loc("u_boxMin"),loc("u_boxMax"),loc("u_effect"),loc("u_bakeUV"),loc("u_bake"),
-                       loc("u_fixtureMin"),loc("u_fixtureMax")};
+                       loc("u_fixtureMin"),loc("u_fixtureMax"),loc("u_localTint"),loc("u_fixtureTint[0]"),loc("u_receiveLocal")};
         }
         _scene.begin(fx);
         if (!_scene.active) return;
-        // The fixture falloff reaches zero at sqrt(30) metres. Reject the
-        // whole loop outside the union bounds, including sky and foreground.
+        // Bound the union of the authored fixture ranges.
         float lo[3]={}, hi[3]={};
         for (int i=0; i<fx.fixtureCount; ++i) {
+            const float r = std::sqrt(fx.fixtureTint[i][3]);
             for (int j=0; j<3; ++j) {
                 const float v=fx.fixtures[i][j];
-                lo[j]=i ? std::min(lo[j],v) : v;
-                hi[j]=i ? std::max(hi[j],v) : v;
+                lo[j]=i ? std::min(lo[j],v-r) : v-r;
+                hi[j]=i ? std::max(hi[j],v+r) : v+r;
             }
         }
         GLint prior;
         glGetIntegerv(GL_CURRENT_PROGRAM,&prior);
         glUseProgram(_sceneProgram);
-        glUniform4f(_sceneLoc.fixtureMin,lo[0]-5.5f,lo[1]-5.5f,lo[2]-5.5f,fx.cullLights ? 1.f : 0.f);
-        glUniform3f(_sceneLoc.fixtureMax,hi[0]+5.5f,hi[1]+5.5f,hi[2]+5.5f);
+        glUniform4f(_sceneLoc.fixtureMin,lo[0],lo[1],lo[2],fx.cullLights ? 1.f : 0.f);
+        glUniform3f(_sceneLoc.fixtureMax,hi[0],hi[1],hi[2]);
         glUniform4fv(_sceneLoc.local,1,fx.light);
+        glUniform4fv(_sceneLoc.localTint,1,fx.localTint);
+        if (fx.fixtureCount) glUniform4fv(_sceneLoc.fixtureTint,fx.fixtureCount,fx.fixtureTint[0]);
         glUniform1i(_sceneLoc.count,fx.fixtureCount);
         if (fx.fixtureCount) glUniform4fv(_sceneLoc.fixtures,fx.fixtureCount,fx.fixtures[0]);
         glUniform3fv(_sceneLoc.boxMin,1,fx.blockerMin);
@@ -1604,7 +1609,7 @@ private:
     ProgramUniforms _sceneUniforms;
     struct SceneLocations {
         GLint view, local, count, fixtures, water, boxMin, boxMax, effect, bakeUV, bake;
-        GLint fixtureMin, fixtureMax;
+        GLint fixtureMin, fixtureMax, localTint, fixtureTint, receiveLocal;
     } _sceneLoc{};
     bool _styleActive = false;
     RBStyleShading _style = {};
@@ -1931,6 +1936,7 @@ private:
             glUniformMatrix4fv(_sceneLoc.view,1,GL_FALSE,_textView);
             glUniform2f(_sceneLoc.water,_shader.code==wfshader::WATR ? fx.reflection : 0.f,fx.phase);
             const bool baked=fx.baked && _shader.code==wfshader::LMAP && _shader.relief;
+            glUniform1f(_sceneLoc.receiveLocal,_shader.receiveLocal ? 1.f : 0.f);
             glUniform4f(_sceneLoc.effect,_shader.code==wfshader::EMIS ? _shader.strength*fx.power : 0.f,
                         fx.shadow ? 1.f : 0.f,baked ? 1.f : 0.f,float(fx.debug));
             if (baked) {

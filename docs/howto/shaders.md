@@ -137,7 +137,15 @@ bash scripts/clocks-levels.sh update faery_garden
 
 The bake stores linear RGB with 0.5 as the neutral multiplier, a padded 1024 × 512 atlas, and a JSON record of the geometry and image hashes. The regular build checks those hashes and packages the texture. Optional houses, faeries and moving props stay outside this bake.
 
-Use **Lighting view** in Færy Garden to inspect 0 final, 1 emission, 2 filtered bloom or 3 local lighting. Set **Scene bloom** off to isolate authored emitters. Change **Exposure** separately from **Bloom intensity** and **Bloom radius**. The material slots require a level that enables the scene pass. Færy Garden is the first registered level. The [lighting review](../diagnostics/faery-garden-2026-12-21/README.md) shows the resulting desktop views.
+Use **Lighting view** in Færy Garden to inspect 0 final, 1 emission, 2 filtered bloom or 3 local lighting. Set **Scene bloom** off to isolate authored emitters. Change **Exposure** separately from **Bloom intensity** and **Bloom radius**. A point light or an `EMIS` slot activates scene lighting automatically. The optional `scenelighting.inc` group supplies shared image controls. Færy Garden and Under the Beech use this path.
+
+The [lighting HOWTO](lighting.md) shows which parts belong to the slot, the mesh instance, the Point and the view. Its seven captures compare independent switches on two copies of one shared mesh. See [scripted light controls](../reference/scripted-light-controls.md) for exact mailbox names and ranges.
+
+For a portable lantern, give the wick an `EMIS` slot and keep the cage opaque. Attach the Light OAD to a native Blender Point. Set its colour, energy and custom distance in Blender. The exporter divides energy by 4π and uses seven world units when custom distance is off. Parent the point to the carrying actor or set **Linked light** on that actor. If you use both, they must identify the same owner. Bone parenting is unsupported. One primary point can use a **Light blocker** actor’s bounding box. Up to eight more active points can illuminate nearby receivers.
+
+Use **Emission scale** on the mesh actor to control its luminous slots. Set **Receive local light** off on a dial that must remain legible. The script mailboxes `EMISSION_SCALE` and `RECEIVE_LOCAL_LIGHT` affect only that instance. Write `POINT_POWER`, `POINT_RANGE` and `POINT_SHADOW` on the light itself. To extinguish the entire lantern, set both emission scale and point power to zero.
+
+See the [desktop lighting examples](../plans/2026-12-22-gnome-cuckoo-village.md#one-lighting-system-for-any-level). The [lighting review](../diagnostics/faery-garden-2026-12-21/README.md) shows the resulting desktop views.
 
 ## Read a material by FOURCC
 

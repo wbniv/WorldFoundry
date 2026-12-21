@@ -20,6 +20,14 @@ At dusk, the keeper carries a lantern under the bridge. Amber light moves across
 
 Desktop GL, Android GLES and WebGL 2 have rendered the garden with the Cycles diffuse bake, selective emission, moving light, a shadow volume and up to four levels of bloom. The Metal code awaits an Apple build. The garden provides the first integration test. The offline room and interactive sphere studies are available in the lighting review. In-engine room matching and full platform rollout remain separate acceptance steps.
 
+## Migration to Light actors · 22 December 2026
+
+![Rebuilt garden on desktop GL](../howto/lighting/garden.png)
+
+The [generator](../../wflevels/faery_garden/generate.py) now exports `WickLight`, a bridge blocker and sixteen porch points. The [director](../../wflevels/faery_garden/director.py) updates the moving lamp, writes its shadow flag and selects up to eight nearby porches. It scales emission with the daylight envelope. The engine gathers actors for the view without reading garden-specific mailbox addresses. The bake, water and garden controls remain level content.
+
+**Verified on desktop GL.** The rebuilt garden rendered in final and local-light views. Under the Beech uses the same path. The [seven room checks](../howto/lighting.md) exercise shared meshes and automatic pass selection. Repeat the bridge crossing, shadow and reflection checks, house-count changes, context recovery and sustained FPS windows on the migrated build. The earlier Android and WebGL results above cover the previous implementation. GLES, WebGL 2, Metal and fallback verification remain open for this revision.
+
 ## Phase 1 · The current garden
 
 ![Current evening view with the clock, cottages and stream](2026-12-21-faery-garden/NightArabic.png)

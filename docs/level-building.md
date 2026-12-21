@@ -595,7 +595,7 @@ TYPEFOOTER
 - **Time of day must change something you can see**, and only the look. Use it instead of a one-off preview setting. Take its words from [`clock_common/time_of_day.py`](../wflevels/clock_common/time_of_day.py): light colours, lamps, tints for unlit parts, or another moment for a sky that follows the hour. [The plan](plans/2026-12-15-clocks-time-of-day-all-levels.md) says which level uses which.
 - **Local must look exactly as the level does without the setting.** Capture it before and after with [`scripts/capture-clock-looks.py`](../scripts/capture-clock-looks.py), which also changes the value live and checks that Local comes back.
 - **The clock must be readable in every choice, Night above all.** Capture at 1920x1080 (`--size`) and measure with [`scripts/check-clock-readings.py`](../scripts/check-clock-readings.py): hands and digits need a contrast of 3:1, hour marks around a bright hand 2:1. Use `time_of_day.bright_night()` when the reading has no light of its own. Then look at the pictures.
-- **A light reaches only materials without `wf_prelit`, and only faces whose normal points towards the viewer,** even when the material is double-sided.
+- **Base directional lighting reaches only materials without `wf_prelit`, and only faces whose normal points towards the viewer,** even when the material is double-sided.
 - **Light an unlit level from the side in Day,** or curved shapes such as a trunk turn flat.
 - **In a level drawn unlit, light everything but what shines,** with a white ambient light in Local.
 - **If the holder's C++ reads a field** (`_oadData`, as `CorollaGaugeSettings` reads Palette), put new includes after that field. An include before it moves the field, and an engine built earlier then reads the wrong one.
@@ -772,7 +772,7 @@ brackets the level load on the same clock, and the five-second windows add the c
 
 A script **can** change a light: its colour through mailboxes 3048, 3049 and 3050 and its direction through its
 rotation ([`time_of_day.py`](../wflevels/clock_common/time_of_day.py) does both), so try that first. It can't change the
-clear colour, and no light reaches an unlit material. Veils are the older way, from before lights could change.
+clear colour, and prelit materials ignore the base lights. Use **Receive local light** to control point lighting separately. Veils are the older way, from before lights could change.
 Measured on the desktop engine on 2026‑11‑21 by the Tide Harbour
 Phase 0 spike (`wflevels/tide_spike/`, evidence in
 [`docs/diagnostics/tide-harbour-spike-2026-11-21/`](diagnostics/tide-harbour-spike-2026-11-21/README.md)):
@@ -1001,6 +1001,12 @@ existing levels (`mm_practice`, `qbert_practice`, `snowgoons`, the MM
 reproduction) actually use.
 
 ### Lighting — every level needs Directional **and** Ambient
+
+For lamps, glowing windows, fire and baked light, follow [Lighting a World Foundry scene](howto/lighting.md). Keep the base lights below for surfaces beyond the reach of any local source.
+
+**Blender Point export.** Attach the Light OAD to a native Point. Native colour, energy divided by 4π and custom cutoff distance become the engine colour, intensity and range. Without custom distance the range is 7 world units. Check older generators that used a Point for ambient fill before rebuilding. Author Ambient explicitly. Use an exported object parent or the carrier’s **Linked light** reference for a moving source. A plain actor with a Light OAD can also declare Point and its values explicitly.
+
+**Capacity.** The local pass has one primary slot and eight additional slots, separate from the base lights. The primary can use one actor’s bounding box for shadows. Select active fixtures in the level script when the scene contains more. See [lighting controls](reference/scripted-light-controls.md) for the mailbox targets.
 
 WF's vertex shader (`wfsource/source/gfx/glpipeline/backend_modern.cc:124`) builds the per-vertex `v_lit` term as `u_ambient + Σ(N·L × light_color)`. **There is no implicit ambient term** — `u_ambient` comes from `Camera::SetAmbientColor`, which `wfsource/source/game/level.cc:1760` defaults to `Color::black`. The only way to raise it is to author an `Ambient`-type Light actor (`wfsource/source/game/light.hpi:67` is where that flows back to the camera).
 
@@ -1372,27 +1378,39 @@ this way). Compare against the limit ± 1 mm and write the exact limit.
 
 #### Mailbox scope rules
 
-WF mailboxes form a hierarchy. Understanding scope prevents the most common cross-actor scripting bugs.
+For level and actor mailboxes, ask two questions. **Whose value is it?** Global values are shared across the level. Local values belong to one actor. **Who defines its meaning?** The engine implements system mailboxes. Scripts assign meaning to user storage. An actor mailbox can therefore be a system mailbox. For example, each Point has its own `POINT_POWER` at 3052.
 
 | Range | Name | Scope | Notes |
 |---|---|---|---|
 | 0–1 | `EMAILBOX_FALSE` / `EMAILBOX_TRUE` | Global, read-only | Set by engine at level load; write attempts are silently dropped (assert in debug builds). Use mb[1] as a "always-true" visibility mailbox. |
 | 2–1900 | Global user | **Shared across all actors** | Director, player, cube actors, etc. all read/write the same cells. `GLOBAL_USER_MAX` is 1900, inclusive (raised from 999 on 2026‑05‑09; [`mailbox.inc`](../wfsource/source/mailbox/mailbox.inc)). Q✱bert's cube-state mailboxes (200–227) and round counter (425) live here, as do the Minute Machine's scratch cells (600–699). A script may also use any of them as another actor's `wf_Visibility Mailbox`: write 1 or 0 and the actor is drawn or not (the tide spike used 700–716). |
-| 1901–1938 | Global system | Global, side-effects | `GLOBAL_SYSTEM_START` is 1901 and `GLOBAL_SYSTEM_MAX` 1939, exclusive ([`mailbox.inc`](../wfsource/source/mailbox/mailbox.inc)); this table said 1000–1999 until 2026‑11‑21. `INDEXOF_CAMSHOT` = **1921** writes the active camera. **It is NOT 1021**: an ActBoxOR/script that writes the wrong slot silently fails to switch the camera. 1922 to 1926 are read-only: `WALL_HOUR`, `WALL_MINUTE`, `WALL_SECOND`, `WALL_DAY` (whole days since 2000‑01‑01) and `WALL_UTC_OFFSET` (minutes), see [command-line-switches.md](command-line-switches.md). 1927 to 1934 are read-only too, the screen's shape (added 2026‑11‑22, [plan](plans/2026-11-22-display-mailboxes.md)): `DISPLAY_ASPECT` (the projection's width over height, 1.778 on a 16:9 television), `DISPLAY_VFOV` (degrees), `DISPLAY_WIDTH` and `DISPLAY_HEIGHT` (the surface, pixels) and `DISPLAY_VIEW_X`, `_Y`, `_WIDTH`, `_HEIGHT` (the rectangle actually drawn, which a maximum aspect pillarboxes). They are the view the projection uses ([`authored_view.hp`](../wfsource/source/gfx/authored_view.hp)), written at the start of a level and when the surface changes size or the view settings change, **not** every frame, so a script may read them each frame for free and a rotated phone or resized window moves whatever it lays out within one frame. Lay out against the screen with `d tan(DISPLAY_VFOV / 2) × DISPLAY_ASPECT`, the half-width of the view at distance `d` (Tide Harbour's river panel does). 1935 and 1936 are read-only screensaver rotation values (`ROTATION_SECONDS`, `ROTATION_ELAPSED`); 1937 and 1938 are the camera's fog distances, read/write (`FOG_NEAR`, `FOG_FAR`). |
-| 2000–2099 | Local user | Per-actor | Each actor has its own storage at this range. Rarely needed for game logic. |
-| 3000–3051 | Local system | Per-actor, side-effects | **`INDEXOF_X_POS` = 3009, `INDEXOF_Y_POS` = 3010, `INDEXOF_Z_POS` = 3011.** Writing here moves the *calling actor's* position. The top of the range holds scale (3040–3042), collision (3044–3047), light colour (3048–3050) and material opacity (3051). |
+| 1901–1939 | Global system | Global, side-effects | `GLOBAL_SYSTEM_START` is 1901 and `GLOBAL_SYSTEM_MAX` 1940, exclusive ([`mailbox.inc`](../wfsource/source/mailbox/mailbox.inc)); this table said 1000–1999 until 2026‑11‑21. `INDEXOF_CAMSHOT` = **1921** writes the active camera. **It is NOT 1021**: an ActBoxOR/script that writes the wrong slot silently fails to switch the camera. 1922 to 1926 are read-only: `WALL_HOUR`, `WALL_MINUTE`, `WALL_SECOND`, `WALL_DAY` (whole days since 2000‑01‑01) and `WALL_UTC_OFFSET` (minutes), see [command-line-switches.md](command-line-switches.md). 1927 to 1934 are read-only too, the screen's shape (added 2026‑11‑22, [plan](plans/2026-11-22-display-mailboxes.md)): `DISPLAY_ASPECT` (the projection's width over height, 1.778 on a 16:9 television), `DISPLAY_VFOV` (degrees), `DISPLAY_WIDTH` and `DISPLAY_HEIGHT` (the surface, pixels) and `DISPLAY_VIEW_X`, `_Y`, `_WIDTH`, `_HEIGHT` (the rectangle actually drawn, which a maximum aspect pillarboxes). They are the view the projection uses ([`authored_view.hp`](../wfsource/source/gfx/authored_view.hp)), written at the start of a level and when the surface changes size or the view settings change, **not** every frame, so a script may read them each frame for free and a rotated phone or resized window moves whatever it lays out within one frame. Lay out against the screen with `d tan(DISPLAY_VFOV / 2) × DISPLAY_ASPECT`, the half-width of the view at distance `d` (Tide Harbour's river panel does). 1935 and 1936 are read-only screensaver rotation values (`ROTATION_SECONDS`, `ROTATION_ELAPSED`); 1937 and 1938 are the camera's fog distances, read/write (`FOG_NEAR`, `FOG_FAR`). 1939 scales scene emission (`SCENE_EMISSION`). |
+| 2000–2099 | Local user | Per-actor | Allocate the required cells with **Number Of Local Mailboxes** on the actor. Local system controls need no user cells. |
+| 3000–3056 | Local system | Per-actor, side-effects | **`INDEXOF_X_POS` = 3009, `INDEXOF_Y_POS` = 3010, `INDEXOF_Z_POS` = 3011.** Position writes move the selected actor. With ordinary `write-mailbox` this is the caller. The top of the range holds scale (3040–3042), collision (3044–3047), light colour (3048–3050) and material opacity (3051). [Local lighting controls](reference/scripted-light-controls.md) occupy 3052–3056. |
 | 4000–4099 | Scratch | Per-script-call | Temporary storage within a single script execution. |
 
-**Critical implication — you cannot teleport another actor from the director:**
+**Choosing the target in zForth**
+
+| Word | Stack effect | Context |
+|---|---|---|
+| `read-mailbox` | `( id -- value )` | Current actor for local IDs, shared level for global IDs |
+| `write-mailbox` | `( value id -- )` | Same lookup as the ordinary read |
+| `read-actor-mailbox` | `( id actor_index -- value )` | Start lookup on the specified actor |
+| `write-actor-mailbox` | `( value id actor_index -- )` | Start lookup on the specified actor |
+
+The [zForth implementation](../engine/stubs/scripting_zforth.cc) selects the actor context. The [actor mailbox handler](../wfsource/source/game/actor.cc) handles local system IDs. Global system IDs reach the [level handler](../wfsource/source/game/mailbox.cc). Passing an actor index does not create a private copy of a global value.
+
+**Direct movement from the director.** Here `player` is a word that pushes the target actor’s index. A generator can also emit that numeric index directly.
 
 ```forth
-\ WRONG: executed in the director's context — moves the director, not the player
-0 INDEXOF_X_POS write-mailbox
+0 INDEXOF_X_POS player write-actor-mailbox
+6 INDEXOF_Y_POS player write-actor-mailbox
+15 INDEXOF_Z_POS player write-actor-mailbox
 ```
 
-`INDEXOF_X_POS` = 3009 is in the local-system range. A `write-mailbox` syscall routes through `LookupMailboxes(callerActorIndex)` → that actor's `WriteSystemMailbox` → moves *that* actor. From the director script, this moves the (invisible) director, not Q✱bert.
+In the same director script, `0 INDEXOF_X_POS write-mailbox` changes the director’s own X position. To read the player’s X position, use `INDEXOF_X_POS player read-actor-mailbox`. The [light controls reference](reference/scripted-light-controls.md) shows the same pattern with two lights sharing a mailbox ID.
 
-**Pattern for cross-actor teleport — use a signal mailbox:**
+**Optional signal for a player-controlled respawn.** Use a shared request when the player script should decide when to reposition itself or reset other state. Reserve a free global user cell for the request. This example uses 426.
 
 ```forth
 \ Director script: set a signal in the shared global range
@@ -1409,7 +1427,7 @@ then
 
 **Visibility mailbox (`wf_Visibility Mailbox`):**
 
-Most gameplay actors (platform, statplat) default to `VisibilityMailbox = 1` (reads mb[1] = always 1 = always visible). Infrastructure actors (target, camshot, light, actboxor) default to `VisibilityMailbox = 0` (reads mb[0] = always 0 = always invisible). Cube variant actors use custom mailbox slots (300–383 in `qbert_practice`) so the director can switch which variant renders. Scripts cannot make a gameplay actor invisible: mb[1] is protected from writes.
+Most gameplay actors (platform, statplat) default to `VisibilityMailbox = 1` (reads mb[1] = always 1 = always visible). Infrastructure actors (target, camshot, light, actboxor) default to `VisibilityMailbox = 0` (reads mb[0] = always 0 = always invisible). Cube variant actors use custom mailbox slots (300–383 in `qbert_practice`) so the director can switch which variant renders. To hide an actor from a script, assign a writable visibility cell when authoring it and write zero to that cell. Mailbox 1 is always true.
 
 #### Director / ActBoxOR pattern
 
@@ -1436,7 +1454,7 @@ There is **no priority/phase/dependency mechanism for actor scripts.** Execution
 - A consumer that runs in the main loop will see the Director's writes only on the **next** tick (the Director hasn't run yet when the consumer fires in the main loop).
 - **Net result:** any signal chain that crosses through the Director and back into a main-loop actor accumulates exactly **one tick of lag** at the final consumer. At 60 Hz that's 16 ms — invisible for camera positioning, score updates, colour pulses; potentially relevant for input-driven physics if you're stacking multiple chains.
 
-**The alternative pattern — Director writes another actor's local mailbox directly via [`write-actor-mailbox`](../engine/stubs/scripting_zforth.cc) (custom syscall 2, signature `( val idx actor_idx -- )`)** — *also has the 1-tick lag*, because the target actor's update (which is what reads the changed mailbox) runs in the main loop before the Director's after-loop slot. The signal-chain design isn't slower than the direct-poke design on this metric; it's just architecturally cleaner. The direct-poke primitive stays: every aquarium rig, the condo camera, baseline, the reef and Q*bert drive it every frame (the removal review closed on 2026‑11‑14).
+**Direct writes and timing.** `write-actor-mailbox` calls the target’s mailbox handler immediately. A later read can observe the updated value in the same tick. A script that already ran must wait until its next update to react. A renderer reading point power after the director runs can use the new value without waiting for a light script.
 
 **Controlling actor-index order within the main loop** — actors run in the order the Blender script creates them. To get producer-before-consumer ordering inside one tick, create the producer actor first in the `blender_create_*.py` script. If you're not sure, dump actor indices with `--debug-print-actors` (see [§ `--debug-print-actors`](#--debug-print-actors-debug-builds-only) below) and read off the load-order column. Note that this only gates intra-main-loop chains; it can't shorten chains that cross through the Director.
 

@@ -113,6 +113,8 @@ build uses, how to replay the seed and what happens at zero population.
 
 ## World and light
 
+Use [Lighting a World Foundry scene](lighting.md) when the design calls for a lantern, lit doorway, hearth or reflection. Sketch where the light should land and which part should move. For a distant window, a prelit pane may suffice. Give a close window a Point when the doorstep should brighten. A fire can have many animated tongues sharing one point. Keep the hands and numerals readable as the carrier passes.
+
 - **Standard:** day, dusk, night and dawn on local time, with dusk 17:30–18:30 and dawn 05:30–06:30. Windows come on with a fixed stagger.
 - **Standard:** the dial and performers stay readable at night.
 - **Standard:** every village has a **skydome** that says where it is, as the German village’s [Alpine dome](../plans/2026-11-24-german-cuckoo-village-alpine-hills.md) does (Will, 2026‑12‑01).
@@ -349,6 +351,7 @@ Check the [last sector of the level](../level-design-troubleshooting.md#lvl-sect
 - [ ] The About sheet shows the name, version (equal to `VERSION`) and concept thumbnail on TV and phone; selecting it opens the full original artwork, fitted without cropping, and Back returns to About.
 - [ ] The source artwork and About exporter are build dependencies; the rebuilt level contains both the thumbnail and the original image. Verify source dimensions and pixels, including for artwork that is not 16:9.
 - [ ] Every independently measured effect has a live setting, and the cast1 comparisons followed the pack HOWTO's procedure.
+- [ ] For each luminous prop, check the visible surface, halo and nearby light independently. Test covered and uncovered views, dusk, midnight and minimum and maximum house counts. Check the fixture budget and record FPS for each live comparison with the camera held.
 - [ ] The day, night and sky come from the shared module and builder: `timeline.py` (or the director) imports `day_night.py`, the generator calls `sky_dome.build`, and nothing re-implements `daylight`, `warmth`, `sky`, `light_writes` or `window_lit`; anything kept local is named in the plan with its reason.
 - [ ] Chromecast: readability, frame rate and a sustained run are recorded.
 

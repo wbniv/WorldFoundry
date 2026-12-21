@@ -1,7 +1,14 @@
 TYPEHEADER(Beech Settings,BeechSettings)
     @include settings.inc
     PROPERTY_SHEET_HEADER(Under the Beech,1)
+    TYPEENTRYINT32(Camera,,0,3,0,"Tour|Tree|Underground|Lantern",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Hold one view to compare lighting")
     TYPEENTRYINT32(Clock bird,,0,2,0,"European robin|Baltimore oriole|Eurasian golden oriole",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Choose the bird in the clock recess")
+    TYPEENTRYBOOLEAN(Flame motion,,1,SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Animate the fire and swing the lantern")
+    TYPEENTRYBOOLEAN(Firelight,,1,SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Illuminate the hearth")
+    TYPEENTRYBOOLEAN(Hearth emission,,1,SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Make the flame cores luminous")
+    TYPEENTRYBOOLEAN(Lantern light,,1,SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Illuminate surfaces around the wick")
+    TYPEENTRYBOOLEAN(Lantern emission,,1,SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Make the wick luminous")
     PROPERTY_SHEET_FOOTER
+    @include scenelighting.inc
     @include global_settings.inc
 TYPEFOOTER

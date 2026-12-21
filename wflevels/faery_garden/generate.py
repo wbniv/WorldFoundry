@@ -241,6 +241,40 @@ for name, (m, at, cell) in scene.models.items():
         poly.material_index = slots[key]
     actor(name, "platform", at, mesh, **{"Visibility Mailbox": cell})
 
+# The garden director selects the nearest eight lit thresholds. The renderer
+# knows only the light actors and their current powers.
+actor(
+    "BridgeBlocker",
+    "target",
+    (6.5, 6.5, 3.125),
+    bounds=(-3, -1.5, -0.275, 3, 1.5, 0.275),
+)
+actor(
+    "WickLight",
+    "light",
+    lightType="Point",
+    lightRed=1.0,
+    lightGreen=0.39,
+    lightBlue=0.08,
+    **{
+        "Primary light": "True",
+        "Light blocker": "BridgeBlocker",
+        "Point power": 0.0,
+        "Point range": 7.0,
+    },
+)
+for i, (x, y, w, _) in enumerate(L.SITES):
+    actor(
+        f"PorchLight{i}",
+        "light",
+        (x, y - w * 0.43 - 1.15, 2.18 + (L.SHELF if i == 3 else 0)),
+        lightType="Point",
+        lightRed=1.0,
+        lightGreen=0.47,
+        lightBlue=0.13,
+        **{"Point power": 0.0, "Point range": 30**0.5},
+    )
+
 catalog = json.loads(
     subprocess.check_output(
         [

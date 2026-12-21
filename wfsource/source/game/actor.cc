@@ -546,6 +546,17 @@ Actor::BindAssets(Memory& memory)
 	// pre-scale levels are unchanged. (Axis-aligned boxes only; non-uniform scale on a
 	// rotated actor would shear — same caveat as the mailbox path.)
 	_renderActor->SetActorScale(Vector3(_scaleX, _scaleY, _scaleZ));
+    if (GetMeshBlockPtr()->ModelType == MODEL_TYPE_MESH) {
+        if (const auto* mesh = _renderActor->GetRenderObject()) {
+            for (int i=0;i<mesh->GetMaterialCount();++i)
+                if (mesh->GetMaterial(i).Shader().code == wfshader::EMIS) theLevel->RegisterEmission();
+            if (theLevel->HasSceneLighting()) {
+                _emissionScale = GetMeshBlockPtr()->GetEmissionscale().AsFloat();
+                _receiveLocal = GetMeshBlockPtr()->Receivelocallight != 0;
+                _renderActor->SetLocalLighting(_emissionScale,_receiveLocal);
+            }
+        }
+    }
 
 #ifdef PHYSICS_ENGINE_JOLT
 	// For StatPlat mesh actors and anchored Generator mesh actors: replace the
@@ -1309,6 +1320,8 @@ Actor::ReadSystemMailbox( int boxnum ) const
             return Scalar::zero;
         }
 
+        case EMAILBOX_EMISSION_SCALE: return Scalar::FromFloat(_emissionScale);
+        case EMAILBOX_RECEIVE_LOCAL_LIGHT: return Scalar(_receiveLocal ? 1 : 0,0);
         case EMAILBOX_MATERIAL_OPACITY:
             return Scalar::zero; // write-only, as with material-color overrides
         case EMAILBOX_FACE_COLOR_TOP:
@@ -1631,6 +1644,12 @@ Actor::WriteSystemMailbox( int boxnum, Scalar value )
        }
             break;
 
+    case EMAILBOX_EMISSION_SCALE:
+    case EMAILBOX_RECEIVE_LOCAL_LIGHT:
+        if (boxnum == EMAILBOX_EMISSION_SCALE) _emissionScale = std::clamp(value.AsFloat(),0.f,16.f);
+        else _receiveLocal = value.AsBool();
+        if (ValidPtr(_renderActor)) _renderActor->SetLocalLighting(_emissionScale,_receiveLocal);
+        break;
     case EMAILBOX_MATERIAL_OPACITY:
         if (ValidPtr(_renderActor)) _renderActor->SetMaterialOpacity(0, value.AsFloat());
         break;

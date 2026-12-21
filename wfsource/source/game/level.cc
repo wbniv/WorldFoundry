@@ -13,6 +13,7 @@
 #include "loading_events.h"
 #include "bitmap_presenter.hp"
 #include <algorithm>
+#include <oas/light.ht>
 #include <cstdio>
 #include <map>
 #include <set>
@@ -322,7 +323,12 @@ Level::constructObject( SObjectStartupData& startupData, int index )
 //	DBSTREAM2( cdebug << *pCreatedActor << std::endl; )
 		assert( !_templateObjects[ index ] );
 
-		if ( pCreatedActor->kind() == Actor::Player_KIND )
+		if (pCreatedActor->kind()==Actor::Light_KIND && static_cast<Light*>(pCreatedActor)->Type()==POINT_LIGHT) {
+            if (std::find(_pointLights.begin(),_pointLights.end(),index)==_pointLights.end())
+                _pointLights.push_back(index);
+            _hasSceneLighting=true;
+        }
+        if ( pCreatedActor->kind() == Actor::Player_KIND )
 		{
 			// only allow one main character for the level
 			DBSTREAM2( cdebug << " constructing main character" << std::endl; )
@@ -1060,7 +1066,8 @@ Level::Level
 					static_cast<Actor*>(_actors[index])->OnPropertiesChanged(changed.data(), changed.size());
 				const auto* object = _runtimeProperties.object(index);
 				if (object && object->schema == "LevelRenderSettings") applyStainedGlassLight(*object);
-				if (object) wfglobals::applyChanged(*object);   // the settings every level offers
+				if (object) ReadLightingControls(*object);
+                if (object) wfglobals::applyChanged(*object);   // the settings every level offers
 			};
 			if (objdata->type == Actor::RuntimeDiagnostics_KIND) {
 				const std::map<std::string, std::string> memory = {
@@ -1109,7 +1116,8 @@ Level::Level
 	wfview::levelSettings()=view;const auto& overrides=wfview::argumentOverrides();
 	wfview::source()=(overrides.authoredAspect>=0.0f||overrides.maximumAspect>=0.0f)?"argument":(authoredFound||maximumFound)?"level":"default";
 	if(const auto* settings=_runtimeProperties.schema("LevelRenderSettings"))applyStainedGlassLight(*settings);
-	_hasSceneLighting = _runtimeProperties.schema("FaerySettings") != nullptr;
+	for (auto id : _runtimeProperties.editableObjects())
+        ReadLightingControls(*_runtimeProperties.object(id));
     _hasPaintControls = _runtimeProperties.schema("MidnightPaintersSettings") != nullptr;
     _hasHemisphereFill = _runtimeProperties.schema("MondriaanSettings") != nullptr;
     if (_hasPaintControls) {
@@ -1729,6 +1737,98 @@ AdjustCameraParameters(Vector3& position,Euler& rotation)
 // this routine loops through all of the actors, adding them to brender's render
 // list for this frame, and then tells brender to render it
 
+// Settings are read on load and on edits. Any settings holder may include
+// scenelighting.inc. A point or an emitter works with no settings actor.
+void Level::ReadLightingControls(const wfprops::Object& object)
+{
+    const auto& fields = object.fields;
+    if (std::none_of(fields.begin(), fields.end(), [](const auto& f) {
+        return f.stored() && f.key == "Bloom intensity";
+    })) return;
+    for (const auto& f : fields) {
+        if (!f.stored()) continue;
+        if (const auto* v = object.get(f.id)) _lightingControls[f.key] = std::atoi(v->c_str());
+    }
+    // A settings holder alone should not allocate a framebuffer for a plain scene.
+    if (_lightingControls["Scene bloom"] ||
+        (_lightingControls.count("Exposure") && _lightingControls["Exposure"] != 100))
+        _hasSceneLighting = true;
+}
+
+void Level::BeginSceneLighting()
+{
+    RBLighting fx;
+    auto setting = [this](const char* key, int fallback) {
+        auto it = _lightingControls.find(key);
+        return it == _lightingControls.end() ? fallback : it->second;
+    };
+    fx.intensity = setting("Bloom",1) ? .01f * setting("Bloom intensity",35) : 0.f;
+    fx.radius = setting("Bloom radius",25)*.01f;
+    fx.threshold = setting("Bloom threshold",15)*.01f;
+    fx.knee = setting("Bloom softness",50)*.01f;
+    fx.levels = setting("Bloom quality",3);
+    fx.exposure = setting("Exposure",100)*.01f;
+    fx.sceneBloom = setting("Scene bloom",0);
+    fx.conserve = setting("Conserve energy",0);
+    fx.baked = setting("Baked light",0);
+    fx.power = setting("Emission",100)*.01f*_sceneEmission;
+    fx.debug = setting("Lighting view",0);
+    fx.divisor = setting("Scene resolution",0);
+    fx.compactComposite = setting("Compact composite",1);
+    fx.cullLights = setting("Cull distant lights",1);
+    fx.reflection = setting("Reflection",0);
+    fx.phase = _mailboxes.ReadMailbox(EMAILBOX_WALL_SECOND).AsFloat()*3.14159265f;
+    auto actorAt = [this](int id) -> Actor* {
+        if (id <= 0 || id >= GetMaxObjectIndex()) return nullptr;
+        auto* p = _actors[id];
+        return p && IsActor(p) ? static_cast<Actor*>(p) : nullptr;
+    };
+    bool primary = false;
+    for (int id : _pointLights) {
+        auto* actor = actorAt(id);
+        if (!actor || actor->kind()!=Actor::Light_KIND) continue;
+        auto* source = static_cast<Light*>(actor);
+        if (source->Type()!=POINT_LIGHT) continue;
+        const auto& spec = source->Settings();
+        const bool main = spec.Primarylight || spec.Lightblocker > 0;
+        if (!main && source->power <= 0) continue;
+        if ((main && primary) || (!main && fx.fixtureCount >= 8)) {
+            if (!_reportedLightOverflow)
+                std::fprintf(stderr,"Lighting capacity exceeded at actor %d (one primary and eight fixtures)\n",id);
+            _reportedLightOverflow = true;
+            continue;
+        }
+        Vector3 pos = source->currentPos();
+        if (spec.Lightparent > 0) {
+            auto* parent = actorAt(spec.Lightparent);
+            if (!parent) continue;
+            pos = Vector3(spec.GetlightX(),spec.GetlightY(),spec.GetlightZ()) *
+                  parent->GetPhysicalAttributes().Matrix();
+        }
+        float* lamp = main ? fx.light : fx.fixtures[fx.fixtureCount];
+        float* tint = main ? fx.localTint : fx.fixtureTint[fx.fixtureCount];
+        for (int j=0;j<3;++j) lamp[j]=pos[j].AsFloat();
+        lamp[3]=source->power;
+        tint[0]=source->Tint().Red()/255.f;
+        tint[1]=source->Tint().Green()/255.f;
+        tint[2]=source->Tint().Blue()/255.f;
+        tint[3]=std::max(.0001f,source->range*source->range);
+        if (!main) { ++fx.fixtureCount; continue; }
+        primary = true;
+        if (source->shadow && spec.Lightblocker > 0) {
+            if (auto* box = actorAt(spec.Lightblocker)) {
+                const auto& physical=box->GetPhysicalAttributes();
+                for (int j=0;j<3;++j) {
+                    fx.blockerMin[j]=physical.Min()[j].AsFloat();
+                    fx.blockerMax[j]=physical.Max()[j].AsFloat();
+                }
+                fx.shadow=true;
+            }
+        }
+    }
+    RendererBackendGet().BeginLighting(fx);
+}
+
 void
 Level::RenderScene()
 {
@@ -1738,41 +1838,7 @@ Level::RenderScene()
     RendererBackendGet().SetHemisphereFill(_hasHemisphereFill ? _mailboxes.ReadMailbox(579).AsFloat() : 0.f);
     RendererBackendGet().SetSurfaceRelief(_hasPaintControls ? _mailboxes.ReadMailbox(578).AsFloat() : 1.f);
     wf_profile::begin(wf_profile::Render);
-    if (_hasSceneLighting) {
-        // Lighting controls occupy 580..599, blocker bounds 530..535.
-        auto value = [&](int index) { return _mailboxes.ReadMailbox(index).AsFloat(); };
-        RBLighting fx;
-        fx.intensity = value(580) * value(581) * .01f;
-        fx.radius = value(582) * .01f;
-        fx.threshold = value(583) * .01f;
-        fx.knee = value(584) * .01f;
-        fx.levels = int(value(585));
-        fx.exposure = value(586) * .01f;
-        fx.sceneBloom = value(587) > 0;
-        fx.conserve = value(588) > 0;
-        fx.light[3] = value(589);
-        fx.shadow = value(590) > 0;
-        fx.baked = value(591) > 0;
-        fx.power = value(593) * .01f;
-        fx.debug = int(value(594));
-        for (int j=0; j<3; ++j) {
-            fx.light[j] = value(595+j);
-            fx.blockerMin[j] = value(530+j);
-            fx.blockerMax[j] = value(533+j);
-        }
-        fx.phase = value(598);
-        fx.divisor = int(value(599));
-        fx.reflection = value(592);
-        fx.compactComposite = value(537) > 0;
-        fx.cullLights = value(538) > 0;
-        const bool cottageSpill = value(536) > 0;
-        for (int i=0; cottageSpill && i<8; ++i) {
-            if (value(303+4*i)<=0) continue;
-            for (int j=0; j<4; ++j) fx.fixtures[fx.fixtureCount][j]=value(300+4*i+j);
-            ++fx.fixtureCount;
-        }
-        RendererBackendGet().BeginLighting(fx);
-    }
+    if (_hasSceneLighting) BeginSceneLighting();
     if(_bitmapPresenter)_bitmapPresenter->BeginLabels();
 	DBSTREAM1( cdebug << "Level::RenderScene" << std::endl; )
 	Validate();
@@ -1852,7 +1918,8 @@ Level::RenderScene()
 				<< " (DIRECTIONAL=" << int(DIRECTIONAL_LIGHT)
 				<< " AMBIENT=" << int(AMBIENT_LIGHT) << ")" << std::endl; )
 
-			if(light->Type() == DIRECTIONAL_LIGHT)
+			if(light->Type() == POINT_LIGHT) { ++lightIter; continue; }
+            if(light->Type() == DIRECTIONAL_LIGHT)
 			{
 				// RenderCamera::MAX_LIGHTS — a level may author up to 3
 				// Directional Lights per room plus 1 Ambient.
@@ -2234,6 +2301,9 @@ Level::WriteSystemMailbox( int boxnum, Scalar value )
             _camRollMailBox = value.WholePart();
             break;
 
+        case EMAILBOX_SCENE_EMISSION:
+            _sceneEmission=std::clamp(value.AsFloat(),0.f,16.f);
+            break;
         case EMAILBOX_FOG_NEAR:
         case EMAILBOX_FOG_FAR:
         {
@@ -2288,6 +2358,7 @@ Level::ReadSystemMailbox( int boxnum ) const
         case EMAILBOX_CAMROLL:
             return Scalar( _camRollMailBox, 0 );
 
+        case EMAILBOX_SCENE_EMISSION: return Scalar::FromFloat(_sceneEmission);
         case EMAILBOX_FOG_NEAR:
             ValidatePtr( _camera );
             return _camera->GetRenderCamera().FogNear();

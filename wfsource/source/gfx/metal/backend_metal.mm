@@ -325,6 +325,7 @@ struct SceneParams {
     float4x4 view;
     float4 lamp, effect, bakeUV, water, boxMin, boxMax;
     float4 fixtures[8];
+    float4 localTint, fixtureTint[8], receive;
 };
 struct SceneOut {
     float4 color [[color(0)]];
@@ -439,16 +440,17 @@ fragment float4 wf_fs(VertexOut v                  [[stage_in]],
     // Metal's framebuffer y coordinate increases downwards.
     float3 normal=cross(dfdy(p),dfdx(p));
     float incidence=max(0.0,dot(normal,ray)*rsqrt(max(1e-16,dot(normal,normal)*d2)));
-    float power=fx.lamp.w*incidence*visibility(p,ray,fx)*max(0.0,1.0-d2/49.0)/(0.65+d2);
-    float3 spill=float3(1.0,0.39,0.08)*power;
+    float power=fx.lamp.w*incidence*visibility(p,ray,fx)*max(0.0,1.0-d2/fx.localTint.w)/(0.65+d2);
+    float3 spill=fx.localTint.rgb*power;
     for(int i=0;i<int(fx.water.z);i++) {
         float3 r=fx.fixtures[i].xyz-p;
         float dist=dot(r,r);
         float facing=max(0.0,dot(normal,r)*rsqrt(max(1e-16,dot(normal,normal)*dist)));
-        spill+=float3(1.0,0.47,0.13)*fx.fixtures[i].w*facing*max(0.0,1.0-dist/30.0)/(1.0+dist);
+        spill+=fx.fixtureTint[i].rgb*fx.fixtures[i].w*facing*max(0.0,1.0-dist/fx.fixtureTint[i].w)/(1.0+dist);
     }
+    spill*=fx.receive.x;
     float3 streakColor=float3(0.0);
-    if(fx.water.x>0.0 && fx.lamp.w>0.0) {
+    if(fx.receive.x>0.0 && fx.water.x>0.0 && fx.lamp.w>0.0) {
         float3 reflected=reflect(normalize(inverseView*v.sceneEye),float3(0,0,1));
         float ripple=sin(18.0*p.y+fx.water.y+sin(p.x*3.7))+0.5*sin(41.0*p.y-fx.water.y);
         float3 delta=normalize(ray)-reflected;
@@ -1181,7 +1183,7 @@ private:
             ? _shader.relief->GetTextureHandle() : nullptr;
         struct SceneParams {
             simd::float4x4 view;
-            simd::float4 lamp, effect, bakeUV, water, boxMin, boxMax, fixtures[8];
+            simd::float4 lamp, effect, bakeUV, water, boxMin, boxMax, fixtures[8], localTint, fixtureTint[8], receive;
         } params = {};
         params.view = Float16ToSimd(_textView);
         std::memcpy(&params.lamp,_fx.light,sizeof(_fx.light));
@@ -1193,6 +1195,9 @@ private:
         std::memcpy(&params.boxMin,_fx.blockerMin,sizeof(_fx.blockerMin));
         std::memcpy(&params.boxMax,_fx.blockerMax,sizeof(_fx.blockerMax));
         std::memcpy(params.fixtures,_fx.fixtures,sizeof(_fx.fixtures));
+        std::memcpy(&params.localTint,_fx.localTint,sizeof(_fx.localTint));
+        std::memcpy(params.fixtureTint,_fx.fixtureTint,sizeof(_fx.fixtureTint));
+        params.receive.x = _shader.receiveLocal ? 1.f : 0.f;
         [_encoder setFragmentBytes:&params length:sizeof(params) atIndex:3];
         [_encoder setFragmentTexture:(map ? HandleToTex(map) : _whiteTexture) atIndex:2];
         if (!_indexedPaletteEnabled) [_encoder setFragmentTexture:_whiteTexture atIndex:1];

@@ -80,3 +80,6 @@
 {"vectorX2", {"mesh.vectorX2", true}},
 {"vectorY2", {"mesh.vectorY2", true}},
 {"vectorZ2", {"mesh.vectorZ2", true}},
+{"Emission scale", {"mesh.Emissionscale", true}},
+{"Receive local light", {"mesh.Receivelocallight", false}},
+{"Linked light", {"mesh.Linkedlight", false}},

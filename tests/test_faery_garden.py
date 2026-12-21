@@ -71,7 +71,11 @@ def check_director(tmp_path, monkeypatch):
         else if ((int)id == 178)""",
         ),
     )
-    monkeypatch.setattr(vm, "CONSTANTS", village_vm.CONSTANTS)
+    monkeypatch.setattr(
+        vm,
+        "CONSTANTS",
+        village_vm.CONSTANTS + ["POINT_POWER", "POINT_SHADOW", "SCENE_EMISSION"],
+    )
     ids, _ = vm.build(tmp_path)
     with (tmp_path / "bootstrap.fth").open("a") as f:
         f.write("\n: property@ 178 sys ; : deform-block 182 sys ;\n")
@@ -96,6 +100,8 @@ def check_director(tmp_path, monkeypatch):
                     "ROTATION_A",
                     "ROTATION_B",
                     "ROTATION_C",
+                    "POINT_POWER",
+                    "POINT_SHADOW",
                 )
                 if (index, ids[axis]) in writes
             }
@@ -145,33 +151,22 @@ def check_director(tmp_path, monkeypatch):
             for i in range(6):
                 assert cell(layout.RESIDENT + i) == (i < count)
                 assert cell(layout.TOOL + i) == (i < count)
-        for divisor in (3, 2, 1, 0):
-            set_field("Scene resolution", divisor)
-            sample(17, 58, 26)
-            assert cell(599) == divisor
-        for key, idx in [
-            ("Bloom", 580),
-            ("Lantern shadow", 590),
-            ("Baked light", 591),
-            ("Reflection", 592),
-            ("Cottage spill", 536),
-            ("Compact composite", 537),
-            ("Cull distant lights", 538),
-        ]:
-            for value in (0, 1):
-                set_field(key, value)
-                sample(17, 58, 26)
-                assert cell(idx) == value
+        for value in (0, 1):
+            set_field("Lantern shadow", value)
+            set_field("Cottage spill", value)
+            state = sample(17, 58, 26)
+            assert state["WickLight", "POINT_SHADOW"] == value
+            assert cell(536) == value
         for sec, lit in [(47, 1), (45, 0), (26, 0), (46, 1)]:
             p = sample(17, 58, sec)
             assert cell(layout.PORCH) == lit
-            assert cell(589) > 0
+            assert p["WickLight", "POINT_POWER"] > 0
             if sec == 26:
                 assert p["Faery5", "Y_POS"] == pytest.approx(9)
-                assert cell(597) < 1.5
+                assert p["WickLight", "Z_POS"] < 1.5
         set_field("Residents", 5)
-        sample(17, 58, 47)
-        assert cell(layout.PORCH) == 1 and cell(589) == 0
+        state = sample(17, 58, 47)
+        assert cell(layout.PORCH) == 1 and state["WickLight", "POINT_POWER"] == 0
         set_field("Residents", 6)
         for sec in [45, 46, 47, 78]:
             p = sample(9, 6 + sec // 60, sec % 60)
@@ -226,12 +221,12 @@ def check_director(tmp_path, monkeypatch):
         for key, gate in (("Dial markers", 540), ("Clock surround", 542)):
             for v in (1, 0, 1):
                 set_field(key, v)
-                sample(23, 0, 4)
+                state = sample(23, 0, 4)
                 assert (cell(gate), cell(gate + 1)) == (v, 1 - v)
         for name, title, cap, default, palette, base in director.planting.FAMILIES:
             assert cell(base + default - 1) == 1 and cell(base + default) == 0
             set_field(title, 0)
-            sample(23, 0, 4)
+            state = sample(23, 0, 4)
             assert cell(base) == 0
             set_field(title, cap)
             set_field(name + " palette", 11)
@@ -251,13 +246,15 @@ def check_director(tmp_path, monkeypatch):
         assert sow(1) == first
         for count in [0, 7, 8, 12, 16]:
             set_field("Houses", count)
-            sample(23, 0, 4)
+            state = sample(23, 0, 4)
             assert sum(cell(layout.HOUSES + i) for i in range(16)) == count
             assert sum(cell(layout.WINDOWS + i) for i in range(16)) == count
-            assert sum(cell(303 + i * 4) > 0 for i in range(8)) == min(count, 8)
+            assert sum(
+                state[f"PorchLight{i}", "POINT_POWER"] > 0 for i in range(16)
+            ) == min(count, 8)
         for seconds in [80, 152, 185, 230]:
             minute, second = divmod(seconds, 60)
-            sample(23, minute, second)
+            state = sample(23, minute, second)
             pose = tl.camera(minute, second, False, layout.WALK)
             eye = pose[:3]
             forward = [b - a for a, b in zip(eye, pose[3:])]
@@ -270,11 +267,12 @@ def check_director(tmp_path, monkeypatch):
                 for p in fixtures
                 if sum((x - a) * v for x, a, v in zip(p, eye, forward)) > 0
             ]
-            for i, p in enumerate(sorted(visible, key=lambda p: math.dist(p, eye))[:8]):
-                assert [cell(300 + 4 * i + j) for j in range(3)] == pytest.approx(p)
+            nearest = sorted(visible, key=lambda p: math.dist(p, eye))[:8]
+            for i, pos in enumerate(fixtures):
+                assert (state[f"PorchLight{i}", "POINT_POWER"] > 0) == (pos in nearest)
         set_field("Window lights", 0)
-        sample(23, 0, 4)
-        assert not any(cell(303 + i * 4) for i in range(8))
+        state = sample(23, 0, 4)
+        assert not any(state[f"PorchLight{i}", "POINT_POWER"] for i in range(16))
     finally:
         host.close()
 

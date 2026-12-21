@@ -1,15 +1,15 @@
 | Date | Change |
 |------|--------|
-| [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/969c224d5) | Let Under the Beech switch between three clock birds |
+| [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/5868b2669) | Let Under the Beech switch between three clock birds |
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/054fd457a) | Plan Blender light and actor OAD controls for Under the Beech |
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/3cdc2b4e7) | Prototype Under the Beech in World Foundry and plan shared scene lighting |
 
 <!--history-meta v1
-969c224d5	author	Will Norris
-969c224d5	added	33
-969c224d5	deleted	17
-969c224d5	files	1
-969c224d5	body	Register the live Clock bird setting, keep the European robin as default and add Baltimore and Eurasian golden orioles. Include the browser close-up and review plan.
+5868b2669	author	Will Norris
+5868b2669	added	12
+5868b2669	deleted	7
+5868b2669	files	1
+5868b2669	body	Register the live Clock bird setting, keep the European robin as default and add Baltimore and Eurasian golden orioles. Include the browser close-up and review plan.
 054fd457a	author	Will Norris
 054fd457a	added	65
 054fd457a	deleted	23

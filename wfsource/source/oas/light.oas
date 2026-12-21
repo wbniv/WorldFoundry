@@ -37,7 +37,12 @@ TYPEHEADER(Light)
 	TYPEENTRYFIXED32(lightY,, FIXED32(-32768), FIXED32(32767), FIXED32(0), , "Directional light vector Y")
 	TYPEENTRYFIXED32(lightZ,, FIXED32(-32768), FIXED32(32767), FIXED32(0), , "Directional light vector Z")
 
-	TYPEENTRYINT32(lightType,, 0, 1, 0, "Directional|Ambient", , "Light type (directional/ambient)")
+	TYPEENTRYINT32(lightType,, 0, 2, 0, "Directional|Ambient|Point", , "Light type")
+    TYPEENTRYFIXED32(Point power,,FIXED32(0),FIXED32(1024),FIXED32(1),SHOW_AS_NUMBER,"Radiant intensity","lightType==2")
+    TYPEENTRYFIXED32(Point range,,FIXED32(0.01),FIXED32(1024),FIXED32(7),SHOW_AS_NUMBER,"Cutoff in world units","lightType==2")
+    TYPEENTRYOBJREFERENCE(Light parent,,,,,,,SHOW_AS_VECTOR)
+    TYPEENTRYOBJREFERENCE(Light blocker,,,,,,,SHOW_AS_VECTOR)
+    TYPEENTRYBOOLEAN(Primary light,,0,SHOW_AS_CHECKBOX,"Use the shadow and reflection capable light slot","lightType==2")
 
 
 

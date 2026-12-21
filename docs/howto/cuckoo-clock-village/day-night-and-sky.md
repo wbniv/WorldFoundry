@@ -104,7 +104,13 @@ The builder fades the bottom 40 rows of each layer (in Blender's bottom-up order
 
 ## Lights, windows and night materials
 
-- **Prelit** (`wf_prelit`): the sky layers, windows, lamps, candle flames, a dial face that glows at night. Prelit materials ignore the scene's lights, so they keep their colour when the Sun and Ambient dim. Everything else is lit and follows the light table.
+Use the same local time and **Time of day** override for point lights as for windows. For an evening porch, start with `night = (1 - daylight)^2`, where daylight runs from 0 to 1. Multiply by the house and window gates, then apply the result to the authored lamp power and emission scale. At half daylight this gives a quarter of the night intensity. Recompute from the authored values each frame so a clock jump or resume immediately restores the intended brightness.
+
+For a permanently lit hearth, leave that envelope off its point and wick. Use `SCENE_EMISSION` only if every emitter should follow the same fade. Applying both the global and the local fade compounds them. For staggered porches, set the power of hidden or unselected fixtures to zero. Check at noon, halfway through dusk, after dark and on a jump back to noon. See the [lighting HOWTO](../lighting.md) and [mailbox examples](../../reference/scripted-light-controls.md).
+
+Disable **Receive local light** separately on prelit faces that should stay unaffected by a passing lamp.
+
+- **Prelit** (`wf_prelit`): the sky layers, windows, lamps, candle flames, a dial face that glows at night. Prelit materials ignore the base directional and ambient lights, so they keep their colour when the Sun and Ambient dim. Everything else is lit and follows the light table.
 - **Lit windows** are separate actors on their own cells (or a UV swap on one mesh, as Marigold Plaza plans), shown when the house is shown, Window lights is on, and the clock is past the window's stagger. Yule Lads' Cove: window *i* comes on at 17:30 + (5*i* mod 8) × 7.5 min and goes off at 05:30 plus the same ([`window_lit`](day-night-and-sky/day_night.py)); the lane's lamps come on at 17:20 and go off at 05:45.
 - **Flames** flicker as a pure function of the clock (the German village's Option A: two shapes swapped by visibility at 2.3 and 3.7 revolutions a second), and follow the dusk blend and Window lights.
 - **Daylight-gated life** (Gompa's villagers set out only while daylight is above 0.3) reads the same envelope.

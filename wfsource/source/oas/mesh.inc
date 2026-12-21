@@ -67,6 +67,9 @@
 		TYPEENTRYFIXED32(vectorZ2,VectorZ,FIXED32(0.0),FIXED32(10),FIXED32(0))
 	GROUP_STOP()
 
+    TYPEENTRYFIXED32(Emission scale,,FIXED32(0),FIXED32(16),FIXED32(1),SHOW_AS_NUMBER,"Multiplier on emissive material slots","ModelType==1")
+    TYPEENTRYBOOLEAN(Receive local light,,1,SHOW_AS_CHECKBOX,"Illuminate this mesh from point lights","ModelType==1")
+    TYPEENTRYOBJREFERENCE(Linked light,,,,,,,SHOW_AS_VECTOR)
 	LEVELCONFLAGENDCOMMON
 	PROPERTY_SHEET_FOOTER
 

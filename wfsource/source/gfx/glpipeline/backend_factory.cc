@@ -241,7 +241,7 @@ public:
     void EndFrame() override
     {
         Drain(); _backend.EndFrame();
-        if (_state.shader.code != wfshader::STND) SetMaterialShader({});
+        if (!(_state.shader == wfshader::Binding{})) SetMaterialShader({});
         if (StaticMeshEndFrame())   // E3 per-frame reset; true = test hook asks for a simulated surface loss
             SimulateSurfaceLoss();
     }

@@ -11,8 +11,9 @@ struct Binding {
     unsigned code = STND;
     float strength = 0, gloss = 0, roughness = 0;
     float scaleU = 1, scaleV = 1, offsetU = 0, offsetV = 0;
+    bool receiveLocal = true;
     bool operator==(const Binding& b) const {
-        return code == b.code && relief == b.relief && strength == b.strength &&
+        return receiveLocal == b.receiveLocal && code == b.code && relief == b.relief && strength == b.strength &&
             gloss == b.gloss && roughness == b.roughness && scaleU == b.scaleU &&
             scaleV == b.scaleV && offsetU == b.offsetU && offsetV == b.offsetV;
     }

@@ -75,6 +75,10 @@
     Scalar GetvectorY2() const { return Scalar::FromFixed32(vectorY2); }
 		fixed32 vectorZ2;         /* Minumum: ( ((long) 0.0 * 65536.0)) Maximum: ( ((long) 10 * 65536.0)) */
     Scalar GetvectorZ2() const { return Scalar::FromFixed32(vectorZ2); }
+    fixed32 Emissionscale;         /* Minumum: ( ((long) 0 * 65536.0)) Maximum: ( ((long) 16 * 65536.0)) */
+    Scalar GetEmissionscale() const { return Scalar::FromFixed32(Emissionscale); }
+    int32 Receivelocallight;        /* Default: 1 */
+    int32 Linkedlight;                               /* index into master object list, = OBJECT_NULL if no reference */
 };
 /*============================================================================*/
 #endif         /* mesh_HT */

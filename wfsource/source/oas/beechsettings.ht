@@ -15,7 +15,29 @@
 	int32 meshPageOffset;                 /* offset in page data for this objects page */
 	int32 shadowPageOffset;                 /* offset in page data for this objects page */
 	int32 TemplateObject;        /* Default: 0 */
+    int32 Camera;               /* Minumum: 0 Maximum: 3 Default: 0 */
     int32 Clockbird;               /* Minumum: 0 Maximum: 2 Default: 0 */
+    int32 Flamemotion;        /* Default: 1 */
+    int32 Firelight;        /* Default: 1 */
+    int32 Hearthemission;        /* Default: 1 */
+    int32 Lanternlight;        /* Default: 1 */
+    int32 Lanternemission;        /* Default: 1 */
+    int32 Bloom;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Bloomintensity;               /* Minumum: 0 Maximum: 200 Default: 65 */
+    int32 Bloomradius;               /* Minumum: 0 Maximum: 100 Default: 65 */
+    int32 Bloomthreshold;               /* Minumum: 0 Maximum: 200 Default: 15 */
+    int32 Bloomsoftness;               /* Minumum: 0 Maximum: 100 Default: 50 */
+    int32 Bloomquality;               /* Minumum: 1 Maximum: 4 Default: 3 */
+    int32 Exposure;               /* Minumum: 0 Maximum: 200 Default: 100 */
+    int32 Scenebloom;               /* Minumum: 0 Maximum: 1 Default: 0 */
+    int32 Conserveenergy;               /* Minumum: 0 Maximum: 1 Default: 0 */
+    int32 Bakedlight;               /* Minumum: 0 Maximum: 1 Default: 0 */
+    int32 Reflection;               /* Minumum: 0 Maximum: 1 Default: 0 */
+    int32 Emission;               /* Minumum: 0 Maximum: 200 Default: 100 */
+    int32 Sceneresolution;               /* Minumum: 0 Maximum: 3 Default: 0 */
+    int32 Lightingview;               /* Minumum: 0 Maximum: 3 Default: 0 */
+    int32 Compactcomposite;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Culldistantlights;               /* Minumum: 0 Maximum: 1 Default: 1 */
 	int32 Showframerate;               /* Minumum: 0 Maximum: 1 Default: 1 */
 	int32 Maximumsurfaceheight;               /* Minumum: 0 Maximum: 4320 Default: 0 */
 	int32 Mipmapping;               /* Minumum: 0 Maximum: 1 Default: 1 */

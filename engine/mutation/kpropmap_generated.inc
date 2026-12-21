@@ -80,3 +80,6 @@
 {"mesh.vectorX2", {PropInfo::MESH, offsetof(_Mesh, vectorX2), true}},
 {"mesh.vectorY2", {PropInfo::MESH, offsetof(_Mesh, vectorY2), true}},
 {"mesh.vectorZ2", {PropInfo::MESH, offsetof(_Mesh, vectorZ2), true}},
+{"mesh.Emissionscale", {PropInfo::MESH, offsetof(_Mesh, Emissionscale), true}},
+{"mesh.Receivelocallight", {PropInfo::MESH, offsetof(_Mesh, Receivelocallight), false}},
+{"mesh.Linkedlight", {PropInfo::MESH, offsetof(_Mesh, Linkedlight), false}},

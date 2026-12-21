@@ -35,6 +35,7 @@
 //
 //============================================================================
 
+#include <algorithm>
 #include "actor.hp"
 #include "light.hp"
 #include "oas/light.ht"		// get oad structure information
@@ -60,7 +61,12 @@ Light::Light(const SObjectStartupData* startupData)
 
 //	Vector3 myVector(myOAD->lightX, myOAD->lightY, myOAD->lightZ);
 
-	if(myOAD->lightType == DIRECTIONAL_LIGHT)
+	if(myOAD->lightType == POINT_LIGHT)
+    {
+        power = myOAD->GetPointpower().AsFloat();
+        range = myOAD->GetPointrange().AsFloat();
+    }
+    else if(myOAD->lightType == DIRECTIONAL_LIGHT)
 	{
 	}
 	else
@@ -103,6 +109,9 @@ Light::CanRender() const
 Scalar Light::ReadSystemMailbox(int mailbox) const
 {
     switch (mailbox) {
+    case EMAILBOX_POINT_POWER: return Scalar::FromFloat(power);
+    case EMAILBOX_POINT_RANGE: return Scalar::FromFloat(range);
+    case EMAILBOX_POINT_SHADOW: return Scalar(shadow ? 1 : 0,0);
     case EMAILBOX_LIGHT_RED: return Scalar::FromFloat(_color.Red() / 255.0f);
     case EMAILBOX_LIGHT_GREEN: return Scalar::FromFloat(_color.Green() / 255.0f);
     case EMAILBOX_LIGHT_BLUE: return Scalar::FromFloat(_color.Blue() / 255.0f);
@@ -112,6 +121,9 @@ Scalar Light::ReadSystemMailbox(int mailbox) const
 
 void Light::WriteSystemMailbox(int mailbox, Scalar value)
 {
+    if (mailbox == EMAILBOX_POINT_POWER) { power = std::clamp(value.AsFloat(), 0.f, 1024.f); return; }
+    if (mailbox == EMAILBOX_POINT_RANGE) { range = std::clamp(value.AsFloat(), .01f, 1024.f); return; }
+    if (mailbox == EMAILBOX_POINT_SHADOW) { shadow = value.AsBool(); return; }
     if (mailbox < EMAILBOX_LIGHT_RED || mailbox > EMAILBOX_LIGHT_BLUE) {
         Actor::WriteSystemMailbox(mailbox, value);
         return;

@@ -1347,6 +1347,20 @@ winding or camera settings cannot repair the wrong source-data interpretation.
 
 ---
 
+## Local lights and bloom
+
+Hold the camera and stop animation. In **Lighting view** compare 1 (emission), 2 (filtered bloom), 3 (local light), then 0 (final). The [two-lamp study](howto/lighting.md) shows each control in isolation.
+
+| Symptom | Check |
+|---|---|
+| A glowing wick leaves the floor dark | Look for a Point actor in the exported level. Check its power, distance, face orientation and **Receive local light** on the floor. A luminous material alone supplies no spill. |
+| The floor brightens but the wick has no halo | In view 1 check the visible wick faces, `EMIS`, `ESTR`, instance scale and scene emission. If view 1 is bright and view 2 is dark, inspect bloom enable and intensity. |
+| Glow seems detached from the hand | Inspect the exported **Light parent** and local offset. If the point has an owner, animate the owner. A bone parent cannot be exported. |
+| Light crosses a wall or leaks through earth | Check range first. Only the primary source supports a box blocker. Inspect its world bounds and `POINT_SHADOW`. A mesh hiding the wick from the camera may still let the point illuminate the far side. |
+| A lamp disappears when several turn on | Search the log for `Lighting capacity exceeded`. Resolve competing primary requests. Drive unused fixture powers to zero before choosing up to eight active fixtures. |
+| A clock face washes out | Inspect view 3. Disable reception on the face and hands if they catch spill. If view 3 is dark, inspect scene bloom, exposure and halo radius. |
+| The lamp is dark but the room still glows | Check the point separately from the emitting mesh. Restore each control in turn. Check other lamps and baked light too. |
+
 ## A directional light lights nothing: every face at exactly the ambient term
 
 **Symptom (2026‑11‑21).** The scene renders, and every face is the same flat tone: base colour times the
