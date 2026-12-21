@@ -7,6 +7,14 @@ TILES = ("moss", "pond", "oak", "stone")
 PALETTE = {
     name: tuple(bytes.fromhex(rgb))
     for name, rgb in dict(
+        lotus="d1afff",
+        violet="a077ef",
+        narcissus="fff1a2",
+        orange="f87b42",
+        dahlia="ffc257",
+        lemon="fff3a1",
+        wine="753342",
+        coral="ff829d",
         ink="152141",
         ivory="ffe7ab",
         rim="cd8427",

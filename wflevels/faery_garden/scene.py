@@ -7,6 +7,7 @@ import math
 from math import tau, sin, cos
 
 import layout as L
+import planting
 import dial_numerals as dn
 import random
 
@@ -52,6 +53,7 @@ class Mesh:
 
 @dataclass
 class Scene:
+    sites: dict = field(default_factory=lambda: {"Spray": [], "Rose": []})
     poses: dict = field(default_factory=dict)
     models: dict = field(
         default_factory=dict
@@ -130,14 +132,101 @@ def oval(m, x, y, z, rx, ry, rz, key):
             )
 
 
+def botanical(m, x, y, z, radius, species, angle):
+    # Study clock.js. Stagger successive whorls by half a petal.
+    count, layers, shade, centre = {
+        "lotus": (8, 2, "violet", "ivory"),
+        "narcissus": (6, 1, "narcissus", "orange"),
+        "dahlia": (12, 3, "lemon", "wine"),
+        "cream": (6, 3, "coral", "gold"),
+    }[species]
+    for k in range(layers):
+        r = radius * 0.68**k
+        for j in range(count):
+            a = angle + tau * (j + k * 0.5) / count
+
+            def point(u, v):
+                return (
+                    x + r * (u * cos(a) + v * sin(a)),
+                    y - 0.009 * k - 0.004 * v,
+                    z + r * (v * cos(a) - u * sin(a)),
+                )
+
+            outline = [
+                (0, 0),
+                (0.15, 0.24),
+                (0.2, 0.45),
+                (0.15, 0.74),
+                (0, 1),
+                (-0.15, 0.74),
+                (-0.2, 0.45),
+                (-0.15, 0.24),
+            ]
+            if species == "cream":  # Peony, scalloped outer edge
+                outline = [
+                    (0, 0),
+                    (0.44, 0.3),
+                    (0.4, 0.8),
+                    (0.2, 0.7),
+                    (0, 1),
+                    (-0.2, 0.7),
+                    (-0.4, 0.8),
+                    (-0.44, 0.3),
+                ]
+            color = "+" + (shade if (j + k) % 2 else species)
+            for v, w in zip(outline, outline[1:] + outline[:1]):
+                m.poly([point(0, 0.49), point(*v), point(*w)], color)
+    disc(m, x, y - 0.009 * layers, z, radius * 0.27, 12, "+" + centre)
+
+
+def knots(m, x, y, z):
+    # W23. Four knots centred at 63 degrees and successive quarter turns.
+    for j in range(64):
+
+        def pos(i):
+            return (x + 4.2 * sin(tau * i / 64), y - 0.12, z + 4.2 * cos(tau * i / 64))
+
+        limb(m, pos(j), pos(j + 1), 0.044, 0.044, "leaf", 5)
+    for j in range(4):
+        for offset in (-2, -1, 1, 2, 0):
+            u = abs(offset)
+            a = math.radians(63 + 90 * j + 11 * offset)
+            r = 0.035 * (120 + 2 * u if u else 125)
+            size = 0.35 * (1.44 - 0.25 * u if u else 2.05)
+            cx, cz = x + r * sin(a), z + r * cos(a)
+            for delta, f in [(55, 1.64), (-67, 1.24)]:
+                t = a + math.radians(delta)
+                m.poly(
+                    [
+                        (
+                            cx + size * (d * sin(t) + w * cos(t)),
+                            y - 0.17,
+                            cz + size * (d * cos(t) - w * sin(t)),
+                        )
+                        for d, w in [(0, 0), (0.55, 0.29), (f, 0), (0.55, -0.29)]
+                    ],
+                    "leaf",
+                )
+            botanical(
+                m,
+                cx,
+                y - 0.30 + u * 0.04,
+                cz,
+                size,
+                "cream" if u == 1 else "dahlia",
+                a * 1.36,
+            )
+
+
 def clock(s):
     m = Mesh()
     x, y, z = D["dial"]
     tube(m, (x, y, z), 1.74, 0.25, 1, "rim", 48)
     disc(m, x, y - 0.17, z, 1.65, 48, "+ink")
+    ticks, flowers = Mesh(), Mesh()
     for i in range(12):
         a = math.tau * i / 12
-        m.poly(
+        ticks.poly(
             [
                 (x + r * math.sin(a + t), y - 0.24, z + r * math.cos(a + t))
                 for r, t in [
@@ -149,11 +238,22 @@ def clock(s):
             ],
             "+ivory",
         )
+        botanical(
+            flowers,
+            x + 1.43 * sin(a),
+            y - 0.23,
+            z + 1.43 * cos(a),
+            0.10 if i % 3 else 0.165,
+            "narcissus" if i % 3 else "lotus",
+            a,
+        )
+    s.add("DialTicks", ticks, 541)
+    s.add("DialFlowers", flowers, 540)
     disc(m, x, y - 0.49, z, 0.1, 16, "+ivory")
     s.add("Dial", m)
     for name, h, w, offset in [
         ("Hour", 0.82, 0.12, 0.35),
-        ("Minute", 1.27, 0.07, 0.43),
+        ("Minute", 1.24, 0.07, 0.43),
     ]:
         hand = Mesh()
         block(hand, 0, 0, -0.11, w, 0.04, h + 0.11, "+ivory")
@@ -324,17 +424,7 @@ def foliage(m, x, y, z, h, key="leaf"):
 def bank(s, rng):
     # The pond narrows to the stream under the bridge.
     bed = Mesh()
-    rows = [
-        (-54, -9, 18),
-        (-18, -7, 16),
-        (-11, -4, 14),
-        (-5, -1, 13),
-        (1, 2, 12),
-        (9, 3, 11),
-        (14, 4, 10),
-        (32, 4, 10),
-        (90, 4, 10),
-    ]
+    rows = L.STREAM
     for (y, a, b), (v, c, d) in zip(rows, rows[1:]):
         bed.poly([(a, y, 0), (b, y, 0), (d, v, 0), (c, v, 0)], "pond")
         for side, u, w in [(-1, a, c), (1, b, d)]:
@@ -380,44 +470,6 @@ def bank(s, rng):
                     rng.choice(["leaf", "pine", "dark", "sage", "pink"]),
                 )
         s.add(f"Hills{k}", m)
-    for k in range(6):
-        m = Mesh()
-        for j in range(12):
-            y = rng.uniform(-14, 20)
-            (start, a, b), (v, c, d) = next(
-                (p, q) for p, q in zip(rows, rows[1:]) if p[0] <= y <= q[0]
-            )
-            f = (y - start) / (v - start)
-            x = (
-                (a + (c - a) * f - rng.uniform(0.8, 6))
-                if k % 2
-                else (b + (d - b) * f + rng.uniform(0.8, 6))
-            )
-            h = rng.uniform(0.4, 1.3)
-            foliage(m, x, y, 0.38, h)
-            for i in range(3):
-                u = x + rng.uniform(-0.5, 0.5)
-                z = 0.6 + h * rng.uniform(0.6, 1.4)
-                limb(m, (u, y, 0.31 + i * 0.02), (u, y, z), 0.036, 0.025, "dark", 3)
-                bloom(
-                    m,
-                    u,
-                    y,
-                    z,
-                    h * rng.uniform(0.32, 0.6),
-                    rng.choice(["cream", "pink", "rose", "lilac", "peach"]),
-                    i % 2,
-                )
-        s.add(f"Flowers{k}", m)
-    m = Mesh()
-    for i in range(19):
-        x, y = rng.uniform(0.1, 10), rng.uniform(-13, -5)
-        r = rng.uniform(0.4, 1.1)
-        prism(m, x, y, 0.025 + i * 0.002, r, 0.055, 11, "leaf")
-        if i % 2:
-            bloom(m, x, y, 0.136, r * 0.83, "blush")
-            bloom(m, x, y, 0.22, r * 0.6, "pink")
-    s.add("Lilies", m)
     for i in range(6):
         m = Mesh()
         for j in range(12):
@@ -469,6 +521,11 @@ def house(s, i, x, y, w, kind):
         disc(lights, u, f - 0.045, 2.16, 0.4, 14, "+sun")
         block(m, u, f - 0.06, 1.76, 0.064, 0.05, 0.84, "rim")
         block(m, u, f - 0.09, 2.13, 0.85, 0.052, 0.067, "rim")
+    if i == 3:
+        for part in (m, lights):
+            part.vertices = [(u, v, z + L.SHELF) for u, v, z in part.vertices]
+        prism(m, x, y, -0.1, r + 1.6, L.SHELF + 0.52, 13, "stone")
+        prism(m, x, y, L.SHELF + 0.4, r + 1.65, 0.05, 13, "moss")
     s.add(f"Cap{i}", m, L.HOUSES + i)
     s.add(f"Window{i}", lights, L.WINDOWS + i)
 
@@ -523,16 +580,8 @@ def oak(s, rng):
                 rng.choice(["leaf", "dark", "pink", "lime", "blush"]),
                 8,
             )
-            for k in range(5):
-                bloom(
-                    m,
-                    u + rng.uniform(-2, 2),
-                    v - 2,
-                    h - 3 - rng.random(),
-                    rng.uniform(0.4, 0.8),
-                    rng.choice(["pink", "blush", "white"]),
-                    True,
-                )
+            s.sites["Spray"].append((u + 1.1 * cos(a), v - 2.65, h - 2.24))
+            s.sites["Spray"].append((u - 1.2 * cos(a), v - 3.87, h - 0.36))
         s.add(f"Crown{i}", m)
     clock(s)
     for name, (mesh, at, cell) in list(s.models.items()):
@@ -559,7 +608,10 @@ def oak(s, rng):
         h = z + 4.19 * sin(a)
         foliage(m, u, y - 0.11, h, 0.71)
         bloom(m, u, y - 0.34, h, 0.32, "pink" if j % 2 else "cream", True)
-    s.add("Wreath", m)
+    s.add("Wreath", m, 543)
+    m = Mesh()
+    knots(m, x, y, z)
+    s.add("FourKnots", m, 542)
 
 
 def brook(s, rng):
@@ -578,7 +630,7 @@ def brook(s, rng):
             limb(m, arch(a, y, 0.85), arch(b, y, 0.85), 0.078, 0.078, "wood")
             if j % 2 == 0:
                 limb(m, arch(a, y, 0), arch(a, y, 0.9), 0.134, 0.103, "stone")
-                bloom(m, a, y - 0.15, arch(a, y, 0.69)[2], 0.42, "rose", True)
+            s.sites["Rose"].append(arch(a, y - 0.15, 0.81))
         for z in (0, -0.84):
             m.poly(
                 [arch(a, 8, z), arch(b, 8, z), arch(b, 10, z), arch(a, 10, z)], "stone"
@@ -620,28 +672,6 @@ def brook(s, rng):
             x = i * 0.22 + j - 2.45
             limb(m, (x, 0, 0), (x, 0.58, 1.16), 0.047, 0.02, "pearl", 3)
         s.models[f"Fall{i}"] = (m, (7.1, 14, 0), L.WATER)
-    for i, (x, y, h) in enumerate(
-        [
-            (-12, -9, 7),
-            (-10, -10, 4),
-            (-8, -6, 5),
-            (-4, -9, 3.4),
-            (14, -8, 6),
-            (12, -11, 4),
-            (17, -6, 7),
-            (1, 3, 4),
-        ]
-    ):
-        m = Mesh()
-        limb(m, (0, 0, 0), (0, 0, h), 0.099, 0.049, "leaf")
-        foliage(m, 0, 0, 0, 1.5)
-        for j in range(9):
-            a = j * 2.4
-            z = h - j * 0.29
-            v = (0.5 * cos(a), 0.5 * sin(a), z - 0.42)
-            limb(m, (0, 0, z), v, 0.145, 0.36, "pink" if i % 2 else "lilac", 8)
-            jewel(m, (v[0], v[1], v[2] - 0.09), 0.17, 0.16, 0.13, "gold", 5)
-        s.models[f"Bell{i}"] = (m, (x, y, 0.45), 1)
     m = Mesh()
     block(m, -2.2, -5, 0.99, 3.3, 1.2, 0.16, "oak")
     for u in (-3.4, -1):
@@ -799,7 +829,48 @@ def prop(i):
     return m
 
 
-def build():
+def prototype(name, variant=0):
+    m = Mesh()
+    if name == "Bell":
+        for j in range(9):
+            a = j * 2.4
+            z = 4.3 - j * 0.29
+            v = (0.43 * cos(a), 0.43 * sin(a), z - 0.42)
+            limb(m, (0, 0, z), v, 0.145, 0.32, "pink", 8)
+            jewel(m, (v[0], v[1], v[2] - 0.09), 0.17, 0.16, 0.13, "gold", 5)
+        limb(m, (0, 0, 0), (0, 0, 4.3), 0.099, 0.049, "leaf")
+        foliage(m, 0, 0, 0, 0.75)
+    elif name == "Lily":
+        bloom(m, 0, 0, 0.07, 0.39, "pink")
+        bloom(m, 0, 0, 0.13, 0.26, "pink")
+        prism(m, 0, 0, 0, 0.47, 0.055, 11, "leaf")
+    elif name == "Spray":
+        rng = random.Random(514 + variant)
+        for j in range(5):
+            a = j * 2.4 + variant
+            r = 0.53 * j**0.5
+            bloom(
+                m,
+                r * cos(a),
+                -0.14 * cos(j),
+                r * sin(a),
+                rng.uniform(0.33, 0.56),
+                "pink",
+                True,
+            )
+    elif name == "Rose":
+        bloom(m, 0, 0, 0, 0.40, "pink", True)
+    else:
+        for i, u in enumerate([0] if name == "Meadow" else [-0.35, 0, 0.35]):
+            z = 1.12 - 0.2 * i if name == "Meadow" else (0.68, 1.16, 0.84)[i]
+            bloom(m, u, 0, z, 0.50 if name == "Meadow" else 0.34, "pink", i != 1)
+            limb(m, (u, 0, 0), (u, 0, z), 0.036, 0.025, "dark", 4)
+        foliage(m, 0, 0, 0, 0.49 if name == "Meadow" else 0.74)
+    assert m.colors[0] == "pink"
+    return m
+
+
+def build(beds=None):
     s = Scene()
     rng = random.Random(121)
     bank(s, rng)
@@ -810,4 +881,16 @@ def build():
     for i in range(6):
         poses(s, f"Faery{i}", lambda t: faery(t, i), (0, 0, 2), L.RESIDENT + i)
         s.models[f"Tool{i}"] = (prop(i), (0, 0, 2), L.TOOL + i)
+    s.sites.update(planting.beds() if beds is None else beds)
+    for name, _, count, _, _, base in planting.FAMILIES:
+        variants = [prototype(name, j) for j in range(5 if name == "Spray" else 1)]
+        sites = s.sites[name]
+        if name in ("Spray", "Rose"):
+            sites[:] = sites[::4] + sites[1::4] + sites[2::4] + sites[3::4]
+        assert len(sites) == count
+        for i, at in enumerate(sites):
+            mesh = variants[i % len(variants)]
+            if len(at) == 2:
+                at = (*at, 0.025 if name == "Lily" else 0.45)
+            s.models[f"{name}{i}"] = (mesh, at, base + i)
     return s

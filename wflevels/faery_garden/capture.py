@@ -64,6 +64,8 @@ def shots():
         out[name] = dict(
             view=1 if name in ("day", "dusk", "flight", "handoff") else 0, clock=clock
         )
+    for name, second in (("West", 80), ("Oak", 152), ("Falls", 185), ("East", 230)):
+        out[name] = dict(view=0, clock=(22, *divmod(second, 60)), walk=True)
     return out
 
 
@@ -72,7 +74,11 @@ def run(engine, name, spec, out, port, indices):
         "clock", (10, 5, 0.0)
     )  # 10:05:00: between shows, no hold
     view = spec["view"]
-    want = L.REVIEW[REVIEW[view - 2]] if view >= 2 else tl.camera(minute, second, view)
+    want = (
+        L.REVIEW[REVIEW[view - 2]]
+        if view >= 2
+        else tl.camera(minute, second, view, L.WALK if spec.get("walk") else L.JOURNEY)
+    )
     path = out / f"{name}.png"
     stamp = f"{hour:02}:{minute:02}:{second:06.3f}"
     date = "2026-12-21"
@@ -96,13 +102,17 @@ def run(engine, name, spec, out, port, indices):
         "--debug-port",
         str(port),
     ]
+    if not spec.get("walk"):
+        cmd.append("--property=FaerySettings.Camera motion=0")
     if name.startswith("Cast"):
         switches = {
             "Scene resolution": 2 if name == "CastHalf" else 3,
             "Compact composite": int(name not in ("CastReference", "CastCull")),
             "Cull distant lights": int(name not in ("CastReference", "CastComposite")),
         }
-        cmd.extend(f"--property=FaerySettings.{key}={value}" for key, value in switches.items())
+        cmd.extend(
+            f"--property=FaerySettings.{key}={value}" for key, value in switches.items()
+        )
     if name in ("Half", "Third"):
         cmd.append(
             f"--property=FaerySettings.Scene resolution={2 if name == 'Half' else 3}"
@@ -122,8 +132,8 @@ def run(engine, name, spec, out, port, indices):
         cmd.append("--property=FaerySettings.Residents=0")
     if name == "Empty":
         cmd.append("--property=FaerySettings.Houses=0")
-    if name in ("Full", "FullFront"):
-        cmd.append("--property=FaerySettings.Houses=8")
+    if name in ("Full", "FullFront") or spec.get("walk"):
+        cmd.append("--property=FaerySettings.Houses=16")
     if name == "Roman":
         cmd.append("--property=FaerySettings.Numerals=1")
     if name in ("Arabic", "NightArabic"):
@@ -155,7 +165,7 @@ def run(engine, name, spec, out, port, indices):
 
                 if not client.wait_for(
                     lambda _: (
-                        client.mailbox_values.get((indices["Player"], TIME), 0) > 0.5
+                        client.mailbox_values.get((indices["Player"], TIME), 0) > 1.0
                         and error() < 0.01
                     ),
                     timeout=40,

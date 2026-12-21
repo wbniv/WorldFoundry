@@ -1,10 +1,12 @@
 TYPEHEADER(Faery Settings,FaerySettings)
     @include settings.inc
     PROPERTY_SHEET_HEADER(Faery Garden,1)
-    TYPEENTRYINT32(Camera motion,,0,1,0,"Journey|Still",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Fly across the pond or stay by the tree")
-    TYPEENTRYINT32(Houses,,0,8,7,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Garden cottages")
+    TYPEENTRYINT32(Camera motion,,0,2,2,"Journey|Still|Cottage Walk",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Choose the pond tour, fixed clock or cottage walk")
+    TYPEENTRYINT32(Houses,,0,16,12,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Garden cottages")
     TYPEENTRYINT32(Hour flowers,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Count the hours in flowers")
     TYPEENTRYINT32(Window lights,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Light cottage windows after dusk")
+    TYPEENTRYINT32(Dial markers,,0,1,1,"Dashes|Lotus and narcissus",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Four lotus and eight narcissus flowers")
+    TYPEENTRYINT32(Clock surround,,0,1,1,"Wreath|Four knots",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Dahlia and peony clusters")
     TYPEENTRYINT32(Numerals,,0,2,0,"None|Roman|Arabic",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Marks only, Roman I to XII or Arabic 00 to 23")
     PROPERTY_SHEET_FOOTER
     PROPERTY_SHEET_HEADER(Movement,1)
@@ -35,6 +37,22 @@ TYPEHEADER(Faery Settings,FaerySettings)
     TYPEENTRYINT32(Cottage spill,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Illuminate surfaces near lit cottages")
     TYPEENTRYINT32(Compact composite,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Combine glow before upscaling reduced resolution scenes on GL")
     TYPEENTRYINT32(Cull distant lights,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Skip lighting calculations beyond the light range on GL")
+    PROPERTY_SHEET_FOOTER
+    PROPERTY_SHEET_HEADER(Planting,1)
+    TYPEENTRYINT32(Garden seed,,0,65535,121,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Garden seed")
+    TYPEENTRYINT32(Plant gap,,0,2,1,"Close|Natural|Open",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Minimum spacing 10, 25 or 55 cm")
+    TYPEENTRYINT32(Hour blooms,,0,96,48,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Hour blooms")
+    TYPEENTRYINT32(Meadow palette,,0,11,1,"Moonmilk|Apricot|Bluebell|Berry|Meadow|Orchard|Wisteria|Tide pool|Hearth|Wild plum|Frost|Carnival",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Hour blooms colours")
+    TYPEENTRYINT32(Bellflowers,,0,48,24,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Bellflowers")
+    TYPEENTRYINT32(Bell palette,,0,11,3,"Moonmilk|Apricot|Bluebell|Berry|Meadow|Orchard|Wisteria|Tide pool|Hearth|Wild plum|Frost|Carnival",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Bellflowers colours")
+    TYPEENTRYINT32(Bank trios,,0,288,144,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Bank trios")
+    TYPEENTRYINT32(Flowers palette,,0,11,5,"Moonmilk|Apricot|Bluebell|Berry|Meadow|Orchard|Wisteria|Tide pool|Hearth|Wild plum|Frost|Carnival",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Bank trios colours")
+    TYPEENTRYINT32(Water lilies,,0,27,18,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Water lilies")
+    TYPEENTRYINT32(Lily palette,,0,11,1,"Moonmilk|Apricot|Bluebell|Berry|Meadow|Orchard|Wisteria|Tide pool|Hearth|Wild plum|Frost|Carnival",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Water lilies colours")
+    TYPEENTRYINT32(Oak clusters,,0,130,91,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Oak clusters")
+    TYPEENTRYINT32(Spray palette,,0,11,2,"Moonmilk|Apricot|Bluebell|Berry|Meadow|Orchard|Wisteria|Tide pool|Hearth|Wild plum|Frost|Carnival",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Oak clusters colours")
+    TYPEENTRYINT32(Bridge roses,,0,32,24,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Bridge roses")
+    TYPEENTRYINT32(Rose palette,,0,11,4,"Moonmilk|Apricot|Bluebell|Berry|Meadow|Orchard|Wisteria|Tide pool|Hearth|Wild plum|Frost|Carnival",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Bridge roses colours")
     PROPERTY_SHEET_FOOTER
     @include clocktime.inc
     @include global_settings.inc

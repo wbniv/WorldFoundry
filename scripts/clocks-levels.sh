@@ -54,6 +54,7 @@ INPUTS=(wftools wfsource/source scripts docker wflevels/snowgoons-blender wfleve
         docs/plans/2026-12-20-shackleton-shift-cuckoo-village/shift.png docs/plans/2026-12-20-shackleton-shift-cuckoo-village/layout.json
         docs/plans/2026-12-21-faery-garden/loading.png
         docs/plans/2026-12-20-bruegel-winter-village/bruegel-1565-rmfab-8724.jpg docs/plans/2026-12-20-bruegel-winter-village/bruegel-1565-rmfab-8724.json
+        wflevels/area_volumes.py wflevels/scatter.py
         wflevels/clock_common wflevels/minute_machine wflevels/tide_harbour
         wflevels/moon_site01/earth.tga
         wflevels/cuckoo_village wflevels/cuckoo_village_layout wflevels/cuckoo_village_assets wflevels/monastery_village

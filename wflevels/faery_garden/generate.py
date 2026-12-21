@@ -1,6 +1,7 @@
 """Blender export for Færy Garden."""
 
 import json
+import os
 import math
 import subprocess
 from pathlib import Path
@@ -16,6 +17,7 @@ import layout as L  # noqa: E402
 import lightmaps  # noqa: E402
 import timeline as tl  # noqa: E402
 import director  # noqa: E402
+import planting  # noqa: E402
 from scene import build  # noqa: E402
 import sky_dome  # noqa: E402
 from materials import PALETTE, TILES  # noqa: E402
@@ -25,6 +27,7 @@ from wf_blender.export_level import _seed_defaults  # noqa: E402
 
 
 tl.selftest()
+beds = planting.beds(planting.areas(os.getenv("FAERY_PLACEMENT", "blender")))
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 wf_blender.register()
@@ -168,10 +171,17 @@ water = fabric.copy()
 water.name = "Rippled water"
 water["wf_shader"] = "WATR"
 materials["water"] = water
-scene = build()
+scene = build(beds)
+shared = {}
 charts = lightmaps.verified(scene)
 for name, (m, at, cell) in scene.models.items():
+    if id(m) in shared:
+        mesh = shared[id(m)]
+        obj = actor(name, "platform", at, mesh, **{"Visibility Mailbox": cell})
+        obj["wf_Mesh Name"] = obj["wf_original_mesh_name"] = mesh.name + ".iff"
+        continue
     mesh = bpy.data.meshes.new(name)
+    shared[id(m)] = mesh
     mesh.from_pydata(m.vertices, [], m.faces)
     mesh.update()
     if name in scene.poses:
@@ -244,8 +254,13 @@ fields = {f["key"]: f["index"] for f in catalog["fields"] if f["width"]}
 indices = {obj.name: i for i, obj in enumerate(bpy.context.scene.objects, 1)}
 missing = [nm for nm in director.ACTORS if nm not in indices]
 assert not missing, f"actors the director writes are missing: {missing}"
-direct["wf_Script"] = director.script(indices, fields)
+direct["wf_Script"] = director.script(indices, fields, beds)
 (HERE / "actor-map.json").write_text(json.dumps({"indices": indices}, indent=2) + "\n")
-bpy.ops.wf.export_level(filepath=str(HERE / f"{L.LEVEL}.lev"))
+level_path = HERE / f"{L.LEVEL}.lev"
+bpy.ops.wf.export_level(filepath=str(level_path))
+# Strip the exporter’s trailing spaces on OBJ lines in the tracked source.
+level_path.write_text(
+    "".join(line.rstrip() + "\n" for line in level_path.read_text().splitlines())
+)
 tris = {nm: m.triangles() for nm, (m, _, _) in scene.models.items()}
 print("Færy Garden", len(indices), "actors", sum(tris.values()), "triangles")

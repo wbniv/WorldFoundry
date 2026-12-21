@@ -1,6 +1,7 @@
 """Exercise the shipped director in the engine's zForth interpreter, including clock jumps."""
 
 import json
+import math
 import sys
 from unittest.mock import patch
 from pathlib import Path
@@ -117,7 +118,7 @@ def check_director(tmp_path, monkeypatch):
             (10, 8, 0),
         ]:
             p = sample(hour, minute, second)
-            expected = tl.camera(minute, second, False)
+            expected = tl.camera(minute, second, False, layout.WALK)
             assert [p["Camera", a + "_POS"] for a in "XYZ"] == pytest.approx(
                 expected[:3], abs=0.01
             )
@@ -206,10 +207,74 @@ def check_director(tmp_path, monkeypatch):
                 set_field(key, value)
                 sample(23, 2, 0)
                 assert cell(idx) == value
-        for count in [0, 7, 8]:
+        for mode, route in [(0, layout.JOURNEY), (1, None), (2, layout.WALK)]:
+            set_field("Camera motion", mode)
+            for minute, second in [
+                (0, 23),
+                (2, 32),
+                (14, 59.9),
+                (15, 0),
+                (15, 7),
+                (15, 8),
+                (16, 37),
+            ]:
+                p = sample(23, minute, second)
+                expected = tl.camera(minute, second, mode == 1, route)
+                assert [p["Camera", a + "_POS"] for a in "XYZ"] == pytest.approx(
+                    expected[:3], abs=0.01
+                )
+        for key, gate in (("Dial markers", 540), ("Clock surround", 542)):
+            for v in (1, 0, 1):
+                set_field(key, v)
+                sample(23, 0, 4)
+                assert (cell(gate), cell(gate + 1)) == (v, 1 - v)
+        for name, title, cap, default, palette, base in director.planting.FAMILIES:
+            assert cell(base + default - 1) == 1 and cell(base + default) == 0
+            set_field(title, 0)
+            sample(23, 0, 4)
+            assert cell(base) == 0
+            set_field(title, cap)
+            set_field(name + " palette", 11)
+            err, ds, rs, writes = host.frame(82804)
+            assert (err, ds, rs) == (0, 0, 0)
+            assert cell(base + cap - 1) == 1
+            assert writes[ix[name + "0"], 3037] == 0xFFE65A
+            assert (ix[name + "0"], ids["X_POS"]) not in writes
+
+        def sow(seed):
+            set_field("Garden seed", seed)
+            f = sample(23, 0, 4)
+            return tuple(f["Flowers0", k] for k in ("X_POS", "Y_POS", "ROTATION_C"))
+
+        first = sow(1)
+        assert sow(2) != first
+        assert sow(1) == first
+        for count in [0, 7, 8, 12, 16]:
             set_field("Houses", count)
             sample(23, 0, 4)
-            assert sum(cell(layout.HOUSES + i) for i in range(8)) == count
+            assert sum(cell(layout.HOUSES + i) for i in range(16)) == count
+            assert sum(cell(layout.WINDOWS + i) for i in range(16)) == count
+            assert sum(cell(303 + i * 4) > 0 for i in range(8)) == min(count, 8)
+        for seconds in [80, 152, 185, 230]:
+            minute, second = divmod(seconds, 60)
+            sample(23, minute, second)
+            pose = tl.camera(minute, second, False, layout.WALK)
+            eye = pose[:3]
+            forward = [b - a for a, b in zip(eye, pose[3:])]
+            fixtures = [
+                (x, y - w * 0.43 - 1.15, 2.18 + (layout.SHELF if i == 3 else 0))
+                for i, (x, y, w, _) in enumerate(layout.SITES)
+            ]
+            visible = [
+                p
+                for p in fixtures
+                if sum((x - a) * v for x, a, v in zip(p, eye, forward)) > 0
+            ]
+            for i, p in enumerate(sorted(visible, key=lambda p: math.dist(p, eye))[:8]):
+                assert [cell(300 + 4 * i + j) for j in range(3)] == pytest.approx(p)
+        set_field("Window lights", 0)
+        sample(23, 0, 4)
+        assert not any(cell(303 + i * 4) for i in range(8))
     finally:
         host.close()
 
@@ -223,6 +288,34 @@ def test_faery_scene():
         tl.selftest()
         assert tl.journey(0) == pytest.approx(tl.journey(1))
         models = scene.build()
+        assert [
+            models.models[key][2]
+            for key in ("DialFlowers", "DialTicks", "FourKnots", "Wreath")
+        ] == [540, 541, 542, 543]
+        assert len(layout.SITES) == 16
+        for name, _, count, _, _, base in scene.planting.FAMILIES:
+            pool = [models.models[name + str(i)] for i in range(count)]
+            assert [gate for _, _, gate in pool] == list(range(base, base + count))
+            assert len({id(mesh) for mesh, _, _ in pool}) <= 5
+            assert all(mesh.colors[0] == "pink" for mesh, _, _ in pool)
+        used = []
+        for name, radius in [
+            ("Bell", 0.84),
+            ("Flowers", 0.80),
+            ("Meadow", 0.54),
+            ("Lily", 0.48),
+        ]:
+            area = scene.planting.PATCHES[int(name == "Lily")]
+            for x, y in models.sites[name]:
+                assert all(
+                    scene.planting.clearance(x * 100, y * 100, q)
+                    >= 100 * (radius + 0.29)
+                    for q in area[4]
+                )
+                assert all(
+                    math.hypot(x - a, y - b) >= radius + r + 0.598 for a, b, r in used
+                )
+                used.append((x, y, radius))
         for name, poses in models.poses.items():
             base = models.models[name][0]
             assert len(poses) == 6
@@ -245,13 +338,16 @@ def test_garden_uv2_atlas():
         for name, faces in atlas.items():
             mesh = garden.models[name][0]
             expected = {
-                i for i, key in enumerate(mesh.colors)
+                i
+                for i, key in enumerate(mesh.colors)
                 if key in materials.TILES and key != "pond"
             }
             assert set(faces) == expected
             for triangle in faces.values():
                 # Each triangle fits a separate tile, with room to dilate two texels.
-                pixels = [(u * lightmaps.SIZE[0], v * lightmaps.SIZE[1]) for u, v in triangle]
+                pixels = [
+                    (u * lightmaps.SIZE[0], v * lightmaps.SIZE[1]) for u, v in triangle
+                ]
                 assert len(set(pixels)) == 3
                 tile = tuple(int(c // lightmaps.CELL) for c in pixels[0])
                 assert tile not in cells

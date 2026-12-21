@@ -16,10 +16,10 @@ def fmod(a, b):
 
 
 # ---- the camera ------------------------------------------------------------------------------------------------------
-def knots():
+def knots(route=L.JOURNEY):
     """Normalised start of each Journey leg along the lap, from the eye's chord lengths (closed route)."""
-    n = len(L.JOURNEY)
-    d = [math.dist(L.JOURNEY[i][:3], L.JOURNEY[(i + 1) % n][:3]) for i in range(n)]
+    n = len(route)
+    d = [math.dist(route[i][:3], route[(i + 1) % n][:3]) for i in range(n)]
     total = sum(d)
     out, acc = [], 0.0
     for di in d:
@@ -28,17 +28,17 @@ def knots():
     return out + [1.0]
 
 
-def coefficients(leg):
+def coefficients(leg, route=L.JOURNEY):
     """Cubic coefficients (a, b, c, d) per component (6: eye, look) of a Hermite leg with tangents for the knot times,
     so the speed is continuous where legs of different lengths meet (Yule Lads' Cove's spline)."""
-    n = len(L.JOURNEY)
-    tau = knots()
+    n = len(route)
+    tau = knots(route)
 
     def t(i):
         return tau[i % n] + math.floor(i / n)
 
     def p(i):
-        return L.JOURNEY[i % n]
+        return route[i % n]
 
     def tangent(i):
         return [(b - a) / (t(i + 1) - t(i - 1)) for a, b in zip(p(i - 1), p(i + 1))]
@@ -63,19 +63,19 @@ def ease(f):
     return v * (f - e / 2)
 
 
-def journey(U):
-    tau = knots()
-    for leg in range(len(L.JOURNEY)):
-        if tau[leg] <= U < tau[leg + 1] or leg == len(L.JOURNEY) - 1:
+def journey(U, route=L.JOURNEY):
+    tau = knots(route)
+    for leg in range(len(route)):
+        if tau[leg] <= U < tau[leg + 1] or leg == len(route) - 1:
             u = (U - tau[leg]) / (tau[leg + 1] - tau[leg])
             return tuple(
-                ((a * u + b) * u + c) * u + d for a, b, c, d in coefficients(leg)
+                ((a * u + b) * u + c) * u + d for a, b, c, d in coefficients(leg, route)
             )
     raise AssertionError("unreachable")
 
 
-def camera(minute, second, still):
-    """Journey: four eased laps a quarter, each from and back to the front view, which holds for the show (24 s on the
+def camera(minute, second, still, route=L.JOURNEY):
+    """Journey: three eased laps a quarter, each from and back to the front view, which holds for the show (24 s on the
     hour, 8 s at the quarters), so the camera is always at the front before an event (HOWTO D2). Still: the front."""
     if still:
         return L.FRONT
@@ -83,7 +83,7 @@ def camera(minute, second, still):
     hold = L.HOLD_HOUR if minute < 15 else L.HOLD_QUARTER
     if tq < hold:
         return L.FRONT
-    return journey(ease(frac((tq - hold) / (900 - hold) * L.LAPS_PER_QUARTER)))
+    return journey(ease(frac((tq - hold) / (900 - hold) * L.LAPS_PER_QUARTER)), route)
 
 
 def selftest():

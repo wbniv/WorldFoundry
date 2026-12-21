@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import layout as L
+import planting
 import timeline as tl
 from forth import CELL0, Cells, common, n
 import time_of_day as tod
@@ -38,10 +39,13 @@ assert CELL0 + len(CELLS) <= L.VIEW_MAILBOX, (
 def camera_words(ix):
     cam, shot, look = ix["Camera"], ix["cs_main"], ix["LookAt"]
 
-    def write(k):
+    def move(k):
         if k < 3:
-            return f"dup {cam} mc-w{'xyz'[k]} {shot} mc-w{'xyz'[k]}"
-        return f"{look} mc-w{'xyz'[k - 3]}"
+            return f"dup {200 + k} mc! dup {cam} mc-w{'xyz'[k]} {shot} mc-w{'xyz'[k]}"
+        return f"dup {201 + k} mc! {look} mc-w{'xyz'[k - 3]}"
+
+    def write(k):
+        return f"eye{k}"
 
     def pose(name, values):
         return (
@@ -50,20 +54,11 @@ def camera_words(ix):
             + " ;"
         )
 
-    out = [pose("front", L.FRONT)]
+    out = [f": eye{k} {move(k)} ;" for k in range(6)]
+    out.append(pose("front", L.FRONT))
     out += [pose(f"view{k}", p) for k, p in enumerate(L.REVIEW.values())]
-    tau = tl.knots()
-    legs = len(L.JOURNEY)
-    for i in range(legs):
-        out.append(
-            f": mc-leg{i} {get('uu')} {n(tau[i])} - {n(tau[i + 1] - tau[i])} / {put('u2')}"
-        )
-        for k, (a, b, c, d) in enumerate(tl.coefficients(i)):
-            u = get("u2")
-            out.append(
-                f"  {u} {n(a)} * {n(b)} + {u} * {n(c)} + {u} * {n(d)} + {write(k)}"
-            )
-        out.append(" ;")
+    for route, name in [(L.JOURNEY, "pond"), (L.WALK, "walk")]:
+        out += route_words(route, name, write)
     e = L.LAP_EASE
     v = 1 / (1 - e)
     out += [
@@ -76,10 +71,77 @@ def camera_words(ix):
         f"  {get('gg')} {n(1 - e)} > if 1 1 {get('gg')} - dup * {n(v / (2 * e))} * - else",
         f"  {get('gg')} {n(e / 2)} - {n(v)} * then then {put('uu')}",
     ]
+    out.append("203 mc@ 2 = if mc-walk else mc-pond then then ;")
+    return out
+
+
+def route_words(route, name, write):
+    tau = tl.knots(route)
+    out = []
+    legs = len(route)
+    for i in range(legs):
+        out.append(
+            f": mc-{name}{i} {get('uu')} {n(tau[i])} - {n(tau[i + 1] - tau[i])} / {put('u2')}"
+        )
+        for k, (a, b, c, d) in enumerate(tl.coefficients(i, route)):
+            u = get("u2")
+            out.append(
+                f"  {u} {n(a)} * {n(b)} + {u} * {n(c)} + {u} * {n(d)} + {write(k)}"
+            )
+        out.append(" ;")
+    out.append(f": mc-{name}")
     for i in range(legs - 1):
-        out.append(f"  {get('uu')} {n(tau[i + 1])} < if mc-leg{i} else")
-    out.append(f"  mc-leg{legs - 1} " + "then " * (legs - 1))
-    out.append("  then ;")
+        out.append(f"  {get('uu')} {n(tau[i + 1])} < if mc-{name}{i} else")
+    out.append(f"  mc-{name}{legs - 1} " + "then " * (legs - 1))
+    return out + [";"]
+
+
+def spill_words():
+    # 210..225 squared distances to lit thresholds in front of the camera.
+    # Select a ninth source to fade both sides of the cutoff continuously.
+    out = [": mc-sq dup * ;", ": mc-spill 1448 mc@ 0 = if"]
+    for i, (x, y, w, _) in enumerate(L.SITES):
+        pos = (x, y - w * 0.43 - 1.15, 2.18 + (L.SHELF if i == 3 else 0))
+        for j, v in enumerate(pos):
+            out.append(f"{n(v)} {1400 + i * 3 + j} mc!")
+    out += [
+        """
+    1 1448 mc! then
+    204 mc@ 200 mc@ - 207 mc!
+    205 mc@ 201 mc@ - 208 mc!
+    206 mc@ 202 mc@ - 209 mc!
+    16 0 do
+      99999 i 210 + mc!
+      i 430 + mc@ if
+        i 3 * 1400 + mc@ 200 mc@ - 254 mc!
+        i 3 * 1401 + mc@ 201 mc@ - 255 mc!
+        i 3 * 1402 + mc@ 202 mc@ - 256 mc!
+        254 mc@ 207 mc@ * 255 mc@ 208 mc@ * + 256 mc@ 209 mc@ * + 0 > if
+          254 mc@ mc-sq 255 mc@ mc-sq + 256 mc@ mc-sq + i 210 + mc!
+        then
+      then
+    loop
+    9 0 do
+      100000 250 mc!
+      16 0 do
+        i 210 + mc@ 250 mc@ < if
+          i 210 + mc@ 250 mc! i 251 mc!
+        then
+      loop
+      100001 251 mc@ 210 + mc!
+      251 mc@ i 260 + mc! 250 mc@ i 270 + mc!
+    loop
+    8 0 do
+      i 260 + mc@ 3 * 1400 + 252 mc!
+      i 4 * 300 + 253 mc!
+      252 mc@ mc@ 253 mc@ mc!
+      252 mc@ 1 + mc@ 253 mc@ 1 + mc!
+      252 mc@ 2 + mc@ 253 mc@ 2 + mc!
+      278 mc@ i 270 + mc@ - 36 / mc-sm
+      i 260 + mc@ 430 + mc@ * 536 mc@ * 593 mc@ * .038 * 253 mc@ 3 + mc!
+    loop ;
+    """
+    ]
     return out
 
 
@@ -90,7 +152,7 @@ LIGHTS = (
 ACTORS = ["Camera", "LookAt", "cs_main", "HandHour", "HandMinute", "Faery0", "Tool0"]
 
 
-def script(ix, fields):
+def script(ix, fields, sites=None):
     who = ix["FaerySettings"]
 
     def setting(label, default=1):
@@ -101,10 +163,13 @@ def script(ix, fields):
         "mc", "mc-hr mc@ 3600 * mc-mi mc@ 60 * + mc-sc mc@ +"
     )
     out += day_night.sky_forth("mc-sky", "mc", ix, "GardenSky", LIGHTS, L.SKY)
-    out += camera_words(ix) + motion(ix)
+    out += planting.words(ix, setting, planting.beds() if sites is None else sites)
+    out += camera_words(ix) + motion(ix) + spill_words()
     out += [
         ": mc-density",
-        f"{setting('Houses', 7)} {put('count')}",
+        f"{setting('Dial markers')} dup 540 mc! 1 swap - 541 mc!",
+        f"{setting('Clock surround')} dup 542 mc! 1 swap - 543 mc!",
+        f"{setting('Houses', 12)} {put('count')}",
         f"{setting('Window lights')} {put('lit')}",
         f"{setting('Hour flowers')} {put('parade')}",
         f"{setting('Numerals', 0)} {put('labels')}",
@@ -138,7 +203,9 @@ def script(ix, fields):
     for address, (label, default) in enumerate(controls, 580):
         out.append(f"{setting(label, default)} {address} mc!")
     out.append(f"{setting('Scene resolution', 0)} 599 mc!")
-    for address, key in enumerate(("Cottage spill", "Compact composite", "Cull distant lights"), 536):
+    for address, key in enumerate(
+        ("Cottage spill", "Compact composite", "Cull distant lights"), 536
+    ):
         out.append(f"{setting(key)} {address} mc!")
     # Stone arch underside. The shadow volume is separate from camera occlusion.
     for address, value in enumerate((3.5, 8, 2.85, 10.5, 10, 3.4), 530):
@@ -151,24 +218,20 @@ def script(ix, fields):
     for i, (x, y, width, _) in enumerate(L.SITES):
         out.append(f"{get('count')} {i} > if 1 else 0 then {L.HOUSES + i} mc!")
         out.append(
-            f"{get('f')} {n(0.28 + i * 0.049)} < if {L.HOUSES + i} mc@ {get('lit')} * else 0 then {L.WINDOWS + i} mc!"
+            f"{get('f')} {n(0.28 + (i % 8) * 0.049)} < if {L.HOUSES + i} mc@ {get('lit')} * else 0 then {L.WINDOWS + i} mc!"
         )
-        # One warm fixture outside the threshold, culled when its cottage is hidden.
-        for j, coord in enumerate((x, y - width * 0.43 - 1.15, 2.18)):
-            out.append(f"{n(coord)} {300 + 4 * i + j} mc!")
-        out.append(f"{L.WINDOWS + i} mc@ 593 mc@ * .038 * {303 + 4 * i} mc!")
     out += [
         ";",
         ": mc-tick",
         f"INDEXOF_WALL_SECOND mc@ {put('sc')} INDEXOF_WALL_MINUTE mc@ {put('mi')} INDEXOF_WALL_HOUR mc@ {put('hr')}",
         f"{get('hr')} 3600 * {get('mi')} 60 * + {get('sc')} + {put('now')}",
-        "mc-sky mc-density mc-motion mc-show",
+        "mc-sky mc-density garden-tick mc-motion mc-show",
         f"{L.VIEW_MAILBOX} mc@ {put('v')}",
-        f"{get('v')} 0 = if {setting('Camera motion', 0)} if mc-front else mc-cam then then",
+        f"{get('v')} 0 = if {setting('Camera motion', 2)} dup 203 mc! 1 = if mc-front else mc-cam then then",
         f"{get('v')} 1 = if mc-front then",
     ]
     out.extend(f"{get('v')} {k + 2} = if mc-view{k} then" for k in range(len(L.REVIEW)))
-    return "\n".join(out + [";", "mc-tick", ""])
+    return "\n".join(out + ["mc-spill ;", "mc-tick", ""])
 
 
 def lantern_round():
@@ -331,10 +394,9 @@ def motion(ix):
             ]
         out += ["then"]
     out.append(f"589 mc@ {L.TOOL + 5} mc@ * 593 mc@ * .14 * 589 mc!")
-    for i in range(8):
-        out.append(
-            f"{now} {5 + i % 3} / {n(i * 0.15)} + sin-rev .024 * {L.FOLIAGE} mc@ * {ix[f'Bell{i}']} mc-wb"
-        )
+    out.append(
+        f"48 0 do i 800 + mc@ if {now} 5 i 3 mc-mod + / i .15 * + sin-rev .008 * {L.FOLIAGE} mc@ * i {ix['Bell0']} + mc-wb then loop"
+    )
     out += [f"{L.FIREFLIES} mc@ if"]
     for i in range(14):
         k = ix[f"Spark{i}"]
