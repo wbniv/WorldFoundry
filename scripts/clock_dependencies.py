@@ -103,6 +103,8 @@ def dependencies(clock: str, root: Path = ROOT) -> list[Path]:
     if clock in CARDS:
         result.update((root / "scripts/clock_about.py", root / "scripts/about_art.py",
                        root / CARDS[clock][2]))
+    if clock == "shackleton_shift_cuckoo_village":
+        result.add(root / "wflevels/moon_site01/earth.tga")
     if clock == "monastery_village":
         result.update((root / "scripts/about_art.py", directory / "about.py",
                        root / "docs/plans/2026-12-02-himalayan-monastery-cuckoo-village/bridge-view.png"))

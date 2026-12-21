@@ -64,6 +64,8 @@ stateDiagram-v2
 | T3 | Missed calls are never replayed. |
 | T4 | A `timeline.py` reference model is written first; the zForth director is tested against it in the real VM. |
 
+**Testing flags in the VM.** A true zForth comparison returns −1. Test a predicate with `!= 0`. For numeric 0/1 outputs, normalize with `if 1 else 0 then` before multiplying or writing the value and assert the exact result. See [zForth flags and bit masks](../level-design-troubleshooting.md#zforth-flags).
+
 ```mermaid
 flowchart LR
     W[Local wall clock] --> M[timeline.py reference]

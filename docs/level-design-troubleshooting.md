@@ -1644,6 +1644,30 @@ For example, if spawn is at Z=7 and camshot offset is Z=5, camera can reach Z=12
 
 ---
 
+## Why does a true zForth comparison read back as −1? {#zforth-flags}
+
+A test such as `assert cell(814) == 1` can fail even when the correct branch ran.
+The [zForth flag definitions](../engine/vendor/zforth-41db72d1/src/zforth/zforth.h)
+use zero for false and all integer bits set (−1) for true. A branch accepts any
+nonzero flag. A checkbox can supply 1, so do not assume every producer returns
+the same numeric representation.
+
+| Intent | Use |
+|---|---|
+| Check truth in a VM test | `assert cell(814) != 0` for true and `assert cell(814) == 0` for false |
+| Take a branch | Pass the flag directly to `if` |
+| Produce a numeric weight, count or a mailbox specified as 0 or 1 | Normalize with `if 1 else 0 then` and test the exact result |
+| Combine bit masks | Use `&` and `\|` only with intentional bit patterns. Two different nonzero bits can have a zero intersection. |
+
+```forth
+: above-horizon? ( elevation -- flag ) 0 > ;
+: above-horizon-weight ( elevation -- weight ) above-horizon? if 1 else 0 then ;
+```
+
+Multiplying a positive intensity by a raw true comparison reverses its sign.
+The [Shackleton VM test](../tests/test_shackleton_shift.py) checks the
+ephemeris coverage flag by truth and the individual settings by exact value.
+
 ## zForth: `and`/`or` silently broken — use `&` and `|`
 
 zForth's primitive word for bitwise AND is `&`, not `and`; for bitwise OR it is

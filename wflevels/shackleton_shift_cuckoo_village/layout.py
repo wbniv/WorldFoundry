@@ -21,7 +21,8 @@ D = json.loads(
     ).read_text()
 )
 LEVEL = "shackleton_shift_cuckoo_village"
-ROOM = (-300, -300, -160, 300, 300, 180)
+# The camera carries the solar proxy up to 380 m along any bearing.
+ROOM = (-520, -520, -260, 520, 520, 260)
 HITHER, YON, FOV_V = 0.5, 420, 60
 AIMS = [
     (0, 0, 3.55),
@@ -52,10 +53,11 @@ REVIEW = dict(
     Ridge=JOURNEY[4],
     Roman=FRONT,
     Arabic=FRONT,
-    Dial=(0,-5.6,6.5,0,0,6.5),
-    Profile=(-27,0,1.18,-27,3,1),
-    Helmet=(-30,3,1.26,-27,3,1),
-    Overhead=(-27,2.92,4.2,-27,3,1),
+    Dial=(0, -5.6, 6.5, 0, 0, 6.5),
+    Profile=(-27, 0, 1.18, -27, 3, 1),
+    Helmet=(-30, 3, 1.26, -27, 3, 1),
+    Overhead=(-27, 2.92, 4.2, -27, 3, 1),
+    SkySurvey=(0, 90, 34, 0, 190, 39),
 )
 LAPS_PER_QUARTER, LAP_EASE = 4, 0.08
 HOLD_HOUR, HOLD_QUARTER = 24, 8

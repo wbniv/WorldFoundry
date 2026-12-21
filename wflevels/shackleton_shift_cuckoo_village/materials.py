@@ -4,6 +4,7 @@ from pathlib import Path
 from PIL import Image
 
 root = Path(__file__).resolve().parent
+(root / "earth.tga").write_bytes((root.parent / "moon_site01/earth.tga").read_bytes())
 source = Image.open(root / "textures/src/surface-kit.png").convert("RGB")
 atlas = Image.new("RGB", (1024, 1024))
 for i in range(4):

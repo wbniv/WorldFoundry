@@ -1,5 +1,7 @@
 """Exercise the shipped director in the engine's zForth interpreter, including clock jumps."""
 
+import csv
+from datetime import date, datetime
 import math
 import struct
 import json
@@ -128,7 +130,7 @@ def check_director(tmp_path, monkeypatch):
   } else if (id == ZF_SYSCALL_EMIT)""",
         ).replace('eval("cv-tick")', 'eval("mc-tick")'),
     )
-    monkeypatch.setattr(vm, "CONSTANTS", village_vm.CONSTANTS)
+    monkeypatch.setattr(vm, "CONSTANTS", village_vm.CONSTANTS + ["WALL_UTC_OFFSET"])
     ids, _ = vm.build(tmp_path)
     with (tmp_path / "bootstrap.fth").open("a") as f:
         f.write("\n: property@ 178 sys ; : deform-block 182 sys ;\n")
@@ -159,6 +161,102 @@ def check_director(tmp_path, monkeypatch):
 
         def set_field(key, value):
             host.proc.stdin.write(f"P {owner['owner']} {fields[key]} {value}\n")
+
+        def wall(day, offset):
+            for name, value in (("WALL_DAY", day), ("WALL_UTC_OFFSET", offset)):
+                host.proc.stdin.write(f"M {ids[name]} {value}\n")
+
+        # Compare the level's actual camera-relative vectors with the NAIF
+        # station calculation at every hour, including north and midnight.
+        reference = ROOT / "docs/plans/2026-12-21-shackleton-sky/december-2026.csv"
+        worst = 0
+        with reference.open() as src:
+            for row in csv.DictReader(src):
+                stamp = datetime.fromisoformat(row["utc"])
+                if row["body"] == "EARTH":
+                    wall((stamp.date() - date(2000, 1, 1)).days, 0)
+                    sky = sample(stamp.hour, 0, 0)
+                    assert cell(814) != 0
+                name, radius = (
+                    ("Terra", 4.6) if row["body"] == "EARTH" else ("SolDisk", 1.72)
+                )
+                xyz = [sky[name, a + "_POS"] - sky["Camera", a + "_POS"] for a in "XYZ"]
+                for j, axis in enumerate("XYZ"):
+                    assert (
+                        layout.ROOM[j] < sky[name, axis + "_POS"] < layout.ROOM[j + 3]
+                    )
+                distance = math.hypot(*xyz)
+                if name == "SolDisk":
+                    b = math.tau * sky["Sun", "ROTATION_B"]
+                    c = math.tau * sky["Sun", "ROTATION_C"]
+                    # The light sends its local +X axis towards the ground.
+                    incoming = (
+                        math.cos(b) * math.cos(c),
+                        math.cos(b) * math.sin(c),
+                        -math.sin(b),
+                    )
+                    assert incoming == pytest.approx(
+                        [-v / distance for v in xyz], abs=2e-5
+                    )
+
+                az, el = map(
+                    math.radians, map(float, (row["grid_bearing_deg"], row["el_deg"]))
+                )
+                expected = (
+                    math.cos(el) * math.sin(az),
+                    math.cos(el) * math.cos(az),
+                    math.sin(el),
+                )
+                error = math.degrees(math.dist([v / distance for v in xyz], expected))
+                worst = max(worst, error)
+                assert error < 0.02, (stamp, name, error, xyz)
+                assert 2 * math.degrees(math.asin(radius / distance)) == pytest.approx(
+                    float(row["diameter_deg"]), rel=0.01
+                )
+        print("maximum December direction error (deg)", worst)
+        wall((date(2026, 12, 21) - date(2000, 1, 1)).days, 420)
+        pose_at_midnight = sample(7, 0, 0)
+        # SPICE pxfrm2 evaluated on 2026-12-21, converted from basis to
+        # active rotations. The Earth turns while the sky follows lunar spin.
+        for name, angles in [
+            ("Terra", (0.241842, 0.186798, 0.639411)),
+            ("FixedStars", (0.993230, 0.186780, 0.638333)),
+        ]:
+            assert [
+                pose_at_midnight[name, "ROTATION_" + axis] for axis in "ABC"
+            ] == pytest.approx(angles, abs=0.00015)
+        assert sample(13, 0, 0)["Terra", "ROTATION_A"] == pytest.approx(
+            0.492302, abs=0.00015
+        )
+        sample(7, 0, 0)
+        local = [cell(k) for k in range(815, 827)]
+        wall((date(2026, 12, 20) - date(2000, 1, 1)).days, -300)
+        sample(19, 0, 0)
+        assert local == pytest.approx([cell(k) for k in range(815, 827)], abs=1e-6)
+        for key, index in (("Earth", 580), ("Sun disk", 581), ("Stars", 582)):
+            set_field(key, 0)
+            sample(19, 0, 0)
+            assert cell(index) == 0
+            set_field(key, 1)
+            sample(19, 0, 0)
+            assert cell(index) == 1
+        set_field("Solar lighting", 0)
+        original = sample(19, 0, 0)
+        assert original["Sun", "ROTATION_B"] == pytest.approx(68 / 360)
+        assert original["Sun", "ROTATION_C"] == pytest.approx(58 / 360)
+        set_field("Solar lighting", 1)
+        for day, offset, valid in [
+            (date(2025, 1, 1), 1, False),
+            (date(2025, 1, 1), 0, True),
+            (date(2036, 1, 1), 1, True),
+            (date(2036, 1, 1), 0, False),
+        ]:
+            wall((day - date(2000, 1, 1)).days, offset)
+            sample(0, 0, 0)
+            assert (cell(814) != 0) == valid
+        wall(0, 0)
+        sample(0, 0, 0)
+        assert all(cell(i) == 0 for i in (580, 581, 582, 583, 814))
 
         for hour, minute, second in [
             (9, 59, 59),

@@ -150,7 +150,11 @@
     "Shade0": 148,
     "Suit0": 149,
     "Shade1": 150,
-    "Suit1": 151
+    "Suit1": 151,
+    "Terra": 152,
+    "SolDisk": 153,
+    "FixedStars": 154,
+    "FarHorizon": 155
   },
   "bones": [
     "Pelvis",

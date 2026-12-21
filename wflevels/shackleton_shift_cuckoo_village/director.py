@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import eva
+import lunar_sky
 import layout as L
 import timeline as tl
 from forth import CELL0, Cells, bump, common, n
@@ -75,7 +76,7 @@ def camera_words(ix):
 
     def write(k):
         if k < 3:
-            return f"dup {cam} mc-w{'xyz'[k]} {shot} mc-w{'xyz'[k]}"
+            return f"dup {lunar_sky.EYE + k} mc! dup {cam} mc-w{'xyz'[k]} {shot} mc-w{'xyz'[k]}"
         return f"{look} mc-w{'xyz'[k - 3]}"
 
     def pose(name, values):
@@ -221,6 +222,7 @@ def script(ix, fields, bones):
         "mc", "mc-hr mc@ 3600 * mc-mi mc@ 60 * + mc-sc mc@ +"
     )
     out += day_night.sky_forth("mc-sky", "mc", ix, "LunarSky", LIGHTS, L.SKY)
+    out += lunar_sky.words(ix, setting)
     out += camera_words(ix) + cast(ix)
     out += clock_words(ix, setting) + eva.words(ix, bones, setting)
     now = get("now")
@@ -283,4 +285,4 @@ def script(ix, fields, bones):
         f"{get('v')} 1 = if mc-front then",
     ]
     out.extend(f"{get('v')} {k + 2} = if mc-view{k} then" for k in range(len(L.REVIEW)))
-    return "\n".join(out + [";", "mc-tick", ""])
+    return "\n".join(out + ["sky-update ;", "mc-tick", ""])

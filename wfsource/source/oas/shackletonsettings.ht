@@ -30,6 +30,10 @@
     int32 Airlockcycle;               /* Minumum: 0 Maximum: 1 Default: 1 */
     int32 Baygestures;               /* Minumum: 0 Maximum: 1 Default: 1 */
     int32 Worklamps;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Earth;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Sundisk;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Solarlighting;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Stars;               /* Minumum: 0 Maximum: 1 Default: 1 */
 	int32 Timeofday;               /* Minumum: 0 Maximum: 4 Default: 0 */
 	int32 Showframerate;               /* Minumum: 0 Maximum: 1 Default: 1 */
 	int32 Maximumsurfaceheight;               /* Minumum: 0 Maximum: 4320 Default: 0 */

@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-21](https://github.com/wbniv/WorldFoundry/commit/7b353cfdb) | Document POSE authoring, catalog 33 rigging candidates and plan the Shackleton astronaut replacement |
 | [2026-12-21](https://github.com/wbniv/WorldFoundry/commit/6ef2aa0a4) | Build a seven-species Crabs shoreline with shared rigs and seeded group placement |
 | [2026-12-21](https://github.com/wbniv/WorldFoundry/commit/1c8c8956a) | Index the Færy Garden village and lighting plans |
 | [2026-12-21](https://github.com/wbniv/WorldFoundry/commit/ec7ce6d44) | Compose morph targets, weighted joints and procedural waves in one CPU pose |
@@ -167,6 +168,10 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+7b353cfdb	author	Will Norris
+7b353cfdb	added	1
+7b353cfdb	deleted	0
+7b353cfdb	files	1
 6ef2aa0a4	author	Will Norris
 6ef2aa0a4	added	1
 6ef2aa0a4	deleted	0

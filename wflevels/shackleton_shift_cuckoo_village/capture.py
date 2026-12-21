@@ -31,6 +31,13 @@ def shots():
     out["Dial"]["clock"] = (10, 8, 0)
     for h, m in [(0, 0), (6, 15), (12, 30), (18, 45), (23, 59)]:
         out[f"Disk{h}"] = dict(view=out["Dial"]["view"], clock=(h, m, 0))
+    for day in (8, 15, 21):
+        out[f"Sky{day}"] = dict(
+            view=1, clock=(0, 0, 0), date=f"2026-12-{day:02}", utc=True
+        )
+        out[f"Survey{day}"] = dict(out[f"Sky{day}"], view=out["SkySurvey"]["view"])
+    out["SkyArc"] = dict(view=0, clock=(0, 1, 20), date="2026-12-21", utc=True)
+    out["SkyPass"] = dict(view=0, clock=(0, 0, 40), date="2026-12-21", utc=True)
     out["Empty"] = dict(view=1, clock=(10, 8, 0))
     out["NightArabic"] = dict(view=1, clock=(22, 8, 0))
     out["FullFront"] = dict(view=1, clock=(10, 0, 12))
@@ -59,8 +66,9 @@ def run(engine, name, spec, out, port, indices):
     want = L.REVIEW[REVIEW[view - 2]] if view >= 2 else tl.camera(minute, second, view)
     path = out / f"{name}.png"
     stamp = f"{hour:02}:{minute:02}:{second:06.3f}"
-    date = "2026-12-20"
-    env = dict(os.environ, WF_WALL_CLOCK=f"{date}T{stamp}@0", WF_REST_PORT="0")
+    date = spec.get("date", "2026-12-20")
+    zone = "Z" if spec.get("utc") else ""
+    env = dict(os.environ, WF_WALL_CLOCK=f"{date}T{stamp}{zone}@0", WF_REST_PORT="0")
     cmd = [
         str(engine),
         "-L" + str(ROOT / f"wflevels/{L.LEVEL}-standalone.iff"),
@@ -99,7 +107,7 @@ def run(engine, name, spec, out, port, indices):
             stderr=subprocess.STDOUT,
         )
         try:
-            client = BridgeClient(port=port, timeout=45)
+            client = BridgeClient(port=port, timeout=120)
             try:
                 client.set_mailbox(L.VIEW_MAILBOX, view)
                 watches = [(cam, AXES[a]) for a in "xyz"] + [(indices["Player"], TIME)]
@@ -121,7 +129,7 @@ def run(engine, name, spec, out, port, indices):
                         client.mailbox_values.get((indices["Player"], TIME), 0) > 0.5
                         and error() < 0.01
                     ),
-                    timeout=40,
+                    timeout=120,
                 ):
                     raise RuntimeError(
                         f"{name}: the engine camera never matched timeline.py (worst {error():.3f} m); "
@@ -134,7 +142,7 @@ def run(engine, name, spec, out, port, indices):
                     client.send({"op": "screenshot", "filename": str(target)})
                     if not client.wait_for(
                         lambda m: m.get("op") in ("screenshot_done", "error"),
-                        timeout=30,
+                        timeout=90,
                     ):
                         raise RuntimeError(f"{name}: capture timed out")
                 worst = error()

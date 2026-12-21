@@ -18,7 +18,8 @@ sys.path[:0] = [str(ROOT / "wftools"), str(HERE)]
 import layout as L  # noqa: E402
 import timeline as tl  # noqa: E402
 import director  # noqa: E402
-from scene import build  # noqa: E402
+import lunar_sky  # noqa: E402
+from scene import build, Mesh  # noqa: E402
 import sky_dome  # noqa: E402
 from scene import PALETTE  # noqa: E402
 import wf_blender  # noqa: E402
@@ -183,7 +184,24 @@ def bind_suit(obj, m):
     return [b.name for b in joint_order(rig)]
 
 
+earth = bpy.data.materials.new("BlueMarble")
+earth.use_nodes = True
+image = earth.node_tree.nodes.new("ShaderNodeTexImage")
+image.image = bpy.data.images.load(str(HERE / "earth.tga"))
+base = earth.node_tree.nodes.get("Principled BSDF").inputs["Base Color"]
+base.default_value = (1, 1, 1, 1)
+earth.diffuse_color = (1, 1, 1, 1)
+earth.node_tree.links.new(image.outputs["Color"], base)
+materials["earth"] = earth
+PALETTE.update(
+    sun=(255, 248, 216),
+    bright=(196, 214, 241),
+    faint=(100, 122, 151),
+    horizon=(14, 16, 21),
+)
 scene = build()
+for name, model, cell in lunar_sky.geometry(Mesh):
+    scene.models[name] = (model, (0, 0, 0), cell)
 suits = {}
 for name, (m, at, cell) in scene.models.items():
     mesh = bpy.data.meshes.new(name)
@@ -192,6 +210,10 @@ for name, (m, at, cell) in scene.models.items():
     uv = mesh.uv_layers.new(name="UVMap")
     slots = {}
     for poly, key in zip(mesh.polygons, m.colors, strict=True):
+        if key == "earth":
+            for j in poly.loop_indices:
+                u, v = m.uvs[mesh.loops[j].vertex_index]
+                uv.data[j].uv = (0.004 + 0.992 * u, 0.008 + 0.984 * v)
         if key in ("soil", "suit", "metal", "solar"):
             for j in poly.loop_indices:
                 u, v = m.uvs[mesh.loops[j].vertex_index]
@@ -206,7 +228,18 @@ for name, (m, at, cell) in scene.models.items():
             slots[key] = len(mesh.materials)
             mesh.materials.append(materials[key])
         poly.material_index = slots[key]
-    obj = actor(name, "platform", at, mesh, **{"Visibility Mailbox": cell})
+    obj = actor(
+        name,
+        "matte" if name == "FixedStars" else "platform",
+        at,
+        mesh,
+        **{"Visibility Mailbox": cell},
+    )
+    if name == "FixedStars":
+        obj["wf_Model Type"] = "Matte"
+        obj["wf_Matte Type"] = "Mesh"
+        obj["wf_Distance"] = 220.0
+        obj["wf_Moves Between Rooms"] = "True"
     if name.startswith("Suit"):
         suits[name] = bind_suit(obj, m)
     if name == "DayDisk":

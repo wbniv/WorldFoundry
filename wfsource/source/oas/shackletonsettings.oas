@@ -19,6 +19,12 @@ TYPEHEADER(Shackleton Settings,ShackletonSettings)
     TYPEENTRYINT32(Bay gestures,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Move tools between shows")
     TYPEENTRYINT32(Work lamps,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Illuminate work areas after dusk")
     PROPERTY_SHEET_FOOTER
+    PROPERTY_SHEET_HEADER(Lunar sky,1)
+    TYPEENTRYINT32(Earth,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Earth from Connecting Ridge using UTC for 2025 through 2035")
+    TYPEENTRYINT32(Sun disk,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Show the Sun at its apparent size and bearing")
+    TYPEENTRYINT32(Solar lighting,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Align sunlight to the sky. Clear to preview the original local lighting.")
+    TYPEENTRYINT32(Stars,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Bright catalogue stars above the Moon")
+    PROPERTY_SHEET_FOOTER
     @include clocktime.inc
     @include global_settings.inc
     @include about_settings.inc

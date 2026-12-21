@@ -1,6 +1,6 @@
 # Shackleton Shift · The sky from Connecting Ridge
 
-**Astronomical sky plan · 21 December 2026** · [Village](2026-12-20-shackleton-shift-cuckoo-village.md) · [50E and the crew](2026-12-21-shackleton-astronaut-rig.md)
+**Desktop implementation · 21 December 2026** · [Village](2026-12-20-shackleton-shift-cuckoo-village.md) · [50E and the crew](2026-12-21-shackleton-astronaut-rig.md)
 
 At **00:00 UTC on 21 December 2026**, face the airlock from the Still camera. Earth is **6.14° left** of the centreline and **5.97° above** the local horizontal. The Sun is **36.60° right** and just **0.73° up**. Whether either disk clears the ridge depends on the terrain. On December 15 Earth’s centre was almost exactly on the horizontal. A week later it is below it.
 
@@ -9,6 +9,20 @@ At **00:00 UTC on 21 December 2026**, face the airlock from the Still camera. Ea
 ![NASA visualization from the rim of Shackleton crater](2026-12-21-shackleton-sky/nasa-shackleton.jpg)
 
 **Visual reference** · NASA Goddard Scientific Visualization Studio, [Earth and Sun from the Moon’s South Pole](https://science.nasa.gov/svs/earth-and-sun-from-the-moons-south-pole/), visualization 4944. Use the black sky, the sharp limb and the orientation of Earth as guides. The camera in this visualization is on Shackleton’s rim at the pole. Its ±1.5° description of the Sun applies there. Connecting Ridge sits about 16.28 km from the pole. Its Sun can climb higher.
+
+## In the player
+
+![Journey 40 seconds into December 21 UTC. Earth clears the ridge above the right habitat.](../diagnostics/shackleton-sky-2026-12-21/SkyPass.png)
+
+**Journey at 00:00:40 UTC** · Look just above the habitat to the right of the clock. The camera moves past the tower to reveal Earth. At the Still eye the tower can hide the same disk.
+
+![Survey view at 00:00 UTC on December 21. Earth is left of centre and the Sun is low at right.](../diagnostics/shackleton-sky-2026-12-21/Survey21.png)
+
+**Matched survey views** · [8 December](../diagnostics/shackleton-sky-2026-12-21/Survey8.png) · [15 December](../diagnostics/shackleton-sky-2026-12-21/Survey15.png) · [21 December](../diagnostics/shackleton-sky-2026-12-21/Survey21.png). The inspection camera looks along +Y above the work yard. The Sun can be behind the observer. Compare projected directions with the chart in section 3.
+
+The [level implementation](../../wflevels/shackleton_shift_cuckoo_village/lunar_sky.py) uses two 3D spheres. Earth is a rotating textured globe and the Sun is self-lit. Their model radii are 4.6 m and 1.72 m. Each centre stays at radius divided by the sine of its apparent half-angle from the camera. This reproduces angular size without placing either sphere at an astronomical distance. A separate directional light follows the incoming solar ray. The sky matte carries 288 catalogue stars.
+
+The [VM test](../../tests/test_shackleton_shift.py) measured a worst centre-direction error of 0.0049° across the 1,488 hourly comparisons below. It also checks angular size, light direction, globe rotation, switches, room containment and UTC conversion. The dated captures are from desktop. Cast playback and timed performance comparisons remain open.
 
 ## 1 · Where the camp stands
 
@@ -103,11 +117,23 @@ diff -u "$plan/december-2026.csv" /tmp/shackleton-december.csv
 
 The file contains 1,488 rows plus a header. All times are UTC. The last column gives the signed angle from grid +Y, positive to the right. East, north and up are components of a unit vector pointing **towards** the body. The comparison data covers positions and apparent diameters. Surface rotation, phase and visibility need the additional checks below.
 
-## 5 · Implementation sequence
+## 5 · Offline data and runtime limits
+
+The director uses a harmonic fit covering UTC 2025–2035. The level hides the astronomical layers and reverts to the earlier light outside that window. The [fitter](2026-12-21-shackleton-sky/fit.py) uses daily SPICE samples with six-hour validation and handles the rapid spin of Earth separately. It transforms the IAU Earth and J2000 frames to the lunar grid and checks the pole and prime meridian against the source matrix. Use the four reference kernels above plus [pck00011.tpc](https://naif.jpl.nasa.gov/pub/naif/generic_kernels/pck/pck00011.tpc) for IAU Earth orientation. The [sky asset builder](2026-12-21-shackleton-sky/sky_assets.py) also needs [stars.6.json](https://github.com/ofrohn/d3-celestial/blob/master/data/stars.6.json). See [provenance and licensing](../../wflevels/shackleton_shift_cuckoo_village/textures/PROVENANCE.md).
+
+```sh
+plan="$PWD/docs/plans/2026-12-21-shackleton-sky"
+(cd "$DATA" && OPENBLAS_NUM_THREADS=1 python3 "$plan/fit.py" && python3 "$plan/sky_assets.py")
+cp "$DATA/harmonics.json" "$DATA/sky_assets.json" wflevels/shackleton_shift_cuckoo_village/
+```
+
+The distant terrain samples the reference eye out to 7,975 m. The nearby hills and work yard are artistic geometry. Terrain can hide the solar disk without affecting the directional light. Globe shading shares local fill and direct light, so the dark side, eclipse response and terrain shadows are approximations. The star catalogue uses fixed equatorial positions. Annual proper motion and an exposure response for individual stars remain outside this build.
+
+## Original implementation sequence
 
 ![Current approach to the 50E clock](../diagnostics/shackleton-50e-2026-12-21/FullFront.png)
 
-**Current desktop build** · The [generator](../../wflevels/shackleton_shift_cuckoo_village/generate.py) already builds three camera-centred [sky mattes](../../wflevels/clock_common/sky_dome.py) with colours #030407, #050608 and #060608. Their radius is 250 m, height 140 m and the camera clips at 0.5 and 420 m. The existing Sun light has a fixed Blender rotation. The astronomical positions above are reference data for the upcoming change.
+**Original desktop build** · The [generator](../../wflevels/shackleton_shift_cuckoo_village/generate.py) already builds three camera-centred [sky mattes](../../wflevels/clock_common/sky_dome.py) with colours #030407, #050608 and #060608. Their radius is 250 m, height 140 m and the camera clips at 0.5 and 420 m. The existing Sun light has a fixed Blender rotation. The astronomical positions above are reference data for the upcoming change.
 
 ### A · Time and position
 

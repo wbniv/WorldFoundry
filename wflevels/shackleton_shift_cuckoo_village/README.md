@@ -13,11 +13,19 @@ scripts/in-linux-container.sh scripts/build-wf-game-container.sh --dev
 bash scripts/clocks-levels.sh update shackleton_shift_cuckoo_village
 python3 -m pytest -q tests/test_shackleton_shift.py
 WF_WALL_CLOCK=2026-12-20T11:59:55@1 wflevels/shackleton_shift_cuckoo_village/run.sh --property=ShackletonSettings.Houses=12
-scripts/in-linux-container.sh xvfb-run -a -s "-screen 0 1280x720x24" python3 wflevels/shackleton_shift_cuckoo_village/capture.py /build/ssdev FullFront Dial Disk0 Disk12 Disk23 Stride Profile Helmet Overhead Roman journey
+scripts/in-linux-container.sh xvfb-run -a -s "-screen 0 1280x720x24" python3 wflevels/shackleton_shift_cuckoo_village/capture.py /build/ssdev SkyPass Survey21 Survey15 Survey8 FullFront Dial Disk0 Disk12 Disk23 Stride Profile Helmet Overhead Roman journey
 ANDROID_HOME=/home/will/android-sdk-local task build-clocks-apk
 ```
 
 The targeted build updates the level and its settings. The APK task packs the entire roster and verifies each standalone against the installed assets. The Dream rotation timer is supplied at build time. The original shift-change illustration supplies the loading screen and About artwork.
+
+## Lunar sky
+
+The [Connecting Ridge survey](../../docs/plans/2026-12-21-shackleton-sky.md) defines world +Y at 137.501985° true. **Earth**, **Sun disk**, **Stars** and **Solar lighting** are separate live switches. The first three control visibility. The fourth aims the directional light opposite the apparent Sun vector and attenuates it near the horizontal. Switching it off restores the earlier artistic light. The local time preview still controls ambient light and work lamps. Turn off all four to compare the previous sky.
+
+The astronomical controls use UTC from 2025-01-01 through 2035-12-31 inclusive. Outside those dates the director hides the added sky and restores the original light. Inspect global cell 814 for coverage, zero outside the interval. A camera-relative placement keeps the bodies at infinity as the camera travels. The physical-angular-size spheres can be hidden by the ridge or the tower. Inspect mailbox 690 at 11 for an elevated survey facing +Y. The capture presets Survey8, Survey15 and Survey21 use UTC midnight in December 2026. SkyPass follows the actual Journey 40 seconds into December 21.
+
+The level uses approximate surface illumination. The Moon’s local relief can block the disk without casting a matching shadow across the yard. Earth's globe uses the same directional and ambient light as the scene. It has a fixed Blue Marble map and no real-time weather. The distant skyline is a radial sample at the camp, with the authored foreground still in place.
 
 ## What to look for
 
