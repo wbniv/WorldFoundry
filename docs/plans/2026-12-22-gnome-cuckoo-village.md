@@ -3,7 +3,7 @@
 **Gnome cuckoo village · Concept review · 22 December 2026**<br>
 Proposed level ID `gnome_cuckoo_village` · New engine renderer **WATERCOLOR** · Awaiting review of the paintings and renderer scope.
 
-**Desktop layout review** · [Shared scene lighting](#one-lighting-system-for-any-level) · [Lantern glow](#the-carriers-lantern) · [Enter the underground home](#one-door-a-whole-household) · [World Foundry preview](#engine-preview) · [Animated firelight plan](#firelight-below-the-beech). Check scale, camera motion, clock timing and provisional character poses with Standard. Trial [WATERCOLOR](#watercolor-renderer) after those checks and before final art. [Implementation order](#implementation-phases).
+**Desktop layout review** · [Lighting ownership](#one-lighting-system-for-any-level) · [Blender inspectors](#proposed-blender-inspectors) · [Lantern glow](#the-carriers-lantern) · [Enter the underground home](#one-door-a-whole-household) · [World Foundry preview](#engine-preview) · [Animated firelight plan](#firelight-below-the-beech). Check scale, camera motion, clock timing and provisional character poses with Standard. Trial [WATERCOLOR](#watercolor-renderer) after those checks and before final art. [Implementation order](#implementation-phases).
 
 <!-- paintings -->
 
@@ -165,34 +165,76 @@ The [orbit study](2026-12-22-gnome-cuckoo-village/layout.html#burrow) uses the s
 
 ### One lighting system for any level
 
-**Proposed engine change · awaiting approval.** Give the level creator an optional **SceneLighting** object in Blender. Add it once to a scene that needs emission, bloom, a local light or lit fixtures. Leave it out of an ordinary scene. The renderer never needs to know that the scene contains a garden, a clock or a lantern.
+**Design revision · engine work awaits approval.** Select the lantern in Blender to change its glow. Select the light under its handle to change the pool of light on the floor. Select the dial to keep it readable. Reserve level settings for decisions that affect the whole picture.
 
-Today [Level](../../wfsource/source/game/level.cc) sets `_hasSceneLighting` by looking up `FaerySettings`. Its render loop then reads a specific director’s mailbox addresses. These are two separate dependencies. Changing only the lookup would still require another level to lay out its script data exactly like the garden.
+#### What was in SceneLighting?
+
+The first proposal introduced one invisible Blender object with exactly **one authored field** beyond ordinary object metadata. It was a way to locate a director’s script data. It was never implemented.
+
+| Original inspector | Example value | Meaning |
+|---|---|---|
+| Object type | `SceneLighting` | Its presence requested the scene lighting pass. |
+| Lighting mailbox base | `600` (illustrative) | First address of a reserved block. The level script would have to populate that block. |
+| Model and transform | No mesh, position ignored | Moving this object would move no light. |
+
+The long list of light positions, powers, blocker bounds and bloom settings belonged to the **runtime frame data**. The object contained none of those values. I proposed it to reuse the garden’s existing renderer quickly. It would still make the level author maintain a second description of the lights in a script. **Drop the mailbox object.** Keep the frame data internal.
+
+#### Where the current implementation draws the line
+
+- The [Light OAD source](../../wfsource/source/oas/light.oas) describes ambient and directional light. The [Blender exporter](../../wftools/wf_blender/export_level.py) copies colour but maps a native Blender `POINT` on a Light actor to **Ambient**. The [Light actor](../../wfsource/source/game/light.cc) has no corresponding local point source today. Moving that point in Blender cannot move the garden’s pool of light.
+- [Material export](../../wftools/wf_blender/material_shaders.py) already supports `EMIS` and `ESTR` on individual slots. The artist can isolate the wick from the cage on one mesh. Two lanterns sharing that mesh still need independent switches when one is extinguished.
+- [Level](../../wfsource/source/game/level.cc) currently looks for `FaerySettings` and reads the garden’s mailbox addresses. [RBLighting](../../wfsource/source/gfx/renderer_backend.hp) carries one main light, a box blocker, up to eight fixtures and the scene controls. The [GL shader](../../wfsource/source/gfx/glpipeline/backend_modern.cc) currently fixes the warm colours and falloff. A new colour or range field needs a real path to the shader.
+
+#### Proposed Blender inspectors
+
+These examples show proposed fields and trial values. The artist edits a value once. The exporter derives the corresponding OAD data from the native light or the actor’s World Foundry properties.
+
+| Select in Blender | Example inspector values | What changes on screen |
+|---|---|---|
+| **Lantern / Wick light** · Blender Point, Light OAD | Enabled · warm amber · power 1.0 · range 3 WF units · blocker reference to the lantern back · parent to the wick | The moving pool follows the wick. Shortening the range limits how far the light reaches. |
+| **Hearth / Fire light** · Blender Point, Light OAD | Enabled · orange · power 0.7 · range 2.5 WF units · no blocker · fixed to firebox | The nearby stones brighten. The fire script varies this light’s own power independently of the lantern. |
+| **Lantern / Flame** · material slot | `EMIS` · `ESTR` 2 · amber base colour | Only the visible flame supplies the halo. The metal bars use an ordinary opaque material. |
+| **Lantern** · owning actor OAD | Emission scale 1 · receive local light on · linked light Wick light | Setting emission scale to zero removes this instance’s emission. The linked point light has an independent power control. Turning the lantern off as a whole sets both to zero. |
+| **Floorboards and worktable** · receiving actor OAD | Receive local light on, the ordinary default | Any nearby enabled source can illuminate them. The creator need not list every lamp on every floorboard. |
+| **Clock hands and dial** · receiving actor OAD | Receive local light off · ordinary non-emissive material | Firelight leaves the hand contrast steady. Separate the face from a receiving wooden case when they need different responses. |
+| **Level Render Settings** · scene controls | Bloom on · authored emitters only · intensity 35% · radius 25% · exposure 100% · resolution Auto · view Final | Both halos use the same image filter. Switching bloom off leaves the local lights and luminous surfaces visible. |
+
+At this village’s scale the two example ranges are 30 cm and 25 cm. They are artistic trials. Define a single export conversion for Blender distance and power to WF range and intensity. Test it at a known distance. Keep the native colour, energy and transform as the authoring source. Expose only WF-specific options such as a blocker reference in the extra light panel.
 
 ~~~mermaid
 flowchart TD
-    Author[SceneLighting object] --> Bind[Validate and bind at load]
-    Controls[Level settings] --> Director[Level director]
-    Motion[Moving lights and occluders] --> Director
-    Director --> Inputs[Named lighting inputs]
-    Bind --> Snapshot
-    Inputs --> Snapshot[One RBLighting snapshot per frame]
-    Material[EMIS flame faces] --> Draw
-    Snapshot --> Draw[Draw and resolve scene once]
-    Draw --> Overlay[Menu and FPS]
+    Point[Blender point light] --> Light[Light OAD and live actor transform]
+    Link[Parent or POSE attachment] --> Light
+    Mesh[Material slots] --> Draw[Per draw emission and receiver flags]
+    Actor[Actor OAD and live overrides] --> Draw
+    Light --> Frame[Visible light data for this view]
+    Render[Level render settings] --> Frame
+    Frame --> Scene[Draw illuminated surfaces and visible emission]
+    Draw --> Scene
+    Scene --> Bloom[Optional shared bloom and composite]
+    Bloom --> Overlay[HUD and FPS]
 ~~~
 
-| Owner | Proposed change | What stays local |
-|---|---|---|
-| Author and exporter | Register one optional, non-rendering `SceneLighting` object. Its authored input is the base of a level-local block of script mailboxes. A shared level builder reserves the block, checks it against the director’s other ranges and emits the object. | Each level chooses a free range. A level without the object reserves nothing. Keep the existing settings holder for TV and phone. |
-| Shared lighting code | Define the fields, units, ranges, neutral values and offsets once. Generate names for the script helper and the C++ reader from that definition. Include enable, exposure, emission, bloom, resolution, diagnostics, one main source, a box blocker, fixture count and positions, reflection, bake and performance controls. | Færy Garden maps its travelling lamp and cottages into those inputs. The gnomes map the lantern and hearth. No scene-specific address or object name in the reader. |
-| Level loader | Replace the `FaerySettings` check with the presence of that single typed object. Validate the entire range against the global user mailbox limits. Reject duplicate objects and malformed ranges during export and report them on load. Initialise neutral values before the first frame. | The director chooses what to animate and writes the complete active source list, clearing unused entries. No use of unrelated settings as a feature flag. |
-| Render loop | Extract the reads from `Level::RenderScene` into a shared reader. Take one validated [RBLighting](../../wfsource/source/gfx/renderer_backend.hp) snapshot after script updates. Bound the fixture count, reject invalid positions and clamp powers to their documented range. Reuse the existing begin, resolve and release operations. | No new renderer per level. Keep menus, About and FPS outside the effect. Release targets on unload or context loss. Skip the pass when absent, disabled, neutral or unsupported. |
-| Artist | Use [World Foundry Shader](../howto/shaders.md#author-lighting-in-blender) for flame materials. Keep the case, cage, handles and clock markings opaque and free of emission. | Each level chooses its colours, glow strength, animation and which controls are useful. A flame material by itself never requests a full-screen pass. |
+#### What remains at scene scope
 
-**Migration order.** First capture the [garden baseline](../diagnostics/faery-garden-2026-12-21/README.md) and [Cast1 controls](../diagnostics/faery-garden-2026-12-21/cast1-lighting.md). Move the garden generator and [director](../../wflevels/faery_garden/director.py) to the shared helper and rebuild the level in the same change as the reader. Keep its settings, defaults, water and blocker behaviour. Remove the original name check and address reads. Next add the beech as the second consumer. Finally build a tiny test room with only one emitter, then remove the object and repeat. The third scene must work without touching C++ or pretending to be either clock.
+Extend the existing [LevelRenderSettings](../../wfsource/source/oas/levelrendersettings.oas) with an optional lighting group. There is no separate `SceneLighting` actor to place. Keep a single set of defaults when the group is absent. A point light can illuminate a room with bloom off. A glowing clock can bloom with zero point lights.
 
-**Tests for the change.** Compare garden stills and moving captures before and after migration, including light behind the bridge and house count zero. Load garden → beech → unlit room → garden. Check for stale lights, lost settings and retained targets. Move the input block in the test room and repeat. Test bad bounds, two descriptors, zero and eight fixtures, overflow, live off/on, window resize, device resume and an unsupported renderer. Verify the shared path on desktop GL, Android GLES, WebGL 2 and Metal before claiming parity. Repeat with WATERCOLOR when available. Engine work here needs separate approval. Flame meshes, motion and the staged room can proceed on Standard.
+| Group | Contents |
+|---|---|
+| Image | Exposure, bloom enable, selective or whole-scene source, intensity, radius, threshold, soft knee and energy conservation |
+| Quality | Blur levels, render resolution, compact composite and distant-light culling |
+| Inspection | Final, emission, filtered bloom or local illumination. Keep global test overrides separate from saved actor values. |
+| Runtime only | A temporary list of enabled sources, world positions, colours, ranges, powers and blocker bounds for this view. Material emission and receiver flags travel with each draw. The renderer owns its targets. |
+
+#### Implementation and proof
+
+1. **Export individual sources.** Add Point to the Light schema and runtime. Check existing scenes for Blender points used as ambient fill and author those explicitly as Ambient before rebuilding. Preserve the current directional and ambient behaviour. Export an actor reference plus local offset for a moving source. Evaluate it after animation, including a POSE attachment where available. Diagnose a missing parent, invalid blocker or unsupported attachment during export.
+2. **Separate emission from reception.** Extend the common mesh actor properties with local-light reception and an instance emission multiplier. Default to receiving and a multiplier of one. Retain the existing material slots as the emission mask. Feed per-instance values into each submitted draw, including deferred draws. Keep shared geometry and materials immutable. Scripts animate actor-local values and the linked light directly. One flame can go out without duplicating its mesh or changing its neighbour.
+3. **Collect lights in the engine.** Register sources on load and remove them on unload. After pose updates, gather enabled sources whose range intersects the view, including off-screen lamps that light visible surfaces. Choose the pass from active sources, material requirements and view settings. Remove the garden schema check and the garden-specific mailbox reads from the render loop. Build one internal snapshot per view. Keep the existing begin, resolve and release lifecycle.
+4. **Carry the actual fields to every backend.** Extend the light data with per-source colour and range. Use the existing main and fixture capacity for the first test. Reserve the blocker-capable slot for a source requesting it. Assign remaining slots deterministically and report overflow or competing blocker requests. Never swap which source casts a shadow as the camera moves. Keep the ordinary material appearance on unsupported renderers. Test GL, GLES, WebGL 2 and Metal.
+5. **Migrate and compare.** Capture the [garden baseline](../diagnostics/faery-garden-2026-12-21/README.md) and [Cast1 controls](../diagnostics/faery-garden-2026-12-21/cast1-lighting.md). Rebuild its moving lamp, bridge blocker and cottage fixtures as authored objects. Preserve water, baked lighting, house-count behaviour and the familiar live controls. Use the beech as the second consumer. Remove the old address-based lighting path in the same migration.
+6. **Prove reuse in a third scene.** In a plain Blender room, add one point, two linked lantern meshes and a matte wall. Move the point, change its colour, extinguish one lantern and disable reception on the wall. Check each result separately. Delete the point and verify emission alone, then remove emission and check that an ordinary scene bypasses the pass. Require no level-specific C++, mailbox allocation or lighting director. Test reload, live edits, camera changes, context loss and the unsupported path.
+
 
 ### The carrier’s lantern
 
@@ -201,7 +243,7 @@ flowchart TD
 - Give the wick and inner flame an `EMIS` slot. Keep the frame, handle and cap opaque. Use the same prop transform for the wick, light origin and cage at every pose, including when the lantern is set down. Give the flame a slight delayed lean on the swing. Leave a warm painted core visible on the Standard fallback.
 - **Two lights in one room.** The [current backend](../../wfsource/source/gfx/glpipeline/backend_modern.cc) provides one main light with a box blocker and up to eight unshadowed fixtures. Use the main light for the travelling lantern and one fixture for the stationary fire. Keep the assignment stable even when a source goes dark. Both visible flames can feed the same selective bloom pass.
 - The fixture has no independent shadow blocker. Test for light above the soil, on the dial and across the bedroom wall. If it leaks, dial down the fixture or keep just the hearth’s warm material and halo. Propose a second blocker only if captures demonstrate the need. Check both light ranges at **10 cm per WF unit**.
-- Provide separate live controls for **Lantern emission**, **Lantern light**, **Hearth emission**, **Firelight**, **Flame motion** and shared **Bloom**. For the emission comparisons swap the emitter and plain material variants with exclusive visibility. Never draw both variants on top of one another. Keep the camera, pose, exposure and other source fixed. A shared bloom switch affects both halos.
+- Provide separate live controls for **Lantern emission**, **Lantern light**, **Hearth emission**, **Firelight**, **Flame motion** and shared **Bloom**. Use the actor’s emission multiplier for the emission comparisons and the linked light’s power for local illumination. Keep the camera, pose, exposure and other source fixed. A shared bloom switch affects both halos.
 - Capture lantern alone, fire alone, both and neither. Hold at her waist, mid-lift and beside the hearth. Check for a detached halo, light passing through earth and a flash when the camera changes. Repeat the FPS windows above per switch. Confirm the lantern remains readable when bloom is disabled.
 
 
@@ -450,7 +492,7 @@ Will reviews each gate before proceeding. Runs are planning estimates.
 ## Acceptance
 
 - [ ] Compare the original art and moving captures with 05, 03, 04 and 01. Obtain cultural and rights review.
-- [ ] Prove that a third scene can use the shared lighting object with no engine edits. Verify the moving lantern and the fire together, apart and occluded.
+- [ ] Prove that a third scene can use Blender lights and actor OADs without engine edits. Verify the moving lantern and the fire together, apart and occluded.
 - [ ] Review door 28, two residents, the ladder and sleeping alcove. Test the animated hearth, spill and bloom in isolation. Confirm that hidden rooms produce no glow above ground.
 - [ ] Dial clear at 10:08 day and dusk. Capture each solo, one-call hour and twelve-call hour, muted too.
 - [ ] Start at 09:59:59, 10:00:10, 10:30:04 and 23:59:59. Check both jump directions, noon, midnight and date swaps.
