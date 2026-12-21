@@ -29,6 +29,7 @@ struct RBVertex
     float x, y, z;
     float r, g, b;
     float u, v;
+    unsigned uv2 = 0;
 };
 
 // Opaque, backend-owned GPU texture. The GL backend keeps a texture name in
@@ -94,6 +95,18 @@ enum RBTextureFormat
     RB_TEX_RGBA5551     // 5-bit colour + binary alpha; RGBA8 input bytes
 };
 
+// Optional scene effects. Light and blocker coordinates use authored world metres.
+struct RBLighting {
+    float power = 1, exposure = 1, intensity = 0, radius = 0, threshold = 0, knee = 0;
+    int levels = 0, debug = 0, divisor = 0;
+    bool sceneBloom = false, conserve = false, baked = false;
+    float light[4] = {}; // xyz, radiant intensity
+    float blockerMin[3] = {}, blockerMax[3] = {};
+    bool shadow = false;
+    float reflection = 0, phase = 0;
+    float fixtures[8][4] = {}; // position and power
+    int fixtureCount = 0;
+};
 class RendererBackend
 {
 public:
@@ -156,6 +169,9 @@ public:
     }
     float HemisphereFill() const { return _hemisphereFill; }
 
+    virtual void BeginLighting(const RBLighting&) {}
+    virtual void ResolveLighting() {}
+    virtual void ReleaseLighting() {}
     virtual void SetSurfaceRelief(float /*scale*/) {}
     // Backends without material programs keep drawing the base material.
     // Report each unsupported FOURCC once over this renderer's lifetime.

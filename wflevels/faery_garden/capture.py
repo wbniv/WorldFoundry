@@ -25,6 +25,23 @@ WIDTH, HEIGHT = 1280, 720
 
 def shots():
     out = {key: dict(view=2 + k) for k, key in enumerate(L.REVIEW)}
+    for name in (
+        "Half",
+        "Third",
+        "Lit",
+        "Unlit",
+        "Sources",
+        "Blur",
+        "Spill",
+        "NoBake",
+        "Stream",
+    ):
+        out[name] = dict(view=1, clock=(22, 8, 0))
+    for second in (7, 16, 26, 33, 45, 47, 57):
+        for view, mode in enumerate(("Journey", "Still")):
+            out[f"{mode}{second}"] = dict(view=view, clock=(17, 58, second))
+    out["DayBake"] = dict(view=1, clock=(10, 8, 0))
+    out["DayNoBake"] = dict(view=1, clock=(10, 8, 0))
     out["Quiet"] = dict(view=1, clock=(10, 8, 0))
     out["Empty"] = dict(view=1, clock=(10, 8, 0))
     out["NightArabic"] = dict(view=1, clock=(22, 8, 0))
@@ -77,6 +94,21 @@ def run(engine, name, spec, out, port, indices):
         "--debug-port",
         str(port),
     ]
+    if name in ("Half", "Third"):
+        cmd.append(
+            f"--property=FaerySettings.Scene resolution={2 if name == 'Half' else 3}"
+        )
+    if name in ("NoBake", "DayNoBake"):
+        cmd.append("--property=FaerySettings.Baked light=0")
+    if name == "Stream":
+        env["WF_STATIC_MESH"] = "0"
+    if name == "Unlit":
+        for key in ("Emission", "Bloom", "Lantern light", "Baked light", "Reflection"):
+            cmd.append(f"--property=FaerySettings.{key}=0")
+    if name in ("Sources", "Blur", "Spill"):
+        cmd.append(
+            f"--property=FaerySettings.Lighting view={('Sources', 'Blur', 'Spill').index(name) + 1}"
+        )
     if name == "Quiet":
         cmd.append("--property=FaerySettings.Residents=0")
     if name == "Empty":

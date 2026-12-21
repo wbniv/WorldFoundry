@@ -1,0 +1,137 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Færy Garden · Lighting studies</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1160px;padding:32px 4%;background:#0e111a;color:#ede9dd;font:16px/1.5 system-ui}
+h1,h2{font:normal clamp(32px,5vw,62px)/1.1 Georgia,serif;margin:12px 0 24px}h2{font-size:34px;margin-top:46px}small,output{color:#f7c983;font:600 13px monospace;letter-spacing:.08em}p{color:#bec4d2;max-width:72ch}img,canvas{width:100%;display:block;border-radius:10px;background:#050608}
+figure{margin:0}figcaption{margin:8px 0 18px;color:#b9c1d4}section,form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(275px,100%),1fr));gap:20px}
+form{padding:22px;background:#1b202c;border-radius:10px}input{width:100%;accent-color:#efb568}output{float:right}
+button{background:#f7c983;color:#191824;border:0;border-radius:6px;padding:9px 22px;font:inherit;cursor:pointer}
+#compare{position:relative;--split:50%;overflow:hidden;border-radius:10px}
+#compare img{border-radius:0}
+#bake{position:absolute;inset:0;clip-path:inset(0 0 0 var(--split))}
+#compare::after{content:'';position:absolute;inset:0 auto 0 var(--split);width:2px;background:#ffdda3}
+#compare span{position:absolute;top:10px;padding:5px 10px;background:#090f18e8;color:#ffdda3;border-radius:4px;font-size:14px}
+#compare span:first-of-type{left:10px}#compare span:last-of-type{right:10px}
+#split{display:block;margin:8px 0 4px;cursor:ew-resize;height:30px}
+details{padding:14px;border:1px solid #414555;border-radius:10px}summary{cursor:pointer;color:#ffdda3}
+.maps{grid-template-columns:1fr 2fr;margin-top:18px;gap:12px}
+</style>
+<small>WORLD FOUNDRY &nbsp; / &nbsp; CLOCK 24 &nbsp; / &nbsp; DESKTOP GL</small>
+<h1>Færy Garden at night</h1>
+<figure><img src="@Lit@" alt="The garden at night"><figcaption>22:08 · The window panes and hour petals glow. The dial and hands stay sharp.</figcaption></figure>
+<section>
+<figure><img src="@Journey26@" alt="Journey camera over the water"><figcaption>17:58:26 · Beneath the arch</figcaption></figure>
+<figure><img src="@Still33@" alt="The keeper above the pond"><figcaption>17:58:33 · Skimming the pond</figcaption></figure>
+<figure><img src="@Still47@" alt="The porch lamp is lit"><figcaption>17:58:47 · Lighting the porch</figcaption></figure>
+</section>
+<h2 id="uv2">What does the second UV map add?</h2>
+<p>Compare the bridge, the foot of the oak and the banks at 10:08. Both desktop captures use the Still camera at the same instant. Drag the divider to isolate the contribution of the baked sky light and bounce.</p>
+<figure>
+<div id="compare">
+<img src="@DayNoBake@" alt="Garden with baked light switched off">
+<img id="bake" src="@DayBake@" alt="The same view with baked lighting">
+<span>Bake off</span><span>UV2 bake on</span>
+</div>
+<input type="range" id="split" aria-label="Width of view without baked lighting" min="0" max="100" value="50">
+</figure>
+<details open><summary>Blender · Static diffuse · LMAP</summary>
+<section class="maps">
+<figure><img src="@garden@" alt="Moss, pond, oak and stone textures"><figcaption>UV1 · Reusable colour</figcaption></figure>
+<figure><img src="@irradiance@" alt="Baked illumination in padded islands"><figcaption>UV2 · One patch per triangle on the garden, bridge, oak and bench</figcaption></figure>
+</section>
+<p>In Material Properties → World Foundry Shader, choose Lightmap and enter <code>irradiance.tga</code>. In Object Data Properties → UV Maps, put the base texture coordinates first and the bake second. The water uses a separate material.</p>
+</details>
+<script>
+const split=document.getElementById("split"), compareView=document.getElementById("compare");
+function divide(){compareView.style.setProperty("--split",split.value+"%")}
+split.oninput=divide;
+compareView.onpointerdown=e=>{compareView.setPointerCapture(e.pointerId);moveSplit(e)};
+function moveSplit(e){
+  if(!compareView.hasPointerCapture(e.pointerId))return;
+  const r=compareView.getBoundingClientRect();
+  split.value=String(100*(e.clientX-r.left)/r.width);divide()
+}
+compareView.onpointermove=moveSplit;
+compareView.style.touchAction="pan-y";compareView.style.cursor="ew-resize";
+compareView.ondragstart=e=>e.preventDefault();
+</script>
+<h2>How far should a light spread?</h2>
+<p>This WebGL 2 study feeds three procedural spheres through the engine’s bloom filter and composite shader. Watch the gaps and the dark bar crossing the amber sphere. The controls affect the study only.</p>
+<canvas width="1024" height="320" aria-label="Three glowing spheres on a dark field"></canvas>
+<p id="status" role="status"></p><form id="controls"></form>
+<h2>What does bounced light change?</h2>
+<p>These Blender Cycles reference renders use the same geometry, lamp, camera and exposure. Compare the shadowed face of the sphere and the recess behind the partition.</p>
+<section><figure><img src="@direct@" alt="Direct light only"><figcaption>Direct light only</figcaption></figure>
+<figure><img src="@bounce@" alt="Room with reflected light"><figcaption>Direct light and four bounces</figcaption></figure></section>
+<script>
+const [vs,fs]=SHADERS_HERE;
+const canvas=document.querySelector("canvas"),statusLine=document.querySelector("#status");
+const g=canvas.getContext("webgl2",{alpha:false,antialias:false});
+const form=document.querySelector("form"), values={};
+for(const [label,key,value,max] of [["Intensity","gain",0.8,2],["Radius","radius",0.65,1],["Exposure","exposure",1,2],["Threshold","threshold",0.15,2],["Softness","knee",0.5,1],["Occluder position","mask",0.24,1],["Blur levels","levels",4,4]]){
+  let row=document.createElement("label");
+  row.innerHTML=label+'<output></output><input type="range" min="'+(key==="levels"?1:0)+'" max="'+max+'" step="'+(key==="levels"?1:0.01)+'" value="'+value+'">';
+  const input=row.querySelector("input");
+  function sync(){values[key]=Number(input.value);row.querySelector("output").value=input.value;}
+  sync();input.oninput=()=>{sync();draw()};form.appendChild(row);
+}
+const reset=document.createElement("button");reset.type="reset";reset.textContent="Reset study";form.appendChild(reset);
+form.onreset=()=>setTimeout(()=>form.querySelectorAll('input').forEach(i=>i.oninput()),0);
+function link(source){
+  let p=g.createProgram();
+  for(let [type,code] of [[g.VERTEX_SHADER,vs],[g.FRAGMENT_SHADER,source]]){
+    let s=g.createShader(type);
+    g.shaderSource(s,"#version 300 es\nprecision highp float;\nprecision highp int;\n"+code);
+    g.compileShader(s);if(!g.getShaderParameter(s,g.COMPILE_STATUS))throw Error(g.getShaderInfoLog(s));g.attachShader(p,s);
+  }
+  g.linkProgram(p);if(!g.getProgramParameter(p,g.LINK_STATUS))throw Error(g.getProgramInfoLog(p));return p;
+}
+const spheres=`
+in vec2 uv;
+out vec4 c;
+uniform float mask;
+void main(){
+  vec3 col=vec3(0);
+  for(int i=0;i<3;i++){
+    vec2 p=(uv-vec2(.24+.26*float(i),.5))*vec2(3.2,1.0);
+    float r=i==0?.218:i==1?.16:.103;
+    float d=length(p)/r;
+    vec3 tint=i==0?vec3(1,.36,.065):i==1?vec3(.16,.42,1):vec3(.98,.84,.56);
+    col+=tint*(1.0-smoothstep(.97,1.,d))*(.48+.52*sqrt(max(0.,1.-d*d)));
+  }
+  if(abs(uv.x-mask)<.009)col=vec3(0.);
+  c=vec4(col,1);
+}`;
+let base,post,targets;
+function setup(){
+  if(!g)throw Error("This study requires WebGL 2");
+  base=link(spheres);post=link(fs);
+  targets=Array.from({length:5},(_,i)=>{
+    let tex=g.createTexture(),f=g.createFramebuffer(),w=1024>>i,h=320>>i;
+    g.bindTexture(g.TEXTURE_2D,tex);g.texStorage2D(g.TEXTURE_2D,1,g.RGBA8,w,h);
+    for(const name of [g.TEXTURE_WRAP_S,g.TEXTURE_WRAP_T])g.texParameteri(g.TEXTURE_2D,name,g.CLAMP_TO_EDGE);
+    for(const name of [g.TEXTURE_MIN_FILTER,g.TEXTURE_MAG_FILTER])g.texParameteri(g.TEXTURE_2D,name,g.LINEAR);
+    g.bindFramebuffer(g.FRAMEBUFFER,f);g.framebufferTexture2D(g.FRAMEBUFFER,g.COLOR_ATTACHMENT0,g.TEXTURE_2D,tex,0);
+    return {tex,f,w,h};
+  });
+  draw();
+}
+function draw(){
+  const v=values, u=name=>g.getUniformLocation(post,name);
+  function target(t){g.bindFramebuffer(g.FRAMEBUFFER,t.f);g.viewport(0,0,t.w,t.h)}
+  function bind(i,t){g.activeTexture(g.TEXTURE0+i);g.bindTexture(g.TEXTURE_2D,t.tex)}
+  function triangle(){g.drawArrays(g.TRIANGLES,0,3)}
+  target(targets[0]);g.useProgram(base);g.uniform1f(g.getUniformLocation(base,"mask"),v.mask);triangle();
+  g.useProgram(post);g.uniform4f(u("filterParams"),v.threshold,v.threshold*v.knee,v.radius,0);
+  const names=["tight","mediumBlur","broad","wide"];
+  names.forEach(name=>g.uniform1i(u(name),0));
+  for(let i=0;i<v.levels;i++){target(targets[i+1]);bind(0,targets[i]);g.uniform1i(u("stage"),i);triangle()}
+  target({w:1024,h:320,f:null});bind(0,targets[0]);g.uniform1i(u("stage"),-1);
+  g.uniform3f(u("combine"),v.gain,v.exposure,0);g.uniform1i(u("count"),v.levels);
+  names.forEach((name,i)=>{bind(i+1,targets[Math.min(i+1,v.levels)]);g.uniform1i(u(name),i+1)});
+  triangle();
+  statusLine.textContent=g.getError()?"Rendering failed":"Live · WebGL 2 · 1024 × 320";
+}
+canvas.onwebglcontextlost=e=>e.preventDefault();canvas.onwebglcontextrestored=setup;
+try{setup()}catch(e){statusLine.textContent=e.message}
+</script></html>

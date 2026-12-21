@@ -42,8 +42,8 @@ fn in_texture_list(names: &[String], name: &str) -> bool {
     names.iter().any(|n| n == name)
 }
 
-// MSHD contains ordered slot chunks. Repeated IMPA slots can share a map.
-fn relief_maps(mut slots: &[u8]) -> Option<Vec<String>> {
+// MSHD contains ordered slot chunks. Both painted surfaces and lightmapped surfaces reference a second map.
+fn companion_maps(mut slots: &[u8]) -> Option<Vec<String>> {
     fn take<'a>(bytes: &mut &'a [u8]) -> Option<(&'a [u8], &'a [u8])> {
         let tag = bytes.get(..4)?;
         let size = u32::from_le_bytes(bytes.get(4..8)?.try_into().ok()?) as usize;
@@ -56,11 +56,18 @@ fn relief_maps(mut slots: &[u8]) -> Option<Vec<String>> {
     let mut maps = Vec::new();
     while !slots.is_empty() {
         let (shader, mut inputs) = take(&mut slots)?;
-        if shader == b"STND" && inputs.is_empty() { continue; }
-        if shader != b"IMPA" && shader != b"SKYI" { return None; }
+        if (shader == b"STND" || shader == b"WATR") && inputs.is_empty() { continue; }
+        if shader == b"EMIS" {
+            let (tag, value) = take(&mut inputs)?;
+            if tag != b"ESTR" || value.len() != 4 || !inputs.is_empty()
+                || u32::from_le_bytes(value.try_into().ok()?) > 16 * 65536 { return None; }
+            continue;
+        }
+        if shader != b"IMPA" && shader != b"SKYI" && shader != b"LMAP" { return None; }
         let mut relief = None;
         while !inputs.is_empty() {
             let (tag, value) = take(&mut inputs)?;
+            if shader == b"LMAP" && tag != b"RLF " { return None; }
             if tag == b"RLF " {
                 if relief.is_some() || value.len() != MATERIAL_NAME_LEN || value[255] != 0 || value[0] == 0 {
                     return None;
@@ -97,8 +104,8 @@ fn parse_modl(
         }
 
         if tag == b"MSHD" {
-            let maps = data.get(payload_start..payload_end).and_then(relief_maps)
-                .expect("invalid MSHD shader slots or relief map");
+            let maps = data.get(payload_start..payload_end).and_then(companion_maps)
+                .expect("invalid MSHD shader slots or companion map");
             for name in maps {
                 if !in_texture_list(texture_names, &name) {
                     texture_names.push(name);
@@ -607,4 +614,32 @@ pub fn process_objects(
     }
 
     let _ = writeln!(log);
+}
+
+#[cfg(test)]
+mod lighting_tests {
+    use super::{companion_maps, MATERIAL_NAME_LEN};
+
+    fn chunk(code: &[u8; 4], bytes: &[u8]) -> Vec<u8> {
+        let mut data = code.to_vec();
+        data.extend_from_slice(&(bytes.len() as u32).to_le_bytes());
+        data.extend_from_slice(bytes);
+        data
+    }
+
+    #[test]
+    fn pack_lightmap_alongside_emission_and_water() {
+        let mut name = [0; MATERIAL_NAME_LEN];
+        let path = b"irradiance.tga";
+        name[..path.len()].copy_from_slice(path);
+        let map = chunk(b"RLF ", &name);
+        let power = chunk(b"ESTR", &(4u32 << 16).to_le_bytes());
+        let mut slots = chunk(b"EMIS", &power);
+        slots.extend(chunk(b"LMAP", &map));
+        slots.extend(chunk(b"WATR", &[]));
+        assert_eq!(companion_maps(&slots).unwrap(), ["irradiance.tga"]);
+        for bad in [vec![], power.clone(), [map.clone(), power].concat(), [map.clone(), map].concat()] {
+            assert!(companion_maps(&chunk(b"LMAP", &bad)).is_none());
+        }
+    }
 }

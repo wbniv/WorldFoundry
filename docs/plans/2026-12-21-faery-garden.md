@@ -1,13 +1,13 @@
 # Færy Garden · clock village outline
 
-**Menu title** — **Færy Garden** · **Phase 1** — Village and daily life · **Phase 2** — Light glow (deferred)
+**Menu title** — **Færy Garden** · **Phase 1** — Village and daily life · [**Phase 2** — Engine lighting · **Phase 3** — Garden glow](2026-12-21-faery-garden-lighting.md)
 
 > “faery (use ligature in menu) garden”  
 > “the new engine feature that i want to add to this level is light GLOW”
 
 ## Phase 1 · Life at flower height
 
-Follow the dew collector from the foxgloves to the potting bench. She slows before landing, offers the cup to the gardener and returns home empty-handed. The village runs on the existing renderer. Lanterns, clock flowers and windows use ordinary coloured or prelit surfaces. Halos, bloom, moving light spill and lantern reflections belong to Phase 2.
+Follow the dew collector from the foxgloves to the potting bench. She slows before landing, offers the cup to the gardener and returns home empty-handed. The village runs on the existing renderer. Lanterns, clock flowers and windows use ordinary coloured or prelit surfaces. Halos, bloom, moving light spill and lantern reflections arrive in Phase 3 using the Phase 2 renderer.
 
 ## The painted garden
 
@@ -43,7 +43,7 @@ The map looks straight down. The Still camera faces up the page from (0, −27),
 
 ## Desktop review
 
-These captures show the first playable version. Six residents follow looping routes through the garden. The cup changes hands at the bench. The hour flowers open around the dial, and the windows brighten at night. Light glow is reserved for phase 2.
+These captures show the first playable version. Six residents follow looping routes through the garden. The cup changes hands at the bench. The hour flowers open around the dial, and the windows brighten at night. The [lighting review](../diagnostics/faery-garden-2026-12-21/README.md) shows the Phase 2 UV2 bake and Phase 3 lantern round. [Cast1 playback](../diagnostics/faery-garden-2026-12-21/README.md#cast1-playback) averaged 19.1 FPS with Auto at 640 × 360 and 4.4 FPS in the earlier full-resolution run. Both runs used Journey at different points in the flight.
 
 ### Morning flight
 
@@ -196,9 +196,11 @@ Test the dew handoff and bridge crossing before detailing the village. Check the
 
 Verify **Færy Garden** with the single character **æ** (U+00E6) in the packed menu font, Android picker, settings and loading title. Check saved settings, screensaver rotation and playback on physical devices.
 
-## Phase 2 · Light glow (deferred)
+## Phase 2 · Engine lighting
 
-Keep this proposal for a separate renderer review after the village is playable.
+See the [lighting implementation plan](2026-12-21-faery-garden-lighting.md) for the Godot and Bevy comparisons, bake pipeline, moving lights, bloom controls and platform tests.
+
+## Phase 3 · Light the garden
 
 | Source | What the viewer should see |
 |---|---|
@@ -223,12 +225,4 @@ Start the study two minutes before an evening hour. The keeper has time to finis
 
 **Review from two distances.** In Still, follow the moving light all the way to the clock without losing sight of the porch it has lit. In Journey, watch the grip, the pendulum swing and the moment the wick catches. Repeat with glow disabled to check that the flame, porch state and choreography remain intact.
 
-### Phase 2 prototype
-
-1. **Check the existing renderer.** Trace the Morph glow input, emissive materials, depth and transparent drawing order. Identify which paths can already brighten the source and which can spread light beyond its silhouette.
-2. **Prototype selective bloom on desktop GL.** Mark the emitting parts of a material with a mask and a live intensity. Collect only visible emission, downsample it, blur it at reduced resolution and add the result to the scene before menus and overlays. Test thin lantern bars and translucent wings separately. Keep the dial, sky and ordinary pale petals out of the emission pass.
-3. **Compare a cheaper alternative.** Put a soft, depth-tested halo at each light. Compare both approaches during the identical bridge flight. Reject halos that shine through stone or vanish abruptly at a leaf edge. Keep the ordinary lit surface visible when glow is disabled or unavailable.
-4. **Decide the scope of local lighting.** Bloom surrounds the bright source. A moving patch of amber on the faery’s palm, the underside of the bridge or the moss requires a separate lighting effect. Show these independently in the prototype.
-5. **Verify each backend.** Review desktop GL first, then Android on Cast1 and Cast2, WebGL 2 and Metal. Follow the [shader HOWTO](../howto/shaders.md) for any material interface. Confirm the implementation and engine edits with Will before coding.
-
-**Live comparisons** — Hold the camera, wall time and flight path fixed. Switch glow and local lighting independently. Vary halo radius, intensity, light count and bloom resolution. Record FPS over the same approach, occlusion and reappearance windows, with settings and captures. Check the busiest night view at twelve o’clock and bright daylight with glow off.
+Use the [Phase 3 review sequence and performance checks](2026-12-21-faery-garden-lighting.md) for matched captures.

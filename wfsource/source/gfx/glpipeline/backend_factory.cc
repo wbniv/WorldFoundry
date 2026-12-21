@@ -174,6 +174,9 @@ public:
     void SetPaintedSky(float hour, float relief, float stars) override
     { _backend.SetPaintedSky(hour, relief, stars); }
     void SetHemisphereFill(float strength) override { _backend.SetHemisphereFill(strength); }
+    void BeginLighting(const RBLighting& scene) override { Drain(); _backend.BeginLighting(scene); }
+    void ReleaseLighting() override { _backend.ReleaseLighting(); }
+    void ResolveLighting() override { Drain(); _backend.ResolveLighting(); }
     void SetSurfaceRelief(float scale) override { _surfaceRelief = scale; }
     void SetMaterialShader(const wfshader::Binding& shader) override
     {
@@ -238,7 +241,7 @@ public:
     void EndFrame() override
     {
         Drain(); _backend.EndFrame();
-        if (_state.shader.relief) SetMaterialShader({});
+        if (_state.shader.code != wfshader::STND) SetMaterialShader({});
         if (StaticMeshEndFrame())   // E3 per-frame reset; true = test hook asks for a simulated surface loss
             SimulateSurfaceLoss();
     }

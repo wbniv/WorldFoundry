@@ -118,11 +118,43 @@ def script(ix, fields):
         f"{setting('Water')} {L.WATER} mc!",
         f"{setting('Foliage')} {L.FOLIAGE} mc!",
     ]
-    for i in range(len(L.SITES)):
+    controls = [
+        ("Bloom", 1),
+        ("Bloom intensity", 65),
+        ("Bloom radius", 65),
+        ("Bloom threshold", 15),
+        ("Bloom softness", 50),
+        ("Bloom quality", 3),
+        ("Exposure", 100),
+        ("Scene bloom", 0),
+        ("Conserve energy", 0),
+        ("Lantern light", 1),
+        ("Lantern shadow", 1),
+        ("Baked light", 1),
+        ("Reflection", 1),
+        ("Emission", 100),
+        ("Lighting view", 0),
+    ]
+    for address, (label, default) in enumerate(controls, 580):
+        out.append(f"{setting(label, default)} {address} mc!")
+    out.append(f"{setting('Scene resolution', 0)} 599 mc!")
+    # Stone arch underside. The shadow volume is separate from camera occlusion.
+    for address, value in enumerate((3.5, 8, 2.85, 10.5, 10, 3.4), 530):
+        out.append(f"{value} {address} mc!")
+    out.append(f"1 {get('f')} - dup * 593 mc@ * 593 mc!")
+    out += [
+        f"{L.WATER} mc@ 592 mc@ * 592 mc!",
+        f"{get('sc')} .5 * mc-frac 6.283185 * 598 mc!",
+    ]
+    for i, (x, y, width, _) in enumerate(L.SITES):
         out.append(f"{get('count')} {i} > if 1 else 0 then {L.HOUSES + i} mc!")
         out.append(
             f"{get('f')} {n(0.28 + i * 0.049)} < if {L.HOUSES + i} mc@ {get('lit')} * else 0 then {L.WINDOWS + i} mc!"
         )
+        # One warm fixture outside the threshold, culled when its cottage is hidden.
+        for j, coord in enumerate((x, y - width * 0.43 - 1.15, 2.18)):
+            out.append(f"{n(coord)} {300 + 4 * i + j} mc!")
+        out.append(f"{L.WINDOWS + i} mc@ 593 mc@ * .038 * {303 + 4 * i} mc!")
     out += [
         ";",
         ": mc-tick",
@@ -135,6 +167,44 @@ def script(ix, fields):
     ]
     out.extend(f"{get('v')} {k + 2} = if mc-view{k} then" for k in range(len(L.REVIEW)))
     return "\n".join(out + [";", "mc-tick", ""])
+
+
+def lantern_round():
+    # Absolute time makes a seek, resumed dream and fresh load agree. Blend
+    # with the normal errand at both ends of the special minute.
+    # second, position, yaw (turns), wing lift
+    route = [
+        (0, -9, 3, 0.47, 0, 0),
+        (7, -8, 2, 1.2, 0.05, 0.85),
+        (16, 2, 5, 4.7, 0.14, 1),
+        (22, 6.6, 12, 2.1, -0.1, 0.86),
+        (26, 7, 9, 0.23, -0.25, 0.42),
+        (33, 7.4, 1, 0.35, -0.25, 0.58),
+        (38, 5, -2, 1, -0.45, 0.86),
+        (45, -5.21, 4.2, 3.25, -0.5, 0),
+        (49, -5.21, 4.2, 3.25, -0.5, 0),
+        (57, -9.5, 3.8, 5, -0.5, 0),
+        (60, -9.5, 3.8, 5, -0.5, 0),
+    ]
+    out = [
+        f"{get('now')} 64680 - {put('s')}",
+        f"{get('s')} -5 >= {get('s')} 65 < & {get('fly')} {get('jobs')} * * if",
+        f"{get('s')} 5 + 5 / mc-sm {get('s')} 60 - 5 / mc-sm - {put('w')}",
+    ]
+    for a, b in zip(route, route[1:]):
+        out += [
+            f"{get('s')} {b[0]} < if",
+            f"{get('s')} {a[0]} - {b[0] - a[0]} / mc-sm {put('u')}",
+        ]
+        for key, start, end in zip(("x", "y", "z", "yaw", "lift"), a[1:], b[1:]):
+            out.append(
+                f"{get('u')} {n(end - start)} * {n(start)} + {get(key)} - {get('w')} * {get(key)} + {put(key)}"
+            )
+        out.append("else")
+    # Hold the ledge during the blend back to the normal route.
+    for key, value in zip(("x", "y", "z", "yaw", "lift"), route[-1][1:]):
+        out.append(f"{value} {get(key)} - {get('w')} * {get(key)} + {put(key)}")
+    return out + ["then " * len(route)]
 
 
 def motion(ix):
@@ -152,7 +222,7 @@ def motion(ix):
         f"{get('f')} .65 * .35 + dup 556 mc! dup 557 mc! 558 mc!",
         f"{get('fly')} if {now} else 0 then {put('clock')}",
         f"{get('clock')} 120 mc-mod {put('phase')}",
-        f"{get('hr')} 17 >= {get('hr')} 6 < + if 1 else 0 then {get('lit')} * {L.PORCH} mc!",
+        f"{now} 64726 >= {get('hr')} 6 < + if 1 else 0 then {get('lit')} * {L.PORCH} mc!",
         f"{get('jobs')} {get('hr')} 8 >= * {get('hr')} 18 < * {L.LINEN} mc!",
         f"{now} 20 / sin-rev .6 * 7 + {ix['Boat']} mc-wx",
         f"{now} 4 / cos-rev .06 * {ix['Boat']} mc-wz",
@@ -223,6 +293,7 @@ def motion(ix):
         arc = 4.3 if i < 2 else arc
         out += [
             f"{get('lift')} {n(arc)} * {get('z')} + {put('z')}",
+            *(lantern_round() if i == 5 else []),
             f"{get('x')} {actor} mc-wx {get('y')} {actor} mc-wy {get('z')} {actor} mc-wz",
             f"{get('yaw')} {actor} mc-wc",
             f"{get('lift')} .052 * {actor} mc-wb",
@@ -247,8 +318,17 @@ def motion(ix):
                 f"{get('s')} -.17 * {prop} mc-wb else 0 {prop} mc-wb then",
             ]
         if i == 5:
-            out += [f"{get('clock')} 2 / sin-rev {get('lift')} * .067 * {prop} mc-wb"]
+            out += [
+                f"{get('clock')} 2 / sin-rev {get('lift')} * .067 * {put('s')}",
+                f"{get('s')} {prop} mc-wb",
+                # Match the lamp centre to the animated prop, including pendulum tilt.
+                f"{get('w')} {get('s')} sin-rev .52 * - {put('w')}",
+                f"{get('x')} {get('yaw')} cos-rev {get('w')} * + 595 mc!",
+                f"{get('y')} {get('yaw')} sin-rev {get('w')} * + 596 mc!",
+                f"{get('z')} 1.38 + {get('lift')} .18 * - {get('s')} cos-rev .52 * - 597 mc!",
+            ]
         out += ["then"]
+    out.append(f"589 mc@ {L.TOOL + 5} mc@ * 593 mc@ * .14 * 589 mc!")
     for i in range(8):
         out.append(
             f"{now} {5 + i % 3} / {n(i * 0.15)} + sin-rev .024 * {L.FOLIAGE} mc@ * {ix[f'Bell{i}']} mc-wb"

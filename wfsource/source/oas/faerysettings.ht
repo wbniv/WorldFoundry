@@ -26,6 +26,22 @@
     int32 Fireflies;               /* Minumum: 0 Maximum: 1 Default: 1 */
     int32 Water;               /* Minumum: 0 Maximum: 1 Default: 1 */
     int32 Foliage;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Bloom;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Bloomintensity;               /* Minumum: 0 Maximum: 200 Default: 65 */
+    int32 Bloomradius;               /* Minumum: 0 Maximum: 100 Default: 65 */
+    int32 Bloomthreshold;               /* Minumum: 0 Maximum: 200 Default: 15 */
+    int32 Bloomsoftness;               /* Minumum: 0 Maximum: 100 Default: 50 */
+    int32 Bloomquality;               /* Minumum: 1 Maximum: 4 Default: 3 */
+    int32 Exposure;               /* Minumum: 0 Maximum: 200 Default: 100 */
+    int32 Scenebloom;               /* Minumum: 0 Maximum: 1 Default: 0 */
+    int32 Conserveenergy;               /* Minumum: 0 Maximum: 1 Default: 0 */
+    int32 Lanternlight;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Lanternshadow;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Bakedlight;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Reflection;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Emission;               /* Minumum: 0 Maximum: 200 Default: 100 */
+    int32 Sceneresolution;               /* Minumum: 0 Maximum: 3 Default: 0 */
+    int32 Lightingview;               /* Minumum: 0 Maximum: 3 Default: 0 */
 	int32 Timeofday;               /* Minumum: 0 Maximum: 4 Default: 0 */
 	int32 Showframerate;               /* Minumum: 0 Maximum: 1 Default: 1 */
 	int32 Maximumsurfaceheight;               /* Minumum: 0 Maximum: 4320 Default: 0 */

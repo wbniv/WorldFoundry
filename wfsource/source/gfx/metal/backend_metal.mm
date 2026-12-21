@@ -51,6 +51,7 @@
 #include <gfx/metal/metal_offscreen.h>
 #include <math/matrix34.hp>
 
+#include <algorithm>
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
@@ -154,6 +155,9 @@ struct VertexOut {
     float  opacity;
     float4 palette_dark;
     float3 palette_light;
+#ifdef WF_SCENE
+    float3 sceneEye;
+#endif
 #ifdef WF_IMPASTO
     float3 paintEye;
     float3 paintNormal;
@@ -196,6 +200,9 @@ vertex VertexOut wf_vs(VertexIn v                  [[stage_in]],
     o.opacity  = v.opacity;
     o.palette_dark = v.palette_dark;
     o.palette_light = v.palette_light;
+#ifdef WF_SCENE
+    o.sceneEye = (u.mv * float4(v.pos,1.0)).xyz;
+#endif
 
     if (u.lighting != 0) {
         float3 N = normalize((u.mv * float4(v.normal, 0.0)).xyz);
@@ -313,7 +320,29 @@ float3 paintedSky(float2 baseUV, float3 pigment, constant Paint& paint,
 }
 #endif
 
+#ifdef WF_SCENE
+struct SceneParams {
+    float4x4 view;
+    float4 lamp, effect, bakeUV, water, boxMin, boxMax;
+    float4 fixtures[8];
+};
+struct SceneOut {
+    float4 color [[color(0)]];
+    float4 source [[color(1)]];
+};
+float visibility(float3 p, float3 ray, constant SceneParams& fx) {
+    if (fx.effect.y == 0.0) return 1.0;
+    float3 a=(fx.boxMin.xyz-p)/(ray+0.00001);
+    float3 b=(fx.boxMax.xyz-p)/(ray+0.00001);
+    float3 lo=min(a,b), hi=max(a,b);
+    return max(max(lo.x,lo.y),max(lo.z,0.01)) < min(min(hi.x,hi.y),min(hi.z,1.0)) ? 0.0 : 1.0;
+}
+fragment SceneOut wf_fs(VertexOut v                [[stage_in]],
+                      constant SceneParams& fx     [[buffer(3)]],
+                      texture2d<float> bakeMap     [[texture(2)]],
+#else
 fragment float4 wf_fs(VertexOut v                  [[stage_in]],
+#endif
                       constant Uniforms& u         [[buffer(1)]],
                       texture2d<float> tex         [[texture(0)]],
 #ifdef WF_PAINT
@@ -358,6 +387,10 @@ fragment float4 wf_fs(VertexOut v                  [[stage_in]],
     if (u.use_tex != 0) {
         float is_white = step(0.99, min(v.color.r, min(v.color.g, v.color.b)));
         float3 sample=tex.sample(smp,v.uv).rgb;
+#ifdef WF_SCENE
+        if (fx.water.w > 0.0 && (is_white > 0.5 || (u.use_tex & 2) != 0)
+            && tex.sample(smp,v.uv).a < 0.5) discard_fragment();
+#endif
 #ifdef WF_CUTOUT
         float hole_alpha=tex.sample(smp,v.uv).a;
 #endif
@@ -398,8 +431,86 @@ fragment float4 wf_fs(VertexOut v                  [[stage_in]],
     }
     c.a = u.use_tex == 4 ? v.opacity * tex.sample(smp,v.uv).r : v.opacity;
     if(u.use_tex == 4){c.rgb=v.color;if(c.a==0.0)discard_fragment();}
+#ifdef WF_SCENE
+    float3x3 inverseView=transpose(float3x3(fx.view[0].xyz,fx.view[1].xyz,fx.view[2].xyz));
+    float3 p=inverseView*(v.sceneEye-fx.view[3].xyz);
+    float3 ray=fx.lamp.xyz-p;
+    float d2=dot(ray,ray);
+    // Metal's framebuffer y coordinate increases downwards.
+    float3 normal=cross(dfdy(p),dfdx(p));
+    float incidence=max(0.0,dot(normal,ray)*rsqrt(max(1e-16,dot(normal,normal)*d2)));
+    float power=fx.lamp.w*incidence*visibility(p,ray,fx)*max(0.0,1.0-d2/49.0)/(0.65+d2);
+    float3 spill=float3(1.0,0.39,0.08)*power;
+    for(int i=0;i<int(fx.water.z);i++) {
+        float3 r=fx.fixtures[i].xyz-p;
+        float dist=dot(r,r);
+        float facing=max(0.0,dot(normal,r)*rsqrt(max(1e-16,dot(normal,normal)*dist)));
+        spill+=float3(1.0,0.47,0.13)*fx.fixtures[i].w*facing*max(0.0,1.0-dist/30.0)/(1.0+dist);
+    }
+    float3 streakColor=float3(0.0);
+    if(fx.water.x>0.0 && fx.lamp.w>0.0) {
+        float3 reflected=reflect(normalize(inverseView*v.sceneEye),float3(0,0,1));
+        float ripple=sin(18.0*p.y+fx.water.y+sin(p.x*3.7))+0.5*sin(41.0*p.y-fx.water.y);
+        float3 delta=normalize(ray)-reflected;
+        float streak=exp(-55.0*dot(delta.xy,delta.xy)-3.0*delta.z*delta.z);
+        streakColor=float3(1.0,0.39,0.055)*0.22*streak*max(0.0,ripple)*fx.water.x*fx.lamp.w*visibility(p,ray,fx);
+    }
+    float3 base=c.rgb*c.rgb;
+    if(fx.effect.z>0.0) base*=2.0*bakeMap.sample(smp,v.palette_dark.xy*fx.bakeUV.xy+fx.bakeUV.zw).rgb;
+    SceneOut result;
+    result.source=float4(base*fx.effect.x,c.a);
+    c.rgb=base+result.source.rgb+sqrt(base)*spill+streakColor;
+    if(fx.effect.w==3.0) c.rgb=spill;
+    result.color=c;
+    return result;
+#else
     return c;
+#endif
 }
+
+#ifdef WF_SCENE
+struct ScreenPoint { float4 pos [[position]]; float2 uv; };
+vertex ScreenPoint wf_screen(uint i [[vertex_id]]) {
+    ScreenPoint v;
+    v.uv=float2((i<<1)&2,i&2);
+    v.pos=float4(v.uv*float2(2,-2)+float2(-1,1),0,1);
+    return v;
+}
+constexpr sampler bloomSampler(filter::linear,address::clamp_to_edge);
+float3 prefilter(texture2d<float> src, float2 uv, float4 params) {
+    float3 c=src.sample(bloomSampler,uv).rgb;
+    if(params.w!=0.0) return c;
+    float peak=max(c.r,max(c.g,c.b));
+    float knee=max(0.0001,params.y);
+    float x=clamp(peak-params.x+knee,0.0,2.0*knee);
+    return c*max(x*x/(4.0*knee),peak-params.x)/max(peak,0.0001);
+}
+fragment float4 wf_down(ScreenPoint v [[stage_in]], texture2d<float> src [[texture(0)]],
+                        constant float4& params [[buffer(0)]]) {
+    float2 d=(0.5+params.z)/float2(src.get_width(),src.get_height());
+    float2 r=float2(d.x,-d.y);
+    return float4((prefilter(src,v.uv+d,params)+prefilter(src,v.uv-d,params)+
+                   prefilter(src,v.uv+r,params)+prefilter(src,v.uv-r,params))*0.25,1);
+}
+fragment float4 wf_combine(ScreenPoint v [[stage_in]], texture2d<float> src [[texture(0)]],
+                           texture2d<float> tight [[texture(1)]], texture2d<float> mid [[texture(2)]],
+                           texture2d<float> broad [[texture(3)]], texture2d<float> wide [[texture(4)]],
+                           constant float4* params [[buffer(0)]]) {
+    int count=int(params[0].w);
+    int debugView=int(params[1].x);
+    float3 halo=count>0 ? tight.sample(bloomSampler,v.uv).rgb : float3(0);
+    if(count>1) halo=mix(halo,mid.sample(bloomSampler,v.uv).rgb,0.65);
+    if(count>2) halo=mix(halo,broad.sample(bloomSampler,v.uv).rgb,0.55);
+    if(count>3) halo=mix(halo,wide.sample(bloomSampler,v.uv).rgb,0.45);
+    float3 base=src.sample(bloomSampler,v.uv).rgb;
+    float3 rgb=base*(1.0-params[0].z)+halo*params[0].x;
+    if(debugView==1 || debugView==3) rgb=base;
+    if(debugView==2) rgb=halo;
+    rgb*=params[0].y;
+    float3 over=max(rgb-0.8,float3(0));
+    return float4(sqrt(min(rgb,float3(0.8))+over/(1.0+5.0*over)),1);
+}
+#endif
 )MSL";
 
 struct Vert
@@ -803,15 +914,105 @@ public:
 
     // Phase 2C: MetalView's CADisplayLink callback calls SetCurrentEncoder
     // with the frame's MTLRenderCommandEncoder before invoking the engine
-    // frame loop, then ClearCurrentEncoder after EndFrame.
-    void SetCurrentEncoder(id<MTLRenderCommandEncoder> encoder)
+    // frame loop, then EndEncoding after EndFrame.
+    void SetCurrentEncoder(id<MTLRenderCommandEncoder> encoder, id<MTLCommandBuffer> cmd,
+                           MTLRenderPassDescriptor* pass)
     {
         _encoder = encoder;
+        _frameCommand = cmd;
+        _framePass = pass;
     }
 
-    void ClearCurrentEncoder()
+    void EndEncoding()
     {
+        [_encoder endEncoding];
         _encoder = nil;
+        _frameCommand = nil;
+        _framePass = nil;
+        _sceneActive = false;
+    }
+
+    void BeginLighting(const RBLighting& fx) override
+    {
+        if (!_encoder || !fx.levels || _sceneFailed || RBStyleShadingActive(_style)) return;
+        if (!fx.debug && !fx.baked && !fx.intensity && !fx.light[3] && !fx.power &&
+            !fx.fixtureCount && fx.exposure == 1.f) return;
+        Flush();
+        const NSUInteger divisor = std::max(1,std::min(3,fx.divisor));
+        const NSUInteger w = std::max<NSUInteger>(1,NSUInteger(sFrameViewport.width)/divisor);
+        const NSUInteger h = std::max<NSUInteger>(1,NSUInteger(sFrameViewport.height)/divisor);
+        const int levels = std::max(1,std::min(4,fx.levels));
+        if (!PrepareScenePipelines() || !PrepareTargets(w,h,levels)) {
+            _sceneFailed = true;
+            NSLog(@"wf_game: Metal lighting unavailable, using ordinary materials");
+            return;
+        }
+        _fx = fx;
+        _originalViewport = sFrameViewport;
+        MTLRenderPassDescriptor* rp = [MTLRenderPassDescriptor renderPassDescriptor];
+        for (int i=0;i<2;i++) {
+            rp.colorAttachments[i].texture = _targets[i];
+            rp.colorAttachments[i].loadAction = MTLLoadActionClear;
+            rp.colorAttachments[i].clearColor = i ? MTLClearColorMake(0,0,0,0) : sClearColor;
+            rp.colorAttachments[i].storeAction = MTLStoreActionStore;
+        }
+        rp.depthAttachment.texture = _targets[2];
+        rp.depthAttachment.loadAction = MTLLoadActionClear;
+        rp.depthAttachment.clearDepth = 1;
+        rp.depthAttachment.storeAction = MTLStoreActionDontCare;
+        [_encoder endEncoding];
+        _encoder = [_frameCommand renderCommandEncoderWithDescriptor:rp];
+        sFrameViewport = MTLViewport{0,0,double(w),double(h),0,1};
+        _sceneActive = true;
+    }
+
+    void ResolveLighting() override
+    {
+        if (!_sceneActive) return;
+        Flush();
+        [_encoder endEncoding];
+        _sceneActive = false;
+        sFrameViewport = _originalViewport;
+        const int count = (_fx.intensity>0 || _fx.debug==2) ? _levels : 0;
+        id<MTLTexture> input = _targets[_fx.sceneBloom ? 0 : 1];
+        for (int i=0;i<count;++i) {
+            MTLRenderPassDescriptor* rp = [MTLRenderPassDescriptor renderPassDescriptor];
+            rp.colorAttachments[0].texture = _targets[3+i];
+            rp.colorAttachments[0].loadAction = MTLLoadActionDontCare;
+            rp.colorAttachments[0].storeAction = MTLStoreActionStore;
+            _encoder = [_frameCommand renderCommandEncoderWithDescriptor:rp];
+            [_encoder setRenderPipelineState:_downsample];
+            simd::float4 params{_fx.threshold,_fx.knee*_fx.threshold,
+                                _fx.radius*(_fx.divisor>1 ? .55f : 1.f),float(i)};
+            [_encoder setFragmentBytes:&params length:sizeof(params) atIndex:0];
+            [_encoder setFragmentTexture:input atIndex:0];
+            [_encoder drawPrimitives:MTLPrimitiveTypeTriangle vertexStart:0 vertexCount:3];
+            [_encoder endEncoding];
+            input = _targets[3+i];
+        }
+        // Keep this encoder live for the native-resolution HUD and the frame owner.
+        _encoder = [_frameCommand renderCommandEncoderWithDescriptor:_framePass];
+        [_encoder setViewport:sFrameViewport];
+        [_encoder setRenderPipelineState:_combine];
+        const float weight = _fx.conserve ? std::min(1.f,_fx.intensity) : _fx.intensity;
+        const simd::float4 params[] = {{weight,_fx.exposure,_fx.conserve ? weight : 0.f,float(count)},
+                                       {float(_fx.debug),0,0,0}};
+        [_encoder setFragmentBytes:params length:sizeof(params) atIndex:0];
+        [_encoder setFragmentTexture:_targets[_fx.debug==1 ? 1 : 0] atIndex:0];
+        for(int i=0;i<4;i++)
+            [_encoder setFragmentTexture:_targets[3+std::min(i,_levels-1)] atIndex:1+i];
+        [_encoder drawPrimitives:MTLPrimitiveTypeTriangle vertexStart:0 vertexCount:3];
+    }
+
+    void ReleaseLighting() override
+    {
+        for (auto& target : _targets) {
+#if !__has_feature(objc_arc)
+            [target release];
+#endif
+            target = nil;
+        }
+        _levels = 0;
     }
 
     // ---- textures (Phase 3, D4/O3) -----------------------------------------
@@ -893,6 +1094,109 @@ public:
 
 private:
     friend struct OffscreenTarget;
+
+    id<MTLCommandBuffer> _frameCommand = nil;
+    MTLRenderPassDescriptor* _framePass = nil;
+    MTLViewport _originalViewport = {};
+    RBLighting _fx;
+    bool _sceneActive = false, _sceneFailed = false;
+    int _levels = 0;
+    id<MTLTexture> _targets[7] = {}; // colour, emission, depth, up to four blur levels
+    id<MTLRenderPipelineState> _sceneOpaque = nil, _sceneBlend = nil;
+    id<MTLRenderPipelineState> _downsample = nil, _combine = nil;
+
+    bool PrepareTargets(NSUInteger width, NSUInteger height, int levels)
+    {
+        if (_levels==levels && _targets[0].width==width && _targets[0].height==height)
+            return true;
+        ReleaseLighting();
+        for (int i=0;i<3+levels;++i) {
+            const bool depth = i==2;
+            const int shift = std::max(0,i-2);
+            MTLTextureDescriptor* td = [MTLTextureDescriptor
+                texture2DDescriptorWithPixelFormat:(depth ? kDepthFormat : MTLPixelFormatRGBA16Float)
+                width:std::max<NSUInteger>(1,width>>shift) height:std::max<NSUInteger>(1,height>>shift)
+                mipmapped:NO];
+            td.usage = depth ? MTLTextureUsageRenderTarget : (MTLTextureUsageRenderTarget|MTLTextureUsageShaderRead);
+            td.storageMode = MTLStorageModePrivate;
+            _targets[i] = [_device newTextureWithDescriptor:td];
+            if (!_targets[i]) {
+                ReleaseLighting();
+                return false;
+            }
+        }
+        _levels = levels;
+        return true;
+    }
+
+    bool PrepareScenePipelines()
+    {
+        if (_combine) return true;
+        NSError* err = nil;
+        MTLCompileOptions* opt = [[MTLCompileOptions alloc] init];
+        opt.preprocessorMacros = @{@"WF_SCENE": @1, @"WF_INDEXED_PALETTE": @1};
+        id<MTLLibrary> lib = [_device newLibraryWithSource:[NSString stringWithUTF8String:kMSL]
+                                                   options:opt error:&err];
+        auto make = [&](NSString* vertex, NSString* fragment, bool scene, bool blend, bool combine) {
+            MTLRenderPipelineDescriptor* pd = [[MTLRenderPipelineDescriptor alloc] init];
+            id<MTLFunction> vs = [lib newFunctionWithName:vertex];
+            id<MTLFunction> fs = [lib newFunctionWithName:fragment];
+            pd.vertexFunction = vs;
+            pd.fragmentFunction = fs;
+            if (scene) pd.vertexDescriptor = _vertexDescriptor;
+            if (scene || combine) pd.depthAttachmentPixelFormat = kDepthFormat;
+            for (int i=0;i<(scene ? 2 : 1);++i) {
+                auto attachment = pd.colorAttachments[i];
+                attachment.pixelFormat = combine ? MTLPixelFormatBGRA8Unorm : MTLPixelFormatRGBA16Float;
+                if (blend) {
+                    attachment.blendingEnabled = YES;
+                    attachment.sourceRGBBlendFactor = MTLBlendFactorSourceAlpha;
+                    attachment.destinationRGBBlendFactor = MTLBlendFactorOneMinusSourceAlpha;
+                    attachment.destinationAlphaBlendFactor = MTLBlendFactorOneMinusSourceAlpha;
+                }
+            }
+            id<MTLRenderPipelineState> state = vs && fs
+                ? [_device newRenderPipelineStateWithDescriptor:pd error:&err] : nil;
+#if !__has_feature(objc_arc)
+            [vs release]; [fs release]; [pd release];
+#endif
+            return state;
+        };
+        if (lib) _sceneOpaque = make(@"wf_vs",@"wf_fs",true,false,false);
+        if (_sceneOpaque) _sceneBlend = make(@"wf_vs",@"wf_fs",true,true,false);
+        if (_sceneBlend) _downsample = make(@"wf_screen",@"wf_down",false,false,false);
+        if (_downsample) _combine = make(@"wf_screen",@"wf_combine",false,false,true);
+#if !__has_feature(objc_arc)
+        [lib release]; [opt release];
+#endif
+        if (!_combine) NSLog(@"wf_game: lighting pipeline failed: %@",err);
+        return _combine != nil;
+    }
+
+    void BindScene()
+    {
+        const bool translucent = _bitmapPass || _opacity < 1.f;
+        [_encoder setRenderPipelineState:(translucent ? _sceneBlend : _sceneOpaque)];
+        RBTextureHandle map = _fx.baked && _shader.code==wfshader::LMAP && _shader.relief
+            ? _shader.relief->GetTextureHandle() : nullptr;
+        struct SceneParams {
+            simd::float4x4 view;
+            simd::float4 lamp, effect, bakeUV, water, boxMin, boxMax, fixtures[8];
+        } params = {};
+        params.view = Float16ToSimd(_textView);
+        std::memcpy(&params.lamp,_fx.light,sizeof(_fx.light));
+        params.effect = simd::float4{_shader.code==wfshader::EMIS ? _shader.strength*_fx.power : 0.f,
+                                     _fx.shadow ? 1.f : 0.f,map ? 1.f : 0.f,float(_fx.debug)};
+        params.bakeUV = simd::float4{_shader.scaleU,_shader.scaleV,_shader.offsetU,_shader.offsetV};
+        params.water = simd::float4{_shader.code==wfshader::WATR ? _fx.reflection : 0.f,
+                                    _fx.phase,float(_fx.fixtureCount),_alphaCutout && !_bitmapPass ? 1.f : 0.f};
+        std::memcpy(&params.boxMin,_fx.blockerMin,sizeof(_fx.blockerMin));
+        std::memcpy(&params.boxMax,_fx.blockerMax,sizeof(_fx.blockerMax));
+        std::memcpy(params.fixtures,_fx.fixtures,sizeof(_fx.fixtures));
+        [_encoder setFragmentBytes:&params length:sizeof(params) atIndex:3];
+        [_encoder setFragmentTexture:(map ? HandleToTex(map) : _whiteTexture) atIndex:2];
+        if (!_indexedPaletteEnabled) [_encoder setFragmentTexture:_whiteTexture atIndex:1];
+    }
 
     id<MTLDevice>              _device          = nil;
     id<MTLCommandQueue>        _queue           = nil;
@@ -983,6 +1287,10 @@ private:
             dst.paletteLight[i]=float((_paletteLight>>shift)&255)/255.f;
         }
         dst.paletteDark[3]=_paletteEnabled ? 1.f : 0.f;
+        if (!_paletteEnabled && _sceneActive) {
+            dst.paletteDark[0]=float(v.uv2 & 65535)/65535.f;
+            dst.paletteDark[1]=float(v.uv2 >> 16)/65535.f;
+        }
     }
 
     void LazyInit()
@@ -1362,11 +1670,12 @@ private:
             return;
         }
 
+        if (!_sceneActive && _indexedPaletteEnabled && !EnsureIndexedPipelines()) std::abort();
         // SetStyleShading flushes whenever activity changes, so one batch has one program.
         const bool styled = RBStyleShadingActive(_style) || (u.lighting && u.hemisphere.w > 0.f);
-        if (_indexedPaletteEnabled && !EnsureIndexedPipelines()) std::abort();
-        // Text and images have their own alpha; an untextured batch has no holes.
-        if (id<MTLRenderPipelineState> paint = BindPaint(u)) {
+        if (_sceneActive) {
+            BindScene();
+        } else if (id<MTLRenderPipelineState> paint = BindPaint(u)) {
             [_encoder setRenderPipelineState:paint];
         } else if (_alphaCutout && !_bitmapPass && u.use_tex != 0) {
             id<MTLRenderPipelineState> cutout = CutoutPipeline(_indexedPaletteEnabled, styled, _opacity < 1.0f);
@@ -1564,7 +1873,7 @@ bool BeginFrame(int width, int height)
     [sOffscreen.enc setViewport:vp];
     ApplyAuthoredViewport(sOffscreen.enc, (NSUInteger)width, (NSUInteger)height);
 
-    sMetalBackend.SetCurrentEncoder(sOffscreen.enc);
+    sMetalBackend.SetCurrentEncoder(sOffscreen.enc, sOffscreen.cmd, rp);
     return true;
 }
 
@@ -1572,8 +1881,7 @@ void EndFrame()
 {
     if (!sOffscreen.enc) return;
 
-    [sOffscreen.enc endEncoding];
-    sMetalBackend.ClearCurrentEncoder();
+    sMetalBackend.EndEncoding();
 
     // Managed storage: the GPU-side copy must be synchronised before the CPU
     // can see it. Without this blit the readback returns the cleared texture on
@@ -1670,7 +1978,7 @@ bool BeginFrameToLayer(void* caMetalLayer, int width, int height)
     [sOffscreen.enc setViewport:vp];
     ApplyAuthoredViewport(sOffscreen.enc, (NSUInteger)width, (NSUInteger)height);
 
-    sMetalBackend.SetCurrentEncoder(sOffscreen.enc);
+    sMetalBackend.SetCurrentEncoder(sOffscreen.enc, sOffscreen.cmd, rp);
     return true;
 }
 
@@ -1678,8 +1986,7 @@ void EndFrameToLayer()
 {
     if (!sOffscreen.enc) { wfloading::swapped(false); return; }
 
-    [sOffscreen.enc endEncoding];
-    sMetalBackend.ClearCurrentEncoder();
+    sMetalBackend.EndEncoding();
 
     // Copy the drawable into the offscreen colour texture so --capture-frame
     // can read it. NOT a direct getBytes on the drawable: a CAMetalLayer
@@ -1831,15 +2138,14 @@ bool BeginFrameToLayer(void* caMetalLayer, int /*width*/, int /*height*/)
     [sIosEnc setViewport:vp];
     ApplyAuthoredViewport(sIosEnc, w, h);
 
-    sMetalBackend.SetCurrentEncoder(sIosEnc);
+    sMetalBackend.SetCurrentEncoder(sIosEnc, sIosCmd, rp);
     return true;
 }
 
 void EndFrameToLayer()
 {
     if (!sIosEnc) { wfloading::swapped(false); return; }
-    [sIosEnc endEncoding];
-    sMetalBackend.ClearCurrentEncoder();
+    sMetalBackend.EndEncoding();
     [sIosCmd presentDrawable:sIosDrawable];
     [sIosCmd commit];
     // The backend reuses one vertex buffer per frame (see Flush), so the GPU

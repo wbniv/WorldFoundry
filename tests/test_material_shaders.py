@@ -144,3 +144,83 @@ def test_sky_requires_prelit_and_keeps_pigment_at_zero_relief(decoder):
     for flags, alpha in [(2, 1), (6, .6), (6 | 16, 1)]:
         with pytest.raises(ValueError):
             sh.encode([(sky, flags, 'blue.tga', alpha)], chunk, 'dome')
+
+
+def test_emission_and_lightmap_slots(decoder):
+    lamp = {'wf_shader': 'EMIS', 'wf_ESTR': 4.25}
+    bake = {'wf_shader': 'LMAP', 'wf_lightmap': 'irradiance.tga'}
+    data = sh.encode([(lamp, 4, '', 1), (bake, 2, 'base.tga', 1)], chunk, 'study')[8:]
+    assert read(data, 2)[0] == lamp
+    assert read(data, 2)[1]['wf_lightmap'] == 'irradiance.tga'
+    for incompatible in (4, 16, 32, 64, 128):
+        with pytest.raises(ValueError, match='LMAP requires'):
+            sh.encode([(bake, 2 | incompatible, 'base.tga', 1)], chunk, 'study')
+    result = decoder(data, 2)
+    assert result.returncode == 0 and b'irradiance.tga' in result.stdout
+    for bad in (b'', chunk('ESTR', struct.pack('<I', 16 * 65536 + 1)),
+                chunk('ESTR', bytes(4)) * 2, chunk('XXXX', bytes(4))):
+        record = chunk('EMIS', bad)
+        assert decoder(record, 1).returncode != 0
+        with pytest.raises(ValueError):
+            read(record, 1)
+
+
+def test_blender_uv2_seam_and_round_trip(tmp_path):
+    import shutil
+
+    if not shutil.which("blender"):
+        pytest.skip("Requires Blender")
+    check = tmp_path / "seam.py"
+    check.write_text(r"""
+import bpy
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(sys.argv[-1]) / 'wftools/wf_blender'))
+# Only the operator code uses the schema extension. Mesh I/O is pure Python.
+import types
+sys.modules['wf_core'] = types.ModuleType('wf_core')
+import export_level as wf
+
+mesh = bpy.data.meshes.new('panel')
+mesh.from_pydata([(0,0,0),(1,0,0),(1,1,0),(0,1,0)], [], [(0,1,2),(0,2,3)])
+mesh.update()
+obj = bpy.data.objects.new('panel', mesh)
+mat = bpy.data.materials.new('stone')
+mat.use_nodes = True
+nodes = mat.node_tree.nodes
+tex = nodes.new('ShaderNodeTexImage')
+tex.image = bpy.data.images.new('stone.tga',16,16)
+tex.image.filepath = '/tmp/stone.tga'
+mat.node_tree.links.new(tex.outputs['Color'], nodes.get('Principled BSDF').inputs['Base Color'])
+mat['wf_shader'] = 'LMAP'
+mat['wf_lightmap'] = 'test.tga'
+mesh.materials.append(mat)
+uv = mesh.uv_layers.new(name='Base')
+for loop in mesh.loops:
+    uv.data[loop.index].uv = mesh.vertices[loop.vertex_index].co.xy
+try:
+    wf._encode_mesh_iff(obj, 'missing.iff')
+except ValueError as exc:
+    assert 'second UV' in str(exc), exc
+else:
+    raise AssertionError('missing UV2 accepted')
+light = mesh.uv_layers.new(name='Bounced')
+mesh.uv_layers.active_index = 1
+for value,loop in zip(((.1,.1),(.4,.1),(.4,.4),(.6,.6),(.9,.9),(.6,.9)),light.data,strict=True):
+    loop.uv=value
+dest = Path(__file__).with_suffix('.iff')
+dest.write_bytes(wf._encode_mesh_iff(obj,str(dest)))
+verts,faces,uvs,_,mats = wf._load_mesh_iff(str(dest))
+assert len(verts)==6 and len(faces)==2
+assert mats[0]['shader']['wf_lightmap']=='test.tga'
+assert len(set(uvs))==4 and len(set(mats[0]['uv2']))==6
+light.data[3].uv = (1.25, .5)
+try:
+    wf._encode_mesh_iff(obj,'range.iff')
+except ValueError as exc:
+    assert 'UV2 outside' in str(exc), exc
+else:
+    raise AssertionError('UV2 outside atlas accepted')
+""")
+    subprocess.run(['blender', '-b', '--factory-startup', '-t', '2', '--python-exit-code', '1',
+                    '-P', check, '--', ROOT], cwd=tmp_path, check=True, timeout=120)

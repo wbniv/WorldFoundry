@@ -113,6 +113,32 @@ WF_WALL_CLOCK=10:08:00@1 bash wflevels/midnight_painters/run.sh \
 
 The experiment derives slopes and a gloss mask from the pigment image. The shading changes inside each silhouette. A gap between straw pieces, a hard outline or a mismatched stroke scale needs mesh or UV work. Colour-derived ridges can also misread a dark painted mark as a depression. For deliberate control, author a separate height field.
 
+## Author lighting in Blender
+
+Select a mesh, then open **Material Properties → World Foundry Shader**. Assign a separate material slot to the faces that emit or receive the effect. The built-in controls are stored as material properties. A Principled BSDF emission value alone will not opt into World Foundry bloom.
+
+| Blender choice | Authoring steps | Engine behaviour |
+|---|---|---|
+| Standard | Keep the dial, cage bars, leaves and other ordinary surfaces here. | The surface can cover a light without emitting its own halo. |
+| Emission · `EMIS` | Assign the flame faces. Set **Emission power** from 0 to 16. The garden flame uses 4 and the hour petals use 0.9. | The base colour supplies the hue. Power is stored in `ESTR`. The scene decides how far it spreads. |
+| Lightmap · `LMAP` | Use an opaque lit diffuse texture, and enter the irradiance TGA filename. In **Object Data Properties → UV Maps**, keep the diffuse coordinates first and add a second layer for the bake. | The exporter splits vertices at seams in either map. The second set is stored as two normalized 16-bit components per vertex in `UV2 ` (fourth byte is a space). |
+| Water reflection · `WATR` | Assign only the horizontal water faces. Use a normal pond texture for their base colour. | The moving light produces a broken reflection while the water and reflection controls are on. |
+
+**Unwrap UV2** with non-overlapping islands inside the unit square. Leave space for edge dilation. UV1 may reuse a patch of bark or stone across many faces. UV2 should give each lit face a distinct patch of illumination. The exporter validates the layer count and range. Inspect overlaps in Blender before baking. The shader panel lists both UV layer names and warns when the irradiance file field is empty or a second map is missing. Layer order controls export even when the second layer is selected for editing. On import the second layer is named **Lightmap**. Keep cutout, prelit, palette and modulated faces in separate material slots. Each slot selects one shader, so a lightmap cannot be combined with Impasto on the same slot.
+
+[Compare the same daylight view with the bake switched off and on](../diagnostics/faery-garden-2026-12-21/README.md#what-uv2-changes).
+
+**Rebake the garden** after moving the banks, bridge, oak or bench. From the checkout root run the following commands.
+
+```sh
+blender -b -t 4 --python-exit-code 1 -P wflevels/faery_garden/lightmaps.py
+bash scripts/clocks-levels.sh update faery_garden
+```
+
+The bake stores linear RGB with 0.5 as the neutral multiplier, a padded 1024 × 512 atlas, and a JSON record of the geometry and image hashes. The regular build checks those hashes and packages the texture. Optional houses, faeries and moving props stay outside this bake.
+
+Use **Lighting view** in Færy Garden to inspect 0 final, 1 emission, 2 filtered bloom or 3 local lighting. Set **Scene bloom** off to isolate authored emitters. Change **Exposure** separately from **Bloom intensity** and **Bloom radius**. The material slots require a level that enables the scene pass. Færy Garden is the first registered level. The [lighting review](../diagnostics/faery-garden-2026-12-21/README.md) shows the resulting desktop views.
+
 ## Read a material by FOURCC
 
 The [implementation plan](../plans/2026-12-20-material-shaders.md) uses a FOURCC, a four-byte ASCII code, to identify a shader and each of its inputs. The unscoped diagnostic above replaces the general GL program. The scoped command below targets the impasto program.

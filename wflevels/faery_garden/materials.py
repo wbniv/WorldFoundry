@@ -47,6 +47,12 @@ PALETTE = {
 def make():
     from PIL import Image
 
+    with Image.open(HERE / "textures/irradiance.png") as lightmap:
+        if lightmap.size != (1024, 512):
+            raise ValueError("Invalid garden lightmap size")
+        lightmap.convert("RGB").transpose(Image.Transpose.FLIP_TOP_BOTTOM).save(
+            HERE / "irradiance.tga"
+        )
     for name, size in [
         ("textures/garden.png", (1024, 1024)),
         ("textures/haze.png", (1024, 256)),

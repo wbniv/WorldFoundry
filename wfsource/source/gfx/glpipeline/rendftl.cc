@@ -68,6 +68,10 @@ RenderObject3D::RenderPoly3DFlatTextureLit(Primitive* primitive)
         v[i].r = poly.r0 / 255.0f;
         v[i].g = poly.g0 / 255.0f;
         v[i].b = poly.b0 / 255.0f;
+        if (_lightUV) {
+            const auto& face = *globalRendererVariables.currentRenderFace;
+            v[i].uv2 = _lightUV[i==0 ? face.v1Index : i==1 ? face.v2Index : face.v3Index];
+        }
         CalcUV(poly.tpage, uArr[i], vArr[i], *poly.pPixelMap, v[i].u, v[i].v);
     }
 

@@ -376,6 +376,20 @@ class WF_PT_material_shader(bpy.types.Panel):
     def draw(self, context):
         mat = context.material
         self.layout.prop(mat, 'wf_shader_picker')
+        if mat.get('wf_shader') == 'EMIS':
+            self.layout.prop(mat, 'wf_ESTR')
+        if mat.get('wf_shader') == 'LMAP':
+            self.layout.prop(mat, 'wf_lightmap')
+            if not mat.get('wf_lightmap'):
+                self.layout.label(text="Irradiance texture required", icon='ERROR')
+            obj = context.object
+            if obj and obj.type == 'MESH':
+                layers = obj.data.uv_layers
+                if len(layers) < 2:
+                    self.layout.label(text="Add a second UV map for lighting", icon='ERROR')
+                else:
+                    self.layout.label(text=f"UV1 · Base · {layers[0].name}")
+                    self.layout.label(text=f"UV2 · Lightmap · {layers[1].name}")
         if mat.get('wf_shader') in ('IMPA', 'SKYI'):
             self.layout.prop(mat, 'wf_relief')
             if not mat.get('wf_relief'):
@@ -396,6 +410,13 @@ def register():
         name="Shader", items=[(k, v, k) for k, v in shaders.SHADERS.items()],
         get=lambda mat: _CODES.index(mat.get('wf_shader', 'STND')),
         set=lambda mat, i: mat.__setitem__('wf_shader', _CODES[i]))
+    material.wf_ESTR = bpy.props.FloatProperty(
+        name="Emission power", min=0, max=16, default=1,
+        get=lambda mat: float(mat.get('wf_ESTR', 1)),
+        set=lambda mat, v: mat.__setitem__('wf_ESTR', v))
+    material.wf_lightmap = bpy.props.StringProperty(
+        name="Irradiance map", get=lambda mat: mat.get("wf_lightmap", ""),
+        set=lambda mat, name: mat.__setitem__("wf_lightmap", name))
     material.wf_relief = bpy.props.StringProperty(
         name="Relief filename", get=lambda mat: mat.get("wf_relief", ""),
         set=lambda mat, name: mat.__setitem__("wf_relief", name))
@@ -413,7 +434,7 @@ def register():
 
 
 def unregister():
-    for prop in ['wf_shader_picker', 'wf_relief'] + ['wf_' + code for code in shaders.CONTROLS]:
+    for prop in ['wf_shader_picker', 'wf_relief', 'wf_lightmap', 'wf_ESTR'] + ['wf_' + code for code in shaders.CONTROLS]:
         delattr(bpy.types.Material, prop)
     for cls in reversed(_CLASSES):
         bpy.utils.unregister_class(cls)

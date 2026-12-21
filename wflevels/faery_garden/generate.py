@@ -13,6 +13,7 @@ ROOT = HERE.parents[1]
 OAS = ROOT / "wfsource/source/oas"
 sys.path[:0] = [str(ROOT / "wftools"), str(HERE)]
 import layout as L  # noqa: E402
+import lightmaps  # noqa: E402
 import timeline as tl  # noqa: E402
 import director  # noqa: E402
 from scene import build  # noqa: E402
@@ -36,6 +37,9 @@ def solid(key):
     rgb = PALETTE[key.lstrip("+")]
     bsdf.inputs["Base Color"].default_value = tuple(c / 255 for c in rgb) + (1.0,)
     mat["wf_prelit"] = key.startswith("+")
+    if key in ("+sun", "+blush"):
+        mat["wf_shader"] = "EMIS"
+        mat["wf_ESTR"] = 4.0 if key == "+sun" else 0.9
     return mat
 
 
@@ -155,7 +159,17 @@ paint.node_tree.nodes.get("Principled BSDF").inputs["Base Color"].default_value 
     1,
 )
 paint["wf_prelit"] = paint["wf_baked_vertex_color"] = paint["wf_double_sided"] = True
+baked = fabric.copy()
+baked.name = "Static diffuse"
+baked["wf_shader"] = "LMAP"
+baked["wf_lightmap"] = "irradiance.tga"
+materials["receiver"] = baked
+water = fabric.copy()
+water.name = "Rippled water"
+water["wf_shader"] = "WATR"
+materials["water"] = water
 scene = build()
+charts = lightmaps.verified(scene)
 for name, (m, at, cell) in scene.models.items():
     mesh = bpy.data.meshes.new(name)
     mesh.from_pydata(m.vertices, [], m.faces)
@@ -186,6 +200,13 @@ for name, (m, at, cell) in scene.models.items():
         mesh.materials.append(materials[key])
         actor(name, "platform", at, mesh, **{"Visibility Mailbox": cell})
         continue
+    if name in charts:
+        layer = mesh.uv_layers.new(name="Lightmap", do_init=False)
+        for index, coords in charts[name].items():
+            for j, pair in zip(mesh.polygons[index].loop_indices, coords, strict=True):
+                layer.data[j].uv = pair
+        mesh.uv_layers.active_index = 0
+        uv = mesh.uv_layers[0]
     slots = {}
     for poly, key in zip(mesh.polygons, m.colors, strict=True):
         if key in TILES:
@@ -195,7 +216,13 @@ for name, (m, at, cell) in scene.models.items():
                     (TILES.index(key) % 2) * 0.5 + 0.01 + 0.48 * u,
                     (TILES.index(key) // 2) * 0.5 + 0.01 + 0.48 * v,
                 )
-            key = TILES[0]
+            key = (
+                "water"
+                if key == "pond"
+                else "receiver"
+                if poly.index in charts.get(name, {})
+                else TILES[0]
+            )
         if key not in slots:
             if key not in materials:
                 materials[key] = solid(key)

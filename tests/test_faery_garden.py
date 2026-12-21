@@ -144,6 +144,31 @@ def check_director(tmp_path, monkeypatch):
             for i in range(6):
                 assert cell(layout.RESIDENT + i) == (i < count)
                 assert cell(layout.TOOL + i) == (i < count)
+        for divisor in (3, 2, 1, 0):
+            set_field("Scene resolution", divisor)
+            sample(17, 58, 26)
+            assert cell(599) == divisor
+        for key, idx in [
+            ("Bloom", 580),
+            ("Lantern shadow", 590),
+            ("Baked light", 591),
+            ("Reflection", 592),
+        ]:
+            for value in (0, 1):
+                set_field(key, value)
+                sample(17, 58, 26)
+                assert cell(idx) == value
+        for sec, lit in [(47, 1), (45, 0), (26, 0), (46, 1)]:
+            p = sample(17, 58, sec)
+            assert cell(layout.PORCH) == lit
+            assert cell(589) > 0
+            if sec == 26:
+                assert p["Faery5", "Y_POS"] == pytest.approx(9)
+                assert cell(597) < 1.5
+        set_field("Residents", 5)
+        sample(17, 58, 47)
+        assert cell(layout.PORCH) == 1 and cell(589) == 0
+        set_field("Residents", 6)
         for sec in [45, 46, 47, 78]:
             p = sample(9, 6 + sec // 60, sec % 60)
             assert p["Faery0", "X_POS"] + 0.58 == pytest.approx(
@@ -200,3 +225,39 @@ def test_faery_scene():
             assert len(poses) == 6
             assert all(m.faces == base.faces for m in poses)
             assert len({tuple(m.vertices) for m in poses}) >= 3
+
+
+def test_garden_uv2_atlas():
+    with patch.dict(sys.modules), patch.object(sys, "path", list(sys.path)):
+        scene, lightmaps, materials = level_modules.load(
+            "faery_garden", "scene", "lightmaps", "materials"
+        )
+        sys.modules["materials"] = materials
+        garden = scene.build()
+        atlas = lightmaps.verified(garden)
+        record = json.loads(lightmaps.FILE.with_suffix(".json").read_text())
+        assert list(lightmaps.SIZE) == record["size"]
+        assert lightmaps.SAMPLES == record["samples"]
+        cells = set()
+        for name, faces in atlas.items():
+            mesh = garden.models[name][0]
+            expected = {
+                i for i, key in enumerate(mesh.colors)
+                if key in materials.TILES and key != "pond"
+            }
+            assert set(faces) == expected
+            for triangle in faces.values():
+                # Each triangle fits a separate tile, with room to dilate two texels.
+                pixels = [(u * lightmaps.SIZE[0], v * lightmaps.SIZE[1]) for u, v in triangle]
+                assert len(set(pixels)) == 3
+                tile = tuple(int(c // lightmaps.CELL) for c in pixels[0])
+                assert tile not in cells
+                cells.add(tile)
+                for pixel in pixels:
+                    for c, i, size in zip(pixel, tile, lightmaps.SIZE, strict=True):
+                        assert 0 <= c < size
+                        assert 2 <= c - i * lightmaps.CELL <= lightmaps.CELL - 2
+        assert len(cells) == record["charts"]
+        garden.models["Bridge"][0].vertices[0] = (999, 999, 999)
+        with pytest.raises(ValueError, match="Stale garden bake"):
+            lightmaps.verified(garden)
