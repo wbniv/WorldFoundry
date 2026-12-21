@@ -35,6 +35,13 @@
   - [ ] Measure peak dictionary use after bootstrap, level loads, switches and repeated reloads. Break down bytes by constants, shared words and actor scripts. Include Seahorse Grid and the largest converted levels.
   - [ ] Compare sharing word definitions, moving repeated script data into tables, emitting only referenced constants and reclaiming level-specific words on unload. Report whether all levels fit in 64 KiB with measured headroom and unchanged behaviour. See the [earlier audit](docs/investigations/2026-04-29-forth-compile-run-audit.md).
 
+- [ ] **Finish the untracked workspace cleanup.** The 2026-12-20 audit found 737 files (598.1 MiB). Refresh the inventory with `git ls-files --others --exclude-standard` before acting. Leave active work such as the engine comparison with its author.
+  - [ ] Review and commit useful work by topic. Start with `tests/test_clocks_settings_forth.py` (16 tests passed), the WebAssembly-free HOWTO, village concepts, prototype sources and linked Gompa mockups. Validate the coordinator recipes.
+  - [ ] Recover outstanding items from `TODO.md.orig`. Check the coordinator patch, Blender studies, research downloads and transcripts for unique material. Preserve Discus source photos and exclude local configuration and budget state through `.git/info/exclude`.
+  - [ ] Verify regeneration of Advent variants, flag, deformation and reef benchmarks, village builds and Discus derivatives before clearing outputs. Remove stale bytecode.
+  - [ ] Preserve cited captures and failure evidence. Verify the three December 13 Clocks APKs (~309 MiB) against build records before retiring local copies. Review routine Chromecast logs for expiry.
+  - [ ] Recheck Git status and documentation links. Account for any remaining untracked files.
+
 - [ ] **Explore smoother circles and curves with fewer polygons.** Keep the [baseline Utah teapot ladder](docs/plans/2026-10-31-baseline-utah-teapots.md) as the reference. Add one row per shader with the same eight input face counts aligned by column.
   - [ ] **Surface shading.** Compare Gouraud and Phong shading. With geometry fixed, test analytic normals from the teapot’s 32 Bézier patches and normal mapping.
   - [ ] **Silhouettes.** Compare [curved PN triangles](https://www.cs.jhu.edu/~misha/ReadingSeminar/Papers/Vlachos01.pdf) and adaptive Bézier tessellation on the body, handle and spout. Record both input and rendered triangle counts. Test ray marching a signed distance field (SDF) as a separate reference.
