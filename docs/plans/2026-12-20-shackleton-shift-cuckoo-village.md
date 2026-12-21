@@ -1,6 +1,6 @@
 # Shackleton Shift
 
-[Proposed astronaut walk replacement](2026-12-21-shackleton-astronaut-rig.md) · Two independently posed suits.
+[Astronaut rig and gait checks](2026-12-21-shackleton-astronaut-rig.md) · Two independently posed suits.
 
 **Moon Base Village · 20 December 2026 · Clock 22 in 3D Clocks**
 
@@ -151,7 +151,7 @@ stateDiagram-v2
 
 ## Time, dial and numerals
 
-One 3.3 m dial at (0, 0, 6.5) subtends 14.85% of the held picture at 60° vertical FOV. Use continuous hands and twelve indices. Optional Arabic and Roman I–XII rings follow the [dial guide](../howto/cuckoo-clock-village/numerals-and-dial.md). The browser overlays live local time on both close paintings to correct the static painted hands. The block rehearsal shows noon.
+One 3.3 m dial at (0, 0, 6.5) subtends 14.85% of the held picture at 60° vertical FOV. The default [50E · Terminator](../investigations/2026-12-21-shackleton-clock.html#50E) displays local time with a gold day disk, cyan minute arc and 24-hour digits. The optional analog design retains continuous hands and twelve indices. Optional Arabic and Roman I–XII rings follow the [dial guide](../howto/cuckoo-clock-village/numerals-and-dial.md). The browser overlays live local time on both close paintings to correct the static painted hands. The block rehearsal shows noon.
 
 ## Lessons reused
 

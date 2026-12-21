@@ -11,6 +11,7 @@ import bpy
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "clock_common"))
 from model_colors import share_colors  # noqa: E402
+
 ROOT = HERE.parents[1]
 OAS = ROOT / "wfsource/source/oas"
 sys.path[:0] = [str(ROOT / "wftools"), str(HERE)]
@@ -149,7 +150,41 @@ fabric.node_tree.links.new(
     fabric.node_tree.nodes.get("Principled BSDF").inputs["Base Color"],
 )
 materials = dict.fromkeys(("soil", "suit", "metal", "solar"), fabric)
+
+
+def bind_suit(obj, m):
+    from wf_blender.pose_chunk import joint_order
+    from mathutils import Vector
+
+    obj["wf_pose"] = True
+    obj["wf_original_bbox"] = (-0.68, -0.91, -0.1, 0.68, 0.83, 2.12)
+    obj["wf_had_authored_bbox"] = True
+    obj["wf_Mesh Name"] = "suit0.iff"
+    rig = bpy.data.objects.new(
+        obj.name + "Rig", bpy.data.armatures.new(obj.name + "Rig")
+    )
+    bpy.context.scene.collection.objects.link(rig)
+    rig.location = obj.location
+    bpy.context.view_layer.objects.active = rig
+    bpy.ops.object.mode_set(mode="EDIT")
+    for name, (head, parent) in m.joints.items():
+        b = rig.data.edit_bones.new(name)
+        b.head = head
+        b.tail = Vector(head) + Vector((0, 0.15, 0))
+        if parent:
+            b.parent = rig.data.edit_bones[parent]
+        group = obj.vertex_groups.new(name=name)
+        for w in (1.0, 0.5):
+            vertices = [i for i, owners in enumerate(m.weights) if (name, w) in owners]
+            if vertices:
+                group.add(vertices, w, "REPLACE")
+    bpy.ops.object.mode_set(mode="OBJECT")
+    obj.modifiers.new("Suit", "ARMATURE").object = rig
+    return [b.name for b in joint_order(rig)]
+
+
 scene = build()
+suits = {}
 for name, (m, at, cell) in scene.models.items():
     mesh = bpy.data.meshes.new(name)
     mesh.from_pydata(m.vertices, [], m.faces)
@@ -171,7 +206,15 @@ for name, (m, at, cell) in scene.models.items():
             slots[key] = len(mesh.materials)
             mesh.materials.append(materials[key])
         poly.material_index = slots[key]
-    actor(name, "platform", at, mesh, **{"Visibility Mailbox": cell})
+    obj = actor(name, "platform", at, mesh, **{"Visibility Mailbox": cell})
+    if name.startswith("Suit"):
+        suits[name] = bind_suit(obj, m)
+    if name == "DayDisk":
+        obj.shape_key_add(name="Basis")
+        night = obj.shape_key_add(name="morph_midnight", from_mix=False)
+        for vert in night.data:
+            vert.co.x = -abs(vert.co.x)
+
 
 catalog = json.loads(
     subprocess.check_output(
@@ -183,14 +226,27 @@ catalog = json.loads(
     )
 )
 fields = {f["key"]: f["index"] for f in catalog["fields"] if f["width"]}
-indices = {obj.name: i for i, obj in enumerate(bpy.context.scene.objects, 1)}
+bpy.context.view_layer.update()
+indices = {
+    obj.name: i
+    for i, obj in enumerate(
+        (o for o in bpy.context.scene.objects if o.get("wf_schema_path")), 1
+    )
+}
+bones = suits["Suit0"]
+assert len(bones) == 15 and bones == suits["Suit1"]
 missing = [nm for nm in director.ACTORS if nm not in indices]
 assert not missing, f"actors the director writes are missing: {missing}"
 direct["wf_Script"] = share_colors(
-    bpy.data.objects, indices, director.script(indices, fields), "mc-tick",
+    bpy.data.objects,
+    indices,
+    director.script(indices, fields, bones),
+    "mc-tick",
     [([f"Lab{i}" for i in range(2, 12)], [5])],
 )
-(HERE / "actor-map.json").write_text(json.dumps({"indices": indices}, indent=2) + "\n")
+(HERE / "actor-map.json").write_text(
+    json.dumps({"indices": indices, "bones": bones}, indent=2) + "\n"
+)
 bpy.ops.wf.export_level(filepath=str(HERE / f"{L.LEVEL}.lev"))
 tris = {nm: m.triangles() for nm, (m, _, _) in scene.models.items()}
 print("Shackleton Shift", len(indices), "actors", sum(tris.values()), "triangles")

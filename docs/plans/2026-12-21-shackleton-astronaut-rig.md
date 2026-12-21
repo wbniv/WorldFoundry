@@ -1,6 +1,18 @@
 # Shackleton Shift · A second POSE rig
 
-**Proposed · 21 December 2026** · [50 clock options](../investigations/2026-12-21-shackleton-clock.html) · [Village design](2026-12-20-shackleton-shift-cuckoo-village.md) · [Rigging guide](../howto/pose-rigging.md) · [Animation system](2026-12-21-unified-animation.md)
+**Implemented on desktop · 21 December 2026** · [50E · Terminator](../investigations/2026-12-21-shackleton-clock.html#50E) · [Village design](2026-12-20-shackleton-shift-cuckoo-village.md) · [Rigging guide](../howto/pose-rigging.md) · [Animation system](2026-12-21-unified-animation.md)
+
+![50E in the desktop player](../diagnostics/shackleton-50e-2026-12-21/Dial.png)
+
+![West astronaut at foot contact](../diagnostics/shackleton-50e-2026-12-21/Stride.png)
+
+[Mid-swing](../diagnostics/shackleton-50e-2026-12-21/Profile.png) · [Helmet view](../diagnostics/shackleton-50e-2026-12-21/Helmet.png) · [Overhead](../diagnostics/shackleton-50e-2026-12-21/Overhead.png) · [Full approach](../diagnostics/shackleton-50e-2026-12-21/FullFront.png)
+
+The [level](../../wflevels/shackleton_shift_cuckoo_village/README.md) now defaults to Terminator. Both walkers share one 15-joint mesh. [eva.py](../../wflevels/shackleton_shift_cuckoo_village/eva.py) generates 53 weight transfers along each crossing followed by nine pivot steps. Each suit rewrites all 45 pose values at mailboxes 700–744 before submission. Mailboxes 800 and 801 report suit status, and 802 reports the disk morph at 750–759.
+
+At 30 Hz over the full 360-second repeat, the interpreter test sampled 10,801 timestamps including both endpoints. Reconstructing the soles from the submitted rotations gave 3.84 mm maximum planted drift, under 0.001 mm penetration and 101 mm minimum mid-swing clearance. These are calculated joint positions. Physical-device playback and the timed performance comparisons below remain open.
+
+## Original design brief
 
 Replace the rigid walk directly. From the clock, viewers should see the visor lead each crossing, a planted boot take the weight and the other knee swing forward. At each end the astronaut slows, turns in short steps and pushes off again.
 
@@ -8,7 +20,7 @@ Replace the rigid walk directly. From the clock, viewers should see the visor le
 
 ## 1 · Establish the frame
 
-[crew()](../../wflevels/shackleton_shift_cuckoo_village/scene.py) builds two suits with fixed arms and four independent legs. The [director](../../wflevels/shackleton_shift_cuckoo_village/director.py) reconstructs hip locations and drives leg B rotation about Y. The visor and toes point −Y, the backpack +Y and up is +Z. A Y hinge would swing a hanging boot across X. This is a likely explanation for the reported walk. Retire that path with the replacement.
+[crew()](../../wflevels/shackleton_shift_cuckoo_village/scene.py) originally built two suits with fixed arms and four independent legs. The [director](../../wflevels/shackleton_shift_cuckoo_village/director.py) originally reconstructed hip locations and drove leg B rotation about Y. The visor and toes point −Y, the backpack +Y and up is +Z. A Y hinge would swing a hanging boot across X. This is a likely explanation for the reported walk. Retire that path with the replacement.
 
 Before keying a gait, pulse each aligned hip by −0.05 turns about X. Measure the exported ankle moving forward along −Y with no lateral travel. At headings 0, +0.25, 0.5 and −0.25 verify −Y, +X, +Y and −X respectively. Check toes, pack and visor from three views. Save the signed tests even if the model is later reoriented.
 

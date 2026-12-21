@@ -1,8 +1,13 @@
 | Date | Change |
 |------|--------|
+| [2026-12-21](https://github.com/wbniv/WorldFoundry/commit/7b353cfdb) | Document POSE authoring, catalog 33 rigging candidates and plan the Shackleton astronaut replacement |
 | [2026-12-20](https://github.com/wbniv/WorldFoundry/commit/eba782393) | Add Shackleton Shift as clock 22 with lunar base settings and captures |
 
 <!--history-meta v1
+7b353cfdb	author	Will Norris
+7b353cfdb	added	2
+7b353cfdb	deleted	0
+7b353cfdb	files	1
 eba782393	author	Will Norris
 eba782393	added	40
 eba782393	deleted	0

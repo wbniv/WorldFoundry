@@ -25,6 +25,12 @@ WIDTH, HEIGHT = 1280, 720
 
 def shots():
     out = {key: dict(view=2 + k) for k, key in enumerate(L.REVIEW)}
+    for key in ("Profile", "Helmet", "Overhead"):
+        out[key]["clock"] = (10, 0, 15.4)
+    out["Stride"] = dict(view=out["Profile"]["view"], clock=(10, 0, 15.10))
+    out["Dial"]["clock"] = (10, 8, 0)
+    for h, m in [(0, 0), (6, 15), (12, 30), (18, 45), (23, 59)]:
+        out[f"Disk{h}"] = dict(view=out["Dial"]["view"], clock=(h, m, 0))
     out["Empty"] = dict(view=1, clock=(10, 8, 0))
     out["NightArabic"] = dict(view=1, clock=(22, 8, 0))
     out["FullFront"] = dict(view=1, clock=(10, 0, 12))
@@ -77,6 +83,8 @@ def run(engine, name, spec, out, port, indices):
         cmd.append("--property=ShackletonSettings.Houses=0")
     if name in ("Full", "FullFront"):
         cmd.append("--property=ShackletonSettings.Houses=12")
+    if name in ("Roman", "Arabic", "NightArabic"):
+        cmd.append("--property=ShackletonSettings.Clock design=1")
     if name == "Roman":
         cmd.append("--property=ShackletonSettings.Numerals=1")
     if name in ("Arabic", "NightArabic"):
@@ -95,6 +103,8 @@ def run(engine, name, spec, out, port, indices):
             try:
                 client.set_mailbox(L.VIEW_MAILBOX, view)
                 watches = [(cam, AXES[a]) for a in "xyz"] + [(indices["Player"], TIME)]
+                statuses = [(indices["Director"], mb) for mb in (800, 801, 802)]
+                watches.extend(statuses)
                 for idx, mbx in watches:
                     client.watch(idx, mbx)
 
@@ -128,6 +138,11 @@ def run(engine, name, spec, out, port, indices):
                     ):
                         raise RuntimeError(f"{name}: capture timed out")
                 worst = error()
+                results = [client.mailbox_values[key] for key in statuses]
+                if any(results):
+                    raise RuntimeError(
+                        f"{name}: suit and dial deformation failed {results}"
+                    )
             finally:
                 client.close()
         finally:
@@ -139,7 +154,13 @@ def run(engine, name, spec, out, port, indices):
     if max(high - low for low, high in extrema) < 30:
         raise RuntimeError(f"{name}: no visible scene: {extrema}")
     print(f"{path}  camera vs timeline.py: {worst * 1000:.1f} mm", flush=True)
-    return dict(view=view, date=date, clock=stamp, camera_error_mm=worst * 1000)
+    return dict(
+        view=view,
+        date=date,
+        clock=stamp,
+        deformation=results,
+        camera_error_mm=worst * 1000,
+    )
 
 
 def main():

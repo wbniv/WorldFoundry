@@ -52,6 +52,10 @@ REVIEW = dict(
     Ridge=JOURNEY[4],
     Roman=FRONT,
     Arabic=FRONT,
+    Dial=(0,-5.6,6.5,0,0,6.5),
+    Profile=(-27,0,1.18,-27,3,1),
+    Helmet=(-30,3,1.26,-27,3,1),
+    Overhead=(-27,2.92,4.2,-27,3,1),
 )
 LAPS_PER_QUARTER, LAP_EASE = 4, 0.08
 HOLD_HOUR, HOLD_QUARTER = 24, 8
@@ -62,3 +66,7 @@ LAMPS, BIRD = 520, 540
 SKY = (570, 571, 572)
 
 AXLES = (-1.8, 0, 1.8)
+
+# Face visibility, four seven-segment digits, twelve five-minute arcs and four tips.
+ANALOG, DIGITAL = 450, 451
+DIGITS, ARCS, TIPS = 452, 480, 492

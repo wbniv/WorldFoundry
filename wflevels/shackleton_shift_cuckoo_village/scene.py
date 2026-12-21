@@ -128,7 +128,100 @@ def oval(m, x, y, z, rx, ry, rz, key):
             )
 
 
+def terminator(s):
+    """50E. Front faces point down -Y. Separate depth planes for the readout."""
+    x, y, z = D["dial"]
+    m = Mesh()
+    tube(m, (x, y, z), 1.48, 0.32, 1, "dark", 64)
+    disc(m, x, y - 0.18, z, 1.45, 64, "+steel")
+    disc(m, x, y - 0.20, z, 1.40, 64, "+space")
+    disc(m, x, y - 0.22, z, 1.05, 64, "+slate")
+
+    def point(a, r, depth):
+        return (x + r * math.sin(a), y - depth, z + r * math.cos(a))
+
+    def arc(target, start, end, r0, r1, depth, key):
+        target.poly(
+            [
+                point(a, r, depth)
+                for a, r in [(start, r0), (end, r0), (end, r1), (start, r1)]
+            ],
+            key,
+        )
+
+    for i in range(12):
+        a = i * math.tau / 12
+        # Raised, chamfered radiator vanes around the original mounting circle.
+        pts = [
+            point(a + t, r, 0.15)
+            for t, r in [(-0.19, 1.42), (0.19, 1.42), (0.092, 1.73), (-0.06, 1.73)]
+        ]
+        m.poly(pts, "light")
+        for p, q in zip(pts, pts[1:] + pts[:1]):
+            m.poly([q, p, (p[0], y + 0.09, p[2]), (q[0], y + 0.09, q[2])], "rim")
+        arc(m, a - 0.058, a + 0.067, 1.49, 1.67, 0.17, "+slate")
+        arc(m, a - 0.018, a + 0.018, 1.29, 1.38, 0.245, "+steel")
+        segment = Mesh()
+        for k in range(5):
+            start = (5 * i + k) * math.tau / 60
+            end = start + math.tau / 60
+            arc(m, start, end, 1.18, 1.26, 0.236, "+slate")
+            arc(segment, start, end, 1.18, 1.26, 0.264, "+cyan")
+        s.add(f"Arc{i}", segment, L.ARCS + i)
+    for k in range(4):
+        tip = Mesh()
+        arc(tip, k * math.tau / 60, (k + 1) * math.tau / 60, 1.18, 1.26, 0.264, "+cyan")
+        tip.vertices = [(u - x, v - y, w - z) for u, v, w in tip.vertices]
+        s.models[f"Tip{k}"] = (tip, (x, y, z), L.TIPS + k)
+
+    # Collapse the right edge of each horizontal strip onto the left limb at
+    # midnight. One MRPH weight moves the entire terminator continuously.
+    disk = Mesh()
+    for i in range(40):
+        a, b = [math.pi * (j / 40 - 0.5) for j in (i, i + 1)]
+        disk.poly(
+            [
+                (x + side * 1.04 * math.cos(t), y - 0.25, z + 1.04 * math.sin(t))
+                for side, t in [(-1, a), (1, a), (1, b), (-1, b)]
+            ],
+            "+amber",
+        )
+    disk.vertices = [(u - x, v - y, w - z) for u, v, w in disk.vertices]
+    s.models["DayDisk"] = (disk, (x, y, z), L.DIGITAL)
+    for u, v, r in [(-0.38, 0.59, 0.17), (0.35, -0.65, 0.135), (0.57, -0.52, 0.046)]:
+        disc(m, x + u, y - 0.275, z + v, r, 20, "+space")
+        disc(m, x + u, y - 0.29, z + v, r * 0.8, 20, "+slate")
+    block(m, x, y - 0.33, z - 0.34, 1.64, 0.052, 0.68, "+space")
+    for sign in (-1, 1):
+        disc(m, x + sign * 0.82, y - 0.361, z, 0.34, 24, "+space")
+        disc(m, x, y - 0.40, z + sign * 0.105, 0.044, 10, "+ivory")
+    for d, cx in enumerate([-0.715, -0.305, 0.305, 0.715]):
+        for k, (u, v, vertical) in enumerate(
+            [
+                (0, 0.239, 0),
+                (0.137, 0.12, 1),
+                (0.137, -0.12, 1),
+                (0, -0.239, 0),
+                (-0.137, -0.12, 1),
+                (-0.137, 0.12, 1),
+                (0, 0, 0),
+            ]
+        ):
+            seg = Mesh()
+            w, h = (0.069, 0.216) if vertical else (0.258, 0.068)
+            seg.poly(
+                [
+                    (x + cx + u + sx * w / 2, y - 0.4, z + v + sz * h / 2)
+                    for sx, sz in [(-1, -1), (1, -1), (1, 1), (-1, 1)]
+                ],
+                "+ivory",
+            )
+            s.add(f"Digit{d}{k}", seg, L.DIGITS + 7 * d + k)
+    s.add("Crown", m, L.DIGITAL)
+
+
 def clock(s):
+    terminator(s)
     m = Mesh()
     x, y, z = D["dial"]
     tube(m, (x, y, z), 1.74, 0.25, 1, "rim", 48)
@@ -148,14 +241,14 @@ def clock(s):
             "+ivory",
         )
     disc(m, x, y - 0.49, z, 0.1, 16, "+ivory")
-    s.add("Dial", m)
+    s.add("Dial", m, L.ANALOG)
     for name, h, w, offset in [
         ("Hour", 0.82, 0.12, 0.35),
         ("Minute", 1.27, 0.07, 0.43),
     ]:
         hand = Mesh()
         block(hand, 0, 0, -0.11, w, 0.04, h + 0.11, "+ivory")
-        s.models["Hand" + name] = (hand, (x, y - offset, z), 1)
+        s.models["Hand" + name] = (hand, (x, y - offset, z), L.ANALOG)
     size = dict(dn.LABEL_SIZES["roman"], h=0.26, r=0.91)
     assert not dn.label_fit("roman", size, 1.185, 0.1)
     for style, late, cell in [
@@ -192,6 +285,11 @@ def clock(s):
 
 
 PALETTE = dict(
+    amber=(255, 182, 92),
+    cyan=(142, 246, 255),
+    steel=(135, 157, 181),
+    slate=(35, 57, 76),
+    space=(7, 20, 33),
     ink=(18, 22, 26),
     ivory=(245, 239, 219),
     rim=(123, 120, 111),
@@ -727,21 +825,85 @@ def vehicles(s):
 
 
 def crew(s):
-    for j, x in enumerate([-14, 14]):
-        m = Mesh()
-        shadow(m, -0.4, 0, 0, 0.9, 0.4)
-        block(m, 0, 0, 0.74, 0.65, 0.45, 0.69, "suit")
-        block(m, 0, 0.31, 0.84, 0.53, 0.31, 0.67, "rim")
-        oval(m, 0, 0, 1.67, 0.34, 0.31, 0.35, "light")
-        oval(m, 0, -0.17, 1.68, 0.29, 0.2, 0.23, "glass")
-        block(m, 0, -0.25, 1.12, 0.34, 0.1, 0.22, "rim")
-        for k, u in enumerate([-0.2, 0.2]):
-            block(m, u * 2, 0, 0.82, 0.18, 0.28, 0.55, "light")
-            block(m, u * 2, 0, 1.19, 0.19, 0.29, 0.085, "red")
-            leg = Mesh()
-            block(leg, 0, 0, -0.74, 0.25, 0.32, 0.79, "suit")
-            block(leg, 0, -0.07, -0.82, 0.28, 0.48, 0.19, "dark")
-            s.models[f"Leg{j}{k}"] = (leg, (x + u, 3, 0.82), 1)
+    """One aligned bind mesh. The actor carries travel and the skeleton carries the suit."""
+    m = Mesh()
+    m.joints = {}
+    m.weights = []
+
+    def joint(name, pivot, parent=None):
+        m.joints[name] = (pivot, parent)
+
+    def own(name, other=None):
+        owners = ((name, 1.0),) if other is None else ((name, 0.5), (other, 0.5))
+        m.weights.extend([owners] * (len(m.vertices) - len(m.weights)))
+
+    joint("Pelvis", (0, 0, 0.82))
+    block(m, 0, 0, 0.765, 0.57, 0.395, 0.18, "suit")
+    block(m, 0, 0, 0.887, 0.59, 0.42, 0.068, "dark")
+    block(m, 0, -0.222, 0.898, 0.118, 0.04, 0.052, "rim")
+    own("Pelvis")
+    joint("Chest", (0, 0, 0.925), "Pelvis")
+    block(m, 0, 0, 0.93, 0.602, 0.445, 0.473, "suit")
+    block(m, 0, 0.319, 0.89, 0.53, 0.292, 0.636, "rim")
+    block(m, 0, 0.462, 0.94, 0.46, 0.044, 0.535, "light")
+    for j in range(4):
+        block(m, 0, 0.489, 1.25 + j * 0.045, 0.33, 0.015, 0.022, "dark")
+    block(m, 0, -0.242, 1.11, 0.346, 0.093, 0.207, "dark")
+    block(m, 0, -0.291, 1.18, 0.297, 0.018, 0.11, "rim")
+    for j, key in enumerate(("+green", "+lamp", "red")):
+        block(m, -0.094 + 0.094 * j, -0.305, 1.135, 0.049, 0.015, 0.028, key)
+    prism(m, 0, 0, 1.36, 0.295, 0.084, 16, "dark")
+    own("Chest")
+    joint("Helmet", (0, 0, 1.43), "Chest")
+    oval(m, 0, 0, 1.666, 0.337, 0.31, 0.34, "light")
+    oval(m, 0, -0.166, 1.675, 0.302, 0.212, 0.248, "ink")
+    oval(m, 0, -0.191, 1.683, 0.279, 0.21, 0.218, "glass")
+    oval(m, -0.086, -0.382, 1.746, 0.097, 0.012, 0.019, "+steel")
+    block(m, 0, -0.215, 1.912, 0.33, 0.135, 0.044, "gold")
+    for sign in (-1, 1):
+        block(m, sign * 0.322, 0, 1.61, 0.067, 0.139, 0.155, "dark")
+    own("Helmet")
+    for sign, suffix in ((-1, "L"), (1, "R")):
+        x = sign * 0.2
+        thigh, shin, boot = [part + suffix for part in ("Thigh", "Shin", "Boot")]
+        joint(thigh, (x, 0, 0.82), "Pelvis")
+        joint(shin, (x, 0, 0.48), thigh)
+        joint(boot, (x, 0, 0.14), shin)
+        tube(m, (x, 0, 0.666), 0.141, 0.322, 2, "suit")
+        block(m, x, -0.126, 0.616, 0.16, 0.059, 0.12, "light")
+        own(thigh)
+        oval(m, x, 0, 0.48, 0.135, 0.145, 0.119, "dark")
+        own(thigh, shin)
+        tube(m, (x, 0, 0.31), 0.13, 0.30, 2, "suit")
+        tube(m, (x, 0, 0.415), 0.135, 0.043, 2, "rim")
+        tube(m, (x, 0, 0.195), 0.134, 0.056, 2, "dark")
+        block(m, x, -0.122, 0.422, 0.16, 0.055, 0.113, "light")
+        own(shin)
+        block(m, x, -0.061, 0.04, 0.259, 0.412, 0.112, "rim")
+        block(m, x, -0.163, 0.136, 0.245, 0.19, 0.037, "light")
+        block(m, x, -0.061, 0, 0.27, 0.433, 0.052, "ink")
+        own(boot)
+        u = sign * 0.408
+        upper, fore, glove = [part + suffix for part in ("Arm", "Forearm", "Glove")]
+        joint(upper, (u, 0, 1.32), "Chest")
+        joint(fore, (u, 0, 1.055), upper)
+        joint(glove, (u, 0, 0.823), fore)
+        oval(m, u, 0, 1.329, 0.144, 0.151, 0.141, "suit")
+        tube(m, (u, 0, 1.206), 0.119, 0.214, 2, "light")
+        tube(m, (u, 0, 1.243), 0.126, 0.066, 2, "red")
+        own(upper)
+        oval(m, u, 0, 1.055, 0.114, 0.121, 0.103, "dark")
+        own(upper, fore)
+        tube(m, (u, 0, 0.942), 0.117, 0.184, 2, "suit")
+        tube(m, (u, 0, 0.85), 0.116, 0.061, 2, "rim")
+        own(fore)
+        oval(m, u, -0.013, 0.747, 0.099, 0.117, 0.126, "light")
+        block(m, u, -0.033, 0.717, 0.18, 0.202, 0.075, "dark")
+        own(glove)
+    for j, x in enumerate((-14, 14)):
+        shade = Mesh()
+        shadow(shade, -0.16, 0, -0.024, 0.63, 0.37)
+        s.models[f"Shade{j}"] = (shade, (x, 3, 0), 1)
         s.models[f"Suit{j}"] = (m, (x, 3, 0), 1)
 
 

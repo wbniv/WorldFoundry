@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import eva
 import layout as L
 import timeline as tl
 from forth import CELL0, Cells, bump, common, n
@@ -22,7 +23,6 @@ CELLS = [
     "pos",
     "haul",
     "swing",
-    "step",
     "tool",
     "gate",
     "labels",
@@ -43,7 +43,7 @@ CELLS = [
     "calls",
     "beat",
     "bob",
-]
+] + eva.CELLS
 WORDS = (
     [
         "sm",
@@ -171,7 +171,46 @@ def cast(ix):
     return out + [";"]
 
 
-def script(ix, fields):
+def clock_words(ix, setting):
+    # Seven segments clockwise from the top, then the crossbar.
+    masks = (63, 6, 91, 79, 102, 109, 125, 7, 127, 111)
+    out = [": mc-digit ( digit -- mask )"]
+    for i, mask in enumerate(masks[:-1]):
+        out.append(f"dup {i} = if drop {mask} else")
+    out += [
+        "drop 111 " + "then " * 9 + ";",
+        ": mc-face",
+        f"{setting('Clock design', 0)} dup {L.ANALOG} mc! 1 swap - {L.DIGITAL} mc!",
+        f"{L.DIGITAL} mc@ if",
+        "1 mc-now mc@ 86400 / - 750 mc!",
+        *[f"{int(i >= 6)} {750 + i} mc!" for i in range(1, 10)],
+        f"750 10 7 {ix['DayDisk']} deform-block 802 mc!",
+        "then",
+    ]
+    for d, expr in enumerate(
+        (
+            "mc-hr mc@ 10 / floor",
+            "mc-hr mc@ 10 mc-mod",
+            "mc-mi mc@ 10 / floor",
+            "mc-mi mc@ 10 mc-mod",
+        )
+    ):
+        out.append(f"{expr} mc-digit {L.DIGITAL} mc@ *")
+        out.extend(
+            f"dup {1 << k} & if 1 else 0 then {L.DIGITS + d * 7 + k} mc!"
+            for k in range(7)
+        )
+        out.append("drop")
+    out.append(f"mc-mi mc@ {L.DIGITAL} mc@ * 5 / floor")
+    out.extend(f"dup {i} > if 1 else 0 then {L.ARCS + i} mc!" for i in range(12))
+    for i in range(4):
+        out.append(f"dup 12 / {ix[f'Tip{i}']} mc-wb")
+    out += ["drop", f"mc-mi mc@ {L.DIGITAL} mc@ * 5 mc-mod"]
+    out.extend(f"dup {i} > if 1 else 0 then {L.TIPS + i} mc!" for i in range(4))
+    return out + ["drop ;"]
+
+
+def script(ix, fields, bones):
     who = ix["ShackletonSettings"]
 
     def setting(label, default=1):
@@ -183,6 +222,7 @@ def script(ix, fields):
     )
     out += day_night.sky_forth("mc-sky", "mc", ix, "LunarSky", LIGHTS, L.SKY)
     out += camera_words(ix) + cast(ix)
+    out += clock_words(ix, setting) + eva.words(ix, bones, setting)
     now = get("now")
     out += [
         ": mc-density",
@@ -190,7 +230,8 @@ def script(ix, fields):
         f"{setting('Window lights')} {put('lit')}",
         f"{setting('Parade')} {put('parade')}",
         f"{setting('Bay gestures')} {put('tool')}",
-        f"{setting('Numerals', 0)} {put('labels')}",
+        "mc-face",
+        f"{setting('Numerals', 0)} {L.ANALOG} mc@ * {put('labels')}",
         f"{get('labels')} 1 = if 1 else 0 then {L.ROMAN} mc!",
         f"{get('labels')} 2 = {get('hr')} 12 < & if 1 else 0 then {L.EARLY} mc!",
         f"{get('labels')} 2 = {get('hr')} 12 >= & if 1 else 0 then {L.LATE} mc!",
@@ -230,25 +271,13 @@ def script(ix, fields):
             f"{get('open')} {sign * 1.23} * {ix[f'Door{i}']} mc-wx",
             f"{get('pos')} {3 * sign} + {ix[f'Drum{i}']} mc-wx",
             f"{now} 8 / mc-frac {sign} * {setting('Excavation')} * {ix[f'Drum{i}']} mc-wb",
-            f"{now} {72 + i * 18} / {i * 0.25} + {put('phase')}",
-            f"{get('phase')} cos-rev -13 * 13 + {setting('EVA crew')} * 14 + {sign} * {put('px')}",
-            f"{get('phase')} sin-rev 3 * -1 max 1 min {sign * 0.22} * {setting('EVA crew')} * {put('turn')}",
-            f"{get('px')} {ix[f'Suit{i}']} mc-wx {get('turn')} {ix[f'Suit{i}']} mc-wc",
-            f"{get('px')} 1.68 / sin-rev .071 * {setting('EVA crew')} * {put('step')}",
         ]
-        for k, side in enumerate([-1, 1]):
-            leg = ix[f"Leg{i}{k}"]
-            out += [
-                f"{get('turn')} cos-rev {side * 0.2} * {get('px')} + {leg} mc-wx",
-                f"{get('turn')} sin-rev {side * 0.2} * 3 + {leg} mc-wy",
-                f"{get('step')} {side * sign} * {leg} mc-wb {get('turn')} {leg} mc-wc",
-            ]
     out += [
         ";",
         ": mc-tick",
         f"INDEXOF_WALL_SECOND mc@ {put('sc')} INDEXOF_WALL_MINUTE mc@ {put('mi')} INDEXOF_WALL_HOUR mc@ {put('hr')}",
         f"{get('hr')} 3600 * {get('mi')} 60 * + {get('sc')} + {put('now')}",
-        "mc-sky mc-density mc-yard mc-show",
+        "mc-sky mc-density mc-yard mc-show eva-crew",
         f"{L.VIEW_MAILBOX} mc@ {put('v')}",
         f"{get('v')} 0 = if {setting('Camera motion', 0)} if mc-front else mc-cam then then",
         f"{get('v')} 1 = if mc-front then",

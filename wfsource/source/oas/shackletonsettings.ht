@@ -19,11 +19,13 @@
     int32 Houses;               /* Minumum: 0 Maximum: 12 Default: 6 */
     int32 Parade;               /* Minumum: 0 Maximum: 1 Default: 1 */
     int32 Windowlights;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Clockdesign;               /* Minumum: 0 Maximum: 1 Default: 0 */
     int32 Numerals;               /* Minumum: 0 Maximum: 2 Default: 0 */
     int32 Rovertraffic;               /* Minumum: 0 Maximum: 1 Default: 1 */
     int32 Cargohandling;               /* Minumum: 0 Maximum: 1 Default: 1 */
     int32 Excavation;               /* Minumum: 0 Maximum: 1 Default: 1 */
     int32 EVAcrew;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Suitanimation;               /* Minumum: 0 Maximum: 1 Default: 1 */
     int32 Relaytracking;               /* Minumum: 0 Maximum: 1 Default: 1 */
     int32 Airlockcycle;               /* Minumum: 0 Maximum: 1 Default: 1 */
     int32 Baygestures;               /* Minumum: 0 Maximum: 1 Default: 1 */
