@@ -26,7 +26,7 @@ These images show the native forms’ rectangle and glyph draw lists using the b
 | Pixel 8 Pro | Installed APK hash verified, J‑00e4c7ca3671. The foreground changed during the job, so launcher verification remains open. | Installed and launcher verified, J‑7a4fb8a5c3fa |
 | Cast2 | Pending | Pending |
 
-Cast2 ended the wireless debugging handshake during J‑069d0b00623c. Cast1 needed space for the update. J‑6fca7e3456bd verified Advent Calendar absent for users 0 and 10. Its [reinstall reminder](../../../TODO.md) remains open until app housekeeping is complete.
+Cast2 ended the wireless debugging handshake during J‑069d0b00623c. Cast1 needed space for the update. J‑6fca7e3456bd verified Advent Calendar absent for users 0 and 10. On December 21, J‑a99f8895f22b reinstalled Advent Calendar and verified the APK hash and [launcher tile](advent-cast1-tile.png). The all-profile inventories before and after installation (J‑651dbcf5f0d8 and J‑120873252214) showed Advent Calendar on users 0 and 10 as the only package added. Free space went from 1.37 GiB to 1.33 GiB. No additional removals were needed.
 
 The APKs passed asset checks for both menus and contain the shared copy on both ARM architectures. The launcher checks do not exercise individual About pages.
 
