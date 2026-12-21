@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lipstick palms · Ten clocks for a tropical garden · World Foundry</title>
+<style>
+*{box-sizing:border-box}html{--ink:#123b35;--red:#ac3526;--line:#c6d3c7;--sage:#e3ecdf;--paper:#faf7ed;scroll-padding-top:20px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.56 system-ui,sans-serif}
+main,header,footer{width:min(1240px,92%);margin:auto}header{padding:26px 0 20px}
+nav,.row,.controls,.cap{display:flex;gap:12px 22px;align-items:center;flex-wrap:wrap}
+nav,.cap,.controls{justify-content:space-between}
+nav{border-bottom:1px solid var(--line);padding-bottom:17px;font-size:14px}a{color:#126151;text-decoration:underline;text-underline-offset:4px}nav a{text-decoration:none}a:hover{color:var(--red)}
+small,.eyebrow,thead,dt,.num,nav b{font:700 12px/1.45 system-ui,sans-serif;letter-spacing:.115em;text-transform:uppercase;color:var(--red)}
+h1,h2,h3{font-family:Georgia,serif;font-weight:400;letter-spacing:-.035em;line-height:1.04;margin:0 0 .36em}
+h1{font-size:clamp(51px,7.7vw,112px);margin:30px 0 15px}em{color:var(--red)}h2{font-size:clamp(36px,4.6vw,68px);margin-top:10px}h3{font-size:clamp(26px,2.4vw,37px)}
+p{margin:0 0 1em}.lead{font:clamp(21px,2.15vw,31px)/1.32 Georgia,serif;max-width:980px}
+section{margin:73px 0}figure{margin:0}svg{display:block;width:100%;height:auto}
+#stage{background:#063d3b;overflow:hidden;border-radius:16px 16px 0 0}
+#stage svg{max-height:70vh;margin:auto}
+.controls{background:#083c35;color:#f3f3dc;padding:14px 22px;border-radius:0 0 16px 16px;font-size:14px}
+button,input{font:inherit;cursor:pointer}button,input[type=time]{background:none;color:inherit;border:1px solid #789f8d;border-radius:24px;padding:8px 15px}
+input[type=time]{color-scheme:dark}button[aria-pressed=true],button:hover{background:#ffefc8;color:#093933;border-color:#ffefc8}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ed7e38;outline-offset:3px}
+.controls .row{gap:8px}.cap{font-size:14px;margin:12px 0 0;color:#486459}.cap b{color:var(--ink)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:32px}.note{border-left:4px solid #db4d37;padding-left:20px}
+.swatches{display:flex;margin:15px 0 25px}.swatches span{flex:1;font-size:13px;text-align:center}.swatches span:before{content:"";display:block;height:15px;background:var(--c);margin:0 0 7px}
+table{border-collapse:collapse;width:100%;text-align:left;font-size:16px}th,td{padding:16px 13px;vertical-align:top;border-bottom:1px solid var(--line)}
+th:first-child{width:23%}td:nth-child(2){width:27%}td:nth-child(3){width:27%}tbody th{font:normal 23px/1.18 Georgia,serif;letter-spacing:-.02em}
+tbody th span{display:block;margin-bottom:6px}thead{background:var(--sage)}.pick{background:#ffebdc}.pick th{color:var(--red)}
+.intro{max-width:860px;font-size:19px}.plan{background:#e2ebdb;border-radius:12px;overflow:hidden;align-self:start}
+.stops{display:grid;grid-template-columns:1.2fr 1fr;gap:26px;align-items:start}
+#route button{width:100%;display:grid;grid-template-columns:40px 1fr;border-radius:0;border:0;border-top:1px solid #c4cfc4;text-align:left;padding:11px 12px;line-height:1.45;font-size:15px}
+#route button b{display:block;font-size:17px;font-weight:650}#route button[aria-pressed=true],#route button:hover{background:#dce9d7}
+.stop{cursor:pointer}.stop.active circle,.stop:hover circle{fill:#c63727;stroke:white;stroke-width:4}
+.sequence,.tests{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.sequence>div,.tests>div{padding:20px;border-top:3px solid #cf4835;background:#fffdf5}
+.sequence h3,.tests h3{font-size:27px;margin:10px 0 12px}.sequence p,.tests p{font-size:15.5px;margin-bottom:0}
+.tests{grid-template-columns:repeat(2,1fr)}.tests>div{border-color:#3e8977}.tests p+p{margin-top:10px}
+aside{background:#113e35;color:#eff4de;padding:clamp(24px,4vw,58px);border-radius:15px}aside .eyebrow{color:#ffc379}aside p{max-width:950px}aside h2{max-width:930px}
+footer{padding:24px 0 55px;border-top:1px solid var(--line);font-size:15px}footer .row{gap:14px 24px}strong{font-weight:670}
+@media(max-width:940px){.stops{grid-template-columns:1fr}.sequence{grid-template-columns:1fr 1fr}.split{gap:18px}th,td{padding:12px 8px}#stage svg{max-height:none}}
+@media(max-width:720px){body{font-size:16px}.split,.sequence,.tests{grid-template-columns:1fr}.controls{padding:12px;gap:9px}.controls button,input[type=time]{padding:6px 10px}
+table,tbody,tr,th,td{display:block}thead{display:none}tr{border-bottom:1px solid var(--line);padding:16px 12px}tbody th:first-child,td:nth-child(n){width:100%;border:0;padding:5px 0}td:before{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--red);font-weight:700;content:attr(data-label)}section{margin:48px 0}nav .row{gap:14px}.swatches span{font-size:11px}}
+@media print{body{font-size:11pt}nav,.controls,footer .row{display:none}*{print-color-adjust:exact}section{margin:28px 0}tr,.tests div,.sequence div,figure,aside{break-inside:avoid}h2{break-after:avoid}.tests{grid-template-columns:1fr 1fr}}
+</style></head><body id="top">
+<header><nav><b>World Foundry &nbsp; / &nbsp; Clock studies &nbsp; · &nbsp; 21 Dec 2026</b><div class="row"><a href="#ideas">Ten concepts</a><a href="#garden">Estate plan</a><a href="#hour">The hour</a><a href="#experiments">Engine tests</a></div></nav>
+<h1>Lipstick palms <em>&amp; time</em></h1>
+<p class="lead">Imagine looking across a turquoise pool at a white garden wall. Red palm stems rise in front of it at either end. Between them, two thin brass hands turn in the open air.</p></header>
+<main>
+<figure>
+<div id="stage">
+<svg id="scene" viewBox="0 0 1200 545" role="img" aria-labelledby="scenetitle scenedesc">
+<title id="scenetitle">Tropical Modernism, a proposed clock court</title>
+<desc id="scenedesc">A dark circular dial on a long white modernist pavilion across a reflecting pool. Clumps of feather palms with red crownshafts frame the dial. Stepping stones lead along the left bank.</desc>
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="var(--sky1)"/><stop offset="1" stop-color="var(--sky2)"/></linearGradient>
+<linearGradient id="water" x2="0" y2="1"><stop stop-color="var(--pool)"/><stop offset="1" stop-color="var(--deep)"/></linearGradient>
+<linearGradient id="stem"><stop stop-color="#5b301a"/><stop offset=".3" stop-color="#89844b"/><stop offset=".6" stop-color="#576438"/><stop offset="1" stop-color="#263f29"/></linearGradient>
+<linearGradient id="scarlet"><stop stop-color="#991e12"/><stop offset=".35" stop-color="#ff603a"/><stop offset=".7" stop-color="#e22b1e"/><stop offset="1" stop-color="#8b1816"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#a1ffdc" stop-opacity=".86"/><stop offset="1" stop-color="#47fee4" stop-opacity="0"/></radialGradient>
+<clipPath id="surface"><path d="M0 350H1200V545H0Z"/></clipPath>
+<clipPath id="plaster"><path d="M337 113H877V339H337Z"/></clipPath>
+</defs>
+<style>
+#scene{--sky1:#79cbc6;--sky2:#f3eab7;--sun:#fffbdb;--wall:#f8f0d8;--eave:#d3d6bc;--leaf:#14734b;--tip:#77b955;--far:#377c64;--pool:#169d9a;--deep:#60dcd1;--lamp:.08;--shade:.18;--wood:#ab5b37;--face:#063930}
+#scene[data-light=dusk]{--sky1:#64769b;--sky2:#ffc177;--sun:#ffdc86;--wall:#ffc998;--eave:#b77e67;--leaf:#215743;--tip:#97a54f;--far:#535a57;--pool:#1b827e;--deep:#304763;--lamp:.6;--shade:.26;--wood:#cd743c;--face:#153931}
+#scene[data-light=night]{--sky1:#07172c;--sky2:#275669;--sun:#e3eddb;--wall:#83a69d;--eave:#486d65;--leaf:#105141;--tip:#41824b;--far:#102e34;--pool:#114962;--deep:#092937;--lamp:1;--shade:.28;--wood:#d39852;--face:#092327}
+</style>
+<rect width="1200" height="350" fill="url(#sky)"/><circle cx="851" cy="72" r="41" fill="var(--sun)"/>
+<path d="M0 228Q147 84 355 168T703 164T1200 131V348H0Z" fill="var(--far)"/>
+<g id="distance"></g>
+<g id="court">
+<path fill="#133e35" d="M0 202H1200V353H0Z"/>
+<path fill="var(--wall)" d="M0 179H1200V194H0Z M0 314H1200V342H0Z M337 113H877V339H337Z"/>
+<path fill="var(--eave)" d="M337 113H877L808 164H337Z M0 194H337V207H0Z M877 194H1200V207H877Z"/>
+<path fill="var(--wall)" d="M306 104H914V117H306Z M94 193H115V335H94Z M1084 193H1105V335H1084Z"/>
+<path fill="var(--wood)" d="M320 117H900V122H320Z M0 337H1200V347H0Z"/>
+<g id="slats"></g>
+<g id="shadows" clip-path="url(#plaster)" opacity="var(--shade)"></g>
+<circle cx="605" cy="225" r="98" fill="#103c35" opacity=".16" transform="translate(8 8)"/>
+<circle cx="605" cy="225" r="96" fill="var(--face)" stroke="#b58140" stroke-width="4"/>
+<g id="dial" transform="translate(605 225)"></g>
+<g id="plants"></g>
+<g id="understory"></g>
+</g>
+<rect y="348" width="1200" height="197" fill="url(#water)"/>
+<g clip-path="url(#surface)"><use href="#court" transform="translate(0 624) scale(1 -.79)" opacity=".24"/>
+<g opacity="var(--lamp)"><ellipse fill="url(#glow)" cx="360" cy="364" rx="123" ry="65"/><ellipse fill="url(#glow)" cx="840" cy="364" rx="123" ry="65"/></g>
+<g id="waves"></g></g>
+<path d="M0 346H286L61 545H0Z M945 346H1200V545H1165Z" fill="var(--eave)"/>
+<g id="steps"></g><g id="jets"></g><g id="near"></g>
+</svg></div>
+<div class="controls"><div class="row" aria-label="Lighting"><button data-light="day" aria-pressed="true">Day</button><button data-light="dusk" aria-pressed="false">Dusk</button><button data-light="night" aria-pressed="false">Night</button></div>
+<div class="row"><label for="clock">Dial</label><input type="time" id="clock" value="10:10"><button id="fountain" aria-pressed="false">Fountain finale</button></div></div>
+<figcaption class="cap"><b>01 &nbsp; Tropical Modernism · interactive composition study</b><span>Original vector sketch · proposed lighting and fountain poses</span></figcaption>
+</figure>
+<section class="split">
+<div><span class="eyebrow">Design direction</span><h2>Give the red room.</h2>
+<p>For a garden full of lipstick palms, a plain stretch of wall is valuable. It lets us see the whole length of the red sheaths. At pool level, each red stroke has a second life in the water. From the gallery above, the gaps between the clumps become paths into the rest of the estate.</p>
+<div class="swatches"><span style="--c:#da3524">Scarlet</span><span style="--c:#126645">Emerald</span><span style="--c:#efe5cb">Plaster</span><span style="--c:#25babb">Pool</span><span style="--c:#ab6035">Teak</span><span style="--c:#c69645">Brass</span></div></div>
+<div><span class="eyebrow">Plant reference</span><h2><i>Cyrtostachys renda</i></h2>
+<p>The lipstick palm grows in clumps. Its feather-shaped fronds emerge above bright red leaf sheaths. The <a href="https://www.nparks.gov.sg/florafaunaweb/flora/2/6/2618">Singapore NParks species profile</a> includes photographs and describes its growth habit and native range, including Thailand and Peninsular Malaysia.</p>
+<p class="note"><strong>What to model first</strong><br>Build one clump with a tall leader, two middle stems and several younger shoots. Leave the lower stems green with pale rings. Concentrate the scarlet just below the crowns. Splay the outer stems so the red sections stay visible between neighbouring leaves.</p>
+</div></section>
+<section id="ideas"><span class="eyebrow">The shortlist &nbsp; / &nbsp; 10 settings</span><h2>Where does the clock belong?</h2>
+<p class="intro">The same palm can be an hour marker, a frame for a landmark or the subject of a whole botanical collection. Each option below gives it a different job.</p>
+<table><thead><tr><th>Setting</th><th>Timekeeping</th><th>On the hour</th><th>Camera and first test</th></tr></thead><tbody>
+<tr><th><span class="num">01 · Formal garden</span>Crimson Oasis</th><td>Twelve palm islands encircle a dark reflecting pool. Two brass pointers turn above the water from a dry central plinth.</td><td>A ring of ripples travels outwards. One island after another lights up to the hour, starting at one.</td><td>Rise from a reflection to a terrace. Check that the far islands still separate at a low angle.</td></tr>
+<tr><th><span class="num">02 · Grand hotel</span>The Palm Court</th><td>A stepped 1930s hotel tower carries four cream dials. Palms line the entrance court, mirrored in the polished lobby floor.</td><td>Lift indicators climb in sequence. The top lantern glows as the clock strikes and a pair of balcony doors opens.</td><td>Glide from the portico to a balcony. Test whether the tower reads above an irregular canopy.</td></tr>
+<tr><th><span class="num">03 · Water garden</span>Scarlet Lagoon</th><td>An arc of lilies surrounds two floating markers on concentric tracks. An amber flower marks hours and a white bud marks minutes.</td><td>The lily beside the current hour opens. A dragonfly lifts from it, crosses the water and lands on a red sheath.</td><td>Follow the insect to a high bank. Test overlapping markers at noon and the legibility of the rings at dusk.</td></tr>
+<tr><th><span class="num">04 · Land art</span>The Red Garden</th><td>Two circular walks wind through the palms. Narrow moving pools of light trace the hour on the inner walk and minutes on the outer walk.</td><td>A bright line sweeps across the garden. Red crowns pick up the light in a travelling wave.</td><td>Look down from a spiral ramp. Compare the daylight effect with narrow brass strips beneath the light.</td></tr>
+<tr><th><span class="num">05 · Glasshouse</span>Palm Conservatory</th><td>The iron ribs of a Victorian glass roof form the chapter ring. Slim hands turn beneath the roof, above the tallest palms.</td><td>Roof vents open in pairs and fine mist falls through shafts of light. Condensation streaks down a nearby pane.</td><td>Climb from the fern floor to the iron catwalk. Check the hands from below so the dial reads clockwise to the visitor.</td></tr>
+<tr class="pick"><th><span class="num">06 · Recommended</span><a href="#garden">Tropical Modernism</a></th><td>A deep green circular recess in a white concrete wall carries two brass hands. Scarlet clusters frame the dial and repeat in a long pool.</td><td>Paired jets form a low water ballet. Islands of light answer each count beneath the surface.</td><td>Cross warm teak and settle at water level. Test one clump beside the dial at three times of day.</td></tr>
+<tr><th><span class="num">07 · Waterside retreat</span>The Floating Pavilion</th><td>A suspended bronze dial hangs under the deep eaves of a Thai-style pavilion. Palms gather around the landing stages.</td><td>A small mallet strikes a suspended gong. Widening circles pass between the posts while lanterns catch the water.</td><td>Approach by boat and drift sideways to expose the hanging frame. Research roof proportions and joinery before modelling.</td></tr>
+<tr><th><span class="num">08 · Island terrace</span>Paradise Found</th><td>A monumental brass sundial stands on a headland. Conventional hands on a stepped outer rim tell local time even under cloud.</td><td>A shutter in the gnomon opens to cast a thin stripe across the paving. At night a lamp inside the plinth takes over.</td><td>Orbit the headland and return to a fixed reading view. Keep the sun shadow visually distinct from both hands.</td></tr>
+<tr><th><span class="num">09 · Station district</span>Scarlet Avenue</th><td>A double-sided station clock hangs at the end of a palm boulevard. Red stems and platform columns set up a repeating rhythm.</td><td>A short steam train rolls in behind the clock. The last carriage clears the palms just as the whistle sounds.</td><td>Track beside a carriage, then wait at the platform end. Block out the steam plume to keep the clock clear.</td></tr>
+<tr><th><span class="num">10 · Living collection</span>The Botanical Clock</th><td>Twelve wedge-shaped gardens surround a central dial. Lipstick palms mark noon and recur along the outer walk to tie the collections together.</td><td>A brief tour visits the current hour’s planting. A small plaque gives its common and botanical names before the camera returns to the dial.</td><td>Start with three contrasting beds. Check whether each has a recognisable silhouette from the clock terrace.</td></tr>
+</tbody></table></section>
+<section id="garden"><span class="eyebrow">06 &nbsp; / &nbsp; Tropical Modernism</span>
+<h2>A garden you can wander through</h2>
+<p class="intro">I’d start here. The wide wall leaves a clean background for the palms even when the camera moves. Two side gardens give us room for hundreds of stems without crowding the face. For a first layout, try a 90 × 60 m estate with a 30 × 18 m pool and a 4 m dial.</p>
+<div class="stops">
+<figure class="plan"><svg viewBox="0 0 720 480" role="img" aria-labelledby="siteTitle"><title id="siteTitle">Overhead estate plan with five camera stops and a clear view across the pool</title>
+<defs><pattern id="timber" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#ce9461"/><path d="M0 0V8" stroke="#aa693e"/></pattern></defs>
+<rect width="720" height="480" fill="#bad4ac"/>
+<path d="M55 64H670V414H55Z" fill="#dfe9c9" stroke="#edf0d4" stroke-width="20"/>
+<path fill="#6eab80" d="M20 108H196V356H20Z M524 116H703V365H524Z M110 360H242V467H110Z M478 380H650V458H478Z"/>
+<g id="beds"></g>
+<rect x="208" y="128" width="304" height="206" fill="#fff7dc"/><rect x="240" y="156" width="240" height="144" fill="#279e9b"/>
+<rect x="145" y="70" width="431" height="68" fill="#395d50"/><rect x="135" y="58" width="446" height="65" fill="#fff9e5"/>
+<rect x="308" y="123" width="104" height="13" fill="#a53426"/>
+<rect x="476" y="110" width="33" height="261" fill="url(#timber)"/>
+<path d="M80 354V287H155V201H261" fill="none" stroke="#36a6a4" stroke-width="32"/>
+<path d="M82 412H214V364H360M492 320H609V177H515" fill="none" stroke="#f8f1cf" stroke-width="18"/>
+<path d="M360 367L291 138H429Z" fill="#ffefae" opacity=".35" stroke="#f9edca" stroke-width="2"/>
+<path d="M80 409Q105 347 141 325T215 247Q174 121 288 94Q392 62 508 94Q595 111 614 231L615 320H491Q406 320 360 367" fill="none" stroke="#153c34" stroke-width="5" stroke-dasharray="9 7"/>
+<g fill="#113931" font-family="system-ui,sans-serif" font-size="16" font-weight="600" text-anchor="middle">
+<text x="367" y="114">Clock wall</text><text x="363" y="242">Long pool</text>
+<text x="349" y="444">Arrival terrace</text><text x="370" y="29">Upper gallery</text>
+<text x="612" y="285" stroke="#f8f1cf" stroke-width="6" paint-order="stroke">Sunken garden</text>
+<text x="87" y="164" stroke="#f8f1cf" stroke-width="6" paint-order="stroke">Cascade</text></g>
+<g id="markers"></g><path d="M583 448H663M583 443V453M663 443V453" stroke="#163d34" stroke-width="2"/><text x="604" y="439" fill="#163d34" font-size="14">10 m</text>
+</svg><figcaption style="padding:16px 22px;font-size:14px" id="stopCaption" aria-live="polite"></figcaption></figure>
+<div><p class="eyebrow">Select a camera stop · 90 second study</p><div id="route"></div></div></div>
+<div class="split" style="margin-top:30px"><div><h3>The quiet parts</h3>
+<p>Let the waterfall supply a steady background movement. Plant heliconias and bird-of-paradise flowers near the sunken steps, broad monstera leaves along the wet bank and flowering ginger by the teak walk. Keep the red flowers away from the crownshafts in the main view.</p>
+<p>Give a dragonfly one habitual landing stone. Let butterflies follow the planting beds. A small bird flying between two crowns should be an occasional surprise. Avoid synchronising the wildlife to the hour.</p></div>
+<div><h3>Reading the face</h3>
+<p>Begin with twelve slim brass marks, a broader noon mark and no numerals. Offer Arabic and Roman numerals as alternatives. The short hand has a broad blade and the long one ends in a fine needle. At twelve, their different lengths and widths still show.</p>
+<p>Hold the dial near a third of the frame height in the main view. For an always-readable mode, keep the camera at stop 5. In tour mode, return here before the hour and pause the route until the show ends.</p></div></div></section>
+<section id="hour"><span class="eyebrow">The hourly performance</span><h2>Count it in water</h2>
+<p class="intro">The clock keeps running while the fountains perform. An hour is one to twelve paired pulses. A viewer can count them with the sound off. The sketch at the top shows the final pose.</p>
+<div class="sequence">
+<div><small>−8 to 0 seconds</small><h3>Find the dial</h3><p>Ease to the pool terrace. The waterfall softens. Leave the last two seconds still so the first pulse has a clear beginning.</p></div>
+<div><small>One pulse per second</small><h3>Count the hour</h3><p>Two jets rise together, one on each side of the dial. Light one more underwater marker per pulse. At four o’clock, four paired pulses leave four markers lit.</p></div>
+<div><small>Next 4 seconds</small><h3>Open the fans</h3><p>The two banks open sideways in a continuous sweep. Keep the centre dry. This sustained shape distinguishes the finale from an extra count.</p></div>
+<div><small>Last 6 seconds</small><h3>Return to stillness</h3><p>Lower the streams. Let the final rings reach the stepping stones, restore the waterfall and fade the markers back to their ordinary glow.</p></div>
+</div>
+<p style="margin-top:19px">At noon and midnight the count lasts twelve seconds. On resume, read the current time and skip elapsed events. A time-zone change must never replay a backlog of hourly performances.</p></section>
+<section id="experiments"><span class="eyebrow">World Foundry &nbsp; / &nbsp; engineering investigation</span><h2>Make one palm convincing first</h2>
+<p class="intro">The first technical question is whether the red, green and shadow stay believable in a moving close-up. Each experiment below is independent. The level can start with authored meshes, static lighting and a simple pool while the other techniques are evaluated.</p>
+<div class="tests">
+<div><small>01 · Growth</small><h3>Procedural vegetation</h3><p>Choose clump centres from authored garden beds. Use a seed to vary height, lean, stem spacing and the age of each crown. Reserve the clock sightline and paths before scattering.</p><p><strong>Compare</strong> three hand-built clumps with seeded variations using the same stems. Rebuild twice and verify identical placement. Start with the <a href="../howto/area-placement.md">area placement guide</a>.</p></div>
+<div><small>02 · Movement</small><h3>Wind at three scales</h3><p>Let a gust cross the garden in one direction. A stem moves a little, the frond spine bends further and the long leaflets flutter last. Anchor every leaflet at its attachment point.</p><p><strong>Compare</strong> still, stem only, stem plus fronds and full motion. Use the <a href="../plans/2026-12-21-unified-animation.md">POSE study</a> for one near clump. Measure the cost before extending the rig to a grove.</p></div>
+<div><small>03 · Materials</small><h3>Light through leaves</h3><p>Backlit leaflets should turn yellow-green along the thin edges while the red sheath stays dense. Keep gaps between leaflets and test both sides of the frond.</p><p><strong>Compare</strong> painted highlights against a proposed transmission term on the same leaf. Check grazing angles and bright sky edges. Consult the <a href="../howto/shaders.md">shader HOWTO</a>.</p></div>
+<div><small>04 · Scale</small><h3>Shared geometry</h3><p>Reuse authored stems and frond fans by mesh name. Where the geometry is identical, let the exporter share it. Place the same leaf at varied rotations and heights before making more meshes.</p><p><strong>Compare</strong> stem counts of 48, 144 and 288 with a fixed seed. Track geometry bytes separately from draw calls and animation cost. See <a href="2026-12-20-wind-orchard.html">Wind Orchard</a>.</p></div>
+<div><small>05 · Distance</small><h3>Vegetation detail</h3><p>Model individual leaflets beside the camera, use cutout fans across the pool and simplify distant crowns to silhouettes. Preserve the narrow scarlet band in every version.</p><p><strong>Compare</strong> fixed high detail with distance-based selection. Scrub slowly past a transition. Reject a change that makes a crown jump or thin leaves sparkle.</p></div>
+<div><small>06 · Water</small><h3>Reflections and caustics</h3><p>Begin with a tinted pool and a painted reflection. Test ripple distortion, refracted steps, a reflected court and moving caustics on the pool floor one at a time.</p><p><strong>Compare</strong> each effect from stop 5, then walk past the near edge. Check that reflected palms stay attached to their banks and that the dial never appears twice at equal contrast.</p></div>
+<div><small>07 · Shadows</small><h3>Fronds on plaster</h3><p>Use the wall as a screen for leaf motion. At dusk, rake light across the red sheaths. After dark, underwater lights outline the steps while concealed uplights pick out a few crowns.</p><p><strong>Compare</strong> a baked pattern with a moving projected mask and, if available, dynamic shadows. Inspect the hands under the darkest crossing. See the <a href="../plans/2026-12-21-faery-garden-lighting.md">Færy Garden lighting study</a>.</p></div>
+<div><small>08 · Weather</small><h3>A passing shower</h3><p>A dark cloud crosses the lawn before the first drops reach the pool. Stone darkens gradually. The last runoff remains on the steps after the sky clears.</p><p><strong>Compare</strong> rain streaks, impact rings and wet materials separately. Keep the ordinary garden dry and let the viewer disable showers without changing the time of day.</p></div>
+</div></section>
+<aside><span class="eyebrow">Recommended first build</span><h2>One wall. One pool. Two groups of palms.</h2>
+<p>Build the dial, the two clumps that frame it and a short stretch of water. Try a fixed pool view and a slow sideways move at day, dusk and night. The first review asks three questions. Can you recognise a lipstick palm? Can you tell the time from the sofa? Does the scene hold your attention between shows?</p>
+<p>Give every feature under test a live setting. Fix the camera, seed, time and weather, show FPS and record three complete 60-second windows in the same build with the feature off, on and off again. Allow 15 seconds to settle before each window. Repeat on desktop, Cast1 and Cast2. Compare FPS over time, memory and draw calls separately. Record any unavailable switch and discuss engine work before implementing it.</p>
+<p style="margin:0">If the wall feels too formal, take the same two clumps to <strong>Scarlet Lagoon</strong>. If the palms themselves should tell time, test <strong>The Red Garden</strong> from its raised walk.</p></aside>
+</main>
+<footer><div class="row"><a href="#top">Try the lighting study ↑</a><a href="2026-12-21-clock-concepts.html">Eighteen other clock ideas</a><a href="../howto/cuckoo-clock-village/outline-template.md">Level outline template</a><a href="../howto/cuckoo-clock-village.md">Clock village HOWTO</a></div>
+<p style="margin:18px 0 0">Design investigation · The site, dimensions, timings and performance tests are proposals. The illustrations are browser drawings. No level or engine changes are included.</p></footer>
+<script>
+const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s));
+const repeat=(n,f)=>Array.from({length:n},(_,k)=>f(k)).join('');
+const group=(t,s,extra='')=>'<g transform="'+t+'" '+extra+'>'+s+'</g>';
+const path=(d,f='none',s='none',w=1)=>'<path d="'+d+'" fill="'+f+'" stroke="'+s+'" stroke-width="'+w+'"/>';
+const dot=(x,y,r,f)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'"/>';
+const at=(x,y)=>'translate('+x+' '+y+')';
+let seed=201221;
+const rand=()=>((seed=seed*16807%2147483647)/2147483647);
+function frond(width,height,drop,colour){
+ const point=t=>[width*t,-height*(2*t-t*t)+drop*t*t];
+ const p=(x,y)=>x.toFixed(1)+' '+y.toFixed(1);
+ let blade='';
+ for(let j=1;j<=27;j++){
+  const t=.055+j*.033, [x,y]=point(t), [u,v]=point(t+.047);
+  const length=5+Math.sin(t*Math.PI)*27+rand()*7;
+  for(const side of [-1,1]){
+   const spread=side>0?length:-length*.48;
+   const f=x+length*(side>0?.6:1.12),g=y+spread;
+   blade+='M'+p(x,y)+' Q'+p((x+f)/2+3,y+spread*.18)+' '+p(f,g)+' Q'+p((u+f)/2+1,v+spread*.28)+' '+p(u,v)+'Z';
+  }
+ }
+ return path(blade,colour)+path('M0 0Q'+p(width/2,-height)+' '+p(width,drop-height),'none',colour,3)+path('M0 0Q'+p(width*.08,-height*.16)+' '+p(width*.16,-height*.294+drop*.026),'none','#ef5130',3);
+}
+function palm(x,y,h,lean,s){
+ const shades=['#094935','var(--leaf)','#095239','var(--tip)','#206b39'];
+ let head='';
+ for(let j=0;j<10;j++){
+  let right=j%2===0?1:-1,k=Math.floor(j/2),w=146-k*24+rand()*22,tall=52+k*18+rand()*19;
+  head+=group('scale('+right+' 1)',frond(w,tall,(4-k)*24+rand()*24,shades[(j+Math.floor(rand()*3))%5]));
+ }
+ const trunk=path('M-7 0L-5 -'+h+'H5L7 0Z','url(#stem)')+
+ repeat(Math.floor(h/13),j=>path('M-5.6 -'+(j*13+2)+'q5 2 11 0','none','#d2d38f',.9))+
+ path('M-6 -'+(h*.65)+'L-7 -'+(h+9)+'L6 -'+(h+5)+'L6 -'+(h*.65)+'Q0 -'+(h*.65-4)+' -6 -'+(h*.65)+'Z','url(#scarlet)')+
+ path('M-5 -'+(h*.76)+'L6 -'+(h*.85),'none','#ff8661',1);
+ return group(at(x,y)+' rotate('+lean+') scale('+s+')',trunk+group(at(0,-h),head));
+}
+$('#distance').innerHTML=repeat(56,j=>dot(22*j,170+rand()*34,16+rand()*35,'var(--far)'));
+$('#slats').innerHTML=repeat(32,j=>path('M'+(j*10+6)+' 206v108M'+(883+j*10)+' 206v108','none','var(--wood)',5))+
+ repeat(6,j=>path('M'+(j*43+20)+' 319h31M'+(912+j*43)+' 319h31','none','#ffdfa4',4));
+$('#plants').innerHTML=[[315,338,253,-9,.78],[302,338,290,8,.82],[278,338,185,-25,.77],[298,338,196,23,.73],[340,338,193,8,.6],
+ [900,338,268,12,.86],[891,338,301,-5,.85],[915,338,196,25,.88],[880,338,224,-21,.76],[860,338,211,-5,.62],
+ [150,342,244,-11,1.02],[143,342,232,16,.94],[1070,341,215,-9,1.04],[1065,341,280,20,1.02]].map(v=>palm(...v)).join('');
+$('#shadows').innerHTML=group(at(341,202)+' rotate(-26)',frond(177,68,82,'#234832'))+group(at(877,224)+' scale(-1 1)',frond(143,91,40,'#234832'));
+function bank(x,y,scale){
+ return group(at(x,y)+' scale('+scale+')',repeat(33,k=>{
+  let a=rand()*134-67,h=20+rand()*55;
+  return group(at(rand()*95,0)+' rotate('+a+')',path('M0 0Q-20 -'+h*.66+' 0 -'+h+'Q18 -'+h*.63+' 0 0',['#083c30','#226945','var(--leaf)','var(--tip)'][k%4])+path('M0 0V-'+h*.82,'none','#fff5ba55'));
+ }));
+}
+$('#understory').innerHTML=repeat(5,k=>bank(17+k*74,345,.68)+bank(824+k*77,345,.63));
+$('#waves').innerHTML=repeat(243,k=>{
+ const x=rand()*1200,y=351+rand()*194,w=rand()*111+7;
+ return path('M'+x+' '+y+'q'+w*.5+' -3 '+w+' 0q-'+w*.4+' '+(rand()*5)+' -'+w+' 0',k%4===0?'#014d581f':'#e6fff32e');
+});
+$('#steps').innerHTML=repeat(6,k=>{
+ const y=353+17*k+3*k*k,x=320-k*26,w=62+16*k,d=5+2.6*k;
+ return group(at(x,y),path('M0 0h'+w+'l-6 '+d+'h-'+w+'Z','var(--wall)')+path('M-6 '+d+'h'+w+'v5h-'+w+'Z','#204f47'));
+});
+$('#near').innerHTML=palm(25,488,312,9,1.16)+palm(1173,485,263,-8,1.14)+bank(-6,553,1.44)+bank(1059,551,1.69);
+function clock(){
+ const [h,m]=($('#clock').value||'10:10').split(':').map(Number);
+ const hand=(a,l,w,c)=>group('rotate('+a+')',path('M0 10V-'+l,'none','#041d1b',w+3)+path('M0 10V-'+l,'none',c,w));
+ $('#dial').innerHTML=repeat(60,k=>group('rotate('+k*6+')',path('M0 -86v'+(k%5?4:13),'none','#ffe3a0',k===0?7:k%5?1:4)))+
+ hand((h%12)*30+m*.5,51,8,'#f5bb59')+hand(m*6,70,4,'#fff1b2')+dot(0,0,6,'#ffdd88')+dot(0,0,2,'#563309');
+ $('#scenetitle').textContent='Tropical Modernism at '+($('#clock').value||'10:10')+', '+($('#scene').dataset.light||'day')+' lighting';
+}
+$('#clock').oninput=clock;
+all('button[data-light]').forEach(b=>b.onclick=()=>{
+ $('#scene').dataset.light=b.dataset.light;
+ all('button[data-light]').forEach(other=>other.setAttribute('aria-pressed',b===other));
+ clock();
+});
+$('#jets').innerHTML=repeat(2,side=>group(side?'translate(1200 0) scale(-1 1)':'',repeat(7,k=>{
+ const x=487-k*6,y=384+5*k,h=45+17*k,w=48+k*8;
+ const arc='M'+x+' '+y+'q-'+w*.5+' -'+h*2+' -'+w+' 0';
+ return path(arc,'none','#cafaff77',7)+path(arc,'none','#efffff',2)+
+  repeat(11,j=>dot(x-w*j/11+rand()*6,y-4*h*(j/11)*(1-j/11)-rand()*11,rand()*2,'#dbffff'))+
+  '<ellipse cx="'+(x-w)+'" cy="'+y+'" rx="24" ry="4" fill="none" stroke="#baffff"/>';
+})));
+$('#jets').style.display='none';
+$('#fountain').onclick=()=>{
+ const on=$('#fountain').getAttribute('aria-pressed')!=='true';
+ $('#fountain').setAttribute('aria-pressed',on);
+ $('#jets').style.display=on?'':'none';
+};
+clock();
+$('#beds').innerHTML=repeat(80,k=>{
+ const x=k<40?rand()*147+23:rand()*140+550,y=rand()*306+78;
+ return group(at(x,y)+' rotate('+(rand()*80)+')',repeat(7,j=>group('rotate('+(j*51)+')',path('M0 0Q-10 -15 0 -24Q10 -15 0 0',j%2?'#478b56':'#276844')))+dot(0,0,4,'#ef6742'));
+});
+const stops=[
+ [80,409,'00–15 s','Palm walk','Start at eye level. Pass between two clumps of different heights. Let the near leaves move across the frame as the first red stems appear.','Look north along the west path. The near stems give the camera a sense of scale.'],
+ [215,247,'15–32 s','Stepping stones','Follow the shallow channel upstream. Pause on the dragonfly stone and catch the clock as a broken reflection.','Look west towards the cascade. Keep a clear strip of water between the stones and planted bank.'],
+ [391,77,'32–48 s','Upper gallery','Climb behind the roof and look down across the pool. Reveal the paths through the palms and the difference between high and low planting.','Look south from above the dial. The long pool gives the whole estate a direction.'],
+ [614,231,'48–65 s','Sunken garden','Drop to fern height. Pass below broad leaves, follow the teak walk and turn towards the light at the end of the planting bed.','Look across the east walk. One bird crosses the opening, then the pool comes back into view.'],
+ [360,367,'65–90 s','Pool terrace','Hold the face in the gap between the palms. The pale triangle marks the protected view. Keep fountains, wildlife and tall foliage outside it.','Look north to the dial. This is the still camera, the hour-show position and the first performance test.']
+];
+$('#markers').innerHTML=stops.map(([x,y],i)=>group(at(x,y),dot(0,0,17,'#123b35')+'<text text-anchor="middle" y="6" font-size="17" font-weight="bold" fill="white">'+(i+1)+'</text>','class="stop"')).join('');
+$('#route').innerHTML=stops.map(([x,y,t,n,s],i)=>'<button><span class="num">0'+(i+1)+'</span><span><b>'+n+' · '+t+'</b>'+s+'</span></button>').join('');
+function choose(k){
+ all('.stop').forEach((m,i)=>m.classList.toggle('active',i===k));
+ all('#route button').forEach((b,i)=>b.setAttribute('aria-pressed',i===k));
+ $('#stopCaption').textContent=stops[k][3]+' — '+stops[k][5];
+}
+all('.stop').forEach((m,i)=>m.onclick=()=>choose(i));
+all('#route button').forEach((b,i)=>b.onclick=()=>choose(i));
+choose(4);
+all('tr td').forEach(td=>td.dataset.label=all('thead th')[td.cellIndex].textContent);
+</script></body></html>

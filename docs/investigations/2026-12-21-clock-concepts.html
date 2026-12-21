@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>18 clock ideas · World Foundry</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#f6efdb;--muted:#b8c8c6;--gold:#f2c084;--sea:#90dbca;--rule:#35494e;--paper:#101d24}
+body{margin:0;background:#0c161d;color:var(--ink);font:16px/1.57 system-ui,sans-serif}
+main,header,footer{width:min(1370px,93%);margin:auto}
+a{color:var(--sea);text-underline-offset:4px}a:hover{color:white}
+header{padding:38px 0 27px}
+.mast,.meta,nav,.bar,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.mast,.meta,.bar{justify-content:space-between}
+.mast,.label,.meta,dt,figcaption,small{font:600 12px/1.55 system-ui,sans-serif;letter-spacing:.115em;text-transform:uppercase;color:var(--gold)}
+.mast{padding-bottom:18px;border-bottom:1px solid var(--rule)}
+h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.06;text-wrap:balance}
+h1{font-size:clamp(44px,6.7vw,99px);letter-spacing:-.05em;margin:32px 0 14px}
+h1 em{color:var(--gold)} h2{font-size:clamp(31px,3.3vw,52px);margin:10px 0}
+h3{margin:0 0 12px;font-size:clamp(28px,2.6vw,43px);letter-spacing:-.025em}
+p{margin:0 0 15px}.lead{font-size:clamp(17px,1.6vw,22px);max-width:800px;color:var(--muted)}
+.picks{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:28px}
+.picks a{background:var(--paper);padding:17px 15px;text-decoration:none;color:var(--ink);font:21px/1.25 Georgia,serif}
+.picks a:hover{background:#263c40}.picks small{display:block;color:var(--sea);margin-bottom:6px;font-size:10px}
+.bar{padding:13px 0;border-block:1px solid var(--rule)}
+select{max-width:100%}button,input,select{font:inherit;color:inherit;accent-color:var(--sea)}
+button,select,input[type=time]{border:1px solid #4c6569;background:#12252c;border-radius:6px;padding:8px 12px;font-size:14px;cursor:pointer}
+button:hover,select:hover{border-color:var(--sea)}
+button[aria-pressed=true]{color:#0b2026;background:var(--sea);border-color:var(--sea)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+nav,.row{gap:7px}#count{color:var(--muted);font-size:14px}
+section{margin:39px 0 68px}section>p{color:var(--muted);max-width:820px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+article{border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:var(--paper);scroll-margin-top:18px;display:flex;flex-direction:column}
+article:target{border-color:var(--gold)}
+figure{margin:0;position:relative;background:#081419}
+figure svg,figure img{width:100%;display:block;aspect-ratio:2/1;object-fit:contain}
+figure img{background:#0a1118}
+figcaption{position:absolute;bottom:8px;left:10px;color:#fff4d9;background:#07161ddd;border-radius:3px;font-size:10px;padding:4px 8px}
+.meta{margin-bottom:15px;font-size:11px}.meta button{font-size:13px;padding:5px 10px;letter-spacing:0}
+.copy{padding:clamp(17px,2vw,30px);flex:1;display:flex;flex-direction:column}
+.pitch{color:#d3e1df;font-size:17px}
+dl{margin:0 0 16px}
+dl>div{display:grid;grid-template-columns:102px 1fr;gap:8px;border-top:1px solid var(--rule);padding:12px 0}
+dt{font-size:11px;color:var(--sea);margin-top:3px}dd{margin:0;font-size:15px;color:#e7e8e0}
+.links{display:flex;flex-wrap:wrap;gap:5px 18px;font-size:14px;margin-top:auto}
+.links a:last-child{margin-left:auto;color:var(--muted)}
+#new article{scroll-margin-top:132px}.lab{position:sticky;top:0;z-index:2;box-shadow:0 4px 18px #06111866;display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:16px;background:#182b31;margin-bottom:19px;border-radius:7px}
+.lab span{font-size:14px;color:var(--muted)}
+footer{border-top:1px solid var(--rule);padding:28px 0 60px;color:var(--muted)}
+[hidden]{display:none!important}
+@media(max-width:990px){.picks{grid-template-columns:repeat(3,1fr)}dl>div{display:block}dt{margin:0 0 5px}}
+@media(max-width:760px){#new article{scroll-margin-top:151px}.lab{padding:8px;gap:4px}.lab span{width:100%;font-size:12px}.lab label{display:none}.lab button,.lab input{font-size:12px;padding:6px}.grid{grid-template-columns:1fr}.picks{grid-template-columns:1fr 1fr}.picks a:last-child{grid-column:1/-1}header{padding-top:18px}.mast{font-size:10px}.bar nav{width:100%}section{margin-bottom:38px}}
+@media print{*{print-color-adjust:exact}button,nav,.bar,.lab,.links a:last-child{display:none}.grid{display:block}article{break-inside:avoid;margin:15px 0}figure img,figure svg{height:230px}.copy{padding:12px}dl>div{display:grid;padding:5px 0}dd,.pitch{font-size:12px}h3{font-size:25px}}
+</style></head>
+<body id="top"><header>
+<div class="mast"><span>World Foundry &nbsp; / &nbsp; 3D Clocks</span><span>Design studies &nbsp; · &nbsp; 21 December 2026</span></div>
+<h1>Eighteen ways to <em>tell time</em></h1>
+<p class="lead">Which scene would you leave playing for an afternoon? Six ideas already have artwork or prototypes. Twelve more start here with a clock, a camera move and a small experiment to see whether the idea works.</p>
+<div class="picks">
+<a href="#marigold"><small>Character animation</small>Marigold Plaza</a>
+<a href="#glass"><small>Light and colour</small>Stained Glass Cathedral</a>
+<a href="#dream"><small>Surreal scenery</small>Dalí’s Dream</a>
+<a href="#kinetic"><small>Hundreds of objects</small>Kinetic Sculpture Garden</a>
+<a href="#onsen"><small>Quiet atmosphere</small>Yukemuri Onsen</a>
+</div></header>
+<main>
+<div class="bar" id="browse"><nav aria-label="Show concepts">
+<button data-mode="all" aria-pressed="true">All 18</button><button data-mode="old" aria-pressed="false">Existing studies</button><button data-mode="new" aria-pressed="false">New ideas</button><button data-mode="saved" aria-pressed="false" id="saved">Shortlist (0)</button></nav>
+<div class="row"><select aria-label="Jump to a clock" id="jump"><option value="">Jump to a clock…</option></select><select aria-label="Filter by feature" id="feature"><option value="">All features</option><option>Character animation</option><option>Water</option><option>Light</option><option>Many objects</option><option>Atmosphere</option><option>Geometry</option><option>Mechanisms</option></select><span id="count" role="status"></span></div></div>
+<p id="empty" hidden>Nothing matches this selection. Use All 18 to browse the collection and ☆ to save ideas in this browser.</p>
+<section id="old"><span class="label">01 — 06</span><h2>Already on the drawing board</h2>
+<p>Open a picture for the full-size study. The status above each name describes the work already done. The camera moves, technical experiments and next steps are proposals.</p><div class="grid"></div></section>
+<section id="new"><span class="label">07 — 18</span><h2>New directions</h2>
+<p>These original drawings test the composition of each clock. Try a time when the hands overlap or point straight down. Can you still read the hour from across the room?</p>
+<div class="lab"><label for="time">Sketch time</label><input id="time" aria-label="Sketch time" type="time" value="10:10">
+<button data-time="12:00">Noon</button><button data-time="04:40">4:40</button><button data-time="06:30">6:30</button><button data-time="10:10">10:10</button><span>Gold marks the hour. Ivory marks the minute.</span></div><div class="grid"></div></section>
+</main>
+<footer><h3>From a sketch to a level</h3>
+<p>Build the clock and one signature movement at full viewing distance. Check the face at noon, dusk and night. Then test the most expensive feature with a live switch, a fixed camera and equal measurement windows. Record FPS over time on desktop and Cast1. Give Cast2 a separate readability and frame pacing check.</p>
+<p>Each experiment below is a proposal. A successful first pass should show a readable time, a reason to keep watching between hours and a clear path to a full scene. Review any required engine changes before implementation.</p>
+<nav><a href="2026-12-01-cuckoo-village-ideas.md">57 village ideas</a> · <a href="../howto/cuckoo-clock-village/outline-template.md">Outline template</a> · <a href="../howto/cuckoo-clock-village.md">Village HOWTO</a> · <a href="../../wflevels/clocks-menu.manifest">Current clock roster</a> · <a href="#top">Back to top ↑</a></nav></footer>
+<script>
+const ideas=[];
+function idea(id,name,status,tags,pitch,clock,show,camera,tech,test,image,caption,links=[]){
+ ideas.push({id,name,status,tags:tags.split('|'),pitch,clock,show,camera,tech,test,image,caption,links});
+}
+idea('marigold','Marigold Plaza','Grey-box built','Character animation|Light',
+'A hillside pueblo gathers for Día de Muertos. Candlelight leads from family ofrendas to a square where a guitarist, violinist, trumpeter and catrina dancer wait in four arches.',
+'Set a cream dial above the arches with a sun and moon aperture. Keep the hands dark against the lit face after sunset.',
+'The four performers step into the plaza. A Xoloitzcuintli calls the hour from the hatch. The final count cues a turn that brings the players back to their bays.',
+'Follow the marigold path uphill, cut close enough to see bow contact, then hold the whole clock house for the count.',
+'Use POSE for the players. Give the bow, violin and wrists separate attachment points. Vary the candle glow in small groups.',
+'Start with the existing plaza layout. Loop one violin phrase and watch both hands through the widest stroke. A slipping bow will be obvious in close-up.',
+'cuckoo-village-concepts/mexican-pueblo.png','Concept painting',
+[['Full plan','../plans/2026-12-12-mexican-cuckoo-village.md'],['Clock elevation','../plans/2026-12-12-mexican-cuckoo-village/elevation.html'],['Market layout','../plans/2026-12-12-mexican-cuckoo-village/greybox-market-street.html']]);
+idea('canal','Thai Canal Market','Concept painting','Water|Character animation',
+'Timber houses on stilts line a canal. A fruit boat noses up to the landing while a second boat slips under the bridge. A long-drum troupe waits on the boardwalk.',
+'Hang a large shaded dial on the river tower. Use a wide pale rim so the clock stays distinct from the roofs behind it.',
+'Boats pull alongside the boardwalk for a drum procession. A gibbon calls from its shelter in the tree beside the tower. Give it a clear silhouette for each count.',
+'Start at the bow of a boat among the baskets. Pass beneath the low bridge and rise to frame the drummers and gibbon together.',
+'Drive hull pitch, roll and water height from the same waves. Let each boat leave a short wake that widens and fades.',
+'Run two boats past one another. Watch for daylight under the hulls and wakes that slide sideways. Check the market architecture against local references before modelling the full bank.',
+'cuckoo-village-concepts/thai-canal.png','Concept painting · gibbon calls the hour',[['Concept and model notes','thai-canal-clock-concept.md']]);
+idea('hollow','Toadstool Hollow','Concept painting','Character animation|Water',
+'Warm windows spiral up mushroom stems. Four gnomes ride snails past a waterfall, carrying a horn, a drum, a lantern and a banner.',
+'Set the dial into the trunk of an old tree. Separate the frog’s little door from the hands so a noon appearance leaves twelve visible.',
+'The snail procession rounds a root bridge. The frog leans out and bobs once per hour. Its final jump sends a ring across the pond.',
+'Skim past a snail’s eye stalks, rise alongside the spiral lane, then settle across the pond with the riders below the clock.',
+'Keep the shell rigid while a travelling wave runs along the foot. Attach the saddle to the shell. Give the rider a delayed sway on slopes.',
+'Take one rider over a convex bridge. Check that the shell clears the planks and the seat stays attached, even from the lowest camera.',
+'cuckoo-village-concepts/toadstool-gnomes.png','Concept painting',[['Concept and model notes','toadstool-gnome-clock-concept.md']]);
+idea('onsen','Yukemuri Onsen','Parked plan','Atmosphere|Water|Character animation',
+'Steam drifts across a snowbound hot-spring town. Lantern reflections lengthen as the river narrows between inns. A snow monkey watches from an outdoor bath.',
+'Give the tower a softly lit face and dark hands. Keep a gap between the hot-water channels and the sightline to the dial.',
+'A portable shrine rocks gently on the bearers’ shoulders. The monkey rises through the steam and bobs for each call, then sinks back to eye level.',
+'Drift along the river at window height. Pause on the monkey, then pull back until both procession and dial fit inside the roofs.',
+'Layer slow steam, near snow and distant snow at different depths. Use the bath edges to hide the point where each plume begins.',
+'Revisit the parked plan with one lantern, one bath and a ten-second camera crossing. Check that steam softens the background without washing out the hands.',
+'../plans/2026-12-02-japanese-onsen-cuckoo-village/village-night.png','Night concept',[['Plan','../plans/2026-12-02-japanese-onsen-cuckoo-village.md'],['Daylight','../plans/2026-12-02-japanese-onsen-cuckoo-village/village-day.png'],['Hour show','../plans/2026-12-02-japanese-onsen-cuckoo-village/hourly-parade.png']]);
+idea('versailles','Versailles · The Hare and the Tortoise','Garden plan','Character animation|Mechanisms',
+'From a limestone terrace, two topiary animals trace concentric paths between clipped hedges. The long canal gives the garden a clear noon axis.',
+'The hare marks minutes on the outer studs. The tortoise marks hours continuously on the inner path. At 4:40 the hare is at eight and the tortoise is two thirds of the way from four to five.',
+'The hare stops at twelve and looks back towards the tortoise. At noon both animals share one sightline and the fountains open down the length of the canal.',
+'Begin beside the tortoise’s feet. Climb to the terrace for the time reading, with the canal pointing away from the viewer.',
+'Match each foot plant to distance travelled along its path. The hare can hop between minute marks while the tortoise creeps almost imperceptibly.',
+'Set 4:40, 11:59 and noon. Make sure the nearer animal never hides the other. Test the clock from the planned terrace height before adding hedges.',
+'../plans/2026-11-24-versailles-topiary-clock/overhead.png','Clock garden · overhead study',[['Garden proposal','../plans/2026-11-24-versailles-topiary-clock.md'],['Design sheet','../plans/2026-11-24-versailles-topiary-clock/concepts.png']]);
+idea('orchard','Wind Orchard','Desktop prototype','Many objects|Mechanisms',
+'A hillside of folded paper pinwheels turns in patches. The existing prototype shares a rotor across up to 512 pinwheels. A clock would give the gusts a destination.',
+'Add a windmill with two slim hands on a stationary hub. Put the spinning sails behind the face so wind speed cannot alter the reading.',
+'One gust travels from the lowest row to the ridge. Twelve groups briefly turn their bright sides towards the camera, stopping at the current hour.',
+'Track the leading edge of the gust between two rows, then turn uphill to reveal its shape across the orchard.',
+'Reuse the prototype’s shared rotors and grouped posts. Compute gust arrival from each post’s position and vary rotor inertia by size.',
+'At the default 256 rotors, compare a travelling gust with independent rotation. Check both the pattern from the ridge and frame pacing near the posts.',
+'2026-12-20-wind-orchard/day.png','World Foundry · desktop prototype',[['Investigation','2026-12-20-wind-orchard.html'],['Night capture','2026-12-20-wind-orchard/night.png'],['Run the prototype','2026-12-20-wind-orchard/results.md']]);
+idea('kinetic','Kinetic Sculpture Garden','Motion study','Many objects|Geometry|Light',
+'Hundreds of brushed steel leaves balance on thin stems across a tidal lawn. From the path they look scattered. From the upper terrace they form a single enormous dial.',
+'Two radial rows turn their broad sides to the sun. A short copper row marks hours and a longer silver row marks minutes. Twelve fixed stone plinths anchor the reading.',
+'A ripple of reflected sky crosses the lawn. Each hour plinth sends out one more ring until the count is complete. The hands stay still through the ripple.',
+'Walk through the stems at shoulder height. Rise into the one view where the broken reflections join into two clean hands.',
+'Share three leaf meshes. Use a seeded placement field and a common wave phase with per-stem delays. Compare polished and rough metal highlights.',
+'Start with 96 leaves. Check the dial from both ends of the terrace and count flashes at night. Increase density only if the hands still read.');
+idea('dream','Dalí’s Dream','Surreal landscape','Geometry|Light',
+'A soft clock folds over a freestanding stone arch in a salt flat. A second, tiny arch on the horizon casts a shadow that seems far too long for it.',
+'Keep the mechanism on a rigid circular island. Let the enamel below six stretch into hanging lobes. The thick rim and numerals follow the folds.',
+'The hanging edge draws itself up one fold at a time. For a moment the clock becomes a perfect circle. Then gravity seems to return.',
+'Follow the long shadow to its source, pass through the arch, and turn back to see the clock hanging above the empty landscape.',
+'Blend a small set of authored shapes on the rim. Keep the hand pivots in a separate rigid transform and compare the changing silhouette with its shadow.',
+'Try 6:30 and noon on a side-lit arch. Check that neither hand cuts into the folded metal and the lower numerals remain in order.');
+idea('venice','Venetian Carnival','Water procession','Water|Character animation|Light',
+'By twilight, striped mooring poles and lanterns mark a route to the masked ball. A succession of gondolas carries the guests beneath a pale stone bridge.',
+'A dark blue dial with gold stars crowns the bridge. Let reflected light move on the arch below, leaving the dial evenly lit.',
+'The first gondola turns broadside. Guests lift their masks in pairs as a winged lion opens its wings above the parapet. Small fireworks bloom behind the roofs.',
+'Start under the bridge looking towards lanterns on the water. Back away ahead of the first gondola and tilt up to the lion.',
+'Combine the rower’s stroke with a rocking hull and drifting cloth. Clip reflected façades at the banks and limit fireworks to the far skyline.',
+'Follow the oar blade through one cycle. Check for a continuous point of contact with the water and a firm grip on the handle as the hull rolls.');
+idea('workshop','The Clockmaker’s Workshop','Mechanical close-up','Mechanisms|Light',
+'The camera is the size of a screw head. A workbench becomes a landscape of brass gears, ruby bearings, oiled wood and tiny enamel birds.',
+'A skeleton dial exposes the wheel train behind two opaque hands. A small pendulum sets the beat. A pale chapter ring separates the minute marks from the teeth.',
+'A cam lifts a row of birds. One turns to another before the last bird taps a bell once for each hour. The cam lowers them in reverse order.',
+'Travel through the spokes of a slow wheel, hold a close view of the escapement locking, then emerge through the face for the count.',
+'Derive meshing wheel angles from integer tooth counts and one time source. Use a separate continuous phase for the escapement and pendulum.',
+'Build two meshing gears and a pawl. Step frame by frame through a reversal, then resume after a large time jump. Teeth should stay engaged without a burst of missed chimes.');
+idea('fireflies','Bioluminescent Forest','Living dial','Many objects|Atmosphere|Light',
+'A dark pool mirrors a gap in the canopy. Fireflies drift out of the ferns and collect above a fallen log, leaving paths of fading green light.',
+'Twelve seed pods form a persistent ring. Amber insects hold the short hand and pale insects hold the long one. Individuals exchange places slowly along each line.',
+'The free swarm draws a widening helix. A pulse travels around the pods to the current hour, then the insects settle back into the ferns.',
+'Follow one insect out of the undergrowth. Ease into a still view across the pool before the swarm gathers.',
+'Assign stable targets to insects in the hands. Test soft additive sprites, bounded glow and a darker patch of forest behind the face.',
+'At 12:00 and 6:30, compare 256 and 1,024 insects. Keep a visible tip for each hand even when they overlap. Inspect bright clusters for flicker.');
+idea('stairs','Escher’s Impossible City','Perspective puzzle','Geometry|Character animation',
+'Cream stairways wind around a blue courtyard. A porter carrying a red parcel climbs continuously and arrives back at the same door.',
+'A fixed clock bridges the central void. Its twelve arches read correctly from the main balcony. Seen from the side, the arches belong to three separate towers.',
+'The porter delivers the parcel to a door directly below the starting point. As the shutters close, a second porter appears to take it from the first.',
+'Hold the precise balcony view for the handoff. A passing parapet masks the cut to a side view that reveals how far apart the staircases are.',
+'Stage forced perspective with aligned landings, occluders and separate walking paths. Match projected foot positions at each handoff.',
+'Build just two flights and the balcony. Compare 16:9 and a narrow window. Measure the camera range that keeps the stair edges joined and the parcel continuous.');
+idea('deco','Art Deco Metropolis','City at night','Light|Many objects|Mechanisms',
+'A stepped skyline glows in jade and amber. An elevated train threads the towers while airships cross the last strip of sunset.',
+'An illuminated clock occupies the crown of the tallest tower. Long ribs radiate into the façade. Switching office lights never changes the contrast behind the hands.',
+'The express arrives on the hour. Successive floors light from the station to the crown. Two searchlights cross above the roof as the airship clears it.',
+'Ride beside the train past lit windows. Let it enter a tunnel as the camera climbs the building and centres on the clock.',
+'Use repeated façade sections with varied window masks. Compare emissive windows alone with a few moving light sources and tightly limited bloom.',
+'Build one block and move the camera past it at train speed. Watch the smallest windows for shimmer and the clock ticks for merging highlights.');
+idea('koi','Japanese Koi Garden','Water garden','Water|Character animation|Atmosphere',
+'Two koi move between floating leaves beneath a flowering cherry tree. A petal lands beside a fish and a ripple reaches the stepping stones.',
+'Twelve stones mark the hours around a shallow circular pool. Two slender inlaid hands turn under clear water. Let the fish travel beyond the hour ring as well.',
+'A droplet strikes a bronze bowl. The koi circle in opposite directions, meet beside the current hour stone and turn away under the lilies.',
+'Begin just above the surface with the fish in profile. Rise to a near-overhead view before the ripple reaches the dial.',
+'Use a shared wave field for reflected branches and floating leaves. Combine a swimming spine with gentle pectoral fin motion and steer fish around the stones.',
+'Send one bright koi across the hands at noon. Test how much refraction and petal coverage the dial can tolerate before the reading becomes ambiguous.');
+idea('balloons','The Balloon Festival','Aerial panorama','Many objects|Atmosphere|Light',
+'A valley fills with striped balloons at dawn. Some are still inflating in the meadow. Others drift high enough to throw small moving shadows across the next ridge.',
+'An enormous clock lies flat in the launch field. Twelve tethered balloons mark the perimeter. The hands run along two bright strips of fabric just above the grass.',
+'Burners flare in sequence up to the hour. One special balloon lifts from the noon gate while the tethered ring holds its position.',
+'Start inside a basket looking across ropes and fabric. Float upwards until the field resolves into a clock. Keep the noon gate at the top of the view.',
+'Reuse envelope geometry with a palette per balloon. Vary wind by altitude and let the baskets lag behind their envelopes as the wind changes.',
+'Try 32 balloons at three heights with the same seed. Check envelope overlap and shadows at sunrise before expanding the valley population.');
+idea('glass','Stained Glass Cathedral','Lighting study','Light|Atmosphere|Geometry',
+'A great rose window fills the end of a vaulted nave. Ruby and cobalt light crosses pale stone, climbs the columns and breaks into individual flecks on the pews.',
+'The window is the clock. Twelve petals surround a deep blue centre. Brass hands have dark outlines so they remain distinct over both glass and shadow.',
+'At the first count a petal ignites at twelve. Each following count lights its neighbour. The final petal releases a fan of colour down the aisle.',
+'Begin on the coloured floor. Follow the edge of a shaft up a column and pull back through an arch until the complete rose fills most of the frame.',
+'Compare a projected colour pattern on stone with a baked colour layer. Test dust separately from the visible light shafts. Keep the window luminous after dusk.',
+'Build one window, one column and a floor. Move the light through three angles. Look for colour leaking through the column, then check hand contrast with the brightest petal behind it.');
+idea('atlantis','Underwater Atlantis','Submerged ruins','Water|Light|Atmosphere',
+'Broken columns descend into blue water. A reef has grown through the steps of a sunken plaza. Small fish scatter when a heavy bronze ring begins to turn.',
+'A tilted stone dial rests against the remains of an arch. Bright metal edges catch the light. Keep coral growth outside the ring of minute marks.',
+'The outer relief advances by one carved panel. Bubbles escape from vents around the rim in a count, and the fish reunite above the arch.',
+'Descend through a broken ceiling with the school. Cross behind a column and settle square to the dial as the mechanism wakes.',
+'Reuse swimming animation from Aquarium where it fits. Compare moving caustics, distance colour and suspended particles individually at a fixed depth.',
+'Frame the same dial through three distances of water. Check that the far columns recede while the engraved marks remain clear. Look for bubbles clipping through the arch.');
+idea('orrery','Mechanical Solar System','Tabletop orrery','Mechanisms|Geometry|Light',
+'A tiny brass sun burns above a walnut table. Concentric rings carry enamel planets. Their moons wheel independently on hair-thin arms.',
+'The inner gold planet marks the hour. The outer ivory planet marks the minute. A single red bead on a third track marks seconds. Keep the other orbits visually quieter.',
+'The smaller orbit planes tilt towards the viewer to make a brief fan. A shutter opens around the sun and a beam points to the current hour mark.',
+'Pass a cratered moon close enough to see the enamel. Rise above the mechanism until the two timekeeping orbits look circular.',
+'Nest moon transforms under their planets and drive the clock rings directly from local time. Give the decorative orbits independent periods. This is a mechanical fantasy with no astronomical accuracy claim.',
+'Try 12:00, 3:15 and 6:30. Check that both planets remain visible on one radius, then change the time and resume from sleep to test phase continuity.');
+const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));
+const gold='#ffbc60', ivory='#fff5d8', ink='#10202c', sea='#72cec7';
+const group=(x,y,s,a=0)=>'<g transform="translate('+x+' '+y+') rotate('+a+')">'+s+'</g>';
+const shape=(tag,props,f='none',stroke='none',w=1)=>'<'+tag+' '+props+' fill="'+f+'" stroke="'+stroke+'" stroke-width="'+w+'"/>';
+const path=(d,...c)=>shape('path','d="'+d+'"',...c);
+const circle=(x,y,r,...c)=>shape('circle','cx="'+x+'" cy="'+y+'" r="'+r+'"',...c);
+const rect=(x,y,w,h,...c)=>shape('rect','x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'"',...c);
+const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+const ring=(n,fn)=>repeat(n,i=>group(0,0,fn(i),i*360/n));
+const palettes=[
+['#153952','#eead80','#477c7c'],['#492d59','#ed8465','#e7b886'],['#26305c','#d57467','#bd856a'],
+['#291c20','#8f4d32','#da9955'],['#081626','#115450','#47b487'],['#234568','#9fbcc7','#faf0d5'],
+['#162046','#ff9666','#53cabe'],['#203d54','#689d91','#f7acbc'],['#486bac','#ffcf93','#ba5647'],
+['#0a1028','#5c3158','#e0a94f'],['#13728c','#062133','#77e7cc'],['#090e21','#30324f','#db9b64']];
+function sketch(d,index,h,m){
+ const i=index-6,[top,bottom,accent]=palettes[i],key='sky'+i;
+ let seed=9561+i, rand=()=>((seed=seed*16807%2147483647)/2147483647);
+ let scene=rect(0,0,600,300,'url(#'+key+')'),face='',front='',x=300,y=146,r=90;
+ const hill=(base,fill)=>path('M0 '+base+' q90 -47 203 0 t198 -2 t200 0 V300 H0Z',fill);
+ const stars=(n,col)=>repeat(n,()=>circle(rand()*600,rand()*275,rand()*1.4+.3,col));
+ const blocks=(n,fill,glow)=>repeat(n,j=>{
+  let w=600/n,h=40+rand()*120;
+  return group(j*w,300-h,rect(0,0,w+1,h,fill)+rect(w*.2,-13,w*.6,14,fill)+repeat(5,k=>rect(6,k*15+6,w-12,3,rand()>.4?glow:fill)))
+ });
+ const gear=(cx,cy,r,n,col)=>group(cx,cy,ring(n,()=>rect(-r*.09,-r-6,r*.18,11,col))+circle(0,0,r,'none',col,11)+ring(6,()=>rect(-4,-r,8,r,col))+circle(0,0,13,ink,col,6));
+ const column=(cx,cy,w,h,col)=>group(cx,cy,rect(0,0,w,h,col)+rect(-6,0,w+12,9,col)+rect(-4,12,w+8,4,col)+rect(4,20,3,h-20,'#ffffff25')+rect(-6,h-10,w+12,10,col));
+ const balloon=(cx,cy,s,c)=>'<g transform="translate('+cx+' '+cy+') scale('+s+')">'+path('M0 44 Q-70 -23 0 -36 Q70 -23 0 44Z',c)+path('M0 43 Q-30 -22 0 -36 Q30 -22 0 43Z',ivory)+rect(-6,45,12,9,ink)+'</g>';
+ const fish=(cx,cy,a,c)=>group(cx,cy,path('M-24 0 Q-7 -17 24 0 Q-7 17 -24 0 L-35 9 L-35 -9Z',c)+circle(14,-1,1.7,ink),a);
+ if(i===0){
+  scene+=circle(474,68,30,'#ffe0aa')+hill(165,'#435060')+hill(202,'#174954')+hill(258,'#0c333e');
+  scene+=repeat(69,j=>{let x=rand()*600,y=167+j*2,s=14+rand()*44;
+    return group(x,y,path('M0 0V-'+s,'none','#b1cec0',1.5)+group(0,-s,path('M0 0Q-42 -1 -26 -18Q-6 -28 0 0Q42 1 26 18Q6 28 0 0',j%3?sea:gold,ink),j*14))});
+  face=ring(12,j=>path('M0 -82Q-23 -101 0 -113Q21 -94 0 -82',j%2?gold:sea));
+ }else if(i===1){
+  x=332;y=122;r=82;
+  scene+=circle(104,96,39,'#ffdda1')+hill(210,'#7c4055')+hill(239,'#e6a778')+path('M124 300L292 233H414L558 300Z','#9b5451')+path('M204 252V134A125 125 0 0 1 454 134V252H408V135A80 80 0 0 0 248 135V252Z','#613748')+path('M78 250V169L117 110M78 170L35 144M78 198L130 172','none','#442b41',7);
+  face=path('M-91 -10Q-110 44 -75 78 C-41 94 -76 165 -34 154 C-7 142 -19 95 4 98 Q37 93 45 131 Q57 150 64 105 L89 4Z','#edb269','#582f45',5);
+ }else if(i===2){
+  r=70;y=99;
+  scene+=blocks(17,'#452743','#c98158')+rect(0,214,600,86,'#193553')+repeat(70,()=>rect(rand()*600,219+rand()*80,rand()*46,2,rand()>.5?'#427893':'#b97965'));
+  scene+=path('M0 211V145Q300 99 600 145V211H488Q300 118 112 211Z','#f1b580')+path('M0 144Q300 96 600 144','none','#fff1be',5);
+  for(let x of [32,72,517,556])scene+=group(x,118,rect(-5,0,10,149,'#efd5aa')+repeat(6,k=>path('M-5 '+(k*23)+'l10 9','none','#c54042',8)));
+  front=group(216,249,path('M-84 -22 Q0 7 98 -23 Q73 18 -60 8Z','#101932')+circle(2,-36,8,gold)+path('M-10 -11L0 -33L14 -10Z',ink)+path('M2 -28L40 14','none','#dfb77a',3));
+ }else if(i===3){
+  scene+=repeat(13,j=>gear(rand()*600,rand()*300,24+rand()*64,16,j%2?'#bc7146':'#683828'))+gear(114,139,89,24,'#e4ae71')+gear(486,208,87,20,'#d99554');
+  face=ring(24,()=>rect(-6,-106,12,14,'#e0aa66'))+circle(0,0,96,'none','#cc8241',9);
+ }else if(i===4){
+  scene+=hill(235,'#073636')+repeat(19,j=>{const a=rand()*600,b=rand()*80-40;return path('M'+a+' 253q'+b+' -82 '+b+' -300','none','#061f2b',3+rand()*15)})+rect(0,235,600,65,'#051e28')+stars(180,'#a8f588');
+  front=repeat(64,()=>rect(150+rand()*300,251+rand()*43,rand()*20,1,'#9ae89d88'));
+  face=ring(12,()=>circle(0,-101,5,'#beff92')+circle(0,-101,10,'#c6ff7520'));
+ }else if(i===5){
+  scene+=blocks(9,'#3a5c71','#67909b');
+  for(let j=0;j<4;j++){
+   const steps=repeat(9,k=>rect(k*20,-k*10,20,130,'#dfc7a2',ink,1)+rect(k*20,-k*10,20,7,ivory));
+   scene+='<g transform="translate('+(j%2?600:0)+' '+(j<2?118:266)+') scale('+(j%2?-1:1)+' 1)">'+steps+rect(163,-103,17,17,'#c94a36')+'</g>';
+  }
+  face=ring(12,()=>path('M-18 -92 V-108 A18 18 0 0 1 18 -108 V-92','none',ivory,6));
+ }else if(i===6){
+  y=114;r=68;
+  scene+=path('M290 268L25 0H101L293 268L501 0H567L297 268Z','#fff4b828')+blocks(18,'#172839','#de8560')+rect(212,90,176,210,ink)+rect(237,49,126,251,ink)+rect(264,23,72,277,ink)+rect(297,3,6,40,gold)+repeat(11,k=>rect(224+k*15,113,3,187,k%2?gold:sea));
+  scene+=group(112,51,path('M-49 0Q0 -34 58 0Q0 34 -49 0L-68 12V-12Z','#ffe1b7')+rect(-9,16,23,6,ink),-9);
+  front=path('M0 262 Q184 184 600 263','none','#080e1d',16)+path('M0 254 Q184 176 600 255','none',sea,4);
+ }else if(i===7){
+  scene+=repeat(17,()=>circle(rand()*600,rand()*300,12+rand()*42,'none','#b7edcf32',2))+repeat(30,()=>group(rand()*600,rand()*300,path('M0 0 L32 -3 A32 32 0 1 1 23 -22Z','#214f49','#598f68',2),rand()*360));
+  scene+=fish(104,135,23,'#f79a61')+fish(473,190,-66,ivory)+fish(531,93,150,'#ef6740')+stars(60,'#ffc4cb');
+  face=ring(12,()=>circle(0,-104,10,'#bbc5b4',ink,2));
+ }else if(i===8){
+  y=188;r=72;
+  scene+=hill(200,'#6c7982')+hill(237,'#536652')+hill(264,'#2e4a44');
+  scene+=repeat(32,j=>balloon(rand()*600,20+rand()*143,.15+rand()*.38,[gold,'#b8474b',sea][j%3]))+balloon(84,103,1.58,'#a23749')+balloon(501,133,1.27,'#177d94');
+  face=ring(12,j=>circle(0,-85,8,j%2?gold:ivory,ink,2));
+ }else if(i===9){
+  y=132;r=82;
+  scene+=path('M220 76L57 300H555L367 76Z','#f2ab4c22')+repeat(16,j=>path('M300 136L'+(40+j*33)+' 300h33Z',['#3d80cf4d','#ba475258','#6fced044'][j%3]));
+  for(let x of [28,110,469,552])scene+=column(x,0,25,285,'#190f25');
+  scene+=path('M96 253V145Q96 16 300 -40 Q504 16 504 145V253','none','#be8263',8);
+  face=circle(0,0,121,ink,gold,3)+ring(12,j=>path('M0 -39Q-57 -91 0 -117Q57 -91 0 -39Z',['#dc5065','#3386bd','#468c95'][j%3],ink,4)+circle(0,-98,7,'#f1b65f',ink,2));
+ }else if(i===10){
+  y=162;
+  scene+=repeat(8,j=>path('M'+(100+j*60)+' 0l-150 300h40l130 -300Z','#98eeda19'))+hill(243,'#135267');
+  for(let x of [34,108,423,536])scene+=group(x,246,column(0,-171,38,181,'#265766'),x%3?8:-9);
+  scene+=hill(269,'#0e384a')+stars(70,'#a6f1df')+repeat(13,j=>fish(27+rand()*164,25+rand()*75,-8,'#142f44'));
+  face=ring(12,()=>rect(-15,-111,30,21,'#73a9a1',ink,3));
+ }else{
+  scene+=stars(180,'#ffdeb0')+repeat(5,j=>group(300,149,'<ellipse rx="'+(145+j*30)+'" ry="'+(58+j*9)+'" fill="none" stroke="#c28e55" stroke-width="1.3"/>',j*7-18))+circle(74,156,26,'#8c5651',gold,2)+circle(534,97,15,sea)+circle(552,69,5,ivory);
+  face=circle(0,0,115,ink,'#dba762',3);
+ }
+ const floating=[0,4,11].includes(i);
+ const plate=circle(0,0,r,i===9?'#101a3a99':ink,accent,4)+circle(0,0,r-8,'none',accent,1)+ring(60,k=>rect(k%5?-.7:-2,-r+10,k%5?1.4:4,k%5?4:11,k%5?'#9ba5a5':ivory));
+ function hand(len,w,c,a){
+  let s=path('M0 7V-'+len,'none','#091628',w+3)+path('M0 7V-'+len,'none',c,w);
+  if(i===11)s=circle(0,0,len,'none',c,1)+path('M0 0V-'+len,'none',c,1);
+  if(i===0||i===4)s=repeat(10,j=>circle(0,-(j+1)*len/10,w*.55,c));
+  return group(0,0,s+circle(0,-len,floating?5:3,c,ink,1),a);
+ }
+ const hands=hand(r*.46,8,gold,(h%12)*30+m*.5)+hand(r*.74,4,ivory,6*m)+circle(0,0,i===11?13:6,gold,ink,1.5);
+ return '<svg role="img" aria-label="'+d.name+' clock sketch at '+h+':'+String(m).padStart(2,'0')+'" viewBox="0 0 600 300"><defs><linearGradient id="'+key+'" x2="0" y2="1"><stop stop-color="'+top+'"/><stop offset="1" stop-color="'+bottom+'"/></linearGradient></defs>'+scene+group(x,y,face+plate+hands)+front+'</svg>';
+}
+let mode='all', saved=new Set();
+const storageKey='wf-clock-concepts-2026-12-21';
+try{saved=new Set(JSON.parse(localStorage.getItem(storageKey)||'[]').filter(id=>ideas.some(d=>d.id===id)))}catch(e){}
+for(const [index,d] of ideas.entries()){
+ const page=document.createElement('article');
+ page.id=d.id;
+ $('#jump').add(new Option(String(index+1).padStart(2,'0')+' · '+d.name,d.id));
+ const art=d.image?'<a href="'+d.image+'"><img alt="'+d.name+' — '+d.caption+'" src="'+d.image+'"></a><figcaption>'+d.caption+'</figcaption>':'';
+ const fields=[['Read time',d.clock],['On the hour',d.show],['Camera',d.camera],['Technique',d.tech],['First test',d.test]];
+ page.innerHTML='<figure>'+art+'</figure><div class="copy"><div class="meta"><span>'+String(index+1).padStart(2,'0')+' &nbsp; / &nbsp; '+d.status+'</span><button aria-label="Shortlist '+d.name+'"></button></div><h3>'+d.name+'</h3><p class="pitch">'+d.pitch+'</p><dl>'+fields.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')+'</dl><div class="links">'+d.links.map(([n,u])=>'<a href="'+u+'">'+n+'</a>').join('')+'<a href="#browse">Browse ↑</a></div></div>';
+ $(d.image?'#old .grid':'#new .grid').appendChild(page);
+ d.page=page;d.star=page.querySelector('button');
+ d.star.onclick=()=>{
+  if(saved.has(d.id))saved.delete(d.id);else saved.add(d.id);
+  try{localStorage.setItem(storageKey,JSON.stringify([...saved]))}catch(e){}
+  update();
+ };
+}
+function update(){
+ const feature=$('#feature').value;
+ all('button[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
+ $('#saved').textContent='Shortlist ('+saved.size+')';
+ let n=0;
+ for(const d of ideas){
+  const yes=saved.has(d.id);
+  d.star.textContent=yes?'★ Saved':'☆ Shortlist';d.star.setAttribute('aria-pressed',yes);
+  d.page.hidden=!(mode==='all'||mode==='saved'&&yes||mode===(d.image?'old':'new'))||!!(feature&&!d.tags.includes(feature));
+  if(!d.page.hidden)n++;
+ }
+ for(const s of all('section'))s.hidden=!s.querySelector('article:not([hidden])');
+ $('#empty').hidden=n>0;$('#count').textContent=n+' of '+ideas.length;
+}
+function renderTime(){
+ if(!$('#time').value)return;
+ const [h,m]=$('#time').value.split(':').map(Number);
+ ideas.forEach((d,i)=>{if(!d.image)d.page.querySelector('figure').innerHTML=sketch(d,i,h,m)+'<figcaption>Dial study · '+$('#time').value+'</figcaption>'});
+}
+for(const b of all('[data-time]'))b.onclick=()=>{$('#time').value=b.dataset.time;renderTime()};
+for(const b of all('[data-mode]'))b.onclick=()=>{mode=b.dataset.mode;if(mode==='all')$('#feature').value='';update()};
+$('#feature').onchange=update;
+$('#time').oninput=renderTime;
+function follow(){
+ const d=ideas.find(d=>location.hash==='#'+d.id);
+ if(d){if(d.page.hidden){mode='all';$('#feature').value='';update()}d.page.scrollIntoView()}
+}
+for(const a of all('.picks a'))a.onclick=()=>{mode='all';$('#feature').value='';update()};
+$('#jump').onchange=()=>{
+ const id=$('#jump').value;
+ if(!id)return;
+ $('#jump').value='';
+ location.hash=id;
+ follow();
+};
+update();renderTime();window.addEventListener('hashchange',follow);follow();
+</script></body></html>

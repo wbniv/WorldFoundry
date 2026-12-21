@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scarlet Gardens · Homeboard acoustic screensaver · World Foundry</title>
+<style>
+:root{--ink:#133b32;--paper:#f8f5e9;--line:#ccd5c4;--red:#a93223;--dark:#103f37;--mint:#b3e7cf}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.55 system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+main,nav,header,footer{width:min(1210px,92%);margin:auto}
+nav,.row,.buttons{display:flex;gap:10px 22px;align-items:center;flex-wrap:wrap}
+nav{justify-content:space-between;font-size:14px;border-bottom:1px solid var(--line);padding:24px 0}
+nav a{text-decoration:none}a{color:#11604f;text-underline-offset:4px}a:hover{color:var(--red)}
+header{padding:42px 0 15px}
+.label,small,th,.number{font:700 12px/1.5 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--red)}
+h1,h2,h3{font:400 clamp(34px,4.2vw,63px)/1.06 Georgia,serif;letter-spacing:-.037em;margin:10px 0 18px}
+h1{font-size:clamp(56px,8.6vw,117px);margin:5px 0 15px}
+h1 i{color:var(--red)}h3{font-size:clamp(23px,2.3vw,33px);letter-spacing:-.022em}
+p{margin:0 0 1em}.lead{font:clamp(21px,2vw,29px)/1.38 Georgia,serif;max-width:950px}
+.intro{max-width:840px;font-size:19px}
+section{margin:65px 0}
+#forest{margin:0 0 36px;scroll-margin-top:10px}
+#forest img{width:100%;height:auto;border-radius:18px;display:block}
+#forest .hint{max-width:none;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+details{margin:25px 0;font-size:15px;max-width:920px}summary{cursor:pointer;color:#11604f}details p{margin:10px 0}
+#preview{margin-top:12px}
+.panel{background:var(--dark);border-radius:18px;color:#f5f1de;overflow:hidden}
+.layout{display:grid;grid-template-columns:1.85fr 1fr;align-items:center}
+figure{margin:0;background:#0b332e;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+svg{display:block;width:100%;font-family:system-ui,sans-serif}
+figcaption{padding:15px 6% 24px;min-height:105px;font-size:15px}
+figcaption b{font:25px Georgia,serif;display:block;margin-bottom:5px}
+.controls{padding:26px 28px}
+button{font:inherit;color:inherit;border-radius:40px;border:1px solid #729486;background:transparent;padding:7px 13px;cursor:pointer}
+button:hover,button[aria-pressed=true],#play{background:#ffebba;color:#103f37;border-color:#ffebba}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #fa8751;outline-offset:3px}
+.buttons{gap:7px;font-size:14px;margin:10px 0 18px}
+#play{font-weight:700;padding:10px 20px;width:100%;border-radius:9px}
+.panel small,.panel .label{color:var(--mint)}
+#status{font-size:14px;color:var(--mint);margin:10px 0 18px}
+.knob{display:grid;grid-template-columns:84px minmax(60px,1fr) 42px;align-items:center;gap:10px;font-size:14px;padding:5px 0}
+.knob output{text-align:right;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:#f8c76e;cursor:pointer;margin:0}
+#meter{color:#ffdfa2;font-size:14px;border-top:1px solid #577867;padding-top:12px}
+.hint{font-size:14px;max-width:970px;margin:12px 0;color:#486458}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+aside{padding:24px;background:#e4ecdc;border-left:4px solid #b93626}aside p:last-child,.box p:last-child{margin:0}
+table{border-collapse:collapse;width:100%;font-size:16px;text-align:left}
+th,td{padding:13px 14px;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:#e3ebda}td:first-child{font-weight:650;width:21%}td:nth-child(2){width:38%}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.box{background:#fffdf5;border-top:3px solid #327568;padding:21px 23px}
+.box p{font-size:16px}.box h3{margin-bottom:10px}
+.flow{display:flex;align-items:stretch;gap:8px;margin:25px 0;flex-wrap:wrap}
+.flow div{flex:1;background:#deeadb;padding:16px;min-width:150px;font-size:15px}
+.flow b{display:block;margin-bottom:6px}
+.flow span{align-self:center;color:var(--red);font-size:22px}
+ol{padding-left:24px}li{padding:0 0 12px 6px;max-width:990px}li::marker{font-weight:bold;color:var(--red)}
+footer{margin-bottom:38px;border-top:1px solid var(--line);padding:20px 0;font-size:15px}
+@media(max-width:925px){.layout{grid-template-columns:1fr}.controls{display:grid;grid-template-columns:1fr 1fr;gap:22px}figcaption{min-height:0}.flow{display:block}.flow span{display:block;transform:rotate(90deg);width:26px;margin:auto;text-align:center}}
+@media(max-width:700px){.two,.grid,.controls{grid-template-columns:1fr;gap:12px}section{margin:45px 0}body{font-size:16px}.controls{padding:20px}.row{gap:6px 15px}table,tbody,tr,td{display:block}thead{display:none}tr{padding:13px 0;border-bottom:1px solid var(--line)}td:nth-child(n){width:100%;border:none;padding:3px 0}td:first-child{font-size:19px}td:not(:first-child):before{content:attr(data-heading);display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--red);font-weight:700}header{padding-top:28px}}
+@media print{*{print-color-adjust:exact}nav,.controls{display:none}.layout{display:block}figure{max-width:680px;margin:auto}body{font-size:11pt}section{margin:24px 0}tr,.box,figure,aside{break-inside:avoid}h2,h3{break-after:avoid}}
+</style>
+</head>
+<body id="top">
+<nav><b class="label">World Foundry &nbsp; / &nbsp; Homeboard</b><div class="row"><a href="#forest">Forest concept</a><a href="#preview">Motion study</a><a href="#garden">Choreography</a><a href="#host">Integration</a><a href="#test">First trial</a></div></nav>
+<header>
+<span class="label">Acoustic screensaver &nbsp; · &nbsp; Design investigation &nbsp; / &nbsp; 21 December 2026</span>
+<h1><i>Scarlet</i> Gardens</h1>
+<p class="lead">Lipstick palms surround you. Behind the nearest scarlet stems, dozens more catch the morning light. A bass note sends a gust from clump to clump. As a voice rises, the tall fronds lift and reveal another layer of red.</p>
+</header>
+<main>
+<section id="forest" aria-label="Rainforest concept art">
+<a href="2026-12-21-scarlet-gardens/lipstick-palm-forest.png"><img src="2026-12-21-scarlet-gardens/lipstick-palm-forest.png" width="1672" height="941" alt="A dense forest of lipstick palms. Dozens of scarlet crownshafts rise from ferns at different heights and recede into the morning mist."></a>
+<p class="hint"><span>Lipstick palm forest at first light · Concept art for the proposed scene</span><a href="#preview">Try the motion study ↓</a></p>
+</section>
+<section id="preview" aria-label="Visual response preview">
+<span class="label">Interactive motion study</span><h2>How the forest responds</h2>
+<p class="intro">Homeboard keeps playing your music or podcast. The screensaver adds no sound. Try the silent sketch below to see how each part of the forest would move.</p>
+<div class="panel"><div class="layout">
+<figure>
+<svg viewBox="0 0 800 460" role="img" aria-labelledby="title desc">
+<title id="title">Lipstick palms in a tropical forest</title>
+<desc id="desc">Clumps of scarlet palms fill the foreground, middle distance and background. Sunlight filters through their overlapping crowns. A simulated gust moves the ferns from left to right. Longer cues lift the palm fronds and short accents turn leaflets toward the sun.</desc>
+<defs>
+<linearGradient id="mist" x2=".38" y2="1"><stop stop-color="#296659"/><stop offset=".5" stop-color="#7aab83"/><stop offset="1" stop-color="#1d5343"/></linearGradient>
+<radialGradient id="sun"><stop stop-color="#fffcc2"/><stop offset=".4" stop-color="#f5ed98" stop-opacity=".64"/><stop offset="1" stop-color="#f2e998" stop-opacity="0"/></radialGradient>
+<linearGradient id="light" x1="1" y1="0" x2=".3" y2="1"><stop stop-color="#fff4b2" stop-opacity=".56"/><stop offset="1" stop-color="#fffcba" stop-opacity="0"/></linearGradient>
+<linearGradient id="floor" x2=".16" y2="1"><stop stop-color="#3d6136"/><stop offset="1" stop-color="#052f29"/></linearGradient>
+<linearGradient id="red" x2=".24" y2="1"><stop stop-color="#fb401f"/><stop offset=".45" stop-color="#de151a"/><stop offset="1" stop-color="#95051b"/></linearGradient>
+<g id="frond"></g>
+<path id="blade" d="M0 0Q-16 -31 9 -56Q17 -32 0 0"/>
+<g id="tuft"></g>
+<g id="fern"></g>
+<g id="shade"></g>
+</defs>
+<rect width="800" height="460" fill="url(#mist)"/>
+<g id="trees"></g>
+<circle cx="644" cy="9" r="322" fill="url(#sun)"/>
+<g id="boughs"></g>
+<path d="M0 257Q108 235 231 285T503 293T800 254V460H0Z" fill="url(#floor)"/>
+<g id="undergrowth"></g>
+<g id="distant" opacity=".77"></g>
+<path fill="url(#light)" d="M641 0H668L246 391H136ZM676 0H684L377 370H322ZM710 0H742L493 361H408Z"/>
+<g id="grove"></g>
+<g id="ferns"></g>
+<path fill="#302f1d" d="M370 431Q625 367 804 302V389L419 456Z"/>
+<path d="M371 431Q625 367 804 302" fill="none" stroke="#667d34" stroke-width="16"/>
+<g id="moss"></g>
+<g id="shadows" opacity=".29"></g>
+<g id="foreground"></g>
+</svg>
+<figcaption><b id="view">Quiet grove</b><span id="detail">Morning light catches layers of scarlet stems between the fronds.</span></figcaption>
+</figure>
+<div class="controls">
+<div><small>Silent visual study</small><div class="buttons" id="spots"></div>
+<button id="play">Play cue sequence</button>
+<p id="status" role="status">Choose a still or play a 12-second example.</p></div>
+<div><small>Simulated input</small><div id="mix"></div><p id="meter">Drag a slider to hold a pose.</p></div>
+</div></div></div>
+<p class="hint">The sketch groups 52 palms into 12 clumps. The 24 nearest palms respond to simulated cues while the 28 distant palms stay still. It reads no audio. The production scene would use live Homeboard cues and reserve example motion for a clearly labelled Preview.</p>
+</section>
+<section id="garden"><span class="label">Art direction</span><h2>Inside the rainforest</h2>
+<div class="two"><div><p>Set the camera at fern height, inside a dense stand of lipstick palms. Let the nearest stems lean in from both edges, their crowns partly out of frame. A tall clump just left of centre carries the longest sweep of fronds.</p>
+<p>Fill the gaps with more palms. Stagger each clump’s height and spread so you can see the scarlet crownshafts through the leaves in front. Small shoots rise above the ferns. Farther back, the reds soften in the morning mist.</p></div>
+<aside><h3>What should read from the sofa?</h3><p>Look for distinct groups of red stems on the left, in the centre and on the right, even when the fronds settle. Keep the stems steady. As the crowns lift, glimpses of more red should appear deeper in the forest.</p></aside></div>
+<h2>Three ways to see the music</h2>
+<table><thead><tr><th>Playback cue</th><th>What moves</th><th>What keeps it calm</th></tr></thead><tbody>
+<tr><td>Bass entrance</td><td>A short gust travels from left to right. Ferns lean in succession, young palms bend and their shadows slide over the fallen trunk.</td><td>Trigger on a strong rise. Give the gust about two seconds to cross the view and settle. Let rapid beats blend into one gust.</td></tr>
+<tr><td>Middle frequencies</td><td>A sung or spoken phrase lifts the mature fronds in a long, slow arc. Sunlit gaps between overlapping fronds widen and close.</td><td>Smooth over syllables. Anchor the stems, bend the rachis and let the tips trail. Ease back slowly when a speaker pauses.</td></tr>
+<tr><td>High accents</td><td>A few leaflets turn and catch warm sunlight along one frond.</td><td>Choose a small patch per accent. Limit brightness and frequency so cymbals and speech never make the whole canopy flicker.</td></tr>
+<tr><td>Pause or silence</td><td>The last gust passes. Shadows settle and each crown returns to a slight independent drift.</td><td>Decay stale input toward zero. Keep the forest’s gentle movement independent of playback. Respect reduced motion with a still composition.</td></tr>
+</tbody></table>
+<p class="intro">Try a spoken interview first. A sentence should read as a single breath in the canopy. With percussion, follow the gust through the ferns. During a sustained chord the canopy should stay lifted while the ferns settle.</p>
+</section>
+<section id="host"><span class="label">Homeboard integration</span><h2>Where the playback cues come from</h2>
+<div class="flow"><div><b>Homeboard player</b>Music or podcast continues uninterrupted.</div><span>→</span><div><b>Homeboard analysis</b>Derive low, middle and high levels locally.</div><span>→</span><div><b>Proposed companion link</b>Send the newest levels and a sequence number.</div><span>→</span><div><b>World Foundry</b>Animate the foliage, shadows and glints between updates.</div></div>
+<div class="grid">
+<article class="box"><small>Available today</small><h3>Built-in visuals</h3><p>Homeboard’s Clock and Home background have a <b>When sound plays</b> setting with Calm, Spectrum, Oscilloscope and Off. Their Preview can demonstrate the effect in silence. The <a href="../../../homeboard-tv/docs/how-to/screensaver.md#when-sound-plays">screensaver guide</a> describes the existing experience.</p></article>
+<article class="box"><small>Proposed for installed apps</small><h3>One shared connection</h3><p>The <a href="../../../homeboard-tv/docs/plans/2026-12-11-audio-reactive-screensaver.md">audio-reactive plan</a> says installed apps receive no Homeboard audio. Follow the <a href="../../../homeboard-tv/docs/plans/2026-12-21-claw-and-response/index.html#build">Claw &amp; Response proposal</a> for a versioned callback to the active companion, up to 20 updates per second. Both scenes could use the same interface.</p></article>
+</div>
+<p class="hint">Homeboard links refer to the sibling homeboard-tv checkout. The callback is a design proposal. This investigation changes neither application.</p>
+<h3>What the viewer chooses</h3>
+<p>Choose Scarlet Gardens in Homeboard, enable <b>React to music and podcasts</b> and try Preview. Start with a still camera among the ferns. A single strength control can scale all three gestures together. Keep the quiet forest visible with reaction off, when running independently and whenever the connection drops.</p>
+<p>Keep playback, audio samples and media titles inside Homeboard. Subscribe only during an enabled session. Ignore alarms and timers. Release the subscription on exit and clear stale levels on reconnect. The screensaver needs no microphone, audio focus, sound bank or positional playback.</p>
+</section>
+<section id="test"><span class="label">First trial</span><h2>Can you see the phrase from the sofa?</h2>
+<ol>
+<li>Build the view in three layers. Frame the shot with tall palms, animate the middle clumps and ferns, then use simpler crowns on the distant palms. Check the view at rest and at maximum lift for stems hidden behind leaves. Drive the fronds and the shadows on the log from the same gust. Keep the sunbeams steady. Test frond bending with the <a href="../plans/2026-12-21-unified-animation.md">POSE animation plan</a> as a reference.</li>
+<li>Replay identical timed cues on desktop. Ask viewers to identify a bass entrance, a long phrase and the return to silence. If the leaves look nervous during speech, lengthen the smoothing window before adding more effects.</li>
+<li>Review the shared companion interface with Homeboard and obtain approval for any World Foundry engine changes before editing. Test music, speech, pause, seek, wake, Preview, idle and disconnection. Verify uninterrupted playback and a quiet forest after exit from reactive mode.</li>
+<li>On Cast1 and Cast2, show FPS over time. Give palm density, gusts, moving shadows, canopy lift and glints separate live controls. For the density trial alternate the full stand with a sparse subset, keeping shared palms in place. Keep the camera, population and cue loop identical. After warm-up record 60 seconds on, 60 off and 60 on per effect. Log settings and full windows, then restore the normal defaults.</li>
+</ol>
+</section>
+<details id="art"><summary>Concept art and generation prompt</summary>
+<p>The built-in image generator produced the <a href="2026-12-21-scarlet-gardens/lipstick-palm-forest.png">forest concept still</a>. The motion sketch uses its own vector shapes. Both are design references for a future World Foundry scene.</p>
+<p>The <a href="2026-12-21-scarlet-gardens/rainforest.png">earlier forest study</a> supplied the reference for this edit.</p>
+<p>Edit the supplied rainforest concept art to make this a dense wild FOREST OF LIPSTICK PALMS. The viewer is surrounded by them. Multiply the existing red lipstick palms dramatically, filling the whole frame with many distinct clumps from edge to edge and receding deep into the forest. Aim for at least 35 clearly visible long bright scarlet red crownshafts across 8 to 12 irregular clumps. Make the red crownshafts instantly recognizable from across the room. Vary their height, thickness, lean, age, and spacing. Preserve the reference species Cyrtostachys renda with slim ringed GREEN lower stems, vivid RED upper shafts and red leaf stalks opening into graceful arching green pinnate fronds. Ensure most of the scarlet sections are exposed. Recompose freely. Replace the large brown tree trunks on both sides with lush close groups of these red palms. Add plenty more groups in the center and behind them, with young shoots lower down. Keep a few soft gaps between stems for morning light and depth. Wild, natural, immersive, asymmetrical. Retain the luminous painted realism, golden diagonal sunbeams, green mist and rich fern understory of the reference with a hint of mossy log. Wide 16:9 landscape composition. No path, visible water, buildings, rows, uniform spacing, clearing, people, text or graphics.</p></details></main>
+<footer><a href="2026-12-21-lipstick-palm-clocks.html">Lipstick palm clock alternatives</a> &nbsp; · &nbsp; <a href="#top">Back to top</a></footer>
+<script>
+const el=id=>document.getElementById(id);
+function draw(parent,name,attrs){
+ const n=document.createElementNS('http://www.w3.org/2000/svg',name);
+ for(const k in attrs)n.setAttribute(k,attrs[k]);
+ parent.appendChild(n);return n;
+}
+document.querySelectorAll('td').forEach(c=>c.dataset.heading=c.closest('table').rows[0].cells[c.cellIndex].textContent);
+// Keep the vegetation identical when comparing poses.
+let seed=702;
+function random(){
+ seed=(1664525*seed+1013904223)>>>0;
+ return seed/4294967296;
+}
+function place(x,y,angle=0,sx=1,sy=sx){
+ return 'translate('+x+' '+y+') rotate('+angle+') scale('+sx+' '+sy+')';
+}
+function use(parent,id,transform,fill){
+ return draw(parent,'use',{href:'#'+id,transform,fill});
+}
+function pick(list){return list[Math.floor(random()*list.length)]}
+// Each frond curves from its attachment out to a drooping tip.
+draw(el('frond'),'path',{d:'M0 0Q78 -74 146 24Q78 -59 0 2Z'});
+for(let j=1;j<26;j++){
+ const u=j/26,x=156*u-10*u*u,y=-136*u+160*u*u;
+ const len=9+26*Math.sin(u*Math.PI);
+ const d='M'+x+' '+y+'q14 4 '+(len*.66)+' '+len+'q-12 -17 -'+(len*.66)+' -'+(len-3)+'Z';
+ draw(el('frond'),'path',{d});
+}
+for(let i=-4;i<=4;i++)use(el('tuft'),'blade',place(0,0,i*18-7,.68,.55+random()*.55),'inherit');
+// Distant trunks fade into the humid air. Keep an uneven break for morning light.
+for(let layer=0;layer<3;layer++){
+ const trees=draw(el('trees'),'g',{fill:['#669883','#396e5d','#144d40'][layer],opacity:.47+layer*.2});
+ for(let x=-20;x<850;x+=14+random()*(20+layer*49)){
+  const lean=random()*100-50, width=(3+random()*7)*(layer+1);
+  const t=draw(trees,'g',{transform:place(x,320,lean/6)});
+  draw(t,'path',{d:'M0 0Q'+width+' -100 0 -380h'+width+'Q'+width+' -128 '+width*1.9+' 0Z'});
+  draw(t,'path',{d:'M0 -110l'+lean+' -168 13 1L3 -145Z'});
+ }
+}
+for(let i=0;i<68;i++){
+ const x=random()*800;
+ if(x>584&&x<724)continue;
+ const y=7+random()*50+Math.sin(x/57)*24;
+ use(el('boughs'),'tuft',place(x,y,180,1+random()),pick(['#1f5236','#1b4930','#416530','#537535']));
+}
+for(let branch=-2;branch<=2;branch++){
+ use(el('fern'),'frond',place(0,0,branch*27+(branch<0?60:-60),(branch<0?-1:1)*.39,.45),'inherit');
+}
+for(let i=-2;i<=2;i++)use(el('shade'),'frond',place(0,0,i*23,1.5,1),'inherit');
+const shadows=[[100,384,-8,1.1],[428,384,-12,1.12]].map(([x,y,angle,scale])=>{
+ const group=draw(el('shadows'),'g',{transform:place(x,y,angle,scale,.42)});
+ return {x,fan:use(group,'shade','', '#102a19')};
+});
+const greens=['#193e27','#1b5936','#44752f','#548838','#91a841'];
+const plants=[];
+function plant(layer,x,y,s,colour,kind='tuft'){
+ const angle=random()*28-14;
+ const group=draw(el(layer),'g',{transform:place(x,y,0,s)});
+ const leaves=use(group,kind,'',colour);
+ plants.push({x,angle,leaves});
+}
+for(let x=-10;x<850;x+=9+random()*10){
+ const y=282+Math.sin(x*.026)*17+random()*14;
+ use(el('undergrowth'),'tuft',place(x,y,random()*18,.5+random()*.9),pick(['#214e38','#3e6f45','#30623c','#548854']));
+}
+for(let i=0;i<105;i++){
+ const x=414+random()*390;
+ const y=431-(x-370)*.26-.000085*(x-370)**2;
+ use(el('moss'),'tuft',place(x,y,random()*33,.11+random()*.31),pick(['#59802d','#829e37','#b2c345']));
+}
+const fronds=[];
+function palm(x,y,baseX,baseY,size,young=false,distant=false){
+ const trunk=draw(el(distant?'distant':'grove'),'g',{transform:place(x,y)});
+ const rise=baseY-y,lean=baseX-x;
+ const d='M0 0 Q'+lean+' '+(rise*.62)+' '+lean+' '+rise;
+ function stem(width,stroke,length=1){
+  draw(trunk,'path',{d,fill:'none',stroke,'stroke-width':width*size,pathLength:1,'stroke-dasharray':length+' 2'});
+ }
+ stem(16,'#34552c');
+ stem(12,'#75a344');
+ for(let u=.57;u<1;u+=.081){
+  const dx=lean*u*(2-u),dy=rise*u*(1.24-.24*u);
+  draw(trunk,'path',{d:'M'+(dx-size*7)+' '+dy+'q'+(7*size)+' 3 '+(14*size)+' 0',fill:'none',stroke:'#b7c967','stroke-width':1.6});
+ }
+ stem(19,'#a12d17',.45);
+ stem(16,'url(#red)',.44);
+ stem(2.4,'#ff7352',.4);
+ const crown=draw(trunk,'g',{transform:place(0,0,0,size*.83)});
+ if(distant){
+  for(const side of [-1,1]){
+   for(const a of [-43,-16,12]){
+    use(crown,'frond',place(0,0,side*(a+random()*11),side*.8,.84),a<0?'#3a7138':'#104e36');
+   }
+  }
+  return;
+ }
+ for(const side of [-1,1]){
+  [-64,-39,-12,12,34].forEach((base,i)=>{
+   const angle=base+random()*12-6,scale=[.53,.72,.97,.92,.68][i]*(.91+.15*random());
+   const leaf=draw(crown,'g',{});
+   use(leaf,'frond','',['#91a93a','#4d8039','#1c613b','#114633','#103d31'][i]);
+   draw(leaf,'path',{d:'M0 0Q78 -68 146 24',stroke:'#bace6c','stroke-width':1.2,opacity:.74,fill:'none'});
+   const glint=(side===1&&i===2&&!distant&&x>=300&&x<415&&y<156)?use(leaf,'frond','','#f4e66d'):null;
+   fronds.push({x,side,scale,angle,leaf,glint,young});
+  });
+ }
+}
+// Each clump shares a patch of ground. The tips fan out at uneven heights.
+function clump(baseX,ground,tips,distant=false){
+ for(const [x,y,size] of tips){
+  const foot=baseX+(x-baseX)*.32;
+  palm(x,y,foot,ground+random()*9,size,ground-y<165,distant);
+ }
+}
+// Keep the back layer still so the nearest gesture remains legible.
+clump(154,275,[[95,85,.49],[132,56,.54],[155,107,.46],[194,64,.53]],true);
+clump(244,273,[[208,126,.42],[235,83,.41],[251,95,.49],[278,71,.54]],true);
+clump(446,248,[[389,73,.44],[430,103,.4],[460,56,.42],[483,84,.48]],true);
+clump(559,259,[[504,136,.37],[534,121,.41],[564,151,.4],[591,100,.4]],true);
+clump(679,250,[[634,75,.43],[661,44,.51],[693,88,.38],[739,71,.52]],true);
+clump(183,317,[[136,156,.51],[165,199,.39],[180,140,.43],[221,175,.44]],true);
+clump(480,309,[[426,194,.45],[463,168,.5],[488,210,.41],[519,184,.46]],true);
+// Animated palms, from the far side of the log to the edges of the frame.
+clump(593,310,[[545,119,.61],[574,74,.75],[601,98,.62],[650,136,.52]]);
+clump(655,344,[[604,209,.55],[639,180,.59],[669,224,.45],[701,201,.51]]);
+clump(295,383,[[208,123,.78],[265,84,.95],[337,68,.91],[391,137,.84],[301,47,1.21],[346,238,.55]]);
+clump(58,377,[[-21,82,1.18],[22,28,1.15],[114,102,.82],[159,171,.77],[63,9,1.26]]);
+clump(775,364,[[678,42,1.17],[722,133,.89],[770,14,1.06],[810,75,1.22],[695,238,.58]]);
+for(let x=-40;x<850;x+=16+random()*11){
+ const y=319+Math.sin(x*.022)*17+random()*20;
+ plant('ferns',x,y,.48+random()*.57,pick(greens),'tuft');
+}
+for(let x=-20;x<831;x+=14+random()*15){
+ const y=388+Math.cos(x*.036)*10+random()*20;
+ plant('ferns',x,y,.69+random()*.78,pick(greens),'fern');
+}
+for(let x=-12;x<850;x+=14+random()*25){
+ const y=451+random()*31;
+ plant('foreground',x,y,.6+random()*.82,pick(['#0c412c','#154a31','#276139','#406e30']));
+}
+for(const [x,y,s] of [[-15,463,2.96],[108,482,1.82],[313,488,1.16],[762,506,2.3],[848,437,1.97]]){
+ plant('foreground',x,y,s,'#092d23');
+}
+const controls=['Low','Middle','High'].map(name=>{
+ const row=document.createElement('label');row.className='knob';
+ row.innerHTML=name+'<input aria-label="'+name+'" type="range" value="0"><output>0%</output>';
+ el('mix').append(row);return row.querySelector('input');
+});
+function render(low,mid,high,front=.42){
+ controls.forEach((n,i)=>{n.value=Math.round([low,mid,high][i]*100);n.nextSibling.value=n.value+'%'});
+ const gust=x=>low*Math.exp(-(((x/800-front)/.29)**2));
+ for(const {leaves,x,angle} of plants){
+  leaves.setAttribute('transform','rotate('+(angle+gust(x)*36)+')');
+ }
+ for(const {leaf,glint,x,angle,side,scale,young} of fronds){
+  const dip=gust(x)*(young?22:5)*side;
+  const lift=mid*(young?3:12+4*Math.cos(x*.031));
+  leaf.setAttribute('transform',place(0,0,side*(angle+dip-lift),side*scale,scale));
+  if(glint)glint.setAttribute('opacity',high*.52);
+ }
+ for(const {fan,x} of shadows){
+  const bend=gust(x);
+  fan.setAttribute('transform',place(38*bend,0,21*bend));
+ }
+}
+const poses=[
+ ['Quiet','Morning light catches layers of scarlet stems between the fronds.',0,0,0],
+ ['Bass','A gust sweeps the low fronds and their shadows from left to right.',1,0,0],
+ ['Phrase','Fronds lift to reveal the scarlet stems behind them.',0,1,0],
+ ['Accent','Sunlight catches a few turning leaflets.',0,0,1]
+];
+let frame=0;
+function stop(){
+ cancelAnimationFrame(frame);
+ frame=0;
+ el('play').textContent='Play cue sequence';
+ el('status').textContent='Choose a still or play a 12-second example.';
+}
+function title(name,detail){el('view').textContent=name;el('detail').textContent=detail}
+poses.forEach(([name,detail,...values])=>{
+ const n=document.createElement('button');
+ n.textContent=name;
+ n.onclick=()=>{stop();title(name,detail);render(...values)};
+ el('spots').append(n);
+});
+controls.forEach(n=>n.oninput=()=>{stop();title('Custom pose','Compare the three gestures in one frame.');render(...controls.map(c=>c.value/100))});
+el('play').onclick=()=>{
+ if(frame){el('spots').firstChild.click();return}
+ const start=performance.now();
+ el('play').textContent='Stop sequence';
+ el('status').textContent='Simulated cues · silent';
+ function tick(now){
+  const t=Math.max(0,(now-start)/1000);
+  if(t>=12){el('spots').firstChild.click();return}
+  const age=t>=8?t-8:t;
+  const low=Math.min(1,age*6,Math.max(0,(2.55-age)*3));
+  const mid=t>2.5?Math.sin(Math.PI*(t-2.5)/9.5)**2:0;
+  const accent=at=>Math.exp(-(((t-at)/.21)**2));
+  const high=accent(6.4)+accent(7.35)+accent(9.65);
+  const pose=poses[t<2.5?1:t<6?2:3];
+  if(t>=8)title('Together','One last gust stirs the ferns as the tall fronds settle.');
+  else title(pose[0],pose[1]);
+  render(low,mid,high,age*.64-.3);
+  frame=requestAnimationFrame(tick);
+ }
+ frame=requestAnimationFrame(tick);
+};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+render(0,0,0);
+</script></body></html>
