@@ -83,6 +83,7 @@ RenderObject3D::RenderObject3D( Memory& memory, const RenderObject3D& obj3d )
 	_staticState = STATIC_SHARED_COPY;
 	_vertexCount = obj3d._vertexCount;
 	_vertexList = obj3d._vertexList;
+    _lightUV = obj3d._lightUV;
     if(!_lionRig.empty()) {
         _vertexList=new(memory) Vertex3D[_vertexCount];
         for(int i=0;i<_vertexCount;i++) _vertexList[i]=obj3d._vertexList[i];
@@ -305,6 +306,18 @@ RenderObject3D::RenderObject3D(Memory& memory, binistream& input,int32 userData,
                 }
                 break;
             }
+            case IFFTAG('U','V','2',' '):
+            {
+                const size_t bytes = chunkIter->BytesLeft();
+                if (!vertexList || _lightUV || bytes != size_t(vertexCount)*4) {
+                    badShaderSlots = true;
+                    break;
+                }
+                auto* coords = new (memory) unsigned[vertexCount];
+                chunkIter->ReadBytes(coords,int(bytes));
+                _lightUV = coords;
+                break;
+            }
             case IFFTAG('M','S','H','D'):
             {
                 if (hasShaderSlots) { badShaderSlots = true; break; }
@@ -448,6 +461,11 @@ RenderObject3D::RenderObject3D(Memory& memory, binistream& input,int32 userData,
                 const auto& slot = slots[i];
                 if (slot.code == wfshader::STND || (slot.code == wfshader::IMPA && !slot.strength)) continue;
                 Material& mat = materials[i];
+                if (slot.code == wfshader::EMIS || slot.code == wfshader::WATR) {
+                    mat._shader.code = slot.code;
+                    mat._shader.strength = slot.strength / 65536.f;
+                    continue;
+                }
                 const auto& base = mat._texture;
                 if (!mat._texturePixelMap || base.w<2 || base.h<2 || mat.GetOpacity()!=1 ||
                     bool(mat.GetMaterialFlags() & Material::LIGHTING_PRELIT) != (slot.code == wfshader::SKYI) ||
@@ -458,6 +476,20 @@ RenderObject3D::RenderObject3D(Memory& memory, binistream& input,int32 userData,
                 const auto map = callbacks.LookupTexture(slot.relief,userData);
                 const auto& r = map.texture;
                 if (r.w<2 || r.h<2) continue;
+                if (slot.code == wfshader::LMAP) {
+                    if (!_lightUV) {
+                        std::fprintf(stderr,"LMAP missing UV2, drawing ordinary material\n");
+                        continue;
+                    }
+                    auto& b = mat._shader;
+                    b.code = slot.code;
+                    b.relief = &map.texturePixelMap;
+                    b.scaleU = float(r.w-1)/b.relief->GetBaseXSize();
+                    b.scaleV = float(r.h-1)/b.relief->GetBaseYSize();
+                    b.offsetU = (r.u+.5f)/b.relief->GetBaseXSize();
+                    b.offsetV = (r.v+.5f)/b.relief->GetBaseYSize();
+                    continue;
+                }
                 // Material::InitPrimitive maps each axis to origin + UV * (size-1).
                 // Undo that transform before applying the companion atlas rectangle.
                 auto& b = mat._shader;

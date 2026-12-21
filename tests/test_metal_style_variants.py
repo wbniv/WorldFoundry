@@ -128,6 +128,18 @@ def test_paint_variants_only_use_their_own_inputs():
     assert "return PaintPipeline(true) != nil" in source
 
 
+def test_scene_variant_keeps_uv2_and_glow_separate_from_ordinary_draws():
+    base = preprocess(kmsl(), set())
+    scene = preprocess(kmsl(), {"WF_SCENE", "WF_INDEXED_PALETTE"})
+    for name in ("SceneParams", "sceneEye", "bakeMap", "wf_down", "wf_combine"):
+        assert name in scene and name not in base
+    text = " ".join(scene)
+    assert "v . palette_dark . xy * fx . bakeUV . xy" in text
+    assert "source [ [ color ( 1 ) ] ]" in text
+    assert "discard_fragment" in text
+    assert BACKEND.read_text().count("sMetalBackend.EndEncoding();") == 3
+
+
 def test_compile_material_variants_with_apple_toolchain(tmp_path):
     import shutil
     import subprocess
@@ -138,8 +150,10 @@ def test_compile_material_variants_with_apple_toolchain(tmp_path):
     shader = tmp_path / "paint.metal"
     shader.write_text(kmsl())
     for sdk in ("macosx", "iphoneos"):
-        for variant in ("WF_IMPASTO", "WF_SKYI", "WF_STYLE"):
+        for variant in ("WF_IMPASTO", "WF_SKYI", "WF_STYLE", "WF_SCENE"):
             defines = [] if variant == "WF_STYLE" else ["-DWF_PAINT=1"]
+            if variant == "WF_SCENE":
+                defines = ["-DWF_INDEXED_PALETTE=1"]
             subprocess.run(
                 ["xcrun", "--sdk", sdk, "metal", "-c", *defines, "-D" + variant + "=1",
                  str(shader), "-o", str(tmp_path / f"{sdk}-{variant}.air")],

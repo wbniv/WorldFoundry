@@ -154,6 +154,10 @@
 #include "windorchardsettings.hp"
         	
 #include "crabsettings.hp"
+        	
+#include "bruegelsettings.hp"
+        	
+#include "faerysettings.hp"
 
 
 

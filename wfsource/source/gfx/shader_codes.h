@@ -4,7 +4,11 @@ namespace wfshader {
 constexpr unsigned STND = 0x444e5453u;
 constexpr unsigned IMPA = 0x41504d49u;
 constexpr unsigned SKYI = 0x49594b53u;
+constexpr unsigned EMIS = 0x53494d45u;
+constexpr unsigned LMAP = 0x50414d4cu;
+constexpr unsigned WATR = 0x52544157u;
 constexpr unsigned DIFF = 0x46464944u;
+constexpr unsigned ESTR = 0x52545345u;
 constexpr unsigned RLF = 0x20464c52u;
 constexpr unsigned STRN = 0x4e525453u;
 constexpr unsigned GLOS = 0x534f4c47u;

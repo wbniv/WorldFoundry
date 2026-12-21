@@ -36,10 +36,13 @@ struct Manifest {
 
 fn check_name(what: &str, s: &str, origin: &str) -> Result<(), String> {
     if s.is_empty() || s.len() > MAX_NAME {
-        return Err(format!("{}: {} must be 1 to {} characters, got {}: {:?}", origin, what, MAX_NAME, s.len(), s));
+        return Err(format!("{}: {} must be 1 to {} UTF-8 bytes, got {}: {:?}", origin, what, MAX_NAME, s.len(), s));
     }
-    if let Some(c) = s.chars().find(|c| !(' '..='~').contains(c)) {
-        return Err(format!("{}: {} has {:?}, only printable ASCII is drawable: {:?}", origin, what, c, s));
+    // Match the shared UI atlas in scripts/bake-ui-font.py.
+    if let Some(c) = s.chars().find(|&c| !matches!(c as u32,
+        32..=126 | 0xa0..=0xac | 0xae..=0xb4 | 0xb6..=0xff |
+        0x2013 | 0x2014 | 0x2018 | 0x2019 | 0x201c | 0x201d | 0x2022 | 0x2026 | 0x2212)) {
+        return Err(format!("{}: {} has {:?}, unsupported UI glyph: {:?}", origin, what, c, s));
     }
     Ok(())
 }
@@ -416,7 +419,7 @@ mod tests {
             ("level a.iff", "want `level"),
             ("level a.iff | A | B | C", "want `level"),
             ("level a.iff | A |", "dream label must be 1 to"),
-            ("level a.iff | A | Dr\u{e9}am", "only printable ASCII"),
+            ("level a.iff | A | Dr\u{2603}am", "unsupported UI glyph"),
             ("level  | A", "empty level path"),
         ] {
             let err = parse_manifest_text(line, "m").err().unwrap_or_default();

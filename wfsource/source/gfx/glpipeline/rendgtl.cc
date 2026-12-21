@@ -72,6 +72,10 @@ RenderObject3D::RenderPoly3DGouraudTextureLit(Primitive* primitive)
         v[i].r = float(rArr[i]) / 256.0f;
         v[i].g = float(gArr[i]) / 256.0f;
         v[i].b = float(bArr[i]) / 256.0f;
+        if (_lightUV) {
+            const auto& face = *globalRendererVariables.currentRenderFace;
+            v[i].uv2 = _lightUV[i==0 ? face.v1Index : i==1 ? face.v2Index : face.v3Index];
+        }
         CalcUV(poly.tpage, uArr[i], vArr[i], *poly.pPixelMap, v[i].u, v[i].v);
     }
 

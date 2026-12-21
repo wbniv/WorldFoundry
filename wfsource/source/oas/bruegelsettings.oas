@@ -1,0 +1,19 @@
+TYPEHEADER(Bruegel Settings,BruegelSettings)
+    @include settings.inc
+    PROPERTY_SHEET_HEADER(Winter on the Ice,1)
+    TYPEENTRYINT32(Camera motion,,0,1,0,"Journey|Still",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Follow the river or hold the painted view")
+    TYPEENTRYINT32(Houses,,0,12,10,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Snow-covered cottages")
+    TYPEENTRYINT32(Parade,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Skating procession and hourly crow")
+    TYPEENTRYINT32(Window lights,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Light cottage windows after dusk")
+    TYPEENTRYINT32(Numerals,,0,2,0,"None|Roman|Arabic",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Marks only, Roman I to XII or Arabic 00 to 23")
+    PROPERTY_SHEET_FOOTER
+    PROPERTY_SHEET_HEADER(Movement,1)
+    TYPEENTRYINT32(Dragon,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Flying dragon above the fields")
+    TYPEENTRYINT32(Birds,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Crows and feeding birds")
+    TYPEENTRYINT32(Skaters,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Skating pairs and stick games")
+    TYPEENTRYINT32(Background,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Windmill, smoke and bridge walkers")
+    PROPERTY_SHEET_FOOTER
+    @include clocktime.inc
+    @include global_settings.inc
+    @include about_settings.inc
+TYPEFOOTER

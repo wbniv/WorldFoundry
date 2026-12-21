@@ -78,6 +78,11 @@ static const char* kVS =
     "layout(location=4) in float a_opacity;\n"
     "layout(location=5) in vec4 a_palette_dark;\n"
     "layout(location=6) in vec3 a_palette_light;\n"
+    "#ifdef WF_SCENE\n"
+    "layout(location=7) in vec2 a_uv2;\n"
+    "out vec2 v_uv2;\n"
+    "out vec3 v_position;\n"
+    "#endif\n"
     "out vec3  v_color;\n"
     "out vec2  v_uv;\n"
     "out vec3  v_lit;\n"
@@ -111,6 +116,10 @@ static const char* kVS =
     "#endif\n"
     "void main()\n"
     "{\n"
+    "#ifdef WF_SCENE\n"
+    "    v_uv2=u_static_compact!=0 ? a_uv2 : a_palette_dark.xy;\n"
+    "    v_position=(u_mv*vec4(a_pos,1.0)).xyz;\n"
+    "#endif\n"
     "    gl_Position = u_mvp * vec4(a_pos, 1.0);\n"
     "    v_color = u_static_compact != 0 ? a_color.rgb * (a_color.a < 0.5 ? (255.0 / 256.0) : 1.0) : a_color.rgb;\n"
     "    v_uv = a_uv;\n"
@@ -179,7 +188,33 @@ static const char* kFS =
     "in float v_opacity;\n"
     "in vec4 v_palette_dark;\n"
     "in vec3 v_palette_light;\n"
+    "\n"
+    "#ifdef WF_SCENE\n"
+    "in vec3 v_position;\n"
+    "in vec2 v_uv2;\n"
+    "layout(location=0) out vec4 frag;\n"
+    "layout(location=1) out vec4 source;\n"
+    "uniform vec4 u_fixtureMin;\n"
+    "uniform vec3 u_fixtureMax;\n"
+    "uniform vec4 u_fixtures[8];\n"
+    "uniform int u_count;\n"
+    "uniform vec2 u_water;\n"
+    "uniform vec4 u_local;\n"
+    "uniform vec3 u_boxMin, u_boxMax;\n"
+    "uniform mat4 u_view;\n"
+    "uniform vec4 u_effect;\n"
+    "uniform sampler2D u_bake;\n"
+    "uniform vec4 u_bakeUV;\n"
+    "float visibility(vec3 p,vec3 ray){\n"
+    "    if(u_effect.y==0.0) return 1.0;\n"
+    "    vec3 a=(u_boxMin-p)/(ray+vec3(0.00001));\n"
+    "    vec3 b=(u_boxMax-p)/(ray+vec3(0.00001));\n"
+    "    vec3 lo=min(a,b),hi=max(a,b);\n"
+    "    return max(max(lo.x,lo.y),max(lo.z,0.01)) < min(min(hi.x,hi.y),min(hi.z,1.0)) ? 0.0 : 1.0;\n"
+    "}\n"
+    "#else\n"
     "out vec4 frag;\n"
+    "#endif\n"
     "uniform sampler2D u_tex;\n"
     "\n"
     "\n"
@@ -326,7 +361,46 @@ static const char* kFS =
     "    }\n"
     "    if (u_fog != 0) c.rgb = mix(u_fog_color, c.rgb, WF_FOG_FACTOR);\n"
     "    c.a = v_opacity;\n"
-    "    frag = c;\n"
+    "\n"
+    "#ifdef WF_SCENE\n"
+    "    vec3 p=transpose(mat3(u_view))*(v_position-u_view[3].xyz);\n"
+    "    vec3 ray=u_local.xyz-p;\n"
+    "    float d2=dot(ray,ray);\n"
+    "    vec3 normal=cross(dFdx(p),dFdy(p));\n"
+    "    bool cull=u_fixtureMin.w>0.0;\n"
+    "    float power=0.0;\n"
+    "    if(!cull || (d2<49.0 && u_local.w>0.0)){\n"
+    "        float incidence=max(0.0,dot(normal,ray)*inversesqrt(max(1e-16,dot(normal,normal)*d2)));\n"
+    "        power=u_local.w*incidence*visibility(p,ray)*max(0.0,1.0-d2/49.0)/(0.65+d2);\n"
+    "    }\n"
+    "    vec3 spill=vec3(1.0,0.39,0.08)*power;\n"
+    "    if(!cull || (all(greaterThanEqual(p,u_fixtureMin.xyz)) && all(lessThanEqual(p,u_fixtureMax))))\n"
+    "    for(int i=0;i<u_count;i++){\n"
+    "        vec3 r=u_fixtures[i].xyz-p;\n"
+    "        float dist=dot(r,r);\n"
+    "        if(cull && dist>=30.0) continue;\n"
+    "        float facing=max(0.0,dot(normal,r)*inversesqrt(max(1e-16,dot(normal,normal)*dist)));\n"
+    "        spill+=vec3(1.0,0.47,0.13)*u_fixtures[i].w*facing*max(0.0,1.0-dist/30.0)/(1.0+dist);\n"
+    "    }\n"
+    "    vec3 glowReflection=vec3(0.0);\n"
+    "    if(u_water.x>0.0 && u_local.w>0.0){\n"
+    "        vec3 eye=-transpose(mat3(u_view))*v_position;\n"
+    "        vec3 reflected=reflect(-normalize(eye),vec3(0,0,1));\n"
+    "        float ripple=sin(18.0*p.y+u_water.y+sin(p.x*3.7))+0.5*sin(41.0*p.y-u_water.y);\n"
+    "        vec3 delta=normalize(ray)-reflected;\n"
+    "        float streak=exp(-55.0*dot(delta.xy,delta.xy)-3.0*delta.z*delta.z);\n"
+    "        glowReflection=vec3(1.0,0.39,0.055)*0.22*streak*max(0.0,ripple)*u_water.x*u_local.w*visibility(p,ray);\n"
+    "    }\n"
+    "    vec3 base=c.rgb*c.rgb;\n"
+    "    if(u_effect.z>0.0) {\n"
+    "        vec3 bake=texture(u_bake,v_uv2*u_bakeUV.xy+u_bakeUV.zw).rgb;\n"
+    "        base*=2.0*bake;\n"
+    "    }\n"
+    "    source=vec4(base*u_effect.x,c.a);\n"
+    "    c.rgb=base+source.rgb+sqrt(base)*spill+glowReflection;\n"
+    "    if(u_effect.w==3.0) c.rgb=spill;\n"
+    "#endif\n"
+    "    frag=c;\n"
     "}\n";
 
 struct Vert
@@ -390,6 +464,12 @@ static void PackVert(Vert& dst, const RBVertex& v, float nx, float ny, float nz,
         const int shift=16-8*i;
         dst.paletteDark[i]=float((paletteDark>>shift)&255)/255.f;
         dst.paletteLight[i]=float((paletteLight>>shift)&255)/255.f;
+    }
+    // LMAP excludes palette modulation. Use two inactive lanes on the
+    // streaming path, retaining the existing 76-byte vertex format.
+    if (!paletteEnabled) {
+        dst.paletteDark[0]=float(v.uv2 & 65535)/65535.f;
+        dst.paletteDark[1]=float(v.uv2 >> 16)/65535.f;
     }
     dst.paletteDark[3]=paletteEnabled ? 1.f : 0.f;
 }
@@ -528,6 +608,8 @@ static GLuint LinkProgram(GLuint vs, GLuint fs)
 
 // ---- the backend ------------------------------------------------------------
 
+#include "scene_lighting.inc"
+
 class ModernRendererBackend : public RendererBackend
 {
 public:
@@ -657,6 +739,56 @@ public:
         if (shader == _shader) return;
         Flush();
         _shader = shader;
+    }
+    void BeginLighting(const RBLighting& fx) override
+    {
+        Flush();
+        if (_customProgram || _styleActive || _scene.failed || !fx.levels) return;
+        if (!fx.debug && !fx.baked && !fx.intensity && !fx.light[3] && !fx.power &&
+            !fx.fixtureCount && fx.exposure == 1.f) return;
+        wflifetime::Scope scope(wflifetime::Persistent);
+        if (!_sceneProgram) {
+            const std::string defines = "#define WF_SCENE 1\n";
+            _sceneProgram = SceneLighting::link((defines+kVS).c_str(),(defines+kFS).c_str());
+            if (!_sceneProgram) { _scene.failed=true; return; }
+            _sceneUniforms = FetchUniformLocations(_sceneProgram);
+            auto loc=[&](const char* name){return glGetUniformLocation(_sceneProgram,name);};
+            _sceneLoc={loc("u_view"),loc("u_local"),loc("u_count"),loc("u_fixtures[0]"),loc("u_water"),
+                       loc("u_boxMin"),loc("u_boxMax"),loc("u_effect"),loc("u_bakeUV"),loc("u_bake"),
+                       loc("u_fixtureMin"),loc("u_fixtureMax")};
+        }
+        _scene.begin(fx);
+        if (!_scene.active) return;
+        // The fixture falloff reaches zero at sqrt(30) metres. Reject the
+        // whole loop outside the union bounds, including sky and foreground.
+        float lo[3]={}, hi[3]={};
+        for (int i=0; i<fx.fixtureCount; ++i) {
+            for (int j=0; j<3; ++j) {
+                const float v=fx.fixtures[i][j];
+                lo[j]=i ? std::min(lo[j],v) : v;
+                hi[j]=i ? std::max(hi[j],v) : v;
+            }
+        }
+        GLint prior;
+        glGetIntegerv(GL_CURRENT_PROGRAM,&prior);
+        glUseProgram(_sceneProgram);
+        glUniform4f(_sceneLoc.fixtureMin,lo[0]-5.5f,lo[1]-5.5f,lo[2]-5.5f,fx.cullLights ? 1.f : 0.f);
+        glUniform3f(_sceneLoc.fixtureMax,hi[0]+5.5f,hi[1]+5.5f,hi[2]+5.5f);
+        glUniform4fv(_sceneLoc.local,1,fx.light);
+        glUniform1i(_sceneLoc.count,fx.fixtureCount);
+        if (fx.fixtureCount) glUniform4fv(_sceneLoc.fixtures,fx.fixtureCount,fx.fixtures[0]);
+        glUniform3fv(_sceneLoc.boxMin,1,fx.blockerMin);
+        glUniform3fv(_sceneLoc.boxMax,1,fx.blockerMax);
+        glUseProgram(prior);
+    }
+    void ReleaseLighting() override
+    {
+        if (_scene.surface) _scene.release();
+    }
+    void ResolveLighting() override
+    {
+        Flush();
+        _scene.resolve();
     }
     void SetMipmappingEnabled(bool enabled) override
     {
@@ -1192,6 +1324,8 @@ public:
 #ifdef WF_LIFETIME_DIAGNOSTICS
         wflifetime_gl::contextLost();
 #endif
+        _scene = SceneLighting{};
+        _sceneProgram = 0;
         _inited      = false;
         _vao         = 0;
         _vbo         = 0;
@@ -1239,6 +1373,14 @@ public:
         mesh->compact   = CompactDecodable() && wf_compact_vertex::CanPack(triangles, count);
         mesh->vboBytes   = size_t(count) * 3 *
             (mesh->compact ? sizeof(wf_compact_vertex::Vertex) : sizeof(Vert));
+        // Append an auxiliary stream only to compact meshes with UV2.
+        const size_t uvOffset = mesh->vboBytes;
+        bool hasUV2 = false;
+        if (mesh->compact) {
+            for (int i=0;i<count && !hasUV2;++i)
+                for (const auto& v : triangles[i].v) hasUV2 |= v.uv2 != 0;
+        }
+        if (hasUV2) mesh->vboBytes += size_t(count)*3*sizeof(unsigned);
         mesh->sharedIndex = StaticMeshSharedIndex();
         glGenVertexArrays(1, &mesh->vao);
         glGenBuffers(1, &mesh->vbo);
@@ -1291,6 +1433,17 @@ public:
                                 chunk.data());
             }
             SetupStaticVertexAttribs();
+            if (hasUV2) {
+                std::vector<unsigned> pairs(size_t(kChunk)*3);
+                for (int first=0;first<count;first+=kChunk) {
+                    const int n=std::min(int(kChunk),count-first);
+                    for (int t=0;t<n;++t)
+                        for (int j=0;j<3;++j) pairs[3*t+j]=triangles[first+t].v[j].uv2;
+                    glBufferSubData(GL_ARRAY_BUFFER,uvOffset+size_t(first)*12,size_t(n)*12,pairs.data());
+                }
+                glEnableVertexAttribArray(7);
+                glVertexAttribPointer(7,2,GL_UNSIGNED_SHORT,GL_TRUE,4,(void*)uvOffset);
+            }
         }
         else
         {
@@ -1446,6 +1599,13 @@ private:
         GLint fog=-1, fogColor=-1, fogStart=-1, fogEnd=-1;
         GLint eyeToWorld=-1, absorb=-1, toonBands=-1, caustic=-1;   // WF_STYLE only
     };
+    SceneLighting _scene;
+    GLuint _sceneProgram = 0;
+    ProgramUniforms _sceneUniforms;
+    struct SceneLocations {
+        GLint view, local, count, fixtures, water, boxMin, boxMax, effect, bakeUV, bake;
+        GLint fixtureMin, fixtureMax;
+    } _sceneLoc{};
     bool _styleActive = false;
     RBStyleShading _style = {};
     ProgramUniforms _uniforms, _opaqueUniforms, _opaqueTexUniforms, _noPaletteUniforms;
@@ -1761,12 +1921,26 @@ private:
                 wf_profile::count(wf_profile::MixedPaletteDraws);
         }
         else if (opaque) InitOpaqueProgram();
-        glUseProgram(sky ? _skyProg : paint ? _impastoProg : noPalette ? _noPaletteProg : opaqueTex ? _opaqueTexProg : opaque ? _opaqueProg : _prog);
-        const ProgramUniforms& uniforms = sky ? _skyUniforms : paint ? _impastoUniforms
+        glUseProgram(_scene.active ? _sceneProgram : sky ? _skyProg : paint ? _impastoProg : noPalette ? _noPaletteProg : opaqueTex ? _opaqueTexProg : opaque ? _opaqueProg : _prog);
+        const ProgramUniforms& uniforms = _scene.active ? _sceneUniforms : sky ? _skyUniforms : paint ? _impastoUniforms
                                         : noPalette ? _noPaletteUniforms
                                         : opaqueTex ? _opaqueTexUniforms
                                         : opaque ? _opaqueUniforms : _uniforms;
-        if (sky || paint) {
+        if (_scene.active) {
+            const auto& fx = _scene.settings;
+            glUniformMatrix4fv(_sceneLoc.view,1,GL_FALSE,_textView);
+            glUniform2f(_sceneLoc.water,_shader.code==wfshader::WATR ? fx.reflection : 0.f,fx.phase);
+            const bool baked=fx.baked && _shader.code==wfshader::LMAP && _shader.relief;
+            glUniform4f(_sceneLoc.effect,_shader.code==wfshader::EMIS ? _shader.strength*fx.power : 0.f,
+                        fx.shadow ? 1.f : 0.f,baked ? 1.f : 0.f,float(fx.debug));
+            if (baked) {
+                glUniform4f(_sceneLoc.bakeUV,_shader.scaleU,_shader.scaleV,_shader.offsetU,_shader.offsetV);
+                glActiveTexture(GL_TEXTURE2);
+                _shader.relief->SetGLTexture();
+                glUniform1i(_sceneLoc.bake,2);
+                glActiveTexture(GL_TEXTURE0);
+            }
+        } else if (sky || paint) {
             if (sky) {
                 glUniform3fv(uniforms.middleBlue,1,_sky.middleBlue);
                 glUniform3f(uniforms.impasto,_sky.hour,_sky.relief*_shader.strength,_sky.stars);

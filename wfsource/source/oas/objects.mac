@@ -99,6 +99,8 @@ OBJECTSHEADER
         OBJECTENTRY(ShackletonSettings,0)
         OBJECTENTRY(WindOrchardSettings,0)
         OBJECTENTRY(CrabSettings,0)
+        OBJECTENTRY(BruegelSettings,0)
+        OBJECTENTRY(FaerySettings,0)
 OBJECTSFOOTER
 
 @*============================================================================

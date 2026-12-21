@@ -102,6 +102,8 @@ public final class LevelCatalogTest {
         check(LevelCatalog.parse("level a-standalone.iff | A\r\nlevel b-standalone.iff | B\r\n", "crlf")
                 .ids().equals(Arrays.asList("a", "b")), "CRLF lines");
 
+        check(LevelCatalog.parse("level a-standalone.iff | Færy Garden\n", "m").label("a").equals("Færy Garden"), "UTF-8 label");
+        rejects("level a-standalone.iff | " + new String(new char[31]).replace('\0', 'æ') + "\n", "1 to 60");
         rejects("title T\n", "no \"level\" lines");
         rejects("level a-standalone.iff\n", "want `level");
         rejects("level a-standalone.iff | A | B | C\n", "want `level");
@@ -113,7 +115,7 @@ public final class LevelCatalogTest {
         rejects("level random-standalone.iff | Random\n", "reserved");
         rejects("level a-standalone.iff | A\nlevel a-standalone.iff | A again\n", "listed twice");
         rejects("levle a-standalone.iff | A\n", "unknown keyword");
-        rejects("level a-standalone.iff | Wörld\n", "not printable ASCII");
+        rejects("level a-standalone.iff | W☃rld\n", "unsupported UI glyph");
         rejects("level a-standalone.iff | " + new String(new char[61]).replace('\0', 'x') + "\n", "1 to 60");
         rejects("level a-standalone.iff | A\nlevel b-standalone.iff | B\nbogus\n", "m:3");
 

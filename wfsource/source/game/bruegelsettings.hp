@@ -1,0 +1,15 @@
+#ifndef _BruegelSettings_HP
+#define _BruegelSettings_HP
+#include "actor.hp"
+class BruegelSettings : public Actor {
+public:
+    BruegelSettings(const SObjectStartupData* startupData);
+    virtual ~BruegelSettings() {}
+    virtual EActorKind kind() const;
+    virtual void update();
+    virtual bool CanRender() const;
+    virtual bool CanUpdate() const;
+    virtual void OnPropertiesChanged(const std::uint32_t*, size_t) override {}
+};
+Actor* OadBruegelSettings(const SObjectStartupData* startupData);
+#endif

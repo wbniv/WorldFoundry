@@ -235,6 +235,7 @@ private:
 	bool _movingPositionWritten = false;
 	Color _backgroundColor = Color(0, 0, 0);
 	bool _hasBackgroundColor = false;
+	bool _hasSceneLighting = false;
 	bool _hasPaintControls = false;
     bool _hasHemisphereFill = false;
     bool _paintedSky = false;

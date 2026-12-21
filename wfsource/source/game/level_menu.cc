@@ -10,6 +10,7 @@
 //=============================================================================
 
 #include "level_menu.h"
+#include "bitmap_text.hp"
 
 #include <algorithm>
 #include <atomic>
@@ -51,8 +52,18 @@ uint16_t U16(const uint8_t* p) { return uint16_t(p[0] | p[1] << 8); }
 bool Drawable(const std::string& s)
 {
     if (s.empty() || s.size() > kMaxText) return false;
-    for (char c : s)
-        if (c < 32 || c > 126) return false;
+    // scripts/bake-ui-font.py coverage shared with cdpack and LevelCatalog.
+    int pos = 0, cp;
+    while (pos < int(s.size()))
+    {
+        if (!bitmaptext::Decode(s.data(), int(s.size()), pos, cp)) return false;
+        if ((cp >= 32 && cp <= 126) ||
+            (cp >= 0xa0 && cp <= 0xff && cp != 0xad && cp != 0xb5) ||
+            cp == 0x2013 || cp == 0x2014 || cp == 0x2018 || cp == 0x2019 ||
+            cp == 0x201c || cp == 0x201d || cp == 0x2022 || cp == 0x2026 || cp == 0x2212)
+            continue;
+        return false;
+    }
     return true;
 }
 
@@ -166,7 +177,7 @@ bool ParseMenu(const uint8_t* p, size_t n, int levelCount, Bundle* out, std::str
         if (!need(len)) return false;
         s->assign(reinterpret_cast<const char*>(p + at), len);
         at += len;
-        if (!Drawable(*s)) { *err = std::string(what) + " is not 1 to 60 printable ASCII characters"; return false; }
+        if (!Drawable(*s)) { *err = std::string(what) + " is not 1 to 60 bytes of supported UTF-8 text"; return false; }
         return true;
     };
     if (!need(8) || std::memcmp(p, "MENU", 4) != 0) { if (err->empty()) *err = "no MENU tag"; return false; }

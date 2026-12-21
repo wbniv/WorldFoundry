@@ -1095,7 +1095,8 @@ Level::Level
 	wfview::levelSettings()=view;const auto& overrides=wfview::argumentOverrides();
 	wfview::source()=(overrides.authoredAspect>=0.0f||overrides.maximumAspect>=0.0f)?"argument":(authoredFound||maximumFound)?"level":"default";
 	if(const auto* settings=_runtimeProperties.schema("LevelRenderSettings"))applyStainedGlassLight(*settings);
-	_hasPaintControls = _runtimeProperties.schema("MidnightPaintersSettings") != nullptr;
+	_hasSceneLighting = _runtimeProperties.schema("FaerySettings") != nullptr;
+    _hasPaintControls = _runtimeProperties.schema("MidnightPaintersSettings") != nullptr;
     _hasHemisphereFill = _runtimeProperties.schema("MondriaanSettings") != nullptr;
     if (_hasPaintControls) {
         _paintedSky = RendererBackendGet().SupportsPaintedSky();
@@ -1189,6 +1190,7 @@ Level::Level
 
 Level::~Level()
 {
+    if (_hasSceneLighting) RendererBackendGet().ReleaseLighting();
     wfpalette::active().reset();
     if(_bitmapPresenter){_bitmapPresenter->~Presenter();_memory->Free(_bitmapPresenter);_bitmapPresenter=NULL;}
     if(_bitmapBundle){_memory->Free(_bitmapBundle);_bitmapBundle=NULL;}
@@ -1722,6 +1724,41 @@ Level::RenderScene()
     RendererBackendGet().SetHemisphereFill(_hasHemisphereFill ? _mailboxes.ReadMailbox(579).AsFloat() : 0.f);
     RendererBackendGet().SetSurfaceRelief(_hasPaintControls ? _mailboxes.ReadMailbox(578).AsFloat() : 1.f);
     wf_profile::begin(wf_profile::Render);
+    if (_hasSceneLighting) {
+        // Lighting controls occupy 580..599, blocker bounds 530..535.
+        auto value = [&](int index) { return _mailboxes.ReadMailbox(index).AsFloat(); };
+        RBLighting fx;
+        fx.intensity = value(580) * value(581) * .01f;
+        fx.radius = value(582) * .01f;
+        fx.threshold = value(583) * .01f;
+        fx.knee = value(584) * .01f;
+        fx.levels = int(value(585));
+        fx.exposure = value(586) * .01f;
+        fx.sceneBloom = value(587) > 0;
+        fx.conserve = value(588) > 0;
+        fx.light[3] = value(589);
+        fx.shadow = value(590) > 0;
+        fx.baked = value(591) > 0;
+        fx.power = value(593) * .01f;
+        fx.debug = int(value(594));
+        for (int j=0; j<3; ++j) {
+            fx.light[j] = value(595+j);
+            fx.blockerMin[j] = value(530+j);
+            fx.blockerMax[j] = value(533+j);
+        }
+        fx.phase = value(598);
+        fx.divisor = int(value(599));
+        fx.reflection = value(592);
+        fx.compactComposite = value(537) > 0;
+        fx.cullLights = value(538) > 0;
+        const bool cottageSpill = value(536) > 0;
+        for (int i=0; cottageSpill && i<8; ++i) {
+            if (value(303+4*i)<=0) continue;
+            for (int j=0; j<4; ++j) fx.fixtures[fx.fixtureCount][j]=value(300+4*i+j);
+            ++fx.fixtureCount;
+        }
+        RendererBackendGet().BeginLighting(fx);
+    }
     if(_bitmapPresenter)_bitmapPresenter->BeginLabels();
 	DBSTREAM1( cdebug << "Level::RenderScene" << std::endl; )
 	Validate();
@@ -1864,8 +1901,9 @@ Level::RenderScene()
 		_camera->RenderEnd();
 		++roomIter;
 	}
-	_viewPort.Render();
-	StaticMeshSampleGauges();		// E3 byte gauges, inside the profiled frame
+    _viewPort.Render();
+    if (_hasSceneLighting) RendererBackendGet().ResolveLighting();
+    StaticMeshSampleGauges();		// E3 byte gauges, inside the profiled frame
 	wf_profile::end(wf_profile::Render);
 	wf_profile::end_frame();
 	Validate();

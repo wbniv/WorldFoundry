@@ -93,6 +93,8 @@ int collisionTable[] =
         	0,	// ShackletonSettings
         	0,	// WindOrchardSettings
         	0,	// CrabSettings
+        	0,	// BruegelSettings
+        	0,	// FaerySettings
 	
 };
 

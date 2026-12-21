@@ -91,19 +91,19 @@ def test_third_column_leaves_the_bundle_byte_identical(manifest, tmp_path):
     assert three.read_bytes() == two.read_bytes(), f"a third column changed the bundle of {manifest}"
 
 
-@pytest.mark.parametrize("case", ["no-levels", "non-ascii", "too-long", "missing-file", "both", "keyword",
+@pytest.mark.parametrize("case", ["no-levels", "missing-glyph", "too-long", "missing-file", "both", "keyword",
                                   "four-columns", "bad-label"])
 def test_refuses_bad_manifests(case, tmp_path):
     lvl = LEVELS / SMB_LEVELS[0]
     lines = {
         "no-levels": "title Nothing here\n",
-        "non-ascii": f"level {lvl} | Wörld 1-1\n",
+        "missing-glyph": f"level {lvl} | W☃rld 1-1\n",
         "too-long": f"level {lvl} | {'x' * 61}\n",
         "missing-file": "level no-such-level.iff | World 9-9\n",
         "both": f"level {lvl} | World 1-1\n",
         "keyword": f"levle {lvl} | World 1-1\n",
         "four-columns": f"level {lvl} | World 1-1 | Dream | Extra\n",
-        "bad-label": f"level {lvl} | World 1-1 | Wörld\n",
+        "bad-label": f"level {lvl} | World 1-1 | W☃rld\n",
     }[case]
     manifest = tmp_path / "m.manifest"
     manifest.write_text(lines, encoding="utf-8")
@@ -133,6 +133,17 @@ def test_button_bits_match_the_engine():
         bit = int(re.search(rf"^#define\s+EJ_BUTTONB_{name}\s+(\d+)", h, re.M).group(1))
         mine = re.search(rf"{ours}\s*=\s*1u << (\d+);", header).group(1)
         assert bit == int(mine), (name, bit, mine)
+
+
+def test_utf8_menu(host, tmp_path):
+    manifest = tmp_path / "utf8.manifest"
+    bundle = tmp_path / "utf8.iff"
+    name = "æ" * 30
+    manifest.write_text(f"title Færy Garden\nprompt Café — Été\nlevel {LEVELS / SMB_LEVELS[0]} | {name}\n", encoding="utf-8")
+    cdpack(SHELL_MENU, "--manifest", manifest, "-o", bundle)
+    assert run_host(host, [f"bundle {bundle}"])[:3] == ["TITLE Færy Garden", "PROMPT Café — Été", f"ENTRY 0 0 {name}"]
+    manifest.write_text(manifest.read_text().rstrip() + "x\n")
+    assert cdpack(SHELL_MENU, "--manifest", manifest, "-o", bundle, check=False).returncode == 1
 
 
 def test_host_reads_the_real_bundle(host):

@@ -301,6 +301,14 @@ ConstructOadObject(int32 type, const SObjectStartupData* startData)
 			if(!(startData->objectData->oadFlags & (1<<OADFLAG_TEMPLATE_OBJECT))) 
 				object = OadCrabSettings(startData); 
 			break;
+        	case Actor::BruegelSettings_KIND:
+			if(!(startData->objectData->oadFlags & (1<<OADFLAG_TEMPLATE_OBJECT))) 
+				object = OadBruegelSettings(startData); 
+			break;
+        	case Actor::FaerySettings_KIND:
+			if(!(startData->objectData->oadFlags & (1<<OADFLAG_TEMPLATE_OBJECT))) 
+				object = OadFaerySettings(startData); 
+			break;
 
 
 
@@ -583,6 +591,12 @@ ConstructTemplateObject(int32 type, const SObjectStartupData* startData)
 			break;
         	case Actor::CrabSettings_KIND:
 			object = OadCrabSettings(startData); 
+			break;
+        	case Actor::BruegelSettings_KIND:
+			object = OadBruegelSettings(startData); 
+			break;
+        	case Actor::FaerySettings_KIND:
+			object = OadFaerySettings(startData); 
 			break;
 
 

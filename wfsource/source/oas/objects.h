@@ -91,6 +91,8 @@ enum EActorKind {
         ShackletonSettings_KIND,
         WindOrchardSettings_KIND,
         CrabSettings_KIND,
+        BruegelSettings_KIND,
+        FaerySettings_KIND,
 	};
 
 

@@ -80,7 +80,7 @@ def read_menu(data: bytes) -> dict:
     def text():
         nonlocal at
         n = struct.unpack_from("<H", chunk, at)[0]
-        s = chunk[at + 2:at + 2 + n].decode("ascii")
+        s = chunk[at + 2:at + 2 + n].decode("utf-8")
         at += 2 + n
         return s
     title, prompt = text(), text()

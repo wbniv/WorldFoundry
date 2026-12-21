@@ -1,0 +1,42 @@
+TYPEHEADER(Faery Settings,FaerySettings)
+    @include settings.inc
+    PROPERTY_SHEET_HEADER(Faery Garden,1)
+    TYPEENTRYINT32(Camera motion,,0,1,0,"Journey|Still",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Fly across the pond or stay by the tree")
+    TYPEENTRYINT32(Houses,,0,8,7,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Garden cottages")
+    TYPEENTRYINT32(Hour flowers,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Count the hours in flowers")
+    TYPEENTRYINT32(Window lights,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Light cottage windows after dusk")
+    TYPEENTRYINT32(Numerals,,0,2,0,"None|Roman|Arabic",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Marks only, Roman I to XII or Arabic 00 to 23")
+    PROPERTY_SHEET_FOOTER
+    PROPERTY_SHEET_HEADER(Movement,1)
+    TYPEENTRYINT32(Residents,,0,6,6,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Number of faeries in the garden")
+    TYPEENTRYINT32(Flight,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Travel between stations and beat wings")
+    TYPEENTRYINT32(Daily activities,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Carry tools and perform errands")
+    TYPEENTRYINT32(Fireflies,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Moving evening fireflies")
+    TYPEENTRYINT32(Water,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Ripples and falling water")
+    TYPEENTRYINT32(Foliage,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Swaying bellflowers")
+    PROPERTY_SHEET_FOOTER
+    PROPERTY_SHEET_HEADER(Lighting,1)
+    TYPEENTRYINT32(Bloom,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Spread visible emission")
+    TYPEENTRYINT32(Bloom intensity,,0,200,65,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Halo brightness percent")
+    TYPEENTRYINT32(Bloom radius,,0,100,65,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Blur spread percent")
+    TYPEENTRYINT32(Bloom threshold,,0,200,15,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Minimum source brightness percent")
+    TYPEENTRYINT32(Bloom softness,,0,100,50,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Soft knee percent")
+    TYPEENTRYINT32(Bloom quality,,1,4,3,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Number of blur levels")
+    TYPEENTRYINT32(Exposure,,0,200,100,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Scene exposure percent")
+    TYPEENTRYINT32(Scene bloom,,0,1,0,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Include bright unmarked surfaces")
+    TYPEENTRYINT32(Conserve energy,,0,1,0,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Redistribute source light")
+    TYPEENTRYINT32(Lantern light,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Moving direct light")
+    TYPEENTRYINT32(Lantern shadow,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Block light at the bridge")
+    TYPEENTRYINT32(Baked light,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Apply baked irradiance")
+    TYPEENTRYINT32(Reflection,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Rippled lantern reflection")
+    TYPEENTRYINT32(Emission,,0,200,100,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Source power percent")
+    TYPEENTRYINT32(Scene resolution,,0,3,0,"Auto|Full|Half|Third",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Scene resolution per axis before drawing menus and FPS")
+    TYPEENTRYINT32(Lighting view,,0,3,0,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Final or isolate emission, blur or direct light")
+    TYPEENTRYINT32(Cottage spill,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Illuminate surfaces near lit cottages")
+    TYPEENTRYINT32(Compact composite,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Combine glow before upscaling reduced resolution scenes on GL")
+    TYPEENTRYINT32(Cull distant lights,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Skip lighting calculations beyond the light range on GL")
+    PROPERTY_SHEET_FOOTER
+    @include clocktime.inc
+    @include global_settings.inc
+    @include about_settings.inc
+TYPEFOOTER

@@ -26,9 +26,13 @@ inline bool decode(const unsigned char* p, size_t bytes, size_t count,
         if (length > bytes-8 || length%4) return false;
         p += 8;
         bytes -= length+8;
-        if (slot.code == STND) {
+        if (slot.code == STND || slot.code == WATR) {
             if (length) return false;
-        } else if (slot.code == IMPA || slot.code == SKYI) {
+        } else if (slot.code == EMIS) {
+            if (length != 12 || word(p) != ESTR || word(p+4) != 4 || word(p+8) > 16*65536) return false;
+            slot.strength = word(p+8);
+            p += length;
+        } else if (slot.code == IMPA || slot.code == SKYI || slot.code == LMAP) {
             unsigned seen = 0;
             while (length) {
                 if (length < 8) return false;
@@ -45,7 +49,7 @@ inline bool decode(const unsigned char* p, size_t bytes, size_t count,
                     for (; j<n; ++j) if (p[j]) return false;
                     std::memcpy(slot.relief,p,n);
                 } else {
-                    if (n != 4 || word(p)>65536) return false;
+                    if (slot.code == LMAP || n != 4 || word(p)>65536) return false;
                     switch (badTag) {
                     case STRN: bit=2; slot.strength=word(p); break;
                     case GLOS: bit=4; slot.gloss=word(p); break;

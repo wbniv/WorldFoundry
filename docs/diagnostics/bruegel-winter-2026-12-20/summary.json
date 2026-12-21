@@ -1,0 +1,58 @@
+{
+ "shots": {
+  "banking": {
+   "view": 1,
+   "date": "2026-12-20",
+   "clock": "10:08:05.500",
+   "camera_error_mm": 0.0
+  },
+  "Ice": {
+   "view": 4,
+   "date": "2026-12-20",
+   "clock": "10:05:00.000",
+   "camera_error_mm": 0.0
+  },
+  "NightArabic": {
+   "view": 1,
+   "date": "2026-12-20",
+   "clock": "22:08:00.000",
+   "camera_error_mm": 0.0
+  },
+  "journey": {
+   "view": 0,
+   "date": "2026-12-20",
+   "clock": "10:02:00.000",
+   "camera_error_mm": 0.0010311606839508158
+  },
+  "Panel": {
+   "view": 1,
+   "date": "2026-12-20",
+   "clock": "10:08:00.000",
+   "camera_error_mm": 0.0
+  },
+  "day": {
+   "view": 1,
+   "date": "2026-12-20",
+   "clock": "10:08:00.000",
+   "camera_error_mm": 0.0
+  },
+  "Empty": {
+   "view": 1,
+   "date": "2026-12-20",
+   "clock": "10:08:00.000",
+   "camera_error_mm": 0.0
+  },
+  "FullFront": {
+   "view": 1,
+   "date": "2026-12-20",
+   "clock": "10:00:12.000",
+   "camera_error_mm": 0.0
+  },
+  "hour": {
+   "view": 0,
+   "date": "2026-12-20",
+   "clock": "22:00:10.200",
+   "camera_error_mm": 0.0
+  }
+ }
+}

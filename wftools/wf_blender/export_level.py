@@ -313,8 +313,8 @@ def _read_iff_chunks(data: bytes) -> dict:
         size = struct.unpack_from('<I', data, off + 4)[0]
         off += 8
         payload = data[off:off + size]
-        if tag == 'MSHD' and (tag in chunks or len(payload) != size):
-            raise ValueError('Duplicate or truncated MSHD')
+        if tag in ('MSHD', 'UV2 ') and (tag in chunks or len(payload) != size):
+            raise ValueError(f'Duplicate or truncated {tag}')
         chunks[tag] = payload
         off += size
         if size % 4:
@@ -403,6 +403,10 @@ def _load_mesh_iff(filepath: str):
             material['opacity'] = value / 65536
     if 'MSHD' in chunks:
         _shader_module().decode(chunks['MSHD'], materials, filepath)
+    if 'UV2 ' in chunks:
+        if not materials or len(chunks['UV2 ']) != 4 * n_verts:
+            raise ValueError(f'{filepath}: mismatched UV2 count')
+        materials[0]['uv2'] = [(u/65535, v/65535) for u,v in struct.iter_unpack('<HH',chunks['UV2 '])]
     return verts, faces, uvs, face_mat_idxs, materials
 
 
@@ -517,8 +521,9 @@ def _packed_texture_writes(objects, directory: str):
             image = _material_image(mat)
             if image is not None and image.packed_file:
                 used[image.name_full] = image
-            if mat is not None and mat.get('wf_shader') in ('IMPA', 'SKYI'):
-                companion_files.add(str(mat.get('wf_relief', '')))
+            if mat is not None and mat.get('wf_shader') in ('IMPA', 'SKYI', 'LMAP'):
+                key = 'wf_lightmap' if mat.get('wf_shader') == 'LMAP' else 'wf_relief'
+                companion_files.add(str(mat.get(key, '')))
             if mat is not None and mat.get('wf_texture_palette', False):
                 companion_files.add(str(mat.get('wf_palette_texture', '')))
     if companion_files:
@@ -747,7 +752,16 @@ def _encode_mesh_iff(blobj, filepath: str) -> bytes:
     bm.from_mesh(mesh)
     _bmesh.ops.triangulate(bm, faces=bm.faces)
 
+    uses_lightmap = any(mat and mat.get('wf_shader') == 'LMAP' for mat in mesh.materials)
     uv_layer = bm.loops.layers.uv.active
+    light_layer = None
+    if uses_lightmap:
+        if len(mesh.uv_layers) < 2:
+            bm.free()
+            raise ValueError(f'{blobj.name}: LMAP requires a second UV map')
+        uv_layer = bm.loops.layers.uv[mesh.uv_layers[0].name]
+        light_layer = bm.loops.layers.uv[mesh.uv_layers[1].name]
+    split_light = []
     color_name = blobj.get('wf_baked_vertex_color', '')
     color_layer = bm.loops.layers.color.get(color_name) if color_name else None
     if color_name and color_layer is None:
@@ -801,9 +815,16 @@ def _encode_mesh_iff(blobj, filepath: str) -> bytes:
                     target = (tuple(max(0, min(255, round(float(c) * 255))) for c in loop[layer][:3])
                               if layer is not None else rgb)
                     morph_meta += tuple(mrph.shade((a - b) / 255) for a, b in zip(target, rgb))
-            key = (orig_vi, u_key, v_key, packed_color, morph_meta)
+            light_uv = ()
+            if light_layer is not None:
+                pair = loop[light_layer].uv
+                if not all(0 <= c <= 1 for c in pair):
+                    raise ValueError(f'{blobj.name}: UV2 outside unit square')
+                light_uv = tuple(round(c*65535) for c in pair)
+            key = (orig_vi, u_key, v_key, packed_color, morph_meta, light_uv)
             if key not in split_map:
                 split_map[key] = len(split_verts)
+                split_light.append(light_uv)
                 split_verts.append((bm.verts[orig_vi].co.copy(), u, v, packed_color))
                 split_rig.append((rig[orig_vi] if rig is not None else ()) +
                                  (dfrm_meta[orig_vi] if dfrm_meta is not None else ()) +
@@ -827,7 +848,7 @@ def _encode_mesh_iff(blobj, filepath: str) -> bytes:
                 int(round(u * 65536)), int(round(v * 65536)), color)
     # Metadata is part of identity: coincident roots with different rig roles
     # must not merge even when their position and UV are identical.
-    keys=[_vkey(*v)+meta+mm for v,meta,mm in zip(split_verts,split_rig,split_morph)]
+    keys=[_vkey(*v)+meta+mm+uv2 for v,meta,mm,uv2 in zip(split_verts,split_rig,split_morph,split_light)]
     _canon={key:i for i,key in enumerate(sorted(set(keys)))}
     _old_to_new=[_canon[key] for key in keys]
     _canon_verts=[None]*len(_canon);_canon_rig=[None]*len(_canon);_canon_morph=[None]*len(_canon)
@@ -841,6 +862,13 @@ def _encode_mesh_iff(blobj, filepath: str) -> bytes:
             _faces.append((na, nb, nc, m))
     _faces.sort()
     face_triples = _faces
+
+    uv2_chunk = b''
+    if uses_lightmap:
+        pairs = [None]*len(_canon)
+        for dst, pair in zip(_old_to_new, split_light):
+            pairs[dst] = pair
+        uv2_chunk = _write_iff_chunk('UV2 ', b''.join(struct.pack('<HH', *pair) for pair in pairs))
 
     # Build VRTX payload
     vrtx = bytearray()
@@ -948,7 +976,7 @@ def _encode_mesh_iff(blobj, filepath: str) -> bytes:
         mshd = _shader_module().encode(shader_slots, _write_iff_chunk, filepath)
     # Assemble MODL
     inner = (
-        _write_iff_chunk('VRTX', bytes(vrtx)) + lrig +
+        _write_iff_chunk('VRTX', bytes(vrtx)) + uv2_chunk + lrig +
         _write_iff_chunk('MATL', matl) + opac + mshd +
         _write_iff_chunk('FACE', bytes(face_data)) + dfrm_chunk_bytes + mrph_chunk_bytes + pose_bytes
     )
@@ -1157,6 +1185,11 @@ class WF_OT_import_level(bpy.types.Operator, ImportHelper):
                             vi = mesh.loops[li].vertex_index
                             uv_layer.data[li].uv = uvs[vi]
 
+                if materials and 'uv2' in materials[0]:
+                    second = mesh.uv_layers.new(name="Lightmap")
+                    for loop in mesh.loops:
+                        second.data[loop.index].uv = materials[0]['uv2'][loop.vertex_index]
+                    mesh.uv_layers.active_index = 0
                 blobj = bpy.data.objects.new(obj_name, mesh)
                 # Place object at actual WF world position (not bbox center).
                 # Mesh vertices are already in WF local space relative to this origin.
