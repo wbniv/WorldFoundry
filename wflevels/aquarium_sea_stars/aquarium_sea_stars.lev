@@ -916,8 +916,6 @@
 		{ 'I32' { 'NAME' "Write To Mailbox On Death" } { 'DATA' 0l } { 'STR' "0" } }
 		{ 'STR' { 'NAME' "Script" } { 'STR' ": st-init 600 ;\n: st-x 601 ;\n: st-y 602 ;\n: st-z 603 ;\n: st-surface 604 ;\n: st-old 605 ;\n: st-roll 606 ;\n: st-reach 607 ;\n: st-idle 608 ;\n: st-clock 609 ;\n: st-dx 610 ;\n: st-dy 611 ;\n: st-buttons 612 ;\n: st-prev 613 ;\n: st-dt 614 ;\n: st-neutral 615 ;\n: st-auto-phase 616 ;\n: st-heading 617 ;\n: st-a 618 ;\n: st-b 619 ;\n: st-c 620 ;\n: st-leader 621 ;\n: st-turn 622 ;\n: st-auto-step 623 ;\n: st-auto-wait 624 ;\n: st-lock 625 ;\n: st-dream 0 ;\n: st-limit-x 5.65 ;\n: st-limit-y 2.65 ;\n: st-bottom 0.8 ;\n: st-top 4.85 ;\n: st-speed-base 0.40499999999999997 ;\n: st-speedf 1853 read-mailbox dup 0 = if drop 1 then ;\n: st-speed st-speed-base st-speedf * ;\n: st-glass-on 1854 read-mailbox 1 <> ;\n\\ Sea Stars: surface id 0 sand, 1 front, 2 right, 3 back, 4 left.\n\\ All collision/clearance bounds are authored by the exporter.\n: st@ read-mailbox ; : st! write-mailbox ;\n: st-frac dup floor - ;   \\ the engine's floor (docs/forth-math-words.md)\n: st-sin st-frac dup .5 > if .5 - -1 else 1 then >r\n  2 * dup 1 swap - * dup 16 * swap 4 * 5 swap - / r> * ;\n: st-mod >r r@ / st-frac r> * ;\n: st-cos .25 + st-sin ;\n: st-held st-buttons st@ & 0 <> if 1 else 0 then ;\n: st-change ( surface -- )\n  \\ Sand <-> glass flips what the stick means, so the press that caused it is\n  \\ ignored until it changes; otherwise pushing into the glass would climb and\n  \\ then step straight back down. Glass <-> glass keeps holding the direction.\n  dup 0 = st-surface st@ 0 = | if st-buttons st@ 30727 & else 0 then st-lock st!\n  st-surface st@ st-old st! st-surface st! 1.2 st-roll st! ;\n\\ Waypoints are authored: front wall, up, clockwise round to back, down,\n\\ a sand waypoint and a seeded pause. Both Dream and idle use this driver.\n: st-autopilot\n  0 st-buttons st!\n  \\ Glass climbing Off: skip the glass legs and go straight to the sand waypoint.\n  st-glass-on 0 = st-auto-step st@ 4 < & if 4 st-auto-step st! then\n  st-auto-step st@ 0 = if\n    JOYSTICK_BUTTON_DOWN st-buttons st!\n    st-surface st@ 1 = if 1 st-auto-step st! then\n  else st-auto-step st@ 1 = if\n    JOYSTICK_BUTTON_UP st-buttons st!\n    st-z st@ 3 >= if 2 st-auto-step st! then\n  else st-auto-step st@ 2 = if\n    JOYSTICK_BUTTON_RIGHT st-buttons st!\n    st-surface st@ 3 = if 3 st-auto-step st! then\n  else st-auto-step st@ 3 = if\n    JOYSTICK_BUTTON_DOWN st-buttons st!\n    st-surface st@ 0 = if 4 st-auto-step st! then\n  else st-auto-step st@ 4 = if\n    \\ Landing from the back wall latches the DOWN that brought it here (st-change), and a latch\n    \\ clears only when the buttons change. Press nothing until it clears, or the star never leaves.\n    st-lock st@ 0 = if JOYSTICK_BUTTON_DOWN st-buttons st! then\n    st-y st@ .3 < if 5 st-auto-step st! 20 st-auto-wait st! then\n  else\n    st-auto-wait st@ st-dt st@ - 0 max dup st-auto-wait st!\n    0 <= if 0 st-auto-step st! then\n  then then then then then ;\n: st-avoid-rocks st-surface st@ 0 = if\n st-x st@ -4.62000 > st-x st@ -2.18000 < & st-y st@ 0.23000 > & st-y st@ 2.07000 < & if 0.23000 st-y st! then\n st-x st@ -0.97000 > st-x st@ 0.97000 < & st-y st@ 0.58000 > & st-y st@ 2.32000 < & if 0.58000 st-y st! then\n st-x st@ 2.13000 > st-x st@ 4.67000 < & st-y st@ 0.18000 > & st-y st@ 2.02000 < & if 0.18000 st-y st! then\n then ;\n: st-reset\n  0 st-surface st! 0 st-roll st! 0 st-idle st! 0 st-reach st! 0 st-lock st!\n  INDEXOF_X_POS st@ st-x st! INDEXOF_Y_POS st@ st-y st!\n  st-bottom st-z st! 1 st-init st! ;\n: st-input\n  INDEXOF_HARDWARE_JOYSTICK1_RAW st@ st-buttons st!\n  INDEXOF_DELTA_TIME st@ .2 > if 1 st-neutral st! then\n  st-neutral st@ if\n    st-buttons st@ 30727 & 0 = if 0 st-neutral st! then\n    0 st-buttons st!\n  then\n  st-buttons st@ 30727 & if 0 st-idle st! 0 st-auto-step st! else\n    st-idle st@ st-dt st@ + st-idle st!\n  then\n  st-idle st@ 30 >= st-dream | if st-autopilot then\n  JOYSTICK_BUTTON_RIGHT st-held JOYSTICK_BUTTON_LEFT st-held - st-dx st!\n  JOYSTICK_BUTTON_UP st-held JOYSTICK_BUTTON_DOWN st-held - st-dy st!\n  st-lock st@ if\n    st-buttons st@ 30727 & st-lock st@ = if 0 st-dx st! 0 st-dy st! else 0 st-lock st! then\n  then\n  st-glass-on 0 = st-surface st@ 0 <> & if 0 st-dx st! -1 st-dy st! then\n  JOYSTICK_BUTTON_A st-held if\n    st-prev st@ JOYSTICK_BUTTON_A & 0 = if 2 st-reach st! then\n  then\n  st-buttons st@ st-prev st! ;\n: st-sand-edge ( surface -- ) st-glass-on if st-change else drop then ;\n: st-sand\n  st-x st@ st-dx st@ st-speed * st-dt st@ * + st-limit-x negate max st-limit-x min st-x st!\n  st-y st@ st-dy st@ st-speed * st-dt st@ * + st-limit-y negate max st-limit-y min st-y st!\n  st-bottom st-z st!\n  st-y st@ st-limit-y negate <= st-dy st@ 0 < & if 1 st-sand-edge then\n  st-x st@ st-limit-x >= st-dx st@ 0 > & if 2 st-sand-edge then\n  st-y st@ st-limit-y >= st-dy st@ 0 > & if 3 st-sand-edge then\n  st-x st@ st-limit-x negate <= st-dx st@ 0 < & if 4 st-sand-edge then ;\n: st-wall\n  st-z st@ st-dy st@ st-speed * st-dt st@ * + st-bottom max st-top min st-z st!\n  st-surface st@ 1 = if\n    st-limit-y negate st-y st!\n    st-x st@ st-dx st@ st-speed * st-dt st@ * + st-x st!\n    st-x st@ st-limit-x > if st-limit-x st-x st! 2 st-change then\n    st-x st@ st-limit-x negate < if st-limit-x negate st-x st! 4 st-change then\n  else st-surface st@ 2 = if\n    st-limit-x st-x st!\n    st-y st@ st-dx st@ st-speed * st-dt st@ * + st-y st!\n    st-y st@ st-limit-y > if st-limit-y st-y st! 3 st-change then\n    st-y st@ st-limit-y negate < if st-limit-y negate st-y st! 1 st-change then\n  else st-surface st@ 3 = if\n    st-limit-y st-y st!\n    st-x st@ st-dx st@ st-speed * st-dt st@ * - st-x st!\n    st-x st@ st-limit-x negate < if st-limit-x negate st-x st! 4 st-change then\n    st-x st@ st-limit-x > if st-limit-x st-x st! 2 st-change then\n  else\n    st-limit-x negate st-x st!\n    st-y st@ st-dx st@ st-speed * st-dt st@ * - st-y st!\n    st-y st@ st-limit-y negate < if st-limit-y negate st-y st! 1 st-change then\n    st-y st@ st-limit-y > if st-limit-y st-y st! 3 st-change then\n  then then then\n  st-z st@ st-bottom <= st-dy st@ 0 < & if 0 st-change then ;\n: st-tick\n  st-init st@ 0 = if st-reset then\n  INDEXOF_DELTA_TIME st@ dup .2 > if drop 0 else 0 max .05 min then st-dt st!\n  st-clock st@ st-dt st@ + st-clock st!\n  st-reach st@ st-dt st@ - 0 max st-reach st!\n  st-input\n  st-roll st@ 0 > if\n    st-roll st@ st-dt st@ - 0 max st-roll st!\n  else st-surface st@ 0 = if st-sand else st-wall then then\n  st-avoid-rocks\n  st-x st@ INDEXOF_X_POS st!\n  st-y st@ INDEXOF_Y_POS st!\n  st-z st@ INDEXOF_Z_POS st!\n  0 INDEXOF_XSPEED st! 0 INDEXOF_YSPEED st! 0 INDEXOF_ZSPEED st! ;\n\nst-tick\n" } }
 		{ 'I32' { 'NAME' "Script Controls Input" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "sea_player_hull.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Animation Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 0l } { 'STR' "0" } }
 		{ 'I32' { 'NAME' "Matte Type" } { 'DATA' 1l } { 'STR' "Color" } }  //None|Color|Image|Mesh
@@ -977,8 +975,6 @@
 		{ 'I32'  { 'NAME' "Model Type" } { 'DATA' 1l } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "sea_shell.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.2000000000000000(1.15.16) } { 'STR' "-0.200000" } }
@@ -998,8 +994,6 @@
 		{ 'I32'  { 'NAME' "Model Type" } { 'DATA' 1l } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "sea_rocks.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0004349587792575(1.15.16) } { 'STR' "0.000435" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.0006760482732495(1.15.16) } { 'STR' "-0.000676" } }
@@ -1019,8 +1013,6 @@
 		{ 'I32'  { 'NAME' "Model Type" } { 'DATA' 1l } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "sea_grass.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.9999999930461247(1.15.16) } { 'STR' "-1.000000" } }
@@ -1040,8 +1032,6 @@
 		{ 'I32'  { 'NAME' "Model Type" } { 'DATA' 1l } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "sea_ledge.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
@@ -1061,8 +1051,6 @@
 		{ 'I32'  { 'NAME' "Model Type" } { 'DATA' 1l } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "sea_rock_proxy0.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 0l } { 'STR' "0" } }
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
@@ -1082,8 +1070,6 @@
 		{ 'I32'  { 'NAME' "Model Type" } { 'DATA' 1l } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "sea_rock_proxy1.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 0l } { 'STR' "0" } }
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
@@ -1103,8 +1089,6 @@
 		{ 'I32'  { 'NAME' "Model Type" } { 'DATA' 1l } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "sea_rock_proxy2.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 0l } { 'STR' "0" } }
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
@@ -1124,8 +1108,6 @@
 		{ 'I32'  { 'NAME' "Model Type" } { 'DATA' 1l } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "star_linckia.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' -0.0000000164170585(1.15.16) } { 'STR' "-0.000000" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' 0.0000000001037066(1.15.16) } { 'STR' "0.000000" } }
@@ -1145,8 +1127,6 @@
 		{ 'I32'  { 'NAME' "Model Type" } { 'DATA' 1l } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "star_chip.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1720l } { 'STR' "1720" } }
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000020335109(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.0000000000537944(1.15.16) } { 'STR' "-0.000000" } }
@@ -1166,8 +1146,6 @@
 		{ 'I32'  { 'NAME' "Model Type" } { 'DATA' 1l } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "star_chip.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1721l } { 'STR' "1721" } }
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000020335109(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.0000000000537944(1.15.16) } { 'STR' "-0.000000" } }
@@ -1187,8 +1165,6 @@
 		{ 'I32'  { 'NAME' "Model Type" } { 'DATA' 1l } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "star_fromia.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1722l } { 'STR' "1722" } }
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000014246578(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' 0.0000000000419095(1.15.16) } { 'STR' "0.000000" } }
@@ -1208,8 +1184,6 @@
 		{ 'I32'  { 'NAME' "Model Type" } { 'DATA' 1l } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "star_fromia.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1723l } { 'STR' "1723" } }
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000014246578(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' 0.0000000000419095(1.15.16) } { 'STR' "0.000000" } }
@@ -1229,8 +1203,6 @@
 		{ 'I32'  { 'NAME' "Model Type" } { 'DATA' 1l } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "star_fromia.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1724l } { 'STR' "1724" } }
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000014246578(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' 0.0000000000419095(1.15.16) } { 'STR' "0.000000" } }
@@ -1250,8 +1222,6 @@
 		{ 'I32'  { 'NAME' "Model Type" } { 'DATA' 1l } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "star_sand.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1725l } { 'STR' "1725" } }
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000068928527(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.0003852814009103(1.15.16) } { 'STR' "-0.000385" } }
@@ -1271,8 +1241,6 @@
 		{ 'I32'  { 'NAME' "Model Type" } { 'DATA' 1l } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "star_sand.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1726l } { 'STR' "1726" } }
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000068928527(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.0003852814009103(1.15.16) } { 'STR' "-0.000385" } }
@@ -1292,8 +1260,6 @@
 		{ 'I32'  { 'NAME' "Model Type" } { 'DATA' 1l } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "star_brittle.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1727l } { 'STR' "1727" } }
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000310935356(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.0000000461799966(1.15.16) } { 'STR' "-0.000000" } }
@@ -1313,8 +1279,6 @@
 		{ 'I32'  { 'NAME' "Model Type" } { 'DATA' 1l } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "star_cushion.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1728l } { 'STR' "1728" } }
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000010488216(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' 0.0000000000779336(1.15.16) } { 'STR' "0.000000" } }
@@ -1334,8 +1298,6 @@
 		{ 'I32'  { 'NAME' "Model Type" } { 'DATA' 1l } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "star_chip.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1729l } { 'STR' "1729" } }
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000020335109(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.0000000000537944(1.15.16) } { 'STR' "-0.000000" } }
@@ -1355,8 +1317,6 @@
 		{ 'I32'  { 'NAME' "Model Type" } { 'DATA' 1l } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "star_chip.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1730l } { 'STR' "1730" } }
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000020335109(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.0000000000537944(1.15.16) } { 'STR' "-0.000000" } }
@@ -1376,8 +1336,6 @@
 		{ 'I32'  { 'NAME' "Model Type" } { 'DATA' 1l } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "star_fromia.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1731l } { 'STR' "1731" } }
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000014246578(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' 0.0000000000419095(1.15.16) } { 'STR' "0.000000" } }
@@ -1397,8 +1355,6 @@
 		{ 'I32'  { 'NAME' "Model Type" } { 'DATA' 1l } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "star_fromia.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1732l } { 'STR' "1732" } }
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000014246578(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' 0.0000000000419095(1.15.16) } { 'STR' "0.000000" } }
@@ -1418,8 +1374,6 @@
 		{ 'I32'  { 'NAME' "Model Type" } { 'DATA' 1l } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "star_sand.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1733l } { 'STR' "1733" } }
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000068928527(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.0003852814009103(1.15.16) } { 'STR' "-0.000385" } }
@@ -1439,8 +1393,6 @@
 		{ 'I32'  { 'NAME' "Model Type" } { 'DATA' 1l } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "star_sand.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1734l } { 'STR' "1734" } }
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000068928527(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.0003852814009103(1.15.16) } { 'STR' "-0.000385" } }
@@ -1460,8 +1412,6 @@
 		{ 'I32'  { 'NAME' "Model Type" } { 'DATA' 1l } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "star_brittle.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1735l } { 'STR' "1735" } }
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000310935356(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.0000000461799966(1.15.16) } { 'STR' "-0.000000" } }
@@ -1481,8 +1431,6 @@
 		{ 'I32'  { 'NAME' "Model Type" } { 'DATA' 1l } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "star_cushion.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1736l } { 'STR' "1736" } }
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000010488216(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' 0.0000000000779336(1.15.16) } { 'STR' "0.000000" } }
