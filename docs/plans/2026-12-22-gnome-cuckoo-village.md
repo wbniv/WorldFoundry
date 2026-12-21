@@ -1,0 +1,463 @@
+# Under the Beech
+
+**Gnome cuckoo village · Concept review · 22 December 2026**<br>
+Proposed level ID `gnome_cuckoo_village` · New engine renderer **WATERCOLOR** · Awaiting review of the paintings and renderer scope.
+
+**Desktop layout review** · [Shared scene lighting](#one-lighting-system-for-any-level) · [Lantern glow](#the-carriers-lantern) · [Enter the underground home](#one-door-a-whole-household) · [World Foundry preview](#engine-preview) · [Animated firelight plan](#firelight-below-the-beech). Check scale, camera motion, clock timing and provisional character poses with Standard. Trial [WATERCOLOR](#watercolor-renderer) after those checks and before final art. [Implementation order](#implementation-phases).
+
+<!-- paintings -->
+
+> At the hour, four red caps travel along the underside of a root. Each disappears in turn as its owner ducks. The last gnome takes off his hat. The robin tilts its head.
+
+[15 full pages and searchable catalogue](2026-12-22-gnome-cuckoo-village/catalogue.html) · [Layout data](2026-12-22-gnome-cuckoo-village/layout.json) · [Village HOWTO](../howto/cuckoo-clock-village.md)
+
+<!-- plates -->
+
+## The idea
+
+Will asked for “a gnomes village that looks like the style of the GNOMES book” and “not full of mushrooms like the first design already proposed”. The other requirement is “a new renderer: WATERCOLOR”.
+
+A giant clock is set into the beech trunk. Below the roots, a second clock ticks over a small hearth. You can see through the bank into an occupied house. A mender threads a needle, somebody carries wood and an enormous hare sleeps against the warm wall. From the far side of the hill you would walk right past this place. Only a vent, a line of tiny footprints and one lit green door give it away.
+
+This is a fresh proposal alongside [Toadstool Hollow](../investigations/toadstool-gnome-clock-concept.md). Zero mushroom buildings, cap roofs, mushroom lamps or decorative mushroom clusters. The workshops, clock, performers, animal rounds and comedy are inventions. The low root and view into the earth come from the reference study.
+
+## Artist research and catalogue
+
+[The museum](https://rienpoortvlietmuseum.nl/over-rien-poortvliet) describes Rien Poortvliet as a storyteller through drawing whose subjects included wildlife and everyday work. Use the observational quality of the illustrations in Wil Huygen and Poortvliet’s **1976 Dutch book** as the main reference. [Book history](https://en.wikipedia.org/wiki/Gnomes_(book)) · [Abrams edition and credits](https://www.abramsbooks.com/product/gnomes_9781419769856/) · [Public publisher preview](https://www.maeva.es/libros/lecturas/primeras-paginas-los-gnomos-.pdf).
+
+[Search the catalogue](2026-12-22-gnome-cuckoo-village/catalogue.html#books) or [download 314 records](2026-12-22-gnome-cuckoo-village/works.csv). The scope is 313 records from [Jay Penn’s bibliography](https://rienpoortvliet.wordpress.com/) plus the Abrams reissue, consulted 22 December 2026. Distinguish the 1976 Dutch and 1977 English editions from later publications. **Excluded by Will, 22 December 2026** — the 1998 *Gnome Clock Book* is a bibliography entry only. Do not use it for visual direction, prompts, palette or renderer evaluation. The bibliography mixes roles and editions. Original paintings, exact media and later editions have incomplete coverage. No disputed attribution has been resolved.
+
+The [Facebook thread](https://www.facebook.com/groups/2082094472031599/posts/3920133378227690/) blocked direct inspection. Will supplied the [15 clean JPEGs](2026-12-22-gnome-cuckoo-village/catalogue.html) and six earlier screenshots. Preserve the originals for internal review only. One direct download duplicates plate 14. No source pixels, page lettering or named characters ship. Plate numbers are local and the exact editions are unknown.
+
+| Compare | Observation | Decision for the original scene |
+|---|---|---|
+| [05](2026-12-22-gnome-cuckoo-village/catalogue.html#p5) and 13 | The cutaway is busy below the earth. The winter tree is almost empty above it. | Use 05 for the underground reveal and 13 for the first long view. Include a shaft, storage, work surfaces and a trapdoor. Omit labels. |
+| [03](2026-12-22-gnome-cuckoo-village/catalogue.html#p3) and 07 | The quiet exchange with a robin leaves air around two faces. The carpentry scene leads with diagonals. | Give the robin a pale recess. Put busy tools out at the sides. |
+| [04](2026-12-22-gnome-cuckoo-village/catalogue.html#p4) and 01 | The cap stands out against a single dark animal shape. The lantern scene breaks the shadow only around the task. | Frame the hare close enough to fill the view. Test selective warm light against cool fur. |
+| [02](2026-12-22-gnome-cuckoo-village/catalogue.html#p2), 09, 13 and 14 | Snow goes from nearly bare paper to cold shadow. Fine branch lines survive both. | Test winter whites separately from night shadows. Keep large quiet shapes. |
+| [08](2026-12-22-gnome-cuckoo-village/catalogue.html#p8), 11, 12 and 15 | Hats work from behind, feet brace under load and a rope connects four poses. | Check the rear silhouette, shoulder reach, planted soles and staggered bows. |
+| [06](2026-12-22-gnome-cuckoo-village/catalogue.html#p6) and 10 | Even large animals feel small under the trees. A nearby wing can dominate a page. | Save the giant animal close-up for Journey. Keep the held shot clear. |
+
+**Reference selection.** Plate 05 guides composition, 03 acting, 04 and 01 animal scale and light. Review the illustrated design before implementation. The renderer requires separate engine approval.
+
+## Region and cultural care
+
+An imaginary Dutch woodland, with [Veluwezoom](https://www.natuurmonumenten.nl/natuurgebieden/nationaal-park-veluwezoom) as a landscape reference. This is an invented household economy, not a claim about regional customs. Check the bird against [Vogelbescherming’s roodborst](https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/roodborst). A Dutch reader should review names, seasonal details and dress before release. Avoid national caricatures, logos, religious decoration and portraits.
+
+## Visual target
+
+[Day · root arch](2026-12-22-gnome-cuckoo-village/art/day.png) · [Dusk · round beam](2026-12-22-gnome-cuckoo-village/art/cutaway.png) · [Midnight · procession](2026-12-22-gnome-cuckoo-village/art/hour.png) · [Cast](2026-12-22-gnome-cuckoo-village/art/workers.png) · [Journey · Hare Bank](2026-12-22-gnome-cuckoo-village/art/hare-bank.png)
+
+**Recommendation.** Use the painted day study for the roots and the new desktop model for the giant round tree clock. Keep the same housing through every lighting change. Borrow the hearth, hanging tools and hatch from the closer round-clock alternative. Set the hatch behind the walking lane. The five paintings explore the look of WATERCOLOR before implementation. See the [desktop captures](#engine-preview) for the current geometry.
+
+| Study and sources | Keep | Resolve in the 3D layout |
+|---|---|---|
+| [Cast prompt](2026-12-22-gnome-cuckoo-village/art/workers.txt) · 08, 07, 03 | The four tools, distinct profiles and little pause between the lantern and bird | The carrier greets the bird high to her left. The robin stays at the clock. |
+| [Dusk prompt](2026-12-22-gnome-cuckoo-village/art/cutaway.txt) · 05, 03 | Household objects reveal what happens in each room, as in the cutaway page. | The close view pushes the dial too high and the workers fill the openings. Keep this framing for a passing detail shot. |
+| [Day prompt](2026-12-22-gnome-cuckoo-village/art/root-arch.txt) and [correction](2026-12-22-gnome-cuckoo-village/art/day.txt) · 06, 05, 03 | Air around the trunk, clear floor, one hat per worker. The correction removes the duplicate cap. | The early painting gives the dial about 17% of the frame height. The [new engine view](2026-12-22-gnome-cuckoo-village/checks/view-02.png) gives it 56%. Use the model for scale. |
+| [Midnight prompt](2026-12-22-gnome-cuckoo-village/art/hour.txt) · 14 | Cold snow separates the amber workrooms from the forest. The visible hand and cap tell the joke. | Keep body scale constant. Test four successive ducks at the root. The illustration shows a stride. The clock must use real hands and scripted labels. |
+| [Hare Bank prompt](2026-12-22-gnome-cuckoo-village/art/hare-bank.txt) · 14, 13, 04 | The hare, footprints and a few occupied doors establish a much larger forest. | Keep the outdoor resident separate from the keeper at the clock. Test the high bank from the full route before setting the distant tree density. |
+
+The built-in image generator painted the five studies. The [first day draft](2026-12-22-gnome-cuckoo-village/art/root-arch.png) remains in the bundle for edit provenance only. Coordinate checks, dial digits and the final poses belong to the model and scripts.
+
+
+Travel at gnome eye level beside the bank, then lift to the held view. The clock sits between two roots, a strip of pale grain behind the hands. The rooms below have timber floors, a shallow stove and green doors. Use a permanent modelled section with capped soil edges and branching roots. Build the return walls and a continuous rear slope so Journey can pass behind the house without seeing through it.
+
+Day leaves large paper-coloured areas around the robin. Dusk pools honey around the workbench. Night keeps the trees in broad blue-grey shapes with a few lifted highlights on the hats. A single near-black stroke can describe a hinge. Avoid black outlines around every object, repeated brown noise and glossy timber.
+
+### Palette study
+
+[Study sheet](2026-12-22-gnome-cuckoo-village/palette-study/palette-study.html) · [Data](2026-12-22-gnome-cuckoo-village/palette-study/palette.json) · [Blender palette](2026-12-22-gnome-cuckoo-village/palette-study/palette.gpl) · [Rebuild](2026-12-22-gnome-cuckoo-village/build_palette.py)
+
+Use the **dusk cutaway** as the colour source for the timber and interiors. The shared palette tool measured these twelve dominant colours by coverage. The study sheet’s computed day and night grades are experiments. The separately painted day and night views guide composition.
+
+![Dusk swatches](2026-12-22-gnome-cuckoo-village/palette-study/palette-study.png)
+
+Ink hands and labels on ivory give **12.07:1** against a 4.5:1 target. Flame windows on earth give **6.97:1**. The initial idea of warm oak behind every worker needs a change. A median cap sample (#8d2919) gives only **2.08:1** on oak. Reserve pale plaster or an ivory highlight behind the caps for **6.59:1**. The robin breast sample (#ee7013) gives **5.17:1** on ink. Keep its recess dark. The two small samples come from 13 × 13 patches in the dusk art. These are swatch contrasts. Recheck moving edges under both lighting extremes and run the [texture checks](../howto/cuckoo-clock-village/palette-study/README.md) on final pages.
+
+### WATERCOLOR renderer
+
+**Required engine feature.** A reusable scene renderer selected per camera, implemented across the existing graphics backends. A moving 3D world must keep the look while the camera passes under a root or a hand turns. A painted sky alone cannot demonstrate this.
+
+| Stage | Proposed implementation | Proof in this village |
+|---|---|---|
+| Wash | Take the normal diffuse, palette and light result before final display encoding. Mix broad translucent pigment tones over a warm paper white in linear light. Preserve highlights. | Plate 02 snow retains quiet blank areas. The shaded side of a green door stays coloured. |
+| Pigment | Vary absorption with a low-frequency authored wash and a fine granulation mask. Anchor marks to model UVs on moving actors, local terrain coordinates on soil. Filter by projected footprint. | Freeze the clock and move the camera, then freeze the camera and turn a sleeve. Marks stay attached in both cases. |
+| Edge | First trial uses painted edge weights and a narrow curvature accent on selected edges. Keep hard lost-and-found strokes for bark, hat seams and feather tips. | Plate 03 moss reads against pale ground. No halos on cutouts, mesh seams or intersections. |
+| Paper | Apply one faint, fixed paper tooth in viewport coordinates at a consistent display scale. Keep opacity unchanged. Never reseed per frame. | Compare Still and a slow pan at two resolutions. Reject crawling, obvious tiling or a dirty screen. |
+| Detail | Explicit material policy for wash, fine line or bypass. Protect hands, digits and sharp eye marks. Process sky once. Keep HUD, About and loading art outside the effect. | At 10:08 the minute hand stays crisp. Compare all numerals, foliage holes and the bird’s eye. |
+
+**First spike after permission.** Build a small test scene containing a root, snow patch, jointed figure, green door, moving hand and feather cutout. Try one forward pass first. Keep the wash and edge weight in spare channels only where alpha is free. If silhouettes still look cut out, compare a separately switchable depth-aware composition pass. Reject it if it bridges depth gaps, requires unavailable depth sampling or misses budget. At 1920 × 1080 each additional RGBA8 target costs about 7.9 MiB before depth and multisampling. No history buffer or simulated fluid is needed in the first trial.
+
+**Proposed code boundary.** Follow [shader integration](../howto/shaders.md#integrate-a-built-in-shader) and [material contracts](2026-12-20-material-shaders.md). Extend the camera style path from game/camera.cc through gfx/camera.cc to RBStyleShading, its active predicate and SetStyleShading. Carry style, strength and per-slot participation through recording, queued batches, replay, static and streamed mesh paths. Flush or key by changed state. Reset on camera changes. Add authored slot data to the Blender registry and packed reader only where needed. WATERCOLOR is the display name. Reserve a new code only after checking the registry. WATR already exists.
+
+Desktop GL, Android GLES and WebGL 2 share the shader equations. Implement matching Metal semantics. Verify colour space, fog, cutouts, light palettes, emissive windows and POSE deformation. Never stack Impasto relief with a wash on one slot. Disabled, zero-strength and unsupported paths must match standard rendering, report unsupported selection once and leave the next level unchanged. Test reload, lost context, camera switches, absent masks and invalid inputs. Compare screenshots with a declared tolerance across GPUs and pixel equality against baseline on the same disabled path.
+
+**Decision requested before code.** Approve the camera renderer, material policy, exporter, backend and regression work together. Decide on any extra composition pass from the first measurements. No engine changes are made by this plan.
+
+## Shape and camera
+
+### One door, a whole household
+
+[Plate 05, home beneath the roots](2026-12-22-gnome-cuckoo-village/catalogue.html#p5) rewards a second look. The entry has its own boot room and water supply. Beyond a partition, people gather around the table and hearth. The illustrator tucks beds into the walls. A trapdoor in the foreground hints at another level, while a narrow shaft leads back toward the surface. The small details explain where everyone comes from and where they go.
+
+**Keep the village almost invisible from above.** Each of the 96 sites marks an entrance. A low green door, an amber pane, an occasional vent or some fresh tracks are enough. Most doors serve two adults. Their rooms can extend sideways beneath the roots. The front of the bank gives very little away.
+
+The desktop study uses **door 28**. Stay on its brass knob for a moment. As the camera eases back and down, a strip of foreground soil drops out of view. The door stays where it was, directly above the ladder. Follow the ladder past two pairs of boots. Two residents share a table beside the fire. Two quilts mark the sleeping alcove. A second ladder disappears through a hatch. The exposed earth is a way to see inside, like the section on the page. The residents experience an ordinary enclosed room.
+
+<!-- engine-home -->
+
+The illustrated house is the reference for how a room tells a story. These dimensions and this household are original blocking decisions.
+
+| Detail | Desktop model | What to judge |
+|---|---|---|
+| Entrance | 32 × 26 cm site, 12 × 19 cm door panel | A 15 cm adult ducks the tip of a 24 cm silhouette under the lintel. Test the actual passage with a rig. |
+| Interior | Floor 43.5 cm below the surface, roughly 1.3 m wide across the three spaces, about 31 cm clear under the beam | Both adults can stand with caps on. The ladder and hatch illustrate circulation. Walkable openings and clearance through them remain to be built. |
+| Sleeping alcove | Two 21 × 12 cm mattresses, two pillows and different quilts | Each sleeper has 6 cm to spare lengthwise with the cap off. Check a reclining pose. |
+| Hearth | A 12 cm clock over the fire, two places at the table and shelves of preserves | The little dial gives the time even when the camera has left the beech. |
+
+**Use the reveal sparingly.** Give each journey one household worth stopping for. A seed sorter beneath the hare bank can hang winter provisions above the beds. Under the fallen bough, a woodworker can turn a shaving into a cradle. The lantern carrier can bring the light home. A resident in a green cap can put down a cup as the hour strikes. Keep the everyday action small enough that the audience still notices the clock. These are proposed vignettes.
+
+For production, give each featured doorway a footprint below ground, an entrance shaft and an approach for the camera. Check volumes against neighbours, roots and cellars. Build a small kit of rooms for the houses we enter. The other 95 entrances in this first study need only surface geometry. The foreground panel is a separate mesh moved by the director. Before adopting the effect, check the edges in motion, narrow displays, oblique views and a return to the intact hillside. Reserve a safe alternative view when the selected door is absent at a lower house count.
+
+### Engine preview
+
+[Tree clock](2026-12-22-gnome-cuckoo-village/checks/view-02.png) · [Door 28](2026-12-22-gnome-cuckoo-village/checks/view-08.png) · [Halfway down](2026-12-22-gnome-cuckoo-village/checks/view-12.png) · [Underground](2026-12-22-gnome-cuckoo-village/checks/view-17.png) · [Neighbourhood](2026-12-22-gnome-cuckoo-village/checks/view-56.png)
+
+The tree dial is **1.2 m across**. That is eight bareheaded gnomes, five with their caps on, or ten mantel clocks. Both pairs of hands read the same local wall time. Compare the two at 10:08 above and at 15:30 below. The little hand is halfway from three to four at half past. The minute hand points down.
+
+<!-- engine-clocks -->
+
+Run the isolated desktop build from the repository root with Node, the normal World Foundry level build environment and the desktop player available.
+
+~~~bash
+bash docs/plans/2026-12-22-gnome-cuckoo-village/build_preview.sh
+bash docs/plans/2026-12-22-gnome-cuckoo-village/run_preview.sh
+~~~
+
+With no argument the minute loop follows local time. Pass a two-digit second such as `17` to freeze the view at 10:08:17. To test a different time, set `WF_WALL_CLOCK=2026-12-22T15:30:17@0` and leave the argument off.
+
+| Seconds in each minute | Camera |
+|---|---|
+| 0–7 | Giant tree dial and the four workers |
+| 7–9 | Green door |
+| 9–15 | Foreground earth drops and the camera pulls back |
+| 15–22.5 | Shared home and mantel clock |
+| 22.5–52.5 | [Hare bank](2026-12-22-gnome-cuckoo-village/checks/view-26.png), [Windfall](2026-12-22-gnome-cuckoo-village/checks/view-34.png), [Fern hollow](2026-12-22-gnome-cuckoo-village/checks/view-41.png) and [Winter stores](2026-12-22-gnome-cuckoo-village/checks/view-48.png), each for 7.5 seconds |
+| 52.5–60 | Neighbourhood from above |
+
+The [orbit study](2026-12-22-gnome-cuckoo-village/layout.html#burrow) uses the same layout and geometry. Select **Door 28** or **Underground** to compare the two endpoints. The section requires at least 28 visible entrances. The desktop captures here use Standard materials and 96 entrances. The people are still, most camera changes are cuts, and the four full journeys, POSE, the hour show, numeral options, WATERCOLOR and sustained device measurements are pending. Frame counters in the stills are early samples.
+
+
+### Firelight below the beech
+
+**Proposed next pass.** In [the current cutaway](2026-12-22-gnome-cuckoo-village/checks/view-17.png) the fire is stationary. Start with visible motion on Standard. Then try Færy Garden’s glow in this small room and compare it again when WATERCOLOR is available.
+
+1. **Animate the silhouette.** Keep the coal bed and log ends fixed. Pivot three short flame meshes at their roots. Let a pale core rise out of an orange tongue, lean, shrink behind the log and reappear a little to one side. Offset their phases so the whole row never bows together. Drive the poses from elapsed time with smooth repeating curves. Review at normal speed and in slow motion. No frame-by-frame randomness or full-room flashing.
+2. **Make the flames luminous.** Give only the hot cores and a few embers their own `EMIS` material slots. Test `ESTR` below the [garden flame’s setting of 4](../../wflevels/faery_garden/generate.py) first. Keep **Scene bloom** off. Use a narrow bloom radius so a small warm fringe follows the visible flame. Hold exposure fixed. A white apron, a clock face and a pillow must never become light sources.
+3. **Light the room.** Place one warm local light just inside the firebox opening. Modulate its intensity gently from a smoothed combination of the same flame curves. Try ±8% around a steady value on a warm fixture. Look for a change on the hearthstones, a boot and the nearest floorboards. Keep the clock, sleepers and ground above steady. If illumination leaks through the bank, reduce the spill or use the emission-only version. A hidden flame should lose its halo immediately, while light may still reach an exposed floor.
+4. **Keep the reveal continuous.** Advance the fire phase with the room out of sight. Skip its light and geometry while the bank is closed. Bring the light up as the opening comes into view and let it recede as the camera leaves. Preserve the shape animation and warm material colours when scene lighting is unavailable.
+
+**Review.** Hold a dedicated Underground camera, 96 entrances and fixed dusk light. Freeze the hands at 10:08, let the fire run and repeat at night. Capture final, emission, filtered bloom and local light views. Compare the same moment with the hearth partly covered, completely covered and revealed. Check the mantel clock at 12:00 and 6:30 for clipped marks or washed-out hands. Repeat with Standard, WATERCOLOR and the unsupported path.
+
+**Measure FPS over time.** In one running build, leave FPS visible and change flame motion, local firelight and bloom separately. Use off → on → off, settle for 5 seconds after each switch and record all three complete 30-second windows per feature. Keep the camera, resolution, exposure, lighting, other settings and starting fire phase identical. Record device, backend, settings and results. Recheck the full journey with normal defaults. If bloom is too expensive, keep animated fire and compare local light alone.
+
+
+### One lighting system for any level
+
+**Proposed engine change · awaiting approval.** Give the level creator an optional **SceneLighting** object in Blender. Add it once to a scene that needs emission, bloom, a local light or lit fixtures. Leave it out of an ordinary scene. The renderer never needs to know that the scene contains a garden, a clock or a lantern.
+
+Today [Level](../../wfsource/source/game/level.cc) sets `_hasSceneLighting` by looking up `FaerySettings`. Its render loop then reads a specific director’s mailbox addresses. These are two separate dependencies. Changing only the lookup would still require another level to lay out its script data exactly like the garden.
+
+~~~mermaid
+flowchart TD
+    Author[SceneLighting object] --> Bind[Validate and bind at load]
+    Controls[Level settings] --> Director[Level director]
+    Motion[Moving lights and occluders] --> Director
+    Director --> Inputs[Named lighting inputs]
+    Bind --> Snapshot
+    Inputs --> Snapshot[One RBLighting snapshot per frame]
+    Material[EMIS flame faces] --> Draw
+    Snapshot --> Draw[Draw and resolve scene once]
+    Draw --> Overlay[Menu and FPS]
+~~~
+
+| Owner | Proposed change | What stays local |
+|---|---|---|
+| Author and exporter | Register one optional, non-rendering `SceneLighting` object. Its authored input is the base of a level-local block of script mailboxes. A shared level builder reserves the block, checks it against the director’s other ranges and emits the object. | Each level chooses a free range. A level without the object reserves nothing. Keep the existing settings holder for TV and phone. |
+| Shared lighting code | Define the fields, units, ranges, neutral values and offsets once. Generate names for the script helper and the C++ reader from that definition. Include enable, exposure, emission, bloom, resolution, diagnostics, one main source, a box blocker, fixture count and positions, reflection, bake and performance controls. | Færy Garden maps its travelling lamp and cottages into those inputs. The gnomes map the lantern and hearth. No scene-specific address or object name in the reader. |
+| Level loader | Replace the `FaerySettings` check with the presence of that single typed object. Validate the entire range against the global user mailbox limits. Reject duplicate objects and malformed ranges during export and report them on load. Initialise neutral values before the first frame. | The director chooses what to animate and writes the complete active source list, clearing unused entries. No use of unrelated settings as a feature flag. |
+| Render loop | Extract the reads from `Level::RenderScene` into a shared reader. Take one validated [RBLighting](../../wfsource/source/gfx/renderer_backend.hp) snapshot after script updates. Bound the fixture count, reject invalid positions and clamp powers to their documented range. Reuse the existing begin, resolve and release operations. | No new renderer per level. Keep menus, About and FPS outside the effect. Release targets on unload or context loss. Skip the pass when absent, disabled, neutral or unsupported. |
+| Artist | Use [World Foundry Shader](../howto/shaders.md#author-lighting-in-blender) for flame materials. Keep the case, cage, handles and clock markings opaque and free of emission. | Each level chooses its colours, glow strength, animation and which controls are useful. A flame material by itself never requests a full-screen pass. |
+
+**Migration order.** First capture the [garden baseline](../diagnostics/faery-garden-2026-12-21/README.md) and [Cast1 controls](../diagnostics/faery-garden-2026-12-21/cast1-lighting.md). Move the garden generator and [director](../../wflevels/faery_garden/director.py) to the shared helper and rebuild the level in the same change as the reader. Keep its settings, defaults, water and blocker behaviour. Remove the original name check and address reads. Next add the beech as the second consumer. Finally build a tiny test room with only one emitter, then remove the object and repeat. The third scene must work without touching C++ or pretending to be either clock.
+
+**Tests for the change.** Compare garden stills and moving captures before and after migration, including light behind the bridge and house count zero. Load garden → beech → unlit room → garden. Check for stale lights, lost settings and retained targets. Move the input block in the test room and repeat. Test bad bounds, two descriptors, zero and eight fixtures, overflow, live off/on, window resize, device resume and an unsupported renderer. Verify the shared path on desktop GL, Android GLES, WebGL 2 and Metal before claiming parity. Repeat with WATERCOLOR when available. Engine work here needs separate approval. Flame meshes, motion and the staged room can proceed on Standard.
+
+### The carrier’s lantern
+
+**Let the light follow the wick.** As the carrier raises the lantern, a small amber halo should slip between the cage bars. The underside of her hand should brighten first, then a stripe of floor, then the edge of the green door. When she turns away the metal back should hide the flame. The square silhouette must remain recognisable at the clock’s full viewing distance.
+
+- Give the wick and inner flame an `EMIS` slot. Keep the frame, handle and cap opaque. Use the same prop transform for the wick, light origin and cage at every pose, including when the lantern is set down. Give the flame a slight delayed lean on the swing. Leave a warm painted core visible on the Standard fallback.
+- **Two lights in one room.** The [current backend](../../wfsource/source/gfx/glpipeline/backend_modern.cc) provides one main light with a box blocker and up to eight unshadowed fixtures. Use the main light for the travelling lantern and one fixture for the stationary fire. Keep the assignment stable even when a source goes dark. Both visible flames can feed the same selective bloom pass.
+- The fixture has no independent shadow blocker. Test for light above the soil, on the dial and across the bedroom wall. If it leaks, dial down the fixture or keep just the hearth’s warm material and halo. Propose a second blocker only if captures demonstrate the need. Check both light ranges at **10 cm per WF unit**.
+- Provide separate live controls for **Lantern emission**, **Lantern light**, **Hearth emission**, **Firelight**, **Flame motion** and shared **Bloom**. For the emission comparisons swap the emitter and plain material variants with exclusive visibility. Never draw both variants on top of one another. Keep the camera, pose, exposure and other source fixed. A shared bloom switch affects both halos.
+- Capture lantern alone, fire alone, both and neither. Hold at her waist, mid-lift and beside the hearth. Check for a detached halo, light passing through earth and a flash when the camera changes. Repeat the FPS windows above per switch. Confirm the lantern remains readable when bloom is disabled.
+
+
+<div id="woodland"></div>
+
+### A woodland measured in gnomes
+
+**Proposed scale · 100× the original ground area.** A gnome on the doorstep can see only part of a boot. Follow the stitching up, pass the brass eyelets and climb high enough to discover a pair of abandoned walking boots with a winter store tucked inside the second toe. Keep a gnome beside the object throughout the reveal. The viewer should discover the scale before the camera pulls back.
+
+[Plate 08, front and back](2026-12-22-gnome-cuckoo-village/catalogue.html#p8) gives the forest gnome’s bare height as **15 cm**. Adopt 10 cm per WF unit for this level. A standing gnome is 1.5 units, roughly 2.4 to the tip of the cap. The original clock neighbourhood becomes one small part of the forest. Keep the people at that scale when changing the tree dial or moving the camera.
+
+| Ground area | WF dimensions | Woodland in human metres | What fits |
+|---|---|---|---|
+| Original | 60 × 40 | 6 × 4 | The cutaway and its doorstep neighbourhood |
+| 10× | ≈190 × 126 | 19 × 12.6 | A root walk under one broad canopy |
+| 20× | ≈268 × 179 | 26.8 × 17.9 | Several near trees and a fallen limb |
+| **100×** | **600 × 400** | **60 × 40** | Four excursions with room for long stretches of forest between tiny settlements |
+
+The long axis is **400 gnomes** laid end to end. This proposal grows each horizontal axis tenfold. A hundredfold increase on each axis would instead cover 600 × 400 human metres. Save that possibility for a later test if the tree-scale views still feel confined.
+
+<!-- woodland -->
+
+### Familiar objects set the scale
+
+These are design dimensions for specific models. Use a 1.5-unit measuring figure in every blocking view. Size animals from the body, then get the dramatic contrast in plates 04 and 06 by bringing them close to the lens. Retire the oversized ear idea.
+
+| Model | WF units | How to reveal it |
+|---|---:|---|
+| Beech, 25 m tall with a 1.8 m trunk diameter | 250 high, 18 across | Roots form deep ravines. Follow a woodpecker’s holes upward until the crown disappears into washes of light. Only the high bank shows the whole silhouette. |
+| Fallen bough, 12 m long | 120 long, 7 thick | A bark fissure hides the joiner’s shop. Pass below the broken end to find the timber yard. |
+| Fern, 1.2 m high | 12 high | Cross underneath the fronds. Let their shadows sweep over the caps. |
+| Tall boot, about 34 cm long and 45 cm tall | 3.4 long, 4.5 high | Follow the stitching up the shaft. The toe is a pantry. Keep the lantern carrier beside the toe. |
+| Large resting hare, about 70 cm from rump to muzzle | 7 long | Seat the keeper against its flank. Let the ears break the skyline. |
+| Fallen leaf, 12 cm long | 1.2 long | Two workers carry it overhead like a stretcher. Keep this encounter away from the clock parade. |
+
+### Four excursions from one doorstep
+
+Each new loop gets a four-minute slot and returns to the held eye. The following actions belong to the woodland. Use separate local residents so the performers stay visible at home.
+
+| Direction | Near settlement | Far settlement | Signature moment |
+|---|---|---|---|
+| Northwest · Hare bank | Moss beds | Burrow stores | A keeper leans against the hare. Pull back until both are tiny beneath the beech. |
+| Northeast · Windfall | Splinter yard | Broken crown | Follow one long branch past a string of workshops and reveal its splintered end. |
+| Southeast · Fern hollow | Spore baskets | Leaf ferry | Follow the leaf carriers, then climb out of the fern canopy into sunlight. |
+| Southwest · Winter stores | Nut lofts | Boot pantry | Reveal the boots, a half-buried lace and a mouse pulling at the loose end. |
+
+**Clock-safe schedule.** Use the seconds since the local quarter boundary. Hold through second 24 at the hour or 8 after a solo. Use the intervening time to settle on the workbench until second 30. Start three outer loops at seconds 30, 270 and 510, returning at 750. Select loop indices (3q + i) modulo 4 for local quarter index q since midnight and slot i from 0 to 2. The next quarter picks up the fourth loop. From 750 to 870 take a short close look around the central bays, then hold at the front for 30 seconds. Keep Still fixed. Sample the route from wall time on entry and resume. Never race home from the far edge.
+
+**Placement.** Houses 1–32 form the original neighbourhood. Add one site per outer settlement per round over eight rounds. At 64 each outlying group has four homes, at 96 each has eight. At zero retain the landforms, giant landmarks and working clock. Keep wild terrain between groups. The map shows centres and travel segments. Landmark footprints, vertical terrain, orientation and collision sweeps still need grey-box review.
+
+### Core inset and held view
+
+
+[Checked layout](2026-12-22-gnome-cuckoo-village/layout.json) · [Generator](2026-12-22-gnome-cuckoo-village/layout_data.py). X right, Y away, Z up. Central neighbourhood 60 × 40 within a 600 × 400 forest. The 20 × 7 root house starts at Y 0. Reserve X ±12 from Y −16 to 8. The public floor is Z 0. The hatch sits left of the dial. Four bays at X −6, −2, 2, 6 face the front lane at Y −2. Keep trees and optional homes outside the reserve.
+
+<!-- layout -->
+
+Still and the show share the eye (0, −20, 8.75) looking at (0, 0, 8.75). Dial centre (0, −1.4, 10.4), radius 6. The shared check estimates 55.7% of picture height. At 16:9 the held width at the face is about 38.2 units. Check physical screens and narrower aspects. Keep the robin to the lower left and the workers clear below the rim.
+
+The original four-minute neighbourhood loop remains a local test route. It passes through the west stores at 42 s, hare bank at 86, rear tree at 123, east carpentry at 164, feeding ledge at 209 and home at 240. Aim at activity with a level horizon. Approach the front before each show, hold through settlement and rejoin gently. The path is provisional. Test swept near-plane clearance, capped backs and actual projected occlusion along the interpolated route.
+
+## The cast
+
+The four workers live in open bays even with Houses at zero. The mender and lamp carrier are women. The woman beside the hearth wears a green cap and a pale apron. Her hands are free. Props and silhouettes distinguish them from across the room.
+
+| Bay | Worker and silhouette | Solo, rig and return |
+|---|---|---|
+| Left store | Keeper with a long spoon | :15 scoops oats, shakes one loose and backs into the store. Shoulder, elbow and wrist carry the spoon. |
+| Left bench | Mender with a round spool of thread | :30 plants a heel to pull thread, then winds it back. Two hands converge on a fixed prop target. |
+| Right bench | Joiner with a broad mallet | :45 taps a sticking latch free and turns home. Keep the other hand clear. |
+| Right store | Lamp carrier with a square, glowing lantern | Starts the hour, raises the lamp and removes a cap to pass the root. Use a separate cap with matched hand and head transforms. |
+| Bark recess | Robin with a rust breast | A rigid wooden shutter slides aside. POSE neck bob, beak and tail counterbalance each count. |
+| West bank | Resting hare | One ear turns toward the lantern. Limit the effect to the edge of the held shot. |
+
+Use [POSE](../howto/pose-rigging.md) for connected limbs. Bind facing −Y, up +Z, zero local roll on aligned test bones. A −0.05 turn X hip pulse takes the boot forward and up. Check isolated left and right joints, head nod and tip travel at four headings before choreography. Record actual bind axes, hinge directions and roll per bone after export. Measure foot drift in the bend and turnaround. Use rigid pivots for doors, hands and hatch.
+
+## The show
+
+| Local cue | Action |
+|---|---|
+| :15, :30, :45 | One 8 s solo. Step 0–2, work 2–5, recover and return 5–8. Others stay visible. |
+| :00 + 0–3 s | Lamp carrier steps out first. A trapdoor opens beside the workbench. The robin emerges from its own recess. |
+| 3–10 s | They step down to Y −2 in sequence, then travel 1.5 units left together. Each bay has its own low arch on the same root. Offset the low points for successive bows. The keeper goes first and the carrier last. |
+| 10–15 s | The carrier lifts the cap clear. The robin tilts its head sideways, the hare turns an ear and the lamp reveals a bowl of oats. |
+| 15–24 s | Return in reverse along the same lane without overtaking. The shutter closes after the last call. Land every actor at its bay. |
+
+On the hour call local hour modulo 12, mapping zero to 12. First at +1.0 s, then every 1.4 s, last possible +16.4 s. Bob visibly even when muted. The greeting cannot add another count. Sample directly from local wall time. Resume and jumps choose the current pose with no backlog. Write timeline.py before the zForth director and compare against the real VM.
+
+~~~mermaid
+sequenceDiagram
+    Clock->>Camera: Arrive before boundary
+    Clock->>Workers: Solo or procession
+    Clock->>Robin: Hour count at scheduled instants
+    Workers->>Workers: Duck in order and return
+    Clock->>Camera: Release after settlement
+~~~
+
+~~~mermaid
+stateDiagram-v2
+    Journey --> Hold
+    Hold --> Solo
+    Hold --> Parade
+    Solo --> Journey
+    Parade --> Journey
+~~~
+
+## Time, dial and numerals
+
+Cut the clock into the trunk with a pale inset, dark tapered hands, a short counterweight and a single ring. Use script-composited Arabic 1–12 by default, Roman I–XII, Arabic 24-hour half rings or None. Both hands move continuously. Use the [dial standard](../howto/cuckoo-clock-village/numerals-and-dial.md). Show morning and evening through exterior light and staggered windows.
+
+Drive the mantel and tree clock hands with the same local hour, minute and fractional second. Use plain ticks on the tiny face. Check their agreement at noon, midnight and on a time change.
+
+## Lessons reused
+
+| Precedent | Reuse and limits |
+|---|---|
+| [Gompa dancers](2026-12-12-gompa-dancer-shared-geometry.md) and [mesh reuse](2026-12-20-offline-mesh-reuse.md) | Share identical exported kits using blank Mesh Name. Check material differences and actual bytes. Distinct workers keep independent bones and props. |
+| [Pier Boogie](2026-12-20-pier-boogie-zero-textures.md) | Compare simple material colours for flat timber. Check coplanar and stacked faces at doors, inset clock, floors and soil seams. Remove buried faces. |
+| [Day and night](../howto/cuckoo-clock-village/day-night-and-sky.md) and [season calendar](../howto/cuckoo-clock-village/seasonal-events.md) | Import day_night.py and use clock_common/sky_dome.py. Reuse date-based visibility swaps and fixed window offsets. |
+| [Gompa loading](2026-12-06-gompa-loading-screen.md) and [About](2026-12-12-gompa-about-sheet.md) | Use shared loading art, timeline and full-image viewer. Verify thumbnail and original in level chunks. |
+| [Cast1 measurement](../howto/cuckoo-clock-village/measuring-on-cast1.md) | Carry over the acceptance procedure. No speed, memory or triangle results have been measured here. |
+
+## World and life
+
+Sculpt three shallow central banks with capped root fronts. Reserve entries, lanes and camera sweeps before scattering bracken and twigs. Replay seed 2212. Houses zero keeps the terrain and working household. Alternate a plane shaving curling from the bench, a turning hare ear and a mouse gathering oats. Leave stretches of stillness. No pond, steam, strings or simulated cloth in the first build.
+
+Use the shared woodland skydome beyond the full path within far clip. Local dawn 05:30–06:30, dusk 17:30–18:30. At night keep a warm work pool separate from steady fill on dial and faces. Test sparse and dense canopy.
+
+## Settings
+
+| Field | Proposed default | Range and purpose |
+|---|---|---|
+| Camera motion | Journey | Journey or Still |
+| Time of day | Local | Local, Dawn, Day, Dusk, Night. Preview lighting only. |
+| Houses | 96 | 0–96 in placement order. Compare 0, 32, 64 and 96. |
+| Underground view | Via Journey | Add a fixed Underground camera for lighting tests when door 28 is visible. |
+| Flame motion, Firelight, Lantern light | On each | Separate live switches. Freezing motion holds the flame pose. |
+| Hearth emission, Lantern emission, Bloom | On each for trial | Two emitter controls and one shared halo pass. Test source and illumination separately. |
+| Parade, Window lights, Forest life | On each | Independent live switches. Parade off holds workers at home. |
+| Undergrowth | 65% | 0–100% of seeded sites |
+| Renderer | WATERCOLOR | Standard or WATERCOLOR in one build |
+| Wash, Granulation, Edge pigment, Paper tooth | 70%, 25%, 35%, 10% | Each 0–100%. Zero disables that work. Values are trials. |
+| Detail protection | On | On or Off for contrast diagnosis |
+| Seasonal events | On | Off holds the ordinary woodland |
+| Snow cover | Winter months | Dec–Feb, On or Off. Match the branch silhouettes of 13. |
+| Sound | Off | Enable only with original or licensed calls. No loop. |
+| Show framerate, Mipmapping | On each | Shared global fields |
+| About | Read-only | Name, version 1.0.0, artwork. Use the day cutaway as the proposed thumbnail and full artwork. |
+
+**Under the Beech** Four neighbours carry a light under the roots. Watch what the last one does with his hat.
+
+**Engine addition proposed** WATERCOLOR lets the moving scene retain the grain, washes and fine marks of a painted page.
+
+**Featured techniques** Jointed POSE performances, clock-driven animal calls, a cutaway house and changing woodland light.
+
+About uses the shared form, inline bold title and description, then engine contribution and techniques. Update to shipped facts at release. Verify artwork opens fully fitted, Back returns, VERSION matches on phone and TV and both images are tracked build inputs.
+
+| Candidate date | Change | Evidence |
+|---|---|---|
+| 27 April, Saturday 26 if Sunday | Orange thread and an extra spool | [King’s Day](https://www.netherlandsandyou.nl/web/nl-host-nation/w/kingsday). Candidate, unverified calendar rule. |
+| 5 December evening | A shoe and carrot by the hearth | [Dutch traditions](https://www.netherlandsandyou.nl/documents/d/turkiye/shared-heritage-2025#page=107). Candidate, unverified. |
+| December–February | Snow and tiny animal tracks | Artist references 02 and 14. Proposed art season. |
+
+## Models and texture maps
+
+| Kit or model | Rough triangles per instance | Surface |
+|---|---:|---|
+| Outer district kit · beech, bough, fern, paired boots and leaf | 12,000 per nearby group as a trial | A, B, C |
+| Terrain, cut earth, roots, beech and rear slope | 9,000 combined | A |
+| Hearth, loft or store entrance with door, shutter, frame, vent, steps and window | 280–450 | A, B |
+| Beamed rooms, planks, green doors, stove, drawers, benches, trapdoor, woodpile | 4,500 combined | A, B |
+| Dial blank, rim, two hands, hub, recess, slider | 950 combined | C and plain colours |
+| Keeper, mender, joiner, carrier with removable cap | 1,100 each | B |
+| Spoon, oats, bowl, spool, thread, mallet, latch, lantern | 650 combined | B |
+| Robin, hare, mouse | 650, 1,600, 300 | B |
+| Fern, twig, shaving, snow patch, prints, shoe, carrot | 12–120 each | C |
+| Woodland dome | 768 | D |
+
+Start with a 2048² RGBA8 PERM budget (16 MiB before mips). A and B each get one 1024² quadrant, C a third and D the fourth. A uses four guarded bark, timber, earth and moss tiles. B uses a 4 × 4 unique grid for fur, clothing and props. C reserves half for the script-labelled dial and half for cutouts and seasonal details. D uses a 1024 × 512 panorama with remaining space for mask trials. Verify gutters and actual Textile placement. A 4096² trial costs 64 MiB before mips and must earn that cost with readable close grain. Keep the smaller page if equivalent.
+
+No textures commissioned before source review. After approval store original prompts, PNGs and provenance under wflevels/gnome_cuckoo_village/textures, review every page at native size, link thumbnails and byte counts here and run palette checks. Keep pigment detail separate from the lighting response.
+
+## Mockups
+
+The checked map and front diagram are preliminary. The 15 pages are references. The cast, clock alternatives, winter performance and outdoor Journey studies are ready for review. Produce the settings and About replica, maximum-density grey-box views from front, rear, high bank and street, and front and high wireframes. Render the [HOWTO review sheets](../howto/cuckoo-clock-village/render_pngs.sh) at 1440 × 900. Record defects and fixes. No grey-box clearance claim yet.
+
+## How it fits together
+
+~~~mermaid
+flowchart LR
+    Time[Local clock] --> Director
+    Settings --> Director
+    Director --> Show[POSE and dial]
+    Director --> Camera
+    Blender --> Export --> Textile --> Level
+    Level --> Camera
+    Camera --> Watercolor --> Display
+~~~
+
+## Cost and budget
+
+**First scale test.** Block the full 600 × 400 ground and one 250-unit tree before detailing the core. Check exporter and runtime coordinate ranges, room bounds including parked actors, camera height, far clip, depth precision and fog. Solve skydome clearance for every eye and the tallest tree together. Do not simply increase the far clip until the clock hands flicker. Test one quiet ground-level vista and one lifted reveal for each route. Test the 240-second route joins with zero endpoint velocity and measure speed through curves. The checked leg averages are below 4 units/s. That bound does not cover instantaneous speed.
+
+Use repeated mesh exports and spatially grouped terrain. Measure the visible set, memory and actual culling before assuming it works at this extent. Prototype simplified distant trunks and baked woodland silhouettes against full geometry in identical shots. Keep paper grain stable at the transitions. If visibility or precision needs new engine work, propose it separately. Preserve the planned extent while testing.
+
+
+Report FPS over time on Cast1, 30 FPS steady floor with the guide’s 29.97 presented cadence, 60 aim. Test default Journey and maximum population separately. Freeze the APK. Use coordinator sessions only. On Still, Day, 96 houses, fixed time and population, warm up and collect three complete 60 s windows per feature, on/off/on, discarding transitions. Repeat at night and replay matched noon shows. Log settings, device, frame windows, presented cadence, draw calls, submitted triangles, overdraw and peak GPU memory in the [measurement log](../howto/cuckoo-clock-village/measuring-on-cast1/measurement-log.md). Compare each renderer component and every independent effect alone. Measure the proposed second pass separately if approved. Run a sustained Journey before release.
+
+### Minified surfaces
+
+| Surface | Views and risk | Check |
+|---|---|---|
+| Bark, soil, roof timbers | Rear loop and high bank compress grain | Inspect lower mip padding and oblique shimmer |
+| Leaves and animal fur | Front and departing loop lose tip coverage | Compare cutout density and colour fringes |
+| Sky, dial and wash | Wide shots lose thin lines, fine tooth may crawl | Protect digits and filter paper to displayed size |
+
+Record actual MIPMAP_TEXTURES inputs and inspect packed levels on each backend. Compare global mip on/off/on at fixed views. Keep a no-LOD baseline for comparison. If needed, test simpler distant doors separately for popping and speed.
+
+## Build and gates
+
+Start from [level conventions](../level-building.md), [OAS](../2026-05-03-oas-actor-types.md) and [troubleshooting](../level-design-troubleshooting.md). Keep all parked actors inside the room. Proposed level folder includes build.sh, timeline.py, generator, director and README. Run layout checks, timeline self-test, real VM parity, desktop capture, [bundle rebuild](../howto/rebuild-aquarium-and-clocks.md) and coordinator verification in order.
+
+## Implementation phases
+
+~~~mermaid
+flowchart LR
+    Layout --> Clock --> Cast --> A[3A Desktop WATERCOLOR] --> B[3B Backend parity and Cast1] --> Village --> Life --> Settings --> Release
+~~~
+
+**Renderer review after blocking, before final art.** Review side-by-side stills and the same pan on each backend. Pigment must stay on the sleeve, the clock hand must stay legible, snow must retain highlights and the unsupported path must match Standard. Reject visible shimmer or seams. A steady Cast1 window below the 30 FPS floor on this small scene sends us back to simplify the renderer. Repeat the Phase 1 baseline at 96 entrances with the wash enabled. Carry WATERCOLOR and a switchable Standard baseline through every later phase.
+
+Will reviews each gate before proceeding. Runs are planning estimates.
+
+| Phase | Deliverable and review gate | Cast1 measure | Tier, runs and parallel work |
+|---|---|---|---|
+| 1 | Desktop blockout at 96 entrances, check door 28 and both dials. Sweep all four full loops next. | Baseline Journey | T3 geometry, 2. Prepare poses. |
+| 2 | Verify clock model and director timing. Animate the fire on Standard. After approval, migrate Færy Garden and test the shared lighting path with the hearth and lantern. | Dial and timing | T3 time logic, 2. Record calls. |
+| 3 | Four workers and robin clear root and floor | Peak parade | T4 rigging, 3. Kit UVs. |
+| 3A | After design and explicit engine approval, implement WATERCOLOR on desktop GL. Review a moving comparison against Standard using the same bark, snow, door, sleeve, feather and clock hand. | Prepare the identical scene for Android. | T4 graphics, 1–2 runs. Prepare repeatable camera and pose samples. |
+| 3B | Bring the renderer to GLES, WebGL 2 and Metal. Verify static and streamed paths, unsupported fallback, zero strength, switching and context recovery. | Record FPS over time, memory and mips. Isolate each wash component with live switches. | T4 graphics, 2–3 runs. Parallel cultural review. |
+| 4 | Approve kit, colour and atlas | PERM and houses | T3 content, 3. About copy. |
+| 5 | Life and seasonal swaps | Worst overlap | T2 isolated effects, 2. Local review. |
+| 6 | Settings, phone and artwork | Live switching | T2 integration, 2. Regression suite. |
+| 7 | Pack and release decision | Sustained default loop | T3 verification, 2. Backend comparisons. |
+
+## Acceptance
+
+- [ ] Compare the original art and moving captures with 05, 03, 04 and 01. Obtain cultural and rights review.
+- [ ] Prove that a third scene can use the shared lighting object with no engine edits. Verify the moving lantern and the fire together, apart and occluded.
+- [ ] Review door 28, two residents, the ladder and sleeping alcove. Test the animated hearth, spill and bloom in isolation. Confirm that hidden rooms produce no glow above ground.
+- [ ] Dial clear at 10:08 day and dusk. Capture each solo, one-call hour and twelve-call hour, muted too.
+- [ ] Start at 09:59:59, 10:00:10, 10:30:04 and 23:59:59. Check both jump directions, noon, midnight and date swaps.
+- [ ] Sweep camera and actual meshes at zero, default and maximum densities. Check foot contact, hat tips, shadow seams and z-fighting.
+- [ ] Verify all settings live, palette and contrast checks, shared sky, source artwork rebuild, About on TV and phone.
+- [ ] Verify desktop GL, Android Cast1, Cast2 and Pixel, hardware WebGL 2, Metal macOS and iOS, unsupported fallback, performance windows and sustained run. Record skips and evidence.
+
+## Risks and open questions
+
+The low arch must read as a joke even at sofa distance. Test exaggerated hat angles before adding detail. If darkness hides the far rooms, lift the wall wash first. If a rear view reveals the cut, deepen the bank. The name, ID, four trades, Dutch setting and seasonal windows are proposals. The first decision is whether the working cutaway and four staggered bows capture the book. The next is whether the renderer trial earns the full village.
