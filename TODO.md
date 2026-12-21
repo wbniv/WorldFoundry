@@ -29,6 +29,10 @@
   - [ ] **Pilot · Lionfish** — Jaw and fin rays. Compare one feeding strike with the specialised rig. Require mouth contact and fin spread parity before replacing anything.
   - [ ] **Pilot · Sea Stars** — One brittle star arm. Test one chain for curl fidelity. Five arms at 16 joints each exceed the 30-bone limit. Retain the existing full animal unless a smaller rig matches it.
 
+- [ ] **Investigate returning the zForth dictionary to 64 KiB.** Revisit only after the [POSE catalog](docs/investigations/2026-12-21-pose-candidates.html) conversions are complete. Seahorse Grid prompted the increase to 128 KiB in [zfconf.h](engine/stubs/zfconf.h).
+  - [ ] Measure peak dictionary use after bootstrap, level loads, switches and repeated reloads. Break down bytes by constants, shared words and actor scripts. Include Seahorse Grid and the largest converted levels.
+  - [ ] Compare sharing word definitions, moving repeated script data into tables, emitting only referenced constants and reclaiming level-specific words on unload. Report whether all levels fit in 64 KiB with measured headroom and unchanged behaviour. See the [earlier audit](docs/investigations/2026-04-29-forth-compile-run-audit.md).
+
 - [ ] **Explore smoother circles and curves with fewer polygons.** Keep the [baseline Utah teapot ladder](docs/plans/2026-10-31-baseline-utah-teapots.md) as the reference. Add one row per shader with the same eight input face counts aligned by column.
   - [ ] **Surface shading.** Compare Gouraud and Phong shading. With geometry fixed, test analytic normals from the teapot’s 32 Bézier patches and normal mapping.
   - [ ] **Silhouettes.** Compare [curved PN triangles](https://www.cs.jhu.edu/~misha/ReadingSeminar/Papers/Vlachos01.pdf) and adaptive Bézier tessellation on the body, handle and spout. Record both input and rendered triangle counts. Test ray marching a signed distance field (SDF) as a separate reference.

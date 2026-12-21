@@ -1,0 +1,694 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About the levels · WF Aquarium and 3D Clocks</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#f0f5f6;--muted:#b1c6cf;--rule:#344c5a;--accent:#8ee6d3}
+body{margin:0 auto;background:#0d1720;color:var(--ink);font:17px/1.52 system-ui,sans-serif;max-width:1600px;padding:3.5vw 4vw 7vw}
+header{max-width:80ch}
+h1{font:500 clamp(2.6rem,5vw,4.9rem)/1.04 Georgia,serif;margin:12px 0 18px;letter-spacing:-.03em}
+p{margin:.6em 0 1em}
+small,.meta{color:var(--muted);font-size:.79rem;font-weight:650;letter-spacing:.07em;text-transform:uppercase}
+a,summary{color:var(--accent);text-underline-offset:3px}
+summary{cursor:pointer;font-weight:600}
+nav{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:18px 0;margin:12px 0;position:sticky;top:0;background:#0d1720fa;z-index:1;border-bottom:1px solid var(--rule)}
+input,select,button{background:#172c3c;border:1px solid #4e6a7a;color:var(--ink);border-radius:7px;padding:9px 12px;font:inherit;max-width:100%}
+input{width:21rem}select,button{cursor:pointer}button:hover{background:#23506b}output{color:var(--muted);margin-left:auto}
+main{display:grid;gap:24px;grid-template-columns:repeat(auto-fill,minmax(min(365px,100%),1fr));align-items:start}
+article{background:#162633;border:1px solid #273f50;border-radius:14px;overflow:hidden;scroll-margin-top:110px}
+article:target{border-color:var(--accent)}
+.clocks{--accent:#ffd08e}
+.art{display:block;background:#081119}
+.art img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain}
+section{padding:20px 22px 8px}
+.meta{display:flex;justify-content:space-between;gap:5px;align-items:baseline}
+.meta a{text-decoration:none}.meta a:hover{text-decoration:underline}
+.intro{margin:10px 0 14px}
+.intro h2,.intro p{display:inline;margin:0}
+.intro h2{font-size:1.5rem;font-weight:800;line-height:1.2;letter-spacing:-.025em;margin-right:.18em}
+h3{font-size:.95rem;line-height:1.25;color:var(--accent);margin:18px 0 5px}
+ul{margin:6px 0 14px;padding-left:1.18em}
+li::marker{color:var(--accent)}
+.sources{padding:14px 22px;background:#122230;border-top:1px solid var(--rule);color:var(--muted);font-size:.89rem;overflow-wrap:anywhere}
+.sources summary{font-weight:500;color:var(--muted)}
+.sources p:last-child{margin:0 0 4px}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid white;outline-offset:2px}
+@media(max-width:700px){nav{position:static;gap:8px}input{width:100%}body{font-size:16px;padding:22px 4vw}article{scroll-margin-top:10px}main{gap:16px}}
+@media print{nav,header details,.sources{display:none}body{color:black;background:white;padding:0}main{display:block}article{break-inside:avoid;margin-bottom:20px;background:white;border-color:#999}h3,small,.meta,a{color:#133446}.art img{height:55mm}}
+</style>
+</head>
+<body>
+<header>
+<small>World Foundry　 /　About copy review　 /　21 December 2026</small>
+<h1>About the levels</h1>
+<p>Proposed text for all 14 Aquarium tanks and 24 Clocks levels. Select an image for the full artwork. Expand a card’s review notes for the level files, design and change history.</p>
+<details><summary>What this review covers</summary>
+<p>The <a href="../../wflevels/aquarium-menu.manifest">Aquarium</a> and <a href="../../wflevels/clocks-menu.manifest">Clocks</a> menus determine the order and titles. Descriptions follow the interactive levels in this checkout. Population settings can change the number of animals on screen. Some screensaver variants have different defaults.</p>
+<p>The review compares the exported scenes, settings and animation scripts. It includes an engine credit when the history links a change to the level. A technique can appear in several levels without each one getting credit for introducing it.</p>
+<p>All 37 embedded About thumbnails match their source pictures. <a href="#seahorse_grid">Seahorse Grid</a> uses a proposed frame from its standalone screensaver. The artwork can depict an earlier concept. The text follows the level itself.</p>
+<p>After approval, keep one copy of the text per level ID across the bundle and standalone builds. Preserve the existing titles, versions and artwork. Start the description on the same line as the large, bold level name. Follow it with any engine credit, then the featured techniques. Agree on the reader and layout changes before extending the current About format. Check text wrapping, scrolling and remote navigation on desktop and both TVs. The source notes below are for review only.</p>
+</details></header>
+<nav aria-label="Browse cards">
+<input type="search" placeholder="Search names and card text" aria-label="Search names and card text">
+<select aria-label="Collection"><option value="">All levels</option><option>Aquarium</option><option>Clocks</option><option>Engine contribution</option></select>
+<button type="button">Reset</button><output aria-live="polite">38 of 38</output>
+</nav>
+<main>
+<article id="aquarium" class="aquarium" data-type="Aquarium Engine contribution">
+<a class="art" href="../../docs/plans/2026-09-30-aquarium-chromecast/frame-b-1920x1080.png" aria-label="Enlarge Clownfish &amp; Sea Anemone artwork"><img src="../../docs/plans/2026-09-30-aquarium-chromecast/frame-b-1920x1080.png" alt="Clownfish &amp; Sea Anemone About artwork" loading="lazy"></a>
+<section>
+<div class="meta"><a href="#aquarium">Aquarium　01</a><span>v1.0.0</span></div>
+<div class="intro"><h2>Clownfish &amp; Sea Anemone</h2> <p>One ocellaris clownfish shares the tank with a bubble-tip anemone. As the fish swims into the crown, the camera moves in close enough to see its fins beat between the swaying tentacles.</p></div>
+<h3>Engine fix</h3>
+<p>The first Chromecast HD run exposed a memory alignment error. Correcting it let World Foundry run on that device’s 32-bit ARM processor.</p>
+<h3>Featured techniques</h3>
+<ul><li>Burst-and-coast swimming</li><li>Five-part fish model</li><li>Six swaying tentacle groups</li></ul>
+</section>
+<details class="sources"><summary>Review notes &amp; sources</summary>
+<p>The export has one fish body, a tail, a dorsal fin and two pectoral fins. The camera changes when the fish enters or leaves the anemone zone.</p>
+<p><a href="../../wflevels/aquarium/aquarium.lev"><code>aquarium.lev</code></a> · <a href="../../docs/plans/2026-09-30-aquarium-level.md">Design</a></p>
+<p><a href="../../wflevels/aquarium/aquarium_swim.fth">aquarium_swim.fth</a> · <a href="../../wflevels/aquarium/blender_create_aquarium.py">blender_create_aquarium.py</a> · <a href="../../wflevels/aquarium/clownfish_idle.fth">clownfish_idle.fth</a></p>
+<p>History　<a title="Chromecast HD runs the aquarium: fix 32-bit ARM pool alignment, check the APK&#x27;s ABIs in the device script" href="https://github.com/wbniv/WorldFoundry/commit/47be054a59a1aa396b6ba1f94911e7a81f8c0b15">47be054a5</a></p>
+</details></article>
+
+<article id="aquarium_blue_shrimp" class="aquarium" data-type="Aquarium">
+<a class="art" href="../../docs/plans/2026-12-15-aquarium-about/art/blue-shrimp.png" aria-label="Enlarge Blue Shrimp artwork"><img src="../../docs/plans/2026-12-15-aquarium-about/art/blue-shrimp.png" alt="Blue Shrimp About artwork" loading="lazy"></a>
+<section>
+<div class="meta"><a href="#aquarium_blue_shrimp">Aquarium　02</a><span>v1.0.0</span></div>
+<div class="intro"><h2>Blue Shrimp</h2> <p>Blue shrimp crawl over sand, perch on wood and rocks, and make short excursions into open water. You steer one shrimp. With the default settings, 23 more follow their own routes.</p></div>
+<h3>Featured techniques</h3>
+<ul><li>Alternating leg movements</li><li>Tail flexion</li><li>Swaying antennae</li><li>Adjustable population</li></ul>
+</section>
+<details class="sources"><summary>Review notes &amp; sources</summary>
+<p>Population counts companions. The routes include perches and swimming as well as paths along the bottom.</p>
+<p><a href="../../wflevels/aquarium_blue_shrimp/aquarium_blue_shrimp.lev"><code>aquarium_blue_shrimp.lev</code></a> · <a href="../../docs/plans/2026-10-03-aquarium-blue-shrimp-varieties.md">Design</a></p>
+<p><a href="../../wflevels/aquarium_blue_shrimp/constants.py">constants.py</a> · <a href="../../wflevels/aquarium_blue_shrimp/blender_create_aquarium_blue_shrimp.py">blender_create_aquarium_blue_shrimp.py</a></p>
+</details></article>
+
+<article id="aquarium_betta" class="aquarium" data-type="Aquarium Engine contribution">
+<a class="art" href="../../docs/plans/2026-12-15-aquarium-about/art/betta.png" aria-label="Enlarge Calm Betta artwork"><img src="../../docs/plans/2026-12-15-aquarium-about/art/betta.png" alt="Calm Betta About artwork" loading="lazy"></a>
+<section>
+<div class="meta"><a href="#aquarium_betta">Aquarium　03</a><span>v1.0.0</span></div>
+<div class="intro"><h2>Calm Betta</h2> <p>A solitary betta swims beside a red and gold Thai pavilion. Waves travel across its broad tail and fins, with the strongest movement at the edges farthest from the body.</p></div>
+<h3>Engine addition</h3>
+<p>The engine uses coordinates on the fin mesh to set the timing and strength of each ripple.</p>
+<h3>Featured techniques</h3>
+<ul><li>Flexible fin membranes</li><li>Independent fin sweep and spread</li><li>Tiered pavilion roof</li></ul>
+</section>
+<details class="sources"><summary>Review notes &amp; sources</summary>
+<p>The fish has separate tail, dorsal, anal, pectoral and pelvic meshes. The motion weights increase with distance from the fin root.</p>
+<p><a href="../../wflevels/aquarium_betta/aquarium_betta.lev"><code>aquarium_betta.lev</code></a> · <a href="../../docs/plans/2026-10-02-betta-poster-and-flowing-fins.md">Design</a></p>
+<p><a href="../../wflevels/aquarium_betta/detailed_model.py">detailed_model.py</a> · <a href="../../wflevels/aquarium_tanks/temple.py">temple.py</a> · <a href="../../wfsource/source/renderassets/fin_deform.h">fin_deform.h</a></p>
+<p>History　<a title="Integrate aquarium tanks, feeding, and flowing betta fins" href="https://github.com/wbniv/WorldFoundry/commit/9cef6dded8e830ca0a3f8b80df4baf9a93dd52af">9cef6dded</a></p>
+</details></article>
+
+<article id="aquarium_jellyfish" class="aquarium" data-type="Aquarium Engine contribution">
+<a class="art" href="../../docs/plans/2026-12-15-aquarium-about/art/jellyfish.png" aria-label="Enlarge Jellyfish artwork"><img src="../../docs/plans/2026-12-15-aquarium-about/art/jellyfish.png" alt="Jellyfish About artwork" loading="lazy"></a>
+<section>
+<div class="meta"><a href="#aquarium_jellyfish">Aquarium　04</a><span>v1.0.0</span></div>
+<div class="intro"><h2>Jellyfish</h2> <p>Six jellyfish drift in the current by default. Each animal moves forward by contracting its bell. The trailing arms lag behind when the animal changes direction.</p></div>
+<h3>Engine addition</h3>
+<p>The jellyfish animation combines bell contraction with delayed movement in the trailing tissue.</p>
+<h3>Featured techniques</h3>
+<ul><li>Independent pulse cycles</li><li>Adjustable stroke strength, tempo and size</li></ul>
+</section>
+<details class="sources"><summary>Review notes &amp; sources</summary>
+<p>Five companions plus the player make six. The export includes extra meshes for the higher population settings.</p>
+<p><a href="../../wflevels/aquarium_jellyfish/aquarium_jellyfish.lev"><code>aquarium_jellyfish.lev</code></a> · <a href="../../docs/plans/2026-10-02-jellyfish-biomechanics-poster.md">Design</a></p>
+<p><a href="../../wflevels/aquarium_tanks/jelly_motion.fth">jelly_motion.fth</a> · <a href="../../wfsource/source/renderassets/jelly_deform.h">jelly_deform.h</a></p>
+<p>History　<a title="Implement species swimming, pitched rigs and jelly deformation" href="https://github.com/wbniv/WorldFoundry/commit/f6248fffa48efad99f111ee884c79dac39006ae0">f6248fffa</a>　<a title="Add jellyfish settings and 50-companion sweep" href="https://github.com/wbniv/WorldFoundry/commit/967a73460985956fff7e96cf60ffd4aef0289178">967a73460</a></p>
+</details></article>
+
+<article id="aquarium_lionfish" class="aquarium" data-type="Aquarium Engine contribution">
+<a class="art" href="../../docs/plans/2026-12-15-aquarium-about/art/lionfish.png" aria-label="Enlarge Lionfish artwork"><img src="../../docs/plans/2026-12-15-aquarium-about/art/lionfish.png" alt="Lionfish About artwork" loading="lazy"></a>
+<section>
+<div class="meta"><a href="#aquarium_lionfish">Aquarium　05</a><span>v1.0.0</span></div>
+<div class="intro"><h2>Lionfish</h2> <p>Two lionfish hunt in open water above a low reef. When a goldfish comes within reach, a lionfish flares its fins and opens its jaws to draw the prey in.</p></div>
+<h3>Engine addition</h3>
+<p>The lionfish rig moves the jaw, skull and fins within one mesh. The level script calculates the pull of water around the mouth.</p>
+<h3>Featured techniques</h3>
+<ul><li>Suction feeding</li><li>Moving jaws and fin rays</li><li>Capture checks between frames</li></ul>
+</section>
+<details class="sources"><summary>Review notes &amp; sources</summary>
+<p>The tank has two lionfish. The goldfish appear during feeding. Their three slots do not imply three permanent residents.</p>
+<p><a href="../../wflevels/aquarium_lionfish/aquarium_lionfish.lev"><code>aquarium_lionfish.lev</code></a> · <a href="../../docs/plans/2026-10-05-lionfish-realism.md">Design</a></p>
+<p><a href="../../wflevels/aquarium_lionfish/config.py">config.py</a> · <a href="../../wflevels/aquarium_tanks/lionfish_feeding.fth">lionfish_feeding.fth</a> · <a href="../../wflevels/aquarium_tanks/lionfish_suction.fth">lionfish_suction.fth</a></p>
+<p>History　<a title="Implement single-mesh lionfish rig and suction feeding" href="https://github.com/wbniv/WorldFoundry/commit/1feaf974f2c39208746fbf89e9b3cfb01acdcbbe">1feaf974f</a></p>
+</details></article>
+
+<article id="aquarium_plants" class="aquarium" data-type="Aquarium Engine contribution">
+<a class="art" href="../../docs/plans/2026-12-15-aquarium-about/art/planted-tank.png" aria-label="Enlarge Planted Tank artwork"><img src="../../docs/plans/2026-12-15-aquarium-about/art/planted-tank.png" alt="Planted Tank About artwork" loading="lazy"></a>
+<section>
+<div class="meta"><a href="#aquarium_plants">Aquarium　06</a><span>v1.0.0</span></div>
+<div class="intro"><h2>Planted Tank</h2> <p>The plants grow in a different arrangement with each new seed. Freshwater mode pairs the plants with a rainbow goby. In salt water, a long-spined urchin crawls along the bottom and seahorses curl their tails around perches.</p></div>
+<h3>Engine addition</h3>
+<p>Planted Tank helped introduce live settings. Its seahorses added animation clips that blend together and a way to wrap a chain of joints around a post.</p>
+<h3>Featured techniques</h3>
+<ul><li>Seeded plant growth</li><li>Swaying leaves</li><li>Animated tube feet</li><li>Tail grips</li></ul>
+</section>
+<details class="sources"><summary>Review notes &amp; sources</summary>
+<p>The interactive tank offers both water types. The Aquarium screensaver recipe selects salt water. The separate plant-only screensaver omits the animals.</p>
+<p><a href="../../wflevels/aquarium_plants/aquarium_plants.lev"><code>aquarium_plants.lev</code></a> · <a href="../../docs/plans/2026-10-03-aquarium-dense-planted-tank.md">Design</a></p>
+<p><a href="../../wflevels/aquarium_tanks/generate.py">generate.py</a> · <a href="../../wflevels/aquarium_tanks/seahorse.py">seahorse.py</a> · <a href="../../wfsource/source/game/plant_settings.h">plant_settings.h</a> · <a href="../../scripts/build-aquarium-screensaver-levels.py">build-aquarium-screensaver-levels.py</a></p>
+<p>History　<a title="Connect baseline and planted tank to a shared runtime settings host" href="https://github.com/wbniv/WorldFoundry/commit/8064c760336283a5c960bf18785a5e83bdc464c5">8064c7603</a>　<a title="Engine: generic launch-override table (Planted Tank Phase 2c)" href="https://github.com/wbniv/WorldFoundry/commit/f3c3ff169d6da1b708faccb9c27114b4df9245f4">f3c3ff169</a>　<a title="Add the DFRM v1 mesh chunk: loader and Blender exporter (E1)" href="https://github.com/wbniv/WorldFoundry/commit/c9e2de12fb8c8d7beb0a56d778bb5f19685c8996">c9e2de12f</a>　<a title="Evaluate DFRM as the sixth deformer kind (E2, E3)" href="https://github.com/wbniv/WorldFoundry/commit/831170229c7e3fb713255e5c34d558549b416a45">831170229</a></p>
+</details></article>
+
+<article id="aquarium_arowana" class="aquarium" data-type="Aquarium Engine contribution">
+<a class="art" href="../../docs/plans/2026-12-15-aquarium-about/art/arowana.png" aria-label="Enlarge Asian Arowana artwork"><img src="../../docs/plans/2026-12-15-aquarium-about/art/arowana.png" alt="Asian Arowana About artwork" loading="lazy"></a>
+<section>
+<div class="meta"><a href="#aquarium_arowana">Aquarium　07</a><span>v1.0.0</span></div>
+<div class="intro"><h2>Asian Arowana</h2> <p>One 65 cm Asian arowana swims in a four-metre tank. A bend travels down its long body as it turns, while its fins beat independently and the two barbels at its mouth follow the head.</p></div>
+<h3>Engine addition</h3>
+<p>The engine uses the fish’s length to calculate a common bend for the body and all its fins.</p>
+<h3>Featured techniques</h3>
+<ul><li>Ten moving parts</li><li>Steering with a turning radius</li><li>Fin movement during braking</li></ul>
+</section>
+<details class="sources"><summary>Review notes &amp; sources</summary>
+<p>The model uses ten world units per metre. Its body length is 6.5 units and the tank spans 40 units.</p>
+<p><a href="../../wflevels/aquarium_arowana/aquarium_arowana.lev"><code>aquarium_arowana.lev</code></a> · <a href="../../docs/plans/2026-10-02-asian-arowana.md">Design</a></p>
+<p><a href="../../wflevels/aquarium_arowana/config.py">config.py</a> · <a href="../../wflevels/aquarium_tanks/arowana.py">arowana.py</a> · <a href="../../wflevels/aquarium_tanks/arowana_motion.fth">arowana_motion.fth</a></p>
+<p>History　<a title="Add Asian Arowana level with length-aware swimming and attached fins" href="https://github.com/wbniv/WorldFoundry/commit/eb3c72decccc999e7a3fc072ac779e452c64c8e4">eb3c72dec</a></p>
+</details></article>
+
+<article id="aquarium_tiger_barbs" class="aquarium" data-type="Aquarium">
+<a class="art" href="../../docs/plans/2026-12-15-aquarium-about/art/tiger-barbs.png" aria-label="Enlarge Tiger Barbs artwork"><img src="../../docs/plans/2026-12-15-aquarium-about/art/tiger-barbs.png" alt="Tiger Barbs About artwork" loading="lazy"></a>
+<section>
+<div class="meta"><a href="#aquarium_tiger_barbs">Aquarium　08</a><span>v1.0.0</span></div>
+<div class="intro"><h2>Tiger Barbs</h2> <p>The default school has one lead tiger barb and 49 followers. Nearby fish steer apart to avoid crowding. Farther out they match headings or turn back toward the school. A sudden dart can startle the fish closest to the leader.</p></div>
+<h3>Featured techniques</h3>
+<ul><li>Couzin schooling model</li><li>Staggered steering updates</li><li>Adjustable population</li></ul>
+</section>
+<details class="sources"><summary>Review notes &amp; sources</summary>
+<p>The school is implemented in a level script. The population control sets the number of followers, up to 49.</p>
+<p><a href="../../wflevels/aquarium_tiger_barbs/aquarium_tiger_barbs.lev"><code>aquarium_tiger_barbs.lev</code></a> · <a href="../../docs/plans/2026-10-02-aquarium-tiger-barbs.md">Design</a></p>
+<p><a href="../../wflevels/aquarium_tiger_barbs/build.sh">build.sh</a> · <a href="../../wflevels/aquarium/school.fth">school.fth</a> · <a href="../../wflevels/aquarium/barb_school_rig.fth">barb_school_rig.fth</a></p>
+<p>History　<a title="Swarming: the Couzin zone model as a Forth core (school.fth, 2179 B, 6.2 ms/11 fish on the Chromecast), tested against numpy, and an A3 poster" href="https://github.com/wbniv/WorldFoundry/commit/2460bd2ae8eba1d8a32af193e8c455ddec11bb8f">2460bd2ae</a></p>
+</details></article>
+
+<article id="aquarium_thai_reef" class="aquarium" data-type="Aquarium Engine contribution">
+<a class="art" href="../../docs/plans/2026-12-15-aquarium-about/art/thai-reef.png" aria-label="Enlarge Gulf of Thailand Reef artwork"><img src="../../docs/plans/2026-12-15-aquarium-about/art/thai-reef.png" alt="Gulf of Thailand Reef About artwork" loading="lazy"></a>
+<section>
+<div class="meta"><a href="#aquarium_thai_reef">Aquarium　09</a><span>v1.0.0</span></div>
+<div class="intro"><h2>Gulf of Thailand Reef</h2> <p>A boxfish explores a reef with two striped damselfish. Where feather duster worms grow, a close approach makes their crowns snap back into their tubes. They open again slowly once the fish moves away.</p></div>
+<h3>Engine addition</h3>
+<p>The reef introduced support for multiple independently animated parts within a single mesh. Fifteen Christmas tree worms share one model, yet each retracts separately when the boxfish approaches.</p>
+<h3>Featured techniques</h3>
+<ul><li>Rearrangeable reef sections</li><li>Proximity responses</li><li>Underwater colour filtering</li></ul>
+</section>
+<details class="sources"><summary>Review notes &amp; sources</summary>
+<p>Residents depend on the reef sections in the layout. Work on the reef also fixed lighting on small triangles and prevented one actor’s rotation from carrying over to another.</p>
+<p><a href="../../wflevels/aquarium_thai_reef/aquarium_thai_reef.lev"><code>aquarium_thai_reef.lev</code></a> · <a href="../../docs/plans/2026-11-02-gulf-of-thailand-reef-tank.md">Design</a></p>
+<p><a href="../../wflevels/aquarium_thai_reef/generate.py">generate.py</a> · <a href="../../wflevels/aquarium_thai_reef/build.sh">build.sh</a> · <a href="../../wfsource/source/renderassets/dfrm_deform.h">dfrm_deform.h</a></p>
+<p>History　<a title="Improve reef preview and fix aquarium loading" href="https://github.com/wbniv/WorldFoundry/commit/f86a933997ee93256aaff772efd59f9f45a8f78b">f86a93399</a>　<a title="Correct normals for small reef triangles" href="https://github.com/wbniv/WorldFoundry/commit/f2cc716212fe7baa5f9c45db9e7eabf5120ed67a">f2cc71621</a>　<a title="Engine: apply script rotation writes to the writing actor" href="https://github.com/wbniv/WorldFoundry/commit/4ca6119731baf4a09e63a85db73a6727717c7e42">4ca611973</a></p>
+</details></article>
+
+<article id="aquarium_thai_reef_anime" class="aquarium" data-type="Aquarium Engine contribution">
+<a class="art" href="../../docs/plans/2026-12-15-aquarium-about/art/thai-reef-anime.png" aria-label="Enlarge Gulf of Thailand Reef - Anime artwork"><img src="../../docs/plans/2026-12-15-aquarium-about/art/thai-reef-anime.png" alt="Gulf of Thailand Reef - Anime About artwork" loading="lazy"></a>
+<section>
+<div class="meta"><a href="#aquarium_thai_reef_anime">Aquarium　10</a><span>v1.0.0</span></div>
+<div class="intro"><h2>Gulf of Thailand Reef - Anime</h2> <p>The Gulf reef takes on a drawn appearance. Three bands of shading and dark outlines pick out the fish against the coral. The animals retain their reactions to the approaching boxfish.</p></div>
+<h3>Engine addition</h3>
+<p>The reef work gave the camera a setting for the number of shading bands, so each scene can choose its own look.</p>
+<h3>Featured techniques</h3>
+<ul><li>Cel shading</li><li>Selected outlines</li><li>Simplified rock geometry</li></ul>
+</section>
+<details class="sources"><summary>Review notes &amp; sources</summary>
+<p>Both versions use the reef generator. The anime build uses three toon bands, adds outline meshes and remeshes the rocks more coarsely. Layouts can vary between visits.</p>
+<p><a href="../../wflevels/aquarium_thai_reef_anime/aquarium_thai_reef_anime.lev"><code>aquarium_thai_reef_anime.lev</code></a> · <a href="../../docs/plans/2026-11-02-gulf-of-thailand-reef-tank.md">Design</a></p>
+<p><a href="../../wflevels/aquarium_thai_reef_anime/build.sh">build.sh</a> · <a href="../../wflevels/aquarium_thai_reef/generate.py">generate.py</a> · <a href="../../wflevels/aquarium_thai_reef/build.sh">build.sh</a></p>
+<p>History　<a title="Add Thai reef preview tanks and Aquarium integration" href="https://github.com/wbniv/WorldFoundry/commit/b03f5cb58985f0c6a8c8e4422b89216e28243645">b03f5cb58</a>　<a title="Metal: compile the style shader as a separate program (reef step 14 strict sweep)" href="https://github.com/wbniv/WorldFoundry/commit/51bab0f52b915d5848f998141c1f992ec7f789ae">51bab0f52</a></p>
+</details></article>
+
+<article id="aquarium_sea_stars" class="aquarium" data-type="Aquarium">
+<a class="art" href="../../docs/plans/2026-12-15-aquarium-about/art/sea-stars.png" aria-label="Enlarge Sea Stars artwork"><img src="../../docs/plans/2026-12-15-aquarium-about/art/sea-stars.png" alt="Sea Stars About artwork" loading="lazy"></a>
+<section>
+<div class="meta"><a href="#aquarium_sea_stars">Aquarium　11</a><span>v1.0.0</span></div>
+<div class="intro"><h2>Sea Stars</h2> <p>A blue sea star shares the tank with nine other animals by default. The cushion star stays in place, while the green brittle star can bend its five slender arms into hooks and S-curves.</p></div>
+<h3>Featured techniques</h3>
+<ul><li>Six species</li><li>16 joints per brittle star arm</li><li>Glass climbing</li><li>Adjustable species counts</li></ul>
+</section>
+<details class="sources"><summary>Review notes &amp; sources</summary>
+<p>The default companion counts are 2, 3, 2, 1 and 1. The export reserves room for 17 companions. The blue sea star is counted separately.</p>
+<p><a href="../../wflevels/aquarium_sea_stars/aquarium_sea_stars.lev"><code>aquarium_sea_stars.lev</code></a> · <a href="../../docs/plans/2026-11-20-sea-stars-settings.md">Design</a></p>
+<p><a href="../../wflevels/aquarium_sea_stars/config.py">config.py</a> · <a href="../../wflevels/aquarium_sea_stars/controller.py">controller.py</a> · <a href="../../wflevels/aquarium_sea_stars/brittle.py">brittle.py</a></p>
+<p>History　<a title="Sea Stars settings, phases 1-3: 17 residents, a settings-driven director, per-field tests" href="https://github.com/wbniv/WorldFoundry/commit/01a1da625d11dcaee2b5b4e45b79da1537992c10">01a1da625</a></p>
+</details></article>
+
+<article id="aquarium_discus" class="aquarium" data-type="Aquarium Engine contribution">
+<a class="art" href="../../docs/plans/2026-12-15-aquarium-about/art/discus.png" aria-label="Enlarge Discus artwork"><img src="../../docs/plans/2026-12-15-aquarium-about/art/discus.png" alt="Discus About artwork" loading="lazy"></a>
+<section>
+<div class="meta"><a href="#aquarium_discus">Aquarium　12</a><span>v1.0.0</span></div>
+<div class="intro"><h2>Discus</h2> <p>Thirty discus swim as a school. The Palette setting changes the colours of the whole school at once, from Wild Brown to choices such as Copper Brown and Light Olive.</p></div>
+<h3>Engine addition</h3>
+<p>The palette selector lets a model switch colour tables while keeping the same texture and geometry.</p>
+<h3>Featured techniques</h3>
+<ul><li>12 palettes in all</li><li>Shared indexed texture</li><li>Schooling behaviour</li></ul>
+</section>
+<details class="sources"><summary>Review notes &amp; sources</summary>
+<p>One leader and 29 followers make 30 fish. Wild Brown is the first of the 12 choices, with 11 alternatives. The pattern stays in place when the colour table changes.</p>
+<p><a href="../../wflevels/aquarium_discus/aquarium_discus.lev"><code>aquarium_discus.lev</code></a> · <a href="../../docs/plans/2026-11-23-discus-palette-selector.md">Design</a></p>
+<p><a href="../../wflevels/aquarium_discus/build.sh">build.sh</a> · <a href="../../wfsource/source/oas/discussettings.oas">discussettings.oas</a> · <a href="../../wflevels/aquarium/discus_palettes.py">discus_palettes.py</a></p>
+<p>History　<a title="Add indexed palette selector to Discus tank" href="https://github.com/wbniv/WorldFoundry/commit/ce269fe7ac95359f4a45c168fdb7622bc0692a58">ce269fe7a</a></p>
+</details></article>
+
+<article id="crabs" class="aquarium" data-type="Aquarium Engine contribution">
+<a class="art" href="../../docs/plans/2026-12-15-aquarium-about/art/crabs.png" aria-label="Enlarge Crabs artwork"><img src="../../docs/plans/2026-12-15-aquarium-about/art/crabs.png" alt="Crabs About artwork" loading="lazy"></a>
+<section>
+<div class="meta"><a href="#crabs">Aquarium　13</a><span>v1.0.0</span></div>
+<div class="intro"><h2>Crabs</h2> <p>A fiddler waves its oversized claw, a blue crab paddles sideways and a decorator picks up a sprig. The tour also visits a mangrove nursery and a sheltered cove.</p></div>
+<h3>Engine addition</h3>
+<p>Crabs is the first full level to use POSE. On the decorator crab, one pose moves the claws, reshapes the mouth and ripples the algae on its shell.</p>
+<h3>Featured techniques</h3>
+<ul><li>18 crabs across seven species</li><li>Shared rigs</li><li>Moving foam and underwater light</li></ul>
+</section>
+<details class="sources"><summary>Review notes &amp; sources</summary>
+<p>The current working level has an expanded shoreline and a 165-second tour. The original commits document the rig system. The current level and camera script establish the roster and route.</p>
+<p><a href="../../wflevels/crabs/crabs.lev"><code>crabs.lev</code></a> · <a href="../../docs/plans/2026-12-21-crabs.md">Design</a></p>
+<p><a href="../../wflevels/crabs/generate.py">generate.py</a> · <a href="../../wflevels/crabs/director.py">director.py</a> · <a href="../../wflevels/crabs/model.py">model.py</a> · <a href="../../wflevels/crabs/README.md">README.md</a></p>
+<p>History　<a title="Compose morph targets, weighted joints and procedural waves in one CPU pose" href="https://github.com/wbniv/WorldFoundry/commit/ec7ce6d44f72f401083db3cdc000e7d532abf4da">ec7ce6d44</a>　<a title="Build a seven-species Crabs shoreline with shared rigs and seeded group placement" href="https://github.com/wbniv/WorldFoundry/commit/6ef2aa0a4890703f5186fe6514129bcf7c05e3ed">6ef2aa0a4</a></p>
+</details></article>
+
+<article id="seahorse_grid" class="aquarium" data-type="Aquarium Engine contribution">
+<a class="art" href="../../android/screensaver/art-src/seahorse-grid-frame.png" aria-label="Enlarge Seahorse Grid artwork"><img src="../../android/screensaver/art-src/seahorse-grid-frame.png" alt="Seahorse Grid proposed screensaver frame" loading="lazy"></a>
+<section>
+<div class="meta"><a href="#seahorse_grid">Aquarium　14</a><span>Proposed artwork</span></div>
+<div class="intro"><h2>Seahorse Grid</h2> <p>Twenty-four longsnout seahorses form four rows of six. Pairs begin their movements in sequence, while each animal beats its fins on a slightly different schedule.</p></div>
+<h3>Engine change</h3>
+<p>Running the animation script on each seahorse prompted an increase in the space for shared zForth definitions from 64 to 128 KiB.</p>
+<h3>Featured techniques</h3>
+<ul><li>Paired timing</li><li>Animation crossfades</li><li>Body and fin models from Planted Tank</li></ul>
+</section>
+<details class="sources"><summary>Review notes &amp; sources</summary>
+<p>The current export has no embedded About card. The proposed picture comes from the standalone screensaver. Body animation is staggered by pair and fin phase by individual.</p>
+<p><a href="../../wflevels/seahorse_grid/seahorse_grid.lev"><code>seahorse_grid.lev</code></a> · <a href="../../docs/plans/2026-10-19-seahorse-grid-animation-variety.md">Design</a></p>
+<p><a href="../../scripts/build-seahorse-grid-level.py">build-seahorse-grid-level.py</a> · <a href="../../wflevels/aquarium_tanks/seahorse.py">seahorse.py</a></p>
+<p>History　<a title="Run Seahorse Grid animation on each actor" href="https://github.com/wbniv/WorldFoundry/commit/310b1062dd35ed2613c7bf3ff53c920f619aca2e">310b1062d</a></p>
+</details></article>
+
+<article id="minute_machine" class="clocks" data-type="Clocks Engine contribution">
+<a class="art" href="../../docs/plans/2026-11-21-sixty-second-chain-reaction/machine.png" aria-label="Enlarge Minute Machine artwork"><img src="../../docs/plans/2026-11-21-sixty-second-chain-reaction/machine.png" alt="Minute Machine About artwork" loading="lazy"></a>
+<section>
+<div class="meta"><a href="#minute_machine">Clocks　01</a><span>v1.0.0</span></div>
+<div class="intro"><h2>Minute Machine</h2> <p>A marble runs down three rails and knocks over dominoes. A seesaw releases sand into a bucket. The chain takes one minute, and the split-flap display shows the hour and minute.</p></div>
+<h3>Engine addition</h3>
+<p>Minute Machine gave scripts access to the device’s hour, minute and second. The machine can start at any point in its cycle without replaying earlier events.</p>
+<h3>Featured techniques</h3>
+<ul><li>Time-driven choreography</li><li>Overlapping resets</li><li>Cascading flap digits</li></ul>
+</section>
+<details class="sources"><summary>Review notes &amp; sources</summary>
+<p>The marble travels for 12 seconds. The dominoes occupy seconds 12–20, the seesaw 20–22 and the sand 22–52. The positions come from the clock.</p>
+<p><a href="../../wflevels/minute_machine/minute_machine.lev"><code>minute_machine.lev</code></a> · <a href="../../docs/plans/2026-11-21-sixty-second-chain-reaction.md">Design</a></p>
+<p><a href="../../wflevels/minute_machine/timeline.py">timeline.py</a> · <a href="../../wflevels/minute_machine/forth.py">forth.py</a></p>
+<p>History　<a title="Engine: WALL_HOUR, WALL_MINUTE and WALL_SECOND system mailboxes, WF_WALL_CLOCK override" href="https://github.com/wbniv/WorldFoundry/commit/adcc8f57c6470ad0597c003dec798329ae77effc">adcc8f57c</a>　<a title="Minute Machine: level, director, checks and a fourth Dream flavor" href="https://github.com/wbniv/WorldFoundry/commit/dc33b4eb40cd6810657ed2f93e697b909ba1d5ea">dc33b4eb4</a></p>
+</details></article>
+
+<article id="tide_harbour" class="clocks" data-type="Clocks Engine contribution">
+<a class="art" href="../../docs/plans/2026-11-21-tide-harbour-clock/mahanakhon-concept.png" aria-label="Enlarge Tide Harbour artwork"><img src="../../docs/plans/2026-11-21-tide-harbour-clock/mahanakhon-concept.png" alt="Tide Harbour About artwork" loading="lazy"></a>
+<section>
+<div class="meta"><a href="#tide_harbour">Clocks　02</a><span>v1.1.0</span></div>
+<div class="intro"><h2>Tide Harbour</h2> <p>A waterfront clock in Bangkok pairs local time with a model of the tide. A river map leads to the Gulf of Thailand. A water column shows the estimated height and an arrow indicates whether the tide is rising or falling.</p></div>
+<h3>Engine addition</h3>
+<p>Tide Harbour added the date and UTC offset to the clock readings. Because phones, tablets and TVs have different screen proportions, the engine now lets scripts read the aspect ratio and field of view. Tide Harbour uses both to keep the river panel flush with the screen edge.</p>
+<h3>Featured techniques</h3>
+<ul><li>Screen-aligned river panel</li><li>A lunar halo that shines brightest at full moon</li><li>Krathongs on festival nights</li></ul>
+</section>
+<details class="sources"><summary>Review notes &amp; sources</summary>
+<p>The tide model treats device time as Bangkok time. The displayed tide is a model estimate. The river panel can be switched off. Tide Harbour calculates the Sun’s altitude for Bangkok. The Moon follows an artistic arc. Its phase and glow use the <a href="../howto/cuckoo-clock-village/moon-phase-and-glow.md">lunar model shared with Advent 24 Buildings</a>, added to Tide Harbour on <a href="https://github.com/wbniv/WorldFoundry/commit/95dda5da428aa0a8f8ad89a371ce116bc2913352">December 14</a>.</p>
+<p><a href="../../wflevels/tide_harbour/tide_harbour.lev"><code>tide_harbour.lev</code></a> · <a href="../../docs/plans/2026-11-21-tide-harbour-clock.md">Design</a></p>
+<p><a href="../../wflevels/tide_harbour/timeline.py">timeline.py</a> · <a href="../../wflevels/tide_harbour/panel.py">panel.py</a> · <a href="../../wflevels/tide_harbour/forth.py">forth.py</a></p>
+<p>History　<a title="Engine E1: WALL_DAY and WALL_UTC_OFFSET mailboxes, and a dated WF_WALL_CLOCK" href="https://github.com/wbniv/WorldFoundry/commit/6b974e801360d578600675a99fc203492980e2bf">6b974e801</a>　<a title="Engine: DISPLAY_* system mailboxes publish the screen&#x27;s shape to level scripts" href="https://github.com/wbniv/WorldFoundry/commit/ec7782262bd10bbc9ba6e0bde1df5cba4f0239bd">ec7782262</a></p>
+</details></article>
+
+<article id="train_loops" class="clocks" data-type="Clocks">
+<a class="art" href="../../docs/plans/2026-11-23-train-loops/concept-mockup.png" aria-label="Enlarge Train Loops artwork"><img src="../../docs/plans/2026-11-23-train-loops/concept-mockup.png" alt="Train Loops About artwork" loading="lazy"></a>
+<section>
+<div class="meta"><a href="#train_loops">Clocks　03</a><span>v1.1.0</span></div>
+<div class="intro"><h2>Train Loops</h2> <p>Three model railways share a dial. The inner locomotive takes twelve hours to make a lap, the middle one an hour and the outer express a minute. The station signs switch from 00–11 to 12–23 at noon.</p></div>
+<h3>Featured techniques</h3>
+<ul><li>Concentric tracks</li><li>Carriage spacing on curves</li><li>Day and night station lights</li></ul>
+</section>
+<details class="sources"><summary>Review notes &amp; sources</summary>
+<p>The clock drives the three routes independently. Each sign has morning and afternoon geometry.</p>
+<p><a href="../../wflevels/train_loops/train_loops.lev"><code>train_loops.lev</code></a> · <a href="../../docs/plans/2026-11-23-train-loops.md">Design</a></p>
+<p><a href="../../wflevels/train_loops/model.py">model.py</a> · <a href="../../wflevels/train_loops/generate.py">generate.py</a></p>
+<p>History　<a title="Add Globe Sun Ring and Train Loops clocks" href="https://github.com/wbniv/WorldFoundry/commit/dc0a16b496c420da0b42c806a5b3d24a10f49269">dc0a16b49</a></p>
+</details></article>
+
+<article id="bamboo_tipper_pond" class="clocks" data-type="Clocks">
+<a class="art" href="../../docs/plans/2026-11-24-bamboo-tipper-pond/concept-mockup.png" aria-label="Enlarge Bamboo Tipper and Pond artwork"><img src="../../docs/plans/2026-11-24-bamboo-tipper-pond/concept-mockup.png" alt="Bamboo Tipper and Pond About artwork" loading="lazy"></a>
+<section>
+<div class="meta"><a href="#bamboo_tipper_pond">Clocks　04</a><span>v1.1.0</span></div>
+<div class="intro"><h2>Bamboo Tipper and Pond</h2> <p>Twelve stones form a clock face around a Japanese garden pond. A floating lantern marks the hour and a koi marks the minute. Just as the minute changes, the bamboo tube tips, empties and rises again.</p></div>
+<h3>Featured techniques</h3>
+<ul><li>Circular paths</li><li>Hinged bamboo</li><li>Ripples around the koi and lantern</li></ul>
+</section>
+<details class="sources"><summary>Review notes &amp; sources</summary>
+<p>The tip starts after the minute changes. The koi’s size, ripples and water motion have separate controls.</p>
+<p><a href="../../wflevels/bamboo_tipper_pond/bamboo_tipper_pond.lev"><code>bamboo_tipper_pond.lev</code></a> · <a href="../../docs/plans/2026-11-24-bamboo-tipper-pond.md">Design</a></p>
+<p><a href="../../wflevels/bamboo_tipper_pond/model.py">model.py</a> · <a href="../../wflevels/bamboo_tipper_pond/generate.py">generate.py</a></p>
+<p>History　<a title="Add Hour Tree and Bamboo Pond clocks" href="https://github.com/wbniv/WorldFoundry/commit/5d17ba1cdc52fadde5d6c6bfdf2ae941fff01118">5d17ba1cd</a></p>
+</details></article>
+
+<article id="triple_axis_tourbillon" class="clocks" data-type="Clocks">
+<a class="art" href="../../docs/plans/2026-11-24-triple-axis-tourbillon/concept-mockup.png" aria-label="Enlarge Triple-axis Tourbillon artwork"><img src="../../docs/plans/2026-11-24-triple-axis-tourbillon/concept-mockup.png" alt="Triple-axis Tourbillon About artwork" loading="lazy"></a>
+<section>
+<div class="meta"><a href="#triple_axis_tourbillon">Clocks　05</a><span>v1.0.0</span></div>
+<div class="intro"><h2>Triple-axis Tourbillon</h2> <p>Three nested cages turn around a balance wheel, completing a revolution in one, two and three minutes. A bright bead marks seconds on the outer cage. A small dial below shows hours and minutes.</p></div>
+<h3>Featured techniques</h3>
+<ul><li>Three rotation axes</li><li>Oscillating balance</li><li>Six-minute alignment cycle</li></ul>
+</section>
+<details class="sources"><summary>Review notes &amp; sources</summary>
+<p>The outer, middle and inner periods are 60, 120 and 180 seconds. The cage orientations repeat every 360 seconds.</p>
+<p><a href="../../wflevels/triple_axis_tourbillon/triple_axis_tourbillon.lev"><code>triple_axis_tourbillon.lev</code></a> · <a href="../../docs/plans/2026-11-24-triple-axis-tourbillon.md">Design</a></p>
+<p><a href="../../wflevels/triple_axis_tourbillon/model.py">model.py</a> · <a href="../../wflevels/triple_axis_tourbillon/generate.py">generate.py</a></p>
+</details></article>
+
+<article id="cuckoo_village" class="clocks" data-type="Clocks Engine contribution">
+<a class="art" href="../../docs/plans/2026-11-21-cuckoo-village/whole-village.png" aria-label="Enlarge Cuckoo Village artwork"><img src="../../docs/plans/2026-11-21-cuckoo-village/whole-village.png" alt="Cuckoo Village About artwork" loading="lazy"></a>
+<section>
+<div class="meta"><a href="#cuckoo_village">Clocks　06</a><span>v1.1.0</span></div>
+<div class="intro"><h2>Cuckoo Village</h2> <p>Four carved figures stage a balcony parade on the hour, with solo performances at the quarters. The cuckoo counts the hour. Bavaria mode changes the cast and reverses both the hands and the parade.</p></div>
+<h3>Engine addition</h3>
+<p>The village gave scripts control of a light’s red, green and blue channels so the lighting can change with the time of day.</p>
+<h3>Featured techniques</h3>
+<ul><li>Clockwork figures</li><li>Seasonal candles</li><li>Selectable skies</li></ul>
+</section>
+<details class="sources"><summary>Review notes &amp; sources</summary>
+<p>The full parade lasts 24 seconds. Bavaria mode is optional and reverses the direction of travel as well as the clock hands.</p>
+<p><a href="../../wflevels/cuckoo_village/cuckoo_village.lev"><code>cuckoo_village.lev</code></a> · <a href="../../docs/plans/2026-11-21-cuckoo-village.md">Design</a></p>
+<p><a href="../../wflevels/cuckoo_village/timeline.py">timeline.py</a> · <a href="../../wflevels/cuckoo_village/forth.py">forth.py</a></p>
+<p>History　<a title="Refine Alpine cuckoo village and scripted lighting" href="https://github.com/wbniv/WorldFoundry/commit/1b4f1b6f097a5afe3331fc96cca73535a36ec441">1b4f1b6f0</a>　<a title="Offer the shared sky alongside the original Alpine sky in Cuckoo Village" href="https://github.com/wbniv/WorldFoundry/commit/6487876cec851027ca31392c299ccde0f7974e2d">6487876ce</a></p>
+</details></article>
+
+<article id="moon_lantern" class="clocks" data-type="Clocks">
+<a class="art" href="../../docs/plans/2026-11-24-moon-lantern/concept-mockup.png" aria-label="Enlarge Moon Lantern artwork"><img src="../../docs/plans/2026-11-24-moon-lantern/concept-mockup.png" alt="Moon Lantern About artwork" loading="lazy"></a>
+<section>
+<div class="meta"><a href="#moon_lantern">Clocks　07</a><span>v1.1.0</span></div>
+<div class="intro"><h2>Moon Lantern</h2> <p>Moon Lantern was the first World Foundry clock to calculate the Moon’s phase from the date and time. As the Moon circles the dial, its short shadow marks the hour. The lantern’s longer shadow marks the minutes.</p></div>
+<h3>Featured techniques</h3>
+<ul><li>Two moving shadow shapes</li><li>32 views of the Moon, from new to full and back</li><li>Date and time-zone calculations</li></ul>
+</section>
+<details class="sources"><summary>Review notes &amp; sources</summary>
+<p>The original November 24 build calculated the phase from the relative positions of the Moon and Sun, using the UTC offset to convert local time. The display approximates that phase with one of 32 models. The Moon circles the dial every 12 hours.</p>
+<p><a href="../../wflevels/moon_lantern/moon_lantern.lev"><code>moon_lantern.lev</code></a> · <a href="../../docs/plans/2026-11-24-moon-lantern.md">Design</a></p>
+<p><a href="../../wflevels/moon_lantern/model.py">model.py</a> · <a href="../../wflevels/moon_lantern/generate.py">generate.py</a></p>
+<p>History　<a title="Add Moon Lantern clock" href="https://github.com/wbniv/WorldFoundry/commit/2907dcfb05b7bacbc39b5e56fcfa1a4c8de0d3ac">2907dcfb0</a></p>
+</details></article>
+
+<article id="metronome_forest" class="clocks" data-type="Clocks">
+<a class="art" href="../../docs/plans/2026-11-24-metronome-forest/concept-mockup.png" aria-label="Enlarge Metronome Forest artwork"><img src="../../docs/plans/2026-11-24-metronome-forest/concept-mockup.png" alt="Metronome Forest About artwork" loading="lazy"></a>
+<section>
+<div class="meta"><a href="#metronome_forest">Clocks　08</a><span>v1.1.0</span></div>
+<div class="intro"><h2>Metronome Forest</h2> <p>Sixty metronomes swing at slightly different speeds. All pass through the centre together at the start of each minute, then fall into travelling waves. Brass columns count hours and green weights count minutes.</p></div>
+<h3>Featured techniques</h3>
+<ul><li>Twelve columns of five</li><li>60 to 119 cycles per minute</li><li>Synchronized pivots</li></ul>
+</section>
+<details class="sources"><summary>Review notes &amp; sources</summary>
+<p>At twelve all columns are brass. At the start of a minute no weight is green.</p>
+<p><a href="../../wflevels/metronome_forest/metronome_forest.lev"><code>metronome_forest.lev</code></a> · <a href="../../docs/plans/2026-11-24-metronome-forest.md">Design</a></p>
+<p><a href="../../wflevels/metronome_forest/model.py">model.py</a> · <a href="../../wflevels/metronome_forest/generate.py">generate.py</a></p>
+<p>History　<a title="Add Metronome Forest clock" href="https://github.com/wbniv/WorldFoundry/commit/003b66309ee6c741ee6813fba01c24272f0c9107">003b66309</a></p>
+</details></article>
+
+<article id="lighthouse" class="clocks" data-type="Clocks">
+<a class="art" href="../../docs/plans/2026-11-24-lighthouse/concept-mockup.png" aria-label="Enlarge Lighthouse artwork"><img src="../../docs/plans/2026-11-24-lighthouse/concept-mockup.png" alt="Lighthouse About artwork" loading="lazy"></a>
+<section>
+<div class="meta"><a href="#lighthouse">Clocks　09</a><span>v1.1.0</span></div>
+<div class="intro"><h2>Lighthouse</h2> <p>A lighthouse stands inside a ring of twelve rocks. The lit windows count hours, the boat marks minutes and the beam sweeps once a minute. At noon and midnight the hour windows go dark.</p></div>
+<h3>Featured techniques</h3>
+<ul><li>Boat wake</li><li>Rotating beam</li><li>Switchable wave motion</li></ul>
+</section>
+<details class="sources"><summary>Review notes &amp; sources</summary>
+<p>The lit window count is the hour modulo twelve. The boat circles once per hour and the beam once per minute.</p>
+<p><a href="../../wflevels/lighthouse/lighthouse.lev"><code>lighthouse.lev</code></a> · <a href="../../docs/plans/2026-11-24-lighthouse.md">Design</a></p>
+<p><a href="../../wflevels/lighthouse/model.py">model.py</a> · <a href="../../wflevels/lighthouse/generate.py">generate.py</a></p>
+<p>History　<a title="Add Lighthouse clock and moving sea" href="https://github.com/wbniv/WorldFoundry/commit/0cc58bfce32a5bd4f3dacd0c4a8cfee32b0ddfe9">0cc58bfce</a></p>
+</details></article>
+
+<article id="anamorphic_shards" class="clocks" data-type="Clocks">
+<a class="art" href="../../docs/plans/2026-12-17-aquarium-title-concept-art/art/anamorphic_shards.png" aria-label="Enlarge Anamorphic Shards artwork"><img src="../../docs/plans/2026-12-17-aquarium-title-concept-art/art/anamorphic_shards.png" alt="Anamorphic Shards About artwork" loading="lazy"></a>
+<section>
+<div class="meta"><a href="#anamorphic_shards">Clocks　10</a><span>v1.1.0</span></div>
+<div class="intro"><h2>Anamorphic Shards</h2> <p>Fragments of four digits hang at three different depths. From one viewpoint the fragments line up to show the local time in 24-hour form. As the camera drifts away, the digits come apart again.</p></div>
+<h3>Featured techniques</h3>
+<ul><li>Perspective alignment</li><li>Parallax</li><li>Seven-segment numerals</li></ul>
+</section>
+<details class="sources"><summary>Review notes &amp; sources</summary>
+<p>The viewpoint determines the alignment. The time determines which segments appear. Camera drift can be switched off.</p>
+<p><a href="../../wflevels/anamorphic_shards/anamorphic_shards.lev"><code>anamorphic_shards.lev</code></a> · <a href="../../docs/plans/2026-11-23-anamorphic-shards-clock.md">Design</a></p>
+<p><a href="../../wflevels/anamorphic_shards/model.py">model.py</a> · <a href="../../wflevels/anamorphic_shards/generate.py">generate.py</a></p>
+<p>History　<a title="Add Anamorphic Shards clock" href="https://github.com/wbniv/WorldFoundry/commit/e337f56a1695e720fbef69ac7491c061d9e750cb">e337f56a1</a></p>
+</details></article>
+
+<article id="hour_tree" class="clocks" data-type="Clocks">
+<a class="art" href="../../docs/plans/2026-11-23-hour-tree/concept-mockup.png" aria-label="Enlarge Hour Tree artwork"><img src="../../docs/plans/2026-11-23-hour-tree/concept-mockup.png" alt="Hour Tree About artwork" loading="lazy"></a>
+<section>
+<div class="meta"><a href="#hour_tree">Clocks　11</a><span>v1.1.0</span></div>
+<div class="intro"><h2>Hour Tree</h2> <p>Each completed branch stands for an hour since noon or midnight. On the growing branch, each leaf adds five minutes and each bud adds one. At 3:17 the tree has three completed branches, three counting leaves and two buds.</p></div>
+<h3>Featured techniques</h3>
+<ul><li>Branch growth</li><li>Time-based visibility</li><li>Falling leaves at the reset</li></ul>
+</section>
+<details class="sources"><summary>Review notes &amp; sources</summary>
+<p>The counting shoot carries the current minutes. Decorative leaves on finished branches are outside the count.</p>
+<p><a href="../../wflevels/hour_tree/hour_tree.lev"><code>hour_tree.lev</code></a> · <a href="../../docs/plans/2026-11-23-hour-tree.md">Design</a></p>
+<p><a href="../../wflevels/hour_tree/model.py">model.py</a> · <a href="../../wflevels/hour_tree/generate.py">generate.py</a></p>
+<p>History　<a title="Add Hour Tree and Bamboo Pond clocks" href="https://github.com/wbniv/WorldFoundry/commit/5d17ba1cdc52fadde5d6c6bfdf2ae941fff01118">5d17ba1cd</a></p>
+</details></article>
+
+<article id="corolla_gauge" class="clocks" data-type="Clocks">
+<a class="art" href="../../docs/plans/2026-11-24-corolla-gauge/concept-mockup.png" aria-label="Enlarge The Corolla Gauge artwork"><img src="../../docs/plans/2026-11-24-corolla-gauge/concept-mockup.png" alt="The Corolla Gauge About artwork" loading="lazy"></a>
+<section>
+<div class="meta"><a href="#corolla_gauge">Clocks　12</a><span>v1.1.0</span></div>
+<div class="intro"><h2>The Corolla Gauge</h2> <p>A tulip opens one petal by one degree per minute. A pointer follows the petal across a brass scale, and a label on the pot shows the hour from 00 to 23. The flower slides into place at the start of each hour.</p></div>
+<h3>Featured techniques</h3>
+<ul><li>Hinged petal</li><li>Graduated scale</li><li>Selectable flower colours</li></ul>
+</section>
+<details class="sources"><summary>Review notes &amp; sources</summary>
+<p>The pointer and petal turn together. The arrival motion includes the pot, flower and gauge.</p>
+<p><a href="../../wflevels/corolla_gauge/corolla_gauge.lev"><code>corolla_gauge.lev</code></a> · <a href="../../docs/plans/2026-11-24-corolla-gauge.md">Design</a></p>
+<p><a href="../../wflevels/corolla_gauge/generate.py">generate.py</a> · <a href="../../wflevels/corolla_gauge/palette_assets.py">palette_assets.py</a></p>
+<p>History　<a title="Add Corolla Gauge clock" href="https://github.com/wbniv/WorldFoundry/commit/eee27e736d48959ff10255326f95e6499aeb78ab">eee27e736</a></p>
+</details></article>
+
+<article id="dutch_cuckoo_village" class="clocks" data-type="Clocks">
+<a class="art" href="../../docs/plans/2026-11-24-dutch-cuckoo-village/whole-village.png" aria-label="Enlarge Dutch Cuckoo Village artwork"><img src="../../docs/plans/2026-11-24-dutch-cuckoo-village/whole-village.png" alt="Dutch Cuckoo Village About artwork" loading="lazy"></a>
+<section>
+<div class="meta"><a href="#dutch_cuckoo_village">Clocks　13</a><span>v1.1.0</span></div>
+<div class="intro"><h2>Dutch Cuckoo Village</h2> <p>On the hour, a drawbridge opens for a barge loaded with flower bulbs. It travels east on even hours and west on odd ones. In the market, a merchant sets a wheel of cheese on the scales.</p></div>
+<h3>Featured techniques</h3>
+<ul><li>Moving bridge and chains</li><li>Timed market scenes</li><li>Rain rings and gutter runoff</li></ul>
+</section>
+<details class="sources"><summary>Review notes &amp; sources</summary>
+<p>The bridge and barge share an hourly timeline. The scales follow a separate cue every minute. Rain can be switched off.</p>
+<p><a href="../../wflevels/dutch_cuckoo_village/dutch_cuckoo_village.lev"><code>dutch_cuckoo_village.lev</code></a> · <a href="../../docs/plans/2026-11-24-dutch-cuckoo-village.md">Design</a></p>
+<p><a href="../../wflevels/dutch_cuckoo_village/director.py">director.py</a> · <a href="../../wflevels/dutch_cuckoo_village/town.py">town.py</a> · <a href="../../wflevels/dutch_cuckoo_village/README.md">README.md</a></p>
+<p>History　<a title="Build Tulpenkade Dutch cuckoo clock with a roof-clearing camera journey" href="https://github.com/wbniv/WorldFoundry/commit/2e36093648422aaf37ed92a7025bc004ddb34632">2e3609364</a></p>
+</details></article>
+
+<article id="mirror_haze" class="clocks" data-type="Clocks">
+<a class="art" href="../../docs/plans/2026-11-24-mirror-haze/concept-mockup.png" aria-label="Enlarge Mirror and Haze artwork"><img src="../../docs/plans/2026-11-24-mirror-haze/concept-mockup.png" alt="Mirror and Haze About artwork" loading="lazy"></a>
+<section>
+<div class="meta"><a href="#mirror_haze">Clocks　14</a><span>v1.1.0</span></div>
+<div class="intro"><h2>Mirror and Haze</h2> <p>Three rotating mirrors direct beams onto a cylinder of gauze. The wide amber beam marks hours, the green beam marks minutes and the fine red beam marks seconds.</p></div>
+<h3>Featured techniques</h3>
+<ul><li>Three rotation rates</li><li>Translucent gauze</li><li>Switchable haze</li></ul>
+</section>
+<details class="sources"><summary>Review notes &amp; sources</summary>
+<p>The coloured beams are animated geometry. The haze can be hidden independently of the mirrors.</p>
+<p><a href="../../wflevels/mirror_haze/mirror_haze.lev"><code>mirror_haze.lev</code></a> · <a href="../../docs/plans/2026-11-24-mirror-haze.md">Design</a></p>
+<p><a href="../../wflevels/mirror_haze/generate.py">generate.py</a></p>
+<p>History　<a title="Add Mirror and Haze clock" href="https://github.com/wbniv/WorldFoundry/commit/18aa79ef9280447d30bc870a7de2b417200184d7">18aa79ef9</a></p>
+</details></article>
+
+<article id="globe_sun_ring" class="clocks" data-type="Clocks">
+<a class="art" href="../../docs/plans/2026-11-23-globe-sun-ring/concept-mockup.png" aria-label="Enlarge Globe in a 24-hour Sun Ring artwork"><img src="../../docs/plans/2026-11-23-globe-sun-ring/concept-mockup.png" alt="Globe in a 24-hour Sun Ring About artwork" loading="lazy"></a>
+<section>
+<div class="meta"><a href="#globe_sun_ring">Clocks　15</a><span>v1.1.0</span></div>
+<div class="intro"><h2>Globe in a 24-hour Sun Ring</h2> <p>A red meridian meets a fixed 24-hour ring at local time. The globe turns once a day, bringing city lights into view on the night side. The home marker represents the device’s UTC offset.</p></div>
+<h3>Featured techniques</h3>
+<ul><li>Time-zone marker</li><li>Rotating Earth</li><li>Night-side city lights</li></ul>
+</section>
+<details class="sources"><summary>Review notes &amp; sources</summary>
+<p>The display chooses a representative location for the offset. It does not locate the device or request GPS coordinates.</p>
+<p><a href="../../wflevels/globe_sun_ring/globe_sun_ring.lev"><code>globe_sun_ring.lev</code></a> · <a href="../../docs/plans/2026-11-23-globe-sun-ring.md">Design</a></p>
+<p><a href="../../wflevels/globe_sun_ring/model.py">model.py</a> · <a href="../../wflevels/globe_sun_ring/generate.py">generate.py</a></p>
+<p>History　<a title="Add Globe Sun Ring and Train Loops clocks" href="https://github.com/wbniv/WorldFoundry/commit/dc0a16b496c420da0b42c806a5b3d24a10f49269">dc0a16b49</a></p>
+</details></article>
+
+<article id="lava_lamp" class="clocks" data-type="Clocks Engine contribution">
+<a class="art" href="../../docs/plans/2026-11-24-lava-lamp-digits/concept-mockup.png" aria-label="Enlarge Lava lamp artwork"><img src="../../docs/plans/2026-11-24-lava-lamp-digits/concept-mockup.png" alt="Lava lamp About artwork" loading="lazy"></a>
+<section>
+<div class="meta"><a href="#lava_lamp">Clocks　16</a><span>v1.1.0</span></div>
+<div class="intro"><h2>Lava lamp</h2> <p>Wax warms over a coil, rises, flattens beneath the cap and sinks as it cools. The base shows the time in four digits. Switching off the display leaves the wax in motion.</p></div>
+<h3>Engine addition</h3>
+<p>The lamp introduced mesh morphing with vertex colours and a native calculation for interactions between drops. It also prompted a rendering height limit for high-resolution TVs.</p>
+<h3>Featured techniques</h3>
+<ul><li>Heat and buoyancy simulation</li><li>Shape blending</li><li>Adjustable wax and liquid colours</li></ul>
+</section>
+<details class="sources"><summary>Review notes &amp; sources</summary>
+<p>The time display defaults to Base. The lamp requests a maximum surface height of 1080 pixels on supported TV hosts.</p>
+<p><a href="../../wflevels/lava_lamp/lava_lamp.lev"><code>lava_lamp.lev</code></a> · <a href="../../docs/plans/2026-11-26-lava-lamp.md">Design</a></p>
+<p><a href="../../wflevels/lava_lamp/model.py">model.py</a> · <a href="../../wflevels/lava_lamp/forth.py">forth.py</a> · <a href="../../wflevels/lava_lamp/generate.py">generate.py</a></p>
+<p>History　<a title="E1: the Morph deformer kind: morph targets and prelit vertex colours" href="https://github.com/wbniv/WorldFoundry/commit/cca9ed8040b0c1421a2d6d6f7c8916aba8b41db8">cca9ed804</a>　<a title="lava-pairs: the lava lamp&#x27;s blob-pair pass as a native word (F3)" href="https://github.com/wbniv/WorldFoundry/commit/cddff7b96a4076c11c411101ac3d092373de10f4">cddff7b96</a>　<a title="LevelRenderSettings: Maximum surface height (a 4K TV draws a level at 1080)" href="https://github.com/wbniv/WorldFoundry/commit/a69f13d4ca603b705fa3c6ab4fc880206c907f2c">a69f13d4c</a></p>
+</details></article>
+
+<article id="monastery_village" class="clocks" data-type="Clocks Engine contribution">
+<a class="art" href="../../docs/plans/2026-12-02-himalayan-monastery-cuckoo-village/bridge-view.png" aria-label="Enlarge Cloudgate Gompa artwork"><img src="../../docs/plans/2026-12-02-himalayan-monastery-cuckoo-village/bridge-view.png" alt="Cloudgate Gompa About artwork" loading="lazy"></a>
+<section>
+<div class="meta"><a href="#monastery_village">Clocks　17</a><span>v1.2.0</span></div>
+<div class="intro"><h2>Cloudgate Gompa</h2> <p>Masked dancers emerge from a cliffside monastery. On the hour a yak steps out of the stable and counts with nods of its head. A three-yak caravan crosses the swaying bridge below.</p></div>
+<h3>Engine addition</h3>
+<p>Cloudgate Gompa introduced illustrated About cards and loading screens with progress bars. Its dusk skies also helped shape the mesh matte system that draws layers of sky around the camera.</p>
+<h3>Featured techniques</h3>
+<ul><li>Four-legged gait</li><li>Shared dancer models</li><li>Selectable coat colours</li><li>Layered skies</li></ul>
+</section>
+<details class="sources"><summary>Review notes &amp; sources</summary>
+<p>The stable yak and the caravan have separate routes. The earlier backdrop flag was superseded by mesh mattes. The scene now also uses shared models and colour variations.</p>
+<p><a href="../../wflevels/monastery_village/monastery_village.lev"><code>monastery_village.lev</code></a> · <a href="../../docs/plans/2026-12-02-himalayan-monastery-cuckoo-village.md">Design</a> · <a href="../plans/2026-12-06-gompa-loading-screen.md">Loading screen</a></p>
+<p><a href="../../wflevels/monastery_village/timeline.py">timeline.py</a> · <a href="../../wflevels/monastery_village/README.md">README.md</a> · <a href="../../wflevels/monastery_village/director.py">director.py</a></p>
+<p>History　<a title="Gompa About sheet, phase 1: ABUT chunk and SHOW_AS_ABOUT field" href="https://github.com/wbniv/WorldFoundry/commit/3a75bb0b727179ad644f3e47ad030e890d158c20">3a75bb0b7</a>　<a title="Gompa About sheet, phase 2: the engine reads the ABUT card and the forms draw it" href="https://github.com/wbniv/WorldFoundry/commit/fb2b27c00c1a892e1c56962008b3dfe439e2b44b">fb2b27c00</a>　<a title="Mesh mattes: sky domes draw round the camera before the world" href="https://github.com/wbniv/WorldFoundry/commit/3e70d2b5225718e0151bf8dde185e97c27a76ee3">3e70d2b52</a>　<a title="Mesh mattes are drawn after the solid world: Gompa at Dusk 21 -&gt; 27 fps" href="https://github.com/wbniv/WorldFoundry/commit/70ec10025de0d9167af97d5d51a6f2c02afe6eb8">70ec10025</a></p>
+</details></article>
+
+<article id="lantern_bridge" class="clocks" data-type="Clocks">
+<a class="art" href="../../docs/plans/2026-12-17-aquarium-title-concept-art/art/lantern_bridge.png" aria-label="Enlarge Lantern Bridge artwork"><img src="../../docs/plans/2026-12-17-aquarium-title-concept-art/art/lantern_bridge.png" alt="Lantern Bridge About artwork" loading="lazy"></a>
+<section>
+<div class="meta"><a href="#lantern_bridge">Clocks　18</a><span>v1.1.0</span></div>
+<div class="intro"><h2>Lantern Bridge</h2> <p>On the hour a pearl bearer leads a five-part dragon around a waterside square. Two lions dance, the drummer plays and a golden carp leaps once for each hour.</p></div>
+<h3>Featured techniques</h3>
+<ul><li>Five coordinated carriers</li><li>Quarter-hour solos</li><li>Swaying willow branches</li><li>Lantern reflections</li></ul>
+</section>
+<details class="sources"><summary>Review notes &amp; sources</summary>
+<p>The pearl bearer, a lion and the drummer take the quarter-hour solos. The carp counts the hour. The number of willows can be set from one to six.</p>
+<p><a href="../../wflevels/lantern_bridge/lantern_bridge.lev"><code>lantern_bridge.lev</code></a> · <a href="../../docs/plans/2026-12-02-chinese-water-town-cuckoo-village.md">Design</a></p>
+<p><a href="../../wflevels/lantern_bridge/timeline.py">timeline.py</a> · <a href="../../wflevels/lantern_bridge/town.py">town.py</a></p>
+<p>History　<a title="Build Lantern Bridge, the Chinese water-town cuckoo clock (idea 21)" href="https://github.com/wbniv/WorldFoundry/commit/5d8cd8764a5834f1959170be2c6ee82bbba515ab">5d8cd8764</a>　<a title="Let Lantern Bridge show one to six swaying willows and extend the hanging sprays" href="https://github.com/wbniv/WorldFoundry/commit/23d969aa158225d739c8b0768baf4bd8fc41a43e">23d969aa1</a></p>
+</details></article>
+
+<article id="iceland_cuckoo_village" class="clocks" data-type="Clocks">
+<a class="art" href="../../docs/plans/2026-12-02-icelandic-cuckoo-village/village-day.png" aria-label="Enlarge Yule Lads&#x27; Cove artwork"><img src="../../docs/plans/2026-12-02-icelandic-cuckoo-village/village-day.png" alt="Yule Lads&#x27; Cove About artwork" loading="lazy"></a>
+<section>
+<div class="meta"><a href="#iceland_cuckoo_village">Clocks　19</a><span>v1.5.11</span></div>
+<div class="intro"><h2>Yule Lads&#x27; Cove</h2> <p>Thirteen Yule Lads emerge from the turf bank above an Icelandic cove. Each acts out his own mischief while a clockwork puffin bobs beside the farmhouse dial to count the hour.</p></div>
+<h3>Featured techniques</h3>
+<ul><li>Thirteen individual routines</li><li>Runic, Roman or Arabic numerals</li><li>Drifting chimney smoke</li></ul>
+</section>
+<details class="sources"><summary>Review notes &amp; sources</summary>
+<p>All thirteen come out on the hour. Sheep-Cote Clod, Door Slammer and Candle Beggar take the three quarter-hour solos. The dial defaults to runes.</p>
+<p><a href="../../wflevels/iceland_cuckoo_village/iceland_cuckoo_village.lev"><code>iceland_cuckoo_village.lev</code></a> · <a href="../../docs/plans/2026-12-02-icelandic-cuckoo-village.md">Design</a></p>
+<p><a href="../../wflevels/iceland_cuckoo_village/director.py">director.py</a> · <a href="../../wflevels/iceland_cuckoo_village/timeline.py">timeline.py</a> · <a href="../../wflevels/iceland_cuckoo_village/README.md">README.md</a></p>
+<p>History　<a title="Yule Lads&#x27; Cove: Numerals setting (runes default, Roman, Arabic); chimney-top flicker fix; translucent smoke" href="https://github.com/wbniv/WorldFoundry/commit/7c9ba1cc9ca25a3767142aecc4aa74f70a0a1150">7c9ba1cc9</a></p>
+</details></article>
+
+<article id="mondriaan_cuckoo_village" class="clocks" data-type="Clocks Engine contribution">
+<a class="art" href="../../docs/plans/2026-12-19-mondriaan-cuckoo-village/beat.png" aria-label="Enlarge Pier Boogie artwork"><img src="../../docs/plans/2026-12-19-mondriaan-cuckoo-village/beat.png" alt="Pier Boogie About artwork" loading="lazy"></a>
+<section>
+<div class="meta"><a href="#mondriaan_cuckoo_village">Clocks　20</a><span>v1.0.0</span></div>
+<div class="intro"><h2>Pier Boogie</h2> <p>Black lines and blocks of primary colour form a pier town inspired by Piet Mondriaan. Three keepers raise coloured signals and a fourth wields two batons. An oystercatcher counts the hour.</p></div>
+<h3>Engine addition</h3>
+<p>The new hemisphere lighting gives upward-facing surfaces more light from the sky and downward-facing surfaces more light from the ground.</p>
+<h3>Featured techniques</h3>
+<ul><li>Solid colours without texture maps</li><li>Timed signal movements</li><li>Moving glints on the water</li></ul>
+</section>
+<details class="sources"><summary>Review notes &amp; sources</summary>
+<p>The first three props are a red bar, a yellow bar and a blue square. The fourth keeper’s batons are part of the arms. The dial starts without numerals.</p>
+<p><a href="../../wflevels/mondriaan_cuckoo_village/mondriaan_cuckoo_village.lev"><code>mondriaan_cuckoo_village.lev</code></a> · <a href="../../docs/plans/2026-12-19-mondriaan-cuckoo-village.md">Design</a></p>
+<p><a href="../../wflevels/mondriaan_cuckoo_village/scene.py">scene.py</a> · <a href="../../wflevels/mondriaan_cuckoo_village/director.py">director.py</a> · <a href="../../wflevels/mondriaan_cuckoo_village/generate.py">generate.py</a></p>
+<p>History　<a title="Light Pier Boogie with live hemisphere fill on solid standard materials" href="https://github.com/wbniv/WorldFoundry/commit/5e363709e7928b1e2950f870184431f77c234a13">5e363709e</a></p>
+</details></article>
+
+<article id="midnight_painters" class="clocks" data-type="Clocks Engine contribution">
+<a class="art" href="../../docs/investigations/cuckoo-village-concepts/van-gogh-auvers.png" aria-label="Enlarge The Midnight Painters artwork"><img src="../../docs/investigations/cuckoo-village-concepts/van-gogh-auvers.png" alt="The Midnight Painters About artwork" loading="lazy"></a>
+<section>
+<div class="meta"><a href="#midnight_painters">Clocks　21</a><span>v0.2.0</span></div>
+<div class="intro"><h2>The Midnight Painters</h2> <p>In a village inspired by Van Gogh’s paintings of Auvers, four painters raise their panels on the hour. A star crosses the picture they form, and an owl counts the hour from the church tower.</p></div>
+<h3>Engine addition</h3>
+<p>The new material system lets a surface select a shader by name. The impasto shader makes raised brushstrokes catch the light as its direction changes.</p>
+<h3>Featured techniques</h3>
+<ul><li>Quarter-hour solos</li><li>Brushstroke relief</li><li>A painted sky that changes with the light</li></ul>
+</section>
+<details class="sources"><summary>Review notes &amp; sources</summary>
+<p>The star travels across the panels between seconds 8 and 18. Automatic light sweeping is optional and starts off. The sky has a prelit fallback.</p>
+<p><a href="../../wflevels/midnight_painters/midnight_painters.lev"><code>midnight_painters.lev</code></a> · <a href="../../docs/plans/2026-12-19-midnight-painters.md">Design</a></p>
+<p><a href="../../wflevels/midnight_painters/director.py">director.py</a> · <a href="../../wflevels/midnight_painters/README.md">README.md</a> · <a href="../../wflevels/midnight_painters/painted_sky.py">painted_sky.py</a></p>
+<p>History　<a title="Export FOURCC material shaders and render and reload impasto on desktop GL" href="https://github.com/wbniv/WorldFoundry/commit/9fe48b667f2144d69e66d2417e657a86894b2c6e">9fe48b667</a>　<a title="Bring live impasto to GLES, WebGL and Metal and add Midnight Painters to 3D Clocks" href="https://github.com/wbniv/WorldFoundry/commit/43e3328007a06a350377293de1eb792616d0f5c7">43e332800</a>　<a title="Raise the Midnight Painters spire to 25 m and render a time-driven painted sky on desktop GL" href="https://github.com/wbniv/WorldFoundry/commit/27a4f148c5683978d7b8af804aa7a26ac818c1c6">27a4f148c</a>　<a title="Report unsupported material shaders once per renderer and skip warnings during mesh baking" href="https://github.com/wbniv/WorldFoundry/commit/44e64469f035edeca08b708ac6a2a1de356b89f8">44e64469f</a>　<a title="Add live sun bearing and light sweep to The Midnight Painters and archive the impasto study" href="https://github.com/wbniv/WorldFoundry/commit/9f54d89079a9a0437951a397ceb1da7be00df9fd">9f54d8907</a></p>
+</details></article>
+
+<article id="shackleton_shift_cuckoo_village" class="clocks" data-type="Clocks">
+<a class="art" href="../../docs/plans/2026-12-20-shackleton-shift-cuckoo-village/shift.png" aria-label="Enlarge Shackleton Shift artwork"><img src="../../docs/plans/2026-12-20-shackleton-shift-cuckoo-village/shift.png" alt="Shackleton Shift About artwork" loading="lazy"></a>
+<section>
+<div class="meta"><a href="#shackleton_shift_cuckoo_village">Clocks　22</a><span>v1.0.0</span></div>
+<div class="intro"><h2>Shackleton Shift</h2> <p>At this lunar base, the Terminator clock shows local time in 24-hour digits. The gold disc fills between midnights and the cyan ring counts minutes past the hour. An inspection head counts the hour with nods.</p></div>
+<h3>Featured techniques</h3>
+<ul><li>Optional analogue dial</li><li>Two astronauts sharing a POSE rig</li><li>Quarter-hour machinery displays</li></ul>
+</section>
+<details class="sources"><summary>Review notes &amp; sources</summary>
+<p>Terminator is the default dial. Analog restores the moving hands. The two astronauts share a 15-joint mesh and have separate gait timing. The second commit contains both changes.</p>
+<p>The proposed <a href="../plans/2026-12-21-shackleton-sky.md">Earth above the rim</a> view reverses the perspective. The first study fixes Earth’s phase and position above the lunar ridge. Revisit the About text if the level starts using the date to show how Earth shifts near the horizon and how much of it is lit.</p>
+<p><a href="../../wflevels/shackleton_shift_cuckoo_village/shackleton_shift_cuckoo_village.lev"><code>shackleton_shift_cuckoo_village.lev</code></a> · <a href="../../docs/plans/2026-12-20-shackleton-shift-cuckoo-village.md">Design</a></p>
+<p><a href="../../wflevels/shackleton_shift_cuckoo_village/director.py">director.py</a> · <a href="../../wflevels/shackleton_shift_cuckoo_village/scene.py">scene.py</a> · <a href="../../wflevels/shackleton_shift_cuckoo_village/eva.py">eva.py</a> · <a href="../../wflevels/shackleton_shift_cuckoo_village/README.md">README.md</a></p>
+<p>History　<a title="Add Shackleton Shift as clock 22 with lunar base settings and captures" href="https://github.com/wbniv/WorldFoundry/commit/eba782393ec91c45798441d9751ff524cec933d7">eba782393</a>　<a title="Terminator clock and independently rigged EVA crew" href="https://github.com/wbniv/WorldFoundry/commit/486e7c58b1209ca0025fc5476772c1b04e87b054">486e7c58b</a></p>
+</details></article>
+
+<article id="bruegel_winter" class="clocks" data-type="Clocks">
+<a class="art" href="../../docs/plans/2026-12-20-bruegel-winter-village/bruegel-1565-rmfab-8724.jpg" aria-label="Enlarge Winter on the Ice artwork"><img src="../../docs/plans/2026-12-20-bruegel-winter-village/bruegel-1565-rmfab-8724.jpg" alt="Winter on the Ice About artwork" loading="lazy"></a>
+<section>
+<div class="meta"><a href="#bruegel_winter">Clocks　23</a><span>v1.0.0</span></div>
+<div class="intro"><h2>Winter on the Ice</h2> <p>Pieter Bruegel the Elder’s <i>Winter Landscape with Skaters and Bird Trap</i> becomes a village clock. Four skaters cross the ice at each quarter. On the hour, a crow bows on the belfry. A dragon banks over the fields beyond the river.</p></div>
+<h3>Featured techniques</h3>
+<ul><li>Six-pose animation cycles</li><li>Skating paths</li><li>Wing and tail motion</li></ul>
+</section>
+<details class="sources"><summary>Review notes &amp; sources</summary>
+<p>The four parade skaters are separate from the other skaters and the two ball players. Their crossing lasts eight seconds at a quarter and 24 seconds on the hour.</p>
+<p><a href="../../wflevels/bruegel_winter/bruegel_winter.lev"><code>bruegel_winter.lev</code></a> · <a href="../../docs/plans/2026-12-20-bruegel-winter-village.md">Design</a></p>
+<p><a href="../../wflevels/bruegel_winter/director.py">director.py</a> · <a href="../../wflevels/bruegel_winter/scene.py">scene.py</a> · <a href="../../wflevels/bruegel_winter/README.md">README.md</a></p>
+<p>History　<a title="Add Winter on the Ice, a Bruegel village clock with skating and dragon flight" href="https://github.com/wbniv/WorldFoundry/commit/ecde7cb873cb9b605b29145a08ddb60ed17883b3">ecde7cb87</a></p>
+</details></article>
+
+<article id="faery_garden" class="clocks" data-type="Clocks Engine contribution">
+<a class="art" href="../../docs/plans/2026-12-21-faery-garden/loading.png" aria-label="Enlarge Færy Garden artwork"><img src="../../docs/plans/2026-12-21-faery-garden/loading.png" alt="Færy Garden About artwork" loading="lazy"></a>
+<section>
+<div class="meta"><a href="#faery_garden">Clocks　24</a><span>v1.0.0</span></div>
+<div class="intro"><h2>Færy Garden</h2> <p>Flowers appear around the dial one by one to count the hour. Six winged residents tend the garden by default. Just before six in the evening, the keeper carries a lantern beneath the bridge and its light moves across the stone.</p></div>
+<h3>Engine addition</h3>
+<p>The garden introduced a second set of texture coordinates for lightmaps, local lights and bloom. Its name also prompted UTF-8 support in the level menu.</p>
+<h3>Featured techniques</h3>
+<ul><li>Timed flights and landings</li><li>Moving lantern light</li><li>Baked lighting</li><li>Bloom</li></ul>
+</section>
+<details class="sources"><summary>Review notes &amp; sources</summary>
+<p>The special lantern route starts at 17:58 local time with six residents, flight and daily activities enabled. The clock controls the hour flowers separately.</p>
+<p><a href="../../wflevels/faery_garden/faery_garden.lev"><code>faery_garden.lev</code></a> · <a href="../../docs/plans/2026-12-21-faery-garden-lighting.md">Design</a></p>
+<p><a href="../../wflevels/faery_garden/director.py">director.py</a> · <a href="../../wflevels/faery_garden/scene.py">scene.py</a> · <a href="../../wflevels/faery_garden/lightmaps.py">lightmaps.py</a></p>
+<p>History　<a title="Add Færy Garden clock with flying residents and UTF-8 menu support" href="https://github.com/wbniv/WorldFoundry/commit/005480a48c3f69551b6bece5d487643931dbe289">005480a48</a>　<a title="Add independent UV2 lightmaps, local lighting and bloom to Færy Garden" href="https://github.com/wbniv/WorldFoundry/commit/d62c9c57049a12b716cdba741114b4e794e961e1">d62c9c570</a>　<a title="Cull distant garden lights and composite glow before scaling on Cast1" href="https://github.com/wbniv/WorldFoundry/commit/af31f8cfddc90e91842128e996981249707690a2">af31f8cfd</a></p>
+</details></article>
+</main>
+<p id="empty" hidden>No matching cards. Try a shorter search or reset the filters.</p>
+<script>
+const cards=Array.from(document.querySelectorAll('article'));
+const query=document.querySelector('input'), collection=document.querySelector('select');
+const normalized=s=>s.toLowerCase().replace(/æ/g,'ae').replace(/[’‘]/g,"'");
+const searchable=cards.map(card=>normalized(card.id+' '+card.querySelector('section').textContent));
+function filter(){
+ let count=0;
+ const term=normalized(query.value.trim());
+ cards.forEach((card,index)=>{
+  card.hidden=!card.dataset.type.includes(collection.value)||!searchable[index].includes(term);
+  if(!card.hidden) count++;
+ });
+ document.querySelector('output').textContent=count+' of '+cards.length;
+ document.querySelector('#empty').hidden=!!count;
+}
+function reset(){query.value='';collection.value='';filter()}
+query.oninput=collection.onchange=filter;
+document.querySelector('button').onclick=()=>{reset();query.focus()};
+window.addEventListener('hashchange',()=>{
+ const target=document.getElementById(location.hash.slice(1));
+ if(target&&target.hidden){reset();target.scrollIntoView()}
+});
+filter();
+</script>
+</body>
+</html>
