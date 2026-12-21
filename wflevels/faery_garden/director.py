@@ -138,6 +138,8 @@ def script(ix, fields):
     for address, (label, default) in enumerate(controls, 580):
         out.append(f"{setting(label, default)} {address} mc!")
     out.append(f"{setting('Scene resolution', 0)} 599 mc!")
+    for address, key in enumerate(("Cottage spill", "Compact composite", "Cull distant lights"), 536):
+        out.append(f"{setting(key)} {address} mc!")
     # Stone arch underside. The shadow volume is separate from camera occlusion.
     for address, value in enumerate((3.5, 8, 2.85, 10.5, 10, 3.4), 530):
         out.append(f"{value} {address} mc!")

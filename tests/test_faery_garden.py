@@ -153,6 +153,9 @@ def check_director(tmp_path, monkeypatch):
             ("Lantern shadow", 590),
             ("Baked light", 591),
             ("Reflection", 592),
+            ("Cottage spill", 536),
+            ("Compact composite", 537),
+            ("Cull distant lights", 538),
         ]:
             for value in (0, 1):
                 set_field(key, value)

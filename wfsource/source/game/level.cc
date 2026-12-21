@@ -1749,7 +1749,10 @@ Level::RenderScene()
         fx.phase = value(598);
         fx.divisor = int(value(599));
         fx.reflection = value(592);
-        for (int i=0; i<8; ++i) {
+        fx.compactComposite = value(537) > 0;
+        fx.cullLights = value(538) > 0;
+        const bool cottageSpill = value(536) > 0;
+        for (int i=0; cottageSpill && i<8; ++i) {
             if (value(303+4*i)<=0) continue;
             for (int j=0; j<4; ++j) fx.fixtures[fx.fixtureCount][j]=value(300+4*i+j);
             ++fx.fixtureCount;

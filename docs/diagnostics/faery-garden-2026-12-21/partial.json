@@ -1,0 +1,114 @@
+{
+  "partial": true,
+  "sha256": "3d91b489a6d01f6d7f22aceae712e6e9348536a0dd0e6e0aa806aa08244ae9bc",
+  "windows": [
+    {
+      "phase": "No reflection",
+      "start_ns": 178809324919552,
+      "frames": 77,
+      "fps": 19.25
+    },
+    {
+      "phase": "No shadow",
+      "start_ns": 178814330071512,
+      "frames": 79,
+      "fps": 19.75
+    },
+    {
+      "phase": "No local lights",
+      "start_ns": 178819334748765,
+      "frames": 92,
+      "fps": 23.0
+    },
+    {
+      "phase": "One blur level",
+      "start_ns": 178824324501517,
+      "frames": 79,
+      "fps": 19.75
+    },
+    {
+      "phase": "Half resolution",
+      "start_ns": 178829311430478,
+      "frames": 49,
+      "fps": 12.25
+    },
+    {
+      "phase": "No emission",
+      "start_ns": 178834299319730,
+      "frames": 77,
+      "fps": 19.25
+    },
+    {
+      "phase": "Bypass at native resolution",
+      "start_ns": 178839321875649,
+      "frames": 119,
+      "fps": 29.75
+    },
+    {
+      "phase": "All",
+      "start_ns": 178844294189693,
+      "frames": 76,
+      "fps": 19.0
+    },
+    {
+      "phase": "No bloom",
+      "start_ns": 178849297844654,
+      "frames": 80,
+      "fps": 20.0
+    },
+    {
+      "phase": "No cottage spill",
+      "start_ns": 178854319441698,
+      "frames": 92,
+      "fps": 23.0
+    },
+    {
+      "phase": "No lamp",
+      "start_ns": 178859341341867,
+      "frames": 77,
+      "fps": 19.25
+    },
+    {
+      "phase": "No bake",
+      "start_ns": 178864296063203,
+      "frames": 78,
+      "fps": 19.5
+    },
+    {
+      "phase": "No reflection",
+      "start_ns": 178869335039539,
+      "frames": 77,
+      "fps": 19.25
+    },
+    {
+      "phase": "No shadow",
+      "start_ns": 178874323229041,
+      "frames": 80,
+      "fps": 20.0
+    },
+    {
+      "phase": "No local lights",
+      "start_ns": 178879294943918,
+      "frames": 93,
+      "fps": 23.25
+    },
+    {
+      "phase": "One blur level",
+      "start_ns": 178884300607421,
+      "frames": 78,
+      "fps": 19.5
+    },
+    {
+      "phase": "Half resolution",
+      "start_ns": 178889325202756,
+      "frames": 49,
+      "fps": 12.25
+    },
+    {
+      "phase": "No emission",
+      "start_ns": 178894310518009,
+      "frames": 76,
+      "fps": 19.0
+    }
+  ]
+}

@@ -3,6 +3,10 @@ struct SceneLighting
 {
     RBLighting settings;
     GLuint surface = 0, depth = 0, color = 0, emission = 0, pass = 0, vao = 0;
+    // An extra view of the emission texture. Its last reader is the bloom
+    // downsample, so the composite can reuse it without another colour buffer.
+    GLuint composite = 0;
+    bool canScale = false;
     GLuint blur[4] = {}, target[4] = {};
     int w = 0, h = 0, levels = 0;
     GLint viewport[4] = {}, previous = 0;
@@ -28,6 +32,8 @@ struct SceneLighting
         glDeleteTextures(1, &emission);
         glDeleteRenderbuffers(1, &depth);
         glDeleteFramebuffers(1, &surface);
+        glDeleteFramebuffers(1, &composite);
+        composite = 0;
         surface = depth = color = emission = 0;
         for (int i=0; i<4; ++i) blur[i] = target[i] = 0;
         w = h = levels = 0;
@@ -61,6 +67,15 @@ struct SceneLighting
         const GLenum buffers[] = {GL_COLOR_ATTACHMENT0,GL_COLOR_ATTACHMENT1};
         glDrawBuffers(2,buffers);
         if (glCheckFramebufferStatus(GL_DRAW_FRAMEBUFFER)!=GL_FRAMEBUFFER_COMPLETE) return false;
+        if (reduced) {
+            glGenFramebuffers(1,&composite);
+            glBindFramebuffer(GL_DRAW_FRAMEBUFFER,composite);
+            glFramebufferTexture2D(GL_DRAW_FRAMEBUFFER,GL_COLOR_ATTACHMENT0,GL_TEXTURE_2D,emission,0);
+            if (glCheckFramebufferStatus(GL_DRAW_FRAMEBUFFER)!=GL_FRAMEBUFFER_COMPLETE) {
+                glDeleteFramebuffers(1,&composite);
+                composite=0;
+            }
+        }
         glGenFramebuffers(count,target);
         for (int i=0; i<count; ++i) {
             glBindFramebuffer(GL_DRAW_FRAMEBUFFER,target[i]);
@@ -131,6 +146,10 @@ void main(){
         const int width=std::max(1,viewport[2]/divisor);
         const int height=std::max(1,viewport[3]/divisor);
         const bool compact=divisor>1;
+        // GLES forbids blitting to a multisampled draw framebuffer.
+        GLint samples = 0;
+        if (compact && fx.compactComposite) glGetIntegerv(GL_SAMPLE_BUFFERS,&samples);
+        canScale = compact && fx.compactComposite && !samples && fx.debug==0;
         if (w!=width || h!=height || n!=levels || reduced!=compact) {
             reduced=compact;
             GLint tex,rb;
@@ -183,8 +202,14 @@ void main(){
             glUniform1i(u("stage"),i);
             glDrawArrays(GL_TRIANGLES,0,3);
         }
-        glBindFramebuffer(GL_DRAW_FRAMEBUFFER,previous);
-        glViewport(viewport[0],viewport[1],viewport[2],viewport[3]);
+        const bool scale = canScale && composite;
+        if (scale) {
+            glBindFramebuffer(GL_DRAW_FRAMEBUFFER,composite);
+            glViewport(0,0,w,h);
+        } else {
+            glBindFramebuffer(GL_DRAW_FRAMEBUFFER,previous);
+            glViewport(viewport[0],viewport[1],viewport[2],viewport[3]);
+        }
         const char* names[]={"tight","mediumBlur","broad","wide"};
         glBindTexture(GL_TEXTURE_2D,settings.debug==1 ? emission : color);
         for(int i=0;i<4;++i) {
@@ -198,6 +223,17 @@ void main(){
         float weight=settings.conserve ? std::min(1.f,settings.intensity) : settings.intensity;
         glUniform3f(u("combine"),weight,settings.exposure,settings.conserve ? weight : 0);
         glDrawArrays(GL_TRIANGLES,0,3);
+        if (scale) {
+            GLint read;
+            glGetIntegerv(GL_READ_FRAMEBUFFER_BINDING,&read);
+            glBindFramebuffer(GL_READ_FRAMEBUFFER,composite);
+            glBindFramebuffer(GL_DRAW_FRAMEBUFFER,previous);
+            glBlitFramebuffer(0,0,w,h,viewport[0],viewport[1],
+                              viewport[0]+viewport[2],viewport[1]+viewport[3],
+                              GL_COLOR_BUFFER_BIT,GL_LINEAR);
+            glBindFramebuffer(GL_READ_FRAMEBUFFER,read);
+            glViewport(viewport[0],viewport[1],viewport[2],viewport[3]);
+        }
         for(int i=0;i<5;++i) {
             glActiveTexture(GL_TEXTURE0+i);
             glBindTexture(GL_TEXTURE_2D,oldTex[i]);

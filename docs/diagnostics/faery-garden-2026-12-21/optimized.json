@@ -1,0 +1,144 @@
+{
+  "partial": false,
+  "sha256": "79b70aaacc842564986f01ce404cfdec8693f0d13b50438e1d938da94c6d8af2",
+  "windows": [
+    {
+      "phase": "No cottage spill",
+      "start_ns": 179084533506891,
+      "frames": 107,
+      "fps": 26.75
+    },
+    {
+      "phase": "No lamp",
+      "start_ns": 179089529077352,
+      "frames": 105,
+      "fps": 26.25
+    },
+    {
+      "phase": "No local lights",
+      "start_ns": 179094561385479,
+      "frames": 111,
+      "fps": 27.75
+    },
+    {
+      "phase": "One blur level",
+      "start_ns": 179099536876148,
+      "frames": 104,
+      "fps": 26.0
+    },
+    {
+      "phase": "Half resolution",
+      "start_ns": 179104570281359,
+      "frames": 79,
+      "fps": 19.75
+    },
+    {
+      "phase": "No bake",
+      "start_ns": 179109558459903,
+      "frames": 104,
+      "fps": 26.0
+    },
+    {
+      "phase": "No reflection",
+      "start_ns": 179114554948947,
+      "frames": 105,
+      "fps": 26.25
+    },
+    {
+      "phase": "All",
+      "start_ns": 179119535484241,
+      "frames": 105,
+      "fps": 26.25
+    },
+    {
+      "phase": "No compact composite",
+      "start_ns": 179124560541285,
+      "frames": 86,
+      "fps": 21.5
+    },
+    {
+      "phase": "No culling",
+      "start_ns": 179129579554663,
+      "frames": 80,
+      "fps": 20.0
+    },
+    {
+      "phase": "Neither optimization",
+      "start_ns": 179134584059623,
+      "frames": 68,
+      "fps": 17.0
+    },
+    {
+      "phase": "No bloom",
+      "start_ns": 179139571638876,
+      "frames": 104,
+      "fps": 26.0
+    },
+    {
+      "phase": "No cottage spill",
+      "start_ns": 179144530470462,
+      "frames": 109,
+      "fps": 27.25
+    },
+    {
+      "phase": "No lamp",
+      "start_ns": 179149555261672,
+      "frames": 105,
+      "fps": 26.25
+    },
+    {
+      "phase": "No local lights",
+      "start_ns": 179154536677925,
+      "frames": 111,
+      "fps": 27.75
+    },
+    {
+      "phase": "One blur level",
+      "start_ns": 179159561431177,
+      "frames": 103,
+      "fps": 25.75
+    },
+    {
+      "phase": "Half resolution",
+      "start_ns": 179164531384138,
+      "frames": 80,
+      "fps": 20.0
+    },
+    {
+      "phase": "No bake",
+      "start_ns": 179169536049890,
+      "frames": 106,
+      "fps": 26.5
+    },
+    {
+      "phase": "No reflection",
+      "start_ns": 179174541098934,
+      "frames": 105,
+      "fps": 26.25
+    },
+    {
+      "phase": "All",
+      "start_ns": 179179548424770,
+      "frames": 106,
+      "fps": 26.5
+    },
+    {
+      "phase": "No compact composite",
+      "start_ns": 179184567079522,
+      "frames": 87,
+      "fps": 21.75
+    },
+    {
+      "phase": "No culling",
+      "start_ns": 179189556486358,
+      "frames": 80,
+      "fps": 20.0
+    },
+    {
+      "phase": "Neither optimization",
+      "start_ns": 179194543573819,
+      "frames": 68,
+      "fps": 17.0
+    }
+  ]
+}

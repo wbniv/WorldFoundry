@@ -37,6 +37,8 @@ def shots():
         "Stream",
     ):
         out[name] = dict(view=1, clock=(22, 8, 0))
+    for name in ("CastReference", "CastCull", "CastComposite", "CastBoth", "CastHalf"):
+        out[name] = dict(view=0, clock=(22, 8, 33))
     for second in (7, 16, 26, 33, 45, 47, 57):
         for view, mode in enumerate(("Journey", "Still")):
             out[f"{mode}{second}"] = dict(view=view, clock=(17, 58, second))
@@ -94,6 +96,13 @@ def run(engine, name, spec, out, port, indices):
         "--debug-port",
         str(port),
     ]
+    if name.startswith("Cast"):
+        switches = {
+            "Scene resolution": 2 if name == "CastHalf" else 3,
+            "Compact composite": int(name not in ("CastReference", "CastCull")),
+            "Cull distant lights": int(name not in ("CastReference", "CastComposite")),
+        }
+        cmd.extend(f"--property=FaerySettings.{key}={value}" for key, value in switches.items())
     if name in ("Half", "Third"):
         cmd.append(
             f"--property=FaerySettings.Scene resolution={2 if name == 'Half' else 3}"

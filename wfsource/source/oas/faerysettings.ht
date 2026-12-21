@@ -42,6 +42,9 @@
     int32 Emission;               /* Minumum: 0 Maximum: 200 Default: 100 */
     int32 Sceneresolution;               /* Minumum: 0 Maximum: 3 Default: 0 */
     int32 Lightingview;               /* Minumum: 0 Maximum: 3 Default: 0 */
+    int32 Cottagespill;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Compactcomposite;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Culldistantlights;               /* Minumum: 0 Maximum: 1 Default: 1 */
 	int32 Timeofday;               /* Minumum: 0 Maximum: 4 Default: 0 */
 	int32 Showframerate;               /* Minumum: 0 Maximum: 1 Default: 1 */
 	int32 Maximumsurfaceheight;               /* Minumum: 0 Maximum: 4320 Default: 0 */

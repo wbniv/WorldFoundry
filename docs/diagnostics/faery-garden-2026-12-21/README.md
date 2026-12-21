@@ -56,6 +56,10 @@ The GLX test checks the production downsample and combine passes with visible an
 
 Chrome 158 with SwiftShader ran the full WebAssembly garden at 708 × 398 with three filter levels. Forced context loss and restoration produced a second scene allocation and a fresh frame. Hardware WebGL testing remains open. The Metal implementation includes the second UV set, dual colour attachments and separate filter and composite passes. Source checks passed. Compilation with both Apple SDKs and playback on Apple hardware remain open.
 
+### Cast1 optimization
+
+[Lighting controls, individual effect costs and image comparisons](cast1-lighting.md) show the fixed-camera checks with the optimized renderer. Both switches together reached 26.25 and 26.50 FPS over two four-second windows.
+
 ### Cast1 playback
 
 | Scene | First 10 s | Next 10 s | Last 10 s | Overall | Coordinator |

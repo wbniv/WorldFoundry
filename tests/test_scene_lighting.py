@@ -89,7 +89,35 @@ int main() {
     post.resolve();
     GLint vp[4]; glGetIntegerv(GL_VIEWPORT,vp);
     assert(vp[2]==128 && vp[3]==96);
+    // The compact path reuses the emission texture. Guard the display
+    // viewport, its unscaled borders and the independent read binding.
+    fx.compactComposite=true;
+    glViewport(8,0,128,96);
+    glClearColor(0,0,0,1);
+    glClear(GL_COLOR_BUFFER_BIT);
+    post.begin(fx);
+    assert(post.canScale && post.composite);
+    float blue[]={0,0,.4f,1};
+    glClearBufferfv(GL_COLOR,0,blue);
+    float redSource[]={1,0,0,1};
+    glClearBufferfv(GL_COLOR,1,redSource);
+    post.resolve();
+    GLint read,drawTarget;
+    glGetIntegerv(GL_READ_FRAMEBUFFER_BINDING,&read);
+    glGetIntegerv(GL_DRAW_FRAMEBUFFER_BINDING,&drawTarget);
+    glGetIntegerv(GL_VIEWPORT,vp);
+    assert(read==0 && drawTarget==0 && vp[0]==8 && vp[2]==128);
+    assert(red(6)==0 && red(8)>120 && red(135)>120 && red(137)==0);
+    assert(glGetError()==GL_NO_ERROR);
+    // The emission debug view must read its original texture.
+    fx.debug=1;
+    post.begin(fx);
+    assert(!post.canScale);
+    glClearBufferfv(GL_COLOR,1,redSource);
+    post.resolve();
+    assert(red(90)>235 && glGetError()==GL_NO_ERROR);
     post.release();
+    assert(!post.composite);
     assert(!post.surface && !post.color && !post.emission);
 }
 """

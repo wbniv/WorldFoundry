@@ -32,6 +32,9 @@ TYPEHEADER(Faery Settings,FaerySettings)
     TYPEENTRYINT32(Emission,,0,200,100,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Source power percent")
     TYPEENTRYINT32(Scene resolution,,0,3,0,"Auto|Full|Half|Third",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Scene resolution per axis before drawing menus and FPS")
     TYPEENTRYINT32(Lighting view,,0,3,0,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Final or isolate emission, blur or direct light")
+    TYPEENTRYINT32(Cottage spill,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Illuminate surfaces near lit cottages")
+    TYPEENTRYINT32(Compact composite,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Combine glow before upscaling reduced resolution scenes on GL")
+    TYPEENTRYINT32(Cull distant lights,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Skip lighting calculations beyond the light range on GL")
     PROPERTY_SHEET_FOOTER
     @include clocktime.inc
     @include global_settings.inc
