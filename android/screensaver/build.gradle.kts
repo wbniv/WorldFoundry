@@ -121,6 +121,12 @@ android {
             versionCode = 4
             versionName = "0.4"
         }
+        create("crabs") {
+            dimension = "dream"
+            applicationId = "org.worldfoundry.game.crabs"
+            versionCode = 2
+            versionName = "0.2"
+        }
         create("seahorse") {
             dimension = "dream"
             applicationId = "org.worldfoundry.seahorsegrid"
@@ -202,6 +208,7 @@ android {
     sourceSets.getByName("aquarium").assets.srcDir(aquariumCatalogAssets)
     sourceSets.getByName("aquarium").assets.srcDir(aquariumLoadingAssets)
     sourceSets.getByName("clocks").assets.setSrcDirs(listOf(clocksBundleAssets, clocksCatalogAssets, clocksLoadingAssets))
+    sourceSets.getByName("crabs").assets.srcDir(layout.buildDirectory.dir("crabs-assets"))
     sourceSets.getByName("advent").assets.srcDir(adventAssets)
     // Lava lamp device runs (docs/plans/2026-11-26-lava-lamp.md, Phase 0 and 6): the tidespike activities (level 0 of
     // the bundle; N720 draws a fixed 1280 x 720 surface) on build/lavaspike-assets/cd.iff, packed by

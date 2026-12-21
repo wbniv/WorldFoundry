@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/bd5b0b458) | Docs: check plan statuses, TODO.md and long guides against the code |
 | [2026-12-14](https://github.com/wbniv/WorldFoundry/commit/f5d42a247) | Enable remote input for direct launcher levels |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/a915ca9c6) | Rotate random screensaver levels through saved shuffle |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/d0069369b) | Track incremental level and bundle dependencies |
@@ -33,6 +34,11 @@
 | [2026-10-18](https://github.com/wbniv/WorldFoundry/commit/54f44b515) | Add live aquarium screensaver with per-tank players |
 
 <!--history-meta v1
+bd5b0b458	author	Will Norris
+bd5b0b458	added	1
+bd5b0b458	deleted	1
+bd5b0b458	files	1
+bd5b0b458	body	Reads the text rather than only links: 35 plan status lines, TODO.md items\n(7 done, 27 updated, 20 duplicate Inbox lines removed), the HOWTOs and the\nlonger guides, and six plan index rows.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqMvLbCk1N6KgKCsoio
 f5d42a247	author	Will Norris
 f5d42a247	added	2
 f5d42a247	deleted	2

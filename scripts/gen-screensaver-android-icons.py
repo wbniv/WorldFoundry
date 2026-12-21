@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Build the screensaver launcher icons and TV banners with the approved WF badge.
 
-Usage: gen-screensaver-android-icons.py [-h] [{all,aquarium,seahorse,clocks,planted}]
+Usage: gen-screensaver-android-icons.py [-h] [{all,aquarium,crabs,seahorse,clocks,planted}]
 
 The aquarium icons and its "WF Aquarium" banner come from the approved artwork
 android/app/art-src/aquarium-icon-2026-10-03/artwork-betta-lowered.png (clownfish, tiger barb
 and betta; the same source as the older android/app Aquarium icon). Seahorse and Planted Tank
 artwork comes from local renders of the levels. All use the shared Android icon
 treatment. With no argument every flavor is rebuilt; name one to rewrite only
-that flavor's files (aquarium: src/main/res, seahorse: src/seahorse/res,
+that flavor's files (aquarium: src/main/res, crabs: src/crabs/res, seahorse: src/seahorse/res,
 planted: src/planted/res, clocks: src/clocks/res). The WF Clocks art is drawn
 by scripts/gen-wf-clocks-art.py (a clock face on brass gears), not taken from one clock level.
 """
@@ -87,6 +87,24 @@ def build_aquarium() -> None:
     print(f"Wrote {BANNER}")
 
 
+def build_crabs() -> None:
+    art = ROOT / "android/screensaver/art-src"
+    res = ROOT / "android/screensaver/src/crabs/res"
+    crab = Image.open(art / "crabs-icon.png").convert("RGB")
+    banner = Image.open(art / "crabs-banner.png").convert("RGB")
+    if crab.size != (216, 216) or banner.size != (640, 360):
+        raise ValueError("Unexpected Crabs source art dimensions")
+    # Keep the crab inside the adaptive mask and lift its legs clear of the badge.
+    canvas = Image.new("RGB", (324, 324), crab.getpixel((0, 0)))
+    canvas.paste(crab.resize((204, 204), Image.Resampling.LANCZOS), (60, 40))
+    write_icons(canvas, res)
+    # The clean banner already includes the title.
+    target = res / "drawable/tv_banner.png"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    badge.add_logo(banner, scale=.22, margin=.05).convert("RGB").save(target, optimize=True)
+    print(f"Wrote {target}")
+
+
 def build_seahorse() -> None:
     frame = Image.open(SEAHORSE_FRAME).convert("RGB")
     if frame.size != (1280, 720):
@@ -140,7 +158,7 @@ def build_planted() -> None:
     print(f"Wrote {target}")
 
 
-FLAVORS = {"aquarium": build_aquarium, "seahorse": build_seahorse, "clocks": build_clocks, "planted": build_planted}
+FLAVORS = {"aquarium": build_aquarium, "crabs": build_crabs, "seahorse": build_seahorse, "clocks": build_clocks, "planted": build_planted}
 
 
 def main() -> None:

@@ -18,7 +18,11 @@ The APK carries two bundles: `assets/cd.iff` (the autopilot variants, `wflevels/
 
 The player has no phone-controller prompt, QR code, or controller server, and requests no `INTERNET` permission; the Aquarium's launcher menu takes the TV remote only (the game app's phone controller is not in this package). The native host hides the engine FPS counter and links the existing `wfengine` target through an app-specific CMake project hook. The Planted Tank uses the shared engine launch-override table to apply values to its settings actor before each level load.
 
-All three Dreams and their live previews show only the level render. Each app has its own launcher icon with the approved lower-right World Foundry badge; their TV banners also include it. Regenerate icon resources with `python3 scripts/gen-screensaver-android-icons.py`. The WF Clocks package's art (a clock on brass gears, not any one clock level) is drawn by `scripts/gen-wf-clocks-art.py` into `android/screensaver/art-src/wf-clocks-*.png`; run it first (in the container), then `python3 scripts/gen-screensaver-android-icons.py clocks` (it needs the system fonts for the banner name).
+**WF Crabs** (`org.worldfoundry.game.crabs`) has a standalone launcher and Dream. Its original crab drawing and titled banner live in `art-src/crabs-*.png`. Regenerate them with `python3 scripts/gen-screensaver-android-icons.py crabs` and run `task build-crabs-apk`. The build checks the launcher resources inside the APK.
+
+The [WF badge standard](../../docs/reference/android-brand-badge.md#adding-a-standalone-android-screensaver) applies to square and round icons, adaptive foregrounds and TV banners. Use `python3 scripts/gen-screensaver-android-icons.py` to regenerate all registered screensaver artwork. Keep the overlay off the Dream and preview renders.
+
+The WF Clocks package's art (a clock on brass gears, not any one clock level) is drawn by `scripts/gen-wf-clocks-art.py` into `android/screensaver/art-src/wf-clocks-*.png`; run it first (in the container), then `python3 scripts/gen-screensaver-android-icons.py clocks` (it needs the system fonts for the banner name).
 
 All three Dreams ship as Release builds ([measurements](../../docs/diagnostics/dream-release-2026-11-09/README.md)). The release build type is signed with the debug keystore, like the game app's, so it installs by sideload.
 

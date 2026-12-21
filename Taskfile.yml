@@ -2067,6 +2067,12 @@ tasks:
     cmds:
       - bash wflevels/crabs/build.sh
 
+  build-crabs-apk:
+    desc: "Build the standalone WF Crabs Android TV app and Dream with Tour enabled"
+    deps: [build-crabs, vendor-unpack-archives]
+    cmds:
+      - bash wflevels/crabs/android.sh
+
   crabs:
     desc: "Build and play Crabs with the desktop engine"
     deps: [build-crabs, ensure-build]

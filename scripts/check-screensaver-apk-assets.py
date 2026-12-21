@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Verify an APK packages the current bundle and roster bytes, with its level bundles stored.
 
-    check-screensaver-apk-assets.py FLAVOR APK     # bytes, roster, loading art, stored bundles, fresh levels
+    check-screensaver-apk-assets.py FLAVOR APK     # launcher badges, bytes, roster, loading art, stored bundles, fresh levels
     check-screensaver-apk-assets.py --audit [APK|DIR ...]
         # storage only, for every APK given or found (default: ~/tmp/wf-apk-frozen and the
         # Gradle outputs under android/*/build/outputs/apk); exits 1 if any .iff is deflated
@@ -50,6 +50,8 @@ ASSETS = {
     "advent": {"assets/cd.iff": "android/screensaver/build/advent-assets/cd.iff",
                "assets/menu-cd.iff": "android/screensaver/build/advent-assets/menu-cd.iff",
                "assets/wf_args.txt": "android/screensaver/build/advent-assets/wf_args.txt"},
+    "crabs": {"assets/cd.iff": "android/screensaver/build/crabs-assets/cd.iff",
+              "assets/levels.manifest": "android/screensaver/src/crabs/assets/levels.manifest"},
     "seahorse": {"assets/cd.iff": "wflevels/seahorse-screensaver-cd.iff"},
     "planted": {"assets/cd.iff": "wflevels/planted-screensaver-cd.iff",
                 "assets/planted-settings.json": "android/screensaver/src/planted/assets/planted-settings.json"},
@@ -196,6 +198,10 @@ def main() -> None:
     parser.add_argument("apk", type=Path)
     args = parser.parse_args()
     verify(args.apk, args.flavor)
+    if args.flavor != "advent":  # Advent uses a separate, single-density drawable set.
+        from screensaver_brand import verify_launcher
+        verify_launcher(args.apk, args.flavor)
+        print(f"verified {args.flavor} launcher manifest, adaptive layers and WF badges")
     print(f"verified {args.flavor} APK bundle, roster and loading art ({len(ASSETS[args.flavor])} entries), "
           f"level bundles stored: {args.apk}")
 

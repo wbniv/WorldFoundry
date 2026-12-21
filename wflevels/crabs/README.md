@@ -1,5 +1,11 @@
 # Crabs
 
+The standalone launcher uses the [shared WF badge](../../docs/reference/android-brand-badge.md#adding-a-standalone-android-screensaver).
+After changing either clean image in `android/screensaver/art-src/crabs-*.png`,
+run `python3 scripts/gen-screensaver-android-icons.py crabs`, then rebuild the APK.
+The build checks the TV banner, adaptive foregrounds, square and round icons.
+Aquarium keeps its own launcher artwork.
+
 Run `task crabs` from the repository root. The level opens on a cutaway
 shore with 15 crabs. **Tour** starts wide, moves in on the fiddler’s wave,
 tracks the blue crab’s paddle stroke and follows the decorator’s sprig
