@@ -2089,6 +2089,8 @@ The `Actor::reset()` / `_InitTools()` pattern:
 
 ## Combining shapes, joints and waves
 
+For articulated characters start with [Rigging a character with POSE](howto/pose-rigging.md). Prove the hinge direction with a signed pulse in the exported bind frame at four actor headings before authoring a cycle.
+
 Set `wf_pose` on a mesh object to export an Armature modifier, point-domain `wf_wave_offset` vectors, or both. Add `morph_*` shape keys for an optional first stage. Submit the complete pose through `deform-block` kind 8. The engine starts at rest, applies shape changes, blends joint rotations and finally adds a travelling wave. Author bounds for the complete motion.
 
 See [the channel table and working ray](plans/2026-12-21-unified-animation.md) for bone order, neutral values, the wave delay attribute and test commands. A shape-only mesh still uses kind 7.

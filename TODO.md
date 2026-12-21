@@ -2,6 +2,33 @@
 
 ## Open
 
+- [ ] **Upgrade articulated performers with [POSE](docs/howto/pose-rigging.md).** See the [illustrated candidate catalog](docs/investigations/2026-12-21-pose-candidates.html). Verify bind axes, isolated joint pulses and contacts before converting each group.
+  - [ ] **First · Shackleton Shift** — Two EVA walkers. Replace six independently placed parts with two posed suits. Test the knee plane, planted boots and turns first.
+  - [ ] **First · Yak gait study** — Yak gait test animal. Use the ground stripes to measure hoof slip and check the four-beat sequence before changing the caravan.
+  - [ ] **First · Cloudgate Gompa** — Caravan yaks. Keep the existing path and coats. Let knees and hocks flex independently as the fore and hind hooves meet the slope.
+  - [ ] **First · Cloudgate Gompa** — Dancers, drummer and cymbalist. Retain shared geometry and costume colours. Let bent elbows carry wrists and test stick and cymbal contacts at the beat.
+  - [ ] **First · Blue Shrimp** — Legs, tail and feelers. The two leg banks currently swing as groups. Stagger individual contacts and curl the tail through a dart while the shell stays rigid.
+  - [ ] **First · The Midnight Painters** — Four painters. Replace separately positioned legs. Drive steps and shoulders together, keeping hands on the canvas as the four edges meet.
+  - [ ] **First · Pier Boogie** — Pier keepers. Arm and leg actors already have clear pivots. Make a compact angular rig that preserves the block shapes and carries the baton.
+  - [ ] **Next · Lantern Bridge** — Dragon carriers and pearl bearer. Keep the route and segment spacing. Match shoulder height to pole lift, then verify both hands stay on each pole around bends.
+  - [ ] **Next · Lantern Bridge** — Procession dragon. Test a short spine against the current independent segments. Keep the original path samples as targets and reject the change if pole alignment suffers.
+  - [ ] **Next · Yule Lads' Cove** — Thirteen Yule Lads. Scale a shared skeleton to the different leg lengths. Give each lad a distinct reach while checking door clearance with props.
+  - [ ] **Next · Winter on the Ice** — Skaters and walkers. Separate skating push, glide and recovery from walking. Keep the blade on the ice and let stick players balance through the shoulders.
+  - [ ] **Next · Winter on the Ice** — Flying dragon. Test shoulder, wing fold and tail joints against the sampled poses. Retain shape changes where the membrane flexes.
+  - [ ] **Next · Færy Garden** — Flying residents. Blend wingbeats into landing and a reaching pose. Check the collector’s handoff against the separate tool and light paths.
+  - [ ] **Next · Seahorse Grid** — 24 seahorses. Pilot a curling tail chain and independently beating fins. The grid exposes phase leakage and lets us measure the cost at 24 instances.
+  - [ ] **Next · Planted Tank** — Seahorses. Reuse the grid trial in the source models. Check that the tail can coil among stems without disturbing the head or fins.
+  - [ ] **Next · Bamboo Tipper and Pond** — Koi. Bend the spine behind the head so the tail follows the turn instead of rotating the whole silhouette around the pond.
+  - [ ] **Next · Cuckoo Village** — Four balcony performers. Use a few hard-weight joints for elbow and wrist accents. Keep the characteristic carved-toy timing and the reversed Bavaria show.
+  - [ ] **Next · Dutch Cuckoo Village** — Clock figures. Reuse the Alpine performer work where the shared figure cues apply. Recheck local timing and clearance at the crossing.
+  - [ ] **Pilot · Moon Site 01** — EVA player. Adapt the suit to player velocity and terrain. Establish this model’s own forward axis and preserve the movement hull.
+  - [ ] **Pilot · Filesys** — EVA player. Test start, stop and turning on navigation input with the inherited Moon model. Check that visible boots track actual displacement.
+  - [ ] **Pilot · Filelight** — EVA player. Reuse the Filesys binding and measure foot placement on curved routes. Check player visibility before enabling pose work.
+  - [ ] **Pilot · Treemap** — EVA player. Check abrupt reversals and short movements between blocks with the shared suit. Preserve the player footprint.
+  - [ ] **Pilot · Dome** — EVA player. Only pursue for views that show the suit. Separate a look turn from a step and skip hidden animation.
+  - [ ] **Pilot · Lionfish** — Jaw and fin rays. Compare one feeding strike with the specialised rig. Require mouth contact and fin spread parity before replacing anything.
+  - [ ] **Pilot · Sea Stars** — One brittle star arm. Test one chain for curl fidelity. Five arms at 16 joints each exceed the 30-bone limit. Retain the existing full animal unless a smaller rig matches it.
+
 - [ ] **Explore smoother circles and curves with fewer polygons.** Keep the [baseline Utah teapot ladder](docs/plans/2026-10-31-baseline-utah-teapots.md) as the reference. Add one row per shader with the same eight input face counts aligned by column.
   - [ ] **Surface shading.** Compare Gouraud and Phong shading. With geometry fixed, test analytic normals from the teapot’s 32 Bézier patches and normal mapping.
   - [ ] **Silhouettes.** Compare [curved PN triangles](https://www.cs.jhu.edu/~misha/ReadingSeminar/Papers/Vlachos01.pdf) and adaptive Bézier tessellation on the body, handle and spout. Record both input and rendered triangle counts. Test ray marching a signed distance field (SDF) as a separate reference.

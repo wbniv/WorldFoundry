@@ -23,6 +23,8 @@ Packaging, settings plumbing and device testing are not repeated here: follow th
 
 ## The cast
 
+Use [POSE](pose-rigging.md) for connected limbs. Record the forward and up axes, bone roll, pivot and expected tip displacement. Verify one signed joint pulse at four headings before building the choreography.
+
 Will, 2026‑12‑01: one of the most important things is a collection of people or things that can parade on the interval, usually hourly, as well as a cuckoo or other animal.
 
 | # | Standard |

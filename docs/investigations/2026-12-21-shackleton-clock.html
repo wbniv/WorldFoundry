@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shackleton Shift · 50 lunar clocks</title>
+<style>
+*{box-sizing:border-box}body{background:#0c121a;color:#e6eef5;margin:auto;padding:4vw;max-width:1700px;font:16px/1.5 system-ui}header{max-width:800px}b,a,small{color:#78e3d2}h1{font-size:clamp(36px,5.6vw,80px);letter-spacing:-.05em;line-height:1;margin:20px 0}p{color:#afc0d1}nav{display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:15px 0;position:sticky;top:0;background:#0c121af5;z-index:1}button,select,input{font:inherit;background:#1b2938;color:white;border:1px solid #40566f;border-radius:9px;padding:7px;cursor:pointer;color-scheme:dark}button[aria-pressed=true]{background:#83e6d3;color:#091624}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(295px,100%),1fr));gap:16px}article{border:1px solid #2a3948;background:#121e2c;border-radius:16px;overflow:hidden}svg{width:100%;display:block;background:radial-gradient(ellipse at 50% 70%,#263a50,#0a1019 78%)}section{padding:18px}h2{font-size:21px;margin:5px 0 0}section p{font-size:15px;margin:6px 0}article button{float:right;margin-left:8px}main.far{grid-template-columns:repeat(auto-fit,minmax(155px,1fr))}.far p,.far small{display:none}.far h2{font-size:15px}.far section{padding:8px}output{margin-left:auto;color:#90b3ce}svg text{font-family:monospace;font-weight:bold;text-anchor:middle;dominant-baseline:central}summary{cursor:pointer}article[hidden]{display:none}
+</style>
+<header><b>SHACKLETON SHIFT　/　DESIGN STUDY　 01–50</b><h1>Time at the lunar pole</h1>
+<p>Ten ways to tell time, each with five different instrument housings. Set a common local time, try the distant view and pin the designs you want to compare. These are interactive front elevations for the existing 3.48 m clock above the airlock.</p>
+<details><summary>Design notes and shortlist</summary><p>Start with <b>02 Docking lock</b> for a direct replacement using the existing hand actors, <b>11 Eclipse</b> for a floating hour ring, and <b>36 Rangefinder</b> for a digital readout visible across the base. The warm mark tracks hours, the cool mark tracks minutes. Displays with numbers use 24-hour time unless labelled as a 12-hour dial.</p><p>Use opaque, prelit panels at distinct depths. Check silhouettes in the opening approach, at dusk and above the doors on both TVs. Keep the current numeral options for analog designs. Test alternate readouts as prototypes before changing any settings. The gallery uses vector drawings, with no assumption of runtime glow or new engine support.</p>
+<a href="../diagnostics/shackleton-shift-2026-12-20/FullFront.png">Current clock approach</a></details></header>
+<nav><label>Time <input id="time" type="time" value="10:08"></label><select id="family" aria-label="Instrument family"><option value="-1">All families</option></select><button id="far" aria-pressed="false">Distant view</button><button id="only" aria-pressed="false">Pinned only</button><output></output></nav>
+<main></main>
+<script>
+const families=[
+['Docking arms','A short hour blade and a long minute needle meet at the coupling.','Axial spindle|Docking lock|Vector plate|Survey truss|Compass rose'],
+['Orbital markers','Locate the hour on the inner orbit and the minute on the outer track.','Twin satellites|Orbital dock|Polar relay|Tracking station|Beacon array'],
+['Eclipse arcs','Both arcs start at noon. The inner arc shows hours and the outer arc minutes.','Eclipse|Penumbra|Shadow gate|Occultation|Corona'],
+['Split instruments','Read hours on the left dial and minutes on the right.','Binocular|Air tanks|Twin pods|Flight deck|Stereo radar'],
+['Countdown scales','Read the two vertical scales from bottom to top. The centre confirms the time.','Fuel gauge|Cryostat|Launch rails|Pressure cell|Lift shaft'],
+['Telemetry','The upper strip counts hours since midnight. The lower strip counts minutes.','Mission log|Relay bank|Tape drive|Control desk|Memory core'],
+['Solar sectors','Count the filled hour sectors from twelve and read minutes at the centre.','Heliostat|Iris gate|Petal array|Sun shield|Reactor crown'],
+['Digital console','Large digits carry the time. A perimeter pip marks the minute.','Rangefinder|Habitat hatch|Call sign|Landing strip|Quartz pod'],
+['Navigation tape','Two moving tapes slide behind fixed pointers. Read the centred hour and minute.','Transit|Altitude lock|Star chart|Approach vector|Meridian'],
+['Lunar horizon','A rising arc tracks the 24-hour day. A lower track marks minutes.','Earthrise|Crater rim|Terminator|Observation port|Polar dawn']]
+const mounts=['Circular flange with four captive bolts','Hexagonal hatch with paired latch plates','Clipped square with corner fiducials','Wide console with side rails','Radial array of twelve cooling fins']
+const main=document.querySelector('main'),family=document.querySelector('select'),time=document.querySelector('input'),pins=new Set()
+const gold='#ffb65c',ice='#8ef6ff',white='#edf6ff',grey='#57718d',bg='#071421',rim='#23394c'
+const rot=(d,s)=>'<g transform="rotate('+d+')">'+s+'</g>'
+const pos=(x,y,s)=>'<g transform="translate('+x+' '+y+')">'+s+'</g>'
+const circle=(r,c,w=1,f='none')=>'<circle r="'+r+'" stroke="'+c+'" stroke-width="'+w+'" fill="'+f+'"/>'
+const rect=(x,y,w,h,c,r=1)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'"/>'
+const txt=(x,y,s,c,z)=>'<text x="'+x+'" y="'+y+'" font-size="'+z+'" fill="'+c+'">'+s+'</text>'
+const path=(d,c,w=1,f='none')=>'<path d="'+d+'" stroke="'+c+'" stroke-width="'+w+'" fill="'+f+'"/>'
+const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
+const ticks=(n,r,l,c)=>repeat(n,i=>rot(i*360/n,rect(-1,-r,2,l,c)))
+const arc=(r,a,c,w)=>rot(-90,'<circle r="'+r+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" pathLength="360" stroke-dasharray="'+a+' 360"/>')
+const dot=(r,d,c,z)=>rot(d,pos(0,-r,circle(z,bg,1.5,c)))
+const pad=n=>String(n).padStart(2,'0')
+function mount(j){
+ let s=''
+ if(j===0)s=circle(99,grey,2,rim)+circle(90,bg,3,bg)+repeat(4,i=>rot(45+i*90,pos(0,-95,circle(2,grey,1,bg))))
+ if(j===1)s=path('M-55 -98H55L112 0 55 98H-55L-112 0Z',grey,3,bg)+repeat(2,i=>rot(i*180,rect(-33,-102,66,8,rim)+rect(-17,-100,34,3,ice)))
+ if(j===2)s=path('M-75 -94H75L94 -75V75L75 94H-75L-94 75V-75Z',grey,3,bg)+repeat(4,i=>rot(i*90,path('M-83 -58V-70L-70 -83H-58',ice,2)))
+ if(j===3)s=rect(-123,-88,246,176,rim,19)+rect(-105,-85,210,170,bg,13)+repeat(2,i=>rot(i*180,rect(111,-60,6,120,grey)+rect(111,-22,6,44,gold)))
+ if(j===4)s=repeat(12,i=>rot(i*30,rect(-12,-105,24,30,grey,4)+rect(-7,-102,14,21,rim)))+circle(90,rim,4,bg)
+ return s
+}
+function render(k,H,M){
+ const a=30*(H%12)+M/2,m=6*M,j=k%5,i=Math.floor(k/5),stamp=pad(H)+':'+pad(M)
+ let s=mount(j),f=''
+ if(i<3||i===7)f+=ticks(60,82,3,grey)+ticks(12,82,9,white)
+ if(i===0){
+ f+=circle(67,rim)+repeat(4,n=>pos(56*Math.sin(n*Math.PI/2),-56*Math.cos(n*Math.PI/2),txt(0,0,n*3||12,white,12)))
+ f+=rot(a,path(['M-5 7V-39L0 -48 5 -39V7Z','M0 -52L7 -29 3 7H-3L-7 -29Z','M-6 6V-46H6V6Z','M-6 8L0 -48 6 8Z','M0 -49L8 -25 0 5 -8 -25Z'][j],gold,1,gold))+rot(m,rect(-2,-70,4,82,ice)+rect(-4,-72,8,6,white))+circle(6,white,2,bg)}
+ if(i===1)f+=circle(65,grey)+circle(42,grey)+ticks(12,46,6,grey)+dot(42,a,gold,8)+dot(65,m,ice,5)+txt(0,0,stamp,white,15)
+ if(i===2)f+=circle(62,rim,8)+circle(44,rim,12)+arc(62,m,ice,8)+arc(44,a,gold,12)+dot(44,a,white,4)+dot(62,m,white,3)+txt(0,0,stamp,white,15)
+ if(i===3)f+=repeat(2,n=>pos(n?42:-42,0,circle(39,grey,2)+ticks(12,35,5,white)+rot(n?m:a,rect(-2,-28,4,29,n?ice:gold))+circle(4,white)+txt(0,54,n?pad(M):pad(H%12||12),n?ice:gold,18)+txt(0,-54,n?'MIN':'12H',grey,11)))
+ if(i===4)f+=repeat(2,n=>pos(n?55:-55,0,rect(-7,-53,14,106,rim)+repeat(20,t=>rect(-6,48-5*t,12,4,t<(n?M/3:H*20/24)?(n?ice:gold):grey))+txt(0,-65,n?'60':'24',white,11)+txt(0,65,'0',grey,11)))+txt(0,-22,pad(H),gold,39)+txt(0,22,pad(M),ice,39)
+ if(i===5)f+=txt(0,0,stamp,white,38)+repeat(24,t=>rect(-72+6*t,-48,4,t%6?12:19,t<H?gold:rim))+repeat(60,t=>rect(-75+2.5*t,34,1.8,t%5?9:16,t<M?ice:rim))
+ if(i===6)f+=repeat(12,t=>rot(30*t,path('M-6 -43L-13 -78H13L6 -43Z',bg,2,t<(H%12||12)?gold:rim)))+circle(35,grey)+txt(0,-5,pad(M),ice,33)+txt(0,17,'MIN',white,9)
+ if(i===7)f+=rect(-65,-24,130,48,rim,6)+txt(0,0,stamp,white,39)+dot(77,m,ice,5)+txt(0,39,'LOCAL',gold,10)
+ if(i===8)f+=repeat(2,n=>pos(0,n?27:-27,rect(-74,-20,148,40,rim,5)+rect(-23,-19,46,38,bg)+repeat(3,t=>txt((t-1)*48,0,pad(((n?M:H)+t-1+(n?60:24))%(n?60:24)),t===1?(n?ice:gold):grey,t===1?30:16))+path('M-6 -20H6L0 -14Z',white,1,white)+txt(0,n?34:-34,n?'MIN':'HOUR',white,9)))
+ if(i===9)f+=pos(0,9,rot(-180,arc(67,180,grey,2))+rot(-90+(H+M/60)*7.5,pos(0,-67,circle(8,gold,1,gold)))+path('M-74 0H74',grey,2)+txt(0,-24,stamp,white,27)+rect(-60,25,120,4,rim)+rect(-60,25,2*M,4,ice)+txt(0,44,'0      MIN      60',ice,10))
+ return '<svg viewBox="-146 -116 292 232" role="img" aria-label="'+families[i][2].split('|')[j]+' at '+stamp+'">'+s+'<g transform="scale('+(j===3?.93:1)+')">'+f+'</g></svg>'
+}
+families.forEach(([name,desc,names],i)=>{
+ family.add(new Option(name,i))
+ names.split('|').forEach((title,j)=>{
+ const k=i*5+j,card=document.createElement('article')
+ card.innerHTML='<div></div><section><button aria-pressed="false" aria-label="Pin '+title+'">☆</button><small>'+name.toUpperCase()+'</small><h2>'+pad(k+1)+'　'+title+'</h2><p>'+desc+' '+mounts[j]+'.</p></section>'
+ card.querySelector('button').onclick=function(){if(pins.has(k))pins.delete(k);else pins.add(k);this.setAttribute('aria-pressed',pins.has(k));this.textContent=pins.has(k)?'★':'☆';update()}
+ main.appendChild(card)
+ })})
+function update(){
+ let n=0,[h,m]=(time.value||'10:08').split(':').map(Number)
+ Array.from(main.children).forEach((c,k)=>{c.hidden=(family.value!=-1&&Math.floor(k/5)!=family.value)||(only.getAttribute('aria-pressed')==='true'&&!pins.has(k));if(!c.hidden){c.firstChild.innerHTML=render(k,h,m);n++}})
+ document.querySelector('output').value=n+' shown · '+pins.size+' pinned'
+}
+const only=document.querySelector('#only'),far=document.querySelector('#far')
+for(let b of [only,far])b.onclick=()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');main.classList.toggle('far',far.getAttribute('aria-pressed')==='true');update()}
+time.oninput=family.onchange=update;update()
+</script></html>

@@ -57,6 +57,9 @@ drawing and 3D mockup reads it.
 
 ## The cast
 
+- [ ] Choose rigid pivots or [POSE](../pose-rigging.md) per performer. Record forward, up, hinge, bind roll and expected tip direction.
+- [ ] Verify neutral, signed joint pulses, opposite-side isolation and four headings on export. For walkers measure planted-foot drift through a turnaround.
+
 A table: each performer, its role, its resting bay, its pivots (arms, head, instrument), its return route. At least
 four distinct performers unless the plan has an exceptionally clever or comical reason (HOWTO C1). Plus the hour
 animal, its hatch and its doors. **Prefer a bird** (it is a cuckoo clock); any other animal needs a very clever or

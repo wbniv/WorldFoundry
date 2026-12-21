@@ -1,5 +1,7 @@
 # Shackleton Shift
 
+[Proposed astronaut walk replacement](../../docs/plans/2026-12-21-shackleton-astronaut-rig.md) · Two independently posed suits.
+
 Clock 22 in [3D Clocks](../clocks-menu.manifest). This is an imaginary working base near the lunar south pole. The [design and references](../../docs/plans/2026-12-20-shackleton-shift-cuckoo-village.md) inform the equipment silhouettes and layout. The terrain, illumination cycle and vehicles are artistic approximations. The dial shows the device's local time.
 
 ## Build and review

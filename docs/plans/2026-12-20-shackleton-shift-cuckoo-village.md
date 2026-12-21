@@ -1,5 +1,7 @@
 # Shackleton Shift
 
+[Proposed astronaut walk replacement](2026-12-21-shackleton-astronaut-rig.md) · Two independently posed suits.
+
 **Moon Base Village · 20 December 2026 · Clock 22 in 3D Clocks**
 
 [Open the interactive review](2026-12-20-shackleton-shift-cuckoo-village/concept.html) · [Previous Moon Colony study](2026-12-01-moon-colony-cuckoo-village.md) · [Village HOWTO](../howto/cuckoo-clock-village.md)
