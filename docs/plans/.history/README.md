@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-23](https://github.com/wbniv/WorldFoundry/commit/b61f19085) | Document grounded shader and Sea Stars Cast1 results across renderer and level guides |
 | [2026-12-23](https://github.com/wbniv/WorldFoundry/commit/69c06ca7b) | Add four textured Walden duck models and their plumage atlas |
 | [2026-12-23](https://github.com/wbniv/WorldFoundry/commit/5b6fbc671) | File the Walden ducks study under Docs and keep its four deferrals |
 | [2026-12-23](https://github.com/wbniv/WorldFoundry/commit/b949227dc) | Add the Walden ducks study and its A3 poster |
@@ -192,6 +193,10 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+b61f19085	author	Will Norris
+b61f19085	added	5
+b61f19085	deleted	5
+b61f19085	files	1
 69c06ca7b	author	Will Norris
 69c06ca7b	added	1
 69c06ca7b	deleted	0

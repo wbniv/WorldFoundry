@@ -55,6 +55,8 @@ def main():
         tab = browser.new_page()
         for kind in ducks.ORDER:
             painted, covered = bleed(side_view(tab, kind))
+            leg = Image.new("RGB", (ducks.SWATCH, ducks.SWATCH), art.PAL[kind][8])
+            painted.paste(leg, (0, ducks.MASTER[1] - ducks.SWATCH))
             painted.save(OUT / f"{kind}.png")
             x, y = ducks.cell(kind)
             atlas.paste(painted.resize(ducks.CELL, Image.LANCZOS), (x, y))

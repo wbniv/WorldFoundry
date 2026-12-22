@@ -1,86 +1,573 @@
-[
-  {
-    "kind": "black",
-    "vertices": 282,
-    "triangles": 532,
-    "length_m": 0.56,
-    "width_m": 0.144,
-    "height_m": 0.294,
-    "draught_m": 0.048,
-    "pivots_m": {
-      "neck": [
-        0.114,
-        0,
-        0.092
+{
+  "left": "+Y",
+  "right": "-Y",
+  "forward": "+X",
+  "up": "+Z",
+  "angles": "local X, Y, Z in turns",
+  "ducks": [
+    {
+      "kind": "black",
+      "object": "BlackDuck",
+      "vertices": 314,
+      "triangles": 572,
+      "length_m": 0.56,
+      "width_m": 0.144,
+      "height_m": 0.383,
+      "draught_m": 0.048,
+      "joints": [
+        "body",
+        "leg_l",
+        "foot_l",
+        "leg_r",
+        "foot_r",
+        "neck",
+        "neck2",
+        "head",
+        "tail"
       ],
-      "head": [
-        0.154,
-        0,
-        0.184
-      ]
-    }
-  },
-  {
-    "kind": "wood_m",
-    "vertices": 296,
-    "triangles": 556,
-    "length_m": 0.51,
-    "width_m": 0.13,
-    "height_m": 0.282,
-    "draught_m": 0.046,
-    "pivots_m": {
-      "neck": [
-        0.109,
-        0,
-        0.088
+      "mailboxes": 27,
+      "pivots_m": {
+        "body": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "leg_l": [
+          -0.0527,
+          0.0242,
+          -0.0264
+        ],
+        "foot_l": [
+          -0.0791,
+          0.0242,
+          -0.0835
+        ],
+        "leg_r": [
+          -0.0527,
+          -0.0242,
+          -0.0264
+        ],
+        "foot_r": [
+          -0.0791,
+          -0.0242,
+          -0.0835
+        ],
+        "neck": [
+          0.1186,
+          0.0,
+          0.0878
+        ],
+        "neck2": [
+          0.1427,
+          0.0,
+          0.1362
+        ],
+        "head": [
+          0.1559,
+          0.0,
+          0.1801
+        ],
+        "tail": [
+          -0.1889,
+          0.0,
+          0.0659
+        ]
+      },
+      "pulse": {
+        "body": {
+          "carries": 314,
+          "still": 0
+        },
+        "tail": {
+          "carries": 20,
+          "still": 294
+        },
+        "neck": {
+          "carries": 100,
+          "still": 206
+        },
+        "neck2": {
+          "carries": 92,
+          "still": 214
+        },
+        "head": {
+          "carries": 84,
+          "still": 222
+        },
+        "leg_l": {
+          "carries": 16,
+          "still": 298
+        },
+        "foot_l": {
+          "carries": 8,
+          "still": 306
+        },
+        "leg_r": {
+          "carries": 16,
+          "still": 298
+        },
+        "foot_r": {
+          "carries": 8,
+          "still": 306
+        }
+      },
+      "positive_turns": {
+        "head +0.05 turns on Y": {
+          "probe": "bill",
+          "moved_mm": [
+            -1.7,
+            0.0,
+            -41.5
+          ]
+        },
+        "tail +0.05 turns on Z": {
+          "probe": "tail tip",
+          "moved_mm": [
+            4.1,
+            -25.8,
+            0.0
+          ]
+        },
+        "leg_l +0.05 turns on Y": {
+          "probe": "left toe",
+          "moved_mm": [
+            -31.0,
+            0.0,
+            25.8
+          ]
+        },
+        "body +0.05 turns on Y": {
+          "probe": "bill",
+          "moved_mm": [
+            46.3,
+            0.0,
+            -98.5
+          ]
+        }
+      }
+    },
+    {
+      "kind": "wood_m",
+      "object": "WoodDuckDrake",
+      "vertices": 328,
+      "triangles": 596,
+      "length_m": 0.51,
+      "width_m": 0.13,
+      "height_m": 0.367,
+      "draught_m": 0.046,
+      "joints": [
+        "body",
+        "leg_l",
+        "foot_l",
+        "leg_r",
+        "foot_r",
+        "neck",
+        "neck2",
+        "head",
+        "tail"
       ],
-      "head": [
-        0.147,
-        0,
-        0.177
-      ]
-    }
-  },
-  {
-    "kind": "wood_f",
-    "vertices": 296,
-    "triangles": 556,
-    "length_m": 0.48,
-    "width_m": 0.122,
-    "height_m": 0.265,
-    "draught_m": 0.043,
-    "pivots_m": {
-      "neck": [
-        0.103,
-        0,
-        0.083
+      "mailboxes": 27,
+      "pivots_m": {
+        "body": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "leg_l": [
+          -0.0505,
+          0.0232,
+          -0.0253
+        ],
+        "foot_l": [
+          -0.0758,
+          0.0232,
+          -0.08
+        ],
+        "leg_r": [
+          -0.0505,
+          -0.0232,
+          -0.0253
+        ],
+        "foot_r": [
+          -0.0758,
+          -0.0232,
+          -0.08
+        ],
+        "neck": [
+          0.1137,
+          0.0,
+          0.0842
+        ],
+        "neck2": [
+          0.1368,
+          0.0,
+          0.1305
+        ],
+        "head": [
+          0.1495,
+          0.0,
+          0.1726
+        ],
+        "tail": [
+          -0.1811,
+          0.0,
+          0.0632
+        ]
+      },
+      "pulse": {
+        "body": {
+          "carries": 328,
+          "still": 0
+        },
+        "tail": {
+          "carries": 20,
+          "still": 308
+        },
+        "neck": {
+          "carries": 114,
+          "still": 206
+        },
+        "neck2": {
+          "carries": 106,
+          "still": 214
+        },
+        "head": {
+          "carries": 98,
+          "still": 222
+        },
+        "leg_l": {
+          "carries": 16,
+          "still": 312
+        },
+        "foot_l": {
+          "carries": 8,
+          "still": 320
+        },
+        "leg_r": {
+          "carries": 16,
+          "still": 312
+        },
+        "foot_r": {
+          "carries": 8,
+          "still": 320
+        }
+      },
+      "positive_turns": {
+        "head +0.05 turns on Y": {
+          "probe": "bill",
+          "moved_mm": [
+            -0.6,
+            0.0,
+            -31.4
+          ]
+        },
+        "tail +0.05 turns on Z": {
+          "probe": "tail tip",
+          "moved_mm": [
+            3.9,
+            -24.7,
+            0.0
+          ]
+        },
+        "leg_l +0.05 turns on Y": {
+          "probe": "left toe",
+          "moved_mm": [
+            -29.7,
+            0.0,
+            24.8
+          ]
+        },
+        "body +0.05 turns on Y": {
+          "probe": "bill",
+          "moved_mm": [
+            45.4,
+            0.0,
+            -86.0
+          ]
+        }
+      }
+    },
+    {
+      "kind": "wood_f",
+      "object": "WoodDuckHen",
+      "vertices": 328,
+      "triangles": 596,
+      "length_m": 0.48,
+      "width_m": 0.122,
+      "height_m": 0.346,
+      "draught_m": 0.043,
+      "joints": [
+        "body",
+        "leg_l",
+        "foot_l",
+        "leg_r",
+        "foot_r",
+        "neck",
+        "neck2",
+        "head",
+        "tail"
       ],
-      "head": [
-        0.139,
-        0,
-        0.166
-      ]
-    }
-  },
-  {
-    "kind": "merg",
-    "vertices": 296,
-    "triangles": 556,
-    "length_m": 0.66,
-    "width_m": 0.143,
-    "height_m": 0.343,
-    "draught_m": 0.056,
-    "pivots_m": {
-      "neck": [
-        0.133,
-        0,
-        0.107
+      "mailboxes": 27,
+      "pivots_m": {
+        "body": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "leg_l": [
+          -0.0476,
+          0.0218,
+          -0.0238
+        ],
+        "foot_l": [
+          -0.0713,
+          0.0218,
+          -0.0753
+        ],
+        "leg_r": [
+          -0.0476,
+          -0.0218,
+          -0.0238
+        ],
+        "foot_r": [
+          -0.0713,
+          -0.0218,
+          -0.0753
+        ],
+        "neck": [
+          0.107,
+          0.0,
+          0.0793
+        ],
+        "neck2": [
+          0.1288,
+          0.0,
+          0.1228
+        ],
+        "head": [
+          0.1407,
+          0.0,
+          0.1625
+        ],
+        "tail": [
+          -0.1704,
+          0.0,
+          0.0594
+        ]
+      },
+      "pulse": {
+        "body": {
+          "carries": 328,
+          "still": 0
+        },
+        "tail": {
+          "carries": 20,
+          "still": 308
+        },
+        "neck": {
+          "carries": 114,
+          "still": 206
+        },
+        "neck2": {
+          "carries": 106,
+          "still": 214
+        },
+        "head": {
+          "carries": 98,
+          "still": 222
+        },
+        "leg_l": {
+          "carries": 16,
+          "still": 312
+        },
+        "foot_l": {
+          "carries": 8,
+          "still": 320
+        },
+        "leg_r": {
+          "carries": 16,
+          "still": 312
+        },
+        "foot_r": {
+          "carries": 8,
+          "still": 320
+        }
+      },
+      "positive_turns": {
+        "head +0.05 turns on Y": {
+          "probe": "bill",
+          "moved_mm": [
+            -0.6,
+            0.0,
+            -29.6
+          ]
+        },
+        "tail +0.05 turns on Z": {
+          "probe": "tail tip",
+          "moved_mm": [
+            3.7,
+            -23.3,
+            0.0
+          ]
+        },
+        "leg_l +0.05 turns on Y": {
+          "probe": "left toe",
+          "moved_mm": [
+            -27.9,
+            0.0,
+            23.3
+          ]
+        },
+        "body +0.05 turns on Y": {
+          "probe": "bill",
+          "moved_mm": [
+            42.7,
+            0.0,
+            -81.0
+          ]
+        }
+      }
+    },
+    {
+      "kind": "merg",
+      "object": "MerganserDrake",
+      "vertices": 328,
+      "triangles": 596,
+      "length_m": 0.66,
+      "width_m": 0.143,
+      "height_m": 0.447,
+      "draught_m": 0.056,
+      "joints": [
+        "body",
+        "leg_l",
+        "foot_l",
+        "leg_r",
+        "foot_r",
+        "neck",
+        "neck2",
+        "head",
+        "tail"
       ],
-      "head": [
-        0.179,
-        0,
-        0.215
-      ]
+      "mailboxes": 27,
+      "pivots_m": {
+        "body": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "leg_l": [
+          -0.0614,
+          0.0281,
+          -0.0307
+        ],
+        "foot_l": [
+          -0.0921,
+          0.0281,
+          -0.0972
+        ],
+        "leg_r": [
+          -0.0614,
+          -0.0281,
+          -0.0307
+        ],
+        "foot_r": [
+          -0.0921,
+          -0.0281,
+          -0.0972
+        ],
+        "neck": [
+          0.1381,
+          0.0,
+          0.1023
+        ],
+        "neck2": [
+          0.1663,
+          0.0,
+          0.1586
+        ],
+        "head": [
+          0.1816,
+          0.0,
+          0.2098
+        ],
+        "tail": [
+          -0.22,
+          0.0,
+          0.0767
+        ]
+      },
+      "pulse": {
+        "body": {
+          "carries": 328,
+          "still": 0
+        },
+        "tail": {
+          "carries": 20,
+          "still": 308
+        },
+        "neck": {
+          "carries": 114,
+          "still": 206
+        },
+        "neck2": {
+          "carries": 106,
+          "still": 214
+        },
+        "head": {
+          "carries": 98,
+          "still": 222
+        },
+        "leg_l": {
+          "carries": 16,
+          "still": 312
+        },
+        "foot_l": {
+          "carries": 8,
+          "still": 320
+        },
+        "leg_r": {
+          "carries": 16,
+          "still": 312
+        },
+        "foot_r": {
+          "carries": 8,
+          "still": 320
+        }
+      },
+      "positive_turns": {
+        "head +0.05 turns on Y": {
+          "probe": "bill",
+          "moved_mm": [
+            -4.7,
+            0.0,
+            -50.3
+          ]
+        },
+        "tail +0.05 turns on Z": {
+          "probe": "tail tip",
+          "moved_mm": [
+            4.8,
+            -30.0,
+            0.0
+          ]
+        },
+        "leg_l +0.05 turns on Y": {
+          "probe": "left toe",
+          "moved_mm": [
+            -36.1,
+            0.0,
+            30.1
+          ]
+        },
+        "body +0.05 turns on Y": {
+          "probe": "bill",
+          "moved_mm": [
+            51.2,
+            0.0,
+            -116.7
+          ]
+        }
+      }
     }
-  }
-]
+  ]
+}

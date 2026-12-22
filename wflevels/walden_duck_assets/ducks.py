@@ -35,6 +35,10 @@ CELL = (512, 256)  # one duck in the packed atlas
 MASTER = (1024, 512)  # one duck on its own
 ATLAS = (1024, 512)
 ORDER = ["black", "wood_m", "wood_f", "merg"]
+# The legs and feet take one flat colour from a square in the bottom left corner of the bird's cell,
+# where no part of the side view is ever sampled. Its size is in MASTER pixels.
+SWATCH = 64
+LEG_PAINT = (FRAME[0] + SWATCH / 2 * FRAME[2] / MASTER[0], FRAME[1] + FRAME[3] - SWATCH / 2 * FRAME[2] / MASTER[0])
 
 
 def cell(kind):

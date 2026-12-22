@@ -15,9 +15,10 @@ VIEWS = [
     ("side", "Side, no water. Blender render of the built meshes, Cycles."),
     ("quarter", "Three-quarter, afloat on a plane at z = 0."),
     ("top", "From above, afloat."),
+    ("rig", "The rig at work: a different pose for each duck. Red marks the nine hinges."),
     ("front", "Head-on, no water."),
 ]
-COLUMNS = [("", 0), ("length", 300), ("width", 410), ("height", 520), ("draught", 630), ("vertices", 750), ("triangles", 860)]
+COLUMNS = [("", 0), ("length", 290), ("width", 390), ("height", 490), ("draught", 590), ("vertices", 700), ("triangles", 800), ("joints", 910)]
 
 
 def font(style, size):
@@ -26,9 +27,12 @@ def font(style, size):
 
 
 def main():
-    models = json.loads((HERE / "models.json").read_text())
+    models = json.loads((HERE / "models.json").read_text())["ducks"]
+    hinges = Image.open(REVIEW / "rig-hinges.png").convert("RGBA")
+    posed = Image.open(REVIEW / "rig.png").convert("RGBA")
+    Image.alpha_composite(posed, hinges).convert("RGB").save(REVIEW / "rig-marked.png")
     width, pad, bar = 1800, 36, 44
-    pictures = [(Image.open(REVIEW / f"{name}.png").convert("RGB"), text) for name, text in VIEWS]
+    pictures = [(Image.open(REVIEW / (f"{name}.png" if name != "rig" else "rig-marked.png")).convert("RGB"), text) for name, text in VIEWS]
     atlas = Image.open(HERE / "walden-ducks-atlas.png").convert("RGB").resize((768, 384), Image.LANCZOS)
     height = 96 + sum(p.height + bar for p, _ in pictures) + atlas.height + 2 * pad + 30
     sheet = Image.new("RGB", (width + 2 * pad, height), PAPER)
@@ -50,10 +54,10 @@ def main():
     for i, m in enumerate(models):
         row = y + 84 + i * 38
         cells = [NAMES[m["kind"]], f"{m['length_m'] * 100:.0f} cm", f"{m['width_m'] * 100:.1f} cm", f"{m['height_m'] * 100:.1f} cm"]
-        cells += [f"{m['draught_m'] * 100:.1f} cm", str(m["vertices"]), str(m["triangles"])]
+        cells += [f"{m['draught_m'] * 100:.1f} cm", str(m["vertices"]), str(m["triangles"]), str(len(m["joints"]))]
         for (label, dx), text in zip(COLUMNS, cells):
             draw.text((x + dx, row), text, INK, font("Regular" if dx else "SemiBold", 21))
-    last = "Each faces +X with its waterline at z = 0. No feet, no rig, not yet run in the engine."
+    last = "Each faces +X, left is +Y, waterline at z = 0. POSE rig, 27 mailboxes. Not yet run in the engine."
     draw.text((x, y + 84 + len(models) * 38 + 20), last, MUTED, font("Medium", 18))
     # 256 colours: a third of the bytes, and the renders are flat enough not to show it
     sheet.quantize(256, dither=Image.Dither.FLOYDSTEINBERG).save(REVIEW / "sheet.png", optimize=True)

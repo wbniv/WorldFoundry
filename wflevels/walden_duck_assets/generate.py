@@ -1,8 +1,12 @@
-"""Build the four Walden ducks as textured meshes and render them for review.
+"""Build the four Walden ducks as textured, POSE-rigged meshes and render them for review.
 
-Run in the Blender container (see build.sh). Each duck faces +X, floats with its waterline at z = 0,
-is its real length in metres and carries vertex groups for a later rig. UV v counts from the top
-of the atlas, the World Foundry convention; the preview material flips it for Blender.
+Run in the Blender container (see build.sh). Each duck faces +X, floats with its waterline at z = 0
+and is its real length in metres. Its left is +Y and its right is -Y. UV v counts from the top of
+the atlas, the World Foundry convention; the preview material flips it for Blender.
+
+The skeleton follows docs/howto/pose-rigging.md: bind axes aligned with the object, every bone head
+at its hinge, one owner for each hard part and blended weights only along the neck. Each joint is
+pulsed both ways at build time and the build fails if a vertex moves that should not.
 """
 
 import json
@@ -13,16 +17,46 @@ from pathlib import Path
 
 import bmesh
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE))
+sys.path[:0] = [str(HERE), str(HERE.parents[1] / "wftools")]
 import ducks  # noqa: E402
 from ducks import art  # noqa: E402
+from wf_blender.pose_chunk import collect, joint_order  # noqa: E402
 
 ATLAS = json.loads((HERE / "atlas.json").read_text())
 REVIEW = HERE / "review"
 GAP = 0.78  # metres between ducks in the review row
+TURN = tau
+
+# Joint, parent, hinge in drawing units (x, y down, sideways toward the duck's left).
+JOINTS = [
+    ("body", None, (0, 0, 0)),
+    ("tail", "body", (-86, -30, 0)),
+    ("neck", "body", (54, -40, 0)),
+    ("neck2", "neck", (65, -62, 0)),
+    ("head", "neck2", (71, -82, 0)),
+    ("leg_l", "body", (-24, 12, 11)),
+    ("foot_l", "leg_l", (-36, 38, 11)),
+    ("leg_r", "body", (-24, 12, -11)),
+    ("foot_r", "leg_r", (-36, 38, -11)),
+]
+# The neck's centre line through the drawing's neck: x, y, half-depth, half-width, who carries the ring.
+NECK = [
+    (50, -32, 22, 12, {"body": 1}),
+    (58, -48, 19, 10.5, {"body": 0.35, "neck": 0.65}),
+    (65, -62, 18, 9.5, {"neck": 0.5, "neck2": 0.5}),
+    (70, -76, 17, 9, {"neck2": 0.6, "head": 0.4}),
+    (73, -88, 15, 9, {"head": 1}),
+]
+# One pose for each duck in the rig picture: joint, axis, turns.
+POSES = {
+    "black": [("neck", 1, 0.07), ("neck2", 1, 0.06), ("head", 1, 0.05), ("leg_l", 1, 0.10), ("leg_r", 1, -0.08)],
+    "wood_m": [("head", 2, 0.13), ("tail", 2, -0.07), ("foot_l", 1, -0.10)],
+    "wood_f": [("neck", 1, -0.05), ("head", 1, -0.04), ("tail", 1, -0.06), ("leg_r", 1, 0.11)],
+    "merg": [("body", 1, 0.11), ("neck", 1, 0.05), ("head", 1, 0.04), ("leg_l", 1, 0.12), ("leg_r", 1, 0.12)],
+}
 
 
 def flatten(d, steps=10):
@@ -60,10 +94,6 @@ def span(polygon, x):
     return (min(hits), max(hits)) if hits else None
 
 
-# The neck's centre line through the drawing's neck: x, y, half-depth, half-width. Both ends are buried.
-NECK_SPINE = [(50, -32, 22, 12), (58, -48, 19, 10.5), (65, -62, 18, 9.5), (70, -76, 17, 9), (73, -88, 15, 9)]
-
-
 class Builder:
     def __init__(self, kind):
         self.kind = kind
@@ -71,117 +101,222 @@ class Builder:
         ends = [p[0] for d in (art.TAIL, ducks.BILLS[kind]) for p in flatten(d)]
         self.scale = cm / 100 / (max(ends) - min(ends))  # tail tip to bill tip is the real length
         self.bm = bmesh.new()
-        self.uv = []
-        self.group = []
+        self.uv, self.owners = [], []
         c = ATLAS["cells"][kind]
         left, top, fw, _ = ATLAS["frame"]
         k = c["w"] / fw
         w, h = ATLAS["size"]
         self.to_uv = lambda x, y: ((c["x"] + (x - left) * k) / w, (c["y"] + (y - top) * k) / h)
 
-    def vertex(self, x, y, side, part):
-        v = self.bm.verts.new((x * self.scale, side * self.scale, -y * self.scale))
-        self.uv.append(self.to_uv(x, y))
-        self.group.append(part)
+    def place(self, x, y, side):
+        return Vector((x * self.scale, side * self.scale, -y * self.scale))
+
+    def vertex(self, x, y, side, owner, paint=None):
+        """A vertex carried by owner (a joint name, or weights by joint), textured from the side or from paint."""
+        v = self.bm.verts.new(self.place(x, y, side))
+        self.uv.append(self.to_uv(*(paint or (x, y))))
+        self.owners.append({owner: 1} if isinstance(owner, str) else owner)
         return v
 
-    def loft(self, part, d, width, stations, ring, squarer=1.0):
+    def skin(self, a, b):
+        for i in range(len(a)):
+            j = (i + 1) % len(a)
+            self.bm.faces.new((a[i], a[j], b[j], b[i]))
+
+    def loft(self, owner, d, width, stations, ring, squarer=1.0):
         """Inflate a side-view outline: an elliptical ring at each station, a single vertex at each end."""
         outline = flatten(d)
         xs = [p[0] for p in outline]
         lo, hi = min(xs), max(xs)
-        length = hi - lo
         rings = []
         for s in range(stations):
             t = 0.06 + 0.88 * s / (stations - 1)
-            x = lo + length * t
+            x = lo + (hi - lo) * t
             top, bottom = span(outline, x)
             centre, half = (top + bottom) / 2, (bottom - top) / 2
-            w = width(t)
             row = []
             for i in range(ring):
                 a = tau * i / ring
-                lateral = sin(a)
-                lateral = abs(lateral) ** squarer * (1 if lateral >= 0 else -1)
-                row.append(self.vertex(x, centre - half * cos(a), w * lateral, part))
+                lateral = abs(sin(a)) ** squarer * (1 if sin(a) >= 0 else -1)
+                row.append(self.vertex(x, centre - half * cos(a), width(t) * lateral, owner))
             rings.append(row)
         for a, b in zip(rings, rings[1:]):
-            for i in range(ring):
-                j = (i + 1) % ring
-                self.bm.faces.new((a[i], a[j], b[j], b[i]))
+            self.skin(a, b)
         for x, row in ((lo, rings[0]), (hi, rings[-1])):
             near = min(outline, key=lambda p: abs(p[0] - x))
-            tip = self.vertex(x, near[1], 0, part)
+            tip = self.vertex(x, near[1], 0, owner)
             for i in range(ring):
                 self.bm.faces.new((tip, row[i], row[(i + 1) % ring]))
 
-    def tube(self, part, spine, ring):
-        """Rings square to a centre line of (x, y, radius in the drawing plane, radius sideways). Open ends."""
+    def tube(self, spine, ring):
+        """Rings square to a centre line. Both ends stay open, buried in the body and the head."""
         rings = []
-        for i, (x, y, deep, wide) in enumerate(spine):
+        for i, (x, y, deep, wide, owner) in enumerate(spine):
             a, b = spine[max(i - 1, 0)], spine[min(i + 1, len(spine) - 1)]
             tx, ty = b[0] - a[0], b[1] - a[1]
             n = (tx * tx + ty * ty) ** 0.5
             nx, ny = -ty / n, tx / n
-            row = []
-            for k in range(ring):
-                a = tau * k / ring
-                row.append(self.vertex(x + deep * cos(a) * nx, y + deep * cos(a) * ny, wide * sin(a), part))
-            rings.append(row)
+            rings.append(
+                [self.vertex(x + deep * cos(tau * k / ring) * nx, y + deep * cos(tau * k / ring) * ny, wide * sin(tau * k / ring), owner) for k in range(ring)]
+            )
         for a, b in zip(rings, rings[1:]):
-            for i in range(ring):
-                j = (i + 1) % ring
-                self.bm.faces.new((a[i], a[j], b[j], b[i]))
+            self.skin(a, b)
+
+    def leg(self, side, name):
+        """A shank from a hip inside the hull to the ankle, and a webbed foot trailing from the ankle."""
+        paint = ducks.LEG_PAINT
+        hip, ankle = (-24, 12), (-36, 38)
+        r = 2.2
+        ends = []
+        for x, y in (hip, ankle):
+            ends.append([self.vertex(x + dx, y, side + ds, "leg_" + name, paint) for dx, ds in ((r, 0), (0, r), (-r, 0), (0, -r))])
+        self.skin(*ends)
+        owner = "foot_" + name
+        web = [(-36, 38, 0), (-55, 61, -10), (-62, 58, 0), (-55, 61, 10)]  # ankle, inner toe, middle toe, outer toe
+        top = [self.vertex(x, y, side + s, owner, paint) for x, y, s in web]
+        sole = [self.vertex(x + 0.9, y + 1.4, side + s, owner, paint) for x, y, s in web]
+        self.bm.faces.new(top)
+        self.bm.faces.new(sole[::-1])
+        self.skin(top, sole)
 
     def build(self):
         kind = self.kind
-        slim = kind == "merg"
         self.loft("tail", art.TAIL, lambda t: 3 + 9 * t, 3, 6)
         self.loft("body", art.BODY, lambda t: self.girth * sin(pi * t**0.8) ** 0.65, 12, 12, 0.85)
-        self.tube("neck", NECK_SPINE, 8)
+        hull = len(self.uv)
+        self.tube(NECK, 8)
         self.loft("head", art.HEAD, lambda t: 10.5 * sin(pi * t) ** 0.5, 6, 8)
-        bill = 2.4 if slim else 4.3 if kind.startswith("wood") else 5.6
+        bill = 2.4 if kind == "merg" else 4.3 if kind.startswith("wood") else 5.6
         self.loft("head", ducks.BILLS[kind], lambda t: bill * (1 - 0.2 * t), 4, 6)
         if kind in ducks.CRESTS:
             self.loft("head", ducks.CRESTS[kind], lambda t: 1.2 + 2.6 * t, 3, 4)
+        self.leg(11, "l")
+        self.leg(-11, "r")
         bmesh.ops.recalc_face_normals(self.bm, faces=self.bm.faces)
-        self.bm.verts.index_update()  # creation order, matching self.uv and self.group
+        self.bm.verts.index_update()  # creation order, matching self.uv and self.owners
         layer = self.bm.loops.layers.uv.new("UVMap")
         for face in self.bm.faces:
             face.smooth = True
             for loop in face.loops:
                 loop[layer].uv = self.uv[loop.vert.index]
-        names = ["body", "tail", "neck", "head"]
-        deform = self.bm.verts.layers.deform.verify()
-        for v in self.bm.verts:
-            v[deform][names.index(self.group[v.index])] = 1.0
-        c = ATLAS["cells"][self.kind]
+        c = ATLAS["cells"][kind]
         w, h = ATLAS["size"]
         for u, v in self.uv:
-            assert c["x"] / w <= u <= (c["x"] + c["w"]) / w and c["y"] / h <= v <= (c["y"] + c["h"]) / h, (self.kind, u, v)
+            assert c["x"] / w <= u <= (c["x"] + c["w"]) / w and c["y"] / h <= v <= (c["y"] + c["h"]) / h, (kind, u, v)
         mesh = bpy.data.meshes.new(self.name)
         triangles = sum(len(f.verts) - 2 for f in self.bm.faces)
         self.bm.to_mesh(mesh)
         self.bm.free()
         obj = bpy.data.objects.new(self.name, mesh)
-        for n in names:
-            obj.vertex_groups.new(name=n)
         bpy.context.scene.collection.objects.link(obj)
         xs, ys, zs = zip(*(v.co for v in mesh.vertices))
-        size = Vector((max(xs) - min(xs), max(ys) - min(ys), max(zs) - min(zs)))
-        s = self.scale
-        assert 300 <= triangles <= 900, (self.kind, triangles)  # the Walden plan's budget for a bird
-        assert abs(size.x - ducks.DUCKS[self.kind][1] / 100) < 0.001, (self.kind, size.x)
-        return obj, dict(
+        assert 300 <= triangles <= 900, (kind, triangles)  # the Walden plan's budget for a bird
+        assert abs(max(xs) - min(xs) - ducks.DUCKS[kind][1] / 100) < 0.001, (kind, max(xs) - min(xs))
+        record = dict(
             kind=kind,
+            object=self.name,
             vertices=len(mesh.vertices),
             triangles=triangles,
-            length_m=round(size.x, 3),
-            width_m=round(size.y, 3),
-            height_m=round(size.z, 3),
-            draught_m=round(-min(v.co.z for v in mesh.vertices), 3),
-            pivots_m=dict(neck=[round(52 * s, 3), 0, round(42 * s, 3)], head=[round(70 * s, 3), 0, round(84 * s, 3)]),
+            length_m=round(max(xs) - min(xs), 3),
+            width_m=round(max(ys) - min(ys), 3),
+            height_m=round(max(zs) - min(zs), 3),
+            draught_m=round(-min(zs[:hull]), 3),  # the hull alone; the feet hang lower
         )
+        return obj, record
+
+
+def bind(obj, builder):
+    """Give the mesh its skeleton, as wflevels/crabs/generate.py does: aligned bones, a group for each joint."""
+    obj["wf_pose"] = True
+    arm = bpy.data.objects.new(obj.name + "Rig", bpy.data.armatures.new(obj.name + "Rig"))
+    bpy.context.scene.collection.objects.link(arm)
+    arm.location = obj.location
+    bpy.context.view_layer.objects.active = arm
+    bpy.ops.object.mode_set(mode="EDIT")
+    bones = arm.data.edit_bones
+    pivots = {}
+    for name, parent, (x, y, side) in JOINTS:
+        bone = bones.new(name)
+        bone.head = pivots[name] = builder.place(x, y, side)
+        bone.tail = bone.head + Vector((0, 0.05, 0))
+        bone.roll = 0
+        if parent:
+            bone.parent = bones[parent]
+        group = obj.vertex_groups.new(name=name)
+        for i, owner in enumerate(builder.owners):
+            if owner.get(name):
+                group.add([i], owner[name], "REPLACE")
+    bpy.ops.object.mode_set(mode="OBJECT")
+    obj.modifiers.new("Skeleton", "ARMATURE").object = arm
+    for bone in arm.pose.bones:
+        bone.rotation_mode = "XYZ"
+    return arm, pivots
+
+
+def shape(obj):
+    bpy.context.view_layer.update()
+    graph = bpy.context.evaluated_depsgraph_get()
+    posed = obj.evaluated_get(graph)
+    mesh = posed.to_mesh()
+    points = [v.co.copy() for v in mesh.vertices]
+    posed.to_mesh_clear()
+    return points
+
+
+def ancestry(name, parent):
+    chain = []
+    while parent[name]:
+        name = parent[name]
+        chain.append(name)
+    return chain
+
+
+def pulse(obj, arm, pivots, owners):
+    """Turn each joint alone, both ways, on each axis. Its own vertices turn rigidly about the hinge; no others move."""
+    rest = shape(obj)
+    parent = {name: p for name, p, _ in JOINTS}
+    report = {}
+    for name, _, _ in JOINTS:
+        carried = {n for n in parent if n == name or name in ancestry(n, parent)}
+        mine = [i for i, o in enumerate(owners) if set(o) <= carried]
+        others = [i for i, o in enumerate(owners) if not set(o) & carried]
+        assert mine, name
+        bone = arm.pose.bones[name]
+        for axis in range(3):
+            for turns in (0.05, -0.05):
+                bone.rotation_euler[axis] = turns * TURN
+                now = shape(obj)
+                turn = Matrix.Rotation(turns * TURN, 4, "XYZ"[axis])
+                for i in mine:
+                    want = pivots[name] + turn @ (rest[i] - pivots[name])
+                    assert (now[i] - want).length < 1e-5, (obj.name, name, axis, turns, i)
+                for i in others:
+                    assert (now[i] - rest[i]).length < 1e-6, (obj.name, name, axis, turns, i)
+                bone.rotation_euler[axis] = 0
+        assert all((a - b).length < 1e-6 for a, b in zip(shape(obj), rest)), (obj.name, name, "did not return to rest")
+        report[name] = dict(carries=len(mine), still=len(others))
+    return report
+
+
+def directions(obj, arm):
+    """What a positive turn does, in the duck's own terms. The engine has to agree at every heading."""
+    rest = shape(obj)
+    xs = [p.x for p in rest]
+    bill, tail_tip = xs.index(max(xs)), xs.index(min(xs))
+    low = min(p.z for p in rest if p.y > 0)
+    toe = next(i for i, p in enumerate(rest) if p.y > 0 and p.z == low)
+    moves = {}
+    for joint, axis, probe, label in (("head", 1, bill, "bill"), ("tail", 2, tail_tip, "tail tip"), ("leg_l", 1, toe, "left toe"), ("body", 1, bill, "bill")):
+        bone = arm.pose.bones[joint]
+        bone.rotation_euler[axis] = 0.05 * TURN
+        d = shape(obj)[probe] - rest[probe]
+        bone.rotation_euler[axis] = 0
+        moves[f"{joint} +0.05 turns on {'XYZ'[axis]}"] = dict(probe=label, moved_mm=[round(c * 1000, 1) for c in d])
+    assert moves["leg_l +0.05 turns on Y"]["moved_mm"][0] < 0  # the left foot, on +Y, pushes back
+    assert moves["head +0.05 turns on Y"]["moved_mm"][2] < 0  # the bill nods down
+    assert abs(moves["head +0.05 turns on Y"]["moved_mm"][1]) < 0.01  # and a nod has no sideways part
+    assert moves["tail +0.05 turns on Z"]["moved_mm"][1] < 0  # the tail swings to the duck's right
+    return moves
 
 
 def plumage():
@@ -202,13 +337,36 @@ def plumage():
     return m
 
 
-def flat(name, colour, roughness):
+def plain(name, colour, roughness, glow=0):
     m = bpy.data.materials.new(name)
     m.use_nodes = True
     shader = m.node_tree.nodes["Principled BSDF"]
     shader.inputs["Base Color"].default_value = (*colour, 1)
     shader.inputs["Roughness"].default_value = roughness
+    if glow:
+        shader.inputs["Emission Color"].default_value = (*colour, 1)
+        shader.inputs["Emission Strength"].default_value = glow
     return m
+
+
+def markers(arm, material):
+    """A ball at each posed hinge and a stick to its parent, for the rig picture."""
+    made = []
+    bpy.context.view_layer.update()
+    for bone in arm.pose.bones:
+        here = arm.matrix_world @ bone.head
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.008, segments=10, ring_count=6, location=here)
+        made.append(bpy.context.object)
+        if bone.parent:
+            there = arm.matrix_world @ bone.parent.head
+            along = here - there
+            bpy.ops.mesh.primitive_cylinder_add(radius=0.0028, depth=along.length, vertices=6, location=(here + there) / 2)
+            stick = bpy.context.object
+            stick.rotation_euler = along.to_track_quat("Z", "Y").to_euler()
+            made.append(stick)
+    for o in made:
+        o.data.materials.append(material)
+    return made
 
 
 def render(name, camera, direction, width, height, scale, centre):
@@ -227,21 +385,34 @@ def main():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
     material = plumage()
-    stats, birds = [], []
+    stats, birds, rigs = [], [], []
     for i, kind in enumerate(ducks.ORDER):
-        obj, record = Builder(kind).build()
+        builder = Builder(kind)
+        obj, record = builder.build()
         obj.data.materials.append(material)
         obj.location.x = i * GAP
+        arm, pivots = bind(obj, builder)
+        order = [b.name for b in joint_order(arm)]
+        joints, _wave, _vertices = collect(obj)  # the exporter's own checks: weights, modifier, bind axes
+        assert len(joints) == len(JOINTS), (kind, len(joints))
+        record["joints"] = order
+        record["mailboxes"] = 3 * len(order)
+        record["pivots_m"] = {n: [round(c, 4) for c in pivots[n]] for n in order}
+        record["pulse"] = pulse(obj, arm, pivots, builder.owners)
+        record["positive_turns"] = directions(obj, arm)
         birds.append(obj)
+        rigs.append(arm)
         stats.append(record)
-        print(record)
-    (HERE / "models.json").write_text(json.dumps(stats, indent=2) + "\n")
+        print({k: record[k] for k in ("kind", "vertices", "triangles", "length_m", "width_m", "height_m", "draught_m", "mailboxes")})
+    assert len({tuple(r["joints"]) for r in stats}) == 1  # one channel order for all four
+    manifest = dict(left="+Y", right="-Y", forward="+X", up="+Z", angles="local X, Y, Z in turns", ducks=stats)
+    (HERE / "models.json").write_text(json.dumps(manifest, indent=2) + "\n")
 
     # the review scene
     bpy.ops.mesh.primitive_plane_add(size=40, location=(0, 0, 0))
     water = bpy.context.object
     water.name = "Waterline"
-    water.data.materials.append(flat("Pond", (0.42, 0.56, 0.55), 0.35))
+    water.data.materials.append(plain("Pond", (0.42, 0.56, 0.55), 0.35))
     sun = bpy.data.objects.new("Sun", bpy.data.lights.new("Sun", "SUN"))
     sun.data.energy = 3.2
     sun.rotation_euler = (0.85, 0.1, -0.6)
@@ -258,7 +429,6 @@ def main():
     scene.render.engine = "CYCLES"
     scene.cycles.device = "CPU"
     scene.cycles.samples = 16
-    scene.cycles.use_denoising = True  # smooth pictures compress far better
     scene.view_settings.view_transform = "Standard"
     scene.render.image_settings.file_format = "PNG"
     bpy.ops.wm.save_as_mainfile(filepath=str(HERE / "walden-ducks.blend"), relative_remap=True)
@@ -266,15 +436,32 @@ def main():
     REVIEW.mkdir(exist_ok=True)
     middle = (len(birds) - 1) * GAP / 2 + 0.03
     water.hide_render = True
-    render("side", camera, (0, 1, 0), 1800, 390, 3.3, (middle, 0, 0.09))
+    render("side", camera, (0, 1, 0), 1800, 390, 3.3, (middle, 0, 0.07))
     water.hide_render = False
     render("quarter", camera, (-0.55, 0.75, -0.42), 1800, 570, 3.5, (middle, 0, 0.06))
     render("top", camera, (0, 0.0001, -1), 1800, 390, 3.3, (middle, 0, 0))
-    # head-on: stand the four abreast
+    # the rig at work: a different pose for each duck, then the hinges alone on a clear ground
     water.hide_render = True
-    for i, bird in enumerate(birds):
-        bird.location = (0, (i - 1.5) * 0.42, 0)
-    render("front", camera, (-1, 0, 0), 1800, 390, 1.9, (0, 0, 0.09))
+    for kind, arm in zip(ducks.ORDER, rigs):
+        for joint, axis, turns in POSES[kind]:
+            arm.pose.bones[joint].rotation_euler[axis] = turns * TURN
+    render("rig", camera, (0, 1, 0), 1800, 420, 3.3, (middle, 0, 0.06))
+    red = plain("Hinge", (0.74, 0.13, 0.08), 0.5, glow=1.5)
+    hinges = [m for arm in rigs for m in markers(arm, red)]
+    for bird in birds:
+        bird.hide_render = True
+    scene.render.film_transparent = True
+    render("rig-hinges", camera, (0, 1, 0), 1800, 420, 3.3, (middle, 0, 0.06))
+    scene.render.film_transparent = False
+    # head-on at rest: stand the four abreast
+    for hinge in hinges:
+        hinge.hide_render = True
+    for i, (bird, arm) in enumerate(zip(birds, rigs)):
+        for bone in arm.pose.bones:
+            bone.rotation_euler = (0, 0, 0)
+        bird.hide_render = False
+        bird.location = arm.location = (0, (i - 1.5) * 0.42, 0)
+    render("front", camera, (-1, 0, 0), 1800, 390, 1.9, (0, 0, 0.07))
 
 
 main()
