@@ -1112,6 +1112,8 @@
 		{ 'I32' { 'NAME' "Time of day" } { 'DATA' 0l } { 'STR' "Local" } }  //Local|Dawn|Day|Dusk|Night
 		{ 'I32' { 'NAME' "Show framerate" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'I32' { 'NAME' "Mipmapping" } { 'DATA' 1l } { 'STR' "1" } }
+		{ 'I32' { 'NAME' "Frustum culling" } { 'DATA' 1l } { 'STR' "1" } }
+		{ 'I32' { 'NAME' "Static batching" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'I32' { 'NAME' "About" } { 'DATA' 0l } { 'STR' "0" } }
 	}
 	{ 'OBJ'

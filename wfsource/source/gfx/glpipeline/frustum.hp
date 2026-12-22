@@ -1,0 +1,54 @@
+// Local bounds of a static bake. Test in homogeneous clip space so the same
+// projection works for perspective and orthographic views, including mirrors.
+#pragma once
+#include <algorithm>
+#include <cmath>
+#include <limits>
+
+namespace wf_frustum {
+struct Bounds {
+    float lo[3], hi[3];
+    bool valid = false;
+
+    template<class Triangle>
+    void build(const Triangle* triangles, int count) {
+        valid = false;
+        if (count <= 0) return;
+        const auto& first = triangles[0].v[0];
+        lo[0] = hi[0] = first.x;
+        lo[1] = hi[1] = first.y;
+        lo[2] = hi[2] = first.z;
+        for (int i=0; i<count; ++i) {
+            for (const auto& v : triangles[i].v) {
+                const float p[] = {v.x, v.y, v.z};
+                for (int j=0; j<3; ++j) {
+                    if (!std::isfinite(p[j])) return;
+                    lo[j] = std::min(lo[j], p[j]);
+                    hi[j] = std::max(hi[j], p[j]);
+                }
+            }
+        }
+        valid = true;
+    }
+
+    bool outside(const float mvp[16]) const {
+        if (!valid) return false;
+        // For each clip plane w +/- x,y,z, find the corner furthest inside.
+        // Allow for cancellation in both shader dot products and the sum.
+        for (int row=0; row<3; ++row) {
+            for (float sign : {-1.f, 1.f}) {
+                float best = mvp[15] + sign*mvp[12+row];
+                float scale = 1.f + std::abs(mvp[15]) + std::abs(mvp[12+row]);
+                for (int j=0; j<3; ++j) {
+                    const float w = mvp[4*j+3], v = mvp[4*j+row];
+                    const float normal = w + sign*v;
+                    best += normal * (normal < 0 ? lo[j] : hi[j]);
+                    scale += (std::abs(w)+std::abs(v)) * std::max(std::abs(lo[j]),std::abs(hi[j]));
+                }
+                if (best < -16.f*std::numeric_limits<float>::epsilon()*scale) return true;
+            }
+        }
+        return false;
+    }
+};
+}

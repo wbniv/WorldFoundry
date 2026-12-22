@@ -1,4 +1,7 @@
+#include <gfx/glpipeline/frustum.hp>
 #include <game/runtime_profile.hp>
+#include <game/scene_size_profile.hp>
+#include <gfx/glpipeline/scene_resolution.hp>
 #include "../../../../engine/indexed_palette.h"
 //=============================================================================
 // gfx/glpipeline/backend_modern.cc: VBO + shader backend for renderer seam
@@ -49,6 +52,7 @@
 #include <cstring>
 #include <string>
 #include <vector>
+#include <list>
 
 #include <wf_lifetime_gl.hpp>
 
@@ -93,8 +97,13 @@ static const char* kVS =
     "#ifdef WF_IMPASTO\n"
     "out vec3 v_paintEye, v_paintNormal;\n"
     "#endif\n"
+    "#ifdef WF_BATCH\n"
+    "uniform mat4 u_projections[16], u_models[16];\n"
+    "uniform int u_slotVertices;\n"
+    "#else\n"
     "uniform mat4 u_mvp;\n"
     "uniform mat4 u_mv;\n"
+    "#endif\n"
     "uniform int  u_lighting;\n"
     "uniform int  u_static_compact;\n"
     "uniform vec3 u_ambient;\n"
@@ -116,6 +125,10 @@ static const char* kVS =
     "#endif\n"
     "void main()\n"
     "{\n"
+    "#ifdef WF_BATCH\n"
+    "    int slot = u_slotVertices == 0 ? 0 : gl_VertexID / u_slotVertices;\n"
+    "    mat4 u_mv = u_models[slot], u_mvp = u_projections[slot];\n"
+    "#endif\n"
     "#ifdef WF_SCENE\n"
     "    v_uv2=u_static_compact!=0 ? a_uv2 : a_palette_dark.xy;\n"
     "    v_position=(u_mv*vec4(a_pos,1.0)).xyz;\n"
@@ -522,8 +535,22 @@ static void SetupVertexAttribs()
                           (void*)offsetof(Vert, paletteLight));
 }
 
-// A static mesh (E3 phase 1): one VBO of packed vertices (3 per triangle, in the
-// order given to CreateStaticMesh), and a VAO that binds it and an index buffer
+// A page contains up to 16 small meshes of the same layout and size class.
+// The slot is implicit in gl_VertexID, including when the exact face test
+// leaves holes. 16 pairs of mat4s fit the ES 3 minimum vertex uniform budget.
+struct StaticPage {
+    static constexpr unsigned slots = 16;
+    static constexpr unsigned block = 64, maxTriangles = 512;
+    static_assert(maxTriangles % block == 0 && slots * maxTriangles * 3 <= 65536,
+                  "page indices must fit in 16 bits");
+    GLuint buffer;
+    unsigned slotVertices, used;
+    bool compact;
+    size_t bytes;
+};
+
+// A static mesh owns a VBO or one slot within a shared VBO (3 vertices per
+// triangle, in the order given to CreateStaticMesh), and a VAO that binds it and an index buffer
 // re-filled per draw with the surviving triangles. Normally all mesh VAOs
 // share the backend's index buffer; the measurement switch restores per-mesh
 // ownership. `generation` is the GL
@@ -531,6 +558,10 @@ static void SetupVertexAttribs()
 // names are dead and the handle only frees its bookkeeping.
 struct StaticMeshGL
 {
+    wf_frustum::Bounds bounds;
+    StaticPage* page = nullptr;
+    unsigned slot = 0;
+    unsigned firstVertex() const { return page ? page->slotVertices * slot : 0; }
     GLuint vao = 0, vbo = 0, ibo = 0;
     unsigned generation = 0;
     int triangles = 0;
@@ -641,7 +672,8 @@ public:
 
     void SetModelView(const Matrix34& m) override
     {
-        Flush();
+        // A queued page has already captured its own matrices.
+        if (!_slots) Flush();
         WfMatrix34ToGL(m, _mv);
         _mvpDirty = true;
     }
@@ -750,9 +782,14 @@ public:
         if (!fx.debug && !fx.baked && !fx.intensity && !fx.light[3] && !fx.power &&
             !fx.fixtureCount && fx.exposure == 1.f) return;
         wflifetime::Scope scope(wflifetime::Persistent);
-        if (!_sceneProgram) {
-            const std::string defines = "#define WF_SCENE 1\n";
-            _sceneProgram = SceneLighting::link((defines+kVS).c_str(),(defines+kFS).c_str());
+        const unsigned variant = _batchMeshes ? 1 : 0;
+        if (!_sceneProgram || _sceneProgram != _scenePrograms[variant]) {
+            if (!_scenePrograms[variant]) {
+                std::string defines = "#define WF_SCENE 1\n";
+                if (variant) defines += "#define WF_BATCH 1\n";
+                _scenePrograms[variant] = SceneLighting::link((defines+kVS).c_str(),(defines+kFS).c_str());
+            }
+            _sceneProgram = _scenePrograms[variant];
             if (!_sceneProgram) { _scene.failed=true; return; }
             _sceneUniforms = FetchUniformLocations(_sceneProgram);
             auto loc=[&](const char* name){return glGetUniformLocation(_sceneProgram,name);};
@@ -1331,6 +1368,10 @@ public:
 #endif
         _scene = SceneLighting{};
         _sceneProgram = 0;
+        _scenePrograms = {};
+        _pageProgram = 0;
+        _pages.clear();
+        _slots = _matrixCount = 0;
         _inited      = false;
         _vao         = 0;
         _vbo         = 0;
@@ -1366,6 +1407,21 @@ public:
 
     // ---- static meshes (E3 phase 1) ----------------------------------------
 
+    void SetStaticOptions(bool cull, bool batch, bool share) override
+    {
+        if (_batchMeshes != batch || _shareMeshes != share) Flush();
+        _frustum = cull;
+        _batchMeshes = batch;
+        _shareMeshes = share;
+    }
+
+    bool StaticMeshOutside(RBStaticMeshHandle handle) override
+    {
+        if (!_frustum || _mattePass || _customProgram || !_paintVS.empty()) return false;
+        UpdateMvp();
+        return static_cast<const StaticMeshGL*>(handle)->bounds.outside(_mvp);
+    }
+
     bool StaticMeshSupported() const override { return true; }
 
     RBStaticMeshHandle CreateStaticMesh(const RBStaticTriangle* triangles, int count) override
@@ -1374,6 +1430,7 @@ public:
         StaticMeshGL* mesh = new StaticMeshGL;
         mesh->generation = _contextGeneration;
         mesh->triangles  = count;
+        mesh->bounds.build(triangles, count);
         mesh->index32    = size_t(count) * 3 > 65536;
         mesh->compact   = CompactDecodable() && wf_compact_vertex::CanPack(triangles, count);
         mesh->vboBytes   = size_t(count) * 3 *
@@ -1388,7 +1445,11 @@ public:
         if (hasUV2) mesh->vboBytes += size_t(count)*3*sizeof(unsigned);
         mesh->sharedIndex = StaticMeshSharedIndex();
         glGenVertexArrays(1, &mesh->vao);
-        glGenBuffers(1, &mesh->vbo);
+        // Unusual layouts, large objects and custom shaders keep dedicated buffers.
+        if (_shareMeshes && mesh->sharedIndex && !hasUV2 && unsigned(count) <= StaticPage::maxTriangles &&
+            !_customProgram && !_styleActive)
+            AssignPage(*mesh);
+        if (!mesh->page) glGenBuffers(1, &mesh->vbo);
         if (mesh->sharedIndex)
         {
             if (!_sharedIbo) glGenBuffers(1, &_sharedIbo);
@@ -1399,7 +1460,8 @@ public:
         if (!mesh->vao || !mesh->vbo || !mesh->ibo)
         {
             if (mesh->vao) glDeleteVertexArrays(1, &mesh->vao);
-            if (mesh->vbo) glDeleteBuffers(1, &mesh->vbo);
+            if (mesh->page) FreeSlot(*mesh);
+            else if (mesh->vbo) glDeleteBuffers(1, &mesh->vbo);
             if (mesh->sharedIndex)
             {
                 if (!_sharedMeshCount && _sharedIbo)
@@ -1414,7 +1476,8 @@ public:
         }
         glBindVertexArray(mesh->vao);
         glBindBuffer(GL_ARRAY_BUFFER, mesh->vbo);
-        glBufferData(GL_ARRAY_BUFFER, GLsizeiptr(mesh->vboBytes), NULL, GL_STATIC_DRAW);
+        const size_t firstVertex = mesh->firstVertex();
+        if (!mesh->page) glBufferData(GL_ARRAY_BUFFER, GLsizeiptr(mesh->vboBytes), NULL, GL_STATIC_DRAW);
         // Upload in chunks so the transient stays small instead of retaining
         // one whole-mesh vector. Unsupported color/normal inputs use the old
         // 76-byte layout, preserving their exact attributes without crashing.
@@ -1433,7 +1496,7 @@ public:
                                                 tri.nx, tri.ny, tri.nz);
                 }
                 glBufferSubData(GL_ARRAY_BUFFER,
-                                GLintptr(size_t(first) * 3 * sizeof(wf_compact_vertex::Vertex)),
+                                GLintptr((firstVertex + size_t(first) * 3) * sizeof(wf_compact_vertex::Vertex)),
                                 GLsizeiptr(size_t(n) * 3 * sizeof(wf_compact_vertex::Vertex)),
                                 chunk.data());
             }
@@ -1464,7 +1527,7 @@ public:
                                  tri.opacity, tri.paletteEnabled != 0,
                                  tri.paletteDark, tri.paletteLight);
                 }
-                glBufferSubData(GL_ARRAY_BUFFER, GLintptr(size_t(first) * 3 * sizeof(Vert)),
+                glBufferSubData(GL_ARRAY_BUFFER, GLintptr((firstVertex + size_t(first) * 3) * sizeof(Vert)),
                                 GLsizeiptr(size_t(n) * 3 * sizeof(Vert)), chunk.data());
             }
             SetupVertexAttribs();
@@ -1476,8 +1539,10 @@ public:
         glBindVertexArray(0);
         glBindBuffer(GL_ARRAY_BUFFER, 0);
         glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, 0);
-        _staticGpuBytes += mesh->vboBytes;
-        _staticVertexBytes += mesh->vboBytes;
+        if (!mesh->page) {
+            _staticGpuBytes += mesh->vboBytes;
+            _staticVertexBytes += mesh->vboBytes;
+        }
         if (mesh->sharedIndex) ++_sharedMeshCount;
         return mesh;
     }
@@ -1486,13 +1551,16 @@ public:
     {
         StaticMeshGL* mesh = static_cast<StaticMeshGL*>(handle);
         if (!mesh) return;
-        if (mesh == _curMesh) Flush();      // draw what is queued from it first
         if (mesh->generation == _contextGeneration)
         {
+            if (mesh == _curMesh || (_slots && mesh->page == _curMesh->page)) Flush();
             glDeleteVertexArrays(1, &mesh->vao);
-            glDeleteBuffers(1, &mesh->vbo);
-            _staticGpuBytes -= mesh->vboBytes;
-            _staticVertexBytes -= mesh->vboBytes;
+            if (mesh->page) FreeSlot(*mesh);
+            else {
+                glDeleteBuffers(1, &mesh->vbo);
+                _staticGpuBytes -= mesh->vboBytes;
+                _staticVertexBytes -= mesh->vboBytes;
+            }
             if (mesh->sharedIndex)
             {
                 // Other live mesh VAOs still refer to this buffer. Release it
@@ -1536,7 +1604,7 @@ public:
         // its owner discards it (freeing the GL names) and rebakes with the
         // 76-byte layout the custom vertex shader reads.
         return mesh && mesh->generation == _contextGeneration &&
-               (!mesh->compact || CompactDecodable());
+               !(mesh->page && _customProgram) && (!mesh->compact || CompactDecodable());
     }
 
     void DrawStaticTriangles(RBStaticMeshHandle handle, const unsigned* triangles, int count,
@@ -1552,8 +1620,26 @@ public:
             (_batchOpacity != _opacity || (_curMesh->compact &&
              (_batchPaletteEnabled != _paletteEnabled ||
               _batchPaletteDark != _paletteDark || _batchPaletteLight != _paletteLight)));
-        if ((texture != _curTexture || prelit != _curPrelit || mesh != _curMesh || changedConstants) && !BatchEmpty())
-            Flush();
+        const bool eligible = _batchMeshes && mesh->page && !_mattePass && !_customProgram &&
+            !_styleActive && !_alphaCutout && _opacity == 1.f && _shader.code == wfshader::STND &&
+            (!_scene.active || _sceneUniforms.slotVertices >= 0);
+        // Material runs of one mesh may share a slot. A second instance
+        // with a different transform must not overwrite a queued matrix.
+        const unsigned bit = 1u << mesh->slot;
+        const bool sameSource = _slots
+            ? eligible && mesh->page == _curMesh->page &&
+              (!(_slots & bit) || !std::memcmp(_models[mesh->slot], _mv, sizeof(_mv)))
+            : mesh == _curMesh && !eligible;
+        if (!BatchEmpty() && (!sameSource || texture != _curTexture ||
+            prelit != _curPrelit || changedConstants)) Flush();
+        if (eligible && !(_slots & bit)) {
+            if (_slots) wf_profile::count(wf_profile::BatchedMeshes);
+            UpdateMvp();
+            _slots |= bit;
+            _matrixCount = std::max(_matrixCount, mesh->slot + 1);
+            std::memcpy(_models[mesh->slot], _mv, sizeof(_mv));
+            std::memcpy(_projections[mesh->slot], _mvp, sizeof(_mvp));
+        }
         _curTexture = texture;
         _curPrelit  = prelit;
         _curMesh    = mesh;
@@ -1580,9 +1666,10 @@ public:
         }
         else
         {
+            const unsigned offset = mesh->firstVertex();
             for (int i = 0; i < count; ++i)
             {
-                const uint16_t base = uint16_t(triangles[i] * 3);
+                const uint16_t base = uint16_t(offset + triangles[i] * 3);
                 _idx16.push_back(base);
                 _idx16.push_back(uint16_t(base + 1));
                 _idx16.push_back(uint16_t(base + 2));
@@ -1597,6 +1684,7 @@ private:
     GLuint _prog     = 0;
     struct ProgramUniforms
     {
+        GLint slotVertices=-1;
         GLint middleBlue=-1, impasto=-1, relief=-1, reliefUV=-1;
         GLint mvp=-1, mv=-1, tex=-1, useTex=-1, alphaCutout=-1;
         GLint indexed=-1, indexPalette=-1;
@@ -1605,6 +1693,7 @@ private:
         GLint eyeToWorld=-1, absorb=-1, toonBands=-1, caustic=-1;   // WF_STYLE only
     };
     SceneLighting _scene;
+    std::array<GLuint,2> _scenePrograms{};
     GLuint _sceneProgram = 0;
     ProgramUniforms _sceneUniforms;
     struct SceneLocations {
@@ -1639,6 +1728,7 @@ private:
     bool _indexedPaletteEnabled = false;
     bool _mipmapped = false;
     bool _mipmappingEnabled = true;
+    bool _frustum = false, _batchMeshes = false, _shareMeshes = false;
     GLuint _indexedPaletteTexture = 0;
     std::uint64_t _indexedPaletteRevision = 0;
     bool _paletteEnabled=false; unsigned _paletteDark=0,_paletteLight=0xffffff;
@@ -1675,6 +1765,47 @@ private:
     // indices into its VBO (16-bit, or 32-bit for a mesh over 65536 vertices)
     // instead of packed vertices in _cpu. Only one of the two is non-empty.
     StaticMeshGL* _curMesh = nullptr;
+    GLuint _pageProgram = 0;
+    ProgramUniforms _pageUniforms;
+    std::list<StaticPage> _pages;
+    unsigned _slots = 0, _matrixCount = 0;
+    float _models[StaticPage::slots][16]{}, _projections[StaticPage::slots][16]{};
+
+    void AssignPage(StaticMeshGL& mesh)
+    {
+        constexpr unsigned block = StaticPage::block;
+        const unsigned vertices = ((mesh.triangles + block - 1) / block) * block * 3;
+        for (auto& page : _pages) {
+            if (page.slotVertices != vertices || page.compact != mesh.compact ||
+                page.used == (1u << StaticPage::slots) - 1) continue;
+            mesh.page = &page;
+            while (page.used & (1u << mesh.slot)) ++mesh.slot;
+            page.used |= 1u << mesh.slot;
+            mesh.vbo = page.buffer;
+            return;
+        }
+        glGenBuffers(1, &mesh.vbo);
+        if (!mesh.vbo) return;
+        const size_t bytes = StaticPage::slots * vertices *
+            (mesh.compact ? sizeof(wf_compact_vertex::Vertex) : sizeof(Vert));
+        glBindBuffer(GL_ARRAY_BUFFER, mesh.vbo);
+        glBufferData(GL_ARRAY_BUFFER, GLsizeiptr(bytes), nullptr, GL_STATIC_DRAW);
+        _pages.push_front({mesh.vbo, vertices, 1, mesh.compact, bytes});
+        mesh.page = &_pages.front();
+        _staticVertexBytes += bytes;
+        _staticGpuBytes += bytes;
+    }
+
+    void FreeSlot(const StaticMeshGL& mesh)
+    {
+        StaticPage* page = mesh.page;
+        page->used &= ~(1u << mesh.slot);
+        if (page->used) return;
+        glDeleteBuffers(1, &page->buffer);
+        _staticVertexBytes -= page->bytes;
+        _staticGpuBytes -= page->bytes;
+        _pages.remove_if([page](const StaticPage& p) { return &p == page; });
+    }
     std::vector<uint16_t> _idx16;
     std::vector<uint32_t> _idx32;
     unsigned _contextGeneration = 1;
@@ -1705,8 +1836,10 @@ private:
     static ProgramUniforms FetchUniformLocations(GLuint program)
     {
         ProgramUniforms uniforms;
-        uniforms.mvp        = glGetUniformLocation(program, "u_mvp");
-        uniforms.mv         = glGetUniformLocation(program, "u_mv");
+        uniforms.slotVertices = glGetUniformLocation(program, "u_slotVertices");
+        const bool page = uniforms.slotVertices >= 0;
+        uniforms.mvp = glGetUniformLocation(program, page ? "u_projections[0]" : "u_mvp");
+        uniforms.mv = glGetUniformLocation(program, page ? "u_models[0]" : "u_mv");
         uniforms.tex        = glGetUniformLocation(program, "u_tex");
         uniforms.indexed    = glGetUniformLocation(program, "u_indexed");
         uniforms.indexPalette = glGetUniformLocation(program, "u_index_palette");
@@ -1926,8 +2059,12 @@ private:
                 wf_profile::count(wf_profile::MixedPaletteDraws);
         }
         else if (opaque) InitOpaqueProgram();
-        glUseProgram(_scene.active ? _sceneProgram : sky ? _skyProg : paint ? _impastoProg : noPalette ? _noPaletteProg : opaqueTex ? _opaqueTexProg : opaque ? _opaqueProg : _prog);
-        const ProgramUniforms& uniforms = _scene.active ? _sceneUniforms : sky ? _skyUniforms : paint ? _impastoUniforms
+        if (_slots && !_scene.active && !_pageProgram) {
+            _pageProgram = LinkBuiltinProgram("#define WF_BATCH 1\n#define WF_OPAQUE 1\n");
+            _pageUniforms = FetchUniformLocations(_pageProgram);
+        }
+        glUseProgram(_scene.active ? _sceneProgram : _slots ? _pageProgram : sky ? _skyProg : paint ? _impastoProg : noPalette ? _noPaletteProg : opaqueTex ? _opaqueTexProg : opaque ? _opaqueProg : _prog);
+        const ProgramUniforms& uniforms = _scene.active ? _sceneUniforms : _slots ? _pageUniforms : sky ? _skyUniforms : paint ? _impastoUniforms
                                         : noPalette ? _noPaletteUniforms
                                         : opaqueTex ? _opaqueTexUniforms
                                         : opaque ? _opaqueUniforms : _uniforms;
@@ -1965,8 +2102,10 @@ private:
             glDisable(GL_BLEND);
             glDepthMask(_mattePass ? GL_FALSE : GL_TRUE);	// the matte pass writes no depth
         }
-        glUniformMatrix4fv(uniforms.mvp, 1, GL_FALSE, _mvp);
-        glUniformMatrix4fv(uniforms.mv,  1, GL_FALSE, _mv);
+        if (uniforms.slotVertices >= 0)
+            glUniform1i(uniforms.slotVertices, _slots ? int(_curMesh->page->slotVertices) : 0);
+        glUniformMatrix4fv(uniforms.mvp, _slots ? _matrixCount : 1, GL_FALSE, _slots ? _projections[0] : _mvp);
+        glUniformMatrix4fv(uniforms.mv,  _slots ? _matrixCount : 1, GL_FALSE, _slots ? _models[0] : _mv);
         // A prelit batch is unlit by definition: its vertex colors are final.
         glUniform1i(uniforms.lighting, (_lightingEnabled && !_curPrelit) ? 1 : 0);
         glUniform1i(uniforms.compact, compactDraw ? 1 : 0);
@@ -2105,6 +2244,7 @@ private:
         glUseProgram(0);
 
         _cpu.clear();
+        _slots = _matrixCount = 0;
         _batchPaletteKinds = 0;
         _curTexture = nullptr;
         _curPrelit  = false;

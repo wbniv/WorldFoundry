@@ -34,6 +34,7 @@ void showFramerate(const std::string& value, bool)
 // The lava lamp asks for 1080 so a 4K TV holds its refresh (docs/plans/2026-11-26-lava-lamp.md, build record).
 int gMaximumSurfaceHeight = 0;
 bool gMipmappingEnabled = true;
+MeshSettings meshes;
 
 void mipmapping(const std::string& value, bool atLoad)
 {
@@ -62,6 +63,17 @@ const Row kRows[] = {
 
 void apply(const wfprops::Object& holder, bool atLoad)
 {
+    for (const auto& field : holder.fields) {
+        if (!field.stored()) continue;
+        const auto* value = holder.get(field.id);
+        if (!value) continue;
+        if (field.key == "Frustum culling") meshes.cull = *value == "1";
+        if (field.key == "Static batching") {
+            meshes.hasBatchControl = true;
+            meshes.batch = *value == "1";
+        }
+        // Present only in profiling descriptors.
+    }
     for (const Row& row : kRows) {
         for (const wfprops::Field& field : holder.fields) {
             if (!field.stored() || field.key != row.key) continue;
@@ -78,9 +90,11 @@ void applyAtLoad(const wfprops::Registry& registry)
 {
     gMaximumSurfaceHeight = 0;                          // a level without the field draws at the display's size
     gMipmappingEnabled = true;
+    meshes = {};
     for (const uint32_t actor : registry.editableObjects())
         if (const wfprops::Object* holder = registry.object(actor)) apply(*holder, true);
 }
+MeshSettings meshSettings() { return meshes; }
 bool mipmappingEnabled() { return gMipmappingEnabled; }
 }  // namespace wfglobals
 

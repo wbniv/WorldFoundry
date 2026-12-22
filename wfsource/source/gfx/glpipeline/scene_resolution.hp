@@ -1,0 +1,38 @@
+// Shared modern GL lighting target policy. The output viewport stays native.
+#pragma once
+#include <algorithm>
+#include <cstring>
+#ifdef __ANDROID__
+#include <sys/system_properties.h>
+#endif
+
+namespace wf_scene {
+struct Size { int width, height; };
+
+// Android reports a stable product device identifier independent of the
+// user's name for the TV and the current output display mode.
+inline const char* androidDevice() {
+#ifdef __ANDROID__
+    struct Product {
+        char device[PROP_VALUE_MAX]{};
+        Product() { __system_property_get("ro.product.device", device); }
+    };
+    static const Product product;
+    return product.device;
+#else
+    return nullptr;
+#endif
+}
+
+// A null device denotes desktop GL or WebGL. Unknown Android products
+// retain the existing automatic divisor based on the viewport width.
+inline Size resolution(int w, int h, int divisor, const char* device) {
+    if (divisor == 0 && device) {
+        if (!std::strcmp(device, "boreal") || !std::strcmp(device, "sabrina"))
+            return {std::min(w,800), std::min(h,450)};
+        divisor = (w + 799) / 800;
+    }
+    divisor = std::max(1,std::min(3,divisor));
+    return {std::max(1,w/divisor), std::max(1,h/divisor)};
+}
+}

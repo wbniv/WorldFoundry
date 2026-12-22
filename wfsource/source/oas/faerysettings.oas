@@ -39,5 +39,6 @@ TYPEHEADER(Faery Settings,FaerySettings)
     PROPERTY_SHEET_FOOTER
     @include clocktime.inc
     @include global_settings.inc
+    @include mesh_rendering.inc
     @include about_settings.inc
 TYPEFOOTER

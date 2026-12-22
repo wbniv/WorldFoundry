@@ -605,3 +605,5 @@ rows on commit.*
 | [Under the Beech · Gnome cuckoo village](2026-12-22-gnome-cuckoo-village.md) | [Explore the illustrated plan](2026-12-22-gnome-cuckoo-village.html) for two working clocks, an underground household, shared lighting and WATERCOLOR. | Desktop prototype · lighting and renderer proposed | Feature |
 | [Phong, cel shading and Watercolor](2026-12-22-cel-and-watercolor.md) | Compare shader rows in Baseline, relight Thai Reef Anime and explore lighting for Under the Beech. | Design review | Feature |
 | [Partition static terrain at build time](2026-12-22-static-mesh-partitioning.md) | Cut large surfaces in the exporter and validate render ranges in the level compiler while retaining one gameplay actor. | Proposed | Tooling |
+| [Static mesh culling and batching](2026-12-22-static-mesh-culling-and-batching.md) | Skip offscreen meshes and combine compatible visible draws while retaining each original transform. | Modern GL · Færy Garden |
+| [Chromecast Auto scene resolution](2026-12-22-chromecast-auto-resolution.md) | Use 800 × 450 across levels on Chromecast HD and 4K. Compare six sizes in the FPS chart. | Modern GL |

@@ -264,6 +264,10 @@ public:
     // caller streams translucent ones, which this layer still queues and
     // sorts), so DrawStaticTriangles does what DrawTriangle does for an
     // opaque triangle: reset the backend's opacity, then hand it on.
+    void SetStaticOptions(bool cull, bool batch, bool share) override
+    { _backend.SetStaticOptions(cull, batch, share); }
+    bool StaticMeshOutside(RBStaticMeshHandle mesh) override
+    { return _backend.StaticMeshOutside(mesh); }
     bool StaticMeshSupported() const override { return _backend.StaticMeshSupported(); }
     RBStaticMeshHandle CreateStaticMesh(const RBStaticTriangle* t, int n) override
     { return _backend.CreateStaticMesh(t, n); }

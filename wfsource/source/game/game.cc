@@ -740,6 +740,8 @@ WFGame::StepFrame(bool do_swap, Scalar* out_dt)
 	}
 	if (firstFrame) wfloading::progress(WFLoadingStage::FirstFrame, 200, 1000);
 	RendererBackendGet().SetMipmappingEnabled(wfglobals::mipmappingEnabled());
+    const auto meshes = wfglobals::meshSettings();
+    RendererBackendGet().SetStaticOptions(meshes.cull, meshes.batch, meshes.hasBatchControl);
 	DBSTREAM2( cflow << "WFGame::update: render scene" << std::endl; )
 
 	bool rendered = false;

@@ -1,0 +1,56 @@
+{
+  "files": {
+    "all": "input-frame-007.png",
+    "bounds": "input-frame-009.png",
+    "grouped": "input-frame-003.png",
+    "both": "input-frame-005.png"
+  },
+  "excluded_xyxy": [
+    1778,
+    1016,
+    1866,
+    1050
+  ],
+  "comparisons": {
+    "all vs bounds": {
+      "pixels": 2070608,
+      "changed": 0,
+      "above8": 0,
+      "above8_xyxy": null,
+      "largest": 0,
+      "mean_absolute_channel_difference": 0.0
+    },
+    "all vs grouped": {
+      "pixels": 2070608,
+      "changed": 0,
+      "above8": 0,
+      "above8_xyxy": null,
+      "largest": 0,
+      "mean_absolute_channel_difference": 0.0
+    },
+    "all vs both": {
+      "pixels": 2070608,
+      "changed": 0,
+      "above8": 0,
+      "above8_xyxy": null,
+      "largest": 0,
+      "mean_absolute_channel_difference": 0.0
+    },
+    "grouped vs both": {
+      "pixels": 2070608,
+      "changed": 0,
+      "above8": 0,
+      "above8_xyxy": null,
+      "largest": 0,
+      "mean_absolute_channel_difference": 0.0
+    },
+    "prior reference vs both": {
+      "pixels": 2070608,
+      "changed": 0,
+      "above8": 0,
+      "above8_xyxy": null,
+      "largest": 0,
+      "mean_absolute_channel_difference": 0.0
+    }
+  }
+}

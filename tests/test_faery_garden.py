@@ -37,6 +37,10 @@ def check_director(tmp_path, monkeypatch):
         ).read_text()
     )["objects"][0]
     fields = {s["key"]: int(s["id"]) for s in owner["settings"]}
+    for key in ("Frustum culling", "Static batching"):
+        setting = next(s for s in owner["settings"] if s["key"] == key)
+        assert setting["group"] == "Rendering" and setting["type"] == "boolean"
+        assert setting["value"] == "true" and not setting["readonly"]
     assert "Bridge roses" not in fields and "Rose palette" not in fields
     assert not any(name.startswith("Rose") for name in ix)
     vm = village_vm.mm

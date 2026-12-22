@@ -43,6 +43,7 @@
 
 #include "level.hp"
 #include "runtime_profile.hp"
+#include <game/scene_size_profile.hp>
 #include "wallclock.hp"
 #include <cstdlib>
 
@@ -160,6 +161,8 @@ usage( int argc, char* argv[] )
    (void) argv;
 	std::cout << "Usage : " << __GAME__ << " {switches} <level #>" << std::endl;
 	std::cout << "Switches:" << std::endl;
+	std::cout << "\t--frame-profile\tReport CPU frame sections and counts every five seconds" << std::endl;
+    std::cout << "\t--scene-size=WxH[,WxH...]\tProfile a GL scene size or cycle sizes every 15 seconds" << std::endl;
 	std::cout << "\t--no-fps\tHide the default bottom-right frame-rate counter" << std::endl;
 	std::cout << "\t--static-mesh=0|1\tDraw meshes from static GPU buffers (default 1; env WF_STATIC_MESH)" << std::endl;
 	std::cout << "\t--static-mesh-cull=exact|fast\tStatic-mesh back-face test (default exact)" << std::endl;
@@ -238,6 +241,7 @@ usage( int argc, char* argv[] )
 int
 ParseCommandLine(int argc, char** argv)
 {
+    wf_profile::sceneSizes() = {};
 	int index;
 	for( index=1; index < argc && argv[index] && ((*argv[index] == '-') || (*argv[index] == '/')); ++index)
 	{
@@ -303,6 +307,14 @@ ParseCommandLine(int argc, char** argv)
 		{
 			fpscounter::enabled = false;
 		}
+        else if (strncmp(argv[index], "--scene-size=", 13) == 0)
+        {
+            if (!wf_profile::sceneSizes().parse(argv[index]+13)) {
+                std::fprintf(stderr, "wf_game: expected --scene-size=WxH with 1 to 16 positive size pairs separated by commas\n");
+                std::exit(2);
+            }
+            wf_profile::enable();
+        }
 		else if ( strcmp( argv[index]+1, "-frame-profile" ) == 0 )
 		{
 			wf_profile::enable();

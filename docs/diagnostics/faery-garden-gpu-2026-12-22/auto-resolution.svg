@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 616" width="980" height="616" role="img" aria-labelledby="title desc">
+<title id="title">Færy Garden frame rate at six scene resolutions</title>
+<desc id="desc">With 800 by 450 selected, cast1 averaged 22.05 FPS and cast2 averaged 23.18 FPS. Both devices stayed below 30 FPS even at the lowest resolution.</desc>
+<rect width="980" height="616" rx="16" fill="#f6f5ef"/>
+<g font-family="system-ui,sans-serif" fill="#163b38" font-size="18" style="font-variant-numeric:tabular-nums">
+<text x="30" y="44" font-size="28" font-weight="700">Færy Garden frame rate by scene resolution</text>
+<rect x="32" y="66" width="19" height="14" rx="3" fill="#086c65"/><text x="61" y="80">cast1 · 1080p output</text>
+<rect x="330" y="66" width="19" height="14" rx="3" fill="#b45924"/><text x="359" y="80">cast2 · 4K output</text>
+<rect x="14" y="343" width="950" height="69" rx="8" fill="#d9e9d2"/>
+<text x="32" y="126" font-weight="600">Scene size</text>
+<path d="M218 140V552" stroke="#9caead" stroke-width="1" stroke-dasharray="3 4"/><text x="218" y="126" text-anchor="middle">0</text>
+<path d="M333 140V552" stroke="#9caead" stroke-width="1" stroke-dasharray="3 4"/><text x="333" y="126" text-anchor="middle">5</text>
+<path d="M448 140V552" stroke="#9caead" stroke-width="1" stroke-dasharray="3 4"/><text x="448" y="126" text-anchor="middle">10</text>
+<path d="M563 140V552" stroke="#9caead" stroke-width="1" stroke-dasharray="3 4"/><text x="563" y="126" text-anchor="middle">15</text>
+<path d="M678 140V552" stroke="#9caead" stroke-width="1" stroke-dasharray="3 4"/><text x="678" y="126" text-anchor="middle">20</text>
+<path d="M793 140V552" stroke="#9caead" stroke-width="1" stroke-dasharray="3 4"/><text x="793" y="126" text-anchor="middle">25</text>
+<path d="M908 140V552" stroke="#9caead" stroke-width="1" stroke-dasharray="3 4"/><text x="908" y="126" text-anchor="middle">30 FPS</text>
+<text x="32" y="174" font-weight="500">320 × 240</text>
+<rect x="218" y="148" width="535.27" height="17" rx="3" fill="#086c65"/><text x="763.27" y="163" font-weight="600">23.27</text>
+<rect x="218" y="171" width="594.86" height="17" rx="3" fill="#b45924"/><text x="822.86" y="186" font-weight="600">25.86</text>
+<text x="32" y="244" font-weight="500">640 × 360</text>
+<rect x="218" y="218" width="525.86" height="17" rx="3" fill="#086c65"/><text x="753.86" y="233" font-weight="600">22.86</text>
+<rect x="218" y="241" width="562.45" height="17" rx="3" fill="#b45924"/><text x="790.45" y="256" font-weight="600">24.45</text>
+<text x="32" y="314" font-weight="500">640 × 540</text>
+<rect x="218" y="288" width="506.00" height="17" rx="3" fill="#086c65"/><text x="734.00" y="303" font-weight="600">22.00</text>
+<rect x="218" y="311" width="536.32" height="17" rx="3" fill="#b45924"/><text x="764.32" y="326" font-weight="600">23.32</text>
+<text x="32" y="378" font-weight="750">800 × 450</text>
+<text x="32" y="399" font-size="14" letter-spacing="1" font-weight="700">NEW AUTO</text>
+<rect x="218" y="358" width="507.05" height="17" rx="3" fill="#086c65"/><text x="735.05" y="373" font-weight="600">22.05</text>
+<rect x="218" y="381" width="533.18" height="17" rx="3" fill="#b45924"/><text x="761.18" y="396" font-weight="600">23.18</text>
+<text x="32" y="454" font-weight="500">960 × 540</text>
+<rect x="218" y="428" width="462.09" height="17" rx="3" fill="#086c65"/><text x="690.09" y="443" font-weight="600">20.09</text>
+<rect x="218" y="451" width="457.91" height="17" rx="3" fill="#b45924"/><text x="685.91" y="466" font-weight="600">19.91</text>
+<text x="32" y="524" font-weight="500">1280 × 720</text>
+<rect x="218" y="498" width="358.59" height="17" rx="3" fill="#086c65"/><text x="586.59" y="513" font-weight="600">15.59</text>
+<rect x="218" y="521" width="349.18" height="17" rx="3" fill="#b45924"/><text x="577.18" y="536" font-weight="600">15.18</text>
+<text x="32" y="593" font-size="16">Fixed camera · Mean of two 11-second visits per size · Culling, batching and bloom enabled</text></g></svg>
