@@ -2,6 +2,12 @@
 
 **Status: Phases 0‑3 are built and verified on the desktop, 2026‑​11‑​20; Phases 4 (rebuild the Dream variant and bundles), 5 (the phone's Dream form) and 6 (the cast1 gate) are done as well, all pushed to `2026-new-level`. Phase 6: the default population holds 20.35 FPS steady (after parked residents stopped being drawn, `4d001445`); the maximum population fails at 11.8 FPS (about 1 FPS and 3 ms per resident, four times the 0.7 ms assumed in S3). 2026‑11‑20 decision: keep the maximums and gate the default only; making a resident cheaper is a TODO. See the [acceptance README](../diagnostics/sea-stars-cast1-acceptance-2026-11-20/README.md).** This is the deferred decision **D11** of the [Sea Stars plan](2026-11-10-starfish-tank.md#level-settings) (Will, 2026‑​11‑​20: "let's do D11 later", then "accepting all recommendations. implement"). The type, the 17-resident level, the settings-driven director and the tests are in `53d7c718` and `01a1da62`. The nine fields, their ranges and the 17-resident maximum are exactly D9 and D10; nothing about them was reopened.
 
+## Water controls added in December
+
+[Sea Stars settings](../../wfsource/source/oas/seastarssettings.oas) now also include Water quality, Absorption, Caustics, Web strength, Cell size and Animate light. Surface selects Flat, Phong or Cel for the rigid rocks. Cel bands and Cel lighting control the ramp. The [water guide](2026-12-22-underwater-lighting.html#sea-stars-settings) gives ranges and defaults.
+
+The [Cast1 wide-view study](../diagnostics/2026-12-22-cast1-shaders/README.md#sea-stars) measured 21.06 FPS with all three diagnostic switches off and 19.70 FPS with absorption and animated caustics together. Enable Diagnostic override before clearing the three switches. The resident-count measurements below used a different build and animation setup.
+
 ## Context
 
 The first release behaves as the original plan said it would. Will tried to hold OK on cast2 and no form appeared ("holding ok button down doesn't bring up settings"); that is correct for the shipped level. The hold gesture only opens a form for an actor that `registry_->editableObjects()` lists (`engine/runtime_property_host.cpp`, `Host::openOwner`), and the OK button is **Reach** in this level (D8).

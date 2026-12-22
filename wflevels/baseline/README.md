@@ -119,6 +119,12 @@ Compare each run with both Flat controls before interpreting small differences.
 
 ### CPU and GPU profiling on Cast1
 
+For all three shaders use the [grounded Cast1 procedure and results](../../docs/diagnostics/2026-12-22-cast1-shaders/README.md#measurement-and-reproduction). It switches the same eight front actors through Flat → Phong → Flat → Cel → Flat. The static path held 29.96–29.97 FPS at spawn. Streaming ranged from 28.54 to 28.87 FPS across the five pooled windows. The profiling builds predate the shared-model merge.
+
+A cached static model retains the packed normals. Shading remains an actor choice. Run `ctest --test-dir build-wf-game -R static_model_sharing --output-on-failure` after building `static_model_sharing_test` to verify that selecting Phong for the second actor leaves the first actor Flat.
+
+#### Flat and Phong only
+
 Build the normal Baseline first. The diagnostic uses its exported `baseline.lev`,
 meshes and settings, with a temporary Director script in `build/phong-profile/`.
 It leaves the reviewed scene and normal package unchanged. Both temporary variants

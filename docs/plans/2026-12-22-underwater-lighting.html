@@ -29,7 +29,7 @@
 <main>
 <aside><b>Cast1 · Fixed Sea Stars launches · 22–23 December</b>
 <p><strong>Clear 21.06 → Fog 21.23 → Absorption 20.42 → Both 19.70 → Caustics 20.45 FPS.</strong> Three launches per condition at 1920 × 1080. Both effects together cost 1.36 FPS relative to Clear. Main-thread CPU time rose 0.96% and GPU elapsed time rose 7.57%. The <a href="../diagnostics/2026-12-22-cast1-shaders/README.md">Cast1 report</a> gives control settings, sample coverage and limitations. These measurements use the wide camera and frozen pre-merge runtime.</p></aside>
-<aside><b>Cast1 · Sea Stars · 22 December</b>
+<aside><b>Earlier Aquarium release · Sea Stars · 22 December</b>
 <p><strong>19.8 → 19.6 → 20.0 → 19.8 → 19.8 → 19.8 → 19.6 FPS</strong> in consecutive five-second windows. After 12 seconds of warmup the coordinator reported 19.76 FPS overall with no sampling holes. <a href="2026-12-22-underwater-lighting/cast1-sea-stars.png">View the 1920 × 1080 capture with FPS</a>.</p>
 <p>Coordinator J‑9beba21801b3 ran the Aquarium release build from <code>e9a9b0ead</code> with Sea Stars selected, no setting overrides and no interaction. Caustics are visible on the sand. This single run predates Cel and the revised About text. See the fixed-launch comparison above.</p></aside>
 <aside><b>Desktop verification · 22 December</b><p><a href="2026-12-22-underwater-lighting/sea-stars-about.png">Sea Stars About card</a> · Sea Stars at seed 7, 960 × 540, frame 20. Balanced resolved to 100% absorption, 22% web strength and 5 world units. Fine at 500% and 4.5 units selected pixel distance. Phong recorded one draw per frame on the rocks. Diagnostic clear reported all three effects off. Thai Reef starts on Light with absorption only. Anime keeps its three bands and zero camera coefficients.</p>
@@ -81,7 +81,7 @@
 
 <section id="sea-stars-settings"><small>First level &nbsp; / &nbsp; Sea Stars</small>
 <h2>Put the shader controls in Level Settings</h2>
-<p><b>Sea Stars exposes live water controls and Flat or Phong on the rigid rocks. Cel controls await the separate ramp shader.</b> Use the existing <a href="../../wfsource/source/oas/seastarssettings.oas">SeaStarsSettings</a> owner in both the Aquarium app and screensaver. Put the sliders on an <b>Underwater lighting</b> page reachable from the TV and phone forms. Players can tune the water while watching the tank, without a rebuild, console or developer overlay.</p>
+<p><b>Sea Stars exposes live water controls and Flat, Phong or Cel on its rigid rocks. Cel bands and lighting order are selectable.</b> Use the existing <a href="../../wfsource/source/oas/seastarssettings.oas">SeaStarsSettings</a> owner in both the Aquarium app and screensaver. The TV and phone forms group the sliders under <b>Underwater lighting</b>. Players can tune the water while watching the tank, without a rebuild, console or developer overlay.</p>
 <div class="scroll"><table><thead><tr><th>Live setting</th><th>Control and range</th><th>Starting value</th><th>What changes on screen</th></tr></thead><tbody>
 <tr><th>Water quality</th><td>Off · Light · Balanced · Fine</td><td>Balanced</td><td>Choose the distance calculation and whether projected light is available. The effective settings follow the preset table above.</td></tr>
 <tr><th>Absorption</th><td>Slider, 0–500% in steps of 1%</td><td>100%</td><td>Scale all three authored coefficients together. At 100% use the camera values. At 0% remove absorption and restore ordinary fog in normal play. Keep the independent fog override for measurements.</td></tr>
@@ -120,7 +120,7 @@
 <figure><a href="2026-12-22-cel-and-watercolor/boxfish-cel.png"><img src="2026-12-22-cel-and-watercolor/boxfish-cel.png" alt="Thai Reef Anime with three bands on the boxfish"></a><figcaption><strong>Thai Reef Anime</strong>Three light bands on the boxfish body. The scenery keeps its authored colours.</figcaption></figure>
 </div>
 <p>These are archived engine captures. Select one for full size. The settings come from the exported camera records at <code>12f093c51</code>. Of the <a href="../../wflevels/aquarium-menu.manifest">14 Aquarium entries</a>, only the first two above enable either effect. The other 11 entries outside this gallery have all three effects off. Keep them as controls. Recheck the packaged menu and screensaver levels after rebuilding.</p>
-<aside><b>Shader branch.</b> Water uses the existing camera authoring fields. The <a href="../../wfsource/source/game/underwater.hp">settings resolver</a> reapplies the original coefficients on every edit. The <a href="../../wfsource/source/gfx/underwater.inc">shared fragment code</a> handles web projection and return transmission. Per-material Cel works with scene lighting.</aside>
+<aside><b>Merged in <code>5e07c7ca9</code>.</b> Water uses the existing camera authoring fields. The <a href="../../wfsource/source/game/underwater.hp">settings resolver</a> reapplies the original coefficients on every edit. The <a href="../../wfsource/source/gfx/underwater.inc">shared fragment code</a> handles web projection and return transmission. Per-material Cel works with scene lighting.</aside>
 </section>
 <section id="path"><small>02 &nbsp; / &nbsp; Rendering order</small><h2>Light reaches the fish before it reaches the eye</h2>
 <figure class="plate scroll">
@@ -239,6 +239,7 @@
 <tr><th>Switching and parity</th><td>Run Sea Stars → Anime → Under the Beech → dry Baseline → Sea Stars, including context loss and resume. Dry deterministic captures should match the pre-change build on each backend. Target one 8-bit step per channel on the controlled flat fixture. Inspect geometry edges and moving patterns separately.</td></tr>
 </tbody></table></div>
 <h3>Measure the incremental cost</h3>
+<p><b>Scope of the completed Cast1 comparison.</b> The December test used three fixed launches for each of five conditions after an early OK release interrupted TV navigation. Each launch had 12 seconds of coordinator warmup and 48 seconds of capture. The analysis kept six complete engine intervals per launch. The same-launch A → B → A protocol below remains a follow-up, along with close and moving views and Fine quality.</p>
 <p>Report FPS over time first. Use the same running release build per path, Show FPS on, fixed camera, fixed seed and population, identical exposure and matched resolution. Freeze the web for image comparisons. For cost, let the web animate and repeat a fixed camera pass separately. Test wide and close views. Record visible coverage, submitted triangles, draws and shader selection.</p>
 <ul>
 <li>Run each arrow in the <a href="#controls">control matrix</a> as A → B → A. Hold fog off during water trials. Include Clear → Fog → Clear separately. Warm each state for at least 10 seconds and collect six complete five-second intervals. Reject transitions. Repeat each sequence three times.</li>

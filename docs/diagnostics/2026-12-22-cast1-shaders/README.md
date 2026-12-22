@@ -8,7 +8,7 @@ Cast1 rendered a 1920 × 1080 viewport in all three complete runs.
 
 ![Cast1 at the fixed Day viewpoint with the front row on the ground](grounded.png)
 
-The [diagnostic Director](teapots.py) uses the eight front-row actors on the grid at y = 10, with the two rear rows hidden. The level keeps its Day lighting, fixed spawn camera and FPS overlay. Every 50 seconds the Director applies the next material to those same actors through the level's existing shader switch. The first, middle and last measurements are Flat controls. The earlier [Phong benchmark](../../plans/2026-12-22-phong.html#cast1) used a different framing and layout.
+The [diagnostic Director](teapots.py) uses the eight front-row actors on the grid at y = 10, with the two rear rows hidden. The level keeps its Day lighting, fixed spawn camera and FPS overlay. Every 50 seconds the Director applies the next material to those same actors through the level's existing shader switch. The first, middle and last measurements are Flat controls. The earlier [Phong benchmark](../../plans/2026-12-22-phong.html#cast1-original) used a different framing and layout.
 
 ### Static meshes
 

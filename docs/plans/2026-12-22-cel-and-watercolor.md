@@ -1,16 +1,16 @@
 # Phong, cel shading and Watercolor in World Foundry
 
-**22 December 2026 · Shader worktree status**
+**23 December 2026 · Merged into `2026-new-level`**
 
 | Feature | Implemented | Remaining work |
 |---|---|---|
 | [Impasto](2026-12-20-impasto-all-platforms.md) | The Midnight Painters uses `IMPA` for lit paint and `SKYI` for its prelit panorama. The Painted sky setting switches between Prelit and Impasto. | [Platform checks](../diagnostics/midnight-painters-2026-12-20/deployment.md) track remaining device coverage. |
 | [Watercolor](../howto/shaders/watercolor/index.html) | Under the Beech has wash and fine-line materials, live wash controls and local lighting. | Review the village lighting choices below. |
-| [Diffuse Phong](2026-12-22-phong.html#cast1) | Baseline has Flat and Phong rows. Cast1 release measurements cover both mesh paths. | Test closer views and other platforms. [Phase 2](2026-12-22-phong-todo.md) covers level adoption. |
-| [Cel shading](#reef) | The Anime boxfish body, Sea Stars rocks and third Baseline row use per-pixel light bands. | Review close turns and measure against diffuse Phong. |
-| [Underwater lighting](#underwater) | Sea Stars and both Thai reefs share absorption and caustic controls. The same water calculation runs with Flat, diffuse Phong or Cel and scene lighting. [Engine captures](2026-12-22-underwater-lighting.html#captures) show the presets. | Measure the isolated effects on Cast1, verify Metal and hardware WebGL. |
+| [Diffuse Phong](2026-12-22-phong.html#cast1) | Baseline has three grounded rows of eight pots. Cast1 release measurements cover both mesh paths. | Test closer views and other platforms. [Phase 2](2026-12-22-phong-todo.md) covers level adoption. |
+| [Cel shading](#reef) | The Anime boxfish body, Sea Stars rocks and third Baseline row use per-pixel light bands. | Compare Cel directly with Phong on close turns of the fish. |
+| [Underwater lighting](#underwater) | Sea Stars and both Thai reefs share absorption and caustic controls. The same water calculation runs with Flat, diffuse Phong or Cel and scene lighting. [Engine captures](2026-12-22-underwater-lighting.html#captures) show the presets. | Check close views and Fine quality, then verify Metal and hardware WebGL. |
 
-**All three surface shaders are implemented on the shader branch.** Normal mapping is a separate experiment. Gouraud stays deferred. Glossy reflections are outside this diffuse comparison.
+**Merge `5e07c7ca9` includes Watercolor, Phong, Cel and underwater lighting.** The [21 Cast1 launches](../diagnostics/2026-12-22-cast1-shaders/README.md) used the frozen release runtime at `f2e880605`. They predate the merge with static-model sharing, batching and local light rejection. Normal mapping is a separate experiment. Gouraud stays deferred. Glossy reflections are outside this diffuse comparison.
 
 | First use | What the viewer should see | First decision |
 |---|---|---|
@@ -81,13 +81,22 @@ Compare A through D at the same camera position. Switch between rooms and inspec
 
 The [original eight teapots](2026-10-31-baseline-utah-teapots.md) share meshes across **24 pots in three rows**. Flat, Phong and Cel stand on the grid at y = 10, 17 and 24 respectively. Read down a column for shading and across a row for tessellation. Use the live row switches to isolate one shader in the front row.
 
-Before the camera and row layout changed, [Cast1 at spawn](2026-12-22-phong.html#cast1) measured **52.91 → 53.70 → 54.17 FPS** for static Flat → Phong → Flat. Phong was essentially free at that coverage. Streaming measured **30.69 → 30.03 → 30.63 FPS** with 5.43% more main-thread CPU time. Neither path showed a GPU increase.
+Before the camera and row layout changed, [Cast1 at spawn](2026-12-22-phong.html#cast1-original) measured **52.91 → 53.70 → 54.17 FPS** for static Flat → Phong → Flat. Phong was essentially free at that coverage. Streaming measured **30.69 → 30.03 → 30.63 FPS** with 5.43% more main-thread CPU time. Neither path showed a GPU increase.
 
-The [grounded teapot measurements](../diagnostics/2026-12-22-cast1-shaders/README.md) use the new spawn camera. In the first two complete static launches, Flat → Phong → Flat → Cel → Flat held 29.97 FPS across all five windows. Compare the streamed path separately, then check close-ups.
+The [grounded Cast1 comparison](../diagnostics/2026-12-22-cast1-shaders/README.md) held eight front-row actors in the same Day view at 1920 × 1080. Each path ran three times. Read the five windows from left to right.
+
+| Mesh path | Flat | Phong | Flat | Cel | Flat |
+|---|---:|---:|---:|---:|---:|
+| Static FPS | 29.97 | 29.97 | 29.97 | 29.96 | 29.97 |
+| Streamed FPS | 28.82 | 28.54 | 28.80 | 28.73 | 28.87 |
+
+At spawn, neither shader increased measured static CPU or GPU time. Streaming added 5.42% main-thread CPU time for Phong and 5.10% for Cel against their neighbouring Flat controls. GPU time did not increase. The older camera covered a different part of the scene, so the change in absolute FPS cannot be attributed to shading.
+
+The merged renderer keeps packed normals on shared model loads and lets each actor choose its own shading. The [sharing test](../../tests/static_model_sharing.cc) switches the second actor to Phong and checks that the first stays Flat.
 
 ![Cel, Phong and Flat on the floor from back to front](2026-12-22-cel-and-watercolor/baseline-three-rows.png)
 
-[Original single-row capture](2026-10-31-baseline-utah-teapots/in-engine-spawn.png) · [Cast1 measurement view](2026-12-22-phong/cast1-flat.png)
+[Original single-row capture](2026-10-31-baseline-utah-teapots/in-engine-spawn.png) · [Grounded Cast1 view](../diagnostics/2026-12-22-cast1-shaders/grounded.png)
 
 Each number is the triangle count for one pot.
 
@@ -161,7 +170,9 @@ In the original camera-wide implementation the vertex shader adds ambient and di
 
 See the [underwater lighting plan](2026-12-22-underwater-lighting.html) for the camera audit, distance study, backend changes and measurement protocol.
 
-Keep absorption and caustics independent of the surface lighting choice. Apply projected caustic light to receivers before evaluating the diffuse response or cel bands. Apply depth-dependent absorption to the shaded colour afterwards. Protect alpha, silhouette geometry and the HUD. Compare caustics before and after the ramp if moving light makes the bands flicker.
+On Cast1 the Sea Stars wide view measured **21.06 → 21.23 → 20.42 → 19.70 → 20.45 FPS** for Clear → Fog → Absorption → Both → Caustics. Each condition used three separate launches with Flat rocks. Both effects together cost 1.36 FPS relative to Clear. The [water results](../diagnostics/2026-12-22-cast1-shaders/README.md#sea-stars) include CPU, GPU and coverage. Even Clear fell short of 30 FPS, so check main-thread work before reducing water quality.
+
+Caustics can enter before or after the Cel ramp. Absorption then attenuates the shaded colour. In normal play, zero absorption restores linear fog. For a clear control, enable Diagnostic override and turn all three effects off.
 
 Test Phong and cel with both effects off, absorption alone, caustics alone and both on. Use live switches with a fixed camera, population and time. Check the realistic and anime reefs separately, including switching back to a dry level.
 
