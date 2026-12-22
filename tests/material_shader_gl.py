@@ -44,7 +44,9 @@ def exercise(engine, static):
             client.set_mailbox(690,1)
 
             def capture(name):
-                for label in ('settle', name):
+                # Reload acknowledges the program swap before the front buffer
+                # catches up. Drain queued frames before sampling the new draw.
+                for label in ('settle', 'settle', 'settle', name):
                     path = OUT/f'{prefix}-{label}.png'
                     client.send({'op':'screenshot','filename':str(path)})
                     msg = client.wait_for(lambda m:m.get('op') in ('screenshot_done','error'),timeout=15)

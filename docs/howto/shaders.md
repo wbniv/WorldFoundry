@@ -1,13 +1,66 @@
-# How to try and integrate a World Foundry shader
+# How to add and test a World Foundry shader
 
-**Start with a disposable desktop preview.** You can change a running scene through the debug bridge without rebuilding the engine. To give individual surfaces different shaders in a shipped level, follow the [material shader implementation plan](../plans/2026-12-20-material-shaders.md).
+**Start with the smallest part of the scene that needs to change.** For raised paint on the café, select its plaster faces. For a wash across the whole village, start with the camera. A glowing lantern needs a luminous material and a light if it should illuminate the path.
 
-| What you want to do | Available path |
-|---|---|
-| Test a GLSL idea in a running scene | Use the mainline GL debug bridge below |
-| Watch raised paint respond to light | Use the separate `midnight-impasto` worktree |
-| Add a built-in effect to an engine build | Follow the integration checklist below after engine approval |
-| Select a shader by FOURCC per Blender material or reload just one shader | [Verified on Linux desktop GL](#verify-material-shaders-on-desktop-gl) |
+| What should change? | Where to start | Working example |
+|---|---|---|
+| Certain faces of a mesh | [Blender material slots](#choose-a-material) | [Midnight Painters café](#paint-a-wall-in-midnight-painters) |
+| One copy of a shared model | Per-actor [lighting controls](lighting.md#choose-the-mailbox-scope) | Scale the wick emission on one lantern without editing the shared material |
+| All lit solid surfaces | Existing standard shader and level-wide fill | [Pier Boogie](../plans/2026-12-20-pier-boogie-zero-textures.md) keeps `STND` and uses hemisphere fill |
+| A view of the 3D world | [Camera style](#camera-styles-and-watercolor) | Aquarium absorption, caustics and lighting bands |
+| Light spilling across surfaces or pixels | [Scene lighting](#author-lighting-in-blender) | Færy Garden point lights, baked light and bloom |
+| A new program or input | [Built-in integration checklist](#integrate-a-built-in-shader) | Trace `IMPA` from the registry through both geometry paths |
+
+For a quick experiment, [replace the general GL program](#try-a-uv-diagnostic-in-five-minutes). To change just the painted surfaces, use [scoped desktop reload](#verify-material-shaders-on-desktop-gl). The latter currently accepts **only `IMPA`**. A four-character code alone does not make a program reloadable.
+
+<a id="choose-a-material"></a>
+
+## Choose a material
+
+With the [Blender add-on](../../wftools/wf_blender/) enabled, select the mesh and open **Material Properties → World Foundry Shader**. Separate faces with different effects into different slots. The [registry](../../wftools/wf_blender/material_shaders.py) and [panel](../../wftools/wf_blender/panels.py) define these six choices.
+
+| Choice | Required inputs | Useful control |
+|---|---|---|
+| Standard · `STND` | Ordinary colour or texture | Leave the dial here while testing the wall |
+| Impasto · `IMPA` | Opaque lit base texture, usable UVs and a linear relief map | Strength zero gives the ordinary surface |
+| Painted sky · `SKYI` | Opaque prelit textured mesh matte with a companion slope and star map | Zero relief keeps the sky palette and stars. Select **Prelit** to bypass the program |
+| Emission · `EMIS` | Luminous slot and emission power | Zero power removes the contribution to emission. The base material remains visible |
+| Lightmap · `LMAP` | Opaque lit diffuse texture, second UV layer and irradiance map | Compare the same camera with **Baked light** off and on |
+| Water reflection · `WATR` | Water faces and an active scene lighting pass with reflection | Switch **Reflection** independently of water visibility |
+
+These choices describe material data. Several share a renderer program. The scene lighting pass handles `EMIS`, `LMAP` and `WATR` together. In modern GL it takes precedence over paint programs while active. Check an actual draw before relying on a combination. A single slot holds one choice.
+
+<a id="paint-a-wall-in-midnight-painters"></a>
+
+## Paint a wall in Midnight Painters
+
+In [The Midnight Painters](../../wflevels/midnight_painters/README.md#selective-impasto), only the yellow plaster on `Square1` should catch raised highlights. Keep its diffuse texture, UVs and neighbouring dial unchanged. Follow the same steps for any opaque painted wall.
+
+1. Duplicate the lit base material. Assign the copy to the plaster faces. Keep transparent, prelit, repeating, indexed, palette, modulated and cutout faces out of the slot.
+2. Bake `ridge.tga` in **Non-Color** mode. The [relief generator](../../wflevels/midnight_painters/relief.py) stores the U and V slopes in red and green, with neutral 128 and scale 120. Blue weights gloss. This map stores data, so applying a display transfer curve changes the normals.
+   A flat texel with no gloss has raw RGB (128, 128, 0) <span aria-hidden="true" style="display:inline-block;width:3em;height:1em;background:#808000;border:1px solid #0005"></span>.
+3. Choose **Impasto** and set the relief filename. The [level generator](../../wflevels/midnight_painters/generate.py) performs the equivalent operation below. Here `paint` is the lit base material, `obj` is the mesh object and `plaster_faces` contains the polygon indices to change.
+
+```python
+plaster = paint.copy()
+plaster.name = "Café plaster"
+plaster.wf_shader_picker = "IMPA"
+plaster.wf_relief = "ridge.tga"
+plaster.wf_STRN = 0.35
+plaster.wf_GLOS = 0.07
+plaster.wf_RGHN = 0.90
+obj.data.materials.append(plaster)
+slot = len(obj.data.materials) - 1
+for face_index in plaster_faces:
+    obj.data.polygons[face_index].material_index = slot
+```
+
+4. Export and cook the level. Verify the companion made it into the texture page, then [inspect the slot](#read-a-material-by-fourcc). The café uses the same program as haystacks at 80% and selected cypresses at 51%. Each keeps its own authored settings.
+5. [Compare a fixed view](#check-impasto-in-the-shipping-renderer) at 0%, 100% and 0% surface relief. Only the selected materials should change. With the camera moving, watch the plaster at a distance for shimmer and inspect mirrored UVs for reversed highlights.
+
+The Blender viewport previews the base art. Judge the relief in the engine. Impasto perturbs the lighting within a silhouette. A gap in the straw or a jagged outline still needs geometry work.
+
+<a id="try-a-uv-diagnostic-in-five-minutes"></a>
 
 ## Try a UV diagnostic in five minutes
 
@@ -66,17 +119,21 @@ finally:
 PY
 ```
 
-**Check the result.** Look for `shader_reloaded` and a coloured scene. UVs on a packed page may cover only a narrow colour range. To magnify them, change `fract(uv)` to `fract(uv * 16.0)` and send the pair again.
+**Check the result.** Look for `shader_reloaded` and a coloured scene. At U = V = 0.5 the raw output is RGB (0.5, 0.5, 0.22) <span aria-hidden="true" style="display:inline-block;width:3em;height:1em;background:#808038;border:1px solid #0005"></span> before display conversion. UVs on a packed page may cover only a narrow colour range. To magnify them, change `fract(uv)` to `fract(uv * 16.0)` and send the pair again.
 
-**Test recovery.** Replace `0.22` with an undefined name such as `missingBlue` and resend. Expect a compiler log and the last working image. The bridge swaps programs only after a successful compile and link. A successful custom reload disables the built-in specializations, including the experimental paint path. **Close and relaunch the preview** to restore the built-ins. Disconnecting the client leaves the replacement active.
+**Test recovery.** Replace `0.22` with an undefined name such as `missingBlue` and resend. Expect a compiler log and the last working image. The bridge swaps programs only after a successful compile and link. A successful custom reload disables the built-in specializations, including built-in Impasto. **Close and relaunch the preview** to restore the built-ins. Disconnecting the client leaves the replacement active.
 
 See [the bridge implementation](../../engine/stubs/debug_server.cc), [Python client](../../tests/debug_bridge_client.py) and [reload regression tests](../../tests/test_phase_b.py).
 
+<a id="check-impasto-in-the-shipping-renderer"></a>
+
 ## Check impasto in the shipping renderer
 
-Desktop GL, Android GLES 3 and WebGL 2 share the built-in `IMPA` and `SKYI` programs. [Platform checks and Metal sequence](../plans/2026-12-20-impasto-all-platforms.md) track the port. Live controls work independently of desktop shader source reload.
+Desktop GL, Android GLES 3 and WebGL 2 share the built-in `IMPA` and `SKYI` sources. Metal has matching MSL variants. The [deployment record](../diagnostics/midnight-painters-2026-12-20/deployment.md) distinguishes physical devices from SwiftShader and Simulator checks. Live controls work independently of desktop shader source reload.
 
 In The Midnight Painters, choose Still and Day. Switch **Surface relief** between 100 and 0. Watch the yellow café plaster while the dial and sky remain unchanged. The director writes a multiplier to mailbox 578. The renderer applies it only to `IMPA` before recording a draw. A value of 100 preserves each material’s own strength. Zero uses the ordinary program.
+
+<a id="try-the-painted-sky"></a>
 
 ## Try the painted sky
 
@@ -86,32 +143,31 @@ The `SKYI` material uses an opaque prelit mesh matte. Its `RLF ` companion packs
 
 Metal uses the same slope maps, material values and time palette. Its separate MSL variants bind a companion texture and three parameter vectors at fragment index 2. Run `python3 -m pytest -q tests/test_metal_style_variants.py` on a Mac with the macOS and iPhoneOS Metal tools to compile both variants. Compare the shipping engine at the same camera poses before signing off Apple rendering.
 
-## Try the original impasto experiment on the haystacks and café
+<a id="compare-the-mainline-controls"></a>
 
-These commands assume the existing experimental worktree and its local build. Start from the main checkout. The three extra controls and the comparison captures live in that worktree.
+## Compare the mainline controls
+
+Use a matching engine and freshly exported level. From the checkout root, run the build commands in the [level README](../../wflevels/midnight_painters/README.md#run-from-the-repository-root), then launch the fixed view.
 
 ```sh
-cd .worktrees/midnight-impasto
-xdg-open "$PWD/docs/investigations/impasto/index.html"
-WF_WALL_CLOCK=10:08:00@1 bash wflevels/midnight_painters/run.sh \
+WF_WALL_CLOCK=2026-12-20T10:08:00@0 bash wflevels/midnight_painters/run.sh \
   '--property=MidnightPaintersSettings.Camera motion=1' \
-  '--property=MidnightPaintersSettings.Impasto relief=60' \
-  '--property=MidnightPaintersSettings.Sun bearing=90' \
-  '--property=MidnightPaintersSettings.Sweep light=1'
+  '--property=MidnightPaintersSettings.Time of day=2' \
+  '--property=MidnightPaintersSettings.Surface relief=100' \
+  '--property=MidnightPaintersSettings.Sun bearing=58'
 ```
 
-| Live control | Default | How to use it |
-|---|---:|---|
-| Impasto relief | 0% | Start at 60%. Set zero for the ordinary material program. |
-| Sun bearing | 58° | Hold at 30°, then 150° to compare opposite edges. |
-| Sweep light | Off | Oscillate ±65° about the bearing over 20 seconds. Keep the clock advancing. |
+**Sun bearing** defaults to 58°. For a moving highlight use `@1` and enable **Sweep light**. Match the bearing when comparing flat and raised surfaces. For a more detailed view see the [original comparison gallery](../investigations/impasto/index.html). Its experimental slider labels differ from the current [settings schema](../../wfsource/source/oas/midnightpainterssettings.oas).
 
-1. In the browser choose **Haystack** and drag the divider through one gold stroke. Change bearing and follow its edges. The highlights should move across the stroke while the underlying colour stays attached to the mesh.
-2. Choose **Café**. Inspect the plaster and compare the dial at the same bearing. The dial should remain identical across relief settings. The actual sun also changes ordinary lighting, so compare each raised image with the flat one at the same angle.
-3. Choose **Farm**. Look for fine highlights breaking up in the distance. Review the moving preview for shimmer. Still frames alone cannot test stability.
-4. From the worktree root run `python3 docs/investigations/impasto/check.py` to check the saved pairs. The worktree's `docs/investigations/impasto/README.md` gives the capture and live sweep commands.
+<a id="where-the-live-controls-go"></a>
 
-The experiment derives slopes and a gloss mask from the pigment image. The shading changes inside each silhouette. A gap between straw pieces, a hard outline or a mismatched stroke scale needs mesh or UV work. Colour-derived ridges can also misread a dark painted mark as a depression. For deliberate control, author a separate height field.
+### Where the live controls go
+
+The [director](../../wflevels/midnight_painters/director.py) writes global user mailboxes 573–575 for sky time, relief and stars, and 578 for surface strength. The engine supplies capability 576. At 50% surface relief, the café's authored 0.35 becomes 0.175. [The backend wrapper](../../wfsource/source/gfx/glpipeline/backend_factory.cc) records that effective strength once.
+
+These mailbox numbers are level conventions. [Level setup](../../wfsource/source/game/level.cc) checks `MidnightPaintersSettings` for paint controls and `MondriaanSettings` for fill at 579. In another level ordinary surface relief defaults to a multiplier of one and fill defaults to zero. For a reusable new control, specify who owns it, how the director selects it and how the next level resets it. See [system and actor mailbox scopes](lighting.md#choose-the-mailbox-scope).
+
+<a id="author-lighting-in-blender"></a>
 
 ## Author lighting in Blender
 
@@ -135,7 +191,7 @@ blender -b -t 4 --python-exit-code 1 -P wflevels/faery_garden/lightmaps.py
 bash scripts/clocks-levels.sh update faery_garden
 ```
 
-The bake stores linear RGB with 0.5 as the neutral multiplier, a padded 1024 × 512 atlas, and a JSON record of the geometry and image hashes. The regular build checks those hashes and packages the texture. Optional houses, faeries and moving props stay outside this bake.
+The bake stores linear RGB with <span aria-hidden="true" style="display:inline-block;width:3em;height:1em;background:#bcbcbc;border:1px solid #0005"></span> 0.5 per channel as the neutral multiplier, a padded 1024 × 512 atlas, and a JSON record of the geometry and image hashes. The regular build checks those hashes and packages the texture. Optional houses, faeries and moving props stay outside this bake.
 
 Use **Lighting view** in Færy Garden to inspect 0 final, 1 emission, 2 filtered bloom or 3 local lighting. Set **Scene bloom** off to isolate authored emitters. Change **Exposure** separately from **Bloom intensity** and **Bloom radius**. A point light or an `EMIS` slot activates scene lighting automatically. The optional `scenelighting.inc` group supplies shared image controls. Færy Garden and Under the Beech use this path.
 
@@ -147,78 +203,153 @@ Use **Emission scale** on the mesh actor to control its luminous slots. Set **Re
 
 See the [desktop lighting examples](../plans/2026-12-22-gnome-cuckoo-village.md#one-lighting-system-for-any-level). The [lighting review](../diagnostics/faery-garden-2026-12-21/README.md) shows the resulting desktop views.
 
+<a id="read-a-material-by-fourcc"></a>
+
 ## Read a material by FOURCC
 
-The [implementation plan](../plans/2026-12-20-material-shaders.md) uses a FOURCC, a four-byte ASCII code, to identify a shader and each of its inputs. The unscoped diagnostic above replaces the general GL program. The scoped command below targets the impasto program.
+The [material contract](../plans/2026-12-20-material-shaders.md) uses a FOURCC, a four-byte ASCII code, to identify a shader and each of its inputs. The unscoped diagnostic above replaces the general GL program. The scoped command below targets the impasto program.
 
 In Blender, open **Material Properties → World Foundry Shader** on a lit, opaque, textured wall. Choose **Impasto** and enter the relief filename. The model stores `IMPA`. A second wall can use the same shader with a lower strength.
 
 | Blender control | FOURCC | What to check in the exported material |
 |---|---|---|
 | Shader | `IMPA` | The shader chunk for this material slot |
-| Base colour | `DIFF` | The slot's existing texture in `MATL` |
+| Base colour | `DIFF` | Inherited from `MATL`. No separate `DIFF` child is written |
 | Relief texture | `'RLF '` | A separate relief map. The fourth byte is a space. |
-| Strength | `STRN` | 0.60 before 16.16 encoding |
-| Gloss | `GLOS` | 30% sets the reflected intensity |
-| Roughness | `RGHN` | 80% spreads the highlight |
+| Strength | `STRN` | Default 0.60 before 16.16 encoding |
+| Gloss | `GLOS` | Default 30% sets the reflected intensity |
+| Roughness | `RGHN` | Default 80% spreads the highlight |
 
 **When inspecting an IFF dump**, match the children of `MSHD` to `MATL` slots in order. Two adjacent `IMPA` chunks can represent different materials. Within each slot, look up the inputs by tag. An empty `STND` chunk selects ordinary shading. If all slots are ordinary, the exporter omits `MSHD`.
 
+The companion name in `RLF ` occupies 256 bytes, including a terminating zero and padding. For `LMAP` this is the irradiance filename. For paint it identifies the slope map. The paint scalars use unsigned 16.16 values in the range 0–1. `EMIS` uses one `ESTR` value in the range 0–16. `WATR` has an empty body.
+
 **When targeting a reload**, the scoped command takes `IMPA`. It updates every material using that shader. To adjust just one wall, change that material's `STRN` value. Preserve all four bytes when copying a code, especially the trailing space in `"RLF "`.
+
+<a id="verify-material-shaders-on-desktop-gl"></a>
 
 ## Verify material shaders on desktop GL
 
-Use Linux, Blender 5, Pillow, a built Midnight Painters level and the Linux build container. Run these commands from the checkout root. The fixture copies the level into `build-docker/shader-test/` before replacing the road mesh in that copy.
+Use Linux, Blender 5, Pillow and a matching desktop build. The fixture script runs on the host and needs the Blender add-on and release level tools, including Textile. Run from the checkout root. **Rebuild Midnight Painters after settings schema changes.** The director embeds numeric property IDs. An older export can read the wrong field even when the level loads. The fixture copies the built level to `build-docker/shader-test/` and replaces only the copy’s road mesh. Its companion is `test_ridge.tga` so the village keeps its own `ridge.tga`.
 
 ```sh
-cargo build --offline --release --manifest-path wftools/textile-rs/Cargo.toml
-bash tests/build_material_shader_fixture.sh
 scripts/in-linux-container.sh scripts/build-wf-game-container.sh
+WF_ROTATION_TIMER=1 bash wflevels/midnight_painters/build.sh
+bash tests/build_material_shader_fixture.sh
 scripts/in-linux-container.sh xvfb-run -a -s "-screen 0 1280x720x24" python3 tests/material_shader_gl.py /build/wf-game/src/engine/wf_game
 ```
 
+On a host with the release level tools, Blender add-on and a matching native desktop build, use `WF_LEVEL_BUILD_HOST=1 WF_ROTATION_TIMER=1 bash wflevels/midnight_painters/build.sh`, then `bash tests/build_material_shader_fixture.sh` and `python3 tests/material_shader_gl.py "$PWD/engine/wf_game"` under a working GL display.
+
 The [Blender fixture](../../tests/material_shader_fixture.py) puts six slots on one mesh. Its base texture is 64 × 64 and its relief map is 128 × 128. Supply linear data in the relief map. Red and green encode U and V slopes with neutral 128 and scale 120. Blue masks the highlights. The shader derives the tangent directions from UVs and fades relief at a distance. Use ordinary shading for transparent, palette, repeating or prelit surfaces.
+
+| Panel from left | Built-in result | Scoped diagnostic |
+|---|---|---|
+| 1 | Standard reference | Unchanged |
+| 2 and 3 | Identical raised paint in two distinct slots | Both turn green |
+| 4 | Mirrored UVs and a sharper highlight | Turns green |
+| 5 | Constant UVs give no usable tangent, so it matches panel 1 | Still an active Impasto slot, turns green |
+| 6 | Zero strength matches panel 1 | Unchanged |
+
+| Built-in Impasto | Scoped replacement |
+|---|---|
+| ![Six panels with relief on panels two through four](shaders/static-before.png) | ![Green diagnostic on the four middle panels only](shaders/static-green.png) |
 
 The [live test](../../tests/material_shader_gl.py) compares panel interiors in static and streamed draws. Inspect `static-before.png`, `static-green.png`, `static-after-error.png` and `static-reset.png` in the test directory. The four middle panels turn green. Invalid replacements leave them green. Reset restores the original shading. Insert `env WF_STATIC_MESH_TEST=loss:9` before `python3` in the final command to exercise simulated resource loss.
 
-For your own preview, pass a complete source pair and a distinct request ID to the connected bridge client. The live test includes a minimal diagnostic pair.
+To try the scoped diagnostic on the running village, start a **fresh process** with the debug port from the UV example. Leave the general program untouched. From the checkout root run the following script. It uses the exact source pair tested above.
 
-```python
-client.material_shader("IMPA", "preview-1", vertex_source, fragment_source)
-client.material_shader("IMPA", "restore-1")  # Restore the built-in program
+```sh
+PYTHONPATH=tests python3 - <<'PY'
+from debug_bridge_client import BridgeClient
+from material_shader_gl import VS, FS
+
+client = BridgeClient(port=18941, timeout=30)
+try:
+    reply = client.material_shader("IMPA", "preview-1", VS, FS)
+    if reply["op"] != "shader_reloaded":
+        raise SystemExit(reply)
+    import time
+    time.sleep(10)  # Inspect the painted surfaces before automatic reset.
+finally:
+    try:
+        print(client.material_shader("IMPA", "restore-1"))
+    finally:
+        client.close()
+PY
 ```
 
-The linked program must keep `u_mvp` (mat4), `u_impasto` (vec3), `u_reliefUV` (vec4), `u_tex` and `u_relief` (both sampler2D) active. The three impasto components are strength, gloss and roughness. To regenerate the FOURCC header after editing the registry, run `python3 wftools/wf_blender/material_shaders.py`.
+The linked program must keep `u_mvp` (mat4), `u_impasto` (vec3), `u_reliefUV` (vec4), `u_tex` and `u_relief` (both sampler2D) active. The three impasto components are strength, gloss and roughness.
+
+<a id="integrate-a-built-in-shader"></a>
 
 ## Integrate a built-in shader
 
-Engine changes require prior discussion and explicit approval. Start a proposal with one scene, the affected surfaces, the texture inputs, a zero-effect reference and the fallback on each backend. The following checklist describes the existing code paths.
+**Discuss and obtain approval before editing engine code.** Describe which surfaces or views should change, where their inputs come from, how to turn the effect off and what an unsupported renderer should draw. Start with one scene containing an ordinary reference beside the affected surface.
 
-| Step | Where to work | What to verify |
-|---|---|---|
-| Choose the scope | [Game camera](../../wfsource/source/game/camera.cc), [graphics camera](../../wfsource/source/gfx/camera.cc) | Use camera style state for scene-wide effects. Surface-specific effects need a material selector. |
-| Define the inputs | [Blender exporter](../../wftools/wf_blender/export_level.py), [material loader](../../wfsource/source/gfx/rendobj3.cc) | Identify the material slot, texture pages, UV transforms and colour spaces. Check the exported mesh and packed page. |
-| Carry draw state | [Backend interface](../../wfsource/source/gfx/renderer_backend.hp), [wrapper](../../wfsource/source/gfx/glpipeline/backend_factory.cc) | Keep queued geometry with its original state. Forward changes through recording and replay. |
-| Submit geometry | [Streaming](../../wfsource/source/gfx/glpipeline/rendobj3.cc), [static meshes](../../wfsource/source/gfx/glpipeline/static_mesh.cc) | Exercise both paths, including compact normals. Split batches when bindings or program state differ. |
-| Build and select GL variants | [Modern GL](../../wfsource/source/gfx/glpipeline/backend_modern.cc) | Follow `kVS`, `kFS`, `LinkBuiltinProgram`, `FetchUniformLocations` and `Flush`. Handle style switches, custom reload and context recreation. |
-| Match other targets | [Metal backend](../../wfsource/source/gfx/metal/backend_metal.mm) | Verify the matching MSL implementation and explicitly test fallback on unsupported paths. |
+<a id="follow-a-material-from-blender-to-the-gpu"></a>
+
+### Follow a material from Blender to the GPU
+
+Trace `IMPA` through these steps when adding a surface shader. A registration in Blender alone gives you a selector without a working export or draw.
+
+1. **Define the contract.** In [material_shaders.py](../../wftools/wf_blender/material_shaders.py) choose a unique four-byte printable ASCII identifier. Specify input tags, defaults, units, ranges and legal surfaces. Update `encode`, `decode` and validation together. The relief controls are shared by `IMPA` and `SKYI`, so adding a field to `CONTROLS` changes both. After approval regenerate [shader_codes.h](../../wfsource/source/gfx/shader_codes.h) with `python3 wftools/wf_blender/material_shaders.py` and review the diff.
+2. **Expose the inputs.** In [panels.py](../../wftools/wf_blender/panels.py) register the material properties, show relevant fields and explain missing inputs. In [export_level.py](../../wftools/wf_blender/export_level.py) cover packed images, UV seams and import. Export two slots with different strengths and one ordinary slot. Reopen the exported mesh and compare all three.
+3. **Pack the assets.** [Textile](../../wftools/textile-rs/src/texture.rs) reads the material records independently. Teach `companion_maps` to recognise the code even if the shader needs no secondary texture. Verify the base and companion filenames in the cooked page mappings. Different map sizes expose accidental reuse of the base rectangle.
+4. **Load and validate.** [shader_slots.h](../../wfsource/source/gfx/shader_slots.h) validates the assignment before [rendobj3.cc](../../wfsource/source/gfx/rendobj3.cc) resolves textures. Reject missing or extra slots, malformed lengths, invalid input combinations and out-of-range values. A malformed assignment falls back as a unit. A valid assignment with one incompatible surface can leave just that slot ordinary.
+5. **Bind per draw.** Extend [Binding and its equality check](../../wfsource/source/gfx/material_shader.h) for new state. Keep the base material on the model. Apply actor-specific scaling in [InstanceShader](../../wfsource/source/gfx/rendobj3.hp). Submit the binding through [streamed faces](../../wfsource/source/gfx/glpipeline/rendobj3.cc) and [static geometry](../../wfsource/source/gfx/glpipeline/static_mesh.cc). The [wrapper](../../wfsource/source/gfx/glpipeline/backend_factory.cc) must preserve effective values for queued draws and replay. Change one input and check its neighbour.
+6. **Select and execute.** In [modern GL](../../wfsource/source/gfx/glpipeline/backend_modern.cc) follow `kVS`, `kFS`, `LinkBuiltinProgram`, `FetchUniformLocations` and `Flush`. Define eligibility, program precedence, sampler units, UV transforms, resource recreation and cleanup. Mirror the contract in [Metal](../../wfsource/source/gfx/metal/backend_metal.mm). For scoped reload add program selection, validation, rollback and reset. The [bridge](../../engine/stubs/debug_server.cc) transports the request.
+7. **Prove fallback.** Keep ordinary geometry visible. The [shared backend](../../wfsource/source/gfx/renderer_backend.hp) reports each unsupported active code once per renderer. Compare a forced unsupported draw with the same ordinary surface under identical lighting. Include repeated frames, both geometry paths, an off state and a level switch. See the [Impasto fallback comparison](../plans/2026-12-20-material-shaders.md).
+
+<a id="camera-styles-and-watercolor"></a>
+
+### Camera styles and Watercolor
+
+A camera style follows the view. The [camera OAD](../../wfsource/source/oas/camera.oas) supplies water absorption, caustics and toon settings. [Game camera](../../wfsource/source/game/camera.cc) reads them, [graphics camera](../../wfsource/source/gfx/camera.cc) submits the view, and [RBStyleShadingActive](../../wfsource/source/gfx/renderer_backend.hp) determines when style shading applies. Keep the disabled path intact and check the next camera for leaked state.
+
+[WATERCOLOR](../plans/2026-12-22-gnome-cuckoo-village.md#watercolor-renderer) is proposed for the Gnomes village. It has no registered material code. For the first approved trial, compare the same root, green door, moving clock hand and cutout feather with the wash off and on. Keep pigment anchored to the object, paper grain fixed to the view and the HUD outside the wash.
+
+**Test the lantern early.** Modern GL currently skips its scene lighting pass when a camera style is active. Decide how to preserve emission, local light and bloom before accepting the style. Check the moving lantern and fireplace under the same camera, time and exposure with the wash at zero and at full strength.
+
+<a id="verify-the-change"></a>
+
+### Verify the change
+
+Run these checks from the checkout root. Use a desktop GL display for GLX, Chrome with Playwright for WebGL 2, and a Mac with Apple Metal tools for native shader compilation.
+
+```sh
+python3 -m pytest -q -rs tests/test_material_shaders.py tests/test_style_shader_compile.py \
+  tests/test_impasto_webgl.py tests/test_metal_style_variants.py
+cargo test --offline --manifest-path wftools/textile-rs/Cargo.toml pack_lightmap_alongside_emission_and_water
+```
+
+- [Material tests](../../tests/test_material_shaders.py) cover the generated header, both readers, malformed records, Blender UV2 round trips and headless fallback. Add positive and negative cases for each new code.
+- Extend the [GL and GLES variant list](../../tests/test_style_shader_compile.py) and [Metal checks](../../tests/test_metal_style_variants.py). The [WebGL test](../../tests/test_impasto_webgl.py) draws paint and sky under SwiftShader and restores the context. Add the new program explicitly. A skipped compiler or software renderer leaves hardware verification open.
+- Compare matched captures on desktop GL, Android GLES, WebGL 2 and Metal. Check a moving camera, cutouts, deformed meshes, pause and resume, and switching levels. For shared TVs use the [coordinator](../device-coordinator.md).
+- Give each independent performance comparison a live control. Hold the camera, lighting, resolution and scene counts fixed, show FPS and record complete off → on → off windows. Restore normal defaults afterwards.
+
+<a id="keep-the-shader-contract-intact"></a>
 
 ### Keep the shader contract intact
 
 - Desktop GL injects GLSL 330 core. Android GLES and WebGL 2 inject GLSL ES 300 with high precision for floats and integers. Omit `#version` in bridge sources.
-- The built-in vertex locations are 0 position, 1 colour, 2 UV, 3 normal, 4 opacity, 5 dark palette and 6 light palette. Read the current declarations in `kVS` before copying an example. The compact mesh path decodes normals before lighting.
+- The built-in vertex locations are 0 position, 1 colour, 2 UV, 3 normal, 4 opacity, 5 dark palette, 6 light palette and, in the scene variant, 7 UV2. Read the current declarations in `kVS` before copying an example. The compact mesh path decodes normals before lighting.
 - Keep light vectors and normals in the same space. Perturb the normal before fog and preserve opacity, palette handling and cutouts. Never sample a relief map for an unrelated material.
 - The bridge binds uniforms the backend knows about. A new sampler or slider needs host-side binding. Use a constant for a first diagnostic.
 - For a level setting, follow the existing OAS registration and generated header/schema workflow. Expose each independently tested feature live. Hold camera and lighting steady for comparisons.
+
+<a id="troubleshooting"></a>
 
 ### Troubleshooting
 
 | Symptom | Check first |
 |---|---|
+| The panel screenshot still shows the previous shader | The bridge confirms the program swap before the display catches up. Allow queued frames to finish before comparing pixels. |
+| Relief is barely visible even at 100% | Rebuild the level and engine from matching schemas. Check that the director writes 1 to global user mailbox 578 in Midnight Painters. |
 | No response | Verify the localhost port, both nonempty sources, and a running render loop. |
 | Compilation or link error | Read the returned log. Remove duplicate headers and match varying names, types and precision across stages. |
 | A reload succeeds but everything changes | The bridge replaced the general program. Restart before evaluating built-in variants. |
 | One object changes when another appears | Compare batch keys, texture bindings and the static and streaming paths. |
 | The relief looks inverted | Inspect V orientation after export, mirrored UVs and the slope sign with a known ridge. |
-| Moving light stands still | A frozen clock uses `@0`. Use `@1` and enable the sweep in the experimental build. |
+| Moving light stands still | A frozen clock uses `@0`. Use `@1` and enable **Sweep light** in Midnight Painters. |
 | Good on desktop, absent elsewhere | Check the active backend and feature support. Desktop captures establish no TV performance result. |
