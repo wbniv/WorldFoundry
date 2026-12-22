@@ -7,7 +7,7 @@ from math import ceil
 from pathlib import Path
 from statistics import median
 
-from measure import POTS, WATER, summary
+from measure import FIXED, POTS, WATER, summary
 
 
 def table(path):
@@ -19,9 +19,11 @@ def table(path):
                     r[key] = float(value) if "." in value else int(value)
             groups[r["window"]].append(r)
     sequence = WATER if len(groups) > len(POTS) else POTS
+    if groups[1][0]["mode"] == "clear" and len(groups) == len(FIXED):
+        sequence = FIXED
     runs = {r["run"] for g in groups.values() for r in g}
     print(
-        f"\n{path.name} · {len(runs)} launches · 60 Hz, 1,125 normalized scanlines per frame"
+        f"\n{path.name} · {len(runs)} launches per condition · 60 Hz, 1,125 normalized scanlines per frame"
     )
     print(
         "| Window | Engine FPS | Median | P05 | Presented FPS | CPU scanlines | GPU scanlines | GPU coverage |"
@@ -30,7 +32,11 @@ def table(path):
     result = {}
     total_samples = total_frames = 0
     rows = [r for g in groups.values() for r in g]
-    for col in ("draws", "triangles", "static_draws"):
+    for col in (
+        "draws",
+        "faces_submitted" if sequence == FIXED else "triangles",
+        "static_draws",
+    ):
         if len({r[col] for r in rows}) != 1:
             raise ValueError("Mismatched geometry across trials")
     for i, mode in enumerate(sequence, 1):
@@ -75,6 +81,17 @@ def table(path):
             (7, 9, 11),
         ]
     )
+    if sequence == FIXED:
+        print("Separate launches relative to Clear · FPS, CPU, GPU")
+        for i in range(2, len(FIXED) + 1):
+            print(
+                FIXED[i - 1],
+                *[
+                    "—" if None in (x, y) else f"{y / x - 1:+.2%}"
+                    for x, y in zip(result[1], result[i])
+                ],
+            )
+        return
     print("\nControl, trial, control · change in FPS, CPU, GPU")
     for a, b, c in triples:
         changes = [

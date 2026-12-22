@@ -46,5 +46,65 @@
       "lib/arm64-v8a/libwf_game.so": "5123184a9fd2cb4df9851cc5bc5bedeffdf2ffa84f0ebc094ea9573eac58095c",
       "lib/armeabi-v7a/libwf_game.so": "b9548949d30985406b542eeab62f02ef933cf53d41a60144690fa75c5aeb1567"
     }
+  },
+  "sea-stars-clear": {
+    "levelSha256": "0ffceaa594c92947b6f2672461fa0862d0dab263c695890c64e0121b7abb5604",
+    "cdSha256": "f098abe2736b24fa2a300a230e187b3afa9586f9ff5f6c45b4ca6392476a291d",
+    "apkSha256": "c0de8cd3059dcb4cbf21a0e7b3e2d1730e08b61d44afd51530b0d69b09a1b544",
+    "package": "org.worldfoundry.wf_game.baseline",
+    "runtimeApkSha256": "ca7aaef2341532810d1460f1b2f92cfb30882bf081b0773d27cc53bcf1b324be",
+    "runtimeFiles": {
+      "classes.dex": "1c390c460f8d476e662f07449e0b24e0a367b60deffa4508fcac17b2bf192fdf",
+      "lib/arm64-v8a/libwf_game.so": "5123184a9fd2cb4df9851cc5bc5bedeffdf2ffa84f0ebc094ea9573eac58095c",
+      "lib/armeabi-v7a/libwf_game.so": "b9548949d30985406b542eeab62f02ef933cf53d41a60144690fa75c5aeb1567"
+    }
+  },
+  "sea-stars-fog": {
+    "levelSha256": "a89347523b005c9bd07360a2efe13903da8cea14284abc2425f6b9d5eddf2aad",
+    "cdSha256": "85614069a4d8601bb304598d418d190314e0e23db8eb715b57d65b08201fb42e",
+    "apkSha256": "44fe99c6ea3d6a878d31afe024c4789c47ad3ea712fe0c33e4625ef38af60735",
+    "package": "org.worldfoundry.wf_game.baseline",
+    "runtimeApkSha256": "ca7aaef2341532810d1460f1b2f92cfb30882bf081b0773d27cc53bcf1b324be",
+    "runtimeFiles": {
+      "classes.dex": "1c390c460f8d476e662f07449e0b24e0a367b60deffa4508fcac17b2bf192fdf",
+      "lib/arm64-v8a/libwf_game.so": "5123184a9fd2cb4df9851cc5bc5bedeffdf2ffa84f0ebc094ea9573eac58095c",
+      "lib/armeabi-v7a/libwf_game.so": "b9548949d30985406b542eeab62f02ef933cf53d41a60144690fa75c5aeb1567"
+    }
+  },
+  "sea-stars-absorb": {
+    "levelSha256": "ae59fb3c90163d5680063e539be24eafecb460d339dc6d8bdae3ba5a87c2d702",
+    "cdSha256": "55acd9c56e22c28c7a0ab6e08cb0eccffe0c56792f5c932da8d252d4d766181a",
+    "apkSha256": "5c6a940e95012741aa9b2ddb8b3c52dde789a495d29962cec2fe4429502fa889",
+    "package": "org.worldfoundry.wf_game.baseline",
+    "runtimeApkSha256": "ca7aaef2341532810d1460f1b2f92cfb30882bf081b0773d27cc53bcf1b324be",
+    "runtimeFiles": {
+      "classes.dex": "1c390c460f8d476e662f07449e0b24e0a367b60deffa4508fcac17b2bf192fdf",
+      "lib/arm64-v8a/libwf_game.so": "5123184a9fd2cb4df9851cc5bc5bedeffdf2ffa84f0ebc094ea9573eac58095c",
+      "lib/armeabi-v7a/libwf_game.so": "b9548949d30985406b542eeab62f02ef933cf53d41a60144690fa75c5aeb1567"
+    }
+  },
+  "sea-stars-both": {
+    "levelSha256": "c5aefdf988c396cbe4d2b072462d538684cd44fbc05dd5fdbbdc020f3652a575",
+    "cdSha256": "8c9345454d81cb1a8bd21f81e46ed2ddb2b5da27363178207650717865eb972e",
+    "apkSha256": "288be86ed620d868812995f13e4ac3ad91ad59c286179586f8f677c4e6b7b591",
+    "package": "org.worldfoundry.wf_game.baseline",
+    "runtimeApkSha256": "ca7aaef2341532810d1460f1b2f92cfb30882bf081b0773d27cc53bcf1b324be",
+    "runtimeFiles": {
+      "classes.dex": "1c390c460f8d476e662f07449e0b24e0a367b60deffa4508fcac17b2bf192fdf",
+      "lib/arm64-v8a/libwf_game.so": "5123184a9fd2cb4df9851cc5bc5bedeffdf2ffa84f0ebc094ea9573eac58095c",
+      "lib/armeabi-v7a/libwf_game.so": "b9548949d30985406b542eeab62f02ef933cf53d41a60144690fa75c5aeb1567"
+    }
+  },
+  "sea-stars-web": {
+    "levelSha256": "bc30107d4eff2ce268bc2795393d6aa0b8df37009deaf11f2a0018d21dadeeaa",
+    "cdSha256": "bcb57a3194df523c76877d93ee9b466311776cf8f5a77fdc83093807f7a48173",
+    "apkSha256": "23155f0fec5cfb6c13bc3b7fe5150f61df1d3cdd5be78e53881026508bd7710a",
+    "package": "org.worldfoundry.wf_game.baseline",
+    "runtimeApkSha256": "ca7aaef2341532810d1460f1b2f92cfb30882bf081b0773d27cc53bcf1b324be",
+    "runtimeFiles": {
+      "classes.dex": "1c390c460f8d476e662f07449e0b24e0a367b60deffa4508fcac17b2bf192fdf",
+      "lib/arm64-v8a/libwf_game.so": "5123184a9fd2cb4df9851cc5bc5bedeffdf2ffa84f0ebc094ea9573eac58095c",
+      "lib/armeabi-v7a/libwf_game.so": "b9548949d30985406b542eeab62f02ef933cf53d41a60144690fa75c5aeb1567"
+    }
   }
 }

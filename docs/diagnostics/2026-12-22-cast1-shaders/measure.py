@@ -68,14 +68,33 @@ def groups(log, water):
     return markers
 
 
-def extract(log, water, times=()):
+FIXED = ("clear", "fog", "absorb", "both", "web")
+
+
+def extract(log, water, times=(), fixed=None):
     log = log.rsplit("=== wf_game android_main", 1)[-1]
     markers = groups(log, water)
     rows = list(intervals(log))
-    if tuple(name for name, _ in markers) != (WATER if water else POTS):
+    expected = (fixed,) if fixed else (WATER if water else POTS)
+    if tuple(name for name, _ in markers) != expected:
         raise ValueError(f"Unexpected state sequence {markers}")
     if len(rows) != log.count("frame-window:"):
         raise ValueError("Missing profile data")
+    if fixed:
+        # Active deformers change backface rejection even with the director clock held.
+        # Require the same source faces and account for every culled triangle.
+        counts = [
+            dict(
+                re.findall(
+                    r"frame-count: (faces-submitted|faces-culled|render-actors) frames=\d+ mean=([\d.]+)",
+                    w,
+                )
+            )
+            for w in log.split("frame-window:")[1:]
+        ]
+        for row, counters in zip(rows, counts):
+            for k in ("faces-submitted", "faces-culled", "render-actors"):
+                row[k.replace("-", "_")] = float(counters[k])
     result = []
     for pos, (state, start) in enumerate(markers):
         stop = markers[pos + 1][1] if pos + 1 < len(markers) else len(rows)
@@ -87,7 +106,7 @@ def extract(log, water, times=()):
             raise ValueError(
                 f"Short {state} window, markers={markers}, intervals={len(rows)}"
             )
-        block = usable[:6]
+        block = usable[-6:] if fixed else usable[:6]
         for a, b in zip(block, block[1:]):
             if a["end_ns"] != b["start_ns"]:
                 raise ValueError("Gap in profile")
@@ -96,6 +115,13 @@ def extract(log, water, times=()):
                 raise ValueError("Short or stalled window")
             if r["phong_draws"] != (8 if state in ("phong", "cel") else 0):
                 raise ValueError(f"Draw mode mismatch in {state}: {r}")
+            if fixed and (
+                r["faces_submitted"] != 54292
+                or r["render_actors"] != 14
+                or abs(r["triangles"] + r["faces_culled"] - r["faces_submitted"])
+                > 0.002
+            ):
+                raise ValueError("Sea Stars geometry or culling mismatch")
             # SurfaceFlinger and engine windows use device monotonic time.
             # Keep only fully covered intervals in the presentation trace.
             count = ""
@@ -105,7 +131,7 @@ def extract(log, water, times=()):
                 )
             r.update(mode=state, window=pos + 1, presents=count)
             result.append(r)
-    for col in ("draws", "triangles", "static_draws"):
+    for col in ("draws", "faces_submitted" if fixed else "triangles", "static_draws"):
         values = {r[col] for r in result}
         if len(values) != 1:
             raise ValueError(f"Changed {col}: {sorted(values)}")
@@ -134,11 +160,20 @@ def check_inputs(path, rows):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--water", action="store_true")
+    ap.add_argument(
+        "--fixed",
+        action="store_true",
+        help="Sea Stars, three runs for each mode in FIXED order",
+    )
     ap.add_argument("csv", type=Path)
     ap.add_argument(
         "runs", type=Path, nargs="+", help="Coordinator run-N directories in run order"
     )
     args = ap.parse_args()
+    if args.fixed and len(args.runs) != 3 * len(FIXED):
+        ap.error(
+            "Expected three launch directories each for Clear, Fog, Absorb, Both and Web"
+        )
     all_rows = []
     for run, path in enumerate(args.runs, 1):
         log = (path / "wf.log").read_text(errors="replace")
@@ -148,7 +183,12 @@ def main():
             if report.get("sampling_holes")
             else json.loads((path / "presents-ns.json").read_text())
         )
-        rows = extract(log, args.water, times)
+        fixed = FIXED[(run - 1) // 3] if args.fixed else None
+        rows = extract(log, args.water or args.fixed, times, fixed)
+        if fixed:
+            for r in rows:
+                r["window"] = FIXED.index(fixed) + 1
+            run = (run - 1) % 3 + 1
         if args.water:
             check_inputs(path, rows)
         for i in range(0, len(rows), 6):

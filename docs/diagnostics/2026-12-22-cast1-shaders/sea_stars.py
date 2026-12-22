@@ -11,9 +11,17 @@ import build
 
 root = build.ROOT
 name = "aquarium_sea_stars"
-src = root / "wflevels" / name
+src = Path(os.getenv("STARS_SOURCE", root / "wflevels" / name))
+mode = sys.argv[2] if len(sys.argv) > 2 else "clear"
+flags = {
+    "clear": [],
+    "fog": ["Linear fog"],
+    "absorb": ["Test absorption"],
+    "web": ["Test caustics"],
+    "both": ["Test absorption", "Test caustics"],
+}[mode]
 base = build.OUT
-out = base / "stars-profile"
+out = base / ("stars-profile-" + mode)
 dest = out / name
 dest.mkdir(parents=True, exist_ok=True)
 for pat in (
@@ -48,6 +56,7 @@ text = text.replace(
         """\n\t\t{ 'I32' { 'NAME' "%s" } { 'DATA' %dl } { 'STR' "%d" } }"""
         % (key, value, value)
         for key, value in [("Diagnostic override", 1), ("Seed", 7)]
+        + [(field, 1) for field in flags]
     ),
 )
 (dest / (name + ".lev")).write_text(text)
