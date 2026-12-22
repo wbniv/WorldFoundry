@@ -396,6 +396,7 @@ rows on commit.*
 - Added twelve committed plans that had no row on 2026‑12‑17, at the end of the table in creation-commit order: the December perm-page, Gompa, mipmapping, Clocks and About-viewer plans.
 - Added one committed plan that had no row on 2026‑12‑19, placed by creation commit: [device-performance-tier-and-smoke-default](2026-12-05-device-performance-tier-and-smoke-default.md).
 - Added one more committed plan that had no row on 2026‑12‑20, in creation-commit order: [midnight-painters](2026-12-19-midnight-painters.md).
+- Added the Under the Beech performance and shared TV picker plans on 22 December 2026.
 
 | [Aquarium: separate 50-fish Tiger Barbs tank](2026-10-02-aquarium-tiger-barbs.md) | Original three phases profiled and integrated. New separate tank has 50 barbs with 2.5–7 cm size variation; clownfish school scripts/state removed. Eight-tank APK built, native captures and 95 checks passed; installed and selector verified on Chromecast; fresh device profiling pending. | Implemented locally | Feature |
 | [Engine translucency support](2026-10-02-condo-translucency.md) | Shared material opacity and compositor implemented on desktop/Chromecast; simulated PR and three engine commits included. Condo integration, Apple/WebGL validation remain open. | `50982a16` | Investigation |
@@ -605,5 +606,7 @@ rows on commit.*
 | [Under the Beech · Gnome cuckoo village](2026-12-22-gnome-cuckoo-village.md) | [Explore the illustrated plan](2026-12-22-gnome-cuckoo-village.html) for two working clocks, an underground household, shared lighting and WATERCOLOR. | Desktop prototype · lighting and renderer proposed | Feature |
 | [Underwater lighting](2026-12-22-underwater-lighting.html) | Live controls in Sea Stars and the Thai reefs. Both Cel lighting orders are available for hardware review. | In progress | Feature |
 | [Phong, cel shading and Watercolor](2026-12-22-cel-and-watercolor.md) | Watercolor, diffuse Phong and Cel are implemented on the shader branch. Includes the three-row comparison and matched boxfish captures. | In progress | Feature |
-| [Where does Phong pay off?](2026-12-22-phong.html) | Compare the two Baseline rows and review [Cast1 CPU and GPU measurements](2026-12-22-phong.html#cast1). | Phase 1 implemented | Feature |
+| [Where does Phong pay off?](2026-12-22-phong.html) | Compare the Flat and Phong rows in Baseline and review [Cast1 CPU and GPU measurements](2026-12-22-phong.html#cast1). | Phase 1 implemented | Feature |
 | [Phase 2 · Update levels with Phong](2026-12-22-phong-todo.md) | Review the packed geometry and lighting of each release entry and separate first trials from controls. | Proposed | Feature |
+| [Under the Beech · Cast1 performance plan](2026-12-22-under-the-beech-performance.md) | Measure 100 houses at native 1080p against a sustained 30 FPS target and isolate rendering costs. | [`8360d5730`](https://github.com/wbniv/WorldFoundry/commit/8360d5730), [`565d7e975`](https://github.com/wbniv/WorldFoundry/commit/565d7e975) | Performance |
+| [One TV picker for 3D Clocks and Aquarium](2026-12-22-shared-tv-picker.md) | Both TV apps use one six-row scene picker with a large preview and native navigation. | [`42645fb7b`](https://github.com/wbniv/WorldFoundry/commit/42645fb7b) | Feature |

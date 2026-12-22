@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/eae476121) | Correct mipmapping status, distinguish Cast1 trials and explain indexed sampling |
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/3f8326f66) | Add per-material Cel shading, ground all three Baseline rows and highlight Sea Stars caustics |
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/e9a9b0ead) | Share underwater lighting across renderers and expose live Sea Stars and reef controls |
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/ae92a3c74) | Plan reusable underwater lighting and live Sea Stars controls with interactive 3D comparisons |
@@ -178,6 +179,10 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+eae476121	author	Will Norris
+eae476121	added	1
+eae476121	deleted	1
+eae476121	files	1
 3f8326f66	author	Will Norris
 3f8326f66	added	2
 3f8326f66	deleted	2
