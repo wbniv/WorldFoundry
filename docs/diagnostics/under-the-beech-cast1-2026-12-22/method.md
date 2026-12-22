@@ -76,3 +76,17 @@ Run [table.py](table.py) next to the three JSON files to regenerate both CSV sum
 Run `python3 docs/diagnostics/under-the-beech-cast1-2026-12-22/geometry.py` from the repository root for [mesh counts](geometry.py). It reads exported triangle records grouped by visibility mailbox. These are pre-culling geometry counts. Some groups are mutually exclusive.
 
 The unmodified scratch build of the original level, including About art and the rotation timer, matched the release standalone SHA-256 `c8b2b72625e12e653e832a1e5fa4ff0fe52031a53be9a7097a954b2144b59dca`. The two APKs had byte-identical `classes.dex` and `libwf_dream.so` for both ARM ABIs.
+
+## Native pre-culling repeat
+
+Use the release assets from `5f4114c99` for the [native baseline](native/README.md). Follow the build above with `python3 "$report/prepare.py" "$d" --native`. Keep the release recipe as `base.json` for the builder. Check that the diagnostic APK contains byte-identical classes.dex and native libraries. Submit **base**, **full**, **stress** in order. Download base into `"$d/release"`, full into `"$d/full"` and stress into `"$d/stress"`. Restore the release and verify the installed hash as above.
+
+Stress holds all 100 sites at second 128 on the second district route for 60 seconds. This changes the view and locks the count while retaining the Full sweep's winter and noon settings. Check the BH markers and the surface, viewport and scene dimensions. The release uses the saved settings path. Do not infer its exact house count from the schema.
+
+Run this from the repository root. The output goes to a separate native directory so the original resolution experiment remains available.
+
+```sh
+python3 "$report/native.py" "$d/release" "$d/full" "$d/stress"
+```
+
+For each run the analyzer prints mean FPS, five-second windows and thermal snapshots. Wide rows show house count, individual 11-second means, combined mean and counters. Counter columns are total CPU, update and render in normalized scanlines at 60 Hz with 1,125 scanlines per refresh, then draws and submitted faces. These are frame-window means, independent of physical scanout.

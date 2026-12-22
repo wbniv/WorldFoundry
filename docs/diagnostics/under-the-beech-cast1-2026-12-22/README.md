@@ -1,5 +1,7 @@
 # Under the Beech on Cast1 · 22 December 2026
 
+**[Current native baseline](native/README.md)**
+
 **Historical comparison.** This profile predates the reset correction. Only native 1920 × 1080 counts toward the [30 FPS goal](../../plans/2026-12-22-under-the-beech-performance.md). Auto is a diagnostic control.
 
 **11.88 FPS on the deployed Journey.** In successive five-second windows Cast1 presented **12.4 → 12.0 → 11.8 → 11.6 → 11.8 → 11.6 FPS**. The slow playback persisted after warm-up. The [release screenshot](journey.png) shows 11.6 FPS.

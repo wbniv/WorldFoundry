@@ -2,7 +2,7 @@
 
 **Goal · sustained 30 FPS at native 1920 × 1080 on Cast1 with 100 houses.** Both the scene buffer and TV output must be 1920 × 1080. A lower-resolution scene upscaled to 1080p cannot pass. Keep the full house range, current lighting and normal effects.
 
-**22 December 2026 · Phase 1 implemented. Performance changes remain proposals.** Whether to expose a resolution control to players remains open. The performance work does not depend on keeping that control. Retain Full as the authored default and use reduced resolution only to diagnose bottlenecks.
+**22 December 2026 · Phase 1 implemented. Native baseline measured. Phase 3 parked.** Whether to expose a resolution control to players remains open. The performance work does not depend on keeping that control. Retain Full as the authored default and use reduced resolution only to diagnose bottlenecks.
 
 ## 1 · Make reset and launch agree
 
@@ -32,6 +32,10 @@ The [Android settings menu](../../android/screensaver/src/clocks/assets/gnome-cu
 
 ## 2 · Set the performance budget
 
+**Native baseline after phase 1** · [Cast1 evidence and FPS over time](../diagnostics/under-the-beech-cast1-2026-12-22/native/README.md). Journey averaged 10.80 FPS with a low window of 9.8. At 0, 25, 50 and 100 houses the fixed wide view averaged 12.55, 11.64, 11.50 and 11.50 FPS. The second district at 100 houses averaged 11.40 FPS. Use these controls for native pass profiling. No mesh rejection changes were applied.
+
+### Historical resolution experiment
+
 The original Journey profile ran at **11.88 FPS**. Its six successive five-second windows measured 12.4, 12.0, 11.8, 11.6, 11.8 and 11.6 FPS. The controlled comparison below used a fixed wide camera and the original bloom values. Each cell includes two 11-second samples from a live house-count sweep.
 
 | Houses | Full FPS | Auto FPS | Scene draws per frame | Full CPU work in equivalent scanlines |
@@ -56,7 +60,11 @@ The original Journey profile ran at **11.88 FPS**. Its six successive five-secon
 
 [Cast1 report and evidence](../diagnostics/under-the-beech-cast1-2026-12-22/README.md) · [Reproduction procedure](../diagnostics/under-the-beech-cast1-2026-12-22/method.md)
 
-## 3 · Reject offscreen meshes before rendering
+## 3 · Reject offscreen meshes before rendering · parked
+
+**Parked on 22 December.** Hiding all houses gained 1.05 FPS in the wide view, from 11.50 to 12.55. Side-plane rejection would skip only a subset of those houses and none at the second-district control pose. The sweep also changes the cutaway and retains site updates. It gives a rough comparison for houses, with no measured gain or upper bound for engine-wide rejection.
+
+Prioritize the native pass measurements in section 2. Revisit this proposal only if profiling identifies substantial avoidable work on offscreen geometry. LOD and the acceptance tests can proceed independently.
 
 **Engine proposal requiring separate approval.** The current [render loop](../../wfsource/source/game/level.cc) checks active rooms and visibility mailboxes. [RenderCamera](../../wfsource/source/gfx/camera.cc) passes the object transform to the mesh renderer. Individual back-face tests and GPU clipping happen later.
 
@@ -74,7 +82,7 @@ The [offline bounds test](../diagnostics/under-the-beech-cast1-2026-12-22/frustu
 | Stage | Responsibility |
 |---|---|
 | Asset build | Generate or author simplified rigid meshes offline. Preserve the original mesh as the fallback. Validate silhouettes, material boundaries, emissive windows and memory cost. |
-| Renderer | After frustum rejection, estimate projected size from the active view. Choose a detail tier per object and camera. Use different switch-in and switch-out thresholds to prevent flicker. |
+| Renderer | Estimate projected size from the active view. Choose a detail tier per object and camera. Use different switch-in and switch-out thresholds to prevent flicker. |
 | Near view | Keep the doors, snow caps, icicles, clock face and featured cutaway at full detail. |
 | Middle distance | Simplify snow and entrance geometry. Remove subpixel icicles while retaining window glow. |
 | Far view | Test a low-face silhouette with fewer compatible material runs. Keep recognizable roof shapes and window color. |
@@ -97,11 +105,11 @@ Keep each experiment on a separate live setting in the same running build. Prese
 
 - [ ] Freeze the APK and use the shared coordinator. Show FPS. Record the hash, effective settings, camera pose, thermal status, capture times, sample gaps and presentation timestamps.
 - [ ] Repeat 0, 25, 50 and 100 houses at Full. Log the actual scene and output dimensions. Put any reduced-resolution diagnostics in a separate table. Match the original 15-second warm-up and two complete 11-second windows per count. Alternate test order on repeat runs.
-- [ ] At 100 houses, compare culling alone, LOD alone and both together. Include the wide view, the zero-rejection route segment, a close clock shot, the cutaway and a night procession with heavy snow. Run a complete moving Journey as well.
+- [ ] At 100 houses, compare each active optimization against the native baseline with offscreen rejection disabled. Include the wide view, the zero-rejection route segment, a close clock shot, the cutaway and a night procession with heavy snow. Run a complete moving Journey as well.
 - [ ] Lead with the slowest five-second window and the mean FPS for each scene. Report CPU work in normalized scanlines using the same reference. Proposed pass rule: every scored five-second window must present at least 150 frames at native 1080p, including the worst-case pass with all normal effects enabled.
 - [ ] Preserve normal defaults until the visuals, transitions and performance pass review. Restore the verified release after any temporary diagnostic installation.
 
-**Decision point.** Phase 1 covers settings generation and tests. Review its results before authorizing engine changes. The renderer work should benefit other villages without requiring per-level visibility scripts.
+**Next step.** Isolate native rendering costs at zero and 100 houses. Seek separate approval for engine changes. The renderer work should benefit other villages without requiring per-level visibility scripts.
 
 ## 7 · Measure winter after optimization and budget spring flowers
 

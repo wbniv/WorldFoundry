@@ -37,7 +37,7 @@ def profile(directory):
         ],
         presents_ns=stamps,
     )
-    if directory.name == "base":
+    if directory.name in ("base", "release"):
         return data
     log = (directory / "wf.log").read_text(errors="replace")
     lighting = list(re.finditer(r"Scene lighting (\d+x\d+), (\d+) levels", log))[-1]
@@ -67,7 +67,9 @@ def profile(directory):
         )
         if markers and counts and cpu:
             sec, houses = map(float, markers[-1])
-            assert houses == COUNTS[int(sec // 15)]
+            assert houses == (
+                100 if directory.name == "stress" else COUNTS[int(sec // 15)]
+            )
             windows.append(
                 dict(
                     start_ns=a,
@@ -80,6 +82,10 @@ def profile(directory):
             )
     assert len(windows) > 10
     data["windows"] = windows
+
+    if directory.name == "stress":
+        assert all(float(x) == 100 for x in re.findall(r"BH [\d.]+ ([\d.]+)", log))
+        return data
 
     def wrap(t):
         return (t + 30) % 60 - 30
