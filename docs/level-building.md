@@ -690,7 +690,9 @@ Plan: [global level settings](plans/2026-11-22-global-level-settings.md).
 
 ### Materials and Cast1 performance
 
-For curved objects, test [Phong on rigid meshes](howto/shaders.md) first. Look for visible bands across a lantern or globe. If the outer rim looks polygonal, change the geometry. Keep sharp corners at the joins. Compare Flat and Phong at the same distance with the same mesh, then test a lower triangle count separately. Check the actual draw path in the [Baseline profile](../wflevels/baseline/README.md#cpu-and-gpu-profiling-on-linux).
+For curved objects, test [Phong on rigid meshes](howto/shaders.md) first. If the outer rim looks polygonal, change the geometry. Compare Flat and Phong on the same mesh before reducing triangle count.
+
+[Cast1’s static teapots](plans/2026-12-22-phong.html#cast1) ran at 52.91 → 53.70 → 54.17 FPS for Flat → Phong → Flat. At spawn the change was within normal variation. Streaming used 5.43% more main-thread CPU time. Check the actual draw path with the [Cast1 profiler](../wflevels/baseline/README.md#cpu-and-gpu-profiling-on-cast1) and repeat at the closest intended camera distance.
 
 #### Mipmaps and geometry LOD are separate
 

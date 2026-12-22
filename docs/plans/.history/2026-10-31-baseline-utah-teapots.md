@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/2631606f2) | Plan shared Phong and cel shading, Baseline teapot rows and Watercolor lighting trials |
 | [2026-10-31](https://github.com/wbniv/WorldFoundry/commit/547bafca0) | Teapot plan: record the Pixel frame rate; step 8 met on cast1 and the Pixel |
 | [2026-10-31](https://github.com/wbniv/WorldFoundry/commit/0e82a4a98) | Teapot plan: record the cast1 frame rate and the device installs |
 | [2026-10-31](https://github.com/wbniv/WorldFoundry/commit/7203249cd) | Main cd.iff: one manifest lists its levels; rebuild the stale bundle |
@@ -7,6 +8,10 @@
 | [2026-10-31](https://github.com/wbniv/WorldFoundry/commit/df39b24d5) | Baseline: add a ladder of eight Utah teapots (52 to 16 256 faces) |
 
 <!--history-meta v1
+2631606f2	author	Will Norris
+2631606f2	added	2
+2631606f2	deleted	0
+2631606f2	files	1
 547bafca0	author	Will Norris
 547bafca0	added	17
 547bafca0	deleted	4
