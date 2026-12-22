@@ -727,7 +727,7 @@ Desktop engine, December 13 and December 3 at 18:00, built from `37941ee04` (`ca
 
 ### Roof texture scale (2026‑12‑04)
 
-**Will, 2026‑12‑04: "roof textures are scaled too big on roofs".** The slate texture was mapped 0 to 1 across each whole roof face, so a 9 m roof showed about six slates across (1.5 m each) and a small roof small ones. It is now mapped at a fixed physical scale, `ROOF_TILE_M` 3.5 m a repeat (the engine repeats UVs above 1), on every roof, so the slates are about 0.65 m wide and 0.4 m high everywhere. The tile image is 128 px, not 256: the engine has no mipmaps (a linear minification filter on level 0), so a finer pattern at 256 px would shimmer on the pans; 128 px keeps the far view calm and the close-ups softer than a stretched 256 px tile ever was. APK `d24b2798…`.
+**Will, 2026‑12‑04: "roof textures are scaled too big on roofs".** The slate texture was mapped 0 to 1 across each whole roof face, so a 9 m roof showed about six slates across (1.5 m each) and a small roof small ones. It is now mapped at a fixed physical scale, `ROOF_TILE_M` 3.5 m a repeat (the engine repeats UVs above 1), on every roof, so the slates are about 0.65 m wide and 0.4 m high everywhere. This build used a 128 px tile with level-zero filtering to limit shimmer on pans. The current [Advent texture list](../../wflevels/advent_24_buildings/textile.flags) includes `rooftiles.tga` for mipmapping. Recheck pans with the live switch when changing resolution. APK `d24b2798…`.
 
 ### Day 5's crown and day 20's cap take textures (2026‑12‑05)
 

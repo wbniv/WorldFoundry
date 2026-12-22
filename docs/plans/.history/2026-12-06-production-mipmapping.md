@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/7da2093ed) | Gompa 30 FPS, snow and atlas-repeat investigations condensed into one report |
 | [2026-12-07](https://github.com/wbniv/WorldFoundry/commit/0442a9b5d) | Verify Aquarium and Discus levels and title screens |
 | [2026-12-07](https://github.com/wbniv/WorldFoundry/commit/62ec9a29a) | Verify Aquarium levels and fix settings navigation |
 | [2026-12-07](https://github.com/wbniv/WorldFoundry/commit/a0cb949dc) | Audit Aquarium levels and enable FPS settings |
@@ -10,6 +11,11 @@
 | [2026-12-06](https://github.com/wbniv/WorldFoundry/commit/5d2c651b9) | Add Textile-packed mipmaps and measure cast1 memory |
 
 <!--history-meta v1
+7da2093ed	author	Will Norris
+7da2093ed	added	1
+7da2093ed	deleted	1
+7da2093ed	files	1
+7da2093ed	body	The 135 MB of untracked evidence (profiler samples, logcat, traces, full-screen\ncaptures) behind the 2026-12-05/06 Gompa performance work is summarized in\ndocs/investigations/2026-12-12-gompa-30-fps-and-snow-summary.md with nine\ncropped 256-colour images (1.9 MB). The path-to-30-FPS page, the production\nmipmapping plan and the renderer-spikes README now point at it instead of the\nuntracked folders. The raw folders stay on disk pending Will's approval to delete.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPPT2SLYzteykNGTrK
 0442a9b5d	author	Will Norris
 0442a9b5d	added	37
 0442a9b5d	deleted	37

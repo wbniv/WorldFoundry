@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-20](https://github.com/wbniv/WorldFoundry/commit/c923fa377) | OK-press failure: the coordinator's keep-awake WAKEUP cancels a held key; item closed |
 | [2026-12-19](https://github.com/wbniv/WorldFoundry/commit/409a4eaf2) | TODO: the OK-press failure reproduces with nobody on the remote (3 of 4 launches) |
 | [2026-12-19](https://github.com/wbniv/WorldFoundry/commit/1205c4c8f) | TODO: close Advent building detail and Yule Lads' Cove; split off the OK-press bug |
 | [2026-12-19](https://github.com/wbniv/WorldFoundry/commit/43216bb10) | Advent building detail plan: record the Detail LOD capture |
@@ -50,6 +51,11 @@
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/81f708b00) | Plan: Advent building detail (fitted fronts, outline roofs, relief, landmarks); sweep of all 24; Will's decisions |
 
 <!--history-meta v1
+c923fa377	author	Will Norris
+c923fa377	added	2
+c923fa377	deleted	0
+c923fa377	files	1
+c923fa377	body	With every Android key event and the engine's gesture logged on cast1, a failed OK hold shows\na cancelled ACTION_UP (flags=0x20) before the script's own release, within about 0.1 s of a\ncoordinator `input keyevent KEYCODE_WAKEUP`. A 14 s hold was cut at 4.063 s by the WAKEUP at\n4.1 s in a profile job and ran whole in a check job. Neither the app nor the engine is at\nfault; the request to the coordinator is filed in its handoffs. The temporary logging is not\ncommitted.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQ9uDjrg9ufGTdbTgg
 409a4eaf2	author	Will Norris
 409a4eaf2	added	2
 409a4eaf2	deleted	0

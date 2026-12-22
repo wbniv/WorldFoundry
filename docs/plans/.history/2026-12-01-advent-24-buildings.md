@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/bd5b0b458) | Docs: check plan statuses, TODO.md and long guides against the code |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/ea48d852f) | Advent: every texture is a live Level Settings checkbox, each with a plain twin |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/47800fdff) | Advent: plain stone fronts measured on cast1 at 47.6 fps; decision recorded |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/073a93270) | Advent: ADVENT_GROUND_PARTS knob; the textured stone fronts cost the most (30 fps alone) |
@@ -23,6 +24,11 @@
 | [2026-12-01](https://github.com/wbniv/WorldFoundry/commit/6587aac4a) | Plan the Advent calendar's 24 Buildings World Foundry level |
 
 <!--history-meta v1
+bd5b0b458	author	Will Norris
+bd5b0b458	added	1
+bd5b0b458	deleted	1
+bd5b0b458	files	1
+bd5b0b458	body	Reads the text rather than only links: 35 plan status lines, TODO.md items\n(7 done, 27 updated, 20 duplicate Inbox lines removed), the HOWTOs and the\nlonger guides, and six plan index rows.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqMvLbCk1N6KgKCsoio
 ea48d852f	author	Will Norris
 ea48d852f	added	23
 ea48d852f	deleted	0
