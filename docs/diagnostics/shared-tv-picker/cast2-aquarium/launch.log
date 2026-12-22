@@ -1,0 +1,19 @@
+12-22 12:20:41.139 20392 20421 I wf_game : level-menu: showing 14 entries ("WF Aquarium"), cursor on 12
+12-22 12:21:00.164 20392 20421 I wf_game : level-menu: cursor on 11 (Discus)
+12-22 12:21:00.582 20392 20421 I wf_game : level-menu: cursor on 10 (Sea Stars)
+12-22 12:21:00.689 20392 20421 I wf_game : level-menu: cursor on 9 (Gulf of Thailand Reef - Anime)
+12-22 12:21:00.816 20392 20421 I wf_game : level-menu: cursor on 8 (Gulf of Thailand Reef)
+12-22 12:21:00.938 20392 20421 I wf_game : level-menu: cursor on 7 (Tiger Barbs)
+12-22 12:21:01.052 20392 20421 I wf_game : level-menu: cursor on 6 (Asian Arowana)
+12-22 12:21:01.165 20392 20421 I wf_game : level-menu: cursor on 5 (Planted Tank)
+12-22 12:21:01.300 20392 20421 I wf_game : level-menu: cursor on 4 (Lionfish)
+12-22 12:21:01.415 20392 20421 I wf_game : level-menu: cursor on 3 (Jellyfish)
+12-22 12:21:01.535 20392 20421 I wf_game : level-menu: cursor on 2 (Calm Betta)
+12-22 12:21:01.649 20392 20421 I wf_game : level-menu: cursor on 1 (Blue Shrimp)
+12-22 12:21:01.767 20392 20421 I wf_game : level-menu: cursor on 0 (Clownfish & Sea Anemone)
+12-22 12:21:04.132 20392 20421 I wf_game : level-menu: cursor on 6 (Asian Arowana)
+12-22 12:21:09.264 20392 20421 I wf_game : level-menu: LEVEL_TO_RUN=6 (Asian Arowana)
+12-22 12:21:09.264 20392 20421 I wf_game : level-menu: level 6 starts
+12-22 12:21:09.445 20392 20421 I wf_dream: loading: presented generation=1
+12-22 12:21:23.278 20392 20421 I wf_game : level-menu: back to the menu
+12-22 12:21:23.304 20392 20421 I wf_game : level-menu: showing 14 entries ("WF Aquarium"), cursor on 6

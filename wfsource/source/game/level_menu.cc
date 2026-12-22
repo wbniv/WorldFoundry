@@ -222,12 +222,14 @@ int AutoPick(const Bundle& bundle)
 
 //-----------------------------------------------------------------------------
 
-Menu::Menu(Bundle bundle, int cursor, std::string hint)
-    : bundle_(std::move(bundle)), hint_(std::move(hint))
+Presentation& presentation() { static Presentation value; return value; }
+
+Menu::Menu(Bundle bundle, int cursor, std::string hint, bool tv)
+    : bundle_(std::move(bundle)), hint_(std::move(hint)), tv_(tv)
 {
     const int n = int(bundle_.entries.size());
     cursor_ = n == 0 ? 0 : (cursor < 0 ? 0 : (cursor >= n ? n - 1 : cursor));
-    first_ = cursor_ >= kVisibleRows ? cursor_ - kVisibleRows + 1 : 0;
+    Move(0);
 }
 
 void Menu::Move(int delta)
@@ -236,6 +238,10 @@ void Menu::Move(int delta)
     int c = cursor_ + delta;
     c = c < 0 ? 0 : (c >= n ? n - 1 : c);   // the ends stop the cursor; no wrap
     cursor_ = c;
+    if (tv_) {
+        first_ = std::max(0, std::min(cursor_ - 2, n - kVisibleRows));
+        return;
+    }
     if (cursor_ < first_) first_ = cursor_;
     if (cursor_ >= first_ + kVisibleRows) first_ = cursor_ - kVisibleRows + 1;
 }
@@ -249,7 +255,7 @@ void Menu::TouchRow(int visibleRow)
     else cursor_ = target;
 }
 
-void Menu::Update(uint32_t buttons, int64_t nowMs)
+void Menu::Update(uint32_t buttons, int64_t nowMs, bool hasSettings)
 {
     if (!primed_)
     {
@@ -274,6 +280,11 @@ void Menu::Update(uint32_t buttons, int64_t nowMs)
             if (buttons == 0) phase_ = Phase::Done;
             return;
         }
+        if (tv_ && (pressed & (kButtonLeft | kButtonRight))) {
+            heldDir_ = 0;
+            Move((pressed & kButtonLeft) ? -kVisibleRows : kVisibleRows);
+            return;
+        }
         if (pressed & (kButtonUp | kButtonDown))
         {
             heldDir_ = (pressed & kButtonUp) ? -1 : +1;
@@ -294,9 +305,14 @@ void Menu::Update(uint32_t buttons, int64_t nowMs)
         }
         return;
     case Phase::WaitRelease:
-        if (buttons == 0 || nowMs - chosenAt_ >= kReleaseWaitMs)
+        if (hasSettings && (buttons & kButtonA)) {
+            if (nowMs - chosenAt_ >= 1000) phase_ = Phase::Settings;
+            return;
+        }
+        if (buttons == 0 || (!tv_ && nowMs - chosenAt_ >= kReleaseWaitMs))
             phase_ = Phase::Done;
         return;
+    case Phase::Settings:
     case Phase::Done:
         return;
     }

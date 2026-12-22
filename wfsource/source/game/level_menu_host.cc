@@ -119,7 +119,7 @@ int main()
             std::string tv;
             in >> cursor >> tv;
             menu.reset(new Menu(bundle, cursor, tv == "tv" ? "D-pad choose - OK starts - ← returns here; ← here exits"
-                                                           : "Up/Down choose - Space starts - Backspace returns here; here exits"));
+                                                           : "Up/Down choose - Space starts - Backspace returns here; here exits", tv == "tv"));
             State(*menu);
         }
         else if (cmd == "input" && menu)
@@ -127,7 +127,10 @@ int main()
             std::string hex;
             long long ms = 0;
             in >> hex >> ms;
-            menu->Update(uint32_t(std::stoul(hex, nullptr, 16)), ms);
+            std::string capability;
+            in >> capability;
+            menu->Update(uint32_t(std::stoul(hex, nullptr, 16)), ms, capability == "settings");
+            if (menu->OpenSettings()) std::puts("OPEN SETTINGS");
             State(*menu);
         }
         else if (cmd == "tap" && menu)

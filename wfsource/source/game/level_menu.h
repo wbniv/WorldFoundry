@@ -44,6 +44,7 @@ constexpr uint32_t kButtonA    = 1u << 0;
 constexpr uint32_t kButtonUp   = 1u << 11;
 constexpr uint32_t kButtonDown = 1u << 12;
 
+constexpr uint32_t kButtonRight = 1u << 13, kButtonLeft = 1u << 14;
 constexpr int     kVisibleRows    = 6;
 constexpr int64_t kRepeatDelayMs  = 400;    // a held up/down repeats after this...
 constexpr int64_t kRepeatEveryMs  = 120;    // ...every this
@@ -82,14 +83,26 @@ bool ParseMenu(const uint8_t* chunk, size_t n, int levelCount, Bundle* out, std:
 
 // ---- the menu --------------------------------------------------------------
 
+// Game-thread callbacks installed for the duration of a launcher run.
+struct Presentation {
+    void* context = nullptr;
+    void (*draw)(void*, int cursor, int first, bool settings) = nullptr;
+    std::vector<std::string> schemas;
+    int restore = -1;
+};
+Presentation& presentation();
+
 class Menu
 {
 public:
-    Menu(Bundle bundle, int cursor, std::string hint);
+    Menu(Bundle bundle, int cursor, std::string hint, bool tv = false);
 
     // One frame: the joystick bits held now, and the time. Buttons already held on the
     // first call are ignored until released (so a held key cannot pick a level).
-    void Update(uint32_t buttons, int64_t nowMs);
+    void Update(uint32_t buttons, int64_t nowMs, bool hasSettings = false);
+    bool OpenSettings() const { return phase_ == Phase::Settings; }
+    void Resume() { phase_ = Phase::Choosing; primed_ = false; heldDir_ = 0; }
+    void Launch() { phase_ = Phase::Done; }
     // A touch on a visible row selects it; touching the selected row starts it.
     void TouchRow(int visibleRow);
 
@@ -112,13 +125,14 @@ public:
     std::string RowText(int i) const;
 
 private:
-    enum class Phase { Choosing, WaitRelease, Done };
+    enum class Phase { Choosing, WaitRelease, Settings, Done };
     void Move(int delta);
 
     Bundle      bundle_;
     std::string hint_;
     int         cursor_ = 0, first_ = 0;
     Phase       phase_ = Phase::Choosing;
+    bool        tv_ = false;
     bool        primed_ = false;
     uint32_t    prev_ = 0;
     int         heldDir_ = 0;

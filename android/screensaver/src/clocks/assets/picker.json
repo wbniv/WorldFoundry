@@ -1,0 +1,18 @@
+{
+  "background": "#10192C",
+  "gradient": "#263753",
+  "accent": "#FFCE77",
+  "descriptions": {
+    "minute_machine": "Watch the minute pass, one piece at a time.",
+    "tide_harbour": "Harbour lights and the changing tide.",
+    "train_loops": "Trains trace concentric tracks.",
+    "bamboo_tipper_pond": "A bamboo water clock by the pond.",
+    "triple_axis_tourbillon": "Three axes turn inside a golden dial.",
+    "cuckoo_village": "A clock tower above a hillside village.",
+    "moon_lantern": "Lanterns orbit a golden moon.",
+    "metronome_forest": "A forest of swinging metronomes.",
+    "lighthouse": "A striped beacon marks the time at sea.",
+    "midnight_painters": "A painted town square at dusk.",
+    "gnome_cuckoo_village": "A tiny winter village beneath a beech tree."
+  }
+}

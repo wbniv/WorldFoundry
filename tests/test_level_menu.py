@@ -364,3 +364,35 @@ def test_engine_smb_menu_chain_and_return(tmp_path):
     img.save(SHOTS / "engine-menu.png")
     colours = {c for _, c in img.getcolors(1 << 20)}
     assert BAR[:3] in colours and EDGE[:3] in colours, "the captured menu frame shows the highlight bar"
+
+
+@pytest.mark.parametrize("count", [1, 6, 7, 14, 25])
+def test_tv_window_and_pages(host, count):
+    cmds = [f"synthetic {count}", "menu 0 tv", "input 0 0",
+            "input 2000 10", "input 2000 2000", "input 0 2010", "input 4000 2020"]
+    rows = states(run_host(host, cmds))
+    page = min(count-1, 6)
+    assert [s["cursor"] for s in rows[-4:]] == [page, page, page, 0]
+    for s in rows:
+        assert s["first"] == max(0, min(s["cursor"] - 2, count - 6))
+
+
+def test_tv_repeat_across_entry_settings(host):
+    commands = ["synthetic 14 5 Renamed", "menu 0 tv", "input 0 0",
+                "input 1000 0", "input 1000 760", "input 1000 880 settings",
+                "input 1000 1000", "input 0 1010", "input 0 2000", "input 800 2010"]
+    rows = states(run_host(host, commands))
+    assert [s["cursor"] for s in rows[2:]] == [1, 5, 6, 7, 7, 7, 6]
+    assert rows[-1]["first"] == 4
+
+
+def test_tv_open_by_capability_only(host):
+    commands = ["synthetic 7 0 Planted Tank", "menu 0 tv", "input 0 0", "input 1 10",
+                "input 1 2010", "input 0 2011"]
+    out = run_host(host, commands)
+    assert "OPEN SETTINGS" not in out and states(out)[-1]["done"]
+    commands = ["synthetic 7", "menu 3 tv", "input 0 0", "input 1 10 settings",
+                "input 1 1009 settings"]
+    assert states(run_host(host, commands + ["input 0 1010 settings"]))[-1]["done"]
+    out = run_host(host, commands + ["input 1 1010 settings"])
+    assert out.count("OPEN SETTINGS") == 1 and not states(out)[-1]["done"]

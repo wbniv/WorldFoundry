@@ -42,11 +42,13 @@ final class LevelCatalog {
     private final String prompt;
     private final List<String> ids;
     private final List<String> labels;
+    private final List<String> names;
 
-    private LevelCatalog(String title, String prompt, List<String> ids, List<String> labels) {
+    private LevelCatalog(String title, String prompt, List<String> ids, List<String> labels, List<String> names) {
         this.title = title;
         this.prompt = prompt;
         this.ids = Collections.unmodifiableList(ids);
+        this.names = Collections.unmodifiableList(names);
         this.labels = Collections.unmodifiableList(labels);
     }
 
@@ -79,6 +81,7 @@ final class LevelCatalog {
         String title = "World Foundry";
         String prompt = "Choose a game";
         List<String> ids = new ArrayList<>();
+        List<String> names = new ArrayList<>();
         List<String> labels = new ArrayList<>();
         String[] lines = text.split("\r?\n", -1);
         for (int n = 0; n < lines.length; n++) {
@@ -115,13 +118,14 @@ final class LevelCatalog {
                 String label = fields.length == 3 ? checkText(where, "dream label", fields[2].trim()) : name;
                 ids.add(id);
                 labels.add(label);
+                names.add(name);
             } else {
                 throw new IllegalArgumentException(
                         where + ": unknown keyword \"" + key + "\" (want title, prompt or level)");
             }
         }
         if (ids.isEmpty()) throw new IllegalArgumentException(origin + ": no \"level\" lines");
-        return new LevelCatalog(title, prompt, ids, labels);
+        return new LevelCatalog(title, prompt, ids, labels, names);
     }
 
     private static int indexOfWhitespace(String s) {
@@ -157,6 +161,8 @@ final class LevelCatalog {
 
     /** The level ids, in bundle order. */
     List<String> ids() { return ids; }
+
+    String menuName(int index) { return names.get(index); }
 
     int size() { return ids.size(); }
 

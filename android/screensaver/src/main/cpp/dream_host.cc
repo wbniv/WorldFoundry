@@ -819,6 +819,33 @@ Java_org_worldfoundry_screensaver_TankPlayer_nativeRun(
             env->GetMethodID(playerClass, "loadingFinished", "(J)V"),
             env->GetMethodID(playerClass, "loadingCancelled", "(J)V"),
             env->GetMethodID(playerClass, "loadingFailed", "(J)V")};
+        // All callbacks stay on the synchronous HALStart thread.
+        struct PickerBridge { JNIEnv* env; jobject player; jmethodID draw; };
+        PickerBridge picker{env, player, nullptr};
+        auto& ui = levelmenu::presentation();
+        if (menu) {
+            auto schemas = env->GetMethodID(playerClass, "entrySchemas", "()[Ljava/lang/String;");
+            auto restore = env->GetMethodID(playerClass, "pickerCursor", "()I");
+            picker.draw = env->GetMethodID(playerClass, "pickerChanged", "(IIZ)V");
+            auto keys = static_cast<jobjectArray>(env->CallObjectMethod(player, schemas));
+            if (keys) {
+                const int n = env->GetArrayLength(keys);
+                for (int i = 0; i < n; ++i) {
+                    auto key = static_cast<jstring>(env->GetObjectArrayElement(keys, i));
+                    ui.schemas.push_back(toStdString(env, key));
+                    env->DeleteLocalRef(key);
+                }
+                env->DeleteLocalRef(keys);
+            }
+            ui.restore = env->CallIntMethod(player, restore);
+            if (ui.restore >= 0) {
+                ui.context = &picker;
+                ui.draw = [](void* context, int cursor, int first, bool settings) {
+                    auto& b = *static_cast<PickerBridge*>(context);
+                    b.env->CallVoidMethod(b.player, b.draw, jint(cursor), jint(first), jboolean(settings));
+                };
+            }
+        }
         env->DeleteLocalRef(playerClass);
         bool loadingReady = loading.start && loading.progress && loading.finish && loading.cancel && loading.failed && !env->ExceptionCheck();
         if (env->ExceptionCheck()) env->ExceptionClear();
@@ -832,6 +859,7 @@ Java_org_worldfoundry_screensaver_TankPlayer_nativeRun(
             else loadingStartupFailed(env, player);
             if (env->ExceptionCheck()) env->ExceptionClear();
         }
+        ui = {};
         if (loadingReady) wfloading::setHooks(nullptr);
         WFSetLevelRotationHooks(nullptr);
         std::fprintf(stderr, "wf_dream: HALStart returned%s\n", leaveRequested.load() ? " (Back on the menu)" : "");

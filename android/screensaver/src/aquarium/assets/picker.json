@@ -1,0 +1,14 @@
+{
+  "background": "#041D29",
+  "gradient": "#0A444D",
+  "accent": "#66F0D5",
+  "descriptions": {
+    "aquarium": "Clownfish shelter among the anemone’s tentacles.",
+    "aquarium_plants": "A planted tank with sea urchins.",
+    "aquarium_arowana": "A golden arowana glides through deep blue water.",
+    "aquarium_tiger_barbs": "A striped school swims together.",
+    "aquarium_thai_reef": "A coral garden in the Gulf of Thailand.",
+    "aquarium_thai_reef_anime": "The same reef in an illustrated style.",
+    "crabs": "Crabs explore the shallows of a sandy cove."
+  }
+}
