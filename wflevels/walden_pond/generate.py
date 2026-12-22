@@ -503,6 +503,23 @@ for side in (-1, 1):
             rushes.face(stems[n % 4], pts)
 rushes.emit("Rushes")
 
+# The shared clock previews tint the landscape behind the dial. The local
+# setting leaves the painted sunset untouched. Only one veil can be visible.
+looks = [
+    ("Dawn", (255, 194, 167), 0.23),
+    ("Day", (185, 222, 251), 0.21),
+    ("Dusk", (147, 59, 67), 0.28),
+    ("Night", (9, 22, 63), 0.63),
+]
+for index, (label, colour, opacity) in enumerate(looks):
+    veil = Batch()
+    tint = material(label, colour)
+    tint["wf_opacity"] = opacity
+    veil.face(
+        tint, [(-4, -0.25, -2), (4, -0.25, -2), (4, -0.25, 2.5), (-4, -0.25, 2.5)]
+    )
+    veil.emit(label, gate=750 + index)
+
 rail_scale = railway.build(Batch, material, EYE, projected)
 
 # The settings field IDs come from the same OAD used to seed Blender.
@@ -528,6 +545,7 @@ script = f"""
 : hour-turn INDEXOF_WALL_HOUR read-mailbox minute-turn + 12 / dup floor - ;
 : turn INDEXOF_ROTATION_B swap write-actor-mailbox ;
 
+: cove-look {ids["WaldenSettings"]} {fields["Time of day"]} property@ if else drop 0 then ;
 : cove-tick
 {ids["cs_main"]} INDEXOF_CAMSHOT write-mailbox
 minute-turn {ids["Minute"]} turn
@@ -545,6 +563,8 @@ for i in range(3):
         f"INDEXOF_TIME read-mailbox {0.12 + i * 0.053:.3f} * sin-rev .047 * "
         f"INDEXOF_X_POS {ids['Wave' + str(i)]} write-actor-mailbox\n"
     )
+for index in range(len(looks)):
+    script += f"cove-look {index + 1} = if 1 else 0 then {750 + index} write-mailbox\n"
 script += ";\n" + railway.director(ids, fields, rail_scale, UNITS, EYE.z)
 director["wf_Script"] = script.strip()
 (HERE / "actor-map.json").write_text(json.dumps({"indices": ids}, indent=2) + "\n")

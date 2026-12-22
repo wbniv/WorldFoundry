@@ -1,6 +1,6 @@
 # Walden Pond · Mirror Cove
 
-This desktop study tests the clock in a fixed sunset view. The dial tracks the device’s local time, including fractional minutes. The sky is held constant for material comparisons. It is separate from the rotation bundle.
+This desktop study tests the clock in a fixed sunset view. The dial tracks the device’s local time, including fractional minutes. The sky is held constant for material comparisons. It is included in the WF Clocks rotation as Walden Pond.
 
 ## Build and compare
 
@@ -17,6 +17,7 @@ Omit the wall-clock override to run in real time. The verification script saves 
 
 | Live option | Effect |
 |---|---|
+| Time of day | Local preserves the painted sunset. Dawn, Day, Dusk and Night tint the landscape behind the clock. |
 | Smooth wood | At zero Wash select diffuse Phong or face lighting on both arcs. |
 | Wash | Raise Watercolor from zero to 25%, then 100%. Positive Wash selects the WCOL versions of both arcs. Return to zero to restore the Smooth wood choice. Both pairs stay resident. |
 | Granulation, Edge pigment, Paper tooth | For comparison use 30%, 20%, 0%. Reset uses the defaults in the [shared sheet](../../wfsource/source/oas/watercolor.inc). |

@@ -133,6 +133,12 @@ def main():
     base = capture(out, "phong")
     check_dial(base)
     check_railway(out, base)
+    looks = [base]
+    for index, label in enumerate(("dawn", "day", "dusk", "night"), start=1):
+        look = capture(out, label, **{"Time of day": index})
+        check_dial(look)
+        assert all(ImageChops.difference(look, other).getbbox() for other in looks), label
+        looks.append(look)
     previous = base
     for name, fields in (
         ("flat", {"Smooth wood": 0}),

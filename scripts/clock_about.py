@@ -8,6 +8,7 @@ import about_art
 ROOT = Path(__file__).resolve().parents[1]
 # Name matches the level's settings label; versions change with authored scene revisions.
 CARDS = {
+    "walden_pond": ("Walden Pond", "0.1.0", "docs/plans/2026-12-22-walden-pond/loading.png"),
     "minute_machine": ("Minute Machine", "1.0.0", "docs/plans/2026-11-21-sixty-second-chain-reaction/machine.png"),
     "tide_harbour": ("Tide Harbour", "1.1.0", "docs/plans/2026-11-21-tide-harbour-clock/mahanakhon-concept.png"),
     "bamboo_tipper_pond": ("Bamboo Tipper and Pond", "1.1.0", "docs/plans/2026-11-24-bamboo-tipper-pond/concept-mockup.png"),

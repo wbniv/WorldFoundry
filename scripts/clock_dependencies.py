@@ -25,6 +25,7 @@ ENTRYPOINTS = {
     "bruegel_winter": ("generate.py", "about.py", "materials.py"),
     "faery_garden": ("generate.py", "about.py", "materials.py"),
     "gnome_cuckoo_village": ("generate.py", "about.py"),
+    "walden_pond": ("generate.py", "maps.py", "railway.py"),
     "midnight_painters": ("generate.py", "about.py"),
     "mondriaan_cuckoo_village": ("generate.py", "about.py"),
     "train_loops": ("generate.py", "about.py"),

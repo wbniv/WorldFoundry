@@ -125,7 +125,7 @@ regenerate_in_container() {
                 --input wftools/wf_oad/tests/fixtures
                 --input docker/Dockerfile.blender)
             case "$id" in
-                minute_machine|tide_harbour|train_loops|bamboo_tipper_pond|triple_axis_tourbillon|cuckoo_village|moon_lantern|metronome_forest|lighthouse|anamorphic_shards|hour_tree|corolla_gauge|dutch_cuckoo_village|mirror_haze|globe_sun_ring|lava_lamp|monastery_village|lantern_bridge|iceland_cuckoo_village|mondriaan_cuckoo_village|midnight_painters|shackleton_shift_cuckoo_village|bruegel_winter|faery_garden|gnome_cuckoo_village)
+                minute_machine|tide_harbour|train_loops|bamboo_tipper_pond|triple_axis_tourbillon|cuckoo_village|moon_lantern|metronome_forest|lighthouse|anamorphic_shards|hour_tree|corolla_gauge|dutch_cuckoo_village|mirror_haze|globe_sun_ring|lava_lamp|monastery_village|lantern_bridge|iceland_cuckoo_village|mondriaan_cuckoo_village|midnight_painters|shackleton_shift_cuckoo_village|bruegel_winter|faery_garden|gnome_cuckoo_village|walden_pond)
                     local discovered dependency
                     discovered="$(python3 scripts/clock_dependencies.py "$id")" || return
                     while IFS= read -r dependency; do [[ -z "$dependency" ]] || inputs+=(--input "$dependency"); done <<< "$discovered" ;;
@@ -155,7 +155,7 @@ regenerate_in_container() {
                 dutch_cuckoo_village) ;;
                 moon_lantern) inputs+=(--input wflevels/triple_axis_tourbillon/brass-source.png) ;;
                 iceland_cuckoo_village) inputs+=(--input wflevels/monastery_village/textures/src/chimney-smoke.png) ;;
-                tide_harbour|train_loops|bamboo_tipper_pond|triple_axis_tourbillon|metronome_forest|lighthouse|anamorphic_shards|hour_tree|corolla_gauge|mirror_haze|globe_sun_ring|lava_lamp|monastery_village|lantern_bridge|mondriaan_cuckoo_village|midnight_painters|shackleton_shift_cuckoo_village|bruegel_winter|faery_garden|gnome_cuckoo_village) ;;
+                tide_harbour|train_loops|bamboo_tipper_pond|triple_axis_tourbillon|metronome_forest|lighthouse|anamorphic_shards|hour_tree|corolla_gauge|mirror_haze|globe_sun_ring|lava_lamp|monastery_village|lantern_bridge|mondriaan_cuckoo_village|midnight_painters|shackleton_shift_cuckoo_village|bruegel_winter|faery_garden|gnome_cuckoo_village|walden_pond) ;;
                 *) log "no audited dependency mapping for clock: $id"; return 1 ;;
             esac
             local excludes=(--exclude __pycache__ --exclude '*.pyc' --exclude '*.md' --exclude '*.log' --exclude '*.log.htm')
@@ -172,7 +172,7 @@ regenerate_in_container() {
                 generated_outputs+=(--output "$actor_map")
                 has_capabilities=1
             fi
-            if [[ "$id" == corolla_gauge || "$id" == monastery_village || "$id" == iceland_cuckoo_village || "$id" == mondriaan_cuckoo_village || "$id" == midnight_painters || "$id" == shackleton_shift_cuckoo_village || "$id" == bruegel_winter || "$id" == faery_garden || "$id" == gnome_cuckoo_village ]]; then
+            if [[ "$id" == corolla_gauge || "$id" == monastery_village || "$id" == iceland_cuckoo_village || "$id" == mondriaan_cuckoo_village || "$id" == midnight_painters || "$id" == shackleton_shift_cuckoo_village || "$id" == bruegel_winter || "$id" == faery_garden || "$id" == gnome_cuckoo_village || "$id" == walden_pond ]]; then
                 export WF_BUILD_PILLOW_VERSION
                 WF_BUILD_PILLOW_VERSION="$(python3 -c 'import PIL; print(PIL.__version__)')"
                 tool_environment+=(--env WF_BUILD_PILLOW_VERSION)
