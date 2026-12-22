@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Under the Beech · Where the lantern costs FPS</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#f4f1eb;--muted:#b0c4cb;--edge:#304650;--warm:#ffbf69;--ice:#7ddac9;--bg:#0e1b24}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.53 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1160px;margin:auto;padding:3rem 4% 6rem}
+h1,h2,h3,p,figure{margin:0 0 1rem}
+h1,h2,h3{line-height:1.16;letter-spacing:-.025em}
+h1{font-size:clamp(2.2rem,5vw,4.25rem)}
+h2{margin-top:2.5rem;font-size:clamp(1.55rem,3vw,2rem)}
+h3{margin-top:1.7rem}
+p{max-width:80ch}a,summary{color:var(--ice);text-underline-offset:.19em}
+summary,button{cursor:pointer}summary{padding:.8rem 0;font-weight:600}
+b,strong,.gold{color:var(--warm)}
+.kicker{font-size:.78rem;text-transform:uppercase;letter-spacing:.14em;font-weight:700;color:var(--ice)}
+.lead{font-size:1.22rem;max-width:70ch}
+small,figcaption,.note{font-size:.9rem;color:var(--muted)}
+table{border-collapse:collapse;text-align:right;width:100%;font-size:.92rem;white-space:nowrap;margin:.6rem 0}
+td,th{border-bottom:1px solid var(--edge);padding:.48rem .52rem}
+th:first-child,td:first-child{text-align:left}
+thead{color:var(--muted);font-size:.82rem}
+tbody tr:hover{background:#243a45}
+tr.total{background:#203640;color:var(--warm)}
+.wrap{overflow-x:auto;margin-bottom:1rem}
+.timeline{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-bottom:.8rem}
+.visit{padding:.6rem .45rem;background:#172b36;border-radius:6px;font-size:.78rem}
+.visit svg{display:block;width:100%;margin:.4rem 0}
+.visit span{display:block;color:var(--muted)}
+.visit strong{display:block;font-size:1rem;color:var(--ice)}
+.visit.a strong{color:var(--warm)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.frame,.zoom{position:relative;overflow:hidden;aspect-ratio:16/9}
+img{display:block;width:100%}
+.zoom img{width:750%;position:absolute;left:-368.75%;top:-318.056%;image-rendering:pixelated}
+.frame i{position:absolute;outline:2px solid var(--warm);box-shadow:0 0 0 4px #07141a99}
+figcaption{padding-top:.45rem}
+button{background:transparent;border:1px solid var(--edge);border-radius:5px;font:inherit;padding:.3rem .8rem;color:var(--ink);margin-bottom:.7rem}
+button[aria-pressed=true]{background:var(--warm);color:var(--bg)}
+.bar{background:linear-gradient(90deg,#336858 var(--fill),transparent var(--fill))}
+details{border-block:1px solid var(--edge);margin:1rem 0}
+code{font-size:.86em;overflow-wrap:anywhere}
+@media(max-width:960px){.timeline{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:620px){main{padding-top:1.8rem}.pair{grid-template-columns:1fr;gap:0}.timeline{grid-template-columns:repeat(2,minmax(0,1fr))}table{font-size:.81rem}td,th{padding:.4rem .35rem}}
+</style>
+<main>
+<p class="kicker">Under the Beech &nbsp; / &nbsp; Cast1 &nbsp; / &nbsp; 1920 × 1080 &nbsp; / &nbsp; 22 Dec 2026</p>
+<h1 id="headline"></h1>
+<p class="lead" id="opening"></p>
+<p>We kept all 100 houses in the wide winter view at noon. The normal run already skips unreachable lights on 439 of 482 scene draws. The first test switched the remaining 43 to the simpler GL program. Vertex lighting, emission, three bloom levels and final compositing stayed on.</p>
+<div class="wrap"><table>
+<thead><tr><th>Local lighting</th><th>Visits · FPS</th><th>Mean FPS</th><th>Δ FPS</th><th>Elapsed¹</th><th>Thread CPU¹</th></tr></thead>
+<tbody id="summary"></tbody></table></div>
+<p class="note">¹ Mean scanlines per frame, normalized to 60 Hz and 1,125 scanlines per refresh. These figures describe elapsed and thread CPU time independently of physical scanout. CPU time is part of elapsed time. Their difference includes waits and scheduling. We have no direct GPU timer.</p>
+<p><b>Most of the gain came from less waiting.</b> With local lighting off, RenderBegin fell from 686 to 244 elapsed scanlines and EGL presentation fell from 725 to 108. Total game-thread CPU fell by only 22 scanlines. The renderer can wait for earlier GPU work at either point.</p>
+<h2>Presented frames over time</h2>
+<div id="time" class="timeline"></div>
+<p class="note">Read across in capture order. Each bar counts frames presented in one second on the same 0–20 FPS scale. The header gives the start of each scored window relative to the first recorded presentation. Each label names the group with local lighting disabled, except Normal.</p>
+<h2>Which surfaces cost the most?</h2>
+<p id="finding"></p>
+<p>Ground alone saved 845 of the 1,098 elapsed scanlines saved by disabling all local lighting. Woods came second in the individual tests. Treat changes around 0.18 FPS or less cautiously. The two Normal visits differed by that much.</p>
+<div class="wrap"><table>
+<thead><tr><th>Bypassed group</th><th>Draws</th><th>Samples</th><th>Share</th><th>In box</th><th>Changed px</th><th>Δ FPS</th><th>Saved¹</th></tr></thead>
+<tbody id="groups"></tbody></table></div>
+<p class="note">FPS and saved scanlines come from Cast1. The sample counts and RGB differences come from matching desktop GL captures at 1080p. One sample can pass depth and later be covered. Shader invocations can exceed these counts. Each result compares one setting with Normal. Adding the separate FPS changes would double-count shared costs.</p>
+<details><summary>Inspect all 43 draws, sorted by coverage</summary>
+<p>Draw indices start at zero. The 42 actors include a lantern drawn twice. The triangle count is after face rejection. The snow detail group includes drifts, flakes and twigs. Other includes workers, landmarks, the clock bird, hat and lantern.</p>
+<div class="wrap"><table><thead><tr><th>Actor</th><th>ID</th><th>Draw</th><th>Group</th><th>Triangles</th><th>Samples</th><th>In box</th></tr></thead><tbody id="draws"></tbody></table></div>
+</details>
+<h2>How far does the lantern reach?</h2>
+<p>One light reaches the scene. The second sits behind the camera. The outlined rectangle covers the first light’s projected range through the sampled motion. It occupies <b>0.60% of the screen</b>. Toggle the lighting or compare the enlarged crops below.</p>
+<div id="controls"></div>
+<figure><div class="frame"><img id="scene" alt="Wide view of the winter village with the lantern near the centre"><i></i></div>
+<figcaption>Desktop GL · frame 10 · 116 × 107 pixels inside the outline. The FPS overlay is hidden in the desktop comparison.</figcaption></figure>
+<div class="pair">
+<figure><div class="zoom"><img id="lit" alt="Lantern lighting the snow and walkway"></div><figcaption>Normal · warm light on the walkway and snow</figcaption></figure>
+<figure><div class="zoom"><img id="unlit" alt="Same scene without light spilling onto neighbouring surfaces"></div><figcaption><span id="delta" aria-live="polite"></span></figcaption></figure>
+</div>
+<p id="check"></p>
+<p>In a separate desktop replay, we clipped the scene to this rectangle and ran the same depth queries. Only <b>21,721 of 2,166,485</b> samples from the 43 draws passed inside it. Of the winter ground’s 1,490,649 samples, just 4,960 passed inside. The woods and sky had none. This replay measured coverage only. It discarded the rest of the scene and provides no optimized FPS result.</p>
+<h2>What the shader can skip</h2>
+<p>The <a href="../../wfsource/source/gfx/glpipeline/backend_modern.cc">GL shader</a> already checks squared distance before incidence, shadow visibility and falloff. The full program still reconstructs position, computes a derivative normal and tests the light bounds. Selecting the simpler program for a whole draw also changes program switches and driver work. The all-off result measures their combined effect.</p>
+<p><b>Test the winter ground first.</b> For a live GL experiment, project every active lamp’s influence bounds every frame. For one lamp rectangle, draw the ground with the full program inside and use the simple program in up to four nonoverlapping strips outside. Keep depth, blending, draw order and the exact 3D range test intact. This preserves shader derivatives and avoids a second lighting pass over the same pixels. Count the extra submissions and repeated vertex work against any savings.</p>
+<p>For overlapping lamps take a conservative union. Keep the ordinary full path for uncertain projections, near-plane intersections, unsupported materials and water reflections that can extend beyond the light radius. Keep the normal release defaults. Require pixel equality in moving views and compare FPS on Cast1 before expanding to other receivers.</p>
+<p id="budget"></p>
+<details><summary>Measurement windows, settings and reproduction</summary>
+<p>One foreground Cast1 run cycled the private <b>Spill test</b> setting every 15 seconds. The selector changes only local-light reception for the chosen actors. Both <b>Cull distant lights</b> and <b>Skip unreachable lights</b> stayed on. Static batching and whole-mesh frustum culling stayed off. Animation and the FPS display ran throughout.</p>
+<p>After 15 seconds of warmup, the coordinator collected 255 seconds of presentations. Each included visit uses seconds 2 through 13, excluding the endpoint. FPS differences use unrounded means. The scorer counts SurfaceFlinger presentations per second and averages complete engine frames for timings. Partial scoring windows are excluded. The fixed sequence and small number of repeats limit precision. The per-visit values show how much the runs varied.</p>
+<p id="verify"></p>
+<p>On desktop, a GL probe matched actor ID bits over nine frames to the draw list, then independently checked all eight settings. GL_SAMPLES_PASSED measured depth-passing samples at frame 93. We recovered the projection from the GL matrices and enclosed the radius-3 light in an eye-space box. We expanded its extents by 0.01, rounded the projected corners outward and added two pixels of padding. The outline takes the union through frame 93. The scissor replay used that same rectangle for every scene draw. The desktop probe never ran on Cast1.</p>
+<p><a href="../diagnostics/under-the-beech-cast1-2026-12-22/method.md#lamp-coverage">Reproduction steps</a> · <a href="../diagnostics/under-the-beech-cast1-2026-12-22/spill/results.json">Raw counts and scored windows</a> · <a href="../diagnostics/under-the-beech-cast1-2026-12-22/spill/experiment.sh">Desktop replay</a></p>
+</details>
+<a href="../diagnostics/under-the-beech-cast1-2026-12-22/native/floor.html">Earlier floor and village comparisons →</a>
+</main>
+<script id="results" type="application/json">{"job":"J-59d747c33964","apk":"5c1b8dc97c1f43ebdd8d71a9ab9c9632d50c4da355243dedd523e63abc5a9728","windows":49,"visits":[{"k":5,"start":5.536,"seconds":[13,13,12,13,13,13,12,13,13,13,12],"fps":12.727,"elapsed":5303.8,"cpu":3850.7},{"k":6,"start":20.549,"seconds":[12,13,12,13,12,13,12,13,13,12,13],"fps":12.545,"elapsed":5383.4,"cpu":3870.5},{"k":7,"start":35.525,"seconds":[13,13,12,13,12,13,12,12,13,12,13],"fps":12.545,"elapsed":5403.7,"cpu":3835.3},{"k":0,"start":50.584,"seconds":[12,13,12,12,13,12,12,13,12,12,13],"fps":12.364,"elapsed":5457.2,"cpu":3913.9},{"k":1,"start":65.579,"seconds":[16,16,14,16,16,15,16,16,16,15,15],"fps":15.545,"elapsed":4362.3,"cpu":3877.7},{"k":2,"start":80.539,"seconds":[15,14,16,14,15,14,15,14,14,15,15],"fps":14.636,"elapsed":4621.0,"cpu":3905.6},{"k":3,"start":95.541,"seconds":[12,13,13,13,13,13,13,13,13,13,13],"fps":12.909,"elapsed":5222.1,"cpu":3840.2},{"k":4,"start":110.548,"seconds":[13,12,13,12,13,13,13,12,13,12,13],"fps":12.636,"elapsed":5335.7,"cpu":3821.7},{"k":5,"start":125.519,"seconds":[13,13,13,12,13,13,12,13,13,12,13],"fps":12.727,"elapsed":5310.9,"cpu":3856.9},{"k":6,"start":140.557,"seconds":[12,13,13,12,13,13,12,13,13,12,13],"fps":12.636,"elapsed":5332.2,"cpu":3820.3},{"k":7,"start":155.532,"seconds":[12,13,12,13,12,13,13,12,13,12,13],"fps":12.545,"elapsed":5373.0,"cpu":3796.9},{"k":0,"start":170.519,"seconds":[13,13,11,12,13,12,13,12,13,12,14],"fps":12.545,"elapsed":5450.1,"cpu":3864.5},{"k":1,"start":185.576,"seconds":[15,16,15,15,16,16,16,14,16,16,16],"fps":15.545,"elapsed":4348.4,"cpu":3856.8},{"k":2,"start":200.538,"seconds":[15,15,14,15,14,15,15,15,15,14,15],"fps":14.727,"elapsed":4597.3,"cpu":3816.9},{"k":3,"start":215.575,"seconds":[12,14,13,12,13,13,13,13,13,13,13],"fps":12.909,"elapsed":5210.0,"cpu":3822.0},{"k":4,"start":230.556,"seconds":[12,13,12,13,13,12,13,13,12,13,13],"fps":12.636,"elapsed":5344.0,"cpu":3844.0}],"timings":[{"fps":12.45455,"wall":{"setup":1.8,"update":268.8,"begin":685.6,"scene":3735.9,"overlay":21.2,"before_egl":9.9,"egl":724.6,"after_egl":0.9,"between":4.9,"total":5453.6},"cpu":{"setup":1.7,"update":247.5,"begin":46.8,"scene":3493.2,"overlay":19.7,"before_egl":9.0,"egl":66.2,"after_egl":0.7,"between":4.4,"total":3889.2},"frames":272},{"fps":15.54545,"wall":{"setup":2.4,"update":273.3,"begin":244.1,"scene":3689.8,"overlay":21.1,"before_egl":9.3,"egl":107.9,"after_egl":1.2,"between":6.2,"total":4355.3},"cpu":{"setup":1.9,"update":250.5,"begin":49.0,"scene":3465.5,"overlay":19.7,"before_egl":8.8,"egl":65.4,"after_egl":0.8,"between":5.4,"total":3867.2},"frames":339},{"fps":14.68182,"wall":{"setup":2.1,"update":267.7,"begin":507.0,"scene":3667.3,"overlay":22.0,"before_egl":9.3,"egl":126.9,"after_egl":1.3,"between":5.6,"total":4609.1},"cpu":{"setup":1.8,"update":247.7,"begin":47.7,"scene":3463.0,"overlay":20.2,"before_egl":8.9,"egl":65.8,"after_egl":0.8,"between":5.2,"total":3861.1},"frames":321},{"fps":12.90909,"wall":{"setup":1.9,"update":273.3,"begin":645.4,"scene":3652.6,"overlay":20.8,"before_egl":9.5,"egl":606.6,"after_egl":1.0,"between":5.1,"total":5216.0},"cpu":{"setup":1.8,"update":247.5,"begin":46.6,"scene":3435.2,"overlay":19.6,"before_egl":8.9,"egl":66.1,"after_egl":0.7,"between":4.6,"total":3831.0},"frames":283},{"fps":12.63636,"wall":{"setup":1.8,"update":261.6,"begin":675.0,"scene":3651.5,"overlay":20.4,"before_egl":9.4,"egl":714.4,"after_egl":0.9,"between":5.0,"total":5339.9},"cpu":{"setup":1.7,"update":243.4,"begin":47.0,"scene":3442.4,"overlay":19.1,"before_egl":8.7,"egl":65.4,"after_egl":0.7,"between":4.4,"total":3832.8},"frames":275},{"fps":12.72727,"wall":{"setup":1.8,"update":263.8,"begin":702.9,"scene":3673.5,"overlay":21.4,"before_egl":9.7,"egl":627.9,"after_egl":0.9,"between":5.5,"total":5307.3},"cpu":{"setup":1.7,"update":244.4,"begin":47.1,"scene":3460.1,"overlay":19.9,"before_egl":9.1,"egl":66.3,"after_egl":0.7,"between":4.6,"total":3853.8},"frames":278},{"fps":12.59091,"wall":{"setup":1.8,"update":257.9,"begin":703.7,"scene":3664.2,"overlay":19.9,"before_egl":9.9,"egl":694.0,"after_egl":1.2,"between":5.3,"total":5357.7},"cpu":{"setup":1.7,"update":241.0,"begin":46.7,"scene":3456.7,"overlay":19.2,"before_egl":8.9,"egl":65.8,"after_egl":0.7,"between":4.5,"total":3845.3},"frames":275},{"fps":12.54545,"wall":{"setup":2.0,"update":266.2,"begin":694.5,"scene":3634.5,"overlay":20.2,"before_egl":8.9,"egl":756.3,"after_egl":0.9,"between":4.7,"total":5388.3},"cpu":{"setup":1.8,"update":245.1,"begin":47.4,"scene":3424.6,"overlay":19.0,"before_egl":8.5,"egl":64.6,"after_egl":0.7,"between":4.4,"total":3816.1},"frames":275}],"thermal":["0"],"rect":[1017,481,116,107],"groups":[{"label":"Normal","late_changed":0,"draws":43,"triangles":33536,"samples":2166485,"inside":21721,"changed":0},{"label":"All local off","late_changed":3631,"draws":43,"triangles":33536,"samples":2166485,"inside":21721,"changed":3529},{"label":"Winter ground","late_changed":1578,"draws":1,"triangles":692,"samples":1490649,"inside":4960,"changed":1555},{"label":"Woods","late_changed":0,"draws":5,"triangles":2388,"samples":263230,"inside":0,"changed":0},{"label":"Day sky","late_changed":0,"draws":1,"triangles":2944,"samples":160642,"inside":0,"changed":0},{"label":"Clock core","late_changed":1300,"draws":4,"triangles":3103,"samples":165060,"inside":13472,"changed":1193},{"label":"Snow detail","late_changed":641,"draws":19,"triangles":16625,"samples":73390,"inside":2733,"changed":659},{"label":"Other","late_changed":112,"draws":13,"triangles":7784,"samples":13514,"inside":556,"changed":122}],"draws":[[473,429,"Block415",692,1490649,4960,2],[481,11,"BeechSkyDay",2944,160642,0,4],[137,150,"Block136",904,135403,13090,5],[474,430,"Block416",458,115781,0,3],[475,431,"Block417",462,47033,0,3],[477,433,"Block419",454,44868,0,3],[476,432,"Block418",460,43349,0,3],[138,151,"Block137",959,28067,342,5],[478,434,"Block420",554,12199,0,3],[460,402,"Block388",900,11215,0,7],[149,172,"Block158",208,10484,2731,6],[147,170,"Block156",904,8417,0,6],[148,171,"Block157",899,8362,0,6],[146,169,"Block155",898,7812,0,6],[142,165,"Block151",905,7665,0,6],[143,166,"Block152",907,6998,0,6],[145,168,"Block154",900,6412,0,6],[465,421,"Block407",826,5960,0,6],[466,422,"Block408",978,5559,0,6],[144,167,"Block153",905,4648,0,6],[139,152,"Block138",940,1506,0,5],[0,14,"ClockBird0",283,431,0,7],[27,38,"Worker1",957,416,0,7],[29,40,"Worker3",957,357,357,7],[26,37,"Worker0",616,352,0,7],[468,424,"Block410",1006,331,0,6],[469,425,"Block411",979,322,0,6],[28,39,"Worker2",618,312,4,7],[467,423,"Block409",989,276,0,6],[461,403,"Block389",873,218,0,7],[150,181,"Block167",904,142,2,6],[11,24,"Hat3",8,109,109,7],[140,153,"Block139",300,84,40,5],[14,27,"Lantern",36,70,70,7],[457,399,"Block385",950,18,0,7],[15,27,"Lantern",6,16,16,7],[151,182,"Block168",904,2,0,6],[153,184,"Block170",904,0,0,6],[458,400,"Block386",948,0,0,7],[462,404,"Block390",632,0,0,7],[470,426,"Block412",981,0,0,6],[471,427,"Block413",1025,0,0,6],[472,428,"Block414",603,0,0,6]]}</script>
+<script>
+const el=id=>document.getElementById(id),data=JSON.parse(el('results').textContent)
+const {groups:g,timings:t,visits,draws,rect}=data
+const num=x=>Math.round(x).toLocaleString('en-US'), sign=(x,d=2)=>(x>0?'+':'')+x.toFixed(d)
+const diff=i=>t[i].fps-t[0].fps, saved=i=>t[0].wall.total-t[i].wall.total
+const path='../diagnostics/under-the-beech-cast1-2026-12-22/spill/fixed'
+el('headline').textContent=sign(diff(1))+' FPS with local lighting off'
+el('opening').innerHTML='Cast1 went from <b>'+t[0].fps.toFixed(2)+' to '+t[1].fps.toFixed(2)+' FPS</b> ('+sign(100*diff(1)/t[0].fps,1)+'%). Disabling local lighting saved '+num(saved(1))+' elapsed scanlines per frame and removed the lantern’s light from the snow and walkway.'
+el('summary').innerHTML=t.map((r,i)=>'<tr class="'+(i===1?'total':'')+'"><td>'+g[i].label+(i>1?' off':'')+'</td><td>'+visits.filter(v=>v.k===i).map(v=>(v.seconds.reduce((a,b)=>a+b,0)/v.seconds.length).toFixed(2)).join(' → ')+'</td><td>'+r.fps.toFixed(2)+'</td><td>'+(i?sign(diff(i)):'—')+'</td><td>'+num(r.wall.total)+'</td><td>'+num(r.cpu.total)+'</td></tr>').join('')
+el('time').innerHTML=visits.map(v=>'<div class="visit '+(v.k===1?'a':'')+'"><span>+'+v.start.toFixed(1)+' s</span>'+g[v.k].label+'<svg aria-label="FPS by second '+v.seconds.join(', ')+'" viewBox="0 0 110 60">'+v.seconds.map((x,i)=>'<rect fill="'+(v.k===1?'#ffbf69':'#7ddac9')+'" x="'+(i*10)+'" y="'+(60-x*3)+'" width="8" height="'+(x*3)+'"><title>Second '+(i+1)+' · '+x+' FPS</title></rect>').join('')+'</svg><strong>'+(v.seconds.reduce((a,b)=>a+b,0)/v.seconds.length).toFixed(2)+' FPS</strong></div>').join('')
+el('finding').innerHTML='One winter ground mesh accounts for <b>68.8% of depth-passing samples</b> in the full lighting program. Switching just that mesh to the simpler program measured <b>'+t[2].fps.toFixed(2)+' FPS</b> ('+sign(diff(2))+').'
+el('groups').innerHTML=[2,3,5,4,6,7,1].map(i=>{
+ const v=g[i],share=100*v.samples/g[1].samples
+ return '<tr class="'+(i===1?'total':'')+'"><td>'+v.label+'</td><td>'+v.draws+'</td><td class="bar" style="--fill:'+share+'%">'+num(v.samples)+'</td><td>'+share.toFixed(1)+'%</td><td>'+num(v.inside)+'</td><td>'+num(v.changed)+'</td><td>'+sign(diff(i))+'</td><td>'+num(saved(i))+'</td></tr>'
+}).join('')
+el('draws').innerHTML=draws.map(([i,id,name,n,s,c,k])=>'<tr><td>'+name+'</td><td>'+id+'</td><td>'+i+'</td><td>'+g[k].label+'</td><td>'+num(n)+'</td><td>'+num(s)+'</td><td>'+num(c)+'</td></tr>').join('')
+el('lit').src=path+'0.png'
+el('controls').innerHTML=g.map((v,i)=>'<button aria-pressed="false">'+v.label+(i>1?' off':'')+'</button>').join(' ')
+const buttons=Array.from(document.querySelectorAll('#controls button'))
+const source=k=>path+(g[k].changed?k:0)+'.png'
+function show(k){
+ const comparison=k||1
+ el('scene').src=source(k)
+ el('unlit').src=source(comparison)
+ el('unlit').alt=buttons[comparison].textContent
+ el('delta').textContent=buttons[comparison].textContent+' · '+num(g[comparison].changed)+' changed pixels in the full frame'
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===k)))
+}
+buttons.forEach((b,i)=>b.onclick=()=>show(i))
+show(0)
+const [x,y,w,h]=rect
+document.querySelector('.frame i').style.cssText='left:'+x/19.2+'%;top:'+y/10.8+'%;width:'+w/19.2+'%;height:'+h/10.8+'%'
+el('check').innerHTML='Turning off local lighting changed <b>'+num(g[1].changed)+' pixels</b> in frame 10 (0.17% of the image) and '+num(g[1].late_changed)+' in frame 93. Every changed pixel in both frames landed inside the outline. The table uses frame 10 for the image comparison.'
+el('budget').innerHTML='At 30 FPS the budget is <b>2,250 scanlines</b>. Even with all local lighting off, Cast1 used '+num(t[1].wall.total)+' elapsed scanlines per frame, including '+num(t[1].cpu.total)+' on the game thread. CPU work alone still exceeds the budget. The next CPU comparison should measure batching and frustum culling on this village.'
+el('verify').innerHTML='Cast1 job '+data.job.replace('-','‑')+' had no sampling gaps. All '+data.windows+' complete counter windows reported 483 draws including the overlay and 128,548 faces submitted. APK SHA-256 <code>'+data.apk+'</code>.'
+</script>
+</html>

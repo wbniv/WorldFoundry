@@ -11,6 +11,26 @@ includes:
 
 tasks:
 
+  beech-bench:build:
+    desc: "Build the standalone gnome benchmark (pass -- --cycle for the minimal baseline)"
+    cmds:
+      - python3 wflevels/beech_bench/build.py {{.CLI_ARGS}}
+
+  beech-bench:run:
+    desc: "Run the standalone 0–4,000 gnome benchmark at 1080p after beech-bench:build"
+    cmds:
+      - >-
+        engine/wf_game -L"$PWD/build-docker/beech-bench/beech_bench-standalone.iff"
+        -width=1920 -height=1080 --pacing-profile
+        --vram-slot-width=2048 --vram-slot-height=1024
+        --vram-perm-width=2048 --vram-perm-height=2048
+
+  beech-bench:verify:
+    desc: "Build and verify six actor counts, draw submissions and static GL vertex storage"
+    cmds:
+      - python3 wflevels/beech_bench/build.py --sweep
+      - python3 wflevels/beech_bench/verify.py
+
   village:mockups:
     desc: "Rebuild a village plan's mockups: task village:mockups -- docs/plans/YYYY-MM-DD-<place>-cuckoo-village (every layout_data*.py, build_mockups.py, render_pngs.sh, then the bundle's --shrink if it has one)"
     preconditions:

@@ -1,0 +1,673 @@
+{
+  "cast1": {
+    "native_lead_seconds": 25.75,
+    "job": "J-282ebf927e35",
+    "apk": "f69997ddb090455c38b9d3e856ed8eca0e399626501939255899e27287e6399e",
+    "thermal": [
+      "0"
+    ],
+    "refresh_ns": 16683333,
+    "series": [
+      29.8,
+      29.2,
+      18.4,
+      18.4,
+      18.2,
+      18.0,
+      18.0,
+      17.8,
+      13.6,
+      13.8,
+      14.6,
+      30.0,
+      30.0,
+      29.2,
+      18.4,
+      18.4,
+      18.2,
+      18.0,
+      18.0,
+      17.8,
+      13.6,
+      13.8,
+      14.8,
+      29.8,
+      30.0,
+      29.2,
+      18.4
+    ],
+    "views": {
+      "Empty": {
+        "mask": 0,
+        "fps": 29.955,
+        "visits": [
+          30.0,
+          29.91
+        ],
+        "draws": 1,
+        "faces": 2,
+        "frames": 658,
+        "cpu": {
+          "setup": 1.5,
+          "update": 1234.2,
+          "begin": 44.5,
+          "scene": 176.2,
+          "overlay": 16.3,
+          "before_egl": 7.0,
+          "egl": 50.1,
+          "after_egl": 0.5,
+          "between": 3.8,
+          "total": 1534.1
+        },
+        "wall": {
+          "setup": 1.5,
+          "update": 1325.0,
+          "begin": 243.4,
+          "scene": 186.1,
+          "overlay": 16.8,
+          "before_egl": 7.5,
+          "egl": 466.9,
+          "after_egl": 0.7,
+          "between": 4.5,
+          "total": 2252.3
+        }
+      },
+      "Floor": {
+        "mask": 1,
+        "fps": 18.364,
+        "visits": [
+          18.36,
+          18.36
+        ],
+        "draws": 2,
+        "faces": 4,
+        "frames": 402,
+        "cpu": {
+          "setup": 1.8,
+          "update": 1430.1,
+          "begin": 49.3,
+          "scene": 220.3,
+          "overlay": 18.7,
+          "before_egl": 8.2,
+          "egl": 59.4,
+          "after_egl": 0.7,
+          "between": 4.7,
+          "total": 1793.1
+        },
+        "wall": {
+          "setup": 1.9,
+          "update": 1603.4,
+          "begin": 73.4,
+          "scene": 236.6,
+          "overlay": 19.9,
+          "before_egl": 8.6,
+          "egl": 1723.8,
+          "after_egl": 0.9,
+          "between": 5.9,
+          "total": 3674.5
+        }
+      },
+      "Floor + gnome": {
+        "mask": 3,
+        "fps": 18.0,
+        "visits": [
+          18.0,
+          18.0
+        ],
+        "draws": 3,
+        "faces": 1424,
+        "frames": 394,
+        "cpu": {
+          "setup": 1.8,
+          "update": 1416.7,
+          "begin": 52.2,
+          "scene": 254.3,
+          "overlay": 19.1,
+          "before_egl": 8.4,
+          "egl": 60.3,
+          "after_egl": 0.7,
+          "between": 4.6,
+          "total": 1818.0
+        },
+        "wall": {
+          "setup": 1.9,
+          "update": 1573.4,
+          "begin": 86.4,
+          "scene": 271.7,
+          "overlay": 19.8,
+          "before_egl": 9.0,
+          "egl": 1781.3,
+          "after_egl": 2.1,
+          "between": 5.5,
+          "total": 3751.1
+        }
+      },
+      "Floor + gnome + sky": {
+        "mask": 7,
+        "fps": 13.682,
+        "visits": [
+          13.73,
+          13.64
+        ],
+        "draws": 4,
+        "faces": 4368,
+        "frames": 299,
+        "cpu": {
+          "setup": 2.1,
+          "update": 1484.9,
+          "begin": 49.4,
+          "scene": 294.3,
+          "overlay": 18.4,
+          "before_egl": 8.0,
+          "egl": 59.6,
+          "after_egl": 0.8,
+          "between": 5.4,
+          "total": 1922.9
+        },
+        "wall": {
+          "setup": 2.3,
+          "update": 1663.6,
+          "begin": 67.9,
+          "scene": 313.4,
+          "overlay": 18.8,
+          "before_egl": 8.4,
+          "egl": 2840.4,
+          "after_egl": 1.2,
+          "between": 6.5,
+          "total": 4922.6
+        }
+      }
+    },
+    "timeline": [
+      {
+        "start": 11.61,
+        "mask": 1,
+        "fps": 18.36,
+        "seconds": [
+          19,
+          18,
+          19,
+          18,
+          18,
+          19,
+          18,
+          19,
+          18,
+          18,
+          18
+        ]
+      },
+      {
+        "start": 26.61,
+        "mask": 3,
+        "fps": 18.0,
+        "seconds": [
+          18,
+          18,
+          18,
+          18,
+          18,
+          18,
+          18,
+          18,
+          18,
+          18,
+          18
+        ]
+      },
+      {
+        "start": 41.61,
+        "mask": 7,
+        "fps": 13.73,
+        "seconds": [
+          14,
+          14,
+          14,
+          13,
+          14,
+          14,
+          14,
+          13,
+          14,
+          14,
+          13
+        ]
+      },
+      {
+        "start": 56.61,
+        "mask": 0,
+        "fps": 30.0,
+        "seconds": [
+          30,
+          30,
+          30,
+          30,
+          30,
+          30,
+          30,
+          30,
+          30,
+          30,
+          30
+        ]
+      },
+      {
+        "start": 71.61,
+        "mask": 1,
+        "fps": 18.36,
+        "seconds": [
+          19,
+          18,
+          18,
+          19,
+          18,
+          18,
+          19,
+          18,
+          19,
+          18,
+          18
+        ]
+      },
+      {
+        "start": 86.61,
+        "mask": 3,
+        "fps": 18.0,
+        "seconds": [
+          18,
+          18,
+          18,
+          18,
+          18,
+          18,
+          18,
+          18,
+          18,
+          18,
+          18
+        ]
+      },
+      {
+        "start": 101.61,
+        "mask": 7,
+        "fps": 13.64,
+        "seconds": [
+          13,
+          14,
+          14,
+          14,
+          13,
+          14,
+          14,
+          13,
+          14,
+          14,
+          13
+        ]
+      },
+      {
+        "start": 116.61,
+        "mask": 0,
+        "fps": 29.91,
+        "seconds": [
+          30,
+          30,
+          30,
+          30,
+          30,
+          29,
+          30,
+          30,
+          30,
+          30,
+          30
+        ]
+      }
+    ]
+  },
+  "cast2": {
+    "native_lead_seconds": 24.03,
+    "job": "J-0644a4f4d724",
+    "apk": "f69997ddb090455c38b9d3e856ed8eca0e399626501939255899e27287e6399e",
+    "thermal": [
+      "0"
+    ],
+    "refresh_ns": 16666666,
+    "series": [
+      26.2,
+      21.0,
+      21.0,
+      20.8,
+      20.6,
+      20.6,
+      17.6,
+      15.2,
+      15.4,
+      25.6,
+      33.6,
+      33.4,
+      26.4,
+      21.0,
+      21.0,
+      20.8,
+      20.6,
+      20.6,
+      17.6,
+      15.2,
+      15.4,
+      25.6,
+      33.6,
+      33.6,
+      26.4,
+      21.0,
+      21.2
+    ],
+    "views": {
+      "Empty": {
+        "mask": 0,
+        "fps": 33.591,
+        "visits": [
+          33.55,
+          33.64
+        ],
+        "draws": 1,
+        "faces": 2,
+        "frames": 736,
+        "cpu": {
+          "setup": 1.5,
+          "update": 947.0,
+          "begin": 35.4,
+          "scene": 187.7,
+          "overlay": 18.5,
+          "before_egl": 7.6,
+          "egl": 49.7,
+          "after_egl": 0.6,
+          "between": 4.2,
+          "total": 1252.3
+        },
+        "wall": {
+          "setup": 1.6,
+          "update": 1011.4,
+          "begin": 219.0,
+          "scene": 197.3,
+          "overlay": 19.2,
+          "before_egl": 8.3,
+          "egl": 544.6,
+          "after_egl": 0.9,
+          "between": 6.2,
+          "total": 2008.4
+        }
+      },
+      "Floor": {
+        "mask": 1,
+        "fps": 21.03,
+        "visits": [
+          21.0,
+          21.0,
+          21.09
+        ],
+        "draws": 2,
+        "faces": 4,
+        "frames": 691,
+        "cpu": {
+          "setup": 1.8,
+          "update": 1157.3,
+          "begin": 42.4,
+          "scene": 249.0,
+          "overlay": 21.9,
+          "before_egl": 9.3,
+          "egl": 61.6,
+          "after_egl": 0.7,
+          "between": 5.1,
+          "total": 1549.0
+        },
+        "wall": {
+          "setup": 2.8,
+          "update": 1265.7,
+          "begin": 108.2,
+          "scene": 264.2,
+          "overlay": 22.6,
+          "before_egl": 10.1,
+          "egl": 1530.6,
+          "after_egl": 1.0,
+          "between": 6.2,
+          "total": 3211.2
+        }
+      },
+      "Floor + gnome": {
+        "mask": 3,
+        "fps": 20.545,
+        "visits": [
+          20.55,
+          20.55
+        ],
+        "draws": 3,
+        "faces": 1424,
+        "frames": 450,
+        "cpu": {
+          "setup": 1.8,
+          "update": 1150.1,
+          "begin": 41.5,
+          "scene": 280.2,
+          "overlay": 21.7,
+          "before_egl": 9.3,
+          "egl": 61.4,
+          "after_egl": 0.7,
+          "between": 5.2,
+          "total": 1571.8
+        },
+        "wall": {
+          "setup": 2.4,
+          "update": 1271.8,
+          "begin": 98.6,
+          "scene": 297.3,
+          "overlay": 22.6,
+          "before_egl": 10.7,
+          "egl": 1569.4,
+          "after_egl": 0.9,
+          "between": 6.5,
+          "total": 3280.2
+        }
+      },
+      "Floor + gnome + sky": {
+        "mask": 7,
+        "fps": 15.364,
+        "visits": [
+          15.36,
+          15.36
+        ],
+        "draws": 4,
+        "faces": 4368,
+        "frames": 336,
+        "cpu": {
+          "setup": 1.9,
+          "update": 1230.0,
+          "begin": 42.1,
+          "scene": 337.3,
+          "overlay": 21.9,
+          "before_egl": 9.3,
+          "egl": 62.9,
+          "after_egl": 0.8,
+          "between": 5.6,
+          "total": 1711.8
+        },
+        "wall": {
+          "setup": 2.1,
+          "update": 1336.8,
+          "begin": 90.4,
+          "scene": 355.2,
+          "overlay": 22.6,
+          "before_egl": 9.7,
+          "egl": 2574.0,
+          "after_egl": 1.0,
+          "between": 6.7,
+          "total": 4398.5
+        }
+      }
+    },
+    "timeline": [
+      {
+        "start": 4.07,
+        "mask": 1,
+        "fps": 21.0,
+        "seconds": [
+          21,
+          21,
+          21,
+          21,
+          21,
+          21,
+          21,
+          21,
+          21,
+          21,
+          21
+        ]
+      },
+      {
+        "start": 19.07,
+        "mask": 3,
+        "fps": 20.55,
+        "seconds": [
+          20,
+          21,
+          20,
+          21,
+          20,
+          21,
+          21,
+          20,
+          21,
+          20,
+          21
+        ]
+      },
+      {
+        "start": 34.07,
+        "mask": 7,
+        "fps": 15.36,
+        "seconds": [
+          16,
+          15,
+          15,
+          16,
+          15,
+          15,
+          16,
+          15,
+          15,
+          16,
+          15
+        ]
+      },
+      {
+        "start": 49.07,
+        "mask": 0,
+        "fps": 33.55,
+        "seconds": [
+          34,
+          33,
+          33,
+          34,
+          33,
+          34,
+          34,
+          34,
+          33,
+          33,
+          34
+        ]
+      },
+      {
+        "start": 64.07,
+        "mask": 1,
+        "fps": 21.0,
+        "seconds": [
+          21,
+          21,
+          21,
+          21,
+          21,
+          21,
+          21,
+          21,
+          21,
+          21,
+          21
+        ]
+      },
+      {
+        "start": 79.07,
+        "mask": 3,
+        "fps": 20.55,
+        "seconds": [
+          20,
+          21,
+          20,
+          21,
+          20,
+          21,
+          21,
+          20,
+          21,
+          20,
+          21
+        ]
+      },
+      {
+        "start": 94.07,
+        "mask": 7,
+        "fps": 15.36,
+        "seconds": [
+          15,
+          16,
+          15,
+          16,
+          15,
+          15,
+          16,
+          15,
+          15,
+          16,
+          15
+        ]
+      },
+      {
+        "start": 109.07,
+        "mask": 0,
+        "fps": 33.64,
+        "seconds": [
+          34,
+          33,
+          33,
+          34,
+          34,
+          33,
+          34,
+          34,
+          34,
+          33,
+          34
+        ]
+      },
+      {
+        "start": 124.07,
+        "mask": 1,
+        "fps": 21.09,
+        "seconds": [
+          21,
+          21,
+          21,
+          21,
+          21,
+          21,
+          22,
+          21,
+          21,
+          21,
+          21
+        ]
+      }
+    ]
+  }
+}

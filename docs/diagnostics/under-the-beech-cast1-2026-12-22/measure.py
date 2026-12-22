@@ -10,8 +10,14 @@ N = 1_000_000_000
 COUNTS = [0, 25, 50, 100]
 
 
-def profile(directory, *, fixed_100=False):
+def profile(
+    directory, *, fixed_100=False, sequence=COUNTS, direct=False, floor_probe=False
+):
     fixed_100 = fixed_100 or directory.name == "stress"
+    marker, field = ("BL", "mask") if directory.name == "bench" else ("BH", "houses")
+
+    if floor_probe:
+        marker, field = "BF", "floor_test"
 
     def read(name):
         return json.loads((directory / name).read_text())
@@ -42,7 +48,12 @@ def profile(directory, *, fixed_100=False):
     if directory.name in ("base", "release"):
         return data
     log = (directory / "wf.log").read_text(errors="replace")
-    lighting = list(re.finditer(r"Scene lighting (\d+x\d+), (\d+) levels", log))[-1]
+    pattern = (
+        r"surface=(\d+x\d+) viewport="
+        if direct
+        else r"Scene lighting (\d+x\d+), (\d+) levels"
+    )
+    lighting = list(re.finditer(pattern, log))[-1]
     data["resolution"] = lighting[1]
     log = log[lighting.end() :]
     # Match the last wall-second marker before each monotonic CPU window end.
@@ -65,17 +76,18 @@ def profile(directory, *, fixed_100=False):
             )
         }
         markers = re.findall(
-            r"BH ([\d.]+) ([\d.]+)", log[: log.index(f"frame-window: start-ns={a} ")]
+            marker + r" ([\d.]+) ([\d.]+)",
+            log[: log.index(f"frame-window: start-ns={a} ")],
         )
         if markers and counts and cpu:
-            sec, houses = map(float, markers[-1])
-            assert houses == (100 if fixed_100 else COUNTS[int(sec // 15)])
+            sec, value = map(float, markers[-1])
+            assert value == (100 if fixed_100 else sequence[int(sec // 15)])
             windows.append(
                 dict(
                     start_ns=a,
                     end_ns=b,
                     second=sec,
-                    houses=int(houses),
+                    **{field: int(value)},
                     cpu_ms=cpu,
                     counts=counts,
                 )
@@ -83,6 +95,9 @@ def profile(directory, *, fixed_100=False):
     assert len(windows) > 10
     data["windows"] = windows
 
+    if floor_probe and directory.name == "floor":
+        # Use exact per-frame shader records for the 10-second GPU cycle.
+        return data
     if fixed_100:
         assert all(float(x) == 100 for x in re.findall(r"BH [\d.]+ ([\d.]+)", log))
         return data
@@ -110,10 +125,10 @@ def profile(directory, *, fixed_100=False):
             for w in windows
             if w["start_ns"] >= edge + N and w["end_ns"] <= edge + 14 * N
         ]
-        assert all(w["houses"] == COUNTS[i % 4] for w in clean)
+        assert all(w[field] == sequence[i % 4] for w in clean)
         rows.append(
             dict(
-                houses=COUNTS[i % 4],
+                **{field: sequence[i % 4]},
                 start_ns=lo,
                 frames=frames(lo, hi),
                 fps=frames(lo, hi) / 11,

@@ -1,0 +1,559 @@
+{
+  "cast1": {
+    "native_lead_seconds": 25.38,
+    "job": "J-890c66648312",
+    "apk": "9a1733f6c0c0198c9e30bbc54c207a0da7f62eb658c6b0391797de07ab03380b",
+    "thermal": [
+      "0"
+    ],
+    "refresh_ns": 16683333,
+    "series": [
+      11.4,
+      11.4,
+      11.6,
+      11.4,
+      11.4,
+      11.4,
+      11.6,
+      11.4,
+      11.6,
+      11.4,
+      11.4,
+      11.4,
+      11.6,
+      11.4,
+      11.6,
+      11.4,
+      11.4,
+      11.6,
+      11.4,
+      11.6,
+      11.4,
+      11.6,
+      11.4,
+      11.4,
+      11.4,
+      11.6,
+      11.4
+    ],
+    "views": {
+      "early": {
+        "fps": 11.5,
+        "visits": [
+          [
+            12,
+            11,
+            11,
+            12,
+            11,
+            12,
+            11,
+            12,
+            11,
+            12,
+            11
+          ],
+          [
+            11,
+            12,
+            11,
+            12,
+            11,
+            12,
+            11,
+            12,
+            11,
+            12,
+            11
+          ],
+          [
+            12,
+            11,
+            12,
+            11,
+            12,
+            11,
+            12,
+            11,
+            12,
+            11,
+            12
+          ],
+          [
+            12,
+            11,
+            12,
+            11,
+            12,
+            11,
+            12,
+            12,
+            11,
+            11,
+            12
+          ]
+        ],
+        "draws": 483,
+        "faces": 128548,
+        "frames": 501,
+        "wall": {
+          "setup": 1.9,
+          "update": 277.8,
+          "begin": 777.8,
+          "scene": 3764.8,
+          "overlay": 20.6,
+          "before_egl": 9.8,
+          "egl": 1017.2,
+          "after_egl": 0.9,
+          "between": 5.9,
+          "total": 5876.7,
+          "window_clear": 775.0,
+          "window_bind": 10.7,
+          "composite_draw": 6.4
+        },
+        "cpu": {
+          "setup": 1.8,
+          "update": 257.4,
+          "begin": 48.6,
+          "scene": 3539.2,
+          "overlay": 19.5,
+          "before_egl": 9.0,
+          "egl": 66.9,
+          "after_egl": 0.7,
+          "between": 5.2,
+          "total": 3948.3,
+          "window_clear": 46.0,
+          "window_bind": 10.0,
+          "composite_draw": 6.0
+        },
+        "egl_non_cpu_p95": 1588.4,
+        "gaps": {
+          "5": 393,
+          "6": 109
+        },
+        "clear_non_cpu_p50": 735.6,
+        "clear_non_cpu_p95": 1243.8
+      },
+      "deferred": {
+        "fps": 11.454545454545455,
+        "visits": [
+          [
+            12,
+            11,
+            12,
+            11,
+            11,
+            12,
+            11,
+            12,
+            11,
+            12,
+            11
+          ],
+          [
+            12,
+            11,
+            12,
+            11,
+            12,
+            11,
+            11,
+            12,
+            11,
+            12,
+            11
+          ],
+          [
+            12,
+            11,
+            12,
+            11,
+            12,
+            11,
+            12,
+            11,
+            12,
+            11,
+            11
+          ],
+          [
+            11,
+            12,
+            11,
+            12,
+            11,
+            11,
+            12,
+            11,
+            12,
+            11,
+            12
+          ]
+        ],
+        "draws": 483,
+        "faces": 128548,
+        "frames": 500,
+        "wall": {
+          "setup": 1.8,
+          "update": 277.7,
+          "begin": 2.4,
+          "scene": 3739.3,
+          "overlay": 21.0,
+          "before_egl": 9.4,
+          "egl": 1837.5,
+          "after_egl": 1.0,
+          "between": 5.7,
+          "total": 5895.8,
+          "window_clear": 49.6,
+          "window_bind": 10.4,
+          "composite_draw": 7.3
+        },
+        "cpu": {
+          "setup": 1.8,
+          "update": 261.8,
+          "begin": 2.0,
+          "scene": 3547.3,
+          "overlay": 19.8,
+          "before_egl": 9.1,
+          "egl": 65.0,
+          "after_egl": 0.7,
+          "between": 5.2,
+          "total": 3912.8,
+          "window_clear": 41.7,
+          "window_bind": 9.6,
+          "composite_draw": 7.0
+        },
+        "egl_non_cpu_p95": 2098.2,
+        "gaps": {
+          "5": 382,
+          "6": 118
+        },
+        "clear_non_cpu_p50": 4.2,
+        "clear_non_cpu_p95": 22.2
+      }
+    },
+    "timeline": [
+      {
+        "start": 5.29,
+        "state": "early",
+        "fps": 11.45
+      },
+      {
+        "start": 20.29,
+        "state": "deferred",
+        "fps": 11.45
+      },
+      {
+        "start": 35.29,
+        "state": "early",
+        "fps": 11.45
+      },
+      {
+        "start": 50.29,
+        "state": "deferred",
+        "fps": 11.45
+      },
+      {
+        "start": 65.29,
+        "state": "early",
+        "fps": 11.55
+      },
+      {
+        "start": 80.29,
+        "state": "deferred",
+        "fps": 11.45
+      },
+      {
+        "start": 95.29,
+        "state": "early",
+        "fps": 11.55
+      },
+      {
+        "start": 110.29,
+        "state": "deferred",
+        "fps": 11.45
+      }
+    ]
+  },
+  "cast2": {
+    "native_lead_seconds": 23.8,
+    "job": "J-dffb69ec4ebb",
+    "apk": "9a1733f6c0c0198c9e30bbc54c207a0da7f62eb658c6b0391797de07ab03380b",
+    "thermal": [
+      "0"
+    ],
+    "refresh_ns": 16666666,
+    "series": [
+      12.6,
+      12.6,
+      13.0,
+      12.8,
+      12.8,
+      12.8,
+      12.8,
+      12.6,
+      12.8,
+      13.0,
+      12.8,
+      12.8,
+      12.6,
+      12.8,
+      13.0,
+      12.8,
+      13.0,
+      12.6,
+      12.8,
+      12.6,
+      13.0,
+      12.8,
+      13.0,
+      12.6,
+      12.6,
+      12.8,
+      12.8
+    ],
+    "views": {
+      "early": {
+        "fps": 12.681818181818182,
+        "visits": [
+          [
+            13,
+            13,
+            13,
+            12,
+            13,
+            13,
+            12,
+            13,
+            13,
+            13,
+            12
+          ],
+          [
+            13,
+            13,
+            12,
+            13,
+            13,
+            12,
+            13,
+            13,
+            12,
+            13,
+            13
+          ],
+          [
+            12,
+            13,
+            12,
+            13,
+            13,
+            13,
+            12,
+            13,
+            13,
+            13,
+            12
+          ],
+          [
+            12,
+            13,
+            13,
+            12,
+            13,
+            13,
+            12,
+            13,
+            13,
+            12,
+            13
+          ]
+        ],
+        "draws": 483,
+        "faces": 128548,
+        "frames": 556,
+        "wall": {
+          "setup": 1.5,
+          "update": 181.5,
+          "begin": 688.7,
+          "scene": 3607.2,
+          "overlay": 20.1,
+          "before_egl": 9.6,
+          "egl": 804.2,
+          "after_egl": 0.8,
+          "between": 5.5,
+          "total": 5319.2,
+          "window_clear": 686.0,
+          "window_bind": 8.6,
+          "composite_draw": 5.6
+        },
+        "cpu": {
+          "setup": 1.4,
+          "update": 166.2,
+          "begin": 34.7,
+          "scene": 3399.0,
+          "overlay": 19.2,
+          "before_egl": 8.4,
+          "egl": 58.8,
+          "after_egl": 0.6,
+          "between": 4.6,
+          "total": 3692.9,
+          "window_clear": 32.3,
+          "window_bind": 8.0,
+          "composite_draw": 5.4
+        },
+        "egl_non_cpu_p95": 1569.6,
+        "gaps": {
+          "1": 1,
+          "2": 7,
+          "4": 172,
+          "5": 349,
+          "6": 17,
+          "8": 3,
+          "9": 5
+        },
+        "clear_non_cpu_p50": 631.4,
+        "clear_non_cpu_p95": 1225.3
+      },
+      "deferred": {
+        "fps": 12.909090909090908,
+        "visits": [
+          [
+            13,
+            13,
+            13,
+            13,
+            13,
+            13,
+            13,
+            12,
+            13,
+            13,
+            13
+          ],
+          [
+            13,
+            13,
+            13,
+            13,
+            13,
+            13,
+            12,
+            13,
+            13,
+            13,
+            13
+          ],
+          [
+            13,
+            13,
+            13,
+            13,
+            13,
+            13,
+            13,
+            13,
+            12,
+            13,
+            13
+          ],
+          [
+            13,
+            13,
+            13,
+            13,
+            13,
+            13,
+            13,
+            13,
+            12,
+            13,
+            13
+          ]
+        ],
+        "draws": 483,
+        "faces": 128548,
+        "frames": 564,
+        "wall": {
+          "setup": 1.4,
+          "update": 178.4,
+          "begin": 1.9,
+          "scene": 3459.6,
+          "overlay": 22.2,
+          "before_egl": 10.4,
+          "egl": 1553.9,
+          "after_egl": 0.8,
+          "between": 5.4,
+          "total": 5234.0,
+          "window_clear": 35.8,
+          "window_bind": 9.3,
+          "composite_draw": 6.8
+        },
+        "cpu": {
+          "setup": 1.4,
+          "update": 168.5,
+          "begin": 1.9,
+          "scene": 3315.0,
+          "overlay": 21.3,
+          "before_egl": 9.9,
+          "egl": 63.0,
+          "after_egl": 0.6,
+          "between": 4.5,
+          "total": 3586.1,
+          "window_clear": 30.4,
+          "window_bind": 8.5,
+          "composite_draw": 6.6
+        },
+        "egl_non_cpu_p95": 1793.7,
+        "gaps": {
+          "4": 197,
+          "5": 367
+        },
+        "clear_non_cpu_p50": 3.3,
+        "clear_non_cpu_p95": 11.6
+      }
+    },
+    "timeline": [
+      {
+        "start": 11.33,
+        "state": "deferred",
+        "fps": 12.91
+      },
+      {
+        "start": 26.33,
+        "state": "early",
+        "fps": 12.73
+      },
+      {
+        "start": 41.33,
+        "state": "deferred",
+        "fps": 12.91
+      },
+      {
+        "start": 56.33,
+        "state": "early",
+        "fps": 12.73
+      },
+      {
+        "start": 71.33,
+        "state": "deferred",
+        "fps": 12.91
+      },
+      {
+        "start": 86.33,
+        "state": "early",
+        "fps": 12.64
+      },
+      {
+        "start": 101.33,
+        "state": "deferred",
+        "fps": 12.91
+      },
+      {
+        "start": 116.33,
+        "state": "early",
+        "fps": 12.64
+      }
+    ]
+  }
+}
