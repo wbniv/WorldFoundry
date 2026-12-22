@@ -1,11 +1,22 @@
 | Date | Change |
 |------|--------|
+| [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/13be91177) | Reduce Færy Garden density and profile Cottage Walk by day and night |
+| [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/dad9ee793) | Remove Færy Garden bridge roses and add adjustable riverbank bellflowers |
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/520c17044) | Illustrate Blender volume colours with Færy Garden examples and require colour swatches |
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/f81b64653) | Colour Blender helper volumes by role and exclude them from renders |
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/d7e5e8d1b) | Include the WF Clocks rotation timer in Færy Garden builds by default |
 | [2026-12-21](https://github.com/wbniv/WorldFoundry/commit/98be1e04f) | Expand Færy Garden with Cottage Walk, live planting and a floral clock |
 
 <!--history-meta v1
+13be91177	author	Will Norris
+13be91177	added	34
+13be91177	deleted	5
+13be91177	files	1
+13be91177	body	Keep five residents including the lantern keeper, thin decorative flowers and clear the oak canopy. Skip porch selection when no lights can spill. Record cast1 lap profiles and the desktop cottage material experiment separately from the proposed renderer changes.
+dad9ee793	author	Will Norris
+dad9ee793	added	9
+dad9ee793	deleted	3
+dad9ee793	files	1
 520c17044	author	Will Norris
 520c17044	added	26
 520c17044	deleted	2

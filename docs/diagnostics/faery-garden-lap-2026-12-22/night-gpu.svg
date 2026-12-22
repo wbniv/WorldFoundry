@@ -1,0 +1,405 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 982 568" width="982" height="568" role="img" aria-labelledby="mt md">
+    <title id="mt">Cottage Walk · GPU timings on cast1</title>
+    <desc id="md">Median elapsed queries for scene rendering, bloom and final composite. Shading marks both bench cutaways. These intervals cannot be added to predict frame time.</desc>
+    <rect width="982" height="568" rx="14" fill="#f6f8fb"/>
+    <g font-family="sans-serif" fill="#192f44" font-size="15">
+    <text x="22" y="33" font-size="21" font-weight="700">Cottage Walk · GPU timings on cast1</text>
+    <text x="955" y="32" text-anchor="end">800 × 450 scene · 1920 × 1080 output</text>
+<rect x="341.9" y="78" width="35.6" height="101" fill="#dce6ef"/>
+<rect x="341.9" y="237" width="35.6" height="101" fill="#dce6ef"/>
+<rect x="341.9" y="394" width="35.6" height="101" fill="#dce6ef"/>
+<rect x="697.8" y="78" width="35.6" height="101" fill="#dce6ef"/>
+<rect x="697.8" y="237" width="35.6" height="101" fill="#dce6ef"/>
+<rect x="697.8" y="394" width="35.6" height="101" fill="#dce6ef"/>
+<path d="M75.0 78v420" stroke="#d2dde5" stroke-dasharray="2 4"/><text x="75.0" y="519" text-anchor="middle">0 s</text>
+<path d="M252.9 78v420" stroke="#d2dde5" stroke-dasharray="2 4"/><text x="252.9" y="519" text-anchor="middle">60 s</text>
+<path d="M430.9 78v420" stroke="#d2dde5" stroke-dasharray="2 4"/><text x="430.9" y="519" text-anchor="middle">120 s</text>
+<path d="M608.8 78v420" stroke="#d2dde5" stroke-dasharray="2 4"/><text x="608.8" y="519" text-anchor="middle">180 s</text>
+<path d="M786.8 78v420" stroke="#d2dde5" stroke-dasharray="2 4"/><text x="786.8" y="519" text-anchor="middle">240 s</text>
+<path d="M941.0 78v420" stroke="#d2dde5" stroke-dasharray="2 4"/><text x="941.0" y="519" text-anchor="middle">292 s</text>
+<text x="75" y="60" font-size="17" font-weight="bold">Scene rendering · median scanlines</text>
+<text x="792" y="60" text-anchor="end" font-weight="bold" fill="#a15309">Day</text>
+<text x="936" y="60" text-anchor="end" font-weight="bold" fill="#174b79">Night</text>
+<path d="M75 179.0h866" stroke="#cad2dc"/><text x="65" y="184.0" text-anchor="end">0</text>
+<path d="M75 153.8h866" stroke="#cad2dc"/><text x="65" y="158.8" text-anchor="end">900</text>
+<path d="M75 128.5h866" stroke="#cad2dc"/><text x="65" y="133.5" text-anchor="end">1,800</text>
+<path d="M75 103.2h866" stroke="#cad2dc"/><text x="65" y="108.2" text-anchor="end">2,700</text>
+<path d="M75 78.0h866" stroke="#cad2dc"/><text x="65" y="83.0" text-anchor="end">3,600</text>
+<polyline fill="none" stroke="#a15309" stroke-width="2.8" stroke-linejoin="round" points="82.4,134.1 97.2,134.0 112.1,132.5 126.9,134.8 141.7,134.9 156.6,136.6 171.4,137.6 186.2,139.4 201.0,143.1 215.9,145.2 230.7,146.7 245.5,147.1 260.4,145.2 275.2,144.4 290.0,141.3 304.8,140.2 319.7,139.4 334.5,139.2 349.3,132.7 364.2,131.5 379.0,135.5 393.8,135.4 408.6,136.8 423.5,134.1 438.3,130.2 453.1,127.7 468.0,129.5 482.8,130.6 497.6,130.0 512.4,130.7 527.3,133.4 542.1,137.0 556.9,137.0 571.8,135.1 586.6,138.0 601.4,138.5 616.2,140.9 631.1,142.1 645.9,143.4 660.7,142.1 675.6,140.5 690.4,140.3 705.2,132.9 720.1,131.5 734.9,134.2 749.7,135.0 764.5,136.0 779.4,137.6 794.2,137.4 809.0,133.1 823.9,130.7 838.7,133.1 853.5,133.0 868.3,135.1 883.2,134.7 898.0,134.8 912.8,134.6 927.7,132.2 938.0,133.8"/>
+<circle cx="82.4" cy="134.1" r="2.3" fill="#a15309"><title>2.5 s · Day 1600.1</title></circle>
+<circle cx="97.2" cy="134.0" r="2.3" fill="#a15309"><title>7.5 s · Day 1604.9</title></circle>
+<circle cx="112.1" cy="132.5" r="2.3" fill="#a15309"><title>12.5 s · Day 1658.2</title></circle>
+<circle cx="126.9" cy="134.8" r="2.3" fill="#a15309"><title>17.5 s · Day 1575.8</title></circle>
+<circle cx="141.7" cy="134.9" r="2.3" fill="#a15309"><title>22.5 s · Day 1571</title></circle>
+<circle cx="156.6" cy="136.6" r="2.3" fill="#a15309"><title>27.5 s · Day 1512.5</title></circle>
+<circle cx="171.4" cy="137.6" r="2.3" fill="#a15309"><title>32.5 s · Day 1477.4</title></circle>
+<circle cx="186.2" cy="139.4" r="2.3" fill="#a15309"><title>37.5 s · Day 1411.8</title></circle>
+<circle cx="201.0" cy="143.1" r="2.3" fill="#a15309"><title>42.5 s · Day 1280.5</title></circle>
+<circle cx="215.9" cy="145.2" r="2.3" fill="#a15309"><title>47.5 s · Day 1203.3</title></circle>
+<circle cx="230.7" cy="146.7" r="2.3" fill="#a15309"><title>52.5 s · Day 1150.3</title></circle>
+<circle cx="245.5" cy="147.1" r="2.3" fill="#a15309"><title>57.5 s · Day 1138.6</title></circle>
+<circle cx="260.4" cy="145.2" r="2.3" fill="#a15309"><title>62.5 s · Day 1204.2</title></circle>
+<circle cx="275.2" cy="144.4" r="2.3" fill="#a15309"><title>67.5 s · Day 1232.7</title></circle>
+<circle cx="290.0" cy="141.3" r="2.3" fill="#a15309"><title>72.5 s · Day 1343.6</title></circle>
+<circle cx="304.8" cy="140.2" r="2.3" fill="#a15309"><title>77.5 s · Day 1381.8</title></circle>
+<circle cx="319.7" cy="139.4" r="2.3" fill="#a15309"><title>82.5 s · Day 1412.6</title></circle>
+<circle cx="334.5" cy="139.2" r="2.3" fill="#a15309"><title>87.5 s · Day 1418.2</title></circle>
+<circle cx="349.3" cy="132.7" r="2.3" fill="#a15309"><title>92.5 s · Day 1650.7</title></circle>
+<circle cx="364.2" cy="131.5" r="2.3" fill="#a15309"><title>97.5 s · Day 1693.5</title></circle>
+<circle cx="379.0" cy="135.5" r="2.3" fill="#a15309"><title>102.5 s · Day 1550.2</title></circle>
+<circle cx="393.8" cy="135.4" r="2.3" fill="#a15309"><title>107.5 s · Day 1555.1</title></circle>
+<circle cx="408.6" cy="136.8" r="2.3" fill="#a15309"><title>112.5 s · Day 1502.9</title></circle>
+<circle cx="423.5" cy="134.1" r="2.3" fill="#a15309"><title>117.5 s · Day 1599.2</title></circle>
+<circle cx="438.3" cy="130.2" r="2.3" fill="#a15309"><title>122.5 s · Day 1738.6</title></circle>
+<circle cx="453.1" cy="127.7" r="2.3" fill="#a15309"><title>127.5 s · Day 1828.6</title></circle>
+<circle cx="468.0" cy="129.5" r="2.3" fill="#a15309"><title>132.5 s · Day 1765.2</title></circle>
+<circle cx="482.8" cy="130.6" r="2.3" fill="#a15309"><title>137.5 s · Day 1724.4</title></circle>
+<circle cx="497.6" cy="130.0" r="2.3" fill="#a15309"><title>142.5 s · Day 1746.1</title></circle>
+<circle cx="512.4" cy="130.7" r="2.3" fill="#a15309"><title>147.5 s · Day 1721.5</title></circle>
+<circle cx="527.3" cy="133.4" r="2.3" fill="#a15309"><title>152.5 s · Day 1624</title></circle>
+<circle cx="542.1" cy="137.0" r="2.3" fill="#a15309"><title>157.5 s · Day 1496.3</title></circle>
+<circle cx="556.9" cy="137.0" r="2.3" fill="#a15309"><title>162.5 s · Day 1498.2</title></circle>
+<circle cx="571.8" cy="135.1" r="2.3" fill="#a15309"><title>167.5 s · Day 1563.3</title></circle>
+<circle cx="586.6" cy="138.0" r="2.3" fill="#a15309"><title>172.5 s · Day 1460.8</title></circle>
+<circle cx="601.4" cy="138.5" r="2.3" fill="#a15309"><title>177.5 s · Day 1441.9</title></circle>
+<circle cx="616.2" cy="140.9" r="2.3" fill="#a15309"><title>182.5 s · Day 1358.5</title></circle>
+<circle cx="631.1" cy="142.1" r="2.3" fill="#a15309"><title>187.5 s · Day 1313.9</title></circle>
+<circle cx="645.9" cy="143.4" r="2.3" fill="#a15309"><title>192.5 s · Day 1269.6</title></circle>
+<circle cx="660.7" cy="142.1" r="2.3" fill="#a15309"><title>197.5 s · Day 1314.5</title></circle>
+<circle cx="675.6" cy="140.5" r="2.3" fill="#a15309"><title>202.5 s · Day 1372.7</title></circle>
+<circle cx="690.4" cy="140.3" r="2.3" fill="#a15309"><title>207.5 s · Day 1379.6</title></circle>
+<circle cx="705.2" cy="132.9" r="2.3" fill="#a15309"><title>212.5 s · Day 1641.5</title></circle>
+<circle cx="720.1" cy="131.5" r="2.3" fill="#a15309"><title>217.5 s · Day 1692.3</title></circle>
+<circle cx="734.9" cy="134.2" r="2.3" fill="#a15309"><title>222.5 s · Day 1597.1</title></circle>
+<circle cx="749.7" cy="135.0" r="2.3" fill="#a15309"><title>227.5 s · Day 1569.5</title></circle>
+<circle cx="764.5" cy="136.0" r="2.3" fill="#a15309"><title>232.5 s · Day 1533.7</title></circle>
+<circle cx="779.4" cy="137.6" r="2.3" fill="#a15309"><title>237.5 s · Day 1473.9</title></circle>
+<circle cx="794.2" cy="137.4" r="2.3" fill="#a15309"><title>242.5 s · Day 1482.1</title></circle>
+<circle cx="809.0" cy="133.1" r="2.3" fill="#a15309"><title>247.5 s · Day 1636</title></circle>
+<circle cx="823.9" cy="130.7" r="2.3" fill="#a15309"><title>252.5 s · Day 1720.5</title></circle>
+<circle cx="838.7" cy="133.1" r="2.3" fill="#a15309"><title>257.5 s · Day 1637.6</title></circle>
+<circle cx="853.5" cy="133.0" r="2.3" fill="#a15309"><title>262.5 s · Day 1639.8</title></circle>
+<circle cx="868.3" cy="135.1" r="2.3" fill="#a15309"><title>267.5 s · Day 1564.5</title></circle>
+<circle cx="883.2" cy="134.7" r="2.3" fill="#a15309"><title>272.5 s · Day 1577.7</title></circle>
+<circle cx="898.0" cy="134.8" r="2.3" fill="#a15309"><title>277.5 s · Day 1575.7</title></circle>
+<circle cx="912.8" cy="134.6" r="2.3" fill="#a15309"><title>282.5 s · Day 1584.1</title></circle>
+<circle cx="927.7" cy="132.2" r="2.3" fill="#a15309"><title>287.5 s · Day 1666.6</title></circle>
+<circle cx="938.0" cy="133.8" r="2.3" fill="#a15309"><title>291.0 s · Day 1612.4</title></circle>
+<polyline fill="none" stroke="#174b79" stroke-width="2.8" stroke-linejoin="round" points="82.4,120.8 97.2,121.1 112.1,122.1 126.9,122.3 141.7,121.1 156.6,125.1 171.4,122.3 186.2,122.1 201.0,127.8 215.9,133.4 230.7,137.3 245.5,139.7 260.4,138.6 275.2,136.9 290.0,134.3 304.8,131.8 319.7,130.1 334.5,129.8 349.3,97.7 364.2,95.2 379.0,120.0 393.8,118.5 408.6,117.8 423.5,114.3 438.3,105.7 453.1,95.2 468.0,103.7 482.8,103.1 497.6,97.6 512.4,97.3 527.3,106.8 542.1,116.9 556.9,115.8 571.8,102.8 586.6,108.2 601.4,111.1 616.2,121.0 631.1,126.4 645.9,129.2 660.7,131.4 675.6,129.6 690.4,129.9 705.2,94.4 720.1,89.8 734.9,120.2 749.7,119.7 764.5,119.0 779.4,120.7 794.2,115.0 809.0,110.2 823.9,107.9 838.7,115.0 853.5,119.3 868.3,121.3 883.2,121.4 898.0,122.5 912.8,121.7 927.7,120.0 938.0,120.4"/>
+<circle cx="82.4" cy="120.8" r="2.3" fill="#174b79"><title>2.5 s · Night 2073.8</title></circle>
+<circle cx="97.2" cy="121.1" r="2.3" fill="#174b79"><title>7.5 s · Night 2063.8</title></circle>
+<circle cx="112.1" cy="122.1" r="2.3" fill="#174b79"><title>12.5 s · Night 2028.8</title></circle>
+<circle cx="126.9" cy="122.3" r="2.3" fill="#174b79"><title>17.5 s · Night 2020.4</title></circle>
+<circle cx="141.7" cy="121.1" r="2.3" fill="#174b79"><title>22.5 s · Night 2064.4</title></circle>
+<circle cx="156.6" cy="125.1" r="2.3" fill="#174b79"><title>27.5 s · Night 1921.1</title></circle>
+<circle cx="171.4" cy="122.3" r="2.3" fill="#174b79"><title>32.5 s · Night 2021.6</title></circle>
+<circle cx="186.2" cy="122.1" r="2.3" fill="#174b79"><title>37.5 s · Night 2027.1</title></circle>
+<circle cx="201.0" cy="127.8" r="2.3" fill="#174b79"><title>42.5 s · Night 1823.2</title></circle>
+<circle cx="215.9" cy="133.4" r="2.3" fill="#174b79"><title>47.5 s · Night 1625</title></circle>
+<circle cx="230.7" cy="137.3" r="2.3" fill="#174b79"><title>52.5 s · Night 1486</title></circle>
+<circle cx="245.5" cy="139.7" r="2.3" fill="#174b79"><title>57.5 s · Night 1400.6</title></circle>
+<circle cx="260.4" cy="138.6" r="2.3" fill="#174b79"><title>62.5 s · Night 1441.5</title></circle>
+<circle cx="275.2" cy="136.9" r="2.3" fill="#174b79"><title>67.5 s · Night 1500.3</title></circle>
+<circle cx="290.0" cy="134.3" r="2.3" fill="#174b79"><title>72.5 s · Night 1593.6</title></circle>
+<circle cx="304.8" cy="131.8" r="2.3" fill="#174b79"><title>77.5 s · Night 1682.5</title></circle>
+<circle cx="319.7" cy="130.1" r="2.3" fill="#174b79"><title>82.5 s · Night 1742</title></circle>
+<circle cx="334.5" cy="129.8" r="2.3" fill="#174b79"><title>87.5 s · Night 1753.5</title></circle>
+<circle cx="349.3" cy="97.7" r="2.3" fill="#174b79"><title>92.5 s · Night 2898.2</title></circle>
+<circle cx="364.2" cy="95.2" r="2.3" fill="#174b79"><title>97.5 s · Night 2986</title></circle>
+<circle cx="379.0" cy="120.0" r="2.3" fill="#174b79"><title>102.5 s · Night 2103.3</title></circle>
+<circle cx="393.8" cy="118.5" r="2.3" fill="#174b79"><title>107.5 s · Night 2155.7</title></circle>
+<circle cx="408.6" cy="117.8" r="2.3" fill="#174b79"><title>112.5 s · Night 2180.2</title></circle>
+<circle cx="423.5" cy="114.3" r="2.3" fill="#174b79"><title>117.5 s · Night 2305.8</title></circle>
+<circle cx="438.3" cy="105.7" r="2.3" fill="#174b79"><title>122.5 s · Night 2614.3</title></circle>
+<circle cx="453.1" cy="95.2" r="2.3" fill="#174b79"><title>127.5 s · Night 2985.4</title></circle>
+<circle cx="468.0" cy="103.7" r="2.3" fill="#174b79"><title>132.5 s · Night 2683.3</title></circle>
+<circle cx="482.8" cy="103.1" r="2.3" fill="#174b79"><title>137.5 s · Night 2703.8</title></circle>
+<circle cx="497.6" cy="97.6" r="2.3" fill="#174b79"><title>142.5 s · Night 2902.4</title></circle>
+<circle cx="512.4" cy="97.3" r="2.3" fill="#174b79"><title>147.5 s · Night 2910.7</title></circle>
+<circle cx="527.3" cy="106.8" r="2.3" fill="#174b79"><title>152.5 s · Night 2573.5</title></circle>
+<circle cx="542.1" cy="116.9" r="2.3" fill="#174b79"><title>157.5 s · Night 2213.1</title></circle>
+<circle cx="556.9" cy="115.8" r="2.3" fill="#174b79"><title>162.5 s · Night 2251.9</title></circle>
+<circle cx="571.8" cy="102.8" r="2.3" fill="#174b79"><title>167.5 s · Night 2716</title></circle>
+<circle cx="586.6" cy="108.2" r="2.3" fill="#174b79"><title>172.5 s · Night 2525.3</title></circle>
+<circle cx="601.4" cy="111.1" r="2.3" fill="#174b79"><title>177.5 s · Night 2418.6</title></circle>
+<circle cx="616.2" cy="121.0" r="2.3" fill="#174b79"><title>182.5 s · Night 2067.3</title></circle>
+<circle cx="631.1" cy="126.4" r="2.3" fill="#174b79"><title>187.5 s · Night 1874.3</title></circle>
+<circle cx="645.9" cy="129.2" r="2.3" fill="#174b79"><title>192.5 s · Night 1774</title></circle>
+<circle cx="660.7" cy="131.4" r="2.3" fill="#174b79"><title>197.5 s · Night 1695.4</title></circle>
+<circle cx="675.6" cy="129.6" r="2.3" fill="#174b79"><title>202.5 s · Night 1761.8</title></circle>
+<circle cx="690.4" cy="129.9" r="2.3" fill="#174b79"><title>207.5 s · Night 1750.9</title></circle>
+<circle cx="705.2" cy="94.4" r="2.3" fill="#174b79"><title>212.5 s · Night 3015.3</title></circle>
+<circle cx="720.1" cy="89.8" r="2.3" fill="#174b79"><title>217.5 s · Night 3178.7</title></circle>
+<circle cx="734.9" cy="120.2" r="2.3" fill="#174b79"><title>222.5 s · Night 2094.6</title></circle>
+<circle cx="749.7" cy="119.7" r="2.3" fill="#174b79"><title>227.5 s · Night 2113.2</title></circle>
+<circle cx="764.5" cy="119.0" r="2.3" fill="#174b79"><title>232.5 s · Night 2138.4</title></circle>
+<circle cx="779.4" cy="120.7" r="2.3" fill="#174b79"><title>237.5 s · Night 2078.9</title></circle>
+<circle cx="794.2" cy="115.0" r="2.3" fill="#174b79"><title>242.5 s · Night 2280.1</title></circle>
+<circle cx="809.0" cy="110.2" r="2.3" fill="#174b79"><title>247.5 s · Night 2453.9</title></circle>
+<circle cx="823.9" cy="107.9" r="2.3" fill="#174b79"><title>252.5 s · Night 2532.7</title></circle>
+<circle cx="838.7" cy="115.0" r="2.3" fill="#174b79"><title>257.5 s · Night 2280.5</title></circle>
+<circle cx="853.5" cy="119.3" r="2.3" fill="#174b79"><title>262.5 s · Night 2126.7</title></circle>
+<circle cx="868.3" cy="121.3" r="2.3" fill="#174b79"><title>267.5 s · Night 2057.8</title></circle>
+<circle cx="883.2" cy="121.4" r="2.3" fill="#174b79"><title>272.5 s · Night 2053.8</title></circle>
+<circle cx="898.0" cy="122.5" r="2.3" fill="#174b79"><title>277.5 s · Night 2013.4</title></circle>
+<circle cx="912.8" cy="121.7" r="2.3" fill="#174b79"><title>282.5 s · Night 2042.9</title></circle>
+<circle cx="927.7" cy="120.0" r="2.3" fill="#174b79"><title>287.5 s · Night 2102.9</title></circle>
+<circle cx="938.0" cy="120.4" r="2.3" fill="#174b79"><title>291.0 s · Night 2089</title></circle>
+<text x="75" y="219" font-size="17" font-weight="bold">Bloom · median scanlines</text>
+<text x="792" y="219" text-anchor="end" font-weight="bold" fill="#a15309">Day</text>
+<text x="936" y="219" text-anchor="end" font-weight="bold" fill="#174b79">Night</text>
+<path d="M75 338.0h866" stroke="#cad2dc"/><text x="65" y="343.0" text-anchor="end">0</text>
+<path d="M75 312.8h866" stroke="#cad2dc"/><text x="65" y="317.8" text-anchor="end">900</text>
+<path d="M75 287.5h866" stroke="#cad2dc"/><text x="65" y="292.5" text-anchor="end">1,800</text>
+<path d="M75 262.2h866" stroke="#cad2dc"/><text x="65" y="267.2" text-anchor="end">2,700</text>
+<path d="M75 237.0h866" stroke="#cad2dc"/><text x="65" y="242.0" text-anchor="end">3,600</text>
+<polyline fill="none" stroke="#a15309" stroke-width="2.8" stroke-linejoin="round" points="82.4,303.3 97.2,303.5 112.1,303.5 126.9,303.4 141.7,303.2 156.6,303.6 171.4,304.2 186.2,304.2 201.0,307.0 215.9,309.0 230.7,310.3 245.5,309.9 260.4,308.7 275.2,308.2 290.0,308.4 304.8,308.8 319.7,308.5 334.5,308.9 349.3,297.2 364.2,296.8 379.0,304.9 393.8,304.2 408.6,303.3 423.5,301.1 438.3,297.2 453.1,295.4 468.0,297.6 482.8,298.8 497.6,297.0 512.4,295.4 527.3,295.9 542.1,298.2 556.9,297.8 571.8,297.4 586.6,300.7 601.4,301.6 616.2,304.6 631.1,306.4 645.9,307.0 660.7,306.4 675.6,305.1 690.4,304.8 705.2,297.6 720.1,296.8 734.9,303.8 749.7,303.3 764.5,302.1 779.4,302.4 794.2,301.9 809.0,299.5 823.9,298.7 838.7,299.8 853.5,301.1 868.3,302.4 883.2,302.8 898.0,303.1 912.8,303.1 927.7,303.3 938.0,303.4"/>
+<circle cx="82.4" cy="303.3" r="2.3" fill="#a15309"><title>2.5 s · Day 1236.9</title></circle>
+<circle cx="97.2" cy="303.5" r="2.3" fill="#a15309"><title>7.5 s · Day 1228.3</title></circle>
+<circle cx="112.1" cy="303.5" r="2.3" fill="#a15309"><title>12.5 s · Day 1229.3</title></circle>
+<circle cx="126.9" cy="303.4" r="2.3" fill="#a15309"><title>17.5 s · Day 1231.7</title></circle>
+<circle cx="141.7" cy="303.2" r="2.3" fill="#a15309"><title>22.5 s · Day 1240.5</title></circle>
+<circle cx="156.6" cy="303.6" r="2.3" fill="#a15309"><title>27.5 s · Day 1227.8</title></circle>
+<circle cx="171.4" cy="304.2" r="2.3" fill="#a15309"><title>32.5 s · Day 1204.1</title></circle>
+<circle cx="186.2" cy="304.2" r="2.3" fill="#a15309"><title>37.5 s · Day 1203.6</title></circle>
+<circle cx="201.0" cy="307.0" r="2.3" fill="#a15309"><title>42.5 s · Day 1106.3</title></circle>
+<circle cx="215.9" cy="309.0" r="2.3" fill="#a15309"><title>47.5 s · Day 1032.7</title></circle>
+<circle cx="230.7" cy="310.3" r="2.3" fill="#a15309"><title>52.5 s · Day 986.9</title></circle>
+<circle cx="245.5" cy="309.9" r="2.3" fill="#a15309"><title>57.5 s · Day 1001.1</title></circle>
+<circle cx="260.4" cy="308.7" r="2.3" fill="#a15309"><title>62.5 s · Day 1045.1</title></circle>
+<circle cx="275.2" cy="308.2" r="2.3" fill="#a15309"><title>67.5 s · Day 1060.4</title></circle>
+<circle cx="290.0" cy="308.4" r="2.3" fill="#a15309"><title>72.5 s · Day 1054.3</title></circle>
+<circle cx="304.8" cy="308.8" r="2.3" fill="#a15309"><title>77.5 s · Day 1039.2</title></circle>
+<circle cx="319.7" cy="308.5" r="2.3" fill="#a15309"><title>82.5 s · Day 1050.1</title></circle>
+<circle cx="334.5" cy="308.9" r="2.3" fill="#a15309"><title>87.5 s · Day 1035.9</title></circle>
+<circle cx="349.3" cy="297.2" r="2.3" fill="#a15309"><title>92.5 s · Day 1453.7</title></circle>
+<circle cx="364.2" cy="296.8" r="2.3" fill="#a15309"><title>97.5 s · Day 1467.1</title></circle>
+<circle cx="379.0" cy="304.9" r="2.3" fill="#a15309"><title>102.5 s · Day 1180.7</title></circle>
+<circle cx="393.8" cy="304.2" r="2.3" fill="#a15309"><title>107.5 s · Day 1204.9</title></circle>
+<circle cx="408.6" cy="303.3" r="2.3" fill="#a15309"><title>112.5 s · Day 1236.1</title></circle>
+<circle cx="423.5" cy="301.1" r="2.3" fill="#a15309"><title>117.5 s · Day 1315.9</title></circle>
+<circle cx="438.3" cy="297.2" r="2.3" fill="#a15309"><title>122.5 s · Day 1454.8</title></circle>
+<circle cx="453.1" cy="295.4" r="2.3" fill="#a15309"><title>127.5 s · Day 1517.4</title></circle>
+<circle cx="468.0" cy="297.6" r="2.3" fill="#a15309"><title>132.5 s · Day 1441.1</title></circle>
+<circle cx="482.8" cy="298.8" r="2.3" fill="#a15309"><title>137.5 s · Day 1395.7</title></circle>
+<circle cx="497.6" cy="297.0" r="2.3" fill="#a15309"><title>142.5 s · Day 1463</title></circle>
+<circle cx="512.4" cy="295.4" r="2.3" fill="#a15309"><title>147.5 s · Day 1519.7</title></circle>
+<circle cx="527.3" cy="295.9" r="2.3" fill="#a15309"><title>152.5 s · Day 1499</title></circle>
+<circle cx="542.1" cy="298.2" r="2.3" fill="#a15309"><title>157.5 s · Day 1417.8</title></circle>
+<circle cx="556.9" cy="297.8" r="2.3" fill="#a15309"><title>162.5 s · Day 1433.7</title></circle>
+<circle cx="571.8" cy="297.4" r="2.3" fill="#a15309"><title>167.5 s · Day 1448.7</title></circle>
+<circle cx="586.6" cy="300.7" r="2.3" fill="#a15309"><title>172.5 s · Day 1330.6</title></circle>
+<circle cx="601.4" cy="301.6" r="2.3" fill="#a15309"><title>177.5 s · Day 1298.9</title></circle>
+<circle cx="616.2" cy="304.6" r="2.3" fill="#a15309"><title>182.5 s · Day 1189.9</title></circle>
+<circle cx="631.1" cy="306.4" r="2.3" fill="#a15309"><title>187.5 s · Day 1126.1</title></circle>
+<circle cx="645.9" cy="307.0" r="2.3" fill="#a15309"><title>192.5 s · Day 1104.4</title></circle>
+<circle cx="660.7" cy="306.4" r="2.3" fill="#a15309"><title>197.5 s · Day 1126.1</title></circle>
+<circle cx="675.6" cy="305.1" r="2.3" fill="#a15309"><title>202.5 s · Day 1173.2</title></circle>
+<circle cx="690.4" cy="304.8" r="2.3" fill="#a15309"><title>207.5 s · Day 1184.3</title></circle>
+<circle cx="705.2" cy="297.6" r="2.3" fill="#a15309"><title>212.5 s · Day 1440.1</title></circle>
+<circle cx="720.1" cy="296.8" r="2.3" fill="#a15309"><title>217.5 s · Day 1468</title></circle>
+<circle cx="734.9" cy="303.8" r="2.3" fill="#a15309"><title>222.5 s · Day 1219.3</title></circle>
+<circle cx="749.7" cy="303.3" r="2.3" fill="#a15309"><title>227.5 s · Day 1238</title></circle>
+<circle cx="764.5" cy="302.1" r="2.3" fill="#a15309"><title>232.5 s · Day 1281</title></circle>
+<circle cx="779.4" cy="302.4" r="2.3" fill="#a15309"><title>237.5 s · Day 1268.5</title></circle>
+<circle cx="794.2" cy="301.9" r="2.3" fill="#a15309"><title>242.5 s · Day 1286.1</title></circle>
+<circle cx="809.0" cy="299.5" r="2.3" fill="#a15309"><title>247.5 s · Day 1373.7</title></circle>
+<circle cx="823.9" cy="298.7" r="2.3" fill="#a15309"><title>252.5 s · Day 1402.5</title></circle>
+<circle cx="838.7" cy="299.8" r="2.3" fill="#a15309"><title>257.5 s · Day 1360.9</title></circle>
+<circle cx="853.5" cy="301.1" r="2.3" fill="#a15309"><title>262.5 s · Day 1315.4</title></circle>
+<circle cx="868.3" cy="302.4" r="2.3" fill="#a15309"><title>267.5 s · Day 1268.1</title></circle>
+<circle cx="883.2" cy="302.8" r="2.3" fill="#a15309"><title>272.5 s · Day 1255.2</title></circle>
+<circle cx="898.0" cy="303.1" r="2.3" fill="#a15309"><title>277.5 s · Day 1243.8</title></circle>
+<circle cx="912.8" cy="303.1" r="2.3" fill="#a15309"><title>282.5 s · Day 1243.2</title></circle>
+<circle cx="927.7" cy="303.3" r="2.3" fill="#a15309"><title>287.5 s · Day 1235.7</title></circle>
+<circle cx="938.0" cy="303.4" r="2.3" fill="#a15309"><title>291.0 s · Day 1233.3</title></circle>
+<polyline fill="none" stroke="#174b79" stroke-width="2.8" stroke-linejoin="round" points="82.4,291.6 97.2,291.7 112.1,292.5 126.9,293.2 141.7,289.8 156.6,292.2 171.4,288.3 186.2,286.7 201.0,291.9 215.9,296.5 230.7,301.0 245.5,302.2 260.4,301.7 275.2,301.0 290.0,300.8 304.8,300.4 319.7,299.2 334.5,299.3 349.3,262.7 364.2,260.6 379.0,289.0 393.8,286.4 408.6,284.6 423.5,279.6 438.3,269.9 453.1,261.9 468.0,268.6 482.8,268.7 497.6,263.5 512.4,261.8 527.3,270.1 542.1,278.8 556.9,277.7 571.8,267.0 586.6,272.0 601.4,274.7 616.2,284.4 631.1,288.8 645.9,294.3 660.7,296.1 675.6,295.3 690.4,295.3 705.2,260.0 720.1,257.8 734.9,289.7 749.7,287.4 764.5,285.1 779.4,285.5 794.2,278.7 809.0,275.1 823.9,273.1 838.7,282.1 853.5,286.6 868.3,288.8 883.2,289.8 898.0,290.9 912.8,291.1 927.7,291.1 938.0,291.1"/>
+<circle cx="82.4" cy="291.6" r="2.3" fill="#174b79"><title>2.5 s · Night 1652.7</title></circle>
+<circle cx="97.2" cy="291.7" r="2.3" fill="#174b79"><title>7.5 s · Night 1650.5</title></circle>
+<circle cx="112.1" cy="292.5" r="2.3" fill="#174b79"><title>12.5 s · Night 1623</title></circle>
+<circle cx="126.9" cy="293.2" r="2.3" fill="#174b79"><title>17.5 s · Night 1597.3</title></circle>
+<circle cx="141.7" cy="289.8" r="2.3" fill="#174b79"><title>22.5 s · Night 1718.3</title></circle>
+<circle cx="156.6" cy="292.2" r="2.3" fill="#174b79"><title>27.5 s · Night 1632.6</title></circle>
+<circle cx="171.4" cy="288.3" r="2.3" fill="#174b79"><title>32.5 s · Night 1772.2</title></circle>
+<circle cx="186.2" cy="286.7" r="2.3" fill="#174b79"><title>37.5 s · Night 1829.1</title></circle>
+<circle cx="201.0" cy="291.9" r="2.3" fill="#174b79"><title>42.5 s · Night 1644.4</title></circle>
+<circle cx="215.9" cy="296.5" r="2.3" fill="#174b79"><title>47.5 s · Night 1477.7</title></circle>
+<circle cx="230.7" cy="301.0" r="2.3" fill="#174b79"><title>52.5 s · Night 1317.5</title></circle>
+<circle cx="245.5" cy="302.2" r="2.3" fill="#174b79"><title>57.5 s · Night 1275.8</title></circle>
+<circle cx="260.4" cy="301.7" r="2.3" fill="#174b79"><title>62.5 s · Night 1292.4</title></circle>
+<circle cx="275.2" cy="301.0" r="2.3" fill="#174b79"><title>67.5 s · Night 1320.5</title></circle>
+<circle cx="290.0" cy="300.8" r="2.3" fill="#174b79"><title>72.5 s · Night 1327.5</title></circle>
+<circle cx="304.8" cy="300.4" r="2.3" fill="#174b79"><title>77.5 s · Night 1341.6</title></circle>
+<circle cx="319.7" cy="299.2" r="2.3" fill="#174b79"><title>82.5 s · Night 1382.5</title></circle>
+<circle cx="334.5" cy="299.3" r="2.3" fill="#174b79"><title>87.5 s · Night 1379.8</title></circle>
+<circle cx="349.3" cy="262.7" r="2.3" fill="#174b79"><title>92.5 s · Night 2684.8</title></circle>
+<circle cx="364.2" cy="260.6" r="2.3" fill="#174b79"><title>97.5 s · Night 2758.6</title></circle>
+<circle cx="379.0" cy="289.0" r="2.3" fill="#174b79"><title>102.5 s · Night 1747.6</title></circle>
+<circle cx="393.8" cy="286.4" r="2.3" fill="#174b79"><title>107.5 s · Night 1839.2</title></circle>
+<circle cx="408.6" cy="284.6" r="2.3" fill="#174b79"><title>112.5 s · Night 1901.7</title></circle>
+<circle cx="423.5" cy="279.6" r="2.3" fill="#174b79"><title>117.5 s · Night 2081.6</title></circle>
+<circle cx="438.3" cy="269.9" r="2.3" fill="#174b79"><title>122.5 s · Night 2428.5</title></circle>
+<circle cx="453.1" cy="261.9" r="2.3" fill="#174b79"><title>127.5 s · Night 2713.8</title></circle>
+<circle cx="468.0" cy="268.6" r="2.3" fill="#174b79"><title>132.5 s · Night 2474.8</title></circle>
+<circle cx="482.8" cy="268.7" r="2.3" fill="#174b79"><title>137.5 s · Night 2469</title></circle>
+<circle cx="497.6" cy="263.5" r="2.3" fill="#174b79"><title>142.5 s · Night 2653.7</title></circle>
+<circle cx="512.4" cy="261.8" r="2.3" fill="#174b79"><title>147.5 s · Night 2714.9</title></circle>
+<circle cx="527.3" cy="270.1" r="2.3" fill="#174b79"><title>152.5 s · Night 2419.1</title></circle>
+<circle cx="542.1" cy="278.8" r="2.3" fill="#174b79"><title>157.5 s · Night 2108.4</title></circle>
+<circle cx="556.9" cy="277.7" r="2.3" fill="#174b79"><title>162.5 s · Night 2148</title></circle>
+<circle cx="571.8" cy="267.0" r="2.3" fill="#174b79"><title>167.5 s · Night 2531.9</title></circle>
+<circle cx="586.6" cy="272.0" r="2.3" fill="#174b79"><title>172.5 s · Night 2353.6</title></circle>
+<circle cx="601.4" cy="274.7" r="2.3" fill="#174b79"><title>177.5 s · Night 2256.6</title></circle>
+<circle cx="616.2" cy="284.4" r="2.3" fill="#174b79"><title>182.5 s · Night 1911.5</title></circle>
+<circle cx="631.1" cy="288.8" r="2.3" fill="#174b79"><title>187.5 s · Night 1752.1</title></circle>
+<circle cx="645.9" cy="294.3" r="2.3" fill="#174b79"><title>192.5 s · Night 1557.1</title></circle>
+<circle cx="660.7" cy="296.1" r="2.3" fill="#174b79"><title>197.5 s · Night 1493.9</title></circle>
+<circle cx="675.6" cy="295.3" r="2.3" fill="#174b79"><title>202.5 s · Night 1522.6</title></circle>
+<circle cx="690.4" cy="295.3" r="2.3" fill="#174b79"><title>207.5 s · Night 1523</title></circle>
+<circle cx="705.2" cy="260.0" r="2.3" fill="#174b79"><title>212.5 s · Night 2780.4</title></circle>
+<circle cx="720.1" cy="257.8" r="2.3" fill="#174b79"><title>217.5 s · Night 2859.9</title></circle>
+<circle cx="734.9" cy="289.7" r="2.3" fill="#174b79"><title>222.5 s · Night 1720.1</title></circle>
+<circle cx="749.7" cy="287.4" r="2.3" fill="#174b79"><title>227.5 s · Night 1802.1</title></circle>
+<circle cx="764.5" cy="285.1" r="2.3" fill="#174b79"><title>232.5 s · Night 1887</title></circle>
+<circle cx="779.4" cy="285.5" r="2.3" fill="#174b79"><title>237.5 s · Night 1870.2</title></circle>
+<circle cx="794.2" cy="278.7" r="2.3" fill="#174b79"><title>242.5 s · Night 2112.1</title></circle>
+<circle cx="809.0" cy="275.1" r="2.3" fill="#174b79"><title>247.5 s · Night 2240.6</title></circle>
+<circle cx="823.9" cy="273.1" r="2.3" fill="#174b79"><title>252.5 s · Night 2313.6</title></circle>
+<circle cx="838.7" cy="282.1" r="2.3" fill="#174b79"><title>257.5 s · Night 1992.7</title></circle>
+<circle cx="853.5" cy="286.6" r="2.3" fill="#174b79"><title>262.5 s · Night 1833.1</title></circle>
+<circle cx="868.3" cy="288.8" r="2.3" fill="#174b79"><title>267.5 s · Night 1754.2</title></circle>
+<circle cx="883.2" cy="289.8" r="2.3" fill="#174b79"><title>272.5 s · Night 1717.4</title></circle>
+<circle cx="898.0" cy="290.9" r="2.3" fill="#174b79"><title>277.5 s · Night 1677.9</title></circle>
+<circle cx="912.8" cy="291.1" r="2.3" fill="#174b79"><title>282.5 s · Night 1673.2</title></circle>
+<circle cx="927.7" cy="291.1" r="2.3" fill="#174b79"><title>287.5 s · Night 1671.7</title></circle>
+<circle cx="938.0" cy="291.1" r="2.3" fill="#174b79"><title>291.0 s · Night 1672.7</title></circle>
+<text x="75" y="376" font-size="17" font-weight="bold">Final composite · median scanlines</text>
+<text x="792" y="376" text-anchor="end" font-weight="bold" fill="#a15309">Day</text>
+<text x="936" y="376" text-anchor="end" font-weight="bold" fill="#174b79">Night</text>
+<path d="M75 495.0h866" stroke="#cad2dc"/><text x="65" y="500.0" text-anchor="end">0</text>
+<path d="M75 469.8h866" stroke="#cad2dc"/><text x="65" y="474.8" text-anchor="end">100</text>
+<path d="M75 444.5h866" stroke="#cad2dc"/><text x="65" y="449.5" text-anchor="end">200</text>
+<path d="M75 419.2h866" stroke="#cad2dc"/><text x="65" y="424.2" text-anchor="end">300</text>
+<path d="M75 394.0h866" stroke="#cad2dc"/><text x="65" y="399.0" text-anchor="end">400</text>
+<polyline fill="none" stroke="#a15309" stroke-width="2.8" stroke-linejoin="round" points="82.4,440.2 97.2,440.2 112.1,440.2 126.9,440.2 141.7,440.2 156.6,440.2 171.4,440.2 186.2,440.3 201.0,440.3 215.9,440.2 230.7,440.2 245.5,440.2 260.4,440.2 275.2,440.2 290.0,440.2 304.8,440.2 319.7,440.2 334.5,440.2 349.3,430.8 364.2,421.5 379.0,440.1 393.8,440.2 408.6,440.2 423.5,440.2 438.3,440.2 453.1,419.5 468.0,440.2 482.8,440.2 497.6,420.7 512.4,439.7 527.3,440.1 542.1,440.2 556.9,440.2 571.8,440.2 586.6,440.2 601.4,417.8 616.2,421.0 631.1,440.2 645.9,440.3 660.7,440.3 675.6,440.3 690.4,440.3 705.2,440.1 720.1,422.3 734.9,440.2 749.7,440.2 764.5,440.2 779.4,440.2 794.2,420.9 809.0,440.2 823.9,440.2 838.7,440.3 853.5,440.2 868.3,440.2 883.2,440.2 898.0,440.2 912.8,440.2 927.7,440.2 938.0,440.2"/>
+<circle cx="82.4" cy="440.2" r="2.3" fill="#a15309"><title>2.5 s · Day 217</title></circle>
+<circle cx="97.2" cy="440.2" r="2.3" fill="#a15309"><title>7.5 s · Day 217</title></circle>
+<circle cx="112.1" cy="440.2" r="2.3" fill="#a15309"><title>12.5 s · Day 217</title></circle>
+<circle cx="126.9" cy="440.2" r="2.3" fill="#a15309"><title>17.5 s · Day 216.9</title></circle>
+<circle cx="141.7" cy="440.2" r="2.3" fill="#a15309"><title>22.5 s · Day 217.1</title></circle>
+<circle cx="156.6" cy="440.2" r="2.3" fill="#a15309"><title>27.5 s · Day 216.9</title></circle>
+<circle cx="171.4" cy="440.2" r="2.3" fill="#a15309"><title>32.5 s · Day 216.9</title></circle>
+<circle cx="186.2" cy="440.3" r="2.3" fill="#a15309"><title>37.5 s · Day 216.7</title></circle>
+<circle cx="201.0" cy="440.3" r="2.3" fill="#a15309"><title>42.5 s · Day 216.8</title></circle>
+<circle cx="215.9" cy="440.2" r="2.3" fill="#a15309"><title>47.5 s · Day 216.9</title></circle>
+<circle cx="230.7" cy="440.2" r="2.3" fill="#a15309"><title>52.5 s · Day 216.9</title></circle>
+<circle cx="245.5" cy="440.2" r="2.3" fill="#a15309"><title>57.5 s · Day 217</title></circle>
+<circle cx="260.4" cy="440.2" r="2.3" fill="#a15309"><title>62.5 s · Day 216.9</title></circle>
+<circle cx="275.2" cy="440.2" r="2.3" fill="#a15309"><title>67.5 s · Day 216.9</title></circle>
+<circle cx="290.0" cy="440.2" r="2.3" fill="#a15309"><title>72.5 s · Day 217</title></circle>
+<circle cx="304.8" cy="440.2" r="2.3" fill="#a15309"><title>77.5 s · Day 217.1</title></circle>
+<circle cx="319.7" cy="440.2" r="2.3" fill="#a15309"><title>82.5 s · Day 217</title></circle>
+<circle cx="334.5" cy="440.2" r="2.3" fill="#a15309"><title>87.5 s · Day 217</title></circle>
+<circle cx="349.3" cy="430.8" r="2.3" fill="#a15309"><title>92.5 s · Day 254.3</title></circle>
+<circle cx="364.2" cy="421.5" r="2.3" fill="#a15309"><title>97.5 s · Day 291.1</title></circle>
+<circle cx="379.0" cy="440.1" r="2.3" fill="#a15309"><title>102.5 s · Day 217.3</title></circle>
+<circle cx="393.8" cy="440.2" r="2.3" fill="#a15309"><title>107.5 s · Day 217.1</title></circle>
+<circle cx="408.6" cy="440.2" r="2.3" fill="#a15309"><title>112.5 s · Day 217</title></circle>
+<circle cx="423.5" cy="440.2" r="2.3" fill="#a15309"><title>117.5 s · Day 217</title></circle>
+<circle cx="438.3" cy="440.2" r="2.3" fill="#a15309"><title>122.5 s · Day 217.2</title></circle>
+<circle cx="453.1" cy="419.5" r="2.3" fill="#a15309"><title>127.5 s · Day 298.9</title></circle>
+<circle cx="468.0" cy="440.2" r="2.3" fill="#a15309"><title>132.5 s · Day 217.2</title></circle>
+<circle cx="482.8" cy="440.2" r="2.3" fill="#a15309"><title>137.5 s · Day 217</title></circle>
+<circle cx="497.6" cy="420.7" r="2.3" fill="#a15309"><title>142.5 s · Day 294.1</title></circle>
+<circle cx="512.4" cy="439.7" r="2.3" fill="#a15309"><title>147.5 s · Day 219.2</title></circle>
+<circle cx="527.3" cy="440.1" r="2.3" fill="#a15309"><title>152.5 s · Day 217.3</title></circle>
+<circle cx="542.1" cy="440.2" r="2.3" fill="#a15309"><title>157.5 s · Day 217.1</title></circle>
+<circle cx="556.9" cy="440.2" r="2.3" fill="#a15309"><title>162.5 s · Day 217.2</title></circle>
+<circle cx="571.8" cy="440.2" r="2.3" fill="#a15309"><title>167.5 s · Day 217.2</title></circle>
+<circle cx="586.6" cy="440.2" r="2.3" fill="#a15309"><title>172.5 s · Day 217.2</title></circle>
+<circle cx="601.4" cy="417.8" r="2.3" fill="#a15309"><title>177.5 s · Day 305.8</title></circle>
+<circle cx="616.2" cy="421.0" r="2.3" fill="#a15309"><title>182.5 s · Day 293.2</title></circle>
+<circle cx="631.1" cy="440.2" r="2.3" fill="#a15309"><title>187.5 s · Day 217</title></circle>
+<circle cx="645.9" cy="440.3" r="2.3" fill="#a15309"><title>192.5 s · Day 216.8</title></circle>
+<circle cx="660.7" cy="440.3" r="2.3" fill="#a15309"><title>197.5 s · Day 216.7</title></circle>
+<circle cx="675.6" cy="440.3" r="2.3" fill="#a15309"><title>202.5 s · Day 216.7</title></circle>
+<circle cx="690.4" cy="440.3" r="2.3" fill="#a15309"><title>207.5 s · Day 216.8</title></circle>
+<circle cx="705.2" cy="440.1" r="2.3" fill="#a15309"><title>212.5 s · Day 217.4</title></circle>
+<circle cx="720.1" cy="422.3" r="2.3" fill="#a15309"><title>217.5 s · Day 288.1</title></circle>
+<circle cx="734.9" cy="440.2" r="2.3" fill="#a15309"><title>222.5 s · Day 217.1</title></circle>
+<circle cx="749.7" cy="440.2" r="2.3" fill="#a15309"><title>227.5 s · Day 217</title></circle>
+<circle cx="764.5" cy="440.2" r="2.3" fill="#a15309"><title>232.5 s · Day 216.9</title></circle>
+<circle cx="779.4" cy="440.2" r="2.3" fill="#a15309"><title>237.5 s · Day 217.1</title></circle>
+<circle cx="794.2" cy="420.9" r="2.3" fill="#a15309"><title>242.5 s · Day 293.3</title></circle>
+<circle cx="809.0" cy="440.2" r="2.3" fill="#a15309"><title>247.5 s · Day 216.9</title></circle>
+<circle cx="823.9" cy="440.2" r="2.3" fill="#a15309"><title>252.5 s · Day 216.9</title></circle>
+<circle cx="838.7" cy="440.3" r="2.3" fill="#a15309"><title>257.5 s · Day 216.7</title></circle>
+<circle cx="853.5" cy="440.2" r="2.3" fill="#a15309"><title>262.5 s · Day 216.9</title></circle>
+<circle cx="868.3" cy="440.2" r="2.3" fill="#a15309"><title>267.5 s · Day 216.9</title></circle>
+<circle cx="883.2" cy="440.2" r="2.3" fill="#a15309"><title>272.5 s · Day 217.2</title></circle>
+<circle cx="898.0" cy="440.2" r="2.3" fill="#a15309"><title>277.5 s · Day 216.9</title></circle>
+<circle cx="912.8" cy="440.2" r="2.3" fill="#a15309"><title>282.5 s · Day 217</title></circle>
+<circle cx="927.7" cy="440.2" r="2.3" fill="#a15309"><title>287.5 s · Day 217</title></circle>
+<circle cx="938.0" cy="440.2" r="2.3" fill="#a15309"><title>291.0 s · Day 217</title></circle>
+<polyline fill="none" stroke="#174b79" stroke-width="2.8" stroke-linejoin="round" points="82.4,440.2 97.2,440.2 112.1,440.2 126.9,440.2 141.7,440.1 156.6,440.0 171.4,440.1 186.2,440.1 201.0,429.1 215.9,433.3 230.7,440.0 245.5,425.6 260.4,440.2 275.2,440.2 290.0,440.2 304.8,440.2 319.7,440.2 334.5,440.2 349.3,440.2 364.2,440.1 379.0,440.1 393.8,440.1 408.6,440.1 423.5,440.1 438.3,440.1 453.1,440.1 468.0,440.1 482.8,440.1 497.6,440.1 512.4,440.1 527.3,440.1 542.1,440.1 556.9,440.1 571.8,440.1 586.6,440.0 601.4,440.1 616.2,440.1 631.1,440.2 645.9,439.9 660.7,440.1 675.6,440.0 690.4,431.5 705.2,440.1 720.1,440.1 734.9,440.1 749.7,440.1 764.5,440.2 779.4,440.2 794.2,440.2 809.0,440.1 823.9,440.1 838.7,440.2 853.5,416.2 868.3,423.6 883.2,440.2 898.0,440.3 912.8,440.2 927.7,440.2 938.0,440.3"/>
+<circle cx="82.4" cy="440.2" r="2.3" fill="#174b79"><title>2.5 s · Night 216.9</title></circle>
+<circle cx="97.2" cy="440.2" r="2.3" fill="#174b79"><title>7.5 s · Night 217</title></circle>
+<circle cx="112.1" cy="440.2" r="2.3" fill="#174b79"><title>12.5 s · Night 217.1</title></circle>
+<circle cx="126.9" cy="440.2" r="2.3" fill="#174b79"><title>17.5 s · Night 217</title></circle>
+<circle cx="141.7" cy="440.1" r="2.3" fill="#174b79"><title>22.5 s · Night 217.3</title></circle>
+<circle cx="156.6" cy="440.0" r="2.3" fill="#174b79"><title>27.5 s · Night 217.7</title></circle>
+<circle cx="171.4" cy="440.1" r="2.3" fill="#174b79"><title>32.5 s · Night 217.3</title></circle>
+<circle cx="186.2" cy="440.1" r="2.3" fill="#174b79"><title>37.5 s · Night 217.3</title></circle>
+<circle cx="201.0" cy="429.1" r="2.3" fill="#174b79"><title>42.5 s · Night 261.1</title></circle>
+<circle cx="215.9" cy="433.3" r="2.3" fill="#174b79"><title>47.5 s · Night 244.3</title></circle>
+<circle cx="230.7" cy="440.0" r="2.3" fill="#174b79"><title>52.5 s · Night 217.8</title></circle>
+<circle cx="245.5" cy="425.6" r="2.3" fill="#174b79"><title>57.5 s · Night 274.9</title></circle>
+<circle cx="260.4" cy="440.2" r="2.3" fill="#174b79"><title>62.5 s · Night 217.2</title></circle>
+<circle cx="275.2" cy="440.2" r="2.3" fill="#174b79"><title>67.5 s · Night 217</title></circle>
+<circle cx="290.0" cy="440.2" r="2.3" fill="#174b79"><title>72.5 s · Night 217.1</title></circle>
+<circle cx="304.8" cy="440.2" r="2.3" fill="#174b79"><title>77.5 s · Night 217.1</title></circle>
+<circle cx="319.7" cy="440.2" r="2.3" fill="#174b79"><title>82.5 s · Night 217.1</title></circle>
+<circle cx="334.5" cy="440.2" r="2.3" fill="#174b79"><title>87.5 s · Night 216.9</title></circle>
+<circle cx="349.3" cy="440.2" r="2.3" fill="#174b79"><title>92.5 s · Night 217.2</title></circle>
+<circle cx="364.2" cy="440.1" r="2.3" fill="#174b79"><title>97.5 s · Night 217.6</title></circle>
+<circle cx="379.0" cy="440.1" r="2.3" fill="#174b79"><title>102.5 s · Night 217.6</title></circle>
+<circle cx="393.8" cy="440.1" r="2.3" fill="#174b79"><title>107.5 s · Night 217.5</title></circle>
+<circle cx="408.6" cy="440.1" r="2.3" fill="#174b79"><title>112.5 s · Night 217.4</title></circle>
+<circle cx="423.5" cy="440.1" r="2.3" fill="#174b79"><title>117.5 s · Night 217.3</title></circle>
+<circle cx="438.3" cy="440.1" r="2.3" fill="#174b79"><title>122.5 s · Night 217.3</title></circle>
+<circle cx="453.1" cy="440.1" r="2.3" fill="#174b79"><title>127.5 s · Night 217.5</title></circle>
+<circle cx="468.0" cy="440.1" r="2.3" fill="#174b79"><title>132.5 s · Night 217.3</title></circle>
+<circle cx="482.8" cy="440.1" r="2.3" fill="#174b79"><title>137.5 s · Night 217.6</title></circle>
+<circle cx="497.6" cy="440.1" r="2.3" fill="#174b79"><title>142.5 s · Night 217.3</title></circle>
+<circle cx="512.4" cy="440.1" r="2.3" fill="#174b79"><title>147.5 s · Night 217.6</title></circle>
+<circle cx="527.3" cy="440.1" r="2.3" fill="#174b79"><title>152.5 s · Night 217.6</title></circle>
+<circle cx="542.1" cy="440.1" r="2.3" fill="#174b79"><title>157.5 s · Night 217.3</title></circle>
+<circle cx="556.9" cy="440.1" r="2.3" fill="#174b79"><title>162.5 s · Night 217.4</title></circle>
+<circle cx="571.8" cy="440.1" r="2.3" fill="#174b79"><title>167.5 s · Night 217.6</title></circle>
+<circle cx="586.6" cy="440.0" r="2.3" fill="#174b79"><title>172.5 s · Night 217.7</title></circle>
+<circle cx="601.4" cy="440.1" r="2.3" fill="#174b79"><title>177.5 s · Night 217.6</title></circle>
+<circle cx="616.2" cy="440.1" r="2.3" fill="#174b79"><title>182.5 s · Night 217.4</title></circle>
+<circle cx="631.1" cy="440.2" r="2.3" fill="#174b79"><title>187.5 s · Night 217.2</title></circle>
+<circle cx="645.9" cy="439.9" r="2.3" fill="#174b79"><title>192.5 s · Night 218.1</title></circle>
+<circle cx="660.7" cy="440.1" r="2.3" fill="#174b79"><title>197.5 s · Night 217.5</title></circle>
+<circle cx="675.6" cy="440.0" r="2.3" fill="#174b79"><title>202.5 s · Night 217.7</title></circle>
+<circle cx="690.4" cy="431.5" r="2.3" fill="#174b79"><title>207.5 s · Night 251.5</title></circle>
+<circle cx="705.2" cy="440.1" r="2.3" fill="#174b79"><title>212.5 s · Night 217.5</title></circle>
+<circle cx="720.1" cy="440.1" r="2.3" fill="#174b79"><title>217.5 s · Night 217.5</title></circle>
+<circle cx="734.9" cy="440.1" r="2.3" fill="#174b79"><title>222.5 s · Night 217.6</title></circle>
+<circle cx="749.7" cy="440.1" r="2.3" fill="#174b79"><title>227.5 s · Night 217.5</title></circle>
+<circle cx="764.5" cy="440.2" r="2.3" fill="#174b79"><title>232.5 s · Night 217.2</title></circle>
+<circle cx="779.4" cy="440.2" r="2.3" fill="#174b79"><title>237.5 s · Night 217.1</title></circle>
+<circle cx="794.2" cy="440.2" r="2.3" fill="#174b79"><title>242.5 s · Night 217.2</title></circle>
+<circle cx="809.0" cy="440.1" r="2.3" fill="#174b79"><title>247.5 s · Night 217.3</title></circle>
+<circle cx="823.9" cy="440.1" r="2.3" fill="#174b79"><title>252.5 s · Night 217.6</title></circle>
+<circle cx="838.7" cy="440.2" r="2.3" fill="#174b79"><title>257.5 s · Night 217.2</title></circle>
+<circle cx="853.5" cy="416.2" r="2.3" fill="#174b79"><title>262.5 s · Night 312.2</title></circle>
+<circle cx="868.3" cy="423.6" r="2.3" fill="#174b79"><title>267.5 s · Night 282.9</title></circle>
+<circle cx="883.2" cy="440.2" r="2.3" fill="#174b79"><title>272.5 s · Night 217.1</title></circle>
+<circle cx="898.0" cy="440.3" r="2.3" fill="#174b79"><title>277.5 s · Night 216.8</title></circle>
+<circle cx="912.8" cy="440.2" r="2.3" fill="#174b79"><title>282.5 s · Night 217</title></circle>
+<circle cx="927.7" cy="440.2" r="2.3" fill="#174b79"><title>287.5 s · Night 216.9</title></circle>
+<circle cx="938.0" cy="440.3" r="2.3" fill="#174b79"><title>291.0 s · Night 216.7</title></circle>
+<text x="22" y="550" font-size="14">Bench shots shaded · normalized at 60 Hz and 1,125 scanlines per refresh · compare each timer separately</text>
+</g></svg>

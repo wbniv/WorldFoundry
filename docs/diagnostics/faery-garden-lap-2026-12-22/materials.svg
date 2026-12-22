@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 982 568" width="982" height="568" role="img" aria-labelledby="mt md">
-<title id="mt">The reduced garden at night · cast1</title>
-<desc id="md">Five-second FPS on the unmodified route by day and night. The second panel compares the time spent off CPU inside EGL swap. The last panel shows the reduction in indexed triangle draw calls at matched camera positions on desktop.</desc>
-<rect width="982" height="568" rx="14" fill="#f6f8fb"/>
-<g font-family="sans-serif" fill="#192f44" font-size="15">
-<text x="22" y="33" font-size="21" font-weight="700">Cottage Walk · twelve cottages</text>
-<text x="955" y="32" text-anchor="end">800 × 450 scene · 1920 × 1080 output</text>
+    <title id="mt">Cottage Walk · twelve cottages</title>
+    <desc id="md">Five-second FPS on the unmodified route by day and night. The second panel compares the time spent off CPU inside EGL swap. The last panel shows the reduction in indexed triangle draw calls at matched camera positions on desktop.</desc>
+    <rect width="982" height="568" rx="14" fill="#f6f8fb"/>
+    <g font-family="sans-serif" fill="#192f44" font-size="15">
+    <text x="22" y="33" font-size="21" font-weight="700">Cottage Walk · twelve cottages</text>
+    <text x="955" y="32" text-anchor="end">800 × 450 scene · 1920 × 1080 output</text>
 <rect x="341.9" y="78" width="35.6" height="101" fill="#dce6ef"/>
 <rect x="341.9" y="237" width="35.6" height="101" fill="#dce6ef"/>
 <rect x="341.9" y="394" width="35.6" height="101" fill="#dce6ef"/>

@@ -136,7 +136,7 @@ The [house generator](../../wflevels/faery_garden/scene.py) puts the cap, door, 
 4. Unlit, untextured
 5. Lit, untextured
 
-The twelfth house used the last four draws in that sequence. Each change of lighting or texturing breaks the run even when the vertex buffer stays the same. These 59 draws describe the front view. The [generic batching plan](../plans/2026-12-22-static-mesh-prelit-batching.html) starts by measuring eligible draw boundaries on the walk. The [moving comparison](2026-12-22-faery-garden-lap.html) tests a separate export experiment that changes material order in reviewed opaque models. The proposed renderer would preserve the original triangle order.
+The twelfth house used the last four draws in that sequence. Each change of lighting or texturing breaks the run even when the vertex buffer stays the same. These 59 draws describe the front view. The [generic batching plan](../plans/2026-12-22-static-mesh-prelit-batching.html) starts by measuring eligible draw boundaries on the walk. The [moving comparison](2026-12-22-faery-garden-lap.html) tests a separate export experiment that changes material order in reviewed opaque models. On cast1 the reordered cottages reduced mean render CPU by 4.2%, but the slowest five seconds went from 20.2 to 20.0 FPS. During the night bench shot, 92 of 100 measured frames already fit the main-thread CPU budget. The proposed renderer would preserve the original triangle order and remains untested.
 
 ## Reproduction
 

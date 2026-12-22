@@ -1,6 +1,6 @@
 # Complete Cottage Walk lap · cast1
 
-[Full report](../../investigations/2026-12-22-faery-garden-lap.md) · [Interactive timeline](index.html) · [Original pacing](pacing.json) · [Revised pacing](garden-pacing.json) · [Original render detail](render.json) · [Revised render detail](garden-render.json)
+[Full report](../../investigations/2026-12-22-faery-garden-lap.md) · [Interactive timeline](index.html) · [Original pacing](pacing.json) · [Revised pacing](garden-pacing.json) · [Original render detail](render.json) · [Revised render detail](garden-render.json) · [Night pacing](night-pacing.json) · [Night GPU timings](night-gpu.svg) · [Night render detail](night-render.json) · [Original order](ungrouped.json) · [Grouped](grouped.json)
 
 ## Test inputs
 
@@ -79,21 +79,13 @@ task chromecast:evidence JOB=J-ec58ea162486 OUT="$WORK/run-pacing"
 task chromecast:evidence JOB=J-c6a5dbc94d90 OUT="$WORK/revised/run-pacing"
 task chromecast:evidence JOB=J-a862f5f0395a OUT="$WORK/revised/run-render"
 task chromecast:evidence JOB=J-9bc4d2d7ab7f OUT="$WORK/night/run-pacing"
-python3 "$D/analyze.py" "$WORK"
-python3 "$D/analyze.py" "$WORK/revised" --garden
-python3 "$D/analyze.py" "$WORK/night" --night pacing
-python3 "$D/chart.py"
-```
-
-The following two jobs were accepted before the coordinator stopped responding. Check their final status before fetching the evidence. Neither contributes measurements to the current charts.
-
-```sh
-task chromecast:watch JOB=J-e72cb4acd6cb
-task chromecast:watch JOB=J-7bccf656fbfc
 task chromecast:evidence JOB=J-e72cb4acd6cb OUT="$WORK/pair/run-frame"
 task chromecast:evidence JOB=J-7bccf656fbfc OUT="$WORK/night/run-render"
+python3 "$D/analyze.py" "$WORK"
+python3 "$D/analyze.py" "$WORK/revised" --garden
+python3 "$D/analyze.py" "$WORK/night" --night
 python3 "$D/analyze.py" "$WORK/pair" --materials
-python3 "$D/analyze.py" "$WORK/night" --night render
+python3 "$D/chart.py"
 ```
 
 [analyze.py](analyze.py) checks the installation receipt, launch intent, display and scene sizes, presentation timestamps and sampling continuity. It matches the director’s once-per-second eye positions to the [authored spline or bench shot](../../../wflevels/faery_garden/timeline.py). In the pacing run it estimates the start from the median offset between route timestamps and the corresponding frame starts. In the render and paired runs it bounds the clock offset using the director samples surrounding each engine window boundary. Each JSON gives the estimated monotonic start and the timing bracket. The raw job artifacts remain with the coordinator. The replay script checks the recorded APK hashes. For fresh trials, record the new build identities before analysis.

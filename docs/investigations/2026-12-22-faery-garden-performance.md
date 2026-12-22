@@ -1,6 +1,8 @@
 # Færy Garden on cast1 · The path to 30 FPS
 
-**The slowest five seconds on cast1 improved from 20.0 to 24.8 FPS** with five residents and fewer decorative flowers. The daylight lap averaged 25.63 FPS before and 28.61 FPS after the reduction at 800 × 450. The [complete Cottage Walk report](2026-12-22-faery-garden-lap.html) also tests the night walk with lit cottages. The [interactive timeline](../diagnostics/faery-garden-lap-2026-12-22/index.html) compares both daylight profiles, including the render costs at each position.
+**The slowest five daylight seconds on cast1 improved from 20.0 to 24.8 FPS** with five residents and fewer decorative flowers. The daylight lap averaged 25.63 FPS before and 28.61 FPS after the reduction at 800 × 450. The [complete Cottage Walk report](2026-12-22-faery-garden-lap.html) also tests the night walk with lit cottages. The [interactive timeline](../diagnostics/faery-garden-lap-2026-12-22/index.html) compares both daylight profiles, including the render costs at each position.
+
+At night, the revised garden fell to **20.2 FPS at the second bench**. Scene and bloom GPU intervals both peaked there. The paired cottage export cut draws by 14.8% but left that shot at 20.2 FPS. See the [day and night GPU chart](../diagnostics/faery-garden-lap-2026-12-22/night-gpu.svg) and the [earlier fixed-camera lighting tests](../diagnostics/faery-garden-2026-12-21/cast1-lighting.md) for the limits of each comparison.
 
 The shorter Auto check at the same resolution averaged **18.40 FPS**. Over 35 seconds, the five-second averages were 18.6, 19.6, 19.6, 17.8, 18.0, 17.6 and 17.6 FPS. The goal is sustained 30 FPS on the moving route with the original scene intact.
 

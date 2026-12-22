@@ -1,4 +1,4 @@
-"""Regenerate the lap summary and standalone inspector from both daylight pacing and render passes."""
+"""Regenerate the daylight inspector and the day and night comparison charts."""
 
 from analyze import OUT, LENGTH, read, layout
 import json
@@ -179,24 +179,34 @@ savings = [
         zip(observer["original_draws"], observer["grouped_draws"], strict=True)
     )
 ]
-svg = [
-    """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 982 568" width="982" height="568" role="img" aria-labelledby="mt md">
-<title id="mt">The reduced garden at night · cast1</title>
-<desc id="md">Five-second FPS on the unmodified route by day and night. The second panel compares the time spent off CPU inside EGL swap. The last panel shows the reduction in indexed triangle draw calls at matched camera positions on desktop.</desc>
-<rect width="982" height="568" rx="14" fill="#f6f8fb"/>
-<g font-family="sans-serif" fill="#192f44" font-size="15">
-<text x="22" y="33" font-size="21" font-weight="700">Cottage Walk · twelve cottages</text>
-<text x="955" y="32" text-anchor="end">800 × 450 scene · 1920 × 1080 output</text>"""
-]
-for t in (90, 210):
-    for y in (78, 237, 394):
+
+
+def comparison_plot(title, description):
+    svg = [
+        f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 982 568" width="982" height="568" role="img" aria-labelledby="mt md">
+    <title id="mt">{title}</title>
+    <desc id="md">{description}</desc>
+    <rect width="982" height="568" rx="14" fill="#f6f8fb"/>
+    <g font-family="sans-serif" fill="#192f44" font-size="15">
+    <text x="22" y="33" font-size="21" font-weight="700">{title}</text>
+    <text x="955" y="32" text-anchor="end">800 × 450 scene · 1920 × 1080 output</text>"""
+    ]
+    for t in (90, 210):
+        for y in (78, 237, 394):
+            svg.append(
+                f'<rect x="{x(t):.1f}" y="{y}" width="{(x(t + 12) - x(t)):.1f}" height="101" fill="#dce6ef"/>'
+            )
+    for t in [0, 60, 120, 180, 240, 292]:
         svg.append(
-            f'<rect x="{x(t):.1f}" y="{y}" width="{(x(t + 12) - x(t)):.1f}" height="101" fill="#dce6ef"/>'
+            f'<path d="M{x(t):.1f} 78v420" stroke="#d2dde5" stroke-dasharray="2 4"/><text x="{x(t):.1f}" y="519" text-anchor="middle">{t} s</text>'
         )
-for t in [0, 60, 120, 180, 240, 292]:
-    svg.append(
-        f'<path d="M{x(t):.1f} 78v420" stroke="#d2dde5" stroke-dasharray="2 4"/><text x="{x(t):.1f}" y="519" text-anchor="middle">{t} s</text>'
-    )
+    return svg
+
+
+svg = comparison_plot(
+    "Cottage Walk · twelve cottages",
+    "Five-second FPS on the unmodified route by day and night. The second panel compares the time spent off CPU inside EGL swap. The last panel shows the reduction in indexed triangle draw calls at matched camera positions on desktop.",
+)
 band(
     78,
     "cast1 · rolling five-second FPS",
@@ -222,3 +232,34 @@ band(
 svg.append("""<text x="22" y="550" font-size="14">Shading marks bench shots · dashed target at 30 FPS · normalized at 60 Hz and 1,125 scanlines per refresh</text>
 </g></svg>""")
 (OUT / "materials.svg").write_text("\n".join(svg) + "\n")
+
+# The same wall-clock schedule and separate elapsed-query captures.
+night_render = read(OUT / "night-render.json")
+assert night_render["bench_seconds"] == gr["bench_seconds"]
+svg = comparison_plot(
+    "Cottage Walk · GPU timings on cast1",
+    "Median elapsed queries for scene rendering, bloom and final composite. Shading marks both bench cutaways. These intervals cannot be added to predict frame time.",
+)
+for y, key, label in [
+    (78, "scene", "Scene rendering"),
+    (237, "bloom", "Bloom"),
+    (394, "composite", "Final composite"),
+]:
+    series = []
+    for run, name, color in [
+        (gr, "Day", "#a15309"),
+        (night_render, "Night", "#174b79"),
+    ]:
+        windows = run["gpu_median_scanlines"]["windows"]
+        assert all(w["queries"] for w in windows)
+        series.append(
+            (name, color, [((w["lo"] + w["hi"]) / 2, w[key]) for w in windows])
+        )
+    ticks = (
+        [0, 100, 200, 300, 400] if key == "composite" else [0, 900, 1800, 2700, 3600]
+    )
+    band(y, label + " · median scanlines", ticks, series)
+
+svg.append("""<text x="22" y="550" font-size="14">Bench shots shaded · normalized at 60 Hz and 1,125 scanlines per refresh · compare each timer separately</text>
+</g></svg>""")
+(OUT / "night-gpu.svg").write_text("\n".join(svg) + "\n")

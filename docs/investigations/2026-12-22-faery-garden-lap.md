@@ -2,7 +2,7 @@
 
 22 December 2026 · Chromecast HD · 800 × 450 scene · 1920 × 1080 output
 
-**The slowest five seconds in the revised garden ran at 20.2 FPS at night and 24.8 FPS by day.** At night the largest delay came during the second bench shot. Most of the extra elapsed time there occurred inside the display-buffer swap. Five seconds after the shot, every measured frame exceeded the main-thread CPU budget. A material-order experiment cut draw calls on desktop. Its effect on cast1 FPS remains open.
+**The slowest five seconds in the revised garden ran at 20.2 FPS at night and 24.8 FPS by day.** At night the largest delay came during the second bench shot. Most of the extra elapsed time there occurred inside the display-buffer swap. GPU timings for scene rendering and bloom both peaked in that shot. Five seconds after the shot, every measured frame exceeded the main-thread CPU budget. Grouping cottage materials reduced draw calls by 14.8% on cast1. The slowest five seconds went from 20.2 to 20.0 FPS, so we kept the original materials in their authored order.
 
 **In daylight, the slowest five seconds went from 20.0 to 24.8 FPS.** The original garden slowed most at 85–90 seconds, just before the first bench cut. The revised garden delivered **25.8 FPS** in that same stretch. Its new low came at 113–118 seconds, where both gardens delivered 24.8 FPS.
 
@@ -143,7 +143,7 @@ Removing the canopy flowers saved six draws in both views and eliminated **26,10
 
 ![Rolling day and night FPS, time off CPU during EGL swap and cottage draw calls saved in the desktop experiment](../diagnostics/faery-garden-lap-2026-12-22/materials.svg)
 
-The first two plots show the two normal cast1 pacing runs. The third shows the separate desktop experiment at the same camera positions. Only an on-device comparison can establish the FPS effect.
+The first two plots show the two normal cast1 pacing runs. The third shows the separate desktop experiment at the same camera positions. The paired cast1 test below measures the FPS effect.
 
 | Revised garden · 292 seconds | Day · 10:05:16 | Night · 22:05:16 |
 |---|---:|---:|
@@ -170,6 +170,39 @@ The bench shot and its departure need different fixes. At the bench, **92 of 100
 
 Times are mean normalized scanlines at 60 Hz and 1,125 scanlines per refresh, independent of physical scanout. At the bench, elapsed time rose by 996 scanlines. Of that increase, **794 scanlines** were spent off the main CPU inside EGL swap, about 80%. This is elapsed time between swap markers minus the CPU consumed by the thread during that call. It can include waiting for available buffers, display pacing and scheduling. It cannot identify a particular GPU pass by itself.
 
+### What changes on the GPU at night?
+
+**The second bench shot fell from 28.8 to 20.2 FPS at 215–220 seconds.** Both the scene and bloom GPU timers reached their highest five-second medians there. Relative to the same daylight shot, the scene interval grew by **88%** and the bloom interval by **95%**. The final composite was faster at that spot and almost unchanged across the full lap.
+
+![Matched day and night GPU query medians for scene rendering, bloom and final composite across Cottage Walk](../diagnostics/faery-garden-lap-2026-12-22/night-gpu.svg)
+
+| Lap seconds · day → night | Presented FPS | Scene | Bloom | Composite | Valid queries |
+|---|---:|---:|---:|---:|---:|
+| 95–100 · first bench | 29.0 → 21.0 | 1,694 → 2,986 | 1,467 → 2,759 | 291 → 218 | 28 → 20 |
+| 205–210 · approach | 29.8 → 28.6 | 1,380 → 1,751 | 1,184 → 1,523 | 217 → 252 | 29 → 26 |
+| 210–215 · second bench | 29.2 → 21.0 | 1,642 → 3,015 | 1,440 → 2,780 | 217 → 218 | 29 → 21 |
+| 215–220 · second bench | 28.8 → 20.2 | 1,692 → 3,179 | 1,468 → 2,860 | 288 → 218 | 28 → 19 |
+| 225–230 · departure | 25.6 → 23.6 | 1,570 → 2,113 | 1,238 → 1,802 | 217 → 218 | 25 → 22 |
+| Full lap | 28.61 → 24.29 | 1,556 → 2,089 | 1,243 → 1,766 | 217 → 217 | 1,620 → 1,351 |
+
+FPS comes from the pacing runs. The three timing columns show median GPU elapsed queries in normalized scanlines at 60 Hz and 1,125 scanlines per refresh, independent of physical scanout. The [day](../diagnostics/faery-garden-lap-2026-12-22/garden-render.json) and [night](../diagnostics/faery-garden-lap-2026-12-22/night-render.json) render profiles used the same native libraries and 800 × 450 scene size. Both discarded disjoint queries during warm-up. Every scored interval had valid measurements. The instrumented night lap averaged 23.14 FPS and bottomed out at 19.4 FPS over seconds 217–222, confirming the location of the slowdown.
+
+The scene and bloom medians rose at night in all 58 complete five-second intervals. Across the whole lap the scene median rose 34% and bloom rose 42%. GPU work can cross timer boundaries, as the [earlier bloom toggle](2026-12-22-faery-garden-performance.html) demonstrated. **Do not add the columns or translate either increase directly into potential FPS.** In particular, the bloom timer can include waiting for earlier scene work.
+
+### What did the earlier lighting switches show?
+
+The [21 December Færy Garden comparison](../diagnostics/faery-garden-2026-12-21/cast1-lighting.md) already tested both features separately on cast1. Job J‑54d7381e34c9 froze Journey at 22:08:33 with seven houses and six residents at 640 × 360. Each complete window counted four seconds of presentations after the switch settled.
+
+| Frozen Journey view | First window | Second window |
+|---|---:|---:|
+| Both effects on | 26.25 FPS | 26.50 FPS |
+| Cottage spill off | 26.75 FPS | 27.25 FPS |
+| Bloom off | 26.00 FPS | Incomplete |
+
+Turning off spill gained 0.50 and 0.75 FPS. The single complete bloom-off window showed no gain. A [separate native 1080p test](2026-12-22-faery-garden-performance.html) raised cast1 from 8.05 to 9.08 FPS with bloom disabled. The cost depends on the workload. Neither earlier test isolates the two effects on the moving 800 × 450 bench shot with twelve cottages and five residents.
+
+Keep both effects enabled. A comparison on the current route would need to hold the visible windows and camera fixed across repetitions, change one setting at a time and check both the bench and the departure. Disabling spill now also skips the director’s light selection, so its FPS difference would include CPU and GPU work.
+
 ### Porch light cleanup
 
 The director used to search for the nearest nine doorways when all windows were dark. It now clears the sixteen light powers, then skips that search when no visible window is lit or Cottage spill is disabled. It uses the actual window gates, including twilight and live settings. With lights on it still ranks the candidates, lights up to eight doorways and uses the ninth distance to fade the cutoff. The level tests cover transitions from night to day and back, disabling spill, and changing the house count.
@@ -178,7 +211,33 @@ This is cleanup. The fully lit path still does the work. Neither pacing referenc
 
 ## Do fewer cottage draws help on top of the reduction?
 
-**The grouped models saved 5–23 indexed triangle draws per view in the twelve-house garden.** The most expensive night bench shot saved fewer than the departure. The cast1 FPS effect remains unverified.
+**No FPS gain showed up on cast1.** At the night bench, 215–220 seconds stayed at **20.2 FPS**. The slowest five seconds anywhere on the route went from 20.2 to 20.0 FPS, a difference of one presented frame. The CPU-heavy departure gained one frame. Over the whole lap, grouping saved 14.8% of draw calls and 4.2% of render CPU, yet the device presented twelve fewer frames.
+
+| Night walk on cast1 | Original order | Grouped |
+|---|---:|---:|
+| Slowest second | 20 FPS | 20 FPS |
+| Slowest five seconds · 217–222 | 20.2 FPS | 20.0 FPS |
+| Slowest fifteen seconds · 210–225 | 21.07 FPS | 21.00 FPS |
+| 85–90 seconds · first bench approach | 24.2 FPS | 24.4 FPS |
+| 113–118 seconds · daylight minimum | 23.6 FPS | 23.0 FPS |
+| 215–220 seconds · second bench | 20.2 FPS | 20.2 FPS |
+| 225–230 seconds · second departure | 23.4 FPS | 23.6 FPS |
+| Whole lap · 292 seconds | 24.29 FPS | 24.25 FPS |
+| Presentations | 7,093 | 7,081 |
+| Gaps longer than two refreshes | 45.8% | 46.4% |
+| Draws per frame | 108.71 | 92.66 |
+| Render CPU in scanlines | 1,352 | 1,294 |
+| Director CPU in scanlines | 328 | 329 |
+
+The grouped lap was faster in 20 of 58 complete non-overlapping five-second windows, tied in 13 and slower in 25. The largest changes in either direction were 0.8 FPS. The 99th-percentile presentation gap stayed at 4,505 scanlines and the longest stayed at 6,757. All timing figures are normalized equivalents at 60 Hz and 1,125 scanlines per refresh, independent of physical scanout.
+
+Both laps used the same diagnostic APK, with the original order first and grouped second. The clock replayed 22:05:16–22:10:08 with twelve lit cottages. We verified the live switch, both bench cutaways and 292 camera samples per lap. The extra hidden models and profiling settings were present on both laps. The earlier night pacing run is a separate reference. One paired run cannot establish a small regression or exclude run-to-run variation.
+
+**Keep the original cottage order.** The test removed submission work but failed to improve either sustained performance or the worst stretch. Revisit grouping if a moving scene shows that submission limits its frame rate.
+
+### Desktop checks on the reordered meshes
+
+The grouped models saved 5–23 indexed triangle draws per view in the twelve-house garden. The most expensive night bench shot saved fewer than the departure.
 
 | Matched night views | Average draws saved per view on desktop |
 |---|---:|
@@ -199,15 +258,13 @@ A diagnostic export used a live switch to group opaque cottage faces by texture 
 
 These checks cover one view per second on one GL implementation. Sorting can still change equal-depth overlaps on other meshes or hardware. The production models keep their original order. The [generic renderer proposal](../plans/2026-12-22-static-mesh-prelit-batching.html) would instead carry the lighting choice per vertex and preserve triangle order. It requires its own measurement of eligible batch boundaries and its own speed test.
 
-For the device comparison, score the two night laps inside the same diagnostic APK. Compare 215–220 and 225–230 seconds separately, then locate the new minimum anywhere on the walk. In particular, dropping submission work could help the departure without shortening the wait during the bench shot.
-
 ## Night measurement record
 
 - [Night pacing](../diagnostics/faery-garden-lap-2026-12-22/night-pacing.json) · J‑9bc4d2d7ab7f
-- Detailed night rendering · J‑7bccf656fbfc · submitted, results unverified
-- Paired cottage material comparison · J‑e72cb4acd6cb · submitted, results unverified
+- [Detailed night rendering](../diagnostics/faery-garden-lap-2026-12-22/night-render.json) · J‑7bccf656fbfc
+- Paired night laps · [original order](../diagnostics/faery-garden-lap-2026-12-22/ungrouped.json) and [grouped cottages](../diagnostics/faery-garden-lap-2026-12-22/grouped.json) · J‑e72cb4acd6cb
 
-The shared coordinator stopped responding before the final two results could be collected. This report uses verified captures only. The normal night profiles use the daylight protocol shifted twelve hours. The paired test uses the frame profiler with a 15-second warm-up and a 600-second recording. The [reproduction guide](../diagnostics/faery-garden-lap-2026-12-22/README.md) describes the six-second gap between the two scored laps and how to verify the images.
+The normal night profiles use the daylight protocol shifted twelve hours. The paired test uses the frame profiler with a 15-second warm-up and a 600-second recording. The [reproduction guide](../diagnostics/faery-garden-lap-2026-12-22/README.md) describes the six-second gap between the two scored laps and how to verify the images.
 
 ## Daylight measurement record
 

@@ -26,6 +26,8 @@ A [separate experiment](../diagnostics/faery-garden-lap-2026-12-22/README.md) re
 
 Across **292 matched desktop views per test**, the twelve-house garden saved 5–23 indexed triangle draws per view, averaging 16.4. The sixteen-house night garden saved 5–31, averaging 20.9. All 876 pairs matched in full-frame RGB and submitted index count. The five views at seconds 215–219 saved 13.4 draws on average with twelve houses, compared with 21.2 at 225–229. These are measurements of sorting on the reviewed assets. A count of draws the proposed shader can merge still needs the backend checks below.
 
+**Defer this for Færy Garden.** In the [paired night test](../investigations/2026-12-22-faery-garden-lap.html), the slowest five seconds went from 20.2 to 20.0 FPS and the lap average went from 24.29 to 24.25 FPS. Cutting 14.8% of draws in this export did not improve playback. Revisit the order-preserving proposal when a moving scene shows a sustained submission bottleneck.
+
 ## First measure the eligible boundaries
 
 1. In the [GL backend](../../wfsource/source/gfx/glpipeline/backend_modern.cc), record why each **actual** static flush happens. Count a candidate only when all checks except the prelit flag would have passed, including intervening state changes, page ownership and matrix slots. Track separate totals for untextured, textured and ineligible paths. Count only nonempty draws after culling.

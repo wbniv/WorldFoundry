@@ -41,6 +41,12 @@ dropped to 20.2 FPS at the second bench shot and averaged 24.29 FPS.
 The goal is 30 FPS throughout the lap.
 Use Still for fixed-camera comparisons.
 
+The paired cast1 test cut draw calls by 14.8% using reordered cottage
+materials. The slowest five seconds went from 20.2 to 20.0 FPS, so the
+production assets retain their original order. The [night GPU chart](../../docs/diagnostics/faery-garden-lap-2026-12-22/night-gpu.svg)
+shows the scene and bloom peaks at the bench. The [earlier lighting switch tests](../../docs/diagnostics/faery-garden-2026-12-21/cast1-lighting.md)
+used a frozen Journey view at 640 × 360.
+
 [Complete lap report](../../docs/investigations/2026-12-22-faery-garden-lap.md) · [Compare the gardens](../../docs/diagnostics/faery-garden-lap-2026-12-22/index.html)
 
 Keep the clock advancing from the same start time, Garden seed at 121 and
