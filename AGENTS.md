@@ -9,6 +9,17 @@ with the shared `task md` renderer; keep executable IFF source examples as code.
 In plain-text mathematical notation, use `_` for subscripts and `^` for
 superscripts, as in TeX: `T_half` and `x^2`.
 
+# Blender and runtime visual fidelity
+
+Will's standing preference (2026-12-22) is that what artists see in Blender
+should match World Foundry at runtime as closely as reasonably possible.
+Apply this to the whole scene, including lighting, materials, camera framing
+and animation. Prefer native Blender controls that preview the intended result.
+Preserve authored values through export and runtime initialization. When a
+runtime effect needs an approximation, make the preview useful and document
+the visible differences. Keep [editor volumes](docs/level-building.md#blender-volume-colours)
+wire-only and out of Blender renders. See [lighting comparisons](docs/howto/lighting.md#compare-blender-and-runtime).
+
 # Physical device status
 
 Will's standing instruction (2026-12-15): physical devices can be controlled

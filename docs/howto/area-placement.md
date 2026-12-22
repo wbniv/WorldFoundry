@@ -2,6 +2,12 @@
 
 **To edit Crabs, open [placement.blend](../../wflevels/crabs/placement.blend), save your changes, rebuild and select Runtime.** The build reads Blender by default. The game starts in **Authored**, which displays a previously exported arrangement. Switch to **Runtime** to see the effect of moving a volume.
 
+In **Wireframe → Color → Object**, mint outlines mark Include areas and
+vermilion outlines mark Exclude areas in both Crabs and [Færy Garden](../../wflevels/faery_garden/planting.blend).
+The build reads `placement_operation` on either ActBox class. After changing
+that property, [refresh the wire colours](../level-building.md#blender-volume-colours)
+before saving. These editor colours are independent of the in-game scatter preview.
+
 ## Choose an authoring workflow
 
 | Goal | Source to edit | When homes are chosen |

@@ -38,6 +38,7 @@ Each family has twelve live palettes. Petals use the first material slot.
 Changing a palette leaves stems, centres, placement and counts unchanged.
 
 Edit [planting.blend](planting.blend) using the [area placement guide](../../docs/howto/area-placement.md).
+Mint wires mark Include areas and vermilion wires mark Exclude areas.
 Use the families `banks` and `pond`. Either ActBox class works. The build reads
 the Include and Exclude rectangles and circles, then removes the authoring
 scene before exporting the game. Set `FAERY_PLACEMENT=scripted` for the

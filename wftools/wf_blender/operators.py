@@ -168,6 +168,8 @@ class WF_OT_attach_schema(bpy.types.Operator):
         )
         obj[SCHEMA_PATH_KEY] = stored_path
         _seed_defaults(obj, schema)
+        from .export_level import style_level_volumes
+        style_level_volumes([obj])
 
         visible = list(schema.visible_fields())
         self.report({'INFO'}, f"Attached '{schema.name}' — {len(visible)} fields")

@@ -2337,6 +2337,8 @@ if LEVEL_NAME != 'condo_639_640':
     import shutil
     for _f in ('condo_ground.tga', 'condo_sky.tga', 'textile.flags'):
         shutil.copyfile(os.path.join(SCRIPT_DIR, _f), os.path.join(OUT_DIR, _f))
+from wf_blender.export_level import style_level_volumes
+style_level_volumes(bpy.context.scene.objects)
 bpy.ops.wm.save_as_mainfile(filepath=OUT_BLEND)
 print(f"[condo] saved assembled scene → {OUT_BLEND}")
 print(f"[condo] exporting {len(wf_objects)} actors → {OUT_LEV}")

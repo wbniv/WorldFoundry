@@ -53,6 +53,7 @@ for a 25 cm edit you can verify in the game and the offline Python example.
 
 1. Open [placement.blend](placement.blend). The locked shoreline is a
    reference. Select a wireframe ActBox in the Shells, Mud or Forest collection.
+   Mint wires mark Include areas and vermilion wires mark Exclude areas.
 2. Move or scale it in top view. Duplicate a box to add another area. Under
    **Object Properties → Custom Properties**, choose the values below.
    The collection and object names are labels. The properties control placement.

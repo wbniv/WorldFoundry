@@ -3666,6 +3666,8 @@ print(f"[qbert] Export order pinned: {len(_export_names)} actors, references che
 # ── 9. Save the .blend so the user can open it interactively ─────────────────
 OUT_BLEND = os.path.join(SCRIPT_DIR, 'qbert_practice.blend')
 print(f"[qbert] Saving .blend to {OUT_BLEND}")
+from wf_blender.export_level import style_level_volumes
+style_level_volumes(bpy.context.scene.objects)
 bpy.ops.wm.save_as_mainfile(filepath=OUT_BLEND)
 
 # ── 9. Export the level ─────────────────────────────────────────────────────────

@@ -873,22 +873,39 @@ uses for physics / triggers / messaging but draws nothing.
 > `Z=-100` was outside the room and didn't render until the room bbox
 > was expanded.
 
-Wire-displayed objects in Blender should be everything that doesn't render
-in-engine (`Mesh` / `Matte` excluded). The `display_type='WIRE'` automation
-below applies to all non-rendering classes.
+#### Blender volume colours
 
-To apply in one shot (run via MCP or in the Blender scripting console):
+Keep non-rendering helpers editable without obscuring the scene. Use wire display
+and disable **Show in Renders**. Object colours let several volumes share a mesh
+without adding transparent materials or changing the exported artwork.
+
+| Wire colour | Meaning |
+|---|---|
+| Amber | ActBox trigger |
+| Sky blue | ActBoxOR, commonly a camera zone |
+| Violet | Room bounds |
+| Pink | Explicit collision-only helper |
+| Mint | Include area for placement |
+| Vermilion | Exclude area for placement |
+
+The add-on styles volumes on schema attachment and level import. In **Wireframe**
+shading, choose **Color → Object** to see the colours. Deselect the volume if
+Blender’s selection highlight masks its colour. Solid shading can use theme colours.
+
+After changing [placement tags](howto/area-placement.md), refresh the colours in
+Blender’s Python console. Generators should run the same code before saving.
 
 ```python
 import bpy
-RENDERED = ('Mesh', 'Matte')
-for obj in bpy.data.objects:
-    if obj.type != 'MESH':
-        continue  # EMPTY / LIGHT / CAMERA already non-occluding
-    mt = obj.get('wf_Model Type', None)
-    if mt not in RENDERED:
-        obj.display_type = 'WIRE'
+from wf_blender.export_level import style_level_volumes, style_volume
+style_level_volumes(bpy.context.scene.objects)
 ```
+
+For a dedicated collision proxy, call `style_volume(proxy, collision_only=True)`.
+A visible wall can also have collision, so only opt in for invisible helpers.
+For other invisible infrastructure meshes use `display_type = 'WIRE'` and
+`hide_render = True`. Check the OAD model and visibility separately. Blender
+display settings leave runtime visibility, activation bounds and mailboxes unchanged.
 
 **The `room` bbox mesh is hidden by default.** It is a bounding-box visualisation the
 size of the whole level, so even as a wireframe it clutters every view and, in solid

@@ -33,6 +33,16 @@ Start with the [base lighting recipe](../level-building.md#lighting--every-level
 
 The [exporter](../../wftools/wf_blender/export_level.py) divides native Point energy by 4π. A power of 18.85 W becomes approximately 1.5 in the engine. Custom distance is copied in scene units and defaults to 7 when disabled. The supported intensity range is 0–1024 and the cutoff range is 0.01–1024. The shader softens falloff near the source and fades to zero at the cutoff. Treat the conversion as a starting point for tuning. Use an explicit Ambient actor for fill. A native Point now exports as Point.
 
+## Compare Blender and runtime
+
+An artist adjusting a lantern in Blender should be able to judge how bright the wick looks, where the light falls and whether the clock remains readable. Preserving the numeric power through export is only the first check.
+
+1. Choose a representative pose and time of day. Match camera position, field of view, aspect ratio and scene scale. Record Blender’s render engine, view transform and exposure alongside the runtime settings.
+2. Compare the Blender render and the runtime frame side by side. Start with bloom off. Check the colour and brightness on the same nearby surface, the falloff across the floor and the shadow under the handle. Then compare the finished look with the intended effects enabled.
+3. Change one lamp’s power in Blender and export again. Verify that the same surface responds in the same direction and by a comparable amount, including after the director starts. Repeat with the lamp moving or flickering at a matched phase.
+
+World Foundry’s range cutoff, box blocker and bloom can differ visibly from Blender’s rendering. Record any important mismatch with the paired views. Prefer a shared export conversion or a Blender preview adjustment over an unexplained per-level correction in the director.
+
 ## Choose the mailbox scope
 
 The engine defines both local and global lighting controls. From a director, use an actor index for a local system mailbox. The same ID addresses a different value on each instance. A global system mailbox has one value for the level.

@@ -201,6 +201,8 @@ if camshot:
     print(f"[pilot_demo] camshot aimed at player '{player.name}'")
 
 # 5. Export.
+from wf_blender.export_level import style_level_volumes
+style_level_volumes(bpy.context.scene.objects)
 bpy.ops.wm.save_as_mainfile(filepath=OUT_BLEND)
 print(f"[pilot_demo] exporting {OUT_LEV}")
 bpy.ops.wf.export_level(filepath=OUT_LEV)

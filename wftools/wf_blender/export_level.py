@@ -48,6 +48,48 @@ import wf_core
 SCHEMA_PATH_KEY = "wf_schema_path"
 
 
+# Object colours are linear RGB. Keep preview helpers out of material exports.
+VOLUME_COLORS = {
+    "actbox": (1.0, .38, .03),       # amber
+    "actboxor": (.05, .65, 1.0),     # sky blue
+    "room": (.60, .25, 1.0),         # violet
+    "collision": (1.0, .08, .40),    # pink
+    "Include": (.06, .88, .40),      # mint
+    "Exclude": (1.0, .12, .055),     # vermilion
+}
+
+
+def style_volume(obj, *, collision_only=False):
+    """Style an editor volume without changing its WF fields or materials."""
+    if obj.type != 'MESH':
+        return False
+    kind = os.path.splitext(os.path.basename(obj.get(SCHEMA_PATH_KEY, "")))[0].lower()
+    if collision_only:
+        role = "collision"
+    elif kind in ("actbox", "actboxor", "room"):
+        if obj.get("wf_Model Type") in ("Mesh", "Matte", "Scarecrow", "Emitter", 1, 2, 5, 6):
+            return False
+        op = obj.get("placement_operation")
+        role = op if kind != "room" and op in ("Include", "Exclude") else kind
+    else:
+        return False
+    obj.display_type = 'WIRE'
+    obj.hide_render = True
+    obj.color = (*VOLUME_COLORS[role], 1.0)
+    return True
+
+
+def style_level_volumes(objects):
+    """Run after assigning schemas and placement tags, before saving a level."""
+    count = sum(style_volume(obj) for obj in objects)
+    if count:
+        for screen in bpy.data.screens:
+            for area in screen.areas:
+                if area.type == 'VIEW_3D':
+                    area.spaces.active.shading.wireframe_color_type = 'OBJECT'
+    return count
+
+
 def _prop_key(field_key: str) -> str:
     return f"wf_{field_key}"
 
@@ -1106,7 +1148,7 @@ class WF_OT_import_level(bpy.types.Operator, ImportHelper):
             self.report({'ERROR'}, "No LVL chunk found in file")
             return {'CANCELLED'}
 
-        imported = 0
+        imported_objects = []
         skipped = 0
 
         for obj_chunk in _children_by_tag(lvl, 'OBJ'):
@@ -1310,9 +1352,10 @@ class WF_OT_import_level(bpy.types.Operator, ImportHelper):
             else:
                 self.report({'WARNING'}, f"{obj_name}: no .oad for '{typename}'")
 
-            imported += 1
+            imported_objects.append(blobj)
 
-        self.report({'INFO'}, f"Imported {imported} objects ({skipped} skipped)")
+        style_level_volumes(imported_objects)
+        self.report({'INFO'}, f"Imported {len(imported_objects)} objects ({skipped} skipped)")
         return {'FINISHED'}
 
 

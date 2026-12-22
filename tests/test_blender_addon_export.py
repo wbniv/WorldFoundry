@@ -404,3 +404,13 @@ def test_mesh_reuse(tmp_path: Path, wf_core_so: Path) -> None:
                              str(REPO), str(tmp_path), str(wf_core_so.parent)],
                             capture_output=True, text=True, timeout=180)
     assert result.returncode == 0 and 'MESH REUSE OK' in result.stdout, result.stdout[-3000:] + result.stderr[-3000:]
+
+
+def test_volume_display(tmp_path: Path, wf_core_so: Path) -> None:
+    result = subprocess.run(
+        [str(_blender_bin()), '--background', '--factory-startup', '--python-exit-code', '1',
+         '--python', str(REPO / 'tests/blender_runner/volume_display.py'), '--',
+         str(REPO), str(tmp_path), str(wf_core_so.parent)],
+        capture_output=True, text=True, timeout=120,
+    )
+    assert result.returncode == 0 and 'VOLUME DISPLAY OK' in result.stdout, result.stdout + result.stderr
