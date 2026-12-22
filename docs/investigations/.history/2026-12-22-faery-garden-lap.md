@@ -1,8 +1,14 @@
 | Date | Change |
 |------|--------|
+| [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/0d76f383c) | Document cast1 night GPU costs and the paired Færy Garden material trial |
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/13be91177) | Reduce Færy Garden density and profile Cottage Walk by day and night |
 
 <!--history-meta v1
+0d76f383c	author	Will Norris
+0d76f383c	added	65
+0d76f383c	deleted	8
+0d76f383c	files	1
+0d76f383c	body	Compare moving bench timings with the earlier fixed Journey lighting controls. Keep the original cottage order after fewer draws failed to improve worst-case playback.
 13be91177	author	Will Norris
 13be91177	added	221
 13be91177	deleted	0

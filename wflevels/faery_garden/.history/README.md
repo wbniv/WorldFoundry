@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/0d76f383c) | Document cast1 night GPU costs and the paired Færy Garden material trial |
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/13be91177) | Reduce Færy Garden density and profile Cottage Walk by day and night |
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/dad9ee793) | Remove Færy Garden bridge roses and add adjustable riverbank bellflowers |
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/520c17044) | Illustrate Blender volume colours with Færy Garden examples and require colour swatches |
@@ -8,6 +9,11 @@
 | [2026-12-21](https://github.com/wbniv/WorldFoundry/commit/98be1e04f) | Expand Færy Garden with Cottage Walk, live planting and a floral clock |
 
 <!--history-meta v1
+0d76f383c	author	Will Norris
+0d76f383c	added	6
+0d76f383c	deleted	0
+0d76f383c	files	1
+0d76f383c	body	Compare moving bench timings with the earlier fixed Journey lighting controls. Keep the original cottage order after fewer draws failed to improve worst-case playback.
 13be91177	author	Will Norris
 13be91177	added	34
 13be91177	deleted	5
