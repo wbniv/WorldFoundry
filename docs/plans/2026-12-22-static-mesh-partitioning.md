@@ -4,6 +4,8 @@
 
 **One actor keeps its transform, collision shape, visibility controls and scripts.** Cutting a surface into 16 regions adds no actors, ticks or mailboxes. The cuts stay fixed. Which regions receive light can change every frame.
 
+![How one surface becomes one actor with multiple render ranges](assets/2026-12-22-terrain-pipeline.svg)
+
 ## 1 · What the Beech trial established
 
 **Cast1 went from 12.39 to 14.45 FPS** in the fixed wide winter view at 1920 × 1080 with 100 houses and local lighting enabled. The [existing Beech implementation](../../wflevels/gnome_cuckoo_village/winter_ground.py) uses separate platform actors. The proposed single-actor implementation has yet to be measured.
@@ -37,6 +39,8 @@ Preview the grid over the original mesh without editing it. Highlight cells with
 ## 3 · Export the geometry once
 
 Implement one cutter in the [Blender exporter](../../wftools/wf_blender/export_level.py). Call it in `_encode_mesh_iff` after temporary triangulation and before vertex quantization. This gives it access to face corners, both UV layers and baked colours. Reuse the same function for viewport preview and headless builds.
+
+![Cutting a triangle into two regions with coincident edges](assets/2026-12-22-terrain-clipping.svg)
 
 1. Clip each triangle against the cells it crosses. Give faces on a cut plane one owner. Preserve winding, exterior walls and holes. Never cap an internal cut.
 2. Compute shared edge intersections consistently. Interpolate UVs, UV2 and colours per face corner so texture seams survive. Use one pivot for every cell. Independently centred tiles previously opened a visible gap at pixel (1544, 466).
@@ -79,6 +83,10 @@ Report vertex, face, range and byte deltas per model. Test identical and differe
 | [Static mesh bake](../../wfsource/source/gfx/glpipeline/static_mesh.cc) | Map each interval to baked triangles within its material group. Keep one vertex allocation and retain existing backface tests. |
 | [Visibility](../../wfsource/source/gfx/glpipeline/frustum.hp) and [light reach](../../wfsource/source/gfx/glpipeline/light_visibility.hp) | Keep the cheap whole-mesh rejection first. Test surviving regions with the current transform, camera and active lamps. Treat uncertain regions as visible and potentially lit. |
 | [GL submission](../../wfsource/source/gfx/glpipeline/backend_modern.cc) | Classify each range before batching, including ranges that share a mesh slot. Keep full and simplified lighting in separate batches. Coalesce compatible opaque ranges when ordering permits. |
+
+![Three frames showing one moving lamp and four offscreen regions](assets/2026-12-22-terrain-lighting.svg)
+
+Illustrative frames with a fixed camera. The white dot is the lamp and the ring shows its reach. At a boundary both adjacent regions can require full lighting.
 
 Today a single illuminated member promotes an entire GL batch to full lighting. Reusing that rule across the new regions would throw away the gain. Start with a flat list of bounds. Add a hierarchy only if region tests become a measured CPU cost.
 
