@@ -75,7 +75,7 @@ If a wall stays dark or the light appears on the wrong side, use the [troublesho
 
 ![Desktop garden with the moving light and porch lights](lighting/garden.png)
 
-The [director](../../wflevels/faery_garden/director.py) moves the wick, controls the bridge shadow and chooses up to eight nearby porches from sixteen candidates. Inspect [the generator](../../wflevels/faery_garden/generate.py) for the baked scenery and the [original performance study](../diagnostics/faery-garden-2026-12-21/README.md) for the earlier implementation.
+The [director](../../wflevels/faery_garden/director.py) moves the lantern prop, controls the bridge shadow and reads sixteen porch positions to choose up to eight nearby fixtures. The wick follows its parent. Changing Emission leaves point power unchanged. See the [lighting investigation](../investigations/2026-12-22-lighting-mailboxes.md). Inspect [the generator](../../wflevels/faery_garden/generate.py) for the baked scenery and the [original performance study](../diagnostics/faery-garden-2026-12-21/README.md) for the earlier implementation.
 
 ### Under the Beech
 

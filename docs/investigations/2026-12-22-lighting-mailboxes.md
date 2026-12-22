@@ -4,15 +4,17 @@
 
 **Keep the mailbox ranges. Change who writes the values.** The engine already gives each light its own power and each mesh its own emission. Færy Garden ties them together again in its director. At night, setting Emission to zero also turns off the light on eight doorsteps.
 
-The first fix belongs in the garden script. The most important engine fix is to preserve an actor’s live settings when its room reloads. Both are recommendations for review before WATERCOLOR. This investigation changes no engine or level behaviour.
+**Follow-up · Garden script corrected.** The findings below describe the original revision. Changes 1, 2 and 4 are now implemented in the garden. Its director reads the sixteen porch actors’ live positions and uses the clock fade independently of the Emission slider. The lantern prop carries the wick at a local Z offset of −0.52. The beech and engine recommendations remain open.
 
-## What the garden actually does
+The [corrected sweep](2026-12-22-lighting-mailboxes/corrected.csv) held the wick at **14** with **eight** porches active at night and **2.9736** with **four** active at dusk throughout 100% → 50% → 0% → 100%. At 23:00:04 the desktop GL local-light captures at [100%](2026-12-22-lighting-mailboxes/local-100.png) and [0%](2026-12-22-lighting-mailboxes/local-0.png) matched outside the FPS digits. The [regression test](../../tests/test_faery_garden.py) also moves an unselected porch into the foreground and checks that the director selects it on the next tick.
+
+## Original behaviour at 6671e338a
 
 ![Færy Garden on desktop GL, with the keeper and the cottage lights](../howto/lighting/garden.png)
 
 *Færy Garden, desktop GL. This image identifies the scene. The readings below come from the director running in the zForth test host.*
 
-The **Emission** slider controls luminous surfaces. **Lantern light** and **Cottage spill** control the pools of light. A useful test is to turn down the luminous surfaces while keeping both pools on. Today that changes all three.
+The **Emission** slider controls luminous surfaces. **Lantern light** and **Cottage spill** control the pools of light. A useful test is to turn down the luminous surfaces while keeping both pools on. The original director changed all three.
 
 <!-- measurements -->
 
@@ -124,4 +126,4 @@ Run the [probe](2026-12-22-lighting-mailboxes/probe.py) from the repository root
 python3 docs/investigations/2026-12-22-lighting-mailboxes/probe.py
 ```
 
-The [baseline CSV](2026-12-22-lighting-mailboxes/baseline.csv) includes the return to 100%. Both times reproduced their initial readings. The run used 16 houses, six residents and enabled Window lights, Lantern light and Cottage spill. The test host supplies director defaults for the remaining properties. The readings describe script output before rendering. They establish neither perceived brightness nor a frame-rate change.
+The current probe reads the authored porch locations into the test host. Compare its output with the corrected sweep above. To reproduce the original failure, run the probe from revision `20543e909` with that revision’s director. The [baseline CSV](2026-12-22-lighting-mailboxes/baseline.csv) includes the return to 100%. Both times reproduced their initial readings. The run used 16 houses, six residents and enabled Window lights, Lantern light and Cottage spill. The test host supplies director defaults for the remaining properties. The readings describe script output before rendering. They establish neither perceived brightness nor a frame-rate change.

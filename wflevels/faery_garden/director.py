@@ -99,23 +99,21 @@ def route_words(route, name, write):
 def spill_words(ix):
     # 210..225 squared distances to lit thresholds in front of the camera.
     # Select a ninth source to fade both sides of the cutoff continuously.
-    out = [": mc-sq dup * ;", ": mc-spill 1448 mc@ 0 = if"]
-    for i, (x, y, w, _) in enumerate(L.SITES):
-        pos = (x, y - w * 0.43 - 1.15, 2.18 + (L.SHELF if i == 3 else 0))
-        for j, v in enumerate(pos):
-            out.append(f"{n(v)} {1400 + i * 3 + j} mc!")
-    out += [
-        """
-    1 1448 mc! then
+    first = ix["PorchLight0"]
+    assert all(ix[f"PorchLight{i}"] == first + i for i in range(16))
+    out = [
+        ": mc-sq dup * ;",
+        f"""
+    : mc-spill
     204 mc@ 200 mc@ - 207 mc!
     205 mc@ 201 mc@ - 208 mc!
     206 mc@ 202 mc@ - 209 mc!
     16 0 do
       99999 i 210 + mc!
       i 430 + mc@ if
-        i 3 * 1400 + mc@ 200 mc@ - 254 mc!
-        i 3 * 1401 + mc@ 201 mc@ - 255 mc!
-        i 3 * 1402 + mc@ 202 mc@ - 256 mc!
+        INDEXOF_X_POS {first} i + read-actor-mailbox 200 mc@ - 254 mc!
+        INDEXOF_Y_POS {first} i + read-actor-mailbox 201 mc@ - 255 mc!
+        INDEXOF_Z_POS {first} i + read-actor-mailbox 202 mc@ - 256 mc!
         254 mc@ 207 mc@ * 255 mc@ 208 mc@ * + 256 mc@ 209 mc@ * + 0 > if
           254 mc@ mc-sq 255 mc@ mc-sq + 256 mc@ mc-sq + i 210 + mc!
         then
@@ -131,16 +129,10 @@ def spill_words(ix):
       100001 251 mc@ 210 + mc!
       251 mc@ i 260 + mc! 250 mc@ i 270 + mc!
     loop
-    """
-    ]
-    first = ix["PorchLight0"]
-    assert all(ix[f"PorchLight{i}"] == first + i for i in range(16))
-    out += [
-        f"""
     16 0 do 0 INDEXOF_POINT_POWER {first} i + write-actor-mailbox loop
     8 0 do
       278 mc@ i 270 + mc@ - 36 / mc-sm
-      i 260 + mc@ 430 + mc@ * 536 mc@ * 593 mc@ * .038 *
+      i 260 + mc@ 430 + mc@ * 536 mc@ * mc-night-factor * 3.8 *
       INDEXOF_POINT_POWER i 260 + mc@ {first} + write-actor-mailbox
     loop ;
     """
@@ -167,6 +159,8 @@ def script(ix, fields, sites=None):
     )
     out += day_night.sky_forth("mc-sky", "mc", ix, "GardenSky", LIGHTS, L.SKY)
     out += planting.words(ix, setting, planting.beds() if sites is None else sites)
+    # Share the clock fade, while the renderer applies Emission only to luminous slots.
+    out.append(f": mc-night-factor 1 {get('f')} - dup * ;")
     out += camera_words(ix) + motion(ix) + spill_words(ix)
     out += [
         ": mc-density",
@@ -191,7 +185,7 @@ def script(ix, fields, sites=None):
         f"{setting('Cottage spill')} 536 mc!",
         f"{setting('Lantern light')} 589 mc!",
         f"{setting('Lantern shadow')} INDEXOF_POINT_SHADOW {wick} write-actor-mailbox",
-        f"1 {get('f')} - dup * dup INDEXOF_SCENE_EMISSION mc! {setting('Emission', 100)} * 593 mc!",
+        "mc-night-factor INDEXOF_SCENE_EMISSION mc!",
     ]
     for i, (x, y, width, _) in enumerate(L.SITES):
         out.append(f"{get('count')} {i} > if 1 else 0 then {L.HOUSES + i} mc!")
@@ -364,15 +358,10 @@ def motion(ix):
             out += [
                 f"{get('clock')} 2 / sin-rev {get('lift')} * .067 * {put('s')}",
                 f"{get('s')} {prop} mc-wb",
-                # Match the lamp centre to the animated prop, including pendulum tilt.
-                f"{get('w')} {get('s')} sin-rev .52 * - {put('w')}",
-                f"{get('x')} {get('yaw')} cos-rev {get('w')} * + {ix['WickLight']} mc-wx",
-                f"{get('y')} {get('yaw')} sin-rev {get('w')} * + {ix['WickLight']} mc-wy",
-                f"{get('z')} 1.38 + {get('lift')} .18 * - {get('s')} cos-rev .52 * - {ix['WickLight']} mc-wz",
             ]
         out += ["then"]
     out.append(
-        f"589 mc@ {L.TOOL + 5} mc@ * 593 mc@ * .14 * INDEXOF_POINT_POWER {ix['WickLight']} write-actor-mailbox"
+        f"589 mc@ {L.TOOL + 5} mc@ * mc-night-factor * 14 * INDEXOF_POINT_POWER {ix['WickLight']} write-actor-mailbox"
     )
     out.append(
         f"48 0 do i 800 + mc@ if {now} 5 i 3 mc-mod + / i .15 * + sin-rev .008 * {L.FOLIAGE} mc@ * i {ix['Bell0']} + mc-wb then loop"

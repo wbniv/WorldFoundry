@@ -26,7 +26,7 @@ body = body.replace('<!-- measurements -->', '''
 <button data-pct="0">0%</button></fieldset>
 </div>
 <div class="metrics" aria-live="polite"></div>
-<div class="hint">Measured director writes · Bars compare each value with its 100% reading at the selected time.</div>
+<div class="hint">Original director at 6671e338a · Bars compare each value with its 100% reading at the selected time.</div>
 </section>
 ''')
 body = body.replace('<h3 ', '<h3 class="finding" ')
@@ -78,7 +78,7 @@ button:focus-visible{outline:3px solid white;outline-offset:2px}
 </style></head><body>
 <header><div class="wrap"><div class="eyebrow">World Foundry &nbsp; / &nbsp; Investigations</div>
 <h1>_TITLE_</h1><div class="meta">22 December 2026 &nbsp; · &nbsp; Lighting and mailbox scope &nbsp; · &nbsp; Revision 6671e338a</div>
-<nav><a href="#probe">Garden readings</a><a href="#system-and-actor-describe-different-things">Ownership</a><a href="#six-changes-worth-making">Six changes</a><a href="#implementation-order">Order of work</a><a href="#reproduce-the-measurements">Reproduce</a></nav>
+<nav><a href="#probe">Original readings</a><a href="#system-and-actor-describe-different-things">Ownership</a><a href="#six-changes-worth-making">Six changes</a><a href="#implementation-order">Order of work</a><a href="#reproduce-the-measurements">Reproduce</a></nav>
 </div></header>
 <main class="wrap">_BODY_</main>
 <script>

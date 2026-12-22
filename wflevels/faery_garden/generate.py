@@ -259,15 +259,17 @@ actor(
     **{
         "Primary light": "True",
         "Light blocker": "BridgeBlocker",
+        "Light parent": "Tool5",
+        "lightZ": -0.52,  # Wick below the handle, in the swinging prop's coordinates.
         "Point power": 0.0,
         "Point range": 7.0,
     },
 )
-for i, (x, y, w, _) in enumerate(L.SITES):
+for i in range(len(L.SITES)):
     actor(
         f"PorchLight{i}",
         "light",
-        (x, y - w * 0.43 - 1.15, 2.18 + (L.SHELF if i == 3 else 0)),
+        L.porch_position(i),
         lightType="Point",
         lightRed=1.0,
         lightGreen=0.47,

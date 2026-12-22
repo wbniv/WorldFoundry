@@ -114,6 +114,16 @@ def check_director(tmp_path, monkeypatch):
         def set_field(key, value):
             host.proc.stdin.write(f"P {owner['owner']} {fields[key]} {value}\n")
 
+        def move_porch(i, pos):
+            for axis, value in zip("XYZ", pos):
+                host.proc.stdin.write(
+                    f"A {ix[f'PorchLight{i}']} {ids[axis + '_POS']} {value}\n"
+                )
+
+        fixtures = [layout.porch_position(i) for i in range(16)]
+        for i, pos in enumerate(fixtures):
+            move_porch(i, pos)
+
         for hour, minute, second in [
             (9, 59, 59),
             (10, 0, 10),
@@ -163,7 +173,9 @@ def check_director(tmp_path, monkeypatch):
             assert p["WickLight", "POINT_POWER"] > 0
             if sec == 26:
                 assert p["Faery5", "Y_POS"] == pytest.approx(9)
-                assert p["WickLight", "Z_POS"] < 1.5
+                assert ("WickLight", "Z_POS") not in p
+                tilt = p["Tool5", "ROTATION_B"] * math.tau
+                assert p["Tool5", "Z_POS"] - 0.52 * math.cos(tilt) < 1.5
         set_field("Residents", 5)
         state = sample(17, 58, 47)
         assert cell(layout.PORCH) == 1 and state["WickLight", "POINT_POWER"] == 0
@@ -258,10 +270,6 @@ def check_director(tmp_path, monkeypatch):
             pose = tl.camera(minute, second, False, layout.WALK)
             eye = pose[:3]
             forward = [b - a for a, b in zip(eye, pose[3:])]
-            fixtures = [
-                (x, y - w * 0.43 - 1.15, 2.18 + (layout.SHELF if i == 3 else 0))
-                for i, (x, y, w, _) in enumerate(layout.SITES)
-            ]
             visible = [
                 p
                 for p in fixtures
@@ -270,6 +278,37 @@ def check_director(tmp_path, monkeypatch):
             nearest = sorted(visible, key=lambda p: math.dist(p, eye))[:8]
             for i, pos in enumerate(fixtures):
                 assert (state[f"PorchLight{i}", "POINT_POWER"] > 0) == (pos in nearest)
+        # Move an inactive porch to the closest spot, without changing the site table.
+        moved = next(i for i, pos in enumerate(fixtures) if pos not in nearest)
+        move_porch(moved, [a + v / math.hypot(*forward) for a, v in zip(eye, forward)])
+        state = sample(23, minute, second)
+        assert state[f"PorchLight{moved}", "POINT_POWER"] > 0
+        assert sum(state[f"PorchLight{i}", "POINT_POWER"] > 0 for i in range(16)) <= 8
+        move_porch(moved, fixtures[moved])
+
+        # Clear overrides from the earlier motion and planting tests.
+        host.proc.stdin.write("Q\n")
+        set_field("Houses", 16)
+        set_field("Residents", 6)
+        for clock in [(17, 58, 26), (23, 0, 4)]:
+            readings = []
+            for emission in (100, 50, 0, 100):
+                set_field("Emission", emission)
+                state = sample(*clock)
+                readings.append((
+                    cell(ids["SCENE_EMISSION"]),
+                    state["WickLight", "POINT_POWER"],
+                    [state[f"PorchLight{i}", "POINT_POWER"] for i in range(16)],
+                ))
+            assert all(r == readings[0] for r in readings)
+            assert readings[0][1] > 0 and max(readings[0][2]) > 0
+        assert readings[0][1] == pytest.approx(14)
+        assert max(readings[0][2]) == pytest.approx(3.8)
+        set_field("Lantern light", 0)
+        state = sample(23, 0, 4)
+        assert state["WickLight", "POINT_POWER"] == 0
+        assert any(state[f"PorchLight{i}", "POINT_POWER"] for i in range(16))
+        set_field("Lantern light", 1)
         set_field("Window lights", 0)
         state = sample(23, 0, 4)
         assert not any(state[f"PorchLight{i}", "POINT_POWER"] for i in range(16))

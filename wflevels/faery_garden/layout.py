@@ -87,6 +87,13 @@ SITES = [
     (34, 24, 5, 1),
 ]
 SHELF = 8.0
+
+
+def porch_position(i):
+    x, y, width, _ = SITES[i]
+    return x, y - width * 0.43 - 1.15, 2.18 + (SHELF if i == 3 else 0)
+
+
 DRESSES = ["blue", "leaf", "red", "plum", "peach", "gold"]
 WINGS = ["sky", "lime", "blush", "lilac", "ivory", "sun"]
 

@@ -11,7 +11,7 @@ import level_modules
 import verify_cuckoo_village_forth as village
 
 sys.modules.pop("layout_data", None)
-_, _, _, director = level_modules.load("faery_garden", "layout", "timeline", "forth", "director")
+layout, _, _, director = level_modules.load("faery_garden", "layout", "timeline", "forth", "director")
 settings = ROOT / "android/screensaver/src/clocks/assets/faery-garden-settings.json"
 owner = json.loads(settings.read_text())["objects"][0]
 fields = {s["key"]: int(s["id"]) for s in owner["settings"]}
@@ -53,6 +53,10 @@ def sample(tmp):
         return float(host.proc.stdout.readline().split()[-1])
 
     try:
+        # The test host has no level loader. Seed the positions used by the live reads.
+        for i in range(16):
+            for axis, coord in zip("XYZ", layout.porch_position(i)):
+                host.proc.stdin.write(f"A {ix[f'PorchLight{i}']} {ids[axis + '_POS']} {coord}\n")
         setting("Houses", 16)
         setting("Residents", 6)
         for key in ("Lantern light", "Cottage spill", "Window lights"):

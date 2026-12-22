@@ -46,15 +46,16 @@ button:focus-visible{outline:3px solid white;outline-offset:2px}
 </style></head><body>
 <header><div class="wrap"><div class="eyebrow">World Foundry &nbsp; / &nbsp; Investigations</div>
 <h1>Who owns a light?</h1><div class="meta">22 December 2026 &nbsp; · &nbsp; Lighting and mailbox scope &nbsp; · &nbsp; Revision 6671e338a</div>
-<nav><a href="#probe">Garden readings</a><a href="#system-and-actor-describe-different-things">Ownership</a><a href="#six-changes-worth-making">Six changes</a><a href="#implementation-order">Order of work</a><a href="#reproduce-the-measurements">Reproduce</a></nav>
+<nav><a href="#probe">Original readings</a><a href="#system-and-actor-describe-different-things">Ownership</a><a href="#six-changes-worth-making">Six changes</a><a href="#implementation-order">Order of work</a><a href="#reproduce-the-measurements">Reproduce</a></nav>
 </div></header>
 <main class="wrap">
 <p><strong>Keep the mailbox ranges. Change who writes the values.</strong> The engine already gives each light its own power and each mesh its own emission. Færy Garden ties them together again in its director. At night, setting Emission to zero also turns off the light on eight doorsteps.</p>
-<p>The first fix belongs in the garden script. The most important engine fix is to preserve an actor’s live settings when its room reloads. Both are recommendations for review before WATERCOLOR. This investigation changes no engine or level behaviour.</p>
-<h2 id="what-the-garden-actually-does">What the garden actually does</h2>
+<p><strong>Follow-up · Garden script corrected.</strong> The findings below describe the original revision. Changes 1, 2 and 4 are now implemented in the garden. Its director reads the sixteen porch actors’ live positions and uses the clock fade independently of the Emission slider. The lantern prop carries the wick at a local Z offset of −0.52. The beech and engine recommendations remain open.</p>
+<p>The <a href="2026-12-22-lighting-mailboxes/corrected.csv">corrected sweep</a> held the wick at <strong>14</strong> with <strong>eight</strong> porches active at night and <strong>2.9736</strong> with <strong>four</strong> active at dusk throughout 100% → 50% → 0% → 100%. At 23:00:04 the desktop GL local-light captures at <a href="2026-12-22-lighting-mailboxes/local-100.png">100%</a> and <a href="2026-12-22-lighting-mailboxes/local-0.png">0%</a> matched outside the FPS digits. The <a href="../../tests/test_faery_garden.py">regression test</a> also moves an unselected porch into the foreground and checks that the director selects it on the next tick.</p>
+<h2 id="original-behaviour-at-6671e338a">Original behaviour at 6671e338a</h2>
 <p><a href="../howto/lighting/garden.png"><img alt="Færy Garden on desktop GL, with the keeper and the cottage lights" src="../howto/lighting/garden.png" /></a></p>
 <p><em>Færy Garden, desktop GL. This image identifies the scene. The readings below come from the director running in the zForth test host.</em></p>
-<p>The <strong>Emission</strong> slider controls luminous surfaces. <strong>Lantern light</strong> and <strong>Cottage spill</strong> control the pools of light. A useful test is to turn down the luminous surfaces while keeping both pools on. Today that changes all three.</p>
+<p>The <strong>Emission</strong> slider controls luminous surfaces. <strong>Lantern light</strong> and <strong>Cottage spill</strong> control the pools of light. A useful test is to turn down the luminous surfaces while keeping both pools on. The original director changed all three.</p>
 
 <section id="probe" hidden>
 <div class="controls">
@@ -67,7 +68,7 @@ button:focus-visible{outline:3px solid white;outline-offset:2px}
 <button data-pct="0">0%</button></fieldset>
 </div>
 <div class="metrics" aria-live="polite"></div>
-<div class="hint">Measured director writes · Bars compare each value with its 100% reading at the selected time.</div>
+<div class="hint">Original director at 6671e338a · Bars compare each value with its 100% reading at the selected time.</div>
 </section>
 
 
@@ -242,7 +243,7 @@ button:focus-visible{outline:3px solid white;outline-offset:2px}
 <p>Run the <a href="2026-12-22-lighting-mailboxes/probe.py">probe</a> from the repository root with Python and the C/C++ compilers used by the <a href="../../tests/test_faery_garden.py">garden test</a>. It compiles the clock test host in a temporary directory. It reads the garden’s actor map and settings, runs the generated director and records the last power write to each point per tick.</p>
 <pre><code class="language-sh">python3 docs/investigations/2026-12-22-lighting-mailboxes/probe.py
 </code></pre>
-<p>The <a href="2026-12-22-lighting-mailboxes/baseline.csv">baseline CSV</a> includes the return to 100%. Both times reproduced their initial readings. The run used 16 houses, six residents and enabled Window lights, Lantern light and Cottage spill. The test host supplies director defaults for the remaining properties. The readings describe script output before rendering. They establish neither perceived brightness nor a frame-rate change.</p></main>
+<p>The current probe reads the authored porch locations into the test host. Compare its output with the corrected sweep above. To reproduce the original failure, run the probe from revision <code>20543e909</code> with that revision’s director. The <a href="2026-12-22-lighting-mailboxes/baseline.csv">baseline CSV</a> includes the return to 100%. Both times reproduced their initial readings. The run used 16 houses, six residents and enabled Window lights, Lantern light and Cottage spill. The test host supplies director defaults for the remaining properties. The readings describe script output before rendering. They establish neither perceived brightness nor a frame-rate change.</p></main>
 <script>
 const samples=[{"time": "17:58:26", "emission_pct": "100", "scene_multiplier": "0.2124", "cell_593": "21.2400", "wick_power": "2.9736", "active_porches": "4", "max_porch_power": "0.8071"}, {"time": "23:00:04", "emission_pct": "100", "scene_multiplier": "1.0000", "cell_593": "100.0000", "wick_power": "14.0000", "active_porches": "8", "max_porch_power": "3.8000"}, {"time": "17:58:26", "emission_pct": "50", "scene_multiplier": "0.2124", "cell_593": "10.6200", "wick_power": "1.4868", "active_porches": "4", "max_porch_power": "0.4036"}, {"time": "23:00:04", "emission_pct": "50", "scene_multiplier": "1.0000", "cell_593": "50.0000", "wick_power": "7.0000", "active_porches": "8", "max_porch_power": "1.9000"}, {"time": "17:58:26", "emission_pct": "0", "scene_multiplier": "0.2124", "cell_593": "0.0000", "wick_power": "0.0000", "active_porches": "0", "max_porch_power": "0.0000"}, {"time": "23:00:04", "emission_pct": "0", "scene_multiplier": "1.0000", "cell_593": "0.0000", "wick_power": "0.0000", "active_porches": "0", "max_porch_power": "0.0000"}, {"time": "17:58:26", "emission_pct": "100", "scene_multiplier": "0.2124", "cell_593": "21.2400", "wick_power": "2.9736", "active_porches": "4", "max_porch_power": "0.8071"}, {"time": "23:00:04", "emission_pct": "100", "scene_multiplier": "1.0000", "cell_593": "100.0000", "wick_power": "14.0000", "active_porches": "8", "max_porch_power": "3.8000"}];
 const panel=document.querySelector('#probe');
