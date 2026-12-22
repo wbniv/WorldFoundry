@@ -438,6 +438,16 @@ with the current levcomp if you hit it.
 
 ---
 
+## A trigger overlaps a moving actor but its mailbox stays clear
+
+Check the actor reference and inspect both boxes in the same frame. A mesh’s
+average face normal can give the actor a slope plane that rejects contact even
+when the boxes overlap. For an actor whose intended collision is a box, set
+`obj["wf_collision_box_only"] = True` before export. Rebuild and check that
+the actor has no generated slopeA through slopeD fields. Leave genuine ramps
+alone. The [Færy Garden example](howto/blender-volume-colours.md) shows how
+to check a trigger separately from planting helpers.
+
 ## Moving an ActBox has no effect on the Crabs layout
 
 Check these in order before editing the script.

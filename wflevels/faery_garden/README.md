@@ -23,6 +23,30 @@ lotuses, eight yellow narcissi and the W23 Four Knots dahlia and peony ring.
 The original dashes and wreath remain available. Hour flowers controls the
 twelve animated counting flowers. Hour blooms controls decorative meadow plants.
 
+## Camera trigger
+
+Journey and Cottage Walk cut to the collector and gardener at the bench
+during seconds 46–58 of their two-minute trip. Set Residents to at least two
+and enable Flight and Daily activities. Still holds the clock.
+
+The amber `BenchArrival` ActBox in [planting.blend](planting.blend) watches
+`Faery0` and writes global user mailbox 691. The generator reads its bounds
+and trigger fields before replacing the authoring scene. Keep the trigger
+in custom Blender layouts. Scripted planting still reads the trigger from
+the supplied file. The [wireframe HOWTO](../../docs/howto/blender-volume-colours.md)
+shows the shot, field values and planting areas.
+
+After building, run the desktop checks from the repository root.
+
+```sh
+python3 wflevels/faery_garden/capture.py /tmp/faery-bench BenchAway Bench45 Bench46 Bench51 Bench56 Bench58 BenchJourney handoff --engine "$PWD/engine/wf_game"
+```
+
+`BenchAway` checks that the mailbox is clear. At 09:06:45 and 09:06:58
+the collector is present but the tour owns the view. The middle samples
+check the camera push. `BenchJourney` covers the pond tour and `handoff`
+checks the fixed front override.
+
 ## Planting
 
 | Live count | Default | Maximum | Unit | Palette |
@@ -40,8 +64,8 @@ Changing a palette leaves stems, centres, placement and counts unchanged.
 Edit [planting.blend](planting.blend) using the [area placement guide](../../docs/howto/area-placement.md).
 Mint wires mark Include areas and vermilion wires mark Exclude areas.
 Use the families `banks` and `pond`. Either ActBox class works. The build reads
-the Include and Exclude rectangles and circles, then removes the authoring
-scene before exporting the game. Set `FAERY_PLACEMENT=scripted` for the
+the Include and Exclude rectangles and circles as passive planting areas.
+Only the separate bench sensor exports as an active trigger. Set `FAERY_PLACEMENT=scripted` for the
 definitions in [planting.py](planting.py), or supply a Blender file path
 accessible to the build.
 

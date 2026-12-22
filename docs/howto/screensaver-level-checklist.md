@@ -12,6 +12,10 @@ point, not a completed release audit of the Aquarium roster.
 
 ## Design and authoring
 
+- [ ] Check [Blender volume colours](blender-volume-colours.md) with objects
+      deselected. Confirm that helpers disappear from renders and that each
+      camera trigger fires only for the intended actor and shot.
+
 - [ ] For [distributed groups](area-placement.md), identify the editable
       source, build dependencies and playback mode. Show Include and Exclude
       areas on the map. Move one area, rebuild and verify the intended group

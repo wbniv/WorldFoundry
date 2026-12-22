@@ -888,6 +888,9 @@ uses for physics / triggers / messaging but draws nothing.
 
 #### Blender volume colours
 
+See the [illustrated wireframe HOWTO](howto/blender-volume-colours.md)
+for the palette rationale, overlapping boundaries and Færy Garden examples.
+
 Keep non-rendering helpers editable without obscuring the scene. Use wire display
 and disable **Show in Renders**. Object colours let several volumes share a mesh
 without adding transparent materials or changing the exported artwork.

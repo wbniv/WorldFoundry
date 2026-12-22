@@ -101,6 +101,8 @@ Guideline: let the tour reveal several districts with something happening in eac
 
 **Guideline.** Start with the [area placement guide](area-placement.md).
 Show the placement areas on the overhead map alongside the camera path.
+Use the [Blender wireframe palette](blender-volume-colours.md) to distinguish
+planting areas, exclusions and active triggers.
 A rectangular bed and circular grove can each include groups. A path or
 tree trunk can exclude them. Reserve door approaches, clock markers and
 performer routes before filling the remaining space.

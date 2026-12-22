@@ -9,6 +9,17 @@ with the shared `task md` renderer; keep executable IFF source examples as code.
 In plain-text mathematical notation, use `_` for subscripts and `^` for
 superscripts, as in TeX: `T_half` and `x^2`.
 
+# Colour swatches in documentation
+
+Will's standing preference (2026-12-22) is to show a visible colour swatch
+beside every colour value in human-readable documentation, tables, diagrams
+and reports. This includes hex, RGB(A), linear RGB, HSL, HSV/HSB, LSV,
+CMYK, Lab, OKLCH and other colour formats. Keep the original value and
+colour space readable. Use the corresponding sRGB preview, label approximate
+conversions and show transparency over a checkerboard. For executable code
+and raw data, put matching swatches in an adjacent legend. Verify the
+swatches in the rendered output.
+
 # Blender and runtime visual fidelity
 
 Will's standing preference (2026-12-22) is that what artists see in Blender

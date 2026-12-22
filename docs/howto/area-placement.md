@@ -5,7 +5,7 @@
 In **Wireframe → Color → Object**, mint outlines mark Include areas and
 vermilion outlines mark Exclude areas in both Crabs and [Færy Garden](../../wflevels/faery_garden/planting.blend).
 The build reads `placement_operation` on either ActBox class. After changing
-that property, [refresh the wire colours](../level-building.md#blender-volume-colours)
+that property, [refresh the wire colours](blender-volume-colours.md#set-up-a-new-scene)
 before saving. These editor colours are independent of the in-game scatter preview.
 
 ## Choose an authoring workflow

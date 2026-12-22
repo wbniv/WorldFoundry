@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="450" viewBox="0 0 1000 450" role="img" aria-labelledby="title desc">
+<title id="title">Færy Garden · planting volumes</title>
+<desc id="desc">Left, all 46 saved planting areas from above. Right, the pond volumes and two overlapping bank exclusions shown in isolation.</desc>
+<rect width="1000" height="450" rx="16" fill="#18212d"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#f5f7ff">
+<text x="28" y="39" font-size="21" font-weight="bold">01   Saved planting volumes</text>
+<text x="620" y="39" font-size="21" font-weight="bold">02   Selected objects</text>
+<path d="M590 24V426" stroke="#536272"/>
+<g fill="none" stroke-width="2">
+<circle cx="194.15" cy="189.90" r="19.64" stroke="#FF6142"><title>banks Exclude 00</title></circle>
+<circle cx="291.15" cy="131.70" r="19.64" stroke="#FF6142"><title>banks Exclude 01</title></circle>
+<circle cx="383.30" cy="175.35" r="22.55" stroke="#FF6142"><title>banks Exclude 02</title></circle>
+<circle cx="325.10" cy="92.90" r="19.64" stroke="#FF6142"><title>banks Exclude 03</title></circle>
+<circle cx="199.00" cy="102.60" r="25.46" stroke="#FF6142"><title>banks Exclude 04</title></circle>
+<circle cx="417.25" cy="112.30" r="22.55" stroke="#FF6142"><title>banks Exclude 05</title></circle>
+<circle cx="155.35" cy="155.95" r="19.64" stroke="#FF6142"><title>banks Exclude 06</title></circle>
+<circle cx="426.95" cy="199.60" r="19.64" stroke="#FF6142"><title>banks Exclude 07</title></circle>
+<circle cx="135.95" cy="209.30" r="19.64" stroke="#FF6142"><title>banks Exclude 08</title></circle>
+<circle cx="465.75" cy="155.95" r="19.64" stroke="#FF6142"><title>banks Exclude 09</title></circle>
+<circle cx="150.50" cy="102.60" r="19.64" stroke="#FF6142"><title>banks Exclude 10</title></circle>
+<circle cx="470.60" cy="209.30" r="19.64" stroke="#FF6142"><title>banks Exclude 11</title></circle>
+<circle cx="92.30" cy="151.10" r="22.55" stroke="#FF6142"><title>banks Exclude 12</title></circle>
+<circle cx="494.85" cy="107.45" r="19.64" stroke="#FF6142"><title>banks Exclude 13</title></circle>
+<circle cx="87.45" cy="204.45" r="19.64" stroke="#FF6142"><title>banks Exclude 14</title></circle>
+<circle cx="460.90" cy="102.60" r="16.73" stroke="#FF6142"><title>banks Exclude 15</title></circle>
+<circle cx="194.15" cy="211.14" r="8.49" stroke="#FF6142"><title>banks Exclude 16</title></circle>
+<circle cx="291.15" cy="152.94" r="8.49" stroke="#FF6142"><title>banks Exclude 17</title></circle>
+<circle cx="383.30" cy="198.68" r="8.49" stroke="#FF6142"><title>banks Exclude 18</title></circle>
+<circle cx="325.10" cy="114.14" r="8.49" stroke="#FF6142"><title>banks Exclude 19</title></circle>
+<circle cx="199.00" cy="128.01" r="8.49" stroke="#FF6142"><title>banks Exclude 20</title></circle>
+<circle cx="417.25" cy="135.63" r="8.49" stroke="#FF6142"><title>banks Exclude 21</title></circle>
+<circle cx="155.35" cy="177.19" r="8.49" stroke="#FF6142"><title>banks Exclude 22</title></circle>
+<circle cx="426.95" cy="220.84" r="8.49" stroke="#FF6142"><title>banks Exclude 23</title></circle>
+<circle cx="135.95" cy="230.54" r="8.49" stroke="#FF6142"><title>banks Exclude 24</title></circle>
+<circle cx="465.75" cy="177.19" r="8.49" stroke="#FF6142"><title>banks Exclude 25</title></circle>
+<circle cx="150.50" cy="123.84" r="8.49" stroke="#FF6142"><title>banks Exclude 26</title></circle>
+<circle cx="470.60" cy="230.54" r="8.49" stroke="#FF6142"><title>banks Exclude 27</title></circle>
+<circle cx="92.30" cy="174.43" r="8.49" stroke="#FF6142"><title>banks Exclude 28</title></circle>
+<circle cx="494.85" cy="128.69" r="8.49" stroke="#FF6142"><title>banks Exclude 29</title></circle>
+<circle cx="87.45" cy="225.69" r="8.49" stroke="#FF6142"><title>banks Exclude 30</title></circle>
+<circle cx="460.90" cy="121.76" r="8.49" stroke="#FF6142"><title>banks Exclude 31</title></circle>
+<circle cx="247.50" cy="165.65" r="38.80" stroke="#FF6142"><title>banks Exclude 32</title></circle>
+<circle cx="286.30" cy="243.25" r="14.55" stroke="#FF6142"><title>banks Exclude 33</title></circle>
+<circle cx="329.95" cy="126.85" r="48.50" stroke="#FF6142"><title>banks Exclude 34</title></circle>
+<circle cx="241.68" cy="262.65" r="11.40" stroke="#FF6142"><title>banks Exclude 35</title></circle>
+<circle cx="257.20" cy="248.10" r="5.82" stroke="#FF6142"><title>banks Exclude 36</title></circle>
+<circle cx="271.75" cy="209.30" r="6.30" stroke="#FF6142"><title>banks Exclude 37</title></circle>
+<circle cx="296.00" cy="209.30" r="6.30" stroke="#FF6142"><title>banks Exclude 38</title></circle>
+<circle cx="376.02" cy="250.53" r="12.12" stroke="#FF6142"><title>banks Exclude 39</title></circle>
+<circle cx="218.40" cy="214.15" r="9.70" stroke="#FF6142"><title>banks Exclude 40</title></circle>
+<circle cx="368.75" cy="194.75" r="8.73" stroke="#FF6142"><title>banks Exclude 41</title></circle>
+<rect x="31.68" y="85.62" width="266.75" height="266.75" stroke="#45F1AA"><title>banks Include 00</title></rect>
+<rect x="371.18" y="85.62" width="189.15" height="266.75" stroke="#45F1AA"><title>banks Include 01</title></rect>
+<circle cx="310.55" cy="262.65" r="4.85" stroke="#FF6142"><title>pond Exclude 00</title></circle>
+
+<rect x="298.43" y="248.10" width="53.35" height="52.38" stroke="#45F1AA"><title>pond Include 00</title></rect>
+<rect x="627" y="80" width="143" height="140.4" stroke="#45F1AA"/>
+<circle cx="659.5" cy="119" r="13" stroke="#FF6142"/>
+<circle cx="684" cy="312" r="52.65" stroke="#FF6142"/>
+<circle cx="684" cy="368.94" r="22.75" stroke="#FF6142"/>
+<path d="M659.5 119H785M736.65 312H785M706.75 368.94H785" stroke="#a7b6c4" stroke-width="1"/>
+</g>
+<g font-size="16">
+<text x="306" y="328">Pond</text>
+<text x="28" y="392" fill="#45F1AA">3 Include rectangles</text>
+<text x="261" y="392" fill="#FF6142">43 Exclude circles</text>
+<text x="28" y="421">Two bank areas and one pond area · top view</text>
+<text x="796" y="86" fill="#45F1AA">pond Include 00</text>
+<text x="796" y="124" fill="#FF6142">pond Exclude 00</text>
+<text x="796" y="317" fill="#FF6142">banks Exclude 00</text>
+<text x="796" y="374" fill="#FF6142">banks Exclude 16</text>
+</g></g></svg>
