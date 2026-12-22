@@ -249,7 +249,12 @@ for label in labels:
             "100 780 bb!",
         )
         assert "100 780 bb!" in s
-    changes = []
+    # Earlier studies used a single ground mesh and explicitly controlled
+    # the whole-draw GL light-rejection test. Pin both for those replays.
+    changes = [
+        ("Adaptive winter ground", 1, 0, "1", "0"),
+        ("Skip unreachable lights", 1, 0, "1", "0"),
+    ]
     if args.passes and label in ("Color", "Direct", "Raw"):
         changes.append(("Bloom", 1, 0, "1", "0"))
     if (args.switches or args.passes) and variants[label]:

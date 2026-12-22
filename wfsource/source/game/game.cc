@@ -684,6 +684,9 @@ WFGame::StepFrame(bool do_swap, Scalar* out_dt)
 		return FrameResult::Suspended;
 	}
 
+    using wf_profile::Pacing;
+    auto& pacing = wf_profile::pacing();
+    pacing.begin();
 	_frameRate.BeginFrame(FrameRateSampler::Clock::now(), HALLifecycleGeneration());
 #ifdef WF_RUNTIME_DIAGNOSTICS
 	DebugServer_DiagnosticBegin(false, "game");
@@ -732,15 +735,48 @@ WFGame::StepFrame(bool do_swap, Scalar* out_dt)
     if(settings.gesture(buttons,_deltaTime.AsFloat())&&planted::state().active){auto& mb=_curLevel->GetMailboxes();mb.WriteMailbox(625,Scalar::one-mb.ReadMailbox(625));}
     propertyui::inputHost(buttons);
 
+    pacing.mark(Pacing::UpdateStart);
 	if ( !DebugServer_IsPaused() && !settingsPausedAtFrameStart && !settings.modal && !settings.waitingForRelease() ) {
 #ifdef WF_RUNTIME_DIAGNOSTICS
 		DebugServer_DiagnosticSimulation();
 #endif
 		_curLevel->update(_deltaTime);
 	}
+    pacing.mark(Pacing::UpdateEnd);
+    if (pacing.active && _curLevel->HasSceneLighting()) {
+        // Only the scratch Beech descriptor has this live field. Its cycle
+        // shares the wall-second boundaries used by the measurement script.
+        if (auto* settings = _curLevel->Properties().schema("BeechSettings")) {
+            for (const auto& field : settings->fields) {
+                if (!field.stored()) continue;
+                if (field.key == "GPU workload") {
+                    if (const auto* value = settings->get(field.id)) {
+                        auto& boxes = _curLevel->GetMailboxes();
+                        pacing.workload.select(std::atoi(value->c_str()),
+                            boxes.ReadMailbox(EMAILBOX_WALL_MINUTE).WholePart() * 60 +
+                            boxes.ReadMailbox(EMAILBOX_WALL_SECOND).WholePart());
+                    }
+                    break;
+                }
+                if (field.key != "Window clear") continue;
+                if (const auto* value = settings->get(field.id)) {
+                    const int mode = std::atoi(value->c_str());
+                    pacing.window.measure = true;
+                    pacing.window.defer = mode == 1 || (mode == 2 &&
+                        (_curLevel->GetMailboxes().ReadMailbox(EMAILBOX_WALL_SECOND).WholePart() / 15) % 2);
+                }
+                break;
+            }
+        }
+    }
 	if (firstFrame) wfloading::progress(WFLoadingStage::FirstFrame, 200, 1000);
 	RendererBackendGet().SetMipmappingEnabled(wfglobals::mipmappingEnabled());
-    const auto meshes = wfglobals::meshSettings();
+    auto meshes = wfglobals::meshSettings();
+    if (pacing.active && meshes.profileCycle) {
+        const int phase = _curLevel->GetMailboxes().ReadMailbox(EMAILBOX_WALL_SECOND).WholePart() / 15;
+        meshes.cull = (phase & 1) != 0;
+        meshes.batch = (phase & 2) != 0;
+    }
     RendererBackendGet().SetStaticOptions(meshes.cull, meshes.batch, meshes.hasBatchControl);
 	DBSTREAM2( cflow << "WFGame::update: render scene" << std::endl; )
 
@@ -749,7 +785,9 @@ WFGame::StepFrame(bool do_swap, Scalar* out_dt)
 	{
 		_display->RenderBegin();
 		if (firstFrame) wfloading::progress(WFLoadingStage::FirstFrame, 250, 1000);
+        pacing.mark(Pacing::SceneStart);
 		_curLevel->RenderScene();
+        pacing.mark(Pacing::SceneEnd);
 		if (firstFrame) wfloading::progress(WFLoadingStage::FirstFrame, 900, 1000);
 		RestApi_RenderBoxes();
         int textWidth=0,textHeight=0;_display->GetSurfaceSize(textWidth,textHeight);
@@ -875,12 +913,14 @@ WFGame::StepFrame(bool do_swap, Scalar* out_dt)
 			}
 		}
 #endif
+    pacing.mark(Pacing::FlipStart);
 	if (!do_swap)
 		_deltaTime = _display->MeasureDelta();
 	else if (rendered)
 		_deltaTime = _display->PageFlip();
 	else
 		_deltaTime = _display->SkipFrame();
+    pacing.finish(rendered && do_swap);
 
 	if (HALIsSuspended())
 		_frameRate.Reset();

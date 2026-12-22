@@ -2,6 +2,8 @@
 #define WF_RUNTIME_PROFILE_HP
 // Opt-in main-thread CPU section profiling. Presentation is measured separately
 // by SurfaceFlinger; this uses thread CPU time so EGL waits are not CPU work.
+#include "render_profile.hp"
+#include "pacing_profile.hp"
 #include <array>
 #include <algorithm>
 #include <chrono>
@@ -49,6 +51,7 @@ enum Counter { LevelObjects, RenderActors, Draws, Triangles, ActorMailboxWrites,
     StaticGpuVertexBytes, StaticGpuIndexBytes, MatteDraws, FrustumMeshes, FrustumFaces, BatchedMeshes, CounterCount };
 struct State {
     bool enabled = false;
+    RenderProfiler render;
     std::array<double,Count> frame{};
     std::array<double,Count> started{};
     std::vector<std::array<double,Count>> frames;
@@ -74,13 +77,45 @@ inline double cpu_ms() {
 }
 inline bool enabled() { return state().enabled; }
 inline void enable() { state().enabled=true; state().last=std::chrono::steady_clock::now(); }
+inline void enableRender() { enable(); state().render.enabled = true; }
 inline void enableFresh() { auto& s=state(); s.frame.fill(0); s.started.fill(0); s.frames.clear(); s.counters.fill(0); s.totals.fill(0); s.maxima.fill(0); s.pending=false; enable(); }
+// Restore the previous section even when a draw returns early.
+class RenderScope {
+    Part previous;
+    bool active;
+public:
+    explicit RenderScope(Part part) : previous(state().render.part), active(state().render.sampling) {
+        if (active) state().render.switchTo(part, cpu_ms());
+    }
+    ~RenderScope() { if (active) state().render.switchTo(previous, cpu_ms()); }
+    RenderScope(const RenderScope&) = delete;
+    RenderScope& operator=(const RenderScope&) = delete;
+};
 inline void fold_frame();
 inline void begin_frame() { if(state().enabled) { fold_frame(); state().frame.fill(0); state().counters.fill(0); } }
 inline void count(int k,unsigned long n=1) { if(state().enabled && k>=0 && k<CounterCount) state().counters[k]+=n; }
 inline void begin(int k) { if(state().enabled && k>=0 && k<Count) state().started[k]=cpu_ms(); }
 inline void end(int k) { if(state().enabled && k>=0 && k<Count) state().frame[k]+=cpu_ms()-state().started[k]; }
 struct Scope { int k; explicit Scope(int section):k(section){begin(k);} ~Scope(){end(k);} };
+inline void beginRender() {
+    auto& s = state();
+    if (!s.enabled) return;
+    // A paused level may render again without begin_frame().
+    if (s.pending) {
+        fold_frame();
+        s.frame.fill(0);
+        s.counters.fill(0);
+    }
+    s.started[Render] = cpu_ms();
+    s.render.start(s.started[Render]);
+}
+inline void endRender() {
+    auto& s = state();
+    if (!s.enabled) return;
+    const double now = cpu_ms();
+    s.frame[Render] = now - s.started[Render];
+    s.render.finish(now, s.frame[Render]);
+}
 // Closes the frame's sections. Its counters are folded later, by fold_frame,
 // so a count that arrives before the next frame begins (the backend's final
 // flush) belongs to this frame. When no begin_frame came between (the level is
@@ -120,6 +155,10 @@ inline void fold_frame() {
     // max= is the largest single-frame value in the window (appended after
     // mean=, so existing `frames=N mean=X` parsers are unaffected).
     for(int k=0;k<CounterCount;k++) fprintf(stderr,"frame-count: %s frames=%zu mean=%.3f max=%lu\n",counterNames[k],s.frames.size(),double(s.totals[k])/s.frames.size(),s.maxima[k]);
+    if (s.render.enabled) {
+        s.render.window.report();
+        s.render.window = RenderSamples{};
+    }
     s.totals.fill(0); s.maxima.fill(0); s.frames.clear(); s.last=now;
 }
 }

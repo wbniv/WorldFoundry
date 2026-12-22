@@ -86,6 +86,8 @@ def test_reset_values_match_the_exported_beech_settings():
         re.findall(r"""\{ 'I32' \{ 'NAME' "([^"]+)" \} \{ 'DATA' (-?\d+)l \}""", actor)
     )
     defaults = {s["key"]: s["value"] for s in owner["settings"] if "value" in s}
+    assert defaults["Skip unreachable lights"] == "true"
+    assert defaults["Adaptive winter ground"] == "true"
     expected = {"Scene resolution": "1", "Bloom intensity": "45", "Bloom radius": "34"}
     assert {k: fields[k] for k in expected} == expected
     assert {k: defaults[k] for k in expected} == expected
@@ -99,6 +101,42 @@ def test_reset_values_match_the_exported_beech_settings():
     descriptor = schema[:80] + schema[inherited:]
     standalone = LEVEL.parent / "gnome_cuckoo_village-standalone.iff"
     assert descriptor in standalone.read_bytes()
+
+
+def test_adaptive_winter_ground_matches_original_transform_and_cutaway():
+    # One transform keeps shared edges identical through camera projection.
+    actors = (LEVEL / "gnome_cuckoo_village.lev").read_text().split("{ 'OBJ'")[1:]
+    objects = {re.search(r"""'NAME' "([^"]+)" """, a)[1]: a for a in actors}
+    indices = json.loads((LEVEL / "actor-map.json").read_text())["indices"]
+
+    def gate(actor):
+        return int(re.search(r'''"Visibility Mailbox" } { 'DATA' (\d+)l''', actor)[1])
+
+    def vector(actor, name):
+        line = next(line for line in actor.splitlines() if f'"{name}"' in line)
+        return [float(v) for v in re.findall(r"(-?\d+\.\d+)\(1\.15\.16\)", line)]
+
+    original, = (a for a in actors if '"Visibility Mailbox"' in a and gate(a) == 790)
+    pivot = vector(original, "Position")
+    xs = [-300, -4, 6, 16, 300]
+    ys = [-200, -13, -3, 7, 200]
+    for i in range(4):
+        for j in range(4):
+            name = f"Tile1{i}{j}"
+            tile = objects[name]
+            assert actors[indices[name] - 1] == tile
+            assert gate(tile) == 791
+            assert vector(tile, "Position") == pivot
+            x0, y0, z0, x1, y1, z1 = vector(tile, "Global Bounding Box")
+            assert [x0, y0, x1, y1] == [xs[i], ys[j], xs[i+1], ys[j+1]]
+            assert math.isclose(z0 + pivot[2], -.89, abs_tol=1e-5)
+            assert math.isclose(z1 + pivot[2], -.01, abs_tol=1e-5)
+    assert gate(objects["SnowDecor"]) == 791
+    assert vector(objects["SnowDecor"], "Position") == pivot
+    assert sum(gate(a) == 791 for a in actors if '"Visibility Mailbox"' in a) == 17
+    script = objects["Director"]
+    assert "710 bb@ 791 bb@ - 790 bb!" in script
+    assert "bb-setting * 791 bb!" in script
 
 
 def test_beech_mip_sources(tmp_path):

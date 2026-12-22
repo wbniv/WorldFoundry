@@ -25,6 +25,7 @@
 //============================================================================
 // included from gfx/rendobj3
 
+#include <game/runtime_profile.hp>
 #include <cpplib/stdstrm.hp>
 #include <math/vector3.hp>
 #include <math/matrix34.hp>
@@ -50,6 +51,7 @@ RendererVariables globalRendererVariables;
 void
 RenderObject3D::Render(ViewPort& vp,const Matrix34& position)
 {
+    wf_profile::RenderScope transform(wf_profile::Part::Transform);
 	globalRendererVariables.viewPort = &vp;
 //	cout << "RenderObject3D::Render: " << std::endl;
 
@@ -78,6 +80,7 @@ RenderObject3D::Render(ViewPort& vp,const Matrix34& position)
 void
 RenderObject3D::StreamFaces(int firstFace, int endFace)
 {
+    wf_profile::RenderScope stream(wf_profile::Part::Stream);
 	Primitive* primitive  = _primList[0] + firstFace;
 	pRenderObj3DFunc renderer;
 

@@ -172,12 +172,18 @@ def test_frame_profile_line_goes_before_the_level_and_no_flavor_ships_it():
     silently ran without the profile and no frame-profile lines reached wf.log. The host now passes a `--frame-profile` line through,
     as the first flag (the level index, a positional argument, stays last); no shipped flavor may carry it."""
     source = HOST.read_text()
-    block = source[source.index('char frameProfile[] = "--frame-profile";'):source.index('__argc = argc;')]
+    block = source[source.index('char basicProfile[] = "--frame-profile";'):source.index('__argc = argc;')]
+    assert 'char renderProfile[] = "--render-profile";' in block
+    assert 'char pacingProfile[] = "--pacing-profile";' in block
+    assert 'vramOverride(pacingProfile' in block and 'frameProfile = pacingProfile;' in block
+    assert 'vramOverride(renderProfile' in block and '? renderProfile : basicProfile' in block
     assert 'vramOverride(frameProfile' in block, 'the host does not look for --frame-profile in wf_args.txt'
     assert 'argv[1] = frameProfile;' in block and 'argv[++argc] = nullptr;' in block
     argv_decl = re.search(r'char\* argv\[\] = \{([^}]*)\};', source).group(1)
     assert argv_decl.replace(' ', '').endswith('nullptr,nullptr,nullptr'), 'argv needs slots for both profile flags and terminator'
     assert 'vramOverride("--scene-size="' in block and 'argv[1] = sceneSize;' in block
     for args in sorted((ROOT / 'android/screensaver/src').glob('*/assets/wf_args.txt')):
+        assert '--pacing-profile' not in args.read_text(), f'{args} ships --pacing-profile'
+        assert '--render-profile' not in args.read_text(), f'{args} ships --render-profile'
         assert '--frame-profile' not in args.read_text(), f'{args} ships --frame-profile'
         assert '--scene-size=' not in args.read_text(), f'{args} ships --scene-size'

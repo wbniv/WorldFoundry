@@ -2,6 +2,7 @@
 struct SceneLighting
 {
     RBLighting settings;
+    LightingTimers timers;
     GLuint surface = 0, depth = 0, color = 0, emission = 0, pass = 0, vao = 0;
     // An extra view of the emission texture. Its last reader is the bloom
     // downsample, so the composite can reuse it without another colour buffer.
@@ -11,6 +12,11 @@ struct SceneLighting
     int w = 0, h = 0, levels = 0;
     GLint viewport[4] = {}, previous = 0;
     bool active = false, failed = false, reduced = false;
+    // Only the diagnostic OAD extends the live Lighting view beyond 0..3.
+    enum { ColorOnly = 4, Direct = 5 };
+    int profileView = -1;
+    float lastIntensity = -1.f;
+    bool singleOutput = false;
 
     static GLuint link(const char* vertex, const char* fragment)
     {
@@ -26,6 +32,7 @@ struct SceneLighting
 
     void release()
     {
+        timers.release();
         glDeleteTextures(4, blur);
         glDeleteFramebuffers(4, target);
         glDeleteTextures(1, &color);
@@ -35,6 +42,7 @@ struct SceneLighting
         glDeleteFramebuffers(1, &composite);
         composite = 0;
         surface = depth = color = emission = 0;
+        singleOutput = false;
         for (int i=0; i<4; ++i) blur[i] = target[i] = 0;
         w = h = levels = 0;
     }
@@ -136,6 +144,22 @@ void main(){
         glGetIntegerv(GL_DRAW_FRAMEBUFFER_BINDING,&previous);
         if (viewport[2]<=0 || viewport[3]<=0) return;
         settings=fx;
+        const int view = wf_profile::enabled() && fx.divisor == 1 ? fx.debug : 0;
+        if (wf_profile::enabled() && (profileView != view || settings.intensity != lastIntensity)) {
+            std::fprintf(stderr,"lighting-profile: view=%d size=%dx%d bloom=%d\n",
+                         view,viewport[2],viewport[3],view < ColorOnly && (fx.intensity > 0 || view == 2));
+            lastIntensity = settings.intensity;
+        }
+        profileView = view;
+        if (view == Direct) {
+            // Keep the scene shader and lighting. The window has no second
+            // output and receives raw linear colour without the resolve.
+            glDepthMask(GL_TRUE);
+            glClear(GL_COLOR_BUFFER_BIT|GL_DEPTH_BUFFER_BIT);
+            active = true;
+            return;
+        }
+        if (view == ColorOnly) settings.intensity = 0;
         int n=std::max(1,std::min(4,fx.levels));
         // Tile-based GPUs pay for every off-screen pixel twice. Keep UI and
         // the final composite at the surface size, and scale the scene only.
@@ -170,12 +194,21 @@ void main(){
             if (failed) return;
             std::fprintf(stderr,"Scene lighting %dx%d, %d levels\n",w,h,n);
         }
+        timers.begin();
+        auto& window = wf_profile::pacing().window;
+        if (window.pending && !compact && !fx.debug) window.claimed = true;
+        else if (window.pending) window.clear();
         glBindFramebuffer(GL_DRAW_FRAMEBUFFER,surface);
+        if (singleOutput != (view == ColorOnly)) {
+            singleOutput = view == ColorOnly;
+            const GLenum outputs[] = {GL_COLOR_ATTACHMENT0, GL_COLOR_ATTACHMENT1};
+            glDrawBuffers(singleOutput ? 1 : 2, outputs);
+        }
         glViewport(0,0,w,h);
         glDepthMask(GL_TRUE);
         glClear(GL_COLOR_BUFFER_BIT|GL_DEPTH_BUFFER_BIT);
         const GLfloat zero[4]={};
-        glClearBufferfv(GL_COLOR,1,zero);
+        if (!singleOutput) glClearBufferfv(GL_COLOR,1,zero);
         active=true;
     }
 
@@ -183,6 +216,8 @@ void main(){
     {
         if (!active) return;
         active=false;
+        if (profileView == Direct) return;
+        wf_profile::RenderScope resolveProfile(wf_profile::Part::Composite);
         bool z=glIsEnabled(GL_DEPTH_TEST), cull=glIsEnabled(GL_CULL_FACE);
         bool blend=glIsEnabled(GL_BLEND), clip=glIsEnabled(GL_SCISSOR_TEST);
         GLint oldVao, oldProg, oldUnit, oldTex[5];
@@ -199,20 +234,35 @@ void main(){
         glUniform4f(u("filterParams"),settings.threshold,settings.knee*settings.threshold,settings.radius*(reduced ? .55f : 1.f),0);
         glUniform1i(u("src"),0);
         const bool filter=settings.intensity>0 || settings.debug==2;
-        for(int i=0;filter && i<levels;++i) {
-            glBindFramebuffer(GL_DRAW_FRAMEBUFFER,target[i]);
-            glViewport(0,0,std::max(1,w>>(i+1)),std::max(1,h>>(i+1)));
-            glBindTexture(GL_TEXTURE_2D,i ? blur[i-1] : settings.sceneBloom ? color : emission);
-            glUniform1i(u("stage"),i);
-            glDrawArrays(GL_TRIANGLES,0,3);
+        if (filter) {
+            wf_profile::RenderScope blurProfile(wf_profile::Part::Bloom);
+            timers.blur();
+            for(int i=0;i<levels;++i) {
+                glBindFramebuffer(GL_DRAW_FRAMEBUFFER,target[i]);
+                glViewport(0,0,std::max(1,w>>(i+1)),std::max(1,h>>(i+1)));
+                glBindTexture(GL_TEXTURE_2D,i ? blur[i-1] : settings.sceneBloom ? color : emission);
+                glUniform1i(u("stage"),i);
+                glDrawArrays(GL_TRIANGLES,0,3);
+            }
         }
+        timers.composite();
+        auto& window = wf_profile::pacing().window;
         const bool scale = canScale && composite;
         if (scale) {
             glBindFramebuffer(GL_DRAW_FRAMEBUFFER,composite);
             glViewport(0,0,w,h);
         } else {
+            GLboolean mask = GL_TRUE;
+            if (window.measure) glGetBooleanv(GL_DEPTH_WRITEMASK, &mask);
+            window.begin();
             glBindFramebuffer(GL_DRAW_FRAMEBUFFER,previous);
+            window.end(wf_profile::Pacing::Window::Bind);
             glViewport(viewport[0],viewport[1],viewport[2],viewport[3]);
+            if (window.claimed) {
+                if (!mask) glDepthMask(GL_TRUE);
+                window.clear();
+                if (!mask) glDepthMask(GL_FALSE);
+            }
         }
         const char* names[]={"tight","mediumBlur","broad","wide"};
         glBindTexture(GL_TEXTURE_2D,settings.debug==1 ? emission : color);
@@ -226,7 +276,9 @@ void main(){
         glUniform1i(u("debugView"),settings.debug);
         float weight=settings.conserve ? std::min(1.f,settings.intensity) : settings.intensity;
         glUniform3f(u("combine"),weight,settings.exposure,settings.conserve ? weight : 0);
+        window.begin();
         glDrawArrays(GL_TRIANGLES,0,3);
+        window.end(wf_profile::Pacing::Window::Draw);
         if (scale) {
             GLint read;
             glGetIntegerv(GL_READ_FRAMEBUFFER_BINDING,&read);
@@ -238,6 +290,7 @@ void main(){
             glBindFramebuffer(GL_READ_FRAMEBUFFER,read);
             glViewport(viewport[0],viewport[1],viewport[2],viewport[3]);
         }
+        timers.finish();
         for(int i=0;i<5;++i) {
             glActiveTexture(GL_TEXTURE0+i);
             glBindTexture(GL_TEXTURE_2D,oldTex[i]);

@@ -19,6 +19,9 @@ struct MeshSettings {
     bool cull = false;
     bool batch = false;
     bool hasBatchControl = false;
+    bool profileCycle = false;
+    bool skipUnreachable = false;
+    bool compareLightVisibility = false;
 };
 MeshSettings meshSettings();
 }

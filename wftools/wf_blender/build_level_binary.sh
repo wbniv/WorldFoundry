@@ -42,7 +42,9 @@ LEVEL_DIR="${WF_LEVEL_DIR:-$REPO/wflevels/$LEVEL}"
 [[ "$LEVEL_DIR" = /* ]] || LEVEL_DIR="$REPO/$LEVEL_DIR"
 LEVEL_DIR="$(cd "$LEVEL_DIR" && pwd)"
 OUT_DIR="${WF_LEVEL_OUT_DIR:-$REPO/wflevels}"
-OAD_DIR="$REPO/wfsource/source/oas"
+# Diagnostic builds may supply an isolated copy of the settings descriptors.
+OAD_DIR="${WF_OAD_DIR:-$REPO/wfsource/source/oas}"
+OAD_DIR="$(cd "$OAD_DIR" && pwd)"
 OBJECTS_LC="$OAD_DIR/objects.lc"
 
 IFFCOMP="$REPO/wftools/iffcomp-rs/target/release/iffcomp"

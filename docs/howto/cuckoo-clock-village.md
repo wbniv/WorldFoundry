@@ -211,6 +211,8 @@ For heavily minified textures, check whether the level actually builds mip asset
 
 Mipmaps do not provide geometry LOD. Record whether distance-based mesh variants actually exist for the level; do not assume they are enabled. If variants are proposed, compare close and distant views for popping and visual loss, and measure the independently switchable feature with the same camera and settings. An engine change requires separate permission.
 
+**Plan ground cuts with the lights.** On the overhead map, draw the reach of lanterns, doorways and hearths along their paths. Where a small pool of light touches a large surface, try smaller independent meshes along that path. Keep distant ground coarse. Under the Beech gained 2.06 FPS on Cast1 with a fixed adaptive grid and local lighting preserved. See [how to place and test the cuts](../level-building.md#subdivide-large-surfaces-around-local-lights).
+
 For scenery changes, compare original and optimized geometry from both the Still view and the Journey, including close views. Verify that a reduction in hidden faces preserves the visible cliff profile, stone scale, paths, building foundations and walker clearance; measure the device memory cost of keeping both versions available for live comparison.
 
 ## Artist research and catalogue
@@ -366,6 +368,7 @@ Check the [last sector of the level](../level-design-troubleshooting.md#lvl-sect
 - [ ] The About sheet shows the name, version (equal to `VERSION`) and concept thumbnail on TV and phone; selecting it opens the full original artwork, fitted without cropping, and Back returns to About.
 - [ ] The source artwork and About exporter are build dependencies; the rebuilt level contains both the thumbnail and the original image. Verify source dimensions and pixels, including for artwork that is not 16:9.
 - [ ] Every independently measured effect has a live setting, and the cast1 comparisons followed the pack HOWTO's procedure.
+- [ ] For subdivided surfaces, check seams, texture continuity and light transitions on the camera route. Compare against the original surface with the same lights and resolution on Cast1.
 - [ ] For each luminous prop, check the visible surface, halo and nearby light independently. Test covered and uncovered views, dusk, midnight and minimum and maximum house counts. Check the fixture budget and record FPS for each live comparison with the camera held.
 - [ ] The day, night and sky come from the shared module and builder: `timeline.py` (or the director) imports `day_night.py`, the generator calls `sky_dome.build`, and nothing re-implements `daylight`, `warmth`, `sky`, `light_writes` or `window_lit`; anything kept local is named in the plan with its reason.
 - [ ] Chromecast: readability, frame rate and a sustained run are recorded.

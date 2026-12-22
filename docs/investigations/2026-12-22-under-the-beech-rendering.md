@@ -1,6 +1,6 @@
 # Under the Beech · Cast1 and Cast2 at 1080p
 
-**Cast1 went from 11.48 to 12.39 FPS with 100 houses and local lighting preserved.** The new **Rendering → Skip unreachable lights** option raised the rate by 0.91 FPS in this view. Keep it off by default pending wider testing. The goal remains sustained 30 FPS at native 1920 × 1080.
+**Cast1 went from 11.48 to 12.39 FPS with 100 houses and local lighting preserved.** The new **Rendering → Skip unreachable lights** option raised the rate by 0.91 FPS in this view. The later [adaptive ground comparison](#subdividing-the-winter-ground) reached 14.45 FPS with both controls on. The goal remains sustained 30 FPS at native 1920 × 1080.
 
 [Compare the village and floor, second by second](../diagnostics/under-the-beech-cast1-2026-12-22/native/floor.html) · [Measurements](../diagnostics/under-the-beech-cast1-2026-12-22/native/visibility.json) · [Reproduction steps](../diagnostics/under-the-beech-cast1-2026-12-22/method.md#light-visibility)
 
@@ -31,7 +31,28 @@ Cast1 alternated the setting every 15 seconds in the same build. The wide winter
 
 [Open the Cast1 investigation with the FPS timeline, all 43 draws and lighting comparisons](2026-12-22-beech-light-coverage.html) · [Data](../diagnostics/under-the-beech-cast1-2026-12-22/spill/results.json) · [Method](../diagnostics/under-the-beech-cast1-2026-12-22/method.md#lamp-coverage)
 
-In the desktop GL coverage check, 4,960 of the winter ground’s 1,490,649 depth-passing samples fell inside the projected lantern bounds. The box contained every changed pixel in two matched image comparisons. Only Cast1 supplied performance figures. Test a bounded lighting pass on this mesh first, retaining the full image and counting the extra draws. The resulting FPS remains unknown.
+In the desktop GL coverage check, 4,960 of the winter ground’s 1,490,649 depth-passing samples fell inside the projected lantern bounds. The box contained every changed pixel in two matched image comparisons. Only Cast1 supplied performance figures. The renderer can already reject local lighting separately for each tile.
+
+## Subdividing the winter ground
+
+**Cast1 rose from 12.45 to 14.48 FPS with the adaptive 4 × 4 layout.** Local lighting stayed on. The uniform 4 × 4 grid reached 13.15 FPS and the 8 × 8 grid reached 13.12. The adaptive version concentrates four small tiles near the lantern. It added 16 scene draws and 93 thread CPU scanlines while saving 755 elapsed scanlines per frame. These are normalized equivalents at 60 Hz and 1,125 scanlines per refresh, independent of physical scanout.
+
+**With a shared origin, Cast1 reached 14.45 FPS on all three visits**, up from 12.39 with the original mesh (+2.06 FPS). The shared origin closed the gap at (1544, 466). Under the Beech now enables **Rendering → Adaptive winter ground** and **Skip unreachable lights** by default. Both are live. The experiment keeps all four variants resident. The ordinary village keeps only the original and adaptive layouts. The timings describe the wide winter benchmark. Performance along the moving route remains unmeasured.
+
+| Shared origin · Cast1 | Presented FPS by visit | Mean FPS | Elapsed scanlines | Thread CPU scanlines |
+|---|---|---:|---:|---:|
+| Original | 12.36 → 12.36 → 12.45 | 12.39 | 5,435 | 3,937 |
+| Uniform 4 × 4 | 13.18 → 13.09 → 13.18 | 13.15 | 5,135 | 3,964 |
+| Uniform 8 × 8 | 13.00 → 13.09 → 13.09 | 13.06 | 5,154 | 4,196 |
+| Adaptive 4 × 4 | 14.45 → 14.45 → 14.45 | 14.45 | 4,667 | 3,999 |
+
+The adaptive layout saved 768 elapsed scanlines per frame with 62 additional thread CPU scanlines. These are normalized equivalents at 60 Hz and 1,125 scanlines per refresh, independent of physical scanout. At the target of 30 FPS, game-thread CPU still exceeds the 2,250-scanline budget.
+
+Desktop checks compared ten pairs at 1080p, including the clock, lantern, burrow, no houses, woodland, the Tour and four Journey positions. The burrow and woodland matched exactly. Elsewhere every difference larger than one RGB step fell beside an existing image edge. These are fixed-frame comparisons. They cannot rule out flicker throughout a moving sequence.
+
+[Shared-origin measurements](../diagnostics/under-the-beech-cast1-2026-12-22/ground/shared.json) · [Level controls](../../wflevels/gnome_cuckoo_village/README.md#adaptive-ground-on-gl)
+
+[Compare layouts, visits and coverage maps](2026-12-22-beech-light-coverage.html#ground) · [Ground measurements](../diagnostics/under-the-beech-cast1-2026-12-22/ground/results.json) · [Method](../diagnostics/under-the-beech-cast1-2026-12-22/method.md#winter-ground-subdivision)
 
 ## Earlier baseline
 

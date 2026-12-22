@@ -17,6 +17,7 @@
 #if defined(__ANDROID__)
 
 #include <EGL/egl.h>
+#include <game/pacing_profile.hp>
 #include <GLES3/gl3.h>
 #include <android/log.h>
 #include <android/native_window.h>
@@ -704,7 +705,10 @@ void AndroidSwapBuffers()
 #if defined(WF_INPUT_PROBE)
     DrawInputProbeFlash();
 #endif
+    wf_profile::pacing().mark(wf_profile::Pacing::SwapStart);
     const bool swapped = eglSwapBuffers(gEglDisplay, gEglSurface) == EGL_TRUE;
+    wf_profile::pacing().mark(wf_profile::Pacing::SwapEnd);
+    if (!swapped) wf_profile::pacing().active = false;
     wfloading::swapped(swapped);
 #if defined(WF_INPUT_PROBE)
     WFAndroidInputProbeSwapped();

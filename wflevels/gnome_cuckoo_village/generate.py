@@ -13,10 +13,14 @@ import sky_dome
 import performance
 import rigs
 import beech_textures
+import winter_ground
 import gzip
 import hashlib
 
 textured = os.environ.get("WF_BEECH_TEXTURES") == "1"
+batch_trial = os.environ.get("WF_BEECH_BATCH_TRIAL") == "1"
+if batch_trial:
+    assert OUT != HERE and not textured
 maps = beech_textures.write_maps(OUT) if textured else {}
 images = {name: bpy.data.images.load(str(path)) for name, path in maps.items()}
 
@@ -36,8 +40,11 @@ sky_dome.build(
 holder = actor(
     "BeechSettings",
     "beechsettings",
-    Camera="Journey" if OUT == HERE or textured else "Tour",
+    Camera="Journey" if OUT == HERE or textured or batch_trial else "Tour",
 )
+if batch_trial:
+    holder["wf_schema_path"] = str(OUT.parent / "oas/beechsettings.oad")
+    holder["wf_Cottage groups"] = "Cycle"
 materials = {}
 
 
@@ -108,6 +115,7 @@ bones = {}
 owners = []
 
 
+winter_meshes = []
 face_uvs = []
 
 
@@ -154,6 +162,8 @@ def emit():
     if layer.startswith(("Worker", "ClockBird")):
         bones[name] = rigs.bind(obj, owners, layout)
     owners.clear()
+    if layer == "winter":
+        winter_meshes.append(obj)
     if layer in gates:
         obj["wf_Visibility Mailbox"] = gates[layer]
     if layer.startswith(("flakes", "doorFlakes")) or layer in (
@@ -173,7 +183,7 @@ def emit():
 serial = 0
 vertices, faces, colors = [], [], []
 # Merge the different primitive shapes of each entrance into one actor per gate.
-if OUT == HERE or textured:
+if OUT == HERE or textured or batch_trial:
     with gzip.open(HERE / "woodland.json.gz") as stream:
         source = json.load(stream)
     for path, digest in source["inputs"].items():
@@ -184,6 +194,15 @@ if OUT == HERE or textured:
     groups = source["groups"]
 else:
     groups = json.loads((OUT.parent / "primitives.json").read_text())
+if batch_trial:
+    # Duplicate the three independently gated layers only in the trial.
+    # Keep the same primitive transforms and the luminous window materials.
+    for g in groups.copy():
+        for kind, gate in (("home", 783), ("cap", 784), ("ice", 785)):
+            if g["layer"].startswith(kind) and g["layer"][len(kind):].isdigit():
+                layer = kind + "Batch" + str(int(g["layer"][len(kind):]) // 5)
+                gates[layer] = gate
+                groups.append(dict(g, layer=layer))
 groups.sort(key=lambda g: g["layer"])
 for j, group in enumerate(groups):
     vs = group["vertices"]
@@ -210,7 +229,7 @@ for j, group in enumerate(groups):
                     if texture
                     else None
                 )
-        if len(faces) > (6000 if group["layer"].startswith("Worker") else 1800):
+        if len(faces) > (6000 if group["layer"].startswith("Worker") or "Batch" in group["layer"] else 1800):
             emit()
     if j + 1 == len(groups) or groups[j + 1]["layer"] != group["layer"]:
         emit()
@@ -262,6 +281,13 @@ fields = {
     )["fields"]
     if f["width"]
 }
+# Keep the original indices stable. The four-way diagnostic adds its own layouts.
+ground_trial = os.environ.get("WF_BEECH_GROUND_TRIAL") == "1"
+if not ground_trial:
+    (ground,) = winter_meshes
+    boxes = winter_ground.separate(ground, 791)
+    winter_ground.tiles(ground, boxes, 791)
+    bpy.context.view_layer.update()
 idx = {
     o.name: i
     for i, o in enumerate(
@@ -358,6 +384,11 @@ lines += [
     "bb-houses 0 > 715 bb-gate 715 read-mailbox 712 read-mailbox * 713 write-mailbox",
     f"710 read-mailbox {fields['Visible breath']} bb-setting * {fields['Forest life']} bb-setting * 714 write-mailbox",
 ]
+if not ground_trial:
+    lines += [
+        f"710 bb@ {fields['Adaptive winter ground']} bb-setting * 791 bb!",
+        "710 bb@ 791 bb@ - 790 bb!",
+    ]
 for i in range(3):
     lines += [
         f"{fields['Snow accumulation']} bb-setting {i} = if 710 read-mailbox else 0 then {720 + i} write-mailbox",
@@ -366,6 +397,14 @@ for i in range(3):
         f"bb-fire 0 > if 0 else {723 + i} read-mailbox then {729 + i} write-mailbox",
     ]
 lines.append(f"bb-houses 774 bb! {fields['Icicles']} bb-setting 775 bb!")
+if batch_trial:
+    lines += [
+        f"{fields['Cottage groups']} bb-setting 786 bb!",
+        "786 bb@ 2 = if 781 bb@ 30 < if 0 else 781 bb@ 45 < if 1 else 0 then then 786 bb! then",
+        "bb-houses 100 = if 786 bb@ else 0 then 783 bb!",
+        "783 bb@ 710 bb@ * 784 bb! 784 bb@ 775 bb@ * 785 bb!",
+        "783 bb@ if 0 774 bb! then",
+    ]
 lines.extend(f"{i} bb-site" for i in range(len(layout["houses"])))
 lines += (
     tick
@@ -422,6 +461,8 @@ for layer, obj in animated:
 (OUT / "actor-map.json").write_text(
     json.dumps({"indices": idx, "bones": bones}, indent=2) + "\n"
 )
+if batch_trial:
+    lines.extend(f"{idx['homeBatch' + str(i)]} bb-window" for i in range(20))
 direct["wf_Script"] = "\n".join(lines)
 finish()
 if textured:

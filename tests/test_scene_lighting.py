@@ -53,6 +53,7 @@ def test_scene_lighting(tmp_path):
     source.write_text(
         r"""
 #define GL_GLEXT_PROTOTYPES
+#include <game/runtime_profile.hp>
 #include <game/scene_size_profile.hp>
 #include <gfx/glpipeline/scene_resolution.hp>
 #include <GL/gl.h>
@@ -66,6 +67,7 @@ static const char* kShaderHeader = "#version 330 core\n";
 """
         + helpers
         + r"""
+#include <gfx/glpipeline/lighting_timers.inc>
 #include <gfx/glpipeline/scene_lighting.inc>
 int main() {
     Display* d=XOpenDisplay(nullptr);

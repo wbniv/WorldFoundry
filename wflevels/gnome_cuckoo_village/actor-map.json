@@ -444,7 +444,24 @@
     "FireLight": 442,
     "RoomLight": 443,
     "PorchLight": 444,
-    "PerchLight": 445
+    "PerchLight": 445,
+    "SnowDecor": 446,
+    "Tile100": 447,
+    "Tile101": 448,
+    "Tile102": 449,
+    "Tile103": 450,
+    "Tile110": 451,
+    "Tile111": 452,
+    "Tile112": 453,
+    "Tile113": 454,
+    "Tile120": 455,
+    "Tile121": 456,
+    "Tile122": 457,
+    "Tile123": 458,
+    "Tile130": 459,
+    "Tile131": 460,
+    "Tile132": 461,
+    "Tile133": 462
   },
   "bones": {
     "ClockBird0": [

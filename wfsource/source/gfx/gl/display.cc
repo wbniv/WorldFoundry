@@ -6,6 +6,7 @@
 #include <game/runtime_property_ui.h>
 #include <game/level_menu.h>
 #include <game/loading_events.h>
+#include <game/pacing_profile.hp>
 //=============================================================================
 // gfx/gl/display.cc: display hardware abstraction class, windows openGL specific code
 // Copyright ( c ) 1997,1998,1999,2000,2001,2002 World Foundry Group  
@@ -904,6 +905,7 @@ Display::RenderBegin()
        const wfview::View view = wfview::current(suw, suh);
        wfview::report(suw, suh);   // the VIEW line, when the applied view changes
        static bool scissoring = false;   // only undo what a pillarboxed frame did
+       if (view.pillarbox) wf_profile::pacing().window.defer = false;
        if (scissoring) { glDisable(GL_SCISSOR_TEST); scissoring = false; }
        glViewport(0, 0, suw, suh);
        if (view.pillarbox)
@@ -920,7 +922,13 @@ Display::RenderBegin()
    }
    glClearColor( _backgroundColorRed, _backgroundColorGreen, _backgroundColorBlue, 1.0 );
    AssertGLOK();
-   glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);     // Clear the window with current clearing color
+   auto& pacing = wf_profile::pacing();
+   if (pacing.active && pacing.window.measure) {
+       pacing.window.pending = [] { glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT); };
+       if (!pacing.window.defer) pacing.window.clear();
+   } else {
+       glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+   }
    AssertGLOK();
    RendererBackendGet().SetLightingEnabled(true);
    // Fog enable/disable is driven by camera.cc's SetFog each frame.

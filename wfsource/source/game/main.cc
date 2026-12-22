@@ -163,6 +163,8 @@ usage( int argc, char* argv[] )
 	std::cout << "Switches:" << std::endl;
 	std::cout << "\t--frame-profile\tReport CPU frame sections and counts every five seconds" << std::endl;
     std::cout << "\t--scene-size=WxH[,WxH...]\tProfile a GL scene size or cycle sizes every 15 seconds" << std::endl;
+	std::cout << "\t--pacing-profile\tReport frame CPU and wall boundaries including Android EGL swap" << std::endl;
+	std::cout << "\t--render-profile\tAlso sample exclusive render CPU and supported GPU lighting passes" << std::endl;
 	std::cout << "\t--no-fps\tHide the default bottom-right frame-rate counter" << std::endl;
 	std::cout << "\t--static-mesh=0|1\tDraw meshes from static GPU buffers (default 1; env WF_STATIC_MESH)" << std::endl;
 	std::cout << "\t--static-mesh-cull=exact|fast\tStatic-mesh back-face test (default exact)" << std::endl;
@@ -319,6 +321,15 @@ ParseCommandLine(int argc, char** argv)
 		{
 			wf_profile::enable();
 		}
+		else if (strcmp(argv[index], "--pacing-profile") == 0)
+        {
+            wf_profile::enable();
+            wf_profile::pacing().enabled = true;
+        }
+        else if (strcmp(argv[index], "--render-profile") == 0)
+        {
+            wf_profile::enableRender();
+        }
 		// E3 static mesh buffers (gfx/static_mesh.hp): on by default; =0 streams
 		// every mesh through DrawTriangle as before. Wins over WF_STATIC_MESH.
 		else if ( strcmp( argv[index], "--static-mesh=0" ) == 0 || strcmp( argv[index], "--static-mesh=1" ) == 0 )

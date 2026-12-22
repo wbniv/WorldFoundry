@@ -22,6 +22,10 @@ static int begin(void) {
   glGetIntegerv(GL_CURRENT_PROGRAM, &p);
   if (!p || glGetUniformLocation(p, "u_effect") < 0)
     return -2;
+#ifdef BEECH_COUNT_ONLY
+  // Short visual tests only need the draw count. No query or readback.
+  return 0;
+#endif
   ++calls;
   if (calls == 1 && getenv("BEECH_RECT")) {
     assert(sscanf(getenv("BEECH_RECT"), "%d,%d,%d,%d", clip, clip + 1, clip + 2,

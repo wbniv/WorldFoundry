@@ -317,7 +317,7 @@ WF_WALL_CLOCK=12:00:05@0 SDL_VIDEODRIVER=offscreen engine/wf_game \
 
 ## Light visibility
 
-The ordinary Beech level exposes **Rendering → Skip unreachable lights**. Leave the pre-existing **Lighting → Cull distant lights** on. These controls have different scopes. The new control selects a GL program for a whole draw. The existing one tests distance at each pixel of the full lighting program. Other levels can include `light_visibility.inc` in their settings holder. Without it the option stays off.
+The ordinary Beech level now defaults **Rendering → Skip unreachable lights** and **Adaptive winter ground** to on. For this earlier comparison, leave **Adaptive winter ground** off throughout. Leave the pre-existing **Lighting → Cull distant lights** on. These controls have different scopes. **Skip unreachable lights** selects a GL program for a whole draw. **Cull distant lights** tests distance at each pixel of the full lighting program. Other levels can include `light_visibility.inc` in their settings holder. Without it the option stays off.
 
 Build the desktop player and regular Beech export. From the repository root, prepare the private bundle as follows.
 
@@ -371,3 +371,34 @@ The [projection calculation](spill/rect.py) reads view, model-view, combined pro
 The private [benchmark builder](spill/build.py) reuses the existing receiver mailbox. Each switch writes only the 42 selected actor flags. The regular level and shader are unchanged. Freeze the APK with the [floor isolation](#floor-isolation) build commands using the directory above and rebuild the regular release locally. Use the foreground coordinator workflow with `DEVICE=chromecast-test-01`, `APP=clocks`, `RECIPE="$d/spill.json"` and the frozen APK size. Download its evidence into `$d/cast1/spill`. Restore the ordinary release through the coordinator, respecting any queued owner’s installation.
 
 Run `python3 "$report/score.py"` to update the HTML data, PNG references and JSON. The scorer reads each SP mode marker against the next frame timing row. It counts Android presentations in eleven one-second bins starting two seconds after the first frame of each visit. It retains only complete timing intervals inside these bins, measures elapsed and thread CPU in scanlines normalized to 60 Hz with 1,125 scanlines per refresh, and checks for missing samples and changes in scene configuration. These timings are independent of physical scanout. The HTML analysis describes this specific capture. Review the text if regenerating with new evidence.
+
+## Winter ground subdivision
+
+[Compare ground layouts](../../investigations/2026-12-22-beech-light-coverage.html#ground) · [Measured data](ground/results.json)
+
+Use the Beech export with the existing **Skip unreachable lights** support and pacing instrumentation. Build the private descriptors and levels from the repository root. The [trial generator](ground/generate.py) adds its actors after the ordinary director assigns actor IDs. It reserves visibility mailboxes 790 through 794 in this private build. The live **Ground layout** selector supports Original, Grid 4, Grid 8, Adaptive and Cycle. It leaves the production level unchanged.
+
+```bash
+report=docs/diagnostics/under-the-beech-cast1-2026-12-22/ground
+d="$PWD/build-docker/beech-ground"
+bash "$report/build.sh"
+bash "$report/capture.sh"
+bash "$report/views.sh"
+WF_GROUND_SHARED_PIVOT=1 bash "$report/build.sh"
+WF_GROUND_SHARED_PIVOT=1 bash "$report/capture.sh"
+```
+
+The four original ground boxes cover 600 × 400 m except for a separate 25 × 13 m cutaway. Intersect the boxes with each cell, preserve the existing outside walls and omit new internal walls. Original combines the ground and snow decorations. Each tiled variant uses one independent mesh per cell and one shared decoration mesh. All variants stay loaded together. The two 4 × 4 layouts both add 16 draws and 124 submitted faces. The 8 × 8 layout adds 64 draws and 412 submitted faces.
+
+The uniform grids divide the full footprint evenly. Adaptive uses X cuts at −4, 6 and 16 m, and Y cuts at −13, −3 and 7 m. The resulting central four cells surround the primary lantern path in this view. The renderer chooses the lighting program for each cell as the lights and camera move. The grid does not move.
+
+Follow the [floor isolation](#floor-isolation) build and freeze instructions with the **beech-ground** directory above. Repeat the same build, freeze and foreground profiling steps with **beech-ground-common** as the scratch directory for the shared-origin layout. Score this second run with `python3 "$report/score.py" --shared` to regenerate [the shared-origin evidence](ground/shared.json). Verify the private APK against the packed assets, rebuild the regular Clocks APK, then submit `$d/ground.json` through the foreground Cast1 coordinator workflow. Put verified evidence under `$d/cast1/ground` and coordinate restoration of the normal bundle. Run `python3 "$report/score.py"` to regenerate the data.
+
+The 195-second capture follows 15 seconds of warmup. Each 15-second visit starts on a wall-clock quarter minute. The GT marker immediately preceding each frame timing record identifies the active layout and house count. Count SurfaceFlinger presentations from second 2 through second 13, excluding the endpoint. Score only complete windows. Each window must contain a counter record with the expected draws and submitted faces, with frustum culling and static batching disabled. Elapsed and thread CPU totals use complete frame pairs and normalized scanlines at 60 Hz with 1,125 scanlines per refresh, independent of physical scanout.
+
+The desktop GL queries ran only for coverage. At frame 93 the original winter draw occupies index 473. In the tiled versions the decorations occupy index 480, followed by the tiles in X-major order and the final sky draw. Each result tuple contains index count, full program flag and depth-passing samples for the full program. The comparison includes decorations in both totals. The original run matched the prior lamp study’s reference image.
+
+For image checks, use frame 10 and frame 93 at a fixed wall clock and simulation rate. Compare RGB values with the overlay hidden. Classify a difference larger than one channel step as an edge difference if an adjacent baseline pixel also differs from its centre by more than one step. In the wide view a pixel at (1544, 466) changed from snow to sky along the Y = −13 m boundary. A separate desktop replay with all tiles sharing the original mesh origin restored the snow pixel. The initial clock, burrow and lantern comparisons used the individually centred meshes. Each comparison used the same player for both images.
+
+
+After building the production level, run `bash "$report/verify-level.sh"` to compare the original and shared-origin adaptive meshes in ten fixed-time views. The GL probe only counts draws in this pass. The output records the change in scene draws, changed pixels, then pixels changing by more than one channel step. The underground view has fewer submitted tiles because only a few have front-facing surfaces. The production selector uses mailbox 790 for the original and 791 for both the tiles and their decorations. Earlier Beech profiling recipes explicitly disable both new defaults to preserve their baselines.

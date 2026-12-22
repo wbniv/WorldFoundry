@@ -72,7 +72,10 @@ void apply(const wfprops::Object& holder, bool atLoad)
             meshes.hasBatchControl = true;
             meshes.batch = *value == "1";
         }
+        if (field.key == "Skip unreachable lights") meshes.skipUnreachable = *value == "1";
         // Present only in profiling descriptors.
+        if (field.key == "Mesh comparison") meshes.profileCycle = *value == "1";
+        if (field.key == "Light comparison") meshes.compareLightVisibility = *value == "1";
     }
     for (const Row& row : kRows) {
         for (const wfprops::Field& field : holder.fields) {

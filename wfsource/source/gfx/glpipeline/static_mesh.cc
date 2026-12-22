@@ -825,6 +825,7 @@ RenderObject3D::StaticBakeStale() const
 bool
 RenderObject3D::RenderStatic(const Matrix34& position)
 {
+    wf_profile::RenderScope setup(wf_profile::Part::StaticMesh);
 	// An indexed material bakes like any other: its flag is part of the
 	// group's materialFlags (a change makes the bake stale) and the run below
 	// sets it before drawing, as StreamFaces does. The table itself is level
@@ -1022,6 +1023,7 @@ RenderObject3D::RenderStatic(const Matrix34& position)
 		backend.SetOpacity(opacity);
 
 		int32 count = 0, culled = 0;
+        wf_profile::RenderScope test(wf_profile::Part::Faces);
 		const TriFace* face = _faceList + g.firstFace;
 		unsigned triangle = unsigned(g.firstTriangle);
 		if(!cull || g.cullExempt)
@@ -1069,6 +1071,7 @@ RenderObject3D::RenderStatic(const Matrix34& position)
 		wf_profile::count(wf_profile::FacesSubmitted, (unsigned long)(g.endFace - g.firstFace));
 		wf_profile::count(wf_profile::FacesCulled, (unsigned long)culled);
 		wf_profile::count(wf_profile::StaticFacesCulled, (unsigned long)culled);
+        wf_profile::RenderScope indices(wf_profile::Part::Indices);
 		backend.DrawStaticTriangles(bake.mesh, surviving, count, g.texture, g.prelit != 0);
 	}
 	backend.SetIndexedPalette(false);		// as StreamFaces leaves it: later draws that never set it stay direct

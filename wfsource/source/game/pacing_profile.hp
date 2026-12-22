@@ -1,0 +1,121 @@
+#ifndef WF_PACING_PROFILE_HP
+#define WF_PACING_PROFILE_HP
+#include <array>
+#include <chrono>
+#include <cstdio>
+#include <ctime>
+
+namespace wf_profile {
+// StepFrame and AndroidSwapBuffers run on the same thread. Store successive
+// boundaries so EGL is excluded from the surrounding PageFlip costs.
+struct Pacing {
+    enum Boundary { Start, UpdateStart, UpdateEnd, SceneStart, SceneEnd,
+                    FlipStart, SwapStart, SwapEnd, FlipEnd, Size };
+    struct Stamp { long long wall, cpu; };
+    // Enabled exclusively by a profiling descriptor. Keep the selected mode
+    // and the actual material mix with the same frame as the pacing record.
+    struct Workload {
+        enum Mode { Disabled = -1, Normal, NoLocal, NoVertex, Unlit, NoTexture,
+                    NoBlend, Minimal, Depth, Discard, Overdraw, Cycle, TextureCycle };
+        Mode mode = Disabled;
+        unsigned draws = 0, textured = 0, blended = 0, cutouts = 0, triangles = 0;
+        void select(int value, int second) {
+            // Repeat the reference between the two groups of interventions.
+            static constexpr Mode order[] = {Normal, NoLocal, NoVertex, Unlit, Depth,
+                                             Normal, NoBlend, Minimal, Discard, Overdraw};
+            if (value == Cycle) mode = order[(second / 10) % 10];
+            else if (value == TextureCycle) mode = second / 15 % 2 ? NoTexture : Normal;
+            else if (value >= Normal && value <= Overdraw) mode = Mode(value);
+        }
+        void report(long long frame) const {
+            if (mode == Disabled) return;
+            std::fprintf(stderr, "gpu-workload: start-ns=%lld mode=%d draws=%u textured=%u blended=%u cutouts=%u triangles=%u\n",
+                         frame, int(mode), draws, textured, blended, cutouts, triangles);
+        }
+    } workload;
+    struct LightComparison {
+        int mode = -1;
+        unsigned draws = 0, skipped = 0, triangles = 0, skippedTriangles = 0;
+        void report(long long frame) const {
+            if (mode < 0) return;
+            std::fprintf(stderr, "light-visibility: start-ns=%lld mode=%d draws=%u skipped=%u triangles=%u skipped-triangles=%u\n",
+                         frame, mode, draws, skipped, triangles, skippedTriangles);
+        }
+    } lights;
+    // The window and scene framebuffer are distinct. Track the first window
+    // clear even when it moves from RenderBegin into the composite.
+    struct Window {
+        enum Event { Clear, Bind, Draw, Count };
+        Stamp start{}, elapsed[Count]{};
+        bool measure = false, defer = false, claimed = false;
+        void (*pending)() = nullptr;
+        void begin() { if (measure) start = Pacing::now(); }
+        void end(Event event) {
+            if (!measure) return;
+            const Stamp stop = Pacing::now();
+            elapsed[event] = {stop.wall - start.wall, stop.cpu - start.cpu};
+        }
+        void clear() {
+            if (!pending) return;
+            begin();
+            pending();
+            end(Clear);
+            pending = nullptr;
+        }
+        void report(long long frame) const {
+            if (!measure) return;
+            std::fprintf(stderr,"window-profile: start-ns=%lld deferred=%d clear=%lld,%lld bind=%lld,%lld draw=%lld,%lld\n",
+                frame, int(claimed), elapsed[Clear].wall, elapsed[Clear].cpu,
+                elapsed[Bind].wall, elapsed[Bind].cpu, elapsed[Draw].wall, elapsed[Draw].cpu);
+        }
+    } window;
+    bool enabled = false;
+    bool active = false;
+    std::array<Stamp, Size> stamps{};
+
+    static Stamp now() {
+        const auto wall = std::chrono::duration_cast<std::chrono::nanoseconds>(
+            std::chrono::steady_clock::now().time_since_epoch()).count();
+#if defined(CLOCK_THREAD_CPUTIME_ID)
+        timespec t{};
+        if (clock_gettime(CLOCK_THREAD_CPUTIME_ID, &t) == 0)
+            return {wall, t.tv_sec * 1000000000LL + t.tv_nsec};
+#endif
+        return {wall, -1};
+    }
+    void begin() {
+        active = enabled;
+        if (!active) return;
+        window = Window{};
+        workload = Workload{};
+        lights = LightComparison{};
+        stamps[Start] = now();
+        stamps[SwapStart] = stamps[SwapEnd] = {};
+    }
+    void mark(Boundary b) {
+        if (active) stamps[b] = now();
+    }
+    void finish(bool presented) {
+        if (!active) return;
+        mark(FlipEnd);
+        active = false;
+        if (!presented) { window = Window{}; workload = Workload{}; return; }
+        // Zero EGL timestamps mean that this backend did not call EGL.
+        const auto& t = stamps;
+        window.report(t[Start].wall);
+        workload.report(t[Start].wall);
+        lights.report(t[Start].wall);
+        lights = LightComparison{};
+        workload = Workload{};
+        window = Window{};
+        std::fprintf(stderr, "frame-pacing: wall-ns=%lld,%lld,%lld,%lld,%lld,%lld,%lld,%lld,%lld "
+                             "cpu-ns=%lld,%lld,%lld,%lld,%lld,%lld,%lld,%lld,%lld\n",
+            t[Start].wall,t[UpdateStart].wall,t[UpdateEnd].wall,t[SceneStart].wall,t[SceneEnd].wall,
+            t[FlipStart].wall,t[SwapStart].wall,t[SwapEnd].wall,t[FlipEnd].wall,
+            t[Start].cpu,t[UpdateStart].cpu,t[UpdateEnd].cpu,t[SceneStart].cpu,t[SceneEnd].cpu,
+            t[FlipStart].cpu,t[SwapStart].cpu,t[SwapEnd].cpu,t[FlipEnd].cpu);
+    }
+};
+inline Pacing& pacing() { static Pacing timer; return timer; }
+}
+#endif

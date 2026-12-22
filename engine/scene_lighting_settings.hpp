@@ -32,7 +32,7 @@ struct Settings {
     bool requestsPass() const { return defaults.sceneBloom || defaults.exposure != 1.f; }
 
     template<class Layout>
-    bool bind(const wfprops::Object& object, std::string& error) {
+    bool bind(const wfprops::Object& object, std::string& error, bool allowProfileViews = false) {
         const auto label = object.title + " (" + object.schema + " #" + std::to_string(object.actor) + ")";
         if (provider) {
             error = "Multiple lighting providers: " + name + " and " + label;
@@ -64,8 +64,11 @@ struct Settings {
             auto f = std::find_if(object.fields.begin(), object.fields.end(), [&](const auto& field) {
                 return field.stored() && field.oadCommonPointer < 0 && field.oadOffset == s.offset;
             });
+            // The GL diagnostic bundle adds color-only and direct output.
+            const bool extendedView = allowProfileViews && i == View &&
+                                      f != object.fields.end() && f->maximum == 5;
             if (f == object.fields.end() || f->kind != s.kind || f->width != 4 ||
-                f->minimum != s.low || f->maximum != s.high || !object.get(f->id)) {
+                f->minimum != s.low || (f->maximum != s.high && !extendedView) || !object.get(f->id)) {
                 error = "Invalid lighting field in " + label + " at offset " + std::to_string(s.offset);
                 return false;
             }

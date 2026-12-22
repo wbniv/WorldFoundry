@@ -785,8 +785,16 @@ Java_org_worldfoundry_screensaver_TankPlayer_nativeRun(
         // stderr, so in wf.log, every 5 s): the seahorse benchmark's method of measuring a variant APK whose only
         // change is its assets. No shipped flavor's file has the line. It goes before the level, which stays last.
         // docs/plans/2026-11-22-cuckoo-village-candle-flicker.md, verification step 0.
-        char frameProfile[] = "--frame-profile";
+        // The detailed profile includes the ordinary one. Keep a single
+        // argument slot even if both options appear in a diagnostic APK.
+        char basicProfile[] = "--frame-profile";
+        char renderProfile[] = "--render-profile";
+        char pacingProfile[] = "--pacing-profile";
         char frameProfileLine[48];
+        char* frameProfile = vramOverride(renderProfile, frameProfileLine, sizeof frameProfileLine)
+            ? renderProfile : basicProfile;
+        if (vramOverride(pacingProfile, frameProfileLine, sizeof frameProfileLine))
+            frameProfile = pacingProfile;
         if (vramOverride(frameProfile, frameProfileLine, sizeof frameProfileLine)) {
             for (int i = argc; i > 1; --i) argv[i] = argv[i - 1];
             argv[1] = frameProfile;

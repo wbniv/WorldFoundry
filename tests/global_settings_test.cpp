@@ -41,7 +41,12 @@ int main() {
         wfprops::Registry registry;
         CHECK(add(registry, holder(4, "Frustum culling", "1")));
         CHECK(add(registry, holder(5, "Static batching", "0")));
+        CHECK(add(registry, holder(6, "Skip unreachable lights", "1")));
         wfglobals::applyAtLoad(registry);
+        CHECK(wfglobals::meshSettings().skipUnreachable);
+        wfglobals::applyChanged(holder(6, "Skip unreachable lights", "0"));
+        CHECK(!wfglobals::meshSettings().skipUnreachable);
+        wfglobals::applyChanged(holder(6, "Skip unreachable lights", "1"));
         CHECK(wfglobals::meshSettings().hasBatchControl);
         CHECK(wfglobals::meshSettings().cull && !wfglobals::meshSettings().batch);
         wfglobals::applyChanged(holder(5, "Static batching", "1"));
@@ -51,6 +56,7 @@ int main() {
         wfprops::Registry next;
         wfglobals::applyAtLoad(next);
         CHECK(!wfglobals::meshSettings().hasBatchControl);
+        CHECK(!wfglobals::meshSettings().skipUnreachable);
         CHECK(!wfglobals::meshSettings().cull && !wfglobals::meshSettings().batch);
     }
     // A new level defaults to filtered sampling; a saved off value and a live

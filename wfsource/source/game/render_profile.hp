@@ -1,0 +1,79 @@
+#ifndef WF_RENDER_PROFILE_HP
+#define WF_RENDER_PROFILE_HP
+
+#include <array>
+#include <cstdio>
+
+namespace wf_profile {
+// CPU sections are exclusive. A state change can flush a previous batch
+// from inside any other scope, including static index construction.
+enum class Part {
+    Traversal, Lighting, Actor, Transform, StaticMesh, Faces, Indices,
+    Stream, State, IndexUpload, VertexUpload, Draw, Bloom, Composite, Count
+};
+
+struct RenderSamples {
+    static constexpr int size = static_cast<int>(Part::Count);
+    std::array<double, size> elapsed{};
+    unsigned samples = 0, controls = 0, gpuFrames = 0;
+    double sampled = 0, control = 0, gpuFrame = 0;
+
+    void report() const {
+        if (!samples && !controls && !gpuFrames) return;
+        // Sums share the frame-window boundary with frame-profile. Keep the
+        // three denominators separate, even for short or interrupted windows.
+        std::fprintf(stderr, "render-samples: cpu=%u cpu-ms=%.6f control=%u control-ms=%.6f gpu=%u gpu-frame-ms=%.6f\n",
+                     samples, sampled, controls, control, gpuFrames, gpuFrame);
+        if (!samples) return;
+        static const char* const labels[] = {
+            "traversal","lighting","actor","transform","static_mesh","faces","indices",
+            "stream","state","index_upload","vertex_upload","draw","bloom","composite"
+        };
+        static_assert(sizeof labels / sizeof *labels == size, "Missing render timer name");
+        for (int i = 0; i < size; ++i)
+            std::fprintf(stderr, "render-cpu: %s sum-ms=%.6f\n", labels[i], elapsed[i]);
+    }
+};
+
+struct RenderProfiler {
+    bool enabled = false, sampling = false, gpu = false;
+    unsigned frame = 0;
+    Part part = Part::Traversal;
+    double since = 0;
+    RenderSamples window;
+
+    void start(double now) {
+        if (!enabled) return;
+        // One detailed CPU frame and one GPU probe per five renders.
+        // Other frames have only the existing outer CPU timer.
+        sampling = frame % 5 == 0;
+        gpu = frame % 5 == 2;
+        ++frame;
+        part = Part::Traversal;
+        since = now;
+    }
+
+    void switchTo(Part next, double now) {
+        window.elapsed[static_cast<int>(part)] += now - since;
+        part = next;
+        since = now;
+    }
+
+    void finish(double now, double total) {
+        if (!enabled) return;
+        if (sampling) {
+            switchTo(Part::Traversal, now);
+            ++window.samples;
+            window.sampled += total;
+        } else if (gpu) {
+            ++window.gpuFrames;
+            window.gpuFrame += total;
+        } else {
+            ++window.controls;
+            window.control += total;
+        }
+        sampling = gpu = false;
+    }
+};
+}
+#endif

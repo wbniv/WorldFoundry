@@ -1,4 +1,3 @@
-#include <gfx/glpipeline/frustum.hp>
 #include <game/runtime_profile.hp>
 #include <game/scene_size_profile.hp>
 #include <gfx/glpipeline/scene_resolution.hp>
@@ -32,9 +31,15 @@
 #  include <GL/glext.h>
 #endif
 
+#ifdef __ANDROID__
+#  include <EGL/egl.h>
+#  include <GLES2/gl2ext.h>
+#endif
+
 #include <gfx/renderer_backend.hp>
 #include <gfx/painted_sky.h>
 #include <gfx/glpipeline/compact_vertex.hp>
+#include <gfx/glpipeline/light_visibility.hp>
 #include <game/bitmap_text.hp>
 #include <hal/halbase.h>
 #include <gfx/static_mesh.hp>
@@ -379,6 +384,9 @@ static const char* kFS =
     "    c.a = v_opacity;\n"
     "\n"
     "#ifdef WF_SCENE\n"
+    "#ifdef WF_SKIP_LOCAL\n"
+    "    vec3 spill=vec3(0.0), glowReflection=vec3(0.0);\n"
+    "#else\n"
     "    vec3 p=transpose(mat3(u_view))*(v_position-u_view[3].xyz);\n"
     "    vec3 ray=u_local.xyz-p;\n"
     "    float d2=dot(ray,ray);\n"
@@ -408,6 +416,7 @@ static const char* kFS =
     "        float streak=exp(-55.0*dot(delta.xy,delta.xy)-3.0*delta.z*delta.z);\n"
     "        glowReflection=vec3(1.0,0.39,0.055)*0.22*streak*max(0.0,ripple)*u_water.x*u_local.w*visibility(p,ray);\n"
     "    }\n"
+    "#endif\n"
     "    vec3 base=c.rgb*c.rgb;\n"
     "    if(u_effect.z>0.0) {\n"
     "        vec3 bake=texture(u_bake,v_uv2*u_bakeUV.xy+u_bakeUV.zw).rgb;\n"
@@ -643,6 +652,7 @@ static GLuint LinkProgram(GLuint vs, GLuint fs)
 
 // ---- the backend ------------------------------------------------------------
 
+#include "lighting_timers.inc"
 #include "scene_lighting.inc"
 
 class ModernRendererBackend : public RendererBackend
@@ -667,6 +677,7 @@ public:
     {
         Flush();
         Mat4Perspective(fovDegY, aspect, nearZ, farZ, _proj);
+        _visibleLights.count = -1;
         _mvpDirty = true;
     }
 
@@ -782,23 +793,56 @@ public:
         if (!fx.debug && !fx.baked && !fx.intensity && !fx.light[3] && !fx.power &&
             !fx.fixtureCount && fx.exposure == 1.f) return;
         wflifetime::Scope scope(wflifetime::Persistent);
-        const unsigned variant = _batchMeshes ? 1 : 0;
+        const auto probe = wf_profile::pacing().workload.mode;
+        const unsigned variant = probe == Workload::Overdraw ? 3 :
+            probe >= Workload::Minimal ? 2 :
+            (probe == Workload::NoLocal || probe == Workload::Unlit) ? 1 :
+            (_batchMeshes && probe == Workload::Disabled) ? 4 : 0;
         if (!_sceneProgram || _sceneProgram != _scenePrograms[variant]) {
             if (!_scenePrograms[variant]) {
                 std::string defines = "#define WF_SCENE 1\n";
-                if (variant) defines += "#define WF_BATCH 1\n";
-                _scenePrograms[variant] = SceneLighting::link((defines+kVS).c_str(),(defines+kFS).c_str());
+                if (variant == 4) defines += "#define WF_BATCH 1\n";
+                if (variant == 1) defines += "#define WF_SKIP_LOCAL 1\n";
+                // Keep both attachments and the full postprocessing chain.
+                const char* flat =
+                    "in vec3 v_color; in float v_opacity;\n"
+                    "layout(location=0) out vec4 frag; layout(location=1) out vec4 source;\n"
+                    "void main(){frag=vec4(v_color,v_opacity);source=vec4(0.0);}\n";
+                const char* layers =
+                    "layout(location=0) out vec4 frag; layout(location=1) out vec4 source;\n"
+                    "void main(){frag=vec4(0.0625,0.0625,0.0625,1.0);source=vec4(0.0);}\n";
+                const char* fragment = variant == 3 ? layers : variant == 2 ? flat : kFS;
+                _scenePrograms[variant] = SceneLighting::link((defines+kVS).c_str(),(defines+fragment).c_str());
+                ReportProgram(_scenePrograms[variant], variant);
             }
             _sceneProgram = _scenePrograms[variant];
             if (!_sceneProgram) { _scene.failed=true; return; }
             _sceneUniforms = FetchUniformLocations(_sceneProgram);
-            auto loc=[&](const char* name){return glGetUniformLocation(_sceneProgram,name);};
-            _sceneLoc={loc("u_view"),loc("u_local"),loc("u_count"),loc("u_fixtures[0]"),loc("u_water"),
-                       loc("u_boxMin"),loc("u_boxMax"),loc("u_effect"),loc("u_bakeUV"),loc("u_bake"),
-                       loc("u_fixtureMin"),loc("u_fixtureMax"),loc("u_localTint"),loc("u_fixtureTint[0]"),loc("u_receiveLocal")};
+            _sceneLoc = SceneUniformLocations(_sceneProgram);
         }
+        _visibleLights.count = -1;
         _scene.begin(fx);
         if (!_scene.active) return;
+        _probe = probe;
+        _testLights = fx.skipUnreachable && probe == Workload::Disabled;
+        if (_probe == Workload::Depth) {
+            glGetBooleanv(GL_COLOR_WRITEMASK,_savedColorMask);
+            glColorMask(GL_FALSE,GL_FALSE,GL_FALSE,GL_FALSE);
+        } else if (_probe == Workload::Discard) {
+            _savedDiscard = glIsEnabled(GL_RASTERIZER_DISCARD);
+            glEnable(GL_RASTERIZER_DISCARD);
+        } else if (_probe == Workload::Overdraw) {
+            const GLfloat zero[4]={};
+            glClearBufferfv(GL_COLOR,0,zero);
+            glGetIntegerv(GL_DEPTH_FUNC,&_savedDepthFunc);
+            _savedBlend = glIsEnabled(GL_BLEND);
+            glGetBooleanv(GL_DEPTH_WRITEMASK,&_savedZWrite);
+            glGetIntegerv(GL_BLEND_SRC_RGB,&_savedBlendFunc[0]);
+            glGetIntegerv(GL_BLEND_DST_RGB,&_savedBlendFunc[1]);
+            glGetIntegerv(GL_BLEND_SRC_ALPHA,&_savedBlendFunc[2]);
+            glGetIntegerv(GL_BLEND_DST_ALPHA,&_savedBlendFunc[3]);
+            glDepthFunc(GL_ALWAYS);
+        }
         // Bound the union of the authored fixture ranges.
         float lo[3]={}, hi[3]={};
         for (int i=0; i<fx.fixtureCount; ++i) {
@@ -830,6 +874,17 @@ public:
     void ResolveLighting() override
     {
         Flush();
+        if (_probe == Workload::Depth)
+            glColorMask(_savedColorMask[0],_savedColorMask[1],_savedColorMask[2],_savedColorMask[3]);
+        else if (_probe == Workload::Discard && !_savedDiscard)
+            glDisable(GL_RASTERIZER_DISCARD);
+        else if (_probe == Workload::Overdraw) {
+            glDepthFunc(_savedDepthFunc);
+            glDepthMask(_savedZWrite);
+            glBlendFuncSeparate(_savedBlendFunc[0],_savedBlendFunc[1],_savedBlendFunc[2],_savedBlendFunc[3]);
+            if (_savedBlend) glEnable(GL_BLEND); else glDisable(GL_BLEND);
+        }
+        _probe = Workload::Disabled;
         _scene.resolve();
     }
     void SetMipmappingEnabled(bool enabled) override
@@ -1026,7 +1081,15 @@ public:
 
     bool BitmapTextSupported() const override { return true; }
     unsigned TextureGeneration() const override { return _contextGeneration; }
-    void CaptureTextView() override { std::memcpy(_textView,_mv,sizeof(_mv)); std::memcpy(_textProj,_proj,sizeof(_proj)); _textCaptured=true; }
+    void CaptureTextView() override {
+        if (_scene.active && _testLights) {
+            Flush();
+            _visibleLights.capture(_scene.settings, _mv, _proj);
+        }
+        std::memcpy(_textView,_mv,sizeof(_mv));
+        std::memcpy(_textProj,_proj,sizeof(_proj));
+        _textCaptured=true;
+    }
     bool CameraMatrices(float* view,float* proj) const override
     { if(!_textCaptured)return false; std::memcpy(view,_textView,sizeof(_textView)); std::memcpy(proj,_textProj,sizeof(_textProj)); return true; }
     bool ProjectTextAnchor(float x,float y,float z,int width,int height,float& px,float& py,float& depth) const override
@@ -1369,9 +1432,13 @@ public:
         _scene = SceneLighting{};
         _sceneProgram = 0;
         _scenePrograms = {};
+        _unlitLocal = {};
+        _testLights = false;
+        _visibleLights.count = -1;
         _pageProgram = 0;
         _pages.clear();
         _slots = _matrixCount = 0;
+        _probe = Workload::Disabled;
         _inited      = false;
         _vao         = 0;
         _vbo         = 0;
@@ -1632,6 +1699,13 @@ public:
             : mesh == _curMesh && !eligible;
         if (!BatchEmpty() && (!sameSource || texture != _curTexture ||
             prelit != _curPrelit || changedConstants)) Flush();
+        // Preserve the page batch. If any member might receive light, retain
+        // the full shader for the entire draw, including earlier slots.
+        if (_scene.active && _testLights) {
+            if (BatchEmpty()) _batchLit = false;
+            if (!_batchLit && (!eligible || !(_slots & bit)))
+                _batchLit = _visibleLights.reaches(mesh->bounds, _mv);
+        }
         if (eligible && !(_slots & bit)) {
             if (_slots) wf_profile::count(wf_profile::BatchedMeshes);
             UpdateMvp();
@@ -1693,13 +1767,78 @@ private:
         GLint eyeToWorld=-1, absorb=-1, toonBands=-1, caustic=-1;   // WF_STYLE only
     };
     SceneLighting _scene;
-    std::array<GLuint,2> _scenePrograms{};
+    using Workload = wf_profile::Pacing::Workload;
+    Workload::Mode _probe = Workload::Disabled;
+    GLboolean _savedColorMask[4]{}, _savedDiscard{};
+    GLboolean _savedBlend{}, _savedZWrite{};
+    GLint _savedDepthFunc{}, _savedBlendFunc[4]{};
+    std::array<GLuint,6> _scenePrograms{};
     GLuint _sceneProgram = 0;
     ProgramUniforms _sceneUniforms;
     struct SceneLocations {
         GLint view, local, count, fixtures, water, boxMin, boxMax, effect, bakeUV, bake;
         GLint fixtureMin, fixtureMax, localTint, fixtureTint, receiveLocal;
     } _sceneLoc{};
+    static SceneLocations SceneUniformLocations(GLuint program) {
+        auto loc=[&](const char* name){return glGetUniformLocation(program,name);};
+        return {loc("u_view"),loc("u_local"),loc("u_count"),loc("u_fixtures[0]"),loc("u_water"),
+                       loc("u_boxMin"),loc("u_boxMax"),loc("u_effect"),loc("u_bakeUV"),loc("u_bake"),
+                       loc("u_fixtureMin"),loc("u_fixtureMax"),loc("u_localTint"),loc("u_fixtureTint[0]"),loc("u_receiveLocal")};
+    }
+    struct LocalFreeProgram {
+        ProgramUniforms uniforms;
+        SceneLocations locations{};
+        bool attempted = false;
+    };
+    std::array<LocalFreeProgram,2> _unlitLocal{};
+    wf_light::Visibility _visibleLights;
+    bool _testLights = false, _batchLit = false;
+
+    // Variant 1 is also the existing NoLocal diagnostic. Variant 5 keeps
+    // per-slot transforms for static pages. Never switch off reflections on
+    // account of a lamp's radius: the reflection has no distance cutoff.
+    bool CanSkipLights() const {
+        if (!_shader.receiveLocal) return true;
+        if (_shader.code == wfshader::WATR && _scene.settings.reflection > 0.f) return false;
+        return _curMesh ? !_batchLit : _visibleLights.count == 0;
+    }
+
+    static void ReportProgram(GLuint program, unsigned variant) {
+#if defined(__ANDROID__)
+        if (program && wf_profile::pacing().lights.mode >= 0) {
+            GLint bytes = 0;
+            glGetProgramiv(program, GL_PROGRAM_BINARY_LENGTH, &bytes);
+            std::fprintf(stderr,"light-program: variant=%u binary-bytes=%d visibility-bytes=%zu\n",
+                         variant, bytes, sizeof(_visibleLights)+sizeof(_unlitLocal)+sizeof(GLuint)+2);
+        }
+#else
+        (void)program; (void)variant;
+#endif
+    }
+
+    GLuint LocalFreeShader(const LocalFreeProgram*& params) {
+        const unsigned slot = _slots ? 1 : 0;
+        const unsigned variant = slot ? 5 : 1;
+        auto& entry = _unlitLocal[slot];
+        auto& program = _scenePrograms[variant];
+        if (!entry.attempted) {
+            entry.attempted = true;
+            if (!program) {
+                wflifetime::Scope scope(wflifetime::Persistent);
+                std::string defines = "#define WF_SCENE 1\n#define WF_SKIP_LOCAL 1\n";
+                if (slot) defines += "#define WF_BATCH 1\n";
+                program = SceneLighting::link((defines+kVS).c_str(),(defines+kFS).c_str());
+                ReportProgram(program,variant);
+            }
+            if (program) {
+                entry.uniforms = FetchUniformLocations(program);
+                entry.locations = SceneUniformLocations(program);
+            }
+        }
+        if (!program) return _sceneProgram;
+        params = &entry;
+        return program;
+    }
     bool _styleActive = false;
     RBStyleShading _style = {};
     ProgramUniforms _uniforms, _opaqueUniforms, _opaqueTexUniforms, _noPaletteUniforms;
@@ -1998,6 +2137,7 @@ private:
             _batchPaletteKinds = 0;
             return;
         }
+        wf_profile::RenderScope stateProfile(wf_profile::Part::State);
         LazyInit();
         UpdateMvp();
 
@@ -2063,24 +2203,35 @@ private:
             _pageProgram = LinkBuiltinProgram("#define WF_BATCH 1\n#define WF_OPAQUE 1\n");
             _pageUniforms = FetchUniformLocations(_pageProgram);
         }
-        glUseProgram(_scene.active ? _sceneProgram : _slots ? _pageProgram : sky ? _skyProg : paint ? _impastoProg : noPalette ? _noPaletteProg : opaqueTex ? _opaqueTexProg : opaque ? _opaqueProg : _prog);
-        const ProgramUniforms& uniforms = _scene.active ? _sceneUniforms : _slots ? _pageUniforms : sky ? _skyUniforms : paint ? _impastoUniforms
+        const LocalFreeProgram* simple = nullptr;
+        const GLuint sceneProgram = _scene.active && _testLights && CanSkipLights()
+            ? LocalFreeShader(simple) : _sceneProgram;
+        glUseProgram(_scene.active ? sceneProgram : _slots ? _pageProgram : sky ? _skyProg : paint ? _impastoProg : noPalette ? _noPaletteProg : opaqueTex ? _opaqueTexProg : opaque ? _opaqueProg : _prog);
+        const ProgramUniforms& uniforms = simple ? simple->uniforms : _scene.active ? _sceneUniforms : _slots ? _pageUniforms : sky ? _skyUniforms : paint ? _impastoUniforms
                                         : noPalette ? _noPaletteUniforms
                                         : opaqueTex ? _opaqueTexUniforms
                                         : opaque ? _opaqueUniforms : _uniforms;
         if (_scene.active) {
             const auto& fx = _scene.settings;
-            glUniformMatrix4fv(_sceneLoc.view,1,GL_FALSE,_textView);
-            glUniform2f(_sceneLoc.water,_shader.code==wfshader::WATR ? fx.reflection : 0.f,fx.phase);
+            auto& tally = wf_profile::pacing().lights;
+            if (tally.mode >= 0) {
+                const unsigned faces = (_curMesh ? (_curMesh->index32 ? _idx32.size() : _idx16.size()) : _cpu.size()) / 3;
+                ++tally.draws;
+                tally.triangles += faces;
+                if (simple) { ++tally.skipped; tally.skippedTriangles += faces; }
+            }
+            const auto& loc = simple ? simple->locations : _sceneLoc;
+            glUniformMatrix4fv(loc.view,1,GL_FALSE,_textView);
+            glUniform2f(loc.water,_shader.code==wfshader::WATR ? fx.reflection : 0.f,fx.phase);
             const bool baked=fx.baked && _shader.code==wfshader::LMAP && _shader.relief;
-            glUniform1f(_sceneLoc.receiveLocal,_shader.receiveLocal ? 1.f : 0.f);
-            glUniform4f(_sceneLoc.effect,_shader.code==wfshader::EMIS ? _shader.strength*fx.power : 0.f,
+            glUniform1f(loc.receiveLocal,_shader.receiveLocal ? 1.f : 0.f);
+            glUniform4f(loc.effect,_shader.code==wfshader::EMIS ? _shader.strength*fx.power : 0.f,
                         fx.shadow ? 1.f : 0.f,baked ? 1.f : 0.f,float(fx.debug));
             if (baked) {
-                glUniform4f(_sceneLoc.bakeUV,_shader.scaleU,_shader.scaleV,_shader.offsetU,_shader.offsetV);
+                glUniform4f(loc.bakeUV,_shader.scaleU,_shader.scaleV,_shader.offsetU,_shader.offsetV);
                 glActiveTexture(GL_TEXTURE2);
                 _shader.relief->SetGLTexture();
-                glUniform1i(_sceneLoc.bake,2);
+                glUniform1i(loc.bake,2);
                 glActiveTexture(GL_TEXTURE0);
             }
         } else if (sky || paint) {
@@ -2094,9 +2245,22 @@ private:
             glUniform1i(uniforms.relief, 2);
             glActiveTexture(GL_TEXTURE0);
         }
-        if (drawOpacity < 1.0f) {
+        if (_probe != Workload::Disabled) {
+            auto& workload = wf_profile::pacing().workload;
+            ++workload.draws;
+            workload.textured += _curTexture != nullptr;
+            workload.blended += drawOpacity < 1.f;
+            workload.cutouts += _alphaCutout;
+            workload.triangles += (_curMesh ? (_curMesh->index32 ? _idx32.size() : _idx16.size()) : _cpu.size()) / 3;
+        }
+        if (_probe == Workload::Overdraw) {
+            glEnable(GL_BLEND);
+            glBlendFunc(GL_ONE, GL_ONE);
+            glDepthMask(GL_FALSE);
+        } else if (drawOpacity < 1.0f) {
             glEnable(GL_BLEND);
             glBlendFuncSeparate(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA, GL_ONE, GL_ONE_MINUS_SRC_ALPHA);
+            if (_probe == Workload::NoBlend) glDisable(GL_BLEND);
             glDepthMask(GL_FALSE);
         } else {
             glDisable(GL_BLEND);
@@ -2107,7 +2271,8 @@ private:
         glUniformMatrix4fv(uniforms.mvp, _slots ? _matrixCount : 1, GL_FALSE, _slots ? _projections[0] : _mvp);
         glUniformMatrix4fv(uniforms.mv,  _slots ? _matrixCount : 1, GL_FALSE, _slots ? _models[0] : _mv);
         // A prelit batch is unlit by definition: its vertex colors are final.
-        glUniform1i(uniforms.lighting, (_lightingEnabled && !_curPrelit) ? 1 : 0);
+        glUniform1i(uniforms.lighting, _lightingEnabled && !_curPrelit &&
+                    _probe != Workload::NoVertex && _probe != Workload::Unlit ? 1 : 0);
         glUniform1i(uniforms.compact, compactDraw ? 1 : 0);
         glUniform3fv(uniforms.ambient, 1, _ambient);
         // The camera view saved for labels also preserves world +Z in eye
@@ -2172,7 +2337,7 @@ private:
                 _curTexture->RecordMipFiltering(mipLevel);
             }
             glUniform1i(uniforms.tex, 0);
-            glUniform1i(uniforms.useTex, _modulateTexture ? 3 : 1);
+            glUniform1i(uniforms.useTex, _probe == Workload::NoTexture ? 0 : _modulateTexture ? 3 : 1);
             glUniform1i(uniforms.alphaCutout, _alphaCutout ? 1 : 0);
         }
         else
@@ -2202,10 +2367,13 @@ private:
                     float((_batchPaletteLight >> 8) & 255) / 255.f,
                     float(_batchPaletteLight & 255) / 255.f);
             }
-            glBufferData(GL_ELEMENT_ARRAY_BUFFER, GLsizeiptr(bytes),
-                         mesh.index32 ? static_cast<const void*>(_idx32.data())
-                                      : static_cast<const void*>(_idx16.data()),
-                         GL_STREAM_DRAW);
+            {
+                wf_profile::RenderScope timing(wf_profile::Part::IndexUpload);
+                glBufferData(GL_ELEMENT_ARRAY_BUFFER, GLsizeiptr(bytes),
+                             mesh.index32 ? static_cast<const void*>(_idx32.data())
+                                          : static_cast<const void*>(_idx16.data()),
+                             GL_STREAM_DRAW);
+            }
             // glBufferData orphans the old storage before each draw. Sharing
             // the name does not overwrite indices consumed by earlier draws,
             // including when the next mesh uses a different index width.
@@ -2219,8 +2387,11 @@ private:
             wf_profile::count(wf_profile::Triangles, count / 3);
             wf_profile::count(wf_profile::StaticDraws);
             wf_profile::count(wf_profile::StaticIndexBytes, bytes);
-            glDrawElements(GL_TRIANGLES, GLsizei(count),
-                           mesh.index32 ? GL_UNSIGNED_INT : GL_UNSIGNED_SHORT, (void*)0);
+            {
+                wf_profile::RenderScope timing(wf_profile::Part::Draw);
+                glDrawElements(GL_TRIANGLES, GLsizei(count),
+                               mesh.index32 ? GL_UNSIGNED_INT : GL_UNSIGNED_SHORT, (void*)0);
+            }
             _idx16.clear();
             _idx32.clear();
         }
@@ -2228,15 +2399,21 @@ private:
         {
         glBindVertexArray(_vao);
         glBindBuffer(GL_ARRAY_BUFFER, _vbo);
-        glBufferData(GL_ARRAY_BUFFER,
-                     GLsizeiptr(_cpu.size() * sizeof(Vert)),
-                     _cpu.data(),
-                     GL_STREAM_DRAW);
+        {
+            wf_profile::RenderScope timing(wf_profile::Part::VertexUpload);
+            glBufferData(GL_ARRAY_BUFFER,
+                         GLsizeiptr(_cpu.size() * sizeof(Vert)),
+                         _cpu.data(),
+                         GL_STREAM_DRAW);
+        }
         wf_profile::count(wf_profile::Uploads);
         wf_profile::count(wf_profile::UploadBytes,_cpu.size() * sizeof(Vert));
         wf_profile::count(2);
         wf_profile::count(3,_cpu.size()/3);
-        glDrawArrays(GL_TRIANGLES, 0, GLsizei(_cpu.size()));
+        {
+            wf_profile::RenderScope timing(wf_profile::Part::Draw);
+            glDrawArrays(GL_TRIANGLES, 0, GLsizei(_cpu.size()));
+        }
         }
 
         glBindVertexArray(0);

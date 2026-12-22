@@ -1091,7 +1091,7 @@ Level::Level
             bool validLighting = true;
             switch (objdata->type) {
                 case Actor::BeechSettings_KIND:
-                    validLighting = _lightingControls.bind<_BeechSettings>(registered, error);
+                    validLighting = _lightingControls.bind<_BeechSettings>(registered, error, wf_profile::enabled());
                     break;
                 case Actor::FaerySettings_KIND:
                     validLighting = _lightingControls.bind<_FaerySettings>(registered, error);
@@ -1762,6 +1762,13 @@ AdjustCameraParameters(Vector3& position,Euler& rotation)
 void Level::BeginSceneLighting()
 {
     RBLighting fx = _lightingControls.defaults;
+    const auto meshes = wfglobals::meshSettings();
+    fx.skipUnreachable = meshes.skipUnreachable;
+    auto& pacing = wf_profile::pacing();
+    if (pacing.active && meshes.compareLightVisibility) {
+        fx.skipUnreachable = (_mailboxes.ReadMailbox(EMAILBOX_WALL_SECOND).WholePart() / 15) % 2;
+        pacing.lights.mode = int(fx.skipUnreachable);
+    }
     fx.power *= _sceneEmission;
     fx.phase = _mailboxes.ReadMailbox(EMAILBOX_WALL_SECOND).AsFloat()*3.14159265f;
     auto actorAt = [this](int id) -> Actor* {
@@ -1824,9 +1831,15 @@ Level::RenderScene()
     // Reset to authored strengths when the next level has no live controls.
     RendererBackendGet().SetHemisphereFill(_hasHemisphereFill ? _mailboxes.ReadMailbox(579).AsFloat() : 0.f);
     RendererBackendGet().SetSurfaceRelief(_hasPaintControls ? _mailboxes.ReadMailbox(578).AsFloat() : 1.f);
-    wf_profile::begin(wf_profile::Render);
+    wf_profile::beginRender();
     const bool lighting = HasSceneLighting();
-    if (lighting) BeginSceneLighting();
+    if (lighting) {
+        wf_profile::RenderScope lighting(wf_profile::Part::Lighting);
+        BeginSceneLighting();
+    }
+    // A disabled or failed offscreen pass must clear before drawing the scene.
+    auto& window = wf_profile::pacing().window;
+    if (window.pending && !window.claimed) window.clear();
     if(_bitmapPresenter)_bitmapPresenter->BeginLabels();
 	DBSTREAM1( cdebug << "Level::RenderScene" << std::endl; )
 	Validate();
@@ -1939,6 +1952,7 @@ Level::RenderScene()
 
 			if ( actor && actor->isVisible() && !IsMeshMatte(actor) )
 			{
+                wf_profile::RenderScope renderActor(wf_profile::Part::Actor);
                 wf_profile::count(1);
                 bool bitmapLabel=false;
                 if(_bitmapPresenter){
@@ -1973,7 +1987,7 @@ Level::RenderScene()
     _viewPort.Render();
     if (lighting) RendererBackendGet().ResolveLighting();
     StaticMeshSampleGauges();		// E3 byte gauges, inside the profiled frame
-	wf_profile::end(wf_profile::Render);
+	wf_profile::endRender();
 	wf_profile::end_frame();
 	Validate();
 }

@@ -4,6 +4,31 @@ The playable WF Clocks entry is `gnome_cuckoo_village`. The desktop level and th
 [design study](../../docs/plans/2026-12-22-gnome-cuckoo-village.html) share
 geometry, settings, the Blender exporter and the zForth director.
 
+## Adaptive ground on GL
+
+Two live controls in **Rendering** default to on for Under the Beech.
+
+- **Adaptive winter ground** splits the snow into 16 meshes with a common
+  origin. The four 10 × 10 m cells nearest the clock lantern cover much less
+  ground than a uniform grid. Turn this off to restore the original single
+  winter mesh. Woodland terrain and the separate burrow cutaway are unchanged.
+- **Skip unreachable lights** selects the simpler GL program for meshes
+  outside all active lamp bounds. Leave this on when comparing ground layouts.
+  The separate **Lighting → Cull distant lights** switch checks each pixel
+  in the full program.
+
+The [Cast1 comparison](../../docs/investigations/2026-12-22-beech-light-coverage.html#ground)
+uses 100 houses in the fixed wide view at 1920 × 1080. For live comparisons,
+hold the camera, season, time of day and house count constant.
+
+[The tile builder](winter_ground.py) expects the first four boxes in the
+winter layer to be the ground slabs. It preserves the open section in front
+of the first house, keeps the clock snow and other decorations in a separate
+draw and uses the original mesh transform for all tiles. Keep the same origin
+on both sides of each boundary to avoid single-pixel cracks. Mailbox 710
+still selects winter. The director gates the original mesh through 790 and
+the tiles and snow decorations through 791.
+
 ## Build and run
 
 From the repository root with the desktop player built, run

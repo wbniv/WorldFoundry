@@ -45,10 +45,14 @@ details{border-block:1px solid var(--edge);margin:1rem 0}
 code{font-size:.86em;overflow-wrap:anywhere}
 @media(max-width:960px){.timeline{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:620px){main{padding-top:1.8rem}.pair{grid-template-columns:1fr;gap:0}.timeline{grid-template-columns:repeat(2,minmax(0,1fr))}table{font-size:.81rem}td,th{padding:.4rem .35rem}}
+.ground-maps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.ground-maps svg{display:block;width:100%}
+@media(max-width:620px){.ground-maps{grid-template-columns:1fr}}
 </style>
 <main>
 <p class="kicker">Under the Beech &nbsp; / &nbsp; Cast1 &nbsp; / &nbsp; 1920 × 1080 &nbsp; / &nbsp; 22 Dec 2026</p>
 <h1 id="headline"></h1>
+<p><a href="#ground">Jump to the subdivision test with lighting on ↓</a></p>
 <p class="lead" id="opening"></p>
 <p>We kept all 100 houses in the wide winter view at noon. The normal run already skips unreachable lights on 439 of 482 scene draws. The first test switched the remaining 43 to the simpler GL program. Vertex lighting, emission, three bloom levels and final compositing stayed on.</p>
 <div class="wrap"><table>
@@ -81,9 +85,53 @@ code{font-size:.86em;overflow-wrap:anywhere}
 </div>
 <p id="check"></p>
 <p>In a separate desktop replay, we clipped the scene to this rectangle and ran the same depth queries. Only <b>21,721 of 2,166,485</b> samples from the 43 draws passed inside it. Of the winter ground’s 1,490,649 samples, just 4,960 passed inside. The woods and sky had none. This replay measured coverage only. It discarded the rest of the scene and provides no optimized FPS result.</p>
+<h2 id="ground">Subdividing the winter ground</h2>
+<p class="lead"><b>12.45 → 14.48 FPS on Cast1</b> with local lighting still on. Concentrating four small tiles around the lantern gained 2.03 FPS. Both 4 × 4 layouts cost the same number of draws.</p>
+<div class="wrap"><table>
+<thead><tr><th>Ground layout</th><th>Presented FPS by visit</th><th>Mean FPS</th><th>Δ FPS</th><th>Draws</th><th>Elapsed¹</th><th>CPU¹</th></tr></thead>
+<tbody>
+<tr><td>Original</td><td>12.45 → 12.45 → 12.45</td><td>12.45</td><td>—</td><td>482</td><td>5,408</td><td>3,896</td></tr>
+<tr><td>Uniform 4 × 4</td><td>13.09 → 13.18 → 13.18</td><td>13.15</td><td>+0.70</td><td>498</td><td>5,126</td><td>3,954</td></tr>
+<tr><td>Uniform 8 × 8</td><td>13.09 → 13.09 → 13.18</td><td>13.12</td><td>+0.67</td><td>546</td><td>5,148</td><td>4,161</td></tr>
+<tr class="total"><td>Adaptive 4 × 4</td><td>14.64 → 14.36 → 14.45</td><td>14.48</td><td>+2.03</td><td>498</td><td>4,653</td><td>3,989</td></tr>
+</tbody></table></div>
+<p class="note">¹ Normalized scanlines per frame at 60 Hz and 1,125 scanlines per refresh, independent of physical scanout. Draws exclude the FPS display. Differences use unrounded means.</p>
+<div class="ground-maps"></div>
+<p class="note">Overhead views at the same scale. Amber marks the tiles using the full lighting program in the desktop replay. The dot locates the primary lantern. The separate burrow cutaway is omitted. The sample counts include the snow decorations that shared the original ground draw.</p>
+<p>The adaptive layout uses four 10 × 10 m tiles at the lantern and twelve larger tiles elsewhere. The grid is fixed in the level. The renderer checks light reach as the camera and lamps move. In the wide view, four small tiles received the full shader, compared with three much larger tiles on either uniform grid.</p>
+<p>The adaptive layout saved 755 elapsed scanlines per frame while adding 93 thread CPU scanlines. Uniform 8 × 8 added 265 CPU scanlines and gave no measurable advantage over uniform 4 × 4. The game thread alone still exceeds the 30 FPS budget.</p>
+<p><b>Visual check.</b> Desktop frame 10 had 34 changed pixels with adaptive tiles, including a one-pixel gap at (1544, 466). Giving the tiles the original mesh’s shared origin closed the gap. The shared-origin frame still differed at 28 pixels, including 11 edge pixels that changed by more than one channel step. We then repeated the Cast1 run with the shared origin.</p>
+<h3>Shared origin · Cast1 verification</h3>
+<p><b>12.39 → 14.45 FPS (+2.06)</b> with local lighting preserved. This is the layout now enabled in Under the Beech. In Rendering, leave Skip unreachable lights on and toggle Adaptive winter ground to compare.</p>
+<div class="wrap"><table><thead><tr><th>Layout</th><th>Presented FPS by visit</th><th>Mean FPS</th><th>Elapsed¹</th><th>CPU¹</th></tr></thead>
+<tbody>
+<tr><td>Original</td><td>12.36 → 12.36 → 12.45</td><td>12.39</td><td>5,435</td><td>3,937</td></tr>
+<tr><td>Uniform 4 × 4</td><td>13.18 → 13.09 → 13.18</td><td>13.15</td><td>5,135</td><td>3,964</td></tr>
+<tr><td>Uniform 8 × 8</td><td>13.00 → 13.09 → 13.09</td><td>13.06</td><td>5,154</td><td>4,196</td></tr>
+<tr class="total"><td>Adaptive 4 × 4</td><td>14.45 → 14.45 → 14.45</td><td>14.45</td><td>4,667</td><td>3,999</td></tr>
+</tbody></table></div>
+<p>¹ Normalized scanlines per frame at 60 Hz and 1,125 scanlines per refresh, independent of physical scanout. The adaptive layout saved 768 elapsed scanlines per frame while adding 62 scanlines of thread CPU. The 30 FPS target allows 2,250 scanlines per frame.</p>
+<p>Job J‑03bac82b6ba3 used the same four-layout protocol. The production level retains only the original and adaptive options. Ten desktop pairs checked the images at fixed camera positions. Woodland and the burrow matched exactly. All differences larger than one colour step were at existing edges. Continuous motion still needs a visual review.</p>
+<p><a href="../diagnostics/under-the-beech-cast1-2026-12-22/ground/shared.json">Shared-origin FPS and stage timings</a></p>
+<p>Cast1 job J‑d3eda2ef3f86 cycled four layouts in one private build. We kept the same wide winter camera, 100 houses, local lighting, 1080p and three bloom levels. All 542 objects stayed resident in every mode, including the hidden test layouts. After 15 seconds of warmup, we recorded 195 seconds and scored three 11-second windows per layout. These results apply to the wide view.</p>
+<p><a href="../diagnostics/under-the-beech-cast1-2026-12-22/ground/results.json">Per-second counts, stage times and desktop checks</a> · <a href="../diagnostics/under-the-beech-cast1-2026-12-22/method.md#winter-ground-subdivision">Reproduction steps</a></p>
+<script>
+for(const [title,xs,ys,lit,count] of [
+ ['Uniform 4 × 4',[-300,-150,0,150,300],[-200,-100,0,100,200],[5,9,10],'949,413'],
+ ['Uniform 8 × 8',[-300,-225,-150,-75,0,75,150,225,300],[-200,-150,-100,-50,0,50,100,150,200],[27,35,36],'841,670'],
+ ['Adaptive 4 × 4',[-300,-4,6,16,300],[-200,-13,-3,7,200],[5,6,9,10],'40,739']
+]){
+ let cells=''
+ for(let i=0;i<xs.length-1;i++)for(let j=0;j<ys.length-1;j++){
+  const fill=lit.includes(i*(ys.length-1)+j)?'#ffbf69':'#284451'
+  cells+='<rect x="'+xs[i]+'" y="'+(-ys[j+1])+'" width="'+(xs[i+1]-xs[i])+'" height="'+(ys[j+1]-ys[j])+'" fill="'+fill+'" stroke="#101c26" stroke-width="1.8"/>'
+ }
+ document.querySelector('.ground-maps').insertAdjacentHTML('beforeend','<figure><svg viewBox="-300 -200 600 400" role="img" aria-label="'+title+' ground coverage">'+cells+'<circle cx="6.4" cy="2.92" r="4" fill="white" stroke="black" stroke-width="1.4"/></svg><figcaption>'+title+'<br><b>'+count+'</b> full-light samples</figcaption></figure>')
+}
+</script>
 <h2>What the shader can skip</h2>
 <p>The <a href="../../wfsource/source/gfx/glpipeline/backend_modern.cc">GL shader</a> already checks squared distance before incidence, shadow visibility and falloff. The full program still reconstructs position, computes a derivative normal and tests the light bounds. Selecting the simpler program for a whole draw also changes program switches and driver work. The all-off result measures their combined effect.</p>
-<p><b>Test the winter ground first.</b> For a live GL experiment, project every active lamp’s influence bounds every frame. For one lamp rectangle, draw the ground with the full program inside and use the simple program in up to four nonoverlapping strips outside. Keep depth, blending, draw order and the exact 3D range test intact. This preserves shader derivatives and avoids a second lighting pass over the same pixels. Count the extra submissions and repeated vertex work against any savings.</p>
+<p><b>Possible follow-up.</b> For a live GL experiment, project every active lamp’s influence bounds every frame. For one lamp rectangle, draw the ground with the full program inside and use the simple program in up to four nonoverlapping strips outside. Keep depth, blending, draw order and the exact 3D range test intact. This preserves shader derivatives and avoids a second lighting pass over the same pixels. Count the extra submissions and repeated vertex work against any savings.</p>
 <p>For overlapping lamps take a conservative union. Keep the ordinary full path for uncertain projections, near-plane intersections, unsupported materials and water reflections that can extend beyond the light radius. Keep the normal release defaults. Require pixel equality in moving views and compare FPS on Cast1 before expanding to other receivers.</p>
 <p id="budget"></p>
 <details><summary>Measurement windows, settings and reproduction</summary>

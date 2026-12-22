@@ -103,6 +103,18 @@ bash "$v/build_preview.sh"
 bash "$v/run_preview.sh" 17 --property=BeechSettings.Camera=2
 ```
 
+#### Compare ground lighting in the playable village
+
+In [Under the Beech](../../wflevels/gnome_cuckoo_village/README.md#adaptive-ground-on-gl), force Winter and hold a camera. Three controls affect different parts of the work.
+
+| Control | What it changes |
+|---|---|
+| Rendering → Adaptive winter ground | Switches between the original winter mesh and a fixed grid with smaller cells near the lantern. Woodland terrain stays unchanged. |
+| Rendering → Skip unreachable lights | Lets GL select a simpler program for a whole draw when no active local light can reach it. |
+| Lighting → Cull distant lights | Checks distance per pixel inside the full lighting program. |
+
+All three default to on in this village. To isolate subdivision, toggle only **Adaptive winter ground**. To isolate whole-draw rejection, hold the layout fixed and toggle only **Skip unreachable lights**. Keep the lantern lit in both comparisons. See the [tile maps and Cast1 results](../investigations/2026-12-22-beech-light-coverage.html#ground) and [mesh authoring steps](../level-building.md#subdivide-large-surfaces-around-local-lights).
+
 ### A plain room with two copies of one mesh
 
 Both lamps use `left.iff`. The [study generator](../plans/2026-12-22-gnome-cuckoo-village/light_study.py) places the point independently of the visible material. The seven runs below use the same camera and no level-specific lighting script.

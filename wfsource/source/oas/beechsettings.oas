@@ -27,4 +27,7 @@ TYPEHEADER(Beech Settings,BeechSettings)
 @define DEFAULT_SCENE_RESOLUTION 1
     @include scenelighting.inc
     @include global_settings.inc
+@define BEECH_WINTER_GROUND 1
+@define DEFAULT_SKIP_UNREACHABLE 1
+    @include light_visibility.inc
 TYPEFOOTER

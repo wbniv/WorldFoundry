@@ -692,6 +692,31 @@ Plan: [global level settings](plans/2026-11-22-global-level-settings.md).
 
 ### Materials and Cast1 performance
 
+#### Subdivide large surfaces around local lights
+
+A lantern can put an entire ground mesh on the full lighting program even when it lights only a few metres of snow. **Split the surface into independently drawable meshes** so the GL renderer can reject distant lights for each piece. Adding triangles inside the same draw leaves its bounds unchanged.
+
+Start with the [Under the Beech tile maps](investigations/2026-12-22-beech-light-coverage.html#ground). On Cast1 with 100 houses in a fixed wide winter view at 1920 × 1080, the original averaged **12.39 FPS**. A uniform 4 × 4 grid reached **13.15 FPS**, a uniform 8 × 8 grid reached **13.06 FPS**, and an adaptive 4 × 4 grid reached **14.45 FPS**. Both 4 × 4 layouts submitted 498 scene draws. Moving the cuts toward the lantern helped more than quadrupling the tile count.
+
+1. **Map the light paths.** Mark each lamp’s radius and travel on the overhead plan. Include the camera route and seasonal changes. Try small cells where lights spend time and broad cells elsewhere. In Beech, four 10 × 10 m cells surround the lantern path within a 600 × 400 m footprint. The grid stays fixed while the renderer checks light reach each frame.
+2. **Keep bounds local.** Separate distant decorations from the terrain. Keep the tiles independently drawable through export and check the actual batches. A batch can retain full lighting for every member when just one member needs it. Preserve the full path for reflective water where a lamp can appear beyond its radius.
+3. **Keep borders identical.** Use the same origin and transform for adjoining pieces of one continuous surface. Compute matching edge vertices from the same cut coordinates. Preserve face winding, texture scale, UV continuity and cutaways. Omit internal walls. In Beech, separately centring each tile exposed a sky pixel at (1544, 466). Sharing the original transform closed the gap. See the [Blender tile builder](../wflevels/gnome_cuckoo_village/winter_ground.py).
+4. **Measure the tradeoff.** Give the layout its own live setting. Hold light rejection on and compare the original, uniform and adaptive layouts in one build. Record presented FPS over time, scene draws, thread CPU and memory on Cast1. Use desktop sample counts to locate coverage and image differences. Measure FPS gains on the target device. Inspect seams in motion as the camera and lights cross tile boundaries.
+
+The [shared-origin measurements](investigations/2026-12-22-under-the-beech-rendering.md#subdividing-the-winter-ground) cover the wide view. Repeat the comparison on the most demanding part of your own route before choosing a layout.
+
+#### Measure rendering cost
+
+Start with presented FPS over time and `--frame-profile` for CPU totals and counters. For the GL renderer, `--render-profile` includes the frame profile and splits render work into exclusive CPU sections. On Android put the flag on its own line in a temporary diagnostic APK's `wf_args.txt`. Keep shipping assets free of profiling flags.
+
+Compare the sampled and control means before interpreting individual sections. Detailed CPU sampling takes one frame in five. A different frame probes asynchronous GPU timings when the GL scene lighting path and timer queries are available. The remaining three use just the original frame timer. Unsupported, disjoint or pending GPU queries cannot establish a GPU cost. Report GPU measurements separately because CPU submission and GPU execution overlap.
+
+Use the [Beech profiling procedure](diagnostics/under-the-beech-cast1-2026-12-22/method.md#render-timers) for log fields and verification. Keep the camera, resolution, time of day, visible content and instrumentation fixed for feature comparisons.
+
+Turning Bloom off still leaves the emission output and final composite in an active lighting pipeline. To measure them separately on modern GL, use the [fullscreen pass comparison](diagnostics/under-the-beech-cast1-2026-12-22/method.md#fullscreen-passes) with Full scene resolution and `--frame-profile`. Its scratch settings schema adds live Lighting views 4 (color only) and 5 (direct to screen). Keep both out of regular clock settings. Direct output skips the final color correction.
+
+For presentation stalls, use `--pacing-profile` on a diagnostic build. It includes `--frame-profile` and records steady wall and thread CPU timestamps around frame setup, updates, rendering, overlays, PageFlip and the Android EGL swap. Choose this separately from `--render-profile`. The Android launcher selects pacing if both are present. Keep EGL within the PageFlip budget and distinguish time off CPU from GPU execution. See [the two-device Beech protocol](diagnostics/under-the-beech-cast1-2026-12-22/method.md#frame-pacing).
+
 #### Mipmaps and geometry LOD are separate
 
 The global **Mipmapping** setting is on by default, but it can only use mip levels that the level's assets and backend provide. A new level does not automatically acquire mipmapped textures. List suitable minified textures in its `textile.flags` as `MIPMAP_TEXTURES=texture-a.tga,texture-b.tga`; the level build passes that list to Textile and attaches the generated mip assets. For a working example see [Gompa's flags](../wflevels/monastery_village/textile.flags). Verify the built output and the actual target backend, then compare the live setting off/on/off in one running build with the camera and other settings fixed. Show presented FPS over recorded windows, inspect near and far views and measure GPU memory separately from the level's arena.
