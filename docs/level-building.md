@@ -670,6 +670,19 @@ A settings object is an empty actor of its own `<Name>Settings` type whose field
     The Aquarium tanks do steps 6 and 7 through one helper, `wflevels/aquarium_tanks/tank_settings.py` (`place`, then `apply` on the assembled scripts); its Speed field is the pattern for a tank-wide speed: one time word times a factor, and every velocity the script writes to the engine times the same factor ([plan](plans/2026-12-11-aquarium-tank-settings.md)).
 
 7. **Read the fields from the script.** Get the field indices from the catalog tool (`wftools/wf_attr_edit/target/release/catalog <oad>`, build it with `task build-test-tools`) in the generator and write them into the director at export time, never by hand. The pattern, with a default for an absent overlay or field: `: word OWNER FIELD property@ if else drop DEFAULT then ;` (`property@` is `( actor field -- value valid )`; `OWNER` is the settings actor's index from the export). Test that every field changes the running scene. A real-VM director test needs the word too: append `: property@ 178 sys ;` to the bootstrap and answer syscall 178 from a table (`tests/verify_lantern_bridge_forth.py` and `tests/verify_iceland_cuckoo_village_forth.py`, which also checks the defaults with no holder at all).
+    **Keep reset and first launch in sync.** For a permanent level default, set the value in the settings schema. The compiled OAD supplies Blender's inherited values and the generated Android menu. Selecting the menu default removes the saved override. If the generator alone sets another value, the exported actor silently restores it on launch.
+
+    For example, Under the Beech defines these numeric defaults before the lighting include in its settings source. Resolution choice ID 1 means Full.
+
+    ```text
+    @define DEFAULT_SCENE_RESOLUTION 1
+    @define DEFAULT_BLOOM_INTENSITY 45
+    @define DEFAULT_BLOOM_RADIUS 34
+        @include scenelighting.inc
+    ```
+
+    Keep the shared fallback values guarded with `@ifndef`. Let the Blender object inherit these fields. Reserve forced overrides for temporary diagnostic exports. Recompile the schema and re-export the level before regenerating the menu.
+
 8. **Make the phone asset** with `scripts/gen-settings-capabilities.py` from the `.oad` into `android/screensaver/src/<flavor>/assets/`, and add the test (`tests/test_<name>_settings.py`: ranges, defaults, registry position; model `tests/test_sea_stars_settings.py`).
 9. **Audit and check on a device:** `python3 scripts/audit-level-settings.py --roster clocks --strict`; then install, start the level, hold OK for one second and expect the form to list your fields. The audit walks a roster manifest, so a level not yet in the pack is not listed; check it with the script's own `audit("<id>")` (import `scripts/audit-level-settings.py`) until it joins the roster. `--strict` exits 1 when any roster level lacks a piece, not only yours.
 

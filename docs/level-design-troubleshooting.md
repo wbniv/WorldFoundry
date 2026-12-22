@@ -10,6 +10,12 @@ The older level-specific investigations below retain their original context.
 
 ---
 
+## Why does Reset show one value and launch use another?
+
+Android clears the override when the selected value matches the menu default. The level then uses its exported actor. Check the field ID and value in the generated settings JSON against the compiled OAD and exported actor. A generator assignment or saved Blender property can override an inherited default. Move the intended default into the level schema, clear the redundant assignment, then rebuild both outputs. See the [Under the Beech example](level-building.md#adding-a-settings-object-to-a-level) and the [device checks](howto/cuckoo-clock-village.md#verify-the-village-defaults).
+
+---
+
 ## Why does a clock play alone but fail the rotation check?
 
 **Symptom.** The clock animates normally on desktop, but

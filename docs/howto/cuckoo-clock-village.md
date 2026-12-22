@@ -162,6 +162,19 @@ To measure lighting, keep the material inputs fixed and vary the live lighting c
 
 **Standard:** a large tiled surface seen at a grazing angle (terraces, a hillside, the ground, roofs, long plaster walls, water) is drawn with **mip levels**, and the plan proves it on cast1. Sampling such a surface's full-size texture without mips capped Cloudgate Gompa's fixed view at three refreshes a frame: in A/B/A runs on cast1, mipmaps off, on, off gave 19.98, 29.74 and 19.97 fps. Geometry was not the cause: hiding faces, a pre-tiled atlas and repeat in the shader all stayed near 20 fps, so do not try to fix a slow terrace by cutting polygons first. The hardware mechanism (GPU execution, texture cache or scheduling) was not measured. The engine now has a global **Mipmapping** setting, on by default; a plan still checks that the backend it runs on actually samples mips, compares presented FPS and frame pacing rather than looks alone, checks a packed atlas for neighbouring images bleeding into each other at the lower mips (edges, alpha cutouts, indexed palettes, anything updated live), and reads GPU memory separately from the level's engine arena (Gompa's mipmapped atlas cost about 18 MiB of GPU memory). The plan lists its big tiled surfaces and measures Mipmapping off and on, A/B/A in the same build, before dressing them. **A layout change reopens this check:** mip levels belong to the images named in the level's `textile.flags`, not to the meshes, so a surface that changes image can lose them without any error. Gompa's layout 3 dressed its lane in `flagstones` and its banks in `granite`, neither of them listed, and kept the old terraces' mesh names and settings, which made it look covered (2026‑12‑15). Adding them back sharpened the dial and stone but did not raise its frame rate, then near 12 fps: check mips first, then profile rather than assume. After any retexturing, compare the images on the large surfaces with `MIPMAP_TEXTURES`.
 
+## Verify the village defaults
+
+Follow the [settings recipe](../level-building.md#adding-a-settings-object-to-a-level) for village-specific defaults. Compare the generated menu with the exported settings actor, including inherited lighting fields. Under the Beech has a regression check for this.
+
+```sh
+bash scripts/clocks-levels.sh update gnome_cuckoo_village
+pytest -q tests/test_gnome_cuckoo_village.py::test_reset_values_match_the_exported_beech_settings
+task clocks-rotation-check
+task build-clocks-apk
+```
+
+On device, compare a clean launch with changing a value, resetting it, relaunching and rotating back into the village. Check the applied values. For scene resolution use the `Scene lighting` log entry because the TV can upscale a smaller buffer.
+
 ## Settings and sound
 
 | Setting | Values | Default | Status |
