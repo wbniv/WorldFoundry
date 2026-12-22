@@ -86,8 +86,7 @@ def test_committed_clocks_levels_and_bundle_carry_the_rotation_timer():
 
 
 def test_every_committed_clock_of_the_pack_carries_the_timer():
-    """The Clocks pack bundles the committed levels as they are. One rebuilt by hand with wflevels/<level>/build.sh and no
-    WF_ROTATION_TIMER=1 loses the timer, and the rotating screensaver then never leaves it (four did, 2026-12-16)."""
+    """A standalone built with rotation disabled must never enter the pack."""
     import level_manifest
     built = {i: ROOT / "wflevels" / f"{i}-standalone.iff" for i in level_manifest.read(ROOT / "wflevels/clocks-menu.manifest").ids}
     missing = [i for i, p in built.items() if p.exists() and b"wf-rotation-tick" not in p.read_bytes()]

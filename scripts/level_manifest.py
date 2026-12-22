@@ -40,8 +40,13 @@ class Manifest:
 
 def read(path: Path = AQUARIUM) -> Manifest:
     """Parse a manifest; a malformed line raises ValueError naming path:line."""
+    return parse(Path(path).read_text(encoding="utf-8"), path)
+
+
+def parse(text: str, path: Path) -> Manifest:
+    """Parse a working-tree or staged manifest, reporting the source path."""
     title, prompt, entries = "World Foundry", "Choose a game", []
-    for n, raw in enumerate(Path(path).read_text(encoding="utf-8").splitlines(), 1):
+    for n, raw in enumerate(text.splitlines(), 1):
         where, line = f"{path}:{n}", raw.strip()
         if not line or line.startswith("#"):
             continue

@@ -18,7 +18,7 @@ if [[ ! -x wftools/wf_attr_edit/target/release/catalog ]]; then
 fi
 python3 wflevels/bruegel_winter/materials.py
 blender --background --python-exit-code 1 --python wflevels/bruegel_winter/generate.py
-bash wftools/wf_blender/build_level_binary.sh bruegel_winter
+WF_ROTATION_TIMER="${WF_ROTATION_TIMER:-1}" bash wftools/wf_blender/build_level_binary.sh bruegel_winter
 # DiskTOC rounds the payload up without accounting for the eight-byte header.
 size=$(stat -c %s wflevels/bruegel_winter/bruegel_winter.lvl)
 if (( size % 2048 > 2040 )); then

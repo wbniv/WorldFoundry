@@ -166,18 +166,30 @@ and verify the resulting build on the target device before release.
 
 ## Verify clock rotation
 
-Use the level ID from `wflevels/clocks-menu.manifest`. This example uses
+Run `task clocks-rotation-check` before rebuilding to catch a bad direct
+build while its output is still on disk. This read-only check follows
+`wflevels/clocks-menu.manifest` and requires every listed standalone.
+Use `task clocks-rotation-check -- --scripts-only` before generating missing
+outputs, or `task clocks-rotation-check -- --staged` to check the Git index.
+
+| Gate | What it checks |
+| --- | --- |
+| `task clocks-update` and `task clocks-regenerate` | Before building, each roster script passes the timer default and respects an explicit override. |
+| `scripts/pack-clocks-bundle.py` | Before writing the bundle, each standalone has both timer markers. Custom manifests also get this check. |
+| `task build-clocks-apk` | After packaging, the validator checks the roster, standalone bytes and timer markers per entry. |
+
+For repairs use the level ID from the manifest. This example uses
 Færy Garden. Finish any direct builds first so they cannot overwrite the
 standalone during packaging.
 
 ```sh
 bash scripts/clocks-levels.sh update faery_garden
-pytest -q tests/test_clocks_bundle.py::test_every_committed_clock_has_the_rotation_timer
+task clocks-rotation-check
 task build-clocks-apk
 ```
 
-The targeted update enables rotation for the named clock. The test checks
-the manifest's standalones present on disk. The APK task updates the bundle
+The targeted update enables rotation for the named clock. The next command checks
+the whole roster. The APK task updates the bundle
 and validates the packaged levels. To recheck the exact release file before
 submission, run the following with the path to the APK being deployed.
 

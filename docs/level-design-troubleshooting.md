@@ -19,7 +19,11 @@ or the APK validator reports `rotation timer missing from <id>`.
 **Cause.** The clock hands and the Dream's request to advance to another level
 are independent. A direct rebuild can overwrite the rotating standalone with
 a timer-free version, even for an art-only change. This happened to Færy
-Garden. Its direct build now enables rotation by default.
+Garden. All 25 direct builds now enable rotation by default. The roster
+check also covers newly added clocks. Run `task clocks-rotation-check`
+to identify a bad script or standalone before repacking. If the commit
+hook fails but the working tree passes, use `task clocks-rotation-check -- --staged`
+and check which script and output versions you staged.
 
 **Recovery.** Finish any concurrent builds writing the same files. Follow the
 [rotation checks](howto/rebuild-aquarium-and-clocks.md#verify-clock-rotation)

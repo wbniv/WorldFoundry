@@ -353,7 +353,7 @@ source. Keep that injection out of the authored `.lev`. An explicit
 are shared. Restore the rotating build before committing or packing.
 
 Run the direct build with the variable unset, then run
-`pytest -q tests/test_clocks_bundle.py::test_every_committed_clock_has_the_rotation_timer`
+`task clocks-rotation-check`
 **before** a bundle update can mask a missing default. Follow the
 [APK verification steps](howto/rebuild-aquarium-and-clocks.md#verify-clock-rotation)
 to check the shipped result.

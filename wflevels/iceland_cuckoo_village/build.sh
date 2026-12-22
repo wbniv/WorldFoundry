@@ -15,7 +15,7 @@ cd "$ROOT"
 source scripts/level-build.sh
 wf_level_build "$0" "$@"
 blender --background --python-exit-code 1 --python wflevels/iceland_cuckoo_village/generate.py
-bash wftools/wf_blender/build_level_binary.sh iceland_cuckoo_village
+WF_ROTATION_TIMER="${WF_ROTATION_TIMER:-1}" bash wftools/wf_blender/build_level_binary.sh iceland_cuckoo_village
 python3 wflevels/iceland_cuckoo_village/about.py wflevels/iceland_cuckoo_village-standalone.iff
 # The phone form's capabilities asset (docs/level-building.md, settings recipe step 8).
 python3 scripts/gen-settings-capabilities.py --oad wfsource/source/oas/icelandvillagesettings.oad \

@@ -29,3 +29,9 @@ if [[ -n "$bad" ]]; then
     echo "Bypass (only if you know what you are doing): git commit --no-verify" >&2
     exit 1
 fi
+
+# Check the index so unstaged fixes cannot hide a broken clock in a partial commit.
+if ! git diff --cached --quiet -- wflevels/clocks-menu.manifest \
+        'wflevels/*/build.sh' 'wflevels/*-standalone.iff' scripts/clock_rotation.py; then
+    python3 scripts/clock_rotation.py --staged
+fi

@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_clock_update_skips_unchanged_and_rebuilds_only_changed_level(tmp_path):
-    for name in ("clocks-levels.sh", "build_node.py", "schema_access.py", "clock_dependencies.py", "clock_capabilities.py", "clock_about.py", "about_art.py", "level_schema_inputs.py", "level_artifacts.py"):
+    for name in ("clocks-levels.sh", "clock_rotation.py", "build_node.py", "schema_access.py", "clock_dependencies.py", "clock_capabilities.py", "clock_about.py", "about_art.py", "level_schema_inputs.py", "level_artifacts.py"):
         dest = tmp_path / "scripts" / name
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(ROOT / "scripts" / name, dest)

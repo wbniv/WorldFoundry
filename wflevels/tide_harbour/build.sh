@@ -16,7 +16,7 @@ wf_level_build "$0" "$@"
 # The build asks the catalog tool for TideHarbourSettings' field indices (as aquarium_sea_stars does).
 cargo build -q --release --offline --manifest-path wftools/wf_attr_edit/Cargo.toml
 blender --background --python-exit-code 1 --python wflevels/tide_harbour/blender_create_tide_harbour.py
-bash wftools/wf_blender/build_level_binary.sh tide_harbour
+WF_ROTATION_TIMER="${WF_ROTATION_TIMER:-1}" bash wftools/wf_blender/build_level_binary.sh tide_harbour
 # The phone's Dream form and the coordinator read the same fields from this capabilities asset (plan D13, step 4).
 python3 scripts/gen-settings-capabilities.py --oad wfsource/source/oas/tideharboursettings.oad \
     --inherited-oad wfsource/source/oas/actor.oad --actor-map wflevels/tide_harbour/actor-map.json \

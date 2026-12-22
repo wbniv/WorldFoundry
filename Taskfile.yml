@@ -1888,6 +1888,11 @@ tasks:
           unzip -l "$apk" | grep "lib/$abi/libwf_dream.so" >/dev/null || { echo "$apk has no lib/$abi/libwf_dream.so" >&2; exit 1; }
         done
 
+  clocks-rotation-check:
+    desc: "Check direct build defaults and standalone rotation timers for every clock."
+    cmds:
+      - python3 scripts/clock_rotation.py {{.CLI_ARGS}}
+
   clocks-bundle:
     desc: "Update the WF Clocks levels and bundle using content-based dependencies."
     deps: [clocks-update]
@@ -1895,11 +1900,13 @@ tasks:
   clocks-regenerate:
     desc: "Rebuild every clock of wflevels/clocks-menu.manifest and the local clocks bundle in the Blender container; commit changed standalone levels. task clocks-check verifies them (plan docs/plans/2026-11-21-tide-harbour-clock.md, Q12)"
     cmds:
+      - python3 scripts/clock_rotation.py --scripts-only
       - bash scripts/clocks-levels.sh regenerate
 
   clocks-update:
     desc: "Update changed clock levels and repack the Clocks bundle using content-based dependency state."
     cmds:
+      - python3 scripts/clock_rotation.py --scripts-only
       - bash scripts/clocks-levels.sh update
 
   clocks-check:

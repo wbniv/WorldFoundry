@@ -94,8 +94,39 @@ def test_the_clocks_tests_need_none_of_the_main_games_levels():
     assert "PLAIN_BUNDLES" not in vars(level_menu_harness), "read the main game's level list only when a test asks for it"
 
 
+def test_direct_clock_build_defaults_to_rotation():
+    """The pack builder forces rotation, masking missing defaults in direct builds."""
+    assert packer.clock_rotation.check(scripts_only=True) == len(MANIFEST.ids)
+
+
+@pytest.mark.parametrize("override", ["", "WF_ROTATION_TIMER=1 "])
+def test_rotation_gate_rejects_missing_default_and_forced_timer(monkeypatch, override):
+    real_read = packer.clock_rotation.read_bytes
+
+    def read(path, staged):
+        if path == LEVELS / "minute_machine/build.sh":
+            return (override + "bash wftools/wf_blender/build_level_binary.sh minute_machine").encode()
+        return real_read(path, staged)
+
+    monkeypatch.setattr(packer.clock_rotation, "read_bytes", read)
+    with pytest.raises(ValueError, match="minute_machine/build.sh"):
+        packer.clock_rotation.check(scripts_only=True)
+
+
+def test_pack_rejects_missing_rotation_before_overwriting_bundle(tmp_path, capsys):
+    manifest = tmp_path / "clocks-menu.manifest"
+    manifest.write_text("level good-standalone.iff | Good\nlevel broken-standalone.iff | Broken\n")
+    (tmp_path / "good-standalone.iff").write_bytes(b"wf-rotation-tick " * 3)
+    (tmp_path / "broken-standalone.iff").write_bytes(b"wf-rotation-tick")
+    out = tmp_path / "cd.iff"
+    out.write_bytes(b"previous bundle")
+    assert packer.main(["--manifest", str(manifest), "--output", str(out), "--no-link"]) == 2
+    assert "broken-standalone.iff: rotation timer missing" in capsys.readouterr().err
+    assert out.read_bytes() == b"previous bundle"
+
+
 def test_every_committed_clock_has_the_rotation_timer():
-    """Yule Lads' Cove was committed without it on 2026-12-17: a plain build.sh run leaves it out; build with WF_ROTATION_TIMER=1."""
+    """Check actual output too, including files rebuilt with an explicit timer override."""
     names = [word for line in (ROOT / "wflevels/clocks-menu.manifest").read_text().splitlines() if line.startswith("level ")
              for word in line.split() if word.endswith("-standalone.iff")]
     assert len(names) > 10

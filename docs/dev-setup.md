@@ -59,6 +59,12 @@ git config core.hooksPath scripts/git-hooks
 Activates the in-repo git hooks. Currently:
 - `pre-commit` — refuses newly added paths whose names contain printf-style format specifiers (e.g. `auto_%04i.png`, `frame_%05d.bin`) — see [docs/plans/2026-05-05-printf-filename-guard.md](plans/2026-05-05-printf-filename-guard.md) for context.
 
+The repo hook also checks the staged WF Clocks roster, direct builds and
+standalone timers when a level build script, standalone, clock manifest or
+rotation checker changes. If you use a shared hook, keep that configuration
+and run `task clocks-rotation-check -- --staged` before committing clock changes.
+See [Verify clock rotation](howto/rebuild-aquarium-and-clocks.md#verify-clock-rotation).
+
 ## Committed generated and stub sources
 
 Both of these are now tracked in git; the notes say where they come from:

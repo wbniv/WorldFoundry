@@ -23,6 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 import level_manifest  # noqa: E402
+import clock_rotation  # noqa: E402
 
 MANIFEST = ROOT / "wflevels/clocks-menu.manifest"
 BUNDLE = ROOT / "wflevels/clocks-cd.iff"
@@ -43,6 +44,7 @@ def pack(manifest: Path, output: Path, cdpack: Path) -> None:
         raise ValueError(f"{manifest} lists {', '.join(missing)} but no level is built for "
                          + ("it" if len(missing) == 1 else "them")
                          + f" (want {', '.join(m + level_manifest.SUFFIX for m in missing)} in {manifest.parent})")
+    clock_rotation.check(manifest)
     if not cdpack.exists():
         raise ValueError(f"cdpack not built: {cdpack} (cargo build --release in wftools/cdpack-rs, or set WF_CDPACK)")
     subprocess.run([str(cdpack), str(SHELL_MENU), "--manifest", str(manifest), "-o", str(output)],
