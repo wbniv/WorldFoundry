@@ -408,7 +408,7 @@
     ],
     "settings": {
       "count": {
-        "field": 137,
+        "field": 140,
         "values": [
           "None",
           "1 pair",
@@ -421,7 +421,7 @@
         "default": 6
       },
       "greeting": {
-        "field": 138,
+        "field": 141,
         "default": 1
       }
     },

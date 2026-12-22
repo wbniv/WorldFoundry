@@ -4,10 +4,11 @@
 
 | Feature | Implemented | Remaining work |
 |---|---|---|
+| [Impasto](2026-12-20-impasto-all-platforms.md) | The Midnight Painters uses `IMPA` for lit paint and `SKYI` for its prelit panorama. The Painted sky setting switches between Prelit and Impasto. | [Platform checks](../diagnostics/midnight-painters-2026-12-20/deployment.md) track remaining device coverage. |
 | [Watercolor](../howto/shaders/watercolor/index.html) | Under the Beech has wash and fine-line materials, live wash controls and local lighting. | Review the village lighting choices below. |
 | [Diffuse Phong](2026-12-22-phong.html#cast1) | Baseline has Flat and Phong rows. Cast1 release measurements cover both mesh paths. | Test closer views and other platforms. [Phase 2](2026-12-22-phong-todo.md) covers level adoption. |
 | [Cel shading](#reef) | Thai Reef Anime uses camera-wide toon bands, baked colours and outline geometry. | Add per-material light bands, a third Baseline row and the boxfish trial. |
-| [Underwater lighting](#underwater) | Aquarium already renders absorption and caustics. | Separate these effects from the camera style so either surface shader can use them. |
+| [Underwater lighting](#underwater) | Sea Stars and both Thai reefs share absorption and caustic controls. The same water calculation runs with Flat or diffuse Phong and scene lighting. [Engine captures](2026-12-22-underwater-lighting.html#captures) show the presets. | Measure the isolated effects on Cast1, verify Metal and hardware WebGL, then test the cel ramp. |
 
 **Cel shading is the remaining surface shader in this plan.** Normal mapping is a separate experiment. Gouraud stays deferred. Glossy reflections are outside this diffuse comparison.
 
