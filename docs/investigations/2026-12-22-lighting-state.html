@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What should a light remember? · World Foundry</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#183831;--accent:#935012;--paper:#fffefa;--line:#d6ded6}
+body{background:var(--paper);color:var(--ink);margin:0;font:17px/1.61 system-ui,sans-serif}
+header{background:#12342e;color:#fffdf3;border-bottom:4px solid #eda54e}
+section,figure,p{margin:1em 0}
+.wrap{width:min(100% - 40px,970px);margin:auto}
+header .wrap{padding:40px 0 31px}
+.eyebrow,legend{font:700 12px system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#f8c479}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.14}
+h1{font-size:clamp(42px,6.6vw,72px);margin:13px 0 16px;letter-spacing:-.025em}
+.meta{color:#cde2d9;font-size:14px}
+nav{display:flex;gap:7px 20px;flex-wrap:wrap;margin-top:23px;font-size:14px}
+nav a{color:white}
+a{color:#00624f;text-underline-offset:3px;overflow-wrap:anywhere}
+a:hover{color:var(--accent)}nav a:hover{color:#f8c479}
+main.wrap{padding:9px 0 68px}
+main>p:first-child{font:24px/1.52 Georgia,serif;margin-top:1em}
+h2{margin:1.5em 0 .55em;padding-top:.7em;border-top:1px solid #afc5b9;font-size:clamp(30px,4vw,39px)}
+h3{margin:1.5em 0 .5em;font-size:clamp(24px,3.3vw,30px);color:#884510}
+img{display:block;max-width:100%;width:100%;border-radius:9px}
+p:has(>em:only-child){font-size:14px;color:#496159}
+.scroll{overflow-x:auto;margin:22px 0}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+th{text-align:left;background:#e6eee8;font-weight:650}
+th,td{border-bottom:1px solid var(--line);padding:10px 12px;vertical-align:top}
+tr:nth-child(even){background:#f6f7f2}td:has(img){width:50%;padding:7px 3px}
+code{background:#edf1ea;border-radius:4px;padding:.08em .25em;font-size:.9em;overflow-wrap:anywhere}
+pre{padding:20px;background:var(--ink);color:#fff9dd;border-radius:8px;overflow-x:auto}pre code{background:none}
+#probe{background:#143832;color:white;border-radius:12px;padding:22px 25px}
+.controls,.metrics{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+fieldset{border:0;margin:0;padding:0;min-width:0}legend{margin-bottom:10px}
+button{font:600 14px system-ui;color:white;background:transparent;border:1px solid #829e95;cursor:pointer;padding:9px 13px;margin:0 3px 6px 0;border-radius:6px}
+button[aria-pressed=true]{background:#ffcc81;color:#143832;border-color:#ffcc81}
+button:focus-visible{outline:3px solid white;outline-offset:2px}
+.metrics{margin:20px 0 16px;display:grid;grid-template-columns:repeat(4,1fr)}
+.metrics b{font-size:clamp(23px,3vw,34px);font-weight:550;display:block;font-variant-numeric:tabular-nums}
+.metrics span,.hint{font-size:13px;color:#cfe1db}
+.track{height:6px;background:#345a50;border-radius:4px;margin-top:6px}.track i{display:block;height:100%;background:#ffcc81;border-radius:4px}
+.metrics>div:first-child i{background:#7cd4bc}
+@media(max-width:680px){body{font-size:16px}.wrap{width:calc(100% - 30px)}#probe{padding:17px 13px}.metrics{grid-template-columns:repeat(2,1fr)}button{padding:9px 7px}th,td{padding:8px}table{min-width:540px}pre{font-size:14px}}
+@media print{header,#probe{background:white;color:#143832}nav,#probe{display:none}.meta,.eyebrow{color:#143832}body{font-size:11pt}h2,h3{break-after:avoid}tr,img,pre{break-inside:avoid}.scroll{overflow:visible}pre{white-space:pre-wrap}}
+.flow{display:flex;align-items:stretch;gap:10px;margin:24px 0}.flow div{flex:1;border-radius:9px;background:#e6eee8;padding:17px;font-size:14px}.flow b{display:block;font:700 19px Georgia;margin-bottom:7px}.flow div:last-child{background:#ffdfaa}.flow i{align-self:center;font-style:normal;color:#886331}.demo{background:#143832;padding:22px 26px;color:white;border-radius:14px}.demo label{display:block}.demo input{width:100%;accent-color:#ffcc81}.demo input[type=checkbox]{width:auto}.demo output{font-variant-numeric:tabular-nums;color:#ffcc81;font-size:23px}.demo small{color:#cae4dd}.demo .track{margin:14px 0}.demo .track i{transition:width .15s}h2{scroll-margin-top:14px}main>p:first-child{margin-top:1.1em}@media(max-width:680px){.flow{flex-direction:column;gap:3px}.flow i{transform:rotate(90deg)}}@media print{.demo{display:none}}</style></head><body>
+<header><div class="wrap"><div class="eyebrow">World Foundry &nbsp; / &nbsp; Investigations</div>
+<h1>What should a light remember?</h1><div class="meta">22 December 2026 &nbsp; · &nbsp; Lighting design review &nbsp; · &nbsp; Revision d7e5e8d1b</div>
+<nav><a href="#persistence">#5 · Room changes</a><a href="#power">#3 · Power</a><a href="#registration">#6 · Registration</a><a href="2026-12-22-lighting-mailboxes.html">Original review ↗</a></nav></div></header><main class="wrap"><p>An artist doubles a lantern’s power in Blender. A script makes it flicker. The player turns it off, leaves the room and returns. <strong>The lantern should still be off. When relit, it should flicker at the new brightness.</strong> Three decisions determine whether that works.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Order</th>
+<th>Decision</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 · <a href="#persistence">#5</a></td>
+<td>Keep live mesh values on the actor across room changes.</td>
+<td>Reset path found in source. Two-room reproduction pending.</td>
+</tr>
+<tr>
+<td>2 · <a href="#power">#3</a></td>
+<td>Give the artist the base intensity and the director a multiplier.</td>
+<td>Duplicate power values confirmed in the generator.</td>
+</tr>
+<tr>
+<td>3 · <a href="#registration">#6</a></td>
+<td>Register shared lighting settings explicitly.</td>
+<td>Label-based discovery confirmed. Collision test pending.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <a href="2026-12-22-lighting-mailboxes.html">original mailbox investigation</a> covers all six findings. Færy Garden now reads porch positions from actors, separates emission from illumination and attaches the wick to its prop. The three remaining proposals below require separate approval for engine work. This document describes a design, with no implementation changes.</p>
+<h2 id="persistence">5 · Preserve the actor’s live state</h2>
+<p>Imagine two lanterns sharing one mesh. Extinguish the left lantern with a single script write. If the room is unloaded to free graphics memory, the actor can outlive its render object. Which value should the replacement render object receive?</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Existing code, predicted</th>
+<th>Proposed behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Create both actors</td>
+<td>Both use emission scale 1</td>
+<td>Both use emission scale 1</td>
+</tr>
+<tr>
+<td>Set the left scale to 0</td>
+<td>Left dark, right glowing</td>
+<td>Left dark, right glowing</td>
+</tr>
+<tr>
+<td>Evict the room’s render assets</td>
+<td>Actors retain their fields</td>
+<td>Actors retain their fields</td>
+</tr>
+<tr>
+<td>Bind the same actors again</td>
+<td>Left can reset to 1</td>
+<td>Left stays at 0, right stays at 1</td>
+</tr>
+<tr>
+<td>Destroy and recreate the left actor</td>
+<td>Authored default</td>
+<td>Authored default unless saved state restores it</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <a href="../../wfsource/source/room/actrooms.cc">room manager</a> unbinds stationary objects when a room leaves the active set. On re-entry, <a href="../../wfsource/source/game/actor.cc">Actor::BindAssets</a> reads <code>Emission scale</code> and <code>Receive local light</code> from the Mesh OAD again when scene lighting is active. This can discard both a previous runtime override and a write made before the first bind. A director rewriting every tick can mask the problem.</p>
+<p><strong>Proposed lifecycle.</strong> Follow the existing actor-scale pattern. Initialization must be independent of which room first activates the lighting pass.</p>
+<div class="flow"><div><b>Create</b>Read OAD defaults once.</div><i>→</i><div><b>Edit</b>Actor keeps live values.</div><i>→</i><div><b>Evict</b>Release render assets.</div><i>→</i><div><b>Return</b>Apply live values to the new draw object.</div></div>
+
+<ol>
+<li><strong>Construct.</strong> Read the authored values once into the actor. Defaults are 1 for emission scale and enabled for reception.</li>
+<li><strong>Write.</strong> Update the actor immediately. If it has a render object, forward the values to that instance.</li>
+<li><strong>Bind or rebind.</strong> Apply the actor’s current values to the new render object. Keep the shared mesh and material unchanged.</li>
+<li><strong>Unbind.</strong> Release graphics resources. Keep the actor fields until the actor itself is destroyed.</li>
+</ol>
+<p>This concerns the lifetime of one actor. Saving across a restart is a separate feature. No new mailboxes are needed.</p>
+<p><strong>Acceptance test.</strong> Use two stationary actors sharing a mesh and a second room far enough away to trigger actual eviction. Set the first actor’s scale to 0.25 and disable reception once. Confirm unbinding occurred, return and read both actors before another script write. Expect 0.25/off and 1/on. Capture both in the same view. Repeat with a pre-bind write and with a newly created actor.</p>
+<h2 id="power">3 · Keep Blender in charge of base power</h2>
+<p><img alt="The lantern carrier and the pool of light on the boards in the Under the Beech desktop study" src="../plans/2026-12-22-gnome-cuckoo-village/checks/lantern-on.png" /></p>
+<p><em>Under the Beech desktop study. The wick’s visible glow belongs to the mesh. The orange light on the boards comes from a Point.</em></p>
+<p>The <a href="../../wflevels/gnome_cuckoo_village/generate.py">current level generator</a> sets native Blender energy to 4π times the intended engine intensity. The <a href="../../wftools/wf_blender/export_level.py">exporter</a> converts that energy back to engine units. The duplication happens when the director writes absolute power every tick. Editing only the authored lantern from 1.5 to 2.5 therefore lasts until the first enabled tick.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Point</th>
+<th style="text-align: right;">Authored intensity</th>
+<th>Director output today</th>
+<th style="text-align: right;">Suggested base for visual parity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Carrier and trail lanterns</td>
+<td style="text-align: right;">1.5 each</td>
+<td>1.5 × enabled</td>
+<td style="text-align: right;">1.5 each</td>
+</tr>
+<tr>
+<td>Fireplace</td>
+<td style="text-align: right;">2.8</td>
+<td>(2.76 ± 0.2185) × reveal × enabled</td>
+<td style="text-align: right;">2.76</td>
+</tr>
+<tr>
+<td>Room fill</td>
+<td style="text-align: right;">0</td>
+<td>3 × darkness × reveal × enabled</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Porch</td>
+<td style="text-align: right;">0</td>
+<td>4 × window factor</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Perch</td>
+<td style="text-align: right;">0</td>
+<td>0.66 × window factor</td>
+<td style="text-align: right;">0.66</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <a href="../../wflevels/gnome_cuckoo_village/performance.py">window factor</a> already includes darkness, the window switch and a gain of 0.87. Retain that gain once. The fire’s current mean is 1.2 × 2.3 = 2.76 at full reveal. Preserving its motion calls for a relative amplitude of 0.095 / 1.2, about 7.92%. Choosing 2.8 as the new mean would brighten the fire by about 1.45%.</p>
+<p><strong>Migration detail.</strong> Three points start at zero. Multiplying those zeros would leave them permanently dark. Give each a nonzero base and initialize its animation gate before the first visible frame. Check for a flash on startup and resume. Use the same approach for the garden’s wick and porch points, whose current peak powers are 14 and 3.8.</p>
+<h3 id="three-ways-to-avoid-duplicate-constants">Three ways to avoid duplicate constants</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>Engine change</th>
+<th>Trade-off</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Generate script constants from the authored lights</td>
+<td>No</td>
+<td>One authoring source. Runtime edits still disappear at the next absolute write.</td>
+</tr>
+<tr>
+<td>Read the base once into a local user cell per actor</td>
+<td>No</td>
+<td>Needs allocated storage and initialization. Later base edits leave the cached value stale.</td>
+</tr>
+<tr>
+<td>Add <code>POINT_POWER_SCALE</code> as a local system mailbox</td>
+<td>Yes</td>
+<td>Base and animation remain independently editable. Requires a defined read/write contract and tests.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Recommendation.</strong> Keep <code>POINT_POWER</code> (3052) as the readable and writable base, initialized from the OAD. Default the proposed actor-local <code>POINT_POWER_SCALE</code> to 1. Multiply the two once while gathering lights. Use the effective value for the fixture budget and rendering. Never feed the previous frame’s product back into the next frame.</p>
+<section class="demo"><small>PROPOSED BEHAVIOUR · Interactive example in engine units</small>
+<p><label for="base">Base power</label><input id="base" type="range" min="0" max="5" step=".1" value="2.5"></p>
+<p><label for="gain">Animation multiplier</label><input id="gain" type="range" min="0" max="1.5" step=".01" value=".8"></p>
+<label><input id="gate" type="checkbox" checked> Light enabled</label>
+<div class="track"><i id="bar"></i></div><output id="formula" for="base gain gate"></output>
+<br><small>Turn the light off, edit its base, then turn it back on. This model illustrates the proposed calculation.</small></section>
+
+<p>For example, 2.5 × 0.8 gives 2.0. A scale of zero turns off the pool without erasing the base. A director can compute a single scale from switch × daylight gate × flicker. Give that product one writer so competing scripts cannot overwrite each other. Keep visible emission independent through <code>EMISSION_SCALE</code>. No mailbox number has been reserved for the proposal.</p>
+<p><strong>Acceptance test.</strong> Set one lantern to twice the other’s base. Toggle both off and on, edit the brighter base while off, then relight. Verify the new ratio, a time jump, a room rebind and a long flicker sequence without cumulative drift. Compare against the existing default at matched clock times.</p>
+<h2 id="registration">6 · Register the lighting settings explicitly</h2>
+<p><a href="../../wfsource/source/game/level.cc">Level::ReadLightingControls</a> currently recognizes a settings holder by finding one stored field whose key equals <code>Bloom intensity</code>. It then converts every stored field on that holder to an integer and puts it in a map keyed by name. The render loop consults that map for each view.</p>
+<p>A rename can prevent discovery. Two matching holders can overwrite each other’s values in load or edit order. Unrelated fields are copied even though the renderer consumes only lighting values. These are source-level risks. No conflicting live level has been demonstrated, and no performance cost has been measured.</p>
+<p><strong>Proposal.</strong> Let the settings registry declare an optional lighting group. Each level designates one provider. Resolve stable field identifiers at registration, validate types and units, and refresh a typed settings structure on load or relevant edits. Reject duplicate providers with both actor names. Use renderer defaults when no provider exists.</p>
+<div class="flow"><div><b>One provider</b>Beech, Garden or Level Render Settings</div><i>→</i><div><b>Registry</b>Validate ownership, field IDs and types.</div><i>→</i><div><b>Typed settings</b>Convert values on load and edit.</div><i>→</i><div><b>Render view</b>Read the current settings directly.</div></div>
+
+<p><a href="../../wfsource/source/oas/beechsettings.oas">Under the Beech</a> and <a href="../../wfsource/source/oas/levelrendersettings.oas">Level Render Settings</a> include <a href="../../wfsource/source/oas/scenelighting.inc">scenelighting.inc</a>. <a href="../../wfsource/source/oas/faerysettings.oas">Færy Garden</a> declares its own fields interleaved with garden controls. Share the definition while preserving the garden’s default bake, reflection and live switches. Verify saved field IDs and regenerate the settings catalogue. The provider examples are alternatives for a level.</p>
+<h3 id="what-belongs-in-the-typed-settings">What belongs in the typed settings?</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Fields and types</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bloom</td>
+<td>Enabled (bool), intensity, radius, threshold and softness (floats), quality (integer)</td>
+</tr>
+<tr>
+<td>Image</td>
+<td>Exposure and emission (floats), scene bloom and conserve energy (bools)</td>
+</tr>
+<tr>
+<td>Surface effects</td>
+<td>Baked light and reflection (bools)</td>
+</tr>
+<tr>
+<td>Rendering</td>
+<td>Scene resolution and lighting view (enums), compact composite and distant light culling (bools)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Convert percentages to factors once at the settings boundary. Keep this structure inside the engine. A new invisible Blender actor would add another object to maintain without supplying any light positions or material properties.</p>
+<p><strong>Acceptance test.</strong> Load a plain room, a point-only room and an emission-only room with no provider. Verify ordinary pass bypass and automatic activation respectively. Then test one valid provider, an unrelated field called Bloom intensity, a renamed display label and two competing providers. Compare all live settings before and after migration in both villages.</p>
+<h2 id="which-values-deserve-a-mailbox">Which values deserve a mailbox?</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Owner and interface</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Colour, range, shadow and base power</td>
+<td>Light actor, local system mailboxes</td>
+</tr>
+<tr>
+<td>Power multiplier</td>
+<td>Light actor, proposed local system mailbox</td>
+</tr>
+<tr>
+<td>Emission scale and local light reception</td>
+<td>Mesh actor, existing local system mailboxes</td>
+</tr>
+<tr>
+<td>Intentional fade across every emitter</td>
+<td>Level, global system mailbox <code>SCENE_EMISSION</code> (1939)</td>
+</tr>
+<tr>
+<td>Bloom, exposure, debug view and resolution</td>
+<td>Registered settings. Consider an exposure mailbox only if scripts need animation.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Order of work.</strong> Fix the lifetime problem first. Then establish the base-power contract and migrate both villages. Finally, prove explicit registration with lighting before generalizing it to WATERCOLOR, Impasto or hemisphere fill. Each change has its own acceptance test and can be reviewed independently.</p>
+<p><a href="../reference/scripted-light-controls.md">Scripted controls</a> · <a href="../howto/lighting.md">Lighting HOWTO</a> · <a href="2026-12-22-lighting-mailboxes.html#probe">Garden measurements and comparison</a></p></main><script>
+const field=id=>document.getElementById(id);
+function update(){
+ const base=Number(field('base').value), gain=field('gate').checked?Number(field('gain').value):0;
+ field('formula').value=base.toFixed(1)+' × '+gain.toFixed(2)+' = '+(base*gain).toFixed(2);
+ field('bar').style.width=(100*base*gain/7.5)+'%';
+}
+document.querySelectorAll('input').forEach(i=>i.addEventListener('input',update)); update();
+</script></body></html>
