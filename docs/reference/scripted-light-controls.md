@@ -14,7 +14,8 @@ Neither requires allocating user mailboxes. See [mailbox scope rules](../level-b
 | Target | Name | ID | Behaviour |
 |---|---|---|---|
 | Any Light | `LIGHT_RED`, `LIGHT_GREEN`, `LIGHT_BLUE` | 3048–3050 | Each channel starts at its authored value, clamps to 0–1 and rounds to an 8-bit channel. |
-| Point | `POINT_POWER` | 3052 | Intensity from 0 to 1024. Zero removes spill. Writes use engine intensity directly. The Blender energy conversion happens only during export. |
+| Point | `POINT_POWER` | 3052 | Base intensity from 0 to 1024. Blender energy conversion happens once at export. A write changes the base even while the lamp is off. |
+| Point | `POINT_POWER_SCALE` | 3057 | Multiplier from 0 to 16, initially 1 unless authored otherwise. Effective power equals base × scale. |
 | Point | `POINT_RANGE` | 3055 | Cutoff from 0.01 to 1024 world units. |
 | Point | `POINT_SHADOW` | 3056 | Boolean, initially on. Requires a primary source with a blocker. Turning it off leaves the primary slot reserved. |
 | Mesh | `EMISSION_SCALE` | 3053 | Multiplier from 0 to 16, normally 1. Affects this actor’s emitting material slots. |
@@ -57,7 +58,7 @@ Keep the dial legible, light the nearby boards and make the visible wick glow.
 ```forth
 0 INDEXOF_RECEIVE_LOCAL_LIGHT dial write-actor-mailbox
 3 INDEXOF_POINT_RANGE wick write-actor-mailbox
-1.5 INDEXOF_POINT_POWER wick write-actor-mailbox
+1 INDEXOF_POINT_POWER_SCALE wick write-actor-mailbox
 1 INDEXOF_EMISSION_SCALE lantern write-actor-mailbox
 ```
 
@@ -65,8 +66,10 @@ Extinguish this lantern while the other instances remain lit.
 
 ```forth
 0 INDEXOF_EMISSION_SCALE lantern write-actor-mailbox
-0 INDEXOF_POINT_POWER wick write-actor-mailbox
+0 INDEXOF_POINT_POWER_SCALE wick write-actor-mailbox
 ```
+
+Restore both scales to 1 to relight at the current base. For flicker, write a fresh multiplier each tick. Mesh emission and reception retain their last values across room eviction and rebind, including writes made before the first bind.
 
 For a scene-wide test, halve all emission, then restore the default in a later frame.
 

@@ -44,7 +44,7 @@ TYPEHEADER(Light)
     TYPEENTRYOBJREFERENCE(Light blocker,,,,,,,SHOW_AS_VECTOR)
     TYPEENTRYBOOLEAN(Primary light,,0,SHOW_AS_CHECKBOX,"Use the shadow and reflection capable light slot","lightType==2")
 
-
+    TYPEENTRYFIXED32(Point power scale,,FIXED32(0),FIXED32(16),FIXED32(1),SHOW_AS_NUMBER,"Initial multiplier for scripted point lights","lightType==2")
 
 	PROPERTY_SHEET_FOOTER
 

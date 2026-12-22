@@ -74,7 +74,7 @@ def check_director(tmp_path, monkeypatch):
     monkeypatch.setattr(
         vm,
         "CONSTANTS",
-        village_vm.CONSTANTS + ["POINT_POWER", "POINT_SHADOW", "SCENE_EMISSION"],
+        village_vm.CONSTANTS + ["POINT_POWER_SCALE", "POINT_SHADOW", "SCENE_EMISSION"],
     )
     ids, _ = vm.build(tmp_path)
     with (tmp_path / "bootstrap.fth").open("a") as f:
@@ -100,7 +100,7 @@ def check_director(tmp_path, monkeypatch):
                     "ROTATION_A",
                     "ROTATION_B",
                     "ROTATION_C",
-                    "POINT_POWER",
+                    "POINT_POWER_SCALE",
                     "POINT_SHADOW",
                 )
                 if (index, ids[axis]) in writes
@@ -199,7 +199,7 @@ def check_director(tmp_path, monkeypatch):
         for sec, lit in [(47, 1), (45, 0), (26, 0), (46, 1)]:
             p = sample(17, 58, sec)
             assert cell(layout.PORCH) == lit
-            assert p["WickLight", "POINT_POWER"] > 0
+            assert p["WickLight", "POINT_POWER_SCALE"] > 0
             if sec == 26:
                 assert p["Faery5", "Y_POS"] == pytest.approx(9)
                 assert ("WickLight", "Z_POS") not in p
@@ -207,7 +207,7 @@ def check_director(tmp_path, monkeypatch):
                 assert p["Tool5", "Z_POS"] - 0.52 * math.cos(tilt) < 1.5
         set_field("Residents", 5)
         state = sample(17, 58, 47)
-        assert cell(layout.PORCH) == 1 and state["WickLight", "POINT_POWER"] == 0
+        assert cell(layout.PORCH) == 1 and state["WickLight", "POINT_POWER_SCALE"] == 0
         set_field("Residents", 6)
         for sec in [45, 46, 47, 78]:
             p = sample(9, 6 + sec // 60, sec % 60)
@@ -291,7 +291,7 @@ def check_director(tmp_path, monkeypatch):
             assert sum(cell(layout.HOUSES + i) for i in range(16)) == count
             assert sum(cell(layout.WINDOWS + i) for i in range(16)) == count
             assert sum(
-                state[f"PorchLight{i}", "POINT_POWER"] > 0 for i in range(16)
+                state[f"PorchLight{i}", "POINT_POWER_SCALE"] > 0 for i in range(16)
             ) == min(count, 8)
         for seconds in [80, 152, 185, 230]:
             minute, second = divmod(seconds, 60)
@@ -306,13 +306,13 @@ def check_director(tmp_path, monkeypatch):
             ]
             nearest = sorted(visible, key=lambda p: math.dist(p, eye))[:8]
             for i, pos in enumerate(fixtures):
-                assert (state[f"PorchLight{i}", "POINT_POWER"] > 0) == (pos in nearest)
+                assert (state[f"PorchLight{i}", "POINT_POWER_SCALE"] > 0) == (pos in nearest)
         # Move an inactive porch to the closest spot, without changing the site table.
         moved = next(i for i, pos in enumerate(fixtures) if pos not in nearest)
         move_porch(moved, [a + v / math.hypot(*forward) for a, v in zip(eye, forward)])
         state = sample(23, minute, second)
-        assert state[f"PorchLight{moved}", "POINT_POWER"] > 0
-        assert sum(state[f"PorchLight{i}", "POINT_POWER"] > 0 for i in range(16)) <= 8
+        assert state[f"PorchLight{moved}", "POINT_POWER_SCALE"] > 0
+        assert sum(state[f"PorchLight{i}", "POINT_POWER_SCALE"] > 0 for i in range(16)) <= 8
         move_porch(moved, fixtures[moved])
 
         # Clear overrides from the earlier motion and planting tests.
@@ -327,22 +327,22 @@ def check_director(tmp_path, monkeypatch):
                 readings.append(
                     (
                         cell(ids["SCENE_EMISSION"]),
-                        state["WickLight", "POINT_POWER"],
-                        [state[f"PorchLight{i}", "POINT_POWER"] for i in range(16)],
+                        state["WickLight", "POINT_POWER_SCALE"],
+                        [state[f"PorchLight{i}", "POINT_POWER_SCALE"] for i in range(16)],
                     )
                 )
             assert all(r == readings[0] for r in readings)
             assert readings[0][1] > 0 and max(readings[0][2]) > 0
-        assert readings[0][1] == pytest.approx(14)
-        assert max(readings[0][2]) == pytest.approx(3.8)
+        assert readings[0][1] == pytest.approx(1)
+        assert max(readings[0][2]) == pytest.approx(1)
         set_field("Lantern light", 0)
         state = sample(23, 0, 4)
-        assert state["WickLight", "POINT_POWER"] == 0
-        assert any(state[f"PorchLight{i}", "POINT_POWER"] for i in range(16))
+        assert state["WickLight", "POINT_POWER_SCALE"] == 0
+        assert any(state[f"PorchLight{i}", "POINT_POWER_SCALE"] for i in range(16))
         set_field("Lantern light", 1)
         set_field("Window lights", 0)
         state = sample(23, 0, 4)
-        assert not any(state[f"PorchLight{i}", "POINT_POWER"] for i in range(16))
+        assert not any(state[f"PorchLight{i}", "POINT_POWER_SCALE"] for i in range(16))
     finally:
         host.close()
 

@@ -39,7 +39,8 @@ def vector(obj, key, values, tag):
     return field(obj,key,' '.join(f'{v:.16f}(1.15.16)' for v in values),tag)
 
 
-def generate(repo, tools, out, camera='fixed', autonomous=False, unloaded_actor=False, unloaded_autonomous=False):
+def generate(repo, tools, out, camera='fixed', autonomous=False, unloaded_actor=False, unloaded_autonomous=False, lighting=False):
+    assert not (lighting and unloaded_actor)
     assert not unloaded_autonomous or (unloaded_actor and not autonomous), 'unloaded autonomous mode requires --unloaded-actor and excludes --autonomous'
     out.mkdir(parents=True,exist_ok=True)
     source=repo/'wflevels/qbert_practice'
@@ -145,6 +146,15 @@ def generate(repo, tools, out, camera='fixed', autonomous=False, unloaded_actor=
         entries.append(marker)
         light=name(objects['Light01'],f'Light{index}')
         entries.append(vector(light,'Position',(index*100,0,15),'VEC3'))
+    if lighting:
+        # Actors 18 and 20 share a stationary mesh in initially unloaded D.
+        entries[-1] = enum(entries[-1], 'lightType', 1, 'Ambient')
+        entries.append(vector(name(marker, 'Twin'), 'Position', (295,0,7), 'VEC3'))
+        for label,x,power in [('Dim',305,1), ('Bright',295,2)]:
+            lamp = enum(name(light, label), 'lightType', 2, 'Point')
+            lamp = vector(lamp, 'Position', (x,-1.2,7.5), 'VEC3')
+            lamp = field(lamp, 'Point range', '3.0(1.15.16)', 'FX32')
+            entries.append(field(lamp, 'Point power', f'{power}.0(1.15.16)', 'FX32'))
     if unloaded_actor:
         for label,x,heartbeat in [('InactiveTarget',295,481),('ActiveControl',-10,482)]:
             helper=name(objects['redball_0'],label)
@@ -199,4 +209,5 @@ if __name__=='__main__':
     parser.add_argument('--autonomous',action='store_true',help='Cycle teleports and print next-frame pose/scale assertions for coordinated device tests')
     parser.add_argument('--unloaded-actor',action='store_true',help='Add a permanent target in D and heartbeat control in A; Player command 7 moves the target into A')
     parser.add_argument('--unloaded-autonomous',action='store_true',help='Cycle inactive-source actor moves and report per-interval heartbeats for device verification')
-    args=parser.parse_args();generate(args.repo,args.tools,args.out,args.camera,args.autonomous,args.unloaded_actor,args.unloaded_autonomous)
+    parser.add_argument('--lighting',action='store_true',help='Add a shared mesh and two point lights to D')
+    args=parser.parse_args();generate(args.repo,args.tools,args.out,args.camera,args.autonomous,args.unloaded_actor,args.unloaded_autonomous,args.lighting)

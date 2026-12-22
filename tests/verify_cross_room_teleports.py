@@ -24,6 +24,9 @@ def run(args):
         sock.bind(('127.0.0.1',0));port=sock.getsockname()[1]
     command=[str(args.binary.resolve()),'-L'+str(args.level.resolve()),'--windowed',
              '--debug-print-actors','--debug-port',str(port),'--debug-bind','127.0.0.1']
+    if args.lighting:
+        # Keep screenshot readback stalls out of simulation time.
+        command.append('-rate60')
     # ValidPtr uses printf. Keep its diagnostics visible before process cleanup,
     # instead of losing buffered stdout when the harness terminates the child.
     if shutil.which('stdbuf'):command=['stdbuf','-oL','-eL',*command]
@@ -55,8 +58,42 @@ def run(args):
             client.set_mailbox(3042,.25,idx=18)
             wait(lambda:client.mailbox_values.get((18,3042))==.25)
             print('PASS: unloaded room D actor caches scale 0.25',flush=True)
+            if args.lighting:
+                from PIL import Image, ImageChops
+
+                def capture_lights(label):
+                    path=args.out/f'lighting-{label}.png'
+                    # Drain queued frames before measuring the live update.
+                    for _ in range(3):
+                        client.send({'op':'screenshot','filename':str(path.resolve())})
+                        assert client.wait_for(lambda m:m.get('op')=='screenshot_done', timeout=5)
+                    with Image.open(path) as image:
+                        # Exclude the live FPS overlay.
+                        return image.convert('RGB').crop((0,0,image.width,int(.85*image.height)))
+
+                # One pre-bind write. No script restores these values on arrival.
+                expected = {(18,3053):.25, (18,3054):0, (20,3053):1, (20,3054):1,
+                            (21,3052):1, (22,3052):2, (21,3057):1, (22,3057):1}
+                for pair in expected:
+                    client.watch(*pair)
+                client.set_mailbox(3053,.25,idx=18)
+                client.set_mailbox(3054,0,idx=18)
+                def matches():
+                    return all(client.mailbox_values.get(k)==v for k,v in expected.items())
+                wait(matches)
+                for actor in (21,22):
+                    client.set_mailbox(3057,0,idx=actor)
+                    expected[actor,3057]=0
+                wait(matches)
+                client.set_mailbox(3052,3,idx=22)
+                expected[22,3052]=3
+                wait(matches)
+                for actor in (21,22):
+                    client.set_mailbox(3057,.5,idx=actor)
+                    expected[actor,3057]=.5
+                wait(matches)
             for lap in range(args.laps):
-                scale=.25 if lap%2==0 else .5
+                scale=.25 if args.lighting or lap%2==0 else .5
                 # Every lap starts in A with D unloaded. Test fresh deferred
                 # scale writes after an actual unload, as well as at startup.
                 client.set_mailbox(3042,scale,idx=18)
@@ -74,6 +111,39 @@ def run(args):
                     time.sleep(.1)
                     assert process.poll() is None,f'engine exited after arrival: {process.returncode}'
                     assert client.mailbox_values.get((18,3042))==scale,'room reload lost scale'
+                    if args.lighting:
+                        assert matches(), 'lighting state changed after teleport'
+                        if phase==1:
+                            lit = capture_lights(f'D-{lap}-{len(records)}')
+                            if expected[18,3053]==.25:
+                                reference = lit
+                                for actor in (21,22):
+                                    client.set_mailbox(3057,0,idx=actor)
+                                wait(lambda: all(client.mailbox_values.get((i,3057))==0 for i in (21,22)))
+                                dark = capture_lights('off')
+                                bounds = ImageChops.difference(lit,dark).getbbox()
+                                # Only the left twin receives light. The right
+                                # instance opted out before its first bind.
+                                assert bounds and bounds[2]<lit.width//2, bounds
+                                # The receiving twin must render identically for
+                                # 1.5 × 1 and 3 × .5, including after rebind.
+                                client.set_mailbox(3052,1.5,idx=22)
+                                client.set_mailbox(3057,1,idx=22)
+                                wait(lambda: client.mailbox_values.get((22,3052))==1.5
+                                     and client.mailbox_values.get((22,3057))==1)
+                                equivalent = capture_lights('equivalent')
+                                assert not ImageChops.difference(lit,equivalent).getbbox(), 'base × scale mismatch'
+                                client.set_mailbox(3052,3,idx=22)
+                                for actor in (21,22):
+                                    client.set_mailbox(3057,.5,idx=actor)
+                                wait(matches)
+                            else:
+                                assert not ImageChops.difference(lit,reference).getbbox(), 'relit twins changed'
+                            # Change once while bound. Check it again after eviction.
+                            if expected[18,3053]==.25:
+                                client.set_mailbox(3053,.375,idx=18)
+                                expected[18,3053]=.375
+                                wait(matches)
                     records.append({'lap':lap+1,'command':phase,'x':client.mailbox_values[(9,3009)],
                         'camera_x':client.mailbox_values.get((6,3009)),
                         'fps':client.mailbox_values.get((9,1903))})
@@ -138,4 +208,5 @@ if __name__=='__main__':
     parser.add_argument('--audit-boundary',action='store_true',help='Capture a paused one-frame teleport boundary for timing policy review')
     parser.add_argument('--require-camera',action='store_true',help='Assert immediate following-camera arrival at the destination')
     parser.add_argument('--mutation',action='store_true',help='Exercise wfmut::SetActorPos through the transform bridge')
+    parser.add_argument('--lighting',action='store_true',help='Check light and mesh state in the lighting fixture')
     args=parser.parse_args();run(args)

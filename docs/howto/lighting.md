@@ -29,9 +29,11 @@ Start with the [base lighting recipe](../level-building.md#lighting--every-level
 3. **Attach it.** Parent the point to the exported lantern object, or select the point in the lantern actor’s **Linked light** field. Both methods can name the same owner. The exporter records the relative offset. The runtime applies the owner’s position and rotation. Multiple owners, missing references and bone parenting fail export. Use a separate moving actor for the prop.
 4. **Protect the dial.** Leave **Receive local light** enabled on the boards and disable it on the dial and hands. Split the case into another actor if it should catch the light. **Emission scale** starts at 1 and applies to all emitting slots on that instance.
 5. **Choose a primary source.** Reserve **Primary light** for the moving lantern if it needs a reflection or shadow. To block its light, assign **Light blocker** to a solid actor whose world bounding box fits the obstruction. A blocker also requests the primary slot. Check the box at both ends of the motion.
-6. **Test separately.** Set point power to zero to inspect the luminous wick alone. Restore power and set emission scale to zero to inspect the pool alone. Switch both off to extinguish the lamp. The painted surface remains visible. See [scripted controls](../reference/scripted-light-controls.md) for live changes.
+6. **Test separately.** Set **Point power scale** to zero to inspect the luminous wick alone. Restore the scale to 1 and set emission scale to zero to inspect the pool alone. Switch both off to extinguish the lamp. The painted surface remains visible. See [scripted controls](../reference/scripted-light-controls.md) for live changes.
 
 The [exporter](../../wftools/wf_blender/export_level.py) divides native Point energy by 4π. A power of 18.85 W becomes approximately 1.5 in the engine. Custom distance is copied in scene units and defaults to 7 when disabled. The supported intensity range is 0–1024 and the cutoff range is 0.01–1024. The shader softens falloff near the source and fades to zero at the cutoff. Treat the conversion as a starting point for tuning. Use an explicit Ambient actor for fill. A native Point now exports as Point.
+
+Leave the base power in Blender. Give a lamp that starts dark a **Point power scale** of 0 so it cannot flash before its first script update. Combine the switch, time of day and flicker into one multiplier and write it to the Point actor. A scale of 1 restores the authored brightness. Rebuild levels with Point actors after updating the Light schema.
 
 ## Compare Blender and runtime
 
@@ -49,7 +51,7 @@ The engine defines both local and global lighting controls. From a director, use
 
 | Intent | zForth write | Scope |
 |---|---|---|
-| Turn off the lantern’s pool of light | `0 INDEXOF_POINT_POWER wick write-actor-mailbox` | Local to the Point |
+| Turn off the lantern’s pool of light | `0 INDEXOF_POINT_POWER_SCALE wick write-actor-mailbox` | Local to the Point |
 | Turn off the wick’s emission | `0 INDEXOF_EMISSION_SCALE lantern write-actor-mailbox` | Local to the mesh actor |
 | Halve the scene emission multiplier from its default | `0.5 INDEXOF_SCENE_EMISSION write-mailbox` | Global to the level |
 
@@ -64,11 +66,11 @@ Here `wick` and `lantern` supply actor indices. The global multiplier leaves poi
 | Draw | The [renderer](../../wfsource/source/gfx/renderer_backend.hp) receives a snapshot for the view. Each draw carries its own emission multiplier and receiver flag. A shared mesh can appear at two brightnesses. |
 | Resolve | The renderer filters the visible emission, composites bloom and applies exposure before the HUD. A solid cage can hide the wick. Blocking its light on the floor requires a blocker or a shorter range. |
 
-A point or an emitting mesh requests scene lighting. Whole-scene bloom and non-neutral exposure can also request the pass. A plain room with default settings bypasses it. No special lighting actor or reserved director address range is needed. Use [the shared settings group](../../wfsource/source/oas/scenelighting.inc) in a settings holder for live image controls.
+A point or an emitting mesh requests scene lighting. Whole-scene bloom and non-neutral exposure can also request the pass. A plain room with default settings bypasses it. No special lighting actor or reserved director address range is needed. Use [the shared settings group](../../wfsource/source/oas/scenelighting.inc) in a settings holder for live image controls. Choose one provider per level from BeechSettings, FaerySettings and LevelRenderSettings. For a new type, register its generated layout in Level’s settings switch. The [binding code](../../engine/scene_lighting_settings.hpp) validates offsets, field types and ranges and caches IDs. Display labels can change freely. Duplicate providers fail at load with both names.
 
 **Check the camera style.** Modern GL and Metal currently skip the scene lighting pass when a style is active. Ambient and directional lighting can still work. If the wick is visible but spill and bloom both vanish, check absorption, caustics and Toon Bands before changing lamp power. Compare the first and subsequent frames with those fields at zero. See [how style and lighting interact](../plans/2026-12-22-cel-and-watercolor.md#composition).
 
-The primary slot stays reserved even at zero power. Additional points at zero power consume no fixture slot. Competing primary sources and excess fixtures are skipped in registration order with a capacity warning. Choose active lights in the director when there are more candidates. Distance culling reduces shader work after selection. A point just outside the camera can still illuminate a visible surface.
+The primary slot stays reserved even at zero power. Additional points at zero effective power (base × scale) consume no fixture slot. Competing primary sources and excess fixtures are skipped in registration order with a capacity warning. Choose active lights in the director when there are more candidates. Distance culling reduces shader work after selection. A point just outside the camera can still illuminate a visible surface.
 
 ## Inspect the result
 
