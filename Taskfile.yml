@@ -2123,6 +2123,11 @@ tasks:
     cmds:
       - python3 docs/reference/duck-poster/make_poster.py
 
+  walden-ducks:
+    desc: "Build the four Walden duck models and their plumage atlas (docs/plans/2026-12-23-walden-duck-models.md): textures on the host with Chrome, meshes and Cycles review renders in the Blender container -> wflevels/walden_duck_assets/{walden-ducks-atlas.png,textures/,atlas.json,walden-ducks.blend,models.json,review/sheet.png}"
+    cmds:
+      - wflevels/walden_duck_assets/build.sh
+
   poster-yak-walk:
     desc: "How a yak walks, A3 landscape poster (docs/plans/2026-12-15-yak-walk-poster.md): the reviewed layout, painting at full size, Forth read from the shipped monastery_village.lev -> docs/reference/yak-walk-poster/{poster.html,yak-walk-a3-landscape.pdf,poster.png,layout-review.json}; fails if the PDF is not one A3 landscape page or ink is within 6 mm of the bottom. Needs google-chrome or chromium, pdfinfo and pdftoppm"
     cmds:

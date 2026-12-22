@@ -1,0 +1,48 @@
+{
+  "atlas": "walden-ducks-atlas.png",
+  "size": [
+    1024,
+    512
+  ],
+  "frame": [
+    -135,
+    -118,
+    280,
+    140
+  ],
+  "v": "from the top edge",
+  "cells": {
+    "black": {
+      "name": "BlackDuck",
+      "x": 0,
+      "y": 0,
+      "w": 512,
+      "h": 256,
+      "bird_px": 189420
+    },
+    "wood_m": {
+      "name": "WoodDuckDrake",
+      "x": 512,
+      "y": 0,
+      "w": 512,
+      "h": 256,
+      "bird_px": 194987
+    },
+    "wood_f": {
+      "name": "WoodDuckHen",
+      "x": 0,
+      "y": 256,
+      "w": 512,
+      "h": 256,
+      "bird_px": 191540
+    },
+    "merg": {
+      "name": "MerganserDrake",
+      "x": 512,
+      "y": 256,
+      "w": 512,
+      "h": 256,
+      "bird_px": 188462
+    }
+  }
+}

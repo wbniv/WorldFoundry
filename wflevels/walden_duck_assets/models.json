@@ -1,0 +1,86 @@
+[
+  {
+    "kind": "black",
+    "vertices": 282,
+    "triangles": 532,
+    "length_m": 0.56,
+    "width_m": 0.144,
+    "height_m": 0.294,
+    "draught_m": 0.048,
+    "pivots_m": {
+      "neck": [
+        0.114,
+        0,
+        0.092
+      ],
+      "head": [
+        0.154,
+        0,
+        0.184
+      ]
+    }
+  },
+  {
+    "kind": "wood_m",
+    "vertices": 296,
+    "triangles": 556,
+    "length_m": 0.51,
+    "width_m": 0.13,
+    "height_m": 0.282,
+    "draught_m": 0.046,
+    "pivots_m": {
+      "neck": [
+        0.109,
+        0,
+        0.088
+      ],
+      "head": [
+        0.147,
+        0,
+        0.177
+      ]
+    }
+  },
+  {
+    "kind": "wood_f",
+    "vertices": 296,
+    "triangles": 556,
+    "length_m": 0.48,
+    "width_m": 0.122,
+    "height_m": 0.265,
+    "draught_m": 0.043,
+    "pivots_m": {
+      "neck": [
+        0.103,
+        0,
+        0.083
+      ],
+      "head": [
+        0.139,
+        0,
+        0.166
+      ]
+    }
+  },
+  {
+    "kind": "merg",
+    "vertices": 296,
+    "triangles": 556,
+    "length_m": 0.66,
+    "width_m": 0.143,
+    "height_m": 0.343,
+    "draught_m": 0.056,
+    "pivots_m": {
+      "neck": [
+        0.133,
+        0,
+        0.107
+      ],
+      "head": [
+        0.179,
+        0,
+        0.215
+      ]
+    }
+  }
+]

@@ -120,9 +120,11 @@ def eye(colour, x=80, y=-98, r=3.3):
     return dot(x, y, r, colour, "#0c0c0c", 0.8) + dot(x, y, r * 0.5, "#0c0c0c") + dot(x + 1, y - 1.1, 0.9, "#fff")
 
 
-def duck(kind, water=True, seed=3):
+def duck(kind, water=True, seed=3, outline=True):
     base, shade, edge, wing, head, mark, bill, iris, _leg = PAL[kind]
     line = "#241a14" if kind != "merg" else "#4b5356"
+    if not outline:
+        line = "none"  # a texture: no drawn edge to smear over the back
     s = ""
     # tail and body
     s += path(TAIL, wing if kind != "merg" else "#8d9496", line, 1.1)

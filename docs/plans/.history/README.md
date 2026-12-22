@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-23](https://github.com/wbniv/WorldFoundry/commit/5b6fbc671) | File the Walden ducks study under Docs and keep its four deferrals |
 | [2026-12-23](https://github.com/wbniv/WorldFoundry/commit/b949227dc) | Add the Walden ducks study and its A3 poster |
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/6eb0f036d) | Select Mirror Cove for Walden Pond and plan selective reflections, texture trials and hourly waves |
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/b82e5fce0) | Plan indexed palette mipmaps for future material variation |
@@ -190,6 +191,11 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+5b6fbc671	author	Will Norris
+5b6fbc671	added	1
+5b6fbc671	deleted	1
+5b6fbc671	files	1
+5b6fbc671	body	Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqMwFQ6ccdpbpsRCBAH
 b949227dc	author	Will Norris
 b949227dc	added	1
 b949227dc	deleted	0
