@@ -1,12 +1,21 @@
 | Date | Change |
 |------|--------|
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/6eb0f036d) | Select Mirror Cove for Walden Pond and plan selective reflections, texture trials and hourly waves |
+| [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/b82e5fce0) | Plan indexed palette mipmaps for future material variation |
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/5e35417d7) | Record Signal Cathedral audio response and quiet recovery on Cast2 |
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/13be91177) | Reduce Færy Garden density and profile Cottage Walk by day and night |
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/bfd499488) | Plan Walden Pond clock with landscape studies and interactive sightline tests |
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/f7669f68d) | Index the Signal Cathedral native screensaver plan |
+| [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/f2e880605) | Classify the Cast1 performance study as an investigation |
+| [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/50164cc42) | Complete the plan index and consolidate the mip verification reminder |
+| [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/eae476121) | Correct mipmapping status, distinguish Cast1 trials and explain indexed sampling |
+| [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/3f8326f66) | Add per-material Cel shading, ground all three Baseline rows and highlight Sea Stars caustics |
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/cf0fa1483) | Cull and batch static meshes and default Chromecast Auto scenes to 800 × 450 |
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/81da14752) | Plan build-time static mesh partitioning for local lighting |
+| [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/e9a9b0ead) | Share underwater lighting across renderers and expose live Sea Stars and reef controls |
+| [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/ae92a3c74) | Plan reusable underwater lighting and live Sea Stars controls with interactive 3D comparisons |
+| [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/12f093c51) | Update shader roadmap and level guidance with Cast1 Phong results |
+| [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/a217f82cf) | Add Phong shading, matched Baseline teapots and level catalogue with profiling evidence |
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/2631606f2) | Plan shared Phong and cel shading, Baseline teapot rows and Watercolor lighting trials |
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/ff82116fc) | Index the Under the Beech village plan and desktop preview |
 | [2026-12-21](https://github.com/wbniv/WorldFoundry/commit/1ce82e674) | Author Crabs runtime placement with Blender volumes or scripted bounds |
@@ -184,6 +193,10 @@
 6eb0f036d	added	1
 6eb0f036d	deleted	1
 6eb0f036d	files	1
+b82e5fce0	author	Will Norris
+b82e5fce0	added	1
+b82e5fce0	deleted	0
+b82e5fce0	files	1
 5e35417d7	author	Will Norris
 5e35417d7	added	1
 5e35417d7	deleted	1
@@ -201,6 +214,22 @@ f7669f68d	author	Will Norris
 f7669f68d	added	1
 f7669f68d	deleted	0
 f7669f68d	files	1
+f2e880605	author	Will Norris
+f2e880605	added	1
+f2e880605	deleted	1
+f2e880605	files	1
+50164cc42	author	Will Norris
+50164cc42	added	4
+50164cc42	deleted	1
+50164cc42	files	1
+eae476121	author	Will Norris
+eae476121	added	1
+eae476121	deleted	1
+eae476121	files	1
+3f8326f66	author	Will Norris
+3f8326f66	added	2
+3f8326f66	deleted	2
+3f8326f66	files	1
 cf0fa1483	author	Will Norris
 cf0fa1483	added	2
 cf0fa1483	deleted	0
@@ -210,6 +239,22 @@ cf0fa1483	body	Enable both live mesh controls in Færy Garden. Keep instance tra
 81da14752	added	1
 81da14752	deleted	0
 81da14752	files	1
+e9a9b0ead	author	Will Norris
+e9a9b0ead	added	2
+e9a9b0ead	deleted	2
+e9a9b0ead	files	1
+ae92a3c74	author	Will Norris
+ae92a3c74	added	1
+ae92a3c74	deleted	0
+ae92a3c74	files	1
+12f093c51	author	Will Norris
+12f093c51	added	2
+12f093c51	deleted	2
+12f093c51	files	1
+a217f82cf	author	Will Norris
+a217f82cf	added	2
+a217f82cf	deleted	0
+a217f82cf	files	1
 2631606f2	author	Will Norris
 2631606f2	added	1
 2631606f2	deleted	0

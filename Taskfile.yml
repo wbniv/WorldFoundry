@@ -2118,6 +2118,11 @@ tasks:
     cmds:
       - python3 docs/reference/crab-biomechanics-poster/make_poster.py
 
+  poster-ducks:
+    desc: "Build and check Ducks on Walden Pond, a landscape A3 study poster (docs/plans/2026-12-23-walden-ducks-study.md): five original duck drawings, the brood in line, sources from docs/reference/duck-research.md -> docs/reference/duck-poster/{poster.html,walden-ducks-a3.pdf,poster.png,layout-review.json}; fails if a printed fact is not in the research file, a source link is missing, or the PDF is not one A3 landscape page. Needs Python Playwright, qrcode, Chrome or Chromium, IBM Plex fonts, pdfinfo and pdftoppm"
+    cmds:
+      - python3 docs/reference/duck-poster/make_poster.py
+
   poster-yak-walk:
     desc: "How a yak walks, A3 landscape poster (docs/plans/2026-12-15-yak-walk-poster.md): the reviewed layout, painting at full size, Forth read from the shipped monastery_village.lev -> docs/reference/yak-walk-poster/{poster.html,yak-walk-a3-landscape.pdf,poster.png,layout-review.json}; fails if the PDF is not one A3 landscape page or ink is within 6 mm of the bottom. Needs google-chrome or chromium, pdfinfo and pdftoppm"
     cmds:

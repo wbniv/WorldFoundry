@@ -354,6 +354,7 @@
 
 ## Done
 
+- ✅ 2026‑12‑23 — [Walden ducks study](docs/plans/2026-12-23-walden-ducks-study.md): A3 poster and research. Thoreau’s ducks were black ducks, not mallards. Proposal awaits review.
 - ✅ 2026‑12‑21 — [Gompa dancer comparison](docs/investigations/2026-12-20-material-overrides.md#live-comparison-in-gompa). Cast1 Original → Split → Original measured 29.45 → 29.40 → 29.46 FPS. One shared body plus six masks saved 135,168 bytes in isolated builds and added six draws. Gompa alone retains Original for testing. Shared is the default.
 - ✅ 2026‑12‑20 — [German sky](docs/plans/2026-12-18-day-night-module-adoption.md#the-german-sky-on-the-shared-builder-as-a-live-setting) switches live between Original (default) and Shared.
 - ✅ 2026‑12‑20 — [ok-press] Cause: the coordinator's keep-awake WAKEUP cancels a held key; proved with a control. Request filed. See [plan](docs/plans/2026-12-03-advent-building-detail.md#where-it-stands).
