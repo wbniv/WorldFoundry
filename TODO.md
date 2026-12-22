@@ -2,6 +2,8 @@
 
 ## Open
 
+- [ ] **Reconcile Aquarium settings IDs and generated phone assets.** The shared settings registry tests report Sea Stars “Chocolate-chip stars” at field 129 in the Android asset and 132 in the descriptor. `python3 scripts/gen-aquarium-settings-assets.py --check` also lists stale assets across tanks. Compare each exported actor and compiled descriptor against the current inherited field layout before regenerating. Verify saved choices, reset and launch on representative tanks, then require both the generator check and `pytest -q tests/test_level_settings_registry.py` to pass. Preserve authored defaults and avoid changing unrelated Clocks assets.
+
 - [ ] **Upgrade articulated performers with [POSE](docs/howto/pose-rigging.md).** See the [illustrated candidate catalog](docs/investigations/2026-12-21-pose-candidates.html). Verify bind axes, isolated joint pulses and contacts before converting each group.
   - [ ] **First · Shackleton Shift** — Two EVA walkers. Replace six independently placed parts with two posed suits. Test the knee plane, planted boots and turns first.
   - [ ] **First · Yak gait study** — Yak gait test animal. Use the ground stripes to measure hoof slip and check the four-beat sequence before changing the caravan.
