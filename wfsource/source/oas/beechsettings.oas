@@ -1,7 +1,7 @@
 TYPEHEADER(Beech Settings,BeechSettings)
     @include settings.inc
     PROPERTY_SHEET_HEADER(Under the Beech,1)
-    TYPEENTRYINT32(Camera,,0,3,0,"Tour|Tree|Underground|Lantern",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Hold one view to compare lighting")
+    TYPEENTRYINT32(Camera,,0,4,0,"Journey|Tree|Underground|Lantern|Tour",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Hold one view to compare lighting")
     TYPEENTRYINT32(Clock bird,,0,2,0,"European robin|Baltimore oriole|Eurasian golden oriole",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Choose the bird in the clock recess")
     TYPEENTRYBOOLEAN(Flame motion,,1,SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Animate the fire and swing the lantern")
     TYPEENTRYBOOLEAN(Firelight,,1,SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Illuminate the hearth")
@@ -15,8 +15,13 @@ TYPEHEADER(Beech Settings,BeechSettings)
     TYPEENTRYBOOLEAN(Animal tracks,,1,SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Tracks in the snow")
     TYPEENTRYBOOLEAN(Icicles,,1,SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Ice on winter ledges")
     TYPEENTRYBOOLEAN(Visible breath,,1,SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Cold air breath outdoors")
-    TYPEENTRYINT32(Houses,,0,96,96,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"The cutaway is the first home")
+    TYPEENTRYINT32(Houses,,0,100,96,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"The cutaway is the first home")
+    TYPEENTRYBOOLEAN(Parade,,1,SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Quarter solos and hourly procession")
+    TYPEENTRYBOOLEAN(Window lights,,1,SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Light the cottage windows after dusk")
+    TYPEENTRYBOOLEAN(Forest life,,1,SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Animate the woodland animals")
+    TYPEENTRYINT32(Numerals,,0,3,0,"Arabic|Roman|24 hour|None",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Main clock labels")
     PROPERTY_SHEET_FOOTER
+    @include clocktime.inc
     @include scenelighting.inc
     @include global_settings.inc
 TYPEFOOTER

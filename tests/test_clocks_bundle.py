@@ -40,6 +40,7 @@ def test_roster_has_the_intended_browsing_order():
         'shackleton_shift_cuckoo_village',
         'bruegel_winter',
         'faery_garden',
+        'gnome_cuckoo_village',
     ]
 
 

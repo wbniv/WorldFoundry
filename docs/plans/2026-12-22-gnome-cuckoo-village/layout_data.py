@@ -72,9 +72,17 @@ for name, sx, sy, sites in [
     trips[name] = path
     for x, y in sites:
         districts.append((sx * x, sy * y))
-# Distribute additions round-robin across eight settlements.
-for _ in range(8):
-    for cx, cy in districts:
+
+def distance_to_leg(x, y, a, b):
+    dx, dy = b[1] - a[1], b[2] - a[2]
+    u, v = x - a[1], y - a[2]
+    t = max(0, min(1, (u * dx + v * dy) / (dx * dx + dy * dy)))
+    return math.hypot(u - t * dx, v - t * dy)
+
+
+# Preserve the seeded eight rounds. Give each route one extra near home.
+for round_index in range(9):
+    for cx, cy in (districts if round_index < 8 else districts[::2]):
         for attempt in range(500):
             x, y = (
                 round(cx + rng.uniform(-16, 16), 1),
@@ -95,13 +103,19 @@ for _ in range(8):
                 for p in route_
             ):
                 continue
+            if round_index == 8 and any(
+                distance_to_leg(x, y, a, b) < 5
+                for path in trips.values()
+                for a, b in zip(path, path[1:])
+            ):
+                continue
             if any(math.dist(h[:2], o[:2]) < 5 for o in houses):
                 continue
             if C.house_problems(houses + [h], world, keep):
                 continue
             houses.append(h)
             break
-assert len(houses) == 96 and not C.sight_problems(houses, 11, -14, 1)
+assert len(houses) == 100 and not C.sight_problems(houses, 11, -14, 1)
 for path in trips.values():
     assert path[0][1:] == path[-1][1:] == list(eye)
     for t, x, y, z in path:

@@ -26,7 +26,7 @@ def check(day, houses=1, season=0, events=1, snowfall=1, depth=1, details=1):
         expected[720+i] = winter and depth == i
         expected[723+i] = winter and snowfall > i
         expected[726+i] = winter and houses > 0 and depth == i
-    for i in (0, 1, 95):
+    for i in (0, 1, 95, 96, 97, 98, 99):
         expected[800+i] = houses > i
         expected[900+i] = winter and houses > i
         expected[1000+i] = winter and details and houses > i
@@ -59,3 +59,5 @@ if __name__ == "__main__":
     check("2026-07-01", houses=96, season=2, events=0, depth=2, snowfall=3)
     check("2026-12-22", houses=2, depth=0, snowfall=0, details=0)
     check("2026-12-22", snowfall=2)
+    for houses in range(97, 101):
+        check("2026-12-22", houses=houses, depth=2, snowfall=3)

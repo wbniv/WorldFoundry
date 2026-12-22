@@ -1,11 +1,16 @@
 | Date | Change |
 |------|--------|
+| [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/15180696c) | Add live winter settings and make the cutaway the first home in Under the Beech |
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/6671e338a) | Give lights and mesh instances actor-local controls and migrate the garden and beech preview |
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/5868b2669) | Let Under the Beech switch between three clock birds |
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/054fd457a) | Plan Blender light and actor OAD controls for Under the Beech |
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/3cdc2b4e7) | Prototype Under the Beech in World Foundry and plan shared scene lighting |
 
 <!--history-meta v1
+15180696c	author	Will Norris
+15180696c	added	98
+15180696c	deleted	12
+15180696c	files	1
 6671e338a	author	Will Norris
 6671e338a	added	25
 6671e338a	deleted	10

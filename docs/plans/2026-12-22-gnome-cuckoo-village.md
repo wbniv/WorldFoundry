@@ -1,7 +1,7 @@
 # Under the Beech
 
 **Gnome cuckoo village · Concept review · 22 December 2026**<br>
-Proposed level ID `gnome_cuckoo_village` · New engine renderer **WATERCOLOR** · Awaiting review of the paintings and renderer scope.
+Playable level `gnome_cuckoo_village` · Standard renderer · [Desktop captures](#playable-level) · WATERCOLOR awaits separate engine approval.
 
 **Desktop layout review** · [Lighting ownership](#one-lighting-system-for-any-level) · [Blender inspectors](#blender-inspectors) · [Lantern glow](#the-carriers-lantern) · [Enter the underground home](#one-door-a-whole-household) · [World Foundry preview](#engine-preview) · [Animated firelight plan](#firelight-below-the-beech). Check scale, camera motion, clock timing and provisional character poses with Standard. Trial [WATERCOLOR](#watercolor-renderer) after those checks and before final art. [Implementation order](#implementation-phases).
 
@@ -14,6 +14,29 @@ Proposed level ID `gnome_cuckoo_village` · New engine renderer **WATERCOLOR** �
 [15 full pages and searchable catalogue](2026-12-22-gnome-cuckoo-village/catalogue.html) · [Layout data](2026-12-22-gnome-cuckoo-village/layout.json) · [Village HOWTO](../howto/cuckoo-clock-village.md)
 
 <!-- plates -->
+
+## Playable level
+
+[Build and run Under the Beech](../../wflevels/gnome_cuckoo_village/README.md) · [Live settings](#settings) · [Camera schedule](#four-excursions-from-one-doorstep)
+
+**WF Clocks · Entry 25.** The green door is the first house. Select one house to keep just the cutaway, or zero to stay at the tree clock during its visit. The default is 96. The last four entrances add one per route.
+
+These desktop GL captures use Standard with the local clock held on 22 December. Open a frame at full size. Frame counters are early samples. The hourly count is visual. The four workers and three birds use POSE. The furniture, trees and cutaway are modelled geometry. The concept paintings below show the intended finish.
+
+<div class="grid">
+<figure><a href="2026-12-22-gnome-cuckoo-village/checks/level-hour.png"><img style="height:auto" src="2026-12-22-gnome-cuckoo-village/checks/level-hour.png" alt="Hour show · 100 homes"></a><figcaption>Hour show · 100 homes · 10:00:07</figcaption></figure>
+<figure><a href="2026-12-22-gnome-cuckoo-village/checks/level-night.png"><img style="height:auto" src="2026-12-22-gnome-cuckoo-village/checks/level-night.png" alt="Underground · Night"></a><figcaption>Underground · Night · 22:13:30</figcaption></figure>
+<figure><a href="2026-12-22-gnome-cuckoo-village/checks/level-roman.png"><img style="height:auto" src="2026-12-22-gnome-cuckoo-village/checks/level-roman.png" alt="Woodland · Roman dial"></a><figcaption>Woodland · Roman dial · 10:08:02</figcaption></figure>
+<figure><a href="2026-12-22-gnome-cuckoo-village/checks/level-gold.png"><img style="height:auto" src="2026-12-22-gnome-cuckoo-village/checks/level-gold.png" alt="Golden oriole · 24-hour dial"></a><figcaption>Golden oriole · 24-hour dial · 10:08:03</figcaption></figure>
+<figure><a href="2026-12-22-gnome-cuckoo-village/checks/level-baltimore.png"><img style="height:auto" src="2026-12-22-gnome-cuckoo-village/checks/level-baltimore.png" alt="Baltimore oriole · Night"></a><figcaption>Baltimore oriole · Night · 23:00:04</figcaption></figure>
+<figure><a href="2026-12-22-gnome-cuckoo-village/checks/level-solo.png"><img style="height:auto" src="2026-12-22-gnome-cuckoo-village/checks/level-solo.png" alt="Mender’s solo · Dusk lighting"></a><figcaption>Mender’s solo · Dusk lighting · 10:30:03</figcaption></figure>
+<figure><a href="2026-12-22-gnome-cuckoo-village/checks/level-hare.png"><img style="height:auto" src="2026-12-22-gnome-cuckoo-village/checks/level-hare.png" alt="Hare bank"></a><figcaption>Hare bank · 10:02:10</figcaption></figure>
+<figure><a href="2026-12-22-gnome-cuckoo-village/checks/level-windfall.png"><img style="height:auto" src="2026-12-22-gnome-cuckoo-village/checks/level-windfall.png" alt="Windfall"></a><figcaption>Windfall · 10:06:10</figcaption></figure>
+<figure><a href="2026-12-22-gnome-cuckoo-village/checks/level-fern.png"><img style="height:auto" src="2026-12-22-gnome-cuckoo-village/checks/level-fern.png" alt="Fern hollow"></a><figcaption>Fern hollow · 10:10:10</figcaption></figure>
+<figure><a href="2026-12-22-gnome-cuckoo-village/checks/level-boots.png"><img style="height:auto" src="2026-12-22-gnome-cuckoo-village/checks/level-boots.png" alt="Winter stores"></a><figcaption>Winter stores · 10:17:10</figcaption></figure>
+<figure><a href="2026-12-22-gnome-cuckoo-village/checks/level-one.png"><img style="height:auto" src="2026-12-22-gnome-cuckoo-village/checks/level-one.png" alt="One house · Green door and hearth"></a><figcaption>One house · Green door and hearth · 10:13:29</figcaption></figure>
+<figure><a href="2026-12-22-gnome-cuckoo-village/checks/level-zero.png"><img style="height:auto" src="2026-12-22-gnome-cuckoo-village/checks/level-zero.png" alt="Zero houses · Tree clock"></a><figcaption>Zero houses · Tree clock · 10:13:30</figcaption></figure>
+</div>
 
 ## The idea
 
@@ -103,7 +126,7 @@ Desktop GL, Android GLES and WebGL 2 share the shader equations. Implement match
 
 [Plate 05, home beneath the roots](2026-12-22-gnome-cuckoo-village/catalogue.html#p5) rewards a second look. The entry has its own boot room and water supply. Beyond a partition, people gather around the table and hearth. The illustrator tucks beds into the walls. A trapdoor in the foreground hints at another level, while a narrow shaft leads back toward the surface. The small details explain where everyone comes from and where they go.
 
-**Keep the village almost invisible from above.** Each of the 96 sites marks an entrance. A low green door, an amber pane, an occasional vent or some fresh tracks are enough. Most doors serve two adults. Their rooms can extend sideways beneath the roots. The front of the bank gives very little away.
+**Keep the village almost invisible from above.** Each of the 100 sites marks an entrance. A low green door, an amber pane, an occasional vent or some fresh tracks are enough. Most doors serve two adults. Their rooms can extend sideways beneath the roots. The front of the bank gives very little away.
 
 The desktop study uses **the green door**. Stay on its brass knob for a moment. As the camera eases back and down, a strip of foreground soil drops out of view. The door stays where it was, directly above the ladder. Follow the ladder past two pairs of boots. Two residents share a table beside the fire. Two quilts mark the sleeping alcove. A second ladder disappears through a hatch. The exposed earth is a way to see inside, like the section on the page. The residents experience an ordinary enclosed room.
 
@@ -126,7 +149,7 @@ For production, give each featured doorway a footprint below ground, an entrance
 
 [Compare the three clock birds in 3D](2026-12-22-gnome-cuckoo-village/layout.html#bird). Use **Clock bird** to switch species in the browser or in the desktop preview’s Under the Beech settings. The European robin follows painting 03. The Baltimore oriole has a black hood, orange breast and white wing bars. The Eurasian golden oriole has a yellow head, dark eye stripe and red bill. Snow cover leaves the selection alone.
 
-The preview shows perched models. The hourly performance will use the same clock, perch and counting sequence for all three. Switching birds mid-count should preserve the pose and beat.
+The three birds share the perch and the same count. All three receive the current pose on each frame, so changing species preserves the beat.
 
 [Tree clock](2026-12-22-gnome-cuckoo-village/checks/view-02.png) · [Green door](2026-12-22-gnome-cuckoo-village/checks/view-08.png) · [Halfway down](2026-12-22-gnome-cuckoo-village/checks/view-12.png) · [Underground](2026-12-22-gnome-cuckoo-village/checks/view-17.png) · [Neighbourhood](2026-12-22-gnome-cuckoo-village/checks/view-56.png)
 
@@ -152,7 +175,7 @@ With no argument the minute loop follows local time. Pass a two-digit second suc
 | 22.5–52.5 | [Hare bank](2026-12-22-gnome-cuckoo-village/checks/view-26.png), [Windfall](2026-12-22-gnome-cuckoo-village/checks/view-34.png), [Fern hollow](2026-12-22-gnome-cuckoo-village/checks/view-41.png) and [Winter stores](2026-12-22-gnome-cuckoo-village/checks/view-48.png), each for 7.5 seconds |
 | 52.5–60 | Neighbourhood from above |
 
-The [orbit study](2026-12-22-gnome-cuckoo-village/layout.html#burrow) uses the same layout and geometry. Select **Green door** or **Underground** to compare the two endpoints. The green door is the first house. Only Houses 0 hides the section. The desktop captures here use Standard materials and 96 entrances. The people are still, most camera changes are cuts, and the four full journeys, POSE, the hour show, numeral options, WATERCOLOR and sustained device measurements are pending. Frame counters in the stills are early samples.
+The [orbit study](2026-12-22-gnome-cuckoo-village/layout.html#burrow) uses the same layout and geometry. Select **Green door** or **Underground** to compare the two endpoints. The green door is the first house. Only Houses 0 hides the section. The desktop captures here use Standard materials and 96 entrances. These earlier captures show the blockout. The current desktop build includes Journey, POSE, the hour show and dial choices. Sustained device measurements remain pending. Frame counters in the stills are early samples.
 
 
 ### Firelight below the beech
@@ -313,7 +336,7 @@ Each new loop gets a four-minute slot and returns to the held eye. The following
 
 **Clock-safe schedule.** Use the seconds since the local quarter boundary. Hold through second 24 at the hour or 8 after a solo. Use the intervening time to settle on the workbench until second 30. Start three outer loops at seconds 30, 270 and 510, returning at 750. Select loop indices (3q + i) modulo 4 for local quarter index q since midnight and slot i from 0 to 2. The next quarter picks up the fourth loop. From 750 to 870 take a short close look around the central bays, then hold at the front for 30 seconds. Keep Still fixed. Sample the route from wall time on entry and resume. Never race home from the far edge.
 
-**Placement.** Houses 1–32 form the original neighbourhood. Add one site per outer settlement per round over eight rounds. At 64 each outlying group has four homes, at 96 each has eight. At zero retain the landforms, giant landmarks and working clock. Keep wild terrain between groups. The map shows centres and travel segments. Landmark footprints, vertical terrain, orientation and collision sweeps still need grey-box review.
+**Placement.** Houses 1–32 form the original neighbourhood. Add one site per outer settlement per round over eight rounds. At 64 each outlying group has four homes, at the default of 96 each has eight. Houses 97–100 add one entrance per route in order, at Moss beds, Splinter yard, Spore baskets and Nut lofts. Each new centre clears every straight camera segment by at least five horizontal world units. At zero retain the landforms, giant landmarks and working clock. Keep wild terrain between groups. The map shows centres and travel segments. Landmark footprints, vertical terrain, orientation and collision sweeps still need grey-box review.
 
 ### Core inset and held view
 
@@ -397,11 +420,11 @@ Use the shared woodland skydome beyond the full path within far clip. Local dawn
 
 | Field | Proposed default | Range and purpose |
 |---|---|---|
-| Camera motion | Journey | Journey or Still |
+| Camera | Journey | Journey, Tree, Underground, Lantern or a one-minute Tour |
 | Clock bird | European robin | European robin, Baltimore oriole or Eurasian golden oriole. Live, independent of season. |
 | Time of day | Local | Local, Dawn, Day, Dusk, Night. Preview lighting only. |
-| Houses | 96 | 0–96 in placement order. House 1 is the cutaway. Compare 0, 1, 32, 64 and 96. |
-| Underground view | Via Journey | Add a fixed Underground camera for lighting tests when the green door is visible. |
+| Houses | 96 | 0–100 in placement order. House 1 is the cutaway. Compare 0, 1, 32, 64, 96 and 100. |
+| Numerals | Arabic | Arabic, Roman, 24 hour or None |
 | Flame motion, Firelight, Lantern light | On each | Separate live switches. Freezing motion holds the flame pose. |
 | Hearth emission, Lantern emission, Bloom | On each for trial | Two emitter controls and one shared halo pass. Test source and illumination separately. |
 | Parade, Window lights, Forest life | On each | Independent live switches. Parade off holds workers at home. |
@@ -438,9 +461,9 @@ About uses the shared form, inline bold title and description, then engine contr
 
 **Desktop and [3D layout](2026-12-22-gnome-cuckoo-village/layout.html#burrow) preview · Under the Beech.** A line of small prints crosses a quiet bank and stops at a green door. As the camera draws back, the bank opens. A gnome below is stacking firewood, the mender is still at work and the mantel clock agrees with the clock in the bare tree. Leave a thin strip of cold daylight above the warm rooms so both worlds fit in one shot.
 
-The Standard preview uses coloured geometry, three fall layers, the hare’s breath and a daylight sky. The paintings below guide final lighting and animation. The full Journeys, final materials, night cycle and device measurements remain pending. [Check the desktop calendar and visibility](2026-12-22-gnome-cuckoo-village/check_winter.py).
+The playable level uses coloured geometry, three fall layers, the hare’s breath and a day and night sky. The paintings guide further material and animation work. [Check the desktop calendar and visibility](2026-12-22-gnome-cuckoo-village/check_winter.py).
 
-**Desktop captures · 22 December 2026, 10:08 local** · Automatic, light snowfall and moderate cover. Open a frame at full size. FPS counters are single samples. The 12 desktop regression cases check visibility in separate launches. The browser model also passed live switching.
+**Desktop captures · 22 December 2026, 10:08 local** · Automatic, light snowfall and moderate cover. Open a frame at full size. FPS counters are single samples. The desktop regression cases check visibility in separate launches. The browser model also passed live switching.
 
 <div class="grid">
 <figure><a href="2026-12-22-gnome-cuckoo-village/checks/winter-tree.png"><img style="height:auto" src="2026-12-22-gnome-cuckoo-village/checks/winter-tree.png" alt="96 houses · Tree clock"></a><figcaption>96 houses · Tree clock</figcaption></figure>
@@ -508,9 +531,9 @@ The green door is **house 1**. At zero houses keep the bank closed, hide the roo
 1. **Block one bank in Standard.** Start with the clock tree, green door and a stretch of path. In Blender, separate the permanent structure, leafy crowns, bare twigs, replacement ground and small snow caps. Export one ground surface per season and depth at each site. Fit caps to the silhouette and remove buried or coplanar faces. Give the moving cap and prints the same foreground displacement as the soil.
 2. **Wire the live settings.** Compute the season once in the level director from the local wall clock and settings. Drive the seasonal groups with visibility mailboxes as for the [clock birds](2026-12-22-gnome-cuckoo-village/preview.py). Allocate distinct gates and combine them with house presence, undergrowth and cutaway state before drawing. Preserve bird gates 700–702. Compare the Python timeline with the real zForth VM on start, resume, both clock directions and a live settings change. Use explicit 0 and 1 for visibility.
 3. **Build weather in layers.** Try small repeatable groups of falling flakes at three depths along the routes. Use sparse distant flakes for Light, add a middle layer for Moderate and a few nearer flakes for Heavy. Offset the fall and sideways drift between groups. Keep volumes outdoors and outside the dial sightline. Turn off unused groups and their updates. Attach short breath poses to outdoor heads and hide them indoors. Test overlap at the door before populating the forest.
-4. **Extend to all four routes.** Share the seasonal kits across 96 sites. Reserve space in PERM quadrant C for tracks, ice and flake cutouts. Use the existing terrain and sky allocations for the winter variants. Check the packed page, mip gutters, resident mesh bytes and peak memory with both seasons loaded. Record any shortfall before increasing the budget. The first pass uses existing level features. Keep WATERCOLOR and any new engine capability on their separate approval path.
-5. **Prove the calendar and the picture.** Test 30 November → 1 December, 31 December → 1 January, 28 February → 1 March in an ordinary year and both midnights around 29 February in a leap year. Check all six combinations above, including a July override and a disabled event on 5 December. Compare matched day and night captures at 0, 1, 2 and 96 houses. Switch through all birds, all three depths and a continuous hour show without reloading or restarting the camera.
-6. **Measure on Cast1.** Follow the [measurement procedure](#cost-and-budget) with FPS visible. Hold camera, time, population and lighting constant. Compare Winter → Woodland → Winter, then isolate snowfall, accumulation, tracks, icicles and breath with one live control per comparison. Include the default and Deep with Heavy at 96 houses. Report five-second FPS windows, worst window, draws and memory. Check the 29.97 presented FPS floor and replay a full Journey at night.
+4. **Extend to all four routes.** Share the seasonal kits across 100 sites. Reserve space in PERM quadrant C for tracks, ice and flake cutouts. Use the existing terrain and sky allocations for the winter variants. Check the packed page, mip gutters, resident mesh bytes and peak memory with both seasons loaded. Record any shortfall before increasing the budget. The first pass uses existing level features. Keep WATERCOLOR and any new engine capability on their separate approval path.
+5. **Prove the calendar and the picture.** Test 30 November → 1 December, 31 December → 1 January, 28 February → 1 March in an ordinary year and both midnights around 29 February in a leap year. Check all six combinations above, including a July override and a disabled event on 5 December. Compare matched day and night captures at 0, 1, 2, 96 and 100 houses. Switch through all birds, all three depths and a continuous hour show without reloading or restarting the camera.
+6. **Measure on Cast1.** Follow the [measurement procedure](#cost-and-budget) with FPS visible. Hold camera, time, population and lighting constant. Compare Winter → Woodland → Winter, then isolate snowfall, accumulation, tracks, icicles and breath with one live control per comparison. Include the default and Deep with Heavy at 100 houses. Report five-second FPS windows, worst window, draws and memory. Check the 29.97 presented FPS floor and replay a full Journey at night.
 
 ## Models and texture maps
 

@@ -176,7 +176,7 @@ body=body.replace('<!-- winter-controls -->','''
 body=body.replace('<!-- plates -->',cards([5,3,4],name+'/')+f'<p><a href="{name}/catalogue.html#p1">Compare the lantern scene and remaining pages →</a></p>')
 body=body.replace('<!-- woodland -->',world+'''<p>Dashed boundaries from the centre out · Original village, 10× and 20×. The full green field is 100×. Eight pale patches mark the outer settlements.</p>
 <label>Highlight a journey <select id="journey"><option>All routes</option><option>Hare bank</option><option>Windfall</option><option>Fern hollow</option><option>Winter stores</option></select></label>
-<label>Houses <input id="population" type="range" min="0" max="96" value="96"><output>96</output></label>
+<label>Houses <input id="population" type="range" min="0" max="100" value="96"><output>96</output></label>
 <script>
 document.addEventListener('DOMContentLoaded',()=>{
  const count=document.getElementById('population'), route=document.getElementById('journey');
@@ -218,7 +218,7 @@ with sync_playwright() as p:
   assert tab.locator('.plate:visible img').evaluate('n=>n.naturalWidth')==1672
  tab.select_option('#journey',label='Windfall')
  assert tab.locator('.trip').nth(1).evaluate('n=>n.style.opacity')=='1'
- for n in (0,1,32,64,96):
+ for n in (0,1,32,64,96,97,98,99,100):
   tab.fill('#population',str(n))
   assert tab.locator('.lot:visible').count()==n and tab.locator('.site:visible').count()==min(n,32)
  tab.set_viewport_size({'width':390,'height':800})

@@ -40,7 +40,7 @@ function paint(){
  for(const {mesh,layer,n,rest} of groups){
   const house=/^(home|cap|ice)([0-9]+)$/.exec(layer);
   if(house)mesh.visible=Number(house[2])<count&&(house[1]==='home'||winter&&(house[1]==='cap'||$('#ice').checked));
-  if(layer==='burrow'||layer.startsWith('Hearth')||layer.startsWith('Flame'))mesh.visible=showHome;
+  if(layer==='burrow'||layer==='MantelFace'||layer.startsWith('Hearth')||layer.startsWith('Flame'))mesh.visible=showHome;
   if(['foreground','snowFront','frontPrints'].includes(layer))mesh.position.y=open?-9:0;
   if(['winter','snowFront'].includes(layer))mesh.visible=winter;
   if(['summer','foreground'].includes(layer))mesh.visible=!winter;

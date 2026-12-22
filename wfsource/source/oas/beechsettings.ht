@@ -15,7 +15,7 @@
 	int32 meshPageOffset;                 /* offset in page data for this objects page */
 	int32 shadowPageOffset;                 /* offset in page data for this objects page */
 	int32 TemplateObject;        /* Default: 0 */
-    int32 Camera;               /* Minumum: 0 Maximum: 3 Default: 0 */
+    int32 Camera;               /* Minumum: 0 Maximum: 4 Default: 0 */
     int32 Clockbird;               /* Minumum: 0 Maximum: 2 Default: 0 */
     int32 Flamemotion;        /* Default: 1 */
     int32 Firelight;        /* Default: 1 */
@@ -29,7 +29,12 @@
     int32 Animaltracks;        /* Default: 1 */
     int32 Icicles;        /* Default: 1 */
     int32 Visiblebreath;        /* Default: 1 */
-    int32 Houses;               /* Minumum: 0 Maximum: 96 Default: 96 */
+    int32 Houses;               /* Minumum: 0 Maximum: 100 Default: 96 */
+    int32 Parade;        /* Default: 1 */
+    int32 Windowlights;        /* Default: 1 */
+    int32 Forestlife;        /* Default: 1 */
+    int32 Numerals;               /* Minumum: 0 Maximum: 3 Default: 0 */
+	int32 Timeofday;               /* Minumum: 0 Maximum: 4 Default: 0 */
     int32 Bloom;               /* Minumum: 0 Maximum: 1 Default: 1 */
     int32 Bloomintensity;               /* Minumum: 0 Maximum: 200 Default: 65 */
     int32 Bloomradius;               /* Minumum: 0 Maximum: 100 Default: 65 */

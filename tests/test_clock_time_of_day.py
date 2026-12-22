@@ -86,6 +86,7 @@ TYPES = {
     "shackleton_shift_cuckoo_village": "ShackletonSettings",
     "bruegel_winter": "BruegelSettings",
     "faery_garden": "FaerySettings",
+    "gnome_cuckoo_village": "BeechSettings",
     "midnight_painters": "MidnightPaintersSettings",
 }
 

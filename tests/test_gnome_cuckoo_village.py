@@ -1,0 +1,75 @@
+"""Under the Beech shared layout, route schedule and packaged actors."""
+
+import gzip
+import hashlib
+import json
+import math
+from pathlib import Path
+
+import level_modules
+
+ROOT = Path(__file__).resolve().parents[1]
+LEVEL = ROOT / "wflevels/gnome_cuckoo_village"
+PLAN = ROOT / "docs/plans/2026-12-22-gnome-cuckoo-village"
+layout = json.loads((PLAN / "layout.json").read_text())
+timeline = level_modules.load("gnome_cuckoo_village", "timeline")
+
+
+def test_woodland_inputs_and_placement():
+    with gzip.open(LEVEL / "woodland.json.gz") as f:
+        model = json.load(f)
+    for name, digest in model["inputs"].items():
+        assert hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == digest
+    assert layout["burrow"]["site"] == 1
+    assert layout["houses"][0][:2] == [-13.5, -15.2]
+    assert len(layout["houses"]) == 100
+    for house, district in zip(
+        layout["houses"][96:], layout["districts"][::2], strict=True
+    ):
+        assert abs(house[0] - district[0]) <= 16 and abs(house[1] - district[1]) <= 13
+    layers = {m["layer"] for m in model["groups"]}
+    for i in range(100):
+        assert {f"home{i}", f"cap{i}", f"ice{i}"} <= layers
+
+
+def test_quarter_rotation_and_calls():
+    for hour in range(24):
+        for minute in (0, 15, 30, 45):
+            assert timeline.schedule(hour, minute, 0)[0] is None
+            assert timeline.schedule(hour, minute + 12, 30)[0] is None
+            for slot in range(3):
+                route, phase, _ = timeline.schedule(hour, minute + slot * 4, 30)
+                assert route == (minute // 15 * 3 + slot) % 4 and phase == 0
+        for i in range(12):
+            when = 1 + (i + 0.5) * timeline.CALL
+            expected = i + 1 if i < (hour % 12 or 12) else 0
+            assert timeline.schedule(hour, 0, when)[2] == expected
+            assert timeline.schedule(hour, 15, when)[2] == 0
+
+
+def test_camera_joins_and_poses():
+    paths = list(timeline.shots(layout))
+    assert len(paths) == 5
+    for i, path in enumerate(paths):
+        assert path[0][1] == path[-1][1] == paths[0][0][1]
+        assert path[-1][0] == (240 if i < 4 else 120)
+        for (start, a), (end, b) in zip(path, path[1:]):
+            assert start < end
+            for step in range(101):
+                v = [x + (y - x) * step / 100 for x, y in zip(a, b)]
+                assert math.dist(v[:2], v[3:5]) > 1
+                assert math.dist(v[:2], (0, 9)) > 9
+    actor_map = json.loads((LEVEL / "actor-map.json").read_text())
+    data = (LEVEL.parent / "gnome_cuckoo_village-standalone.iff").read_bytes()
+    assert data.count(b"wf-rotation-tick") == 2
+    assert data.count(b"POSE") >= 7
+    for i in range(4):
+        assert actor_map["bones"][f"Worker{i}"] == [
+            "Root",
+            "ArmL",
+            "ArmR",
+            "HipL",
+            "HipR",
+        ]
+    for i in range(3):
+        assert actor_map["bones"][f"ClockBird{i}"] == ["Root", "Neck", "Beak", "Tail"]
