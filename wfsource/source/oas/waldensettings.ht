@@ -17,6 +17,7 @@
 	int32 TemplateObject;        /* Default: 0 */
     int32 Smoothwood;               /* Minumum: 0 Maximum: 1 Default: 1 */
     int32 Ripples;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Breeze;               /* Minumum: 0 Maximum: 100 Default: 15 */
     int32 Shorereflection;               /* Minumum: 0 Maximum: 1 Default: 1 */
     int32 Train;               /* Minumum: 0 Maximum: 1 Default: 1 */
     int32 Crossing;               /* Minumum: 0 Maximum: 2 Default: 0 */

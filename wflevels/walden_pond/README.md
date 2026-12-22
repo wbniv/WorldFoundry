@@ -22,7 +22,8 @@ Omit the wall-clock override to run in real time. The verification script saves 
 | Wash | Raise Watercolor from zero to 25%, then 100%. Positive Wash selects the WCOL versions of both arcs. Return to zero to restore the Smooth wood choice. Both pairs stay resident. |
 | Granulation, Edge pigment, Paper tooth | For comparison use 30%, 20%, 0%. Reset uses the defaults in the [shared sheet](../../wfsource/source/oas/watercolor.inc). |
 | Shore reflection | Hide the inverted banks, trackside trees and moving train reflection. The lower clock arc and marks remain. |
-| Ripples | Toggle animated fragments of the sun path. The colour texture retains quiet water detail. |
+| Ripples | Move the sun glints and rock the reeds in the same rhythm. The colour texture retains quiet water detail. |
+| Breeze | Set wind strength from 0 to 100. The default is 15. A travelling gust passes through 14 clumps on both banks. Set Breeze to zero to see just the water motion. Switch Ripples off as well to hold the reeds still. |
 | Train | Show the locomotive, tender, two coaches and their effects. The track and trees stay in place. |
 | Crossing | On the hour by default. Every minute and Every 20 seconds repeat the event without speeding up the hands. |
 | Smoke | Toggle the warm plume rising from the stack. |

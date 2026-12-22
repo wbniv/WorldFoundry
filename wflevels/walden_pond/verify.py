@@ -10,7 +10,7 @@ from PIL import Image, ImageChops
 HERE = Path(__file__).resolve().parent
 
 
-def capture(out, name, time="10:08", **overrides):
+def capture(out, name, time="10:08", *, frame_index=6, **overrides):
     properties = {
         "Show framerate": 0,
         "Granulation": 30,
@@ -23,10 +23,10 @@ def capture(out, name, time="10:08", **overrides):
         str(HERE / "run.sh"),
         "-width=960",
         "-height=540",
-        "--frame-step-smoke=8",
+        f"--frame-step-smoke={frame_index + 2}",
         "--cycles=1",
         "-rate20",
-        "--capture-frame=6=" + str(target),
+        f"--capture-frame={frame_index}=" + str(target),
     ]
     args += [f"--property=WaldenSettings.{k}={v}" for k, v in properties.items()]
     if time.count(":") == 1:
@@ -125,6 +125,31 @@ def check_railway(out, quiet):
     assert matches(capture(out, "between-hours", "10:08:05"), quiet)
 
 
+def check_reeds(out):
+    # Compare each bank with frozen hands. Exclude the separate glints
+    # down the middle of the sun path from both measurement regions.
+    for name, ripples, breeze in (
+        ("still", 0, 0),
+        ("current", 1, 0),
+        ("wind", 0, 15),
+        ("both", 1, 15),
+    ):
+        frames = [
+            capture(
+                out, f"reeds-{name}-{i}", frame_index=i, Ripples=ripples, Breeze=breeze
+            )
+            for i in (6, 24)
+        ]
+        for frame in frames:
+            check_dial(frame)
+        delta = ImageChops.difference(*frames)
+        assert not delta.crop((180, 0, 550, 540)).getbbox(), name
+        for bank in [(0, 210, 175, 540), (790, 210, 960, 540)]:
+            changed = bool(delta.crop(bank).getbbox())
+            assert changed == bool(ripples or breeze), (name, bank)
+        print(name, "motion", delta.getbbox(), flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
@@ -133,11 +158,14 @@ def main():
     base = capture(out, "phong")
     check_dial(base)
     check_railway(out, base)
+    check_reeds(out)
     looks = [base]
     for index, label in enumerate(("dawn", "day", "dusk", "night"), start=1):
         look = capture(out, label, **{"Time of day": index})
         check_dial(look)
-        assert all(ImageChops.difference(look, other).getbbox() for other in looks), label
+        assert all(ImageChops.difference(look, other).getbbox() for other in looks), (
+            label
+        )
         looks.append(look)
     previous = base
     for name, fields in (

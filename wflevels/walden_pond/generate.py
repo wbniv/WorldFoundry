@@ -476,7 +476,9 @@ for n in range(3):
     wave.emit("Wave" + str(n), gate=701)
 
 # Frame the water with rushes. The centre stays open even at 3:15.
-rushes = Batch()
+# Group by root position. Each narrow clump rocks about the waterline.
+# The submerged ends cover the small variation in depth across the clump.
+rushes = {}
 stems = [
     material("Rush" + str(i), colour)
     for i, colour in enumerate(
@@ -488,20 +490,29 @@ for side in (-1, 1):
         distance = rng.uniform(0.84, 1.37)
         x = side * distance * rng.uniform(0.73, 1.11)
         y = distance - DISTANCE
+        clump = round(x / 0.12)
+        root = clump * 0.12
+        if clump not in rushes:
+            rushes[clump] = Batch()
         reach = rng.uniform(0.11, 0.52)
         bend = rng.uniform(-0.17, 0.17)
         width = rng.uniform(0.003, 0.014)
         for j in range(4):
 
             def edge(t, sign):
-                return (x + bend * t * t + width * sign * (1 - t), y, reach * t)
+                return (
+                    x - root + bend * t * t + width * sign * (1 - t),
+                    y,
+                    reach * t if t else -0.012,
+                )
 
             a, b = j / 4, (j + 1) / 4
             pts = [edge(a, -1), edge(a, 1), edge(b, 1)]
             if j != 3:
                 pts.append(edge(b, -1))
-            rushes.face(stems[n % 4], pts)
-rushes.emit("Rushes")
+            rushes[clump].face(stems[n % 4], pts)
+for clump, grass in rushes.items():
+    grass.emit("Rush" + str(clump + 20), (clump * 0.12, 0, 0))
 
 # The shared clock previews tint the landscape behind the dial. The local
 # setting leaves the painted sunset untouched. Only one veil can be visible.
@@ -558,10 +569,21 @@ else 1 702 write-mailbox 0 703 write-mailbox then
 dup INDEXOF_PHONG {ids["Sapling"]} write-actor-mailbox
 INDEXOF_PHONG {ids["Mirror"]} write-actor-mailbox
 """
+# Reuse the three glint oscillators for the current. Wind crosses the
+# foreground in a separate travelling wave, even when the pond is still.
 for i in range(3):
     script += (
-        f"INDEXOF_TIME read-mailbox {0.12 + i * 0.053:.3f} * sin-rev .047 * "
-        f"INDEXOF_X_POS {ids['Wave' + str(i)]} write-actor-mailbox\n"
+        f"INDEXOF_TIME read-mailbox {0.12 + i * 0.053:.3f} * sin-rev dup "
+        f"701 read-mailbox * .0032 * {760 + i} write-mailbox "
+        f".047 * INDEXOF_X_POS {ids['Wave' + str(i)]} write-actor-mailbox\n"
+    )
+script += f"""{fields["Breeze"]} setting .00014 * 763 write-mailbox
+INDEXOF_TIME read-mailbox .34 * 764 write-mailbox
+"""
+for clump in rushes:
+    script += (
+        f"764 read-mailbox {clump * 0.043:.4f} - sin-rev 763 read-mailbox * "
+        f"{760 + clump % 3} read-mailbox + {ids['Rush' + str(clump + 20)]} turn\n"
     )
 for index in range(len(looks)):
     script += f"cove-look {index + 1} = if 1 else 0 then {750 + index} write-mailbox\n"
