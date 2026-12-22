@@ -25,7 +25,8 @@ is on and how long it lasts, so the same code serves a 4-hour block in Local and
   Local      The real time of day.
 
 PORTING NOTES: the formulas the Forth has to reproduce
-  Clock      wall = second of the day. In 16.16 never form it (86400 overflows). Every loop divides the hour, so
+  Numbers    a zForth cell is a float32 (engine/stubs/zfconf.h) and so is a mailbox, not 16.16. director.py writes the Forth.
+  Clock      wall = second of the day; with its fraction it is only good to 8 ms in float32. Every loop divides the hour, so
              beat = (minute mod 4) * 60 + second, and Local's t = (hours, minutes since the block began) in seconds; the
              longest block or span used is 27000 s. The span "awake" time is exact in whole seconds: subtract
              PAUSE_COST * whistles and k * cycle from the whole part first and add the fraction of the second last, or
@@ -33,7 +34,7 @@ PORTING NOTES: the formulas the Forth has to reproduce
   sm(x)      u = clamp(x, 0, 1); u * u * (3 - 2 * u).   bell(x) = 4 * u * (1 - u).   frac(x) = x - floor(x)
   awake      t - PAUSE_COST * floor((t - w0) / 3600) - pause(remainder): the schedule stands still during a whistle.
   cycle      one lap: legs at CRUISE with 1 s parabolic ramps at the stops, and equal dwells. Cycle times are whole
-             multiples of 1/64 s so that k * cycle is exact in 16.16 and in float32. fit() is run at build time only: emit
+             multiples of 1/64 s so that k * cycle is exact in float32. fit() is run at build time only: emit
              its (laps, dwell, cycle) rows.
   Route      i = floor(s / step), f = the rest; x, y and heading by linear interpolation in a table of n + 1 rows. The
              heading column is atan2 of the tangent, computed here and unwrapped, so no trig and no wrap at run time.
@@ -95,6 +96,34 @@ DIP_TIME = 5.0                   # s, about one dabble
 LEG_SWING, FOOT_TRAIL = 0.09, 0.10   # turns
 NECK_LEAN = 0.02                 # turns forward at cruise
 SKIM_PITCH = 0.05                # turns, bill up, at the duckling's top speed
+
+# The small numbers of the poses. Named so that director.py can write them into the Forth: the formulas below and the
+# Forth's must read the same ones. Turns unless the comment says otherwise.
+TURN_EAST = 1.5                  # s to turn into the dash
+TURN_BACK = (8.5, 2.0, 14.0)     # s into the whistle: begins to turn west, for how long, no longer turning
+TURN_ROUTE = (19.0, 3.0)         # s: begins to turn to the route's heading, for how long
+HEADS_UP = (0.8, 18.0, 4.0)      # s: up in, begin to settle at, settle in
+BUNCH = (3.0, 9.0, 10.0)         # s: close up in, open out from, open out in
+DIVER_STARTLED = (3.0, 21.0, 3.0)    # s: a diver caught half under goes down in, comes up again from, in
+STRAGGLE_SHARE = 0.65            # share of laps with a straggler
+DIVE_PITCH, RISE_PITCH = 0.14, 0.07
+SWAY_EDGE, SWAY_PERIODS, SWAY_OWN = 10.0, (40, 60), 0.3      # s to begin and end, s east and north, phase from duck to duck
+LOOK = (0.6, 20, 0.4, 12)        # share and s of the slow look round, share and s of the quicker one
+LOOK_OWN = 0.27                  # phase from adult to adult
+LEAN_LIMIT = 1.4                 # times cruise, beyond which the neck leans no further
+DIP_RAMP = 0.9                   # s down, and s up
+TIP_EVERY = 3                    # every third stop is a tip-up
+DABBLE = (0.18, 0.11, 0.04)      # neck, neck2, head
+TIP_UP = (0.20, 0.09, 0.05, 0.02)    # body, neck, neck2, head
+TAIL_WAG = (0.02, 1.5)           # turns, s
+PREEN = (1.5, 24, 0.12, 0.24, 0.05, 1.5)     # s to begin and end, s both flanks, neck2 z, head z, nibble, s a nibble
+PEER = 0.05                      # merganser looking under: neck, and head
+SETTLE = 2.5                     # s to fall asleep or to draw the neck in
+ASLEEP = (-0.03, 0.02, 0.15, 0.27)   # neck, neck2, neck2 z, head z
+REST_NECK = -0.02
+ALERT = (-0.02, 0.05, -0.015, 0.02)  # neck, more of it in the dash, neck2, head
+CHICK_DIP = (4, 0.03, 0.12)      # s, body, head
+CHICK_ALERT = -0.03              # head
 
 # ---- The room -------------------------------------------------------------------------------------------------------
 ROOM = ((-12.0, 12.0), (-8.0, 8.0), (-1.5, 4.0))     # the cove; z reaches below the dive
@@ -450,18 +479,21 @@ def awake(t, first):
     return t - PAUSE_COST * past - r + g * g / (2 * RESUME), g / RESUME
 
 
+def span_start(m, first, last):
+    """(wall seconds of blocks first..last gone before this block, the span's first whistle or -1)."""
+    before = sum(m.lengths[first:m.block])
+    if m.whistle_block == -2:
+        return before, 0 if BLOCK_STARTS[first] % 3600 == 0 else 1800
+    if first <= m.whistle_block <= last:
+        return before, sum(m.lengths[first:m.whistle_block]) + m.whistle_at
+    return before, -1
+
+
 def span(m, first, last):
     """(schedule seconds into blocks first..last, their rate, the schedule seconds in the whole span)."""
-    before = sum(m.lengths[first:m.block])
-    whole = sum(m.lengths[first:last + 1])
-    if m.whistle_block == -2:
-        w = 0 if BLOCK_STARTS[first] % 3600 == 0 else 1800
-    elif first <= m.whistle_block <= last:
-        w = sum(m.lengths[first:m.whistle_block]) + m.whistle_at
-    else:
-        w = -1
+    before, w = span_start(m, first, last)
     t, rate = awake(before + m.t, w)
-    return t, rate, awake(whole, w)[0]
+    return t, rate, awake(sum(m.lengths[first:last + 1]), w)[0]
 
 
 # ---- Where the groups are ---------------------------------------------------------------------------------------------
@@ -572,15 +604,15 @@ def reach(x):
 
 def whistle_heading(h, u):
     """East for the dash, west for the way back, then the route's heading again."""
-    if u < 8.5:
-        return turn_to(h, 0.0, sm((u - FREEZE) / 1.5))
-    if u < 14:
-        return 0.5 * sm((u - 8.5) / 2)
-    return turn_to(0.5, h, sm((u - 19) / 3))
+    if u < TURN_BACK[0]:
+        return turn_to(h, 0.0, sm((u - FREEZE) / TURN_EAST))
+    if u < TURN_BACK[2]:
+        return 0.5 * sm((u - TURN_BACK[0]) / TURN_BACK[1])
+    return turn_to(0.5, h, sm((u - TURN_ROUTE[0]) / TURN_ROUTE[1]))
 
 
 def heads_up(u):
-    return sm(u / 0.8) * (1 - sm((u - 18) / 4)) if u >= 0 else 0.0
+    return sm(u / HEADS_UP[0]) * (1 - sm((u - HEADS_UP[1]) / HEADS_UP[2])) if u >= 0 else 0.0
 
 
 # ---- One duck -------------------------------------------------------------------------------------------------------------
@@ -607,6 +639,11 @@ def fan_slot(i):
     return (0.42 + 0.28 * (i // 4) - 0.5 * side * side + 0.10 * hash01(i), side + 0.10 * (hash01(i + 5) - 0.5))
 
 
+def fan_turn(i):
+    """Turns a fanned-out duckling faces off the hen's heading."""
+    return 0.12 * (hash01(i + 9) - 0.5)
+
+
 def fan_weight(g):
     if g.stop < 0:
         return 0.0
@@ -615,7 +652,7 @@ def fan_weight(g):
 
 def straggle(g):
     """(m the last duckling is behind its place, its extra speed in m/s): on the crossing, about two laps in three."""
-    if g.route is not CROSSING_ROUTE or hash01(g.lap) > 0.65 or g.s >= g.total:
+    if g.route is not CROSSING_ROUTE or hash01(g.lap) > STRAGGLE_SHARE or g.s >= g.total:
         return 0.0, 0.0
     run = (g.lap_s - SPRINT_AT) / SPRINT_LENGTH
     return (STRAGGLE * (sm((g.lap_s - FALL_AT) / FALL_LENGTH) - sm(run)),
@@ -636,15 +673,15 @@ def place_adult(actor, m, g, row):
     if row == "merganser" and m.block in (FEED, CROSSING):
         down, up = (g.lap_s - DIVE_AT) / SINK_LENGTH, (g.lap_s - SINK_FROM_SURFACE) / SINK_LENGTH
         z = -DEPTH * (sm(down) - sm(up))
-        pitch = 0.14 * bell(down) - 0.07 * bell(up)
+        pitch = DIVE_PITCH * bell(down) - RISE_PITCH * bell(up)
         if z < 0 and u >= 0:                            # a diver caught half under goes on down until it is over
-            startled = sm(u / 3) * (1 - sm((u - 21) / 3))
+            startled = sm(u / DIVER_STARTLED[0]) * (1 - sm((u - DIVER_STARTLED[1]) / DIVER_STARTLED[2]))
             z, pitch = mix(z, -DEPTH, startled), pitch * (1 - startled)
     if row != "brood" and m.block in (REST, NIGHT) or row == "merganser" and m.block in (LOAF, FEED2):
         still = 1 - sm(u / FREEZE) * (1 - sm((u - RETURN_END) / RESUME)) if u >= 0 else 1.0
-        w, own = SWAY * edge(m, 10) * still, 0.3 * ADULTS.index(actor)
-        x += w * sin_turns(m.beat / 40 + own)
-        y += w * sin_turns(m.beat / 60 + own)
+        w, own = SWAY * edge(m, SWAY_EDGE) * still, SWAY_OWN * ADULTS.index(actor)
+        x += w * sin_turns(m.beat / SWAY_PERIODS[0] + own)
+        y += w * sin_turns(m.beat / SWAY_PERIODS[1] + own)
     if u >= 0 and z == 0:
         out, v = dash(u)
         x_east = min(x + FILE_TAIL, g.route.x_max) if row == "brood" else x
@@ -671,7 +708,7 @@ def place_duckling(i, m, g, settings):
     speed = g.speed * CRUISE + extra
     if u >= 0:
         # The bunched place replaces the file place; the heading does not, so that it never turns the long way.
-        x, y, _ = route.at(s + i * (SPACING - BUNCHED) * sm((u - FREEZE) / 3) * (1 - sm((u - 9) / 10)))
+        x, y, _ = route.at(s + i * (SPACING - BUNCHED) * sm((u - FREEZE) / BUNCH[0]) * (1 - sm((u - BUNCH[1]) / BUNCH[2])))
     fan = fan_weight(g)
     hen_x, _, hen_h = 0.0, 0.0, 0.0
     if fan > 0 or u >= 0:
@@ -681,7 +718,7 @@ def place_duckling(i, m, g, settings):
         c, n = sin_turns(hen_h + 0.25), sin_turns(hen_h)
         x = mix(x, hen_x - back * c - side * n, fan)
         y = mix(y, hen_y - back * n + side * c, fan)
-        h = turn_to(h, hen_h + 0.12 * (hash01(i + 9) - 0.5), fan)
+        h = turn_to(h, hen_h + fan_turn(i), fan)
         speed += CRUISE * bell(g.since / FAN_TIME)
     if u >= 0:
         out, v = skim(u, i)
@@ -703,7 +740,7 @@ def stroke(p):
 
 
 def look_round(m, own):
-    return HEAD_TURN * (0.6 * sin_turns(m.beat / 20 + own) + 0.4 * sin_turns(m.beat / 12 + 2 * own))
+    return HEAD_TURN * (LOOK[0] * sin_turns(m.beat / LOOK[1] + own) + LOOK[2] * sin_turns(m.beat / LOOK[3] + 2 * own))
 
 
 def dabble(g, seconds=DIP_TIME):
@@ -712,7 +749,7 @@ def dabble(g, seconds=DIP_TIME):
         return 0.0, False
     dip = g.dwell / max(1, math.floor(g.dwell / seconds))
     r = frac(g.since / dip) * dip
-    return sm(r / 0.9) * sm((dip - r) / 0.9), g.stop % 3 == 2
+    return sm(r / DIP_RAMP) * sm((dip - r) / DIP_RAMP), g.stop % TIP_EVERY == TIP_EVERY - 1
 
 
 def legs(p, stride, settings, joints, feet):
@@ -727,41 +764,41 @@ def legs(p, stride, settings, joints, feet):
 
 def pose_adult(actor, m, g, row, p, settings):
     joints = dict.fromkeys(ADULT_JOINTS, (0.0, 0.0, 0.0))
-    own = 0.27 * ADULTS.index(actor)
+    own = LOOK_OWN * ADULTS.index(actor)
     up = heads_up(m.u)
     calm = 1 - up
     legs(p, g.route.stride[0], settings, joints, True)
     body, look = p.pitch, look_round(m, own)
-    neck = NECK_LEAN * min(1.4, p.speed / CRUISE)
+    neck = NECK_LEAN * min(LEAN_LIMIT, p.speed / CRUISE)
     neck2 = head = tail = head_z = neck2_z = 0.0
     if g.loaf:                                           # preening: the bill works along one flank, then the other
-        w = sm(g.since / 1.5) * sm((g.dwell - g.since) / 1.5)
-        side = sin_turns(m.beat / 24)
-        neck2_z, head_z, head = 0.12 * side * w, 0.24 * side * w, 0.05 * w * bell(frac(m.beat / 1.5))
+        w = sm(g.since / PREEN[0]) * sm((g.dwell - g.since) / PREEN[0])
+        side = sin_turns(m.beat / PREEN[1])
+        neck2_z, head_z, head = PREEN[2] * side * w, PREEN[3] * side * w, PREEN[4] * w * bell(frac(m.beat / PREEN[5]))
     elif row == "merganser":                            # looking under the surface for fish
         w, _ = dabble(g)
-        neck, head = neck + 0.05 * w, 0.05 * w
+        neck, head = neck + PEER * w, PEER * w
     else:
         w, tip = dabble(g)
         if tip:
-            body, neck, neck2, head = body + 0.20 * w, neck + 0.09 * w, 0.05 * w, 0.02 * w
+            body, neck, neck2, head = body + TIP_UP[0] * w, neck + TIP_UP[1] * w, TIP_UP[2] * w, TIP_UP[3] * w
         else:
-            neck, neck2, head = neck + 0.18 * w, 0.11 * w, 0.04 * w
+            neck, neck2, head = neck + DABBLE[0] * w, DABBLE[1] * w, DABBLE[2] * w
         look *= 1 - w
-        tail = 0.02 * w * sin_turns(m.beat / 1.5)
+        tail = TAIL_WAG[0] * w * sin_turns(m.beat / TAIL_WAG[1])
     if row != "brood" and m.block == NIGHT:             # asleep, the head turned back
-        w = edge(m, 2.5)
-        neck, neck2, neck2_z, head_z, look = mix(neck, -0.03, w), 0.02 * w, 0.15 * w, 0.27 * w, look * (1 - w)
+        w = edge(m, SETTLE)
+        neck, neck2, neck2_z, head_z, look = mix(neck, ASLEEP[0], w), ASLEEP[1] * w, ASLEEP[2] * w, ASLEEP[3] * w, look * (1 - w)
     elif row != "brood" and m.block == REST:            # neck drawn in
-        neck = mix(neck, -0.02, edge(m, 2.5))
+        neck = mix(neck, REST_NECK, edge(m, SETTLE))
     if m.u < 0 or p.z < 0:
         up, calm = 0.0, 1.0
     if p.z == 0:
         body *= calm
     joints["body"] = (0.0, body, 0.0)
-    joints["neck"] = (0.0, mix(neck, -0.02 + 0.05 * dash(m.u)[0], up), 0.0)
-    joints["neck2"] = (0.0, mix(neck2, -0.015, up), neck2_z * calm)
-    joints["head"] = (0.0, mix(head, 0.02, up), (head_z + look) * calm)
+    joints["neck"] = (0.0, mix(neck, ALERT[0] + ALERT[1] * dash(m.u)[0], up), 0.0)
+    joints["neck2"] = (0.0, mix(neck2, ALERT[2], up), neck2_z * calm)
+    joints["head"] = (0.0, mix(head, ALERT[3], up), (head_z + look) * calm)
     joints["tail"] = (0.0, tail * calm, 0.0)
     return joints
 
@@ -770,10 +807,10 @@ def pose_duckling(i, m, g, p, settings):
     joints = dict.fromkeys(DUCKLING_JOINTS, (0.0, 0.0, 0.0))
     legs(p, g.route.stride[1], settings, joints, False)
     calm = 1 - heads_up(m.u)
-    dip = p.fan * max(0.0, sin_turns(m.beat / 4 + hash01(i)))
+    dip = p.fan * max(0.0, sin_turns(m.beat / CHICK_DIP[0] + hash01(i)))
     lift = SKIM_PITCH * min(1.0, max(0.0, p.speed - ADULT_TOP))
-    joints["body"] = (0.0, 0.03 * dip * calm - lift, 0.0)
-    joints["head"] = (0.0, mix(0.12 * dip, -0.03, 1 - calm), look_round(m, hash01(i + 3)) * calm)
+    joints["body"] = (0.0, CHICK_DIP[1] * dip * calm - lift, 0.0)
+    joints["head"] = (0.0, mix(CHICK_DIP[2] * dip, CHICK_ALERT, 1 - calm), look_round(m, hash01(i + 3)) * calm)
     return joints
 
 

@@ -37,6 +37,8 @@ Say so if any of these is wrong. They are cheap to change now and dear later.
 
 ## Movement
 
+The engine's zForth cells and mailboxes are float32, not 16.16 fixed point, so the Forth computes in the same numbers as the Python.
+
 Everything a duck does is a pure function of the clock sample. Nothing is remembered between ticks. A late start, a resume or a clock jump is right at once. This is the clock villages' standing rule.
 
 All lengths and speeds below are life-size. The generator multiplies them by the level's scale.
@@ -192,9 +194,10 @@ The loading picture is a drawing of the brood in file from the poster's art, nev
 | Phase | Work | Tier | Needs |
 |---|---|---|---|
 | 0 | ~~Engine check of the four models~~ Done 2026‑12‑23: export, colours, headings and captures pass, see the [models plan](2026-12-23-walden-duck-models.md) | T4 | — |
-| 1 | Duckling model, bigger atlas, triangle-area check, level scale | T3 | Phase 0, same files |
+| 1 | ~~Duckling model, bigger atlas, triangle-area check~~ Done 2026‑12‑23: `BlackDuckling`, 151 triangles, four joints; smallest triangle at four times life size is 81 mm²; the pale wedge on the adults' backs is fixed | T3 | — |
 | 2 | ~~`timeline.py` and its tests~~ Done 2026‑12‑23: 66 tests | T3 | — |
-| 3 | Cove, export, director Forth, settings object, VM check, desktop run | T4 | Phases 0 to 2 |
+| 3a | ~~Director Forth and the VM check~~ Done 2026‑12‑23: agrees with `timeline.py` to 0.006 mm, 0.000001 turns of heading and 0.00007 turns of joint over 12,133 samples; 19,645 bytes of dictionary | T4 | — |
+| 3b | Cove, export, settings object, engine bindings, desktop run | T4 | Phases 0 to 3a |
 | 4 | Clocks pack, APK | T3 | Phase 3 |
 | 5 | Install and show on cast1, measure, restore the TV | Me | Phase 4 |
 

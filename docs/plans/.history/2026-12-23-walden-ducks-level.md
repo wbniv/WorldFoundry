@@ -1,9 +1,15 @@
 | Date | Change |
 |------|--------|
+| [2026-12-23](https://github.com/wbniv/WorldFoundry/commit/5dfadcdeb) | Add the Walden Ducks reference timeline and its tests |
 | [2026-12-23](https://github.com/wbniv/WorldFoundry/commit/679604131) | Prove the Walden duck models in the desktop engine |
 | [2026-12-23](https://github.com/wbniv/WorldFoundry/commit/d3546233f) | Plan the Walden Ducks level: a cove, a brood and a day's schedule |
 
 <!--history-meta v1
+5dfadcdeb	author	Will Norris
+5dfadcdeb	added	17
+5dfadcdeb	deleted	1
+5dfadcdeb	files	1
+5dfadcdeb	body	wflevels/walden_ducks/timeline.py is the single source for the cove's\nroutes, the daily and seasonal schedule, the hourly whistle and every\nduck's place and pose, as one stateless function of the clock. 66 tests\ncover the plan's steps 1 to 5: schedule by block and season, single file\nat 15 cm for broods of 0 to 12, speed ceilings, continuity, room bounds\nand clock jumps. 66 passed in 266 s in the container.\n\nThe plan records the readings phase 2 had to make, chiefly that Fast day\ndoes not share its four minutes evenly. The level scale is set to 4.\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqMwFQ6ccdpbpsRCBAH
 679604131	author	Will Norris
 679604131	added	3
 679604131	deleted	3
