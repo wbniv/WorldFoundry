@@ -7,7 +7,7 @@ button,select{font:inherit;padding:.3em .7em;border:1px solid #18796c;background
 <h1>Where does Phong pay off?</h1>
 <p>Start with the curve of a teapot. Then test a willow trunk, a bamboo stem and a paper lantern. Which objects get visibly smoother, and which still need more triangles?</p></main></header>
 <main>
-<p><a href="#phase1">Phase 1 · Update Baseline</a> &nbsp; <a href="#phase2">Phase 2 · Update levels</a> &nbsp; <a href="2026-12-22-phong-todo.md">TODO checklist</a></p><aside><strong>Desktop result</strong> · At 992 triangles Phong reduced the in-game shading error by <b>81.6%</b> against the finest pot at the same position. The six-light geometry study below found <b>60.7%</b> against the continuous surface. The 552-triangle Phong pot beat the 2,256-triangle flat pot on both shading measures. Its coarser outline remains visible.</aside>
+<p><a href="#phase1">Phase 1 · Update Baseline</a> &nbsp; <a href="#cast1">Cast1 measurements</a> &nbsp; <a href="#phase2">Phase 2 · Update levels</a> &nbsp; <a href="2026-12-22-phong-todo.md">TODO checklist</a></p><aside><strong>Desktop result</strong> · At 992 triangles Phong reduced the in-game shading error by <b>81.6%</b> against the finest pot at the same position. The six-light geometry study below found <b>60.7%</b> against the continuous surface. The 552-triangle Phong pot beat the 2,256-triangle flat pot on both shading measures. Its coarser outline remains visible.</aside>
 <h2 id="phase1">Phase 1 · Update the Baseline level</h2>
 <aside><b>Deliverable · 16 teapots in the running game.</b> Open Baseline and see eight Phong teapots directly above the eight original flat teapots. Both rows must be visible together from spawn. The offline studies below predict the effect. The captures below show the rebuilt level in World Foundry.</aside>
 <h3>Desktop GL · in-engine results</h3>
@@ -18,7 +18,28 @@ button,select{font:inherit;padding:.3em .7em;border:1px solid #18796c;background
 <button onclick="document.getElementById('matched').src='2026-12-22-phong/phong.png'">Phong</button>
 <div style="overflow:hidden"><img id="matched" style="width:148.148%;aspect-ratio:1600 / 110;object-fit:cover;object-position:50% 24%;margin-left:-22.222%" src="2026-12-22-phong/phong.png" alt="Matched single row"></div>
 <p><a href="2026-12-22-phong/flat.png">Full Flat capture</a> · <a href="2026-12-22-phong/phong.png">Full Phong capture</a></p>
-<h3>FPS over time</h3>
+<h3 id="cast1">Cast1 · Flat → Phong → Flat</h3>
+<p>Release GLES, Chromecast HD, 1920 × 1080. Each cell follows the same eight teapots through three 30-second windows. The final row for each path pools the three launches by frame and valid GPU sample count. Times are normalized scanlines per frame at 60 Hz and 1,125 scanlines. They do not measure physical scanout.</p>
+<section><table><thead><tr><th>Path</th><th>Run</th><th>FPS</th><th>CPU update + render</th><th>GPU elapsed</th><th>GPU samples / frames</th></tr></thead><tbody>
+<tr><td>Static</td><td>1</td><td>52.16 → 54.55 → 53.87</td><td>423.75 → 417.59 → 418.49</td><td>146.60 → 146.41 → 145.50</td><td>4,788 / 4,824</td></tr>
+<tr><td>Static</td><td>2</td><td>52.95 → 52.92 → 53.15</td><td>421.25 → 421.16 → 420.97</td><td>144.52 → 145.26 → 145.98</td><td>4,742 / 4,778</td></tr>
+<tr><td>Static</td><td>3</td><td>53.62 → 53.65 → 55.48</td><td>418.08 → 414.49 → 411.41</td><td>143.50 → 143.11 → 143.72</td><td>4,855 / 4,891</td></tr>
+<tr><td>Static</td><td>All</td><td>52.91 → 53.70 → 54.17</td><td>421.00 → 417.73 → 416.88</td><td>144.86 → 144.93 → 145.05</td><td>14,385 / 14,493</td></tr>
+<tr><td>Streaming</td><td>1</td><td>30.69 → 29.98 → 30.65</td><td>1796.55 → 1898.87 → 1799.17</td><td>267.35 → 263.44 → 265.66</td><td>2,712 / 2,748</td></tr>
+<tr><td>Streaming</td><td>2</td><td>30.88 → 30.12 → 30.67</td><td>1789.54 → 1890.98 → 1802.82</td><td>261.85 → 260.56 → 264.33</td><td>2,723 / 2,759</td></tr>
+<tr><td>Streaming</td><td>3</td><td>30.51 → 30.00 → 30.59</td><td>1805.84 → 1902.45 → 1803.96</td><td>264.69 → 263.43 → 266.07</td><td>2,707 / 2,743</td></tr>
+<tr><td>Streaming</td><td>All</td><td>30.69 → 30.03 → 30.63</td><td>1797.27 → 1897.42 → 1801.98</td><td>264.63 → 262.47 → 265.36</td><td>8,142 / 8,250</td></tr>
+</tbody></table></section>
+<aside><b>Static · essentially free at spawn.</b> 52.91 → 53.70 → 54.17 FPS. Main-thread CPU changed by −0.29% and GPU elapsed by −0.01%. The differences were smaller than the variation between Flat controls. The eight pots cover a small part of the frame. Test a close-up before extending this result to large surfaces.</aside>
+<p><b>Streaming · measurable CPU cost.</b> 30.69 → 30.03 → 30.63 FPS. Phong cost 5.43% more main-thread CPU per frame, with increases in all three trials. Rendering accounted for 97.72 of the additional 97.79 normalized scanlines. Streaming unpacks normals every frame. GPU elapsed changed by −0.95%. The test measures the entire rendering path and cannot separate unpacking from the other CPU work.</p>
+<p><b>Decision for Phase 2.</b> Start with rigid meshes on the static path. Confirm static draws in the profile. For streaming geometry, measure CPU cost at the intended object count. For either path, repeat at the closest intended camera distance.</p>
+<p>All 108 selected intervals submitted 18 draws and 18,403 triangles per frame, with 17 static draws on the static path and zero on streaming. None of these intervals had a disjoint event or a full query ring. Outstanding results at interval boundaries were discarded. Android’s presentation trace began partway through the first Flat window. In all 12 windows with complete presentation data, the engine and presentation frame counts agreed within one frame.</p>
+<p>We compared Phong with the mean of the two Flat controls. Each launch used Day at noon, the fixed spawn camera, FPS overlay and matching row label. We selected six consecutive engine intervals after warmup per mode. The draw counter confirmed zero → eight → zero Phong draws. Static and streaming used the same level and libraries. The static mesh option is set at launch.</p>
+<p>Main-thread CPU time covers update and render. The 64-bit GLES elapsed query spans render commands through the final flush. It can include gaps between commands and excludes buffer swap. CPU and GPU overlap. Neither isolates the fragment shader. Compare these numbers only within this test. The desktop counter measures a different quantity.</p>
+<ul><li><a href="2026-12-22-phong/cast1-static.csv">Static intervals</a> · J‑6e695cfa0a72 · APK <code>a8ae5ab51939be21</code> · 99.3% GPU coverage</li><li><a href="2026-12-22-phong/cast1-streaming.csv">Streaming intervals</a> · J‑5ff264f12d6d · APK <code>acac5fd071d05230</code> · 98.7% GPU coverage</li></ul>
+<p><a href="../../wflevels/baseline/README.md#cpu-and-gpu-profiling-on-cast1">Repeat on Cast1</a> · <a href="2026-12-22-phong/cast1-flat.png">Full-size spawn view</a></p>
+<p>Temporary profiling builds used the Baseline package on Cast1. Coordinator job J‑22d26d094571 restored the regular two-row Baseline release <code>12c395c5ee7b00a9</code> and verified launch.</p>
+<h3>Desktop · FPS over time</h3>
 <section><table><tr><th>Path</th><th>Window</th><th>Mode</th><th>Median FPS</th><th>10th percentile FPS</th><th>Samples</th></tr><tr><td>Static</td><td>1</td><td>flat</td><td>19.60</td><td>9.83</td><td>483</td></tr>
 <tr><td>Static</td><td>2</td><td>phong</td><td>32.89</td><td>24.97</td><td>967</td></tr>
 <tr><td>Static</td><td>3</td><td>flat</td><td>26.82</td><td>20.82</td><td>801</td></tr>

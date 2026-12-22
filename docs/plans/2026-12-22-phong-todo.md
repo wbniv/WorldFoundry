@@ -2,7 +2,7 @@
 
 [Study, priorities and per-model evidence](2026-12-22-phong.html#phase2)
 
-[Phase 1](2026-12-22-phong.html#phase1) now has both rows in the rebuilt game. Prioritize rigid objects with confirmed static draws. Defer deforming meshes until their normals follow the deformation. Record the draw path and available CPU and GPU counters alongside FPS. The [desktop measurements](2026-12-22-phong.html#cost) showed substantial drift in both Flat controls. Complete A trials before B. Hold and Control entries stay unchanged. Check off each trial once matched captures and FPS results support an adoption or rejection decision. The appendix is separate from the release queue.
+[Phase 1](2026-12-22-phong.html#phase1) now has both rows in the rebuilt game. Prioritize rigid objects with confirmed static draws. Defer deforming meshes until their normals follow the deformation. Record the draw path and available CPU and GPU counters alongside FPS. The [Cast1 release measurements](2026-12-22-phong.html#cast1) found negligible static cost at spawn and 5.43% more CPU time for streaming. Repeat at close range for large subjects. The [desktop Debug results](2026-12-22-phong.html#cost) varied substantially. Complete A trials before B. Hold and Control entries stay unchanged. Check off each trial once matched captures and FPS results support an adoption or rejection decision. The appendix is separate from the release queue.
 
 ### Clocks
 

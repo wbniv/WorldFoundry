@@ -117,6 +117,58 @@ be added to predict FPS. The [first desktop measurements and raw intervals](../.
 use one cycle per path. Repeat at least three cycles for an adoption decision.
 Compare each run with both Flat controls before interpreting small differences.
 
+### CPU and GPU profiling on Cast1
+
+Build the normal Baseline first. The diagnostic uses its exported `baseline.lev`,
+meshes and settings, with a temporary Director script in `build/phong-profile/`.
+It leaves the reviewed scene and normal package unchanged. Both temporary variants
+use `org.worldfoundry.wf_game.baseline` and the normal Baseline signing key.
+Their launcher labels identify the path. Save a normal APK for restoration.
+
+```sh
+(cd android && ./gradlew --offline :app:assembleCondoRelease)
+runtime=android/app/build/outputs/apk/condo/release/worldfoundry-condo-release.apk
+python3 wflevels/baseline/build.py --package-only --runtime "$runtime"
+python3 wflevels/baseline/profile_android.py --runtime "$runtime"
+```
+
+Use the frozen paths printed by each command. A different runtime requires
+review and `--refresh-runtime`. Check the coordinator queue, then run once
+per diagnostic APK. Each launch holds the camera at spawn in Day, shows FPS
+and switches the eight lower actors from Flat to Phong to Flat at 50-second
+intervals. The renderer’s static mesh switch is launch-only. Both APKs use
+identical game libraries and level bytes, with different `--static-mesh` flags.
+
+```sh
+task chromecast:queue
+task chromecast:profile DEVICE=chromecast-test-01 APP=baseline APK="$apk" WARMUP=10 DURATION=148 RUNS=3 ASYNC=true
+task chromecast:watch JOB="$job"
+task chromecast:evidence JOB="$job" OUT="$out"
+python3 wflevels/baseline/read_android_profile.py "$out/windows.csv" "$out"/run-*/wf.log
+```
+
+Use each run’s own log. The reader skips prior launches, the first load
+interval, transitions and two full warmup intervals per mode. It requires
+six contiguous intervals per mode, eight Phong draws or zero, and constant
+geometry counts. Engine FPS divides total frames by elapsed time. The
+coordinator’s presented-frame trace covers the whole session including
+transitions. Keep the two measurements separate.
+
+The Android GL timer runs only with frame profiling enabled and
+`GL_EXT_disjoint_timer_query` elapsed queries available. It brackets
+`Display::RenderBegin` through the backend flush in `RenderEnd`. This includes
+scene rendering and excludes swap and display scanout. It measures elapsed
+GPU time for that span, which can include idle gaps between commands.
+An eight-query ring skips frames if full. Disjoint and late results are
+discarded. Divide summed nanoseconds by **valid samples** and report
+coverage against rendered frames. Zero samples means unavailable. Main-thread
+CPU time and GPU time overlap. Convert either per-frame figure to normalized
+scanlines using the same 60 Hz, 1,125-scanline reference as desktop.
+
+After downloading evidence, restore the regular signed Baseline with
+`task chromecast:submit WORKFLOW=install DEVICE=chromecast-test-01 APP=baseline APK="$normal"`.
+Verify completion. This keeps existing app data.
+
 ## The sky
 
 The sky is the worked example of a Mesh matte, the engine's background mesh: three nested

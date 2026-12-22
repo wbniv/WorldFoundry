@@ -2022,6 +2022,7 @@ private:
         glUniformMatrix4fv(uniforms.mv,  1, GL_FALSE, _mv);
         // A prelit batch is unlit by definition: its vertex colors are final.
         glUniform1i(uniforms.lighting, (_lightingEnabled && !_curPrelit) ? (_shader.phong ? 2 : 1) : 0);
+        if (_lightingEnabled && !_curPrelit && _shader.phong) wf_profile::count(wf_profile::PhongDraws);
         glUniform1i(uniforms.compact, compactDraw ? 1 : 0);
         glUniform3fv(uniforms.ambient, 1, _ambient);
         // The camera view saved for labels also preserves world +Z in eye

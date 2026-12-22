@@ -882,6 +882,9 @@ Display::ResetTime()                    // used to reset delta timer for PageFli
 void
 Display::RenderBegin()
 {
+#if defined(__ANDROID__)
+   gpuTimer.begin();
+#endif
    Validate();
    AssertGLOK();
    AssertMsg( _drawPage == 0 || _drawPage == 1, "_drawPage = " << _drawPage );
@@ -979,6 +982,9 @@ Display::RenderEnd()
     // Drain queued draws while the level is alive, including when the host
     // owns presentation. Neither unload nor display destruction needs a swap.
     RendererBackendGet().EndFrame();
+#if defined(__ANDROID__)
+    gpuTimer.end();
+#endif
 #if DESIGNER_CHEATS && defined(__LINUX__)
     // Count BACKEND frames, not presents. RenderEnd runs inside WFGame::
     // StepFrame's `camera()->ValidView()` gate, which is the
