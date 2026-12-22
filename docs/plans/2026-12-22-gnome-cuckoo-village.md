@@ -112,9 +112,11 @@ Ink hands and labels on ivory give **12.07:1** against a 4.5:1 target. Flame win
 | Paper | Apply one faint, fixed paper tooth in viewport coordinates at a consistent display scale. Keep opacity unchanged. Never reseed per frame. | Compare Still and a slow pan at two resolutions. Reject crawling, obvious tiling or a dirty screen. |
 | Detail | Explicit material policy for wash, fine line or bypass. Protect hands, digits and sharp eye marks. Process sky once. Keep HUD, About and loading art outside the effect. | At 10:08 the minute hand stays crisp. Compare all numerals, foliage holes and the bird’s eye. |
 
+**Leave the lighting choice open.** Keep Standard as the current baseline. Compare the same dusk lantern and hearth under Watercolor with ordinary ambient and directional light first. If the picture needs more warmth, try a soft pool on the boards with bloom off, then add the visible core and halo separately. The two locations may suit different treatments. See the [lighting trials and renderer design](2026-12-22-cel-and-watercolor.md#watercolor).
+
 **First spike after permission.** Build a small test scene containing a root, snow patch, jointed figure, green door, moving hand and feather cutout. Try one forward pass first. Keep the wash and edge weight in spare channels only where alpha is free. If silhouettes still look cut out, compare a separately switchable depth-aware composition pass. Reject it if it bridges depth gaps, requires unavailable depth sampling or misses budget. At 1920 × 1080 each additional RGBA8 target costs about 7.9 MiB before depth and multisampling. No history buffer or simulated fluid is needed in the first trial.
 
-**Proposed code boundary.** Follow [shader integration](../howto/shaders.md#integrate-a-built-in-shader) and [material contracts](2026-12-20-material-shaders.md). Extend the camera style path from game/camera.cc through gfx/camera.cc to RBStyleShading, its active predicate and SetStyleShading. Carry style, strength and per-slot participation through recording, queued batches, replay, static and streamed mesh paths. Flush or key by changed state. Reset on camera changes. Add authored slot data to the Blender registry and packed reader only where needed. WATERCOLOR is the display name. Reserve a new code only after checking the registry. WATR already exists.
+**Proposed code boundary.** Follow [shader integration](../howto/shaders.md#integrate-a-built-in-shader) and [material contracts](2026-12-20-material-shaders.md). Keep style selection on the camera. GL and Metal currently skip scene lighting for active styles. Select both requests for the current view before binding targets. If the combined treatment wins, apply pigment to the lit surface while preserving emission for the existing bloom and exposure resolve. Simply extending the active predicate would lose local light. Carry style, strength and per-slot participation through recording, queued batches, replay, static and streamed mesh paths. Flush or key by changed state. Reset on camera changes. Add authored slot data to the Blender registry and packed reader only where needed. WATERCOLOR is the display name. Reserve a new code only after checking the registry. WATR already exists.
 
 Desktop GL, Android GLES and WebGL 2 share the shader equations. Implement matching Metal semantics. Verify colour space, fog, cutouts, light palettes, emissive windows and POSE deformation. Never stack Impasto relief with a wash on one slot. Disabled, zero-strength and unsupported paths must match standard rendering, report unsupported selection once and leave the next level unchanged. Test reload, lost context, camera switches, absent masks and invalid inputs. Compare screenshots with a declared tolerance across GPUs and pixel equality against baseline on the same disabled path.
 
@@ -568,7 +570,9 @@ flowchart LR
     Director --> Camera
     Blender --> Export --> Textile --> Level
     Level --> Camera
-    Camera --> Watercolor --> Display
+    Camera --> Choice[Choose style and lighting together]
+    Choice --> Standard --> Display
+    Choice --> Watercolor --> Display
 ~~~
 
 ## Cost and budget

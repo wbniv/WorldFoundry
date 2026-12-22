@@ -309,7 +309,9 @@ A camera style follows the view. The [camera OAD](../../wfsource/source/oas/came
 
 [WATERCOLOR](../plans/2026-12-22-gnome-cuckoo-village.md#watercolor-renderer) is proposed for the Gnomes village. It has no registered material code. For the first approved trial, compare the same root, green door, moving clock hand and cutout feather with the wash off and on. Keep pigment anchored to the object, paper grain fixed to the view and the HUD outside the wash.
 
-**Test the lantern early.** Modern GL currently skips its scene lighting pass when a camera style is active. Decide how to preserve emission, local light and bloom before accepting the style. Check the moving lantern and fireplace under the same camera, time and exposure with the wash at zero and at full strength.
+**Test the lantern early.** Modern GL and Metal skip scene lighting when a camera style is active. Ordinary ambient and directional light remain. A textured wick can survive while emission, the pool of light on the boards and the halo disappear. Check both the first frame after switching and steady motion. [Compare the lighting options](../plans/2026-12-22-cel-and-watercolor.md#watercolor) before choosing how to mix Watercolor with the existing lights.
+
+**Isolate the shader from the artwork.** [Thai Reef Anime with Toon Bands on and off](../plans/2026-12-22-cel-and-watercolor.md#reef) shows which surfaces respond to the current shader. The posterized textures, prelit arch and outline geometry remain in both frames. The proposed per-pixel cel ramp would replace the lighting calculation.
 
 <a id="verify-the-change"></a>
 
@@ -334,6 +336,7 @@ cargo test --offline --manifest-path wftools/textile-rs/Cargo.toml pack_lightmap
 
 - Desktop GL injects GLSL 330 core. Android GLES and WebGL 2 inject GLSL ES 300 with high precision for floats and integers. Omit `#version` in bridge sources.
 - The built-in vertex locations are 0 position, 1 colour, 2 UV, 3 normal, 4 opacity, 5 dark palette, 6 light palette and, in the scene variant, 7 UV2. Read the current declarations in `kVS` before copying an example. The compact mesh path decodes normals before lighting.
+- The current triangle path supplies one face normal to all three corners. For smooth surfaces see the [proposed shared normals for Phong and cel shading](../plans/2026-12-22-cel-and-watercolor.md#baseline).
 - Keep light vectors and normals in the same space. Perturb the normal before fog and preserve opacity, palette handling and cutouts. Never sample a relief map for an unrelated material.
 - The bridge binds uniforms the backend knows about. A new sampler or slider needs host-side binding. Use a constant for a first diagnostic.
 - For a level setting, follow the existing OAS registration and generated header/schema workflow. Expose each independently tested feature live. Hold camera and lighting steady for comparisons.

@@ -66,6 +66,8 @@ Here `wick` and `lantern` supply actor indices. The global multiplier leaves poi
 
 A point or an emitting mesh requests scene lighting. Whole-scene bloom and non-neutral exposure can also request the pass. A plain room with default settings bypasses it. No special lighting actor or reserved director address range is needed. Use [the shared settings group](../../wfsource/source/oas/scenelighting.inc) in a settings holder for live image controls.
 
+**Check the camera style.** Modern GL and Metal currently skip the scene lighting pass when a style is active. Ambient and directional lighting can still work. If the wick is visible but spill and bloom both vanish, check absorption, caustics and Toon Bands before changing lamp power. Compare the first and subsequent frames with those fields at zero. See [how style and lighting interact](../plans/2026-12-22-cel-and-watercolor.md#composition).
+
 The primary slot stays reserved even at zero power. Additional points at zero power consume no fixture slot. Competing primary sources and excess fixtures are skipped in registration order with a capacity warning. Choose active lights in the director when there are more candidates. Distance culling reduces shader work after selection. A point just outside the camera can still illuminate a visible surface.
 
 ## Inspect the result

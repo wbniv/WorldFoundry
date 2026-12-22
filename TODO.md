@@ -45,7 +45,7 @@
   - [ ] Recheck Git status and documentation links. Account for any remaining untracked files.
 
 - [ ] **Explore smoother circles and curves with fewer polygons.** Keep the [baseline Utah teapot ladder](docs/plans/2026-10-31-baseline-utah-teapots.md) as the reference. Add one row per shader with the same eight input face counts aligned by column.
-  - [ ] **Surface shading.** Compare Gouraud and Phong shading. With geometry fixed, test analytic normals from the teapot’s 32 Bézier patches and normal mapping.
+  - [ ] **Surface shading.** Follow the [shared shading plan](docs/plans/2026-12-22-cel-and-watercolor.md#baseline). Duplicate the eight-pot row for Phong and again for cel shading. Keep the original flat row. Use analytic normals from the 32 Bézier patches, then test normal mapping separately. Defer Gouraud unless a level needs cheaper diffuse lighting.
   - [ ] **Silhouettes.** Compare [curved PN triangles](https://www.cs.jhu.edu/~misha/ReadingSeminar/Papers/Vlachos01.pdf) and adaptive Bézier tessellation on the body, handle and spout. Record both input and rendered triangle counts. Test ray marching a signed distance field (SDF) as a separate reference.
   - [ ] **Ceramic glaze.** Compare Blinn–Phong and GGX highlights with the same geometry, normals and lighting.
   - [ ] **Performance.** Use live switches to measure each row independently with the camera and lighting fixed. Record FPS over equal windows and the lowest rendered triangle count that looks smooth for each mesh technique.

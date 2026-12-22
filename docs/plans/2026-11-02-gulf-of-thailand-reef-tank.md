@@ -2,6 +2,8 @@
 
 2 November 2026 · **Plan — all ten decisions made** (Will, 2026‑11‑02: "D1-D10: i accept your recommendations"). The reef ships as **two tanks in the selector**: an ultra-realistic one and a cartoon/anime/cel-shaded one. **Engine permission is granted for exactly E1–E7 (multi-curve `DFRM`) and S1–S3 (style shading) as specified here**; any engine edit beyond them still needs its own permission ([`AGENTS.md:9-14`](../../AGENTS.md)).
 
+**22 December 2026 · Shader follow-up.** [Compare the shipping toon bands on and off](2026-12-22-cel-and-watercolor.md#reef) and review the proposed per-pixel cel lighting. The original S3 design and measurements below describe the existing implementation.
+
 ## Gameplay verification update, 2026-11-08
 
 On both Pixel and Lenovo, real joystick input brought the fish to the cleaner

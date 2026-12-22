@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/ff82116fc) | Index the Under the Beech village plan and desktop preview |
 | [2026-12-21](https://github.com/wbniv/WorldFoundry/commit/1ce82e674) | Author Crabs runtime placement with Blender volumes or scripted bounds |
 | [2026-12-21](https://github.com/wbniv/WorldFoundry/commit/ec6ce7656) | Show illustrated About pages for 24 Clocks and 14 Aquarium levels |
 | [2026-12-21](https://github.com/wbniv/WorldFoundry/commit/1b949a168) | Drive Shackleton’s Earth, Sun and star field from UTC at Connecting Ridge |
@@ -171,6 +172,10 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+ff82116fc	author	Will Norris
+ff82116fc	added	1
+ff82116fc	deleted	0
+ff82116fc	files	1
 1ce82e674	author	Will Norris
 1ce82e674	added	1
 1ce82e674	deleted	0
