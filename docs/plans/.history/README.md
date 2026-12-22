@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-23](https://github.com/wbniv/WorldFoundry/commit/b949227dc) | Add the Walden ducks study and its A3 poster |
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/6eb0f036d) | Select Mirror Cove for Walden Pond and plan selective reflections, texture trials and hourly waves |
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/b82e5fce0) | Plan indexed palette mipmaps for future material variation |
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/5e35417d7) | Record Signal Cathedral audio response and quiet recovery on Cast2 |
@@ -189,6 +190,11 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+b949227dc	author	Will Norris
+b949227dc	added	1
+b949227dc	deleted	0
+b949227dc	files	1
+b949227dc	body	Research for the Walden Pond clock: which ducks belong on a Concord pond\nin 1845-47, what they look like, how they swim, how ducklings follow and\nhow many there are. The mallard was rare in Massachusetts before the\n1930s, so the study proposes a black duck hen with a Ducklings setting.\n\ntask poster-ducks builds docs/reference/duck-poster from\ndocs/reference/duck-research.md and fails if a printed fact, name, length\nor source link is not in the research file.\n\nTODO.md and docs/plans/README.md carry other people's uncommitted work;\nonly my one line in each is staged.\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqMwFQ6ccdpbpsRCBAH
 6eb0f036d	author	Will Norris
 6eb0f036d	added	1
 6eb0f036d	deleted	1
