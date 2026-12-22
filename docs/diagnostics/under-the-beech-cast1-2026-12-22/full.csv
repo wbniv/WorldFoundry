@@ -1,0 +1,5 @@
+houses,seconds,fps,passes,cpu_windows,render-actors,draws,triangles,faces-submitted,uploads,upload-bytes,actor-mailbox-writes,static-draws,static-cull-exact-faces,static-cull-off-faces,update_scanlines,director_scanlines,render_scanlines,total_scanlines
+0,22,12.55,12.55 / 12.55,3,71.0,67.0,38305.2,77276.0,6.0,782040.0,208.0,61.0,70396.0,0.0,330,104,1487,1817
+25,22,11.64,11.64 / 11.64,3,159.0,183.0,48559.3,97048.0,6.0,782040.0,209.0,177.0,90168.0,0.0,296,98,2110,2407
+50,22,11.55,11.55 / 11.55,2,234.0,283.0,54135.5,107548.0,6.0,782040.0,209.0,277.0,100668.0,0.0,281,94,2581,2862
+100,22,11.45,11.45 / 11.45,3,384.0,483.0,65290.3,128548.0,6.0,782040.0,209.0,477.0,121668.0,0.0,252,86,3458,3709
