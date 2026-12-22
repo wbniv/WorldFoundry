@@ -74,7 +74,7 @@ def journey(U, route=L.JOURNEY):
     raise AssertionError("unreachable")
 
 
-def camera(minute, second, still, route=L.JOURNEY):
+def camera(minute, second, still, route=L.JOURNEY, *, bench_active=False):
     """Journey: three eased laps a quarter, each from and back to the front view, which holds for the show (24 s on the
     hour, 8 s at the quarters), so the camera is always at the front before an event (HOWTO D2). Still: the front."""
     if still:
@@ -83,6 +83,11 @@ def camera(minute, second, still, route=L.JOURNEY):
     hold = L.HOLD_HOUR if minute < 15 else L.HOLD_QUARTER
     if tq < hold:
         return L.FRONT
+    phase = (minute * 60 + second) % 120
+    if bench_active and L.HANDOFF_START <= phase < L.HANDOFF_END:
+        t = (phase - L.HANDOFF_START) / (L.HANDOFF_END - L.HANDOFF_START)
+        u = t * t * (3 - 2 * t)
+        return tuple(a + u * (b - a) for a, b in zip(L.HANDOFF_WIDE, L.HANDOFF_TIGHT))
     return journey(ease(frac((tq - hold) / (900 - hold) * L.LAPS_PER_QUARTER)), route)
 
 

@@ -1791,7 +1791,10 @@ def export_scene_to_lev(context, filepath: str, mesh_dir: str = "") -> tuple[boo
             )
             traceback.print_exc(file=sys.stderr)
 
-        if obj.data and hasattr(obj.data, 'polygons') and obj.data.polygons:
+        # An asymmetric mesh can have a nonzero average normal even when
+        # its trigger contact should use the entire authored bounding box.
+        if (obj.data and hasattr(obj.data, 'polygons') and obj.data.polygons
+                and not obj.get("wf_collision_box_only", False)):
             mesh = obj.data
             nx, ny, nz = 0.0, 0.0, 0.0
             for poly in mesh.polygons:

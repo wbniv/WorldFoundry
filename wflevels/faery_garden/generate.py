@@ -8,6 +8,7 @@ from pathlib import Path
 import sys
 
 import bpy
+from mathutils import Vector
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -27,7 +28,36 @@ from wf_blender.export_level import _seed_defaults  # noqa: E402
 
 
 tl.selftest()
-beds = planting.beds(planting.areas(os.getenv("FAERY_PLACEMENT", "blender")))
+source = os.getenv("FAERY_PLACEMENT", "blender")
+beds = planting.beds(planting.areas(source))
+
+# The planting reader leaves the authoring scene open. Scripted flower layouts
+# still use the same authored camera trigger.
+if source == "scripted":
+    bpy.ops.wm.open_mainfile(
+        filepath=str(HERE / "planting.blend"), load_ui=False, use_scripts=False
+    )
+trigger = bpy.context.scene.objects["BenchArrival"]
+assert Path(trigger["wf_schema_path"]).stem.lower() == "actbox"
+corners = [trigger.matrix_world @ Vector(v) for v in trigger.bound_box]
+axes = list(zip(*corners))
+centre = tuple((min(a) + max(a)) / 2 for a in axes)
+half = tuple((max(a) - min(a)) / 2 for a in axes)
+trigger_fields = {
+    key: trigger["wf_" + key]
+    for key in (
+        "Activated By",
+        "Activated By Actor",
+        "MailBox",
+        "MailBoxValue",
+        "ClearOnExit",
+        "Activated Actor Mailbox",
+        "Visibility Mailbox",
+        "Activation Mailbox",
+        "Mailbox Exit Value",
+    )
+}
+assert trigger_fields["MailBox"] == L.BENCH_MAILBOX
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 wf_blender.register()
@@ -191,6 +221,9 @@ for name, (m, at, cell) in scene.models.items():
             for j in poly.loop_indices:
                 shade.data[j].color_srgb = tuple(c / 255 for c in PALETTE[key]) + (1.0,)
         obj = actor(name, "platform", at, mesh, **{"Visibility Mailbox": cell})
+        # Wings and hair skew the mean face normal. Neither faery is a ramp.
+        if name in ("Faery0", "Faery1"):
+            obj["wf_collision_box_only"] = True
         obj["wf_baked_vertex_color"] = "shade"
         obj["wf_morph"] = mesh["wf_morph"] = True
         obj.shape_key_add(name="Basis")
@@ -276,6 +309,14 @@ for i in range(len(L.SITES)):
         lightBlue=0.13,
         **{"Point power": 0.0, "Point range": 30**0.5},
     )
+
+actor(
+    "BenchArrival",
+    "actbox",
+    centre,
+    bounds=tuple(-x for x in half) + half,
+    **trigger_fields,
+)
 
 catalog = json.loads(
     subprocess.check_output(

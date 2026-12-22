@@ -71,7 +71,16 @@ def camera_words(ix):
         f"  {get('gg')} {n(1 - e)} > if 1 1 {get('gg')} - dup * {n(v / (2 * e))} * - else",
         f"  {get('gg')} {n(e / 2)} - {n(v)} * then then {put('uu')}",
     ]
-    out.append("203 mc@ 2 = if mc-walk else mc-pond then then ;")
+    # Cut to the actors rather than interpolating through cottages. Keep
+    # the tour on wall time so leaving the shot needs no saved camera state.
+    out += [
+        f"  {L.BENCH_MAILBOX} mc@ {get('residents')} 1 > * {get('jobs')} * {get('fly')} *",
+        f"  {get('phase')} {L.HANDOFF_START} >= * {get('phase')} {L.HANDOFF_END} < * if",
+        f"  {get('phase')} {L.HANDOFF_START} - {L.HANDOFF_END - L.HANDOFF_START} / mc-sm {put('u2')}",
+    ]
+    for k, (a, b) in enumerate(zip(L.HANDOFF_WIDE, L.HANDOFF_TIGHT)):
+        out.append(f"  {get('u2')} {n(b - a)} * {n(a)} + {write(k)}")
+    out.append("else 203 mc@ 2 = if mc-walk else mc-pond then then then ;")
     return out
 
 
@@ -135,7 +144,7 @@ def spill_words(ix):
       i 260 + mc@ 430 + mc@ * 536 mc@ * mc-night-factor * 3.8 *
       INDEXOF_POINT_POWER i 260 + mc@ {first} + write-actor-mailbox
     loop ;
-    """
+    """,
     ]
     return out
 

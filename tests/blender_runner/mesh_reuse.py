@@ -29,11 +29,17 @@ a = actor('Birch')
 b = actor('Oak')
 b.location.x = 4
 c = actor('Linked', mesh=b.data)
+# A box-only instance must leave the slope of its linked neighbour intact.
+c['wf_collision_box_only'] = True
 helper = actor('Helper')
 helper['wf_original_mesh_name'] = ''
 scene.view_layers[0].update()
 assert export_scene_to_lev(bpy.context, str(level))[0]
 assert level.read_text().count('"birch.iff"') == 3
+actors = level.read_text().split("{ 'OBJ'")[1:]
+for obj in (b, c):
+    chunk = next(chunk for chunk in actors if f'"{obj.name}"' in chunk)
+    assert ('"slopeA"' in chunk) == (obj == b)
 assert a['wf_Mesh Name'] == ''
 c['wf_Mesh Name'] = 'Oak.IFF'
 d = actor('Fourth', 'oak.iff')

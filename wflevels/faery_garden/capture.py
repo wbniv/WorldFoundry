@@ -42,6 +42,10 @@ def shots():
     for second in (7, 16, 26, 33, 45, 47, 57):
         for view, mode in enumerate(("Journey", "Still")):
             out[f"{mode}{second}"] = dict(view=view, clock=(17, 58, second))
+    for second in (45, 46, 51, 56, 58):
+        out[f"Bench{second}"] = dict(view=0, clock=(9, 6, second), walk=True)
+    out["BenchAway"] = dict(view=0, clock=(9, 6, 10), walk=True)
+    out["BenchJourney"] = dict(view=0, clock=(9, 6, 51))
     out["DayBake"] = dict(view=1, clock=(10, 8, 0))
     out["DayNoBake"] = dict(view=1, clock=(10, 8, 0))
     out["Quiet"] = dict(view=1, clock=(10, 8, 0))
@@ -77,7 +81,13 @@ def run(engine, name, spec, out, port, indices):
     want = (
         L.REVIEW[REVIEW[view - 2]]
         if view >= 2
-        else tl.camera(minute, second, view, L.WALK if spec.get("walk") else L.JOURNEY)
+        else tl.camera(
+            minute,
+            second,
+            view,
+            L.WALK if spec.get("walk") else L.JOURNEY,
+            bench_active=True,
+        )
     )
     path = out / f"{name}.png"
     stamp = f"{hour:02}:{minute:02}:{second:06.3f}"
@@ -152,12 +162,17 @@ def run(engine, name, spec, out, port, indices):
             try:
                 client.set_mailbox(L.VIEW_MAILBOX, view)
                 watches = [(cam, AXES[a]) for a in "xyz"] + [(indices["Player"], TIME)]
+                sensor = (indices["Player"], L.BENCH_MAILBOX)
+                if name.startswith("Bench"):
+                    watches.append(sensor)
                 for idx, mbx in watches:
                     client.watch(idx, mbx)
 
                 def error():
                     v = client.mailbox_values
                     if not all(w in v for w in watches):
+                        return math.inf
+                    if sensor in watches and v[sensor] != int(name != "BenchAway"):
                         return math.inf
                     return max(
                         abs(v[cam, AXES[a]] - want["xyz".index(a)]) for a in "xyz"

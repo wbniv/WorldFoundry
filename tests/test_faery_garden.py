@@ -145,6 +145,35 @@ def check_director(tmp_path, monkeypatch):
                 (hour % 12 + minute / 60 + second / 3600) / 12
             )
 
+        # Simulate the ActBox output independently of the clock. The identical
+        # timestamp with an empty bench must leave the tour alone.
+        def check_bench(second, active, expected, route=layout.WALK, still=False):
+            host.proc.stdin.write(f"M {layout.BENCH_MAILBOX} {int(active)}\n")
+            p = sample(9, 6, second)
+            pose = tl.camera(6, second, still, route, bench_active=expected)
+            for actor, target in (
+                ("Camera", pose[:3]),
+                ("cs_main", pose[:3]),
+                ("LookAt", pose[3:]),
+            ):
+                assert [p[actor, a + "_POS"] for a in "XYZ"] == pytest.approx(
+                    target, abs=0.01
+                )
+
+        check_bench(51, False, False)
+        for second in (45, 46, 51, 57, 58):
+            check_bench(second, True, 46 <= second < 58)
+        set_field("Camera motion", 0)
+        check_bench(51, True, True, layout.JOURNEY)
+        set_field("Camera motion", 1)
+        check_bench(51, True, False, still=True)
+        set_field("Camera motion", 2)
+        for key, value in (("Flight", 0), ("Daily activities", 0), ("Residents", 1)):
+            set_field(key, value)
+            check_bench(51, True, False)
+            host.proc.stdin.write("Q\n")
+        host.proc.stdin.write(f"M {layout.BENCH_MAILBOX} 0\n")
+
         for hour in range(24):
             sample(hour, 0, 18)
             assert [cell(layout.FLOWER + i) for i in range(12)] == [
@@ -295,11 +324,13 @@ def check_director(tmp_path, monkeypatch):
             for emission in (100, 50, 0, 100):
                 set_field("Emission", emission)
                 state = sample(*clock)
-                readings.append((
-                    cell(ids["SCENE_EMISSION"]),
-                    state["WickLight", "POINT_POWER"],
-                    [state[f"PorchLight{i}", "POINT_POWER"] for i in range(16)],
-                ))
+                readings.append(
+                    (
+                        cell(ids["SCENE_EMISSION"]),
+                        state["WickLight", "POINT_POWER"],
+                        [state[f"PorchLight{i}", "POINT_POWER"] for i in range(16)],
+                    )
+                )
             assert all(r == readings[0] for r in readings)
             assert readings[0][1] > 0 and max(readings[0][2]) > 0
         assert readings[0][1] == pytest.approx(14)
