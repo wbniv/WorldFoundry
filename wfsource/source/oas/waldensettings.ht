@@ -1,0 +1,31 @@
+/*============================================================================*/
+/* waldensettings.ht: created from OADTYPES.S and waldensettings.oas DO NOT MODIFY */
+/*============================================================================*/
+#include <pigsys/pigsys.hp>
+#include <math/scalar.hp>
+/*      maximum value of a long int     */
+/* minimum value of a long int  */
+#ifndef waldensettings_HT
+#define waldensettings_HT
+ struct _WaldenSettings {
+	int32 moveblocPageOffset;                 /* offset in page data for this objects page */
+	int32 toolsetPageOffset;                 /* offset in page data for this objects page */
+	int32 commonPageOffset;                 /* offset in page data for this objects page */
+			int32 MeshName;	/* This is a packedAssetID */
+	int32 meshPageOffset;                 /* offset in page data for this objects page */
+	int32 shadowPageOffset;                 /* offset in page data for this objects page */
+	int32 TemplateObject;        /* Default: 0 */
+    int32 Smoothwood;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Ripples;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Shorereflection;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Wash;               /* Minumum: 0 Maximum: 100 Default: 0 */
+    int32 Granulation;               /* Minumum: 0 Maximum: 100 Default: 70 */
+    int32 Edgepigment;               /* Minumum: 0 Maximum: 100 Default: 60 */
+    int32 Papertooth;               /* Minumum: 0 Maximum: 100 Default: 45 */
+	int32 Showframerate;               /* Minumum: 0 Maximum: 1 Default: 1 */
+	int32 Maximumsurfaceheight;               /* Minumum: 0 Maximum: 4320 Default: 0 */
+	int32 Mipmapping;               /* Minumum: 0 Maximum: 1 Default: 1 */
+};
+/*============================================================================*/
+#endif         /* waldensettings_HT */
+/*============================================================================*/

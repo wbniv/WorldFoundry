@@ -1,0 +1,5 @@
+PAGEX=2048
+PAGEY=2048
+PERMPAGEX=2048
+PERMPAGEY=2048
+MIPMAP_TEXTURES=covebark.tga,covewet.tga,covesky.tga,covepond.tga,covehour.tga,coveminute.tga

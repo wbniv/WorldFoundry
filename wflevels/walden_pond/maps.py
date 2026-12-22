@@ -1,0 +1,110 @@
+"""Deterministic colour textures for Mirror Cove. Rows run bottom to top."""
+
+import struct
+import numpy as np
+
+
+def noise(rng, u, v, nx, ny):
+    field = rng.normal(size=(ny, nx))
+    x, y = u * nx, v * ny
+    i, j = np.floor(x).astype(int), np.floor(y).astype(int)
+    a, b = x - i, y - j
+    a, b = a * a * (3 - 2 * a), b * b * (3 - 2 * b)
+
+    def row(k):
+        return (1 - a) * field[k % ny, i % nx] + a * field[k % ny, (i + 1) % nx]
+
+    return row(j) * (1 - b) + row(j + 1) * b
+
+
+def grid(width, height):
+    v, u = np.indices((height, width))
+    return (u + 0.5) / width, (v + 0.5) / height
+
+
+def mix(a, b, factor):
+    f = np.clip(factor, 0, 1)[..., None]
+    return (1 - f) * np.asarray(a) + f * np.asarray(b)
+
+
+def grain(rng):
+    # X follows the arch. The hidden UV seam is on the rear of the sapling.
+    x, y = grid(1024, 256)
+    warp = y + 0.038 * noise(rng, x, y, 6, 5) + 0.009 * noise(rng, x, y, 23, 14)
+    for u, v in ((0.14, 0.53), (0.54, 0.42), (0.85, 0.6)):
+        r = np.hypot((x - u) * 5, y - v)
+        warp += (y - v) * np.exp(-r * r * 67) * 2.3
+    furrow = np.maximum(
+        0, np.cos(2 * np.pi * (warp * 17 + 0.18 * noise(rng, x, y, 16, 13)))
+    )
+    value = (
+        15 * noise(rng, x, warp, 22, 37)
+        + 10 * noise(rng, x, warp, 70, 105)
+        + 8 * noise(rng, x, y, 340, 160)
+        - 47 * furrow**5
+        + 23 * np.roll(furrow**6, 3, axis=0)
+    )
+    bark = mix((45, 28, 26), (213, 152, 93), 0.49 + value / 155)
+    # Pale lenticels and flecks of lichen interrupt long continuous grooves.
+    lichen = noise(rng, x, y, 40, 12) + 0.55 * noise(rng, x, y, 180, 95)
+    return mix(bark, (172, 173, 120), (lichen - 1.5) * 0.85)
+
+
+def sky(rng):
+    x, y = grid(1024, 512)
+    cloud = sum(noise(rng, x, y, 5 * n, 8 * n) / n**0.68 for n in (1, 2, 4, 8, 16, 32))
+    mist = np.exp(-(((x - 0.70) / 0.25) ** 2))
+    light = np.exp(-np.hypot((x - 0.70) * 2, y - 0.14) * 10)
+    rgb = mix((248, 178, 127), (63, 91, 123), y**0.76)
+    rgb = mix(rgb, (104, 91, 109), (cloud - 0.08) * 0.52 * np.minimum(y * 6, 1))
+    rgb += (12 * mist + 97 * light + 16 * np.exp(-abs(cloud - 0.12) * 6))[..., None] * [
+        1,
+        0.92,
+        0.67,
+    ]
+    return mix(rgb, (255, 246, 189), (0.045 - np.hypot((x - 0.70) * 4, y - 0.14)) * 700)
+
+
+def pond(rng):
+    x, y = grid(1024, 512)
+    # y=1 meets the far bank. Refine the wave spacing toward the horizon.
+    v = y * y * 0.55 + y * 0.45
+    ripple = sum(noise(rng, x, v, 12 * n, 50 * n) / n**0.55 for n in (1, 2, 4, 8))
+    dusk = mix((29, 57, 65), (196, 151, 126), v**1.7)
+    glint = np.exp(-(((x - 0.70 + 0.012 * ripple) / (0.02 + 0.10 * (1 - y))) ** 2))
+    dusk += (ripple * (6 + 9 * v))[..., None] * [1, 0.85, 0.74]
+    dusk = mix(dusk, (255, 204, 138), glint * (0.55 + 0.58 * ripple) * (0.3 + v))
+    return dusk
+
+
+def write(folder):
+    rng = np.random.default_rng(1845)
+    x, y = grid(256, 64)
+
+    def vane(shadow, light):
+        # Backlit feathers viewed along the wing plane. Low-contrast
+        # overlapping shafts give way to a single dark outer primary.
+        shafts = np.mod(y * 4 - 1.6 * x, 1)
+        sheen = np.exp(-(((y - 0.78) / 0.092) ** 2))
+        value = 0.16 + 0.27 * shafts + 0.08 * np.sin(2 * np.pi * (37 * x - 3 * y))
+        colour = mix(shadow, light, value)
+        return mix(colour, (231, 169, 98), sheen * (1 - x**3) * 0.86)
+
+    bark = grain(rng)
+    result = {}
+    for name, rgb in [
+        ("bark", bark),
+        ("wet", bark * [0.56, 0.61, 0.64] + [6, 19, 25]),
+        ("sky", sky(rng)),
+        ("pond", pond(rng)),
+        ("hour", vane((19, 13, 14), (82, 51, 30))),
+        ("minute", vane((13, 17, 21), (56, 51, 44))),
+    ]:
+        path = folder / ("cove" + name + ".tga")
+        h, w, _ = rgb.shape
+        header = struct.pack("<BBB9xHHBB", 0, 0, 2, w, h, 24, 0)
+        path.write_bytes(
+            header + np.clip(rgb, 0, 255).astype("uint8")[:, :, ::-1].tobytes()
+        )
+        result[name] = path
+    return result

@@ -705,16 +705,23 @@ Level::Level
     // keep their authored treatment without needing a settings holder.
     auto applyWatercolor = [this](const wfprops::Object& object) {
         if (!_camera) return;
-        auto percent = [&](size_t offset) {
-            for (const auto& f : object.fields)
-                if (f.stored() && f.oadCommonPointer < 0 && f.oadOffset == offset && f.width == 4)
-                    if (const auto* value = object.get(f.id))
-                        return .01f * std::clamp(std::atoi(value->c_str()), 0, 100);
-            return 0.f;
-        };
-        _camera->GetRenderCamera().SetWatercolor({
-            percent(offsetof(_BeechSettings, Wash)), percent(offsetof(_BeechSettings, Granulation)),
-            percent(offsetof(_BeechSettings, Edgepigment)), percent(offsetof(_BeechSettings, Papertooth))});
+        // Bind the shared OAS sheet by key. Offsets vary between settings actors.
+        const char* keys[] = {"Wash", "Granulation", "Edge pigment", "Paper tooth"};
+        float values[4] = {};
+        unsigned present = 0;
+        for (const auto& field : object.fields) {
+            if (!field.stored() || field.group != "Watercolor") continue;
+            for (unsigned i = 0; i < 4; ++i) {
+                if (field.key != keys[i]) continue;
+                const auto* value = object.get(field.id);
+                if (!value || field.width != 4 || field.scale != 0 ||
+                    field.minimum != 0 || field.maximum != 100 || (present & (1u << i))) return;
+                values[i] = .01f * std::clamp(std::atoi(value->c_str()), 0, 100);
+                present |= 1u << i;
+            }
+        }
+        if (present == 15)
+            _camera->GetRenderCamera().SetWatercolor({values[0], values[1], values[2], values[3]});
     };
     // Keep the Temple's optional stained-glass shaft in a script-visible mailbox.
     // The OAS field is editable; its value changes only after the form commits.
@@ -1084,7 +1091,7 @@ Level::Level
 					static_cast<Actor*>(_actors[index])->OnPropertiesChanged(changed.data(), changed.size());
 				const auto* object = _runtimeProperties.object(index);
 				if (object && object->schema == "LevelRenderSettings") applyStainedGlassLight(*object);
-				if (object && object->schema == "BeechSettings") applyWatercolor(*object);
+				if (object) applyWatercolor(*object);
                 if (object) _lightingControls.refresh(*object, changed);
                 if (object) wfglobals::applyChanged(*object);   // the settings every level offers
 			};
@@ -1154,7 +1161,8 @@ Level::Level
 	if(const auto* settings=_runtimeProperties.schema("LevelRenderSettings"))applyStainedGlassLight(*settings);
 	if (_lightingControls.provider)
         _lightingControls.refresh(*_runtimeProperties.object(_lightingControls.provider));
-    if (const auto* beech = _runtimeProperties.schema("BeechSettings")) applyWatercolor(*beech);
+    for (auto id : _runtimeProperties.editableObjects())
+        if (const auto* holder = _runtimeProperties.object(id)) applyWatercolor(*holder);
     _hasPaintControls = _runtimeProperties.schema("MidnightPaintersSettings") != nullptr;
     _hasHemisphereFill = _runtimeProperties.schema("MondriaanSettings") != nullptr;
     if (_hasPaintControls) {

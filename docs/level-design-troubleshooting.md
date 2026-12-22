@@ -10,6 +10,12 @@ The older level-specific investigations below retain their original context.
 
 ---
 
+## Why does changing Watercolor leave the image unchanged?
+
+Check the running executable and the asset tools after a shader merge. An earlier desktop binary can display ordinary materials at every Wash setting. An earlier Textile executable can fail with `invalid MSHD shader slots or companion map` on a valid new material. From the same checkout run `task build`, rebuild Textile with `cargo build --release --locked --manifest-path wftools/textile-rs/Cargo.toml` and rebuild the level. Inspect the exported MSHD and texture inputs as well if the error persists.
+
+Check the [camera, material and shared sheet](howto/shaders.md#camera-styles-and-watercolor) separately. A camera with Watercolor off or a Standard material should give identical captures. Fine line at 25% Wash gives only 7% pigment. Try 100% on a broad WCOL face first. Retain the four Watercolor fields together. A field called Wash in an unrelated group cannot control the camera.
+
 ## Why does Reset show one value and launch use another?
 
 Android clears the override when the selected value matches the menu default. The level then uses its exported actor. Check the field ID and value in the generated settings JSON against the compiled OAD and exported actor. A generator assignment or saved Blender property can override an inherited default. Move the intended default into the level schema, clear the redundant assignment, then rebuild both outputs. See the [Under the Beech example](level-building.md#adding-a-settings-object-to-a-level) and the [device checks](howto/cuckoo-clock-village.md#verify-the-village-defaults).
