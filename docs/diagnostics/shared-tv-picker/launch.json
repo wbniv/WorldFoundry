@@ -1,0 +1,13 @@
+{
+  "duration": 39,
+  "input_script": [
+    {"at": 6, "capture": "restored"},
+    {"at": 9, "key": "DPAD_UP", "action": "hold", "ms": 3300},
+    {"at": 13, "key": "DPAD_RIGHT", "action": "hold", "ms": 130},
+    {"at": 15, "capture": "seventh"},
+    {"at": 18, "key": "DPAD_CENTER", "action": "hold", "ms": 130},
+    {"at": 29, "capture": "playing"},
+    {"at": 32, "key": "BACK", "action": "hold", "ms": 130},
+    {"at": 36, "capture": "returned"}
+  ]
+}

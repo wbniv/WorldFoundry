@@ -6,7 +6,7 @@
 
 | Started by | Component | Does |
 |---|---|---|
-| The TV launcher, Homeboard's app tile or a person: plain `MAIN`, no extras | `.AquariumActivity` | the **tank menu**: the engine's level menu over the playable tanks, the same menu the Aquarium game app (`org.worldfoundry.wf_game.aquarium`) shows. Up and Down choose, Select starts, Back in a tank returns to the menu, Back on the menu leaves; a press shorter than one frame still counts, because the native host latches each press until the engine's next frame reads it ([plan](../../docs/plans/2026-11-21-menu-key-latch.md)). Choosing a tank never changes the saved screensaver tank |
+| The TV launcher, Homeboard's app tile or a person: plain `MAIN`, no extras | `.AquariumActivity` | the [TV picker](#tv-picker) over the playable tanks. Up and Down choose, Select starts, Back in a tank returns to the menu, Back on the menu leaves; a press shorter than one frame still counts, because the native host latches each press until the engine's next frame reads it ([plan](../../docs/plans/2026-11-21-menu-key-latch.md)). Choosing a tank never changes the saved screensaver tank |
 | `--es org.worldfoundry.screensaver.LEVEL <id or random>` | `.AquariumActivity` or `.ScreensaverPreviewActivity` | that tank once, nothing saved; an unknown id is logged, shown and refused |
 | `--es org.worldfoundry.screensaver.DREAM <any>` | `.AquariumActivity` or `.ScreensaverPreviewActivity` | the saved tank (or Random), as the Dream |
 | No extras | `.ScreensaverPreviewActivity` | the saved tank (or Random); the preview never shows the menu |
@@ -104,6 +104,14 @@ task chromecast:screensaver-setting DEVICE=phone-pixel-8-pro SETTING_ID=31.orien
 ```
 
 The coordinator side is not done yet: its Seahorse Grid application entry has no `settings_authority`, so the tray and `screensaver-setting` do not list the Seahorse Grid's orientation until it gets one.
+
+## TV picker
+
+Clocks and Aquarium share one launcher picker. Hold Up or Down to scroll, press Left or Right to page six rows, then tap OK to play. Where the footer offers Settings, hold OK for one second to open the entry form. Back closes a form, returns from a scene or exits the list. The app remembers the focused ID in `launcher-picker` preferences independently of the saved Dream choice.
+
+The native `levelmenu::Menu` owns the cursor and the first visible row. The Android TV view only draws the current state. The host resolves entry editors by exported settings schema. Only a schema with a registered entry editor can open a form before launch. Binding a new registry calls `Host::close()`, which waits for all buttons to be released. Binding as the highlight moves would interrupt D-pad repeat.
+
+To add a scene, keep the menu name and optional Dream label in the manifest and place a landscape engine screenshot at `src/<flavor>/assets/previews/<id>.webp` (up to 960 × 540). Use a clean frame without the HUD for release artwork. The flavor's `assets/picker.json` supplies colors and optional one-line descriptions keyed by ID. The asset audit checks the packaged bytes. Run `python3 -m pytest tests/test_tv_picker.py` for the presentation data and `task test-level-catalog` for the manifest parser.
 
 ## WF Clocks
 

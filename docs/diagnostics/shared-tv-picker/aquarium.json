@@ -1,0 +1,119 @@
+{
+  "duration": 94,
+  "input_script": [
+    {
+      "at": 6,
+      "capture": "initial"
+    },
+    {
+      "at": 9,
+      "key": "DPAD_UP",
+      "action": "hold",
+      "ms": 3800
+    },
+    {
+      "at": 14,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 1300
+    },
+    {
+      "at": 17,
+      "capture": "released"
+    },
+    {
+      "at": 20,
+      "capture": "settled"
+    },
+    {
+      "at": 23,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 3800
+    },
+    {
+      "at": 28,
+      "capture": "last"
+    },
+    {
+      "at": 31,
+      "key": "DPAD_UP",
+      "action": "hold",
+      "ms": 3800
+    },
+    {
+      "at": 36,
+      "capture": "first"
+    },
+    {
+      "at": 39,
+      "key": "DPAD_RIGHT",
+      "action": "hold",
+      "ms": 130
+    },
+    {
+      "at": 41,
+      "capture": "page"
+    },
+    {
+      "at": 44,
+      "key": "DPAD_UP",
+      "action": "hold",
+      "ms": 130
+    },
+    {
+      "at": 46,
+      "capture": "six"
+    },
+    {
+      "at": 49,
+      "key": "DPAD_CENTER",
+      "action": "hold",
+      "ms": 1550
+    },
+    {
+      "at": 52,
+      "capture": "settings"
+    },
+    {
+      "at": 55,
+      "key": "BACK",
+      "action": "hold",
+      "ms": 130
+    },
+    {
+      "at": 58,
+      "capture": "closed"
+    },
+    {
+      "at": 61,
+      "key": "DPAD_RIGHT",
+      "action": "hold",
+      "ms": 130
+    },
+    {
+      "at": 63,
+      "capture": "paged-from-six"
+    },
+    {
+      "at": 66,
+      "key": "DPAD_CENTER",
+      "action": "hold",
+      "ms": 130
+    },
+    {
+      "at": 80,
+      "capture": "playing"
+    },
+    {
+      "at": 83,
+      "key": "BACK",
+      "action": "hold",
+      "ms": 130
+    },
+    {
+      "at": 89,
+      "capture": "returned"
+    }
+  ]
+}

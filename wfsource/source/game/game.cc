@@ -2,6 +2,7 @@
 #include <wf_lifetime.hpp>
 #include "../../../engine/runtime_options.hpp"
 #include <game/plant_ui.h>
+#include <game/entry_settings.h>
 #include <game/runtime_property_ui.h>
 #include <game/global_settings.hp>
 #include <game/loading_events.h>
@@ -1010,7 +1011,20 @@ WFGame::RunLevelMenu()
 #ifdef WF_RUNTIME_DIAGNOSTICS
 	DebugServer_DiagnosticLevel(-1);
 #endif
-	Menu menu(bundle, _levelMenuCursor, PlatformHint());
+	auto& ui = presentation();
+    const bool tv = ui.draw && ui.schemas.size() == bundle.entries.size();
+    if (tv && ui.restore >= 0) {
+        _levelMenuCursor = ui.restore;
+        ui.restore = -1;
+    }
+    Menu menu(bundle, _levelMenuCursor, PlatformHint(), tv);
+    auto editor = [&]() -> EntryEditor* {
+        const size_t level = size_t(menu.ChosenLevel());
+        return level < ui.schemas.size() ? EntryEditor::find(ui.schemas[level]) : nullptr;
+    };
+    EntryEditor* editing = nullptr;
+    int displayed = -1;
+    const auto began = std::chrono::steady_clock::now();
 	levelmenu::Log("showing %zu entries (\"%s\"), cursor on %d",
 	        bundle.entries.size(), bundle.title.c_str(), menu.Cursor());
 
@@ -1036,6 +1050,7 @@ WFGame::RunLevelMenu()
 		if (HALIsSuspended())			// Android onPause: no surface to draw into (as StepFrame)
 		{
 			HALPumpSuspendedEvents();
+        menu.Resume();
         wfprops::host().suspend();
 #ifdef WF_RUNTIME_DIAGNOSTICS
 			DebugServer_DiagnosticPump(nullptr, true);
@@ -1058,17 +1073,30 @@ WFGame::RunLevelMenu()
         DebugServer_DiagnosticBegin(false, "selector", menu.Cursor());
 #endif
         if(ConsumeReturnRequest()){if(wfprops::host().modal)wfprops::host().back();else HALRequestClose();}
-        auto& ps=planted::state();ps.selector=bundle.entries[size_t(menu.Cursor())].name=="Planted Tank";
-        if(ps.selector){planted::registerSettings();wfprops::host().bind(&planted::previewProperties());}
-        else wfprops::host().bind(nullptr);
-        static uint32_t settingsPrevious=0;uint32_t settingsEdge=buttons&~settingsPrevious;settingsPrevious=buttons;
-        if(ps.selector&&!wfprops::host().modal&&(settingsEdge&(1u<<13)))planted::open(buttons);
-        wfprops::host().gesture(buttons,0);
+        auto& settings = wfprops::host();
+        settings.gesture(buttons, 0);
         propertyui::inputHost(buttons);
-        if(ps.pending){menu.Update(kButtonA,nowMs);menu.Update(0,nowMs+1);ps.pending=false;}
-        else if(!wfprops::host().modal&&!wfprops::host().waitingForRelease()){
-            menu.Update(buttons, nowMs);
+        if (editing && !settings.modal) {
+            const bool launch = editing->finish();
+            editing = nullptr;
+            settings.bind(nullptr);
+            if (launch) menu.Launch();
+            else menu.Resume();
+        } else if (!settings.modal && !settings.waitingForRelease()) {
+            auto* available = editor();
+            menu.Update(buttons, nowMs, available != nullptr);
+            if (menu.OpenSettings() && available) {
+                editing = available;
+                editing->open(buttons);
+            }
             wfdiag::Consume("selector", menu.WaitingForRelease()?"waiting-for-release":"menu-update", buttons);
+        }
+        if (tv) {
+            const int visible = settings.modal ? -1 : menu.Cursor();
+            if (visible != displayed) {
+                displayed = visible;
+                ui.draw(ui.context, visible, menu.First(), editor() != nullptr);
+            }
         }
 #ifdef WF_RUNTIME_DIAGNOSTICS
         DebugServer_DiagnosticPump(nullptr);
@@ -1085,17 +1113,21 @@ WFGame::RunLevelMenu()
         // The settings screens rebuild every frame; the menu only when it changed, so it
         // must rebuild once they close (they share the rectangle and glyph lists).
         if(wfprops::host().modal){rects.clear();glyphs.clear();propertyui::buildHost(w,h,rects,&glyphs);menu.Invalidate();}
+        else if (tv) { rects.clear(); glyphs.clear(); }
         else menu.Build(w, h, &rects, &glyphs);
 		_display->RenderBegin();
 		Drawer()(rects.data(), int(rects.size()), w, h);
 		wfui::DrawAboutArtwork(w, h);
 		wfui::Draw(glyphs, w, h);		// the text, over the rectangles (game/ui_font.hp)
 		_display->RenderEnd();
-		nowMs += int64_t(_display->PageFlip().AsFloat() * 1000.0f);	// also pumps the window's input
+        _display->PageFlip(); // also pumps input
+        nowMs = std::chrono::duration_cast<std::chrono::milliseconds>(
+            std::chrono::steady_clock::now() - began).count();
 	}
 	JoystickDelete(stick);
 	wfprops::host().bind(nullptr);
-	planted::state().selector=false;
+    if (editing) editing->finish();
+    if (tv) ui.draw(ui.context, -1, 0, false);
 	SetSelectorVisible(false);
 	ConsumeReturnRequest();			// a Backspace pressed while the menu was up is not for the next level
 	_levelMenuCursor = menu.Cursor();

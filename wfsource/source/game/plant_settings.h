@@ -2,6 +2,7 @@
 #ifndef WF_PLANT_SETTINGS_H
 #define WF_PLANT_SETTINGS_H
 #include <game/plant_growth.h>
+#include <game/entry_settings.h>
 #include "../../../engine/runtime_property_host.hpp"
 #include "../../../engine/planted_preview.hpp"
 #include <chrono>
@@ -99,6 +100,19 @@ inline void open(uint32_t openingButtons=0){
  auto& registry=properties();wfprops::host().bind(&registry);
  if(auto* object=registry.schema("PlantedTankSettings"))wfprops::host().openOwner(object->actor,openingButtons);
 }
+inline levelmenu::EntryEditor entryEditor("PlantedTankSettings",
+    [](uint32_t buttons) {
+        state().selector = true;
+        state().pending = false;
+        open(buttons);
+    },
+    []() {
+        auto& s = state();
+        s.selector = false;
+        const bool launch = s.pending;
+        s.pending = false;
+        return launch;
+    });
 inline void cancel(){wfprops::host().close();}
 inline bool submit(bool random=false,bool /*speedOnly*/=false){return wfprops::host().apply(random?"random-seed":"regenerate");}
 inline bool apply(){return wfprops::host().back();}

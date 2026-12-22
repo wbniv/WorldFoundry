@@ -165,8 +165,45 @@ final class TankPlayer implements SurfaceHolder.Callback {
         startIfReady();
     }
 
-    /** The launcher's tank menu (Up and Down choose, Select starts, Back returns, Back leaves). */
-    void startMenu() { start(MENU); }
+    private TvPicker picker;
+    private boolean hasPresentation;
+
+    void startMenu() {
+        // Only bundles supplying a picker theme participate. Other shells may
+        // have neither a level manifest nor an Android presentation.
+        try (java.io.InputStream theme = view.getContext().getAssets().open("picker.json")) {
+            hasPresentation = true;
+        } catch (IOException absent) {
+            hasPresentation = false;
+        }
+        if (hasPresentation && tvDevice && picker == null) {
+            picker = new TvPicker(view.getContext());
+            contentView.addView(picker);
+        }
+        start(MENU);
+    }
+
+    // Called on the engine thread before the menu starts. Only the registered
+    // pre-launch editors can act on these exported settings schemas.
+    String[] entrySchemas() {
+        if (!hasPresentation) return null;
+        Context context = view.getContext();
+        LevelCatalog catalog = TankChoice.catalog(context);
+        String[] schemas = new String[catalog.size()];
+        for (int i = 0; i < schemas.length; i++) {
+            LevelSettings owner = LevelSettings.forTank(context, catalog.ids().get(i));
+            schemas[i] = owner == null ? "" : owner.schema();
+        }
+        return schemas;
+    }
+
+    int pickerCursor() { return picker == null ? -1 : picker.initialCursor(); }
+
+    void pickerChanged(int cursor, int first, boolean settings) {
+        view.post(() -> {
+            if (started && picker != null) picker.show(cursor, first, settings);
+        });
+    }
 
     /**
      * Run on the main thread when the engine ends by itself while started, including launcher Back.
@@ -229,6 +266,7 @@ final class TankPlayer implements SurfaceHolder.Callback {
     }
 
     void stop() {
+        if (picker != null) picker.dispose();
         started = false;
         ++loadingEpoch;
         loadingGeneration.cancel();

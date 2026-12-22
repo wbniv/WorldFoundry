@@ -39,14 +39,20 @@ def loading_art(flavor: str, gradle: Path = GRADLE) -> dict[str, str]:
     return {f"assets/{asset}": source for source, asset in re.findall(r'"([^"]+)" to "([^"]+)"', block.group(1))}
 
 
+def picker_assets(flavor: str) -> dict[str, str]:
+    manifest = level_manifest.read(ROOT / f"wflevels/{flavor}-menu.manifest")
+    paths = ["picker.json", *(f"previews/{level}.webp" for level in manifest.ids)]
+    return {f"assets/{path}": f"android/screensaver/src/{flavor}/assets/{path}" for path in paths}
+
+
 ASSETS = {
     "clocks": {"assets/cd.iff": "wflevels/clocks-cd.iff",
                "assets/levels.manifest": "wflevels/clocks-menu.manifest",
-               **loading_art("clocks")},
+               **picker_assets("clocks"), **loading_art("clocks")},
     "aquarium": {"assets/cd.iff": "wflevels/aquarium-screensaver-cd.iff",
                  "assets/menu-cd.iff": "wflevels/aquarium-menu-cd.iff",
                  "assets/levels.manifest": "wflevels/aquarium-menu.manifest",
-                 **loading_art("aquarium")},
+                 **picker_assets("aquarium"), **loading_art("aquarium")},
     "advent": {"assets/cd.iff": "android/screensaver/build/advent-assets/cd.iff",
                "assets/menu-cd.iff": "android/screensaver/build/advent-assets/menu-cd.iff",
                "assets/wf_args.txt": "android/screensaver/build/advent-assets/wf_args.txt"},

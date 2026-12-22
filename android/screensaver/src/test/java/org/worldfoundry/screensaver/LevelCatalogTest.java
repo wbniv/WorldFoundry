@@ -62,6 +62,7 @@ public final class LevelCatalogTest {
         check(c.ids().equals(Arrays.asList("alpha", "beta", "gamma_two")), "ids in order: " + c.ids());
         check(c.size() == 3, "size " + c.size());
         check("WF Test".equals(c.title()) && "Choose one".equals(c.prompt()), "title and prompt");
+        check("Alpha Menu".equals(c.menuName(0)), "picker keeps the full menu name");
         check("Alpha".equals(c.label("alpha")), "third column is the label");
         check("Beta Menu".equals(c.label("beta")), "no third column: the menu name is the label");
         check("Gamma Dream".equals(c.label("gamma_two")), "label gamma_two");

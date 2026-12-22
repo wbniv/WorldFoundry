@@ -1,0 +1,18 @@
+12-22 12:18:16.362 19856 19886 I wf_game : level-menu: showing 25 entries ("WF Clocks"), cursor on 11
+12-22 12:18:36.833 19856 19886 I wf_game : level-menu: cursor on 10 (Hour Tree)
+12-22 12:18:37.249 19856 19886 I wf_game : level-menu: cursor on 9 (Anamorphic Shards)
+12-22 12:18:37.369 19856 19886 I wf_game : level-menu: cursor on 8 (Lighthouse)
+12-22 12:18:37.479 19856 19886 I wf_game : level-menu: cursor on 7 (Metronome Forest)
+12-22 12:18:37.594 19856 19886 I wf_game : level-menu: cursor on 6 (Moon Lantern)
+12-22 12:18:37.730 19856 19886 I wf_game : level-menu: cursor on 5 (Cuckoo Village)
+12-22 12:18:37.846 19856 19886 I wf_game : level-menu: cursor on 4 (Triple-axis Tourbillon)
+12-22 12:18:37.964 19856 19886 I wf_game : level-menu: cursor on 3 (Bamboo Tipper and Pond)
+12-22 12:18:38.080 19856 19886 I wf_game : level-menu: cursor on 2 (Train Loops)
+12-22 12:18:38.198 19856 19886 I wf_game : level-menu: cursor on 1 (Tide Harbour)
+12-22 12:18:38.315 19856 19886 I wf_game : level-menu: cursor on 0 (Minute Machine)
+12-22 12:18:40.785 19856 19886 I wf_game : level-menu: cursor on 6 (Moon Lantern)
+12-22 12:18:45.915 19856 19886 I wf_game : level-menu: LEVEL_TO_RUN=6 (Moon Lantern)
+12-22 12:18:45.915 19856 19886 I wf_game : level-menu: level 6 starts
+12-22 12:18:46.191 19856 19886 I wf_dream: loading: presented generation=1
+12-22 12:18:59.914 19856 19886 I wf_game : level-menu: back to the menu
+12-22 12:18:59.936 19856 19886 I wf_game : level-menu: showing 25 entries ("WF Clocks"), cursor on 6
