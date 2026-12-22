@@ -723,10 +723,8 @@ def brook(s, rng):
 def faery(t, i):
     """The local X axis points along the flight path. Pose zero is at rest."""
     m = Mesh()
-    dress = L.DRESSES[i]
-    wing = L.WINGS[i]
-    skin = "tan" if i in (1, 4) else "skin"
-    hair = ["brown", "umber", "straw", "umber", "brown", "rim"][i]
+    dress, wing, hair, style = L.RESIDENTS[i]
+    skin = "tan" if i == 1 else "skin"
     # Key five puts down the cup. In flight we interpolate keys one to four.
     pouring = i < 2 and t > 4.9
     fly = 0 if pouring else sin(t / 2)
@@ -772,9 +770,9 @@ def faery(t, i):
             base = (shoulder[0] - 0.125, v * 0.095, shoulder[2] - 0.11 * k)
 
             def pt(a):
-                length = (1.55 + 0.15 * (i % 3)) if not k else 1.14
+                length = (1.55 + 0.15 * (style % 3)) if not k else 1.14
                 spread = length * (1 - cos(a)) * 0.5
-                cross = sin(a) * (0.29 + 0.03 * i)
+                cross = sin(a) * (0.29 + 0.03 * style)
                 angle = 0.23 + 0.99 * fly + 0.45 * beat
                 return (
                     base[0] - spread * (0.91 - 0.5 * fly + 0.21 * k) - cross * 0.5,
@@ -807,17 +805,7 @@ def prop(i):
             jewel(m, (0, 0.14 * a, -0.134), 0.193, 0.15, 0.134, "ivory")
     if i == 3:
         block(m, 0, 0, -0.68, 0.065, 1.18, 0.75, "blush")
-    if i == 4:
-        for j in range(4):
-            jewel(
-                m,
-                ((j % 2 - 0.5) * 0.182, (j // 2 - 0.5) * 0.18, 0),
-                0.117,
-                0.117,
-                0.12,
-                "rose",
-            )
-    if i == 5:
+    if i == L.LANTERN_KEEPER:
         limb(m, (0, 0, 0), (0, 0, -0.28), 0.032, 0.026, "wood")
         prism(m, 0, 0, -0.74, 0.192, 0.45, 6, "+sun")
         for z in (-0.79, -0.305):
@@ -878,7 +866,7 @@ def build(beds=None):
         house(s, i, *site)
     oak(s, rng)
     brook(s, rng)
-    for i in range(6):
+    for i in range(len(L.RESIDENTS)):
         poses(s, f"Faery{i}", lambda t: faery(t, i), (0, 0, 2), L.RESIDENT + i)
         s.models[f"Tool{i}"] = (prop(i), (0, 0, 2), L.TOOL + i)
     s.sites.update(planting.beds() if beds is None else beds)

@@ -6,11 +6,11 @@ import layout as L
 
 # Prefix, control, capacity, initial count and palette, visibility base
 FAMILIES = (
-    ("Meadow", "Hour blooms", 96, 48, 1, 700),
+    ("Meadow", "Hour blooms", 96, 24, 1, 700),
     ("Bell", "Bellflowers", 48, 24, 3, 800),
-    ("Flowers", "Bank trios", 288, 144, 5, 850),
-    ("Lily", "Water lilies", 27, 18, 1, 1140),
-    ("Spray", "Oak clusters", 130, 91, 2, 1170),
+    ("Flowers", "Bank trios", 288, 72, 5, 850),
+    ("Lily", "Water lilies", 27, 9, 1, 1140),
+    ("Spray", "Oak clusters", 130, 0, 2, 1170),
     ("River", "River bellflowers", 14, 12, 2, 1300),
 )
 PALETTES = {

@@ -1,0 +1,131 @@
+# Complete Cottage Walk lap · cast1
+
+[Full report](../../investigations/2026-12-22-faery-garden-lap.md) · [Interactive timeline](index.html) · [Original pacing](pacing.json) · [Revised pacing](garden-pacing.json) · [Original render detail](render.json) · [Revised render detail](garden-render.json)
+
+## Test inputs
+
+The measured interval runs from **10:05:16 to 10:10:08** on the level clock. [The director](../../../wflevels/faery_garden/director.py) holds the front view for 24 seconds on the hour. [The route settings](../../../wflevels/faery_garden/layout.py) then divide the remaining 876 seconds into three equal laps. The second lap starts 316 seconds into the hour and lasts 292 seconds. It includes the normal bench cutaways at 10:06:46–10:06:58 and 10:08:46–10:08:58.
+
+[prepare.py](prepare.py) copies the exported garden to a scratch directory. It shifts the advancing clock to 10:04:26 at the first director update, giving the level 50 seconds to settle before scoring. It logs the time, route phase, eased phase and camera position once a second. The shifted clock and logging are included in director CPU time. Both daylight profile types keep Cottage Walk, the twelve houses, seed 121, natural spacing, animated activities, lighting, mipmaps, three bloom levels, frustum culling and static batching. There are no experimental material changes.
+
+| Setting | Original | Revised |
+|---|---:|---:|
+| Residents | 6 | 5 |
+| Hour blooms | 48 | 24 |
+| Bank trios | 144 | 72 |
+| Water lilies | 18 | 9 |
+| Oak clusters | 91 | 0 |
+| Bellflowers | 24 | 24 |
+| River bellflowers | 12 | 12 |
+
+The two original profiling APKs use the garden at `cf0fa1483`. Only the profiling flag in `assets/wf_args.txt` differs between their application payloads. The two revised profiles use the reduced garden with the same profiling flags and native binaries as their original counterparts. [Build identities](builds.json) record APK, asset and library hashes and arguments. The two equal entries in `--scene-size=800x450,800x450` give a log marker every 15 seconds without changing the target. The 1920 × 1080 output, HUD and projection stay intact. The profiling flags require the diagnostic build used in the [previous CPU investigation](../../investigations/2026-12-22-faery-garden-cpu.md).
+
+## Capture with the coordinator
+
+From the repository root, use a scratch folder for `WORK` and the matching profiling-enabled WF Clocks APK for `BASE`. The command below creates diagnostic copies only. Build the level with `bash wflevels/faery_garden/build.sh` from the revision being tested. Use `MODE=render` and then `MODE=pacing` on the original. Repeat both modes with a separate scratch folder on the revision with five residents. Follow each returned job through completion and fetch the evidence under the corresponding name. For an exact replay of the analysis, use the saved job IDs below.
+
+```sh
+D=docs/diagnostics/faery-garden-lap-2026-12-22
+python3 "$D/prepare.py" "$WORK" "$BASE"
+printf '%s\n' '{"intent":{"extras":{"org.worldfoundry.screensaver.LEVEL":"fg_lap"}}}' > "$WORK/recipe.json"
+task chromecast:queue
+MODE=render
+APK="$WORK/$MODE.apk"
+task chromecast:profile DEVICE=chromecast-test-01 APP=clocks RECIPE="$WORK/recipe.json" \
+  APK="$APK" LARGE_APK="$(stat -c %s "$APK")" ASYNC=true RUNS=1 WARMUP=15 \
+  DURATION=355 TRACE=idle PANEL=require-hidden
+```
+
+The coordinator allows 15 seconds of warm-up before a 355-second recording. The camera clock establishes the scored interval inside that recording. The two timers start at different points during launch. Keep the FPS counter visible and the settings panel hidden. Restore the original APK through the coordinator after the last run. Job J‑a44243e8edf3 verified that the original WF Clocks APK was restored after the first three profiles. Its SHA-256 matched the first installation receipt.
+
+## Night walk and cottage materials
+
+Use `--night` for separate twelve-house pacing and render runs at **22:05:16–22:10:08**. They use the same starting minute, path and bench cuts as the morning walk. The director logs hour and lit window count with each camera position. The reduced morning and night references both predate the daylight shortcut. Use the saved receipts to reproduce those exact measurements. Rebuilding from the current director includes the cleanup.
+
+Use `--night --materials` to create the separate comparison APK. The [material experiment](materials_probe.py) works in scratch directories only. It adds a live **Experiment → Group cottages** field in a copy of the settings schema. Original and Grouped force either version. Compare advances the garden clock from 22:04:46, begins scoring after 30 seconds and switches after 325 seconds. It rewinds the clock 298 seconds at the switch. The scored intervals are 30–322 and 328–620 seconds after the first tick. Each has the same 292 seconds of game time. The six-second gap leaves three seconds on either side of the switch. The frame profile records CPU section means and work counters without per-frame pacing output or detailed draw timers.
+
+The scratch level places an alternative model beside each original in the actor list with the same world transform. Only one version can render at a time. Both use the existing house, window and light decisions. Each frame executes the same visibility logic. The extra hidden actors and different profiling mode mean the paired trial has its own control. Use that control to measure grouping. Use the unmodified night pacing run for the cost of normal gameplay.
+
+The copy changes the order of opaque faces in sixteen reviewed static meshes, twelve active by default. It groups textured faces by texture, then lit solid colors and then prelit solid colors. It preserves the relative order within each group, validates the complete set of triangles and material assignments with multiplicity, and leaves the vertices, materials and transforms alone. A mesh with unsupported chunks or flags fails the experiment. The procedure cannot establish that equal-depth surfaces would keep their original appearance on every mesh or GPU.
+
+```sh
+python3 "$D/prepare.py" "$WORK/night" "$BASE" --night
+python3 "$D/prepare.py" "$WORK/pair" "$BASE" --night --materials
+```
+
+Use the coordinator command above with the same recipe and warm-up. Select `$WORK/night/pacing.apk` and then `$WORK/night/render.apk` with `DURATION=355` for the night reference. Select `$WORK/pair/frame.apk` and `DURATION=600` for the paired comparison. Keep each APK frozen until its job completes.
+
+## Verify the export on desktop GL
+
+Run the following checks from the repository root using the same scratch models as the paired device test. The checker uses the desktop GL engine, a C compiler, Mesa, OpenSSL and Pillow. The diagnostic clock advances one garden second per rendered frame. The checker exercises Compare in one process and verifies the switch from second 610 in Original to 313 in Grouped. The comparison omits the FPS overlay only for pixel checks. Keep FPS on for all performance runs.
+
+```sh
+ENGINE="$PWD/engine/wf_game"
+bash "$D/check_images.sh" "$WORK/pair" "$ENGINE" "$WORK/day12" 10 12
+bash "$D/check_images.sh" "$WORK/pair" "$ENGINE" "$WORK/night12" 22 12
+bash "$D/check_images.sh" "$WORK/pair" "$ENGINE" "$WORK/night16" 22 16
+```
+
+The [GL observer](frame_digest.c) counts indexed triangle draws and indices. It reads the full 1920 × 1080 RGB capture framebuffer before the desktop window scales it. Reading from the window itself could include invalid rows on a smaller desktop. The [checker](check_images.py) verifies a frame against the engine’s PNG, checks the camera and visible windows, compares all 292 image hashes and requires equal submitted index counts. Each evidence file records the aggregate digests, any changed seconds and the per-view counts. These one-second samples establish image and work comparisons on desktop. Only the device recordings measure FPS.
+
+[Day · 12 houses](image-check-10-12.json) · [Night · 12 houses](image-check-22-12.json) · [Night · 16 houses](image-check-22-16.json)
+
+## Rebuild the figures from device evidence
+
+```sh
+D=docs/diagnostics/faery-garden-lap-2026-12-22
+task chromecast:evidence JOB=J-5b9b93828c5d OUT="$WORK/run-render"
+task chromecast:evidence JOB=J-ec58ea162486 OUT="$WORK/run-pacing"
+task chromecast:evidence JOB=J-c6a5dbc94d90 OUT="$WORK/revised/run-pacing"
+task chromecast:evidence JOB=J-a862f5f0395a OUT="$WORK/revised/run-render"
+task chromecast:evidence JOB=J-9bc4d2d7ab7f OUT="$WORK/night/run-pacing"
+python3 "$D/analyze.py" "$WORK"
+python3 "$D/analyze.py" "$WORK/revised" --garden
+python3 "$D/analyze.py" "$WORK/night" --night pacing
+python3 "$D/chart.py"
+```
+
+The following two jobs were accepted before the coordinator stopped responding. Check their final status before fetching the evidence. Neither contributes measurements to the current charts.
+
+```sh
+task chromecast:watch JOB=J-e72cb4acd6cb
+task chromecast:watch JOB=J-7bccf656fbfc
+task chromecast:evidence JOB=J-e72cb4acd6cb OUT="$WORK/pair/run-frame"
+task chromecast:evidence JOB=J-7bccf656fbfc OUT="$WORK/night/run-render"
+python3 "$D/analyze.py" "$WORK/pair" --materials
+python3 "$D/analyze.py" "$WORK/night" --night render
+```
+
+[analyze.py](analyze.py) checks the installation receipt, launch intent, display and scene sizes, presentation timestamps and sampling continuity. It matches the director’s once-per-second eye positions to the [authored spline or bench shot](../../../wflevels/faery_garden/timeline.py). In the pacing run it estimates the start from the median offset between route timestamps and the corresponding frame starts. In the render and paired runs it bounds the clock offset using the director samples surrounding each engine window boundary. Each JSON gives the estimated monotonic start and the timing bracket. The raw job artifacts remain with the coordinator. The replay script checks the recorded APK hashes. For fresh trials, record the new build identities before analysis.
+
+Presentation rates use the whole lap. The chart uses five-second windows beginning at each whole second from 0 through 287. The JSON also includes a non-overlapping five-second series with a final two-second sample. `slowest` lists every minimum for one, five and fifteen seconds. The 99th percentile uses the nearest rank. A presentation gap begins at the earlier presentation. CPU peaks and presentation gaps can occur on different frames. Refresh counts use consecutive presentations within the lap at the measured refresh rate. The engine emits independent windows roughly every five seconds. Only complete windows inside the lap contribute to CPU section and workload means. We weight by frame or sample count. A small portion of the route at either end can therefore appear in the FPS series without contributing to these means.
+
+- **Pacing** measures main-thread CPU from one frame start to the next. The scene and update are components of that total. The director scope covers its prediction and update inside the level update. For scene, update and EGL swap, the off-CPU fields subtract thread CPU from elapsed time between the corresponding markers. These intervals include scheduling and any driver waits.
+- **Render** rotates between one detailed CPU sample, one GPU probe and three control frames every five renders. Exclusive CPU timers cover the detailed frames only. Nested state changes, uploads and draw calls are charged to their own sections. The index construction timer includes submission bookkeeping outside those nested sections. GPU probes are excluded from the control and detailed means. The control frames share the same instrumented launch. Valid GPU elapsed queries are grouped by frame start and reported as medians in fixed five-second intervals. The driver can defer work across query boundaries, so avoid adding the intervals or interpreting them as shares of the frame.
+- **Timing** uses 60 Hz and 1,125 scanlines per refresh. These are normalized equivalents of measured CPU or elapsed time, independent of physical scanout. A 30 FPS frame allows 2,250 scanlines.
+
+## Desktop geometry checks
+
+[Opening view, original](original.png) · [Opening view, revised](revised.png) · [Work counts](desktop.json)
+
+The two screenshots are from the desktop GL engine using software rendering. Ignore their startup FPS counters for the cast1 comparison. For each check, hold Cottage Walk at 10:05:16 or 10:06:42 with seed 121, capture frame 9 and use the final `frame-count` window. The counts are deterministic for a frozen view. These checks establish how much geometry each change removes at two positions.
+
+| Data key | Residents | Hour blooms | Bank trios | Water lilies | Oak clusters |
+|---|---:|---:|---:|---:|---:|
+| baseline | Original six | 48 | 144 | 18 | 91 |
+| originalplants | Revised five | 48 | 144 | 18 | 91 |
+| canopy | Revised five | 48 | 144 | 18 | 0 |
+| bare | Revised five | 24 | 72 | 9 | 0 |
+
+The last three rows use the revised build and live planting fields. Select them in the settings panel or set the same properties on launch, for example `'--property=FaerySettings.Oak clusters=91'`. Lowering Residents to five on the old export hides the lantern keeper, so the first row needs the original six-resident export. The revised export omits the berry carrier and keeps the lantern keeper in slot five. The two device pacing runs therefore measure the combined change.
+
+```sh
+LEVEL="$PWD/wflevels/faery_garden-standalone.iff"
+ENGINE="$PWD/engine/wf_game"
+cd wfsource/source/game
+WF_WALL_CLOCK=2026-12-22T10:05:16@0 SDL_VIDEODRIVER=offscreen LIBGL_ALWAYS_SOFTWARE=1 \
+  LP_NUM_THREADS=3 WF_REST_PORT=0 "$ENGINE" "-L$LEVEL" -width=1920 -height=1080 -rate20 \
+  --static-mesh-bake-budget=0 --vram-width=4096 --vram-height=2048 \
+  --vram-slot-width=2048 --vram-slot-height=1024 --vram-perm-width=2048 --vram-perm-height=2048 \
+  --scene-size=800x450,800x450 --frame-step-smoke=22 --capture-frame=9=/tmp/garden.png
+```

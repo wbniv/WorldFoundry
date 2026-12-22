@@ -1,0 +1,511 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 982 568" width="982" height="568" role="img" aria-labelledby="ft fd">
+<title id="ft">Cottage Walk on cast1 at 800 × 450</title>
+<desc id="fd">Presentation rate and main-thread CPU before and after reducing the garden, followed by render CPU detail for the revised garden. All runs cover the same 292 seconds.</desc>
+<rect width="982" height="568" rx="14" fill="#f6f8fb"/>
+<g font-family="sans-serif" fill="#192f44" font-size="15">
+<text x="22" y="33" font-size="21" font-weight="700">Cottage Walk · cast1</text>
+<text x="955" y="32" text-anchor="end">800 × 450 scene · 1920 × 1080 output</text>
+<path d="M75.0 78v420" stroke="#d2dde5" stroke-dasharray="2 4"/><text x="75.0" y="519" text-anchor="middle">0 s</text>
+<path d="M252.9 78v420" stroke="#d2dde5" stroke-dasharray="2 4"/><text x="252.9" y="519" text-anchor="middle">60 s</text>
+<path d="M430.9 78v420" stroke="#d2dde5" stroke-dasharray="2 4"/><text x="430.9" y="519" text-anchor="middle">120 s</text>
+<path d="M608.8 78v420" stroke="#d2dde5" stroke-dasharray="2 4"/><text x="608.8" y="519" text-anchor="middle">180 s</text>
+<path d="M786.8 78v420" stroke="#d2dde5" stroke-dasharray="2 4"/><text x="786.8" y="519" text-anchor="middle">240 s</text>
+<path d="M941.0 78v420" stroke="#d2dde5" stroke-dasharray="2 4"/><text x="941.0" y="519" text-anchor="middle">292 s</text>
+<text x="75" y="60" font-size="17" font-weight="bold">Presented FPS · rolling five seconds</text>
+<text x="792" y="60" text-anchor="end" font-weight="bold" fill="#67458f">Original</text>
+<text x="936" y="60" text-anchor="end" font-weight="bold" fill="#00735c">Revised</text>
+<path d="M75 179.0h866" stroke="#cad2dc"/><text x="65" y="184.0" text-anchor="end">15</text>
+<path d="M75 153.8h866" stroke="#cad2dc"/><text x="65" y="158.8" text-anchor="end">20</text>
+<path d="M75 128.5h866" stroke="#cad2dc"/><text x="65" y="133.5" text-anchor="end">25</text>
+<path d="M75 103.2h866" stroke="#b5492a" stroke-width="1.6" stroke-dasharray="6 4"/><text x="65" y="108.2" text-anchor="end">30</text>
+<path d="M75 78.0h866" stroke="#cad2dc"/><text x="65" y="83.0" text-anchor="end">35</text>
+<polyline fill="none" stroke="#67458f" stroke-width="2.8" stroke-linejoin="round" points="82.4,146.7 85.4,148.7 88.3,148.7 91.3,149.7 94.3,150.7 97.2,149.7 100.2,148.7 103.2,149.7 106.1,148.7 109.1,147.7 112.1,148.7 115.0,149.7 118.0,148.7 121.0,147.7 123.9,147.7 126.9,147.7 129.9,145.7 132.8,145.7 135.8,144.7 138.8,141.6 141.7,139.6 144.7,138.6 147.7,136.6 150.6,136.6 153.6,135.6 156.6,133.6 159.5,131.5 162.5,128.5 165.5,124.5 168.4,123.5 171.4,120.4 174.4,118.4 177.3,117.4 180.3,116.4 183.2,114.4 186.2,113.3 189.2,111.3 192.1,109.3 195.1,107.3 198.1,107.3 201.0,105.3 204.0,106.3 207.0,107.3 209.9,107.3 212.9,106.3 215.9,107.3 218.8,105.3 221.8,104.3 224.8,105.3 227.7,104.3 230.7,104.3 233.7,105.3 236.6,105.3 239.6,104.3 242.6,104.3 245.5,103.2 248.5,102.2 251.5,103.2 254.4,102.2 257.4,103.2 260.4,104.3 263.3,104.3 266.3,103.2 269.3,105.3 272.2,106.3 275.2,108.3 278.2,111.3 281.1,115.4 284.1,117.4 287.1,121.4 290.0,125.5 293.0,127.5 295.9,131.5 298.9,136.6 301.9,138.6 304.8,140.6 307.8,144.7 310.8,144.7 313.7,145.7 316.7,146.7 319.7,148.7 322.6,149.7 325.6,151.7 328.6,151.7 331.5,152.7 334.5,153.8 337.5,147.7 340.4,139.6 343.4,133.6 346.4,126.5 349.3,118.4 352.3,116.4 355.3,117.4 358.2,116.4 361.2,115.4 364.2,116.4 367.1,116.4 370.1,116.4 373.1,120.4 376.0,124.5 379.0,124.5 382.0,129.5 384.9,132.5 387.9,133.6 390.9,134.6 393.8,138.6 396.8,135.6 399.8,135.6 402.7,134.6 405.7,132.5 408.6,130.5 411.6,130.5 414.6,130.5 417.5,129.5 420.5,130.5 423.5,127.5 426.4,127.5 429.4,125.5 432.4,125.5 435.3,124.5 438.3,125.5 441.3,127.5 444.2,128.5 447.2,128.5 450.2,128.5 453.1,130.5 456.1,129.5 459.1,130.5 462.0,129.5 465.0,130.5 468.0,129.5 470.9,129.5 473.9,128.5 476.9,128.5 479.8,129.5 482.8,130.5 485.8,129.5 488.7,128.5 491.7,128.5 494.7,126.5 497.6,124.5 500.6,124.5 503.6,123.5 506.5,122.4 509.5,120.4 512.4,118.4 515.4,115.4 518.4,112.3 521.3,110.3 524.3,107.3 527.3,105.3 530.2,104.3 533.2,104.3 536.2,103.2 539.1,103.2 542.1,103.2 545.1,103.2 548.0,103.2 551.0,103.2 554.0,103.2 556.9,103.2 559.9,103.2 562.9,103.2 565.8,104.3 568.8,104.3 571.8,104.3 574.7,105.3 577.7,105.3 580.7,105.3 583.6,105.3 586.6,105.3 589.6,105.3 592.5,106.3 595.5,106.3 598.5,106.3 601.4,107.3 604.4,106.3 607.4,105.3 610.3,109.3 613.3,113.3 616.2,114.4 619.2,114.4 622.2,115.4 625.1,110.3 628.1,106.3 631.1,106.3 634.0,107.3 637.0,107.3 640.0,108.3 642.9,109.3 645.9,107.3 648.9,108.3 651.8,109.3 654.8,110.3 657.8,110.3 660.7,110.3 663.7,109.3 666.7,110.3 669.6,109.3 672.6,113.3 675.6,116.4 678.5,118.4 681.5,119.4 684.5,123.5 687.4,122.4 690.4,121.4 693.4,120.4 696.3,117.4 699.3,115.4 702.3,114.4 705.2,115.4 708.2,116.4 711.2,117.4 714.1,117.4 717.1,116.4 720.1,117.4 723.0,116.4 726.0,117.4 728.9,121.4 731.9,127.5 734.9,131.5 737.8,138.6 740.8,144.7 743.8,146.7 746.7,147.7 749.7,147.7 752.7,146.7 755.6,144.7 758.6,142.6 761.6,139.6 764.5,135.6 767.5,132.5 770.5,128.5 773.4,124.5 776.4,121.4 779.4,118.4 782.3,115.4 785.3,113.3 788.3,111.3 791.2,111.3 794.2,113.3 797.2,114.4 800.1,118.4 803.1,122.4 806.1,125.5 809.0,127.5 812.0,129.5 815.0,130.5 817.9,131.5 820.9,131.5 823.9,132.5 826.8,134.6 829.8,135.6 832.8,135.6 835.7,136.6 838.7,137.6 841.6,138.6 844.6,138.6 847.6,140.6 850.5,139.6 853.5,140.6 856.5,138.6 859.4,138.6 862.4,138.6 865.4,140.6 868.3,138.6 871.3,141.6 874.3,141.6 877.2,140.6 880.2,140.6 883.2,142.6 886.1,140.6 889.1,141.6 892.1,142.6 895.0,142.6 898.0,142.6 901.0,144.7 903.9,145.7 906.9,146.7 909.9,146.7 912.8,146.7 915.8,145.7 918.8,145.7 921.7,146.7 924.7,147.7 927.7,150.7 930.6,151.7 933.6,150.7"/>
+<circle cx="334.5" cy="153.8" r="2.3" fill="#67458f"><title>87.5 s · Original 20</title></circle>
+<polyline fill="none" stroke="#00735c" stroke-width="2.8" stroke-linejoin="round" points="82.4,122.4 85.4,123.5 88.3,123.5 91.3,125.5 94.3,124.5 97.2,122.4 100.2,122.4 103.2,123.5 106.1,122.4 109.1,122.4 112.1,123.5 115.0,123.5 118.0,121.4 121.0,120.4 123.9,119.4 126.9,119.4 129.9,119.4 132.8,119.4 135.8,118.4 138.8,118.4 141.7,116.4 144.7,114.4 147.7,112.3 150.6,112.3 153.6,110.3 156.6,110.3 159.5,108.3 162.5,108.3 165.5,106.3 168.4,107.3 171.4,106.3 174.4,106.3 177.3,107.3 180.3,108.3 183.2,106.3 186.2,106.3 189.2,106.3 192.1,104.3 195.1,103.2 198.1,103.2 201.0,103.2 204.0,103.2 207.0,102.2 209.9,100.2 212.9,97.2 215.9,95.2 218.8,91.1 221.8,90.1 224.8,91.1 227.7,90.1 230.7,89.1 233.7,90.1 236.6,89.1 239.6,87.1 242.6,87.1 245.5,87.1 248.5,87.1 251.5,88.1 254.4,88.1 257.4,89.1 260.4,89.1 263.3,90.1 266.3,90.1 269.3,93.2 272.2,96.2 275.2,99.2 278.2,102.2 281.1,104.3 284.1,106.3 287.1,109.3 290.0,112.3 293.0,113.3 295.9,118.4 298.9,120.4 301.9,120.4 304.8,122.4 307.8,122.4 310.8,120.4 313.7,120.4 316.7,123.5 319.7,120.4 322.6,123.5 325.6,123.5 328.6,123.5 331.5,122.4 334.5,124.5 337.5,120.4 340.4,118.4 343.4,116.4 346.4,112.3 349.3,109.3 352.3,110.3 355.3,109.3 358.2,108.3 361.2,108.3 364.2,108.3 367.1,107.3 370.1,108.3 373.1,110.3 376.0,112.3 379.0,114.4 382.0,118.4 384.9,119.4 387.9,121.4 390.9,122.4 393.8,122.4 396.8,120.4 399.8,122.4 402.7,121.4 405.7,120.4 408.6,121.4 411.6,125.5 414.6,127.5 417.5,129.5 420.5,127.5 423.5,124.5 426.4,118.4 429.4,114.4 432.4,110.3 435.3,110.3 438.3,110.3 441.3,111.3 444.2,111.3 447.2,111.3 450.2,111.3 453.1,111.3 456.1,112.3 459.1,112.3 462.0,113.3 465.0,114.4 468.0,114.4 470.9,112.3 473.9,112.3 476.9,111.3 479.8,111.3 482.8,112.3 485.8,112.3 488.7,111.3 491.7,111.3 494.7,112.3 497.6,112.3 500.6,113.3 503.6,114.4 506.5,113.3 509.5,111.3 512.4,110.3 515.4,109.3 518.4,107.3 521.3,106.3 524.3,105.3 527.3,105.3 530.2,104.3 533.2,104.3 536.2,104.3 539.1,104.3 542.1,103.2 545.1,102.2 548.0,103.2 551.0,103.2 554.0,103.2 556.9,103.2 559.9,104.3 562.9,103.2 565.8,103.2 568.8,103.2 571.8,103.2 574.7,103.2 577.7,103.2 580.7,103.2 583.6,103.2 586.6,103.2 589.6,103.2 592.5,103.2 595.5,104.3 598.5,104.3 601.4,104.3 604.4,105.3 607.4,105.3 610.3,104.3 613.3,104.3 616.2,104.3 619.2,102.2 622.2,102.2 625.1,102.2 628.1,101.2 631.1,100.2 634.0,101.2 637.0,101.2 640.0,101.2 642.9,102.2 645.9,103.2 648.9,105.3 651.8,105.3 654.8,105.3 657.8,105.3 660.7,105.3 663.7,103.2 666.7,103.2 669.6,103.2 672.6,104.3 675.6,104.3 678.5,105.3 681.5,105.3 684.5,105.3 687.4,104.3 690.4,104.3 693.4,104.3 696.3,105.3 699.3,106.3 702.3,106.3 705.2,107.3 708.2,108.3 711.2,107.3 714.1,107.3 717.1,109.3 720.1,109.3 723.0,108.3 726.0,108.3 728.9,109.3 731.9,109.3 734.9,112.3 737.8,116.4 740.8,120.4 743.8,123.5 746.7,125.5 749.7,125.5 752.7,123.5 755.6,124.5 758.6,121.4 761.6,120.4 764.5,116.4 767.5,115.4 770.5,110.3 773.4,109.3 776.4,108.3 779.4,108.3 782.3,106.3 785.3,107.3 788.3,106.3 791.2,104.3 794.2,105.3 797.2,105.3 800.1,106.3 803.1,108.3 806.1,110.3 809.0,110.3 812.0,111.3 815.0,111.3 817.9,112.3 820.9,111.3 823.9,110.3 826.8,110.3 829.8,110.3 832.8,108.3 835.7,107.3 838.7,109.3 841.6,110.3 844.6,110.3 847.6,110.3 850.5,111.3 853.5,110.3 856.5,110.3 859.4,109.3 862.4,110.3 865.4,111.3 868.3,111.3 871.3,111.3 874.3,111.3 877.2,112.3 880.2,112.3 883.2,113.3 886.1,115.4 889.1,117.4 892.1,117.4 895.0,117.4 898.0,118.4 901.0,115.4 903.9,115.4 906.9,115.4 909.9,115.4 912.8,115.4 915.8,118.4 918.8,118.4 921.7,118.4 924.7,120.4 927.7,121.4 930.6,121.4 933.6,122.4"/>
+<circle cx="417.5" cy="129.5" r="2.3" fill="#00735c"><title>115.5 s · Revised 24.8</title></circle>
+<text x="75" y="219" font-size="17" font-weight="bold">Main-thread CPU</text>
+<text x="504" y="219" text-anchor="end" font-weight="bold" fill="#67458f">Original</text>
+<text x="648" y="219" text-anchor="end" font-weight="bold" fill="#00735c">Revised</text>
+<text x="792" y="219" text-anchor="end" font-weight="bold" fill="#974f12">Director · orig.</text>
+<text x="936" y="219" text-anchor="end" font-weight="bold" fill="#217db2">Director · new</text>
+<path d="M75 338.0h866" stroke="#cad2dc"/><text x="65" y="343.0" text-anchor="end">0</text>
+<path d="M75 312.8h866" stroke="#cad2dc"/><text x="65" y="317.8" text-anchor="end">1,125</text>
+<path d="M75 287.5h866" stroke="#b5492a" stroke-width="1.6" stroke-dasharray="6 4"/><text x="65" y="292.5" text-anchor="end">2,250</text>
+<path d="M75 262.2h866" stroke="#cad2dc"/><text x="65" y="267.2" text-anchor="end">3,375</text>
+<path d="M75 237.0h866" stroke="#cad2dc"/><text x="65" y="242.0" text-anchor="end">4,500</text>
+<polyline fill="none" stroke="#67458f" stroke-width="2.8" stroke-linejoin="round" points="95.4,270.8 110.3,271.5 125.3,272.1 140.2,276.9 155.0,280.4 169.9,285.9 184.9,289.1 199.7,292.6 214.6,291.5 229.4,292.7 244.3,295.6 259.2,294.8 274.1,290.8 288.9,283.5 303.8,275.1 318.7,271.5 333.6,268.3 348.4,287.2 363.3,288.2 378.1,283.7 393.0,277.8 407.9,280.4 422.8,282.3 437.7,286.2 452.6,287.1 467.4,285.9 482.3,282.9 497.2,287.7 512.0,291.3 526.8,297.3 541.7,299.7 556.6,300.3 571.4,296.7 586.3,295.6 601.2,295.2 616.1,292.0 631.0,293.4 645.8,290.6 660.7,288.8 675.6,288.0 690.5,285.8 705.3,288.0 720.2,288.2 735.0,281.0 749.9,271.7 764.8,278.4 779.7,287.1 794.6,288.6 809.5,284.0 824.4,281.6 839.3,278.7 854.2,277.3 869.1,276.9 884.0,276.7 898.9,275.0 913.8,273.3 928.7,270.8"/>
+<circle cx="95.4" cy="270.8" r="2.3" fill="#67458f"><title>6.9 s · Original 2993.4</title></circle>
+<circle cx="110.3" cy="271.5" r="2.3" fill="#67458f"><title>11.9 s · Original 2961.1</title></circle>
+<circle cx="125.3" cy="272.1" r="2.3" fill="#67458f"><title>17.0 s · Original 2935.6</title></circle>
+<circle cx="140.2" cy="276.9" r="2.3" fill="#67458f"><title>22.0 s · Original 2723.8</title></circle>
+<circle cx="155.0" cy="280.4" r="2.3" fill="#67458f"><title>27.0 s · Original 2565.9</title></circle>
+<circle cx="169.9" cy="285.9" r="2.3" fill="#67458f"><title>32.0 s · Original 2320.5</title></circle>
+<circle cx="184.9" cy="289.1" r="2.3" fill="#67458f"><title>37.0 s · Original 2179.6</title></circle>
+<circle cx="199.7" cy="292.6" r="2.3" fill="#67458f"><title>42.1 s · Original 2022.5</title></circle>
+<circle cx="214.6" cy="291.5" r="2.3" fill="#67458f"><title>47.1 s · Original 2072.4</title></circle>
+<circle cx="229.4" cy="292.7" r="2.3" fill="#67458f"><title>52.1 s · Original 2020.1</title></circle>
+<circle cx="244.3" cy="295.6" r="2.3" fill="#67458f"><title>57.1 s · Original 1888.3</title></circle>
+<circle cx="259.2" cy="294.8" r="2.3" fill="#67458f"><title>62.1 s · Original 1925.7</title></circle>
+<circle cx="274.1" cy="290.8" r="2.3" fill="#67458f"><title>67.1 s · Original 2104.4</title></circle>
+<circle cx="288.9" cy="283.5" r="2.3" fill="#67458f"><title>72.1 s · Original 2428.6</title></circle>
+<circle cx="303.8" cy="275.1" r="2.3" fill="#67458f"><title>77.2 s · Original 2804.4</title></circle>
+<circle cx="318.7" cy="271.5" r="2.3" fill="#67458f"><title>82.2 s · Original 2962.1</title></circle>
+<circle cx="333.6" cy="268.3" r="2.3" fill="#67458f"><title>87.2 s · Original 3104.3</title></circle>
+<circle cx="348.4" cy="287.2" r="2.3" fill="#67458f"><title>92.2 s · Original 2262.6</title></circle>
+<circle cx="363.3" cy="288.2" r="2.3" fill="#67458f"><title>97.2 s · Original 2219.5</title></circle>
+<circle cx="378.1" cy="283.7" r="2.3" fill="#67458f"><title>102.2 s · Original 2418.7</title></circle>
+<circle cx="393.0" cy="277.8" r="2.3" fill="#67458f"><title>107.2 s · Original 2680.7</title></circle>
+<circle cx="407.9" cy="280.4" r="2.3" fill="#67458f"><title>112.2 s · Original 2564.3</title></circle>
+<circle cx="422.8" cy="282.3" r="2.3" fill="#67458f"><title>117.3 s · Original 2481.2</title></circle>
+<circle cx="437.7" cy="286.2" r="2.3" fill="#67458f"><title>122.3 s · Original 2309.1</title></circle>
+<circle cx="452.6" cy="287.1" r="2.3" fill="#67458f"><title>127.3 s · Original 2267.7</title></circle>
+<circle cx="467.4" cy="285.9" r="2.3" fill="#67458f"><title>132.3 s · Original 2322.3</title></circle>
+<circle cx="482.3" cy="282.9" r="2.3" fill="#67458f"><title>137.3 s · Original 2452.9</title></circle>
+<circle cx="497.2" cy="287.7" r="2.3" fill="#67458f"><title>142.3 s · Original 2240.6</title></circle>
+<circle cx="512.0" cy="291.3" r="2.3" fill="#67458f"><title>147.3 s · Original 2082.3</title></circle>
+<circle cx="526.8" cy="297.3" r="2.3" fill="#67458f"><title>152.3 s · Original 1811.3</title></circle>
+<circle cx="541.7" cy="299.7" r="2.3" fill="#67458f"><title>157.4 s · Original 1708.5</title></circle>
+<circle cx="556.6" cy="300.3" r="2.3" fill="#67458f"><title>162.4 s · Original 1677.6</title></circle>
+<circle cx="571.4" cy="296.7" r="2.3" fill="#67458f"><title>167.4 s · Original 1840.1</title></circle>
+<circle cx="586.3" cy="295.6" r="2.3" fill="#67458f"><title>172.4 s · Original 1887.2</title></circle>
+<circle cx="601.2" cy="295.2" r="2.3" fill="#67458f"><title>177.4 s · Original 1907.4</title></circle>
+<circle cx="616.1" cy="292.0" r="2.3" fill="#67458f"><title>182.4 s · Original 2048.7</title></circle>
+<circle cx="631.0" cy="293.4" r="2.3" fill="#67458f"><title>187.5 s · Original 1987</title></circle>
+<circle cx="645.8" cy="290.6" r="2.3" fill="#67458f"><title>192.5 s · Original 2110.1</title></circle>
+<circle cx="660.7" cy="288.8" r="2.3" fill="#67458f"><title>197.5 s · Original 2192.4</title></circle>
+<circle cx="675.6" cy="288.0" r="2.3" fill="#67458f"><title>202.5 s · Original 2228.7</title></circle>
+<circle cx="690.5" cy="285.8" r="2.3" fill="#67458f"><title>207.5 s · Original 2324.9</title></circle>
+<circle cx="705.3" cy="288.0" r="2.3" fill="#67458f"><title>212.5 s · Original 2227.5</title></circle>
+<circle cx="720.2" cy="288.2" r="2.3" fill="#67458f"><title>217.5 s · Original 2220.3</title></circle>
+<circle cx="735.0" cy="281.0" r="2.3" fill="#67458f"><title>222.6 s · Original 2540.5</title></circle>
+<circle cx="749.9" cy="271.7" r="2.3" fill="#67458f"><title>227.6 s · Original 2954</title></circle>
+<circle cx="764.8" cy="278.4" r="2.3" fill="#67458f"><title>232.6 s · Original 2653.7</title></circle>
+<circle cx="779.7" cy="287.1" r="2.3" fill="#67458f"><title>237.6 s · Original 2265.7</title></circle>
+<circle cx="794.6" cy="288.6" r="2.3" fill="#67458f"><title>242.6 s · Original 2199.8</title></circle>
+<circle cx="809.5" cy="284.0" r="2.3" fill="#67458f"><title>247.7 s · Original 2407.5</title></circle>
+<circle cx="824.4" cy="281.6" r="2.3" fill="#67458f"><title>252.7 s · Original 2512.8</title></circle>
+<circle cx="839.3" cy="278.7" r="2.3" fill="#67458f"><title>257.7 s · Original 2641.3</title></circle>
+<circle cx="854.2" cy="277.3" r="2.3" fill="#67458f"><title>262.7 s · Original 2705.2</title></circle>
+<circle cx="869.1" cy="276.9" r="2.3" fill="#67458f"><title>267.8 s · Original 2723.6</title></circle>
+<circle cx="884.0" cy="276.7" r="2.3" fill="#67458f"><title>272.8 s · Original 2733.1</title></circle>
+<circle cx="898.9" cy="275.0" r="2.3" fill="#67458f"><title>277.8 s · Original 2807.5</title></circle>
+<circle cx="913.8" cy="273.3" r="2.3" fill="#67458f"><title>282.8 s · Original 2881.9</title></circle>
+<circle cx="928.7" cy="270.8" r="2.3" fill="#67458f"><title>287.9 s · Original 2993.4</title></circle>
+<polyline fill="none" stroke="#00735c" stroke-width="2.8" stroke-linejoin="round" points="95.3,285.0 110.2,285.8 125.1,286.9 140.0,288.3 154.9,291.2 169.7,294.3 184.6,295.2 199.5,297.1 214.3,296.6 229.2,297.2 244.0,298.8 258.9,299.1 273.8,296.5 288.7,289.5 303.6,285.3 318.5,284.8 333.4,284.0 348.3,291.6 363.1,291.9 378.0,289.7 392.9,284.6 407.8,285.6 422.7,284.5 437.6,292.5 452.6,293.7 467.4,292.5 482.3,291.7 497.1,293.6 512.0,294.7 526.9,301.0 541.7,302.9 556.6,303.5 571.4,299.5 586.3,299.7 601.1,299.2 616.0,298.1 630.9,298.0 645.8,295.9 660.7,294.2 675.5,294.3 690.4,294.0 705.3,292.4 720.2,292.5 735.1,289.8 750.0,283.9 764.9,287.3 779.9,292.3 794.8,294.9 809.7,291.4 824.6,291.1 839.4,290.4 854.3,291.2 869.1,290.2 884.0,289.5 898.9,288.6 913.8,288.3 928.7,285.7"/>
+<circle cx="95.3" cy="285.0" r="2.3" fill="#00735c"><title>6.8 s · Revised 2362.6</title></circle>
+<circle cx="110.2" cy="285.8" r="2.3" fill="#00735c"><title>11.9 s · Revised 2324.7</title></circle>
+<circle cx="125.1" cy="286.9" r="2.3" fill="#00735c"><title>16.9 s · Revised 2276.8</title></circle>
+<circle cx="140.0" cy="288.3" r="2.3" fill="#00735c"><title>21.9 s · Revised 2214.4</title></circle>
+<circle cx="154.9" cy="291.2" r="2.3" fill="#00735c"><title>26.9 s · Revised 2084.7</title></circle>
+<circle cx="169.7" cy="294.3" r="2.3" fill="#00735c"><title>31.9 s · Revised 1946.9</title></circle>
+<circle cx="184.6" cy="295.2" r="2.3" fill="#00735c"><title>37.0 s · Revised 1908</title></circle>
+<circle cx="199.5" cy="297.1" r="2.3" fill="#00735c"><title>42.0 s · Revised 1820.2</title></circle>
+<circle cx="214.3" cy="296.6" r="2.3" fill="#00735c"><title>47.0 s · Revised 1846.1</title></circle>
+<circle cx="229.2" cy="297.2" r="2.3" fill="#00735c"><title>52.0 s · Revised 1818.7</title></circle>
+<circle cx="244.0" cy="298.8" r="2.3" fill="#00735c"><title>57.0 s · Revised 1747.6</title></circle>
+<circle cx="258.9" cy="299.1" r="2.3" fill="#00735c"><title>62.0 s · Revised 1733.5</title></circle>
+<circle cx="273.8" cy="296.5" r="2.3" fill="#00735c"><title>67.0 s · Revised 1848.9</title></circle>
+<circle cx="288.7" cy="289.5" r="2.3" fill="#00735c"><title>72.1 s · Revised 2159.2</title></circle>
+<circle cx="303.6" cy="285.3" r="2.3" fill="#00735c"><title>77.1 s · Revised 2348.4</title></circle>
+<circle cx="318.5" cy="284.8" r="2.3" fill="#00735c"><title>82.1 s · Revised 2369.3</title></circle>
+<circle cx="333.4" cy="284.0" r="2.3" fill="#00735c"><title>87.1 s · Revised 2406.7</title></circle>
+<circle cx="348.3" cy="291.6" r="2.3" fill="#00735c"><title>92.1 s · Revised 2068.4</title></circle>
+<circle cx="363.1" cy="291.9" r="2.3" fill="#00735c"><title>97.2 s · Revised 2052</title></circle>
+<circle cx="378.0" cy="289.7" r="2.3" fill="#00735c"><title>102.2 s · Revised 2152.4</title></circle>
+<circle cx="392.9" cy="284.6" r="2.3" fill="#00735c"><title>107.2 s · Revised 2377.5</title></circle>
+<circle cx="407.8" cy="285.6" r="2.3" fill="#00735c"><title>112.2 s · Revised 2333</title></circle>
+<circle cx="422.7" cy="284.5" r="2.3" fill="#00735c"><title>117.2 s · Revised 2383.8</title></circle>
+<circle cx="437.6" cy="292.5" r="2.3" fill="#00735c"><title>122.3 s · Revised 2028.2</title></circle>
+<circle cx="452.6" cy="293.7" r="2.3" fill="#00735c"><title>127.3 s · Revised 1972.3</title></circle>
+<circle cx="467.4" cy="292.5" r="2.3" fill="#00735c"><title>132.3 s · Revised 2029.3</title></circle>
+<circle cx="482.3" cy="291.7" r="2.3" fill="#00735c"><title>137.3 s · Revised 2062.8</title></circle>
+<circle cx="497.1" cy="293.6" r="2.3" fill="#00735c"><title>142.3 s · Revised 1979.1</title></circle>
+<circle cx="512.0" cy="294.7" r="2.3" fill="#00735c"><title>147.4 s · Revised 1929.3</title></circle>
+<circle cx="526.9" cy="301.0" r="2.3" fill="#00735c"><title>152.4 s · Revised 1650.3</title></circle>
+<circle cx="541.7" cy="302.9" r="2.3" fill="#00735c"><title>157.4 s · Revised 1565.9</title></circle>
+<circle cx="556.6" cy="303.5" r="2.3" fill="#00735c"><title>162.4 s · Revised 1536.9</title></circle>
+<circle cx="571.4" cy="299.5" r="2.3" fill="#00735c"><title>167.4 s · Revised 1713.3</title></circle>
+<circle cx="586.3" cy="299.7" r="2.3" fill="#00735c"><title>172.4 s · Revised 1706.5</title></circle>
+<circle cx="601.1" cy="299.2" r="2.3" fill="#00735c"><title>177.4 s · Revised 1729.7</title></circle>
+<circle cx="616.0" cy="298.1" r="2.3" fill="#00735c"><title>182.4 s · Revised 1778.9</title></circle>
+<circle cx="630.9" cy="298.0" r="2.3" fill="#00735c"><title>187.4 s · Revised 1784.4</title></circle>
+<circle cx="645.8" cy="295.9" r="2.3" fill="#00735c"><title>192.5 s · Revised 1874</title></circle>
+<circle cx="660.7" cy="294.2" r="2.3" fill="#00735c"><title>197.5 s · Revised 1950.2</title></circle>
+<circle cx="675.5" cy="294.3" r="2.3" fill="#00735c"><title>202.5 s · Revised 1946.8</title></circle>
+<circle cx="690.4" cy="294.0" r="2.3" fill="#00735c"><title>207.5 s · Revised 1959</title></circle>
+<circle cx="705.3" cy="292.4" r="2.3" fill="#00735c"><title>212.5 s · Revised 2032.6</title></circle>
+<circle cx="720.2" cy="292.5" r="2.3" fill="#00735c"><title>217.6 s · Revised 2028.7</title></circle>
+<circle cx="735.1" cy="289.8" r="2.3" fill="#00735c"><title>222.6 s · Revised 2149.7</title></circle>
+<circle cx="750.0" cy="283.9" r="2.3" fill="#00735c"><title>227.6 s · Revised 2408.9</title></circle>
+<circle cx="764.9" cy="287.3" r="2.3" fill="#00735c"><title>232.6 s · Revised 2256.7</title></circle>
+<circle cx="779.9" cy="292.3" r="2.3" fill="#00735c"><title>237.7 s · Revised 2038.2</title></circle>
+<circle cx="794.8" cy="294.9" r="2.3" fill="#00735c"><title>242.7 s · Revised 1922.3</title></circle>
+<circle cx="809.7" cy="291.4" r="2.3" fill="#00735c"><title>247.7 s · Revised 2078.2</title></circle>
+<circle cx="824.6" cy="291.1" r="2.3" fill="#00735c"><title>252.7 s · Revised 2088</title></circle>
+<circle cx="839.4" cy="290.4" r="2.3" fill="#00735c"><title>257.7 s · Revised 2122.2</title></circle>
+<circle cx="854.3" cy="291.2" r="2.3" fill="#00735c"><title>262.8 s · Revised 2086.8</title></circle>
+<circle cx="869.1" cy="290.2" r="2.3" fill="#00735c"><title>267.8 s · Revised 2129.6</title></circle>
+<circle cx="884.0" cy="289.5" r="2.3" fill="#00735c"><title>272.8 s · Revised 2160.1</title></circle>
+<circle cx="898.9" cy="288.6" r="2.3" fill="#00735c"><title>277.8 s · Revised 2199.5</title></circle>
+<circle cx="913.8" cy="288.3" r="2.3" fill="#00735c"><title>282.8 s · Revised 2213.4</title></circle>
+<circle cx="928.7" cy="285.7" r="2.3" fill="#00735c"><title>287.8 s · Revised 2328</title></circle>
+<polyline fill="none" stroke="#974f12" stroke-width="2.8" stroke-linejoin="round" points="95.4,329.8 110.3,329.6 125.3,329.2 140.2,331.5 155.0,330.9 169.9,331.9 184.9,331.7 199.7,332.5 214.6,329.9 229.4,330.0 244.3,332.5 259.2,332.1 274.1,330.7 288.9,330.1 303.8,330.2 318.7,329.3 333.6,329.4 348.4,329.2 363.3,328.2 378.1,329.5 393.0,327.2 407.9,327.3 422.8,327.4 437.7,330.2 452.6,330.7 467.4,330.5 482.3,329.7 497.2,331.1 512.0,331.9 526.8,332.2 541.7,331.6 556.6,332.3 571.4,330.6 586.3,330.0 601.2,331.9 616.1,332.7 631.0,330.5 645.8,329.6 660.7,329.4 675.6,330.2 690.5,329.6 705.3,328.3 720.2,328.3 735.0,329.9 749.9,326.9 764.8,326.5 779.7,328.6 794.6,330.0 809.5,330.2 824.4,330.2 839.3,330.0 854.2,330.8 869.1,330.7 884.0,332.4 898.9,331.1 913.8,330.9 928.7,329.2"/>
+<circle cx="95.4" cy="329.8" r="2.3" fill="#974f12"><title>6.9 s · Director · orig. 367.119</title></circle>
+<circle cx="110.3" cy="329.6" r="2.3" fill="#974f12"><title>11.9 s · Director · orig. 374.227</title></circle>
+<circle cx="125.3" cy="329.2" r="2.3" fill="#974f12"><title>17.0 s · Director · orig. 391.655</title></circle>
+<circle cx="140.2" cy="331.5" r="2.3" fill="#974f12"><title>22.0 s · Director · orig. 291.168</title></circle>
+<circle cx="155.0" cy="330.9" r="2.3" fill="#974f12"><title>27.0 s · Director · orig. 318.384</title></circle>
+<circle cx="169.9" cy="331.9" r="2.3" fill="#974f12"><title>32.0 s · Director · orig. 270.574</title></circle>
+<circle cx="184.9" cy="331.7" r="2.3" fill="#974f12"><title>37.0 s · Director · orig. 279.625</title></circle>
+<circle cx="199.7" cy="332.5" r="2.3" fill="#974f12"><title>42.1 s · Director · orig. 243.554</title></circle>
+<circle cx="214.6" cy="329.9" r="2.3" fill="#974f12"><title>47.1 s · Director · orig. 359.525</title></circle>
+<circle cx="229.4" cy="330.0" r="2.3" fill="#974f12"><title>52.1 s · Director · orig. 354.544</title></circle>
+<circle cx="244.3" cy="332.5" r="2.3" fill="#974f12"><title>57.1 s · Director · orig. 242.872</title></circle>
+<circle cx="259.2" cy="332.1" r="2.3" fill="#974f12"><title>62.1 s · Director · orig. 262.055</title></circle>
+<circle cx="274.1" cy="330.7" r="2.3" fill="#974f12"><title>67.1 s · Director · orig. 323.703</title></circle>
+<circle cx="288.9" cy="330.1" r="2.3" fill="#974f12"><title>72.1 s · Director · orig. 353.788</title></circle>
+<circle cx="303.8" cy="330.2" r="2.3" fill="#974f12"><title>77.2 s · Director · orig. 347.814</title></circle>
+<circle cx="318.7" cy="329.3" r="2.3" fill="#974f12"><title>82.2 s · Director · orig. 385.506</title></circle>
+<circle cx="333.6" cy="329.4" r="2.3" fill="#974f12"><title>87.2 s · Director · orig. 382.887</title></circle>
+<circle cx="348.4" cy="329.2" r="2.3" fill="#974f12"><title>92.2 s · Director · orig. 392.303</title></circle>
+<circle cx="363.3" cy="328.2" r="2.3" fill="#974f12"><title>97.2 s · Director · orig. 436.347</title></circle>
+<circle cx="378.1" cy="329.5" r="2.3" fill="#974f12"><title>102.2 s · Director · orig. 380.869</title></circle>
+<circle cx="393.0" cy="327.2" r="2.3" fill="#974f12"><title>107.2 s · Director · orig. 482.017</title></circle>
+<circle cx="407.9" cy="327.3" r="2.3" fill="#974f12"><title>112.2 s · Director · orig. 478.042</title></circle>
+<circle cx="422.8" cy="327.4" r="2.3" fill="#974f12"><title>117.3 s · Director · orig. 473.796</title></circle>
+<circle cx="437.7" cy="330.2" r="2.3" fill="#974f12"><title>122.3 s · Director · orig. 347.645</title></circle>
+<circle cx="452.6" cy="330.7" r="2.3" fill="#974f12"><title>127.3 s · Director · orig. 326.619</title></circle>
+<circle cx="467.4" cy="330.5" r="2.3" fill="#974f12"><title>132.3 s · Director · orig. 334.935</title></circle>
+<circle cx="482.3" cy="329.7" r="2.3" fill="#974f12"><title>137.3 s · Director · orig. 369.36</title></circle>
+<circle cx="497.2" cy="331.1" r="2.3" fill="#974f12"><title>142.3 s · Director · orig. 307.672</title></circle>
+<circle cx="512.0" cy="331.9" r="2.3" fill="#974f12"><title>147.3 s · Director · orig. 272.052</title></circle>
+<circle cx="526.8" cy="332.2" r="2.3" fill="#974f12"><title>152.3 s · Director · orig. 259.24</title></circle>
+<circle cx="541.7" cy="331.6" r="2.3" fill="#974f12"><title>157.4 s · Director · orig. 283.979</title></circle>
+<circle cx="556.6" cy="332.3" r="2.3" fill="#974f12"><title>162.4 s · Director · orig. 254.502</title></circle>
+<circle cx="571.4" cy="330.6" r="2.3" fill="#974f12"><title>167.4 s · Director · orig. 327.544</title></circle>
+<circle cx="586.3" cy="330.0" r="2.3" fill="#974f12"><title>172.4 s · Director · orig. 355.064</title></circle>
+<circle cx="601.2" cy="331.9" r="2.3" fill="#974f12"><title>177.4 s · Director · orig. 271.991</title></circle>
+<circle cx="616.1" cy="332.7" r="2.3" fill="#974f12"><title>182.4 s · Director · orig. 238.194</title></circle>
+<circle cx="631.0" cy="330.5" r="2.3" fill="#974f12"><title>187.5 s · Director · orig. 333.382</title></circle>
+<circle cx="645.8" cy="329.6" r="2.3" fill="#974f12"><title>192.5 s · Director · orig. 375.955</title></circle>
+<circle cx="660.7" cy="329.4" r="2.3" fill="#974f12"><title>197.5 s · Director · orig. 381.092</title></circle>
+<circle cx="675.6" cy="330.2" r="2.3" fill="#974f12"><title>202.5 s · Director · orig. 346.518</title></circle>
+<circle cx="690.5" cy="329.6" r="2.3" fill="#974f12"><title>207.5 s · Director · orig. 375.206</title></circle>
+<circle cx="705.3" cy="328.3" r="2.3" fill="#974f12"><title>212.5 s · Director · orig. 430.643</title></circle>
+<circle cx="720.2" cy="328.3" r="2.3" fill="#974f12"><title>217.5 s · Director · orig. 432.378</title></circle>
+<circle cx="735.0" cy="329.9" r="2.3" fill="#974f12"><title>222.6 s · Director · orig. 360.693</title></circle>
+<circle cx="749.9" cy="326.9" r="2.3" fill="#974f12"><title>227.6 s · Director · orig. 495.95</title></circle>
+<circle cx="764.8" cy="326.5" r="2.3" fill="#974f12"><title>232.6 s · Director · orig. 511.454</title></circle>
+<circle cx="779.7" cy="328.6" r="2.3" fill="#974f12"><title>237.6 s · Director · orig. 419.431</title></circle>
+<circle cx="794.6" cy="330.0" r="2.3" fill="#974f12"><title>242.6 s · Director · orig. 356.123</title></circle>
+<circle cx="809.5" cy="330.2" r="2.3" fill="#974f12"><title>247.7 s · Director · orig. 348.914</title></circle>
+<circle cx="824.4" cy="330.2" r="2.3" fill="#974f12"><title>252.7 s · Director · orig. 347.713</title></circle>
+<circle cx="839.3" cy="330.0" r="2.3" fill="#974f12"><title>257.7 s · Director · orig. 354.935</title></circle>
+<circle cx="854.2" cy="330.8" r="2.3" fill="#974f12"><title>262.7 s · Director · orig. 322.123</title></circle>
+<circle cx="869.1" cy="330.7" r="2.3" fill="#974f12"><title>267.8 s · Director · orig. 325.667</title></circle>
+<circle cx="884.0" cy="332.4" r="2.3" fill="#974f12"><title>272.8 s · Director · orig. 250.992</title></circle>
+<circle cx="898.9" cy="331.1" r="2.3" fill="#974f12"><title>277.8 s · Director · orig. 306.059</title></circle>
+<circle cx="913.8" cy="330.9" r="2.3" fill="#974f12"><title>282.8 s · Director · orig. 314.948</title></circle>
+<circle cx="928.7" cy="329.2" r="2.3" fill="#974f12"><title>287.9 s · Director · orig. 393.802</title></circle>
+<polyline fill="none" stroke="#217db2" stroke-width="2.8" stroke-linejoin="round" points="95.3,330.9 110.2,331.3 125.1,330.8 140.0,331.7 154.9,332.1 169.7,333.0 184.6,332.6 199.5,333.2 214.3,331.0 229.2,331.2 244.0,332.9 258.9,333.3 273.8,331.9 288.7,330.8 303.6,330.5 318.5,330.6 333.4,330.6 348.3,329.7 363.1,328.9 378.0,330.7 392.9,328.3 407.8,327.7 422.7,328.2 437.6,331.2 452.6,331.2 467.4,331.1 482.3,330.6 497.1,332.2 512.0,332.0 526.9,333.2 541.7,332.7 556.6,333.2 571.4,331.0 586.3,331.3 601.1,332.7 616.0,333.0 630.9,331.9 645.8,330.9 660.7,330.2 675.5,330.4 690.4,330.6 705.3,329.4 720.2,329.0 735.1,330.5 750.0,328.1 764.9,327.6 779.9,328.5 794.8,331.1 809.7,331.3 824.6,331.0 839.4,330.7 854.3,332.2 869.1,332.2 884.0,333.0 898.9,332.6 913.8,332.9 928.7,330.9"/>
+<circle cx="95.3" cy="330.9" r="2.3" fill="#217db2"><title>6.8 s · Director · new 318.553</title></circle>
+<circle cx="110.2" cy="331.3" r="2.3" fill="#217db2"><title>11.9 s · Director · new 298.228</title></circle>
+<circle cx="125.1" cy="330.8" r="2.3" fill="#217db2"><title>16.9 s · Director · new 321.111</title></circle>
+<circle cx="140.0" cy="331.7" r="2.3" fill="#217db2"><title>21.9 s · Director · new 280.415</title></circle>
+<circle cx="154.9" cy="332.1" r="2.3" fill="#217db2"><title>26.9 s · Director · new 262.98</title></circle>
+<circle cx="169.7" cy="333.0" r="2.3" fill="#217db2"><title>31.9 s · Director · new 223.439</title></circle>
+<circle cx="184.6" cy="332.6" r="2.3" fill="#217db2"><title>37.0 s · Director · new 242.595</title></circle>
+<circle cx="199.5" cy="333.2" r="2.3" fill="#217db2"><title>42.0 s · Director · new 211.795</title></circle>
+<circle cx="214.3" cy="331.0" r="2.3" fill="#217db2"><title>47.0 s · Director · new 311.432</title></circle>
+<circle cx="229.2" cy="331.2" r="2.3" fill="#217db2"><title>52.0 s · Director · new 301.84</title></circle>
+<circle cx="244.0" cy="332.9" r="2.3" fill="#217db2"><title>57.0 s · Director · new 225.295</title></circle>
+<circle cx="258.9" cy="333.3" r="2.3" fill="#217db2"><title>62.0 s · Director · new 210.958</title></circle>
+<circle cx="273.8" cy="331.9" r="2.3" fill="#217db2"><title>67.0 s · Director · new 271.066</title></circle>
+<circle cx="288.7" cy="330.8" r="2.3" fill="#217db2"><title>72.1 s · Director · new 321.496</title></circle>
+<circle cx="303.6" cy="330.5" r="2.3" fill="#217db2"><title>77.1 s · Director · new 333.828</title></circle>
+<circle cx="318.5" cy="330.6" r="2.3" fill="#217db2"><title>82.1 s · Director · new 330.892</title></circle>
+<circle cx="333.4" cy="330.6" r="2.3" fill="#217db2"><title>87.1 s · Director · new 328.381</title></circle>
+<circle cx="348.3" cy="329.7" r="2.3" fill="#217db2"><title>92.1 s · Director · new 369.65</title></circle>
+<circle cx="363.1" cy="328.9" r="2.3" fill="#217db2"><title>97.2 s · Director · new 404.69</title></circle>
+<circle cx="378.0" cy="330.7" r="2.3" fill="#217db2"><title>102.2 s · Director · new 326.963</title></circle>
+<circle cx="392.9" cy="328.3" r="2.3" fill="#217db2"><title>107.2 s · Director · new 433.046</title></circle>
+<circle cx="407.8" cy="327.7" r="2.3" fill="#217db2"><title>112.2 s · Director · new 457.67</title></circle>
+<circle cx="422.7" cy="328.2" r="2.3" fill="#217db2"><title>117.2 s · Director · new 438.352</title></circle>
+<circle cx="437.6" cy="331.2" r="2.3" fill="#217db2"><title>122.3 s · Director · new 302.44</title></circle>
+<circle cx="452.6" cy="331.2" r="2.3" fill="#217db2"><title>127.3 s · Director · new 303.534</title></circle>
+<circle cx="467.4" cy="331.1" r="2.3" fill="#217db2"><title>132.3 s · Director · new 307.625</title></circle>
+<circle cx="482.3" cy="330.6" r="2.3" fill="#217db2"><title>137.3 s · Director · new 328.921</title></circle>
+<circle cx="497.1" cy="332.2" r="2.3" fill="#217db2"><title>142.3 s · Director · new 259.382</title></circle>
+<circle cx="512.0" cy="332.0" r="2.3" fill="#217db2"><title>147.4 s · Director · new 269.089</title></circle>
+<circle cx="526.9" cy="333.2" r="2.3" fill="#217db2"><title>152.4 s · Director · new 213.104</title></circle>
+<circle cx="541.7" cy="332.7" r="2.3" fill="#217db2"><title>157.4 s · Director · new 234.394</title></circle>
+<circle cx="556.6" cy="333.2" r="2.3" fill="#217db2"><title>162.4 s · Director · new 215.959</title></circle>
+<circle cx="571.4" cy="331.0" r="2.3" fill="#217db2"><title>167.4 s · Director · new 311.695</title></circle>
+<circle cx="586.3" cy="331.3" r="2.3" fill="#217db2"><title>172.4 s · Director · new 296.359</title></circle>
+<circle cx="601.1" cy="332.7" r="2.3" fill="#217db2"><title>177.4 s · Director · new 235.778</title></circle>
+<circle cx="616.0" cy="333.0" r="2.3" fill="#217db2"><title>182.4 s · Director · new 221.468</title></circle>
+<circle cx="630.9" cy="331.9" r="2.3" fill="#217db2"><title>187.4 s · Director · new 273.841</title></circle>
+<circle cx="645.8" cy="330.9" r="2.3" fill="#217db2"><title>192.5 s · Director · new 314.408</title></circle>
+<circle cx="660.7" cy="330.2" r="2.3" fill="#217db2"><title>197.5 s · Director · new 347.692</title></circle>
+<circle cx="675.5" cy="330.4" r="2.3" fill="#217db2"><title>202.5 s · Director · new 337.952</title></circle>
+<circle cx="690.4" cy="330.6" r="2.3" fill="#217db2"><title>207.5 s · Director · new 328.516</title></circle>
+<circle cx="705.3" cy="329.4" r="2.3" fill="#217db2"><title>212.5 s · Director · new 385</title></circle>
+<circle cx="720.2" cy="329.0" r="2.3" fill="#217db2"><title>217.6 s · Director · new 399.519</title></circle>
+<circle cx="735.1" cy="330.5" r="2.3" fill="#217db2"><title>222.6 s · Director · new 334.314</title></circle>
+<circle cx="750.0" cy="328.1" r="2.3" fill="#217db2"><title>227.6 s · Director · new 441.497</title></circle>
+<circle cx="764.9" cy="327.6" r="2.3" fill="#217db2"><title>232.6 s · Director · new 462.733</title></circle>
+<circle cx="779.9" cy="328.5" r="2.3" fill="#217db2"><title>237.7 s · Director · new 421.544</title></circle>
+<circle cx="794.8" cy="331.1" r="2.3" fill="#217db2"><title>242.7 s · Director · new 307.888</title></circle>
+<circle cx="809.7" cy="331.3" r="2.3" fill="#217db2"><title>247.7 s · Director · new 297.742</title></circle>
+<circle cx="824.6" cy="331.0" r="2.3" fill="#217db2"><title>252.7 s · Director · new 310.77</title></circle>
+<circle cx="839.4" cy="330.7" r="2.3" fill="#217db2"><title>257.7 s · Director · new 323.069</title></circle>
+<circle cx="854.3" cy="332.2" r="2.3" fill="#217db2"><title>262.8 s · Director · new 258.275</title></circle>
+<circle cx="869.1" cy="332.2" r="2.3" fill="#217db2"><title>267.8 s · Director · new 257.762</title></circle>
+<circle cx="884.0" cy="333.0" r="2.3" fill="#217db2"><title>272.8 s · Director · new 222.683</title></circle>
+<circle cx="898.9" cy="332.6" r="2.3" fill="#217db2"><title>277.8 s · Director · new 240.307</title></circle>
+<circle cx="913.8" cy="332.9" r="2.3" fill="#217db2"><title>282.8 s · Director · new 226.28</title></circle>
+<circle cx="928.7" cy="330.9" r="2.3" fill="#217db2"><title>287.8 s · Director · new 317.263</title></circle>
+<text x="75" y="376" font-size="17" font-weight="bold">Render CPU · revised garden</text>
+<text x="504" y="376" text-anchor="end" font-weight="bold" fill="#174b79">Draw calls</text>
+<text x="648" y="376" text-anchor="end" font-weight="bold" fill="#008768">Face selection</text>
+<text x="792" y="376" text-anchor="end" font-weight="bold" fill="#974f12">Build indices</text>
+<text x="936" y="376" text-anchor="end" font-weight="bold" fill="#8964a8">Upload indices</text>
+<path d="M75 495.0h866" stroke="#cad2dc"/><text x="65" y="500.0" text-anchor="end">0</text>
+<path d="M75 469.8h866" stroke="#cad2dc"/><text x="65" y="474.8" text-anchor="end">200</text>
+<path d="M75 444.5h866" stroke="#cad2dc"/><text x="65" y="449.5" text-anchor="end">400</text>
+<path d="M75 419.2h866" stroke="#cad2dc"/><text x="65" y="424.2" text-anchor="end">600</text>
+<path d="M75 394.0h866" stroke="#cad2dc"/><text x="65" y="399.0" text-anchor="end">800</text>
+<polyline fill="none" stroke="#174b79" stroke-width="2.8" stroke-linejoin="round" points="94.5,419.2 109.3,421.0 124.2,422.9 139.1,431.9 154.0,436.7 168.8,441.6 183.7,446.3 198.5,448.7 213.4,452.9 228.3,455.8 243.2,454.6 258.1,455.2 273.0,450.9 287.9,437.8 302.7,428.4 317.6,424.8 332.5,420.8 347.4,441.7 362.3,447.3 377.2,436.5 392.1,422.6 407.0,429.8 421.9,438.1 436.8,441.9 451.7,446.3 466.6,444.4 481.5,444.1 496.4,442.3 511.3,445.7 526.2,460.2 541.0,466.1 555.9,468.1 570.7,463.4 585.6,462.4 600.5,457.3 615.4,454.5 630.3,454.2 645.1,453.4 660.0,450.2 674.9,449.5 689.8,448.8 704.7,446.2 719.6,447.5 734.5,434.1 749.4,425.2 764.2,434.0 779.2,448.3 794.1,448.8 808.9,439.2 823.8,437.7 838.7,437.9 853.6,436.3 868.4,434.1 883.3,431.3 898.2,427.6 913.1,423.6 928.0,424.1"/>
+<circle cx="94.5" cy="419.2" r="2.3" fill="#174b79"><title>6.6 s · Draw calls 600.072</title></circle>
+<circle cx="109.3" cy="421.0" r="2.3" fill="#174b79"><title>11.6 s · Draw calls 586.126</title></circle>
+<circle cx="124.2" cy="422.9" r="2.3" fill="#174b79"><title>16.6 s · Draw calls 570.923</title></circle>
+<circle cx="139.1" cy="431.9" r="2.3" fill="#174b79"><title>21.6 s · Draw calls 499.443</title></circle>
+<circle cx="154.0" cy="436.7" r="2.3" fill="#174b79"><title>26.6 s · Draw calls 461.519</title></circle>
+<circle cx="168.8" cy="441.6" r="2.3" fill="#174b79"><title>31.6 s · Draw calls 423.293</title></circle>
+<circle cx="183.7" cy="446.3" r="2.3" fill="#174b79"><title>36.6 s · Draw calls 385.413</title></circle>
+<circle cx="198.5" cy="448.7" r="2.3" fill="#174b79"><title>41.6 s · Draw calls 366.896</title></circle>
+<circle cx="213.4" cy="452.9" r="2.3" fill="#174b79"><title>46.7 s · Draw calls 333.622</title></circle>
+<circle cx="228.3" cy="455.8" r="2.3" fill="#174b79"><title>51.7 s · Draw calls 310.697</title></circle>
+<circle cx="243.2" cy="454.6" r="2.3" fill="#174b79"><title>56.7 s · Draw calls 320.234</title></circle>
+<circle cx="258.1" cy="455.2" r="2.3" fill="#174b79"><title>61.7 s · Draw calls 315.484</title></circle>
+<circle cx="273.0" cy="450.9" r="2.3" fill="#174b79"><title>66.8 s · Draw calls 349.589</title></circle>
+<circle cx="287.9" cy="437.8" r="2.3" fill="#174b79"><title>71.8 s · Draw calls 453.291</title></circle>
+<circle cx="302.7" cy="428.4" r="2.3" fill="#174b79"><title>76.8 s · Draw calls 527.663</title></circle>
+<circle cx="317.6" cy="424.8" r="2.3" fill="#174b79"><title>81.8 s · Draw calls 555.647</title></circle>
+<circle cx="332.5" cy="420.8" r="2.3" fill="#174b79"><title>86.8 s · Draw calls 588.097</title></circle>
+<circle cx="347.4" cy="441.7" r="2.3" fill="#174b79"><title>91.8 s · Draw calls 421.842</title></circle>
+<circle cx="362.3" cy="447.3" r="2.3" fill="#174b79"><title>96.9 s · Draw calls 377.765</title></circle>
+<circle cx="377.2" cy="436.5" r="2.3" fill="#174b79"><title>101.9 s · Draw calls 463.041</title></circle>
+<circle cx="392.1" cy="422.6" r="2.3" fill="#174b79"><title>106.9 s · Draw calls 573.703</title></circle>
+<circle cx="407.0" cy="429.8" r="2.3" fill="#174b79"><title>111.9 s · Draw calls 516.53</title></circle>
+<circle cx="421.9" cy="438.1" r="2.3" fill="#174b79"><title>117.0 s · Draw calls 450.626</title></circle>
+<circle cx="436.8" cy="441.9" r="2.3" fill="#174b79"><title>122.0 s · Draw calls 420.312</title></circle>
+<circle cx="451.7" cy="446.3" r="2.3" fill="#174b79"><title>127.0 s · Draw calls 386.074</title></circle>
+<circle cx="466.6" cy="444.4" r="2.3" fill="#174b79"><title>132.0 s · Draw calls 400.398</title></circle>
+<circle cx="481.5" cy="444.1" r="2.3" fill="#174b79"><title>137.1 s · Draw calls 403.48</title></circle>
+<circle cx="496.4" cy="442.3" r="2.3" fill="#174b79"><title>142.1 s · Draw calls 417.059</title></circle>
+<circle cx="511.3" cy="445.7" r="2.3" fill="#174b79"><title>147.1 s · Draw calls 390.877</title></circle>
+<circle cx="526.2" cy="460.2" r="2.3" fill="#174b79"><title>152.1 s · Draw calls 275.714</title></circle>
+<circle cx="541.0" cy="466.1" r="2.3" fill="#174b79"><title>157.1 s · Draw calls 229.272</title></circle>
+<circle cx="555.9" cy="468.1" r="2.3" fill="#174b79"><title>162.1 s · Draw calls 212.9</title></circle>
+<circle cx="570.7" cy="463.4" r="2.3" fill="#174b79"><title>167.2 s · Draw calls 250.503</title></circle>
+<circle cx="585.6" cy="462.4" r="2.3" fill="#174b79"><title>172.2 s · Draw calls 258.147</title></circle>
+<circle cx="600.5" cy="457.3" r="2.3" fill="#174b79"><title>177.2 s · Draw calls 298.805</title></circle>
+<circle cx="615.4" cy="454.5" r="2.3" fill="#174b79"><title>182.2 s · Draw calls 321.134</title></circle>
+<circle cx="630.3" cy="454.2" r="2.3" fill="#174b79"><title>187.2 s · Draw calls 323.503</title></circle>
+<circle cx="645.1" cy="453.4" r="2.3" fill="#174b79"><title>192.2 s · Draw calls 329.139</title></circle>
+<circle cx="660.0" cy="450.2" r="2.3" fill="#174b79"><title>197.3 s · Draw calls 354.478</title></circle>
+<circle cx="674.9" cy="449.5" r="2.3" fill="#174b79"><title>202.3 s · Draw calls 360.399</title></circle>
+<circle cx="689.8" cy="448.8" r="2.3" fill="#174b79"><title>207.3 s · Draw calls 366.302</title></circle>
+<circle cx="704.7" cy="446.2" r="2.3" fill="#174b79"><title>212.3 s · Draw calls 386.8</title></circle>
+<circle cx="719.6" cy="447.5" r="2.3" fill="#174b79"><title>217.3 s · Draw calls 376.273</title></circle>
+<circle cx="734.5" cy="434.1" r="2.3" fill="#174b79"><title>222.4 s · Draw calls 482.047</title></circle>
+<circle cx="749.4" cy="425.2" r="2.3" fill="#174b79"><title>227.4 s · Draw calls 552.806</title></circle>
+<circle cx="764.2" cy="434.0" r="2.3" fill="#174b79"><title>232.4 s · Draw calls 483.263</title></circle>
+<circle cx="779.2" cy="448.3" r="2.3" fill="#174b79"><title>237.4 s · Draw calls 369.899</title></circle>
+<circle cx="794.1" cy="448.8" r="2.3" fill="#174b79"><title>242.5 s · Draw calls 366.216</title></circle>
+<circle cx="808.9" cy="439.2" r="2.3" fill="#174b79"><title>247.5 s · Draw calls 441.926</title></circle>
+<circle cx="823.8" cy="437.7" r="2.3" fill="#174b79"><title>252.5 s · Draw calls 453.987</title></circle>
+<circle cx="838.7" cy="437.9" r="2.3" fill="#174b79"><title>257.5 s · Draw calls 452.091</title></circle>
+<circle cx="853.6" cy="436.3" r="2.3" fill="#174b79"><title>262.5 s · Draw calls 464.774</title></circle>
+<circle cx="868.4" cy="434.1" r="2.3" fill="#174b79"><title>267.5 s · Draw calls 482.3</title></circle>
+<circle cx="883.3" cy="431.3" r="2.3" fill="#174b79"><title>272.5 s · Draw calls 504.472</title></circle>
+<circle cx="898.2" cy="427.6" r="2.3" fill="#174b79"><title>277.6 s · Draw calls 533.728</title></circle>
+<circle cx="913.1" cy="423.6" r="2.3" fill="#174b79"><title>282.6 s · Draw calls 565.738</title></circle>
+<circle cx="928.0" cy="424.1" r="2.3" fill="#174b79"><title>287.6 s · Draw calls 561.602</title></circle>
+<polyline fill="none" stroke="#008768" stroke-width="2.8" stroke-linejoin="round" points="94.5,447.8 109.3,449.6 124.2,450.3 139.1,453.0 154.0,456.9 168.8,461.1 183.7,463.5 198.5,466.0 213.4,469.0 228.3,469.7 243.2,470.4 258.1,470.6 273.0,467.2 287.9,452.9 302.7,439.6 317.6,435.6 332.5,434.3 347.4,461.5 362.3,466.8 377.2,458.2 392.1,451.4 407.0,455.7 421.9,460.1 436.8,463.2 451.7,466.4 466.6,465.3 481.5,464.1 496.4,464.7 511.3,466.2 526.2,475.0 541.0,478.3 555.9,479.2 570.7,476.5 585.6,476.0 600.5,472.6 615.4,470.0 630.3,470.4 645.1,468.5 660.0,466.2 674.9,465.3 689.8,464.0 704.7,466.2 719.6,466.7 734.5,454.6 749.4,449.2 764.2,457.4 779.2,465.7 794.1,466.4 808.9,460.5 823.8,458.3 838.7,457.3 853.6,455.7 868.4,454.5 883.3,452.7 898.2,452.2 913.1,449.4 928.0,448.6"/>
+<circle cx="94.5" cy="447.8" r="2.3" fill="#008768"><title>6.6 s · Face selection 373.502</title></circle>
+<circle cx="109.3" cy="449.6" r="2.3" fill="#008768"><title>11.6 s · Face selection 359.351</title></circle>
+<circle cx="124.2" cy="450.3" r="2.3" fill="#008768"><title>16.6 s · Face selection 354.217</title></circle>
+<circle cx="139.1" cy="453.0" r="2.3" fill="#008768"><title>21.6 s · Face selection 332.644</title></circle>
+<circle cx="154.0" cy="456.9" r="2.3" fill="#008768"><title>26.6 s · Face selection 301.957</title></circle>
+<circle cx="168.8" cy="461.1" r="2.3" fill="#008768"><title>31.6 s · Face selection 268.666</title></circle>
+<circle cx="183.7" cy="463.5" r="2.3" fill="#008768"><title>36.6 s · Face selection 249.304</title></circle>
+<circle cx="198.5" cy="466.0" r="2.3" fill="#008768"><title>41.6 s · Face selection 229.665</title></circle>
+<circle cx="213.4" cy="469.0" r="2.3" fill="#008768"><title>46.7 s · Face selection 205.593</title></circle>
+<circle cx="228.3" cy="469.7" r="2.3" fill="#008768"><title>51.7 s · Face selection 200.195</title></circle>
+<circle cx="243.2" cy="470.4" r="2.3" fill="#008768"><title>56.7 s · Face selection 194.498</title></circle>
+<circle cx="258.1" cy="470.6" r="2.3" fill="#008768"><title>61.7 s · Face selection 193.034</title></circle>
+<circle cx="273.0" cy="467.2" r="2.3" fill="#008768"><title>66.8 s · Face selection 220.266</title></circle>
+<circle cx="287.9" cy="452.9" r="2.3" fill="#008768"><title>71.8 s · Face selection 333.46</title></circle>
+<circle cx="302.7" cy="439.6" r="2.3" fill="#008768"><title>76.8 s · Face selection 438.905</title></circle>
+<circle cx="317.6" cy="435.6" r="2.3" fill="#008768"><title>81.8 s · Face selection 470.742</title></circle>
+<circle cx="332.5" cy="434.3" r="2.3" fill="#008768"><title>86.8 s · Face selection 480.578</title></circle>
+<circle cx="347.4" cy="461.5" r="2.3" fill="#008768"><title>91.8 s · Face selection 265.333</title></circle>
+<circle cx="362.3" cy="466.8" r="2.3" fill="#008768"><title>96.9 s · Face selection 223.54</title></circle>
+<circle cx="377.2" cy="458.2" r="2.3" fill="#008768"><title>101.9 s · Face selection 291.47</title></circle>
+<circle cx="392.1" cy="451.4" r="2.3" fill="#008768"><title>106.9 s · Face selection 345.516</title></circle>
+<circle cx="407.0" cy="455.7" r="2.3" fill="#008768"><title>111.9 s · Face selection 311.407</title></circle>
+<circle cx="421.9" cy="460.1" r="2.3" fill="#008768"><title>117.0 s · Face selection 276.581</title></circle>
+<circle cx="436.8" cy="463.2" r="2.3" fill="#008768"><title>122.0 s · Face selection 251.61</title></circle>
+<circle cx="451.7" cy="466.4" r="2.3" fill="#008768"><title>127.0 s · Face selection 226.446</title></circle>
+<circle cx="466.6" cy="465.3" r="2.3" fill="#008768"><title>132.0 s · Face selection 235.137</title></circle>
+<circle cx="481.5" cy="464.1" r="2.3" fill="#008768"><title>137.1 s · Face selection 245.026</title></circle>
+<circle cx="496.4" cy="464.7" r="2.3" fill="#008768"><title>142.1 s · Face selection 239.748</title></circle>
+<circle cx="511.3" cy="466.2" r="2.3" fill="#008768"><title>147.1 s · Face selection 228.139</title></circle>
+<circle cx="526.2" cy="475.0" r="2.3" fill="#008768"><title>152.1 s · Face selection 158.784</title></circle>
+<circle cx="541.0" cy="478.3" r="2.3" fill="#008768"><title>157.1 s · Face selection 132.544</title></circle>
+<circle cx="555.9" cy="479.2" r="2.3" fill="#008768"><title>162.1 s · Face selection 125.403</title></circle>
+<circle cx="570.7" cy="476.5" r="2.3" fill="#008768"><title>167.2 s · Face selection 146.478</title></circle>
+<circle cx="585.6" cy="476.0" r="2.3" fill="#008768"><title>172.2 s · Face selection 150.879</title></circle>
+<circle cx="600.5" cy="472.6" r="2.3" fill="#008768"><title>177.2 s · Face selection 177.419</title></circle>
+<circle cx="615.4" cy="470.0" r="2.3" fill="#008768"><title>182.2 s · Face selection 197.994</title></circle>
+<circle cx="630.3" cy="470.4" r="2.3" fill="#008768"><title>187.2 s · Face selection 194.909</title></circle>
+<circle cx="645.1" cy="468.5" r="2.3" fill="#008768"><title>192.2 s · Face selection 210.243</title></circle>
+<circle cx="660.0" cy="466.2" r="2.3" fill="#008768"><title>197.3 s · Face selection 228.441</title></circle>
+<circle cx="674.9" cy="465.3" r="2.3" fill="#008768"><title>202.3 s · Face selection 234.852</title></circle>
+<circle cx="689.8" cy="464.0" r="2.3" fill="#008768"><title>207.3 s · Face selection 245.445</title></circle>
+<circle cx="704.7" cy="466.2" r="2.3" fill="#008768"><title>212.3 s · Face selection 227.877</title></circle>
+<circle cx="719.6" cy="466.7" r="2.3" fill="#008768"><title>217.3 s · Face selection 224.457</title></circle>
+<circle cx="734.5" cy="454.6" r="2.3" fill="#008768"><title>222.4 s · Face selection 319.918</title></circle>
+<circle cx="749.4" cy="449.2" r="2.3" fill="#008768"><title>227.4 s · Face selection 362.406</title></circle>
+<circle cx="764.2" cy="457.4" r="2.3" fill="#008768"><title>232.4 s · Face selection 297.828</title></circle>
+<circle cx="779.2" cy="465.7" r="2.3" fill="#008768"><title>237.4 s · Face selection 232.421</title></circle>
+<circle cx="794.1" cy="466.4" r="2.3" fill="#008768"><title>242.5 s · Face selection 226.665</title></circle>
+<circle cx="808.9" cy="460.5" r="2.3" fill="#008768"><title>247.5 s · Face selection 273.028</title></circle>
+<circle cx="823.8" cy="458.3" r="2.3" fill="#008768"><title>252.5 s · Face selection 290.68</title></circle>
+<circle cx="838.7" cy="457.3" r="2.3" fill="#008768"><title>257.5 s · Face selection 298.218</title></circle>
+<circle cx="853.6" cy="455.7" r="2.3" fill="#008768"><title>262.5 s · Face selection 311.199</title></circle>
+<circle cx="868.4" cy="454.5" r="2.3" fill="#008768"><title>267.5 s · Face selection 320.995</title></circle>
+<circle cx="883.3" cy="452.7" r="2.3" fill="#008768"><title>272.5 s · Face selection 334.857</title></circle>
+<circle cx="898.2" cy="452.2" r="2.3" fill="#008768"><title>277.6 s · Face selection 339.064</title></circle>
+<circle cx="913.1" cy="449.4" r="2.3" fill="#008768"><title>282.6 s · Face selection 361.259</title></circle>
+<circle cx="928.0" cy="448.6" r="2.3" fill="#008768"><title>287.6 s · Face selection 367.75</title></circle>
+<polyline fill="none" stroke="#974f12" stroke-width="2.8" stroke-linejoin="round" points="94.5,478.2 109.3,478.8 124.2,479.1 139.1,480.1 154.0,481.4 168.8,483.2 183.7,484.1 198.5,484.9 213.4,486.2 228.3,486.4 243.2,486.7 258.1,486.7 273.0,485.5 287.9,481.4 302.7,477.1 317.6,475.5 332.5,474.6 347.4,483.4 362.3,485.3 377.2,482.1 392.1,479.4 407.0,480.9 421.9,482.6 436.8,483.8 451.7,485.1 466.6,484.7 481.5,484.2 496.4,484.4 511.3,485.0 526.2,488.4 541.0,489.8 555.9,490.0 570.7,488.8 585.6,488.6 600.5,487.3 615.4,486.6 630.3,486.5 645.1,485.7 660.0,485.1 674.9,484.8 689.8,484.4 704.7,485.1 719.6,485.3 734.5,481.1 749.4,479.0 764.2,482.0 779.2,485.0 794.1,485.2 808.9,483.1 823.8,481.9 838.7,481.9 853.6,481.3 868.4,480.8 883.3,480.0 898.2,479.8 913.1,478.6 928.0,478.4"/>
+<circle cx="94.5" cy="478.2" r="2.3" fill="#974f12"><title>6.6 s · Build indices 133.235</title></circle>
+<circle cx="109.3" cy="478.8" r="2.3" fill="#974f12"><title>11.6 s · Build indices 128.616</title></circle>
+<circle cx="124.2" cy="479.1" r="2.3" fill="#974f12"><title>16.6 s · Build indices 126.31</title></circle>
+<circle cx="139.1" cy="480.1" r="2.3" fill="#974f12"><title>21.6 s · Build indices 117.76</title></circle>
+<circle cx="154.0" cy="481.4" r="2.3" fill="#974f12"><title>26.6 s · Build indices 108.103</title></circle>
+<circle cx="168.8" cy="483.2" r="2.3" fill="#974f12"><title>31.6 s · Build indices 93.837</title></circle>
+<circle cx="183.7" cy="484.1" r="2.3" fill="#974f12"><title>36.6 s · Build indices 86.533</title></circle>
+<circle cx="198.5" cy="484.9" r="2.3" fill="#974f12"><title>41.6 s · Build indices 79.813</title></circle>
+<circle cx="213.4" cy="486.2" r="2.3" fill="#974f12"><title>46.7 s · Build indices 69.735</title></circle>
+<circle cx="228.3" cy="486.4" r="2.3" fill="#974f12"><title>51.7 s · Build indices 67.856</title></circle>
+<circle cx="243.2" cy="486.7" r="2.3" fill="#974f12"><title>56.7 s · Build indices 65.944</title></circle>
+<circle cx="258.1" cy="486.7" r="2.3" fill="#974f12"><title>61.7 s · Build indices 65.851</title></circle>
+<circle cx="273.0" cy="485.5" r="2.3" fill="#974f12"><title>66.8 s · Build indices 75.499</title></circle>
+<circle cx="287.9" cy="481.4" r="2.3" fill="#974f12"><title>71.8 s · Build indices 107.989</title></circle>
+<circle cx="302.7" cy="477.1" r="2.3" fill="#974f12"><title>76.8 s · Build indices 141.978</title></circle>
+<circle cx="317.6" cy="475.5" r="2.3" fill="#974f12"><title>81.8 s · Build indices 154.538</title></circle>
+<circle cx="332.5" cy="474.6" r="2.3" fill="#974f12"><title>86.8 s · Build indices 161.534</title></circle>
+<circle cx="347.4" cy="483.4" r="2.3" fill="#974f12"><title>91.8 s · Build indices 92.231</title></circle>
+<circle cx="362.3" cy="485.3" r="2.3" fill="#974f12"><title>96.9 s · Build indices 76.826</title></circle>
+<circle cx="377.2" cy="482.1" r="2.3" fill="#974f12"><title>101.9 s · Build indices 102.474</title></circle>
+<circle cx="392.1" cy="479.4" r="2.3" fill="#974f12"><title>106.9 s · Build indices 123.462</title></circle>
+<circle cx="407.0" cy="480.9" r="2.3" fill="#974f12"><title>111.9 s · Build indices 111.357</title></circle>
+<circle cx="421.9" cy="482.6" r="2.3" fill="#974f12"><title>117.0 s · Build indices 97.9</title></circle>
+<circle cx="436.8" cy="483.8" r="2.3" fill="#974f12"><title>122.0 s · Build indices 88.347</title></circle>
+<circle cx="451.7" cy="485.1" r="2.3" fill="#974f12"><title>127.0 s · Build indices 78.132</title></circle>
+<circle cx="466.6" cy="484.7" r="2.3" fill="#974f12"><title>132.0 s · Build indices 81.709</title></circle>
+<circle cx="481.5" cy="484.2" r="2.3" fill="#974f12"><title>137.1 s · Build indices 85.515</title></circle>
+<circle cx="496.4" cy="484.4" r="2.3" fill="#974f12"><title>142.1 s · Build indices 84.222</title></circle>
+<circle cx="511.3" cy="485.0" r="2.3" fill="#974f12"><title>147.1 s · Build indices 79.168</title></circle>
+<circle cx="526.2" cy="488.4" r="2.3" fill="#974f12"><title>152.1 s · Build indices 52.23</title></circle>
+<circle cx="541.0" cy="489.8" r="2.3" fill="#974f12"><title>157.1 s · Build indices 41.483</title></circle>
+<circle cx="555.9" cy="490.0" r="2.3" fill="#974f12"><title>162.1 s · Build indices 39.95</title></circle>
+<circle cx="570.7" cy="488.8" r="2.3" fill="#974f12"><title>167.2 s · Build indices 49.108</title></circle>
+<circle cx="585.6" cy="488.6" r="2.3" fill="#974f12"><title>172.2 s · Build indices 50.881</title></circle>
+<circle cx="600.5" cy="487.3" r="2.3" fill="#974f12"><title>177.2 s · Build indices 60.609</title></circle>
+<circle cx="615.4" cy="486.6" r="2.3" fill="#974f12"><title>182.2 s · Build indices 66.164</title></circle>
+<circle cx="630.3" cy="486.5" r="2.3" fill="#974f12"><title>187.2 s · Build indices 66.996</title></circle>
+<circle cx="645.1" cy="485.7" r="2.3" fill="#974f12"><title>192.2 s · Build indices 73.42</title></circle>
+<circle cx="660.0" cy="485.1" r="2.3" fill="#974f12"><title>197.3 s · Build indices 78.625</title></circle>
+<circle cx="674.9" cy="484.8" r="2.3" fill="#974f12"><title>202.3 s · Build indices 81.172</title></circle>
+<circle cx="689.8" cy="484.4" r="2.3" fill="#974f12"><title>207.3 s · Build indices 84.351</title></circle>
+<circle cx="704.7" cy="485.1" r="2.3" fill="#974f12"><title>212.3 s · Build indices 78.468</title></circle>
+<circle cx="719.6" cy="485.3" r="2.3" fill="#974f12"><title>217.3 s · Build indices 76.989</title></circle>
+<circle cx="734.5" cy="481.1" r="2.3" fill="#974f12"><title>222.4 s · Build indices 110.443</title></circle>
+<circle cx="749.4" cy="479.0" r="2.3" fill="#974f12"><title>227.4 s · Build indices 127.001</title></circle>
+<circle cx="764.2" cy="482.0" r="2.3" fill="#974f12"><title>232.4 s · Build indices 103.082</title></circle>
+<circle cx="779.2" cy="485.0" r="2.3" fill="#974f12"><title>237.4 s · Build indices 78.821</title></circle>
+<circle cx="794.1" cy="485.2" r="2.3" fill="#974f12"><title>242.5 s · Build indices 77.31</title></circle>
+<circle cx="808.9" cy="483.1" r="2.3" fill="#974f12"><title>247.5 s · Build indices 94.633</title></circle>
+<circle cx="823.8" cy="481.9" r="2.3" fill="#974f12"><title>252.5 s · Build indices 103.405</title></circle>
+<circle cx="838.7" cy="481.9" r="2.3" fill="#974f12"><title>257.5 s · Build indices 103.82</title></circle>
+<circle cx="853.6" cy="481.3" r="2.3" fill="#974f12"><title>262.5 s · Build indices 108.824</title></circle>
+<circle cx="868.4" cy="480.8" r="2.3" fill="#974f12"><title>267.5 s · Build indices 112.098</title></circle>
+<circle cx="883.3" cy="480.0" r="2.3" fill="#974f12"><title>272.5 s · Build indices 118.454</title></circle>
+<circle cx="898.2" cy="479.8" r="2.3" fill="#974f12"><title>277.6 s · Build indices 120.114</title></circle>
+<circle cx="913.1" cy="478.6" r="2.3" fill="#974f12"><title>282.6 s · Build indices 129.511</title></circle>
+<circle cx="928.0" cy="478.4" r="2.3" fill="#974f12"><title>287.6 s · Build indices 131.47</title></circle>
+<polyline fill="none" stroke="#8964a8" stroke-width="2.8" stroke-linejoin="round" points="94.5,479.5 109.3,480.0 124.2,480.2 139.1,482.5 154.0,483.5 168.8,484.7 183.7,485.9 198.5,486.4 213.4,487.0 228.3,487.4 243.2,487.2 258.1,487.2 273.0,486.2 287.9,483.1 302.7,481.2 317.6,480.2 332.5,479.3 347.4,484.3 362.3,485.5 377.2,483.2 392.1,480.0 407.0,481.5 421.9,483.7 436.8,484.1 451.7,485.3 466.6,484.7 481.5,484.7 496.4,484.3 511.3,485.0 526.2,488.0 541.0,489.5 555.9,490.1 570.7,488.8 585.6,488.5 600.5,487.2 615.4,486.8 630.3,486.7 645.1,486.6 660.0,485.7 674.9,485.6 689.8,485.4 704.7,485.2 719.6,485.8 734.5,483.0 749.4,480.9 764.2,482.6 779.2,485.5 794.1,485.5 808.9,483.7 823.8,483.4 838.7,483.7 853.6,483.5 868.4,482.9 883.3,482.2 898.2,481.4 913.1,480.3 928.0,480.5"/>
+<circle cx="94.5" cy="479.5" r="2.3" fill="#8964a8"><title>6.6 s · Upload indices 122.704</title></circle>
+<circle cx="109.3" cy="480.0" r="2.3" fill="#8964a8"><title>11.6 s · Upload indices 118.97</title></circle>
+<circle cx="124.2" cy="480.2" r="2.3" fill="#8964a8"><title>16.6 s · Upload indices 117.508</title></circle>
+<circle cx="139.1" cy="482.5" r="2.3" fill="#8964a8"><title>21.6 s · Upload indices 99.237</title></circle>
+<circle cx="154.0" cy="483.5" r="2.3" fill="#8964a8"><title>26.6 s · Upload indices 91.281</title></circle>
+<circle cx="168.8" cy="484.7" r="2.3" fill="#8964a8"><title>31.6 s · Upload indices 81.432</title></circle>
+<circle cx="183.7" cy="485.9" r="2.3" fill="#8964a8"><title>36.6 s · Upload indices 71.991</title></circle>
+<circle cx="198.5" cy="486.4" r="2.3" fill="#8964a8"><title>41.6 s · Upload indices 68.259</title></circle>
+<circle cx="213.4" cy="487.0" r="2.3" fill="#8964a8"><title>46.7 s · Upload indices 63.24</title></circle>
+<circle cx="228.3" cy="487.4" r="2.3" fill="#8964a8"><title>51.7 s · Upload indices 60.356</title></circle>
+<circle cx="243.2" cy="487.2" r="2.3" fill="#8964a8"><title>56.7 s · Upload indices 62.165</title></circle>
+<circle cx="258.1" cy="487.2" r="2.3" fill="#8964a8"><title>61.7 s · Upload indices 61.609</title></circle>
+<circle cx="273.0" cy="486.2" r="2.3" fill="#8964a8"><title>66.8 s · Upload indices 69.613</title></circle>
+<circle cx="287.9" cy="483.1" r="2.3" fill="#8964a8"><title>71.8 s · Upload indices 94.649</title></circle>
+<circle cx="302.7" cy="481.2" r="2.3" fill="#8964a8"><title>76.8 s · Upload indices 109.66</title></circle>
+<circle cx="317.6" cy="480.2" r="2.3" fill="#8964a8"><title>81.8 s · Upload indices 117.167</title></circle>
+<circle cx="332.5" cy="479.3" r="2.3" fill="#8964a8"><title>86.8 s · Upload indices 124.461</title></circle>
+<circle cx="347.4" cy="484.3" r="2.3" fill="#8964a8"><title>91.8 s · Upload indices 84.427</title></circle>
+<circle cx="362.3" cy="485.5" r="2.3" fill="#8964a8"><title>96.9 s · Upload indices 74.893</title></circle>
+<circle cx="377.2" cy="483.2" r="2.3" fill="#8964a8"><title>101.9 s · Upload indices 93.319</title></circle>
+<circle cx="392.1" cy="480.0" r="2.3" fill="#8964a8"><title>106.9 s · Upload indices 118.486</title></circle>
+<circle cx="407.0" cy="481.5" r="2.3" fill="#8964a8"><title>111.9 s · Upload indices 106.539</title></circle>
+<circle cx="421.9" cy="483.7" r="2.3" fill="#8964a8"><title>117.0 s · Upload indices 89.451</title></circle>
+<circle cx="436.8" cy="484.1" r="2.3" fill="#8964a8"><title>122.0 s · Upload indices 86.332</title></circle>
+<circle cx="451.7" cy="485.3" r="2.3" fill="#8964a8"><title>127.0 s · Upload indices 76.883</title></circle>
+<circle cx="466.6" cy="484.7" r="2.3" fill="#8964a8"><title>132.0 s · Upload indices 81.829</title></circle>
+<circle cx="481.5" cy="484.7" r="2.3" fill="#8964a8"><title>137.1 s · Upload indices 81.277</title></circle>
+<circle cx="496.4" cy="484.3" r="2.3" fill="#8964a8"><title>142.1 s · Upload indices 85.025</title></circle>
+<circle cx="511.3" cy="485.0" r="2.3" fill="#8964a8"><title>147.1 s · Upload indices 79.057</title></circle>
+<circle cx="526.2" cy="488.0" r="2.3" fill="#8964a8"><title>152.1 s · Upload indices 55.448</title></circle>
+<circle cx="541.0" cy="489.5" r="2.3" fill="#8964a8"><title>157.1 s · Upload indices 43.21</title></circle>
+<circle cx="555.9" cy="490.1" r="2.3" fill="#8964a8"><title>162.1 s · Upload indices 38.517</title></circle>
+<circle cx="570.7" cy="488.8" r="2.3" fill="#8964a8"><title>167.2 s · Upload indices 49.283</title></circle>
+<circle cx="585.6" cy="488.5" r="2.3" fill="#8964a8"><title>172.2 s · Upload indices 51.133</title></circle>
+<circle cx="600.5" cy="487.2" r="2.3" fill="#8964a8"><title>177.2 s · Upload indices 61.478</title></circle>
+<circle cx="615.4" cy="486.8" r="2.3" fill="#8964a8"><title>182.2 s · Upload indices 65.02</title></circle>
+<circle cx="630.3" cy="486.7" r="2.3" fill="#8964a8"><title>187.2 s · Upload indices 65.545</title></circle>
+<circle cx="645.1" cy="486.6" r="2.3" fill="#8964a8"><title>192.2 s · Upload indices 66.625</title></circle>
+<circle cx="660.0" cy="485.7" r="2.3" fill="#8964a8"><title>197.3 s · Upload indices 73.55</title></circle>
+<circle cx="674.9" cy="485.6" r="2.3" fill="#8964a8"><title>202.3 s · Upload indices 74.739</title></circle>
+<circle cx="689.8" cy="485.4" r="2.3" fill="#8964a8"><title>207.3 s · Upload indices 76.358</title></circle>
+<circle cx="704.7" cy="485.2" r="2.3" fill="#8964a8"><title>212.3 s · Upload indices 77.702</title></circle>
+<circle cx="719.6" cy="485.8" r="2.3" fill="#8964a8"><title>217.3 s · Upload indices 72.861</title></circle>
+<circle cx="734.5" cy="483.0" r="2.3" fill="#8964a8"><title>222.4 s · Upload indices 95.33</title></circle>
+<circle cx="749.4" cy="480.9" r="2.3" fill="#8964a8"><title>227.4 s · Upload indices 111.419</title></circle>
+<circle cx="764.2" cy="482.6" r="2.3" fill="#8964a8"><title>232.4 s · Upload indices 98.484</title></circle>
+<circle cx="779.2" cy="485.5" r="2.3" fill="#8964a8"><title>237.4 s · Upload indices 75.31</title></circle>
+<circle cx="794.1" cy="485.5" r="2.3" fill="#8964a8"><title>242.5 s · Upload indices 75.616</title></circle>
+<circle cx="808.9" cy="483.7" r="2.3" fill="#8964a8"><title>247.5 s · Upload indices 89.666</title></circle>
+<circle cx="823.8" cy="483.4" r="2.3" fill="#8964a8"><title>252.5 s · Upload indices 91.702</title></circle>
+<circle cx="838.7" cy="483.7" r="2.3" fill="#8964a8"><title>257.5 s · Upload indices 89.813</title></circle>
+<circle cx="853.6" cy="483.5" r="2.3" fill="#8964a8"><title>262.5 s · Upload indices 91.465</title></circle>
+<circle cx="868.4" cy="482.9" r="2.3" fill="#8964a8"><title>267.5 s · Upload indices 95.902</title></circle>
+<circle cx="883.3" cy="482.2" r="2.3" fill="#8964a8"><title>272.5 s · Upload indices 101.772</title></circle>
+<circle cx="898.2" cy="481.4" r="2.3" fill="#8964a8"><title>277.6 s · Upload indices 107.765</title></circle>
+<circle cx="913.1" cy="480.3" r="2.3" fill="#8964a8"><title>282.6 s · Upload indices 116.243</title></circle>
+<circle cx="928.0" cy="480.5" r="2.3" fill="#8964a8"><title>287.6 s · Upload indices 115.083</title></circle>
+<text x="22" y="550" font-size="14">CPU in normalized scanlines at 60 Hz and 1,125 scanlines per refresh · dashed targets at 30 FPS and 2,250 scanlines</text>
+</g></svg>

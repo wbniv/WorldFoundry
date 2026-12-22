@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/bfd499488) | Plan Walden Pond clock with landscape studies and interactive sightline tests |
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/f7669f68d) | Index the Signal Cathedral native screensaver plan |
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/cf0fa1483) | Cull and batch static meshes and default Chromecast Auto scenes to 800 × 450 |
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/81da14752) | Plan build-time static mesh partitioning for local lighting |
@@ -176,6 +177,10 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+bfd499488	author	Will Norris
+bfd499488	added	1
+bfd499488	deleted	0
+bfd499488	files	1
 f7669f68d	author	Will Norris
 f7669f68d	added	1
 f7669f68d	deleted	0

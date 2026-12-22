@@ -1,0 +1,100 @@
+{
+  "render": {
+    "apk": "459239b4119ed87d706bc43e24934b1e85b8c3c6ee9db07ac129c4a16db1b46e",
+    "args": [
+      "--vram-slot-width=2048",
+      "--vram-slot-height=1024",
+      "--render-profile",
+      "--scene-size=800x450,800x450"
+    ],
+    "digest": {
+      "lib/arm64-v8a/libwf_dream.so": "94d6a69ea4c82b9a79a1bc0b1bd4a9ab7ff7ca7bbaf941ec1d8f27c0b63d954c",
+      "lib/armeabi-v7a/libwf_dream.so": "ac4ff4a575cc0b2413b1128339772f6277c305ac7c6595dc0c14e9a4dc69fe56",
+      "assets/cd.iff": "4732924bcec53b4a1080fbf25df51bd1d3232e662237e522ddf2842a30f6bbf3"
+    }
+  },
+  "pacing": {
+    "apk": "4a5bfd9e2b9a34bfc0652c81993b285a9440ca02f16e6028d9df45a811a680bf",
+    "args": [
+      "--vram-slot-width=2048",
+      "--vram-slot-height=1024",
+      "--pacing-profile",
+      "--scene-size=800x450,800x450"
+    ],
+    "digest": {
+      "lib/arm64-v8a/libwf_dream.so": "94d6a69ea4c82b9a79a1bc0b1bd4a9ab7ff7ca7bbaf941ec1d8f27c0b63d954c",
+      "lib/armeabi-v7a/libwf_dream.so": "ac4ff4a575cc0b2413b1128339772f6277c305ac7c6595dc0c14e9a4dc69fe56",
+      "assets/cd.iff": "4732924bcec53b4a1080fbf25df51bd1d3232e662237e522ddf2842a30f6bbf3"
+    }
+  },
+  "garden-pacing": {
+    "apk": "8433974ebac205dc0da2780a920715b5d2fd285cfe9eae268c1f0a0a219c91c4",
+    "args": [
+      "--vram-slot-width=2048",
+      "--vram-slot-height=1024",
+      "--pacing-profile",
+      "--scene-size=800x450,800x450"
+    ],
+    "digest": {
+      "lib/arm64-v8a/libwf_dream.so": "94d6a69ea4c82b9a79a1bc0b1bd4a9ab7ff7ca7bbaf941ec1d8f27c0b63d954c",
+      "lib/armeabi-v7a/libwf_dream.so": "ac4ff4a575cc0b2413b1128339772f6277c305ac7c6595dc0c14e9a4dc69fe56",
+      "assets/cd.iff": "86649d7f603aa5b17f36fac1f5429662856887be9cc878277cf0040f8e08ebff"
+    }
+  },
+  "garden-render": {
+    "apk": "ea4a3b7fde6c2e330e588146873372021b85d03edf8f7f6e6bdb911f0a04110c",
+    "args": [
+      "--vram-slot-width=2048",
+      "--vram-slot-height=1024",
+      "--render-profile",
+      "--scene-size=800x450,800x450"
+    ],
+    "digest": {
+      "lib/arm64-v8a/libwf_dream.so": "94d6a69ea4c82b9a79a1bc0b1bd4a9ab7ff7ca7bbaf941ec1d8f27c0b63d954c",
+      "lib/armeabi-v7a/libwf_dream.so": "ac4ff4a575cc0b2413b1128339772f6277c305ac7c6595dc0c14e9a4dc69fe56",
+      "assets/cd.iff": "86649d7f603aa5b17f36fac1f5429662856887be9cc878277cf0040f8e08ebff"
+    }
+  },
+  "night-pacing": {
+    "apk": "91c552948688afcf62cf3b057ade33aefb4697a84c53cd525e54647dd65cf865",
+    "args": [
+      "--vram-slot-width=2048",
+      "--vram-slot-height=1024",
+      "--pacing-profile",
+      "--scene-size=800x450,800x450"
+    ],
+    "digest": {
+      "lib/arm64-v8a/libwf_dream.so": "94d6a69ea4c82b9a79a1bc0b1bd4a9ab7ff7ca7bbaf941ec1d8f27c0b63d954c",
+      "lib/armeabi-v7a/libwf_dream.so": "ac4ff4a575cc0b2413b1128339772f6277c305ac7c6595dc0c14e9a4dc69fe56",
+      "assets/cd.iff": "c0321f5a82dafa8b7c6dd4c9a5ddfa820b72943fc62c6b9724caf525cbb8560a"
+    }
+  },
+  "pair-frame": {
+    "apk": "631cd3a7382b2f6d5e1fc9fba848374cdd01732f6428fbfd95958cc724db6804",
+    "args": [
+      "--vram-slot-width=2048",
+      "--vram-slot-height=1024",
+      "--frame-profile",
+      "--scene-size=800x450,800x450"
+    ],
+    "digest": {
+      "lib/arm64-v8a/libwf_dream.so": "94d6a69ea4c82b9a79a1bc0b1bd4a9ab7ff7ca7bbaf941ec1d8f27c0b63d954c",
+      "lib/armeabi-v7a/libwf_dream.so": "ac4ff4a575cc0b2413b1128339772f6277c305ac7c6595dc0c14e9a4dc69fe56",
+      "assets/cd.iff": "e40ce4a8cff4dfaefe96171905bdfe8ee27d698c1fd7ec7d08749b32e99fb3b9"
+    }
+  },
+  "night-render": {
+    "apk": "dfb75c97ce72c0e601cda428d14b1e5baf2df03bd5563356b8853d9279335a15",
+    "args": [
+      "--vram-slot-width=2048",
+      "--vram-slot-height=1024",
+      "--render-profile",
+      "--scene-size=800x450,800x450"
+    ],
+    "digest": {
+      "lib/arm64-v8a/libwf_dream.so": "94d6a69ea4c82b9a79a1bc0b1bd4a9ab7ff7ca7bbaf941ec1d8f27c0b63d954c",
+      "lib/armeabi-v7a/libwf_dream.so": "ac4ff4a575cc0b2413b1128339772f6277c305ac7c6595dc0c14e9a4dc69fe56",
+      "assets/cd.iff": "c0321f5a82dafa8b7c6dd4c9a5ddfa820b72943fc62c6b9724caf525cbb8560a"
+    }
+  }
+}

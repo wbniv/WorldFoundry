@@ -1,0 +1,395 @@
+{
+  "frames": 1841,
+  "cpu": 2543.5,
+  "scene": 1749.5,
+  "update": 644.5,
+  "above_budget": 1447,
+  "job": "J-8cc1d8903f7d",
+  "profile_windows": [
+    {
+      "frames": 138,
+      "cpu": 2244.5,
+      "scene": 1376.6,
+      "update": 719.0,
+      "above_budget": 43,
+      "start_s": 3.671,
+      "end_s": 8.678,
+      "fps": 27.56,
+      "counts": {
+        "draws": 93.971,
+        "static-draws": 86.971,
+        "frustum-meshes": 327.381,
+        "batched-meshes": 11.813,
+        "static-cull-exact-faces": 38412.842,
+        "static-index-bytes": 143378.46,
+        "upload-bytes": 1524408.0
+      }
+    },
+    {
+      "frames": 139,
+      "cpu": 2221.2,
+      "scene": 1394.7,
+      "update": 679.8,
+      "above_budget": 41,
+      "start_s": 8.678,
+      "end_s": 13.678,
+      "fps": 27.8,
+      "counts": {
+        "draws": 96.807,
+        "static-draws": 89.807,
+        "frustum-meshes": 327.964,
+        "batched-meshes": 11.914,
+        "static-cull-exact-faces": 38809.779,
+        "static-index-bytes": 144631.114,
+        "upload-bytes": 1524408.0
+      }
+    },
+    {
+      "frames": 114,
+      "cpu": 2772.1,
+      "scene": 1958.2,
+      "update": 666.4,
+      "above_budget": 110,
+      "start_s": 13.678,
+      "end_s": 18.701,
+      "fps": 23.1,
+      "counts": {
+        "draws": 138.122,
+        "static-draws": 131.122,
+        "frustum-meshes": 204.983,
+        "batched-meshes": 108.835,
+        "static-cull-exact-faces": 73658.157,
+        "static-index-bytes": 254535.757,
+        "upload-bytes": 1524408.0
+      }
+    },
+    {
+      "frames": 122,
+      "cpu": 2550.1,
+      "scene": 1653.9,
+      "update": 750.5,
+      "above_budget": 121,
+      "start_s": 18.701,
+      "end_s": 23.735,
+      "fps": 24.43,
+      "counts": {
+        "draws": 124.114,
+        "static-draws": 117.114,
+        "frustum-meshes": 273.407,
+        "batched-meshes": 51.195,
+        "static-cull-exact-faces": 53997.146,
+        "static-index-bytes": 189058.488,
+        "upload-bytes": 1524408.0
+      }
+    },
+    {
+      "frames": 135,
+      "cpu": 2320.5,
+      "scene": 1419.4,
+      "update": 755.9,
+      "above_budget": 102,
+      "start_s": 23.735,
+      "end_s": 28.767,
+      "fps": 27.02,
+      "counts": {
+        "draws": 104.662,
+        "static-draws": 97.662,
+        "frustum-meshes": 306.044,
+        "batched-meshes": 27.882,
+        "static-cull-exact-faces": 41330.485,
+        "static-index-bytes": 140807.029,
+        "upload-bytes": 1524408.0
+      }
+    },
+    {
+      "frames": 139,
+      "cpu": 2242.8,
+      "scene": 1439.5,
+      "update": 661.8,
+      "above_budget": 59,
+      "start_s": 28.767,
+      "end_s": 33.794,
+      "fps": 27.85,
+      "counts": {
+        "draws": 107.086,
+        "static-draws": 100.086,
+        "frustum-meshes": 307.636,
+        "batched-meshes": 25.907,
+        "static-cull-exact-faces": 40744.286,
+        "static-index-bytes": 139994.7,
+        "upload-bytes": 1524408.0
+      }
+    },
+    {
+      "frames": 128,
+      "cpu": 2431.6,
+      "scene": 1643.6,
+      "update": 641.6,
+      "above_budget": 123,
+      "start_s": 33.794,
+      "end_s": 38.794,
+      "fps": 25.8,
+      "counts": {
+        "draws": 123.101,
+        "static-draws": 116.101,
+        "frustum-meshes": 281.729,
+        "batched-meshes": 41.891,
+        "static-cull-exact-faces": 53671.674,
+        "static-index-bytes": 197633.256,
+        "upload-bytes": 1524408.0
+      }
+    },
+    {
+      "frames": 123,
+      "cpu": 2530.3,
+      "scene": 1812.3,
+      "update": 562.6,
+      "above_budget": 123,
+      "start_s": 38.794,
+      "end_s": 43.824,
+      "fps": 24.65,
+      "counts": {
+        "draws": 120.161,
+        "static-draws": 113.161,
+        "frustum-meshes": 241.419,
+        "batched-meshes": 82.903,
+        "static-cull-exact-faces": 63774.831,
+        "static-index-bytes": 235202.565,
+        "upload-bytes": 1524408.0
+      }
+    },
+    {
+      "frames": 113,
+      "cpu": 2734.4,
+      "scene": 1925.0,
+      "update": 656.6,
+      "above_budget": 113,
+      "start_s": 43.824,
+      "end_s": 48.833,
+      "fps": 22.96,
+      "counts": {
+        "draws": 118.333,
+        "static-draws": 111.333,
+        "frustum-meshes": 199.132,
+        "batched-meshes": 122.535,
+        "static-cull-exact-faces": 75817.105,
+        "static-index-bytes": 283083.211,
+        "upload-bytes": 1524408.0
+      }
+    },
+    {
+      "frames": 110,
+      "cpu": 2823.2,
+      "scene": 2003.1,
+      "update": 666.0,
+      "above_budget": 110,
+      "start_s": 48.833,
+      "end_s": 53.879,
+      "fps": 21.99,
+      "counts": {
+        "draws": 121.604,
+        "static-draws": 114.604,
+        "frustum-meshes": 183.91,
+        "batched-meshes": 134.27,
+        "static-cull-exact-faces": 80030.009,
+        "static-index-bytes": 303495.622,
+        "upload-bytes": 1524408.0
+      }
+    },
+    {
+      "frames": 114,
+      "cpu": 2739.6,
+      "scene": 2024.2,
+      "update": 561.4,
+      "above_budget": 114,
+      "start_s": 53.879,
+      "end_s": 58.896,
+      "fps": 22.92,
+      "counts": {
+        "draws": 125.704,
+        "static-draws": 118.704,
+        "frustum-meshes": 180.061,
+        "batched-meshes": 135.704,
+        "static-cull-exact-faces": 80807.87,
+        "static-index-bytes": 310116.104,
+        "upload-bytes": 1524408.0
+      }
+    },
+    {
+      "frames": 113,
+      "cpu": 2770.9,
+      "scene": 2061.4,
+      "update": 556.8,
+      "above_budget": 113,
+      "start_s": 58.896,
+      "end_s": 63.914,
+      "fps": 22.72,
+      "counts": {
+        "draws": 134.026,
+        "static-draws": 127.026,
+        "frustum-meshes": 177.009,
+        "batched-meshes": 135.228,
+        "static-cull-exact-faces": 81622.553,
+        "static-index-bytes": 315807.947,
+        "upload-bytes": 1524408.0
+      }
+    },
+    {
+      "frames": 111,
+      "cpu": 2828.7,
+      "scene": 2089.8,
+      "update": 586.2,
+      "above_budget": 111,
+      "start_s": 63.914,
+      "end_s": 68.957,
+      "fps": 22.21,
+      "counts": {
+        "draws": 139.732,
+        "static-draws": 132.732,
+        "frustum-meshes": 171.67,
+        "batched-meshes": 139.268,
+        "static-cull-exact-faces": 83065.679,
+        "static-index-bytes": 322685.089,
+        "upload-bytes": 1524408.0
+      }
+    },
+    {
+      "frames": 105,
+      "cpu": 2957.6,
+      "scene": 2225.3,
+      "update": 575.2,
+      "above_budget": 105,
+      "start_s": 68.957,
+      "end_s": 73.99,
+      "fps": 20.86,
+      "counts": {
+        "draws": 143.519,
+        "static-draws": 136.519,
+        "frustum-meshes": 159.594,
+        "batched-meshes": 149.491,
+        "static-cull-exact-faces": 85838.972,
+        "static-index-bytes": 333121.132,
+        "upload-bytes": 1524408.0
+      }
+    }
+  ],
+  "profile_samples": {
+    "update": 648.4,
+    "actors": 239.4,
+    "director": 379.3
+  },
+  "windows": [
+    {
+      "frames": 140,
+      "cpu": 2202.3,
+      "scene": 1446.3,
+      "update": 609.3,
+      "above_budget": 34,
+      "fps": 28.0
+    },
+    {
+      "frames": 136,
+      "cpu": 2260.4,
+      "scene": 1387.2,
+      "update": 723.3,
+      "above_budget": 50,
+      "fps": 27.4
+    },
+    {
+      "frames": 132,
+      "cpu": 2334.9,
+      "scene": 1529.4,
+      "update": 659.2,
+      "above_budget": 51,
+      "fps": 26.8
+    },
+    {
+      "frames": 115,
+      "cpu": 2733.7,
+      "scene": 1887.3,
+      "update": 700.3,
+      "above_budget": 115,
+      "fps": 23.2
+    },
+    {
+      "frames": 126,
+      "cpu": 2465.3,
+      "scene": 1576.8,
+      "update": 742.9,
+      "above_budget": 122,
+      "fps": 25.2
+    },
+    {
+      "frames": 135,
+      "cpu": 2311.3,
+      "scene": 1402.2,
+      "update": 764.5,
+      "above_budget": 96,
+      "fps": 27.4
+    },
+    {
+      "frames": 137,
+      "cpu": 2253.1,
+      "scene": 1490.5,
+      "update": 620.8,
+      "above_budget": 63,
+      "fps": 27.6
+    },
+    {
+      "frames": 125,
+      "cpu": 2484.8,
+      "scene": 1688.3,
+      "update": 646.5,
+      "above_budget": 125,
+      "fps": 25.0
+    },
+    {
+      "frames": 120,
+      "cpu": 2566.3,
+      "scene": 1840.0,
+      "update": 572.0,
+      "above_budget": 120,
+      "fps": 24.4
+    },
+    {
+      "frames": 112,
+      "cpu": 2752.3,
+      "scene": 1937.7,
+      "update": 661.3,
+      "above_budget": 112,
+      "fps": 22.6
+    },
+    {
+      "frames": 110,
+      "cpu": 2798.4,
+      "scene": 2007.9,
+      "update": 636.1,
+      "above_budget": 110,
+      "fps": 22.2
+    },
+    {
+      "frames": 114,
+      "cpu": 2733.4,
+      "scene": 2019.7,
+      "update": 561.2,
+      "above_budget": 114,
+      "fps": 23.0
+    },
+    {
+      "frames": 111,
+      "cpu": 2800.4,
+      "scene": 2088.8,
+      "update": 558.5,
+      "above_budget": 111,
+      "fps": 22.4
+    },
+    {
+      "frames": 110,
+      "cpu": 2856.3,
+      "scene": 2109.6,
+      "update": 592.8,
+      "above_budget": 110,
+      "fps": 22.2
+    }
+  ]
+}

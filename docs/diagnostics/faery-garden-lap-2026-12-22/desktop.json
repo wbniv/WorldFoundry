@@ -1,0 +1,62 @@
+{
+  "100516": {
+    "baseline": {
+      "draws": 148,
+      "static-draws": 141,
+      "static-cull-exact-faces": 87637,
+      "static-index-bytes": 338910,
+      "upload-bytes": 1524408
+    },
+    "originalplants": {
+      "draws": 146,
+      "static-draws": 140,
+      "static-cull-exact-faces": 87469,
+      "static-index-bytes": 338430,
+      "upload-bytes": 1270416
+    },
+    "canopy": {
+      "draws": 140,
+      "static-draws": 134,
+      "static-cull-exact-faces": 61369,
+      "static-index-bytes": 224184,
+      "upload-bytes": 1270416
+    },
+    "bare": {
+      "draws": 133,
+      "static-draws": 127,
+      "static-cull-exact-faces": 55743,
+      "static-index-bytes": 203772,
+      "upload-bytes": 1270416
+    }
+  },
+  "100642": {
+    "baseline": {
+      "draws": 142,
+      "static-draws": 135,
+      "static-cull-exact-faces": 99979,
+      "static-index-bytes": 293718,
+      "upload-bytes": 1524408
+    },
+    "originalplants": {
+      "draws": 140,
+      "static-draws": 134,
+      "static-cull-exact-faces": 99811,
+      "static-index-bytes": 293262,
+      "upload-bytes": 1270416
+    },
+    "canopy": {
+      "draws": 134,
+      "static-draws": 128,
+      "static-cull-exact-faces": 81251,
+      "static-index-bytes": 236022,
+      "upload-bytes": 1270416
+    },
+    "bare": {
+      "draws": 127,
+      "static-draws": 121,
+      "static-cull-exact-faces": 67254,
+      "static-index-bytes": 194292,
+      "upload-bytes": 1270416
+    }
+  }
+}

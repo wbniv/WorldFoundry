@@ -292,7 +292,7 @@ actor(
     **{
         "Primary light": "True",
         "Light blocker": "BridgeBlocker",
-        "Light parent": "Tool5",
+        "Light parent": f"Tool{L.LANTERN_KEEPER}",
         "lightZ": -0.52,  # Wick below the handle, in the swinging prop's coordinates.
         "Point power": 14.0,
         "Point power scale": 0.0,

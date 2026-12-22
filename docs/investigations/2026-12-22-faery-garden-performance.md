@@ -1,6 +1,14 @@
 # Færy Garden on cast1 · The path to 30 FPS
 
-**Cottage Walk averaged 24.57 FPS on cast1 over 75 seconds**, up from 14.78 FPS in the earlier run. Complete five-second windows ranged from 22.2 to 28.0 FPS. The two walks visited different camera positions. See the resolution study below for native 1080p and 4K measurements. The fixed-camera comparison below isolates the engine changes.
+**The slowest five seconds on cast1 improved from 20.0 to 24.8 FPS** with five residents and fewer decorative flowers. The daylight lap averaged 25.63 FPS before and 28.61 FPS after the reduction at 800 × 450. The [complete Cottage Walk report](2026-12-22-faery-garden-lap.html) also tests the night walk with lit cottages. The [interactive timeline](../diagnostics/faery-garden-lap-2026-12-22/index.html) compares both daylight profiles, including the render costs at each position.
+
+The shorter Auto check at the same resolution averaged **18.40 FPS**. Over 35 seconds, the five-second averages were 18.6, 19.6, 19.6, 17.8, 18.0, 17.6 and 17.6 FPS. The goal is sustained 30 FPS on the moving route with the original scene intact.
+
+![Cottage Walk FPS over time on cast1, with the current Auto check and the earlier CPU recording shown separately.](../diagnostics/faery-garden-cpu-2026-12-22/walk.svg)
+
+The earlier 75-second recording at 640 × 360 averaged 24.57 FPS. An earlier release run averaged 14.78 FPS. These runs covered different sections at different times. Use the fixed-camera comparisons below to isolate the effect of changing a renderer setting.
+
+**What costs the most on the walk?** In the [early CPU analysis](2026-12-22-faery-garden-cpu.html), two sections of the 640 × 360 recording delivered 25.80 and 21.99 FPS at nearly equal draw counts. The slower section required 49% more exact face tests and 54% more index bytes. On the original complete lap, draw submission led on average and face selection caught up in the slowest section. In the reduced garden, submission still led while the slowest stretch moved to the first bench departure. Use Still for repeatable image and resolution checks.
 
 ## Implemented renderer · 22 December
 
@@ -38,7 +46,7 @@ Each device used one APK with two launches of the same Still scene. The level bi
 
 After 15 seconds of warm-up, each 140-second run cycled mesh modes every 15 seconds. We scored seconds 2 through 13 of the first two complete visits per mode. The linked data includes presentation timestamps, per-second counts and workload counters. [The GL lighting path](../../wfsource/source/gfx/glpipeline/scene_lighting.inc) also changes target allocation and compositing when reducing resolution. These figures measure the whole setting. They apply to the fixed view. No cross-resolution pixel match is implied.
 
-**Next measurement.** Check the new Auto policy on additional scenes while targeting 30 FPS. Profile scene shading, bloom and the final composite separately on cast2 before pursuing further draw-call reductions for native 4K. The measurements above predate the Auto change.
+The native trials above predate the Auto change. The GPU pass measurements below cover both devices. At native 4K, cast2 supplied valid presentation counts but no valid per-pass times.
 
 ## Intermediate resolutions and GPU costs
 
@@ -46,7 +54,7 @@ After 15 seconds of warm-up, each 140-second run cycled mesh modes every 15 seco
 
 **800 × 450 is now the [shared Auto default](../plans/2026-12-22-chromecast-auto-resolution.html) for Chromecast HD and 4K.** It kept square samples on a 16:9 display and delivered 22.05 FPS on cast1 and 23.18 FPS on cast2. The 640 × 540 grid was within 0.14 FPS on both devices and favors vertical detail. Reducing cast1 from 640 × 360 to 320 × 240 removed two thirds of the scene pixels and gained just 0.41 FPS. Neither device reached 30 FPS in any scored second.
 
-The same 149 draws and 94,381 submitted faces remained at every size. At small sizes, investigate the remaining CPU work and presentation overhead before reducing image quality further. At high resolutions, isolate the scene shader and final composite. Full, Half and Third still override Auto.
+The same 149 draws and 94,381 submitted faces remained at every size. A separate [Still control on cast1](2026-12-22-faery-garden-cpu.html) measured 21.86 FPS at 800 × 450 and 23.18 FPS at 320 × 240. All 987 complete frames exceeded the main-thread CPU budget for 30 FPS. Full, Half and Third still override Auto.
 
 [Compare two scene sizes with a draggable divider](../diagnostics/faery-garden-gpu-2026-12-22/index.html) · [cast1 timings](../diagnostics/faery-garden-gpu-2026-12-22/cast1-cycle.json) · [cast2 timings](../diagnostics/faery-garden-gpu-2026-12-22/cast2-cycle.json)
 
@@ -100,7 +108,7 @@ Levels opt in individually on modern GL. Start with a scene containing many smal
 
 1. In the level’s settings holder under `wfsource/source/oas/`, add `@include mesh_rendering.inc` after `@include global_settings.inc` and before the About sheet. See [faerysettings.oas](../../wfsource/source/oas/faerysettings.oas) and [the shared sheet](../../wfsource/source/oas/mesh_rendering.inc). The engine reads the fields from the settings holder. No level-name check or director code is needed.
 2. Regenerate the holder schema and header, refresh exported level settings and rebuild the level bundle. For TV, regenerate the settings catalog and package the updated bundle with the new renderer. Verify **Rendering → Frustum culling** and **Rendering → Static batching** appear as live checkboxes. Both default on in the shared sheet.
-3. Hold camera, time, seed, resolution and lighting fixed. Measure both off, each alone and both on in one build. Compare the picture outside the FPS overlay. Then run the usual moving camera and check edge crossings. Record the scene and output sizes separately.
+3. Hold camera, time, seed, resolution and lighting fixed. Measure both off, each alone and both on in one build. Compare the picture outside the FPS overlay. Then repeat the level’s normal camera route from the same starting time, recording the scene and output sizes separately. Compare five-second FPS and missed refreshes at matching viewpoints, including the slowest sections and edge crossings.
 4. Check the frame counters. `frustum-meshes` counts whole bakes rejected, `frustum-faces` counts skipped faces and `batched-meshes` counts compatible submissions combined with a previous draw. A low count can be expected for large meshes, mixed transparent content or frequent material changes. Only complete static bakes qualify for culling. Batching needs compatible consecutive draws in shared storage and currently covers meshes of at most 512 triangles. Measure GPU memory as well as FPS because shared pages reserve spare slots.
 
 ## Original investigation · before the engine changes
@@ -172,7 +180,7 @@ In the reference path the [mesh renderer](../../wfsource/source/gfx/glpipeline/r
 
 1. **Implemented · Cull whole static meshes first.** Cache a conservative bounding box with the static mesh. Use the active projection and object transform to reject meshes wholly outside the camera before testing faces. Keep uncertain bounds, animated geometry and objects crossing the edge visible. Continue simulation and actor updates. Apply this across levels without checking level or object names.
 2. **Implemented · Batch compatible visible draws.** Preserve transforms, draw order, lighting, materials, palettes and opacity. Keep deforming geometry and order-sensitive blends separate. Check the flower beside the rightmost cottage before accepting the result.
-3. **Measure the remaining cost.** Test reuse of visible triangle indices when the geometry and camera transform stay unchanged. Measure resident vertex uploads and GPU time again. Index reuse may help most during still shots.
+3. **Measured · Remaining CPU work.** The [moving trace](../diagnostics/faery-garden-cpu-2026-12-22/reuse.json) had zero matches for both indices and matrices in 801 comparisons. The 339,072 identical index bytes per frame occurred in Still. Focus further testing on visible geometry, draw submission and the director while the camera moves.
 
 Give each experiment its own live switch. Compare identical camera routes, times and seeds on cast1. Check the bench, close flowers, night lighting and show transitions for popping. Report five-second FPS across full laps and count intervals that exceed two refreshes. Keep the visual defaults and require a matching picture before shipping.
 

@@ -39,6 +39,8 @@ The [tests](../../tests/test_scene_lighting.py) cover Auto on both device identi
 | cast1 · J‑94fbf6b0f87c | 1920 × 1080 | 800 × 450 | 18.6 · 19.6 · 19.6 · 17.8 · 18.0 · 17.6 · 17.6 | 18.40 |
 | cast2 · J‑ddf6648bfb39 | 3840 × 2160 | 800 × 450 | 19.8 · 19.8 · 19.0 · 19.4 · 19.4 · 19.0 · 19.2 | 19.40 |
 
-The moving camera used Cottage Walk and the live clock. The 35-second measurement followed a 15-second warm-up, with FPS visible and the settings panel hidden. These short runs verify the default on real devices. The camera and time differ from the fixed scene in the chart, so use the chart for the resolution comparison.
+The moving camera used Cottage Walk and the live clock. The 35-second measurement followed a 15-second warm-up, with FPS visible and the settings panel hidden. These short runs verify the default on real devices. Use the fixed-view sweep for resolution comparisons.
+
+**The performance target is 30 FPS during Cottage Walk.** The [cast1 CPU investigation](../investigations/2026-12-22-faery-garden-cpu.html) shows where the earlier 640 × 360 walk slowed down. The [complete 800 × 450 lap](../investigations/2026-12-22-faery-garden-lap.html) covered the same 292 seconds for each test. The original garden averaged 25.63 FPS with five-second averages of 20.0 to 30.0 FPS. The 35-second check above supplies presentation data only. A faster Still view cannot establish a gain on the walk.
 
 [Runtime log excerpts, APK identity and presentation timestamps](../diagnostics/faery-garden-gpu-2026-12-22/auto-verification.json)

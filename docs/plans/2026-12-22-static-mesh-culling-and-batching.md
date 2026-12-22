@@ -1,6 +1,8 @@
 # Static mesh culling and batching
 
-**Cottage Walk averaged 24.57 FPS over 75 seconds on cast1.** The previous walk averaged 14.78 FPS. In a controlled fixed view, turning on both optimizations raised performance from **15.45 to 23.00 FPS** with zero changed scene pixels. The 30 FPS target remains open.
+**The [complete Cottage Walk lap](../investigations/2026-12-22-faery-garden-lap.html) averaged 25.63 FPS on cast1 at 800 × 450 with the original six residents.** Five-second windows ranged from 20.0 to 30.0 FPS. The earlier [short checks](../investigations/2026-12-22-faery-garden-cpu.html) covered different stretches of the walk. The goal remains sustained 30 FPS through the full route.
+
+At a fixed viewpoint and a constant 640 × 360, turning on culling and batching raised performance from **15.45 to 23.00 FPS** with zero changed scene pixels. This comparison isolates the two renderer changes.
 
 Both features are implemented on `2026-new-level`. To compare them in Færy Garden, open **Settings → Rendering**. Turn off both checkboxes for the reference view, then enable **Frustum culling** and **Static batching** independently. Both start enabled. For a stationary comparison select **Still** under **Camera motion**.
 
@@ -82,9 +84,13 @@ With both enabled, 217 of 504 presentation intervals fit within two refreshes. T
 
 The overall figure includes the remaining partial window. Of 1,842 presentation intervals, 1,062 fit within two refreshes. Complete workload samples averaged 121 draws, 70,370 submitted faces, 239 rejected meshes, 84 meshes combined into earlier draws and 236,682 static index bytes per frame.
 
-### Next measurement
+### Complete lap · Cottage Walk at 800 × 450
 
-The fixed view still tests 87,695 individual faces every frame. Measure the remaining exact back-face tests and index preparation separately from draw submission with both optimizations enabled. Compare the busiest Cottage Walk segment at a repeatable camera time. Keep the original visibility decisions and use the fixed-view pixel comparison as a regression check.
+The [full lap](../investigations/2026-12-22-faery-garden-lap.html) reached its lowest five-second average just before the first bench cut. In the corresponding detailed sample the CPU spent 737 normalized scanlines submitting draws and 738 selecting faces, at 60 Hz and 1,125 scanlines per refresh. These are timing equivalents independent of physical scanout.
+
+At 640 × 360, two [counter windows](../diagnostics/faery-garden-cpu-2026-12-22/motion.json) delivered 25.80 and 21.99 FPS with 123.1 and 121.6 draws per frame. Exact face tests rose from 53,672 to 80,030 and static index traffic rose from 197,633 to 303,496 bytes. Draw count alone misses the extra work. No upload in the sampled desktop walk repeated both the index data and the matrices. Skip caching that depends on the camera staying still.
+
+The [follow-up plan](2026-12-22-static-mesh-prelit-batching.html) measures which draw boundaries depend only on lighting. Test each candidate with a live switch at matched camera times. Check the moving image at occlusion boundaries, the bench cut and clock return. Use Still for repeatable pixel comparisons.
 
 ## Resolution study · native 1080p and 4K
 
@@ -113,6 +119,6 @@ Full also changes how the renderer allocates and composites the scene. The compa
 
 **800 × 450 is now the [shared Auto default](./2026-12-22-chromecast-auto-resolution.html) for Chromecast HD and 4K.** It kept square samples on a 16:9 display and delivered 22.05 FPS on cast1 and 23.18 FPS on cast2. The 640 × 540 grid was within 0.14 FPS on both devices and favors vertical detail. Reducing cast1 from 640 × 360 to 320 × 240 removed two thirds of the scene pixels and gained just 0.41 FPS. Neither device reached 30 FPS in any scored second.
 
-The same 149 draws and 94,381 submitted faces remained at every size. At small sizes, investigate the remaining CPU work and presentation overhead before reducing image quality further. At high resolutions, isolate the scene shader and final composite. Full, Half and Third still override Auto.
+The same 149 draws and 94,381 submitted faces remained at every size in Still. In the [CPU follow-up](../investigations/2026-12-22-faery-garden-cpu.html), every complete Still frame exceeded the 30 FPS CPU budget even at 320 × 240. Keep Auto at 800 × 450 for the route tests. Full, Half and Third still override Auto.
 
 [Compare the six sizes](../diagnostics/faery-garden-gpu-2026-12-22/index.html) · [GPU measurements and CLI instructions](../investigations/2026-12-22-faery-garden-performance.html)

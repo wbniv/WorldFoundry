@@ -1,0 +1,41 @@
+// Read the full capture framebuffer before X11 can crop or scale the image.
+#define GL_GLEXT_PROTOTYPES
+#define _GNU_SOURCE
+#include <GL/glx.h>
+#include <dlfcn.h>
+#include <openssl/sha.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+static unsigned draws, indices;
+
+void glDrawElements(GLenum mode, GLsizei count, GLenum type, const void *data) {
+    void (*draw)(GLenum, GLsizei, GLenum, const void *) = dlsym(RTLD_NEXT, "glDrawElements");
+    if (mode == GL_TRIANGLES && count > 0) {
+        ++draws;
+        indices += count;
+    }
+    draw(mode, count, type, data);
+}
+
+void glBlitFramebuffer(GLint x0, GLint y0, GLint x1, GLint y1,
+                       GLint dx0, GLint dy0, GLint dx1, GLint dy1,
+                       GLbitfield mask, GLenum filter) {
+    PFNGLBLITFRAMEBUFFERPROC blit = dlsym(RTLD_NEXT, "glBlitFramebuffer");
+    GLint source, destination;
+    glGetIntegerv(GL_READ_FRAMEBUFFER_BINDING, &source);
+    glGetIntegerv(GL_DRAW_FRAMEBUFFER_BINDING, &destination);
+    if (source && !destination && x0 == 0 && y0 == 0 && x1 == 1920 && y1 == 1080
+        && (mask & GL_COLOR_BUFFER_BIT)) {
+        static unsigned char rgb[1920 * 1080 * 3];
+        unsigned char digest[SHA256_DIGEST_LENGTH];
+        glReadPixels(0, 0, 1920, 1080, GL_RGB, GL_UNSIGNED_BYTE, rgb);
+        if (glGetError() != GL_NO_ERROR) abort();
+        SHA256(rgb, sizeof rgb, digest);
+        fprintf(stderr, "IMAGE ");
+        for (int i = 0; i < SHA256_DIGEST_LENGTH; i++) fprintf(stderr, "%02x", digest[i]);
+        fprintf(stderr, " %u %u\n", draws, indices);
+        draws = indices = 0;
+    }
+    blit(x0, y0, x1, y1, dx0, dy0, dx1, dy1, mask, filter);
+}

@@ -99,8 +99,15 @@ def porch_position(i):
     return x, y - width * 0.43 - 1.15, 2.18 + (SHELF if i == 3 else 0)
 
 
-DRESSES = ["blue", "leaf", "red", "plum", "peach", "gold"]
-WINGS = ["sky", "lime", "blush", "lilac", "ivory", "sun"]
+# Dress, wings, hair and wing style. The keeper carries the mobile light.
+RESIDENTS = (
+    ("blue", "sky", "brown", 0),
+    ("leaf", "lime", "umber", 1),
+    ("red", "blush", "straw", 2),
+    ("plum", "lilac", "umber", 3),
+    ("gold", "sun", "rim", 5),
+)
+LANTERN_KEEPER = 4
 
 STREAM = [
     (-54, -9, 18),

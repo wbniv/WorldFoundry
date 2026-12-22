@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 970 314" width="970" height="314" role="img" aria-labelledby="title desc">
+<title id="title">Cottage Walk on cast1, FPS in successive five-second windows</title>
+<desc id="desc">Two different sections of the route. Auto ranged from 17.6 to 19.6 FPS. The earlier CPU run ranged from 22.2 to 28.0 FPS. Both were below the 30 FPS goal.</desc>
+<rect width="970" height="314" fill="#f6f8fb" rx="14"/>
+<g font-family="sans-serif" fill="#152b3a" font-size="15">
+<text x="22" y="32" font-size="21" font-weight="bold">Cottage Walk on cast1</text>
+<text x="948" y="32" text-anchor="end">FPS per five seconds · separate live-clock runs</text>
+<text x="60" y="65" font-size="18" font-weight="bold" fill="#007762">Auto · 800 × 450</text>
+<text x="60" y="88">18.40 FPS over 35 seconds</text>
+<path d="M60 249H333" stroke="#cad2dc"/><text x="52" y="254" text-anchor="end">15</text>
+<path d="M60 204H333" stroke="#cad2dc"/><text x="52" y="209" text-anchor="end">20</text>
+<path d="M60 159H333" stroke="#cad2dc"/><text x="52" y="164" text-anchor="end">25</text>
+<path d="M60 114H333" stroke="#ac3921" stroke-dasharray="6 4"/><text x="52" y="119" text-anchor="end">30</text>
+<polyline points="79.5,216.6 118.5,207.6 157.5,207.6 196.5,223.8 235.5,222.0 274.5,225.6 313.5,225.6" fill="none" stroke="#007762" stroke-width="3"/>
+<circle cx="79.5" cy="216.6" r="4.5" fill="#007762"><title>0–5 s · 18.6 FPS</title></circle>
+<text x="79.5" y="237.6" text-anchor="middle" fill="#007762" font-weight="bold">18.6</text>
+<circle cx="118.5" cy="207.6" r="4.5" fill="#007762"><title>5–10 s · 19.6 FPS</title></circle>
+<text x="118.5" y="196.6" text-anchor="middle" fill="#007762" font-weight="bold">19.6</text>
+<circle cx="157.5" cy="207.6" r="4.5" fill="#007762"><title>10–15 s · 19.6 FPS</title></circle>
+<circle cx="196.5" cy="223.8" r="4.5" fill="#007762"><title>15–20 s · 17.8 FPS</title></circle>
+<circle cx="235.5" cy="222.0" r="4.5" fill="#007762"><title>20–25 s · 18.0 FPS</title></circle>
+<circle cx="274.5" cy="225.6" r="4.5" fill="#007762"><title>25–30 s · 17.6 FPS</title></circle>
+<circle cx="313.5" cy="225.6" r="4.5" fill="#007762"><title>30–35 s · 17.6 FPS</title></circle>
+<text x="313.5" y="214.6" text-anchor="middle" fill="#007762" font-weight="bold">17.6</text>
+<text x="60" y="270" text-anchor="middle">0 s</text>
+<text x="333" y="270" text-anchor="middle">35 s</text>
+<text x="396" y="65" font-size="18" font-weight="bold" fill="#15527c">Earlier profile · 640 × 360</text>
+<text x="396" y="88">24.57 FPS over 75 seconds</text>
+<path d="M396 249H942" stroke="#cad2dc"/><text x="388" y="254" text-anchor="end">15</text>
+<path d="M396 204H942" stroke="#cad2dc"/><text x="388" y="209" text-anchor="end">20</text>
+<path d="M396 159H942" stroke="#cad2dc"/><text x="388" y="164" text-anchor="end">25</text>
+<path d="M396 114H942" stroke="#ac3921" stroke-dasharray="6 4"/><text x="388" y="119" text-anchor="end">30</text>
+<polyline points="415.5,132.0 454.5,137.4 493.5,142.8 532.5,175.2 571.5,157.2 610.5,137.4 649.5,135.6 688.5,159.0 727.5,164.4 766.5,180.6 805.5,184.2 844.5,177.0 883.5,182.4 922.5,184.2" fill="none" stroke="#15527c" stroke-width="3"/>
+<circle cx="415.5" cy="132.0" r="4.5" fill="#15527c"><title>0–5 s · 28.0 FPS</title></circle>
+<text x="415.5" y="153.0" text-anchor="middle" fill="#15527c" font-weight="bold">28.0</text>
+<circle cx="454.5" cy="137.4" r="4.5" fill="#15527c"><title>5–10 s · 27.4 FPS</title></circle>
+<circle cx="493.5" cy="142.8" r="4.5" fill="#15527c"><title>10–15 s · 26.8 FPS</title></circle>
+<circle cx="532.5" cy="175.2" r="4.5" fill="#15527c"><title>15–20 s · 23.2 FPS</title></circle>
+<circle cx="571.5" cy="157.2" r="4.5" fill="#15527c"><title>20–25 s · 25.2 FPS</title></circle>
+<circle cx="610.5" cy="137.4" r="4.5" fill="#15527c"><title>25–30 s · 27.4 FPS</title></circle>
+<circle cx="649.5" cy="135.6" r="4.5" fill="#15527c"><title>30–35 s · 27.6 FPS</title></circle>
+<circle cx="688.5" cy="159.0" r="4.5" fill="#15527c"><title>35–40 s · 25.0 FPS</title></circle>
+<circle cx="727.5" cy="164.4" r="4.5" fill="#15527c"><title>40–45 s · 24.4 FPS</title></circle>
+<circle cx="766.5" cy="180.6" r="4.5" fill="#15527c"><title>45–50 s · 22.6 FPS</title></circle>
+<circle cx="805.5" cy="184.2" r="4.5" fill="#15527c"><title>50–55 s · 22.2 FPS</title></circle>
+<circle cx="844.5" cy="177.0" r="4.5" fill="#15527c"><title>55–60 s · 23.0 FPS</title></circle>
+<circle cx="883.5" cy="182.4" r="4.5" fill="#15527c"><title>60–65 s · 22.4 FPS</title></circle>
+<circle cx="922.5" cy="184.2" r="4.5" fill="#15527c"><title>65–70 s · 22.2 FPS</title></circle>
+<text x="922.5" y="173.2" text-anchor="middle" fill="#15527c" font-weight="bold">22.2</text>
+<text x="396" y="270" text-anchor="middle">0 s</text>
+<text x="942" y="270" text-anchor="middle">70 s</text>
+<text x="22" y="298">Only complete windows are plotted. The means include the full recordings. Camera positions differ.</text>
+</g></svg>
