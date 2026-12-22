@@ -7,11 +7,55 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+#ifdef COUNT_LIGHT_PROGRAMS
+#include <string.h>
+static unsigned simple_draws, simple_indices;
+static GLuint simple_shaders[16], simple_programs[16], current;
+static unsigned shaders, programs;
+
+void glShaderSource(GLuint id, GLsizei count, const GLchar *const *source, const GLint *length) {
+    PFNGLSHADERSOURCEPROC next = dlsym(RTLD_NEXT, "glShaderSource");
+    for (int i = 0; i < count; ++i) {
+        const char key[] = "#define WF_SKIP_LOCAL 1";
+        size_t size = length && length[i] >= 0 ? (size_t)length[i] : strlen(source[i]);
+        if (memmem(source[i], size, key, sizeof(key) - 1)) {
+            if (shaders == 16) abort();
+            simple_shaders[shaders++] = id;
+            break;
+        }
+    }
+    next(id, count, source, length);
+}
+
+void glAttachShader(GLuint program, GLuint shader) {
+    PFNGLATTACHSHADERPROC next = dlsym(RTLD_NEXT, "glAttachShader");
+    for (unsigned i = 0; i < shaders; ++i) {
+        if (simple_shaders[i] == shader) {
+            if (programs == 16) abort();
+            simple_programs[programs++] = program;
+            break;
+        }
+    }
+    next(program, shader);
+}
+
+void glUseProgram(GLuint program) {
+    PFNGLUSEPROGRAMPROC next = dlsym(RTLD_NEXT, "glUseProgram");
+    current = 0;
+    for (unsigned i = 0; i < programs; ++i)
+        if (simple_programs[i] == program) current = program;
+    next(program);
+}
+#endif
+
 static unsigned draws, indices;
 
 void glDrawElements(GLenum mode, GLsizei count, GLenum type, const void *data) {
     void (*draw)(GLenum, GLsizei, GLenum, const void *) = dlsym(RTLD_NEXT, "glDrawElements");
     if (mode == GL_TRIANGLES && count > 0) {
+#ifdef COUNT_LIGHT_PROGRAMS
+        if (current) { ++simple_draws; simple_indices += count; }
+#endif
         ++draws;
         indices += count;
     }
@@ -35,6 +79,10 @@ void glBlitFramebuffer(GLint x0, GLint y0, GLint x1, GLint y1,
         fprintf(stderr, "IMAGE ");
         for (int i = 0; i < SHA256_DIGEST_LENGTH; i++) fprintf(stderr, "%02x", digest[i]);
         fprintf(stderr, " %u %u\n", draws, indices);
+#ifdef COUNT_LIGHT_PROGRAMS
+        fprintf(stderr, "SKIP %u %u\n", simple_draws, simple_indices);
+        simple_draws = simple_indices = 0;
+#endif
         draws = indices = 0;
     }
     blit(x0, y0, x1, y1, dx0, dy0, dx1, dy1, mask, filter);

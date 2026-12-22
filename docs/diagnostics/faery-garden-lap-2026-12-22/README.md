@@ -55,6 +55,37 @@ python3 "$D/prepare.py" "$WORK/pair" "$BASE" --night --materials
 
 Use the coordinator command above with the same recipe and warm-up. Select `$WORK/night/pacing.apk` and then `$WORK/night/render.apk` with `DURATION=355` for the night reference. Select `$WORK/pair/frame.apk` and `DURATION=600` for the paired comparison. Keep each APK frozen until its job completes.
 
+## Skip unreachable lights
+
+Use a fresh `WORK` directory and the profiling base APK. The test uses one APK with two entries that differ only in the initial value of the live **Rendering → Skip unreachable lights** setting. The [native build](build_visibility.sh) replaces the ARMv7 library for cast1 with a Release build with runtime diagnostics. Other ABIs retain the base APK's libraries. Use this package only on cast1.
+
+```sh
+python3 "$D/prepare.py" "$WORK/pair" "$BASE" --night --visibility
+bash "$D/build_visibility.sh" "$WORK"
+bash "$D/check_visibility.sh" "$WORK/pair" engine/wf_game "$WORK/images"
+task chromecast:queue
+APK="$WORK/pacing.apk"
+for mode in off on; do
+  mkdir -p "$WORK/$mode"
+  printf '{"intent":{"extras":{"org.worldfoundry.screensaver.LEVEL":"fg_%s"}}}\n' "$mode" > "$WORK/$mode/recipe.json"
+  task chromecast:profile DEVICE=chromecast-test-01 APP=clocks RECIPE="$WORK/$mode/recipe.json" \
+    APK="$APK" LARGE_APK="$(stat -c %s "$APK")" ASYNC=true RUNS=1 WARMUP=15 \
+    DURATION=355 TRACE=idle PANEL=require-hidden
+done
+```
+
+Follow each job and save its evidence under `$WORK/off/run-pacing` and `$WORK/on/run-pacing`. Restore the previous Clocks APK after the pair. For a new build, record its hashes under `visibility-pacing` in a working copy of [builds.json](builds.json) before scoring. To replay the original pair use the recorded hashes and receipts.
+
+```sh
+task chromecast:evidence JOB=J-dc1ba665dc33 OUT="$WORK/off/run-pacing"
+task chromecast:evidence JOB=J-4a169fd8e2be OUT="$WORK/on/run-pacing"
+python3 "$D/analyze.py" "$WORK" --visibility
+```
+
+The scorer checks the selected level, APK identity, resolution, camera, hour, twelve lit cottages and the value read from the setting each second. Both laps use 22:05:16–22:10:08. Compare these two runs directly because the engine changed since the earlier night tests.
+
+The [desktop check](check_visibility.sh) advances the clock one second per frame with the FPS counter hidden. It hashes each full 1920 × 1080 RGB output before desktop scaling and cross-checks a captured PNG per mode. The GL probe tracks programs compiled with `WF_SKIP_LOCAL` and counts indexed triangle draws and indices using them. [Per-view counts and image comparisons](visibility-images.json) measure coverage by geometry. Pixel coverage and GPU cost can differ.
+
 ## Verify the export on desktop GL
 
 Run the following checks from the repository root using the same scratch models as the paired device test. The checker uses the desktop GL engine, a C compiler, Mesa, OpenSSL and Pillow. The diagnostic clock advances one garden second per rendered frame. The checker exercises Compare in one process and verifies the switch from second 610 in Original to 313 in Grouped. The comparison omits the FPS overlay only for pixel checks. Keep FPS on for all performance runs.

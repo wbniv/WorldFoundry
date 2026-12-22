@@ -1,8 +1,10 @@
 # Færy Garden · Cottage Walk by day and night on cast1
 
-22 December 2026 · Chromecast HD · 800 × 450 scene · 1920 × 1080 output
+22–23 December 2026 · Chromecast HD · 800 × 450 scene · 1920 × 1080 output
 
-**The slowest five seconds in the revised garden ran at 20.2 FPS at night and 24.8 FPS by day.** At night the largest delay came during the second bench shot. Most of the extra elapsed time there occurred inside the display-buffer swap. GPU timings for scene rendering and bloom both peaked in that shot. Five seconds after the shot, every measured frame exceeded the main-thread CPU budget. Grouping cottage materials reduced draw calls by 14.8% on cast1. The slowest five seconds went from 20.2 to 20.0 FPS, so we kept the original materials in their authored order.
+**23 December update.** [Skipping unreachable lights](../diagnostics/faery-garden-lap-2026-12-22/visibility.svg) improved the worst five seconds from **15.2 to 18.2 FPS** on a newer build. The gap to the earlier result is still unexplained.
+
+**On 22 December, the slowest five seconds in the revised garden ran at 20.2 FPS at night and 24.8 FPS by day.** At night the largest delay came during the second bench shot. Most of the extra elapsed time there occurred inside the display-buffer swap. GPU timings for scene rendering and bloom both peaked in that shot. Five seconds after the shot, every measured frame exceeded the main-thread CPU budget. Grouping cottage materials reduced draw calls by 14.8% on cast1. The slowest five seconds went from 20.2 to 20.0 FPS, so we kept the original materials in their authored order.
 
 **In daylight, the slowest five seconds went from 20.0 to 24.8 FPS.** The original garden slowed most at 85–90 seconds, just before the first bench cut. The revised garden delivered **25.8 FPS** in that same stretch. Its new low came at 113–118 seconds, where both gardens delivered 24.8 FPS.
 
@@ -258,7 +260,34 @@ A diagnostic export used a live switch to group opaque cottage faces by texture 
 
 These checks cover one view per second on one GL implementation. Sorting can still change equal-depth overlaps on other meshes or hardware. The production models keep their original order. The [generic renderer proposal](../plans/2026-12-22-static-mesh-prelit-batching.html) would instead carry the lighting choice per vertex and preserve triangle order. It requires its own measurement of eligible batch boundaries and its own speed test.
 
+## Does skipping unreachable lights help?
+
+**The slowest five seconds rose from 15.2 to 18.2 FPS (+19.7%) on cast1.** Both minima occurred at 217–222 seconds, the end of the second bench shot. At 225–230 seconds the gain was only 0.2 FPS. The main thread exceeded the 30 FPS budget on every measured frame of that departure in both runs.
+
+![Five-second FPS on cast1, time off CPU during swap and desktop shader coverage](../diagnostics/faery-garden-lap-2026-12-22/visibility.svg)
+
+| Moving night lap, 23 December | Off | On |
+|---|---:|---:|
+| First approach, 85–90 s | 23.6 FPS | 24.0 FPS |
+| First bench, 95–100 s | 18.6 FPS | 20.0 FPS |
+| First departure, 113–118 s | 20.0 FPS | 19.8 FPS |
+| Second bench, 215–220 s | 16.6 FPS | 18.4 FPS |
+| Worst five seconds, 217–222 s | 15.2 FPS | 18.2 FPS |
+| Second departure, 225–230 s | 20.2 FPS | 20.4 FPS |
+| Worst 15 seconds, 210–225 s | 18.13 FPS | 19.40 FPS |
+| Full 292 seconds | 21.82 FPS | 22.33 FPS |
+
+The enabled run presented 147 more frames (+2.3%). Of 58 non-overlapping five-second windows, 37 improved, 17 tied and four lost 0.2 FPS each. The worst single second rose from 15 to 18 FPS. Gaps longer than two refreshes fell from 70.8% to 66.1% of presentations, although gaps of five refreshes or longer rose from 56 to 74. The 99th percentile gap increased from 4,505 to 5,631 scanlines. The longest gap stayed at 6,757 scanlines.
+
+At 217–222 seconds, time off CPU inside EGL swap fell from 1,266 to 760 scanlines per frame. Main-thread CPU fell from 2,307 to 2,224 scanlines there and averaged 2,174 and 2,182 across the lap. The largest observed saving was in waiting for presentation. These profiles cannot isolate GPU execution time. All scanline figures are normalized equivalents at 60 Hz and 1,125 scanlines per refresh, independent of physical scanout. The device reported 59.94 Hz.
+
+**What the switch changes.** A mesh outside the reach of every local light can use a shader that omits local lighting. Cottage spill, lit windows and three levels of bloom stayed active. On desktop GL, all [292 sampled RGB images](../diagnostics/faery-garden-lap-2026-12-22/visibility-images.json) matched exactly and each view retained the same indexed draw and index counts. The simpler shader handled 8,532 draws and 23.6% of submitted triangle indices across the lap, including just 6.7% of indices at 217–222 seconds. These counts do not measure shaded pixels. Pixel equality was checked on desktop only.
+
+**Keep the default off pending a repeat in reverse order.** This pair used the same APK, first off and then on, with the level clock advancing from 22:05:16 to 22:10:08. The scorer verified 292 camera positions, all twelve lit cottages and the live value on each pass. The earlier build reached 20.2 FPS at its worst and averaged 24.29 FPS. Even the faster of these new runs fell short of both numbers. The change between builds and sessions remains unexplained. A reversed pair would help separate the switch’s effect from run order, especially for the rare long gaps.
+
 ## Night measurement record
+
+- Skip unreachable lights · [off](../diagnostics/faery-garden-lap-2026-12-22/visibility-off.json) · J‑dc1ba665dc33 and [on](../diagnostics/faery-garden-lap-2026-12-22/visibility-on.json) · J‑4a169fd8e2be
 
 - [Night pacing](../diagnostics/faery-garden-lap-2026-12-22/night-pacing.json) · J‑9bc4d2d7ab7f
 - [Detailed night rendering](../diagnostics/faery-garden-lap-2026-12-22/night-render.json) · J‑7bccf656fbfc

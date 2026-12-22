@@ -263,3 +263,44 @@ for y, key, label in [
 svg.append("""<text x="22" y="550" font-size="14">Bench shots shaded · normalized at 60 Hz and 1,125 scanlines per refresh · compare each timer separately</text>
 </g></svg>""")
 (OUT / "night-gpu.svg").write_text("\n".join(svg) + "\n")
+
+off, on = (read(OUT / f"visibility-{mode}.json") for mode in ("off", "on"))
+assert off["bench_seconds"] == on["bench_seconds"] == night["bench_seconds"]
+assert off["apk"] == on["apk"]
+images = read(OUT / "visibility-images.json")["on"]
+share = [
+    (i + 0.5, round(100 * simple / total, 2))
+    for i, (simple, total) in enumerate(
+        zip(images["skip_indices"], images["indices"], strict=True)
+    )
+]
+svg = comparison_plot(
+    "Cottage Walk · Skip unreachable lights",
+    "Nighttime FPS and time off CPU in EGL swap on cast1. Desktop GL counts show the share of triangle indices drawn with simpler shading.",
+)
+runs = [(off, "Off", "#a15309"), (on, "On", "#174b79")]
+band(
+    78,
+    "cast1 · rolling five-second FPS",
+    [10, 15, 20, 25, 30, 35],
+    [(label, color, intervals(run)) for run, label, color in runs],
+    30,
+)
+band(
+    237,
+    "cast1 · off CPU in EGL swap · normalized scanlines",
+    [0, 500, 1000, 1500, 2000],
+    [
+        (label, color, samples(run, "thread", "swap_off_cpu"))
+        for run, label, color in runs
+    ],
+)
+band(
+    394,
+    "Desktop · triangle indices using simpler shading (%)",
+    [0, 10, 20, 30, 40, 50],
+    [("On", "#174b79", share)],
+)
+svg.append("""<text x="22" y="550" font-size="14">Bench shots shaded · dashed target at 30 FPS · normalized at 60 Hz and 1,125 scanlines per refresh</text>
+</g></svg>""")
+(OUT / "visibility.svg").write_text("\n".join(svg) + "\n")

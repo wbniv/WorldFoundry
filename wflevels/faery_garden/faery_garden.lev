@@ -545,6 +545,7 @@
 		{ 'FX32' { 'NAME' "CausticStrength" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'FX32' { 'NAME' "CausticScale" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'I32' { 'NAME' "ToonBands" } { 'DATA' 0l } { 'STR' "0" } }
+		{ 'I32' { 'NAME' "Watercolor" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
 	}
 	{ 'OBJ'
 		{ 'NAME' "LookAt" }
@@ -1114,6 +1115,7 @@
 		{ 'I32' { 'NAME' "Mipmapping" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'I32' { 'NAME' "Frustum culling" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'I32' { 'NAME' "Static batching" } { 'DATA' 1l } { 'STR' "1" } }
+		{ 'I32' { 'NAME' "Skip unreachable lights" } { 'DATA' 0l } { 'STR' "0" } }
 		{ 'I32' { 'NAME' "About" } { 'DATA' 0l } { 'STR' "0" } }
 	}
 	{ 'OBJ'

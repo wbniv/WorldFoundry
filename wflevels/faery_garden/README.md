@@ -38,6 +38,9 @@ the slowest five seconds improved from 20.0 to 24.8 FPS. The original
 garden averaged 25.63 FPS and the revised garden averaged 28.61 FPS
 over the same 292 seconds in daylight. At night the revised garden
 dropped to 20.2 FPS at the second bench shot and averaged 24.29 FPS.
+On a newer build the [night lighting comparison](../../docs/diagnostics/faery-garden-lap-2026-12-22/visibility.svg)
+measured 15.2 FPS at worst with Skip unreachable lights off and 18.2 FPS
+with it on. The reason for the lower baseline remains open.
 The goal is 30 FPS throughout the lap.
 Use Still for fixed-camera comparisons.
 
@@ -53,7 +56,9 @@ Keep the clock advancing from the same start time, Garden seed at 121 and
 the FPS counter visible. A lap takes about five minutes. Compare five-second
 FPS at the same camera positions, including the bench cutaway, with the
 settings panel hidden. Under **Rendering**, Frustum culling and Static batching
-are independent live switches. Both default on.
+are independent live switches. Both default on. **Skip unreachable lights**
+defaults off. When enabled, meshes outside every local light’s range use a
+simpler shader. Keep cottage spill and bloom on when comparing this setting.
 
 [Moving-camera measurements](../../docs/investigations/2026-12-22-faery-garden-cpu.md) · [Renderer comparisons](../../docs/investigations/2026-12-22-faery-garden-performance.md) · [Chromecast Auto resolution](../../docs/plans/2026-12-22-chromecast-auto-resolution.md)
 

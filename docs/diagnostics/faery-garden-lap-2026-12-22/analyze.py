@@ -1,4 +1,4 @@
-"""Score an exact Cottage Walk lap. Usage: python3 analyze.py ROOT [--garden|--night|--materials] [render|pacing]
+"""Score an exact Cottage Walk lap. Usage: python3 analyze.py ROOT [--garden|--night|--materials|--visibility] [render|pacing]
 ROOT contains run-render/ and run-pacing/ from coordinator evidence downloads.
 """
 
@@ -203,13 +203,17 @@ def summarize_windows(windows):
     return result
 
 
-def analyze(root, mode, garden=False, night=False, variant=None):
+def analyze(root, mode, garden=False, night=False, variant=None, visibility=None):
     pair = variant is not None
     name = (
         "pair-frame"
         if pair
         else ("night-" if night else "garden-" if garden else "") + mode
     )
+    level = "fg_lap"
+    if visibility is not None:
+        level = "fg_" + visibility
+        name = "visibility-pacing"
     p = root / ("run-" + mode)
     receipt = read(p / "receipt.json")
     assert (
@@ -224,7 +228,7 @@ def analyze(root, mode, garden=False, night=False, variant=None):
         read(p / "launch-intent.json")["intent"]["extras"][
             "org.worldfoundry.screensaver.LEVEL"
         ]
-        == "fg_lap"
+        == level
     )
     assert read(OUT / "builds.json")[name]["apk"] == install["installed_sha256"]
     info = read(p / "summary.json")["runs"][0]
@@ -253,6 +257,9 @@ def analyze(root, mode, garden=False, night=False, variant=None):
         assert starts, "no grouped pass"
         boundary = starts[0].start()
         log = log[boundary:] if variant else log[:boundary]
+    if visibility is not None:
+        name = "visibility-" + visibility
+        variant = int(visibility == "on")
     markers = check_camera(log, night, variant)
     frames = [
         (m.start(), *[list(map(int, q.split(","))) for q in m.groups()])
@@ -332,7 +339,7 @@ def analyze(root, mode, garden=False, night=False, variant=None):
                     if start + i * N <= row[0] < row[1] <= start + (i + 5) * N
                 ]
             )
-            for i in (85, 113, 215, 225)
+            for i in ((85, 113, 215, 217, 225) if visibility else (85, 113, 215, 225))
         }
         by_cpu = sorted(rows, key=lambda row: row[2])
         peak = by_cpu[-1]
@@ -422,8 +429,18 @@ if __name__ == "__main__":
     trial.add_argument(
         "--garden", action="store_true", help="use the five-resident garden"
     )
+    trial.add_argument(
+        "--visibility", action="store_true", help="score the off and on night walks"
+    )
     parser.add_argument("modes", nargs="*")
     args = parser.parse_intermixed_args()
+    if args.visibility:
+        a, b = [
+            analyze(args.root / label, "pacing", night=True, visibility=label)
+            for label in ("off", "on")
+        ]
+        assert a["apk"] == b["apk"] and a["bench_seconds"] == b["bench_seconds"]
+        sys.exit(0)
     if args.materials:
         a, b = [analyze(args.root, "frame", night=True, variant=i) for i in (0, 1)]
         assert abs((b["lap_start_ns"] - a["lap_start_ns"]) / N - 298) < 0.25

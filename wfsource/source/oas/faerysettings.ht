@@ -22,7 +22,7 @@
     int32 Dialmarkers;               /* Minumum: 0 Maximum: 1 Default: 1 */
     int32 Clocksurround;               /* Minumum: 0 Maximum: 1 Default: 1 */
     int32 Numerals;               /* Minumum: 0 Maximum: 2 Default: 0 */
-    int32 Residents;               /* Minumum: 0 Maximum: 6 Default: 6 */
+    int32 Residents;               /* Minumum: 0 Maximum: 5 Default: 5 */
     int32 Flight;               /* Minumum: 0 Maximum: 1 Default: 1 */
     int32 Dailyactivities;               /* Minumum: 0 Maximum: 1 Default: 1 */
     int32 Fireflies;               /* Minumum: 0 Maximum: 1 Default: 1 */
@@ -49,15 +49,15 @@
     int32 Culldistantlights;               /* Minumum: 0 Maximum: 1 Default: 1 */
     int32 Gardenseed;               /* Minumum: 0 Maximum: 65535 Default: 121 */
     int32 Plantgap;               /* Minumum: 0 Maximum: 2 Default: 1 */
-    int32 Hourblooms;               /* Minumum: 0 Maximum: 96 Default: 48 */
+    int32 Hourblooms;               /* Minumum: 0 Maximum: 96 Default: 24 */
     int32 Meadowpalette;               /* Minumum: 0 Maximum: 11 Default: 1 */
     int32 Bellflowers;               /* Minumum: 0 Maximum: 48 Default: 24 */
     int32 Bellpalette;               /* Minumum: 0 Maximum: 11 Default: 3 */
-    int32 Banktrios;               /* Minumum: 0 Maximum: 288 Default: 144 */
+    int32 Banktrios;               /* Minumum: 0 Maximum: 288 Default: 72 */
     int32 Flowerspalette;               /* Minumum: 0 Maximum: 11 Default: 5 */
-    int32 Waterlilies;               /* Minumum: 0 Maximum: 27 Default: 18 */
+    int32 Waterlilies;               /* Minumum: 0 Maximum: 27 Default: 9 */
     int32 Lilypalette;               /* Minumum: 0 Maximum: 11 Default: 1 */
-    int32 Oakclusters;               /* Minumum: 0 Maximum: 130 Default: 91 */
+    int32 Oakclusters;               /* Minumum: 0 Maximum: 130 Default: 0 */
     int32 Spraypalette;               /* Minumum: 0 Maximum: 11 Default: 2 */
     int32 Riverbellflowers;               /* Minumum: 0 Maximum: 14 Default: 12 */
     int32 Riverpalette;               /* Minumum: 0 Maximum: 11 Default: 2 */
@@ -67,6 +67,7 @@
 	int32 Mipmapping;               /* Minumum: 0 Maximum: 1 Default: 1 */
     int32 Frustumculling;               /* Minumum: 0 Maximum: 1 Default: 1 */
     int32 Staticbatching;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Skipunreachablelights;               /* Minumum: 0 Maximum: 1 Default: 0 */
 	int32 About;               /* Minumum: 0 Maximum: 0 Default: 0 */
 };
 /*============================================================================*/

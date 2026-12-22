@@ -12,7 +12,13 @@ parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("work", type=Path)
 parser.add_argument("apk", type=Path)
 parser.add_argument("--night", action="store_true")
-parser.add_argument("--materials", action="store_true")
+trial = parser.add_mutually_exclusive_group()
+trial.add_argument("--materials", action="store_true")
+trial.add_argument(
+    "--visibility",
+    action="store_true",
+    help="two night entries differing only in Skip unreachable lights",
+)
 args = parser.parse_args()
 night = args.night
 work, apk = args.work.resolve(), args.apk.resolve()
@@ -66,27 +72,52 @@ if args.materials:
         "dup 325 >= if 1 else 0 then dup 685 mc! 298 * - 286 + dup 683 mc!",
     )
     replace("1 sys 10 0 sys then ;", "1 sys 686 mc@ 1 sys 10 0 sys then ;")
+if args.visibility:
+    import json
+
+    assert night
+    catalog = json.loads(
+        subprocess.check_output(
+            ["wftools/wf_attr_edit/target/release/catalog", oas / "faerysettings.oad"]
+        )
+    )
+    index = next(
+        f["index"] for f in catalog["fields"] if f["key"] == "Skip unreachable lights"
+    )
+    actor = json.loads((target / "actor-map.json").read_text())["indices"][
+        "FaerySettings"
+    ]
+    replace(
+        "1 sys 10 0 sys then ;",
+        f"1 sys {actor} {index} property@ if else drop -1 then 1 sys 10 0 sys then ;",
+    )
+
 assert '"Cottage Walk"' in s and "\"Show framerate\" } { 'DATA' 1l" in s
-lev.write_text(s)
 run = subprocess.run
-run(
-    ["bash", "wftools/wf_blender/build_level_binary.sh", "faery_garden"],
-    env=dict(
-        os.environ,
-        WF_OAD_DIR=str(oas),
-        WF_LEVEL_DIR=str(target),
-        WF_LEVEL_OUT_DIR=str(work),
-        WF_ROTATION_TIMER="1",
-    ),
-    check=True,
-)
-level = work / "fg_lap-standalone.iff"
-(work / "faery_garden-standalone.iff").replace(level)
-run(["python3", src / "about.py", level], check=True)
 manifest = work / "levels.manifest"
-manifest.write_text(
-    "title WF Clocks\nprompt Choose a clock\nlevel fg_lap-standalone.iff | Garden\n"
-)
+entries = ["title WF Clocks", "prompt Choose a clock"]
+for name in ("fg_off", "fg_on") if args.visibility else ("fg_lap",):
+    if name == "fg_on":
+        field = "\"Skip unreachable lights\" } { 'DATA' 0l } { 'STR' \"0\" }"
+        replace(field, field.replace("0l", "1l").replace('"0"', '"1"'))
+    lev.write_text(s)
+    run(
+        ["bash", "wftools/wf_blender/build_level_binary.sh", "faery_garden"],
+        env=dict(
+            os.environ,
+            WF_OAD_DIR=str(oas),
+            WF_LEVEL_DIR=str(target),
+            WF_LEVEL_OUT_DIR=str(work),
+            WF_ROTATION_TIMER="1",
+        ),
+        check=True,
+    )
+    level = work / (name + "-standalone.iff")
+    (work / "faery_garden-standalone.iff").replace(level)
+    run(["python3", src / "about.py", level], check=True)
+    title = "Garden" if name == "fg_lap" else "Garden " + name[3:]
+    entries.append(f"level {level.name} | {title}")
+manifest.write_text("\n".join(entries) + "\n")
 bundle = work / "cd.iff"
 run(
     [
@@ -100,7 +131,14 @@ run(
     ],
     check=True,
 )
-for profile in ("frame",) if args.materials else ("pacing", "render"):
+profiles = (
+    ("frame",)
+    if args.materials
+    else ("pacing",)
+    if args.visibility
+    else ("pacing", "render")
+)
+for profile in profiles:
     profile_args = work / (profile + ".txt")
     # Identical sizes leave the target unchanged and provide periodic clock anchors.
     profile_args.write_text(

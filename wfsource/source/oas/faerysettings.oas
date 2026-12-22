@@ -40,5 +40,6 @@ TYPEHEADER(Faery Settings,FaerySettings)
     @include clocktime.inc
     @include global_settings.inc
     @include mesh_rendering.inc
+    @include light_visibility.inc
     @include about_settings.inc
 TYPEFOOTER
