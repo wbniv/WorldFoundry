@@ -31,12 +31,7 @@ sky_dome.build(
 holder = actor(
     "BeechSettings",
     "beechsettings",
-    **{
-        "Camera": "Journey" if OUT == HERE else "Tour",
-        "Bloom intensity": 45,
-        "Bloom radius": 34,
-        "Scene resolution": "Full",
-    },
+    Camera="Journey" if OUT == HERE else "Tour",
 )
 materials = {}
 

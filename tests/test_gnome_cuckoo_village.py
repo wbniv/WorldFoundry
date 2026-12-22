@@ -4,6 +4,7 @@ import gzip
 import hashlib
 import json
 import math
+import re
 from pathlib import Path
 
 import level_modules
@@ -73,3 +74,28 @@ def test_camera_joins_and_poses():
         ]
     for i in range(3):
         assert actor_map["bones"][f"ClockBird{i}"] == ["Root", "Neck", "Beak", "Tail"]
+
+def test_reset_values_match_the_exported_beech_settings():
+    # Android removes the launch override when the advertised default is selected.
+    asset = ROOT / "android/screensaver/src/clocks/assets/gnome-cuckoo-village-settings.json"
+    (owner,) = json.loads(asset.read_text())["objects"]
+    actors = (LEVEL / "gnome_cuckoo_village.lev").read_text().split("{ 'OBJ'")
+    actor = actors[owner["owner"]]
+    assert actor.lstrip().startswith("""{ 'NAME' "BeechSettings" }""")
+    fields = dict(
+        re.findall(r"""\{ 'I32' \{ 'NAME' "([^"]+)" \} \{ 'DATA' (-?\d+)l \}""", actor)
+    )
+    defaults = {s["key"]: s["value"] for s in owner["settings"] if "value" in s}
+    expected = {"Scene resolution": "1", "Bloom intensity": "45", "Bloom radius": "34"}
+    assert {k: fields[k] for k in expected} == expected
+    assert {k: defaults[k] for k in expected} == expected
+    for key, value in defaults.items():
+        assert {"true": "1", "false": "0"}.get(value, value) == fields[key], key
+
+    # The runtime stores the OAD header and the fields after the inherited actor.
+    schemas = ROOT / "wfsource/source/oas"
+    schema = (schemas / "beechsettings.oad").read_bytes()
+    inherited = (schemas / "actor.oad").stat().st_size
+    descriptor = schema[:80] + schema[inherited:]
+    standalone = LEVEL.parent / "gnome_cuckoo_village-standalone.iff"
+    assert descriptor in standalone.read_bytes()

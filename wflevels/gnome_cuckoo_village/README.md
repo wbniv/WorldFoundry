@@ -29,6 +29,16 @@ this visit. Houses 1 keeps just the cutaway. The default is 96.
 The last four sites add one home per route. Camera choices 1–3 hold the tree,
 underground room or lantern. Choice 4 is the accelerated one-minute Tour.
 
+## Lighting defaults
+
+Reset and first launch use Full scene resolution, 45% bloom intensity and
+34% bloom radius. Full uses the native scene size. On Cast1 the 30 FPS goal
+applies at 1920 × 1080. Use Auto, Half or Third only for a separate comparison.
+
+Keep these defaults in [BeechSettings](../../wfsource/source/oas/beechsettings.oas).
+Blender and Android both inherit them from the generated descriptor. Overriding
+them in the level generator alone makes Android show the wrong reset values.
+
 ## Authoring
 
 Edit the plan's `geometry.js` for the scene or `layout_data.py` for placement.

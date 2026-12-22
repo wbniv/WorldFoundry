@@ -22,6 +22,9 @@ TYPEHEADER(Beech Settings,BeechSettings)
     TYPEENTRYINT32(Numerals,,0,3,0,"Arabic|Roman|24 hour|None",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Main clock labels")
     PROPERTY_SHEET_FOOTER
     @include clocktime.inc
+@define DEFAULT_BLOOM_INTENSITY 45
+@define DEFAULT_BLOOM_RADIUS 34
+@define DEFAULT_SCENE_RESOLUTION 1
     @include scenelighting.inc
     @include global_settings.inc
 TYPEFOOTER
