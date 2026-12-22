@@ -32,7 +32,18 @@
     "SkySettings": 30,
     "SkyNight": 31,
     "SkyDay": 32,
-    "SkyWarm": 33
+    "SkyWarm": 33,
+    "Phong_52": 34,
+    "Phong_240": 35,
+    "Phong_552": 36,
+    "Phong_992": 37,
+    "Phong_2256": 38,
+    "Phong_4032": 39,
+    "Phong_9120": 40,
+    "Phong_16256": 41,
+    "FlatLabel": 42,
+    "PhongLabel": 43,
+    "SoloLabel": 44
   },
   "preset": "default"
 }

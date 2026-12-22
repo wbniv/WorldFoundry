@@ -74,4 +74,4 @@ def test_the_committed_textures_are_the_generators(sky):
 
 def test_the_sky_was_added_after_every_earlier_actor():
     ids = json.loads((BASELINE / 'actor-map.json').read_text())['indices']
-    assert sorted(ids, key=ids.get)[-4:] == ['SkySettings', 'SkyNight', 'SkyDay', 'SkyWarm']
+    assert sorted(ids, key=ids.get)[29:33] == ['SkySettings', 'SkyNight', 'SkyDay', 'SkyWarm']

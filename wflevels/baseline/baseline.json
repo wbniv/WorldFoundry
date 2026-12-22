@@ -51,7 +51,11 @@
     "camera_mode": 122,
     "sky_night": 123,
     "sky_day": 124,
-    "sky_warm": 125
+    "sky_warm": 125,
+    "lower_pots": 126,
+    "upper_pots": 127,
+    "flat_label": 128,
+    "solo_label": 129
   },
   "presets": [
     "default",
@@ -81,6 +85,7 @@
     "spacing": 3.2,
     "first_x": -11.2,
     "row_y": 10,
+    "row_height": 2.2,
     "label_y": 8.4,
     "colour": [
       0.85,

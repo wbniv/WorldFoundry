@@ -355,7 +355,7 @@ def _read_iff_chunks(data: bytes) -> dict:
         size = struct.unpack_from('<I', data, off + 4)[0]
         off += 8
         payload = data[off:off + size]
-        if tag in ('MSHD', 'UV2 ') and (tag in chunks or len(payload) != size):
+        if tag in ('MSHD', 'UV2 ', 'NORM') and (tag in chunks or len(payload) != size):
             raise ValueError(f'Duplicate or truncated {tag}')
         chunks[tag] = payload
         off += size
@@ -445,6 +445,16 @@ def _load_mesh_iff(filepath: str):
             material['opacity'] = value / 65536
     if 'MSHD' in chunks:
         _shader_module().decode(chunks['MSHD'], materials, filepath)
+    if 'NORM' in chunks:
+        if not materials or len(chunks['NORM']) != 4 * n_verts:
+            raise ValueError(f'{filepath}: mismatched NORM count')
+        normals = []
+        for word, in struct.iter_unpack('<I', chunks['NORM']):
+            vec = tuple(((((word >> shift) & 1023) ^ 512) - 512) / 511 for shift in (0, 10, 20))
+            if word >> 30 or abs(math.hypot(*vec)-1) > .002:
+                raise ValueError(f'{filepath}: invalid NORM vector')
+            normals.append(vec)
+        materials[0]['normals'] = normals
     if 'UV2 ' in chunks:
         if not materials or len(chunks['UV2 ']) != 4 * n_verts:
             raise ValueError(f'{filepath}: mismatched UV2 count')
@@ -814,6 +824,8 @@ def _encode_mesh_iff(blobj, filepath: str) -> bytes:
         uv_layer = bm.loops.layers.uv[mesh.uv_layers[0].name]
         light_layer = bm.loops.layers.uv[mesh.uv_layers[1].name]
     split_light = []
+    normal_layer = bm.loops.layers.float_vector.get('wf_normal')
+    split_normals = []
     color_name = blobj.get('wf_baked_vertex_color', '')
     color_layer = bm.loops.layers.color.get(color_name) if color_name else None
     if color_name and color_layer is None:
@@ -873,10 +885,17 @@ def _encode_mesh_iff(blobj, filepath: str) -> bytes:
                 if not all(0 <= c <= 1 for c in pair):
                     raise ValueError(f'{blobj.name}: UV2 outside unit square')
                 light_uv = tuple(round(c*65535) for c in pair)
-            key = (orig_vi, u_key, v_key, packed_color, morph_meta, light_uv)
+            normal = ()
+            if normal_layer is not None:
+                n = loop[normal_layer]
+                if not 0.998 <= n.length <= 1.002:
+                    raise ValueError(f'{blobj.name}: wf_normal must be a unit vector')
+                normal = (sum((round(c*511) & 1023) << (10*i) for i, c in enumerate(n)),)
+            key = (orig_vi, u_key, v_key, packed_color, morph_meta, light_uv, normal)
             if key not in split_map:
                 split_map[key] = len(split_verts)
                 split_light.append(light_uv)
+                split_normals.append(normal)
                 split_verts.append((bm.verts[orig_vi].co.copy(), u, v, packed_color))
                 split_rig.append((rig[orig_vi] if rig is not None else ()) +
                                  (dfrm_meta[orig_vi] if dfrm_meta is not None else ()) +
@@ -900,7 +919,8 @@ def _encode_mesh_iff(blobj, filepath: str) -> bytes:
                 int(round(u * 65536)), int(round(v * 65536)), color)
     # Metadata is part of identity: coincident roots with different rig roles
     # must not merge even when their position and UV are identical.
-    keys=[_vkey(*v)+meta+mm+uv2 for v,meta,mm,uv2 in zip(split_verts,split_rig,split_morph,split_light)]
+    keys = [_vkey(*v)+meta+mm+uv2+n for v,meta,mm,uv2,n in
+            zip(split_verts, split_rig, split_morph, split_light, split_normals)]
     _canon={key:i for i,key in enumerate(sorted(set(keys)))}
     _old_to_new=[_canon[key] for key in keys]
     _canon_verts=[None]*len(_canon);_canon_rig=[None]*len(_canon);_canon_morph=[None]*len(_canon)
@@ -915,6 +935,14 @@ def _encode_mesh_iff(blobj, filepath: str) -> bytes:
     _faces.sort()
     face_triples = _faces
 
+    norm_chunk = b''
+    if normal_layer is not None:
+        if rig is not None or dfrm_meta is not None or pose is not None or morph is not None:
+            raise ValueError(f'{blobj.name}: wf_normal requires a rigid mesh')
+        normals = bytearray(4*len(_canon))
+        for dst, packed in zip(_old_to_new, split_normals):
+            struct.pack_into('<I', normals, dst*4, *packed)
+        norm_chunk = _write_iff_chunk('NORM', normals)
     uv2_chunk = b''
     if uses_lightmap:
         pairs = [None]*len(_canon)
@@ -1028,7 +1056,7 @@ def _encode_mesh_iff(blobj, filepath: str) -> bytes:
         mshd = _shader_module().encode(shader_slots, _write_iff_chunk, filepath)
     # Assemble MODL
     inner = (
-        _write_iff_chunk('VRTX', bytes(vrtx)) + uv2_chunk + lrig +
+        _write_iff_chunk('VRTX', bytes(vrtx)) + norm_chunk + uv2_chunk + lrig +
         _write_iff_chunk('MATL', matl) + opac + mshd +
         _write_iff_chunk('FACE', bytes(face_data)) + dfrm_chunk_bytes + mrph_chunk_bytes + pose_bytes
     )
@@ -1237,6 +1265,10 @@ class WF_OT_import_level(bpy.types.Operator, ImportHelper):
                             vi = mesh.loops[li].vertex_index
                             uv_layer.data[li].uv = uvs[vi]
 
+                if materials and 'normals' in materials[0]:
+                    directions = mesh.attributes.new('wf_normal', 'FLOAT_VECTOR', 'CORNER')
+                    for loop in mesh.loops:
+                        directions.data[loop.index].vector = materials[0]['normals'][loop.vertex_index]
                 if materials and 'uv2' in materials[0]:
                     second = mesh.uv_layers.new(name="Lightmap")
                     for loop in mesh.loops:

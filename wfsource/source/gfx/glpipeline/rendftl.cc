@@ -75,7 +75,13 @@ RenderObject3D::RenderPoly3DFlatTextureLit(Primitive* primitive)
         CalcUV(poly.tpage, uArr[i], vArr[i], *poly.pPixelMap, v[i].u, v[i].v);
     }
 
-    const Vector3_PS& n = globalRendererVariables.currentRenderFace->normal;
+    const auto& face = *globalRendererVariables.currentRenderFace;
+    if (_drawNormals) {
+        v[0].normal = _drawNormals[face.v1Index];
+        v[1].normal = _drawNormals[face.v2Index];
+        v[2].normal = _drawNormals[face.v3Index];
+    }
+    const Vector3_PS& n = face.normal;
     RendererBackendGet().SetOpacity(globalRendererVariables.currentRenderMaterial->GetOpacity());
     RendererBackendGet().DrawTriangle(v[0], v[1], v[2],
                                       n.X().AsFloat(),

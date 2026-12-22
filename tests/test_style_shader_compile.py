@@ -117,6 +117,27 @@ int main(int argc, char** argv) {
         if (!checkFill(0,-1,1,255)) return 12;
         glUniform1i(glGetUniformLocation(p,"u_lighting"),1);
         if (!checkFill(0,1,0,102)) return 13;
+        // Opposing X directions cancel near the centre. Only normalizing after
+        // interpolation recovers a fully illuminated Z there.
+        const float normals[] = {1,0,0, -1,0,0, 0,0,1};
+        GLuint nbo=0; glGenBuffers(1,&nbo); glBindBuffer(GL_ARRAY_BUFFER,nbo);
+        glBufferData(GL_ARRAY_BUFFER,sizeof normals,normals,GL_STATIC_DRAW);
+        glEnableVertexAttribArray(3); glVertexAttribPointer(3,3,GL_FLOAT,GL_FALSE,0,nullptr);
+        glUniform1i(glGetUniformLocation(p,"u_lighting"),2);
+        glUniform3f(glGetUniformLocation(p,"u_ambient"),0,0,0);
+        glUniform3f(glGetUniformLocation(p,"u_light_dir[0]"),0,0,1);
+        glUniform3f(glGetUniformLocation(p,"u_light_color[0]"),1,1,1);
+        if (!checkFill(0,1,0,253)) return 15;
+        glDisableVertexAttribArray(3);
+        glVertexAttrib3f(3,1,0,1);
+        const float scale[] = {2,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1};
+        glUniformMatrix4fv(glGetUniformLocation(p,"u_mv"),1,GL_FALSE,scale);
+        if (!checkFill(0,1,0,228)) return 16;
+        glUniformMatrix4fv(glGetUniformLocation(p,"u_mv"),1,GL_FALSE,identity);
+        glVertexAttrib3f(3,0,0,1);
+        glUniform3f(glGetUniformLocation(p,"u_light_color[0]"),0,0,0);
+        glUniform3f(glGetUniformLocation(p,"u_ambient"),0.4f,0.4f,0.4f);
+        glUniform1i(glGetUniformLocation(p,"u_lighting"),1);
         GLint wash = glGetUniformLocation(p,"u_watercolor");
         if (wash >= 0) {
             glUniform4f(wash, 1, .7f, .6f, .45f);

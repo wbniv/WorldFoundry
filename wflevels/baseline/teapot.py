@@ -43,8 +43,7 @@ def _bernstein(u):
     return (v * v * v, 3 * u * v * v, 3 * u * u * v, u * u * u)
 
 
-def _evaluate(patch, s, t):
-    bs, bt = _bernstein(s), _bernstein(t)
+def _weighted(patch, bs, bt):
     out = [0.0, 0.0, 0.0]
     for i in range(4):
         for j in range(4):
@@ -54,6 +53,27 @@ def _evaluate(patch, s, t):
             out[1] += w * point[1]
             out[2] += w * point[2]
     return out
+
+
+def _evaluate(patch, s, t):
+    return _weighted(patch, _bernstein(s), _bernstein(t))
+
+
+def _derivative(u):
+    v = 1 - u
+    return (-3*v*v, 3*v*(1-3*u), 3*u*(2-3*u), 3*u*u)
+
+
+def normal(patch, s, t):
+    """Outward dP/dt × dP/ds. Approach a collapsed edge from inside its patch."""
+    for a, b in ((s, t), (s + (0.5-s)*1e-6, t + (0.5-t)*1e-6)):
+        ds = _weighted(patch, _derivative(a), _bernstein(b))
+        dt = _weighted(patch, _bernstein(a), _derivative(b))
+        n = _cross(dt, ds)
+        length = _dot(n, n)**0.5
+        if length > 1e-12:
+            return tuple(c/length for c in n)
+    raise ValueError("singular teapot patch")
 
 
 def _sub(a, b):
@@ -74,9 +94,10 @@ def _area(vertices, triangle):
     return 0.5 * (x[0] * x[0] + x[1] * x[1] + x[2] * x[2]) ** 0.5
 
 
-def tessellate(n, scale=1.0, patches=None):
+def tessellate(n, scale=1.0, patches=None, *, samples=None):
     """Return (vertices, triangles) at tessellation level n, scaled, outward-wound.
 
+    Pass an empty samples list to retain each triangle’s patch and three parameter pairs.
     n = 1 gives 52 faces (every patch one quad) and is the coarsest level.
     """
     if n < 1 or int(n) != n:
@@ -96,10 +117,14 @@ def tessellate(n, scale=1.0, patches=None):
         for s in range(n):
             for t in range(n):
                 a, b, c, d = grid[s][t], grid[s][t + 1], grid[s + 1][t + 1], grid[s + 1][t]
-                for triangle in ((a, b, c), (a, c, d)):
-                    if len(set(triangle)) == 3:
-                        triangles.append(triangle)
-    triangles = [t for t in triangles if _area(vertices, t) > 1e-12]
+                for tri, middle in (((a,b,c), (s,t+1)), ((a,c,d), (s+1,t))):
+                    if len(set(tri)) != 3 or _area(vertices, tri) <= 1e-12:
+                        continue
+                    triangles.append(tri)
+                    if samples is not None:
+                        corners = [(s,t), (s+1,t+1)]
+                        corners.insert(1 if middle[0] == s else 2, middle)
+                        samples.append((patch, [(i/n, j/n) for i,j in corners]))
     used = sorted({i for t in triangles for i in t})
     renumber = {old: new for new, old in enumerate(used)}
     vertices = [vertices[i] for i in used]

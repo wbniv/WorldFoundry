@@ -690,6 +690,8 @@ Plan: [global level settings](plans/2026-11-22-global-level-settings.md).
 
 ### Materials and Cast1 performance
 
+For curved objects, test [Phong on rigid meshes](howto/shaders.md) first. Look for visible bands across a lantern or globe. If the outer rim looks polygonal, change the geometry. Keep sharp corners at the joins. Compare Flat and Phong at the same distance with the same mesh, then test a lower triangle count separately. Check the actual draw path in the [Baseline profile](../wflevels/baseline/README.md#cpu-and-gpu-profiling-on-linux).
+
 #### Mipmaps and geometry LOD are separate
 
 The global **Mipmapping** setting is on by default, but it can only use mip levels that the level's assets and backend provide. A new level does not automatically acquire mipmapped textures. List suitable minified textures in its `textile.flags` as `MIPMAP_TEXTURES=texture-a.tga,texture-b.tga`; the level build passes that list to Textile and attaches the generated mip assets. For a working example see [Gompa's flags](../wflevels/monastery_village/textile.flags). Verify the built output and the actual target backend, then compare the live setting off/on/off in one running build with the camera and other settings fixed. Show presented FPS over recorded windows, inspect near and far views and measure GPU memory separately from the level's arena.
@@ -2189,3 +2191,21 @@ The lava lamp ([plan](plans/2026-11-26-lava-lamp.md)) replaced Codex's lava-lamp
 
 - **Morph targets.** Shape keys named `morph_<name>` (at most six, relative to the basis) export as an `MRPH` mesh chunk; an optional corner colour layer of the same name gives the target a shade. A mesh with `wf_morph` set and no such keys gets an empty chunk: a pure tint actor. A script poses it with `deform-block` kind 7 and ten cells: six weights, tint R G B, glow. The material must be prelit with a baked vertex colour layer (`wf_prelit`, `wf_baked_vertex_color`), because only prelit materials are Gouraud-shaded. Write vertex colours with `color_srgb`, not `color`, or Blender stores your shade as linear and the engine shows it brighter.
 - **Maximum surface height.** A hidden global setting (`global_settings.inc`): set `wf_Maximum surface height` on the level's settings object and an Android TV draws at most that many rows and scales up. The lava lamp sets 1080, so a 4K TV holds 60 FPS.
+
+## Level catalogue
+
+Run these commands from the repository root. The collector reads local assets without rebuilding levels. The viewer reads only the resulting JSON.
+
+```sh
+python3 scripts/level_catalogue.py build-docker/catalogue/levels.json
+python3 scripts/view_level_catalogue.py build-docker/catalogue/levels.json build-docker/catalogue/levels.html
+python3 scripts/view_level_catalogue.py build-docker/catalogue/levels.json build-docker/catalogue/levels.md
+```
+
+Open the HTML file locally. Search for a model, setting or shader, filter by manifest and select a level for its packed model table. Print the current selection to PDF from the browser. Use Markdown for a static comparison.
+
+- The collector combines manifest IDs, standalone files and recipes, level scripts and level source files. Multiple menus can refer to one ID. Diagnostic builds, development levels and screensaver variants have their own rows. Manifest membership alone does not establish a public release.
+- To include locally built variants from another checkout, add `--supplement /path/to/other/wflevels` to the first command. Local files win. Each packed record includes its origin and SHA-256. Supplementary builds may be from another revision.
+- Schema 1 contains a `levels` array. Each record has an ID, title, manifest list, optional source metadata, optional packed metrics and optional Phong review. Missing data is null. Source actor counts, atlas settings and controls may differ from an older build. Empty feature lists mean no recognised optional model chunks were found.
+- The packed model list includes vertices, triangle counts, lit and prelit faces, material slots, shader tags, rig and opacity chunks. The bend estimate joins equal positions in one material slot and counts edges with two lit faces meeting at 3° to 75°. Exclude invisible proxies, deliberate bevels and seams during review.
+- Edit [Phong review targets](plans/2026-12-22-phong/targets.json) independently of the measurements. Screensaver variants inherit base recommendations unless explicitly listed. Track decisions in the [Phase 2 checklist](plans/2026-12-22-phong-todo.md).

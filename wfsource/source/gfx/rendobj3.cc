@@ -84,6 +84,7 @@ RenderObject3D::RenderObject3D( Memory& memory, const RenderObject3D& obj3d )
 	_vertexCount = obj3d._vertexCount;
 	_vertexList = obj3d._vertexList;
     _lightUV = obj3d._lightUV;
+    _normals = obj3d._normals;
     if(!_lionRig.empty()) {
         _vertexList=new(memory) Vertex3D[_vertexCount];
         for(int i=0;i<_vertexCount;i++) _vertexList[i]=obj3d._vertexList[i];
@@ -304,6 +305,20 @@ RenderObject3D::RenderObject3D(Memory& memory, binistream& input,int32 userData,
                     poseBytes.resize(chunkIter->BytesLeft());
                     if (!poseBytes.empty()) chunkIter->ReadBytes(poseBytes.data(), int(poseBytes.size()));
                 }
+                break;
+            }
+            case IFFTAG('N','O','R','M'):
+            {
+                const size_t bytes = chunkIter->BytesLeft();
+                if (!vertexList || _normals || bytes != size_t(vertexCount)*4) {
+                    badShaderSlots = true;
+                    break;
+                }
+                auto* normals = new (memory) unsigned[vertexCount];
+                chunkIter->ReadBytes(normals,int(bytes));
+                _normals = normals;
+                for (int i=0; i<vertexCount; ++i)
+                    if (!normals[i] || normals[i] >> 30) badShaderSlots = true;
                 break;
             }
             case IFFTAG('U','V','2',' '):

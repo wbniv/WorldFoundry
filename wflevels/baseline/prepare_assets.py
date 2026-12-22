@@ -32,6 +32,11 @@ def prepare():
         x, y = (i % 4) * 128, (i // 4) * 32
         draw.text((x + 64, y + 16), text, font=font, anchor='mm', fill='#f0f3f4')
     teapot_atlas.save(HERE / 'teapot-labels.tga')
+    rows = Image.new('RGB', (128, 64), '#172028')
+    draw = ImageDraw.Draw(rows)
+    for i, text in enumerate(('FLAT', 'PHONG')):
+        draw.text((64, 16+i*32), text, font=font, anchor='mm', fill='#f0f3f4')
+    rows.save(HERE / 'shading.tga')
     swatch = Image.new('RGB', (128, 128), '#152c40')
     draw = ImageDraw.Draw(swatch)
     for y in range(8):

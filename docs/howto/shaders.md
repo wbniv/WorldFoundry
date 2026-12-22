@@ -356,7 +356,8 @@ cargo test --offline --manifest-path wftools/textile-rs/Cargo.toml pack_lightmap
 
 - Desktop GL injects GLSL 330 core. Android GLES and WebGL 2 inject GLSL ES 300 with high precision for floats and integers. Omit `#version` in bridge sources.
 - The built-in vertex locations are 0 position, 1 colour, 2 UV, 3 normal, 4 opacity, 5 dark palette, 6 light palette and, in the scene variant, 7 UV2. Read the current declarations in `kVS` before copying an example. The compact mesh path decodes normals before lighting.
-- The current triangle path supplies one face normal to all three corners. For smooth surfaces see the [proposed shared normals for Phong and cel shading](../plans/2026-12-22-cel-and-watercolor.md#baseline).
+- Flat lighting uses one normal per face. For per-pixel diffuse lighting on a rigid, lit Standard mesh, export unit corner normals with Blender’s `wf_normal` attribute and write 1 to the actor’s `INDEXOF_PHONG` mailbox. Write 0 to restore Flat. Missing `NORM` data leaves face lighting in place. See the [Baseline example](../../wflevels/baseline/README.md#flat-and-phong-teapots).
+- Measure static and streaming paths separately. Static draws reuse uploaded normals. Streaming unpacks them each frame. Compare [FPS, CPU and GPU](../plans/2026-12-22-phong.html#cost) on matched geometry and report both Flat controls. A change smaller than the drift between controls needs another run.
 - Keep light vectors and normals in the same space. Perturb the normal before fog and preserve opacity, palette handling and cutouts. Never sample a relief map for an unrelated material.
 - The bridge binds uniforms the backend knows about. A new sampler or slider needs host-side binding. Use a constant for a first diagnostic.
 - For a level setting, follow the existing OAS registration and generated header/schema workflow. Expose each independently tested feature live. Hold camera and lighting steady for comparisons.

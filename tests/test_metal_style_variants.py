@@ -158,8 +158,17 @@ def test_compile_material_variants_with_apple_toolchain(tmp_path):
                 defines = ["-DWF_INDEXED_PALETTE=1", "-DWF_WATERCOLOR=1"]
             elif variant == "WF_STYLE":
                 defines = ["-DWF_WATERCOLOR=1"]
+            if variant in ("WF_SCENE", "WF_STYLE"):
+                defines.append("-DWF_PHONG=1")
             subprocess.run(
                 ["xcrun", "--sdk", sdk, "metal", "-c", *defines, "-D" + variant + "=1",
                  str(shader), "-o", str(tmp_path / f"{sdk}-{variant}.air")],
                 check=True, timeout=60,
             )
+
+def test_phong_uses_interpolated_normals_in_scene_and_style():
+    for variant in ("WF_SCENE", "WF_STYLE"):
+        tokens = " ".join(preprocess(kmsl(), {variant, "WF_PHONG"}))
+        assert "normalize ( cof * v . normal )" in tokens
+        assert "float3 N = normalize ( v . lit )" in tokens
+    assert "const bool styled = u.lighting == 2" in BACKEND.read_text()

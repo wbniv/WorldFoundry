@@ -30,6 +30,14 @@ struct RBVertex
     float r, g, b;
     float u, v;
     unsigned uv2 = 0;
+    unsigned normal = 0; // NORM, signed 10:10:10. Zero keeps the geometric face normal.
+    void ShadingNormal(float& x, float& y, float& z) const {
+        if (!normal) return;
+        auto decode = [](unsigned v) { return (int((v & 1023u) ^ 512u) - 512) / 511.f; };
+        x = decode(normal);
+        y = decode(normal >> 10);
+        z = decode(normal >> 20);
+    }
 };
 
 // Opaque, backend-owned GPU texture. The GL backend keeps a texture name in

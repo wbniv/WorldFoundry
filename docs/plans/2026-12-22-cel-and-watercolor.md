@@ -76,11 +76,11 @@ Trial A keeps the existing path. Trial B needs no extra lighting targets. Trials
 
 ## Baseline · One row per shader
 
-Duplicate the [existing eight Utah teapots](2026-10-31-baseline-utah-teapots.md) for each shader. Leave the original row where it stands. The first comparison puts **24 pots in the same view**. Read down a column to compare shading and across a row to compare tessellation.
+Duplicate the [existing eight Utah teapots](2026-10-31-baseline-utah-teapots.md) for each shader. Leave the original row where it stands. [Phong Phase 1](2026-12-22-phong.html#phase1) updates the playable Baseline level with **16 pots in two rows**, Flat and Phong. The later cel shader adds the third row for 24 pots. Read down a column to compare shading and across a row to compare tessellation.
 
 ![The original row and its face-count boards in the engine](2026-10-31-baseline-utah-teapots/in-engine-spawn.png)
 
-**Proposed front view** · Each cell gives the triangle count of one pot. The image above shows the original row only.
+**Proposed front view after cel shading** · Each cell gives the triangle count of one pot. The image above shows the original row only.
 
 | Row, top to bottom | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -147,7 +147,7 @@ Start with the [shared Phong normals](#baseline). The [boxfish generator](../../
 
 ### Implementation and review order after approval
 
-1. Freeze these references. Build the shared normals and Phong row, then add the cel row. Exercise the ramp on a rotating pot, an unlit patch and a three-tone prelit patch. Then check the real fish in close and wide views, both Aquarium entries and the screensaver build. Verify the realistic sibling and unrelated style-off fixtures are unchanged.
+1. Freeze these references. Reuse the [implemented Baseline normals and Phong row](../../wflevels/baseline/README.md#flat-and-phong-teapots) and add the cel row. Compare cel against Phong to isolate the ramp cost, keeping the normal stream fixed. Exercise the ramp on a rotating pot, an unlit patch and a three-tone prelit patch. Then check the real fish in close and wide views, both Aquarium entries and the screensaver build. Verify the realistic sibling and unrelated style-off fixtures are unchanged.
 2. Try the Watercolor wash on the [village test scene](2026-12-22-gnome-cuckoo-village.html#watercolor-renderer) with ordinary lighting. Compare A and B first. Prototype C and D only if the picture needs more. Use one shared view selection mechanism wherever both lighting and illustration are requested.
 3. Verify desktop GL, Android GLES, WebGL 2 and Metal. Cover static and streamed draws, indexed and direct textures, cutouts, animation, context restoration and switching straight from the reef to the village and back. Inspect the first frame, the next frame and a steady pan. For C and D inspect local light, emission, filtered bloom and final colour individually.
 4. For performance comparisons expose each independent feature on a live level setting. Hold camera, seed, time, population and resolution fixed. Show FPS and record complete off → on → off windows. Restore the chosen defaults. The paired stills above establish appearance only.

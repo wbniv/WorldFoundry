@@ -217,6 +217,14 @@ vertex VertexOut wf_vs(VertexIn v                  [[stage_in]],
     o.sceneEye = (u.mv * float4(v.pos,1.0)).xyz;
 #endif
 
+#ifdef WF_PHONG
+    if (u.lighting == 2) {
+        // Columns of the cofactor matrix give inverse transpose up to determinant.
+        float3 a = u.mv[0].xyz, b = u.mv[1].xyz, c = u.mv[2].xyz;
+        float3x3 cof = float3x3(cross(b,c), cross(c,a), cross(a,b));
+        o.lit = normalize(cof * v.normal) * sign(dot(a, cof[0]));
+    } else
+#endif
     if (u.lighting != 0) {
         float3 N = normalize((u.mv * float4(v.normal, 0.0)).xyz);
 #ifdef WF_IMPASTO
@@ -368,16 +376,36 @@ fragment float4 wf_fs(VertexOut v                  [[stage_in]],
 #endif
                       sampler          smp         [[sampler(0)]])
 {
+#ifdef WF_PHONG
+    float3 diffuse = v.lit;
+    if (u.lighting == 2) {
+        float3 N = normalize(v.lit);
+        float3 lit = u.ambient;
+        if (u.hemisphere.w > 0.0) {
+            float sky = 0.5 + 0.5 * dot(N, u.hemisphere.xyz);
+            float3 tint = mix(float3(0.82, 0.74, 0.66), float3(1.0, 1.06, 1.14), sky);
+            lit *= mix(float3(1.0), tint, u.hemisphere.w);
+        }
+        for (int i = 0; i < 3; ++i) {
+            lit += u.light_color[i].xyz *
+                   max(0.0, dot(N, u.light_dir[i].xyz));
+        }
+        diffuse = lit;
+    }
+#define WF_DIFFUSE diffuse
+#else
+#define WF_DIFFUSE v.lit
+#endif
     // WF_STYLE selects the style program. Without it this text preprocesses to
     // the pre-style shader exactly (tests/test_metal_style_variants.py), like
     // GL's #ifdef WF_STYLE in backend_modern.cc: under fast-math even unused
     // style work in wf_vs moved style-off pixels by 1/255 (reef plan step 14).
 #ifdef WF_STYLE
 #define WF_LIT style_lit
-    float3 style_lit = v.lit;
+    float3 style_lit = WF_DIFFUSE;
     float bands = u.style_caustic.w;
     if (bands > 0.0) {
-        float y = max(v.lit.r, max(v.lit.g, v.lit.b));
+        float y = max(style_lit.r, max(style_lit.g, style_lit.b));
         if (y > 0.0) style_lit *= clamp(floor(y * bands + 0.5), 1.0, bands) / (bands * y);
     }
     if (u.fog != 0 && u.style_caustic.x > 0.0 && v.caustic.z > 0.0) {
@@ -389,7 +417,11 @@ fragment float4 wf_fs(VertexOut v                  [[stage_in]],
         style_lit += float3(u.style_caustic.x * web * v.caustic.z * v.absorb.g);
     }
 #else
+#ifdef WF_PHONG
+#define WF_LIT diffuse
+#else
 #define WF_LIT v.lit
+#endif
 #endif
     float4 c = float4(v.color * WF_LIT, 1.0);
     // Phase 3: REPLACE-IF-WHITE, character for character the rule in
@@ -1159,7 +1191,7 @@ private:
         if (_combine) return true;
         NSError* err = nil;
         MTLCompileOptions* opt = [[MTLCompileOptions alloc] init];
-        opt.preprocessorMacros = @{@"WF_SCENE": @1, @"WF_WATERCOLOR": @1, @"WF_INDEXED_PALETTE": @1};
+        opt.preprocessorMacros = @{@"WF_SCENE": @1, @"WF_PHONG": @1, @"WF_WATERCOLOR": @1, @"WF_INDEXED_PALETTE": @1};
         id<MTLLibrary> lib = [_device newLibraryWithSource:[NSString stringWithUTF8String:kMSL]
                                                    options:opt error:&err];
         auto make = [&](NSString* vertex, NSString* fragment, bool scene, bool blend, bool combine) {
@@ -1307,6 +1339,7 @@ private:
         dst.x = v.x; dst.y = v.y; dst.z = v.z;
         dst.r = v.r; dst.g = v.g; dst.b = v.b;
         dst.u = v.u; dst.v = v.v;
+        v.ShadingNormal(nx, ny, nz);
         dst.nx = nx; dst.ny = ny; dst.nz = nz;
         dst.opacity = _opacity;
         for (int i=0;i<3;++i) {
@@ -1341,7 +1374,7 @@ private:
             return;
         }
         MTLCompileOptions* styleOptions = [[MTLCompileOptions alloc] init];
-        styleOptions.preprocessorMacros = @{ @"WF_STYLE": @1, @"WF_WATERCOLOR": @1 };
+        styleOptions.preprocessorMacros = @{ @"WF_STYLE": @1, @"WF_PHONG": @1, @"WF_WATERCOLOR": @1 };
         id<MTLLibrary> styleLib = [_device newLibraryWithSource:src
                                                         options:styleOptions
                                                           error:&err];
@@ -1484,7 +1517,7 @@ private:
         u.hemisphere = simd::float4{_textView[8], _textView[9], _textView[10], fill};
         u.ambient  = simd::float3{ _ambient[0], _ambient[1], _ambient[2] };
         // A prelit batch is unlit by definition: its vertex colors are final.
-        u.lighting = (_lightingEnabled && !_curPrelit) ? 1 : 0;
+        u.lighting = (_lightingEnabled && !_curPrelit) ? (_shader.phong ? 2 : 1) : 0;
         for (int i = 0; i < RB_MAX_LIGHTS; ++i) {
             u.light_dir[i]   = simd::float4{ _lightDir[i][0],   _lightDir[i][1],   _lightDir[i][2],   0.0f };
             u.light_color[i] = simd::float4{ _lightColor[i][0], _lightColor[i][1], _lightColor[i][2], 0.0f };
@@ -1584,7 +1617,7 @@ private:
         MTLCompileOptions* indexedOptions = [[MTLCompileOptions alloc] init];
         indexedOptions.preprocessorMacros = @{ @"WF_INDEXED_PALETTE": @1 };
         MTLCompileOptions* styledOptions = [[MTLCompileOptions alloc] init];
-        styledOptions.preprocessorMacros = @{ @"WF_INDEXED_PALETTE": @1, @"WF_STYLE": @1, @"WF_WATERCOLOR": @1 };
+        styledOptions.preprocessorMacros = @{ @"WF_INDEXED_PALETTE": @1, @"WF_STYLE": @1, @"WF_PHONG": @1, @"WF_WATERCOLOR": @1 };
         id<MTLLibrary> normal = [_device newLibraryWithSource:source options:indexedOptions error:&error];
         if (!normal) { NSLog(@"wf_game: indexed shader compile failed: %@", error); return false; }
         id<MTLLibrary> styled = [_device newLibraryWithSource:source options:styledOptions error:&error];
@@ -1622,7 +1655,7 @@ private:
         NSError* error = nil;
         NSMutableDictionary* macros = [NSMutableDictionary dictionaryWithObject:@1 forKey:@"WF_CUTOUT"];
         if (indexed) macros[@"WF_INDEXED_PALETTE"] = @1;
-        if (styled) { macros[@"WF_STYLE"] = @1; macros[@"WF_WATERCOLOR"] = @1; }
+        if (styled) { macros[@"WF_STYLE"] = @1; macros[@"WF_PHONG"] = @1; macros[@"WF_WATERCOLOR"] = @1; }
         MTLCompileOptions* options = [[MTLCompileOptions alloc] init];
         options.preprocessorMacros = macros;
         id<MTLLibrary> library = [_device newLibraryWithSource:[NSString stringWithUTF8String:kMSL]
@@ -1702,7 +1735,7 @@ private:
 
         if (!_sceneActive && _indexedPaletteEnabled && !EnsureIndexedPipelines()) std::abort();
         // SetStyleShading flushes whenever activity changes, so one batch has one program.
-        const bool styled = u.wash.x > 0.f || RBStyleShadingActive(_style) || (u.lighting && u.hemisphere.w > 0.f);
+        const bool styled = u.lighting == 2 || u.wash.x > 0.f || RBStyleShadingActive(_style) || (u.lighting && u.hemisphere.w > 0.f);
         if (_sceneActive) {
             BindScene();
         } else if (id<MTLRenderPipelineState> paint = BindPaint(u)) {

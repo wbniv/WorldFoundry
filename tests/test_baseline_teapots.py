@@ -138,3 +138,61 @@ def test_ladder_config_rises_and_is_spaced_for_labels():
     assert teapot.label_texts() == ["%d faces" % c for c in counts]
     assert len(LADDER) <= 8  # the label atlas holds 4 x 2 cells; vertices must fit signed 16-bit indices
     assert max(len(teapot.tessellate(n)[0]) for n in LADDER) < 32768
+
+
+def test_patch_samples_follow_export_winding_and_poles():
+    samples = []
+    vertices, triangles = teapot.tessellate(4, samples=samples)
+    assert (vertices, triangles) == teapot.tessellate(4)
+    for tri, (patch, uv) in zip(triangles, samples, strict=True):
+        for index, (s, t) in zip(tri, uv, strict=True):
+            assert teapot._evaluate(patch, s, t) == pytest.approx(vertices[index], abs=5.1e-7)
+            normal = teapot.normal(patch, s, t)
+            assert teapot._dot(normal, normal) == pytest.approx(1)
+
+
+def test_patch_normal_matches_finite_differences():
+    h = 1e-5
+    for patch in teapot.load_patches():
+        def point(s, t):
+            return teapot._evaluate(patch, s, t)
+        s, t = .34, .61
+        ds = teapot._sub(point(s+h, t), point(s-h, t))
+        dt = teapot._sub(point(s, t+h), point(s, t-h))
+        cross = teapot._cross(dt, ds)
+        length = teapot._dot(cross, cross)**.5
+        assert teapot.normal(patch, s, t) == pytest.approx([v/length for v in cross], abs=1e-8)
+
+
+def test_baseline_pairs_follow_existing_actors():
+    ids = json.loads((BASELINE / 'actor-map.json').read_text())['indices']
+    for i, n in enumerate(LADDER):
+        faces = teapot.face_count(n)
+        assert ids[f'Teapot_{faces}'] == 21+i
+        assert ids[f'Phong_{faces}'] == 34+i
+    assert ids['TeapotLabels'] == 29
+    assert [ids[key] for key in ('FlatLabel', 'PhongLabel', 'SoloLabel')] == [42, 43, 44]
+
+
+def test_packed_pots_have_one_valid_normal_per_vertex():
+    import struct
+    data = (BASELINE.parent / 'baseline-standalone.iff').read_bytes()
+    counts = []
+    for match in re.finditer(b'MODL....VRTX', data, re.S):
+        pos = match.start()+8
+        end = pos+struct.unpack_from('<I', data, pos-4)[0]
+        sizes = {}
+        while pos+8 <= end:
+            tag, size = struct.unpack_from('<4sI', data, pos)
+            pos += 8
+            sizes[tag] = size
+            if tag == b'NORM':
+                assert size * 6 == sizes[b'VRTX']
+                for word, in struct.iter_unpack('<I', data[pos:pos+size]):
+                    assert word >> 30 == 0
+                    xyz = [(((word >> bit) & 1023) ^ 512) - 512 for bit in (0, 10, 20)]
+                    assert 510**2 <= sum(x*x for x in xyz) <= 512**2
+            pos += (size+3) & ~3
+        if b'NORM' in sizes:
+            counts.append(sizes[b'FACE']//8)
+    assert sorted(counts) == [teapot.face_count(n) for n in LADDER]

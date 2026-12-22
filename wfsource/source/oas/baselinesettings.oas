@@ -7,4 +7,8 @@ TYPEHEADER(Baseline Settings,BaselineSettings)
     @include settings.inc
     @include clocktime.inc
     @include global_settings.inc
+    PROPERTY_SHEET_HEADER(Teapots,1)
+    TYPEENTRYBOOLEAN(Flat row,,1,SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Show the original eight flat teapots")
+    TYPEENTRYBOOLEAN(Phong row,,1,SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Show the eight Phong teapots at the original height when Flat is hidden")
+    PROPERTY_SHEET_FOOTER
 TYPEFOOTER

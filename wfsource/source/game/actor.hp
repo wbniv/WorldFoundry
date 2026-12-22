@@ -132,6 +132,7 @@ public:
 	inline const _Mesh* GetMeshBlockPtr() const;
     float _emissionScale = 1.f;
     bool _receiveLocal = true;
+    bool _phong = false;
 	inline const _ShadowPage* GetShadowPageBlockPtr() const;
 	inline int32 GetMeshName() const;
 	// each derived class includes

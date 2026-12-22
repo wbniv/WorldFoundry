@@ -79,11 +79,20 @@ public:
 	// next Render() picks up the new color. No-op if idx is out of range.
 	void SetMaterialColor(int idx, const Color& color);
 	void SetMaterialOpacity(int idx, float opacity);
+    void SetPhong(bool on) {
+        on = on && _normals;
+        if (_phong != on) {
+            StaticMeshDiscard();
+            _phong = on;
+        }
+    }
     float emissionScale = 1.f;
     bool receiveLocal = true;
     wfshader::Binding InstanceShader(const Material& material) const {
         auto binding = material.Shader();
         binding.receiveLocal = receiveLocal;
+        binding.phong = _phong && binding.code == wfshader::STND &&
+            !(material.GetMaterialFlags() & Material::LIGHTING_PRELIT);
         if (binding.code == wfshader::EMIS) binding.strength *= emissionScale;
         return binding;
     }
@@ -145,6 +154,9 @@ private:
 
 	int			_vertexCount;
 	Vertex3D*	_vertexList;
+    bool _phong = false;
+    const unsigned* _normals = nullptr;
+    const unsigned* _drawNormals = nullptr;
     const unsigned* _lightUV = nullptr; // immutable UNORM16 pairs, shared by model instances
 	int			_faceCount;
 	TriFace*	_faceList;

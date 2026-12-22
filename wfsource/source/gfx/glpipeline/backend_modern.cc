@@ -146,6 +146,9 @@ static const char* kVS =
     "        v_paintEye = (u_mv * vec4(a_pos, 1.0)).xyz;\n"
     "        v_paintNormal = N;\n"
     "#endif\n"
+    "        if (u_lighting == 2) {\n"
+    "            v_lit = normalize(transpose(inverse(mat3(u_mv))) * sourceNormal);\n"
+    "        } else {\n"
     "        vec3 lit = u_ambient;\n"
     "        if (u_hemisphere.w > 0.0) {\n"
     "            float sky = 0.5 + 0.5 * dot(N, u_hemisphere.xyz);\n"
@@ -156,6 +159,7 @@ static const char* kVS =
     "            lit += u_light_color[i] * max(0.0, dot(N, u_light_dir[i]));\n"
     "        }\n"
     "        v_lit = lit;\n"
+    "        }\n"
     "    } else {\n"
     "        v_lit = vec3(1.0);\n"
     "    }\n"
@@ -196,6 +200,21 @@ static const char* kFS =
     "in vec3  v_color;\n"
     "in vec2  v_uv;\n"
     "in vec3  v_lit;\n"
+    "uniform int u_lighting;\n"
+    "uniform vec3 u_ambient, u_light_dir[3], u_light_color[3];\n"
+    "uniform vec4 u_hemisphere;\n"
+    "vec3 diffuseLight(vec3 N) {\n"
+    "        vec3 lit = u_ambient;\n"
+    "        if (u_hemisphere.w > 0.0) {\n"
+    "            float sky = 0.5 + 0.5 * dot(N, u_hemisphere.xyz);\n"
+    "            vec3 tint = mix(vec3(0.82, 0.74, 0.66), vec3(1.0, 1.06, 1.14), sky);\n"
+    "            lit *= mix(vec3(1.0), tint, u_hemisphere.w);\n"
+    "        }\n"
+    "        for (int i = 0; i < 3; ++i) {\n"
+    "            lit += u_light_color[i] * max(0.0, dot(N, u_light_dir[i]));\n"
+    "        }\n"
+    "    return lit;\n"
+    "}\n"
     "in float v_fog_factor;\n"
     "in float v_opacity;\n"
     "in vec4 v_palette_dark;\n"
@@ -262,7 +281,6 @@ static const char* kFS =
     "#endif\n"
     "#ifdef WF_IMPASTO\n"
     "in vec3 v_paintEye, v_paintNormal;\n"
-    "uniform vec3 u_light_dir[3], u_light_color[3];\n"
     "\n"
     "vec3 impasto(vec3 albedo) {\n"
     "    vec2 uv = v_uv * u_reliefUV.xy + u_reliefUV.zw;\n"
@@ -316,17 +334,18 @@ static const char* kFS =
     "#define WF_LIT style_lit\n"
     "#define WF_FOG_FACTOR v_absorb\n"
     "#else\n"
-    "#define WF_LIT v_lit\n"
+    "#define WF_LIT diffuse\n"
     "#define WF_FOG_FACTOR v_fog_factor\n"
     "#endif\n"
     "void main()\n"
     "{\n"
+    "    vec3 diffuse = u_lighting == 2 ? diffuseLight(normalize(v_lit)) : v_lit;\n"
     "#ifdef WF_STYLE\n"
-    "    vec3 style_lit = v_lit;\n"
+    "    vec3 style_lit = diffuse;\n"
     // S3: quantise brightness y = max channel to n bands (the darkest band is
     // 1/n, never black), scaling all three channels so the hue is kept.
     "    if (u_toon_bands > 0) {\n"
-    "        float y = max(v_lit.r, max(v_lit.g, v_lit.b));\n"
+    "        float y = max(diffuse.r, max(diffuse.g, diffuse.b));\n"
     "        float n = float(u_toon_bands);\n"
     "        if (y > 0.0) style_lit *= clamp(floor(y * n + 0.5), 1.0, n) / (n * y);\n"
     "    }\n"
@@ -484,6 +503,7 @@ static void PackVert(Vert& dst, const RBVertex& v, float nx, float ny, float nz,
     dst.x = v.x; dst.y = v.y; dst.z = v.z;
     dst.r = v.r; dst.g = v.g; dst.b = v.b;
     dst.u = v.u; dst.v = v.v;
+    v.ShadingNormal(nx, ny, nz);
     dst.nx = nx; dst.ny = ny; dst.nz = nz;
     dst.opacity = opacity;
     for (int i=0;i<3;++i) {
@@ -2001,7 +2021,7 @@ private:
         glUniformMatrix4fv(uniforms.mvp, 1, GL_FALSE, _mvp);
         glUniformMatrix4fv(uniforms.mv,  1, GL_FALSE, _mv);
         // A prelit batch is unlit by definition: its vertex colors are final.
-        glUniform1i(uniforms.lighting, (_lightingEnabled && !_curPrelit) ? 1 : 0);
+        glUniform1i(uniforms.lighting, (_lightingEnabled && !_curPrelit) ? (_shader.phong ? 2 : 1) : 0);
         glUniform1i(uniforms.compact, compactDraw ? 1 : 0);
         glUniform3fv(uniforms.ambient, 1, _ambient);
         // The camera view saved for labels also preserves world +Z in eye
