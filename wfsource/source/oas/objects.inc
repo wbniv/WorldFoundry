@@ -160,6 +160,8 @@
 #include "faerysettings.hp"
         	
 #include "beechsettings.hp"
+        	
+#include "waldenduckssettings.hp"
 
 
 

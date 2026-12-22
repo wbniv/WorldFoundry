@@ -1,0 +1,15 @@
+#ifndef _WaldenDucksSettings_HP
+#define _WaldenDucksSettings_HP
+#include "actor.hp"
+class WaldenDucksSettings : public Actor {
+public:
+    WaldenDucksSettings(const SObjectStartupData* startupData);
+    virtual ~WaldenDucksSettings() {}
+    virtual EActorKind kind() const;
+    virtual void update();
+    virtual bool CanRender() const;
+    virtual bool CanUpdate() const;
+    virtual void OnPropertiesChanged(const std::uint32_t*, size_t) override {}
+};
+Actor* OadWaldenDucksSettings(const SObjectStartupData* startupData);
+#endif

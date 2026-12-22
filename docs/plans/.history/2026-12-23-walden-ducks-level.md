@@ -1,10 +1,16 @@
 | Date | Change |
 |------|--------|
+| [2026-12-23](https://github.com/wbniv/WorldFoundry/commit/584a3ce43) | Port the Walden Ducks timeline to zForth and prove they agree |
 | [2026-12-23](https://github.com/wbniv/WorldFoundry/commit/5dfadcdeb) | Add the Walden Ducks reference timeline and its tests |
 | [2026-12-23](https://github.com/wbniv/WorldFoundry/commit/679604131) | Prove the Walden duck models in the desktop engine |
 | [2026-12-23](https://github.com/wbniv/WorldFoundry/commit/d3546233f) | Plan the Walden Ducks level: a cove, a brood and a day's schedule |
 
 <!--history-meta v1
+584a3ce43	author	Will Norris
+584a3ce43	added	5
+584a3ce43	deleted	2
+584a3ce43	files	1
+584a3ce43	body	wflevels/walden_ducks/director.py generates the level's Forth from\ntimeline.py's own constants and route tables. Inputs (wall clock and six\nsettings) and outputs (place and pose for each of 16 actors) go through\noverridable words for the next phase to bind to the engine.\n\ntask test-walden-ducks-forth runs it in the real zForth VM: 12,133\nsamples, worst position 0.006 mm of life size, worst heading 0.000001\nturns, worst joint 0.00007 turns, 49 clock jumps identical to a fresh\nstart. The director takes 19,645 bytes of the 131,072 byte dictionary.\nI reran it and the 66 level tests; both pass.\n\ntimeline.py: inline numbers became named constants and two helpers were\nsplit out; no behaviour change.\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqMwFQ6ccdpbpsRCBAH
 5dfadcdeb	author	Will Norris
 5dfadcdeb	added	17
 5dfadcdeb	deleted	1

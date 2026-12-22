@@ -1,0 +1,15 @@
+TYPEHEADER(Walden Ducks Settings,WaldenDucksSettings)
+    @include settings.inc
+    PROPERTY_SHEET_HEADER(Ducks,1)
+    TYPEENTRYINT32(Time,,0,5,0,"Fast day|Local|Dawn|Day|Dusk|Night",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Fast day runs a whole day in four minutes. Local keeps the real time. The others hold one part of the day")
+    TYPEENTRYINT32(Season,,0,4,0,"Summer|Local|Spring|Autumn|Winter",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Ducklings come in summer and the merganser in spring and autumn. In winter the pond is frozen and empty")
+    TYPEENTRYINT32(Ducklings,,0,12,7,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Black ducklings behind the hen in summer")
+    PROPERTY_SHEET_FOOTER
+    PROPERTY_SHEET_HEADER(Cove,1)
+    TYPEENTRYINT32(View,,0,4,0,"Tour|Wide|Brood|Wood ducks|Merganser",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Visit everyone in turn or hold wide or follow one group. A duck that is away gives the wide view")
+    TYPEENTRYINT32(Paddle,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Move the legs as the ducks swim")
+    TYPEENTRYINT32(Wakes,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Draw the V behind each grown duck")
+    PROPERTY_SHEET_FOOTER
+    @include global_settings.inc
+    @include about_settings.inc
+TYPEFOOTER

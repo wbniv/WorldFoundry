@@ -2142,6 +2142,25 @@ tasks:
       - scripts/in-linux-container.sh python3 wflevels/walden_ducks/director.py
       - scripts/in-linux-container.sh python3 -m pytest -q -s -p no:cacheprovider tests/test_walden_ducks_forth.py
 
+  build-walden-ducks:
+    desc: "Build the Walden Ducks level (docs/plans/2026-12-23-walden-ducks-level.md): the cove, the sixteen ducks, the camera and the director, in the Blender container -> build/walden-ducks-level/walden_ducks-standalone.iff. The engine that runs it must know WaldenDucksSettings: rebuild one older than 2026-12-23"
+    cmds:
+      - bash wflevels/walden_ducks/build.sh
+
+  walden-ducks-level:
+    desc: "Watch the Walden Ducks level on this desktop. Hold the space bar for its settings; WF_WALL_CLOCK=HH:MM:SS starts it at another time"
+    deps: [build-walden-ducks, ensure-build]
+    cmds:
+      - LD_LIBRARY_PATH=engine/libs engine/wf_game -L"$PWD/build/walden-ducks-level/walden_ducks-standalone.iff" -width=1280 -height=720 {{.CLI_ARGS}}
+
+  test-walden-ducks-engine:
+    desc: "Prove the Walden Ducks level in the desktop engine (docs/plans/2026-12-23-walden-ducks-level.md, steps 7 to 9): build the level and the dev engine in their containers, run tests/test_walden_ducks_engine.py headless at frozen clocks (every duck against timeline.py, camera, light, wakes, scenery, 0, 7 and 12 ducklings, triangle sizes), then write wflevels/walden_ducks/review/*.png. No device"
+    cmds:
+      - task: build-walden-ducks
+      - scripts/in-linux-container.sh scripts/build-wf-game-container.sh --dev
+      - WF_CONTAINER_ENV="WF_GAME=/build/wf-game-dev/src/engine/wf_game" scripts/in-linux-container.sh xvfb-run -a -s "-screen 0 1920x1080x24" python3 -m pytest -q -s -p no:cacheprovider tests/test_walden_ducks_engine.py
+      - WF_CONTAINER_ENV="WF_GAME=/build/wf-game-dev/src/engine/wf_game" scripts/in-linux-container.sh xvfb-run -a -s "-screen 0 1920x1080x24" python3 wflevels/walden_ducks/drive.py captures
+
   poster-yak-walk:
     desc: "How a yak walks, A3 landscape poster (docs/plans/2026-12-15-yak-walk-poster.md): the reviewed layout, painting at full size, Forth read from the shipped monastery_village.lev -> docs/reference/yak-walk-poster/{poster.html,yak-walk-a3-landscape.pdf,poster.png,layout-review.json}; fails if the PDF is not one A3 landscape page or ink is within 6 mm of the bottom. Needs google-chrome or chromium, pdfinfo and pdftoppm"
     cmds:
