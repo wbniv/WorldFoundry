@@ -607,6 +607,6 @@ rows on commit.*
 | [Partition static terrain at build time](2026-12-22-static-mesh-partitioning.md) | Cut large surfaces in the exporter and validate render ranges in the level compiler while retaining one gameplay actor. | Proposed | Tooling |
 | [Static mesh culling and batching](2026-12-22-static-mesh-culling-and-batching.md) | Skip offscreen meshes and combine compatible visible draws while retaining each original transform. | Modern GL · Færy Garden |
 | [Chromecast Auto scene resolution](2026-12-22-chromecast-auto-resolution.md) | Use 800 × 450 across levels on Chromecast HD and 4K. Compare six sizes in the FPS chart. | Modern GL |
-| [Signal Cathedral](2026-12-22-signal-cathedral.md) | Drive stained glass with eight audio bands and watch a small network predict bass hits. | Native build complete, paired playback pending | Feature |
+| [Signal Cathedral](2026-12-22-signal-cathedral.md) | Drive stained glass with eight audio bands and watch a small network predict bass hits. | Audio response verified on Cast2 | Feature |
 | [Combine lit and prelit static triangles without sorting](2026-12-22-static-mesh-prelit-batching.md) | Measure eligible draw boundaries and preserve triangle order by encoding vertex lighting in compact GL meshes. | Proposed | Investigation |
 | [Walden Pond](2026-12-22-walden-pond.md) | Study a brass watch at Thoreau’s Cove, seasonal woodland, an hourly train and camera-correct water reflections. | Awaiting design review | Feature |

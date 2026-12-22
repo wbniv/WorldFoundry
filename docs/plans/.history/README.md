@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/13be91177) | Reduce Færy Garden density and profile Cottage Walk by day and night |
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/bfd499488) | Plan Walden Pond clock with landscape studies and interactive sightline tests |
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/f7669f68d) | Index the Signal Cathedral native screensaver plan |
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/cf0fa1483) | Cull and batch static meshes and default Chromecast Auto scenes to 800 × 450 |
@@ -177,6 +178,11 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+13be91177	author	Will Norris
+13be91177	added	1
+13be91177	deleted	0
+13be91177	files	1
+13be91177	body	Keep five residents including the lantern keeper, thin decorative flowers and clear the oak canopy. Skip porch selection when no lights can spill. Record cast1 lap profiles and the desktop cottage material experiment separately from the proposed renderer changes.
 bfd499488	author	Will Norris
 bfd499488	added	1
 bfd499488	deleted	0

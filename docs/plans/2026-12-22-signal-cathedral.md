@@ -1,6 +1,6 @@
 # Signal Cathedral
 
-The native level and Homeboard receiver are implemented. [Build and test the native scene](../../wflevels/signal_cathedral/README.md) or [reuse the audio receiver](../howto/audio-reactive-screensavers.md). The desktop bridge verified the eight band responses and the missing beat. Paired Android playback still needs verification.
+The native level and Homeboard receiver are implemented. [Build and test the native scene](../../wflevels/signal_cathedral/README.md) or [reuse the audio receiver](../howto/audio-reactive-screensavers.md). The desktop bridge verified the eight band responses and the missing beat. [Cast2 verified local playback](https://github.com/wbniv/homeboard-tv/blob/main/docs/testing/2026-12-22-signal-cathedral.md) with Homeboard 0.1.444 and the native companion. The floor lit during music and went dark again during silence. The specific missed beat remains a desktop measurement.
 
 ![Native World Foundry scene with all eight bands driven](../howto/audio-reactive-screensavers/all.png)
 
