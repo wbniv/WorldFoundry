@@ -254,17 +254,27 @@ For a four-minute loop choose a few quiet encounters and leave stretches without
 
 ### Desktop prototype · Compare the clock
 
-Switch between **Concept painting** and **10:10** to compare the wing profiles. All twelve game views are World Foundry desktop GL captures at 960 × 540. The material comparisons use 10:08.
+Switch between **Concept painting** and **10:10** to compare the wing profiles. The stills are World Foundry desktop GL captures at 960 × 540. The material comparisons use 10:08. The six hand studies hide the train to isolate the wing silhouettes.
 
 ![Mirror Cove at 10:10 with diffuse Phong](2026-12-22-walden-pond/desktop/1010.png)
 
 [Concept painting](2026-12-22-walden-pond/mirror.jpg) · [10:10](2026-12-22-walden-pond/desktop/1010.png) · [Flat](2026-12-22-walden-pond/desktop/flat.png) · [Phong](2026-12-22-walden-pond/desktop/phong.png) · [Wash 25%](2026-12-22-walden-pond/desktop/wash25.png) · [Wash 100%](2026-12-22-walden-pond/desktop/wash100.png) · [Shore off](2026-12-22-walden-pond/desktop/no-shore.png) · [Glints off](2026-12-22-walden-pond/desktop/calm.png) · [03:15](2026-12-22-walden-pond/desktop/0315.png) · [06:00](2026-12-22-walden-pond/desktop/0600.png) · [07:35](2026-12-22-walden-pond/desktop/0735.png) · [11:55](2026-12-22-walden-pond/desktop/1155.png) · [12:00](2026-12-22-walden-pond/desktop/1200.png)
 
-**Reading the wings** · A warm glint traces the leading edge of each dark wing. The hour wing is 68 cm long and 4.9 cm thick at the root. The minute wing is 101.5 cm long and 3.8 cm thick at the root. Both taper to a fine point. At noon their opposite bends keep the shorter silhouette visible.
+**Reading the wings** · The wings meet at the shoulders of a small loon. Its pale breast and turned bill stay still while the hands turn. A warm glint traces the leading edge of each dark wing. The hour wing is 68 cm long and 4.9 cm thick at the root. The minute wing is 101.5 cm long and 3.8 cm thick at the root. Both taper to a fine point. At noon their opposite bends keep the shorter silhouette visible.
 
 **What to compare** · Start on Flat, switch to Phong and follow the light along the crown. Compare Flat against Wash 25% to isolate the pigment. Granulation is 30%, Edge pigment 20%, Paper tooth zero. Those are trial values. Reset uses the shared defaults. Toggle Shore off and watch the far treeline disappear from the water while all five lower cuts remain. The last five views test the hands against the same sunset.
 
-**Scope** · The [playable study](../../wflevels/walden_pond/README.md) has a fixed eye, a working local clock, layered woodland silhouettes, sunset sky and animated lake glints. The [verification script](../../wflevels/walden_pond/verify.py) relaunches the same build with recorded settings. These images assess legibility and material response. They give no evidence of device performance. The remaining catalogue, changing seasons, hourly show, moving views and live planar reflections are future work.
+**Scope** · The [playable study](../../wflevels/walden_pond/README.md) has a fixed eye, a working local clock, layered woodland silhouettes, sunset sky and animated lake glints. The [verification script](../../wflevels/walden_pond/verify.py) relaunches the same build with recorded settings. These images assess legibility and material response. They give no evidence of device performance. The rest of the hourly show, changing seasons, moving views and live planar reflections are future work.
+
+### Railway crossing
+
+[Play the silent desktop recording](2026-12-22-walden-pond/desktop/crossing.mp4) · [First wisp](2026-12-22-walden-pond/desktop/approach.png) · [Locomotive](2026-12-22-walden-pond/desktop/crossing.png) · [Coaches](2026-12-22-walden-pond/desktop/coaches.png)
+
+The first wisp rises behind the pines two seconds before the hour. Watch the coupling rod follow the two driving wheels, then look for the window lights crossing the sun’s reflection. The second coach clears the opening by 16 seconds past. The locomotive is a period-inspired model awaiting historical review.
+
+**Try it live** · Under Railway, switch Crossing from On the hour to Every 20 seconds. The hands keep ordinary time. Toggle Smoke for the stack, Steam for the cylinder jets or Train reflection for the moving silhouettes. Shore reflection controls the entire reflected landscape. The dial stays intact with both reflections off.
+
+**How the plume works** · The [level generator](../../wflevels/walden_pond/maps.py) cuts four nested shapes from one cloud of noise and stores them in the alpha channel of a shared texture. At the edges only one translucent layer catches the light. At the centre all four overlap. Each puff grows and fades as it rises. Smoke and steam stay out of the reflected scene.
 
 ### Renderer proposal · Mirror Cove
 
@@ -382,9 +392,11 @@ After approval, verify appearance on desktop GL first, then measure on Cast1 and
 | Camera | Journey | Still / Journey / Tour |
 | Time of day | Local | Local / Dawn / Day / Dusk / Night |
 | Season | Local | Local / Spring / Summer / Autumn / Winter |
-| Parade, train, Thoreau, wildlife | Each on | Separate toggles |
+| Parade, Thoreau, wildlife | Each on | Separate toggles |
+| Train, Smoke, Steam, Train reflection | Each on | Live in the fixed desktop study |
+| Crossing | On the hour | On the hour / Every minute / Every 20 seconds |
 | Trees | 280 | 0–480, excluding the dial structure |
-| Skiff, fish rises, steam, wind, mist, fireflies | Each on | Independent and season-aware |
+| Skiff, fish rises, wind, mist, fireflies | Each on | Independent and season-aware |
 | Seasonal events | On | Candidate Jan 15–31 ice harvest and May 15–31 planting, artistic windows pending review |
 | Weather | Calm | Calm / Breeze / Rain. Keep time of day independent. |
 | Surface | Seasonal | Seasonal / Open / Freezing / Frozen / Thawing |
@@ -403,7 +415,7 @@ Use the level schema as the source of defaults for direct builds, Blender, Andro
 
 ## Object catalogue
 
-**106 planned entries across eight groups.** Read these as production requirements. A row can be a mesh, a material slot, a repeated kit, an effect or a control. Counts describe placements or pools. The cooked mesh count, triangle totals and texture bytes will come from export. The model budgets below cover whole kits.
+**107 planned entries across eight groups.** Read these as production requirements. A row can be a mesh, a material slot, a repeated kit, an effect or a control. Counts describe placements or pools. The cooked mesh count, triangle totals and texture bytes will come from export. The model budgets below cover whole kits.
 
 **Reading the mirror column** · Detail supplies the independent clock image. Scene identifies candidates for the optional live view. Exclude means the mirror camera skips the entry. The authored proxy already supplies the lower arc. When live detail takes over, hide the proxy. In the baseline only painted water and the dedicated dial are needed.
 
@@ -419,7 +431,7 @@ Use the level schema as the source of defaults for direct builds, Blender, Andro
 | Bent sapling | 1 | Phong · bent grain | Fixed at two feet | Detail |
 | Incision bevel | 7 + 5 | Standard · pale wood | One mesh at twelve angles, share endpoints | Detail |
 | Lower arch proxy | 1 | Standard · dark grain | Reuse arch shape inverted, retire on ice | Exclude |
-| Pivot | 1 | Standard · heartwood | Waterline anchor | Exclude |
+| Pivot | 1 | Standard · loon with pale breast | Fixed shoulder joint with a short broken reflection | Exclude |
 | Hour wing | 1 | Standard · dark umber | Short, edge-on, in front at crossings | Exclude |
 | Minute wing | 1 | Standard · charcoal | Long, edge-on, behind the hour wing | Exclude |
 | Count glint | 12 + hub | EMIS · pale sliver | Pulse together, hub alone without wildlife | Exclude |
@@ -541,7 +553,8 @@ Use the level schema as the source of defaults for direct builds, Blender, Andro
 | Connecting rod | Paired | Standard · steel | Follow wheel crank | Scene |
 | Tender | 1 | Standard · timber and iron | Follow engine | Scene |
 | Coach | Repeated | Standard · carriage | Shared body, fixed spacing | Scene |
-| Steam puff | Pooled | Standard · steam | Wind across gap, avoid dial | Exclude |
+| Stack smoke | 30 | Standard · layered alpha masks | Rise, trail and dissipate | Exclude |
+| Cylinder steam | 5 | Standard · same masks | Two pulses per wheel revolution | Exclude |
 
 ### Controls
 

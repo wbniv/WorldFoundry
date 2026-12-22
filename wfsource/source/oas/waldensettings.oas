@@ -5,6 +5,13 @@ TYPEHEADER(Walden Settings,WaldenSettings)
     TYPEENTRYINT32(Ripples,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Move the broken light on the pond")
     TYPEENTRYINT32(Shore reflection,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Reflect the distant shore independently of the dial")
     PROPERTY_SHEET_FOOTER
+    PROPERTY_SHEET_HEADER(Railway,1)
+    TYPEENTRYINT32(Train,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Run the locomotive and coaches across the far bank")
+    TYPEENTRYINT32(Crossing,,0,2,0,"On the hour|Every minute|Every 20 seconds",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Repeat the crossing for review without changing the clock")
+    TYPEENTRYINT32(Smoke,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Trail a rising plume from the stack")
+    TYPEENTRYINT32(Steam,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Release short white jets at the cylinders")
+    TYPEENTRYINT32(Train reflection,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Mirror the moving train in open water")
+    PROPERTY_SHEET_FOOTER
     @include watercolor.inc
     @include global_settings.inc
 TYPEFOOTER

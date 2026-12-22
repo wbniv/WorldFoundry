@@ -29,7 +29,9 @@ def capture(out, name, time="10:08", **overrides):
         "--capture-frame=6=" + str(target),
     ]
     args += [f"--property=WaldenSettings.{k}={v}" for k, v in properties.items()]
-    env = dict(os.environ, WF_REST_PORT="0", WF_WALL_CLOCK=f"2026-06-21T{time}:00@0")
+    if time.count(":") == 1:
+        time += ":00"
+    env = dict(os.environ, WF_REST_PORT="0", WF_WALL_CLOCK=f"2026-06-21T{time}@0")
     log = out / (name + ".log")
     print(name, time, properties, flush=True)
     with log.open("w") as file:
@@ -41,7 +43,9 @@ def capture(out, name, time="10:08", **overrides):
             check=True,
             timeout=300,
         )
-    assert "launch-override rejected" not in log.read_text(errors="replace"), log
+    report = log.read_text(errors="replace").lower()
+    for problem in ("launch-override rejected", "zforth compile error", "zforth error"):
+        assert problem not in report, (problem, log)
     with Image.open(target) as frame:
         return frame.convert("RGB")
 
@@ -74,6 +78,53 @@ def check_dial(frame):
         assert hits >= 10, (hour, hits)
 
 
+def check_railway(out, quiet):
+    # Same lens, same time, one switch per comparison. The dial never changes.
+    time = "10:00:05"
+    crossing = capture(out, "crossing", time)
+    check_dial(crossing)
+    for name, option in (
+        ("no-train", "Train"),
+        ("no-smoke", "Smoke"),
+        ("no-steam", "Steam"),
+        ("no-train-reflection", "Train reflection"),
+        ("no-bank", "Shore reflection"),
+    ):
+        frame = capture(out, name, time, **{option: 0})
+        check_dial(frame)
+        box = ImageChops.difference(crossing, frame).getbbox()
+        print(name, "changed bounds", box, flush=True)
+        assert box, name
+        if name == "no-smoke":
+            # A black rectangle from a lost cutout darkens the sunset.
+            # Warm white vapour may brighten it but should never black it out.
+            darkening = ImageChops.subtract(frame, crossing).convert("L")
+            assert darkening.getextrema()[1] < 24, darkening.getextrema()
+        if name != "no-bank":
+            assert box[0] > 530, (name, box)
+        if name in ("no-bank", "no-train-reflection"):
+            assert box[1] >= 188, (name, box)
+        elif name in ("no-smoke", "no-steam"):
+            assert box[3] < 190, (name, box)
+    # The far right beyond the hands isolates the scene from the current time.
+    region = (540, 0, 960, 540)
+
+    def matches(a, b):
+        return not ImageChops.difference(a, b).crop(region).getbbox()
+
+    for name, time in [
+        ("approach", "09:59:59"),
+        ("coaches", "10:00:08"),
+        ("clear", "10:00:16"),
+    ]:
+        frame = capture(out, name, time)
+        check_dial(frame)
+        assert matches(frame, quiet) == (name == "clear"), name
+    assert matches(capture(out, "minute", "10:08:05", Crossing=1), crossing)
+    assert matches(capture(out, "repeat", "10:08:25", Crossing=2), crossing)
+    assert matches(capture(out, "between-hours", "10:08:05"), quiet)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
@@ -81,6 +132,7 @@ def main():
     out.mkdir(exist_ok=True, parents=True)
     base = capture(out, "phong")
     check_dial(base)
+    check_railway(out, base)
     previous = base
     for name, fields in (
         ("flat", {"Smooth wood": 0}),
@@ -98,7 +150,7 @@ def main():
         previous = other
         print(name, "changed bounds", diff.getbbox(), flush=True)
     for time in ["10:10", "03:15", "06:00", "07:35", "11:55", "12:00"]:
-        frame = capture(out, time.replace(":", ""), time)
+        frame = capture(out, time.replace(":", ""), time, Train=0)
         check_dial(frame)
         hand_box = ImageChops.difference(base, frame).getbbox()
         assert hand_box and hand_box[0] >= 200 and hand_box[2] < 528, time

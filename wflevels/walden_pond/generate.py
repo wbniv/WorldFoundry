@@ -14,6 +14,7 @@ from mathutils import Vector
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path[:0] = [str(HERE), str(ROOT / "wftools")]
+import railway  # noqa: E402
 import maps  # noqa: E402
 import wf_blender  # noqa: E402
 import wf_core  # noqa: E402
@@ -295,22 +296,90 @@ def wing(name, length, chord, side, scale, sweep):
 wing("Hour", 0.68, 0.049, 1, 0.235, 0.068)
 wing("Minute", 1.015, 0.038, -1, 0.25, 0.043)
 
-pivot = Batch()
-bronze = material("Bronze", (102, 64, 39))
-for rad, depth, mat in [
-    (0.050, 0, ink),
-    (0.036, -0.002, bronze),
-    (0.027, -0.003, ink),
-    (0.010, -0.004, ivory),
-]:
-    pivot.face(
-        mat,
+
+# The two hands share a shoulder point. A small loon faces the viewer,
+# turning its head into profile so the bill reads against the pond.
+def waterbird():
+    bird = Batch()
+    crown = material("LoonCrown", (22, 24, 27))
+    throat = material("LoonThroat", (39, 49, 48))
+    shoulder = material("LoonShoulder", (68, 49, 40))
+    sheen = material("LoonSheen", (141, 98, 62))
+    breast = material("LoonBreast", (200, 171, 132))
+    eye = material("LoonEye", (197, 76, 39))
+    shadow = material("LoonReflection", (56, 48, 42))
+
+    # Horizontal elliptical sections, from the waterline to the crown.
+    sections = [
+        (-0.043, 0, 0.058, 0.036),
+        (-0.028, 0, 0.077, 0.051),
+        (0.008, 0, 0.075, 0.056),
+        (0.034, 0, 0.055, 0.042),
+        (0.046, 0.002, 0.032, 0.030),
+        (0.069, 0.005, 0.029, 0.025),
+        (0.084, 0.014, 0.039, 0.030),
+        (0.101, 0.016, 0.037, 0.029),
+        (0.115, 0.016, 0.025, 0.020),
+        (0.120, 0.016, 0.008, 0.007),
+    ]
+
+    def ring(section, a):
+        z, x, w, d = section
+        return (x + w * sin(a), -d * cos(a), z)
+
+    for k, (lo, hi) in enumerate(zip(sections, sections[1:])):
+        for i in range(-10, 10):
+            a, b = tau * i / 20, tau * (i + 1) / 20
+            j = abs(i + 0.5)
+            mat = crown
+            if k < 3:
+                mat = breast if j < 3 - k * 0.5 else shoulder if j < 5 else ink
+                if k == 0 and j < 3:
+                    mat = sheen
+            elif k == 3 and j < 4:
+                mat = cool
+            elif k in (4, 5):
+                mat = throat
+            elif k == 8 and i > 0:
+                mat = sheen
+            bird.face(mat, [ring(lo, a), ring(lo, b), ring(hi, b), ring(hi, a)])
+    bird.face(crown, [ring(sections[-1], tau * i / 20) for i in range(20)])
+    bird.face(
+        ink, [(0.045, -0.015, 0.077), (0.116, -0.012, 0.094), (0.045, -0.015, 0.102)]
+    )
+    bird.face(
+        cool, [(0.047, -0.018, 0.096), (0.116, -0.013, 0.094), (0.047, -0.018, 0.102)]
+    )
+    bird.face(
+        eye,
         [
-            (0.22 * rad * cos(tau * i / 24), depth, 0.22 * rad * sin(tau * i / 24))
-            for i in range(24)
+            (
+                0.031 + 0.007 * cos(tau * i / 10),
+                -0.032,
+                0.097 + 0.007 * sin(tau * i / 10),
+            )
+            for i in range(10)
         ],
     )
-pivot.emit("Pivot", projected(HUB, 0.22))
+    # Break the reflection into short strokes under the breast.
+    for z, w, x, mat in [
+        (-0.048, 0.105, 0, shadow),
+        (-0.057, 0.074, -0.009, shadow),
+        (-0.073, 0.052, 0.003, shadow),
+        (-0.086, 0.035, -0.006, shoulder),
+        (-0.098, 0.025, 0.008, shadow),
+        (-0.111, 0.016, 0, shadow),
+        (-0.045, 0.037, 0.091, ivory),
+        (-0.052, 0.043, -0.106, cool),
+    ]:
+        bird.face(
+            mat, [(x - w, 0, z), (x, 0, z - 0.005), (x + w, 0, z), (x, 0, z + 0.004)]
+        )
+    bird.points = [tuple(0.22 * v for v in point) for point in bird.points]
+    bird.emit("Pivot", projected(HUB, 0.22))
+
+
+waterbird()
 
 # The study has a single fixed lens. Each strip of pond covers a similar
 # number of rows so a world-space perspective does not starve the near water.
@@ -355,6 +424,8 @@ for k, (y, colour) in enumerate(
             + 0.007 * sin(23 * u + k * 2)
             + 0.002 * sin(66 * u + k)
         )
+        if k == 2 and railway.in_clearing((u - 0.5) * 2.4):
+            height = 0.004
         return (u - 0.5) * (y + DISTANCE) * 2.4, max(0.004, height) * (y + DISTANCE)
 
     def silhouette(mat, points):
@@ -376,6 +447,8 @@ for k, (y, colour) in enumerate(
             for j in range(3):
                 z = h - 0.12 + (top - h) * j * 0.24
                 w = rng.uniform(0.13, 0.32) * (1 - 0.2 * j)
+                if k == 2 and railway.in_clearing(x / (y + DISTANCE)):
+                    continue
                 silhouette(tree, [(x - w, z), (x + w, z), (x, top - 0.22 + 0.11 * j)])
     shore.emit("Shore" + str(k))
     reflection.emit("Reflection" + str(k), gate=700)
@@ -430,6 +503,8 @@ for side in (-1, 1):
             rushes.face(stems[n % 4], pts)
 rushes.emit("Rushes")
 
+rail_scale = railway.build(Batch, material, EYE, projected)
+
 # The settings field IDs come from the same OAD used to seed Blender.
 bpy.context.view_layer.update()
 ids = {
@@ -453,6 +528,7 @@ script = f"""
 : hour-turn INDEXOF_WALL_HOUR read-mailbox minute-turn + 12 / dup floor - ;
 : turn INDEXOF_ROTATION_B swap write-actor-mailbox ;
 
+: cove-tick
 {ids["cs_main"]} INDEXOF_CAMSHOT write-mailbox
 minute-turn {ids["Minute"]} turn
 hour-turn {ids["Hour"]} turn
@@ -469,12 +545,14 @@ for i in range(3):
         f"INDEXOF_TIME read-mailbox {0.12 + i * 0.053:.3f} * sin-rev .047 * "
         f"INDEXOF_X_POS {ids['Wave' + str(i)]} write-actor-mailbox\n"
     )
+script += ";\n" + railway.director(ids, fields, rail_scale, UNITS, EYE.z)
 director["wf_Script"] = script.strip()
 (HERE / "actor-map.json").write_text(json.dumps({"indices": ids}, indent=2) + "\n")
 (HERE / "textile.flags").write_text(
     "PAGEX=2048\nPAGEY=2048\nPERMPAGEX=2048\nPERMPAGEY=2048\n"
     + "MIPMAP_TEXTURES="
-    + ",".join(p.name for p in paths.values())
+    # The mipmap path strips cutout coverage, leaving black cards.
+    + ",".join(p.name for key, p in paths.items() if key != "vapour")
     + "\n"
 )
 level = HERE / "walden_pond.lev"

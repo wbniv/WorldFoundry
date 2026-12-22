@@ -77,6 +77,28 @@ def pond(rng):
     return dusk
 
 
+def vapour(rng):
+    """Four nested coverage masks in a single RGBA tile, finest wisp first."""
+    x, y = grid(128, 128)
+    r = np.hypot(x - 0.5, y - 0.5)
+    eddies = sum(noise(rng, x, y, n, n) / n**0.65 for n in (4, 8, 16, 32, 64))
+    density = np.clip(1 - (r / 0.44) ** 1.6 + 0.30 * eddies, 0, 1)
+    density *= np.clip((0.49 - r) * 15, 0, 1)
+    rgb = mix((227, 214, 201), (255, 253, 245), 0.60 + 0.36 * eddies)
+
+    # The cooker only preserves cutouts. Composite the four contours with
+    # the same animated slot opacity to recover a soft edge in the game.
+    def contour(level):
+        return np.dstack((rgb, 255 * (density > level)))
+
+    return np.vstack(
+        (
+            np.hstack((contour(0.09), contour(0.33))),
+            np.hstack((contour(0.56), contour(0.78))),
+        )
+    )
+
+
 def write(folder):
     rng = np.random.default_rng(1845)
     x, y = grid(256, 64)
@@ -92,19 +114,23 @@ def write(folder):
 
     bark = grain(rng)
     result = {}
-    for name, rgb in [
+    for name, pixels in [
         ("bark", bark),
         ("wet", bark * [0.56, 0.61, 0.64] + [6, 19, 25]),
         ("sky", sky(rng)),
         ("pond", pond(rng)),
         ("hour", vane((19, 13, 14), (82, 51, 30))),
         ("minute", vane((13, 17, 21), (56, 51, 44))),
+        ("vapour", vapour(rng)),
     ]:
         path = folder / ("cove" + name + ".tga")
-        h, w, _ = rgb.shape
-        header = struct.pack("<BBB9xHHBB", 0, 0, 2, w, h, 24, 0)
+        h, w, channels = pixels.shape
+        header = struct.pack(
+            "<BBB9xHHBB", 0, 0, 2, w, h, 8 * channels, 8 if channels == 4 else 0
+        )
+        order = [2, 1, 0, 3][:channels]
         path.write_bytes(
-            header + np.clip(rgb, 0, 255).astype("uint8")[:, :, ::-1].tobytes()
+            header + np.clip(pixels[:, :, order], 0, 255).astype("uint8").tobytes()
         )
         result[name] = path
     return result

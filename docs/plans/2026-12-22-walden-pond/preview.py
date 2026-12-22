@@ -34,6 +34,13 @@ glsl = shader.split('R"WC(', 1)[1].split(')WC"', 1)[0]
 wood = (folder/'wood.html').read_text().replace('/* SHARED_GLSL */', glsl)
 wood = wood.replace('WOOD_DATA', base64.b64encode((folder/'materials.jpg').read_bytes()).decode())
 doc.select_one('[id^=wood-trial]').find_next_sibling('p').insert_after(BeautifulSoup(wood, 'html.parser'))
+film = doc.select_one('a[href$="/desktop/crossing.mp4"]')
+player = doc.new_tag('video', src=film['href'], controls='', muted='', loop='',
+                     playsinline='', preload='metadata',
+                     poster=doc.select_one('a[href$="/desktop/crossing.png"]')['href'],
+                     style='display:block;width:100%;border-radius:6px')
+player['aria-label'] = 'Mirror Cove on the hour, silent desktop capture'
+film.find_parent('p').insert_before(player)
 sample = doc.select_one('img[src$="/desktop/1010.png"]')
 sample['id'] = 'capture'
 controls = sample.find_parent('p').find_next_sibling('p')
@@ -100,7 +107,7 @@ document.addEventListener('DOMContentLoaded', function () {
 sections = [
     ('the-idea', 'Mirror Cove'), ('artist-research-and-catalogue', 'Paintings'),
     ('shape-and-camera', 'Cameras'), ('the-show', 'Chimes'),
-    ('water-through-the-year', 'Weather'), ('desktop-prototype', 'Prototype'), ('renderer-proposal', 'Renderer'),
+    ('water-through-the-year', 'Weather'), ('desktop-prototype', 'Prototype'), ('railway-crossing', 'Train'), ('renderer-proposal', 'Renderer'),
     ('wood-trial', 'Wood'), ('selective-planar', 'Detail'), ('settings', 'Settings'), ('object-catalogue', 'Objects'), ('texture-approval', 'Textures'),
     ('implementation-phases', 'Build'),
 ]

@@ -18,6 +18,11 @@
     int32 Smoothwood;               /* Minumum: 0 Maximum: 1 Default: 1 */
     int32 Ripples;               /* Minumum: 0 Maximum: 1 Default: 1 */
     int32 Shorereflection;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Train;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Crossing;               /* Minumum: 0 Maximum: 2 Default: 0 */
+    int32 Smoke;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Steam;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Trainreflection;               /* Minumum: 0 Maximum: 1 Default: 1 */
     int32 Wash;               /* Minumum: 0 Maximum: 100 Default: 0 */
     int32 Granulation;               /* Minumum: 0 Maximum: 100 Default: 70 */
     int32 Edgepigment;               /* Minumum: 0 Maximum: 100 Default: 60 */

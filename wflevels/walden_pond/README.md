@@ -20,8 +20,26 @@ Omit the wall-clock override to run in real time. The verification script saves 
 | Smooth wood | At zero Wash select diffuse Phong or face lighting on both arcs. |
 | Wash | Raise Watercolor from zero to 25%, then 100%. Positive Wash selects the WCOL versions of both arcs. Return to zero to restore the Smooth wood choice. Both pairs stay resident. |
 | Granulation, Edge pigment, Paper tooth | For comparison use 30%, 20%, 0%. Reset uses the defaults in the [shared sheet](../../wfsource/source/oas/watercolor.inc). |
-| Shore reflection | Hide the three inverted banks. The lower clock arc and marks remain. |
+| Shore reflection | Hide the inverted banks, trackside trees and moving train reflection. The lower clock arc and marks remain. |
 | Ripples | Toggle animated fragments of the sun path. The colour texture retains quiet water detail. |
+| Train | Show the locomotive, tender, two coaches and their effects. The track and trees stay in place. |
+| Crossing | On the hour by default. Every minute and Every 20 seconds repeat the event without speeding up the hands. |
+| Smoke | Toggle the warm plume rising from the stack. |
+| Steam | Toggle the small cylinder jets timed to the driving wheels. |
+| Train reflection | Keep the shore visible while hiding just the reflected vehicles. |
+
+## Watch the crossing
+
+[Desktop recording](../../docs/plans/2026-12-22-walden-pond/desktop/crossing.mp4) · [Railway models and director](railway.py)
+
+```sh
+WF_WALL_CLOCK=2026-06-21T09:59:55@1 wflevels/walden_pond/run.sh -width=1280 -height=720
+wflevels/walden_pond/run.sh '--property=WaldenSettings.Crossing=2'
+```
+
+Smoke starts to gather two seconds before the hour. The locomotive emerges from behind the trees, then the tender and two coaches cross. By 16 seconds past the hour, all moving railway actors are hidden. The director reads the wall clock each tick, so entering halfway through shows the current pose. Wheel angle follows distance divided by wheel radius. The crank pin and coupling rod share that angle. Mirrored copies turn in the opposite direction. The scene is silent.
+
+The stack uses 30 puffs and the cylinders use five. Each puff draws four two-triangle cards from one 256 × 256 RGBA texture. Each quadrant has a different alpha contour of the same turbulent shape. The stock shader discards transparent texels with `wf_alpha_cutout`. Stacking the contours makes the core denser than the edges. The director scales the puff and fades all four layers together via material slot zero. Keep `covevapour.tga` off the mipmap list. In this build adding it blackened the transparent margins. The verification script checks the sunset against the same shot without smoke.
 
 ## How the dial stays whole
 
@@ -29,6 +47,6 @@ Omit the wall-clock override to run in real time. The verification script saves 
 
 The working dimensions use metres, with two engine units per metre for near-plane clearance. The eye is 0.65 m high and 3.35 m back. A slender 8.2 cm sapling follows a smooth semicircle spanning 2.4 m. The generator builds the upper wood as a curved tube and inverts the lower profile through the waterline, with a small lateral ripple. Grain follows the bend. Both profiles use the same source pattern, with a cooler tint below water. Corner normals provide continuous lighting across the UV seam.
 
-For an opaque pond, place each virtual point P on its eye ray at E + s(P − E). A constant positive s preserves perspective. The lower arc uses 0.30, pale marks 0.27, hour wing 0.235, minute wing 0.25 and hub 0.22. Seven upper marks own both endpoints. Five lower marks complete the dial. The short hour wing rotates in front of the long minute wing. Both are seen edge-on. A curved wrist and fine dark tip match the original painting. Their centre lines bend in opposite directions, with the tips exactly on the time axes. The wing meshes use separate feather maps with a shared UV pattern. The shore copies use separate depths behind the dial.
+For an opaque pond, place each virtual point P on its eye ray at E + s(P − E). A constant positive s preserves perspective. The lower arc uses 0.30, pale marks 0.27, hour wing 0.235, minute wing 0.25 and hub 0.22. Seven upper marks own both endpoints. Five lower marks complete the dial. The short hour wing rotates in front of the long minute wing. Both are seen edge-on. A curved wrist and fine dark tip match the original painting. Their centre lines bend in opposite directions, with the tips exactly on the time axes. The wing meshes use separate feather maps with a shared UV pattern. A small loon sits at the common wing root. The torso stays stationary so the bill and short strokes of reflected plumage cannot turn into extra hands. The shore copies use separate depths behind the dial.
 
 This trick requires a fixed eye. Moving the camera without reprojection will separate the feet from the water. No extra reflection camera, shader or render target is involved. The [moving-view proposal](../../docs/plans/2026-12-22-walden-pond.md#selective-planar-reflections) remains future work.

@@ -1,9 +1,15 @@
 | Date | Change |
 |------|--------|
+| [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/7d74e35d3) | Build Walden Pond’s Mirror Cove clock and share Watercolor controls across levels |
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/6eb0f036d) | Select Mirror Cove for Walden Pond and plan selective reflections, texture trials and hourly waves |
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/bfd499488) | Plan Walden Pond clock with landscape studies and interactive sightline tests |
 
 <!--history-meta v1
+7d74e35d3	author	Will Norris
+7d74e35d3	added	236
+7d74e35d3	deleted	26
+7d74e35d3	files	1
+7d74e35d3	body	Use a slender sapling and an independent reflected dial with tapered wing hands. Include the desktop study, twelve capture checks, material comparisons and authoring guidance. Bind Watercolor by the shared settings sheet on load and edits.
 6eb0f036d	author	Will Norris
 6eb0f036d	added	209
 6eb0f036d	deleted	70
