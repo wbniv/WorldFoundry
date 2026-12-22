@@ -818,3 +818,9 @@ _Auto-added from plan "Out of scope"/"Deferred" sections at commit time. Triage 
 - [ ] **(triage)** Ducklings, and a hull of its own for the merganser. — _from [2026-12-23-walden-duck-models.md](docs/plans/2026-12-23-walden-duck-models.md)_  <!-- fp:befcb8690a16666f -->
 - [ ] **(triage)** Checking the plumage colours against photographs. — _from [2026-12-23-walden-duck-models.md](docs/plans/2026-12-23-walden-duck-models.md)_  <!-- fp:ce29d5a3e95db957 -->
 - [ ] **(triage)** Opening wings, and toes that fold on the return stroke. — _from [2026-12-23-walden-duck-models.md](docs/plans/2026-12-23-walden-duck-models.md)_  <!-- fp:541ce6e77aa86c7a -->
+- [ ] **(triage)** A dial, the Mirror Cove arch, the train itself, sound. — _from [2026-12-23-walden-ducks-level.md](docs/plans/2026-12-23-walden-ducks-level.md)_  <!-- fp:b40cd1fda0b5d5e7 -->
+- [ ] **(triage)** Wood duck and merganser ducklings. — _from [2026-12-23-walden-ducks-level.md](docs/plans/2026-12-23-walden-ducks-level.md)_  <!-- fp:b3efdc2edf0ef44b -->
+- [ ] **(triage)** Ducklings that grow through the summer. — _from [2026-12-23-walden-ducks-level.md](docs/plans/2026-12-23-walden-ducks-level.md)_  <!-- fp:341d06b798639249 -->
+- [ ] **(triage)** Top-view textures for the ducks' backs. — _from [2026-12-23-walden-ducks-level.md](docs/plans/2026-12-23-walden-ducks-level.md)_  <!-- fp:fe8d885715044f7c -->
+- [ ] **(triage)** Toes that fold on the return stroke, and opening wings. — _from [2026-12-23-walden-ducks-level.md](docs/plans/2026-12-23-walden-ducks-level.md)_  <!-- fp:bb9c7859fb215771 -->
+- [ ] **(triage)** Moving any of this into `wflevels/walden_pond/`. — _from [2026-12-23-walden-ducks-level.md](docs/plans/2026-12-23-walden-ducks-level.md)_  <!-- fp:df14a9476be9ed15 -->
