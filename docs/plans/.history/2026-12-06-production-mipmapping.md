@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/eae476121) | Correct mipmapping status, distinguish Cast1 trials and explain indexed sampling |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/7da2093ed) | Gompa 30 FPS, snow and atlas-repeat investigations condensed into one report |
 | [2026-12-07](https://github.com/wbniv/WorldFoundry/commit/0442a9b5d) | Verify Aquarium and Discus levels and title screens |
 | [2026-12-07](https://github.com/wbniv/WorldFoundry/commit/62ec9a29a) | Verify Aquarium levels and fix settings navigation |
@@ -11,6 +12,10 @@
 | [2026-12-06](https://github.com/wbniv/WorldFoundry/commit/5d2c651b9) | Add Textile-packed mipmaps and measure cast1 memory |
 
 <!--history-meta v1
+eae476121	author	Will Norris
+eae476121	added	27
+eae476121	deleted	14
+eae476121	files	1
 7da2093ed	author	Will Norris
 7da2093ed	added	1
 7da2093ed	deleted	1

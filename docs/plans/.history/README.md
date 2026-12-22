@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/f2e880605) | Classify the Cast1 performance study as an investigation |
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/50164cc42) | Complete the plan index and consolidate the mip verification reminder |
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/eae476121) | Correct mipmapping status, distinguish Cast1 trials and explain indexed sampling |
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/3f8326f66) | Add per-material Cel shading, ground all three Baseline rows and highlight Sea Stars caustics |
@@ -180,6 +181,10 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+f2e880605	author	Will Norris
+f2e880605	added	1
+f2e880605	deleted	1
+f2e880605	files	1
 50164cc42	author	Will Norris
 50164cc42	added	4
 50164cc42	deleted	1

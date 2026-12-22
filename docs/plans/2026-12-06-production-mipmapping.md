@@ -13,7 +13,7 @@ These are level-specific results. Recheck camera motion, visual seams, peak memo
 
 An indexed fish stores a palette address in each texel. The fragment shader reads the exact base texel with `texelFetch`, decodes the address and looks up the active palette. It takes alpha from the source texel. Textile’s ordinary filter averages four colour samples. Averaging addresses 2 and 8 could select entry 5, an unrelated colour. The same issue affects interpolation between neighbouring addresses. Removing the sampler guard alone would still leave the explicit level-zero fetch.
 
-**Possible refinement for Discus.** For a fixed palette, resolve the colours before packing the mip chain. For an editable palette, prototype a colour texture per active texture and palette combination. Rebuild it and its lower levels on palette edits, including after context restoration. Preserve the original index data for later edits. Compare distant patterns, repeated palette changes, update stalls and memory against the existing indexed path. Cutout coverage needs its own test. This is an investigation, with no new renderer change in this update.
+**Deferred investigation.** [Shared mipmaps for indexed palettes](2026-12-22-indexed-palette-mipmaps.html) separates per-actor colour choice from filtering. Start with the existing index image and a palette row per fish. If minification warrants further work, compare shared one-, two- and four-index records. Use a resolved colour chain as a quality reference. Caching an entire chain per colourway would make memory consumption grow with palette variety. Cutout coverage needs its own test.
 
 ## Aquarium, 3D Clocks and settings-object sweep
 
