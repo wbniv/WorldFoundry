@@ -265,20 +265,20 @@
   43200.0
  ],
  "settings_fields": {
-  "Camera drift": 129,
-  "Time of day": 131,
-  "Dial numerals": 133,
-  "Gauge board": 134,
-  "Boats and birds": 135,
-  "River panel": 136,
-  "River krathongs": 138,
-  "Krathong count": 139,
-  "Paper lanterns": 140,
-  "Paper lantern count": 141,
-  "Paper lantern rate": 142,
-  "Moon": 143,
-  "Moon glow": 144,
-  "Temples": 145,
-  "Skyline": 146
+  "Camera drift": 132,
+  "Time of day": 134,
+  "Dial numerals": 136,
+  "Gauge board": 137,
+  "Boats and birds": 138,
+  "River panel": 139,
+  "River krathongs": 141,
+  "Krathong count": 142,
+  "Paper lanterns": 143,
+  "Paper lantern count": 144,
+  "Paper lantern rate": 145,
+  "Moon": 146,
+  "Moon glow": 147,
+  "Temples": 148,
+  "Skyline": 149
  }
 }

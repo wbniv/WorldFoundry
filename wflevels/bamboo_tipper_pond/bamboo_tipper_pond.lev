@@ -87,6 +87,9 @@
 		{ 'FX32' { 'NAME' "vectorX2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'FX32' { 'NAME' "vectorY2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'FX32' { 'NAME' "vectorZ2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "Emission scale" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'I32' { 'NAME' "Receive local light" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
+		{ 'STR' { 'NAME' "Linked light" } { 'STR' "" } }
 		{ 'STR' { 'NAME' "Shadow Object Template" } { 'STR' "" } }
 		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
 		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
@@ -293,7 +296,7 @@
 		{ 'STR' { 'NAME' "Poof" } { 'STR' "" } }
 		{ 'I32' { 'NAME' "Is Needle Gun Target" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
 		{ 'I32' { 'NAME' "Write To Mailbox On Death" } { 'DATA' 0l } { 'STR' "0" } }
-		{ 'STR' { 'NAME' "Script" } { 'STR' "\\ Bamboo pond: local time controls the two orbits and the silent tipper.\n: bp-hour INDEXOF_WALL_HOUR read-mailbox 12 / INDEXOF_WALL_MINUTE read-mailbox 720 / + INDEXOF_WALL_SECOND read-mailbox 43200 / + ;\n: bp-minute INDEXOF_WALL_MINUTE read-mailbox 60 / INDEXOF_WALL_SECOND read-mailbox 3600 / + ;\n: bp-tip INDEXOF_WALL_SECOND read-mailbox dup 1 < if .1 * else dup 2 < if drop .1 else dup 3 < if 3 swap - .1 * else drop 0 then then then ;\n: bp-fill INDEXOF_WALL_SECOND read-mailbox dup 3 < if drop 0 else 3 - 57 / then ;\n: bp-c0 INDEXOF_WALL_SECOND read-mailbox 10 / dup 1 < if dup dup 3.5000000 * -3.5000000 + * -3.0000000 + * 0.0000000 + else dup 2 < if 1 - dup dup -2.6000000 * 6.1000000 + * 0.5000000 + * -3.0000000 + else dup 3 < if 2 - dup dup -3.2000000 * 4.1000000 + * 4.9000000 + * 1.0000000 + else dup 4 < if 3 - dup dup -0.8000000 * -1.5000000 + * 3.5000000 + * 6.8000000 + else dup 5 < if 4 - dup dup 4.1000000 * -7.2000000 + * -1.9000000 + * 8.0000000 + else 5 - dup dup -1.0000000 * 2.0000000 + * -4.0000000 + * 3.0000000 + then then then then then ;\n: bp-c1 INDEXOF_WALL_SECOND read-mailbox 10 / dup 1 < if dup dup 0.5000000 * -0.5000000 + * 2.0000000 + * -11.0000000 + else dup 2 < if 1 - dup dup -1.5000000 * 2.0000000 + * 2.5000000 + * -9.0000000 + else dup 3 < if 2 - dup dup -1.5000000 * 0.5000000 + * 2.0000000 + * -6.0000000 + else dup 4 < if 3 - dup dup 2.5000000 * -5.0000000 + * -1.5000000 + * -5.0000000 + else dup 5 < if 4 - dup dup 3.0000000 * -3.0000000 + * -4.0000000 + * -9.0000000 + else 5 - dup dup -3.0000000 * 6.0000000 + * -1.0000000 + * -13.0000000 + then then then then then ;\n: bp-c2 INDEXOF_WALL_SECOND read-mailbox 10 / dup 1 < if dup dup 1.7500000 * -3.5000000 + * -0.7500000 + * 10.0000000 + else dup 2 < if 1 - dup dup 0.5500000 * -0.5500000 + * -2.5000000 + * 7.5000000 + else dup 3 < if 2 - dup dup 1.3500000 * -0.8000000 + * -1.9500000 + * 5.0000000 + else dup 4 < if 3 - dup dup -1.6000000 * 3.5000000 + * 0.5000000 + * 3.6000000 + else dup 5 < if 4 - dup dup -1.3000000 * 1.6000000 + * 2.7000000 + * 6.0000000 + else 5 - dup dup -0.7500000 * -0.2500000 + * 2.0000000 + * 9.0000000 + then then then then then ;\n: bp-c3 INDEXOF_WALL_SECOND read-mailbox 10 / dup 1 < if dup dup 2.7500000 * -3.3500000 + * -0.9000000 + * 0.7000000 + else dup 2 < if 1 - dup dup -1.8500000 * 4.0000000 + * 0.6500000 + * -0.8000000 + else dup 3 < if 2 - dup dup -2.7000000 * 3.0000000 + * 3.1000000 + * 2.0000000 + else dup 4 < if 3 - dup dup 1.6000000 * -4.0000000 + * 1.0000000 + * 5.4000000 + else dup 5 < if 4 - dup dup 2.1500000 * -2.9500000 + * -2.2000000 + * 4.0000000 + else 5 - dup dup -1.9500000 * 3.3000000 + * -1.6500000 + * 1.0000000 + then then then then then ;\n: bp-c4 INDEXOF_WALL_SECOND read-mailbox 10 / dup 1 < if dup dup -0.7500000 * 1.0000000 + * 0.2500000 + * 0.0000000 + else dup 2 < if 1 - dup dup 0.7500000 * -1.2500000 + * 0.0000000 + * 0.5000000 + else dup 3 < if 2 - dup dup -0.2500000 * 0.5000000 + * -0.2500000 + * 0.0000000 + else dup 4 < if 3 - dup dup 0.0000000 * 0.0000000 + * 0.0000000 + * 0.0000000 + else dup 5 < if 4 - dup dup 0.0000000 * 0.0000000 + * 0.0000000 + * 0.0000000 + else 5 - dup dup 0.2500000 * -0.2500000 + * 0.0000000 + * 0.0000000 + then then then then then ;\n: bp-c5 INDEXOF_WALL_SECOND read-mailbox 10 / dup 1 < if dup dup 0.0500000 * -0.0500000 + * 0.0000000 + * 0.0000000 + else dup 2 < if 1 - dup dup 0.4500000 * -0.4000000 + * 0.0500000 + * 0.0000000 + else dup 3 < if 2 - dup dup -1.4500000 * 1.9500000 + * 0.6000000 + * 0.1000000 + else dup 4 < if 3 - dup dup 1.1500000 * -2.1000000 + * 0.1500000 + * 1.2000000 + else dup 5 < if 4 - dup dup 0.0000000 * 0.2000000 + * -0.6000000 + * 0.4000000 + else 5 - dup dup -0.2000000 * 0.4000000 + * -0.2000000 + * 0.0000000 + then then then then then ;\n: bp-tod 11 131 property@ if else drop 0 then ;\n: bp-dark bp-tod dup 0 = if drop INDEXOF_WALL_HOUR read-mailbox dup 6 < swap 18 >= | else 3 >= then if 1 else 0 then ;\n: bp-light ( r g b actor -- ) >r 3050 r> dup >r write-actor-mailbox 3049 r> dup >r write-actor-mailbox 3048 r> write-actor-mailbox ;\n: bp-look-0 1 1 1 8 bp-light 0 0 0 9 bp-light 0.125 INDEXOF_ROTATION_B 9 write-actor-mailbox 0.25 INDEXOF_ROTATION_C 9 write-actor-mailbox ;\n: bp-look-1 0.8 0.58 0.6 8 bp-light 0.38 0.24 0.14 9 bp-light 0.05555556 INDEXOF_ROTATION_B 9 write-actor-mailbox 0.125 INDEXOF_ROTATION_C 9 write-actor-mailbox ;\n: bp-look-2 0.86 0.88 0.92 8 bp-light 0.5 0.48 0.4 9 bp-light 0.16666667 INDEXOF_ROTATION_B 9 write-actor-mailbox 0.25 INDEXOF_ROTATION_C 9 write-actor-mailbox ;\n: bp-look-3 0.62 0.36 0.34 8 bp-light 0.62 0.28 0.05 9 bp-light 0.04166667 INDEXOF_ROTATION_B 9 write-actor-mailbox 0.375 INDEXOF_ROTATION_C 9 write-actor-mailbox ;\n: bp-look-4 0.38 0.46 0.74 8 bp-light 0.3 0.38 0.54 9 bp-light 0.125 INDEXOF_ROTATION_B 9 write-actor-mailbox 0.25 INDEXOF_ROTATION_C 9 write-actor-mailbox ;\n: bp-lights bp-tod dup 0 = if drop bp-look-0 else dup 1 = if drop bp-look-1 else dup 2 = if drop bp-look-2 else 3 = if bp-look-3 else bp-look-4 then then then then ;\n: bp-tick bp-lights bp-dark 780 write-mailbox\n bp-hour sin-rev 3.55 * INDEXOF_X_POS 16 write-actor-mailbox\n bp-hour cos-rev 3.55 * INDEXOF_Y_POS 16 write-actor-mailbox\n bp-hour sin-rev 3.55 * INDEXOF_X_POS 17 write-actor-mailbox\n bp-hour cos-rev 3.55 * INDEXOF_Y_POS 17 write-actor-mailbox\n bp-hour sin-rev 3.55 * INDEXOF_X_POS 20 write-actor-mailbox\n bp-hour cos-rev 3.55 * INDEXOF_Y_POS 20 write-actor-mailbox\n bp-minute sin-rev 2.85 * INDEXOF_X_POS 18 write-actor-mailbox\n bp-minute cos-rev 2.85 * INDEXOF_Y_POS 18 write-actor-mailbox\n bp-minute sin-rev 2.85 * INDEXOF_X_POS 19 write-actor-mailbox\n bp-minute cos-rev 2.85 * INDEXOF_Y_POS 19 write-actor-mailbox\n bp-minute negate INDEXOF_ROTATION_C 18 write-actor-mailbox\n 11 133 property@ if 0 <> else drop 1 then if INDEXOF_WALL_SECOND read-mailbox 60 / sin-rev .02 * else 0 then INDEXOF_ROTATION_C 15 write-actor-mailbox\n 11 134 property@ if 0 <> else drop 1 then 870 write-mailbox\n 11 135 property@ if dup 0 = if drop .75 else 2 = if 1.35 else 1 then then else drop 1 then INDEXOF_X_SCALE 18 write-actor-mailbox\n 11 135 property@ if dup 0 = if drop .75 else 2 = if 1.35 else 1 then then else drop 1 then INDEXOF_Y_SCALE 18 write-actor-mailbox\n 11 135 property@ if dup 0 = if drop .75 else 2 = if 1.35 else 1 then then else drop 1 then INDEXOF_Z_SCALE 18 write-actor-mailbox\n bp-tip INDEXOF_ROTATION_B 22 write-actor-mailbox\n bp-tip INDEXOF_ROTATION_B 23 write-actor-mailbox\n bp-fill .12 * 1.39 + INDEXOF_Z_POS 23 write-actor-mailbox\n 0 0 16 fish-deform\n 0 0 19 fish-deform\n 0 0 20 fish-deform\n 0 0 15 fish-deform\n 0 0 22 fish-deform\n 0 0 23 fish-deform\n INDEXOF_WALL_SECOND read-mailbox 2 / .04 18 fish-deform\n 11 129 property@ if 0 <> else drop 0 then if\n 0.0000000 INDEXOF_X_POS 7 write-actor-mailbox\n -8.0000000 INDEXOF_Y_POS 7 write-actor-mailbox\n 8.5000000 INDEXOF_Z_POS 7 write-actor-mailbox\n 0.7000000 INDEXOF_X_POS 6 write-actor-mailbox\n 0.0000000 INDEXOF_Y_POS 6 write-actor-mailbox\n 0.0000000 INDEXOF_Z_POS 6 write-actor-mailbox\n else\n bp-c0 INDEXOF_X_POS 7 write-actor-mailbox\n bp-c1 INDEXOF_Y_POS 7 write-actor-mailbox\n bp-c2 INDEXOF_Z_POS 7 write-actor-mailbox\n bp-c3 INDEXOF_X_POS 6 write-actor-mailbox\n bp-c4 INDEXOF_Y_POS 6 write-actor-mailbox\n bp-c5 INDEXOF_Z_POS 6 write-actor-mailbox\n then\n;\nbp-tick" } }
+		{ 'STR' { 'NAME' "Script" } { 'STR' "\\ Bamboo pond: local time controls the two orbits and the silent tipper.\n: bp-hour INDEXOF_WALL_HOUR read-mailbox 12 / INDEXOF_WALL_MINUTE read-mailbox 720 / + INDEXOF_WALL_SECOND read-mailbox 43200 / + ;\n: bp-minute INDEXOF_WALL_MINUTE read-mailbox 60 / INDEXOF_WALL_SECOND read-mailbox 3600 / + ;\n: bp-tip INDEXOF_WALL_SECOND read-mailbox dup 1 < if .1 * else dup 2 < if drop .1 else dup 3 < if 3 swap - .1 * else drop 0 then then then ;\n: bp-fill INDEXOF_WALL_SECOND read-mailbox dup 3 < if drop 0 else 3 - 57 / then ;\n: bp-c0 INDEXOF_WALL_SECOND read-mailbox 10 / dup 1 < if dup dup 3.5000000 * -3.5000000 + * -3.0000000 + * 0.0000000 + else dup 2 < if 1 - dup dup -2.6000000 * 6.1000000 + * 0.5000000 + * -3.0000000 + else dup 3 < if 2 - dup dup -3.2000000 * 4.1000000 + * 4.9000000 + * 1.0000000 + else dup 4 < if 3 - dup dup -0.8000000 * -1.5000000 + * 3.5000000 + * 6.8000000 + else dup 5 < if 4 - dup dup 4.1000000 * -7.2000000 + * -1.9000000 + * 8.0000000 + else 5 - dup dup -1.0000000 * 2.0000000 + * -4.0000000 + * 3.0000000 + then then then then then ;\n: bp-c1 INDEXOF_WALL_SECOND read-mailbox 10 / dup 1 < if dup dup 0.5000000 * -0.5000000 + * 2.0000000 + * -11.0000000 + else dup 2 < if 1 - dup dup -1.5000000 * 2.0000000 + * 2.5000000 + * -9.0000000 + else dup 3 < if 2 - dup dup -1.5000000 * 0.5000000 + * 2.0000000 + * -6.0000000 + else dup 4 < if 3 - dup dup 2.5000000 * -5.0000000 + * -1.5000000 + * -5.0000000 + else dup 5 < if 4 - dup dup 3.0000000 * -3.0000000 + * -4.0000000 + * -9.0000000 + else 5 - dup dup -3.0000000 * 6.0000000 + * -1.0000000 + * -13.0000000 + then then then then then ;\n: bp-c2 INDEXOF_WALL_SECOND read-mailbox 10 / dup 1 < if dup dup 1.7500000 * -3.5000000 + * -0.7500000 + * 10.0000000 + else dup 2 < if 1 - dup dup 0.5500000 * -0.5500000 + * -2.5000000 + * 7.5000000 + else dup 3 < if 2 - dup dup 1.3500000 * -0.8000000 + * -1.9500000 + * 5.0000000 + else dup 4 < if 3 - dup dup -1.6000000 * 3.5000000 + * 0.5000000 + * 3.6000000 + else dup 5 < if 4 - dup dup -1.3000000 * 1.6000000 + * 2.7000000 + * 6.0000000 + else 5 - dup dup -0.7500000 * -0.2500000 + * 2.0000000 + * 9.0000000 + then then then then then ;\n: bp-c3 INDEXOF_WALL_SECOND read-mailbox 10 / dup 1 < if dup dup 2.7500000 * -3.3500000 + * -0.9000000 + * 0.7000000 + else dup 2 < if 1 - dup dup -1.8500000 * 4.0000000 + * 0.6500000 + * -0.8000000 + else dup 3 < if 2 - dup dup -2.7000000 * 3.0000000 + * 3.1000000 + * 2.0000000 + else dup 4 < if 3 - dup dup 1.6000000 * -4.0000000 + * 1.0000000 + * 5.4000000 + else dup 5 < if 4 - dup dup 2.1500000 * -2.9500000 + * -2.2000000 + * 4.0000000 + else 5 - dup dup -1.9500000 * 3.3000000 + * -1.6500000 + * 1.0000000 + then then then then then ;\n: bp-c4 INDEXOF_WALL_SECOND read-mailbox 10 / dup 1 < if dup dup -0.7500000 * 1.0000000 + * 0.2500000 + * 0.0000000 + else dup 2 < if 1 - dup dup 0.7500000 * -1.2500000 + * 0.0000000 + * 0.5000000 + else dup 3 < if 2 - dup dup -0.2500000 * 0.5000000 + * -0.2500000 + * 0.0000000 + else dup 4 < if 3 - dup dup 0.0000000 * 0.0000000 + * 0.0000000 + * 0.0000000 + else dup 5 < if 4 - dup dup 0.0000000 * 0.0000000 + * 0.0000000 + * 0.0000000 + else 5 - dup dup 0.2500000 * -0.2500000 + * 0.0000000 + * 0.0000000 + then then then then then ;\n: bp-c5 INDEXOF_WALL_SECOND read-mailbox 10 / dup 1 < if dup dup 0.0500000 * -0.0500000 + * 0.0000000 + * 0.0000000 + else dup 2 < if 1 - dup dup 0.4500000 * -0.4000000 + * 0.0500000 + * 0.0000000 + else dup 3 < if 2 - dup dup -1.4500000 * 1.9500000 + * 0.6000000 + * 0.1000000 + else dup 4 < if 3 - dup dup 1.1500000 * -2.1000000 + * 0.1500000 + * 1.2000000 + else dup 5 < if 4 - dup dup 0.0000000 * 0.2000000 + * -0.6000000 + * 0.4000000 + else 5 - dup dup -0.2000000 * 0.4000000 + * -0.2000000 + * 0.0000000 + then then then then then ;\n: bp-tod 11 134 property@ if else drop 0 then ;\n: bp-dark bp-tod dup 0 = if drop INDEXOF_WALL_HOUR read-mailbox dup 6 < swap 18 >= | else 3 >= then if 1 else 0 then ;\n: bp-light ( r g b actor -- ) >r 3050 r> dup >r write-actor-mailbox 3049 r> dup >r write-actor-mailbox 3048 r> write-actor-mailbox ;\n: bp-look-0 1 1 1 8 bp-light 0 0 0 9 bp-light 0.125 INDEXOF_ROTATION_B 9 write-actor-mailbox 0.25 INDEXOF_ROTATION_C 9 write-actor-mailbox ;\n: bp-look-1 0.8 0.58 0.6 8 bp-light 0.38 0.24 0.14 9 bp-light 0.05555556 INDEXOF_ROTATION_B 9 write-actor-mailbox 0.125 INDEXOF_ROTATION_C 9 write-actor-mailbox ;\n: bp-look-2 0.86 0.88 0.92 8 bp-light 0.5 0.48 0.4 9 bp-light 0.16666667 INDEXOF_ROTATION_B 9 write-actor-mailbox 0.25 INDEXOF_ROTATION_C 9 write-actor-mailbox ;\n: bp-look-3 0.62 0.36 0.34 8 bp-light 0.62 0.28 0.05 9 bp-light 0.04166667 INDEXOF_ROTATION_B 9 write-actor-mailbox 0.375 INDEXOF_ROTATION_C 9 write-actor-mailbox ;\n: bp-look-4 0.38 0.46 0.74 8 bp-light 0.3 0.38 0.54 9 bp-light 0.125 INDEXOF_ROTATION_B 9 write-actor-mailbox 0.25 INDEXOF_ROTATION_C 9 write-actor-mailbox ;\n: bp-lights bp-tod dup 0 = if drop bp-look-0 else dup 1 = if drop bp-look-1 else dup 2 = if drop bp-look-2 else 3 = if bp-look-3 else bp-look-4 then then then then ;\n: bp-tick bp-lights bp-dark 780 write-mailbox\n bp-hour sin-rev 3.55 * INDEXOF_X_POS 16 write-actor-mailbox\n bp-hour cos-rev 3.55 * INDEXOF_Y_POS 16 write-actor-mailbox\n bp-hour sin-rev 3.55 * INDEXOF_X_POS 17 write-actor-mailbox\n bp-hour cos-rev 3.55 * INDEXOF_Y_POS 17 write-actor-mailbox\n bp-hour sin-rev 3.55 * INDEXOF_X_POS 20 write-actor-mailbox\n bp-hour cos-rev 3.55 * INDEXOF_Y_POS 20 write-actor-mailbox\n bp-minute sin-rev 2.85 * INDEXOF_X_POS 18 write-actor-mailbox\n bp-minute cos-rev 2.85 * INDEXOF_Y_POS 18 write-actor-mailbox\n bp-minute sin-rev 2.85 * INDEXOF_X_POS 19 write-actor-mailbox\n bp-minute cos-rev 2.85 * INDEXOF_Y_POS 19 write-actor-mailbox\n bp-minute negate INDEXOF_ROTATION_C 18 write-actor-mailbox\n 11 136 property@ if 0 <> else drop 1 then if INDEXOF_WALL_SECOND read-mailbox 60 / sin-rev .02 * else 0 then INDEXOF_ROTATION_C 15 write-actor-mailbox\n 11 137 property@ if 0 <> else drop 1 then 870 write-mailbox\n 11 138 property@ if dup 0 = if drop .75 else 2 = if 1.35 else 1 then then else drop 1 then INDEXOF_X_SCALE 18 write-actor-mailbox\n 11 138 property@ if dup 0 = if drop .75 else 2 = if 1.35 else 1 then then else drop 1 then INDEXOF_Y_SCALE 18 write-actor-mailbox\n 11 138 property@ if dup 0 = if drop .75 else 2 = if 1.35 else 1 then then else drop 1 then INDEXOF_Z_SCALE 18 write-actor-mailbox\n bp-tip INDEXOF_ROTATION_B 22 write-actor-mailbox\n bp-tip INDEXOF_ROTATION_B 23 write-actor-mailbox\n bp-fill .12 * 1.39 + INDEXOF_Z_POS 23 write-actor-mailbox\n 0 0 16 fish-deform\n 0 0 19 fish-deform\n 0 0 20 fish-deform\n 0 0 15 fish-deform\n 0 0 22 fish-deform\n 0 0 23 fish-deform\n INDEXOF_WALL_SECOND read-mailbox 2 / .04 18 fish-deform\n 11 132 property@ if 0 <> else drop 0 then if\n 0.0000000 INDEXOF_X_POS 7 write-actor-mailbox\n -8.0000000 INDEXOF_Y_POS 7 write-actor-mailbox\n 8.5000000 INDEXOF_Z_POS 7 write-actor-mailbox\n 0.7000000 INDEXOF_X_POS 6 write-actor-mailbox\n 0.0000000 INDEXOF_Y_POS 6 write-actor-mailbox\n 0.0000000 INDEXOF_Z_POS 6 write-actor-mailbox\n else\n bp-c0 INDEXOF_X_POS 7 write-actor-mailbox\n bp-c1 INDEXOF_Y_POS 7 write-actor-mailbox\n bp-c2 INDEXOF_Z_POS 7 write-actor-mailbox\n bp-c3 INDEXOF_X_POS 6 write-actor-mailbox\n bp-c4 INDEXOF_Y_POS 6 write-actor-mailbox\n bp-c5 INDEXOF_Z_POS 6 write-actor-mailbox\n then\n;\nbp-tick" } }
 		{ 'I32' { 'NAME' "Script Controls Input" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
 		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "" } }
 		{ 'I32' { 'NAME' "Model Type" } { 'STR' "None" } }
@@ -335,6 +338,9 @@
 		{ 'FX32' { 'NAME' "vectorX2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'FX32' { 'NAME' "vectorY2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'FX32' { 'NAME' "vectorZ2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "Emission scale" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'I32' { 'NAME' "Receive local light" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
+		{ 'STR' { 'NAME' "Linked light" } { 'STR' "" } }
 		{ 'STR' { 'NAME' "Shadow Object Template" } { 'STR' "" } }
 		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
 		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
@@ -427,6 +433,9 @@
 		{ 'FX32' { 'NAME' "vectorX2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'FX32' { 'NAME' "vectorY2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'FX32' { 'NAME' "vectorZ2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "Emission scale" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'I32' { 'NAME' "Receive local light" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
+		{ 'STR' { 'NAME' "Linked light" } { 'STR' "" } }
 		{ 'STR' { 'NAME' "Shadow Object Template" } { 'STR' "" } }
 		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
 		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
@@ -519,6 +528,9 @@
 		{ 'FX32' { 'NAME' "vectorX2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'FX32' { 'NAME' "vectorY2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'FX32' { 'NAME' "vectorZ2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "Emission scale" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'I32' { 'NAME' "Receive local light" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
+		{ 'STR' { 'NAME' "Linked light" } { 'STR' "" } }
 		{ 'STR' { 'NAME' "Shadow Object Template" } { 'STR' "" } }
 		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
 		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
@@ -533,6 +545,7 @@
 		{ 'FX32' { 'NAME' "CausticStrength" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'FX32' { 'NAME' "CausticScale" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'I32' { 'NAME' "ToonBands" } { 'DATA' 0l } { 'STR' "0" } }
+		{ 'I32' { 'NAME' "Watercolor" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
 	}
 	{ 'OBJ' 
 		{ 'NAME' "LookAt" }
@@ -622,6 +635,9 @@
 		{ 'FX32' { 'NAME' "vectorX2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'FX32' { 'NAME' "vectorY2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'FX32' { 'NAME' "vectorZ2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "Emission scale" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'I32' { 'NAME' "Receive local light" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
+		{ 'STR' { 'NAME' "Linked light" } { 'STR' "" } }
 		{ 'STR' { 'NAME' "Shadow Object Template" } { 'STR' "" } }
 		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
 		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
@@ -714,6 +730,9 @@
 		{ 'FX32' { 'NAME' "vectorX2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'FX32' { 'NAME' "vectorY2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'FX32' { 'NAME' "vectorZ2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "Emission scale" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'I32' { 'NAME' "Receive local light" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
+		{ 'STR' { 'NAME' "Linked light" } { 'STR' "" } }
 		{ 'STR' { 'NAME' "Shadow Object Template" } { 'STR' "" } }
 		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
 		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
@@ -822,6 +841,9 @@
 		{ 'FX32' { 'NAME' "vectorX2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'FX32' { 'NAME' "vectorY2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'FX32' { 'NAME' "vectorZ2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "Emission scale" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'I32' { 'NAME' "Receive local light" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
+		{ 'STR' { 'NAME' "Linked light" } { 'STR' "" } }
 		{ 'STR' { 'NAME' "Shadow Object Template" } { 'STR' "" } }
 		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
 		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
@@ -831,7 +853,13 @@
 		{ 'FX32' { 'NAME' "lightX" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'FX32' { 'NAME' "lightY" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'FX32' { 'NAME' "lightZ" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
-		{ 'I32' { 'NAME' "lightType" } { 'DATA' 1l } { 'STR' "Ambient" } }  //Directional|Ambient
+		{ 'I32' { 'NAME' "lightType" } { 'DATA' 1l } { 'STR' "Ambient" } }  //Directional|Ambient|Point
+		{ 'FX32' { 'NAME' "Point power" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'FX32' { 'NAME' "Point range" } { 'DATA' 7.0000000000000000(1.15.16) } { 'STR' "7.0" } }
+		{ 'STR' { 'NAME' "Light parent" } { 'STR' "" } }
+		{ 'STR' { 'NAME' "Light blocker" } { 'STR' "" } }
+		{ 'I32' { 'NAME' "Primary light" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
+		{ 'FX32' { 'NAME' "Point power scale" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
 	}
 	{ 'OBJ' 
 		{ 'NAME' "Sun" }
@@ -921,6 +949,9 @@
 		{ 'FX32' { 'NAME' "vectorX2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'FX32' { 'NAME' "vectorY2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'FX32' { 'NAME' "vectorZ2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "Emission scale" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'I32' { 'NAME' "Receive local light" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
+		{ 'STR' { 'NAME' "Linked light" } { 'STR' "" } }
 		{ 'STR' { 'NAME' "Shadow Object Template" } { 'STR' "" } }
 		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
 		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
@@ -930,7 +961,13 @@
 		{ 'FX32' { 'NAME' "lightX" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'FX32' { 'NAME' "lightY" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'FX32' { 'NAME' "lightZ" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
-		{ 'I32' { 'NAME' "lightType" } { 'DATA' 0l } { 'STR' "Directional" } }  //Directional|Ambient
+		{ 'I32' { 'NAME' "lightType" } { 'DATA' 0l } { 'STR' "Directional" } }  //Directional|Ambient|Point
+		{ 'FX32' { 'NAME' "Point power" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'FX32' { 'NAME' "Point range" } { 'DATA' 7.0000000000000000(1.15.16) } { 'STR' "7.0" } }
+		{ 'STR' { 'NAME' "Light parent" } { 'STR' "" } }
+		{ 'STR' { 'NAME' "Light blocker" } { 'STR' "" } }
+		{ 'I32' { 'NAME' "Primary light" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
+		{ 'FX32' { 'NAME' "Point power scale" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
 	}
 	{ 'OBJ' 
 		{ 'NAME' "Background" }
@@ -1020,6 +1057,9 @@
 		{ 'FX32' { 'NAME' "vectorX2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'FX32' { 'NAME' "vectorY2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'FX32' { 'NAME' "vectorZ2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "Emission scale" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'I32' { 'NAME' "Receive local light" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
+		{ 'STR' { 'NAME' "Linked light" } { 'STR' "" } }
 		{ 'STR' { 'NAME' "Shadow Object Template" } { 'STR' "" } }
 		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
 		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
@@ -1113,6 +1153,9 @@
 		{ 'FX32' { 'NAME' "vectorX2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'FX32' { 'NAME' "vectorY2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'FX32' { 'NAME' "vectorZ2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "Emission scale" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'I32' { 'NAME' "Receive local light" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
+		{ 'STR' { 'NAME' "Linked light" } { 'STR' "" } }
 		{ 'STR' { 'NAME' "Shadow Object Template" } { 'STR' "" } }
 		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
 		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
@@ -1213,6 +1256,9 @@
 		{ 'FX32' { 'NAME' "vectorX2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'FX32' { 'NAME' "vectorY2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'FX32' { 'NAME' "vectorZ2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "Emission scale" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'I32' { 'NAME' "Receive local light" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
+		{ 'STR' { 'NAME' "Linked light" } { 'STR' "" } }
 		{ 'STR' { 'NAME' "Shadow Object Template" } { 'STR' "" } }
 		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
 		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
@@ -1309,6 +1355,9 @@
 		{ 'FX32' { 'NAME' "vectorX2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'FX32' { 'NAME' "vectorY2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'FX32' { 'NAME' "vectorZ2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "Emission scale" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'I32' { 'NAME' "Receive local light" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
+		{ 'STR' { 'NAME' "Linked light" } { 'STR' "" } }
 		{ 'STR' { 'NAME' "Shadow Object Template" } { 'STR' "" } }
 		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
 		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
@@ -1405,6 +1454,9 @@
 		{ 'FX32' { 'NAME' "vectorX2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'FX32' { 'NAME' "vectorY2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'FX32' { 'NAME' "vectorZ2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "Emission scale" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'I32' { 'NAME' "Receive local light" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
+		{ 'STR' { 'NAME' "Linked light" } { 'STR' "" } }
 		{ 'STR' { 'NAME' "Shadow Object Template" } { 'STR' "" } }
 		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
 		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
@@ -1501,6 +1553,9 @@
 		{ 'FX32' { 'NAME' "vectorX2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'FX32' { 'NAME' "vectorY2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'FX32' { 'NAME' "vectorZ2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "Emission scale" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'I32' { 'NAME' "Receive local light" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
+		{ 'STR' { 'NAME' "Linked light" } { 'STR' "" } }
 		{ 'STR' { 'NAME' "Shadow Object Template" } { 'STR' "" } }
 		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
 		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
@@ -1597,6 +1652,9 @@
 		{ 'FX32' { 'NAME' "vectorX2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'FX32' { 'NAME' "vectorY2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'FX32' { 'NAME' "vectorZ2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "Emission scale" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'I32' { 'NAME' "Receive local light" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
+		{ 'STR' { 'NAME' "Linked light" } { 'STR' "" } }
 		{ 'STR' { 'NAME' "Shadow Object Template" } { 'STR' "" } }
 		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
 		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
@@ -1693,6 +1751,9 @@
 		{ 'FX32' { 'NAME' "vectorX2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'FX32' { 'NAME' "vectorY2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'FX32' { 'NAME' "vectorZ2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "Emission scale" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'I32' { 'NAME' "Receive local light" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
+		{ 'STR' { 'NAME' "Linked light" } { 'STR' "" } }
 		{ 'STR' { 'NAME' "Shadow Object Template" } { 'STR' "" } }
 		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
 		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
@@ -1789,6 +1850,9 @@
 		{ 'FX32' { 'NAME' "vectorX2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'FX32' { 'NAME' "vectorY2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'FX32' { 'NAME' "vectorZ2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "Emission scale" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'I32' { 'NAME' "Receive local light" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
+		{ 'STR' { 'NAME' "Linked light" } { 'STR' "" } }
 		{ 'STR' { 'NAME' "Shadow Object Template" } { 'STR' "" } }
 		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
 		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
@@ -1885,6 +1949,9 @@
 		{ 'FX32' { 'NAME' "vectorX2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'FX32' { 'NAME' "vectorY2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'FX32' { 'NAME' "vectorZ2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "Emission scale" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'I32' { 'NAME' "Receive local light" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
+		{ 'STR' { 'NAME' "Linked light" } { 'STR' "" } }
 		{ 'STR' { 'NAME' "Shadow Object Template" } { 'STR' "" } }
 		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
 		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
@@ -1981,6 +2048,9 @@
 		{ 'FX32' { 'NAME' "vectorX2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'FX32' { 'NAME' "vectorY2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'FX32' { 'NAME' "vectorZ2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "Emission scale" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'I32' { 'NAME' "Receive local light" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
+		{ 'STR' { 'NAME' "Linked light" } { 'STR' "" } }
 		{ 'STR' { 'NAME' "Shadow Object Template" } { 'STR' "" } }
 		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
 		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
@@ -2077,6 +2147,9 @@
 		{ 'FX32' { 'NAME' "vectorX2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'FX32' { 'NAME' "vectorY2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'FX32' { 'NAME' "vectorZ2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "Emission scale" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'I32' { 'NAME' "Receive local light" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
+		{ 'STR' { 'NAME' "Linked light" } { 'STR' "" } }
 		{ 'STR' { 'NAME' "Shadow Object Template" } { 'STR' "" } }
 		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
 		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
@@ -2173,6 +2246,9 @@
 		{ 'FX32' { 'NAME' "vectorX2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'FX32' { 'NAME' "vectorY2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'FX32' { 'NAME' "vectorZ2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "Emission scale" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'I32' { 'NAME' "Receive local light" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
+		{ 'STR' { 'NAME' "Linked light" } { 'STR' "" } }
 		{ 'STR' { 'NAME' "Shadow Object Template" } { 'STR' "" } }
 		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
 		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
@@ -2269,6 +2345,9 @@
 		{ 'FX32' { 'NAME' "vectorX2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'FX32' { 'NAME' "vectorY2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'FX32' { 'NAME' "vectorZ2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "Emission scale" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'I32' { 'NAME' "Receive local light" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
+		{ 'STR' { 'NAME' "Linked light" } { 'STR' "" } }
 		{ 'STR' { 'NAME' "Shadow Object Template" } { 'STR' "" } }
 		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
 		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
@@ -2365,6 +2444,9 @@
 		{ 'FX32' { 'NAME' "vectorX2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'FX32' { 'NAME' "vectorY2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'FX32' { 'NAME' "vectorZ2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "Emission scale" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'I32' { 'NAME' "Receive local light" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
+		{ 'STR' { 'NAME' "Linked light" } { 'STR' "" } }
 		{ 'STR' { 'NAME' "Shadow Object Template" } { 'STR' "" } }
 		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
 		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True

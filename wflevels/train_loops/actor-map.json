@@ -26,7 +26,7 @@
     "MinuteCar3": 24,
     "Express": 25
   },
-  "camera_drift_field": 129,
+  "camera_drift_field": 132,
   "vehicles": [
     {
       "name": "HourEngine",
