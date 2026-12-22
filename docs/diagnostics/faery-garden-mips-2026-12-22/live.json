@@ -1,0 +1,91 @@
+{
+  "intent": {
+    "extras": {
+      "org.worldfoundry.screensaver.LEVEL": "fg_sky"
+    }
+  },
+  "input_script": [
+    {
+      "at": 3,
+      "capture": "on"
+    },
+    {
+      "at": 36,
+      "key": "DPAD_CENTER",
+      "action": "hold",
+      "ms": 1600
+    },
+    {
+      "at": 39.0,
+      "key": "DPAD_UP",
+      "action": "hold",
+      "ms": 180
+    },
+    {
+      "at": 39.6,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 180
+    },
+    {
+      "at": 40.2,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 180
+    },
+    {
+      "at": 40.8,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 180
+    },
+    {
+      "at": 41.4,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 180
+    },
+    {
+      "at": 42.0,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 180
+    },
+    {
+      "at": 42.6,
+      "key": "DPAD_RIGHT",
+      "action": "hold",
+      "ms": 180
+    },
+    {
+      "at": 43.2,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 180
+    },
+    {
+      "at": 45,
+      "capture": "display"
+    },
+    {
+      "at": 48,
+      "key": "DPAD_CENTER",
+      "action": "hold",
+      "ms": 180
+    },
+    {
+      "at": 50,
+      "capture": "changed"
+    },
+    {
+      "at": 53,
+      "key": "BACK",
+      "action": "hold",
+      "ms": 180
+    },
+    {
+      "at": 58,
+      "capture": "off"
+    }
+  ]
+}

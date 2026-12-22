@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Færy Garden · cast1 mipmaps</title>
+<style>
+body{max-width:1920px;margin:auto;padding:1em;background:#131e21;color:#f6f3df;font:1rem system-ui}
+h1{font-size:1.35em;margin:.3em 0}p{color:#bfcfc7}
+div{position:relative}img{display:block;width:100%}
+#after{position:absolute;inset:0;clip-path:inset(0 0 0 50%)}
+i{position:absolute;left:50%;top:0;bottom:0;border-left:1px solid white;pointer-events:none}
+input{display:block;width:100%;margin:1em 0;accent-color:#91dec4}select{font:inherit}
+strong{float:right}
+</style>
+<h1>Færy Garden · cast1</h1>
+<p>Move the slider to compare the same view at 640 × 360. Check the moss, river, cottages and sky.</p>
+<strong>Garden and sky mipmaps</strong>
+<label>Left image <select id="source">
+<option value="off.png">Mipmapping off</option>
+<option value="base.png">Garden mipmaps only</option>
+</select></label>
+<input aria-label="Comparison divider" type="range" value="50">
+<div><img id="before" src="off.png" alt="Selected reference"><img id="after" src="expanded.png" alt="Garden and sky mipmaps"><i></i></div>
+<script>
+const source = document.querySelector('select')
+source.onchange = () => document.querySelector('#before').src = source.value
+const slider = document.querySelector('input')
+slider.oninput = () => {
+  document.querySelector('#after').style.clipPath = 'inset(0 0 0 ' + slider.value + '%)'
+  document.querySelector('i').style.left = slider.value + '%'
+}
+source.onchange()
+slider.oninput()
+</script>
+</html>

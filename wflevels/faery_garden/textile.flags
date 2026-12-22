@@ -2,4 +2,4 @@ PAGEX=1024
 PAGEY=1024
 PERMPAGEX=2048
 PERMPAGEY=2048
-MIPMAP_TEXTURES=garden.tga
+MIPMAP_TEXTURES=garden.tga,gardenskyday.tga,gardenskynight.tga,gardenskywarm.tga
