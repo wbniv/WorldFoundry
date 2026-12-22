@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/2631606f2) | Plan shared Phong and cel shading, Baseline teapot rows and Watercolor lighting trials |
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/0c491a040) | Add Under the Beech to WF Clocks with four journeys, animated clock shows and up to 100 homes |
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/15180696c) | Add live winter settings and make the cutaway the first home in Under the Beech |
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/6671e338a) | Give lights and mesh instances actor-local controls and migrate the garden and beech preview |
@@ -8,6 +9,10 @@
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/3cdc2b4e7) | Prototype Under the Beech in World Foundry and plan shared scene lighting |
 
 <!--history-meta v1
+2631606f2	author	Will Norris
+2631606f2	added	6
+2631606f2	deleted	2
+2631606f2	files	1
 0c491a040	author	Will Norris
 0c491a040	added	36
 0c491a040	deleted	13

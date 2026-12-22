@@ -135,7 +135,11 @@ static inline void ReleaseTexHandle(RBTextureHandle h)
 static constexpr const char* kMSL = R"MSL(
 #include <metal_stdlib>
 using namespace metal;
-
+#ifdef WF_WATERCOLOR
+)MSL"
+#include "../watercolor.inc"
+R"MSL(
+#endif
 struct VertexIn {
     float3 pos    [[attribute(0)]];
     float3 color  [[attribute(1)]];
@@ -148,6 +152,10 @@ struct VertexIn {
 
 struct VertexOut {
     float4 position  [[position]];
+#ifdef WF_WATERCOLOR
+    float3 surface;
+    float3 eye;
+#endif
     float3 color;
     float2 uv;
     float3 lit;
@@ -187,6 +195,7 @@ struct Uniforms {
     int      _pad;
     float4x4 eye_to_world;
     float4   style_absorb;
+    float4   wash;
     float4   style_caustic; // strength, frequency, time, toon bands
 };
 
@@ -195,6 +204,10 @@ vertex VertexOut wf_vs(VertexIn v                  [[stage_in]],
 {
     VertexOut o;
     o.position = u.mvp * float4(v.pos, 1.0);
+#ifdef WF_WATERCOLOR
+    o.surface = v.pos;
+    o.eye = (u.mv * float4(v.pos,1.0)).xyz;
+#endif
     o.color    = v.color;
     o.uv       = v.uv;
     o.opacity  = v.opacity;
@@ -463,9 +476,17 @@ fragment float4 wf_fs(VertexOut v                  [[stage_in]],
     result.source=float4(base*fx.effect.x,c.a);
     c.rgb=base+result.source.rgb+sqrt(base)*spill+streakColor;
     if(fx.effect.w==3.0) c.rgb=spill;
+#ifdef WF_WATERCOLOR
+    if (u.wash.x > 0.0 && fx.effect.w != 3.0)
+        c.rgb = watercolor(c.rgb, v.surface, v.eye, v.position.xy, u.wash);
+#endif
     result.color=c;
     return result;
 #else
+#ifdef WF_WATERCOLOR
+    if (u.wash.x > 0.0)
+        c.rgb = sqrt(watercolor(c.rgb*c.rgb, v.surface, v.eye, v.position.xy, u.wash));
+#endif
     return c;
 #endif
 }
@@ -543,6 +564,7 @@ struct Uniforms
     int32_t        _pad;
     simd::float4x4 eye_to_world;
     simd::float4   style_absorb;
+    simd::float4   wash;
     simd::float4   style_caustic;
 };
 
@@ -768,7 +790,8 @@ public:
 
     void SetStyleShading(const RBStyleShading& style) override
     {
-        if (!RBStyleShadingActive(style) && !RBStyleShadingActive(_style)) return;
+        if (!RBStyleShadingActive(style) && !RBStyleShadingActive(_style) &&
+            !style.watercolor.wash && !_style.watercolor.wash) return;
         Flush();
         _style = style;
     }
@@ -1136,7 +1159,7 @@ private:
         if (_combine) return true;
         NSError* err = nil;
         MTLCompileOptions* opt = [[MTLCompileOptions alloc] init];
-        opt.preprocessorMacros = @{@"WF_SCENE": @1, @"WF_INDEXED_PALETTE": @1};
+        opt.preprocessorMacros = @{@"WF_SCENE": @1, @"WF_WATERCOLOR": @1, @"WF_INDEXED_PALETTE": @1};
         id<MTLLibrary> lib = [_device newLibraryWithSource:[NSString stringWithUTF8String:kMSL]
                                                    options:opt error:&err];
         auto make = [&](NSString* vertex, NSString* fragment, bool scene, bool blend, bool combine) {
@@ -1318,7 +1341,7 @@ private:
             return;
         }
         MTLCompileOptions* styleOptions = [[MTLCompileOptions alloc] init];
-        styleOptions.preprocessorMacros = @{ @"WF_STYLE": @1 };
+        styleOptions.preprocessorMacros = @{ @"WF_STYLE": @1, @"WF_WATERCOLOR": @1 };
         id<MTLLibrary> styleLib = [_device newLibraryWithSource:src
                                                         options:styleOptions
                                                           error:&err];
@@ -1471,6 +1494,8 @@ private:
         u.fog_start = _fogStart;
         u.fog_end   = _fogEnd;
         u.eye_to_world = Float16ToSimd(_style.eyeToWorld);
+        const auto& w = _style.watercolor;
+        u.wash = simd::float4{w.strength(_shader.code),w.granulation,w.edge,w.paper};
         u.style_absorb = simd::float4{_style.absorb[0], _style.absorb[1], _style.absorb[2], 0.0f};
         const float cell = _style.causticScale > 0.0f ? _style.causticScale : 1.0f;
         u.style_caustic = simd::float4{_style.causticStrength, 6.28318530718f / cell,
@@ -1559,7 +1584,7 @@ private:
         MTLCompileOptions* indexedOptions = [[MTLCompileOptions alloc] init];
         indexedOptions.preprocessorMacros = @{ @"WF_INDEXED_PALETTE": @1 };
         MTLCompileOptions* styledOptions = [[MTLCompileOptions alloc] init];
-        styledOptions.preprocessorMacros = @{ @"WF_INDEXED_PALETTE": @1, @"WF_STYLE": @1 };
+        styledOptions.preprocessorMacros = @{ @"WF_INDEXED_PALETTE": @1, @"WF_STYLE": @1, @"WF_WATERCOLOR": @1 };
         id<MTLLibrary> normal = [_device newLibraryWithSource:source options:indexedOptions error:&error];
         if (!normal) { NSLog(@"wf_game: indexed shader compile failed: %@", error); return false; }
         id<MTLLibrary> styled = [_device newLibraryWithSource:source options:styledOptions error:&error];
@@ -1597,7 +1622,7 @@ private:
         NSError* error = nil;
         NSMutableDictionary* macros = [NSMutableDictionary dictionaryWithObject:@1 forKey:@"WF_CUTOUT"];
         if (indexed) macros[@"WF_INDEXED_PALETTE"] = @1;
-        if (styled) macros[@"WF_STYLE"] = @1;
+        if (styled) { macros[@"WF_STYLE"] = @1; macros[@"WF_WATERCOLOR"] = @1; }
         MTLCompileOptions* options = [[MTLCompileOptions alloc] init];
         options.preprocessorMacros = macros;
         id<MTLLibrary> library = [_device newLibraryWithSource:[NSString stringWithUTF8String:kMSL]
@@ -1677,7 +1702,7 @@ private:
 
         if (!_sceneActive && _indexedPaletteEnabled && !EnsureIndexedPipelines()) std::abort();
         // SetStyleShading flushes whenever activity changes, so one batch has one program.
-        const bool styled = RBStyleShadingActive(_style) || (u.lighting && u.hemisphere.w > 0.f);
+        const bool styled = u.wash.x > 0.f || RBStyleShadingActive(_style) || (u.lighting && u.hemisphere.w > 0.f);
         if (_sceneActive) {
             BindScene();
         } else if (id<MTLRenderPipelineState> paint = BindPaint(u)) {

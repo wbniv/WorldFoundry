@@ -545,6 +545,7 @@
 		{ 'FX32' { 'NAME' "CausticStrength" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'FX32' { 'NAME' "CausticScale" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'I32' { 'NAME' "ToonBands" } { 'DATA' 0l } { 'STR' "0" } }
+		{ 'I32' { 'NAME' "Watercolor" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
 	}
 	{ 'OBJ'
 		{ 'NAME' "LookAt" }
@@ -1170,6 +1171,10 @@
 		{ 'I32' { 'NAME' "Cull distant lights" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'I32' { 'NAME' "Show framerate" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'I32' { 'NAME' "Mipmapping" } { 'DATA' 1l } { 'STR' "1" } }
+		{ 'I32' { 'NAME' "Wash" } { 'DATA' 0l } { 'STR' "0" } }
+		{ 'I32' { 'NAME' "Granulation" } { 'DATA' 70l } { 'STR' "70" } }
+		{ 'I32' { 'NAME' "Edge pigment" } { 'DATA' 60l } { 'STR' "60" } }
+		{ 'I32' { 'NAME' "Paper tooth" } { 'DATA' 45l } { 'STR' "45" } }
 	}
 	{ 'OBJ'
 		{ 'NAME' "ClockBird0" }

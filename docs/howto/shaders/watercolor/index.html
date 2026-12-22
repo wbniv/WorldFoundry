@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Under the Beech · Watercolor comparison</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:clamp(14px,3vw,36px);max-width:1080px;background:#f7f2e6;color:#243d34;font:17px/1.5 system-ui,sans-serif}
+h1{font:normal clamp(32px,5vw,54px)/1.1 Georgia,serif;margin:.25em 0}
+header small{font-weight:bold;letter-spacing:.12em;color:#81401e}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:1rem 0}
+button{border-radius:2em;font:inherit;padding:.32em 1em;background:none;border:1px solid #8a9386;color:inherit;cursor:pointer}
+button[aria-pressed=true]{background:#244738;color:white}
+figure{margin:0;position:relative;aspect-ratio:16/9;background:#eee4cf}
+img{position:absolute;width:100%;height:100%;display:block}
+#top{clip-path:inset(0 0 0 var(--split))}
+#rule{position:absolute;left:var(--split);height:100%;border-left:1px solid white;box-shadow:0 0 4px #462e20}
+label{display:flex;gap:1em;align-items:center;font-weight:600;margin:.8em 0}
+input{flex:1;accent-color:#244738;min-width:40px}
+a{color:#714122}
+footer{font-size:.9em;border-top:1px solid #c2bcad;padding-top:.85em;margin-top:1.4em}
+</style>
+<header><small>WORLD FOUNDRY &nbsp; / &nbsp; UNDER THE BEECH</small>
+<h1>Watercolor on the clock</h1>
+Drag the divider left for the full wash or right for Standard. Both views use the same camera, light settings and animation frame.</header>
+<nav aria-label="View">
+<button data-view="tree" aria-pressed="true">Tree</button>
+<button data-view="winter" aria-pressed="false">Winter</button>
+<button data-view="hearth" aria-pressed="false">Hearth</button>
+<button data-view="lantern" aria-pressed="false">Lantern</button>
+</nav>
+<figure style="--split:42%">
+<img id="base" src="tree-standard.png" alt="Standard rendering">
+<img id="top" src="tree-wash.png" alt="Watercolor at full strength">
+<div id="rule"></div>
+</figure>
+<label>Standard <input aria-label="Comparison divider" type="range" min="0" max="100" value="42"> Watercolor</label>
+<p id="note" aria-live="polite"></p>
+<footer>Desktop GL · 960 × 540 · Frame 20 · Wash 0% and 100% · Granulation 70% · Edge pigment 60% · Paper tooth 45%<br>
+Open the original capture in <a id="original" href="tree-standard.png">Standard</a> or <a id="paint" href="tree-wash.png">Watercolor</a>.</footer>
+<script>
+const notes = {
+ tree:"June at 10:08. Follow the bark past the dial. The metal rim, hour marks, hands and numerals keep their original finish.",
+ winter:"December at 10:08. Compare the pale snow with the dark branches. Look for patches of accumulated pigment on the trunk.",
+ hearth:"December at 22:13. Watch the back wall around the fire. The wash changes the boards while the flame still supplies its own glow.",
+ lantern:"December at 22:13. Look at the fabric, green door and light falling on the ground near the wick."
+};
+const range = document.querySelector("input");
+const buttons = document.querySelectorAll("button");
+function selectView(view){
+ for (const button of buttons) button.setAttribute("aria-pressed", String(button.dataset.view===view));
+ for (const [img,link,mode] of [["base","original","standard"],["top","paint","wash"]]){
+  const file = view+"-"+mode+".png";
+  document.getElementById(img).src = file;
+  document.getElementById(link).href = file;
+ }
+ document.getElementById("note").textContent=notes[view];
+}
+range.oninput=()=>document.querySelector("figure").style.setProperty("--split",range.value+"%");
+for (const button of buttons) button.onclick=()=>selectView(button.dataset.view);
+selectView("tree");
+</script>
+</html>

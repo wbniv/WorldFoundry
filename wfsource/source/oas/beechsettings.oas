@@ -27,4 +27,5 @@ TYPEHEADER(Beech Settings,BeechSettings)
 @define DEFAULT_SCENE_RESOLUTION 1
     @include scenelighting.inc
     @include global_settings.inc
+    @include watercolor.inc
 TYPEFOOTER

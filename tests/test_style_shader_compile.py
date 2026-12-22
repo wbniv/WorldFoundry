@@ -13,6 +13,11 @@ BACKEND = ROOT / "wfsource/source/gfx/glpipeline/backend_modern.cc"
 
 def _shader(name, source):
     body = source.split(f"static const char* {name} =", 1)[1].split(";\n\n", 1)[0]
+    if '#include "../watercolor.inc"' in body:
+        shared = (BACKEND.parent.parent / "watercolor.inc").read_text().split('R"WC(')[1].split(')WC"')[0]
+        # Expand the adjacent C++ raw string just as the backend does.
+        import json
+        body = body.replace('#include "../watercolor.inc"', json.dumps(shared))
     # Shader literals occupy their own C++ lines; ignore surrounding comments.
     return "".join(ast.literal_eval(m.group(1)) for line in body.splitlines()
                    if (m := re.match(r'^\s*("(?:[^"\\]|\\.)*")', line)))
@@ -22,7 +27,9 @@ def variants():
     opaque = "#define WF_OPAQUE 1\n"
     textured = opaque + "#define WF_TEX_MODE 1\n"
     ordinary = textured + "#define WF_NO_PALETTE 1\n"
-    return ("", "#define WF_SCENE 1\n", opaque, textured, ordinary,
+    wash = "#define WF_WATERCOLOR 1\n"
+    return ("", "#define WF_SCENE 1\n", wash, wash + "#define WF_SCENE 1\n",
+            wash + opaque, wash + textured, wash + ordinary, opaque, textured, ordinary,
             ordinary + "#define WF_IMPASTO 1\n", ordinary + "#define WF_SKYI 1\n")
 
 
@@ -110,6 +117,15 @@ int main(int argc, char** argv) {
         if (!checkFill(0,-1,1,255)) return 12;
         glUniform1i(glGetUniformLocation(p,"u_lighting"),1);
         if (!checkFill(0,1,0,102)) return 13;
+        GLint wash = glGetUniformLocation(p,"u_watercolor");
+        if (wash >= 0) {
+            glUniform4f(wash, 1, .7f, .6f, .45f);
+            glDrawArrays(GL_TRIANGLES,0,3);
+            glReadPixels(8,8,1,1,GL_RGBA,GL_UNSIGNED_BYTE,rgba);
+            if (rgba[0] <= 110 || rgba[3] != 255) return 14;
+            glUniform4f(wash, 0, .7f, .6f, .45f);
+            if (!checkFill(0,1,0,102)) return 15;
+        }
         glUniform1i(glGetUniformLocation(p,"u_toon_bands"),3);
         glDrawArrays(GL_TRIANGLES,0,3); glFinish(); glReadPixels(8,8,1,1,GL_RGBA,GL_UNSIGNED_BYTE,rgba);
         if (!(rgba[0] >= 80 && rgba[0] <= 90)) { std::cerr << "toon pixel " << int(rgba[0]); return 9; }
@@ -131,7 +147,7 @@ int main(int argc, char** argv) {
             vs.write_text(prefix + defines + vertex)
             fs.write_text(prefix + defines + fragment)
             cmd = [str(binary), str(vs), str(fs)]
-            if style and not defines:
+            if style and defines in ("", "#define WF_WATERCOLOR 1\n"):
                 cmd.append("pixels")
             subprocess.run(cmd, check=True, timeout=30)
 

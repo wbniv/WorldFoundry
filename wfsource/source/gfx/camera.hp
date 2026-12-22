@@ -70,6 +70,8 @@ public:
 	// Style shading (S1-S3) from the Camera object; all zero is off. The
 	// eye-to-world matrix is filled in by RenderBegin.
 	void SetStyleShading(const RBStyleShading& style);
+    const RBStyleShading& StyleShading() const { return _style; }
+    void SetWatercolor(RBWatercolor controls) { if (_style.watercolorEnabled) _style.watercolor = controls; }
 	void SetStyleTime(float seconds) { _style.time = seconds; }
 	// Runtime caustics strength (the SeaStarsSettings Caustics field); applied by RenderBegin.
 	float CausticStrength() const { return _style.causticStrength; }

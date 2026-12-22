@@ -83,6 +83,9 @@ static const char* kVS =
     "out vec2 v_uv2;\n"
     "out vec3 v_position;\n"
     "#endif\n"
+    "#ifdef WF_WATERCOLOR\n"
+    "out vec3 v_surface, v_eye;\n"
+    "#endif\n"
     "out vec3  v_color;\n"
     "out vec2  v_uv;\n"
     "out vec3  v_lit;\n"
@@ -123,6 +126,10 @@ static const char* kVS =
     "    gl_Position = u_mvp * vec4(a_pos, 1.0);\n"
     "    v_color = u_static_compact != 0 ? a_color.rgb * (a_color.a < 0.5 ? (255.0 / 256.0) : 1.0) : a_color.rgb;\n"
     "    v_uv = a_uv;\n"
+    "#ifdef WF_WATERCOLOR\n"
+    "    v_surface = a_pos;\n"
+    "    v_eye = (u_mv * vec4(a_pos, 1.0)).xyz;\n"
+    "#endif\n"
     "    v_opacity = a_opacity;\n"
     "    v_palette_dark = a_palette_dark;\n"
     "    v_palette_light = a_palette_light;\n"
@@ -181,6 +188,11 @@ static const char* kVS =
     "}\n";
 
 static const char* kFS =
+    "#ifdef WF_WATERCOLOR\n"
+    "in vec3 v_surface, v_eye;\n"
+    "uniform vec4 u_watercolor;\n"
+#include "../watercolor.inc"
+    "#endif\n"
     "in vec3  v_color;\n"
     "in vec2  v_uv;\n"
     "in vec3  v_lit;\n"
@@ -403,6 +415,16 @@ static const char* kFS =
     "    source=vec4(base*u_effect.x,c.a);\n"
     "    c.rgb=base+source.rgb+sqrt(base)*spill+glowReflection;\n"
     "    if(u_effect.w==3.0) c.rgb=spill;\n"
+    "#endif\n"
+    "#ifdef WF_WATERCOLOR\n"
+    "    if (u_watercolor.x > 0.0) {\n"
+    "#ifdef WF_SCENE\n"
+    "        if (u_effect.w != 3.0)\n"
+    "            c.rgb = watercolor(c.rgb, v_surface, v_eye, gl_FragCoord.xy, u_watercolor);\n"
+    "#else\n"
+    "        c.rgb = sqrt(watercolor(c.rgb*c.rgb, v_surface, v_eye, gl_FragCoord.xy, u_watercolor));\n"
+    "#endif\n"
+    "    }\n"
     "#endif\n"
     "    frag=c;\n"
     "}\n";
@@ -706,10 +728,16 @@ public:
     void SetStyleShading(const RBStyleShading& style) override
     {
         const bool active = RBStyleShadingActive(style);
-        if (!active && !_styleActive) return;
+        const bool wash = style.watercolor.wash > 0.f;
+        const bool changed = wash != (_style.watercolor.wash > 0.f);
+        if (!active && !_styleActive && !wash && !changed) return;
         Flush();
         _style = style;
-        if (active == _styleActive) return;
+        if (active == _styleActive && !changed) return;
+        if (changed && _sceneProgram) {
+            glDeleteProgram(_sceneProgram);
+            _sceneProgram = 0;
+        }
         _styleActive = active;
         if (_inited && !_customProgram) RelinkBuiltinPrograms();
     }
@@ -751,7 +779,7 @@ public:
             !fx.fixtureCount && fx.exposure == 1.f) return;
         wflifetime::Scope scope(wflifetime::Persistent);
         if (!_sceneProgram) {
-            const std::string defines = "#define WF_SCENE 1\n";
+            const std::string defines = WatercolorDefine() + "#define WF_SCENE 1\n";
             _sceneProgram = SceneLighting::link((defines+kVS).c_str(),(defines+kFS).c_str());
             if (!_sceneProgram) { _scene.failed=true; return; }
             _sceneUniforms = FetchUniformLocations(_sceneProgram);
@@ -1600,7 +1628,7 @@ private:
         GLint middleBlue=-1, impasto=-1, relief=-1, reliefUV=-1;
         GLint mvp=-1, mv=-1, tex=-1, useTex=-1, alphaCutout=-1;
         GLint indexed=-1, indexPalette=-1;
-        GLint lighting=-1, compact=-1, ambient=-1, hemisphere=-1, lightDir=-1, lightColor=-1;
+        GLint lighting=-1, compact=-1, ambient=-1, hemisphere=-1, watercolor=-1, lightDir=-1, lightColor=-1;
         GLint fog=-1, fogColor=-1, fogStart=-1, fogEnd=-1;
         GLint eyeToWorld=-1, absorb=-1, toonBands=-1, caustic=-1;   // WF_STYLE only
     };
@@ -1714,6 +1742,7 @@ private:
         uniforms.alphaCutout = glGetUniformLocation(program, "u_alpha_cutout");
         uniforms.lighting   = glGetUniformLocation(program, "u_lighting");
         uniforms.compact    = glGetUniformLocation(program, "u_static_compact");
+        uniforms.watercolor = glGetUniformLocation(program, "u_watercolor");
         uniforms.hemisphere = glGetUniformLocation(program, "u_hemisphere");
         uniforms.ambient    = glGetUniformLocation(program, "u_ambient");
         uniforms.lightDir   = glGetUniformLocation(program, "u_light_dir");
@@ -1737,7 +1766,7 @@ private:
     // `defines`. While a style is active both stages also get WF_STYLE.
     GLuint LinkBuiltinProgram(const char* defines)
     {
-        const std::string style = _styleActive ? "#define WF_STYLE 1\n" : "";
+        const std::string style = WatercolorDefine() + (_styleActive ? "#define WF_STYLE 1\n" : "");
         const std::string vsSource = style + defines + kVS;
         const std::string fsSource = style + defines + kFS;
         GLuint vs = CompileShader(GL_VERTEX_SHADER, vsSource.c_str());
@@ -1746,6 +1775,10 @@ private:
         glDeleteShader(vs);
         glDeleteShader(fs);
         return program;
+    }
+
+    std::string WatercolorDefine() const {
+        return _style.watercolor.wash > 0.f ? "#define WF_WATERCOLOR 1\n" : "";
     }
 
     // The style switched on or off: replace every built-in program. The main
@@ -1974,6 +2007,10 @@ private:
         // The camera view saved for labels also preserves world +Z in eye
         // space across object transforms and translucent replay.
         const float fill = !_curTexture && _shader.code == wfshader::STND ? HemisphereFill() : 0.f;
+        if (uniforms.watercolor >= 0) {
+            const auto& w = _style.watercolor;
+            glUniform4f(uniforms.watercolor, w.strength(_shader.code), w.granulation, w.edge, w.paper);
+        }
         glUniform4f(uniforms.hemisphere, _textView[8], _textView[9], _textView[10], fill);
         glUniform3fv(uniforms.lightDir,   RB_MAX_LIGHTS, &_lightDir[0][0]);
         glUniform3fv(uniforms.lightColor, RB_MAX_LIGHTS, &_lightColor[0][0]);

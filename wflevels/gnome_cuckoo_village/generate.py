@@ -41,11 +41,17 @@ holder = actor(
 materials = {}
 
 
-def material(c, texture=None):
+def material(c, texture=None, *, clock_ink=False):
     emitting = (group["layer"].startswith("Flame") and c == 0xFFBB49) or c == 0xFFC651
     window = group["layer"].startswith("home") and c == 0xFFBB49
     dial = group["layer"] in ("TreeFace", "MantelFace")
-    key = (c, emitting, window, dial, texture)
+    # Keep the clockwork and emitting cores crisp. Give the tiny bird
+    # less pigment than the bark and the walls.
+    layer = group["layer"]
+    mode = "STND" if clock_ink else (
+        "WLIN" if layer.startswith("ClockBird") else "WCOL"
+    )
+    key = (c, emitting, window, dial, texture, mode)
     if key not in materials:
         m = bpy.data.materials.new(f"C{c:06x}")
         m.use_nodes = True
@@ -66,6 +72,8 @@ def material(c, texture=None):
             m["wf_shader"] = "EMIS"
             m["wf_ESTR"] = 1.05 if window else 2.25
             m["wf_prelit"] = True
+        elif mode != "STND":
+            m["wf_shader"] = mode
         materials[key] = m
     return materials[key]
 
@@ -139,12 +147,13 @@ def emit():
     data.update()
     uv = data.uv_layers.new(name="UVMap") if any(face_uvs) else None
     slots = {}
-    for face, color in zip(data.polygons, colors, strict=True):
-        if color not in slots:
-            slots[color] = len(slots)
+    for face, slot in zip(data.polygons, colors, strict=True):
+        color, clock_ink = slot
+        if slot not in slots:
+            slots[slot] = len(slots)
             texture = beech_textures.surface(layer, color) if textured else None
-            data.materials.append(material(color, texture))
-        face.material_index = slots[color]
+            data.materials.append(material(color, texture, clock_ink=clock_ink))
+        face.material_index = slots[slot]
         if uv and face_uvs[face.index]:
             for loop, xy in zip(face.loop_indices, face_uvs[face.index], strict=True):
                 uv.data[loop].uv = xy
@@ -189,7 +198,7 @@ for j, group in enumerate(groups):
     vs = group["vertices"]
     ix = group["indices"]
     src = [Vector(vs[i : i + 3]) for i in range(0, len(vs), 3)]
-    for m, c, joint in group["items"]:
+    for m, c, joint, clock_ink in group["items"]:
         owners.extend([joint] * len(src))
         mat = Matrix([m[i : i + 4] for i in range(0, 16, 4)]).transposed()
         offset = len(vertices)
@@ -203,7 +212,7 @@ for j, group in enumerate(groups):
             if (b - a).cross(d - a).length < 0.00015:
                 continue
             faces.append(face)
-            colors.append(c)
+            colors.append((c, clock_ink))
             if textured:
                 face_uvs.append(
                     beech_textures.texcoords(texture, [src[k - offset] for k in face])
@@ -216,7 +225,7 @@ for j, group in enumerate(groups):
         emit()
 
 
-performance.numerals(actor, material)
+performance.numerals(actor, lambda c: material(c, clock_ink=True))
 
 
 # Native Blender point lights and parent attachment exercise the exporter.

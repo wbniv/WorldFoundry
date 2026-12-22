@@ -701,6 +701,21 @@ Level::Level
     const uint32 ramSize = plmc->cbRamChunk;
     wfprops::activeRegistry()=&_runtimeProperties;
     wfprops::host().bind(&_runtimeProperties);
+    // Resolve the four live percentages on load and edits. Other cameras
+    // keep their authored treatment without needing a settings holder.
+    auto applyWatercolor = [this](const wfprops::Object& object) {
+        if (!_camera) return;
+        auto percent = [&](size_t offset) {
+            for (const auto& f : object.fields)
+                if (f.stored() && f.oadCommonPointer < 0 && f.oadOffset == offset && f.width == 4)
+                    if (const auto* value = object.get(f.id))
+                        return .01f * std::clamp(std::atoi(value->c_str()), 0, 100);
+            return 0.f;
+        };
+        _camera->GetRenderCamera().SetWatercolor({
+            percent(offsetof(_BeechSettings, Wash)), percent(offsetof(_BeechSettings, Granulation)),
+            percent(offsetof(_BeechSettings, Edgepigment)), percent(offsetof(_BeechSettings, Papertooth))});
+    };
     // Keep the Temple's optional stained-glass shaft in a script-visible mailbox.
     // The OAS field is editable; its value changes only after the form commits.
     auto applyStainedGlassLight=[this](const wfprops::Object& settings){
@@ -1064,12 +1079,13 @@ Level::Level
 				return field != fields.end() && wfprops::readOadField(field->second, payload, payloadSize,
 				                                                       common, editableCommonSize, *pagesPtr, value);
 			};
-			model.changed = [this, index, applyStainedGlassLight](const std::vector<uint32_t>& changed) {
+			model.changed = [this, index, applyStainedGlassLight, applyWatercolor](const std::vector<uint32_t>& changed) {
 				if (_actors[index] && IsActor(_actors[index]))
 					static_cast<Actor*>(_actors[index])->OnPropertiesChanged(changed.data(), changed.size());
 				const auto* object = _runtimeProperties.object(index);
 				if (object && object->schema == "LevelRenderSettings") applyStainedGlassLight(*object);
-				if (object) _lightingControls.refresh(*object, changed);
+				if (object && object->schema == "BeechSettings") applyWatercolor(*object);
+                if (object) _lightingControls.refresh(*object, changed);
                 if (object) wfglobals::applyChanged(*object);   // the settings every level offers
 			};
 			if (objdata->type == Actor::RuntimeDiagnostics_KIND) {
@@ -1138,6 +1154,7 @@ Level::Level
 	if(const auto* settings=_runtimeProperties.schema("LevelRenderSettings"))applyStainedGlassLight(*settings);
 	if (_lightingControls.provider)
         _lightingControls.refresh(*_runtimeProperties.object(_lightingControls.provider));
+    if (const auto* beech = _runtimeProperties.schema("BeechSettings")) applyWatercolor(*beech);
     _hasPaintControls = _runtimeProperties.schema("MidnightPaintersSettings") != nullptr;
     _hasHemisphereFill = _runtimeProperties.schema("MondriaanSettings") != nullptr;
     if (_hasPaintControls) {
@@ -1825,6 +1842,9 @@ Level::RenderScene()
     RendererBackendGet().SetHemisphereFill(_hasHemisphereFill ? _mailboxes.ReadMailbox(579).AsFloat() : 0.f);
     RendererBackendGet().SetSurfaceRelief(_hasPaintControls ? _mailboxes.ReadMailbox(578).AsFloat() : 1.f);
     wf_profile::begin(wf_profile::Render);
+    // Select this view before choosing targets. RenderBegin supplies the
+    // final eye transform after camera placement, before geometry submission.
+    RendererBackendGet().SetStyleShading(_camera->GetRenderCamera().StyleShading());
     const bool lighting = HasSceneLighting();
     if (lighting) BeginSceneLighting();
     if(_bitmapPresenter)_bitmapPresenter->BeginLabels();

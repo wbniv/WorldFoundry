@@ -1,7 +1,7 @@
 # Under the Beech
 
 **Gnome cuckoo village · Concept review · 22 December 2026**<br>
-Playable level `gnome_cuckoo_village` · Standard renderer · [Desktop captures](#playable-level) · WATERCOLOR awaits separate engine approval.
+Playable level `gnome_cuckoo_village` · Standard renderer · [Desktop captures](#playable-level) · The [WATERCOLOR trial](../howto/shaders.md#camera-styles-and-watercolor) starts at zero wash for comparison.
 
 **Desktop layout review** · [Lighting ownership](#one-lighting-system-for-any-level) · [Blender inspectors](#blender-inspectors) · [Lantern glow](#the-carriers-lantern) · [Enter the underground home](#one-door-a-whole-household) · [World Foundry preview](#engine-preview) · [Animated firelight plan](#firelight-below-the-beech). Check scale, camera motion, clock timing and provisional character poses with Standard. Trial [WATERCOLOR](#watercolor-renderer) after those checks and before final art. [Implementation order](#implementation-phases).
 

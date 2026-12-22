@@ -18,7 +18,9 @@ TOKEN = re.compile(r"[A-Za-z_]\w*|\d+\.\d*|\.\d+|\d+|\S")
 
 
 def kmsl():
-    return BACKEND.read_text().split('R"MSL(', 1)[1].split(')MSL"', 1)[0]
+    shared = (BACKEND.parent.parent / "watercolor.inc").read_text().split('R"WC(')[1].split(')WC"')[0]
+    source = BACKEND.read_text().replace(')MSL"\n#include "../watercolor.inc"\nR"MSL(', shared)
+    return source.split('R"MSL(', 1)[1].split(')MSL"', 1)[0]
 
 
 def preprocess(text, defined):
@@ -153,7 +155,9 @@ def test_compile_material_variants_with_apple_toolchain(tmp_path):
         for variant in ("WF_IMPASTO", "WF_SKYI", "WF_STYLE", "WF_SCENE"):
             defines = [] if variant == "WF_STYLE" else ["-DWF_PAINT=1"]
             if variant == "WF_SCENE":
-                defines = ["-DWF_INDEXED_PALETTE=1"]
+                defines = ["-DWF_INDEXED_PALETTE=1", "-DWF_WATERCOLOR=1"]
+            elif variant == "WF_STYLE":
+                defines = ["-DWF_WATERCOLOR=1"]
             subprocess.run(
                 ["xcrun", "--sdk", sdk, "metal", "-c", *defines, "-D" + variant + "=1",
                  str(shader), "-o", str(tmp_path / f"{sdk}-{variant}.air")],

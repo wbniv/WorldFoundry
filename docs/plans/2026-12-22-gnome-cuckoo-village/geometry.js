@@ -6,12 +6,12 @@ const rock=new T.IcosahedronGeometry(1), canopy=new T.OctahedronGeometry(1);
 // Truncate the buried half so the turf never hangs into the entrance ladder.
 const turf=rock.clone(),vertices=turf.getAttribute('position');
 for(let i=0;i<vertices.count;i++)vertices.setY(i,Math.max(-.002,vertices.getY(i)));
-let joint='Root',layer='core'; const batches=new Map();
+let joint='Root',layer='core',clockInk=false; const batches=new Map();
 function item(shape,pos,scale,c,q){
  tmp.position.copy(pos);tmp.scale.set(...scale);tmp.quaternion.copy(q||new T.Quaternion());tmp.updateMatrix();
  const k=shape.uuid+layer;
  if(!batches.has(k))batches.set(k,{shape,layer,parts:[]});
- batches.get(k).parts.push([tmp.matrix.clone(),new T.Color(c),joint]);
+ batches.get(k).parts.push([tmp.matrix.clone(),new T.Color(c),joint,clockInk]);
 }
 const box=(x,y,z,w,d,h,c)=>item(cube,vec(x,y,z),[w,h,d],c);
 const oval=(x,y,z,w,d,h,c,g=ball)=>item(g,vec(x,y,z),[w,h,d],c);
@@ -95,6 +95,7 @@ const [cx,cy,cz]=layout.dial,r=layout.radius;
 // +Z at noon. Each hand is a separate mesh pivoted at the dial centre.
 const hand=cube.clone().translate(0,.5,0);
 function clock(name,x,y,z,r){
+ clockInk=true;
  const saved=layer;
  const at=(v)=>[x,y+v*r,z];
  const grand=name==='Village';
@@ -123,6 +124,7 @@ function clock(name,x,y,z,r){
  }
  layer=saved;
  oval(...at(-.289),.081*r,.046*r,.081*r,bark);
+ clockInk=false;
 }
 clock('Village',cx,cy+.13*r,cz,r);
 // A recess in the left buttress remains outside the new dial.

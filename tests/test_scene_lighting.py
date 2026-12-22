@@ -145,7 +145,7 @@ def test_webgl_lighting_restore():
     )
     programs = [
         [
-            header + "#define WF_SCENE 1\n" + _shader(stage, backend)
+            header + "#define WF_SCENE 1\n#define WF_WATERCOLOR 1\n" + _shader(stage, backend)
             for stage in ("kVS", "kFS")
         ],
         [
@@ -206,6 +206,17 @@ def test_webgl_lighting_restore():
             g.vertexAttrib1f(4,1);
             g.enable(g.SCISSOR_TEST);
             g.scissor(12,12,8,8);
+            // Identical samples after a disable, including after lost context.
+            function sampleWash(strength) {
+              g.uniform4f(loc('watercolor'),strength,.7,.6,.45);
+              g.drawArrays(g.TRIANGLES,0,3);
+              const bytes=new Uint8Array(4);
+              g.readPixels(16,16,1,1,g.RGBA,g.UNSIGNED_BYTE,bytes);
+              return Array.from(bytes);
+            }
+            const before=sampleWash(0), painted=sampleWash(1), after=sampleWash(0);
+            if(before.join()!==after.join() || painted.join()===before.join() ||
+                painted[3]!==before[3]) throw Error('wash, alpha or reset mismatch');
             g.uniform4f(loc('effect'),1,0,0,0);
             g.drawArrays(g.TRIANGLES,0,3);
             g.disable(g.SCISSOR_TEST);

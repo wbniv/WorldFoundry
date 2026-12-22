@@ -17,11 +17,13 @@ For a quick experiment, [replace the general GL program](#try-a-uv-diagnostic-in
 
 ## Choose a material
 
-With the [Blender add-on](../../wftools/wf_blender/) enabled, select the mesh and open **Material Properties → World Foundry Shader**. Separate faces with different effects into different slots. The [registry](../../wftools/wf_blender/material_shaders.py) and [panel](../../wftools/wf_blender/panels.py) define these six choices.
+With the [Blender add-on](../../wftools/wf_blender/) enabled, select the mesh and open **Material Properties → World Foundry Shader**. Separate faces with different effects into different slots. The [registry](../../wftools/wf_blender/material_shaders.py) and [panel](../../wftools/wf_blender/panels.py) define these choices.
 
 | Choice | Required inputs | Useful control |
 |---|---|---|
 | Standard · `STND` | Ordinary colour or texture | Leave the dial here while testing the wall |
+| Watercolor wash · `WCOL` | Camera with **Watercolor** enabled, colour or texture | Use on bark, clothing and broad painted surfaces |
+| Watercolor fine line · `WLIN` | Same camera, smaller details | Uses 28% of the current wash for feathers and fine marks |
 | Impasto · `IMPA` | Opaque lit base texture, usable UVs and a linear relief map | Strength zero gives the ordinary surface |
 | Painted sky · `SKYI` | Opaque prelit textured mesh matte with a companion slope and star map | Zero relief keeps the sky palette and stars. Select **Prelit** to bypass the program |
 | Emission · `EMIS` | Luminous slot and emission power | Zero power removes the contribution to emission. The base material remains visible |
@@ -305,11 +307,29 @@ Trace `IMPA` through these steps when adding a surface shader. A registration in
 
 ### Camera styles and Watercolor
 
-A camera style follows the view. The [camera OAD](../../wfsource/source/oas/camera.oas) supplies water absorption, caustics and toon settings. [Game camera](../../wfsource/source/game/camera.cc) reads them, [graphics camera](../../wfsource/source/gfx/camera.cc) submits the view, and [RBStyleShadingActive](../../wfsource/source/gfx/renderer_backend.hp) determines when style shading applies. Keep the disabled path intact and check the next camera for leaked state.
+In [Under the Beech](../../wflevels/gnome_cuckoo_village/generate.py), choose **Camera → Tree** and increase **Watercolor → Wash** from 0 to 100. The bark and branches should change while the dial and hands stay crisp. Choose **Lantern** or **Underground** in the evening. Switch **Bloom** off, try the corresponding light switch, then restore both. This separates painted spill from the halo.
 
-[WATERCOLOR](../plans/2026-12-22-gnome-cuckoo-village.md#watercolor-renderer) is proposed for the Gnomes village. It has no registered material code. For the first approved trial, compare the same root, green door, moving clock hand and cutout feather with the wash off and on. Keep pigment anchored to the object, paper grain fixed to the view and the HUD outside the wash.
+1. Enable **Watercolor** on the [Camera actor](../../wfsource/source/oas/camera.oas). A camera without this field starts in Standard. An enabled camera uses full wash unless a live setting overrides it.
+2. In Blender select **Material Properties → World Foundry Shader**. Choose **Watercolor wash** or **Watercolor fine line**. Keep **Standard** on the dial, **Emission** on the wick and a single sky treatment. Each slot has one code. The same material can use a solid colour or a texture. No companion map is required.
+3. Rebuild the level with the updated Textile tool. The exporter stores empty `WCOL` and `WLIN` chunks in slot order. The renderer carries this choice with the draw through both mesh paths.
+4. For adjustable controls, include [watercolor.inc](../../wfsource/source/oas/watercolor.inc) in the level settings. Register the layout at load and on edits as [Level does for BeechSettings](../../wfsource/source/game/level.cc). The defaults below apply to Under the Beech.
 
-**Test the lantern early.** Modern GL and Metal skip scene lighting when a camera style is active. Ordinary ambient and directional light remain. A textured wick can survive while emission, the pool of light on the boards and the halo disappear. Check both the first frame after switching and steady motion. [Compare the lighting options](../plans/2026-12-22-cel-and-watercolor.md#watercolor) before choosing how to mix Watercolor with the existing lights.
+| Live setting | Default | What to check |
+|---|---:|---|
+| Wash | 0% | Overall blend. Zero selects Standard. |
+| Granulation | 70% | Broad pools and fine flecks stay on rigid surfaces during camera motion. |
+| Edge pigment | 60% | Broken accents on surfaces seen at a grazing angle. |
+| Paper tooth | 45% | Subtle grain fixed to the render target. |
+
+The [shared forward shader](../../wfsource/source/gfx/watercolor.inc) works in linear light after local illumination. The ordinary pass uses the same square and square-root transfer as scene lighting. Alpha and the separate bloom source remain untouched. The wash adds no render targets. Its procedural pigment uses model coordinates, so a bending mesh can shift through the grain. Edge pigment follows face angle. There is no depth outline, custom edge map or fluid simulation.
+
+The renderer selects the camera before choosing lighting targets. WATERCOLOR can run with scene lighting. Water absorption, caustics and toon bands still select a separate path that skips scene lighting. Keep these off for the [lantern comparison](../plans/2026-12-22-cel-and-watercolor.md#watercolor).
+
+[Compare the captured views](shaders/watercolor/index.html) or reproduce them on a desktop GL display with a Debug build.
+
+```sh
+python3 tests/verify_watercolor.py --out /tmp/wf-watercolor
+```
 
 **Isolate the shader from the artwork.** [Thai Reef Anime with Toon Bands on and off](../plans/2026-12-22-cel-and-watercolor.md#reef) shows which surfaces respond to the current shader. The posterized textures, prelit arch and outline geometry remain in both frames. The proposed per-pixel cel ramp would replace the lighting calculation.
 

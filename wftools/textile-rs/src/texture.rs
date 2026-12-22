@@ -56,7 +56,7 @@ fn companion_maps(mut slots: &[u8]) -> Option<Vec<String>> {
     let mut maps = Vec::new();
     while !slots.is_empty() {
         let (shader, mut inputs) = take(&mut slots)?;
-        if (shader == b"STND" || shader == b"WATR") && inputs.is_empty() { continue; }
+        if (shader == b"STND" || shader == b"WATR" || shader == b"WCOL" || shader == b"WLIN") && inputs.is_empty() { continue; }
         if shader == b"EMIS" {
             let (tag, value) = take(&mut inputs)?;
             if tag != b"ESTR" || value.len() != 4 || !inputs.is_empty()
@@ -637,6 +637,10 @@ mod lighting_tests {
         let mut slots = chunk(b"EMIS", &power);
         slots.extend(chunk(b"LMAP", &map));
         slots.extend(chunk(b"WATR", &[]));
+        for code in [b"WCOL", b"WLIN"] {
+            slots.extend(chunk(code, &[]));
+            assert!(companion_maps(&chunk(code, &power)).is_none());
+        }
         assert_eq!(companion_maps(&slots).unwrap(), ["irradiance.tga"]);
         for bad in [vec![], power.clone(), [map.clone(), power].concat(), [map.clone(), map].concat()] {
             assert!(companion_maps(&chunk(b"LMAP", &bad)).is_none());
