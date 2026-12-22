@@ -108,8 +108,8 @@ class Engine:
         return image
 
     def pose(self, i, turns):
-        """All 27 cells of a duck's block, with everything not named at zero."""
-        return {d.pose_cell(i, j, a): turns.get((j, a), 0) for j in range(d.JOINTS) for a in range(3)}
+        """Every cell of a duck's block, with everything not named at zero."""
+        return {d.pose_cell(i, j, a): turns.get((j, a), 0) for j in range(d.JOINTS[i]) for a in range(3)}
 
 
 def view(eye, aim):
@@ -139,9 +139,9 @@ def main():
     args = p.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     with Engine(1920, 1080, LEVEL / "review.log") as e:
-        gap = e.map["gap"]
-        row = [(i * gap, 0, 0, 0) for i in range(4)]
-        middle = 1.5 * gap
+        everyone = range(len(d.DUCKS))
+        row = [(x, 0, 0, 0) for x in e.map["places"]]
+        middle = sum(e.map["places"][:4]) / 4  # of the adults
         lit = {d.AMBIENT: 0.6, d.SUN: 0.55, d.WATER: 1, d.SCREEN: 0}
         shots = {
             # Low: 0.3 m above the water. The engine draws nothing nearer than 1 m, so water closer
@@ -152,12 +152,12 @@ def main():
             "row-quarter-bank": (row, (middle + 0.9, -1.7, 1.35), (middle + 0.05, 0, 0.04)),
         }
         for i, name in enumerate(d.DUCKS):
-            alone = [(0, 0, 0, 0) if j == i else None for j in range(4)]
+            alone = [(0, 0, 0, 0) if j == i else None for j in everyone]
             shots[f"{name.lower()}-quarter-low"] = (alone, (0.75, -0.9, 0.6), (0.01, 0, 0.06))
         meshes = [Duck(LEVEL / f"walden_ducks/{name.lower()}.iff") for name in d.DUCKS]
         for name, (places, eye, aim) in shots.items():
             cells = lit | view(eye, aim) | ducks_at(places)
-            for i in range(4):
+            for i in everyone:
                 cells |= e.pose(i, {})
             e.set(cells)
             image = e.capture()
@@ -168,11 +168,11 @@ def main():
             x1, y1 = np.minimum(points[:, :2].max(0) + 60, (e.width, e.height)).astype(int)
             Image.fromarray(image[y0:y1, x0:x1].astype(np.uint8)).save(args.out / f"{name}.png")
             print(f"{name}.png  {x1 - x0} x {y1 - y0} px, nearest point {points[:, 2].min():.2f} m from the camera")
-        statuses = [e.status(i) for i in range(4)]
+        statuses = [e.status(i) for i in everyone]
         print("deform-block status:", statuses)
     trouble = assertions(e.log)
     print("engine log trouble:", trouble)
-    return int(bool(trouble) or statuses != [0, 0, 0, 0])
+    return int(bool(trouble) or any(s != 0 for s in statuses))
 
 
 if __name__ == "__main__":

@@ -30,6 +30,18 @@ HEAD = (
 )
 BILL = "M92 -101C104 -99 118 -95 128 -93C132 -92 132 -86 128 -85C116 -83 102 -83 92 -85Z"
 TAIL = "M-86 -34L-124 -42L-114 -28L-98 -16Z"
+# Textures only: the hull above the wing's top edge, which a side view shows as a sliver of pale flank
+# and a camera above the bird sees as its whole back. It clips the hull, so it runs past its outline.
+BACK = "M-108 -30L-100 -34C-90 -40 -82 -42 -74 -44C-40 -57 10 -57 38 -44L44 -44L44 -70L-116 -70L-116 -30Z"
+
+# The duckling, in the same local units. Its bill tip to tail tip is DUCKLING_BILL to DUCKLING_TAIL.
+DUCKLING_BODY = "M-30 -6C-34 -14 -30 -22 -20 -24C-6 -28 10 -26 18 -18C24 -10 22 4 10 8C-4 12 -22 8 -30 -6Z"
+DUCKLING_BACK = "M-30 -8C-34 -14 -30 -22 -20 -24C-6 -28 8 -26 16 -19C4 -16 -14 -14 -30 -8Z"
+DUCKLING_TAIL = "M-33 -12l-6 -5 2 7Z"
+DUCKLING_HEAD = "M8 -20C10 -30 16 -36 24 -36C33 -36 38 -30 37 -23C36 -16 28 -12 20 -13C14 -14 9 -16 8 -20Z"
+DUCKLING_CAP = "M12 -29C15 -36 22 -39 29 -36C24 -36 17 -33 12 -29Z"
+DUCKLING_CROWN = "M6 -25C14 -34 28 -36 40 -29L40 -46L6 -46Z"  # textures only, inside the head: the cap from above
+DUCKLING_BILL = "M36 -28C40 -27.5 44 -26 45.5 -25C46.5 -24 46 -22.6 44.5 -22.4C41 -22 38 -22 36 -22.5Z"
 
 # base, shade, feather edge, wing, head, head mark, bill, eye, leg
 PAL = {
@@ -131,6 +143,13 @@ def duck(kind, water=True, seed=3, outline=True):
     if kind == "mallard":
         s += path("M-104 -38C-116 -50 -108 -60 -98 -54", stroke="#1b1b1b", width=3.2)
     s += path(BODY, f"url(#b-{kind})", line, 1.4)
+    saddle = ""
+    if not outline:
+        back = wing if kind != "merg" else "#11181a"
+        # A little past the hull's edge, or its pale antialiased pixels fleck the back where the wing crosses it.
+        saddle = f'<clipPath id="back"><path d="{BACK}"/></clipPath><g clip-path="url(#back)">{path(BODY, back, back, 3)}</g>'
+    if kind == "black":
+        s += saddle  # under the feather edges, which its wing has too
     if kind in ("black", "wood_f"):
         s += f'<g clip-path="url(#hull)">{scallops(seed, -100, 80, -50, 20, edge)}</g>'
     if kind == "wood_f":
@@ -150,6 +169,8 @@ def duck(kind, water=True, seed=3, outline=True):
             "".join(f"M{x} -20l-3 30" for x in range(-70, 36, 7)), stroke="#a8843e", width=0.8, extra='opacity=".6"'
         ) + "</g>"
     # folded wing
+    if kind != "black":
+        s += saddle
     s += path(WING, wing, line, 1.2)
     if kind == "black":
         s += f'<g clip-path="url(#wing)">{scallops(seed + 1, -100, 40, -54, -18, edge, 12, 0.6, 6)}</g>'
@@ -211,18 +232,20 @@ def duck(kind, water=True, seed=3, outline=True):
     return (ripple(132, seed) if water else "") + s
 
 
-def duckling(seed=1, water=True, bob=0):
+def duckling(seed=1, water=True, bob=0, outline=True):
     """A downy duckling about a fifth of the hen's length. Dark above, yellow below."""
     base, shade, edge, dark, _h, _m, bill, iris, _leg = PAL["duckling"]
-    line = "#3a2c18"
-    s = path("M-30 -6C-34 -14 -30 -22 -20 -24C-6 -28 10 -26 18 -18C24 -10 22 4 10 8C-4 12 -22 8 -30 -6Z", base, line, 1.1)
-    s += path("M-30 -8C-34 -14 -30 -22 -20 -24C-6 -28 8 -26 16 -19C4 -16 -14 -14 -30 -8Z", dark)
-    s += path("M-33 -12l-6 -5 2 7Z", dark, line, 0.8)
+    line = "#3a2c18" if outline else "none"
+    s = path(DUCKLING_BODY, base, line, 1.1)
+    s += path(DUCKLING_BACK, dark)
+    s += path(DUCKLING_TAIL, dark, line, 0.8)
     s += dot(-8, -10, 2.6, base) + dot(4, -12, 2.2, base)
-    s += path("M8 -20C10 -30 16 -36 24 -36C33 -36 38 -30 37 -23C36 -16 28 -12 20 -13C14 -14 9 -16 8 -20Z", base, line, 1.1)
-    s += path("M12 -29C15 -36 22 -39 29 -36C24 -36 17 -33 12 -29Z", dark)
+    s += path(DUCKLING_HEAD, base, line, 1.1)
+    if not outline:
+        s += f'<clipPath id="crown"><path d="{DUCKLING_HEAD}"/></clipPath><g clip-path="url(#crown)">{path(DUCKLING_CROWN, dark)}</g>'
+    s += path(DUCKLING_CAP, dark)
     s += path("M36 -27L18 -25", stroke=dark, width=1.8)
-    s += path("M36 -28C40 -27.5 44 -26 45.5 -25C46.5 -24 46 -22.6 44.5 -22.4C41 -22 38 -22 36 -22.5Z", bill, line, 0.7)
+    s += path(DUCKLING_BILL, bill, line, 0.7)
     s += dot(28, -28, 1.7, iris) + dot(28.5, -28.6, 0.5, "#fff")
     rnd = Random(seed)
     fluff = "".join(

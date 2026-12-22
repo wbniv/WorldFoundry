@@ -1,4 +1,4 @@
-"""The four Walden duck models, exported, cooked and running in the desktop engine.
+"""The four Walden duck models and the black duckling, exported, cooked and running in the desktop engine.
 
 `task walden-ducks-engine` builds the level and runs this in the linux-test container. Every check
 compares an engine capture with wflevels/walden_duck_assets/engine/model.py, which draws the exported
@@ -28,7 +28,10 @@ HEADINGS = (0, 0.25, 0.5, -0.25)
 PULSE = 0.05
 SCREEN = (255, 0, 255)  # the measuring backdrop, a colour no duck has
 FLAT = {d.AMBIENT: 1, d.SUN: 0, d.WATER: 0, d.SCREEN: 1}  # the bare texture, nothing else in shot
-KINDS = ("black", "wood_m", "wood_f", "merg")
+KINDS = ("black", "wood_m", "wood_f", "merg", "duckling")
+ATLAS = (1024, 1024)
+ADULT = ["body", "leg_l", "foot_l", "leg_r", "foot_r", "neck", "neck2", "head", "tail"]
+JOINTS = {k: ADULT for k in KINDS} | {"duckling": ["body", "head", "leg_l", "leg_r"]}
 pytestmark = pytest.mark.skipif(not (LEVEL / "walden_ducks-standalone.iff").is_file(), reason="run task walden-ducks-engine")
 needs_engine = pytest.mark.skipif(not os.environ.get("WF_GAME"), reason="set WF_GAME to the container's dev engine")
 
@@ -51,7 +54,7 @@ def recorded():
 def run(size, name):
     with drive.Engine(size, size, LEVEL / f"{name}.log") as engine:
         yield engine
-        assert [engine.status(i) for i in range(4)] == [0, 0, 0, 0]
+        assert [engine.status(i) for i in range(len(d.DUCKS))] == [0] * len(d.DUCKS)
     assert drive.assertions(engine.log) == []
 
 
@@ -69,7 +72,7 @@ def sweep():
 
 def shoot(engine, eye, aim, i=0, heading=0, turns=None):
     """Capture one duck at the origin. Returns the picture and the camera that took it."""
-    places = [(0, 0, 0, heading) if j == i else None for j in range(4)]
+    places = [(0, 0, 0, heading) if j == i else None for j in range(len(d.DUCKS))]
     engine.set(FLAT | drive.view(eye, aim) | drive.ducks_at(places) | engine.pose(i, turns or {}))
     assert engine.status(i) == 0
     return engine.capture(), model.Camera(eye, aim, engine.width, engine.height)
@@ -88,10 +91,12 @@ def duck_pixels(image):
 
 
 def test_exported_meshes_are_the_reviewed_models(ducks, recorded):
-    joints = json.loads((LEVEL / "walden_ducks/actor-map.json").read_text())["joints"]
+    exported = json.loads((LEVEL / "walden_ducks/actor-map.json").read_text())["joints"]
+    assert [r["kind"] for r in recorded] == list(KINDS)
     for duck, record in zip(ducks, recorded):
+        joints = exported[record["object"]]
         assert len(duck.faces) == record["triangles"]
-        assert record["joints"] == joints == ["body", "leg_l", "foot_l", "leg_r", "foot_r", "neck", "neck2", "head", "tail"]
+        assert record["joints"] == joints == JOINTS[record["kind"]]
         assert duck.pivots == pytest.approx(np.array([record["pivots_m"][j] for j in joints]), abs=1e-4)
         assert (duck.texture, duck.material_flags) == ("walden-ducks-atlas.png", 2)
         assert np.ptp(duck.rest[:, 0]) == pytest.approx(record["length_m"], abs=1e-3)
@@ -100,6 +105,39 @@ def test_exported_meshes_are_the_reviewed_models(ducks, recorded):
             joint, turns, _, _, axis = name.split()
             now = duck.posed({(joints.index(joint), "XYZ".index(axis)): float(turns)}) - duck.rest
             assert now[probe(duck, move["probe"])] * 1000 == pytest.approx(move["moved_mm"], abs=0.1), name
+
+
+def test_no_triangle_is_too_small_at_the_level_scale(ducks, recorded):
+    """Walden Ducks is built four times life size. Its plan asks for at least 30 mm2 in every triangle."""
+    print("\nduck            smallest triangle, mm2 at life size / at four times")
+    for name, duck, record in zip(d.DUCKS, ducks, recorded):
+        a, b, c = (duck.rest[duck.faces[:, k]] for k in range(3))
+        life = np.linalg.norm(np.cross(b - a, c - a), axis=1).min() / 2 * 1e6
+        print(f"{name:15} {life:.2f} / {16 * life:.1f}")
+        assert life == pytest.approx(record["smallest_triangle_mm2"], rel=0.02)
+        assert 16 * life >= 30
+
+
+def test_nothing_painted_over_the_back_colours_it(ducks, atlas):
+    """From 0.60 m a pale wedge once showed behind every neck: the hull's top took the neck's colour and
+    the pale upper flank. Now the back from the rump to the neck is dark all the way across."""
+    print("\nduck            brightest texel on the back / neck, of 255")
+    for name, kind, duck in zip(d.DUCKS, KINDS, ducks):
+        body = (duck.weights[:, JOINTS[kind].index("body")] > 0.999)[duck.faces].all(1)
+        length = np.ptp(duck.rest[:, 0])
+        corners = duck.rest[duck.faces]
+        normal = np.cross(corners[:, 1] - corners[:, 0], corners[:, 2] - corners[:, 0])
+        up = normal[:, 2] / np.linalg.norm(normal, axis=1)
+        x = duck.rest[:, 0]
+        behind = (x[duck.faces] < 0.13 * length).all(1) & (x[duck.faces] > -0.36 * length).all(1)
+        high = (np.abs(duck.rest[duck.faces][:, :, 1]).min(1) < 1e-4) & (np.abs(up) > 0.6) & (corners[:, :, 2].min(1) > 0)
+        back = np.flatnonzero(body & behind & high)
+        assert len(back) >= 6, name
+        mix = np.array([(p, q, 1 - p - q) for p in np.linspace(0, 1, 13) for q in np.linspace(0, 1, 13) if p + q <= 1])
+        at = (mix @ duck.uv[duck.faces[back]]).reshape(-1, 2) * ATLAS
+        texels = atlas[at[:, 1].astype(int), at[:, 0].astype(int)].max(-1)
+        print(f"{name:15} {texels.max():.0f}")
+        assert texels.max() < 130, name
 
 
 def probe(duck, name):
@@ -114,15 +152,20 @@ def probe(duck, name):
     return int(left[duck.rest[left, 2].argmin()])
 
 
+def legs_of(duck, kind):
+    """How much of each vertex the leg and foot joints carry."""
+    return duck.weights[:, [j for j, n in enumerate(JOINTS[kind]) if n.startswith(("leg", "foot"))]].sum(1)
+
+
 def test_only_legs_and_feet_sample_the_swatch(ducks):
     cells = json.loads((ASSET / "atlas.json").read_text())["cells"]
     for duck, kind in zip(ducks, KINDS):
         c = cells[kind]
-        u, v = (duck.uv * (1024, 512)).T
+        u, v = (duck.uv * ATLAS).T
         assert ((u >= c["x"]) & (u <= c["x"] + c["w"]) & (v >= c["y"]) & (v <= c["y"] + c["h"])).all()
         swatch = (u < c["x"] + 32) & (v > c["y"] + c["h"] - 32)  # bottom left, v from the top
-        legs = duck.weights[:, 1:5].sum(1) > 0
-        assert (swatch == legs).all() and legs.sum() == 32
+        legs = legs_of(duck, kind) > 0
+        assert (swatch == legs).all() and legs.sum() == (20 if kind == "duckling" else 32)
 
 
 # --- UV direction and cells ---------------------------------------------------------------------
@@ -165,7 +208,7 @@ def test_named_colours_land_on_the_named_parts(close, ducks, atlas):
         # From below and to the right: legs, bill and eye all in view.
         image, camera = shoot(close, (0.25, -1.2, -0.35), (0.02, 0, 0.02), i)
         want, seen = model.draw(camera, duck.rest, duck.uv, duck.faces, atlas, SCREEN)
-        head, legs = duck.weights[:, 7] > 0.999, duck.weights[:, 1:5].sum(1) > 0.999
+        head, legs = duck.weights[:, JOINTS[kind].index("head")] > 0.999, legs_of(duck, kind) > 0.999
         tip = duck.rest[:, 0].max()
         bill = head & (duck.rest[:, 0] > tip - 0.05) & (duck.rest[:, 0] < tip - 0.004)
         parts = {"legs": (legs[duck.faces].all(1), art.PAL[kind][8])}
@@ -182,7 +225,7 @@ def test_named_colours_land_on_the_named_parts(close, ducks, atlas):
             x0, y0 = cell(kind)
             k = 512 / FRAME[2]
             texel = np.array([x0 + (80 - FRAME[0]) * k, y0 + (-98 - FRAME[1]) * k])
-            corner = duck.uv * (1024, 512)
+            corner = duck.uv * ATLAS
             found = []
             for index, face in enumerate(duck.faces):
                 (ax, ay), (bx, by), (cx, cy) = corner[face]
@@ -224,7 +267,7 @@ def test_displacement_turns_once_with_the_heading(close, ducks, atlas):
     second asks which way round the whole displacement field has to be turned to reproduce the
     capture; the answer must be the heading, not zero (never turned) and not twice it.
     """
-    duck, joints = ducks[0], close.joints
+    duck, joints = ducks[0], close.joints["BlackDuck"]
     rest, turned = duck.rest, lambda h: model.turn(2, h)
     cases = [
         # joint, axis, probe, eye and aim in the duck's own frame, direction the probe sticks out, plane seen face on
@@ -280,24 +323,29 @@ def fmt(v, hidden=(0, 0, 0)):
 
 
 @needs_engine
-def test_every_joint_at_every_heading_and_back_to_rest(sweep, ducks, atlas):
-    """All 27 channels, one at a time, from a fixed camera that sees both legs, the tail and the head."""
-    duck = ducks[0]
+@pytest.mark.parametrize("i, headings", [(0, HEADINGS), (4, (0.25,))], ids=["black duck", "duckling"])
+def test_every_joint_at_every_heading_and_back_to_rest(sweep, close, ducks, atlas, i, headings):
+    """Every channel, one at a time, from a fixed camera that sees both legs, the tail and the head.
+
+    The duckling has its own channel order and is small, so it is seen larger and at one heading.
+    """
+    duck, engine = ducks[i], close if i == 4 else sweep
+    joints = JOINTS[KINDS[i]]
     eye, aim = (-0.75, -0.95, -0.55), (0, 0, 0.03)
     print("\nheading  joint    wrong pixels against the right pose / the rest pose / the opposite turn, for X, Y, Z")
-    for heading in HEADINGS:
+    for heading in headings:
         r = model.turn(2, heading)
-        before, camera = shoot(sweep, eye, aim, 0, heading)
+        before, camera = shoot(engine, eye, aim, i, heading)
 
         def predicted(turns):
             return model.draw(camera, duck.posed(turns) @ r.T, duck.uv, duck.faces, atlas, SCREEN)[0]
 
         still = predicted({})
         noise = wrong(before, still)
-        for j, joint in enumerate(sweep.joints):
+        for j, joint in enumerate(joints):
             row = []
             for axis in range(3):
-                image, _ = shoot(sweep, eye, aim, 0, heading, {(j, axis): PULSE})
+                image, _ = shoot(engine, eye, aim, i, heading, {(j, axis): PULSE})
                 right, wrong_way = predicted({(j, axis): PULSE}), predicted({(j, axis): -PULSE})
                 scores = wrong(image, right), wrong(image, still), wrong(image, wrong_way)
                 visible = wrong(right, still)
@@ -306,6 +354,6 @@ def test_every_joint_at_every_heading_and_back_to_rest(sweep, ducks, atlas):
                 if visible > 60:  # some turns, such as a shank about its own length, hardly show
                     assert min(scores[1:]) > 2 * scores[0], (heading, joint, axis, scores)
             print(f"{heading:+.2f}    {joint:7} {'   '.join(row)}")
-        after, _ = shoot(sweep, eye, aim, 0, heading)
-        print(f"{heading:+.2f}    rest    {noise} against the model; {int((after != before).any(-1).sum())} pixels differ after 27 pulses")
+        after, _ = shoot(engine, eye, aim, i, heading)
+        print(f"{heading:+.2f}    rest    {noise} against the model; {int((after != before).any(-1).sum())} pixels differ after {3 * len(joints)} pulses")
         assert (after == before).all()

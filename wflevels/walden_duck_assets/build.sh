@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# build.sh: paint the Walden ducks' textures, build their meshes and render the review sheet.
+# build.sh: paint the Walden ducks' and duckling's textures, build their meshes and render the review sheet.
 set -euo pipefail
 
 usage() {
@@ -8,7 +8,7 @@ Usage: wflevels/walden_duck_assets/build.sh [-h|--help]
 
 Writes, beside this script:
   textures/<kind>.png, walden-ducks-atlas.png, atlas.json   (textures.py, on the host with Chrome)
-  walden-ducks.blend, models.json, review/{side,quarter,top,front}.png
+  walden-ducks.blend, models.json, review/*.png
                                                             (generate.py, in the Blender container)
   review/sheet.png                                          (sheet.py, on the host)
 Needs Python 3 with Playwright, numpy, scipy and Pillow, Chrome or Chromium, the IBM Plex Sans font

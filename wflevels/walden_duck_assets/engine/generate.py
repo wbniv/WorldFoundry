@@ -1,4 +1,4 @@
-"""Export the four finished ducks, unchanged from walden-ducks.blend, as a World Foundry review level.
+"""Export the finished ducks and the duckling, unchanged from walden-ducks.blend, as a World Foundry review level.
 
 Run in the Blender container (see build.sh). The ducks come out of the committed .blend, so this
 tests the asset itself and not a second build of it. director.py explains how the level is driven.
@@ -22,6 +22,7 @@ from wf_blender.export_level import _seed_defaults, export_scene_to_lev  # noqa:
 from wf_blender.pose_chunk import joint_order  # noqa: E402
 
 GAP = 0.78  # metres between ducks, as in the Blender review row
+PLACES = [0, GAP, 2 * GAP, 3 * GAP, -0.42]  # the duckling follows the black duck
 ATLAS = "walden-ducks-atlas.png"
 SKY = 0xC4CFCB
 
@@ -107,31 +108,31 @@ def main(out):
     for image in bpy.data.images:
         if Path(image.filepath).name == ATLAS:
             image.filepath = str(out / ATLAS)
-    order = None
+    orders = {}
     for i, name in enumerate(director.DUCKS):
         duck, rig = bpy.data.objects[name], bpy.data.objects[name + "Rig"]
         assert duck["wf_pose"] and duck.modifiers[0].object == rig, name
-        actor(name, "platform", obj=duck, pos=(i * GAP, 0, 0), bounds=(-0.6, -0.6, -0.6, 0.6, 0.6, 0.6),
+        actor(name, "platform", obj=duck, pos=(PLACES[i], 0, 0), bounds=(-0.6, -0.6, -0.6, 0.6, 0.6, 0.6),
               **{"Visibility Mailbox": director.duck_cell(i, director.VISIBLE)})
         bpy.context.scene.collection.objects.link(rig)
         rig.location = duck.location
         for bone in rig.pose.bones:
             assert tuple(bone.rotation_euler) == (0, 0, 0), (name, bone.name)
         names = [b.name for b in joint_order(rig)]
-        assert len(names) == director.JOINTS and order in (None, names), (name, names)
-        order = names
+        assert len(names) == director.JOINTS[i], (name, names)
+        orders[name] = names
     bpy.context.view_layer.update()
 
     indices = {n: i + 1 for i, n in enumerate(o.name for o in bpy.context.scene.objects if o.get("wf_schema_path"))}
     defaults = {director.EYE + k: eye[k] for k in range(3)} | {director.AIM + k: aim[k] for k in range(3)}
     defaults |= {director.AMBIENT: 0.55, director.SUN: 0.6, director.WATER: 1, director.SCREEN: 0}
     for i in range(len(director.DUCKS)):
-        defaults[director.duck_cell(i, director.X)] = i * GAP
+        defaults[director.duck_cell(i, director.X)] = PLACES[i]
         defaults[director.duck_cell(i, director.VISIBLE)] = 1
     boss["wf_Script"] = director.script(indices, defaults)
     (out / "director.fth").write_text(boss["wf_Script"])
     (out / "actor-map.json").write_text(
-        json.dumps(dict(indices=indices, joints=order, gap=GAP, defaults=defaults), indent=2) + "\n")
+        json.dumps(dict(indices=indices, joints=orders, places=PLACES, defaults=defaults), indent=2) + "\n")
     ok, message = export_scene_to_lev(bpy.context, str(out / "walden_ducks.lev"))
     if not ok:
         raise RuntimeError(message)

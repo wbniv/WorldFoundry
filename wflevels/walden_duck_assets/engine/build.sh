@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# build.sh: export the four Walden ducks through the standard exporter, level compiler and
+# build.sh: export the four Walden ducks and the duckling through the standard exporter, level compiler and
 # texture cook into a small review level.
 set -euo pipefail
 
@@ -12,7 +12,7 @@ Runs in the Blender container (task walden-ducks-engine does it for you):
 
 Reads ../walden-ducks.blend and ../walden-ducks-atlas.png (task walden-ducks). Writes OUT_DIR
 (default build/walden-ducks):
-  walden_ducks/                  .lev, the four mesh .iff files, director.fth, actor-map.json, Perm.tga
+  walden_ducks/                  .lev, the five mesh .iff files, director.fth, actor-map.json, Perm.tga
   walden_ducks-standalone.iff    the level the desktop engine runs with -L
 EOF2
 }

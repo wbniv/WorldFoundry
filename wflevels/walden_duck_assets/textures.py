@@ -2,7 +2,7 @@
 """Paint the ducks' plumage: one side view each, edges bled outward, then packed into one atlas.
 
 Runs on the host with Chrome, like the poster. Writes textures/<kind>.png (1024 x 512),
-walden-ducks-atlas.png (1024 x 512, four cells) and atlas.json.
+walden-ducks-atlas.png (1024 x 1024, five of eight cells used) and atlas.json.
 """
 
 import io
@@ -25,11 +25,15 @@ ERODE = 2  # px of antialiased silhouette edge dropped before the colours are bl
 
 def side_view(tab, kind):
     w, h = ducks.MASTER
-    left, top, fw, _ = ducks.FRAME
+    left, top, fw, _ = ducks.frame(kind)
     k = w / fw
+    if kind == "duckling":
+        bird = art.duckling(seed=5, water=False, outline=False)
+    else:
+        bird = art.duck(kind, water=False, seed=5, outline=False)
     svg = (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" stroke-linejoin="round" stroke-linecap="round">'
-        f'{art.defs()}<g transform="scale({k}) translate({-left} {-top})">{art.duck(kind, water=False, seed=5, outline=False)}</g></svg>'
+        f'{art.defs()}<g transform="scale({k}) translate({-left} {-top})">{bird}</g></svg>'
     )
     tab.set_viewport_size({"width": w, "height": h})
     tab.set_content(f'<body style="margin:0;background:transparent">{svg}</body>')
@@ -60,10 +64,12 @@ def main():
             painted.save(OUT / f"{kind}.png")
             x, y = ducks.cell(kind)
             atlas.paste(painted.resize(ducks.CELL, Image.LANCZOS), (x, y))
-            cells[kind] = dict(name=ducks.DUCKS[kind][0], x=x, y=y, w=ducks.CELL[0], h=ducks.CELL[1], bird_px=covered)
+            cells[kind] = dict(
+                name=ducks.DUCKS[kind][0], x=x, y=y, w=ducks.CELL[0], h=ducks.CELL[1], frame=ducks.frame(kind), bird_px=covered
+            )
         browser.close()
     atlas.save(HERE / "walden-ducks-atlas.png")
-    manifest = dict(atlas="walden-ducks-atlas.png", size=ducks.ATLAS, frame=ducks.FRAME, v="from the top edge", cells=cells)
+    manifest = dict(atlas="walden-ducks-atlas.png", size=ducks.ATLAS, v="from the top edge", cells=cells)
     (HERE / "atlas.json").write_text(json.dumps(manifest, indent=2) + "\n")
     print(json.dumps({k: v["bird_px"] for k, v in cells.items()}))
 

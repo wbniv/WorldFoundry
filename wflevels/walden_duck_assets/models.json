@@ -4,6 +4,7 @@
   "forward": "+X",
   "up": "+Z",
   "angles": "local X, Y, Z in turns",
+  "level_scale": 4,
   "ducks": [
     {
       "kind": "black",
@@ -14,6 +15,8 @@
       "width_m": 0.144,
       "height_m": 0.383,
       "draught_m": 0.048,
+      "smallest_triangle_mm2": 12.49,
+      "smallest_triangle_mm2_at_level_scale": 199.9,
       "joints": [
         "body",
         "leg_l",
@@ -155,6 +158,8 @@
       "width_m": 0.13,
       "height_m": 0.367,
       "draught_m": 0.046,
+      "smallest_triangle_mm2": 11.48,
+      "smallest_triangle_mm2_at_level_scale": 183.7,
       "joints": [
         "body",
         "leg_l",
@@ -296,6 +301,8 @@
       "width_m": 0.122,
       "height_m": 0.346,
       "draught_m": 0.043,
+      "smallest_triangle_mm2": 9.47,
+      "smallest_triangle_mm2_at_level_scale": 151.6,
       "joints": [
         "body",
         "leg_l",
@@ -437,6 +444,8 @@
       "width_m": 0.143,
       "height_m": 0.447,
       "draught_m": 0.056,
+      "smallest_triangle_mm2": 5.08,
+      "smallest_triangle_mm2_at_level_scale": 81.3,
       "joints": [
         "body",
         "leg_l",
@@ -565,6 +574,91 @@
             51.2,
             0.0,
             -116.7
+          ]
+        }
+      }
+    },
+    {
+      "kind": "duckling",
+      "object": "BlackDuckling",
+      "vertices": 95,
+      "triangles": 151,
+      "length_m": 0.12,
+      "width_m": 0.039,
+      "height_m": 0.085,
+      "draught_m": 0.013,
+      "smallest_triangle_mm2": 5.94,
+      "smallest_triangle_mm2_at_level_scale": 95.1,
+      "joints": [
+        "body",
+        "head",
+        "leg_l",
+        "leg_r"
+      ],
+      "mailboxes": 12,
+      "pivots_m": {
+        "body": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "head": [
+          0.024,
+          0.0,
+          0.024
+        ],
+        "leg_l": [
+          -0.0113,
+          0.0085,
+          -0.0056
+        ],
+        "leg_r": [
+          -0.0113,
+          -0.0085,
+          -0.0056
+        ]
+      },
+      "pulse": {
+        "body": {
+          "carries": 95,
+          "still": 0
+        },
+        "head": {
+          "carries": 29,
+          "still": 66
+        },
+        "leg_l": {
+          "carries": 10,
+          "still": 85
+        },
+        "leg_r": {
+          "carries": 10,
+          "still": 85
+        }
+      },
+      "positive_turns": {
+        "head +0.05 turns on Y": {
+          "probe": "bill",
+          "moved_mm": [
+            0.9,
+            0.0,
+            -13.1
+          ]
+        },
+        "leg_l +0.05 turns on Y": {
+          "probe": "left toe",
+          "moved_mm": [
+            -8.1,
+            0.0,
+            6.9
+          ]
+        },
+        "body +0.05 turns on Y": {
+          "probe": "bill",
+          "moved_mm": [
+            7.2,
+            0.0,
+            -21.7
           ]
         }
       }

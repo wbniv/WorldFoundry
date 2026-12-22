@@ -2124,17 +2124,23 @@ tasks:
       - python3 docs/reference/duck-poster/make_poster.py
 
   walden-ducks:
-    desc: "Build the four Walden duck models and their plumage atlas (docs/plans/2026-12-23-walden-duck-models.md): textures on the host with Chrome, meshes and Cycles review renders in the Blender container -> wflevels/walden_duck_assets/{walden-ducks-atlas.png,textures/,atlas.json,walden-ducks.blend,models.json,review/sheet.png}"
+    desc: "Build the four Walden duck models, the black duckling and their plumage atlas (docs/plans/2026-12-23-walden-duck-models.md): textures on the host with Chrome, meshes and Cycles review renders in the Blender container -> wflevels/walden_duck_assets/{walden-ducks-atlas.png,textures/,atlas.json,walden-ducks.blend,models.json,review/sheet.png}"
     cmds:
       - wflevels/walden_duck_assets/build.sh
 
   walden-ducks-engine:
-    desc: "Prove the Walden duck models in the desktop engine (docs/plans/2026-12-23-walden-duck-models.md): export walden-ducks.blend through the standard exporter, level compiler and texture cook -> build/walden-ducks/, build the dev engine in the linux-test container, run tests/test_walden_ducks.py headless (colours, UV direction, all 27 channels at four headings, return to rest), then capture wflevels/walden_duck_assets/review/engine/*.png. The tests took 7 minutes on a quiet machine and 17 on a loaded one; no device"
+    desc: "Prove the Walden duck models in the desktop engine (docs/plans/2026-12-23-walden-duck-models.md): export the four ducks and the duckling from walden-ducks.blend through the standard exporter, level compiler and texture cook -> build/walden-ducks/, build the dev engine in the linux-test container, run tests/test_walden_ducks.py headless (colours, UV direction, triangle areas, dark backs, all 27 channels at four headings, the duckling's 12, return to rest), then capture wflevels/walden_duck_assets/review/engine/*.png. The tests took 7 minutes on a quiet machine and 17 on a loaded one; no device"
     cmds:
       - WF_CONTAINER_IMAGE=blender WF_CONTAINER_MEMORY=6g scripts/in-linux-container.sh wflevels/walden_duck_assets/engine/build.sh
       - scripts/in-linux-container.sh scripts/build-wf-game-container.sh --dev
       - WF_CONTAINER_ENV="WF_GAME=/build/wf-game-dev/src/engine/wf_game" scripts/in-linux-container.sh xvfb-run -a -s "-screen 0 1920x1080x24" python3 -m pytest -q -s -p no:cacheprovider tests/test_walden_ducks.py
       - WF_CONTAINER_ENV="WF_GAME=/build/wf-game-dev/src/engine/wf_game" scripts/in-linux-container.sh xvfb-run -a -s "-screen 0 1920x1080x24" python3 wflevels/walden_duck_assets/engine/drive.py
+
+  test-walden-ducks-forth:
+    desc: "Compare the Walden Ducks director with its reference (docs/plans/2026-12-23-walden-ducks-level.md, step 6): writes build/walden-ducks-level/director.fth from wflevels/walden_ducks/timeline.py, then runs it in the real zForth VM in the linux-test container against every duck's place, heading and joints at thousands of clock samples, all seasons, Time settings and brood sizes, clock jumps included. No engine, no display, no device"
+    cmds:
+      - scripts/in-linux-container.sh python3 wflevels/walden_ducks/director.py
+      - scripts/in-linux-container.sh python3 -m pytest -q -s -p no:cacheprovider tests/test_walden_ducks_forth.py
 
   poster-yak-walk:
     desc: "How a yak walks, A3 landscape poster (docs/plans/2026-12-15-yak-walk-poster.md): the reviewed layout, painting at full size, Forth read from the shipped monastery_village.lev -> docs/reference/yak-walk-poster/{poster.html,yak-walk-a3-landscape.pdf,poster.png,layout-review.json}; fails if the PDF is not one A3 landscape page or ink is within 6 mm of the bottom. Needs google-chrome or chromium, pdfinfo and pdftoppm"

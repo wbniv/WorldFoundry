@@ -1,9 +1,15 @@
 | Date | Change |
 |------|--------|
+| [2026-12-23](https://github.com/wbniv/WorldFoundry/commit/679604131) | Prove the Walden duck models in the desktop engine |
 | [2026-12-23](https://github.com/wbniv/WorldFoundry/commit/6ba47c1f4) | Rig the Walden ducks with POSE and give them legs and feet |
 | [2026-12-23](https://github.com/wbniv/WorldFoundry/commit/69c06ca7b) | Add four textured Walden duck models and their plumage atlas |
 
 <!--history-meta v1
+679604131	author	Will Norris
+679604131	added	45
+679604131	deleted	5
+679604131	files	1
+679604131	body	task walden-ducks-engine exports the committed .blend through the\nstandard exporter, level compiler and texture cook, runs the review\nlevel headless in the container and compares engine captures with a\ndrawing of the exported mesh. A subagent built and ran it and reported\n6 passed: outlines overlap fully, the atlas is the right way up, tail,\nleg and head pulses on the black duck match at four headings, all 27\nchannels pass, and a neutral block returns to rest. I have looked at the\ncaptures; I have not rerun the 7 to 17 minute suite myself.\n\nAlso corrects the Walden Ducks level plan: life-size ducks did not trip\nthe small-triangle assertion, so the level is scaled four times for the\nengine's fixed 1 m near plane instead.\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqMwFQ6ccdpbpsRCBAH
 6ba47c1f4	author	Will Norris
 6ba47c1f4	added	59
 6ba47c1f4	deleted	24
