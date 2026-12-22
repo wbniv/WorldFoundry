@@ -158,6 +158,8 @@ Start with the [shared Phong normals](#baseline). The [boxfish generator](../../
 
 ### Reusable underwater lighting
 
+See the [underwater lighting plan](2026-12-22-underwater-lighting.html) for the camera audit, distance study, backend changes and measurement protocol.
+
 Keep absorption and caustics independent of the surface lighting choice. Apply projected caustic light to receivers before evaluating the diffuse response or cel bands. Apply depth-dependent absorption to the shaded colour afterwards. Protect alpha, silhouette geometry and the HUD. Compare caustics before and after the ramp if moving light makes the bands flicker.
 
 Test Phong and cel with both effects off, absorption alone, caustics alone and both on. Use live switches with a fixed camera, population and time. Check the realistic and anime reefs separately, including switching back to a dry level.

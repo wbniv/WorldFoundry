@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Underwater lighting · World Foundry</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:17px/1.55 system-ui,sans-serif;background:#f5f7f2;color:#112f36}main,header>div{max-width:1150px;margin:auto;padding:0 5%}header{background:linear-gradient(120deg,#07303e,#0c525e);color:#fff;padding:48px 0 34px}h1,h2,h3{line-height:1.15;letter-spacing:-.03em}h1{font-size:clamp(2.45rem,6vw,4.6rem);margin:.2em 0}h2{font-size:clamp(1.65rem,4vw,2.15rem);margin:0 0 .6em}h3{font-size:1.18rem}header p{max-width:46em;font-size:1.16rem;color:#d5f3ea}small,b.tag{font-weight:700;letter-spacing:.12em;font-size:.78rem;text-transform:uppercase;color:#18716b}header small,header a{color:#9fefda}nav{display:flex;flex-wrap:wrap;gap:8px 22px}a{color:#096664;text-underline-offset:.2em}section{padding:34px 0;border-bottom:1px solid #c7d8d4}p{margin:.65em 0 1em}li{margin:.55em 0}ol,ul{padding-left:1.4em}figure{margin:0}img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}figcaption{padding:14px;font-size:.92rem}figcaption strong{display:block;font-size:1.05rem;margin-bottom:5px}.gallery,.pair,.flow{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr));margin:20px 0}.pair{grid-template-columns:1fr 1fr}.gallery figure,.card,.lab,.flow div{background:white;border:1px solid #cededa;border-radius:12px;overflow:hidden}.card,.lab,.flow div{padding:18px}.card h3{margin:0 0 .5em}.flow{grid-template-columns:repeat(4,minmax(0,1fr));gap:23px}.flow div{position:relative;overflow:visible;padding:14px;font-size:.9rem}.flow div:not(:last-child):after{content:"→";position:absolute;left:calc(100% + 3px);top:38%;color:#0a756c;font-size:20px}.flow b{display:block;font-size:1.04rem;margin-bottom:7px}.flow .wet{background:#d9efeb;border-color:#81bfb3}aside{border-left:4px solid #e39743;padding:12px 18px;background:#fff6e6;margin:18px 0}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:left;font-size:.94rem}th,td{padding:12px 10px;vertical-align:top;border-bottom:1px solid #c7d8d4}th{background:#e2eeea}tbody th{background:transparent;min-width:8em}code{font-size:.9em;overflow-wrap:anywhere}.lab{margin:18px 0}.controls{display:flex;align-items:center;gap:15px;flex-wrap:wrap}input{accent-color:#087a71}input[type=range]{min-width:8em;flex:1}output{font-variant-numeric:tabular-nums}.bar{display:grid;grid-template-columns:4em 1fr 4em;gap:15px;align-items:center;margin:.7em 0}.bar div{background:#e6efea;border-radius:4px;overflow:hidden}.bar span{height:14px;display:block}.swatch{display:inline-block;border:1px solid #839595;vertical-align:middle;border-radius:4px;width:1.6em;height:1.2em}.sample{display:flex;gap:1em;flex-wrap:wrap;align-items:center}footer{padding:22px 0 55px;font-size:.9rem}
+@media(max-width:760px){.gallery,.pair,.flow{grid-template-columns:1fr}.flow div:not(:last-child):after{content:"↓";left:48%;top:calc(100% - 4px)}body{font-size:16px}header{padding:26px 0}.controls input[type=range]{order:3;flex-basis:100%}}
+@media print{header{background:white;color:#102e36;padding:0}header p,header small{color:inherit}nav{display:none}section{padding:15px 0}figure,.lab,.flow,tr,.card{break-inside:avoid}body{font-size:11pt}*{print-color-adjust:exact}}
+#tankForm{border-radius:16px;background:#092b37;color:#ecfcfa;overflow:hidden}
+.screen{position:relative;overflow:hidden;background:#113b48}.screen canvas{width:100%;display:block;aspect-ratio:16/9}
+[hidden]{display:none!important}.overlay{position:absolute;inset:14px 16px auto;display:flex;justify-content:space-between;pointer-events:none}
+.overlay span{background:#031a23ce;letter-spacing:.09em;text-transform:uppercase;border:1px solid #ffffff35;border-radius:20px;padding:4px 12px;font-weight:700;font-size:12px}
+#divider{position:absolute;left:34%;inset-block:0;width:2px;background:white;box-shadow:0 0 6px #072634;pointer-events:none}
+#divider:after{content:"↔";position:absolute;top:50%;transform:translate(-50%,-50%);background:white;color:#06222f;border-radius:50%;font-size:21px;text-align:center;width:36px;line-height:36px}
+#wipe{appearance:none;opacity:0;position:absolute;inset:0;margin:0;width:100%;height:100%;cursor:ew-resize}
+#wipe::-webkit-slider-thumb{appearance:none;width:0;height:100%}.screen:focus-within{outline:4px solid #f6c678;outline-offset:-4px}
+.deck{padding:16px 22px 20px;font-size:15px}.playback,.picks,.sliders{display:grid;gap:14px;margin-bottom:16px}
+.playback{grid-template-columns:1fr auto auto auto;align-items:center;border-bottom:1px solid #42717a;padding-bottom:14px}
+#status{color:#a8e4d9}.picks{grid-template-columns:repeat(4,1fr)}.sliders{grid-template-columns:1fr 1fr;gap:10px 28px}
+.sliders output{float:right;color:#b9f9ea}.deck select,.deck button{font:inherit;color:white;background:#18434e;border:1px solid #48737b;padding:7px 10px;border-radius:7px;cursor:pointer}
+.deck #play{background:#a3ecdc;color:#08313f;font-weight:700}.deck select,.sliders input{display:block;width:100%;margin:5px 0 0;accent-color:#98ebda}.deck :disabled{opacity:.48;cursor:default}
+.note{font-size:.9rem;color:#435f65}.plate{margin:22px 0}.plate svg{display:block;width:100%;min-width:580px;height:auto;border-radius:12px;background:#083442}
+#risks tbody th{width:17%}#risks td{width:41.5%}
+@media(max-width:700px){.picks{grid-template-columns:1fr 1fr}.picks label,.sliders label{min-width:0}.sliders{grid-template-columns:1fr}.playback{grid-template-columns:1fr 1fr}.playback #resetView{grid-column:1/-1}.playback output{grid-column:1/-1}.deck{padding:14px;font-size:14px}.deck select{padding:6px 3px}.overlay{inset:7px 8px auto}}
+</style></head><body>
+<header><div><small>World Foundry &nbsp; / &nbsp; Renderer proposal &nbsp; / &nbsp; 22 December 2026</small>
+<h1>Underwater lighting</h1>
+<p>Let the same moving light cross the sand and a fish’s back. Give the fish smooth Phong shading or a crisp cel shadow. Let distance through the water change both colours.</p>
+<nav><a href="#mockup">3D mockup</a><a href="#sea-stars-settings">Sea Stars settings</a><a href="#presets">Presets</a><a href="#baseline">Baselines</a><a href="#controls">Controls</a><a href="#risks">Risks</a><a href="#scenes">Current scenes</a><a href="#path">Light path</a><a href="#distance">Distance study</a><a href="#build">Implementation</a><a href="#tests">Acceptance</a></nav></div></header>
+<main>
+<section id="mockup"><small>Design lab &nbsp; / &nbsp; Interactive 3D mockup</small>
+<h2>Try the water on the reef</h2>
+<p><a href="#sea-stars-settings">See how these controls map to Sea Stars Level Settings</a></p>
+<p>Drag the divider to compare clear water on the left with the proposed quality preset on the right. Select Cel and turn the fish, then move the light from before to after the ramp. The opening view exaggerates the effects for visibility. <b>Sea Stars values</b> restores the authored coefficients, strength and spacing.</p>
+<form id="tankForm">
+<div class="screen">
+<canvas id="tankView" width="1440" height="810" aria-label="Live tank preview with a boxfish above the Sea Stars sand"></canvas>
+<img id="still" hidden src="2026-12-22-underwater-lighting/phong.png" alt="Boxfish preview with Phong lighting">
+<div class="overlay"><span>Clear</span><span id="trialName">Fine</span></div>
+<div id="divider"></div><input type="range" min="0" max="100" value="34" id="wipe" aria-label="Comparison divider">
+</div>
+<div class="deck"><div class="playback"><output id="status">Preparing the tank…</output><button id="play" type="button">Animate light</button><button id="authored" type="button">Sea Stars values</button><button id="resetView" type="button">Reset</button></div>
+<div class="picks">
+<label>View<select id="view"><option value="reef">Boxfish</option><option value="sand">Sand close-up</option><option value="wide">Wide tank</option></select></label>
+<label>Water quality<select id="quality"><option value="0">Off</option><option value="1">Light</option><option value="2">Balanced</option><option value="3" selected>Fine</option></select></label>
+<label>Surface<select id="surface"><option value="0">Flat</option><option value="1" selected>Phong</option><option value="2">Cel · 3 bands</option></select></label>
+<label>Cel lighting<select id="order"><option value="0">Before ramp</option><option value="1">After ramp</option></select></label>
+</div>
+<div class="sliders">
+<label>Absorption <output id="densityOut"></output><input type="range" id="density" min="0" max="500" value="200" step="5"></label>
+<label>Fish turn <output id="turnOut"></output><input type="range" id="turn" min="-55" max="55" value="-18"></label>
+<label>Web strength <output id="powerOut"></output><input type="range" id="power" min="0" max="100" value="60"></label>
+<label>Cell size <output id="scaleOut"></output><input type="range" id="scale" min="1" max="10" value="2.5" step=".5"></label>
+</div>
+<label><input id="web" type="checkbox" checked> Project caustics</label>
+</div></form>
+<p class="note"><b>Browser study, separate from the engine.</b> The preview combines the <a href="../../wflevels/aquarium_sea_stars/scene.py">Sea Stars environment</a>, star models and original atlas with an enlarged <a href="../../wflevels/aquarium_thai_reef/reef/fishes.py">Thai Reef boxfish</a>. It uses review poses, approximate normals, surface-projected markings, a filled snout, substitute sand and fish colours and a preview shadow map to show depth. The four-wave pattern follows the current shader. The cel ramp and controls are proposals. The browser runs both sides for comparison and cannot establish hardware cost. <a href="2026-12-22-underwater-lighting/export_preview.py">Asset exporter</a> · <a href="2026-12-22-underwater-lighting/preview.js">WebGL source</a></p>
+<div class="pair">
+<figure><a href="2026-12-22-underwater-lighting/phong.png"><img src="2026-12-22-underwater-lighting/phong.png" alt="Smooth diffuse shading on a spotted boxfish"></a><figcaption><b>Phong · mockup</b> &nbsp; Look at the curve from the dorsal fin to the eye.</figcaption></figure>
+<figure><a href="2026-12-22-underwater-lighting/cel.png"><img src="2026-12-22-underwater-lighting/cel.png" alt="Three bands of diffuse light on the same fish"></a><figcaption><b>Cel · mockup</b> &nbsp; Same pose, water and light. The markings stay in place as the shadow changes.</figcaption></figure>
+</div>
+</section>
+<section id="presets"><small>Design decision &nbsp; / &nbsp; Level settings</small>
+<h2>Choose the cost and the look separately</h2>
+<p><b>Water belongs in the forward shader.</b> A surface already knows its position, normal and distance from the camera. The camera defines the medium and the shader uses it for any eligible material. A full-screen colour filter would need depth and receiver information to keep the same control over glass, cutouts and glowing surfaces.</p>
+<div class="scroll"><table><thead><tr><th>Water quality</th><th>Distance calculation</th><th>Projected light</th><th>When to try it</th></tr></thead><tbody>
+<tr><th>Off</th><td>Restore authored fog in play. The mockup uses Clear for isolation.</td><td>Disabled</td><td>Dry controls and devices where water costs too much.</td></tr>
+<tr><th>Light</th><td>Compute transmission at vertices and interpolate.</td><td>Disabled</td><td>Preserve the sense of depth without evaluating the moving web.</td></tr>
+<tr><th>Balanced</th><td>Same vertex transmission.</td><td>Evaluate on eligible pixels when enabled.</td><td>First Sea Stars candidate. Compare against Light to price the web.</td></tr>
+<tr><th>Fine</th><td>Compute distance and transmission at each pixel.</td><td>Same as Balanced.</td><td>Reference for close views and large triangles. Compare against Balanced to price accuracy.</td></tr>
+</tbody></table></div>
+<p>Use the <a href="#sea-stars-settings">Sea Stars shader settings</a> for the first trial. At 100% absorption the authored coefficients apply. Strength changes brightness and cell size changes spacing. Neither is a reliable performance control. Keep the artist’s values when a preset disables a control. A higher preset must never silently add caustics to a scene with the switch off.</p>
+<p>Use the same surface mode for all four trials. Keep Flat, Phong and cel independent of water quality. Choose a level default only after matched measurements. Avoid automatic quality changes during a shot. If two presets look and perform alike on the target hardware, remove the redundant choice.</p>
+</section>
+
+<section id="sea-stars-settings"><small>First level &nbsp; / &nbsp; Sea Stars</small>
+<h2>Put the shader controls in Level Settings</h2>
+<p><b>Sea Stars will expose every shader control from the mockup as a live, per-level setting.</b> Use the existing <a href="../../wfsource/source/oas/seastarssettings.oas">SeaStarsSettings</a> owner in both the Aquarium app and screensaver. Put the sliders on an <b>Underwater lighting</b> page reachable from the TV and phone forms. Players can tune the water while watching the tank, without a rebuild, console or developer overlay.</p>
+<div class="scroll"><table><thead><tr><th>Live setting</th><th>Control and range</th><th>Starting value</th><th>What changes on screen</th></tr></thead><tbody>
+<tr><th>Water quality</th><td>Off · Light · Balanced · Fine</td><td>Balanced</td><td>Choose the distance calculation and whether projected light is available. The effective settings follow the preset table above.</td></tr>
+<tr><th>Absorption</th><td>Slider, 0–500% in steps of 5%</td><td>100%</td><td>Scale all three authored coefficients together. At 100% use the camera values. At 0% remove absorption and restore ordinary fog in normal play. Keep the independent fog override for measurements.</td></tr>
+<tr><th>Caustics</th><td>Checkbox</td><td>On</td><td>Reuse the existing Caustics field for the mockup’s Project caustics switch. Show it once. Turning it off keeps the strength, spacing and animation choices.</td></tr>
+<tr><th>Web strength</th><td>Slider, 0–100% in steps of 1%</td><td>22%</td><td>Set the projected light contribution directly. The starting value resolves to 0.22. A value of zero adds no light.</td></tr>
+<tr><th>Cell size</th><td>Slider, 1–10 world units in steps of 0.5</td><td>5 units</td><td>Change the spacing of the light pattern in world space. Display the actual distance, including half units.</td></tr>
+<tr><th>Animate light</th><td>Checkbox</td><td>On</td><td>Pause only the web at the current phase. Resume from that phase without a jump. Animals and camera keep moving.</td></tr>
+<tr><th>Surface</th><td>Flat · Phong · Cel</td><td>Flat</td><td>Use the chosen response on supported lit receivers. Start with Flat and Phong on rigid geometry with verified normals. Add Cel when the per-material ramp is implemented. Leave prelit art and unsupported meshes intact.</td></tr>
+<tr><th>Cel lighting</th><td>Before ramp · After ramp</td><td>Before ramp</td><td>Choose when to add projected light relative to the three-band ramp. Enable once Cel and the web are active. Both placements must work in the same build for review.</td></tr>
+</tbody></table></div>
+<p><b>Starting values.</b> Match the existing Sea Stars water coefficients, strength and scale. Balanced is the proposed first preset. The mockup opens at exaggerated values for visibility. Use <b>Sea Stars values</b> above to compare. Keep artist-authored baselines immutable and recompute effective values from each edit. Off retains the saved sliders. Light suspends caustics. Explain unavailable controls in the form and restore their prior values when enabled again.</p>
+<p><b>Scope.</b> The comparison divider, view picker and fish turn position the browser demonstration. Sea Stars has no boxfish. The distance-study slider moves a hypothetical patch. These are presentation controls. Use the level’s own camera and residents to judge the shader. Keep the <a href="#controls">independent diagnostic switches</a> separate so clearing an override restores the player’s choices.</p>
+<h3>Implementation and acceptance</h3>
+<ol>
+<li>Declare the fields with <code>SHOW_AS_LIVE</code> and use the shared slider, checkbox and choice controls. Factor common water fields into an OAS include for other levels. Regenerate the schema, header, catalog bindings and both level packages. Refresh <a href="../../wflevels/aquarium_sea_stars/controller.py">the Director’s field indices</a> from the catalog. Leave population, seed and movement settings unchanged.</li>
+<li>Apply edits through the existing settings change callback and shared view resolver on the next rendered frame. Keep render controls independent of the Director’s slower resident polling. Update shader parameters without reloading the tank or relinking programs during a drag.</li>
+<li>Extend <a href="../../tests/test_sea_stars_settings.py">Sea Stars settings tests</a> for the new inventory, live flags, displayed increments, defaults and effective values. Test all slider endpoints and a half unit. Check Caustics off → on, Fine → Light → Fine, Cancel, Apply, reset and re-entry in both hosts. Verify another tank retains its own settings.</li>
+<li>On Cast1 and Cast2, check held and released directional input, phone edits, focus and scrolling. Save matched captures and effective settings for each comparison. Include the shader page in the first Sea Stars review. Defer only the choices that require the future cel implementation.</li>
+</ol>
+</section>
+<section id="scenes"><small>01 &nbsp; / &nbsp; Starting point</small><h2>Start with Sea Stars</h2>
+<p>Sea Stars already exercises both effects. Use its sand to check where the light lands and its climbing stars to check how a moving surface catches it. Then compare the two Thai Reefs. The first milestone can run before the new cel shader exists.</p>
+<div class="gallery">
+<figure><a href="../diagnostics/sea-stars-2026-11-20/wide.png"><img src="../diagnostics/sea-stars-2026-11-20/wide.png" alt="Wide view of the Sea Stars tank"></a><figcaption><strong>Sea Stars</strong>Absorption and caustics. Strength 0.22, scale 5 world units. The live Caustics switch restores the authored strength.</figcaption></figure>
+<figure><a href="../diagnostics/reef-style-metal-2026-11-09/reef-realistic-s1-gl.png"><img src="../diagnostics/reef-style-metal-2026-11-09/reef-realistic-s1-gl.png" alt="Realistic Thai Reef under distance absorption"></a><figcaption><strong>Thai Reef</strong>Absorption only. Caustic scale is 5, strength is zero. Test whether adding the web improves depth without drowning out the coral.</figcaption></figure>
+<figure><a href="2026-12-22-cel-and-watercolor/reef-three.png"><img src="2026-12-22-cel-and-watercolor/reef-three.png" alt="Thai Reef Anime with the current three camera bands"></a><figcaption><strong>Thai Reef Anime</strong>Three camera-wide toon bands. Both water effects are off. Use the turning boxfish to judge the future per-material ramp.</figcaption></figure>
+</div>
+<p>These are archived engine captures. Select one for full size. The settings come from the exported camera records at <code>12f093c51</code>. Of the <a href="../../wflevels/aquarium-menu.manifest">14 Aquarium entries</a>, only the first two above enable either effect. The other 11 entries outside this gallery have all three effects off. Keep them as controls. Recheck the packaged menu and screensaver levels after rebuilding.</p>
+<aside><b>Proposal for review.</b> Keep the existing camera authoring fields. Separate the water, surface shading and scene lighting decisions. No new camera type, global mailbox, texture map or full-screen pass is needed for the first trial. This plan requires separate engine approval before implementation.</aside>
+</section>
+<section id="path"><small>02 &nbsp; / &nbsp; Rendering order</small><h2>Light reaches the fish before it reaches the eye</h2>
+<figure class="plate scroll">
+<svg viewBox="0 0 900 304" role="img" aria-label="Overhead light illuminates the sand. The path from sand to eye determines attenuation.">
+<defs><linearGradient id="sea" x2="0" y2="1"><stop stop-color="#1a737d"/><stop offset="1" stop-color="#052b43"/></linearGradient>
+<linearGradient id="beam" x2="0.25" y2="1"><stop stop-color="#ffeca1" stop-opacity=".4"/><stop offset="1" stop-color="#fff2bd" stop-opacity=".08"/></linearGradient>
+<marker id="tips" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#acefdc"/></marker>
+<marker id="gold" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#ffdf86"/></marker></defs>
+<path fill="url(#sea)" d="M0 35Q90 18 200 36T400 35T630 34T900 28V304H0Z"/>
+<path d="M0 35Q90 18 200 36T400 35T630 34T900 28" stroke="#b2fff3" fill="none" stroke-width="3"/>
+<path fill="url(#beam)" d="M93 28L217 39L365 254L306 250Z M311 42L362 37L521 250L486 249Z"/>
+<path d="M0 244Q147 222 306 248T613 249T900 248V304H0Z" fill="#c6aa76"/>
+<path d="M0 259Q147 237 306 262T613 263T900 262V304H0Z" fill="#856e50"/>
+<ellipse cx="340" cy="250" rx="60" ry="6" fill="#ffe493"/>
+<g stroke-width="3" fill="none"><path d="M175 44L335 243" stroke="#ffdf86" marker-end="url(#gold)"/>
+<path d="M344 245L768 102" stroke="#acefdc" marker-end="url(#tips)"/>
+<path d="M340 243V126" stroke="#acefdc" stroke-dasharray="5 4" marker-end="url(#tips)"/></g>
+<g transform="translate(809 89)"><path d="M-34 0Q0 -40 34 0Q0 40 -34 0Z" fill="#e6fff6"/><circle r="14" fill="#39b5b1"/><circle r="8" fill="#02263c"/><circle r="3" cx="-3" cy="-4" fill="white"/></g>
+<g fill="white" font-size="18" font-weight="600"><text x="25" y="109">Overhead light</text><text x="354" y="123">Surface normal</text><text x="786" y="144">Eye</text>
+<text transform="translate(476 184) rotate(-18.6)">Distance through water</text><text x="225" y="288" fill="#fff5d9">Projected caustic</text><text x="630" y="286" fill="#fff5d9">Sand</text></g>
+</svg>
+<figcaption>Incident light changes with the surface angle. The eye path controls transmission. Moving the camera changes distance without dragging the pattern across the sand.</figcaption></figure>
+<div class="flow" role="group" aria-label="Proposed order of lighting operations">
+<div class="wet"><b>1 · Project light</b>Evaluate moving caustics at the surface in world space. Weight by upward facing and receiver strength.</div>
+<div><b>2 · Shade</b>Combine with incident light. Use the face normal, Phong or a cel ramp. Preserve the painted markings.</div>
+<div><b>3 · Compose</b>Include the lightmap, local spill, surface treatment and emission where enabled. Keep the glow source separate.</div>
+<div class="wet"><b>4 · Look through water</b>Attenuate surface colour and visible emission once. Resolve bloom and exposure. Draw the HUD last.</div>
+</div>
+<div class="pair">
+<div class="card"><h3>What works now</h3>The <a href="../../wfsource/source/gfx/glpipeline/backend_modern.cc">GL shader</a> and <a href="../../wfsource/source/gfx/metal/backend_metal.mm">Metal shader</a> already allow Phong diffuse light under the camera effects. A four-wave pattern follows world X and Y and favours upward normals. A separate distance term shifts the image toward the camera fog colour.</div>
+<div class="card"><h3>What breaks composition</h3><a href="../../wfsource/source/gfx/renderer_backend.hp">RBStyleShadingActive</a> groups absorption, caustics and toon bands. Either backend skips the scene lighting pass while this group is active. Local spill, baked lighting and bloom can disappear. The web is added after the bands, weighted by green transmission and then attenuated again.</div>
+</div>
+<p><b>First choice for cel.</b> Add caustic energy before the ramp. Compare a second version with a restrained glint after the ramp on a turning fish. If the shadow edge chatters, filter the moving pattern over the pixel footprint and retest. Choose the version that keeps the shadow coherent and the markings stable. Do not quantize the final image or the water haze.</p>
+<p><b>Boundaries.</b> Begin with a fully submerged view and a flat overhead light field. Partly submerged cameras, moving water surfaces, refraction, shadows cast by waves and volumetric shafts are separate problems. The existing <code>WATR</code> surface reflection keeps its own purpose. Crabs’ shoreline needs a water boundary before this whole-view treatment can apply.</p>
+</section>
+<section id="distance"><small>03 &nbsp; / &nbsp; Interactive study</small><h2>How much light survives?</h2>
+<p>Both underwater cameras use the same absorption coefficients per world unit. Move the surface away to see how the channels separate. This numerical study uses a white patch and the Sea Stars fog colour. It illustrates the proposed linear-light calculation, independent of monitor calibration.</p>
+<div class="lab">
+<div class="controls"><label for="distanceSlider"><b>Distance through water</b></label><input type="range" id="distanceSlider" min="0" max="100" step="1" value="25"><output id="units" for="distanceSlider"></output><label><input type="checkbox" id="enabled" checked> Absorption</label></div>
+<div id="bars"></div>
+<div class="sample"><span>Surface <i class="swatch" style="background:white"></i> white</span><span>Water <i class="swatch" style="background:#102b40"></i> <code>#102b40</code></span><span>Result <i class="swatch" id="sample"></i> <output id="hex"></output></span></div>
+</div>
+<p>For each channel, <code>T_c = exp(−k_c × d)</code> and <code>C_c = T_c × L_c + (1 − T_c) × water_c</code>. The coefficients are <i class="swatch" style="background:#c44c3c"></i> red 0.016, <i class="swatch" style="background:#168456"></i> green 0.009 and <i class="swatch" style="background:#287bb2"></i> blue 0.004. At 25 units approximately 67%, 80% and 90% survive. This is a colour approximation with a constant haze term.</p>
+<p>At zero distance or zero coefficients the water stage is an identity. The demo isolates this stage. In normal play, restore ordinary authored fog when absorption is off. The diagnostic override lets us disable both. When it is on, replace that fog for submerged geometry. Apply only transmission to the separate bloom source so haze cannot glow. Preserve cutout alpha and opacity. Do not add camera haze once per additive particle.</p>
+</section>
+<section id="build"><small>04 &nbsp; / &nbsp; Engineering plan</small><h2>One water definition per view</h2>
+<p>Keep water properties on the <a href="../../wfsource/source/oas/camera.oas">Camera OAD</a>. Blender authors the medium. A material chooses how its surface responds to light. A level setting lets the designer compare treatments live. Avoid any renderer check for a tank name or settings class.</p>
+<div class="scroll"><table><thead><tr><th>Owner</th><th>Proposed responsibility</th><th>Change to verify</th></tr></thead><tbody>
+<tr><th>Camera</th><td>Read <code>WaterAbsorbR/G/B</code>, <code>CausticStrength</code> and <code>CausticScale</code> into an immutable base for each view. Reuse the fog colour. Treat scale as a wavelength in world units.</td><td>Clamp negative strength and coefficients to zero. Disable the web and diagnose a nonpositive scale when strength is positive. Never divide by zero.</td></tr>
+<tr><th>Level settings</th><td>Provide a reusable Underwater group with independent absorption and caustic switches, strength and scale. Use authored defaults and an explicit trial strength for a tank that starts at zero. Expose the full <a href="#sea-stars-settings">Sea Stars settings page</a> in both hosts. Expose time freeze for comparisons.</td><td>Replace the <a href="../../wfsource/source/game/seastarssettings.cc">Sea Stars camera mutation</a> with the shared resolver. Apply edits to the base each time. Repeated off/on cycles must restore the same value.</td></tr>
+<tr><th>Renderer</th><td>Propose <code>RBUnderwater</code> as a small value inside the view state. Carry effective coefficients, tint, web strength, spatial frequency and level time. Reuse the view transform. Keep toon selection and Watercolor independent.</td><td><a href="../../wfsource/source/game/level.cc">Level</a> selects features before target allocation. <a href="../../wfsource/source/gfx/camera.cc">RenderCamera</a> supplies the final eye-to-world transform before drawing. Flush queued work before a view change. Zero inactive state after a switch.</td></tr>
+<tr><th>Surface</th><td>Begin with ordinary lit receivers, including rigid Phong meshes. Prelit sand can opt into projected light. Exclude outlines and emissive cores from added caustics. Apply distance tint to submerged surfaces regardless of reception.</td><td>Use existing pass and material classifications where sufficient. If baked sand and ink cannot be distinguished, propose a per-material receiver flag in Blender and export it with the slot. Keep it separate from local light reception. Skip mattes, interface text and overlays.</td></tr>
+</tbody></table></div>
+<h3>Implementation sequence</h3>
+<ol>
+<li><b>Capture the reference.</b> Freeze the shader-branch executable and built assets. Record hashes, camera, lighting and seeds. Reproduce the three scenes above and a dry Baseline control. Use <a href="../../tests/fixtures/renderer/style-scene.json">the reef fixture</a> with layout 1, seed 7 and frame 20. Save a moving pass as well as stills.</li>
+<li><b>Separate ownership first.</b> Move the water inputs out of the camera-wide toon decision. Preserve the initial images during this refactor to isolate regressions. Wire the live controls to Sea Stars and Thai Reef. Keep the current Anime bands available until the <a href="2026-12-22-cel-and-watercolor.md#reef">per-material cel work</a> replaces them. No permanent second water model.</li>
+<li><b>Build a shared forward calculation.</b> Follow the shared-source pattern in <a href="../../wfsource/source/gfx/watercolor.inc">watercolor.inc</a>. Pass eye position to the fragment stage for distance and reconstruct world coordinates from the final view. Use the interpolated normalized shading direction where available and a face normal otherwise. Keep culling unchanged. Begin with the existing procedural web. Apply it once to incident light, then apply distance once to the final linear colour. Use the existing square and square-root transfer on the ordinary path. Keep the scene path linear through resolve.</li>
+<li><b>Integrate the backends.</b> Build the water option for ordinary and scene-lit draws in modern GL, GLES, WebGL 2 and Metal. Remove water from the scene veto only when the combined program and its uniforms are bound. Keep the old toon guard until that separate path is replaced. Cover compact static buffers, streamed geometry, palette and direct textures, vertex colours, transparency and replay. Keep the dry variant free of water math. Warm the needed programs at load. Verify a failed combination logs once and falls back to the working surface and scene lighting with water off.</li>
+<li><b>Review the art.</b> Retune strength after removing the extra green attenuation. Check whether the reef benefits from caustics at all. Choose defaults per scene from matched captures and hardware cost. Rebuild each changed menu and screensaver entry from the same source. Update the shader and lighting HOWTOs, settings documentation and evidence.</li>
+</ol>
+<aside><b>First deliverable</b> &nbsp; A Sea Stars build with <a href="#sea-stars-settings">live shader settings and sliders</a>, independent diagnostic switches and a fixed comparison view, plus a test scene with a Phong sphere, a prelit sand patch, an emissive marker and a local light. Demonstrate a moving web that stays fixed in world space while the camera moves. The new cel ramp and changes to other shipping levels can follow independently.</aside>
+</section>
+<section id="baseline"><small>05 &nbsp; / &nbsp; Reference builds</small><h2>What are we comparing?</h2>
+<p><b>Use the existing Aquarium renderer to judge the replacement. Use the same running candidate build to price each effect.</b> The Baseline teapots validate the measurement method and dry path. Their FPS cannot predict the cost of shading a tank full of water.</p>
+<div class="pair">
+<div class="card"><h3>Before · <code>12f093c51</code></h3>Build and archive an optimized executable and release APK from this revision before editing the renderer. Record engine, package and packed level hashes. Capture Sea Stars as authored, then with its current Caustics switch off. Capture realistic Thai Reef, Anime and dry Baseline as authored. These measurements are still pending.</div>
+<div class="card"><h3>After · candidate build</h3>First replay those exact packed levels on the candidate with the same toolchain, device and settings. Compare before → candidate → before launches. Then use the candidate’s diagnostic levels for all live comparisons. Finally compare the retuned release levels against the original release and publish that change separately.</div>
+</div>
+<p><b>Keep the comparison reproducible.</b> Use the same device, resolution, build flags, profiling options and camera transform. On Cast1 start at 1920 × 1080 and verify the actual viewport. In <a href="../../wfsource/source/oas/seastarssettings.oas">Sea Stars</a> set Seed to 7 because zero randomizes each entry. Keep the authored resident counts of 2 chocolate-chip, 3 Fromia, 2 sand-sifting, 1 brittle and 1 cushion star. Use Normal speed and glass climbing on. Start each window from the same pose and animation phase. Hold the animals still for isolated costs, animate the web, then replay identical movement for the gameplay check. Save wide and close camera transforms, web phase and receiver coverage with the evidence.</p>
+<p><b>Separate the changes.</b> Compare the ownership refactor with the old equations first. Require identical dry captures and investigate any wet difference before changing the math. Then test the normal correction, attenuation order and strength retune one at a time. Use temporary live diagnostic switches in one build for independent trials. Remove comparison-only alternatives after choosing the result.</p>
+</section>
+<section id="controls"><small>06 &nbsp; / &nbsp; Live controls</small><h2>Clear water is the cost baseline</h2>
+<p>Give the diagnostic level four independent live switches. <b>Diagnostic override</b> starts off and restores the authored look when cleared. While enabled, <b>Linear fog</b>, <b>Absorption</b> and <b>Caustics</b> each have their own checkbox. All three start off. Clearing one never enables another. Keep the normal settings and saved defaults untouched.</p>
+<aside><b>Decouple the fog flag first.</b> Both backends currently gate the web and transmission on fog. Use a separate eligibility flag for world surfaces so the matte, overlays and HUD stay excluded. Resolve the three controls independently for eligible draws. Prove that the caustics-only view moves with fog and absorption off.</aside>
+<div class="scroll"><table><thead><tr><th>State</th><th>Linear fog</th><th>Absorption</th><th>Caustics</th><th>Question answered</th></tr></thead><tbody>
+<tr><th>Clear</th><td>Off</td><td>Off</td><td>Off</td><td>What does this same scene cost with no distance or projected light effect?</td></tr>
+<tr><th>Fog</th><td>On</td><td>Off</td><td>Off</td><td>How much does ordinary fog cost over Clear?</td></tr>
+<tr><th>Absorb</th><td>Off</td><td>On</td><td>Off</td><td>How much does channel transmission cost over Clear?</td></tr>
+<tr><th>Web</th><td>Off</td><td>Off</td><td>On</td><td>How much does projection alone cost over Clear?</td></tr>
+<tr><th>Both water effects</th><td>Off</td><td>On</td><td>On</td><td>How much does the web add to Absorb, or absorption add to Web?</td></tr>
+<tr><th>Fog + web</th><td>On</td><td>Off</td><td>On</td><td>Does the moving pattern remain independent of the distance model?</td></tr>
+</tbody></table></div>
+<p>Allow fog plus absorption, with and without the web, only as labelled diagnostic stress cases. Apply fog last there to demonstrate double attenuation. Exclude these combinations from default selection. In normal operation absorption replaces ordinary fog. The current Sea Stars switch compares both water effects with absorption alone. It cannot supply the Clear reference.</p>
+<figure class="plate scroll">
+<svg viewBox="0 0 900 304" role="img" aria-label="A two by two experiment. Compare Clear with absorption, caustics, or both. Each edge changes one feature.">
+<defs><marker id="edge" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#a1e6dd"/></marker></defs>
+<g fill="#144f5f" stroke="#6fa6aa"><rect x="60" y="27" width="265" height="68" rx="12"/><rect x="575" y="27" width="265" height="68" rx="12"/><rect x="60" y="209" width="265" height="68" rx="12"/><rect x="575" y="209" width="265" height="68" rx="12" fill="#12645f"/></g>
+<g stroke="#a1e6dd" stroke-width="2.5" marker-end="url(#edge)"><path d="M330 61H565"/><path d="M330 243H565"/><path d="M192 101V200"/><path d="M707 101V200"/></g>
+<g text-anchor="middle" font-weight="600" fill="white" font-size="21"><text x="192" y="69">Clear</text><text x="707" y="69">Absorption</text><text x="192" y="250">Web</text><text x="707" y="250">Both water effects</text></g>
+<g text-anchor="middle" fill="#a1e6dd" font-size="17"><text x="450" y="49">Add absorption</text><text x="450" y="231">Add absorption</text><text x="116" y="155">Add web</text><text x="782" y="155">Add web</text><text x="450" y="145" fill="white">Keep ordinary fog off</text><text x="450" y="169">Repeat each edge in reverse</text></g>
+</svg>
+<figcaption>Each arrow is one live off → on → off comparison. If adding the web costs more with absorption enabled, report the interaction separately. Run ordinary fog against Clear as a separate control.</figcaption>
+</figure>
+<p><b>Measure the cost of the water program itself.</b> Compare Clear on the ordinary dry program with Clear on the prewarmed water program with all contributions disabled. Use the latter as the control for the arithmetic alone. Compare the former with both effects on for total adoption cost. Record the actual program bound and effective flags in every interval so a fallback cannot look like a free effect.</p>
+</section>
+<section id="risks"><small>07 &nbsp; / &nbsp; Risk review</small><h2>What would change the design?</h2>
+<div class="scroll"><table><thead><tr><th>Concern</th><th>Design response</th><th>Reference and decision</th></tr></thead><tbody>
+<tr><th>GPU coverage</th><td>Reuse eye position and the existing forward pass. Measure at spawn and close to a large receiver. If expensive, compare vertex transmission and a lower-frequency web independently against the per-pixel version.</td><td>Run the live matrix on Cast1 first. Record affected pixels from a separate receiver mask capture, FPS, CPU and GPU per frame. Compare the same coverage and triangles. Reject cheaper approximations that show triangle boundaries or shimmer on a pan.</td></tr>
+<tr><th>Shader variants</th><td>Keep the dry path. Allow at most one water-capable counterpart per needed dry pipeline layout in the first design. Use uniforms for the two effects, strengths and cel thresholds. Reuse the existing surface selection. Cache by backend, context and required layout. Prewarm only combinations the level uses.</td><td>Count distinct GL links and Metal pipeline creations, live and peak programs, memory and first-frame stalls against the frozen build. After warmup, cycle the eight settings combinations twice. Expect zero new links or pipeline creations on the second cycle and no growth in resident program count. Check again after context recreation.</td></tr>
+<tr><th>Cel flicker</th><td>Use the same per-material cel ramp with the web off, before the ramp and after it. Match average brightness. Lock the fish first, then replay its turn.</td><td>Record band IDs in a diagnostic pass. Count one-frame band reversals inside the fish per 1,000 tracked surface samples. Compare with the web-off turn and watch at TV distance. If the pre-ramp version adds visible chatter, try filtering, then a post-ramp glint. Current Anime bands are only an art reference.</td></tr>
+<tr><th>Brightness and colour</th><td>Remove the green distance multiplier on the web. Keep the Sea Stars strength at 0.22 and scale at 5 for the first comparison. Retune only afterwards.</td><td>Freeze the same web phase. Compare sand, coral and star patches against the old capture at near and far depths. Record median and 95th percentile luminance, clipped pixels and per-channel differences. Compare the web-on minus web-off contribution against the single-transmission equation. Reject new blown highlights or lost markings.</td></tr>
+<tr><th>Normal transforms</th><td>Decode the surface direction once. Share the inverse-transpose normal transform with Phong, normalize after interpolation and rotate into world space for upward weight. Keep geometric face culling separate. Fall back to a valid face normal on degenerate inputs.</td><td>Compare a rotated plane and nonuniformly scaled sphere with the same transforms baked into vertices and normals offline. Check world directions and <code>max(0, N_z)</code> on static and streamed draws. Camera motion must not change the weight. Use a debug weight image to detect seams and inverted faces.</td></tr>
+<tr><th>Fog coupling</th><td>Separate surface eligibility, distance choice and web reception. Keep the authored fog distances and tint intact.</td><td>Compare Clear, Fog, Absorb and Web on the same distance ladder. With a stationary web, distance alone must not dim the Web-only result. Switching back to Clear must restore its first frame. Check every combination after a camera change.</td></tr>
+<tr><th>Waterline</th><td>Limit the first release to fully submerged views. Leave Crabs unchanged. A later flat-water trial should clip the eye-to-surface segment against the water plane and attenuate only the submerged length.</td><td>Use the original shoreline as the dry control. For the later trial compare wholly dry, wholly wet and both crossing directions against analytic segment lengths. Dry pixels must match the reference. Reject a full-frame colour jump as the eye crosses the plane.</td></tr>
+</tbody></table></div>
+<p><b>Compilation needs its own measurement.</b> Today <a href="../../wfsource/source/gfx/glpipeline/backend_modern.cc">RelinkBuiltinPrograms</a> replaces built-ins on a style transition. The existing <a href="../../wfsource/source/game/runtime_profile.hp">no-palette counter</a> covers only a subset. Instrument all program and pipeline creation sites, separate cold launch from repeated switches and record transition frames outside the steady-state averages. If uniform branching costs more than it saves, measure one targeted specialization before expanding the set.</p>
+</section>
+<section id="tests"><small>08 &nbsp; / &nbsp; Evidence and decisions</small><h2>What earns a default?</h2>
+<p>For each surface mode, capture water off, absorption alone, caustics alone and both. Start with Flat and Phong. Repeat with cel when the new ramp is ready. The old camera bands are a reference only. Hold all other settings fixed.</p>
+<div class="scroll"><table><thead><tr><th>Trial</th><th>What must hold</th></tr></thead><tbody>
+<tr><th>Distance ladder</th><td>Check white patches at 0, 5, 25 and 45 units against the equation. Zero on one channel preserves that channel. A large triangle and a subdivided plane should show the same falloff. Check the dry fog handoff separately.</td></tr>
+<tr><th>Moving web</th><td>Freeze time and pan. Peaks must stay on the same sand grains. Advance time and rotate a receiver through vertical. Downward faces receive no projected light. Check the tilted glass and star arms for seams, swimming and flicker.</td></tr>
+<tr><th>Combined lighting</th><td>Toggle one local light, baked light, absorption, caustics and bloom independently. Check the first frame after each edit. No lost spill, glowing fog, light through blockers, double fog, filled cutouts or tinted HUD. Check transparent overlap from both directions.</td></tr>
+<tr><th>Animated reef</th><td>Inspect the turning boxfish near and far. Spots must remain attached. Verify normals follow deformation before enabling smooth lighting on a moving mesh. Review band crossings in motion. Keep blades, fins and ink edges readable.</td></tr>
+<tr><th>Switching and parity</th><td>Run Sea Stars → Anime → Under the Beech → dry Baseline → Sea Stars, including context loss and resume. Dry deterministic captures should match the pre-change build on each backend. Target one 8-bit step per channel on the controlled flat fixture. Inspect geometry edges and moving patterns separately.</td></tr>
+</tbody></table></div>
+<h3>Measure the incremental cost</h3>
+<p>Report FPS over time first. Use the same running release build per path, Show FPS on, fixed camera, fixed seed and population, identical exposure and matched resolution. Freeze the web for image comparisons. For cost, let the web animate and repeat a fixed camera pass separately. Test wide and close views. Record visible coverage, submitted triangles, draws and shader selection.</p>
+<ul>
+<li>Run each arrow in the <a href="#controls">control matrix</a> as A → B → A. Hold fog off during water trials. Include Clear → Fog → Clear separately. Warm each state for at least 10 seconds and collect six complete five-second intervals. Reject transitions. Repeat each sequence three times.</li>
+<li>Start with optimized desktop GL and Cast1, then Cast2, hardware WebGL 2 and Metal. Use the <a href="../../wflevels/baseline/README.md#cpu-and-gpu-profiling-on-cast1">Cast1 timer procedure</a> with water-specific state markers. The teapot parser expects eight Phong draws and cannot label these windows. Use the coordinator for complete device sessions.</li>
+<li>Publish both controls, median and low-percentile FPS, main-thread CPU, valid GPU coverage, memory and program counts. Express costs per frame in normalized scanlines at 60 Hz and 1,125 scanlines per frame. These are time equivalents, not physical scanout measurements. CPU and GPU overlap. Mark missing counters unavailable.</li>
+</ul>
+<p><b>Calculation.</b> For each window divide rendered frames by elapsed seconds. Include the FPS time series, median and 10th percentile of one-second FPS bins. Weight CPU cost by frames and GPU cost by valid samples. For each metric compare B with the mean of its two A controls. Report absolute and percentage changes, the two A values and the range over three runs. Compare extra CPU and GPU costs separately. The interaction for either cost is <code>Both − Absorb − Web + Clear</code>. Use matched per-frame costs, never add FPS deltas.</p>
+<p><b>Decision rule.</b> Flag a repeatable cost when all three changes point the same way and the median absolute change exceeds the median gap between the two A controls. Otherwise report the result as unresolved at this noise level and repeat if the choice depends on it. Reject windows with mixed settings, unexpected fallback, mismatched geometry or a thermal state change. Report disjoint samples and timer coverage. Never treat missing GPU readings as zero. The <a href="2026-12-22-phong.html#cast1">static teapot result</a> covered a small part of the screen. Water can affect nearly every pixel. If a repeatable regression exceeds the spread of the controls, isolate the expensive stage before enabling it by default. Compare per-vertex transmission against the reference on large faces and lower-frequency web evaluation on distant sand. Keep only optimizations that survive the matched visual tests.</p>
+<p>Extend <a href="../../tests/test_style_shader_compile.py">GL shader and pixel tests</a>, <a href="../../tests/test_metal_style_variants.py">Metal variants</a>, <a href="../../tests/test_style_shading_invariant.py">the dry capture sweep</a> and <a href="../../tests/test_sea_stars_settings.py">Sea Stars settings tests</a>. Archive the screenshots, movement clips, build identities, effective values and raw measurement windows with each adoption decision.</p>
+</section>
+<footer><a href="README.md">Plan index</a> &nbsp; · &nbsp; <a href="../howto/shaders.md">Shader HOWTO</a> &nbsp; · &nbsp; <a href="../howto/lighting.md">Lighting HOWTO</a> &nbsp; · &nbsp; <a href="../diagnostics/reef-style-metal-2026-11-09/README.md">Earlier GL and Metal study</a></footer>
+</main>
+<script>
+const slider=document.getElementById('distanceSlider'),enabled=document.getElementById('enabled');
+const channels=[['Red',.016,16,'#c44c3c'],['Green',.009,43,'#168456'],['Blue',.004,64,'#287bb2']];
+function update(){
+ const d=Number(slider.value);
+ document.getElementById('units').textContent=d+' units';
+ const rgb=[];
+ document.getElementById('bars').innerHTML=channels.map(([name,k,tint,colour])=>{
+  const t=enabled.checked?Math.exp(-k*d):1;
+  rgb.push(Math.round(255*Math.sqrt(t+(1-t)*(tint/255)**2)));
+  return '<div class="bar"><b>'+name+'</b><div><span style="background:'+colour+';width:'+100*t+'%"></span></div><output>'+(100*t).toFixed(1)+'%</output></div>';
+ }).join('');
+ const hex='#'+rgb.map(c=>c.toString(16).padStart(2,'0')).join('');
+ document.getElementById('sample').style.background=hex;
+ document.getElementById('hex').textContent=hex;
+}
+slider.addEventListener('input',update);enabled.addEventListener('change',update);update();
+</script><script src="2026-12-22-underwater-lighting/tank.js"></script>
+<script src="2026-12-22-underwater-lighting/preview.js"></script>
+</body></html>
