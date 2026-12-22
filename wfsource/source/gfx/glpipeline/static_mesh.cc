@@ -579,7 +579,8 @@ namespace
 bool
 RenderObject3D::BakeStatic()
 {
-	assert(_staticBake == NULL);
+    StaticMeshBake*& slot = BakeSlot();
+	assert(slot == NULL);
 	const double started = wf_profile::cpu_ms();
 	const int32 faceCount = _faceCount;
 
@@ -601,7 +602,7 @@ RenderObject3D::BakeStatic()
 	bake->faceCount = _faceCount;
 	bake->atlasGeneration = sAtlasGeneration;
 	bake->version = _staticVersion;
-	_staticBake = bake;
+	slot = bake;
 	sCpuBytes += bake->bytes;
 	++sLiveBakes;
 
@@ -783,10 +784,11 @@ RenderObject3D::BakeFromRecording(RBStaticTriangle* triangles, RecordedFace* fac
 void
 RenderObject3D::StaticMeshDiscard()
 {
-	StaticMeshBake* bake = _staticBake;
+    StaticMeshBake*& slot = BakeSlot();
+	StaticMeshBake* bake = slot;
 	if(!bake)
 		return;
-	_staticBake = NULL;
+	slot = NULL;
 	RendererBackendGet().DestroyStaticMesh(bake->mesh);
 	sCpuBytes -= bake->bytes;
 	--sLiveBakes;
@@ -799,9 +801,10 @@ RenderObject3D::StaticMeshDiscard()
 //============================================================================
 
 int
-RenderObject3D::StaticBakeStale() const
+RenderObject3D::StaticBakeStale()
 {
-	const StaticMeshBake& bake = *_staticBake;
+    StaticMeshBake*& slot = BakeSlot();
+	const StaticMeshBake& bake = *slot;
 	if(bake.version != _staticVersion || bake.faceList != _faceList || bake.vertexList != _vertexList
 	   || bake.primList != _primList[0] || bake.materialList != _materialList || bake.faceCount != _faceCount)
 		return STALE_CONTENT;
@@ -825,6 +828,7 @@ RenderObject3D::StaticBakeStale() const
 bool
 RenderObject3D::RenderStatic(const Matrix34& position)
 {
+    StaticMeshBake*& slot = BakeSlot();
     wf_profile::RenderScope setup(wf_profile::Part::StaticMesh);
 	// An indexed material bakes like any other: its flag is part of the
 	// group's materialFlags (a change makes the bake stale) and the run below
@@ -835,7 +839,7 @@ RenderObject3D::RenderStatic(const Matrix34& position)
 		return false;
 	if(_staticState != STATIC_BAKEABLE)
 	{
-		if(_staticBake)
+		if(slot)
 			StaticMeshDiscard();
 		wf_profile::count(wf_profile::StaticExcludedObjects);
 		return false;
@@ -844,19 +848,19 @@ RenderObject3D::RenderStatic(const Matrix34& position)
 	if(!backend.StaticMeshSupported())
 		return false;
 
-	if(_staticBake)
+	if(slot)
 	{
 		const int stale = StaticBakeStale();
 		if(stale != STALE_NONE)
 		{
-			if(CheckMode() && stale == STALE_ENVIRONMENT && _staticBake->atlasGeneration != sAtlasGeneration)
+			if(CheckMode() && stale == STALE_ENVIRONMENT && slot->atlasGeneration != sAtlasGeneration)
 			{
 				// Was this rebake needed? Record now and count the baked
 				// triangles a room change actually altered (e.g. UVs).
 				RBStaticTriangle* now = static_cast<RBStaticTriangle*>(TransientAllocate(size_t(_faceCount) * sizeof(RBStaticTriangle)));
 				RecordedFace* faces = static_cast<RecordedFace*>(TransientAllocate(size_t(_faceCount) * sizeof(RecordedFace)));
 				const bool recorded = RecordObject(*this, &RenderObject3D::StreamFaces, _faceCount, now, faces);
-				const StaticMeshBake& old = *_staticBake;
+				const StaticMeshBake& old = *slot;
 				++sCheck.atlasRebakes;
 				for(int32 i = 0; i < old.groupCount; ++i)
 					for(int32 f = old.groups[i].firstFace; old.groups[i].firstTriangle >= 0 && f < old.groups[i].endFace; ++f)
@@ -874,7 +878,7 @@ RenderObject3D::RenderStatic(const Matrix34& position)
 			}
 		}
 	}
-	if(!_staticBake)
+	if(!slot)
 	{
 		const int32 budget = BakeBudget();
 		if(budget > 0 && sBakedFacesThisFrame > 0 && sBakedFacesThisFrame + _faceCount > budget)
@@ -889,7 +893,7 @@ RenderObject3D::RenderStatic(const Matrix34& position)
 			return false;
 		}
 	}
-	const StaticMeshBake& bake = *_staticBake;
+	const StaticMeshBake& bake = *slot;
 
     // Mixed bakes can stream translucent groups outside the opaque bounds.
     if (bake.triangleCount == _faceCount && !CheckMode() && backend.StaticMeshOutside(bake.mesh)) {

@@ -443,8 +443,9 @@ Actor::BindAssets(Memory& memory)
 			DBSTREAM3( casset << "lookup up asset stream for asset id " << assetID << std::endl; )
 			binistream binis = theLevel->GetAssetManager().GetAssetStream(assetID);
 			assert(binis.good());
-#pragma message ("KTS: this sux, how should I notice redundant models, and how do I not have to new everything?")
-			_renderActor = new (memory) RenderActor3DAnimates(memory,binis,assetID.ID(), GameGfxCallbacks(theLevel->GetAssetManager()));
+            auto& assets = theLevel->GetAssetManager();
+            _renderActor = new (memory) RenderActor3DAnimates(memory, binis, assetID.ID(),
+                GameGfxCallbacks(assets), &assets.StaticModelSlot(assetID.ID()));
 			assert(ValidPtr(_renderActor));
 #endif				                    // SHOW_GEOMETRY_AS_BOXES
 			break;

@@ -181,8 +181,9 @@ RenderActor3D::RenderActor3D(Memory& memory, int vertexCount,Vertex3D* vertexLis
 
 //=============================================================================
 
-RenderActor3D::RenderActor3D(Memory& memory, binistream& input,int32 userData, const GfxCallbacks& callbacks)
-: _object(memory, input,userData, callbacks)
+RenderActor3D::RenderActor3D(Memory& memory, binistream& input,int32 userData, const GfxCallbacks& callbacks,
+    std::weak_ptr<SharedStaticModel>* slot)
+: _object(memory, input,userData, callbacks, slot)
 {
 }
 
@@ -368,8 +369,9 @@ RenderActorMatte::Render(RenderCamera& renderCamera, const PhysicalObject& /*phy
 
 //=============================================================================
 
-RenderActor3DAnimates::RenderActor3DAnimates(Memory& memory, binistream& input,int32 userData, const GfxCallbacks& callbacks)
-: RenderActor3D(memory, input, userData,callbacks), _cycles(memory, input, _object)
+RenderActor3DAnimates::RenderActor3DAnimates(Memory& memory, binistream& input,int32 userData, const GfxCallbacks& callbacks,
+    std::weak_ptr<SharedStaticModel>* slot)
+: RenderActor3D(memory, input, userData, callbacks, slot), _cycles(memory, input, _object)
 {
 	_cycles.Validate();
 //	assert(input.getFilelen()>input.tellg());

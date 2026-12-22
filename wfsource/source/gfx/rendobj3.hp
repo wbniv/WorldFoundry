@@ -58,13 +58,16 @@ namespace wf_render { struct PoseData; }
 // deal only in tri's
 
 struct StaticMeshBake;		// gfx/glpipeline/static_mesh.cc (E3 phase 1)
+struct SharedStaticModel;
+struct PrivateModelData;
 struct RecordedFace;
 struct RBStaticTriangle;
 
 class RenderObject3D
 {
 public:
-	RenderObject3D( Memory& memory, binistream& input, int32 userData, const GfxCallbacks& callbacks );                 // userData is passed back to LookupTexture
+	RenderObject3D( Memory& memory, binistream& input, int32 userData, const GfxCallbacks& callbacks,
+        std::weak_ptr<SharedStaticModel>* slot = nullptr);                 // userData is passed back to LookupTexture
 	// materialList is taken non-const so SetMaterialColor() can mutate it.
 	RenderObject3D(Memory& memory, int vertexCount, Vertex3D* vertexList, int faceCount, TriFace* faceList, Material* materialList );
 	RenderObject3D( Memory& memory, const RenderObject3D& );
@@ -115,7 +118,7 @@ public:
 	int GetVertexCount() const;	// should only be used by the animation system
 	// Writable faces, for a deformer that keeps face normals current (DFRM).
 	// Like the vertex list, it takes the object off the static-mesh path.
-	TriFace* GetWritableFaceList() { _staticState = STATIC_DEFORMED; return _faceList; }
+	TriFace* GetWritableFaceList() { DetachModel(); _staticState = STATIC_DEFORMED; return _faceList; }
 	int GetFaceCount() const;	// measurement only (E3 phase 0 mesh-stats report)
 	// Read-only material access for tests (deformer_golden records lion palettes).
 	int GetMaterialCount() const { return _materialCount; }
@@ -163,7 +166,7 @@ private:
 	bool RenderStatic(const Matrix34& position);
 	bool BakeStatic();
 	StaticMeshBake* BakeFromRecording(RBStaticTriangle* triangles, RecordedFace* faces);
-	int StaticBakeStale() const;		// 0 = valid; see static_mesh.cc
+	int StaticBakeStale();		// 0 = valid; see static_mesh.cc
 	void StaticMeshDiscard();
 
 	// Why an object is not baked; STATIC_BAKEABLE means it may be.
@@ -177,7 +180,11 @@ private:
 		STATIC_CHURN,					// invalidated repeatedly (materials re-applied per frame)
 		STATIC_NO_OPAQUE				// no faces: nothing to bake (every run is baked, whatever its opacity)
 	};
-	StaticMeshBake* _staticBake = NULL;
+	StaticMeshBake* _staticBake = nullptr;
+    std::shared_ptr<SharedStaticModel> _sharedModel;
+    std::unique_ptr<PrivateModelData> _privateModel;
+    StaticMeshBake*& BakeSlot();
+    void DetachModel();
 	uint16 _staticVersion = 0;			// bumped whenever the primitives are rebuilt
 	uint8 _staticState = STATIC_BAKEABLE;
 	uint8 _staticInvalidations = 0;

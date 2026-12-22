@@ -1342,6 +1342,11 @@ if(NOT ANDROID AND NOT IOS AND NOT APPLE AND NOT EMSCRIPTEN)
     target_link_libraries(level_texture_slots_test PRIVATE wfengine)
     target_compile_options(level_texture_slots_test PRIVATE -fno-rtti -fpermissive)
     add_test(NAME level_texture_slots COMMAND level_texture_slots_test)
+    add_executable(static_model_sharing_test tests/static_model_sharing.cc)
+    target_link_libraries(static_model_sharing_test PRIVATE wfengine)
+    target_compile_options(static_model_sharing_test PRIVATE -fno-rtti -fpermissive)
+    add_test(NAME static_model_sharing COMMAND static_model_sharing_test ${CMAKE_SOURCE_DIR})
+
     # The five species deformers on the real aquarium meshes, compared bit for
     # bit with fixtures recorded before the E0 generic-slot move
     # (docs/plans/2026-10-16-saltwater-seahorses.md). Re-record only on purpose:

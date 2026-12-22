@@ -131,7 +131,8 @@ class RenderActor3D : public RenderActor
 {
 public:
 	RenderActor3D(Memory& memory);
-	RenderActor3D(Memory& memory, binistream& input,int32 userData, const GfxCallbacks& callbacks);
+	RenderActor3D(Memory& memory, binistream& input,int32 userData, const GfxCallbacks& callbacks,
+        std::weak_ptr<SharedStaticModel>* slot = nullptr);
 	virtual ~RenderActor3D();
 	virtual void Render(RenderCamera& renderCamera, const PhysicalObject& physicalObject, const Clock& currentTime);
 	virtual void SetAnimationCycle(int cycle);
@@ -225,7 +226,8 @@ private:
 class RenderActor3DAnimates : public RenderActor3D
 {
 public:
-	RenderActor3DAnimates(Memory& memory, binistream& input,int32 userData, const GfxCallbacks& callbacks);
+	RenderActor3DAnimates(Memory& memory, binistream& input,int32 userData, const GfxCallbacks& callbacks,
+        std::weak_ptr<SharedStaticModel>* slot = nullptr);
 	virtual ~RenderActor3DAnimates();
 	virtual void Render(RenderCamera& renderCamera, const PhysicalObject& physicalObject, const Clock& currentTime);
 	virtual void SetAnimationCycle(int cycle);

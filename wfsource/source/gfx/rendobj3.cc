@@ -40,6 +40,58 @@
 	#include <gfx/glpipeline/rendobj3.cc>
 
 //============================================================================
+// Decoded arrays live in the room arena. A model has one bake slot so
+// atlas/context invalidation replaces the buffer for every instance at once.
+struct SharedStaticModel
+{
+    Memory* arena;
+    const void* source;
+    int bytes;
+    int vertices, faces, materials, handles;
+    Vertex3D* vertexList;
+    TriFace* faceList;
+    Material* materialList;
+    Handle* handleList;
+    const unsigned* lightUV;
+    Primitive* primitives;
+    uint16 version;
+    StaticMeshBake* bake = nullptr;
+};
+
+struct PrivateModelData
+{
+    std::vector<Vertex3D> vertices;
+    std::vector<TriFace> faces;
+    std::vector<Material> materials;
+};
+
+StaticMeshBake*& RenderObject3D::BakeSlot()
+{
+    return _sharedModel ? _sharedModel->bake : _staticBake;
+}
+
+void RenderObject3D::DetachModel()
+{
+    if (!_sharedModel) return;
+    if (_sharedModel.use_count() == 1) {
+        // Withdraw the cache entry before editing the arena arrays in place.
+        StaticMeshDiscard();
+    } else {
+        // A write may occur long after the room arena was sealed.
+        _privateModel.reset(new PrivateModelData);
+        _privateModel->vertices.assign(_vertexList, _vertexList + _vertexCount);
+        _privateModel->faces.assign(_faceList, _faceList + _faceCount + 1);
+        _privateModel->materials.assign(_materialList, _materialList + _materialCount);
+        _vertexList = _privateModel->vertices.data();
+        _faceList = _privateModel->faces.data();
+        _materialList = _privateModel->materials.data();
+        _runtimePrimitives.assign(_primList[0], _primList[0] + ORDER_TABLES * _faceCount);
+        for (int p = 0; p < ORDER_TABLES; ++p)
+            _primList[p] = _runtimePrimitives.data() + p * _faceCount;
+    }
+    _sharedModel.reset();
+}
+
 // keeps pointers to facelist and vertexlist
 
 RenderObject3D::RenderObject3D( Memory& memory, int vertexCount,Vertex3D* vertexList, int faceCount, TriFace* faceList, Material* materialList )
@@ -84,7 +136,7 @@ RenderObject3D::RenderObject3D( Memory& memory, const RenderObject3D& obj3d )
 	_vertexCount = obj3d._vertexCount;
 	_vertexList = obj3d._vertexList;
     _lightUV = obj3d._lightUV;
-    if(!_lionRig.empty()) {
+    if(!_lionRig.empty() || obj3d._sharedModel || obj3d._privateModel) {
         _vertexList=new(memory) Vertex3D[_vertexCount];
         for(int i=0;i<_vertexCount;i++) _vertexList[i]=obj3d._vertexList[i];
         _materialList=new(memory) Material[_materialCount];
@@ -92,10 +144,12 @@ RenderObject3D::RenderObject3D( Memory& memory, const RenderObject3D& obj3d )
     }
 	_faceCount = obj3d._faceCount;
 	_faceList = obj3d._faceList;
-	if(_dfrm || _morph || _pose) {
+	if(_dfrm || _morph || _pose || obj3d._sharedModel || obj3d._privateModel) {
 		// Composed poses, DFRM and MRPH need private positions, colours and face normals.
-		_vertexList=new(memory) Vertex3D[_vertexCount];
-		for(int i=0;i<_vertexCount;i++) _vertexList[i]=obj3d._vertexList[i];
+        if (_vertexList == obj3d._vertexList) {
+            _vertexList=new(memory) Vertex3D[_vertexCount];
+            for(int i=0;i<_vertexCount;i++) _vertexList[i]=obj3d._vertexList[i];
+        }
 		_faceList=new(memory) TriFace[_faceCount+1];
 		for(int i=0;i<=_faceCount;i++) _faceList[i]=obj3d._faceList[i];
 	}
@@ -137,7 +191,8 @@ RenderObject3D::Construct( Memory& memory, int vertexCount,Vertex3D* vertexList,
 
 RenderObject3D::~RenderObject3D()
 {
-	StaticMeshDiscard();	// frees the GPU buffers and bookkeeping of a bake
+    if (!_sharedModel || _sharedModel.use_count() == 1)
+        StaticMeshDiscard();
 }
 
 //============================================================================
@@ -145,6 +200,11 @@ RenderObject3D::~RenderObject3D()
 void
 RenderObject3D::ApplyMaterials(Material* materialList )
 {
+    if (_sharedModel) {
+        const bool own = materialList == _materialList;
+        DetachModel();
+        if (own) materialList = _materialList;
+    }
 	++_staticVersion;		// primitives (colours, texture pages) are rebuilt: a bake is stale
 	_materialList = materialList;
 	for(int page=0;page<ORDER_TABLES;++page)
@@ -166,8 +226,32 @@ RenderObject3D::ApplyMaterials(Material* materialList )
 //============================================================================
 // construct to load from disk
 
-RenderObject3D::RenderObject3D(Memory& memory, binistream& input,int32 userData, const GfxCallbacks& callbacks )
+RenderObject3D::RenderObject3D(Memory& memory, binistream& input,int32 userData, const GfxCallbacks& callbacks,
+    std::weak_ptr<SharedStaticModel>* slot)
 {
+    const void* source = slot ? input.GetMemoryPtr(0) : nullptr;
+    const int bytes = input.getFilelen() - input.tellg();
+    if (slot) {
+        auto model = slot->lock();
+        if (model && model->arena == &memory && model->source == source && model->bytes == bytes) {
+            _vertexCount = model->vertices;
+            _faceCount = model->faces;
+            _materialCount = model->materials;
+            _handleCount = model->handles;
+            _vertexList = model->vertexList;
+            _faceList = model->faceList;
+            _materialList = model->materialList;
+            _handleList = model->handleList;
+            _lightUV = model->lightUV;
+            _staticVersion = model->version;
+            for (int p = 0; p < ORDER_TABLES; ++p)
+                _primList[p] = model->primitives + p * _faceCount;
+            _sharedModel = std::move(model);
+            input.GetMemoryPtr(bytes);
+            Validate();
+            return;
+        }
+    }
     IFFChunkIter meshIter(input);
 	assert(meshIter.GetChunkID().ID() == IFFTAG('M','O','D','L'));
 	// create RenderObject3D from model on disk data
@@ -509,7 +593,15 @@ RenderObject3D::RenderObject3D(Memory& memory, binistream& input,int32 userData,
 	assert(vertexCount > 0);
 	assert(faceCount > 0);
 	_materialCount = materialCount;	// captured for SetMaterialColor() range checks
-	Construct(memory,vertexCount,vertexList,faceCount,faceList, materials);
+    Construct(memory,vertexCount,vertexList,faceCount,faceList, materials);
+    // Any trailing cycle map, pose or deformer needs private mutable data.
+    if (slot && input.tellg() == input.getFilelen() && !_pose && !_morph &&
+        !_dfrm && _lionRig.empty()) {
+        _sharedModel = std::make_shared<SharedStaticModel>(SharedStaticModel{
+            &memory, source, bytes, _vertexCount, _faceCount, _materialCount, _handleCount,
+            _vertexList, _faceList, _materialList, _handleList, _lightUV, _primList[0], _staticVersion});
+        *slot = _sharedModel;
+    }
 }
 
 //============================================================================
@@ -520,6 +612,7 @@ RenderObject3D::SetMaterialColor(int idx, const Color& color)
 	if (idx < 0 || idx >= _materialCount) return;	// silently ignore out-of-range
 	if (!ValidPtr(_materialList)) return;
 	if (_materialList[idx].GetColor() == color) return;	// no-op shortcut
+    DetachModel();
 	_materialList[idx].SetColor(color);
 	// Re-bake the prim list so the next Render() picks up the new color.
 	// SetColor() already updated Material._cdColor; this re-runs InitPrimitive
@@ -536,6 +629,7 @@ void RenderObject3D::SetMaterialOpacity(int idx, float opacity)
     // primitive list every frame while a slow transition barely changes.
     opacity = static_cast<int>(opacity * 255.0f + 0.5f) / 255.0f;
     if (_materialList[idx].GetOpacity() == opacity) return;
+    DetachModel();
     _materialList[idx].SetOpacity(opacity);
     ApplyMaterials(_materialList);
 }
@@ -556,6 +650,7 @@ bool RenderObject3D::SetRuntimeGeometry(int vertices, Vertex3D* vertexList, int 
 {
  if(_pose || vertices<1||vertices>=32000||faces<1||faces>=32000||!vertexList||!faceList)return false;
  for(int i=0;i<faces;i++)if(faceList[i].v1Index<0||faceList[i].v2Index<0||faceList[i].v3Index<0||faceList[i].v1Index>=vertices||faceList[i].v2Index>=vertices||faceList[i].v3Index>=vertices||faceList[i].materialIndex!=0)return false;
+    DetachModel();
  _staticState=STATIC_RUNTIME_GEOMETRY;	// its vertices are rewritten in place each frame
  _runtimePrimitives.resize(size_t(faces)*ORDER_TABLES);
  _vertexCount=vertices;_vertexList=vertexList;_faceCount=faces;_faceList=faceList;
@@ -567,6 +662,7 @@ bool RenderObject3D::SetRuntimeGeometry(int vertices, Vertex3D* vertexList, int 
 
 void RenderObject3D::SetLionPalette(unsigned dark,unsigned light)
 {
+    DetachModel();
     for(int i=0;i<_materialCount;i++) if(_materialList[i].GetMaterialFlags() & Material::TEXTURE_PALETTE)
         _materialList[i].SetTexturePalette(dark,light);
 }
