@@ -28,7 +28,22 @@ The coordinator returned complete runs 1 and 2 from J‑9d727e4814b9. It reached
 
 ### Streamed meshes
 
-The launch-only static mesh flag is the only renderer setting that differs between the teapot packages. The packed level and runtime libraries match. The streamed runs and third static run are awaiting evidence.
+The launch-only static mesh flag is the only renderer setting that differs between the teapot packages. The packed level and runtime libraries match. All three [streamed launches](streaming.csv) held the draw count at 18 with 19,168 triangles and zero static draws.
+
+| Window | Engine FPS | Median | P05 | Presented FPS | CPU scanlines | GPU scanlines | GPU coverage |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 1 Flat | 28.82 | 28.77 | 27.93 | 28.77 | 1842.5 | 344.1 | 98.62% |
+| 2 Phong | 28.54 | 28.54 | 27.72 | 28.54 | 1943.8 | 340.2 | 98.60% |
+| 3 Flat | 28.80 | 28.75 | 28.46 | 28.80 | 1845.1 | 343.8 | 98.62% |
+| 4 Cel | 28.73 | 28.77 | 28.10 | 28.73 | 1938.5 | 335.8 | 98.61% |
+| 5 Flat | 28.87 | 28.93 | 28.05 | 28.89 | 1843.8 | 344.8 | 98.62% |
+
+12,802 valid GPU samples in 12,982 frames (98.61%)
+78 of 90 intervals with presentation coverage
+
+Compared with their neighbouring Flat controls, Phong reduced FPS by 0.96% and Cel by 0.38%. Their main-thread CPU costs rose by 5.42% and 5.10% respectively. Measured GPU spans fell by 1.10% and 2.47%. Use static meshes where possible to avoid the higher streaming CPU cost.
+
+Coordinator jobs J‑89b18bd12961, J‑7dd2b2c0cb1c and J‑3b91772282eb finished after the service restart and Cast1 pairing renewal.
 
 ## Sea Stars
 
