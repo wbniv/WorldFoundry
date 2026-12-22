@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/2631606f2) | Plan shared Phong and cel shading, Baseline teapot rows and Watercolor lighting trials |
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/ff82116fc) | Index the Under the Beech village plan and desktop preview |
 | [2026-12-21](https://github.com/wbniv/WorldFoundry/commit/1ce82e674) | Author Crabs runtime placement with Blender volumes or scripted bounds |
 | [2026-12-21](https://github.com/wbniv/WorldFoundry/commit/ec6ce7656) | Show illustrated About pages for 24 Clocks and 14 Aquarium levels |
@@ -172,6 +173,10 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+2631606f2	author	Will Norris
+2631606f2	added	1
+2631606f2	deleted	0
+2631606f2	files	1
 ff82116fc	author	Will Norris
 ff82116fc	added	1
 ff82116fc	deleted	0

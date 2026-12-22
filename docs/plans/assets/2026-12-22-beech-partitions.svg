@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" width="1000" height="500" role="img" aria-labelledby="title desc">
+  <title id="title">Under the Beech ground partitions viewed from above</title>
+  <desc id="desc">Both grids span 600 by 400 metres. Three large uniform cells used full lighting in the desktop replay. The four adaptive cells that used it were each only ten metres square. The dot is the lantern.</desc>
+  <rect width="1000" height="500" rx="16" fill="#10202e"/>
+  <g font-family="system-ui, sans-serif" fill="#f2f7fc">
+    <g font-size="23" font-weight="650">
+      <text x="30" y="43">Uniform 4 × 4</text>
+      <text x="520" y="43">Adaptive 4 × 4</text>
+    </g>
+    <g font-size="17" fill="#b6d1df">
+      <text x="30" y="73">150 × 100 m per cell</text>
+      <text x="520" y="73">10 × 10 m near the lantern</text>
+    </g>
+    <!-- Both maps use a scale of 0.75 SVG units per metre. North is +Y in this drawing. -->
+    <g transform="translate(255 247) scale(.75 -.75)">
+      <rect x="-300" y="-200" width="600" height="400" fill="#2c5065"/>
+      <path d="M-150 -100H150V100H0V0H-150Z" fill="#ffbf69"/>
+      <path d="M-150 -200V200M0 -200V200M150 -200V200M-300 -100H300M-300 0H300M-300 100H300" fill="none" stroke="#10202e" stroke-width="2"/>
+      <circle cx="6.4" cy="-2.92" r="6" stroke="#10202e" stroke-width="2" fill="white"/>
+    </g>
+    <g transform="translate(745 247) scale(.75 -.75)">
+      <rect x="-300" y="-200" width="600" height="400" fill="#2c5065"/>
+      <rect x="-4" y="-13" width="20" height="20" fill="#ffbf69"/>
+      <path d="M-4 -200V200M6 -200V200M16 -200V200M-300 -13H300M-300 -3H300M-300 7H300" fill="none" stroke="#10202e" stroke-width="2"/>
+      <circle cx="6.4" cy="-2.92" r="3" stroke="#10202e" stroke-width="1.5" fill="white"/>
+    </g>
+    <g font-size="18" fill="#ffcf8e" font-weight="600">
+      <text x="30" y="429">949,413 full lighting samples</text>
+      <text x="520" y="429">40,739 full lighting samples</text>
+    </g>
+    <g font-size="16">
+      <rect x="30" y="459" width="16" height="16" fill="#ffbf69"/>
+      <text x="56" y="473">Full lighting</text>
+      <rect x="193" y="459" width="16" height="16" fill="#2c5065"/>
+      <text x="219" y="473">Skip local lights</text>
+      <circle cx="405" cy="467" r="6" fill="white"/>
+      <text x="423" y="473">Lantern</text>
+      <text x="970" y="473" text-anchor="end" fill="#b6d1df">Desktop GL · Frame 93 · 600 × 400 m</text>
+    </g>
+  </g>
+</svg>
