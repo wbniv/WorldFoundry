@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="410" viewBox="0 0 1100 410" role="img" aria-label="Side view. A virtual camera below the water sees the same tree as the reflection in the real camera. Below-water geometry is excluded.">
+<rect width="1100" height="410" rx="12" fill="#ecdfc9"/>
+<path d="M0 208H1100V398Q1100 410 1088 410H12Q0 410 0 398Z" fill="#28474b"/>
+<path d="M735 208L839 167L926 176L1100 118V234L893 220L788 241Z" fill="#6c573c"/>
+<path d="M866 169V53" stroke="#4b3119" stroke-width="14"/>
+<path d="M866 24L794 142H941Z M1010 6L937 120H1079Z" fill="#365043"/>
+<path d="M1010 144V115" stroke="#4b3119" stroke-width="10"/>
+<path d="M155 78L468 208L849 50" stroke="#aa5525" stroke-width="4" fill="none"/>
+<path d="M155 338L468 208" stroke="#ffd591" stroke-width="4" stroke-dasharray="10 8"/>
+<g fill="#233c3a"><path d="M104 60H150V69L170 60V96L150 87V96H104Z"/><circle cx="849" cy="50" r="7" fill="#fce0a6"/></g>
+<path d="M104 320H150V329L170 320V356L150 347V356H104Z" fill="#ffd591"/>
+<path d="M0 208H746" stroke="#fff" stroke-width="3"/><circle cx="468" cy="208" r="8" fill="#ffd591" stroke="#182426"/>
+<g font-family="system-ui,sans-serif" font-size="21" fill="#233c3a">
+<text x="52" y="45">Primary view</text><text x="380" y="65" font-size="25" font-weight="bold">One tree, two views</text>
+<text x="38" y="188">Water plane · Z = 0</text>
+<g fill="#f7eddd"><text x="47" y="390">Mirrored camera</text><text x="468" y="258" fill="#ffd591">Ripple shifts the lookup here</text>
+<text x="468" y="315">1   Reflect the camera and clip the world.</text><text x="468" y="346">2   Render the shore without the pond.</text><text x="468" y="377">3   Sample that view on the water surface.</text></g></g></svg>

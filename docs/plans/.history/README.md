@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/f7669f68d) | Index the Signal Cathedral native screensaver plan |
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/cf0fa1483) | Cull and batch static meshes and default Chromecast Auto scenes to 800 × 450 |
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/81da14752) | Plan build-time static mesh partitioning for local lighting |
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/2631606f2) | Plan shared Phong and cel shading, Baseline teapot rows and Watercolor lighting trials |
@@ -175,6 +176,10 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+f7669f68d	author	Will Norris
+f7669f68d	added	1
+f7669f68d	deleted	0
+f7669f68d	files	1
 cf0fa1483	author	Will Norris
 cf0fa1483	added	2
 cf0fa1483	deleted	0
