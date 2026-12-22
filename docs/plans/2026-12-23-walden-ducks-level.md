@@ -121,6 +121,22 @@ stateDiagram-v2
 
 The brood's day. A block change happens with the brood inside the rushes or at a shared point of two routes, so nobody teleports in view.
 
+## Settled while building the timeline
+
+Phase 2 had to make these readings of the rules above. They are in `timeline.py` and its tests.
+
+| Rule | Reading | Why |
+|---|---|---|
+| Fast day: "a whole day passes in four minutes" | The four minutes are not shared evenly. From 21:00 the six blocks get 7, 51, 15, 7, 99 and 61 seconds. Night and the midday rest pass in 7 seconds each. | At an even rate the crossing would get 30 seconds, and its loop takes 69.5 seconds at 0.5 m/s. |
+| The whistle in Fast day | The loop is phased so the fast clock's 16:00 falls on wall-clock minute 0 and every fourth minute after. The two whistles are one. | Two whistles seconds apart would look like a fault. |
+| The dash | The schedule stands still during the dash and resumes over its last 2 seconds. Dashes shorten near the east edge. | Dash plus cruise would break the 0.7 m/s ceiling, and nobody may leave the room. |
+| Dawn, Day, Dusk, Night | Each is a 240-second loop of one block. Day is the 16:00 crossing. | At noon the brood is hidden in the rushes. |
+| Spring | The hen keeps the brood's schedule, alone. | — |
+| Autumn | The merganser keeps its own water and schedule. The others raft. | — |
+| Heading "by `atan2`" | Precomputed into the route tables. | Nothing to compute at run time. |
+
+**Known limits of the timeline.** Ducklings 10 and 11 pass within 5 cm of each other while fanning out. In Local, the wood ducks jump at the midnights when autumn starts and ends. In Fast day with 12 ducklings, the last few are still swimming 4 seconds into the 7-second hidden blocks.
+
 ## Settings
 
 A `waldenduckssettings` object, the pre-approved kind of engine addition. Defaults live in its `.oas` so Reset and launch agree.
@@ -177,7 +193,7 @@ The loading picture is a drawing of the brood in file from the poster's art, nev
 |---|---|---|---|
 | 0 | ~~Engine check of the four models~~ Done 2026‑12‑23: export, colours, headings and captures pass, see the [models plan](2026-12-23-walden-duck-models.md) | T4 | — |
 | 1 | Duckling model, bigger atlas, triangle-area check, level scale | T3 | Phase 0, same files |
-| 2 | `timeline.py` and its tests | T3 | Nothing. Starts now |
+| 2 | ~~`timeline.py` and its tests~~ Done 2026‑12‑23: 66 tests | T3 | — |
 | 3 | Cove, export, director Forth, settings object, VM check, desktop run | T4 | Phases 0 to 2 |
 | 4 | Clocks pack, APK | T3 | Phase 3 |
 | 5 | Install and show on cast1, measure, restore the TV | Me | Phase 4 |

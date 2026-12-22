@@ -2,18 +2,22 @@
 """Draw the plan's mockup: the cove from above with every route, and the day's schedule. Writes cove.html."""
 
 from pathlib import Path
+import sys
 
 INK, PAPER, SEA, RUST, AMBER, MUTED = "#122f37", "#fffaf0", "#00786f", "#bd4024", "#a85f00", "#40595a"
 K = 38  # px per metre
 OX, OY = 80 + 12 * K, 96 + 8 * K  # the cove's centre on the page
 
 # Routes in life metres: x east, y north. The camera stands to the south.
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "wflevels/walden_ducks"))
+import timeline  # noqa: E402  the one copy of the routes
+
 ROUTES = {
-    "Brood · shore feed": ("#4a372b", [(-1, 4.2), (3, 3.8), (6.5, 3.4), (8.5, 1.2), (5, 0.8), (1, 1.6), (-4, 2.6), (-3.2, 4.3)]),
-    "Brood · crossing": ("#bd4024", [(-2, 4.2), (-6, 0), (-3, -3.2), (2, -3.8), (7.5, -2.2), (9.5, 1.5), (5.5, 3.6), (0.5, 4.3)]),
-    "Wood ducks · under the bank": ("#1f5a48", [(-9.6, 4), (-7.8, 1), (-8.8, -2.4), (-9.8, -5), (-10.2, -1), (-10.2, 2.6)]),
-    "Merganser · deep water": ("#17382e", [(3.5, -5.2), (7, -4.4), (10, -5.4), (8, -6.9), (5, -6.6)]),
-    "Autumn raft · mid-pond": ("#a85f00", [(-2, -1.2), (1.5, -0.4), (3, -2), (0, -2.8), (-2.6, -2)]),
+    "Brood · shore feed": ("#4a372b", timeline.ROUTES["feed"]),
+    "Brood · crossing": ("#bd4024", timeline.ROUTES["crossing"]),
+    "Wood ducks · under the bank": ("#1f5a48", timeline.ROUTES["bank"]),
+    "Merganser · deep water": ("#17382e", timeline.ROUTES["deep"]),
+    "Autumn raft · mid-pond": ("#a85f00", timeline.ROUTES["raft"]),
 }
 DAY = [  # start hour, end hour, brood, wood ducks, merganser (spring and autumn)
     (0, 4.5, "roost", "roost", "raft asleep"),
