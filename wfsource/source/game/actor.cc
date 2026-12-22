@@ -550,11 +550,7 @@ Actor::BindAssets(Memory& memory)
         if (const auto* mesh = _renderActor->GetRenderObject()) {
             for (int i=0;i<mesh->GetMaterialCount();++i)
                 if (mesh->GetMaterial(i).Shader().code == wfshader::EMIS) theLevel->RegisterEmission();
-            if (theLevel->HasSceneLighting()) {
-                _emissionScale = GetMeshBlockPtr()->GetEmissionscale().AsFloat();
-                _receiveLocal = GetMeshBlockPtr()->Receivelocallight != 0;
-                _renderActor->SetLocalLighting(_emissionScale,_receiveLocal);
-            }
+            _renderActor->SetLocalLighting(_emissionScale, _receiveLocal);
         }
     }
 
@@ -758,6 +754,13 @@ Actor::Actor( const SObjectStartupData* startupData ) :
 		_scaleY = (oadY == Scalar::zero) ? Scalar::one : oadY;
 		_scaleZ = (oadZ == Scalar::zero) ? Scalar::one : oadZ;
 	}
+
+    // Graphics assets may be evicted while this actor and its mailbox values live on.
+    const auto* meshDefaults = GetMeshBlockPtr();
+    if (meshDefaults->ModelType == MODEL_TYPE_MESH) {
+        _emissionScale = meshDefaults->GetEmissionscale().AsFloat();
+        _receiveLocal = meshDefaults->Receivelocallight != 0;
+    }
 
 	_lastColliderIdx     = 0;
 	_lastCollisionNormal = Vector3::zero;
@@ -1648,7 +1651,8 @@ Actor::WriteSystemMailbox( int boxnum, Scalar value )
     case EMAILBOX_RECEIVE_LOCAL_LIGHT:
         if (boxnum == EMAILBOX_EMISSION_SCALE) _emissionScale = std::clamp(value.AsFloat(),0.f,16.f);
         else _receiveLocal = value.AsBool();
-        if (ValidPtr(_renderActor)) _renderActor->SetLocalLighting(_emissionScale,_receiveLocal);
+        if (_renderActor && _renderActor != &NULLRenderActor)
+            _renderActor->SetLocalLighting(_emissionScale, _receiveLocal);
         break;
     case EMAILBOX_MATERIAL_OPACITY:
         if (ValidPtr(_renderActor)) _renderActor->SetMaterialOpacity(0, value.AsFloat());

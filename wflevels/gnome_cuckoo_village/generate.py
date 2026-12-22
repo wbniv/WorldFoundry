@@ -227,6 +227,7 @@ def point(name, at, power, radius, parent=None):
     lamp.use_custom_distance = True
     lamp.cutoff_distance = radius
     obj = actor(name, "light", at, lamp)
+    obj["wf_Point power scale"] = 0.0
     if parent:
         obj.parent = parent
     return obj
@@ -242,11 +243,11 @@ position = bpy.data.objects["Flame1"].location.copy()
 position.y -= 1.1
 position.z += 0.45
 position.z += 0.48
-fire = point("FireLight", position, 2.8, 5)
-fill = point("RoomLight", position + Vector((-2.5, -0.35, 0.4)), 0, 7)
+fire = point("FireLight", position, 2.76, 5)
+fill = point("RoomLight", position + Vector((-2.5, -0.35, 0.4)), 3, 7)
 fill.data.color = (1, 0.65, 0.34)
-point("PorchLight", (0, -3, 2.12), 0, 11)
-point("PerchLight", (-6.5, -2, 5.9), 0, 2.6)
+point("PorchLight", (0, -3, 2.12), 4, 11)
+point("PerchLight", (-6.5, -2, 5.9), 0.66, 2.6)
 bpy.context.view_layer.update()
 fields = {
     f["key"]: f["index"]
@@ -370,15 +371,15 @@ lines += (
     tick
     + performance.motion(idx, fields, bones)
     + [
-        f"764 read-mailbox 4 * INDEXOF_POINT_POWER {idx['PorchLight']} write-actor-mailbox",
-        f"764 read-mailbox .66 * INDEXOF_POINT_POWER {idx['PerchLight']} write-actor-mailbox",
-        f"1 bb-f bb@ - bb-fire * 3 * {fields['Firelight']} bb-setting * INDEXOF_POINT_POWER {idx['RoomLight']} write-actor-mailbox",
+        f"764 read-mailbox INDEXOF_POINT_POWER_SCALE {idx['PorchLight']} write-actor-mailbox",
+        f"764 read-mailbox INDEXOF_POINT_POWER_SCALE {idx['PerchLight']} write-actor-mailbox",
+        f"1 bb-f bb@ - bb-fire * {fields['Firelight']} bb-setting * INDEXOF_POINT_POWER_SCALE {idx['RoomLight']} write-actor-mailbox",
         "bb-view",
-        f"{fields['Lantern light']} bb-setting 1.5 * INDEXOF_POINT_POWER {idx['WickLight']} write-actor-mailbox",
+        f"{fields['Lantern light']} bb-setting INDEXOF_POINT_POWER_SCALE {idx['WickLight']} write-actor-mailbox",
         f"{fields['Lantern emission']} bb-setting INDEXOF_EMISSION_SCALE {idx['Lantern']} write-actor-mailbox",
-        f"{fields['Lantern light']} bb-setting 1.5 * INDEXOF_POINT_POWER {idx['TrailLight']} write-actor-mailbox",
+        f"{fields['Lantern light']} bb-setting INDEXOF_POINT_POWER_SCALE {idx['TrailLight']} write-actor-mailbox",
         f"{fields['Lantern emission']} bb-setting INDEXOF_EMISSION_SCALE {idx['TrailLantern']} write-actor-mailbox",
-        f"bb-t 1.7 * sin-rev .095 * 1.2 + bb-fire * 2.3 * {fields['Firelight']} bb-setting * INDEXOF_POINT_POWER {idx['FireLight']} write-actor-mailbox",
+        f"bb-t 1.7 * sin-rev .07916667 * 1 + bb-fire * {fields['Firelight']} bb-setting * INDEXOF_POINT_POWER_SCALE {idx['FireLight']} write-actor-mailbox",
     ]
 )
 for i in range(3):

@@ -64,6 +64,7 @@ Light::Light(const SObjectStartupData* startupData)
 	if(myOAD->lightType == POINT_LIGHT)
     {
         power = myOAD->GetPointpower().AsFloat();
+        powerScale = myOAD->GetPointpowerscale().AsFloat();
         range = myOAD->GetPointrange().AsFloat();
     }
     else if(myOAD->lightType == DIRECTIONAL_LIGHT)
@@ -109,6 +110,7 @@ Light::CanRender() const
 Scalar Light::ReadSystemMailbox(int mailbox) const
 {
     switch (mailbox) {
+    case EMAILBOX_POINT_POWER_SCALE: return Scalar::FromFloat(powerScale);
     case EMAILBOX_POINT_POWER: return Scalar::FromFloat(power);
     case EMAILBOX_POINT_RANGE: return Scalar::FromFloat(range);
     case EMAILBOX_POINT_SHADOW: return Scalar(shadow ? 1 : 0,0);
@@ -121,6 +123,7 @@ Scalar Light::ReadSystemMailbox(int mailbox) const
 
 void Light::WriteSystemMailbox(int mailbox, Scalar value)
 {
+    if (mailbox == EMAILBOX_POINT_POWER_SCALE) { powerScale = std::clamp(value.AsFloat(), 0.f, 16.f); return; }
     if (mailbox == EMAILBOX_POINT_POWER) { power = std::clamp(value.AsFloat(), 0.f, 1024.f); return; }
     if (mailbox == EMAILBOX_POINT_RANGE) { range = std::clamp(value.AsFloat(), .01f, 1024.f); return; }
     if (mailbox == EMAILBOX_POINT_SHADOW) { shadow = value.AsBool(); return; }

@@ -138,11 +138,11 @@ def spill_words(ix):
       100001 251 mc@ 210 + mc!
       251 mc@ i 260 + mc! 250 mc@ i 270 + mc!
     loop
-    16 0 do 0 INDEXOF_POINT_POWER {first} i + write-actor-mailbox loop
+    16 0 do 0 INDEXOF_POINT_POWER_SCALE {first} i + write-actor-mailbox loop
     8 0 do
       278 mc@ i 270 + mc@ - 36 / mc-sm
-      i 260 + mc@ 430 + mc@ * 536 mc@ * mc-night-factor * 3.8 *
-      INDEXOF_POINT_POWER i 260 + mc@ {first} + write-actor-mailbox
+      i 260 + mc@ 430 + mc@ * 536 mc@ * mc-night-factor *
+      INDEXOF_POINT_POWER_SCALE i 260 + mc@ {first} + write-actor-mailbox
     loop ;
     """,
     ]
@@ -370,7 +370,7 @@ def motion(ix):
             ]
         out += ["then"]
     out.append(
-        f"589 mc@ {L.TOOL + 5} mc@ * mc-night-factor * 14 * INDEXOF_POINT_POWER {ix['WickLight']} write-actor-mailbox"
+        f"589 mc@ {L.TOOL + 5} mc@ * mc-night-factor * INDEXOF_POINT_POWER_SCALE {ix['WickLight']} write-actor-mailbox"
     )
     out.append(
         f"48 0 do i 800 + mc@ if {now} 5 i 3 mc-mod + / i .15 * + sin-rev .008 * {L.FOLIAGE} mc@ * i {ix['Bell0']} + mc-wb then loop"

@@ -64,6 +64,7 @@
 #include "mailbox.hp"
 #include "actor.hp"
 #include "../../../engine/runtime_properties.hpp"
+#include "../../../engine/scene_lighting_settings.hpp"
 #include "../../../engine/runtime_editable_list.hpp"
 #include "../../../engine/runtime_edit_all.hpp"
 #include <cstdint>
@@ -136,7 +137,7 @@ class Level
 	);
 	~Level();
     void RegisterEmission() { _hasSceneLighting = true; }
-    bool HasSceneLighting() const { return _hasSceneLighting; }
+    bool HasSceneLighting() const { return _hasSceneLighting || _lightingControls.requestsPass(); }
     wfprops::Registry& Properties() { return _runtimeProperties; }
 
 	// initialization methods
@@ -242,8 +243,7 @@ private:
     std::vector<int> _pointLights;
     bool _reportedLightOverflow = false;
     void BeginSceneLighting();
-    void ReadLightingControls(const wfprops::Object& object);
-    std::map<std::string, int> _lightingControls;
+    wflighting::Settings _lightingControls;
 	bool _hasPaintControls = false;
     bool _hasHemisphereFill = false;
     bool _paintedSky = false;

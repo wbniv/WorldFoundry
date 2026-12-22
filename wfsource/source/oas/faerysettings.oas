@@ -17,27 +17,10 @@ TYPEHEADER(Faery Settings,FaerySettings)
     TYPEENTRYINT32(Water,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Ripples and falling water")
     TYPEENTRYINT32(Foliage,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Swaying bellflowers")
     PROPERTY_SHEET_FOOTER
-    PROPERTY_SHEET_HEADER(Lighting,1)
-    TYPEENTRYINT32(Bloom,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Spread visible emission")
-    TYPEENTRYINT32(Bloom intensity,,0,200,65,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Halo brightness percent")
-    TYPEENTRYINT32(Bloom radius,,0,100,65,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Blur spread percent")
-    TYPEENTRYINT32(Bloom threshold,,0,200,15,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Minimum source brightness percent")
-    TYPEENTRYINT32(Bloom softness,,0,100,50,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Soft knee percent")
-    TYPEENTRYINT32(Bloom quality,,1,4,3,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Number of blur levels")
-    TYPEENTRYINT32(Exposure,,0,200,100,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Scene exposure percent")
-    TYPEENTRYINT32(Scene bloom,,0,1,0,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Include bright unmarked surfaces")
-    TYPEENTRYINT32(Conserve energy,,0,1,0,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Redistribute source light")
-    TYPEENTRYINT32(Lantern light,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Moving direct light")
-    TYPEENTRYINT32(Lantern shadow,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Block light at the bridge")
-    TYPEENTRYINT32(Baked light,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Apply baked irradiance")
-    TYPEENTRYINT32(Reflection,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Rippled lantern reflection")
-    TYPEENTRYINT32(Emission,,0,200,100,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Source power percent")
-    TYPEENTRYINT32(Scene resolution,,0,3,0,"Auto|Full|Half|Third",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Scene resolution per axis before drawing menus and FPS")
-    TYPEENTRYINT32(Lighting view,,0,3,0,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Final or isolate emission, blur or direct light")
-    TYPEENTRYINT32(Cottage spill,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Illuminate surfaces near lit cottages")
-    TYPEENTRYINT32(Compact composite,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Combine glow before upscaling reduced resolution scenes on GL")
-    TYPEENTRYINT32(Cull distant lights,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Skip lighting calculations beyond the light range on GL")
-    PROPERTY_SHEET_FOOTER
+    @define DEFAULT_BAKED_LIGHT 1
+    @define DEFAULT_REFLECTION 1
+    @define GARDEN_LIGHTING 1
+    @include scenelighting.inc
     PROPERTY_SHEET_HEADER(Planting,1)
     TYPEENTRYINT32(Garden seed,,0,65535,121,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Garden seed")
     TYPEENTRYINT32(Plant gap,,0,2,1,"Close|Natural|Open",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Minimum spacing 10, 25 or 55 cm")

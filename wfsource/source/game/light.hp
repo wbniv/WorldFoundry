@@ -66,7 +66,8 @@ public:
 	int Type() const;
     const _Light& Settings() const { return *getOad(); }
     const Color& Tint() const { return _color; }
-    float power = 0, range = 1;
+    float EffectivePower() const { return power * powerScale; }
+    float power = 0, powerScale = 1, range = 1;
     bool shadow = true;
 
 protected:

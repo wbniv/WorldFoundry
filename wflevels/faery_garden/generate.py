@@ -294,7 +294,8 @@ actor(
         "Light blocker": "BridgeBlocker",
         "Light parent": "Tool5",
         "lightZ": -0.52,  # Wick below the handle, in the swinging prop's coordinates.
-        "Point power": 0.0,
+        "Point power": 14.0,
+        "Point power scale": 0.0,
         "Point range": 7.0,
     },
 )
@@ -307,7 +308,7 @@ for i in range(len(L.SITES)):
         lightRed=1.0,
         lightGreen=0.47,
         lightBlue=0.13,
-        **{"Point power": 0.0, "Point range": 30**0.5},
+        **{"Point power": 3.8, "Point power scale": 0.0, "Point range": 30**0.5},
     )
 
 actor(

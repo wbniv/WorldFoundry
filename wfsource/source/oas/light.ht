@@ -35,6 +35,8 @@
     int32 Lightparent;                               /* index into master object list, = OBJECT_NULL if no reference */
     int32 Lightblocker;                               /* index into master object list, = OBJECT_NULL if no reference */
     int32 Primarylight;        /* Default: 0 */
+    fixed32 Pointpowerscale;         /* Minumum: ( ((long) 0 * 65536.0)) Maximum: ( ((long) 16 * 65536.0)) */
+    Scalar GetPointpowerscale() const { return Scalar::FromFixed32(Pointpowerscale); }
 };
 /*============================================================================*/
 #endif         /* light_HT */
