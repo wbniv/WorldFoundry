@@ -335,6 +335,29 @@ runs the old host route. `task level-build-compare` builds each tank both ways a
 every output by sha256. See [the plan](plans/2026-10-16-blender-in-container.md). New level
 build scripts should use the same two-line preamble.
 
+### Rotation in WF Clocks builds
+
+For a new clock in `wflevels/clocks-menu.manifest`, make the direct build include
+the Dream rotation timer by default. Follow Færy Garden and Under the Beech.
+In the level's `build.sh`, after the container handoff, pass the default at the
+binary compilation step. Substitute the new level ID for `faery_garden`.
+
+```sh
+WF_ROTATION_TIMER="${WF_ROTATION_TIMER:-1}" bash wftools/wf_blender/build_level_binary.sh faery_garden
+```
+
+The shared compiler also builds ordinary levels and defaults to rotation off.
+With the flag enabled it injects the timer into a temporary copy of the level
+source. Keep that injection out of the authored `.lev`. An explicit
+`WF_ROTATION_TIMER=0` is useful for isolated tests, but the usual output paths
+are shared. Restore the rotating build before committing or packing.
+
+Run the direct build with the variable unset, then run
+`pytest -q tests/test_clocks_bundle.py::test_every_committed_clock_has_the_rotation_timer`
+**before** a bundle update can mask a missing default. Follow the
+[APK verification steps](howto/rebuild-aquarium-and-clocks.md#verify-clock-rotation)
+to check the shipped result.
+
 ### Adding a level to the main cd.iff
 
 Check that the generated `.lvl` byte length modulo 2048 is at most 2040 so the [sector read includes the settings table](level-design-troubleshooting.md#lvl-sector).

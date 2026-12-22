@@ -31,7 +31,8 @@ task checks that its packaged bundle and applicable roster match the build
 outputs. For multi-level Aquarium and Clocks packs, it also checks that every
 packaged level contains the rotation timer. A missing-timer error means a
 non-Dream level output was packed; rerun the corresponding update and build
-after any concurrent level builds have finished. The tasks unpack the bundled
+after any concurrent level builds have finished. For Clocks, see [Verify clock rotation](#verify-clock-rotation).
+The tasks unpack the bundled
 Jolt archive when necessary.
 
 Gradle can download dependencies on its first run. When the Android SDK and
@@ -162,3 +163,29 @@ Planted build, for example, regeneration changed the settings object's internal
 MovementClass default from 0 to its class ID. Review the
 [schema dependency diagnostic](../diagnostics/2026-12-03-schema-build-dependencies.md)
 and verify the resulting build on the target device before release.
+
+## Verify clock rotation
+
+Use the level ID from `wflevels/clocks-menu.manifest`. This example uses
+Færy Garden. Finish any direct builds first so they cannot overwrite the
+standalone during packaging.
+
+```sh
+bash scripts/clocks-levels.sh update faery_garden
+pytest -q tests/test_clocks_bundle.py::test_every_committed_clock_has_the_rotation_timer
+task build-clocks-apk
+```
+
+The targeted update enables rotation for the named clock. The test checks
+the manifest's standalones present on disk. The APK task updates the bundle
+and validates the packaged levels. To recheck the exact release file before
+submission, run the following with the path to the APK being deployed.
+
+```sh
+python3 scripts/check-screensaver-apk-assets.py clocks android/screensaver/build/outputs/apk/clocks/release/screensaver-clocks-release.apk
+```
+
+The validator checks each entry separately for the timer and compares the
+packed levels with the local standalones. A total marker count across the
+bundle can hide a missing timer in one clock. If a plain rebuild breaks the
+test again, see the [rotation FAQ](../level-design-troubleshooting.md#why-does-a-clock-play-alone-but-fail-the-rotation-check).

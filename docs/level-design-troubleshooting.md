@@ -10,6 +10,24 @@ The older level-specific investigations below retain their original context.
 
 ---
 
+## Why does a clock play alone but fail the rotation check?
+
+**Symptom.** The clock animates normally on desktop, but
+`test_every_committed_clock_has_the_rotation_timer` lists its standalone file
+or the APK validator reports `rotation timer missing from <id>`.
+
+**Cause.** The clock hands and the Dream's request to advance to another level
+are independent. A direct rebuild can overwrite the rotating standalone with
+a timer-free version, even for an art-only change. This happened to Færy
+Garden. Its direct build now enables rotation by default.
+
+**Recovery.** Finish any concurrent builds writing the same files. Follow the
+[rotation checks](howto/rebuild-aquarium-and-clocks.md#verify-clock-rotation)
+using the reported level ID. If only the APK fails, check the exact APK path
+and rebuild the bundle and APK from the verified inputs. If the direct build
+reproduces the failure, [fix its timer default](level-building.md#rotation-in-wf-clocks-builds).
+A temporary replacement in one bundle leaves the next build vulnerable.
+
 ## Coordinate systems — game, editor, and screen
 
 ### World coordinate system (WF / Jolt)
