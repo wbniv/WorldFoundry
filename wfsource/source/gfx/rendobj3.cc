@@ -53,6 +53,7 @@ struct SharedStaticModel
     Material* materialList;
     Handle* handleList;
     const unsigned* lightUV;
+    const unsigned* normals;
     Primitive* primitives;
     uint16 version;
     StaticMeshBake* bake = nullptr;
@@ -136,6 +137,7 @@ RenderObject3D::RenderObject3D( Memory& memory, const RenderObject3D& obj3d )
 	_vertexCount = obj3d._vertexCount;
 	_vertexList = obj3d._vertexList;
     _lightUV = obj3d._lightUV;
+    _normals = obj3d._normals;
     if(!_lionRig.empty() || obj3d._sharedModel || obj3d._privateModel) {
         _vertexList=new(memory) Vertex3D[_vertexCount];
         for(int i=0;i<_vertexCount;i++) _vertexList[i]=obj3d._vertexList[i];
@@ -243,6 +245,7 @@ RenderObject3D::RenderObject3D(Memory& memory, binistream& input,int32 userData,
             _materialList = model->materialList;
             _handleList = model->handleList;
             _lightUV = model->lightUV;
+            _normals = model->normals;
             _staticVersion = model->version;
             for (int p = 0; p < ORDER_TABLES; ++p)
                 _primList[p] = model->primitives + p * _faceCount;
@@ -388,6 +391,20 @@ RenderObject3D::RenderObject3D(Memory& memory, binistream& input,int32 userData,
                     poseBytes.resize(chunkIter->BytesLeft());
                     if (!poseBytes.empty()) chunkIter->ReadBytes(poseBytes.data(), int(poseBytes.size()));
                 }
+                break;
+            }
+            case IFFTAG('N','O','R','M'):
+            {
+                const size_t bytes = chunkIter->BytesLeft();
+                if (!vertexList || _normals || bytes != size_t(vertexCount)*4) {
+                    badShaderSlots = true;
+                    break;
+                }
+                auto* normals = new (memory) unsigned[vertexCount];
+                chunkIter->ReadBytes(normals,int(bytes));
+                _normals = normals;
+                for (int i=0; i<vertexCount; ++i)
+                    if (!normals[i] || normals[i] >> 30) badShaderSlots = true;
                 break;
             }
             case IFFTAG('U','V','2',' '):
@@ -545,7 +562,8 @@ RenderObject3D::RenderObject3D(Memory& memory, binistream& input,int32 userData,
                 const auto& slot = slots[i];
                 if (slot.code == wfshader::STND || (slot.code == wfshader::IMPA && !slot.strength)) continue;
                 Material& mat = materials[i];
-                if (slot.code == wfshader::EMIS || slot.code == wfshader::WATR) {
+                if (slot.code == wfshader::EMIS || slot.code == wfshader::WATR ||
+                    slot.code == wfshader::WCOL || slot.code == wfshader::WLIN || slot.code == wfshader::CELB) {
                     mat._shader.code = slot.code;
                     mat._shader.strength = slot.strength / 65536.f;
                     continue;
@@ -599,7 +617,7 @@ RenderObject3D::RenderObject3D(Memory& memory, binistream& input,int32 userData,
         !_dfrm && _lionRig.empty()) {
         _sharedModel = std::make_shared<SharedStaticModel>(SharedStaticModel{
             &memory, source, bytes, _vertexCount, _faceCount, _materialCount, _handleCount,
-            _vertexList, _faceList, _materialList, _handleList, _lightUV, _primList[0], _staticVersion});
+            _vertexList, _faceList, _materialList, _handleList, _lightUV, _normals, _primList[0], _staticVersion});
         *slot = _sharedModel;
     }
 }

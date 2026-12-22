@@ -70,10 +70,23 @@ public:
 	// Style shading (S1-S3) from the Camera object; all zero is off. The
 	// eye-to-world matrix is filled in by RenderBegin.
 	void SetStyleShading(const RBStyleShading& style);
-	void SetStyleTime(float seconds) { _style.time = seconds; }
-	// Runtime caustics strength (the SeaStarsSettings Caustics field); applied by RenderBegin.
-	float CausticStrength() const { return _style.causticStrength; }
-	void SetCausticStrength(float strength) { _style.causticStrength = strength; }
+    const RBStyleShading& StyleShading() const { return _style; }
+    void SetCel(int bands, bool afterWeb) {
+        _style.toonBands = bands < 0 ? 0 : bands > 16 ? 16 : bands;
+        _style.celAfterWeb = afterWeb;
+    }
+    void SetWatercolor(RBWatercolor controls) { if (_style.watercolorEnabled) _style.watercolor = controls; }
+    void SetStyleTime(float seconds) {
+        if (!_freezeWeb) _style.time += seconds - _lastStyleTime;
+        _lastStyleTime = seconds;
+    }
+    void SetUnderwater(const RBUnderwater& water, bool animate) {
+        const float phase = _style.time;
+        static_cast<RBUnderwater&>(_style) = water;
+        _style.time = phase;
+        _freezeWeb = !animate;
+    }
+    const RBUnderwater& AuthoredWater() const { return _authoredWater; }
 
 #if defined(DO_STEREOGRAM)
 	void SetStereogram(Scalar eyeDistance, Angle eyeAngle);
@@ -98,6 +111,9 @@ private:
 	Scalar	_fogNear;
 	Scalar	_fogFar;
 	RBStyleShading	_style;
+    RBUnderwater _authoredWater{};
+    float _lastStyleTime = 0;
+    bool _freezeWeb = false;
 
 	RendererScratchVariablesStruct*	_scratchMemory;
 #if DO_ASSERTIONS

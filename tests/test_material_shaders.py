@@ -64,7 +64,7 @@ int main() {
     renderer.SetMaterialShader(paint); // zero relief is deliberately disabled
     std::fprintf(stderr, "begin active draws\n");
     for (int frame = 0; frame < 3; ++frame) {
-        for (unsigned code : {wfshader::IMPA, wfshader::SKYI, wfshader::IMPA}) {
+        for (unsigned code : {wfshader::IMPA, wfshader::SKYI, wfshader::WCOL, wfshader::WLIN, wfshader::IMPA}) {
             paint.code = code;
             paint.strength = 1.f;
             renderer.SetMaterialShader(paint);
@@ -83,8 +83,10 @@ int main() {
         'begin active draws',
         'IMPA unavailable for this backend, using STND',
         'SKYI unavailable for this backend, using STND',
+        'WCOL unavailable for this backend, using STND',
+        'WLIN unavailable for this backend, using STND',
     ]
-    assert result.stdout.count('DrawTriangle=3 ') == 3
+    assert result.stdout.count('DrawTriangle=5 ') == 3
 
 
 def test_registry_and_default_path(monkeypatch):
@@ -144,6 +146,30 @@ def test_sky_requires_prelit_and_keeps_pigment_at_zero_relief(decoder):
     for flags, alpha in [(2, 1), (6, .6), (6 | 16, 1)]:
         with pytest.raises(ValueError):
             sh.encode([(sky, flags, 'blue.tga', alpha)], chunk, 'dome')
+
+
+def test_cel_body_leaves_other_slots_standard(decoder):
+    body = {'wf_shader': 'CELB'}
+    data = sh.encode([({}, 2, 'ink.tga', 1), (body, 2, 'fish.tga', 1)], chunk, 'fish')[8:]
+    assert read(data, 2) == [None, body]
+    assert decoder(data, 2).returncode == 0
+    bad = chunk('CELB', chunk('STRN', bytes(4)))
+    assert decoder(bad, 1).returncode != 0
+    with pytest.raises(ValueError):
+        read(bad, 1)
+
+
+def test_watercolor_slots(decoder):
+    wash, detail = {'wf_shader': 'WCOL'}, {'wf_shader': 'WLIN'}
+    data = sh.encode([(wash, 0, '', 1), ({}, 0, '', 1),
+                      (detail, 18, 'bird.tga', .5)], chunk, 'study')[8:]
+    assert read(data, 3) == [wash, None, detail]
+    assert decoder(data, 3).returncode == 0
+    for tag in ('WCOL', 'WLIN'):
+        bad = chunk(tag, chunk('STRN', bytes(4)))
+        assert decoder(bad, 1).returncode != 0
+        with pytest.raises(ValueError):
+            read(bad, 1)
 
 
 def test_emission_and_lightmap_slots(decoder):

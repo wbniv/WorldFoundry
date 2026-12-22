@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/0bd582818) | Blender exporter: textures packed in the .blend are written out |
 | [2026-12-16](https://github.com/wbniv/WorldFoundry/commit/70ec10025) | Mesh mattes are drawn after the solid world: Gompa at Dusk 21 -> 27 fps |
 | [2026-12-16](https://github.com/wbniv/WorldFoundry/commit/e124f16f8) | Baseline gets a sky: three Mesh mattes from 3 x 6 pixel textures |
 | [2026-11-22](https://github.com/wbniv/WorldFoundry/commit/f4bc6d786) | Global level settings, phase 4: the docs and the starting level say the global sheet is automatic |
@@ -13,6 +14,11 @@
 | [2026-10-06](https://github.com/wbniv/WorldFoundry/commit/ef6806c23) | Implement reusable World Foundry baseline level and verification toolkit |
 
 <!--history-meta v1
+0bd582818	author	Will Norris
+0bd582818	added	6
+0bd582818	deleted	0
+0bd582818	files	1
+0bd582818	body	A mesh holds only its texture's file name, and textile needs a file of that\nname beside it, so a level whose textures were packed in its Blender file\ncould not be built without the loose files too. The export now writes each\npacked texture its meshes use, byte for byte. It refuses, before writing\nanything, when a different file it did not write is already there, when\ntextile cannot read the format, when two textures share a name, and when one\nwas painted on since it was packed.\n\nBaseline is the worked example: its textures are packed, and the level built\nfrom baseline.blend alone is byte-identical to the committed one.\n\ninstall.sh now links every module; its fixed list had left out three that the\nexporter imports. install-blender.sh downloads with Python where there is no\ncurl, as in the Blender image.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqNpfJ8nbYox2z1KzCP
 70ec10025	author	Will Norris
 70ec10025	added	1
 70ec10025	deleted	1

@@ -716,12 +716,17 @@ Use the [Beech profiling procedure](diagnostics/under-the-beech-cast1-2026-12-22
 Turning Bloom off still leaves the emission output and final composite in an active lighting pipeline. To measure them separately on modern GL, use the [fullscreen pass comparison](diagnostics/under-the-beech-cast1-2026-12-22/method.md#fullscreen-passes) with Full scene resolution and `--frame-profile`. Its scratch settings schema adds live Lighting views 4 (color only) and 5 (direct to screen). Keep both out of regular clock settings. Direct output skips the final color correction.
 
 For presentation stalls, use `--pacing-profile` on a diagnostic build. It includes `--frame-profile` and records steady wall and thread CPU timestamps around frame setup, updates, rendering, overlays, PageFlip and the Android EGL swap. Choose this separately from `--render-profile`. The Android launcher selects pacing if both are present. Keep EGL within the PageFlip budget and distinguish time off CPU from GPU execution. See [the two-device Beech protocol](diagnostics/under-the-beech-cast1-2026-12-22/method.md#frame-pacing).
+For curved objects, test [Phong on rigid meshes](howto/shaders.md) first. If the outer rim looks polygonal, change the geometry. Compare Flat and Phong on the same mesh before reducing triangle count.
+
+[Cast1’s static teapots](plans/2026-12-22-phong.html#cast1) ran at 52.91 → 53.70 → 54.17 FPS for Flat → Phong → Flat. At spawn the change was within normal variation. Streaming used 5.43% more main-thread CPU time. Check the actual draw path with the [Cast1 profiler](../wflevels/baseline/README.md#cpu-and-gpu-profiling-on-cast1) and repeat at the closest intended camera distance.
 
 #### Mipmaps and geometry LOD are separate
 
 The global **Mipmapping** setting is on by default, but it can only use mip levels that the level's assets and backend provide. A new level does not automatically acquire mipmapped textures. List suitable minified textures in its `textile.flags` as `MIPMAP_TEXTURES=texture-a.tga,texture-b.tga`; the level build passes that list to Textile and attaches the generated mip assets. For a working example see [Gompa's flags](../wflevels/monastery_village/textile.flags). Verify the built output and the actual target backend, then compare the live setting off/on/off in one running build with the camera and other settings fixed. Show presented FPS over recorded windows, inspect near and far views and measure GPU memory separately from the level's arena.
 
-Packed atlas edges, palette changes and alpha-cutout materials need special checks. In particular, the mip-safe page path turns black key texels opaque and the modern renderer does not sample mips for alpha-cutout materials; do not put those cutouts on a mip-safe page. See [cloth and flags](howto/cuckoo-clock-village/cloth-and-flags.md) and [production mipmapping](plans/2026-12-06-production-mipmapping.md).
+On modern GL, GLES and WebGL 2, the renderer uses the uploaded mip levels only for eligible materials. Metal samples the base level. Keep indexed textures out of `MIPMAP_TEXTURES`. A palette index identifies an entry, so averaging indices can introduce unrelated colours. The shader fetches the exact base index and then reads the active palette. See [indexed textures](plans/2026-12-06-production-mipmapping.md#indexed-textures) for possible alternatives. Other opaque textures in the same level can still use mipmaps.
+
+Packed atlas edges and alpha-cutout materials need special checks. In particular, the mip-safe page path turns black key texels opaque and the modern renderer does not sample mips for alpha-cutout materials; do not put those cutouts on a mip-safe page. See [cloth and flags](howto/cuckoo-clock-village/cloth-and-flags.md) and [production mipmapping](plans/2026-12-06-production-mipmapping.md).
 
 Mipmaps reduce texture sampling cost and aliasing; they do not simplify geometry. Do not assume a level automatically has distance-based mesh LOD. Identify whether a level actually authors and switches variants, and measure its cost and visible transitions from both close and distant views before introducing them. Keep each independently tested feature on a live level setting, preserve scene defaults, and use the same camera and measurement windows for comparisons. Runtime engine changes need separate permission.
 
@@ -2216,3 +2221,21 @@ The lava lamp ([plan](plans/2026-11-26-lava-lamp.md)) replaced Codex's lava-lamp
 
 - **Morph targets.** Shape keys named `morph_<name>` (at most six, relative to the basis) export as an `MRPH` mesh chunk; an optional corner colour layer of the same name gives the target a shade. A mesh with `wf_morph` set and no such keys gets an empty chunk: a pure tint actor. A script poses it with `deform-block` kind 7 and ten cells: six weights, tint R G B, glow. The material must be prelit with a baked vertex colour layer (`wf_prelit`, `wf_baked_vertex_color`), because only prelit materials are Gouraud-shaded. Write vertex colours with `color_srgb`, not `color`, or Blender stores your shade as linear and the engine shows it brighter.
 - **Maximum surface height.** A hidden global setting (`global_settings.inc`): set `wf_Maximum surface height` on the level's settings object and an Android TV draws at most that many rows and scales up. The lava lamp sets 1080, so a 4K TV holds 60 FPS.
+
+## Level catalogue
+
+Run these commands from the repository root. The collector reads local assets without rebuilding levels. The viewer reads only the resulting JSON.
+
+```sh
+python3 scripts/level_catalogue.py build-docker/catalogue/levels.json
+python3 scripts/view_level_catalogue.py build-docker/catalogue/levels.json build-docker/catalogue/levels.html
+python3 scripts/view_level_catalogue.py build-docker/catalogue/levels.json build-docker/catalogue/levels.md
+```
+
+Open the HTML file locally. Search for a model, setting or shader, filter by manifest and select a level for its packed model table. Print the current selection to PDF from the browser. Use Markdown for a static comparison.
+
+- The collector combines manifest IDs, standalone files and recipes, level scripts and level source files. Multiple menus can refer to one ID. Diagnostic builds, development levels and screensaver variants have their own rows. Manifest membership alone does not establish a public release.
+- To include locally built variants from another checkout, add `--supplement /path/to/other/wflevels` to the first command. Local files win. Each packed record includes its origin and SHA-256. Supplementary builds may be from another revision.
+- Schema 1 contains a `levels` array. Each record has an ID, title, manifest list, optional source metadata, optional packed metrics and optional Phong review. Missing data is null. Source actor counts, atlas settings and controls may differ from an older build. Empty feature lists mean no recognised optional model chunks were found.
+- The packed model list includes vertices, triangle counts, lit and prelit faces, material slots, shader tags, rig and opacity chunks. The bend estimate joins equal positions in one material slot and counts edges with two lit faces meeting at 3° to 75°. Exclude invisible proxies, deliberate bevels and seams during review.
+- Edit [Phong review targets](plans/2026-12-22-phong/targets.json) independently of the measurements. Screensaver variants inherit base recommendations unless explicitly listed. Track decisions in the [Phase 2 checklist](plans/2026-12-22-phong-todo.md).

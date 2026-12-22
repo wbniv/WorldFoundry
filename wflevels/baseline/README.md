@@ -68,16 +68,106 @@ them afterward. The sparse default retains no diagnostic actors or textures.
 Optional motion/room-transition fixtures remain pending; wedges exercise static triangle-mesh collision; slope traversal acceptance
 remains pending.
 
-Eight Utah teapots stand in a row at `y = 10`, from 52 to 16 256 faces (33 500 in all), each
-with a face-count label board in front. They are tessellated from Martin Newell's 32-patch
-Bézier data, vendored verbatim in [data/teapotCGA.bpt](data/README.md) (source, hash and
-cross-check recorded there), by [teapot.py](teapot.py); the ladder, scale and placement are
-the `teapots` block of [baseline.json](baseline.json). They are visual-only platform actors
-with no collision. To add them to an already reviewed Blender file without regenerating it,
-run `blender --background --python wflevels/baseline/generate.py -- --add-teapots
-wflevels/baseline/baseline.blend`; it refuses if they are already there. The ladder needs
-more room memory than a bare baseline, so `room_asset_bytes` is 8 000 000. See the
-[teapot plan](../../docs/plans/2026-10-31-baseline-utah-teapots.md).
+## Flat, Phong and Cel teapots
+
+The three ground-level rows at `y = 10, 17, 24` share eight Utah teapot meshes, with 52 to 16,256 triangles
+per pot and 33,500 per row. The triangle counts stand in front of the Flat row. Each pot is
+a visual-only platform. [teapot.py](teapot.py) evaluates the [32 Bézier patches](data/README.md)
+and their analytic corner normals. The generator stores unit directions on the
+`wf_normal` corner attribute. The exporter writes a signed 10-bit component for
+each axis of each split vertex in the optional NORM stream. Actor mailbox
+`INDEXOF_PHONG` selects Flat (0), diffuse Phong (1) or Cel (2) on lit Standard materials. A mesh without
+normals retains face lighting. Use rigid meshes until deformed normals are available.
+
+In the Teapots settings, enable all three rows for comparison. Enable just one to
+see it at the front position for a matched view. Turning all three off hides the
+pots. The reviewed file already contains the new actors. When upgrading a
+reviewed single-row file with the Sky settings owner, run `prepare_assets.py`
+and then `blender --background --python wflevels/baseline/generate.py -- --add-phong wflevels/baseline/baseline.blend`.
+Keep `room_asset_bytes` at 24,000,000 for all three rows.
+
+Run `python3 wflevels/baseline/profile_phong.py /tmp/rows.csv` from the repo root
+on a desktop GL display. The script uses the debug bridge to switch just the
+front pots, keeping the labels fixed, and samples FRAMERATE for three Flat → Phong
+→ Flat cycles at 1280 × 720 in Day. Each window follows ten seconds of warmup and
+lasts thirty seconds. Use `--stream` for the streaming path or `--both` to measure
+both rows together. See the [study](../../docs/plans/2026-12-22-phong.html#phase1).
+
+### CPU and GPU profiling on Linux
+
+Run `python3 wflevels/baseline/profile_phong.py --cost --repeat 1 /tmp/static.csv`
+and then repeat with `--stream` and a different output file. Use a desktop debug
+build with the bridge enabled and a driver exposing per-client
+`drm-engine-render` in nanoseconds (tested with i915). Run the two tests sequentially.
+The ordinary FPS measurement works without those counters.
+
+After warmup each setting gets six full engine profile intervals. The CSV records
+frame counts, elapsed seconds, FPS, per-frame thread CPU for update plus rendering,
+its render subset and per-frame GPU render engine occupancy. GPU readings cover
+the whole process. The collector counts each DRM client once even when the
+process has multiple descriptors for it. The lag column records the delay between
+the reported interval boundary and the counter read. Compare draw counts and
+triangles before comparing costs.
+
+For each setting divide total frames by total seconds. Weight per-frame costs
+by the number of frames in each interval. Compare Phong with the average of the
+two Flat controls and report their spread. The summary normalizes costs to a
+60 Hz display with 1,125 scanlines. CPU and GPU can overlap. Their times cannot
+be added to predict FPS. The [first desktop measurements and raw intervals](../../docs/plans/2026-12-22-phong.html#cost)
+use one cycle per path. Repeat at least three cycles for an adoption decision.
+Compare each run with both Flat controls before interpreting small differences.
+
+### CPU and GPU profiling on Cast1
+
+Build the normal Baseline first. The diagnostic uses its exported `baseline.lev`,
+meshes and settings, with a temporary Director script in `build/phong-profile/`.
+It leaves the reviewed scene and normal package unchanged. Both temporary variants
+use `org.worldfoundry.wf_game.baseline` and the normal Baseline signing key.
+Their launcher labels identify the path. Save a normal APK for restoration.
+
+```sh
+(cd android && ./gradlew --offline :app:assembleCondoRelease)
+runtime=android/app/build/outputs/apk/condo/release/worldfoundry-condo-release.apk
+python3 wflevels/baseline/build.py --package-only --runtime "$runtime"
+python3 wflevels/baseline/profile_android.py --runtime "$runtime"
+```
+
+Use the frozen paths printed by each command. A different runtime requires
+review and `--refresh-runtime`. Check the coordinator queue, then run once
+per diagnostic APK. Each launch holds the camera at spawn in Day, shows FPS
+and switches the eight lower actors from Flat to Phong to Flat at 50-second
+intervals. The renderer’s static mesh switch is launch-only. Both APKs use
+identical game libraries and level bytes, with different `--static-mesh` flags.
+
+```sh
+task chromecast:queue
+task chromecast:profile DEVICE=chromecast-test-01 APP=baseline APK="$apk" WARMUP=10 DURATION=148 RUNS=3 ASYNC=true
+task chromecast:watch JOB="$job"
+task chromecast:evidence JOB="$job" OUT="$out"
+python3 wflevels/baseline/read_android_profile.py "$out/windows.csv" "$out"/run-*/wf.log
+```
+
+Use each run’s own log. The reader skips prior launches, the first load
+interval, transitions and two full warmup intervals per mode. It requires
+six contiguous intervals per mode, eight Phong draws or zero, and constant
+geometry counts. Engine FPS divides total frames by elapsed time. The
+coordinator’s presented-frame trace covers the whole session including
+transitions. Keep the two measurements separate.
+
+The Android GL timer runs only with frame profiling enabled and
+`GL_EXT_disjoint_timer_query` elapsed queries available. It brackets
+`Display::RenderBegin` through the backend flush in `RenderEnd`. This includes
+scene rendering and excludes swap and display scanout. It measures elapsed
+GPU time for that span, which can include idle gaps between commands.
+An eight-query ring skips frames if full. Disjoint and late results are
+discarded. Divide summed nanoseconds by **valid samples** and report
+coverage against rendered frames. Zero samples means unavailable. Main-thread
+CPU time and GPU time overlap. Convert either per-frame figure to normalized
+scanlines using the same 60 Hz, 1,125-scanline reference as desktop.
+
+After downloading evidence, restore the regular signed Baseline with
+`task chromecast:submit WORKFLOW=install DEVICE=chromecast-test-01 APP=baseline APK="$normal"`.
+Verify completion. This keeps existing app data.
 
 ## The sky
 

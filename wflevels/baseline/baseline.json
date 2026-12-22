@@ -27,10 +27,11 @@
   ],
   "camera": {
     "offset": [
-      -7,
+      -10,
       0,
-      4
+      10
     ],
+    "target": [0, 7, 0.6],
     "hither": 0.1,
     "yon": 350,
     "fov": 65
@@ -51,7 +52,13 @@
     "camera_mode": 122,
     "sky_night": 123,
     "sky_day": 124,
-    "sky_warm": 125
+    "sky_warm": 125,
+    "lower_pots": 126,
+    "upper_pots": 127,
+    "flat_label": 128,
+    "solo_label": 129,
+    "cel_pots": 130,
+    "cel_solo": 131
   },
   "presets": [
     "default",
@@ -81,6 +88,7 @@
     "spacing": 3.2,
     "first_x": -11.2,
     "row_y": 10,
+    "row_depth": 7,
     "label_y": 8.4,
     "colour": [
       0.85,

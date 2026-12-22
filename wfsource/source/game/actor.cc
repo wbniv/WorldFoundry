@@ -552,6 +552,7 @@ Actor::BindAssets(Memory& memory)
             for (int i=0;i<mesh->GetMaterialCount();++i)
                 if (mesh->GetMaterial(i).Shader().code == wfshader::EMIS) theLevel->RegisterEmission();
             _renderActor->SetLocalLighting(_emissionScale, _receiveLocal);
+            _renderActor->SetPhong(_phong);
         }
     }
 
@@ -1324,6 +1325,7 @@ Actor::ReadSystemMailbox( int boxnum ) const
             return Scalar::zero;
         }
 
+        case EMAILBOX_PHONG: return Scalar(_phong, 0);
         case EMAILBOX_EMISSION_SCALE: return Scalar::FromFloat(_emissionScale);
         case EMAILBOX_RECEIVE_LOCAL_LIGHT: return Scalar(_receiveLocal ? 1 : 0,0);
         case EMAILBOX_MATERIAL_OPACITY:
@@ -1648,6 +1650,11 @@ Actor::WriteSystemMailbox( int boxnum, Scalar value )
        }
             break;
 
+    case EMAILBOX_PHONG:
+        _phong = value.WholePart() == 2 ? 2 : int(value.AsBool());
+        if (_renderActor && _renderActor != &NULLRenderActor)
+            _renderActor->SetPhong(_phong);
+        break;
     case EMAILBOX_EMISSION_SCALE:
     case EMAILBOX_RECEIVE_LOCAL_LIGHT:
         if (boxnum == EMAILBOX_EMISSION_SCALE) _emissionScale = std::clamp(value.AsFloat(),0.f,16.f);

@@ -1,0 +1,35 @@
+#pragma once
+#include "camera.hp"
+#include "level.hp"
+#include "runtime_profile.hp"
+
+// The two actors share an OAS group. Resolve from the camera on every edit,
+// including Cancel, so percentages never compound across edits.
+template<class Settings>
+bool ApplyUnderwater(const Settings& settings)
+{
+    if (!theLevel || !theLevel->camera()) return false;
+    auto& camera = theLevel->camera()->GetRenderCamera();
+    const bool trial = settings.Diagnosticoverride != 0;
+    const bool absorb = trial ? settings.Testabsorption != 0 : settings.Waterquality > 0;
+    const bool project = trial ? settings.Testcaustics != 0 :
+                         settings.Waterquality >= 2 && settings.Caustics;
+    RBUnderwater water = camera.AuthoredWater();
+    for (float& k : water.absorb) k *= absorb ? settings.Absorption * .01f : 0.f;
+    water.causticStrength = project ? settings.Webstrength * .01f : 0.f;
+    water.causticScale = 1.f + .5f * settings.Cellsize;
+    water.waterFlags = settings.Waterquality == 3 ? RBUnderwater::PixelDistance : 0;
+    // Keep the wet program resident for live A/B changes, including Off.
+    water.waterFlags |= RBUnderwater::LiveWater;
+    if (trial) water.waterFlags |= settings.Linearfog ? RBUnderwater::ForceFog : RBUnderwater::ClearFog;
+    camera.SetUnderwater(water, settings.Animatelight != 0);
+    camera.SetCel(settings.Celbands, settings.Cellighting != 0);
+    if (wf_profile::enabled()) {
+        const bool attenuation = water.absorb[0] > 0 || water.absorb[1] > 0 || water.absorb[2] > 0;
+        fprintf(stderr, "water-profile: quality=%d diagnostic=%d fog=%d absorption=%g,%g,%g web=%g cell=%g animate=%d pixel=%d\n",
+                settings.Waterquality, trial, trial ? !!settings.Linearfog : !attenuation,
+                water.absorb[0], water.absorb[1], water.absorb[2], water.causticStrength,
+                water.causticScale, settings.Animatelight, !!(water.waterFlags & RBUnderwater::PixelDistance));
+    }
+    return true;
+}

@@ -30,6 +30,14 @@ struct RBVertex
     float r, g, b;
     float u, v;
     unsigned uv2 = 0;
+    unsigned normal = 0; // NORM, signed 10:10:10. Zero keeps the geometric face normal.
+    void ShadingNormal(float& x, float& y, float& z) const {
+        if (!normal) return;
+        auto decode = [](unsigned v) { return (int((v & 1023u) ^ 512u) - 512) / 511.f; };
+        x = decode(normal);
+        y = decode(normal >> 10);
+        z = decode(normal >> 20);
+    }
 };
 
 // Opaque, backend-owned GPU texture. The GL backend keeps a texture name in
@@ -68,21 +76,40 @@ typedef void* RBStaticMeshHandle;
 // matte pass, which disable fog, are untouched.
 // See docs/plans/2026-11-02-gulf-of-thailand-reef-tank.md "Engine proposal:
 // style shading (S1-S3)".
-struct RBStyleShading
+struct RBWatercolor {
+    float wash, granulation, edge, paper;
+    float strength(unsigned code) const {
+        return code == wfshader::WCOL ? wash : code == wfshader::WLIN ? wash * .28f : 0.f;
+    }
+};
+
+struct RBUnderwater
 {
     float absorb[3];        // S1: water absorption per world unit, per channel; 0 = off
     float causticStrength;  // S2: light added on the caustic web's lines; 0 = off
     float causticScale;     // S2: caustic cell size in world units (> 0)
     float time;             // S2: level time in seconds; animates the web
-    int   toonBands;        // S3: lighting brightness bands; 0 = off
+    // An eligible world draw may project light even when distance fog is off.
+    enum { PixelDistance = 1, ClearFog = 2, ForceFog = 4, LiveWater = 8 };
+    int waterFlags;
+    bool usesWater() const {
+        return waterFlags || absorb[0]>0 || absorb[1]>0 || absorb[2]>0 || causticStrength>0;
+    }
+};
+
+struct RBStyleShading : RBUnderwater
+{
+    int   toonBands;        // CELB directional light levels, zero selects continuous diffuse
+    bool celAfterWeb;       // true projects the web after the ramp
+    bool watercolorEnabled;
+    RBWatercolor watercolor; // Independent of the water / toon program and compatible with local lights.
     float eyeToWorld[16];   // camera's world matrix (eye space to world), GL column-major
 };
 
 inline bool
 RBStyleShadingActive(const RBStyleShading& style)
 {
-    return style.absorb[0] > 0.0f || style.absorb[1] > 0.0f || style.absorb[2] > 0.0f
-        || style.causticStrength > 0.0f || style.toonBands > 0;
+    return style.usesWater() || style.toonBands > 0;
 }
 
 // Pixel layout of the data handed to CreateTexture. Matches what PixelMap

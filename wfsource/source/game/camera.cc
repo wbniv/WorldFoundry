@@ -81,6 +81,12 @@ Camera::Camera( const SObjectStartupData* startupData ) :
 		style.causticScale = getOad()->GetCausticScale().AsFloat();
 		style.toonBands = getOad()->ToonBands;
 	}
+    if (payloadSize >= 0 && size_t(payloadSize) >= offsetof(_Camera, Watercolor) + sizeof(getOad()->Watercolor)
+        && getOad()->Watercolor)
+    {
+        style.watercolorEnabled = true;
+        style.watercolor = {1.f, .70f, .60f, .45f};
+    }
 	GetRenderCamera().SetStyleShading(style);
 
 	// Create collision box for the Camera actor, since some handlers do collision checking

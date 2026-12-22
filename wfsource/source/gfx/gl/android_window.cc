@@ -27,6 +27,7 @@
 #include <hal/phonepad/phonepad_overlay.h>
 #include <hal/android/touch_controls.h>
 #include <game/ui_font.hp>
+#include "android_gpu_timer.hp"
 #include <game/loading_events.h>
 #include <game/runtime_property_touch.h>
 #include <algorithm>
@@ -99,6 +100,7 @@ namespace
 
 bool CreateEglContext()
 {
+    gpuTimer = AndroidGpuTimer{}; // EGL destroys the old context’s query objects.
     const EGLint contextAttribs[] = {
         EGL_CONTEXT_CLIENT_VERSION, 3,
         EGL_NONE

@@ -56,7 +56,7 @@ def build(preset,blend=None):
     print('Built:',snapshot,'sha256',receipt['levelSha256'])
     return receipt
 
-def package(runtime,refresh=False):
+def package(runtime,refresh=False,*,profile_path=None):
     candidates=[Path(v) for v in [os.environ.get('ANDROID_HOME'),os.environ.get('ANDROID_SDK_ROOT')] if v]
     candidates.append(Path.home()/'android-sdk-local')
     sdk=next((p for p in candidates if (p/'build-tools/34.0.0/aapt').is_file() and (p/'platforms/android-34/android.jar').is_file()),None)
@@ -72,6 +72,11 @@ def package(runtime,refresh=False):
     assets.mkdir(parents=True,exist_ok=True);res.mkdir(parents=True,exist_ok=True)
     shutil.copyfile(OUT/'cd.iff',assets/'cd.iff')
     (assets/'wf_args.txt').write_text('--vram-width=5120\n--vram-height=2048\n--vram-slot-width=1024\n--vram-slot-height=1024\n--vram-perm-width=1024\n--vram-perm-height=1024\n')
+    if profile_path is not None:
+        if profile_path not in ('static', 'streaming'):
+            raise ValueError(profile_path)
+        with (assets/'wf_args.txt').open('a') as args:
+            args.write('--frame-profile\n--static-mesh='+str(int(profile_path=='static'))+'\n')
     with zipfile.ZipFile(frozen) as z:
         java=any(name.endswith('.dex') for name in z.namelist())
         diagnostic='assets/runtime-diagnostics.json' in z.namelist()
@@ -89,6 +94,8 @@ __ALIAS__<intent-filter><action android:name="android.intent.action.MAIN"/><cate
     manifest=manifest.replace('__HAS_CODE__','true' if java else 'false').replace('__ACTIVITY__','org.worldfoundry.wf_game.WorldFoundryActivity' if java else 'android.app.NativeActivity')
     if java:manifest=manifest.replace('__ALIAS__','</activity><activity-alias android:name="android.app.NativeActivity" android:targetActivity="org.worldfoundry.wf_game.WorldFoundryActivity" android:exported="true"><meta-data android:name="android.app.lib_name" android:value="wf_game"/>').replace('</intent-filter></activity>','</intent-filter></activity-alias>')
     else:manifest=manifest.replace('__ALIAS__','')
+    if profile_path:
+        manifest=manifest.replace('WF baseline', 'Baseline Phong '+profile_path)
     (apk/'AndroidManifest.xml').write_text(manifest)
     run(tools/'aapt','package','-f','-M',apk/'AndroidManifest.xml','-S',apk/'res','-I',sdk/'platforms/android-34/android.jar','-A',assets,'-F',OUT/'unsigned.apk')
     hashes={}

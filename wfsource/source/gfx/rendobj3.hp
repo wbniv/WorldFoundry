@@ -82,11 +82,23 @@ public:
 	// next Render() picks up the new color. No-op if idx is out of range.
 	void SetMaterialColor(int idx, const Color& color);
 	void SetMaterialOpacity(int idx, float opacity);
+    void SetPhong(int on) {
+        if (!_normals) on = 0;
+        if (_phong != on) {
+            StaticMeshDiscard();
+            _phong = on;
+        }
+    }
     float emissionScale = 1.f;
     bool receiveLocal = true;
     wfshader::Binding InstanceShader(const Material& material) const {
         auto binding = material.Shader();
         binding.receiveLocal = receiveLocal;
+        // An actor can compare the same Standard mesh with either normal-based response.
+        // Authored CELB applies only to the tagged material, never its ink or fins.
+        const bool lit = _normals && !(material.GetMaterialFlags() & Material::LIGHTING_PRELIT);
+        if (lit && _phong == 2 && binding.code == wfshader::STND) binding.code = wfshader::CELB;
+        binding.phong = lit && (binding.code == wfshader::CELB || (_phong && binding.code == wfshader::STND));
         if (binding.code == wfshader::EMIS) binding.strength *= emissionScale;
         return binding;
     }
@@ -148,6 +160,9 @@ private:
 
 	int			_vertexCount;
 	Vertex3D*	_vertexList;
+    int _phong = 0;
+    const unsigned* _normals = nullptr;
+    const unsigned* _drawNormals = nullptr;
     const unsigned* _lightUV = nullptr; // immutable UNORM16 pairs, shared by model instances
 	int			_faceCount;
 	TriFace*	_faceList;

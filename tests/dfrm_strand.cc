@@ -54,8 +54,14 @@ namespace {
 
 struct TestCallbacks : public GfxCallbacks
 {
+    // emptyTexture has zero extent and an atlas offset outside this dummy page.
     PixelMap pixelMap{PixelMap::MEMORY_VIDEO, 16, 16};
-    LookupTextureStruct LookupTexture(const char*, int32) const override { return LookupTextureStruct(emptyTexture, pixelMap); }
+    Texture texture = emptyTexture;
+    TestCallbacks() {
+        texture.u = texture.v = 0;
+        texture.w = texture.h = 16;
+    }
+    LookupTextureStruct LookupTexture(const char*, int32) const override { return LookupTextureStruct(texture, pixelMap); }
 protected:
     void _Validate() const override {}
 };

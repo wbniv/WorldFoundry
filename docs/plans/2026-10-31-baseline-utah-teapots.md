@@ -2,7 +2,7 @@
 
 **Status:** Implemented 2026‑10‑31; verification steps 1–7 pass on the desktop. Device install (step 8): the Pixel and cast1 are installed and profiled (cast1 about 53 fps with 13 % of refreshes missed; the Pixel a steady 120 fps); cast2 is unreachable and was replaced by cast1 at Will's direction. Rank **T3**. Land it **before** [the settings cleanup](2026-10-31-baseline-settings-cleanup.md): both change actor indices, and this one only appends.
 
-**22 December 2026 · Proposed shader comparison.** [Duplicate the eight-pot row for Phong and cel shading](2026-12-22-cel-and-watercolor.md#baseline). Keep the original as the flat-shaded reference. The single row described below remains the current level.
+**22 December 2026 · Current Baseline.** The [playable comparison](2026-12-22-phong.html#phase1) has eight Flat pots and eight Phong pots. [Cast1 measurements](2026-12-22-phong.html#cast1) use one row at a time. The [cel row](2026-12-22-cel-and-watercolor.md#baseline) is planned. The original single-row design follows.
 
 ## Context
 

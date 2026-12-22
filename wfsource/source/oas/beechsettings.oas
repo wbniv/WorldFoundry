@@ -30,4 +30,5 @@ TYPEHEADER(Beech Settings,BeechSettings)
 @define BEECH_WINTER_GROUND 1
 @define DEFAULT_SKIP_UNREACHABLE 1
     @include light_visibility.inc
+    @include watercolor.inc
 TYPEFOOTER

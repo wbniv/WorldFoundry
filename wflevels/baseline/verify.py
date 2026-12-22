@@ -44,8 +44,34 @@ def structural():
     check('teapots stand in one row at the configured spacing',all(abs(a-b)<1e-4 for o,i in zip(ladder,range(len(ladder))) for a,b in zip(o['position'],[cfg['first_x']+i*cfg['spacing'],cfg['row_y'],0])))
     ids=json.loads((HERE/'actor-map.json').read_text())['indices']
     sky=['SkySettings','SkyNight','SkyDay','SkyWarm'];pots=[v for k,v in ids.items() if k.startswith('Teapot')]
-    check('teapot actor ids are appended after every earlier actor',min(pots)>max(v for k,v in ids.items() if not k.startswith('Teapot') and k not in sky))
+    check('teapot actor ids are appended after every earlier actor',min(pots)>max(v for k,v in ids.items() if not k.startswith('Teapot') and k not in sky and objs[k]['collection']!='PHONG'))
     check('sky actor ids are appended after the teapots',[ids[n] for n in sky]==list(range(max(pots)+1,max(pots)+5)))
+    def grounded(obj, row):
+        return abs(obj['position'][2]) < 1e-5 and abs(obj['position'][1] - cfg['row_y'] - row * cfg['row_depth']) < 1e-5
+    upper=[objs[f'Phong_{f}'] for f in faces]
+    check('Phong pairs share one mesh per triangle count',all(
+        b['properties']['Mesh Name']==a['properties']['Mesh Name'] and b['properties']['teapot_faces']==f
+        and b['position'][0]==a['position'][0] and grounded(b,1)
+        and ids[b['name']]>ids['SkyWarm'] for a,b,f in zip(ladder,upper,faces)))
+    cel=[objs[f'Cel_{f}'] for f in faces]
+    check('Cel shares all eight meshes on the ground in the back row',all(
+        a['properties']['Mesh Name']==b['properties']['Mesh Name'] and a['position'][0]==b['position'][0]
+        and grounded(b,2) for a,b in zip(ladder,cel)))
+    check('independent row visibility',all(o['properties']['Visibility Mailbox']==c['mailboxes'][box]
+        for row,box in [(ladder,'lower_pots'),(upper,'upper_pots'),(cel,'cel_pots')] for o in row))
+    check('row labels',all(objs[k]['collection']=='PHONG' for k in ('FlatLabel','PhongLabel','SoloLabel','CelLabel','CelSoloLabel')))
+    director=objs['Director']['properties']['Script']
+    check('actor shading selects each teapot',all(f"INDEXOF_PHONG {ids[o['name']]} write-actor-mailbox" in director for o in ladder+upper+cel))
+    sys.path.insert(0,str(ROOT/'scripts'))
+    from audit_face_hand import find_models, chunks
+    models=list(find_models((ROOT/'wflevels/baseline-standalone.iff').read_bytes()))
+    counts=[]
+    for _,model in models:
+        parts={tag:model[a:b] for tag,_,a,b in chunks(model,8,8+struct.unpack_from('<I',model,4)[0])}
+        if b'NORM' in parts:
+            assert len(parts[b'NORM'])*6==len(parts[b'VRTX'])
+            counts.append(len(parts[b'FACE'])//8)
+    check('one packed normal stream per shared mesh', sorted(counts)==faces)
     check('sky layers are Mesh mattes, farthest first',all(objs[n]['schema']=='matte.oad' and objs[n]['properties']['Matte Type']=='Mesh' for n in sky[1:]) and [objs[n]['properties']['Distance'] for n in sky[1:]]==sorted((objs[n]['properties']['Distance'] for n in sky[1:]),reverse=True))
     check('Time of day is on its own BaselineSettings owner',objs['SkySettings']['schema']=='baselinesettings.oad')
     spec=json.loads((HERE/'settings-coverage.json').read_text())

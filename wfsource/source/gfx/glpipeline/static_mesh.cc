@@ -222,7 +222,7 @@ namespace
 			const RBVertex& y = b.v[k];
 			if(!SameBits(x.x, y.x) || !SameBits(x.y, y.y) || !SameBits(x.z, y.z)
 			   || !SameBits(x.r, y.r) || !SameBits(x.g, y.g) || !SameBits(x.b, y.b)
-			   || x.uv2 != y.uv2 || !SameBits(x.u, y.u) || !SameBits(x.v, y.v))
+			   || x.normal != y.normal || x.uv2 != y.uv2 || !SameBits(x.u, y.u) || !SameBits(x.v, y.v))
 				return false;
 		}
 		// Not opacity: it is not baked (a static draw takes the material's

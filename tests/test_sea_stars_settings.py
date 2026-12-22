@@ -1,4 +1,4 @@
-"""SeaStarsSettings: the type's nine fields and its registration (plan phase 0).
+"""SeaStarsSettings: the type's live fields and registration.
 
 docs/plans/2026-11-20-sea-stars-settings.md. The director tests (edit-and-check per field,
 parking) are added in the later phases; this file holds the type-shape checks.
@@ -23,8 +23,20 @@ FIELDS = {
     "Cushion stars": (0, 2, 1),
     "Speed": (0, 2, 1),
     "Glass climbing": (0, 1, 1),
-    "Caustics": (0, 1, 1),
     "Seed": (0, 2147483647, 0),
+    "Water quality": (0, 3, 2),
+    "Absorption": (0, 500, 100),
+    "Caustics": (0, 1, 1),
+    "Web strength": (0, 100, 22),
+    "Cell size": (0, 18, 8),
+    "Animate light": (0, 1, 1),
+    "Surface": (0, 2, 0),
+    "Cel bands": (0, 16, 3),
+    "Cel lighting": (0, 1, 0),
+    "Diagnostic override": (0, 1, 0),
+    "Linear fog": (0, 1, 0),
+    "Test absorption": (0, 1, 0),
+    "Test caustics": (0, 1, 0),
 }
 # The level holds the maximum population; the director parks the extras (D10).
 MAXIMUM_RESIDENTS = 4 + 5 + 4 + 2 + 2
@@ -40,7 +52,7 @@ def catalog():
     return json.loads(out)
 
 
-def test_the_nine_fields_have_the_d9_ranges_and_defaults_and_are_live():
+def test_the_fields_have_the_declared_ranges_and_defaults_and_are_live():
     fields = {f["key"]: f for f in catalog()["fields"]}
     for label, (low, high, default) in FIELDS.items():
         assert label in fields, label
@@ -53,7 +65,7 @@ def test_the_nine_fields_have_the_d9_ranges_and_defaults_and_are_live():
 GLOBAL_FIELDS = ["Show framerate", "Mipmapping"]
 
 
-def test_only_the_nine_settings_fields_and_the_global_ones_are_live():
+def test_only_the_declared_settings_fields_and_the_global_ones_are_live():
     live = {f["key"] for f in catalog()["fields"] if f["live"]}
     assert live == set(FIELDS) | set(GLOBAL_FIELDS)
 
@@ -359,12 +371,12 @@ def test_the_capabilities_asset_is_what_the_generator_makes_from_the_oad():
             "sea-stars-settings.json is stale: regenerate it with scripts/gen-settings-capabilities.py"
 
 
-def test_the_asset_offers_exactly_the_nine_fields_with_the_d9_ranges():
+def test_the_asset_offers_exactly_the_declared_fields_with_ranges():
     doc = json.loads(ASSET.read_text())
     owner = doc["objects"][0]
     assert owner["type"] == "SeaStarsSettings"
     settings = {s["key"]: s for s in owner["settings"]}
-    assert list(settings) == list(FIELDS) + GLOBAL_FIELDS + ["About"]   # the nine, Display, then About
+    assert list(settings) == list(FIELDS) + GLOBAL_FIELDS + ["About"]   # level settings, Display, then About
     for label, (low, high, default) in FIELDS.items():
         s = settings[label]
         assert not s["readonly"], label
@@ -376,7 +388,7 @@ def test_the_asset_offers_exactly_the_nine_fields_with_the_d9_ranges():
         if s["type"] == "choice":
             assert [o["id"] for o in s["options"]] == [str(i) for i in range(low, high + 1)], label
         else:
-            assert (label, s["type"], int(s["minimum"]), int(s["maximum"])) == ("Seed", "integer", low, high)
+            assert (s["type"], int(s["minimum"]), int(s["maximum"])) == ("integer", low, high), label
 
 
 def test_the_on_off_fields_are_real_checkboxes_not_off_on_choices():
@@ -477,3 +489,13 @@ def test_residents_re_pose_one_frame_in_three_and_the_player_every_frame():
     assert tick.count('dfrm-pose-curves') == len(posed) + 1                 # the player's star is the extra
     # The counter itself cycles 0, 1, 2 once per director frame.
     assert f"{controller.SC['fphase']} st@ 1 + dup 3 >= if drop 0 then {controller.SC['fphase']} st!" in tick
+
+
+def test_water_controls_display_world_units_and_keep_diagnostics_separate():
+    settings = {s["key"]: s for s in json.loads(ASSET.read_text())["objects"][0]["settings"]}
+    cells = settings["Cell size"]
+    assert [o["label"] for o in cells["options"]] == [f"{1+i/2:g}" for i in range(19)]
+    assert cells["options"][int(cells["value"])]["label"] == "5"
+    for key in ("Diagnostic override", "Linear fog", "Test absorption", "Test caustics"):
+        assert settings[key]["group"] == "Water diagnostics"
+        assert settings[key]["value"] == "false"

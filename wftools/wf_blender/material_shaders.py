@@ -2,7 +2,8 @@
 import struct
 
 SHADERS = {'STND': 'Standard', 'IMPA': 'Impasto', 'SKYI': 'Painted sky',
-           'EMIS': 'Emission', 'LMAP': 'Lightmap', 'WATR': 'Water reflection'}
+           'EMIS': 'Emission', 'LMAP': 'Lightmap', 'WATR': 'Water reflection',
+           'CELB': 'Cel bands', 'WCOL': 'Watercolor wash', 'WLIN': 'Watercolor fine line'}
 # DIFF is inherited from MATL. The remaining inputs are in wire order.
 RELIEF = 'RLF '
 CONTROLS = {'STRN': ('Strength', .60), 'GLOS': ('Gloss', .30), 'RGHN': ('Roughness', .80)}
@@ -65,9 +66,9 @@ def encode(slots, write, model):
     for i, (mat, flags, tex, opacity) in enumerate(slots):
         props = mat if mat is not None else {}
         tag = props.get('wf_shader', 'STND')
-        if tag in ('STND', 'WATR'):
+        if tag in ('STND', 'WATR', 'WCOL', 'WLIN', 'CELB'):
             encoded.append(write(tag, b''))
-            painted |= tag == 'WATR'
+            painted |= tag != 'STND'
             continue
         try:
             if tag == 'EMIS':
@@ -136,7 +137,7 @@ def decode(data, materials, model):
                 if RELIEF not in seen:
                     raise ValueError(f'missing {RELIEF!r}')
                 mat['shader'] = props
-            elif tag == 'WATR' and not body:
+            elif tag in ('WATR', 'WCOL', 'WLIN', 'CELB') and not body:
                 mat['shader'] = {'wf_shader': tag}
             elif tag != 'STND' or body:
                 raise ValueError(f'invalid shader {tag!r}')

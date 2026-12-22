@@ -71,6 +71,7 @@ inline bool Pack(Vertex& dst, const RBVertex& source, float nx, float ny, float 
 {
     uint8_t color[4];
     if (!EncodeColor(source, color)) return false;
+    source.ShadingNormal(nx, ny, nz);
     dst.x = source.x; dst.y = source.y; dst.z = source.z;
     dst.r = color[0]; dst.g = color[1]; dst.b = color[2]; dst.divisor255 = color[3];
     dst.u = source.u; dst.v = source.v;

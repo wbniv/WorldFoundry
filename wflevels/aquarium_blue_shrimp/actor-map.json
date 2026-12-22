@@ -165,8 +165,8 @@
     "type": "BlueShrimpSettings",
     "owner": 160,
     "fields": {
-      "Speed": 129,
-      "Population": 130
+      "Speed": 132,
+      "Population": 133
     },
     "speed_cell": 1890,
     "population_cell": 1891,

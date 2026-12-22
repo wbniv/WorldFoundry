@@ -1,0 +1,93 @@
+// Android GLES frame profiling. Query names belong to one EGL context.
+#pragma once
+#include <GLES2/gl2ext.h>
+#include <game/runtime_profile.hp>
+#include <cstring>
+
+namespace {
+struct AndroidGpuTimer {
+    PFNGLGETQUERYOBJECTUI64VEXTPROC result = nullptr;
+    struct Slot { GLuint id = 0; bool pending = false, valid = false; };
+    Slot slots[8]{};
+    Slot* active = nullptr;
+    bool checked = false;
+    long long window = 0;
+    GLuint64 sum = 0;
+    unsigned samples = 0, issued = 0, skipped = 0, disjoint = 0;
+
+    void initialize() {
+        checked = true;
+        GLint count = 0, bits = 0;
+        glGetIntegerv(GL_NUM_EXTENSIONS, &count);
+        for (GLint i = 0; i < count; ++i) {
+            const auto ext = reinterpret_cast<const char*>(glGetStringi(GL_EXTENSIONS, i));
+            if (ext && !std::strcmp(ext, "GL_EXT_disjoint_timer_query")) {
+                auto query = reinterpret_cast<PFNGLGETQUERYIVEXTPROC>(eglGetProcAddress("glGetQueryivEXT"));
+                if (query) query(GL_TIME_ELAPSED_EXT, GL_QUERY_COUNTER_BITS_EXT, &bits);
+                if (bits > 0) result = reinterpret_cast<PFNGLGETQUERYOBJECTUI64VEXTPROC>(
+                    eglGetProcAddress("glGetQueryObjectui64vEXT"));
+                break;
+            }
+        }
+        std::fprintf(stderr, "gpu-timer: elapsed-bits=%d enabled=%d\n", bits, int(result != nullptr));
+        if (result) for (auto& slot : slots) glGenQueries(1, &slot.id);
+    }
+
+    void begin() {
+        if (!wf_profile::enabled() || active) return;
+        if (!checked) initialize();
+        if (!result) return;
+        const auto start = std::chrono::duration_cast<std::chrono::nanoseconds>(
+            wf_profile::state().last.time_since_epoch()).count();
+        if (start != window) {
+            if (window) std::fprintf(stderr,
+                "gpu-window: start-ns=%lld samples=%u sum-ns=%llu issued=%u skipped=%u disjoint=%u\n",
+                window, samples, (unsigned long long)sum, issued, skipped, disjoint);
+            window = start;
+            samples = issued = skipped = disjoint = 0;
+            sum = 0;
+            // Never attribute a delayed sample to the next measurement.
+            for (auto& slot : slots) slot.valid = false;
+        }
+        GLuint64 batch = 0;
+        unsigned ready = 0;
+        for (auto& slot : slots) {
+            if (!slot.pending) continue;
+            GLuint available = 0;
+            glGetQueryObjectuiv(slot.id, GL_QUERY_RESULT_AVAILABLE, &available);
+            if (!available) continue;
+            slot.pending = false;
+            if (slot.valid) {
+                GLuint64 ns = 0;
+                result(slot.id, GL_QUERY_RESULT, &ns);
+                if (ns) { batch += ns; ++ready; }
+            }
+        }
+        GLint invalid = 0;
+        glGetIntegerv(GL_GPU_DISJOINT_EXT, &invalid);
+        if (invalid) {
+            ++disjoint;
+            for (auto& slot : slots) slot.valid = false;
+        } else {
+            sum += batch;
+            samples += ready;
+        }
+        for (auto& slot : slots) {
+            if (slot.pending || !slot.id) continue;
+            active = &slot;
+            glBeginQuery(GL_TIME_ELAPSED_EXT, slot.id);
+            ++issued;
+            return;
+        }
+        ++skipped; // Never wait for a busy GPU.
+    }
+
+    void end() {
+        if (!active) return;
+        glEndQuery(GL_TIME_ELAPSED_EXT);
+        active->pending = active->valid = true;
+        active = nullptr;
+    }
+};
+AndroidGpuTimer gpuTimer;
+}

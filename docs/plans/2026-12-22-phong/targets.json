@@ -1,0 +1,377 @@
+{
+  "minute_machine": {
+    "priority": "A",
+    "geometry": "Marble and bell",
+    "task": "Roll the marble past the frame. Preserve the bell lip and the stair edges."
+  },
+  "tide_harbour": {
+    "priority": "B",
+    "geometry": "Paper lanterns and krathong bowls",
+    "task": "Watch the nearest float turn. Keep the temple trim sharp and distant foliage unchanged."
+  },
+  "train_loops": {
+    "priority": "B",
+    "geometry": "Hour engine, express and station trees",
+    "task": "Inspect round boiler and wheel faces on the closest pass. Split wheel rims from caps."
+  },
+  "bamboo_tipper_pond": {
+    "priority": "A",
+    "geometry": "Bamboo grove, supports and koi",
+    "task": "Start with the stem walls. Keep nodes, cut ends and the night lamp separate."
+  },
+  "triple_axis_tourbillon": {
+    "priority": "A",
+    "geometry": "Balance wheels, outer cage and pedestal",
+    "task": "Track moving bands of light around curved rails. Mask teeth and planar ends."
+  },
+  "cuckoo_village": {
+    "priority": "B",
+    "geometry": "Tower figures and rounded case trim",
+    "task": "Use the hourly procession. Preserve the chalet joinery and dial."
+  },
+  "moon_lantern": {
+    "priority": "A",
+    "geometry": "Dial rails and lit lantern parts",
+    "task": "Follow the gold rail through a quarter turn. Exclude luminous paper and markings."
+  },
+  "metronome_forest": {
+    "priority": "B",
+    "geometry": "Plain and green pendulum assemblies",
+    "task": "Inspect the round weights in motion. Keep flat housings and night lights."
+  },
+  "lighthouse": {
+    "priority": "A",
+    "geometry": "Tower shaft and window surrounds",
+    "task": "Inspect the taper during an orbit. Retain sharp sills and irregular rocks."
+  },
+  "anamorphic_shards": {
+    "priority": "Hold",
+    "geometry": "Shard planes and overlays",
+    "task": "No qualifying bends. Smoothing would work against the intended planes."
+  },
+  "hour_tree": {
+    "priority": "A",
+    "geometry": "Trunk and branch sides",
+    "task": "Test the nearest fork. Preserve bark ridges and leaf cards."
+  },
+  "corolla_gauge": {
+    "priority": "A",
+    "geometry": "Pistil, stamens and curved petals",
+    "task": "Try the centre first. Keep a crease along each folded petal."
+  },
+  "dutch_cuckoo_village": {
+    "priority": "B",
+    "geometry": "Queue figures, flower cups and tower figures",
+    "task": "Test the closest faces and tulips. Leave gables and quays angular."
+  },
+  "mirror_haze": {
+    "priority": "B",
+    "geometry": "Instrument and three mirror rims",
+    "task": "Treat curved frames independently of the mirror planes and gauze."
+  },
+  "globe_sun_ring": {
+    "priority": "A",
+    "geometry": "Earth",
+    "task": "Check the terminator and longitude seam in rotation. The ring and its lettering are prelit."
+  },
+  "lava_lamp": {
+    "priority": "Hold",
+    "geometry": "Liquid and glass",
+    "task": "All prelit. Revisit only with a lighting design for the moving liquid."
+  },
+  "monastery_village": {
+    "priority": "A",
+    "geometry": "Prayer wheels and yak heads",
+    "task": "Start on rotating barrels. Protect engraved bands, end caps and horns."
+  },
+  "lantern_bridge": {
+    "priority": "A",
+    "geometry": "Red lanterns, willow trunks, carp and bridge arch",
+    "task": "Compare the three measured surfaces first. Protect collars, fins, arch joints and the prelit night shell."
+  },
+  "iceland_cuckoo_village": {
+    "priority": "B",
+    "geometry": "Lads 8 and 5, rounded props",
+    "task": "Inspect caps and faces on the nearest entrance. Preserve the broken ridge."
+  },
+  "mondriaan_cuckoo_village": {
+    "priority": "B",
+    "geometry": "Keepers 0, 1 and 3",
+    "task": "Try rounded heads only. Retain the rectangular architecture and painted planes."
+  },
+  "midnight_painters": {
+    "priority": "B",
+    "geometry": "Harvest groups and painters",
+    "task": "Try round produce and heads during close passes. Preserve brush strokes and angular scenery."
+  },
+  "shackleton_shift_cuckoo_village": {
+    "priority": "A",
+    "geometry": "Suit helmet, habitat shells and tool barrels",
+    "task": "Inspect visor and pressure vessels at clock approach. Preserve seals, doors and panel joints."
+  },
+  "bruegel_winter": {
+    "priority": "B",
+    "geometry": "Tree trunks and shrubs",
+    "task": "Assess the nearest winter branches. Retain intentional painted facets in the ice and banks."
+  },
+  "faery_garden": {
+    "priority": "B",
+    "geometry": "Wreath, crowns and rounded stems",
+    "task": "Separate the curved support from leaves. Check the glow with local lighting enabled."
+  },
+  "gnome_cuckoo_village": {
+    "priority": "B",
+    "geometry": "Poles, rods, rounded hats and lantern frames",
+    "task": "Inspect close dwellings in Standard first. Preserve the Watercolor look and cut wood ends."
+  },
+  "aquarium": {
+    "priority": "A",
+    "geometry": "Clownfish body and anemone tentacles",
+    "task": "Start on the visible flank. Track tentacle bends through a full cycle. Exclude the hull."
+  },
+  "aquarium_blue_shrimp": {
+    "priority": "B",
+    "geometry": "Shrimp body and rounded moss patches",
+    "task": "Keep shell segments separate. Leave thin plant sheets and hulls alone."
+  },
+  "aquarium_betta": {
+    "priority": "A",
+    "geometry": "Body",
+    "task": "Follow a turn. Preserve the thin, translucent fin boundaries."
+  },
+  "aquarium_jellyfish": {
+    "priority": "A",
+    "geometry": "Bell, full jelly and arms",
+    "task": "Inspect the contracting bell against a dark background. Keep opacity and draw order fixed."
+  },
+  "aquarium_lionfish": {
+    "priority": "B",
+    "geometry": "Lionfish torso",
+    "task": "Separate the body from stiff spines and transparent fins."
+  },
+  "aquarium_plants": {
+    "priority": "A",
+    "geometry": "Male and female seahorse bodies",
+    "task": "Check the neck and curled tail. Share the fix with Seahorse Grid."
+  },
+  "aquarium_arowana": {
+    "priority": "A",
+    "geometry": "Body and barbels",
+    "task": "Check the long flank under a moving light. Keep scale texture and fin joins."
+  },
+  "aquarium_tiger_barbs": {
+    "priority": "Hold",
+    "geometry": "Refined barb body",
+    "task": "The fish is prelit. Four qualifying tank edges do not justify a fish conversion."
+  },
+  "aquarium_thai_reef": {
+    "priority": "B",
+    "geometry": "Nudibranch, humbug and flowerpot coral",
+    "task": "Test rounded living surfaces. Exclude prelit reef walls and rock colliders."
+  },
+  "aquarium_thai_reef_anime": {
+    "priority": "B",
+    "geometry": "Humbug, boxfish and coral",
+    "task": "Use smooth normals for a cel comparison. Keep final banding under separate review."
+  },
+  "aquarium_sea_stars": {
+    "priority": "B",
+    "geometry": "Linckia and Fromia arms",
+    "task": "Follow bending arms. Keep rock facets and the sand out of the comparison."
+  },
+  "aquarium_discus": {
+    "priority": "Hold",
+    "geometry": "Discus flanks",
+    "task": "Both packed fish entries are prelit. A lighting conversion needs separate colour review."
+  },
+  "crabs": {
+    "priority": "Hold",
+    "geometry": "Blue and spider crab carapaces",
+    "task": "All prelit. A later lit shell trial must preserve the painted markings and articulated joints."
+  },
+  "seahorse_grid": {
+    "priority": "A",
+    "geometry": "Shared seahorse bodies",
+    "task": "Reuse the Planted Tank normals. Check near and distant instances and the tail pose."
+  },
+  "advent_24_buildings": {
+    "priority": "Hold",
+    "geometry": "Snow and rounded decorations",
+    "task": "Both application and screensaver are prelit. Preserve baked illumination."
+  },
+  "smb_w1_1": {
+    "priority": "B",
+    "geometry": "Goomba, green shell and pole",
+    "task": "Test rounded enemies in motion. Keep blocks and caps flat."
+  },
+  "smb_w1_2": {
+    "priority": "B",
+    "geometry": "Goomba, shells and piranha",
+    "task": "Reuse the first world treatment. Check the plant head separately."
+  },
+  "smb_w1_3": {
+    "priority": "B",
+    "geometry": "Paratroopa, Goomba and green shell",
+    "task": "Preserve wing roots and platform edges."
+  },
+  "smb_w1_4": {
+    "priority": "B",
+    "geometry": "Green shell and player",
+    "task": "Reuse shared curved parts only. Protect castle planes."
+  },
+  "snowgoons": {
+    "priority": "B",
+    "geometry": "Snowgoon and trees 02 and 03",
+    "task": "Try snowballs before foliage. Maintain the angular house."
+  },
+  "qbert_practice": {
+    "priority": "B",
+    "geometry": "Coily, Ugg, Slick and Sam",
+    "task": "Test round bodies in motion. Preserve the stepped playfield."
+  },
+  "marble-madness-3d-astra": {
+    "priority": "A",
+    "geometry": "Marble",
+    "task": "Check the rolling sphere against a fixed ramp. Keep all playfield edges."
+  },
+  "baseline": {
+    "priority": "Control",
+    "geometry": "Eight matched pairs of Utah teapots after Phase 1",
+    "task": "Phase 1 reference. Repeat after every change to shared lighting."
+  },
+  "aquarium_idle": {
+    "priority": "B",
+    "geometry": "Clownfish body",
+    "task": "Reuse visible body normals only."
+  },
+  "balcony_window": {
+    "priority": "Hold",
+    "geometry": "Wall context",
+    "task": "Exclude the player proxy. No clear curved focal surface."
+  },
+  "condo_639_640": {
+    "priority": "B",
+    "geometry": "Air conditioner drain and line sets",
+    "task": "Try cylindrical pipe sides. Preserve fittings and walls."
+  },
+  "condo_639_640_touch": {
+    "priority": "B",
+    "geometry": "Shared drain and line sets",
+    "task": "Reuse the condo pipe treatment."
+  },
+  "condo_639_640_tour": {
+    "priority": "B",
+    "geometry": "Shared drain and line sets",
+    "task": "Check close camera passes."
+  },
+  "dome": {
+    "priority": "B",
+    "geometry": "Curved band templates",
+    "task": "Keep diagram boundaries sharp."
+  },
+  "filelight": {
+    "priority": "B",
+    "geometry": "Ring and disk templates",
+    "task": "Limit smoothing to curved sidewalls."
+  },
+  "filesys": {
+    "priority": "Hold",
+    "geometry": "File and directory templates",
+    "task": "Keep boxes flat. Exclude the player proxy."
+  },
+  "marble-madness": {
+    "priority": "A",
+    "geometry": "Sphere",
+    "task": "Use the same rolling sphere test."
+  },
+  "marble-madness-2": {
+    "priority": "A",
+    "geometry": "Sphere",
+    "task": "Check against the second ramp set."
+  },
+  "mexican_cuckoo_village": {
+    "priority": "B",
+    "geometry": "Fountain",
+    "task": "Try the circular bowl. Keep the lookout angular."
+  },
+  "mm_practice": {
+    "priority": "Hold",
+    "geometry": "Ramp",
+    "task": "Flat control."
+  },
+  "mm_practice_blender": {
+    "priority": "Hold",
+    "geometry": "Ramp",
+    "task": "Flat control."
+  },
+  "mm_practice_blender_rt": {
+    "priority": "Hold",
+    "geometry": "Ramp",
+    "task": "Flat control."
+  },
+  "moon_site01": {
+    "priority": "B",
+    "geometry": "Earth, lander and lunar cruiser",
+    "task": "Start with Earth. Keep the terrain faceted."
+  },
+  "pilot_demo": {
+    "priority": "Hold",
+    "geometry": "Floor",
+    "task": "No qualifying bends."
+  },
+  "snowgoons-blender": {
+    "priority": "B",
+    "geometry": "Trees 02 and 03",
+    "task": "Compare against Snowgoons."
+  },
+  "style_flat_anime": {
+    "priority": "Hold",
+    "geometry": "Flat reef",
+    "task": "Keep the flat control."
+  },
+  "style_flat_realistic": {
+    "priority": "Hold",
+    "geometry": "Flat reef",
+    "task": "Keep the flat control."
+  },
+  "style_geom_anime": {
+    "priority": "B",
+    "geometry": "Reef shell",
+    "task": "Compare normals before cel banding."
+  },
+  "style_geom_realistic": {
+    "priority": "B",
+    "geometry": "Reef shell",
+    "task": "Check the shell under diffuse lighting."
+  },
+  "teleport_regression": {
+    "priority": "Hold",
+    "geometry": "Red balls",
+    "task": "Preserve the regression fixture."
+  },
+  "treemap": {
+    "priority": "Hold",
+    "geometry": "Box templates",
+    "task": "Preserve planar walls."
+  },
+  "unloaded_actor_regression": {
+    "priority": "Hold",
+    "geometry": "Red balls",
+    "task": "Preserve the regression fixture."
+  },
+  "wind_orchard": {
+    "priority": "B",
+    "geometry": "Dial and plinth",
+    "task": "Test curved sides without changing shared actor geometry."
+  },
+  "yak_gait_study": {
+    "priority": "B",
+    "geometry": "Caravan yak torso and legs",
+    "task": "Validate deforming normals before Gompa adoption."
+  },
+  "planted_tank_screensaver": {
+    "priority": "Hold",
+    "geometry": "Tank shell",
+    "task": "Separate older asset with no qualifying bends."
+  }
+}

@@ -120,7 +120,7 @@
     "type": "DiscusSettings",
     "owner": 50,
     "fields": {
-      "Speed": 130
+      "Speed": 133
     },
     "speed_cell": 1890
   }

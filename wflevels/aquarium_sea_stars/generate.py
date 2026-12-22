@@ -71,6 +71,10 @@ def mesh_data(mesh,kind=None):
     bm=bmesh.new();bm.from_mesh(data)
     bmesh.ops.remove_doubles(bm,verts=list(bm.verts),dist=.000001)
     bm.to_mesh(data);bm.free();data.update()
+    if mesh.name=='sea_rocks':
+        # Only the rigid outcrops have fixed shading normals.
+        normals = [x for corner in data.corner_normals for x in corner.vector]
+        data.attributes.new('wf_normal','FLOAT_VECTOR','CORNER').data.foreach_set('vector',normals)
     data.calc_loop_triangles()
     return data
 
@@ -132,6 +136,11 @@ objects=[o for o in bpy.context.scene.objects if o.get('wf_schema_path')]
 indices={o.name:i+1 for i,o in enumerate(objects)}
 player['wf_Script']=controller.player()+'\nst-tick\n'
 bpy.data.objects['Director']['wf_Script']=controller.director(indices,settings_fields) if not a.empty else f'{indices["cs_wide"]} INDEXOF_CAMSHOT write-mailbox\n'
+if not a.empty:
+    # Read live each frame independently of the slower resident settings poll.
+    bpy.data.objects['Director']['wf_Script'] += (
+        f"\nst-settings {settings_fields['Surface']} property@ if "
+        f"INDEXOF_PHONG {indices['sea_rocks']} write-actor-mailbox else drop then\n")
 triangles={n:sum(len(f)-2 for f in m.faces) for n,m in static.items()}
 assert len(static)<=cfg.STATIC_GROUPS_MAX and sum(triangles.values())<=cfg.STATIC_TRIANGLES_MAX
 (out/'actor-map.json').write_text(json.dumps(dict(level='aquarium_sea_stars',actors=indices,indices=indices,static_triangles=triangles,

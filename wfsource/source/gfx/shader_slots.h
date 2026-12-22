@@ -26,7 +26,7 @@ inline bool decode(const unsigned char* p, size_t bytes, size_t count,
         if (length > bytes-8 || length%4) return false;
         p += 8;
         bytes -= length+8;
-        if (slot.code == STND || slot.code == WATR) {
+        if (slot.code == STND || slot.code == WATR || slot.code == WCOL || slot.code == WLIN || slot.code == CELB) {
             if (length) return false;
         } else if (slot.code == EMIS) {
             if (length != 12 || word(p) != ESTR || word(p+4) != 4 || word(p+8) > 16*65536) return false;

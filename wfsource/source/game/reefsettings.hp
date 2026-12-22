@@ -9,8 +9,10 @@ public:
     virtual void update();
     virtual bool CanRender() const;
     virtual bool CanUpdate() const;
-    // The Director polls the overlay and rebuilds its layout when it changes.
-    virtual void OnPropertiesChanged(const std::uint32_t*, size_t) override {}
+    void OnPropertiesChanged(const std::uint32_t*, size_t) override;
+private:
+    bool _hasWater = false;
+    bool _waterReady = false;
 };
 Actor* OadReefSettings(const SObjectStartupData* startupData);
 #endif

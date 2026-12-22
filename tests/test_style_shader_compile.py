@@ -1,5 +1,6 @@
 """Compile and link every built-in desktop GL style variant on a real driver."""
 import ast
+import json
 import os
 import re
 import subprocess
@@ -13,6 +14,14 @@ BACKEND = ROOT / "wfsource/source/gfx/glpipeline/backend_modern.cc"
 
 def _shader(name, source):
     body = source.split(f"static const char* {name} =", 1)[1].split(";\n\n", 1)[0]
+    if '#include "../watercolor.inc"' in body:
+        shared = (BACKEND.parent.parent / "watercolor.inc").read_text().split('R"WC(')[1].split(')WC"')[0]
+        # Expand the adjacent C++ raw string just as the backend does.
+        body = body.replace('#include "../watercolor.inc"', json.dumps(shared))
+    shared = (BACKEND.parent.parent / "underwater.inc").read_text().split('R"UW(')[1].split(')UW"')[0]
+    body = body.replace('#include "../underwater.inc"', json.dumps(shared))
+    cel = (BACKEND.parent.parent / "cel.inc").read_text().split('R"CEL(')[1].split(')CEL"')[0]
+    body = body.replace('#include "../cel.inc"', json.dumps(cel))
     # Shader literals occupy their own C++ lines; ignore surrounding comments.
     return "".join(ast.literal_eval(m.group(1)) for line in body.splitlines()
                    if (m := re.match(r'^\s*("(?:[^"\\]|\\.)*")', line)))
@@ -22,7 +31,9 @@ def variants():
     opaque = "#define WF_OPAQUE 1\n"
     textured = opaque + "#define WF_TEX_MODE 1\n"
     ordinary = textured + "#define WF_NO_PALETTE 1\n"
-    return ("", "#define WF_SCENE 1\n", opaque, textured, ordinary,
+    wash = "#define WF_WATERCOLOR 1\n"
+    return ("", "#define WF_SCENE 1\n", wash, wash + "#define WF_SCENE 1\n",
+            wash + opaque, wash + textured, wash + ordinary, opaque, textured, ordinary,
             ordinary + "#define WF_IMPASTO 1\n", ordinary + "#define WF_SKYI 1\n")
 
 
@@ -85,10 +96,23 @@ int main(int argc, char** argv) {
         glReadPixels(8,8,1,1,GL_RGBA,GL_UNSIGNED_BYTE,rgba);
         // Absorption is evaluated at vertices then interpolated: vertices have
         // differing eye distances, so the centre is not exp(-k * 0.5).
-        if (!(rgba[0] > 0 && rgba[0] < 60 && rgba[1] > 200 && rgba[1] < 250 && rgba[2] > 245)) {
+        if (!(rgba[0] >= 70 && rgba[0] <= 74 && rgba[1] >= 237 && rgba[1] <= 241 && rgba[2] > 245)) {
             std::cerr << "absorption pixel " << int(rgba[0]) << ',' << int(rgba[1]) << ',' << int(rgba[2]); return 8;
         }
+        // Fine evaluates distance at pixel centre (1/16,1/16,-1/2).
+        // White through black haze resolves to 255*sqrt(exp(-k*d)).
+        auto waterPixel = [&](int flags, int expected) {
+            glUniform1i(glGetUniformLocation(p,"u_water_flags"),flags);
+            glDrawArrays(GL_TRIANGLES,0,3);
+            glReadPixels(8,8,1,1,GL_RGBA,GL_UNSIGNED_BYTE,rgba);
+            return int(rgba[0]) >= expected-2 && int(rgba[0]) <= expected+2;
+        };
+        if (!waterPixel(1,153)) return 16;
+        glUniform1f(glGetUniformLocation(p,"u_fog_end"),0.25f);
+        if (!waterPixel(5,0) || !waterPixel(3,153)) return 17;
         glUniform3f(glGetUniformLocation(p,"u_absorb"),0,0,0);
+        if (!waterPixel(0,0) || !waterPixel(2,255)) return 18;
+        // Keep fog suppressed for the isolated web check below.
         glUniform1i(glGetUniformLocation(p,"u_fog"),0);
         glUniform1i(glGetUniformLocation(p,"u_lighting"),1);
         glUniform3f(glGetUniformLocation(p,"u_ambient"),0.4f,0.4f,0.4f);
@@ -110,9 +134,59 @@ int main(int argc, char** argv) {
         if (!checkFill(0,-1,1,255)) return 12;
         glUniform1i(glGetUniformLocation(p,"u_lighting"),1);
         if (!checkFill(0,1,0,102)) return 13;
+        // Opposing X directions cancel near the centre. Only normalizing after
+        // interpolation recovers a fully illuminated Z there.
+        const float normals[] = {1,0,0, -1,0,0, 0,0,1};
+        GLuint nbo=0; glGenBuffers(1,&nbo); glBindBuffer(GL_ARRAY_BUFFER,nbo);
+        glBufferData(GL_ARRAY_BUFFER,sizeof normals,normals,GL_STATIC_DRAW);
+        glEnableVertexAttribArray(3); glVertexAttribPointer(3,3,GL_FLOAT,GL_FALSE,0,nullptr);
+        glUniform1i(glGetUniformLocation(p,"u_lighting"),2);
+        glUniform3f(glGetUniformLocation(p,"u_ambient"),0,0,0);
+        glUniform3f(glGetUniformLocation(p,"u_light_dir[0]"),0,0,1);
+        glUniform3f(glGetUniformLocation(p,"u_light_color[0]"),1,1,1);
+        if (!checkFill(0,1,0,253)) return 15;
+        glDisableVertexAttribArray(3);
+        glVertexAttrib3f(3,1,0,1);
+        const float scale[] = {2,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1};
+        glUniformMatrix4fv(glGetUniformLocation(p,"u_mv"),1,GL_FALSE,scale);
+        if (!checkFill(0,1,0,228)) return 16;
+        glUniformMatrix4fv(glGetUniformLocation(p,"u_mv"),1,GL_FALSE,identity);
+        glVertexAttrib3f(3,0,0,1);
+        glUniform3f(glGetUniformLocation(p,"u_light_color[0]"),0,0,0);
+        glUniform3f(glGetUniformLocation(p,"u_ambient"),0.4f,0.4f,0.4f);
+        glUniform1i(glGetUniformLocation(p,"u_lighting"),1);
+        GLint wash = glGetUniformLocation(p,"u_watercolor");
+        if (wash >= 0) {
+            glUniform4f(wash, 1, .7f, .6f, .45f);
+            glDrawArrays(GL_TRIANGLES,0,3);
+            glReadPixels(8,8,1,1,GL_RGBA,GL_UNSIGNED_BYTE,rgba);
+            if (rgba[0] <= 110 || rgba[3] != 255) return 14;
+            glUniform4f(wash, 0, .7f, .6f, .45f);
+            if (!checkFill(0,1,0,102)) return 15;
+        }
+        // A plain receiver keeps continuous ambient under a cel-enabled view.
         glUniform1i(glGetUniformLocation(p,"u_toon_bands"),3);
-        glDrawArrays(GL_TRIANGLES,0,3); glFinish(); glReadPixels(8,8,1,1,GL_RGBA,GL_UNSIGNED_BYTE,rgba);
-        if (!(rgba[0] >= 80 && rgba[0] <= 90)) { std::cerr << "toon pixel " << int(rgba[0]); return 9; }
+        if (!checkFill(0,1,0,102)) return 19;
+        glUniform1i(glGetUniformLocation(p,"u_lighting"),2);
+        glUniform3f(glGetUniformLocation(p,"u_ambient"),.1f,.1f,.1f);
+        glUniform3f(glGetUniformLocation(p,"u_light_color[0]"),.8f,.8f,.8f);
+        auto cel = [&](float cosine, int bands, int expected) {
+            glUniform1i(glGetUniformLocation(p,"u_toon_bands"),bands);
+            glUniform3f(glGetUniformLocation(p,"u_light_dir[0]"),0,0,cosine);
+            return checkFill(0,1,0,expected);
+        };
+        if (!cel(.20f,3,26) || !cel(.30f,3,128) || !cel(.70f,3,128) ||
+            !cel(.8f,3,230) || !cel(.2f,1,230) || !cel(.2f,0,66) ||
+            !cel(.2f,16,66) || !cel(.5f,2,128)) return 20;
+        // At 0.1 incidence a 0.2 web crosses the first three-tone threshold.
+        glUniform1i(glGetUniformLocation(p,"u_fog"),1);
+        glUniform3f(glGetUniformLocation(p,"u_caustic"),.2f,0,0);
+        if (!cel(.1f,-3,128) || !cel(.1f,3,77)) return 21;
+        glUniform3f(glGetUniformLocation(p,"u_caustic"),0,0,0);
+        glUniform1i(glGetUniformLocation(p,"u_fog"),0);
+        glUniform1i(glGetUniformLocation(p,"u_lighting"),1);
+        glUniform3f(glGetUniformLocation(p,"u_ambient"),.4f,.4f,.4f);
+        glUniform3f(glGetUniformLocation(p,"u_light_color[0]"),0,0,0);
         glUniform1i(glGetUniformLocation(p,"u_toon_bands"),0);
         glUniform1i(glGetUniformLocation(p,"u_fog"),1);
         glUniform3f(glGetUniformLocation(p,"u_caustic"),0.6f,1.0f,0);
@@ -131,7 +205,7 @@ int main(int argc, char** argv) {
             vs.write_text(prefix + defines + vertex)
             fs.write_text(prefix + defines + fragment)
             cmd = [str(binary), str(vs), str(fs)]
-            if style and not defines:
+            if style and defines in ("", "#define WF_WATERCOLOR 1\n"):
                 cmd.append("pixels")
             subprocess.run(cmd, check=True, timeout=30)
 

@@ -60,6 +60,7 @@ actor(
     eye,
     **{
         "Mobility": "Camera",
+        "Watercolor": True,
         "Moves Between Rooms": "True",
         "FoggingStartDistance": 900.0,
         "FoggingCompleteDistance": 1000.0,

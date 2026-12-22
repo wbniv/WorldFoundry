@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shared mipmaps for indexed palettes · World Foundry</title>
+<style>
+:root{--ink:#132f37;--sub:#446169;--sea:#006452;--line:#c7d4cd;--paper:#f6f5ef;--navy:#0a303b;--mint:#9de3c6}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.58 system-ui,sans-serif}
+.wrap{width:min(1080px,92%);margin:auto}a{color:var(--sea);text-underline-offset:3px}
+header{background:var(--navy);color:white;padding:2.2rem 0 1.4rem}
+nav,.line,.tools{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+nav a,header a{color:var(--mint)}nav,.kicker,th,.pill{font-size:.79rem;letter-spacing:.1em;text-transform:uppercase;font-weight:720}
+.pill{border:1px solid #e7ba72;border-radius:2em;padding:.35em 1em;color:#ffe0a1}
+h1,h2{font:normal clamp(2rem,5.4vw,4.1rem)/1.08 Georgia,serif;letter-spacing:-.035em;margin:1.4rem 0 .65rem}
+h2{font-size:clamp(1.9rem,4vw,2.85rem);margin-top:.45rem}h3{margin:.3rem 0;font-size:1.1rem}
+p{margin:.65rem 0 1rem;max-width:83ch}
+header p{font-size:1.18rem;color:#deebe8;max-width:73ch}
+.fish,.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+figure{margin:0;text-align:center;min-width:0}
+.fish img{display:block;max-width:100%;width:100%;height:clamp(100px,17vw,204px);object-fit:cover;object-position:50% 51%}
+.fish{background:linear-gradient(120deg,#164855,#18545e 55%,#164855);border-radius:14px;padding:.8rem .5rem;margin:1.3rem 0 .6rem}
+figcaption{font-size:.94rem}.note,small{font-size:.9rem;line-height:1.5;color:var(--sub)}
+header .note{color:#c1d8d8;margin:.6rem 0 .3rem;max-width:none}
+main>section{padding:2.4rem 0;border-bottom:1px solid var(--line)}
+.kicker{color:var(--sea)}.choices>div,.lab{border:1px solid var(--line);border-radius:14px;background:#fff;padding:1.3rem}
+.choices{margin-top:1.4rem}.choices p{font-size:.96rem;margin-bottom:0}
+.lab{margin:1.5rem 0 .6rem}.tools{justify-content:flex-start;gap:.6rem 1.25rem;padding-bottom:1.1rem;border-bottom:1px solid var(--line)}
+label{font-size:.96rem;font-weight:650}select{font:inherit;color:var(--ink);background:white;border:1px solid #819d98;padding:.5rem;border-radius:6px;max-width:100%}
+.compare{display:grid;grid-template-columns:220px 1fr;gap:2rem;align-items:center;margin-top:1rem}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin:.5rem auto;max-width:220px}
+.grid b{display:grid;place-items:center;aspect-ratio:1;font:600 1rem ui-monospace,monospace}
+.results>div{display:grid;grid-template-columns:4.3rem minmax(6rem,1fr) 6rem;gap:.8rem;padding:.55rem 0;align-items:center}
+.results>div+div{border-top:1px solid #e1e7e4}
+.results small{display:block}.swatch{display:block;border-radius:6px;border:1px solid #0002;height:3rem}
+.share{font-size:.95rem;text-align:right;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:.96rem;margin:1.25rem 0}
+td,th{text-align:left;vertical-align:top;padding:.8rem .7rem;border-bottom:1px solid var(--line)}
+th{background:#e3ece6;letter-spacing:.04em}td:first-child{font-weight:670}tr:last-child td{border-color:#96b4aa}
+.scroll{overflow-x:auto}code{font-size:.92em;overflow-wrap:anywhere}
+aside{border-left:4px solid var(--sea);background:#e5efe8;padding:.9rem 1.3rem;margin:1rem 0}
+li+li{margin-top:.6rem}li{padding-left:.3rem}footer{padding:2rem 0 4rem}
+:focus-visible{outline:3px solid #d89720;outline-offset:4px}
+@media(max-width:700px){.choices,.compare{grid-template-columns:1fr}.compare{gap:.6rem}.fish{gap:.2rem}.fish img{height:24vw}.fish figcaption{font-size:.75rem}.lab{padding:.8rem}.results>div{grid-template-columns:3rem 1fr 4.2rem;gap:.55rem}.share,.results small{font-size:.8rem}.tools label,.tools select{width:100%}td,th{padding:.55rem;font-size:.88rem}.scroll table{min-width:555px}}
+@media print{body{font-size:11pt}header{padding:.3rem 0}section,.lab,figure,tr{break-inside:avoid}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<nav><a href="README.md">World Foundry &nbsp; / &nbsp; Renderer plans</a><span>22 December 2026</span><span class="pill">Deferred · T4</span></nav>
+<h1>One pattern, many palettes</h1>
+<p>Give each fish its own colours while every fish shares the same indexed texture and smaller, filtered versions of it. Start with the 30 Discus and their 12 existing palettes.</p>
+<div class="fish">
+<figure><img src="../../wflevels/discus_asset/engine-wild-brown.png" alt="Wild Brown Discus from the asset review"><figcaption>Wild Brown</figcaption></figure>
+<figure><img src="../../wflevels/discus_asset/engine-amber.png" alt="Amber Discus from the asset review"><figcaption>Amber</figcaption></figure>
+<figure><img src="../../wflevels/discus_asset/engine-blue-brown.png" alt="Blue Brown Discus from the asset review"><figcaption>Blue Brown</figcaption></figure>
+</div>
+<p class="note">Three separate <a href="../../wflevels/discus_asset/README.md">asset review captures</a>. The running tank currently gives the entire school one palette.</p>
+</div></header>
+<main class="wrap">
+<section>
+<div class="kicker">01 &nbsp; / &nbsp; Decision</div>
+<h2>Keep variety cheap</h2>
+<p><strong>Revisit when a level needs several colourways on screen together, or a moving shot shows distracting shimmer on indexed artwork.</strong> Until then, keep the current renderer and level defaults. This is a design study. Engine work needs separate approval.</p>
+<div class="choices">
+<div><h3>Share the pattern</h3><p>One mesh and one indexed image per design. Add at most one shared set of lower levels. A new colourway costs a palette row. An actor choosing an existing row costs only a selector.</p></div>
+<div><h3>Choose per actor</h3><p>Today’s selector recolours all 30 fish. First test mixed palettes at full resolution. This alone could deliver the desired variety, even if the mip experiment stops.</p></div>
+<div><h3>Filter at a distance</h3><p>Store which indices cover a patch and how much each contributes. Resolve their colours through the actor’s palette when drawing. Keep the exact original index for close views.</p></div>
+</div>
+</section>
+<section id="samples">
+<div class="kicker">02 &nbsp; / &nbsp; Try the idea</div>
+<h2>What should one distant pixel remember?</h2>
+<p>A palette index is an address. Averaging addresses 2 and 8 can pick entry 5, which might have a completely unrelated colour. Instead, count how often each address occurs. Change the palette below and watch the colours change while the addresses and counts stay fixed.</p>
+<div class="lab">
+<div class="tools">
+<label>Palette &nbsp;<select id="palette"></select></label>
+<label>Source patch &nbsp;<select id="patch"><option value="0">Four distinct indices</option><option value="1">Seven distinct indices</option></select></label>
+</div>
+<div class="compare">
+<figure><div id="grid" class="grid"></div><figcaption id="where"></figcaption></figure>
+<div id="results" class="results" aria-live="polite"></div>
+</div>
+<noscript>Enable JavaScript to compare the real 4 × 4 samples. The rest of this plan works without it.</noscript>
+<p class="note">Percentages show how many source texels the retained entries cover, not visual accuracy. The reference averages all 16 resolved colours in linear light. Examples renormalize the retained counts before averaging and omit weight quantization.</p>
+</div>
+<p class="note">Browser calculation using two deliberately selected 4 × 4 patches of the <a href="../../wflevels/aquarium_discus/discus-index-rgb555.png">512 × 512 encoded image</a> and the <a href="../../wflevels/aquarium_discus/discus-palettes.json">12 lookup tables</a>. These examples illustrate information loss. The full-texture study must include fine stripes and rare high-contrast marks.</p>
+</section>
+<section>
+<div class="kicker">03 &nbsp; / &nbsp; Architecture</div>
+<h2>Two changes we can test independently</h2>
+<h3>A. Select a palette without duplicating a fish</h3>
+<p>The <a href="../../wflevels/aquarium/discus_school.py">school</a> already shares its design. <a href="../../wfsource/source/game/discussettings.cc">DiscusSettings</a> currently selects one active table. The <a href="../../engine/indexed_palette.h">palette bank</a> contains 256 RGB entries per row. <a href="../../wfsource/source/gfx/glpipeline/backend_modern.cc">Modern GL</a> uploads the selected row when its revision changes. <a href="../../wfsource/source/gfx/metal/backend_metal.mm">Metal</a> also reads one row. The two-colour remap is a separate feature.</p>
+<ol>
+<li>Keep the level setting as the default for actors that inherit it. Add an optional actor-owned row choice through the actor’s OAD and an actor mailbox for runtime changes. Validate against the loaded bank, fall back to the level selection on an invalid row and clear overrides on level exit.</li>
+<li>Upload the bank once per load or context restoration. Select a row per draw and include it in draw state, batching and replay for both static and streamed meshes. Compare alternating and grouped row order. Do not reorder transparent geometry. Track draw count and state changes.</li>
+<li>Use a deterministic mixed school. Switch one actor, switch the inherited setting and reset. Confirm only the intended fish change, without touching geometry, the index image or any mip levels. Verify alternating actors do not leak their palette into direct-colour materials or the next level.</li>
+</ol>
+<h3>B. Share lower levels across every palette</h3>
+<p>Keep level zero and its <a href="../../wflevels/aquarium/discus_palettes.py">RGB555 index encoding</a> unchanged. For each lower texel, count the original source indices in its footprint. Rank by descending count, breaking ties with the smaller index. Build every level from the original distribution so discarding rare entries at one level cannot compound at the next.</p>
+<p>Store the top one, two or four indices. Normalize retained counts, quantize weights to bytes summing to 255 with a deterministic remainder rule, and zero unused weights. Read records with exact texel fetches. Resolve each address through the actor’s row, then blend colours in linear light before material lighting. Never interpolate encoded indices or packed records.</p>
+<p>Begin with opaque Discus and one nearest sample at the closest valid mip level. Derive the footprint from UV derivatives in source texels, clamp to resident levels and test transitions while swimming. If visible steps remain, compare a blend between two resolved levels, then spatial filtering of resolved samples. Measure these extra reads separately. Respect tile borders and existing UV orientation. Keep alpha cutouts, partial coverage, dynamic index edits and unrelated materials outside this first trial.</p>
+<aside><strong>Fallback.</strong> The existing Mipmapping switch off, absent data or unsupported filtering selects the exact base index with the same actor palette. A backend without per-actor selection keeps its existing level-wide behaviour. Keep the current <a href="2026-12-06-production-mipmapping.md">direct-colour mip path</a> independent.</aside>
+</section>
+<section id="cost">
+<div class="kicker">04 &nbsp; / &nbsp; Cost model</div>
+<h2>What does another colourway cost?</h2>
+<p>All 12 existing palette rows together occupy <strong>9 KiB</strong> of RGB data before headers and GPU padding. Each additional row adds 768 bytes of source colours. Reusing a row adds no texture data. The lower-level formats below are candidates for measurement.</p>
+<div class="scroll"><table>
+<thead><tr><th>Candidate</th><th>Record per lower texel</th><th>Shared payload</th><th>Reads per point sample</th><th>Risk to inspect</th></tr></thead>
+<tbody>
+<tr><td>Base only</td><td>Original index</td><td>0 added</td><td>1 index + 1 colour</td><td>Shimmer when small</td></tr>
+<tr><td>One index</td><td>1 byte, dominant entry</td><td>84 KiB</td><td>1 record + 1 colour</td><td>Thin stripes vanish</td></tr>
+<tr><td>Two indices</td><td>4 bytes, two IDs and two weights</td><td>336 KiB</td><td>1 record + 2 colours</td><td>Rare accents disappear</td></tr>
+<tr><td>Four indices</td><td>8 bytes, four IDs and four weights</td><td>672 KiB</td><td>2 records + 4 colours</td><td>Extra dependent reads</td></tr>
+</tbody></table></div>
+<p class="note">Estimates for three lower levels at 256², 128² and 64², totalling 86,016 texels. Excludes level zero, palette storage, gutters, alignment and driver overhead. Counts assume one-byte or four-byte texture reads per record with no spatial or cross-level filtering. Check actual supported allocation formats and texture-unit limits before choosing a layout.</p>
+<p>For comparison, caching the same three levels as RGBA8 for each of 12 palettes takes <strong>3.94 MiB</strong> plus the shared base. A resolved copy for one palette can serve as a quality reference. Avoid committing to a cache that grows by an entire texture chain for every variant.</p>
+</section>
+<section id="verification">
+<div class="kicker">05 &nbsp; / &nbsp; Future experiment</div>
+<h2>Start with the cheapest useful result</h2>
+<ol>
+<li><strong>Offline first.</strong> Check that all 256 addresses, including zero, survive the cook. Test constant tiles, ties, rare marks and high-contrast palettes. Compare each candidate with an exact area average after palette lookup across every patch, mip level and all 12 palettes. Record mean, 95th-percentile and worst linear RGB error plus the worst visible crops. Confirm identical packed records after permuting palette rows.</li>
+<li><strong>Test variety alone.</strong> On desktop GL compare the current whole-school draw with a bank holding one active row, then with 12 rows spread across 30 fish. Keep mips off. Review near, middle and distant views, swimming, context loss and rapid edits. A palette switch must leave shared image bytes and geometry unchanged. If variety alone meets the level’s needs, stop here.</li>
+<li><strong>Isolate filtering.</strong> In one diagnostic build expose live school mode, row count, selected actor and row, index count, sampling mode, fixed camera and a repeatable moving pass. Keep the standard Mipmapping switch as master. Compare each candidate off → on → off against base-only with identical row assignments, seed, population, motion, camera, lighting and resolution. Preserve the normal defaults.</li>
+<li><strong>Measure real devices.</strong> Use the <a href="../device-coordinator.md">coordinator</a> for Cast1. Show FPS, warm each setting for 15 seconds and record 30 uninterrupted seconds per window. Repeat three times. Report presented FPS in five-second windows first, then CPU and valid GPU samples, draws, uploads, peak memory and frames until recolouring appears. Record APK hash and settings. Capture matched images and movement separately. Repeat on Cast2, hardware WebGL 2 and Metal before enabling those paths.</li>
+</ol>
+<aside><strong>Decision rule.</strong> Choose the smallest representation that visibly reduces shimmer in motion, preserves markings across palettes, keeps close views exact and stays within the repeated controls’ FPS variation. Reject options with palette-dependent mip storage or stalls on selection. If none qualify, retain base sampling and assess actor selection independently.</aside>
+<p>After Discus, test the <a href="2026-12-03-gompa-yak-coats.md">Gompa mixed herd</a> as a second consumer of per-actor palette choice. Confirm the prayer flags keep their assigned colours. Fur cutouts need separate coverage tests before enabling mip filtering on them.</p>
+</section>
+</main>
+<footer class="wrap"><div class="line"><a href="2026-11-23-discus-palette-selector.md">Discus palette selector</a><a href="2026-12-06-production-mipmapping.md#indexed-textures">Production mipmapping</a><a href="../level-building.md#mipmaps-and-geometry-lod-are-separate">Level authoring</a><a href="../../TODO.md#other-deferred">Deferred work</a></div></footer>
+<script id="samples-data" type="application/json">{"patches":[{"x":444,"y":308,"ids":[23,23,25,27,23,25,27,62,25,27,62,62,27,62,62,62]},{"x":164,"y":416,"ids":[62,62,62,62,62,62,106,166,105,166,143,142,117,142,142,142]}],"palettes":{"wild-brown":{"23":[141,194,170],"25":[110,179,141],"27":[75,169,128],"62":[13,127,144],"105":[12,101,118],"106":[12,85,107],"117":[29,77,69],"142":[41,70,61],"143":[42,69,56],"166":[20,69,77]},"warm-brown":{"23":[141,194,162],"25":[110,179,131],"27":[75,169,114],"62":[13,144,141],"105":[12,117,118],"106":[12,99,107],"117":[29,77,62],"142":[41,70,57],"143":[42,69,52],"166":[20,77,76]},"copper-brown":{"23":[147,194,160],"25":[118,179,129],"27":[86,169,111],"62":[29,144,128],"105":[25,118,108],"106":[23,107,104],"117":[35,77,59],"142":[44,70,55],"143":[45,69,51],"166":[27,77,70]},"golden-brown":{"23":[138,194,173],"25":[107,179,144],"27":[70,169,133],"62":[6,116,144],"105":[7,92,118],"106":[7,77,107],"117":[27,77,72],"142":[40,70,63],"143":[41,69,57],"166":[17,64,77]},"olive-brown":{"23":[149,194,183],"25":[120,179,159],"27":[89,169,151],"62":[33,106,144],"105":[28,85,118],"106":[26,71,107],"117":[36,75,77],"142":[45,70,68],"143":[46,69,63],"166":[29,60,77]},"pale-brown":{"23":[171,210,192],"25":[143,193,165],"27":[113,183,152],"62":[59,143,156],"105":[50,115,127],"106":[46,99,116],"117":[48,83,77],"142":[54,76,69],"143":[55,75,65],"166":[41,77,83]},"blue-brown":{"23":[151,186,194],"25":[122,175,179],"27":[92,154,169],"62":[37,62,144],"105":[31,49,118],"106":[29,40,107],"117":[38,59,77],"142":[46,62,70],"143":[47,66,69],"166":[30,41,77]},"green-brown":{"23":[149,194,191],"25":[120,179,170],"27":[89,169,165],"62":[33,86,144],"105":[28,68,118],"106":[26,57,107],"117":[36,68,77],"142":[45,68,70],"143":[46,69,67],"166":[29,51,77]},"amber":{"23":[135,194,163],"25":[102,179,131],"27":[64,169,115],"62":[0,136,144],"105":[0,108,118],"106":[1,90,107],"117":[23,77,64],"142":[38,70,58],"143":[39,69,52],"166":[13,73,77]},"smoky-brown":{"23":[142,167,155],"25":[121,154,136],"27":[101,145,126],"62":[62,116,124],"105":[51,93,101],"106":[47,82,92],"117":[44,66,62],"142":[46,60,56],"143":[47,59,53],"166":[39,62,66]},"light-olive":{"23":[172,206,199],"25":[146,190,177],"27":[119,179,169],"62":[69,119,153],"105":[58,96,125],"106":[53,83,113],"117":[51,78,82],"142":[56,74,73],"143":[56,73,70],"166":[45,67,82]},"cool-brown":{"23":[155,186,186],"25":[131,172,168],"27":[106,161,162],"62":[60,93,138],"105":[50,75,113],"106":[46,64,103],"117":[45,66,74],"142":[50,65,67],"143":[50,66,66],"166":[40,54,74]}}}</script>
+<script>
+const {patches,palettes}=JSON.parse(document.getElementById('samples-data').textContent);
+const choice=document.getElementById('palette'), patch=document.getElementById('patch');
+Object.keys(palettes).forEach(key=>choice.add(new Option(key.split('-').map(w=>w[0].toUpperCase()+w.slice(1)).join(' '),key)));
+function linear(byte) {
+  const x=byte/255;
+  return x<=.04045 ? x/12.92 : Math.pow((x+.055)/1.055,2.4);
+}
+function encode(x) {
+  return Math.round(255*(x<=.0031308 ? 12.92*x : 1.055*Math.pow(x,1/2.4)-.055));
+}
+function colour(node,rgb) {
+  node.style.backgroundColor='rgb('+rgb.join(',')+')';
+  const [r,g,b]=rgb.map(linear);
+  node.style.color=(.2126*r+.7152*g+.0722*b)>.179?'black':'white';
+}
+function render() {
+  const source=patches[Number(patch.value)], table=palettes[choice.value];
+  const grid=document.getElementById('grid'), results=document.getElementById('results');
+  const counts=new Map();
+  grid.textContent='';results.textContent='';
+  source.ids.forEach(id=>{
+    counts.set(id,(counts.get(id)||0)+1);
+    const el=document.createElement('b');
+    el.textContent=id;colour(el,table[id]);grid.appendChild(el);
+  });
+  document.getElementById('where').textContent='Indices at ('+source.x+', '+source.y+')';
+  const ranked=Array.from(counts).sort((a,b)=>b[1]-a[1]||a[0]-b[0]);
+  [1,2,4,Infinity].forEach(n=>{
+    const kept=ranked.slice(0,n), total=kept.reduce((s,item)=>s+item[1],0);
+    const rgb=[0,1,2].map(i=>encode(kept.reduce((s,[id,count])=>s+count*linear(table[id][i]),0)/total));
+    const row=document.createElement('div'),name=n===Infinity?'Full reference':n===1?'One index':n+' indices';
+    const info=kept.map(([id,count])=>id+' × '+count).join(' · ');
+    row.innerHTML='<span class="swatch"></span><div><strong>'+name+'</strong><small>'+info+'</small></div><span class="share">'+total/16*100+'%</span>';
+    colour(row.firstChild,rgb);results.appendChild(row);
+  });
+}
+choice.addEventListener('change',render);patch.addEventListener('change',render);render();
+</script>
+</body></html>

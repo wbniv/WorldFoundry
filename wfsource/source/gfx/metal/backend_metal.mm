@@ -135,7 +135,15 @@ static inline void ReleaseTexHandle(RBTextureHandle h)
 static constexpr const char* kMSL = R"MSL(
 #include <metal_stdlib>
 using namespace metal;
-
+)MSL"
+#include "../underwater.inc"
+#include "../cel.inc"
+R"MSL(
+#ifdef WF_WATERCOLOR
+)MSL"
+#include "../watercolor.inc"
+R"MSL(
+#endif
 struct VertexIn {
     float3 pos    [[attribute(0)]];
     float3 color  [[attribute(1)]];
@@ -148,6 +156,10 @@ struct VertexIn {
 
 struct VertexOut {
     float4 position  [[position]];
+#ifdef WF_WATERCOLOR
+    float3 surface;
+    float3 eye;
+#endif
     float3 color;
     float2 uv;
     float3 lit;
@@ -165,6 +177,7 @@ struct VertexOut {
 #ifdef WF_STYLE
     float3 absorb;
     float3 caustic;
+    float3 waterEye;
 #endif
 };
 
@@ -187,6 +200,7 @@ struct Uniforms {
     int      _pad;
     float4x4 eye_to_world;
     float4   style_absorb;
+    float4   wash;
     float4   style_caustic; // strength, frequency, time, toon bands
 };
 
@@ -195,6 +209,10 @@ vertex VertexOut wf_vs(VertexIn v                  [[stage_in]],
 {
     VertexOut o;
     o.position = u.mvp * float4(v.pos, 1.0);
+#ifdef WF_WATERCOLOR
+    o.surface = v.pos;
+    o.eye = (u.mv * float4(v.pos,1.0)).xyz;
+#endif
     o.color    = v.color;
     o.uv       = v.uv;
     o.opacity  = v.opacity;
@@ -204,6 +222,15 @@ vertex VertexOut wf_vs(VertexIn v                  [[stage_in]],
     o.sceneEye = (u.mv * float4(v.pos,1.0)).xyz;
 #endif
 
+#ifdef WF_PHONG
+    if (u.lighting == 2) {
+        // Columns of the cofactor matrix give inverse transpose up to determinant.
+        float3 a = u.mv[0].xyz, b = u.mv[1].xyz, c = u.mv[2].xyz;
+        float3x3 cof = float3x3(cross(b,c), cross(c,a), cross(a,b));
+        float3 smoothN = cof * v.normal;
+        o.lit = smoothN * rsqrt(max(dot(smoothN,smoothN),1e-12f)) * sign(dot(a, cof[0]));
+    } else
+#endif
     if (u.lighting != 0) {
         float3 N = normalize((u.mv * float4(v.normal, 0.0)).xyz);
 #ifdef WF_IMPASTO
@@ -236,13 +263,17 @@ vertex VertexOut wf_vs(VertexIn v                  [[stage_in]],
     }
 #ifdef WF_STYLE
     float3 eye = (u.mv * float4(v.pos, 1.0)).xyz;
-    float3 world_normal = (u.eye_to_world * (u.mv * float4(v.normal, 0.0))).xyz;
+    o.waterEye = eye;
+    float3 a = u.mv[0].xyz, b = u.mv[1].xyz, c = u.mv[2].xyz;
+    float3x3 normalMatrix = float3x3(cross(b,c),cross(c,a),cross(a,b));
+    float3 n = u.lighting == 2 ? o.lit : (normalMatrix * v.normal) * sign(dot(a,normalMatrix[0]));
+    float3 world_normal = (u.eye_to_world * float4(n, 0.0)).xyz;
     float normal_length = length(world_normal);
     o.caustic = float3((u.eye_to_world * float4(eye, 1.0)).xy,
-                        normal_length > 0.0 ? world_normal.z / normal_length : 0.0);
-    o.absorb = u.fog == 0 ? float3(1.0) :
-        (u.style_absorb.x + u.style_absorb.y + u.style_absorb.z > 0.0 ?
-         exp(-u.style_absorb.xyz * length(eye)) : float3(o.fog_factor));
+                       normal_length > 0.0 ? world_normal.z / normal_length : 0.0);
+    o.absorb = float3(1.0);
+    if (u.fog != 0 && (int(u.style_absorb.w) & 1) == 0 && any(u.style_absorb.xyz > 0.0))
+        o.absorb = exp(-u.style_absorb.xyz * length(eye));
 #endif
     return o;
 }
@@ -355,28 +386,50 @@ fragment float4 wf_fs(VertexOut v                  [[stage_in]],
 #endif
                       sampler          smp         [[sampler(0)]])
 {
+#ifdef WF_STYLE
+    float bands = u.lighting == 2 ? u.style_caustic.w : 0.0;
+    float web = u.fog != 0 && u.use_tex != 4 ? waterWeb(v.caustic,u.style_caustic.xyz) : 0.0;
+#endif
+#ifdef WF_PHONG
+    float3 diffuse = v.lit;
+    if (u.lighting == 2) {
+        float3 N = v.lit * rsqrt(max(dot(v.lit,v.lit),1e-12f));
+        float3 lit = u.ambient;
+        if (u.hemisphere.w > 0.0) {
+            float sky = 0.5 + 0.5 * dot(N, u.hemisphere.xyz);
+            float3 tint = mix(float3(0.82, 0.74, 0.66), float3(1.0, 1.06, 1.14), sky);
+            lit *= mix(float3(1.0), tint, u.hemisphere.w);
+        }
+        for (int i = 0; i < 3; ++i) {
+            float sun = max(0.0,dot(N,u.light_dir[i].xyz));
+#ifdef WF_STYLE
+            if (bands != 0.0) {
+                if (i == 0 && bands < 0.0) sun += web;
+                sun = celResponse(sun,abs(bands));
+            }
+#endif
+            lit += u.light_color[i].xyz * sun;
+        }
+        diffuse = lit;
+    }
+#define WF_DIFFUSE diffuse
+#else
+#define WF_DIFFUSE v.lit
+#endif
     // WF_STYLE selects the style program. Without it this text preprocesses to
     // the pre-style shader exactly (tests/test_metal_style_variants.py), like
     // GL's #ifdef WF_STYLE in backend_modern.cc: under fast-math even unused
     // style work in wf_vs moved style-off pixels by 1/255 (reef plan step 14).
 #ifdef WF_STYLE
 #define WF_LIT style_lit
-    float3 style_lit = v.lit;
-    float bands = u.style_caustic.w;
-    if (bands > 0.0) {
-        float y = max(v.lit.r, max(v.lit.g, v.lit.b));
-        if (y > 0.0) style_lit *= clamp(floor(y * bands + 0.5), 1.0, bands) / (bands * y);
-    }
-    if (u.fog != 0 && u.style_caustic.x > 0.0 && v.caustic.z > 0.0) {
-        float2 p = v.caustic.xy * u.style_caustic.y;
-        float t = u.style_caustic.z;
-        float s = sin(p.x + t) + sin(p.y * 1.31 - t * 0.83)
-                + sin((p.x + p.y) * 0.71 + t * 1.13) + sin((p.x - p.y) * 0.87 - t * 0.61);
-        float web = pow(max(0.0, 1.0 - abs(s) * 0.5), 6.0);
-        style_lit += float3(u.style_caustic.x * web * v.caustic.z * v.absorb.g);
-    }
+    float3 style_lit = WF_DIFFUSE;
+    if (bands >= 0.0) style_lit += float3(web);
+#else
+#ifdef WF_PHONG
+#define WF_LIT diffuse
 #else
 #define WF_LIT v.lit
+#endif
 #endif
     float4 c = float4(v.color * WF_LIT, 1.0);
     // Phase 3: REPLACE-IF-WHITE, character for character the rule in
@@ -422,14 +475,19 @@ fragment float4 wf_fs(VertexOut v                  [[stage_in]],
         c.rgb = paintedSky(v.uv, sample, paint, relief, smp);
 #endif
     }
-    if (u.fog != 0) {
 #ifdef WF_STYLE
-        if (u.style_absorb.x + u.style_absorb.y + u.style_absorb.z > 0.0)
-            c.rgb = mix(u.fog_color, c.rgb, v.absorb);
-        else
-#endif
+    int flags = int(u.style_absorb.w);
+    bool underwater = u.fog != 0 && u.use_tex != 4 && any(u.style_absorb.xyz > 0.0);
+    bool applyFog = waterFog(flags,underwater);
+    float3 transmission = float3(1.0);
+    if (underwater) {
+        transmission = waterTransmission(flags,u.style_absorb.xyz,v.waterEye,v.absorb,v.fog_factor);
+    } else if (u.fog != 0 && applyFog) c.rgb = mix(u.fog_color,c.rgb,v.fog_factor);
+#else
+    if (u.fog != 0) {
             c.rgb = mix(u.fog_color, c.rgb, v.fog_factor);
     }
+#endif
     c.a = u.use_tex == 4 ? v.opacity * tex.sample(smp,v.uv).r : v.opacity;
     if(u.use_tex == 4){c.rgb=v.color;if(c.a==0.0)discard_fragment();}
 #ifdef WF_SCENE
@@ -463,9 +521,26 @@ fragment float4 wf_fs(VertexOut v                  [[stage_in]],
     result.source=float4(base*fx.effect.x,c.a);
     c.rgb=base+result.source.rgb+sqrt(base)*spill+streakColor;
     if(fx.effect.w==3.0) c.rgb=spill;
+#ifdef WF_WATERCOLOR
+    if (u.wash.x > 0.0 && fx.effect.w != 3.0)
+        c.rgb = watercolor(c.rgb, v.surface, v.eye, v.position.xy, u.wash);
+#endif
+#ifdef WF_STYLE
+    if (underwater) {
+        result.source.rgb *= transmission;
+        c.rgb = mix(u.fog_color*u.fog_color,c.rgb,transmission);
+    }
+#endif
     result.color=c;
     return result;
 #else
+#ifdef WF_WATERCOLOR
+    if (u.wash.x > 0.0)
+        c.rgb = sqrt(watercolor(c.rgb*c.rgb, v.surface, v.eye, v.position.xy, u.wash));
+#endif
+#ifdef WF_STYLE
+    if (underwater) c.rgb = sqrt(mix(u.fog_color*u.fog_color,c.rgb*c.rgb,transmission));
+#endif
     return c;
 #endif
 }
@@ -543,6 +618,7 @@ struct Uniforms
     int32_t        _pad;
     simd::float4x4 eye_to_world;
     simd::float4   style_absorb;
+    simd::float4   wash;
     simd::float4   style_caustic;
 };
 
@@ -768,7 +844,8 @@ public:
 
     void SetStyleShading(const RBStyleShading& style) override
     {
-        if (!RBStyleShadingActive(style) && !RBStyleShadingActive(_style)) return;
+        if (!RBStyleShadingActive(style) && !RBStyleShadingActive(_style) &&
+            !style.watercolor.wash && !_style.watercolor.wash) return;
         Flush();
         _style = style;
     }
@@ -936,7 +1013,7 @@ public:
 
     void BeginLighting(const RBLighting& fx) override
     {
-        if (!_encoder || !fx.levels || _sceneFailed || RBStyleShadingActive(_style)) return;
+        if (!_encoder || !fx.levels || _sceneFailed) return;
         if (!fx.debug && !fx.baked && !fx.intensity && !fx.light[3] && !fx.power &&
             !fx.fixtureCount && fx.exposure == 1.f) return;
         Flush();
@@ -1105,6 +1182,7 @@ private:
     int _levels = 0;
     id<MTLTexture> _targets[7] = {}; // colour, emission, depth, up to four blur levels
     id<MTLRenderPipelineState> _sceneOpaque = nil, _sceneBlend = nil;
+    id<MTLRenderPipelineState> _wetOpaque = nil, _wetBlend = nil;
     id<MTLRenderPipelineState> _downsample = nil, _combine = nil;
 
     bool PrepareTargets(NSUInteger width, NSUInteger height, int levels)
@@ -1136,7 +1214,7 @@ private:
         if (_combine) return true;
         NSError* err = nil;
         MTLCompileOptions* opt = [[MTLCompileOptions alloc] init];
-        opt.preprocessorMacros = @{@"WF_SCENE": @1, @"WF_INDEXED_PALETTE": @1};
+        opt.preprocessorMacros = @{@"WF_SCENE": @1, @"WF_PHONG": @1, @"WF_WATERCOLOR": @1, @"WF_INDEXED_PALETTE": @1};
         id<MTLLibrary> lib = [_device newLibraryWithSource:[NSString stringWithUTF8String:kMSL]
                                                    options:opt error:&err];
         auto make = [&](NSString* vertex, NSString* fragment, bool scene, bool blend, bool combine) {
@@ -1168,6 +1246,17 @@ private:
         if (_sceneOpaque) _sceneBlend = make(@"wf_vs",@"wf_fs",true,true,false);
         if (_sceneBlend) _downsample = make(@"wf_screen",@"wf_down",false,false,false);
         if (_downsample) _combine = make(@"wf_screen",@"wf_combine",false,false,true);
+        if (_combine) {
+#if !__has_feature(objc_arc)
+            [lib release];
+#endif
+            opt.preprocessorMacros = @{@"WF_SCENE": @1, @"WF_STYLE": @1, @"WF_PHONG": @1,
+                                       @"WF_WATERCOLOR": @1, @"WF_INDEXED_PALETTE": @1};
+            lib = [_device newLibraryWithSource:[NSString stringWithUTF8String:kMSL] options:opt error:&err];
+            if (lib) _wetOpaque = make(@"wf_vs",@"wf_fs",true,false,false);
+            if (_wetOpaque) _wetBlend = make(@"wf_vs",@"wf_fs",true,true,false);
+            if (!_wetBlend) NSLog(@"wf_game: using dry scene lighting, water pipeline failed: %@",err);
+        }
 #if !__has_feature(objc_arc)
         [lib release]; [opt release];
 #endif
@@ -1178,7 +1267,9 @@ private:
     void BindScene()
     {
         const bool translucent = _bitmapPass || _opacity < 1.f;
-        [_encoder setRenderPipelineState:(translucent ? _sceneBlend : _sceneOpaque)];
+        const bool wet = RBStyleShadingActive(_style) && _wetBlend;
+        [_encoder setRenderPipelineState:(wet ? (translucent ? _wetBlend : _wetOpaque)
+                                               : (translucent ? _sceneBlend : _sceneOpaque))];
         RBTextureHandle map = _fx.baked && _shader.code==wfshader::LMAP && _shader.relief
             ? _shader.relief->GetTextureHandle() : nullptr;
         struct SceneParams {
@@ -1284,6 +1375,7 @@ private:
         dst.x = v.x; dst.y = v.y; dst.z = v.z;
         dst.r = v.r; dst.g = v.g; dst.b = v.b;
         dst.u = v.u; dst.v = v.v;
+        v.ShadingNormal(nx, ny, nz);
         dst.nx = nx; dst.ny = ny; dst.nz = nz;
         dst.opacity = _opacity;
         for (int i=0;i<3;++i) {
@@ -1318,7 +1410,7 @@ private:
             return;
         }
         MTLCompileOptions* styleOptions = [[MTLCompileOptions alloc] init];
-        styleOptions.preprocessorMacros = @{ @"WF_STYLE": @1 };
+        styleOptions.preprocessorMacros = @{ @"WF_STYLE": @1, @"WF_PHONG": @1, @"WF_WATERCOLOR": @1 };
         id<MTLLibrary> styleLib = [_device newLibraryWithSource:src
                                                         options:styleOptions
                                                           error:&err];
@@ -1461,20 +1553,23 @@ private:
         u.hemisphere = simd::float4{_textView[8], _textView[9], _textView[10], fill};
         u.ambient  = simd::float3{ _ambient[0], _ambient[1], _ambient[2] };
         // A prelit batch is unlit by definition: its vertex colors are final.
-        u.lighting = (_lightingEnabled && !_curPrelit) ? 1 : 0;
+        u.lighting = (_lightingEnabled && !_curPrelit) ? (_shader.phong ? 2 : 1) : 0;
         for (int i = 0; i < RB_MAX_LIGHTS; ++i) {
             u.light_dir[i]   = simd::float4{ _lightDir[i][0],   _lightDir[i][1],   _lightDir[i][2],   0.0f };
             u.light_color[i] = simd::float4{ _lightColor[i][0], _lightColor[i][1], _lightColor[i][2], 0.0f };
         }
         u.fog_color = simd::float3{ _fogColor[0], _fogColor[1], _fogColor[2] };
-        u.fog       = _fogEnabled ? 1 : 0;
+        u.fog       = _fogEnabled && !_mattePass && !_overlay ? 1 : 0;
         u.fog_start = _fogStart;
         u.fog_end   = _fogEnd;
         u.eye_to_world = Float16ToSimd(_style.eyeToWorld);
-        u.style_absorb = simd::float4{_style.absorb[0], _style.absorb[1], _style.absorb[2], 0.0f};
+        const auto& w = _style.watercolor;
+        u.wash = simd::float4{w.strength(_shader.code),w.granulation,w.edge,w.paper};
+        u.style_absorb = simd::float4{_style.absorb[0], _style.absorb[1], _style.absorb[2], float(_style.waterFlags)};
         const float cell = _style.causticScale > 0.0f ? _style.causticScale : 1.0f;
-        u.style_caustic = simd::float4{_style.causticStrength, 6.28318530718f / cell,
-                                     _style.time, float(_style.toonBands)};
+        u.style_caustic = simd::float4{_shader.code != wfshader::EMIS && _style.causticScale > 0 ? _style.causticStrength : 0.f, 6.28318530718f / cell,
+                                     _style.time, _shader.code == wfshader::CELB ?
+                                     float(_style.celAfterWeb ? _style.toonBands : -_style.toonBands) : 0.f};
         // Phase 3: texture on iff this batch has a PixelMap that actually owns a
         // GPU texture. GetTextureHandle() follows the _parent chain, so a
         // sub-pixelmap correctly reports its atlas parent's texture.
@@ -1559,7 +1654,7 @@ private:
         MTLCompileOptions* indexedOptions = [[MTLCompileOptions alloc] init];
         indexedOptions.preprocessorMacros = @{ @"WF_INDEXED_PALETTE": @1 };
         MTLCompileOptions* styledOptions = [[MTLCompileOptions alloc] init];
-        styledOptions.preprocessorMacros = @{ @"WF_INDEXED_PALETTE": @1, @"WF_STYLE": @1 };
+        styledOptions.preprocessorMacros = @{ @"WF_INDEXED_PALETTE": @1, @"WF_STYLE": @1, @"WF_PHONG": @1, @"WF_WATERCOLOR": @1 };
         id<MTLLibrary> normal = [_device newLibraryWithSource:source options:indexedOptions error:&error];
         if (!normal) { NSLog(@"wf_game: indexed shader compile failed: %@", error); return false; }
         id<MTLLibrary> styled = [_device newLibraryWithSource:source options:styledOptions error:&error];
@@ -1597,7 +1692,7 @@ private:
         NSError* error = nil;
         NSMutableDictionary* macros = [NSMutableDictionary dictionaryWithObject:@1 forKey:@"WF_CUTOUT"];
         if (indexed) macros[@"WF_INDEXED_PALETTE"] = @1;
-        if (styled) macros[@"WF_STYLE"] = @1;
+        if (styled) { macros[@"WF_STYLE"] = @1; macros[@"WF_PHONG"] = @1; macros[@"WF_WATERCOLOR"] = @1; }
         MTLCompileOptions* options = [[MTLCompileOptions alloc] init];
         options.preprocessorMacros = macros;
         id<MTLLibrary> library = [_device newLibraryWithSource:[NSString stringWithUTF8String:kMSL]
@@ -1677,7 +1772,7 @@ private:
 
         if (!_sceneActive && _indexedPaletteEnabled && !EnsureIndexedPipelines()) std::abort();
         // SetStyleShading flushes whenever activity changes, so one batch has one program.
-        const bool styled = RBStyleShadingActive(_style) || (u.lighting && u.hemisphere.w > 0.f);
+        const bool styled = u.lighting == 2 || u.wash.x > 0.f || RBStyleShadingActive(_style) || (u.lighting && u.hemisphere.w > 0.f);
         if (_sceneActive) {
             BindScene();
         } else if (id<MTLRenderPipelineState> paint = BindPaint(u)) {

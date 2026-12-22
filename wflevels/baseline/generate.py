@@ -265,8 +265,122 @@ def add_sky():
               'Visibility Mailbox': cell})   # one room, so not 'Moves Between Rooms': that would move the atlas to PERM
     write_scripts()
 
+def add_phong():
+    """Append the second row without renumbering existing actors."""
+    import teapot
+    from functools import lru_cache
+    if 'PHONG' in bpy.data.collections:
+        raise RuntimeError('PHONG already exists')
+    cfg, mb = C['teapots'], C['mailboxes']
+    for n in cfg['segments']:
+        samples = []
+        verts, tris = teapot.tessellate(n, cfg['scale'], samples=samples)
+        lower = bpy.data.objects[f'Teapot_{len(tris)}']
+        mesh = lower.data
+        if len(mesh.polygons) != len(tris) or any(tuple(p.vertices) != tri for p, tri in zip(mesh.polygons, tris)):
+            raise ValueError(f'{lower.name} topology changed')
+        if any((v.co - Vector(pos)).length > 1e-5 for v, pos in zip(mesh.vertices, verts, strict=True)):
+            raise ValueError(f'{lower.name} positions changed')
+        attr = mesh.attributes.new('wf_normal', 'FLOAT_VECTOR', 'CORNER')
+        patches = {id(p): p for p, _ in samples}
+
+        @lru_cache(None)
+        def corner(index, u, v):
+            return teapot.normal(patches[index], u, v)
+
+        attr.data.foreach_set('vector', [x for patch, uv in samples for pair in uv
+                                          for x in corner(id(patch), *pair)])
+        lower['wf_Visibility Mailbox'] = mb['lower_pots']
+        upper = actor(f'Phong_{len(tris)}', 'platform', 'PHONG', mesh,
+                      lower.location + Vector((0, cfg['row_depth'], 0)),
+                      fields={'Visibility Mailbox': mb['upper_pots']})
+        upper['wf_Mesh Name'] = upper['wf_original_mesh_name'] = lower['wf_Mesh Name']
+        upper['wf_teapot_faces'] = len(tris)
+        upper['wf_teapot_segments'] = n
+    # Count boards stand on the floor in front of the first row.
+    atlas = material('shading', (1, 1, 1), 'shading.tga')
+    for name, depth, uv, box in [('FlatLabel', 0, 0, 'flat_label'),
+                                  ('PhongLabel', cfg['row_depth'], .5, 'upper_pots'),
+                                  ('SoloLabel', 0, .5, 'solo_label')]:
+        geo = Geometry(name)
+        geo.face([(-1,0,0), (1,0,0), (1,0,.5), (-1,0,.5)], atlas,
+                 [(0,uv+.5), (1,uv+.5), (1,uv), (0,uv)])
+        label = actor(name, 'platform', 'PHONG', geo.mesh(),
+                      (cfg['first_x']-2.4, cfg['row_y']+depth, 0),
+                      fields={'Visibility Mailbox': mb[box]})
+        if name == 'SoloLabel':
+            label['wf_Mesh Name'] = label['wf_original_mesh_name'] = 'phonglabel.iff'
+    add_cel()
+    for key in ('Flat row', 'Phong row'):
+        bpy.data.objects['SkySettings']['wf_'+key] = 'True'
+    bpy.context.scene['baseline_config'] = json.dumps(C)
+    bpy.context.scene['baseline_actor_map'] = json.dumps(write_scripts())
+
+
+def ground_rows():
+    """Align the reviewed scene and newly generated comparisons on the grid."""
+    cfg = C['teapots']
+    objects = bpy.data.objects
+    for obj in bpy.data.collections['PHONG'].objects:
+        row = 2 if obj.name.startswith(('Cel_', 'CelLabel')) else int(obj.name.startswith('Phong'))
+        obj.location.y = cfg['row_y'] + row * cfg['row_depth']
+        obj.location.z = 0
+    objects['TeapotLabels'].location = (0, 0, 0)
+    objects['Follow'].location = C['camera']['offset']
+    objects['TargetFollow'].location = C['camera']['target']
+    bpy.context.scene['baseline_config'] = json.dumps(C)
+
+
+def add_cel():
+    """Add shared-mesh instances without rebuilding the reviewed scene."""
+    if 'CelLabel' in bpy.data.objects:
+        raise RuntimeError('Cel row already present')
+    cfg, mb = C['teapots'], C['mailboxes']
+    COLLECTIONS['PHONG'] = bpy.data.collections['PHONG']
+    for pot in list(bpy.context.scene.objects):
+        if not pot.name.startswith('Phong_'):
+            continue
+        clone = pot.copy()
+        clone.name = pot.name.replace('Phong_', 'Cel_')
+        clone.location.y += cfg['row_depth']
+        clone['wf_Visibility Mailbox'] = mb['cel_pots']
+        COLLECTIONS['PHONG'].objects.link(clone)
+    atlas = material('cel-label', (1, 1, 1), 'cel-label.tga')
+    geo = Geometry('CelLabel')
+    geo.face([(-1,0,0), (1,0,0), (1,0,.5), (-1,0,.5)], atlas, [(0,1),(1,1),(1,0),(0,0)])
+    mesh = geo.mesh()
+    for name, depth, box in [('CelLabel', 2*cfg['row_depth'], 'cel_pots'), ('CelSoloLabel', 0, 'cel_solo')]:
+        obj = actor(name, 'platform', 'PHONG', mesh, (cfg['first_x']-2.4, cfg['row_y']+depth, 0),
+                    fields={'Visibility Mailbox': mb[box]})
+        obj['wf_Mesh Name'] = obj['wf_original_mesh_name'] = 'cellabel.iff'
+    ground_rows()
+    bpy.data.objects['SkySettings']['wf_Cel row'] = 'True'
+    bpy.data.objects['Camera']['wf_ToonBands'] = 3
+    bpy.context.scene['baseline_config'] = json.dumps(C)
+    bpy.context.scene['baseline_actor_map'] = json.dumps(write_scripts())
+
+
+def row_script(ids):
+    if 'PhongLabel' not in ids:
+        return ': base-pots ;'
+    import subprocess
+    catalog = ROOT/'wftools/wf_attr_edit/target/release/catalog'
+    oad = ROOT/'wfsource/source/oas/baselinesettings.oad'
+    fields = {f['key']: f['index'] for f in json.loads(subprocess.check_output([catalog, oad]))['fields']}
+    lines = [f": base-{key} {ids['SkySettings']} {fields[key.title()+' row']} property@ if else drop 1 then ;"
+             for key in ('flat', 'phong', 'cel')]
+    for prefix in ('Teapot', 'Phong', 'Cel'):
+        lines.append(': base-set-' + prefix.lower())
+        for name, index in ids.items():
+            if name.startswith(prefix+'_'):
+                lines.append(f'  dup INDEXOF_PHONG {index} write-actor-mailbox')
+        lines.append('  drop ;')
+    return chr(10).join(lines) + chr(10) + (HERE/'scripts/teapots.fth').read_text()
+
+
 def write_scripts():
     """The player's and the director's scripts: generated actor and mailbox constants, then the .fth source."""
+    sys.path.insert(0, str(ROOT / 'wflevels' / 'clock_common'))
     import time_of_day as tod
     # Numbered as export() numbers them: actors of excluded collections are detached first, so they take no index.
     objects = [o for o in bpy.context.scene.objects if o.get('wf_schema_path') and not o.get('wf_baseline_excluded')]
@@ -282,7 +396,7 @@ def write_scripts():
                + tod.choice_word('base', ids['SkySettings'], tod.field_index(ROOT / 'wfsource/source/oas/baselinesettings.oad'))[0] + '\n'
                + (HERE / 'scripts/sky.fth').read_text())
     bpy.data.objects['Player']['wf_Script'] = header + (HERE / 'scripts/player.fth').read_text()
-    bpy.data.objects['Director']['wf_Script'] = header + sky + (HERE / 'scripts/baseline.fth').read_text()
+    bpy.data.objects['Director']['wf_Script'] = header + sky + row_script(ids) + '\n' + (HERE / 'scripts/baseline.fth').read_text()
     return ids
 
 def relativize():
@@ -339,7 +453,7 @@ def build(preset):
     cam=C['camera']
     actor('Camera','camera',pos=(0,-12,4.92),fields={'Mobility':'Camera','Mass':1.0,'FoggingStartDistance':320.0,'FoggingCompleteDistance':350.0,'FoggingColor':0x172028})
     actor('CameraOrigin','target')
-    actor('TargetFollow','target',pos=(0,0,.6))
+    actor('TargetFollow','target',pos=cam['target'])
     actor('TargetFirst','target',pos=(10,0,.65))
     for name,offset in [('Follow',cam['offset']),('FirstPerson',(-.15,0,.65))]:
         actor(name,'camshot',pos=offset,fields={'Follow':'CameraOrigin','Target':'TargetFollow' if name=='Follow' else 'TargetFirst','Track Object':'Player',
@@ -387,7 +501,8 @@ def build(preset):
     # Settings actors provide scalar examples and runtime diagnostics.
     settings_owners()
     add_teapots()
-    add_sky()                     # last: every earlier actor keeps its index; also writes the scripts
+    add_sky()
+    add_phong()
     ids=write_scripts()
     bpy.context.scene['baseline_preset']=preset
     bpy.context.scene['baseline_config']=json.dumps(C)
@@ -424,8 +539,18 @@ if __name__=='__main__':
     ap.add_argument('--settings-owners',type=Path,metavar='BLEND',help='replace the three SampleSettings owners of a reviewed Blender file with FieldTypes and RuntimeSettings, keeping its manual edits; refuses if they are already there')
     ap.add_argument('--add-sky',type=Path,metavar='BLEND',help='append the SKY collection (three Mesh mattes) and its Time of day owner to a reviewed Blender file, keeping its manual edits; refuses if it is already there')
     ap.add_argument('--pack-textures',type=Path,metavar='BLEND',help='store the current .tga files inside a reviewed Blender file, keeping its manual edits; run it again after prepare_assets.py changes one')
+    ap.add_argument('--add-cel',type=Path,metavar='BLEND')
+    ap.add_argument('--add-phong',type=Path,metavar='BLEND')
     args=ap.parse_args(sys.argv[sys.argv.index('--')+1:])
-    if args.pack_textures:
+    if args.add_cel:
+        wf_blender.register();bpy.ops.wm.open_mainfile(filepath=str(args.add_cel.resolve()))
+        add_cel();relativize();pack_textures()
+        bpy.ops.wm.save_mainfile()
+    elif args.add_phong:
+        wf_blender.register();bpy.ops.wm.open_mainfile(filepath=str(args.add_phong.resolve()))
+        add_phong();relativize()
+        bpy.ops.wm.save_mainfile()
+    elif args.pack_textures:
         bpy.ops.wm.open_mainfile(filepath=str(args.pack_textures.resolve()))
         pack_textures()
         bpy.ops.wm.save_mainfile()

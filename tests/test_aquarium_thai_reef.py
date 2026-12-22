@@ -180,7 +180,7 @@ def test_screensaver_native_host_accepts_both_reef_choices_and_texture_pages():
     assert 'const int levels = bundleLevelCount(bundleAssets);' in run
     assert re.search(r'if \(levels <= 0 \|\| level < kMenuLevel \|\| level >= levels\)', run)
     height = int(re.search(r'--vram-height=(\d+)', host).group(1))
-    for level in choices[-2:]:
+    for level in choices[reef:reef + 2]:
         page_height = struct.unpack_from('<H', (ROOT / 'wflevels' / level / 'Room0.tga').read_bytes(), 14)[0]
         assert height > page_height
 
@@ -261,6 +261,8 @@ def test_worm_mesh_preserves_texture_and_binds_all_fifteen_curves():
 
 def test_worm_engine_pose_leaves_other_crowns_unchanged(tmp_path):
     binary = ROOT/'build-docker/jelly-engine/dfrm_strand_test'
+    if not binary.exists():
+        binary = ROOT/'build-wf-game/dfrm_strand_test'
     if not binary.exists():
         pytest.skip('requires the built dfrm_strand_test engine harness')
     from engine_binary import unloadable_reason          # here it was built on the host and cannot load in the container

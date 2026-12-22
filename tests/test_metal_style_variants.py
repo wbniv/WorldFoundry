@@ -18,7 +18,12 @@ TOKEN = re.compile(r"[A-Za-z_]\w*|\d+\.\d*|\.\d+|\d+|\S")
 
 
 def kmsl():
-    return BACKEND.read_text().split('R"MSL(', 1)[1].split(')MSL"', 1)[0]
+    shared = (BACKEND.parent.parent / "watercolor.inc").read_text().split('R"WC(')[1].split(')WC"')[0]
+    source = BACKEND.read_text().replace(')MSL"\n#include "../watercolor.inc"\nR"MSL(', shared)
+    shared = (BACKEND.parent.parent / "underwater.inc").read_text().split('R"UW(')[1].split(')UW"')[0]
+    cel = (BACKEND.parent.parent / "cel.inc").read_text().split('R"CEL(')[1].split(')CEL"')[0]
+    source = source.replace(')MSL"\n#include "../underwater.inc"\n#include "../cel.inc"\nR"MSL(', shared + cel)
+    return source.split('R"MSL(', 1)[1].split(')MSL"', 1)[0]
 
 
 def preprocess(text, defined):
@@ -150,12 +155,29 @@ def test_compile_material_variants_with_apple_toolchain(tmp_path):
     shader = tmp_path / "paint.metal"
     shader.write_text(kmsl())
     for sdk in ("macosx", "iphoneos"):
+        subprocess.run(
+            ["xcrun", "--sdk", sdk, "metal", "-c", "-DWF_STYLE=1", "-DWF_SCENE=1",
+             "-DWF_PHONG=1", "-DWF_WATERCOLOR=1", "-DWF_INDEXED_PALETTE=1",
+             str(shader), "-o", str(tmp_path / f"{sdk}-water-scene.air")],
+            check=True, timeout=60,
+        )
         for variant in ("WF_IMPASTO", "WF_SKYI", "WF_STYLE", "WF_SCENE"):
             defines = [] if variant == "WF_STYLE" else ["-DWF_PAINT=1"]
             if variant == "WF_SCENE":
-                defines = ["-DWF_INDEXED_PALETTE=1"]
+                defines = ["-DWF_INDEXED_PALETTE=1", "-DWF_WATERCOLOR=1"]
+            elif variant == "WF_STYLE":
+                defines = ["-DWF_WATERCOLOR=1"]
+            if variant in ("WF_SCENE", "WF_STYLE"):
+                defines.append("-DWF_PHONG=1")
             subprocess.run(
                 ["xcrun", "--sdk", sdk, "metal", "-c", *defines, "-D" + variant + "=1",
                  str(shader), "-o", str(tmp_path / f"{sdk}-{variant}.air")],
                 check=True, timeout=60,
             )
+
+def test_phong_uses_interpolated_normals_in_scene_and_style():
+    for variant in ("WF_SCENE", "WF_STYLE"):
+        tokens = " ".join(preprocess(kmsl(), {variant, "WF_PHONG"}))
+        assert "smoothN = cof * v . normal" in tokens
+        assert "float3 N = v . lit * rsqrt ( max ( dot ( v . lit , v . lit )" in tokens
+    assert "const bool styled = u.lighting == 2" in BACKEND.read_text()
