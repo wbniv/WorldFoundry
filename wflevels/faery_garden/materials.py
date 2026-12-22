@@ -54,6 +54,10 @@ PALETTE = {
 
 def make():
     from PIL import Image
+    import costumes
+    from layout import RESIDENTS
+
+    costumes.make(RESIDENTS, PALETTE).save(HERE / "silk.tga")
 
     with Image.open(HERE / "textures/irradiance.png") as lightmap:
         if lightmap.size != (1024, 512):

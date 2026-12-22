@@ -1,2 +1,3 @@
 garden.tga
 haze.tga
+silk.tga

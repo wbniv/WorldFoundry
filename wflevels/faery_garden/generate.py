@@ -183,15 +183,33 @@ fabric.node_tree.links.new(
     fabric.node_tree.nodes.get("Principled BSDF").inputs["Base Color"],
 )
 materials = dict.fromkeys(TILES, fabric)
-paint = bpy.data.materials.new("Animated")
-paint.use_nodes = True
-paint.node_tree.nodes.get("Principled BSDF").inputs["Base Color"].default_value = (
-    1,
-    1,
-    1,
-    1,
-)
-paint["wf_prelit"] = paint["wf_baked_vertex_color"] = paint["wf_double_sided"] = True
+paint = fabric.copy()
+paint.name = "Faery silk"
+nodes, links = paint.node_tree.nodes, paint.node_tree.links
+image = nodes[tex.name]
+image.image = bpy.data.images.load(str(HERE / "silk.tga"))
+# Runtime V starts at the top. Flip only the Blender preview.
+coords = nodes.new("ShaderNodeTexCoord")
+flip = nodes.new("ShaderNodeMapping")
+flip.inputs["Location"].default_value = (0, 1, 0)
+flip.inputs["Scale"].default_value = (1, -1, 1)
+links.new(coords.outputs["UV"], flip.inputs["Vector"])
+links.new(flip.outputs["Vector"], image.inputs["Vector"])
+# Match the unlit runtime material in rendered preview.
+emission = nodes.new("ShaderNodeEmission")
+links.new(image.outputs["Color"], emission.inputs["Color"])
+links.new(emission.outputs["Emission"], nodes["Material Output"].inputs["Surface"])
+paint["wf_prelit"] = paint["wf_double_sided"] = True
+membrane = paint.copy()
+membrane.name = "Iridescent wing membrane"
+membrane["wf_opacity"] = 0.56
+nodes, links = membrane.node_tree.nodes, membrane.node_tree.links
+blend = nodes.new("ShaderNodeMixShader")
+blend.inputs[0].default_value = membrane["wf_opacity"]
+links.new(nodes.new("ShaderNodeBsdfTransparent").outputs[0], blend.inputs[1])
+links.new(nodes[emission.name].outputs[0], blend.inputs[2])
+links.new(blend.outputs[0], nodes["Material Output"].inputs["Surface"])
+
 baked = fabric.copy()
 baked.name = "Static diffuse"
 baked["wf_shader"] = "LMAP"
@@ -216,19 +234,20 @@ for name, (m, at, cell) in scene.models.items():
     mesh.update()
     if name in scene.poses:
         mesh.materials.append(paint)
-        shade = mesh.color_attributes.new("shade", "BYTE_COLOR", "CORNER")
-        for poly, key in zip(mesh.polygons, m.colors, strict=True):
-            for j in poly.loop_indices:
-                shade.data[j].color_srgb = tuple(c / 255 for c in PALETTE[key]) + (1.0,)
+        mesh.materials.append(membrane)
+        for poly, surface in zip(mesh.polygons, m.colors, strict=True):
+            poly.material_index = int(surface == "membrane")
+        uv = mesh.uv_layers.new(name="UVMap")
+        for j, loop in enumerate(mesh.loops):
+            uv.data[j].uv = m.uvs[loop.vertex_index]
         obj = actor(name, "platform", at, mesh, **{"Visibility Mailbox": cell})
         # Wings and hair skew the mean face normal. Neither faery is a ramp.
         if name in ("Faery0", "Faery1"):
             obj["wf_collision_box_only"] = True
-        obj["wf_baked_vertex_color"] = "shade"
         obj["wf_morph"] = mesh["wf_morph"] = True
         obj.shape_key_add(name="Basis")
         for i, pose in enumerate(scene.poses[name][1:]):
-            assert pose.faces == m.faces and len(pose.vertices) == len(m.vertices), name
+            assert pose.faces == m.faces and pose.uvs == m.uvs, name
             key = obj.shape_key_add(name="morph_pose" + str(i), from_mix=False)
             for v, xyz in zip(key.data, pose.vertices, strict=True):
                 v.co = xyz

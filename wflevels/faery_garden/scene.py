@@ -7,6 +7,7 @@ import math
 from math import tau, sin, cos
 
 import layout as L
+import costumes
 import planting
 import dial_numerals as dn
 import random
@@ -28,9 +29,12 @@ class Mesh:
         pts = [tuple(float(c) for c in p) for p in pts]
         self.vertices += pts
         self.uvs.extend(
-            uv or [(0, 0), (1, 0), (1, 1), (0, 1)][: len(pts)]
-            if len(pts) <= 4
-            else [(0, 0)] * len(pts)
+            uv
+            or (
+                [(0, 0), (1, 0), (1, 1), (0, 1)][: len(pts)]
+                if len(pts) <= 4
+                else [(0, 0)] * len(pts)
+            )
         )
         for i in range(1, len(pts) - 1):
             a, b, c = pts[0], pts[i], pts[i + 1]
@@ -328,7 +332,7 @@ def tube(m, p, r, length, axis, key, n=12, caps=True):
             )
 
 
-def limb(m, a, b, r, q, key, n=5):
+def limb(m, a, b, r, q, key, n=5, *, uv=None):
     """Two rings normal to a bone. Keep the same topology through the whole cycle."""
 
     def cross(a, b):
@@ -355,9 +359,12 @@ def limb(m, a, b, r, q, key, n=5):
 
     lo, hi = ring(a, r), ring(b, q)
     for i in range(n):
-        m.poly([lo[i - 1], lo[i], hi[i], hi[i - 1]], key)
-    m.poly(hi, key)
-    m.poly(lo[::-1], key)
+        left = (i - 1) % n / n
+        right = left + 1 / n
+        coords = [uv(left, 1), uv(right, 1), uv(right, 0), uv(left, 0)] if uv else None
+        m.poly([lo[i - 1], lo[i], hi[i], hi[i - 1]], key, coords)
+    m.poly(hi, key, [uv(0.5, 0)] * n if uv else None)
+    m.poly(lo[::-1], key, [uv(0.5, 1)] * n if uv else None)
 
 
 def poses(s, name, fn, at, cell):
@@ -367,7 +374,7 @@ def poses(s, name, fn, at, cell):
     s.poses[name] = frames
 
 
-def jewel(m, p, w, d, h, key, n=7):
+def jewel(m, p, w, d, h, key, n=7, *, uv=None):
     """Three rings and two poles, useful for buds, beads and heads."""
     x, y, z = p
 
@@ -384,10 +391,29 @@ def jewel(m, p, w, d, h, key, n=7):
 
     a, b, c = map(ring, (1, 2, 3))
     for j in range(n):
-        m.poly([(x, y, z + h), a[j - 1], a[j]], key)
-        for u, v in [(a, b), (b, c)]:
-            m.poly([u[j - 1], v[j - 1], v[j], u[j]], key)
-        m.poly([(x, y, z - h), c[j], c[j - 1]], key)
+        # +X is the face. Keep the longitude seam behind the bun.
+        left = ((j - 1 + n // 2) % n) / n
+        right = left + 1 / n
+        mid = (left + right) / 2
+        m.poly(
+            [(x, y, z + h), a[j - 1], a[j]],
+            key,
+            [uv(mid, 0), uv(left, 0.25), uv(right, 0.25)] if uv else None,
+        )
+        for k, (u, v) in enumerate([(a, b), (b, c)], 1):
+            top, bottom = k / 4, (k + 1) / 4
+            m.poly(
+                [u[j - 1], v[j - 1], v[j], u[j]],
+                key,
+                [uv(left, top), uv(left, bottom), uv(right, bottom), uv(right, top)]
+                if uv
+                else None,
+            )
+        m.poly(
+            [(x, y, z - h), c[j], c[j - 1]],
+            key,
+            [uv(mid, 1), uv(right, 0.75), uv(left, 0.75)] if uv else None,
+        )
 
 
 def bloom(m, x, y, z, r, key, front=False):
@@ -732,15 +758,45 @@ def faery(t, i):
     hip = (0, 0, 1.03 - 0.12 * fly)
     shoulder = (0.33 * fly, 0, hip[2] + 0.64)
     head = (shoulder[0] + 0.055, 0, shoulder[2] + 0.335)
-    limb(m, hip, shoulder, 0.144, 0.205, dress, 8)
-    limb(m, (hip[0] - 0.15 * fly, 0, hip[2] - 0.29), hip, 0.384, 0.169, dress, 9)
-    limb(m, hip, (0, 0, hip[2] + 0.065), 0.184, 0.18, "gold")
-    jewel(m, head, 0.25, 0.234, 0.298, skin, 9)
+
+    def patch(name):
+        return costumes.uv(name, i)
+
+    skin_uv = patch(skin)
+    wing_uv = patch("wing")
+    pearl = patch("pearl")
+
+    def rim_uv(u, v):
+        # Share each tiny end ring's UV across all three sides.
+        return pearl(0.5, v)
+
+    limb(m, shoulder, head, 0.082, 0.072, skin, uv=skin_uv)
+    limb(m, hip, shoulder, 0.144, 0.205, dress, 8, uv=patch("silk"))
+    limb(
+        m,
+        (hip[0] - 0.15 * fly, 0, hip[2] - 0.29),
+        hip,
+        0.384,
+        0.169,
+        dress,
+        9,
+        uv=patch("skirt"),
+    )
+    limb(m, hip, (0, 0, hip[2] + 0.065), 0.184, 0.18, "gold", uv=patch("gold"))
+    jewel(
+        m,
+        head,
+        0.25,
+        0.234,
+        0.298,
+        skin,
+        12,
+        uv=patch("tan_face" if i == 1 else "face"),
+    )
     x, y, z = head
-    jewel(m, (x - 0.079, 0, z + 0.115), 0.275, 0.269, 0.26, hair)
-    jewel(m, (x - 0.274, 0, z + 0.294), 0.165, 0.16, 0.164, hair)
+    jewel(m, (x - 0.079, 0, z + 0.115), 0.275, 0.269, 0.26, hair, 8, uv=patch("hair"))
+    jewel(m, (x - 0.274, 0, z + 0.294), 0.165, 0.16, 0.164, hair, 8, uv=patch("hair"))
     for v in [-1, 1]:
-        jewel(m, (x + 0.205, v * 0.124, z + 0.021), 0.033, 0.025, 0.041, "umber", 5)
         limb(
             m,
             (x - 0.06, v * 0.16, z),
@@ -748,23 +804,47 @@ def faery(t, i):
             0.084,
             0.01,
             skin,
+            uv=skin_uv,
         )
-        jewel(m, (x - 0.055, v * 0.25, z + 0.18), 0.085, 0.07, 0.081, wing, 5)
+        jewel(
+            m,
+            (x - 0.055, v * 0.25, z + 0.18),
+            0.085,
+            0.07,
+            0.081,
+            wing,
+            6,
+            uv=patch("flower"),
+        )
         knee = (0.058 - 0.34 * fly, v * 0.136, 0.54 + 0.12 * fly + v * 0.092 * beat)
         ankle = (-0.048 - 0.69 * fly, v * 0.15, 0.105 + 0.28 * fly + v * 0.109 * beat)
-        limb(m, (0, v * 0.105, hip[2]), knee, 0.112, 0.079, skin)
-        limb(m, knee, ankle, 0.079, 0.046, skin)
+        limb(m, (0, v * 0.075, hip[2] - 0.065), knee, 0.098, 0.079, skin, uv=skin_uv)
+        limb(m, knee, ankle, 0.079, 0.046, skin, uv=skin_uv)
         limb(
-            m, ankle, (ankle[0] + 0.182, v * 0.15, ankle[2] - 0.05), 0.079, 0.05, dress
+            m,
+            ankle,
+            (ankle[0] + 0.182, v * 0.15, ankle[2] - 0.05),
+            0.079,
+            0.05,
+            dress,
+            uv=patch("silk"),
         )
         elbow = (0.245 + 0.11 * fly, v * 0.242, 1.326 + 0.065 * beat)
         hand = (0.58 + fly * 0.04, v * 0.139, 1.38 + fly * 0.09)
         if pouring:
             hand = (0.19 if i == 1 else 0.09, v * 0.139, 0.93)
             elbow = (0.07, v * 0.24, 1.24)
-        limb(m, (shoulder[0], v * 0.152, shoulder[2]), elbow, 0.074, 0.058, skin)
-        limb(m, elbow, hand, 0.063, 0.049, skin)
-        jewel(m, hand, 0.07, 0.069, 0.064, skin, 5)
+        limb(
+            m,
+            (shoulder[0], v * 0.152, shoulder[2]),
+            elbow,
+            0.074,
+            0.058,
+            skin,
+            uv=skin_uv,
+        )
+        limb(m, elbow, hand, 0.063, 0.049, skin, uv=skin_uv)
+        jewel(m, hand, 0.07, 0.069, 0.064, skin, 6, uv=skin_uv)
         # Two veined wing lobes per side with delayed recovery of the tips.
         for k in (0, 1):
             base = (shoulder[0] - 0.125, v * 0.095, shoulder[2] - 0.11 * k)
@@ -780,13 +860,17 @@ def faery(t, i):
                     base[2] + spread * (cos(angle) + 0.37 - k * 0.94) + cross,
                 )
 
-            ring = [pt((j + 0.04) * tau / 12) for j in range(12)]
+            angles = [(j + 0.04) * tau / 12 for j in range(12)]
+            ring = [pt(a) for a in angles]
+            coords = [wing_uv(0.5 - 0.5 * cos(a), 0.5 - 0.5 * sin(a)) for a in angles]
             for j, b in enumerate(ring):
                 a = ring[j - 1]
-                m.poly([base, a, b], wing if j % 4 else "pearl")
-                limb(m, a, b, 0.018, 0.016, "ivory", 3)
-                if j in (4, 6, 8):
-                    limb(m, base, b, 0.014, 0.006, "white", 3)
+                m.poly(
+                    [base, a, b],
+                    "membrane",
+                    [wing_uv(0, 0.5), coords[j - 1], coords[j]],
+                )
+                limb(m, a, b, 0.018, 0.016, "ivory", 3, uv=rim_uv)
     return m
 
 

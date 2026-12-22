@@ -31,6 +31,22 @@ lotuses, eight yellow narcissi and the W23 Four Knots dahlia and peony ring.
 The original dashes and wreath remain available. Hour flowers controls the
 twelve animated counting flowers. Hour blooms controls decorative meadow plants.
 
+## Fairy textures
+
+[Costumes](costumes.py) draws a shared 512 × 1024 texture from the resident
+colors in [layout.py](layout.py). The build packs `silk.tga` on the existing
+2048 × 2048 page with three mip levels. Each resident has a row of wing,
+skirt, bodice, hair and ornament panels. The lower strip holds faces, skin,
+gold and pearl. UVs stay fixed through the six poses, including the cup handoff.
+
+The wing membranes use 56% material opacity. Their painted veins and spots
+share that opacity. The raised pearl rims stay solid. Blender flips V in the
+preview shader to match the game's top-down texture coordinates. Its transparent
+shader mix uses the same opacity as the exported material. Overlapping wings
+can look slightly different because the game sorts translucent triangles.
+
+Check Cottage Walk at 09:06:51 and 22:08:51 for the bench close-ups.
+
 ## Performance checks on cast1
 
 **Cottage Walk is the performance test.** At 800 × 450 on Chromecast HD,

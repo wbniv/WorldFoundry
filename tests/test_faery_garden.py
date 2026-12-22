@@ -450,7 +450,42 @@ def test_faery_scene():
             base = models.models[name][0]
             assert len(poses) == 6
             assert all(m.faces == base.faces for m in poses)
+            assert base.colors.count("membrane") == 4 * 12
+            assert all(m.colors == base.colors for m in poses)
+            assert all(m.uvs == base.uvs for m in poses)
+            assert len(base.uvs) == len(base.vertices)
+            assert all(0 < coord < 1 for pair in base.uvs for coord in pair)
             assert len({tuple(m.vertices) for m in poses}) >= 3
+
+
+def test_faery_costumes():
+    layout, costumes, materials = level_modules.load(
+        "faery_garden", "layout", "costumes", "materials"
+    )
+    atlas = costumes.make(layout.RESIDENTS, materials.PALETTE)
+    assert atlas.mode == "RGB" and atlas.size == (512, 1024)
+
+    # Check the actual sampled panels, including the top-down runtime convention.
+    def colors(name, i):
+        at = costumes.uv(name, i)
+        return {
+            atlas.getpixel((int(u * atlas.width), int(v * atlas.height)))
+            for x in range(16)
+            for y in range(16)
+            for u, v in [at(x / 16, y / 16)]
+        }
+
+    for name in ("wing", "skirt", "silk"):
+        panels = [colors(name, i) for i in range(len(layout.RESIDENTS))]
+        assert all(len(panel) > 30 for panel in panels)
+        assert len({frozenset(panel) for panel in panels}) == len(panels)
+    assert costumes.uv("wing", 0)(0, 0)[1] < costumes.uv("face", 0)(0, 0)[1]
+    flags = dict(
+        line.split("=", 1)
+        for line in (HERE / "textile.flags").read_text().splitlines()
+        if "=" in line
+    )
+    assert "silk.tga" in flags["MIPMAP_TEXTURES"].split(",")
 
 
 def test_garden_uv2_atlas():
