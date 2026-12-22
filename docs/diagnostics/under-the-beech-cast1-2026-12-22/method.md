@@ -90,3 +90,51 @@ python3 "$report/native.py" "$d/release" "$d/full" "$d/stress"
 ```
 
 For each run the analyzer prints mean FPS, five-second windows and thermal snapshots. Wide rows show house count, individual 11-second means, combined mean and counters. Counter columns are total CPU, update and render in normalized scanlines at 60 Hz with 1,125 scanlines per refresh, then draws and submitted faces. These are frame-window means, independent of physical scanout.
+
+## Isolate one setting per launch
+
+Use the same scratch build with `python3 "$report/prepare.py" "$d" --switches`. This option holds the wide view, winter at noon and 100 active house sites. The seven entries share one release APK and retain the ordinary live settings fields. Each variant changes one initial value on the exported settings object. Compare each standalone IFF with the reference before packing or submitting. For this build each variant differs by exactly one byte. Confirm that classes.dex and all native libraries match the standard APK.
+
+The coordinator can select a clock for a foreground profile. The Clocks launcher does not replay live menu edits from the profile recipe, so each state uses a separate launch. This leaves restart variation in the comparison. Each recipe includes 15 seconds of warmup and 60 seconds of measurements. Follow the same coordinator procedure above in this order.
+
+| Recipe | Changed field | Difference from reference |
+|---|---|---|
+| reference | None | Normal lighting and weather |
+| nobloom | Bloom | Disable filtering, retain composition |
+| oneblur | Bloom quality | One level instead of three |
+| nosnow | Snowfall | Disable falling flakes, retain settled snow |
+| noice | Icicles | Hide house icicles |
+| nomip | Mipmapping | Disable sampling on a level with no generated mip chains |
+| norange | Cull distant lights | Disable the shader's light range shortcut |
+| reference | None | Repeat to check drift, save as repeat |
+
+Name each evidence directory after its recipe, using `repeat` for the last one. Append one space-separated pair of directory name and coordinator job ID per line to `"$d/jobs"`. Restore the verified release. Run `python3 "$report/switches.py" "$d"` to produce the [observations](native/switches.json). The analyzer checks the launch intent, APK identity, continuous samples, dimensions, lighting allocation and 100-house markers. CPU and draw means use whole profiler windows inside the presentation interval. A level count of three in the no-bloom log refers to allocated targets. The shader's filter loop tests intensity independently.
+
+## Mipmapped texture trial
+
+Use a fresh scratch directory. Follow the build procedure above through preparation of the release APK and base recipe. Put the unmodified copy of the level in `plain` and generate a separate textured export. Avoid reusing the directory of another experiment.
+
+```bash
+level=gnome_cuckoo_village
+cp -r "wflevels/$level" "$d/plain"
+mkdir -p "$d/$level"
+WF_LEVEL_DIR="$d/$level" WF_BEECH_TEXTURES=1 \
+    blender --background --python-exit-code 1 --python "wflevels/$level/generate.py"
+cmp "wflevels/$level/$level.lev" "$d/$level/$level.lev"
+python3 "$report/prepare.py" "$d" --mips
+python3 "$report/verify_mips.py" "$d"
+```
+
+Build the diagnostic APK with the custom manifest and asset directory as above. The plain entry must match the untextured reference standalone. The other two entries share all six maps and the same mip chain. Only the Mipmapping byte differs. The global setting selects base-only or mip-filtered sampling without changing the resident pages. The [verifier](verify_mips.py) checks all six texture records, the page data in the IFF and the control byte.
+
+Use the shared coordinator to profile the following sequence in the foreground on Cast1. Keep each launch separate and record the corresponding job IDs as above.
+
+| Evidence directory | Recipe | Materials | Mipmapping |
+|---|---|---|---|
+| plain | plain | Original | On, no eligible textures |
+| linear | linear | Textured | Off |
+| mips | mips | Textured | On |
+| mips2 | mips | Textured | On |
+| linear2 | linear | Textured | Off |
+
+Restore the regular release and verify its installed hash. Run `python3 "$report/switches.py" "$d" --mips` to regenerate the [texture measurements](native/mips.json). Pair the first two textured launches, then the reversed pair. Treat any comparison against plain as a comparison of the entire material change. Filtering alone is isolated by comparing the two textured states.

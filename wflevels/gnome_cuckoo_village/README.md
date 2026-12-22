@@ -62,3 +62,9 @@ transforms. The bird counts visually. There is no recorded call.
 The current art uses Standard materials, vertex geometry and emissive lighting.
 The WATERCOLOR renderer is a separate proposal. Test long runs and camera
 clearance on target devices before release.
+
+### Optional mipmapped texture study
+
+Set `WF_BEECH_TEXTURES=1` when running the Blender generator to create six opaque colour maps and UVs for snow, tree bark, cottage timber, doors and roof frost. The generated Textile flags request the mip chain. The normal build keeps the original solid colours. In a textured build, the existing **Mipmapping** setting selects filtering. Turning it off retains the same materials and images.
+
+Use the [scratch build procedure](../../docs/diagnostics/under-the-beech-cast1-2026-12-22/method.md#mipmapped-texture-trial) to compare both states and the original without replacing the shipping assets.

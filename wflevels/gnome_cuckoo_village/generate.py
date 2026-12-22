@@ -1,6 +1,6 @@
 """Build the playable woodland and the desktop camera study."""
 
-import json, math, sys, subprocess
+import json, math, sys, subprocess, os
 from pathlib import Path
 import bpy
 from mathutils import Vector, Matrix
@@ -12,8 +12,13 @@ sys.path.insert(0, str(ROOT / "wflevels/clock_common"))
 import sky_dome
 import performance
 import rigs
+import beech_textures
 import gzip
 import hashlib
+
+textured = os.environ.get("WF_BEECH_TEXTURES") == "1"
+maps = beech_textures.write_maps(OUT) if textured else {}
+images = {name: bpy.data.images.load(str(path)) for name, path in maps.items()}
 
 sky_dome.build(
     ROOT,
@@ -31,22 +36,30 @@ sky_dome.build(
 holder = actor(
     "BeechSettings",
     "beechsettings",
-    Camera="Journey" if OUT == HERE else "Tour",
+    Camera="Journey" if OUT == HERE or textured else "Tour",
 )
 materials = {}
 
 
-def material(c):
+def material(c, texture=None):
     emitting = (group["layer"].startswith("Flame") and c == 0xFFBB49) or c == 0xFFC651
     window = group["layer"].startswith("home") and c == 0xFFBB49
     dial = group["layer"] in ("TreeFace", "MantelFace")
-    key = (c, emitting, window, dial)
+    key = (c, emitting, window, dial, texture)
     if key not in materials:
         m = bpy.data.materials.new(f"C{c:06x}")
         m.use_nodes = True
         m.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = tuple(
             ((c >> i) & 255) / 255 for i in (16, 8, 0)
         ) + (1,)
+        if texture:
+            tree = m.node_tree
+            node = tree.nodes.new("ShaderNodeTexImage")
+            node.image = images[texture]
+            tree.links.new(
+                node.outputs["Color"],
+                tree.nodes["Principled BSDF"].inputs["Base Color"],
+            )
         if dial:
             m["wf_prelit"] = True
         if emitting or window:
@@ -95,6 +108,9 @@ bones = {}
 owners = []
 
 
+face_uvs = []
+
+
 def emit():
     global vertices, faces, colors, serial
     if not faces:
@@ -121,12 +137,18 @@ def emit():
     data = bpy.data.meshes.new(name)
     data.from_pydata([v - center for v in vertices], [], faces)
     data.update()
+    uv = data.uv_layers.new(name="UVMap") if any(face_uvs) else None
     slots = {}
     for face, color in zip(data.polygons, colors, strict=True):
         if color not in slots:
             slots[color] = len(slots)
-            data.materials.append(material(color))
+            texture = beech_textures.surface(layer, color) if textured else None
+            data.materials.append(material(color, texture))
         face.material_index = slots[color]
+        if uv and face_uvs[face.index]:
+            for loop, xy in zip(face.loop_indices, face_uvs[face.index], strict=True):
+                uv.data[loop].uv = xy
+    face_uvs.clear()
     obj = actor(name, "platform", center, data)
     layer = group["layer"]
     if layer.startswith(("Worker", "ClockBird")):
@@ -151,7 +173,7 @@ def emit():
 serial = 0
 vertices, faces, colors = [], [], []
 # Merge the different primitive shapes of each entrance into one actor per gate.
-if OUT == HERE:
+if OUT == HERE or textured:
     with gzip.open(HERE / "woodland.json.gz") as stream:
         source = json.load(stream)
     for path, digest in source["inputs"].items():
@@ -174,6 +196,7 @@ for j, group in enumerate(groups):
         for point in src:
             x, y, z = mat @ point
             vertices.append(Vector((x, -z, y)))
+        texture = beech_textures.surface(group["layer"], c) if textured else None
         for i in range(0, len(ix), 3):
             face = [offset + j for j in ix[i : i + 3]]
             a, b, d = [vertices[j] for j in face]
@@ -181,6 +204,12 @@ for j, group in enumerate(groups):
                 continue
             faces.append(face)
             colors.append(c)
+            if textured:
+                face_uvs.append(
+                    beech_textures.texcoords(texture, [src[k - offset] for k in face])
+                    if texture
+                    else None
+                )
         if len(faces) > (6000 if group["layer"].startswith("Worker") else 1800):
             emit()
     if j + 1 == len(groups) or groups[j + 1]["layer"] != group["layer"]:
@@ -394,3 +423,6 @@ for layer, obj in animated:
 )
 direct["wf_Script"] = "\n".join(lines)
 finish()
+if textured:
+    with (OUT / "textile.flags").open("a") as flags:
+        flags.write("MIPMAP_TEXTURES=" + ",".join(p.name for p in maps.values()) + "\n")

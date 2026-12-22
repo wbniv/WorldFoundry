@@ -99,3 +99,26 @@ def test_reset_values_match_the_exported_beech_settings():
     descriptor = schema[:80] + schema[inherited:]
     standalone = LEVEL.parent / "gnome_cuckoo_village-standalone.iff"
     assert descriptor in standalone.read_bytes()
+
+
+def test_beech_mip_sources(tmp_path):
+    import struct
+
+    textures = level_modules.load("gnome_cuckoo_village", "beech_textures")
+    maps = textures.write_maps(tmp_path)
+    assert set(maps) == {"door", "timber", "frost", "snow", "bark", "farbark"}
+    assert textures.surface("home0", 0xFFBB49) is None  # Preserve window emission.
+    assert textures.surface("TreeFace", 0x704832) is None
+    assert textures.surface("woods", 0x704832) == "bark"
+    assert textures.surface("home99", 0x365542) == "door"
+    hashes = {}
+    for name, path in maps.items():
+        data = path.read_bytes()
+        assert struct.unpack_from("<BBB9xHHBB", data) == (0, 0, 2, 256, 256, 24, 0)
+        assert len(data) == 18 + 256 * 256 * 3
+        assert min(data[18:]) > 0
+        assert len(set(data[18::3])) > 12
+        hashes[name] = hashlib.sha256(data).digest()
+    assert len(set(hashes.values())) == len(maps)
+    for name, path in textures.write_maps(tmp_path).items():
+        assert hashlib.sha256(path.read_bytes()).digest() == hashes[name]

@@ -2,6 +2,8 @@
 
 **Journey presented 11.2 → 11.4 → 10.8 → 10.8 → 10.6 → 9.8 FPS** in successive five-second windows. Mean **10.80 FPS**, minimum window **9.8 FPS**. This is a 30-second sample of the regular release after a 15-second warmup. It uses the normal settings path. The authored default is 96 houses. Use the fixed controls below for exact counts.
 
+[Explore the frame breakdown and all 38 settings](frame.html) · [One-switch results](switches.json)
+
 ## Wide view
 
 | Houses | Five-second FPS in each repeat | 11-second means | Combined FPS | Draws | Submitted faces | CPU scanlines |

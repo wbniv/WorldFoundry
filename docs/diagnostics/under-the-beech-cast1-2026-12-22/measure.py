@@ -10,7 +10,9 @@ N = 1_000_000_000
 COUNTS = [0, 25, 50, 100]
 
 
-def profile(directory):
+def profile(directory, *, fixed_100=False):
+    fixed_100 = fixed_100 or directory.name == "stress"
+
     def read(name):
         return json.loads((directory / name).read_text())
 
@@ -67,9 +69,7 @@ def profile(directory):
         )
         if markers and counts and cpu:
             sec, houses = map(float, markers[-1])
-            assert houses == (
-                100 if directory.name == "stress" else COUNTS[int(sec // 15)]
-            )
+            assert houses == (100 if fixed_100 else COUNTS[int(sec // 15)])
             windows.append(
                 dict(
                     start_ns=a,
@@ -83,7 +83,7 @@ def profile(directory):
     assert len(windows) > 10
     data["windows"] = windows
 
-    if directory.name == "stress":
+    if fixed_100:
         assert all(float(x) == 100 for x in re.findall(r"BH [\d.]+ ([\d.]+)", log))
         return data
 
