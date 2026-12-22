@@ -1,0 +1,15 @@
+# heavy coordinator evidence stays local; the summaries, receipts and screenshots are kept
+*/logcat.txt
+*/wf.log
+*/run-1/wf.log
+*/run-1/presents-ns.json
+*/run-1/surfaceflinger-layers.txt
+*/run-1/settling-samples.json
+*/run-1/segments.json
+*/installer-session*.txt
+*/installer-session*.json
+*/commands.json
+*/connection-attempts.json
+*/pre-install-launcher.json
+*/cleanup-commands.json
+*/panel-dismissal.json

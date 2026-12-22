@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "intent": {
+    "extras": {
+      "org.worldfoundry.screensaver.LEVEL": "walden_ducks"
+    }
+  },
+  "outcome": "resolved",
+  "resolve": {
+    "command": [
+      "cmd",
+      "package",
+      "resolve-activity",
+      "--brief",
+      "-n",
+      "org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity"
+    ],
+    "output_tail": "priority=0 preferredOrder=0 match=0x0 specificIndex=-1 isDefault=false\norg.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity\n",
+    "component": "org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity"
+  },
+  "activity": "org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity",
+  "dispatch": "answered",
+  "output_tail": "Starting: Intent { cmp=org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity (has extras) }\nStatus: ok\nLaunchState: COLD\nActivity: org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity\nTotalTime: 1707\nWaitTime: 1735\nComplete\n",
+  "foreground_verified": true
+}

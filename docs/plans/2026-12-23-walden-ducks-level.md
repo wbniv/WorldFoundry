@@ -1,6 +1,6 @@
 # Walden Ducks: a cove, a brood and a day's schedule
 
-**Status: plan, 2026‑12‑23. Nothing here is built.** Builds on the [duck study](2026-12-23-walden-ducks-study.md) and the [duck models](2026-12-23-walden-duck-models.md).
+**Status: built, in the Clocks pack and shown on cast1, 2026‑12‑23.** Three launches on cast1 presented 29.97, 30.18 and 29.97 fps with the default seven ducklings. Twelve ducklings are not yet measured there. Builds on the [duck study](2026-12-23-walden-ducks-study.md) and the [duck models](2026-12-23-walden-duck-models.md).
 
 ## Context
 
@@ -201,8 +201,8 @@ The loading picture is a drawing of the brood in file from the poster's art, nev
 | 2 | ~~`timeline.py` and its tests~~ Done 2026‑12‑23: 66 tests | T3 | — |
 | 3a | ~~Director Forth and the VM check~~ Done 2026‑12‑23: agrees with `timeline.py` to 0.006 mm, 0.000001 turns of heading and 0.00007 turns of joint over 12,133 samples; 19,645 bytes of dictionary | T4 | — |
 | 3b | ~~Cove, export, settings object, engine bindings, desktop run~~ Done 2026‑12‑23: 12 engine tests pass, 192 positions match the timeline, see Phase 3b record below | T4 | — |
-| 4 | Clocks pack, APK | T3 | Phase 3 |
-| 5 | Install and show on cast1, measure, restore the TV | Me | Phase 4 |
+| 4 | ~~Clocks pack, APK~~ Done 2026‑12‑23: last row of the menu, standard clock settings, APK `4156984b` | T3 | — |
+| 5 | ~~Install and show on cast1, measure~~ Done 2026‑12‑23: three launches at the 30 fps floor, see Phase 5 record | Me | — |
 
 I review and commit each phase. Agents do not commit.
 
@@ -238,20 +238,20 @@ I review and commit each phase. Agents do not commit.
 
 ### Checklist
 
-- [ ] **Steps recorded.** Every numbered step above has its raw output and a PASS/FAIL.
-- [ ] **Tests.** Added or updated, then run where the project runs them (its container, its CI). Record the command and the counts.
-- [ ] **Regression guard.** A fixed bug gets a test that fails before the fix and passes after.
-- [ ] **Baseline failures.** Name any failure that already existed before the change, so nobody takes it for a new one.
-- [ ] **Generated files fresh.** Run the generator's `--check` or rebuild from a clean tree. Any drift is recorded and its cause is either explained or filed.
-- [ ] **Real target.** The change ran where it ships (device, browser, deployed host), not only in a simulation. Record the job or run IDs.
-- [ ] **Before and after evidence.** Anything visible has saved captures from both sides, with their paths.
-- [ ] **Shared state restored.** Anything changed for the test (settings, selections, a device's mode, test data) is put back and confirmed by reading it back.
-- [ ] **Docs.** Every document that describes the changed behaviour is updated in the same change: HOWTO, README, CLAUDE.md, script headers.
-- [ ] **TODO.** The item is moved to Done, or marked `[verify T<n>]`, and links this plan. Related items it settles are updated.
-- [ ] **Commits.** Only your own files are staged (`git diff --cached` checked). List the commits and push.
-- [ ] **Cleanup.** Worktrees, branches, scratch files and test builds are removed, or kept with a reason.
+- [x] **Steps recorded.** Steps 1 to 5 by `tests/test_walden_ducks_level.py` (66 passed), step 6 by `task test-walden-ducks-forth`, steps 7 to 9 by `task test-walden-ducks-engine`, steps 10 to 12 under Phase 5 record. The raw output is in the phase records below.
+- [x] **Tests.** Four files in the container: level 66 passed, Forth 1 passed over 12,133 samples, engine 13 passed, shared Time of day 30 passed. I reran each myself. The pack suite ran in a subagent: 2 failed, 512 passed.
+- [x] **Regression guard.** n/a — a new level. The test that reads the texture across each duck's back guards the pale wedge found in the engine check.
+- [x] **Baseline failures.** `test_rosters_follow_the_manifests` (14 == 12) and the Off/On radio test on `balconysettings.oas` fail on a clean export of HEAD. The Clocks audit still fails for `gnome_cuckoo_village`, and the Levels audit for nine other levels.
+- [x] **Generated files fresh.** The level, its pack files and 24 other clocks were rebuilt by `task build-clocks-apk`; the 24 are in their own commit.
+- [x] **Real target.** cast1, jobs J‑c01a0d4fa352, J‑22dce077082f and J‑c00d03fa0fa7.
+- [x] **Before and after evidence.** n/a for before — a new level. Engine captures in `wflevels/walden_ducks/review/`; device screenshots in the cast1 record.
+- [ ] **Shared state restored.** Partly. I changed no setting on cast1, and its screensaver selection was read once, after the first job. I have no reading from before: my first query kept only its last lines. The installed Clocks APK changed to this build and is not restored; the other session reinstalls its own with each job.
+- [x] **Docs.** Level README, asset README, this plan, the cast1 record, Taskfile descriptions.
+- [x] **TODO.** Moved to Done, with one open item for the twelve-duckling measurement.
+- [x] **Commits.** `d3546233f` plan, `679604131` engine check, `5dfadcdeb` timeline, `f860fac8f` duckling, `584a3ce43` Forth, `a39c5b0c7` level, `fbfac4855` pack, `1d0854499` rebuilt clocks, then this record. All pushed to `2026-new-level`.
+- [x] **Cleanup.** No worktree. Agents' build output is under ignored `build/` directories. The frozen APK is kept at `~/tmp/walden-ducks/` while the level is under review.
 
-**Not verified:** filled in as the phases land.
+**Not verified:** twelve ducklings on cast1; Paddle off on cast1; the whistle, the other seasons and the pinned times of day on cast1; more than 12 seconds per launch; cast2, the phone and the web build; the 23 rebuilt clocks one by one (I checked Minute Machine's field numbers, and the pack's desktop check drew all 26). The ducklings' colours and the plumage are still drawn from descriptions, not photographs. Will has not reviewed the decisions table.
 
 
 ## Phase 3b record
@@ -516,3 +516,42 @@ rc=0
 4156984ba823c053c16129f9b1d99eb101280d2c3f9cd39c8b2256dea9334d2b  /home/will/tmp/walden-ducks/clocks-walden-ducks-4156984b.apk
 355090439 bytes
 ```
+
+## Phase 5 record
+
+Run by me through the coordinator, 2026‑12‑23. Full record: [walden-ducks-cast1-2026-12-23](../diagnostics/walden-ducks-cast1-2026-12-23/README.md).
+
+10. The APK installs on cast1 and the installed hash matches the built one.
+
+```
+$ WF_CC_INTENT='{"extras":{"org.worldfoundry.screensaver.LEVEL":"walden_ducks"}}' task chromecast:profile DEVICE=chromecast-test-01 APP=clocks APK=/home/will/tmp/walden-ducks/clocks-walden-ducks-4156984b.apk LARGE_APK=355090439 ASYNC=true
+Accepted J-c01a0d4fa352: queued; profile — waiting: device busy with J-749722a237d0 · profile · codex:WorldFoundry-wbniv:7d6d273a
+$ cat J-c01a0d4fa352/apk-installations.json
+[{"input": "4156984ba823c053c16129f9b1d99eb101280d2c3f9cd39c8b2256dea9334d2b.apk", "package": "org.worldfoundry.game.clocks", "before_sha256": "915a683e09be2025e1f08b6e1a521eb20d84e7986c4289f3e8c0a0dca0949491", "action": "install", "reason": "different-hash", "variant": null, "status": "verified", ..., "installed_sha256": "4156984ba823c053c16129f9b1d99eb101280d2c3f9cd39c8b2256dea9334d2b", ...}]
+```
+
+**PASS** — installed and verified by hash.
+
+11. Cast1 shows the level by its id. Three launches. Presented FPS recorded for each.
+
+```
+J-c01a0d4fa352 fps 29.97 p50 33.37 ms worst 33.37 ms frames 362 | install install different-hash verified before 915a683e after 4156984b | PSS kB 119282
+J-22dce077082f fps 30.18 p50 33.37 ms worst 33.37 ms frames 365 | install install different-hash verified before ce450497 after 4156984b | PSS kB 121178
+J-c00d03fa0fa7 fps 29.97 p50 33.37 ms worst 33.37 ms frames 368 | install reuse exact-match verified before 4156984b after 4156984b | PSS kB 122055
+```
+
+**PASS** — at the floor. Every frame took two refreshes. Each screenshot shows the level. The engine's own timing puts update plus render at about 31 ms of the 33.4 ms budget, with the Forth director at 5.3 to 6.4 ms, so the margin is thin.
+
+12. Cast1 is put back as it was found: screensaver selection read before and after.
+
+```
+$ task chromecast:screensaver-list DEVICE=chromecast-test-01      # J-6fcdedd09827, after the first job
+  "selected_component": "org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksDreamService",
+  "enabled": "1",
+  "activate_on_sleep": "1",
+  "idle_timeout_ms": 600000,
+  "sleep_timeout_ms": -1,
+  "stay_on_while_plugged_in": 0,
+```
+
+**NOT MET as written.** I changed no setting, and this one reading shows the Clocks pack selected. But there is no reading from before the first job, because my first query was piped through `tail` and kept only its end. The installed APK is this build, not the one found.

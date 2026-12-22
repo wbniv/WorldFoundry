@@ -1,8 +1,14 @@
 | Date | Change |
 |------|--------|
+| [2026-12-23](https://github.com/wbniv/WorldFoundry/commit/fbfac4855) | Add Walden Ducks to the Clocks pack with the standard clock settings |
 | [2026-12-23](https://github.com/wbniv/WorldFoundry/commit/a39c5b0c7) | Build the Walden Ducks level and prove it in the desktop engine |
 
 <!--history-meta v1
+fbfac4855	author	Will Norris
+fbfac4855	added	21
+fbfac4855	deleted	4
+fbfac4855	files	1
+fbfac4855	body	The level is the last row of the Clocks menu, with an About picture, a\ndrawn loading picture (the hen and seven ducklings, from the poster's\nart, never an engine capture), a settings form and a registry row. The\npack has no supported way to keep a level out of rotation, so it is in.\n\nIts settings now follow the Clocks standard: Time of day (Local, Dawn,\nDay, Dusk, Night) plus a Fast day switch, default On, in place of the\nplan's Time; Camera motion (Journey, Still, Brood, Wood ducks,\nMerganser) in place of View. They map onto the director's unchanged\nindexes. The shared Time of day test passes for it without a skip.\n\nRerun by me: test_clock_time_of_day 30 passed; test-walden-ducks-engine\n13 passed, 224 positions matching the timeline. A subagent reported the\npack tests at 2 failed, 512 passed, both failures also on a clean HEAD\n(the 14 == 12 roster and balconysettings.oas), and both audits passing\nfor this level.\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqMwFQ6ccdpbpsRCBAH
 a39c5b0c7	author	Will Norris
 a39c5b0c7	added	95
 a39c5b0c7	deleted	0
