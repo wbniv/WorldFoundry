@@ -11,6 +11,36 @@ SOURCE = ROOT / "wfsource/source"
 GL = SOURCE / "gfx/glpipeline"
 
 
+def test_auto_scene_resolution(tmp_path):
+    source = tmp_path / "resolution.cc"
+    source.write_text(
+        r"""
+#include <gfx/glpipeline/scene_resolution.hp>
+#include <cassert>
+int main() {
+    auto check = [](const char* device, int w, int h, int divisor, int x, int y) {
+        auto s = wf_scene::resolution(w, h, divisor, device);
+        assert(s.width == x && s.height == y);
+    };
+    for (auto device : {"boreal", "sabrina"}) {
+        check(device,1920,1080,0,800,450);
+        check(device,3840,2160,0,800,450);
+        check(device,640,360,0,640,360);
+        check(device,1920,1080,1,1920,1080);
+        check(device,1920,1080,2,960,540);
+        check(device,3840,2160,3,1280,720);
+    }
+    check("another-tv",1920,1080,0,640,360);
+    check("",3840,2160,0,1280,720);
+    check(nullptr,1920,1080,0,1920,1080);
+}
+"""
+    )
+    exe = tmp_path / "resolution"
+    subprocess.run(["c++", "-std=c++17", "-I", SOURCE, source, "-o", exe], check=True)
+    subprocess.run([exe], check=True)
+
+
 @pytest.mark.skipif(not os.environ.get("DISPLAY"), reason="requires X11")
 def test_scene_lighting(tmp_path):
     backend = (GL / "backend_modern.cc").read_text()
@@ -23,6 +53,8 @@ def test_scene_lighting(tmp_path):
     source.write_text(
         r"""
 #define GL_GLEXT_PROTOTYPES
+#include <game/scene_size_profile.hp>
+#include <gfx/glpipeline/scene_resolution.hp>
 #include <GL/gl.h>
 #include <GL/glx.h>
 #include <gfx/renderer_backend.hp>

@@ -13,5 +13,13 @@ void applyChanged(const wfprops::Object& holder);
 void applyAtLoad(const wfprops::Registry& registry);
 // Levels without this setting retain the default-on sampler policy.
 bool mipmappingEnabled();
+
+// Optional mesh_rendering.inc controls. Levels without the sheet keep their renderer defaults.
+struct MeshSettings {
+    bool cull = false;
+    bool batch = false;
+    bool hasBatchControl = false;
+};
+MeshSettings meshSettings();
 }
 #endif

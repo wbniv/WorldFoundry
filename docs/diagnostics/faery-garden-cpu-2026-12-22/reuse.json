@@ -1,0 +1,494 @@
+{
+  "still": {
+    "totals": {
+      "draws": 2130,
+      "bytes": 5086080,
+      "repeat": 2130,
+      "repeat_bytes": 5086080,
+      "repeat_with_matrices": 2130,
+      "matrix_bytes_matched": 5086080,
+      "up_to_384_bytes": 750,
+      "small_bytes": 116730
+    },
+    "comparisons": [
+      {
+        "draws": 142,
+        "bytes": 339072,
+        "repeat": 142,
+        "repeat_bytes": 339072,
+        "repeat_with_matrices": 142,
+        "matrix_bytes_matched": 339072,
+        "up_to_384_bytes": 50,
+        "small_bytes": 7782
+      },
+      {
+        "draws": 142,
+        "bytes": 339072,
+        "repeat": 142,
+        "repeat_bytes": 339072,
+        "repeat_with_matrices": 142,
+        "matrix_bytes_matched": 339072,
+        "up_to_384_bytes": 50,
+        "small_bytes": 7782
+      },
+      {
+        "draws": 142,
+        "bytes": 339072,
+        "repeat": 142,
+        "repeat_bytes": 339072,
+        "repeat_with_matrices": 142,
+        "matrix_bytes_matched": 339072,
+        "up_to_384_bytes": 50,
+        "small_bytes": 7782
+      },
+      {
+        "draws": 142,
+        "bytes": 339072,
+        "repeat": 142,
+        "repeat_bytes": 339072,
+        "repeat_with_matrices": 142,
+        "matrix_bytes_matched": 339072,
+        "up_to_384_bytes": 50,
+        "small_bytes": 7782
+      },
+      {
+        "draws": 142,
+        "bytes": 339072,
+        "repeat": 142,
+        "repeat_bytes": 339072,
+        "repeat_with_matrices": 142,
+        "matrix_bytes_matched": 339072,
+        "up_to_384_bytes": 50,
+        "small_bytes": 7782
+      },
+      {
+        "draws": 142,
+        "bytes": 339072,
+        "repeat": 142,
+        "repeat_bytes": 339072,
+        "repeat_with_matrices": 142,
+        "matrix_bytes_matched": 339072,
+        "up_to_384_bytes": 50,
+        "small_bytes": 7782
+      },
+      {
+        "draws": 142,
+        "bytes": 339072,
+        "repeat": 142,
+        "repeat_bytes": 339072,
+        "repeat_with_matrices": 142,
+        "matrix_bytes_matched": 339072,
+        "up_to_384_bytes": 50,
+        "small_bytes": 7782
+      },
+      {
+        "draws": 142,
+        "bytes": 339072,
+        "repeat": 142,
+        "repeat_bytes": 339072,
+        "repeat_with_matrices": 142,
+        "matrix_bytes_matched": 339072,
+        "up_to_384_bytes": 50,
+        "small_bytes": 7782
+      },
+      {
+        "draws": 142,
+        "bytes": 339072,
+        "repeat": 142,
+        "repeat_bytes": 339072,
+        "repeat_with_matrices": 142,
+        "matrix_bytes_matched": 339072,
+        "up_to_384_bytes": 50,
+        "small_bytes": 7782
+      },
+      {
+        "draws": 142,
+        "bytes": 339072,
+        "repeat": 142,
+        "repeat_bytes": 339072,
+        "repeat_with_matrices": 142,
+        "matrix_bytes_matched": 339072,
+        "up_to_384_bytes": 50,
+        "small_bytes": 7782
+      },
+      {
+        "draws": 142,
+        "bytes": 339072,
+        "repeat": 142,
+        "repeat_bytes": 339072,
+        "repeat_with_matrices": 142,
+        "matrix_bytes_matched": 339072,
+        "up_to_384_bytes": 50,
+        "small_bytes": 7782
+      },
+      {
+        "draws": 142,
+        "bytes": 339072,
+        "repeat": 142,
+        "repeat_bytes": 339072,
+        "repeat_with_matrices": 142,
+        "matrix_bytes_matched": 339072,
+        "up_to_384_bytes": 50,
+        "small_bytes": 7782
+      },
+      {
+        "draws": 142,
+        "bytes": 339072,
+        "repeat": 142,
+        "repeat_bytes": 339072,
+        "repeat_with_matrices": 142,
+        "matrix_bytes_matched": 339072,
+        "up_to_384_bytes": 50,
+        "small_bytes": 7782
+      },
+      {
+        "draws": 142,
+        "bytes": 339072,
+        "repeat": 142,
+        "repeat_bytes": 339072,
+        "repeat_with_matrices": 142,
+        "matrix_bytes_matched": 339072,
+        "up_to_384_bytes": 50,
+        "small_bytes": 7782
+      },
+      {
+        "draws": 142,
+        "bytes": 339072,
+        "repeat": 142,
+        "repeat_bytes": 339072,
+        "repeat_with_matrices": 142,
+        "matrix_bytes_matched": 339072,
+        "up_to_384_bytes": 50,
+        "small_bytes": 7782
+      }
+    ]
+  },
+  "ticking": {
+    "totals": {
+      "draws": 2130,
+      "bytes": 5086080,
+      "repeat": 2130,
+      "repeat_bytes": 5086080,
+      "repeat_with_matrices": 2130,
+      "matrix_bytes_matched": 5086080,
+      "up_to_384_bytes": 750,
+      "small_bytes": 116730
+    },
+    "comparisons": [
+      {
+        "draws": 142,
+        "bytes": 339072,
+        "repeat": 142,
+        "repeat_bytes": 339072,
+        "repeat_with_matrices": 142,
+        "matrix_bytes_matched": 339072,
+        "up_to_384_bytes": 50,
+        "small_bytes": 7782
+      },
+      {
+        "draws": 142,
+        "bytes": 339072,
+        "repeat": 142,
+        "repeat_bytes": 339072,
+        "repeat_with_matrices": 142,
+        "matrix_bytes_matched": 339072,
+        "up_to_384_bytes": 50,
+        "small_bytes": 7782
+      },
+      {
+        "draws": 142,
+        "bytes": 339072,
+        "repeat": 142,
+        "repeat_bytes": 339072,
+        "repeat_with_matrices": 142,
+        "matrix_bytes_matched": 339072,
+        "up_to_384_bytes": 50,
+        "small_bytes": 7782
+      },
+      {
+        "draws": 142,
+        "bytes": 339072,
+        "repeat": 142,
+        "repeat_bytes": 339072,
+        "repeat_with_matrices": 142,
+        "matrix_bytes_matched": 339072,
+        "up_to_384_bytes": 50,
+        "small_bytes": 7782
+      },
+      {
+        "draws": 142,
+        "bytes": 339072,
+        "repeat": 142,
+        "repeat_bytes": 339072,
+        "repeat_with_matrices": 142,
+        "matrix_bytes_matched": 339072,
+        "up_to_384_bytes": 50,
+        "small_bytes": 7782
+      },
+      {
+        "draws": 142,
+        "bytes": 339072,
+        "repeat": 142,
+        "repeat_bytes": 339072,
+        "repeat_with_matrices": 142,
+        "matrix_bytes_matched": 339072,
+        "up_to_384_bytes": 50,
+        "small_bytes": 7782
+      },
+      {
+        "draws": 142,
+        "bytes": 339072,
+        "repeat": 142,
+        "repeat_bytes": 339072,
+        "repeat_with_matrices": 142,
+        "matrix_bytes_matched": 339072,
+        "up_to_384_bytes": 50,
+        "small_bytes": 7782
+      },
+      {
+        "draws": 142,
+        "bytes": 339072,
+        "repeat": 142,
+        "repeat_bytes": 339072,
+        "repeat_with_matrices": 142,
+        "matrix_bytes_matched": 339072,
+        "up_to_384_bytes": 50,
+        "small_bytes": 7782
+      },
+      {
+        "draws": 142,
+        "bytes": 339072,
+        "repeat": 142,
+        "repeat_bytes": 339072,
+        "repeat_with_matrices": 142,
+        "matrix_bytes_matched": 339072,
+        "up_to_384_bytes": 50,
+        "small_bytes": 7782
+      },
+      {
+        "draws": 142,
+        "bytes": 339072,
+        "repeat": 142,
+        "repeat_bytes": 339072,
+        "repeat_with_matrices": 142,
+        "matrix_bytes_matched": 339072,
+        "up_to_384_bytes": 50,
+        "small_bytes": 7782
+      },
+      {
+        "draws": 142,
+        "bytes": 339072,
+        "repeat": 142,
+        "repeat_bytes": 339072,
+        "repeat_with_matrices": 142,
+        "matrix_bytes_matched": 339072,
+        "up_to_384_bytes": 50,
+        "small_bytes": 7782
+      },
+      {
+        "draws": 142,
+        "bytes": 339072,
+        "repeat": 142,
+        "repeat_bytes": 339072,
+        "repeat_with_matrices": 142,
+        "matrix_bytes_matched": 339072,
+        "up_to_384_bytes": 50,
+        "small_bytes": 7782
+      },
+      {
+        "draws": 142,
+        "bytes": 339072,
+        "repeat": 142,
+        "repeat_bytes": 339072,
+        "repeat_with_matrices": 142,
+        "matrix_bytes_matched": 339072,
+        "up_to_384_bytes": 50,
+        "small_bytes": 7782
+      },
+      {
+        "draws": 142,
+        "bytes": 339072,
+        "repeat": 142,
+        "repeat_bytes": 339072,
+        "repeat_with_matrices": 142,
+        "matrix_bytes_matched": 339072,
+        "up_to_384_bytes": 50,
+        "small_bytes": 7782
+      },
+      {
+        "draws": 142,
+        "bytes": 339072,
+        "repeat": 142,
+        "repeat_bytes": 339072,
+        "repeat_with_matrices": 142,
+        "matrix_bytes_matched": 339072,
+        "up_to_384_bytes": 50,
+        "small_bytes": 7782
+      }
+    ]
+  },
+  "walk": {
+    "totals": {
+      "draws": 801,
+      "bytes": 1218384,
+      "repeat": 502,
+      "repeat_bytes": 641400,
+      "repeat_with_matrices": 0,
+      "matrix_bytes_matched": 0,
+      "up_to_384_bytes": 308,
+      "small_bytes": 53646
+    },
+    "comparisons": [
+      {
+        "draws": 40,
+        "bytes": 69090,
+        "repeat": 26,
+        "repeat_bytes": 47016,
+        "repeat_with_matrices": 0,
+        "matrix_bytes_matched": 0,
+        "up_to_384_bytes": 14,
+        "small_bytes": 2574
+      },
+      {
+        "draws": 42,
+        "bytes": 70452,
+        "repeat": 24,
+        "repeat_bytes": 35964,
+        "repeat_with_matrices": 0,
+        "matrix_bytes_matched": 0,
+        "up_to_384_bytes": 16,
+        "small_bytes": 2820
+      },
+      {
+        "draws": 44,
+        "bytes": 73578,
+        "repeat": 24,
+        "repeat_bytes": 33612,
+        "repeat_with_matrices": 0,
+        "matrix_bytes_matched": 0,
+        "up_to_384_bytes": 16,
+        "small_bytes": 2826
+      },
+      {
+        "draws": 46,
+        "bytes": 74298,
+        "repeat": 19,
+        "repeat_bytes": 26106,
+        "repeat_with_matrices": 0,
+        "matrix_bytes_matched": 0,
+        "up_to_384_bytes": 18,
+        "small_bytes": 3288
+      },
+      {
+        "draws": 52,
+        "bytes": 78876,
+        "repeat": 23,
+        "repeat_bytes": 29310,
+        "repeat_with_matrices": 0,
+        "matrix_bytes_matched": 0,
+        "up_to_384_bytes": 21,
+        "small_bytes": 3726
+      },
+      {
+        "draws": 53,
+        "bytes": 80904,
+        "repeat": 38,
+        "repeat_bytes": 53688,
+        "repeat_with_matrices": 0,
+        "matrix_bytes_matched": 0,
+        "up_to_384_bytes": 21,
+        "small_bytes": 3720
+      },
+      {
+        "draws": 54,
+        "bytes": 82608,
+        "repeat": 31,
+        "repeat_bytes": 33252,
+        "repeat_with_matrices": 0,
+        "matrix_bytes_matched": 0,
+        "up_to_384_bytes": 21,
+        "small_bytes": 3720
+      },
+      {
+        "draws": 57,
+        "bytes": 84450,
+        "repeat": 36,
+        "repeat_bytes": 40350,
+        "repeat_with_matrices": 0,
+        "matrix_bytes_matched": 0,
+        "up_to_384_bytes": 23,
+        "small_bytes": 4116
+      },
+      {
+        "draws": 57,
+        "bytes": 84990,
+        "repeat": 37,
+        "repeat_bytes": 39042,
+        "repeat_with_matrices": 0,
+        "matrix_bytes_matched": 0,
+        "up_to_384_bytes": 23,
+        "small_bytes": 4104
+      },
+      {
+        "draws": 57,
+        "bytes": 85020,
+        "repeat": 44,
+        "repeat_bytes": 60642,
+        "repeat_with_matrices": 0,
+        "matrix_bytes_matched": 0,
+        "up_to_384_bytes": 23,
+        "small_bytes": 4104
+      },
+      {
+        "draws": 58,
+        "bytes": 85944,
+        "repeat": 36,
+        "repeat_bytes": 41586,
+        "repeat_with_matrices": 0,
+        "matrix_bytes_matched": 0,
+        "up_to_384_bytes": 22,
+        "small_bytes": 3888
+      },
+      {
+        "draws": 58,
+        "bytes": 85260,
+        "repeat": 37,
+        "repeat_bytes": 44388,
+        "repeat_with_matrices": 0,
+        "matrix_bytes_matched": 0,
+        "up_to_384_bytes": 21,
+        "small_bytes": 3510
+      },
+      {
+        "draws": 61,
+        "bytes": 87612,
+        "repeat": 37,
+        "repeat_bytes": 43512,
+        "repeat_with_matrices": 0,
+        "matrix_bytes_matched": 0,
+        "up_to_384_bytes": 23,
+        "small_bytes": 3750
+      },
+      {
+        "draws": 61,
+        "bytes": 87630,
+        "repeat": 45,
+        "repeat_bytes": 59310,
+        "repeat_with_matrices": 0,
+        "matrix_bytes_matched": 0,
+        "up_to_384_bytes": 23,
+        "small_bytes": 3750
+      },
+      {
+        "draws": 61,
+        "bytes": 87672,
+        "repeat": 45,
+        "repeat_bytes": 53622,
+        "repeat_with_matrices": 0,
+        "matrix_bytes_matched": 0,
+        "up_to_384_bytes": 23,
+        "small_bytes": 3750
+      }
+    ]
+  }
+}

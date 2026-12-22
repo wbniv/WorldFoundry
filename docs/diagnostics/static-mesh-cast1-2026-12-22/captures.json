@@ -1,0 +1,45 @@
+{
+    "intent": {
+        "extras": {
+            "org.worldfoundry.screensaver.LEVEL": "fg_engine"
+        }
+    },
+    "input_script": [
+        {
+            "at": 140,
+            "capture": "frame0"
+        },
+        {
+            "at": 148,
+            "capture": "frame1"
+        },
+        {
+            "at": 156,
+            "capture": "frame2"
+        },
+        {
+            "at": 164,
+            "capture": "frame3"
+        },
+        {
+            "at": 172,
+            "capture": "frame4"
+        },
+        {
+            "at": 180,
+            "capture": "frame5"
+        },
+        {
+            "at": 188,
+            "capture": "frame6"
+        },
+        {
+            "at": 196,
+            "capture": "frame7"
+        },
+        {
+            "at": 204,
+            "capture": "frame8"
+        }
+    ]
+}

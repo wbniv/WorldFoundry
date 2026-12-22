@@ -125,6 +125,16 @@ bash "$v/build_preview.sh" --study
 python3 "$v/check_study.py" /tmp/beech-study --capture
 ```
 
+## Choose the scene resolution
+
+**Auto renders at 800 × 450 on Chromecast HD and Chromecast 4K** for all levels using the modern GL scene lighting pass. The scene is scaled to the output viewport. The camera framing, UI, FPS overlay and display mode stay unchanged. Other devices retain their existing Auto behavior.
+
+At 800 × 450 a widescreen scene has square samples. In a fixed Færy Garden comparison, cast1 gained 56% more scene pixels for about 0.8 FPS less than its previous 640 × 360 default. Cast2 gained 8 FPS compared with 1280 × 720. The [decision and measurements](../plans/2026-12-22-chromecast-auto-resolution.md) cover the test conditions and the tradeoff for other scenes.
+
+![Mean FPS in the fixed Færy Garden comparison at six resolutions. Auto selects 800 × 450 on both Chromecasts.](../diagnostics/faery-garden-gpu-2026-12-22/auto-resolution.svg)
+
+Leave **Scene resolution** at **Auto** to inherit the shared policy. Full, Half and Third explicitly select a divisor of each viewport dimension. An authored choice such as Under the Beech’s Full takes precedence. For a one-launch GL comparison, pass `--scene-size=640x540` or a comma-separated list of sizes. This diagnostic option overrides the level value and enables frame profiling. Check the `Scene lighting` log entry for the allocated scene dimensions and `surface=` for the output.
+
 ## Measure and release
 
 For a performance comparison, use one running build with live settings. Hold the camera, wall time, population, resolution, exposure and animation phase fixed. Show FPS. Change only one effect at a time. For the beech trial use off → on → off, settle for five seconds after each change and record three complete 30-second windows. Record FPS over time, device, backend, settings and the active light count. Restore normal defaults and replay a moving view. The seven separate builds above check correctness only.

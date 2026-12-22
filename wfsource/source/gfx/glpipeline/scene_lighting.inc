@@ -139,13 +139,17 @@ void main(){
         int n=std::max(1,std::min(4,fx.levels));
         // Tile-based GPUs pay for every off-screen pixel twice. Keep UI and
         // the final composite at the surface size, and scale the scene only.
-        int divisor=std::max(1,std::min(3,fx.divisor));
-#if defined(__ANDROID__)
-        if (fx.divisor==0) divisor=std::min(3,(viewport[2]+799)/800);
-#endif
-        const int width=std::max(1,viewport[2]/divisor);
-        const int height=std::max(1,viewport[3]/divisor);
-        const bool compact=divisor>1;
+        const auto targetSize = wf_scene::resolution(viewport[2], viewport[3], fx.divisor,
+                                                      wf_scene::androidDevice());
+        int width = targetSize.width;
+        int height = targetSize.height;
+        auto& grid = wf_profile::sceneSizes();
+        if (grid.count) {
+            const auto size = grid.select(viewport[2], viewport[3], wf_profile::SceneSizes::Clock::now());
+            width = size.width;
+            height = size.height;
+        }
+        const bool compact=width!=viewport[2] || height!=viewport[3];
         // GLES forbids blitting to a multisampled draw framebuffer.
         GLint samples = 0;
         if (compact && fx.compactComposite) glGetIntegerv(GL_SAMPLE_BUFFERS,&samples);

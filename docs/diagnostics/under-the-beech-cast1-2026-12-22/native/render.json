@@ -1,0 +1,386 @@
+{
+  "reference": {
+    "job": "J-e55ef857b149",
+    "device": "chromecast-test-01",
+    "resolution": "1920x1080",
+    "apk": "9dd32d001d0f469e47219560ff1fba44c8e7cc71d24c6bbd6fc1fc7c3fee787b",
+    "thermal": [
+      "0"
+    ],
+    "fps": 11.074052939824055,
+    "fps_windows": [
+      11.0,
+      11.0,
+      11.0,
+      11.0,
+      11.2,
+      11.0,
+      11.2,
+      11.2,
+      10.8,
+      11.2,
+      11.0,
+      11.2
+    ],
+    "views": {
+      "100": {
+        "fps": 11.074053,
+        "intervals": [
+          11.0,
+          11.0,
+          11.0,
+          11.0,
+          11.2,
+          11.0,
+          11.2,
+          11.2,
+          10.8,
+          11.2,
+          11.0,
+          11.2
+        ],
+        "cpu_windows": [
+          273956446774172,
+          273961451229799,
+          273966457018468,
+          273971513763804,
+          273976575351806,
+          273981615301225,
+          273986641774936,
+          273991677372064,
+          273996678232899,
+          274001710345318
+        ],
+        "samples": 112,
+        "controls": 334,
+        "gpu_frames": 111,
+        "sampled": 4891.91,
+        "control": 3519.79,
+        "probe": 3648.85,
+        "parts": {
+          "traversal": 84.86,
+          "lighting": 10.77,
+          "actor": 142.29,
+          "transform": 155.41,
+          "static_mesh": 300.76,
+          "faces": 852.25,
+          "indices": 269.74,
+          "stream": 302.94,
+          "state": 587.35,
+          "index_upload": 387.18,
+          "vertex_upload": 29.12,
+          "draw": 1646.42,
+          "bloom": 102.32,
+          "composite": 20.5
+        },
+        "gpu_samples": 111,
+        "gpu": {
+          "scene": 4121.3,
+          "bloom": 4289.97,
+          "composite": 44.56
+        },
+        "draws": 483,
+        "submitted": 128548
+      }
+    }
+  },
+  "nobloom": {
+    "job": "J-68c03c74a535",
+    "device": "chromecast-test-01",
+    "resolution": "1920x1080",
+    "apk": "9dd32d001d0f469e47219560ff1fba44c8e7cc71d24c6bbd6fc1fc7c3fee787b",
+    "thermal": [
+      "0"
+    ],
+    "fps": 12.781196549036032,
+    "fps_windows": [
+      12.8,
+      12.6,
+      12.8,
+      12.6,
+      12.6,
+      13.0,
+      12.8,
+      12.8,
+      12.8,
+      12.8,
+      12.8,
+      12.8
+    ],
+    "views": {
+      "100": {
+        "fps": 12.781197,
+        "intervals": [
+          12.8,
+          12.6,
+          12.8,
+          12.6,
+          12.6,
+          13.0,
+          12.8,
+          12.8,
+          12.8,
+          12.8,
+          12.8,
+          12.8
+        ],
+        "cpu_windows": [
+          274597478702186,
+          274602530687146,
+          274607598409941,
+          274612664573818,
+          274617711242237,
+          274622757360364,
+          274627764693908,
+          274632804161744,
+          274637853589372,
+          274642914049499,
+          274647965384001
+        ],
+        "samples": 142,
+        "controls": 425,
+        "gpu_frames": 142,
+        "sampled": 4724.12,
+        "control": 3342.63,
+        "probe": 3430.74,
+        "parts": {
+          "traversal": 82.02,
+          "lighting": 10.36,
+          "actor": 137.47,
+          "transform": 153.6,
+          "static_mesh": 296.83,
+          "faces": 842.74,
+          "indices": 271.5,
+          "stream": 296.18,
+          "state": 569.84,
+          "index_upload": 382.67,
+          "vertex_upload": 31.75,
+          "draw": 1578.12,
+          "bloom": 0.0,
+          "composite": 71.03
+        },
+        "gpu_samples": 142,
+        "gpu": {
+          "scene": 4041.72,
+          "bloom": 0.0,
+          "composite": 3469.77
+        },
+        "draws": 483,
+        "submitted": 128548
+      }
+    }
+  },
+  "full": {
+    "job": "J-f10193f30242",
+    "device": "chromecast-test-01",
+    "resolution": "1920x1080",
+    "apk": "9dd32d001d0f469e47219560ff1fba44c8e7cc71d24c6bbd6fc1fc7c3fee787b",
+    "thermal": [
+      "0"
+    ],
+    "fps": 11.63566895616766,
+    "fps_windows": [
+      11.0,
+      11.2,
+      11.0,
+      12.0,
+      12.4,
+      12.6,
+      12.0,
+      11.6,
+      11.6,
+      11.6,
+      11.4,
+      11.6,
+      11.4,
+      11.2,
+      11.2,
+      11.8,
+      12.4,
+      12.6,
+      12.0,
+      11.6,
+      11.6,
+      11.6,
+      11.6,
+      11.4,
+      11.6,
+      11.0,
+      11.0
+    ],
+    "views": {
+      "0": {
+        "fps": 12.545455,
+        "intervals": [
+          12.55,
+          12.55
+        ],
+        "cpu_windows": [
+          274920791713423,
+          274925835414217,
+          274981293118410,
+          274986329844746
+        ],
+        "samples": 50,
+        "controls": 152,
+        "gpu_frames": 50,
+        "sampled": 1767.72,
+        "control": 1510.85,
+        "probe": 1586.81,
+        "parts": {
+          "traversal": 37.04,
+          "lighting": 12.47,
+          "actor": 31.52,
+          "transform": 34.81,
+          "static_mesh": 49.66,
+          "faces": 374.68,
+          "indices": 99.27,
+          "stream": 357.17,
+          "state": 110.83,
+          "index_upload": 70.07,
+          "vertex_upload": 32.27,
+          "draw": 458.57,
+          "bloom": 75.23,
+          "composite": 24.12
+        },
+        "gpu_samples": 50,
+        "gpu": {
+          "scene": 3719.08,
+          "bloom": 3976.85,
+          "composite": 33.77
+        },
+        "draws": 67,
+        "submitted": 77276
+      },
+      "25": {
+        "fps": 11.636364,
+        "intervals": [
+          11.64,
+          11.64
+        ],
+        "cpu_windows": [
+          274935901455972,
+          274940971731808,
+          274996409983918,
+          275001487504628
+        ],
+        "samples": 48,
+        "controls": 141,
+        "gpu_frames": 47,
+        "sampled": 2735.86,
+        "control": 2132.07,
+        "probe": 2203.47,
+        "parts": {
+          "traversal": 52.17,
+          "lighting": 11.76,
+          "actor": 65.08,
+          "transform": 71.65,
+          "static_mesh": 128.42,
+          "faces": 540.8,
+          "indices": 156.78,
+          "stream": 330.07,
+          "state": 253.26,
+          "index_upload": 174.16,
+          "vertex_upload": 32.29,
+          "draw": 814.93,
+          "bloom": 82.5,
+          "composite": 21.99
+        },
+        "gpu_samples": 47,
+        "gpu": {
+          "scene": 4219.97,
+          "bloom": 4382.17,
+          "composite": 35.54
+        },
+        "draws": 183,
+        "submitted": 97048
+      },
+      "50": {
+        "fps": 11.5,
+        "intervals": [
+          11.45,
+          11.55
+        ],
+        "cpu_windows": [
+          274951071680229,
+          274956132080190,
+          275011569757716,
+          275016602257177
+        ],
+        "samples": 46,
+        "controls": 140,
+        "gpu_frames": 46,
+        "sampled": 3487.92,
+        "control": 2624.85,
+        "probe": 2723.4,
+        "parts": {
+          "traversal": 63.85,
+          "lighting": 12.03,
+          "actor": 91.57,
+          "transform": 101.7,
+          "static_mesh": 190.04,
+          "faces": 652.2,
+          "indices": 197.66,
+          "stream": 326.81,
+          "state": 368.89,
+          "index_upload": 253.83,
+          "vertex_upload": 31.19,
+          "draw": 1092.66,
+          "bloom": 85.14,
+          "composite": 20.35
+        },
+        "gpu_samples": 46,
+        "gpu": {
+          "scene": 4237.74,
+          "bloom": 4338.08,
+          "composite": 41.11
+        },
+        "draws": 283,
+        "submitted": 107548
+      },
+      "100": {
+        "fps": 11.090909,
+        "intervals": [
+          11.09,
+          11.09
+        ],
+        "cpu_windows": [
+          274905682383999,
+          274910724224543,
+          274966173247653,
+          274971255552656
+        ],
+        "samples": 45,
+        "controls": 135,
+        "gpu_frames": 45,
+        "sampled": 4834.46,
+        "control": 3479.26,
+        "probe": 3601.87,
+        "parts": {
+          "traversal": 83.36,
+          "lighting": 11.09,
+          "actor": 138.8,
+          "transform": 154.54,
+          "static_mesh": 296.24,
+          "faces": 839.16,
+          "indices": 266.46,
+          "stream": 314.76,
+          "state": 575.36,
+          "index_upload": 387.75,
+          "vertex_upload": 29.9,
+          "draw": 1615.93,
+          "bloom": 101.57,
+          "composite": 19.53
+        },
+        "gpu_samples": 45,
+        "gpu": {
+          "scene": 4122.44,
+          "bloom": 4242.56,
+          "composite": 42.14
+        },
+        "draws": 483,
+        "submitted": 128548
+      }
+    }
+  }
+}

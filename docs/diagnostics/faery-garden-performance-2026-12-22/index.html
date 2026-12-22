@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Færy Garden · cast1 frame analysis</title>
+<style>
+:root{color-scheme:dark;--bg:#0e1b1c;--panel:#152728;--rule:#35504e;--ink:#f1f6ed;--sub:#b0c8c3;--green:#9ee8bd;--gold:#ffd091;--blue:#a7cdf6;--rose:#ffb8bd}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1130px;padding:32px 26px 60px;margin:auto}
+header,.top,.foot,.controls,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.top,.foot{justify-content:space-between}
+header{border-bottom:1px solid var(--rule);padding:0 0 16px;color:var(--sub)}
+h1,h2,p{margin:0}h1{font:normal clamp(42px,6vw,68px)/1.2 Georgia,serif;letter-spacing:-.04em}h2{font-weight:550;letter-spacing:-.025em;font-size:23px}
+header,.kicker,.badge{font:600 12px/1.35 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.095em}
+.kicker,header b{color:var(--green)}header b{font-weight:650}
+.hero{padding:28px 0 25px}.hero p{max-width:730px;font-size:18px;margin-top:10px;color:var(--sub)}
+section{background:var(--panel);border:1px solid var(--rule);padding:24px 26px;border-radius:16px;margin-bottom:20px}
+small,.note,.foot{color:var(--sub);font-size:14px}.note{margin-top:14px}
+.controls{gap:6px}button{color:var(--ink);font:inherit;font-size:14px;cursor:pointer;background:transparent;border:1px solid var(--rule);border-radius:30px;padding:7px 14px}
+button:hover{background:#264240}button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#10372c}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:3px}
+#chart{width:100%;height:218px;display:block;margin:16px 0 0}
+#scrub{width:calc(100% - 57px);margin:0 15px 8px 42px;accent-color:var(--green);cursor:pointer}
+#readout{font:600 15px ui-monospace,monospace;color:var(--green)}
+#keys{display:flex;flex-wrap:wrap;gap:5px 20px;margin:14px 0 0;color:var(--sub);font-size:14px}
+#keys i,.key i{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:6px}
+.split{display:grid;gap:20px;grid-template-columns:1.2fr 1fr}
+.split section{min-width:0}
+dl{display:grid;grid-template-columns:1fr auto;margin:12px 0;gap:8px}dd{margin:0;color:var(--green);font-weight:650}
+dt{color:var(--sub)}
+.bar{height:13px;display:flex;margin:7px 0 18px;position:relative;background:#0c1d1f;border-radius:3px}
+.bar:after{content:"";position:absolute;left:50%;top:-5px;height:23px;border-right:2px dashed var(--gold)}
+.bar span{display:block}.bar span:first-child{background:var(--green)}.bar span:nth-child(2){background:var(--blue)}.bar span:nth-child(3){background:#728784}
+.key{font-size:13px;color:var(--sub);margin:8px 0 18px;display:flex;gap:5px 15px;flex-wrap:wrap}
+.row{justify-content:space-between}.row b{font-weight:550}.row span{font-size:14px;color:var(--sub)}
+.gold{color:var(--gold)}
+#frame{position:relative;display:block;overflow:hidden;aspect-ratio:16/9;background:#0b1c1b;border-radius:10px;margin-top:17px}
+#frame img{position:absolute;width:100%;height:100%;inset:0}
+#frame.zoom img{width:1000%;height:1000%;left:-888%;top:-618%;image-rendering:pixelated}
+#frame:not(.zoom):after{content:"";position:absolute;top:63.5%;left:92%;width:3.5%;aspect-ratio:1;border:2px solid white;box-shadow:0 0 0 1px #071c14;border-radius:50%}
+#frame.zoom:after{content:"";position:absolute;left:50%;top:50%;width:8%;aspect-ratio:1;transform:translate(-50%,-50%);border:2px solid white;border-radius:50%;box-shadow:0 0 0 1px #071c14}
+#zoom{border-color:#699089;margin-left:6px}
+.foot{margin-top:12px}.foot a{white-space:nowrap}
+@media(max-width:840px){.split{display:block}main{padding:22px 14px 40px}section{padding:18px}button{font-size:13px;padding:7px 10px}#zoom{margin-left:0}.hero p{font-size:16px}}
+</style>
+<main>
+<header><b>World Foundry &nbsp; / &nbsp; Clocks</b><span>cast1 &nbsp; · &nbsp; Chromecast HD &nbsp; · &nbsp; 22 Dec 2026</span></header>
+<div class="hero">
+<h1>Færy Garden</h1>
+<p id="lead"><span id="normal"></span>The fixed view went from 15.18 to 19.05 FPS with identical scene pixels when offscreen plants were skipped. Grouping the remaining plants reached 22.64 FPS.</p>
+</div>
+<section>
+<div class="top"><h2>Frames per second</h2>
+<div class="controls" id="tabs" aria-label="Test">
+<button data-test="walk">Cottage Walk</button><button data-test="batch">Plant rendering</button>
+<button data-test="groups">Plants &amp; residents</button><button data-test="beds">Flower beds &amp; houses</button>
+</div></div>
+<div id="keys"></div>
+<svg id="chart" role="img" aria-label="Frames per second over time, with a target at 30 FPS"></svg>
+<input id="scrub" type="range" min="0" aria-label="Inspect measurement window">
+<div class="top"><output id="readout" for="scrub"></output><small id="interval"></small></div>
+<p class="note" id="method"></p>
+</section>
+<div class="split">
+<section><h2>The 30 FPS budget</h2>
+<div class="key"><span><i style="background:var(--green)"></i>Scene CPU</span><span><i style="background:var(--blue)"></i>Other CPU</span><span><i style="background:#728784"></i>Off CPU</span><span class="gold">┆ Target</span></div>
+<div id="bars"></div>
+<p class="note">The target is 2,250 scanlines per frame. Even the combined trial used 2,728 on the main thread alone. All values are normalized to 60 Hz and 1,125 scanlines per refresh. Physical scanout was not measured.</p>
+</section>
+<section><h2>Where the work went</h2>
+<p class="note">The full garden spent 94% of the frame on the main thread. Scene rendering accounted for 86% of that CPU work.</p>
+<dl><dt>Plants’ share of draw calls</dt><dd>337 / 455</dd><dt>Plants’ share of submitted faces</dt><dd>67%</dd><dt>Offscreen plants skipped</dt><dd>136</dd><dt>Draw calls left with both changes</dt><dd>165</dd><dt>Faces still tested per frame</dt><dd>97,764</dd></dl>
+<p class="note">The plant trials held time, camera, lighting, mipmaps and bloom constant. The offscreen list and groups were computed ahead of time for this view. A moving camera will need runtime visibility tests.</p>
+</section>
+</div>
+<section>
+<div class="top"><h2>One small difference</h2>
+<div class="controls" id="photos">
+<button data-photo="original" aria-pressed="true">Original</button><button data-photo="combined" aria-pressed="false">Combined</button>
+<button id="zoom" aria-pressed="false">Zoom 10×</button></div></div>
+<a id="frame" href="original.png" target="_blank" rel="noopener" aria-label="Open the selected full-resolution capture">
+<img src="original.png" alt="Original cast1 garden at 10:08:33">
+<img hidden src="combined.png" alt="Same view with offscreen plants skipped and static plants grouped">
+</a>
+<p class="note">Switch between the original and combined captures at the circled flower. Grouping changed 105 of 2,070,608 scene pixels. All 26 differences over eight RGB levels fit in a 5 × 6 area. Skipping offscreen plants alone changed zero pixels. The FPS counter was excluded from comparison. Its instantaneous reading comes from the later screenshot window.</p>
+</section>
+<section>
+<h2>What to test next</h2>
+<p class="note">Start with a visibility test for each static mesh before the renderer checks individual faces. At the median point in the Cottage Walk sample, about 232 of the 301 non-swaying plants were outside the camera. Six held desktop views matched pixel for pixel. The moving-camera gain still needs a device test.</p>
+<p class="note">Then group compatible visible draws while retaining each object’s transform and draw order. Even with both changes, the fixed trial needed about 24% less frame time to sustain 30 FPS. Only 38% of its presentation intervals fit within two refreshes.</p>
+</section>
+<div class="foot"><span>Fixed camera at 10:08:33 &nbsp;·&nbsp; 640 × 360 scene &nbsp;·&nbsp; 1080p output</span><div class="controls"><a href="README.md">Findings</a> &nbsp; <a href="method.md">Method</a> &nbsp; <a href="pixels.json">Pixel counts</a></div></div>
+</main>
+<script id="samples" type="application/json">{"batch":[{"label":"all","start":6.1,"values":[15,15,15,15,15,15,15,15,16,15,16],"scene":3616.7,"cpu":4188.9,"wall":4459.1},{"label":"bounds","start":21.1,"values":[19,19,20,20,18,19,18,19,19,19,18],"scene":2747.2,"cpu":3316.4,"wall":3567.5},{"label":"grouped","start":36.1,"values":[21,20,20,20,22,20,20,21,21,20,21],"scene":2462.2,"cpu":3032.8,"wall":3289.3},{"label":"both","start":51.1,"values":[22,22,22,22,23,22,22,23,23,23,22],"scene":2169.8,"cpu":2744.4,"wall":3011.9},{"label":"all","start":66.1,"values":[15,15,16,16,14,16,15,14,15,15,16],"scene":3587.9,"cpu":4159.7,"wall":4442.7},{"label":"bounds","start":81.2,"values":[19,19,19,19,19,19,19,20,20,19,19],"scene":2722.0,"cpu":3285.7,"wall":3510.8},{"label":"grouped","start":96.2,"values":[20,21,20,20,20,20,21,21,20,20,22],"scene":2483.2,"cpu":3054.3,"wall":3312.5},{"label":"both","start":111.1,"values":[22,24,23,22,23,23,23,23,23,23,23],"scene":2141.0,"cpu":2711.0,"wall":2940.7}],"groups":[{"label":"all","start":5.4,"values":[15,15,14,15,16,15,15,16,15,16,13],"scene":3637.2,"cpu":4182.5,"wall":4473.6},{"label":"no plants","start":20.4,"values":[33,32,32,32,32,32,33,31,33,30,33],"scene":1320.7,"cpu":1831.7,"wall":2108.1},{"label":"neither","start":35.4,"values":[39,38,39,39,38,38,39,37,38,37,39],"scene":874.8,"cpu":1354.0,"wall":1765.4},{"label":"no residents","start":50.4,"values":[18,17,17,18,17,17,18,17,18,17,18],"scene":3098.0,"cpu":3608.8,"wall":3865.6},{"label":"all","start":65.4,"values":[16,15,16,14,16,16,15,16,15,14,16],"scene":3587.8,"cpu":4127.6,"wall":4402.0},{"label":"no plants","start":80.4,"values":[32,32,32,32,32,32,32,33,33,31,33],"scene":1312.9,"cpu":1824.0,"wall":2102.8},{"label":"neither","start":95.4,"values":[38,39,38,38,39,38,39,39,38,38,37],"scene":868.5,"cpu":1347.0,"wall":1763.7},{"label":"no residents","start":110.4,"values":[18,18,18,17,18,17,18,16,18,18,18],"scene":3071.7,"cpu":3576.1,"wall":3835.4}],"beds":[{"label":"no oak flowers","start":10.0,"values":[19,17,18,20,18,18,19,19,17,18,17],"scene":2954.8,"cpu":3479.2,"wall":3721.0},{"label":"no houses","start":25.0,"values":[18,16,17,17,17,16,17,18,17,17,17],"scene":3205.5,"cpu":3744.2,"wall":3982.0},{"label":"all","start":40.0,"values":[16,16,15,15,15,16,15,16,15,15,16],"scene":3575.0,"cpu":4117.1,"wall":4376.2},{"label":"no trios","start":55.0,"values":[20,19,19,20,20,21,20,20,20,20,21],"scene":2636.1,"cpu":3163.2,"wall":3375.6},{"label":"no oak flowers","start":70.0,"values":[19,17,18,19,18,19,19,19,18,18,19],"scene":2920.0,"cpu":3442.8,"wall":3650.4},{"label":"no houses","start":85.0,"values":[17,18,17,16,17,17,17,17,18,17,17],"scene":3200.3,"cpu":3729.5,"wall":3959.6},{"label":"all","start":100.0,"values":[15,16,16,15,16,16,15,16,15,16,15],"scene":3560.2,"cpu":4096.2,"wall":4331.5},{"label":"no trios","start":115.0,"values":[20,21,20,20,21,20,20,19,20,19,20],"scene":2644.1,"cpu":3174.5,"wall":3377.1}],"walk":[{"label":"walk","start":0,"values":[14.0,14.8,14.4,14.8,15.0,15.8,14.6,15.0,14.8,14.6,14.2,15.4,15.0,14.8],"fps":14.778259268426769}]}</script>
+<script>
+const get=id=>document.getElementById(id);
+const data=JSON.parse(get("samples").textContent);
+const palette=["#9ee8bd","#a7cdf6","#ffb8bd","#ffd091"];
+const names={all:"Original",bounds:"Skip offscreen",grouped:"Group plants",both:"Both","no plants":"Plants off",neither:"Both off","no residents":"Residents off","no trios":"Bank trios off","no oak flowers":"Oak clusters off","no houses":"Houses off",walk:"Cottage Walk"};
+const tests={batch:["all","bounds","grouped","both"],groups:["all","no plants","neither","no residents"],beds:["all","no trios","no oak flowers","no houses"],walk:["walk"]};
+let mode="walk", series=[];
+get("normal").textContent="Cottage Walk averaged "+data.walk[0].fps.toFixed(2)+" FPS over 75 seconds. ";
+const slider=get("scrub"),chart=get("chart");
+const avg=values=>values.reduce((a,b)=>a+b,0)/values.length;
+const x=i=>42+(series[i].time-series[0].time)*(chart.clientWidth-57)/(series[series.length-1].time-series[0].time);
+function select(test){
+  mode=test;
+  document.querySelectorAll("[data-test]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.test===test));
+  series=data[test].flatMap((v,i)=>v.values.map((fps,j)=>({fps,label:v.label,i,j,time:v.start+j*(test==="walk"?5:1)})));
+  slider.max=series.length-1; slider.value=0;
+  get("keys").innerHTML=tests[test].map((label,i)=>{
+    const fps=test==="walk"?data.walk[0].fps:avg(series.filter(s=>s.label===label).map(s=>s.fps));
+    return '<span><i style="background:'+palette[i]+'"></i>'+names[label]+' &nbsp;<b>'+fps.toFixed(2)+'</b></span>';
+  }).join("");
+  get("interval").textContent=test==="walk"?"Five-second windows":"One-second windows";
+  get("method").textContent=test==="walk"?"Ordinary Clocks build, live camera and clock. The average uses the full capture. The chart shows complete five-second windows after warm-up.":"Two passes on cast1 at the same held view. Each segment shows the middle 11 seconds of a 15-second visit. Gaps omit transitions. Move the slider to inspect individual seconds.";
+  draw();
+}
+function draw(){
+  const w=chart.clientWidth, h=chart.clientHeight, y=v=>h-29-v*(h-46)/42;
+  const idx=Number(slider.value);
+  const s=series[idx], color=t=>palette[tests[mode].indexOf(t.label)];
+  let out='<g font-size="12" fill="#b0c8c3">';
+  for(const v of [0,10,20,30,40]){
+    const c=v===30?"#ffd091":"#35504e";
+    out+='<path d="M42 '+y(v)+'H'+(w-15)+'" stroke="'+c+'" '+(v===30?'stroke-dasharray="5 5"':'')+'/><text x="30" y="'+(y(v)+4)+'" text-anchor="end" fill="'+(v===30?c:'#b0c8c3')+'">'+v+'</text>';
+  }
+  data[mode].forEach((v,j)=>{
+    const segment=series.map((s,i)=>({...s,x:x(i)})).filter(s=>s.i===j);
+    out+='<polyline stroke="'+color(segment[0])+'" stroke-width="2.6" stroke-linejoin="round" fill="none" points="'+segment.map(t=>t.x+','+y(t.fps)).join(" ")+'"/>';
+  });
+  for(let i=0;i<series.length;i++){
+    const t=series[i];
+    if(mode==="walk" ? i%(w<550?4:2)===0 : t.j===0 && (w>=550 || t.i%2===0))
+      out+='<text text-anchor="middle" x="'+x(i)+'" y="'+(h-6)+'">'+Math.floor(t.time)+'s</text>';
+    if(mode==="walk")out+='<circle r="3.5" fill="'+color(t)+'" cx="'+x(i)+'" cy="'+y(t.fps)+'"/>';
+  }
+  chart.innerHTML=out+'<path d="M'+x(idx)+' 10V'+y(0)+'" stroke="#edf6ee" opacity=".45"/><circle r="5" fill="'+color(s)+'" stroke="#0e1b1c" stroke-width="2" cx="'+x(idx)+'" cy="'+y(s.fps)+'"/></g>';
+  const step=mode==="walk"?5:1;
+  get("readout").textContent=names[s.label]+" · "+s.time.toFixed(1)+"–"+(s.time+step).toFixed(1)+" s · "+s.fps.toFixed(1)+" FPS";
+}
+slider.oninput=draw;
+function inspect(e){
+  const pointer=e.clientX-chart.getBoundingClientRect().left;
+  slider.value=series.reduce((best,t,i)=>Math.abs(pointer-x(i))<Math.abs(pointer-x(best))?i:best,0);
+  draw();
+}
+chart.onpointermove=inspect;chart.onclick=inspect;
+document.querySelectorAll("[data-test]").forEach(b=>b.onclick=()=>select(b.dataset.test));
+get("bars").innerHTML=tests.batch.map(label=>{
+  const visits=data.batch.filter(v=>v.label===label);
+  const [scene,cpu,wall]=["scene","cpu","wall"].map(k=>avg(visits.map(v=>v[k])));
+  return '<div class="row"><b>'+names[label]+'</b><span>'+Math.round(wall).toLocaleString("en")+' scanlines</span></div><div class="bar">'+[scene,cpu-scene,wall-cpu].map(n=>'<span style="width:'+n/45+'%"></span>').join("")+'</div>';
+}).join("");
+document.querySelectorAll("[data-photo]").forEach((b,i)=>b.onclick=()=>{
+  document.querySelectorAll("[data-photo]").forEach(t=>t.setAttribute("aria-pressed",t===b));
+  document.querySelectorAll("#frame img").forEach((img,j)=>img.hidden=i!==j);
+  get("frame").href=b.dataset.photo+".png";
+});
+get("zoom").onclick=()=>get("zoom").setAttribute("aria-pressed",get("frame").classList.toggle("zoom"));
+select(mode);window.addEventListener("resize",draw);
+</script>
+</html>

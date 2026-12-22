@@ -176,6 +176,8 @@ def test_frame_profile_line_goes_before_the_level_and_no_flavor_ships_it():
     assert 'vramOverride(frameProfile' in block, 'the host does not look for --frame-profile in wf_args.txt'
     assert 'argv[1] = frameProfile;' in block and 'argv[++argc] = nullptr;' in block
     argv_decl = re.search(r'char\* argv\[\] = \{([^}]*)\};', source).group(1)
-    assert argv_decl.replace(' ', '').endswith('nullptr,nullptr'), 'argv needs a spare slot for the inserted flag'
+    assert argv_decl.replace(' ', '').endswith('nullptr,nullptr,nullptr'), 'argv needs slots for both profile flags and terminator'
+    assert 'vramOverride("--scene-size="' in block and 'argv[1] = sceneSize;' in block
     for args in sorted((ROOT / 'android/screensaver/src').glob('*/assets/wf_args.txt')):
         assert '--frame-profile' not in args.read_text(), f'{args} ships --frame-profile'
+        assert '--scene-size=' not in args.read_text(), f'{args} ships --scene-size'

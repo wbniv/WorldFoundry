@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Færy Garden · Riverbank comparison</title>
+<style>
+body{background:#142321;color:#fff9ec;font:1rem system-ui;max-width:1920px;margin:auto;padding:1em}
+h1{font-size:1.35rem;margin:0}p{color:#c2d5cc}fieldset{padding:0;border:none;margin:1em 0}
+label{display:inline-block;background:#233e3b;border:1px solid #587170;padding:.5em .85em;cursor:pointer;border-radius:6px;margin:.25em .25em .25em 0}
+input{accent-color:#56ead6}img{width:100%;display:block}img[hidden]{display:none}
+</style>
+<h1>Færy Garden · Riverbanks on cast1</h1>
+<p>Switch views to compare the bridge rails and the flowers on each bank. Use the arrow keys when a view is selected.</p>
+<fieldset>
+<legend>Planting</legend>
+<label><input type="radio" name="view" value="before"> Original bridge roses</label>
+<label><input type="radio" name="view" value="clear"> Bare bridge</label>
+<label><input type="radio" name="view" value="river" checked> Bare bridge + 12 river bells</label>
+</fieldset>
+<img id="before" hidden src="before.png" alt="Original garden with roses along the bridge rails">
+<img id="clear" hidden src="clear.png" alt="Bare bridge and original planting">
+<img id="river" src="river.png" alt="Bare bridge and shorter blue bellflowers on the riverbanks">
+<script>
+function showView(){
+  const id = document.querySelector('input:checked').value
+  document.querySelectorAll('img').forEach(image => { image.hidden = image.id !== id })
+}
+document.querySelector('fieldset').onchange = showView
+showView()
+</script>
+</html>

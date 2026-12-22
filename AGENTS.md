@@ -67,9 +67,17 @@ New engine changes beyond the authorized branch work still require permission.
 
 ## Performance comparisons
 
+Will's standing preference (2026-12-22) is to optimize the worst case players
+actually encounter. Profile representative gameplay with the camera moving.
+Identify the slowest repeatable stretches and frame spikes, then replay the
+same route, timing and settings to verify improvements there. Report those
+results alongside the full run so an average cannot hide a regression.
+Use still views for controlled diagnostics and image checks. Optimize for a
+stationary camera only when it represents an actual worst case in normal use.
+
 Will's standing instruction (2026-12-05): put each independently tested level
 feature on a live level setting, so performance comparisons can switch it in the
-same running build while holding the camera and other settings constant. Show FPS
+same running build while matching the camera path and other settings. Show FPS
 and record the settings and measurement windows. Preserve normal scene defaults.
 If a particular comparison cannot be switched using the existing engine,
 document the limitation and seek permission before modifying engine code.

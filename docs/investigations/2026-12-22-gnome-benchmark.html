@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One gnome, one plane · World Foundry</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f4ee;color:#173343;font:17px/1.55 system-ui;margin:0}main,header{width:min(1100px,94%);margin:auto}
+header{padding:42px 0 10px}h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.08;letter-spacing:-.035em}h1{font-size:clamp(42px,7vw,83px);margin:15px 0}h2{font-size:clamp(31px,4vw,46px);margin:50px 0 17px}p{max-width:82ch}small,nav,.tag{font:600 13px/1.7 system-ui;letter-spacing:.05em;color:#476673}a{color:#00665d;text-underline-offset:4px}nav{display:flex;flex-wrap:wrap;gap:4px 20px}button,summary{cursor:pointer}button{font:inherit;border:1px solid #aac3c1;background:#fff;color:inherit;padding:10px;border-radius:8px}button[aria-pressed=true]{background:#164953;color:white}
+figure{margin:16px 0;display:grid;grid-template-columns:2fr 1fr;background:#102935;color:white;border-radius:15px;overflow:hidden}img{width:100%;display:block;align-self:center}figcaption{padding:22px}strong{font-weight:650}figcaption strong{font:32px Georgia}figcaption p{margin:8px 0}figcaption small{color:#9dd8ce}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.row{display:grid;grid-template-columns:1.45fr 1fr 1fr 1fr;align-items:center;padding:12px 0;border-bottom:1px solid #bbcdcd;gap:5px;font-variant-numeric:tabular-nums}.row small{display:block;letter-spacing:0}.track{display:flex;gap:3px;align-items:end;height:72px}.track span{flex:1;background:#278177;border-radius:2px 2px 0 0}.track span:nth-child(11n){margin-right:5px}
+details{margin:5px 0;padding:10px 15px;background:white;border-radius:8px}details details{background:#f1f6f5}summary{font-weight:600}summary small{margin-left:12px;letter-spacing:0}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;text-align:center;gap:9px;margin:9px 0}.flow div{background:#dbece7;padding:14px 4px;border-radius:9px}.flow div:last-child{background:#d9e5ec}pre{background:#102935;color:#f6fbfb;border-radius:10px;padding:18px;font:15px/1.6 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}pre b{color:#ffc684}pre i{color:#8ce0ca;font-style:normal}.scripts{display:grid;grid-template-columns:1fr 1fr;gap:16px}.scripts>*{min-width:0}table{table-layout:fixed;width:100%;text-align:left;border-collapse:collapse;font-size:15px}td,th{padding:7px;border-bottom:1px solid #ccdbda;overflow-wrap:anywhere}td:first-child,th:first-child{width:44%}tr.diff{background:#e4f2e5}em{display:inline-block;width:1em;height:1em;vertical-align:-.15em;margin-right:5px;border:1px solid #798585;border-radius:50%}footer{margin:48px auto;padding:18px 0;border-top:1px solid #b2c8c6}
+@media(max-width:760px){body{font-size:15px}.grid,.row{grid-template-columns:1fr 1fr}figure,.scripts{grid-template-columns:1fr}.flow{font-size:12px;gap:3px}details{padding:8px}td,th{padding:3px;font-size:13px}pre{font-size:13px;padding:12px}.track{gap:1px}}
+</style>
+<header><div class="tag">WORLD FOUNDRY &nbsp; / &nbsp; RENDERING STUDY &nbsp; · &nbsp; 22 DEC 2026</div>
+<h1>One gnome, one plane</h1>
+<p>How much of a frame is spent before the village appears? Keep the camera and lighting fixed. Add two triangles of snow, one worker and the daytime sky in turn.</p>
+<nav><a href="#runs">Playback</a><a href="#flow">Signal flow</a><a href="#objects">15 objects</a><a href="#code">Director scripts</a><a href="#storage">Shared geometry</a></nav></header>
+<main>
+<div id="controls" class="grid"></div>
+<figure><img id="scene" alt=""><figcaption id="metrics"></figcaption></figure>
+<small>Desktop GL captures at 960 × 540. The figures come from separate foreground playback at 1920 × 1080 on each Chromecast.</small>
+<h2 id="runs">FPS over time</h2>
+<div id="measure"></div>
+<p>Each stage lasts 15 seconds. We score the middle 11, leaving two seconds at each end. Bars show presented frames per second in playback order on a common 0–60 scale. Gaps separate visits. Means weight each complete visit equally.</p>
+<p>On Cast1 adding the plane takes playback from 29.95 to 18.45 FPS. Adding the worker takes it to 18.09 and the sky brings it to 14.00. On Cast2 the plane alone costs almost 13 FPS. The gnome adds 1,420 triangles and costs only 0.36 FPS here. The sky costs another 5.19 FPS. Screen coverage and shading deserve attention even in a scene with almost no geometry.</p>
+<p>“Empty” keeps the room, actor updates, two local lights, ambient and directional light, post-processing, presentation and the FPS overlay running. Draw and triangle totals include the overlay. All four views have the same 15 objects.</p>
+<p><a href="../diagnostics/under-the-beech-cast1-2026-12-22/native/floor.html">Investigate the two floor triangles on Cast1</a> · <a href="../diagnostics/under-the-beech-cast1-2026-12-22/native/workload.html">Compare shading experiments in the full village</a></p>
+<h2 id="flow">Who controls what?</h2>
+<p>Object 3 reads the three live properties on object 10. Each visibility mailbox is a shared number read by the corresponding mesh. The timed run also masks those numbers using the wall clock.</p>
+<div id="signals"></div>
+<p>The player anchors room activity. The camera stays at (−6, −7, 1.55) facing (−6, −2, 1.26). The ambient light and Sun shade the scene. WickLight and TrailLight keep the two noon point lights active even though their lantern models are absent.</p>
+<h2 id="objects">Inside the 15 objects</h2>
+<p>Open an object to compare its exported values with its object attribute descriptor (OAD). Green rows differ from defaults. Expand again for inherited fields, field numbers and the source record with orientation and bounds. Positions are in metres.</p>
+<div id="actors"></div>
+<h2 id="code">The director in zForth</h2>
+<div class="scripts"><section><h3>Every tick</h3><p>Read settings, fall back to zero on lookup failure, then select the shot and write visibility.</p><pre id="manual"></pre></section>
+<section><h3>Timed run only</h3><p>Enable features at seconds 15, 30 and 45. The BL marker records the second and a bit mask for floor (1), worker (2) and sky (4).</p><pre id="timed"></pre></section></div>
+<h2 id="storage">What does one gnome cost?</h2>
+<p>Worker0, Hat0 and Tool0 form a single static mesh in the bind pose. Its 1,420 triangles expand to 4,260 vertices. Each vertex uses 12 bytes for position, 4 for colour, 8 for UV and 4 for its packed normal. That makes <strong>119,280 bytes</strong> per GL vertex buffer.</p>
+<p>Before sharing, the desktop counter including the plane rose from 119,448 bytes at one actor to 238,728 at two and 11,928,168 at 100. Extending that pattern to 4,000 workers would require 477,120,000 bytes for gnome vertices alone. Index buffers, decoded data and actor memory are separate.</p>
+<h3>One vertex buffer at every nonzero setting</h3>
+<figure><img src="2026-12-22-gnome-benchmark/crowd.png" alt="Rows of workers from the fixed camera"><figcaption><small>DESKTOP GL · STRESS TEST</small><p><strong>4,000</strong> workers</p><p>4,003 separate draws<br>5,682,948 triangles<br>366,744 vertex bytes</p><p>Each actor keeps its own transform and visibility.</p></figcaption></figure>
+<table><tr><th>Enabled gnomes</th><th>Draws</th><th>Triangles</th><th>Vertex bytes</th></tr>
+<tr><td>0</td><td>3</td><td>2,948</td><td>247,464</td></tr>
+<tr><td>1</td><td>4</td><td>4,368</td><td>366,744</td></tr>
+<tr><td>2</td><td>5</td><td>5,788</td><td>366,744</td></tr>
+<tr><td>3</td><td>6</td><td>7,208</td><td>366,744</td></tr>
+<tr><td>100</td><td>103</td><td>144,948</td><td>366,744</td></tr>
+<tr><td>4,000</td><td>4,003</td><td>5,682,948</td><td>366,744</td></tr></table>
+<p>These are desktop allocation and submission checks with the plane, sky and overlay on. Each row starts fresh at the indicated count. Switching back to zero during playback can retain the buffer until unloading. The GL counter measures vertex storage only. The engine also shares the decoded vertices, faces, materials and primitive lists for unchanged instances in the same room arena. A write gives that actor a private copy. Animation cycles and embedded rigs keep their existing data paths.</p>
+<p>With 100 workers enabled the GL self-check recorded 203 object draws, comparing 286,948 triangles against the streaming path. Geometry and culling mismatches were both zero. The two desktop captures also matched at every pixel outside the FPS counter. A continuous test confirmed that reducing the active count from 4,000 to three and then to zero restored six draws and then three. <a href="../../wflevels/beech_bench/verify.py">Check the six workloads</a> · <a href="../../tests/static_model_sharing.cc">Check independent edits and lifetime</a>.</p>
+<section id="verification"></section>
+<h3>One level, two populations</h3>
+<p>Use the 15-object version for the four baseline measurements. For actor load, the same generator appends 3,999 platform records, each referencing <code>gnome.iff</code>. The live Gnomes slider then spans 0–4,000. The level keeps all 4,014 objects resident even at zero. A hidden worker still contributes to the cost of maintaining the actor list.</p>
+<p>The lead worker listens to 740. Actors 16 through 4,014 use their own local cell 2000. When the count changes, the director writes only the range added or removed. Each enabled actor submits its own transform. The fixed camera sees just a portion of the 80 × 50 grid.</p>
+<details><summary>Additional zForth for a resident crowd</summary><pre id="crowd"></pre></details>
+<p><a href="../diagnostics/under-the-beech-cast1-2026-12-22/native/bench.json">Download the two-device measurements</a></p>
+<footer><nav><a href="../../wflevels/beech_bench/generate.py">Blender generator</a><a href="../../wflevels/beech_bench/controls.inc">Live settings</a><a href="../../wflevels/beech_bench/README.md">Build and repeat</a><a href="../diagnostics/under-the-beech-cast1-2026-12-22/bench.py">Measurement checks</a></nav></footer>
+</main>
+<script src="2026-12-22-gnome-benchmark/data.js"></script>
+<script>
+const {objects,devices}=window.study, $=id=>document.getElementById(id);
+const escapeText=v=>String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const names=['Empty','Floor','Floor + gnome','Floor + gnome + sky'];
+function select(i){
+ const title=names[i], ref=devices.Cast2.views[title];
+ $('scene').src='2026-12-22-gnome-benchmark/'+['05','20','35','50'][i]+'.png';
+ $('scene').alt=title+' in the benchmark';
+ $('metrics').innerHTML='<small>SECOND '+i*15+'–'+(i*15+14)+'</small><h3>'+title+'</h3>'+Object.entries(devices).map(([d,v])=>'<p><strong>'+v.views[title].fps.toFixed(2)+'</strong> FPS · '+d+'</p>').join('')+'<p>'+ref.draws+' draws · '+ref.faces.toLocaleString('en-US')+' triangles</p>';
+ [...$('controls').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+}
+names.forEach((n,i)=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>select(i);$('controls').append(b)});
+select(3);
+Object.entries(devices).forEach(([d,v])=>{
+ $('measure').innerHTML+='<h3>'+d+'</h3><div class="track">'+v.timeline.map(s=>s.seconds.map((f,j)=>'<span title="'+(s.start+j).toFixed(1)+' s · '+f+' FPS" style="height:'+f*100/60+'%"></span>').join('')).join('')+'</div>'+names.map(n=>{const r=v.views[n];return '<div class="row"><b>'+n+'</b><span>'+r.fps.toFixed(2)+' FPS</span><span><small>Visits · FPS</small>'+r.visits.join(' / ')+'</span><span>'+r.draws+' draws · '+r.faces+' tris</span></div>'}).join('');
+});
+$('signals').innerHTML=[['10 · Floor','3 · 171 → 742','12 · Ground'],['10 · Gnomes','3 · 172 → 740','11 · Gnome'],['10 · Sky','3 · 173 → 741','13 · BeechSkyDay'],['3 · CAMSHOT','7 · cs_main','5 · Camera → 6 · LookAt']].map(r=>'<div class="flow"><div>'+r.join('</div>→<div>')+'</div></div>').join('');
+const roles=['Level defaults','Active room','Script and visibility','Room anchor','View','Aim point','Fixed shot','Fill light','Directional light','Live controls','Static worker','Two triangles','Daytime dome','Primary point light','Second point light'];
+function display(o,k,v,col){
+ if(k==='Script'&&v)return '<a href="#code">Director script</a>';
+ let swatch='';
+ if(/^light(Red|Green|Blue)$/.test(k)){
+ const rgb=['Red','Green','Blue'].map(x=>Math.round(255*o.fields.find(f=>f[1]==='light'+x)[col]));
+ swatch='rgb('+rgb.join(',')+')';
+ }else if(/color|colour/i.test(k)&&typeof v==='number')swatch='#'+(v&16777215).toString(16).padStart(6,'0');
+ return (swatch?'<em style="background:'+swatch+'"></em>':'')+(v===''?'—':escapeText(v));
+}
+function table(o,rows){
+ return rows.length?'<table><tr><th>Field</th><th>Default</th><th>In level</th></tr>'+rows.map(([id,k,t,d,v,g,e])=>'<tr class="'+(v!==d?'diff':'')+'"><td>'+escapeText(k)+'<br><small>'+id+' · '+escapeText(g)+' · '+t+(e?'':' · inherited')+'</small></td><td>'+display(o,k,d,3)+'</td><td>'+display(o,k,v,4)+'</td></tr>').join('')+'</table>':'<p>All fields use defaults.</p>';
+}
+objects.forEach((o,i)=>{
+ const dif=o.fields.filter(f=>f[3]!==f[4]);
+ const raw=o.raw.split('\n').map(l=>{const f=o.fields.find(f=>l.includes('"'+f[1]+'"'));return (f?display(o,f[1],f[4],4).match(/^<em.*?<\/em>/)?.[0]||'':'')+escapeText(l)}).join('\n');
+ $('actors').insertAdjacentHTML('beforeend','<details><summary>'+(i+1)+' · '+o.name+' <small>'+roles[i]+' · '+dif.length+' changes</small></summary><p>'+o.cls+' · ('+o.pos.join(', ')+')</p>'+table(o,dif)+'<details><summary>All '+o.fields.length+' fields</summary>'+table(o,o.fields)+'</details><details><summary>Exported object</summary><pre>'+raw+'</pre></details></details>');
+});
+if(window.study.idle && window.study.idle.cast1){
+ const section=$('verification');
+ section.innerHTML='<h2>What do idle actors cost?</h2><p>Cast1 fell from 14.00 to 13.68 FPS with the sky visible. Cast2 went from 15.45 to 15.36. Both held the vertex allocation at 366,744 bytes once all three meshes had been drawn. The increase in CPU work is much more conspicuous than the FPS change. On Cast1, the extra update work consumed about 64% of a 30 FPS frame budget. Less time was left waiting for presentation and other work.</p><p>We repeated the 1080p sequence with 3,999 extra resident workers, all hidden. Each row compares identical visible geometry. The first run preceded geometry sharing. Differences also include that code change and normal run-to-run variation.</p>';
+ for(const [d,base] of Object.entries(devices)){
+  const load=window.study.idle[d.toLowerCase()];
+  section.innerHTML+='<h3>'+d+'</h3><div class="row"><strong>View</strong><strong>15 objects</strong><strong>4,014 objects</strong><strong>CPU update</strong></div>'+names.map(n=>{
+   const a=base.views[n], b=load.views[n];
+   return '<div class="row"><b>'+n+'</b><span>'+a.fps.toFixed(2)+' FPS<small>'+a.visits.join(' / ')+'</small></span><span>'+b.fps.toFixed(2)+' FPS<small>'+b.visits.join(' / ')+'</small></span><span>'+a.cpu.update+' → '+b.cpu.update+'<small>scanlines</small></span></div>';
+  }).join('');
+ }
+ section.innerHTML+='<p>Small numbers below the means are individual FPS visits in playback order. CPU update time is normalized to a 60 Hz display with 1,125 scanlines per refresh. These are timing equivalents independent of physical scanout. <a href="../diagnostics/under-the-beech-cast1-2026-12-22/native/idle.json">Idle-run measurements</a>.</p>';
+}
+function code(s){
+ return escapeText(s.trim()).replace(/\b(then|if|else|property@|write-mailbox|read-mailbox|floor|sys|swap|drop)\b/g,'<b>$1</b>').replace(/\b(\d+|INDEXOF_\w+)\b/g,'<i>$1</i>');
+}
+$('crowd').innerHTML=code(window.study.crowd);
+const script=objects[2].fields.find(f=>f[1]==='Script')[4];
+const [manual,timed]=script.split('\n\n');
+$('manual').innerHTML=code(manual.replace('10 swap','\n  10 swap').replace('if else drop 0 then ;','if\n  else\n    drop 0\n  then\n;\n'));
+$('timed').innerHTML=code(timed.replace(/ if (0 .*?) then/g,' if\n  $1\nthen').replace('if else\n','if\nelse\n  ').replaceAll('\n66','\n  66').replace('\n742','\n  742').replace('740 read-mailbox','\n  740 read-mailbox').replace('741 read-mailbox','\n  741 read-mailbox').replace('10 0 sys then','\n  10 0 sys\nthen'));
+</script>
+</html>

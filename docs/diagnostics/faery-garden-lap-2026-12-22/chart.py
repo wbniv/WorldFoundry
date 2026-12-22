@@ -1,0 +1,224 @@
+"""Regenerate the lap summary and standalone inspector from both daylight pacing and render passes."""
+
+from analyze import OUT, LENGTH, read, layout
+import json
+
+p = read(OUT / "pacing.json")
+r = read(OUT / "render.json")
+g = read(OUT / "garden-pacing.json")
+gr = read(OUT / "garden-render.json")
+assert (
+    gr["bench_seconds"]
+    == g["bench_seconds"]
+    == p["bench_seconds"]
+    == r["bench_seconds"]
+)
+assert (
+    gr["lap_seconds"]
+    == g["lap_seconds"]
+    == p["lap_seconds"]
+    == r["lap_seconds"]
+    == LENGTH
+)
+
+left, width = 75, 866
+
+
+def x(t):
+    return left + width * t / LENGTH
+
+
+svg = [
+    """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 982 568" width="982" height="568" role="img" aria-labelledby="ft fd">
+<title id="ft">Cottage Walk on cast1 at 800 × 450</title>
+<desc id="fd">Presentation rate and main-thread CPU before and after reducing the garden, followed by render CPU detail for the revised garden. All runs cover the same 292 seconds.</desc>
+<rect width="982" height="568" rx="14" fill="#f6f8fb"/>
+<g font-family="sans-serif" fill="#192f44" font-size="15">
+<text x="22" y="33" font-size="21" font-weight="700">Cottage Walk · cast1</text>
+<text x="955" y="32" text-anchor="end">800 × 450 scene · 1920 × 1080 output</text>"""
+]
+
+
+def band(y, title, ticks, series, target=None):
+    h = 101
+
+    def scale(v):
+        return y + h * (ticks[-1] - v) / (ticks[-1] - ticks[0])
+
+    svg.append(
+        f'<text x="{left}" y="{y - 18}" font-size="17" font-weight="bold">{title}</text>'
+    )
+    for i, (label, color, data) in enumerate(series):
+        tx = 936 - (len(series) - 1 - i) * 144
+        svg.append(
+            f'<text x="{tx}" y="{y - 18}" text-anchor="end" font-weight="bold" fill="{color}">{label}</text>'
+        )
+    for tick in ticks:
+        guide = (
+            'stroke="#b5492a" stroke-width="1.6" stroke-dasharray="6 4"'
+            if tick == target
+            else 'stroke="#cad2dc"'
+        )
+        svg.append(
+            f'<path d="M{left} {scale(tick):.1f}h{width}" {guide}/><text x="{left - 10}" y="{scale(tick) + 5:.1f}" text-anchor="end">{tick:,}</text>'
+        )
+    for label, color, points in series:
+        assert (
+            min(v for t, v in points) >= ticks[0]
+            and max(v for t, v in points) <= ticks[-1]
+        ), (title, label, max(v for t, v in points))
+        path = " ".join(f"{x(t):.1f},{scale(v):.1f}" for t, v in points)
+        svg.append(
+            f'<polyline fill="none" stroke="{color}" stroke-width="2.8" stroke-linejoin="round" points="{path}"/>'
+        )
+        for t, v in points:
+            if len(points) > 100 and v != min(v for _, v in points):
+                continue
+            svg.append(
+                f'<circle cx="{x(t):.1f}" cy="{scale(v):.1f}" r="2.3" fill="{color}"><title>{t:.1f} s · {label} {v:g}</title></circle>'
+            )
+
+
+def intervals(run):
+    fps = run["fps1"]
+    return [(i + 2.5, sum(fps[i : i + 5]) / 5) for i in range(LENGTH - 4)]
+
+
+def samples(run, group, key):
+    return [((w["lo"] + w["hi"]) / 2, w[group][key]) for w in run["windows"]]
+
+
+for t in [0, 60, 120, 180, 240, 292]:
+    svg.append(
+        f'<path d="M{x(t):.1f} 78v420" stroke="#d2dde5" stroke-dasharray="2 4"/><text x="{x(t):.1f}" y="519" text-anchor="middle">{t} s</text>'
+    )
+band(
+    78,
+    "Presented FPS · rolling five seconds",
+    [15, 20, 25, 30, 35],
+    [("Original", "#67458f", intervals(p)), ("Revised", "#00735c", intervals(g))],
+    30,
+)
+band(
+    237,
+    "Main-thread CPU",
+    [0, 1125, 2250, 3375, 4500],
+    [
+        ("Original", "#67458f", samples(p, "thread", "cpu")),
+        ("Revised", "#00735c", samples(g, "thread", "cpu")),
+        ("Director · orig.", "#974f12", samples(p, "sections", "director")),
+        ("Director · new", "#217db2", samples(g, "sections", "director")),
+    ],
+    2250,
+)
+band(
+    394,
+    "Render CPU · revised garden",
+    [0, 200, 400, 600, 800],
+    [
+        ("Draw calls", "#174b79", samples(gr, "stages", "draw")),
+        ("Face selection", "#008768", samples(gr, "stages", "faces")),
+        ("Build indices", "#974f12", samples(gr, "stages", "indices")),
+        ("Upload indices", "#8964a8", samples(gr, "stages", "index_upload")),
+    ],
+)
+svg.append("""<text x="22" y="550" font-size="14">CPU in normalized scanlines at 60 Hz and 1,125 scanlines per refresh · dashed targets at 30 FPS and 2,250 scanlines</text>
+</g></svg>""")
+chart = "\n".join(svg)
+(OUT / "lap.svg").write_text(chart + "\n")
+
+
+def place(x, y):
+    return 230 + 4 * x, 134 - 4 * y
+
+
+route_segments = []
+for i, (_, _, u, v, _) in enumerate(p["camera"]):
+    cmd = (
+        "M"
+        if i == 0 or ((i - 1 in p["bench_seconds"]) != (i in p["bench_seconds"]))
+        else "L"
+    )
+    a, b = place(u, v)
+    route_segments.append(f"{cmd}{a:.1f} {b:.1f}")
+
+river = " ".join(
+    f"{a:.1f},{b:.1f}" for a, b in (place(x, y) for x, y, w in layout.STREAM)
+)
+markers = [
+    f'<polyline points="{river}" stroke="#c5dfe9" fill="none" stroke-width="16" stroke-linejoin="round"/>'
+]
+for u, v, d, k in layout.SITES[:12]:
+    a, b = place(u, v)
+    markers.append(
+        f'<circle cx="{a}" cy="{b}" r="{d * 1.35}" fill="#d9966a" stroke="#914321"/>'
+    )
+oak_x, oak_y = place(*layout.DIAL[:2])
+markers.append(
+    f'<circle cx="{oak_x}" cy="{oak_y}" r="18" fill="#88b982" stroke="#306343"/>'
+)
+markers.append(
+    f'<path d="{" ".join(route_segments)}" stroke="#174b79" fill="none" stroke-width="2.6" stroke-linecap="round"/>'
+)
+template = (OUT / "inspector.html.in").read_text()
+(OUT / "index.html").write_text(
+    template.replace("@CHART@", chart)
+    .replace("@MAP@", "".join(markers))
+    .replace("@LAP@", json.dumps([p, r, g, gr], separators=(",", ":")))
+)
+
+
+# Compare the normal pacing runs and the independent desktop measurements.
+night = read(OUT / "night-pacing.json")
+observer = read(OUT / "image-check-22-12.json")
+assert night["bench_seconds"] == g["bench_seconds"]
+assert observer["seconds"] == LENGTH and not observer["changed_seconds"]
+savings = [
+    (i, a - b)
+    for i, (a, b) in enumerate(
+        zip(observer["original_draws"], observer["grouped_draws"], strict=True)
+    )
+]
+svg = [
+    """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 982 568" width="982" height="568" role="img" aria-labelledby="mt md">
+<title id="mt">The reduced garden at night · cast1</title>
+<desc id="md">Five-second FPS on the unmodified route by day and night. The second panel compares the time spent off CPU inside EGL swap. The last panel shows the reduction in indexed triangle draw calls at matched camera positions on desktop.</desc>
+<rect width="982" height="568" rx="14" fill="#f6f8fb"/>
+<g font-family="sans-serif" fill="#192f44" font-size="15">
+<text x="22" y="33" font-size="21" font-weight="700">Cottage Walk · twelve cottages</text>
+<text x="955" y="32" text-anchor="end">800 × 450 scene · 1920 × 1080 output</text>"""
+]
+for t in (90, 210):
+    for y in (78, 237, 394):
+        svg.append(
+            f'<rect x="{x(t):.1f}" y="{y}" width="{(x(t + 12) - x(t)):.1f}" height="101" fill="#dce6ef"/>'
+        )
+for t in [0, 60, 120, 180, 240, 292]:
+    svg.append(
+        f'<path d="M{x(t):.1f} 78v420" stroke="#d2dde5" stroke-dasharray="2 4"/><text x="{x(t):.1f}" y="519" text-anchor="middle">{t} s</text>'
+    )
+band(
+    78,
+    "cast1 · rolling five-second FPS",
+    [15, 20, 25, 30, 35],
+    [("Day", "#a15309", intervals(g)), ("Night", "#174b79", intervals(night))],
+    30,
+)
+band(
+    237,
+    "cast1 · off CPU in EGL swap · normalized scanlines",
+    [0, 250, 500, 750, 1000],
+    [
+        ("Day", "#a15309", samples(g, "thread", "swap_off_cpu")),
+        ("Night", "#174b79", samples(night, "thread", "swap_off_cpu")),
+    ],
+)
+band(
+    394,
+    "Desktop · fewer indexed triangle draws per view",
+    [0, 6, 12, 18, 24],
+    [("Draws saved", "#174b79", savings)],
+)
+svg.append("""<text x="22" y="550" font-size="14">Shading marks bench shots · dashed target at 30 FPS · normalized at 60 Hz and 1,125 scanlines per refresh</text>
+</g></svg>""")
+(OUT / "materials.svg").write_text("\n".join(svg) + "\n")

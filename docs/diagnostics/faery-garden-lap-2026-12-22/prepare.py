@@ -1,0 +1,127 @@
+"""Prepare the moving lap profiles or one paired comparison APK from the repo root.
+Pass an empty scratch folder and a profiling-enabled WF Clocks base APK.
+"""
+
+import argparse
+import os
+from pathlib import Path
+import shutil
+import subprocess
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("work", type=Path)
+parser.add_argument("apk", type=Path)
+parser.add_argument("--night", action="store_true")
+parser.add_argument("--materials", action="store_true")
+args = parser.parse_args()
+night = args.night
+work, apk = args.work.resolve(), args.apk.resolve()
+oas = Path("wfsource/source/oas").resolve()
+src = Path("wflevels/faery_garden")
+target = work / "level"
+shutil.copytree(src, target, dirs_exist_ok=True)
+lev = target / "faery_garden.lev"
+s = lev.read_text()
+if args.materials:
+    from materials_probe import make_pair
+
+    s, oas = make_pair(target, s)
+
+
+def replace(before, after):
+    global s
+    assert s.count(before) == 1
+    s = s.replace(before, after)
+
+
+# Shift the real advancing clock to 10:04:26 or 22:04:26 on the first tick.
+# The usual sky, actors, handoff, lamp selection, routing and easing still run.
+# 682 = initial second of hour + 1, 683 = shifted time, 684 = log gate.
+replace(
+    "INDEXOF_WALL_SECOND mc@ mc-sc mc! INDEXOF_WALL_MINUTE mc@ mc-mi mc! INDEXOF_WALL_HOUR mc@ mc-hr mc!",
+    "INDEXOF_WALL_MINUTE mc@ 60 * INDEXOF_WALL_SECOND mc@ + "
+    "682 mc@ 0 = if dup 1 + 682 mc! then "
+    "682 mc@ 1 - - dup 0 < if 3600 + then 266 + dup 683 mc! "
+    f"dup 60 / floor mc-mi mc! mc-mi mc@ 60 * - mc-sc mc! {22 if night else 10} mc-hr mc!",
+)
+# Log shifted seconds and actual route phase once per second for verification.
+replace(
+    "mc-spill ;\\nmc-tick",
+    "mc-spill 683 mc@ floor 684 mc@ = if else 683 mc@ floor 684 mc! "
+    "76 0 sys 65 0 sys 80 0 sys 32 0 sys 683 mc@ 1 sys mc-gg mc@ 1 sys "
+    "mc-uu mc@ 1 sys 200 mc@ 1 sys 201 mc@ 1 sys 202 mc@ 1 sys 10 0 sys then ;\\nmc-tick",
+)
+if night:
+    # Verify the phase and all twelve visible cottage window gates on the device.
+    probes = " ".join(f"{430 + i} mc@ +" for i in range(16))
+    replace(
+        "202 mc@ 1 sys 10 0 sys",
+        f"202 mc@ 1 sys mc-hr mc@ 1 sys 0 {probes} 1 sys 10 0 sys",
+    )
+if args.materials:
+    # Start after 30 s. Allow three seconds on each side of the switch.
+    assert night
+    replace(
+        "266 + dup 683 mc!",
+        "dup 325 >= if 1 else 0 then dup 685 mc! 298 * - 286 + dup 683 mc!",
+    )
+    replace("1 sys 10 0 sys then ;", "1 sys 686 mc@ 1 sys 10 0 sys then ;")
+assert '"Cottage Walk"' in s and "\"Show framerate\" } { 'DATA' 1l" in s
+lev.write_text(s)
+run = subprocess.run
+run(
+    ["bash", "wftools/wf_blender/build_level_binary.sh", "faery_garden"],
+    env=dict(
+        os.environ,
+        WF_OAD_DIR=str(oas),
+        WF_LEVEL_DIR=str(target),
+        WF_LEVEL_OUT_DIR=str(work),
+        WF_ROTATION_TIMER="1",
+    ),
+    check=True,
+)
+level = work / "fg_lap-standalone.iff"
+(work / "faery_garden-standalone.iff").replace(level)
+run(["python3", src / "about.py", level], check=True)
+manifest = work / "levels.manifest"
+manifest.write_text(
+    "title WF Clocks\nprompt Choose a clock\nlevel fg_lap-standalone.iff | Garden\n"
+)
+bundle = work / "cd.iff"
+run(
+    [
+        "python3",
+        "scripts/pack-clocks-bundle.py",
+        "--manifest",
+        manifest,
+        "--output",
+        bundle,
+        "--no-link",
+    ],
+    check=True,
+)
+for profile in ("frame",) if args.materials else ("pacing", "render"):
+    profile_args = work / (profile + ".txt")
+    # Identical sizes leave the target unchanged and provide periodic clock anchors.
+    profile_args.write_text(
+        "--vram-slot-width=2048\n--vram-slot-height=1024\n--"
+        + profile
+        + "-profile\n--scene-size=800x450,800x450\n"
+    )
+    run(
+        [
+            "python3",
+            "scripts/swap-apk-assets.py",
+            "--apk",
+            apk,
+            "--file",
+            f"assets/cd.iff={bundle}",
+            "--file",
+            f"assets/levels.manifest={manifest}",
+            "--file",
+            f"assets/wf_args.txt={profile_args}",
+            "--out",
+            work / (profile + ".apk"),
+        ],
+        check=True,
+    )

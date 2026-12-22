@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Walden · Railway sightline</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1160px;padding:18px;background:#1b2d2a;color:#f5e9d0;font:16px/1.45 system-ui}
+header,section{display:flex;align-items:center;flex-wrap:wrap;gap:14px}h1{margin:0 auto 0 0;font:30px Georgia}
+button,select{background:#345148;color:inherit;border:1px solid #809688;border-radius:5px;font:inherit;padding:6px 12px}
+canvas{display:block;width:100%;height:auto;margin:14px auto}input{accent-color:#fce0a6;vertical-align:middle}b,output{color:#fce0a6}p{margin:.5em 0}small{color:#c3cfc4}
+</style>
+<header><h1>Watch oak · Lens test</h1><select id="gap" aria-label="Railway clearing"><option value="0">Unbroken woods</option><option selected value="6">6° opening</option><option value="12">12° opening</option><option value="18">18° opening</option></select><button id="reset">Reset</button></header>
+<canvas width="1280" height="720" id="shot" aria-label="Depth-tested perspective study of watch, loon, trees and train"></canvas>
+<section><label>Lens <input id="lens" type="range" min="28" max="52" value="36"><output id="deg"></output></label><label>Train <input type="range" id="rail" min="245" max="325" value="285"></label><label>Watch <input id="depth" type="range" min="27" max="65" value="36"><output id="cm"></output></label></section>
+<p id="results"></p><small>Face size scaled to 1080p. Visibility is the fraction of each model’s in-frame silhouette that survives depth testing. Cropping is flagged separately. The gap removes trees only between the train and the camera.</small>
+<script src="layout.js"></script><script src="sightline.js"></script></html>

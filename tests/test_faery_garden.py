@@ -36,7 +36,33 @@ def check_director(tmp_path, monkeypatch):
             ROOT / "android/screensaver/src/clocks/assets/faery-garden-settings.json"
         ).read_text()
     )["objects"][0]
-    fields = {s["key"]: int(s["id"]) for s in owner["settings"]}
+    settings = {s["key"]: s for s in owner["settings"]}
+    fields = {key: int(setting["id"]) for key, setting in settings.items()}
+    for key in ("Frustum culling", "Static batching"):
+        setting = settings[key]
+        assert setting["group"] == "Rendering" and setting["type"] == "boolean"
+        assert setting["value"] == "true" and not setting["readonly"]
+    assert settings["Residents"]["maximum"] == settings["Residents"]["value"] == "5"
+    for prefix in ("Faery", "Tool"):
+        assert {
+            n for n in ix if n.startswith(prefix) and n[len(prefix) :].isdigit()
+        } == {f"{prefix}{i}" for i in range(5)}
+    assert {
+        title: default for _, title, _, default, *_ in director.planting.FAMILIES
+    } == {
+        "Hour blooms": 24,
+        "Bellflowers": 24,
+        "Bank trios": 72,
+        "Water lilies": 9,
+        "Oak clusters": 0,
+        "River bellflowers": 12,
+    }
+    assert (
+        """{ 'NAME' "Light parent" } { 'STR' "Tool4" }"""
+        in (HERE / "faery_garden.lev").read_text()
+    )
+    assert "Bridge roses" not in fields and "Rose palette" not in fields
+    assert not any(name.startswith("Rose") for name in ix)
     vm = village_vm.mm
 
     class Base:
@@ -184,10 +210,10 @@ def check_director(tmp_path, monkeypatch):
             assert [cell(layout.FLOWER + i) for i in range(12)] == [
                 int(i == minute // 5 - 1) for i in range(12)
             ]
-        for count in range(7):
+        for count in range(6):
             set_field("Residents", count)
             sample(9, 6, 33)
-            for i in range(6):
+            for i in range(5):
                 assert cell(layout.RESIDENT + i) == (i < count)
                 assert cell(layout.TOOL + i) == (i < count)
         for value in (0, 1):
@@ -201,14 +227,14 @@ def check_director(tmp_path, monkeypatch):
             assert cell(layout.PORCH) == lit
             assert p["WickLight", "POINT_POWER_SCALE"] > 0
             if sec == 26:
-                assert p["Faery5", "Y_POS"] == pytest.approx(9)
+                assert p["Faery4", "Y_POS"] == pytest.approx(9)
                 assert ("WickLight", "Z_POS") not in p
-                tilt = p["Tool5", "ROTATION_B"] * math.tau
-                assert p["Tool5", "Z_POS"] - 0.52 * math.cos(tilt) < 1.5
-        set_field("Residents", 5)
+                tilt = p["Tool4", "ROTATION_B"] * math.tau
+                assert p["Tool4", "Z_POS"] - 0.52 * math.cos(tilt) < 1.5
+        set_field("Residents", 4)
         state = sample(17, 58, 47)
         assert cell(layout.PORCH) == 1 and state["WickLight", "POINT_POWER_SCALE"] == 0
-        set_field("Residents", 6)
+        set_field("Residents", 5)
         for sec in [45, 46, 47, 78]:
             p = sample(9, 6 + sec // 60, sec % 60)
             assert p["Faery0", "X_POS"] + 0.58 == pytest.approx(
@@ -221,12 +247,12 @@ def check_director(tmp_path, monkeypatch):
         assert sample(9, 7, 0)["Tool0", "ROTATION_B"] != 0
         set_field("Residents", 1)
         assert sample(9, 7, 0)["Tool0", "ROTATION_B"] == 0
-        set_field("Residents", 6)
+        set_field("Residents", 5)
         start = sample(9, 6, 35)
         assert start["Faery0", "pose"] != sample(9, 6, 35.1)["Faery0", "pose"]
         set_field("Daily activities", 0)
         quiet = sample(9, 6, 35)
-        assert all(cell(layout.TOOL + i) == 0 for i in range(6))
+        assert all(cell(layout.TOOL + i) == 0 for i in range(5))
         assert quiet["Faery0", "pose"] == start["Faery0", "pose"]
         set_field("Flight", 0)
         parked = sample(9, 6, 35)
@@ -265,7 +291,10 @@ def check_director(tmp_path, monkeypatch):
                 state = sample(23, 0, 4)
                 assert (cell(gate), cell(gate + 1)) == (v, 1 - v)
         for name, title, cap, default, palette, base in director.planting.FAMILIES:
-            assert cell(base + default - 1) == 1 and cell(base + default) == 0
+            assert int(settings[title]["value"]) == default
+            assert [cell(base + i) for i in range(cap)] == [
+                int(i < default) for i in range(cap)
+            ]
             set_field(title, 0)
             state = sample(23, 0, 4)
             assert cell(base) == 0
@@ -285,6 +314,25 @@ def check_director(tmp_path, monkeypatch):
         first = sow(1)
         assert sow(2) != first
         assert sow(1) == first
+        # The dark path clears yesterday's porch powers without ranking
+        # positions. Jump across sunrise and back, then disable spill at night.
+        def porches(state):
+            return [state[f"PorchLight{i}", "POINT_POWER_SCALE"] for i in range(16)]
+
+        def rankings():
+            return [cell(270 + i) for i in range(9)]
+
+        set_field("Cottage spill", 1)
+        lit = porches(sample(23, 6, 42))
+        chosen = rankings()
+        assert sum(v > 0 for v in lit) == 8
+        assert not any(porches(sample(10, 7, 11)))
+        assert rankings() == chosen
+        assert porches(sample(23, 6, 42)) == lit
+        set_field("Cottage spill", 0)
+        assert not any(porches(sample(23, 8, 11)))
+        assert rankings() == chosen
+        set_field("Cottage spill", 1)
         for count in [0, 7, 8, 12, 16]:
             set_field("Houses", count)
             state = sample(23, 0, 4)
@@ -318,7 +366,7 @@ def check_director(tmp_path, monkeypatch):
         # Clear overrides from the earlier motion and planting tests.
         host.proc.stdin.write("Q\n")
         set_field("Houses", 16)
-        set_field("Residents", 6)
+        set_field("Residents", 5)
         for clock in [(17, 58, 26), (23, 0, 4)]:
             readings = []
             for emission in (100, 50, 0, 100):
@@ -372,6 +420,7 @@ def test_faery_scene():
             ("Flowers", 0.80),
             ("Meadow", 0.54),
             ("Lily", 0.48),
+            ("River", 0.42),
         ]:
             area = scene.planting.PATCHES[int(name == "Lily")]
             for x, y in models.sites[name]:
@@ -384,6 +433,19 @@ def test_faery_scene():
                     math.hypot(x - a, y - b) >= radius + r + 0.598 for a, b, r in used
                 )
                 used.append((x, y, radius))
+        # Every river stalk must be on dry land near the water on either bank.
+        banks = set()
+        for x, y in models.sites["River"]:
+            for (low, a, b), (high, c, d) in zip(layout.STREAM, layout.STREAM[1:]):
+                if low <= y < high:
+                    t = (y - low) / (high - low)
+                    west, east = a + t * (c - a), b + t * (d - b)
+                    assert 1.37 <= max(west - x, x - east) < 6
+                    banks.add(x < west)
+                    break
+            else:
+                pytest.fail("river stalk outside stream extent")
+        assert banks == {True, False}
         for name, poses in models.poses.items():
             base = models.models[name][0]
             assert len(poses) == 6

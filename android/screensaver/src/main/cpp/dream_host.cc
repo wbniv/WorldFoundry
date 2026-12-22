@@ -768,7 +768,7 @@ Java_org_worldfoundry_screensaver_TankPlayer_nativeRun(
         char vramHeight[] = "--vram-height=8192";
         // No --no-fps: Show framerate defaults to On (2026-12-04), so a level's own setting decides,
         // and a saved "0" for a level is how it is turned off on the TV.
-        char* argv[] = {arg0, slotWidth, slotHeight, permWidth, permHeight, vramWidth, vramHeight, arg1, nullptr, nullptr};
+        char* argv[] = {arg0, slotWidth, slotHeight, permWidth, permHeight, vramWidth, vramHeight, arg1, nullptr, nullptr, nullptr};
         int argc = menu ? 7 : 8;
         argv[argc] = nullptr;
         // The flavor's own VRAM sizes, if it ships a wf_args.txt (argv[1..6] are slot, perm and page width/height).
@@ -792,6 +792,12 @@ Java_org_worldfoundry_screensaver_TankPlayer_nativeRun(
             argv[1] = frameProfile;
             argv[++argc] = nullptr;
             __android_log_print(ANDROID_LOG_INFO, "wf_dream", "wf_args.txt: %s", frameProfile);
+        }
+        char sceneSize[384];
+        if (vramOverride("--scene-size=", sceneSize, sizeof sceneSize)) {
+            for (int i = argc; i > 1; --i) argv[i] = argv[i - 1];
+            argv[1] = sceneSize;
+            argv[++argc] = nullptr;
         }
         __argc = argc;
         __argv = argv;

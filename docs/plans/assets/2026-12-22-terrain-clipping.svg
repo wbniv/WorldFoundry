@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="355" viewBox="0 0 1000 355">
+<rect width="1000" height="355" fill="#10202e" rx="16"/>
+<g font-family="system-ui,sans-serif" font-size="19" text-anchor="middle" fill="#ecf6ff">
+<text x="240" y="40" fill="#91cdee" font-weight="700">One triangle crosses a cut</text>
+<text x="745" y="40" fill="#74e2ca" font-weight="700">Three triangles share the edge</text>
+<path d="M449 195L537 195" stroke="#c8dcec" stroke-width="2"/><path transform="translate(537 195) rotate(0)" d="M0 0L-11 -6V6Z" fill="#c8dcec"/>
+<g transform="translate(50 0)" stroke="#e8f3ff" stroke-width="2">
+<path d="M10 275L90 75L370 275Z" fill="#305d77"/>
+<path d="M160 62V300" stroke="#ffbf69" stroke-dasharray="7 5"/>
+<g fill="#ffbf69" stroke="#10202e"><circle cx="160" cy="125" r="7"/><circle cx="160" cy="275" r="7"/></g></g>
+<g transform="translate(555 0)" stroke="#e8f3ff" stroke-width="2">
+<path d="M10 275L90 75L370 275Z" fill="#305d77"/>
+<path d="M160 125L370 275H160Z" fill="#a5652d"/><path d="M10 275L160 125" stroke="#c1deed"/>
+<g fill="#ffbf69" stroke="#10202e"><circle cx="160" cy="125" r="7"/><circle cx="160" cy="275" r="7"/></g></g>
+<text x="240" y="328" fill="#ffbf69">Interpolate attributes at both intersections</text>
+<text x="745" y="328" fill="#74e2ca">Same positions on both sides of the cut</text>
+</g></svg>

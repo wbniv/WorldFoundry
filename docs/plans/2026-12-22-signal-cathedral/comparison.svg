@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 625" width="1200" height="625" role="img"><title>One instant, three interpretations</title>
+<rect x="0" y="0" width="1200" height="625" rx="15" fill="#0b1426" stroke="none" stroke-width="1.6"/>
+<text x="44" y="48" fill="#ffd186" style="font-family:monospace;font-size:21px" text-anchor="start" >S C   /   07</text>
+<text x="1158" y="48" fill="#aec1df" style="font-family:monospace;font-size:20px" text-anchor="end" >EXPERIMENT   /   ALL UNITS ACTIVE</text>
+<text x="42" y="109" fill="#f3f2ed" style="font-family:serif;font-size:41px" text-anchor="start" >One instant, three interpretations</text>
+<path d="M44 136 L1156 136" fill="none" stroke="#324363" stroke-width="2" stroke-dasharray="none"/>
+<text x="447" y="194" fill="#f3f2ed" style="font-family:sans-serif;font-size:25px" text-anchor="middle" >Crown</text>
+<text x="725" y="194" fill="#f3f2ed" style="font-family:sans-serif;font-size:25px" text-anchor="middle" >Choir</text>
+<text x="1003" y="194" fill="#f3f2ed" style="font-family:sans-serif;font-size:25px" text-anchor="middle" >Floor</text>
+<text x="50" y="257" fill="#ffd186" style="font-family:sans-serif;font-size:29px" text-anchor="start" >Atlas</text>
+<text x="50" y="287" fill="#aec1df" style="font-family:sans-serif;font-size:22px" text-anchor="start" >authored</text>
+<rect x="342" y="236" width="210" height="20" rx="10" fill="#151f36" stroke="none" stroke-width="1.6"/>
+<rect x="342" y="236" width="190.5189746327843" height="20" rx="10" fill="#ffd186" stroke="none" stroke-width="1.6"/>
+<text x="342" y="289" fill="#f3f2ed" style="font-family:monospace;font-size:24px" text-anchor="start" >0.907</text>
+<rect x="620" y="236" width="210" height="20" rx="10" fill="#151f36" stroke="none" stroke-width="1.6"/>
+<rect x="620" y="236" width="174.20354805722275" height="20" rx="10" fill="#ffd186" stroke="none" stroke-width="1.6"/>
+<text x="620" y="289" fill="#f3f2ed" style="font-family:monospace;font-size:24px" text-anchor="start" >0.830</text>
+<rect x="898" y="236" width="210" height="20" rx="10" fill="#151f36" stroke="none" stroke-width="1.6"/>
+<rect x="898" y="236" width="49.221637011457574" height="20" rx="10" fill="#ffd186" stroke="none" stroke-width="1.6"/>
+<text x="898" y="289" fill="#f3f2ed" style="font-family:monospace;font-size:24px" text-anchor="start" >0.234</text>
+<text x="50" y="364" fill="#6cf2d7" style="font-family:sans-serif;font-size:29px" text-anchor="start" >Procession</text>
+<text x="50" y="394" fill="#aec1df" style="font-family:sans-serif;font-size:22px" text-anchor="start" >low emphasis</text>
+<rect x="342" y="343" width="210" height="20" rx="10" fill="#151f36" stroke="none" stroke-width="1.6"/>
+<rect x="342" y="343" width="196.4267045933025" height="20" rx="10" fill="#6cf2d7" stroke="none" stroke-width="1.6"/>
+<text x="342" y="396" fill="#f3f2ed" style="font-family:monospace;font-size:24px" text-anchor="start" >0.935</text>
+<rect x="620" y="343" width="210" height="20" rx="10" fill="#151f36" stroke="none" stroke-width="1.6"/>
+<rect x="620" y="343" width="144.44889430901895" height="20" rx="10" fill="#6cf2d7" stroke="none" stroke-width="1.6"/>
+<text x="620" y="396" fill="#f3f2ed" style="font-family:monospace;font-size:24px" text-anchor="start" >0.688</text>
+<rect x="898" y="343" width="210" height="20" rx="10" fill="#151f36" stroke="none" stroke-width="1.6"/>
+<rect x="898" y="343" width="184.0690275112251" height="20" rx="10" fill="#6cf2d7" stroke="none" stroke-width="1.6"/>
+<text x="898" y="396" fill="#f3f2ed" style="font-family:monospace;font-size:24px" text-anchor="start" >0.877</text>
+<text x="50" y="471" fill="#77caff" style="font-family:sans-serif;font-size:29px" text-anchor="start" >Frost</text>
+<text x="50" y="501" fill="#aec1df" style="font-family:sans-serif;font-size:22px" text-anchor="start" >high emphasis</text>
+<rect x="342" y="450" width="210" height="20" rx="10" fill="#151f36" stroke="none" stroke-width="1.6"/>
+<rect x="342" y="450" width="17.151227188572307" height="20" rx="10" fill="#77caff" stroke="none" stroke-width="1.6"/>
+<text x="342" y="503" fill="#f3f2ed" style="font-family:monospace;font-size:24px" text-anchor="start" >0.082</text>
+<rect x="620" y="450" width="210" height="20" rx="10" fill="#151f36" stroke="none" stroke-width="1.6"/>
+<rect x="620" y="450" width="172.2988690077965" height="20" rx="10" fill="#77caff" stroke="none" stroke-width="1.6"/>
+<text x="620" y="503" fill="#f3f2ed" style="font-family:monospace;font-size:24px" text-anchor="start" >0.820</text>
+<rect x="898" y="450" width="210" height="20" rx="10" fill="#151f36" stroke="none" stroke-width="1.6"/>
+<rect x="898" y="450" width="18.93023051334062" height="20" rx="10" fill="#77caff" stroke="none" stroke-width="1.6"/>
+<text x="898" y="503" fill="#f3f2ed" style="font-family:monospace;font-size:24px" text-anchor="start" >0.090</text>
+<path d="M44 554 L1156 554" fill="none" stroke="#324363" stroke-width="2" stroke-dasharray="none"/>
+<text x="44" y="596" fill="#aec1df" style="font-family:sans-serif;font-size:22px" text-anchor="start" >Freeze downbeat and change Interpretation. All three see the same six readings. Each bar is an independent gain.</text>
+</svg>

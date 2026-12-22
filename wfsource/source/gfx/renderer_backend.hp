@@ -229,6 +229,10 @@ public:
     virtual void SetMipmapped(bool /*enabled*/) {}
     // Level-wide control. Mip-capable materials use mipmaps by default.
     virtual void SetMipmappingEnabled(bool /*enabled*/) {}
+    // Apply at frame boundaries. The last flag enables shared buffer storage
+    // even in reference mode so a live switch never needs a mass rebake.
+    virtual void SetStaticOptions(bool /*cull*/, bool /*batch*/, bool /*shareBuffers*/) {}
+    virtual bool StaticMeshOutside(RBStaticMeshHandle) { return false; }
 
     // Explicit opt-in material opacity. Legacy materials remain opaque.
     virtual void SetOpacity(float /*opacity*/) {}

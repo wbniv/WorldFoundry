@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="345" viewBox="0 0 1000 345">
+<rect width="1000" height="345" fill="#10202e" rx="16"/>
+<g font-family="system-ui,sans-serif" font-size="19" text-anchor="middle" fill="#ecf6ff">
+<rect x="24" y="28" width="272" height="86" fill="#1d384b" stroke="#91cdee" rx="10"/><text x="160" y="61" fill="#91cdee" font-weight="700">Blender</text><text x="160" y="91" fill="#ecf6ff">One authored surface</text>
+<rect x="364" y="28" width="272" height="86" fill="#1d384b" stroke="#ffbf69" rx="10"/><text x="500" y="61" fill="#ffbf69" font-weight="700">Exporter</text><text x="500" y="91" fill="#ecf6ff">Clip and group faces</text>
+<rect x="704" y="28" width="272" height="86" fill="#1d384b" stroke="#74e2ca" rx="10"/><text x="840" y="61" fill="#74e2ca" font-weight="700">Level compiler</text><text x="840" y="91" fill="#ecf6ff">Validate and pack</text>
+<path d="M296 71L364 71" stroke="#c8dcec" stroke-width="2"/><path transform="translate(364 71) rotate(0)" d="M0 0L-11 -6V6Z" fill="#c8dcec"/>
+<path d="M636 71L704 71" stroke="#c8dcec" stroke-width="2"/><path transform="translate(704 71) rotate(0)" d="M0 0L-11 -6V6Z" fill="#c8dcec"/>
+<path d="M840 114L840 165" stroke="#c8dcec" stroke-width="2"/><path transform="translate(840 165) rotate(90)" d="M0 0L-11 -6V6Z" fill="#c8dcec"/>
+<rect x="704" y="165" width="272" height="86" fill="#1d384b" stroke="#74e2ca" rx="10"/><text x="840" y="198" fill="#74e2ca" font-weight="700">One model</text><text x="840" y="228" fill="#ecf6ff">Vertices + face ranges</text>
+<path d="M704 208L636 208" stroke="#c8dcec" stroke-width="2"/><path transform="translate(636 208) rotate(180)" d="M0 0L-11 -6V6Z" fill="#c8dcec"/>
+<rect x="364" y="165" width="272" height="86" fill="#1d384b" stroke="#ffbf69" rx="10"/><text x="500" y="198" fill="#ffbf69" font-weight="700">Renderer</text><text x="500" y="228" fill="#ecf6ff">Select visible ranges</text>
+<path d="M160 114L160 165" stroke="#c8dcec" stroke-width="2"/><path transform="translate(160 165) rotate(90)" d="M0 0L-11 -6V6Z" fill="#c8dcec"/>
+<rect x="24" y="165" width="272" height="86" fill="#1d384b" stroke="#91cdee" rx="10"/><text x="160" y="198" fill="#91cdee" font-weight="700">One actor</text><text x="160" y="228" fill="#ecf6ff">Transform + collision</text>
+<path d="M296 208L364 208" stroke="#c8dcec" stroke-width="2"/><path transform="translate(364 208) rotate(0)" d="M0 0L-11 -6V6Z" fill="#c8dcec"/>
+<text x="500" y="306" fill="#91cdee">The actor supplies a single transform for every region. All cuts happen before loading.</text>
+</g></svg>

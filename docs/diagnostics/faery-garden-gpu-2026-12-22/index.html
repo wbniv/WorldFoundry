@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Færy Garden · Scene resolution lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101d1c;color:#f3f1df;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1200px;margin:auto;padding:3vw 4vw 6vw}
+a{color:#9de6c1}h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.1;margin:16px 0}
+h1{font-size:clamp(32px,5vw,62px)}h2{font-size:32px;margin-top:36px}
+p{color:#c2d3ca;max-width:78ch}small{letter-spacing:.12em;color:#d9b98b}
+.controls{display:flex;align-items:center;gap:16px;margin:18px 0;flex-wrap:wrap}
+label{font-size:14px}select{background:#213732;color:#fff;font:inherit;padding:6px;border:1px solid #759688;border-radius:5px}
+.scene{--split:50%;position:relative;aspect-ratio:16/9;overflow:hidden;cursor:ew-resize;touch-action:pan-y}
+img{width:100%;height:100%;position:absolute;top:0;left:0}
+#left{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+.scene:after{content:"";position:absolute;left:var(--split);top:0;height:100%;border-left:2px solid #fff9dc;box-shadow:0 0 6px black}
+input{width:100%;margin:9px 0;accent-color:#9de6c1}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;white-space:nowrap}
+td,th{text-align:right;padding:12px 9px;border-bottom:1px solid #42544b}
+td:first-child,th:first-child{text-align:left}td:first-child{font-weight:650}
+td span{display:block;background:linear-gradient(90deg,#235d4b var(--w),#18332e var(--w));padding:5px 9px;min-width:130px}
+td:nth-child(4) span{background:linear-gradient(90deg,#725334 var(--w),#312d24 var(--w))}
+.scroll{overflow:auto}.controls a{margin-left:auto}
+</style>
+<main>
+<small>WORLD FOUNDRY · FÆRY GARDEN · 22 DEC 2026</small>
+<h1>Scene resolution lab</h1>
+<p>Drag the divider over the cottage windows, clock hands and river flowers. The pictures are desktop GL captures of the same instant at 1920 × 1080 output. The performance measurements below come from the two TVs.</p>
+<div class="controls"><label>Left <select id="a"></select></label><label>Right <select id="b"></select></label><a href="../../investigations/2026-12-22-faery-garden-performance.html">Read the investigation</a></div>
+<div class="scene" id="scene"><img id="right" alt="Right comparison view"><img id="left" alt="Left comparison view"></div>
+<input type="range" min="0" max="100" value="50" aria-label="Comparison divider position" id="divider">
+<div class="controls"><a id="l">Open left at full size</a><a id="r">Open right at full size</a></div>
+<h2>Fixed camera · frames per second</h2>
+<p>Both mesh optimizations on, three bloom levels, Still at 10:08:33. Each bar shows the mean of two 11-second visits. The scale ends at 30 FPS. The figures alongside give each visit in order.</p>
+<div class="scroll"><table><thead><tr><th>Scene</th><th>cast1 · 1080p</th><th>Visits</th><th>cast2 · 4K</th><th>Visits</th></tr></thead><tbody><tr><td>320 × 240</td><td><span style="--w:77.58%">23.27</span></td><td>23.27 / 23.27</td><td><span style="--w:86.21%">25.86</span></td><td>25.91 / 25.82</td></tr>
+<tr><td>640 × 360</td><td><span style="--w:76.21%">22.86</span></td><td>22.91 / 22.82</td><td><span style="--w:81.52%">24.45</span></td><td>24.36 / 24.55</td></tr>
+<tr><td>640 × 540</td><td><span style="--w:73.33%">22.00</span></td><td>22.00 / 22.00</td><td><span style="--w:77.73%">23.32</span></td><td>23.18 / 23.45</td></tr>
+<tr><td>800 × 450</td><td><span style="--w:73.48%">22.05</span></td><td>22.00 / 22.09</td><td><span style="--w:77.27%">23.18</span></td><td>23.27 / 23.09</td></tr>
+<tr><td>960 × 540</td><td><span style="--w:66.97%">20.09</span></td><td>20.09 / 20.09</td><td><span style="--w:66.36%">19.91</span></td><td>19.91 / 19.91</td></tr>
+<tr><td>1280 × 720</td><td><span style="--w:51.97%">15.59</span></td><td>15.64 / 15.55</td><td><span style="--w:50.61%">15.18</span></td><td>15.18 / 15.18</td></tr></tbody></table></div>
+<p><a href="cast1-cycle.json">Cast1 timestamps</a> · <a href="cast2-cycle.json">Cast2 timestamps</a></p>
+<script>
+const el=id=>document.getElementById(id);
+const sizes=['320x240','640x360','640x540','800x450','960x540','1280x720'];
+function setup(id,img,link,initial){
+ const s=el(id);
+ for(const size of sizes) s.add(new Option(size.replace('x',' × '),size));
+ s.value=initial;
+ s.onchange=()=>{el(img).src=s.value+'.png';el(link).href=el(img).src};
+ s.onchange();
+}
+setup('a','left','l','640x540');setup('b','right','r','800x450');
+const scene=el('scene'), slider=el('divider');
+slider.oninput=()=>scene.style.setProperty('--split',slider.value+'%');
+function move(e){const box=scene.getBoundingClientRect();slider.value=100*(e.clientX-box.left)/box.width;slider.oninput()}
+scene.onpointerdown=e=>{scene.setPointerCapture(e.pointerId);move(e)};
+scene.onpointermove=e=>{if(scene.hasPointerCapture(e.pointerId))move(e)};
+</script>
+</main>
+</html>

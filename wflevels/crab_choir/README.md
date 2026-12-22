@@ -4,6 +4,8 @@ A standalone World Foundry level and Android Dream. The only shared content
 with Crabs is its model factory and Blender export helpers. No shore, menu,
 Crabs APK or Aquarium bundle is needed.
 
+See [Make a World Foundry screensaver react to Homeboard audio](../../docs/howto/audio-reactive-screensavers.md) to reuse this receiver in another level.
+
 ## Build and check
 
 From the World Foundry root, use the Blender build container for

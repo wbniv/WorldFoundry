@@ -681,6 +681,8 @@ A settings object is an empty actor of its own `<Name>Settings` type whose field
         @include scenelighting.inc
     ```
 
+    The example explicitly selects Full. Omit `DEFAULT_SCENE_RESOLUTION` to inherit Auto. The [shared Chromecast default](plans/2026-12-22-chromecast-auto-resolution.md) renders at 800 × 450 on both HD and 4K models while preserving the output viewport. The [lighting guide](howto/lighting.md#choose-the-scene-resolution) explains overrides and measurements.
+
     Keep the shared fallback values guarded with `@ifndef`. Let the Blender object inherit these fields. Reserve forced overrides for temporary diagnostic exports. Recompile the schema and re-export the level before regenerating the menu.
 
 8. **Make the phone asset** with `scripts/gen-settings-capabilities.py` from the `.oad` into `android/screensaver/src/<flavor>/assets/`, and add the test (`tests/test_<name>_settings.py`: ranges, defaults, registry position; model `tests/test_sea_stars_settings.py`).

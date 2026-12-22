@@ -12,6 +12,13 @@ def verify(directory):
     assert len(on) == len(off)
     index = next(i for i, (a, b) in enumerate(zip(on, off)) if a != b)
     assert on[index] == 1 and off[index] == 0 and on[index + 1 :] == off[index + 1 :]
+    verify_pages(level, on)
+    print(
+        "Verified six mapped materials, four packaged page sizes and one changed setting byte."
+    )
+
+
+def verify_pages(level, on):
     records = (level / "Perm.ruv").read_bytes()
     assert records[:4] == b"rmuv" and struct.unpack_from("<II", records, 4) == (292, 6)
     expected = {
@@ -32,9 +39,6 @@ def verify(directory):
         page = (level / ("Perm.miptex1" + suffix + ".tga")).read_bytes()
         assert struct.unpack_from("<HHB", page, 12) == (size, size, 16)
         assert len(page) == 18 + 2 * size * size and page in on
-    print(
-        "Verified six mapped materials, four packaged page sizes and one changed setting byte."
-    )
 
 
 if __name__ == "__main__":

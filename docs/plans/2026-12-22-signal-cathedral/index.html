@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Signal Cathedral · The listening room</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark}
+body{background:#060b17 radial-gradient(ellipse at 48% 32%,#1a2242,transparent 70%);margin:0;color:#f0f4fc;font:16px/1.42 system-ui,sans-serif}
+main{width:min(96%,1570px);margin:auto;padding:17px 0}
+header,.row,.controls,.switches,label,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,footer,.controls{justify-content:space-between}
+header{margin-bottom:14px}h1{font:400 clamp(29px,3.2vw,50px)/1.12 Georgia,serif;letter-spacing:-.036em;margin:0}
+small,.kicker,output,.stat{font:13px/1.45 ui-monospace,monospace;letter-spacing:.06em}
+.kicker,small{color:#facb81;text-transform:uppercase;letter-spacing:.17em}.kicker{font-size:11px;margin-bottom:4px}
+button,select,.open{border:1px solid #354263;border-radius:7px;padding:10px 13px;font:600 14px/1.28 system-ui;color:#ecf4ff;background:#121c32;cursor:pointer;max-width:100%}
+button:hover,select:hover,.open:hover{background:#253556}button[aria-pressed=true],button.primary{background:#efca8a;color:#14121a;border-color:#efca8a}
+:focus-visible{outline:3px solid #67e7df;outline-offset:3px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:17px;align-items:start}
+#theatre{border-radius:10px;box-shadow:0 0 0 1px #425175;overflow:hidden;position:relative}
+canvas{width:100%;display:block;aspect-ratio:16/9;touch-action:manipulation}
+#theatre:fullscreen{background:black;display:flex;align-items:center;justify-content:center}
+#theatre:fullscreen canvas{width:min(100vw,177.77vh)}
+aside{border:1px solid #2a3854;background:#0c1426;border-radius:11px;padding:16px}
+aside label{justify-content:space-between;margin-bottom:11px;font-size:14px}
+aside select{width:100%}hr{border:none;border-top:1px solid #2a3854;margin:14px 0}
+p{margin:6px 0 12px;color:#bbcae1;font-size:14px}
+.meter{display:grid;grid-template-columns:54px 1fr 45px;gap:9px;align-items:center;line-height:1.85;font-size:14px}
+.track{height:5px;background:#28324d;border-radius:6px}
+.track i{height:100%;display:block;background:#82d2ff;border-radius:6px}
+output{text-align:right;color:#d6e4f8}
+#outputs i{background:#f4c475}#status{color:#90dbc7;max-width:760px;overflow-wrap:anywhere}
+.controls{padding:13px 0}.switches{gap:5px}.row{gap:7px}
+footer{border-top:1px solid #2a3854;padding-top:12px;font-size:14px;color:#b7c7d9}
+#route{display:flex;gap:13px;align-items:center;padding:14px 1px 0;color:#ddca9e}
+input[type=range]{min-width:0;flex:1;margin:0;accent-color:#ecc489}#pick{display:none}
+#model{font-size:13px;margin:0}#help{font-size:14px;margin-bottom:0}
+@media(max-width:1040px){.grid{grid-template-columns:minmax(0,1fr)}aside{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}hr{display:none}}
+@media(max-width:690px){aside{grid-template-columns:1fr}header,.controls{gap:10px}button,select,.open{padding:9px;font-size:13px}.kicker{font-size:10px}#route{gap:8px}small,.stat{font-size:12px}.meter{line-height:1.5}.controls .row{gap:5px}}
+[hidden]{display:none!important}
+#lab .row{margin:10px 0}
+#lab button{font-size:13px;padding:8px}
+#lab h2{font:normal 25px Georgia;margin:10px 0}
+#lab .stat{display:flex;justify-content:space-between;margin:6px 0}
+#memory{color:#7bceff;white-space:pre;display:block;text-align:left;font-size:18px}
+body.predicting #route, body.predicting #views,body.predicting #still{display:none}
+</style></head>
+<body><main>
+<header><div><div class="kicker">World Foundry　/　Level study　01</div><h1>Signal Cathedral</h1></div>
+<div class="row"><button id="predict" class="primary">Predict beats</button><button id="loop">Hear étude</button><input type="file" id="pick" accept="audio/*"><button id="file">Open a song…</button><button id="rest">Silence</button><button id="beat">Freeze downbeat</button><button id="reset">Reset</button></div>
+</header>
+<div class="grid">
+<section><div id="theatre"><canvas id="screen" width="1600" height="900" aria-label="A flight through seventeen floating glass neurons inside a ribbed vaulted hall"></canvas></div>
+<div id="route"><span class="stat" id="position">00 s</span><input id="time" aria-label="Camera position in the 96 second flight" type="range" min="0" max="96" value="0" step=".1"><span class="stat">96 s</span></div>
+<div class="controls"><div class="row"><button class="primary" id="run">Pause</button><button id="still">Hold camera</button><button id="full">Full screen</button></div><div class="switches" id="views"></div></div>
+</section>
+<aside id="lab" hidden>
+<div><small>Beat prediction</small><h2 id="read"></h2>
+<p id="explain"></p></div>
+<div><hr><small>Six previous slots</small><output id="memory"></output>
+<div class="stat">Forecast<output id="forecast"></output></div>
+<div class="stat">Heard<output id="actual"></output></div>
+<div class="stat">Error<output id="gap"></output></div></div>
+<div><hr><div class="row"><button id="drums">Hear drums</button><button id="change">Break next beat</button>
+<button id="jump" class="primary">Show missed hit</button><button id="next">Step</button>
+<button id="again">Relearn</button></div>
+<label id="tempo">Slots per minute<input type="range" id="rate" min="60" max="180" value="96" oninput="this.nextElementSibling.value=this.value"><output>96</output></label>
+<p>Dashed blue predicts a hit. Gold marks the sound. The wider the gap, the stronger the ripple.</p></div>
+</aside>
+<aside id="ordinary">
+<div><label>Interpretation<select id="brain"><option>Atlas · authored</option><option>Procession · fitted</option><option>Frost · fitted</option></select></label>
+<p id="model"></p></div>
+<hr><div><small>Six inputs</small><div id="inputs"></div></div>
+<hr><div><small>Three outputs</small><div id="outputs"></div>
+<hr><label>Mute one neuron<select id="mute"><option value="-1">All active</option></select></label>
+<p id="help">Pause and change the interpretation to see what a different brain makes of the same instant.</p></div>
+</aside></div>
+<footer><span id="status" role="status"></span><span>Local experiment　·　No microphone or uploads</span></footer>
+</main>
+<script>
+'use strict'
+const $=i=>document.getElementById(i),C=$('screen'),g=C.getContext('2d',{alpha:false})
+const {sin,cos,exp,sqrt,abs,min,max,floor,round,PI,tanh,hypot}=Math,T=PI*2
+const arr=(n,f)=>Array.from({length:n},(_,i)=>f(i)),clip=(x,l=0,u=1)=>max(l,min(u,x)),mix=(x,y,a)=>x+(y-x)*a
+const rng=s=>()=>((s=Math.imul(1664525,s)+1013904223>>>0)/4294967296)
+const sky='#72c8ff',mint='#6cf2d7',red='#ff856e',gold='#ffd186',white='#fff6df',slate='#98afcf'
+const names=['Kick','Bass','Body','Reed','Glass','Air','Crown','Choir','Floor']
+const unit=i=>'H0'+(i+1),fmt=v=>v.toFixed(3),sigmoid=z=>1/(1+exp(-z))
+const dot=(row,v)=>row.reduce((s,w,i)=>s+w*(i===v.length?1:v[i]),0)
+function infer(net,x,m=-1){
+ const h=net.A.map((w,j)=>j===m?0:tanh(dot(w,x)))
+ return {h,y:net.B.map(w=>sigmoid(dot(w,h)))}
+}
+function make(seed){
+ const r=rng(seed),mat=(a,b)=>arr(a,()=>arr(b,()=>r()*2.4-1.2))
+ return {A:mat(8,7),B:mat(3,9)}
+}
+function original(){
+ const a=make(101)
+ a.A=a.A.map((r,i)=>r.map((v,j)=>j===6?-.95:j===i%7?2.2:v*.25))
+ a.B=a.B.map((r,i)=>r.map((v,j)=>j===8?0:j===i?2.5:v*.37))
+ return a
+}
+// Two small, reproducible fits to synthetic lighting cues. Independent of the user's audio.
+function target(style,[k,b,d,r,v,a]){
+ return (style===1?[4*k+2*b-2.6+1.8*k*b,3*d+2*r-2*v-1.4,4*b+2*k-2*a-2]:
+ [3*a+3*v-2*k-2,3*r+2*a+1.5*d-2,3*v+2*d-3*b-1]).map(sigmoid)
+}
+function fit(style){
+ const net=make(111+style),random=rng(52)
+ const examples=arr(192,()=>arr(6,()=>random()**2))
+ for(let pass=0;pass<32;pass++)for(const x of examples){
+  const {h,y}=infer(net,x),goal=target(style,x),dy=y.map((p,i)=>.045*(goal[i]-p))
+  for(let j=0;j<8;j++){
+   let delta=0
+   for(let k=0;k<3;k++)delta+=dy[k]*net.B[k][j]
+   delta*=1-h[j]*h[j]
+   for(let i=0;i<6;i++)net.A[j][i]+=delta*x[i]
+   net.A[j][6]+=delta
+  }
+  for(let k=0;k<3;k++){
+   for(let j=0;j<8;j++)net.B[k][j]+=dy[k]*h[j]
+   net.B[k][8]+=dy[k]
+  }
+ }
+ return net
+}
+const nets=[original(),fit(1),fit(2)]
+const fold=b=>[b[0],b[1],(b[2]+b[3])/2,b[4],b[5],(b[6]+b[7])/2]
+const coords=[
+ [[-8,10,5],[-6,10,10],[-2.8,10,14],[2.8,10,14],[6,10,10],[8,10,5]],
+ [[-9,28,8],[-7,28,13],[-4,28,16],[0,28,18],[4,28,16],[7,28,13],[9,28,8],[0,28,4]],
+ [[0,46,16],[-5.5,46,9],[5.5,46,4.5]]]
+const bez=(a,b,q)=>[mix(a[0],b[0],q),mix(a[1],b[1],q),mix(a[2],b[2],q)-2.4*sin(PI*q)]
+const path=[[0,-10,6],[12,-3,6.5],[24,7,7.5],[36,15,8],[48,24,10],[60,30,8.6],[72,23,8.5],[84,5,5.5],[96,-10,6]]
+const xPath=[0,-1.3,0,2,1,-1,-2,1,0]
+function camera(t){
+ const j=min(7,floor(t/12)),f=t/12-j
+ const smooth=v=>{
+  const p=v[(j+7)%8],a=v[j],b=v[j+1],n=v[(j+2)%8]
+  return a+.5*f*(b-p+f*(2*p-5*a+4*b-n+f*(3*(a-b)+n-p)))
+ }
+ return [smooth(xPath),smooth(path.map(p=>p[1])),smooth(path.map(p=>p[2]))]
+}
+let t=0,trip=0,mode=0,model=0,off=-1,bands=[],x,h,y,full,net,cam
+let playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,hold=!playing,source='score'
+const [W,H]=[1600,900]
+function line(a,b,c,w=1){
+ g.beginPath();g.moveTo(...a);g.lineTo(...b);g.lineWidth=w;g.strokeStyle=c;g.stroke()
+}
+function polygon(points,c,width=0,close=true){
+ g.beginPath();for(const p of points)g.lineTo(...p)
+ if(close)g.closePath()
+ if(width){g.lineWidth=width;g.strokeStyle=c;g.stroke()}else{g.fillStyle=c;g.fill()}
+}
+function grad(x,y,X,Y,...cols){
+ const k=g.createLinearGradient(x,y,X,Y)
+ cols.forEach((c,i)=>k.addColorStop(i/(cols.length-1),c));return k
+}
+function rect(x,y,w,h,c){g.fillStyle=c;g.fillRect(x,y,w,h)}
+function disk(x,y,r,c,w=0){
+ if(r<=0)return
+ g.beginPath();g.arc(x,y,r,0,T)
+ if(w){g.strokeStyle=c;g.lineWidth=w;g.stroke()}else{g.fillStyle=c;g.fill()}
+}
+function halo(x,y,r,c,a=1,s=1){
+ if(r<=0||a<=0)return
+ g.save();g.translate(x,y);g.scale(1,s);g.globalAlpha*=a
+ const k=g.createRadialGradient(0,0,0,0,0,r)
+ k.addColorStop(0,c);k.addColorStop(.4,c+'66');k.addColorStop(1,c+'00');rect(-r,-r,2*r,2*r,k);g.restore()
+}
+function text(v,x,y,s,c=white,align='left',font='monospace'){
+ g.textAlign=align;g.font=s+'px '+font;g.fillStyle=c;g.fillText(v,x,y)
+}
+const F=850,horizon=548
+function project(p){const d=max(.25,p[1]-cam[1]);return [800+(p[0]-cam[0])*F/d,horizon+(cam[2]-p[2])*F/d]}
+function stroke3(p,q,c,w){line(project(p),project(q),c,w)}
+function face(ps,c,w=0){polygon(ps.map(project),c,w)}
+const polar=(r,a)=>[r*cos(a),r*sin(a)]
+function wheel(a,b,r,brightness){
+ g.save();g.translate(a,b);g.scale(r/200,r/200)
+ halo(0,0,440,'#846fee',.5);halo(0,0,310,'#ff7659',.18+brightness*.2)
+ disk(0,0,210,'#141935')
+ for(const j of [212,207,194,183,172,79,70,58,23])disk(0,0,j,j===194?'#cf8d55':'#ffd895',j===194?5:1.5)
+ for(let i=0;i<24;i++){
+  g.save();g.rotate(T*i/24)
+  const c=i%3===0?'#c78467':(i%3===1?'#7f7de5':'#438cbf')
+  polygon([[82,0],[119,-13],[161,0],[119,13]],c)
+  polygon([[90,0],[120,-8],[148,0],[120,8]],'#201f42')
+  polygon([[112,0],[126,-5],[150,0],[126,5]],'#ffd196')
+  polygon([[167,-15],[185,0],[167,15],[152,0]],'#e79567')
+  polygon([[165,-7],[179,0],[165,7],[159,0]],'#ffdfae')
+  polygon([[27,0],[50,-5],[65,0],[50,5]],c)
+  for(const a of [187,202])disk(a,0,2.3,gold)
+  line([76,10],[174,23],'#ffc591',1.4)
+  g.restore()
+ }
+ for(let i=0;i<12;i++){
+  const [x,y]=polar(92,T*i/12)
+  disk(x,y,78,'#d39479aa',1.5)
+ }
+ disk(0,0,19,'#fff1cc');halo(0,0,160,'#ffab72',brightness)
+ g.restore()
+}
+function nave(){
+ rect(0,0,W,H,grad(0,0,0,900,'#050817','#242450','#744366','#102243','#060d20'))
+ const center=project([0,60,11.5]),sf=F/(60-cam[1])
+ halo(...center,16*sf,'#c48deb',.21+.37*y[1])
+ wheel(...center,sf*8.5,y[1])
+ const end=project([0,60,0])[1]
+ rect(0,end,W,900-end,grad(0,end,0,900,'#423055','#11203b','#0a1629','#091326'))
+ const l=cam[1]+.35
+ for(let i=-12;i<=12;i++){
+  const X=i*1.025
+  stroke3([X,l,0],[X,60,0],abs(i)%5===0?'#e5ae7355':'#88bbc632',1.6)
+ }
+ for(let i=58;i>l;i-=2)stroke3([-12,i,0],[12,i,0],'#8cb4e133',1)
+ for(let i=57;i>l+2;i-=6){
+  const points=[[0,i,0],[1.7,i-2,0],[0,i-4,0],[-1.7,i-2,0]]
+  face(points,'#c0987655',1.6)
+ }
+ for(const s of [-1,1])for(let d of [2.5,2.6,4.8,8.4,8.5])stroke3([s*d,l,0],[s*d,60,0],'#c5915d99',1.6)
+ halo(center[0],end+45,56,'#ff9967',.17+.56*y[2],3.6)
+ for(const sign of [-1,1]){
+  for(let j=0;j<7;j++){
+   const a=project([sign*2.55,57-6*j,0])
+   halo(...a,sf*3,'#ffc065',.32*y[2],.22)
+  }
+  for(let j=12;j<=60;j+=6)if(j>cam[1]+6){
+   const crown=project([0,j,23.6])
+   halo(...crown,235,'#937aff',.2*y[0])
+  }
+ }
+ for(let Y=60;Y>l;Y-=6){
+  const sf=F/(Y-cam[1])
+  if(sf>200)break
+  const r=rng(142+Y)
+  for(const s of [-1,1]){
+   const X=s*12,near=max(l,Y-6),m=Y-3
+   face([[X,Y,0],[X,near,0],[X,near,22],[X,Y,22]],grad(0,0,0,850,'#10122b','#201f46','#172342','#050b1a'))
+   if(m>l+2){
+    const A=(dy,z)=>project([X,m+dy,z])
+    const win=(w,base,top)=>[A(-w,base),A(-w,top-4),A(-w*.81,top-2),A(0,top),A(w*.81,top-2),A(w,top-4),A(w,base)]
+    polygon(win(2.55,1.8,18.8),'#050c22')
+    polygon(win(2.42,2,18.6),'#877aaa',1.5)
+    polygon(win(2,3,17.8),grad(...A(0,3),...A(0,18),'#121b3b','#4584b4','#4c559d','#b17ac1'))
+    for(let j=-2;j<=2;j++){
+     for(let k=0;k<8;k++){
+      const z=4+1.51*k,oy=j*.69
+      const c=['#ffc990','#68cce1','#6254bc','#654387','#f59585'][floor(r()*5)]
+      polygon([A(oy,z-.72),A(oy+.32,z),A(oy,z+.72),A(oy-.32,z)],c+'c0')
+     }
+     line(A(j*.72,3),A(j*.72,16.9-abs(j)*.87),'#191937',max(1,sf*.076))
+    }
+    for(const z of [3,6,9,12,15])line(A(-1.94,z),A(1.94,z),'#141a36',2)
+    halo(...A(0,10),sf*2.2,'#3c8bea',.22,3)
+   }
+   const p=(u,z)=>project([s*u,Y,z])
+   const arch=(x,z,raise)=>arr(25,i=>{
+    const q=i/24
+    return p(x*cos(q*1.57),z+raise*(.76*sin(q*1.57)+.24*q))
+   })
+   const arc=arch(11.62,12,11.6)
+   polygon([p(12,0),p(12,25),p(0,25),...arc.slice().reverse(),p(11.62,0)],'#111630')
+   for(const [w,c] of [[1,'#05091b'],[.78,'#3e3857'],[.65,'#191d38'],[.41,'#34364d'],[.24,'#0b122a'],[.08,'#b89771']]){
+    const a=arch(11.63+w*.24,12,11.6+.18*w)
+    polygon([p(11.63+w*.24,0),...a],c,max(.7,sf*w),false)
+   }
+   for(const z of [0,.45,.7,2.6,11.4,11.6,12,12.35]){
+    line(p(10.87,z),p(12.34,z),'#180f21',sf*.25)
+    line(p(10.87,z),p(12.34,z),'#b98962',sf*.055)
+   }
+   const light=p(11.05,2.2)
+   halo(...light,sf*1.5,'#ff9756',.65)
+   disk(...light,sf*.12,'#fff1b7')
+   halo(...p(11,-1.2),sf*.48,'#ff9353',.68,4)
+   if(Y>6)for(const j of [0,1,2]){
+    const angle=j*.29+.2,X=s*11.62*cos(angle),z=12+11.6*(.76*sin(angle)+.24*angle/1.57)
+    stroke3([X,Y,z],[X,near,z],j===0?'#6c5261':'#453e5b',2)
+   }
+  }
+  for(const d of [0,.15])stroke3([d,Y,23.6],[d,max(l,Y-6),23.6],'#d6a57477',1.3)
+ }
+}
+
+function orb(X,Y,r,c,value,type,j){
+ const gain=abs(value),q=t*.12+j*.68
+ g.save();g.translate(X,Y)
+ halo(0,0,r*5,c,.16+.45*gain)
+ for(let k=0;k<3;k++){
+  g.save();g.rotate(q+k*1.06)
+  g.scale(1,.28+.12*cos(k+q))
+  disk(0,0,r*1.54,c+'85',max(.75,r*.026))
+  disk(r*1.54,0,r*.067,gold)
+  g.restore()
+ }
+ const base=g.createRadialGradient(-r*.18,-r*.21,0,0,0,r)
+ base.addColorStop(0,'#fffbea');base.addColorStop(.23,c);base.addColorStop(.52,'#1a2d51');base.addColorStop(.84,'#102042');base.addColorStop(1,c)
+ disk(0,0,r,base)
+ for(let i=0;i<12;i++){
+  let a=i*T/12+.12*sin(q),p=polar(r*.96,a),o=polar(r*.96,a+T/12),k=polar(r*.54,a+PI/12)
+  polygon([p,o,k],i%3===0?'#fffce444':c+'42')
+  polygon([p,o,k],c+'c9',r*.018)
+  line(k,[0,0],c+'7d',.7)
+ }
+ disk(0,0,r*.53,c,r*.025)
+ halo(0,0,r*(.4+gain),c,.92)
+ disk(0,0,r*(.075+.19*gain),'#fffbee')
+ for(let i=0;i<20;i++)disk(...polar(r*1.16,i*T/20),r*(i%5===0?.052:.021),gold)
+ disk(0,0,r*1.28,gold+'91',r*.015)
+ if(type===2){
+  for(const k of [1.76,1.87])disk(0,0,r*k,gold+'bc',1.6)
+  for(let i=0;i<16;i++)line(polar(1.87*r,i*T/16),polar(2.07*r,i*T/16),gold,1.4)
+ }
+ g.restore()
+}
+function threads(layer){
+ const from=coords[layer],to=coords[layer+1],w=layer?net.B:net.A,inp=layer?h:x
+ const skip=cam[1]+2
+ const motes=[]
+ for(let i=0;i<from.length;i++)for(let j=0;j<to.length;j++){
+  if((!layer&&off===j)||(layer&&off===i))continue
+  if(study&&layer&&j>0)continue
+  const term=inp[i]*w[j][i],energy=clip(abs(term)*.92)
+  const col=term<0?red:mint
+  const start=clip((skip-from[i][1])/18)
+  if(start===1)continue
+  const path=arr(23,k=>project(bez(from[i],to[j],mix(start,1,k/22))))
+  g.globalAlpha=.055+energy*.14;polygon(path,col,4+energy*4,false)
+  g.globalAlpha=.22+.63*energy;polygon(path,col,.72+1.8*energy,false)
+  const q=(t*.51+(i*9+j)*.057+layer*.32)%1
+  if(q>=start&&energy>.025&&x.some(a=>a>0))motes.push([project(bez(from[i],to[j],q)),energy,col])
+ }
+ g.globalAlpha=1
+ for(const [[X,Y],e,c] of motes){
+  halo(X,Y,8+e*21,c,.86);disk(X,Y,1+e*2.8,white)
+ }
+}
+function scene(){
+ cam=camera(trip);nave()
+ const r=rng(830)
+ for(let i=0;i<750;i++){
+  const P=[r()*22-11,60-r()*68,(r()*22+t*.065)%22]
+  if(P[1]<cam[1]+2)continue
+  const a=project(P)
+  if(a[0]<0||a[1]<0||a[0]>W||a[1]>H)continue
+  g.globalAlpha=.14+.55*r();disk(...a,r()**3*1.4+.38,white)
+ }
+ g.globalAlpha=1
+ for(let k=2;k>=0;k--){
+  if(k<2)threads(k)
+  const v=[x,h,y][k]
+  coords[k].forEach((p,j)=>{
+   const d=p[1]-cam[1]
+   if(d<2.5)return
+   const X=project(p),s=F/d
+   const c=k===0?sky:k===2?gold:off===j?slate:v[j]<0?red:mint
+   if(X[0]<-210||X[0]>W+210||X[1]<-210||X[1]>H+210)return
+   const radius=[.53,.74,1.12][k]*s
+   const foot=project([p[0],p[1],0])
+   g.globalAlpha=clip((d-2.5)/2.4)
+   if(k===2){
+    const refl=project([p[0],p[1],-2])
+    halo(...refl,1.45*s,c,.15+.6*v[j],3.2)
+    halo(...foot,5*s,c,.45*v[j],.23)
+    if(j===0)halo(...X,9*s,c,v[j]*.48)
+   }
+   line([X[0],-5],X,grad(X[0],0,X[0],X[1],c+'08',c+'66'),.85)
+   for(let b=0;b<6;b++)disk(X[0],X[1]-radius*(2.1+.5*b),b%3?.9:1.7,gold+'b2')
+   halo(X[0],X[1],radius*4,c,.28*abs(v[j]),.05)
+   orb(...X,radius,c,v[j],k,j)
+   g.globalAlpha=1
+  })
+ }
+ halo(800,2,650,'#815fd3',.21*y[0],.33)
+ halo(800,894,530,'#fb9147',.23*y[2],.24)
+ const shade=g.createRadialGradient(800,444,327,800,444,925)
+ shade.addColorStop(0,'#01051500');shade.addColorStop(1,'#020416e8');rect(0,0,W,H,shade)
+}
+function circuit(){
+ rect(0,0,W,H,grad(0,0,1500,760,'#0c1a30','#100f26','#091a2a'))
+ const vals=[x,h,y],loc=(k,i)=>[[300,800,1270][k],450+((i+.5)/vals[k].length-.5)*715]
+ const labels=['01   /   ENTRANCE','02   /   NAVE','03   /   APSE']
+ for(let k=0;k<3;k++)text(labels[k],[300,800,1270][k],67,22,[sky,mint,gold][k],'center')
+ for(let k=0;k<2;k++){
+  const weights=k?net.B:net.A
+  weights.forEach((w,j)=>vals[k].forEach((v,i)=>{
+   if(k===0?j===off:i===off)return
+   const contribution=w[i]*v,b=clip(abs(contribution)),c=contribution<0?red:mint
+   const [sx,sy]=loc(k,i),[dx,dy]=loc(k+1,j)
+   g.beginPath();g.moveTo(sx,sy);g.bezierCurveTo(sx+220,sy,dx-220,dy,dx,dy)
+   g.strokeStyle=c;g.lineWidth=.8+b*4;g.globalAlpha=.14+b*.7;g.stroke();g.globalAlpha=1
+  }))
+ }
+ vals.forEach((a,k)=>a.forEach((v,i)=>{
+  const [X,Y]=loc(k,i),c=k===0?sky:k===2?gold:i===off?slate:v<0?red:mint
+  const name=k===1?unit(i):names[i+(k===2?6:0)]
+  const r=21+abs(v)*8
+  halo(X,Y,r*2.7,c,.33);disk(X,Y,r,'#0f1931');disk(X,Y,r,c,2);disk(X,Y,4+abs(v)*14,c)
+  if(k===1){rect(X-224,Y-23,174,46,'#0f142aee');text(name,X-213,Y+8,23,c);text(i===off?'muted':fmt(v),X-63,Y+8,23,white,'right')}
+  else text(name+'  '+fmt(v),X+(k===0?-54:54),Y+9,25,c,k===0?'right':'left')
+ }))
+ text('＋  Adds',82,855,24,mint);text('−  Subtracts',282,855,24,red)
+ text('Thickness follows magnitude   /   11 biases included off diagram',1516,855,21,slate,'right')
+}
+const models=['Original 83 weights and biases from the atlas. Kick, Bass and Body lead the three voices.','Fit to low drums and sustained bass. Watch Floor respond on the downbeat.','Fit to upper harmonics. A bright accent can lift Crown over a quiet bass.']
+const step=.375,period=16*step
+const sequence=[0,7,12,15,7,3,10,14,0,7,12,19,15,12,7,3]
+function score(u){
+ const z=(u%period)/step,j=floor(z),f=z-j
+ const k=(j%4===0||j===11)?1:.035,high=(j%2?.91:.14)
+ return [k*exp(-4.5*f),(.75+.21*cos(j*.9))*exp(-1.1*f),.34+.29*sin(u*T/period),.25+.18*cos(u*2*T/period),.22+.68*exp(-3*f),high*exp(-1.8*f),high*exp(-4*f),.3*exp(-2*f)]
+}
+let ac,player,analysis,samples,fileURL,token=0,resumeAt=0
+function audio(){
+ if(!ac)ac=new AudioContext()
+ return ac.resume()
+}
+function endAudio(){
+ token++
+ if(player){
+  if(source==='file'){player.pause();player.removeAttribute('src');player.load();URL.revokeObjectURL(fileURL)}
+  else {try{player.stop()}catch(_){}player.disconnect()}
+ }
+ if(analysis)analysis.disconnect()
+ analysis=null;player=null
+}
+function status(s){$('status').textContent=s}
+function useScore(){
+ leave()
+ endAudio();source='score';bands=score(t)
+ status('Silent étude · Eight simulated bands. Open a local song for live analysis.');refresh()
+}
+async function music(){
+ leave()
+ if(source==='loop'){useScore();return}
+ endAudio();source='score';const v=token
+ try{
+  await audio()
+  if(v!==token||document.hidden)return
+  const sr=ac.sampleRate,n=round(sr*period),buf=ac.createBuffer(1,n,sr),out=buf.getChannelData(0),R=rng(55)
+  for(let i=0;i<n;i++){
+   const u=i/sr,z=u/step,j=floor(z),s=(z-j)*step
+   const [k,b,l,m,w,v,h,a]=score(u)
+   const tone=110*2**(sequence[j]/12)
+   out[i]=min(1,s*125,(step-s)*95)*(.16*k*sin(T*(46*s+1.8*(1-exp(-36*s))))+.085*b*sin(T*110*s)+.062*l*sin(T*tone*s)+.061*m*sin(T*2*tone*s)+.06*w*sin(T*4*tone*s)+.04*v*sin(T*8*tone*s)+.026*h*(R()-.5))
+  }
+  const osc=ac.createBufferSource();osc.buffer=buf;osc.loop=true;osc.connect(ac.destination)
+  player=osc;source='loop';resumeAt=ac.currentTime-t;osc.start(0,t%period)
+  status('Original étude · 80 BPM · Synthetic control envelopes and sound share the same clock.')
+  playing=true;refresh()
+ }catch(e){useScore();status('Audio unavailable here. Try the standalone preview.')}
+}
+function live(){
+ if(!player||!analysis)return bands
+ analysis.getFloatFrequencyData(samples)
+ const cut=[32,70,150,330,710,1550,3350,7300,16000]
+ return arr(8,i=>{
+  let db=-100
+  for(let k=Math.ceil(cut[i]*analysis.fftSize/ac.sampleRate);k<min(samples.length,cut[i+1]*analysis.fftSize/ac.sampleRate);k++)db=max(db,samples[k])
+  return clip((db+70+i*1.25)/55)
+ })
+}
+async function file(f){
+ if(!f)return
+ leave()
+ endAudio();source='file';const v=token
+ try{
+  await audio();if(v!==token||document.hidden)return
+  const a=new Audio();player=a;fileURL=URL.createObjectURL(f);a.src=fileURL
+  analysis=ac.createAnalyser();analysis.fftSize=2048;analysis.smoothingTimeConstant=.72
+  samples=new Float32Array(analysis.frequencyBinCount)
+  ac.createMediaElementSource(a).connect(analysis);analysis.connect(ac.destination)
+  a.onended=()=>{if(v===token)quiet()}
+  a.onerror=()=>{if(v===token){quiet();status('This song could not be played. Choose another audio file.')}}
+  await a.play()
+  if(v!==token)return
+  if(document.hidden){a.pause();playing=false;refresh();return}
+  playing=true;status('Local song · '+f.name+' · Live browser spectrum');refresh()
+ }catch(e){if(v===token){quiet();status('Cannot play this file. Try another song or the étude.')}}
+}
+function quiet(){
+ leave()
+ endAudio();source='quiet';bands=arr(8,()=>0);status('Silence · The remaining values come from the biases.');refresh()
+}
+async function pause(){
+ if(playing){
+  playing=false
+  if(player&&source==='file')player.pause()
+  if(player&&source==='loop')ac.suspend()
+ }else{
+  try{
+   if(player){await audio();if(source==='file')await player.play()}
+   playing=true
+  }catch(e){status('Playback paused. Choose another file or the étude.')}
+ }
+ refresh()
+}
+function meters(){
+ names.forEach((s,i)=>{
+  const d=document.createElement('div');d.className='meter'
+  d.innerHTML='<span>'+s+'</span><div class="track"><i id="bar'+i+'"></i></div><output id="num'+i+'"></output>'
+  $(i<6?'inputs':'outputs').append(d)
+ })
+ for(let j=0;j<8;j++)$('mute').append(new Option(unit(j),j))
+ for(const [i,label] of ['Nave','Crossing','Rose','Wiring'].entries()){
+  const b=document.createElement('button');b.textContent=label;b.onclick=()=>{
+   mode=i===3?1:0
+   if(!mode){trip=[0,31,60][i];hold=true}
+   refresh()
+  };$('views').append(b)
+ }
+}
+function draw(){
+ if(study){predictView();return}
+ x=fold(bands);net=nets[model];full=infer(net,x);({h,y}=infer(net,x,off))
+ if(mode)circuit();else scene()
+ ;[...x,...y].forEach((v,i)=>{$('bar'+i).style.width=100*v+'%';$('num'+i).textContent=fmt(v)})
+ $('position').textContent=trip.toFixed(1)+' s'
+ $('time').value=trip
+ if(off!==-1)$('help').textContent='Change with '+unit(off)+' muted · '+y.map((a,i)=>names[i+6]+' '+(a>=full.y[i]?'+':'')+fmt(a-full.y[i])).join('   ')
+}
+function refresh(){
+ document.body.classList.toggle('predicting',!!study)
+ $('still').textContent=hold?'Resume flight':'Hold camera'
+ $('run').textContent=playing?'Pause':'Play'
+ $('loop').textContent=source==='loop'?'Mute étude':'Hear étude'
+ $('model').textContent=models[model]
+ $('brain').selectedIndex=model;$('mute').value=off
+ if(off===-1)$('help').textContent='Pause and change the interpretation to see what a different brain makes of the same instant.'
+ for(const [i,b] of Array.from($('views').children).entries())b.setAttribute('aria-pressed',String(mode?i===3:hold&&trip===[0,31,60][i]))
+ $('screen').setAttribute('aria-label',mode?'Six inputs wired to eight hidden units and three lighting outputs':'A flight through seventeen glass neurons inside a vaulted hall')
+ draw()
+}
+$('file').onclick=()=>$('pick').click()
+$('pick').onchange=()=>{file($('pick').files[0]);$('pick').value=''}
+$('run').onclick=pause
+$('still').onclick=()=>{mode=0;hold=!hold;if(!hold&&!playing)pause();else refresh()}
+$('time').oninput=()=>{hold=true;trip=+$('time').value;mode=0;refresh()}
+$('brain').onchange=()=>{model=$('brain').selectedIndex;refresh()}
+$('mute').onchange=()=>{off=+$('mute').value;refresh()}
+$('loop').onclick=music;$('rest').onclick=quiet
+$('beat').onclick=()=>{playing=false;hold=true;t=trip=0;useScore();status('Frozen downbeat · Change the interpretation or mute one unit. Play resumes the silent étude.')}
+$('reset').onclick=()=>{mode=model=t=trip=0;off=-1;hold=matchMedia('(prefers-reduced-motion: reduce)').matches;playing=!hold;useScore()}
+$('full').hidden=!document.fullscreenEnabled
+$('full').onclick=()=>$('theatre').requestFullscreen().catch(()=>status('Open the preview in its own tab for full screen.'))
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(playing)pause();else if(!player)token++}})
+let last=0
+function frame(now){
+ if(playing&&now-last>41){
+  const dt=last?min(.12,(now-last)/1000):0
+  if(study)advance(dt)
+  if(!hold)trip=(trip+dt)%96
+  t=source==='loop'&&player?ac.currentTime-resumeAt:t+dt
+  if(source==='file')bands=live()
+  else if(source!=='quiet')bands=score(t)
+  draw()
+ }
+ if(!playing||now-last>41)last=now
+ requestAnimationFrame(frame)
+}
+// A causal continuation of the six most recent drum slots.
+// The score and transport are deliberately outside this learner.
+class Predictor {
+ constructor(){
+  const r=rng(701)
+  this.A=arr(8,()=>arr(7,()=>r()-.5))
+  this.B=[Array(9).fill(0)]
+  this.past=Array(6).fill(0)
+  this.examples=[]
+  this.log=[]
+  this.count=0
+  this.predict()
+ }
+ predict(){
+  this.snapshot={A:this.A.map(w=>w.slice()),B:[this.B[0].slice()]}
+  this.input=this.past.slice()
+  const state=infer(this.snapshot,this.input)
+  this.hidden=state.h
+  this.p=state.y[0]
+  this.result=null
+ }
+ observe(hit){
+  if(this.result)return
+  this.result={hit,p:this.p,delta:hit-this.p}
+  this.log.push(this.result)
+  if(this.log.length>8)this.log.shift()
+  if(this.count>=6){
+   this.examples.push([this.input,hit])
+   if(this.examples.length>16)this.examples.shift()
+   for(let pass=0;pass<5;pass++)for(const [a,target] of this.examples){
+    const {h,y}=infer(this,a),b=this.B[0],e=.115*(target-y[0])
+    for(let j=0;j<8;j++){
+     const d=e*b[j]*(1-h[j]*h[j])
+     for(let i=0;i<6;i++)this.A[j][i]+=d*a[i]
+     this.A[j][6]+=d
+     b[j]+=e*h[j]
+    }
+    b[8]+=e
+   }
+  }
+  this.count++
+  this.past.shift();this.past.push(hit)
+ }
+}
+let study=null
+const rhythm=[1,0,0,1,0,1,1,0]
+function drum(){
+ if(!ac||ac.state!=='running')return
+ const tone=ac.createOscillator(),gain=ac.createGain(),at=ac.currentTime
+ tone.frequency.setValueAtTime(155,at)
+ tone.frequency.exponentialRampToValueAtTime(47,at+.1)
+ gain.gain.setValueAtTime(.0001,at)
+ gain.gain.linearRampToValueAtTime(.24,at+.005)
+ gain.gain.exponentialRampToValueAtTime(.0001,at+.26)
+ tone.connect(gain);gain.connect(ac.destination);tone.start(at);tone.stop(at+.28)
+}
+function lesson(sound=false){
+ const song=source==='file'&&player
+ study={learner:new Predictor(),slot:0,phase:0,change:null,sound:sound&&!song,song:!!song,level:0,peak:0,previous:0,lastTime:song?player.currentTime:0}
+ if(song)study.phase=0
+ if(!song){endAudio();source='practice';t=0}
+ trip=mode=0;off=-1;hold=true
+ $('lab').hidden=false;$('ordinary').hidden=true
+ $('predict').textContent='Lighting mode'
+ $('jump').hidden=$('change').hidden=$('next').hidden=$('drums').hidden=!!song
+ $('change').textContent='Break next beat'
+ $('drums').textContent=study.sound?'Mute drums':'Hear drums'
+ $('tempo').hidden=!song
+ status(song?'Live · Detecting bass attacks on a fixed grid. Set the pulse rate to match the song.':'Drum lesson · The first automatic break comes in bar 5. Skip ahead with Show missed hit.')
+ refresh()
+}
+function leave(){
+ if(!study)return
+ study=null;$('lab').hidden=true;$('ordinary').hidden=false
+ $('predict').textContent='Predict beats'
+ if(source==='practice'){source='score';bands=score(t);status('Silent étude · Lighting mode')}
+ else if(source==='file')status('Local song · Live browser spectrum')
+}
+function resolveSlot(audible){
+ const s=study
+ let hit
+ if(s.song)hit=+(s.peak>.115)
+ else {
+  hit=rhythm[s.slot%8]
+  if(s.change===s.slot||s.slot===37)hit=1-hit
+  if(hit&&audible&&s.sound)drum()
+ }
+ s.learner.observe(hit)
+ if(s.change===s.slot){s.change=null;$('change').textContent='Break next beat'}
+}
+function nextSlot(){
+ study.slot++;study.learner.predict()
+}
+function advance(dt){
+ const s=study
+ if(s.song){
+  const time=player.currentTime
+  dt=max(0,time-s.lastTime);s.lastTime=time
+  if(dt>.26)s.light=true
+  if(dt>60/+$('rate').value){
+   s.peak=0;s.phase=s.learner.result ? .52:0
+   status('Playback advanced past a slot · Skipping the gap. Simplified drawing active.')
+   return
+  }
+  const b=live(),low=max(b[0],b[1],b[2]*.65)
+  s.peak=max(s.peak,low-s.previous);s.previous=low
+ }
+ s.phase+=dt*(s.song?+$('rate').value/60:1/.625)
+ if(s.phase>=1){s.phase-=1;nextSlot()}
+ if(!s.learner.result&&s.phase>=.52){
+  resolveSlot(true)
+  s.peak=0
+ }
+}
+function predictView(){
+ const s=study,l=s.learner,r=l.result,p=l.p
+ const d=r?r.delta:0,error=abs(d),age=r?clip((s.phase-.52)/.48):0
+ x=l.input;h=l.hidden;net=l.snapshot;y=[p,r?r.hit:0,error]
+ if(s.light){
+  // Keep the onset sampler responsive on software-rendered canvases.
+  if(!s.backdrop){
+   cam=camera(0)
+   nave()
+   const c=document.createElement('canvas')
+   c.width=800;c.height=450
+   c.getContext('2d').drawImage(C,0,0,800,450)
+   s.backdrop=c
+  }
+  g.drawImage(s.backdrop,0,0,W,H)
+  for(let k=0;k<3;k++)coords[k].forEach((pt,i)=>{
+    const [a,b]=project(pt),v=[x,h,y][k][i],c=k===0?sky:k===2?gold:v<0?red:mint
+    disk(a,b,22,'#0d1a2b',0);disk(a,b,23,c,2);disk(a,b,4+abs(v)*13,c)
+  })
+ }else scene()
+ const [X,Y]=project([0,60,11.5]),R=8.5*F/(60-cam[1])
+ const waiting=!r,miss=r&&d<-.5,extra=r&&d>.5
+ const title=waiting?'Listening ahead':miss?'Missing hit':extra?'Unexpected hit':r.hit?'Hit arrived':'Rest'
+ // The unfilled prediction encloses the window. A real hit adds a gold disk.
+ const rr=R*(1.13+.55*p)
+ g.save()
+ g.globalAlpha=.25+.75*p
+ g.setLineDash([16,9])
+ disk(X,Y,rr,sky,4+5*p)
+ g.setLineDash([]);g.globalAlpha=1
+ if(r&&r.hit){
+  halo(X,Y,R*1.5,gold,.64*(1-age*.6))
+  disk(X,Y,R*(1.13+.55),gold,6)
+  disk(X,Y,R*.32,'#fff1b5')
+ }
+ if(r&&error>.03){
+  g.globalAlpha=error*(1-.4*age)
+  for(let k=0;k<3;k++){
+   const radius=R*(d<0?1.65-age*.86-k*.12:1.3+age*1.1+k*.16)
+   disk(X,Y,radius,d<0?red:mint,6-k)
+  }
+  g.globalAlpha=1
+ }
+ g.restore()
+ rect(0,0,1600,163,grad(0,0,0,163,'#040919f8','#04091900'))
+ text(title,51,77,45,white,'left','Georgia')
+ text('BAR '+(1+floor(s.slot/8))+'   /   SLOT '+(1+s.slot%8)+'    ·    '+(s.song?'LIVE GRID':'DRUM STUDY'),1545,69,24,white,'right')
+ rect(0,702,1600,198,grad(0,702,0,900,'#04091900','#040919f5','#040919ff'))
+ text('FORECAST    '+fmt(p),55,807,28,sky)
+ text('HEARD       '+(r?r.hit?'HIT':'REST':'…'),55,851,28,gold)
+ text('LAST EIGHT    /    DASH = FORECAST    ● = HIT',600,792,19,slate)
+ l.log.forEach((e,i)=>{
+  const a=600+(i+8-l.log.length)*68
+  rect(a,809,48,56,'#243452')
+  rect(a,859-44*e.p,48,4,sky)
+  if(e.hit)disk(a+24,819,7,gold)
+  if(abs(e.delta)>.5)rect(a,870,48,4,e.delta<0?red:mint)
+ })
+ text('ERROR',1538,797,21,slate,'right')
+ text(r?(d>=0?'+':'')+fmt(d):'…',1538,852,46,d<0?red:mint,'right')
+ $('forecast').textContent=fmt(p)
+ $('actual').textContent=r?r.hit?'Hit':'Rest':'Pending'
+ $('gap').textContent=r?(d>=0?'+':'')+fmt(d):'—'
+ $('memory').textContent=l.input.join('  ')
+ $('read').textContent=title
+ $('explain').textContent=waiting?'The blue outline is the forecast. The next slot has not been scored yet.':miss?'The drum stayed silent. Coral rings fold inward.':extra?'A drum landed in a predicted rest. Mint rings expand.':'A small error leaves the window almost still.'
+ $('screen').setAttribute('aria-label',title+' · forecast '+fmt(p)+' · '+$('actual').textContent)
+}
+$('predict').onclick=()=>{
+ if(study){leave();refresh();return}
+ if(source!=='file')playing=!matchMedia('(prefers-reduced-motion: reduce)').matches
+ lesson()
+}
+$('drums').onclick=async()=>{
+ const s=study
+ if(s.sound){s.sound=false;$('drums').textContent='Hear drums';return}
+ try{await audio();if(study!==s)return;s.sound=true;playing=true;$('drums').textContent='Mute drums';refresh()}
+ catch(e){status('Drum audio unavailable. The silent study still works.')}
+}
+$('jump').onclick=()=>{
+ playing=false;lesson(study.sound)
+ for(let i=0;i<37;i++){resolveSlot(false);nextSlot()}
+ study.phase=.45
+ status('Paused before the missing hit · Step once to reveal the result, or press Play.')
+ refresh()
+}
+$('next').onclick=()=>{
+ playing=false
+ if(study.learner.result){nextSlot();study.phase=.35}
+ else{resolveSlot(true);study.phase=.76}
+ status('Paused · Step alternates prediction and observation.')
+ refresh()
+}
+$('change').onclick=()=>{
+ study.change=study.slot+Number(!!study.learner.result)
+ $('change').textContent='Break queued'
+}
+$('again').onclick=()=>lesson(study.sound)
+
+
+meters();useScore();requestAnimationFrame(frame)
+</script></body></html>

@@ -35,6 +35,24 @@ bool add(wfprops::Registry& registry, wfprops::Object object) {
 }  // namespace
 
 int main() {
+    // A renderer sheet can live on any holder. Its live controls are independent
+    // and a subsequent level without the sheet does not opt into shared storage.
+    {
+        wfprops::Registry registry;
+        CHECK(add(registry, holder(4, "Frustum culling", "1")));
+        CHECK(add(registry, holder(5, "Static batching", "0")));
+        wfglobals::applyAtLoad(registry);
+        CHECK(wfglobals::meshSettings().hasBatchControl);
+        CHECK(wfglobals::meshSettings().cull && !wfglobals::meshSettings().batch);
+        wfglobals::applyChanged(holder(5, "Static batching", "1"));
+        CHECK(wfglobals::meshSettings().cull && wfglobals::meshSettings().batch);
+        wfglobals::applyChanged(holder(4, "Frustum culling", "0"));
+        CHECK(!wfglobals::meshSettings().cull && wfglobals::meshSettings().batch);
+        wfprops::Registry next;
+        wfglobals::applyAtLoad(next);
+        CHECK(!wfglobals::meshSettings().hasBatchControl);
+        CHECK(!wfglobals::meshSettings().cull && !wfglobals::meshSettings().batch);
+    }
     // A new level defaults to filtered sampling; a saved off value and a live
     // edit must take effect, and a subsequent level resets the policy.
     {

@@ -1,0 +1,1352 @@
+{
+  "floor": {
+    "native_lead_seconds": 25.62,
+    "job": "J-5f94925988d0",
+    "apk": "329c2ca44a2486316135ca37bae9761277ddc5d1929468e49f6b54ae06d22ce6",
+    "thermal": [
+      "0"
+    ],
+    "refresh_ns": 16683333,
+    "series": [
+      24.8,
+      19.8,
+      18.6,
+      23.2,
+      24.8,
+      28.6,
+      29.6,
+      21.2,
+      18.4,
+      18.4,
+      18.6,
+      23.8,
+      25.6,
+      28.8,
+      30.0,
+      26.0,
+      24.4,
+      28.6,
+      30.0,
+      26.0,
+      25.0,
+      20.0,
+      18.4,
+      23.2,
+      25.0,
+      28.6,
+      29.8,
+      21.0,
+      18.4,
+      18.4,
+      18.6,
+      23.8,
+      25.6,
+      28.8,
+      30.0,
+      26.0,
+      24.6,
+      28.6,
+      30.0,
+      26.2,
+      24.8,
+      20.0,
+      18.4,
+      23.4,
+      23.8
+    ],
+    "views": {
+      "Empty": {
+        "fps": 29.917,
+        "visits": [
+          29.83,
+          30
+        ],
+        "frames": 358,
+        "scene_draws": 0,
+        "triangles": 0,
+        "wall": {
+          "setup": 2.2,
+          "update": 32.3,
+          "begin": 1649.3,
+          "scene": 98.9,
+          "overlay": 23.1,
+          "before_egl": 9.4,
+          "egl": 425.9,
+          "after_egl": 1.2,
+          "between": 9.7,
+          "total": 2252.1
+        },
+        "cpu": {
+          "setup": 2.1,
+          "update": 28.7,
+          "begin": 62.1,
+          "scene": 91.9,
+          "overlay": 20.4,
+          "before_egl": 8.6,
+          "egl": 63.5,
+          "after_egl": 0.8,
+          "between": 7.2,
+          "total": 285.4
+        }
+      },
+      "No local": {
+        "fps": 24.75,
+        "visits": [
+          24.67,
+          24.83
+        ],
+        "frames": 297,
+        "scene_draws": 1,
+        "triangles": 2,
+        "wall": {
+          "setup": 3.0,
+          "update": 36.5,
+          "begin": 1304.4,
+          "scene": 129.0,
+          "overlay": 23.1,
+          "before_egl": 10.5,
+          "egl": 1196.6,
+          "after_egl": 1.3,
+          "between": 10.9,
+          "total": 2715.3
+        },
+        "cpu": {
+          "setup": 2.9,
+          "update": 33.9,
+          "begin": 65.2,
+          "scene": 117.0,
+          "overlay": 21.6,
+          "before_egl": 9.3,
+          "egl": 69.0,
+          "after_egl": 1.0,
+          "between": 8.4,
+          "total": 328.2
+        }
+      },
+      "No vertex": {
+        "fps": 18.333,
+        "visits": [
+          18.33,
+          18.33,
+          18.33
+        ],
+        "frames": 327,
+        "scene_draws": 1,
+        "triangles": 2,
+        "wall": {
+          "setup": 3.0,
+          "update": 49.0,
+          "begin": 1152.1,
+          "scene": 128.2,
+          "overlay": 23.9,
+          "before_egl": 10.2,
+          "egl": 2281.3,
+          "after_egl": 1.4,
+          "between": 10.2,
+          "total": 3659.3
+        },
+        "cpu": {
+          "setup": 2.6,
+          "update": 38.1,
+          "begin": 64.0,
+          "scene": 117.5,
+          "overlay": 21.8,
+          "before_egl": 9.3,
+          "egl": 70.9,
+          "after_egl": 1.0,
+          "between": 8.6,
+          "total": 333.8
+        }
+      },
+      "Unlit": {
+        "fps": 24.889,
+        "visits": [
+          25,
+          24.83,
+          24.83
+        ],
+        "frames": 444,
+        "scene_draws": 1,
+        "triangles": 2,
+        "wall": {
+          "setup": 3.2,
+          "update": 45.6,
+          "begin": 1288.6,
+          "scene": 127.8,
+          "overlay": 22.7,
+          "before_egl": 10.1,
+          "egl": 1205.6,
+          "after_egl": 1.6,
+          "between": 11.6,
+          "total": 2716.8
+        },
+        "cpu": {
+          "setup": 3.0,
+          "update": 36.6,
+          "begin": 64.6,
+          "scene": 115.1,
+          "overlay": 21.1,
+          "before_egl": 9.1,
+          "egl": 68.2,
+          "after_egl": 1.1,
+          "between": 8.8,
+          "total": 327.6
+        }
+      },
+      "Depth only": {
+        "fps": 29.75,
+        "visits": [
+          29.83,
+          29.67
+        ],
+        "frames": 355,
+        "scene_draws": 1,
+        "triangles": 2,
+        "wall": {
+          "setup": 2.9,
+          "update": 30.9,
+          "begin": 1435.2,
+          "scene": 118.6,
+          "overlay": 21.7,
+          "before_egl": 9.3,
+          "egl": 636.6,
+          "after_egl": 1.2,
+          "between": 8.9,
+          "total": 2265.5
+        },
+        "cpu": {
+          "setup": 2.2,
+          "update": 27.9,
+          "begin": 61.0,
+          "scene": 106.2,
+          "overlay": 20.1,
+          "before_egl": 8.6,
+          "egl": 64.3,
+          "after_egl": 0.9,
+          "between": 7.0,
+          "total": 298.1
+        }
+      },
+      "Normal": {
+        "fps": 18.333,
+        "visits": [
+          18.33,
+          18.33
+        ],
+        "frames": 218,
+        "scene_draws": 1,
+        "triangles": 2,
+        "wall": {
+          "setup": 2.7,
+          "update": 47.5,
+          "begin": 1148.8,
+          "scene": 134.0,
+          "overlay": 22.7,
+          "before_egl": 9.9,
+          "egl": 2284.0,
+          "after_egl": 1.7,
+          "between": 9.7,
+          "total": 3660.9
+        },
+        "cpu": {
+          "setup": 2.6,
+          "update": 36.1,
+          "begin": 63.6,
+          "scene": 122.3,
+          "overlay": 21.8,
+          "before_egl": 9.2,
+          "egl": 72.9,
+          "after_egl": 1.0,
+          "between": 8.2,
+          "total": 337.7
+        }
+      },
+      "No blend": {
+        "fps": 18.417,
+        "visits": [
+          18.33,
+          18.5
+        ],
+        "frames": 220,
+        "scene_draws": 1,
+        "triangles": 2,
+        "wall": {
+          "setup": 4.0,
+          "update": 42.8,
+          "begin": 1149.1,
+          "scene": 127.4,
+          "overlay": 22.6,
+          "before_egl": 9.9,
+          "egl": 2292.9,
+          "after_egl": 1.6,
+          "between": 10.1,
+          "total": 3660.3
+        },
+        "cpu": {
+          "setup": 2.6,
+          "update": 36.3,
+          "begin": 60.3,
+          "scene": 116.3,
+          "overlay": 21.4,
+          "before_egl": 9.1,
+          "egl": 68.6,
+          "after_egl": 1.1,
+          "between": 8.2,
+          "total": 323.9
+        }
+      },
+      "Minimal": {
+        "fps": 25.667,
+        "visits": [
+          25.67,
+          25.67
+        ],
+        "frames": 306,
+        "scene_draws": 1,
+        "triangles": 2,
+        "wall": {
+          "setup": 3.5,
+          "update": 40.7,
+          "begin": 1266.1,
+          "scene": 118.6,
+          "overlay": 21.4,
+          "before_egl": 9.3,
+          "egl": 1166.0,
+          "after_egl": 1.5,
+          "between": 12.2,
+          "total": 2639.3
+        },
+        "cpu": {
+          "setup": 3.2,
+          "update": 35.5,
+          "begin": 61.7,
+          "scene": 105.3,
+          "overlay": 20.0,
+          "before_egl": 8.5,
+          "egl": 66.1,
+          "after_egl": 1.1,
+          "between": 9.0,
+          "total": 310.4
+        }
+      },
+      "Discard": {
+        "fps": 30,
+        "visits": [
+          30,
+          30
+        ],
+        "frames": 358,
+        "scene_draws": 1,
+        "triangles": 2,
+        "wall": {
+          "setup": 2.1,
+          "update": 32.1,
+          "begin": 1630.9,
+          "scene": 107.5,
+          "overlay": 21.9,
+          "before_egl": 9.4,
+          "egl": 437.8,
+          "after_egl": 1.3,
+          "between": 9.3,
+          "total": 2252.3
+        },
+        "cpu": {
+          "setup": 2.1,
+          "update": 28.4,
+          "begin": 62.6,
+          "scene": 98.4,
+          "overlay": 20.6,
+          "before_egl": 8.9,
+          "egl": 64.8,
+          "after_egl": 0.9,
+          "between": 7.1,
+          "total": 293.7
+        }
+      },
+      "Overdraw": {
+        "fps": 24.583,
+        "visits": [
+          24.5,
+          24.67
+        ],
+        "frames": 293,
+        "scene_draws": 1,
+        "triangles": 2,
+        "wall": {
+          "setup": 4.2,
+          "update": 41.3,
+          "begin": 1292.3,
+          "scene": 128.6,
+          "overlay": 23.5,
+          "before_egl": 10.2,
+          "egl": 1233.3,
+          "after_egl": 1.3,
+          "between": 9.9,
+          "total": 2744.8
+        },
+        "cpu": {
+          "setup": 2.8,
+          "update": 34.5,
+          "begin": 65.7,
+          "scene": 116.9,
+          "overlay": 21.6,
+          "before_egl": 9.2,
+          "egl": 70.6,
+          "after_egl": 1.0,
+          "between": 8.3,
+          "total": 330.6
+        }
+      }
+    },
+    "timeline": [
+      {
+        "name": "No vertex",
+        "start": 8.13,
+        "fps": 18.333,
+        "seconds": [
+          18,
+          19,
+          18,
+          19,
+          18,
+          18
+        ]
+      },
+      {
+        "name": "Unlit",
+        "start": 18.15,
+        "fps": 25,
+        "seconds": [
+          26,
+          24,
+          26,
+          24,
+          25,
+          25
+        ]
+      },
+      {
+        "name": "Depth only",
+        "start": 28.15,
+        "fps": 29.833,
+        "seconds": [
+          30,
+          30,
+          29,
+          30,
+          30,
+          30
+        ]
+      },
+      {
+        "name": "Normal",
+        "start": 38.14,
+        "fps": 18.333,
+        "seconds": [
+          18,
+          19,
+          18,
+          19,
+          18,
+          18
+        ]
+      },
+      {
+        "name": "No blend",
+        "start": 48.16,
+        "fps": 18.333,
+        "seconds": [
+          18,
+          18,
+          19,
+          18,
+          19,
+          18
+        ]
+      },
+      {
+        "name": "Minimal",
+        "start": 58.14,
+        "fps": 25.667,
+        "seconds": [
+          26,
+          26,
+          25,
+          25,
+          26,
+          26
+        ]
+      },
+      {
+        "name": "Discard",
+        "start": 68.13,
+        "fps": 30,
+        "seconds": [
+          30,
+          30,
+          30,
+          30,
+          30,
+          30
+        ]
+      },
+      {
+        "name": "Overdraw",
+        "start": 78.14,
+        "fps": 24.5,
+        "seconds": [
+          24,
+          25,
+          24,
+          25,
+          24,
+          25
+        ]
+      },
+      {
+        "name": "Empty",
+        "start": 88.14,
+        "fps": 29.833,
+        "seconds": [
+          30,
+          30,
+          30,
+          30,
+          30,
+          29
+        ]
+      },
+      {
+        "name": "No local",
+        "start": 98.13,
+        "fps": 24.667,
+        "seconds": [
+          24,
+          25,
+          25,
+          24,
+          26,
+          24
+        ]
+      },
+      {
+        "name": "No vertex",
+        "start": 108.15,
+        "fps": 18.333,
+        "seconds": [
+          18,
+          19,
+          18,
+          19,
+          18,
+          18
+        ]
+      },
+      {
+        "name": "Unlit",
+        "start": 118.12,
+        "fps": 24.833,
+        "seconds": [
+          25,
+          24,
+          25,
+          25,
+          25,
+          25
+        ]
+      },
+      {
+        "name": "Depth only",
+        "start": 128.15,
+        "fps": 29.667,
+        "seconds": [
+          29,
+          30,
+          30,
+          30,
+          29,
+          30
+        ]
+      },
+      {
+        "name": "Normal",
+        "start": 138.14,
+        "fps": 18.333,
+        "seconds": [
+          18,
+          19,
+          18,
+          19,
+          18,
+          18
+        ]
+      },
+      {
+        "name": "No blend",
+        "start": 148.16,
+        "fps": 18.5,
+        "seconds": [
+          19,
+          18,
+          19,
+          18,
+          19,
+          18
+        ]
+      },
+      {
+        "name": "Minimal",
+        "start": 158.14,
+        "fps": 25.667,
+        "seconds": [
+          26,
+          26,
+          25,
+          26,
+          25,
+          26
+        ]
+      },
+      {
+        "name": "Discard",
+        "start": 168.12,
+        "fps": 30,
+        "seconds": [
+          30,
+          30,
+          30,
+          30,
+          30,
+          30
+        ]
+      },
+      {
+        "name": "Overdraw",
+        "start": 178.13,
+        "fps": 24.667,
+        "seconds": [
+          24,
+          25,
+          25,
+          24,
+          25,
+          25
+        ]
+      },
+      {
+        "name": "Empty",
+        "start": 188.12,
+        "fps": 30,
+        "seconds": [
+          30,
+          30,
+          30,
+          30,
+          30,
+          30
+        ]
+      },
+      {
+        "name": "No local",
+        "start": 198.13,
+        "fps": 24.833,
+        "seconds": [
+          24,
+          25,
+          25,
+          25,
+          24,
+          26
+        ]
+      },
+      {
+        "name": "No vertex",
+        "start": 208.15,
+        "fps": 18.333,
+        "seconds": [
+          18,
+          19,
+          18,
+          18,
+          19,
+          18
+        ]
+      },
+      {
+        "name": "Unlit",
+        "start": 218.16,
+        "fps": 24.833,
+        "seconds": [
+          25,
+          25,
+          25,
+          24,
+          25,
+          25
+        ]
+      }
+    ]
+  },
+  "surface": {
+    "native_lead_seconds": 25.29,
+    "job": "J-48b1eeaca4fb",
+    "apk": "329c2ca44a2486316135ca37bae9761277ddc5d1929468e49f6b54ae06d22ce6",
+    "thermal": [
+      "0"
+    ],
+    "refresh_ns": 16683333,
+    "series": [
+      18.4,
+      18.4,
+      18.4,
+      18.2,
+      18.4,
+      20.8,
+      21.2,
+      21.4,
+      19.4,
+      18.8,
+      19.2,
+      18.6,
+      18.4,
+      18.4,
+      18.2,
+      18.4,
+      18.4,
+      20.8,
+      21.2,
+      21.4,
+      19.4,
+      19.0,
+      19.0,
+      18.6,
+      18.4,
+      18.4,
+      18.4
+    ],
+    "views": {
+      "Normal": {
+        "fps": 18.273,
+        "visits": [
+          18.27,
+          18.27
+        ],
+        "frames": 401,
+        "scene_draws": 1,
+        "triangles": 2,
+        "wall": {
+          "setup": 3.6,
+          "update": 43.6,
+          "begin": 1188.4,
+          "scene": 135.8,
+          "overlay": 24.7,
+          "before_egl": 10.9,
+          "egl": 2266.5,
+          "after_egl": 1.4,
+          "between": 10.1,
+          "total": 3685.0
+        },
+        "cpu": {
+          "setup": 2.5,
+          "update": 34.8,
+          "begin": 63.8,
+          "scene": 122.7,
+          "overlay": 23.0,
+          "before_egl": 9.8,
+          "egl": 74.0,
+          "after_egl": 1.0,
+          "between": 8.0,
+          "total": 339.7
+        }
+      },
+      "Short": {
+        "fps": 21.364,
+        "visits": [
+          21.36,
+          21.36
+        ],
+        "frames": 468,
+        "scene_draws": 1,
+        "triangles": 2,
+        "wall": {
+          "setup": 2.8,
+          "update": 41.8,
+          "begin": 1300.9,
+          "scene": 136.8,
+          "overlay": 25.3,
+          "before_egl": 10.7,
+          "egl": 1639.5,
+          "after_egl": 1.3,
+          "between": 9.6,
+          "total": 3168.7
+        },
+        "cpu": {
+          "setup": 2.5,
+          "update": 33.8,
+          "begin": 64.6,
+          "scene": 122.5,
+          "overlay": 22.9,
+          "before_egl": 9.7,
+          "egl": 71.9,
+          "after_egl": 1.0,
+          "between": 7.8,
+          "total": 336.7
+        }
+      },
+      "Lamps off": {
+        "fps": 19,
+        "visits": [
+          19,
+          19
+        ],
+        "frames": 416,
+        "scene_draws": 1,
+        "triangles": 2,
+        "wall": {
+          "setup": 2.8,
+          "update": 37.8,
+          "begin": 1221.0,
+          "scene": 139.4,
+          "overlay": 24.6,
+          "before_egl": 10.8,
+          "egl": 2102.6,
+          "after_egl": 1.3,
+          "between": 9.8,
+          "total": 3550.2
+        },
+        "cpu": {
+          "setup": 2.5,
+          "update": 34.4,
+          "begin": 64.3,
+          "scene": 124.8,
+          "overlay": 23.0,
+          "before_egl": 9.9,
+          "egl": 76.0,
+          "after_egl": 1.0,
+          "between": 8.0,
+          "total": 343.8
+        }
+      },
+      "Receive off": {
+        "fps": 18.409,
+        "visits": [
+          18.45,
+          18.36
+        ],
+        "frames": 404,
+        "scene_draws": 1,
+        "triangles": 2,
+        "wall": {
+          "setup": 2.7,
+          "update": 40.3,
+          "begin": 1200.3,
+          "scene": 138.3,
+          "overlay": 26.8,
+          "before_egl": 10.1,
+          "egl": 2230.5,
+          "after_egl": 1.4,
+          "between": 10.2,
+          "total": 3660.4
+        },
+        "cpu": {
+          "setup": 2.5,
+          "update": 34.3,
+          "begin": 63.2,
+          "scene": 123.3,
+          "overlay": 22.2,
+          "before_egl": 9.5,
+          "egl": 74.3,
+          "after_egl": 1.0,
+          "between": 8.0,
+          "total": 338.4
+        }
+      }
+    },
+    "timeline": [
+      {
+        "name": "Normal",
+        "start": 12.77,
+        "fps": 18.273,
+        "seconds": [
+          18,
+          18,
+          19,
+          18,
+          18,
+          19,
+          18,
+          18,
+          18,
+          19,
+          18
+        ]
+      },
+      {
+        "name": "Short",
+        "start": 27.77,
+        "fps": 21.364,
+        "seconds": [
+          22,
+          21,
+          21,
+          22,
+          21,
+          21,
+          21,
+          22,
+          21,
+          21,
+          22
+        ]
+      },
+      {
+        "name": "Lamps off",
+        "start": 42.77,
+        "fps": 19,
+        "seconds": [
+          19,
+          19,
+          20,
+          19,
+          19,
+          19,
+          19,
+          19,
+          19,
+          19,
+          18
+        ]
+      },
+      {
+        "name": "Receive off",
+        "start": 57.77,
+        "fps": 18.455,
+        "seconds": [
+          19,
+          18,
+          19,
+          18,
+          19,
+          18,
+          18,
+          19,
+          18,
+          19,
+          18
+        ]
+      },
+      {
+        "name": "Normal",
+        "start": 72.77,
+        "fps": 18.273,
+        "seconds": [
+          18,
+          18,
+          19,
+          18,
+          18,
+          19,
+          18,
+          18,
+          19,
+          18,
+          18
+        ]
+      },
+      {
+        "name": "Short",
+        "start": 87.77,
+        "fps": 21.364,
+        "seconds": [
+          22,
+          21,
+          21,
+          22,
+          21,
+          21,
+          21,
+          22,
+          21,
+          21,
+          22
+        ]
+      },
+      {
+        "name": "Lamps off",
+        "start": 102.77,
+        "fps": 19,
+        "seconds": [
+          18,
+          19,
+          19,
+          19,
+          19,
+          20,
+          18,
+          20,
+          19,
+          19,
+          19
+        ]
+      },
+      {
+        "name": "Receive off",
+        "start": 117.77,
+        "fps": 18.364,
+        "seconds": [
+          18,
+          19,
+          18,
+          18,
+          19,
+          18,
+          18,
+          19,
+          18,
+          19,
+          18
+        ]
+      }
+    ]
+  },
+  "resolve": {
+    "native_lead_seconds": 25.75,
+    "job": "J-a0ceb34860ee",
+    "apk": "329c2ca44a2486316135ca37bae9761277ddc5d1929468e49f6b54ae06d22ce6",
+    "thermal": [
+      "0"
+    ],
+    "refresh_ns": 16683333,
+    "series": [
+      24.8,
+      24.8,
+      27.4,
+      29.8,
+      30.0,
+      27.6,
+      24.8,
+      25.0,
+      27.4,
+      29.8,
+      30.0,
+      27.6,
+      25.0,
+      24.8,
+      27.2
+    ],
+    "views": {
+      "Empty": {
+        "fps": 30,
+        "visits": [
+          30,
+          30
+        ],
+        "frames": 657,
+        "scene_draws": 0,
+        "triangles": 0,
+        "wall": {
+          "setup": 2.3,
+          "update": 28.8,
+          "begin": 1831.0,
+          "scene": 37.9,
+          "overlay": 21.1,
+          "before_egl": 10.0,
+          "egl": 311.7,
+          "after_egl": 1.2,
+          "between": 8.5,
+          "total": 2252.3
+        },
+        "cpu": {
+          "setup": 2.0,
+          "update": 26.0,
+          "begin": 60.3,
+          "scene": 35.2,
+          "overlay": 20.1,
+          "before_egl": 9.2,
+          "egl": 62.8,
+          "after_egl": 0.8,
+          "between": 6.5,
+          "total": 222.9
+        }
+      },
+      "Normal": {
+        "fps": 24.909,
+        "visits": [
+          24.91,
+          24.91
+        ],
+        "frames": 546,
+        "scene_draws": 1,
+        "triangles": 2,
+        "wall": {
+          "setup": 2.5,
+          "update": 32.6,
+          "begin": 1308.6,
+          "scene": 63.6,
+          "overlay": 23.6,
+          "before_egl": 10.0,
+          "egl": 1263.1,
+          "after_egl": 1.1,
+          "between": 9.5,
+          "total": 2714.5
+        },
+        "cpu": {
+          "setup": 2.3,
+          "update": 28.9,
+          "begin": 62.3,
+          "scene": 58.0,
+          "overlay": 21.8,
+          "before_egl": 9.3,
+          "egl": 68.7,
+          "after_egl": 0.9,
+          "between": 7.0,
+          "total": 259.2
+        }
+      }
+    },
+    "timeline": [
+      {
+        "name": "Empty",
+        "start": 14.76,
+        "fps": 30,
+        "seconds": [
+          30,
+          30,
+          30,
+          30,
+          30,
+          30,
+          30,
+          30,
+          30,
+          30,
+          30
+        ]
+      },
+      {
+        "name": "Normal",
+        "start": 29.76,
+        "fps": 24.909,
+        "seconds": [
+          25,
+          25,
+          25,
+          25,
+          25,
+          25,
+          24,
+          25,
+          25,
+          25,
+          25
+        ]
+      },
+      {
+        "name": "Empty",
+        "start": 44.76,
+        "fps": 30,
+        "seconds": [
+          30,
+          30,
+          30,
+          30,
+          30,
+          30,
+          30,
+          30,
+          30,
+          30,
+          30
+        ]
+      },
+      {
+        "name": "Normal",
+        "start": 59.76,
+        "fps": 24.909,
+        "seconds": [
+          25,
+          25,
+          24,
+          26,
+          24,
+          25,
+          25,
+          25,
+          25,
+          25,
+          25
+        ]
+      }
+    ]
+  },
+  "raw": {
+    "native_lead_seconds": 26.98,
+    "job": "J-6cf18bee9c6d",
+    "apk": "329c2ca44a2486316135ca37bae9761277ddc5d1929468e49f6b54ae06d22ce6",
+    "thermal": [
+      "0"
+    ],
+    "refresh_ns": 16683333,
+    "series": [
+      50.4,
+      30.0,
+      30.0,
+      35.8,
+      59.2,
+      58.2,
+      52.2,
+      30.0,
+      30.0,
+      36.4,
+      59.0,
+      59.6,
+      51.0,
+      30.0,
+      30.0
+    ],
+    "views": {
+      "Empty": {
+        "fps": 58.682,
+        "visits": [
+          58.55,
+          58.82
+        ],
+        "frames": 1289,
+        "scene_draws": 0,
+        "triangles": 0,
+        "wall": {
+          "setup": 1.6,
+          "update": 19.6,
+          "begin": 952.8,
+          "scene": 10.3,
+          "overlay": 25.6,
+          "before_egl": 10.0,
+          "egl": 123.6,
+          "after_egl": 0.8,
+          "between": 6.3,
+          "total": 1150.6
+        },
+        "cpu": {
+          "setup": 1.5,
+          "update": 18.1,
+          "begin": 53.2,
+          "scene": 9.1,
+          "overlay": 22.6,
+          "before_egl": 8.5,
+          "egl": 52.7,
+          "after_egl": 0.6,
+          "between": 5.1,
+          "total": 171.4
+        }
+      },
+      "Normal": {
+        "fps": 30,
+        "visits": [
+          30,
+          30
+        ],
+        "frames": 656,
+        "scene_draws": 1,
+        "triangles": 2,
+        "wall": {
+          "setup": 2.4,
+          "update": 30.4,
+          "begin": 1466.3,
+          "scene": 23.0,
+          "overlay": 19.1,
+          "before_egl": 9.8,
+          "egl": 691.5,
+          "after_egl": 1.1,
+          "between": 8.4,
+          "total": 2251.9
+        },
+        "cpu": {
+          "setup": 2.2,
+          "update": 28.7,
+          "begin": 57.4,
+          "scene": 22.0,
+          "overlay": 18.1,
+          "before_egl": 9.2,
+          "egl": 61.5,
+          "after_egl": 0.8,
+          "between": 7.1,
+          "total": 207.2
+        }
+      }
+    },
+    "timeline": [
+      {
+        "name": "Normal",
+        "start": 5.55,
+        "fps": 30,
+        "seconds": [
+          30,
+          30,
+          30,
+          30,
+          30,
+          30,
+          30,
+          30,
+          30,
+          30,
+          30
+        ]
+      },
+      {
+        "name": "Empty",
+        "start": 20.55,
+        "fps": 58.545,
+        "seconds": [
+          59,
+          59,
+          59,
+          59,
+          60,
+          57,
+          60,
+          58,
+          57,
+          57,
+          59
+        ]
+      },
+      {
+        "name": "Normal",
+        "start": 35.55,
+        "fps": 30,
+        "seconds": [
+          30,
+          30,
+          30,
+          30,
+          30,
+          30,
+          30,
+          30,
+          30,
+          30,
+          30
+        ]
+      },
+      {
+        "name": "Empty",
+        "start": 50.55,
+        "fps": 58.818,
+        "seconds": [
+          59,
+          60,
+          59,
+          59,
+          59,
+          60,
+          59,
+          59,
+          60,
+          58,
+          55
+        ]
+      }
+    ]
+  }
+}

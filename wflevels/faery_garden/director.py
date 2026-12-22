@@ -9,7 +9,7 @@ from forth import CELL0, Cells, common, n
 import time_of_day as tod
 import day_night
 
-CELLS = "hr mi sc now count lit labels parade calls beat uu u2 tq hold gg v s f w phase residents fly jobs x y z yaw lift clock u".split()
+CELLS = "hr mi sc now count lit labels parade calls beat uu u2 tq hold gg v s f w phase residents fly jobs x y z yaw lift clock u windows".split()
 WORDS = (
     [
         "sm",
@@ -114,6 +114,8 @@ def spill_words(ix):
         ": mc-sq dup * ;",
         f"""
     : mc-spill
+    16 0 do 0 INDEXOF_POINT_POWER_SCALE {first} i + write-actor-mailbox loop
+    {get('windows')} 536 mc@ * if
     204 mc@ 200 mc@ - 207 mc!
     205 mc@ 201 mc@ - 208 mc!
     206 mc@ 202 mc@ - 209 mc!
@@ -138,12 +140,11 @@ def spill_words(ix):
       100001 251 mc@ 210 + mc!
       251 mc@ i 260 + mc! 250 mc@ i 270 + mc!
     loop
-    16 0 do 0 INDEXOF_POINT_POWER_SCALE {first} i + write-actor-mailbox loop
     8 0 do
       278 mc@ i 270 + mc@ - 36 / mc-sm
-      i 260 + mc@ 430 + mc@ * 536 mc@ * mc-night-factor *
+      i 260 + mc@ 430 + mc@ * mc-night-factor *
       INDEXOF_POINT_POWER_SCALE i 260 + mc@ {first} + write-actor-mailbox
-    loop ;
+    loop then ;
     """,
     ]
     return out
@@ -182,7 +183,7 @@ def script(ix, fields, sites=None):
         f"{get('labels')} 1 = if 1 else 0 then {L.ROMAN} mc!",
         f"{get('labels')} 2 = {get('hr')} 12 < & if 1 else 0 then {L.EARLY} mc!",
         f"{get('labels')} 2 = {get('hr')} 12 >= & if 1 else 0 then {L.LATE} mc!",
-        f"{setting('Residents', 6)} {put('residents')}",
+        f"{setting('Residents', len(L.RESIDENTS))} {put('residents')}",
         f"{setting('Flight')} {put('fly')}",
         f"{setting('Daily activities')} {put('jobs')}",
         f"{setting('Fireflies')} {get('f')} .6 < if 1 else 0 then * {L.FIREFLIES} mc!",
@@ -195,13 +196,17 @@ def script(ix, fields, sites=None):
         f"{setting('Lantern light')} 589 mc!",
         f"{setting('Lantern shadow')} INDEXOF_POINT_SHADOW {wick} write-actor-mailbox",
         "mc-night-factor INDEXOF_SCENE_EMISSION mc!",
+        # Count the lit windows. Twilight, overrides and hidden houses
+        # must agree with the gates that control the visible window meshes.
+        "0",
     ]
     for i, (x, y, width, _) in enumerate(L.SITES):
         out.append(f"{get('count')} {i} > if 1 else 0 then {L.HOUSES + i} mc!")
         out.append(
-            f"{get('f')} {n(0.28 + (i % 8) * 0.049)} < if {L.HOUSES + i} mc@ {get('lit')} * else 0 then {L.WINDOWS + i} mc!"
+            f"{get('f')} {n(0.28 + (i % 8) * 0.049)} < if {L.HOUSES + i} mc@ {get('lit')} * else 0 then dup {L.WINDOWS + i} mc! +"
         )
     out += [
+        put("windows"),
         ";",
         ": mc-tick",
         f"INDEXOF_WALL_SECOND mc@ {put('sc')} INDEXOF_WALL_MINUTE mc@ {put('mi')} INDEXOF_WALL_HOUR mc@ {put('hr')}",
@@ -275,7 +280,7 @@ def motion(ix):
     ]
     # Duration, origin and destination on each independent errand. The
     # collector and gardener share a trip clock for their handoff.
-    for i in range(6):
+    for i, (_, _, _, wing_style) in enumerate(L.RESIDENTS):
         actor, prop = ix[f"Faery{i}"], ix[f"Tool{i}"]
         resident = L.RESIDENT + i
         out += [
@@ -308,7 +313,6 @@ def motion(ix):
             period, delay, a, b, arc = [
                 (48, 9, (-0.5, 14, 0.5), (-16, 1, 1.5), 2.5),
                 (60, 29, (3, -9, 0.15), (-2, 1.6, 4.43), 2.9),
-                (36, 2, (8, -3, 0.64), (15, 5, 0.46), 3.8),
                 (80, 19, (-6, 4, 2.9), (11, 3, 0.5), 5.3),
             ][i - 2]
             out += [
@@ -326,7 +330,7 @@ def motion(ix):
             if i == 2:
                 # Bend the route around the tree roots, clear of the hands.
                 out.append(f"{get('y')} {get('lift')} 10 * - {put('y')}")
-            if i == 5:
+            if i == L.LANTERN_KEEPER:
                 # At dusk the keeper ducks beneath the middle of the arch.
                 out += [
                     f"{get('hr')} 17 >= if",
@@ -339,11 +343,11 @@ def motion(ix):
         arc = 4.3 if i < 2 else arc
         out += [
             f"{get('lift')} {n(arc)} * {get('z')} + {put('z')}",
-            *(lantern_round() if i == 5 else []),
+            *(lantern_round() if i == L.LANTERN_KEEPER else []),
             f"{get('x')} {actor} mc-wx {get('y')} {actor} mc-wy {get('z')} {actor} mc-wz",
             f"{get('yaw')} {actor} mc-wc",
             f"{get('lift')} .052 * {actor} mc-wb",
-            f"{get('clock')} 10 mc-mod {n(2.1 + i * 0.1)} * sin-rev .16 * .50 + {get('lift')} .17 / 1 min * {actor} mc-pose",
+            f"{get('clock')} 10 mc-mod {n(2.1 + wing_style * 0.1)} * sin-rev .16 * .50 + {get('lift')} .17 / 1 min * {actor} mc-pose",
             f"{get('lift')} .44 * .58 + {put('w')}",
             f"{get('x')} {get('yaw')} cos-rev {get('w')} * + {prop} mc-wx",
             f"{get('y')} {get('yaw')} sin-rev {get('w')} * + {prop} mc-wy",
@@ -363,18 +367,20 @@ def motion(ix):
                 f"{get('s')} .45 * 2.57 swap - {prop} mc-wz",
                 f"{get('s')} -.17 * {prop} mc-wb else 0 {prop} mc-wb then",
             ]
-        if i == 5:
+        if i == L.LANTERN_KEEPER:
             out += [
                 f"{get('clock')} 2 / sin-rev {get('lift')} * .067 * {put('s')}",
                 f"{get('s')} {prop} mc-wb",
             ]
         out += ["then"]
     out.append(
-        f"589 mc@ {L.TOOL + 5} mc@ * mc-night-factor * INDEXOF_POINT_POWER_SCALE {ix['WickLight']} write-actor-mailbox"
+        f"589 mc@ {L.TOOL + L.LANTERN_KEEPER} mc@ * mc-night-factor * INDEXOF_POINT_POWER_SCALE {ix['WickLight']} write-actor-mailbox"
     )
-    out.append(
-        f"48 0 do i 800 + mc@ if {now} 5 i 3 mc-mod + / i .15 * + sin-rev .008 * {L.FOLIAGE} mc@ * i {ix['Bell0']} + mc-wb then loop"
-    )
+    for name, _, count, _, _, base in planting.FAMILIES:
+        if name in ("Bell", "River"):
+            out.append(
+                f"{count} 0 do i {base} + mc@ if {now} 5 i 3 mc-mod + / i .15 * + sin-rev .008 * {L.FOLIAGE} mc@ * i {ix[name + '0']} + mc-wb then loop"
+            )
     out += [f"{L.FIREFLIES} mc@ if"]
     for i in range(14):
         k = ix[f"Spark{i}"]

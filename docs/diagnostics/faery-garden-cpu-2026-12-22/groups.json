@@ -1,0 +1,58 @@
+{
+  "still": {
+    "draws": 142,
+    "index_bytes": 339072,
+    "vbos": 73,
+    "paged": 34,
+    "adjacent_same_vbo": 61,
+    "up_to_384_bytes": 50
+  },
+  "Houses": {
+    "draws": 83,
+    "index_bytes": 312696,
+    "vbos": 61,
+    "paged": 34,
+    "adjacent_same_vbo": 14,
+    "up_to_384_bytes": 15
+  },
+  "Window lights": {
+    "draws": 142,
+    "index_bytes": 343824,
+    "vbos": 73,
+    "paged": 34,
+    "adjacent_same_vbo": 61,
+    "up_to_384_bytes": 50
+  },
+  "Bank trios": {
+    "draws": 133,
+    "index_bytes": 303570,
+    "vbos": 65,
+    "paged": 25,
+    "adjacent_same_vbo": 61,
+    "up_to_384_bytes": 50
+  },
+  "Oak clusters": {
+    "draws": 136,
+    "index_bytes": 229578,
+    "vbos": 67,
+    "paged": 28,
+    "adjacent_same_vbo": 61,
+    "up_to_384_bytes": 50
+  },
+  "Dial markers": {
+    "draws": 142,
+    "index_bytes": 337872,
+    "vbos": 72,
+    "paged": 35,
+    "adjacent_same_vbo": 61,
+    "up_to_384_bytes": 51
+  },
+  "Hour blooms": {
+    "draws": 138,
+    "index_bytes": 337602,
+    "vbos": 70,
+    "paged": 30,
+    "adjacent_same_vbo": 61,
+    "up_to_384_bytes": 49
+  }
+}

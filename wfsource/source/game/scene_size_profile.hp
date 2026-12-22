@@ -1,0 +1,58 @@
+// Optional command-line scene buffer override for the GL lighting profiler.
+// The output viewport, HUD and camera projection stay at display size.
+#pragma once
+#include <algorithm>
+#include <chrono>
+#include <climits>
+#include <cstdio>
+
+namespace wf_profile {
+struct SceneSizes {
+    struct Size { int width, height; };
+    static constexpr int capacity = 16;
+    Size samples[capacity]{};
+    int count = 0;
+    using Clock = std::chrono::steady_clock;
+    Clock::time_point start{};
+    int previous = -1;
+
+    bool parse(const char* text) {
+        SceneSizes parsed;
+        auto dimension = [&text](int& n) {
+            while (*text >= '0' && *text <= '9') {
+                int digit = *text++ - '0';
+                if (n > (INT_MAX - digit) / 10) return false;
+                n = 10*n + digit;
+            }
+            return n > 0;
+        };
+        while (parsed.count < capacity) {
+            Size& size = parsed.samples[parsed.count++];
+            if (!dimension(size.width) || (*text != 'x' && *text != 'X')) return false;
+            ++text;
+            if (!dimension(size.height)) return false;
+            if (!*text) { *this = parsed; return true; }
+            if (*text++ != ',') return false;
+        }
+        return false;
+    }
+
+    // Lists exercise the same scene in one launch. The first draw anchors
+    // the cycle so level loading time never shortens the first visit.
+    Size select(int w, int h, Clock::time_point now) {
+        using namespace std::chrono;
+        if (previous < 0) start = now;
+        const int index = (duration_cast<seconds>(now-start).count()/15) % count;
+        const Size target = samples[index];
+        Size actual{std::min(target.width,w),std::min(target.height,h)};
+        if (previous != index) {
+            std::fprintf(stderr,"scene-size: start-ns=%lld requested=%dx%d actual=%dx%d output=%dx%d\n",
+                static_cast<long long>(duration_cast<nanoseconds>(now.time_since_epoch()).count()),
+                target.width,target.height,actual.width,actual.height,w,h);
+            previous = index;
+        }
+        return actual;
+    }
+};
+inline SceneSizes& sceneSizes() { static SceneSizes s; return s; }
+}

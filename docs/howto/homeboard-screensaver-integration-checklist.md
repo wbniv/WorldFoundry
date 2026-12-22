@@ -1,5 +1,7 @@
 # Homeboard TV screensaver integration checklist
 
+For levels that react to music, follow the [audio-reactive screensaver HOWTO](audio-reactive-screensavers.md) for the receiver, mailbox map and quiet-state checks.
+
 Use this when adding a level to a World Foundry screensaver pack, and when
 creating or changing the pack itself. Homeboard discovers the Android Dream and
 uses the app's preview activity for its own Preview and idle screensaver; the

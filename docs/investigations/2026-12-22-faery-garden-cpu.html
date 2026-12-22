@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>2026-12-22-faery-garden-cpu</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; max-width: 900px; margin: 40px auto; padding: 0 20px; color: #1f2328; line-height: 1.5; }
+  p { margin: 0 0 1em 0; break-inside: avoid; }
+  h1 { border-bottom: 1px solid #d1d9e0; padding-bottom: 8px; }
+  h2 { border-bottom: 1px solid #d1d9e0; padding-bottom: 6px; margin-top: 24px; }
+  h3 { margin-top: 20px; }
+  h4 { margin-top: 16px; }
+  img { border-radius: 8px; margin: 4px; vertical-align: top; max-width: 100%; height: auto; }
+  img.interactive-svg { display: block; max-width: 100%; width: auto; height: auto; margin: 4px; border-radius: 8px; overflow: hidden; }
+  ul, ol { padding-left: 2em; }
+  li { margin-bottom: 4px; }
+  li.ol-suffix::marker { content: attr(data-marker) " "; }
+  li.task { list-style: none; margin-left: -1.5em; }
+  li.task input { margin-right: 6px; }
+  /* Delegation tier + status badges on TODO items (see rules/process/delegation.md in the Claude config dir).
+     Tier hue tracks cost: slate T0 -> teal/blue for sonnet -> amber/red for opus
+     -> violet T5 (do it inline, no subagent). */
+  .tier, .tstat { display: inline-block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.72em; font-weight: 600; line-height: 1.5; padding: 1px 6px; border-radius: 10px; margin-right: 6px; vertical-align: 1px; letter-spacing: 0.02em; }
+  .tier-0 { background: #eceff1; color: #455a64; }
+  .tier-1 { background: #d7f2ee; color: #0f6b5f; }
+  .tier-2 { background: #d9e8fb; color: #14508f; }
+  .tier-3 { background: #fdeacd; color: #8a5300; }
+  .tier-4 { background: #fbdcdc; color: #99201d; }
+  .tier-5 { background: #e9ddfa; color: #5b2ea6; }
+  .tstat-wip { background: #fff3c4; color: #7a5c00; }
+  .tstat-verify { background: #dbeafe; color: #1e4b8f; }
+  /* In-person official-visit question sheets: a question followed by a
+     labeled space to record the answer at the counter. Previously these
+     classes had no CSS at all, so admin-answer-line rendered as nothing
+     visible -- multiple consecutive empty inline spans collapsed to zero
+     width instead of stacking as separate writable lines. */
+  .admin-response { display: block; margin: 6px 0 12px; padding: 8px 12px; background: #f6f8fa; border: 1px solid #d1d9e0; border-radius: 6px; }
+  .admin-response-label { display: block; font-weight: 600; margin-bottom: 4px; color: #455a64; }
+  .admin-answer-line { display: block; min-height: 1.7em; border-bottom: 1px dashed #9aa5b1; margin: 3px 0; }
+  .admin-answer-line[data-label]::before { content: attr(data-label) ": "; font-weight: 600; color: #455a64; }
+  a { color: #0969da; text-decoration: none; }
+  .document-companions { margin: -8px 0 20px; color: #656d76; font-size: 0.88em; line-height: 1.5; }
+  .document-companions-label { font-weight: 600; }
+  .document-companions a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+  .toc-compact { display:grid; grid-template-columns:repeat(auto-fit,minmax(14rem,1fr)); gap:12px 22px; margin:18px 0 26px; padding:14px 16px; border:1px solid #d1d9e0; border-radius:7px; background:#f6f8fa; font-size:.9em; line-height:1.55; }
+  .toc-group { min-width:0; }
+  .toc-group strong { display:block; margin-bottom:2px; color:#24292f; font-size:.84em; letter-spacing:.04em; text-transform:uppercase; }
+  .toc-group a { text-decoration:none; }
+  .toc-group a:hover { text-decoration:underline; }
+  code { background: #f6f8fa; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+  pre { background: #f6f8fa; padding: 16px; border-radius: 6px; overflow-x: auto; }
+  pre code { background: none; padding: 0; }
+  blockquote { border-left: 4px solid #d1d9e0; margin: 16px 0; padding: 4px 16px; color: #656d76; }
+  blockquote p { margin: 4px 0; }
+  .alert { border-left: 4px solid; margin: 16px 0; padding: 8px 16px; border-radius: 0 6px 6px 0; }
+  .alert p { margin: 4px 0; }
+  .alert-title { font-weight: 600; margin: 0 0 4px 0 !important; }
+  .alert-note      { border-color: #0969da; background: #ddf4ff66; }
+  .alert-note      .alert-title { color: #0969da; }
+  .alert-tip       { border-color: #1a7f37; background: #dafbe166; }
+  .alert-tip       .alert-title { color: #1a7f37; }
+  .alert-important { border-color: #8250df; background: #fbefff66; }
+  .alert-important .alert-title { color: #8250df; }
+  .alert-warning   { border-color: #9a6700; background: #fff8c566; }
+  .alert-warning   .alert-title { color: #9a6700; }
+  .alert-caution   { border-color: #cf222e; background: #ffebe966; }
+  .alert-caution   .alert-title { color: #cf222e; }
+  del { color: #656d76; }
+  table { border-collapse: separate; border-spacing: 0; width: auto; max-width: 100%; margin: 18px 0; border: 1px solid #d1d9e0; border-radius: 9px; overflow: hidden; }
+  th, td { border: 0; border-bottom: 1px solid #d8dee4; padding: 9px 13px; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  th + th, td + td { border-left: 1px solid #e6e9ed; }
+  tbody tr:last-child td { border-bottom: 0; }
+  th { background: #eef2f6; font-weight: 700; letter-spacing: .01em; }
+  table.comparison-table { width: 100%; table-layout: auto; }
+  table.comparison-table th:first-child, table.comparison-table td:first-child { background: #f6f8fa; font-weight: 650; }
+  table.comparison-table tbody tr:hover td { background-color: rgba(9,105,218,.045); }
+  table.comparison-table tbody tr:hover td:first-child { background-color: #eef3f8; }
+  table.record-table { width: auto; max-width: 100%; font-size: .94em; }
+  table.record-table th:first-child, table.record-table td:first-child { width: 34%; background: #f6f8fa; font-weight: 650; }
+  table.timeline-table { width: 100%; }
+  table.timeline-table th:first-child, table.timeline-table td:first-child { width: 9.5rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  table.catalog-table { width: 100%; }
+  table.catalog-table tbody tr:nth-child(even) td { background-color: rgba(127,127,127,.035); }
+  tr:nth-child(even) { background: #f6f8fa; }
+  tr.note-row td { background: #fafafa; font-size: 0.88em; color: #555; padding: 3px 12px 5px 20px; border-top: none; }
+  td pre { margin: 0; padding: 4px 6px; background: #f0f0f0; border-radius: 3px; white-space: pre-wrap; overflow-wrap: break-word; font-size: 0.82em; border: none; }
+  td code { white-space: inherit; overflow-wrap: normal; }
+  td code.brk { overflow-wrap: anywhere; }
+  /* Command-line options are semantic atoms. A leading dash is never a legal
+     break point, and neither is any position within the option token. This
+     higher-specificity class overrides table and long-token wrapping rules. */
+  code.cli { white-space: nowrap; overflow-wrap: normal; word-break: normal; hyphens: none; }
+  /* Default: code spans in a table cell are ATOMIC. overflow-wrap:normal so a
+     short token (snes_ppu.h, an address like $420B, an identifier) never breaks
+     mid-string when auto-table-layout squeezes a narrow column — the SRC
+     atomic-token rule. white-space:inherit (not normal) lets <code> inside <span
+     style="white-space:nowrap"> stay nowrap (LICENSES-VENDORED.md).
+     The parser adds .brk to any code token whose longest unbroken run is long
+     (>= CODE_BREAK_LEN — a 64-char sha256, a long path): overflow-wrap:anywhere
+     feeds the broken width into the auto table-layout min-content sizing so the
+     hash wraps and the column shrinks, instead of being sized to the whole token
+     and squeezing sibling cells into tall narrow strips (SOURCES.md). anywhere is
+     a no-op under an inherited white-space:nowrap, so nowrap parents above are
+     unaffected either way. */
+  hr { border: none; border-top: 1px solid #d1d9e0; margin: 24px 0; }
+  .mermaid-diagram { margin: 24px -20px; }
+  .mermaid-diagram svg { width: 100%; height: auto; }
+  .iff-diagram { margin: 20px 0; overflow-x: auto; color: #1f2328; }
+  .iff-diagram svg { max-width: 100%; height: auto; display: block; }
+  .math-display { text-align: center; margin: 20px 0; font-size: 1.15em; overflow-x: auto; }
+  .math-display svg { vertical-align: middle; max-width: 100%; }
+  .math-inline svg { display: inline-block; }
+  .math-fallback { color: #cf222e; }
+  pre.math-fallback { background: #fff8f8; border-left: 3px solid #cf222e; }
+  .frontmatter { display: flex; gap: 24px; align-items: flex-start; background: #f6f8fa; border: 1px solid #d1d9e0; border-radius: 6px; padding: 16px 20px; margin: 0 0 20px 0; font-size: 0.92em; }
+  .fm-icon { font-size: 100pt; line-height: 1; flex-shrink: 0; }
+  .fm-rows { flex: 1; min-width: 0; }
+  .fm-row { display: flex; gap: 12px; padding: 3px 0; align-items: baseline; }
+  .fm-key { font-weight: 600; color: #57606a; min-width: 110px; flex-shrink: 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9em; }
+  .fm-value { color: #1f2328; overflow-wrap: anywhere; flex: 1; }
+  .fm-nested { padding-left: 18px; border-left: 2px solid #d1d9e0; margin: 2px 0 2px 12px; }
+  .mono { filter: grayscale(100%); }
+  .icon { font-size: 1.9em; line-height: 1; vertical-align: middle; }
+  .version-history { margin-top: 24px; padding-top: 12px; border-top: 1px solid #d1d9e0; font-size: 0.75em; }
+  .version-history h1, .version-history h2, .version-history h3 { font-size: 1em; border: none; margin: 8px 0 4px; font-weight: 600; }
+  .version-history p { margin: 4px 0; }
+  .version-history ul { padding-left: 1.6em; margin: 4px 0; }
+  .version-history li { margin-bottom: 2px; }
+  .version-history table { margin: 8px 0; }
+  .version-history th, .version-history td { padding: 4px 10px; }
+  /* Bundled-asset visualizer (skills): two-pane file browser — directory tree /
+     file selector on the left, file viewer on the right — + runnable iframe. */
+  .bundle-assets { margin-top: 24px; padding-top: 12px; border-top: 1px solid #d1d9e0; font-size: 0.85em; color: #1f2328; }
+  .bundle-assets > .ba-title { font-size: 1.1em; border: none; margin: 0 0 8px; padding: 0; }
+  .ba-summary { font-weight: 600; color: #57606a; margin-bottom: 10px; }
+  .ba-browser { display: flex; gap: 12px; align-items: flex-start; flex-wrap: wrap; }
+  .ba-tree { flex: 0 0 260px; max-height: 600px; overflow: auto; border: 1px solid #eaecef; border-radius: 6px; padding: 6px; background: #fff; }
+  .ba-views { flex: 1 1 360px; min-width: 0; border: 1px solid #eaecef; border-radius: 6px; background: #fff; overflow: hidden; }
+  .ba-dir { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #57606a; font-weight: 600; margin: 8px 0 2px; padding: 0 6px; font-size: 0.92em; }
+  .ba-group { margin-bottom: 2px; }
+  .ba-row { display: flex; align-items: center; width: 100%; text-align: left; border: 0; background: transparent; cursor: pointer; padding: 4px 8px; border-radius: 4px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: inherit; gap: 3px; }
+  .ba-conn { flex-shrink: 0; color: #c8d0da; font-size: 0.88em; user-select: none; }
+  .ba-icon { flex-shrink: 0; display: inline-block; min-width: 20px; text-align: center; font-size: 0.68em; font-weight: 700; border-radius: 2px; padding: 0 2px; line-height: 1.55; }
+  .ba-row:hover { background: #f0f3f6; }
+  .ba-row.active { background: #ddf4ff; }
+  .ba-row-run.active, .ba-row-run { color: #bc4c00; }
+  .ba-name { font-weight: 600; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ba-badge { color: #8b949e; font-size: 0.85em; font-weight: 400; }
+  .ba-view { display: none; }
+  .ba-view.active { display: block; }
+  .ba-view-head { display: flex; align-items: center; padding: 6px 10px; border-bottom: 1px solid #eaecef; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; background: #f6f8fa; border-radius: 6px 6px 0 0; }
+  .ba-pre { margin: 0; max-height: 600px; overflow: auto; font-size: 0.82em; border-radius: 0; }
+  .ba-img { display: block; max-width: 100%; margin: 10px; border-radius: 4px; }
+  .ba-meta { color: #57606a; font-style: italic; padding: 10px; }
+  .ba-note { color: #9a6700; font-size: 0.85em; margin: 4px 0 8px; padding: 0 6px; }
+  .ba-run { display: block; width: 100%; min-height: 560px; border: 0; }
+  /* Live HTML preview shown in the viewer pane when an .html file is selected. */
+  .ba-preview { margin: 0; border: 0; background: #fff; overflow: hidden; }
+  .ba-preview-head { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-bottom: 1px solid #eaecef; background: #f6f8fa; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .ba-zoom { margin-left: auto; display: flex; gap: 4px; }
+  .ba-z-btn { border: 1px solid #d1d9e0; background: #fff; border-radius: 3px; cursor: pointer; padding: 1px 8px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #57606a; font-size: 0.82em; line-height: 1.6; }
+  .ba-z-btn:hover { background: #f0f3f6; border-color: #b0b8c1; }
+  .ba-z-btn.ba-z-active { background: #ddf4ff; border-color: #79c0ff; color: #0969da; font-weight: 600; }
+  .ba-zoom-wrap { overflow: auto; background: #fff; max-height: 85vh; }
+  .ba-preview-frame { border: 0; transform-origin: 0 0; display: block; background: #fff; }
+  .ba-toolbar { display: flex; align-items: center; gap: 4px; padding: 5px 10px; border-bottom: 1px solid #eaecef; background: #f6f8fa; }
+  .ba-fs-label { color: #8b949e; font-size: 0.82em; margin-right: 2px; }
+  .ba-fs-btn { border: 1px solid #d1d9e0; background: #fff; border-radius: 3px; cursor: pointer; padding: 1px 7px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #57606a; font-size: 0.85em; line-height: 1.6; }
+  .ba-fs-btn:hover { background: #f0f3f6; border-color: #b0b8c1; }
+  .ba-fs-btn.ba-fs-active { background: #ddf4ff; border-color: #79c0ff; color: #0969da; font-weight: 600; }
+  .ba-fmt-btn { border: 1px solid #d1d9e0; background: #fff; border-radius: 3px; cursor: pointer; padding: 1px 7px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #57606a; font-size: 0.82em; line-height: 1.6; margin-left: auto; }
+  .ba-fmt-btn:hover { background: #f0f3f6; border-color: #b0b8c1; }
+  .ba-fmt-btn.ba-fmt-active { background: #ddf4ff; border-color: #79c0ff; color: #0969da; }
+  @media print {
+    body { max-width: 100%; margin: 0; }
+    img { break-inside: avoid; }
+    tr { break-inside: avoid; }
+    /* Never orphan a heading at the foot of a page: keep it with the content
+       that follows, and never split a heading across pages. Paragraphs and
+       list items keep at least three lines either side of a break. */
+    h1, h2, h3, h4, h5, h6 {
+      break-after: avoid-page; page-break-after: avoid;
+      break-inside: avoid;     page-break-inside: avoid;
+    }
+    p, li, blockquote { orphans: 3; widows: 3; }
+    /* A heading immediately followed by a table or figure travels with it. */
+    h1 + table, h2 + table, h3 + table, h4 + table,
+    h1 + figure, h2 + figure, h3 + figure, h4 + figure { break-before: avoid; }
+    /* Expand all <details> so their content (SVG diagrams, etc.) prints. */
+    details > :not(summary) { display: block !important; }
+    .mermaid-diagram { margin: 24px 0; page-break-inside: avoid; }
+    /* A diagram taller than a page cannot satisfy break-inside:avoid, so the
+       browser leaves the rest of the previous page blank and strands the
+       heading above it. Scale any diagram to fit one page instead. */
+    .mermaid-diagram svg { max-height: 8in; width: auto; max-width: 100%; height: auto; }
+    /* A lead-in paragraph (MappingitontoX.) stays with the diagram, figure,
+       code block, table or image it introduces, like a heading does. */
+    p:has(+ .mermaid-diagram), p:has(+ figure), p:has(+ pre), p:has(+ table),
+    p:has(+ p > img), p:has(+ p > a > img), p:has(+ img), p:has(+ a > img) { break-after: avoid-page; page-break-after: avoid; }
+    .math-display, .iff-diagram { page-break-inside: avoid; }
+    .document-companions { break-inside: avoid; color: #555; }
+    .toc-compact { grid-template-columns:repeat(2,minmax(0,1fr)); break-inside:avoid; background:none; }
+    /* Interactive revision history is screen-only. Legacy authored history and
+       bundled assets remain printable appendices. */
+    .doc-history { display: none !important; }
+    .version-history, .bundle-assets { break-before: page; }
+    /* On paper there is no clicking: hide the tree and reveal every viewer
+       stacked (each carries its filename header), lift the scroll caps, and
+       drop the sandboxed emulator (it cannot print). */
+    .ba-tree { display: none; }
+    .ba-views { border: 0; }
+    .ba-view { display: block !important; break-inside: avoid; border-bottom: 1px solid #eaecef; margin-bottom: 8px; }
+    .ba-pre { max-height: none; overflow: visible; }
+    .ba-run { display: none; }
+    /* The live HTML preview iframe can't print — the doc body's own
+       screenshots/mockups carry the visual on paper. */
+    .ba-preview { display: none; }
+    .ba-toolbar { display: none; }
+    .ba-fmt-btn { display: none; }
+    .ba-pre[hidden] { display: none !important; }
+    /* Frontmatter: simple clean format for print, works regardless of style
+       pack or the browser Background Graphics toggle. Strips all decorative
+       elements (backgrounds, pseudo-elements, fancy layout) → plain box. */
+    .frontmatter {
+      display: flex !important;
+      gap: 12px !important;
+      align-items: flex-start !important;
+      background: none !important;
+      border: 1px solid #888 !important;
+      border-radius: 0 !important;
+      padding: 10px 14px !important;
+      margin: 0 0 16px 0 !important;
+      box-shadow: none !important;
+      break-inside: avoid;
+      font-size: 0.85em !important;
+      position: static !important;
+      grid-template-columns: unset !important;
+    }
+    .frontmatter::before, .frontmatter::after { display: none !important; }
+    .fm-icon {
+      font-size: 28pt !important;
+      width: auto !important;
+      height: auto !important;
+      background: none !important;
+      border: none !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      line-height: 1 !important;
+      flex-shrink: 0 !important;
+      filter: none !important;
+      align-self: center !important;
+    }
+    .fm-icon::after { display: none !important; }
+    .fm-rows {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 0 !important;
+      padding: 0 !important;
+      flex: 1 !important;
+      min-width: 0 !important;
+      grid-template-columns: unset !important;
+    }
+    .fm-rows::before, .fm-rows::after { display: none !important; }
+    .fm-row {
+      display: flex !important;
+      gap: 10px !important;
+      padding: 2px 0 !important;
+      border-bottom: none !important;
+    }
+    .fm-key {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace !important;
+      font-size: 0.82em !important;
+      font-weight: 600 !important;
+      color: #555 !important;
+      min-width: 90px !important;
+      flex-shrink: 0 !important;
+      text-transform: uppercase !important;
+      letter-spacing: normal !important;
+      text-align: left !important;
+      line-height: 1.4 !important;
+      width: auto !important;
+    }
+    .fm-value {
+      font-family: inherit !important;
+      font-size: 0.9em !important;
+      font-weight: normal !important;
+      color: #000 !important;
+      line-height: 1.4 !important;
+    }
+    .fm-nested {
+      padding-left: 12px !important;
+      border-left: 1px solid #ccc !important;
+      margin: 2px 0 !important;
+    }
+  }
+  .frontmatter[data-type=plan] { background:#f0f6ff; border-color:#a5c7f5; }
+  body[data-doc-type=plan] h2[data-section] { padding-left:14px; border-left:4px solid #d1d9e0; margin-left:0; border-bottom:none; }
+  body[data-doc-type=plan] h2[data-section=context]        { border-left-color:#0969da; }
+  body[data-doc-type=plan] h2[data-section=verification]   { border-left-color:#1a7f37; }
+  body[data-doc-type=plan] h2[data-section=approach]       { border-left-color:#bf8700; }
+  body[data-doc-type=plan] h2[data-section=files]          { border-left-color:#7c3aed; }
+  body[data-doc-type=plan] h2[data-section=changes]        { border-left-color:#7c3aed; }
+  body[data-doc-type=plan] h2[data-section=scope]          { border-left-color:#57606a; }
+  body[data-doc-type=plan] h2[data-section=design]         { border-left-color:#0d7b5e; }
+  body[data-doc-type=plan] h2[data-section=implementation] { border-left-color:#bc4c00; }
+  body[data-doc-type=plan] h2[data-section=notes]          { border-left-color:#57606a; }
+  /* --- motion tokens: real-time ms durations, ONE knob; zeroed by reduced-motion AND print --- */
+  :root { --mo-scale:1; --mo-fast:calc(150ms * var(--mo-scale)); --mo-med:calc(320ms * var(--mo-scale)); --mo-ease:cubic-bezier(.2,.7,.3,1); }
+  @media (prefers-reduced-motion: reduce) { :root { --mo-scale:0; } }
+  /* --- document history: interactive timeline footer (Layer 2) --- */
+  .doc-history { margin-top:24px; padding-top:12px; border-top:1px solid #d1d9e0; font-size:0.82em; color:#57606a; }
+  .dh-summary { display:flex; flex-wrap:wrap; gap:14px; align-items:center; font-weight:600; margin-bottom:10px; }
+  .dh-history-help { margin-left:auto; position:relative; font-weight:400; }
+  .dh-history-help summary { color:#0969da; cursor:pointer; font-weight:600; list-style:none; }
+  .dh-history-help summary::-webkit-details-marker { display:none; }
+  .dh-history-help p { position:absolute; z-index:5; right:0; top:calc(100% + 6px); width:min(28rem,80vw); margin:0; padding:10px 12px; border:1px solid #d1d9e0; border-radius:6px; background:#fff; color:#24292f; box-shadow:0 6px 20px rgba(0,0,0,.14); font-weight:400; }
+  .dh-history-help summary:focus-visible { outline:2px solid #0969da; outline-offset:2px; }
+  .dh-timeline { list-style:none; margin:0; padding:0; position:relative; }
+  .dh-timeline::before { content:""; position:absolute; left:85px; top:6px; bottom:6px; width:2px; background:#d1d9e0; }
+  .dh-node { position:relative; display:grid; grid-template-columns:74px 1fr; gap:18px; padding:5px 0; align-items:start; }
+  .dh-node.dh-faded { opacity:.3; }
+  .dh-date { color:#57606a; text-align:right; font-variant-numeric:tabular-nums; }
+  .dh-rev { display:block; font-weight:700; color:#1f2328; }
+  .dh-d { display:block; font-size:0.85em; color:#8b949e; }
+  .dh-dot { position:absolute; left:79px; top:7px; width:13px; height:13px; padding:0; border-radius:50%; border:2px solid #fff; background:#0969da; box-shadow:0 0 0 1px #d1d9e0; cursor:pointer; }
+  .dh-dot-static { background:transparent !important; border-color:#8b949e; box-shadow:none; cursor:default; }
+  .dh-title-row { display:flex; align-items:center; gap:7px; min-width:0; }
+  .dh-subject { appearance:none; border:0; background:none; color:#0969da; padding:0; margin:0; font:inherit; font-weight:inherit; line-height:inherit; text-align:left; cursor:pointer; min-width:0; }
+  .dh-subject-static { color:#57606a; cursor:default; }
+  .dh-subject-static:hover { text-decoration:none; }
+  .dh-no-survivor { color:#8b949e; border-bottom:1px dotted #8b949e; font:600 .78em ui-monospace,SFMono-Regular,Menlo,monospace; white-space:nowrap; }
+  .dh-subject:focus-visible, .dh-dot:focus-visible, .dh-github-link:focus-visible { outline:2px solid #0969da; outline-offset:2px; }
+  .dh-github-link { display:inline-flex; align-items:center; justify-content:center; flex:0 0 26px; width:26px; height:24px; border:1px solid transparent; border-radius:5px; color:#57606a; }
+  .dh-github-link:hover { color:#24292f; background:#f6f8fa; border-color:#d1d9e0; }
+  .dh-github-link svg { display:block; flex:none; width:15px !important; height:15px !important; max-width:15px; max-height:15px; fill:currentColor; }
+  .dh-meta { color:#57606a; font-size:0.92em; }
+  .dh-add { color:#1a7f37; }
+  .dh-del { color:#cf222e; }
+  .dh-node[data-age="recent"]  .dh-dot { background:#cf222e; }
+  .dh-node[data-age="week"]    .dh-dot { background:#bc4c00; }
+  .dh-node[data-age="month"]   .dh-dot { background:#bf8700; }
+  .dh-node[data-age="quarter"] .dh-dot { background:#54aeff; }
+  .dh-node[data-age="old"]     .dh-dot { background:#afb8c1; }
+  /* --- in-document date gutter (Layer 1; only present when blocks carry data-date) --- */
+  body[data-history] { position:relative; padding-left:104px; }
+  body[data-history]::before { content:""; position:absolute; top:0; bottom:0; left:92px; border-left:1px solid #eaecef; }
+  [data-date-show]::before { content:"rev " attr(data-rev) "\A" attr(data-date); position:absolute; left:0; width:80px; text-align:right; font:0.66em ui-monospace, SFMono-Regular, Menlo, monospace; color:#8b949e; white-space:pre; line-height:1.2; }
+  /* table-internal rows must NOT get the gutter ::before: on a <tr>/<td> the browser hosts
+     generated content in an anonymous table-cell, adding a phantom leading column that shifts
+     every body cell one column right of the header. The <table> keeps its own marker, and
+     per-row history still drives the scrub-highlight via data-commit. (!important: the per-age
+     [data-age=working][data-date-show]::before content rule below is MORE specific — two attrs
+     vs this element+attr selector — so a plain content:none loses to it, and working-tree table
+     rows still grew the phantom cell. The bang makes the suppression win regardless.) */
+  tr[data-date-show]::before, thead[data-date-show]::before, tbody[data-date-show]::before, th[data-date-show]::before, td[data-date-show]::before { content:none !important; }
+  /* headings are tall — a 2-line marker straddles them, so show a single-line rev */
+  h1[data-date-show]::before, h2[data-date-show]::before, h3[data-date-show]::before, h4[data-date-show]::before { content:"rev " attr(data-rev); white-space:nowrap; }
+  [data-age="recent"][data-date-show]::before { color:#cf222e; }
+  [data-age="week"][data-date-show]::before { color:#bc4c00; }
+  [data-age="month"][data-date-show]::before { color:#bf8700; }
+  [data-age="quarter"][data-date-show]::before { color:#3592ff; }
+  [data-age="old"][data-date-show]::before { color:#8b949e; }
+  [data-age="working"][data-date-show]::before { content:"working"; color:#1a7f37; font-style:italic; }
+  /* --- click-to-highlight (timeline-driven): dim others, mark this commit's blocks
+        with a left accent bar, and underline the exact words it changed --- */
+  body[data-history] [data-commit] { transition:opacity var(--mo-med) var(--mo-ease); }
+  body[data-active-commit] [data-commit] { opacity:.5; }
+  body[data-active-commit] [data-commit].dh-match { opacity:1; }
+  body[data-active-commit] .dh-node[data-highlightable="false"] { opacity:.68; }
+  body[data-active-commit] .dh-node { transition:opacity var(--mo-med) var(--mo-ease), background-color var(--mo-med) var(--mo-ease), box-shadow var(--mo-med) var(--mo-ease); }
+  body[data-active-commit] .dh-node.dh-match { background:color-mix(in srgb, var(--accent,#0969da) 6%, transparent); box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--accent,#0969da) 28%, transparent); border-radius:6px; }
+  body[data-active-commit] :not(.dh-node):not(.dh-word)[data-commit].dh-match { border-left:3px solid var(--accent,#0969da); padding-left:9px; margin-left:-12px; }
+  body[data-active-commit] [data-commit].dh-word.dh-match { text-decoration:underline; text-decoration-color:var(--accent,#bf8700); text-decoration-thickness:2px; text-underline-offset:2px; }
+  /* one-shot accent ring on the activated commit dot (preserves the resting 1px ring) */
+  @keyframes dh-ring { from { box-shadow:0 0 0 1px #d1d9e0, 0 0 0 3px var(--accent,#0969da); } to { box-shadow:0 0 0 1px #d1d9e0, 0 0 0 13px rgba(9,105,218,0); } }
+  .dh-node.dh-match .dh-dot { animation:dh-ring var(--mo-med) var(--mo-ease) 1; }
+  /* one-shot accent tint flash on the block we scroll to / replay */
+  @keyframes dh-pulse { 0% { background:color-mix(in srgb, var(--accent,#0969da) 22%, transparent); } 100% { background:transparent; } }
+  .dh-pulse { animation:dh-pulse var(--mo-med) var(--mo-ease) 1; border-radius:3px; }
+  /* hover affordances + token-timed scrub crossfade */
+  .dh-dot { transition:transform var(--mo-fast) var(--mo-ease); }
+  .dh-node:hover .dh-dot { transform:scale(1.25); }
+  .dh-subject:hover { text-decoration:underline; }
+  .dh-node { transition:opacity var(--mo-med) var(--mo-ease); }
+  @media (max-width:720px) {
+    .dh-title-row { align-items:flex-start; flex-wrap:wrap; }
+    .dh-subject { overflow-wrap:anywhere; }
+  }
+  /* rewind slider: the timeline rail is the track; a draggable thumb marks the as-of revision */
+  .dh-timeline { touch-action:none; }
+  .dh-scrub { position:absolute; left:77px; width:18px; height:26px; padding:0; margin:0; border:1px solid #0b5cab; border-radius:5px; background:#0969da; box-shadow:0 1px 4px rgba(0,0,0,.35); cursor:grab; z-index:3; display:flex; align-items:center; justify-content:center; transition:top var(--mo-fast) var(--mo-ease); }
+  .dh-scrub::before { content:"⇕"; color:#fff; font-size:12px; line-height:1; }
+  .dh-scrub:hover { background:#0b5ed7; }
+  .dh-scrub:active { cursor:grabbing; }
+  .dh-scrub:focus-visible { outline:2px solid #0969da; outline-offset:2px; }
+  body[data-asof] .dh-scrub { background:#bc4c00; border-color:#9a3d00; }
+  .dh-asof { color:#bc4c00; font-weight:600; }
+  /* document blocks newer than the as-of revision: dimmed + desaturated (rewound away) */
+  .dh-future { opacity:.2; filter:grayscale(.6); transition:opacity var(--mo-med) var(--mo-ease), filter var(--mo-med) var(--mo-ease); }
+  /* --- compare mode: inline unified diff between two revisions
+     (docs/plans/2026-07-04-md-to-html-compare-revisions-diff.md) --- */
+  .dh-compare-toggle { margin-left:0; font:inherit; font-size:0.85em; padding:3px 10px; border:1px solid #d1d9e0; border-radius:14px; background:#fff; color:#24292f; cursor:pointer; transition:background var(--mo-fast) var(--mo-ease), border-color var(--mo-fast) var(--mo-ease); }
+  .dh-compare-toggle:hover:not(:disabled) { background:#f6f8fa; border-color:#8b949e; }
+  .dh-compare-toggle[aria-pressed="true"] { background:#0969da; border-color:#0969da; color:#fff; }
+  .dh-compare-toggle:disabled { opacity:.45; cursor:not-allowed; }
+  .dh-compare-readout { color:#0969da; font-weight:600; }
+  .dh-compare-exit { margin-left:6px; text-decoration:underline; cursor:pointer; color:inherit; background:none; border:none; font:inherit; padding:0; }
+  /* word-level chunks: the run of text that actually changed, inline with
+     unchanged prose either side (GitHub's own PR-diff convention) */
+  .dh-diff-del-word { background:#ffebe9; color:#82071e; text-decoration:line-through; }
+  .dh-diff-ins-word { background:#dafbe1; color:#116329; }
+  /* whole-block chunks: an entire added/removed paragraph, list item, table
+     row, heading, or code block (no context left in it to inline-highlight) */
+  [data-diff="del"] { background:#ffebe9; }
+  [data-diff="ins"] { background:#dafbe1; }
+  .dh-diff-placeholder { background:#fff8c5; color:#7d4e00; font-style:italic; border-radius:3px; padding:2px 6px; display:inline-block; }
+  /* two-thumb range slider: same rail the single rewind thumb uses, shown
+     only while body[data-compare-mode] is set (JS toggles it) */
+  .dh-scrub-from, .dh-scrub-to { position:absolute; left:77px; width:18px; height:22px; padding:0; margin:0; border:1px solid; border-radius:5px; box-shadow:0 1px 4px rgba(0,0,0,.35); cursor:grab; z-index:3; display:none; align-items:center; justify-content:center; transition:top var(--mo-fast) var(--mo-ease); }
+  .dh-scrub-from { border-color:#0b5cab; background:#218bff; }
+  .dh-scrub-to { border-color:#7a3e00; background:#e0862c; }
+  .dh-scrub-from::before { content:"▲"; color:#fff; font-size:10px; line-height:1; }
+  .dh-scrub-to::before { content:"▼"; color:#fff; font-size:10px; line-height:1; }
+  .dh-scrub-from:active, .dh-scrub-to:active { cursor:grabbing; }
+  .dh-scrub-from:focus-visible, .dh-scrub-to:focus-visible { outline:2px solid #0969da; outline-offset:2px; }
+  body[data-compare-mode] .dh-scrub-from, body[data-compare-mode] .dh-scrub-to { display:flex; }
+  body[data-compare-mode] .dh-scrub { display:none; }
+  /* Print: the Layer 1 gutter is screen-only — reclaim the rail padding for the
+     body and drop the divider + per-block rev/date markers (was: keep 92px and
+     grey the markers). The Layer 2 footer timeline is hidden by the general
+     print block above. */
+  @media print { body[data-history] { padding-left:0; } body[data-history]::before { display:none; } [data-date-show]::before { display:none; } body[data-active-commit] [data-commit] { opacity:1 !important; } body[data-active-commit] [data-commit].dh-match { border-left:none !important; padding-left:0 !important; margin-left:0 !important; text-decoration:none !important; } .dh-node.dh-faded { opacity:1 !important; } .dh-dot { box-shadow:none; } .dh-future { opacity:1 !important; filter:none !important; } .dh-scrub, .dh-scrub-from, .dh-scrub-to, .dh-compare-toggle { display:none !important; } :root { --mo-scale:0 !important; } }
+/* K · Caravaggio
+ * Velvet-black tenebrism, single warm light source, gilt-framed icon niche,
+ * Italian display titles + Latin small caps. Canvas texture via feTurbulence.
+ *
+ * Source: design-k-caravaggio.jsx
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+
+.frontmatter[data-type="memory"]        { --bg-warm:#3a3024; --bg-deep:#08060a; --gilt:#a89060; --gilt-dk:#5a4828; --light:#f4d8a8; --ink:#e8d8b8; --ink-dim:#9a8868; --key:#b8a070; --italian:'Memoria'; }
+.frontmatter[data-type="skill"]         { --bg-warm:#3a2010; --bg-deep:#0a0604; --gilt:#c89058; --gilt-dk:#7a4818; --light:#ffd498; --ink:#f0d4a0; --ink-dim:#a87838; --key:#d49058; --italian:'Maestria'; }
+.frontmatter[data-type="subagent"]      { --bg-warm:#3a1e30; --bg-deep:#0a0410; --gilt:#a878a0; --gilt-dk:#5a3858; --light:#e0b0d0; --ink:#e0c0d8; --ink-dim:#9a708c; --key:#b890b0; --italian:'Familiare'; }
+.frontmatter[data-type="slash-command"] { --bg-warm:#1e3018; --bg-deep:#040a04; --gilt:#a09060; --gilt-dk:#4a4828; --light:#d8d098; --ink:#d8d8a8; --ink-dim:#8a8858; --key:#b8b070; --italian:'Invocazione'; }
+.frontmatter[data-type="plan"]          { --bg-warm:#2a3028; --bg-deep:#060808; --gilt:#90a890; --gilt-dk:#485848; --light:#d4e0c8; --ink:#d0d8c8; --ink-dim:#8a9888; --key:#90a880; --italian:'Il Piano'; }
+
+.frontmatter {
+  display: grid !important;
+  grid-template-columns: 240px 1fr !important;
+  align-items: stretch !important;
+  background:
+    /* Warm light pouring from top-left */
+    radial-gradient(ellipse at 25% 0%, var(--bg-warm) 0%, color-mix(in srgb, var(--bg-warm) 30%, var(--bg-deep)) 50%, var(--bg-deep) 100%),
+    /* Canvas texture via feTurbulence */
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='280' height='280'><filter id='c'><feTurbulence baseFrequency='0.6' numOctaves='3'/><feColorMatrix values='0 0 0 0 0.4  0 0 0 0 0.3  0 0 0 0 0.15  0 0 0 0.18 0'/></filter><rect width='100%' height='100%' filter='url(%23c)'/></svg>") !important;
+  background-blend-mode: normal, overlay !important;
+  background-size: cover, 280px 280px !important;
+  border: 1px solid var(--gilt-dk) !important;
+  outline: 1px solid var(--gilt) !important;
+  outline-offset: 3px !important;
+  border-radius: 0 !important;
+  padding: 40px 44px !important;
+  margin: 8px 0 36px 0 !important;
+  font-family: 'Cormorant Garamond', 'EB Garamond', Georgia, serif !important;
+  color: var(--ink) !important;
+  gap: 32px !important;
+  position: relative !important;
+  box-shadow: 0 0 0 1px var(--gilt-dk), 0 30px 60px rgba(0,0,0,0.85) !important;
+}
+
+/* Gilt-framed circular niche for the icon */
+.frontmatter > .fm-icon {
+  font-size: 0 !important;
+  width: 200px !important;
+  height: 200px !important;
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--bg-warm) 80%, var(--light)), var(--bg-deep) 75%) !important;
+  border: 4px solid var(--gilt) !important;
+  border-radius: 50% !important;
+  position: relative !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  align-self: center !important;
+  filter: none !important;
+  box-shadow:
+    inset 0 -10px 30px rgba(0,0,0,0.7),
+    inset 0 4px 12px color-mix(in srgb, var(--light) 40%, transparent),
+    0 0 0 2px var(--gilt-dk),
+    0 0 36px color-mix(in srgb, var(--light) 25%, transparent),
+    0 12px 24px rgba(0,0,0,0.6) !important;
+}
+.frontmatter > .fm-icon::after {
+  content: attr(data-glyph);
+  font-family: 'Cinzel', serif;
+  font-weight: 600;
+  font-size: 100px;
+  line-height: 1;
+  color: var(--light);
+  text-shadow: 0 4px 14px rgba(0,0,0,0.7);
+}
+
+/* Rows — Italian title header + Latin small caps keys + serif values */
+.frontmatter > .fm-rows {
+  display: grid !important;
+  grid-template-columns: fit-content(220px) 1fr !important;
+  column-gap: 28px !important;
+  row-gap: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  min-width: 0 !important;
+  position: relative !important;
+}
+.frontmatter > .fm-rows::before {
+  content: var(--italian);
+  grid-column: 1 / -1;
+  font-family: 'Cinzel', serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 34px;
+  color: var(--light);
+  text-shadow: 0 2px 14px rgba(0,0,0,0.6);
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--gilt-dk);
+  margin-bottom: 18px;
+  letter-spacing: -0.005em;
+}
+.frontmatter .fm-row {
+  display: contents !important;
+}
+.frontmatter .fm-row > .fm-key,
+.frontmatter .fm-row > .fm-value {
+  padding: 10px 0 !important;
+  border-bottom: 1px dotted color-mix(in srgb, var(--gilt-dk) 70%, transparent) !important;
+  align-self: baseline !important;
+}
+.frontmatter > .fm-rows > .fm-row:last-child > .fm-key,
+.frontmatter > .fm-rows > .fm-row:last-child > .fm-value {
+  border-bottom: none !important;
+}
+.frontmatter .fm-key {
+  font-family: 'Cinzel', serif !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.24em !important;
+  text-transform: uppercase !important;
+  color: var(--key) !important;
+  text-align: right !important;
+  line-height: 1.5 !important;
+  min-width: 0 !important;
+  width: auto !important;
+}
+.frontmatter .fm-value {
+  font-family: 'Cormorant Garamond', 'EB Garamond', Georgia, serif !important;
+  font-size: 17px !important;
+  font-weight: 400 !important;
+  color: var(--ink) !important;
+  line-height: 1.5 !important;
+}
+.frontmatter .fm-nested {
+  grid-column: 2 !important;
+  padding-left: 16px !important;
+  border-left: 1px dotted var(--gilt-dk) !important;
+  margin: 4px 0 !important;
+}
+
+  /* Safety net (must follow the style pack so it wins on order AND specificity).
+     An untyped frontmatter card emits no .fm-icon and no data-type, so none of a
+     grid pack's --panel/--paper/--seal custom props are defined and .fm-rows
+     would auto-place into the empty icon column and crush the value sub-column
+     to one word per line. Force untyped cards to a plain full-width block under
+     any pack. The :not([data-type]) selector is specificity 0,2,0 vs a pack's
+     plain .frontmatter at 0,1,0, so it wins even against the pack's !important.
+     NB: no backticks in this comment — the whole program is still one bash
+     double-quoted string (now printf's argument, written to a temp .py file
+     and run as a python3 script to dodge the argv-length limit — see the
+     top of the script), so an unescaped backtick becomes command substitution. */
+  .frontmatter:not([data-type]) { display: block !important; }
+  .frontmatter:not([data-type]) > .fm-rows { display: block !important; }
+</style>
+</head>
+<body>
+<h1>Færy Garden on cast1 · What slows down Cottage Walk?</h1>
+
+<p>22 December 2026 · Chromecast HD · <a href="2026-12-22-faery-garden-performance.html">Renderer and resolution history</a></p>
+
+<p><strong>The slowest five daylight seconds rose from 20.0 to 24.8 FPS after reducing the garden.</strong> The <a href="2026-12-22-faery-garden-lap.html">complete Cottage Walk investigation</a> covers the 292-second route at 800 × 450, including the follow-up with lit cottages.</p>
+
+<p>This earlier investigation began with an 18.40 FPS Auto check. Five-second averages over 35 seconds were 18.6, 19.6, 19.6, 17.8, 18.0, 17.6 and 17.6 FPS. The goal is sustained 30 FPS throughout the moving route with the original scene intact. The Auto check verified the scene size and recorded presentations only.</p>
+
+<img class="interactive-svg" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NzAgMzE0IiB3aWR0aD0iOTcwIiBoZWlnaHQ9IjMxNCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InRpdGxlIGRlc2MiPgo8dGl0bGUgaWQ9InRpdGxlIj5Db3R0YWdlIFdhbGsgb24gY2FzdDEsIEZQUyBpbiBzdWNjZXNzaXZlIGZpdmUtc2Vjb25kIHdpbmRvd3M8L3RpdGxlPgo8ZGVzYyBpZD0iZGVzYyI+VHdvIGRpZmZlcmVudCBzZWN0aW9ucyBvZiB0aGUgcm91dGUuIEF1dG8gcmFuZ2VkIGZyb20gMTcuNiB0byAxOS42IEZQUy4gVGhlIGVhcmxpZXIgQ1BVIHJ1biByYW5nZWQgZnJvbSAyMi4yIHRvIDI4LjAgRlBTLiBCb3RoIHdlcmUgYmVsb3cgdGhlIDMwIEZQUyBnb2FsLjwvZGVzYz4KPHJlY3Qgd2lkdGg9Ijk3MCIgaGVpZ2h0PSIzMTQiIGZpbGw9IiNmNmY4ZmIiIHJ4PSIxNCIvPgo8ZyBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZmlsbD0iIzE1MmIzYSIgZm9udC1zaXplPSIxNSI+Cjx0ZXh0IHg9IjIyIiB5PSIzMiIgZm9udC1zaXplPSIyMSIgZm9udC13ZWlnaHQ9ImJvbGQiPkNvdHRhZ2UgV2FsayBvbiBjYXN0MTwvdGV4dD4KPHRleHQgeD0iOTQ4IiB5PSIzMiIgdGV4dC1hbmNob3I9ImVuZCI+RlBTIHBlciBmaXZlIHNlY29uZHMgwrcgc2VwYXJhdGUgbGl2ZS1jbG9jayBydW5zPC90ZXh0Pgo8dGV4dCB4PSI2MCIgeT0iNjUiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjMDA3NzYyIj5BdXRvIMK3IDgwMCDDlyA0NTA8L3RleHQ+Cjx0ZXh0IHg9IjYwIiB5PSI4OCI+MTguNDAgRlBTIG92ZXIgMzUgc2Vjb25kczwvdGV4dD4KPHBhdGggZD0iTTYwIDI0OUgzMzMiIHN0cm9rZT0iI2NhZDJkYyIvPjx0ZXh0IHg9IjUyIiB5PSIyNTQiIHRleHQtYW5jaG9yPSJlbmQiPjE1PC90ZXh0Pgo8cGF0aCBkPSJNNjAgMjA0SDMzMyIgc3Ryb2tlPSIjY2FkMmRjIi8+PHRleHQgeD0iNTIiIHk9IjIwOSIgdGV4dC1hbmNob3I9ImVuZCI+MjA8L3RleHQ+CjxwYXRoIGQ9Ik02MCAxNTlIMzMzIiBzdHJva2U9IiNjYWQyZGMiLz48dGV4dCB4PSI1MiIgeT0iMTY0IiB0ZXh0LWFuY2hvcj0iZW5kIj4yNTwvdGV4dD4KPHBhdGggZD0iTTYwIDExNEgzMzMiIHN0cm9rZT0iI2FjMzkyMSIgc3Ryb2tlLWRhc2hhcnJheT0iNiA0Ii8+PHRleHQgeD0iNTIiIHk9IjExOSIgdGV4dC1hbmNob3I9ImVuZCI+MzA8L3RleHQ+Cjxwb2x5bGluZSBwb2ludHM9Ijc5LjUsMjE2LjYgMTE4LjUsMjA3LjYgMTU3LjUsMjA3LjYgMTk2LjUsMjIzLjggMjM1LjUsMjIyLjAgMjc0LjUsMjI1LjYgMzEzLjUsMjI1LjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwNzc2MiIgc3Ryb2tlLXdpZHRoPSIzIi8+CjxjaXJjbGUgY3g9Ijc5LjUiIGN5PSIyMTYuNiIgcj0iNC41IiBmaWxsPSIjMDA3NzYyIj48dGl0bGU+MOKAkzUgcyDCtyAxOC42IEZQUzwvdGl0bGU+PC9jaXJjbGU+Cjx0ZXh0IHg9Ijc5LjUiIHk9IjIzNy42IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMDA3NzYyIiBmb250LXdlaWdodD0iYm9sZCI+MTguNjwvdGV4dD4KPGNpcmNsZSBjeD0iMTE4LjUiIGN5PSIyMDcuNiIgcj0iNC41IiBmaWxsPSIjMDA3NzYyIj48dGl0bGU+NeKAkzEwIHMgwrcgMTkuNiBGUFM8L3RpdGxlPjwvY2lyY2xlPgo8dGV4dCB4PSIxMTguNSIgeT0iMTk2LjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMwMDc3NjIiIGZvbnQtd2VpZ2h0PSJib2xkIj4xOS42PC90ZXh0Pgo8Y2lyY2xlIGN4PSIxNTcuNSIgY3k9IjIwNy42IiByPSI0LjUiIGZpbGw9IiMwMDc3NjIiPjx0aXRsZT4xMOKAkzE1IHMgwrcgMTkuNiBGUFM8L3RpdGxlPjwvY2lyY2xlPgo8Y2lyY2xlIGN4PSIxOTYuNSIgY3k9IjIyMy44IiByPSI0LjUiIGZpbGw9IiMwMDc3NjIiPjx0aXRsZT4xNeKAkzIwIHMgwrcgMTcuOCBGUFM8L3RpdGxlPjwvY2lyY2xlPgo8Y2lyY2xlIGN4PSIyMzUuNSIgY3k9IjIyMi4wIiByPSI0LjUiIGZpbGw9IiMwMDc3NjIiPjx0aXRsZT4yMOKAkzI1IHMgwrcgMTguMCBGUFM8L3RpdGxlPjwvY2lyY2xlPgo8Y2lyY2xlIGN4PSIyNzQuNSIgY3k9IjIyNS42IiByPSI0LjUiIGZpbGw9IiMwMDc3NjIiPjx0aXRsZT4yNeKAkzMwIHMgwrcgMTcuNiBGUFM8L3RpdGxlPjwvY2lyY2xlPgo8Y2lyY2xlIGN4PSIzMTMuNSIgY3k9IjIyNS42IiByPSI0LjUiIGZpbGw9IiMwMDc3NjIiPjx0aXRsZT4zMOKAkzM1IHMgwrcgMTcuNiBGUFM8L3RpdGxlPjwvY2lyY2xlPgo8dGV4dCB4PSIzMTMuNSIgeT0iMjE0LjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMwMDc3NjIiIGZvbnQtd2VpZ2h0PSJib2xkIj4xNy42PC90ZXh0Pgo8dGV4dCB4PSI2MCIgeT0iMjcwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4wIHM8L3RleHQ+Cjx0ZXh0IHg9IjMzMyIgeT0iMjcwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4zNSBzPC90ZXh0Pgo8dGV4dCB4PSIzOTYiIHk9IjY1IiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzE1NTI3YyI+RWFybGllciBwcm9maWxlIMK3IDY0MCDDlyAzNjA8L3RleHQ+Cjx0ZXh0IHg9IjM5NiIgeT0iODgiPjI0LjU3IEZQUyBvdmVyIDc1IHNlY29uZHM8L3RleHQ+CjxwYXRoIGQ9Ik0zOTYgMjQ5SDk0MiIgc3Ryb2tlPSIjY2FkMmRjIi8+PHRleHQgeD0iMzg4IiB5PSIyNTQiIHRleHQtYW5jaG9yPSJlbmQiPjE1PC90ZXh0Pgo8cGF0aCBkPSJNMzk2IDIwNEg5NDIiIHN0cm9rZT0iI2NhZDJkYyIvPjx0ZXh0IHg9IjM4OCIgeT0iMjA5IiB0ZXh0LWFuY2hvcj0iZW5kIj4yMDwvdGV4dD4KPHBhdGggZD0iTTM5NiAxNTlIOTQyIiBzdHJva2U9IiNjYWQyZGMiLz48dGV4dCB4PSIzODgiIHk9IjE2NCIgdGV4dC1hbmNob3I9ImVuZCI+MjU8L3RleHQ+CjxwYXRoIGQ9Ik0zOTYgMTE0SDk0MiIgc3Ryb2tlPSIjYWMzOTIxIiBzdHJva2UtZGFzaGFycmF5PSI2IDQiLz48dGV4dCB4PSIzODgiIHk9IjExOSIgdGV4dC1hbmNob3I9ImVuZCI+MzA8L3RleHQ+Cjxwb2x5bGluZSBwb2ludHM9IjQxNS41LDEzMi4wIDQ1NC41LDEzNy40IDQ5My41LDE0Mi44IDUzMi41LDE3NS4yIDU3MS41LDE1Ny4yIDYxMC41LDEzNy40IDY0OS41LDEzNS42IDY4OC41LDE1OS4wIDcyNy41LDE2NC40IDc2Ni41LDE4MC42IDgwNS41LDE4NC4yIDg0NC41LDE3Ny4wIDg4My41LDE4Mi40IDkyMi41LDE4NC4yIiBmaWxsPSJub25lIiBzdHJva2U9IiMxNTUyN2MiIHN0cm9rZS13aWR0aD0iMyIvPgo8Y2lyY2xlIGN4PSI0MTUuNSIgY3k9IjEzMi4wIiByPSI0LjUiIGZpbGw9IiMxNTUyN2MiPjx0aXRsZT4w4oCTNSBzIMK3IDI4LjAgRlBTPC90aXRsZT48L2NpcmNsZT4KPHRleHQgeD0iNDE1LjUiIHk9IjE1My4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTU1MjdjIiBmb250LXdlaWdodD0iYm9sZCI+MjguMDwvdGV4dD4KPGNpcmNsZSBjeD0iNDU0LjUiIGN5PSIxMzcuNCIgcj0iNC41IiBmaWxsPSIjMTU1MjdjIj48dGl0bGU+NeKAkzEwIHMgwrcgMjcuNCBGUFM8L3RpdGxlPjwvY2lyY2xlPgo8Y2lyY2xlIGN4PSI0OTMuNSIgY3k9IjE0Mi44IiByPSI0LjUiIGZpbGw9IiMxNTUyN2MiPjx0aXRsZT4xMOKAkzE1IHMgwrcgMjYuOCBGUFM8L3RpdGxlPjwvY2lyY2xlPgo8Y2lyY2xlIGN4PSI1MzIuNSIgY3k9IjE3NS4yIiByPSI0LjUiIGZpbGw9IiMxNTUyN2MiPjx0aXRsZT4xNeKAkzIwIHMgwrcgMjMuMiBGUFM8L3RpdGxlPjwvY2lyY2xlPgo8Y2lyY2xlIGN4PSI1NzEuNSIgY3k9IjE1Ny4yIiByPSI0LjUiIGZpbGw9IiMxNTUyN2MiPjx0aXRsZT4yMOKAkzI1IHMgwrcgMjUuMiBGUFM8L3RpdGxlPjwvY2lyY2xlPgo8Y2lyY2xlIGN4PSI2MTAuNSIgY3k9IjEzNy40IiByPSI0LjUiIGZpbGw9IiMxNTUyN2MiPjx0aXRsZT4yNeKAkzMwIHMgwrcgMjcuNCBGUFM8L3RpdGxlPjwvY2lyY2xlPgo8Y2lyY2xlIGN4PSI2NDkuNSIgY3k9IjEzNS42IiByPSI0LjUiIGZpbGw9IiMxNTUyN2MiPjx0aXRsZT4zMOKAkzM1IHMgwrcgMjcuNiBGUFM8L3RpdGxlPjwvY2lyY2xlPgo8Y2lyY2xlIGN4PSI2ODguNSIgY3k9IjE1OS4wIiByPSI0LjUiIGZpbGw9IiMxNTUyN2MiPjx0aXRsZT4zNeKAkzQwIHMgwrcgMjUuMCBGUFM8L3RpdGxlPjwvY2lyY2xlPgo8Y2lyY2xlIGN4PSI3MjcuNSIgY3k9IjE2NC40IiByPSI0LjUiIGZpbGw9IiMxNTUyN2MiPjx0aXRsZT40MOKAkzQ1IHMgwrcgMjQuNCBGUFM8L3RpdGxlPjwvY2lyY2xlPgo8Y2lyY2xlIGN4PSI3NjYuNSIgY3k9IjE4MC42IiByPSI0LjUiIGZpbGw9IiMxNTUyN2MiPjx0aXRsZT40NeKAkzUwIHMgwrcgMjIuNiBGUFM8L3RpdGxlPjwvY2lyY2xlPgo8Y2lyY2xlIGN4PSI4MDUuNSIgY3k9IjE4NC4yIiByPSI0LjUiIGZpbGw9IiMxNTUyN2MiPjx0aXRsZT41MOKAkzU1IHMgwrcgMjIuMiBGUFM8L3RpdGxlPjwvY2lyY2xlPgo8Y2lyY2xlIGN4PSI4NDQuNSIgY3k9IjE3Ny4wIiByPSI0LjUiIGZpbGw9IiMxNTUyN2MiPjx0aXRsZT41NeKAkzYwIHMgwrcgMjMuMCBGUFM8L3RpdGxlPjwvY2lyY2xlPgo8Y2lyY2xlIGN4PSI4ODMuNSIgY3k9IjE4Mi40IiByPSI0LjUiIGZpbGw9IiMxNTUyN2MiPjx0aXRsZT42MOKAkzY1IHMgwrcgMjIuNCBGUFM8L3RpdGxlPjwvY2lyY2xlPgo8Y2lyY2xlIGN4PSI5MjIuNSIgY3k9IjE4NC4yIiByPSI0LjUiIGZpbGw9IiMxNTUyN2MiPjx0aXRsZT42NeKAkzcwIHMgwrcgMjIuMiBGUFM8L3RpdGxlPjwvY2lyY2xlPgo8dGV4dCB4PSI5MjIuNSIgeT0iMTczLjIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxNTUyN2MiIGZvbnQtd2VpZ2h0PSJib2xkIj4yMi4yPC90ZXh0Pgo8dGV4dCB4PSIzOTYiIHk9IjI3MCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MCBzPC90ZXh0Pgo8dGV4dCB4PSI5NDIiIHk9IjI3MCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+NzAgczwvdGV4dD4KPHRleHQgeD0iMjIiIHk9IjI5OCI+T25seSBjb21wbGV0ZSB3aW5kb3dzIGFyZSBwbG90dGVkLiBUaGUgbWVhbnMgaW5jbHVkZSB0aGUgZnVsbCByZWNvcmRpbmdzLiBDYW1lcmEgcG9zaXRpb25zIGRpZmZlci48L3RleHQ+CjwvZz48L3N2Zz4K" alt="Two separate Cottage Walk recordings on cast1. The current 800 × 450 check ranged from 17.6 to 19.6 FPS and the earlier 640 × 360 profile from 22.2 to 28.0 FPS.">
+
+<p>The <a href="../diagnostics/faery-garden-gpu-2026-12-22/auto-verification.json">Auto check</a> and the <a href="../diagnostics/static-mesh-cast1-2026-12-22/motion.json">earlier CPU recording</a> followed different portions of the route at different clock times. Neither covered a full lap. Their difference cannot tell us the cost of changing resolution.</p>
+
+<p><strong>Measure the work that grows as more of the garden enters view.</strong> In the earlier recording, FPS fell even between two sections with nearly equal draw counts. The renderer tested many more faces and uploaded more indices. A cache that needs the camera to stay still would miss the case we need to improve.</p>
+
+<h2>Cottage Walk · the changing cost of a frame</h2>
+
+<p>The 75-second recording at 640 × 360 averaged <strong>24.57 FPS</strong>. Of 1,841 complete frames, <strong>1,447 (78.6%)</strong> exceeded the main-thread CPU budget for 30 FPS. The fixed five-second intervals in the chart begin at the first presentation. The table below uses the engine’s own counter windows so each row covers the same interval for FPS, CPU and geometry. Those windows start 3.67 seconds into the recording.</p>
+
+<p>The table gives per-frame averages. Timings use <strong>normalized scanlines</strong> at 60 Hz and 1,125 scanlines per refresh. The 30 FPS budget is <strong>2,250 scanlines</strong>. These are elapsed or thread CPU time equivalents, independent of physical scanout.</p>
+
+<table class=catalog-table><thead><tr>
+<th>Seconds from first presentation</th>
+<th>FPS</th>
+<th>Main CPU scanlines</th>
+<th>Scene CPU scanlines</th>
+<th>Draws</th>
+<th>Exact face tests</th>
+<th>Index bytes</th>
+</tr></thead><tbody>
+<tr>
+<td>3.67–8.68</td>
+<td style=text-align:right>27.56</td>
+<td style=text-align:right>2,245</td>
+<td style=text-align:right>1,377</td>
+<td style=text-align:right>94.0</td>
+<td style=text-align:right>38,413</td>
+<td style=text-align:right>143,378</td>
+</tr>
+<tr>
+<td><strong>33.79–38.79</strong></td>
+<td style=text-align:right><strong>25.80</strong></td>
+<td style=text-align:right>2,432</td>
+<td style=text-align:right>1,644</td>
+<td style=text-align:right><strong>123.1</strong></td>
+<td style=text-align:right>53,672</td>
+<td style=text-align:right>197,633</td>
+</tr>
+<tr>
+<td><strong>48.83–53.88</strong></td>
+<td style=text-align:right><strong>21.99</strong></td>
+<td style=text-align:right>2,823</td>
+<td style=text-align:right>2,003</td>
+<td style=text-align:right><strong>121.6</strong></td>
+<td style=text-align:right>80,030</td>
+<td style=text-align:right>303,496</td>
+</tr>
+<tr>
+<td>68.96–73.99</td>
+<td style=text-align:right>20.86</td>
+<td style=text-align:right>2,958</td>
+<td style=text-align:right>2,225</td>
+<td style=text-align:right>143.5</td>
+<td style=text-align:right>85,839</td>
+<td style=text-align:right>333,121</td>
+</tr>
+</tbody></table>
+
+<p>Between the highlighted windows, draw count fell 1.2% while exact face tests rose <strong>49%</strong>, static index traffic rose <strong>54%</strong> and scene CPU rose <strong>22%</strong>. Streamed vertex uploads stayed at 1,524,408 bytes per frame throughout. The data show why draw count alone is a poor predictor. The counters show how much geometry the renderer handled. Separating the costs of testing faces, building indices, transferring data and drawing requires timing each stage during motion.</p>
+
+<p>Across the last seven complete engine windows, <strong>all 789 fully contained frames</strong> exceeded the CPU budget. In the last window the scene alone used 2,225 scanlines, leaving 25 for the rest of the frame. The update needed 575. Even eliminating all waits would leave a gap of about 708 CPU scanlines per frame in that window.</p>
+
+<p>Across the recording, the scene averaged 1,750 CPU scanlines and the update 645. The engine’s update samples attributed 379 to the <a href="../../wflevels/faery_garden/director.py">director</a> and 239 to actors. The director handles lighting, settings and choreography as well as the camera. Its cost merits a separate measurement, although the update was cheaper in the last window than in the first.</p>
+
+<p><a href="../diagnostics/faery-garden-cpu-2026-12-22/motion.json">All 14 engine windows and five-second presentation samples</a> · <a href="../diagnostics/faery-garden-cpu-2026-12-22/motion.py">Analysis script</a> · J‑8cc1d8903f7d</p>
+
+<h2>Complete moving lap at 800 × 450</h2>
+
+<p>The <a href="2026-12-22-faery-garden-lap.html">full-lap follow-up</a> recorded <strong>25.63 FPS</strong> over 292 seconds for the original six-resident level. The five-second averages ranged from 20.0 to 30.0 FPS. The slowest view came just before the first bench cut. Draw submission and exact face selection cost about the same there. The director became more expensive in the close-up even as FPS recovered.</p>
+
+<p>The <a href="../diagnostics/faery-garden-lap-2026-12-22/index.html">interactive comparison</a> matches the original and revised gardens to the same advancing clock. In daylight, the five-resident garden averaged 28.61 FPS. Draw submission remained the largest measured render cost. The most expensive view moved to 113–118 seconds. There the director and renderer both contributed to the slowdown. The shorter captures above explain how the original investigation narrowed the question.</p>
+
+<h2>Still control · does lowering resolution help?</h2>
+
+<p>At 800 × 450 the two visits delivered <strong>21.64 and 22.09 FPS</strong>. At 320 × 240 they delivered <strong>23.27 and 23.09 FPS</strong>. Reducing the scene pixel count by 79% gained just 1.32 FPS on average. All 987 complete frames exceeded the CPU budget. Holding the camera fixed isolates the resolution change. It cannot establish the speed of Cottage Walk.</p>
+
+<table class=catalog-table><thead><tr>
+<th>Test order</th>
+<th>Scene size</th>
+<th>FPS in each successive second</th>
+<th>Mean FPS</th>
+</tr></thead><tbody>
+<tr>
+<td>1</td>
+<td>800 × 450</td>
+<td>22 · 23 · 21 · 22 · 22 · 22 · 22 · 20 · 22 · 21 · 21</td>
+<td style=text-align:right>21.64</td>
+</tr>
+<tr>
+<td>2</td>
+<td>320 × 240</td>
+<td>23 · 23 · 24 · 24 · 23 · 23 · 23 · 24 · 23 · 24 · 22</td>
+<td style=text-align:right>23.27</td>
+</tr>
+<tr>
+<td>3</td>
+<td>800 × 450</td>
+<td>23 · 23 · 22 · 21 · 22 · 22 · 23 · 21 · 21 · 23 · 22</td>
+<td style=text-align:right>22.09</td>
+</tr>
+<tr>
+<td>4</td>
+<td>320 × 240</td>
+<td>23 · 23 · 23 · 22 · 23 · 23 · 23 · 23 · 24 · 24 · 23</td>
+<td style=text-align:right>23.09</td>
+</tr>
+</tbody></table>
+
+<h3>Still frame budget</h3>
+
+<img class="interactive-svg" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NzAgMzE1IiB3aWR0aD0iOTcwIiBoZWlnaHQ9IjMxNSIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InRpdGxlIGRlc2NyaXB0aW9uIj4KPHRpdGxlIGlkPSJ0aXRsZSI+TWFpbi10aHJlYWQgQ1BVIGFsb25lIGV4Y2VlZHMgdGhlIDMwIEZQUyBidWRnZXQ8L3RpdGxlPgo8ZGVzYyBpZD0iZGVzY3JpcHRpb24iPkF0IGJvdGggcmVzb2x1dGlvbnMgdGhlIENQVSBuZWVkcyByb3VnaGx5IDI3MzAgc2NhbmxpbmVzLCBleGNlZWRpbmcgdGhlIDIyNTAgc2NhbmxpbmUgYnVkZ2V0IGJlZm9yZSBhbnkgd2FpdHMuPC9kZXNjPgo8cmVjdCB3aWR0aD0iOTcwIiBoZWlnaHQ9IjMxNSIgZmlsbD0iI2Y2ZjhmYiIgcng9IjE0Ii8+CjxnIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmaWxsPSIjMTUyYjNhIj4KPHRleHQgeD0iMjgiIHk9IjM2IiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iYm9sZCI+U3RpbGwgY29udHJvbCDCtyBDUFUgYnVkZ2V0IG9uIGNhc3QxPC90ZXh0Pgo8dGV4dCB4PSIyOCIgeT0iNjIiIGZvbnQtc2l6ZT0iMTUiPk5vcm1hbGl6ZWQgc2NhbmxpbmVzIGF0IDYwIEh6IGFuZCAxLDEyNSBzY2FubGluZXMgcGVyIHJlZnJlc2g8L3RleHQ+Cjx0ZXh0IHg9IjI1IiB5PSIxNDAiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSJib2xkIj44MDAgw5cgNDUwPC90ZXh0Pgo8cmVjdCB4PSIxNDUuMCIgeT0iMTEyIiB3aWR0aD0iNTEwLjEiIGhlaWdodD0iNDQiIGZpbGw9IiMxNTUyN2MiLz4KPHRleHQgeD0iNDAwLjEiIHk9IjE0MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNiIgZmlsbD0id2hpdGUiPjIsMTcxPC90ZXh0Pgo8cmVjdCB4PSI2NTUuMSIgeT0iMTEyIiB3aWR0aD0iOTIuNiIgaGVpZ2h0PSI0NCIgZmlsbD0iIzAwNzc2MiIvPgo8dGV4dCB4PSI3MDEuNCIgeT0iMTQwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE2IiBmaWxsPSJ3aGl0ZSI+Mzk0PC90ZXh0Pgo8cmVjdCB4PSI3NDcuNyIgeT0iMTEyIiB3aWR0aD0iMzcuNyIgaGVpZ2h0PSI0NCIgZmlsbD0iIzg0NDQ4MiIvPgo8cmVjdCB4PSI3ODUuNCIgeT0iMTEyIiB3aWR0aD0iODUuMyIgaGVpZ2h0PSI0NCIgZmlsbD0iI2M5ZDNkZSIvPgo8dGV4dCB4PSI4MjguMSIgeT0iMTQwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE2IiBmaWxsPSIjMTUyYjNhIj4zNjM8L3RleHQ+Cjx0ZXh0IHg9Ijg4Mi43IiB5PSIxNDAiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSJib2xkIj4zLDA4ODwvdGV4dD4KPHRleHQgeD0iMjUiIHk9IjIxMCIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9ImJvbGQiPjMyMCDDlyAyNDA8L3RleHQ+CjxyZWN0IHg9IjE0NS4wIiB5PSIxODIiIHdpZHRoPSI1MTkuNiIgaGVpZ2h0PSI0NCIgZmlsbD0iIzE1NTI3YyIvPgo8dGV4dCB4PSI0MDQuOCIgeT0iMjEwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE2IiBmaWxsPSJ3aGl0ZSI+MiwyMTE8L3RleHQ+CjxyZWN0IHg9IjY2NC42IiB5PSIxODIiIHdpZHRoPSI4Ny42IiBoZWlnaHQ9IjQ0IiBmaWxsPSIjMDA3NzYyIi8+Cjx0ZXh0IHg9IjcwOC40IiB5PSIyMTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTYiIGZpbGw9IndoaXRlIj4zNzM8L3RleHQ+CjxyZWN0IHg9Ijc1Mi4yIiB5PSIxODIiIHdpZHRoPSIzNC40IiBoZWlnaHQ9IjQ0IiBmaWxsPSIjODQ0NDgyIi8+CjxyZWN0IHg9Ijc4Ni42IiB5PSIxODIiIHdpZHRoPSI0Mi4xIiBoZWlnaHQ9IjQ0IiBmaWxsPSIjYzlkM2RlIi8+Cjx0ZXh0IHg9IjgwNy43IiB5PSIyMTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTYiIGZpbGw9IiMxNTJiM2EiPjE3OTwvdGV4dD4KPHRleHQgeD0iODQwLjciIHk9IjIxMCIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9ImJvbGQiPjIsOTEwPC90ZXh0Pgo8cGF0aCBkPSJNNjczLjc1IDk5VjI0MyIgc3Ryb2tlPSIjZDE0MTIzIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1kYXNoYXJyYXk9IjYgNCIvPjx0ZXh0IHg9IjY3My43NSIgeT0iOTEiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjYTkyZDExIj4zMCBGUFMgYnVkZ2V0IMK3IDIsMjUwPC90ZXh0Pgo8cmVjdCB4PSI5MiIgeT0iMjY3IiB3aWR0aD0iMTkiIGhlaWdodD0iMTkiIGZpbGw9IiMxNTUyN2MiLz48dGV4dCB4PSIxMjEiIHk9IjI4MiIgZm9udC1zaXplPSIxNiI+U2NlbmUgQ1BVPC90ZXh0Pgo8cmVjdCB4PSIzMDUiIHk9IjI2NyIgd2lkdGg9IjE5IiBoZWlnaHQ9IjE5IiBmaWxsPSIjMDA3NzYyIi8+PHRleHQgeD0iMzM0IiB5PSIyODIiIGZvbnQtc2l6ZT0iMTYiPlVwZGF0ZSBDUFU8L3RleHQ+CjxyZWN0IHg9IjUxOCIgeT0iMjY3IiB3aWR0aD0iMTkiIGhlaWdodD0iMTkiIGZpbGw9IiM4NDQ0ODIiLz48dGV4dCB4PSI1NDciIHk9IjI4MiIgZm9udC1zaXplPSIxNiI+T3RoZXIgQ1BVPC90ZXh0Pgo8cmVjdCB4PSI3MzEiIHk9IjI2NyIgd2lkdGg9IjE5IiBoZWlnaHQ9IjE5IiBmaWxsPSIjYzlkM2RlIi8+PHRleHQgeD0iNzYwIiB5PSIyODIiIGZvbnQtc2l6ZT0iMTYiPlRpbWUgb2ZmIENQVTwvdGV4dD4KPC9nPjwvc3ZnPg==" alt="Frame time at both resolutions exceeds the 30 FPS budget even without waits.">
+
+<table class=catalog-table><thead><tr>
+<th>Mean scanlines per frame</th>
+<th>800 × 450</th>
+<th>320 × 240</th>
+</tr></thead><tbody>
+<tr>
+<td>Elapsed</td>
+<td style=text-align:right>3,088</td>
+<td style=text-align:right>2,910</td>
+</tr>
+<tr>
+<td>Main-thread CPU</td>
+<td style=text-align:right>2,725</td>
+<td style=text-align:right>2,730</td>
+</tr>
+<tr>
+<td>↳ RenderScene CPU</td>
+<td style=text-align:right>2,171</td>
+<td style=text-align:right>2,211</td>
+</tr>
+<tr>
+<td>↳ Level update CPU</td>
+<td style=text-align:right>394</td>
+<td style=text-align:right>373</td>
+</tr>
+<tr>
+<td>↳ EGL swap CPU</td>
+<td style=text-align:right>71</td>
+<td style=text-align:right>67</td>
+</tr>
+<tr>
+<td>↳ Remaining CPU</td>
+<td style=text-align:right>89</td>
+<td style=text-align:right>79</td>
+</tr>
+<tr>
+<td>Elapsed less main-thread CPU</td>
+<td style=text-align:right>363</td>
+<td style=text-align:right>179</td>
+</tr>
+<tr>
+<td>Complete frames</td>
+<td style=text-align:right>479</td>
+<td style=text-align:right>508</td>
+</tr>
+</tbody></table>
+
+<p>At 800 × 450 the main thread spent <strong>475 scanlines more than the entire budget</strong>. Even with all waiting removed, that amount of CPU work would cap output near 24.8 FPS. The elapsed gap to 30 FPS is 838 scanlines. Closing only the CPU gap would still leave no room for stalls.</p>
+
+<p>With fewer pixels, the main thread spent less time waiting or descheduled. In the interval between update and RenderScene, including RenderBegin, elapsed time minus thread CPU dropped from 134 to nine scanlines. The same difference inside EGL swap dropped from 47 to 28. These gaps include scheduling and driver waits. The measurements cannot assign all of them to the GPU.</p>
+
+<p>Scene rendering consumed 79.7% of main-thread CPU at 800 × 450. Within the update, separate five-second samples measured 242 scanlines for actors and 119 for the director. Eliminating the entire update would still leave more CPU work than fits at 30 FPS.</p>
+
+<p>At both sizes the renderer issued <strong>149 draws, including 142 static draws</strong>. It recorded 94,381 submitted faces, 87,695 exact back-face tests, 339,072 static index bytes and seven streamed vertex uploads totaling 1,524,408 bytes per frame. Frustum culling rejected 156 meshes and batching combined 150 additional meshes. The smaller target left all those counts unchanged.</p>
+
+<h3>Still render timings</h3>
+
+<p>The detailed Still run presented <strong>20.73 and 20.82 FPS</strong> during the two 800 × 450 visits, and <strong>21.36 FPS</strong> on both 320 × 240 visits. It sampled one detailed CPU frame and one GPU probe in every five. The three remaining frames provided controls. GPU probes are excluded from the table.</p>
+
+<table class=catalog-table><thead><tr>
+<th>Render CPU in normalized scanlines</th>
+<th>800 × 450</th>
+<th>320 × 240</th>
+</tr></thead><tbody>
+<tr>
+<td>Control frame</td>
+<td style=text-align:right>2,174</td>
+<td style=text-align:right>2,242</td>
+</tr>
+<tr>
+<td>Detailed frame</td>
+<td style=text-align:right>3,100</td>
+<td style=text-align:right>3,101</td>
+</tr>
+<tr>
+<td>↳ GL draw calls</td>
+<td style=text-align:right><strong>788</strong></td>
+<td style=text-align:right><strong>777</strong></td>
+</tr>
+<tr>
+<td>↳ Face selection</td>
+<td style=text-align:right><strong>606</strong></td>
+<td style=text-align:right><strong>596</strong></td>
+</tr>
+<tr>
+<td>↳ Streamed geometry preparation</td>
+<td style=text-align:right>311</td>
+<td style=text-align:right>314</td>
+</tr>
+<tr>
+<td>↳ GL state</td>
+<td style=text-align:right>244</td>
+<td style=text-align:right>241</td>
+</tr>
+<tr>
+<td>↳ Static mesh preparation</td>
+<td style=text-align:right>237</td>
+<td style=text-align:right>233</td>
+</tr>
+<tr>
+<td>↳ Index construction</td>
+<td style=text-align:right>221</td>
+<td style=text-align:right>218</td>
+</tr>
+<tr>
+<td>↳ Index upload</td>
+<td style=text-align:right>144</td>
+<td style=text-align:right>156</td>
+</tr>
+<tr>
+<td>↳ Actor, transform and traversal</td>
+<td style=text-align:right>344</td>
+<td style=text-align:right>336</td>
+</tr>
+<tr>
+<td>↳ Vertex upload</td>
+<td style=text-align:right>62</td>
+<td style=text-align:right>93</td>
+</tr>
+<tr>
+<td>↳ Lighting, bloom and composite</td>
+<td style=text-align:right>143</td>
+<td style=text-align:right>137</td>
+</tr>
+</tbody></table>
+
+<p><strong>Draw calls accounted for 25.4% and face selection 19.5%</strong> of detailed render CPU at 800 × 450. The draw timer measures time the main thread spends issuing GL draws. GPU execution is measured separately in the <a href="2026-12-22-faery-garden-performance.html">resolution investigation</a>.</p>
+
+<p>At 800 × 450, 63 detailed frames averaged 42.6% more CPU work than 189 controls. At 320 × 240, 65 detailed frames cost 38.3% more than 193 controls. Entering and leaving each section reads the thread clock. Frequently entered sections can absorb more overhead. Use the exclusive sections to rank experiments. The 788 and 606 scanlines cannot be counted as savings available in a normal frame. The 800 × 450 controls agree closely with the independent pacing measurement of 2,171 scanlines for rendering.</p>
+
+<p>The earlier <a href="../diagnostics/static-mesh-cast1-2026-12-22/engine.json">live culling and batching trial</a> gives a useful check on the scale of the opportunity. At 640 × 360 with frustum culling on, enabling batching cut draws from 299 to 149 and raised output from 20.27 to 23.00 FPS. Scene CPU fell from 2,587 to 2,172 scanlines with the same geometry. That saving includes the associated state changes and uploads. Individual draw costs vary, so extrapolating a fixed price per draw would be misleading.</p>
+
+<h2>Why a stationary camera gives different results</h2>
+
+<p>The <a href="../../wfsource/source/gfx/glpipeline/static_mesh.cc">static draw path</a> rejects complete offscreen meshes. For visible groups it still evaluates faces, writes the surviving triangle numbers and calls DrawStaticTriangles. The <a href="../../wfsource/source/gfx/glpipeline/backend_modern.cc">GL backend</a> expands the survivors into vertex indices. At each flush it replaces the contents of the shared element buffer and submits a draw. Static vertex storage saves rebuilding vertices, while the visibility list is rebuilt each frame.</p>
+
+<p>In a short desktop trace of Cottage Walk, <strong>none of 801 uploads matched both the index data and the two matrix arrays from the preceding frame</strong>. About half of the bytes repeated. Knowing that after computing visibility gives no safe way to skip that computation as the camera moves.</p>
+
+<table class=catalog-table><thead><tr>
+<th>Desktop view</th>
+<th>Matching index uploads</th>
+<th>Matching bytes</th>
+<th>Uploads also matching both matrices</th>
+</tr></thead><tbody>
+<tr>
+<td>Cottage Walk, clock advancing</td>
+<td style=text-align:right>502 / 801</td>
+<td style=text-align:right>52.6%</td>
+<td style=text-align:right>0</td>
+</tr>
+<tr>
+<td>Still, clock advancing</td>
+<td style=text-align:right>2,130 / 2,130</td>
+<td style=text-align:right>100%</td>
+<td style=text-align:right>2,130</td>
+</tr>
+<tr>
+<td>Still, time frozen</td>
+<td style=text-align:right>2,130 / 2,130</td>
+<td style=text-align:right>100%</td>
+<td style=text-align:right>2,130</td>
+</tr>
+</tbody></table>
+
+<p>The 339,072 repeated index bytes per frame belong to the <strong>Still control</strong>. The observer matched the vertex array and draw occurrence across adjacent frames, then compared SHA-256 digests of the index data and both matrix arrays. The frozen desktop view reproduced cast1’s static draw and byte counts at 800 × 450 with 1920 × 1080 output. The frame 9 image matched the earlier uninstrumented desktop capture byte for byte.</p>
+
+<p>The desktop test used 15 adjacent frame pairs per view, seed 121, a 20 Hz simulation step, startup baking completed and the HUD hidden. Still started at 10:08:33. Cottage Walk started at 10:17:48 with the clock advancing. The sample covers only a short part of the walk and gives no estimate of time saved on the device.</p>
+
+<h2>Still control · which assets split draws?</h2>
+
+<p>In Still, 50 of 142 static uploads were at most 384 bytes each. Together they carried only 2.3% of the index traffic. I repeated the frozen desktop trace with one existing setting set to zero per launch. This counts submissions and data volume for diagnosis. All normal level settings and artwork remain in place.</p>
+
+<table class=catalog-table><thead><tr>
+<th>Still view</th>
+<th>Static draws</th>
+<th>Index bytes per frame</th>
+<th>Adjacent draws sharing a vertex buffer</th>
+</tr></thead><tbody>
+<tr>
+<td>Full garden</td>
+<td style=text-align:right>142</td>
+<td style=text-align:right>339,072</td>
+<td style=text-align:right>61</td>
+</tr>
+<tr>
+<td>Houses off</td>
+<td style=text-align:right>83</td>
+<td style=text-align:right>312,696</td>
+<td style=text-align:right>14</td>
+</tr>
+<tr>
+<td>Window lights off</td>
+<td style=text-align:right>142</td>
+<td style=text-align:right>343,824</td>
+<td style=text-align:right>61</td>
+</tr>
+<tr>
+<td>Bank trios off</td>
+<td style=text-align:right>133</td>
+<td style=text-align:right>303,570</td>
+<td style=text-align:right>61</td>
+</tr>
+<tr>
+<td>Oak clusters off</td>
+<td style=text-align:right>136</td>
+<td style=text-align:right>229,578</td>
+<td style=text-align:right>61</td>
+</tr>
+</tbody></table>
+
+<p>The 12 houses account for <strong>59 draws but only 7.8% of index bytes</strong> in this comparison. Oak clusters have the opposite pattern, with <strong>six draws and 32.3% of index bytes</strong>. The two groups stress different parts of the renderer.</p>
+
+<p>The <a href="../../wflevels/faery_garden/scene.py">house generator</a> puts the cap, door, frame and pane details in one mesh, with separate window lights. Eleven of the twelve house meshes used this sequence of five draws.</p>
+
+<ol>
+<li value="1">Lit, untextured
+</li>
+<li value="2">Lit, textured
+</li>
+<li value="3">Lit, untextured
+</li>
+<li value="4">Unlit, untextured
+</li>
+<li value="5">Lit, untextured
+</li>
+</ol>
+<p>The twelfth house used the last four draws in that sequence. Each change of lighting or texturing breaks the run even when the vertex buffer stays the same. These 59 draws describe the front view. The <a href="../plans/2026-12-22-static-mesh-prelit-batching.html">generic batching plan</a> starts by measuring eligible draw boundaries on the walk. The <a href="2026-12-22-faery-garden-lap.html">moving comparison</a> tests a separate export experiment that changes material order in reviewed opaque models. The proposed renderer would preserve the original triangle order.</p>
+
+<h2>Reproduction</h2>
+
+<p>The two moving recordings used the regular level, live clock, visible FPS and hidden panel after a 15-second warm-up. The 35-second Auto check was J‑94fbf6b0f87c. The 75-second CPU run was J‑8cc1d8903f7d with the previous Auto policy. To reproduce the analysis, pass the latter job’s downloaded evidence folder to <code>motion.py</code> and run <a href="../diagnostics/faery-garden-cpu-2026-12-22/chart.py">chart.py</a> to regenerate both charts.</p>
+
+<p>The two cast1 Still runs used the same native binaries and level archive, with the Still camera fixed at 10:08:33, seed 121, mipmaps, three bloom levels, frustum culling and static batching enabled. FPS was visible and the settings panel hidden. The profiling APKs used the same scene-size list <code class="cli">--scene-size=800x450,320x240</code> with 15 seconds per size. The nominal output was 1920 × 1080 at 59.94 Hz. Each launch warmed up for 15 seconds and recorded 85 seconds. For each size, the first two fully covered intervals from second 2 to second 13 supply the presentation counts. Main-thread timing includes only complete frames in each interval. Render attribution uses complete five-second windows within seconds 1 through 14. These samples omit transitions.</p>
+
+<ul>
+<li><a href="../diagnostics/faery-garden-cpu-2026-12-22/summary.json">Cast1 measurements and APK digests</a> and <a href="../diagnostics/faery-garden-cpu-2026-12-22/analyze.py">analysis script</a>. Use the frozen profiling builds for J‑b24e7e5abc39 with <code class="cli">--pacing-profile</code> and J‑40ba49bc416e with <code class="cli">--render-profile</code>. The profiling instrumentation was separate from the production renderer commit.
+</li>
+<li><a href="../diagnostics/faery-garden-cpu-2026-12-22/trace.sh">Desktop trace script</a>, <a href="../diagnostics/faery-garden-cpu-2026-12-22/trace.c">GL observer</a> and <a href="../diagnostics/faery-garden-cpu-2026-12-22/reuse.py">comparison script</a>. The desktop observer reads GL state synchronously, so its FPS is excluded.
+</li>
+<li><a href="../diagnostics/faery-garden-cpu-2026-12-22/reuse.json">Repeated uploads</a>, <a href="../diagnostics/faery-garden-cpu-2026-12-22/groups.json">setting comparisons</a> and <a href="../diagnostics/faery-garden-cpu-2026-12-22/states.json">shader state sequences</a>. Each pair of digits records lighting and texture use in that order.
+</li>
+</ul>
+
+
+</body>
+</html>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 970 315" width="970" height="315" role="img" aria-labelledby="title description">
+<title id="title">Main-thread CPU alone exceeds the 30 FPS budget</title>
+<desc id="description">At both resolutions the CPU needs roughly 2730 scanlines, exceeding the 2250 scanline budget before any waits.</desc>
+<rect width="970" height="315" fill="#f6f8fb" rx="14"/>
+<g font-family="sans-serif" fill="#152b3a">
+<text x="28" y="36" font-size="22" font-weight="bold">Still control · CPU budget on cast1</text>
+<text x="28" y="62" font-size="15">Normalized scanlines at 60 Hz and 1,125 scanlines per refresh</text>
+<text x="25" y="140" font-size="18" font-weight="bold">800 × 450</text>
+<rect x="145.0" y="112" width="510.1" height="44" fill="#15527c"/>
+<text x="400.1" y="140" text-anchor="middle" font-size="16" fill="white">2,171</text>
+<rect x="655.1" y="112" width="92.6" height="44" fill="#007762"/>
+<text x="701.4" y="140" text-anchor="middle" font-size="16" fill="white">394</text>
+<rect x="747.7" y="112" width="37.7" height="44" fill="#844482"/>
+<rect x="785.4" y="112" width="85.3" height="44" fill="#c9d3de"/>
+<text x="828.1" y="140" text-anchor="middle" font-size="16" fill="#152b3a">363</text>
+<text x="882.7" y="140" font-size="17" font-weight="bold">3,088</text>
+<text x="25" y="210" font-size="18" font-weight="bold">320 × 240</text>
+<rect x="145.0" y="182" width="519.6" height="44" fill="#15527c"/>
+<text x="404.8" y="210" text-anchor="middle" font-size="16" fill="white">2,211</text>
+<rect x="664.6" y="182" width="87.6" height="44" fill="#007762"/>
+<text x="708.4" y="210" text-anchor="middle" font-size="16" fill="white">373</text>
+<rect x="752.2" y="182" width="34.4" height="44" fill="#844482"/>
+<rect x="786.6" y="182" width="42.1" height="44" fill="#c9d3de"/>
+<text x="807.7" y="210" text-anchor="middle" font-size="16" fill="#152b3a">179</text>
+<text x="840.7" y="210" font-size="17" font-weight="bold">2,910</text>
+<path d="M673.75 99V243" stroke="#d14123" stroke-width="3" stroke-dasharray="6 4"/><text x="673.75" y="91" text-anchor="middle" font-size="16" font-weight="bold" fill="#a92d11">30 FPS budget · 2,250</text>
+<rect x="92" y="267" width="19" height="19" fill="#15527c"/><text x="121" y="282" font-size="16">Scene CPU</text>
+<rect x="305" y="267" width="19" height="19" fill="#007762"/><text x="334" y="282" font-size="16">Update CPU</text>
+<rect x="518" y="267" width="19" height="19" fill="#844482"/><text x="547" y="282" font-size="16">Other CPU</text>
+<rect x="731" y="267" width="19" height="19" fill="#c9d3de"/><text x="760" y="282" font-size="16">Time off CPU</text>
+</g></svg>

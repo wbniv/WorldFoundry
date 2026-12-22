@@ -890,6 +890,13 @@ RenderObject3D::RenderStatic(const Matrix34& position)
 	}
 	const StaticMeshBake& bake = *_staticBake;
 
+    // Mixed bakes can stream translucent groups outside the opaque bounds.
+    if (bake.triangleCount == _faceCount && !CheckMode() && backend.StaticMeshOutside(bake.mesh)) {
+        wf_profile::count(wf_profile::FrustumMeshes);
+        wf_profile::count(wf_profile::FrustumFaces, bake.triangleCount);
+        return true;
+    }
+
 	float mv[16];
 	WfMatrix34ToGL(position, mv);
 	const bool cull = WfBackfaceCullEnabled();

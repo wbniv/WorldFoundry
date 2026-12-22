@@ -46,7 +46,7 @@ enum Counter { LevelObjects, RenderActors, Draws, Triangles, ActorMailboxWrites,
     StaticGpuBytes, StaticCpuBytes, StaticExcludedObjects, StaticDeferredObjects,
     NoPalettePrograms, NoPaletteDraws, MixedPaletteDraws,
     StaticCullExactFaces, StaticCullFastFaces, StaticCullOffFaces,
-    StaticGpuVertexBytes, StaticGpuIndexBytes, MatteDraws, PhongDraws, CounterCount };
+    StaticGpuVertexBytes, StaticGpuIndexBytes, MatteDraws, FrustumMeshes, FrustumFaces, BatchedMeshes, PhongDraws, CounterCount };
 struct State {
     bool enabled = false;
     std::array<double,Count> frame{};
@@ -115,7 +115,8 @@ inline void fold_frame() {
         "static-gpu-bytes","static-cpu-bytes","static-excluded-objects","static-deferred-objects",
         "no-palette-programs","no-palette-draws","mixed-palette-draws",
         "static-cull-exact-faces","static-cull-fast-faces","static-cull-off-faces",
-        "static-gpu-vertex-bytes","static-gpu-index-bytes","matte-draws","phong-draws"};
+        "static-gpu-vertex-bytes","static-gpu-index-bytes","matte-draws",
+        "frustum-meshes","frustum-faces","batched-meshes","phong-draws"};
     // max= is the largest single-frame value in the window (appended after
     // mean=, so existing `frames=N mean=X` parsers are unaffected).
     for(int k=0;k<CounterCount;k++) fprintf(stderr,"frame-count: %s frames=%zu mean=%.3f max=%lu\n",counterNames[k],s.frames.size(),double(s.totals[k])/s.frames.size(),s.maxima[k]);

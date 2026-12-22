@@ -14,14 +14,42 @@ Cottage Walk starts at the oak, tours the west lane, returns past the clock and
 waterfall, and visits the east lane. Journey keeps the original pond tour.
 Still holds the front view. The moving cameras return to the clock for the
 hour and quarter-hour shows. Houses defaults to 12 and ranges from 0 to 16.
+Residents ranges from zero to five and defaults to five. The collector and
+gardener come first, followed by the baker, launderer and lantern keeper.
+The keeper carries the light on the dusk round when all five are active.
+
 Each cottage has a window gate. The eight nearest lit doorways ahead of the
 camera receive spill light. The ninth distance controls the fade at the cutoff.
 This uses camera direction and distance, without testing occlusion by scenery.
+The director clears the power of every porch light before selection. It skips
+ranking when Cottage spill is off or no visible window is lit. This handles
+daylight, empty gardens and live changes without leaving stale light behind.
+Count this as cleanup. The fully lit night walk still needs the selection.
 
 Dial markers and Clock surround are independent. The defaults are four lavender
 lotuses, eight yellow narcissi and the W23 Four Knots dahlia and peony ring.
 The original dashes and wreath remain available. Hour flowers controls the
 twelve animated counting flowers. Hour blooms controls decorative meadow plants.
+
+## Performance checks on cast1
+
+**Cottage Walk is the performance test.** At 800 × 450 on Chromecast HD,
+the slowest five seconds improved from 20.0 to 24.8 FPS. The original
+garden averaged 25.63 FPS and the revised garden averaged 28.61 FPS
+over the same 292 seconds in daylight. At night the revised garden
+dropped to 20.2 FPS at the second bench shot and averaged 24.29 FPS.
+The goal is 30 FPS throughout the lap.
+Use Still for fixed-camera comparisons.
+
+[Complete lap report](../../docs/investigations/2026-12-22-faery-garden-lap.md) · [Compare the gardens](../../docs/diagnostics/faery-garden-lap-2026-12-22/index.html)
+
+Keep the clock advancing from the same start time, Garden seed at 121 and
+the FPS counter visible. A lap takes about five minutes. Compare five-second
+FPS at the same camera positions, including the bench cutaway, with the
+settings panel hidden. Under **Rendering**, Frustum culling and Static batching
+are independent live switches. Both default on.
+
+[Moving-camera measurements](../../docs/investigations/2026-12-22-faery-garden-cpu.md) · [Renderer comparisons](../../docs/investigations/2026-12-22-faery-garden-performance.md) · [Chromecast Auto resolution](../../docs/plans/2026-12-22-chromecast-auto-resolution.md)
 
 ## Camera trigger
 
@@ -51,12 +79,12 @@ checks the fixed front override.
 
 | Live count | Default | Maximum | Unit | Palette |
 |---|---:|---:|---|---|
-| Hour blooms | 48 | 96 | Single bloom | Apricot |
+| Hour blooms | 24 | 96 | Single bloom | Apricot |
 | Bellflowers | 24 | 48 | Nine bells per stalk | Berry |
-| Bank trios | 144 | 288 | Three flowers | Orchard |
-| Water lilies | 18 | 27 | Pad with two flower layers | Apricot |
-| Oak clusters | 91 | 130 | Five blossoms | Bluebell |
-| Bridge roses | 24 | 32 | Single rail bloom | Meadow |
+| Bank trios | 72 | 288 | Three flowers | Orchard |
+| Water lilies | 9 | 27 | Pad with two flower layers | Apricot |
+| Oak clusters | 0 | 130 | Five blossoms | Bluebell |
+| River bellflowers | 12 | 14 | Short stalk with nine bells | Bluebell |
 
 Each family has twelve live palettes. Petals use the first material slot.
 Changing a palette leaves stems, centres, placement and counts unchanged.
@@ -74,8 +102,15 @@ plants, clipped to the banks in layout.py. Each Include gets an equal share of
 its family's pool. If an area is too small the build reports the shortfall.
 At runtime Garden seed selects the starting site, offset and heading in each
 pool. Plant gap limits the offsets for minimum clearances of 10, 25 or 55 cm.
-Counts reveal a stable prefix. Oak clusters and roses follow the crown and
-rail geometry and stay fixed when the ground seed changes.
+Counts reveal a stable prefix. The oak canopy starts without flowers.
+Raising Oak clusters restores blossoms on the crown. They stay fixed
+when the ground seed changes. The bridge rails remain bare.
+
+River bellflowers use separate shoreline patches in planting.py. They grow at
+48% of the meadow stalk height. The scatter pass reserves all existing plants
+first, then checks the bank edges, authored exclusions, bridge approaches and
+low camera path. The river patches extend beyond the meadow Include areas.
+Set River bellflowers to zero to leave only the original meadow bells.
 
 For desktop review with a locally built player, run
 

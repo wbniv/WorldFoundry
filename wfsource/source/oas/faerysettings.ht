@@ -59,12 +59,14 @@
     int32 Lilypalette;               /* Minumum: 0 Maximum: 11 Default: 1 */
     int32 Oakclusters;               /* Minumum: 0 Maximum: 130 Default: 91 */
     int32 Spraypalette;               /* Minumum: 0 Maximum: 11 Default: 2 */
-    int32 Bridgeroses;               /* Minumum: 0 Maximum: 32 Default: 24 */
-    int32 Rosepalette;               /* Minumum: 0 Maximum: 11 Default: 4 */
+    int32 Riverbellflowers;               /* Minumum: 0 Maximum: 14 Default: 12 */
+    int32 Riverpalette;               /* Minumum: 0 Maximum: 11 Default: 2 */
 	int32 Timeofday;               /* Minumum: 0 Maximum: 4 Default: 0 */
 	int32 Showframerate;               /* Minumum: 0 Maximum: 1 Default: 1 */
 	int32 Maximumsurfaceheight;               /* Minumum: 0 Maximum: 4320 Default: 0 */
 	int32 Mipmapping;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Frustumculling;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Staticbatching;               /* Minumum: 0 Maximum: 1 Default: 1 */
 	int32 About;               /* Minumum: 0 Maximum: 0 Default: 0 */
 };
 /*============================================================================*/

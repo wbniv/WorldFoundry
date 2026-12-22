@@ -53,7 +53,7 @@ class Mesh:
 
 @dataclass
 class Scene:
-    sites: dict = field(default_factory=lambda: {"Spray": [], "Rose": []})
+    sites: dict = field(default_factory=lambda: {"Spray": []})
     poses: dict = field(default_factory=dict)
     models: dict = field(
         default_factory=dict
@@ -630,7 +630,6 @@ def brook(s, rng):
             limb(m, arch(a, y, 0.85), arch(b, y, 0.85), 0.078, 0.078, "wood")
             if j % 2 == 0:
                 limb(m, arch(a, y, 0), arch(a, y, 0.9), 0.134, 0.103, "stone")
-            s.sites["Rose"].append(arch(a, y - 0.15, 0.81))
         for z in (0, -0.84):
             m.poly(
                 [arch(a, 8, z), arch(b, 8, z), arch(b, 10, z), arch(a, 10, z)], "stone"
@@ -724,10 +723,8 @@ def brook(s, rng):
 def faery(t, i):
     """The local X axis points along the flight path. Pose zero is at rest."""
     m = Mesh()
-    dress = L.DRESSES[i]
-    wing = L.WINGS[i]
-    skin = "tan" if i in (1, 4) else "skin"
-    hair = ["brown", "umber", "straw", "umber", "brown", "rim"][i]
+    dress, wing, hair, style = L.RESIDENTS[i]
+    skin = "tan" if i == 1 else "skin"
     # Key five puts down the cup. In flight we interpolate keys one to four.
     pouring = i < 2 and t > 4.9
     fly = 0 if pouring else sin(t / 2)
@@ -773,9 +770,9 @@ def faery(t, i):
             base = (shoulder[0] - 0.125, v * 0.095, shoulder[2] - 0.11 * k)
 
             def pt(a):
-                length = (1.55 + 0.15 * (i % 3)) if not k else 1.14
+                length = (1.55 + 0.15 * (style % 3)) if not k else 1.14
                 spread = length * (1 - cos(a)) * 0.5
-                cross = sin(a) * (0.29 + 0.03 * i)
+                cross = sin(a) * (0.29 + 0.03 * style)
                 angle = 0.23 + 0.99 * fly + 0.45 * beat
                 return (
                     base[0] - spread * (0.91 - 0.5 * fly + 0.21 * k) - cross * 0.5,
@@ -808,17 +805,7 @@ def prop(i):
             jewel(m, (0, 0.14 * a, -0.134), 0.193, 0.15, 0.134, "ivory")
     if i == 3:
         block(m, 0, 0, -0.68, 0.065, 1.18, 0.75, "blush")
-    if i == 4:
-        for j in range(4):
-            jewel(
-                m,
-                ((j % 2 - 0.5) * 0.182, (j // 2 - 0.5) * 0.18, 0),
-                0.117,
-                0.117,
-                0.12,
-                "rose",
-            )
-    if i == 5:
+    if i == L.LANTERN_KEEPER:
         limb(m, (0, 0, 0), (0, 0, -0.28), 0.032, 0.026, "wood")
         prism(m, 0, 0, -0.74, 0.192, 0.45, 6, "+sun")
         for z in (-0.79, -0.305):
@@ -858,8 +845,9 @@ def prototype(name, variant=0):
                 "pink",
                 True,
             )
-    elif name == "Rose":
-        bloom(m, 0, 0, 0, 0.40, "pink", True)
+    elif name == "River":
+        m = prototype("Bell")
+        m.vertices = [tuple(c * 0.48 for c in v) for v in m.vertices]
     else:
         for i, u in enumerate([0] if name == "Meadow" else [-0.35, 0, 0.35]):
             z = 1.12 - 0.2 * i if name == "Meadow" else (0.68, 1.16, 0.84)[i]
@@ -878,14 +866,14 @@ def build(beds=None):
         house(s, i, *site)
     oak(s, rng)
     brook(s, rng)
-    for i in range(6):
+    for i in range(len(L.RESIDENTS)):
         poses(s, f"Faery{i}", lambda t: faery(t, i), (0, 0, 2), L.RESIDENT + i)
         s.models[f"Tool{i}"] = (prop(i), (0, 0, 2), L.TOOL + i)
     s.sites.update(planting.beds() if beds is None else beds)
     for name, _, count, _, _, base in planting.FAMILIES:
         variants = [prototype(name, j) for j in range(5 if name == "Spray" else 1)]
         sites = s.sites[name]
-        if name in ("Spray", "Rose"):
+        if name == "Spray":
             sites[:] = sites[::4] + sites[1::4] + sites[2::4] + sites[3::4]
         assert len(sites) == count
         for i, at in enumerate(sites):
