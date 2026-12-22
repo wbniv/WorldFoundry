@@ -116,6 +116,8 @@ static const char* kVS =
     "out vec3 v_caustic;\n"    // S2: world x, world y, world normal z
     "uniform mat4 u_eye_to_world;\n"
     "uniform vec3 u_absorb;\n"
+    "uniform int u_water_flags;\n"
+    "out vec3 v_water_eye;\n"
     "#endif\n"
     "void main()\n"
     "{\n"
@@ -179,19 +181,23 @@ static const char* kVS =
     "        if (decoded.z < 0.0) decoded.xy = (1.0 - abs(decoded.yx)) * sign(decoded.xy);\n"
     "        styleNormal = decoded;\n"
     "    }\n"
-    "    vec3 worldNormal = mat3(u_eye_to_world) * (mat3(u_mv) * styleNormal);\n"
-    "    float normalLength = length(worldNormal);\n"
-    "    v_caustic = vec3((u_eye_to_world * vec4(eye, 1.0)).xy,\n"
-    "                     normalLength > 0.0 ? worldNormal.z / normalLength : 0.0);\n"
-    // S1 replaces the linear fog: exp(-k d) per channel over the eye
-    // distance d. With k all zero it is the linear fog factor on every channel.
-    "    if (u_fog == 0) v_absorb = vec3(1.0);\n"
-    "    else if (u_absorb.r + u_absorb.g + u_absorb.b > 0.0) v_absorb = exp(-u_absorb * length(eye));\n"
-    "    else v_absorb = vec3(v_fog_factor);\n"
+    "    v_water_eye = eye;\n"
+    "    v_caustic = vec3(0.0);\n"
+    "    if (u_fog != 0) {\n"
+    "        vec3 n = u_lighting == 2 ? v_lit : transpose(inverse(mat3(u_mv))) * styleNormal;\n"
+    "        vec3 worldNormal = mat3(u_eye_to_world) * n;\n"
+    "        float normalLength = length(worldNormal);\n"
+    "        v_caustic = vec3((u_eye_to_world * vec4(eye, 1.0)).xy,\n"
+    "                         normalLength > 0.0 ? worldNormal.z / normalLength : 0.0);\n"
+    "    }\n"
+    "    v_absorb = vec3(1.0);\n"
+    "    if (u_fog != 0 && (u_water_flags & 1) == 0 && any(greaterThan(u_absorb,vec3(0.0))))\n"
+    "        v_absorb = exp(-u_absorb * length(eye));\n"
     "#endif\n"
     "}\n";
 
 static const char* kFS =
+#include "../underwater.inc"
     "#ifdef WF_WATERCOLOR\n"
     "in vec3 v_surface, v_eye;\n"
     "uniform vec4 u_watercolor;\n"
@@ -329,13 +335,14 @@ static const char* kFS =
     "#ifdef WF_STYLE\n"
     "in vec3 v_absorb;\n"
     "in vec3 v_caustic;\n"
+    "in vec3 v_water_eye;\n"
+    "uniform vec3 u_absorb;\n"
+    "uniform int u_water_flags;\n"
     "uniform int u_toon_bands;\n"
     "uniform vec3 u_caustic;\n"   // strength, radians per world unit, level time
     "#define WF_LIT style_lit\n"
-    "#define WF_FOG_FACTOR v_absorb\n"
     "#else\n"
     "#define WF_LIT diffuse\n"
-    "#define WF_FOG_FACTOR v_fog_factor\n"
     "#endif\n"
     "void main()\n"
     "{\n"
@@ -350,15 +357,8 @@ static const char* kFS =
     "        if (y > 0.0) style_lit *= clamp(floor(y * n + 0.5), 1.0, n) / (n * y);\n"
     "    }\n"
     // S2: a moving web of light on upward faces, from world x/y and level
-    // time, dimmed by the green absorption (S1) on the way to the eye.
-    "    if (u_fog != 0 && u_caustic.x > 0.0 && v_caustic.z > 0.0) {\n"
-    "        vec2 p = v_caustic.xy * u_caustic.y;\n"
-    "        float t = u_caustic.z;\n"
-    "        float s = sin(p.x + t) + sin(p.y * 1.31 - t * 0.83)\n"
-    "                + sin((p.x + p.y) * 0.71 + t * 1.13) + sin((p.x - p.y) * 0.87 - t * 0.61);\n"
-    "        float web = pow(max(0.0, 1.0 - abs(s) * 0.5), 6.0);\n"
-    "        style_lit += vec3(u_caustic.x * web * v_caustic.z * v_absorb.g);\n"
-    "    }\n"
+    // time. Apply distance once, after the surface and emission are composed.
+    "    if (u_fog != 0) style_lit += vec3(waterWeb(v_caustic,u_caustic));\n"
     "#endif\n"
     "    vec4 c = vec4(v_color * WF_LIT, 1.0);\n"
     "    if (WF_TEX_MODE != 0) {\n"
@@ -393,7 +393,13 @@ static const char* kFS =
     "        c.rgb += impasto(albedo) * is_white;\n"
     "#endif\n"
     "    }\n"
-    "    if (u_fog != 0) c.rgb = mix(u_fog_color, c.rgb, WF_FOG_FACTOR);\n"
+    "#ifdef WF_STYLE\n"
+    "    bool underwater = u_fog != 0 && any(greaterThan(u_absorb, vec3(0.0)));\n"
+    "    bool fog = waterFog(u_water_flags,underwater);\n"
+    "    if (u_fog != 0 && fog && !underwater) c.rgb = mix(u_fog_color,c.rgb,v_fog_factor);\n"
+    "#else\n"
+    "    if (u_fog != 0) c.rgb = mix(u_fog_color, c.rgb, v_fog_factor);\n"
+    "#endif\n"
     "    c.a = v_opacity;\n"
     "\n"
     "#ifdef WF_SCENE\n"
@@ -442,6 +448,18 @@ static const char* kFS =
     "            c.rgb = watercolor(c.rgb, v_surface, v_eye, gl_FragCoord.xy, u_watercolor);\n"
     "#else\n"
     "        c.rgb = sqrt(watercolor(c.rgb*c.rgb, v_surface, v_eye, gl_FragCoord.xy, u_watercolor));\n"
+    "#endif\n"
+    "    }\n"
+    "#endif\n"
+    "#ifdef WF_STYLE\n"
+    "    if (underwater) {\n"
+    "        vec3 T = waterTransmission(u_water_flags,u_absorb,v_water_eye,v_absorb,v_fog_factor);\n"
+    "        vec3 haze = u_fog_color * u_fog_color;\n"
+    "#ifdef WF_SCENE\n"
+    "        source.rgb *= T;\n"
+    "        c.rgb = mix(haze,c.rgb,T);\n"
+    "#else\n"
+    "        c.rgb = sqrt(mix(haze,c.rgb*c.rgb,T));\n"
     "#endif\n"
     "    }\n"
     "#endif\n"
@@ -754,7 +772,7 @@ public:
         Flush();
         _style = style;
         if (active == _styleActive && !changed) return;
-        if (changed && _sceneProgram) {
+        if ((changed || active != _styleActive) && _sceneProgram) {
             glDeleteProgram(_sceneProgram);
             _sceneProgram = 0;
         }
@@ -794,13 +812,18 @@ public:
     void BeginLighting(const RBLighting& fx) override
     {
         Flush();
-        if (_customProgram || _styleActive || _scene.failed || !fx.levels) return;
+        if (_customProgram || _style.toonBands > 0 || _scene.failed || !fx.levels) return;
         if (!fx.debug && !fx.baked && !fx.intensity && !fx.light[3] && !fx.power &&
             !fx.fixtureCount && fx.exposure == 1.f) return;
         wflifetime::Scope scope(wflifetime::Persistent);
         if (!_sceneProgram) {
-            const std::string defines = WatercolorDefine() + "#define WF_SCENE 1\n";
+            const std::string defines = WatercolorDefine() + (_styleActive ? "#define WF_STYLE 1\n" : "") + "#define WF_SCENE 1\n";
             _sceneProgram = SceneLighting::link((defines+kVS).c_str(),(defines+kFS).c_str());
+            if (!_sceneProgram && _styleActive) {
+                fprintf(stderr, "Scene lighting with water failed, retrying dry scene lighting\n");
+                const std::string dry = WatercolorDefine() + "#define WF_SCENE 1\n";
+                _sceneProgram = SceneLighting::link((dry+kVS).c_str(),(dry+kFS).c_str());
+            }
             if (!_sceneProgram) { _scene.failed=true; return; }
             _sceneUniforms = FetchUniformLocations(_sceneProgram);
             auto loc=[&](const char* name){return glGetUniformLocation(_sceneProgram,name);};
@@ -1650,7 +1673,7 @@ private:
         GLint indexed=-1, indexPalette=-1;
         GLint lighting=-1, compact=-1, ambient=-1, hemisphere=-1, watercolor=-1, lightDir=-1, lightColor=-1;
         GLint fog=-1, fogColor=-1, fogStart=-1, fogEnd=-1;
-        GLint eyeToWorld=-1, absorb=-1, toonBands=-1, caustic=-1;   // WF_STYLE only
+        GLint eyeToWorld=-1, waterFlags=-1, absorb=-1, toonBands=-1, caustic=-1;   // WF_STYLE only
     };
     SceneLighting _scene;
     GLuint _sceneProgram = 0;
@@ -1772,6 +1795,7 @@ private:
         uniforms.fogStart   = glGetUniformLocation(program, "u_fog_start");
         uniforms.fogEnd     = glGetUniformLocation(program, "u_fog_end");
         uniforms.eyeToWorld = glGetUniformLocation(program, "u_eye_to_world");
+        uniforms.waterFlags = glGetUniformLocation(program, "u_water_flags");
         uniforms.absorb     = glGetUniformLocation(program, "u_absorb");
         uniforms.toonBands  = glGetUniformLocation(program, "u_toon_bands");
         uniforms.caustic    = glGetUniformLocation(program, "u_caustic");
@@ -2035,17 +2059,18 @@ private:
         glUniform4f(uniforms.hemisphere, _textView[8], _textView[9], _textView[10], fill);
         glUniform3fv(uniforms.lightDir,   RB_MAX_LIGHTS, &_lightDir[0][0]);
         glUniform3fv(uniforms.lightColor, RB_MAX_LIGHTS, &_lightColor[0][0]);
-        glUniform1i(uniforms.fog, _fogEnabled ? 1 : 0);
+        glUniform1i(uniforms.fog, _fogEnabled && !_mattePass ? 1 : 0);
         glUniform3fv(uniforms.fogColor, 1, _fogColor);
         glUniform1f(uniforms.fogStart, _fogStart);
         glUniform1f(uniforms.fogEnd,   _fogEnd);
         if (_styleActive)
         {
             glUniformMatrix4fv(uniforms.eyeToWorld, 1, GL_FALSE, _style.eyeToWorld);
+            glUniform1i(uniforms.waterFlags, _style.waterFlags);
             glUniform3fv(uniforms.absorb, 1, _style.absorb);
             glUniform1i(uniforms.toonBands, _style.toonBands);
             const float cell = _style.causticScale > 0.0f ? _style.causticScale : 1.0f;
-            glUniform3f(uniforms.caustic, _style.causticStrength,
+            glUniform3f(uniforms.caustic, _shader.code != wfshader::EMIS && _style.causticScale > 0 ? _style.causticStrength : 0.f,
                         6.28318530718f / cell, _style.time);
         }
 

@@ -19,6 +19,16 @@
     int32 Rocks;               /* Minumum: 1 Maximum: 5 Default: 3 */
     int32 Colonies;               /* Minumum: 0 Maximum: 2 Default: 1 */
     int32 Seed;               /* Minumum: 0 Maximum: 16777215 Default: 0 */
+    int32 Waterquality;               /* Minumum: 0 Maximum: 3 Default: 1 */
+    int32 Absorption;               /* Minumum: 0 Maximum: 500 Default: 100 */
+    int32 Caustics;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Webstrength;               /* Minumum: 0 Maximum: 100 Default: 22 */
+    int32 Cellsize;               /* Minumum: 0 Maximum: 18 Default: 8 */
+    int32 Animatelight;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Diagnosticoverride;               /* Minumum: 0 Maximum: 1 Default: 0 */
+    int32 Linearfog;               /* Minumum: 0 Maximum: 1 Default: 0 */
+    int32 Testabsorption;               /* Minumum: 0 Maximum: 1 Default: 0 */
+    int32 Testcaustics;               /* Minumum: 0 Maximum: 1 Default: 0 */
 	int32 Showframerate;               /* Minumum: 0 Maximum: 1 Default: 1 */
 	int32 Maximumsurfaceheight;               /* Minumum: 0 Maximum: 4320 Default: 0 */
 	int32 Mipmapping;               /* Minumum: 0 Maximum: 1 Default: 1 */

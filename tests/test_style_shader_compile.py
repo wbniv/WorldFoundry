@@ -1,5 +1,6 @@
 """Compile and link every built-in desktop GL style variant on a real driver."""
 import ast
+import json
 import os
 import re
 import subprocess
@@ -16,8 +17,9 @@ def _shader(name, source):
     if '#include "../watercolor.inc"' in body:
         shared = (BACKEND.parent.parent / "watercolor.inc").read_text().split('R"WC(')[1].split(')WC"')[0]
         # Expand the adjacent C++ raw string just as the backend does.
-        import json
         body = body.replace('#include "../watercolor.inc"', json.dumps(shared))
+    shared = (BACKEND.parent.parent / "underwater.inc").read_text().split('R"UW(')[1].split(')UW"')[0]
+    body = body.replace('#include "../underwater.inc"', json.dumps(shared))
     # Shader literals occupy their own C++ lines; ignore surrounding comments.
     return "".join(ast.literal_eval(m.group(1)) for line in body.splitlines()
                    if (m := re.match(r'^\s*("(?:[^"\\]|\\.)*")', line)))
@@ -92,10 +94,23 @@ int main(int argc, char** argv) {
         glReadPixels(8,8,1,1,GL_RGBA,GL_UNSIGNED_BYTE,rgba);
         // Absorption is evaluated at vertices then interpolated: vertices have
         // differing eye distances, so the centre is not exp(-k * 0.5).
-        if (!(rgba[0] > 0 && rgba[0] < 60 && rgba[1] > 200 && rgba[1] < 250 && rgba[2] > 245)) {
+        if (!(rgba[0] >= 70 && rgba[0] <= 74 && rgba[1] >= 237 && rgba[1] <= 241 && rgba[2] > 245)) {
             std::cerr << "absorption pixel " << int(rgba[0]) << ',' << int(rgba[1]) << ',' << int(rgba[2]); return 8;
         }
+        // Fine evaluates distance at pixel centre (1/16,1/16,-1/2).
+        // White through black haze resolves to 255*sqrt(exp(-k*d)).
+        auto waterPixel = [&](int flags, int expected) {
+            glUniform1i(glGetUniformLocation(p,"u_water_flags"),flags);
+            glDrawArrays(GL_TRIANGLES,0,3);
+            glReadPixels(8,8,1,1,GL_RGBA,GL_UNSIGNED_BYTE,rgba);
+            return int(rgba[0]) >= expected-2 && int(rgba[0]) <= expected+2;
+        };
+        if (!waterPixel(1,153)) return 16;
+        glUniform1f(glGetUniformLocation(p,"u_fog_end"),0.25f);
+        if (!waterPixel(5,0) || !waterPixel(3,153)) return 17;
         glUniform3f(glGetUniformLocation(p,"u_absorb"),0,0,0);
+        if (!waterPixel(0,0) || !waterPixel(2,255)) return 18;
+        // Keep fog suppressed for the isolated web check below.
         glUniform1i(glGetUniformLocation(p,"u_fog"),0);
         glUniform1i(glGetUniformLocation(p,"u_lighting"),1);
         glUniform3f(glGetUniformLocation(p,"u_ambient"),0.4f,0.4f,0.4f);

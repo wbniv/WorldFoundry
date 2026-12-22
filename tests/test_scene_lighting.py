@@ -130,7 +130,8 @@ int main() {
     subprocess.run([exe], check=True, timeout=30, cwd=tmp_path)
 
 
-def test_webgl_lighting_restore():
+@pytest.mark.parametrize("wet", [False, True])
+def test_webgl_lighting_restore(wet):
     import re
     import shutil
     from test_style_shader_compile import _shader
@@ -155,6 +156,9 @@ def test_webgl_lighting_restore():
             )
         ],
     ]
+    if wet:
+        programs[0] = [src.replace("#define WF_SCENE 1", "#define WF_SCENE 1\n#define WF_STYLE 1")
+                       for src in programs[0]]
     with playwright.sync_playwright() as runner:
         browser = runner.chromium.launch(
             executable_path=chrome,
@@ -195,7 +199,7 @@ def test_webgl_lighting_restore():
             g.bindTexture(g.TEXTURE_2D,null);
             g.useProgram(scene);
             const loc=n=>g.getUniformLocation(scene,'u_'+n);
-            for(const name of ['mvp','mv','view'])
+            for(const name of ['mvp','mv','view','eye_to_world'])
               g.uniformMatrix4fv(loc(name),false,[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]);
             const a=g.createBuffer();
             g.bindBuffer(g.ARRAY_BUFFER,a);
@@ -217,6 +221,18 @@ def test_webgl_lighting_restore():
             const before=sampleWash(0), painted=sampleWash(1), after=sampleWash(0);
             if(before.join()!==after.join() || painted.join()===before.join() ||
                 painted[3]!==before[3]) throw Error('wash, alpha or reset mismatch');
+            if(loc('water_flags')!==null){
+              // Wet scene pipeline, including after context restoration.
+              g.uniform1i(loc('fog'),1);
+              g.uniform1f(loc('fog_end'),10);
+              g.uniform1i(loc('water_flags'),3);
+              g.uniform3f(loc('absorb'),10,0,0);
+              const wet=sampleWash(0);
+              if(wet[0]>=before[0] || wet[1]!==before[1] || wet[3]!==before[3])
+                throw Error('water transmission or alpha mismatch');
+              g.uniform3f(loc('absorb'),0,0,0);
+              if(sampleWash(0).join()!==before.join()) throw Error('clear mismatch');
+            }
             g.uniform4f(loc('effect'),1,0,0,0);
             g.drawArrays(g.TRIANGLES,0,3);
             g.disable(g.SCISSOR_TEST);

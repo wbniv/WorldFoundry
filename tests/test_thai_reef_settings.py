@@ -26,7 +26,8 @@ def test_settings_object_declares_the_four_fields():
     assert re.search(r'TYPEENTRYINT32\(Rocks,,1,5,3,', oas)               # D6: 1-5, default 3
     assert re.search(r'TYPEENTRYINT32\(Colonies,,0,2,1,"Sparse\|Normal\|Dense"', oas)
     assert re.search(r'TYPEENTRYINT32\(Seed,,0,16777215,0,', oas)         # 24 bits: Forth cells are floats
-    assert oas.count('SHOW_AS_LIVE') == 4
+    assert '@include underwater.inc' in oas and '@include water_diagnostics.inc' in oas
+    assert 'TYPEENTRYINT32(Water quality,,0,3,1,' in oas
 
 
 @pytest.mark.parametrize('level', LEVELS)
@@ -34,7 +35,7 @@ def test_each_style_carries_one_reef_settings_actor(level):
     folder = ROOT / 'wflevels' / level
     standalone = (ROOT / 'wflevels' / f'{level}-standalone.iff').read_bytes()
     assert b'RPRP' not in standalone
-    for key in FIELDS:
+    for key in (*FIELDS, 'Water quality', 'Absorption', 'Web strength', 'Test caustics'):
         assert key.encode() in standalone, key
     actor_map = json.loads((folder / 'actor-map.json').read_text())
     assert actor_map['indices'] == actor_map['actors']

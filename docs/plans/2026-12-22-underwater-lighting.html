@@ -22,11 +22,13 @@
 #risks tbody th{width:17%}#risks td{width:41.5%}
 @media(max-width:700px){.picks{grid-template-columns:1fr 1fr}.picks label,.sliders label{min-width:0}.sliders{grid-template-columns:1fr}.playback{grid-template-columns:1fr 1fr}.playback #resetView{grid-column:1/-1}.playback output{grid-column:1/-1}.deck{padding:14px;font-size:14px}.deck select{padding:6px 3px}.overlay{inset:7px 8px auto}}
 </style></head><body>
-<header><div><small>World Foundry &nbsp; / &nbsp; Renderer proposal &nbsp; / &nbsp; 22 December 2026</small>
+<header><div><small>World Foundry &nbsp; / &nbsp; Implementation and review &nbsp; / &nbsp; 22 December 2026</small>
 <h1>Underwater lighting</h1>
 <p>Let the same moving light cross the sand and a fish’s back. Give the fish smooth Phong shading or a crisp cel shadow. Let distance through the water change both colours.</p>
-<nav><a href="#mockup">3D mockup</a><a href="#sea-stars-settings">Sea Stars settings</a><a href="#presets">Presets</a><a href="#baseline">Baselines</a><a href="#controls">Controls</a><a href="#risks">Risks</a><a href="#scenes">Current scenes</a><a href="#path">Light path</a><a href="#distance">Distance study</a><a href="#build">Implementation</a><a href="#tests">Acceptance</a></nav></div></header>
+<nav><a href="#captures">Engine captures</a><a href="#mockup">3D mockup</a><a href="#sea-stars-settings">Sea Stars settings</a><a href="#presets">Presets</a><a href="#baseline">Baselines</a><a href="#controls">Controls</a><a href="#risks">Risks</a><a href="#scenes">Current scenes</a><a href="#path">Light path</a><a href="#distance">Distance study</a><a href="#build">Implementation</a><a href="#tests">Acceptance</a></nav></div></header>
 <main>
+<aside><b>Desktop verification · 22 December</b><p>Sea Stars at seed 7, 960 × 540, frame 20. Balanced resolved to 100% absorption, 22% web strength and 5 world units. Fine at 500% and 4.5 units selected pixel distance. Phong recorded one draw per frame on the rocks. Diagnostic clear reported all three effects off. Thai Reef starts on Light with absorption only. Anime keeps its three bands and zero camera coefficients.</p>
+<p>These are functional checks. Chrome SwiftShader passed the combined water and scene-lighting check across context restoration. Performance windows, hardware WebGL, Apple compilation, device controls, combined lighting review and cel integration remain open. The mockups below illustrate the design.</p></aside>
 <section id="mockup"><small>Design lab &nbsp; / &nbsp; Interactive 3D mockup</small>
 <h2>Try the water on the reef</h2>
 <p><a href="#sea-stars-settings">See how these controls map to Sea Stars Level Settings</a></p>
@@ -46,7 +48,7 @@
 <label>Cel lighting<select id="order"><option value="0">Before ramp</option><option value="1">After ramp</option></select></label>
 </div>
 <div class="sliders">
-<label>Absorption <output id="densityOut"></output><input type="range" id="density" min="0" max="500" value="200" step="5"></label>
+<label>Absorption <output id="densityOut"></output><input type="range" id="density" min="0" max="500" value="200" step="1"></label>
 <label>Fish turn <output id="turnOut"></output><input type="range" id="turn" min="-55" max="55" value="-18"></label>
 <label>Web strength <output id="powerOut"></output><input type="range" id="power" min="0" max="100" value="60"></label>
 <label>Cell size <output id="scaleOut"></output><input type="range" id="scale" min="1" max="10" value="2.5" step=".5"></label>
@@ -74,18 +76,18 @@
 
 <section id="sea-stars-settings"><small>First level &nbsp; / &nbsp; Sea Stars</small>
 <h2>Put the shader controls in Level Settings</h2>
-<p><b>Sea Stars will expose every shader control from the mockup as a live, per-level setting.</b> Use the existing <a href="../../wfsource/source/oas/seastarssettings.oas">SeaStarsSettings</a> owner in both the Aquarium app and screensaver. Put the sliders on an <b>Underwater lighting</b> page reachable from the TV and phone forms. Players can tune the water while watching the tank, without a rebuild, console or developer overlay.</p>
+<p><b>Sea Stars exposes live water controls and Flat or Phong on the rigid rocks. Cel controls await the separate ramp shader.</b> Use the existing <a href="../../wfsource/source/oas/seastarssettings.oas">SeaStarsSettings</a> owner in both the Aquarium app and screensaver. Put the sliders on an <b>Underwater lighting</b> page reachable from the TV and phone forms. Players can tune the water while watching the tank, without a rebuild, console or developer overlay.</p>
 <div class="scroll"><table><thead><tr><th>Live setting</th><th>Control and range</th><th>Starting value</th><th>What changes on screen</th></tr></thead><tbody>
 <tr><th>Water quality</th><td>Off · Light · Balanced · Fine</td><td>Balanced</td><td>Choose the distance calculation and whether projected light is available. The effective settings follow the preset table above.</td></tr>
-<tr><th>Absorption</th><td>Slider, 0–500% in steps of 5%</td><td>100%</td><td>Scale all three authored coefficients together. At 100% use the camera values. At 0% remove absorption and restore ordinary fog in normal play. Keep the independent fog override for measurements.</td></tr>
+<tr><th>Absorption</th><td>Slider, 0–500% in steps of 1%</td><td>100%</td><td>Scale all three authored coefficients together. At 100% use the camera values. At 0% remove absorption and restore ordinary fog in normal play. Keep the independent fog override for measurements.</td></tr>
 <tr><th>Caustics</th><td>Checkbox</td><td>On</td><td>Reuse the existing Caustics field for the mockup’s Project caustics switch. Show it once. Turning it off keeps the strength, spacing and animation choices.</td></tr>
 <tr><th>Web strength</th><td>Slider, 0–100% in steps of 1%</td><td>22%</td><td>Set the projected light contribution directly. The starting value resolves to 0.22. A value of zero adds no light.</td></tr>
 <tr><th>Cell size</th><td>Slider, 1–10 world units in steps of 0.5</td><td>5 units</td><td>Change the spacing of the light pattern in world space. Display the actual distance, including half units.</td></tr>
 <tr><th>Animate light</th><td>Checkbox</td><td>On</td><td>Pause only the web at the current phase. Resume from that phase without a jump. Animals and camera keep moving.</td></tr>
-<tr><th>Surface</th><td>Flat · Phong · Cel</td><td>Flat</td><td>Use the chosen response on supported lit receivers. Start with Flat and Phong on rigid geometry with verified normals. Add Cel when the per-material ramp is implemented. Leave prelit art and unsupported meshes intact.</td></tr>
-<tr><th>Cel lighting</th><td>Before ramp · After ramp</td><td>Before ramp</td><td>Choose when to add projected light relative to the three-band ramp. Enable once Cel and the web are active. Both placements must work in the same build for review.</td></tr>
+<tr><th>Surface</th><td>Flat · Phong · Cel (planned)</td><td>Flat</td><td>Use the chosen response on supported lit receivers. Start with Flat and Phong on rigid geometry with verified normals. Add Cel when the per-material ramp is implemented. Leave prelit art and unsupported meshes intact.</td></tr>
+<tr><th>Cel lighting (planned)</th><td>Before ramp · After ramp</td><td>Before ramp</td><td>Choose when to add projected light relative to the three-band ramp. Enable once Cel and the web are active. Both placements must work in the same build for review.</td></tr>
 </tbody></table></div>
-<p><b>Starting values.</b> Match the existing Sea Stars water coefficients, strength and scale. Balanced is the proposed first preset. The mockup opens at exaggerated values for visibility. Use <b>Sea Stars values</b> above to compare. Keep artist-authored baselines immutable and recompute effective values from each edit. Off retains the saved sliders. Light suspends caustics. Explain unavailable controls in the form and restore their prior values when enabled again.</p>
+<p><b>Starting values.</b> Match the existing Sea Stars water coefficients, strength and scale. Balanced is the first preset. The mockup opens at exaggerated values for visibility. Use <b>Sea Stars values</b> above to compare. Keep artist-authored baselines immutable and recompute effective values from each edit. Off retains the saved sliders. Light suspends caustics. Explain unavailable controls in the form and restore their prior values when enabled again.</p>
 <p><b>Scope.</b> The comparison divider, view picker and fish turn position the browser demonstration. Sea Stars has no boxfish. The distance-study slider moves a hypothetical patch. These are presentation controls. Use the level’s own camera and residents to judge the shader. Keep the <a href="#controls">independent diagnostic switches</a> separate so clearing an override restores the player’s choices.</p>
 <h3>Implementation and acceptance</h3>
 <ol>
@@ -95,6 +97,15 @@
 <li>On Cast1 and Cast2, check held and released directional input, phone edits, focus and scrolling. Save matched captures and effective settings for each comparison. Include the shader page in the first Sea Stars review. Defer only the choices that require the future cel implementation.</li>
 </ol>
 </section>
+<section id="captures"><small>Engine captures &nbsp; / &nbsp; Desktop GL</small><h2>What the renderer draws</h2>
+<p>Frame 20 at 960 × 540, seed 7. The diagnostic views isolate settings. The Fine view exaggerates absorption for inspection. These are separate launches with a moving scene. Ignore the development FPS overlay for performance comparisons.</p><div class="gallery">
+<figure><a href="2026-12-22-underwater-lighting/engine-clear.png"><img loading="lazy" src="2026-12-22-underwater-lighting/engine-clear.png" alt="Sea Stars · Clear"></a><figcaption><b>Sea Stars · Clear</b> Diagnostic override with all three switches off.</figcaption></figure>
+<figure><a href="2026-12-22-underwater-lighting/engine-web.png"><img loading="lazy" src="2026-12-22-underwater-lighting/engine-web.png" alt="Sea Stars · Web only"></a><figcaption><b>Sea Stars · Web only</b> Frozen pattern at 100% strength. Fog and absorption are both off.</figcaption></figure>
+<figure><a href="2026-12-22-underwater-lighting/engine-default.png"><img loading="lazy" src="2026-12-22-underwater-lighting/engine-default.png" alt="Sea Stars · Balanced"></a><figcaption><b>Sea Stars · Balanced</b> Default Flat rocks, 100% absorption and 22% web strength.</figcaption></figure>
+<figure><a href="2026-12-22-underwater-lighting/engine-test.png"><img loading="lazy" src="2026-12-22-underwater-lighting/engine-test.png" alt="Sea Stars · Fine"></a><figcaption><b>Sea Stars · Fine</b> Phong rocks, 500% absorption, 4.5-unit cells and 22% web strength.</figcaption></figure>
+<figure><a href="2026-12-22-underwater-lighting/engine-reef.png"><img loading="lazy" src="2026-12-22-underwater-lighting/engine-reef.png" alt="Thai Reef · Light"></a><figcaption><b>Thai Reef · Light</b> Random layout 1 with seed 7. Vertex absorption and no projected light.</figcaption></figure>
+<figure><a href="2026-12-22-underwater-lighting/engine-anime.png"><img loading="lazy" src="2026-12-22-underwater-lighting/engine-anime.png" alt="Thai Reef Anime"></a><figcaption><b>Thai Reef Anime</b> The same layout selection and seed. Ordinary fog and the existing three bands.</figcaption></figure>
+</div></section>
 <section id="scenes"><small>01 &nbsp; / &nbsp; Starting point</small><h2>Start with Sea Stars</h2>
 <p>Sea Stars already exercises both effects. Use its sand to check where the light lands and its climbing stars to check how a moving surface catches it. Then compare the two Thai Reefs. The first milestone can run before the new cel shader exists.</p>
 <div class="gallery">
@@ -103,7 +114,7 @@
 <figure><a href="2026-12-22-cel-and-watercolor/reef-three.png"><img src="2026-12-22-cel-and-watercolor/reef-three.png" alt="Thai Reef Anime with the current three camera bands"></a><figcaption><strong>Thai Reef Anime</strong>Three camera-wide toon bands. Both water effects are off. Use the turning boxfish to judge the future per-material ramp.</figcaption></figure>
 </div>
 <p>These are archived engine captures. Select one for full size. The settings come from the exported camera records at <code>12f093c51</code>. Of the <a href="../../wflevels/aquarium-menu.manifest">14 Aquarium entries</a>, only the first two above enable either effect. The other 11 entries outside this gallery have all three effects off. Keep them as controls. Recheck the packaged menu and screensaver levels after rebuilding.</p>
-<aside><b>Proposal for review.</b> Keep the existing camera authoring fields. Separate the water, surface shading and scene lighting decisions. No new camera type, global mailbox, texture map or full-screen pass is needed for the first trial. This plan requires separate engine approval before implementation.</aside>
+<aside><b>Shader branch.</b> Water uses the existing camera authoring fields. The <a href="../../wfsource/source/game/underwater.hp">settings resolver</a> reapplies the original coefficients on every edit. The <a href="../../wfsource/source/gfx/underwater.inc">shared fragment code</a> handles web projection and return transmission. The scene lighting veto remains for camera-wide toon bands.</aside>
 </section>
 <section id="path"><small>02 &nbsp; / &nbsp; Rendering order</small><h2>Light reaches the fish before it reaches the eye</h2>
 <figure class="plate scroll">
@@ -177,8 +188,8 @@
 <p><b>Separate the changes.</b> Compare the ownership refactor with the old equations first. Require identical dry captures and investigate any wet difference before changing the math. Then test the normal correction, attenuation order and strength retune one at a time. Use temporary live diagnostic switches in one build for independent trials. Remove comparison-only alternatives after choosing the result.</p>
 </section>
 <section id="controls"><small>06 &nbsp; / &nbsp; Live controls</small><h2>Clear water is the cost baseline</h2>
-<p>Give the diagnostic level four independent live switches. <b>Diagnostic override</b> starts off and restores the authored look when cleared. While enabled, <b>Linear fog</b>, <b>Absorption</b> and <b>Caustics</b> each have their own checkbox. All three start off. Clearing one never enables another. Keep the normal settings and saved defaults untouched.</p>
-<aside><b>Decouple the fog flag first.</b> Both backends currently gate the web and transmission on fog. Use a separate eligibility flag for world surfaces so the matte, overlays and HUD stay excluded. Resolve the three controls independently for eligible draws. Prove that the caustics-only view moves with fog and absorption off.</aside>
+<p>Give the diagnostic level four independent live switches. <b>Diagnostic override</b> starts off and restores the authored look when cleared. While enabled, <b>Linear fog</b>, <b>Test absorption</b> and <b>Test caustics</b> each have their own checkbox. All three start off. Clearing one never enables another. Keep the normal settings and saved defaults untouched.</p>
+<aside><b>World eligibility and fog.</b> The renderer’s world fog-enable state identifies eligible geometry. Water flags select linear fog independently of absorption and projection within those draws. Diagnostic override keeps the same program active across the control matrix. The clear comparison measures incremental work within that program. Use a separate dry build to measure the cost of retaining the program itself.</aside>
 <div class="scroll"><table><thead><tr><th>State</th><th>Linear fog</th><th>Absorption</th><th>Caustics</th><th>Question answered</th></tr></thead><tbody>
 <tr><th>Clear</th><td>Off</td><td>Off</td><td>Off</td><td>What does this same scene cost with no distance or projected light effect?</td></tr>
 <tr><th>Fog</th><td>On</td><td>Off</td><td>Off</td><td>How much does ordinary fog cost over Clear?</td></tr>

@@ -69,6 +69,9 @@ RenderCamera::SetStyleShading(const RBStyleShading& style)
 {
 	assert(!_renderInProgress);			// cannot update while rendering
 	_style = style;
+    _authoredWater = style;
+    _freezeWeb = false;
+    _lastStyleTime = 0;
 }
 
 //============================================================================

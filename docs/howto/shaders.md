@@ -323,7 +323,18 @@ In [Under the Beech](../../wflevels/gnome_cuckoo_village/generate.py), choose **
 
 The [shared forward shader](../../wfsource/source/gfx/watercolor.inc) works in linear light after local illumination. The ordinary pass uses the same square and square-root transfer as scene lighting. Alpha and the separate bloom source remain untouched. The wash adds no render targets. Its procedural pigment uses model coordinates, so a bending mesh can shift through the grain. Edge pigment follows face angle. There is no depth outline, custom edge map or fluid simulation.
 
-The renderer selects the camera before choosing lighting targets. WATERCOLOR can run with scene lighting. Water absorption, caustics and toon bands still select a separate path that skips scene lighting. Keep these off for the [lantern comparison](../plans/2026-12-22-cel-and-watercolor.md#watercolor).
+The renderer selects the camera before choosing lighting targets. WATERCOLOR and underwater lighting can run with scene lights. Camera-wide toon bands still bypass scene lighting. Keep water and bands off for the [lantern comparison](../plans/2026-12-22-cel-and-watercolor.md#watercolor).
+
+#### Underwater lighting
+
+Set the camera’s WaterAbsorbR, WaterAbsorbG and WaterAbsorbB per world unit. Choose a fog colour for the distant water. CausticScale is a positive cell size in world units and CausticStrength adds light to upward-facing surfaces. Keep all coefficients nonnegative. On cameras without live overrides these values drive the effect directly.
+
+For live controls, follow [Sea Stars](../../wfsource/source/oas/seastarssettings.oas). Include the shared underwater fields and diagnostics in the level settings schema. Use [ApplyUnderwater](../../wfsource/source/game/underwater.hp) on first update and on edits. It takes the absorption coefficients from the original camera each time. Live web strength and cell size are absolute, so choose defaults that match the intended scene. Rebuild the schema, level, Dream variant and phone capabilities together.
+
+* Off uses ordinary fog. Light computes transmission at vertices. Balanced adds the web. Fine computes transmission per pixel. Zero absorption restores ordinary fog in normal play.
+* Sea Stars starts on Balanced. Its Surface switch applies Phong to the rigid rocks. The moving stars retain their existing shading. Thai Reef starts on Light. Anime shares those controls and has zero authored absorption, so multiplying its coefficients still gives zero.
+* Enable Diagnostic override for independent Linear fog, Test absorption and Test caustics switches. All three start off. Animate light freezes only the projected pattern. Use a fixed seed, camera and population for comparisons. Check the effective values in the engine’s `water-profile` log with `--frame-profile`.
+* [Shared shader math](../../wfsource/source/gfx/underwater.inc) projects the pattern in world space and applies transmission once in linear light. Emissive materials skip web reception. A combined scene program failure falls back to dry scene lighting. See the [test matrix](../plans/2026-12-22-underwater-lighting.html#controls).
 
 [Compare the captured views](shaders/watercolor/index.html) or reproduce them on a desktop GL display with a Debug build.
 

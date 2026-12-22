@@ -20,6 +20,8 @@ TOKEN = re.compile(r"[A-Za-z_]\w*|\d+\.\d*|\.\d+|\d+|\S")
 def kmsl():
     shared = (BACKEND.parent.parent / "watercolor.inc").read_text().split('R"WC(')[1].split(')WC"')[0]
     source = BACKEND.read_text().replace(')MSL"\n#include "../watercolor.inc"\nR"MSL(', shared)
+    shared = (BACKEND.parent.parent / "underwater.inc").read_text().split('R"UW(')[1].split(')UW"')[0]
+    source = source.replace(')MSL"\n#include "../underwater.inc"\nR"MSL(', shared)
     return source.split('R"MSL(', 1)[1].split(')MSL"', 1)[0]
 
 
@@ -152,6 +154,12 @@ def test_compile_material_variants_with_apple_toolchain(tmp_path):
     shader = tmp_path / "paint.metal"
     shader.write_text(kmsl())
     for sdk in ("macosx", "iphoneos"):
+        subprocess.run(
+            ["xcrun", "--sdk", sdk, "metal", "-c", "-DWF_STYLE=1", "-DWF_SCENE=1",
+             "-DWF_PHONG=1", "-DWF_WATERCOLOR=1", "-DWF_INDEXED_PALETTE=1",
+             str(shader), "-o", str(tmp_path / f"{sdk}-water-scene.air")],
+            check=True, timeout=60,
+        )
         for variant in ("WF_IMPASTO", "WF_SKYI", "WF_STYLE", "WF_SCENE"):
             defines = [] if variant == "WF_STYLE" else ["-DWF_PAINT=1"]
             if variant == "WF_SCENE":

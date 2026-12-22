@@ -135,6 +135,9 @@ static inline void ReleaseTexHandle(RBTextureHandle h)
 static constexpr const char* kMSL = R"MSL(
 #include <metal_stdlib>
 using namespace metal;
+)MSL"
+#include "../underwater.inc"
+R"MSL(
 #ifdef WF_WATERCOLOR
 )MSL"
 #include "../watercolor.inc"
@@ -173,6 +176,7 @@ struct VertexOut {
 #ifdef WF_STYLE
     float3 absorb;
     float3 caustic;
+    float3 waterEye;
 #endif
 };
 
@@ -257,13 +261,17 @@ vertex VertexOut wf_vs(VertexIn v                  [[stage_in]],
     }
 #ifdef WF_STYLE
     float3 eye = (u.mv * float4(v.pos, 1.0)).xyz;
-    float3 world_normal = (u.eye_to_world * (u.mv * float4(v.normal, 0.0))).xyz;
+    o.waterEye = eye;
+    float3 a = u.mv[0].xyz, b = u.mv[1].xyz, c = u.mv[2].xyz;
+    float3x3 normalMatrix = float3x3(cross(b,c),cross(c,a),cross(a,b));
+    float3 n = u.lighting == 2 ? o.lit : (normalMatrix * v.normal) * sign(dot(a,normalMatrix[0]));
+    float3 world_normal = (u.eye_to_world * float4(n, 0.0)).xyz;
     float normal_length = length(world_normal);
     o.caustic = float3((u.eye_to_world * float4(eye, 1.0)).xy,
-                        normal_length > 0.0 ? world_normal.z / normal_length : 0.0);
-    o.absorb = u.fog == 0 ? float3(1.0) :
-        (u.style_absorb.x + u.style_absorb.y + u.style_absorb.z > 0.0 ?
-         exp(-u.style_absorb.xyz * length(eye)) : float3(o.fog_factor));
+                       normal_length > 0.0 ? world_normal.z / normal_length : 0.0);
+    o.absorb = float3(1.0);
+    if (u.fog != 0 && (int(u.style_absorb.w) & 1) == 0 && any(u.style_absorb.xyz > 0.0))
+        o.absorb = exp(-u.style_absorb.xyz * length(eye));
 #endif
     return o;
 }
@@ -408,14 +416,7 @@ fragment float4 wf_fs(VertexOut v                  [[stage_in]],
         float y = max(style_lit.r, max(style_lit.g, style_lit.b));
         if (y > 0.0) style_lit *= clamp(floor(y * bands + 0.5), 1.0, bands) / (bands * y);
     }
-    if (u.fog != 0 && u.style_caustic.x > 0.0 && v.caustic.z > 0.0) {
-        float2 p = v.caustic.xy * u.style_caustic.y;
-        float t = u.style_caustic.z;
-        float s = sin(p.x + t) + sin(p.y * 1.31 - t * 0.83)
-                + sin((p.x + p.y) * 0.71 + t * 1.13) + sin((p.x - p.y) * 0.87 - t * 0.61);
-        float web = pow(max(0.0, 1.0 - abs(s) * 0.5), 6.0);
-        style_lit += float3(u.style_caustic.x * web * v.caustic.z * v.absorb.g);
-    }
+    if (u.fog != 0 && u.use_tex != 4) style_lit += float3(waterWeb(v.caustic,u.style_caustic.xyz));
 #else
 #ifdef WF_PHONG
 #define WF_LIT diffuse
@@ -467,14 +468,19 @@ fragment float4 wf_fs(VertexOut v                  [[stage_in]],
         c.rgb = paintedSky(v.uv, sample, paint, relief, smp);
 #endif
     }
-    if (u.fog != 0) {
 #ifdef WF_STYLE
-        if (u.style_absorb.x + u.style_absorb.y + u.style_absorb.z > 0.0)
-            c.rgb = mix(u.fog_color, c.rgb, v.absorb);
-        else
-#endif
+    int flags = int(u.style_absorb.w);
+    bool underwater = u.fog != 0 && u.use_tex != 4 && any(u.style_absorb.xyz > 0.0);
+    bool applyFog = waterFog(flags,underwater);
+    float3 transmission = float3(1.0);
+    if (underwater) {
+        transmission = waterTransmission(flags,u.style_absorb.xyz,v.waterEye,v.absorb,v.fog_factor);
+    } else if (u.fog != 0 && applyFog) c.rgb = mix(u.fog_color,c.rgb,v.fog_factor);
+#else
+    if (u.fog != 0) {
             c.rgb = mix(u.fog_color, c.rgb, v.fog_factor);
     }
+#endif
     c.a = u.use_tex == 4 ? v.opacity * tex.sample(smp,v.uv).r : v.opacity;
     if(u.use_tex == 4){c.rgb=v.color;if(c.a==0.0)discard_fragment();}
 #ifdef WF_SCENE
@@ -512,12 +518,21 @@ fragment float4 wf_fs(VertexOut v                  [[stage_in]],
     if (u.wash.x > 0.0 && fx.effect.w != 3.0)
         c.rgb = watercolor(c.rgb, v.surface, v.eye, v.position.xy, u.wash);
 #endif
+#ifdef WF_STYLE
+    if (underwater) {
+        result.source.rgb *= transmission;
+        c.rgb = mix(u.fog_color*u.fog_color,c.rgb,transmission);
+    }
+#endif
     result.color=c;
     return result;
 #else
 #ifdef WF_WATERCOLOR
     if (u.wash.x > 0.0)
         c.rgb = sqrt(watercolor(c.rgb*c.rgb, v.surface, v.eye, v.position.xy, u.wash));
+#endif
+#ifdef WF_STYLE
+    if (underwater) c.rgb = sqrt(mix(u.fog_color*u.fog_color,c.rgb*c.rgb,transmission));
 #endif
     return c;
 #endif
@@ -991,7 +1006,7 @@ public:
 
     void BeginLighting(const RBLighting& fx) override
     {
-        if (!_encoder || !fx.levels || _sceneFailed || RBStyleShadingActive(_style)) return;
+        if (!_encoder || !fx.levels || _sceneFailed || _style.toonBands > 0) return;
         if (!fx.debug && !fx.baked && !fx.intensity && !fx.light[3] && !fx.power &&
             !fx.fixtureCount && fx.exposure == 1.f) return;
         Flush();
@@ -1160,6 +1175,7 @@ private:
     int _levels = 0;
     id<MTLTexture> _targets[7] = {}; // colour, emission, depth, up to four blur levels
     id<MTLRenderPipelineState> _sceneOpaque = nil, _sceneBlend = nil;
+    id<MTLRenderPipelineState> _wetOpaque = nil, _wetBlend = nil;
     id<MTLRenderPipelineState> _downsample = nil, _combine = nil;
 
     bool PrepareTargets(NSUInteger width, NSUInteger height, int levels)
@@ -1223,6 +1239,17 @@ private:
         if (_sceneOpaque) _sceneBlend = make(@"wf_vs",@"wf_fs",true,true,false);
         if (_sceneBlend) _downsample = make(@"wf_screen",@"wf_down",false,false,false);
         if (_downsample) _combine = make(@"wf_screen",@"wf_combine",false,false,true);
+        if (_combine) {
+#if !__has_feature(objc_arc)
+            [lib release];
+#endif
+            opt.preprocessorMacros = @{@"WF_SCENE": @1, @"WF_STYLE": @1, @"WF_PHONG": @1,
+                                       @"WF_WATERCOLOR": @1, @"WF_INDEXED_PALETTE": @1};
+            lib = [_device newLibraryWithSource:[NSString stringWithUTF8String:kMSL] options:opt error:&err];
+            if (lib) _wetOpaque = make(@"wf_vs",@"wf_fs",true,false,false);
+            if (_wetOpaque) _wetBlend = make(@"wf_vs",@"wf_fs",true,true,false);
+            if (!_wetBlend) NSLog(@"wf_game: using dry scene lighting, water pipeline failed: %@",err);
+        }
 #if !__has_feature(objc_arc)
         [lib release]; [opt release];
 #endif
@@ -1233,7 +1260,9 @@ private:
     void BindScene()
     {
         const bool translucent = _bitmapPass || _opacity < 1.f;
-        [_encoder setRenderPipelineState:(translucent ? _sceneBlend : _sceneOpaque)];
+        const bool wet = _style.usesWater() && _wetBlend;
+        [_encoder setRenderPipelineState:(wet ? (translucent ? _wetBlend : _wetOpaque)
+                                               : (translucent ? _sceneBlend : _sceneOpaque))];
         RBTextureHandle map = _fx.baked && _shader.code==wfshader::LMAP && _shader.relief
             ? _shader.relief->GetTextureHandle() : nullptr;
         struct SceneParams {
@@ -1523,15 +1552,15 @@ private:
             u.light_color[i] = simd::float4{ _lightColor[i][0], _lightColor[i][1], _lightColor[i][2], 0.0f };
         }
         u.fog_color = simd::float3{ _fogColor[0], _fogColor[1], _fogColor[2] };
-        u.fog       = _fogEnabled ? 1 : 0;
+        u.fog       = _fogEnabled && !_mattePass && !_overlay ? 1 : 0;
         u.fog_start = _fogStart;
         u.fog_end   = _fogEnd;
         u.eye_to_world = Float16ToSimd(_style.eyeToWorld);
         const auto& w = _style.watercolor;
         u.wash = simd::float4{w.strength(_shader.code),w.granulation,w.edge,w.paper};
-        u.style_absorb = simd::float4{_style.absorb[0], _style.absorb[1], _style.absorb[2], 0.0f};
+        u.style_absorb = simd::float4{_style.absorb[0], _style.absorb[1], _style.absorb[2], float(_style.waterFlags)};
         const float cell = _style.causticScale > 0.0f ? _style.causticScale : 1.0f;
-        u.style_caustic = simd::float4{_style.causticStrength, 6.28318530718f / cell,
+        u.style_caustic = simd::float4{_shader.code != wfshader::EMIS && _style.causticScale > 0 ? _style.causticStrength : 0.f, 6.28318530718f / cell,
                                      _style.time, float(_style.toonBands)};
         // Phase 3: texture on iff this batch has a PixelMap that actually owns a
         // GPU texture. GetTextureHandle() follows the _parent chain, so a

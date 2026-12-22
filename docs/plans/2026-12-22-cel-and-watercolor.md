@@ -49,7 +49,7 @@ Under the Beech starts with the wash at 0%. Use the [shader HOWTO](../howto/shad
 
 [Level](../../wfsource/source/game/level.cc) supplies the camera style before choosing the lighting targets. The [Watercolor shader](../../wfsource/source/gfx/watercolor.inc) works on selected surfaces after local illumination. It leaves alpha and the separate bloom source intact. The dial stays on Standard and the lantern wick keeps its emission.
 
-[Water absorption, caustics and toon bands](../../wfsource/source/gfx/renderer_backend.hp) still select a separate rendering path that skips scene lighting. Keep those settings off for the village comparison. The reef needs a separate composition test.
+[Underwater lighting](2026-12-22-underwater-lighting.html) now composes with scene lighting on the shader branch. Camera-wide toon bands still bypass that pass. Keep the water controls off for village comparisons. Test the new cel ramp with the shared water path when the ramp is available.
 
 ### Watercolor rendering order
 

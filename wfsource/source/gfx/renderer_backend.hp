@@ -83,12 +83,22 @@ struct RBWatercolor {
     }
 };
 
-struct RBStyleShading
+struct RBUnderwater
 {
     float absorb[3];        // S1: water absorption per world unit, per channel; 0 = off
     float causticStrength;  // S2: light added on the caustic web's lines; 0 = off
     float causticScale;     // S2: caustic cell size in world units (> 0)
     float time;             // S2: level time in seconds; animates the web
+    // An eligible world draw may project light even when distance fog is off.
+    enum { PixelDistance = 1, ClearFog = 2, ForceFog = 4, LiveWater = 8 };
+    int waterFlags;
+    bool usesWater() const {
+        return waterFlags || absorb[0]>0 || absorb[1]>0 || absorb[2]>0 || causticStrength>0;
+    }
+};
+
+struct RBStyleShading : RBUnderwater
+{
     int   toonBands;        // S3: lighting brightness bands; 0 = off
     bool watercolorEnabled;
     RBWatercolor watercolor; // Independent of the water / toon program and compatible with local lights.
@@ -98,8 +108,7 @@ struct RBStyleShading
 inline bool
 RBStyleShadingActive(const RBStyleShading& style)
 {
-    return style.absorb[0] > 0.0f || style.absorb[1] > 0.0f || style.absorb[2] > 0.0f
-        || style.causticStrength > 0.0f || style.toonBands > 0;
+    return style.usesWater() || style.toonBands > 0;
 }
 
 // Pixel layout of the data handed to CreateTexture. Matches what PixelMap

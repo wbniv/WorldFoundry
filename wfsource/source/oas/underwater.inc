@@ -1,0 +1,5 @@
+    TYPEENTRYINT32(Absorption,,0,500,100,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Percentage of the camera absorption coefficients")
+    TYPEENTRYINT32(Caustics,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Project moving light on receivers at Balanced or Fine quality")
+    TYPEENTRYINT32(Web strength,,0,100,22,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Projected light in percent")
+    TYPEENTRYINT32(Cell size,,0,18,8,"1|1.5|2|2.5|3|3.5|4|4.5|5|5.5|6|6.5|7|7.5|8|8.5|9|9.5|10",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Pattern spacing in world units")
+    TYPEENTRYINT32(Animate light,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Pause or resume the pattern independently of the animals")

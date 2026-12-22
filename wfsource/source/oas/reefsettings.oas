@@ -7,6 +7,11 @@ TYPEHEADER(Reef Settings,ReefSettings)
     TYPEENTRYINT32(Colonies,,0,2,1,"Sparse|Normal|Dense",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Random layout: how much attached life grows on the rock")
     TYPEENTRYINT32(Seed,,0,16777215,0,"",SHOW_AS_NUMBER|SHOW_AS_LIVE,"Random layout: 0 draws a new reef on every entry; any other value repeats it")
     PROPERTY_SHEET_FOOTER
+    PROPERTY_SHEET_HEADER(Underwater lighting,1)
+    TYPEENTRYINT32(Water quality,,0,3,1,"Off|Light|Balanced|Fine",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Light uses vertex absorption. Balanced adds projected light. Fine computes distance per pixel")
+    @include underwater.inc
+    PROPERTY_SHEET_FOOTER
+    @include water_diagnostics.inc
 	@include global_settings.inc
 	@include about_settings.inc
 TYPEFOOTER
