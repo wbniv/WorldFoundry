@@ -12,9 +12,7 @@ built from the [duck study](../../docs/reference/duck-research.md):
 | `WoodDuckHen` | Wood duck hen, *Aix sponsa* | 48 cm | 596 | 9 |
 | `MerganserDrake` | Common merganser drake, *Mergus merganser* | 66 cm | 596 | 9 |
 
-**Status: built and rigged, reviewed in Blender only.** The rigs pass the
-exporter's own checks, but nothing has been exported, cooked or run in the
-engine. See the [plan](../../docs/plans/2026-12-23-walden-duck-models.md).
+**Status: built, rigged and proved in the desktop engine** (Debug build, in the container). Not yet on a device. See [Engine check](#engine-check) below and the [plan](../../docs/plans/2026-12-23-walden-duck-models.md).
 
 ## Build
 
@@ -81,8 +79,7 @@ positive turn does to the bill, the tail tip and the left toe.
 
 ## Known limits
 
-- **Not in the engine yet.** The guide's last step, the same pulse at four
-  actor headings after export, is still to do.
+- **Not on a device yet.** The desktop engine passes the heading test for the black duck; the other three share its skeleton but were not pulsed there.
 - **One side view per duck.** The back and belly take whatever colour the
   silhouette edge holds, so the pattern seen from above is a smear of the
   flank. A top-view cell would fix it and needs a seam along the wing.
@@ -94,3 +91,46 @@ positive turn does to the bill, the tail tip and the left toe.
 - **The colours are the poster's**, drawn from written descriptions. Check
   them against photographs before the models go into a level.
 - **No ducklings yet.** Will asked for these four.
+
+## Engine check
+
+[![Engine capture: the four ducks side by side on the water](review/engine/row-side-low.png)](review/engine/row-side-low.png)
+
+Run `task walden-ducks-engine`. It exports [walden-ducks.blend](walden-ducks.blend)
+unchanged through the standard exporter, level compiler and texture cook into
+`build/walden-ducks/`, builds the desktop engine in its container, runs
+[test_walden_ducks.py](../../tests/test_walden_ducks.py) and writes the captures below.
+
+- [engine/generate.py](engine/generate.py) and [engine/build.sh](engine/build.sh) make the review level.
+- [engine/director.py](engine/director.py) writes its zForth director and documents the mailboxes.
+- [engine/drive.py](engine/drive.py) runs the engine and takes the captures.
+- [engine/model.py](engine/model.py) draws the exported mesh without the engine, for the tests to compare with.
+
+**What it proved on 2026‑12‑23, on the desktop engine only.** The raw output is in the
+[plan](../../docs/plans/2026-12-23-walden-duck-models.md#engine-check).
+
+- All four export with no change to the models. UV `v` does count from the top, and each duck wears its own cell.
+- A pulse on any of the nine joints turns once with the actor's heading, at 0, +0.25, 0.5 and −0.25 turns.
+- A neutral block returns the picture to rest exactly, pixel for pixel.
+
+| Capture | Camera |
+|---|---|
+| [row-side-low](review/engine/row-side-low.png) | Side on, 0.30 m above the water |
+| [row-quarter-low](review/engine/row-quarter-low.png) | Three-quarter, 0.60 m, the Walden plan's eye height |
+| [row-quarter-bank](review/engine/row-quarter-bank.png) | Three-quarter, 1.35 m, the plan's first bank height |
+| [black duck](review/engine/blackduck-quarter-low.png), [wood drake](review/engine/woodduckdrake-quarter-low.png), [wood hen](review/engine/woodduckhen-quarter-low.png), [merganser](review/engine/merganserdrake-quarter-low.png) | Each alone, three-quarter, 0.60 m, about as close as the engine allows |
+
+**What the captures show**
+
+- **The backs.** Side on they look right. From 0.60 m a pale wedge shows on the back
+  behind the neck of all four. It is worst on the merganser, where it has a ragged edge
+  and a white fleck sits on the rump. Painting the wing up to the back's outline in the
+  existing side view might be enough; that has not been tried.
+- **Facets.** POSE meshes are lit face by face, and the exporter refuses smooth normals on
+  them, so the pale necks and the merganser's flank show their facets.
+- **Nothing nearer than 1 m is drawn.** The engine's near plane is fixed at 1 m, whatever
+  the CamShot says. At real size a duck cannot fill the frame, and a level camera less than
+  0.58 m above the pond loses the water at the bottom of the picture.
+- **Texture memory.** The atlas fills a 1024 × 512 Perm page, 16 bits a pixel in the cooked file.
+
+The two lines above that say the ducks have not been in the engine predate this check.

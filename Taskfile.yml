@@ -2128,6 +2128,14 @@ tasks:
     cmds:
       - wflevels/walden_duck_assets/build.sh
 
+  walden-ducks-engine:
+    desc: "Prove the Walden duck models in the desktop engine (docs/plans/2026-12-23-walden-duck-models.md): export walden-ducks.blend through the standard exporter, level compiler and texture cook -> build/walden-ducks/, build the dev engine in the linux-test container, run tests/test_walden_ducks.py headless (colours, UV direction, all 27 channels at four headings, return to rest), then capture wflevels/walden_duck_assets/review/engine/*.png. The tests took 7 minutes on a quiet machine and 17 on a loaded one; no device"
+    cmds:
+      - WF_CONTAINER_IMAGE=blender WF_CONTAINER_MEMORY=6g scripts/in-linux-container.sh wflevels/walden_duck_assets/engine/build.sh
+      - scripts/in-linux-container.sh scripts/build-wf-game-container.sh --dev
+      - WF_CONTAINER_ENV="WF_GAME=/build/wf-game-dev/src/engine/wf_game" scripts/in-linux-container.sh xvfb-run -a -s "-screen 0 1920x1080x24" python3 -m pytest -q -s -p no:cacheprovider tests/test_walden_ducks.py
+      - WF_CONTAINER_ENV="WF_GAME=/build/wf-game-dev/src/engine/wf_game" scripts/in-linux-container.sh xvfb-run -a -s "-screen 0 1920x1080x24" python3 wflevels/walden_duck_assets/engine/drive.py
+
   poster-yak-walk:
     desc: "How a yak walks, A3 landscape poster (docs/plans/2026-12-15-yak-walk-poster.md): the reviewed layout, painting at full size, Forth read from the shipped monastery_village.lev -> docs/reference/yak-walk-poster/{poster.html,yak-walk-a3-landscape.pdf,poster.png,layout-review.json}; fails if the PDF is not one A3 landscape page or ink is within 6 mm of the bottom. Needs google-chrome or chromium, pdfinfo and pdftoppm"
     cmds:

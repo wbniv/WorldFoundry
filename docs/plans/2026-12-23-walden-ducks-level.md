@@ -6,7 +6,7 @@
 
 Will, 2026‑12‑23: "add the ducks and black ducklings. give them schedules and movements. write plan to docs/plans and open in browser. implement. deploy. commit. push."
 
-Today the four ducks exist as rigged models that have only been rendered in Blender. There is no duckling model. And the [Walden Pond clock](2026-12-22-walden-pond.md) they were studied for is still a design: `wflevels/walden_pond/` does not exist, and another session has its plan open.
+Today the four ducks exist as rigged models, proved in the desktop engine but in no level. There is no duckling model. And the [Walden Pond clock](2026-12-22-walden-pond.md) they were studied for is still a design: `wflevels/walden_pond/` does not exist, and another session has its plan open.
 
 So there is no level to add them to. This plan builds one.
 
@@ -20,7 +20,7 @@ Say so if any of these is wrong. They are cheap to change now and dear later.
 | **It ships at the end of the Clocks pack menu.** | The ducks keep the clock's time of day, and Walden Pond is a clock village. Launch by level id already works there. A new app would need a flavor, a Dream service and a coordinator entry before the TV could show it. | Its own screensaver app, like WF Crabs. |
 | **It has no dial.** The Mirror Cove arch belongs to Walden Pond. | A second dial would be a second design. | Give the cove a clock face. |
 | **Default Time is Fast day, default Season is Summer.** A whole day passes in four minutes. | At your local time and date, 01:40 in December, the true schedule is a frozen pond at night with no ducks. The first look on the TV has to show ducks. Local is one click away. | Default Local, as the other clocks do. |
-| **The level is built larger than life.** | The engine rejects triangles under 30 mm². Life-size ducks have 6 to 20 such triangles each. Ducklings would be worse. | Coarser models. |
+| **The level is built four times life size.** | The engine's near plane is fixed at 1 m, so a life-size camera under about 0.6 m loses the water at the foot of the frame. At four times, the camera can come to 15 cm of life. It also keeps the 12 cm ducklings clear of the engine's small-triangle assertion. Corrected 2026‑12‑23: I first wrote that life-size ducks would be rejected for their small triangles. The engine check ran them life-size in a Debug build without that assertion. | Life size, with the camera kept high. |
 
 ## The cast
 
@@ -175,7 +175,7 @@ The loading picture is a drawing of the brood in file from the poster's art, nev
 
 | Phase | Work | Tier | Needs |
 |---|---|---|---|
-| 0 | Engine check of the four models | T4, running | — |
+| 0 | ~~Engine check of the four models~~ Done 2026‑12‑23: export, colours, headings and captures pass, see the [models plan](2026-12-23-walden-duck-models.md) | T4 | — |
 | 1 | Duckling model, bigger atlas, triangle-area check, level scale | T3 | Phase 0, same files |
 | 2 | `timeline.py` and its tests | T3 | Nothing. Starts now |
 | 3 | Cove, export, director Forth, settings object, VM check, desktop run | T4 | Phases 0 to 2 |

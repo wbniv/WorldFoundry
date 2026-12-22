@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-23](https://github.com/wbniv/WorldFoundry/commit/d3546233f) | Plan the Walden Ducks level: a cove, a brood and a day's schedule |
 | [2026-12-23](https://github.com/wbniv/WorldFoundry/commit/6ba47c1f4) | Rig the Walden ducks with POSE and give them legs and feet |
 | [2026-12-23](https://github.com/wbniv/WorldFoundry/commit/b61f19085) | Document grounded shader and Sea Stars Cast1 results across renderer and level guides |
 | [2026-12-23](https://github.com/wbniv/WorldFoundry/commit/69c06ca7b) | Add four textured Walden duck models and their plumage atlas |
@@ -194,6 +195,11 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+d3546233f	author	Will Norris
+d3546233f	added	1
+d3546233f	deleted	0
+d3546233f	files	1
+d3546233f	body	The Walden Pond level is not built, so the ducks get a small level of\ntheir own that ships at the end of the Clocks pack. The plan fixes the\ncast, the stateless movement rules, the daily and seasonal schedule, the\nhourly whistle, the settings and twelve verification steps.\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqMwFQ6ccdpbpsRCBAH
 6ba47c1f4	author	Will Norris
 6ba47c1f4	added	1
 6ba47c1f4	deleted	1

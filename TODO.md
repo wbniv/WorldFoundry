@@ -3,7 +3,6 @@
 ## Open
 
 - [wip T4] **Walden Ducks level** — a cove with the four ducks and a black duck brood on clock schedules, shipped in the Clocks pack and shown on cast1. [plan](docs/plans/2026-12-23-walden-ducks-level.md)
-- [wip T4] **Walden ducks in the engine** — export the four duck models, cook the atlas, capture them in the desktop engine, confirm the UV direction and pulse each joint at four headings. [plan](docs/plans/2026-12-23-walden-duck-models.md) <!-- agent:a7481b6cbb1600415 -->
 - [ ] **Reconcile Aquarium settings IDs and generated phone assets.** The shared settings registry tests report Sea Stars “Chocolate-chip stars” at field 129 in the Android asset and 132 in the descriptor. `python3 scripts/gen-aquarium-settings-assets.py --check` also lists stale assets across tanks. Compare each exported actor and compiled descriptor against the current inherited field layout before regenerating. Verify saved choices, reset and launch on representative tanks, then require both the generator check and `pytest -q tests/test_level_settings_registry.py` to pass. Preserve authored defaults and avoid changing unrelated Clocks assets.
 
 - [ ] **Upgrade articulated performers with [POSE](docs/howto/pose-rigging.md).** See the [illustrated candidate catalog](docs/investigations/2026-12-21-pose-candidates.html). Verify bind axes, isolated joint pulses and contacts before converting each group.
@@ -357,6 +356,7 @@
 
 ## Done
 
+- ✅ 2026‑12‑23 — [Walden ducks in the engine](docs/plans/2026-12-23-walden-duck-models.md#engine-check): export, colours, four headings and low captures pass in the desktop engine.
 - ✅ 2026‑12‑23 — [Walden duck models](docs/plans/2026-12-23-walden-duck-models.md): four textured, POSE-rigged ducks, 572 to 596 triangles, nine joints, one atlas. Blender review only.
 - ✅ 2026‑12‑23 — [Walden ducks study](docs/plans/2026-12-23-walden-ducks-study.md): A3 poster and research. Thoreau’s ducks were black ducks, not mallards. Proposal awaits review.
 - ✅ 2026‑12‑21 — [Gompa dancer comparison](docs/investigations/2026-12-20-material-overrides.md#live-comparison-in-gompa). Cast1 Original → Split → Original measured 29.45 → 29.40 → 29.46 FPS. One shared body plus six masks saved 135,168 bytes in isolated builds and added six draws. Gompa alone retains Original for testing. Shared is the default.

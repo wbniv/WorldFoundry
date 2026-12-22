@@ -1,8 +1,14 @@
 | Date | Change |
 |------|--------|
+| [2026-12-23](https://github.com/wbniv/WorldFoundry/commit/6ba47c1f4) | Rig the Walden ducks with POSE and give them legs and feet |
 | [2026-12-23](https://github.com/wbniv/WorldFoundry/commit/69c06ca7b) | Add four textured Walden duck models and their plumage atlas |
 
 <!--history-meta v1
+6ba47c1f4	author	Will Norris
+6ba47c1f4	added	59
+6ba47c1f4	deleted	24
+6ba47c1f4	files	1
+6ba47c1f4	body	One nine-joint skeleton for all four: body, tail, neck, neck2, head and a\nleg and foot on each side, bound as docs/howto/pose-rigging.md describes\nwith aligned bones and one owner for each hard part. Only the neck blends.\n\nThe build now runs the exporter's collect() on each rig and pulses every\njoint 0.05 turns both ways on each axis: carried vertices must land on the\nrigid turn about the hinge, the rest must stay still, and the mesh must\nreturn to rest. models.json records pivots, channel order and what a\npositive turn does. The review sheet gains a posed row with the hinges.\n\nAlso corrects the plan's step 1 record, which held four pixel counts typed\nfrom memory instead of the run's output.\n\nStill Blender only: not exported, cooked or run in the engine.\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqMwFQ6ccdpbpsRCBAH
 69c06ca7b	author	Will Norris
 69c06ca7b	added	61
 69c06ca7b	deleted	0
