@@ -37,6 +37,8 @@ def check_director(tmp_path, monkeypatch):
         ).read_text()
     )["objects"][0]
     fields = {s["key"]: int(s["id"]) for s in owner["settings"]}
+    assert "Bridge roses" not in fields and "Rose palette" not in fields
+    assert not any(name.startswith("Rose") for name in ix)
     vm = village_vm.mm
 
     class Base:
@@ -372,6 +374,7 @@ def test_faery_scene():
             ("Flowers", 0.80),
             ("Meadow", 0.54),
             ("Lily", 0.48),
+            ("River", 0.42),
         ]:
             area = scene.planting.PATCHES[int(name == "Lily")]
             for x, y in models.sites[name]:
@@ -384,6 +387,19 @@ def test_faery_scene():
                     math.hypot(x - a, y - b) >= radius + r + 0.598 for a, b, r in used
                 )
                 used.append((x, y, radius))
+        # Every river stalk must be on dry land near the water on either bank.
+        banks = set()
+        for x, y in models.sites["River"]:
+            for (low, a, b), (high, c, d) in zip(layout.STREAM, layout.STREAM[1:]):
+                if low <= y < high:
+                    t = (y - low) / (high - low)
+                    west, east = a + t * (c - a), b + t * (d - b)
+                    assert 1.37 <= max(west - x, x - east) < 6
+                    banks.add(x < west)
+                    break
+            else:
+                pytest.fail("river stalk outside stream extent")
+        assert banks == {True, False}
         for name, poses in models.poses.items():
             base = models.models[name][0]
             assert len(poses) == 6

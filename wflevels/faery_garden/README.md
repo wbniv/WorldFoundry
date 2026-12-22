@@ -56,7 +56,7 @@ checks the fixed front override.
 | Bank trios | 144 | 288 | Three flowers | Orchard |
 | Water lilies | 18 | 27 | Pad with two flower layers | Apricot |
 | Oak clusters | 91 | 130 | Five blossoms | Bluebell |
-| Bridge roses | 24 | 32 | Single rail bloom | Meadow |
+| River bellflowers | 12 | 14 | Short stalk with nine bells | Bluebell |
 
 Each family has twelve live palettes. Petals use the first material slot.
 Changing a palette leaves stems, centres, placement and counts unchanged.
@@ -74,8 +74,14 @@ plants, clipped to the banks in layout.py. Each Include gets an equal share of
 its family's pool. If an area is too small the build reports the shortfall.
 At runtime Garden seed selects the starting site, offset and heading in each
 pool. Plant gap limits the offsets for minimum clearances of 10, 25 or 55 cm.
-Counts reveal a stable prefix. Oak clusters and roses follow the crown and
-rail geometry and stay fixed when the ground seed changes.
+Counts reveal a stable prefix. Oak clusters follow the crown and stay fixed
+when the ground seed changes. The bridge rails remain bare.
+
+River bellflowers use separate shoreline patches in planting.py. They grow at
+48% of the meadow stalk height. The scatter pass reserves all existing plants
+first, then checks the bank edges, authored exclusions, bridge approaches and
+low camera path. The river patches extend beyond the meadow Include areas.
+Set River bellflowers to zero to leave only the original meadow bells.
 
 For desktop review with a locally built player, run
 

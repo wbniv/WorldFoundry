@@ -53,7 +53,7 @@ class Mesh:
 
 @dataclass
 class Scene:
-    sites: dict = field(default_factory=lambda: {"Spray": [], "Rose": []})
+    sites: dict = field(default_factory=lambda: {"Spray": []})
     poses: dict = field(default_factory=dict)
     models: dict = field(
         default_factory=dict
@@ -630,7 +630,6 @@ def brook(s, rng):
             limb(m, arch(a, y, 0.85), arch(b, y, 0.85), 0.078, 0.078, "wood")
             if j % 2 == 0:
                 limb(m, arch(a, y, 0), arch(a, y, 0.9), 0.134, 0.103, "stone")
-            s.sites["Rose"].append(arch(a, y - 0.15, 0.81))
         for z in (0, -0.84):
             m.poly(
                 [arch(a, 8, z), arch(b, 8, z), arch(b, 10, z), arch(a, 10, z)], "stone"
@@ -858,8 +857,9 @@ def prototype(name, variant=0):
                 "pink",
                 True,
             )
-    elif name == "Rose":
-        bloom(m, 0, 0, 0, 0.40, "pink", True)
+    elif name == "River":
+        m = prototype("Bell")
+        m.vertices = [tuple(c * 0.48 for c in v) for v in m.vertices]
     else:
         for i, u in enumerate([0] if name == "Meadow" else [-0.35, 0, 0.35]):
             z = 1.12 - 0.2 * i if name == "Meadow" else (0.68, 1.16, 0.84)[i]
@@ -885,7 +885,7 @@ def build(beds=None):
     for name, _, count, _, _, base in planting.FAMILIES:
         variants = [prototype(name, j) for j in range(5 if name == "Spray" else 1)]
         sites = s.sites[name]
-        if name in ("Spray", "Rose"):
+        if name == "Spray":
             sites[:] = sites[::4] + sites[1::4] + sites[2::4] + sites[3::4]
         assert len(sites) == count
         for i, at in enumerate(sites):

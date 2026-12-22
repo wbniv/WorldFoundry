@@ -1,10 +1,15 @@
 | Date | Change |
 |------|--------|
+| [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/520c17044) | Illustrate Blender volume colours with Færy Garden examples and require colour swatches |
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/f81b64653) | Colour Blender helper volumes by role and exclude them from renders |
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/d7e5e8d1b) | Include the WF Clocks rotation timer in Færy Garden builds by default |
 | [2026-12-21](https://github.com/wbniv/WorldFoundry/commit/98be1e04f) | Expand Færy Garden with Cottage Walk, live planting and a floral clock |
 
 <!--history-meta v1
+520c17044	author	Will Norris
+520c17044	added	26
+520c17044	deleted	2
+520c17044	files	1
 f81b64653	author	Will Norris
 f81b64653	added	1
 f81b64653	deleted	0

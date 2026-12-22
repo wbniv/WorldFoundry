@@ -11,7 +11,7 @@ FAMILIES = (
     ("Flowers", "Bank trios", 288, 144, 5, 850),
     ("Lily", "Water lilies", 27, 18, 1, 1140),
     ("Spray", "Oak clusters", 130, 91, 2, 1170),
-    ("Rose", "Bridge roses", 32, 24, 4, 1300),
+    ("River", "River bellflowers", 14, 12, 2, 1300),
 )
 PALETTES = {
     "Moonmilk": "fffbe8 9ddbea 6589c9 c6bcff ffdfa3 d4f4ff",
@@ -177,6 +177,46 @@ def beds(patches=PATCHES):
                 raise ValueError(
                     f"{name}: {len(slots[name])} of {count} fit. Expand the Include areas."
                 )
+    # Separate low shoreline clumps. Reserve all existing beds first so the
+    # new family never displaces another plant or changes its random sequence.
+    used.extend((x, y, 1.15) for x, y, z, *_ in route if z < 4)
+    used.extend((x, y - w * 0.43 - 4, 1.8) for x, y, w, _ in L.SITES)
+    used.extend([(0, 9, 1.7), (14, 9, 1.7)])
+    slots["River"] = []
+    for i, (x, y, count) in enumerate(
+        [
+            (-6, -10, 3),
+            (14, 1, 4),
+            (0, 4, 2),
+            (16, -12, 1),
+            (-9, -18, 1),
+            (-6, -6, 1),
+            (14, -3, 2),
+        ]
+    ):
+        bounds = [
+            (x + dx, y + dy) for dx, dy in ((-2.6, -2), (2.6, -2), (2.6, 2), (-2.6, 2))
+        ]
+
+        def shoreline(x, y, radius):
+            return any(contains(bank, x, y, radius) for bank in (west, east)) and all(
+                clearance(100 * x, 100 * y, q) >= 100 * radius for q in patches[0][4]
+            )
+
+        sites, _ = scatter(
+            f"river{i}",
+            121,
+            bounds,
+            count,
+            0.72,
+            holes=used,
+            support=shoreline,
+            attempts=1500,
+        )
+        if len(sites) != count:
+            raise ValueError(f"River bellflowers near {(x, y)} need {count} free sites")
+        used.extend((p.x, p.y, 0.72) for p in sites)
+        slots["River"].extend((round(p.x, 3), round(p.y, 3)) for p in sites)
     return slots
 
 
@@ -199,7 +239,7 @@ def words(ix, setting, sites):
     for name, _, count, _, _, _ in FAMILIES:
         first = ix[name + "0"]
         assert all(ix[name + str(i)] == first + i for i in range(count))
-        if name in sites and name not in ("Spray", "Rose"):
+        if name in sites and name != "Spray":
             # Start at a seed-dependent offset so sparse populations use different sites.
             out.append(
                 f"{first} 1526 mc! {first + count} 1527 mc! garden-rand {count} * floor {first} + 1524 mc!"

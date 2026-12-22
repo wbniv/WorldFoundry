@@ -372,9 +372,11 @@ def motion(ix):
     out.append(
         f"589 mc@ {L.TOOL + 5} mc@ * mc-night-factor * INDEXOF_POINT_POWER_SCALE {ix['WickLight']} write-actor-mailbox"
     )
-    out.append(
-        f"48 0 do i 800 + mc@ if {now} 5 i 3 mc-mod + / i .15 * + sin-rev .008 * {L.FOLIAGE} mc@ * i {ix['Bell0']} + mc-wb then loop"
-    )
+    for name, _, count, _, _, base in planting.FAMILIES:
+        if name in ("Bell", "River"):
+            out.append(
+                f"{count} 0 do i {base} + mc@ if {now} 5 i 3 mc-mod + / i .15 * + sin-rev .008 * {L.FOLIAGE} mc@ * i {ix[name + '0']} + mc-wb then loop"
+            )
     out += [f"{L.FIREFLIES} mc@ if"]
     for i in range(14):
         k = ix[f"Spark{i}"]

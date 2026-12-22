@@ -34,8 +34,8 @@ TYPEHEADER(Faery Settings,FaerySettings)
     TYPEENTRYINT32(Lily palette,,0,11,1,"Moonmilk|Apricot|Bluebell|Berry|Meadow|Orchard|Wisteria|Tide pool|Hearth|Wild plum|Frost|Carnival",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Water lilies colours")
     TYPEENTRYINT32(Oak clusters,,0,130,91,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Oak clusters")
     TYPEENTRYINT32(Spray palette,,0,11,2,"Moonmilk|Apricot|Bluebell|Berry|Meadow|Orchard|Wisteria|Tide pool|Hearth|Wild plum|Frost|Carnival",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Oak clusters colours")
-    TYPEENTRYINT32(Bridge roses,,0,32,24,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Bridge roses")
-    TYPEENTRYINT32(Rose palette,,0,11,4,"Moonmilk|Apricot|Bluebell|Berry|Meadow|Orchard|Wisteria|Tide pool|Hearth|Wild plum|Frost|Carnival",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Bridge roses colours")
+    TYPEENTRYINT32(River bellflowers,,0,14,12,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Short bellflowers beside the river")
+    TYPEENTRYINT32(River palette,,0,11,2,"Moonmilk|Apricot|Bluebell|Berry|Meadow|Orchard|Wisteria|Tide pool|Hearth|Wild plum|Frost|Carnival",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"River bellflower colours")
     PROPERTY_SHEET_FOOTER
     @include clocktime.inc
     @include global_settings.inc
