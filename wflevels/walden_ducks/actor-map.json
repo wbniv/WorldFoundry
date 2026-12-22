@@ -1,0 +1,208 @@
+{
+  "indices": {
+    "Level": 1,
+    "Room": 2,
+    "Director": 3,
+    "Player": 4,
+    "Camera": 5,
+    "LookAt": 6,
+    "cs_wide": 7,
+    "Ambient": 8,
+    "Sun": 9,
+    "Background": 10,
+    "WaldenDucksSettings": 11,
+    "Land": 12,
+    "Snow": 13,
+    "Boulders": 14,
+    "Trunks": 15,
+    "FarShore": 16,
+    "LeavesSpring": 17,
+    "LeavesSummer": 18,
+    "LeavesAutumn": 19,
+    "Rushes": 20,
+    "RushesDry": 21,
+    "Pads": 22,
+    "Ice": 23,
+    "Pond": 24,
+    "Shade": 25,
+    "Glints0": 26,
+    "Glints1": 27,
+    "SkyNight": 28,
+    "SkyDay": 29,
+    "SkyWarm": 30,
+    "Wake0": 31,
+    "Wake1": 32,
+    "Wake2": 33,
+    "Wake3": 34,
+    "Hen": 35,
+    "Duckling0": 36,
+    "Duckling1": 37,
+    "Duckling2": 38,
+    "Duckling3": 39,
+    "Duckling4": 40,
+    "Duckling5": 41,
+    "Duckling6": 42,
+    "Duckling7": 43,
+    "Duckling8": 44,
+    "Duckling9": 45,
+    "Duckling10": 46,
+    "Duckling11": 47,
+    "WoodDrake": 48,
+    "WoodHen": 49,
+    "Merganser": 50
+  },
+  "joints": {
+    "Hen": [
+      "body",
+      "leg_l",
+      "foot_l",
+      "leg_r",
+      "foot_r",
+      "neck",
+      "neck2",
+      "head",
+      "tail"
+    ],
+    "Duckling0": [
+      "body",
+      "head",
+      "leg_l",
+      "leg_r"
+    ],
+    "Duckling1": [
+      "body",
+      "head",
+      "leg_l",
+      "leg_r"
+    ],
+    "Duckling2": [
+      "body",
+      "head",
+      "leg_l",
+      "leg_r"
+    ],
+    "Duckling3": [
+      "body",
+      "head",
+      "leg_l",
+      "leg_r"
+    ],
+    "Duckling4": [
+      "body",
+      "head",
+      "leg_l",
+      "leg_r"
+    ],
+    "Duckling5": [
+      "body",
+      "head",
+      "leg_l",
+      "leg_r"
+    ],
+    "Duckling6": [
+      "body",
+      "head",
+      "leg_l",
+      "leg_r"
+    ],
+    "Duckling7": [
+      "body",
+      "head",
+      "leg_l",
+      "leg_r"
+    ],
+    "Duckling8": [
+      "body",
+      "head",
+      "leg_l",
+      "leg_r"
+    ],
+    "Duckling9": [
+      "body",
+      "head",
+      "leg_l",
+      "leg_r"
+    ],
+    "Duckling10": [
+      "body",
+      "head",
+      "leg_l",
+      "leg_r"
+    ],
+    "Duckling11": [
+      "body",
+      "head",
+      "leg_l",
+      "leg_r"
+    ],
+    "WoodDrake": [
+      "body",
+      "leg_l",
+      "foot_l",
+      "leg_r",
+      "foot_r",
+      "neck",
+      "neck2",
+      "head",
+      "tail"
+    ],
+    "WoodHen": [
+      "body",
+      "leg_l",
+      "foot_l",
+      "leg_r",
+      "foot_r",
+      "neck",
+      "neck2",
+      "head",
+      "tail"
+    ],
+    "Merganser": [
+      "body",
+      "leg_l",
+      "foot_l",
+      "leg_r",
+      "foot_r",
+      "neck",
+      "neck2",
+      "head",
+      "tail"
+    ]
+  },
+  "ducks": {
+    "hen": "Hen",
+    "duckling0": "Duckling0",
+    "duckling1": "Duckling1",
+    "duckling2": "Duckling2",
+    "duckling3": "Duckling3",
+    "duckling4": "Duckling4",
+    "duckling5": "Duckling5",
+    "duckling6": "Duckling6",
+    "duckling7": "Duckling7",
+    "duckling8": "Duckling8",
+    "duckling9": "Duckling9",
+    "duckling10": "Duckling10",
+    "duckling11": "Duckling11",
+    "wood_drake": "WoodDrake",
+    "wood_hen": "WoodHen",
+    "merganser": "Merganser"
+  },
+  "room": [
+    -108.0,
+    -92.0,
+    -26.0,
+    108.0,
+    92.0,
+    36.0
+  ],
+  "scale": 4.0,
+  "fields": {
+    "Time of day": 132,
+    "Fast day": 134,
+    "Season": 135,
+    "Ducklings": 136,
+    "Camera motion": 138,
+    "Paddle": 139,
+    "Wakes": 140
+  }
+}

@@ -33,12 +33,13 @@ SETTINGS_OAS = ROOT / "wfsource/source/oas/waldenduckssettings.oas"
 SUMMER, SPRING, AUTUMN, WINTER = "2026-07-01", "2026-04-20", "2026-10-20", "2027-01-10"
 # The plan's four clocks, then what they leave out: the merganser, the raft, the ice, Fast day and the held times.
 MOMENTS = [
-    (SUMMER, "06:00:00", {"Time": 1, "Season": 1}), (SUMMER, "12:30:00", {"Time": 1, "Season": 1}),
-    (SUMMER, "16:00:00", {"Time": 1, "Season": 1}), (SUMMER, "16:00:05", {"Time": 1, "Season": 1}),
-    (SPRING, "15:20:40", {"Time": 1, "Season": 1, "View": 4}), (AUTUMN, "10:10:10", {"Time": 1, "Season": 1, "View": 2}),
-    (WINTER, "10:10:10", {"Time": 1, "Season": 1}),
-    (SUMMER, "10:01:35", {}), (SUMMER, "10:01:58", {"View": 2, "Ducklings": 12}), (SUMMER, "10:00:48", {"Season": 2}),
-    (SUMMER, "10:00:33", {"Time": 4, "View": 3}), (SUMMER, "10:00:33", {"Time": 5, "View": 1}),
+    (SUMMER, "06:00:00", {"Fast day": 0, "Season": 1}), (SUMMER, "12:30:00", {"Fast day": 0, "Season": 1}),
+    (SUMMER, "16:00:00", {"Fast day": 0, "Season": 1}), (SUMMER, "16:00:05", {"Fast day": 0, "Season": 1}),
+    (SPRING, "15:20:40", {"Fast day": 0, "Season": 1, "Camera motion": 4}), (AUTUMN, "10:10:10", {"Fast day": 0, "Season": 1, "Camera motion": 2}),
+    (WINTER, "10:10:10", {"Fast day": 0, "Season": 1}),
+    (SUMMER, "10:01:35", {}), (SUMMER, "10:01:58", {"Camera motion": 2, "Ducklings": 12}), (SUMMER, "10:00:48", {"Season": 2}),
+    (SUMMER, "10:00:33", {"Time of day": 3, "Camera motion": 3}), (SUMMER, "10:00:33", {"Time of day": 4, "Camera motion": 1}),
+    (SUMMER, "10:00:33", {"Time of day": 1, "Fast day": 0}), (SUMMER, "10:00:33", {"Time of day": 2}),
 ]
 
 
@@ -71,8 +72,8 @@ def reference(day, clock, numbers):
     h, m, sec = clock.split(":")
     s = {**stage.SETTINGS, **numbers}
     return (tl.Clock(date(day), int(h) * 3600 + int(m) * 60 + float(sec)),
-            tl.Settings(time=tl.TIMES[s["Time"]], season=tl.SEASONS[s["Season"]], ducklings=s["Ducklings"], paddle=bool(s["Paddle"])),
-            stage.VIEWS[s["View"]])
+            tl.Settings(time=tl.TIMES[stage.time_index(s)], season=tl.SEASONS[s["Season"]], ducklings=s["Ducklings"], paddle=bool(s["Paddle"])),
+            stage.VIEWS[s["Camera motion"]])
 
 
 # ---- The files ----------------------------------------------------------------------------------------------------------
@@ -102,14 +103,24 @@ def test_joints_are_in_the_blocks_order():
 
 
 def test_the_settings_are_the_plans():
-    text = SETTINGS_OAS.read_text()
-    want = {"Time": (0, 5, 0, "Fast day|Local|Dawn|Day|Dusk|Night"), "Season": (0, 4, 0, "Summer|Local|Spring|Autumn|Winter"),
-            "Ducklings": (0, 12, 7, ""), "View": (0, 4, 0, "Tour|Wide|Brood|Wood ducks|Merganser"), "Paddle": (0, 1, 1, ""), "Wakes": (0, 1, 1, "")}
+    """The level's own fields, and the Clocks standard's Time of day from its shared include."""
+    own = SETTINGS_OAS.read_text()
+    assert own.count("@include clocktime.inc") == 1
+    text = own + (SETTINGS_OAS.parent / "clocktime.inc").read_text()
+    want = {"Time of day": (0, 4, 0, "Local|Dawn|Day|Dusk|Night"), "Fast day": (0, 1, 1, ""),
+            "Season": (0, 4, 0, "Summer|Local|Spring|Autumn|Winter"), "Ducklings": (0, 12, 7, ""),
+            "Camera motion": (0, 4, 0, "Journey|Still|Brood|Wood ducks|Merganser"), "Paddle": (0, 1, 1, ""), "Wakes": (0, 1, 1, "")}
     got = {n: (int(a), int(b), int(c), choices) for n, a, b, c, choices, _ in
-           re.findall(r'TYPEENTRYINT32\((\w+),,(\d+),(\d+),(\d+),"([^"]*)",(\S+)SHOW_AS_LIVE,', text)}
+           re.findall(r'TYPEENTRYINT32\(([\w ]+),,(\d+),(\d+),(\d+),"([^"]*)",(\S+)SHOW_AS_LIVE,', text)}
     assert got == want
-    assert want["Time"][3] == "|".join(tl.TIMES) and want["Season"][3] == "|".join(tl.SEASONS) and want["View"][3] == "|".join(stage.VIEWS)
+    assert want["Season"][3] == "|".join(tl.SEASONS) and want["Camera motion"][3] == "|".join(stage.VIEWS)
     assert {n: v[2] for n, v in got.items()} == stage.SETTINGS
+
+
+def test_the_two_time_settings_pick_every_time():
+    """Local is Fast day or the real time; a pinned part of the day wins over Fast day."""
+    picked = {(t, f): tl.TIMES[stage.time_index({"Time of day": t, "Fast day": f})] for t in range(5) for f in (0, 1)}
+    assert picked == {(0, 1): "Fast day", (0, 0): "Local"} | {(t, f): n for t, n in enumerate(("Dawn", "Day", "Dusk", "Night"), 1) for f in (0, 1)}
 
 
 def test_wakes_and_water():
@@ -233,7 +244,7 @@ def test_the_ducklings_setting_shows_that_many(tmp_path):
     """Plan step 9: in the visibility cells the engine reads, and by counting yellow birds in the picture."""
     pictures = {}
     for n in (0, 7, 12):
-        with drive.Engine(f"{SUMMER}T15:59:59", {"Time": 1, "View": 1, "Ducklings": n}, log=OUT / "test.log", size=(1920, 1080)) as e:
+        with drive.Engine(f"{SUMMER}T15:59:59", {"Fast day": 0, "Camera motion": 1, "Ducklings": n}, log=OUT / "test.log", size=(1920, 1080)) as e:
             shown = [e.ducks()[a][4] for a in tl.DUCKLINGS]
             e.capture(tmp_path / f"{n}.png")
         assert shown == [1] * n + [0] * (12 - n)
@@ -267,7 +278,7 @@ def test_build_script_help():
 
 @needs_engine
 @pytest.mark.parametrize("day, numbers, rate, cell, turns", [
-    (SUMMER, {"Time": 1, "Season": 1, "Ducklings": 12}, 1800, WALL_DAY, 1),      # midnight to midnight and a little more
+    (SUMMER, {"Fast day": 0, "Season": 1, "Ducklings": 12}, 1800, WALL_DAY, 1),      # midnight to midnight and a little more
     (SPRING, {"Season": 1}, 12, WALL_MINUTE, 5),                                # a whole Fast day, whistle included
 ])
 def test_a_whole_day_runs_without_trouble(day, numbers, rate, cell, turns):

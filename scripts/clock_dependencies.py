@@ -25,6 +25,7 @@ ENTRYPOINTS = {
     "bruegel_winter": ("generate.py", "about.py", "materials.py"),
     "faery_garden": ("generate.py", "about.py", "materials.py"),
     "gnome_cuckoo_village": ("generate.py", "about.py"),
+    "walden_ducks": ("generate.py", "about.py"),
     "midnight_painters": ("generate.py", "about.py"),
     "mondriaan_cuckoo_village": ("generate.py", "about.py"),
     "train_loops": ("generate.py", "about.py"),
@@ -71,6 +72,7 @@ CROSS_LEVEL["bruegel_winter"] = {
     "about_art": "scripts/about_art.py",
     "dial_numerals": "docs/howto/cuckoo-clock-village/numerals-and-dial/dial_numerals.py"}
 CROSS_LEVEL["gnome_cuckoo_village"] = CROSS_LEVEL["bruegel_winter"]
+CROSS_LEVEL["walden_ducks"] = {"about_art": "scripts/about_art.py"}
 CROSS_LEVEL["faery_garden"] = {**CROSS_LEVEL["bruegel_winter"],
                               "scatter": "wflevels/scatter.py",
                               "area_volumes": "wflevels/area_volumes.py"}
@@ -113,6 +115,10 @@ def dependencies(clock: str, root: Path = ROOT) -> list[Path]:
         result.add(directory / "woodland.json.gz")
         result.update(root / "docs/plans/2026-12-22-gnome-cuckoo-village" / name for name in
                       ("geometry.js", "export.cjs", "layout.json", "vendor/three.min.js"))
+    if clock == "walden_ducks":                 # its models are built apart; stage.py loads its own copy of day_night by path
+        result.update(root / "wflevels/walden_duck_assets" / name for name in
+                      ("walden-ducks.blend", "walden-ducks-atlas.png", "models.json"))
+        result.add(root / SHARED["day_night"])
     if clock == "monastery_village":
         result.update((root / "scripts/about_art.py", directory / "about.py",
                        root / "docs/plans/2026-12-02-himalayan-monastery-cuckoo-village/bridge-view.png"))

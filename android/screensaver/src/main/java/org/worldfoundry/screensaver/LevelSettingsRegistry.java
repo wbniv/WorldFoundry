@@ -91,7 +91,8 @@ final class LevelSettingsRegistry {
             new Entry("shackleton_shift_cuckoo_village", "shackleton-shift-cuckoo-village", "Shackleton Shift"),
             new Entry("bruegel_winter", "bruegel-winter", "Winter on the Ice"),
             new Entry("faery_garden", "faery-garden", "Færy Garden"),
-            new Entry("gnome_cuckoo_village", "gnome-cuckoo-village", "Under the Beech"))); // clocks flavor
+            new Entry("gnome_cuckoo_village", "gnome-cuckoo-village", "Under the Beech"),
+            new Entry("walden_ducks", "walden-ducks", "Walden Ducks"))); // clocks flavor
 
     private LevelSettingsRegistry() { }
 

@@ -15,10 +15,11 @@
 	int32 meshPageOffset;                 /* offset in page data for this objects page */
 	int32 shadowPageOffset;                 /* offset in page data for this objects page */
 	int32 TemplateObject;        /* Default: 0 */
-    int32 Time;               /* Minumum: 0 Maximum: 5 Default: 0 */
+	int32 Timeofday;               /* Minumum: 0 Maximum: 4 Default: 0 */
+    int32 Fastday;               /* Minumum: 0 Maximum: 1 Default: 1 */
     int32 Season;               /* Minumum: 0 Maximum: 4 Default: 0 */
     int32 Ducklings;               /* Minumum: 0 Maximum: 12 Default: 7 */
-    int32 View;               /* Minumum: 0 Maximum: 4 Default: 0 */
+    int32 Cameramotion;               /* Minumum: 0 Maximum: 4 Default: 0 */
     int32 Paddle;               /* Minumum: 0 Maximum: 1 Default: 1 */
     int32 Wakes;               /* Minumum: 0 Maximum: 1 Default: 1 */
 	int32 Showframerate;               /* Minumum: 0 Maximum: 1 Default: 1 */

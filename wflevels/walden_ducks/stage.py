@@ -58,8 +58,8 @@ SEASON_SHOWS = {"Spring": ("LeavesSpring", "Rushes", "Land"), "Summer": ("Leaves
 SEEN = 1200                      # 4 cells an adult
 SHOT_A, SHOT_B, SHOT = 1220, 1226, 1232
 REFUSED, DICTIONARY, TICKS = 1240, 1241, 1242
-SETTINGS = {"Time": 0, "Season": 0, "Ducklings": 7, "View": 0, "Paddle": 1, "Wakes": 1}     # as in waldenduckssettings.oas
-VIEWS = ("Tour", "Wide", "Brood", "Wood ducks", "Merganser")
+SETTINGS = {"Time of day": 0, "Fast day": 1, "Season": 0, "Ducklings": 7, "Camera motion": 0, "Paddle": 1, "Wakes": 1}     # as in waldenduckssettings.oas
+VIEWS = ("Journey", "Still", "Brood", "Wood ducks", "Merganser")     # Camera motion: the tour, the wide view, then one group
 
 # ---- The camera, in life metres. The engine's lens is 60 degrees high and draws nothing nearer than 0.25 m of life. --------
 WIDE_EYE, WIDE_AIM = (0.5, -6.3, 1.3), (-0.1, 2.0, 0.1)
@@ -107,14 +107,14 @@ def framed(shot, seen, beat, ducklings):
     return (x + off[0], y + off[1], AIM_Z + off[2]), (x, y, AIM_Z)
 
 
-def camera(clock, settings=tl.Settings(), view="Tour"):
+def camera(clock, settings=tl.Settings(), view="Journey"):
     m, poses = tl.resolve(clock, settings), tl.frame(clock, settings)
     seen = {a: (poses[a].x, poses[a].y, poses[a].heading, poses[a].visible) for a in tl.ADULTS}
 
     def shot(n, tour):
         return framed(sees(n, m.season, tour, m.mode == "Fast day", poses["hen"].visible), seen, m.beat, settings.ducklings)
 
-    if view != "Tour":
+    if view != "Journey":
         eye, aim = shot(VIEWS.index(view) - 1, False)
     else:
         i = max(i for i, (start, _) in enumerate(TOUR) if start <= m.beat)
@@ -142,7 +142,8 @@ def prelude(ix, wake_opacity):
 : wdl@ read-mailbox ; : wdl! write-mailbox ;
 : wdl-put write-actor-mailbox ;
 : wdl-xyz ( x y z index -- ) >r INDEXOF_Z_POS r@ wdl-put INDEXOF_Y_POS r@ wdl-put INDEXOF_X_POS r> wdl-put ;
-: wdl-setting ( default field -- v ) {ix['WaldenDucksSettings']} swap property@ if nip else drop then ;
+: wdl-holder {ix['WaldenDucksSettings']} ;
+: wdl-setting ( default field -- v ) wdl-holder swap property@ if nip else drop then ;
 \ Output scratch: 1190 x, 1191 y, 1192 z, 1193 heading, 1194 drawn, 1195 duck, 1196 adult, 1197 wake strength.
 : wdl-adult ( -- )
   1190 wdl@ {SEEN} 1196 wdl@ 4 * + wdl! 1191 wdl@ {SEEN + 1} 1196 wdl@ 4 * + wdl!
@@ -164,8 +165,22 @@ def prelude(ix, wake_opacity):
 """
 
 
+def time_index(numbers):
+    """timeline.TIMES index for the settings' numbers: what the wd-in-time binding works out."""
+    return numbers["Time of day"] + 1 if numbers["Time of day"] else 0 if numbers["Fast day"] else 1
+
+
 def bindings(fields):
-    b = {f"wd-in-{name.lower()}": f"{default} {fields[name]} wdl-setting" for name, default in SETTINGS.items()}
+    def read(name):
+        return f"{SETTINGS[name]} {fields[name]} wdl-setting"
+
+    b = {f"wd-in-{name.lower()}": read(name) for name in ("Season", "Ducklings", "Paddle", "Wakes")}
+    # The Clocks standard's two fields. scripts/audit-level-settings.py looks for a field's number right before property@.
+    # Time of day Local is Fast day (0) or the real time (1); Dawn to Night are 2 to 5. See time_index().
+    who = "wdl-holder"
+    b["wd-in-time"] = (f"{who} {fields['Time of day']} property@ if else drop 0 then "
+                       f"dup if 1 + else drop {read('Fast day')} if 0 else 1 then then")
+    b["wd-in-view"] = f"{who} {fields['Camera motion']} property@ if else drop 0 then"
     return b | {"wd-out-place": "wdl-place", "wd-out-pose": "wdl-pose"}
 
 

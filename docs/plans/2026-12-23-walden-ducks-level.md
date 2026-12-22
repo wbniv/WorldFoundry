@@ -145,12 +145,15 @@ A `waldenduckssettings` object, the pre-approved kind of engine addition. Defaul
 
 | Setting | Default | Choices |
 |---|---|---|
-| Time | Fast day | Fast day, Local, Dawn, Day, Dusk, Night |
+| Time of day | Local | Local, Dawn, Day, Dusk, Night |
+| Fast day | On | On, Off. Applies while Time of day is Local |
 | Season | Summer | Summer, Local, Spring, Autumn, Winter |
 | Ducklings | 7 | 0 to 12, live. Hidden ducklings are not posed |
-| View | Tour | Tour, Wide, Brood, Wood ducks, Merganser |
+| Camera motion | Journey | Journey, Still, Brood, Wood ducks, Merganser |
 | Paddle | On | On, Off. Off skips leg poses, to measure their cost |
 | Wakes | On | On, Off |
+
+The names changed on 2026‑12‑23 to meet the Clocks standard: Time became Time of day and Fast day, and View became Camera motion.
 
 ## The stage
 
@@ -399,3 +402,117 @@ Those two `.oad` files are identical to `584a3ce43`. `waldenduckssettings.oad` a
 - In the wide view the ducks are small and the lower half of the picture is plain water.
 - At 06:00 the brood is still inside the rushes, so its shot shows mostly reeds. At 12:30 it is hidden, as scheduled.
 - The settings sheet has an About page, but the level has no About card yet.
+
+## Phase 4 record, 2026‑12‑23
+
+The level is the last row of the Clocks pack (index 25). It stays in the rotation: the pack has no supported way to leave one
+level out. The About card has no text field, so its sentences are in its picture.
+
+A first pack skipped the task's rebuild of the other clocks and was withdrawn. Commit `6671e338a` moved every settings field
+number by 3, and the clocks' scripts hold those numbers, so 23 committed clocks no longer matched the engine. The task's rebuild
+fixes that, and is why 24 existing clocks' built files changed.
+
+`ANDROID_HOME=/home/will/android-sdk-local task build-clocks-apk`
+
+```
+BUILD SUCCESSFUL in 13s
+54 actionable tasks: 10 executed, 44 up-to-date
+verified clocks launcher manifest, adaptive layers and WF badges
+verified clocks APK bundle, roster and loading art (55 entries), level bundles stored: android/screensaver/build/outputs/apk/clocks/release/screensaver-clocks-release.apk
+  4662008  1981-01-01 01:01   lib/arm64-v8a/libwf_dream.so
+  3705388  1981-01-01 01:01   lib/armeabi-v7a/libwf_dream.so
+rc=0
+d9ebe1454f539c60165d95ac5da9ad077a9ad0873911e00b7b1fc0fd40939551  /home/will/tmp/walden-ducks/clocks-walden-ducks-d9ebe145.apk
+355088347 bytes
+```
+
+Desktop, the assembled `clocks-cd.iff` in the dev engine under Xvfb: menu, start by index, held A, then a start of every clock.
+
+```
+level-menu: showing 26 entries ("WF Clocks"), cursor on 0
+level-menu: cursor on 25 (Walden Ducks)
+level-menu: LEVEL_TO_RUN=25 (Walden Ducks)
+level-menu: level 25 starts
+menu run trouble: []
+started by id walden_ducks = index 25
+by-id run trouble: []
+desk rc=0
+26 of 26 drew without trouble
+```
+
+The sheet showed Time, Season and Ducklings (Ducks), View, Paddle and Wakes (Cove), Display, and About with its picture.
+
+`python3 scripts/audit-level-settings.py --roster clocks --strict`, then `--roster levels --strict`, then `python3 scripts/clock_rotation.py`
+
+```
+walden_ducks               WaldenDucksSettings    yes      yes      yes      yes      yes      yes      yes      MISSING  MISSING  hold A + phone
+
+26 levels audited, 2 without every setting their pack requires
+rc=1
+53 levels audited, 9 without the global settings, 2 exempt
+rc=1
+Verified rotation defaults for 26 clocks and their standalone timers
+rc=0
+```
+
+`scripts/in-linux-container.sh python3 -m pytest -q -rs -p no:cacheprovider` with these files:
+
+```
+tests/test_audit_clock_settings.py tests/test_audit_level_settings.py tests/test_clock_about.py tests/test_clock_dependencies.py tests/test_clock_players_anchored.py tests/test_clock_time_of_day.py tests/test_clocks_bundle.py tests/test_clocks_phone_touch.py tests/test_clocks_screensaver_catalog.py tests/test_dream_host_vram.py tests/test_global_level_settings.py tests/test_level_settings_registry.py tests/test_loading_art.py tests/test_rotation_timer.py tests/test_schema_view.py tests/test_screensaver_apk_assets.py tests/test_tv_picker.py tests/test_launcher_parity.py tests/test_dream_process_manifest.py tests/test_incremental_clocks.py tests/test_walden_ducks_level.py tests/test_gnome_cuckoo_village.py
+______________________ test_rosters_follow_the_manifests _______________________
+E       AssertionError: assert (14 == 12)
+E           AssertionError: balconysettings.oas: declare it as a checkbox (see global_settings.inc)
+2 failed, 511 passed in 373.49s (0:06:13)
+```
+
+Both failures repeat with the same assertions on a clean export of `a39c5b0c7`. `tests/test_walden_ducks_engine.py`, run before the
+final pack:
+
+```
+12 passed in 222.34s (0:03:42)
+```
+
+The shared "Time of day" test skips this level (`WAITING` in `tests/test_clock_time_of_day.py`), and the audit marks it
+MISSING, because its own setting is called Time and starts at Fast day. That is a decision still to confirm.
+
+## Phase 4 follow-up record, 2026‑12‑23
+
+The settings now use the Clocks standard's names, so the level passes the Clocks audit and the shared Time of day test without a
+skip. This replaces the open question at the end of the record above, and its APK. The director and timeline are unchanged:
+`stage.py` maps the new fields onto `wd-in-time` and `wd-in-view`. The 20 review captures came out byte-identical.
+
+`task test-walden-ducks-forth`, then `task test-walden-ducks-engine`
+
+```
+1 passed in 42.04s
+13 passed in 167.51s (0:02:47)
+```
+
+`python3 scripts/audit-level-settings.py --roster clocks --strict`, then `--roster levels --strict`
+
+```
+gnome_cuckoo_village       BeechSettings          yes      yes      yes      yes      yes      yes      MISSING  MISSING  yes      hold A + phone
+walden_ducks               WaldenDucksSettings    yes      yes      yes      yes      yes      yes      yes      yes      yes      hold A + phone
+26 levels audited, 1 without every setting their pack requires
+rc=1
+walden_ducks                             yes
+53 levels audited, 9 without the global settings, 2 exempt
+rc=1
+```
+
+The pack tests listed above, again; the two failures are the same two:
+
+```
+2 failed, 512 passed in 412.37s (0:06:52)
+```
+
+`ANDROID_HOME=/home/will/android-sdk-local task build-clocks-apk`
+
+```
+BUILD SUCCESSFUL in 1m 22s
+verified clocks launcher manifest, adaptive layers and WF badges
+verified clocks APK bundle, roster and loading art (55 entries), level bundles stored: android/screensaver/build/outputs/apk/clocks/release/screensaver-clocks-release.apk
+rc=0
+4156984ba823c053c16129f9b1d99eb101280d2c3f9cd39c8b2256dea9334d2b  /home/will/tmp/walden-ducks/clocks-walden-ducks-4156984b.apk
+355090439 bytes
+```

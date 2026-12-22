@@ -16,11 +16,27 @@ Everything is authored in metres of life and multiplied by 4 (`timeline.SCALE`),
 | `task test-walden-ducks-engine` | Builds the level and the dev engine, runs [the engine test](../../tests/test_walden_ducks_engine.py) headless, rewrites `review/*.png` |
 | `task test-walden-ducks-forth` | Compares the zForth director with `timeline.py` without the engine |
 
-The engine must know the `WaldenDucksSettings` type, so one built before 2026‑12‑23 cannot load the level.
+The engine must know the `WaldenDucksSettings` type and its fields, so rebuild the engine when the type changes.
 `build/walden-ducks/` belongs to the models' own review level (`task walden-ducks-engine`), which has the same level name.
 
-`WF_WALL_CLOCK=2026-07-01T16:00:05+00:00@0` freezes the clock, and `--property=WaldenDucksSettings.View=2` starts with a
+`WF_WALL_CLOCK=2026-07-01T16:00:05+00:00@0` freezes the clock, and `"--property=WaldenDucksSettings.Camera motion=2"` starts with a
 setting changed.
+
+## In the Clocks pack
+
+The level is the last row of [clocks-menu.manifest](../clocks-menu.manifest), id `walden_ducks`. It is a study of the
+Walden Pond clock's cast and has no dial. The pack has no way to keep one level out of the rotation, so it takes its turn.
+
+| Part | Where |
+|---|---|
+| Packed level | `wflevels/walden_ducks-standalone.iff`, written by `build.sh`, which also copies it to `build/walden-ducks-level/` |
+| Loading picture and About picture | `art/loading.png`, `art/about.png`, drawn by `pictures.py` from the poster's [art.py](../../docs/reference/duck-poster/art.py) |
+| About card | `about.py`. The card has no text field, so its sentences are in the picture |
+| Phone and TV settings | `walden-ducks-settings.json` in the Clocks assets, made by the build from the cooked level |
+
+`bash scripts/clocks-levels.sh update walden_ducks` rebuilds this level and the bundle. `task build-clocks-apk` builds the
+pack, and first rebuilds every clock whose inputs changed. Do not skip that step: the clocks' scripts hold settings field
+numbers, which move when a shared `.oas` file gains a field.
 
 ## Files
 
@@ -40,10 +56,11 @@ Declared in [waldenduckssettings.oas](../../wfsource/source/oas/waldenduckssetti
 
 | Setting | Choices | Default |
 |---|---|---|
-| Time | Fast day (24 hours in 4 minutes), Local, Dawn, Day, Dusk, Night | Fast day |
+| Time of day | Local, Dawn, Day, Dusk, Night. The Clocks standard's field; Dawn to Night hold that part of the day | Local |
+| Fast day | Off, On. While Time of day is Local, runs 24 hours in 4 minutes; Off keeps the real time | On |
 | Season | Summer, Local, Spring, Autumn, Winter | Summer |
 | Ducklings | 0 to 12 | 7 |
-| View | Tour, Wide, Brood, Wood ducks, Merganser | Tour |
+| Camera motion | Journey (visits everyone in turn), Still (the wide view), Brood, Wood ducks, Merganser | Journey |
 | Paddle | Off, On | On |
 | Wakes | Off, On | On |
 

@@ -1,0 +1,3 @@
+# copied or written by build.sh and generate.py before use
+walden-ducks-atlas.png
+director.fth

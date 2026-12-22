@@ -87,6 +87,7 @@ TYPES = {
     "bruegel_winter": "BruegelSettings",
     "faery_garden": "FaerySettings",
     "gnome_cuckoo_village": "BeechSettings",
+    "walden_ducks": "WaldenDucksSettings",
     "midnight_painters": "MidnightPaintersSettings",
 }
 

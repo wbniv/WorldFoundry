@@ -35,25 +35,25 @@ SETTLED = 6                      # ticks: everything is a function of the clock,
 SUMMER = "2026-07-01"
 # name -> (wall clock, settings as numbers)
 SHOTS = {
-    "local-0600": (f"{SUMMER}T06:00:00", {"Time": 1}),
-    "local-1230": (f"{SUMMER}T12:30:00", {"Time": 1}),
-    "local-1600": (f"{SUMMER}T16:00:00", {"Time": 1}),
-    "local-160005": (f"{SUMMER}T16:00:05", {"Time": 1}),
-    "wide-day": (f"{SUMMER}T10:00:50", {"View": 1}),
-    "wide-dusk": (f"{SUMMER}T10:01:36", {"View": 1}),
-    "wide-night": (f"{SUMMER}T10:02:11", {"View": 1}),
-    "wide-dawn": (f"{SUMMER}T10:02:24", {"View": 1}),
-    "brood-crossing": (f"{SUMMER}T10:00:30", {"View": 2}),
-    "brood-twelve": (f"{SUMMER}T10:00:40", {"View": 2, "Ducklings": 12}),
-    "brood-dabbling": (f"{SUMMER}T10:01:35", {"View": 2}),
-    "hen-tipping-up": (f"{SUMMER}T10:01:58", {"View": 2}),
-    "whistle-dash": (f"{SUMMER}T10:00:07", {"View": 2}),
-    "wood-ducks": (f"{SUMMER}T10:00:50", {"View": 3}),
-    "merganser-spring": (f"{SUMMER}T10:00:57", {"View": 4, "Season": 2}),
-    "merganser-diving": (f"{SUMMER}T10:02:22", {"View": 4, "Season": 2}),
-    "wide-spring": (f"{SUMMER}T10:00:50", {"View": 1, "Season": 2}),
-    "autumn-raft": (f"{SUMMER}T10:00:50", {"View": 2, "Season": 3}),
-    "wide-autumn": (f"{SUMMER}T10:00:50", {"View": 1, "Season": 3}),
+    "local-0600": (f"{SUMMER}T06:00:00", {"Fast day": 0}),
+    "local-1230": (f"{SUMMER}T12:30:00", {"Fast day": 0}),
+    "local-1600": (f"{SUMMER}T16:00:00", {"Fast day": 0}),
+    "local-160005": (f"{SUMMER}T16:00:05", {"Fast day": 0}),
+    "wide-day": (f"{SUMMER}T10:00:50", {"Camera motion": 1}),
+    "wide-dusk": (f"{SUMMER}T10:01:36", {"Camera motion": 1}),
+    "wide-night": (f"{SUMMER}T10:02:11", {"Camera motion": 1}),
+    "wide-dawn": (f"{SUMMER}T10:02:24", {"Camera motion": 1}),
+    "brood-crossing": (f"{SUMMER}T10:00:30", {"Camera motion": 2}),
+    "brood-twelve": (f"{SUMMER}T10:00:40", {"Camera motion": 2, "Ducklings": 12}),
+    "brood-dabbling": (f"{SUMMER}T10:01:35", {"Camera motion": 2}),
+    "hen-tipping-up": (f"{SUMMER}T10:01:58", {"Camera motion": 2}),
+    "whistle-dash": (f"{SUMMER}T10:00:07", {"Camera motion": 2}),
+    "wood-ducks": (f"{SUMMER}T10:00:50", {"Camera motion": 3}),
+    "merganser-spring": (f"{SUMMER}T10:00:57", {"Camera motion": 4, "Season": 2}),
+    "merganser-diving": (f"{SUMMER}T10:02:22", {"Camera motion": 4, "Season": 2}),
+    "wide-spring": (f"{SUMMER}T10:00:50", {"Camera motion": 1, "Season": 2}),
+    "autumn-raft": (f"{SUMMER}T10:00:50", {"Camera motion": 2, "Season": 3}),
+    "wide-autumn": (f"{SUMMER}T10:00:50", {"Camera motion": 1, "Season": 3}),
     "winter": (f"{SUMMER}T10:00:50", {"Season": 4}),
 }
 
@@ -182,7 +182,7 @@ def rate(count):
     build = "Debug with ASan (wf-game-dev)" if "wf-game-dev" in os.environ["WF_GAME"] else "Release"
     for paddle in (1, 0, 1):
         # From 10:00:25 in the brood's shot: the crossing, all 16 posed but the merganser, everyone swimming.
-        with Engine(f"{SUMMER}T10:00:25", {"Ducklings": 12, "View": 2, "Paddle": paddle}, log=LEVEL / "rate.log", size=(1280, 720), rate=1,
+        with Engine(f"{SUMMER}T10:00:25", {"Ducklings": 12, "Camera motion": 2, "Paddle": paddle}, log=LEVEL / "rate.log", size=(1280, 720), rate=1,
                     extra=("--frame-profile",)) as e:
             e.until(lambda: len(windows(e.log)) > count, "frame windows")
         got = windows(e.log)[1:count + 1]                # the first holds the loading
