@@ -32,6 +32,35 @@ The reference photographs include aquarium background and fins; portions may app
 
 ## In the repository, and the Discus tank
 
-Committed 2026‑11‑22 with the Aquarium's Discus tank ([plan](../../docs/plans/2026-11-22-discus-tank.md)). In git: the generators (`model.py`, `texture.py`, `export_level.py`, `check_desktop.py`, `preview.py`, `render_palettes.py`), `palettes.json`, `swim.fth`, `discus.blend`, the review scene's `textile.flags`, the brown source photograph (`brian-gratwicke-source.jpg`) and the default colourway as an indexed PNG (`wild-brown.png`; its RGB pixels equal `wild-brown.tga`). Everything else regenerates: `texture.py` writes the other colourways, the TGA files and `master-index.png`, and the review scene's cooked files come from the build commands above. The two other pattern families' photographs (`source-spotted-green.jpg`, `source-spotted.jpg`) are not committed; fetch them from the Commons pages credited above before running `texture.py`, which stops when they are missing (after writing the twelve brown colourways).
+The [Discus tank](../../docs/plans/2026-11-22-discus-tank.md) and this
+review scene share the mesh in [discus_geometry.py](discus_geometry.py).
+The tank reads the indexed `wild-brown.png` and the twelve brown-family
+entries in `palettes.json`. The two separately photographed patterns are
+available in the review scene.
 
-The mesh is in `discus_geometry.py`, moved out of `model.py` unchanged so that the tank's species module, `wflevels/aquarium/discus_school.py`, builds the same vertices, faces and UVs. The tank ships `wild-brown` only, resampled to 512 × 512.
+All three input photographs are tracked. Running `texture.py` needs no
+download. It rebuilds the indexed images, RGB textures, crops and manifest.
+Keep `discus_asset-standalone.iff.txt` under version control. It supplies
+the standalone wrapper consumed in the last build step. Blender exports
+the review level, the compiler generates the inner IFF description and INI,
+and textile builds the pages and mapping files. The desktop checker writes
+`engine.log`. These local outputs can be replaced by the next run.
+
+## Earlier colour studies
+
+The twelve [archived palettes](archive/) correspond to earlier desktop
+captures such as [cobalt](engine-cobalt.png) and [teal](engine-teal.png).
+Each Adobe Color Table stores 256 RGB triples in the index order of the
+tracked `wild-brown.png`. Together they reproduce all twelve original
+indexed PNGs and RGB TGAs without duplicating the pixel data. Recreate
+them in a separate directory from the repository root.
+
+```sh
+python3 wflevels/discus_asset/archive/restore.py /tmp/discus-colour-studies
+```
+
+These studies stay outside `palettes.json` so the live Aquarium palette
+order is unchanged. The unused [alternative artwork](texture-source-v2.png)
+is preserved separately. The tracked desktop captures, swim frames and
+GIF document earlier renders. Running the capture tools can replace them,
+so review the differences before committing new evidence.
