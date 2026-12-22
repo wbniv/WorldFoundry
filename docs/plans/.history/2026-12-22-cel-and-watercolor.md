@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/3f8326f66) | Add per-material Cel shading, ground all three Baseline rows and highlight Sea Stars caustics |
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/041b80961) | Refresh Aquarium exports and phone settings for updated field indices and clarify shader status |
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/e9a9b0ead) | Share underwater lighting across renderers and expose live Sea Stars and reef controls |
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/ae92a3c74) | Plan reusable underwater lighting and live Sea Stars controls with interactive 3D comparisons |
@@ -8,6 +9,10 @@
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/2631606f2) | Plan shared Phong and cel shading, Baseline teapot rows and Watercolor lighting trials |
 
 <!--history-meta v1
+3f8326f66	author	Will Norris
+3f8326f66	added	28
+3f8326f66	deleted	30
+3f8326f66	files	1
 041b80961	author	Will Norris
 041b80961	added	2
 041b80961	deleted	1

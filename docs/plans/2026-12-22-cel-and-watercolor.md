@@ -81,7 +81,9 @@ Compare A through D at the same camera position. Switch between rooms and inspec
 
 The [original eight teapots](2026-10-31-baseline-utah-teapots.md) share meshes across **24 pots in three rows**. Flat, Phong and Cel stand on the grid at y = 10, 17 and 24 respectively. Read down a column for shading and across a row for tessellation. Use the live row switches to isolate one shader in the front row.
 
-Before the camera and row layout changed, [Cast1 at spawn](2026-12-22-phong.html#cast1) measured **52.91 → 53.70 → 54.17 FPS** for static Flat → Phong → Flat. Phong was essentially free at that coverage. Streaming measured **30.69 → 30.03 → 30.63 FPS** with 5.43% more main-thread CPU time. Neither path showed a GPU increase. Compare cel against Phong using the same normals, first at spawn and then in close-up.
+Before the camera and row layout changed, [Cast1 at spawn](2026-12-22-phong.html#cast1) measured **52.91 → 53.70 → 54.17 FPS** for static Flat → Phong → Flat. Phong was essentially free at that coverage. Streaming measured **30.69 → 30.03 → 30.63 FPS** with 5.43% more main-thread CPU time. Neither path showed a GPU increase.
+
+The [grounded teapot measurements](../diagnostics/2026-12-22-cast1-shaders/README.md) use the new spawn camera. In the first two complete static launches, Flat → Phong → Flat → Cel → Flat held 29.97 FPS across all five windows. Compare the streamed path separately, then check close-ups.
 
 ![Cel, Phong and Flat on the floor from back to front](2026-12-22-cel-and-watercolor/baseline-three-rows.png)
 
