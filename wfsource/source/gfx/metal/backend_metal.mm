@@ -137,6 +137,7 @@ static constexpr const char* kMSL = R"MSL(
 using namespace metal;
 )MSL"
 #include "../underwater.inc"
+#include "../cel.inc"
 R"MSL(
 #ifdef WF_WATERCOLOR
 )MSL"
@@ -226,7 +227,8 @@ vertex VertexOut wf_vs(VertexIn v                  [[stage_in]],
         // Columns of the cofactor matrix give inverse transpose up to determinant.
         float3 a = u.mv[0].xyz, b = u.mv[1].xyz, c = u.mv[2].xyz;
         float3x3 cof = float3x3(cross(b,c), cross(c,a), cross(a,b));
-        o.lit = normalize(cof * v.normal) * sign(dot(a, cof[0]));
+        float3 smoothN = cof * v.normal;
+        o.lit = smoothN * rsqrt(max(dot(smoothN,smoothN),1e-12f)) * sign(dot(a, cof[0]));
     } else
 #endif
     if (u.lighting != 0) {
@@ -384,10 +386,14 @@ fragment float4 wf_fs(VertexOut v                  [[stage_in]],
 #endif
                       sampler          smp         [[sampler(0)]])
 {
+#ifdef WF_STYLE
+    float bands = u.lighting == 2 ? u.style_caustic.w : 0.0;
+    float web = u.fog != 0 && u.use_tex != 4 ? waterWeb(v.caustic,u.style_caustic.xyz) : 0.0;
+#endif
 #ifdef WF_PHONG
     float3 diffuse = v.lit;
     if (u.lighting == 2) {
-        float3 N = normalize(v.lit);
+        float3 N = v.lit * rsqrt(max(dot(v.lit,v.lit),1e-12f));
         float3 lit = u.ambient;
         if (u.hemisphere.w > 0.0) {
             float sky = 0.5 + 0.5 * dot(N, u.hemisphere.xyz);
@@ -395,8 +401,14 @@ fragment float4 wf_fs(VertexOut v                  [[stage_in]],
             lit *= mix(float3(1.0), tint, u.hemisphere.w);
         }
         for (int i = 0; i < 3; ++i) {
-            lit += u.light_color[i].xyz *
-                   max(0.0, dot(N, u.light_dir[i].xyz));
+            float sun = max(0.0,dot(N,u.light_dir[i].xyz));
+#ifdef WF_STYLE
+            if (bands != 0.0) {
+                if (i == 0 && bands < 0.0) sun += web;
+                sun = celResponse(sun,abs(bands));
+            }
+#endif
+            lit += u.light_color[i].xyz * sun;
         }
         diffuse = lit;
     }
@@ -411,12 +423,7 @@ fragment float4 wf_fs(VertexOut v                  [[stage_in]],
 #ifdef WF_STYLE
 #define WF_LIT style_lit
     float3 style_lit = WF_DIFFUSE;
-    float bands = u.style_caustic.w;
-    if (bands > 0.0) {
-        float y = max(style_lit.r, max(style_lit.g, style_lit.b));
-        if (y > 0.0) style_lit *= clamp(floor(y * bands + 0.5), 1.0, bands) / (bands * y);
-    }
-    if (u.fog != 0 && u.use_tex != 4) style_lit += float3(waterWeb(v.caustic,u.style_caustic.xyz));
+    if (bands >= 0.0) style_lit += float3(web);
 #else
 #ifdef WF_PHONG
 #define WF_LIT diffuse
@@ -1006,7 +1013,7 @@ public:
 
     void BeginLighting(const RBLighting& fx) override
     {
-        if (!_encoder || !fx.levels || _sceneFailed || _style.toonBands > 0) return;
+        if (!_encoder || !fx.levels || _sceneFailed) return;
         if (!fx.debug && !fx.baked && !fx.intensity && !fx.light[3] && !fx.power &&
             !fx.fixtureCount && fx.exposure == 1.f) return;
         Flush();
@@ -1260,7 +1267,7 @@ private:
     void BindScene()
     {
         const bool translucent = _bitmapPass || _opacity < 1.f;
-        const bool wet = _style.usesWater() && _wetBlend;
+        const bool wet = RBStyleShadingActive(_style) && _wetBlend;
         [_encoder setRenderPipelineState:(wet ? (translucent ? _wetBlend : _wetOpaque)
                                                : (translucent ? _sceneBlend : _sceneOpaque))];
         RBTextureHandle map = _fx.baked && _shader.code==wfshader::LMAP && _shader.relief
@@ -1561,7 +1568,8 @@ private:
         u.style_absorb = simd::float4{_style.absorb[0], _style.absorb[1], _style.absorb[2], float(_style.waterFlags)};
         const float cell = _style.causticScale > 0.0f ? _style.causticScale : 1.0f;
         u.style_caustic = simd::float4{_shader.code != wfshader::EMIS && _style.causticScale > 0 ? _style.causticStrength : 0.f, 6.28318530718f / cell,
-                                     _style.time, float(_style.toonBands)};
+                                     _style.time, _shader.code == wfshader::CELB ?
+                                     float(_style.celAfterWeb ? _style.toonBands : -_style.toonBands) : 0.f};
         // Phase 3: texture on iff this batch has a PixelMap that actually owns a
         // GPU texture. GetTextureHandle() follows the _parent chain, so a
         // sub-pixelmap correctly reports its atlas parent's texture.

@@ -45,17 +45,17 @@ li::marker{color:var(--accent)}
 <header>
 <small>World Foundry　 /　About copy review　 /　21 December 2026</small>
 <h1>About the levels</h1>
-<p>About text for all 14 Aquarium tanks and 24 Clocks levels. Select an image for the full artwork. Expand a card’s review notes for the level files, design and change history.</p>
+<p>About text for all 14 Aquarium tanks and 25 Clocks levels. Select an image for the full artwork. Expand a card’s review notes for the level files, design and change history.</p>
 <details><summary>What this review covers</summary>
 <p>The <a href="../../wflevels/aquarium-menu.manifest">Aquarium</a> and <a href="../../wflevels/clocks-menu.manifest">Clocks</a> menus determine the order and titles. Descriptions follow the interactive levels in this checkout. Population settings can change the number of animals on screen. Some screensaver variants have different defaults.</p>
 <p>The review compares the exported scenes, settings and animation scripts. It includes an engine credit when the history links a change to the level. A technique can appear in several levels without each one getting credit for introducing it.</p>
-<p>All 38 playable levels now carry an About picture. <a href="#seahorse_grid">Seahorse Grid</a> uses a frame from its standalone screensaver. The artwork can depict an earlier concept. The text follows the level itself.</p>
+<p>All 39 playable levels now carry an About picture. <a href="#seahorse_grid">Seahorse Grid</a> uses a frame from its standalone screensaver. The artwork can depict an earlier concept. The text follows the level itself.</p>
 <p>The <a href="../../wflevels/about_copy.inc">shared text</a> uses each embedded card’s exact title as its key. The <a href="../../tests/test_bundle_about_copy.py">coverage test</a> checks both menu manifests for missing or duplicate titles. The TV and touch forms start the description beside the large, bold name, followed by any engine credit and the featured techniques. On TV, move right from the About tab and use Up and Down to scroll. Press OK to enlarge the artwork. On touch screens, swipe the text or tap the arrows to scroll and tap the thumbnail to enlarge it. The source notes below are for review only.</p>
 </details></header>
 <nav aria-label="Browse cards">
 <input type="search" placeholder="Search names and card text" aria-label="Search names and card text">
 <select aria-label="Collection"><option value="">All levels</option><option>Aquarium</option><option>Clocks</option><option>Engine contribution</option></select>
-<button type="button">Reset</button><output aria-live="polite">38 of 38</output>
+<button type="button">Reset</button><output aria-live="polite">39 of 39</output>
 </nav>
 <main>
 <article id="aquarium" class="aquarium" data-type="Aquarium Engine contribution">
@@ -210,11 +210,11 @@ li::marker{color:var(--accent)}
 <a class="art" href="../../docs/plans/2026-12-15-aquarium-about/art/thai-reef-anime.png" aria-label="Enlarge Gulf of Thailand Reef - Anime artwork"><img src="../../docs/plans/2026-12-15-aquarium-about/art/thai-reef-anime.png" alt="Gulf of Thailand Reef - Anime About artwork" loading="lazy"></a>
 <section>
 <div class="meta"><a href="#aquarium_thai_reef_anime">Aquarium　10</a><span>v1.0.0</span></div>
-<div class="intro"><h2>Gulf of Thailand Reef - Anime</h2> <p>The Gulf reef takes on a drawn appearance. Three bands of shading and dark outlines pick out the fish against the coral. The animals retain their reactions to the approaching boxfish.</p></div>
+<div class="intro"><h2>Gulf of Thailand Reef - Anime</h2> <p>Watch the yellow boxfish turn above the reef. A band of shadow rolls across its side while its spots stay put. The reef worms pull back as it approaches.</p></div>
 <h3>Engine addition</h3>
-<p>The reef work gave the camera a setting for the number of shading bands, so each scene can choose its own look.</p>
+<p>World Foundry’s cel shader divides the light on the boxfish into distinct tones. Each material can use its own shading, so changing the bands leaves the sand and coral alone.</p>
 <h3>Featured techniques</h3>
-<ul><li>Cel shading</li><li>Selected outlines</li><li>Simplified rock geometry</li></ul>
+<ul><li>Per-material cel shading</li><li>Adjustable light bands</li><li>Ink outlines</li><li>Proximity responses</li></ul>
 </section>
 <details class="sources"><summary>Review notes &amp; sources</summary>
 <p>Both versions use the reef generator. The anime build uses three toon bands, adds outline meshes and remeshes the rocks more coarsely. Layouts can vary between visits.</p>
@@ -223,16 +223,18 @@ li::marker{color:var(--accent)}
 <p>History　<a title="Add Thai reef preview tanks and Aquarium integration" href="https://github.com/wbniv/WorldFoundry/commit/b03f5cb58985f0c6a8c8e4422b89216e28243645">b03f5cb58</a>　<a title="Metal: compile the style shader as a separate program (reef step 14 strict sweep)" href="https://github.com/wbniv/WorldFoundry/commit/51bab0f52b915d5848f998141c1f992ec7f789ae">51bab0f52</a></p>
 </details></article>
 
-<article id="aquarium_sea_stars" class="aquarium" data-type="Aquarium">
+<article id="aquarium_sea_stars" class="aquarium" data-type="Aquarium Engine contribution">
 <a class="art" href="../../docs/plans/2026-12-15-aquarium-about/art/sea-stars.png" aria-label="Enlarge Sea Stars artwork"><img src="../../docs/plans/2026-12-15-aquarium-about/art/sea-stars.png" alt="Sea Stars About artwork" loading="lazy"></a>
 <section>
 <div class="meta"><a href="#aquarium_sea_stars">Aquarium　11</a><span>v1.0.0</span></div>
-<div class="intro"><h2>Sea Stars</h2> <p>A blue sea star shares the tank with nine other animals by default. The cushion star stays in place, while the green brittle star can bend its five slender arms into hooks and S-curves.</p></div>
+<div class="intro"><h2>Sea Stars</h2> <p>Watch ribbons of light slide across the sand, climb the rocks and cross the arms of a blue sea star. These shifting patterns of focused light are called caustics.</p></div>
+<h3>Engine addition</h3>
+<p>Sea Stars showcases World Foundry’s real-time water caustics renderer. It calculates where the light falls as the animals move. Change the spacing or brightness, or freeze the light while the stars keep crawling.</p>
 <h3>Featured techniques</h3>
-<ul><li>Six species</li><li>16 joints per brittle star arm</li><li>Glass climbing</li><li>Adjustable species counts</li></ul>
+<ul><li>Real-time water caustics</li><li>Depth-dependent colour absorption</li><li>Six species</li><li>16 joints per brittle star arm</li><li>Glass climbing</li></ul>
 </section>
 <details class="sources"><summary>Review notes &amp; sources</summary>
-<p>The default companion counts are 2, 3, 2, 1 and 1. The export reserves room for 17 companions. The blue sea star is counted separately.</p>
+<p><a href="../plans/2026-12-22-underwater-lighting.html#captures">View the caustics comparisons</a>. The default companion counts are 2, 3, 2, 1 and 1. The export reserves room for 17 companions. The blue sea star is counted separately.</p>
 <p><a href="../../wflevels/aquarium_sea_stars/aquarium_sea_stars.lev"><code>aquarium_sea_stars.lev</code></a> · <a href="../../docs/plans/2026-11-20-sea-stars-settings.md">Design</a></p>
 <p><a href="../../wflevels/aquarium_sea_stars/config.py">config.py</a> · <a href="../../wflevels/aquarium_sea_stars/controller.py">controller.py</a> · <a href="../../wflevels/aquarium_sea_stars/brittle.py">brittle.py</a></p>
 <p>History　<a title="Sea Stars settings, phases 1-3: 17 residents, a settings-driven director, per-field tests" href="https://github.com/wbniv/WorldFoundry/commit/01a1da625d11dcaee2b5b4e45b79da1537992c10">01a1da625</a></p>
@@ -663,6 +665,19 @@ li::marker{color:var(--accent)}
 <p><a href="../../wflevels/faery_garden/faery_garden.lev"><code>faery_garden.lev</code></a> · <a href="../../docs/plans/2026-12-21-faery-garden-lighting.md">Design</a></p>
 <p><a href="../../wflevels/faery_garden/director.py">director.py</a> · <a href="../../wflevels/faery_garden/scene.py">scene.py</a> · <a href="../../wflevels/faery_garden/lightmaps.py">lightmaps.py</a></p>
 <p>History　<a title="Add Færy Garden clock with flying residents and UTF-8 menu support" href="https://github.com/wbniv/WorldFoundry/commit/005480a48c3f69551b6bece5d487643931dbe289">005480a48</a>　<a title="Add independent UV2 lightmaps, local lighting and bloom to Færy Garden" href="https://github.com/wbniv/WorldFoundry/commit/d62c9c57049a12b716cdba741114b4e794e961e1">d62c9c570</a>　<a title="Cull distant garden lights and composite glow before scaling on Cast1" href="https://github.com/wbniv/WorldFoundry/commit/af31f8cfddc90e91842128e996981249707690a2">af31f8cfd</a></p>
+</details></article>
+<article id="gnome_cuckoo_village" class="clocks" data-type="Clocks Engine contribution">
+<a class="art" href="../../docs/plans/2026-12-22-gnome-cuckoo-village/art/day.png" aria-label="Enlarge Under the Beech artwork"><img src="../../docs/plans/2026-12-22-gnome-cuckoo-village/art/day.png" alt="Under the Beech About artwork" loading="lazy"></a>
+<section>
+<div class="meta"><a href="#gnome_cuckoo_village">Clocks　25</a><span>v1.0.0</span></div>
+<div class="intro"><h2>Under the Beech</h2> <p>Follow a lantern beneath the beech roots to a furnished gnome home. A small clock keeps time by the hearth while the village clock towers over the paths above.</p></div>
+<h3>Engine addition</h3>
+<p>Under the Beech introduced World Foundry’s Watercolor shader. A broad wash colours the bark and clothing. A lighter wash preserves fine lines.</p>
+<h3>Featured techniques</h3>
+<ul><li>Watercolor wash and fine lines</li><li>Underground cutaway</li><li>Moving lantern light</li><li>Animated hearth</li></ul>
+</section>
+<details class="sources"><summary>Review notes &amp; sources</summary>
+<p><a href="../../wflevels/gnome_cuckoo_village/README.md">Camera tour</a> · <a href="../howto/shaders/watercolor/index.html">Watercolor study</a></p>
 </details></article>
 </main>
 <p id="empty" hidden>No matching cards. Try a shorter search or reset the filters.</p>

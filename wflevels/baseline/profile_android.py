@@ -15,10 +15,11 @@ HERE, ROOT = build.HERE, build.ROOT
 TRIAL = """
 : trial-clock INDEXOF_WALL_MINUTE read-mailbox 60 * INDEXOF_WALL_SECOND read-mailbox + ;
 : trial-elapsed
-  base-init read-mailbox 0 = if trial-clock 130 write-mailbox then
-  trial-clock 130 read-mailbox - dup 0 < if 3600 + then
-  dup 150 < if else drop trial-clock 130 write-mailbox 0 then ;
+  base-init read-mailbox 0 = if trial-clock 132 write-mailbox then
+  trial-clock 132 read-mailbox - dup 0 < if 3600 + then
+  dup 150 < if else drop trial-clock 132 write-mailbox 0 then ;
 : base-pots
+  0 base-cel-pots write-mailbox 0 base-cel-solo write-mailbox
   1 base-lower-pots write-mailbox 0 base-upper-pots write-mailbox
   trial-elapsed dup 50 < if drop 0 else 100 < if 1 else 0 then then
   dup base-solo-label read-mailbox <> if dup base-set-teapot then

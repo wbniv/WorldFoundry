@@ -132,7 +132,7 @@ public:
 	inline const _Mesh* GetMeshBlockPtr() const;
     float _emissionScale = 1.f;
     bool _receiveLocal = true;
-    bool _phong = false;
+    int _phong = 0; // INDEXOF_PHONG: 0 flat, 1 smooth, 2 cel
 	inline const _ShadowPage* GetShadowPageBlockPtr() const;
 	inline int32 GetMeshName() const;
 	// each derived class includes

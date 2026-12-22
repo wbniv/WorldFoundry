@@ -47,7 +47,7 @@ def capture(out, name, flat, phong, level=LEVEL, stream=False):
             '--vram-perm-width=1024', '--vram-perm-height=1024', '--frame-step-smoke=25',
             '--cycles=1', '-rate20', '--capture-frame=20='+str(path),
             '--property=BaselineSettings.Time of day=2', '--static-mesh='+str(int(not stream)),
-            '--property=BaselineSettings.Flat row='+str(flat),
+            '--property=BaselineSettings.Cel row=0', f'--property=BaselineSettings.Flat row='+str(flat),
             '--property=BaselineSettings.Phong row='+str(phong)]
     args.append('-L'+str(level) if level else '7')
     env = dict(os.environ, WF_WALL_CLOCK='2026-12-22T12:00:00@0', WF_REST_PORT='0',

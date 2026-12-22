@@ -7,10 +7,10 @@
 | [Impasto](2026-12-20-impasto-all-platforms.md) | The Midnight Painters uses `IMPA` for lit paint and `SKYI` for its prelit panorama. The Painted sky setting switches between Prelit and Impasto. | [Platform checks](../diagnostics/midnight-painters-2026-12-20/deployment.md) track remaining device coverage. |
 | [Watercolor](../howto/shaders/watercolor/index.html) | Under the Beech has wash and fine-line materials, live wash controls and local lighting. | Review the village lighting choices below. |
 | [Diffuse Phong](2026-12-22-phong.html#cast1) | Baseline has Flat and Phong rows. Cast1 release measurements cover both mesh paths. | Test closer views and other platforms. [Phase 2](2026-12-22-phong-todo.md) covers level adoption. |
-| [Cel shading](#reef) | Thai Reef Anime uses camera-wide toon bands, baked colours and outline geometry. | Add per-material light bands, a third Baseline row and the boxfish trial. |
-| [Underwater lighting](#underwater) | Sea Stars and both Thai reefs share absorption and caustic controls. The same water calculation runs with Flat or diffuse Phong and scene lighting. [Engine captures](2026-12-22-underwater-lighting.html#captures) show the presets. | Measure the isolated effects on Cast1, verify Metal and hardware WebGL, then test the cel ramp. |
+| [Cel shading](#reef) | The Anime boxfish body, Sea Stars rocks and third Baseline row use per-pixel light bands. | Review close turns and measure against diffuse Phong. |
+| [Underwater lighting](#underwater) | Sea Stars and both Thai reefs share absorption and caustic controls. The same water calculation runs with Flat, diffuse Phong or Cel and scene lighting. [Engine captures](2026-12-22-underwater-lighting.html#captures) show the presets. | Measure the isolated effects on Cast1, verify Metal and hardware WebGL. |
 
-**Cel shading is the remaining surface shader in this plan.** Normal mapping is a separate experiment. Gouraud stays deferred. Glossy reflections are outside this diffuse comparison.
+**All three surface shaders are implemented on the shader branch.** Normal mapping is a separate experiment. Gouraud stays deferred. Glossy reflections are outside this diffuse comparison.
 
 | First use | What the viewer should see | First decision |
 |---|---|---|
@@ -50,7 +50,7 @@ Under the Beech starts with the wash at 0%. Use the [shader HOWTO](../howto/shad
 
 [Level](../../wfsource/source/game/level.cc) supplies the camera style before choosing the lighting targets. The [Watercolor shader](../../wfsource/source/gfx/watercolor.inc) works on selected surfaces after local illumination. It leaves alpha and the separate bloom source intact. The dial stays on Standard and the lantern wick keeps its emission.
 
-[Underwater lighting](2026-12-22-underwater-lighting.html) now composes with scene lighting on the shader branch. Camera-wide toon bands still bypass that pass. Keep the water controls off for village comparisons. Test the new cel ramp with the shared water path when the ramp is available.
+Underwater lighting and per-material cel bands can run alongside scene lighting. Keep water off for the village comparisons.
 
 ### Watercolor rendering order
 
@@ -79,31 +79,28 @@ Compare A through D at the same camera position. Switch between rooms and inspec
 
 ## Baseline · One row per shader
 
-The [original eight teapots](2026-10-31-baseline-utah-teapots.md) now share their meshes with the Phong row. [Phase 1](2026-12-22-phong.html#phase1) updated the shader branch with **16 pots in two rows**. Cel shading will bring the comparison to 24. Read down a column for shading and across a row for tessellation.
+The [original eight teapots](2026-10-31-baseline-utah-teapots.md) share meshes across **24 pots in three rows**. Flat, Phong and Cel stand on the grid at y = 10, 17 and 24 respectively. Read down a column for shading and across a row for tessellation. Use the live row switches to isolate one shader in the front row.
 
-[Cast1 at spawn](2026-12-22-phong.html#cast1) measured **52.91 → 53.70 → 54.17 FPS** for static Flat → Phong → Flat. Phong was essentially free at that coverage. Streaming measured **30.69 → 30.03 → 30.63 FPS** with 5.43% more main-thread CPU time. Neither path showed a GPU increase. Compare cel against Phong using the same normals, first at spawn and then in close-up.
+Before the camera and row layout changed, [Cast1 at spawn](2026-12-22-phong.html#cast1) measured **52.91 → 53.70 → 54.17 FPS** for static Flat → Phong → Flat. Phong was essentially free at that coverage. Streaming measured **30.69 → 30.03 → 30.63 FPS** with 5.43% more main-thread CPU time. Neither path showed a GPU increase. Compare cel against Phong using the same normals, first at spawn and then in close-up.
 
-[![Current Baseline with the Phong row above Flat](2026-12-22-phong/both.png)](2026-12-22-phong/both.png)
+![Cel, Phong and Flat on the floor from back to front](2026-12-22-cel-and-watercolor/baseline-three-rows.png)
 
 [Original single-row capture](2026-10-31-baseline-utah-teapots/in-engine-spawn.png) · [Cast1 measurement view](2026-12-22-phong/cast1-flat.png)
 
-**Proposed layout after adding cel shading** · Each number is the triangle count for one pot.
+Each number is the triangle count for one pot.
 
-| Row, top to bottom | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+| Row, back to front | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | Cel | 52 | 240 | 552 | 992 | 2,256 | 4,032 | 9,120 | 16,256 |
 | Phong | 52 | 240 | 552 | 992 | 2,256 | 4,032 | 9,120 | 16,256 |
 | Original flat shading | 52 | 240 | 552 | 992 | 2,256 | 4,032 | 9,120 | 16,256 |
 
-- Extend [add_teapots](../../wflevels/baseline/generate.py) to repeat the row from [baseline.json](../../wflevels/baseline/baseline.json). Keep X spacing, Y position, scale, orientation, ceramic colour, face counts and lighting identical. Offset copies vertically, starting at 2.2 units per row. Check the spawn view and adjust spacing for clear silhouettes. Label each row once and keep the eight existing column labels. Keep the pots visual-only.
-- Reuse the [per-actor Phong selection](../../wflevels/baseline/README.md#flat-and-phong-teapots) and shared geometry. Extend the per-draw selection and batching to support a cel ramp. Keep the same camera for all three rows.
-
-- Add a complete row for each additional surface shader under test. A separate Watercolor comparison can use wash materials on one row. Hold the camera wash strength and bloom fixed across rows.
+The [generator](../../wflevels/baseline/generate.py) adds the row to the reviewed scene. [Verification](../../wflevels/baseline/verify.py) and the [ladder tests](../../tests/test_baseline_teapots.py) check the comparison. Keep future experiments on separate rows.
 - Preserve the reviewed Blender scene and existing actor references. Extend [verification](../../wflevels/baseline/verify.py) and the [ladder tests](../../tests/test_baseline_teapots.py) to check row labels, placement, shader assignments, all eight counts and unchanged geometry per column. Provide independent live visibility for each row. Keep the comparison view together and use a matched single-row view for measurements.
 
 ### What Phong and cel shading share
 
-A **normal** is the direction a surface faces. At present [mesh loading](../../wfsource/source/gfx/rendobj3.cc) computes one normal per triangle. The [lit texture path](../../wfsource/source/gfx/glpipeline/rendgtl.cc) sends that direction once. Both [GL](../../wfsource/source/gfx/glpipeline/backend_modern.cc) and [Metal](../../wfsource/source/gfx/metal/backend_metal.mm) copy it to all three corners. Interpolating three identical directions gives the same direction everywhere. A fragment shader alone cannot make the shadow sweep smoothly across the cheek.
+A **normal** is the direction a surface faces. On the Flat path [mesh loading](../../wfsource/source/gfx/rendobj3.cc) computes one normal per triangle. The [lit texture path](../../wfsource/source/gfx/glpipeline/rendgtl.cc) sends that direction once. Both [GL](../../wfsource/source/gfx/glpipeline/backend_modern.cc) and [Metal](../../wfsource/source/gfx/metal/backend_metal.mm) copy it to all three corners. Interpolating three identical directions gives the same direction everywhere. A fragment shader alone cannot make the shadow sweep smoothly across the cheek.
 
 | Mode | What varies across a triangle? | What to look for |
 |---|---|---|
@@ -115,13 +112,25 @@ A **normal** is the direction a surface faces. At present [mesh loading](../../w
 
 **Implemented for rigid meshes.** The [32 teapot patches](../../wflevels/baseline/teapot.py) provide analytic corner normals. The exporter packs the optional `NORM` stream. Both mesh paths can use it for per-pixel diffuse lighting while culling still uses geometric faces. Models without normals retain face lighting.
 
-**Before animating the reef**, make the shading normals follow deformation. Preserve hard boundaries and test nonuniform scale. Normalize after interpolation and apply the cel ramp to the lighting term before combining it with the painted markings.
+**Before extending Cel to bending surfaces**, make the shading normals follow deformation. The boxfish trial shades its rigid body while the fins move separately. Preserve hard boundaries and test nonuniform scale. Normalize after interpolation and apply the cel ramp to the lighting term before combining it with the painted markings.
 
 A rounded lighting transition cannot round the silhouette. Compare the edge of the spout separately from the highlight on the body. Keep tessellation experiments separate so the first three rows use the same triangles.
 
 <a id="reef"></a>
 
-## Thai Reef Anime · What shipped
+## Thai Reef Anime · Material comparison
+
+The [boxfish body](../../wflevels/aquarium_thai_reef/generate.py) uses a dedicated `CELB` slot. The generator smooths the five body rings across texture seams, excluding the reversed shell, fins, eyes and markings. As the fish turns, the light boundary moves across the body. The realistic sibling has no Cel slots.
+
+| Cel bands 0 · Continuous | Cel bands 3 · Stepped |
+|---|---|
+| ![Smooth body](2026-12-22-cel-and-watercolor/boxfish-smooth.png) | ![Banded body](2026-12-22-cel-and-watercolor/boxfish-cel.png) |
+
+Desktop GL, 960 × 540, layout 1, seed 7, frame 20, FPS hidden. Changing only Cel bands changed **517 pixels** within a 33 × 19 rectangle on the fish. The rest of the frame matched exactly. This checks material selection. A closer turn is still needed to judge the effect in motion.
+
+The [shared ramp](../../wfsource/source/gfx/cel.inc) rounds each sun’s diffuse response to the nearest tone with a pixel-width transition. Three tones put the thresholds at 0.25 and 0.75. Ambient light stays continuous. See the [authoring instructions](../howto/shaders.md#cel-shading).
+
+### Historical reference · Camera-wide bands
 
 The [original reef plan](2026-11-02-gulf-of-thailand-reef-tank.md) led to a real shader change in commit `b03f5cb58`. Its S3 effect is a camera option in the shared shader. Four parts of the picture come from different places.
 
@@ -138,22 +147,11 @@ The [original reef plan](2026-11-02-gulf-of-thailand-reef-tank.md) led to a real
 
 **Look at the fish and then the arch.** On desktop GL, 789,478 of 921,600 pixels changed. The entire top 220 rows of background changed. All 3,234 pixels in a 98 × 33 patch of the arch at (582, 346) stayed identical. The largest channel difference in the 65 × 48 boxfish area at (666, 265) was 51 out of 255. Coordinates start at the upper left. The background and floor occupy most of the frame, so the count says little about the quality of the fish shading.
 
-**Capture method.** Use the [style fixture](../../tests/fixtures/renderer/style-scene.json) common arguments, Layout Random, seed 7, frame 20, 1280 × 720 and `--property=ReefSettings.Show framerate=0`. Use temporary copies of the same cooked anime tank. Change only the camera’s `ToonBands` integer from 3 to 0, then restore the original. The two 3-band captures matched pixel for pixel. These are existing shader captures. This comparison isolates the existing bands. The proposed cel shader has no render yet.
+**Historical capture method.** On the pre-Cel build, use the [style fixture](../../tests/fixtures/renderer/style-scene.json) common arguments, Layout Random, seed 7, frame 20, 1280 × 720 and `--property=ReefSettings.Show framerate=0`. Use temporary copies of the same cooked anime tank. Change only the camera’s `ToonBands` integer from 3 to 0, then restore the original. The two 3-band captures matched pixel for pixel. These are existing shader captures. This comparison isolates the existing bands. The proposed cel shader has no render yet.
 
 ### Why three bands can look like two
 
-Today the vertex shader adds ambient and directional lighting. The fragment shader takes the brightest channel of that interpolated lighting, rounds it to a band and rescales the light before applying the texture. With three bands, the first transition is at 0.5. The [authored ambient light](../../wflevels/aquarium_thai_reef/generate.py) <span aria-hidden="true" style="display:inline-block;width:3em;height:1em;background:#6e7a8f;border:1px solid #0005"></span> has a blue component of 0.56. Even after [byte conversion](../../wfsource/source/game/light.cc) and [normalization](../../wfsource/source/gfx/camera.cc), that already exceeds the first threshold. Adding sunlight cannot reach the darkest step. The prelit arch instead supplies its own tones.
-
-### Proposed replacement
-
-**The signature shot is a turn.** Follow the yellow boxfish as it turns above the arch. A single shadow should travel across the belly while the spots, eye and ink silhouette stay fixed to the animal. A headband humbug crossing behind it tests whether a dark stripe stays distinct from the shadow. Keep the water and sand quiet. The first trial uses deliberate pools of light and dark on the fish, with no full-frame posterization.
-
-Start with the [shared Phong normals](#baseline). The [boxfish generator](../../wflevels/aquarium_thai_reef/reef/fishes.py) builds five rings of sixteen points, then adds separate spots, eyes, fins and snout. Smooth over the body rings, including genuine joins split for texture coordinates. Keep the markings, fins and reversed outline shell out of the body normal average. Preserve the boxfish’s squared profile. Review the existing outlines at close range before adjusting their width.
-
-1. **Keep the camera control and enable participation per draw.** Reuse `ToonBands` for scenes that want cel shading. Define zero as off, one as a single flat diffuse tone and 2–16 as the available ramp sizes. Keep the realistic tank at zero. Give the anime entry a live comparison control without changing its sibling’s settings or creating another tank.
-2. **Band the direction of light.** Pass transformed normals for lit surfaces and normalize after interpolation. Start with one sun. For three tones, use the clamped dot product of surface normal and direction toward the sun. Try thresholds at 0.25 and 0.75 with a narrow pixel-width transition using `fwidth`. Compute derivatives before alpha discard and guard zero-length normals and zero-width transitions. Map the result to shadow, half light and full light. Add continuous ambient fill separately so a bright room cannot erase a step. For multiple suns, apply the ramp to each active directional contribution and sum their tinted results. Their sum can produce additional tones.
-3. **Protect the artwork.** Keep spots, stripes, atlas alpha, prelit scenery and existing silhouette shells. Test the fish flank with smooth normals and the real deformation. A flat triangle with identical corner normals still has a flat normal everywhere. Inspect exported normals before adding polygons. Keep fog after shading and leave overlays unstyled.
-4. **Review the scenery separately.** Start the shell, sand and back wall on ordinary shading through the same per-draw selection as the teapot rows. Compare against the existing banded background. Use the fish turn as the acceptance shot. Only revisit the static bake if it clashes with the moving actors. Measure outline cost independently before considering a replacement.
+In the original camera-wide implementation the vertex shader adds ambient and directional lighting. The fragment shader takes the brightest channel of that interpolated lighting, rounds it to a band and rescales the light before applying the texture. With three bands, the first transition is at 0.5. The [authored ambient light](../../wflevels/aquarium_thai_reef/generate.py) <span aria-hidden="true" style="display:inline-block;width:3em;height:1em;background:#6e7a8f;border:1px solid #0005"></span> has a blue component of 0.56. Even after [byte conversion](../../wfsource/source/game/light.cc) and [normalization](../../wfsource/source/gfx/camera.cc), that already exceeds the first threshold. Adding sunlight cannot reach the darkest step. The prelit arch instead supplies its own tones.
 
 <a id="underwater"></a>
 
@@ -167,7 +165,7 @@ Test Phong and cel with both effects off, absorption alone, caustics alone and b
 
 ### Remaining implementation and review order
 
-1. Freeze these references. Reuse the [implemented Baseline normals and Phong row](../../wflevels/baseline/README.md#flat-and-phong-teapots) and add the cel row. Compare cel against Phong to isolate the ramp cost, keeping the normal stream fixed. Exercise the ramp on a rotating pot, an unlit patch and a three-tone prelit patch. Then check the real fish in close and wide views, both Aquarium entries and the screensaver build. Verify the realistic sibling and unrelated style-off fixtures are unchanged.
+1. Compare cel against Phong to isolate the ramp cost, keeping the normal stream fixed. Exercise the ramp on a rotating pot, an unlit patch and a three-tone prelit patch. Then check the real fish in close and wide views, both Aquarium entries and the screensaver build. Verify the realistic sibling and unrelated style-off fixtures are unchanged.
 2. Test the underwater combinations above. Separately review the implemented village wash against A through D. Choose the lighting treatment from the matched views.
 
 3. Verify desktop GL, Android GLES, WebGL 2 and Metal. Cover static and streamed draws, indexed and direct textures, cutouts, animation, context restoration and switching straight from the reef to the village and back. Inspect the first frame, the next frame and a steady pan. For C and D inspect local light, emission, filtered bloom and final colour individually.

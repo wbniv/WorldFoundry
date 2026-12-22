@@ -1324,7 +1324,7 @@ Actor::ReadSystemMailbox( int boxnum ) const
             return Scalar::zero;
         }
 
-        case EMAILBOX_PHONG: return Scalar(_phong ? 1 : 0, 0);
+        case EMAILBOX_PHONG: return Scalar(_phong, 0);
         case EMAILBOX_EMISSION_SCALE: return Scalar::FromFloat(_emissionScale);
         case EMAILBOX_RECEIVE_LOCAL_LIGHT: return Scalar(_receiveLocal ? 1 : 0,0);
         case EMAILBOX_MATERIAL_OPACITY:
@@ -1650,7 +1650,7 @@ Actor::WriteSystemMailbox( int boxnum, Scalar value )
             break;
 
     case EMAILBOX_PHONG:
-        _phong = value.AsBool();
+        _phong = value.WholePart() == 2 ? 2 : int(value.AsBool());
         if (_renderActor && _renderActor != &NULLRenderActor)
             _renderActor->SetPhong(_phong);
         break;

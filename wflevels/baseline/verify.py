@@ -46,16 +46,22 @@ def structural():
     sky=['SkySettings','SkyNight','SkyDay','SkyWarm'];pots=[v for k,v in ids.items() if k.startswith('Teapot')]
     check('teapot actor ids are appended after every earlier actor',min(pots)>max(v for k,v in ids.items() if not k.startswith('Teapot') and k not in sky and objs[k]['collection']!='PHONG'))
     check('sky actor ids are appended after the teapots',[ids[n] for n in sky]==list(range(max(pots)+1,max(pots)+5)))
+    def grounded(obj, row):
+        return abs(obj['position'][2]) < 1e-5 and abs(obj['position'][1] - cfg['row_y'] - row * cfg['row_depth']) < 1e-5
     upper=[objs[f'Phong_{f}'] for f in faces]
     check('Phong pairs share one mesh per triangle count',all(
         b['properties']['Mesh Name']==a['properties']['Mesh Name'] and b['properties']['teapot_faces']==f
-        and b['position'][:2]==a['position'][:2] and abs(b['position'][2]-cfg['row_height'])<1e-5
+        and b['position'][0]==a['position'][0] and grounded(b,1)
         and ids[b['name']]>ids['SkyWarm'] for a,b,f in zip(ladder,upper,faces)))
+    cel=[objs[f'Cel_{f}'] for f in faces]
+    check('Cel shares all eight meshes on the ground in the back row',all(
+        a['properties']['Mesh Name']==b['properties']['Mesh Name'] and a['position'][0]==b['position'][0]
+        and grounded(b,2) for a,b in zip(ladder,cel)))
     check('independent row visibility',all(o['properties']['Visibility Mailbox']==c['mailboxes'][box]
-        for row,box in [(ladder,'lower_pots'),(upper,'upper_pots')] for o in row))
-    check('row labels',all(objs[k]['collection']=='PHONG' for k in ('FlatLabel','PhongLabel','SoloLabel')))
+        for row,box in [(ladder,'lower_pots'),(upper,'upper_pots'),(cel,'cel_pots')] for o in row))
+    check('row labels',all(objs[k]['collection']=='PHONG' for k in ('FlatLabel','PhongLabel','SoloLabel','CelLabel','CelSoloLabel')))
     director=objs['Director']['properties']['Script']
-    check('actor shading selects each teapot',all(f"INDEXOF_PHONG {ids[o['name']]} write-actor-mailbox" in director for o in ladder+upper))
+    check('actor shading selects each teapot',all(f"INDEXOF_PHONG {ids[o['name']]} write-actor-mailbox" in director for o in ladder+upper+cel))
     sys.path.insert(0,str(ROOT/'scripts'))
     from audit_face_hand import find_models, chunks
     models=list(find_models((ROOT/'wflevels/baseline-standalone.iff').read_bytes()))

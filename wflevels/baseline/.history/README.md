@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/c7abffd02) | Measure Phong CPU and GPU cost on Cast1 and fix 32-bit mailbox conversion |
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/a217f82cf) | Add Phong shading, matched Baseline teapots and level catalogue with profiling evidence |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/0bd582818) | Blender exporter: textures packed in the .blend are written out |
 | [2026-12-16](https://github.com/wbniv/WorldFoundry/commit/70ec10025) | Mesh mattes are drawn after the solid world: Gompa at Dusk 21 -> 27 fps |
@@ -15,6 +16,10 @@
 | [2026-10-06](https://github.com/wbniv/WorldFoundry/commit/ef6806c23) | Implement reusable World Foundry baseline level and verification toolkit |
 
 <!--history-meta v1
+c7abffd02	author	Will Norris
+c7abffd02	added	52
+c7abffd02	deleted	0
+c7abffd02	files	1
 a217f82cf	author	Will Norris
 a217f82cf	added	48
 a217f82cf	deleted	10

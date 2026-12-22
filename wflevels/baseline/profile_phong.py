@@ -93,6 +93,7 @@ def measure(args, output):
            '--vram-width=5120', '--vram-height=2048', '--vram-slot-width=1024',
            '--vram-slot-height=1024', '--vram-perm-width=1024', '--vram-perm-height=1024',
            '--property=BaselineSettings.Time of day=2', '--property=BaselineSettings.Show framerate=1',
+           '--property=BaselineSettings.Cel row=0',
            '--property=BaselineSettings.Phong row='+str(int(args.both)),
            '--static-mesh='+str(int(not args.stream))]
     if args.cost:

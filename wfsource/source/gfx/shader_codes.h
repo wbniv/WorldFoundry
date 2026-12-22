@@ -7,6 +7,7 @@ constexpr unsigned SKYI = 0x49594b53u;
 constexpr unsigned EMIS = 0x53494d45u;
 constexpr unsigned LMAP = 0x50414d4cu;
 constexpr unsigned WATR = 0x52544157u;
+constexpr unsigned CELB = 0x424c4543u;
 constexpr unsigned WCOL = 0x4c4f4357u;
 constexpr unsigned WLIN = 0x4e494c57u;
 constexpr unsigned DIFF = 0x46464944u;

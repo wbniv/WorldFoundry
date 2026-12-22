@@ -68,27 +68,27 @@ them afterward. The sparse default retains no diagnostic actors or textures.
 Optional motion/room-transition fixtures remain pending; wedges exercise static triangle-mesh collision; slope traversal acceptance
 remains pending.
 
-## Flat and Phong teapots
+## Flat, Phong and Cel teapots
 
-The two rows at `y = 10` share eight Utah teapot meshes, with 52 to 16,256 triangles
-per pot and 33,500 per row. The triangle counts sit between rows. Each pot is
+The three ground-level rows at `y = 10, 17, 24` share eight Utah teapot meshes, with 52 to 16,256 triangles
+per pot and 33,500 per row. The triangle counts stand in front of the Flat row. Each pot is
 a visual-only platform. [teapot.py](teapot.py) evaluates the [32 Bézier patches](data/README.md)
 and their analytic corner normals. The generator stores unit directions on the
 `wf_normal` corner attribute. The exporter writes a signed 10-bit component for
 each axis of each split vertex in the optional NORM stream. Actor mailbox
-`INDEXOF_PHONG` selects per-pixel diffuse on lit Standard materials. A mesh without
+`INDEXOF_PHONG` selects Flat (0), diffuse Phong (1) or Cel (2) on lit Standard materials. A mesh without
 normals retains face lighting. Use rigid meshes until deformed normals are available.
 
-In the Teapots settings, enable both rows for comparison. Enable just one to
-see it at the original lower position for a matched view. Both off hides the
+In the Teapots settings, enable all three rows for comparison. Enable just one to
+see it at the front position for a matched view. Turning all three off hides the
 pots. The reviewed file already contains the new actors. When upgrading a
 reviewed single-row file with the Sky settings owner, run `prepare_assets.py`
 and then `blender --background --python wflevels/baseline/generate.py -- --add-phong wflevels/baseline/baseline.blend`.
-Keep `room_asset_bytes` at 16,000,000 for both rows.
+Keep `room_asset_bytes` at 24,000,000 for all three rows.
 
 Run `python3 wflevels/baseline/profile_phong.py /tmp/rows.csv` from the repo root
 on a desktop GL display. The script uses the debug bridge to switch just the
-lower pots, keeping the labels fixed, and samples FRAMERATE for three Flat → Phong
+front pots, keeping the labels fixed, and samples FRAMERATE for three Flat → Phong
 → Flat cycles at 1280 × 720 in Day. Each window follows ten seconds of warmup and
 lasts thirty seconds. Use `--stream` for the streaming path or `--both` to measure
 both rows together. See the [study](../../docs/plans/2026-12-22-phong.html#phase1).

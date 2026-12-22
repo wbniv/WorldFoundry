@@ -232,6 +232,17 @@ def test_webgl_lighting_restore(wet):
                 throw Error('water transmission or alpha mismatch');
               g.uniform3f(loc('absorb'),0,0,0);
               if(sampleWash(0).join()!==before.join()) throw Error('clear mismatch');
+              g.vertexAttrib3f(3,0,0,1);
+              g.uniform1i(loc('lighting'),2);
+              g.uniform3f(loc('light_dir[0]'),.8,0,.6);
+              g.uniform3f(loc('light_color[0]'),1,1,1);
+              g.uniform1i(loc('toon_bands'),3);
+              const banded=sampleWash(0);
+              g.uniform1i(loc('toon_bands'),0);
+              const smooth=sampleWash(0);
+              if(banded[0]>=smooth[0] || banded[3]!==smooth[3])
+                throw Error('cel response or alpha mismatch');
+              g.uniform1i(loc('lighting'),0);
             }
             g.uniform4f(loc('effect'),1,0,0,0);
             g.drawArrays(g.TRIANGLES,0,3);

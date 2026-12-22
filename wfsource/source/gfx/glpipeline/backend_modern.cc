@@ -149,7 +149,8 @@ static const char* kVS =
     "        v_paintNormal = N;\n"
     "#endif\n"
     "        if (u_lighting == 2) {\n"
-    "            v_lit = normalize(transpose(inverse(mat3(u_mv))) * sourceNormal);\n"
+    "            vec3 smoothN = transpose(inverse(mat3(u_mv))) * sourceNormal;\n"
+    "            v_lit = smoothN * inversesqrt(max(dot(smoothN,smoothN),1e-12));\n"
     "        } else {\n"
     "        vec3 lit = u_ambient;\n"
     "        if (u_hemisphere.w > 0.0) {\n"
@@ -198,6 +199,7 @@ static const char* kVS =
 
 static const char* kFS =
 #include "../underwater.inc"
+#include "../cel.inc"
     "#ifdef WF_WATERCOLOR\n"
     "in vec3 v_surface, v_eye;\n"
     "uniform vec4 u_watercolor;\n"
@@ -209,7 +211,7 @@ static const char* kFS =
     "uniform int u_lighting;\n"
     "uniform vec3 u_ambient, u_light_dir[3], u_light_color[3];\n"
     "uniform vec4 u_hemisphere;\n"
-    "vec3 diffuseLight(vec3 N) {\n"
+    "vec3 diffuseLight(vec3 N, int bands, float web) {\n"
     "        vec3 lit = u_ambient;\n"
     "        if (u_hemisphere.w > 0.0) {\n"
     "            float sky = 0.5 + 0.5 * dot(N, u_hemisphere.xyz);\n"
@@ -217,7 +219,14 @@ static const char* kFS =
     "            lit *= mix(vec3(1.0), tint, u_hemisphere.w);\n"
     "        }\n"
     "        for (int i = 0; i < 3; ++i) {\n"
-    "            lit += u_light_color[i] * max(0.0, dot(N, u_light_dir[i]));\n"
+    "            float sun = max(0.0, dot(N, u_light_dir[i]));\n"
+    "#ifdef WF_STYLE\n"
+    "            if (bands != 0) {\n"
+    "                if (i == 0 && bands < 0) sun += web;\n"
+    "                sun = celResponse(sun,float(abs(bands)));\n"
+    "            }\n"
+    "#endif\n"
+    "            lit += u_light_color[i] * sun;\n"
     "        }\n"
     "    return lit;\n"
     "}\n"
@@ -346,19 +355,14 @@ static const char* kFS =
     "#endif\n"
     "void main()\n"
     "{\n"
-    "    vec3 diffuse = u_lighting == 2 ? diffuseLight(normalize(v_lit)) : v_lit;\n"
+    "    vec3 N = v_lit * inversesqrt(max(dot(v_lit,v_lit),1e-12));\n"
     "#ifdef WF_STYLE\n"
-    "    vec3 style_lit = diffuse;\n"
-    // S3: quantise brightness y = max channel to n bands (the darkest band is
-    // 1/n, never black), scaling all three channels so the hue is kept.
-    "    if (u_toon_bands > 0) {\n"
-    "        float y = max(diffuse.r, max(diffuse.g, diffuse.b));\n"
-    "        float n = float(u_toon_bands);\n"
-    "        if (y > 0.0) style_lit *= clamp(floor(y * n + 0.5), 1.0, n) / (n * y);\n"
-    "    }\n"
-    // S2: a moving web of light on upward faces, from world x/y and level
-    // time. Apply distance once, after the surface and emission are composed.
-    "    if (u_fog != 0) style_lit += vec3(waterWeb(v_caustic,u_caustic));\n"
+    "    float web = u_fog != 0 ? waterWeb(v_caustic,u_caustic) : 0.0;\n"
+    "    int bands = u_lighting == 2 ? u_toon_bands : 0;\n"
+    "    vec3 style_lit = u_lighting == 2 ? diffuseLight(N,bands,web) : v_lit;\n"
+    "    if (bands >= 0) style_lit += vec3(web);\n"
+    "#else\n"
+    "    vec3 diffuse = u_lighting == 2 ? diffuseLight(N,0,0.0) : v_lit;\n"
     "#endif\n"
     "    vec4 c = vec4(v_color * WF_LIT, 1.0);\n"
     "    if (WF_TEX_MODE != 0) {\n"
@@ -812,7 +816,7 @@ public:
     void BeginLighting(const RBLighting& fx) override
     {
         Flush();
-        if (_customProgram || _style.toonBands > 0 || _scene.failed || !fx.levels) return;
+        if (_customProgram || _scene.failed || !fx.levels) return;
         if (!fx.debug && !fx.baked && !fx.intensity && !fx.light[3] && !fx.power &&
             !fx.fixtureCount && fx.exposure == 1.f) return;
         wflifetime::Scope scope(wflifetime::Persistent);
@@ -2068,7 +2072,8 @@ private:
             glUniformMatrix4fv(uniforms.eyeToWorld, 1, GL_FALSE, _style.eyeToWorld);
             glUniform1i(uniforms.waterFlags, _style.waterFlags);
             glUniform3fv(uniforms.absorb, 1, _style.absorb);
-            glUniform1i(uniforms.toonBands, _style.toonBands);
+            glUniform1i(uniforms.toonBands, _shader.code == wfshader::CELB ?
+                        (_style.celAfterWeb ? _style.toonBands : -_style.toonBands) : 0);
             const float cell = _style.causticScale > 0.0f ? _style.causticScale : 1.0f;
             glUniform3f(uniforms.caustic, _shader.code != wfshader::EMIS && _style.causticScale > 0 ? _style.causticStrength : 0.f,
                         6.28318530718f / cell, _style.time);

@@ -148,6 +148,17 @@ def test_sky_requires_prelit_and_keeps_pigment_at_zero_relief(decoder):
             sh.encode([(sky, flags, 'blue.tga', alpha)], chunk, 'dome')
 
 
+def test_cel_body_leaves_other_slots_standard(decoder):
+    body = {'wf_shader': 'CELB'}
+    data = sh.encode([({}, 2, 'ink.tga', 1), (body, 2, 'fish.tga', 1)], chunk, 'fish')[8:]
+    assert read(data, 2) == [None, body]
+    assert decoder(data, 2).returncode == 0
+    bad = chunk('CELB', chunk('STRN', bytes(4)))
+    assert decoder(bad, 1).returncode != 0
+    with pytest.raises(ValueError):
+        read(bad, 1)
+
+
 def test_watercolor_slots(decoder):
     wash, detail = {'wf_shader': 'WCOL'}, {'wf_shader': 'WLIN'}
     data = sh.encode([(wash, 0, '', 1), ({}, 0, '', 1),

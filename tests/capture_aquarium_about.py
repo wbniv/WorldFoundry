@@ -81,7 +81,7 @@ def capture(tank, args):
 
             def rail(im):
                 """The highlighted row of the section rail, or None while the focus is elsewhere."""
-                rows = [n for n in range(8) if im.getpixel((540, 273 + 84 * n))[1] > 100]
+                rows = [n for n in range(8) if im.getpixel((540, round((273 + 84 * n) * im.height / 1080)))[1] > 100]
                 return rows[0] if len(rows) == 1 else None
 
             def rail_moves_to(row, name="about"):

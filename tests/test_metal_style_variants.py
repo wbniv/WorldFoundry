@@ -21,7 +21,8 @@ def kmsl():
     shared = (BACKEND.parent.parent / "watercolor.inc").read_text().split('R"WC(')[1].split(')WC"')[0]
     source = BACKEND.read_text().replace(')MSL"\n#include "../watercolor.inc"\nR"MSL(', shared)
     shared = (BACKEND.parent.parent / "underwater.inc").read_text().split('R"UW(')[1].split(')UW"')[0]
-    source = source.replace(')MSL"\n#include "../underwater.inc"\nR"MSL(', shared)
+    cel = (BACKEND.parent.parent / "cel.inc").read_text().split('R"CEL(')[1].split(')CEL"')[0]
+    source = source.replace(')MSL"\n#include "../underwater.inc"\n#include "../cel.inc"\nR"MSL(', shared + cel)
     return source.split('R"MSL(', 1)[1].split(')MSL"', 1)[0]
 
 
@@ -177,6 +178,6 @@ def test_compile_material_variants_with_apple_toolchain(tmp_path):
 def test_phong_uses_interpolated_normals_in_scene_and_style():
     for variant in ("WF_SCENE", "WF_STYLE"):
         tokens = " ".join(preprocess(kmsl(), {variant, "WF_PHONG"}))
-        assert "normalize ( cof * v . normal )" in tokens
-        assert "float3 N = normalize ( v . lit )" in tokens
+        assert "smoothN = cof * v . normal" in tokens
+        assert "float3 N = v . lit * rsqrt ( max ( dot ( v . lit , v . lit )" in tokens
     assert "const bool styled = u.lighting == 2" in BACKEND.read_text()

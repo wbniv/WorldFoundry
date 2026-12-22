@@ -21,6 +21,7 @@ With the [Blender add-on](../../wftools/wf_blender/) enabled, select the mesh an
 
 | Choice | Required inputs | Useful control |
 |---|---|---|
+| Cel · `CELB` | Lit rigid material with smooth normals | [Anime boxfish](#cel-shading) |
 | Standard · `STND` | Ordinary colour or texture | Leave the dial here while testing the wall |
 | Watercolor wash · `WCOL` | Camera with **Watercolor** enabled, colour or texture | Use on bark, clothing and broad painted surfaces |
 | Watercolor fine line · `WLIN` | Same camera, smaller details | Uses 28% of the current wash for feathers and fine marks |
@@ -323,7 +324,7 @@ In [Under the Beech](../../wflevels/gnome_cuckoo_village/generate.py), choose **
 
 The [shared forward shader](../../wfsource/source/gfx/watercolor.inc) works in linear light after local illumination. The ordinary pass uses the same square and square-root transfer as scene lighting. Alpha and the separate bloom source remain untouched. The wash adds no render targets. Its procedural pigment uses model coordinates, so a bending mesh can shift through the grain. Edge pigment follows face angle. There is no depth outline, custom edge map or fluid simulation.
 
-The renderer selects the camera before choosing lighting targets. WATERCOLOR and underwater lighting can run with scene lights. Camera-wide toon bands still bypass scene lighting. Keep water and bands off for the [lantern comparison](../plans/2026-12-22-cel-and-watercolor.md#watercolor).
+The renderer selects the camera before choosing lighting targets. WATERCOLOR and underwater lighting can run with scene lights. Cel bands apply only to participating surfaces. Keep water and bands off for the [lantern comparison](../plans/2026-12-22-cel-and-watercolor.md#watercolor).
 
 #### Underwater lighting
 
@@ -332,7 +333,7 @@ Set the camera’s WaterAbsorbR, WaterAbsorbG and WaterAbsorbB per world unit. C
 For live controls, follow [Sea Stars](../../wfsource/source/oas/seastarssettings.oas). Include the shared underwater fields and diagnostics in the level settings schema. Use [ApplyUnderwater](../../wfsource/source/game/underwater.hp) on first update and on edits. It takes the absorption coefficients from the original camera each time. Live web strength and cell size are absolute, so choose defaults that match the intended scene. Rebuild the schema, level, Dream variant and phone capabilities together.
 
 * Off uses ordinary fog. Light computes transmission at vertices. Balanced adds the web. Fine computes transmission per pixel. Zero absorption restores ordinary fog in normal play.
-* Sea Stars starts on Balanced. Its Surface switch applies Phong to the rigid rocks. The moving stars retain their existing shading. Thai Reef starts on Light. Anime shares those controls and has zero authored absorption, so multiplying its coefficients still gives zero.
+* Sea Stars starts on Balanced. Its Surface switch selects Flat, Phong or Cel for the rigid rocks. The moving stars retain their existing shading. Thai Reef starts on Light. Anime shares those controls and has zero authored absorption, so multiplying its coefficients still gives zero.
 * Enable Diagnostic override for independent Linear fog, Test absorption and Test caustics switches. All three start off. Animate light freezes only the projected pattern. Use a fixed seed, camera and population for comparisons. Check the effective values in the engine’s `water-profile` log with `--frame-profile`.
 * [Shared shader math](../../wfsource/source/gfx/underwater.inc) projects the pattern in world space and applies transmission once in linear light. Emissive materials skip web reception. A combined scene program failure falls back to dry scene lighting. See the [test matrix](../plans/2026-12-22-underwater-lighting.html#controls).
 
@@ -342,7 +343,16 @@ For live controls, follow [Sea Stars](../../wfsource/source/oas/seastarssettings
 python3 tests/verify_watercolor.py --out /tmp/wf-watercolor
 ```
 
-**Isolate the shader from the artwork.** [Thai Reef Anime with Toon Bands on and off](../plans/2026-12-22-cel-and-watercolor.md#reef) shows which surfaces respond to the current shader. The posterized textures, prelit arch and outline geometry remain in both frames. The proposed per-pixel cel ramp would replace the lighting calculation.
+## Cel shading
+
+Choose Cel bands on the lit material slot and export unit corner normals through `wf_normal` into `NORM`. Smooth across UV seams on the same curved surface. Split hard edges and exclude reversed outlines. Use rigid receivers until shading normals follow deformation. Prelit materials and meshes without the normal stream retain their existing lighting.
+
+For a shared Standard mesh, set the actor mailbox `INDEXOF_PHONG` to 0 for face lighting, 1 for diffuse Phong or 2 for Cel. [Baseline](../../wflevels/baseline/README.md) compares these modes using identical geometry.
+
+**Cel bands** sets the directional response. Zero gives continuous lighting, one gives one diffuse tone and 2–16 select stepped ramps. The [shader](../../wfsource/source/gfx/cel.inc) uses pixel derivatives before alpha discard to soften each threshold. It leaves ambient fill, markings and transparency continuous.
+
+In Sea Stars choose **Surface → Cel** and enable caustics. **Cel lighting → Before ramp** lets the web push the first sun across a threshold. **After ramp** keeps the web continuous over the bands. Compare with the motion frozen. [Thai Reef Anime](../plans/2026-12-22-cel-and-watercolor.md#reef) demonstrates a single participating material.
+
 
 <a id="verify-the-change"></a>
 

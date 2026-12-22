@@ -37,6 +37,9 @@ def prepare():
     for i, text in enumerate(('FLAT', 'PHONG')):
         draw.text((64, 16+i*32), text, font=font, anchor='mm', fill='#f0f3f4')
     rows.save(HERE / 'shading.tga')
+    cel = Image.new('RGB', (128, 32), '#172028')
+    ImageDraw.Draw(cel).text((64, 16), 'CEL', font=font, anchor='mm', fill='#f0f3f4')
+    cel.save(HERE / 'cel-label.tga')
     swatch = Image.new('RGB', (128, 128), '#152c40')
     draw = ImageDraw.Draw(swatch)
     for y in range(8):

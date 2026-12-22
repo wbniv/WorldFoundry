@@ -10,6 +10,8 @@ TYPEHEADER(Reef Settings,ReefSettings)
     PROPERTY_SHEET_HEADER(Underwater lighting,1)
     TYPEENTRYINT32(Water quality,,0,3,1,"Off|Light|Balanced|Fine",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Light uses vertex absorption. Balanced adds projected light. Fine computes distance per pixel")
     @include underwater.inc
+    TYPEENTRYINT32(Cel bands,,0,16,3,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Cel materials only. Zero uses smooth lighting, one gives one tone")
+    TYPEENTRYINT32(Cel lighting,,0,1,0,"Before ramp|After ramp",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Apply projected light before or after cel banding")
     PROPERTY_SHEET_FOOTER
     @include water_diagnostics.inc
 	@include global_settings.inc

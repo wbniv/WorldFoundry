@@ -485,12 +485,12 @@
     "memory_room_asset_bytes": {
       "id": 2002,
       "readonly": true,
-      "initial": "16000000"
+      "initial": "24000000"
     },
     "memory_active_room_slots": {
       "id": 2003,
       "readonly": true,
-      "initial": "3"
+      "initial": "1"
     },
     "memory_doom_stick": {
       "id": 2004,

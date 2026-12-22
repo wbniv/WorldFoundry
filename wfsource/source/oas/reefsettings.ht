@@ -25,6 +25,8 @@
     int32 Webstrength;               /* Minumum: 0 Maximum: 100 Default: 22 */
     int32 Cellsize;               /* Minumum: 0 Maximum: 18 Default: 8 */
     int32 Animatelight;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Celbands;               /* Minumum: 0 Maximum: 16 Default: 3 */
+    int32 Cellighting;               /* Minumum: 0 Maximum: 1 Default: 0 */
     int32 Diagnosticoverride;               /* Minumum: 0 Maximum: 1 Default: 0 */
     int32 Linearfog;               /* Minumum: 0 Maximum: 1 Default: 0 */
     int32 Testabsorption;               /* Minumum: 0 Maximum: 1 Default: 0 */

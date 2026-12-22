@@ -71,6 +71,10 @@ public:
 	// eye-to-world matrix is filled in by RenderBegin.
 	void SetStyleShading(const RBStyleShading& style);
     const RBStyleShading& StyleShading() const { return _style; }
+    void SetCel(int bands, bool afterWeb) {
+        _style.toonBands = bands < 0 ? 0 : bands > 16 ? 16 : bands;
+        _style.celAfterWeb = afterWeb;
+    }
     void SetWatercolor(RBWatercolor controls) { if (_style.watercolorEnabled) _style.watercolor = controls; }
     void SetStyleTime(float seconds) {
         if (!_freezeWeb) _style.time += seconds - _lastStyleTime;

@@ -20,6 +20,8 @@ def _shader(name, source):
         body = body.replace('#include "../watercolor.inc"', json.dumps(shared))
     shared = (BACKEND.parent.parent / "underwater.inc").read_text().split('R"UW(')[1].split(')UW"')[0]
     body = body.replace('#include "../underwater.inc"', json.dumps(shared))
+    cel = (BACKEND.parent.parent / "cel.inc").read_text().split('R"CEL(')[1].split(')CEL"')[0]
+    body = body.replace('#include "../cel.inc"', json.dumps(cel))
     # Shader literals occupy their own C++ lines; ignore surrounding comments.
     return "".join(ast.literal_eval(m.group(1)) for line in body.splitlines()
                    if (m := re.match(r'^\s*("(?:[^"\\]|\\.)*")', line)))
@@ -162,9 +164,29 @@ int main(int argc, char** argv) {
             glUniform4f(wash, 0, .7f, .6f, .45f);
             if (!checkFill(0,1,0,102)) return 15;
         }
+        // A plain receiver keeps continuous ambient under a cel-enabled view.
         glUniform1i(glGetUniformLocation(p,"u_toon_bands"),3);
-        glDrawArrays(GL_TRIANGLES,0,3); glFinish(); glReadPixels(8,8,1,1,GL_RGBA,GL_UNSIGNED_BYTE,rgba);
-        if (!(rgba[0] >= 80 && rgba[0] <= 90)) { std::cerr << "toon pixel " << int(rgba[0]); return 9; }
+        if (!checkFill(0,1,0,102)) return 19;
+        glUniform1i(glGetUniformLocation(p,"u_lighting"),2);
+        glUniform3f(glGetUniformLocation(p,"u_ambient"),.1f,.1f,.1f);
+        glUniform3f(glGetUniformLocation(p,"u_light_color[0]"),.8f,.8f,.8f);
+        auto cel = [&](float cosine, int bands, int expected) {
+            glUniform1i(glGetUniformLocation(p,"u_toon_bands"),bands);
+            glUniform3f(glGetUniformLocation(p,"u_light_dir[0]"),0,0,cosine);
+            return checkFill(0,1,0,expected);
+        };
+        if (!cel(.20f,3,26) || !cel(.30f,3,128) || !cel(.70f,3,128) ||
+            !cel(.8f,3,230) || !cel(.2f,1,230) || !cel(.2f,0,66) ||
+            !cel(.2f,16,66) || !cel(.5f,2,128)) return 20;
+        // At 0.1 incidence a 0.2 web crosses the first three-tone threshold.
+        glUniform1i(glGetUniformLocation(p,"u_fog"),1);
+        glUniform3f(glGetUniformLocation(p,"u_caustic"),.2f,0,0);
+        if (!cel(.1f,-3,128) || !cel(.1f,3,77)) return 21;
+        glUniform3f(glGetUniformLocation(p,"u_caustic"),0,0,0);
+        glUniform1i(glGetUniformLocation(p,"u_fog"),0);
+        glUniform1i(glGetUniformLocation(p,"u_lighting"),1);
+        glUniform3f(glGetUniformLocation(p,"u_ambient"),.4f,.4f,.4f);
+        glUniform3f(glGetUniformLocation(p,"u_light_color[0]"),0,0,0);
         glUniform1i(glGetUniformLocation(p,"u_toon_bands"),0);
         glUniform1i(glGetUniformLocation(p,"u_fog"),1);
         glUniform3f(glGetUniformLocation(p,"u_caustic"),0.6f,1.0f,0);

@@ -715,6 +715,31 @@ for name, obj, width in outline_specs:
             outline_atlas['wf_prelit'] = True
             outline_atlas['wf_baked_vertex_color'] = True
     actual_hull_triangles[name] = add_outline(obj.data, width, outline_atlas if separated_rock else None)
+    if name == 'BoxfishVisual':
+        # Only the five rigid body rings receive cel shading. The rig animates
+        # separate fins. Keep their normals, the ink shell and all markings
+        # out of the shared position average, including duplicated UV seams.
+        data = obj.data
+        body = mat.copy()
+        body.name = 'boxfish-cel'
+        body['wf_shader'] = 'CELB'
+        data.materials.append(body)
+        from collections import defaultdict
+        from mathutils import Vector
+        normals = defaultdict(lambda: Vector((0, 0, 0)))
+        body_faces = list(data.polygons)[:2 + 4 * 16]
+        assert [len(f.vertices) for f in body_faces] == [16, 16] + [4] * 64
+        for face in body_faces:
+            face.material_index = len(data.materials)-1
+            for index in face.vertices:
+                normals[tuple(data.vertices[index].co)] += face.normal
+        directions = data.attributes.new('wf_normal', 'FLOAT_VECTOR', 'CORNER')
+        for face in data.polygons:
+            for li in face.loop_indices:
+                normal = face.normal
+                if face.material_index == len(data.materials)-1:
+                    normal = normals[tuple(data.vertices[data.loops[li].vertex_index].co)].normalized()
+                directions.data[li].vector = normal if normal.length_squared else (0, 0, 1)
 # Static budgets (plan W5b) count what can be visible at once, not every loaded group:
 # the Fixed arrangement, and the worst Random set = the three heroes with their dressing,
 # the two largest fillers (D6: at most 5 rocks, heroes first) and every colony clump.

@@ -99,7 +99,8 @@ struct RBUnderwater
 
 struct RBStyleShading : RBUnderwater
 {
-    int   toonBands;        // S3: lighting brightness bands; 0 = off
+    int   toonBands;        // CELB directional light levels, zero selects continuous diffuse
+    bool celAfterWeb;       // true projects the web after the ramp
     bool watercolorEnabled;
     RBWatercolor watercolor; // Independent of the water / toon program and compatible with local lights.
     float eyeToWorld[16];   // camera's world matrix (eye space to world), GL column-major

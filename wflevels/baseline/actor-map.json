@@ -43,7 +43,17 @@
     "Phong_16256": 41,
     "FlatLabel": 42,
     "PhongLabel": 43,
-    "SoloLabel": 44
+    "SoloLabel": 44,
+    "Cel_52": 45,
+    "Cel_240": 46,
+    "Cel_552": 47,
+    "Cel_992": 48,
+    "Cel_2256": 49,
+    "Cel_4032": 50,
+    "Cel_9120": 51,
+    "Cel_16256": 52,
+    "CelLabel": 53,
+    "CelSoloLabel": 54
   },
   "preset": "default"
 }

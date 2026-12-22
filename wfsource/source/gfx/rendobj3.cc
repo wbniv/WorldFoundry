@@ -477,7 +477,7 @@ RenderObject3D::RenderObject3D(Memory& memory, binistream& input,int32 userData,
                 if (slot.code == wfshader::STND || (slot.code == wfshader::IMPA && !slot.strength)) continue;
                 Material& mat = materials[i];
                 if (slot.code == wfshader::EMIS || slot.code == wfshader::WATR ||
-                    slot.code == wfshader::WCOL || slot.code == wfshader::WLIN) {
+                    slot.code == wfshader::WCOL || slot.code == wfshader::WLIN || slot.code == wfshader::CELB) {
                     mat._shader.code = slot.code;
                     mat._shader.strength = slot.strength / 65536.f;
                     continue;

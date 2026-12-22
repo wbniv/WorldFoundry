@@ -23,6 +23,7 @@ bool ApplyUnderwater(const Settings& settings)
     water.waterFlags |= RBUnderwater::LiveWater;
     if (trial) water.waterFlags |= settings.Linearfog ? RBUnderwater::ForceFog : RBUnderwater::ClearFog;
     camera.SetUnderwater(water, settings.Animatelight != 0);
+    camera.SetCel(settings.Celbands, settings.Cellighting != 0);
     if (wf_profile::enabled()) {
         const bool attenuation = water.absorb[0] > 0 || water.absorb[1] > 0 || water.absorb[2] > 0;
         fprintf(stderr, "water-profile: quality=%d diagnostic=%d fog=%d absorption=%g,%g,%g web=%g cell=%g animate=%d pixel=%d\n",
