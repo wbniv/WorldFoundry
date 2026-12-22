@@ -3,9 +3,12 @@
 Build the rotating screensaver and standalone level from the repository root.
 
 ```sh
-WF_ROTATION_TIMER=1 bash wflevels/faery_garden/build.sh
+bash wflevels/faery_garden/build.sh
 pytest -q tests/test_faery_garden.py tests/test_crabs.py
 ```
+
+The default build includes the WF Clocks rotation timer. Use `WF_ROTATION_TIMER=0`
+only for standalone testing. Rebuild with defaults before packing or committing.
 
 Cottage Walk starts at the oak, tours the west lane, returns past the clock and
 waterfall, and visits the east lane. Journey keeps the original pond tour.
