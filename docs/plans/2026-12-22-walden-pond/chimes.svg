@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="426" viewBox="0 0 1100 426" role="img" aria-labelledby="title desc">
+<title id="title">Mirror Cove at six o’clock</title>
+<desc id="desc">Six rings launch 1.4 seconds apart. Each reaches the dial one second later, triggering a short glint. The camera remains still until 24 seconds past the hour.</desc>
+<rect width="1100" height="426" rx="14" fill="#172d2a"/>
+<g font-family="system-ui, sans-serif" fill="#f6f1e6" font-size="19">
+<text x="38" y="47" font-family="Georgia, serif" font-size="32">Six o’clock on the pond</text>
+<circle cx="635" cy="40" r="7" fill="#8bd6ca"/><text x="654" y="46">Ring starts</text>
+<path d="M842 31l9 9-9 9-9-9Z" fill="#fce0a6"/><text x="862" y="46">Markers glint</text>
+<text x="38" y="95" fill="#b0c9bf">Seconds</text>
+<path d="M156 110v217" stroke="#37534e"/><text x="156" y="95" text-anchor="middle" fill="#b0c9bf">6:00</text>
+<path d="M244 110v217" stroke="#37534e"/><text x="244" y="95" text-anchor="middle" fill="#b0c9bf">+1</text>
+<path d="M332 110v217" stroke="#37534e"/><text x="332" y="95" text-anchor="middle" fill="#b0c9bf">+2</text>
+<path d="M420 110v217" stroke="#37534e"/><text x="420" y="95" text-anchor="middle" fill="#b0c9bf">+3</text>
+<path d="M508 110v217" stroke="#37534e"/><text x="508" y="95" text-anchor="middle" fill="#b0c9bf">+4</text>
+<path d="M596 110v217" stroke="#37534e"/><text x="596" y="95" text-anchor="middle" fill="#b0c9bf">+5</text>
+<path d="M684 110v217" stroke="#37534e"/><text x="684" y="95" text-anchor="middle" fill="#b0c9bf">+6</text>
+<path d="M772 110v217" stroke="#37534e"/><text x="772" y="95" text-anchor="middle" fill="#b0c9bf">+7</text>
+<path d="M860 110v217" stroke="#37534e"/><text x="860" y="95" text-anchor="middle" fill="#b0c9bf">+8</text>
+<path d="M948 110v217" stroke="#37534e"/><text x="948" y="95" text-anchor="middle" fill="#b0c9bf">+9</text>
+<path d="M1036 110v217" stroke="#37534e"/><text x="1036" y="95" text-anchor="middle" fill="#b0c9bf">+10</text>
+<text x="38" y="134">Wave 1</text><path d="M244 128h88" stroke="#8bd6ca" stroke-width="4"/><circle cx="244" cy="128" r="7" fill="#8bd6ca"/><path d="M332 118l10 10-10 10-10-10Z" fill="#fce0a6"/><text x="354" y="134" fill="#fce0a6">+2.0</text>
+<text x="38" y="170">Wave 2</text><path d="M367.2 164h88" stroke="#8bd6ca" stroke-width="4"/><circle cx="367.2" cy="164" r="7" fill="#8bd6ca"/><path d="M455.2 154l10 10-10 10-10-10Z" fill="#fce0a6"/><text x="477.2" y="170" fill="#fce0a6">+3.4</text>
+<text x="38" y="206">Wave 3</text><path d="M490.4 200h88" stroke="#8bd6ca" stroke-width="4"/><circle cx="490.4" cy="200" r="7" fill="#8bd6ca"/><path d="M578.4 190l10 10-10 10-10-10Z" fill="#fce0a6"/><text x="600.4" y="206" fill="#fce0a6">+4.8</text>
+<text x="38" y="242">Wave 4</text><path d="M613.5999999999999 236h88" stroke="#8bd6ca" stroke-width="4"/><circle cx="613.5999999999999" cy="236" r="7" fill="#8bd6ca"/><path d="M701.5999999999999 226l10 10-10 10-10-10Z" fill="#fce0a6"/><text x="723.5999999999999" y="242" fill="#fce0a6">+6.2</text>
+<text x="38" y="278">Wave 5</text><path d="M736.8 272h88" stroke="#8bd6ca" stroke-width="4"/><circle cx="736.8" cy="272" r="7" fill="#8bd6ca"/><path d="M824.8 262l10 10-10 10-10-10Z" fill="#fce0a6"/><text x="846.8" y="278" fill="#fce0a6">+7.6</text>
+<text x="38" y="314">Wave 6</text><path d="M860 308h88" stroke="#8bd6ca" stroke-width="4"/><circle cx="860" cy="308" r="7" fill="#8bd6ca"/><path d="M948 298l10 10-10 10-10-10Z" fill="#fce0a6"/><text x="970" y="314" fill="#fce0a6">+9.0</text>
+<path d="M38 350H1062" stroke="#506860"/>
+<text x="38" y="392" fill="#fce0a6">+0 s   Loon dives</text><text x="358" y="392">+17 s   Loon returns</text><text x="1048" y="392" text-anchor="end">+24 s   Camera resumes</text>
+</g></svg>

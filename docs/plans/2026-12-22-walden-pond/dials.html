@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Walden Pond · Three ways to tell time</title>
+<style>
+*{box-sizing:border-box}body{background:#172522;color:#f4e7cf;max-width:1390px;margin:auto;padding:1.5vw;font:17px/1.5 system-ui}header,nav,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}h1{font:34px Georgia;margin:0 auto 0 0}button,select{font:inherit;color:inherit;background:#293d36;border:1px solid #77847b;border-radius:7px;padding:.35em .8em;cursor:pointer}button[aria-pressed=true]{color:#172522;background:#f2d499}img{width:100%;display:block;border-radius:8px}#hero{width:100%;max-height:72vh;object-fit:contain;margin:18px auto 8px}p{margin:.6em 0}main{display:grid;grid-template-columns:repeat(3,1fr);gap:1vw;text-align:center}figure{margin:0}figcaption{font:24px Georgia;margin:12px auto}canvas{width:100%;display:block;border-radius:9px}input{accent-color:#e6c37f;flex:1;min-width:140px}output{font:26px Georgia;color:#fce0a6}footer{margin:20px auto}small{color:#c4c9b6}a{color:#fce0a6}h2{margin:28px 0 10px;font:28px Georgia}
+@media(max-width:740px){main{grid-template-columns:1fr}header{justify-content:center}button{font-size:14px}body{padding:12px}}
+</style>
+<header><h1>Walden Pond</h1><nav><button data-id="0">2 · Heartwood</button><button data-id="1">7 · Moss bank</button><button data-id="2">6 · Mirror Cove</button></nav></header>
+<a id="big" target="_blank"><img id="hero" alt="Selected Walden Pond clock painting"></a>
+<p id="caption"></p><small>Select a painting above or click it to see full size. These are visual targets. The dial studies below share one adjustable time.</small>
+<h2>Six o’clock is the real test</h2>
+<footer><output id="digital"></output><input aria-label="Minute of twelve-hour cycle" type="range" min="0" max="719" value="360" id="minute"><button data-time="610">10:10</button><button data-time="195">3:15</button><button data-time="360">6:00</button><button data-time="455">7:35</button><button id="play">Play 12 hours</button><select id="season" aria-label="Season"><option>Spring</option><option>Summer</option><option>Autumn</option><option>Winter</option></select></footer>
+<main></main>
+<p>Compare the short, broad hour hand with the long, tapered minute hand. At 6:00 they split across the waterline. At 7:35 both are below it. The reflected arch carries the lower markers. The two hands always keep their true angles.</p>
+<small>These vector studies test hand positions and seasonal substitutions. The simulated lower arc is a design device. The full landscape paintings remain fixed.</small>
+<script>
+const $=s=>document.querySelector(s),names=['2 · Heartwood','7 · Moss bank','6 · Mirror Cove'],PI=Math.PI;
+const notes=['Autumn · The iron hands pivot on the pith. Carved Roman letters share the end grain with years of growth.','Spring · Four large white blooms establish the quarters. Eight low violet clusters separate them.','Selected design · Twilight · A single bent branch above the water becomes a complete circle in reflection.'];
+function show(i){$('#hero').src=$('#big').href=['oak','grove','mirror'][i]+'.jpg';$('#caption').textContent=notes[i];document.querySelectorAll('[data-id]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.id===i))}
+document.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>show(+b.dataset.id));show(2);
+$('main').innerHTML=names.map(n=>'<figure><figcaption>'+n+'</figcaption><canvas width="480" height="480" aria-label="'+n+'"></canvas></figure>').join('');
+function render(cv,i,t,s){
+ const c=cv.getContext('2d');c.setTransform(1,0,0,1,240,240);
+ function oval(x,y,r,h,color){c.fillStyle=color;c.beginPath();c.ellipse(x,y,r,h,0,0,PI*2);c.fill()}
+ function stroke(r,start,end,color,w){c.beginPath();c.arc(0,0,r,start,end);c.strokeStyle=color;c.lineWidth=w;c.stroke()}
+ function turn(a,fn){c.save();c.rotate(a);fn();c.restore()}
+ function flower(x,y,r,col,n){c.save();c.translate(x,y);for(let k=0;k<n;k++)turn(k*2*PI/n,()=>oval(0,-r*.53,r*.35,r*.59,col));oval(0,0,r*.22,r*.22,'#e9b75d');c.restore()}
+ c.fillStyle=['#37402c','#455034','#694725','#aabcc2'][s];c.fillRect(-240,-240,480,480);
+ if(i===0){
+  for(let j=0;j<58;j++)turn(j*PI/29,()=>oval(0,-208,21,16+6*Math.sin(j*7),'#4b3119'));
+  oval(0,0,207,207,'#dca769');
+  for(let j=9;j<206;j+=5){c.save();c.translate(Math.sin(j/16)*4,Math.cos(j/15)*3);stroke(j,0,2*PI,'#97502355',1.5);c.restore()}
+  if(s===3)stroke(213,PI*1.21,PI*1.73,'#f2f2ea',27);
+  c.fillStyle='#321c10';c.font='bold 33px Georgia';c.textAlign='center';c.textBaseline='middle';
+  'XII I II III IV V VI VII VIII IX X XI'.split(' ').forEach((n,k)=>c.fillText(n,169*Math.sin(k*PI/6),-169*Math.cos(k*PI/6)))
+ }else if(i===1){
+  oval(0,0,209,209,['#344728','#28432a','#4a411d','#304139'][s]);
+  for(let k=0;k<12;k++)turn(k*PI/6,()=>{
+   let major=k%3===0;
+   for(let j=-1;j<=1;j++)turn(j*.11,()=>oval(0,-180,16,42,s===3?'#556b63':'#69793c'));
+   if(major)flower(0,-172,40,['#fff5dd','#ffce55','#f58033','#fbfcf9'][s],[3,9,5,6][s]);
+   else for(let j=-1;j<=1;j++)flower(j*14,-174+j*j*12,14,['#c39bed','#faeee6','#ecc56d','#df6041'][s],s===3?1:5)
+  })
+ }else{
+  const g=c.createLinearGradient(0,-240,0,240);g.addColorStop(0,'#83879a');g.addColorStop(.49,'#ffd6a1');g.addColorStop(.5,s===3?'#e4f3fa':'#e8b68f');g.addColorStop(1,s===3?'#88a9bc':'#7c7897');c.fillStyle=g;c.fillRect(-240,-240,480,480);
+  stroke(190,PI,2*PI,'#493223',15);stroke(190,0,PI,s===3?'#547584':'#593827bb',13);
+  if(s!==3)for(let j=0;j<35;j++){c.fillStyle='#ffe4c34a';c.fillRect(-240,j*6,480,1+j%3)}
+  for(let k=0;k<12;k++)turn(k*PI/6,()=>{c.fillStyle='#392820';c.fillRect(-6,-201,12,k%3?28:39);c.fillStyle='#fce0a6';c.fillRect(-3,-199,6,k%3?24:35)})
+ }
+ for(const [a,len,w] of [[t*PI/360,97,11],[t*PI/30,i===1?134:148,6]])turn(a,()=>{
+  c.beginPath();c.moveTo(-w*.48,10);c.lineTo(-w,-len*.76);c.lineTo(0,-len);c.lineTo(w,-len*.76);c.lineTo(w*.48,10);c.closePath();c.fillStyle=i===1?'#ffe699':'#241916';c.strokeStyle=i===1?'#23150c':'#ffe6ae';c.lineWidth=2;c.fill();c.stroke()});
+ oval(0,0,13,13,'#392417');oval(0,0,6,6,'#e8b65e')
+}
+let timer;function update(){let t=+$('#minute').value;$('#digital').textContent=(Math.floor(t/60)||12)+':'+String(t%60).padStart(2,'0');document.querySelectorAll('canvas').forEach((c,i)=>render(c,i,t,$('#season').selectedIndex))}
+function stop(){clearInterval(timer);timer=null;$('#play').textContent='Play 12 hours'}
+$('#play').onclick=()=>{if(timer)return stop();let count=0;$('#play').textContent='Pause';timer=setInterval(()=>{$('#minute').value=(+$('#minute').value+1)%720;update();if(++count===720)stop()},40)};
+$('#minute').oninput=()=>{stop();update()};$('#season').onchange=update;document.querySelectorAll('[data-time]').forEach(b=>b.onclick=()=>{stop();$('#minute').value=b.dataset.time;update()});update()
+</script></html>

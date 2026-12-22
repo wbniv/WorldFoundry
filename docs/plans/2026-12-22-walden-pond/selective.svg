@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="490" viewBox="0 0 1100 490" role="img" aria-label="Two inputs from one mirrored camera. A low resolution shore and a tightly cropped full density arch combine on the visible pond. The reed hands are drawn once.">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#8e8fa4"/><stop offset=".5" stop-color="#ffce9e"/><stop offset="1" stop-color="#838296"/></linearGradient>
+<pattern id="alpha" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#304b44"/><path d="M0 0h12v12H0zM12 12h12v12H12z" fill="#38564f"/></pattern>
+<g id="bank"><rect width="320" height="180" fill="url(#sky)"/><path d="M0 94L0 49L12 63L20 36L36 70L69 76L79 67L100 78L143 80L162 69L180 74L205 63L244 56L260 61L287 42L300 56L320 34V94" fill="#4d5042"/></g>
+<g id="arc" stroke-width="7" fill="none"><path d="M-60 0 A60 60 0 0 0 60 0" stroke="#472d1b"/>
+<path d="M0 52V63M26 45L31 54M45 26L54 31M-26 45L-31 54M-45 26L-54 31" stroke="#ffe9a4" stroke-width="3"/></g>
+</defs>
+<rect width="1100" height="490" rx="13" fill="#142924"/>
+<g font-family="system-ui, sans-serif" fill="#f9edda" font-size="18">
+<text x="36" y="49" font-size="31" font-family="Georgia, serif">One mirrored view, two sampling rates</text>
+<text x="36" y="99" fill="#f9ce92">1   Scenery · 480 × 270</text>
+<text x="390" y="99" fill="#f9ce92">2   Selected object · crop</text>
+<text x="744" y="99" fill="#f9ce92">3   Main view · 1920 × 1080</text>
+<g transform="translate(36 123)"><use href="#bank" transform="translate(0 180) scale(1 -1)"/><rect x="29" y="85" width="154" height="86" stroke="#fbf7e8" stroke-width="2" stroke-dasharray="6 4" fill="none"/></g>
+<g transform="translate(390 123)"><rect width="320" height="180" fill="url(#alpha)"/><use href="#arc" transform="translate(160 32) scale(2.06)"/></g>
+<g transform="translate(744 123)"><use href="#bank"/><use href="#bank" transform="translate(0 188) scale(1 -1)" opacity=".25"/><use href="#arc" transform="translate(106 94)"/><use href="#arc" transform="translate(106 94) scale(1 -1)"/><path d="M46 94h9M157 94h9" stroke="#ffe9a4" stroke-width="4"/><path d="M92 69L106 94L139 132" stroke="#332418" stroke-width="4"/><circle cx="106" cy="94" r="5" fill="#322820"/></g>
+<text x="36" y="343">The distant bank can be soft.</text><text x="36" y="372">Exclude the arch and hands.</text>
+<text x="390" y="343">Only the lower arc needs a</text><text x="390" y="372">sharp edge against the pond.</text>
+<text x="744" y="343">Composite on visible water.</text><text x="744" y="372">Draw each pointer just once.</text>
+<path d="M36 410H1064" stroke="#547165"/>
+<text x="36" y="451" fill="#afcfc5">Schematic · The crop is enlarged here. Its pixel spacing follows the main display, including during a pan.</text>
+</g></svg>

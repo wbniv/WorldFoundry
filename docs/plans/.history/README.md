@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/5e35417d7) | Record Signal Cathedral audio response and quiet recovery on Cast2 |
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/13be91177) | Reduce Færy Garden density and profile Cottage Walk by day and night |
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/bfd499488) | Plan Walden Pond clock with landscape studies and interactive sightline tests |
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/f7669f68d) | Index the Signal Cathedral native screensaver plan |
@@ -178,6 +179,10 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+5e35417d7	author	Will Norris
+5e35417d7	added	1
+5e35417d7	deleted	1
+5e35417d7	files	1
 13be91177	author	Will Norris
 13be91177	added	1
 13be91177	deleted	0

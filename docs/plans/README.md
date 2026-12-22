@@ -609,4 +609,4 @@ rows on commit.*
 | [Chromecast Auto scene resolution](2026-12-22-chromecast-auto-resolution.md) | Use 800 × 450 across levels on Chromecast HD and 4K. Compare six sizes in the FPS chart. | Modern GL |
 | [Signal Cathedral](2026-12-22-signal-cathedral.md) | Drive stained glass with eight audio bands and watch a small network predict bass hits. | Audio response verified on Cast2 | Feature |
 | [Combine lit and prelit static triangles without sorting](2026-12-22-static-mesh-prelit-batching.md) | Measure eligible draw boundaries and preserve triangle order by encoding vertex lighting in compact GL meshes. | Proposed | Investigation |
-| [Walden Pond](2026-12-22-walden-pond.md) | Study a brass watch at Thoreau’s Cove, seasonal woodland, an hourly train and camera-correct water reflections. | Awaiting design review | Feature |
+| [Walden Pond](2026-12-22-walden-pond.md) | A bent sapling and its reflection form the clock face, with seasonal woodland and an hourly train. | Mirror Cove selected | Feature |
