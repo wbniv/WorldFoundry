@@ -56,6 +56,8 @@ ASSETS = {
     "advent": {"assets/cd.iff": "android/screensaver/build/advent-assets/cd.iff",
                "assets/menu-cd.iff": "android/screensaver/build/advent-assets/menu-cd.iff",
                "assets/wf_args.txt": "android/screensaver/build/advent-assets/wf_args.txt"},
+    "cathedral": {"assets/cd.iff": "android/screensaver/build/cathedral-assets/cd.iff",
+                  "assets/levels.manifest": "android/screensaver/src/cathedral/assets/levels.manifest"},
     "choir": {"assets/cd.iff": "android/screensaver/build/choir-assets/cd.iff",
               "assets/levels.manifest": "android/screensaver/src/choir/assets/levels.manifest"},
     "crabs": {"assets/cd.iff": "android/screensaver/build/crabs-assets/cd.iff",

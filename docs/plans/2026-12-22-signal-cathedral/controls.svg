@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 674" width="1200" height="674" role="img"><title>Inspection lives outside idle playback</title>
+<rect x="0" y="0" width="1200" height="674" rx="15" fill="#0b1426" stroke="none" stroke-width="1.6"/>
+<text x="44" y="48" fill="#ffd186" style="font-family:monospace;font-size:21px" text-anchor="start" >S C   /   11</text>
+<text x="1158" y="48" fill="#aec1df" style="font-family:monospace;font-size:20px" text-anchor="end" >CONTROLS   /   PROPOSED</text>
+<text x="42" y="109" fill="#f3f2ed" style="font-family:serif;font-size:41px" text-anchor="start" >Inspection lives outside idle playback</text>
+<path d="M44 136 L1156 136" fill="none" stroke="#324363" stroke-width="2" stroke-dasharray="none"/>
+<rect x="56" y="194" width="290" height="111" rx="10" fill="#151f36" stroke="#77caff" stroke-width="1.6"/>
+<text x="201" y="235" fill="#77caff" style="font-family:sans-serif;font-size:26px" text-anchor="middle" >Preview</text>
+<text x="201" y="273" fill="#f3f2ed" style="font-family:sans-serif;font-size:21px" text-anchor="middle" >Choose a scene</text>
+<rect x="455" y="194" width="290" height="111" rx="10" fill="#151f36" stroke="#6cf2d7" stroke-width="1.6"/>
+<text x="600" y="235" fill="#6cf2d7" style="font-family:sans-serif;font-size:26px" text-anchor="middle" >Listen</text>
+<text x="600" y="273" fill="#f3f2ed" style="font-family:sans-serif;font-size:21px" text-anchor="middle" >Room fills the TV</text>
+<rect x="854" y="194" width="290" height="111" rx="10" fill="#151f36" stroke="#ffd186" stroke-width="1.6"/>
+<text x="999" y="235" fill="#ffd186" style="font-family:sans-serif;font-size:26px" text-anchor="middle" >Inspect</text>
+<text x="999" y="273" fill="#f3f2ed" style="font-family:sans-serif;font-size:21px" text-anchor="middle" >Freeze one reading</text>
+<path d="M357 249 L441 249" fill="none" stroke="#aec1df" stroke-width="2" stroke-dasharray="none"/>
+<path d="M441 249 L429.9171812132264 255.79493397609858" fill="none" stroke="#aec1df" stroke-width="2" stroke-dasharray="none"/>
+<path d="M441 249 L429.9171812132264 242.20506602390142" fill="none" stroke="#aec1df" stroke-width="2" stroke-dasharray="none"/>
+<path d="M757 249 L838 249" fill="none" stroke="#aec1df" stroke-width="2" stroke-dasharray="none"/>
+<path d="M838 249 L826.9171812132264 255.79493397609858" fill="none" stroke="#aec1df" stroke-width="2" stroke-dasharray="none"/>
+<path d="M838 249 L826.9171812132264 242.20506602390142" fill="none" stroke="#aec1df" stroke-width="2" stroke-dasharray="none"/>
+<text x="399" y="222" fill="#aec1df" style="font-family:sans-serif;font-size:19px" text-anchor="middle" >OK</text>
+<text x="798" y="222" fill="#aec1df" style="font-family:sans-serif;font-size:19px" text-anchor="middle" >Inspect</text>
+<path d="M995 309 L995 365" fill="none" stroke="#ffd186" stroke-width="2" stroke-dasharray="none"/>
+<path d="M995 365 L601 365" fill="none" stroke="#ffd186" stroke-width="2" stroke-dasharray="none"/>
+<path d="M601 365 L601 311" fill="none" stroke="#ffd186" stroke-width="2" stroke-dasharray="none"/>
+<path d="M601 311 L607.7949339760986 322.0828187867736" fill="none" stroke="#ffd186" stroke-width="2" stroke-dasharray="none"/>
+<path d="M601 311 L594.2050660239014 322.0828187867736" fill="none" stroke="#ffd186" stroke-width="2" stroke-dasharray="none"/>
+<text x="796" y="349" fill="#ffd186" style="font-family:sans-serif;font-size:21px" text-anchor="middle" >Back restores motion</text>
+<path d="M474 307 L474 392" fill="none" stroke="#6cf2d7" stroke-width="2" stroke-dasharray="none"/>
+<path d="M474 392 L199 392" fill="none" stroke="#6cf2d7" stroke-width="2" stroke-dasharray="none"/>
+<path d="M199 392 L199 313" fill="none" stroke="#6cf2d7" stroke-width="2" stroke-dasharray="none"/>
+<path d="M199 313 L205.79493397609858 324.0828187867736" fill="none" stroke="#6cf2d7" stroke-width="2" stroke-dasharray="none"/>
+<path d="M199 313 L192.20506602390142 324.0828187867736" fill="none" stroke="#6cf2d7" stroke-width="2" stroke-dasharray="none"/>
+<text x="328" y="375" fill="#6cf2d7" style="font-family:sans-serif;font-size:21px" text-anchor="middle" >Back</text>
+<rect x="57" y="436" width="1085" height="132" rx="10" fill="#151f36" stroke="none" stroke-width="1.6"/>
+<text x="86" y="488" fill="#c0acff" style="font-family:sans-serif;font-size:26px" text-anchor="start" >System Dream</text>
+<text x="86" y="530" fill="#aec1df" style="font-family:sans-serif;font-size:22px" text-anchor="start" >Unattended</text>
+<path d="M325 504 L443 504" fill="none" stroke="#c0acff" stroke-width="2" stroke-dasharray="none"/>
+<path d="M443 504 L431.9171812132264 510.79493397609855" fill="none" stroke="#c0acff" stroke-width="2" stroke-dasharray="none"/>
+<path d="M443 504 L431.9171812132264 497.20506602390145" fill="none" stroke="#c0acff" stroke-width="2" stroke-dasharray="none"/>
+<text x="481" y="488" fill="#f3f2ed" style="font-family:sans-serif;font-size:26px" text-anchor="start" >Silent flight</text>
+<text x="481" y="530" fill="#aec1df" style="font-family:sans-serif;font-size:22px" text-anchor="start" >No controls</text>
+<path d="M726 504 L828 504" fill="none" stroke="#c0acff" stroke-width="2" stroke-dasharray="none"/>
+<path d="M828 504 L816.9171812132264 510.79493397609855" fill="none" stroke="#c0acff" stroke-width="2" stroke-dasharray="none"/>
+<path d="M828 504 L816.9171812132264 497.20506602390145" fill="none" stroke="#c0acff" stroke-width="2" stroke-dasharray="none"/>
+<text x="867" y="488" fill="#f3f2ed" style="font-family:sans-serif;font-size:26px" text-anchor="start" >Dismiss</text>
+<text x="867" y="530" fill="#aec1df" style="font-family:sans-serif;font-size:22px" text-anchor="start" >System handles input</text>
+<path d="M44 603 L1156 603" fill="none" stroke="#324363" stroke-width="2" stroke-dasharray="none"/>
+<text x="44" y="645" fill="#aec1df" style="font-family:sans-serif;font-size:22px" text-anchor="start" >Keep the picture clear in the living room. Analysis belongs to a deliberate inspection session.</text>
+</svg>

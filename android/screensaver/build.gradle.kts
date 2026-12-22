@@ -130,6 +130,12 @@ android {
             versionCode = 4
             versionName = "0.4"
         }
+        create("cathedral") {
+            dimension = "dream"
+            applicationId = "org.worldfoundry.game.signalcathedral"
+            versionCode = 1
+            versionName = "0.1"
+        }
         create("choir") {
             dimension = "dream"
             applicationId = "org.worldfoundry.game.crabchoir"
@@ -223,6 +229,11 @@ android {
     sourceSets.getByName("aquarium").assets.srcDir(aquariumCatalogAssets)
     sourceSets.getByName("aquarium").assets.srcDir(aquariumLoadingAssets)
     sourceSets.getByName("clocks").assets.setSrcDirs(listOf(clocksBundleAssets, clocksCatalogAssets, clocksLoadingAssets))
+    // Same activity, JNI receiver and eight-band contract, separate package and level.
+    sourceSets.getByName("cathedral") {
+        java.srcDir("src/choir/java")
+        assets.srcDir(layout.buildDirectory.dir("cathedral-assets"))
+    }
     sourceSets.getByName("choir").assets.srcDir(layout.buildDirectory.dir("choir-assets"))
     sourceSets.getByName("crabs").assets.srcDir(layout.buildDirectory.dir("crabs-assets"))
     sourceSets.getByName("crabs").assets.srcDir(crabsLoadingAssets)

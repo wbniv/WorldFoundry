@@ -1,0 +1,210 @@
+"""Build a standalone Signal Cathedral from prelit, faceted geometry."""
+import sys
+from math import cos, sin, pi, tau
+from pathlib import Path
+
+import bpy
+
+here = Path(__file__).resolve().parent
+sys.path.insert(0, str(here.parent / "crabs"))
+from generate import actor, Mesh, place, export_scene_to_lev, wf_blender
+from model import rgb
+
+sky, mint, coral, gold = "60ceff", "50ffcf", "ff6249", "ffd177"
+ivory, brass, ink = "fff2cd", "b58b5e", "101530"
+inputs = [(-8,10,5), (-6,10,10), (-2.8,10,14), (2.8,10,14), (6,10,10), (8,10,5)]
+hidden = [(-9,28,8),(-7,28,13),(-4,28,16),(0,28,18),(4,28,16),(7,28,13),(9,28,8),(0,28,4)]
+outputs = [(0,46,16),(-5.5,46,9),(5.5,46,4.5)]
+
+
+def face(m, points, color):
+    m.faces.append(tuple(m.vertex(p, rgb(color)) for p in points))
+
+
+def radial(p, r, a):
+    return p[0]+r*cos(a), p[1], p[2]+r*sin(a)
+
+
+def ring(m, p, radius, width, color, steps=64, dash=False):
+    for i in range(steps):
+        if dash and i%2:
+            continue
+        a,b = i*tau/steps,(i+1)*tau/steps
+        face(m,[radial(p,radius+d,t) for d,t in ((0,a),(0,b),(width,b),(width,a))],color)
+
+
+def rose():
+    m = Mesh()
+    p = (0,57,10)
+    for r in (1.7,2.1,5.2,6.5,7.4,7.8):
+        ring(m,p,r,.085,brass,96)
+    for i in range(24):
+        a=i*tau/24
+        for r,R,col in [(0,1.6,"8d5378"),(2.2,6.2,("463878","264785","734976")[i%3]),(6.25,7.3,"be6f61")]:
+            pts=[radial(p,r,a),radial(p,(r+R)/2,a+.12),radial(p,R,a),radial(p,(r+R)/2,a-.12)]
+            face(m,pts,col)
+            for q,u in zip(pts,pts[1:]+pts[:1]):
+                m.rod(q,u,.035,.035,brass,4)
+        m.ball(radial(p,7.58,a),(.1,)*3,gold,6,3)
+    place("Rose",m)
+
+
+def hall():
+    m=Mesh()
+    for i in range(-6,6):
+        for j in range(-3,10):
+            x,y=i*2,j*6
+            face(m,[(x,y,0),(x+2,y,0),(x+2,y+6,0),(x,y+6,0)],
+                 ("10182f","14213b")[(i+j)%2])
+    for i in range(-6,7):
+        x=i*2
+        face(m,[(x,-18,.015),(x+.035,-18,.015),(x+.035,60,.015),(x,60,.015)],
+             brass if abs(i)==2 else "394660")
+    face(m,[(-13,60,0),(13,60,0),(13,60,26),(-13,60,26)],"1a1b40")
+    face(m,[(-13,-18,25),(13,-18,25),(13,60,25),(-13,60,25)],"0a1026")
+    place("Marble",m)
+    for n,y in enumerate(range(-12,61,6)):
+        m=Mesh()
+        for side in (-1,1):
+            x=12*side
+            face(m,[(x,y-6,0),(x,y,0),(x,y,25),(x,y-6,25)],ink)
+            for i in range(5):
+                for j in range(8):
+                    if j==7 and i!=2:
+                        continue
+                    mid=y-5+i
+                    z=3.3+1.8*j
+                    face(m,[(x*.995,mid+a,z+b) for a,b in [(0,-.91),(.5,0),(0,.91),(-.5,0)]],
+                         ("384881","256287","54589b","6c509b","ab6475")[(i*i+j*3+n)%5])
+            x=side*11.45
+            m.rod((x,y,0),(x,y,12),.48,.38,"3b3658",10)
+            for z in (.4,.77,11.5,12):
+                m.rod((x,y,z),(x,y,z+.15),.65,.66,brass,10)
+            m.ball((side*10.95,y,2.7),(.18,.24,.41),gold)
+            for i in range(14):
+                def rib(j,d):
+                    a=j*pi/28
+                    return side*(11.45+d)*cos(a),y,12+11.3*sin(a)
+                m.rod(rib(i,0),rib(i+1,0),.27,.27,"504567",6)
+                m.rod(rib(i,-.35),rib(i+1,-.35),.043,.043,gold,4)
+        place("Arch%02d"%n,m)
+
+
+def glazing():
+    """Independent low/high thresholds light panes on both sides of every bay."""
+    for j in range(8):
+        for tier in range(2):
+            m=Mesh()
+            color=("4778bd", "59c6e4", "83ded4", "88abdf",
+                   "ac86d2", "e29099", "efb573", "ffe1a5")[j]
+            for y in range(0,61,6):
+                for side in (-1,1):
+                    for i in ([2] if tier==0 else [1,3]):
+                        mid=y-5+i
+                        z=3.3+1.8*j
+                        face(m,[(side*11.88,mid+a,z+b) for a,b in
+                                [(0,-.79),(.42,0),(0,.79),(-.42,0)]],color)
+                    x=side*(3.2+j*.72)
+                    w=.09+.13*tier
+                    face(m,[(x+a,y-3+b,.04+tier*.02) for a,b in
+                            [(0,-2),(-w,0),(0,2),(w,0)]],color)
+            box=500+j+8*tier
+            place("Pane%d"%box,m,**{"Visibility Mailbox":box})
+
+
+def network():
+    motion = []
+    def moving(name, mesh, pos, box, cue):
+        obj = place(name,mesh,pos,**{"Visibility Mailbox":box})
+        actors = [o for o in bpy.context.scene.objects if o.get("wf_schema_path")]
+        motion.append(f"{cue} {actors.index(obj)+1}")
+
+    m=Mesh()
+    for sources,ends in ((inputs,hidden),(hidden,outputs[:1])):
+        for p in sources:
+            for q in ends:
+                def strand(k):
+                    f=k/10
+                    return tuple(a+(b-a)*f-(2.4*sin(pi*f) if j==2 else 0)
+                                 for j,(a,b) in enumerate(zip(p,q)))
+                for i in range(10):
+                    a,b=strand(i),strand(i+1)
+                    face(m,[a,b,(b[0],b[1],b[2]+.034),(a[0],a[1],a[2]+.034)],"5982a7")
+    place("Wires",m)
+    for j,p in enumerate(inputs+hidden+outputs):
+        m=Mesh()
+        radius=.52 if j<6 else .72 if j<14 else 1.05
+        for d in (1.2,1.47):
+            ring(m,p,radius*d,.039,sky if j<6 else gold,36)
+        for k in range(12):
+            m.ball(radial(p,radius*1.33,tau*k/12),(.054,)*3,ivory,5,3)
+        m.rod(p,(p[0],p[1],23),.015,.015,brass,3)
+        m.ball(p,(radius*.52,)*3,"364779")
+        place("Pendant%02d"%j,m)
+        for color,box in ([(sky,258+j)] if j<6 else
+                         [(mint,265+j-6),(coral,273+j-6)] if j<14 else
+                         [(sky,281)] if j==14 else [(gold,264)] if j==15 else [(coral,282)]):
+            m=Mesh()
+            m.ball(p,(radius,)*3,color,12,7)
+            m.ball((p[0],p[1]-radius*.92,p[2]),(.24*radius,)*3,ivory)
+            if j<6:
+                m.points=[tuple(v-a for v,a in zip(q,p)) for q in m.points]
+                moving("Core%d"%box,m,p,box,f"{p[0]} {p[2]} {j}")
+                motion[-1]+=" voice"
+            else:
+                place("Core%d"%box,m,**{"Visibility Mailbox":box})
+    for j,(x,_,z) in enumerate(hidden):
+        m=Mesh()
+        color=(coral, gold, ivory, mint, sky, mint, gold, coral)[j]
+        ring(m,(0,0,0),.52,.15,color,32)
+        m.ball((0,0,0),(.26,)*3,color)
+        moving("Resonator%d"%j,m,(x,27,z),1,f"{x} {z} {j}")
+        motion[-1]+=" lamp"
+    for i in range(6):
+        for offset,col in ((240,sky),(246,coral),(252,mint)):
+            m=Mesh()
+            ring(m,(0,50+(offset-240)*.06,10),4.3+i*1.01,.19 if offset==240 else .35,col,96,offset==240)
+            place("Halo%d"%(offset+i),m,**{"Visibility Mailbox":offset+i})
+    m=Mesh()
+    m.ball((0,51,10),(1.68,.5,1.68),gold,24,12)
+    ring(m,(0,51,10),9.55,.13,gold,96)
+    place("Strike",m,**{"Visibility Mailbox":264})
+    return motion
+
+
+def build(out):
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    wf_blender.register()
+    actor("Level","levelobj")
+    actor("Room","room",bounds=(-30,-28,-10,30,75,40))
+    director=actor("Director","director")
+    actor("Player","player",pos=(0,17,0))
+    eye=(0,-14,9)
+    actor("Camera","camera",pos=eye,Mobility="Camera",**{"Moves Between Rooms":"True","FoggingStartDistance":900.,"FoggingCompleteDistance":1000.})
+    actor("LookAt","target",pos=(0,55,9))
+    actor("cs_wide","camshot",pos=eye,Follow="LookAt",Target="LookAt",Rotation="Fixed",
+          Hither=.25,Yon=200.,FOV=32.,**{"Track Object":"LookAt","Position X":"Absolute",
+          "Position Y":"Absolute","Position Z":"Absolute","Pan Time In Seconds":0.})
+    actor("Ambient","light",lightType="Ambient",lightRed=1.,lightGreen=1.,lightBlue=1.)
+    actor("Background","matte",**{"Matte Type":"Color","Background Color":0x070b1a})
+    hall()
+    rose()
+    glazing()
+    motion=network()
+    seed=701
+    init=[]
+    for k in range(56):
+        seed=(1664525*seed+1013904223)%2**32
+        init.append(f"{seed/2**32-.5:.7f} {400+k} write-mailbox")
+    script=": init-weights\n"+"\n".join(init)+" ;\n"+(here/"director.fth").read_text()
+    script+="\n: perform tick lens display "+" ".join(motion)+" forecast .5 > live & 1 & 281 putsc surprise abs .45 > 1 & 282 putsc ;\nperform\n"
+    director["wf_Script"]=script
+    bpy.context.view_layer.update()
+    (out/"director.fth").write_text(script)
+    bpy.ops.wm.save_as_mainfile(filepath=str(out/"signal_cathedral.blend"))
+    ok,msg=export_scene_to_lev(bpy.context,str(out/"signal_cathedral.lev"))
+    if not ok:
+        raise RuntimeError(msg)
+
+
+build(Path(sys.argv[-1]))

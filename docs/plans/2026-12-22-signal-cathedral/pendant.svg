@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660" role="img"><title>One neuron, four readable parts</title>
+<rect x="0" y="0" width="1200" height="660" rx="15" fill="#0b1426" stroke="none" stroke-width="1.6"/>
+<text x="44" y="48" fill="#ffd186" style="font-family:monospace;font-size:21px" text-anchor="start" >S C   /   03</text>
+<text x="1158" y="48" fill="#aec1df" style="font-family:monospace;font-size:20px" text-anchor="end" >MATERIALS   /   PENDANT</text>
+<text x="42" y="109" fill="#f3f2ed" style="font-family:serif;font-size:41px" text-anchor="start" >One neuron, four readable parts</text>
+<path d="M44 136 L1156 136" fill="none" stroke="#324363" stroke-width="2" stroke-dasharray="none"/>
+<path d="M416,361 L400.3249722427793,419.5 L358.88740122992226,377.0467807963563 Z" stroke="#6cf2d7" stroke-width="2" fill="#204557"/>
+<path d="M358.88740122992226 377.0467807963563 L299 361" fill="none" stroke="#6cf2d7" stroke-width="1.35" stroke-dasharray="none"/>
+<circle cx="448" cy="361" r="6" fill="#ffd186" stroke="none" stroke-width="2"/>
+<path d="M400.3249722427793,419.5 L357.5,462.3249722427793 L342.84062043356596,404.84062043356596 Z" stroke="#6cf2d7" stroke-width="2" fill="#366479"/>
+<path d="M342.84062043356596 404.84062043356596 L299 361" fill="none" stroke="#6cf2d7" stroke-width="1.35" stroke-dasharray="none"/>
+<circle cx="428.0377851638814" cy="435.5" r="3" fill="#ffd186" stroke="none" stroke-width="2"/>
+<path d="M357.5,462.3249722427793 L299,478 L315.0467807963563,420.8874012299222 Z" stroke="#6cf2d7" stroke-width="2" fill="#204557"/>
+<path d="M315.0467807963563 420.8874012299222 L299 361" fill="none" stroke="#6cf2d7" stroke-width="1.35" stroke-dasharray="none"/>
+<circle cx="373.5" cy="490.0377851638814" r="3" fill="#ffd186" stroke="none" stroke-width="2"/>
+<path d="M299,478 L240.50000000000003,462.3249722427793 L282.9532192036437,420.88740122992226 Z" stroke="#6cf2d7" stroke-width="2" fill="#366479"/>
+<path d="M282.9532192036437 420.88740122992226 L299 361" fill="none" stroke="#6cf2d7" stroke-width="1.35" stroke-dasharray="none"/>
+<circle cx="299" cy="510" r="6" fill="#ffd186" stroke="none" stroke-width="2"/>
+<path d="M240.50000000000003,462.3249722427793 L197.6750277572207,419.50000000000006 L255.15937956643404,404.84062043356596 Z" stroke="#6cf2d7" stroke-width="2" fill="#204557"/>
+<path d="M255.15937956643404 404.84062043356596 L299 361" fill="none" stroke="#6cf2d7" stroke-width="1.35" stroke-dasharray="none"/>
+<circle cx="224.50000000000003" cy="490.0377851638814" r="3" fill="#ffd186" stroke="none" stroke-width="2"/>
+<path d="M197.67502775722068,419.5 L182,361 L239.11259877007777,377.0467807963563 Z" stroke="#6cf2d7" stroke-width="2" fill="#366479"/>
+<path d="M239.11259877007777 377.0467807963563 L299 361" fill="none" stroke="#6cf2d7" stroke-width="1.35" stroke-dasharray="none"/>
+<circle cx="169.96221483611862" cy="435.5" r="3" fill="#ffd186" stroke="none" stroke-width="2"/>
+<path d="M182,361 L197.67502775722068,302.50000000000006 L239.11259877007777,344.9532192036437 Z" stroke="#6cf2d7" stroke-width="2" fill="#204557"/>
+<path d="M239.11259877007777 344.9532192036437 L299 361" fill="none" stroke="#6cf2d7" stroke-width="1.35" stroke-dasharray="none"/>
+<circle cx="150" cy="361" r="6" fill="#ffd186" stroke="none" stroke-width="2"/>
+<path d="M197.67502775722068,302.50000000000006 L240.49999999999994,259.67502775722073 L255.15937956643404,317.15937956643404 Z" stroke="#6cf2d7" stroke-width="2" fill="#366479"/>
+<path d="M255.15937956643404 317.15937956643404 L299 361" fill="none" stroke="#6cf2d7" stroke-width="1.35" stroke-dasharray="none"/>
+<circle cx="169.96221483611862" cy="286.50000000000006" r="3" fill="#ffd186" stroke="none" stroke-width="2"/>
+<path d="M240.49999999999994,259.67502775722073 L299,244 L282.95321920364364,301.1125987700778 Z" stroke="#6cf2d7" stroke-width="2" fill="#204557"/>
+<path d="M282.95321920364364 301.1125987700778 L299 361" fill="none" stroke="#6cf2d7" stroke-width="1.35" stroke-dasharray="none"/>
+<circle cx="224.49999999999994" cy="231.96221483611868" r="3" fill="#ffd186" stroke="none" stroke-width="2"/>
+<path d="M299,244 L357.5,259.6750277572207 L315.04678079635624,301.11259877007774 Z" stroke="#6cf2d7" stroke-width="2" fill="#366479"/>
+<path d="M315.04678079635624 301.11259877007774 L299 361" fill="none" stroke="#6cf2d7" stroke-width="1.35" stroke-dasharray="none"/>
+<circle cx="299" cy="212" r="6" fill="#ffd186" stroke="none" stroke-width="2"/>
+<path d="M357.5,259.6750277572207 L400.3249722427793,302.50000000000006 L342.84062043356596,317.15937956643404 Z" stroke="#6cf2d7" stroke-width="2" fill="#204557"/>
+<path d="M342.84062043356596 317.15937956643404 L299 361" fill="none" stroke="#6cf2d7" stroke-width="1.35" stroke-dasharray="none"/>
+<circle cx="373.5" cy="231.96221483611865" r="3" fill="#ffd186" stroke="none" stroke-width="2"/>
+<path d="M400.32497224277927,302.49999999999994 L416,360.99999999999994 L358.8874012299222,344.95321920364364 Z" stroke="#6cf2d7" stroke-width="2" fill="#366479"/>
+<path d="M358.8874012299222 344.95321920364364 L299 361" fill="none" stroke="#6cf2d7" stroke-width="1.35" stroke-dasharray="none"/>
+<circle cx="428.0377851638813" cy="286.49999999999994" r="3" fill="#ffd186" stroke="none" stroke-width="2"/>
+<circle cx="299" cy="361" r="117" fill="none" stroke="#6cf2d7" stroke-width="2"/>
+<circle cx="299" cy="361" r="62" fill="none" stroke="#6cf2d7" stroke-width="2"/>
+<circle cx="299" cy="361" r="158" fill="none" stroke="#ffd186" stroke-width="2"/>
+<circle cx="299" cy="361" r="35" fill="#6cf2d7" stroke="none" stroke-width="2"/>
+<circle cx="299" cy="361" r="17" fill="#f3f2ed" stroke="none" stroke-width="2"/>
+<ellipse cx="299" cy="361" rx="186" ry="46" transform="rotate(21 299 361)" stroke="#77caff" fill="none" stroke-width="1.5"/>
+<ellipse cx="299" cy="361" rx="186" ry="46" transform="rotate(81 299 361)" stroke="#77caff" fill="none" stroke-width="1.5"/>
+<ellipse cx="299" cy="361" rx="186" ry="46" transform="rotate(141 299 361)" stroke="#77caff" fill="none" stroke-width="1.5"/>
+<path d="M300 174 L530 194" fill="none" stroke="#ffd186" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M530 194 L569 194" fill="none" stroke="#ffd186" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="300" cy="174" r="5" fill="#ffd186" stroke="none" stroke-width="2"/>
+<text x="591" y="200" fill="#ffd186" style="font-family:sans-serif;font-size:27px" text-anchor="start" >Suspension</text>
+<text x="591" y="236" fill="#aec1df" style="font-family:sans-serif;font-size:22px" text-anchor="start" >A fine thread locates the floating object.</text>
+<path d="M406 305 L530 294" fill="none" stroke="#6cf2d7" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M530 294 L569 294" fill="none" stroke="#6cf2d7" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="406" cy="305" r="5" fill="#6cf2d7" stroke="none" stroke-width="2"/>
+<text x="591" y="300" fill="#6cf2d7" style="font-family:sans-serif;font-size:27px" text-anchor="start" >Cut shell</text>
+<text x="591" y="336" fill="#aec1df" style="font-family:sans-serif;font-size:22px" text-anchor="start" >Twelve facets keep a silhouette at rest.</text>
+<path d="M318 369 L530 394" fill="none" stroke="#f3f2ed" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M530 394 L569 394" fill="none" stroke="#f3f2ed" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="318" cy="369" r="5" fill="#f3f2ed" stroke="none" stroke-width="2"/>
+<text x="591" y="400" fill="#f3f2ed" style="font-family:sans-serif;font-size:27px" text-anchor="start" >Luminous heart</text>
+<text x="591" y="436" fill="#aec1df" style="font-family:sans-serif;font-size:22px" text-anchor="start" >Its radius follows the absolute activation.</text>
+<path d="M445 456 L530 494" fill="none" stroke="#77caff" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M530 494 L569 494" fill="none" stroke="#77caff" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="445" cy="456" r="5" fill="#77caff" stroke="none" stroke-width="2"/>
+<text x="591" y="500" fill="#77caff" style="font-family:sans-serif;font-size:27px" text-anchor="start" >Orbit</text>
+<text x="591" y="536" fill="#aec1df" style="font-family:sans-serif;font-size:22px" text-anchor="start" >Motion slows with the room. Freeze it on request.</text>
+<path d="M300 143 L300 202" fill="none" stroke="#ffd186" stroke-width="2" stroke-dasharray="none"/>
+<path d="M44 589 L1156 589" fill="none" stroke="#324363" stroke-width="2" stroke-dasharray="none"/>
+<text x="44" y="631" fill="#aec1df" style="font-family:sans-serif;font-size:22px" text-anchor="start" >Hidden units use two signs. The inspector also prints the number, so a viewer can read the sign without hue.</text>
+</svg>

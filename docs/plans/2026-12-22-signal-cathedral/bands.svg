@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 570" width="1200" height="570" role="img"><title>Eight levels, six lanterns</title>
+<rect x="0" y="0" width="1200" height="570" rx="15" fill="#0b1426" stroke="none" stroke-width="1.6"/>
+<text x="44" y="48" fill="#ffd186" style="font-family:monospace;font-size:21px" text-anchor="start" >S C   /   05</text>
+<text x="1158" y="48" fill="#aec1df" style="font-family:monospace;font-size:20px" text-anchor="end" >AUDIO   /   FREQUENCY IN HZ</text>
+<text x="42" y="109" fill="#f3f2ed" style="font-family:serif;font-size:41px" text-anchor="start" >Eight levels, six lanterns</text>
+<path d="M44 136 L1156 136" fill="none" stroke="#324363" stroke-width="2" stroke-dasharray="none"/>
+<text x="68" y="192" fill="#aec1df" style="font-family:monospace;font-size:22px" text-anchor="middle" >32</text>
+<rect x="72" y="216" width="125" height="59" rx="10" fill="#151f36" stroke="#77caff" stroke-width="1.6"/>
+<text x="135" y="255" fill="#77caff" style="font-family:monospace;font-size:25px" text-anchor="middle" >B0</text>
+<text x="201" y="192" fill="#aec1df" style="font-family:monospace;font-size:22px" text-anchor="middle" >70</text>
+<rect x="205" y="216" width="125" height="59" rx="10" fill="#151f36" stroke="#77caff" stroke-width="1.6"/>
+<text x="268" y="255" fill="#77caff" style="font-family:monospace;font-size:25px" text-anchor="middle" >B1</text>
+<text x="334" y="192" fill="#aec1df" style="font-family:monospace;font-size:22px" text-anchor="middle" >150</text>
+<rect x="338" y="216" width="125" height="59" rx="10" fill="#151f36" stroke="#77caff" stroke-width="1.6"/>
+<text x="401" y="255" fill="#77caff" style="font-family:monospace;font-size:25px" text-anchor="middle" >B2</text>
+<text x="467" y="192" fill="#aec1df" style="font-family:monospace;font-size:22px" text-anchor="middle" >330</text>
+<rect x="471" y="216" width="125" height="59" rx="10" fill="#151f36" stroke="#77caff" stroke-width="1.6"/>
+<text x="534" y="255" fill="#77caff" style="font-family:monospace;font-size:25px" text-anchor="middle" >B3</text>
+<text x="600" y="192" fill="#aec1df" style="font-family:monospace;font-size:22px" text-anchor="middle" >710</text>
+<rect x="604" y="216" width="125" height="59" rx="10" fill="#151f36" stroke="#77caff" stroke-width="1.6"/>
+<text x="667" y="255" fill="#77caff" style="font-family:monospace;font-size:25px" text-anchor="middle" >B4</text>
+<text x="733" y="192" fill="#aec1df" style="font-family:monospace;font-size:22px" text-anchor="middle" >1550</text>
+<rect x="737" y="216" width="125" height="59" rx="10" fill="#151f36" stroke="#77caff" stroke-width="1.6"/>
+<text x="800" y="255" fill="#77caff" style="font-family:monospace;font-size:25px" text-anchor="middle" >B5</text>
+<text x="866" y="192" fill="#aec1df" style="font-family:monospace;font-size:22px" text-anchor="middle" >3350</text>
+<rect x="870" y="216" width="125" height="59" rx="10" fill="#151f36" stroke="#77caff" stroke-width="1.6"/>
+<text x="933" y="255" fill="#77caff" style="font-family:monospace;font-size:25px" text-anchor="middle" >B6</text>
+<text x="999" y="192" fill="#aec1df" style="font-family:monospace;font-size:22px" text-anchor="middle" >7300</text>
+<rect x="1003" y="216" width="125" height="59" rx="10" fill="#151f36" stroke="#77caff" stroke-width="1.6"/>
+<text x="1066" y="255" fill="#77caff" style="font-family:monospace;font-size:25px" text-anchor="middle" >B7</text>
+<text x="1132" y="192" fill="#aec1df" style="font-family:monospace;font-size:22px" text-anchor="middle" >16000</text>
+<path d="M135 280 L134.5 351" fill="none" stroke="#aec1df" stroke-width="2" stroke-dasharray="none"/>
+<path d="M134.5 351 L127.78328059371833 339.8696055587738" fill="none" stroke="#aec1df" stroke-width="2" stroke-dasharray="none"/>
+<path d="M134.5 351 L141.3728115750144 339.96530648117727" fill="none" stroke="#aec1df" stroke-width="2" stroke-dasharray="none"/>
+<rect x="73" y="362" width="123" height="109" rx="10" fill="#151f36" stroke="#6cf2d7" stroke-width="1.6"/>
+<text x="134.5" y="404" fill="#6cf2d7" style="font-family:sans-serif;font-size:26px" text-anchor="middle" >Kick</text>
+<text x="134.5" y="444" fill="#f3f2ed" style="font-family:sans-serif;font-size:20px" text-anchor="middle" >direct</text>
+<path d="M268 280 L267.5 351" fill="none" stroke="#aec1df" stroke-width="2" stroke-dasharray="none"/>
+<path d="M267.5 351 L260.7832805937183 339.8696055587738" fill="none" stroke="#aec1df" stroke-width="2" stroke-dasharray="none"/>
+<path d="M267.5 351 L274.3728115750144 339.96530648117727" fill="none" stroke="#aec1df" stroke-width="2" stroke-dasharray="none"/>
+<rect x="206" y="362" width="123" height="109" rx="10" fill="#151f36" stroke="#6cf2d7" stroke-width="1.6"/>
+<text x="267.5" y="404" fill="#6cf2d7" style="font-family:sans-serif;font-size:26px" text-anchor="middle" >Bass</text>
+<text x="267.5" y="444" fill="#f3f2ed" style="font-family:sans-serif;font-size:20px" text-anchor="middle" >direct</text>
+<path d="M401 280 L467 351" fill="none" stroke="#aec1df" stroke-width="2" stroke-dasharray="none"/>
+<path d="M467 351 L454.4775135448371 347.5089639102034" fill="none" stroke="#aec1df" stroke-width="2" stroke-dasharray="none"/>
+<path d="M467 351 L464.43108577080056 338.25634747480075" fill="none" stroke="#aec1df" stroke-width="2" stroke-dasharray="none"/>
+<path d="M534 280 L467 351" fill="none" stroke="#aec1df" stroke-width="2" stroke-dasharray="none"/>
+<path d="M467 351 L469.66445366210763 338.2759799323295" fill="none" stroke="#aec1df" stroke-width="2" stroke-dasharray="none"/>
+<path d="M467 351 L479.54832618072754 347.60301456257645" fill="none" stroke="#aec1df" stroke-width="2" stroke-dasharray="none"/>
+<rect x="339" y="362" width="256" height="109" rx="10" fill="#151f36" stroke="#6cf2d7" stroke-width="1.6"/>
+<text x="467" y="404" fill="#6cf2d7" style="font-family:sans-serif;font-size:26px" text-anchor="middle" >Body</text>
+<text x="467" y="444" fill="#f3f2ed" style="font-family:sans-serif;font-size:20px" text-anchor="middle" >mean of pair</text>
+<path d="M667 280 L666.5 351" fill="none" stroke="#aec1df" stroke-width="2" stroke-dasharray="none"/>
+<path d="M666.5 351 L659.7832805937184 339.8696055587738" fill="none" stroke="#aec1df" stroke-width="2" stroke-dasharray="none"/>
+<path d="M666.5 351 L673.3728115750145 339.96530648117727" fill="none" stroke="#aec1df" stroke-width="2" stroke-dasharray="none"/>
+<rect x="605" y="362" width="123" height="109" rx="10" fill="#151f36" stroke="#6cf2d7" stroke-width="1.6"/>
+<text x="666.5" y="404" fill="#6cf2d7" style="font-family:sans-serif;font-size:26px" text-anchor="middle" >Reed</text>
+<text x="666.5" y="444" fill="#f3f2ed" style="font-family:sans-serif;font-size:20px" text-anchor="middle" >direct</text>
+<path d="M800 280 L799.5 351" fill="none" stroke="#aec1df" stroke-width="2" stroke-dasharray="none"/>
+<path d="M799.5 351 L792.7832805937184 339.8696055587738" fill="none" stroke="#aec1df" stroke-width="2" stroke-dasharray="none"/>
+<path d="M799.5 351 L806.3728115750145 339.96530648117727" fill="none" stroke="#aec1df" stroke-width="2" stroke-dasharray="none"/>
+<rect x="738" y="362" width="123" height="109" rx="10" fill="#151f36" stroke="#6cf2d7" stroke-width="1.6"/>
+<text x="799.5" y="404" fill="#6cf2d7" style="font-family:sans-serif;font-size:26px" text-anchor="middle" >Glass</text>
+<text x="799.5" y="444" fill="#f3f2ed" style="font-family:sans-serif;font-size:20px" text-anchor="middle" >direct</text>
+<path d="M933 280 L999 351" fill="none" stroke="#aec1df" stroke-width="2" stroke-dasharray="none"/>
+<path d="M999 351 L986.4775135448372 347.5089639102034" fill="none" stroke="#aec1df" stroke-width="2" stroke-dasharray="none"/>
+<path d="M999 351 L996.4310857708006 338.25634747480075" fill="none" stroke="#aec1df" stroke-width="2" stroke-dasharray="none"/>
+<path d="M1066 280 L999 351" fill="none" stroke="#aec1df" stroke-width="2" stroke-dasharray="none"/>
+<path d="M999 351 L1001.6644536621077 338.2759799323295" fill="none" stroke="#aec1df" stroke-width="2" stroke-dasharray="none"/>
+<path d="M999 351 L1011.5483261807276 347.60301456257645" fill="none" stroke="#aec1df" stroke-width="2" stroke-dasharray="none"/>
+<rect x="871" y="362" width="256" height="109" rx="10" fill="#151f36" stroke="#6cf2d7" stroke-width="1.6"/>
+<text x="999" y="404" fill="#6cf2d7" style="font-family:sans-serif;font-size:26px" text-anchor="middle" >Air</text>
+<text x="999" y="444" fill="#f3f2ed" style="font-family:sans-serif;font-size:20px" text-anchor="middle" >mean of pair</text>
+<path d="M44 499 L1156 499" fill="none" stroke="#324363" stroke-width="2" stroke-dasharray="none"/>
+<text x="44" y="541" fill="#aec1df" style="font-family:sans-serif;font-size:22px" text-anchor="start" >Each band is a normalized level. The six names are visual metaphors. A bass guitar can light several lanterns.</text>
+</svg>

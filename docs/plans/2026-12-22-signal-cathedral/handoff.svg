@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 737" width="1200" height="737" role="img"><title>How the music reaches the room</title>
+<rect x="0" y="0" width="1200" height="737" rx="15" fill="#0b1426" stroke="none" stroke-width="1.6"/>
+<text x="44" y="48" fill="#ffd186" style="font-family:monospace;font-size:21px" text-anchor="start" >S C   /   08</text>
+<text x="1158" y="48" fill="#aec1df" style="font-family:monospace;font-size:20px" text-anchor="end" >PROPOSED HANDOFF   /   ANDROID</text>
+<text x="42" y="109" fill="#f3f2ed" style="font-family:serif;font-size:41px" text-anchor="start" >How the music reaches the room</text>
+<path d="M44 136 L1156 136" fill="none" stroke="#324363" stroke-width="2" stroke-dasharray="none"/>
+<text x="204" y="188" fill="#aec1df" style="font-family:monospace;font-size:21px" text-anchor="middle" >HOMEBOARD TV</text>
+<text x="600" y="188" fill="#aec1df" style="font-family:monospace;font-size:21px" text-anchor="middle" >SESSION</text>
+<text x="995" y="188" fill="#aec1df" style="font-family:monospace;font-size:21px" text-anchor="middle" >WORLD FOUNDRY</text>
+<rect x="53" y="219" width="302" height="106" rx="10" fill="#151f36" stroke="#77caff" stroke-width="1.6"/>
+<text x="204" y="260" fill="#77caff" style="font-family:sans-serif;font-size:26px" text-anchor="middle" >Local player</text>
+<text x="204" y="298" fill="#f3f2ed" style="font-family:sans-serif;font-size:21px" text-anchor="middle" >Own playback only</text>
+<rect x="449" y="219" width="302" height="106" rx="10" fill="#151f36" stroke="#77caff" stroke-width="1.6"/>
+<text x="600" y="260" fill="#77caff" style="font-family:sans-serif;font-size:26px" text-anchor="middle" >Explicit launch</text>
+<text x="600" y="298" fill="#f3f2ed" style="font-family:sans-serif;font-size:21px" text-anchor="middle" >Known activity + UID</text>
+<rect x="844" y="219" width="302" height="106" rx="10" fill="#151f36" stroke="#77caff" stroke-width="1.6"/>
+<text x="995" y="260" fill="#77caff" style="font-family:sans-serif;font-size:26px" text-anchor="middle" >Scene activity</text>
+<text x="995" y="298" fill="#f3f2ed" style="font-family:sans-serif;font-size:21px" text-anchor="middle" >One request at a time</text>
+<rect x="53" y="405" width="302" height="106" rx="10" fill="#151f36" stroke="#6cf2d7" stroke-width="1.6"/>
+<text x="204" y="446" fill="#6cf2d7" style="font-family:sans-serif;font-size:26px" text-anchor="middle" >Eight band levels</text>
+<text x="204" y="484" fill="#f3f2ed" style="font-family:sans-serif;font-size:21px" text-anchor="middle" >Latest sample only</text>
+<rect x="449" y="405" width="302" height="106" rx="10" fill="#151f36" stroke="#6cf2d7" stroke-width="1.6"/>
+<text x="600" y="446" fill="#6cf2d7" style="font-family:sans-serif;font-size:26px" text-anchor="middle" >Reply</text>
+<text x="600" y="484" fill="#f3f2ed" style="font-family:sans-serif;font-size:21px" text-anchor="middle" >Bands + motion flag</text>
+<rect x="844" y="405" width="302" height="106" rx="10" fill="#151f36" stroke="#6cf2d7" stroke-width="1.6"/>
+<text x="995" y="446" fill="#6cf2d7" style="font-family:sans-serif;font-size:26px" text-anchor="middle" >Game thread</text>
+<text x="995" y="484" fill="#f3f2ed" style="font-family:sans-serif;font-size:21px" text-anchor="middle" >Director sees one frame</text>
+<path d="M365 272 L436 272" fill="none" stroke="#aec1df" stroke-width="2" stroke-dasharray="none"/>
+<path d="M436 272 L424.9171812132264 278.79493397609855" fill="none" stroke="#aec1df" stroke-width="2" stroke-dasharray="none"/>
+<path d="M436 272 L424.9171812132264 265.20506602390145" fill="none" stroke="#aec1df" stroke-width="2" stroke-dasharray="none"/>
+<path d="M761 272 L831 272" fill="none" stroke="#aec1df" stroke-width="2" stroke-dasharray="none"/>
+<path d="M831 272 L819.9171812132264 278.79493397609855" fill="none" stroke="#aec1df" stroke-width="2" stroke-dasharray="none"/>
+<path d="M831 272 L819.9171812132264 265.20506602390145" fill="none" stroke="#aec1df" stroke-width="2" stroke-dasharray="none"/>
+<path d="M365 458 L436 458" fill="none" stroke="#aec1df" stroke-width="2" stroke-dasharray="none"/>
+<path d="M436 458 L424.9171812132264 464.79493397609855" fill="none" stroke="#aec1df" stroke-width="2" stroke-dasharray="none"/>
+<path d="M436 458 L424.9171812132264 451.20506602390145" fill="none" stroke="#aec1df" stroke-width="2" stroke-dasharray="none"/>
+<path d="M761 458 L831 458" fill="none" stroke="#aec1df" stroke-width="2" stroke-dasharray="none"/>
+<path d="M831 458 L819.9171812132264 464.79493397609855" fill="none" stroke="#aec1df" stroke-width="2" stroke-dasharray="none"/>
+<path d="M831 458 L819.9171812132264 451.20506602390145" fill="none" stroke="#aec1df" stroke-width="2" stroke-dasharray="none"/>
+<path d="M999 325 L999 364" fill="none" stroke="#aec1df" stroke-width="2" stroke-dasharray="none"/>
+<path d="M999 364 L208 364" fill="none" stroke="#aec1df" stroke-width="2" stroke-dasharray="none"/>
+<path d="M208 364 L208 394" fill="none" stroke="#aec1df" stroke-width="2" stroke-dasharray="none"/>
+<path d="M208 394 L201.20506602390142 382.9171812132264" fill="none" stroke="#aec1df" stroke-width="2" stroke-dasharray="none"/>
+<path d="M208 394 L214.79493397609858 382.9171812132264" fill="none" stroke="#aec1df" stroke-width="2" stroke-dasharray="none"/>
+<rect x="479" y="341" width="245" height="43" rx="10" fill="#0b1426" stroke="none" stroke-width="1.6"/>
+<text x="601" y="371" fill="#aec1df" style="font-family:sans-serif;font-size:21px" text-anchor="middle" >Request latest</text>
+<rect x="53" y="561" width="1093" height="65" rx="10" fill="#222039" stroke="none" stroke-width="1.6"/>
+<text x="78" y="603" fill="#ffd186" style="font-family:sans-serif;font-size:24px" text-anchor="start" >Standalone Dream</text>
+<path d="M333 594 L450 594" fill="none" stroke="#ffd186" stroke-width="2" stroke-dasharray="none"/>
+<path d="M450 594 L438.9171812132264 600.7949339760986" fill="none" stroke="#ffd186" stroke-width="2" stroke-dasharray="none"/>
+<path d="M450 594 L438.9171812132264 587.2050660239014" fill="none" stroke="#ffd186" stroke-width="2" stroke-dasharray="none"/>
+<text x="490" y="603" fill="#f3f2ed" style="font-family:sans-serif;font-size:23px" text-anchor="start" >Silent hall</text>
+<path d="M640 594 L751 594" fill="none" stroke="#ffd186" stroke-width="2" stroke-dasharray="none"/>
+<path d="M751 594 L739.9171812132264 600.7949339760986" fill="none" stroke="#ffd186" stroke-width="2" stroke-dasharray="none"/>
+<path d="M751 594 L739.9171812132264 587.2050660239014" fill="none" stroke="#ffd186" stroke-width="2" stroke-dasharray="none"/>
+<text x="785" y="603" fill="#f3f2ed" style="font-family:sans-serif;font-size:23px" text-anchor="start" >No audio session</text>
+<path d="M44 666 L1156 666" fill="none" stroke="#324363" stroke-width="2" stroke-dasharray="none"/>
+<text x="44" y="708" fill="#aec1df" style="font-family:sans-serif;font-size:22px" text-anchor="start" >Crab Choir has a dedicated path today. A separate launch target and host support are still required here.</text>
+</svg>
