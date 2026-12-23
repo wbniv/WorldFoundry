@@ -45,9 +45,11 @@
     int32 Ducklings;               /* Minumum: 0 Maximum: 12 Default: 7 */
     int32 Wakes;               /* Minumum: 0 Maximum: 1 Default: 1 */
     int32 Paddle;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Loonsize;               /* Minumum: 0 Maximum: 2 Default: 1 */
     int32 Breathing;               /* Minumum: 0 Maximum: 1 Default: 1 */
     int32 Blinking;               /* Minumum: 0 Maximum: 1 Default: 1 */
     int32 Headturns;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Skysheen;               /* Minumum: 0 Maximum: 1 Default: 1 */
     int32 Seasonalice;               /* Minumum: 0 Maximum: 1 Default: 0 */
     int32 Reflectionquality;               /* Minumum: 0 Maximum: 4 Default: 1 */
     int32 Wash;               /* Minumum: 0 Maximum: 100 Default: 0 */

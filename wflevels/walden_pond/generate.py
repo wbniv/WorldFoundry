@@ -14,9 +14,9 @@ from mathutils import Vector
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path[:0] = [str(HERE), str(HERE.parent), str(ROOT / "wftools")]
-import atmosphere
-import flock
-from walden_ducks import generate as birds
+import atmosphere  # noqa: E402
+import flock  # noqa: E402
+from walden_ducks import generate as birds  # noqa: E402
 import performance  # noqa: E402
 import railway  # noqa: E402
 import maps  # noqa: E402
@@ -304,95 +304,113 @@ wing("Minute", 1.015, 0.038, -1, 0.25, 0.043)
 
 # The two wings rotate about HUB. Only the breast and head move.
 def waterbird():
-    black = material("LoonCrown", (12, 20, 28))
-    throat = material("LoonThroat", (17, 45, 46))
-    shoulder = material("LoonShoulder", (31, 41, 53))
-    sheen = material("LoonSheen", (80, 112, 118))
-    pearl = material("LoonBreast", (249, 246, 224))
-    grey = material("LoonFlank", (161, 187, 186))
-    red = material("LoonEye", (255, 56, 26))
-    shadow = material("LoonReflection", (56, 48, 42))
+    # Drawing units match the Mirror Cove study. The medium bird spans
+    # one tenth of the dial from tail to bill. Keep its feet at the hub.
+    unit = 2 * RADIUS * 0.10 / 177
+    coat = material("Plumage", (255, 255, 255), "loon")
+    dark = material("LoonBill", (14, 25, 31))
+    pearl = material("LoonRidge", (155, 179, 176))
+    red = material("LoonEye", (185, 71, 44))
+    shadow = material("LoonReflection", (37, 52, 57))
 
     def emit(mesh, name, gate=1):
-        mesh.points = [tuple(0.22 * v for v in point) for point in mesh.points]
+        mesh.points = [
+            (x * unit * 0.22, d * unit * 0.22, -y * unit * 0.22)
+            for x, d, y in mesh.points
+        ]
         mesh.emit(name, projected(HUB, 0.22), gate=gate)
 
-    def shell(mesh, sections, paint):
-        # Horizontal elliptical rings. Angle zero faces the camera.
-        def ring(section, a):
-            z, x, w, d = section
-            return (x + w * sin(a), -d * cos(a), z)
+    def shell(rings):
+        # Front and rear share a painted side projection. Elliptical
+        # cross sections give the cheek depth when the head turns.
+        mesh = Batch()
 
-        for k, (lo, hi) in enumerate(zip(sections, sections[1:])):
-            for i in range(-12, 12):
-                a, b = tau * i / 24, tau * (i + 1) / 24
-                mesh.face(paint(k, abs(i + .5)), [
-                    ring(lo, a), ring(lo, b), ring(hi, b), ring(hi, a)
-                ])
-        mesh.face(paint(len(sections) - 1, 0), [
-            ring(sections[-1], tau * i / 24) for i in range(24)
-        ])
+        def vertex(row, i):
+            y, left, right, depth = row
+            a = tau * i / 24
+            x = (left + right + (right - left) * sin(a)) / 2
+            return (x, -depth * cos(a), y), ((x + 102) / 192, (26 - y) / 88)
 
-    def plumage(k, j):
-        if j < (3, 3, 2, 2, 1, 0)[k]:
-            return grey if k == 0 else pearl
-        if k in (1, 3) and 3 < j < 6 and int(j) % 2 == k // 2:
-            return pearl
-        return shoulder if k < 4 else black
+        for bottom, top in zip(rings, rings[1:]):
+            for i in range(24):
+                mesh.face(
+                    coat,
+                    *zip(
+                        vertex(bottom, i),
+                        vertex(bottom, i + 1),
+                        vertex(top, i + 1),
+                        vertex(top, i),
+                    ),
+                )
+        return mesh
 
-    body = Batch()
-    shell(body, [
-        (-.044, 0, .081, .056), (-.027, 0, .099, .069),
-        (.005, 0, .092, .066), (.028, 0, .079, .055),
-        (.047, 0, .057, .047), (.061, 0, .032, .030)
-    ], plumage)
+    body = shell(
+        [
+            (17, -29, 7, 3),
+            (16, -62, 35, 9),
+            (13, -95, 58, 15),
+            (9, -85, 50, 18),
+            (3, -75, 35, 20),
+            (-4, -67, 26, 20),
+            (-10, -59, 22, 19),
+            (-15, -49, 21, 18),
+            (-20, -32, 21, 15),
+            (-24, -24, 20, 12),
+        ]
+    )
     emit(body, "Pivot")
-
-    def collar(k, j):
-        if k == 2 and j < 5:
-            return pearl if int(j) % 2 == 0 else black
-        if k == 5 and j < 3:
-            return pearl
-        if k == 8:
-            return sheen
-        return throat if k in (1, 3) else black
-
-    head = Batch()
-    shell(head, [
-        (.023, 0, .037, .036), (.057, 0, .041, .037),
-        (.068, 0, .038, .036), (.096, 0, .032, .032),
-        (.107, 0, .032, .032), (.116, .006, .039, .035),
-        (.123, .012, .047, .039), (.151, .012, .050, .043),
-        (.175, .006, .037, .034), (.182, .004, .022, .020)
-    ], collar)
-    # A tapered four-sided bill keeps its ridge visible through the turn.
-    bill = [(.046, 0, .156), (.046, -.021, .143),
-            (.046, 0, .127), (.046, .021, .143)]
-    for i, mat in enumerate((grey, black, black, sheen)):
-        head.face(mat, [bill[i], bill[(i + 1) % 4], (.173, 0, .143)])
+    head = shell(
+        [
+            (-14, -23, 20, 15),
+            (-22, -24, 22, 17),
+            (-29, -22, 27, 18),
+            (-36, -20, 34, 19),
+            (-41, -18, 34, 19),
+            (-46, -15, 30, 17),
+            (-51, -9, 23, 13),
+            (-54, -3, 16, 9),
+            (-55, 2, 10, 5),
+        ]
+    )
+    bill = [(30, 0, -44), (30, -10, -41), (30, 0, -35), (30, 10, -41)]
+    for i, mat in enumerate((pearl, dark, dark, pearl)):
+        head.face(mat, [bill[i], bill[(i + 1) % 4], (82, 0, -40)])
     emit(head, "LoonHead")
+
     eye = Batch()
-    for radius, depth, mat in ((.0095, -.044, red), (.0036, -.046, black)):
-        eye.face(mat, [(.029 + radius * cos(tau * i / 12), depth,
-                        .150 + radius * sin(tau * i / 12)) for i in range(12)])
+    for radius, depth, mat in ((3.8, -19, red), (1.3, -20, dark)):
+        eye.face(
+            mat,
+            [
+                (
+                    17 + radius * cos(tau * i / 12),
+                    depth,
+                    -41 - radius * sin(tau * i / 12),
+                )
+                for i in range(12)
+            ],
+        )
     emit(eye, "LoonEye", gate=1132)
 
-    bird = Batch()
-    # Break the reflection into short strokes under the breast.
-    for z, w, x, mat in [
-        (-0.048, 0.105, 0, shadow),
-        (-0.057, 0.074, -0.009, shadow),
-        (-0.073, 0.052, 0.003, shadow),
-        (-0.086, 0.035, -0.006, shoulder),
-        (-0.098, 0.025, 0.008, shadow),
-        (-0.111, 0.016, 0, shadow),
-        (-0.045, 0.037, 0.091, ivory),
-        (-0.052, 0.043, -0.106, cool),
+    for name, gate, strokes in [
+        (
+            "LoonWake",
+            1083,
+            [
+                (-110, -23, 14, ivory),
+                (-9, 79, 15, cool),
+                (-68, 16, 19, shadow),
+                (-25, 34, 25, shadow),
+                (-8, 15, 31, shadow),
+            ],
+        ),
+        ("LoonShadow", 1082, [(-78, 44, 17, shadow)]),
     ]:
-        bird.face(
-            mat, [(x - w, 0, z), (x, 0, z - 0.005), (x + w, 0, z), (x, 0, z + 0.004)]
-        )
-    emit(bird, "LoonWake")
+        mesh = Batch()
+        for left, right, y, mat in strokes:
+            x = (left + right) / 2
+            mesh.face(mat, [(left, 0, y), (x, 0, y + 2), (right, 0, y), (x, 0, y - 1)])
+        emit(mesh, name, gate)
 
 
 waterbird()
@@ -431,6 +449,35 @@ for season, key in enumerate(("thaw", "pond", "copper", "pond")):
     for i in range(48):
         pond.face(water, *zip(bank(i, 0), bank(i, 1), bank(i + 1, 1), bank(i + 1, 0)))
     pond.emit("Lake" + str(season), gate=770 + season)
+
+# Place the painted sunset immediately above the receiver. Leave room
+# for the travelling highlights, train, shore and ice in front.
+sheen = Batch()
+sun_path = material("SunPath", white, "sheen")
+sun_path["wf_opacity"] = 0.85
+
+
+def shine(i, side):
+    point, (u, v) = bank(i, 0.5 + 0.5 * side)
+    return projected(point, 0.997), (side, v)
+
+
+for i in range(48):
+    sheen.face(
+        sun_path, *zip(shine(i, 0), shine(i, 1), shine(i + 1, 1), shine(i + 1, 0))
+    )
+sheen.emit("Sheen", gate=1081)
+
+# Short dark strokes at each waterline crossing sit behind the markers.
+contacts = Batch()
+contact = material("Contact", (41, 43, 46))
+contact["wf_opacity"] = 0.55
+for side in (-1, 1):
+    for dx, z, w in [(0, -0.012, 0.13), (0.05, -0.033, 0.071), (-0.06, -0.043, 0.04)]:
+        x = HUB.x + side * (RADIUS + dx)
+        points = [(x - w, 0, z), (x, 0, z - 0.009), (x + w, 0, z), (x, 0, z + 0.007)]
+        contacts.face(contact, [projected(p, 0.34) for p in points])
+contacts.emit("FootShadows", gate=1083)
 
 # Layered ridgelines and a ragged pine silhouette across the water.
 for k, (y, colour) in enumerate(
@@ -580,6 +627,12 @@ fields = {
     ]
     if f["width"]
 }
+loon_scale = "\n".join(
+    f"    loon-size INDEXOF_{axis}_SCALE {ids[name]} write-actor-mailbox"
+    for name in ("Pivot", "LoonHead", "LoonEye", "LoonWake", "LoonShadow")
+    for axis in "XYZ"
+    if (name, axis) != ("Pivot", "Z")
+)
 script = f"""
 : setting {ids["WaldenSettings"]} swap property@ if else drop 0 then ;
 : minute-turn INDEXOF_WALL_MINUTE read-mailbox
@@ -590,14 +643,17 @@ script = f"""
 : cove-look {ids["WaldenSettings"]} {fields["Time of day"]} property@ if else drop 0 then ;
 {performance.words(ids, fields, UNITS)}
 {flock.words(ids, fields, UNITS, birds)}
+: loon-size {fields["Loon size"]} setting .2 * .8 + ;
 : loon-tick
-    elapsed 4.6 / sin-rev .105 * {fields["Breathing"]} setting * 1 +
+{loon_scale}
+    1083 read-mailbox 0 = 1082 show-gate
+    elapsed 4.6 / sin-rev .045 * {fields["Breathing"]} setting * 1 + loon-size *
     INDEXOF_Z_SCALE {ids["Pivot"]} write-actor-mailbox
     elapsed 7.7 / fraction .32 - abs .012 < {fields["Blinking"]} setting &
     0 = 1132 show-gate
     elapsed 16 / fraction .18 - abs .13 / 1 swap - ease
     780 read-mailbox if show-t abs 2 / 1 swap - ease max then
-    -.135 * {fields["Head turns"]} setting *
+    -.06 * {fields["Head turns"]} setting *
     dup INDEXOF_ROTATION_C {ids["LoonHead"]} write-actor-mailbox
     INDEXOF_ROTATION_C {ids["LoonEye"]} write-actor-mailbox ;
 : cove-tick
@@ -614,8 +670,8 @@ loon-tick
 701 read-mailbox 799 read-mailbox * 788 write-mailbox
 {fields["Wash"]} setting 0 > if 0 702 write-mailbox 1 703 write-mailbox
 else 1 702 write-mailbox 0 703 write-mailbox then
-1 778 read-mailbox - 702 read-mailbox * 775 write-mailbox
-1 778 read-mailbox - 703 read-mailbox * 776 write-mailbox
+1083 read-mailbox 702 read-mailbox * 775 write-mailbox
+1083 read-mailbox 703 read-mailbox * 776 write-mailbox
 {fields["Smooth wood"]} setting
 dup INDEXOF_PHONG {ids["Sapling"]} write-actor-mailbox
 INDEXOF_PHONG {ids["Mirror"]} write-actor-mailbox

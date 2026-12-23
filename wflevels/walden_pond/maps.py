@@ -2,6 +2,7 @@
 
 import struct
 import numpy as np
+import shore_ice
 
 
 def noise(rng, u, v, nx, ny):
@@ -76,7 +77,39 @@ def pond(rng):
 
     dusk += (ripple * (6 + 9 * v))[..., None] * [1, 0.85, 0.74]
 
-    return dusk
+    # A faint skylight under the pivot survives the cool night veil.
+    open_sky = np.exp(-(((x - 0.393) / 0.15) ** 2) - ((y - 0.79) / 0.075) ** 2)
+    dusk = mix(dusk, (169, 193, 211), 0.22 * open_sky)
+    # Keep the dusk path separate from the seasonal water. Crop it to
+    # the opening beneath the sun, with room for broken edges.
+    band = np.exp(-(((x - 0.70 + 0.012 * ripple) / (0.02 + 0.10 * (1 - y))) ** 2))
+    reflection = mix(dusk, (255, 204, 138), band * (0.55 + 0.58 * ripple) * (0.3 + v))
+    return dusk, reflection[::2, 512:1024:2]
+
+
+def plumage():
+    # Side elevation in the same drawing coordinates as the mesh.
+    u, v = grid(128, 64)
+    x, y = 192 * u - 102, 26 - 88 * v
+    light = np.exp(-(((x + 44) / 33) ** 2) - ((y + 9) / 15) ** 2)
+    coat = mix((14, 26, 32), (65, 88, 92), light)
+    curve = ((x - 4) / 25) ** 2
+    bib = (
+        (y > -12 - 0.011 * (x - 6) ** 2)
+        & (x > -7 - 0.04 * (y + 12) ** 2)
+        & (x < 22 + 0.04 * (y + 12) ** 2)
+    )
+    breast = mix((241, 235, 208), (94, 126, 134), (y + 6) / 25 + 0.22 * curve)
+    coat = mix(coat, breast, bib)
+    for dx in range(-17, 10, 6):
+        collar = ((x - dx + 0.15 * (y + 20)) / 1.7) ** 2 + (
+            (y + 20 + 0.01 * dx**2) / 5
+        ) ** 2
+        coat = mix(coat, (238, 228, 202), 2 - collar)
+    for dx, dy in [(-53, -7), (-42, -10), (-31, -11), (-47, 0), (-36, -2), (-25, -3)]:
+        mark = ((x - dx) / 4) ** 2 + ((y - dy + 0.2 * (x - dx)) / 1.8) ** 2
+        coat = mix(coat, (209, 209, 190), 1.5 - mark)
+    return mix(coat, (158, 185, 180), (-y - 50 + 0.012 * (x - 4) ** 2) / 5 * (y < -40))
 
 
 def vapour(rng):
@@ -115,27 +148,36 @@ def write(folder):
         return mix(colour, (231, 169, 98), sheen * (1 - x**3) * 0.86)
 
     bark = grain(rng)
-    (cloud, evening), lake = sky(rng), pond(rng)
+    (cloud, evening), (lake, sheen) = sky(rng), pond(rng)
     u, v = grid(512, 256)
     # Keep the neutral water and the daylight keys in register.
     water = lake[::2, ::2]
     frost = noise(rng, u, v, 17, 84) + 0.42 * noise(rng, u, v, 64, 180)
     ice = mix((68, 92, 118), (197, 214, 222), 0.2 + 0.37 * v + 0.10 * frost)
     ice = mix(ice, (243, 242, 230), (frost - 1.4) * 0.43)
-    # Packed threshold and lightness for the shared planar mask. Rank the
-    # irregular edges so each increment covers an equal fraction of the map.
-    order = 1 - abs(2 * u - 1) + 0.025 * frost + 0.05 * np.sin(29 * v + u * 6)
-    rank = order.ravel().argsort().argsort().reshape(order.shape)
-    mask = np.stack((8 + 240 * rank / rank.size, ice[:, :, 2], ice[:, :, 2]), axis=2)
+    # The cooker addresses the top TGA row at v=0. The packed and
+    # fallback surfaces use the same recessed edges and flecks of air.
+    rank = shore_ice.order(u, 1 - v)
+    rim = np.exp(-(((rank * shore_ice.BANDS % 1 - 0.96) / 0.045) ** 2))
+    ice = mix(ice, (41, 64, 81), 0.21 * rim)
+    flecks = np.random.default_rng(1817).random(u.shape)
+    ice = mix(ice, (229, 236, 231), 0.65 * (flecks < 0.007))
+    brightness = ice[:, :, 1]
+    mask = np.stack((255 * rank, brightness, brightness), axis=2)
+    ice = brightness[..., None] * np.array([0.90, 0.99, 1.05])
+    # Smear small details horizontally while retaining the bark pattern.
+    reflected = (2 * bark + np.roll(bark, 4, axis=1) + np.roll(bark, -4, axis=1)) / 4
     thaw = water * [0.86, 1.08, 1.10]
     neutral = mix((195, 195, 189), (58, 97, 135), (1.75 * v) ** 0.76)
     neutral = mix(neutral, (98, 115, 130), cloud[::2, ::2] * 0.42)
     result = {}
     for name, pixels in [
         ("bark", bark),
-        ("wet", bark * [0.56, 0.61, 0.64] + [6, 19, 25]),
+        ("wet", reflected * [0.56, 0.61, 0.64] + [6, 19, 25]),
         ("sky", evening),
         ("pond", lake),
+        ("sheen", sheen),
+        ("loon", plumage()[::-1]),
         ("thaw", thaw),
         ("copper", water * [1.13, 0.90, 0.78] + [4, 0, 6]),
         ("ice", ice),

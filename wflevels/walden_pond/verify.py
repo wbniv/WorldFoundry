@@ -83,22 +83,75 @@ def check_dial(frame, flash=False):
 def check_rim(frame):
     # At this lens the ice used to cut through both ends of the upper
     # sapling, leaving the marks intact. Sample the wood between them.
-    for x, y in [(198, 225), (192, 240), (190, 255), (522, 230), (524, 240), (526, 255)]:
+    for x, y in [
+        (198, 225),
+        (196, 240),
+        (195, 255),
+        (522, 230),
+        (524, 240),
+        (526, 255),
+    ]:
         area = frame.crop((x - 3, y - 2, x + 4, y + 3))
-        assert sum(r > b + 20 for r, g, b in area.getdata()) >= 6, (x, y)
+        assert sum(count for count, (r, _, b) in area.getcolors() if r > b + 20) >= 6, (
+            x,
+            y,
+        )
 
 
 def check_december(out):
     options = dict(date="2026-12-23", Ducks=0)
     base = capture(out, "december", "19:08", **options)
-    manual = capture(out, "manual-open", "19:08", **options, **{"Manual ice": 1, "Ice coverage": 0})
+    manual = capture(
+        out, "manual-open", "19:08", **options, **{"Manual ice": 1, "Ice coverage": 0}
+    )
     assert not ImageChops.difference(base, manual).getbbox()
     for wash in (0, 100):
-        frame = capture(out, f"winter-{wash}", "19:08", Wash=wash, **options,
-                        **{"Seasonal ice": 1})
+        frame = capture(
+            out, f"winter-{wash}", "19:08", Wash=wash, **options, **{"Seasonal ice": 1}
+        )
         check_dial(frame)
         check_rim(frame)
         assert ImageChops.difference(base, frame).getbbox()
+
+
+def check_coverage(out):
+    for transition in (1, 2):
+        for amount in (0, 1, 25, 50, 75, 86, 92, 93, 94, 95, 99, 100):
+            frame = capture(
+                out,
+                f"pond-{transition}-{amount}",
+                "19:08",
+                date="2026-12-23",
+                Ducks=0,
+                **{
+                    "Ice transition": transition,
+                    "Manual ice": 1,
+                    "Ice coverage": amount,
+                },
+            )
+            check_dial(frame)
+            check_rim(frame)
+
+
+def check_sheen(out):
+    def dusk(label, **fields):
+        return capture(out, label, **{"Ducks": 0, "Time of day": 3, **fields})
+
+    for ripples in (0, 1):
+        on = dusk(f"sheen-{ripples}", Ripples=ripples)
+        off = dusk(f"no-sheen-{ripples}", Ripples=ripples, **{"Sky sheen": 0})
+        box = ImageChops.difference(on, off).getbbox()
+        assert box and box[0] >= 475 and box[1] > 180, box
+    for label, controls in [("dark", {"Time of day": 4}), ("cloudy", {"Weather": 3})]:
+        on = dusk(label, **controls)
+        off = dusk(label + "-off", **controls, **{"Sky sheen": 0})
+        assert not ImageChops.difference(on, off).getbbox(), label
+
+    medium = dusk("medium", **{"Loon size": 1})
+    for size in (0, 2):
+        other = dusk(f"loon-{size}", **{"Loon size": size})
+        box = ImageChops.difference(medium, other).getbbox()
+        assert box and box[0] >= 320 and box[2] <= 390, box
 
 
 def check_railway(out, quiet):
@@ -161,8 +214,15 @@ def check_reeds(out):
     ):
         frames = [
             capture(
-                out, f"reeds-{name}-{i}", frame_index=i, Ripples=ripples, Breeze=breeze, Ducks=0,
-                Breathing=0, Blinking=0, **{"Head turns": 0}
+                out,
+                f"reeds-{name}-{i}",
+                frame_index=i,
+                Ripples=ripples,
+                Breeze=breeze,
+                Ducks=0,
+                Breathing=0,
+                Blinking=0,
+                **{"Head turns": 0},
             )
             for i in (6, 24)
         ]
@@ -258,6 +318,8 @@ def main():
     base = capture(out, "phong")
     check_dial(base)
     check_december(out)
+    check_sheen(out)
+    check_coverage(out)
     check_atmosphere(out)
     check_show(out)
     check_railway(out, base)

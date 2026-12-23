@@ -20,7 +20,13 @@ def sample(tmp_path_factory):
 
     class Director(clocks.Generator):
         def definitions(self, _indices):
-            return ": deform-block drop drop drop drop 0 ;\n" + definitions + "\n: frame cove-tick\n" + body + " ;\n"
+            return (
+                ": deform-block drop drop drop drop 0 ;\n"
+                + definitions
+                + "\n: frame cove-tick\n"
+                + body
+                + " ;\n"
+            )
 
     names = sorted(set(re.findall(r"INDEXOF_([A-Z0-9_]+)", source)))
     ids, actors = clocks.vm.build_with(
@@ -45,6 +51,8 @@ def sample(tmp_path_factory):
             "Precipitation": 1,
             "Cloud shading": 1,
             "Impact rings": 1,
+            "Loon size": 1,
+            "Sky sheen": 1,
             "Breathing": 1,
             "Blinking": 1,
             "Head turns": 1,
@@ -65,10 +73,16 @@ def sample(tmp_path_factory):
         status, dsp, rsp, writes = clock.frame(3600 * hour + second)
         assert (status, dsp, rsp) == (0, 0, 0), (hour, second)
         state = {n: v for (a, n), v in writes.items() if a == -1}
-        for name, channel in (("Pivot", "Z_SCALE"), ("LoonHead", "ROTATION_C"),
-                              ("LoonEye", "ROTATION_C"), ("Hour", "ROTATION_B"),
-                              ("Minute", "ROTATION_B")):
+        for name, channel in (
+            ("Pivot", "Z_SCALE"),
+            ("LoonHead", "ROTATION_C"),
+            ("LoonEye", "ROTATION_C"),
+            ("Hour", "ROTATION_B"),
+            ("Minute", "ROTATION_B"),
+        ):
             state[name] = writes[actors[name], ids[channel]]
+        for name in ("IceDial", "Mirror", "MirrorWash", "Sheen"):
+            state[name] = writes[actors[name], ids["MATERIAL_OPACITY"]]
         return state
 
     try:
@@ -143,7 +157,12 @@ def test_acceleration_and_ice(sample):
             (0.95, 1),
             (1, 1),
         ]:
-            state = sample(6, duration * fraction, Season=5, **{"Year length": i, "Seasonal ice": 1})
+            state = sample(
+                6,
+                duration * fraction,
+                Season=5,
+                **{"Year length": i, "Seasonal ice": 1},
+            )
             assert state[791] == pytest.approx(cover, abs=0.0003)
     for cover in (0, 25, 50, 75, 100):
         state = sample(
@@ -167,7 +186,12 @@ def test_daylight_weather(sample):
 
 def test_mask_and_foliage(sample):
     for pos in (1, 10, 25, 51, 83, 100):
-        state = sample(6, 0, Season=5, **{"Seasonal ice": 1, "Year position": pos, "Ice transition": 2})
+        state = sample(
+            6,
+            0,
+            Season=5,
+            **{"Seasonal ice": 1, "Year position": pos, "Ice transition": 2},
+        )
         assert state[805] == state[791]
         for group in range(8):
             assert sum(state[1100 + 8 * s + group] for s in range(4)) == 1
@@ -205,3 +229,93 @@ def test_pivot_motion_keeps_time(sample):
     assert sample(10, 480, elapsed=2.46)["LoonHead"] < 0
     assert sample(9, 3599)["LoonHead"] < 0
     assert sample(9, 3599, **{"Loon dive": 0})["LoonHead"] == 0
+
+
+def test_sheen_independent_of_glints(sample):
+    dusk = {"Time of day": 3}
+    for key in ("Ripples", "Shore reflection"):
+        frame = sample(12, 0, **dusk, **{key: 0})
+        assert frame[1081] and frame["Sheen"] > 0.8
+    assert not sample(12, 0, **dusk, Weather=3)[1081]
+    assert not sample(12, 0, **{"Time of day": 4})[1081]
+    frame = sample(12, 0, **dusk, **{"Sky sheen": 0})
+    assert not frame[1081] and frame[788]
+
+
+def test_ice_sweep(sample):
+    for transition in (1, 2):
+        for quality in range(5):
+            forward = {}
+            for percent in [*range(101), *range(100, -1, -1)]:
+                frame = sample(
+                    6,
+                    0,
+                    Ducks=1,
+                    Weather=3,
+                    **{
+                        "Manual ice": 1,
+                        "Ice coverage": percent,
+                        "Ice transition": transition,
+                        "Reflection quality": quality,
+                    },
+                )
+                assert frame[800] == (quality if percent < 100 else 0)
+                assert frame[780] == frame[1076] == frame[1148] == int(percent == 0)
+                assert frame["MirrorWash"] == frame["Mirror"]
+                assert frame[775] == frame[1083] == int(frame["Mirror"] > 0)
+                assert frame[778] == int(frame["IceDial"] > 0)
+                assert frame["IceDial"] / 0.76 + frame["Mirror"] == pytest.approx(
+                    1, abs=0.0001
+                )
+                assert frame["Mirror"] == forward.setdefault(percent, frame["Mirror"])
+            assert forward[0] == 1 and forward[100] == 0
+            assert 0 < forward[86] < 1
+            assert all(0 <= forward[i] - forward[i + 1] < 0.13 for i in range(100))
+    for percent in (49, 50):
+        frame = sample(
+            6, 0, **{"Ice transition": 0, "Manual ice": 1, "Ice coverage": percent}
+        )
+        assert frame[791] == int(percent == 50)
+
+
+def test_loon_size_never_moves_the_hands(sample):
+    for h, m in [(3, 15), (6, 0), (7, 35), (10, 8), (11, 55), (12, 0)]:
+        ref = sample(h, m * 60)
+        for size, scale in enumerate((0.8, 1, 1.2)):
+            for motion in (0, 1):
+                frame = sample(
+                    h,
+                    m * 60,
+                    elapsed=2.46,
+                    Breathing=motion,
+                    Blinking=motion,
+                    **{"Loon size": size, "Head turns": motion},
+                )
+                if not motion:
+                    assert frame["Pivot"] == pytest.approx(scale, abs=0.0001)
+                assert (frame["Hour"], frame["Minute"]) == (ref["Hour"], ref["Minute"])
+                assert frame["Hour"] == pytest.approx(
+                    (h % 12 + m / 60) / 12, abs=0.0001
+                )
+                assert frame["Minute"] == pytest.approx(m / 60, abs=0.0001)
+
+
+def test_five_minute_year(sample):
+    frames = [sample(12, t, Season=5, **{"Seasonal ice": 1}) for t in range(301)]
+    assert frames[0][791] == frames[-1][791] == 1
+    assert frames[150][791] == 0
+    assert all(abs(a[791] - b[791]) < 0.05 for a, b in zip(frames, frames[1:]))
+    assert all(bool(f[1083]) or bool(f[778]) for f in frames)
+
+
+def test_fallback_tiles_the_pond(monkeypatch):
+    monkeypatch.syspath_prepend(str(clocks.ROOT / "wflevels/walden_pond"))
+    import shore_ice
+
+    area = [0.0] * shore_ice.BANDS
+    for i, (a, b, c) in shore_ice.contours():
+        signed = ((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])) / 2
+        assert signed < 0
+        area[i] -= signed
+    assert min(area) > 0
+    assert sum(area) == pytest.approx(1 - shore_ice.FAR, abs=1e-7)

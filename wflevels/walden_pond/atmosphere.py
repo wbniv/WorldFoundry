@@ -4,6 +4,7 @@ from math import cos, sin, tau
 from random import Random
 
 from planar_reflection import planar_pass
+import shore_ice
 
 
 def screen(eye, d):
@@ -16,50 +17,23 @@ def screen(eye, d):
 
 def build(Batch, material, eye):
     rng = Random(1937)
-    # A strip is a pair of advancing margins. Match the projected texture
-    # coordinates at every joint, including the irregular ice boundary.
-    ice = material("Shelf", (255, 255, 255), "ice")
-    ice["wf_opacity"] = 0.99
+
+    # The ice sits ahead of the scenery proxies and behind both arcs.
+    def point(u, v):
+        depth = 1.29
+        return ((u - 0.5) * 2.4 * depth, eye.y + depth, eye.z - v * depth + 0.002)
+
     packed = material("Margins", (193, 228, 255), "order")
     mask = Batch()
-    for j in range(48):
-
-        def corner(x, j):
-            d = 0.65 * (63.35 / 0.65) ** (j / 48)
-            z = 1.29
-            return ((x - 0.5) * 2.4 * z, z + eye.y, 0.65 - 0.65 * z / d + 0.002), (
-                x,
-                0.65 / d,
-            )
-
-        mask.face(
-            packed, *zip(corner(0, j), corner(1, j), corner(1, j + 1), corner(0, j + 1))
-        )
+    uv = [(0, 1), (1, 1), (1, shore_ice.FAR), (0, shore_ice.FAR)]
+    mask.face(packed, [point(*p) for p in uv], uv)
     mask.emit("Margins", gate=1080)
-    for i in range(16):
-        shelf = Batch()
-        for side in (-1, 1):
 
-            def edge(n, j):
-                v = j / 48
-                t = n / 16
-                u = 0.5 + side * 0.5 * (
-                    1
-                    - t
-                    + sin(t * 3.14159)
-                    * (0.055 * sin(v * 29) + 0.021 * sin(v * 86 + side))
-                )
-                d = 0.65 * (63.35 / 0.65) ** v
-                # Cap depth to occlude the inverted proxies but stay behind the dial.
-                z = 1.29
-                return ((u - 0.5) * 2.4 * z, z + eye.y, 0.65 - 0.65 * z / d + 0.002), (
-                    u,
-                    0.65 / d,
-                )
-
-            for j in range(48):
-                quad = [edge(i, j), edge(i + 1, j), edge(i + 1, j + 1), edge(i, j + 1)]
-                shelf.face(ice, *zip(*(quad[::-1] if side > 0 else quad)))
+    ice = material("Shelf", (255, 255, 255), "ice")
+    shelves = [Batch() for _ in range(shore_ice.BANDS)]
+    for i, uv in shore_ice.contours():
+        shelves[i].face(ice, [point(*p) for p in uv], uv)
+    for i, shelf in enumerate(shelves):
         shelf.emit("Shelf" + str(i), gate=1050 + i)
 
     for k, (label, colour) in enumerate(
@@ -165,6 +139,7 @@ def words(ids, f):
             else expr + " 11.99999 min"
         )
 
+    start, end = shore_ice.dial_range()
     code = f"""
 : fraction dup floor - ;
 : clamp01 0 max 1 min ;
@@ -195,7 +170,14 @@ def words(ids, f):
         month 2 < if 1 month 1.5 / ease - else month 8.5 - 1.5 / ease then
     else 0 then then
     {ctl("Ice transition")} 0 = if .5 >= if 1 else 0 then then 791 write-mailbox
-    ice 1 < 774 show-gate ice .94 >= 778 show-gate
+    ice 1 < 774 show-gate
+    ice {start:.6f} - {end - start:.6f} / ease
+    dup 0 > 778 show-gate
+    dup .76 * {opacity("IceDial")}
+    1 swap -
+    dup 0 > 1083 show-gate
+    dup {opacity("Mirror")}
+    {opacity("MirrorWash")}
 
 """
     train = (
@@ -225,8 +207,8 @@ def words(ids, f):
         fallback=[n for n in ids if n.startswith("Shelf")],
     )
     code += "    805 read-mailbox 0 > 1080 show-gate\n"
-    for i in range(16):
-        code += f"""    ice 16 * {i} - clamp01 {ctl("Ice transition")} 2 = if else .5 >= if 1 else 0 then then
+    for i in range(shore_ice.BANDS):
+        code += f"""    ice {shore_ice.BANDS} * {i} - clamp01 {ctl("Ice transition")} 2 = if else .5 >= if 1 else 0 then then
     dup 0 > {1050 + i} show-gate {opacity("Shelf" + str(i))}
 """
     code += f""";
@@ -258,6 +240,9 @@ def words(ids, f):
     1070 read-mailbox if 1 strength - * then
     dup .001 > 799 show-gate
     dup {opacity("Twilight")}
+    1 ice - *
+    dup .001 > {ctl("Sky sheen")} & 1081 show-gate
+    dup .85 * {opacity("Sheen")}
     dup {opacity("Wave0")}
     dup {opacity("Wave1")}
     {opacity("Wave2")}

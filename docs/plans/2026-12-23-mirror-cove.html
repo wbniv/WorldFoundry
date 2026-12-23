@@ -69,28 +69,40 @@ footer{margin:44px auto 60px;border-top:1px solid var(--line);padding:24px 0}
 <nav aria-label="Plan"><a href="#water">Water</a><a href="#ice">Ice study</a><a href="#loon">Clock loon</a><a href="#build">Build order</a><a href="#checks">Sign-off</a></nav></header>
 <main>
 <h1>Recovering Mirror Cove</h1>
-<div class="row"><span class="tag">Proposed · 23 December 2026</span><small>Visual review &nbsp; / &nbsp; release 4e46a9887</small></div>
+<div class="row"><span class="tag">Implemented · 23 December 2026</span><small>Visual review &nbsp; / &nbsp; APK f3d7630f5a69</small></div>
 <p class="intro">Let the reflected arch complete the clock again. Keep winter on the banks, make ice optional, and bring back the warm path of light across the pond. Give the loon a lower, quieter silhouette between the two wing hands.</p>
 <div class="hero">
 <figure>
-<a id="full" href="2026-12-23-mirror-cove/december.png" target="_blank" rel="noopener" title="Open the full resolution frame"><img id="frame" width="960" height="540" src="2026-12-23-mirror-cove/december.png" alt="A narrow vertical strip of water interrupts ice on the December pond"></a>
-<figcaption aria-live="polite"><strong id="frameTitle">December · Local</strong> &ensp; <span id="caption">A narrow opening divides the ice. The dark reflection stops abruptly on both sides.</span></figcaption>
+<a id="full" href="2026-12-23-mirror-cove/new-cast1.png" target="_blank" rel="noopener" title="Open the full resolution frame"><img id="frame" width="1920" height="1080" src="2026-12-23-mirror-cove/new-cast1.png" alt="The wood meets the markers above IX and III. Winter branches frame open water."></a>
+<figcaption aria-live="polite"><strong id="frameTitle">Cast1 · 1920 × 1080 · J‑60f880af9f93</strong> &ensp; <span id="caption">The wood meets the markers above IX and III. Winter branches frame open water.</span></figcaption>
 </figure>
 <div>
-<div class="kicker">01 &nbsp; / &nbsp; Compare the same frame</div>
-<p class="note">Start with <b>Open water</b>, then switch back to <b>December</b>. Only the ice override changes. Select the picture for full resolution.</p>
+<div class="kicker">01 &nbsp; / &nbsp; Compare the captures</div>
+<p class="note">Compare <b>Cast1 now</b> with <b>Rim gaps · HD</b> below. Select a frame to see it at full resolution.</p>
 <div class="choices" id="photos" role="group" aria-label="Desktop and TV captures">
-<button aria-pressed="true" data-id="december">December</button><button aria-pressed="false" data-id="open">Open water</button>
+<button aria-pressed="true" data-id="new-cast1">Cast1 now</button>
+<button aria-pressed="false" data-id="new-cast2">Cast2 now</button>
+<button aria-pressed="false" data-id="new-open">New default</button>
+<button aria-pressed="false" data-id="new-winter">Seasonal ice</button>
+<button aria-pressed="false" data-id="new-patches">Patches</button>
+<button aria-pressed="false" data-id="new-mask">Continuous</button>
+<button aria-pressed="false" data-id="new-small">Loon 8%</button>
+<button aria-pressed="false" data-id="new-medium">Loon 10%</button>
+<button aria-pressed="false" data-id="new-large">Loon 12%</button>
+<button aria-pressed="false" data-id="new-matte">Sheen off</button>
+<strong style="grid-column:1/-1">Before · 4e46a9887</strong>
+<button aria-pressed="false" data-id="december">December</button><button aria-pressed="false" data-id="open">Open water</button>
 <button aria-pressed="false" data-id="partial">50% ice</button><button aria-pressed="false" data-id="p94">94% ice</button>
 <button aria-pressed="false" data-id="sealed">Full freeze</button><button aria-pressed="false" data-id="medium">Medium</button>
 <button aria-pressed="false" data-id="continuous">Continuous</button><button aria-pressed="false" data-id="cast1">Cast1 · HD</button>
 <button aria-pressed="false" data-id="cast2">Cast2 · 4K</button><button aria-pressed="false" data-id="cast1-rim">Rim gaps · HD</button>
 </div>
-<p class="note">Desktop GL · 23 Dec · 19:08 local · 960 × 540. The final three frames are independent captures from the TVs.</p>
+<p class="note">Desktop GL · 960 × 540. The TV captures show the normal clock with the flock active.</p>
 </div>
 </div>
-<aside><p><b>Try the first change in the current build.</b> Leave Season on Local, enable Manual ice and set Ice coverage to 0%. Keep Shore reflection on and Reflection quality on Low. This restores the visible water while retaining December foliage and evening light. It also allows the swimming birds to return.</p></aside>
-
+<aside><p><b>What changed.</b> The original upper wood sat behind the projected ice. Both wooden arcs now sit in front of it on their original camera rays. December opens with clear water. Turn on Seasonal ice to follow the calendar, or use Manual ice to override it. The lower arc fades into trapped bubbles from about 80% to 92% coverage.</p>
+<p>Both TVs verified the same installed APK. The 27-clock bundle includes all rotation timers. The Walden Pond standalone grew by 92,160 bytes. Its 15 textures occupy 82.2% of the base PERM page by texel count. These captures establish appearance. Matched full-cycle hardware profiling remains open.</p></aside>
+<h2>Original observations and design</h2>
 <p><b>Rim regression · <a href="2026-12-23-mirror-cove/cast1-rim.png">Cast1 at 19:21, J‑1e5e9c9c9c96</a>.</b> The wood disappears above IX and III while the reflected half remains intact. Compare December with Open water. The ice overlay appears to cover the feet of the sapling. Verify depth ordering on both the painted and plain arch. Keep ice behind the above-water wood. The <a href="../../wflevels/walden_pond/verify.py">existing marker test</a> can pass with both gaps present. Trace the upper arc between adjacent marks at every ice setting and reject any visible break.</p>
 <section id="water">
 <div class="kicker">02 &nbsp; / &nbsp; Two changes to the water</div>
@@ -241,6 +253,16 @@ footer{margin:44px auto 60px;border-top:1px solid var(--line);padding:24px 0}
 </footer>
 <script>
 const frames = {
+  'new-cast1':['Cast1 · 1920 × 1080 · J‑60f880af9f93','The wood meets the markers above IX and III. Winter branches frame open water.'],
+  'new-cast2':['Cast2 · 3840 × 2160 · J‑b84dbe022dc8','Android captured the 4K surface at 1920 × 1080. Both upper arcs are intact.'],
+  'new-open':['23 December · 19:08 · Local','The default is pixel-identical to forcing zero ice in this capture.'],
+  'new-winter':['23 December · 19:08 · Seasonal ice on','Look between the upper markers on both sides. The rim stays whole with the ice drawn.'],
+  'new-patches':['50% · Patches','Eight bands filled from one shared freeze order.'],
+  'new-mask':['50% · Continuous','The packed texture follows the same pools with finer edges.'],
+  'new-small':['Small · Dusk at 10:08','Compare the profile where the wing roots meet.'],
+  'new-medium':['Medium · Dusk at 10:08','Default bird size. The bright water beneath the opening is independent of moving glints.'],
+  'new-large':['Large · Dusk at 10:08','The tips and the wing pivots keep the same positions.'],
+  'new-matte':['Medium · Dusk at 10:08 · Sky sheen off','Moving highlights remain when the broad layer is disabled.'],
   december:['December · Local','A narrow opening divides the ice. The dark reflection stops abruptly on both sides.'],
   open:['Manual · 0%','Same date and sky. The tree line reflects across the open pond and the middle stripe disappears.'],
   partial:['Manual · 50%','Eight pairs of bands cover the banks. Both edges advance almost symmetrically.'],

@@ -26,6 +26,7 @@ Omit the wall-clock override to run in real time. The verification script saves 
 | Ducklings | Seven by default. Choose 0–12 without changing the four adults. |
 | Paddle | On by default. Turn off joint movement while the birds continue to swim and bob. |
 | Wakes | On by default. Show short crests behind the four adults. |
+| Loon size | Small, Medium and Large span 8%, 10% and 12% of the dial including the bill. Medium is the default. The wing tips stay on the time axes. |
 | Breathing | The clock loon’s breast rises and settles over 4.6 seconds. |
 | Blinking | The red eye closes for about 0.18 seconds every 7.7 seconds. |
 | Head turns | The loon glances toward the viewer every 16 seconds and turns as the swimming loon approaches its dive. |
@@ -42,6 +43,7 @@ Omit the wall-clock override to run in real time. The verification script saves 
 | Wash | Raise Watercolor from zero to 25%, then 100%. Positive Wash selects the WCOL versions of both arcs. Return to zero to restore the Smooth wood choice. Both pairs stay resident. |
 | Granulation, Edge pigment, Paper tooth | For comparison use 30%, 20%, 0%. Reset uses the defaults in the [shared sheet](../../wfsource/source/oas/watercolor.inc). |
 | Shore reflection | Hide the inverted banks, trackside trees and moving train reflection. The lower clock arc and marks remain. |
+| Sky sheen | On by default. Reflect the warm opening in the dusk sky. Independent of Ripples and Shore reflection. Cloud shading, night and ice suppress the highlight. |
 | Ripples | Move the sun glints and rock the reeds in the same rhythm. The colour texture retains quiet water detail. |
 | Breeze | Set wind strength from 0 to 100. The default is 15. A travelling gust passes through 14 clumps on both banks. Set Breeze to zero to see just the water motion. Switch Ripples off as well to hold the reeds still. |
 | Train | Show the locomotive, tender, two coaches and their effects. The track and trees stay in place. |
@@ -80,9 +82,9 @@ The stack uses 30 puffs and the cylinders use five. Each puff draws four two-tri
 
 [Blender generator](generate.py) · [Colour maps](maps.py) · [Clock plan](../../docs/plans/2026-12-22-walden-pond.md) · [Material authoring](../../docs/howto/shaders.md#camera-styles-and-watercolor)
 
-The working dimensions use metres, with two engine units per metre for near-plane clearance. The eye is 0.65 m high and 3.35 m back. A slender 8.2 cm sapling follows a smooth semicircle spanning 2.4 m. The generator builds the upper wood as a curved tube and inverts the lower profile through the waterline, with a small lateral ripple. Grain follows the bend. Both profiles use the same source pattern, with a cooler tint below water. Corner normals provide continuous lighting across the UV seam.
+The working dimensions use metres, with two engine units per metre for near-plane clearance. The eye is 0.65 m high and 3.35 m back. A slender 8.2 cm sapling follows a smooth semicircle spanning 2.4 m. The generator builds the upper wood as a curved tube and inverts the lower profile through the waterline. Short strokes of shadow sit at the feet. Grain follows the bend. Both profiles use the same source pattern, with a cooler tint below water. Corner normals provide continuous lighting across the UV seam.
 
-For an opaque pond, place each virtual point P on its eye ray at E + s(P − E). A constant positive s preserves perspective. Both wooden arcs use 0.30, pale marks 0.27, hour wing 0.235, minute wing 0.25 and hub 0.22. Seven upper marks own both endpoints. Five lower marks complete the dial. The short hour wing rotates in front of the long minute wing. Both are seen edge-on. A curved wrist and fine dark tip match the original painting. Their centre lines bend in opposite directions, with the tips exactly on the time axes. The wing meshes use separate feather maps with a shared UV pattern. A small loon sits at the common wing root. Only the breast scales vertically. The head and eye share a yaw axis through the neck. The wing roots and short strokes of reflected plumage stay fixed. Blender shows the resting pose. Preview the scripted motion in the engine. The shore copies use separate depths behind the dial.
+For an opaque pond, place each virtual point P on its eye ray at E + s(P − E). A constant positive s preserves perspective. Both wooden arcs use 0.30 to stay in front of the ice at 1.29 m. The pale marks use 0.27, hour wing 0.235, minute wing 0.25 and hub 0.22. Seven upper marks own both endpoints. Five lower marks complete the dial. The short hour wing rotates in front of the long minute wing. Both are seen edge-on. A curved wrist and fine dark tip match the original painting. Their centre lines bend in opposite directions, with the tips exactly on the time axes. The wing meshes use separate feather maps with a shared UV pattern. A small loon sits at the common wing root. Only the breast scales vertically. The head and eye share a yaw axis through the neck. The wing roots and short strokes of reflected plumage stay fixed. The Blender preview keys these movements. The runtime also responds to the approaching diver. The shore copies use separate depths behind the dial.
 
 This trick requires a fixed eye. Moving the camera without reprojection will separate the feet from the water. The [shared reflection pass](../../docs/howto/shaders.md#planar-reflections) changes scenery behind the clock. The lower arch still uses the fixed eye. The sky and ice are composed for this lens.
 
@@ -90,9 +92,26 @@ This trick requires a fixed eye. Moving the camera without reprojection will sep
 
 ```sh
 wflevels/walden_pond/run.sh --property=WaldenSettings.Season=5 \
+  '--property=WaldenSettings.Seasonal ice=1' \
   '--property=WaldenSettings.Reflection quality=3' \
   '--property=WaldenSettings.Ice transition=2' \
   '--property=WaldenSettings.Weather=1'
 ```
 
 Set Time of day to Dusk for the original sunset. The [implementation plan](../../docs/plans/2026-12-23-walden-pond.md) includes an interactive timing diagram. In Blender the packed ice map shows control channels. Review the actual threshold, live reflections, opacity animation and calendar in the running level.
+
+
+## Review Mirror Cove in Blender
+
+Run this after building Walden Pond. The preview runs after export, so its camera, keyframes, UV flips and display materials stay out of the level.
+
+```sh
+WF_CONTAINER_IMAGE=blender scripts/in-linux-container.sh blender --background --factory-startup \
+  --python-exit-code 1 --python wflevels/walden_pond/generate.py \
+  --python wflevels/walden_pond/preview.py -- /build/cove.blend
+blender build-docker/cove.blend
+```
+
+Use camera view and render frames 1, 61 and 121 for open water, half coverage and full freeze. The timeline runs through a freeze and thaw in ten seconds, starting at 10:08 in summer with Dusk forced. It shows the authored shore, the default bird, wing movement, head turn, blink and breathing. Compare against the [fixed-frame checks](verify.py) with Ducks off. Blender uses unlit paint and linear compositing, so the dusk water looks warmer and bark shading is flatter. Check live reflections, texture filtering, weather, wildlife and the continuous mask in the engine.
+
+[Freeze contours](shore_ice.py) rank the pond samples visible through the fixed camera. A single field drives the threshold texture and sixteen bands cut from a shared triangular grid. Patches rounds to the nearest band. Continuous uses a packed threshold when supported and fades the leading band on the fallback path. Abrupt changes at half coverage. The director samples the lower arc at export and fades from reflected bark to trapped air as the middle third of those samples freezes. The upper sapling stays visible. See the [recovery study](../../docs/plans/2026-12-23-mirror-cove.html) for the earlier failure and comparison settings.

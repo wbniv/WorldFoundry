@@ -41,11 +41,13 @@ TYPEHEADER(Walden Settings,WaldenSettings)
     TYPEENTRYINT32(Paddle,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Animate duck joints while swimming")
     PROPERTY_SHEET_FOOTER
     PROPERTY_SHEET_HEADER(Clock loon,1)
+    TYPEENTRYINT32(Loon size,,0,2,1,"Small|Medium|Large",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Clock loon width as 8, 10 or 12 percent of the dial")
     TYPEENTRYINT32(Breathing,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Let the white breast rise and settle")
     TYPEENTRYINT32(Blinking,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Blink the red eye at intervals")
     TYPEENTRYINT32(Head turns,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Look around and turn before the hourly dive")
     PROPERTY_SHEET_FOOTER
     PROPERTY_SHEET_HEADER(Pond surface,1)
+    TYPEENTRYINT32(Sky sheen,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Reflect the sunset even on still water")
     TYPEENTRYINT32(Seasonal ice,,0,1,0,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Follow the seasonal freeze unless Manual ice is enabled")
     PROPERTY_SHEET_FOOTER
     @include planar_reflection.inc

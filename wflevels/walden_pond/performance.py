@@ -123,14 +123,13 @@ def build(Batch, material, projected, hub, inset):
     # Frost on the sapling and a submerged string of bubbles under the
     # lower marks. Keep both halves on the original calibrated axes.
     frost = Batch()
-    edge = material("BubbleEdge", (43, 68, 87))
+    bubble = material("TrappedAir", (214, 231, 233))
     for i in range(160):
         a = tau * (i + 0.5) / 320
         r = rng.uniform(0.008, 0.026)
-        oval(frost, snow, 1.236 * cos(a), 0, 1.236 * sin(a), 0.017, r, a + tau / 4)
+        oval(frost, bubble, 1.236 * cos(a), 0, 1.236 * sin(a), 0.017, r, a + tau / 4)
         x, z = 1.2 * cos(a), -1.2 * sin(a)
-        oval(frost, edge, x, 0, z, r + 0.009, r + 0.009)
-        oval(frost, snow, x, -0.008, z, r, r)
+        oval(frost, bubble, x, 0, z, r, r * 0.82)
     frost.points = [tuple(0.282 * v for v in point) for point in frost.points]
     frost.emit("IceDial", projected(hub, 0.282), gate=778)
 
