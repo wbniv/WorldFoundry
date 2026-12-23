@@ -43,6 +43,10 @@ DUCKLING_CAP = "M12 -29C15 -36 22 -39 29 -36C24 -36 17 -33 12 -29Z"
 DUCKLING_CROWN = "M6 -25C14 -34 28 -36 40 -29L40 -46L6 -46Z"  # textures only, inside the head: the cap from above
 DUCKLING_BILL = "M36 -28C40 -27.5 44 -26 45.5 -25C46.5 -24 46 -22.6 44.5 -22.4C41 -22 38 -22 36 -22.5Z"
 
+# The wing patch as a folded wing shows it: a curved sliver lying along the flank, its fore and aft ends raked.
+SPECULUM = ("M-58 -27.6C-47 -30.4 -35 -29.2 -24 -25.4C-24.4 -22.6 -25.8 -19.8 -27.6 -17.6"
+            "C-38 -20.6 -50 -21.6 -60.4 -21C-60.4 -23.4 -59.6 -25.6 -58 -27.6Z")
+
 # base, shade, feather edge, wing, head, head mark, bill, eye, leg
 PAL = {
     "black": ("#4a372b", "#2a1e18", "#8a6c4c", "#3a2a22", "#b9a88c", "#4e3a2c", "#b3a437", "#1a1208", "#c8502a"),
@@ -76,6 +80,7 @@ def defs():
         )
     s += f'<clipPath id="hull"><path d="{BODY}"/></clipPath>'
     s += f'<clipPath id="wing"><path d="{WING}"/></clipPath>'
+    s += f'<clipPath id="speculum"><path d="{SPECULUM}"/></clipPath>'
     s += f'<clipPath id="nape"><path d="{NECK}"/><path d="{HEAD}"/></clipPath>'
     s += '<clipPath id="dry"><rect x="-400" y="-400" width="800" height="403"/></clipPath>'
     s += '<clipPath id="wet"><rect x="-400" y="3" width="800" height="400"/></clipPath>'
@@ -84,6 +89,20 @@ def defs():
         f'<stop stop-color="{WATER}"/><stop offset="1" stop-color="{WATER}" stop-opacity="0"/></linearGradient>'
     )
     return s + "</defs>"
+
+
+def speculum(fill, sheen, bars, line):
+    """The wing patch. A plain box read as a sticker in the engine, so it is drawn as feathers are: a sheen along the
+    top, the secondaries' shafts along its length, and a bar across each end, `bars` from the end inward."""
+    s = path(SPECULUM, fill)
+    s += path("M-60 -26.4C-48 -28.6 -35 -27.4 -23 -23.6", stroke=sheen, width=2.6, extra='opacity=".75"')
+    s += path("M-60 -22.4C-49 -23.2 -38 -22.4 -27 -19.4", stroke="#000", width=1.8, extra='opacity=".28"')
+    s += path("M-56 -24.6C-46 -26 -36 -25.2 -27 -22.4M-57 -22.8C-47 -23.8 -37 -23 -29 -20.6",
+              stroke="#000", width=0.45, extra='opacity=".45"')
+    for k, colour in enumerate(bars):
+        aft, fore = -59.2 + 2.3 * k, -25.8 - 2.3 * k
+        s += path(f"M{aft + 1.2} -28.6L{aft - 1.2} -20M{fore + 1.8} -26.4L{fore - 1.8} -16.6", stroke=colour, width=2.5)
+    return f'<g clip-path="url(#speculum)">{s}</g>' + path(SPECULUM, stroke=line, width=0.5)
 
 
 def scallops(seed, x0, x1, y0, y1, colour, step=11, opacity=0.55, r=5.5):
@@ -173,16 +192,16 @@ def duck(kind, water=True, seed=3, outline=True):
         s += saddle
     s += path(WING, wing, line, 1.2)
     if kind == "black":
+        s += speculum("#4f3a9c", "#7d68d6", ["#15101e"], "#1b1230")
         s += f'<g clip-path="url(#wing)">{scallops(seed + 1, -100, 40, -54, -18, edge, 12, 0.6, 6)}</g>'
-        s += path("M-56 -28L-24 -25L-27 -18L-60 -21Z", "#5a3fa6", "#1b1230", 0.8)
     if kind == "mallard":
-        s += path("M-58 -29L-24 -26L-27 -17L-62 -20Z", "#2f55a8", "#fff", 1.8)
+        s += speculum("#2a4c9c", "#4f7fd6", ["#ffffff", "#15101e"], "#1b1b1b")
     if kind == "wood_m":
-        s += path("M-60 -30L-26 -26L-28 -20L-62 -24Z", "#2c5f8f", "#fff", 0.9)
+        s += speculum("#27557f", "#4f8fc0", ["#ffffff"], "#101820")
         s += path("M-70 -44C-40 -55 6 -55 34 -44", stroke="#3d6a5a", width=2.2, extra='opacity=".8"')
         s += path("M-98 -34L-64 -31", stroke="#6a3a7a", width=3)
     if kind == "wood_f":
-        s += path("M-58 -29L-28 -26L-30 -20L-60 -23Z", "#3f6f8f", "#fff", 0.9)
+        s += speculum("#39657f", "#5f97b8", ["#ffffff"], "#2a2420")
     if kind == "merg":
         s += path("M-74 -44C-40 -57 10 -57 38 -44C20 -40 -20 -36 -74 -44Z", "#11181a")
         s += path("M-100 -34C-70 -30 -30 -26 2 -26", stroke="#f6f2e6", width=5)

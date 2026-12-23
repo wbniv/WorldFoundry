@@ -555,3 +555,31 @@ $ task chromecast:screensaver-list DEVICE=chromecast-test-01      # J-6fcdedd098
 ```
 
 **NOT MET as written.** I changed no setting, and this one reading shows the Clocks pack selected. But there is no reading from before the first job, because my first query was piped through `tail` and kept only its end. The installed APK is this build, not the one found.
+
+## After the capture review
+
+Will asked to see the brood-crossing capture on 2026‑12‑23. Looking at it again, I reported three faults. Two were
+faults and are fixed. The third was not one.
+
+| What I reported | What it was | What changed |
+|---|---|---|
+| The hen's wake is a row of large pale shards | True. The crests grew fatter with distance, and the low Brood camera is close to the near arm. The first crest also touched the hull and read as a leg stub. | `cove.wake()`: the arms start 8 cm further aft, and each crest is longer and thinner than the one before. The arms still lie at 19.5°. |
+| The purple wing patch is a flat rectangle | True. The drawing was a plain parallelogram. | `art.py` draws it as a curved sliver with a sheen, feather shafts and a dark bar at each end, under the wing's feather edges. The poster, the textures, the atlas and the level's title pictures are rebuilt from it. |
+| Her legs show "as if the water were not there" | **Wrong.** The water is 74 % opaque on purpose, so the paddling shows, and the feet in the capture are tinted by it. | Nothing. |
+
+I also wrote that the far arm of the wake "sits off her track". It does not: both arms meet 17 cm ahead of her middle,
+and the low camera flattens the far one.
+
+```
+$ task poster-ducks
+{'pages': 1, 'page_mm': [420.2, 297.01], 'margin_mm': [10.2, 7.8, 10.9, 7.3], 'sources': 12, 'facts': 19}
+$ task walden-ducks            # exit 0; models.json unchanged
+$ task walden-ducks-engine
+9 passed in 345.70s (0:05:45)
+$ task test-walden-ducks-engine
+224 positions matched in 14 runs; worst 0.0002 cm of life (duckling3 at 10:00:33)
+13 passed in 164.45s (0:02:44)
+```
+
+**Not verified:** the new wake and wing patch on cast1. The Clocks pack on cast1 is still build `4156984b`, which has
+the old ones. The review sheet's 256 colours turn the black duck's violet patch blue-grey; the texture itself is violet.

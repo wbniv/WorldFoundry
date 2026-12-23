@@ -327,8 +327,10 @@ def wake():
     ux, uy = cos(radians(CREST)), sin(radians(CREST))
     for side in (-1, 1):
         for j in range(9):
-            s = 0.32 + tl.SPACING * j
-            x, y, long, thin = WAKE_BOW - s, s * k, 0.045 + 0.007 * j, 0.0065 + 0.0011 * j
+            # Clear of the hull, or the first crest reads as a leg stub. Each crest is longer and slighter than the
+            # last, as a real one spreads and dies: fat ones were shards from the low camera.
+            s = 0.40 + tl.SPACING * j
+            x, y, long, thin = WAKE_BOW - s, s * k, 0.04 + 0.004 * j, 0.006 - 0.0005 * j
             p = [(x + f * long * ux + g * thin * uy, side * (y - f * long * uy + g * thin * ux), WAKE_Z)
                  for f, g in ((1, 0), (0, 1), (-1, 0), (0, -1))]
             m.up(p[0], p[1], p[2], "dfece8")

@@ -3,7 +3,6 @@
 ## Open
 
 - [T3] **Walden Ducks at twelve ducklings on cast1** — profile Ducklings 12, Paddle on and off, and the whistle; the director takes 5 to 6 ms a frame at seven, so cut its cost if twelve falls under 30 fps. [plan](docs/plans/2026-12-23-walden-ducks-level.md#phase-5-record)
-- [T3] **Walden Ducks: three faults in the brood-crossing capture** — the hen's wake arms are oversized shards that grow towards the camera and sit off her track; her legs and feet show in full below the body as if there were no water; the purple speculum reads as a flat rectangle. Capture: [brood-crossing.png](wflevels/walden_ducks/review/brood-crossing.png). [plan](docs/plans/2026-12-23-walden-ducks-level.md)
 - [ ] **Reconcile Aquarium settings IDs and generated phone assets.** The shared settings registry tests report Sea Stars “Chocolate-chip stars” at field 129 in the Android asset and 132 in the descriptor. `python3 scripts/gen-aquarium-settings-assets.py --check` also lists stale assets across tanks. Compare each exported actor and compiled descriptor against the current inherited field layout before regenerating. Verify saved choices, reset and launch on representative tanks, then require both the generator check and `pytest -q tests/test_level_settings_registry.py` to pass. Preserve authored defaults and avoid changing unrelated Clocks assets.
 
 - [ ] **Upgrade articulated performers with [POSE](docs/howto/pose-rigging.md).** See the [illustrated candidate catalog](docs/investigations/2026-12-21-pose-candidates.html). Verify bind axes, isolated joint pulses and contacts before converting each group.
@@ -357,6 +356,7 @@
 
 ## Done
 
+- ✅ 2026‑12‑23 — [Walden Ducks capture review](docs/plans/2026-12-23-walden-ducks-level.md#after-the-capture-review): thinner wake crests and a feathered wing patch; the legs were by design.
 - ✅ 2026‑12‑23 — [Walden Ducks level](docs/plans/2026-12-23-walden-ducks-level.md): cove, brood and schedules in the Clocks pack; cast1 holds 30 fps at seven ducklings.
 - ✅ 2026‑12‑23 — [Walden ducks in the engine](docs/plans/2026-12-23-walden-duck-models.md#engine-check): export, colours, four headings and low captures pass in the desktop engine.
 - ✅ 2026‑12‑23 — [Walden duck models](docs/plans/2026-12-23-walden-duck-models.md): four textured, POSE-rigged ducks, 572 to 596 triangles, nine joints, one atlas. Blender review only.
