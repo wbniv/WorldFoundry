@@ -403,3 +403,38 @@ cargo test --offline --manifest-path wftools/textile-rs/Cargo.toml pack_lightmap
 | The relief looks inverted | Inspect V orientation after export, mirrored UVs and the slope sign with a known ridge. |
 | Moving light stands still | A frozen clock uses `@0`. Use `@1` and enable **Sweep light** in Midnight Painters. |
 | Good on desktop, absent elsewhere | Check the active backend and feature support. Desktop captures establish no TV performance result. |
+
+## Planar reflections
+
+Use this pass for opaque scenery mirrored across one plane in the current room. A pond, a polished floor and a vertical mirror can share it. The separate WATR material produces a light streak. The planar pass renders the selected geometry from a reflected eye.
+
+1. Include [planar_reflection.inc](../../wfsource/source/oas/planar_reflection.inc) in the level settings and regenerate the OAD, header and settings catalogue. The renderer recognizes the group and field by name on any settings actor.
+2. Author the surface as an opaque Standard mesh. Keep an ordinary base colour or painted texture. Set up one or more source actors. Two instances of the same mesh may have independent membership. Keep an optional inexpensive reflected copy for Low and unsupported backends.
+3. Put [planar_reflection.py](../../wflevels/planar_reflection.py) on the generator import path. Generate the following after assigning actor IDs. Insert its result in the director tick before rendering. Each expression leaves one number on the zForth stack.
+
+```python
+from planar_reflection import planar_pass
+
+reflection = planar_pass(
+    ids,
+    quality=f'{fields["Reflection quality"]} setting',
+    plane=(0, 0, 1, 0),
+    sources=["WestPier", "EastPier"],
+    conditional={"Ferry": f'{fields["Reflect boats"]} setting'},
+    receivers=["Canal"],
+    proxies=["PaintedPiers"],
+)
+```
+
+Here the level defines a word named `setting` that reads its settings owner. Gate PaintedPiers off at quality zero. Leave it eligible for all other qualities so the engine can suppress it when the live pass succeeds. Suppress the quality input and the proxy when the receiver is hidden or fully covered. Keep pointers and other foreground details independent.
+
+| Input | Meaning |
+|---|---|
+| 800 | Quality. Off and Low skip the extra camera. Medium, High and Ultra divide the viewport dimensions by four, two and one |
+| 801–804 | Plane coefficients in engine world units. Keep points with `n · p + d >= 0`. A wall at X = 2 facing positive X uses `(1, 0, 0, -2)` |
+| 805 | Optional reveal fraction from zero to one |
+| 810 + actor ID | Zero excludes. One supplies reflected colour. Two receives it. Three supplies proxy geometry. Four draws a masked surface. Five supplies its fallback |
+
+Reserve these mailbox addresses and keep the tagged actor indices within 1–1090. Keep unrelated scripts out of all actor role cells, including those of untagged actors. Use one role per actor. For an optional reveal surface, provide a textured opaque overlay to `masks`, alternative pieces to `fallback` and a fraction to `coverage`. The red texture channel sets the order of appearance and green sets brightness. Use a stable UV layout and allow for texture quantization. The overlay must pass the depth test in front of the original receiver. See the [Walden generator](../../wflevels/walden_pond/atmosphere.py).
+
+**Scope and checks** · The modern GL pass handles ordinary opaque geometry. It omits blended sources, clips the far side of the plane and draws no nested views. It uses a fixed reflection blend. The separate scene-lighting framebuffer and custom shader replacements currently select the authored fallback. Backends without the pass also keep the proxy. Blender previews the authored geometry and textures. Check the reflected viewpoint, packed mask and live animation in the engine. Compare Low with each live resolution, turn off a single moving source, then hide the receiver and verify the target goes away.

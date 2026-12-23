@@ -15,7 +15,7 @@
 	int32 meshPageOffset;                 /* offset in page data for this objects page */
 	int32 shadowPageOffset;                 /* offset in page data for this objects page */
 	int32 TemplateObject;        /* Default: 0 */
-    int32 Season;               /* Minumum: 0 Maximum: 4 Default: 0 */
+    int32 Season;               /* Minumum: 0 Maximum: 5 Default: 0 */
     int32 Smoothwood;               /* Minumum: 0 Maximum: 1 Default: 1 */
     int32 Ripples;               /* Minumum: 0 Maximum: 1 Default: 1 */
     int32 Breeze;               /* Minumum: 0 Maximum: 100 Default: 15 */
@@ -29,6 +29,19 @@
     int32 Loondive;               /* Minumum: 0 Maximum: 1 Default: 1 */
     int32 Hourlywaves;               /* Minumum: 0 Maximum: 1 Default: 1 */
     int32 Markerflashes;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Yearlength;               /* Minumum: 0 Maximum: 3 Default: 0 */
+    int32 Yearposition;               /* Minumum: 0 Maximum: 100 Default: 0 */
+    int32 Daylightloop;               /* Minumum: 0 Maximum: 4 Default: 0 */
+    int32 Weather;               /* Minumum: 0 Maximum: 5 Default: 0 */
+    int32 Mist;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Precipitation;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Impactrings;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Cloudshading;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Icecoverage;               /* Minumum: 0 Maximum: 100 Default: 0 */
+    int32 Manualice;               /* Minumum: 0 Maximum: 1 Default: 0 */
+    int32 Icetransition;               /* Minumum: 0 Maximum: 2 Default: 1 */
+    int32 Dialprotection;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Reflectionquality;               /* Minumum: 0 Maximum: 4 Default: 1 */
     int32 Wash;               /* Minumum: 0 Maximum: 100 Default: 0 */
     int32 Granulation;               /* Minumum: 0 Maximum: 100 Default: 70 */
     int32 Edgepigment;               /* Minumum: 0 Maximum: 100 Default: 60 */

@@ -2,6 +2,7 @@
 
 from math import cos, sin, tau
 from random import Random
+import atmosphere
 
 
 def build(Batch, material, projected, hub, inset):
@@ -56,9 +57,11 @@ def build(Batch, material, projected, hub, inset):
             [(165, 181, 195), (200, 211, 221), (229, 235, 238)],
         ]
     ):
-        foliage = Batch()
+        # Interleave stable groups across both branches and the distant bank.
+        groups = [Batch() for _ in range(8)]
         mats = [material(f"Season{index}Tone{i}", c) for i, c in enumerate(palette)]
-        for x, z in tips:
+        for tip, (x, z) in enumerate(tips):
+            foliage = groups[tip % 8]
             if index == 3:
                 oval(foliage, snow, x, -1.56, z + 0.008, 0.023, 0.006)
                 continue
@@ -87,6 +90,7 @@ def build(Batch, material, projected, hub, inset):
             for i, rgb in enumerate(palette)
         ]
         for i in range(270):
+            foliage = groups[i % 8]
             x = rng.uniform(-23, 23)
             if 4.3 < x < 14.9:
                 continue
@@ -97,7 +101,8 @@ def build(Batch, material, projected, hub, inset):
             else:
                 oval(foliage, haze[i % 2], x, y, z * 0.48, 0.41, z * 0.55)
                 oval(foliage, rng.choice(haze), x, y - 0.05, z * 0.88, 0.22, 0.16)
-        foliage.emit("Grove" + str(index), gate=770 + index)
+        for j, foliage in enumerate(groups):
+            foliage.emit(f"Grove{index}Part{j}", gate=1100 + index * 8 + j)
     # Red-gold leaves drift on the water outside the hand sweep.
     leaves = Batch()
     copper = material("Drift", (231, 133, 46))
@@ -127,7 +132,7 @@ def build(Batch, material, projected, hub, inset):
         oval(frost, edge, x, 0, z, r + 0.009, r + 0.009)
         oval(frost, snow, x, -0.008, z, r, r)
     frost.points = [tuple(0.282 * v for v in point) for point in frost.points]
-    frost.emit("IceDial", projected(hub, 0.282), gate=773)
+    frost.emit("IceDial", projected(hub, 0.282), gate=778)
 
     # Side-on loon. The eye and bill share the pitch pivot with the chest.
     loon = Batch()
@@ -166,15 +171,13 @@ def build(Batch, material, projected, hub, inset):
                         point(i + 1, r - w),
                     ],
                 )
-        ring.emit(
-            label,
-            (
-                hub.x if label == "Count" else 0.84,
-                0 if label == "Count" else -0.2,
-                0.012,
-            ),
-            gate=gate,
-        )
+        # Keep counted light in front of all shelves at maximum radius.
+        # Scale both its centre and offsets along the original rays.
+        at = (0.84, -0.2, 0.012)
+        if label == "Count":
+            at = projected((hub.x, 0, 0.012), 0.20)
+            ring.points = [tuple(0.20 * x for x in pt) for pt in ring.points]
+        ring.emit(label, at, gate=gate)
     flash = Batch()
     glow = material("GoldFlash", (255, 252, 219))
     for i in range(12):
@@ -203,15 +206,20 @@ def words(ids, fields, units):
     # mailbox 777 stores the day within a 400-year era. March 1 is day 0.
     return f"""
 : show-gate swap if 1 else 0 then swap write-mailbox ;
-: local-season
+: local-day
     INDEXOF_WALL_DAY read-mailbox 730425 + dup 146097 / floor 146097 * - dup 777 write-mailbox
     dup 1460 / floor - 777 read-mailbox 36524 / floor + 777 read-mailbox 146096 / floor - 365 / floor
+    dup 1 + dup 4 / dup floor = if
+        dup 100 / dup floor = over 400 = 0 = & if 28 else 29 then
+    else 28 then 787 write-mailbox drop
     dup 365 * over 4 / floor + swap 100 / floor - 777 read-mailbox swap -
-    dup 92 < if drop 1 else dup 184 < if drop 2 else 275 < if 3 else 4 then then then ;
+    ;
+{atmosphere.words(ids, fields)}
 : year-turn
-    {fields["Season"]} setting dup 0 = if drop local-season then
+    month-at 790 write-mailbox
+    month 3 / floor 1 +
     dup 1 = 770 show-gate dup 2 = 771 show-gate dup 3 = 772 show-gate 4 = 773 show-gate
-    1 773 read-mailbox - 774 write-mailbox
+    surface sky-weather canopy
     772 read-mailbox if
         INDEXOF_TIME read-mailbox .046 * sin-rev {units * 0.16} * INDEXOF_X_POS {ids["Leaves"]} write-actor-mailbox
     then ;
@@ -238,7 +246,7 @@ def words(ids, fields, units):
         INDEXOF_WALL_MINUTE read-mailbox dup 59 = if
             drop INDEXOF_WALL_SECOND read-mailbox 60 -
         else 0 = if INDEXOF_WALL_SECOND read-mailbox else 60 then then 784 write-mailbox
-        774 read-mailbox {fields["Loon dive"]} setting * if
+        ice .01 < {fields["Loon dive"]} setting * if
             show-t -2 >= show-t .85 < & show-t 17.4 >= show-t 24 < & | 780 show-gate
             780 read-mailbox if swim then
             show-t .24 >= show-t 1.38 < & 781 show-gate

@@ -151,6 +151,14 @@ public:
     // Modelview replace. Callers pass the object's world transform already
     // combined with the camera's view matrix (or the raw view matrix for
     // camera/light setup).
+    // One optional opaque planar pass per room. Plane is unit normal and
+    // signed constant in world space. Return false to keep authored proxies.
+    virtual bool BeginPlanar(int, const float*) { return false; }
+    virtual bool SupportsPlanarMask() { return false; }
+    virtual void PlanarMask(float) {}
+    virtual void EndPlanar() {}
+    virtual void PlanarReceiver(bool) {}
+    virtual void PlanarCullEye(float*) const {}
     virtual void SetModelView(const Matrix34& m) = 0;
 
     // Modelview identity.

@@ -56,6 +56,7 @@ class CompositingBackend : public RendererBackend
     Matrix34 _modelView;
     float _matrix[12] = {1,0,0,0,1,0,0,0,1,0,0,0};
     float _opacity = 1;
+    bool _planarSource = false;
     bool _matte = false;		// the matte pass: translucent faces drawn at once, in order
     bool _identity = true;
     bool _mipmappingEnabled = true;
@@ -209,7 +210,7 @@ public:
                       float nx,float ny,float nz,const PixelMap* texture,bool exempt,bool prelit) override
     {
         if (_opacity >= 1) { _backend.SetOpacity(1); _backend.DrawTriangle(a,b,c,nx,ny,nz,texture,exempt,prelit); return; }
-        if (_opacity == 0) return;
+        if (_opacity == 0 || _planarSource) return;
         if (_matte) { _backend.SetOpacity(_opacity); _backend.DrawTriangle(a,b,c,nx,ny,nz,texture,exempt,prelit); return; }
         if (!_triangles) _triangles = static_cast<Triangle*>(_memory.Allocate(
             MAX_TRIANGLES*sizeof(Triangle) ASSERTIONS(COMMA __FILE__ COMMA __LINE__)));
@@ -230,6 +231,12 @@ public:
     { Drain(); _backend.DrawOverlay(rects, count, w, h); }
     bool BitmapTextSupported() const override { return _backend.BitmapTextSupported(); }
     unsigned TextureGeneration() const override { return _backend.TextureGeneration(); }
+    bool BeginPlanar(int divisor, const float* plane) override { _planarSource = _backend.BeginPlanar(divisor,plane); return _planarSource; }
+    void EndPlanar() override { _backend.EndPlanar(); _planarSource=false; }
+    bool SupportsPlanarMask() override { return _backend.SupportsPlanarMask(); }
+    void PlanarMask(float coverage) override { _backend.PlanarMask(coverage); }
+    void PlanarReceiver(bool on) override { _backend.PlanarReceiver(on); }
+    void PlanarCullEye(float* mv) const override { _backend.PlanarCullEye(mv); }
     void CaptureTextView() override { _backend.CaptureTextView(); }
     bool ProjectTextAnchor(float x,float y,float z,int w,int h,float& px,float& py,float& depth) const override
     { return _backend.ProjectTextAnchor(x,y,z,w,h,px,py,depth); }

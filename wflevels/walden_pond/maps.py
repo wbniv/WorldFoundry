@@ -62,7 +62,9 @@ def sky(rng):
         0.92,
         0.67,
     ]
-    return mix(rgb, (255, 246, 189), (0.045 - np.hypot((x - 0.70) * 4, y - 0.14)) * 700)
+    return cloud, mix(
+        rgb, (255, 246, 189), (0.045 - np.hypot((x - 0.70) * 4, y - 0.14)) * 700
+    )
 
 
 def pond(rng):
@@ -71,9 +73,9 @@ def pond(rng):
     v = y * y * 0.55 + y * 0.45
     ripple = sum(noise(rng, x, v, 12 * n, 50 * n) / n**0.55 for n in (1, 2, 4, 8))
     dusk = mix((29, 57, 65), (196, 151, 126), v**1.7)
-    glint = np.exp(-(((x - 0.70 + 0.012 * ripple) / (0.02 + 0.10 * (1 - y))) ** 2))
+
     dusk += (ripple * (6 + 9 * v))[..., None] * [1, 0.85, 0.74]
-    dusk = mix(dusk, (255, 204, 138), glint * (0.55 + 0.58 * ripple) * (0.3 + v))
+
     return dusk
 
 
@@ -113,17 +115,21 @@ def write(folder):
         return mix(colour, (231, 169, 98), sheen * (1 - x**3) * 0.86)
 
     bark = grain(rng)
-    evening, lake = sky(rng), pond(rng)
+    (cloud, evening), lake = sky(rng), pond(rng)
     u, v = grid(512, 256)
-    # Keep sunset and its reflection registered across the four palettes.
+    # Keep the neutral water and the daylight keys in register.
     water = lake[::2, ::2]
     frost = noise(rng, u, v, 17, 84) + 0.42 * noise(rng, u, v, 64, 180)
     ice = mix((68, 92, 118), (197, 214, 222), 0.2 + 0.37 * v + 0.10 * frost)
     ice = mix(ice, (243, 242, 230), (frost - 1.4) * 0.43)
-    ice = mix(ice, (255, 224, 181), 0.53 * np.exp(-abs(u - 0.70 + 0.009 * frost) * 37))
-    thaw = mix(
-        water * [0.86, 1.08, 1.10], ice, (abs(u - 0.5) + 0.018 * frost - 0.35) * 18
-    )
+    # Packed threshold and lightness for the shared planar mask. Rank the
+    # irregular edges so each increment covers an equal fraction of the map.
+    order = 1 - abs(2 * u - 1) + 0.025 * frost + 0.05 * np.sin(29 * v + u * 6)
+    rank = order.ravel().argsort().argsort().reshape(order.shape)
+    mask = np.stack((8 + 240 * rank / rank.size, ice[:, :, 2], ice[:, :, 2]), axis=2)
+    thaw = water * [0.86, 1.08, 1.10]
+    neutral = mix((195, 195, 189), (58, 97, 135), (1.75 * v) ** 0.76)
+    neutral = mix(neutral, (98, 115, 130), cloud[::2, ::2] * 0.42)
     result = {}
     for name, pixels in [
         ("bark", bark),
@@ -133,7 +139,8 @@ def write(folder):
         ("thaw", thaw),
         ("copper", water * [1.13, 0.90, 0.78] + [4, 0, 6]),
         ("ice", ice),
-        ("winter", evening[::2, ::2] * [0.57, 0.74, 0.91] + [22, 26, 46]),
+        ("order", mask),
+        ("winter", neutral),
         ("hour", vane((19, 13, 14), (82, 51, 30))),
         ("minute", vane((13, 17, 21), (56, 51, 44))),
         ("vapour", vapour(rng)),

@@ -156,10 +156,12 @@ def check_reeds(out):
 
 def check_show(out):
     for i, season in enumerate(("spring", "summer", "autumn", "winter"), start=1):
-        frame = capture(out, season, "06:00:00", Season=i)
+        frame = capture(out, season, "06:00:00", Season=i, **{"Time of day": 3})
         check_dial(frame)
-        day = ("03-01", "06-01", "09-01", "12-01")[i - 1]
-        local = capture(out, "local-" + season, "06:00:00", date="2026-" + day)
+        day = ("04-01", "07-15", "10-15", "01-15")[i - 1]
+        local = capture(
+            out, "local-" + season, "06:00:00", date="2026-" + day, **{"Time of day": 3}
+        )
         assert not ImageChops.difference(local, frame).getbbox(), season
     for label, time in [
         ("dive", "06:00:00.32"),
@@ -171,6 +173,48 @@ def check_show(out):
         check_dial(capture(out, label, time), flash=label in ("sixth", "midnight"))
 
 
+def check_atmosphere(out):
+    def shot(label, quality, coverage=0, weather=0, **options):
+        settings = {
+            "Reflection quality": quality,
+            "Ice transition": 2,
+            "Manual ice": 1,
+            "Ice coverage": coverage,
+            "Weather": weather,
+            **options,
+        }
+        frame = capture(out, label, "12:00:05", **settings)
+        check_dial(frame)
+        log = (out / (label + ".log")).read_text()
+        if quality >= 2 and coverage < 100:
+            divisor = 1 << (4 - quality)
+            assert (
+                f"Planar reflection target {960 // divisor} x {540 // divisor}" in log
+            )
+        else:
+            assert "Planar reflection target" not in log
+        return frame
+
+    proxy = shot("proxy", 1)
+    for q in (2, 3, 4):
+        live = shot("live" + str(q), q)
+        # Reordering the first static bake can change a shaded bark
+        # channel by one code value. Reject larger changes above water.
+        diff = (
+            ImageChops.difference(proxy, live).point(lambda x: max(0, x - 1)).getbbox()
+        )
+        assert diff and diff[1] >= 180, diff
+    still = shot("no-live-train", 4, **{"Train reflection": 0})
+    diff = ImageChops.difference(live, still).point(lambda x: max(0, x - 1)).getbbox()
+    assert diff and diff[0] > 530 and diff[1] >= 180, diff
+    for amount in (25, 50, 75, 100):
+        ice = shot("ice" + str(amount), 3, amount)
+        assert ImageChops.difference(ice, live).getbbox()
+    for weather in (2, 3, 4, 5):
+        scene = shot("weather" + str(weather), 4, weather=weather)
+        assert ImageChops.difference(scene, live).getbbox()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
@@ -178,10 +222,11 @@ def main():
     out.mkdir(exist_ok=True, parents=True)
     base = capture(out, "phong")
     check_dial(base)
+    check_atmosphere(out)
     check_show(out)
     check_railway(out, base)
     check_reeds(out)
-    looks = [base]
+    looks = []
     for index, label in enumerate(("dawn", "day", "dusk", "night"), start=1):
         look = capture(out, label, **{"Time of day": index})
         check_dial(look)
@@ -206,7 +251,9 @@ def main():
         previous = other
         print(name, "changed bounds", diff.getbbox(), flush=True)
     for time in ["10:10", "03:15", "06:00", "07:35", "11:55", "12:00"]:
-        frame = capture(out, time.replace(":", ""), time, Parade=0)
+        frame = capture(
+            out, time.replace(":", ""), time, Parade=0, **{"Time of day": 2}
+        )
         check_dial(frame)
         hand_box = ImageChops.difference(base, frame).getbbox()
         assert hand_box and hand_box[0] >= 200 and hand_box[2] < 528, time

@@ -95,6 +95,9 @@ static const char* kVS =
     "#ifdef WF_WATERCOLOR\n"
     "out vec3 v_surface, v_eye;\n"
     "#endif\n"
+    "#ifdef WF_PLANAR\n"
+    "uniform vec4 u_plane; out float v_height;\n"
+    "#endif\n"
     "out vec3  v_color;\n"
     "out vec2  v_uv;\n"
     "out vec3  v_lit;\n"
@@ -142,6 +145,9 @@ static const char* kVS =
     "#ifdef WF_SCENE\n"
     "    v_uv2=u_static_compact!=0 ? a_uv2 : a_palette_dark.xy;\n"
     "    v_position=(u_mv*vec4(a_pos,1.0)).xyz;\n"
+    "#endif\n"
+    "#ifdef WF_PLANAR\n"
+    "    v_height = dot(u_plane,u_mv*vec4(a_pos,1.0));\n"
     "#endif\n"
     "    gl_Position = u_mvp * vec4(a_pos, 1.0);\n"
     "    v_color = u_static_compact != 0 ? a_color.rgb * (a_color.a < 0.5 ? (255.0 / 256.0) : 1.0) : a_color.rgb;\n"
@@ -350,6 +356,9 @@ static const char* kFS =
     "    return delta;\n"
     "}\n"
     "#endif\n"
+    "#ifdef WF_PLANAR\n"
+    "in float v_height; uniform float u_coverage; uniform sampler2D u_mirror; uniform vec4 u_window;\n"
+    "#endif\n"
     "uniform sampler2D u_index_palette;\n"
     "uniform int u_indexed;\n"
     "uniform int u_use_tex;\n"
@@ -487,6 +496,17 @@ static const char* kFS =
     "#else\n"
     "        c.rgb = sqrt(mix(haze,c.rgb*c.rgb,T));\n"
     "#endif\n"
+    "    }\n"
+    "#endif\n"
+    "#ifdef WF_PLANAR\n"
+    "    if (u_coverage >= 0.0) {\n"
+    "        vec2 mask = texture(u_tex,v_uv).rg;\n"
+    "        if (mask.r > u_coverage) discard;\n"
+    "        c.rgb = v_color * mask.g;\n"
+    "    } else if (u_window.z == 0.0 && v_height < 0.0) discard;\n"
+    "    if (u_window.z > 0.0) {\n"
+    "        vec4 mirror = texture(u_mirror,(gl_FragCoord.xy-u_window.xy)*u_window.zw);\n"
+    "        c.rgb=mix(c.rgb,mirror.rgb,0.66*mirror.a);\n"
     "    }\n"
     "#endif\n"
     "    frag=c;\n"
@@ -734,6 +754,99 @@ public:
             _lightDir[i][2] = 1.0f;
             _lightColor[i][0] = _lightColor[i][1] = _lightColor[i][2] = 0.0f;
         }
+    }
+
+    void PlanarCullEye(float* mv) const override {
+        if (_reflecting)
+            for (int i=0;i<3;++i) mv[12+i] += 2*_plane[i]*_plane[3];
+    }
+
+    void PlanarMask(float value) override {
+        Flush();
+        _coverage=value;
+    }
+    bool SupportsPlanarMask() override {
+        if (_scene.active || _customProgram || _mirrorFailed) return false;
+        if (!_mirrorProgram) {
+            const std::string defs = "#define WF_PLANAR 1\n";
+            _mirrorProgram = SceneLighting::link((defs+kVS).c_str(),(defs+kFS).c_str());
+            if (!_mirrorProgram) { _mirrorFailed=true; return false; }
+            _mirrorUniforms = FetchUniformLocations(_mirrorProgram);
+            _planeLocation=glGetUniformLocation(_mirrorProgram,"u_plane");
+            _windowLocation=glGetUniformLocation(_mirrorProgram,"u_window");
+            _mirrorLocation=glGetUniformLocation(_mirrorProgram,"u_mirror");
+            _coverageLocation=glGetUniformLocation(_mirrorProgram,"u_coverage");
+        }
+        return true;
+    }
+    bool BeginPlanar(int divisor, const float* plane) override {
+        if (_scene.active || _customProgram || !_textCaptured || _reflecting) return false;
+        const float len = std::sqrt(plane[0]*plane[0]+plane[1]*plane[1]+plane[2]*plane[2]);
+        if (!(len > 0.0001f)) return false;
+        Flush();
+        if (!SupportsPlanarMask()) return false;
+        // Transform the plane into eye space. The ordinary model-view still
+        // supplies lighting and signed distances. Only projection is mirrored.
+        _plane[3] = plane[3]/len;
+        for (int i=0;i<3;++i) {
+            _plane[i] = (_textView[i]*plane[0]+_textView[4+i]*plane[1]+_textView[8+i]*plane[2])/len;
+            _plane[3] -= _plane[i]*_textView[12+i];
+        }
+        glGetIntegerv(GL_VIEWPORT,_window);
+        glGetIntegerv(GL_DRAW_FRAMEBUFFER_BINDING,&_previousTarget);
+        const int w=_window[2]/divisor, h=_window[3]/divisor;
+        if (w<1 || h<1) return false;
+        if (w!=_mirror.w || h!=_mirror.h) {
+            _mirror.release();
+            GLint bound, depth;
+            glGetIntegerv(GL_TEXTURE_BINDING_2D,&bound);
+            glGetIntegerv(GL_RENDERBUFFER_BINDING,&depth);
+            glGenFramebuffers(1,&_mirror.surface);
+            glBindFramebuffer(GL_DRAW_FRAMEBUFFER,_mirror.surface);
+            SceneLighting::attach(_mirror.color,w,h,GL_COLOR_ATTACHMENT0,false);
+            glGenRenderbuffers(1,&_mirror.depth);
+            glBindRenderbuffer(GL_RENDERBUFFER,_mirror.depth);
+            glRenderbufferStorage(GL_RENDERBUFFER,GL_DEPTH_COMPONENT24,w,h);
+            glFramebufferRenderbuffer(GL_DRAW_FRAMEBUFFER,GL_DEPTH_ATTACHMENT,GL_RENDERBUFFER,_mirror.depth);
+            glBindRenderbuffer(GL_RENDERBUFFER,depth);
+            glBindTexture(GL_TEXTURE_2D,bound);
+            if (glCheckFramebufferStatus(GL_DRAW_FRAMEBUFFER)!=GL_FRAMEBUFFER_COMPLETE) {
+                glBindFramebuffer(GL_DRAW_FRAMEBUFFER,_previousTarget);
+                _mirror.release();
+                return false;
+            }
+            _mirror.w=w; _mirror.h=h;
+            std::fprintf(stderr,"Planar reflection target %d x %d\n",w,h);
+        } else glBindFramebuffer(GL_DRAW_FRAMEBUFFER,_mirror.surface);
+        glViewport(0,0,w,h);
+        _scissored=glIsEnabled(GL_SCISSOR_TEST);
+        glDisable(GL_SCISSOR_TEST);
+        glGetIntegerv(GL_FRONT_FACE,&_front);
+        glFrontFace(_front==GL_CCW ? GL_CW : GL_CCW);
+        GLboolean depthWrite;
+        glGetBooleanv(GL_DEPTH_WRITEMASK,&depthWrite);
+        glDepthMask(GL_TRUE);
+        const GLfloat blank[4]={}, farDepth=1;
+        glClearBufferfv(GL_COLOR,0,blank);
+        glClearBufferfv(GL_DEPTH,0,&farDepth);
+        glDepthMask(depthWrite);
+        _mirrorUsed=true;
+        _reflecting=true;
+        _mvpDirty=true;
+        return true;
+    }
+    void EndPlanar() override {
+        Flush();
+        _reflecting=false;
+        _mvpDirty=true;
+        glBindFramebuffer(GL_DRAW_FRAMEBUFFER,_previousTarget);
+        glViewport(_window[0],_window[1],_window[2],_window[3]);
+        glFrontFace(_front);
+        if (_scissored) glEnable(GL_SCISSOR_TEST);
+    }
+    void PlanarReceiver(bool active) override {
+        Flush();
+        _receiver=active;
     }
 
     void SetProjection(float fovDegY, float aspect,
@@ -1055,8 +1168,13 @@ public:
         // with the static-mesh path so both make bit-identical decisions; the
         // WF_CULL switch is WfBackfaceCullEnabled there (default ON; opt out
         // with WF_CULL=0).
+        float reflectedEye[16];
+        if (_reflecting) {
+            std::memcpy(reflectedEye,_mv,sizeof(_mv));
+            PlanarCullEye(reflectedEye);
+        }
         if (WfBackfaceCullEnabled() && !cullExempt
-            && WfFaceIsBackfacing(_mv, nx, ny, nz,
+            && WfFaceIsBackfacing(_reflecting ? reflectedEye : _mv, nx, ny, nz,
                                   v0.x, v0.y, v0.z, v1.x, v1.y, v1.z, v2.x, v2.y, v2.z))
         {
             wf_profile::count(wf_profile::FacesCulled);
@@ -1246,6 +1364,8 @@ public:
     void EndFrame() override
     {
         Flush();
+        if (_mirror.surface && !_mirrorUsed) _mirror.release();
+        _mirrorUsed=false;
         // glClear also honours the depth write mask on the next frame.
         glDepthMask(GL_TRUE);
         glDisable(GL_BLEND);
@@ -1505,6 +1625,11 @@ public:
 #ifdef WF_LIFETIME_DIAGNOSTICS
         wflifetime_gl::contextLost();
 #endif
+        _mirror = SceneLighting{};
+        _mirrorProgram=0;
+        _mirrorFailed=_mirrorUsed=false;
+        _coverage=-1;
+        _receiver=_reflecting=false;
         _scene = SceneLighting{};
         _sceneProgram = 0;
         _scenePrograms = {};
@@ -1763,7 +1888,7 @@ public:
             (_batchOpacity != _opacity || (_curMesh->compact &&
              (_batchPaletteEnabled != _paletteEnabled ||
               _batchPaletteDark != _paletteDark || _batchPaletteLight != _paletteLight)));
-        const bool eligible = _batchMeshes && mesh->page && !_mattePass && !_customProgram &&
+        const bool eligible = _coverage < 0 && !_receiver && !_reflecting && _batchMeshes && mesh->page && !_mattePass && !_customProgram &&
             !_styleActive && !_alphaCutout && _opacity == 1.f && _shader.code == wfshader::STND &&
             (!_scene.active || _sceneUniforms.slotVertices >= 0);
         // Material runs of one mesh may share a slot. A second instance
@@ -1842,6 +1967,15 @@ private:
         GLint fog=-1, fogColor=-1, fogStart=-1, fogEnd=-1;
         GLint eyeToWorld=-1, waterFlags=-1, absorb=-1, toonBands=-1, caustic=-1;   // WF_STYLE only
     };
+    SceneLighting _mirror;
+    ProgramUniforms _mirrorUniforms;
+    GLuint _mirrorProgram=0;
+    bool _mirrorFailed=false, _mirrorUsed=false;
+    float _coverage=-1;
+    GLint _planeLocation=-1, _windowLocation=-1, _mirrorLocation=-1, _coverageLocation=-1;
+    bool _receiver=false, _reflecting=false, _scissored=false;
+    GLint _window[4]{}, _previousTarget=0, _front=0;
+    float _plane[4]{};
     SceneLighting _scene;
     using Workload = wf_profile::Pacing::Workload;
     Workload::Mode _probe = Workload::Disabled;
@@ -2205,7 +2339,16 @@ private:
     void UpdateMvp()
     {
         if (!_mvpDirty) return;
-        Mat4Multiply(_proj, _mv, _mvp);
+        if (_reflecting) {
+            float reflected[16];
+            for (int c=0;c<16;c+=4) {
+                float distance=0;
+                for (int i=0;i<4;++i) distance+=_plane[i]*_mv[c+i];
+                for (int i=0;i<3;++i) reflected[c+i]=_mv[c+i]-2*distance*_plane[i];
+                reflected[c+3]=_mv[c+3];
+            }
+            Mat4Multiply(_proj, reflected, _mvp);
+        } else Mat4Multiply(_proj, _mv, _mvp);
         _mvpDirty = false;
     }
 
@@ -2288,8 +2431,20 @@ private:
         const LocalFreeProgram* simple = nullptr;
         const GLuint sceneProgram = _scene.active && _testLights && CanSkipLights()
             ? LocalFreeShader(simple) : _sceneProgram;
-        glUseProgram(_scene.active ? sceneProgram : _slots ? _pageProgram : sky ? _skyProg : paint ? _impastoProg : noPalette ? _noPaletteProg : opaqueTex ? _opaqueTexProg : opaque ? _opaqueProg : _prog);
-        const ProgramUniforms& uniforms = simple ? simple->uniforms : _scene.active ? _sceneUniforms : _slots ? _pageUniforms : sky ? _skyUniforms : paint ? _impastoUniforms
+        const bool planar=_reflecting || _receiver || _coverage>=0;
+        glUseProgram(planar ? _mirrorProgram : _scene.active ? sceneProgram : _slots ? _pageProgram : sky ? _skyProg : paint ? _impastoProg : noPalette ? _noPaletteProg : opaqueTex ? _opaqueTexProg : opaque ? _opaqueProg : _prog);
+        if (planar) {
+            glUniform1f(_coverageLocation,_coverage);
+            glUniform4f(_planeLocation,
+                _plane[0],_plane[1],_plane[2],_plane[3]);
+            glUniform4f(_windowLocation,
+                _window[0],_window[1],_receiver ? 1.f/_window[2] : 0.f,_receiver ? 1.f/_window[3] : 0.f);
+            glUniform1i(_mirrorLocation,5);
+            glActiveTexture(GL_TEXTURE5);
+            glBindTexture(GL_TEXTURE_2D,_receiver ? _mirror.color : 0);
+            glActiveTexture(GL_TEXTURE0);
+        }
+        const ProgramUniforms& uniforms = planar ? _mirrorUniforms : simple ? simple->uniforms : _scene.active ? _sceneUniforms : _slots ? _pageUniforms : sky ? _skyUniforms : paint ? _impastoUniforms
                                         : noPalette ? _noPaletteUniforms
                                         : opaqueTex ? _opaqueTexUniforms
                                         : opaque ? _opaqueUniforms : _uniforms;

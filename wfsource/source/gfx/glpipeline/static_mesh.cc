@@ -904,6 +904,7 @@ RenderObject3D::RenderStatic(const Matrix34& position)
 
 	float mv[16];
 	WfMatrix34ToGL(position, mv);
+    backend.PlanarCullEye(mv);
 	const bool cull = WfBackfaceCullEnabled();
 	WfCullFrame frame;
 	WfCullFramePrepare(mv, frame);

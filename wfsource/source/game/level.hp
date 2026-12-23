@@ -245,6 +245,7 @@ private:
     void BeginSceneLighting();
     wflighting::Settings _lightingControls;
 	bool _hasPaintControls = false;
+    bool _hasPlanar = false;
     bool _hasHemisphereFill = false;
     bool _paintedSky = false;
 	std::vector<Actor*> _meshMattes;		// farthest Distance first; equal Distances in level order

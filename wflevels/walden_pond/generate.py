@@ -13,7 +13,8 @@ from mathutils import Vector
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-sys.path[:0] = [str(HERE), str(ROOT / "wftools")]
+sys.path[:0] = [str(HERE), str(HERE.parent), str(ROOT / "wftools")]
+import atmosphere
 import performance  # noqa: E402
 import railway  # noqa: E402
 import maps  # noqa: E402
@@ -391,22 +392,31 @@ sky.face(
     [(-76, 60, -1), (76, 60, -1), (76, 60, 37), (-76, 60, 37)],
     [(0, 1), (1, 1), (1, 0), (0, 0)],
 )
-sky.emit("Twilight", gate=774)
+sky.slots[0]["wf_opacity"] = 0.99
+sky.emit("Twilight", gate=799)
+# One uninterrupted gradient covers the taller reflected field of view.
+sky.points = [(x * 1.005, y + 0.32, 67 if z > 0 else z) for x, y, z in sky.points]
 sky.slots = [material("Cold", white, "winter")] * len(sky.faces)
-sky.emit("WinterSky", gate=773)
+sky.emit("NeutralSky")
 
 
 def bank(i, side):
     depth = 0.65 * ((60 + DISTANCE) / 0.65) ** (i / 48)
-    return ((side - 0.5) * 2.4 * depth, depth - DISTANCE, 0), (side, 0.65 / depth)
+    # Extend the foreground along its eye rays, leaving clearance for the
+    # colour layers at every pixel, including the near edge of the pond.
+    d = max(depth, 1.32)
+    return ((side - 0.5) * 2.4 * d, d - DISTANCE, 0.65 - 0.65 * d / depth), (
+        side,
+        0.65 / depth,
+    )
 
 
-for season, key in enumerate(("thaw", "pond", "copper", "ice")):
+for season, key in enumerate(("thaw", "pond", "copper", "pond")):
     pond = Batch()
     water = material("Water" + key, white, key)
     for i in range(48):
         pond.face(water, *zip(bank(i, 0), bank(i, 1), bank(i + 1, 1), bank(i + 1, 0)))
-    pond.emit("Lake" + key, gate=770 + season)
+    pond.emit("Lake" + str(season), gate=770 + season)
 
 # Layered ridgelines and a ragged pine silhouette across the water.
 for k, (y, colour) in enumerate(
@@ -463,8 +473,9 @@ for n in range(3):
     gold = material(
         "Glint" + str(n), [(247, 202, 134), (229, 163, 105), (255, 228, 171)][n]
     )
+    gold["wf_opacity"] = 0.99
     for i in range(55):
-        d = rng.uniform(0.95, 12)
+        d = rng.uniform(1.35, 12)
         x = d * (0.48 + rng.gauss(0, 0.044))
         w = rng.uniform(0.003, 0.034) * d
         y = d - DISTANCE
@@ -477,7 +488,7 @@ for n in range(3):
                 (x, y + 0.005 * d, 0.006),
             ],
         )
-    wave.emit("Wave" + str(n), gate=701)
+    wave.emit("Wave" + str(n), gate=788)
 
 # Frame the water with rushes. The centre stays open even at 3:15.
 # Group by root position. Each narrow clump rocks about the waterline.
@@ -518,8 +529,8 @@ for side in (-1, 1):
 for clump, grass in rushes.items():
     grass.emit("Rush" + str(clump + 20), (clump * 0.12, 0, 0))
 
-# The shared clock previews tint the landscape behind the dial. The local
-# setting leaves the painted sunset untouched. Only one veil can be visible.
+# Parallel veils sit behind the lower cuts. Separate in eye depth so the
+# translucent sorter keeps the same blend order on both triangles.
 looks = [
     ("Dawn", (255, 194, 167), 0.23),
     ("Day", (185, 222, 251), 0.21),
@@ -530,11 +541,10 @@ for index, (label, colour, opacity) in enumerate(looks):
     veil = Batch()
     tint = material(label, colour)
     tint["wf_opacity"] = opacity
-    veil.face(
-        tint, [(-4, -0.25, -2), (4, -0.25, -2), (4, -0.25, 2.5), (-4, -0.25, 2.5)]
-    )
+    veil.face(tint, atmosphere.screen(EYE, 1.072 + index * 0.013))
     veil.emit(label, gate=750 + index)
 
+atmosphere.build(Batch, material, EYE)
 performance.build(Batch, material, projected, HUB, inset)
 rail_scale = railway.build(Batch, material, EYE, projected)
 
@@ -569,12 +579,14 @@ minute-turn {ids["Minute"]} turn
 hour-turn {ids["Hour"]} turn
 year-turn
 hour-show
-{fields["Shore reflection"]} setting 774 read-mailbox * 700 write-mailbox
+800 read-mailbox 0 > 700 show-gate
+
 {fields["Ripples"]} setting 774 read-mailbox * 701 write-mailbox
+701 read-mailbox 799 read-mailbox * 788 write-mailbox
 {fields["Wash"]} setting 0 > if 0 702 write-mailbox 1 703 write-mailbox
 else 1 702 write-mailbox 0 703 write-mailbox then
-702 read-mailbox 774 read-mailbox * 775 write-mailbox
-703 read-mailbox 774 read-mailbox * 776 write-mailbox
+1 778 read-mailbox - 702 read-mailbox * 775 write-mailbox
+1 778 read-mailbox - 703 read-mailbox * 776 write-mailbox
 {fields["Smooth wood"]} setting
 dup INDEXOF_PHONG {ids["Sapling"]} write-actor-mailbox
 INDEXOF_PHONG {ids["Mirror"]} write-actor-mailbox
@@ -595,8 +607,7 @@ for clump in rushes:
         f"764 read-mailbox {clump * 0.043:.4f} - sin-rev 763 read-mailbox * "
         f"{760 + clump % 3} read-mailbox + {ids['Rush' + str(clump + 20)]} turn\n"
     )
-for index in range(len(looks)):
-    script += f"cove-look {index + 1} = if 1 else 0 then {750 + index} write-mailbox\n"
+
 script += ";\n" + railway.director(ids, fields, rail_scale, UNITS, EYE.z)
 director["wf_Script"] = script.strip()
 (HERE / "actor-map.json").write_text(json.dumps({"indices": ids}, indent=2) + "\n")

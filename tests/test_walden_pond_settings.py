@@ -38,6 +38,13 @@ def sample(tmp_path_factory):
 
     def run(hour, second, day="2026-06-21", **changes):
         defaults = {
+            "Reflection quality": 1,
+            "Ice transition": 1,
+            "Dial protection": 1,
+            "Mist": 1,
+            "Precipitation": 1,
+            "Cloud shading": 1,
+            "Impact rings": 1,
             "Parade": 1,
             "Hourly waves": 1,
             "Loon dive": 1,
@@ -77,7 +84,8 @@ def test_calendar_and_live_override(sample):
             state = sample(6, 0, day, Season=choice)
             selected = choice or season
             assert [i for i in range(1, 5) if state[769 + i]] == [selected], day
-            assert state[780] == state[700] == state[701] == int(selected != 4)
+            assert state[700] == state[701] == int(state[791] < 1)
+            assert not state[780] or state[791] < 0.01
 
 
 def test_hour_signals(sample):
@@ -104,3 +112,45 @@ def test_independent_cues(sample):
     assert sample(0, 17.45, Season=4)[783]
     assert not any(sample(6, 2.1, Parade=0)[i] for i in (780, 781, 782, 783, 730))
     assert not sample(6, 62.1)[783]
+
+
+def test_acceleration_and_ice(sample):
+    for i, duration in enumerate((300, 900, 1800, 3600)):
+        for fraction, cover in [
+            (0, 1),
+            (1 / 16, 0.5),
+            (0.25, 0),
+            (37 / 48, 0.5),
+            (0.95, 1),
+            (1, 1),
+        ]:
+            state = sample(6, duration * fraction, Season=5, **{"Year length": i})
+            assert state[791] == pytest.approx(cover, abs=0.0003)
+    for cover in (0, 25, 50, 75, 100):
+        state = sample(
+            6, 9.1, **{"Manual ice": 1, "Ice coverage": cover, "Reflection quality": 3}
+        )
+        assert sum(state[i] for i in range(1050, 1066)) == cover * 16 // 100
+        assert state[800] == (3 if cover < 100 else 0)
+        assert state[783]
+
+
+def test_daylight_weather(sample):
+    assert sample(0, 0)[753]
+    assert sample(12, 0)[751]
+    assert sample(12, 0, **{"Time of day": 3})[799]
+    assert sample(12, 0, Weather=2)[1071]
+    assert sample(12, 0, Weather=3)[1076]
+    assert not sample(12, 0, Weather=3, Season=4)[1076]
+    assert sample(12, 0, Weather=4)[1074]
+    assert not sample(12, 0, Weather=4, Precipitation=0)[1074]
+
+
+def test_mask_and_foliage(sample):
+    for pos in (1, 10, 25, 51, 83, 100):
+        state = sample(6, 0, Season=5, **{"Year position": pos, "Ice transition": 2})
+        assert state[805] == state[791]
+        for group in range(8):
+            assert sum(state[1100 + 8 * s + group] for s in range(4)) == 1
+    assert sample(0, 0, "2024-02-29")[790] == pytest.approx(11 + 28 / 29, abs=1e-5)
+    assert sample(0, 0, "2100-02-28")[790] == pytest.approx(11 + 27 / 28, abs=1e-5)

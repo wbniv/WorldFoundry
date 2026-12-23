@@ -2,6 +2,8 @@
 
 **Clock village · Concord, Massachusetts · 1845–47 · Mirror Cove selected · Renderer choices and object catalogue · 22 December 2026**
 
+[Next implementation plan · A year in Mirror Cove](2026-12-23-walden-pond.md) · [Scrub the seasonal cycle](2026-12-23-walden-pond/year.html)
+
 [Compare all three clocks and scrub the time](2026-12-22-walden-pond/dials.html) · [Search 211 museum records](2026-12-22-walden-pond/catalogue.html) · [Art briefs](2026-12-22-walden-pond/brief.txt)
 
 ## The idea

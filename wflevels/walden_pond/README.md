@@ -1,6 +1,6 @@
 # Walden Pond · Mirror Cove
 
-This desktop study tests the clock in a fixed sunset view. The dial tracks the device’s local time, including fractional minutes. The sky is held constant within each season for material comparisons. It is included in the WF Clocks rotation as Walden Pond.
+The camera holds Mirror Cove while the calendar, sky and water change. The dial and hourly performance always track the device’s local time. It is included in the WF Clocks rotation as Walden Pond.
 
 ## Build and compare
 
@@ -17,12 +17,17 @@ Omit the wall-clock override to run in real time. The verification script saves 
 
 | Live option | Effect |
 |---|---|
-| Season | Local follows the device date with New England seasons. Spring starts March 1, Summer June 1, Autumn September 1 and Winter December 1. Each season also has a manual override. |
+| Season | Local follows the device date with New England seasons. Spring starts March 1, Summer June 1, Autumn September 1 and Winter December 1. Choose a fixed season or Cycle for an accelerated year. |
+| Year length and position | Cycle lasts 5, 15, 30 or 60 minutes. Zero position follows local time modulo the period. Positions 1–100 hold the year in one-percent steps from March. |
 | Parade | Master switch for the hourly performance and railway. |
 | Loon dive | Let a second loon swim in, dive and resurface on the opposite side. Frozen water keeps this bird offstage. |
 | Hourly waves | Count the hour with expanding rings, independent of ambient Ripples. A light ring crosses the ice in winter. |
 | Marker flashes | Light all twelve cuts for 0.2 seconds per count, even if Hourly waves is off. |
-| Time of day | Local preserves the painted sunset. Dawn, Day, Dusk and Night tint the landscape behind the clock. |
+| Time of day | Local follows an illustrated seasonal day. Force Dawn, Day, Dusk or Night for comparisons. |
+| Daylight loop | Independently cycle one day in 5, 15, 30 or 60 minutes with Local selected. |
+| Weather | Calm, Changing, Mist, Rain, Snow or Overcast. Mist, Precipitation, Impact rings, Cloud shading and Dial protection can each be disabled. |
+| Manual ice | Enable to use Ice coverage from 0 to 100%. Ice transition selects Abrupt, Patches or Continuous. |
+| Reflection quality | Low keeps authored copies. Medium through Ultra use the shared planar pass where supported. Off leaves the clock complete. |
 | Smooth wood | At zero Wash select diffuse Phong or face lighting on both arcs. |
 | Wash | Raise Watercolor from zero to 25%, then 100%. Positive Wash selects the WCOL versions of both arcs. Return to zero to restore the Smooth wood choice. Both pairs stay resident. |
 | Granulation, Edge pigment, Paper tooth | For comparison use 30%, 20%, 0%. Reset uses the defaults in the [shared sheet](../../wfsource/source/oas/watercolor.inc). |
@@ -46,7 +51,7 @@ pytest -q tests/test_walden_pond_settings.py
 
 The fixed bird at the pivot stays with the hands. The swimming loon arrives two seconds before the hour and dives on the right. Look for a small wake, then count the larger rings from the centre. They start one second after the hour and repeat every 1.4 seconds. Each marker flash starts one second after its ring launches. The last flash at six starts at +9 seconds. Noon and midnight count twelve, ending with a flash at +17.4 seconds. The loon surfaces on the left and swims out of view. The wall clock determines each pose directly, so a late start skips elapsed counts.
 
-Spring has budding branches and ice at the margins. Summer has a green canopy and open water. Autumn has copper foliage and floating leaves. Winter replaces the reflected lower arc with bubbles and adds frost to the upper wood. The shore, train reflections and ambient water motion switch off on the ice. Breeze can still move the reeds. Changes between season presets are immediate.
+Spring has budding branches and ice at the margins. Summer has a green canopy and open water. Autumn has copper foliage and floating leaves. Winter replaces the reflected lower arc with bubbles and adds frost to the upper wood. The shore, train reflections and ambient water motion switch off on the ice. Breeze can still move the reeds. The calendar staggers eight canopy groups. The ice begins at the margins in November and recedes from the centre in March. The illustrated dates are independent of observed weather.
 
 ## Watch the crossing
 
@@ -69,4 +74,15 @@ The working dimensions use metres, with two engine units per metre for near-plan
 
 For an opaque pond, place each virtual point P on its eye ray at E + s(P − E). A constant positive s preserves perspective. The lower arc uses 0.30, pale marks 0.27, hour wing 0.235, minute wing 0.25 and hub 0.22. Seven upper marks own both endpoints. Five lower marks complete the dial. The short hour wing rotates in front of the long minute wing. Both are seen edge-on. A curved wrist and fine dark tip match the original painting. Their centre lines bend in opposite directions, with the tips exactly on the time axes. The wing meshes use separate feather maps with a shared UV pattern. A small loon sits at the common wing root. The torso stays stationary so the bill and short strokes of reflected plumage cannot turn into extra hands. The shore copies use separate depths behind the dial.
 
-This trick requires a fixed eye. Moving the camera without reprojection will separate the feet from the water. No extra reflection camera, shader or render target is involved. The [moving-view proposal](../../docs/plans/2026-12-22-walden-pond.md#selective-planar-reflections) remains future work.
+This trick requires a fixed eye. Moving the camera without reprojection will separate the feet from the water. The [shared reflection pass](../../docs/howto/shaders.md#planar-reflections) changes scenery behind the clock. The lower arch still uses the fixed eye. The sky and ice are composed for this lens.
+
+## Review a year
+
+```sh
+wflevels/walden_pond/run.sh --property=WaldenSettings.Season=5 \
+  '--property=WaldenSettings.Reflection quality=3' \
+  '--property=WaldenSettings.Ice transition=2' \
+  '--property=WaldenSettings.Weather=1'
+```
+
+Set Time of day to Dusk for the original sunset. The [implementation plan](../../docs/plans/2026-12-23-walden-pond.md) includes an interactive timing diagram. In Blender the packed ice map shows control channels. Review the actual threshold, live reflections, opacity animation and calendar in the running level.
