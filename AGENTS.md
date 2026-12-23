@@ -82,6 +82,20 @@ and record the settings and measurement windows. Preserve normal scene defaults.
 If a particular comparison cannot be switched using the existing engine,
 document the limitation and seek permission before modifying engine code.
 
+## Commit completed work
+
+Will's standing instruction (2026-12-23) is to commit each completed, verified
+phase before starting the next phase or reporting completion. This includes
+small fixes, documentation, plans, tests, assets and follow-up edits. Commit
+without waiting for a prompt. A reminder that changes are uncommitted still
+leaves the task unfinished.
+
+Review the diff, isolate the relevant paths or hunks and preserve unrelated
+staged and unstaged changes. Verify the resulting commit. If a check fails,
+address it and retry. Explain any blocker that prevents completion. Honor
+explicit requests to leave work uncommitted. Push and merge remain separate
+actions.
+
 ## Worktree lifecycle
 
 Work in the main checkout and on the mainline development branch by default.
