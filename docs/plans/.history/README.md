@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-23](https://github.com/wbniv/WorldFoundry/commit/10e8d0677) | Package Clocks paintings as JPEG 90 4:4:4 and document Cast1 decoder trials |
 | [2026-12-23](https://github.com/wbniv/WorldFoundry/commit/7fb82b9d5) | Record Walden Ducks on cast1: three launches at the 30 fps floor |
 | [2026-12-23](https://github.com/wbniv/WorldFoundry/commit/679604131) | Prove the Walden duck models in the desktop engine |
 | [2026-12-23](https://github.com/wbniv/WorldFoundry/commit/d3546233f) | Plan the Walden Ducks level: a cove, a brood and a day's schedule |
@@ -197,6 +198,10 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+10e8d0677	author	Will Norris
+10e8d0677	added	1
+10e8d0677	deleted	0
+10e8d0677	files	1
 7fb82b9d5	author	Will Norris
 7fb82b9d5	added	1
 7fb82b9d5	deleted	1
