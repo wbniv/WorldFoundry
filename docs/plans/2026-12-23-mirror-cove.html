@@ -84,13 +84,14 @@ footer{margin:44px auto 60px;border-top:1px solid var(--line);padding:24px 0}
 <button aria-pressed="false" data-id="partial">50% ice</button><button aria-pressed="false" data-id="p94">94% ice</button>
 <button aria-pressed="false" data-id="sealed">Full freeze</button><button aria-pressed="false" data-id="medium">Medium</button>
 <button aria-pressed="false" data-id="continuous">Continuous</button><button aria-pressed="false" data-id="cast1">Cast1 · HD</button>
-<button aria-pressed="false" data-id="cast2">Cast2 · 4K</button>
+<button aria-pressed="false" data-id="cast2">Cast2 · 4K</button><button aria-pressed="false" data-id="cast1-rim">Rim gaps · HD</button>
 </div>
-<p class="note">Desktop GL · 23 Dec · 19:08 local · 960 × 540. The final two frames are independent captures from the TVs.</p>
+<p class="note">Desktop GL · 23 Dec · 19:08 local · 960 × 540. The final three frames are independent captures from the TVs.</p>
 </div>
 </div>
 <aside><p><b>Try the first change in the current build.</b> Leave Season on Local, enable Manual ice and set Ice coverage to 0%. Keep Shore reflection on and Reflection quality on Low. This restores the visible water while retaining December foliage and evening light. It also allows the swimming birds to return.</p></aside>
 
+<p><b>Rim regression · <a href="2026-12-23-mirror-cove/cast1-rim.png">Cast1 at 19:21, J‑1e5e9c9c9c96</a>.</b> The wood disappears above IX and III while the reflected half remains intact. Compare December with Open water. The ice overlay appears to cover the feet of the sapling. Verify depth ordering on both the painted and plain arch. Keep ice behind the above-water wood. The <a href="../../wflevels/walden_pond/verify.py">existing marker test</a> can pass with both gaps present. Trace the upper arc between adjacent marks at every ice setting and reject any visible break.</p>
 <section id="water">
 <div class="kicker">02 &nbsp; / &nbsp; Two changes to the water</div>
 <h2>The missing sunset is a separate problem</h2>
@@ -247,6 +248,7 @@ const frames = {
   sealed:['Manual · 100%','All sixteen pairs meet. The reflective opening and the extra view are gone.'],
   medium:['December · Medium','The live pass runs at 240 × 135. The vertical opening remains with Patches selected.'],
   continuous:['December · Medium + Continuous','The opening breaks up, but the remaining pools are still concentrated down the centre.'],
+  'cast1-rim':['Cast1 · 19:21','The upper wooden rim breaks between IX and X and between II and III. All twelve markers remain visible.'],
   cast1:['Cast1 · 1920 × 1080','Installed Android build. Follow the dark channel from the far trees to the bottom of the TV.'],
   cast2:['Cast2 · 3840 × 2160','The same shape appears on the second TV at native 4K.']
 };
