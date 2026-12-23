@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-23](https://github.com/wbniv/WorldFoundry/commit/52993e4d0) | Walden Ducks: thinner wake crests and a feathered wing patch |
 | [2026-12-23](https://github.com/wbniv/WorldFoundry/commit/7fb82b9d5) | Record Walden Ducks on cast1: three launches at the 30 fps floor |
 | [2026-12-23](https://github.com/wbniv/WorldFoundry/commit/fbfac4855) | Add Walden Ducks to the Clocks pack with the standard clock settings |
 | [2026-12-23](https://github.com/wbniv/WorldFoundry/commit/a39c5b0c7) | Build the Walden Ducks level and prove it in the desktop engine |
@@ -9,6 +10,11 @@
 | [2026-12-23](https://github.com/wbniv/WorldFoundry/commit/d3546233f) | Plan the Walden Ducks level: a cove, a brood and a day's schedule |
 
 <!--history-meta v1
+52993e4d0	author	Will Norris
+52993e4d0	added	28
+52993e4d0	deleted	0
+52993e4d0	files	1
+52993e4d0	body	Seen in the brood-crossing capture: the wake's crests were fat shards from the\nlow Brood camera, and the wing patch was a flat parallelogram. The crests now\nstart clear of the hull and thin out along the arm; the patch is drawn as\nfeathers in the shared art.py, so the poster, textures, atlas, title pictures\nand menu preview are rebuilt. The legs seen through the water are by design.\n\ntask walden-ducks-engine: 9 passed. task test-walden-ducks-engine: 13 passed,\n224 positions matched. Not yet on cast1.\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqMwFQ6ccdpbpsRCBAH
 7fb82b9d5	author	Will Norris
 7fb82b9d5	added	55
 7fb82b9d5	deleted	16

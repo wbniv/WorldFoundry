@@ -29,3 +29,9 @@ Each [screenshot](J-c01a0d4fa352/screenshot.png) shows the level, not the menu: 
 **The device afterwards.** I changed no setting. The selected screensaver, read once after the first job, is the Clocks pack (`ClocksDreamService`), enabled, idle timeout 10 minutes, stay-on 0; see [screensaver-state.txt](screensaver-state.txt). I did not get a reading from before the first job: my first query kept only its last lines. After the third job the installed Clocks APK was `4156984b`. A Codex session was profiling Færy Garden on cast1 throughout and reinstalls its own Clocks build with each of its jobs, so this build will not stay installed.
 
 **Not measured:** Ducklings at 12, Paddle off, the whistle, the other seasons and times of day, a full four-minute loop, memory over time, cast2.
+
+## After the capture review
+
+Build `ef4de472` (355,090,236 bytes) has the thinner wake crests and the redrawn wing patch. One launch, job
+J‑19b75200601b: installed over `ae2f1cfa` (another session's build) and verified by hash; 32.41 fps presented, p50 and
+worst 33.37 ms, 398 frames in 12.28 s. [Screenshot](J-19b75200601b/screenshot.png).

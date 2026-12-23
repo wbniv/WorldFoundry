@@ -581,5 +581,15 @@ $ task test-walden-ducks-engine
 13 passed in 164.45s (0:02:44)
 ```
 
-**Not verified:** the new wake and wing patch on cast1. The Clocks pack on cast1 is still build `4156984b`, which has
-the old ones. The review sheet's 256 colours turn the black duck's violet patch blue-grey; the texture itself is violet.
+On cast1 (job J‑19b75200601b, one launch, Journey camera):
+
+```
+install: different-hash, verified; before ae2f1cfa (another session's build), after ef4de472
+fps 32.41, p50 33.37 ms, worst 33.37 ms, 398 frames in 12.28 s
+```
+
+The screenshot shows the level with the brood in line. The Journey camera was too far off to judge the wake or the
+wing patch on the TV.
+
+**Not verified:** the new wake and wing patch seen close on cast1 (Brood camera); more than one launch of this build.
+The review sheet's 256 colours turn the black duck's violet patch blue-grey; the texture itself is violet.
