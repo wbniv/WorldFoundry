@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-23](https://github.com/wbniv/WorldFoundry/commit/db50202ae) | Swim the shared Walden flock beside Mirror Cove with live brood, paddle and wake controls |
 | [2026-12-23](https://github.com/wbniv/WorldFoundry/commit/d553239a2) | Add reusable planar reflections and animate Walden Pond through the year |
 | [2026-12-23](https://github.com/wbniv/WorldFoundry/commit/95f92710e) | Bring the seasons, diving loon and hourly ripple count to Walden Pond |
 | [2026-12-23](https://github.com/wbniv/WorldFoundry/commit/152b29b9e) | Sway Walden Pond reeds with the ripples and an adjustable breeze |
@@ -8,6 +9,10 @@
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/7d74e35d3) | Build Walden Pond’s Mirror Cove clock and share Watercolor controls across levels |
 
 <!--history-meta v1
+db50202ae	author	Will Norris
+db50202ae	added	6
+db50202ae	deleted	0
+db50202ae	files	1
 d553239a2	author	Will Norris
 d553239a2	added	21
 d553239a2	deleted	5

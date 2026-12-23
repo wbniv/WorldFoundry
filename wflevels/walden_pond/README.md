@@ -26,6 +26,9 @@ Omit the wall-clock override to run in real time. The verification script saves 
 | Ducklings | Seven by default. Choose 0–12 without changing the four adults. |
 | Paddle | On by default. Turn off joint movement while the birds continue to swim and bob. |
 | Wakes | On by default. Show short crests behind the four adults. |
+| Breathing | The clock loon’s breast rises and settles over 4.6 seconds. |
+| Blinking | The red eye closes for about 0.18 seconds every 7.7 seconds. |
+| Head turns | The loon glances toward the viewer every 16 seconds and turns as the swimming loon approaches its dive. |
 | Loon dive | Let a second loon swim in, dive and resurface on the opposite side. Frozen water keeps this bird offstage. |
 | Hourly waves | Count the hour with expanding rings, independent of ambient Ripples. A light ring crosses the ice in winter. |
 | Marker flashes | Light all twelve cuts for 0.2 seconds per count, even if Hourly waves is off. |
@@ -55,7 +58,7 @@ WF_WALL_CLOCK=2026-10-10T05:59:55@1 wflevels/walden_pond/run.sh -width=1280 -hei
 pytest -q tests/test_walden_pond_settings.py
 ```
 
-The fixed bird at the pivot stays with the hands. The swimming loon arrives two seconds before the hour and dives on the right. Look for a small wake, then count the larger rings from the centre. They start one second after the hour and repeat every 1.4 seconds. Each marker flash starts one second after its ring launches. The last flash at six starts at +9 seconds. Noon and midnight count twelve, ending with a flash at +17.4 seconds. The loon surfaces on the left and swims out of view. The wall clock determines each pose directly, so a late start skips elapsed counts.
+The clock loon stays at the pivot through every season. Its three motion controls default to on and work independently of Ducks and Parade. The swimming loon arrives two seconds before the hour and dives on the right. Look for a small wake, then count the larger rings from the centre. They start one second after the hour and repeat every 1.4 seconds. Each marker flash starts one second after its ring launches. The last flash at six starts at +9 seconds. Noon and midnight count twelve, ending with a flash at +17.4 seconds. The loon surfaces on the left and swims out of view. The wall clock determines each pose directly, so a late start skips elapsed counts.
 
 Spring has budding branches and ice at the margins. Summer has a green canopy and open water. Autumn has copper foliage and floating leaves. Winter replaces the reflected lower arc with bubbles and adds frost to the upper wood. The shore, train reflections and ambient water motion switch off on the ice. Breeze can still move the reeds. The calendar staggers eight canopy groups. The ice begins at the margins in November and recedes from the centre in March. The illustrated dates are independent of observed weather.
 
@@ -78,7 +81,7 @@ The stack uses 30 puffs and the cylinders use five. Each puff draws four two-tri
 
 The working dimensions use metres, with two engine units per metre for near-plane clearance. The eye is 0.65 m high and 3.35 m back. A slender 8.2 cm sapling follows a smooth semicircle spanning 2.4 m. The generator builds the upper wood as a curved tube and inverts the lower profile through the waterline, with a small lateral ripple. Grain follows the bend. Both profiles use the same source pattern, with a cooler tint below water. Corner normals provide continuous lighting across the UV seam.
 
-For an opaque pond, place each virtual point P on its eye ray at E + s(P − E). A constant positive s preserves perspective. The lower arc uses 0.30, pale marks 0.27, hour wing 0.235, minute wing 0.25 and hub 0.22. Seven upper marks own both endpoints. Five lower marks complete the dial. The short hour wing rotates in front of the long minute wing. Both are seen edge-on. A curved wrist and fine dark tip match the original painting. Their centre lines bend in opposite directions, with the tips exactly on the time axes. The wing meshes use separate feather maps with a shared UV pattern. A small loon sits at the common wing root. The torso stays stationary so the bill and short strokes of reflected plumage cannot turn into extra hands. The shore copies use separate depths behind the dial.
+For an opaque pond, place each virtual point P on its eye ray at E + s(P − E). A constant positive s preserves perspective. The lower arc uses 0.30, pale marks 0.27, hour wing 0.235, minute wing 0.25 and hub 0.22. Seven upper marks own both endpoints. Five lower marks complete the dial. The short hour wing rotates in front of the long minute wing. Both are seen edge-on. A curved wrist and fine dark tip match the original painting. Their centre lines bend in opposite directions, with the tips exactly on the time axes. The wing meshes use separate feather maps with a shared UV pattern. A small loon sits at the common wing root. Only the breast scales vertically. The head and eye share a yaw axis through the neck. The wing roots and short strokes of reflected plumage stay fixed. Blender shows the resting pose. Preview the scripted motion in the engine. The shore copies use separate depths behind the dial.
 
 This trick requires a fixed eye. Moving the camera without reprojection will separate the feet from the water. The [shared reflection pass](../../docs/howto/shaders.md#planar-reflections) changes scenery behind the clock. The lower arch still uses the fixed eye. The sky and ice are composed for this lens.
 

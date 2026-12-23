@@ -140,7 +140,8 @@ def check_reeds(out):
     ):
         frames = [
             capture(
-                out, f"reeds-{name}-{i}", frame_index=i, Ripples=ripples, Breeze=breeze, Ducks=0
+                out, f"reeds-{name}-{i}", frame_index=i, Ripples=ripples, Breeze=breeze, Ducks=0,
+                Breathing=0, Blinking=0, **{"Head turns": 0}
             )
             for i in (6, 24)
         ]

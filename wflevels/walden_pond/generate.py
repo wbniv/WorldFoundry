@@ -301,70 +301,82 @@ wing("Hour", 0.68, 0.049, 1, 0.235, 0.068)
 wing("Minute", 1.015, 0.038, -1, 0.25, 0.043)
 
 
-# The two hands share a shoulder point. A small loon faces the viewer,
-# turning its head into profile so the bill reads against the pond.
+# The two wings rotate about HUB. Only the breast and head move.
 def waterbird():
-    bird = Batch()
-    crown = material("LoonCrown", (22, 24, 27))
-    throat = material("LoonThroat", (39, 49, 48))
-    shoulder = material("LoonShoulder", (68, 49, 40))
-    sheen = material("LoonSheen", (141, 98, 62))
-    breast = material("LoonBreast", (200, 171, 132))
-    eye = material("LoonEye", (197, 76, 39))
+    black = material("LoonCrown", (12, 20, 28))
+    throat = material("LoonThroat", (17, 45, 46))
+    shoulder = material("LoonShoulder", (31, 41, 53))
+    sheen = material("LoonSheen", (80, 112, 118))
+    pearl = material("LoonBreast", (249, 246, 224))
+    grey = material("LoonFlank", (161, 187, 186))
+    red = material("LoonEye", (255, 56, 26))
     shadow = material("LoonReflection", (56, 48, 42))
 
-    # Horizontal elliptical sections, from the waterline to the crown.
-    sections = [
-        (-0.043, 0, 0.058, 0.036),
-        (-0.028, 0, 0.077, 0.051),
-        (0.008, 0, 0.075, 0.056),
-        (0.034, 0, 0.055, 0.042),
-        (0.046, 0.002, 0.032, 0.030),
-        (0.069, 0.005, 0.029, 0.025),
-        (0.084, 0.014, 0.039, 0.030),
-        (0.101, 0.016, 0.037, 0.029),
-        (0.115, 0.016, 0.025, 0.020),
-        (0.120, 0.016, 0.008, 0.007),
-    ]
+    def emit(mesh, name, gate=1):
+        mesh.points = [tuple(0.22 * v for v in point) for point in mesh.points]
+        mesh.emit(name, projected(HUB, 0.22), gate=gate)
 
-    def ring(section, a):
-        z, x, w, d = section
-        return (x + w * sin(a), -d * cos(a), z)
+    def shell(mesh, sections, paint):
+        # Horizontal elliptical rings. Angle zero faces the camera.
+        def ring(section, a):
+            z, x, w, d = section
+            return (x + w * sin(a), -d * cos(a), z)
 
-    for k, (lo, hi) in enumerate(zip(sections, sections[1:])):
-        for i in range(-10, 10):
-            a, b = tau * i / 20, tau * (i + 1) / 20
-            j = abs(i + 0.5)
-            mat = crown
-            if k < 3:
-                mat = breast if j < 3 - k * 0.5 else shoulder if j < 5 else ink
-                if k == 0 and j < 3:
-                    mat = sheen
-            elif k == 3 and j < 4:
-                mat = cool
-            elif k in (4, 5):
-                mat = throat
-            elif k == 8 and i > 0:
-                mat = sheen
-            bird.face(mat, [ring(lo, a), ring(lo, b), ring(hi, b), ring(hi, a)])
-    bird.face(crown, [ring(sections[-1], tau * i / 20) for i in range(20)])
-    bird.face(
-        ink, [(0.045, -0.015, 0.077), (0.116, -0.012, 0.094), (0.045, -0.015, 0.102)]
-    )
-    bird.face(
-        cool, [(0.047, -0.018, 0.096), (0.116, -0.013, 0.094), (0.047, -0.018, 0.102)]
-    )
-    bird.face(
-        eye,
-        [
-            (
-                0.031 + 0.007 * cos(tau * i / 10),
-                -0.032,
-                0.097 + 0.007 * sin(tau * i / 10),
-            )
-            for i in range(10)
-        ],
-    )
+        for k, (lo, hi) in enumerate(zip(sections, sections[1:])):
+            for i in range(-12, 12):
+                a, b = tau * i / 24, tau * (i + 1) / 24
+                mesh.face(paint(k, abs(i + .5)), [
+                    ring(lo, a), ring(lo, b), ring(hi, b), ring(hi, a)
+                ])
+        mesh.face(paint(len(sections) - 1, 0), [
+            ring(sections[-1], tau * i / 24) for i in range(24)
+        ])
+
+    def plumage(k, j):
+        if j < (3, 3, 2, 2, 1, 0)[k]:
+            return grey if k == 0 else pearl
+        if k in (1, 3) and 3 < j < 6 and int(j) % 2 == k // 2:
+            return pearl
+        return shoulder if k < 4 else black
+
+    body = Batch()
+    shell(body, [
+        (-.044, 0, .081, .056), (-.027, 0, .099, .069),
+        (.005, 0, .092, .066), (.028, 0, .079, .055),
+        (.047, 0, .057, .047), (.061, 0, .032, .030)
+    ], plumage)
+    emit(body, "Pivot")
+
+    def collar(k, j):
+        if k == 2 and j < 5:
+            return pearl if int(j) % 2 == 0 else black
+        if k == 5 and j < 3:
+            return pearl
+        if k == 8:
+            return sheen
+        return throat if k in (1, 3) else black
+
+    head = Batch()
+    shell(head, [
+        (.023, 0, .037, .036), (.057, 0, .041, .037),
+        (.068, 0, .038, .036), (.096, 0, .032, .032),
+        (.107, 0, .032, .032), (.116, .006, .039, .035),
+        (.123, .012, .047, .039), (.151, .012, .050, .043),
+        (.175, .006, .037, .034), (.182, .004, .022, .020)
+    ], collar)
+    # A tapered four-sided bill keeps its ridge visible through the turn.
+    bill = [(.046, 0, .156), (.046, -.021, .143),
+            (.046, 0, .127), (.046, .021, .143)]
+    for i, mat in enumerate((grey, black, black, sheen)):
+        head.face(mat, [bill[i], bill[(i + 1) % 4], (.173, 0, .143)])
+    emit(head, "LoonHead")
+    eye = Batch()
+    for radius, depth, mat in ((.0095, -.044, red), (.0036, -.046, black)):
+        eye.face(mat, [(.029 + radius * cos(tau * i / 12), depth,
+                        .150 + radius * sin(tau * i / 12)) for i in range(12)])
+    emit(eye, "LoonEye", gate=1132)
+
+    bird = Batch()
     # Break the reflection into short strokes under the breast.
     for z, w, x, mat in [
         (-0.048, 0.105, 0, shadow),
@@ -379,8 +391,7 @@ def waterbird():
         bird.face(
             mat, [(x - w, 0, z), (x, 0, z - 0.005), (x + w, 0, z), (x, 0, z + 0.004)]
         )
-    bird.points = [tuple(0.22 * v for v in point) for point in bird.points]
-    bird.emit("Pivot", projected(HUB, 0.22))
+    emit(bird, "LoonWake")
 
 
 waterbird()
@@ -578,6 +589,16 @@ script = f"""
 : cove-look {ids["WaldenSettings"]} {fields["Time of day"]} property@ if else drop 0 then ;
 {performance.words(ids, fields, UNITS)}
 {flock.words(ids, fields, UNITS, birds)}
+: loon-tick
+    elapsed 4.6 / sin-rev .105 * {fields["Breathing"]} setting * 1 +
+    INDEXOF_Z_SCALE {ids["Pivot"]} write-actor-mailbox
+    elapsed 7.7 / fraction .32 - abs .012 < {fields["Blinking"]} setting &
+    0 = 1132 show-gate
+    elapsed 16 / fraction .18 - abs .13 / 1 swap - ease
+    780 read-mailbox if show-t abs 2 / 1 swap - ease max then
+    -.135 * {fields["Head turns"]} setting *
+    dup INDEXOF_ROTATION_C {ids["LoonHead"]} write-actor-mailbox
+    INDEXOF_ROTATION_C {ids["LoonEye"]} write-actor-mailbox ;
 : cove-tick
 {ids["cs_main"]} INDEXOF_CAMSHOT write-mailbox
 minute-turn {ids["Minute"]} turn
@@ -585,6 +606,7 @@ hour-turn {ids["Hour"]} turn
 year-turn
 flock-tick
 hour-show
+loon-tick
 800 read-mailbox 0 > 700 show-gate
 
 {fields["Ripples"]} setting 774 read-mailbox * 701 write-mailbox

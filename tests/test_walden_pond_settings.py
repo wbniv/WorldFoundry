@@ -36,7 +36,7 @@ def sample(tmp_path_factory):
     keys = {f["key"]: int(f["id"]) for f in settings["settings"]}
     clock = clocks.Clock(folder, ids)
 
-    def run(hour, second, day="2026-06-21", **changes):
+    def run(hour, second, day="2026-06-21", elapsed=0, **changes):
         defaults = {
             "Reflection quality": 1,
             "Ice transition": 1,
@@ -45,6 +45,9 @@ def sample(tmp_path_factory):
             "Precipitation": 1,
             "Cloud shading": 1,
             "Impact rings": 1,
+            "Breathing": 1,
+            "Blinking": 1,
+            "Head turns": 1,
             "Parade": 1,
             "Hourly waves": 1,
             "Loon dive": 1,
@@ -58,9 +61,15 @@ def sample(tmp_path_factory):
             clock.setting(settings["owner"], keys[key], value)
         days = (date.fromisoformat(day) - date(2000, 1, 1)).days
         clock.proc.stdin.write(f"M {ids['WALL_DAY']} {days}\n")
+        clock.proc.stdin.write(f"M {ids['TIME']} {elapsed}\n")
         status, dsp, rsp, writes = clock.frame(3600 * hour + second)
         assert (status, dsp, rsp) == (0, 0, 0), (hour, second)
-        return {n: v for (a, n), v in writes.items() if a == -1}
+        state = {n: v for (a, n), v in writes.items() if a == -1}
+        for name, channel in (("Pivot", "Z_SCALE"), ("LoonHead", "ROTATION_C"),
+                              ("LoonEye", "ROTATION_C"), ("Hour", "ROTATION_B"),
+                              ("Minute", "ROTATION_B")):
+            state[name] = writes[actors[name], ids[channel]]
+        return state
 
     try:
         yield run
@@ -170,3 +179,19 @@ def test_open_water_flock(sample):
         assert not any(state[i] for i in range(1150, 1166))
     still = sample(12, 0, Ducks=1, Ducklings=7, Paddle=0)
     assert still[1193] == still[1140] == 0
+
+
+def test_pivot_motion_keeps_time(sample):
+    still = sample(10, 480, elapsed=2.46, Breathing=0, Blinking=0, **{"Head turns": 0})
+    assert still["Pivot"] == 1 and still[1132] == 1
+    assert still["LoonHead"] == still["LoonEye"] == 0
+    for t in (0, 1.15, 2.46, 3.45, 9):
+        frame = sample(10, 480, elapsed=t)
+        assert frame["LoonHead"] == frame["LoonEye"]
+        assert frame[1132] == int(t != 2.46)
+        assert (frame["Hour"], frame["Minute"]) == (still["Hour"], still["Minute"])
+    assert sample(10, 480, elapsed=1.15)["Pivot"] > 1
+    assert sample(10, 480, elapsed=3.45)["Pivot"] < 1
+    assert sample(10, 480, elapsed=2.46)["LoonHead"] < 0
+    assert sample(9, 3599)["LoonHead"] < 0
+    assert sample(9, 3599, **{"Loon dive": 0})["LoonHead"] == 0
