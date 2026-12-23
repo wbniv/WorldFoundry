@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Walden Pond · Recovering Mirror Cove</title>
+<style>
+:root{--paper:#faf7ef;--ink:#182f32;--rust:#904424;--line:#c8cdc1;--water:#104e58;--fog:#e7eee8;--night:#112839;--gold:#f2cb8d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.58 system-ui,sans-serif}
+main,header,footer{width:min(1160px,91%);margin:auto}
+header,footer,nav,.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+header{padding:20px 0;border-bottom:1px solid var(--line)}
+nav{gap:20px}nav a{font-size:14px;text-decoration:none}nav a:hover{text-decoration:underline}
+a{color:var(--water);text-underline-offset:.17em}a:hover{color:var(--rust)}
+h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(42px,5vw,74px);margin:24px 0 12px;letter-spacing:-.045em}
+h2{font-size:clamp(32px,4vw,52px);letter-spacing:-.035em;margin:9px 0 20px}
+h3{font-size:1.6rem;margin:0 0 14px}
+p{margin:10px 0 16px;max-width:81ch}
+.intro{font-size:clamp(18px,1.8vw,23px);line-height:1.45;max-width:76ch;margin-bottom:26px}
+.kicker,small,.tag{font-size:12px;font-weight:750;letter-spacing:.13em;text-transform:uppercase;color:var(--rust)}
+.tag{display:inline-block;padding:5px 10px;border:1px solid;border-radius:3px}
+section{margin:46px 0 0;padding:38px 0 0;border-top:1px solid var(--line)}
+figure{margin:0}img,canvas,svg{display:block;width:100%;height:auto}
+figcaption,.note,summary,footer{font-size:15px;line-height:1.52}
+figcaption{padding:10px 0 0}figcaption strong{color:var(--rust)}
+.duo,.hero,.tri{display:grid;gap:24px;align-items:start}
+.duo{grid-template-columns:1fr 1fr;margin:24px 0}.hero{grid-template-columns:minmax(0,2.15fr) minmax(275px,1fr)}
+.tri{grid-template-columns:repeat(3,minmax(0,1fr));margin:24px 0}
+.duo>*,.hero>*{min-width:0}.tri article{padding:19px 0 0;border-top:2px solid var(--water)}
+.hero figure{background:var(--night);color:var(--paper)}
+.hero figcaption{padding:15px 20px;min-height:75px}
+.hero a,.hero figcaption strong{color:var(--gold)}
+.choices{display:grid;gap:6px;margin:10px 0 14px;grid-template-columns:1fr 1fr}
+button{cursor:pointer;font:inherit;font-size:15px;border:1px solid var(--line);text-align:left;color:var(--ink);background:transparent;padding:9px 12px;border-radius:4px;line-height:1.25}
+button:hover{background:var(--fog)}button[aria-pressed=true]{background:var(--water);color:white;border-color:var(--water)}
+:focus-visible{outline:3px solid #d78f35;outline-offset:3px}
+aside{padding:16px 22px;background:var(--fog);border-left:4px solid var(--water);margin:20px 0}
+aside p{margin:3px 0;max-width:none}
+details{border-block:1px solid var(--line);margin:24px 0;padding:14px 0}
+summary{cursor:pointer;color:var(--water);font-weight:700}
+code{font-size:.9em;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;margin:20px 0;text-align:left;font-size:16px}
+th,td{padding:13px 13px 13px 0;vertical-align:top;border-bottom:1px solid var(--line)}
+th{color:var(--water)}td:first-child{font-weight:650;width:22%}
+ul,ol{padding-left:1.25em}li{margin:9px 0;max-width:88ch}
+.diagram{background:var(--night);color:var(--paper);padding:20px;margin:24px 0}
+.diagram .row{padding:0 4px 14px}.diagram small,.diagram strong{color:var(--gold)}
+.diagram label{display:flex;align-items:center;gap:15px;flex:1;min-width:min(100%,340px);max-width:530px}
+input{accent-color:var(--gold);width:100%;cursor:pointer;min-width:80px}
+output{font-variant-numeric:tabular-nums;min-width:4ch}
+.diagram button{border-color:#799090;color:var(--paper);padding:5px 10px}
+.diagram button:hover,.diagram button[aria-pressed=true]{background:var(--gold);color:var(--night)}
+.diagram figcaption{padding:12px 4px 0}
+.diagram .duo{margin:0;gap:16px}
+.diagram canvas{background:#245365}
+.key{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.zoom{aspect-ratio:2.45;overflow:hidden;position:relative;background:var(--night)}
+.zoom img{position:absolute;width:420%;max-width:none;left:-107.5%;top:-234%;image-rendering:pixelated}
+footer{margin:44px auto 60px;border-top:1px solid var(--line);padding:24px 0}
+@media(max-width:900px){.hero,.tri{grid-template-columns:1fr}.hero{gap:16px}.choices{grid-template-columns:repeat(4,1fr)}.tri{gap:6px}}
+@media(max-width:680px){.duo{grid-template-columns:1fr}.choices{grid-template-columns:1fr 1fr}nav{gap:12px}.diagram{padding:12px}th,td{font-size:14px;padding-right:6px}td:first-child{width:26%}body{font-size:16px}.diagram label{gap:8px}}
+@media print{body{font-size:11pt}nav,.choices,.key{display:none}figure,article,tr{break-inside:avoid}header,main,footer{width:100%}section{margin-top:20px;padding-top:15px}.diagram,.hero figure{color:var(--ink);background:white}.diagram strong,.hero figcaption strong{color:var(--rust)}}
+</style>
+</head>
+<body>
+<header id="top"><span class="kicker">World Foundry &nbsp; / &nbsp; WF Clocks &nbsp; / &nbsp; Walden Pond</span>
+<nav aria-label="Plan"><a href="#water">Water</a><a href="#ice">Ice study</a><a href="#loon">Clock loon</a><a href="#build">Build order</a><a href="#checks">Sign-off</a></nav></header>
+<main>
+<h1>Recovering Mirror Cove</h1>
+<div class="row"><span class="tag">Proposed · 23 December 2026</span><small>Visual review &nbsp; / &nbsp; release 4e46a9887</small></div>
+<p class="intro">Let the reflected arch complete the clock again. Keep winter on the banks, make ice optional, and bring back the warm path of light across the pond. Give the loon a lower, quieter silhouette between the two wing hands.</p>
+<div class="hero">
+<figure>
+<a id="full" href="2026-12-23-mirror-cove/december.png" target="_blank" rel="noopener" title="Open the full resolution frame"><img id="frame" width="960" height="540" src="2026-12-23-mirror-cove/december.png" alt="A narrow vertical strip of water interrupts ice on the December pond"></a>
+<figcaption aria-live="polite"><strong id="frameTitle">December · Local</strong> &ensp; <span id="caption">A narrow opening divides the ice. The dark reflection stops abruptly on both sides.</span></figcaption>
+</figure>
+<div>
+<div class="kicker">01 &nbsp; / &nbsp; Compare the same frame</div>
+<p class="note">Start with <b>Open water</b>, then switch back to <b>December</b>. Only the ice override changes. Select the picture for full resolution.</p>
+<div class="choices" id="photos" role="group" aria-label="Desktop and TV captures">
+<button aria-pressed="true" data-id="december">December</button><button aria-pressed="false" data-id="open">Open water</button>
+<button aria-pressed="false" data-id="partial">50% ice</button><button aria-pressed="false" data-id="p94">94% ice</button>
+<button aria-pressed="false" data-id="sealed">Full freeze</button><button aria-pressed="false" data-id="medium">Medium</button>
+<button aria-pressed="false" data-id="continuous">Continuous</button><button aria-pressed="false" data-id="cast1">Cast1 · HD</button>
+<button aria-pressed="false" data-id="cast2">Cast2 · 4K</button>
+</div>
+<p class="note">Desktop GL · 23 Dec · 19:08 local · 960 × 540. The final two frames are independent captures from the TVs.</p>
+</div>
+</div>
+<aside><p><b>Try the first change in the current build.</b> Leave Season on Local, enable Manual ice and set Ice coverage to 0%. Keep Shore reflection on and Reflection quality on Low. This restores the visible water while retaining December foliage and evening light. It also allows the swimming birds to return.</p></aside>
+
+<section id="water">
+<div class="kicker">02 &nbsp; / &nbsp; Two changes to the water</div>
+<h2>The missing sunset is a separate problem</h2>
+<div class="duo">
+<figure><a href="2026-12-22-walden-pond/desktop/phong.png"><img src="2026-12-22-walden-pond/desktop/phong.png" alt="Earlier warm pond with a broad golden reflection on the right"></a>
+<figcaption><strong>Earlier desktop study · 87e9f7332</strong><br>A broken path of gold widens towards the viewer. The nearer water stays cool and dark.</figcaption></figure>
+<figure><a href="2026-12-23-mirror-cove/dusk.png"><img src="2026-12-23-mirror-cove/dusk.png" alt="New dusk view with isolated short glints on a subdued pond"></a>
+<figcaption><strong>Current desktop · Dusk · 4e46a9887</strong><br>Short bright marks sit on a flatter water surface. This is summer with no ice. The two builds differ in foliage and lighting, so use this pair for art direction.</figcaption></figure>
+</div>
+<p>The first seasons change, <code>95f92710e</code>, added four lake surfaces. The later year-cycle change, <code>d553239a2</code>, introduced the advancing ice and removed the broad glint from <code>pond()</code>. It kept three groups of moving highlights. These changes explain why turning off ice can clear the stripe while the open pond still looks different.</p>
+<div class="duo">
+<article><h3>Recover the light first</h3>
+<p>Use the earlier <code>pond()</code> as a reference for a separate dusk layer. Paint a warm, widening reflection under the three existing groups of highlights. Let the sky opening determine its position. Break its edge into short horizontal ripples, with finer strokes at the far shore.</p>
+<p>Connect the layer to the existing twilight and cloud weights. Fade it out under ice, at night and in overcast weather. At night keep a faint cool band from the sky behind the loon. Turning off Ripples should stop the small moving accents while retaining the broad reflection.</p></article>
+<article><h3>Keep the clock on the water</h3>
+<p>Keep the original camera and the full-detail lower arch with five reflected marks. Add a broken contact shadow where the sapling enters the pond. Soften the reflected bark with short grain strokes. Keep the curve, the wing tips and all twelve marker centres locked.</p>
+<p>Check the Low authored shore and train first. Then match Medium through Ultra where the live pass is available. The reflected train should cross the same bright opening without doubling or vanishing behind the sheen.</p></article>
+</div>
+<details><summary>What the captures isolate, including the 94% switch</summary>
+<p>At 19:08 on 23 December the calendar produces about 91.8% ice. The default Patches mode rounds that to 15 of 16 paired strips. Each pair advances from opposite sides, leaving roughly one sixteenth of the map open in the middle. It looks like a vertical cut through the pond. At 94% the clock also changes from reflected wood to the bright frosted dial, even though the last strip is still open.</p>
+<p>Medium allocated a 240 × 135 reflection target in the 960 × 540 run. The stripe survived. Continuous at Medium breaks it into smaller patches because the texture also ranks the middle last. The two paths share a directional bias. Increasing reflection resolution alone will not address it.</p>
+<p>See <a href="../../wflevels/walden_pond/atmosphere.py">strip geometry, calendar and coverage</a>, <a href="../../wflevels/walden_pond/maps.py">water, frost and rank maps</a>, <a href="../../wflevels/walden_pond/performance.py">bubble dial and dive</a> and the <a href="../../wfsource/source/oas/planar_reflection.inc">quality choices</a>.</p>
+</details>
+</section>
+<section id="ice">
+<div class="kicker">03 &nbsp; / &nbsp; Optional winter surface</div>
+<h2>Freeze the shallows first</h2>
+<p>Start at the reeds, the shaded far bank and a few sheltered pockets. Leave a broad, irregular expanse of open water in front of the clock. Let the last pools close at different depths. During thaw the same boundaries retreat without jumping to new positions.</p>
+<figure class="diagram">
+<div class="row">
+<label for="coverage">Ice <input type="range" id="coverage" min="0" max="100" value="92" step="1"><output id="percent" for="coverage">92%</output></label>
+<div class="row" id="presets" role="group" aria-label="Coverage presets"><button>0%</button><button>25%</button><button>50%</button><button>75%</button><button>92%</button><button>100%</button></div>
+</div>
+<div class="duo">
+<div><small>Current · paired strips</small><canvas id="strips" width="600" height="310" aria-label="Diagram of ice closing in from both sides">Two opposing ice fronts leave a central channel.</canvas></div>
+<div><small>Proposed · irregular shallows</small><canvas id="banks" width="600" height="310" aria-label="Diagram with a broad late-thaw pool near the dial and a smaller opening on the right">Ice spreads from separate banks around irregular pools.</canvas></div>
+</div>
+<figcaption><strong>Coverage study · schematic only.</strong> Pale areas are ice, dark areas are water. The broken ring locates the dial. Move the slider slowly through the last quarter. The left diagram rounds to sixteen steps. The right orders individual samples by distance from sheltered edges and open pools.</figcaption>
+</figure>
+<ol>
+<li><b>Author one order map.</b> Paint an irregular depth and shelter guide in pond UVs, anchored to visible reeds and banks. Include several late-closing pools. Add small horizontal variations and rank only the visible water samples so the requested area is meaningful. A fixed seed keeps the pattern stable across launches.</li>
+<li><b>Use that order twice.</b> Pack the order and ice brightness into the existing 512 × 256 mask for Continuous. For Patches and fallback, generate sixteen disjoint mesh bands from the same contours at build time. Share boundary vertices, keep the existing UV projection and clip to the lake. Remove tiny isolated triangles. Check coverage again after packing and mipmapping.</li>
+<li><b>Keep the two surfaces distinct.</b> Give the thin edge a dark, translucent-looking rim painted into the texture. Use trapped bubbles and fine horizontal scuffs further inland. Mask the glint and reflected shoreline under ice. Skip all ice draws at zero and the extra reflection pass at full freeze.</li>
+<li><b>Let the dial follow its own footprint.</b> Sample the lower arc against the order map during export. Keep the reflected arch until the ice reaches it. Then exchange the wood for a faint line of trapped air under the five lower marks. Use a short overlap with complementary opacity and separate depths. Test for flicker and a double ring. Keep the upper sapling visible throughout.</li>
+</ol>
+<p class="note"><b>Wildlife safety.</b> Initially retain the current visibility rules. A completely open pond allows the full brood. The diving loon and rain impacts stop at 1% ice. Test those boundaries explicitly. Allow partial-ice swimming later only if the complete route and its wake clear the ice.</p>
+</section>
+
+<section id="loon">
+<div class="kicker">04 &nbsp; / &nbsp; The clock bird</div>
+<h2>Return to the scale of the painting</h2>
+<figure><a href="2026-12-22-walden-pond/mirror.jpg"><img src="2026-12-22-walden-pond/mirror.jpg" width="1672" height="941" loading="lazy" alt="Original Mirror Cove painting with slender hands over luminous water, a tiny central pivot and a swimming loon on the right"></a>
+<figcaption><strong>Selected study · Mirror Cove.</strong> The dark pivot is about 4% of the painted dial’s width. The swimming loon is on the right. Keep the later decision to make the pivot a loon with wing hands, taking the painting’s small visual weight and luminous water as the reference.</figcaption></figure>
+<div class="duo">
+<figure><a href="2026-12-23-mirror-cove/noon.png"><div class="zoom"><img src="2026-12-23-mirror-cove/noon.png" alt="Current noon loon between almost vertical wing hands"></div></a><figcaption><strong>Current · noon</strong> &nbsp; The upright neck nearly joins the hands. The large white chest draws attention away from the tips.</figcaption></figure>
+<figure><a href="2026-12-23-mirror-cove/evening.png"><div class="zoom"><img src="2026-12-23-mirror-cove/evening.png" alt="Current night loon with a flat pale breast and hard stripes"></div></a><figcaption><strong>Current · 18:47</strong> &nbsp; The rectangular collar and bright breast remain prominent as the crown disappears into the dusk.</figcaption></figure>
+</div>
+<figure>
+<svg viewBox="0 0 1000 305" role="img" aria-labelledby="sketchTitle sketchDesc" xmlns="http://www.w3.org/2000/svg">
+<title id="sketchTitle">Proposed lower loon shape at detail and dial scales</title>
+<desc id="sketchDesc">A low tapered breast, dark crown and bill with a fine edge. The right study places a small version on a full dial with two slender wing hands.</desc>
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#566d80"/><stop offset=".46" stop-color="#ffdaaa"/><stop offset=".56" stop-color="#c7a790"/><stop offset="1" stop-color="#3d6070"/></linearGradient>
+<linearGradient id="breast" x2=".4" y2="1"><stop stop-color="#fff8e0"/><stop offset="1" stop-color="#abaaa0"/></linearGradient>
+<g id="bird">
+<path fill="#16272a" d="M-95 13 Q-76 6 -62 -8 C-45 -23 -30 -20 -21 -33 Q-19 -43 -12 -49 Q-1 -58 16 -54 Q26 -52 33 -43 L82 -40 L34 -35 Q25 -27 22 -22 Q17 -7 35 2 L58 13 Q-7 22 -95 13Z"/>
+<path fill="#314348" d="M-88 11 Q-53 -16 -34 -16 Q-14 -15 -7 3 Q-45 -2 -88 11"/>
+<path fill="url(#breast)" d="M-46 14 Q-6 7 -6 -14 Q3 -5 21 -13 Q23 2 49 13 Q0 19 -46 14"/>
+<path fill="none" stroke="#eadcc3" stroke-width="2.8" d="M-17 -27l2 8m3 -7l1 9m5 -8l1 9m6 -8v8m6 -9l-1 7"/>
+<path fill="none" stroke="#cbbba0" stroke-width="2.4" d="M-56 -6l7 -3m4 -1l7 -2m4 0l5 2m-21 9l6 -2m4 -1l6 -1"/>
+<path fill="none" stroke="#aec2bc" stroke-width="1.7" d="M-15 -46Q-2 -61 23 -50M33 -43L77 -40"/>
+<circle cx="17" cy="-41" r="3.5" fill="#ae432d"/><circle cx="18" cy="-42" r="1.2" fill="#e9b292"/>
+<path stroke="#f8ddb4" stroke-width="2" d="M-110 14h87m14 1h88"/><path stroke="#303e3d" stroke-width="3" opacity=".65" d="M-68 19h84m-41 6h59m-42 6h23"/>
+</g>
+</defs>
+<path fill="url(#sky)" d="M0 0h1000v305H0z"/>
+<g fill="none" stroke="#f9dfbb" opacity=".45" stroke-linecap="round">
+<path d="M0 167h160m120 1h170m85 4h118m150 -6h197M40 190h57m35 0h67m249 9h54m345 -19h74M0 237h170m180 5h96m411 -1h143M65 279h240m147 -16h81m78 8h89"/>
+</g>
+<g transform="translate(280 146) scale(2)"><use href="#bird"/></g>
+<g transform="translate(762 152)">
+<path fill="none" stroke="#493628" stroke-width="6" d="M-126 0a126 126 0 0 1 252 0"/>
+<path fill="none" stroke="#45393c" stroke-width="5" opacity=".66" d="M-126 0a126 126 0 0 0 252 0"/>
+<circle r="126" fill="none" stroke="#ffe0ac" stroke-width="9" stroke-dasharray="3 62.973" transform="rotate(-.68)"/>
+<path fill="#17252a" d="M0 1Q-29 -40 -61 -44Q-30 -36 -1 3ZM0 0Q41 -46 79 -69Q34 -35 1 3Z"/>
+<g transform="scale(.14)"><use href="#bird"/></g>
+</g>
+<g fill="#f7f1dd" font-family="system-ui,sans-serif" font-size="15" letter-spacing="2"><text x="22" y="31">FORM STUDY</text><text x="545" y="31">DIAL TEST</text></g>
+</svg>
+<figcaption><strong>Proposed silhouette · vector sketch.</strong> Compare the sweep of the back and bill on the left with the size of the bird inside the dial. The sketch tests proportion only. Approve the model from engine frames at normal viewing size.</figcaption>
+</figure>
+<div class="tri">
+<article><h3>Lower the body</h3><p>Turn the chest slightly away, sink it to the waterline and taper the back into a short tail. Try total widths of 8%, 10% and 12% of the dial, bill included. Start at 10% with a visible height near 4%. Keep the wing roots together.</p></article>
+<article><h3>Paint the plumage</h3><p>Use smooth contours and a small painted UV patch for the curved collar, shoulder checks and reflected light. Keep the red eye subtle. Test a pale edge on the crown and a darker underside to the bill. Review the packed mip levels on a TV before increasing texture size.</p></article>
+<article><h3>Restrain the motion</h3><p>Keep all three live switches and the pre-dive glance. Trial a smaller chest lift and a shorter head turn. Keep the eye on the head, the chest anchored to the surface and the head turn tied to the approaching diver. Keep the bill short enough that a glance at III cannot suggest a third hand.</p></article>
+</div>
+<p>Preserve the wing lengths, wrist curves, time axes, and draw order. Give the breast a small broken reflection in water and a quiet contact shadow over ice. Leave the separate hourly diver, the four adult duck rigs and the Walden Ducks camera tour intact.</p>
+</section>
+
+<section id="build">
+<div class="kicker">05 &nbsp; / &nbsp; Implementation sequence</div>
+<h2>Ship the water fix independently</h2>
+<p>Keep the existing seasonal calendar for trees, sky and light. Add one live <b>Seasonal ice</b> checkbox, initially off. Existing Manual ice takes priority so an artist can inspect any coverage in any season. Keep unrelated settings and saved choices intact.</p>
+<table>
+<thead><tr><th>Priority</th><th>Settings</th><th>Surface on launch and reset</th></tr></thead>
+<tbody>
+<tr><td>1 · Manual</td><td>Manual ice on</td><td>Use Ice coverage from 0 to 100%, then apply the chosen transition. This wins even when Seasonal ice is on.</td></tr>
+<tr><td>2 · Calendar</td><td>Manual off, Seasonal ice on</td><td>Local, fixed season or Cycle supplies the amount. Keep the existing year length and position controls.</td></tr>
+<tr><td>3 · Default</td><td>Both off</td><td>Open water in every season, including Cycle. Local remains the default for the landscape.</td></tr>
+</tbody>
+</table>
+<ol>
+<li><b>Restore open water.</b> Add the checkbox in <a href="../../wfsource/source/oas/waldensettings.oas">WaldenSettings</a> and resolve coverage once in <code>surface</code>. Drive the dial, wildlife, glints and reflections from the same value. Rebuild the settings header, OAD, Android metadata and both level binaries together. Verify default launch, live changes and reset before changing any art.</li>
+<li><b>Recover the sunset.</b> Restore the broad warm layer in <a href="../../wflevels/walden_pond/maps.py">maps.py</a> and <a href="../../wflevels/walden_pond/generate.py">generate.py</a>. Add a live <b>Sky sheen</b> switch, on by default, independent of Ripples and Shore reflection. Review the water alone at dusk and night.</li>
+<li><b>Review the loon in context.</b> Render three silhouettes at identical times. Choose the smallest legible one at couch distance, then finish texture, motion and contact shadows. Use a live size selector for the comparison. Keep the same bird and time axes across the trials.</li>
+<li><b>Rebuild the optional freeze.</b> Generate both outputs in <a href="../../wflevels/walden_pond/atmosphere.py">atmosphere.py</a> and the map generator. Keep Abrupt, Patches and Continuous selectable. Replace the single 94% change in <a href="../../wflevels/walden_pond/performance.py">IceDial</a> and the reflected arch gates together. Review a full five-minute Cycle with Seasonal ice on.</li>
+</ol>
+<aside><p><b>Scope.</b> Use the existing <a href="../howto/shaders.md#planar-reflections">planar mask and fallback</a>. No new renderer is planned. If the packed mask or mobile fallback needs engine work, document the failing frame and request separate approval. The initial water fix can ship without it.</p></aside>
+</section>
+<section id="checks">
+<div class="kicker">06 &nbsp; / &nbsp; Acceptance</div>
+<h2>What earns the next deployment</h2>
+<table>
+<thead><tr><th>Check</th><th>Evidence required</th></tr></thead>
+<tbody>
+<tr><td>Water</td><td>Match 23 December at 19:08 on first launch and after reset. Open water must agree with manual 0%. No central stripe. Compare the dusk layer on and off with ripples still, then moving. Cloud cover and night must suppress the warm highlight.</td></tr>
+<tr><td>Ice</td><td>Sweep 0, 1, 25, 50, 75, 92, 93, 94, 95, 99 and 100% in both directions. Check both ice paths, all reflection qualities and the fallback. Look for seams, a full-height central slot, exposed proxy reflections, abrupt dial flashes or birds crossing solid ice. At full freeze, verify the extra view is gone.</td></tr>
+<tr><td>Clock</td><td>Compare 03:15, 06:00, 07:35, 10:08, 11:55 and noon in daylight, at dusk and at night. Read both tips and all twelve marks. Check the exact wing rotations with each animation switched off and on. Count the waves at six and twelve, with the dive on open water and train reflection crossing.</td></tr>
+<tr><td>Authoring</td><td>Use the same fixed lens in Blender. Preview the pond edges, painted bird, wing pivots, head yaw and representative coverage keys with native controls. Compare those frames with the cooked level and document differences in the live reflections and generated texture filtering.</td></tr>
+<tr><td>Cost</td><td>Profile Cast1 first and Cast2 at matched 1920 × 1080, then inspect native 4K. Use the normal fixed camera with animated scenery, train, full brood and weather. Plot FPS through a full cycle and replay the slowest stretch with identical settings and time. Target 30 FPS at 1080p. Report spikes, draw counts, PERM occupancy and packed bytes against this release.</td></tr>
+<tr><td>Release</td><td>Extend the <a href="../../tests/test_walden_pond_settings.py">director tests</a> and <a href="../../wflevels/walden_pond/verify.py">frame checks</a>. Repack and validate all 27 entries, timers and both Android architectures. Confirm the installed hash and capture Walden Pond on both TVs. Smoke-test Walden Ducks separately.</td></tr>
+</tbody>
+</table>
+<details><summary>Capture settings, source files and deployment record</summary>
+<p>Desktop comparison frames use the current cooked level, frame 6 at a fixed 20 Hz simulation step, 23 December 2026 at 19:08:00, Local season and time, Calm, Ducks off, FPS hidden. Low and Patches are defaults. The Open, 50%, 94% and Full freeze buttons force manual coverage. Medium changes only reflection quality. Continuous adds the continuous mask to Medium. The desktop frames establish appearance only.</p>
+<p>The earlier dusk reference is the tracked <a href="2026-12-22-walden-pond/desktop/phong.png">Phong study</a>. The new dusk frame uses 21 June at 10:08 with Dusk forced. The two enlarged loon frames use 1920 × 1080 with Day and Night forced at 12:00 and 18:47. Click either crop for the full view.</p>
+<p>Cast1 <a href="2026-12-23-mirror-cove/cast1.png">J‑4c24d01f6e57</a> and Cast2 <a href="2026-12-23-mirror-cove/cast2.png">J‑744c89e2f2cf</a> ran release <code>4e46a9887</code>, verified APK hash prefix <code>d8804e789c8a</code>. Both show the channel. The FPS readouts in these single frames are incidental.</p>
+</details>
+</section>
+</main>
+<footer>
+<a href="2026-12-22-walden-pond.md">Original design</a>
+<a href="2026-12-23-walden-pond.md">Seasonal plan</a>
+<a href="2026-12-23-walden-pond/year.html">Year scrubber</a>
+<a href="../../wflevels/walden_pond/README.md">Current controls</a>
+<a href="#top">Back to comparison ↑</a>
+</footer>
+<script>
+const frames = {
+  december:['December · Local','A narrow opening divides the ice. The dark reflection stops abruptly on both sides.'],
+  open:['Manual · 0%','Same date and sky. The tree line reflects across the open pond and the middle stripe disappears.'],
+  partial:['Manual · 50%','Eight pairs of bands cover the banks. Both edges advance almost symmetrically.'],
+  p94:['Manual · 94%','The bright bubble dial switches on. A narrow lane of open water is still visible.'],
+  sealed:['Manual · 100%','All sixteen pairs meet. The reflective opening and the extra view are gone.'],
+  medium:['December · Medium','The live pass runs at 240 × 135. The vertical opening remains with Patches selected.'],
+  continuous:['December · Medium + Continuous','The opening breaks up, but the remaining pools are still concentrated down the centre.'],
+  cast1:['Cast1 · 1920 × 1080','Installed Android build. Follow the dark channel from the far trees to the bottom of the TV.'],
+  cast2:['Cast2 · 3840 × 2160','The same shape appears on the second TV at native 4K.']
+};
+const byId = id => document.getElementById(id);
+function selectFrame(button) {
+  const id = button.dataset.id;
+  const [title, description] = frames[id];
+  const path = '2026-12-23-mirror-cove/' + id + '.png';
+  byId('frame').src = path;
+  byId('frame').alt = description;
+  byId('full').href = path;
+  byId('frameTitle').textContent = title;
+  byId('caption').textContent = description;
+  document.querySelectorAll('#photos button').forEach(b => b.setAttribute('aria-pressed', b === button));
+}
+document.querySelectorAll('#photos button').forEach(b => b.onclick = () => selectFrame(b));
+
+// An illustrative ordering of water samples. Neither diagram reads the engine texture.
+const w = 600, topY = 77, h = 310 - topY;
+const ranks = new Float32Array(w*h);
+for (let j = 0; j < h; j++) {
+  for (let i = 0; i < w; i++) {
+    const u = i/w, v = j/h;
+    const pool = (x,y,rx,ry) => Math.exp(-(((u-x)/rx)**2 + ((v-y)/ry)**2));
+    const shelter = .49*pool(.03,.75,.25,.43) + .32*pool(.78,.06,.29,.24)
+                  + .61*pool(.92,.66,.12,.64) + .20*pool(.23,.14,.25,.09);
+    const basin = .95*pool(.36,.50,.31,.16) + .73*pool(.71,.27,.17,.08)
+                + .64*pool(.59,.79,.31,.12) + .28*pool(.51,.24,.37,.31);
+    const ripple = .04*Math.sin(51*v+13*u) + .05*Math.cos(31*u+18*v)
+                 + .021*Math.cos(89*v-27*u) + .009*Math.sin(445*v+131*u);
+    ranks[j*w+i] = basin - shelter + ripple;
+  }
+}
+const ordered = Array.from(ranks.keys()).sort((a,b) => ranks[a] - ranks[b]);
+ordered.forEach((idx,k) => ranks[idx] = (k+.5)/ordered.length);
+function draw(id, fraction) {
+  const ctx = byId(id).getContext('2d');
+  const strips = id === 'strips';
+  const amount = strips ? Math.round(16*fraction)/16 : fraction;
+  ctx.fillStyle = '#193443';
+  ctx.fillRect(0,0,w,topY);
+  const img = ctx.createImageData(w,h);
+  for (let j=0; j<h; j++) {
+    const v = j/h;
+    for (let i=0; i<w; i++) {
+      const k = j*w+i, u = (i+.5)/w, side = u<.5 ? -1 : 1;
+      const edge = 1 - amount + Math.sin(Math.PI*amount)*(.055*Math.sin(29*v) + .021*Math.sin(86*v+side));
+      const frozen = strips ? Math.abs(2*u-1)>=edge : ranks[k]<amount;
+      const offset = 4*k;
+      img.data[offset] = frozen ? 178 : 26;
+      img.data[offset+1] = frozen ? 207 : 78;
+      img.data[offset+2] = frozen ? 211 : 96;
+      img.data[offset+3] = 255;
+    }
+  }
+  ctx.putImageData(img,0,topY);
+  ctx.save();
+  ctx.setLineDash([9,6]);
+  ctx.beginPath();ctx.arc(225,157,104,0,2*Math.PI);
+  ctx.strokeStyle = '#193443';ctx.lineWidth=5;ctx.stroke();
+  ctx.strokeStyle = '#ffe3aa';ctx.lineWidth=2.6;ctx.stroke();
+  ctx.restore();
+  ctx.font = '16px system-ui';ctx.fillStyle = '#faf7ef';
+  ctx.fillText(strips ? Math.round(16*amount)+' / 16 pairs' : 'Far bank', 16, 31);
+  ctx.fillStyle = "#193443"; ctx.fillRect(w-120,278,120,32);
+  ctx.fillStyle = "#faf7ef"; ctx.fillText("Near bank", w-101,300);
+}
+function update() {
+  const pct = +byId('coverage').value;
+  byId('percent').textContent = pct+'%';
+  draw('banks',pct/100); draw('strips',pct/100);
+  document.querySelectorAll('#presets button').forEach(b => b.setAttribute('aria-pressed',parseInt(b.textContent,10)===pct));
+}
+byId('coverage').oninput = update;
+document.querySelectorAll('#presets button').forEach(b => b.onclick = () => {
+  byId('coverage').value = parseInt(b.textContent,10); update();
+});
+update();
+</script>
+</body>
+</html>
