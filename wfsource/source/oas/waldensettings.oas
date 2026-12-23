@@ -54,4 +54,8 @@ TYPEHEADER(Walden Settings,WaldenSettings)
     @include watercolor.inc
     @include clocktime.inc
     @include global_settings.inc
+    @include screensaver_drift.inc
+    PROPERTY_SHEET_HEADER(Shoreline,1)
+    TYPEENTRYINT32(Bank trees,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Show trees along the left shore")
+    PROPERTY_SHEET_FOOTER
 TYPEFOOTER

@@ -263,11 +263,12 @@ def words(ids, f):
     elapsed 1.4 * {i / 3:.6f} + fraction 1 swap - strength * .55 * {opacity("Drop" + str(i))}
 """
     code += " ;\n: canopy\n"
+    code += f'    {ctl("Bank trees")} 1084 show-gate\n'
     for group in range(8):
         # A staggered month of change either side of each season boundary.
         shift = (group - 3.5) / 4
         code += f"    month {shift} + 12 / fraction 4 * floor\n"
         for season in range(4):
-            code += f"    dup {season} = {1100 + season * 8 + group} show-gate\n"
+            code += f"    dup {season} = dup {1100 + season * 8 + group} show-gate 1084 read-mailbox & {1200 + season * 8 + group} show-gate\n"
         code += "    drop\n"
     return code + " ;\n"

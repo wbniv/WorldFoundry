@@ -7,6 +7,7 @@ import sys
 import bpy
 
 import shore_ice
+import screensaver_drift
 
 
 def surface(mat):
@@ -54,6 +55,7 @@ def preview(path):
     lens.sensor_fit = "VERTICAL"
     lens.angle = tau / 6
     lens.clip_end = 300
+    focal_length = lens.lens
     scene.render.resolution_x, scene.render.resolution_y = 960, 540
     scene.render.resolution_percentage = 100
     scene.render.engine = "CYCLES"
@@ -77,6 +79,8 @@ def preview(path):
         799,
         1081,
         1083,
+        1084,
+        *range(1208, 1216),
         1132,
         *range(1108, 1116),
     }
@@ -102,6 +106,8 @@ def preview(path):
     start, end = shore_ice.dial_range()
     for frame in range(1, scene.frame_end + 1):
         t = (frame - 1) / scene.render.fps
+        # Compress the first ten minutes into this ten-second preview.
+        screensaver_drift.key_lens(lens, focal_length, 16 / 9, frame, 60 * t)
         ice = 0.5 - 0.5 * cos(tau * t / 10)
         mix = min(1, max(0, (ice - start) / (end - start)))
         mix = mix * mix * (3 - 2 * mix)

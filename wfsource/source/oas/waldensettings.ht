@@ -60,6 +60,10 @@
 	int32 Showframerate;               /* Minumum: 0 Maximum: 1 Default: 1 */
 	int32 Maximumsurfaceheight;               /* Minumum: 0 Maximum: 4320 Default: 0 */
 	int32 Mipmapping;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Screendrift;               /* Minumum: 0 Maximum: 3 Default: 3 */
+    int32 Driftamount;               /* Minumum: 0 Maximum: 100 Default: 80 */
+    int32 Driftspeed;               /* Minumum: 25 Maximum: 200 Default: 100 */
+    int32 Banktrees;               /* Minumum: 0 Maximum: 1 Default: 1 */
 };
 /*============================================================================*/
 #endif         /* waldensettings_HT */

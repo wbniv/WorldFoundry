@@ -3,6 +3,7 @@
 from math import cos, sin, tau
 from random import Random
 import atmosphere
+import bank
 
 
 def build(Batch, material, projected, hub, inset):
@@ -21,34 +22,7 @@ def build(Batch, material, projected, hub, inset):
             )
         b.face(m, pts)
 
-    # Branches over the near bank. Reuse identical woody structure and
-    # bud locations while swapping leaf density, colour and snow cover.
-    bark = material("Twig", (46, 35, 32))
-    snow = material("Snow", (233, 234, 231))
-    branch = Batch()
-    tips = []
-
-    def twig(x, z, length, angle, depth):
-        u, v = length * cos(angle), length * sin(angle)
-        r = 0.035 * length
-        end = x + u, z + v
-        oval(branch, bark, x + u / 2, -1.55, z + v / 2, length * 0.54, r, angle)
-        if depth <= 3:
-            tips.append((x + u * 0.53, z + v * 0.53))
-        if depth:
-            for sign in (-1, 1):
-                twig(
-                    *end,
-                    length * rng.uniform(0.59, 0.78),
-                    angle + sign * rng.uniform(0.22, 0.68),
-                    depth - 1,
-                )
-        else:
-            tips.append(end)
-
-    twig(-2.31, 1.12, 0.46, 0.19, 5)
-    twig(2.18, 1.14, 0.38, 2.83, 5)
-    branch.emit("Boughs")
+    tips = bank.trees(Batch, material)
     for index, palette in enumerate(
         [
             [(109, 132, 61), (185, 184, 95), (243, 222, 193)],
@@ -57,28 +31,10 @@ def build(Batch, material, projected, hub, inset):
             [(165, 181, 195), (200, 211, 221), (229, 235, 238)],
         ]
     ):
-        # Interleave stable groups across both branches and the distant bank.
+        # Interleave stable groups across the near trees and the distant bank.
         groups = [Batch() for _ in range(8)]
         mats = [material(f"Season{index}Tone{i}", c) for i, c in enumerate(palette)]
-        for tip, (x, z) in enumerate(tips):
-            foliage = groups[tip % 8]
-            if index == 3:
-                oval(foliage, snow, x, -1.56, z + 0.008, 0.023, 0.006)
-                continue
-            for i in range(4 if index == 0 else 9):
-                r = rng.uniform(0.012, 0.031) * (0.65 if index == 0 else 1)
-                a = rng.random() * tau
-                dist = rng.uniform(0.002, 0.055)
-                oval(
-                    foliage,
-                    rng.choice(mats),
-                    x + dist * cos(a),
-                    -1.56 - 0.001 * i,
-                    z + dist * sin(a),
-                    r,
-                    0.52 * r,
-                    a,
-                )
+        bank.foliage(Batch, index, tips, mats)
         # Broken masses of deciduous woodland flank the rail clearing.
         haze = [
             material(

@@ -53,6 +53,7 @@ def sample(tmp_path_factory):
             "Impact rings": 1,
             "Loon size": 1,
             "Sky sheen": 1,
+            "Bank trees": 1,
             "Breathing": 1,
             "Blinking": 1,
             "Head turns": 1,
@@ -319,3 +320,14 @@ def test_fallback_tiles_the_pond(monkeypatch):
         area[i] -= signed
     assert min(area) > 0
     assert sum(area) == pytest.approx(1 - shore_ice.FAR, abs=1e-7)
+
+
+def test_left_bank_follows_the_far_seasons(sample):
+    for season in (1, 2, 3, 4, 5):
+        on = sample(12, 0, Season=season)
+        off = sample(12, 0, Season=season, **{"Bank trees": 0})
+        assert on[1084] == 1 and off[1084] == 0
+        assert sum(on[1200 + i] for i in range(32)) == 8
+        for i in range(32):
+            assert on[1200 + i] == on[1100 + i] == off[1100 + i]
+            assert not off[1200 + i]

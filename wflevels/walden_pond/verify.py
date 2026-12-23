@@ -4,15 +4,19 @@ import argparse
 import os
 from pathlib import Path
 import subprocess
+import sys
 
 from PIL import Image, ImageChops, ImageFilter
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+from screensaver_drift import framing  # noqa: E402
 
 
 def capture(out, name, time="10:08", *, date="2026-06-21", frame_index=6, **overrides):
     properties = {
         "Show framerate": 0,
+        "Screen drift": 0,  # pixel-registered comparisons use the authored lens
         "Granulation": 30,
         "Edge pigment": 20,
         "Paper tooth": 0,
@@ -50,7 +54,7 @@ def capture(out, name, time="10:08", *, date="2026-06-21", frame_index=6, **over
         return frame.convert("RGB")
 
 
-def check_dial(frame, flash=False):
+def check_dial(frame, flash=False, view=(0, 0, 1)):
     # Projected marker centres for this fixed 960 × 540 lens. Tolerate a
     # few pixels of rasterisation variation and rounding in the colour path.
     marks = [
@@ -68,6 +72,9 @@ def check_dial(frame, flash=False):
         (257, 123),
     ]
     for hour, (x, y) in enumerate(marks):
+        dx, dy, scale = view
+        x = round(480 + (x - 480) * scale + dx * 960)
+        y = round(270 + (y - 270) * scale + dy * 540)
         color = (235, 197, 140) if 4 <= hour <= 8 else (254, 226, 160)
         if flash:
             color = (254, 251, 218)
@@ -96,6 +103,30 @@ def check_rim(frame):
             x,
             y,
         )
+
+
+def check_drift(out):
+    still = capture(out, "dusk-still", **{"Time of day": 3})
+    bare = capture(out, "no-trees", **{"Time of day": 3, "Bank trees": 0})
+    bounds = ImageChops.difference(still, bare).getbbox()
+    assert bounds and bounds[2] < 510, bounds
+    for mode in (1, 2, 3):
+        opts = {"Screen drift": mode, "Drift speed": 200, "Time of day": 3}
+        # The last frame advances a fifth of a second of drift for every
+        # two simulation ticks. Displacement exceeds the marker tolerance.
+        i = 100
+        moving = capture(out, f"drift-{mode}", frame_index=i, **opts)
+        check_dial(moving, view=framing(i / 20, mode, speed=200))
+    for label, controls in [
+        ("reflection", {"Reflection quality": 3}),
+        ("freeze", {"Seasonal ice": 1, "Season": 4}),
+    ]:
+        scene = capture(out, label + "-moving", **controls, **{"Screen drift": 3})
+        check_dial(scene, view=framing(6 / 20))
+    reset = capture(
+        out, "drift-zero", **{"Time of day": 3, "Screen drift": 3, "Drift amount": 0}
+    )
+    assert not ImageChops.difference(still, reset).getbbox()
 
 
 def check_december(out):
@@ -317,6 +348,7 @@ def main():
     out.mkdir(exist_ok=True, parents=True)
     base = capture(out, "phong")
     check_dial(base)
+    check_drift(out)
     check_december(out)
     check_sheen(out)
     check_coverage(out)

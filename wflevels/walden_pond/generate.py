@@ -571,6 +571,9 @@ for side in (-1, 1):
         if clump not in rushes:
             rushes[clump] = Batch()
         reach = rng.uniform(0.11, 0.52)
+        # Leave a view of the root flare on the wooded bank.
+        if side < 0:
+            reach *= .42
         bend = rng.uniform(-0.17, 0.17)
         width = rng.uniform(0.003, 0.014)
         for j in range(4):
