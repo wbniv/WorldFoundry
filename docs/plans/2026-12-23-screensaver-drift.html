@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keeping Mirror Cove moving · World Foundry</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ed;color:#152e39;font:17px/1.55 system-ui,sans-serif}main{max-width:1230px;margin:auto;padding:34px 4% 70px}
+header,section{border-top:1px solid #b8c4c0;margin-top:34px;padding-top:23px}header{margin:0;border-top:4px solid}
+small,.tag{font:650 12px/1.6 system-ui,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#98502d}
+h1,h2{font:500 clamp(36px,5.3vw,72px)/1.07 Georgia,serif;letter-spacing:-.035em;margin:12px 0 20px}h2{font-size:clamp(28px,3.3vw,44px)}h3{margin:0 0 .6em}
+p{max-width:78ch;margin:.6em 0 1em}a{color:#0b6466}figure{margin:0}img,svg{display:block;width:100%}figcaption,.note{font-size:14px;line-height:1.5;color:#4d6061;margin-top:10px}
+.pair,.hero{display:grid;grid-template-columns:1fr 1fr;gap:24px}.hero{grid-template-columns:2.2fr 1fr;align-items:center;margin-top:24px}
+.view{overflow:hidden;position:relative;background:#142434;border-radius:6px}.view img{transform-origin:center}
+fieldset{padding:0;border:none;margin:0}label{display:block;font-size:15px;font-weight:650;margin-top:12px}
+input,select,button{accent-color:#0c5956;font:inherit}input,select{width:100%;margin:4px 0}button,select{padding:8px 12px;border:1px solid #abbdb7;border-radius:5px;cursor:pointer}
+button{background:#0c5252;color:white;font-size:15px}button+button{background:transparent;color:#0b5252}output{float:right;font-variant-numeric:tabular-nums;color:#914c2b}
+.metrics{font:15px/1.6 ui-monospace,monospace;margin-top:14px}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:12px 8px;border-bottom:1px solid #bdcac3;vertical-align:top}td:first-child{font-weight:650;width:23%}
+code{font-size:.91em;overflow-wrap:anywhere}.card{background:#e6ebe3;border-radius:6px;padding:18px}.card p:last-child{margin-bottom:0}
+@media(max-width:830px){.pair,.hero{grid-template-columns:1fr}main{padding:18px}td,th{font-size:15px;padding:8px 4px}}
+</style>
+</head>
+<body><main>
+<header><small>World Foundry &nbsp; / &nbsp; Screensavers &nbsp; / &nbsp; 23 December 2026</small>
+<h1>Keeping Mirror Cove moving</h1>
+<p>The flock swims and the hands turn, while the wooden rim and twelve bright markers keep landing on the same pixels. Spread that exposure across the screen without breaking the reflected clock. Let any fixed-view level opt in.</p></header>
+<div class="hero">
+<figure><div class="view"><img id="pond" src="2026-12-23-mirror-cove/new-medium.png" width="960" height="540" style="height:auto" alt="Dusk on Walden Pond with a reflected wooden clock and golden sunset"></div>
+<figcaption>Framing study using a single desktop capture. Scrub through the first ten minutes or play at 12× speed. The engine draws the scene afresh at every position.</figcaption></figure>
+<fieldset><legend class="tag">01 &nbsp; / &nbsp; Live settings</legend>
+<label for="mode">Screen drift</label><select id="mode"><option>Off</option><option>Pan</option><option>Zoom</option><option selected>Pan + zoom</option></select>
+<label for="amount">Drift amount <output id="amt"></output></label><input type="range" id="amount" min="0" max="100" value="80">
+<label for="speed">Drift speed <output id="spd"></output></label><input type="range" id="speed" min="25" max="200" value="100">
+<label for="time">Elapsed <output id="stamp"></output></label><input type="range" id="time" min="0" max="600" value="0" step=".05">
+<button id="play">Play 12×</button> <button id="reset">Reset</button>
+<div id="readout" class="metrics"></div></fieldset></div>
+<section><small>02 &nbsp; / &nbsp; One view for every depth</small><h2>Keep the eye fixed</h2>
+<div class="pair">
+<figure><svg viewBox="0 0 540 290" role="img" aria-label="The fixed eye sees the near arc and virtual sapling on one ray. Shifting the framing window preserves their alignment.">
+<rect fill="#102938" width="540" height="290" rx="8"/>
+<g fill="none" stroke-width="2"><path stroke="#789197" d="M58 143 L488 22 M58 143 L488 263"/><path stroke="#eeb96e" d="M58 143 L488 80"/><path stroke="#6fc7bd" d="M58 143 L488 239 M58 143 L488 28"/>
+<path stroke="#789197" stroke-width="6" d="M365 57v171"/><path stroke="#6fc7bd" stroke-width="6" d="M373 59v155"/></g>
+<g fill="#eeb96e"><circle cx="58" cy="143" r="6"/><circle cx="187" cy="124" r="6"/><circle cx="488" cy="80" r="6"/></g>
+<g fill="white" font-family="system-ui" font-size="15"><text x="17" y="175">Eye</text><text x="137" y="106">Near wood</text><text x="405" y="64">Sapling</text><text x="139" y="23" fill="#6fc7bd">Shifted crop</text><text x="125" y="264" fill="#bed1ce">Original frame</text></g></svg>
+<figcaption>Side view, exaggerated. Each projected point stays on the original sightline. Moving the eye would separate the wood from the water.</figcaption></figure>
+<div><p>The camera, lens axis and geometry stay put. Apply one uniform scale and a horizontal and vertical shift in the perspective projection. The same transform covers the scene, the reflection pass, ice and clock. Depth and the near and far planes stay unchanged.</p>
+<p>Pan uses a fixed crop so the window never crosses the picture edge. Zoom alone stays centred. Combined mode adds a gentle change in magnification. The viewport keeps its resolution. There is no new texture, capture or full-screen pass.</p>
+<p>Menu and touch controls keep their screen positions. Shift the diagnostic FPS overlay inward within its own safe margin.</p><p>For Walden, replace the two floating boughs with rooted trees on the left bank. Keep the sky clear on the right. Check the trunks and the dial at both extremes of the drift.</p></div></div>
+</section>
+<section><small>03 &nbsp; / &nbsp; Reuse</small><h2>One settings include</h2>
+<p>Append <code>@include screensaver_drift.inc</code> to a level’s settings holder, regenerate the schema and recook the level and its settings assets. Existing field IDs stay put. Levels without the sheet retain their normal view. Existing camera paths and the older <code>Camera drift</code> control keep their own behaviour.</p>
+<table><thead><tr><th>Control</th><th>Walden default</th><th>Effect</th></tr></thead><tbody>
+<tr><td>Screen drift</td><td>Pan + zoom</td><td>Off restores the authored projection exactly. Pan and Zoom isolate each effect.</td></tr>
+<tr><td>Drift amount</td><td>80%</td><td>At full strength the centre can travel 5.2% of the viewport each way. Allow 11% of original framing at every edge for critical content. Zero restores the authored view.</td></tr>
+<tr><td>Drift speed</td><td>100%</td><td>25–200% scales the elapsed time used for framing. Hands, hourly cues and wildlife keep their original timing.</td></tr>
+</tbody></table>
+<div class="pair" style="margin-top:20px"><div class="card"><h3>Path of the view centre</h3><svg id="plot" viewBox="0 0 440 220" role="img" aria-label="View centre path across ten minutes, with a dot at the selected time"><path d="M220 0v220 M0 110h440" stroke="#99afa8"/><path id="route" stroke="#166665" fill="none" stroke-width="2"/><circle id="dot" r="6" fill="#ac4f22"/></svg></div>
+<div><p>Two slow waves per axis keep the view from tracing the same oval. Horizontal periods are 149 and 61 seconds. Vertical periods are 113 and 79 seconds. A 197-second zoom cycle changes the scale by up to 4.5 percentage points above the pan crop.</p>
+<p>At the default amount, pan reserves 8.48% magnification. Travel stays within the spare margin. Check the outer markers at every extreme of the path, especially on narrow screens.</p></div></div>
+</section>
+<section id="review"><small>04 &nbsp; / &nbsp; Verification</small><h2>Measure what stays bright</h2>
+<p>Sample a fixed shot once per second over a simulated hour. Compare the time each screen pixel spends under bright details with drift off and on. Hold the artwork and clock time constant to isolate framing. Check rim clearance and all twelve markers separately. This measures exposure distribution and cannot predict panel wear.</p>
+<ol><li>Test the projection bounds, Off and zero settings, live updates and reset when leaving the level.</li><li>Compare the cooked clock with the Blender lens preview. Check the moving clock against the original still frame in open water, with ice and during a live reflection.</li><li>Rebuild the 27-clock bundle, verify rotation timers and APK contents, then capture Walden on both TVs. Preserve other levels and their saved settings.</li></ol>
+<p><a href="2026-12-23-mirror-cove.html">Mirror Cove design and earlier TV captures</a> · <a href="../../wflevels/walden_pond/README.md">Level guide</a></p>
+</section>
+</main><script>
+const el=id=>document.getElementById(id);
+function frame(t){
+ const m=el('mode').selectedIndex,a=+el('amount').value/100;
+ t*=+el('speed').value/100;
+ const wave=p=>Math.sin(2*Math.PI*t/p);
+ const pan=(m&1)?a:0,zoom=(m&2)?a:0;
+ return [.052*pan*(.84*wave(149)+.16*wave(61)),.052*pan*(.84*wave(113)+.16*wave(79)),1+.106*pan+.0225*zoom*(1-Math.cos(2*Math.PI*t/197))];
+}
+function update(){
+ const t=+el('time').value,[x,y,k]=frame(t);
+ el('stamp').textContent=Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+ el('amt').textContent=el('amount').value+'%';el('spd').textContent=el('speed').value+'%';
+ el('pond').style.transform='translate('+100*x+'%,'+100*y+'%) scale('+k+')';
+ el('readout').textContent='1080p · '+Math.round(x*1920)+' px / '+Math.round(y*1080)+' px · '+k.toFixed(3)+'×';
+ el('dot').setAttribute('cx',220+x*4000);el('dot').setAttribute('cy',110+y*1900);
+}
+function redraw(){
+ let d='';for(let t=0;t<=600;t++){const [x,y]=frame(t);d+=(t?'L':'M')+(220+x*4000)+' '+(110+y*1900)}
+ el('route').setAttribute('d',d);update();
+}
+let playing=false,prev=0;
+function tick(now){
+ if(!playing)return;
+ el('time').value=Math.min(600,+el('time').value+12*(now-prev)/1000);prev=now;update();
+ if(+el('time').value>=600)pause();else requestAnimationFrame(tick);
+}
+function pause(){playing=false;el('play').textContent='Play 12×'}
+el('play').onclick=()=>{if(playing){pause();return}if(+el('time').value>=600)el('time').value=0;playing=true;prev=performance.now();el('play').textContent='Pause';requestAnimationFrame(tick)};
+el('reset').onclick=()=>{pause();el('mode').selectedIndex=3;el('speed').value=100;el('amount').value=80;el('time').value=0;redraw()};
+for(const id of ['amount','speed','mode'])el(id).oninput=redraw;
+el('time').oninput=update;redraw();
+</script></body></html>
