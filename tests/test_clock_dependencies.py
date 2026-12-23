@@ -287,3 +287,14 @@ def test_the_check_exports_everything_the_audit_says_a_clock_reads():
             if not any(rel == item or rel.startswith(item + "/") for item in exported):
                 missing.append(f"{rel} (read by {clock})")
     assert not missing, "not exported by clocks-levels.sh check: " + ", ".join(sorted(set(missing)))
+
+
+def test_mirror_cove_tracks_shared_birds():
+    paths = set(deps.dependencies("walden_pond"))
+    # mesh.flags is an optional input for all clocks.
+    assert not [p for p in paths if p.name != "mesh.flags" and not p.is_file()]
+    for name in ("walden-ducks.blend", "walden-ducks-atlas.png", "models.json"):
+        assert ROOT / "wflevels/walden_duck_assets" / name in paths
+    for name in ("generate.py", "timeline.py", "cove.py", "stage.py"):
+        assert ROOT / "wflevels/walden_ducks" / name in paths
+    assert ROOT / "wflevels/walden_pond/walden-ducks-atlas.png" not in paths

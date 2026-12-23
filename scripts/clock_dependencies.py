@@ -74,6 +74,7 @@ CROSS_LEVEL["bruegel_winter"] = {
     "about_art": "scripts/about_art.py",
     "dial_numerals": "docs/howto/cuckoo-clock-village/numerals-and-dial/dial_numerals.py"}
 CROSS_LEVEL["gnome_cuckoo_village"] = CROSS_LEVEL["bruegel_winter"]
+CROSS_LEVEL["walden_pond"] = {"walden_ducks": "wflevels/walden_ducks/generate.py"}
 CROSS_LEVEL["walden_ducks"] = {"about_art": "scripts/about_art.py"}
 CROSS_LEVEL["faery_garden"] = {**CROSS_LEVEL["bruegel_winter"],
                               "scatter": "wflevels/scatter.py",
@@ -117,10 +118,16 @@ def dependencies(clock: str, root: Path = ROOT) -> list[Path]:
         result.add(directory / "woodland.json.gz")
         result.update(root / "docs/plans/2026-12-22-gnome-cuckoo-village" / name for name in
                       ("geometry.js", "export.cjs", "layout.json", "vendor/three.min.js"))
-    if clock == "walden_ducks":                 # its models are built apart; stage.py loads its own copy of day_night by path
+    if clock in ("walden_ducks", "walden_pond"):
+        # The study builds its models separately and loads day_night by path.
         result.update(root / "wflevels/walden_duck_assets" / name for name in
                       ("walden-ducks.blend", "walden-ducks-atlas.png", "models.json"))
         result.add(root / SHARED["day_night"])
+        if clock == "walden_pond":
+            # The clock calls only the rig loader and wake generator. Resolve the
+            # study's imports there, without treating its outputs as pond inputs.
+            result.update(p for p in dependencies("walden_ducks", root)
+                          if p.suffix == ".py" and p.parent.name == "walden_ducks")
     if clock == "monastery_village":
         result.update((root / "scripts/about_art.py", directory / "about.py",
                        root / "docs/plans/2026-12-02-himalayan-monastery-cuckoo-village/bridge-view.png"))

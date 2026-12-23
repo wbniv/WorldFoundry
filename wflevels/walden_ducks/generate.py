@@ -101,7 +101,7 @@ def sky():
         obj["wf_baked_vertex_color"] = "shade"
 
 
-def ducks(out):
+def ducks(out, scale=S):
     """The sixteen, in timeline.ACTORS order, so that a duck's engine index is the hen's plus its number."""
     models = sorted({model for _, model in CAST.values()})
     with bpy.data.libraries.load(str(ASSETS / "walden-ducks.blend")) as (_, into):
@@ -110,7 +110,7 @@ def ducks(out):
         if Path(image.filepath).name == ATLAS:
             image.filepath = str(out / ATLAS)
     recorded = {d["object"]: d["joints"] for d in json.loads((ASSETS / "models.json").read_text())["ducks"]}
-    grow, source, orders = Matrix.Scale(S, 4), {}, {}
+    grow, source, orders = Matrix.Scale(scale, 4), {}, {}
     for model in models:
         body, rig = bpy.data.objects[model], bpy.data.objects[model + "Rig"]
         assert body["wf_pose"] and body.modifiers[0].object == rig, model
@@ -126,7 +126,7 @@ def ducks(out):
         bpy.context.scene.collection.objects.link(rig)
         body.modifiers[0].object = rig
         reach = (-1.6, -1.6, -1.6, 1.6, 1.6, 1.6) if a in tl.ADULTS else (-0.5, -0.5, -0.5, 0.5, 0.5, 0.5)
-        actor(name, "platform", obj=body, pos=tuple(v * S for v in tl.PARK), bounds=reach,
+        actor(name, "platform", obj=body, pos=tuple(v * scale for v in tl.PARK), bounds=reach,
               **{"Mesh Name": model.lower() + ".iff", "Visibility Mailbox": stage.VISIBLE + i})
         rig.location = body.location
         orders[name] = [b.name for b in joint_order(rig)]

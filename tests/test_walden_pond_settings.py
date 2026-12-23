@@ -20,7 +20,7 @@ def sample(tmp_path_factory):
 
     class Director(clocks.Generator):
         def definitions(self, _indices):
-            return definitions + "\n: frame cove-tick\n" + body + " ;\n"
+            return ": deform-block drop drop drop drop 0 ;\n" + definitions + "\n: frame cove-tick\n" + body + " ;\n"
 
     names = sorted(set(re.findall(r"INDEXOF_([A-Z0-9_]+)", source)))
     ids, actors = clocks.vm.build_with(
@@ -154,3 +154,19 @@ def test_mask_and_foliage(sample):
             assert sum(state[1100 + 8 * s + group] for s in range(4)) == 1
     assert sample(0, 0, "2024-02-29")[790] == pytest.approx(11 + 28 / 29, abs=1e-5)
     assert sample(0, 0, "2100-02-28")[790] == pytest.approx(11 + 27 / 28, abs=1e-5)
+
+
+def test_open_water_flock(sample):
+    for count in (0, 7, 12):
+        state = sample(12, 0, Ducks=1, Ducklings=count, Paddle=1, Wakes=1)
+        assert state[1147] == 1
+        assert [state[i] for i in range(1150, 1166)] == (
+            [1] + [1] * count + [0] * (12 - count) + [1] * 3
+        )
+        assert state[1193] != 0  # head yaw on the final adult
+    for overrides in ({"Ducks": 0}, {"Ducks": 1, "Season": 4}):
+        state = sample(12, 0, Ducklings=12, Wakes=1, **overrides)
+        assert state[1147] == 0
+        assert not any(state[i] for i in range(1150, 1166))
+    still = sample(12, 0, Ducks=1, Ducklings=7, Paddle=0)
+    assert still[1193] == still[1140] == 0

@@ -15,6 +15,8 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path[:0] = [str(HERE), str(HERE.parent), str(ROOT / "wftools")]
 import atmosphere
+import flock
+from walden_ducks import generate as birds
 import performance  # noqa: E402
 import railway  # noqa: E402
 import maps  # noqa: E402
@@ -547,6 +549,8 @@ for index, (label, colour, opacity) in enumerate(looks):
 atmosphere.build(Batch, material, EYE)
 performance.build(Batch, material, projected, HUB, inset)
 rail_scale = railway.build(Batch, material, EYE, projected)
+flock.wakes(Batch, material, birds)
+birds.ducks(HERE, scale=UNITS * flock.SIZE)
 
 # The settings field IDs come from the same OAD used to seed Blender.
 bpy.context.view_layer.update()
@@ -573,11 +577,13 @@ script = f"""
 
 : cove-look {ids["WaldenSettings"]} {fields["Time of day"]} property@ if else drop 0 then ;
 {performance.words(ids, fields, UNITS)}
+{flock.words(ids, fields, UNITS, birds)}
 : cove-tick
 {ids["cs_main"]} INDEXOF_CAMSHOT write-mailbox
 minute-turn {ids["Minute"]} turn
 hour-turn {ids["Hour"]} turn
 year-turn
+flock-tick
 hour-show
 800 read-mailbox 0 > 700 show-gate
 

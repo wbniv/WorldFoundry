@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-23](https://github.com/wbniv/WorldFoundry/commit/d553239a2) | Add reusable planar reflections and animate Walden Pond through the year |
 | [2026-12-23](https://github.com/wbniv/WorldFoundry/commit/95f92710e) | Bring the seasons, diving loon and hourly ripple count to Walden Pond |
 | [2026-12-23](https://github.com/wbniv/WorldFoundry/commit/152b29b9e) | Sway Walden Pond reeds with the ripples and an adjustable breeze |
 | [2026-12-23](https://github.com/wbniv/WorldFoundry/commit/658688364) | Include Walden Pond in WF Clocks with picker art, shared lighting previews and rotation |
@@ -7,6 +8,11 @@
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/7d74e35d3) | Build Walden Pond’s Mirror Cove clock and share Watercolor controls across levels |
 
 <!--history-meta v1
+d553239a2	author	Will Norris
+d553239a2	added	21
+d553239a2	deleted	5
+d553239a2	files	1
+d553239a2	body	Drive seasonal ice, light and weather independently of the dial. Select opaque reflection sources per instance, preserve the clock at full resolution and fall back to authored geometry. Include live controls, authoring guidance, regenerated levels and rendering checks.
 95f92710e	author	Will Norris
 95f92710e	added	19
 95f92710e	deleted	1

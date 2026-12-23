@@ -140,7 +140,7 @@ def check_reeds(out):
     ):
         frames = [
             capture(
-                out, f"reeds-{name}-{i}", frame_index=i, Ripples=ripples, Breeze=breeze
+                out, f"reeds-{name}-{i}", frame_index=i, Ripples=ripples, Breeze=breeze, Ducks=0
             )
             for i in (6, 24)
         ]
@@ -215,6 +215,19 @@ def check_atmosphere(out):
         assert ImageChops.difference(scene, live).getbbox()
 
 
+def check_flock(out):
+    # Compare identical simulation frames so moving reeds do not mask regressions.
+    bounds = []
+    for i in (6, 38):
+        frame = capture(out, f"flock-{i}", frame_index=i)
+        clear = capture(out, f"clear-{i}", frame_index=i, Ducks=0)
+        check_dial(frame)
+        box = ImageChops.difference(frame, clear).getbbox()
+        assert box and box[0] > 530, box
+        bounds.append(box)
+    assert bounds[0] != bounds[1], bounds
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
@@ -226,6 +239,7 @@ def main():
     check_show(out)
     check_railway(out, base)
     check_reeds(out)
+    check_flock(out)
     looks = []
     for index, label in enumerate(("dawn", "day", "dusk", "night"), start=1):
         look = capture(out, label, **{"Time of day": index})

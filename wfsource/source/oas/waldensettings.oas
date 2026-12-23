@@ -34,6 +34,12 @@ TYPEHEADER(Walden Settings,WaldenSettings)
     TYPEENTRYINT32(Ice transition,,0,2,1,"Abrupt|Patches|Continuous",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Style of the advancing edge")
     TYPEENTRYINT32(Dial protection,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Keep precipitation away from the hands")
     PROPERTY_SHEET_FOOTER
+    PROPERTY_SHEET_HEADER(Waterfowl,1)
+    TYPEENTRYINT32(Ducks,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Swim on the open pond to the right of the dial")
+    TYPEENTRYINT32(Ducklings,,0,12,7,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Black ducklings following the hen")
+    TYPEENTRYINT32(Wakes,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Show crests behind adult ducks")
+    TYPEENTRYINT32(Paddle,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Animate duck joints while swimming")
+    PROPERTY_SHEET_FOOTER
     @include planar_reflection.inc
     @include watercolor.inc
     @include clocktime.inc

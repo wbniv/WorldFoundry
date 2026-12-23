@@ -168,6 +168,26 @@
     "Jet1": 166,
     "Jet2": 167,
     "Jet3": 168,
-    "Jet4": 169
+    "Jet4": 169,
+    "FeatherWake0": 170,
+    "FeatherWake1": 171,
+    "FeatherWake2": 172,
+    "FeatherWake3": 173,
+    "Hen": 174,
+    "Duckling0": 175,
+    "Duckling1": 176,
+    "Duckling2": 177,
+    "Duckling3": 178,
+    "Duckling4": 179,
+    "Duckling5": 180,
+    "Duckling6": 181,
+    "Duckling7": 182,
+    "Duckling8": 183,
+    "Duckling9": 184,
+    "Duckling10": 185,
+    "Duckling11": 186,
+    "WoodDrake": 187,
+    "WoodHen": 188,
+    "Merganser": 189
   }
 }

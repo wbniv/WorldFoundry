@@ -2,6 +2,8 @@
 
 The camera holds Mirror Cove while the calendar, sky and water change. The dial and hourly performance always track the device’s local time. It is included in the WF Clocks rotation as Walden Pond.
 
+The [Walden Ducks study](../../docs/plans/2026-12-23-walden-ducks-level.md) remains a separate chooser entry with its own daily schedules and camera tour. Mirror Cove uses the same four adult rigs and shared black duckling model. The hen leads her brood around a 36-second circuit, the wood ducks take 49 seconds and the merganser takes 63 seconds. All three routes stay on the right of the fixed dial.
+
 ## Build and compare
 
 Use the engine and tools from this checkout. The new settings actor changes the generated object tables. See the [level build guide](../../docs/level-building.md) for prerequisites.
@@ -20,6 +22,10 @@ Omit the wall-clock override to run in real time. The verification script saves 
 | Season | Local follows the device date with New England seasons. Spring starts March 1, Summer June 1, Autumn September 1 and Winter December 1. Choose a fixed season or Cycle for an accelerated year. |
 | Year length and position | Cycle lasts 5, 15, 30 or 60 minutes. Zero position follows local time modulo the period. Positions 1–100 hold the year in one-percent steps from March. |
 | Parade | Master switch for the hourly performance and railway. |
+| Ducks | On by default. The flock swims when the pond is completely ice-free. Any visible ice hides the flock until thaw. |
+| Ducklings | Seven by default. Choose 0–12 without changing the four adults. |
+| Paddle | On by default. Turn off joint movement while the birds continue to swim and bob. |
+| Wakes | On by default. Show short crests behind the four adults. |
 | Loon dive | Let a second loon swim in, dive and resurface on the opposite side. Frozen water keeps this bird offstage. |
 | Hourly waves | Count the hour with expanding rings, independent of ambient Ripples. A light ring crosses the ice in winter. |
 | Marker flashes | Light all twelve cuts for 0.2 seconds per count, even if Hourly waves is off. |

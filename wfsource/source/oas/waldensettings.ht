@@ -41,6 +41,10 @@
     int32 Manualice;               /* Minumum: 0 Maximum: 1 Default: 0 */
     int32 Icetransition;               /* Minumum: 0 Maximum: 2 Default: 1 */
     int32 Dialprotection;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Ducks;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Ducklings;               /* Minumum: 0 Maximum: 12 Default: 7 */
+    int32 Wakes;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Paddle;               /* Minumum: 0 Maximum: 1 Default: 1 */
     int32 Reflectionquality;               /* Minumum: 0 Maximum: 4 Default: 1 */
     int32 Wash;               /* Minumum: 0 Maximum: 100 Default: 0 */
     int32 Granulation;               /* Minumum: 0 Maximum: 100 Default: 70 */
