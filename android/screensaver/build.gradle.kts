@@ -53,45 +53,49 @@ val clocksBundleAssets = (findProperty("wfClocksAssets") as String?)?.let { file
 val clocksCatalogAssets = layout.buildDirectory.dir("generated/levelCatalog/clocks/assets")
 val clocksLoadingAssets = layout.buildDirectory.dir("generated/loadingArt/clocks/assets")
 // Loading artwork, one (source, packaged asset) pair per level (HOWTO "Loading screens"). GompaLoadingView
-// opens gompa-loading.png for monastery_village and loading/<level-id>.png for every other level; a level
+// opens gompa-loading.jpg for monastery_village and loading/<level-id>.jpg for every other level; a level
 // with no pair gets the neutral screen. scripts/check-screensaver-apk-assets.py and
 // tests/test_loading_art.py read these pairs, so keep them one `"source" to "asset"` per line.
 val clocksLoadingArt = listOf(
-    "docs/plans/2026-12-17-aquarium-title-concept-art/art/minute_machine.png" to "loading/minute_machine.png",
-    "docs/plans/2026-12-17-aquarium-title-concept-art/art/tide_harbour.png" to "loading/tide_harbour.png",
-    "docs/plans/2026-11-23-train-loops/concept-mockup.png" to "loading/train_loops.png",
-    "docs/plans/2026-11-24-bamboo-tipper-pond/concept-mockup.png" to "loading/bamboo_tipper_pond.png",
-    "docs/plans/2026-11-24-triple-axis-tourbillon/concept-mockup.png" to "loading/triple_axis_tourbillon.png",
-    "docs/plans/2026-11-21-cuckoo-village/whole-village.png" to "loading/cuckoo_village.png",
-    "docs/plans/2026-11-24-moon-lantern/concept-mockup.png" to "loading/moon_lantern.png",
-    "docs/plans/2026-11-24-metronome-forest/concept-mockup.png" to "loading/metronome_forest.png",
-    "docs/plans/2026-11-24-lighthouse/concept-mockup.png" to "loading/lighthouse.png",
-    "docs/plans/2026-12-17-aquarium-title-concept-art/art/anamorphic_shards.png" to "loading/anamorphic_shards.png",
-    "docs/plans/2026-11-23-hour-tree/concept-mockup.png" to "loading/hour_tree.png",
-    "docs/plans/2026-12-17-aquarium-title-concept-art/art/corolla_gauge.png" to "loading/corolla_gauge.png",
-    "docs/plans/2026-11-24-dutch-cuckoo-village/whole-village.png" to "loading/dutch_cuckoo_village.png",
-    "docs/plans/2026-11-24-mirror-haze/concept-mockup.png" to "loading/mirror_haze.png",
-    "docs/plans/2026-11-23-globe-sun-ring/concept-mockup.png" to "loading/globe_sun_ring.png",
-    "docs/plans/2026-11-24-lava-lamp-digits/concept-mockup.png" to "loading/lava_lamp.png",
-    "docs/plans/2026-12-02-himalayan-monastery-cuckoo-village/bridge-view.png" to "gompa-loading.png",
-    "docs/plans/2026-12-17-aquarium-title-concept-art/art/lantern_bridge.png" to "loading/lantern_bridge.png",
-    "docs/plans/2026-12-02-icelandic-cuckoo-village/loading-1280x720.png" to "loading/iceland_cuckoo_village.png",
-    "docs/plans/2026-12-20-shackleton-shift-cuckoo-village/shift.png" to "loading/shackleton_shift_cuckoo_village.png",
-    "docs/plans/2026-12-20-bruegel-winter-village/loading.png" to "loading/bruegel_winter.png",
-    "docs/plans/2026-12-21-faery-garden/loading.png" to "loading/faery_garden.png",
-    "docs/plans/2026-12-22-gnome-cuckoo-village/art/day.png" to "loading/gnome_cuckoo_village.png",
-    "wflevels/walden_ducks/art/loading.png" to "loading/walden_ducks.png",
-    "docs/plans/2026-12-19-mondriaan-cuckoo-village/loading-1280x720.png" to "loading/mondriaan_cuckoo_village.png",
-    "docs/investigations/cuckoo-village-concepts/van-gogh-auvers.png" to "loading/midnight_painters.png",
+    "docs/plans/2026-12-17-aquarium-title-concept-art/art/minute_machine.png" to "loading/minute_machine.jpg",
+    "docs/plans/2026-12-17-aquarium-title-concept-art/art/tide_harbour.png" to "loading/tide_harbour.jpg",
+    "docs/plans/2026-11-23-train-loops/concept-mockup.png" to "loading/train_loops.jpg",
+    "docs/plans/2026-11-24-bamboo-tipper-pond/concept-mockup.png" to "loading/bamboo_tipper_pond.jpg",
+    "docs/plans/2026-11-24-triple-axis-tourbillon/concept-mockup.png" to "loading/triple_axis_tourbillon.jpg",
+    "docs/plans/2026-11-21-cuckoo-village/whole-village.png" to "loading/cuckoo_village.jpg",
+    "docs/plans/2026-11-24-moon-lantern/concept-mockup.png" to "loading/moon_lantern.jpg",
+    "docs/plans/2026-11-24-metronome-forest/concept-mockup.png" to "loading/metronome_forest.jpg",
+    "docs/plans/2026-11-24-lighthouse/concept-mockup.png" to "loading/lighthouse.jpg",
+    "docs/plans/2026-12-17-aquarium-title-concept-art/art/anamorphic_shards.png" to "loading/anamorphic_shards.jpg",
+    "docs/plans/2026-11-23-hour-tree/concept-mockup.png" to "loading/hour_tree.jpg",
+    "docs/plans/2026-12-17-aquarium-title-concept-art/art/corolla_gauge.png" to "loading/corolla_gauge.jpg",
+    "docs/plans/2026-11-24-dutch-cuckoo-village/whole-village.png" to "loading/dutch_cuckoo_village.jpg",
+    "docs/plans/2026-11-24-mirror-haze/concept-mockup.png" to "loading/mirror_haze.jpg",
+    "docs/plans/2026-11-23-globe-sun-ring/concept-mockup.png" to "loading/globe_sun_ring.jpg",
+    "docs/plans/2026-11-24-lava-lamp-digits/concept-mockup.png" to "loading/lava_lamp.jpg",
+    "docs/plans/2026-12-02-himalayan-monastery-cuckoo-village/bridge-view.png" to "gompa-loading.jpg",
+    "docs/plans/2026-12-17-aquarium-title-concept-art/art/lantern_bridge.png" to "loading/lantern_bridge.jpg",
+    "docs/plans/2026-12-02-icelandic-cuckoo-village/loading-1280x720.png" to "loading/iceland_cuckoo_village.jpg",
+    "docs/plans/2026-12-20-shackleton-shift-cuckoo-village/shift.png" to "loading/shackleton_shift_cuckoo_village.jpg",
+    "docs/plans/2026-12-20-bruegel-winter-village/loading.png" to "loading/bruegel_winter.jpg",
+    "docs/plans/2026-12-21-faery-garden/loading.png" to "loading/faery_garden.jpg",
+    "docs/plans/2026-12-22-gnome-cuckoo-village/art/day.png" to "loading/gnome_cuckoo_village.jpg",
+    "wflevels/walden_ducks/art/loading.png" to "loading/walden_ducks.jpg",
+    "docs/plans/2026-12-19-mondriaan-cuckoo-village/loading-1280x720.png" to "loading/mondriaan_cuckoo_village.jpg",
+    "docs/investigations/cuckoo-village-concepts/van-gogh-auvers.png" to "loading/midnight_painters.jpg",
 )
-val copyClocksLoadingArt by tasks.registering(Copy::class) {
-    clocksLoadingArt.forEach { (source, asset) ->
-        from(rootProject.file("../$source")) {
-            rename { asset.substringAfterLast('/') }
-            into(asset.substringBeforeLast('/', ""))
-        }
-    }
-    into(clocksLoadingAssets)
+val encodeClocksLoadingArt by tasks.registering(Exec::class) {
+    val encoder = rootProject.file("../scripts/clocks_loading_art.py")
+    val sources = clocksLoadingArt.map { rootProject.file("../" + it.first) }
+    inputs.property("jpegEncoder", providers.exec {
+        commandLine("python3", encoder, "--version")
+    }.standardOutput.asText)
+    inputs.file(encoder)
+    inputs.files(sources)
+    inputs.property("mapping", clocksLoadingArt.map { it.toString() })
+    outputs.dir(clocksLoadingAssets)
+    commandLine("python3", encoder, clocksLoadingAssets.get().asFile)
+    clocksLoadingArt.forEachIndexed { index, (_, asset) -> args(sources[index], asset) }
 }
 val adventAssets = (findProperty("wfAdventAssets") as String?)?.let { file(it) }
     ?: layout.buildDirectory.dir("advent-assets").get().asFile
@@ -252,9 +256,9 @@ android {
 
 tasks.named("preBuild") { dependsOn(copyAquariumLevelCatalog, copyClocksLevelCatalog) }
 tasks.matching { it.name.startsWith("mergeClocks") && it.name.endsWith("Assets") }
-    .configureEach { dependsOn(copyClocksLoadingArt) }
+    .configureEach { dependsOn(encodeClocksLoadingArt) }
 tasks.matching { it.name.contains("Clocks") && it.name.contains("lintVital", ignoreCase = true) }
-    .configureEach { dependsOn(copyClocksLoadingArt) }
+    .configureEach { dependsOn(encodeClocksLoadingArt) }
 tasks.matching { it.name.startsWith("mergeAquarium") && it.name.endsWith("Assets") }
     .configureEach { dependsOn(copyAquariumLoadingArt) }
 tasks.matching { it.name.contains("Aquarium") && it.name.contains("lintVital", ignoreCase = true) }

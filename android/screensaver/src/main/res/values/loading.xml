@@ -2,4 +2,5 @@
 <resources>
     <!-- How long at least a level title screen stays up, in ms; 0 removes it as soon as the level is on screen. -->
     <integer name="loading_title_min_ms">0</integer>
+    <string name="loading_art_suffix" translatable="false">.png</string>
 </resources>

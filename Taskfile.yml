@@ -2309,6 +2309,7 @@ tasks:
           gdb \
           xxd \
           python3 \
+          python3-pil \
           openjdk-17-jdk \
           adb \
           google-android-ndk-r26c-installer

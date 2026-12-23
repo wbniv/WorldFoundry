@@ -219,7 +219,7 @@ The worked example: `loading_art.py mock` draws the plain bar over Yule Lads' Co
 
 **What the Android view draws** ([GompaLoadingView.java](../../../android/screensaver/src/main/java/org/worldfoundry/screensaver/GompaLoadingView.java), read from the source):
 
-- the art from `loading/<level-id>.png` (Gompa: `gompa-loading.png`), decoded as RGB_565 and fitted to the screen on a dark backdrop; a level without art gets the same panel on the backdrop;
+- the Clocks artwork from `loading/<level-id>.jpg` (Gompa uses `gompa-loading.jpg`), decoded as RGB_565 and fitted to the screen on a dark backdrop; a level without art gets the same panel on the backdrop;
 - `unit` = max(1, fitted width / 800): 2.4&nbsp;px when 16:9 art fills a 1080p screen;
 - a 150-unit gradient panel along the bottom, from clear to `0xe6101719`;
 - the title from `levels.manifest`, cream, 21 units, bold; the 15-unit label names the current engine stage, such as “Loading assets…” or “Drawing first frame…”;
@@ -234,7 +234,7 @@ The worked example: `loading_art.py mock` draws the plain bar over Yule Lads' Co
 | Size | 1280 × 720 PNG, 16:9, about 2&nbsp;MB (1.84&nbsp;MB as RGB_565 in memory) | `loading_art.py make`, then `check` |
 | Panel | the lowest 150 units (a third of the height) falls on calm ground; no performer, the dial or the mascot under it | `loading_art.py mock` at 1920 × 1080 and 1280 × 720 |
 | Title | contrast against what lies under the title: Yule Lads' Cove's accepted art measures a median 7.0:1 and a 5th percentile 4.8:1 at 1920 × 1080 (6.9 and 4.5 at 1280 × 720), minimum 2.5:1 on a few bright flowers | `loading_art.py check --title` |
-| Packaging | one `"<source>" to "<asset>"` pair in `clocksLoadingArt` ([build.gradle.kts](../../../android/screensaver/build.gradle.kts)); the level and size in `EXPECTED_SIZE` in [tests/test_loading_art.py](../../../tests/test_loading_art.py) | `check-screensaver-apk-assets.py clocks` compares each pair byte for byte |
+| Packaging | one `"<source>.png" to "loading/<level-id>.jpg"` pair in `clocksLoadingArt` ([build.gradle.kts](../../../android/screensaver/build.gradle.kts)); the level and size in `EXPECTED_SIZE` in [tests/test_loading_art.py](../../../tests/test_loading_art.py) | `check-screensaver-apk-assets.py clocks` regenerates the JPEG 90 4:4:4 derivative with [Pillow](../../../android/README.md#clocks-loading-artwork) and compares the packaged bytes |
 | Other hosts | macOS and iOS take `<level-id>.png` from `WF_LOADING_ASSETS_DIR` | add the file there |
 
 **Measured progress, updated 2026-12-14.** The engine now emits ordered, generation-scoped stages for level data, permanent assets, actor construction, finalization, prewarm and first-frame work. The Android view keeps one monotonic fill across those stages, with 100% reserved for the first successful swap. Stage weights are initial work-proportion estimates from the [Yule Lads’ Cove traces](../../diagnostics/clocks-loading-progress-2026-12-14/README.md); the label identifies the actual stage, and the view does not print a whole-level percentage. The previous `assets=0/0` reset and unfilled “Preparing scene…” state are gone. A styled indicator is optional: choose it in `LoadingIndicator.STYLES`, keep ambient motion independent of fill, and check legibility on a TV.

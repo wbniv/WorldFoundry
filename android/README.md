@@ -17,6 +17,17 @@ Needs sudo to write under `/usr/lib/android-sdk/` and `/opt/`. It also writes
 After it finishes, add the env-var lines it prints to `~/.bashrc` /
 `~/.zshrc` so Gradle + adb are always on PATH.
 
+## Clocks loading artwork
+
+The Android Clocks build and APK verifier use Python 3.10+ and Pillow with JPEG
+support. `task dev-setup` installs `python3-pil` on Ubuntu. On existing workstations
+run `sudo apt-get install python3-pil` if needed. Check the active Python environment
+with `python3 scripts/clocks_loading_art.py --version` from the repository root.
+Use the same Pillow and JPEG library versions for building and checking the APK.
+The Clocks Gradle task tracks both versions, the source mappings, PNGs and encoder.
+It generates full-size JPEG 90 artwork with 4:4:4 sampling under the build directory.
+Android decodes the JPEGs with the existing bitmap loader.
+
 ## Build + install
 
 ```
