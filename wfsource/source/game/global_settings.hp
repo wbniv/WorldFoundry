@@ -3,6 +3,7 @@
 // The settings every level offers (oas/global_settings.inc) and what each one does. Declared once in the .inc; the
 // engine's side is one row per setting in global_settings.cc. docs/plans/2026-11-22-global-level-settings.md.
 #include "../../../engine/runtime_properties.hpp"
+#include <gfx/screensaver_drift.hp>
 
 namespace wfglobals
 {
@@ -24,5 +25,6 @@ struct MeshSettings {
     bool compareLightVisibility = false;
 };
 MeshSettings meshSettings();
+wfview::DriftSettings screenDrift();
 }
 #endif

@@ -1,0 +1,42 @@
+// Optional framing for fixed-eye screensavers. No graphics API or game state.
+#pragma once
+
+#include <cmath>
+
+namespace wfview {
+
+struct DriftFrame {
+    // Fractions of the active viewport, positive right and down.
+    float x = 0, y = 0, scale = 1;
+    bool active() const { return scale != 1 || x != 0 || y != 0; }
+
+    // Both perspective matrices are column-major with clip.w = -eye.z.
+    // Translate in clip space, so points on a ray move by the same amount
+    // regardless of depth. Leave the backend's depth convention intact.
+    void apply(float projection[16]) const {
+        projection[0] *= scale;
+        projection[5] *= scale;
+        projection[8] -= 2 * x;
+        projection[9] += 2 * y;
+    }
+};
+
+struct DriftSettings {
+    int mode = 0, amount = 80, speed = 100;
+
+    DriftFrame at(double seconds) const {
+        if (mode < 1 || mode > 3 || amount <= 0 || amount > 100 ||
+            speed < 25 || speed > 200 || !std::isfinite(seconds)) return {};
+        const double phase = seconds * (speed * .01) * 6.283185307179586;
+        const double pan = (mode & 1) ? amount * .01 : 0;
+        const double zoom = (mode & 2) ? amount * .01 : 0;
+        auto shift = [=](double a, double b) {
+            return float(.052 * pan * (.84 * std::sin(phase / a) + .16 * std::sin(phase / b)));
+        };
+        // The pan crop covers both limits even at the minimum zoom.
+        return {shift(149, 61), shift(113, 79),
+                float(1 + .106 * pan + .0225 * zoom * (1 - std::cos(phase / 197)))};
+    }
+};
+
+} // namespace wfview

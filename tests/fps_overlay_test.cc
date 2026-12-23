@@ -64,6 +64,17 @@ int main()
                   && overlay.Glyphs().data() == cachedGlyphs, "unchanged display reuses cached geometry");
         }
     }
+    // A constant framerate must not pin the cached plate during screen drift.
+    overlay.Build(Scalar::FromFloat(30), 1920, 1080);
+    const auto plate = overlay.Rects()[0];
+    const auto first = overlay.Glyphs()[0];
+    overlay.Build(Scalar::FromFloat(30), 1920, 1080, 75, 50);
+    Check(overlay.Rects()[0].x1 == plate.x1 - 75 && overlay.Rects()[0].y1 == plate.y1 - 50,
+          "inset follows movement");
+    Check(overlay.Glyphs()[0].x0 == first.x0 - 75 && overlay.Glyphs()[0].y0 == first.y0 - 50,
+          "number follows plate");
+    overlay.Build(Scalar::FromFloat(30), 1920, 1080);
+    Check(overlay.Rects()[0].x1 == plate.x1, "next level restores the default corner");
     // Fixed pitch: "59.8" and "60.3" take the same plate and the same cells, so the
     // counter does not jitter as the number changes.
     for (const auto& size : {std::pair<int, int>{320, 240}, {1920, 1080}, {3840, 2160}})

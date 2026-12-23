@@ -43,14 +43,14 @@ class Overlay
     wflifetime::Owner _lifetimeOwner=wflifetime::current()?wflifetime::current():wflifetime::Persistent;
 #endif
 public:
-	int Build(Scalar fps, int width, int height);
+	int Build(Scalar fps, int width, int height, int insetX = 0, int insetY = 0);
 	const PhonepadRect* Rects() const { Validate(); return _rects; }
 	const std::vector<bitmaptext::Quad>& Glyphs() const { Validate(); return _glyphs; }
 	void Validate() const;
 	const char* Text() const { Validate(); return _text; }
 private:
 	char _text[32] = "";
-	int _width = 0, _height = 0;
+	int _width = 0, _height = 0, _insetX = 0, _insetY = 0;
 	PhonepadRect _rects[1];
 	std::vector<bitmaptext::Quad> _glyphs;
 	int _count = 0;

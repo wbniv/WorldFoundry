@@ -32,7 +32,7 @@ namespace fpscounter
 {
 bool enabled = true;
 
-int Overlay::Build(Scalar fps, int width, int height)
+int Overlay::Build(Scalar fps, int width, int height, int insetX, int insetY)
 {
 #ifdef WF_LIFETIME_DIAGNOSTICS
     wflifetime::Scope cache(_lifetimeOwner);
@@ -40,7 +40,7 @@ int Overlay::Build(Scalar fps, int width, int height)
 	Validate();
 	char text[32];
 	std::snprintf(text, sizeof(text), "%.1f", fps.AsFloat());
-	if (width == _width && height == _height && !std::strcmp(text, _text))
+	if (width == _width && height == _height && insetX == _insetX && insetY == _insetY && !std::strcmp(text, _text))
 	{
 		Validate();
 		return _count;
@@ -48,6 +48,8 @@ int Overlay::Build(Scalar fps, int width, int height)
 	std::strcpy(_text, text);
 	_width = width;
 	_height = height;
+	_insetX = insetX;
+	_insetY = insetY;
 	_count = 0;
 	_glyphs.clear();
 	if (width <= 0 || height <= 0) { Validate(); return _count; }
@@ -55,8 +57,8 @@ int Overlay::Build(Scalar fps, int width, int height)
 	// About the old size: Regular 28 on the 1080p canvas, with the same padding.
 	const float scale = std::max(1.0f, std::min(float(width), float(height)) / 360.0f);
 	const float pad = 1.5f * scale;
-	const float right = float(width) * 0.97f;
-	const float bottom = float(height) * 0.97f;
+	const float right = float(width) * 0.97f - insetX;
+	const float bottom = float(height) * 0.97f - insetY;
 	wfui::Transform t;
 	t.s = std::min(float(width) / 1920.0f, float(height) / 1080.0f);
 	t.ox = right - pad;

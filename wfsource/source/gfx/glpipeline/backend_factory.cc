@@ -135,6 +135,8 @@ public:
         : _backend(backend), _memory(memory) {}
     void SetProjection(float f, float a, float n, float z) override
     { Drain(); _backend.SetProjection(f,a,n,z); }
+    void SetScreenDrift(const wfview::DriftFrame& frame) override
+    { Drain(); _backend.SetScreenDrift(frame); }
     void SetModelView(const Matrix34& m) override
     {
         _modelView = m; _identity = false;

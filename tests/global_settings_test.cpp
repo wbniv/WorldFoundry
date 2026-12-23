@@ -35,6 +35,43 @@ bool add(wfprops::Registry& registry, wfprops::Object object) {
 }  // namespace
 
 int main() {
+    // Framing is opt-in. Edits are local to the current level.
+    {
+        wfprops::Registry registry;
+        CHECK(add(registry, holder(4, "Screen drift", "3")));
+        wfglobals::applyAtLoad(registry);
+        const auto moving = wfglobals::screenDrift().at(37);
+        CHECK(moving.active() && moving.x != 0 && moving.y != 0);
+        wfglobals::applyChanged(holder(4, "Drift speed", "200"));
+        CHECK(wfglobals::screenDrift().at(18.5).x == moving.x);
+        wfglobals::applyChanged(holder(4, "Drift amount", "0"));
+        CHECK(!wfglobals::screenDrift().at(37).active());
+        wfprops::Registry next;
+        wfglobals::applyAtLoad(next);
+        CHECK(!wfglobals::screenDrift().at(37).active());
+        CHECK(wfglobals::screenDrift().amount == 80 && wfglobals::screenDrift().speed == 100);
+    }
+    for (int mode = 0; mode < 4; ++mode) {
+        wfview::DriftSettings settings{mode, 100, 100};
+        for (int t = 0; t < 3600; ++t) {
+            const auto frame = settings.at(t);
+            CHECK(frame.scale >= 1 && frame.scale <= 1.15101f);
+            CHECK(2 * std::abs(frame.x) <= frame.scale - 1);
+            CHECK(2 * std::abs(frame.y) <= frame.scale - 1);
+            if (!(mode & 1)) CHECK(frame.x == 0 && frame.y == 0);
+            if (!(mode & 2)) CHECK(frame.scale == settings.at(0).scale);
+        }
+        const auto frame = settings.at(42);
+        float p[16] = {};
+        p[0] = 1; p[5] = 2; p[10] = -1.01f; p[11] = -1; p[14] = -2.02f;
+        frame.apply(p);
+        CHECK(p[10] == -1.01f && p[11] == -1 && p[14] == -2.02f);
+        // Two points on the same eye ray must still meet at the same pixel.
+        for (float d : {1.005f, 3.35f}) {
+            CHECK(std::abs((p[0]*d*.2f - p[8]*d)/d - (.2f*frame.scale + 2*frame.x)) < 1e-6f);
+            CHECK(std::abs((p[5]*d*.2f - p[9]*d)/d - (.4f*frame.scale - 2*frame.y)) < 1e-6f);
+        }
+    }
     // A renderer sheet can live on any holder. Its live controls are independent
     // and a subsequent level without the sheet does not opt into shared storage.
     {

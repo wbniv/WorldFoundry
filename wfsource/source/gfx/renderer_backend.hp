@@ -18,6 +18,7 @@
 #include <string>
 #include <vector>
 #include <gfx/material_shader.h>
+#include <gfx/screensaver_drift.hp>
 
 class Matrix34;
 class PixelMap;
@@ -147,6 +148,9 @@ public:
     // startup, and again on window resize.
     virtual void SetProjection(float fovDegY, float aspect,
                                float nearZ, float farZ) = 0;
+
+    // Use the last authored perspective as the base for every frame.
+    virtual void SetScreenDrift(const wfview::DriftFrame&) {}
 
     // Modelview replace. Callers pass the object's world transform already
     // combined with the camera's view matrix (or the raw view matrix for

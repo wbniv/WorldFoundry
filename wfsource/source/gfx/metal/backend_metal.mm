@@ -699,6 +699,7 @@ class MetalRendererBackend : public RendererBackend
 public:
     MetalRendererBackend()
     {
+        Mat4Identity(_baseProjection);
         Mat4Identity(_proj);
         Mat4Identity(_mv);
         Mat4Identity(_mvp);
@@ -716,6 +717,15 @@ public:
     {
         Flush();
         Mat4Perspective(fovDegY, aspect, nearZ, farZ, _proj);
+        std::memcpy(_baseProjection, _proj, sizeof(_proj));
+        _mvpDirty = true;
+    }
+
+    void SetScreenDrift(const wfview::DriftFrame& frame) override
+    {
+        Flush();
+        std::memcpy(_proj, _baseProjection, sizeof(_proj));
+        if (frame.active()) frame.apply(_proj);
         _mvpDirty = true;
     }
 
@@ -1347,7 +1357,7 @@ private:
     unsigned long _trianglesTotal     = 0;
     unsigned long _renderedFrames     = 0;
 
-    float _proj[16];
+    float _proj[16], _baseProjection[16];
     float _mv[16];
     float _mvp[16];
     bool  _mvpDirty  = true;

@@ -35,6 +35,7 @@ void showFramerate(const std::string& value, bool)
 int gMaximumSurfaceHeight = 0;
 bool gMipmappingEnabled = true;
 MeshSettings meshes;
+wfview::DriftSettings drift;
 
 void mipmapping(const std::string& value, bool atLoad)
 {
@@ -67,6 +68,10 @@ void apply(const wfprops::Object& holder, bool atLoad)
         if (!field.stored()) continue;
         const auto* value = holder.get(field.id);
         if (!value) continue;
+        // Optional screensaver_drift.inc. Only the mode opts a level in.
+        if (field.key == "Screen drift") drift.mode = std::atoi(value->c_str());
+        if (field.key == "Drift amount") drift.amount = std::atoi(value->c_str());
+        if (field.key == "Drift speed") drift.speed = std::atoi(value->c_str());
         if (field.key == "Frustum culling") meshes.cull = *value == "1";
         if (field.key == "Static batching") {
             meshes.hasBatchControl = true;
@@ -94,10 +99,12 @@ void applyAtLoad(const wfprops::Registry& registry)
     gMaximumSurfaceHeight = 0;                          // a level without the field draws at the display's size
     gMipmappingEnabled = true;
     meshes = {};
+    drift = {};
     for (const uint32_t actor : registry.editableObjects())
         if (const wfprops::Object* holder = registry.object(actor)) apply(*holder, true);
 }
 MeshSettings meshSettings() { return meshes; }
+wfview::DriftSettings screenDrift() { return drift; }
 bool mipmappingEnabled() { return gMipmappingEnabled; }
 }  // namespace wfglobals
 

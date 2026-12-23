@@ -785,6 +785,8 @@ WFGame::StepFrame(bool do_swap, Scalar* out_dt)
 	{
 		_display->RenderBegin();
 		if (firstFrame) wfloading::progress(WFLoadingStage::FirstFrame, 250, 1000);
+        const auto framing = wfglobals::screenDrift().at(_curLevel->LevelClock().Current().AsFloat());
+        if (framing.active()) RendererBackendGet().SetScreenDrift(framing);
         pacing.mark(Pacing::SceneStart);
 		_curLevel->RenderScene();
         pacing.mark(Pacing::SceneEnd);
@@ -792,11 +794,15 @@ WFGame::StepFrame(bool do_swap, Scalar* out_dt)
 		RestApi_RenderBoxes();
         int textWidth=0,textHeight=0;_display->GetSurfaceSize(textWidth,textHeight);
         _curLevel->RenderBitmapText(textWidth,textHeight);
+        // Restore even on displays which keep the projection across frames.
+        if (framing.active()) RendererBackendGet().SetScreenDrift({});
 		if (fpscounter::enabled)
 		{
 			int w = 0, h = 0;
 			_display->GetSurfaceSize(w, h);
-			const int count = _fpsOverlay.Build(_curLevel->GetMailboxes().ReadMailbox(EMAILBOX_FRAMERATE), w, h);
+			const int count = _fpsOverlay.Build(_curLevel->GetMailboxes().ReadMailbox(EMAILBOX_FRAMERATE), w, h,
+                int(w * (framing.scale - 1) * .5f - w * framing.x),
+                int(h * (framing.scale - 1) * .5f - h * framing.y));
 			RendererBackendGet().DrawOverlay(_fpsOverlay.Rects(), count, w, h);
 			wfui::Draw(_fpsOverlay.Glyphs(), w, h);
 		}
