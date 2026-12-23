@@ -26,9 +26,10 @@ code{font-size:.91em;overflow-wrap:anywhere}.card{background:#e6ebe3;border-radi
 <h1>Keeping Mirror Cove moving</h1>
 <p>The flock swims and the hands turn, while the wooden rim and twelve bright markers keep landing on the same pixels. Spread that exposure across the screen without breaking the reflected clock. Let any fixed-view level opt in.</p></header>
 <div class="hero">
-<figure><div class="view"><img id="pond" src="2026-12-23-mirror-cove/new-medium.png" width="960" height="540" style="height:auto" alt="Dusk on Walden Pond with a reflected wooden clock and golden sunset"></div>
-<figcaption>Framing study using a single desktop capture. Scrub through the first ten minutes or play at 12× speed. The engine draws the scene afresh at every position.</figcaption></figure>
+<figure><div class="view"><img id="pond" src="2026-12-23-screensaver-drift/summer.png" width="960" height="540" style="height:auto" alt="Three trees on the left bank of Mirror Cove beside the reflected wooden dial, with open sky on the right"></div>
+<figcaption>Choose a desktop still and scrub through the first ten minutes or play at 12× speed. In the engine the entire scene is rendered at every position.</figcaption></figure>
 <fieldset><legend class="tag">01 &nbsp; / &nbsp; Live settings</legend>
+<label for="shot">Preview still</label><select id="shot"><option value="summer">Summer · dusk</option><option value="autumn">Autumn · dusk</option><option value="winter">Winter · night</option></select>
 <label for="mode">Screen drift</label><select id="mode"><option>Off</option><option>Pan</option><option>Zoom</option><option selected>Pan + zoom</option></select>
 <label for="amount">Drift amount <output id="amt"></output></label><input type="range" id="amount" min="0" max="100" value="80">
 <label for="speed">Drift speed <output id="spd"></output></label><input type="range" id="speed" min="25" max="200" value="100">
@@ -46,7 +47,7 @@ code{font-size:.91em;overflow-wrap:anywhere}.card{background:#e6ebe3;border-radi
 <figcaption>Side view, exaggerated. Each projected point stays on the original sightline. Moving the eye would separate the wood from the water.</figcaption></figure>
 <div><p>The camera, lens axis and geometry stay put. Apply one uniform scale and a horizontal and vertical shift in the perspective projection. The same transform covers the scene, the reflection pass, ice and clock. Depth and the near and far planes stay unchanged.</p>
 <p>Pan uses a fixed crop so the window never crosses the picture edge. Zoom alone stays centred. Combined mode adds a gentle change in magnification. The viewport keeps its resolution. There is no new texture, capture or full-screen pass.</p>
-<p>Menu and touch controls keep their screen positions. Shift the diagnostic FPS overlay inward within its own safe margin.</p><p>For Walden, replace the two floating boughs with rooted trees on the left bank. Keep the sky clear on the right. Check the trunks and the dial at both extremes of the drift.</p></div></div>
+<p>Menu and touch controls keep their screen positions. The diagnostic FPS overlay moves inward within its own safe margin.</p><p>Walden’s <strong>Bank trees</strong> switch controls three foreground trees with tapered trunks, exposed roots and seasonal foliage. Their roots meet a rocky shelf on the left. The branch on the right is gone, leaving open sky above the reeds.</p></div></div>
 </section>
 <section><small>03 &nbsp; / &nbsp; Reuse</small><h2>One settings include</h2>
 <p>Append <code>@include screensaver_drift.inc</code> to a level’s settings holder, regenerate the schema and recook the level and its settings assets. Existing field IDs stay put. Levels without the sheet retain their normal view. Existing camera paths and the older <code>Camera drift</code> control keep their own behaviour.</p>
@@ -60,8 +61,30 @@ code{font-size:.91em;overflow-wrap:anywhere}.card{background:#e6ebe3;border-radi
 <p>At the default amount, pan reserves 8.48% magnification. Travel stays within the spare margin. Check the outer markers at every extreme of the path, especially on narrow screens.</p></div></div>
 </section>
 <section id="review"><small>04 &nbsp; / &nbsp; Verification</small><h2>Measure what stays bright</h2>
-<p>Sample a fixed shot once per second over a simulated hour. Compare the time each screen pixel spends under bright details with drift off and on. Hold the artwork and clock time constant to isolate framing. Check rim clearance and all twelve markers separately. This measures exposure distribution and cannot predict panel wear.</p>
-<ol><li>Test the projection bounds, Off and zero settings, live updates and reset when leaving the level.</li><li>Compare the cooked clock with the Blender lens preview. Check the moving clock against the original still frame in open water, with ice and during a live reflection.</li><li>Rebuild the 27-clock bundle, verify rotation timers and APK contents, then capture Walden on both TVs. Preserve other levels and their saved settings.</li></ol>
+<p>With the default drift, the busiest pixel under a bright scene detail was covered for <strong>7.6% of the simulated hour</strong>. With drift off, the same details stayed in place the entire hour. The broader wooden rim spends more time in each location.</p>
+<div class="pair">
+<figure><img src="2026-12-23-screensaver-drift/still.png" alt="Bright marks and stationary counter on a dark background"><figcaption>Off · 1,026 distinct pixels under bright details and the FPS digits.</figcaption></figure>
+<figure><img src="2026-12-23-screensaver-drift/moving.png" alt="The same twelve marks and digits sweep out broad patches"><figcaption>Pan + zoom · 75,362 distinct pixels visited at 80% amount and 100% speed.</figcaption></figure>
+</div>
+<table><thead><tr><th>Detail</th><th>Peak coverage with drift</th><th>First clearance</th></tr></thead><tbody>
+<tr><td>Bright scene</td><td>273 of 3,600 samples · 7.6%</td><td>8 s</td></tr>
+<tr><td>Wooden rim</td><td>1,495 of 3,600 · 41.5%</td><td>91 s</td></tr>
+<tr><td>FPS digits</td><td>80 of 3,600 · 2.2%</td><td>2 s</td></tr>
+</tbody></table>
+<p class="note">Peak coverage counts all visits to the busiest pixel for each detail. First clearance is the time by which every starting pixel has had at least one sample clear of that detail. Dark blue through warm white shows zero to full coverage on a shared square-root scale.</p>
+<div class="pair">
+<figure><img src="2026-12-23-screensaver-drift/rim.png" alt="A band around the dial with greatest coverage near twelve and six"><figcaption>A 16-pixel band around the projected rim includes the irregular edges of the bark.</figcaption></figure>
+<div class="card"><h3>How to read the estimate</h3>
+<p>We held the <a href="2026-12-23-screensaver-drift/winter.png">night scene</a> at 10:08 and separated the digits using a <a href="2026-12-23-screensaver-drift/nightfps.png">matched capture</a>. The <a href="../../wflevels/walden_pond/exposure.py">simulation</a> moved these fixed masks once per second at 960 × 540. Bright pixels have a grayscale value of at least 165 out of 255.</p>
+<p>Real hands, animals and digits also move or change. The maps isolate framing and cannot predict panel wear.</p></div>
+</div></section>
+<section><small>05 &nbsp; / &nbsp; Deployment</small><h2>Mirror Cove on both TVs</h2>
+<p>Both devices installed the same verified 27-clock APK and launched Walden Pond. Both night captures show the complete rim, twelve markers and the new trees. Select a capture to inspect the full 1920 × 1080 image.</p>
+<div class="pair">
+<figure><a href="2026-12-23-screensaver-drift/cast1.png"><img src="2026-12-23-screensaver-drift/cast1.png" alt="Cast1 showing the clock at night with trees at left and ducks in open water at right"></a><figcaption>Cast1 · 1920 × 1080 surface · J‑3c07bddcf2fb</figcaption></figure>
+<figure><a href="2026-12-23-screensaver-drift/cast2.png"><img src="2026-12-23-screensaver-drift/cast2.png" alt="Cast2 showing the full reflected clock and the open right shoreline"></a><figcaption>Cast2 · 3840 × 2160 surface · J‑cee774557ec2</figcaption></figure>
+</div>
+<p class="note">The TV shots check framing at launch. The 113 desktop captures cover drift modes, zero amount, tree visibility, reflections, ice and the clock’s seasonal and hourly states. Metal and WebGL still need target checks.</p>
 <p><a href="2026-12-23-mirror-cove.html">Mirror Cove design and earlier TV captures</a> · <a href="../../wflevels/walden_pond/README.md">Level guide</a></p>
 </section>
 </main><script>
@@ -93,7 +116,9 @@ function tick(now){
 }
 function pause(){playing=false;el('play').textContent='Play 12×'}
 el('play').onclick=()=>{if(playing){pause();return}if(+el('time').value>=600)el('time').value=0;playing=true;prev=performance.now();el('play').textContent='Pause';requestAnimationFrame(tick)};
-el('reset').onclick=()=>{pause();el('mode').selectedIndex=3;el('speed').value=100;el('amount').value=80;el('time').value=0;redraw()};
+function selectShot(){el('pond').src='2026-12-23-screensaver-drift/'+el('shot').value+'.png'}
+el('shot').onchange=selectShot;
+el('reset').onclick=()=>{pause();el('shot').selectedIndex=0;selectShot();el('mode').selectedIndex=3;el('speed').value=100;el('amount').value=80;el('time').value=0;redraw()};
 for(const id of ['amount','speed','mode'])el(id).oninput=redraw;
 el('time').oninput=update;redraw();
 </script></body></html>

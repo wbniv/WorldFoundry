@@ -19,6 +19,10 @@ Omit the wall-clock override to run in real time. The verification script saves 
 
 | Live option | Effect |
 |---|---|
+| Screen drift | Pan + zoom by default. Choose Off for the original framing, Pan for a moving crop or Zoom to keep the centre fixed. |
+| Drift amount | 0–100%, default 80%. Zero restores the original frame. |
+| Drift speed | 25–200%, default 100%. Only the projection changes speed. |
+| Bank trees | Show the three rooted foreground trees and their seasonal foliage on the left. The right bank stays open above the reeds. |
 | Season | Local follows the device date with New England seasons. Spring starts March 1, Summer June 1, Autumn September 1 and Winter December 1. Choose a fixed season or Cycle for an accelerated year. |
 | Year length and position | Cycle lasts 5, 15, 30 or 60 minutes. Zero position follows local time modulo the period. Positions 1–100 hold the year in one-percent steps from March. |
 | Parade | Master switch for the hourly performance and railway. |
@@ -88,6 +92,27 @@ For an opaque pond, place each virtual point P on its eye ray at E + s(P − E).
 
 This trick requires a fixed eye. Moving the camera without reprojection will separate the feet from the water. The [shared reflection pass](../../docs/howto/shaders.md#planar-reflections) changes scenery behind the clock. The lower arch still uses the fixed eye. The sky and ice are composed for this lens.
 
+## Check screen drift
+
+The [interactive study](../../docs/plans/2026-12-23-screensaver-drift.html) uses the same framing formula as the [Blender preview](preview.py). [Bank geometry](bank.py) includes forked trunks, exposed roots and stones. The eye stays fixed through the entire path, so the two halves of the dial continue to meet at the waterline.
+
+To repeat the exposure estimate, capture the same night view at 10:08 with the FPS counter off and on. Run from the repository root after building the level.
+
+```sh
+mkdir -p /tmp/walden-exposure
+python3 - <<'PY'
+from pathlib import Path
+from wflevels.walden_pond.verify import capture
+
+for name, fps in (("winter", 0), ("nightfps", 1)):
+    capture(Path("/tmp/walden-exposure"), name, Ducks=0, Season=4,
+            **{"Time of day": 4, "Screen drift": 0, "Show framerate": fps})
+PY
+python3 wflevels/walden_pond/exposure.py /tmp/walden-exposure
+```
+
+The [script](exposure.py) holds the picture and digits still and applies the default drift once per simulated second for an hour. It writes `still.png`, `moving.png` and `rim.png`. The counter digits can vary between runs. The rim uses a conservative 16-pixel band. These maps estimate where details spend time and do not measure panel wear.
+
 ## Review a year
 
 ```sh
@@ -102,6 +127,8 @@ Set Time of day to Dusk for the original sunset. The [implementation plan](../..
 
 
 ## Review Mirror Cove in Blender
+
+The preview keys the camera’s focal length and sensor shift through ten minutes of default drift in ten seconds. Compare the lens at the same elapsed drift time in the engine. The calendar and loon use their own animation timing.
 
 Run this after building Walden Pond. The preview runs after export, so its camera, keyframes, UV flips and display materials stay out of the level.
 

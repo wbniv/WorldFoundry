@@ -80,6 +80,8 @@ flowchart LR
 
 ## Dial and camera
 
+For a fixed view with persistent bright markers, add [screen drift](../level-building.md#screen-drift-for-fixed-views) to the level settings. Keep the entire dial inside the safe area and review it at maximum pan and zoom.
+
 | # | Standard |
 |--:|---|
 | D1 | The dial is at least 10% of picture height in the performance view, with high contrast and both hands moving continuously. |

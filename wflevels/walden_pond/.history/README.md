@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-23](https://github.com/wbniv/WorldFoundry/commit/eb213295a) | Restore Mirror Cove dusk reflections, sculpt a lower loon and freeze the pond in irregular pools |
 | [2026-12-23](https://github.com/wbniv/WorldFoundry/commit/f020423aa) | Keep both Walden arch finishes ahead of ice and default to open water |
 | [2026-12-23](https://github.com/wbniv/WorldFoundry/commit/4e46a9887) | Give Mirror Cove’s clock loon a striped collar, breathing, blinks and head turns |
 | [2026-12-23](https://github.com/wbniv/WorldFoundry/commit/db50202ae) | Swim the shared Walden flock beside Mirror Cove with live brood, paddle and wake controls |
@@ -11,6 +12,10 @@
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/7d74e35d3) | Build Walden Pond’s Mirror Cove clock and share Watercolor controls across levels |
 
 <!--history-meta v1
+eb213295a	author	Will Norris
+eb213295a	added	21
+eb213295a	deleted	2
+eb213295a	files	1
 f020423aa	author	Will Norris
 f020423aa	added	4
 f020423aa	deleted	3

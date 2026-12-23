@@ -1562,6 +1562,16 @@ negative value (written by the menu shell) opens the level menu ([`game.cc`](../
 
 ### Camera System
 
+#### Screen drift for fixed views
+
+Use [screen drift](plans/2026-12-23-screensaver-drift.html) when the camera must stay on one sightline but bright details should move across the display. A reflected dial is one example. The renderer shifts and magnifies the projection after the camera shot is selected. The eye, depth, wall clock and director stay unchanged. The FPS counter moves inside its own margin. Menus and other screen-space overlays keep their positions.
+
+1. Append `@include screensaver_drift.inc` after the existing sheets and before `TYPEFOOTER` in the [level settings holder](../wfsource/source/oas/waldensettings.oas). Regenerate its header and OAD, recook the level and refresh the packaged settings. The renderer reads the three live fields directly. Levels without the include start with drift disabled.
+2. Test **Screen drift** with **Off**, **Pan**, **Zoom** and **Pan + zoom**. **Drift amount** sets travel and crop together. Zero restores the authored framing. **Drift speed** changes only the drift rate. Any movement in the authored shot still applies.
+3. At full strength, keep essential content at least 11% inside each edge of the original frame. Check the extremes on each supported aspect ratio. Compare with **Off** for pixel-aligned captures.
+
+For Blender, use vertical sensor fit and square pixels. Call [`key_lens(lens, focal_length, aspect, frame, seconds, **options)`](../wflevels/screensaver_drift.py) on the preview camera data. Pass the original focal length on every call and use width divided by height for the aspect ratio. [Mirror Cove](../wflevels/walden_pond/README.md#review-mirror-cove-in-blender) compresses ten minutes into ten seconds for review.
+
 #### Camera State Machine
 
 - **DelayCameraHandler**: waits up to 5 frames for `EMAILBOX_CAMSHOT > 0` then transitions.
