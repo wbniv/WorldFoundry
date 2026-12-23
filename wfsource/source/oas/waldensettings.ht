@@ -1,0 +1,56 @@
+/*============================================================================*/
+/* waldensettings.ht: created from OADTYPES.S and waldensettings.oas DO NOT MODIFY */
+/*============================================================================*/
+#include <pigsys/pigsys.hp>
+#include <math/scalar.hp>
+/*      maximum value of a long int     */
+/* minimum value of a long int  */
+#ifndef waldensettings_HT
+#define waldensettings_HT
+ struct _WaldenSettings {
+	int32 moveblocPageOffset;                 /* offset in page data for this objects page */
+	int32 toolsetPageOffset;                 /* offset in page data for this objects page */
+	int32 commonPageOffset;                 /* offset in page data for this objects page */
+			int32 MeshName;	/* This is a packedAssetID */
+	int32 meshPageOffset;                 /* offset in page data for this objects page */
+	int32 shadowPageOffset;                 /* offset in page data for this objects page */
+	int32 TemplateObject;        /* Default: 0 */
+    int32 Season;               /* Minumum: 0 Maximum: 5 Default: 0 */
+    int32 Smoothwood;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Ripples;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Breeze;               /* Minumum: 0 Maximum: 100 Default: 15 */
+    int32 Shorereflection;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Train;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Crossing;               /* Minumum: 0 Maximum: 2 Default: 0 */
+    int32 Smoke;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Steam;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Trainreflection;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Parade;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Loondive;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Hourlywaves;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Markerflashes;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Yearlength;               /* Minumum: 0 Maximum: 3 Default: 0 */
+    int32 Yearposition;               /* Minumum: 0 Maximum: 100 Default: 0 */
+    int32 Daylightloop;               /* Minumum: 0 Maximum: 4 Default: 0 */
+    int32 Weather;               /* Minumum: 0 Maximum: 5 Default: 0 */
+    int32 Mist;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Precipitation;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Impactrings;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Cloudshading;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Icecoverage;               /* Minumum: 0 Maximum: 100 Default: 0 */
+    int32 Manualice;               /* Minumum: 0 Maximum: 1 Default: 0 */
+    int32 Icetransition;               /* Minumum: 0 Maximum: 2 Default: 1 */
+    int32 Dialprotection;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Reflectionquality;               /* Minumum: 0 Maximum: 4 Default: 1 */
+    int32 Wash;               /* Minumum: 0 Maximum: 100 Default: 0 */
+    int32 Granulation;               /* Minumum: 0 Maximum: 100 Default: 70 */
+    int32 Edgepigment;               /* Minumum: 0 Maximum: 100 Default: 60 */
+    int32 Papertooth;               /* Minumum: 0 Maximum: 100 Default: 45 */
+	int32 Timeofday;               /* Minumum: 0 Maximum: 4 Default: 0 */
+	int32 Showframerate;               /* Minumum: 0 Maximum: 1 Default: 1 */
+	int32 Maximumsurfaceheight;               /* Minumum: 0 Maximum: 4320 Default: 0 */
+	int32 Mipmapping;               /* Minumum: 0 Maximum: 1 Default: 1 */
+};
+/*============================================================================*/
+#endif         /* waldensettings_HT */
+/*============================================================================*/

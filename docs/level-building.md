@@ -1083,6 +1083,11 @@ Hand-written `.iff` generators use the same Blender winding. Migration:
 
 ## Engine systems you wire from a level
 
+### Opting into Watercolor
+
+Set Watercolor on the Camera, mark broad material slots `WCOL` and restrained accents `WLIN`, and keep precise markings on `STND`. A single `@include watercolor.inc` in your registered settings actor adds live controls. The engine discovers the complete Watercolor sheet by key. Leave its four names and ranges intact. See the [shader checklist](howto/shaders.md#camera-styles-and-watercolor) and [Mirror Cove generator](../wflevels/walden_pond/generate.py). For diffuse Phong use lit Standard slots, smooth `wf_normal` corner vectors and `INDEXOF_PHONG` per actor. The switch has no effect on WCOL slots, even at zero Wash. See Mirror Cove for mutually exclusive material variants.
+
+
 These are the runtime systems your level interacts with through OAD
 fields, mailboxes, and Forth scripts. The patterns below are what the
 existing levels (`mm_practice`, `qbert_practice`, `snowgoons`, the MM

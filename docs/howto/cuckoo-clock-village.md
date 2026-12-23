@@ -15,6 +15,7 @@ This page is the village-specific layer. It assumes the general level guides bel
 | [OAS actor types](../2026-05-03-oas-actor-types.md) | Planning the cast and effects | What the engine already has: `Generator`, `Meter`, activation boxes and the rest, so a plan does not invent what exists |
 | [Forth math words](../forth-math-words.md) and [Forth script loading](../forth-script-loading.md) | Writing `forth.py` and the director | The real libm words (`sin-rev`, `atan2-rev`), and how a level's scripts load |
 | [Pack and settings HOWTO](combine-levels-chooser-and-screensaver-launch.md) | Settings, the chooser and packaging | The settings holder, the capabilities asset, the 3D Clocks batch workflow, device testing |
+| [Watercolor materials and controls](shaders.md#camera-styles-and-watercolor) | Before texturing a painted village | Enable the camera, choose participating material slots and include the reusable live controls once. Keep hands and precise marks on Standard. |
 | [Build HOWTO](rebuild-aquarium-and-clocks.md) | Wiring `build.sh` | Incremental builds, container image and generated outputs |
 
 **Rule for the FAQ:** when a village build finds an engine pitfall that cost time, add it to the [troubleshooting FAQ](../level-design-troubleshooting.md) (and a one-line convention to [level-building.md](../level-building.md) if every level needs it) in the same commit, then link to it from here. This page keeps only a short pointer, so there is one place to fix.

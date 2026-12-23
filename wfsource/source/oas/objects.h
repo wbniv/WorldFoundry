@@ -95,6 +95,7 @@ enum EActorKind {
         FaerySettings_KIND,
         BeechSettings_KIND,
         WaldenDucksSettings_KIND,
+        WaldenSettings_KIND,
 	};
 
 

@@ -705,16 +705,23 @@ Level::Level
     // keep their authored treatment without needing a settings holder.
     auto applyWatercolor = [this](const wfprops::Object& object) {
         if (!_camera) return;
-        auto percent = [&](size_t offset) {
-            for (const auto& f : object.fields)
-                if (f.stored() && f.oadCommonPointer < 0 && f.oadOffset == offset && f.width == 4)
-                    if (const auto* value = object.get(f.id))
-                        return .01f * std::clamp(std::atoi(value->c_str()), 0, 100);
-            return 0.f;
-        };
-        _camera->GetRenderCamera().SetWatercolor({
-            percent(offsetof(_BeechSettings, Wash)), percent(offsetof(_BeechSettings, Granulation)),
-            percent(offsetof(_BeechSettings, Edgepigment)), percent(offsetof(_BeechSettings, Papertooth))});
+        // Bind the shared OAS sheet by key. Offsets vary between settings actors.
+        const char* keys[] = {"Wash", "Granulation", "Edge pigment", "Paper tooth"};
+        float values[4] = {};
+        unsigned present = 0;
+        for (const auto& field : object.fields) {
+            if (!field.stored() || field.group != "Watercolor") continue;
+            for (unsigned i = 0; i < 4; ++i) {
+                if (field.key != keys[i]) continue;
+                const auto* value = object.get(field.id);
+                if (!value || field.width != 4 || field.scale != 0 ||
+                    field.minimum != 0 || field.maximum != 100 || (present & (1u << i))) return;
+                values[i] = .01f * std::clamp(std::atoi(value->c_str()), 0, 100);
+                present |= 1u << i;
+            }
+        }
+        if (present == 15)
+            _camera->GetRenderCamera().SetWatercolor({values[0], values[1], values[2], values[3]});
     };
     // Keep the Temple's optional stained-glass shaft in a script-visible mailbox.
     // The OAS field is editable; its value changes only after the form commits.
@@ -1084,7 +1091,7 @@ Level::Level
 					static_cast<Actor*>(_actors[index])->OnPropertiesChanged(changed.data(), changed.size());
 				const auto* object = _runtimeProperties.object(index);
 				if (object && object->schema == "LevelRenderSettings") applyStainedGlassLight(*object);
-				if (object && object->schema == "BeechSettings") applyWatercolor(*object);
+				if (object) applyWatercolor(*object);
                 if (object) _lightingControls.refresh(*object, changed);
                 if (object) wfglobals::applyChanged(*object);   // the settings every level offers
 			};
@@ -1154,7 +1161,13 @@ Level::Level
 	if(const auto* settings=_runtimeProperties.schema("LevelRenderSettings"))applyStainedGlassLight(*settings);
 	if (_lightingControls.provider)
         _lightingControls.refresh(*_runtimeProperties.object(_lightingControls.provider));
-    if (const auto* beech = _runtimeProperties.schema("BeechSettings")) applyWatercolor(*beech);
+    for (auto id : _runtimeProperties.editableObjects())
+        if (const auto* holder = _runtimeProperties.object(id)) {
+            applyWatercolor(*holder);
+            for (const auto& field : holder->fields)
+                if (field.group == "Planar reflection" && field.key == "Reflection quality")
+                    _hasPlanar = true;
+        }
     _hasPaintControls = _runtimeProperties.schema("MidnightPaintersSettings") != nullptr;
     _hasHemisphereFill = _runtimeProperties.schema("MondriaanSettings") != nullptr;
     if (_hasPaintControls) {
@@ -1964,6 +1977,47 @@ Level::RenderScene()
 #endif
 
 		_camera->RenderBegin();
+        // Shared script interface. Only opted-in levels reserve these cells.
+        auto& renderer = RendererBackendGet();
+        enum PlanarRole { Source=1, Receiver, Proxy, Mask, Fallback };
+        const int quality = _hasPlanar ? _mailboxes.ReadMailbox(800).WholePart() : 0;
+        auto role = [&](Actor* a) {
+            int cell = 810 + a->GetActorIndex();
+            return cell <= EMAILBOX_GLOBAL_USER_MAX ? _mailboxes.ReadMailbox(cell).WholePart() : 0;
+        };
+        const float coverage = _hasPlanar ? _mailboxes.ReadMailbox(805).AsFloat() : 0.f;
+        const bool mask = coverage>0 && renderer.SupportsPlanarMask();
+        bool live = false;
+        if (quality >= 2 && quality <= 4) {
+            float plane[4];
+            for (int i=0; i<4; ++i) plane[i] = _mailboxes.ReadMailbox(801+i).AsFloat();
+            bool visibleReceiver=false;
+            auto surfaces = cur_room->ListIter(ROOM_OBJECT_LIST_RENDER);
+            while (!surfaces.Empty()) {
+                Actor* a=static_cast<Actor*>(&*surfaces);
+                if (a && role(a)==Receiver && a->isVisible() && !IsMeshMatte(a)) {
+                    visibleReceiver=true;
+                    break;
+                }
+                ++surfaces;
+            }
+            live = visibleReceiver && renderer.BeginPlanar(1 << (4-quality), plane);
+            if (visibleReceiver && !live) {
+                static bool reported=false;
+                if (!reported) std::fprintf(stderr,"Planar reflection unavailable in this pass, using authored proxies\n");
+                reported=true;
+            }
+            if (live) {
+                auto copies = cur_room->ListIter(ROOM_OBJECT_LIST_RENDER);
+                while (!copies.Empty()) {
+                    Actor* a = static_cast<Actor*>(&*copies);
+                    if (a && role(a)==Source && a->isVisible() && !IsMeshMatte(a))
+                        _camera->Render(*a,LevelClock());
+                    ++copies;
+                }
+                renderer.EndPlanar();
+            }
+        }
 		BaseObjectIteratorWrapper poIter = cur_room->ListIter(ROOM_OBJECT_LIST_RENDER);
 		while( !poIter.Empty() )
 		{
@@ -1984,7 +2038,16 @@ Level::RenderScene()
 #if defined(USE_TEST_CAMERA)
 				if(!bitmapLabel) actor->GetRenderActor().Render(testCamera,*actor);
 #else
-				if(!bitmapLabel) _camera->Render(*actor,LevelClock());
+				if (!bitmapLabel) {
+                    const int layer = _hasPlanar ? role(actor) : 0;
+                    const bool receiver = live && layer == Receiver;
+                    if (receiver) renderer.PlanarReceiver(true);
+                    if (mask && layer == Mask) renderer.PlanarMask(coverage);
+                    if (!(live && layer == Proxy) && !(layer == Mask && !mask) && !(layer == Fallback && mask))
+                        _camera->Render(*actor,LevelClock());
+                    if (mask && layer == Mask) renderer.PlanarMask(-1);
+                    if (receiver) renderer.PlanarReceiver(false);
+                }
 #endif
 			}
 			if (firstFrame && renderTotal) {

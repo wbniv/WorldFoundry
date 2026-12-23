@@ -1,0 +1,41 @@
+TYPEHEADER(Walden Settings,WaldenSettings)
+    @include settings.inc
+    PROPERTY_SHEET_HEADER(Mirror Cove,1)
+    TYPEENTRYINT32(Season,,0,5,0,"Local|Spring|Summer|Autumn|Winter|Cycle",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Follow the local calendar at Walden Pond or choose a season")
+    TYPEENTRYINT32(Smooth wood,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Use diffuse Phong on the sapling and its reflection")
+    TYPEENTRYINT32(Ripples,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Move the broken light on the pond")
+    TYPEENTRYINT32(Breeze,,0,100,15,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Wind in the reeds, independent of the water ripples")
+    TYPEENTRYINT32(Shore reflection,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Reflect the distant shore independently of the dial")
+    PROPERTY_SHEET_FOOTER
+    PROPERTY_SHEET_HEADER(Railway,1)
+    TYPEENTRYINT32(Train,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Run the locomotive and coaches across the far bank")
+    TYPEENTRYINT32(Crossing,,0,2,0,"On the hour|Every minute|Every 20 seconds",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Repeat the crossing for review without changing the clock")
+    TYPEENTRYINT32(Smoke,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Trail a rising plume from the stack")
+    TYPEENTRYINT32(Steam,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Release short white jets at the cylinders")
+    TYPEENTRYINT32(Train reflection,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Mirror the moving train in open water")
+    PROPERTY_SHEET_FOOTER
+    PROPERTY_SHEET_HEADER(On the hour,1)
+    TYPEENTRYINT32(Parade,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Play the hour performance including the train")
+    TYPEENTRYINT32(Loon dive,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"A swimming loon dives on open water")
+    TYPEENTRYINT32(Hourly waves,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Count the hour across water or ice")
+    TYPEENTRYINT32(Marker flashes,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Light the twelve cuts together when each wave arrives")
+    PROPERTY_SHEET_FOOTER
+    PROPERTY_SHEET_HEADER(Atmosphere,1)
+    TYPEENTRYINT32(Year length,,0,3,0,"5 minutes|15 minutes|30 minutes|60 minutes",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Duration of a full seasonal cycle")
+    TYPEENTRYINT32(Year position,,0,100,0,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Zero follows time. 1 to 100 holds the cycle from March to February")
+    TYPEENTRYINT32(Daylight loop,,0,4,0,"Off|5 minutes|15 minutes|30 minutes|60 minutes",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Cycle daylight while Time of day is Local")
+    TYPEENTRYINT32(Weather,,0,5,0,"Calm|Changing|Mist|Rain|Snow|Overcast",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Choose local scenery effects")
+    TYPEENTRYINT32(Mist,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Mist above the far bank")
+    TYPEENTRYINT32(Precipitation,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Show falling rain or snow")
+    TYPEENTRYINT32(Impact rings,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Rain on open water")
+    TYPEENTRYINT32(Cloud shading,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Darken the scene under clouds")
+    TYPEENTRYINT32(Ice coverage,,0,100,0,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Percent frozen when manual ice is enabled")
+    TYPEENTRYINT32(Manual ice,,0,1,0,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Override seasonal coverage")
+    TYPEENTRYINT32(Ice transition,,0,2,1,"Abrupt|Patches|Continuous",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Style of the advancing edge")
+    TYPEENTRYINT32(Dial protection,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Keep precipitation away from the hands")
+    PROPERTY_SHEET_FOOTER
+    @include planar_reflection.inc
+    @include watercolor.inc
+    @include clocktime.inc
+    @include global_settings.inc
+TYPEFOOTER

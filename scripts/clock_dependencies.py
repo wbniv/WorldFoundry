@@ -26,6 +26,7 @@ ENTRYPOINTS = {
     "faery_garden": ("generate.py", "about.py", "materials.py"),
     "gnome_cuckoo_village": ("generate.py", "about.py"),
     "walden_ducks": ("generate.py", "about.py"),
+    "walden_pond": ("generate.py", "maps.py", "railway.py", "performance.py", "atmosphere.py"),
     "midnight_painters": ("generate.py", "about.py"),
     "mondriaan_cuckoo_village": ("generate.py", "about.py"),
     "train_loops": ("generate.py", "about.py"),
@@ -33,6 +34,7 @@ ENTRYPOINTS = {
 ASSET_EXTENSIONS = {".png", ".jpg", ".jpeg", ".ttf", ".otf", ".fth", ".json", ".csv", ".blend"}
 EXTERNAL = {"PIL", "addon_utils", "bmesh", "bpy", "bpy_extras", "mathutils", "numpy", "wf_blender", "wf_core"}
 SHARED = {"model_colors": "wflevels/clock_common/model_colors.py",
+          "planar_reflection": "wflevels/planar_reflection.py",
           "moon_phase": "wflevels/clock_common/moon_phase.py",
           "moon_geometry": "wflevels/clock_common/moon_geometry.py",
           "moon_forth": "wflevels/clock_common/moon_forth.py",

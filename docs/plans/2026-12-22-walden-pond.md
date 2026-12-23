@@ -1,6 +1,8 @@
 # Walden Pond
 
-**Clock village · Concord, Massachusetts · 1845–47 · Mirror Cove selected · Renderer review follows the merge**
+**Clock village · Concord, Massachusetts · 1845–47 · Mirror Cove selected · Renderer choices and object catalogue · 22 December 2026**
+
+[Next implementation plan · A year in Mirror Cove](2026-12-23-walden-pond.md) · [Scrub the seasonal cycle](2026-12-23-walden-pond/year.html)
 
 [Compare all three clocks and scrub the time](2026-12-22-walden-pond/dials.html) · [Search 211 museum records](2026-12-22-walden-pond/catalogue.html) · [Art briefs](2026-12-22-walden-pond/brief.txt)
 
@@ -16,8 +18,8 @@ A loon dives. For a few seconds the only sign of it is a ring spreading through 
 
 **The water supplies half the clock.** [Bamboo Tipper Pond](2026-11-24-bamboo-tipper-pond.md) already has twelve stones and a floating lantern. Here a bowed sapling rises from the shallows. Seven pale cuts run from IX over XII to III. Five reflected interior marks complete the twelve. The two ends sit exactly on the water.
 
-1. **Arch** · Try a 2.4 m span at 9 m optical depth with a low, level camera. The above-water half has a rough underside and clean marks. Render a mirrored copy clipped to the pond for the lower arc, even with full scenery reflections disabled.
-2. **Hands** · Keep the arch and both hands out of the general reflection pass. Draw each hand once at its true angle. Above water it looks like a dry reed. Below the waterline draw a darker reed silhouette in the water material, with a thin warm edge. The lower hands are a deliberate optical illusion. Mirroring the upper hands would produce false readings.
+1. **Arch** · The desktop study uses a 2.4 m span and an eye 3.35 m back and 0.65 m high. The original 9 m trial made the dial too small at this field of view. The sapling follows one smooth semicircle. Its typical diameter is 8.2 cm, down from 16.8 cm. Fine bark grain carries the surface detail. Render a mirrored copy clipped to the pond for the lower arc, even with full scenery reflections disabled.
+2. **Bird wings** · Follow the painting’s edge-on silhouettes. Both wings sweep gently through the wrist and taper to a single point. Read the hour at the short tip and the minutes at the long tip. Draw the hour wing in front and exclude both from the reflected scene.
 3. **The hour** · The loon dives just outside the ring. One ripple per hour travels out from the pivot. Each arrival briefly lights the incisions. The hands and tick positions stay stable. The train appears through a gap to the right. Reject a composition in which smoke crosses the hub.
 4. **Winter** · The lower arc becomes a trapped line of air bubbles under clear ice, with five frosted incisions. Keep the separate hand layer and replace the surface wave with a short sweep of grazing light.
 5. **Failure test** · At 3:15 the long hand lies exactly along the waterline. At 6:00 the hands point in opposite directions. At 7:35 both occupy the water. At 11:55 they nearly coincide. Test each in glare, darkness and ice. Use a dark keyline with a pale edge, preserve the centre pivot and reject any extra reflected pointers.
@@ -211,7 +213,7 @@ Hold the camera before every solo. Separate the dial, performers and train in de
 
 [Interactive dial comparison](2026-12-22-walden-pond/dials.html) · The paintings hold a fixed pose. Scrub one twelve-hour cycle across all three vector studies. Use the season selector to inspect substitutes for snow and ice.
 
-Use the device’s local clock. Place the seven upper cuts at 30° intervals and reflect only the five interior marks. Keep the two reed hands independent of the reflection. Discard all lettering in the paintings. Drive the minute and hour hands continuously at 6° per minute and 30° per hour, including partial units. The sky, chimney and window distinguish AM and PM. Use a thin rim highlight and keep glare off the dial.
+Use the device’s local clock. Place the seven upper cuts at 30° intervals and reflect only the five interior marks. Keep the two wing hands independent of the reflection. Discard all lettering in the paintings. Drive the minute and hour hands continuously at 6° per minute and 30° per hour, including partial units. The sky, chimney and window distinguish AM and PM. Use a thin rim highlight and keep glare off the dial.
 
 Derive poses from the current wall sample. At noon and midnight show twelve calls. Entering at +10 s gives the current phase, with no backlog. Recompute on resume, clock correction, timezone or daylight-saving change. Test 11:55, 12:00, 12:30, 23:59 and second boundaries on either side of a call.
 
@@ -252,19 +254,93 @@ For a four-minute loop choose a few quiet encounters and leave stretches without
 
 **Freeze and thaw.** Use a single coverage value per surface point, with a shore-biased pattern so the edge advances in patches. Blend the moving reflection into the stationary bubble pattern with complementary weights. Keep the hand angles and the pivot independent of coverage. Test the transition in both directions and on a cold start at half coverage. Choose the jay and ice cues if the dive lane is blocked. An automatic season change must not strand a skiff on ice.
 
-### Renderer proposal · Air and reflected light
+### Desktop prototype · Compare the clock
 
-**Wait for Will’s renderer merge.** After the merge, inventory the available camera styles, water and ice materials, reflection targets, shader registry and backend fallbacks. Capture the same cove with the merged features alone. Reuse what works and propose only the missing capabilities for separate engine approval. The names below describe experiments. No FOURCC is reserved and no new renderer is assumed.
+Switch between **Concept painting** and **10:10** to compare the wing profiles. The stills are World Foundry desktop GL captures at 960 × 540. The material comparisons use 10:08. The six hand studies hide the train to isolate the wing silhouettes.
 
-| Provisional identifier | Effect to evaluate after the merge | First comparison |
+![Mirror Cove at 10:10 with diffuse Phong](2026-12-22-walden-pond/desktop/1010.png)
+
+[Concept painting](2026-12-22-walden-pond/mirror.jpg) · [10:10](2026-12-22-walden-pond/desktop/1010.png) · [Flat](2026-12-22-walden-pond/desktop/flat.png) · [Phong](2026-12-22-walden-pond/desktop/phong.png) · [Wash 25%](2026-12-22-walden-pond/desktop/wash25.png) · [Wash 100%](2026-12-22-walden-pond/desktop/wash100.png) · [Shore off](2026-12-22-walden-pond/desktop/no-shore.png) · [Glints off](2026-12-22-walden-pond/desktop/calm.png) · [03:15](2026-12-22-walden-pond/desktop/0315.png) · [06:00](2026-12-22-walden-pond/desktop/0600.png) · [07:35](2026-12-22-walden-pond/desktop/0735.png) · [11:55](2026-12-22-walden-pond/desktop/1155.png) · [12:00](2026-12-22-walden-pond/desktop/1200.png)
+
+**Reading the wings** · The wings meet at the shoulders of a small loon. Its pale breast and turned bill stay still while the hands turn. A warm glint traces the leading edge of each dark wing. The hour wing is 68 cm long and 4.9 cm thick at the root. The minute wing is 101.5 cm long and 3.8 cm thick at the root. Both taper to a fine point. At noon their opposite bends keep the shorter silhouette visible.
+
+**What to compare** · Start on Flat, switch to Phong and follow the light along the crown. Compare Flat against Wash 25% to isolate the pigment. Granulation is 30%, Edge pigment 20%, Paper tooth zero. Those are trial values. Reset uses the shared defaults. Toggle Shore off and watch the far treeline disappear from the water while all five lower cuts remain. The last five views test the hands against the same sunset.
+
+**Scope** · The [playable study](../../wflevels/walden_pond/README.md) has a fixed eye, a working local clock, layered woodland silhouettes, sunset sky and animated lake glints. The [verification script](../../wflevels/walden_pond/verify.py) relaunches the same build with recorded settings. These images assess legibility and material response. They give no evidence of device performance. The remaining performers, moving views and live planar reflections are future work.
+
+### Six o’clock through the seasons
+
+[Watch the six o’clock show](2026-12-22-walden-pond/desktop/six-oclock.mp4) · [Dive](2026-12-22-walden-pond/desktop/dive.png) · [First ring](2026-12-22-walden-pond/desktop/wave.png) · [Sixth flash](2026-12-22-walden-pond/desktop/sixth.png) · [Resurfacing](2026-12-22-walden-pond/desktop/return.png)
+
+The fixed bird anchors the clock. A second loon dives to its right, leaving a small wake. Count the six larger rings that follow from the pivot. Each one lights all twelve markers together. Turn off **Hourly waves** to count the flashes alone or **Marker flashes** to count just the rings. **Loon dive** controls the swimming bird. **Parade** switches off the entire performance including the railway.
+
+![Spring thaw](2026-12-22-walden-pond/desktop/spring.png) ![Summer canopy](2026-12-22-walden-pond/desktop/summer.png)
+
+![Autumn leaves](2026-12-22-walden-pond/desktop/autumn.png) ![Winter ice](2026-12-22-walden-pond/desktop/winter.png)
+
+**Season** defaults to Local. The four views above show the same instant on the first day of March, June, September and December. Choose any season manually without changing the clock. Winter replaces open water with ice, suppresses diving and moving reflections, and carries the count across the ice in light. Gradual freeze and thaw, the winter jay and the other performers remain planned.
+
+### Railway crossing
+
+[Play the silent desktop recording](2026-12-22-walden-pond/desktop/crossing.mp4) · [First wisp](2026-12-22-walden-pond/desktop/approach.png) · [Locomotive](2026-12-22-walden-pond/desktop/crossing.png) · [Coaches](2026-12-22-walden-pond/desktop/coaches.png)
+
+The first wisp rises behind the pines two seconds before the hour. Watch the coupling rod follow the two driving wheels, then look for the window lights crossing the sun’s reflection. The second coach clears the opening by 16 seconds past. The locomotive is a period-inspired model awaiting historical review.
+
+**Try it live** · Under Railway, switch Crossing from On the hour to Every 20 seconds. The hands keep ordinary time. Toggle Smoke for the stack, Steam for the cylinder jets or Train reflection for the moving silhouettes. Shore reflection controls the entire reflected landscape. The dial stays intact with both reflections off.
+
+**How the plume works** · The [level generator](../../wflevels/walden_pond/maps.py) cuts four nested shapes from one cloud of noise and stores them in the alpha channel of a shared texture. At the edges only one translucent layer catches the light. At the centre all four overlap. Each puff grows and fades as it rises. Smoke and steam stay out of the reflected scene.
+
+### Renderer proposal · Mirror Cove
+
+**Paint the distance, keep the time sharp.** Start with Standard, continuous diffuse Phong on curved wood and stone, a switchable Watercolor trial on wood and ordinary distance fog. Let the grain in the sapling texture follow its bend. At dusk the brightest uninterrupted stroke should be the wing’s leading edge. Break up the gold on the water to its right.
+
+![Mirror Cove at dusk, showing the arch in front of the distant shore and the loon to the right](2026-12-22-walden-pond/mirror.jpg)
+
+| Look here | First build | What to judge in motion |
 |---|---|---|
-| `AERI` | Camera-controlled aerial perspective. Reduce contrast with distance and height above the pond toward the current sky colour. | Match near bark and far-bank softness. Look for banding, canopy halos and washed-out hands. |
-| `POND` | Mirrored scenery, wind-driven distortion, wakes, rain and subtle refraction. | Compare a painted shore, a simplified reflected shore and reflected moving objects during a camera turn. |
-| `FROZ` | Clear ice, depth-separated bubbles, frost and a thaw mask. | Compare fully open, half-frozen and solid states with the same clock time and camera. Test whether the existing water material can cover both phases. |
+| Arch and near rocks | Lit textured `STND` with diffuse Phong. Export smooth corner normals across UV seams and split them at cuts. | Raking light travels around the bend without revealing facets. Compare face lighting on the same mesh. |
+| Hands, pivot and incisions | Crisp `STND` with a painted light edge. Separate `EMIS` accents for the count. | Read 7:35 in the water with bloom disabled and all scenery reflections off. |
+| Near woodland and siding | `WCOL` on broad, rigid areas. Start at 25% wash, 30% granulation, 20% edge pigment and zero paper tooth. | Preserve Durand’s root contours and individual knots. Check the same tree from both routes. |
+| Reeds, fern tips and rigid plumage | `WLIN` on rigid fine details, 28% of the wash or 7% here. Keep moving wings, fur and faces on `STND`. | Check feather markings during takeoff. Drop the wash wherever pigment slides over a bending surface. |
+| Ridge, distant pine masses and railway gap | Low-contrast painted shapes, ordinary camera fog and a few low mist strips. Start fog at 65 m and finish at 450 m. | Tune against the train crossing. Inness’s engine should emerge through haze, with a legible plume. |
+| Sky and reflected light | Prelit `STND` dome with painted cloud layers and separate celestial shapes. Tie sky, horizon and a narrow gold strip to one time sample. | Follow Church’s light from cloud opening to pond during a turn. Check the strip from the Tour route. |
+| Open pond | Opaque `STND` base, painted shore proxy and local ripple geometry. Try `WATR` on a separate near-cabin patch **only** for the lamp streak. | Switch lamp reflection off while retaining the landscape and all twelve marks. Check the patch boundary. |
+| Ice and thaw | `STND` frost, bubble arc and shore-shaped ice patches. Stage the transition with matching patch variants first. | Test five lower marks at 0, 50 and 100% coverage. A continuous per-pixel blend remains a separate experiment. |
+| Cabin at night | `EMIS` wick, pane and fireflies. One local lamp and optional bloom. Trial `LMAP` on the stationary desk alcove with independent UV2 and indirect light only. | Toggle spill, bloom and bake independently. Reject permanent orange light by day or doubled light at night. |
 
-The [shader guide](../howto/shaders.md) and [GL implementation](../../wfsource/source/gfx/glpipeline/backend_modern.cc) reviewed before the merge describe a moving light streak on `WATR`. Recheck that behaviour on the merged branch before deciding how to supply a reflected scene.
+**Camera setup.** Start with Standard until the wood trial passes. Enable Watercolor on every route and the held view. A wash of zero gives the plain comparison. Scene lighting supports Watercolor. Each material slot carries one code, so give the lit window its own faces and keep the lightmapped alcove separate from washed siding. Use a painted base colour for every effect. Verify the actual draw on each backend.
+
+**Leave out of the default.** Cel bands (`CELB`) step the soft dusk gradients. Underwater absorption and projected caustics would affect the above-water camera. Keep both at zero. Reserve `IMPA` for an isolated bark study and `SKYI` for a sky study with a slope and star map. Modern GL selects the scene program ahead of those paint programs. Check those studies with scene lighting off before considering either for production.
+
+**What the merge covers.** The [material registry](../../wftools/wf_blender/material_shaders.py), [shader guide](../howto/shaders.md), [camera controls](../../wfsource/source/oas/camera.oas) and [modern GL draw selection](../../wfsource/source/gfx/glpipeline/backend_modern.cc) support the first comparisons above. `WATR` supplies a light streak. The landscape mirror, selective full-detail reflection and shared freeze mask below remain proposals. Build the authored lower arc first. No new shader ID or engine change is assumed.
 
 ![Ray diagram of a proposed mirrored view across the pond](2026-12-22-walden-pond/reflection.svg)
+
+### Renderer integration · One hookup for every village
+
+The original Watercolor binding looked up BeechSettings by name and read four offsets from its generated C++ layout. That left other levels with a camera flag and no way to vary the wash through their own controls. Mirror Cove uses the same [shared sheet](../../wfsource/source/oas/watercolor.inc) at a different offset.
+
+| Layer | Change for this prototype | What another village reuses |
+|---|---|---|
+| Settings registration | Add [WaldenSettings](../../wfsource/source/oas/waldensettings.oas), regenerate the actor tables, OAD and header, then rebuild the desktop binary. | Include the sheet once in an existing settings holder. No style-specific actor class is required. |
+| Runtime | [Level](../../wfsource/source/game/level.cc) discovers the complete Watercolor group by key after launch overrides and on property changes. Convert percentages once per update. | Same group and four keys in any order. No Beech or Walden name check for this effect. Cameras without a matching sheet keep their authored value. |
+| Blender | Enable Watercolor on the Camera. Export two material variants from one curved surface. Use lit STND with corner normals for flat or Phong and WCOL for the wash. Keep cuts and hands Standard. | Existing material slots and normal stream. Wash zero preserves ordinary shading. At zero Wash the Smooth wood switch selects diffuse Phong. Positive Wash selects the painted pair instead. Only one pair is visible. |
+| Director | Read the smooth wood, ripple and shore switches. Compute both hands from the local time sample. | Existing actor mailboxes. No shader calculates time. |
+| Pond | Use the fixed eye to position a full-detail lower arc and independent pointer layer. Render the shore proxy separately. | This is a single-view construction. Moving viewpoints need a fresh projection or the selective reflection proposal below. |
+
+**Why two variants** · [InstanceShader](../../wfsource/source/gfx/rendobj3.hp) enables the actor’s Phong switch only on lit Standard slots with normals. The first WCOL-only test returned identical Flat and Phong frames. The prototype exports two versions per arc with matching UVs. This costs two additional resident models. It avoids drawing the same surface twice. Switching back to zero Wash restores the selected Standard treatment. The level’s Forth director handles this choice. Generic Watercolor controls do not switch meshes for other levels.
+
+**Verification** · Compare both settings layouts at zero and nonzero wash. Hold the camera and clock fixed. Check Standard markings when changing wash, turn shore reflection off without losing the dial and test hands below the waterline. Keep performance conclusions for Cast1. See the [authoring guide](../howto/shaders.md#camera-styles-and-watercolor).
+
+### Wood trial · Standard and Watercolor
+
+**Fine line is a Watercolor material setting.** It came from Under the Beech in commit `a7bd65016`. The [bird material](../../wflevels/gnome_cuckoo_village/generate.py) uses `WLIN` to hold back pigment relative to `WCOL` on the trunk. The [renderer](../../wfsource/source/gfx/renderer_backend.hp) multiplies the same wash by 0.28. At 25% that gives 7%. It draws no outlines.
+
+In the browser preview, move **Divider** across both samples. Standard is on the left of each gold line. Try 25% on oak and pine, switch to Fine line, then push Wash to 100% to see what is lost. Slide Divider to either end for a clean view.
+
+**First read** · At 25% the deep bark creases lighten while the knots in the boards stay sharp. Try the wash on cabin siding first. Keep the oak on Standard as a reference.
+
+The WebGL study in the [generated preview](2026-12-22-walden-pond/preview.py) uses the shared [Watercolor function](../../wfsource/source/gfx/watercolor.inc) and the ordinary GL colour transfer on two front-facing 1.35 × 1.2 m panels. Granulation is 30%, edge pigment 20% and paper tooth zero. The panels isolate texture response. Verify grazing edges, moving light and reflected grain on real geometry before choosing the default. Keep the dial on Standard throughout.
 
 ### Selective planar reflections
 
@@ -272,15 +348,15 @@ The [shader guide](../howto/shaders.md) and [GL implementation](../../wfsource/s
 
 ![Diagram of a low-resolution scenery view and a tightly cropped reflection composited in the main view](2026-12-22-walden-pond/selective.svg)
 
-**Proposed Blender controls** · After the merge, look for equivalents before introducing fields. A flat pond or canal supplies a plane and a visible surface mask. Coplanar patches can share a view. Put reflection participation on the object instance so two copies of a mesh can use different settings with the same geometry, textures and UVs. An optional plane link restricts a request to a particular receiver. Default to ordinary scene participation.
+**Proposed Blender controls** · These are design names for a future extension. A flat pond or canal supplies a plane and a visible surface mask. Coplanar patches can share a view. Put reflection participation on the object instance so two copies of a mesh can use different settings with the same geometry, textures and UVs. An optional plane link restricts a request to a particular receiver. Default to ordinary scene participation.
 
 | Object setting | Meaning | Mirror Cove | Another use |
 |---|---|---|---|
 | Scene | Follow the surface quality | Trees, railway and skiff | Distant canal houses |
 | Main-view detail | Preserve the object’s projected pixel density in the reflection | Sapling and seven cuts as one group | Lettering on a ferry or a bridge’s ironwork |
-| Exclude | Never create a reflected copy | Reed hands and pivot | An overlay or an already mirrored mesh |
+| Exclude | Never create a reflected copy | Wing hands and pivot | An overlay or an already mirrored mesh |
 
-**First implementation to evaluate** · For opaque, rigid objects over a flat plane, try drawing mirrored geometry directly into the visible water region at the main resolution. Reuse the mesh, transform its pose across the plane, reverse winding and clip at the surface. Respect both the main view’s water mask and visibility **from the mirrored camera**. A foreground reed can cover the water while a boat can block a reflection. Test both cases. If the merged renderer already handles these, use it.
+**First implementation to evaluate** · For opaque, rigid objects over a flat plane, try drawing mirrored geometry directly into the visible water region at the main resolution. Reuse the mesh, transform its pose across the plane, reverse winding and clip at the surface. Respect both the main view’s water mask and visibility **from the mirrored camera**. A foreground reed can cover the water while a boat can block a reflection. Test both cases.
 
 **When distortion needs an image**, use a cropped reflection target. It allows the material to sample a displaced position without paying for a full-resolution lake.
 
@@ -298,11 +374,11 @@ The [shader guide](../howto/shaders.md) and [GL implementation](../../wfsource/s
 
 1. **Scenery** · Evaluate each actor once. For a live reflection, mirror the camera across the pond plane, reverse winding and clip away submerged geometry. Omit the pond, arch, hands and recursive reflections from this pass. Start with sky and a simplified shore. Then add the train, skiff and birds. The loon’s reflection must vanish as it dives.
 2. **Dial** · Draw the physical upper arch and its inverted counterpart at main-view detail. Clip the lower copy to visible pond pixels, including shoreline and object occlusion. Share the two endpoints exactly. Keep this narrow pass independent of scenery quality. It must survive even with scenery reflections off.
-3. **Reeds** · Evaluate each pointer at its true angle once. The dry portion has a dark core and warm edge. Where it crosses the surface, change the shading to suggest refraction. Keep its axis, pivot and tip fixed. Never reflect the pointer into a second hand.
+3. **Wings** · Evaluate each wing at its true angle once. The dry portion has a dark core and warm edge. Where it crosses the surface, change the shading to suggest refraction. Keep its axis, pivot and tip fixed. Never reflect the pointer into a second hand.
 4. **Weather** · Distort reflected scenery using world-space wind and a small set of local disturbances. Add the sun path separately. Apply atmospheric colouring once. On ice blend the lower bark into a single arc of bubbles.
 5. **Readability** · Centre a soft falloff on the projected dial. Start by attenuating displacement and glare inside 0.85 dial radii and return to normal by 1.25 radii. Anchor the marks and pointer tips separately so the bark can still ripple. Inspect slow pans for a visible circular boundary. Keep the override adjustable and measure its cost.
 
-**Camera clearance.** A low viewpoint needs clear water well in front of the arch. For a level eye at height `h`, arch radius `r` and horizontal distance `d` to the pivot, the ray to the inverted crown meets the water at distance `d × h / (h + r)` from the camera. At 0.60 m eye height, 1.20 m radius and 9 m distance this is **3 m from the lens**, six metres in front of the arch. Check that the shoreline, rushes and ice edge leave that point visible throughout the hold. This is a geometric estimate. The old watch sightline test cannot verify it.
+**Camera clearance.** A low viewpoint needs clear water well in front of the arch. For a level eye at height `h`, arch radius `r` and horizontal distance `d` to the pivot, the ray to the inverted crown meets the water at distance `d × h / (h + r)` from the camera. At the prototype’s 0.65 m eye height, 1.20 m radius and 3.35 m distance this is **1.18 m from the lens**, about 2.17 m in front of the arch. Check that the shoreline, rushes and ice edge leave that point visible throughout the hold. This is a geometric estimate. The old watch sightline test cannot verify it.
 
 **Full resolution and texture detail are separate requirements.** A sharp crop cannot recover an incision already averaged into the bark texture. The map checks below apply to every reflection path.
 
@@ -330,23 +406,185 @@ After approval, verify appearance on desktop GL first, then measure on Cast1 and
 | Camera | Journey | Still / Journey / Tour |
 | Time of day | Local | Local / Dawn / Day / Dusk / Night |
 | Season | Local | Local / Spring / Summer / Autumn / Winter |
-| Parade, train, Thoreau, wildlife | Each on | Separate toggles |
+| Parade, Loon dive, Hourly waves, Marker flashes | Each on | Live in the fixed desktop study |
+| Thoreau, wildlife | Each on | Planned |
+| Train, Smoke, Steam, Train reflection | Each on | Live in the fixed desktop study |
+| Crossing | On the hour | On the hour / Every minute / Every 20 seconds |
 | Trees | 280 | 0–480, excluding the dial structure |
-| Skiff, fish rises, steam, wind, mist, fireflies | Each on | Independent and season-aware |
+| Skiff, fish rises, wind, mist, fireflies | Each on | Independent and season-aware |
 | Seasonal events | On | Candidate Jan 15–31 ice harvest and May 15–31 planting, artistic windows pending review |
 | Weather | Calm | Calm / Breeze / Rain. Keep time of day independent. |
 | Surface | Seasonal | Seasonal / Open / Freezing / Frozen / Thawing |
 | Ice coverage | Seasonal | Automatic or 0–100% for repeatable transition checks |
-| Atmosphere | Standard | Standard / Landscape |
+| Distance fog, smooth rigid surfaces | Each on | Independent toggles for fog and face lighting versus diffuse Phong |
+| Watercolor | 0 / 70 / 60 / 45% | Wash, granulation, edge pigment and paper tooth, each 0–100% |
+| Lamp spill, lamp streak, bloom, baked indirect light | On / Off / On / Off | Separate switches. The streak needs scene lighting and open water. The bake needs UV2. |
 | Reflection quality | Off for baseline | Off / Low / Medium / High / Ultra. Choose the shipping default from device results. |
-| Detail path · comparison builds | Authored proxy | Proxy / Scene only / Direct geometry / Cropped view, subject to merged capabilities |
-| Reflect moving objects | On | Compare shore only and full scene at the same live resolution |
+| Detail path · comparison builds | Authored proxy | Proxy / Scene only / Direct geometry / Cropped view, last three require a live reflection implementation |
+| Reflect moving objects | On when live | Compare shore only and full scene at the same live resolution |
 | Dial protection | On | Off / On. Compare glare and ripple attenuation with identical weather. |
-| Wind ripples, rain rings, wakes, sun path, lamp glow, hourly waves | Each on | Independent controls, subject to weather and ice state |
-
+| Wind ripples, rain rings, wakes, sun path, hourly waves | Each on | Independent controls, subject to weather and ice state |
 | Sound | Off | Off / Original or licensed calls and distant whistle |
 
 Use the level schema as the source of defaults for direct builds, Blender, Android, phone controls and reset. Check each dependency live. With wildlife off, let the central pivot catch a small light pulse on the count. With zero trees the dial remains. With the parade off the hands and quiet ambient cycle continue. Include an About sheet with the village name, build version, thumbnail, painting credits and the historical interpretation.
+
+## Object catalogue
+
+**107 planned entries across eight groups.** Read these as production requirements. A row can be a mesh, a material slot, a repeated kit, an effect or a control. Counts describe placements or pools. The cooked mesh count, triangle totals and texture bytes will come from export. The model budgets below cover whole kits.
+
+**Reading the mirror column** · Detail supplies the independent clock image. Scene identifies candidates for the optional live view. Exclude means the mirror camera skips the entry. The authored proxy already supplies the lower arc. When live detail takes over, hide the proxy. In the baseline only painted water and the dedicated dial are needed.
+
+**Population rules** · Count the home oak and its branches together as one tree. Allocate the remaining tree budget across species and clumps, counting each represented tree. At zero remove woodland trees and their attached actions, leaving the sapling and timekeeping intact. Hide the entire cabin assembly through chimney smoke with Houses at zero. Keep the outdoor field and tools available. Props follow their owner. Reuse rigid meshes and UVs across placements with independent transforms.
+
+**Material key** · Standard means `STND`. Phong means a lit Standard mesh with smooth normals. The named surface after each code identifies its texture family. Use the renderer table for controls and fallback.
+
+
+### Dial
+
+| Object | Quantity | Material | Motion or reuse | Mirror |
+|---|---|---|---|---|
+| Bent sapling | 1 | Phong · bent grain | Fixed at two feet | Detail |
+| Incision bevel | 7 + 5 | Standard · pale wood | One mesh at twelve angles, share endpoints | Detail |
+| Lower arch proxy | 1 | Standard · dark grain | Reuse arch shape inverted, retire on ice | Exclude |
+| Pivot | 1 | Standard · loon with pale breast | Fixed shoulder joint with a short broken reflection | Exclude |
+| Hour wing | 1 | Standard · dark umber | Short, edge-on, in front at crossings | Exclude |
+| Minute wing | 1 | Standard · charcoal | Long, edge-on, behind the hour wing | Exclude |
+| Count glint | 12 + hub | EMIS · pale sliver | Pulse together, hub alone without wildlife | Exclude |
+| Bubble arc | 1 | Standard · trapped air | Frozen substitute for lower arch | Exclude |
+| Frosted cut | 5 | Standard · frost | Reuse bevel at lower angles | Exclude |
+| Ice sweep | 1 | Standard · silver | Timed count on ice | Exclude |
+
+### Pond and bank
+
+| Object | Quantity | Material | Motion or reuse | Mirror |
+|---|---|---|---|---|
+| Open surface | 1 | Standard · ripples | Opaque receiver, local motion | Exclude |
+| Shore reflection proxy | 1 set | Standard · inverted woods | Low preset, follow shoreline | Exclude |
+| Lamp streak patch | 0–1 | WATR · pond | Replace matching water patch for trial | Exclude |
+| Sun and moon path | 1 | Standard · broken gold or silver | Shared strip tracks sky | Exclude |
+| Pond bed | 1 | Standard · sand | Exposed shallows only along open bank | Exclude |
+| Pebble patch | Repeated | Standard · gravel | Rotate patches along waterline | Exclude |
+| Bank boulder | Repeated | Phong · granite | Shared shapes, varied scale | Scene |
+| Shore slope | 1 strip | Standard · soil | Land meets water exactly | Scene |
+| Ice sheet | 1 set | Standard · clear ice | Coverage patches replace water | Exclude |
+| Frost margin | Repeated | Standard · frost | Shore-first advance | Exclude |
+| Snow cover | 1 set | Standard · snow | Clear dial window, roof follows house | Scene |
+| Trapped leaf | Repeated | Standard · leaf | Reuse drifting leaf, fixed pose | Exclude |
+| Hour ring | Pooled | Standard · pale crest | Launch by wall time, separate from rain | Exclude |
+| Wind ripple | Pooled | Standard · wave | Short strokes, quiet near hub | Exclude |
+| Rain impact | Pooled | Standard · ring | Small instance of ring profile | Exclude |
+| Branch drip | Pooled | Standard · drop | Fall to impact point | Exclude |
+| Fish rise | Pooled | Standard · ring | Reuse impact at wider scale | Exclude |
+| Loon wake | 1 | Standard · foam | Follow immersion, stop below surface | Exclude |
+| Hull wake | 1 | Standard · foam | Length follows skiff speed | Exclude |
+| Oar splash | 2 | Standard · foam | Blade contact only | Exclude |
+
+### Sky and air
+
+| Object | Quantity | Material | Motion or reuse | Mirror |
+|---|---|---|---|---|
+| Sky dome | 1 | Standard · prelit sky | Time palette, follow camera position | Scene |
+| Cloud layer | Few | Standard · clouds | Slow wind drift | Scene |
+| Sun disc | 1 | Standard · amber | Day arc | Scene |
+| Moon disc | 1 | Standard · ivory | Night arc | Scene |
+| Star field | 1 batch | Standard · pinpoints | Night fade | Scene |
+| Far ridge | 1 belt | Standard · muted hills | Fog silhouette | Scene |
+| Mist ribbon | Few | Standard · haze | Lift behind arch | Exclude |
+| Rain streaks | 1 pool | Standard · drops | Weather and wind | Exclude |
+| Snow streaks | 1 pool | Standard · flakes | Winter drift | Exclude |
+| Firefly | Pooled | EMIS · gold | Dusk pulses in reeds | Exclude |
+
+### Woodland
+
+| Object | Quantity | Material | Motion or reuse | Mirror |
+|---|---|---|---|---|
+| Home oak trunk | 1 | WCOL · oak | Fixed frame at cove | Scene |
+| Root buttress | Few | WCOL · moss | Fit bank slope | Scene |
+| Fork and perch | 2+ | WCOL · branch | Squirrel, jay and fishing bird anchors | Scene |
+| Pine | Tree pool | WCOL · pine | Shared trunk and crown | Scene |
+| Oak | Tree pool | WCOL · oak | Seasonal variants | Scene |
+| Birch | Tree pool | WCOL · birch | Pale accents | Scene |
+| Distant grove | Tree pool | Standard · pine mass | Cluster mesh leaves rail gap | Scene |
+| Leaf cluster | Repeated | Standard · seasonal leaves | Wind at tips, bare winter variant | Scene |
+| Bud spray | Repeated | WLIN · buds | Spring branches | Scene |
+| Grass tuft | Repeated | Standard · grass | Wind patches | Scene |
+| Fern | Repeated | WLIN · frond | Rigid bank clusters | Scene |
+| Rush clump | Repeated | WLIN · reeds | Frame loon lane | Scene |
+| Drifting leaf | Pooled | Standard · copper | Avoid pivot, ride wake | Exclude |
+
+### House and field
+
+| Object | Quantity | Material | Motion or reuse | Mirror |
+|---|---|---|---|---|
+| Cabin shell | 0–1 | WCOL · pine boards | House master | Scene |
+| Roof | 1 | WCOL · shingles | Winter snow cap | Scene |
+| Chimney | 1 | Standard · brick | Smoke socket | Scene |
+| Door | 1 | WCOL · planks | Hinge at jamb | Scene |
+| Window frame | 1 set | Standard · trim | Fixed to opening | Scene |
+| Window pane | 1 set | EMIS · glass | Dusk fade | Scene |
+| Stove | 1 | Standard · iron | Fixed inside | Exclude |
+| Desk alcove | 1 | Standard or LMAP · boards | UV2 trial on fixed wall | Exclude |
+| Desk | 1 | WCOL · timber | Writing anchor | Exclude |
+| Chair | 1 | Standard · timber | Seated pose contact | Exclude |
+| Journal | 1 | Standard · paper | Writing and reading prop | Exclude |
+| Pencil | 1 | Standard · wood | Hand socket | Exclude |
+| Candle | 1 | Standard · wax | Desk light anchor | Exclude |
+| Wick | 1 | EMIS · flame | Small pulse | Exclude |
+| Chimney smoke | 1 pool | Standard · smoke | Drift with wind | Exclude |
+| Log | Repeated | WCOL · cut timber | Shared woodpile and carried bundle | Scene |
+| Bean row | Repeated | Standard · furrow | Field stays with house off | Scene |
+| Bean plant | Repeated | Standard · leaves | Planting and growth | Scene |
+| Hoe | 1 | Standard · iron and ash | Hand socket during field work | Scene |
+| Rake | 1 | Standard · ash | Autumn gathering | Scene |
+
+### Cast and boats
+
+| Object | Quantity | Material | Motion or reuse | Mirror |
+|---|---|---|---|---|
+| Thoreau | 1 | Standard · cloth | One POSE rig for desk, field, rowing and carrying | Scene |
+| Skiff | 1 | Phong · planks | Moor, row, coast, beach before freeze | Scene |
+| Oar | 2 | Standard · ash | Shared mesh, opposed pivots | Scene |
+| Mooring post | 1 | WCOL · timber | Docking anchor | Scene |
+| Loon | 1 | Standard · feathers | POSE dive, suppress submerged copy | Scene |
+| Winter jay | 1 | Standard · feathers | POSE landing and call | Scene |
+| Fishing bird | 1 | Standard · feathers | POSE skim or perch | Scene |
+| Perch plumage | Shared slot | WLIN · feathers | Rigid feather accents only | Scene |
+| Red squirrel | 1 | Standard · fur | POSE trunk run and return | Scene |
+| Deer | 1 | Standard · coat | POSE step and drink | Scene |
+| Goose | Flock | Standard · feathers | Shared flight cycle with phase offsets | Scene |
+| Ice cutter | Small crew | Standard · work clothes | Shared worker rig, stagger strokes | Exclude |
+| Ice saw | Per cutter | Standard · steel | Hand socket | Exclude |
+| Cut ice block | Repeated | Standard · ice | Lift and stack | Exclude |
+
+### Railway
+
+| Object | Quantity | Material | Motion or reuse | Mirror |
+|---|---|---|---|---|
+| Embankment | 1 strip | Standard · ballast | West bank | Scene |
+| Rail section | Repeated | Standard · iron | Two parallel runs | Scene |
+| Sleeper | Repeated | Standard · timber | Shared track module | Scene |
+| Locomotive | 1 | Phong · boiler and iron | Follow crossing path | Scene |
+| Driving wheel | Repeated | Standard · iron | Rotate from travel distance | Scene |
+| Connecting rod | Paired | Standard · steel | Follow wheel crank | Scene |
+| Tender | 1 | Standard · timber and iron | Follow engine | Scene |
+| Coach | Repeated | Standard · carriage | Shared body, fixed spacing | Scene |
+| Stack smoke | 30 | Standard · layered alpha masks | Rise, trail and dissipate | Exclude |
+| Cylinder steam | 5 | Standard · same masks | Two pulses per wheel revolution | Exclude |
+
+### Controls
+
+| Object | Quantity | Material | Motion or reuse | Mirror |
+|---|---|---|---|---|
+| Wall clock and director | 1 | Logic | Hands, cues, resume and season | Exclude |
+| Settings | 1 | Logic | Live schema and reset | Exclude |
+| Camera rig | 1 | Logic | Still, Journey, Tour and show hold | Exclude |
+| Sun and sky fill | 1 rig | Light | Time palette and direction | Exclude |
+| Desk lamp | 0–1 | Light | House-dependent local spill | Exclude |
+| Pond plane and mask | 1 | Guide | Surface registration and ice coverage | Exclude |
+| Planting zones | 1 set | Guide | Tree budget, railway gap and dial clearance | Exclude |
+| Actor routes and sockets | 1 set | Guide | Flight, dive, rail, rowing and foot contacts | Exclude |
+| Loon and jay calls | 2 cues | Audio | Seasonal alternative, sound switch | Exclude |
+| Train whistle | 1 cue | Audio | Crossing, sound switch | Exclude |
 
 ## Models and texture maps
 
@@ -356,7 +594,7 @@ Use the level schema as the source of defaults for direct builds, Blender, Andro
 
 | Model or kit | Estimated triangles per item | Planned texture area |
 |---|---:|---|
-| Sapling arch, waterline pivot and two reed hands | 800–2,400 | Driftwood, pale cuts and reflected marks |
+| Sapling arch, waterline pivot and two wing hands | 800–2,400 | Driftwood, pale cuts and reflected marks |
 | Oak trunk, branch fork, roots | 2,400 | Bark and moss |
 | Pine, oak, birch and distant tree clumps | 36–320 | Shared leaf groups and bark |
 | Cabin shell, roof, chimney, door, window, stove | 1,600 | Pine, shingles, brick and glass |
@@ -370,13 +608,13 @@ Use the level schema as the source of defaults for direct builds, Blender, Andro
 
 ### Texture approval before scenery production
 
-**First deliverable after the design review** · A textured section of sapling, one cut, a reed tip and a patch of pond. Inspect the dry object and its reflection side by side at the held distance, close approach and farthest readable angle. Use identical art across reflection modes. Capture colour alone, the lit object and the final water composite. Decide which detail actually survives before painting the rest of the kit.
+**First deliverable after the design review** · A textured section of sapling, one cut, a primary feather and a patch of pond. Inspect the dry object and its reflection side by side at the held distance, close approach and farthest readable angle. Use identical art across reflection modes. Capture colour alone, the lit object and the final water composite. Decide which detail actually survives before painting the rest of the kit.
 
 | Texture source | First trial allocation | Authoring and rejection criteria |
 |---|---|---|
 | Bent sapling | 2048 × 256 strip, compare 1024 × 256 | Run grain along the bend. Put the UV seam behind the arch and retain the underside. Reject mirrored knots, baked sunshine and visible repeats. |
 | Seven incisions | Small shared pale wood patch and separate bevel geometry | Keep narrow marks independent of bark mip levels. Use the same geometry and UVs in the reflected pass. The 3 and 9 endpoints must never double. |
-| Reed hands | Shared 512 × 64 fibre strip | Align fibres along the hand. Use geometry for the contrasting edge and tip. Check both hands when nearly coincident. |
+| Wing hands | Two 256 × 64 feather maps | Keep the feather shafts close in value and use a fine warm glint on the leading edge. Taper to one dark primary. Inspect both wings at noon. |
 | Pond | 512² tile for broad ripples and a second 256² fine slope tile if useful | Linear data for slopes. World-space coordinates keep patterns fixed during pans. Reject baked landscape highlights, repetitive checker patterns and shoreline seams. |
 | Ice | 512² bubble and frost mask trial | Use separate mask channels for coverage and fine frost if supported. Anchor the five marker shapes independently. Test partial thaw against moving water. |
 | Woodland and shore | Repeatable bark, leaf clusters, ground and pebbles | Match Durand’s near detail and Inness’s distant masses. Inspect leaf coverage, silhouette shimmer, colour bleed and mirrored shoreline alignment. |
@@ -433,7 +671,7 @@ Each row ends with a review. Estimates are planning ranges in agent runs. Indepe
 | 2 · Clock | Hands, counts, resume, jumps and timed holds. Compare VM with reference | Dial at 1080p and closest approach | T3 · 1–2 timing runs |
 | 3 · Cast | Signed rig tests, flight, wake and winter substitutions. Review at noon | Busy show against empty stage | T3 · 2–4 animation runs |
 | 4 · World | Forest, cabin, track, texture provenance and PERM inspection | Texture memory and minification | T3 · 2–4 asset runs |
-| 5 · Rendering | Audit the merged renderer, then test any approved additions independently | FPS and memory across five presets | T4 · 3–5 cross-platform runs |
+| 5 · Rendering | Compare Standard, Phong, wash, fog and cabin effects individually. Gate live reflections separately | FPS and memory for each supported preset | T4 · 3–5 cross-platform runs |
 | 6 · Controls | Form, reset, About, season transitions and dependency tests | Maximum-density changes without restart | T2 · 1–2 integration runs |
 | 7 · Release | Review sustained playback, attribution, rotation and cultural accuracy | Warm and cold launch, full loop and soak | T3 · 2–3 verification runs |
 
@@ -455,6 +693,6 @@ Each row ends with a review. Estimates are planning ranges in agent runs. Indepe
 
 **Framing test** · A 2.4 m circle at 9 m optical depth with a 36° vertical field of view would occupy about 41% of frame height head-on. Test the lower arc from the actual camera height, including perspective distortion and glare. Keep the waterline pivot aligned with the ends of the arch.
 
-**First technical decision after the merge** · Compare painted water with a mirrored shore before committing to all moving reflections. If the shore alone gives the painting its depth, spend the remaining budget on convincing bird motion and quiet woodland activity.
+**First reflection decision** · Compare painted water with a mirrored shore before committing to all moving reflections. If the shore alone gives the painting its depth, spend the remaining budget on convincing bird motion and quiet woodland activity.
 
 This is a design proposal. Historical review is unassigned. New engine work, level implementation and device profiling remain pending.

@@ -97,6 +97,7 @@ int collisionTable[] =
         	0,	// FaerySettings
         	0,	// BeechSettings
         	0,	// WaldenDucksSettings
+        	0,	// WaldenSettings
 	
 };
 

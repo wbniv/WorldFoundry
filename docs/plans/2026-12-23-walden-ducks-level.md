@@ -6,9 +6,7 @@
 
 Will, 2026‑12‑23: "add the ducks and black ducklings. give them schedules and movements. write plan to docs/plans and open in browser. implement. deploy. commit. push."
 
-Today the four ducks exist as rigged models, proved in the desktop engine but in no level. There is no duckling model. And the [Walden Pond clock](2026-12-22-walden-pond.md) they were studied for is still a design: `wflevels/walden_pond/` does not exist, and another session has its plan open.
-
-So there is no level to add them to. This plan builds one.
+The [Walden Pond clock](2026-12-22-walden-pond.md) was already implemented in the separate `walden-mirror-cove` worktree. Walden Ducks keeps its own chooser entry for the close-up tour and daily schedules. Both levels can use the same rigged birds.
 
 ## Decisions I have made for you
 

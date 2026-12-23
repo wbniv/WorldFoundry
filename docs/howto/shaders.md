@@ -313,7 +313,12 @@ In [Under the Beech](../../wflevels/gnome_cuckoo_village/generate.py), choose **
 1. Enable **Watercolor** on the [Camera actor](../../wfsource/source/oas/camera.oas). A camera without this field starts in Standard. An enabled camera uses full wash unless a live setting overrides it.
 2. In Blender select **Material Properties → World Foundry Shader**. Choose **Watercolor wash** or **Watercolor fine line**. Keep **Standard** on the dial, **Emission** on the wick and a single sky treatment. Each slot has one code. The same material can use a solid colour or a texture. No companion map is required.
 3. Rebuild the level with the updated Textile tool. The exporter stores empty `WCOL` and `WLIN` chunks in slot order. The renderer carries this choice with the draw through both mesh paths.
-4. For adjustable controls, include [watercolor.inc](../../wfsource/source/oas/watercolor.inc) in the level settings. Register the layout at load and on edits as [Level does for BeechSettings](../../wfsource/source/game/level.cc). The defaults below apply to Under the Beech.
+4. Include [watercolor.inc](../../wfsource/source/oas/watercolor.inc) once in the level’s settings holder, before `@include global_settings.inc`. Regenerate the OAD and headers, rebuild the level and refresh phone capabilities when shipping a menu. Keep one holder per level. See [Walden](../../wfsource/source/oas/waldensettings.oas) and [Beech](../../wfsource/source/oas/beechsettings.oas) for two different layouts.
+5. [Level](../../wfsource/source/game/level.cc) reads the **Watercolor** group by field key after launch overrides and on live edits. No per-level Watercolor binding or offsets are needed. Use the four shared integer sliders together. Incomplete or duplicate fields in the sheet leave the camera unchanged. With no sheet the camera keeps its authored strength. Setting Wash to zero is the explicit Standard comparison.
+
+**Comparing Phong and Watercolor** · The [instance binding](../../wfsource/source/gfx/rendobj3.hp) applies the actor’s Phong switch to lit Standard slots with normals. A WCOL slot at zero Wash still carries WCOL. For all three treatments, [Mirror Cove](../../wflevels/walden_pond/generate.py) builds matching Standard and painted variants from one surface. Its director selects the Standard pair at zero Wash, then replaces it with the painted pair above zero. Only one pair is visible. Budget both models in memory. If you only need Flat and Watercolor, keep one painted slot.
+
+**Verify the material** · Freeze the camera, light and clock. Compare 0, 25 and 100% Wash. Try 30% Granulation, 20% Edge pigment and zero Paper tooth to isolate grain. Check that bark changes and the Standard dial stays identical. Fine line scales that same wash by 0.28, so the middle sample is 7%. Check a live edit, reset and re-entry. If everything looks identical, check the running binary, Camera flag, exported slot and effective wash in that order.
 
 | Live setting | Default | What to check |
 |---|---:|---|
@@ -398,3 +403,38 @@ cargo test --offline --manifest-path wftools/textile-rs/Cargo.toml pack_lightmap
 | The relief looks inverted | Inspect V orientation after export, mirrored UVs and the slope sign with a known ridge. |
 | Moving light stands still | A frozen clock uses `@0`. Use `@1` and enable **Sweep light** in Midnight Painters. |
 | Good on desktop, absent elsewhere | Check the active backend and feature support. Desktop captures establish no TV performance result. |
+
+## Planar reflections
+
+Use this pass for opaque scenery mirrored across one plane in the current room. A pond, a polished floor and a vertical mirror can share it. The separate WATR material produces a light streak. The planar pass renders the selected geometry from a reflected eye.
+
+1. Include [planar_reflection.inc](../../wfsource/source/oas/planar_reflection.inc) in the level settings and regenerate the OAD, header and settings catalogue. The renderer recognizes the group and field by name on any settings actor.
+2. Author the surface as an opaque Standard mesh. Keep an ordinary base colour or painted texture. Set up one or more source actors. Two instances of the same mesh may have independent membership. Keep an optional inexpensive reflected copy for Low and unsupported backends.
+3. Put [planar_reflection.py](../../wflevels/planar_reflection.py) on the generator import path. Generate the following after assigning actor IDs. Insert its result in the director tick before rendering. Each expression leaves one number on the zForth stack.
+
+```python
+from planar_reflection import planar_pass
+
+reflection = planar_pass(
+    ids,
+    quality=f'{fields["Reflection quality"]} setting',
+    plane=(0, 0, 1, 0),
+    sources=["WestPier", "EastPier"],
+    conditional={"Ferry": f'{fields["Reflect boats"]} setting'},
+    receivers=["Canal"],
+    proxies=["PaintedPiers"],
+)
+```
+
+Here the level defines a word named `setting` that reads its settings owner. Gate PaintedPiers off at quality zero. Leave it eligible for all other qualities so the engine can suppress it when the live pass succeeds. Suppress the quality input and the proxy when the receiver is hidden or fully covered. Keep pointers and other foreground details independent.
+
+| Input | Meaning |
+|---|---|
+| 800 | Quality. Off and Low skip the extra camera. Medium, High and Ultra divide the viewport dimensions by four, two and one |
+| 801–804 | Plane coefficients in engine world units. Keep points with `n · p + d >= 0`. A wall at X = 2 facing positive X uses `(1, 0, 0, -2)` |
+| 805 | Optional reveal fraction from zero to one |
+| 810 + actor ID | Zero excludes. One supplies reflected colour. Two receives it. Three supplies proxy geometry. Four draws a masked surface. Five supplies its fallback |
+
+Reserve these mailbox addresses and keep the tagged actor indices within 1–1090. Keep unrelated scripts out of all actor role cells, including those of untagged actors. Use one role per actor. For an optional reveal surface, provide a textured opaque overlay to `masks`, alternative pieces to `fallback` and a fraction to `coverage`. The red texture channel sets the order of appearance and green sets brightness. Use a stable UV layout and allow for texture quantization. The overlay must pass the depth test in front of the original receiver. See the [Walden generator](../../wflevels/walden_pond/atmosphere.py).
+
+**Scope and checks** · The modern GL pass handles ordinary opaque geometry. It omits blended sources, clips the far side of the plane and draws no nested views. It uses a fixed reflection blend. The separate scene-lighting framebuffer and custom shader replacements currently select the authored fallback. Backends without the pass also keep the proxy. Blender previews the authored geometry and textures. Check the reflected viewpoint, packed mask and live animation in the engine. Compare Low with each live resolution, turn off a single moving source, then hide the receiver and verify the target goes away.

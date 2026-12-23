@@ -32,7 +32,7 @@ def variants():
     textured = opaque + "#define WF_TEX_MODE 1\n"
     ordinary = textured + "#define WF_NO_PALETTE 1\n"
     wash = "#define WF_WATERCOLOR 1\n"
-    return ("", "#define WF_SCENE 1\n", wash, wash + "#define WF_SCENE 1\n",
+    return ("", "#define WF_PLANAR 1\n", "#define WF_SCENE 1\n", wash, wash + "#define WF_SCENE 1\n",
             wash + opaque, wash + textured, wash + ordinary, opaque, textured, ordinary,
             ordinary + "#define WF_IMPASTO 1\n", ordinary + "#define WF_SKYI 1\n")
 

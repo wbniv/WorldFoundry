@@ -89,6 +89,7 @@ val clocksLoadingArt = listOf(
     "docs/plans/2026-12-21-faery-garden/loading.png" to "loading/faery_garden.jpg",
     "docs/plans/2026-12-22-gnome-cuckoo-village/art/day.png" to "loading/gnome_cuckoo_village.jpg",
     "wflevels/walden_ducks/art/loading.png" to "loading/walden_ducks.jpg",
+    "docs/plans/2026-12-22-walden-pond/loading.png" to "loading/walden_pond.jpg",
     "docs/plans/2026-12-19-mondriaan-cuckoo-village/loading-1280x720.png" to "loading/mondriaan_cuckoo_village.jpg",
     "docs/investigations/cuckoo-village-concepts/van-gogh-auvers.png" to "loading/midnight_painters.jpg",
 )

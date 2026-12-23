@@ -162,6 +162,8 @@
 #include "beechsettings.hp"
         	
 #include "waldenduckssettings.hp"
+        	
+#include "waldensettings.hp"
 
 
 

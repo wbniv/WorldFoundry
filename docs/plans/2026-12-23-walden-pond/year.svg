@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 340" width="1080" height="340" font-family="system-ui,sans-serif" font-size="19" fill="#faf4e3" role="img" aria-labelledby="title desc">
+<title id="title">Five minutes on Walden Pond</title>
+<desc id="desc">Four seasons of 75 seconds each. Ice recedes over the first 37.5 seconds and advances from 212.5 through 250 seconds. Clock hands advance five minutes.</desc>
+<rect width="1080" height="340" rx="18" fill="#162f36"/>
+<text x="60" y="42" font-size="24" font-weight="bold">A year in five minutes</text>
+<text x="1020" y="42" text-anchor="end" fill="#efc488">Real clock · 6:10 → 6:15</text>
+<path d="M60 66H300V111H60Z" fill="#b1c8a2"/><path d="M300 66H540V111H300Z" fill="#77afa0"/><path d="M540 66H780V111H540Z" fill="#e9a367"/><path d="M780 66H1020V111H780Z" fill="#c4dce6"/>
+<g text-anchor="middle" fill="#122d33" font-weight="bold"><text x="180" y="95">Spring</text><text x="420" y="95">Summer</text><text x="660" y="95">Autumn</text><text x="900" y="95">Winter</text></g>
+<path d="M60 128H1020V250H60Z" fill="#254853"/>
+<path d="M60 128C100 128 140 250 180 250H740C780 250 820 128 860 128H1020V250H60Z" fill="#add3de"/>
+<path d="M300 111V266M540 111V266M780 111V266" stroke="#f7f5ec" stroke-dasharray="4 5" opacity=".6"/>
+<text x="145" y="163">Thaw</text><text x="453" y="198" text-anchor="middle">Open water · moving reflections</text><text x="743" y="163" text-anchor="end">Freeze</text><text x="933" y="198" text-anchor="middle" fill="#16363b">Solid ice</text>
+<g text-anchor="middle"><text x="60" y="284">0:00</text><text x="300" y="284">1:15</text><text x="540" y="284">2:30</text><text x="780" y="284">3:45</text><text x="1020" y="284">5:00</text></g>
+<text x="60" y="319" fill="#bed8df">Pale blue shows ice coverage. The loop rejoins at full ice on 1 March.</text>
+</svg>

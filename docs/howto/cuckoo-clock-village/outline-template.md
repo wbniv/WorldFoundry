@@ -59,3 +59,7 @@
 
 If a review reveals a problem, return to the earliest step that can fix it.
 Keep the detailed review points in the [full plan](plan-template.md#implementation-phases).
+
+### Material verification for a painted village
+
+Record each slot, UV source, shader, camera requirement and fallback. Keep the dial legible with the style off. For [Watercolor](../shaders.md#camera-styles-and-watercolor) use the common settings sheet and compare broad wash, fine accents and Standard in one build. Keep smooth shading independent of pigment. Test the same wall time and camera before and after reset. Record which reflections are authored proxies and where they stop working as the eye moves.
