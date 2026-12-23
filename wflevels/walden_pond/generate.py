@@ -14,6 +14,7 @@ from mathutils import Vector
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path[:0] = [str(HERE), str(ROOT / "wftools")]
+import performance  # noqa: E402
 import railway  # noqa: E402
 import maps  # noqa: E402
 import wf_blender  # noqa: E402
@@ -198,11 +199,11 @@ def arch(reflected):
             batch.face(wood, *zip(*corners))
     name = "Mirror" if reflected else "Sapling"
     # Phong needs STND. Both versions use one source surface and UV layout.
-    batch.emit(name, projected(HUB, amount), gate=702)
+    batch.emit(name, projected(HUB, amount), gate=775 if reflected else 702)
     painted = material(texture + "Wash", (255, 255, 255), texture, wash=True)
     batch.slots = [painted] * len(batch.faces)
     batch.normals.clear()
-    batch.emit(name + "Wash", projected(HUB, amount), gate=703)
+    batch.emit(name + "Wash", projected(HUB, amount), gate=776 if reflected else 703)
 
 
 def inset(batch, mat, angle, y, profile, scale=1.0):
@@ -390,9 +391,9 @@ sky.face(
     [(-76, 60, -1), (76, 60, -1), (76, 60, 37), (-76, 60, 37)],
     [(0, 1), (1, 1), (1, 0), (0, 0)],
 )
-sky.emit("Twilight")
-pond = Batch()
-water = material("Water", white, "pond")
+sky.emit("Twilight", gate=774)
+sky.slots = [material("Cold", white, "winter")] * len(sky.faces)
+sky.emit("WinterSky", gate=773)
 
 
 def bank(i, side):
@@ -400,9 +401,12 @@ def bank(i, side):
     return ((side - 0.5) * 2.4 * depth, depth - DISTANCE, 0), (side, 0.65 / depth)
 
 
-for i in range(48):
-    pond.face(water, *zip(bank(i, 0), bank(i, 1), bank(i + 1, 1), bank(i + 1, 0)))
-pond.emit("Pond")
+for season, key in enumerate(("thaw", "pond", "copper", "ice")):
+    pond = Batch()
+    water = material("Water" + key, white, key)
+    for i in range(48):
+        pond.face(water, *zip(bank(i, 0), bank(i, 1), bank(i + 1, 1), bank(i + 1, 0)))
+    pond.emit("Lake" + key, gate=770 + season)
 
 # Layered ridgelines and a ragged pine silhouette across the water.
 for k, (y, colour) in enumerate(
@@ -531,6 +535,7 @@ for index, (label, colour, opacity) in enumerate(looks):
     )
     veil.emit(label, gate=750 + index)
 
+performance.build(Batch, material, projected, HUB, inset)
 rail_scale = railway.build(Batch, material, EYE, projected)
 
 # The settings field IDs come from the same OAD used to seed Blender.
@@ -557,14 +562,19 @@ script = f"""
 : turn INDEXOF_ROTATION_B swap write-actor-mailbox ;
 
 : cove-look {ids["WaldenSettings"]} {fields["Time of day"]} property@ if else drop 0 then ;
+{performance.words(ids, fields, UNITS)}
 : cove-tick
 {ids["cs_main"]} INDEXOF_CAMSHOT write-mailbox
 minute-turn {ids["Minute"]} turn
 hour-turn {ids["Hour"]} turn
-{fields["Shore reflection"]} setting 700 write-mailbox
-{fields["Ripples"]} setting 701 write-mailbox
+year-turn
+hour-show
+{fields["Shore reflection"]} setting 774 read-mailbox * 700 write-mailbox
+{fields["Ripples"]} setting 774 read-mailbox * 701 write-mailbox
 {fields["Wash"]} setting 0 > if 0 702 write-mailbox 1 703 write-mailbox
 else 1 702 write-mailbox 0 703 write-mailbox then
+702 read-mailbox 774 read-mailbox * 775 write-mailbox
+703 read-mailbox 774 read-mailbox * 776 write-mailbox
 {fields["Smooth wood"]} setting
 dup INDEXOF_PHONG {ids["Sapling"]} write-actor-mailbox
 INDEXOF_PHONG {ids["Mirror"]} write-actor-mailbox

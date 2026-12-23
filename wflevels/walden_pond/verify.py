@@ -5,12 +5,12 @@ import os
 from pathlib import Path
 import subprocess
 
-from PIL import Image, ImageChops
+from PIL import Image, ImageChops, ImageFilter
 
 HERE = Path(__file__).resolve().parent
 
 
-def capture(out, name, time="10:08", *, frame_index=6, **overrides):
+def capture(out, name, time="10:08", *, date="2026-06-21", frame_index=6, **overrides):
     properties = {
         "Show framerate": 0,
         "Granulation": 30,
@@ -31,7 +31,7 @@ def capture(out, name, time="10:08", *, frame_index=6, **overrides):
     args += [f"--property=WaldenSettings.{k}={v}" for k, v in properties.items()]
     if time.count(":") == 1:
         time += ":00"
-    env = dict(os.environ, WF_REST_PORT="0", WF_WALL_CLOCK=f"2026-06-21T{time}@0")
+    env = dict(os.environ, WF_REST_PORT="0", WF_WALL_CLOCK=f"{date}T{time}@0")
     log = out / (name + ".log")
     print(name, time, properties, flush=True)
     with log.open("w") as file:
@@ -50,7 +50,7 @@ def capture(out, name, time="10:08", *, frame_index=6, **overrides):
         return frame.convert("RGB")
 
 
-def check_dial(frame):
+def check_dial(frame, flash=False):
     # Projected marker centres for this fixed 960 × 540 lens. Tolerate a
     # few pixels of rasterisation variation and rounding in the colour path.
     marks = [
@@ -69,6 +69,8 @@ def check_dial(frame):
     ]
     for hour, (x, y) in enumerate(marks):
         color = (235, 197, 140) if 4 <= hour <= 8 else (254, 226, 160)
+        if flash:
+            color = (254, 251, 218)
         area = frame.crop((x - 6, y - 6, x + 7, y + 7))
         hits = sum(
             count
@@ -99,7 +101,9 @@ def check_railway(out, quiet):
             # A black rectangle from a lost cutout darkens the sunset.
             # Warm white vapour may brighten it but should never black it out.
             darkening = ImageChops.subtract(frame, crossing).convert("L")
-            assert darkening.getextrema()[1] < 24, darkening.getextrema()
+            # A single filtered edge texel can darken the sun by 24 levels.
+            assert darkening.getextrema()[1] < 48, darkening.getextrema()
+            assert darkening.filter(ImageFilter.MedianFilter(3)).getextrema()[1] < 24
         if name != "no-bank":
             assert box[0] > 530, (name, box)
         if name in ("no-bank", "no-train-reflection"):
@@ -107,7 +111,7 @@ def check_railway(out, quiet):
         elif name in ("no-smoke", "no-steam"):
             assert box[3] < 190, (name, box)
     # The far right beyond the hands isolates the scene from the current time.
-    region = (540, 0, 960, 540)
+    region = (550, 0, 960, 184)
 
     def matches(a, b):
         return not ImageChops.difference(a, b).crop(region).getbbox()
@@ -150,6 +154,23 @@ def check_reeds(out):
         print(name, "motion", delta.getbbox(), flush=True)
 
 
+def check_show(out):
+    for i, season in enumerate(("spring", "summer", "autumn", "winter"), start=1):
+        frame = capture(out, season, "06:00:00", Season=i)
+        check_dial(frame)
+        day = ("03-01", "06-01", "09-01", "12-01")[i - 1]
+        local = capture(out, "local-" + season, "06:00:00", date="2026-" + day)
+        assert not ImageChops.difference(local, frame).getbbox(), season
+    for label, time in [
+        ("dive", "06:00:00.32"),
+        ("wave", "06:00:01.74"),
+        ("sixth", "06:00:09.10"),
+        ("return", "06:00:18.50"),
+        ("midnight", "00:00:17.45"),
+    ]:
+        check_dial(capture(out, label, time), flash=label in ("sixth", "midnight"))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
@@ -157,6 +178,7 @@ def main():
     out.mkdir(exist_ok=True, parents=True)
     base = capture(out, "phong")
     check_dial(base)
+    check_show(out)
     check_railway(out, base)
     check_reeds(out)
     looks = [base]
@@ -184,7 +206,7 @@ def main():
         previous = other
         print(name, "changed bounds", diff.getbbox(), flush=True)
     for time in ["10:10", "03:15", "06:00", "07:35", "11:55", "12:00"]:
-        frame = capture(out, time.replace(":", ""), time, Train=0)
+        frame = capture(out, time.replace(":", ""), time, Parade=0)
         check_dial(frame)
         hand_box = ImageChops.difference(base, frame).getbbox()
         assert hand_box and hand_box[0] >= 200 and hand_box[2] < 528, time

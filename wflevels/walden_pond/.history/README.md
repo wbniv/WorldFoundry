@@ -1,10 +1,15 @@
 | Date | Change |
 |------|--------|
+| [2026-12-23](https://github.com/wbniv/WorldFoundry/commit/152b29b9e) | Sway Walden Pond reeds with the ripples and an adjustable breeze |
 | [2026-12-23](https://github.com/wbniv/WorldFoundry/commit/658688364) | Include Walden Pond in WF Clocks with picker art, shared lighting previews and rotation |
 | [2026-12-23](https://github.com/wbniv/WorldFoundry/commit/87e9f7332) | Give Mirror Cove a loon pivot and an hourly steam train with reflected coaches |
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/7d74e35d3) | Build Walden Pond’s Mirror Cove clock and share Watercolor controls across levels |
 
 <!--history-meta v1
+152b29b9e	author	Will Norris
+152b29b9e	added	2
+152b29b9e	deleted	1
+152b29b9e	files	1
 658688364	author	Will Norris
 658688364	added	2
 658688364	deleted	1

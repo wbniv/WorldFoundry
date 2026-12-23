@@ -1,6 +1,7 @@
 TYPEHEADER(Walden Settings,WaldenSettings)
     @include settings.inc
     PROPERTY_SHEET_HEADER(Mirror Cove,1)
+    TYPEENTRYINT32(Season,,0,4,0,"Local|Spring|Summer|Autumn|Winter",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Follow the local calendar at Walden Pond or choose a season")
     TYPEENTRYINT32(Smooth wood,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Use diffuse Phong on the sapling and its reflection")
     TYPEENTRYINT32(Ripples,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Move the broken light on the pond")
     TYPEENTRYINT32(Breeze,,0,100,15,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Wind in the reeds, independent of the water ripples")
@@ -12,6 +13,12 @@ TYPEHEADER(Walden Settings,WaldenSettings)
     TYPEENTRYINT32(Smoke,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Trail a rising plume from the stack")
     TYPEENTRYINT32(Steam,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Release short white jets at the cylinders")
     TYPEENTRYINT32(Train reflection,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Mirror the moving train in open water")
+    PROPERTY_SHEET_FOOTER
+    PROPERTY_SHEET_HEADER(On the hour,1)
+    TYPEENTRYINT32(Parade,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Play the hour performance including the train")
+    TYPEENTRYINT32(Loon dive,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"A swimming loon dives on open water")
+    TYPEENTRYINT32(Hourly waves,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Count the hour across water or ice")
+    TYPEENTRYINT32(Marker flashes,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Light the twelve cuts together when each wave arrives")
     PROPERTY_SHEET_FOOTER
     @include watercolor.inc
     @include clocktime.inc

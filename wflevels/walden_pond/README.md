@@ -1,6 +1,6 @@
 # Walden Pond · Mirror Cove
 
-This desktop study tests the clock in a fixed sunset view. The dial tracks the device’s local time, including fractional minutes. The sky is held constant for material comparisons. It is included in the WF Clocks rotation as Walden Pond.
+This desktop study tests the clock in a fixed sunset view. The dial tracks the device’s local time, including fractional minutes. The sky is held constant within each season for material comparisons. It is included in the WF Clocks rotation as Walden Pond.
 
 ## Build and compare
 
@@ -17,6 +17,11 @@ Omit the wall-clock override to run in real time. The verification script saves 
 
 | Live option | Effect |
 |---|---|
+| Season | Local follows the device date with New England seasons. Spring starts March 1, Summer June 1, Autumn September 1 and Winter December 1. Each season also has a manual override. |
+| Parade | Master switch for the hourly performance and railway. |
+| Loon dive | Let a second loon swim in, dive and resurface on the opposite side. Frozen water keeps this bird offstage. |
+| Hourly waves | Count the hour with expanding rings, independent of ambient Ripples. A light ring crosses the ice in winter. |
+| Marker flashes | Light all twelve cuts for 0.2 seconds per count, even if Hourly waves is off. |
 | Time of day | Local preserves the painted sunset. Dawn, Day, Dusk and Night tint the landscape behind the clock. |
 | Smooth wood | At zero Wash select diffuse Phong or face lighting on both arcs. |
 | Wash | Raise Watercolor from zero to 25%, then 100%. Positive Wash selects the WCOL versions of both arcs. Return to zero to restore the Smooth wood choice. Both pairs stay resident. |
@@ -29,6 +34,19 @@ Omit the wall-clock override to run in real time. The verification script saves 
 | Smoke | Toggle the warm plume rising from the stack. |
 | Steam | Toggle the small cylinder jets timed to the driving wheels. |
 | Train reflection | Keep the shore visible while hiding just the reflected vehicles. |
+
+## Watch the six o’clock show
+
+[Silent autumn capture](../../docs/plans/2026-12-22-walden-pond/desktop/six-oclock.mp4) · [Seasonal models and timing](performance.py)
+
+```sh
+WF_WALL_CLOCK=2026-10-10T05:59:55@1 wflevels/walden_pond/run.sh -width=1280 -height=720
+pytest -q tests/test_walden_pond_settings.py
+```
+
+The fixed bird at the pivot stays with the hands. The swimming loon arrives two seconds before the hour and dives on the right. Look for a small wake, then count the larger rings from the centre. They start one second after the hour and repeat every 1.4 seconds. Each marker flash starts one second after its ring launches. The last flash at six starts at +9 seconds. Noon and midnight count twelve, ending with a flash at +17.4 seconds. The loon surfaces on the left and swims out of view. The wall clock determines each pose directly, so a late start skips elapsed counts.
+
+Spring has budding branches and ice at the margins. Summer has a green canopy and open water. Autumn has copper foliage and floating leaves. Winter replaces the reflected lower arc with bubbles and adds frost to the upper wood. The shore, train reflections and ambient water motion switch off on the ice. Breeze can still move the reeds. Changes between season presets are immediate.
 
 ## Watch the crossing
 

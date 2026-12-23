@@ -351,7 +351,7 @@ def director(ids, fields, mirror_scale, units, eye_z):
 
 cove-tick
 rail-time 710 write-mailbox
-rail-t 16 < {fields["Train"]} setting & if
+rail-t 16 < {fields["Train"]} setting & {fields["Parade"]} setting & if
     rail-t {SPEED * units} * {START * units} + 711 write-mailbox
     rail-t {SPEED / (tau * DRIVER_R):.8f} * 712 write-mailbox
     {fields["Train reflection"]} setting 700 read-mailbox * 715 write-mailbox

@@ -113,12 +113,27 @@ def write(folder):
         return mix(colour, (231, 169, 98), sheen * (1 - x**3) * 0.86)
 
     bark = grain(rng)
+    evening, lake = sky(rng), pond(rng)
+    u, v = grid(512, 256)
+    # Keep sunset and its reflection registered across the four palettes.
+    water = lake[::2, ::2]
+    frost = noise(rng, u, v, 17, 84) + 0.42 * noise(rng, u, v, 64, 180)
+    ice = mix((68, 92, 118), (197, 214, 222), 0.2 + 0.37 * v + 0.10 * frost)
+    ice = mix(ice, (243, 242, 230), (frost - 1.4) * 0.43)
+    ice = mix(ice, (255, 224, 181), 0.53 * np.exp(-abs(u - 0.70 + 0.009 * frost) * 37))
+    thaw = mix(
+        water * [0.86, 1.08, 1.10], ice, (abs(u - 0.5) + 0.018 * frost - 0.35) * 18
+    )
     result = {}
     for name, pixels in [
         ("bark", bark),
         ("wet", bark * [0.56, 0.61, 0.64] + [6, 19, 25]),
-        ("sky", sky(rng)),
-        ("pond", pond(rng)),
+        ("sky", evening),
+        ("pond", lake),
+        ("thaw", thaw),
+        ("copper", water * [1.13, 0.90, 0.78] + [4, 0, 6]),
+        ("ice", ice),
+        ("winter", evening[::2, ::2] * [0.57, 0.74, 0.91] + [22, 26, 46]),
         ("hour", vane((19, 13, 14), (82, 51, 30))),
         ("minute", vane((13, 17, 21), (56, 51, 44))),
         ("vapour", vapour(rng)),

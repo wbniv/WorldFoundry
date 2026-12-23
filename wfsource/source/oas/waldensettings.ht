@@ -15,6 +15,7 @@
 	int32 meshPageOffset;                 /* offset in page data for this objects page */
 	int32 shadowPageOffset;                 /* offset in page data for this objects page */
 	int32 TemplateObject;        /* Default: 0 */
+    int32 Season;               /* Minumum: 0 Maximum: 4 Default: 0 */
     int32 Smoothwood;               /* Minumum: 0 Maximum: 1 Default: 1 */
     int32 Ripples;               /* Minumum: 0 Maximum: 1 Default: 1 */
     int32 Breeze;               /* Minumum: 0 Maximum: 100 Default: 15 */
@@ -24,6 +25,10 @@
     int32 Smoke;               /* Minumum: 0 Maximum: 1 Default: 1 */
     int32 Steam;               /* Minumum: 0 Maximum: 1 Default: 1 */
     int32 Trainreflection;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Parade;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Loondive;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Hourlywaves;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Markerflashes;               /* Minumum: 0 Maximum: 1 Default: 1 */
     int32 Wash;               /* Minumum: 0 Maximum: 100 Default: 0 */
     int32 Granulation;               /* Minumum: 0 Maximum: 100 Default: 70 */
     int32 Edgepigment;               /* Minumum: 0 Maximum: 100 Default: 60 */

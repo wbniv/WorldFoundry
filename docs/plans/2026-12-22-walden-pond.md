@@ -264,7 +264,19 @@ Switch between **Concept painting** and **10:10** to compare the wing profiles. 
 
 **What to compare** · Start on Flat, switch to Phong and follow the light along the crown. Compare Flat against Wash 25% to isolate the pigment. Granulation is 30%, Edge pigment 20%, Paper tooth zero. Those are trial values. Reset uses the shared defaults. Toggle Shore off and watch the far treeline disappear from the water while all five lower cuts remain. The last five views test the hands against the same sunset.
 
-**Scope** · The [playable study](../../wflevels/walden_pond/README.md) has a fixed eye, a working local clock, layered woodland silhouettes, sunset sky and animated lake glints. The [verification script](../../wflevels/walden_pond/verify.py) relaunches the same build with recorded settings. These images assess legibility and material response. They give no evidence of device performance. The rest of the hourly show, changing seasons, moving views and live planar reflections are future work.
+**Scope** · The [playable study](../../wflevels/walden_pond/README.md) has a fixed eye, a working local clock, layered woodland silhouettes, sunset sky and animated lake glints. The [verification script](../../wflevels/walden_pond/verify.py) relaunches the same build with recorded settings. These images assess legibility and material response. They give no evidence of device performance. The remaining performers, moving views and live planar reflections are future work.
+
+### Six o’clock through the seasons
+
+[Watch the six o’clock show](2026-12-22-walden-pond/desktop/six-oclock.mp4) · [Dive](2026-12-22-walden-pond/desktop/dive.png) · [First ring](2026-12-22-walden-pond/desktop/wave.png) · [Sixth flash](2026-12-22-walden-pond/desktop/sixth.png) · [Resurfacing](2026-12-22-walden-pond/desktop/return.png)
+
+The fixed bird anchors the clock. A second loon dives to its right, leaving a small wake. Count the six larger rings that follow from the pivot. Each one lights all twelve markers together. Turn off **Hourly waves** to count the flashes alone or **Marker flashes** to count just the rings. **Loon dive** controls the swimming bird. **Parade** switches off the entire performance including the railway.
+
+![Spring thaw](2026-12-22-walden-pond/desktop/spring.png) ![Summer canopy](2026-12-22-walden-pond/desktop/summer.png)
+
+![Autumn leaves](2026-12-22-walden-pond/desktop/autumn.png) ![Winter ice](2026-12-22-walden-pond/desktop/winter.png)
+
+**Season** defaults to Local. The four views above show the same instant on the first day of March, June, September and December. Choose any season manually without changing the clock. Winter replaces open water with ice, suppresses diving and moving reflections, and carries the count across the ice in light. Gradual freeze and thaw, the winter jay and the other performers remain planned.
 
 ### Railway crossing
 
@@ -392,7 +404,8 @@ After approval, verify appearance on desktop GL first, then measure on Cast1 and
 | Camera | Journey | Still / Journey / Tour |
 | Time of day | Local | Local / Dawn / Day / Dusk / Night |
 | Season | Local | Local / Spring / Summer / Autumn / Winter |
-| Parade, Thoreau, wildlife | Each on | Separate toggles |
+| Parade, Loon dive, Hourly waves, Marker flashes | Each on | Live in the fixed desktop study |
+| Thoreau, wildlife | Each on | Planned |
 | Train, Smoke, Steam, Train reflection | Each on | Live in the fixed desktop study |
 | Crossing | On the hour | On the hour / Every minute / Every 20 seconds |
 | Trees | 280 | 0–480, excluding the dial structure |

@@ -41,6 +41,13 @@ player = doc.new_tag('video', src=film['href'], controls='', muted='', loop='',
                      style='display:block;width:100%;border-radius:6px')
 player['aria-label'] = 'Mirror Cove on the hour, silent desktop capture'
 film.find_parent('p').insert_before(player)
+show = doc.select_one('a[href$="/desktop/six-oclock.mp4"]')
+performance = doc.new_tag('video', src=show['href'], controls='', muted='', loop='',
+                          playsinline='', preload='metadata',
+                          poster=doc.select_one('a[href$="/desktop/sixth.png"]')['href'],
+                          style='display:block;width:100%;border-radius:6px')
+performance['aria-label'] = 'Six o’clock at Walden Pond, silent desktop capture'
+show.find_parent('p').insert_before(performance)
 sample = doc.select_one('img[src$="/desktop/1010.png"]')
 sample['id'] = 'capture'
 controls = sample.find_parent('p').find_next_sibling('p')
@@ -107,7 +114,7 @@ document.addEventListener('DOMContentLoaded', function () {
 sections = [
     ('the-idea', 'Mirror Cove'), ('artist-research-and-catalogue', 'Paintings'),
     ('shape-and-camera', 'Cameras'), ('the-show', 'Chimes'),
-    ('water-through-the-year', 'Weather'), ('desktop-prototype', 'Prototype'), ('railway-crossing', 'Train'), ('renderer-proposal', 'Renderer'),
+    ('water-through-the-year', 'Weather'), ('desktop-prototype', 'Prototype'), ('six-oclock-through', 'Seasons'), ('railway-crossing', 'Train'), ('renderer-proposal', 'Renderer'),
     ('wood-trial', 'Wood'), ('selective-planar', 'Detail'), ('settings', 'Settings'), ('object-catalogue', 'Objects'), ('texture-approval', 'Textures'),
     ('implementation-phases', 'Build'),
 ]
