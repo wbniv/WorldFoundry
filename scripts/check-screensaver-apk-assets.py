@@ -29,6 +29,7 @@ ROOT = Path(__file__).resolve().parent.parent
 GRADLE = ROOT / "android/screensaver/build.gradle.kts"
 sys.path.insert(0, str(ROOT / "scripts"))
 import level_manifest  # noqa: E402
+import clocks_loading_art  # noqa: E402
 
 
 def loading_art(flavor: str, gradle: Path = GRADLE) -> dict[str, str]:
@@ -181,12 +182,23 @@ def verify(apk: Path, flavor: str, root: Path = ROOT, check_levels: bool = True)
     verify_bundle_storage(apk)
     with zipfile.ZipFile(apk) as archive:
         packaged = {}
+        if flavor == "clocks":
+            expected_art = loading_art("clocks")
+            seen = set()
+            for name in archive.namelist():
+                if name.endswith("/") or not name.startswith(("assets/loading/", "assets/gompa-loading.")):
+                    continue
+                if name not in expected_art or name in seen:
+                    raise ValueError(f"{apk}: unexpected or duplicate loading artwork {name}")
+                seen.add(name)
         for member, source in ASSETS[flavor].items():
             try:
                 actual = archive.read(member)
             except KeyError as error:
                 raise ValueError(f"{apk}: missing {member}") from error
-            if actual != (root / source).read_bytes():
+            expected = (clocks_loading_art.encode(root / source)
+                        if flavor == "clocks" and member in expected_art else (root / source).read_bytes())
+            if actual != expected:
                 raise ValueError(f"{apk}: {member} differs from {source}")
             packaged[member] = actual
         if flavor in ('clocks', 'aquarium'):

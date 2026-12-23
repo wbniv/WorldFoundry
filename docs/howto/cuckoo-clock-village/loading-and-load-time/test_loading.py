@@ -252,7 +252,10 @@ def test_host_facts():
     assert 'imageWidth / 800f' in view
     assert 'imageRect.bottom - 150 * unit' in view
     assert 'postDelayed(this, 67)' in view
-    assert re.search(r'"loading/" \+ levelId \+ "\.png"', view)
+    assert '"loading/" + levelId' in view
+    assert 'name + context.getString(R.string.loading_art_suffix)' in view
+    clocks = ROOT / 'android/screensaver/src/clocks/res/values/loading.xml'
+    assert '>.jpg</string>' in clocks.read_text()
     assert 'artwork drawn uptime-ms=' in view and 'completed indicator drawn; draws=' in view
     ind = (JAVA / 'LoadingIndicator.java').read_text()
     assert 'enum Style { BAR, PRAYER_FLAGS, LAVA_HALO }' in ind

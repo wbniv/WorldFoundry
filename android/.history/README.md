@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/bd5b0b458) | Docs: check plan statuses, TODO.md and long guides against the code |
 | [2026-11-22](https://github.com/wbniv/WorldFoundry/commit/778008db4) | Retire the standalone Aquarium app: drop the android/app aquarium flavor and what hung off it |
 | [2026-11-22](https://github.com/wbniv/WorldFoundry/commit/4fddeca52) | One Aquarium APK: the package names become org.worldfoundry.game.{{name}} (Will); the rename is its own phase with the registry |
 | [2026-10-03](https://github.com/wbniv/WorldFoundry/commit/55d87fb33) | Split tiger-barb tank and add profiled dense planting with A3 growth poster |
@@ -17,6 +18,11 @@
 | [2026-04-17](https://github.com/wbniv/WorldFoundry/commit/3b24f0011) | feat(android): Phase 3 step 3 — Gradle project + AndroidManifest |
 
 <!--history-meta v1
+bd5b0b458	author	Will Norris
+bd5b0b458	added	10
+bd5b0b458	deleted	12
+bd5b0b458	files	1
+bd5b0b458	body	Reads the text rather than only links: 35 plan status lines, TODO.md items\n(7 done, 27 updated, 20 duplicate Inbox lines removed), the HOWTOs and the\nlonger guides, and six plan index rows.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqMvLbCk1N6KgKCsoio
 778008db4	author	Will Norris
 778008db4	added	1
 778008db4	deleted	2

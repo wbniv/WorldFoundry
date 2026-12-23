@@ -1,9 +1,9 @@
 """Per-level loading artwork for the Clocks and Aquarium packages (HOWTO "Loading screens").
 
-Every `loading/<level-id>.png` that build.gradle.kts's `clocksLoadingArt` packages must come from a
+Every `loading/<level-id>.jpg` that build.gradle.kts's `clocksLoadingArt` packages must come from a
 tracked PNG that decodes at the size the overlay was laid out for, and belong to a level in the
 roster; a level with no pair must keep the neutral screen. scripts/check-screensaver-apk-assets.py
-compares the same pairs byte for byte against a built APK.
+re-encodes the PNG originals to verify the JPEGs in a built APK.
 """
 import importlib.util
 from pathlib import Path
@@ -40,7 +40,7 @@ EXPECTED_SIZE = {
     "walden_pond": (1672, 941),
     "midnight_painters": (1672, 941),
 }
-GOMPA = ("assets/gompa-loading.png", "docs/plans/2026-12-02-himalayan-monastery-cuckoo-village/bridge-view.png")
+GOMPA = ("assets/gompa-loading.jpg", "docs/plans/2026-12-02-himalayan-monastery-cuckoo-village/bridge-view.png")
 
 
 def roster_ids():
@@ -49,7 +49,7 @@ def roster_ids():
 
 
 def per_level_art():
-    return {member.removeprefix("assets/loading/").removesuffix(".png"): source
+    return {member.removeprefix("assets/loading/").removesuffix(".jpg"): source
             for member, source in check.loading_art("clocks").items() if member.startswith("assets/loading/")}
 
 
@@ -80,12 +80,12 @@ def test_gompa_pair_is_unchanged():
 
 
 def test_every_packaged_loading_image_is_listed_in_the_apk_check():
-    assert {f"assets/loading/{level}.png" for level in per_level_art()} <= set(check.ASSETS["clocks"])
+    assert {f"assets/loading/{level}.jpg" for level in per_level_art()} <= set(check.ASSETS["clocks"])
 
 
 @pytest.mark.parametrize("level", sorted(per_level_art()))
 def test_loading_art_decodes_at_its_size_and_belongs_to_the_roster(level):
-    assert level in roster_ids(), f"loading/{level}.png names no level in {ROSTER.name}"
+    assert level in roster_ids(), f"loading/{level}.jpg names no level in {ROSTER.name}"
     source = ROOT / per_level_art()[level]
     assert source.is_file(), f"{source} is not in the tree"
     assert level in EXPECTED_SIZE, f"check {level}'s art under the panel and record its size"
@@ -97,7 +97,11 @@ def test_every_clock_level_has_its_own_loading_art():
     assert set(art) == set(roster_ids()) - {"monastery_village"}
     assert set(art) == set(EXPECTED_SIZE)
     source = VIEW.read_text()
-    assert 'context.getAssets().open(prayerFlags ? "gompa-loading.png" : "loading/" + levelId + ".png")' in source
+    assert 'prayerFlags ? "gompa-loading" : "loading/" + levelId' in source
+    assert 'name + context.getString(R.string.loading_art_suffix)' in source
+    for flavor, suffix in (("main", "png"), ("clocks", "jpg")):
+        resource = ROOT / f"android/screensaver/src/{flavor}/res/values/loading.xml"
+        assert f'>.{suffix}</string>' in resource.read_text()
     assert re.search(r"catch \(java\.io\.FileNotFoundException missing\) \{[^}]*\}\s*artwork = image;", source)
     assert "if (artwork != null) canvas.drawBitmap(artwork" in source
 
@@ -200,3 +204,23 @@ def test_mock_renders_the_lava_halo_without_a_bar():
     tan = (226, 205, 164)
     row = [frame.getpixel((x, round(cord_y + 1))) for x in range(round(start_x), round(end_x), 8)]
     assert tan not in row, "no generic bar"
+
+
+def test_clocks_encoder_preserves_dimensions_and_full_chroma(tmp_path):
+    from PIL import Image, JpegImagePlugin
+
+    source = ROOT / GOMPA[1]
+    assets = tmp_path / "assets"
+    assets.mkdir()
+    (assets / "gompa-loading.png").write_bytes(b"stale")
+    target = "gompa-loading.jpg"
+    check.clocks_loading_art.generate(assets, [str(source), target])
+    assert list(assets.iterdir()) == [assets / target]
+    with Image.open(assets / target) as encoded, Image.open(source) as original:
+        encoded.load()
+        assert encoded.format == "JPEG"
+        assert encoded.size == original.size
+        assert JpegImagePlugin.get_sampling(encoded) == 0
+        assert encoded.quantization[0][:8] == [3, 2, 2, 3, 5, 8, 10, 12]
+    with pytest.raises(ValueError, match="duplicate"):
+        check.clocks_loading_art.generate(assets, [str(source), target] * 2)

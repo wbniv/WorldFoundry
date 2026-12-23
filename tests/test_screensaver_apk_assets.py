@@ -4,6 +4,7 @@ import struct
 from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile, ZipInfo
 
 import pytest
+from PIL import Image
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -21,6 +22,13 @@ def write_aligned(archive, member, data, compress_type=ZIP_STORED):
     archive.writestr(info, data, compress_type=compress_type)
 
 
+def fixture_payload(member, path):
+    if member.endswith(".jpg"):
+        Image.new("RGB", (12, 9), "navy").save(path)
+        return check.clocks_loading_art.encode(path)
+    return path.read_bytes()
+
+
 @pytest.mark.parametrize("flavor", check.ASSETS)
 def test_detects_missing_or_stale_packaged_assets(tmp_path, flavor):
     apk = tmp_path / "test.apk"
@@ -30,7 +38,7 @@ def test_detects_missing_or_stale_packaged_assets(tmp_path, flavor):
         path.write_bytes(source.encode())
     with ZipFile(apk, "w") as archive:
         for member, source in check.ASSETS[flavor].items():
-            write_aligned(archive, member, (tmp_path / source).read_bytes())
+            write_aligned(archive, member, fixture_payload(member, tmp_path / source))
     check.verify(apk, flavor, tmp_path, check_levels=False)
     source = next(iter(check.ASSETS[flavor].values()))
     (tmp_path / source).write_bytes(b"changed")
@@ -64,7 +72,7 @@ def test_rotation_timer_is_required_in_each_packaged_level(tmp_path, flavor):
                 path = tmp_path / source
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_bytes(values.get(member, member.encode()))
-                write_aligned(archive, member, values.get(member, member.encode()))
+                write_aligned(archive, member, fixture_payload(member, path))
 
     package(timer)
     check.verify(tmp_path / 'test.apk', flavor, tmp_path, check_levels=False)
@@ -159,7 +167,7 @@ def roster_root(tmp_path, flavor, level_bytes):
             path = tmp_path / source
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(data)
-            write_aligned(archive, m, data)
+            write_aligned(archive, m, fixture_payload(m, path))
     return apk
 
 
@@ -195,3 +203,17 @@ def test_a_level_whose_head_is_in_the_bundle_but_whose_tail_differs_is_stale(tmp
     assert check.stale_levels(b"xx" + b"HEAD" * 100 + b"the OLD end", manifest) == ["one"]
     assert check.stale_levels(b"xx" + level + b"yy", manifest) == []
     assert check.stale_levels(b"xx" + b"HEAD" * 100 + b"the OLD end" + level, manifest) == []   # a later copy counts
+
+
+def test_clocks_rejects_swapped_art_and_extra_png(tmp_path, monkeypatch):
+    monkeypatch.setattr(check, "verify_rotation", lambda *_: None)
+    apk = roster_root(tmp_path, "clocks", lambda first, second: first + second)
+    with ZipFile(apk, "a") as archive:
+        archive.writestr("assets/loading/old.png", b"old")
+    with pytest.raises(ValueError, match="unexpected or duplicate"):
+        check.verify(apk, "clocks", tmp_path)
+    apk = roster_root(tmp_path, "clocks", lambda first, second: first + second)
+    source = check.ASSETS["clocks"]["assets/gompa-loading.jpg"]
+    Image.new("RGB", (12, 9), "red").save(tmp_path / source)
+    with pytest.raises(ValueError, match=r"gompa-loading.jpg differs"):
+        check.verify(apk, "clocks", tmp_path)

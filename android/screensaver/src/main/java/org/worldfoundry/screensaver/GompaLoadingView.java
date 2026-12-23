@@ -70,7 +70,8 @@ final class GompaLoadingView extends View {
         BitmapFactory.Options options = new BitmapFactory.Options();
         options.inPreferredConfig = Bitmap.Config.RGB_565;
         Bitmap image = null;
-        try (InputStream input = context.getAssets().open(prayerFlags ? "gompa-loading.png" : "loading/" + levelId + ".png")) {
+        String name = prayerFlags ? "gompa-loading" : "loading/" + levelId;
+        try (InputStream input = context.getAssets().open(name + context.getString(R.string.loading_art_suffix))) {
             image = BitmapFactory.decodeStream(input, null, options);
             if (image == null) throw new IOException("Could not decode loading artwork for " + levelId);
         } catch (java.io.FileNotFoundException missing) {
