@@ -80,6 +80,27 @@ def check_dial(frame, flash=False):
         assert hits >= 10, (hour, hits)
 
 
+def check_rim(frame):
+    # At this lens the ice used to cut through both ends of the upper
+    # sapling, leaving the marks intact. Sample the wood between them.
+    for x, y in [(198, 225), (192, 240), (190, 255), (522, 230), (524, 240), (526, 255)]:
+        area = frame.crop((x - 3, y - 2, x + 4, y + 3))
+        assert sum(r > b + 20 for r, g, b in area.getdata()) >= 6, (x, y)
+
+
+def check_december(out):
+    options = dict(date="2026-12-23", Ducks=0)
+    base = capture(out, "december", "19:08", **options)
+    manual = capture(out, "manual-open", "19:08", **options, **{"Manual ice": 1, "Ice coverage": 0})
+    assert not ImageChops.difference(base, manual).getbbox()
+    for wash in (0, 100):
+        frame = capture(out, f"winter-{wash}", "19:08", Wash=wash, **options,
+                        **{"Seasonal ice": 1})
+        check_dial(frame)
+        check_rim(frame)
+        assert ImageChops.difference(base, frame).getbbox()
+
+
 def check_railway(out, quiet):
     # Same lens, same time, one switch per comparison. The dial never changes.
     time = "10:00:05"
@@ -236,6 +257,7 @@ def main():
     out.mkdir(exist_ok=True, parents=True)
     base = capture(out, "phong")
     check_dial(base)
+    check_december(out)
     check_atmosphere(out)
     check_show(out)
     check_railway(out, base)

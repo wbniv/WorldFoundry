@@ -173,7 +173,8 @@ def projected(point, scale):
 
 def arch(reflected):
     batch = Batch()
-    amount = 0.30 if reflected else 1.0
+    # Keep both arcs on the same eye rays ahead of the ice at depth 1.29.
+    amount = 0.30
     sign = -1 if reflected else 1
     texture = "wet" if reflected else "bark"
     wood = material(texture, (255, 255, 255), texture, lit=True)

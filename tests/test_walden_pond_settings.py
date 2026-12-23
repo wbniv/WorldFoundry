@@ -123,6 +123,16 @@ def test_independent_cues(sample):
     assert not sample(6, 62.1)[783]
 
 
+def test_open_by_default(sample):
+    date = "2026-12-23"
+    assert sample(19, 480, date)[791] == 0
+    auto = {"Seasonal ice": 1}
+    assert 0 < sample(19, 480, date, **auto)[791] < 1
+    for cover in (0, 50, 100):
+        manual = {"Manual ice": 1, "Ice coverage": cover}
+        assert sample(19, 480, date, **auto, **manual)[791] == cover / 100
+
+
 def test_acceleration_and_ice(sample):
     for i, duration in enumerate((300, 900, 1800, 3600)):
         for fraction, cover in [
@@ -133,7 +143,7 @@ def test_acceleration_and_ice(sample):
             (0.95, 1),
             (1, 1),
         ]:
-            state = sample(6, duration * fraction, Season=5, **{"Year length": i})
+            state = sample(6, duration * fraction, Season=5, **{"Year length": i, "Seasonal ice": 1})
             assert state[791] == pytest.approx(cover, abs=0.0003)
     for cover in (0, 25, 50, 75, 100):
         state = sample(
@@ -150,14 +160,14 @@ def test_daylight_weather(sample):
     assert sample(12, 0, **{"Time of day": 3})[799]
     assert sample(12, 0, Weather=2)[1071]
     assert sample(12, 0, Weather=3)[1076]
-    assert not sample(12, 0, Weather=3, Season=4)[1076]
+    assert not sample(12, 0, Weather=3, Season=4, **{"Seasonal ice": 1})[1076]
     assert sample(12, 0, Weather=4)[1074]
     assert not sample(12, 0, Weather=4, Precipitation=0)[1074]
 
 
 def test_mask_and_foliage(sample):
     for pos in (1, 10, 25, 51, 83, 100):
-        state = sample(6, 0, Season=5, **{"Year position": pos, "Ice transition": 2})
+        state = sample(6, 0, Season=5, **{"Seasonal ice": 1, "Year position": pos, "Ice transition": 2})
         assert state[805] == state[791]
         for group in range(8):
             assert sum(state[1100 + 8 * s + group] for s in range(4)) == 1
@@ -173,7 +183,7 @@ def test_open_water_flock(sample):
             [1] + [1] * count + [0] * (12 - count) + [1] * 3
         )
         assert state[1193] != 0  # head yaw on the final adult
-    for overrides in ({"Ducks": 0}, {"Ducks": 1, "Season": 4}):
+    for overrides in ({"Ducks": 0}, {"Ducks": 1, "Season": 4, "Seasonal ice": 1}):
         state = sample(12, 0, Ducklings=12, Wakes=1, **overrides)
         assert state[1147] == 0
         assert not any(state[i] for i in range(1150, 1166))

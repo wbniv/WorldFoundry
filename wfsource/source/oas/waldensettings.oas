@@ -45,6 +45,9 @@ TYPEHEADER(Walden Settings,WaldenSettings)
     TYPEENTRYINT32(Blinking,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Blink the red eye at intervals")
     TYPEENTRYINT32(Head turns,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Look around and turn before the hourly dive")
     PROPERTY_SHEET_FOOTER
+    PROPERTY_SHEET_HEADER(Pond surface,1)
+    TYPEENTRYINT32(Seasonal ice,,0,1,0,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Follow the seasonal freeze unless Manual ice is enabled")
+    PROPERTY_SHEET_FOOTER
     @include planar_reflection.inc
     @include watercolor.inc
     @include clocktime.inc

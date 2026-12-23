@@ -191,7 +191,9 @@ def words(ids, f):
     795 read-mailbox abs 1.5 / 1 swap - ease 797 write-mailbox ;
 : surface
     {ctl("Manual ice")} if {ctl("Ice coverage")} 100 /
-    else month 2 < if 1 month 1.5 / ease - else month 8.5 - 1.5 / ease then then
+    else {ctl("Seasonal ice")} if
+        month 2 < if 1 month 1.5 / ease - else month 8.5 - 1.5 / ease then
+    else 0 then then
     {ctl("Ice transition")} 0 = if .5 >= if 1 else 0 then then 791 write-mailbox
     ice 1 < 774 show-gate ice .94 >= 778 show-gate
 
