@@ -13,9 +13,9 @@ The released APK contains 326,287,145 bytes. The original comparison below used 
 
 ## Implementation and dependencies
 
-1. **Build tools.** Add `python3-pil` to `task dev-setup`. The [Android setup guide](../../android/README.md#clocks-loading-artwork) covers existing machines. Python 3.10+ with JPEG-enabled Pillow is required on build and verification hosts. This release used Pillow 12.1.1 and libjpeg-turbo 2.1.5. No additional Android runtime library is needed.
-2. **Build inputs.** The [Gradle task](../../android/screensaver/build.gradle.kts) tracks the PNGs, mapping, [encoder](../../scripts/clocks_loading_art.py), Pillow and JPEG library versions. Clocks asset merging and release lint depend on the generated directory. Remove retired derivatives and previous PNG outputs when regenerating. Keep PNG masters in source control.
-3. **Runtime.** Select the file extension through the Clocks resource override. Preserve the dedicated monastery name, shared neutral fallback, display time, animation, custom indicators and screensaver suppression. Aquarium and standalone Crabs keep PNG. No engine changes.
+1. **Build tools.** Add `python3-pil` to `task dev-setup`. The [Android setup guide](../../android/README.md#screensaver-loading-artwork) covers existing machines. Python 3.10+ with JPEG-enabled Pillow is required on build and verification hosts. This release used Pillow 12.1.1 and libjpeg-turbo 2.1.5. No additional Android runtime library is needed.
+2. **Build inputs.** The [Gradle task](../../android/screensaver/build.gradle.kts) tracks the PNGs, mapping, [encoder](../../scripts/screensaver_loading_art.py), Pillow and JPEG library versions. Clocks asset merging and release lint depend on the generated directory. Remove retired derivatives and previous PNG outputs when regenerating. Keep PNG masters in source control.
+3. **Runtime.** Select the file extension through the Clocks resource override. Preserve the dedicated monastery name, shared neutral fallback, display time, animation, custom indicators and screensaver suppression. Aquarium and standalone Crabs subsequently adopted the same JPEG settings. No engine changes.
 4. **Gates.** Verify dimensions, JPEG quality and chroma sampling. Regenerate expected bytes in the [APK checker](../../scripts/check-screensaver-apk-assets.py). Reject missing, swapped, duplicate or stale paintings. Check stored level archives, roster, rotation and launcher branding. Compare level data and native libraries with the prior release.
 5. **Rollout.** Freeze the signed APK, try in-place updates through the coordinator, verify launch and inspect a real Cast1 title screen. Record unavailable devices. Keep the previous APK available for rollback.
 
@@ -142,7 +142,7 @@ SSIM measures structural similarity, with 1 indicating a match. These scores com
 
 ## Per-image measurements
 
-Sorted by shipped size, in kB. This is the Walden Pond release roster. Regenerate against the target branch before implementation because its roster can differ.
+The 26 Walden Pond release paintings are sorted by PNG size in decimal kB. Totals use exact bytes before rounding. **WebP 85 is the smallest total at 100%.** A value of 150% means the files take 1.5 times as much space. This comparison uses the original ImageMagick trial encodings.
 
 | Image | PNG | Lossless WebP | JPEG 95 | JPEG 90 | WebP 92 | WebP 85 |
 |---|---:|---:|---:|---:|---:|---:|
@@ -172,6 +172,8 @@ Sorted by shipped size, in kB. This is the Walden Pond release roster. Regenerat
 | `minute_machine` | 1,140 | 941 | 341 | 220 | 127 | 74 |
 | `mondriaan_cuckoo_village` | 1,017 | 848 | 275 | 179 | 90 | 58 |
 | `anamorphic_shards` | 905 | 755 | 218 | 132 | 59 | 34 |
+| **Total (kB)** | **57,242** | **42,462** | **18,011** | **12,586** | **9,359** | **6,636** |
+| **Size relative to smallest** | **862.7%** | **639.9%** | **271.4%** | **189.7%** | **141.0%** | **100.0%** |
 
 ## Reproduction
 

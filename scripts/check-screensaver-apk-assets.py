@@ -29,7 +29,7 @@ ROOT = Path(__file__).resolve().parent.parent
 GRADLE = ROOT / "android/screensaver/build.gradle.kts"
 sys.path.insert(0, str(ROOT / "scripts"))
 import level_manifest  # noqa: E402
-import clocks_loading_art  # noqa: E402
+import screensaver_loading_art  # noqa: E402
 
 
 def loading_art(flavor: str, gradle: Path = GRADLE) -> dict[str, str]:
@@ -63,7 +63,7 @@ ASSETS = {
               "assets/levels.manifest": "android/screensaver/src/choir/assets/levels.manifest"},
     "crabs": {"assets/cd.iff": "android/screensaver/build/crabs-assets/cd.iff",
               "assets/levels.manifest": "android/screensaver/src/crabs/assets/levels.manifest",
-              "assets/loading/crabs.png": loading_art("aquarium")["assets/loading/crabs.png"]},
+              "assets/loading/crabs.jpg": loading_art("aquarium")["assets/loading/crabs.jpg"]},
     "seahorse": {"assets/cd.iff": "wflevels/seahorse-screensaver-cd.iff"},
     "planted": {"assets/cd.iff": "wflevels/planted-screensaver-cd.iff",
                 "assets/planted-settings.json": "android/screensaver/src/planted/assets/planted-settings.json"},
@@ -182,11 +182,12 @@ def verify(apk: Path, flavor: str, root: Path = ROOT, check_levels: bool = True)
     verify_bundle_storage(apk)
     with zipfile.ZipFile(apk) as archive:
         packaged = {}
-        if flavor == "clocks":
-            expected_art = loading_art("clocks")
+        art_prefixes = ("assets/loading/", "assets/gompa-loading.")
+        expected_art = {name for name in ASSETS[flavor] if name.startswith(art_prefixes)}
+        if expected_art:
             seen = set()
             for name in archive.namelist():
-                if name.endswith("/") or not name.startswith(("assets/loading/", "assets/gompa-loading.")):
+                if name.endswith("/") or not name.startswith(art_prefixes):
                     continue
                 if name not in expected_art or name in seen:
                     raise ValueError(f"{apk}: unexpected or duplicate loading artwork {name}")
@@ -196,8 +197,8 @@ def verify(apk: Path, flavor: str, root: Path = ROOT, check_levels: bool = True)
                 actual = archive.read(member)
             except KeyError as error:
                 raise ValueError(f"{apk}: missing {member}") from error
-            expected = (clocks_loading_art.encode(root / source)
-                        if flavor == "clocks" and member in expected_art else (root / source).read_bytes())
+            expected = (screensaver_loading_art.encode(root / source)
+                        if member in expected_art else (root / source).read_bytes())
             if actual != expected:
                 raise ValueError(f"{apk}: {member} differs from {source}")
             packaged[member] = actual

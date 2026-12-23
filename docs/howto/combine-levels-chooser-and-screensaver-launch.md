@@ -379,9 +379,9 @@ The level list is not in the registry: the coordinator and the tray read it from
 
 A title screen stays up for at least 2&nbsp;s in Aquarium, WF Crabs and WF Clocks, however fast the level loads, and any key dismisses it once the level has loaded. The time is the `loading_title_min_ms` resource: 2000 in `android/screensaver/src/{aquarium,clocks,crabs}/res/values/loading.xml`, and 0 (no hold) in `src/main/res/values/loading.xml` for every other package. A new package that wants titles seen adds its own `loading.xml`. The level runs underneath while the title is up, and screensavers skip the loading screen. `tests/test_loading_art.py` checks the values.
 
-The Android player uses each level ID from `levels.manifest`. Keep the original painting as an opaque RGB PNG. Clocks maps it to `loading/<level-id>.jpg` in `clocksLoadingArt` in `android/screensaver/build.gradle.kts`. Use `gompa-loading.jpg` for the monastery. Aquarium and standalone Crabs keep their PNG paths. A missing file leaves the neutral panel.
+The Android player uses each level ID from `levels.manifest`. Keep the original painting as an opaque RGB PNG. An RGBA source is accepted only when every pixel is fully opaque. Clocks maps it to `loading/<level-id>.jpg` in `clocksLoadingArt` in `android/screensaver/build.gradle.kts`. Use `gompa-loading.jpg` for the monastery. Aquarium maps its paintings to `loading/<tank-id>.jpg` in `aquariumLoadingArt`. Standalone Crabs uses `loading/crabs.jpg`. A missing file leaves the neutral panel.
 
-Add one pair per line. The `encodeClocksLoadingArt` task uses [Pillow](../../android/README.md#clocks-loading-artwork) to generate a full-size JPEG at quality 90 with 4:4:4 sampling. Keep lettering and progress graphics in the Android view. The two specialized screens use these sources.
+Add one pair per line. The shared Gradle function `registerLoadingArt` uses [Pillow](../../android/README.md#screensaver-loading-artwork) to generate a full-size JPEG at quality 90 with 4:4:4 sampling. Keep lettering and progress graphics in the Android view. The two specialized screens use these sources.
 
 | Level id | Packaged asset | Source | Source size |
 |---|---|---|---|
@@ -398,7 +398,7 @@ The engine reports a generation for each load and, since 2026‑12‑14, six ord
 
 For macOS and iOS builds, `WF_LOADING_ASSETS_DIR` names a build input directory containing `levels.manifest` and optional `<level-id>.png` images. CMake bundles the manifest separately and images under `Resources/loading`, so they are available before `cd.iff` is loaded. Keep the manifest order aligned with the bundle; for a standalone `-L` launch use a one-entry manifest. Omitting the directory uses the neutral fallback. The native hosts use the same level identifiers and retain Gompa's waving flag treatment. Add the manifest and image sources to the app's dependency tree, and verify the packaged resources, artwork, transition, orientation and lifecycle on each target. CodeMagic's `WF_LOADING_TEST_HOLD_MS` is an opt-in, bounded test capture delay; it must not be enabled in normal builds.
 
-The Aquarium package has its own list, `aquariumLoadingArt`, with all 12 tanks. Each tank's title screen is concept art from [docs/plans/2026-12-17-aquarium-title-concept-art](../plans/2026-12-17-aquarium-title-concept-art.md), never an engine capture, with the plain bar. `tests/test_loading_art.py` requires every tank in `wflevels/aquarium-menu.manifest` to have one, and `scripts/check-screensaver-apk-assets.py aquarium <apk>` checks the packaged bytes.
+The Aquarium package has its own list, `aquariumLoadingArt`, with all 14 tanks. Each tank's title screen is concept art from [docs/plans/2026-12-17-aquarium-title-concept-art](../plans/2026-12-17-aquarium-title-concept-art.md). Android draws the title and animated progress indicator over the JPEG. `tests/test_loading_art.py` requires every tank in `wflevels/aquarium-menu.manifest` to have one, and `scripts/check-screensaver-apk-assets.py aquarium <apk>` checks the packaged bytes.
 
 ## 10. Check your work
 

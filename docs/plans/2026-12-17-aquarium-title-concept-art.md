@@ -4,6 +4,40 @@
 
 The player already shows a loading screen with the tank's name ([loading screens](../howto/combine-levels-chooser-and-screensaver-launch.md#loading-screens)). The Aquarium had no artwork for it, and a tank loads in about 0.23&nbsp;s on cast1, too fast to see.
 
+## 23 December 2026 · Android packaging
+
+All 14 tanks now use full-size JPEG 90 paintings with 4:4:4 chroma sampling. The [shared encoder](../../scripts/screensaver_loading_art.py) uses the [same build dependencies as Clocks](../../android/README.md#screensaver-loading-artwork). The original paintings remain PNGs. The title and progress graphics are drawn separately. The generated JPEGs preserve 1280 × 720 resolution. Seahorse Grid's redundant alpha channel is dropped only after verifying every pixel is opaque.
+
+Aquarium and standalone Crabs both load the [orange crab on shore and blue crab in the water](2026-12-17-aquarium-title-concept-art/art/crabs.png). The [sunset painting](2026-12-15-aquarium-about/art/crabs.png) stays on the About page. The two APKs must contain identical bytes at `assets/loading/crabs.jpg`.
+
+| Release APK | PNG control | JPEG 90 | Saved |
+|---|---:|---:|---:|
+| Aquarium | 124.03 MB | 108.80 MB | 15.23 MB |
+| Standalone Crabs | 15.71 MB | 14.56 MB | 1.15 MB |
+
+### Per-image measurements
+
+Sizes are decimal kB from the signed Aquarium APKs. Totals use unrounded bytes. The smaller total is 100%. Crabs counts once in the Aquarium roster.
+
+| Tank | PNG | JPEG 90 |
+|---|---:|---:|
+| `aquarium_thai_reef` | 2,085 | 701 |
+| `aquarium_sea_stars` | 1,870 | 565 |
+| `aquarium_blue_shrimp` | 1,797 | 547 |
+| `aquarium_tiger_barbs` | 1,670 | 480 |
+| `aquarium_jellyfish` | 1,621 | 427 |
+| `aquarium` | 1,604 | 454 |
+| `aquarium_discus` | 1,587 | 419 |
+| `crabs` | 1,549 | 400 |
+| `aquarium_plants` | 1,547 | 426 |
+| `aquarium_betta` | 1,512 | 388 |
+| `aquarium_thai_reef_anime` | 1,504 | 465 |
+| `aquarium_lionfish` | 1,476 | 361 |
+| `aquarium_arowana` | 1,235 | 246 |
+| `seahorse_grid` | 98 | 51 |
+| **Total (kB)** | **21,155** | **5,929** |
+| **Size relative to smallest** | **356.8%** | **100.0%** |
+
 ## Design
 
 ```mermaid
@@ -12,7 +46,8 @@ flowchart LR
   S["reef painting (style)<br/>About picture (contents)"] --> C
   C --> A["art/&lt;tank&gt;.png<br/>1280 x 720"]
   A --> G["aquariumLoadingArt<br/>in build.gradle.kts"]
-  G --> K["APK assets/loading/"]
+  G --> J["JPEG 90 · 4:4:4"]
+  J --> K["APK assets/loading/&lt;tank&gt;.jpg"]
 ```
 
 ```mermaid

@@ -25,7 +25,7 @@ def write_aligned(archive, member, data, compress_type=ZIP_STORED):
 def fixture_payload(member, path):
     if member.endswith(".jpg"):
         Image.new("RGB", (12, 9), "navy").save(path)
-        return check.clocks_loading_art.encode(path)
+        return check.screensaver_loading_art.encode(path)
     return path.read_bytes()
 
 
@@ -205,15 +205,19 @@ def test_a_level_whose_head_is_in_the_bundle_but_whose_tail_differs_is_stale(tmp
     assert check.stale_levels(b"xx" + b"HEAD" * 100 + b"the OLD end" + level, manifest) == []   # a later copy counts
 
 
-def test_clocks_rejects_swapped_art_and_extra_png(tmp_path, monkeypatch):
+@pytest.mark.parametrize("flavor,member", [
+    ("clocks", "assets/gompa-loading.jpg"),
+    ("aquarium", "assets/loading/crabs.jpg"),
+])
+def test_rejects_swapped_art_and_extra_png(tmp_path, monkeypatch, flavor, member):
     monkeypatch.setattr(check, "verify_rotation", lambda *_: None)
-    apk = roster_root(tmp_path, "clocks", lambda first, second: first + second)
+    apk = roster_root(tmp_path, flavor, lambda first, second: first + second)
     with ZipFile(apk, "a") as archive:
         archive.writestr("assets/loading/old.png", b"old")
     with pytest.raises(ValueError, match="unexpected or duplicate"):
-        check.verify(apk, "clocks", tmp_path)
-    apk = roster_root(tmp_path, "clocks", lambda first, second: first + second)
-    source = check.ASSETS["clocks"]["assets/gompa-loading.jpg"]
+        check.verify(apk, flavor, tmp_path)
+    apk = roster_root(tmp_path, flavor, lambda first, second: first + second)
+    source = check.ASSETS[flavor][member]
     Image.new("RGB", (12, 9), "red").save(tmp_path / source)
-    with pytest.raises(ValueError, match=r"gompa-loading.jpg differs"):
-        check.verify(apk, "clocks", tmp_path)
+    with pytest.raises(ValueError, match="jpg differs"):
+        check.verify(apk, flavor, tmp_path)

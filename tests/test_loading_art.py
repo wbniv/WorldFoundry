@@ -99,7 +99,7 @@ def test_every_clock_level_has_its_own_loading_art():
     source = VIEW.read_text()
     assert 'prayerFlags ? "gompa-loading" : "loading/" + levelId' in source
     assert 'name + context.getString(R.string.loading_art_suffix)' in source
-    for flavor, suffix in (("main", "png"), ("clocks", "jpg")):
+    for flavor, suffix in (("main", "png"), ("clocks", "jpg"), ("aquarium", "jpg"), ("crabs", "jpg")):
         resource = ROOT / f"android/screensaver/src/{flavor}/res/values/loading.xml"
         assert f'>.{suffix}</string>' in resource.read_text()
     assert re.search(r"catch \(java\.io\.FileNotFoundException missing\) \{[^}]*\}\s*artwork = image;", source)
@@ -125,7 +125,7 @@ AQUARIUM_ROSTER = ROOT / "wflevels/aquarium-menu.manifest"
 
 
 def aquarium_art():
-    return {member.removeprefix("assets/loading/").removesuffix(".png"): source
+    return {member.removeprefix("assets/loading/").removesuffix(".jpg"): source
             for member, source in check.loading_art("aquarium").items()}
 
 
@@ -138,7 +138,7 @@ def test_every_aquarium_tank_has_a_title_screen_the_apk_check_verifies():
 
 @pytest.mark.parametrize("tank", sorted(aquarium_art()))
 def test_aquarium_title_art_decodes(tank):
-    assert aquarium_art()[tank] == f"docs/plans/2026-12-17-aquarium-title-concept-art/art/{tank}.png"  # concept art
+    assert aquarium_art()[tank] == f"docs/plans/2026-12-17-aquarium-title-concept-art/art/{tank}.png"
     assert decode_png((ROOT / aquarium_art()[tank]).read_bytes()) == (1280, 720)
 
 
@@ -149,7 +149,7 @@ def test_clock_title_is_concept_art_not_an_engine_capture(level):
 
 
 def test_standalone_crabs_shares_the_aquarium_painting():
-    member = "assets/loading/crabs.png"
+    member = "assets/loading/crabs.jpg"
     assert check.ASSETS["crabs"][member] == check.ASSETS["aquarium"][member]
 
 
@@ -206,7 +206,7 @@ def test_mock_renders_the_lava_halo_without_a_bar():
     assert tan not in row, "no generic bar"
 
 
-def test_clocks_encoder_preserves_dimensions_and_full_chroma(tmp_path):
+def test_loading_encoder_preserves_dimensions_and_full_chroma(tmp_path):
     from PIL import Image, JpegImagePlugin
 
     source = ROOT / GOMPA[1]
@@ -214,7 +214,7 @@ def test_clocks_encoder_preserves_dimensions_and_full_chroma(tmp_path):
     assets.mkdir()
     (assets / "gompa-loading.png").write_bytes(b"stale")
     target = "gompa-loading.jpg"
-    check.clocks_loading_art.generate(assets, [str(source), target])
+    check.screensaver_loading_art.generate(assets, [str(source), target])
     assert list(assets.iterdir()) == [assets / target]
     with Image.open(assets / target) as encoded, Image.open(source) as original:
         encoded.load()
@@ -223,4 +223,19 @@ def test_clocks_encoder_preserves_dimensions_and_full_chroma(tmp_path):
         assert JpegImagePlugin.get_sampling(encoded) == 0
         assert encoded.quantization[0][:8] == [3, 2, 2, 3, 5, 8, 10, 12]
     with pytest.raises(ValueError, match="duplicate"):
-        check.clocks_loading_art.generate(assets, [str(source), target] * 2)
+        check.screensaver_loading_art.generate(assets, [str(source), target] * 2)
+
+
+def test_loading_art_accepts_only_opaque_alpha(tmp_path):
+    from PIL import Image
+
+    source = tmp_path / "painting.png"
+    image = Image.new("RGBA", (8, 8), (12, 34, 56, 255))
+    image.save(source)
+    opaque = check.screensaver_loading_art.encode(source)
+    image.convert("RGB").save(source)
+    assert check.screensaver_loading_art.encode(source) == opaque
+    image.putpixel((0, 0), (12, 34, 56, 254))
+    image.save(source)
+    with pytest.raises(ValueError, match="opaque"):
+        check.screensaver_loading_art.encode(source)

@@ -4,6 +4,12 @@ On Android TV, choose **WF Crabs** as an independent screensaver or select
 **Crabs** inside **WF Aquarium**. Both open in Tour. Build them with
 `task build-crabs-apk` and `task build-aquarium-screensaver-apk` respectively.
 
+Both apps encode [the mangrove painting](../../docs/plans/2026-12-17-aquarium-title-concept-art/art/crabs.png)
+as `loading/crabs.jpg` at quality 90 with 4:4:4 sampling. Look for the orange
+fiddler crab on the shore and the blue crab in the water. The [sunset painting](../../docs/plans/2026-12-15-aquarium-about/art/crabs.png)
+belongs on the About page. Update the shared `aquariumLoadingArt` mapping once
+for both loading screens.
+
 The standalone launcher uses the [shared WF badge](../../docs/reference/android-brand-badge.md#adding-a-standalone-android-screensaver).
 After changing either clean image in `android/screensaver/art-src/crabs-*.png`,
 run `python3 scripts/gen-screensaver-android-icons.py crabs`, then rebuild the APK.

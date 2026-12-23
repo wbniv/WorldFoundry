@@ -10,39 +10,47 @@ val copyAquariumLevelCatalog by tasks.registering(Copy::class) {
     rename { "levels.manifest" }
     into(aquariumCatalogAssets)
 }
+fun registerLoadingArt(
+    flavor: String,
+    artwork: List<Pair<String, String>>,
+    output: Provider<Directory>,
+) = tasks.register<Exec>("encode${flavor}LoadingArt") {
+    val encoder = rootProject.file("../scripts/screensaver_loading_art.py")
+    val sources = artwork.map { rootProject.file("../" + it.first) }
+    inputs.property("jpegEncoder", providers.exec {
+        commandLine("python3", encoder, "--version")
+    }.standardOutput.asText)
+    inputs.file(encoder)
+    inputs.files(sources)
+    inputs.property("mapping", artwork.map { it.toString() })
+    outputs.dir(output)
+    commandLine("python3", encoder, output.get().asFile)
+    artwork.forEachIndexed { index, (_, asset) -> args(sources[index], asset) }
+}
+
 val aquariumLoadingAssets = layout.buildDirectory.dir("generated/loadingArt/aquarium/assets")
 // The Aquarium's title screens, as clocksLoadingArt below: each tank's concept art (never an engine capture), one pair per line.
 val aquariumLoadingArt = listOf(
-    "docs/plans/2026-12-17-aquarium-title-concept-art/art/aquarium.png" to "loading/aquarium.png",
-    "docs/plans/2026-12-17-aquarium-title-concept-art/art/aquarium_blue_shrimp.png" to "loading/aquarium_blue_shrimp.png",
-    "docs/plans/2026-12-17-aquarium-title-concept-art/art/aquarium_betta.png" to "loading/aquarium_betta.png",
-    "docs/plans/2026-12-17-aquarium-title-concept-art/art/aquarium_jellyfish.png" to "loading/aquarium_jellyfish.png",
-    "docs/plans/2026-12-17-aquarium-title-concept-art/art/aquarium_lionfish.png" to "loading/aquarium_lionfish.png",
-    "docs/plans/2026-12-17-aquarium-title-concept-art/art/aquarium_plants.png" to "loading/aquarium_plants.png",
-    "docs/plans/2026-12-17-aquarium-title-concept-art/art/aquarium_arowana.png" to "loading/aquarium_arowana.png",
-    "docs/plans/2026-12-17-aquarium-title-concept-art/art/aquarium_tiger_barbs.png" to "loading/aquarium_tiger_barbs.png",
-    "docs/plans/2026-12-17-aquarium-title-concept-art/art/aquarium_thai_reef.png" to "loading/aquarium_thai_reef.png",
-    "docs/plans/2026-12-17-aquarium-title-concept-art/art/aquarium_thai_reef_anime.png" to "loading/aquarium_thai_reef_anime.png",
-    "docs/plans/2026-12-17-aquarium-title-concept-art/art/aquarium_sea_stars.png" to "loading/aquarium_sea_stars.png",
-    "docs/plans/2026-12-17-aquarium-title-concept-art/art/aquarium_discus.png" to "loading/aquarium_discus.png",
-    "docs/plans/2026-12-17-aquarium-title-concept-art/art/crabs.png" to "loading/crabs.png",
-    "docs/plans/2026-12-17-aquarium-title-concept-art/art/seahorse_grid.png" to "loading/seahorse_grid.png",
+    "docs/plans/2026-12-17-aquarium-title-concept-art/art/aquarium.png" to "loading/aquarium.jpg",
+    "docs/plans/2026-12-17-aquarium-title-concept-art/art/aquarium_blue_shrimp.png" to "loading/aquarium_blue_shrimp.jpg",
+    "docs/plans/2026-12-17-aquarium-title-concept-art/art/aquarium_betta.png" to "loading/aquarium_betta.jpg",
+    "docs/plans/2026-12-17-aquarium-title-concept-art/art/aquarium_jellyfish.png" to "loading/aquarium_jellyfish.jpg",
+    "docs/plans/2026-12-17-aquarium-title-concept-art/art/aquarium_lionfish.png" to "loading/aquarium_lionfish.jpg",
+    "docs/plans/2026-12-17-aquarium-title-concept-art/art/aquarium_plants.png" to "loading/aquarium_plants.jpg",
+    "docs/plans/2026-12-17-aquarium-title-concept-art/art/aquarium_arowana.png" to "loading/aquarium_arowana.jpg",
+    "docs/plans/2026-12-17-aquarium-title-concept-art/art/aquarium_tiger_barbs.png" to "loading/aquarium_tiger_barbs.jpg",
+    "docs/plans/2026-12-17-aquarium-title-concept-art/art/aquarium_thai_reef.png" to "loading/aquarium_thai_reef.jpg",
+    "docs/plans/2026-12-17-aquarium-title-concept-art/art/aquarium_thai_reef_anime.png" to "loading/aquarium_thai_reef_anime.jpg",
+    "docs/plans/2026-12-17-aquarium-title-concept-art/art/aquarium_sea_stars.png" to "loading/aquarium_sea_stars.jpg",
+    "docs/plans/2026-12-17-aquarium-title-concept-art/art/aquarium_discus.png" to "loading/aquarium_discus.jpg",
+    "docs/plans/2026-12-17-aquarium-title-concept-art/art/crabs.png" to "loading/crabs.jpg",
+    "docs/plans/2026-12-17-aquarium-title-concept-art/art/seahorse_grid.png" to "loading/seahorse_grid.jpg",
 )
-val copyAquariumLoadingArt by tasks.registering(Copy::class) {
-    aquariumLoadingArt.forEach { (source, asset) ->
-        from(rootProject.file("../$source")) {
-            rename { asset.substringAfterLast('/') }
-            into(asset.substringBeforeLast('/', ""))
-        }
-    }
-    into(aquariumLoadingAssets)
-}
+val encodeAquariumLoadingArt = registerLoadingArt("Aquarium", aquariumLoadingArt, aquariumLoadingAssets)
 val crabsLoadingAssets = layout.buildDirectory.dir("generated/loadingArt/crabs/assets")
-val copyCrabsLoadingArt by tasks.registering(Copy::class) {
-    val (source, asset) = aquariumLoadingArt.single { it.second == "loading/crabs.png" }
-    from(rootProject.file("../$source")) { into(asset.substringBeforeLast('/')) }
-    into(crabsLoadingAssets)
-}
+val encodeCrabsLoadingArt = registerLoadingArt(
+    "Crabs", listOf(aquariumLoadingArt.single { it.second == "loading/crabs.jpg" }), crabsLoadingAssets
+)
 // WF Clocks (docs/plans/2026-11-21-tide-harbour-clock.md): the same, from wflevels/clocks-menu.manifest.
 // Test builds only (task build-clocks-two-entry-apk): -PwfClocksManifest=<manifest> and
 // -PwfClocksAssets=<dir holding its cd.iff> replace the shipped roster and bundle for that build.
@@ -84,19 +92,7 @@ val clocksLoadingArt = listOf(
     "docs/plans/2026-12-19-mondriaan-cuckoo-village/loading-1280x720.png" to "loading/mondriaan_cuckoo_village.jpg",
     "docs/investigations/cuckoo-village-concepts/van-gogh-auvers.png" to "loading/midnight_painters.jpg",
 )
-val encodeClocksLoadingArt by tasks.registering(Exec::class) {
-    val encoder = rootProject.file("../scripts/clocks_loading_art.py")
-    val sources = clocksLoadingArt.map { rootProject.file("../" + it.first) }
-    inputs.property("jpegEncoder", providers.exec {
-        commandLine("python3", encoder, "--version")
-    }.standardOutput.asText)
-    inputs.file(encoder)
-    inputs.files(sources)
-    inputs.property("mapping", clocksLoadingArt.map { it.toString() })
-    outputs.dir(clocksLoadingAssets)
-    commandLine("python3", encoder, clocksLoadingAssets.get().asFile)
-    clocksLoadingArt.forEachIndexed { index, (_, asset) -> args(sources[index], asset) }
-}
+val encodeClocksLoadingArt = registerLoadingArt("Clocks", clocksLoadingArt, clocksLoadingAssets)
 val adventAssets = (findProperty("wfAdventAssets") as String?)?.let { file(it) }
     ?: layout.buildDirectory.dir("advent-assets").get().asFile
 val copyClocksLevelCatalog by tasks.registering(Copy::class) {
@@ -260,13 +256,13 @@ tasks.matching { it.name.startsWith("mergeClocks") && it.name.endsWith("Assets")
 tasks.matching { it.name.contains("Clocks") && it.name.contains("lintVital", ignoreCase = true) }
     .configureEach { dependsOn(encodeClocksLoadingArt) }
 tasks.matching { it.name.startsWith("mergeAquarium") && it.name.endsWith("Assets") }
-    .configureEach { dependsOn(copyAquariumLoadingArt) }
+    .configureEach { dependsOn(encodeAquariumLoadingArt) }
 tasks.matching { it.name.contains("Aquarium") && it.name.contains("lintVital", ignoreCase = true) }
-    .configureEach { dependsOn(copyAquariumLoadingArt) }
+    .configureEach { dependsOn(encodeAquariumLoadingArt) }
 tasks.matching { it.name.startsWith("mergeCrabs") && it.name.endsWith("Assets") }
-    .configureEach { dependsOn(copyCrabsLoadingArt) }
+    .configureEach { dependsOn(encodeCrabsLoadingArt) }
 tasks.matching { it.name.contains("Crabs") && it.name.contains("lintVital", ignoreCase = true) }
-    .configureEach { dependsOn(copyCrabsLoadingArt) }
+    .configureEach { dependsOn(encodeCrabsLoadingArt) }
 
 // Include the instrument panel only in explicitly requested lab builds.
 if (providers.gradleProperty("soundCheck").orNull == "true")

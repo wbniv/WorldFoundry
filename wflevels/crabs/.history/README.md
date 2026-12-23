@@ -1,11 +1,16 @@
 | Date | Change |
 |------|--------|
+| [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/f81b64653) | Colour Blender helper volumes by role and exclude them from renders |
 | [2026-12-21](https://github.com/wbniv/WorldFoundry/commit/1ce82e674) | Author Crabs runtime placement with Blender volumes or scripted bounds |
 | [2026-12-21](https://github.com/wbniv/WorldFoundry/commit/ec6ce7656) | Show illustrated About pages for 24 Clocks and 14 Aquarium levels |
 | [2026-12-21](https://github.com/wbniv/WorldFoundry/commit/ff57045e5) | Brand the standalone WF Crabs launcher and verify screensaver badges in release APKs |
 | [2026-12-21](https://github.com/wbniv/WorldFoundry/commit/6ef2aa0a4) | Build a seven-species Crabs shoreline with shared rigs and seeded group placement |
 
 <!--history-meta v1
+f81b64653	author	Will Norris
+f81b64653	added	1
+f81b64653	deleted	0
+f81b64653	files	1
 1ce82e674	author	Will Norris
 1ce82e674	added	102
 1ce82e674	deleted	26
