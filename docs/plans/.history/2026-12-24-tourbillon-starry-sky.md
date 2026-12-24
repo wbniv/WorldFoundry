@@ -1,11 +1,17 @@
 | Date | Change |
 |------|--------|
+| [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/29815d72a) | Plan connected rings for the Triple-axis Tourbillon |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/53e0d59e5) | Record the starry sky on the Pixel and cast2, and the verdict |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/a7606ef9e) | Record that cast1 had no room for the pack with the starry sky |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/19845d5bc) | Give the Triple-axis Tourbillon a starry sky |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/810364edd) | Plan a starry sky for the Triple-axis Tourbillon |
 
 <!--history-meta v1
+29815d72a	author	Will Norris
+29815d72a	added	2
+29815d72a	deleted	0
+29815d72a	files	1
+29815d72a	body	None of the rings is mounted on the one outside it, and the outer ring passes\nthrough its side posts. The plan hangs each on pins in bearings, with a mockup.\nAlso records the one cast1 launch with the starry sky (17.53 fps).\n\nCo-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqMwFQ6ccdpbpsRCBAH
 53e0d59e5	author	Will Norris
 53e0d59e5	added	6
 53e0d59e5	deleted	2

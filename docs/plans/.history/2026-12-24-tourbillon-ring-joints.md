@@ -1,9 +1,15 @@
 | Date | Change |
 |------|--------|
+| [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/5171f7320) | Restore the tourbillon settings object's class and fix the rollover check |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/b2e7b9f9e) | Connect the Triple-axis Tourbillon's rings |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/29815d72a) | Plan connected rings for the Triple-axis Tourbillon |
 
 <!--history-meta v1
+5171f7320	author	Will Norris
+5171f7320	added	12
+5171f7320	deleted	10
+5171f7320	files	1
+5171f7320	body	The starry sky commit compiled tourbillonsettings.oad without the class list,\nso its default MovementClass went from 45 to 0 and the next level build saved\nthat. Recompiled with --objects-lc; a test now fails on a zero class.\n\nThe rollover check assumed little time between samples. It now matches each\nsample to the model at its own moment and requires both sides of the boundary.\n\nCo-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqMwFQ6ccdpbpsRCBAH
 b2e7b9f9e	author	Will Norris
 b2e7b9f9e	added	73
 b2e7b9f9e	deleted	8

@@ -1,6 +1,6 @@
 # Connect the Triple-axis Tourbillon's rings
 
-**Status:** built 2026‑12‑24 and checked in the desktop engine; cast1 and your look on the TV to come. · **Asked:** "i don't think all the rings are connected at their connection points correctly"
+**Status:** built 2026‑12‑24 and checked in the desktop engine and on cast1; your look on the TV to come. · **Asked:** "i don't think all the rings are connected at their connection points correctly"
 
 ## What is wrong
 
@@ -167,7 +167,16 @@ No engine code, and no settings change. Phase 1 is `joints.py` with its tests, p
 
 7. Three `task chromecast:profile` launches on cast1: the frame rate is no lower than with today's model (17.5 fps with the sky, one launch; 18.4 to 18.9 fps without it).
 
-    Pending.
+    ```console
+    $ task chromecast:profile DEVICE=chromecast-test-01 APP=clocks APK=clocks-joints-214a809d.apk LARGE_APK=336149077   (×3)
+    J-f0f77ab40a5e installed 214a809d  fps 18.32  p50 50.1 ms
+    J-72a93548a9fb installed 214a809d  fps 17.94  p50 50.1 ms
+    J-d94abbdd5df5 installed 214a809d  fps 18.06  p50 50.1 ms
+    ```
+
+    ![The connected rings on cast1, at Night](2026-12-24-tourbillon-ring-joints/cast1.png)
+
+    **PASS:** 17.9 to 18.3 fps, no lower than the 17.5 with the sky and the old model. All of it is well under the 30 fps floor, as this clock already was without the sky.
 
 8. On the TV: the rings look connected and the clock still reads. That is your call.
 
@@ -177,16 +186,16 @@ No engine code, and no settings change. Phase 1 is `joints.py` with its tests, p
 
 **Fixed after the first commit:** the starry sky commit (`19845d5bc`) had compiled the tourbillon's settings schema without the class list, which left its default class at 0 instead of 45. The first ring build picked that up. The schema is recompiled, a test now fails on a zero class, and steps 1 to 6 were run again. The rollover check's first version also depended on the frame rate and failed on a loaded machine; it now compares each sample with the model at its own moment, and requires samples on both sides of the six-minute boundary.
 
-**Not verified:** cast1, a TV or a phone, the frame rate, and the motion itself (only stills and angles).
+**Not verified:** a TV or a phone by eye, and the motion itself (only stills and angles).
 
 ### Checklist
 
 - [x] **Tests.** 15 new and 62 existing tourbillon and clock tests pass.
 - [x] **Baseline failures.** None in the tests run.
 - [x] **Generated files.** The tourbillon level files; the settings file came out unchanged.
-- [ ] **Real target.** cast1, three launches.
+- [x] **Real target.** cast1, three launches. Also installed on cast2 and the Pixel, verified by hash; the tablet was offline.
 - [x] **Evidence.** Output under steps 1 to 6 and the engine captures beside this plan.
-- [ ] **Shared state restored.** Devices keep their selections and settings.
+- [x] **Shared state restored.** No selection or setting was changed.
 - [x] **Docs.** This plan and the original plan's note.
 - [x] **TODO.** `[verify T3]` until steps 7 and 8.
 - [x] **Commits.** Only tourbillon files.

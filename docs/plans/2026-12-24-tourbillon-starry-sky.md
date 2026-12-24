@@ -136,7 +136,7 @@ Unmeasured. The mattes draw only the uncovered pixels, but behind this clock tha
 
 **Installed:** the Clocks pack with the sky (SHA‑256 `ad5814ac…`) is on the Pixel 8 Pro (J‑20e8c187fe6c) and cast2 (J‑34bf2ec7222b), each verified by installed hash. The tablet was offline, and cast1 had no room for it.
 
-**Frame rate with the sky on cast1:** one launch so far, 17.53 fps (J‑77e5a0af520d), against 18.4 to 18.9 without it. The other two launches were not queued, so step 8 is not complete.
+**Frame rate with the sky on cast1:** measured later on the pack with the connected rings: 17.94 to 18.32 fps, against 18.4 to 18.9 without the sky (on the old rings).
 
 ## What changed from the plan
 
@@ -257,13 +257,14 @@ Today's clock, without the sky, on cast1, three launches of the pack built at 09
 
 
     ```console
-    $ task chromecast:profile DEVICE=chromecast-test-01 APP=clocks APK=clocks-starry-sky-ad5814ac.apk LARGE_APK=336015427   (×3)
-    J-bbdbd0325a93 refused INSTALL_FAILED_INSUFFICIENT_STORAGE installed 70bdb3e22568
-    J-d4e712eb186c refused INSTALL_FAILED_INSUFFICIENT_STORAGE installed 70bdb3e22568
-    J-ed3376a44a75 refused INSTALL_FAILED_INSUFFICIENT_STORAGE installed 70bdb3e22568
+    $ task chromecast:profile DEVICE=chromecast-test-01 APP=clocks APK=clocks-joints-214a809d.apk LARGE_APK=336149077   (×3)
+    J-f0f77ab40a5e installed 214a809d  fps 18.32  p50 50.1 ms
+    J-72a93548a9fb installed 214a809d  fps 17.94  p50 50.1 ms
+    J-d94abbdd5df5 installed 214a809d  fps 18.06  p50 50.1 ms
     ```
 
-    **FAIL:** cast1 has no room for the 336 MB pack, so the sky has not run there and there is no frame rate for it. It still has this morning's pack, without the sky. Freeing space means removing something from the device, which needs your permission.
+    **FAIL:** installed and verified by hash, but 17.9 to 18.3 fps, under the 30 fps floor. The clock was already at 18.4 to 18.9 fps without the sky. These runs are on the pack with the connected rings; three earlier attempts with the sky alone were refused for storage, then one launch gave 17.53 fps.
+
 9. On the TV: the twinkling can be seen and is not distracting, and the clock still reads at Night. That is your call.
 
 
@@ -278,7 +279,7 @@ Today's clock, without the sky, on cast1, three launches of the pack built at 09
 - [x] **Regression guard.** n/a: new feature. The brass-edge bleed was found by step 6's pixel comparison, which has no unit test.
 - [x] **Baseline failures.** `test_global_level_settings.py`: 180 passed, 1 failed on `balconysettings.oas` (Off|On radio buttons), which this work does not touch.
 - [x] **Generated files fresh.** Level, settings header and schema, phone settings asset rebuilt from sources. Three settings rows moved the ID numbers of the Display and About rows; saved values are stored by name, so none is lost.
-- [ ] **Real target.** Baseline measured; the three installs of the build with the sky were refused for storage.
+- [x] **Real target.** cast1, three launches with the sky and connected rings; under the 30 fps floor (step 8). Installed on cast2 and the Pixel too.
 - [x] **Before and after evidence.** [before](2026-12-24-tourbillon-starry-sky/before.png), [after](2026-12-24-tourbillon-starry-sky/engine-night.png).
 - [x] **Shared state restored.** cast1 keeps its earlier pack (hash read back after each refused install); no setting was changed.
 - [x] **Docs.** This plan; a background note in the first tourbillon plan.
