@@ -55,3 +55,7 @@ The hour subdial has marks rather than numerals. Two small warm lamps at the top
 ![After the change, the pedestal lamps are on at 22:08.](2026-11-24-triple-axis-tourbillon/night-night-sweep.png)
 
 The standalone rebuilt; both PC captures passed the existing hand, cage, bead and camera checks. Verify the lamps and bead remain distinguishable along the full camera path, plus switching boundaries, time jumps and Chromecast readability and profiling. This change is not yet in the installed APK.
+
+## Background, 2026‑12‑24
+
+The flat background is now the **Plain** choice of a new **Sky** setting; the default is a night sky with twinkling stars. See the [starry sky plan](2026-12-24-tourbillon-starry-sky.md).

@@ -1,0 +1,5 @@
+# The night sky is 512 x 256 (plan docs/plans/2026-12-24-tourbillon-starry-sky.md); it joins the brass in the perm page.
+PAGEX=256
+PAGEY=256
+PERMPAGEX=512
+PERMPAGEY=512

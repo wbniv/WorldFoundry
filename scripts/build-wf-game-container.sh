@@ -50,6 +50,7 @@ rsync -a -m --delete \
     --exclude '/cmake-build-*' --exclude '/android' \
     --include '/docs/' --include '/docs/**/' --include '/wflevels/' --include '/wflevels/**/' \
     --include='/docs/**/*.'{c,cc,cpp,h,hpp,inc} --include='/wflevels/**/*.'{c,cc,cpp,h,hpp,inc} \
+    --include='/wflevels/*.'{c,cc,cpp,h,hpp,inc} \
     --exclude '/docs/**' --exclude '/wflevels/**' \
     --exclude '/engine/wf_game' --exclude '/engine/wf_game-dev' --exclude 'target/' --exclude 'node_modules/' \
     /src/ "$out/src/"

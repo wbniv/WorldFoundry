@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 
 import bpy
+import numpy as np
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
@@ -15,7 +16,9 @@ import wf_blender
 import wf_core
 from wf_blender.export_level import _seed_defaults
 from clock_mesh import Mesh
+from sky_dome import _dome
 import model
+import sky
 
 OAS = ROOT/'wfsource/source/oas'
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -71,7 +74,9 @@ def actor(name, cls, mesh=None, pos=(0,0,0), fields=None, bounds=None):
             for poly in data.polygons:
                 for loop in poly.loop_indices:
                     p=data.vertices[data.loops[loop].vertex_index].co
-                    uv.data[loop].uv=((p.x-xmin)/xspan,1-(p.z-zmin)/zspan)
+                    # One texel in from each side: the brass shares the atlas with the sky, and a corner at 0 or 1
+                    # blends with whatever lies beside it.
+                    uv.data[loop].uv=((1+125*(p.x-xmin)/xspan)/127,(1+125*(1-(p.z-zmin)/zspan))/127)
     obj = bpy.data.objects.new(name, data)
     bpy.context.scene.collection.objects.link(obj)
     obj.location = pos
@@ -285,6 +290,87 @@ for name,length,width,colour in (('HourHand',.51,.07,'dark'),('MinuteHand',.78,.
     hand=Mesh(name);hand.beam((0,-.10),(0,length),width,-.01,.01,colour);hand.sphere((0,0,0),.075,'gold',segments=8,rings=4)
     actor(name,'platform',hand,pos=(0,-3.10,1.25))
 
+# --- The sky (plan docs/plans/2026-12-24-tourbillon-starry-sky.md): Mesh mattes, after every other actor so no number moves.
+
+def sky_image(name, pixels):
+    """pixels: (rows, columns, 3) uint8, top row first."""
+    height, width = pixels.shape[:2]
+    image = bpy.data.images.new(name, width=width, height=height, alpha=True)
+    rgba = np.ones((height, width, 4), dtype=np.float32)
+    rgba[..., :3] = pixels[::-1] / 255.0
+    image.pixels.foreach_set(rgba.ravel())
+    image.filepath_raw = str(HERE/(name.lower() + '.tga'));image.file_format = 'TARGA';image.save()
+    return image
+
+
+def sky_material(name, colour=(1.0, 1.0, 1.0), image=None, fades=True):
+    mat = bpy.data.materials.new(name)
+    mat.use_nodes = True
+    mat.diffuse_color = (*colour, 1)
+    mat['wf_prelit'] = True
+    mat['wf_double_sided'] = False
+    if fades:
+        mat['wf_opacity'] = .999          # authored translucent, so MATERIAL_OPACITY can fade it
+    base = mat.node_tree.nodes.get('Principled BSDF').inputs['Base Color']
+    base.default_value = (*colour, 1)
+    if image:
+        tex = mat.node_tree.nodes.new('ShaderNodeTexImage');tex.image = image
+        mat.node_tree.links.new(tex.outputs['Color'], base)
+    return mat
+
+
+def matte(name, data, mat, distance, cell):
+    data.materials.append(mat)
+    obj = bpy.data.objects.new(name, data)
+    bpy.context.scene.collection.objects.link(obj)
+    obj['wf_schema_path'] = str(OAS/'matte.oad')
+    _seed_defaults(obj, wf_core.load_schema(str(OAS/'matte.oad')))
+    for key, value in {'Mobility':'Anchored', 'Mass':0.0, 'Model Type':'Matte', 'Matte Type':'Mesh', 'Distance':distance,
+                       'Moves Between Rooms':'True', 'Visibility Mailbox':cell,
+                       'Mesh Name':name + '.iff'}.items():
+        obj['wf_' + key] = value
+    obj['wf_original_mesh_name'] = name + '.iff'
+    # A box round the eye: the mesh is drawn there, and the shooting star's own bounds would put it outside the room.
+    obj['wf_original_bbox'] = (-distance, -distance, -distance, distance, distance, distance)
+    obj['wf_had_authored_bbox'] = True
+    return obj
+
+
+def polygons(name, faces):
+    data = bpy.data.meshes.new(name)
+    vertices = [v for face in faces for v in face]
+    indices, start = [], 0
+    for face in faces:
+        indices.append(tuple(range(start, start + len(face))));start += len(face)
+    data.from_pydata(vertices, [], indices)
+    data.update()
+    return data
+
+
+def dome(name, radius, image, column=None):
+    data = _dome(name, radius, 0, radius, sky.HORIZON_V, 32, 16)
+    if column is not None:               # a plain gradient: every corner in the same column, away from the edges
+        for loop in data.uv_layers['UVMap'].data:
+            loop.uv.x = column
+    return data
+
+
+matte('SkyNight', dome('SkyNight', sky.R_NIGHT, None), sky_material('SkyNight', image=sky_image('SkyNight', sky.night_texture()), fades=False),
+      sky.R_NIGHT, sky.CELLS['night'])
+for name, stops, radius, cell in (('SkyDay', sky.DAY_STOPS, sky.R_DAY, 'day'), ('SkyWarm', sky.WARM_STOPS, sky.R_WARM, 'warm')):
+    matte(name, dome(name, radius, None, column=.5), sky_material(name, image=sky_image(name, sky.gradient_texture(stops))),
+          radius, sky.CELLS[cell])
+faint = sky.faint_stars()
+for tone, (name, colour) in enumerate(zip(sky.FAINT_NAMES, ((.42, .47, .64), (.74, .78, .90)))):
+    matte(name, polygons(name, [sky.square(sky.R_FAINT, star) for star in faint if star['tone'] == tone]),
+          sky_material(name, colour), sky.R_FAINT, sky.CELLS['stars'])
+bright = sky.bright_stars()
+for group, name in enumerate(sky.GROUP_NAMES):
+    matte(name, polygons(name, [face for star in bright if star['group'] == group for face in sky.diamond(sky.R_TWINKLE, star)]),
+          sky_material(name, sky.group_colour(group)), sky.R_TWINKLE, sky.CELLS['stars'])
+matte('ShootingStar', polygons('ShootingStar', sky.streak()), sky_material('ShootingStar', (1.0, .97, .90)),
+      sky.R_SHOOT, sky.CELLS['shoot'])
+
 bpy.context.view_layer.update();objects=[o for o in bpy.context.scene.objects if o.get('wf_schema_path')]
 idx={o.name:i+1 for i,o in enumerate(objects)}
 catalog=json.loads(subprocess.check_output([str(ROOT/'wftools/wf_attr_edit/target/release/catalog'),str(OAS/'tourbillonsettings.oad')],text=True))
@@ -307,14 +393,19 @@ lines=[r'\ Triple-axis tourbillon: cage periods are 60 120 and 180 seconds.',
        f' tb-vday .67 * .33 + tb-vwarm .03 * - 3049 {idx["Ambient"]} write-actor-mailbox',
        f' tb-vday .55 * .45 + tb-vwarm .08 * - 3050 {idx["Ambient"]} write-actor-mailbox',
        ' ;']
-def spline_word(component):
+def spline_words(component):
     def polynomial(segment):
         a,b,c,d=model.spline_coefficients(segment,component)
         local=f'{segment} - ' if segment else ''
         return f'{local}dup dup {a:.7f} * {b:.7f} + * {c:.7f} + * {d:.7f} +'
     branches=' '.join(f'dup {i+1} < if {polynomial(i)} else' for i in range(5))
-    return f': tb-c{component} INDEXOF_WALL_SECOND read-mailbox 10 / {branches} {polynomial(5)} '+'then '*5+';'
-lines.extend(spline_word(i) for i in range(6))
+    # tb-csN ( second -- value ) is also how the sky finds the camera's heading when a shooting star starts.
+    return (f': tb-cs{component} 10 / {branches} {polynomial(5)} '+'then '*5+';',
+            f': tb-c{component} INDEXOF_WALL_SECOND read-mailbox tb-cs{component} ;')
+for i in range(6):
+    lines.extend(spline_words(i))
+sky_fields={key:fields[key]['index'] for key in ('Sky','Twinkle','Shooting stars')}
+lines.extend(sky.forth(idx, idx['TourbillonSettings'], sky_fields, drift))
 lines += [': tb-tick',
        ' tb-lamps 780 write-mailbox',
        f' tb-time 60 / INDEXOF_ROTATION_C {idx["OuterCage"]} write-actor-mailbox',
@@ -343,7 +434,7 @@ lines.append(' else')
 for i in range(6):
     target='cs_wide' if i<3 else 'LookAt'
     lines.append(f' tb-c{i} {axes[i%3]} {idx[target]} write-actor-mailbox')
-lines += [' then',' tb-visual-lights',';','tb-tick']
+lines += [' then',' tb-visual-lights',' sk-tick',';','tb-tick']
 director['wf_Script']='\n'.join(lines)
 (HERE/'actor-map.json').write_text(json.dumps({'indices':idx},indent=2)+'\n')
 bpy.ops.wm.save_as_mainfile(filepath=str(HERE/'triple_axis_tourbillon.blend'))

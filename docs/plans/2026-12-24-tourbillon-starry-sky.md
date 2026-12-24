@@ -1,6 +1,6 @@
 # A starry sky for the Triple-axis Tourbillon
 
-**Status:** planned 2026‑12‑24, nothing built. · **Asked:** "change turbillion's background (does it have any?) to be a skydome with stars that twinkle and such"
+**Status:** built 2026‑12‑24; checked in the desktop engine; cast1 measurement and your look on the TV to come. · **Asked:** "change turbillion's background (does it have any?) to be a skydome with stars that twinkle and such"
 
 ## Does it have a background now?
 
@@ -134,31 +134,143 @@ Unmeasured. The mattes draw only the uncovered pixels, but behind this clock tha
 | 2 | Twinkle groups, shooting star, Follow Time of day, the other two settings, tests. | T3 |
 | 3 | Rebuild the Clocks pack, install on cast1, measure, look at it on the TV. | T3 |
 
+## What changed from the plan
+
+- **Faint stars are two meshes,** dim and brighter, not one, because the engine fades only an actor's first material.
+- **The brass coordinates are inset by one texel.** The brass now shares the texture atlas with the sky, and its outermost texels were blending with the neighbours, which darkened the thin gold edges.
+- **The dusk layer is stronger** (0.85, was to be 0.6 in my first build), to get the warm band the mockup showed.
+- **The night texture is dithered with random grain.** An ordered dither showed as a grid on screen.
+- **Turned mattes work** (the Phase 0 question), so the shooting star is one mesh turned to each event.
+- **A build script was fixed:** [`build-wf-game-container.sh`](../../scripts/build-wf-game-container.sh) did not copy `wflevels/about_copy.inc`, so the engine would not build in the container.
+
+## Frame rate before the sky
+
+Today's clock, without the sky, on cast1, three launches of the pack built at 09:10: **18.5, 18.9 and 18.4 fps** (p50 frame 50 ms; thermal status 0). It was already under the 30 fps floor this plan set, so the floor cannot be the test. The comparison is with these figures. Evidence: [cast1 runs](../diagnostics/tourbillon-sky-cast1-2026-12-24/README.md).
+
 ## Verification
 
 1. `sky.py` tests: 240 bright stars in 24 groups of 10, six groups a band; each band inside its height limits; every twinkle period divides 3,600 s; no star's opacity leaves 0 to 1 at Lively; the same seed gives the same sky.
+
+
+    ```console
+    $ python3 -m pytest -v -p no:cacheprovider tests/test_tourbillon_sky.py -k "not vm"     (linux-test container)
+    test_bright_stars_fill_24_groups_in_four_bands PASSED
+    test_every_group_and_the_faint_stars_go_right_round_the_sky PASSED
+    test_the_same_seed_gives_the_same_sky PASSED
+    test_twinkle_wraps_with_the_hour_and_stays_in_range PASSED
+    test_low_stars_twinkle_more_and_about_as_much_as_measured PASSED
+    test_a_shooting_star_every_40_to_80_seconds_each_under_a_second PASSED
+    test_the_streak_turns_from_plus_x PASSED
+    test_textures_are_never_black_and_day_is_lighter_than_night PASSED
+    8 passed, 4 deselected in 9.19s
+    ```
+
+    **PASS**
 2. The director in the real zForth VM agrees with `sky.py` for every group's opacity at 00:00:00, 05:59:59, 12:00:00, 17:59:59 and 23:59:59, and after a jump backwards.
+
+
+    ```console
+    $ python3 -m pytest -v -p no:cacheprovider tests/test_tourbillon_sky.py -k vm
+    test_vm_group_opacities_match_python PASSED
+    test_vm_sky_setting_shows_the_right_pieces PASSED
+    test_vm_a_clock_jump_back_gives_the_same_frame PASSED
+    test_vm_shooting_star_matches_python PASSED
+    4 passed, 8 deselected in 6.20s
+    ```
+
+    The opacity test compares all 24 groups at seven times, at each Twinkle value.
+
+    **PASS**
 3. The existing tests still pass: `tests/test_triple_axis_tourbillon.py`, `tests/test_clocks_settings_forth.py`, `tests/test_clock_time_of_day.py`, and the hand, cage, bead and camera checks in [`capture_pc.py`](../../wflevels/triple_axis_tourbillon/capture_pc.py).
+
+
+    ```console
+    $ python3 -m pytest -q -p no:cacheprovider tests/test_triple_axis_tourbillon.py tests/test_clocks_settings_forth.py tests/test_clock_time_of_day.py
+    50 passed in 82.27s (0:01:22)
+    $ xvfb-run python3 wflevels/triple_axis_tourbillon/capture_pc.py 10:08:22 check-1008.png
+    verified 10:08:22 {...}
+    $ xvfb-run python3 wflevels/triple_axis_tourbillon/capture_pc.py 23:47:43 check-still.png '--property=TourbillonSettings.Camera drift=1'
+    verified 23:47:43 {...}
+    $ xvfb-run python3 wflevels/triple_axis_tourbillon/rollover_pc.py
+    cage phase samples: [(0.967514, 0.983749, 0.989166), ... (0.000778, 0.000381, 0.000259), (0.007538, 0.003769, ...   (exit 0)
+    ```
+
+    **PASS**
 4. Desktop captures at three points of the camera route with Sky on Stars: stars visible all round, above and below the clock; no seam, gap or edge of the sphere.
+
+
+    ```console
+    $ capture_sky.py route00=22:08:00 route20=22:08:20 route40=22:08:40 shoot=09:41:22.4
+    shot route00
+    shot route20
+    shot route40
+    shot shoot
+    ```
+
+    Stars all round, above and below the clock, at all three points; no seam, gap or edge of the sphere in these pictures. The fourth is a shooting star.
+
+    <img src="2026-12-24-tourbillon-starry-sky/engine-route.png" width="700">
+
+    **PASS**
 5. Desktop captures a few seconds apart with Twinkle Real differ in the bright stars only; with Twinkle Off they match.
+
+
+    ```console
+    $ capture_sky.py real-a / real-b (22:08:00 and 22:08:03, Camera drift Off), off-a / off-b (same, Twinkle Off), plain-a / plain-b
+    $ python3 check_sky.py      (compares only pixels that are background in both Plain captures)
+    Twinkle off: sky pixels that changed in 3 s: 0 in 0 12-px cells (of 793497 sky pixels)
+    Twinkle real: sky pixels that changed in 3 s: 450 in 48 12-px cells (of 793497 sky pixels)
+    ```
+
+    **PASS**
 6. Sky Plain gives the same picture as today, pixel for pixel, at a frozen clock.
+
+
+    The capture in this plan was made by another engine build, so this compares the committed level and the new one with Sky on Plain in the same engine.
+
+    ```console
+    $ SKY_LEVEL=<HEAD's standalone .iff> capture_sky.py head=22:08:00
+    $ capture_sky.py plain=22:08:00,Sky=2
+    Plain vs HEAD: differing pixels 17962 over 8 levels 0 max 8 mean diff of those 1.6
+    ```
+
+    **FAIL** as written: not pixel for pixel. The brass pixels differ by at most 8 of 255 (one step of a 16-bit texture), from the one-texel inset. Without the inset, 369 edge pixels differed by up to 35. The background and everything untextured are the same.
 7. Follow Time of day captured at Day, Dusk and Night.
+
+
+    ```console
+    $ capture_sky.py follow-day=...,Sky=1,Time of day=2 follow-dusk=...,Sky=1,Time of day=3 follow-night=...,Sky=1,Time of day=4 plain=...,Sky=2
+    shot follow-day
+    shot follow-dusk
+    shot follow-night
+    shot plain
+    ```
+
+    <img src="2026-12-24-tourbillon-starry-sky/engine-states.png" width="700">
+
+    **PASS**
 8. cast1, three launches of the built pack: frames per second recorded next to the Phase 0 figure, at least 30. Install verified by hash.
+
+
+    Pending: the pack was still building when this was recorded.
 9. On the TV: the twinkling can be seen and is not distracting, and the clock still reads at Night. That is your call.
+
+
+    Pending: yours.
 
 ### Checklist
 
-- [ ] **Steps recorded.** Every numbered step above has its raw output and a PASS/FAIL.
-- [ ] **Tests.** Added or updated, then run in the project's containers.
-- [ ] **Regression guard.** A fixed bug gets a test that fails before the fix and passes after.
-- [ ] **Baseline failures.** Any failure that already existed is named.
-- [ ] **Generated files fresh.** Level and settings files rebuilt from the sources; drift explained.
-- [ ] **Real target.** Ran on cast1; job IDs recorded.
-- [ ] **Before and after evidence.** Captures from both sides, with paths.
-- [ ] **Shared state restored.** Screensaver selection and settings on cast1 read back.
-- [ ] **Docs.** The [tourbillon plan](2026-11-24-triple-axis-tourbillon.md) and any README that describes the background.
-- [ ] **TODO.** Moved to Done, or `[verify T3]`, linking this plan.
-- [ ] **Commits.** Only my own files staged; commits listed and pushed.
-- [ ] **Cleanup.** `build/tourbillon-sky/` removed.
+- [x] **Steps recorded.** 1 to 7 above; 8 and 9 pending.
+- [x] **Tests.** New [`tests/test_tourbillon_sky.py`](../../tests/test_tourbillon_sky.py), 12 tests, in the linux-test container.
+- [x] **Regression guard.** n/a: new feature. The brass-edge bleed was found by step 6's pixel comparison, which has no unit test.
+- [x] **Baseline failures.** `test_global_level_settings.py`: 180 passed, 1 failed on `balconysettings.oas` (Off|On radio buttons), which this work does not touch.
+- [x] **Generated files fresh.** Level, settings header and schema, phone settings asset rebuilt from sources. Three settings rows moved the ID numbers of the Display and About rows; saved values are stored by name, so none is lost.
+- [ ] **Real target.** Baseline measured; the build with the sky not yet run on cast1.
+- [x] **Before and after evidence.** [before](2026-12-24-tourbillon-starry-sky/before.png), [after](2026-12-24-tourbillon-starry-sky/engine-night.png).
+- [ ] **Shared state restored.** To check after the cast1 runs.
+- [x] **Docs.** This plan; a background note in the first tourbillon plan.
+- [x] **TODO.** `[verify T3]`, linking this plan.
+- [x] **Commits.** Only my files and my own lines of `TODO.md`.
+- [x] **Cleanup.** The captures are in `build-docker/tourbillon-captures/` (ignored by Git).
 
-**Not verified:** nothing has been built yet. The mockup's sky is drawn by a web page, so its colours, star sizes and twinkle speed are a proposal, not an engine result.
+**Not verified:** the sky on a TV or a phone; frame rate with the sky; how the twinkling looks in motion (only stills and pixel differences were checked); a portrait screen; OpenGL ES (only the desktop's Mesa).

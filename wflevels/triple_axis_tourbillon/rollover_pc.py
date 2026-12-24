@@ -14,7 +14,8 @@ env=dict(os.environ,WF_WALL_CLOCK='11:59:55@1',WF_REST_PORT='0')
 with (root/'build-docker/tourbillon-captures/rollover.log').open('w') as log:
     p=subprocess.Popen([str(root/'build-docker/tourbillon/src/engine/wf_game'),
         '-L'+str(root/'wflevels/triple_axis_tourbillon-standalone.iff'),
-        '--debug-port','17798','--debug-bind','127.0.0.1','-width=1280','-height=720','--no-fps'],
+        '--debug-port','17798','--debug-bind','127.0.0.1','-width=1280','-height=720','--no-fps',
+        '--vram-width=4096','--vram-height=2048','--vram-slot-width=2048','--vram-slot-height=1024','--vram-perm-width=2048','--vram-perm-height=1024'],
         env=env,stdout=log,stderr=subprocess.STDOUT)
     try:
         c=BridgeClient(port=17798,timeout=60)

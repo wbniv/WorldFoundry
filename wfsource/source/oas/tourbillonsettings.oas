@@ -3,6 +3,11 @@ TYPEHEADER(Triple-axis Tourbillon Settings,TourbillonSettings)
 	@include settings.inc
 	@include clocksettings.inc
 	@include clocktime.inc
+	PROPERTY_SHEET_HEADER(Night sky,1)
+	TYPEENTRYINT32(Sky,,0,2,0,"Stars|Follow Time of day|Plain",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Stars is the night sky at any hour. Follow Time of day has day and dusk skies too. Plain is flat dark brown")
+	TYPEENTRYINT32(Twinkle,,0,2,1,"Off|Real|Lively",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Real stars shimmer more near the horizon. Lively doubles it")
+	TYPEENTRYINT32(Shooting stars,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"A shooting star now and then")
+	PROPERTY_SHEET_FOOTER
 	@include global_settings.inc
 	@include about_settings.inc
 TYPEFOOTER

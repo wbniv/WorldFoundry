@@ -19,7 +19,9 @@ env=dict(os.environ,WF_WALL_CLOCK=stamp+'@0',WF_REST_PORT='0')
 with path.with_suffix('.log').open('w') as log:
     p=subprocess.Popen([str(root/'build-docker/tourbillon/src/engine/wf_game'),
         '-L'+str(root/'wflevels/triple_axis_tourbillon-standalone.iff'),
-        '--debug-port','17798','--debug-bind','127.0.0.1','-width=1280','-height=720','--no-fps',*args],env=env,stdout=log,stderr=subprocess.STDOUT)
+        '--debug-port','17798','--debug-bind','127.0.0.1','-width=1280','-height=720','--no-fps',
+        '--vram-width=4096','--vram-height=2048',   # room for the night sky's perm page
+        '--vram-slot-width=2048','--vram-slot-height=1024','--vram-perm-width=2048','--vram-perm-height=1024',*args],env=env,stdout=log,stderr=subprocess.STDOUT)
     try:
         c=BridgeClient(port=17798,timeout=90)
         for name,mb in (('OuterCage',3014),('MiddleCage',3014),('MiddleCage',3013),('InnerCage',3014),('InnerCage',3013),('InnerCage',3012),('HourHand',3013),('MinuteHand',3013),('SecondBead',3009),('SecondBead',3010)):
