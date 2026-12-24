@@ -1,9 +1,15 @@
 | Date | Change |
 |------|--------|
+| [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/a7606ef9e) | Record that cast1 had no room for the pack with the starry sky |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/19845d5bc) | Give the Triple-axis Tourbillon a starry sky |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/810364edd) | Plan a starry sky for the Triple-axis Tourbillon |
 
 <!--history-meta v1
+a7606ef9e	author	Will Norris
+a7606ef9e	added	10
+a7606ef9e	deleted	3
+a7606ef9e	files	1
+a7606ef9e	body	Three installs were refused with INSTALL_FAILED_INSUFFICIENT_STORAGE, so the\nsky has no cast1 frame rate. The device kept the earlier pack (hash read back).\n\nCo-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqMwFQ6ccdpbpsRCBAH
 19845d5bc	author	Will Norris
 19845d5bc	added	127
 19845d5bc	deleted	15

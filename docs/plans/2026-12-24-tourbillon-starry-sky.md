@@ -134,6 +134,8 @@ Unmeasured. The mattes draw only the uncovered pixels, but behind this clock tha
 | 2 | Twinkle groups, shooting star, Follow Time of day, the other two settings, tests. | T3 |
 | 3 | Rebuild the Clocks pack, install on cast1, measure, look at it on the TV. | T3 |
 
+**Installed:** the Clocks pack with the sky (SHA‑256 `ad5814ac…`) is on the Pixel 8 Pro (J‑20e8c187fe6c) and cast2 (J‑34bf2ec7222b), each verified by installed hash. The tablet was offline, and cast1 had no room for it.
+
 ## What changed from the plan
 
 - **Faint stars are two meshes,** dim and brighter, not one, because the engine fades only an actor's first material.
@@ -263,7 +265,9 @@ Today's clock, without the sky, on cast1, three launches of the pack built at 09
 9. On the TV: the twinkling can be seen and is not distracting, and the clock still reads at Night. That is your call.
 
 
-    Pending: yours.
+    Will, 2026‑12‑24, after the Pixel and cast2 installs: "looks good".
+
+    **PASS:** your call. You did not say which screen you looked at, or comment on the twinkling or the Night setting separately.
 
 ### Checklist
 
@@ -280,4 +284,4 @@ Today's clock, without the sky, on cast1, three launches of the pack built at 09
 - [x] **Commits.** Only my files and my own lines of `TODO.md`.
 - [x] **Cleanup.** The captures are in `build-docker/tourbillon-captures/` (ignored by Git).
 
-**Not verified:** the sky on a TV or a phone; frame rate with the sky; how the twinkling looks in motion (only stills and pixel differences were checked); a portrait screen; OpenGL ES (only the desktop's Mesa).
+**Not verified:** the sky on a TV or a phone by me (your "looks good" is the only check); frame rate with the sky; how the twinkling looks in motion (only stills and pixel differences were checked); a portrait screen; OpenGL ES (only the desktop's Mesa).
