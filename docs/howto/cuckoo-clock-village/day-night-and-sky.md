@@ -102,6 +102,10 @@ Tinting cannot make alpenglow (pink peaks under a darkening sky), so Cloudgate G
 
 The builder fades the bottom 40 rows of each layer (in Blender's bottom-up order) to the mean of the lowest 20, so the dome's nadir shows one ground colour instead of radial streaks. Since 2026‑12‑18 this is optional: `flat_nadir=False` keeps the panorama's own bottom rows in the day layer, its tints and a painted dusk, for a village whose lower half is scenery (Gompa's cloud sea). Every village still builds with the default, **Gompa included**: dropping the flattening changes Gompa's sky, so it waits for Will's say. `GOMPA_FLAT_NADIR=0 bash wflevels/monastery_village/build.sh` builds the variant to compare; [`check_sky_dome.py`](day-night-and-sky/check_sky_dome.py) checks both settings.
 
+### Stars as shapes that twinkle
+
+The [Triple-axis Tourbillon](../../../wflevels/triple_axis_tourbillon/README.md) has a sky made for looking at: the stars are small shapes on Mesh mattes, not paint on the dome, so they stay sharp. Bright stars are split into groups whose opacity the director changes every frame, which makes them twinkle, and one streak is turned and faded for a shooting star. The star plan and the director words are in [`sky.py`](../../../wflevels/triple_axis_tourbillon/sky.py); the [plan](../../plans/2026-12-24-tourbillon-starry-sky.md) has the measurements behind the twinkle and what changed in the build.
+
 ## Lights, windows and night materials
 
 Use the same local time and **Time of day** override for point lights as for windows. For an evening porch, start with `night = (1 - daylight)^2`, where daylight runs from 0 to 1. Multiply by the house and window gates, then apply the result to the authored lamp power and emission scale. At half daylight this gives a quarter of the night intensity. Recompute from the authored values each frame so a clock jump or resume immediately restores the intended brightness.

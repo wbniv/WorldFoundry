@@ -60,6 +60,14 @@ Slots, holes and the gaps between spokes are **holes in the texture** (alpha 0, 
 | `tests/test_tourbillon_textures.py` (new) | See Verification. |
 | Level files | Rebuilt. |
 
+## Test pack
+
+`task build-clocks-tourbillon-test-apk` builds a WF Clocks pack with two entries: **Tourbillon, textured** (this branch, under the real level name so its settings work) and **Tourbillon, untextured** (the clock as committed on `2026-new-level`, at its defaults). It uses the shipped app's package, so it replaces the full pack on a device until that is installed again.
+
+## Docs
+
+[Painted textures made in code](../howto/painted-textures.md) and [parts that turn inside turning parts](../howto/nested-rotations.md) are new HOWTOs; the level has a [README](../../wflevels/triple_axis_tourbillon/README.md); the [level guide](../level-building.md), the [math words](../forth-math-words.md) and the [sky HOWTO](../howto/cuckoo-clock-village/day-night-and-sky.md) point to them.
+
 ## Verification
 
 1. `python3 -m pytest tests/test_tourbillon_textures.py`: textures are powers of two, repeatable, never black where solid; only the cut-out ones have holes; band tiles end on a jewel; every face stays inside its texture.
@@ -127,7 +135,7 @@ Slots, holes and the gaps between spokes are **holes in the texture** (alpha 0, 
 - [ ] **Real target.** cast1 not run.
 - [x] **Evidence.** Output under steps 1 to 4, pictures beside this plan.
 - [x] **Shared state restored.** No device touched.
-- [x] **Docs.** This plan.
+- [x] **Docs.** This plan, two HOWTOs, the level's README and pointers from three guides.
 - [x] **TODO.** `[verify T3]`.
 - [x] **Commits.** On branch `tourbillon-textures` only.
 - [ ] **Cleanup.** The worktree stays until the branch is merged.

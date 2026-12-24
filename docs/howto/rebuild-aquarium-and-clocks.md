@@ -164,6 +164,38 @@ MovementClass default from 0 to its class ID. Review the
 [schema dependency diagnostic](../diagnostics/2026-12-03-schema-build-dependencies.md)
 and verify the resulting build on the target device before release.
 
+## A test pack with a chosen roster
+
+To look at one or two levels on a device without the whole pack, build WF Clocks with a throwaway roster. Gradle takes the roster and the bundle from `-PwfClocksManifest` and `-PwfClocksAssets`; the shipped manifest and bundle are not touched.
+
+| Task | What is in the pack |
+|---|---|
+| `task build-clocks-two-entry-apk` | Minute Machine twice, so the engine's chooser appears |
+| `task build-clocks-tourbillon-test-apk` | This tree's Triple-axis Tourbillon beside the one committed at `REF` (default `2026-new-level`), to compare a change on a device |
+
+Three things to know:
+
+- **It is the shipped app's package,** so it replaces the full pack on the device. Install the full pack again afterwards, and check the installed hash.
+- **`-PwfClocksAssets` replaces the whole assets folder.** Copy in the settings file of every level whose settings should work (`<stem>-settings.json`). Settings are looked up by level id, so only an entry under a level's real id has them.
+- **A level under a new id has no loading picture and no settings.** Give the version you want to study the real id.
+
+To write another, copy the tourbillon task: put each `<id>-standalone.iff` and a `clocks-menu.manifest` in a folder under `android/screensaver/build/`, pack it with `scripts/pack-clocks-bundle.py --manifest … --output … --no-link`, and pass both properties to `assembleClocksRelease`.
+
+## Building in a sparse worktree
+
+A worktree that leaves out `docs/diagnostics/` and the plans' pictures needs four things before `assembleClocksRelease` works:
+
+1. `android/local.properties` with `sdk.dir`, copied from the main checkout, and `ANDROID_HOME` pointing at an SDK that has the NDK.
+2. `task vendor-unpack-archives` for the Jolt sources (the test-pack tasks depend on it).
+3. `git sparse-checkout add /docs/diagnostics/reef-triangle-normal-2026-11-06/loader-probe.cpp`, which CMake compiles.
+4. Every picture the build file names, or the loading-art step fails on the first one missing:
+
+    ```sh
+    grep -o '"docs/[^"]*"' android/screensaver/build.gradle.kts | tr -d '"' | sort -u | sed 's|^|/|' | xargs git sparse-checkout add
+    ```
+
+A folder pattern does not bring back pictures that an earlier `!…*.png` pattern removed: add the files, or `<folder>/*.png`. Stage new pictures there with `git add --sparse`.
+
 ## Verify clock rotation
 
 Run `task clocks-rotation-check` before rebuilding to catch a bad direct

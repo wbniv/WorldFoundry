@@ -138,6 +138,8 @@ field, etc. — see [docs/level-design-troubleshooting.md](level-design-troubles
 
 ### Textured Blender assets: atlas and runtime checks
 
+For textures painted in code, with open slots and gaps cut out of them, see [painted textures made in code](howto/painted-textures.md).
+
 The [Cuckoo Village asset test](../wflevels/cuckoo_village_assets/README.md) is a
 small worked example of image-textured, UV-mapped objects, a reusable house mesh,
 and separately pivoted tower parts. It generates an editable Blender scene,

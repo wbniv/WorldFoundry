@@ -90,6 +90,8 @@ The argument must be a whole number from 0 to 2²⁴ = 16,777,216, the range a f
 
     A word of two or three arguments logs them all, in stack order: `zforth: pow: negative base with a non-integer exponent (arguments -8 0.5)`.
 
+For turning a part that hangs on another turning part (the inverse words on a product of rotations), see [parts that turn inside turning parts](howto/nested-rotations.md).
+
 ## Examples
 
 ```forth
