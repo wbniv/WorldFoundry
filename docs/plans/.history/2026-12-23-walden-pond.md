@@ -1,8 +1,13 @@
 | Date | Change |
 |------|--------|
+| [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/a883a4577) | Document Walden plume settings and seven matched Cast1 profiles |
 | [2026-12-23](https://github.com/wbniv/WorldFoundry/commit/d553239a2) | Add reusable planar reflections and animate Walden Pond through the year |
 
 <!--history-meta v1
+a883a4577	author	Will Norris
+a883a4577	added	2
+a883a4577	deleted	0
+a883a4577	files	1
 d553239a2	author	Will Norris
 d553239a2	added	171
 d553239a2	deleted	0

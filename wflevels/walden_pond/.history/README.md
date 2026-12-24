@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/a883a4577) | Document Walden plume settings and seven matched Cast1 profiles |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/209012a7b) | Swim through Mirror Cove with depth-correct crossings and live flock controls |
 | [2026-12-23](https://github.com/wbniv/WorldFoundry/commit/87acb4d61) | Document reusable screen drift and verify Mirror Cove on both Chromecasts |
 | [2026-12-23](https://github.com/wbniv/WorldFoundry/commit/eb213295a) | Restore Mirror Cove dusk reflections, sculpt a lower loon and freeze the pond in irregular pools |
@@ -14,6 +15,10 @@
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/7d74e35d3) | Build Walden Pond’s Mirror Cove clock and share Watercolor controls across levels |
 
 <!--history-meta v1
+a883a4577	author	Will Norris
+a883a4577	added	15
+a883a4577	deleted	2
+a883a4577	files	1
 209012a7b	author	Will Norris
 209012a7b	added	18
 209012a7b	deleted	3

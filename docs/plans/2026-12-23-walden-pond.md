@@ -10,14 +10,15 @@ Let the first clear patch in March reveal a moving pine. By summer the locomotiv
 
 **First review** · Select Cycle, 5 minutes, Dusk and Calm. A viewer sees ice retreat for 37.5 seconds, open water for 175 seconds, ice advance for 37.5 seconds and a frozen pond for 50 seconds. Hold the same view for the whole loop. The hands move five minutes. An hour strikes only if the actual clock crosses an hour.
 
-## Implementation status · 23 December
+## Implementation status · 24 December
 
-The [level guide](../../wflevels/walden_pond/README.md) has the live controls. The [shared renderer guide](../howto/shaders.md#planar-reflections) covers the per-instance reflection and mask interface. The original comparison below describes the starting point.
+See the [design audit](2026-12-22-walden-pond.md#implementation-audit), [live controls](../../wflevels/walden_pond/README.md) and [shared renderer guide](../howto/shaders.md#planar-reflections). The comparisons below preserve the original design and starting conditions.
 
-- **Implemented** · Local, four fixed seasons and Cycle. Independent daylight loop, illustrated seasonal sunrise and sunset, weather controls, eight staggered foliage groups, patch ice and a continuous texture threshold. Hour counting keeps wall time.
-- **Desktop GL** · One reflected view per room. Medium through Ultra render the selected opaque actors. The lower clock remains dedicated geometry at full resolution. Low and Patches are the initial defaults. A full freeze skips the extra view.
-- **Current limits** · The director conservatively suppresses diving and rain impacts from one percent ice. The bubble arc takes over at 94%. The mask uses a threshold instead of a feathered blend. The fixed camera remains essential. Blended sources and simultaneous scene lighting are outside this first pass.
-- **Still to verify** · A moving-camera detail crop, independent second-scene occlusion, device performance, WebGL and Metal parity. Metal retains the authored path. The performance targets below are goals.
+**To reproduce the seasonal loop above**, enable Seasonal ice, leave Manual ice off and choose Patches or Continuous. The default is open water even in winter. The clock follows local time independently of the season and daylight loops.
+
+**Partial ice** · The edge advances from the shallows. The reflected dial fades into the ice dial over a range derived from the [shore map](../../wflevels/walden_pond/shore_ice.py). The flock disappears as soon as coverage exceeds zero. Diving and rain impacts stop at 1%. A future change should test each route or impact against the local ice pattern.
+
+**Reflections** · Low uses authored copies. Medium through Ultra render selected opaque scenery and optionally the train on supported modern GL paths. Full ice disables the extra view. The lower dial retains dedicated full-resolution geometry. The fixed eye, threshold mask and fallback when scene lighting is active remain constraints.
 
 ## 1 · What changes on screen
 
@@ -39,7 +40,7 @@ The [level guide](../../wflevels/walden_pond/README.md) has the live controls. T
 
 ## 2 · Give the landscape its own calendar
 
-**Local** stays the default. Sample the device date at entry, including the fractional day, and calculate the current appearance immediately. Someone opening the clock in mid-December sees a partly frozen pond on the first frame. Use the same New England seasonal sequence everywhere. These are art-directed dates, independent of measured conditions in Concord.
+**Local** stays the default. Sample the device date at entry, including the fractional day, and calculate the current appearance immediately. With Seasonal ice enabled, the pond reflects the current stage of freezing on the first frame. Use the same New England seasonal sequence everywhere. These are art-directed dates, independent of measured conditions in Concord.
 
 **Fixed** keeps the four existing choices. Sample spring on 1 April, summer on 15 July, autumn on 15 October and winter on 15 January. Hold that date while the weather, daylight and real clock can still move.
 
@@ -145,13 +146,15 @@ Extend [WaldenSettings](../../wfsource/source/oas/waldensettings.oas) and regene
 | Detail path | Authored | Direct or Cropped after approval. Keep the dial at main-view detail |
 | Dial protection | On | Off for glare and distortion comparisons |
 
-**Milestones**
+**Milestones reviewed on 24 December**
 
-- [ ] **A · Calendar and controls.** Separate the calendar from the hour performance. Test leap dates, overrides, cycle wrap, pause and resume in the real zForth interpreter. Verify reset and launch agree in standalone and bundle builds.
-- [ ] **B · Sky and weather.** Rebuild neutral maps and light keys. Capture a full day and one clearing storm. Check the sky, pond, reeds, plume and hands together.
-- [ ] **C · Patch ice.** Record a five-minute loop and matched stills at 0, 25, 50, 75 and 100% in each direction. Review the smallest visible jump before deciding whether the patch method can ship.
-- [ ] **D · Renderer review.** Present the planar receiver and continuous mask changes for explicit approval. Prove the live pass on opaque scenery first, then add the train, ice and detail path one at a time.
-- [ ] **E · Device comparison.** Regenerate both level packages, settings and loading evidence. Exercise rotation away and back, unsupported rendering, allocation failure and teardown. Update the [verification script](../../wflevels/walden_pond/verify.py), level README and shader authoring guide with measured limits.
+| Milestone | Implemented | Verification or development still needed |
+|---|---|---|
+| A · Calendar | Local, fixed seasons, accelerated year and independent wall clock. The [director tests](../../tests/test_walden_pond_settings.py) exercise calendar overrides and the five-minute loop. | Compare reset, launch and mid-show resume across standalone and bundle builds. |
+| B · Sky and weather | Daylight loop, seasonal sky, mist, precipitation, cloud and impact controls | Review a complete day and clearing storm with reeds, smoke and clock hands moving together. |
+| C · Ice | Abrupt, Patches and Continuous. The director tests sweep both gradual modes forward and backward at every quality. | Review the rendered edge in both directions, including small residual openings and the dial transition. Capture a complete five-minute loop. |
+| D · Renderer | Opaque planar pass, selectable train, mask, fallback and full-detail fixed dial | Moving-eye detail crop, independent occlusion, scene lighting interaction, Metal live path and WebGL comparison |
+| E · Devices | Cast1 reflection and smoke measurements. The bundle passed installation and launcher checks on both TVs and Pixel. | Matched Cast2 run, rotation, resource failure, teardown and sustained playback. Use the [capture script](../../wflevels/walden_pond/verify.py) for visual comparisons. |
 
 ## 8 · What would convince us
 

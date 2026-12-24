@@ -2,6 +2,10 @@
 
 The camera holds Mirror Cove while the calendar, sky and water change. The dial and hourly performance always track the device’s local time. It is included in the WF Clocks rotation as Walden Pond.
 
+See the [implementation audit and outstanding features](../../docs/plans/2026-12-22-walden-pond.md#implementation-audit) for the difference between this level and the proposed village. Screen drift keeps the eye fixed. Journey, Tour, the cabin and the quarter-hour performers are still planned.
+
+**Winter preview** · Select Winter and enable Seasonal ice with Manual ice off. For a moving freeze and thaw, choose Cycle and a five-minute year with Year position at zero. Leave Seasonal ice enabled and select Patches or Continuous. Ducks require completely open water. The dive and rain impacts stop at 1% coverage.
+
 The [Walden Ducks study](../../docs/plans/2026-12-23-walden-ducks-level.md) remains a separate chooser entry with its own daily schedules and camera tour. Mirror Cove uses the same four adult rigs and shared black duckling model. The hen leads her brood around a 36-second circuit, the wood ducks take 49 seconds and the merganser takes 63 seconds. The hen leads her ducklings through the lower half of the open dial, over the reflection and out to the right. Farther back, the wood ducks cross the upper half going left. The merganser circles in open water on the right. The birds and wakes turn along the tangent to each route. The solid sapling can obscure distant ducks. Nearby birds pass in front of it. The reflected lower rim stays beneath the swimmers.
 
 ### Crossings in the desktop engine

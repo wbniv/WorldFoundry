@@ -6,6 +6,38 @@
 
 [Compare all three clocks and scrub the time](2026-12-22-walden-pond/dials.html) · [Search 211 museum records](2026-12-22-walden-pond/catalogue.html) · [Art briefs](2026-12-22-walden-pond/brief.txt)
 
+## Implementation audit
+
+**24 December 2026** · The 27-clock bundle includes Mirror Cove. Cast1, Cast2 and Pixel passed installation and launcher checks. The [level guide](../../wflevels/walden_pond/README.md) describes the live controls. The maps, object catalogue and proposed settings below describe the larger design. [Walden Ducks](2026-12-23-walden-ducks-level.md) has a separate camera tour and schedule.
+
+| Area | In the level today | Still open |
+|---|---|---|
+| [Clock and hourly show](../../wflevels/walden_pond/performance.py) | Sapling arch, reflected lower marks, animated loon with wing hands, diving loon, counted waves and flashes, train with smoke and steam | Three quarter-hour solos, skiff, winter substitutions and a coordinated ensemble |
+| [Pond life](../../wflevels/walden_pond/flock.py) | Four selectable adults, up to twelve ducklings dependent on the black duck hen, wakes and crossings on both sides of the arch | Fish rises, fireflies, migrating geese, leaves responding to wakes and drips from the arch |
+| [Weather and ice](../../wflevels/walden_pond/atmosphere.py) | Local and accelerated seasons, changing daylight, mist, precipitation, cloud shading, wind, sunset sheen and optional freeze–thaw | Allow swimming, diving and rain rings on unfrozen areas. Today any ice hides the flock. At 1% ice the dive and rain impacts stop across the pond. |
+| Woodland and settlement | Seasonal foliage, left-bank trees, reeds and railway | Tree count slider, optional furnished cabin, chimney smoke, candlelight, bean field, woodpile, Thoreau’s daily activities and seasonal work including ice harvesting |
+| Camera | Still composition with gradual lens and framing changes | Journey, Tour, event holds and a landscape that can be viewed from all points along both routes |
+| [Rendering](../howto/shaders.md#planar-reflections) | Standard and Watercolor wood, full-resolution dial geometry, authored scenery on Low and live opaque reflections on supported modern GL paths | Generic cropped detail pass, simultaneous live reflections and scene lighting, cabin lighting, Metal live reflections and WebGL verification |
+| Sound | The show communicates the count visually | Optional calls and railway whistle, including source and rights review |
+
+**Suggested order** · Start with the squirrel at :15, fishing bird at :30 and deer at :45. Give each a live switch and an eight-second return to rest. Then add the winter jay and local ice checks, pond life, the cabin and field, Thoreau’s routines and finally the ensemble. Keep the existing hourly count independent of the new performers.
+
+**Camera decision** · Keep Still available throughout. The [lower dial and swimmers](../../wflevels/walden_pond/README.md#how-the-dial-stays-whole) use a projection tied to one eye. Before building the two four-minute routes, move the eye in a small test scene. Check the arch ends at the waterline, all five lower marks and duck occlusion from several angles. A travelling camera also exposes the backs of scenery built for one view.
+
+### Cast1 performance
+
+At 1920 × 1080 with four adults and twelve ducklings, the [reflection sweep and FPS traces](../diagnostics/walden-ceiling-2026-12-24/README.md) measured 29.92 FPS in calm weather on Low, 19.98 on Medium and High, and 18.84 on Ultra. Low with rain reached 29.55 FPS before adding the train.
+
+The later [smoke comparison](2026-12-24-walden-smoke.md) isolated the busy crossing in rain. Balanced is now the default. Both Balanced runs use the same crossing window as Full. Sustained 30 FPS remains open.
+
+| Smoke | Crossing FPS | Full run FPS | Slowest five seconds FPS |
+|---|---:|---:|---:|
+| Full | 20.80 | 24.41 | 20.0 |
+| Balanced, first run | 27.80 | 28.47 | 27.2 |
+| Balanced, repeat | 28.29 | 28.55 | 27.0 |
+
+For the next comparison, replay the same crossing on both TVs at 1080p. Follow with a full seasonal loop, rotation away and back and an extended playback check. See the [seasonal test plan](2026-12-23-walden-pond.md) and [water and dial review](2026-12-23-mirror-cove.html).
+
 ## The idea
 
 A loon dives. For a few seconds the only sign of it is a ring spreading through the reflection of the trees. Then it surfaces somewhere else. On the hour a wisp of white appears between the pines and a train slips past the far end of the pond.
@@ -266,7 +298,7 @@ Switch between **Concept painting** and **10:10** to compare the wing profiles. 
 
 **What to compare** · Start on Flat, switch to Phong and follow the light along the crown. Compare Flat against Wash 25% to isolate the pigment. Granulation is 30%, Edge pigment 20%, Paper tooth zero. Those are trial values. Reset uses the shared defaults. Toggle Shore off and watch the far treeline disappear from the water while all five lower cuts remain. The last five views test the hands against the same sunset.
 
-**Scope** · The [playable study](../../wflevels/walden_pond/README.md) has a fixed eye, a working local clock, layered woodland silhouettes, sunset sky and animated lake glints. The [verification script](../../wflevels/walden_pond/verify.py) relaunches the same build with recorded settings. These images assess legibility and material response. They give no evidence of device performance. The remaining performers, moving views and live planar reflections are future work.
+**Scope** · The [playable study](../../wflevels/walden_pond/README.md) has a fixed eye, a working local clock, layered woodland silhouettes, sunset sky and animated lake glints. The [verification script](../../wflevels/walden_pond/verify.py) relaunches the same build with recorded settings. These images assess legibility and material response. They give no evidence of device performance. These early captures predate the live planar pass and duck crossings.
 
 ### Six o’clock through the seasons
 
@@ -278,7 +310,7 @@ The fixed bird anchors the clock. A second loon dives to its right, leaving a sm
 
 ![Autumn leaves](2026-12-22-walden-pond/desktop/autumn.png) ![Winter ice](2026-12-22-walden-pond/desktop/winter.png)
 
-**Season** defaults to Local. The four views above show the same instant on the first day of March, June, September and December. Choose any season manually without changing the clock. Winter replaces open water with ice, suppresses diving and moving reflections, and carries the count across the ice in light. Gradual freeze and thaw, the winter jay and the other performers remain planned.
+**Season** defaults to Local. The four views above show the same instant on the first day of March, June, September and December. Choose any season manually without changing the clock. Winter replaces open water with ice, suppresses diving and moving reflections, and carries the count across the ice in light. These captures show the early seasonal prototype. Today Seasonal ice defaults to off. Enable it for gradual freeze and thaw. The winter jay remains planned.
 
 ### Railway crossing
 
@@ -312,7 +344,7 @@ The first wisp rises behind the pines two seconds before the hour. Watch the cou
 
 **Leave out of the default.** Cel bands (`CELB`) step the soft dusk gradients. Underwater absorption and projected caustics would affect the above-water camera. Keep both at zero. Reserve `IMPA` for an isolated bark study and `SKYI` for a sky study with a slope and star map. Modern GL selects the scene program ahead of those paint programs. Check those studies with scene lighting off before considering either for production.
 
-**What the merge covers.** The [material registry](../../wftools/wf_blender/material_shaders.py), [shader guide](../howto/shaders.md), [camera controls](../../wfsource/source/oas/camera.oas) and [modern GL draw selection](../../wfsource/source/gfx/glpipeline/backend_modern.cc) support the first comparisons above. `WATR` supplies a light streak. The landscape mirror, selective full-detail reflection and shared freeze mask below remain proposals. Build the authored lower arc first. No new shader ID or engine change is assumed.
+**What the merge covers.** The [material registry](../../wftools/wf_blender/material_shaders.py), [shader guide](../howto/shaders.md), [camera controls](../../wfsource/source/oas/camera.oas) and [modern GL draw selection](../../wfsource/source/gfx/glpipeline/backend_modern.cc) support the first comparisons above. `WATR` supplies a light streak. The [shared planar pass and mask](../howto/shaders.md#planar-reflections) now handle scenery and ice on modern GL. Mirror Cove uses dedicated geometry for the lower arc. The generic cropped detail pass below remains a proposal.
 
 ![Ray diagram of a proposed mirrored view across the pond](2026-12-22-walden-pond/reflection.svg)
 
@@ -399,6 +431,8 @@ Use Off as the measurement baseline. Compare shore-only and full moving scenery 
 After approval, verify appearance on desktop GL first, then measure on Cast1 and compare Cast2 at the same main resolution. Check WebGL 2 and Metal next. Verify render-target lifetime, reflected culling, state restoration, context loss and fallback on each backend.
 
 ## Settings
+
+These are the original proposals. For example, the implemented defaults use Low reflections and open water. Check the [settings schema](../../wfsource/source/oas/waldensettings.oas) before building or testing.
 
 | Setting | Proposed default | Choices |
 |---|---|---|
@@ -677,14 +711,22 @@ Each row ends with a review. Estimates are planning ranges in agent runs. Indepe
 
 ## Acceptance
 
+### Verified in the implementation
+
+- [x] The [director suite](../../tests/test_walden_pond_settings.py) passed all 17 tests on 24 December. It checks wave and flash timing across 24 hours, independent switches, duck selection, ice progression in both directions at all five quality settings and smoke controls.
+- [x] The director requests no extra reflection view at full ice. The lower dial has its own geometry.
+- [x] Cast1 ran Low through Ultra at 1080p with sixteen ducks. The separate smoke study repeated the busiest stretch on Balanced.
+
+### Remaining checks
+
 - [ ] One dial visible in the held shot. Face diameter at least 10% of frame height, legible at all hours and clear during every entrance.
 - [ ] Both routes close smoothly. Camera enters the hold before every event. No clipping, duplicate hands, tree obstruction or near-plane cut.
-- [ ] All three quarter solos, all twelve hourly counts, late entry, pause, resume and clock jumps match the timeline. No repeated calls.
+- [ ] Check the three quarter solos once built. Exercise late entry, pause, resume and clock jumps during playback. Listen and watch for repeated cues.
 - [ ] Test 3:15, 6:00, 7:35 and 11:55 in calm, rain, glare, moonlight, ice and thaw. Check the hand against the waterline, both hands below it and near overlap. No ghost hand, seam or lost tick.
 - [ ] Count six waves and six glints at six. Verify twelve at midnight, silent and wildlife-off modes, mid-show resume and the release at +24 seconds.
 - [ ] Compare direct and cropped reflections on the same textured arch. Repeat on an unrelated mesh. Check blockers, group overlap, budget fallback and shared GPU storage.
 - [ ] Approve the sapling texture trial. Inspect the cooked atlas, actual mips and reflected UVs before expanding the art set.
-- [ ] Compare all five reflection presets at native 1080p with identical camera and activity. Verify the dial survives Off and no reflected camera runs on solid ice.
+- [ ] Include Off in a matched five-preset comparison at 1080p. Inspect the dial with reflections off and confirm on the GPU that no extra view runs on solid ice.
 - [ ] Frozen and open-water animation agree with the season. Reflections follow the camera, stop at the shore and disappear beneath ice.
 - [ ] Unsupported renderers draw the full base scene. Check individual switches, zero houses, maximum trees, sound off, phone reset and rotation.
 - [ ] Report measured FPS, assets, memory and reproducible settings with verified standalone and bundle evidence. Review rights and period details before release.
@@ -695,4 +737,4 @@ Each row ends with a review. Estimates are planning ranges in agent runs. Indepe
 
 **First reflection decision** · Compare painted water with a mirrored shore before committing to all moving reflections. If the shore alone gives the painting its depth, spend the remaining budget on convincing bird motion and quiet woodland activity.
 
-This is a design proposal. Historical review is unassigned. New engine work, level implementation and device profiling remain pending.
+Historical review is unassigned. Check period details before adding the cabin, field activities and seasonal events.
