@@ -8,7 +8,7 @@ import sys
 
 from PIL import Image
 
-from analyze import OUT, START, END, check_camera
+from analyze import OUT, START, END, bank_output, check_camera
 
 
 def capture(work, mode):
@@ -72,7 +72,8 @@ for label, frames in (("off", off), ("on", on)):
         sum(out[label]["skip_draws"]),
         sum(out[label]["skip_indices"]),
     )
-(Path(sys.argv[2]) if len(sys.argv) > 2 else OUT / "visibility-images.json").write_text(
+dest = bank_output(work, "images") if banks else OUT / "visibility-images.json"
+(Path(sys.argv[2]) if len(sys.argv) > 2 else dest).write_text(
     json.dumps(out, indent=1) + "\n"
 )
 print("Changed views", len(out["changed_seconds"]))

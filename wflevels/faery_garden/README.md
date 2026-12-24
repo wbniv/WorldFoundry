@@ -74,9 +74,9 @@ Keep filtering off by default.
 
 ### Testing smaller riverbanks
 
-**Rendering → Split riverbanks** switches between the original Garden mesh and twelve separately bounded bank sections with one continuous water surface. It starts off. Turn on **Filter lights per draw** in both runs to measure the effect of shorter porch-light lists. The two switches are independent.
+**Rendering → Split riverbanks** switches between the original Garden mesh and six separately bounded bank sections with one continuous water surface. It starts off. Turn on **Filter lights per draw** in both runs to measure the effect of shorter porch-light lists. The two switches are independent.
 
-The [generator](scene.py) records each triangle's source face as it builds the original river. Bake only that layout. After verifying the bake, the exporter copies the triangles, texture coordinates and baked charts into sections with the same origin. Blender hides the alternate layout for preview. The director selects one layout per update. The split adds 13 actors and 46 KiB to each level binary while both layouts are available.
+The [generator](scene.py) records each triangle's source face as it builds the original river. Bake only that layout. After verifying the bake, the exporter copies the triangles, texture coordinates and baked charts into sections with the same origin. Blender hides the alternate layout for preview. The director selects one layout per update. Each side has three sections, separated at y = −5 m and 14 m. The split adds seven actors and 40 KiB to each level binary while both layouts are available.
 
 [Riverbank plan and cast1 results](../../docs/plans/2026-12-24-faery-garden-riverbanks.md) · [Measurement procedure](../../docs/diagnostics/faery-garden-lap-2026-12-22/README.md#split-riverbanks)
 

@@ -1,0 +1,301 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 982 568" width="982" height="568" role="img" aria-labelledby="mt md">
+    <title id="mt">Night walk · cast1 · six bank sections</title>
+    <desc id="md">Whole and six-section banks with per-draw filtering on. Shading marks the five matched stretches.</desc>
+    <rect width="982" height="568" rx="14" fill="#f6f8fb"/>
+    <g font-family="sans-serif" fill="#192f44" font-size="15">
+    <text x="22" y="33" font-size="21" font-weight="700">Night walk · cast1 · six bank sections</text>
+    <text x="955" y="32" text-anchor="end">800 × 450 scene · 1920 × 1080 output</text>
+<rect x="430.9" y="78" width="14.8" height="101" fill="#dce6ef"/>
+<rect x="430.9" y="237" width="14.8" height="101" fill="#dce6ef"/>
+<rect x="430.9" y="394" width="14.8" height="101" fill="#dce6ef"/>
+<rect x="579.2" y="78" width="14.8" height="101" fill="#dce6ef"/>
+<rect x="579.2" y="237" width="14.8" height="101" fill="#dce6ef"/>
+<rect x="579.2" y="394" width="14.8" height="101" fill="#dce6ef"/>
+<rect x="712.6" y="78" width="14.8" height="101" fill="#dce6ef"/>
+<rect x="712.6" y="237" width="14.8" height="101" fill="#dce6ef"/>
+<rect x="712.6" y="394" width="14.8" height="101" fill="#dce6ef"/>
+<rect x="742.3" y="78" width="14.8" height="101" fill="#dce6ef"/>
+<rect x="742.3" y="237" width="14.8" height="101" fill="#dce6ef"/>
+<rect x="742.3" y="394" width="14.8" height="101" fill="#dce6ef"/>
+<rect x="831.3" y="78" width="14.8" height="101" fill="#dce6ef"/>
+<rect x="831.3" y="237" width="14.8" height="101" fill="#dce6ef"/>
+<rect x="831.3" y="394" width="14.8" height="101" fill="#dce6ef"/>
+<path d="M75.0 78v420" stroke="#d2dde5" stroke-dasharray="2 4"/><text x="75.0" y="519" text-anchor="middle">0 s</text>
+<path d="M252.9 78v420" stroke="#d2dde5" stroke-dasharray="2 4"/><text x="252.9" y="519" text-anchor="middle">60 s</text>
+<path d="M430.9 78v420" stroke="#d2dde5" stroke-dasharray="2 4"/><text x="430.9" y="519" text-anchor="middle">120 s</text>
+<path d="M608.8 78v420" stroke="#d2dde5" stroke-dasharray="2 4"/><text x="608.8" y="519" text-anchor="middle">180 s</text>
+<path d="M786.8 78v420" stroke="#d2dde5" stroke-dasharray="2 4"/><text x="786.8" y="519" text-anchor="middle">240 s</text>
+<path d="M941.0 78v420" stroke="#d2dde5" stroke-dasharray="2 4"/><text x="941.0" y="519" text-anchor="middle">292 s</text>
+<text x="75" y="60" font-size="17" font-weight="bold">Presented FPS · rolling five seconds</text>
+<text x="792" y="60" text-anchor="end" font-weight="bold" fill="#a15309">Whole</text>
+<text x="936" y="60" text-anchor="end" font-weight="bold" fill="#174b79">Six</text>
+<path d="M75 179.0h866" stroke="#cad2dc"/><text x="65" y="184.0" text-anchor="end">10</text>
+<path d="M75 158.8h866" stroke="#cad2dc"/><text x="65" y="163.8" text-anchor="end">15</text>
+<path d="M75 138.6h866" stroke="#cad2dc"/><text x="65" y="143.6" text-anchor="end">20</text>
+<path d="M75 118.4h866" stroke="#cad2dc"/><text x="65" y="123.4" text-anchor="end">25</text>
+<path d="M75 98.2h866" stroke="#b5492a" stroke-width="1.6" stroke-dasharray="6 4"/><text x="65" y="103.2" text-anchor="end">30</text>
+<path d="M75 78.0h866" stroke="#cad2dc"/><text x="65" y="83.0" text-anchor="end">35</text>
+<polyline fill="none" stroke="#a15309" stroke-width="2.8" stroke-linejoin="round" points="82.4,124.1 85.4,125.7 88.3,124.9 91.3,125.7 94.3,124.9 97.2,124.9 100.2,123.2 103.2,123.2 106.1,121.6 109.1,120.8 112.1,121.6 115.0,121.6 118.0,122.4 121.0,123.2 123.9,124.1 126.9,123.2 129.9,124.1 132.8,122.4 135.8,123.2 138.8,123.2 141.7,121.6 144.7,118.4 147.7,118.4 150.6,116.0 153.6,113.6 156.6,113.6 159.5,112.7 162.5,110.3 165.5,107.9 168.4,106.3 171.4,104.7 174.4,105.5 177.3,105.5 180.3,107.1 183.2,106.3 186.2,106.3 189.2,105.5 192.1,103.9 195.1,101.4 198.1,103.0 201.0,103.0 204.0,102.2 207.0,102.2 209.9,103.0 212.9,101.4 215.9,99.8 218.8,99.8 221.8,100.6 224.8,99.8 227.7,99.0 230.7,99.8 233.7,99.8 236.6,99.0 239.6,99.0 242.6,99.8 245.5,99.0 248.5,98.2 251.5,98.2 254.4,98.2 257.4,99.0 260.4,99.0 263.3,99.0 266.3,99.8 269.3,99.8 272.2,100.6 275.2,101.4 278.2,103.9 281.1,107.1 284.1,111.1 287.1,113.6 290.0,116.8 293.0,119.2 295.9,120.0 298.9,121.6 301.9,123.2 304.8,123.2 307.8,123.2 310.8,123.2 313.7,122.4 316.7,122.4 319.7,123.2 322.6,124.9 325.6,126.5 328.6,127.3 331.5,127.3 334.5,128.9 337.5,130.5 340.4,132.1 343.4,134.6 346.4,137.0 349.3,138.6 352.3,138.6 355.3,138.6 358.2,138.6 361.2,138.6 364.2,138.6 367.1,138.6 370.1,138.6 373.1,135.4 376.0,132.9 379.0,129.7 382.0,127.3 384.9,124.1 387.9,124.1 390.9,124.9 393.8,127.3 396.8,126.5 399.8,128.1 402.7,128.9 405.7,128.1 408.6,126.5 411.6,127.3 414.6,127.3 417.5,128.1 420.5,130.5 423.5,132.9 426.4,135.4 429.4,137.0 432.4,138.6 435.3,138.6 438.3,138.6 441.3,138.6 444.2,138.6 447.2,138.6 450.2,138.6 453.1,138.6 456.1,138.6 459.1,138.6 462.0,138.6 465.0,138.6 468.0,138.6 470.9,139.4 473.9,139.4 476.9,139.4 479.8,139.4 482.8,139.4 485.8,138.6 488.7,138.6 491.7,138.6 494.7,138.6 497.6,138.6 500.6,138.6 503.6,138.6 506.5,138.6 509.5,138.6 512.4,138.6 515.4,138.6 518.4,138.6 521.3,138.6 524.3,138.6 527.3,138.6 530.2,135.4 533.2,129.7 536.2,123.2 539.1,115.2 542.1,107.1 545.1,102.2 548.0,99.8 551.0,99.8 554.0,107.1 556.9,115.2 559.9,123.2 562.9,131.3 565.8,137.8 568.8,138.6 571.8,138.6 574.7,138.6 577.7,138.6 580.7,138.6 583.6,138.6 586.6,138.6 589.6,138.6 592.5,138.6 595.5,138.6 598.5,137.8 601.4,137.0 604.4,132.1 607.4,127.3 610.3,120.0 613.3,113.6 616.2,107.1 619.2,105.5 622.2,103.0 625.1,103.0 628.1,103.0 631.1,103.0 634.0,102.2 637.0,102.2 640.0,102.2 642.9,102.2 645.9,102.2 648.9,102.2 651.8,102.2 654.8,103.0 657.8,103.0 660.7,103.0 663.7,103.9 666.7,103.9 669.6,104.7 672.6,104.7 675.6,105.5 678.5,105.5 681.5,107.1 684.5,106.3 687.4,105.5 690.4,105.5 693.4,111.1 696.3,116.8 699.3,123.2 702.3,131.3 705.2,137.8 708.2,138.6 711.2,138.6 714.1,138.6 717.1,139.4 720.1,139.4 723.0,139.4 726.0,139.4 728.9,136.2 731.9,132.1 734.9,129.7 737.8,127.3 740.8,124.9 743.8,125.7 746.7,127.3 749.7,127.3 752.7,127.3 755.6,127.3 758.6,126.5 761.6,125.7 764.5,124.9 767.5,124.1 770.5,121.6 773.4,120.8 776.4,119.2 779.4,116.8 782.3,114.4 785.3,114.4 788.3,115.2 791.2,116.0 794.2,120.0 797.2,124.9 800.1,129.7 803.1,132.9 806.1,136.2 809.0,137.8 812.0,138.6 815.0,138.6 817.9,138.6 820.9,138.6 823.9,138.6 826.8,137.0 829.8,134.6 832.8,132.1 835.7,128.9 838.7,125.7 841.6,123.2 844.6,122.4 847.6,120.8 850.5,120.0 853.5,118.4 856.5,116.8 859.4,116.0 862.4,116.0 865.4,116.8 868.3,117.6 871.3,118.4 874.3,118.4 877.2,118.4 880.2,117.6 883.2,118.4 886.1,119.2 889.1,119.2 892.1,118.4 895.0,119.2 898.0,118.4 901.0,118.4 903.9,120.0 906.9,121.6 909.9,122.4 912.8,123.2 915.8,124.9 918.8,125.7 921.7,125.7 924.7,125.7 927.7,125.7 930.6,125.7 933.6,124.9"/>
+<circle cx="470.9" cy="139.4" r="2.3" fill="#a15309"><title>133.5 s · Whole 19.8</title></circle>
+<circle cx="473.9" cy="139.4" r="2.3" fill="#a15309"><title>134.5 s · Whole 19.8</title></circle>
+<circle cx="476.9" cy="139.4" r="2.3" fill="#a15309"><title>135.5 s · Whole 19.8</title></circle>
+<circle cx="479.8" cy="139.4" r="2.3" fill="#a15309"><title>136.5 s · Whole 19.8</title></circle>
+<circle cx="482.8" cy="139.4" r="2.3" fill="#a15309"><title>137.5 s · Whole 19.8</title></circle>
+<circle cx="717.1" cy="139.4" r="2.3" fill="#a15309"><title>216.5 s · Whole 19.8</title></circle>
+<circle cx="720.1" cy="139.4" r="2.3" fill="#a15309"><title>217.5 s · Whole 19.8</title></circle>
+<circle cx="723.0" cy="139.4" r="2.3" fill="#a15309"><title>218.5 s · Whole 19.8</title></circle>
+<circle cx="726.0" cy="139.4" r="2.3" fill="#a15309"><title>219.5 s · Whole 19.8</title></circle>
+<polyline fill="none" stroke="#174b79" stroke-width="2.8" stroke-linejoin="round" points="82.4,125.7 85.4,124.9 88.3,124.1 91.3,125.7 94.3,124.1 97.2,123.2 100.2,122.4 103.2,124.1 106.1,121.6 109.1,122.4 112.1,122.4 115.0,123.2 118.0,123.2 121.0,124.9 123.9,123.2 126.9,125.7 129.9,124.9 132.8,123.2 135.8,122.4 138.8,122.4 141.7,119.2 144.7,117.6 147.7,117.6 150.6,116.0 153.6,115.2 156.6,114.4 159.5,113.6 162.5,111.1 165.5,109.5 168.4,107.1 171.4,106.3 174.4,104.7 177.3,104.7 180.3,103.9 183.2,103.9 186.2,103.0 189.2,103.0 192.1,102.2 195.1,102.2 198.1,101.4 201.0,101.4 204.0,101.4 207.0,100.6 209.9,99.8 212.9,99.8 215.9,99.0 218.8,99.0 221.8,99.0 224.8,99.0 227.7,99.8 230.7,99.8 233.7,99.0 236.6,99.0 239.6,99.0 242.6,98.2 245.5,98.2 248.5,98.2 251.5,98.2 254.4,98.2 257.4,98.2 260.4,98.2 263.3,99.0 266.3,99.0 269.3,99.8 272.2,100.6 275.2,103.9 278.2,105.5 281.1,108.7 284.1,111.1 287.1,114.4 290.0,115.2 293.0,118.4 295.9,120.8 298.9,122.4 301.9,124.1 304.8,124.9 307.8,124.1 310.8,124.1 313.7,124.1 316.7,124.9 319.7,124.9 322.6,124.9 325.6,124.9 328.6,126.5 331.5,126.5 334.5,127.3 337.5,129.7 340.4,132.1 343.4,133.8 346.4,135.4 349.3,137.8 352.3,138.6 355.3,138.6 358.2,138.6 361.2,138.6 364.2,138.6 367.1,138.6 370.1,138.6 373.1,136.2 376.0,133.8 379.0,130.5 382.0,128.1 384.9,124.9 387.9,125.7 390.9,125.7 393.8,126.5 396.8,125.7 399.8,127.3 402.7,126.5 405.7,125.7 408.6,124.1 411.6,125.7 414.6,124.1 417.5,123.2 420.5,124.9 423.5,128.1 426.4,129.7 429.4,132.9 432.4,136.2 435.3,137.8 438.3,138.6 441.3,138.6 444.2,138.6 447.2,138.6 450.2,138.6 453.1,138.6 456.1,138.6 459.1,138.6 462.0,138.6 465.0,138.6 468.0,138.6 470.9,137.8 473.9,137.8 476.9,137.0 479.8,137.0 482.8,137.0 485.8,137.0 488.7,137.0 491.7,137.8 494.7,137.8 497.6,137.8 500.6,138.6 503.6,138.6 506.5,138.6 509.5,138.6 512.4,138.6 515.4,138.6 518.4,138.6 521.3,138.6 524.3,139.4 527.3,138.6 530.2,134.6 533.2,128.9 536.2,121.6 539.1,112.7 542.1,105.5 545.1,101.4 548.0,99.0 551.0,99.0 554.0,103.9 556.9,111.9 559.9,120.0 562.9,128.1 565.8,135.4 568.8,138.6 571.8,138.6 574.7,138.6 577.7,138.6 580.7,138.6 583.6,138.6 586.6,137.8 589.6,133.8 592.5,128.9 595.5,125.7 598.5,121.6 601.4,117.6 604.4,115.2 607.4,112.7 610.3,107.9 613.3,104.7 616.2,103.0 619.2,102.2 622.2,102.2 625.1,103.0 628.1,102.2 631.1,100.6 634.0,100.6 637.0,100.6 640.0,100.6 642.9,100.6 645.9,100.6 648.9,101.4 651.8,101.4 654.8,101.4 657.8,103.0 660.7,103.9 663.7,103.9 666.7,104.7 669.6,104.7 672.6,105.5 675.6,107.1 678.5,107.9 681.5,107.9 684.5,108.7 687.4,106.3 690.4,105.5 693.4,110.3 696.3,116.8 699.3,123.2 702.3,131.3 705.2,137.8 708.2,138.6 711.2,138.6 714.1,138.6 717.1,138.6 720.1,138.6 723.0,138.6 726.0,138.6 728.9,136.2 731.9,132.9 734.9,129.7 737.8,126.5 740.8,124.1 743.8,125.7 746.7,126.5 749.7,127.3 752.7,128.1 755.6,128.1 758.6,126.5 761.6,126.5 764.5,124.9 767.5,123.2 770.5,121.6 773.4,118.4 776.4,116.8 779.4,116.0 782.3,114.4 785.3,111.9 788.3,111.9 791.2,112.7 794.2,114.4 797.2,116.8 800.1,120.0 803.1,123.2 806.1,124.1 809.0,125.7 812.0,128.9 815.0,131.3 817.9,133.8 820.9,135.4 823.9,135.4 826.8,132.1 829.8,130.5 832.8,128.1 835.7,124.9 838.7,123.2 841.6,122.4 844.6,121.6 847.6,119.2 850.5,119.2 853.5,117.6 856.5,116.8 859.4,115.2 862.4,116.0 865.4,116.0 868.3,116.8 871.3,116.8 874.3,117.6 877.2,117.6 880.2,117.6 883.2,117.6 886.1,118.4 889.1,117.6 892.1,118.4 895.0,118.4 898.0,119.2 901.0,119.2 903.9,120.8 906.9,120.0 909.9,121.6 912.8,122.4 915.8,124.1 918.8,124.9 921.7,126.5 924.7,125.7 927.7,125.7 930.6,125.7 933.6,125.7"/>
+<circle cx="524.3" cy="139.4" r="2.3" fill="#174b79"><title>151.5 s · Six 19.8</title></circle>
+<text x="75" y="219" font-size="17" font-weight="bold">Whole-frame GPU · normalized scanlines</text>
+<text x="792" y="219" text-anchor="end" font-weight="bold" fill="#a15309">Whole</text>
+<text x="936" y="219" text-anchor="end" font-weight="bold" fill="#174b79">Six</text>
+<path d="M75 338.0h866" stroke="#cad2dc"/><text x="65" y="343.0" text-anchor="end">0</text>
+<path d="M75 317.8h866" stroke="#cad2dc"/><text x="65" y="322.8" text-anchor="end">750</text>
+<path d="M75 297.6h866" stroke="#cad2dc"/><text x="65" y="302.6" text-anchor="end">1,500</text>
+<path d="M75 277.4h866" stroke="#b5492a" stroke-width="1.6" stroke-dasharray="6 4"/><text x="65" y="282.4" text-anchor="end">2,250</text>
+<path d="M75 257.2h866" stroke="#cad2dc"/><text x="65" y="262.2" text-anchor="end">3,000</text>
+<path d="M75 237.0h866" stroke="#cad2dc"/><text x="65" y="242.0" text-anchor="end">3,750</text>
+<polyline fill="none" stroke="#a15309" stroke-width="2.8" stroke-linejoin="round" points="95.3,280.5 110.2,282.2 125.1,283.9 140.0,279.8 154.9,283.5 169.8,282.7 184.7,281.6 199.6,284.4 214.5,289.3 229.4,293.5 244.3,295.1 259.2,294.8 274.1,292.8 289.0,289.6 303.9,287.4 318.8,286.3 333.6,286.0 348.4,268.1 363.3,261.3 378.1,271.0 393.0,278.0 407.9,276.9 422.8,273.7 437.6,267.8 452.5,259.4 467.3,266.1 482.2,270.3 497.0,265.5 511.9,263.1 526.8,271.7 541.6,281.8 556.5,280.6 571.4,267.8 586.2,271.8 601.1,276.3 615.9,280.9 630.8,284.1 645.7,287.3 660.6,288.4 675.4,287.8 690.3,287.9 705.2,259.9 720.0,255.5 734.9,270.3 749.9,278.3 764.8,277.2 779.7,279.7 794.5,278.0 809.4,271.8 824.3,270.6 839.1,275.8 854.0,280.0 868.9,281.5 883.8,281.1 898.7,282.1 913.6,279.7 928.5,279.4"/>
+<circle cx="95.3" cy="280.5" r="2.3" fill="#a15309"><title>6.9 s · Whole 2135.5</title></circle>
+<circle cx="110.2" cy="282.2" r="2.3" fill="#a15309"><title>11.9 s · Whole 2071.9</title></circle>
+<circle cx="125.1" cy="283.9" r="2.3" fill="#a15309"><title>16.9 s · Whole 2006.9</title></circle>
+<circle cx="140.0" cy="279.8" r="2.3" fill="#a15309"><title>21.9 s · Whole 2162.4</title></circle>
+<circle cx="154.9" cy="283.5" r="2.3" fill="#a15309"><title>26.9 s · Whole 2024.8</title></circle>
+<circle cx="169.8" cy="282.7" r="2.3" fill="#a15309"><title>32.0 s · Whole 2054.8</title></circle>
+<circle cx="184.7" cy="281.6" r="2.3" fill="#a15309"><title>37.0 s · Whole 2092.8</title></circle>
+<circle cx="199.6" cy="284.4" r="2.3" fill="#a15309"><title>42.0 s · Whole 1988.3</title></circle>
+<circle cx="214.5" cy="289.3" r="2.3" fill="#a15309"><title>47.0 s · Whole 1807.3</title></circle>
+<circle cx="229.4" cy="293.5" r="2.3" fill="#a15309"><title>52.0 s · Whole 1653.2</title></circle>
+<circle cx="244.3" cy="295.1" r="2.3" fill="#a15309"><title>57.1 s · Whole 1592.2</title></circle>
+<circle cx="259.2" cy="294.8" r="2.3" fill="#a15309"><title>62.1 s · Whole 1604.3</title></circle>
+<circle cx="274.1" cy="292.8" r="2.3" fill="#a15309"><title>67.1 s · Whole 1678.4</title></circle>
+<circle cx="289.0" cy="289.6" r="2.3" fill="#a15309"><title>72.1 s · Whole 1795.2</title></circle>
+<circle cx="303.9" cy="287.4" r="2.3" fill="#a15309"><title>77.2 s · Whole 1878.9</title></circle>
+<circle cx="318.8" cy="286.3" r="2.3" fill="#a15309"><title>82.2 s · Whole 1917.9</title></circle>
+<circle cx="333.6" cy="286.0" r="2.3" fill="#a15309"><title>87.2 s · Whole 1931.6</title></circle>
+<circle cx="348.4" cy="268.1" r="2.3" fill="#a15309"><title>92.2 s · Whole 2594.5</title></circle>
+<circle cx="363.3" cy="261.3" r="2.3" fill="#a15309"><title>97.2 s · Whole 2846.6</title></circle>
+<circle cx="378.1" cy="271.0" r="2.3" fill="#a15309"><title>102.2 s · Whole 2487.1</title></circle>
+<circle cx="393.0" cy="278.0" r="2.3" fill="#a15309"><title>107.2 s · Whole 2228.3</title></circle>
+<circle cx="407.9" cy="276.9" r="2.3" fill="#a15309"><title>112.2 s · Whole 2268.7</title></circle>
+<circle cx="422.8" cy="273.7" r="2.3" fill="#a15309"><title>117.3 s · Whole 2388.2</title></circle>
+<circle cx="437.6" cy="267.8" r="2.3" fill="#a15309"><title>122.3 s · Whole 2605</title></circle>
+<circle cx="452.5" cy="259.4" r="2.3" fill="#a15309"><title>127.3 s · Whole 2917.1</title></circle>
+<circle cx="467.3" cy="266.1" r="2.3" fill="#a15309"><title>132.3 s · Whole 2669.8</title></circle>
+<circle cx="482.2" cy="270.3" r="2.3" fill="#a15309"><title>137.3 s · Whole 2514.9</title></circle>
+<circle cx="497.0" cy="265.5" r="2.3" fill="#a15309"><title>142.3 s · Whole 2690.5</title></circle>
+<circle cx="511.9" cy="263.1" r="2.3" fill="#a15309"><title>147.3 s · Whole 2780.2</title></circle>
+<circle cx="526.8" cy="271.7" r="2.3" fill="#a15309"><title>152.3 s · Whole 2460.2</title></circle>
+<circle cx="541.6" cy="281.8" r="2.3" fill="#a15309"><title>157.3 s · Whole 2085.8</title></circle>
+<circle cx="556.5" cy="280.6" r="2.3" fill="#a15309"><title>162.4 s · Whole 2132.9</title></circle>
+<circle cx="571.4" cy="267.8" r="2.3" fill="#a15309"><title>167.4 s · Whole 2606.8</title></circle>
+<circle cx="586.2" cy="271.8" r="2.3" fill="#a15309"><title>172.4 s · Whole 2458.8</title></circle>
+<circle cx="601.1" cy="276.3" r="2.3" fill="#a15309"><title>177.4 s · Whole 2289.4</title></circle>
+<circle cx="615.9" cy="280.9" r="2.3" fill="#a15309"><title>182.4 s · Whole 2120.6</title></circle>
+<circle cx="630.8" cy="284.1" r="2.3" fill="#a15309"><title>187.4 s · Whole 2001.2</title></circle>
+<circle cx="645.7" cy="287.3" r="2.3" fill="#a15309"><title>192.4 s · Whole 1883.9</title></circle>
+<circle cx="660.6" cy="288.4" r="2.3" fill="#a15309"><title>197.4 s · Whole 1842.9</title></circle>
+<circle cx="675.4" cy="287.8" r="2.3" fill="#a15309"><title>202.5 s · Whole 1863.3</title></circle>
+<circle cx="690.3" cy="287.9" r="2.3" fill="#a15309"><title>207.5 s · Whole 1859.2</title></circle>
+<circle cx="705.2" cy="259.9" r="2.3" fill="#a15309"><title>212.5 s · Whole 2901.3</title></circle>
+<circle cx="720.0" cy="255.5" r="2.3" fill="#a15309"><title>217.5 s · Whole 3061.6</title></circle>
+<circle cx="734.9" cy="270.3" r="2.3" fill="#a15309"><title>222.5 s · Whole 2514.1</title></circle>
+<circle cx="749.9" cy="278.3" r="2.3" fill="#a15309"><title>227.6 s · Whole 2218.2</title></circle>
+<circle cx="764.8" cy="277.2" r="2.3" fill="#a15309"><title>232.6 s · Whole 2255.6</title></circle>
+<circle cx="779.7" cy="279.7" r="2.3" fill="#a15309"><title>237.6 s · Whole 2164.4</title></circle>
+<circle cx="794.5" cy="278.0" r="2.3" fill="#a15309"><title>242.6 s · Whole 2228.1</title></circle>
+<circle cx="809.4" cy="271.8" r="2.3" fill="#a15309"><title>247.6 s · Whole 2457</title></circle>
+<circle cx="824.3" cy="270.6" r="2.3" fill="#a15309"><title>252.6 s · Whole 2501.8</title></circle>
+<circle cx="839.1" cy="275.8" r="2.3" fill="#a15309"><title>257.6 s · Whole 2310</title></circle>
+<circle cx="854.0" cy="280.0" r="2.3" fill="#a15309"><title>262.7 s · Whole 2152.8</title></circle>
+<circle cx="868.9" cy="281.5" r="2.3" fill="#a15309"><title>267.7 s · Whole 2098.1</title></circle>
+<circle cx="883.8" cy="281.1" r="2.3" fill="#a15309"><title>272.7 s · Whole 2113.7</title></circle>
+<circle cx="898.7" cy="282.1" r="2.3" fill="#a15309"><title>277.7 s · Whole 2076.1</title></circle>
+<circle cx="913.6" cy="279.7" r="2.3" fill="#a15309"><title>282.8 s · Whole 2163</title></circle>
+<circle cx="928.5" cy="279.4" r="2.3" fill="#a15309"><title>287.8 s · Whole 2175.2</title></circle>
+<polyline fill="none" stroke="#174b79" stroke-width="2.8" stroke-linejoin="round" points="95.8,282.1 110.7,283.7 125.6,286.0 140.5,281.5 155.4,284.7 170.3,283.6 185.1,283.2 200.0,286.1 214.8,290.4 229.7,294.7 244.6,295.9 259.4,295.3 274.3,293.3 289.2,290.3 304.1,288.3 319.0,287.4 333.9,287.2 348.8,270.4 363.7,265.2 378.5,274.0 393.4,279.1 408.3,278.8 423.2,275.8 438.1,270.1 453.0,263.3 467.8,269.5 482.7,272.9 497.7,269.0 512.6,266.5 527.4,273.7 542.3,282.5 557.2,281.1 572.1,270.1 587.0,274.9 601.8,278.9 616.6,283.0 631.5,286.0 646.4,288.7 661.2,289.2 676.1,288.0 691.0,288.6 705.9,261.7 720.7,258.1 735.6,273.3 750.5,280.0 765.4,279.4 780.2,281.0 795.2,279.1 810.1,274.9 825.0,273.3 839.8,277.3 854.7,281.3 869.6,282.4 884.5,282.4 899.4,283.5 914.3,281.0 929.2,281.0"/>
+<circle cx="95.8" cy="282.1" r="2.3" fill="#174b79"><title>7.0 s · Six 2077.1</title></circle>
+<circle cx="110.7" cy="283.7" r="2.3" fill="#174b79"><title>12.0 s · Six 2014.7</title></circle>
+<circle cx="125.6" cy="286.0" r="2.3" fill="#174b79"><title>17.1 s · Six 1931.8</title></circle>
+<circle cx="140.5" cy="281.5" r="2.3" fill="#174b79"><title>22.1 s · Six 2098.6</title></circle>
+<circle cx="155.4" cy="284.7" r="2.3" fill="#174b79"><title>27.1 s · Six 1979.1</title></circle>
+<circle cx="170.3" cy="283.6" r="2.3" fill="#174b79"><title>32.1 s · Six 2019.1</title></circle>
+<circle cx="185.1" cy="283.2" r="2.3" fill="#174b79"><title>37.1 s · Six 2035</title></circle>
+<circle cx="200.0" cy="286.1" r="2.3" fill="#174b79"><title>42.1 s · Six 1928.8</title></circle>
+<circle cx="214.8" cy="290.4" r="2.3" fill="#174b79"><title>47.1 s · Six 1767.9</title></circle>
+<circle cx="229.7" cy="294.7" r="2.3" fill="#174b79"><title>52.2 s · Six 1608.5</title></circle>
+<circle cx="244.6" cy="295.9" r="2.3" fill="#174b79"><title>57.2 s · Six 1561.3</title></circle>
+<circle cx="259.4" cy="295.3" r="2.3" fill="#174b79"><title>62.2 s · Six 1583.8</title></circle>
+<circle cx="274.3" cy="293.3" r="2.3" fill="#174b79"><title>67.2 s · Six 1658.2</title></circle>
+<circle cx="289.2" cy="290.3" r="2.3" fill="#174b79"><title>72.2 s · Six 1769.6</title></circle>
+<circle cx="304.1" cy="288.3" r="2.3" fill="#174b79"><title>77.2 s · Six 1843.5</title></circle>
+<circle cx="319.0" cy="287.4" r="2.3" fill="#174b79"><title>82.3 s · Six 1879.1</title></circle>
+<circle cx="333.9" cy="287.2" r="2.3" fill="#174b79"><title>87.3 s · Six 1887.1</title></circle>
+<circle cx="348.8" cy="270.4" r="2.3" fill="#174b79"><title>92.3 s · Six 2509.6</title></circle>
+<circle cx="363.7" cy="265.2" r="2.3" fill="#174b79"><title>97.3 s · Six 2702.3</title></circle>
+<circle cx="378.5" cy="274.0" r="2.3" fill="#174b79"><title>102.3 s · Six 2377.4</title></circle>
+<circle cx="393.4" cy="279.1" r="2.3" fill="#174b79"><title>107.4 s · Six 2187.2</title></circle>
+<circle cx="408.3" cy="278.8" r="2.3" fill="#174b79"><title>112.4 s · Six 2197.5</title></circle>
+<circle cx="423.2" cy="275.8" r="2.3" fill="#174b79"><title>117.4 s · Six 2308.9</title></circle>
+<circle cx="438.1" cy="270.1" r="2.3" fill="#174b79"><title>122.4 s · Six 2520</title></circle>
+<circle cx="453.0" cy="263.3" r="2.3" fill="#174b79"><title>127.4 s · Six 2772.9</title></circle>
+<circle cx="467.8" cy="269.5" r="2.3" fill="#174b79"><title>132.5 s · Six 2541.9</title></circle>
+<circle cx="482.7" cy="272.9" r="2.3" fill="#174b79"><title>137.5 s · Six 2418.8</title></circle>
+<circle cx="497.7" cy="269.0" r="2.3" fill="#174b79"><title>142.5 s · Six 2560.5</title></circle>
+<circle cx="512.6" cy="266.5" r="2.3" fill="#174b79"><title>147.5 s · Six 2653.3</title></circle>
+<circle cx="527.4" cy="273.7" r="2.3" fill="#174b79"><title>152.6 s · Six 2386.4</title></circle>
+<circle cx="542.3" cy="282.5" r="2.3" fill="#174b79"><title>157.6 s · Six 2062.2</title></circle>
+<circle cx="557.2" cy="281.1" r="2.3" fill="#174b79"><title>162.6 s · Six 2111.3</title></circle>
+<circle cx="572.1" cy="270.1" r="2.3" fill="#174b79"><title>167.6 s · Six 2521.4</title></circle>
+<circle cx="587.0" cy="274.9" r="2.3" fill="#174b79"><title>172.6 s · Six 2342.2</title></circle>
+<circle cx="601.8" cy="278.9" r="2.3" fill="#174b79"><title>177.6 s · Six 2194.8</title></circle>
+<circle cx="616.6" cy="283.0" r="2.3" fill="#174b79"><title>182.6 s · Six 2042</title></circle>
+<circle cx="631.5" cy="286.0" r="2.3" fill="#174b79"><title>187.6 s · Six 1930.7</title></circle>
+<circle cx="646.4" cy="288.7" r="2.3" fill="#174b79"><title>192.7 s · Six 1830.6</title></circle>
+<circle cx="661.2" cy="289.2" r="2.3" fill="#174b79"><title>197.7 s · Six 1812.2</title></circle>
+<circle cx="676.1" cy="288.0" r="2.3" fill="#174b79"><title>202.7 s · Six 1856.4</title></circle>
+<circle cx="691.0" cy="288.6" r="2.3" fill="#174b79"><title>207.7 s · Six 1834.5</title></circle>
+<circle cx="705.9" cy="261.7" r="2.3" fill="#174b79"><title>212.7 s · Six 2834.5</title></circle>
+<circle cx="720.7" cy="258.1" r="2.3" fill="#174b79"><title>217.7 s · Six 2965.6</title></circle>
+<circle cx="735.6" cy="273.3" r="2.3" fill="#174b79"><title>222.7 s · Six 2403.8</title></circle>
+<circle cx="750.5" cy="280.0" r="2.3" fill="#174b79"><title>227.8 s · Six 2151.7</title></circle>
+<circle cx="765.4" cy="279.4" r="2.3" fill="#174b79"><title>232.8 s · Six 2175.4</title></circle>
+<circle cx="780.2" cy="281.0" r="2.3" fill="#174b79"><title>237.8 s · Six 2117.7</title></circle>
+<circle cx="795.2" cy="279.1" r="2.3" fill="#174b79"><title>242.8 s · Six 2188.7</title></circle>
+<circle cx="810.1" cy="274.9" r="2.3" fill="#174b79"><title>247.9 s · Six 2344.2</title></circle>
+<circle cx="825.0" cy="273.3" r="2.3" fill="#174b79"><title>252.9 s · Six 2400.5</title></circle>
+<circle cx="839.8" cy="277.3" r="2.3" fill="#174b79"><title>257.9 s · Six 2254.7</title></circle>
+<circle cx="854.7" cy="281.3" r="2.3" fill="#174b79"><title>262.9 s · Six 2105.2</title></circle>
+<circle cx="869.6" cy="282.4" r="2.3" fill="#174b79"><title>267.9 s · Six 2065.6</title></circle>
+<circle cx="884.5" cy="282.4" r="2.3" fill="#174b79"><title>272.9 s · Six 2064.1</title></circle>
+<circle cx="899.4" cy="283.5" r="2.3" fill="#174b79"><title>278.0 s · Six 2022.3</title></circle>
+<circle cx="914.3" cy="281.0" r="2.3" fill="#174b79"><title>283.0 s · Six 2115.4</title></circle>
+<circle cx="929.2" cy="281.0" r="2.3" fill="#174b79"><title>288.0 s · Six 2115.4</title></circle>
+<text x="75" y="376" font-size="17" font-weight="bold">Main-thread CPU · normalized scanlines</text>
+<text x="792" y="376" text-anchor="end" font-weight="bold" fill="#a15309">Whole</text>
+<text x="936" y="376" text-anchor="end" font-weight="bold" fill="#174b79">Six</text>
+<path d="M75 495.0h866" stroke="#cad2dc"/><text x="65" y="500.0" text-anchor="end">0</text>
+<path d="M75 474.8h866" stroke="#cad2dc"/><text x="65" y="479.8" text-anchor="end">750</text>
+<path d="M75 454.6h866" stroke="#cad2dc"/><text x="65" y="459.6" text-anchor="end">1,500</text>
+<path d="M75 434.4h866" stroke="#b5492a" stroke-width="1.6" stroke-dasharray="6 4"/><text x="65" y="439.4" text-anchor="end">2,250</text>
+<path d="M75 414.2h866" stroke="#cad2dc"/><text x="65" y="419.2" text-anchor="end">3,000</text>
+<path d="M75 394.0h866" stroke="#cad2dc"/><text x="65" y="399.0" text-anchor="end">3,750</text>
+<polyline fill="none" stroke="#a15309" stroke-width="2.8" stroke-linejoin="round" points="95.3,423.6 110.2,425.2 125.1,424.4 140.0,427.6 154.9,431.4 169.8,437.0 184.7,438.4 199.6,440.2 214.5,439.0 229.4,440.1 244.3,443.0 259.2,443.4 274.1,438.4 289.0,429.8 303.9,423.4 318.8,423.5 333.6,421.3 348.4,431.7 363.3,432.1 378.1,428.2 393.0,421.6 407.9,423.1 422.8,427.1 437.6,434.8 452.5,435.7 467.3,434.2 482.2,432.9 497.0,435.6 511.9,437.0 526.8,442.9 541.6,447.9 556.5,448.9 571.4,441.0 586.2,441.0 601.1,441.1 615.9,442.3 630.8,440.3 645.7,438.3 660.6,436.5 675.4,435.5 690.3,435.4 705.2,432.4 720.0,432.1 734.9,427.9 749.9,420.7 764.8,424.5 779.7,432.1 794.5,436.5 809.4,433.0 824.3,430.8 839.1,429.4 854.0,431.2 868.9,430.0 883.8,430.4 898.7,429.1 913.6,427.0 928.5,423.4"/>
+<circle cx="95.3" cy="423.6" r="2.3" fill="#a15309"><title>6.9 s · Whole 2649.7</title></circle>
+<circle cx="110.2" cy="425.2" r="2.3" fill="#a15309"><title>11.9 s · Whole 2592.7</title></circle>
+<circle cx="125.1" cy="424.4" r="2.3" fill="#a15309"><title>16.9 s · Whole 2621.1</title></circle>
+<circle cx="140.0" cy="427.6" r="2.3" fill="#a15309"><title>21.9 s · Whole 2501.6</title></circle>
+<circle cx="154.9" cy="431.4" r="2.3" fill="#a15309"><title>26.9 s · Whole 2359.9</title></circle>
+<circle cx="169.8" cy="437.0" r="2.3" fill="#a15309"><title>32.0 s · Whole 2155.2</title></circle>
+<circle cx="184.7" cy="438.4" r="2.3" fill="#a15309"><title>37.0 s · Whole 2100.8</title></circle>
+<circle cx="199.6" cy="440.2" r="2.3" fill="#a15309"><title>42.0 s · Whole 2034.1</title></circle>
+<circle cx="214.5" cy="439.0" r="2.3" fill="#a15309"><title>47.0 s · Whole 2077.9</title></circle>
+<circle cx="229.4" cy="440.1" r="2.3" fill="#a15309"><title>52.0 s · Whole 2037.9</title></circle>
+<circle cx="244.3" cy="443.0" r="2.3" fill="#a15309"><title>57.1 s · Whole 1929.6</title></circle>
+<circle cx="259.2" cy="443.4" r="2.3" fill="#a15309"><title>62.1 s · Whole 1915.8</title></circle>
+<circle cx="274.1" cy="438.4" r="2.3" fill="#a15309"><title>67.1 s · Whole 2100.8</title></circle>
+<circle cx="289.0" cy="429.8" r="2.3" fill="#a15309"><title>72.1 s · Whole 2421.3</title></circle>
+<circle cx="303.9" cy="423.4" r="2.3" fill="#a15309"><title>77.2 s · Whole 2658.1</title></circle>
+<circle cx="318.8" cy="423.5" r="2.3" fill="#a15309"><title>82.2 s · Whole 2653.8</title></circle>
+<circle cx="333.6" cy="421.3" r="2.3" fill="#a15309"><title>87.2 s · Whole 2734.6</title></circle>
+<circle cx="348.4" cy="431.7" r="2.3" fill="#a15309"><title>92.2 s · Whole 2349.4</title></circle>
+<circle cx="363.3" cy="432.1" r="2.3" fill="#a15309"><title>97.2 s · Whole 2334.7</title></circle>
+<circle cx="378.1" cy="428.2" r="2.3" fill="#a15309"><title>102.2 s · Whole 2479.8</title></circle>
+<circle cx="393.0" cy="421.6" r="2.3" fill="#a15309"><title>107.2 s · Whole 2726.6</title></circle>
+<circle cx="407.9" cy="423.1" r="2.3" fill="#a15309"><title>112.2 s · Whole 2669.3</title></circle>
+<circle cx="422.8" cy="427.1" r="2.3" fill="#a15309"><title>117.3 s · Whole 2519.4</title></circle>
+<circle cx="437.6" cy="434.8" r="2.3" fill="#a15309"><title>122.3 s · Whole 2234.7</title></circle>
+<circle cx="452.5" cy="435.7" r="2.3" fill="#a15309"><title>127.3 s · Whole 2200.2</title></circle>
+<circle cx="467.3" cy="434.2" r="2.3" fill="#a15309"><title>132.3 s · Whole 2258.3</title></circle>
+<circle cx="482.2" cy="432.9" r="2.3" fill="#a15309"><title>137.3 s · Whole 2304.7</title></circle>
+<circle cx="497.0" cy="435.6" r="2.3" fill="#a15309"><title>142.3 s · Whole 2204.2</title></circle>
+<circle cx="511.9" cy="437.0" r="2.3" fill="#a15309"><title>147.3 s · Whole 2153.4</title></circle>
+<circle cx="526.8" cy="442.9" r="2.3" fill="#a15309"><title>152.3 s · Whole 1934.1</title></circle>
+<circle cx="541.6" cy="447.9" r="2.3" fill="#a15309"><title>157.3 s · Whole 1749.8</title></circle>
+<circle cx="556.5" cy="448.9" r="2.3" fill="#a15309"><title>162.4 s · Whole 1710.6</title></circle>
+<circle cx="571.4" cy="441.0" r="2.3" fill="#a15309"><title>167.4 s · Whole 2005.8</title></circle>
+<circle cx="586.2" cy="441.0" r="2.3" fill="#a15309"><title>172.4 s · Whole 2003.7</title></circle>
+<circle cx="601.1" cy="441.1" r="2.3" fill="#a15309"><title>177.4 s · Whole 2002.1</title></circle>
+<circle cx="615.9" cy="442.3" r="2.3" fill="#a15309"><title>182.4 s · Whole 1957.6</title></circle>
+<circle cx="630.8" cy="440.3" r="2.3" fill="#a15309"><title>187.4 s · Whole 2029.4</title></circle>
+<circle cx="645.7" cy="438.3" r="2.3" fill="#a15309"><title>192.4 s · Whole 2107</title></circle>
+<circle cx="660.6" cy="436.5" r="2.3" fill="#a15309"><title>197.4 s · Whole 2173.4</title></circle>
+<circle cx="675.4" cy="435.5" r="2.3" fill="#a15309"><title>202.5 s · Whole 2208.7</title></circle>
+<circle cx="690.3" cy="435.4" r="2.3" fill="#a15309"><title>207.5 s · Whole 2213.4</title></circle>
+<circle cx="705.2" cy="432.4" r="2.3" fill="#a15309"><title>212.5 s · Whole 2325.6</title></circle>
+<circle cx="720.0" cy="432.1" r="2.3" fill="#a15309"><title>217.5 s · Whole 2337</title></circle>
+<circle cx="734.9" cy="427.9" r="2.3" fill="#a15309"><title>222.5 s · Whole 2493.1</title></circle>
+<circle cx="749.9" cy="420.7" r="2.3" fill="#a15309"><title>227.6 s · Whole 2757.1</title></circle>
+<circle cx="764.8" cy="424.5" r="2.3" fill="#a15309"><title>232.6 s · Whole 2616.1</title></circle>
+<circle cx="779.7" cy="432.1" r="2.3" fill="#a15309"><title>237.6 s · Whole 2334.5</title></circle>
+<circle cx="794.5" cy="436.5" r="2.3" fill="#a15309"><title>242.6 s · Whole 2170.6</title></circle>
+<circle cx="809.4" cy="433.0" r="2.3" fill="#a15309"><title>247.6 s · Whole 2301.4</title></circle>
+<circle cx="824.3" cy="430.8" r="2.3" fill="#a15309"><title>252.6 s · Whole 2381.9</title></circle>
+<circle cx="839.1" cy="429.4" r="2.3" fill="#a15309"><title>257.6 s · Whole 2436.1</title></circle>
+<circle cx="854.0" cy="431.2" r="2.3" fill="#a15309"><title>262.7 s · Whole 2367.4</title></circle>
+<circle cx="868.9" cy="430.0" r="2.3" fill="#a15309"><title>267.7 s · Whole 2415.1</title></circle>
+<circle cx="883.8" cy="430.4" r="2.3" fill="#a15309"><title>272.7 s · Whole 2398.5</title></circle>
+<circle cx="898.7" cy="429.1" r="2.3" fill="#a15309"><title>277.7 s · Whole 2448.3</title></circle>
+<circle cx="913.6" cy="427.0" r="2.3" fill="#a15309"><title>282.8 s · Whole 2524.1</title></circle>
+<circle cx="928.5" cy="423.4" r="2.3" fill="#a15309"><title>287.8 s · Whole 2658.2</title></circle>
+<polyline fill="none" stroke="#174b79" stroke-width="2.8" stroke-linejoin="round" points="95.8,423.5 110.7,424.3 125.6,423.7 140.5,428.2 155.4,431.1 170.3,436.9 185.1,439.0 200.0,440.2 214.8,439.5 229.7,440.3 244.6,443.4 259.4,444.2 274.3,438.2 289.2,429.7 304.1,423.0 319.0,422.7 333.9,421.2 348.8,432.0 363.7,432.1 378.5,428.1 393.4,421.4 408.3,423.4 423.2,427.9 438.1,434.5 453.0,435.2 467.8,433.9 482.7,433.0 497.7,436.4 512.6,437.4 527.4,443.1 542.3,448.3 557.2,448.9 572.1,440.6 587.0,440.4 601.8,442.8 616.6,443.0 631.5,440.7 646.4,437.8 661.2,436.1 676.1,434.6 691.0,435.5 705.9,432.2 720.7,433.0 735.6,427.2 750.5,420.0 765.4,424.1 780.2,432.4 795.2,436.5 810.1,432.7 825.0,430.7 839.8,429.3 854.7,431.1 869.6,430.4 884.5,430.2 899.4,428.7 914.3,426.0 929.2,423.1"/>
+<circle cx="95.8" cy="423.5" r="2.3" fill="#174b79"><title>7.0 s · Six 2654.4</title></circle>
+<circle cx="110.7" cy="424.3" r="2.3" fill="#174b79"><title>12.0 s · Six 2625.9</title></circle>
+<circle cx="125.6" cy="423.7" r="2.3" fill="#174b79"><title>17.1 s · Six 2645.5</title></circle>
+<circle cx="140.5" cy="428.2" r="2.3" fill="#174b79"><title>22.1 s · Six 2479.5</title></circle>
+<circle cx="155.4" cy="431.1" r="2.3" fill="#174b79"><title>27.1 s · Six 2372.7</title></circle>
+<circle cx="170.3" cy="436.9" r="2.3" fill="#174b79"><title>32.1 s · Six 2155.9</title></circle>
+<circle cx="185.1" cy="439.0" r="2.3" fill="#174b79"><title>37.1 s · Six 2078</title></circle>
+<circle cx="200.0" cy="440.2" r="2.3" fill="#174b79"><title>42.1 s · Six 2034.6</title></circle>
+<circle cx="214.8" cy="439.5" r="2.3" fill="#174b79"><title>47.1 s · Six 2061.4</title></circle>
+<circle cx="229.7" cy="440.3" r="2.3" fill="#174b79"><title>52.2 s · Six 2029.4</title></circle>
+<circle cx="244.6" cy="443.4" r="2.3" fill="#174b79"><title>57.2 s · Six 1917</title></circle>
+<circle cx="259.4" cy="444.2" r="2.3" fill="#174b79"><title>62.2 s · Six 1885</title></circle>
+<circle cx="274.3" cy="438.2" r="2.3" fill="#174b79"><title>67.2 s · Six 2108</title></circle>
+<circle cx="289.2" cy="429.7" r="2.3" fill="#174b79"><title>72.2 s · Six 2424.9</title></circle>
+<circle cx="304.1" cy="423.0" r="2.3" fill="#174b79"><title>77.2 s · Six 2673.2</title></circle>
+<circle cx="319.0" cy="422.7" r="2.3" fill="#174b79"><title>82.3 s · Six 2685.9</title></circle>
+<circle cx="333.9" cy="421.2" r="2.3" fill="#174b79"><title>87.3 s · Six 2741.2</title></circle>
+<circle cx="348.8" cy="432.0" r="2.3" fill="#174b79"><title>92.3 s · Six 2337.4</title></circle>
+<circle cx="363.7" cy="432.1" r="2.3" fill="#174b79"><title>97.3 s · Six 2335</title></circle>
+<circle cx="378.5" cy="428.1" r="2.3" fill="#174b79"><title>102.3 s · Six 2485.7</title></circle>
+<circle cx="393.4" cy="421.4" r="2.3" fill="#174b79"><title>107.4 s · Six 2731.2</title></circle>
+<circle cx="408.3" cy="423.4" r="2.3" fill="#174b79"><title>112.4 s · Six 2659</title></circle>
+<circle cx="423.2" cy="427.9" r="2.3" fill="#174b79"><title>117.4 s · Six 2492</title></circle>
+<circle cx="438.1" cy="434.5" r="2.3" fill="#174b79"><title>122.4 s · Six 2246.7</title></circle>
+<circle cx="453.0" cy="435.2" r="2.3" fill="#174b79"><title>127.4 s · Six 2220.1</title></circle>
+<circle cx="467.8" cy="433.9" r="2.3" fill="#174b79"><title>132.5 s · Six 2268.2</title></circle>
+<circle cx="482.7" cy="433.0" r="2.3" fill="#174b79"><title>137.5 s · Six 2302</title></circle>
+<circle cx="497.7" cy="436.4" r="2.3" fill="#174b79"><title>142.5 s · Six 2176.6</title></circle>
+<circle cx="512.6" cy="437.4" r="2.3" fill="#174b79"><title>147.5 s · Six 2140.2</title></circle>
+<circle cx="527.4" cy="443.1" r="2.3" fill="#174b79"><title>152.6 s · Six 1925.4</title></circle>
+<circle cx="542.3" cy="448.3" r="2.3" fill="#174b79"><title>157.6 s · Six 1733.8</title></circle>
+<circle cx="557.2" cy="448.9" r="2.3" fill="#174b79"><title>162.6 s · Six 1709.8</title></circle>
+<circle cx="572.1" cy="440.6" r="2.3" fill="#174b79"><title>167.6 s · Six 2018.6</title></circle>
+<circle cx="587.0" cy="440.4" r="2.3" fill="#174b79"><title>172.6 s · Six 2025.4</title></circle>
+<circle cx="601.8" cy="442.8" r="2.3" fill="#174b79"><title>177.6 s · Six 1939.9</title></circle>
+<circle cx="616.6" cy="443.0" r="2.3" fill="#174b79"><title>182.6 s · Six 1930.9</title></circle>
+<circle cx="631.5" cy="440.7" r="2.3" fill="#174b79"><title>187.6 s · Six 2015.6</title></circle>
+<circle cx="646.4" cy="437.8" r="2.3" fill="#174b79"><title>192.7 s · Six 2122</title></circle>
+<circle cx="661.2" cy="436.1" r="2.3" fill="#174b79"><title>197.7 s · Six 2186.7</title></circle>
+<circle cx="676.1" cy="434.6" r="2.3" fill="#174b79"><title>202.7 s · Six 2242.1</title></circle>
+<circle cx="691.0" cy="435.5" r="2.3" fill="#174b79"><title>207.7 s · Six 2208.3</title></circle>
+<circle cx="705.9" cy="432.2" r="2.3" fill="#174b79"><title>212.7 s · Six 2333.2</title></circle>
+<circle cx="720.7" cy="433.0" r="2.3" fill="#174b79"><title>217.7 s · Six 2301.5</title></circle>
+<circle cx="735.6" cy="427.2" r="2.3" fill="#174b79"><title>222.7 s · Six 2518.6</title></circle>
+<circle cx="750.5" cy="420.0" r="2.3" fill="#174b79"><title>227.8 s · Six 2784.9</title></circle>
+<circle cx="765.4" cy="424.1" r="2.3" fill="#174b79"><title>232.8 s · Six 2633.7</title></circle>
+<circle cx="780.2" cy="432.4" r="2.3" fill="#174b79"><title>237.8 s · Six 2323.8</title></circle>
+<circle cx="795.2" cy="436.5" r="2.3" fill="#174b79"><title>242.8 s · Six 2172.8</title></circle>
+<circle cx="810.1" cy="432.7" r="2.3" fill="#174b79"><title>247.9 s · Six 2313.2</title></circle>
+<circle cx="825.0" cy="430.7" r="2.3" fill="#174b79"><title>252.9 s · Six 2386.6</title></circle>
+<circle cx="839.8" cy="429.3" r="2.3" fill="#174b79"><title>257.9 s · Six 2438.3</title></circle>
+<circle cx="854.7" cy="431.1" r="2.3" fill="#174b79"><title>262.9 s · Six 2373.8</title></circle>
+<circle cx="869.6" cy="430.4" r="2.3" fill="#174b79"><title>267.9 s · Six 2397.2</title></circle>
+<circle cx="884.5" cy="430.2" r="2.3" fill="#174b79"><title>272.9 s · Six 2407</title></circle>
+<circle cx="899.4" cy="428.7" r="2.3" fill="#174b79"><title>278.0 s · Six 2460.6</title></circle>
+<circle cx="914.3" cy="426.0" r="2.3" fill="#174b79"><title>283.0 s · Six 2561.6</title></circle>
+<circle cx="929.2" cy="423.1" r="2.3" fill="#174b79"><title>288.0 s · Six 2667.7</title></circle>
+<text x="22" y="550" font-size="14">Shaded intervals under test · dashed target at 30 FPS · normalized to 60 Hz and 1,125 scanlines per refresh</text>
+</g></svg>

@@ -252,9 +252,12 @@ python3 "$D/receivers.py" "$WORK/images" "$WORK/receivers"
 
 ### Split riverbanks
 
-[Plan and measurements](../../plans/2026-12-24-faery-garden-riverbanks.md) · [Frame rates](banks.svg) · [RGB checks](bank-images.json) · [Draw and sample counts](bank-counts.json) · [Section trace](bank-receivers.json)
+[Plan and measurements](../../plans/2026-12-24-faery-garden-riverbanks.md)
 
-Build Færy Garden and a profiling-enabled Clocks APK from the same settings schema. The recorded pair used cast1's ARMv7 library. The two diagnostic entries enable per-draw filtering, the interpolated shader and unreachable-light rejection. They differ only in **Split riverbanks**. Each night marker ends with the hour, number of lit cottages, bank switch and filter switch.
+- Six sections · [Frame rates](six.svg) · [RGB checks](six-images.json) · [Draw and sample counts](six-counts.json) · [Section trace](six-receivers.json)
+- Twelve sections · [Frame rates](banks.svg) · [RGB checks](bank-images.json) · [Draw and sample counts](bank-counts.json) · [Section trace](bank-receivers.json)
+
+Build Færy Garden and a profiling-enabled Clocks APK from the same settings schema. Both pairs used the same ARMv7 library on cast1. Use the current level for six sections or the export at `308290ede` for twelve. The desktop tools read the exported actor names to keep the two sets of results separate. The two diagnostic entries enable per-draw filtering, the interpolated shader and unreachable-light rejection. They differ only in **Split riverbanks**. Each night marker ends with the hour, number of lit cottages, bank switch and filter switch.
 
 ```sh
 D=docs/diagnostics/faery-garden-lap-2026-12-22
@@ -267,12 +270,14 @@ BANKS=1 python3 "$D/receivers.py" "$WORK/images" "$WORK/receivers"
 
 The desktop control must match the earlier filtered route. Smaller sections can change the number of submitted indices and the amount of overdraw. Compare RGB independently. For each view, multiply passing static samples by the actual light count of their draw and sum across draws. This estimates candidate lights considered. Shader branches, early depth rejection and the cost of extra submissions require separate measurements. The section trace includes all list lengths and excludes the hidden original Garden from vertex matching. Ambiguous draws stay unresolved.
 
-For a new test use the [same profile loop](#skip-unreachable-lights) with `$WORK/pair/pacing.apk` and update the **banks** entry in [builds.json](builds.json) with the frozen hashes. The recorded pair ran whole first, then split. To reproduce the chart from coordinator evidence, run
+For a new test use the [same profile loop](#skip-unreachable-lights) with `$WORK/pair/pacing.apk` and update the **six** entry in [builds.json](builds.json) with the frozen hashes for six sections or **banks** for twelve. Each pair ran whole first, then split. Use each pair’s own control. To reproduce both charts from coordinator evidence, run
 
 ```sh
 task chromecast:evidence JOB=J-b641a63c7b88 OUT="$WORK/banks-off/run-pacing"
 task chromecast:evidence JOB=J-619ac0a7ae0e OUT="$WORK/banks-on/run-pacing"
-python3 "$D/analyze.py" "$WORK" --repeat banks-off banks-on
+task chromecast:evidence JOB=J-99619d24b949 OUT="$WORK/six-off/run-pacing"
+task chromecast:evidence JOB=J-29056b62ce81 OUT="$WORK/six-on/run-pacing"
+python3 "$D/analyze.py" "$WORK" --repeat banks-off banks-on six-off six-on
 python3 "$D/chart.py"
 ```
 

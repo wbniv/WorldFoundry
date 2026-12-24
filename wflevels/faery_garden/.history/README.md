@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/308290ede) | Test split Færy Garden riverbanks against the full moving cast1 lap |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/01ede6d44) | Filter secondary lights per static draw and validate both orders on cast1 |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/61fb4c303) | Specialize interpolated GL lighting for Færy Garden |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/932c9f868) | Enable unreachable-light skipping in Færy Garden and document cast1 night laps |
@@ -14,6 +15,11 @@
 | [2026-12-21](https://github.com/wbniv/WorldFoundry/commit/98be1e04f) | Expand Færy Garden with Cottage Walk, live planting and a floral clock |
 
 <!--history-meta v1
+308290ede	author	Will Norris
+308290ede	added	8
+308290ede	deleted	0
+308290ede	files	1
+308290ede	body	Keep the whole layout by default. Reuse the baked charts for twelve independent bank sections, verify identical images and record the extra draw cost alongside the GPU savings.
 01ede6d44	author	Will Norris
 01ede6d44	added	36
 01ede6d44	deleted	3

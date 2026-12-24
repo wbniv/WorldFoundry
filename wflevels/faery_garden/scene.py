@@ -495,7 +495,7 @@ def bank(s, rng):
                 (w, v, 0),
             ]
             name = "Bank" + ("West" if side < 0 else "East") + reach
-            section(name + "Inner", face if side > 0 else face[::-1], "moss")
+            section(name, face if side > 0 else face[::-1], "moss")
             for j in range(10):
                 width = 0.65 + j * 10
                 pts = [
@@ -504,7 +504,7 @@ def bank(s, rng):
                     (w + side * (width + 10), v, 0.45),
                     (w + side * width, v, 0.45),
                 ]
-                section(name + ("Inner" if j < 2 else "Outer"), pts if side > 0 else pts[::-1], "moss")
+                section(name, pts if side > 0 else pts[::-1], "moss")
     s.add("Garden", bed, L.WHOLE_BANKS)
     for k in range(6):
         m = Mesh()

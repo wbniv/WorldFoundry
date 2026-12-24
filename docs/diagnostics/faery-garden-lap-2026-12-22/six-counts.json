@@ -1,0 +1,374 @@
+{
+  "0-292": {
+    "whole": {
+      "views": 292,
+      "static_draws_by_fixture_count": [
+        2059,
+        7633,
+        6809,
+        2206,
+        989,
+        515,
+        446,
+        764,
+        616
+      ],
+      "static_samples_by_fixture_count": [
+        3022059,
+        16244323,
+        19731867,
+        20011353,
+        19494038,
+        17463328,
+        19493087,
+        41569864,
+        32624272
+      ],
+      "mean_per_static_draw": 2.149,
+      "mean_per_passing_static_sample": 5.009,
+      "count_uniform_writes_per_view": 31.89,
+      "candidate_lights_per_view": 3253345,
+      "draws_per_view": 104.69
+    },
+    "split": {
+      "views": 292,
+      "static_draws_by_fixture_count": [
+        2064,
+        7902,
+        7155,
+        2479,
+        1195,
+        613,
+        542,
+        644,
+        499
+      ],
+      "static_samples_by_fixture_count": [
+        3036100,
+        19504453,
+        26872074,
+        28385821,
+        26243826,
+        21606907,
+        26957228,
+        22928182,
+        14048740
+      ],
+      "mean_per_static_draw": 2.133,
+      "mean_per_passing_static_sample": 4.252,
+      "count_uniform_writes_per_view": 37.02,
+      "candidate_lights_per_view": 2760433,
+      "draws_per_view": 108.41
+    }
+  },
+  "120-125": {
+    "whole": {
+      "views": 5,
+      "static_draws_by_fixture_count": [
+        59,
+        145,
+        113,
+        45,
+        0,
+        0,
+        20,
+        18,
+        27
+      ],
+      "static_samples_by_fixture_count": [
+        105787,
+        427058,
+        319607,
+        48514,
+        0,
+        0,
+        783576,
+        812135,
+        1235291
+      ],
+      "mean_per_static_draw": 2.267,
+      "mean_per_passing_static_sample": 5.756,
+      "count_uniform_writes_per_view": 32,
+      "candidate_lights_per_view": 4296109,
+      "draws_per_view": 103.8
+    },
+    "split": {
+      "views": 5,
+      "static_draws_by_fixture_count": [
+        59,
+        147,
+        116,
+        47,
+        3,
+        5,
+        25,
+        16,
+        24
+      ],
+      "static_samples_by_fixture_count": [
+        105787,
+        444161,
+        348783,
+        105954,
+        80291,
+        413132,
+        1142865,
+        449570,
+        645882
+      ],
+      "mean_per_static_draw": 2.287,
+      "mean_per_passing_static_sample": 5.09,
+      "count_uniform_writes_per_view": 37,
+      "candidate_lights_per_view": 3803530,
+      "draws_per_view": 106.8
+    }
+  },
+  "170-175": {
+    "whole": {
+      "views": 5,
+      "static_draws_by_fixture_count": [
+        15,
+        88,
+        97,
+        50,
+        1,
+        2,
+        42,
+        0,
+        0
+      ],
+      "static_samples_by_fixture_count": [
+        2006,
+        100099,
+        565491,
+        837686,
+        1124,
+        43400,
+        2381039,
+        0,
+        0
+      ],
+      "mean_per_static_draw": 2.366,
+      "mean_per_passing_static_sample": 4.643,
+      "count_uniform_writes_per_view": 23.8,
+      "candidate_lights_per_view": 3650374,
+      "draws_per_view": 62.8
+    },
+    "split": {
+      "views": 5,
+      "static_draws_by_fixture_count": [
+        15,
+        93,
+        102,
+        52,
+        10,
+        6,
+        35,
+        0,
+        0
+      ],
+      "static_samples_by_fixture_count": [
+        2006,
+        112286,
+        738997,
+        837686,
+        744788,
+        352353,
+        1142729,
+        0,
+        0
+      ],
+      "mean_per_static_draw": 2.342,
+      "mean_per_passing_static_sample": 3.994,
+      "count_uniform_writes_per_view": 29.4,
+      "candidate_lights_per_view": 3140126,
+      "draws_per_view": 66.4
+    }
+  },
+  "215-220": {
+    "whole": {
+      "views": 5,
+      "static_draws_by_fixture_count": [
+        88,
+        141,
+        69,
+        21,
+        22,
+        16,
+        3,
+        0,
+        0
+      ],
+      "static_samples_by_fixture_count": [
+        358431,
+        191793,
+        339626,
+        432845,
+        706265,
+        1136593,
+        253256,
+        0,
+        0
+      ],
+      "mean_per_static_draw": 1.467,
+      "mean_per_passing_static_sample": 3.568,
+      "count_uniform_writes_per_view": 30.6,
+      "candidate_lights_per_view": 2439428,
+      "draws_per_view": 91.8
+    },
+    "split": {
+      "views": 5,
+      "static_draws_by_fixture_count": [
+        88,
+        150,
+        72,
+        28,
+        27,
+        11,
+        1,
+        0,
+        0
+      ],
+      "static_samples_by_fixture_count": [
+        358431,
+        245676,
+        372940,
+        1025108,
+        893205,
+        482768,
+        41307,
+        0,
+        0
+      ],
+      "mean_per_static_draw": 1.451,
+      "mean_per_passing_static_sample": 3.013,
+      "count_uniform_writes_per_view": 35,
+      "candidate_lights_per_view": 2060276,
+      "draws_per_view": 95.2
+    }
+  },
+  "225-230": {
+    "whole": {
+      "views": 5,
+      "static_draws_by_fixture_count": [
+        81,
+        179,
+        95,
+        39,
+        45,
+        23,
+        0,
+        0,
+        45
+      ],
+      "static_samples_by_fixture_count": [
+        8022,
+        119496,
+        173265,
+        292845,
+        317450,
+        84150,
+        0,
+        0,
+        2153153
+      ],
+      "mean_per_static_draw": 2.25,
+      "mean_per_passing_static_sample": 6.435,
+      "count_uniform_writes_per_view": 39.8,
+      "candidate_lights_per_view": 4052067,
+      "draws_per_view": 146.4
+    },
+    "split": {
+      "views": 5,
+      "static_draws_by_fixture_count": [
+        81,
+        184,
+        97,
+        47,
+        45,
+        33,
+        5,
+        0,
+        40
+      ],
+      "static_samples_by_fixture_count": [
+        8022,
+        141080,
+        194771,
+        417292,
+        317450,
+        716070,
+        423511,
+        0,
+        938563
+      ],
+      "mean_per_static_draw": 2.282,
+      "mean_per_passing_static_sample": 5.285,
+      "count_uniform_writes_per_view": 46.8,
+      "candidate_lights_per_view": 3336444,
+      "draws_per_view": 151.4
+    }
+  },
+  "255-260": {
+    "whole": {
+      "views": 5,
+      "static_draws_by_fixture_count": [
+        12,
+        198,
+        91,
+        5,
+        12,
+        29,
+        27,
+        9,
+        0
+      ],
+      "static_samples_by_fixture_count": [
+        1102,
+        542443,
+        298158,
+        1241,
+        234536,
+        876961,
+        1190540,
+        414360,
+        0
+      ],
+      "mean_per_static_draw": 2.123,
+      "mean_per_passing_static_sample": 4.638,
+      "count_uniform_writes_per_view": 32.6,
+      "candidate_lights_per_view": 3301838,
+      "draws_per_view": 117.8
+    },
+    "split": {
+      "views": 5,
+      "static_draws_by_fixture_count": [
+        12,
+        199,
+        100,
+        9,
+        23,
+        28,
+        24,
+        8,
+        0
+      ],
+      "static_samples_by_fixture_count": [
+        1102,
+        555858,
+        439225,
+        107756,
+        753422,
+        731607,
+        722899,
+        247472,
+        0
+      ],
+      "mean_per_static_draw": 2.129,
+      "mean_per_passing_static_sample": 4.074,
+      "count_uniform_writes_per_view": 38.6,
+      "candidate_lights_per_view": 2899799,
+      "draws_per_view": 121.8
+    }
+  }
+}

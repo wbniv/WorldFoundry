@@ -548,8 +548,13 @@ def test_split_riverbanks_preserve_baked_triangles():
         original, origin, cell = garden.models["Garden"]
         assert cell == scene.L.WHOLE_BANKS
         scene.add_bank_sections(garden, atlas)
-        assert len(garden.bank_faces) == 13
-        assert len(garden.bank_faces["RiverSurface"]) == 16
+        expected = {
+            f"Bank{side}{reach}": rows * 22  # slope and ten ground strips
+            for side in ("West", "East")
+            for reach, rows in (("South", 3), ("Middle", 3), ("North", 2))
+        }
+        expected["RiverSurface"] = 16
+        assert {k: len(v) for k, v in garden.bank_faces.items()} == expected
         seen = []
         for name, source in garden.bank_faces.items():
             mesh, position, cell = garden.models[name]

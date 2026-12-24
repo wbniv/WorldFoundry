@@ -420,23 +420,24 @@ svg.append("""<text x="22" y="550" font-size="14">Shaded intervals under test ·
 (OUT / "bottlenecks.svg").write_text("\n".join(svg) + "\n")
 
 # Compare the live setting with the same lighting and the same build.
-fixtures = [
-    (read(OUT / f"repeat-fixtures-{mode}.json"), label, color)
-    for mode, label, color in [
-        ("off", "Filter off", "#a15309"),
-        ("on", "Filter on", "#174b79"),
+def setting_pair(trial, off_label, on_label):
+    return [
+        (read(OUT / f"repeat-{trial}-{mode}.json"), label, color)
+        for mode, label, color in [
+            ("off", off_label, "#a15309"),
+            ("on", on_label, "#174b79"),
+        ]
     ]
-]
-banks = [
-    (read(OUT / f"repeat-banks-{mode}.json"), label, color)
-    for mode, label, color in [
-        ("off", "Whole", "#a15309"),
-        ("on", "Split", "#174b79"),
-    ]
-]
+
+
+fixtures = setting_pair("fixtures", "Filter off", "Filter on")
+banks = setting_pair("banks", "Whole", "Split")
+six = setting_pair("six", "Whole", "Six")
 for pair, filename, title, description in [
     (fixtures, "fixtures.svg", "Night walk · cast1 · per-draw light selection",
      "The same moving night lap with light filtering off and on. Shading marks the five matched stretches."),
+    (six, "six.svg", "Night walk · cast1 · six bank sections",
+     "Whole and six-section banks with per-draw filtering on. Shading marks the five matched stretches."),
     (banks, "banks.svg", "Night walk · cast1 · riverbanks",
      "Whole and split banks with per-draw filtering on. Shading marks the five matched stretches."),
 ]:

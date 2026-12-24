@@ -5,7 +5,7 @@ from pathlib import Path
 from statistics import mean
 import sys
 
-from analyze import OUT, START, END, check_camera
+from analyze import OUT, START, END, bank_output, check_camera
 
 banks = sys.argv[2:] == ["--banks"]
 
@@ -92,7 +92,7 @@ if banks:
             )
             stats["draws_per_view"] = round(mean(int(f["image"][1]) for f in frames), 2)
         print(lo, [s["candidate_lights_per_view"] for s in row.values()])
-    (OUT / "bank-counts.json").write_text(json.dumps(out, indent=2) + "\n")
+    bank_output(work, "counts").write_text(json.dumps(out, indent=2) + "\n")
     sys.exit(0)
 if sys.argv[2:] == ["--toggle"]:
     mixed = capture(work / "toggle-live.log", None)

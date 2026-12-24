@@ -2,7 +2,7 @@
 
 22–24 December 2026 · Chromecast HD · 800 × 450 scene · 1920 × 1080 output
 
-**Riverbank test.** The [split layout](../plans/2026-12-24-faery-garden-riverbanks.html) averaged **24.07 FPS** against **24.04 FPS** with whole banks. Both reached a low of 19.8 FPS over five seconds. GPU cost fell at 170 seconds, but longer presentation gaps became more frequent. The split stays off.
+**Riverbank tests.** The [six-section layout](../plans/2026-12-24-faery-garden-riverbanks.html) averaged **24.38 FPS** against **24.08 FPS** for its control. Both this test and the earlier twelve-section pair held a low of 19.8 FPS over five seconds. Both produced more long gaps. Splitting stays off by default.
 
 **Per-draw lighting.** The [per-draw light filter](../plans/2026-12-24-faery-garden-light-filter-validation.html) improved the full lap in both orders, by **1.57 and 0.85 FPS**. At 255 seconds it added about three FPS each time. At 170 seconds all four laps ran at 20 FPS. The slowest 15 seconds stayed at **19.93 FPS**. Filtering therefore remains off by default. See the [lighting controls](../howto/lighting.md#choose-which-lights-a-draw-needs).
 
@@ -573,7 +573,34 @@ The TV recorder captured only **4.76–5.07 frames per second**. Matching the ca
 
 Job J‑c9ce4e609b28 verified the [release APK](../diagnostics/faery-garden-lap-2026-12-22/builds.json) on cast1, launched Færy Garden in the ordinary 25-level menu package, and recorded moving textured fairies with an 800 × 450 scene on a 1920 × 1080 surface. The check used normal game time. Another Clocks profile started later on the shared device. This record verifies deployment at the time of the job.
 
-## Riverbanks · 24 December
+## Six sections · cast1 result
+
+**The full lap rose from 24.08 to 24.38 FPS. The worst five seconds stayed at 19.8 FPS.** The worst 15 seconds went from 19.93 to 20.00 FPS, a difference of one frame. The split produced 88 extra frames over 292 seconds, but gaps of four refreshes or more rose from 578 to 696. **Keep Split riverbanks off by default.**
+
+![Rolling five-second FPS, whole-frame GPU cost and main-thread CPU cost on cast1 with whole banks and six sections](../diagnostics/faery-garden-lap-2026-12-22/six.svg)
+
+[Whole, J‑99619d24b949](../diagnostics/faery-garden-lap-2026-12-22/repeat-six-off.json) ran first. Another coordinator job removed Clocks between runs, so [six sections, J‑29056b62ce81](../diagnostics/faery-garden-lap-2026-12-22/repeat-six-on.json) started with a fresh installation of the same verified APK. Both runs passed checks for the camera path, bench cuts, twelve lit cottages, per-draw filtering, bank switch and 800 × 450 scene at 1080p output. Installation state and run order could influence small differences.
+
+| Moving interval | FPS, whole → six | GPU, whole → six | Main thread, whole → six | Draws per frame, whole → six |
+|---|---:|---:|---:|---:|
+| Full lap | 24.08 → 24.38 | 2,175 → 2,115 | 2,295 → 2,294 | 109.6 → 113.2 |
+| 120–125 s | 20.0 → 20.0 | 2,605 → 2,520 | 2,241 → 2,247 | 108.0 → 110.7 |
+| **170–175 s** | **20.0 → 20.2** | **2,459 → 2,342** | 2,007 → 2,027 | 70.1 → 73.9 |
+| 215–220 s | 19.8 → 20.0 | 3,062 → 2,966 | 2,337 → 2,309 | 100.1 → 103.6 |
+| 225–230 s | 22.8 → 22.8 | 2,218 → 2,152 | 2,758 → 2,786 | 150.2 → 154.2 |
+| 255–260 s | 23.2 → 23.8 | 2,310 → 2,255 | 2,443 → 2,435 | 124.7 → 128.9 |
+
+Timing uses normalized scanline equivalents at 60 Hz and 1,125 scanlines per refresh, independent of physical scanout. The 30 FPS budget is 2,250 scanlines per processor. FPS and main-thread CPU use the indicated intervals. Draws and GPU use the nearest complete engine windows. The GPU means include 6,776 and 6,868 samples with no disjoint queries.
+
+- **At 170 seconds**, GPU cost fell 4.7%, leaving it 92 scanlines over budget. The five seconds contained 100 frames with whole banks and 101 with six sections. At 215 seconds GPU cost still exceeded budget by 716 scanlines.
+- **At 225 seconds**, every measured main-thread frame exceeded budget in both runs. At 255 seconds the counts were 114 of 115 and 118 of 118. Across the lap the main thread spent 221 → 195 scanlines off CPU in the display swap.
+- **The low point moved.** At 131–136 seconds, 19.8 FPS became 20.2. At 149–154 seconds, 20.0 FPS became 19.8. The longest presentation gap fell from 6,757 scanlines at 109.9 seconds to 5,631 at 110.2 seconds. The 99th percentile stayed at 5,631. Peak main-thread cost rose from 3,487 scanlines at 6.3 seconds to 3,527 at 232.9 seconds.
+
+**Six versus twelve.** Relative to each layout's own control, six added 3.5 draws per frame and saved 60 GPU scanlines on average. Twelve added 7.0 draws and saved 66. The renderer and launch arguments were identical across the [two builds](../diagnostics/faery-garden-lap-2026-12-22/builds.json). Both pairs ran whole first. Neither improved the five-second minimum, and both produced more long gaps. A reverse-order pair on one uninterrupted installation would be needed before reconsidering the default.
+
+All [292 desktop views](../diagnostics/faery-garden-lap-2026-12-22/six-images.json) matched the original filtered route. At 170–175 seconds the [six-section trace](../diagnostics/faery-garden-lap-2026-12-22/six-receivers.json) averaged 3.86 candidate lights per passing bank sample, down from six. The [estimated number of light checks](../diagnostics/faery-garden-lap-2026-12-22/six-counts.json) across the whole view fell 14.0% in that shot and 15.2% over the lap.
+
+## First riverbank test · twelve sections
 
 **Cast1 ran the full lap at 24.04 FPS with whole banks and 24.07 FPS with split banks.** The slowest five seconds stayed at **19.8 FPS** and the slowest 15 at **20.0 FPS**. The split delivered eight extra frames over 292 seconds, with more long gaps. Keep **Split riverbanks** off.
 
@@ -597,9 +624,9 @@ CPU and GPU costs are normalized scanline equivalents at 60 Hz and 1,125 scanlin
 - **The worst stretch moved.** At 168–173 seconds the whole layout's 19.8 FPS became 20.0. At 90–95 seconds the split dropped from 20.0 to 19.8. Both ran at 20.0 FPS over 121–136 seconds.
 - **Presentation gaps of four refreshes or more rose from 584 to 724.** The longest lasted 6,757 scanlines in each run, at 226.4 and 116.7 seconds respectively. The 99th percentile was 5,631 scanlines in both. Peak main-thread cost rose from 3,481 scanlines at 83.5 seconds to 3,651 at 4.8 seconds.
 
-Only one pair ran, whole first. The small FPS differences could be run variation. Before testing a default change, try six sections by keeping the three lengths on each side and dropping the inner/outer division. Check whether fewer submissions preserve the GPU savings. Repeat in reverse order if the moving minima improve.
+The twelve-section pair ran whole first. Its small FPS differences could be run variation. The follow-up kept the three lengths on each side and joined each inner strip to its outer ground.
 
-The [split mesh](../plans/2026-12-24-faery-garden-riverbanks.html) keeps the water continuous and divides each bank into six sections. All [292 desktop views](../diagnostics/faery-garden-lap-2026-12-22/bank-images.json) matched the original route pixel for pixel. At 170 seconds the [identified bank draws](../diagnostics/faery-garden-lap-2026-12-22/bank-receivers.json) averaged 3.30 candidate lights per passing sample, down from six. Across the whole scene the [sample-weighted light count](../diagnostics/faery-garden-lap-2026-12-22/bank-counts.json) fell 17.8% in that shot and 22.2% over the lap.
+The [earlier split mesh](../plans/2026-12-24-faery-garden-riverbanks.html) kept the water continuous and divided each bank into six sections, twelve in all. All [292 desktop views](../diagnostics/faery-garden-lap-2026-12-22/bank-images.json) matched the original route pixel for pixel. At 170 seconds the [identified bank draws](../diagnostics/faery-garden-lap-2026-12-22/bank-receivers.json) averaged 3.30 candidate lights per passing sample, down from six. Across the whole scene the [sample-weighted light count](../diagnostics/faery-garden-lap-2026-12-22/bank-counts.json) fell 17.8% in that shot and 22.2% over the lap.
 
 ## Night measurement record
 

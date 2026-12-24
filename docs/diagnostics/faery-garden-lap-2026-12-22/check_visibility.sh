@@ -12,7 +12,6 @@ flags=()
 if [[ ${BANKS:-0} == 1 ]]; then
   setting="Split riverbanks"
   export BANKS=1
-  set -- "$1" "$2" "$3" "${4:-$dir/bank-images.json}"
 elif [[ ${FIXTURES:-0} == 1 ]]; then
   setting="Filter lights per draw"
   export FIXTURES=1
