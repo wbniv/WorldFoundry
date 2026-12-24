@@ -62,3 +62,5 @@ The desktop captures use a stationary camera at 10:00:05. The Full image matched
 Hiding Full recovered most of the loss. Stopping animation too gave no further measurable gain. The 30 FPS target remains open, including in the rain control with smoke off. Balanced gave a more continuous trail than Light and a smaller performance penalty than Soft. A spike reached 5,625 normalized scanlines in the second Balanced run, compared with 4,500 for Full, using 59.94 Hz and 1,125 scanlines per refresh. These are presentation intervals expressed in scanlines, independent of physical scanout.
 
 The [seven-run report](../diagnostics/walden-smoke-2026-12-24/README.md) includes the evidence, controls, limitations and reproduction steps. The desktop regression suite passed with 126 captures. The settings, clock dependency and time-of-day suites passed all 72 tests.
+
+**Verification PASS** · Both packages rebuilt. The live director checks, fixed-frame comparisons and seven Cast1 measurements completed. The coordinator restored and verified the original release in job J‑73fc75e770e9. Sustained 30 FPS remains an open performance goal.
