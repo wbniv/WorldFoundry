@@ -2,6 +2,7 @@
 
 ## Open
 
+- [T3] **Starry sky for the Triple-axis Tourbillon** — replace the flat brown background with a sphere of stars that twinkle, a Milky Way and shooting stars; planned, awaiting Will's look. [plan](docs/plans/2026-12-24-tourbillon-starry-sky.md)
 - [T3] **Walden Ducks at twelve ducklings on cast1** — profile Ducklings 12, Paddle on and off, and the whistle; the director takes 5 to 6 ms a frame at seven, so cut its cost if twelve falls under 30 fps. [plan](docs/plans/2026-12-23-walden-ducks-level.md#phase-5-record)
 - [ ] **Reconcile Aquarium settings IDs and generated phone assets.** The shared settings registry tests report Sea Stars “Chocolate-chip stars” at field 129 in the Android asset and 132 in the descriptor. `python3 scripts/gen-aquarium-settings-assets.py --check` also lists stale assets across tanks. Compare each exported actor and compiled descriptor against the current inherited field layout before regenerating. Verify saved choices, reset and launch on representative tanks, then require both the generator check and `pytest -q tests/test_level_settings_registry.py` to pass. Preserve authored defaults and avoid changing unrelated Clocks assets.
 

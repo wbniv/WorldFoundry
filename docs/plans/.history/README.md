@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-23](https://github.com/wbniv/WorldFoundry/commit/eea14bbbd) | Plan Mirror Cove’s open water, seasonal ice and loon redesign with interactive comparisons |
 | [2026-12-23](https://github.com/wbniv/WorldFoundry/commit/702ba7408) | Index the merged Mirror Cove seasonal plan |
 | [2026-12-23](https://github.com/wbniv/WorldFoundry/commit/10e8d0677) | Package Clocks paintings as JPEG 90 4:4:4 and document Cast1 decoder trials |
 | [2026-12-23](https://github.com/wbniv/WorldFoundry/commit/7fb82b9d5) | Record Walden Ducks on cast1: three launches at the 30 fps floor |
@@ -199,6 +200,10 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+eea14bbbd	author	Will Norris
+eea14bbbd	added	1
+eea14bbbd	deleted	0
+eea14bbbd	files	1
 702ba7408	author	Will Norris
 702ba7408	added	1
 702ba7408	deleted	0
