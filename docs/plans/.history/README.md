@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/81f9a3715) | Index the Mirror Cove seasonal wildlife study |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/1802323e4) | Close the tourbillon ring joints: passed on cast1 |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/18430b7df) | Index the light filtering and Færy Garden riverbank experiments |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/b2e7b9f9e) | Connect the Triple-axis Tourbillon's rings |
@@ -207,6 +208,10 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+81f9a3715	author	Will Norris
+81f9a3715	added	1
+81f9a3715	deleted	0
+81f9a3715	files	1
 1802323e4	author	Will Norris
 1802323e4	added	1
 1802323e4	deleted	1
