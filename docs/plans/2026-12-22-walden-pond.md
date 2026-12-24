@@ -12,8 +12,8 @@
 
 | Area | In the level today | Still open |
 |---|---|---|
-| [Clock and hourly show](../../wflevels/walden_pond/performance.py) | Sapling arch, reflected lower marks, animated loon with wing hands, diving loon, counted waves and flashes, train with smoke and steam, [three quarter-hour solos](../../wflevels/walden_pond/wildlife.py) | Skiff, winter substitutions and a coordinated ensemble |
-| [Pond life](../../wflevels/walden_pond/flock.py) | Four selectable adults, up to twelve ducklings dependent on the black duck hen, wakes and crossings on both sides of the arch | Fish rises, fireflies, migrating geese, leaves responding to wakes |
+| [Clock and hourly show](../../wflevels/walden_pond/performance.py) | Sapling arch, reflected lower marks, animated loon with wing hands, diving loon, counted waves and flashes, train with smoke and steam, [three quarter-hour solos](../../wflevels/walden_pond/wildlife.py), [blue jay on ice](2026-12-24-walden-seasonal-wildlife.md) | Skiff and a coordinated ensemble |
+| [Pond life](../../wflevels/walden_pond/flock.py) | Four selectable adults, up to twelve ducklings dependent on the black duck hen, wakes and crossings on both sides of the arch. [Fish rises, fireflies, migrating geese and wake-driven leaves](2026-12-24-walden-seasonal-wildlife.md) | Check the full seasonal cycle on TV |
 | [Weather and ice](../../wflevels/walden_pond/atmosphere.py) | Local and accelerated seasons, changing daylight, mist, precipitation, cloud shading, wind, sunset sheen and optional freeze–thaw with pond-wide activity switches | Check transitions during the full seasonal playback test. |
 | Woodland and settlement | Seasonal foliage, left-bank trees, reeds and railway | Tree count slider, optional cabin exterior, chimney smoke, window light, bean field, woodpile, Thoreau’s daily activities and seasonal work including ice harvesting |
 | Camera | Still composition with gradual lens and framing changes | Journey, Tour, event holds and a landscape that can be viewed from all points along both routes |
@@ -34,7 +34,7 @@ At **:30** the seven-joint kingfisher sweeps in from the right, banks and return
 
 **Scope** · Keep the cabin exterior only. Ducks stay off the pond whenever ice is visible. At 1% ice the dive and rain impacts switch off across the pond. Keep rain on the pond surface.
 
-**Suggested order** · Winter jay, pond life, cabin exterior and field, Thoreau’s outdoor routines and finally the ensemble. Keep the hourly count independent of the new performers.
+**Suggested order** · Cabin exterior and field, Thoreau’s outdoor routines and finally the ensemble. Keep the hourly count independent of the new performers.
 
 **Camera decision** · Keep Still available throughout. The [lower dial and swimmers](../../wflevels/walden_pond/README.md#how-the-dial-stays-whole) use a projection tied to one eye. Before building the two four-minute routes, move the eye in a small test scene. Check the arch ends at the waterline, all five lower marks and duck occlusion from several angles. A travelling camera also exposes the backs of scenery built for one view.
 

@@ -76,6 +76,11 @@
     int32 Kingfisher;               /* Minumum: 0 Maximum: 1 Default: 1 */
     int32 Deer;               /* Minumum: 0 Maximum: 1 Default: 1 */
     int32 Wildlifetiming;               /* Minumum: 0 Maximum: 1 Default: 0 */
+    int32 Bluejay;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Fishrises;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Fireflies;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Migratinggeese;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Floatingleaves;               /* Minumum: 0 Maximum: 1 Default: 1 */
 };
 /*============================================================================*/
 #endif         /* waldensettings_HT */

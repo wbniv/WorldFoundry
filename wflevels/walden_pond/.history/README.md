@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/0b010e356) | Animate Walden quarter hours with a rigged red squirrel, kingfisher and doe |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/086c16eed) | Audit Mirror Cove against the Walden design and separate remaining playback checks |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/a883a4577) | Document Walden plume settings and seven matched Cast1 profiles |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/209012a7b) | Swim through Mirror Cove with depth-correct crossings and live flock controls |
@@ -16,6 +17,10 @@
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/7d74e35d3) | Build Walden Pond’s Mirror Cove clock and share Watercolor controls across levels |
 
 <!--history-meta v1
+0b010e356	author	Will Norris
+0b010e356	added	35
+0b010e356	deleted	2
+0b010e356	files	1
 086c16eed	author	Will Norris
 086c16eed	added	4
 086c16eed	deleted	0

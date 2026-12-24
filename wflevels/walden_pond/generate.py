@@ -16,6 +16,7 @@ ROOT = HERE.parents[1]
 sys.path[:0] = [str(HERE), str(HERE.parent), str(ROOT / "wftools")]
 import atmosphere  # noqa: E402
 import flock  # noqa: E402
+import seasonal_fauna  # noqa: E402
 import wildlife  # noqa: E402
 from walden_ducks import generate as birds  # noqa: E402
 import performance  # noqa: E402
@@ -617,6 +618,7 @@ flock.wakes(Batch, material, birds)
 birds.ducks(HERE, scale=UNITS * flock.SIZE)
 flock.waterline(birds)
 solo_orders = wildlife.build(actor, material, UNITS, Batch)
+season_orders = seasonal_fauna.build(actor, material, UNITS, Batch)
 
 # The settings field IDs come from the same OAD used to seed Blender.
 bpy.context.view_layer.update()
@@ -651,6 +653,7 @@ script = f"""
 {performance.words(ids, fields, UNITS)}
 {flock.words(ids, fields, UNITS, birds, EYE)}
 {wildlife.words(ids, fields, solo_orders, UNITS, EYE)}
+{seasonal_fauna.words(ids, fields, season_orders, UNITS, EYE)}
 : loon-size {fields["Loon size"]} setting .2 * .8 + ;
 : loon-tick
 {loon_scale}
@@ -672,6 +675,7 @@ year-turn
 flock-tick
 quarters
 hour-show
+pond-life
 loon-tick
 800 read-mailbox 0 > 700 show-gate
 

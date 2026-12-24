@@ -276,26 +276,32 @@ def build(actor, material, units, batch):
     ]
 
 
-def words(ids, fields, orders, units, eye):
-    """Use wall seconds for every channel so seeking never replays a cue."""
+def placement(name, units, eye, distance=1):
+    """Scale the mesh and its offsets about the eye by the same depth factor."""
+    depth = DEPTH * distance
     pitch = 0.63 / 3.35
     length = sqrt(1 + pitch * pitch)
-    scale = units * PIXEL
+    scale = units * PIXEL * distance
+    return f""": {name} ( screen-x screen-y actor -- )
+    1243 write-mailbox
+    270 swap - {scale / length:.9f} *
+    dup {pitch:.9f} * {(eye.y + depth / length) * units:.9f} +
+    INDEXOF_Y_POS 1243 read-mailbox write-actor-mailbox
+    {(eye.z - pitch * depth / length) * units:.9f} +
+    INDEXOF_Z_POS 1243 read-mailbox write-actor-mailbox
+    480 - {scale:.9f} * INDEXOF_X_POS 1243 read-mailbox write-actor-mailbox ;
+"""
+
+
+def words(ids, fields, orders, units, eye):
+    """Use wall seconds for every channel so seeking never replays a cue."""
     code = f"""
 : solo-t 1240 read-mailbox ;
 : solo-minute 1241 read-mailbox ;
 : solo-phase 1242 read-mailbox ;
 : solo-step solo-phase sin-rev ;
 : solo-return solo-t 4 - abs ;
-: solo-place ( screen-x screen-y actor -- )
-    1243 write-mailbox
-    270 swap - {scale / length:.9f} *
-    dup {pitch:.9f} * {(eye.y + DEPTH / length) * units:.9f} +
-    INDEXOF_Y_POS 1243 read-mailbox write-actor-mailbox
-    {(eye.z - pitch * DEPTH / length) * units:.9f} +
-    INDEXOF_Z_POS 1243 read-mailbox write-actor-mailbox
-    480 - {scale:.9f} * INDEXOF_X_POS 1243 read-mailbox write-actor-mailbox ;
-: oak-run solo-return 1 - 3 / ease ;
+{placement("solo-place", units, eye)}: oak-run solo-return 1 - 3 / ease ;
 : oak-turn solo-t 3.45 - 1.1 / ease ;
 : wing-beat solo-t 3.7 * ;
 : bank-turn solo-t 3.2 - 1.6 / ease ;

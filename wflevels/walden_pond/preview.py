@@ -41,6 +41,45 @@ def key_visible(obj, yes, frame):
         obj.keyframe_insert(data_path=name, frame=frame)
 
 
+def key_pose(rig, angles, frame):
+    order = joint_order(rig)
+    assert len(angles) == len(order) * 3
+    for i, bone in enumerate(order):
+        joint = rig.pose.bones[bone.name]
+        joint.rotation_mode = "XYZ"
+        joint.rotation_euler = [tau * t for t in angles[3 * i : 3 * i + 3]]
+        joint.keyframe_insert(data_path="rotation_euler", frame=frame)
+
+
+def key_season(scene, frames, alphas):
+    names = set().union(*frames)
+    previous = {}
+    for frame, sample in enumerate(frames, 1):
+        for name in names:
+            body = scene.objects[name]
+            if frame == 1 or (name in previous) != (name in sample):
+                key_visible(body, name in sample, frame)
+            if name not in sample:
+                continue
+            state = sample[name]
+            rig = scene.objects.get(name + "Rig")
+            for obj in (body, rig) if rig else (body,):
+                obj.location = state["position"]
+                obj.rotation_euler = [tau * t for t in state["rotation"]]
+                obj.keyframe_insert(data_path="location", frame=frame)
+                obj.keyframe_insert(data_path="rotation_euler", frame=frame)
+            if rig:
+                key_pose(rig, state["angles"], frame)
+            if name == "FishRings":
+                body.scale = (state["scale"], 1, state["scale"])
+                body.keyframe_insert(data_path="scale", frame=frame)
+            if name.startswith("Blink") or name == "FishRings":
+                alpha = alphas[body.data.materials[0]]
+                alpha.default_value = state["opacity"]
+                alpha.keyframe_insert(data_path="default_value", frame=frame)
+        previous = sample
+
+
 def key_visitors(scene, samples):
     """Use the exported POSE channels, including exactly the runtime joint order."""
     objects = scene.objects
@@ -64,14 +103,7 @@ def key_visitors(scene, samples):
             obj.rotation_euler = (0, *(tau * t for t in sample["rotation"]))
             obj.keyframe_insert(data_path="location", frame=frame)
             obj.keyframe_insert(data_path="rotation_euler", frame=frame)
-        order = joint_order(rig)
-        angles = sample["angles"]
-        assert len(angles) == len(order) * 3
-        for i, bone in enumerate(order):
-            joint = rig.pose.bones[bone.name]
-            joint.rotation_mode = "XYZ"
-            joint.rotation_euler = [tau * t for t in angles[3 * i : 3 * i + 3]]
-            joint.keyframe_insert(data_path="rotation_euler", frame=frame)
+        key_pose(rig, sample["angles"], frame)
         if sample["shadow"]:
             shadow = objects["DoeShadow"]
             shadow.location = sample["shadow"]
@@ -124,7 +156,19 @@ def preview(path, samples=None):
         1132,
         *range(1108, 1116),
     }
-    if samples:
+    season = samples.get("season") if isinstance(samples, dict) else None
+    if season:
+        index = ("spring", "summer", "autumn", "winter").index(season)
+        active.remove(771)
+        active.add(770 + index)
+        for base in (1100, 1200):
+            active.difference_update(range(base + 8, base + 16))
+            active.update(range(base + 8 * index, base + 8 * index + 8))
+        if season == "winter":
+            active.difference_update({774, 775, 788, 1081, 1083})
+        active.update(set().union(*samples["frames"]))
+        scene.frame_end = len(samples["frames"])
+    elif samples:
         active.update(range(wildlife.GATE, wildlife.GATE + len(wildlife.CAST)))
         scene.frame_end = len(samples)
     alphas = {}
@@ -132,12 +176,14 @@ def preview(path, samples=None):
         if obj.type != "MESH":
             continue
         gate = obj.get("wf_Visibility Mailbox")
-        hidden = gate not in active
+        hidden = gate not in active and obj.name not in active
+        if season and obj.name.startswith("Blink") and not hidden:
+            obj.data.materials[0] = obj.data.materials[0].copy()
         obj.hide_render = obj.hide_viewport = hidden
         if (
             hidden
             and not obj.name.startswith("Shelf")
-            and obj.name not in ("IceDial", "LoonShadow")
+            and obj.name not in ("IceDial", "LoonShadow", "Mirror", "Sheen")
         ):
             continue
         if obj.data.uv_layers:
@@ -151,7 +197,7 @@ def preview(path, samples=None):
         t = (frame - 1) / scene.render.fps
         # Compress the first ten minutes into this ten-second preview.
         screensaver_drift.key_lens(lens, focal_length, 16 / 9, frame, 60 * t)
-        ice = 0 if samples else 0.5 - 0.5 * cos(tau * t / 10)
+        ice = int(season == "winter") if samples else 0.5 - 0.5 * cos(tau * t / 10)
         mix = min(1, max(0, (ice - start) / (end - start)))
         mix = mix * mix * (3 - 2 * mix)
         for i in range(shore_ice.BANDS):
@@ -180,7 +226,9 @@ def preview(path, samples=None):
             obj.rotation_euler.z = -0.06 * tau * turn * turn * (3 - 2 * turn)
             obj.keyframe_insert(data_path="rotation_euler", frame=frame)
         key_visible(objects["LoonEye"], abs(t / 7.7 % 1 - 0.32) >= 0.012, frame)
-    if samples:
+    if season:
+        key_season(scene, samples["frames"], alphas)
+    elif samples:
         key_visitors(scene, samples)
     for frame in () if samples else (1, 41, 61, 81, 121, 161, 181, 201, 241):
         amount = round(50 - 50 * cos(tau * (frame - 1) / 240))

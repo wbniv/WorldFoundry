@@ -28,8 +28,7 @@ def director_frames(folder):
         def definitions(self, _indices):
             return (
                 # Observe the actual POSE call as well as its input channels.
-                ": deform-block 1800 write-mailbox 1801 write-mailbox "
-                "1802 write-mailbox 1803 write-mailbox 0 ;\n"
+                ": deform-block 173 sys ;\n"
                 + definitions
                 + "\n: frame cove-tick\n"
                 + body
@@ -37,9 +36,27 @@ def director_frames(folder):
             )
 
     names = sorted(set(re.findall(r"INDEXOF_([A-Z0-9_]+)", source)))
-    ids, actors = clocks.vm.build_with(
-        folder, clocks.host_source("frame"), names, Director(level)
+    # Copy each skin block at submission, before the following goose reuses it.
+    host = clocks.host_source("frame").replace(
+        "else if ((int)id == 172)",
+        """else if ((int)id == 173) {
+            int actor = zf_pop(c), kind = zf_pop(c), count = zf_pop(c), first = zf_pop(c);
+            if (first == 1250) {
+                writes.push_back({-1, 1800, float(actor)});
+                writes.push_back({-1, 1801, float(kind)});
+                writes.push_back({-1, 1802, float(count)});
+                writes.push_back({-1, 1803, float(first)});
+            }
+            if (first == 1400 && kind == 8) {
+                writes.push_back({actor, 2000, float(count)});
+                for (int j=0; j<count; j++)
+                    writes.push_back({actor, 2001+j, mbx[first+j]});
+            }
+            zf_push(c,0.0f);
+        }
+        else if ((int)id == 172)""",
     )
+    ids, actors = clocks.vm.build_with(folder, host, names, Director(level))
     settings = json.loads(
         (
             clocks.ROOT
@@ -72,6 +89,11 @@ def director_frames(folder):
             "Blinking": 1,
             "Head turns": 1,
             "Parade": 1,
+            "Blue jay": 1,
+            "Fish rises": 1,
+            "Migrating geese": 1,
+            "Fireflies": 1,
+            "Floating leaves": 1,
             "Red squirrel": 1,
             "Kingfisher": 1,
             "Deer": 1,
@@ -136,6 +158,23 @@ def director_frames(folder):
                 state["shadow"] = [
                     writes[actors["DoeShadow"], ids[a + "_POS"]] for a in "XYZ"
                 ]
+        state["seasonal"] = {
+            name: dict(
+                position=[writes[actor, ids[a + "_POS"]] for a in "XYZ"],
+                rotation=[writes.get((actor, ids["ROTATION_" + a]), 0) for a in "ABC"],
+                opacity=writes.get((actor, ids["MATERIAL_OPACITY"]), 1),
+                scale=writes.get((actor, ids["X_SCALE"]), 1),
+                angles=[
+                    writes[actor, 2001 + j]
+                    for j in range(int(writes.get((actor, 2000), 0)))
+                ],
+            )
+            for name, actor in actors.items()
+            if name.startswith(
+                ("BlueJay", "Trout", "FishRings", "Goose", "Maple", "Blink")
+            )
+            and (actor, ids["X_POS"]) in writes
+        }
         return state
 
     try:
@@ -478,3 +517,66 @@ def test_quarter_hours(sample, index, actor, control, joints):
     assert not sample(10, 0, elapsed=index * 10 + 8.5, **{"Wildlife timing": 1})[
         "visitors"
     ]
+
+
+def test_jay_replaces_dive_and_keeps_count(sample):
+    frozen = {"Season": 4, "Seasonal ice": 1}
+    for hour in (6, 0):
+        for t in (-2, 0, 2.1, 9.1, 17.45, 22.9, 23, 25):
+            frame = sample(hour, t, **frozen)
+            assert frame[1310] == int(t < 23)
+            assert not frame[780]
+            plain = sample(hour, t, **frozen, **{"Blue jay": 0})
+            assert not plain[1310]
+            assert (frame[782], frame[783]) == (plain[782], plain[783])
+    assert sample(6, 0, Season=4)[780]
+    assert not sample(6, 0, Season=4)[1310]
+    assert not sample(6, 0, Parade=0, **frozen)[1310]
+    assert len(sample(6, 2, **frozen)["seasonal"]["BlueJay"]["angles"]) == 21
+
+
+def test_jump_and_rings(sample):
+    jump = sample(10, 0, elapsed=0.55)["seasonal"]["Trout"]
+    quiet = sample(10, 0, elapsed=12.55)["seasonal"]["Trout"]
+    assert len(jump["angles"]) == 9 and jump["position"][2] > quiet["position"][2]
+    a, b = [sample(10, 0, elapsed=t)["seasonal"]["FishRings"] for t in (1.4, 3)]
+    assert a["scale"] < b["scale"] and a["opacity"] > b["opacity"]
+    for opts in ({"Fish rises": 0}, {"Manual ice": 1, "Ice coverage": 1}):
+        for t in (0.55, 2.1):
+            state = sample(10, 0, elapsed=t, **opts)
+            assert not state[1311] and not state[1312]
+
+
+def test_fireflies_and_migration(sample):
+    for season in (1, 2, 3, 4):
+        for light in (1, 2, 3, 4):
+            frame = sample(10, 0, elapsed=7, Season=season, **{"Time of day": light})
+            assert frame[1314] == int(season == 2 and light in (3, 4))
+            assert frame[1313] == int(season in (1, 3))
+    spring, fall = [sample(10, 0, elapsed=7, Season=s)["seasonal"] for s in (1, 3)]
+    for i in range(7):
+        name = f"Goose{i}"
+        assert spring[name]["position"][0] == pytest.approx(-fall[name]["position"][0])
+        assert len(spring[name]["angles"]) == 21
+    assert spring["Goose1"]["angles"] != spring["Goose2"]["angles"]
+    assert not sample(10, 0, elapsed=19, Season=3)[1313]
+    assert not sample(10, 0, Season=1, **{"Migrating geese": 0})[1313]
+    assert not sample(10, 0, Season=2, Fireflies=0, **{"Time of day": 3})[1314]
+    bugs = sample(10, 0, Season=2, **{"Time of day": 4})["seasonal"]
+    assert max(bugs[f"Blink{i}"]["opacity"] for i in range(14)) > 0.2
+
+
+def test_autumn_wake_contact_and_dial(sample):
+    def leaves(t, **kw):
+        state = sample(10, 0, elapsed=t, Season=3, **kw)
+        assert state[775] and state[702] and state[700]
+        return [state["seasonal"][f"Maple{i}"] for i in range(10)]
+
+    hits = 0
+    for t in range(0, 64, 2):
+        still = leaves(t, Ducks=1, Wakes=0)
+        assert still == leaves(t, Ducks=0, Wakes=1)
+        hits += leaves(t, Ducks=1, Wakes=1) != still
+    assert hits > 0
+    assert not sample(10, 0, Season=3, **{"Floating leaves": 0})[1315]
+    assert not sample(10, 0, Season=3, **{"Manual ice": 1, "Ice coverage": 5})[1315]

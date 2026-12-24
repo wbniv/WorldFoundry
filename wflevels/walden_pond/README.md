@@ -79,6 +79,20 @@ Omit the wall-clock override to run in real time. The verification script saves 
 | Steam | Toggle the small cylinder jets timed to the driving wheels. |
 | Train reflection | Keep the shore visible while hiding just the reflected vehicles. |
 
+## Seasonal wildlife
+
+All five switches in **Seasonal wildlife** default to on. For the [illustrated review](../../docs/plans/2026-12-24-walden-seasonal-wildlife.md), force Season and Time of day, then change one setting at a time.
+
+| Switch | How to see it |
+|---|---|
+| Blue jay | Choose Winter, enable Seasonal ice and keep Parade on. Choose Quarter hours → Wildlife timing → Review to repeat the landing, counting nods and departure every 30 seconds. In normal playback the bird arrives two seconds before the hour. The centre loon stays on the dial. |
+| Fish rises | With no ice, look right of the hands. A high jump alternates with a shallow rise every 12 seconds. Both leave two spreading rings. |
+| Fireflies | Choose Summer and Dusk or Night. Fourteen lights drift above the two banks. Translucent halos pulse without changing the scene exposure or using point lights. |
+| Migrating geese | In Spring and Autumn, seven geese travel in opposite seasonal directions during the first 18 seconds of each elapsed minute. |
+| Floating leaves | Choose Autumn and open water. Ten groups turn and move aside near adult duck wakes. Disable Wakes or Ducks to see the current alone. |
+
+To scrub seasonal motion, follow the [Blender instructions](#scrub-the-solos-in-blender) below and append `--season autumn` to the Python command. The other choices are `spring`, `summer` and `winter`. These 720 frames isolate the seasonal cast at dusk, including the wake response without the duck models. The winter study forces ice and Review timing. Inspect transparency, reflections and final lighting in the engine.
+
 ## Quarter-hour wildlife
 
 Choose **Quarter hours → Wildlife timing → Review** or run the command below. The hands and hourly performance keep wall time. Each visitor has eight seconds onstage, followed by two quiet seconds in Review. Turning an animal off leaves its slot empty. Entering midway through a solo shows its current pose.
