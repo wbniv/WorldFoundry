@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/086c16eed) | Audit Mirror Cove against the Walden design and separate remaining playback checks |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/a883a4577) | Document Walden plume settings and seven matched Cast1 profiles |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/209012a7b) | Swim through Mirror Cove with depth-correct crossings and live flock controls |
 | [2026-12-23](https://github.com/wbniv/WorldFoundry/commit/87acb4d61) | Document reusable screen drift and verify Mirror Cove on both Chromecasts |
@@ -15,6 +16,10 @@
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/7d74e35d3) | Build Walden Pond’s Mirror Cove clock and share Watercolor controls across levels |
 
 <!--history-meta v1
+086c16eed	author	Will Norris
+086c16eed	added	4
+086c16eed	deleted	0
+086c16eed	files	1
 a883a4577	author	Will Norris
 a883a4577	added	15
 a883a4577	deleted	2

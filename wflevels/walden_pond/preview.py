@@ -1,11 +1,14 @@
 """Run in Blender after generate.py, after all World Foundry exports."""
 
+import json
 from math import cos, sin, tau
 from pathlib import Path
 import sys
 
 import bpy
 
+from wf_blender.pose_chunk import joint_order
+import wildlife
 import shore_ice
 import screensaver_drift
 
@@ -38,7 +41,44 @@ def key_visible(obj, yes, frame):
         obj.keyframe_insert(data_path=name, frame=frame)
 
 
-def preview(path):
+def key_visitors(scene, samples):
+    """Use the exported POSE channels, including exactly the runtime joint order."""
+    objects = scene.objects
+    visitors = [name for name, _ in wildlife.CAST] + ["DoeShadow"]
+    scene.frame_end = len(samples)
+    for frame, sample in enumerate(samples, 1):
+        for name in visitors:
+            visible = sample and (
+                sample["name"] == name
+                or (name == "DoeShadow" and sample["shadow"] is not None)
+            )
+            key_visible(objects[name], bool(visible), frame)
+        if not sample:
+            continue
+        name = sample["name"]
+        if frame == 1 or not samples[frame - 2]:
+            scene.timeline_markers.new(name, frame=frame)
+        rig = objects[name + "Rig"]
+        for obj in (objects[name], rig):
+            obj.location = sample["position"]
+            obj.rotation_euler = (0, *(tau * t for t in sample["rotation"]))
+            obj.keyframe_insert(data_path="location", frame=frame)
+            obj.keyframe_insert(data_path="rotation_euler", frame=frame)
+        order = joint_order(rig)
+        angles = sample["angles"]
+        assert len(angles) == len(order) * 3
+        for i, bone in enumerate(order):
+            joint = rig.pose.bones[bone.name]
+            joint.rotation_mode = "XYZ"
+            joint.rotation_euler = [tau * t for t in angles[3 * i : 3 * i + 3]]
+            joint.keyframe_insert(data_path="rotation_euler", frame=frame)
+        if sample["shadow"]:
+            shadow = objects["DoeShadow"]
+            shadow.location = sample["shadow"]
+            shadow.keyframe_insert(data_path="location", frame=frame)
+
+
+def preview(path, samples=None):
     scene = bpy.context.scene
     objects = scene.objects
     lens = bpy.data.cameras.new("Mirror Cove")
@@ -84,6 +124,9 @@ def preview(path):
         1132,
         *range(1108, 1116),
     }
+    if samples:
+        active.update(range(wildlife.GATE, wildlife.GATE + len(wildlife.CAST)))
+        scene.frame_end = len(samples)
     alphas = {}
     for obj in objects:
         if obj.type != "MESH":
@@ -108,7 +151,7 @@ def preview(path):
         t = (frame - 1) / scene.render.fps
         # Compress the first ten minutes into this ten-second preview.
         screensaver_drift.key_lens(lens, focal_length, 16 / 9, frame, 60 * t)
-        ice = 0.5 - 0.5 * cos(tau * t / 10)
+        ice = 0 if samples else 0.5 - 0.5 * cos(tau * t / 10)
         mix = min(1, max(0, (ice - start) / (end - start)))
         mix = mix * mix * (3 - 2 * mix)
         for i in range(shore_ice.BANDS):
@@ -137,7 +180,9 @@ def preview(path):
             obj.rotation_euler.z = -0.06 * tau * turn * turn * (3 - 2 * turn)
             obj.keyframe_insert(data_path="rotation_euler", frame=frame)
         key_visible(objects["LoonEye"], abs(t / 7.7 % 1 - 0.32) >= 0.012, frame)
-    for frame in (1, 41, 61, 81, 121, 161, 181, 201, 241):
+    if samples:
+        key_visitors(scene, samples)
+    for frame in () if samples else (1, 41, 61, 81, 121, 161, 181, 201, 241):
         amount = round(50 - 50 * cos(tau * (frame - 1) / 240))
         scene.timeline_markers.new(f"{amount}% ice", frame=frame)
     scene.frame_set(1)
@@ -145,4 +190,8 @@ def preview(path):
     bpy.ops.wm.save_as_mainfile(filepath=str(path))
 
 
-preview(Path(sys.argv[sys.argv.index("--") + 1]).resolve())
+args = sys.argv[sys.argv.index("--") + 1 :]
+preview(
+    Path(args[0]).resolve(),
+    json.loads(Path(args[1]).read_text()) if len(args) > 1 else None,
+)

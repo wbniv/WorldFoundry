@@ -70,4 +70,10 @@ TYPEHEADER(Walden Settings,WaldenSettings)
     TYPEENTRYINT32(Smoke detail,,0,3,1,"Light|Balanced|Soft|Full",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Choose the density and softness of the stack plume")
     TYPEENTRYINT32(Draw smoke,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Show the animated plume. Disable to measure animation alone while Smoke is enabled")
     PROPERTY_SHEET_FOOTER
+    PROPERTY_SHEET_HEADER(Quarter hours,1)
+    TYPEENTRYINT32(Red squirrel,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Run down the oak at quarter past while Bank trees is enabled")
+    TYPEENTRYINT32(Kingfisher,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Skim the cove at half past")
+    TYPEENTRYINT32(Deer,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Visit the far bank at quarter to")
+    TYPEENTRYINT32(Wildlife timing,,0,1,0,"Quarter hours|Review",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Review all three solos in a repeating 30-second loop without changing the dial")
+    PROPERTY_SHEET_FOOTER
 TYPEFOOTER

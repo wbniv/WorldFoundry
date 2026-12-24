@@ -2,7 +2,7 @@
 
 The camera holds Mirror Cove while the calendar, sky and water change. The dial and hourly performance always track the device’s local time. It is included in the WF Clocks rotation as Walden Pond.
 
-See the [implementation audit and outstanding features](../../docs/plans/2026-12-22-walden-pond.md#implementation-audit) for the difference between this level and the proposed village. Screen drift keeps the eye fixed. Journey, Tour, the cabin and the quarter-hour performers are still planned.
+See the [implementation audit and outstanding features](../../docs/plans/2026-12-22-walden-pond.md#implementation-audit) for the difference between this level and the proposed village. Screen drift keeps the eye fixed. Journey, Tour and the cabin exterior are still planned.
 
 **Winter preview** · Select Winter and enable Seasonal ice with Manual ice off. For a moving freeze and thaw, choose Cycle and a five-minute year with Year position at zero. Leave Seasonal ice enabled and select Patches or Continuous. Ducks require completely open water. The dive and rain impacts stop at 1% coverage.
 
@@ -41,7 +41,9 @@ Omit the wall-clock override to run in real time. The verification script saves 
 | Bank trees | Show the three rooted foreground trees and their seasonal foliage on the left. The right bank stays open above the reeds. |
 | Season | Local follows the device date with New England seasons. Spring starts March 1, Summer June 1, Autumn September 1 and Winter December 1. Choose a fixed season or Cycle for an accelerated year. |
 | Year length and position | Cycle lasts 5, 15, 30 or 60 minutes. Zero position follows local time modulo the period. Positions 1–100 hold the year in one-percent steps from March. |
-| Parade | Master switch for the hourly performance and railway. |
+| Parade | Master switch for the hourly performance, railway and quarter-hour wildlife. |
+| Red squirrel, Kingfisher, Deer | Each defaults to on. Bank trees also controls the squirrel. |
+| Wildlife timing | Quarter hours follows wall time. Review repeats the three solos every 30 seconds. |
 | Ducks | On by default. The flock swims when the pond is completely ice-free. Any visible ice hides the flock until thaw. |
 | Adult ducks | Choose 0–4 adults. The default is four. The limit counts enabled birds in menu order, skipping disabled birds. |
 | Black duck hen, Wood duck drake, Wood duck hen, Merganser | Each adult has its own switch, on by default. Hiding an adult also hides its wake. |
@@ -76,6 +78,37 @@ Omit the wall-clock override to run in real time. The verification script saves 
 | Draw smoke | On by default. Turn off with Smoke enabled to measure animation while hiding the plume. |
 | Steam | Toggle the small cylinder jets timed to the driving wheels. |
 | Train reflection | Keep the shore visible while hiding just the reflected vehicles. |
+
+## Quarter-hour wildlife
+
+Choose **Quarter hours → Wildlife timing → Review** or run the command below. The hands and hourly performance keep wall time. Each visitor has eight seconds onstage, followed by two quiet seconds in Review. Turning an animal off leaves its slot empty. Entering midway through a solo shows its current pose.
+
+```sh
+wflevels/walden_pond/run.sh '--property=WaldenSettings.Wildlife timing=1'
+```
+
+| Local minute | Review start | Animal and motion | POSE joints |
+|---|---:|---|---:|
+| :15 | 0 s | Red squirrel runs down the oak, pauses, reverses and climbs back. Its tail follows the body with a delay. | 12 |
+| :30 | 10 s | Kingfisher skims in from the right, banks and flies out. Wing tips trail the shoulder stroke. | 7 |
+| :45 | 20 s | Doe steps to the far shore, drinks and backs away. Knees and ankles flex on the return stroke. | 18 |
+
+See [desktop frames](../../docs/plans/2026-12-22-walden-pond.md#quarter-hour-wildlife). The [rig generator](wildlife.py) builds native armatures and weighted meshes. Only the active solo writes the shared pose block at mailboxes 1250–1303. Visibility uses 1236–1238 and the director uses 1240–1243 for timing and placement.
+
+### Scrub the solos in Blender
+
+After building the level, sample the exported director in the zForth VM. Supply the resulting keys as the second preview argument. Without this argument the preview still shows the original ice study.
+
+```sh
+mkdir -p build-docker
+python3 tests/verify_walden_wildlife.py build-docker/walden-solos.json
+WF_CONTAINER_IMAGE=blender scripts/in-linux-container.sh blender --background --factory-startup \
+  --python-exit-code 1 --python wflevels/walden_pond/generate.py \
+  --python wflevels/walden_pond/preview.py -- /build/walden-solos.blend /build/walden-solos.json
+blender build-docker/walden-solos.blend
+```
+
+The three timeline markers start at frames 1, 241 and 481 at 24 FPS. The preview uses the runtime joint order and actor transforms. It holds open water and approximates the lit materials with emission for inspection. Check final shading in World Foundry.
 
 ## Watch the six o’clock show
 

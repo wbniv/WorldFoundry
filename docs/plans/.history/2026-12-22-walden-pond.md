@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/086c16eed) | Audit Mirror Cove against the Walden design and separate remaining playback checks |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/a883a4577) | Document Walden plume settings and seven matched Cast1 profiles |
 | [2026-12-23](https://github.com/wbniv/WorldFoundry/commit/d553239a2) | Add reusable planar reflections and animate Walden Pond through the year |
 | [2026-12-23](https://github.com/wbniv/WorldFoundry/commit/95f92710e) | Bring the seasons, diving loon and hourly ripple count to Walden Pond |
@@ -9,6 +10,10 @@
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/bfd499488) | Plan Walden Pond clock with landscape studies and interactive sightline tests |
 
 <!--history-meta v1
+086c16eed	author	Will Norris
+086c16eed	added	48
+086c16eed	deleted	6
+086c16eed	files	1
 a883a4577	author	Will Norris
 a883a4577	added	2
 a883a4577	deleted	2

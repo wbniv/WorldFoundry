@@ -1,5 +1,6 @@
 """Exercise the exported Walden director in the engine's zForth VM."""
 
+from contextlib import contextmanager
 from datetime import date
 import json
 import re
@@ -11,7 +12,12 @@ import test_clocks_settings_forth as clocks
 
 @pytest.fixture(scope="module")
 def sample(tmp_path_factory):
-    folder = tmp_path_factory.mktemp("walden")
+    with director_frames(tmp_path_factory.mktemp("walden")) as run:
+        yield run
+
+
+@contextmanager
+def director_frames(folder):
     level = "walden_pond"
     # The production script runs its body directly. Give that body a name
     # so the test can evaluate arbitrary frames in one persistent VM.
@@ -21,7 +27,9 @@ def sample(tmp_path_factory):
     class Director(clocks.Generator):
         def definitions(self, _indices):
             return (
-                ": deform-block drop drop drop drop 0 ;\n"
+                # Observe the actual POSE call as well as its input channels.
+                ": deform-block 1800 write-mailbox 1801 write-mailbox "
+                "1802 write-mailbox 1803 write-mailbox 0 ;\n"
                 + definitions
                 + "\n: frame cove-tick\n"
                 + body
@@ -64,6 +72,9 @@ def sample(tmp_path_factory):
             "Blinking": 1,
             "Head turns": 1,
             "Parade": 1,
+            "Red squirrel": 1,
+            "Kingfisher": 1,
+            "Deer": 1,
             "Hourly waves": 1,
             "Loon dive": 1,
             "Marker flashes": 1,
@@ -110,6 +121,21 @@ def sample(tmp_path_factory):
             if name.startswith(("Smoke", "Wisp"))
             and (actor, ids["MATERIAL_OPACITY"]) in writes
         }
+        state["visitors"] = {
+            name: tuple(writes[actors[name], ids[axis + "_POS"]] for axis in "XYZ")
+            for name in ("Squirrel", "Kingfisher", "Doe")
+            if (actors[name], ids["X_POS"]) in writes
+        }
+        if state["visitors"]:
+            (name,) = state["visitors"]
+            assert (state[1800], state[1801], state[1803]) == (actors[name], 8, 1250)
+            state["rotation"] = [
+                writes.get((actors[name], ids["ROTATION_" + axis]), 0) for axis in "BC"
+            ]
+            if name == "Doe":
+                state["shadow"] = [
+                    writes[actors["DoeShadow"], ids[a + "_POS"]] for a in "XYZ"
+                ]
         return state
 
     try:
@@ -414,3 +440,41 @@ def test_plume_detail_and_drawing_are_independent(sample):
             assert not quiet["plume"]
             if changes == {"Smoke": 0}:
                 assert quiet[705] == quiet[740] == 1
+
+
+@pytest.mark.parametrize(
+    "index,actor,control,joints",
+    [
+        (0, "Squirrel", "Red squirrel", 12),
+        (1, "Kingfisher", "Kingfisher", 7),
+        (2, "Doe", "Deer", 18),
+    ],
+)
+def test_quarter_hours(sample, index, actor, control, joints):
+    start = (index + 1) * 900
+    for offset in (-0.1, 0, 2.125, 4, 7.99, 8, 10):
+        state = sample(10, start + offset)
+        active = 0 <= offset < 8
+        assert [state[1236 + i] for i in range(3)] == [
+            int(active and i == index) for i in range(3)
+        ]
+        assert list(state["visitors"]) == ([actor] if active else [])
+        if active:
+            assert state[1802] == 3 * joints
+            review = sample(
+                10, 0, elapsed=index * 10 + offset, **{"Wildlife timing": 1}
+            )
+            assert review["visitors"][actor] == pytest.approx(
+                state["visitors"][actor], abs=0.001
+            )
+            for cell in range(1250, 1250 + joints * 3):
+                assert review[cell] == pytest.approx(state[cell], abs=0.001)
+    for switch in (control, "Parade"):
+        assert not sample(10, start + 3, **{switch: 0})["visitors"]
+    assert bool(sample(10, start + 3, **{"Bank trees": 0})["visitors"]) == (index != 0)
+    first, later = (sample(10, start + t) for t in (1.1, 2.6))
+    assert first["visitors"] != later["visitors"]
+    assert sum(first[i] != later[i] for i in range(1250, 1250 + joints * 3)) >= 4
+    assert not sample(10, 0, elapsed=index * 10 + 8.5, **{"Wildlife timing": 1})[
+        "visitors"
+    ]

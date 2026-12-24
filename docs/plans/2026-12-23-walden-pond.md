@@ -16,7 +16,7 @@ See the [design audit](2026-12-22-walden-pond.md#implementation-audit), [live co
 
 **To reproduce the seasonal loop above**, enable Seasonal ice, leave Manual ice off and choose Patches or Continuous. The default is open water even in winter. The clock follows local time independently of the season and daylight loops.
 
-**Partial ice** · The edge advances from the shallows. The reflected dial fades into the ice dial over a range derived from the [shore map](../../wflevels/walden_pond/shore_ice.py). The flock disappears as soon as coverage exceeds zero. Diving and rain impacts stop at 1%. A future change should test each route or impact against the local ice pattern.
+**Partial ice** · The edge advances from the shallows. The reflected dial fades into the ice dial over a range derived from the [shore map](../../wflevels/walden_pond/shore_ice.py). The flock disappears as soon as coverage exceeds zero. Diving and rain impacts stop at 1%. Keep these pond-wide rules for both ice modes.
 
 **Reflections** · Low uses authored copies. Medium through Ultra render selected opaque scenery and optionally the train on supported modern GL paths. Full ice disables the extra view. The lower dial retains dedicated full-resolution geometry. The fixed eye, threshold mask and fallback when scene lighting is active remain constraints.
 
@@ -88,7 +88,7 @@ Start with **Calm**. Offer authored weather locally, with an optional Changing s
 |---|---|---|
 | Cloud and mist | Drift a soft cloud mask across the bright opening. Put shallow mist strips between existing ridge layers | Haze softens the reflected bank once. Steam still reads against the trees |
 | Breeze | Use the existing strength and travelling phase for reeds, cloud drift, rain slant and plume deflection | With Breeze at zero, Ripples can still rock the reeds |
-| Rain | Reuse small groups of streaks and seeded impact rings. Limit foreground overlap | Only open water takes impacts. Suppress small rings near the count so six remains six |
+| Rain | Reuse small groups of streaks and seeded impact rings. Limit foreground overlap | Disable impacts across the pond at 1% ice. Suppress small rings near the count so six remains six |
 | Snow | Reuse sparse flake groups at two depths and fade a dusting onto bank and bark | Keep a clear band over the dial. Snow does not instantly freeze the lake |
 | Clearing | Fade precipitation first, then lift the cloud veil | Sky and water regain the same opening together |
 
@@ -102,8 +102,8 @@ The [current director](../../wflevels/walden_pond/generate.py) uses mailbox 774 
 
 1. Paint a 512 × 512 trial map in pond coordinates. Give each point a freeze order based on distance to the bank, sheltered coves and a little irregular noise. Rank it by surface area so the 50% setting covers half the authored pond. Reserve a separate channel for frost grain. Keep the colour map free of permanent ice margins.
 2. **Level-only trial** · Cut the pond into matching irregular pieces from the same map. Start with 16 groups ordered by coverage. Switch water to ice group by group, feathering the leading edge with a narrow textured strip. Use the same boundaries to cut the fixed reflected scenery and lower arc at their projected water intersections. If the moving train proxy cannot be clipped correctly, hide its reflection during partial ice and flag that limit for the live pass.
-3. **Continuous version** · Sample that order map at the visible water point. Derive one soft ice weight and its complement for water. Apply it to reflected colour, ripple amplitude, the gold streak, rain impacts and the transition from bark to bubbles. Force exact endpoints. Keep the five lower cuts on one set of anchors throughout. Avoid a second translucent dial.
-4. **Wildlife** · Sample a widened swim corridor against the same map over the whole performance from −2 to +24 seconds. Suppress the dive and wake if any part will close, including at the fastest cycle. Compute this from the event start even on late entry. If a manual override closes the lane immediately, hide the swimmer and wake together. Keep the pivot bird, count and flashes.
+3. **Continuous version** · Sample that order map at the visible water point. Derive one soft ice weight and its complement for water. Apply it to reflected colour, ripple amplitude, the gold streak and the transition from bark to bubbles. Force exact endpoints. Keep the five lower cuts on one set of anchors throughout. Avoid a second translucent dial.
+4. **Wildlife** · Hide the flock whenever ice is present. At 1% coverage suppress the dive, wake and rain rings across the whole pond. Keep the pivot bird, count and flashes.
 5. **Count** · Draw one ring per beat. Shade the water portion as a ripple and the frozen portion as a travelling light. Preserve the existing 1.4-second spacing and 0.2-second flashes. Disable the extra scenery view when no visible water remains.
 
 ## 6 · Live reflections with a sharp clock

@@ -72,6 +72,10 @@
     int32 Showducklings;               /* Minumum: 0 Maximum: 1 Default: 1 */
     int32 Smokedetail;               /* Minumum: 0 Maximum: 3 Default: 1 */
     int32 Drawsmoke;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Redsquirrel;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Kingfisher;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Deer;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Wildlifetiming;               /* Minumum: 0 Maximum: 1 Default: 0 */
 };
 /*============================================================================*/
 #endif         /* waldensettings_HT */

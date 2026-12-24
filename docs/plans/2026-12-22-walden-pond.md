@@ -8,19 +8,33 @@
 
 ## Implementation audit
 
-**24 December 2026** · The 27-clock bundle includes Mirror Cove. Cast1, Cast2 and Pixel passed installation and launcher checks. The [level guide](../../wflevels/walden_pond/README.md) describes the live controls. The maps, object catalogue and proposed settings below describe the larger design. [Walden Ducks](2026-12-23-walden-ducks-level.md) has a separate camera tour and schedule.
+**24 December 2026** · The 27-clock bundle includes Mirror Cove. Cast1, Cast2 and Pixel passed installation and launcher checks for the release preceding the wildlife update. The [level guide](../../wflevels/walden_pond/README.md) describes the live controls. The maps, object catalogue and proposed settings below describe the larger design. [Walden Ducks](2026-12-23-walden-ducks-level.md) has a separate camera tour and schedule.
 
 | Area | In the level today | Still open |
 |---|---|---|
-| [Clock and hourly show](../../wflevels/walden_pond/performance.py) | Sapling arch, reflected lower marks, animated loon with wing hands, diving loon, counted waves and flashes, train with smoke and steam | Three quarter-hour solos, skiff, winter substitutions and a coordinated ensemble |
-| [Pond life](../../wflevels/walden_pond/flock.py) | Four selectable adults, up to twelve ducklings dependent on the black duck hen, wakes and crossings on both sides of the arch | Fish rises, fireflies, migrating geese, leaves responding to wakes and drips from the arch |
-| [Weather and ice](../../wflevels/walden_pond/atmosphere.py) | Local and accelerated seasons, changing daylight, mist, precipitation, cloud shading, wind, sunset sheen and optional freeze–thaw | Allow swimming, diving and rain rings on unfrozen areas. Today any ice hides the flock. At 1% ice the dive and rain impacts stop across the pond. |
-| Woodland and settlement | Seasonal foliage, left-bank trees, reeds and railway | Tree count slider, optional furnished cabin, chimney smoke, candlelight, bean field, woodpile, Thoreau’s daily activities and seasonal work including ice harvesting |
+| [Clock and hourly show](../../wflevels/walden_pond/performance.py) | Sapling arch, reflected lower marks, animated loon with wing hands, diving loon, counted waves and flashes, train with smoke and steam, [three quarter-hour solos](../../wflevels/walden_pond/wildlife.py) | Skiff, winter substitutions and a coordinated ensemble |
+| [Pond life](../../wflevels/walden_pond/flock.py) | Four selectable adults, up to twelve ducklings dependent on the black duck hen, wakes and crossings on both sides of the arch | Fish rises, fireflies, migrating geese, leaves responding to wakes |
+| [Weather and ice](../../wflevels/walden_pond/atmosphere.py) | Local and accelerated seasons, changing daylight, mist, precipitation, cloud shading, wind, sunset sheen and optional freeze–thaw with pond-wide activity switches | Check transitions during the full seasonal playback test. |
+| Woodland and settlement | Seasonal foliage, left-bank trees, reeds and railway | Tree count slider, optional cabin exterior, chimney smoke, window light, bean field, woodpile, Thoreau’s daily activities and seasonal work including ice harvesting |
 | Camera | Still composition with gradual lens and framing changes | Journey, Tour, event holds and a landscape that can be viewed from all points along both routes |
 | [Rendering](../howto/shaders.md#planar-reflections) | Standard and Watercolor wood, full-resolution dial geometry, authored scenery on Low and live opaque reflections on supported modern GL paths | Generic cropped detail pass, simultaneous live reflections and scene lighting, cabin lighting, Metal live reflections and WebGL verification |
 | Sound | The show communicates the count visually | Optional calls and railway whistle, including source and rights review |
 
-**Suggested order** · Start with the squirrel at :15, fishing bird at :30 and deer at :45. Give each a live switch and an eight-second return to rest. Then add the winter jay and local ice checks, pond life, the cabin and field, Thoreau’s routines and finally the ensemble. Keep the existing hourly count independent of the new performers.
+### Quarter-hour wildlife
+
+**Implemented 24 December** · Choose **Wildlife timing → Review** to see the three eight-second solos in 30 seconds. The clock keeps local time. [Controls and Blender preview](../../wflevels/walden_pond/README.md#quarter-hour-wildlife)
+
+![Squirrel descending the oak, turning and climbing back](2026-12-22-walden-pond/quarter-oak.png)
+
+At **:15** the red squirrel runs down the left oak, turns and climbs back. Its 12 joints include separate forepaws and a two-part tail. These desktop GL crops show seconds 2, 4 and 6.
+
+![Kingfisher approaching and banking above the cove, then the doe approaching and drinking on the far bank](2026-12-22-walden-pond/quarter-pond.png)
+
+At **:30** the seven-joint kingfisher sweeps in from the right, banks and returns. The top two rows show seconds 2 through 5. At **:45** an 18-joint doe walks to the water, lowers her head and backs away. The bottom row shows seconds 2 and 4. These are fixed-eye desktop captures. Device review is still open.
+
+**Scope** · Keep the cabin exterior only. Ducks stay off the pond whenever ice is visible. At 1% ice the dive and rain impacts switch off across the pond. Keep rain on the pond surface.
+
+**Suggested order** · Winter jay, pond life, cabin exterior and field, Thoreau’s outdoor routines and finally the ensemble. Keep the hourly count independent of the new performers.
 
 **Camera decision** · Keep Still available throughout. The [lower dial and swimmers](../../wflevels/walden_pond/README.md#how-the-dial-stays-whole) use a projection tied to one eye. Before building the two four-minute routes, move the eye in a small test scene. Check the arch ends at the waterline, all five lower marks and duck occlusion from several angles. A travelling camera also exposes the backs of scenery built for one view.
 
@@ -130,7 +144,7 @@ In [“Sounds”](https://etc.usf.edu/lit2go/90/walden-or-life-in-the-woods/1542
 
 The Mirror Cove twilight painting sets the visual target. The [first outdoor study](2026-12-22-walden-pond/concept.png) and [winter desk study](2026-12-22-walden-pond/night.png) remain lighting references only. Re-measure the selected design before producing textures.
 
-Day reveals bark, leaf groups and submerged pebbles. Dusk puts the warmest light on the water. Night keeps a low-value interval between the sky and the ridge, with a small warm practical light at the desk. Reserve crisp detail for the near bank. Use an open sky and a continuous 3D landscape. No painted full-frame backdrop during playback.
+Day reveals bark, leaf groups and submerged pebbles. Dusk puts the warmest light on the water. Night keeps a low-value interval between the sky and the ridge, with warm light in the cabin window. Reserve crisp detail for the near bank. Use an open sky and a continuous 3D landscape. No painted full-frame backdrop during playback.
 
 ### Palette study
 
@@ -157,7 +171,7 @@ The enamel study belongs to the retired watch. Mirror Cove has no opaque face. F
 
 ![Overhead with Journey in gold, Tour in mint, rail on the left](2026-12-22-walden-pond/overhead.png)
 
-**400 × 220 m compressed stage.** West is left. The gold route stays near the original cabin and cove. The mint route follows open water. The wedge is the proposed railway sightline. This is a composition map with exaggerated symbols, separate from the historical map. One house site. At zero houses remove the cabin and its furnishings, reroute desk activities to the bank.
+**400 × 220 m compressed stage.** West is left. The gold route stays near the original cabin and cove. The mint route follows open water. The wedge is the proposed railway sightline. This is a composition map with exaggerated symbols, separate from the historical map. One house site. At zero houses hide the cabin and chimney smoke.
 
 | Second | Journey · low and slow | Tour · open water |
 |---:|---|---|
@@ -205,11 +219,11 @@ The first map placed the camera over water. Move it to the point at map (358, 19
 |---|---|---|---|
 | Common loon · hour bird | Behind the near rushes | Dives on the hour and resurfaces beyond the last ripple. The waves carry the count | POSE neck and feet, dive roll and wake keyed to immersion |
 | Red squirrel | Oak fork above the face | Runs down the outer trunk, pauses and reverses | POSE spine, alternating foot contacts, lagging tail |
-| Fishing bird | Low perch beyond the cove | Leaves the perch, skims the pond, returns | Wing joints, bank, recovery and landing |
+| Kingfisher | Beyond the right bank | Skims the pond and returns | Shoulder and tip joints, bank and recovery |
 | Deer | Gap on far bank | Steps to the water and lifts its head | Four planted hooves, neck and ear motion |
 | Rowing figure | Moored skiff | Pulls through the right side of the view and coasts back | POSE torso and hands, rigid paired oars and hull |
 | Winter jay | Branch clear of the dial | Replaces the loon when the pond freezes | Call, head tilt, wings and landing |
-| Thoreau | Cabin or bean rows | Writes, hoes, carries wood, reads or rows | One figure shared between activities, no simultaneous doubles |
+| Thoreau | Cabin or bean rows | Hoes, carries wood, reads or rows | One figure shared between activities, no simultaneous doubles |
 
 Use the opening in the rushes as the bird’s entrance. The winter jay emerges from behind the trunk. Keep the dial free of doors. Record forward and up axes, bind rolls, hinge limits and tip directions. Test opposite sides in isolation, all four headings and planted-foot drift. In Still mode the performers need to read in silhouette across the room.
 
@@ -254,7 +268,7 @@ Derive poses from the current wall sample. At noon and midnight show twelve call
 | Precedent | Reuse | Recheck here |
 |---|---|---|
 | [Bruegel winter village](2026-12-20-bruegel-winter-village.md) | Artwork selection, cold-distance values and staged motion on ice | Low horizon and much quieter activity |
-| [Færy Garden](2026-12-21-faery-garden-lighting.md) | Window emission, limited local fill, independent reflection and glow controls | Whether a candle needs any dynamic spill |
+| [Færy Garden](2026-12-21-faery-garden-lighting.md) | Window emission, limited local fill, independent reflection and glow controls | Whether the window needs any dynamic spill |
 | [Under the Beech](../investigations/2026-12-22-under-the-beech-rendering.md) | Measure coverage before splitting large receivers | The pond’s reflection can extend beyond lamp reach |
 | [Water](../howto/cuckoo-clock-village/water.md) and [steam](../howto/cuckoo-clock-village/smoke-and-translucency.md) | Opaque base, local wakes, spacing and overlap tests | Steam over haze and water, worst-case overdraw |
 | [Clock dial](../howto/cuckoo-clock-village/numerals-and-dial.md) and [sky](../howto/cuckoo-clock-village/day-night-and-sky.md) | Scripted labels and shared clock-driven transitions | The new dial’s angle, scale and background |
@@ -276,7 +290,7 @@ For a four-minute loop choose a few quiet encounters and leave stretches without
 |---|---|---|
 | Still morning | Low mist lifts behind the sapling. The inverted shore almost meets its reflection. | Both feet of the arch touch their mirrored ends. |
 | Breeze | Long, shallow ripples break the reflected bark into short strokes. | The five lower marks stay at their angles. |
-| Rain | Impacts spread into overlapping rings. Water collects on the upper branch and drips from its underside. | Thin out impacts near the pivot. Keep random impacts distinct from the hourly count. |
+| Rain | Impacts spread into overlapping rings. | Thin out impacts near the pivot. Keep random impacts distinct from the hourly count. |
 | Autumn | Leaves drift across the reflected sky and turn in the wake. | Route leaves around the centre so none can rest on a pointer. |
 | Sunset | A narrow column of gold breaks into bright fragments. | Keep the brightest part of the sun path to the right of the arch. |
 | Night | Moonlight catches pale cuts. A few fireflies light the shoreline reeds. | Give the hands a continuous pale edge even when the insects are dark. |
@@ -338,7 +352,7 @@ The first wisp rises behind the pines two seconds before the hour. Watch the cou
 | Sky and reflected light | Prelit `STND` dome with painted cloud layers and separate celestial shapes. Tie sky, horizon and a narrow gold strip to one time sample. | Follow Church’s light from cloud opening to pond during a turn. Check the strip from the Tour route. |
 | Open pond | Opaque `STND` base, painted shore proxy and local ripple geometry. Try `WATR` on a separate near-cabin patch **only** for the lamp streak. | Switch lamp reflection off while retaining the landscape and all twelve marks. Check the patch boundary. |
 | Ice and thaw | `STND` frost, bubble arc and shore-shaped ice patches. Stage the transition with matching patch variants first. | Test five lower marks at 0, 50 and 100% coverage. A continuous per-pixel blend remains a separate experiment. |
-| Cabin at night | `EMIS` wick, pane and fireflies. One local lamp and optional bloom. Trial `LMAP` on the stationary desk alcove with independent UV2 and indirect light only. | Toggle spill, bloom and bake independently. Reject permanent orange light by day or doubled light at night. |
+| Cabin at night | `EMIS` pane and fireflies. Trial local spill and optional bloom on the exterior. | Toggle spill and bloom independently. Reject permanent orange light by day or doubled light at night. |
 
 **Camera setup.** Start with Standard until the wood trial passes. Enable Watercolor on every route and the held view. A wash of zero gives the plain comparison. Scene lighting supports Watercolor. Each material slot carries one code, so give the lit window its own faces and keep the lightmapped alcove separate from washed siding. Use a painted base colour for every effect. Verify the actual draw on each backend.
 
@@ -440,6 +454,7 @@ These are the original proposals. For example, the implemented defaults use Low 
 | Camera | Journey | Still / Journey / Tour |
 | Time of day | Local | Local / Dawn / Day / Dusk / Night |
 | Season | Local | Local / Spring / Summer / Autumn / Winter |
+| Red squirrel, Kingfisher, Deer | Each on | Quarter hours or Review. Parade controls all three. The squirrel also requires Bank trees. |
 | Parade, Loon dive, Hourly waves, Marker flashes | Each on | Live in the fixed desktop study |
 | Thoreau, wildlife | Each on | Planned |
 | Train, Smoke, Steam, Train reflection | Each on | Live in the fixed desktop study |
@@ -507,7 +522,6 @@ Use the level schema as the source of defaults for direct builds, Blender, Andro
 | Hour ring | Pooled | Standard · pale crest | Launch by wall time, separate from rain | Exclude |
 | Wind ripple | Pooled | Standard · wave | Short strokes, quiet near hub | Exclude |
 | Rain impact | Pooled | Standard · ring | Small instance of ring profile | Exclude |
-| Branch drip | Pooled | Standard · drop | Fall to impact point | Exclude |
 | Fish rise | Pooled | Standard · ring | Reuse impact at wider scale | Exclude |
 | Loon wake | 1 | Standard · foam | Follow immersion, stop below surface | Exclude |
 | Hull wake | 1 | Standard · foam | Length follows skiff speed | Exclude |
@@ -556,14 +570,6 @@ Use the level schema as the source of defaults for direct builds, Blender, Andro
 | Door | 1 | WCOL · planks | Hinge at jamb | Scene |
 | Window frame | 1 set | Standard · trim | Fixed to opening | Scene |
 | Window pane | 1 set | EMIS · glass | Dusk fade | Scene |
-| Stove | 1 | Standard · iron | Fixed inside | Exclude |
-| Desk alcove | 1 | Standard or LMAP · boards | UV2 trial on fixed wall | Exclude |
-| Desk | 1 | WCOL · timber | Writing anchor | Exclude |
-| Chair | 1 | Standard · timber | Seated pose contact | Exclude |
-| Journal | 1 | Standard · paper | Writing and reading prop | Exclude |
-| Pencil | 1 | Standard · wood | Hand socket | Exclude |
-| Candle | 1 | Standard · wax | Desk light anchor | Exclude |
-| Wick | 1 | EMIS · flame | Small pulse | Exclude |
 | Chimney smoke | 1 pool | Standard · smoke | Drift with wind | Exclude |
 | Log | Repeated | WCOL · cut timber | Shared woodpile and carried bundle | Scene |
 | Bean row | Repeated | Standard · furrow | Field stays with house off | Scene |
@@ -575,13 +581,13 @@ Use the level schema as the source of defaults for direct builds, Blender, Andro
 
 | Object | Quantity | Material | Motion or reuse | Mirror |
 |---|---|---|---|---|
-| Thoreau | 1 | Standard · cloth | One POSE rig for desk, field, rowing and carrying | Scene |
+| Thoreau | 1 | Standard · cloth | One POSE rig for field, rowing and carrying | Scene |
 | Skiff | 1 | Phong · planks | Moor, row, coast, beach before freeze | Scene |
 | Oar | 2 | Standard · ash | Shared mesh, opposed pivots | Scene |
 | Mooring post | 1 | WCOL · timber | Docking anchor | Scene |
 | Loon | 1 | Standard · feathers | POSE dive, suppress submerged copy | Scene |
 | Winter jay | 1 | Standard · feathers | POSE landing and call | Scene |
-| Fishing bird | 1 | Standard · feathers | POSE skim or perch | Scene |
+| Kingfisher | 1 | Standard · feathers | POSE skim and bank | Scene |
 | Perch plumage | Shared slot | WLIN · feathers | Rigid feather accents only | Scene |
 | Red squirrel | 1 | Standard · fur | POSE trunk run and return | Scene |
 | Deer | 1 | Standard · coat | POSE step and drink | Scene |
@@ -613,7 +619,7 @@ Use the level schema as the source of defaults for direct builds, Blender, Andro
 | Settings | 1 | Logic | Live schema and reset | Exclude |
 | Camera rig | 1 | Logic | Still, Journey, Tour and show hold | Exclude |
 | Sun and sky fill | 1 rig | Light | Time palette and direction | Exclude |
-| Desk lamp | 0–1 | Light | House-dependent local spill | Exclude |
+| Window light | 0–1 | Light | House-dependent local spill | Exclude |
 | Pond plane and mask | 1 | Guide | Surface registration and ice coverage | Exclude |
 | Planting zones | 1 set | Guide | Tree budget, railway gap and dial clearance | Exclude |
 | Actor routes and sockets | 1 set | Guide | Flight, dive, rail, rowing and foot contacts | Exclude |
@@ -631,8 +637,8 @@ Use the level schema as the source of defaults for direct builds, Blender, Andro
 | Sapling arch, waterline pivot and two wing hands | 800–2,400 | Driftwood, pale cuts and reflected marks |
 | Oak trunk, branch fork, roots | 2,400 | Bark and moss |
 | Pine, oak, birch and distant tree clumps | 36–320 | Shared leaf groups and bark |
-| Cabin shell, roof, chimney, door, window, stove | 1,600 | Pine, shingles, brick and glass |
-| Desk, journal, pencil, chair, woodpile and tools | 900 total | Wood and paper |
+| Cabin shell, roof, chimney, door, window | 1,600 | Pine, shingles, brick and glass |
+| Woodpile and tools | Recount after modelling | Wood and iron |
 | Pond bed, shore, ice and far hills | 3,000 total | Pebbles, water, snow and ground |
 | Sky and distant silhouettes | 800 | Cloud panorama and horizon |
 | Loon, jay, fishing bird, squirrel, deer | 300–900 | Feather and fur atlas |
@@ -682,7 +688,7 @@ The [interactive study](2026-12-22-walden-pond/studio.html) provides day, dusk a
 
 ## Cost and budget
 
-Target **30 presented FPS on Cast1 at 1920 × 1080**. No Walden performance has been measured. Start with the bare shore, then add trees, cabin, actors, atmosphere, reflection and wakes individually. Repeat A/B/A with visible FPS, constant camera, local time override and identical settings in one build. Warm up for 15 seconds, take three 30-second windows per view and record per-second presentations. Then run a complete moving lap and a twelve-call hour at maximum density. Keep the resolution of the main scene fixed.
+Target **30 presented FPS on Cast1 at 1920 × 1080**. See the [Cast1 baseline](#cast1-performance) above for the build preceding the quarter-hour solos. Start with the bare shore, then add trees, cabin, actors, atmosphere, reflection and wakes individually. Repeat A/B/A with visible FPS, constant camera, local time override and identical settings in one build. Warm up for 15 seconds, take three 30-second windows per view and record per-second presentations. Then run a complete moving lap and a twelve-call hour at maximum density. Keep the resolution of the main scene fixed.
 
 Report CPU, memory, draws, reflected draws, render-target bytes and worst dips. If timing is needed, express it in normalized scanlines at 60 Hz and 1,125 scanlines per refresh. The 30 FPS budget is 2,250 scanlines per frame, independent of physical scanout. Use desktop for correctness and device measurements for performance.
 
@@ -692,7 +698,7 @@ Compare leaf shimmer, tracks, notebook edges and hour marks with mipmaps enabled
 
 ## Build and gates
 
-After approval, create `wflevels/walden_pond/` with a README, build script, layout checks, Blender generator, reference timeline and Forth generator. Validate layout, test the timeline in Python and compare it against the real zForth VM. Run standalone and packaged desktop builds before device trials. Verify direct-build rotation timers in both generated assets and test a complete screensaver transition.
+Use the [level build instructions](../../wflevels/walden_pond/README.md#build-and-compare). Validate layout, test the timeline in Python and compare it against the real zForth VM. Run standalone and packaged desktop builds before device trials. Verify direct-build rotation timers in both generated assets and test a complete screensaver transition.
 
 ## Implementation phases
 
@@ -713,7 +719,9 @@ Each row ends with a review. Estimates are planning ranges in agent runs. Indepe
 
 ### Verified in the implementation
 
-- [x] The [director suite](../../tests/test_walden_pond_settings.py) passed all 17 tests on 24 December. It checks wave and flash timing across 24 hours, independent switches, duck selection, ice progression in both directions at all five quality settings and smoke controls.
+**Verification PASS · Quarter-hour wildlife, desktop** · Both level packages rebuilt. The [director tests](../../tests/test_walden_pond_settings.py) passed and the [Blender preview](../../wflevels/walden_pond/README.md#scrub-the-solos-in-blender) reopened with the three animated armatures. The crops above show the cooked level at 960 × 540. TV playback remains to be checked.
+
+- [x] The [director suite](../../tests/test_walden_pond_settings.py) passed all 20 tests on 24 December. It checks all three quarter-hour gates, late entry, review timing, POSE channel counts, wave and flash timing across 24 hours, independent switches, duck selection, ice progression in both directions at all five quality settings and smoke controls.
 - [x] The director requests no extra reflection view at full ice. The lower dial has its own geometry.
 - [x] Cast1 ran Low through Ultra at 1080p with sixteen ducks. The separate smoke study repeated the busiest stretch on Balanced.
 
@@ -721,7 +729,7 @@ Each row ends with a review. Estimates are planning ranges in agent runs. Indepe
 
 - [ ] One dial visible in the held shot. Face diameter at least 10% of frame height, legible at all hours and clear during every entrance.
 - [ ] Both routes close smoothly. Camera enters the hold before every event. No clipping, duplicate hands, tree obstruction or near-plane cut.
-- [ ] Check the three quarter solos once built. Exercise late entry, pause, resume and clock jumps during playback. Listen and watch for repeated cues.
+- [ ] Check the three quarter solos on both TVs. Exercise late entry, pause, resume and clock jumps during playback. Listen and watch for repeated cues.
 - [ ] Test 3:15, 6:00, 7:35 and 11:55 in calm, rain, glare, moonlight, ice and thaw. Check the hand against the waterline, both hands below it and near overlap. No ghost hand, seam or lost tick.
 - [ ] Count six waves and six glints at six. Verify twelve at midnight, silent and wildlife-off modes, mid-show resume and the release at +24 seconds.
 - [ ] Compare direct and cropped reflections on the same textured arch. Repeat on an unrelated mesh. Check blockers, group overlap, budget fallback and shared GPU storage.
