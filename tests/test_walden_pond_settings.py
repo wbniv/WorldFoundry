@@ -54,6 +54,12 @@ def sample(tmp_path_factory):
             "Loon size": 1,
             "Sky sheen": 1,
             "Bank trees": 1,
+            "Adult ducks": 4,
+            "Black duck hen": 1,
+            "Wood duck drake": 1,
+            "Wood duck hen": 1,
+            "Merganser": 1,
+            "Show ducklings": 1,
             "Breathing": 1,
             "Blinking": 1,
             "Head turns": 1,
@@ -214,6 +220,29 @@ def test_open_water_flock(sample):
         assert not any(state[i] for i in range(1150, 1166))
     still = sample(12, 0, Ducks=1, Ducklings=7, Paddle=0)
     assert still[1193] == still[1140] == 0
+
+
+def test_flock_selection(sample):
+    adults = ("Black duck hen", "Wood duck drake", "Wood duck hen", "Merganser")
+
+    def check(expected, chicks=7, wakes=True, **settings):
+        state = sample(10, 0, **({"Ducks": 1, "Ducklings": 7, "Wakes": 1} | settings))
+        assert [state[i] for i in (1150, 1163, 1164, 1165)] == expected
+        assert [state[i] for i in range(1232, 1236)] == (expected if wakes else [0] * 4)
+        chicks = chicks if expected[0] else 0
+        assert [state[i] for i in range(1151, 1163)] == [1] * chicks + [0] * (
+            12 - chicks
+        )
+
+    for count in range(5):
+        check([1] * count + [0] * (4 - count), **{"Adult ducks": count})
+    for name in adults:
+        check([int(a != name) for a in adults], **{name: 0})
+    check([0, 1, 1, 0], **{"Black duck hen": 0, "Adult ducks": 2})
+    check([1] * 4, chicks=0, **{"Show ducklings": 0})
+    check([1] * 4, wakes=False, Wakes=0)
+    check([0] * 4, chicks=0, Ducks=0)
+    check([0] * 4, chicks=0, Season=4, **{"Seasonal ice": 1})
 
 
 def test_pivot_motion_keeps_time(sample):

@@ -13,7 +13,9 @@ sys.path.insert(0, str(HERE.parent))
 from screensaver_drift import framing  # noqa: E402
 
 
-def capture(out, name, time="10:08", *, date="2026-06-21", frame_index=6, **overrides):
+def capture(
+    out, name, time="10:08", *, date="2026-06-21", frame_index=6, rate=20, **overrides
+):
     properties = {
         "Show framerate": 0,
         "Screen drift": 0,  # pixel-registered comparisons use the authored lens
@@ -29,7 +31,7 @@ def capture(out, name, time="10:08", *, date="2026-06-21", frame_index=6, **over
         "-height=540",
         f"--frame-step-smoke={frame_index + 2}",
         "--cycles=1",
-        "-rate20",
+        f"-rate{rate}",
         f"--capture-frame={frame_index}=" + str(target),
     ]
     args += [f"--property=WaldenSettings.{k}={v}" for k, v in properties.items()]
@@ -328,17 +330,48 @@ def check_atmosphere(out):
         assert ImageChops.difference(scene, live).getbbox()
 
 
+def check_return(out):
+    options = {"frame_index": 324, "rate": 10}
+    near = capture(out, "return-near", **options)
+    bare = capture(out, "return-bare", Ducks=0, **options)
+    diff = ImageChops.difference(near, bare)
+    assert diff.crop((522, 262, 529, 270)).getbbox()
+    assert diff.crop((522, 273, 529, 277)).getbbox()
+
+
 def check_flock(out):
     # Compare identical simulation frames so moving reeds do not mask regressions.
-    bounds = []
-    for i in (6, 38):
-        frame = capture(out, f"flock-{i}", frame_index=i)
-        clear = capture(out, f"clear-{i}", frame_index=i, Ducks=0)
+    def crossing(i):
+        opts = {"Time of day": 2, "Screen drift": 0}
+        frame = capture(out, f"flock-{i}", frame_index=i, **opts)
+        clear = capture(out, f"clear-{i}", frame_index=i, Ducks=0, **opts)
         check_dial(frame)
-        box = ImageChops.difference(frame, clear).getbbox()
-        assert box and box[0] > 530, box
-        bounds.append(box)
-    assert bounds[0] != bounds[1], bounds
+        return ImageChops.difference(frame, clear)
+
+    # At 2.55 s the hen covers the reflected bark. At 4.2 s the wood
+    # drake straddles the solid arch in projection but stays behind it.
+    assert crossing(6).crop((350, 310, 435, 345)).getbbox()
+    passing = crossing(51)
+    assert passing.crop((511, 326, 517, 334)).getbbox()
+    distant = crossing(84)
+    assert distant.crop((510, 240, 519, 251)).getbbox()
+    assert distant.crop((530, 245, 540, 252)).getbbox()
+    assert not distant.crop((521, 241, 528, 251)).getbbox()
+    assert distant.crop((540, 308, 630, 345)).getbbox()
+    assert distant.crop((310, 315, 465, 345)).getbbox()
+
+    # On the return leg the same drake crosses in front of the solid
+    # sapling. Compare the bark and marker against an empty shot.
+    check_return(out)
+
+    # Selecting the maximum brood cannot leave orphans or stray wakes.
+    for name, opts in [
+        ("no-hen", {"Black duck hen": 0}),
+        ("no-adults", {"Adult ducks": 0}),
+    ]:
+        maximum = capture(out, name, Ducklings=12, **opts)
+        none = capture(out, name + "-empty", Ducklings=0, **opts)
+        assert not ImageChops.difference(maximum, none).getbbox()
 
 
 def main():

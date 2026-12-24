@@ -35,7 +35,7 @@ TYPEHEADER(Walden Settings,WaldenSettings)
     TYPEENTRYINT32(Dial protection,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Keep precipitation away from the hands")
     PROPERTY_SHEET_FOOTER
     PROPERTY_SHEET_HEADER(Waterfowl,1)
-    TYPEENTRYINT32(Ducks,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Swim on the open pond to the right of the dial")
+    TYPEENTRYINT32(Ducks,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Show the whole flock on open water, including the ducks behind the dial")
     TYPEENTRYINT32(Ducklings,,0,12,7,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Black ducklings following the hen")
     TYPEENTRYINT32(Wakes,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Show crests behind adult ducks")
     TYPEENTRYINT32(Paddle,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Animate duck joints while swimming")
@@ -57,5 +57,13 @@ TYPEHEADER(Walden Settings,WaldenSettings)
     @include screensaver_drift.inc
     PROPERTY_SHEET_HEADER(Shoreline,1)
     TYPEENTRYINT32(Bank trees,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Show trees along the left shore")
+    PROPERTY_SHEET_FOOTER
+    PROPERTY_SHEET_HEADER(Flock selection,1)
+    TYPEENTRYINT32(Adult ducks,,0,4,4,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Maximum adults in the order below. Disabled birds are skipped")
+    TYPEENTRYINT32(Black duck hen,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Lead the near crossing")
+    TYPEENTRYINT32(Wood duck drake,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Show the colourful male on the far crossing")
+    TYPEENTRYINT32(Wood duck hen,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Show the female on the far crossing")
+    TYPEENTRYINT32(Merganser,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Swim in the open water on the right")
+    TYPEENTRYINT32(Show ducklings,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Show the chosen brood only while the black duck hen is visible")
     PROPERTY_SHEET_FOOTER
 TYPEFOOTER

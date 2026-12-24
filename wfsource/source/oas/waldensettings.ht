@@ -64,6 +64,12 @@
     int32 Driftamount;               /* Minumum: 0 Maximum: 100 Default: 80 */
     int32 Driftspeed;               /* Minumum: 25 Maximum: 200 Default: 100 */
     int32 Banktrees;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Adultducks;               /* Minumum: 0 Maximum: 4 Default: 4 */
+    int32 Blackduckhen;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Woodduckdrake;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Woodduckhen;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Merganser;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Showducklings;               /* Minumum: 0 Maximum: 1 Default: 1 */
 };
 /*============================================================================*/
 #endif         /* waldensettings_HT */

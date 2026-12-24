@@ -2,7 +2,19 @@
 
 The camera holds Mirror Cove while the calendar, sky and water change. The dial and hourly performance always track the device’s local time. It is included in the WF Clocks rotation as Walden Pond.
 
-The [Walden Ducks study](../../docs/plans/2026-12-23-walden-ducks-level.md) remains a separate chooser entry with its own daily schedules and camera tour. Mirror Cove uses the same four adult rigs and shared black duckling model. The hen leads her brood around a 36-second circuit, the wood ducks take 49 seconds and the merganser takes 63 seconds. All three routes stay on the right of the fixed dial.
+The [Walden Ducks study](../../docs/plans/2026-12-23-walden-ducks-level.md) remains a separate chooser entry with its own daily schedules and camera tour. Mirror Cove uses the same four adult rigs and shared black duckling model. The hen leads her brood around a 36-second circuit, the wood ducks take 49 seconds and the merganser takes 63 seconds. The hen leads her ducklings through the lower half of the open dial, over the reflection and out to the right. Farther back, the wood ducks cross the upper half going left. The merganser circles in open water on the right. The birds and wakes turn along the tangent to each route. The solid sapling can obscure distant ducks. Nearby birds pass in front of it. The reflected lower rim stays beneath the swimmers.
+
+### Crossings in the desktop engine
+
+The [capture checks](verify.py) compare matching frames with the flock on and off. Screen drift is off for these comparisons. Select a frame to see the full image.
+
+| Hen over the reflection · 2.55 s | Drake behind the arch · 4.2 s | Drake in front on the return · 32.4 s |
+|---|---|---|
+| [![Hen crossing the lower rim][hen]][hen] | [![Drake disappearing behind the sapling][far]][far] | [![Drake covering the three o’clock mark][near]][near] |
+
+[hen]: ../../docs/investigations/2026-12-24-walden-crossings/flock-51.png
+[far]: ../../docs/investigations/2026-12-24-walden-crossings/flock-84.png
+[near]: ../../docs/investigations/2026-12-24-walden-crossings/return-near.png
 
 ## Build and compare
 
@@ -27,7 +39,10 @@ Omit the wall-clock override to run in real time. The verification script saves 
 | Year length and position | Cycle lasts 5, 15, 30 or 60 minutes. Zero position follows local time modulo the period. Positions 1–100 hold the year in one-percent steps from March. |
 | Parade | Master switch for the hourly performance and railway. |
 | Ducks | On by default. The flock swims when the pond is completely ice-free. Any visible ice hides the flock until thaw. |
-| Ducklings | Seven by default. Choose 0–12 without changing the four adults. |
+| Adult ducks | Choose 0–4 adults. The default is four. The limit counts enabled birds in menu order, skipping disabled birds. |
+| Black duck hen, Wood duck drake, Wood duck hen, Merganser | Each adult has its own switch, on by default. Hiding an adult also hides its wake. |
+| Show ducklings | On by default. Switch the brood off without losing the count. Hiding the black duck hen or setting Adult ducks to zero hides the brood. Restoring her brings back the selected count. |
+| Ducklings | Seven by default. Choose 0–12 to follow the black duck hen. |
 | Paddle | On by default. Turn off joint movement while the birds continue to swim and bob. |
 | Wakes | On by default. Show short crests behind the four adults. |
 | Loon size | Small, Medium and Large span 8%, 10% and 12% of the dial including the bill. Medium is the default. The wing tips stay on the time axes. |
@@ -88,7 +103,7 @@ The stack uses 30 puffs and the cylinders use five. Each puff draws four two-tri
 
 The working dimensions use metres, with two engine units per metre for near-plane clearance. The eye is 0.65 m high and 3.35 m back. A slender 8.2 cm sapling follows a smooth semicircle spanning 2.4 m. The generator builds the upper wood as a curved tube and inverts the lower profile through the waterline. Short strokes of shadow sit at the feet. Grain follows the bend. Both profiles use the same source pattern, with a cooler tint below water. Corner normals provide continuous lighting across the UV seam.
 
-For an opaque pond, place each virtual point P on its eye ray at E + s(P − E). A constant positive s preserves perspective. Both wooden arcs use 0.30 to stay in front of the ice at 1.29 m. The pale marks use 0.27, hour wing 0.235, minute wing 0.25 and hub 0.22. Seven upper marks own both endpoints. Five lower marks complete the dial. The short hour wing rotates in front of the long minute wing. Both are seen edge-on. A curved wrist and fine dark tip match the original painting. Their centre lines bend in opposite directions, with the tips exactly on the time axes. The wing meshes use separate feather maps with a shared UV pattern. A small loon sits at the common wing root. Only the breast scales vertically. The head and eye share a yaw axis through the neck. The wing roots and short strokes of reflected plumage stay fixed. The Blender preview keys these movements. The runtime also responds to the approaching diver. The shore copies use separate depths behind the dial.
+For an opaque pond, place each virtual point P on its eye ray at E + s(P − E). A constant positive s preserves perspective. Use the same scale of 0.28 for the solid arch, upper marks, birds, their swimming paths and wakes. This preserves their relative depth. The pond copies of the rigs are clipped at the waterline before export. The reflected arc uses 0.30 and the wet cuts use 0.27. Both stay ahead of the ice at 1.29 m and behind swimmers crossing those pixels. The hour wing uses 0.235, minute wing 0.25 and hub 0.22. Seven upper marks own both endpoints. Five lower marks complete the dial. The short hour wing rotates in front of the long minute wing. Both are seen edge-on. A curved wrist and fine dark tip match the original painting. Their centre lines bend in opposite directions, with the tips exactly on the time axes. The wing meshes use separate feather maps with a shared UV pattern. A small loon sits at the common wing root. Only the breast scales vertically. The head and eye share a yaw axis through the neck. The wing roots and short strokes of reflected plumage stay fixed. The Blender preview keys these movements. The runtime also responds to the approaching diver. The shore copies use separate depths behind the dial.
 
 This trick requires a fixed eye. Moving the camera without reprojection will separate the feet from the water. The [shared reflection pass](../../docs/howto/shaders.md#planar-reflections) changes scenery behind the clock. The lower arch still uses the fixed eye. The sky and ice are composed for this lens.
 

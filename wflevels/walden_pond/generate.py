@@ -174,7 +174,7 @@ def projected(point, scale):
 def arch(reflected):
     batch = Batch()
     # Keep both arcs on the same eye rays ahead of the ice at depth 1.29.
-    amount = 0.30
+    amount = 0.30 if reflected else flock.SPACE
     sign = -1 if reflected else 1
     texture = "wet" if reflected else "bark"
     wood = material(texture, (255, 255, 255), texture, lit=True)
@@ -229,6 +229,7 @@ cool = material("Wet cut", (236, 198, 141))
 
 for wet in (False, True):
     arch(wet)
+    mark_scale = 0.27 if wet else flock.SPACE
     marks = Batch()
     for hour in range(4, 9) if wet else range(-3, 4):
         major = hour % 3 == 0
@@ -247,9 +248,9 @@ for wet in (False, True):
                     (0.35 * w, 1.2 + h + d),
                     (-0.67 * w - d, 1.2 + h * 0.62),
                 ],
-                0.27,
+                mark_scale,
             )
-    marks.emit("LowerMarks" if wet else "Cuts", projected(HUB, 0.27))
+    marks.emit("LowerMarks" if wet else "Cuts", projected(HUB, mark_scale))
 
 
 def wing(name, length, chord, side, scale, sweep):
@@ -613,6 +614,7 @@ performance.build(Batch, material, projected, HUB, inset)
 rail_scale = railway.build(Batch, material, EYE, projected)
 flock.wakes(Batch, material, birds)
 birds.ducks(HERE, scale=UNITS * flock.SIZE)
+flock.waterline(birds)
 
 # The settings field IDs come from the same OAD used to seed Blender.
 bpy.context.view_layer.update()
@@ -645,7 +647,7 @@ script = f"""
 
 : cove-look {ids["WaldenSettings"]} {fields["Time of day"]} property@ if else drop 0 then ;
 {performance.words(ids, fields, UNITS)}
-{flock.words(ids, fields, UNITS, birds)}
+{flock.words(ids, fields, UNITS, birds, EYE)}
 : loon-size {fields["Loon size"]} setting .2 * .8 + ;
 : loon-tick
 {loon_scale}
