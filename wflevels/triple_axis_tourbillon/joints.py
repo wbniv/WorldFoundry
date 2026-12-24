@@ -9,21 +9,30 @@ Every part pivots on the one outside it, by a pin in a bearing at both ends of i
 
 A ring's mesh is authored round the clockwork's centre, in the pose where every angle is zero: the outer
 and middle rings in x-z (facing the camera), the inner ring flat in x-y, the balance wheel in x-z.
+
+The surfaces carry painted textures (textures.py; plan docs/plans/2026-12-24-tourbillon-textures.md). A face's
+colour key is either a flat colour or a texture's name, and a textured face has its own corner coordinates in the
+texture: (u, v) from 0 to 1, v down from the top row. The slots in the bands and the gaps in the wheels are holes
+in the textures, not geometry.
 """
 from __future__ import annotations
 
 import math
 
-from clock_mesh import Mesh
+import clock_mesh
+from clock_mesh import face_normal
 
 CENTRE = (0.0, 0.0, 4.15)
 R_OUTER, R_MIDDLE, R_INNER, R_BALANCE = 3.0, 2.25, 1.55, .95
-RAIL, TUBE = .13, .035          # a ring is two rails at radius -/+ RAIL, each a tube of radius TUBE
+RAIL, TUBE = .13, .035          # a ring's bearings sit RAIL inside its radius
+HALF, THICK = RAIL + TUBE, .05  # a ring is a flat band: HALF each side of its radius, THICK each side of its plane
 ARM_X = 3.45                    # where the arms' bearings are
 BEAD_R = .20
 SWING = .07                     # the balance's swing, in revolutions, once every 2 s
 PLATE_Y = .68                   # the bar behind the balance that carries the small wheels
 DIAL_POS = (0.0, -3.02, 1.25)
+TOP = (3.9, 3.0)                # half the base's top, which the plate texture covers
+ARM_LENGTH = 3.62
 
 # Each moving joint: child, parent, the axis in the zero pose, and the radius of its two bearings.
 JOINTS = (
@@ -32,10 +41,11 @@ JOINTS = (
     ('InnerCage', 'MiddleCage', (1, 0, 0), R_MIDDLE - RAIL),
     ('Balance', 'InnerCage', (0, 1, 0), R_INNER - RAIL),
 )
-# (x, z, y, radius, colour, teeth) of the small wheels, all behind the balance wheel.
-WHEELS = ((-.32, -.22, .40, .40, 'gold', 20), (.38, .16, .43, .28, 'steel', 16), (.02, .48, .45, .18, 'goldlight', 12),
-          (.34, -.43, .50, .23, 'goldlight', 18), (-.54, .30, .54, .20, 'steel', 16), (.03, -.63, .57, .15, 'gold', 14),
-          (.61, .46, .59, .13, 'gold', 12))
+# (x, z, y, radius, texture) of the small wheels, all behind the balance wheel.
+WHEELS = ((-.32, -.22, .40, .40, 'gearc'), (.38, .16, .43, .28, 'geard'), (.02, .48, .45, .18, 'gearc'),
+          (.34, -.43, .50, .23, 'gearc'), (-.54, .30, .54, .20, 'geard'), (.03, -.63, .57, .15, 'gearc'),
+          (.61, .46, .59, .13, 'gearc'))
+EDGE = {'geara': 'brass', 'gearb': 'steel', 'gearc': 'brass', 'geard': 'steel'}   # what a wheel's rim is made of
 
 
 # --- Rotations, in revolutions: the engine builds an actor's matrix as Rz(c) . Ry(b) . Rx(a) -----------------------
@@ -90,24 +100,93 @@ def bead_position(t):
 
 # --- Geometry ------------------------------------------------------------------------------------------------------
 
-def torus(mesh, r, tube, plane, colour, n=72, m=8):
-    def point(a, b):
-        u = math.tau * a / n
-        v = math.tau * b / m
-        x = (r + tube * math.cos(v)) * math.cos(u)
-        y = (r + tube * math.cos(v)) * math.sin(u)
-        z = tube * math.sin(v)
-        return (x, z, y) if plane == 'xz' else (x, y, z)
-    for i in range(n):
-        for j in range(m):
-            shade = colour
-            if j in (3, 4) and colour in ('gold', 'goldlight'):
-                shade = 'goldshade'
-            if j in (3, 4) and colour == 'steel':
-                shade = 'steelshade'
-            quad = [point(i, j), point(i + 1, j), point(i + 1, j + 1), point(i, j + 1)]
-            # mapping (x, y, z) to (x, z, y) mirrors the torus: reverse the winding so it still faces out
-            mesh.face(quad[::-1] if plane == 'xz' else quad, shade)
+class Mesh(clock_mesh.Mesh):
+    """The clocks' mesh, plus where each face's corners are in its texture (None on a face of one flat colour)."""
+
+    def __init__(self, name):
+        super().__init__(name)
+        self.uvs = []
+
+    def face(self, points, color, uv=None):
+        super().face(points, color)
+        self.uvs.append(None if uv is None else [tuple(p) for p in uv])
+
+    def facing(self, points, color, uv, out):
+        """A face wound so that its lit side looks along `out`."""
+        if sum(a * b for a, b in zip(face_normal(points), out)) < 0:
+            points, uv = points[::-1], (uv[::-1] if uv else uv)
+        self.face(points, color, uv)
+
+
+def _edge_uv(material, n):
+    """A patch of the plain brass for a wall's n-th quad; other wall materials are flat colours."""
+    if material != 'brass':
+        return None
+    u0, u1 = (n % 4) / 4, (n % 4 + 1) / 4
+    return [(u0, .3), (u0, .7), (u1, .7), (u1, .3)]
+
+
+def band(mesh, r, plane, material, edge, segments=48, tiles=8):
+    """A ring: a flat band with the tile `tiles` times round it. A tile's ends, where its jewel is painted, land on
+    the multiples of 45 degrees, so every pivot meets a jewel."""
+    per = segments // tiles
+    axis = (0, 1, 0) if plane == 'xz' else (0, 0, 1)
+
+    def pt(rad, a, depth):
+        x, y = rad * math.cos(a), rad * math.sin(a)
+        return (x, depth, y) if plane == 'xz' else (x, y, depth)
+    for i in range(segments):
+        a0, a1 = math.tau * i / segments, math.tau * (i + 1) / segments
+        u0, u1 = (i % per) / per, (i % per + 1) / per
+        for side in (-1, 1):
+            quad = [pt(r - HALF, a0, side * THICK), pt(r + HALF, a0, side * THICK),
+                    pt(r + HALF, a1, side * THICK), pt(r - HALF, a1, side * THICK)]
+            mesh.facing(quad, material, [(u0, 0), (u0, 1), (u1, 1), (u1, 0)], tuple(side * v for v in axis))
+        out = pt(1, (a0 + a1) / 2, 0)
+        for rad, sign in ((r + HALF, 1), (r - HALF, -1)):
+            quad = [pt(rad, a0, -THICK), pt(rad, a0, THICK), pt(rad, a1, THICK), pt(rad, a1, -THICK)]
+            mesh.facing(quad, edge, _edge_uv(edge, i), tuple(sign * v for v in out))
+
+
+def _circle(centre, r, axis, a):
+    k = 'xyz'.index(axis)
+    i, j = ((1, 2), (0, 2), (0, 1))[k]
+    p = list(centre)
+    p[i] += r * math.cos(a)
+    p[j] += r * math.sin(a)
+    return tuple(p)
+
+
+def disc(mesh, centre, r, axis, material, out, sides=16):
+    """A polygon with a whole round texture on it: the texture's edge is the circle through the corners."""
+    angles = [math.tau * n / sides for n in range(sides)]
+    mesh.facing([_circle(centre, r, axis, a) for a in angles], material,
+                [(.5 + .5 * math.cos(a), .5 - .5 * math.sin(a)) for a in angles], out)
+
+
+def tube(mesh, centre, r, axis, length, material, sides=16):
+    """The wall of a cylinder, without its ends."""
+    k = 'xyz'.index(axis)
+    for n in range(sides):
+        a0, a1 = math.tau * n / sides, math.tau * (n + 1) / sides
+        quad = []
+        for a, end in ((a0, -1), (a0, 1), (a1, 1), (a1, -1)):
+            p = list(_circle(centre, r, axis, a))
+            p[k] += end * length / 2
+            quad.append(tuple(p))
+        out = _circle((0, 0, 0), 1, axis, (a0 + a1) / 2)
+        mesh.facing(quad, material, _edge_uv(material, n), out)
+
+
+def wheel(mesh, centre, r, axis, material, thick, sides=16):
+    """A toothed wheel: its two painted faces and the wall between them at the root of the teeth."""
+    k = 'xyz'.index(axis)
+    for side in (-1, 1):
+        c, out = list(centre), [0, 0, 0]
+        c[k] += side * thick / 2
+        out[k] = side
+        disc(mesh, tuple(c), r, axis, material, tuple(out), sides)
+    tube(mesh, centre, r * .84, axis, thick, EDGE[material], sides)
 
 
 def rod(mesh, p0, p1, r, colour, sides=10):
@@ -128,96 +207,45 @@ def rod(mesh, p0, p1, r, colour, sides=10):
         mesh.face([ends[0][i], ends[0][j], ends[1][j], ends[1][i]], colour)
 
 
-def beveled_base(mesh, half_x, half_y, z0, z1, cut, colour):
-    ring = [(-half_x + cut, -half_y), (half_x - cut, -half_y), (half_x, -half_y + cut), (half_x, half_y - cut),
+def octagon(half_x, half_y, cut):
+    """A rectangle with its corners cut, counter-clockwise seen from above."""
+    return [(-half_x + cut, -half_y), (half_x - cut, -half_y), (half_x, -half_y + cut), (half_x, half_y - cut),
             (half_x - cut, half_y), (-half_x + cut, half_y), (-half_x, half_y - cut), (-half_x, -half_y + cut)]
-    mesh.face([(x, y, z0) for x, y in reversed(ring)], colour)
-    mesh.face([(x, y, z1) for x, y in ring], colour)
-    for i in range(len(ring)):
-        x, y = ring[i]
-        u, v = ring[(i + 1) % len(ring)]
-        mesh.face([(x, y, z0), (u, v, z0), (u, v, z1), (x, y, z1)], colour)
 
 
-def cage_web(mesh, r, plane, colour):
-    """Two continuous rails connected by narrow ribs leave true open slots."""
-    for edge in (r - RAIL, r + RAIL):
-        torus(mesh, edge, TUBE, plane, colour)
-    for i in range(24):
-        a = math.tau * i / 24
-        radial = (math.cos(a), math.sin(a))
-        tangent = (-radial[1], radial[0])
-
-        def pt(rad, tan, depth):
-            x = rad * radial[0] + tan * tangent[0]
-            y = rad * radial[1] + tan * tangent[1]
-            return (x, depth, y) if plane == 'xz' else (x, y, depth)
-        for depth in (-.065, .065):
-            mesh.face([pt(r - RAIL, -.045, depth), pt(r + RAIL, -.045, depth), pt(r + RAIL, .045, depth), pt(r - RAIL, .045, depth)], colour)
-        for tan in (-.045, .045):
-            mesh.face([pt(r - RAIL, tan, -.065), pt(r + RAIL, tan, -.065), pt(r + RAIL, tan, .065), pt(r - RAIL, tan, .065)], colour)
+def walls(mesh, outline, z0, z1, material, tile):
+    """Upright walls round an outline, cut into pieces about `tile` long so that each shows one tile."""
+    for (px, py), (qx, qy) in zip(outline, outline[1:] + outline[:1]):
+        length = math.hypot(qx - px, qy - py)
+        count = max(1, round(length / tile))
+        w = min(1.0, length / count / tile)
+        for k in range(count):
+            a = (px + (qx - px) * k / count, py + (qy - py) * k / count)
+            b = (px + (qx - px) * (k + 1) / count, py + (qy - py) * (k + 1) / count)
+            mesh.facing([(*a, z0), (*b, z0), (*b, z1), (*a, z1)], material, [(0, 1), (w, 1), (w, 0), (0, 0)],
+                        (qy - py, px - qx, 0))
 
 
-def gear(mesh, r, z, colour, teeth=24):
-    """An open wheel flat on the pedestal: a toothed rim and a small hub joined by narrow spokes."""
-    for radius, tube in ((r - .08, .045), (r * .22, .035)):
-        first = len(mesh.vertices)
-        torus(mesh, radius, tube, 'xy', colour)
-        for j in range(first, len(mesh.vertices)):
-            x, y, h = mesh.vertices[j]
-            mesh.vertices[j] = (x, y, h + z + .04)
-    for i in range(8):
-        a = math.tau * i / 8
-        dx, dy = math.cos(a), math.sin(a)
-        nx, ny = -dy * .035, dx * .035
-        inner, outer = r * .18, r - .10
-        for height in (z, z + .08):
-            mesh.face([(inner * dx + nx, inner * dy + ny, height), (outer * dx + nx, outer * dy + ny, height),
-                       (outer * dx - nx, outer * dy - ny, height), (inner * dx - nx, inner * dy - ny, height)], colour)
-    for i in range(teeth):
-        a = math.tau * i / teeth
-        x, y = r * math.cos(a), r * math.sin(a)
-        mesh.box((x - .055, y - .055, z), (x + .055, y + .055, z + .08), colour)
-
-
-def movement_gear(mesh, cx, cy, cz, r, colour, teeth):
-    """Open toothed wheel facing the camera, with hub and spokes."""
-    def move(first, dx, dy, dz):
-        for j in range(first, len(mesh.vertices)):
-            x, y, z = mesh.vertices[j]
-            mesh.vertices[j] = (x + dx, y + dy, z + dz)
-    for radius, tube in ((r, .028), (r * .56, .018)):
-        first = len(mesh.vertices)
-        torus(mesh, radius, tube, 'xz', colour)
-        move(first, cx, cy, cz)
-    for i in range(teeth):
-        a = math.tau * i / teeth
-        mesh.beam((cx + (r - .015) * math.cos(a), cz + (r - .015) * math.sin(a)),
-                  (cx + (r + .08) * math.cos(a), cz + (r + .08) * math.sin(a)), .045, cy - .025, cy + .025, colour)
-    for i in range(8):
-        a = math.tau * i / 8
-        mesh.beam((cx, cz), (cx + r * .90 * math.cos(a), cz + r * .90 * math.sin(a)), .035, cy - .025, cy + .025, colour)
-    # Open metal rings on the spokes provide visible perforations.
-    for i in range(6):
-        a = math.tau * i / 6
-        first = len(mesh.vertices)
-        torus(mesh, r * .065, .012, 'xz', colour, n=12, m=4)
-        move(first, cx + r * .31 * math.cos(a), cy - .025, cz + r * .31 * math.sin(a))
-    mesh.sphere((cx, cy, cz), .13, 'goldshade', segments=12, rings=6)
-    mesh.sphere((cx, cy - .04, cz), .09, 'ruby', segments=12, rings=6)
-
-
-def _ring(name, r, plane, colour, bezel):
-    mesh = Mesh(name)
-    cage_web(mesh, r, plane, colour)
-    for i in range(8):
-        a = math.tau * i / 8
-        pos = (r * math.cos(a), 0, r * math.sin(a)) if plane == 'xz' else (r * math.cos(a), r * math.sin(a), 0)
-        # A dark recessed bezel surrounds each coloured jewel.
-        mesh.sphere(pos, .15, bezel, segments=12, rings=6)
-        jewel = (pos[0], pos[1] - .09, pos[2]) if plane == 'xz' else (pos[0], pos[1], pos[2] + .09)
-        mesh.sphere(jewel, .105, 'ruby' if i % 2 else 'goldlight', segments=12, rings=6)
-    return mesh
+def ribbon(mesh, points, width, depth):
+    """An arm: a strip along the points in x-z, `width` across and `depth` each way in y. Its two faces carry the
+    arm texture, top row at the last point."""
+    n = len(points)
+    sides = []
+    for i, (x, z) in enumerate(points):
+        ax, az = points[max(i - 1, 0)]
+        bx, bz = points[min(i + 1, n - 1)]
+        length = math.hypot(bx - ax, bz - az)
+        nx, nz = -(bz - az) / length * width / 2, (bx - ax) / length * width / 2
+        sides.append(((x - nx, z - nz), (x + nx, z + nz)))
+    for i in range(n - 1):
+        v0, v1 = 1 - i / (n - 1), 1 - (i + 1) / (n - 1)
+        (l0, r0), (l1, r1) = sides[i], sides[i + 1]
+        for y in (-depth, depth):
+            mesh.facing([(l0[0], y, l0[1]), (r0[0], y, r0[1]), (r1[0], y, r1[1]), (l1[0], y, l1[1])], 'armface',
+                        [(0, v0), (1, v0), (1, v1), (0, v1)], (0, y, 0))
+        for (p0, p1), sign in (((l0, l1), -1), ((r0, r1), 1)):
+            mesh.facing([(p0[0], -depth, p0[1]), (p0[0], depth, p0[1]), (p1[0], depth, p1[1]), (p1[0], -depth, p1[1])],
+                        'brass', [(0, .3), (1, .3), (1, .7), (0, .7)], (sign * (r0[0] - l0[0]), 0, sign * (r0[1] - l0[1])))
 
 
 def _bearings(mesh, axis, radius, size, colour):
@@ -238,21 +266,24 @@ def _pins(name, axis, start, end, r, colour):
 
 def pedestal():
     base = Mesh('pedestal')
-    beveled_base(base, 3.9, 3.0, 0, .48, .35, 'base')
-    beveled_base(base, 3.86, 2.96, .47, .54, .35, 'gold')
-    beveled_base(base, 3.78, 2.88, .53, .63, .35, 'base')
+    body = octagon(*TOP, .35)
+    walls(base, body, 0, .63, 'leather', 1.3)
+    trim = octagon(TOP[0] + .04, TOP[1] + .04, .37)                 # a brass belt, a little proud of the leather
+    walls(base, trim, .40, .50, 'brass', 1.0)
+    for z in (.40, .50):
+        base.facing([(x, y, z) for x, y in trim], 'brass', [((x + 4) / 8, (y + 3.1) / 6.2) for x, y in trim], (0, 0, z - .45))
+    base.facing([(x, y, .63) for x, y in body], 'plate',
+                [((x + TOP[0]) / (2 * TOP[0]), (TOP[1] - y) / (2 * TOP[1])) for x, y in body], (0, 0, 1))
     for side in (-1, 1):
-        # A curved arm from the pedestal up to the outer ring's side bearing.
-        points = [(side * (ARM_X + u * (1 - u)), .57 + (CENTRE[2] - .57) * u) for u in (i / 12 for i in range(13))]
-        for p, q in zip(points, points[1:]):
-            base.beam(p, q, .25, -.13, .13, 'gold')
-        base.sphere((side * ARM_X, 0, CENTRE[2]), .18, 'goldlight', segments=12, rings=6)
-    for x in (-2, 2):
-        for y in (-1.8, 1.8):
-            base.sphere((x, y, .65), .10, 'goldlight', segments=10, rings=5)
-    gear(base, 1.25, .61, 'gold', 36)
-    gear(base, .86, .69, 'steel', 28)
-    gear(base, .51, .77, 'goldlight', 20)
+        # A curved arm from the pedestal up to the outer ring's side bearing, and the round cover over the bearing.
+        ribbon(base, [(side * (ARM_X + u * (1 - u)), .57 + (CENTRE[2] - .57) * u) for u in (i / 12 for i in range(13))], .25, .13)
+        cover = (side * (ARM_X + .01), 0, CENTRE[2])
+        tube(base, cover, .36, 'x', .32, 'brass')
+        for end in (-.16, .16):
+            disc(base, (cover[0] + end, 0, CENTRE[2]), .36, 'x', 'bearcap', (end, 0, 0))
+        base.sphere((side * ARM_X, 0, CENTRE[2]), .17, 'goldlight', segments=12, rings=6)   # the ball the pin runs in
+    for r, z, material in ((1.25, .61, 'geara'), (.86, .69, 'gearb'), (.51, .77, 'geara')):
+        wheel(base, (0, 0, z + .04), r, 'z', material, .08, sides=24)
     base.sphere((0, 0, .70), .12, 'goldshade', segments=12, rings=6)   # the hub the three wheels share
     rod(base, (0, 0, .57), (0, 0, .85), .06, 'steel')
     return base
@@ -261,50 +292,44 @@ def pedestal():
 def night_lamps():
     mesh = Mesh('night_lamps')
     for side in (-1, 1):
-        mesh.sphere((side * ARM_X, -.22, CENTRE[2]), .13, 'night_glow', segments=12, rings=6)
+        mesh.sphere((side * (ARM_X + .01), 0, CENTRE[2] + .45), .11, 'night_glow', segments=12, rings=6)
     return mesh
 
 
 def balance():
     mesh = Mesh('balance')
-    torus(mesh, R_BALANCE, .055, 'xz', 'gold')
-    torus(mesh, .68, .025, 'xz', 'steel')
-    torus(mesh, .46, .025, 'xz', 'goldlight')
-    for i in range(100):   # the hairspring, resting against the spokes
-        a, b = i * math.tau * 3 / 100, (i + 1) * math.tau * 3 / 100
-        r0, r1 = .10 + .0035 * i, .10 + .0035 * (i + 1)
-        mesh.beam((r0 * math.cos(a), r0 * math.sin(a)), (r1 * math.cos(b), r1 * math.sin(b)), .012, -.055, -.035, 'steel')
-    for angle in (0, math.pi / 3, 2 * math.pi / 3):
-        x, z = R_BALANCE * math.cos(angle), R_BALANCE * math.sin(angle)
-        mesh.beam((-x, -z), (x, z), .055, -.04, .04, 'steel')
-    mesh.sphere((0, 0, 0), .16, 'ruby', segments=12, rings=6)
+    for side in (-1, 1):
+        disc(mesh, (0, side * .03, 0), R_BALANCE / .955, 'y', 'balwheel', (0, side, 0), sides=24)
+    tube(mesh, (0, 0, 0), R_BALANCE, 'y', .06, 'brass', 24)
+    mesh.sphere((0, 0, 0), .09, 'ruby', segments=12, rings=6)
     return mesh
 
 
 def movement():
     """The bar behind the balance and the small wheels it carries. Turns with the inner ring."""
     mesh = Mesh('movement')
-    reach = math.sqrt((R_INNER - RAIL) ** 2 - PLATE_Y ** 2)   # a chord of the inner ring's inner rail
-    mesh.box((-reach, PLATE_Y - .03, -.045), (reach, PLATE_Y + .03, .045), 'goldlight')
-    for x, z, y, r, colour, teeth in WHEELS:
+    reach = math.sqrt((R_INNER - RAIL) ** 2 - PLATE_Y ** 2)   # a chord that ends inside the inner ring's band
+    mesh.box((-reach, PLATE_Y - .03, -.045), (reach, PLATE_Y + .03, .045), 'brass')
+    for x, z, y, r, material in WHEELS:
         mesh.beam((0, 0), (x, z), .07, PLATE_Y - .02, PLATE_Y + .02, 'steel')
         rod(mesh, (x, y, z), (x, PLATE_Y, z), .03, 'steel', sides=8)
-        movement_gear(mesh, x, y, z, r, colour, teeth)
+        wheel(mesh, (x, y, z), r + .08, 'y', material, .05)
     return mesh
 
 
 def parts():
     """name -> (body, pins). Pins are the joints: they alone may reach into a neighbouring part."""
-    outer = _ring('outer_cage', R_OUTER, 'xz', 'gold', 'goldshade')
-    _bearings(outer, (0, 0, 1), R_OUTER - RAIL, .07, 'ruby')
-    middle = _ring('middle_cage', R_MIDDLE, 'xz', 'steel', 'steelshade')
-    _bearings(middle, (1, 0, 0), R_MIDDLE - RAIL, .07, 'ruby')
-    inner = _ring('inner_cage', R_INNER, 'xy', 'goldlight', 'steelshade')
-    _bearings(inner, (0, 1, 0), R_INNER - RAIL, .07, 'ruby')
+    bodies = {}
+    for name, r, plane, material, edge, axis in (('OuterCage', R_OUTER, 'xz', 'bandout', 'brass', (0, 0, 1)),
+                                                 ('MiddleCage', R_MIDDLE, 'xz', 'bandmid', 'steel', (1, 0, 0)),
+                                                 ('InnerCage', R_INNER, 'xy', 'bandin', 'brass', (0, 1, 0))):
+        bodies[name] = Mesh(name)
+        band(bodies[name], r, plane, material, edge)
+        _bearings(bodies[name], axis, r - RAIL, .07, 'ruby')         # where the next ring's pins run
     return {
-        'OuterCage': (outer, _pins('outer_pins', (1, 0, 0), R_OUTER, ARM_X, .065, 'steel')),
-        'MiddleCage': (middle, _pins('middle_pins', (0, 0, 1), R_MIDDLE, R_OUTER - RAIL, .055, 'steel')),
-        'InnerCage': (inner, _pins('inner_pins', (1, 0, 0), R_INNER, R_MIDDLE - RAIL, .055, 'steel')),
+        'OuterCage': (bodies['OuterCage'], _pins('outer_pins', (1, 0, 0), R_OUTER, ARM_X, .065, 'steel')),
+        'MiddleCage': (bodies['MiddleCage'], _pins('middle_pins', (0, 0, 1), R_MIDDLE, R_OUTER - RAIL, .055, 'steel')),
+        'InnerCage': (bodies['InnerCage'], _pins('inner_pins', (1, 0, 0), R_INNER, R_MIDDLE - RAIL, .055, 'steel')),
         'Balance': (balance(), _pins('staff', (0, 1, 0), 0, R_INNER - RAIL, .035, 'steel')),
     }
 
@@ -316,27 +341,26 @@ def bead():
 
 
 def dial():
+    """The dial's painted face, and a shallow drum behind it so the part above the base has a back."""
     mesh = Mesh('dial')
-    mesh.disc_y(0, 0, 1.08, 0, 'gold', sides=48)
-    mesh.disc_y(0, 0, .96, -.02, 'ivory', sides=48)
-    for i in range(12):
-        a = math.tau * i / 12
-        mesh.beam((.78 * math.sin(a), .78 * math.cos(a)), (.89 * math.sin(a), .89 * math.cos(a)), .045, -.06, -.04, 'gold')
+    disc(mesh, (0, 0, 0), 1.08, 'y', 'dialface', (0, -1, 0), sides=48)
+    tube(mesh, (0, .09, 0), 1.08, 'y', .18, 'brass', 48)
+    disc(mesh, (0, .18, 0), 1.08, 'y', 'brass', (0, 1, 0), sides=48)
     return mesh
 
 
 def hand(name, length, width):
     mesh = Mesh(name)
     mesh.beam((0, -.10), (0, length), width, -.01, .01, 'dark')
-    mesh.sphere((0, 0, 0), .075, 'gold', segments=8, rings=4)
+    mesh.sphere((0, 0, 0), .075, 'goldlight', segments=8, rings=4)
     return mesh
 
 
 def merge(name, *meshes):
     whole = Mesh(name)
     for mesh in meshes:
-        for face, colour in zip(mesh.faces, mesh.colors):
-            whole.face([mesh.vertices[i] for i in face], colour)
+        for face, colour, uv in zip(mesh.faces, mesh.colors, mesh.uvs):
+            whole.face([mesh.vertices[i] for i in face], colour, uv)
     return whole
 
 
@@ -344,12 +368,12 @@ def split(mesh, limit=24000):
     """Pieces each under the engine's 32,000-vertex and 32,000-triangle limits, the geometry unchanged."""
     pieces = [Mesh(mesh.name)]
     triangles = 0
-    for face, colour in zip(mesh.faces, mesh.colors):
+    for face, colour, uv in zip(mesh.faces, mesh.colors, mesh.uvs):
         piece = pieces[-1]
         if piece.faces and (len(piece.vertices) + len(face) > limit or triangles + len(face) - 2 > limit):
             piece = Mesh(mesh.name)
             pieces.append(piece)
             triangles = 0
-        piece.face([mesh.vertices[i] for i in face], colour)
+        piece.face([mesh.vertices[i] for i in face], colour, uv)
         triangles += len(face) - 2
     return pieces

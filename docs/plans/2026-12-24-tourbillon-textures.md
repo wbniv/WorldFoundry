@@ -1,0 +1,133 @@
+# Painted textures for the Triple-axis Tourbillon
+
+**Status:** built 2026‑12‑24 on branch `tourbillon-textures` (worktree `.worktrees/tourbillon-textures`), checked in the desktop engine; not merged, not on any device. · **Asked:** "put texture maps on the device, replicating as closely as possible the concept artwork"
+
+## What changed
+
+The clock was flat colours on thin tubes, so a texture had nowhere to show. Every surface is now a painted texture on a face big enough to carry it, in the [concept picture](2026-11-24-triple-axis-tourbillon/concept-mockup.png)'s colours.
+
+[![The concept picture beside the engine](2026-12-24-tourbillon-textures/compare.png)](2026-12-24-tourbillon-textures/compare.html)
+
+![Engine captures by day and by night](2026-12-24-tourbillon-textures/engine.png)
+
+| Part | Before | Now |
+|---|---|---|
+| Three rings | Two thin rails and ribs | A flat band: brushed metal, polished bevels, open slots or holes, and a ruby in a gold setting at every pivot |
+| Wheels | Tubes and bars, about 48,000 vertices | Painted discs with teeth, spokes and hubs; the gaps are open |
+| Balance | Tubes and 100 little bars | A gilt wheel with timing screws, three arms and a blued hairspring |
+| Dial | Three flat colours | A sunburst face, gold batons, a minute track and a gold bezel, with a drum behind it |
+| Base | A dark slab | Black leather sides with a brass belt; a brushed slate top with a brass border, a sunk well and screws |
+| Arms | Plain bars with a ball on top | Brushed brass with two sunk panels, and a round cover over each bearing |
+
+The whole clock went from about 90,000 vertices to 8,300.
+
+## The textures
+
+![The fourteen painted textures, holes in magenta](2026-12-24-tourbillon-textures/texture-sheet.png)
+
+[`textures.py`](../../wflevels/triple_axis_tourbillon/textures.py) paints all fourteen with numpy from one seed, so the build is repeatable and nothing is drawn by hand. The engine has no highlights of its own, so bevels, lips and shadows are painted in. The colours are sampled from the concept picture and lifted to daylight, because the engine's lights darken them again.
+
+```mermaid
+flowchart LR
+    C["Concept picture<br/>colours sampled"] --> T["textures.py<br/>14 textures"]
+    J["joints.py<br/>faces and their<br/>texture corners"] --> G["generate.py"]
+    T --> G
+    G --> A["Textile atlas<br/>1024 x 1024 page"]
+    G --> L["Level meshes"]
+    A --> E["Engine"]
+    L --> E
+```
+
+Slots, holes and the gaps between spokes are **holes in the texture** (alpha 0, drawn with the engine's existing cut-out material), not geometry. No engine change, and no new setting.
+
+## Decisions for you
+
+| I did | Because | If not |
+|---|---|---|
+| **Rebuilt the surfaces as flat bands and discs.** | A texture cannot show on a tube three pixels wide. The joints, radii and motion are unchanged, and the joint tests still pass. | Keep the tubes; then only the base, arms and dial gain much. |
+| **Painted the textures in code.** | Repeatable, and tied to the model's sizes so round things stay round. | Have Codex's image generator render them, as for the Advent calendar. |
+| **Kept the starry sky,** not the concept's workshop. | You liked the sky, and the first plan said not to add the workshop. | A workshop backdrop is a separate job. |
+| **Left the shapes of the base and dial alone.** | You asked for textures. In the concept the base is taller and the dial is set into its front. | A second pass on the base's shape. |
+
+## Files
+
+| File | Change |
+|---|---|
+| `wflevels/triple_axis_tourbillon/textures.py` (new) | The fourteen textures. `python3 textures.py sheet.png` writes the contact sheet. |
+| `wflevels/triple_axis_tourbillon/joints.py` | Bands, discs, wheels, arms, base and dial as faces with texture corners. Joints and rotations untouched. |
+| `wflevels/triple_axis_tourbillon/generate.py` | One material a texture; corners kept one texel inside each texture. |
+| `wflevels/triple_axis_tourbillon/textile.flags` | Perm page 512 × 512 → 1024 × 1024. |
+| `tests/test_tourbillon_textures.py` (new) | See Verification. |
+| Level files | Rebuilt. |
+
+## Verification
+
+1. `python3 -m pytest tests/test_tourbillon_textures.py`: textures are powers of two, repeatable, never black where solid; only the cut-out ones have holes; band tiles end on a jewel; every face stays inside its texture.
+
+    ```console
+    $ python3 -m pytest -p no:cacheprovider -q tests/test_tourbillon_textures.py
+    6 passed in 12.26s
+    ```
+
+    **PASS**
+
+2. `python3 -m pytest tests/test_tourbillon_joints.py`: the joints, clearances, one-piece checks and the director still pass on the new surfaces.
+
+    ```console
+    $ python3 -m pytest -p no:cacheprovider -q tests/test_tourbillon_joints.py -k "test_joints or clearance or director or class"
+    7 passed, 8 deselected in 39.09s
+    $ python3 -m pytest -p no:cacheprovider -q tests/test_tourbillon_joints.py -k one_piece
+    8 passed, 7 deselected in 71.57s (0:01:11)
+    ```
+
+    **PASS** (run as two halves in parallel; 15 of 15).
+
+3. The other tourbillon and clock tests still pass.
+
+    ```console
+    $ python3 -m pytest -p no:cacheprovider -q tests/test_triple_axis_tourbillon.py tests/test_tourbillon_sky.py
+    15 passed in 39.94s
+    $ python3 -m pytest -p no:cacheprovider -q tests/test_clocks_settings_forth.py tests/test_clock_time_of_day.py
+    47 passed in 150.12s (0:02:30)
+    ```
+
+    **PASS**
+
+4. Desktop engine: `capture_pc.py` at five times by Day and three at Night, and `rollover_pc.py`.
+
+    ```console
+    verified 00:00:00
+    verified 00:00:37
+    verified 00:00:15
+    verified 00:00:37
+    verified 10:08:22
+    verified 00:00:15
+    verified 00:00:37
+    verified 10:08:22
+    rollover crossed in 10 samples, at cycle seconds [344.5, 346.4, 347.7, 349.7, 352.1, 353.7, 355.2, 357.2, 359.0, 1.0]
+    ```
+
+    **PASS.** The slots and holes are open, and the jewels sit on the pivots (pictures above).
+
+5. cast1, three launches: frame rate against 17.9 to 18.3 fps before.
+
+    Pending: not installed anywhere yet.
+
+6. On the TV: it looks like the concept picture. That is your call.
+
+    Pending: yours.
+
+**Not verified:** any device; the frame rate; the look in motion (cut-out edges can shimmer when small, because cut-out textures have no mipmaps); OpenGL ES.
+
+### Checklist
+
+- [x] **Tests.** 6 new, 15 joint tests, 62 other tourbillon and clock tests.
+- [x] **Baseline failures.** None in the tests run.
+- [x] **Generated files.** The tourbillon level files only.
+- [ ] **Real target.** cast1 not run.
+- [x] **Evidence.** Output under steps 1 to 4, pictures beside this plan.
+- [x] **Shared state restored.** No device touched.
+- [x] **Docs.** This plan.
+- [x] **TODO.** `[verify T3]`.
+- [x] **Commits.** On branch `tourbillon-textures` only.
+- [ ] **Cleanup.** The worktree stays until the branch is merged.

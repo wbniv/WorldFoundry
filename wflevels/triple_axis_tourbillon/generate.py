@@ -20,6 +20,7 @@ from sky_dome import _dome
 import joints
 import model
 import sky
+import textures
 
 OAS = ROOT/'wfsource/source/oas'
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -48,12 +49,23 @@ for key, rgb in COLORS.items():
     mat['wf_double_sided'] = True
     materials[key] = mat
 
-brass=materials['gold'];brass.diffuse_color=(1,1,1,1)
-tex=brass.node_tree.nodes.new('ShaderNodeTexImage')
-tex.image=bpy.data.images.load(str(HERE/'brass-source.png'))
-_ = len(tex.image.pixels);tex.image.scale(128,128)
-tex.image.filepath_raw=str(HERE/'brass-texture.tga');tex.image.file_format='TARGA';tex.image.save()
-brass.node_tree.links.new(tex.outputs['Color'],brass.node_tree.nodes.get('Principled BSDF').inputs['Base Color'])
+# The painted surfaces (textures.py): one material a texture, white so the picture shows as painted. The slots
+# in the bands and the gaps in the wheels are holes in the pictures, cut out when drawn.
+painted=textures.build(radii=(joints.R_OUTER,joints.R_MIDDLE,joints.R_INNER),top=joints.TOP,arm_length=joints.ARM_LENGTH)
+for key,pixels in painted.items():
+    image=bpy.data.images.new(key,width=pixels.shape[1],height=pixels.shape[0],alpha=True)
+    image.pixels.foreach_set((pixels[::-1].astype(np.float32)/255).ravel())
+    image.filepath_raw=str(HERE/(key+'.tga'));image.file_format='TARGA';image.save()
+    mat=bpy.data.materials.new(key)
+    mat.use_nodes=True
+    mat.diffuse_color=(1,1,1,1)
+    mat['wf_prelit']=False
+    mat['wf_double_sided']=True
+    if key in textures.CUTOUT:
+        mat['wf_alpha_cutout']=True
+    tex=mat.node_tree.nodes.new('ShaderNodeTexImage');tex.image=image
+    mat.node_tree.links.new(tex.outputs['Color'],mat.node_tree.nodes.get('Principled BSDF').inputs['Base Color'])
+    materials[key]=mat
 
 
 def actor(name, cls, mesh=None, pos=(0,0,0), fields=None, bounds=None):
@@ -67,17 +79,17 @@ def actor(name, cls, mesh=None, pos=(0,0,0), fields=None, bounds=None):
         for poly, key in zip(data.polygons, mesh.colors):
             poly.material_index = keys.index(key)
         data.update()
-        if 'gold' in keys:
+        if any(key in painted for key in keys):
             uv=data.uv_layers.new(name='UVMap')
-            coords=[v.co for v in data.vertices]
-            xmin=min(v.x for v in coords);xspan=max(.001,max(v.x for v in coords)-xmin)
-            zmin=min(v.z for v in coords);zspan=max(.001,max(v.z for v in coords)-zmin)
-            for poly in data.polygons:
-                for loop in poly.loop_indices:
-                    p=data.vertices[data.loops[loop].vertex_index].co
-                    # One texel in from each side: the brass shares the atlas with the sky, and a corner at 0 or 1
-                    # blends with whatever lies beside it.
-                    uv.data[loop].uv=((1+125*(p.x-xmin)/xspan)/127,(1+125*(1-(p.z-zmin)/zspan))/127)
+            for poly,key,corners in zip(data.polygons,mesh.colors,mesh.uvs):
+                if key not in painted:
+                    continue
+                # One texel in from each side: the textures share an atlas, and a corner at 0 or 1 blends with
+                # whatever lies beside it. A face with no corners of its own takes the texture's middle.
+                w,h=textures.SIZES[key]
+                for n,loop in enumerate(poly.loop_indices):
+                    u,v=corners[n] if corners else (.5,.5)
+                    uv.data[loop].uv=((1+u*(w-2))/w,1-(1+v*(h-2))/h)
     obj = bpy.data.objects.new(name, data)
     bpy.context.scene.collection.objects.link(obj)
     obj.location = pos
