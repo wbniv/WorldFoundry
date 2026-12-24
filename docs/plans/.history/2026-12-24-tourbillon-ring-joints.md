@@ -1,11 +1,17 @@
 | Date | Change |
 |------|--------|
+| [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/1802323e4) | Close the tourbillon ring joints: passed on cast1 |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/949bdee72) | Record cast1 frame rates with the starry sky and connected rings |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/5171f7320) | Restore the tourbillon settings object's class and fix the rollover check |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/b2e7b9f9e) | Connect the Triple-axis Tourbillon's rings |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/29815d72a) | Plan connected rings for the Triple-axis Tourbillon |
 
 <!--history-meta v1
+1802323e4	author	Will Norris
+1802323e4	added	5
+1802323e4	deleted	3
+1802323e4	files	1
+1802323e4	body	Will, watching it on cast1: "rings are connected, too". The TODO item moves\nto Done and the plan records the verdict.\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqMwFQ6ccdpbpsRCBAH
 949bdee72	author	Will Norris
 949bdee72	added	14
 949bdee72	deleted	5

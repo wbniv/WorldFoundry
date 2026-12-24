@@ -33,6 +33,22 @@ point, not a completed release audit of the Aquarium roster.
       dead ends, intrusive overlays, sudden flashes and unwanted sound.
 - [ ] Check animation over time: actors stay in their rooms, loops or transitions
       are acceptable, and the scene does not gradually stall or drift.
+- [ ] When there is a concept picture, list in the plan what must match it
+      (shapes, materials, how the parts join) and what will knowingly differ.
+      Before calling the level built, put an engine capture beside the picture
+      and go down that list.
+- [ ] For anything mechanical (wheels, cages, arms, hands, doors), say in the
+      plan what each moving part is mounted on and the axis it turns about, and
+      build a pin, axle or bearing at every mount. Test it from the model alone:
+      each mount stays together through the whole cycle, nothing passes through
+      anything else, and each mesh is one piece. See
+      [parts that turn inside turning parts](nested-rotations.md).
+- [ ] Never let "the engine matches the model" be the only check: it passes when
+      the model is wrong. At least one verification step tests what the viewer
+      is meant to see. The Triple-axis Tourbillon shipped with no ring mounted
+      on another because its plan never said they connect and its checks only
+      compared the engine with the model
+      ([what was wrong and the fix](../plans/2026-12-24-tourbillon-ring-joints.md)).
 - [ ] For clock or calendar content, verify real local time, date, time zone
       and relevant transitions on the intended host.
 - [ ] For clock levels, make AM and PM distinguishable in the scene; changes in

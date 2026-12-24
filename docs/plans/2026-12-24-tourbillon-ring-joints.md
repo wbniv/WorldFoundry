@@ -16,6 +16,8 @@ None of the rings is mounted on the one outside it. The numbers are measured on 
 
 The [original plan](2026-11-24-triple-axis-tourbillon.md) asked for cages on perpendicular axes but never said the parts had to touch. Its checks compared the engine with the model, so a wrong model passed.
 
+**So it does not happen again:** the [level checklist](../howto/screensaver-level-checklist.md#design-and-authoring) now asks every plan with moving parts to say what each is mounted on and to test the mounts from the model alone, asks for a capture beside the concept picture against a written list, and rules out "the engine matches the model" as the only check. The village [plan template](../howto/cuckoo-clock-village/plan-template.md) carries the same two gates.
+
 ## Mockup
 
 A schematic you can turn and play, with a **Today** / **Fixed** switch: [joints.html](2026-12-24-tourbillon-ring-joints/joints.html).
