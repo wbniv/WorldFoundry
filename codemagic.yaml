@@ -375,21 +375,23 @@ workflows:
               # The engine holds the loading screen for 4 s after it shows it.
               wait_log 60 "$pid" 'loading-ui: shown' "$err" "$out" || true
               xcrun simctl io "$udid" screenshot "$CM_BUILD_DIR/ios-$label-loading.png" || true
-              wait_log 180 "$pid" 'loading-trace: presented generation=' "$err" "$out" || true
-              wait_log 60 "$pid" 'FPS CHECK PASS .* raw=[0-9.]*[1-9]' "$out" || true
-              # 20 s of steady-state frames, well past the ~11 s at which the
-              # simulator CoreAudio RPC used to abort.
-              sleep 20
-              # Exercise real UIKit background/resume, retaining this process.
-              xcrun simctl launch "$udid" com.apple.Preferences
-              sleep 2
-              xcrun simctl launch "$udid" "$BUNDLE_ID"
-              # A frame rate of zero and then a positive one, both after the return.
-              left=60
-              until python3 "$CM_BUILD_DIR/tests/check_frame_rate_log.py" "$out" --resume > /dev/null 2>&1; do
-                [ "$left" -gt 0 ] && ps -p "$pid" > /dev/null 2>&1 || break
-                sleep 1; left=$((left - 1))
-              done
+              # A failed launch has no steady state to resume. Still collect evidence below.
+              if wait_log 180 "$pid" 'loading-trace: presented generation=' "$err" "$out"; then
+                wait_log 60 "$pid" 'FPS CHECK PASS .* raw=[0-9.]*[1-9]' "$out" || true
+                # 20 s of steady-state frames, well past the ~11 s at which the
+                # simulator CoreAudio RPC used to abort.
+                sleep 20
+                # Exercise real UIKit background/resume, retaining this process.
+                xcrun simctl launch "$udid" com.apple.Preferences
+                sleep 2
+                xcrun simctl launch "$udid" "$BUNDLE_ID"
+                # A frame rate of zero and then a positive one, both after the return.
+                left=60
+                until python3 "$CM_BUILD_DIR/tests/check_frame_rate_log.py" "$out" --resume > /dev/null 2>&1; do
+                  [ "$left" -gt 0 ] && ps -p "$pid" > /dev/null 2>&1 || break
+                  sleep 1; left=$((left - 1))
+                done
+              fi
               # Record what is wrong and carry on: returning here used to lose the
               # launch log, the screenshot and the crash report that say why.
               checks=""
@@ -489,6 +491,9 @@ workflows:
           # (wflevels/NAME-standalone.iff), empty for none; about 1 Mac-minute each.
           # Informational like the aquarium, but a named level that cannot be packed says so.
           if [ "${WF_METAL_IMPASTO:-0}" = 1 ]; then WF_IOS_LEVELS=midnight_painters; fi
+          if [ "${WF_METAL_SUITE:-0}" = 1 ]; then
+            WF_IOS_LEVELS="walden_pond midnight_painters baseline faery_garden aquarium_sea_stars"
+          fi
           for level in ${WF_IOS_LEVELS:-}; do
             rm -rf "$CM_BUILD_DIR/level-app"; mkdir -p "$CM_BUILD_DIR/level-app"
             cp -R "$APP" "$CM_BUILD_DIR/level-app/wf_game.app"
@@ -498,17 +503,29 @@ workflows:
             fi
             find "$CM_BUILD_DIR/level-app/wf_game.app" -name cd.iff > level-cdiff.txt || true
             while IFS= read -r f; do cp "$CM_BUILD_DIR/level-app/cd.iff" "$f"; done < level-cdiff.txt
-            if [ "$level" = midnight_painters ]; then
-              printf '%s\n' --vram-width=4096 --vram-height=2048 --vram-slot-width=2048 --vram-slot-height=1024 \
+            if [ "$level" = midnight_painters ] || [ "${WF_METAL_SUITE:-0}" = 1 ]; then
+              slot_height=1024
+              if [ "$level" = walden_pond ]; then slot_height=2048; fi
+              printf '%s\n' --vram-width=4096 --vram-height=2048 --vram-slot-width=2048 --vram-slot-height="$slot_height" \
                 --vram-perm-width=2048 --vram-perm-height=2048 > "$CM_BUILD_DIR/level-app/wf_game.app/wf_args.txt"
+            fi
+            if [ "$level" = walden_pond ] && [ "${WF_METAL_SUITE:-0}" = 1 ]; then
+              printf '%s\n' --property=WaldenSettings.Wash=100 --property=WaldenSettings.Ducklings=12 \
+                --property=WaldenSettings.Season=2 >> "$CM_BUILD_DIR/level-app/wf_game.app/wf_args.txt"
             fi
             DEFAULT_APP="$APP"; APP="$CM_BUILD_DIR/level-app/wf_game.app"
             if [ -n "${IPHONE_ID:-}" ]; then run_device "level-$level" "$IPHONE_ID" "$IPHONE_NAME"; fi
+            if [ "$level" = walden_pond ] && [ "${WF_METAL_SUITE:-0}" = 1 ] && [ -n "${IPAD_ID:-}" ]; then
+              run_device "level-walden_pond-ipad" "$IPAD_ID" "$IPAD_NAME"
+            fi
             APP="$DEFAULT_APP"
             echo "IOS LEVEL $level: $(grep "^level-$level|" "$VERDICT" || echo "not run") (informational)"
           done
           rm -rf "$CM_BUILD_DIR/level-app"
 
+          if [ "${WF_METAL_SUITE:-0}" = 1 ]; then
+            python3 tests/check_ios_metal_suite.py "$CM_BUILD_DIR"
+          fi
           if [ "${WF_METAL_IMPASTO:-0}" = 1 ]; then
             log=ios-level-midnight_painters-launch.log
             grep -q 'alive_after_20s=yes' "$log"
@@ -1035,6 +1052,17 @@ workflows:
             --no-fps --capture-frame=20="$CM_BUILD_DIR/macos-frame20.png" \
             2>&1 | tee -a "$CM_BUILD_DIR/macos-smoke.log"
 
+      - name: Check Metal material pairs and Walden Pond
+        script: |
+          set -euo pipefail
+          exec > >(tee -a "$CM_BUILD_DIR/cm-build.log") 2>&1
+          if [ "${WF_METAL_SUITE:-0}" = 1 ]; then
+            cd "$CM_BUILD_DIR"
+            mkdir -p metal-suite
+            python3 tests/check_macos_metal_suite.py engine/wf_game.app/Contents/MacOS/wf_game metal-suite
+            PYTHONPATH=tests python3 -c 'from pathlib import Path; from test_metal_style_variants import compile_material_variants; compile_material_variants(Path("metal-suite"))'
+          fi
+
       - name: Capture Gompa About artwork on Metal
         script: |
           set -euo pipefail
@@ -1265,6 +1293,9 @@ workflows:
             2>&1 | tee "$CM_BUILD_DIR/macos-close-paths.log"
 
     artifacts: &macos_desktop_artifacts
+      - metal-suite/*.log
+      - metal-suite/*.png
+      - metal-suite/*.json
       - macos-configure.log
       - macos-build.log
       - macos-smoke.log

@@ -147,11 +147,16 @@ def test_scene_variant_keeps_uv2_and_glow_separate_from_ordinary_draws():
 
 def test_compile_material_variants_with_apple_toolchain(tmp_path):
     import shutil
-    import subprocess
     import pytest
 
     if not shutil.which("xcrun"):
         pytest.skip("requires Apple Metal tools")
+    compile_material_variants(tmp_path)
+
+
+def compile_material_variants(tmp_path):
+    import subprocess
+
     shader = tmp_path / "paint.metal"
     shader.write_text(kmsl())
     for sdk in ("macosx", "iphoneos"):
