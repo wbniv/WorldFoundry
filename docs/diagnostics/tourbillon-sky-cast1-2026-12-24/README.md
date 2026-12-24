@@ -15,3 +15,7 @@ Clocks pack built 2026‑12‑24 at 09:10, SHA‑256 `70bdb3e22568…`, install 
 Engine frame profile in the first run (CPU, ms per frame): render about 23, update 10 to 12, of which the director script 6 to 8, animation 6, total about 35.
 
 Each job folder keeps the summary, install record, receipt, thermal reading and screenshot. The large logs are not committed.
+
+## With the sky: not measured
+
+The pack with the sky (SHA‑256 `ad5814ac…`, 336,015,427 bytes) was refused three times with `INSTALL_FAILED_INSUFFICIENT_STORAGE` (J‑bbdbd0325a93, J‑d4e712eb186c, J‑ed3376a44a75). cast1 kept the earlier pack.

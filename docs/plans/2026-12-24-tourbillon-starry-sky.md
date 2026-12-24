@@ -252,7 +252,14 @@ Today's clock, without the sky, on cast1, three launches of the pack built at 09
 8. cast1, three launches of the built pack: frames per second recorded next to the Phase 0 figure, at least 30. Install verified by hash.
 
 
-    Pending: the pack was still building when this was recorded.
+    ```console
+    $ task chromecast:profile DEVICE=chromecast-test-01 APP=clocks APK=clocks-starry-sky-ad5814ac.apk LARGE_APK=336015427   (×3)
+    J-bbdbd0325a93 refused INSTALL_FAILED_INSUFFICIENT_STORAGE installed 70bdb3e22568
+    J-d4e712eb186c refused INSTALL_FAILED_INSUFFICIENT_STORAGE installed 70bdb3e22568
+    J-ed3376a44a75 refused INSTALL_FAILED_INSUFFICIENT_STORAGE installed 70bdb3e22568
+    ```
+
+    **FAIL:** cast1 has no room for the 336 MB pack, so the sky has not run there and there is no frame rate for it. It still has this morning's pack, without the sky. Freeing space means removing something from the device, which needs your permission.
 9. On the TV: the twinkling can be seen and is not distracting, and the clock still reads at Night. That is your call.
 
 
@@ -265,9 +272,9 @@ Today's clock, without the sky, on cast1, three launches of the pack built at 09
 - [x] **Regression guard.** n/a: new feature. The brass-edge bleed was found by step 6's pixel comparison, which has no unit test.
 - [x] **Baseline failures.** `test_global_level_settings.py`: 180 passed, 1 failed on `balconysettings.oas` (Off|On radio buttons), which this work does not touch.
 - [x] **Generated files fresh.** Level, settings header and schema, phone settings asset rebuilt from sources. Three settings rows moved the ID numbers of the Display and About rows; saved values are stored by name, so none is lost.
-- [ ] **Real target.** Baseline measured; the build with the sky not yet run on cast1.
+- [ ] **Real target.** Baseline measured; the three installs of the build with the sky were refused for storage.
 - [x] **Before and after evidence.** [before](2026-12-24-tourbillon-starry-sky/before.png), [after](2026-12-24-tourbillon-starry-sky/engine-night.png).
-- [ ] **Shared state restored.** To check after the cast1 runs.
+- [x] **Shared state restored.** cast1 keeps its earlier pack (hash read back after each refused install); no setting was changed.
 - [x] **Docs.** This plan; a background note in the first tourbillon plan.
 - [x] **TODO.** `[verify T3]`, linking this plan.
 - [x] **Commits.** Only my files and my own lines of `TODO.md`.
