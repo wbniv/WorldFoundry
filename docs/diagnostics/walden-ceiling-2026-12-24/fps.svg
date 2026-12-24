@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 660" font-family="sans-serif" font-size="14" fill="#213042"><rect width="100%" height="100%" fill="white"/>
+<text x="20" y="30" font-size="20" font-weight="bold">Walden Pond · Cast1 · 16 ducks · 1080p</text>
+<text x="20" y="55">Presented FPS per second after warm-up · dashed guide at 30 FPS</text>
+<text x="234" y="91" text-anchor="middle" font-weight="bold">Calm</text>
+<text x="10" y="166" font-weight="bold">Low</text>
+<path d="M108 172h252" stroke="#b6c3cf" stroke-dasharray="4 3"/><text x="102" y="176" text-anchor="end">10</text>
+<path d="M108 142h252" stroke="#b6c3cf" stroke-dasharray="4 3"/><text x="102" y="146" text-anchor="end">20</text>
+<path d="M108 112h252" stroke="#b6c3cf" stroke-dasharray="4 3"/><text x="102" y="116" text-anchor="end">30</text>
+<path d="M110.1 115 L114.3 112 L118.5 112 L122.7 112 L126.9 112 L131.1 112 L135.3 112 L139.5 112 L143.7 112 L147.9 112 L152.1 112 L156.3 112 L160.5 112 L164.7 112 L168.9 112 L173.1 112 L177.3 112 L181.5 112 L185.7 115 L189.9 112 L194.1 112 L198.3 112 L202.5 112 L206.7 112 L210.9 112 L215.1 112 L219.3 112 L223.5 112 L227.7 112 L231.9 112 L236.1 112 L240.3 112 L244.5 112 L248.7 115 L252.9 112 L257.1 112 L261.3 112 L265.5 112 L269.7 112 L273.9 112 L278.1 112 L282.3 112 L286.5 112 L290.7 115 L294.9 112 L299.1 112 L303.3 112 L307.5 112 L311.7 112 L315.9 115 L320.1 112 L324.3 112 L328.5 112 L332.7 112 L336.9 112 L341.1 112 L345.3 112 L349.5 112 L353.7 112 L357.9 112" stroke="#126580" stroke-width="1.6" fill="none"/>
+<text x="108" y="221" fill="#126580">Run 1 · 29.92</text>
+<text x="10" y="299" font-weight="bold">Medium</text>
+<path d="M108 305h252" stroke="#b6c3cf" stroke-dasharray="4 3"/><text x="102" y="309" text-anchor="end">10</text>
+<path d="M108 275h252" stroke="#b6c3cf" stroke-dasharray="4 3"/><text x="102" y="279" text-anchor="end">20</text>
+<path d="M108 245h252" stroke="#b6c3cf" stroke-dasharray="4 3"/><text x="102" y="249" text-anchor="end">30</text>
+<path d="M110.1 278 L114.3 275 L118.5 275 L122.7 275 L126.9 275 L131.1 275 L135.3 275 L139.5 275 L143.7 275 L147.9 275 L152.1 275 L156.3 275 L160.5 275 L164.7 275 L168.9 275 L173.1 275 L177.3 275 L181.5 275 L185.7 275 L189.9 275 L194.1 275 L198.3 275 L202.5 275 L206.7 275 L210.9 275 L215.1 275 L219.3 275 L223.5 275 L227.7 275 L231.9 275 L236.1 275 L240.3 275 L244.5 275 L248.7 275 L252.9 275 L257.1 275 L261.3 275 L265.5 275 L269.7 275 L273.9 275 L278.1 275 L282.3 275 L286.5 275 L290.7 275 L294.9 275 L299.1 275 L303.3 275 L307.5 275 L311.7 275 L315.9 278 L320.1 275 L324.3 275 L328.5 275 L332.7 275 L336.9 275 L341.1 275 L345.3 275 L349.5 275 L353.7 275 L357.9 275" stroke="#126580" stroke-width="1.6" fill="none"/>
+<text x="108" y="354" fill="#126580">Run 1 · 19.98</text>
+<text x="10" y="432" font-weight="bold">High</text>
+<path d="M108 438h252" stroke="#b6c3cf" stroke-dasharray="4 3"/><text x="102" y="442" text-anchor="end">10</text>
+<path d="M108 408h252" stroke="#b6c3cf" stroke-dasharray="4 3"/><text x="102" y="412" text-anchor="end">20</text>
+<path d="M108 378h252" stroke="#b6c3cf" stroke-dasharray="4 3"/><text x="102" y="382" text-anchor="end">30</text>
+<path d="M110.1 411 L114.3 408 L118.5 408 L122.7 408 L126.9 408 L131.1 408 L135.3 408 L139.5 408 L143.7 408 L147.9 408 L152.1 408 L156.3 408 L160.5 408 L164.7 408 L168.9 408 L173.1 408 L177.3 408 L181.5 408 L185.7 408 L189.9 408 L194.1 408 L198.3 408 L202.5 408 L206.7 408 L210.9 408 L215.1 408 L219.3 408 L223.5 408 L227.7 408 L231.9 408 L236.1 408 L240.3 408 L244.5 408 L248.7 408 L252.9 408 L257.1 408 L261.3 408 L265.5 408 L269.7 408 L273.9 408 L278.1 408 L282.3 408 L286.5 408 L290.7 408 L294.9 408 L299.1 408 L303.3 408 L307.5 408 L311.7 408 L315.9 411 L320.1 408 L324.3 408 L328.5 408 L332.7 408 L336.9 408 L341.1 408 L345.3 408 L349.5 408 L353.7 408 L357.9 408" stroke="#126580" stroke-width="1.6" fill="none"/>
+<text x="108" y="487" fill="#126580">Run 1 · 19.98</text>
+<text x="10" y="565" font-weight="bold">Ultra</text>
+<path d="M108 571h252" stroke="#b6c3cf" stroke-dasharray="4 3"/><text x="102" y="575" text-anchor="end">10</text>
+<path d="M108 541h252" stroke="#b6c3cf" stroke-dasharray="4 3"/><text x="102" y="545" text-anchor="end">20</text>
+<path d="M108 511h252" stroke="#b6c3cf" stroke-dasharray="4 3"/><text x="102" y="515" text-anchor="end">30</text>
+<path d="M110.1 547 L114.3 544 L118.5 544 L122.7 541 L126.9 544 L131.1 541 L135.3 544 L139.5 544 L143.7 544 L147.9 541 L152.1 544 L156.3 544 L160.5 541 L164.7 544 L168.9 544 L173.1 544 L177.3 544 L181.5 544 L185.7 544 L189.9 544 L194.1 544 L198.3 544 L202.5 541 L206.7 547 L210.9 544 L215.1 544 L219.3 547 L223.5 544 L227.7 541 L231.9 547 L236.1 544 L240.3 544 L244.5 547 L248.7 544 L252.9 544 L257.1 547 L261.3 541 L265.5 547 L269.7 547 L273.9 544 L278.1 547 L282.3 544 L286.5 544 L290.7 544 L294.9 547 L299.1 544 L303.3 544 L307.5 547 L311.7 544 L315.9 550 L320.1 544 L324.3 544 L328.5 547 L332.7 544 L336.9 547 L341.1 544 L345.3 547 L349.5 547 L353.7 544 L357.9 547" stroke="#126580" stroke-width="1.6" fill="none"/>
+<text x="108" y="620" fill="#126580">Run 1 · 18.84</text>
+<text x="108.0" y="650" text-anchor="middle">0 s</text>
+<text x="171.0" y="650" text-anchor="middle">15 s</text>
+<text x="234.0" y="650" text-anchor="middle">30 s</text>
+<text x="297.0" y="650" text-anchor="middle">45 s</text>
+<text x="360.0" y="650" text-anchor="middle">60 s</text>
+<text x="524" y="91" text-anchor="middle" font-weight="bold">Rain</text>
+<path d="M398 172h252" stroke="#b6c3cf" stroke-dasharray="4 3"/><text x="392" y="176" text-anchor="end">10</text>
+<path d="M398 142h252" stroke="#b6c3cf" stroke-dasharray="4 3"/><text x="392" y="146" text-anchor="end">20</text>
+<path d="M398 112h252" stroke="#b6c3cf" stroke-dasharray="4 3"/><text x="392" y="116" text-anchor="end">30</text>
+<path d="M400.1 118 L404.3 115 L408.5 115 L412.7 115 L416.9 112 L421.1 115 L425.3 109 L429.5 118 L433.7 112 L437.9 115 L442.1 115 L446.3 112 L450.5 112 L454.7 112 L458.9 112 L463.1 115 L467.3 115 L471.5 115 L475.7 112 L479.9 115 L484.1 112 L488.3 115 L492.5 115 L496.7 112 L500.9 115 L505.1 112 L509.3 115 L513.5 112 L517.7 115 L521.9 112 L526.1 112 L530.3 112 L534.5 115 L538.7 115 L542.9 112 L547.1 115 L551.3 112 L555.5 112 L559.7 112 L563.9 115 L568.1 112 L572.3 115 L576.5 112 L580.7 112 L584.9 112 L589.1 112 L593.3 115 L597.5 112 L601.7 112 L605.9 115 L610.1 112 L614.3 112 L618.5 115 L622.7 112 L626.9 112 L631.1 112 L635.3 115 L639.5 112 L643.7 112 L647.9 112" stroke="#126580" stroke-width="1.6" fill="none"/>
+<text x="398" y="221" fill="#126580">Run 1 · 29.55</text>
+<path d="M398 305h252" stroke="#b6c3cf" stroke-dasharray="4 3"/><text x="392" y="309" text-anchor="end">10</text>
+<path d="M398 275h252" stroke="#b6c3cf" stroke-dasharray="4 3"/><text x="392" y="279" text-anchor="end">20</text>
+<path d="M398 245h252" stroke="#b6c3cf" stroke-dasharray="4 3"/><text x="392" y="249" text-anchor="end">30</text>
+<path d="M400.1 278 L404.3 275 L408.5 275 L412.7 275 L416.9 275 L421.1 275 L425.3 275 L429.5 275 L433.7 275 L437.9 275 L442.1 275 L446.3 275 L450.5 275 L454.7 275 L458.9 275 L463.1 275 L467.3 275 L471.5 275 L475.7 275 L479.9 275 L484.1 275 L488.3 275 L492.5 275 L496.7 275 L500.9 275 L505.1 275 L509.3 275 L513.5 275 L517.7 275 L521.9 275 L526.1 275 L530.3 275 L534.5 275 L538.7 275 L542.9 275 L547.1 275 L551.3 275 L555.5 275 L559.7 275 L563.9 275 L568.1 275 L572.3 275 L576.5 275 L580.7 275 L584.9 275 L589.1 275 L593.3 275 L597.5 275 L601.7 275 L605.9 278 L610.1 275 L614.3 275 L618.5 275 L622.7 275 L626.9 275 L631.1 275 L635.3 275 L639.5 275 L643.7 275 L647.9 275" stroke="#126580" stroke-width="1.6" fill="none"/>
+<text x="398" y="354" fill="#126580">Run 1 · 19.98</text>
+<path d="M398 438h252" stroke="#b6c3cf" stroke-dasharray="4 3"/><text x="392" y="442" text-anchor="end">10</text>
+<path d="M398 408h252" stroke="#b6c3cf" stroke-dasharray="4 3"/><text x="392" y="412" text-anchor="end">20</text>
+<path d="M398 378h252" stroke="#b6c3cf" stroke-dasharray="4 3"/><text x="392" y="382" text-anchor="end">30</text>
+<path d="M400.1 411 L404.3 408 L408.5 408 L412.7 408 L416.9 408 L421.1 408 L425.3 408 L429.5 408 L433.7 408 L437.9 408 L442.1 408 L446.3 408 L450.5 408 L454.7 408 L458.9 408 L463.1 408 L467.3 408 L471.5 408 L475.7 408 L479.9 408 L484.1 408 L488.3 408 L492.5 408 L496.7 408 L500.9 408 L505.1 408 L509.3 408 L513.5 408 L517.7 408 L521.9 408 L526.1 408 L530.3 408 L534.5 408 L538.7 408 L542.9 408 L547.1 408 L551.3 408 L555.5 408 L559.7 408 L563.9 408 L568.1 408 L572.3 408 L576.5 408 L580.7 408 L584.9 408 L589.1 408 L593.3 408 L597.5 408 L601.7 408 L605.9 411 L610.1 408 L614.3 408 L618.5 408 L622.7 408 L626.9 408 L631.1 408 L635.3 408 L639.5 408 L643.7 408 L647.9 408" stroke="#126580" stroke-width="1.6" fill="none"/>
+<text x="398" y="487" fill="#126580">Run 1 · 19.98</text>
+<path d="M398 571h252" stroke="#b6c3cf" stroke-dasharray="4 3"/><text x="392" y="575" text-anchor="end">10</text>
+<path d="M398 541h252" stroke="#b6c3cf" stroke-dasharray="4 3"/><text x="392" y="545" text-anchor="end">20</text>
+<path d="M398 511h252" stroke="#b6c3cf" stroke-dasharray="4 3"/><text x="392" y="515" text-anchor="end">30</text>
+<path d="M400.1 544 L404.3 547 L408.5 544 L412.7 544 L416.9 544 L421.1 547 L425.3 544 L429.5 541 L433.7 547 L437.9 544 L442.1 547 L446.3 544 L450.5 544 L454.7 544 L458.9 544 L463.1 544 L467.3 547 L471.5 544 L475.7 547 L479.9 541 L484.1 544 L488.3 547 L492.5 544 L496.7 544 L500.9 547 L505.1 547 L509.3 544 L513.5 544 L517.7 544 L521.9 547 L526.1 547 L530.3 544 L534.5 544 L538.7 547 L542.9 547 L547.1 547 L551.3 541 L555.5 550 L559.7 544 L563.9 544 L568.1 547 L572.3 547 L576.5 544 L580.7 547 L584.9 544 L589.1 547 L593.3 544 L597.5 544 L601.7 547 L605.9 547 L610.1 544 L614.3 547 L618.5 544 L622.7 547 L626.9 544 L631.1 547 L635.3 547 L639.5 544 L643.7 547 L647.9 547" stroke="#126580" stroke-width="1.6" fill="none"/>
+<text x="398" y="620" fill="#126580">Run 1 · 18.60</text>
+<text x="398.0" y="650" text-anchor="middle">0 s</text>
+<text x="461.0" y="650" text-anchor="middle">15 s</text>
+<text x="524.0" y="650" text-anchor="middle">30 s</text>
+<text x="587.0" y="650" text-anchor="middle">45 s</text>
+<text x="650.0" y="650" text-anchor="middle">60 s</text>
+<text x="814" y="91" text-anchor="middle" font-weight="bold">Rain + train</text>
+<path d="M688 172h252" stroke="#b6c3cf" stroke-dasharray="4 3"/><text x="682" y="176" text-anchor="end">10</text>
+<path d="M688 142h252" stroke="#b6c3cf" stroke-dasharray="4 3"/><text x="682" y="146" text-anchor="end">20</text>
+<path d="M688 112h252" stroke="#b6c3cf" stroke-dasharray="4 3"/><text x="682" y="116" text-anchor="end">30</text>
+<path d="M690.1 145 L694.3 136 L698.5 127 L702.7 118 L706.9 112 L711.1 118 L715.3 115 L719.5 115 L723.7 115 L727.9 115 L732.1 127 L736.3 139 L740.5 142 L744.7 139 L748.9 142 L753.1 142 L757.3 145 L761.5 136 L765.7 136 L769.9 142 L774.1 133 L778.3 133 L782.5 127 L786.7 115 L790.9 115 L795.1 115 L799.3 112 L803.5 115 L807.7 112 L811.9 112 L816.1 130 L820.3 133 L824.5 136 L828.7 136 L832.9 136 L837.1 139 L841.3 142 L845.5 136 L849.7 142 L853.9 136 L858.1 133 L862.3 133 L866.5 121 L870.7 118 L874.9 115 L879.1 115 L883.3 112 L887.5 121 L891.7 115 L895.9 115 L900.1 121 L904.3 136 L908.5 133 L912.7 136 L916.9 142 L921.1 139 L925.3 142 L929.5 139 L933.7 136 L937.9 136" stroke="#126580" stroke-width="1.6" fill="none"/>
+<text x="688" y="221" fill="#126580">Run 1 · 24.46</text>
+<path d="M690.1 145 L694.3 142 L698.5 142 L702.7 142 L706.9 142 L711.1 142 L715.3 139 L719.5 133 L723.7 121 L727.9 112 L732.1 115 L736.3 115 L740.5 112 L744.7 112 L748.9 112 L753.1 112 L757.3 130 L761.5 136 L765.7 136 L769.9 136 L774.1 139 L778.3 139 L782.5 142 L786.7 142 L790.9 139 L795.1 142 L799.3 136 L803.5 130 L807.7 121 L811.9 115 L816.1 112 L820.3 115 L824.5 115 L828.7 115 L832.9 112 L837.1 112 L841.3 127 L845.5 133 L849.7 136 L853.9 136 L858.1 136 L862.3 133 L866.5 139 L870.7 142 L874.9 139 L879.1 142 L883.3 139 L887.5 130 L891.7 124 L895.9 115 L900.1 115 L904.3 115 L908.5 112 L912.7 115 L916.9 112 L921.1 115 L925.3 127 L929.5 133 L933.7 133 L937.9 136" stroke="#c15426" stroke-width="1.6" fill="none"/>
+<text x="818" y="221" fill="#c15426">Run 2 · 24.64</text>
+<path d="M688 305h252" stroke="#b6c3cf" stroke-dasharray="4 3"/><text x="682" y="309" text-anchor="end">10</text>
+<path d="M688 275h252" stroke="#b6c3cf" stroke-dasharray="4 3"/><text x="682" y="279" text-anchor="end">20</text>
+<path d="M688 245h252" stroke="#b6c3cf" stroke-dasharray="4 3"/><text x="682" y="249" text-anchor="end">30</text>
+<path d="M690.1 278 L694.3 275 L698.5 275 L702.7 275 L706.9 275 L711.1 275 L715.3 275 L719.5 275 L723.7 275 L727.9 275 L732.1 275 L736.3 275 L740.5 275 L744.7 275 L748.9 275 L753.1 275 L757.3 275 L761.5 275 L765.7 275 L769.9 275 L774.1 275 L778.3 275 L782.5 275 L786.7 275 L790.9 275 L795.1 275 L799.3 275 L803.5 275 L807.7 275 L811.9 275 L816.1 275 L820.3 275 L824.5 275 L828.7 275 L832.9 275 L837.1 275 L841.3 275 L845.5 275 L849.7 275 L853.9 275 L858.1 275 L862.3 275 L866.5 275 L870.7 275 L874.9 275 L879.1 275 L883.3 275 L887.5 275 L891.7 275 L895.9 278 L900.1 275 L904.3 275 L908.5 275 L912.7 275 L916.9 275 L921.1 275 L925.3 275 L929.5 275 L933.7 275 L937.9 275" stroke="#126580" stroke-width="1.6" fill="none"/>
+<text x="688" y="354" fill="#126580">Run 1 · 19.98</text>
+<path d="M688 438h252" stroke="#b6c3cf" stroke-dasharray="4 3"/><text x="682" y="442" text-anchor="end">10</text>
+<path d="M688 408h252" stroke="#b6c3cf" stroke-dasharray="4 3"/><text x="682" y="412" text-anchor="end">20</text>
+<path d="M688 378h252" stroke="#b6c3cf" stroke-dasharray="4 3"/><text x="682" y="382" text-anchor="end">30</text>
+<path d="M690.1 411 L694.3 408 L698.5 408 L702.7 408 L706.9 408 L711.1 408 L715.3 408 L719.5 408 L723.7 408 L727.9 408 L732.1 408 L736.3 408 L740.5 408 L744.7 408 L748.9 408 L753.1 408 L757.3 408 L761.5 408 L765.7 408 L769.9 408 L774.1 408 L778.3 408 L782.5 408 L786.7 408 L790.9 408 L795.1 408 L799.3 408 L803.5 408 L807.7 408 L811.9 408 L816.1 408 L820.3 408 L824.5 408 L828.7 411 L832.9 408 L837.1 408 L841.3 408 L845.5 408 L849.7 408 L853.9 408 L858.1 408 L862.3 408 L866.5 408 L870.7 408 L874.9 408 L879.1 408 L883.3 408 L887.5 408 L891.7 408 L895.9 408 L900.1 408 L904.3 408 L908.5 408 L912.7 408 L916.9 408 L921.1 408 L925.3 408 L929.5 408 L933.7 408" stroke="#126580" stroke-width="1.6" fill="none"/>
+<text x="688" y="487" fill="#126580">Run 1 · 19.97</text>
+<path d="M688 571h252" stroke="#b6c3cf" stroke-dasharray="4 3"/><text x="682" y="575" text-anchor="end">10</text>
+<path d="M688 541h252" stroke="#b6c3cf" stroke-dasharray="4 3"/><text x="682" y="545" text-anchor="end">20</text>
+<path d="M688 511h252" stroke="#b6c3cf" stroke-dasharray="4 3"/><text x="682" y="515" text-anchor="end">30</text>
+<path d="M690.1 550 L694.3 547 L698.5 553 L702.7 547 L706.9 553 L711.1 547 L715.3 550 L719.5 550 L723.7 550 L727.9 547 L732.1 553 L736.3 547 L740.5 544 L744.7 547 L748.9 547 L753.1 544 L757.3 544 L761.5 547 L765.7 547 L769.9 547 L774.1 547 L778.3 550 L782.5 547 L786.7 553 L790.9 550 L795.1 550 L799.3 550 L803.5 550 L807.7 553 L811.9 550 L816.1 550 L820.3 547 L824.5 547 L828.7 544 L832.9 547 L837.1 547 L841.3 544 L845.5 547 L849.7 547 L853.9 547 L858.1 547 L862.3 550 L866.5 553 L870.7 550 L874.9 550 L879.1 553 L883.3 550 L887.5 550 L891.7 553 L895.9 550 L900.1 550 L904.3 550 L908.5 547 L912.7 547 L916.9 544 L921.1 547 L925.3 544 L929.5 547 L933.7 544 L937.9 547" stroke="#126580" stroke-width="1.6" fill="none"/>
+<text x="688" y="620" fill="#126580">Run 1 · 17.56</text>
+<text x="688.0" y="650" text-anchor="middle">0 s</text>
+<text x="751.0" y="650" text-anchor="middle">15 s</text>
+<text x="814.0" y="650" text-anchor="middle">30 s</text>
+<text x="877.0" y="650" text-anchor="middle">45 s</text>
+<text x="940.0" y="650" text-anchor="middle">60 s</text>
+</svg>
