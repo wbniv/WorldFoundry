@@ -1,8 +1,14 @@
 | Date | Change |
 |------|--------|
+| [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/7885897e8) | Document painted textures, nested rotations and test packs |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/c1e464c38) | Paint the Triple-axis Tourbillon after its concept picture |
 
 <!--history-meta v1
+7885897e8	author	Will Norris
+7885897e8	added	9
+7885897e8	deleted	1
+7885897e8	files	1
+7885897e8	body	Two new HOWTOs from the tourbillon work: painted textures made in code, and\nparts that turn inside turning parts. The level gets a README, the level\nguide, math words and sky HOWTO point to them, and the build guide covers\ntest packs with a chosen roster and building in a sparse worktree.\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqMwFQ6ccdpbpsRCBAH
 c1e464c38	author	Will Norris
 c1e464c38	added	133
 c1e464c38	deleted	0

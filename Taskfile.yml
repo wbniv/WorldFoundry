@@ -1999,7 +1999,7 @@ tasks:
         unzip -l "$d/screensaver-clocks-two-entry-release.apk" | grep -E ' lib/| assets/(cd.iff|levels.manifest)'
 
   build-clocks-tourbillon-test-apk:
-    desc: "TEST ONLY: the WF Clocks Release APK with a two-entry bundle: this tree's Triple-axis Tourbillon (triple_axis_tourbillon, so its settings work) beside the one committed at REF (default 2026-new-level) as triple_axis_tourbillon_untextured, to compare the painted textures on a device (plan docs/plans/2026-12-24-tourbillon-textures.md). Same package id as the shipped app, so it replaces it on a device. The throwaway manifest and bundle live in android/screensaver/build/clocks-tourbillon-test/; wflevels/clocks-menu.manifest and src/clocks/assets/cd.iff are not touched. Lands at android/screensaver/build/clocks-tourbillon-test/screensaver-clocks-tourbillon-test-release.apk; run task build-clocks-apk afterwards to get the shipped APK back"
+    desc: "TEST ONLY: the WF Clocks Release APK with a two-entry bundle: this tree's Triple-axis Tourbillon (triple_axis_tourbillon, so its settings work) beside the one committed at REF (default 2026-new-level) as triple_axis_tourbillon_untextured and, when the branch exists, the one at THIRD_REF (default tourbillon-textures-codex) as triple_axis_tourbillon_codex, to compare the painted textures on a device (plan docs/plans/2026-12-24-tourbillon-textures.md). Same package id as the shipped app, so it replaces it on a device. The throwaway manifest and bundle live in android/screensaver/build/clocks-tourbillon-test/; wflevels/clocks-menu.manifest and src/clocks/assets/cd.iff are not touched. Lands at android/screensaver/build/clocks-tourbillon-test/screensaver-clocks-tourbillon-test-release.apk; run task build-clocks-apk afterwards to get the shipped APK back"
     deps: [vendor-unpack-archives]
     cmds:
       - |
@@ -2013,6 +2013,11 @@ tasks:
         printf '%s\n' 'title WF Clocks (tourbillon texture test)' 'prompt Choose a clock' \
           'level triple_axis_tourbillon-standalone.iff | Tourbillon, textured | Tourbillon Textured' \
           'level triple_axis_tourbillon_untextured-standalone.iff | Tourbillon, untextured | Tourbillon Untextured' > "$d/clocks-menu.manifest"
+        third="{{.THIRD_REF | default "tourbillon-textures-codex"}}"
+        if git cat-file -e "$third:wflevels/triple_axis_tourbillon-standalone.iff" 2>/dev/null; then
+          git show "$third:wflevels/triple_axis_tourbillon-standalone.iff" > "$d/triple_axis_tourbillon_codex-standalone.iff"
+          echo 'level triple_axis_tourbillon_codex-standalone.iff | Tourbillon, Codex textures | Tourbillon Codex' >> "$d/clocks-menu.manifest"
+        fi
       - scripts/in-linux-container.sh bash -c 'set -euo pipefail; d=android/screensaver/build/clocks-tourbillon-test; cargo build --release --quiet --manifest-path wftools/cdpack-rs/Cargo.toml; python3 scripts/pack-clocks-bundle.py --manifest "$d/clocks-menu.manifest" --output "$d/clocks-cd.iff" --no-link'
       - |
         set -euo pipefail

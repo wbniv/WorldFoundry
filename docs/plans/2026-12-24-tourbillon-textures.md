@@ -62,7 +62,7 @@ Slots, holes and the gaps between spokes are **holes in the texture** (alpha 0, 
 
 ## Test pack
 
-`task build-clocks-tourbillon-test-apk` builds a WF Clocks pack with two entries: **Tourbillon, textured** (this branch, under the real level name so its settings work) and **Tourbillon, untextured** (the clock as committed on `2026-new-level`, at its defaults). It uses the shipped app's package, so it replaces the full pack on a device until that is installed again.
+`task build-clocks-tourbillon-test-apk` builds a WF Clocks pack with three entries: **Tourbillon, textured** (this branch, under the real level name so its settings work), **Tourbillon, untextured** (the clock as committed on `2026-new-level`, at its defaults) and **Tourbillon, Codex textures** (branch `tourbillon-textures-codex`, at its defaults). It uses the shipped app's package, so it replaces the full pack on a device until that is installed again.
 
 ## Docs
 
