@@ -1,10 +1,16 @@
 | Date | Change |
 |------|--------|
+| [2026-12-25](https://github.com/wbniv/WorldFoundry/commit/f46be1343) | Record cast1 frame rates for the three tourbillon versions |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/5c881688d) | Take a third clock into the tourbillon test pack |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/7885897e8) | Document painted textures, nested rotations and test packs |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/c1e464c38) | Paint the Triple-axis Tourbillon after its concept picture |
 
 <!--history-meta v1
+f46be1343	author	Will Norris
+f46be1343	added	19
+f46be1343	deleted	5
+f46be1343	files	1
+f46be1343	body	Painted 36.5 to 46.9 fps against 18.0 to 18.2 untextured in the same pack;\nCodex's set 32.7 to 43.7 fps.\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqMwFQ6ccdpbpsRCBAH
 5c881688d	author	Will Norris
 5c881688d	added	1
 5c881688d	deleted	1

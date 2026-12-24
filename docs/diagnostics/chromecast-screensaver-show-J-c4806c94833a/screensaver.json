@@ -1,0 +1,405 @@
+{
+  "schema": 1,
+  "device": "chromecast-test-01",
+  "collected_at": "2026-12-24T17:06:49.691740+00:00",
+  "screensaver": {
+    "selected_component": "org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksDreamService",
+    "selected_components": [
+      "org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksDreamService"
+    ],
+    "selection_state": "single",
+    "enabled": "1",
+    "activate_on_sleep": "1",
+    "idle_timeout_ms": 600000,
+    "sleep_timeout_ms": -1,
+    "stay_on_while_plugged_in": 0,
+    "active_component": null,
+    "running_state": "not-running",
+    "preview_running": true,
+    "show_eligible": true,
+    "show_overrides_supported": false,
+    "providers": [
+      "com.android.dreams.basic/com.android.dreams.basic.Colors",
+      "com.google.android.apps.tv.dreamx/com.google.android.apps.tv.dreamx.service.Backdrop",
+      "com.neilturner.aerialviews/com.neilturner.aerialviews.ui.screensaver.DreamActivity",
+      "net.biohack.homeboard.debug/com.gathin.tvhome.SoundCheckDream",
+      "net.biohack.homeboard.debug/com.gathin.tvhome.ScreensaverDream",
+      "org.worldfoundry.game.advent/org.worldfoundry.screensaver.AdventDreamService",
+      "org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumDreamService",
+      "org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksDreamService",
+      "org.worldfoundry.game.crabchoir/org.worldfoundry.screensaver.ChoirDreamService",
+      "org.worldfoundry.game.crabs/org.worldfoundry.screensaver.CrabsDreamService",
+      "org.worldfoundry.game.signalcathedral/org.worldfoundry.screensaver.ChoirDreamService"
+    ],
+    "selected_installed": true,
+    "content_settings": {
+      "state": "ready",
+      "schema": 1,
+      "objects": [
+        {
+          "owner": null,
+          "type": null,
+          "title": null,
+          "settings": [
+            {
+              "id": "clock",
+              "type": "choice",
+              "label": "Clock",
+              "value": "triple_axis_tourbillon_codex",
+              "options": [
+                {
+                  "id": "random",
+                  "label": "Random"
+                },
+                {
+                  "id": "triple_axis_tourbillon",
+                  "label": "Tourbillon Textured"
+                },
+                {
+                  "id": "triple_axis_tourbillon_untextured",
+                  "label": "Tourbillon Untextured"
+                },
+                {
+                  "id": "triple_axis_tourbillon_codex",
+                  "label": "Tourbillon Codex"
+                }
+              ]
+            },
+            {
+              "id": "orientation",
+              "type": "choice",
+              "label": "Orientation",
+              "value": "landscape",
+              "options": [
+                {
+                  "id": "landscape",
+                  "label": "Landscape"
+                },
+                {
+                  "id": "sensor-landscape",
+                  "label": "Sensor landscape"
+                },
+                {
+                  "id": "follow-device",
+                  "label": "Follow device"
+                }
+              ]
+            },
+            {
+              "id": "change_after_minutes",
+              "type": "integer",
+              "label": "Change after (minutes)",
+              "minimum": "1",
+              "maximum": "60",
+              "value": "1"
+            },
+            {
+              "id": "triple-axis-tourbillon.camera-drift",
+              "type": "choice",
+              "label": "Triple-axis Tourbillon: Camera drift",
+              "value": "0",
+              "options": [
+                {
+                  "id": "0",
+                  "label": "Slow"
+                },
+                {
+                  "id": "1",
+                  "label": "Off"
+                }
+              ]
+            },
+            {
+              "id": "triple-axis-tourbillon.time-of-day",
+              "type": "choice",
+              "label": "Triple-axis Tourbillon: Time of day",
+              "value": "0",
+              "options": [
+                {
+                  "id": "0",
+                  "label": "Local"
+                },
+                {
+                  "id": "1",
+                  "label": "Dawn"
+                },
+                {
+                  "id": "2",
+                  "label": "Day"
+                },
+                {
+                  "id": "3",
+                  "label": "Dusk"
+                },
+                {
+                  "id": "4",
+                  "label": "Night"
+                }
+              ]
+            },
+            {
+              "id": "triple-axis-tourbillon.sky",
+              "type": "choice",
+              "label": "Triple-axis Tourbillon: Sky",
+              "value": "0",
+              "options": [
+                {
+                  "id": "0",
+                  "label": "Stars"
+                },
+                {
+                  "id": "1",
+                  "label": "Follow Time of day"
+                },
+                {
+                  "id": "2",
+                  "label": "Plain"
+                }
+              ]
+            },
+            {
+              "id": "triple-axis-tourbillon.twinkle",
+              "type": "choice",
+              "label": "Triple-axis Tourbillon: Twinkle",
+              "value": "1",
+              "options": [
+                {
+                  "id": "0",
+                  "label": "Off"
+                },
+                {
+                  "id": "1",
+                  "label": "Real"
+                },
+                {
+                  "id": "2",
+                  "label": "Lively"
+                }
+              ]
+            },
+            {
+              "id": "triple-axis-tourbillon.shooting-stars",
+              "type": "boolean",
+              "label": "Triple-axis Tourbillon: Shooting stars",
+              "value": "true"
+            },
+            {
+              "id": "triple-axis-tourbillon.show-framerate",
+              "type": "boolean",
+              "label": "Triple-axis Tourbillon: Show framerate",
+              "value": "true"
+            },
+            {
+              "id": "triple-axis-tourbillon.mipmapping",
+              "type": "boolean",
+              "label": "Triple-axis Tourbillon: Mipmapping",
+              "value": "true"
+            }
+          ]
+        }
+      ],
+      "settings": [
+        {
+          "id": "clock",
+          "type": "choice",
+          "label": "Clock",
+          "value": "triple_axis_tourbillon_codex",
+          "options": [
+            {
+              "id": "random",
+              "label": "Random"
+            },
+            {
+              "id": "triple_axis_tourbillon",
+              "label": "Tourbillon Textured"
+            },
+            {
+              "id": "triple_axis_tourbillon_untextured",
+              "label": "Tourbillon Untextured"
+            },
+            {
+              "id": "triple_axis_tourbillon_codex",
+              "label": "Tourbillon Codex"
+            }
+          ],
+          "wire_id": "clock",
+          "owner": null,
+          "object_title": null
+        },
+        {
+          "id": "orientation",
+          "type": "choice",
+          "label": "Orientation",
+          "value": "landscape",
+          "options": [
+            {
+              "id": "landscape",
+              "label": "Landscape"
+            },
+            {
+              "id": "sensor-landscape",
+              "label": "Sensor landscape"
+            },
+            {
+              "id": "follow-device",
+              "label": "Follow device"
+            }
+          ],
+          "wire_id": "orientation",
+          "owner": null,
+          "object_title": null
+        },
+        {
+          "id": "change_after_minutes",
+          "type": "integer",
+          "label": "Change after (minutes)",
+          "minimum": "1",
+          "maximum": "60",
+          "value": "1",
+          "wire_id": "change_after_minutes",
+          "owner": null,
+          "object_title": null
+        },
+        {
+          "id": "triple-axis-tourbillon.camera-drift",
+          "type": "choice",
+          "label": "Triple-axis Tourbillon: Camera drift",
+          "value": "0",
+          "options": [
+            {
+              "id": "0",
+              "label": "Slow"
+            },
+            {
+              "id": "1",
+              "label": "Off"
+            }
+          ],
+          "wire_id": "triple-axis-tourbillon.camera-drift",
+          "owner": null,
+          "object_title": null
+        },
+        {
+          "id": "triple-axis-tourbillon.time-of-day",
+          "type": "choice",
+          "label": "Triple-axis Tourbillon: Time of day",
+          "value": "0",
+          "options": [
+            {
+              "id": "0",
+              "label": "Local"
+            },
+            {
+              "id": "1",
+              "label": "Dawn"
+            },
+            {
+              "id": "2",
+              "label": "Day"
+            },
+            {
+              "id": "3",
+              "label": "Dusk"
+            },
+            {
+              "id": "4",
+              "label": "Night"
+            }
+          ],
+          "wire_id": "triple-axis-tourbillon.time-of-day",
+          "owner": null,
+          "object_title": null
+        },
+        {
+          "id": "triple-axis-tourbillon.sky",
+          "type": "choice",
+          "label": "Triple-axis Tourbillon: Sky",
+          "value": "0",
+          "options": [
+            {
+              "id": "0",
+              "label": "Stars"
+            },
+            {
+              "id": "1",
+              "label": "Follow Time of day"
+            },
+            {
+              "id": "2",
+              "label": "Plain"
+            }
+          ],
+          "wire_id": "triple-axis-tourbillon.sky",
+          "owner": null,
+          "object_title": null
+        },
+        {
+          "id": "triple-axis-tourbillon.twinkle",
+          "type": "choice",
+          "label": "Triple-axis Tourbillon: Twinkle",
+          "value": "1",
+          "options": [
+            {
+              "id": "0",
+              "label": "Off"
+            },
+            {
+              "id": "1",
+              "label": "Real"
+            },
+            {
+              "id": "2",
+              "label": "Lively"
+            }
+          ],
+          "wire_id": "triple-axis-tourbillon.twinkle",
+          "owner": null,
+          "object_title": null
+        },
+        {
+          "id": "triple-axis-tourbillon.shooting-stars",
+          "type": "boolean",
+          "label": "Triple-axis Tourbillon: Shooting stars",
+          "value": "true",
+          "wire_id": "triple-axis-tourbillon.shooting-stars",
+          "owner": null,
+          "object_title": null
+        },
+        {
+          "id": "triple-axis-tourbillon.show-framerate",
+          "type": "boolean",
+          "label": "Triple-axis Tourbillon: Show framerate",
+          "value": "true",
+          "wire_id": "triple-axis-tourbillon.show-framerate",
+          "owner": null,
+          "object_title": null
+        },
+        {
+          "id": "triple-axis-tourbillon.mipmapping",
+          "type": "boolean",
+          "label": "Triple-axis Tourbillon: Mipmapping",
+          "value": "true",
+          "wire_id": "triple-axis-tourbillon.mipmapping",
+          "owner": null,
+          "object_title": null
+        }
+      ]
+    },
+    "field_states": {
+      "selected_component": "set",
+      "enabled": "set",
+      "activate_on_sleep": "set",
+      "idle_timeout_ms": "set",
+      "sleep_timeout_ms": "set",
+      "stay_on_while_plugged_in": "set",
+      "running": "readable"
+    }
+  },
+  "job": "J-c4806c94833a",
+  "action": "show",
+  "display_mode": "live-app-preview",
+  "observed_component": "org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ScreensaverPreviewActivity",
+  "screenshot": "screensaver.png",
+  "screenshot_attempts": 1,
+  "screenshot_black": false
+}

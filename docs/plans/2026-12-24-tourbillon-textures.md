@@ -139,6 +139,9 @@ Slots, holes and the gaps between spokes are **holes in the texture** (alpha 0, 
 
     Pending: yours.
 
+    Still up on cast1 after the computer’s reboot at 00:40 on 2026‑12‑25, at 30.5 fps in the
+    [captured frame](../diagnostics/chromecast-capture-J-968752fefb31/screenshot.png); the saved clock choice was the Codex set.
+
 **Not verified:** the look in motion (cut-out edges can shimmer when small, because cut-out textures have no mipmaps); OpenGL ES.
 
 ### Checklist

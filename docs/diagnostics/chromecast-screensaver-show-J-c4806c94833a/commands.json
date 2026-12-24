@@ -1,0 +1,228 @@
+[
+  {
+    "args": [
+      "shell",
+      "dumpsys activity activities"
+    ],
+    "start": 1798131990.464692,
+    "end": 1798131990.91361,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "cmd package query-services --brief --components -a android.service.dreams.DreamService"
+    ],
+    "start": 1798131990.932171,
+    "end": 1798131991.2642968,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "settings get secure screensaver_components"
+    ],
+    "start": 1798131991.2746563,
+    "end": 1798131991.6894782,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "settings get secure screensaver_enabled"
+    ],
+    "start": 1798131991.6952405,
+    "end": 1798131992.1008084,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "settings get secure screensaver_activate_on_sleep"
+    ],
+    "start": 1798131992.118239,
+    "end": 1798131992.533593,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "settings get system screen_off_timeout"
+    ],
+    "start": 1798131992.5411134,
+    "end": 1798131992.978837,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "settings get secure sleep_timeout"
+    ],
+    "start": 1798131992.990422,
+    "end": 1798131993.340242,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "settings get global stay_on_while_plugged_in"
+    ],
+    "start": 1798131993.351378,
+    "end": 1798131993.7725153,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys dreams"
+    ],
+    "start": 1798131993.779574,
+    "end": 1798131994.1522067,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys activity activities"
+    ],
+    "start": 1798131994.164661,
+    "end": 1798131994.805137,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "content call --uri content://org.worldfoundry.game.clocks.settings --method getCapabilities"
+    ],
+    "start": 1798131994.8138437,
+    "end": 1798131996.84764,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "input keyevent KEYCODE_WAKEUP"
+    ],
+    "start": 1798131996.9039388,
+    "end": 1798131997.266978,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys activity activities"
+    ],
+    "start": 1798131997.427098,
+    "end": 1798131997.8682184,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "am start -S -W -n org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ScreensaverPreviewActivity"
+    ],
+    "start": 1798131997.876965,
+    "end": 1798131998.9480278,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys activity activities"
+    ],
+    "start": 1798131998.9563522,
+    "end": 1798131999.3468423,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "exec-out",
+      "screencap",
+      "-p"
+    ],
+    "start": 1798131999.3551247,
+    "end": 1798132003.2681684,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "settings get secure screensaver_components"
+    ],
+    "start": 1798132003.9578621,
+    "end": 1798132004.2213736,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "settings get secure screensaver_enabled"
+    ],
+    "start": 1798132004.2299976,
+    "end": 1798132004.5506468,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "settings get secure screensaver_activate_on_sleep"
+    ],
+    "start": 1798132004.5574331,
+    "end": 1798132004.8096526,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "settings get system screen_off_timeout"
+    ],
+    "start": 1798132004.8191137,
+    "end": 1798132005.2246678,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "settings get secure sleep_timeout"
+    ],
+    "start": 1798132005.2404127,
+    "end": 1798132005.64161,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "settings get global stay_on_while_plugged_in"
+    ],
+    "start": 1798132005.6477618,
+    "end": 1798132006.033032,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys dreams"
+    ],
+    "start": 1798132006.0422156,
+    "end": 1798132006.4492009,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys activity activities"
+    ],
+    "start": 1798132006.4612744,
+    "end": 1798132006.959959,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "content call --uri content://org.worldfoundry.game.clocks.settings --method getCapabilities"
+    ],
+    "start": 1798132006.97239,
+    "end": 1798132009.6911347,
+    "returncode": 0
+  }
+]
