@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/608040b81) | Test six Færy Garden bank sections on cast1 and keep the split off |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/308290ede) | Test split Færy Garden riverbanks against the full moving cast1 lap |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/01ede6d44) | Filter secondary lights per static draw and validate both orders on cast1 |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/61fb4c303) | Specialize interpolated GL lighting for Færy Garden |
@@ -9,6 +10,11 @@
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/13be91177) | Reduce Færy Garden density and profile Cottage Walk by day and night |
 
 <!--history-meta v1
+608040b81	author	Will Norris
+608040b81	added	31
+608040b81	deleted	4
+608040b81	files	1
+608040b81	body	Join the inner and outer strips in each reach. Preserve both measured layouts in the diagnostics and document the unchanged five-second minimum and more frequent long gaps.
 308290ede	author	Will Norris
 308290ede	added	32
 308290ede	deleted	2

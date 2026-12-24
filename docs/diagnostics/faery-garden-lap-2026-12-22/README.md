@@ -250,6 +250,42 @@ python3 "$D/receivers.py" "$WORK/images" "$WORK/receivers"
 
 [The trace](coverage.c) reads twelve indexed local positions on static draws with four or more fixtures and passing samples. [The matcher](receivers.py) compares these positions at GL float precision with each exported model. A unique match identifies the model. The three sky variants share geometry, so they count together. The Garden model has separate water and bank draws. The water vertices lie at zero height. Ambiguous batches remain unresolved. The trace includes five settling frames before each jump and checks coverage, fixture histograms and image digests against the uninterrupted replay at all 25 scored positions. Use [these counts](fixture-receivers.json) only for locating candidate surfaces. Readbacks stall the desktop GPU.
 
+### Split old oak
+
+[Cast1 frame rates](oak.svg) · [Bounds](oak-bounds.svg) · [RGB comparison](oak-images.json) · [Changed pixels](oak-pixels.json) · [Draw counts](oak-counts.json) · [Whole oak](oak-whole-receivers.json) · [Split oak](oak-receivers.json)
+
+The original and split oak use the same baked atlas. Build the level and a profiling Clocks APK with the current Færy Garden settings schema. Both entries enable per-draw filtering, unreachable-light rejection and the interpolated shader. Both leave the riverbanks whole. Each night marker ends in the hour, number of lit cottages, oak switch and light filter switch. Use the same [profile loop](#skip-unreachable-lights) for each entry with the frozen `$WORK/pair/pacing.apk`, split first. For a new test record the new hashes under **oak** in [builds.json](builds.json).
+
+```sh
+D=docs/diagnostics/faery-garden-lap-2026-12-22
+python3 "$D/oak_bounds.py"
+python3 "$D/prepare.py" "$WORK/pair" "$BASE" --night --oak
+OAK=1 bash "$D/check_visibility.sh" "$WORK/pair" engine/wf_game "$WORK/images"
+```
+
+The strict image check writes the digest and differing seconds before failing on any RGB change. The measured split fails this check. To investigate, run the following commands individually. The fixture check also reports failure after writing the counts when images differ. Keep these failures visible. Never use the readback runs for timing.
+
+```sh
+python3 "$D/check_fixtures.py" "$WORK/images" --oak
+python3 "$D/compare_pixels.py" "$WORK/images" engine/wf_game "$WORK/pixels"
+OAK=1 bash "$D/receivers.sh" "$WORK/images" engine/wf_game "$WORK/receivers"
+OAK=1 python3 "$D/receivers.py" "$WORK/images" "$WORK/receivers" --whole
+OAK=1 python3 "$D/receivers.py" "$WORK/images" "$WORK/receivers"
+```
+
+[Pixel comparison](compare_pixels.py) replays the differing seconds with a short lead-in. It asks the desktop probe to save the 1920 × 1080 RGB readbacks in the scratch directory, keyed by SHA-256. It verifies each against its original full-lap hash before measuring differences. Pixel bounds use an inclusive upper-left origin in the presented image. The maximum channel difference is measured in 8-bit steps. The section trace covers stationary meshes using the local-light shader during the moving lap. Unresolved draws stay unassigned.
+
+The **oak** pair uses branches, roots, then trunk and door in export order. The **oak-first** pair exported the same groups in the opposite order. Both the mesh order and which setting ran first differ between the pairs. Compare against the whole-oak control within each APK.
+
+```sh
+task chromecast:evidence JOB=J-7b8e729a5806 OUT="$WORK/oak-on/run-pacing"
+task chromecast:evidence JOB=J-671d5e160d10 OUT="$WORK/oak-off/run-pacing"
+task chromecast:evidence JOB=J-e6a00ec44d5e OUT="$WORK/oak-first-off/run-pacing"
+task chromecast:evidence JOB=J-2569cc4ed3b2 OUT="$WORK/oak-first-on/run-pacing"
+python3 "$D/analyze.py" "$WORK" --repeat oak-on oak-off oak-first-off oak-first-on
+python3 "$D/chart.py"
+```
+
 ### Split riverbanks
 
 [Plan and measurements](../../plans/2026-12-24-faery-garden-riverbanks.md)

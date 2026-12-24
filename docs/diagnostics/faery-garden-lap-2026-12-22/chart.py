@@ -436,6 +436,8 @@ six = setting_pair("six", "Whole", "Six")
 for pair, filename, title, description in [
     (fixtures, "fixtures.svg", "Night walk · cast1 · per-draw light selection",
      "The same moving night lap with light filtering off and on. Shading marks the five matched stretches."),
+    (setting_pair("oak", "Whole", "Split"), "oak.svg", "Night walk · cast1 · old oak",
+     "One oak mesh versus separate trunk, roots and branches. Shading marks the five matched stretches."),
     (six, "six.svg", "Night walk · cast1 · six bank sections",
      "Whole and six-section banks with per-draw filtering on. Shading marks the five matched stretches."),
     (banks, "banks.svg", "Night walk · cast1 · riverbanks",

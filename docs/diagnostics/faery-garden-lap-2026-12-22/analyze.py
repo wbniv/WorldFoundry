@@ -41,7 +41,11 @@ def bank_models(work):
     return {name.lower() for name in names}
 
 
-def bank_output(work, kind):
+def section_output(work, kind, oak):
+    if oak:
+        level = (work / "level/faery_garden.lev").read_text()
+        assert all(f'"{name}"' in level for name in ("OakTrunk", "OakRoots", "OakBranches"))
+        return OUT / f"oak-{kind}.json"
     prefix = "six" if len(bank_models(work)) == 6 else "bank"
     return OUT / f"{prefix}-{kind}.json"
 
@@ -234,6 +238,10 @@ def summarize_windows(windows):
 
 # Replacement builds and repeat runs share the original scoring rules.
 SHADERS = {
+    "oak-first-off": ("oak-first", "off"),
+    "oak-first-on": ("oak-first", "on"),
+    "oak-off": ("oak", "off"),
+    "oak-on": ("oak", "on"),
     "six-off": ("six", "off"),
     "six-on": ("six", "on"),
     "banks-off": ("banks", "off"),
@@ -323,10 +331,11 @@ def analyze(
     )
     assert f"Scene lighting {scene}, 3 levels" in log
     timer_trial = replay in ("timer-render", "fixtures-off-render", "fixtures-on-render")
+    section_trial = name in ("banks", "six", "oak", "oak-first")
     specialized_trial = False
     if replay in SHADERS:
         links = re.findall(r"lighting: interpolated variant=(\d+) linked=(\d+)", log)
-        specialized_trial = visibility == "on" or name in ("fixtures", "fixtures-render", "banks", "six")
+        specialized_trial = visibility == "on" or section_trial or name in ("fixtures", "fixtures-render")
         expected = {(str(i), "1") for i in range(6, 10)} if specialized_trial else set()
         # Newer builds print successful links only under --pacing-profile.
         # The lap markers still verify the live setting under comparison.
@@ -347,7 +356,7 @@ def analyze(
     if replay:
         name = "repeat-" + replay
     markers = check_camera(log, night, variant)
-    if replay in ("banks-off", "banks-on", "six-off", "six-on"):
+    if section_trial:
         assert all(log[pos:].split("\n", 1)[0].split()[-1] == "1" for pos, *_ in markers)
     frames = [
         (m.start(), *[list(map(int, q.split(","))) for q in m.groups()])

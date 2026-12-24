@@ -19,7 +19,7 @@ import lightmaps  # noqa: E402
 import timeline as tl  # noqa: E402
 import director  # noqa: E402
 import planting  # noqa: E402
-from scene import add_bank_sections, build  # noqa: E402
+from scene import add_alternate_layouts, build  # noqa: E402
 import sky_dome  # noqa: E402
 from materials import PALETTE, TILES  # noqa: E402
 import wf_blender  # noqa: E402
@@ -222,7 +222,7 @@ materials["water"] = water
 scene = build(beds)
 shared = {}
 charts = lightmaps.verified(scene)
-add_bank_sections(scene, charts)
+add_alternate_layouts(scene, charts)
 for name, (m, at, cell) in scene.models.items():
     if id(m) in shared:
         mesh = shared[id(m)]
@@ -293,7 +293,7 @@ for name, (m, at, cell) in scene.models.items():
             mesh.materials.append(materials[key])
         poly.material_index = slots[key]
     obj = actor(name, "platform", at, mesh, **{"Visibility Mailbox": cell})
-    if cell == L.SPLIT_BANKS:
+    if cell in (L.SPLIT_BANKS, L.SPLIT_OAK):
         # Blender previews the default layout without coincident surfaces.
         obj.hide_render = True
         obj.hide_set(True)

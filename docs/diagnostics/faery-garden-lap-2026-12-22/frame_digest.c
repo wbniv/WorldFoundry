@@ -80,6 +80,18 @@ void glBlitFramebuffer(GLint x0, GLint y0, GLint x1, GLint y1,
         glReadPixels(0, 0, 1920, 1080, GL_RGB, GL_UNSIGNED_BYTE, rgb);
         if (glGetError() != GL_NO_ERROR) abort();
         SHA256(rgb, sizeof rgb, digest);
+        // Optional diagnostic replay. Key each readback by the original
+        // digest so a short replay must reproduce the exact sampled view.
+        const char *dir = getenv("WF_CAPTURE_RGB_DIR");
+        if (dir && *dir) {
+            char hash[SHA256_DIGEST_LENGTH * 2 + 1], path[4096];
+            for (int i = 0; i < SHA256_DIGEST_LENGTH; ++i)
+                sprintf(hash + 2*i, "%02x", digest[i]);
+            int n = snprintf(path, sizeof path, "%s/%s.rgb", dir, hash);
+            if (n < 0 || (size_t)n >= sizeof path) abort();
+            FILE *file = fopen(path, "wb");
+            if (!file || fwrite(rgb, sizeof rgb, 1, file) != 1 || fclose(file)) abort();
+        }
         fprintf(stderr, "IMAGE ");
         for (int i = 0; i < SHA256_DIGEST_LENGTH; i++) fprintf(stderr, "%02x", digest[i]);
         fprintf(stderr, " %u %u\n", draws, indices);

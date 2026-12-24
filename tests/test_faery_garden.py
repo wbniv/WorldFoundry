@@ -42,7 +42,7 @@ def check_director(tmp_path, monkeypatch):
         setting = settings[key]
         assert setting["group"] == "Rendering" and setting["type"] == "boolean"
         assert setting["value"] == "true" and not setting["readonly"]
-    for key in ("Filter lights per draw", "Split riverbanks"):
+    for key in ("Filter lights per draw", "Split riverbanks", "Split old oak"):
         setting = settings[key]
         assert setting["group"] == "Rendering" and setting["type"] == "boolean"
         assert setting["value"] == "false" and not setting["readonly"]
@@ -154,11 +154,14 @@ def check_director(tmp_path, monkeypatch):
         for i, pos in enumerate(fixtures):
             move_porch(i, pos)
 
-        for split in (0, 1, 0):
-            set_field("Split riverbanks", split)
+        for banks, oak in ((0, 0), (0, 1), (1, 1), (1, 0), (0, 0)):
+            set_field("Split riverbanks", banks)
+            set_field("Split old oak", oak)
             sample(22, 8, 6)
-            assert cell(layout.SPLIT_BANKS) == split
-            assert cell(layout.WHOLE_BANKS) == 1 - split
+            assert cell(layout.SPLIT_BANKS) == banks
+            assert cell(layout.WHOLE_BANKS) == 1 - banks
+            assert cell(layout.SPLIT_OAK) == oak
+            assert cell(layout.WHOLE_OAK) == 1 - oak
 
         for hour, minute, second in [
             (9, 59, 59),
@@ -537,7 +540,7 @@ def test_garden_uv2_atlas():
             lightmaps.verified(garden)
 
 
-def test_split_riverbanks_preserve_baked_triangles():
+def test_split_models_preserve_baked_triangles():
     with patch.dict(sys.modules), patch.object(sys, "path", list(sys.path)):
         scene, lightmaps, materials = level_modules.load(
             "faery_garden", "scene", "lightmaps", "materials"
@@ -545,9 +548,7 @@ def test_split_riverbanks_preserve_baked_triangles():
         sys.modules["materials"] = materials
         garden = scene.build()
         atlas = lightmaps.verified(garden)
-        original, origin, cell = garden.models["Garden"]
-        assert cell == scene.L.WHOLE_BANKS
-        scene.add_bank_sections(garden, atlas)
+        scene.add_alternate_layouts(garden, atlas)
         expected = {
             f"Bank{side}{reach}": rows * 22  # slope and ten ground strips
             for side in ("West", "East")
@@ -555,17 +556,32 @@ def test_split_riverbanks_preserve_baked_triangles():
         }
         expected["RiverSurface"] = 16
         assert {k: len(v) for k, v in garden.bank_faces.items()} == expected
-        seen = []
-        for name, source in garden.bank_faces.items():
-            mesh, position, cell = garden.models[name]
-            assert position == origin and cell == scene.L.SPLIT_BANKS
-            assert len(mesh.faces) == len(source) > 0
-            for i, j in enumerate(source):
-                seen.append(j)
-                key = "pond" if name == "RiverSurface" else "moss"
-                assert mesh.colors[i] == original.colors[j] == key
-                assert atlas[name].get(i) == atlas["Garden"].get(j)
-                for a, b in zip(mesh.faces[i], original.faces[j], strict=True):
-                    assert mesh.vertices[a] == original.vertices[b]
-                    assert mesh.uvs[a] == original.uvs[b]
-        assert sorted(seen) == list(range(len(original.faces)))
+        # Keep the measured section order for the diagnostic replay.
+        first = list(garden.models).index("OldOak") + 1
+        assert list(garden.models)[first:first + 3] == [
+            "OakBranches", "OakRoots", "OakTrunk"
+        ]
+        assert {k: len(v) for k, v in garden.oak_faces.items()} == {
+            "OakBranches": 468, "OakRoots": 320, "OakTrunk": 163
+        }
+        for source, sections, whole, split in (
+            ("Garden", garden.bank_faces, scene.L.WHOLE_BANKS, scene.L.SPLIT_BANKS),
+            ("OldOak", garden.oak_faces, scene.L.WHOLE_OAK, scene.L.SPLIT_OAK),
+        ):
+            original, origin, cell = garden.models[source]
+            assert cell == whole
+            seen = []
+            for name, faces in sections.items():
+                mesh, position, cell = garden.models[name]
+                assert position == origin and cell == split
+                assert len(mesh.faces) == len(faces) > 0
+                for i, j in enumerate(faces):
+                    seen.append(j)
+                    if source == "Garden":
+                        assert mesh.colors[i] == ("pond" if name == "RiverSurface" else "moss")
+                    assert mesh.colors[i] == original.colors[j]
+                    assert atlas[name].get(i) == atlas[source].get(j)
+                    for a, b in zip(mesh.faces[i], original.faces[j], strict=True):
+                        assert mesh.vertices[a] == original.vertices[b]
+                        assert mesh.uvs[a] == original.uvs[b]
+            assert sorted(seen) == list(range(len(original.faces)))

@@ -2,6 +2,8 @@
 
 22–24 December 2026 · Chromecast HD · 800 × 450 scene · 1920 × 1080 output
 
+**Old oak.** The [three-section oak](#old-oak) averaged **24.06 FPS** against **24.13 FPS** for the whole oak. All four laps bottomed out at **19.8 FPS** over five seconds. Both split layouts produced more long gaps and changed some pixels. Keep **Split old oak** off.
+
 **Riverbank tests.** The [six-section layout](../plans/2026-12-24-faery-garden-riverbanks.html) averaged **24.38 FPS** against **24.08 FPS** for its control. Both this test and the earlier twelve-section pair held a low of 19.8 FPS over five seconds. Both produced more long gaps. Splitting stays off by default.
 
 **Per-draw lighting.** The [per-draw light filter](../plans/2026-12-24-faery-garden-light-filter-validation.html) improved the full lap in both orders, by **1.57 and 0.85 FPS**. At 255 seconds it added about three FPS each time. At 170 seconds all four laps ran at 20 FPS. The slowest 15 seconds stayed at **19.93 FPS**. Filtering therefore remains off by default. See the [lighting controls](../howto/lighting.md#choose-which-lights-a-draw-needs).
@@ -572,6 +574,70 @@ The TV recorder captured only **4.76–5.07 frames per second**. Matching the ca
 ### Deployment check
 
 Job J‑c9ce4e609b28 verified the [release APK](../diagnostics/faery-garden-lap-2026-12-22/builds.json) on cast1, launched Færy Garden in the ordinary 25-level menu package, and recorded moving textured fairies with an 800 × 450 scene on a 1920 × 1080 surface. The check used normal game time. Another Clocks profile started later on the shared device. This record verifies deployment at the time of the job.
+
+<a id="old-oak"></a>
+
+## Old oak
+
+**Keep the whole oak.** All four cast1 laps reached the same five-second low of **19.8 FPS**. The first split gained 68 frames over 292 seconds. The current split lost 21. Neither improved the worst five seconds, and both produced more gaps lasting at least four refreshes.
+
+![Rolling five-second FPS, GPU cost and main-thread CPU cost over the moving nighttime lap with the whole oak and the branches-first split](../diagnostics/faery-garden-lap-2026-12-22/oak.svg)
+
+| Export order | Full lap FPS, whole → split | Lowest 5 s FPS | Lowest 15 s FPS | Gaps of four or more refreshes |
+|---|---:|---:|---:|---:|
+| Trunk first | 24.15 → 24.38 | 19.8 → 19.8 | 19.93 → 20.13 | 595 → 737 |
+| Branches first · current | 24.13 → 24.06 | 19.8 → 19.8 | 19.93 → 19.93 | 584 → 598 |
+
+Both trials followed the nighttime Cottage Walk from 22:05:16 to 22:10:08 at 800 × 450, presented at 1920 × 1080. We kept the FPS counter visible on cast1, five residents, seed 121, twelve lit cottages, ordinary spill, three bloom levels and whole banks. Both entries enabled **Skip unreachable lights**, **Filter lights per draw** and **Specialize vertex lighting**. Filtering is opt-in.
+
+- **Trunk first.** [Whole, J‑e6a00ec44d5e](../diagnostics/faery-garden-lap-2026-12-22/repeat-oak-first-off.json) ran before [split, J‑2569cc4ed3b2](../diagnostics/faery-garden-lap-2026-12-22/repeat-oak-first-on.json). The split exported trunk and door, roots, then branches. It changed [164 pixels in eight sampled views](../diagnostics/faery-garden-lap-2026-12-22/oak-first-order-pixels.json).
+- **Branches first.** The current export reverses the three sections. [Split, J‑7b8e729a5806](../diagnostics/faery-garden-lap-2026-12-22/repeat-oak-on.json) ran before [whole, J‑671d5e160d10](../diagnostics/faery-garden-lap-2026-12-22/repeat-oak-off.json). We excluded an interrupted control after cast1 disconnected. Another Clocks profile ran before the retry, which reinstalled the same frozen APK.
+
+Compare within each pair. Both section order and run order changed between pairs, so these runs cannot isolate the effect of either change alone.
+
+### Where the current split spent time
+
+| Moving interval | FPS, whole → split | GPU scanlines | Main-thread scanlines | Draws per frame |
+|---|---:|---:|---:|---:|
+| Full lap | 24.13 → 24.06 | 2,149 → 2,176 | 2,292 → 2,295 | 109.6 → 111.3 |
+| 120–125 s | 20.0 → 20.0 | 2,548 → 2,859 | 2,286 → 2,264 | 107.5 → 109.6 |
+| 170–175 s | 20.0 → 20.0 | 2,419 → 2,418 | 2,021 → 2,033 | 70.1 → 68.2 |
+| 215–220 s | 20.0 → 20.0 | 3,014 → 3,086 | 2,314 → 2,334 | 100.3 → 102.4 |
+| 225–230 s | 22.8 → 22.8 | 2,203 → 2,196 | 2,753 → 2,766 | 149.9 → 151.5 |
+| 255–260 s | 23.2 → 23.8 | 2,274 → 2,253 | 2,434 → 2,454 | 124.8 → 126.9 |
+
+All arrows run from whole to split. Timing uses normalized scanline equivalents at 60 Hz and 1,125 scanlines per refresh, independent of physical scanout. The 30 FPS budget is 2,250 scanlines each for the CPU and GPU. GPU and draw counts use the nearest complete engine windows. There were 6,788 and 6,772 valid GPU samples with no disjoint queries. Timers cover the whole frame.
+
+- **At 140–145 seconds** both layouts delivered 99 frames. Both also reached their lowest 15-second rate at 130–145 seconds.
+- **At 120 seconds** GPU cost rose by 311 scanlines. The first export saved 114 there. At 215 seconds GPU cost also changed direction between trials. Neither benefit repeated.
+- **At 255 seconds** both splits gained frames, but every measured main-thread frame still exceeded budget in the current pair, 115 of 115 and 118 of 118. The same was true at 225 seconds.
+- **Frame spikes** clustered just after the first bench. The longest presentation gap was 6,757 scanlines in both runs, at 106.5 and 108.1 seconds. The 99th percentile was 5,631 in both. Peak main-thread cost was 3,616 scanlines at 106.5 seconds and 3,609 at 109.1 seconds.
+
+### Why smaller bounds did so little
+
+The [whole-oak trace](../diagnostics/faery-garden-lap-2026-12-22/oak-whole-receivers.json) made the oak look promising. It accounted for 21.0% of passing static samples in the local-light shader at 120–125 seconds and 19.2% at 215–220 seconds. The [geometry check](../diagnostics/faery-garden-lap-2026-12-22/oak_bounds.py) puts 843 of 951 triangle boxes beyond the reach of all twelve porch lights. That includes all 468 branch triangles, 155 of 163 trunk and door triangles, and 220 of 320 root triangles.
+
+![Old oak geometry seen from the front with a single bounding box and with separate boxes around the branches, trunk and roots](../diagnostics/faery-garden-lap-2026-12-22/oak-bounds.svg)
+
+The renderer tests a conservative box in camera space for each draw. At 120–125 seconds the branches still carried three or four lights. Splitting also changed the order in which overlapping surfaces reached the depth test. More samples passed, offsetting the shorter lists.
+
+| Moving interval | Passing oak samples, whole → split | Lights per passing oak sample | Estimated light checks per view, all static draws | Change |
+|---|---:|---:|---:|---:|
+| 120–125 s | 783,576 → 1,282,783 | 6.00 → 3.82 | 4,296,109 → 4,336,195 | +0.9% |
+| 170–175 s | 0 → 0 | — | 3,650,374 → 3,650,374 | 0% |
+| 215–220 s | 654,841 → 822,459 | 4.19 → 3.45 | 2,439,428 → 2,458,041 | +0.8% |
+| 225–230 s | 188,634 → 187,702 | 4.00 → 2.46 | 4,052,067 → 3,993,360 | −1.4% |
+| 255–260 s | 495,621 → 509,974 | 5.00 → 2.63 | 3,301,838 → 3,074,273 | −6.9% |
+
+The [split-oak trace](../diagnostics/faery-garden-lap-2026-12-22/oak-receivers.json) totals samples across five desktop views per row. A sample can pass and then be covered. The [work estimate](../diagnostics/faery-garden-lap-2026-12-22/oak-counts.json) multiplies passing samples by the actual light count uploaded per draw. Across all 292 views it fell **2.5%**, from 3,253,345 to 3,171,392 per view. Only the cast1 timers measure GPU cost. The whole-oak counts agree with the earlier whole-bank control in every window.
+
+### Did the picture stay the same?
+
+**Five of 292 views changed.** The whole oak matched the [original filtered lap](../diagnostics/faery-garden-lap-2026-12-22/fixture-images.json). The [split replay](../diagnostics/faery-garden-lap-2026-12-22/oak-images.json) changed [97 output pixels](../diagnostics/faery-garden-lap-2026-12-22/oak-pixels.json) across seconds 26, 35, 110, 254 and 267. The largest difference in one channel was 21 of 255. Both strict image checks failed. These are desktop samples at one-second intervals. They cannot establish what happens between samples or on the TV.
+
+The desktop replay stopped early. After a warm-up tick, the two segments agreed on the camera, RGB, geometry counts and lighting counters for 34 overlapping whole views and 24 split views. We joined the segments within the matching overlap and verified the raw RGB hashes for every changed view. Each scored cast1 lap ran continuously.
+
+Both exports copy the same triangles, texture coordinates and baked lighting. The exporter sorts faces within each model, and rendering groups faces by material. Changing model boundaries can change which of two surfaces at the same depth wins. That fits the small differences and their sensitivity to section order. The [reproduction notes](../diagnostics/faery-garden-lap-2026-12-22/README.md#split-old-oak) include both [build identities](../diagnostics/faery-garden-lap-2026-12-22/builds.json) and the image check.
 
 ## Six sections · cast1 result
 

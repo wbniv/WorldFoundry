@@ -8,7 +8,7 @@ import sys
 
 from PIL import Image
 
-from analyze import OUT, START, END, bank_output, check_camera
+from analyze import OUT, START, END, section_output, check_camera
 
 
 def capture(work, mode):
@@ -40,15 +40,16 @@ work = Path(sys.argv[1])
 camera, off = capture(work, 0)
 repeat, on = capture(work, 1)
 assert camera == repeat
-banks = os.environ.get("BANKS") == "1"
-if banks:
+oak = os.environ.get("OAK") == "1"
+split = oak or os.environ.get("BANKS") == "1"
+if split:
     assert any(v["skip_draws"] for v in off)
 elif os.environ.get("FIXTURES") == "1":
     assert off == on, "fixture selection changed RGB, geometry or shader routing"
 else:
     assert not any(v["skip_draws"] for v in off)
 assert any(v["skip_draws"] for v in on)
-if not banks:
+if not split:
     assert all(a["indices"] == b["indices"] for a, b in zip(off, on, strict=True))
 out = dict(
     seconds=len(on),
@@ -72,12 +73,12 @@ for label, frames in (("off", off), ("on", on)):
         sum(out[label]["skip_draws"]),
         sum(out[label]["skip_indices"]),
     )
-dest = bank_output(work, "images") if banks else OUT / "visibility-images.json"
+dest = section_output(work, "images", oak) if split else OUT / "visibility-images.json"
 (Path(sys.argv[2]) if len(sys.argv) > 2 else dest).write_text(
     json.dumps(out, indent=1) + "\n"
 )
 print("Changed views", len(out["changed_seconds"]))
-if banks:
+if split:
     expected = json.loads((OUT / "fixture-images.json").read_text())["on"]["digest"]
-    assert out["off"]["digest"] == expected, "bank control differs from original night lap"
+    assert out["off"]["digest"] == expected, "control differs from original night lap"
     assert not out["changed_seconds"], out["changed_seconds"]

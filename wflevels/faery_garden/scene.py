@@ -60,6 +60,7 @@ class Scene:
     sites: dict = field(default_factory=lambda: {"Spray": []})
     poses: dict = field(default_factory=dict)
     bank_faces: dict = field(default_factory=dict)  # section -> original Garden face IDs
+    oak_faces: dict = field(default_factory=dict)  # section -> original OldOak face IDs
     models: dict = field(
         default_factory=dict
     )  # name -> (Mesh, origin, visibility mailbox)
@@ -448,29 +449,40 @@ def foliage(m, x, y, z, h, key="leaf"):
             m.poly([mid, edge, tip], key if v < 0 else "lime")
 
 
-def add_bank_sections(scene, charts):
-    """Export the alternate layout only after checking the original lightmap."""
-    bed, origin, _ = scene.models["Garden"]
-    parts = {}
-    for name, faces in scene.bank_faces.items():
+def add_sections(scene, charts, source, sections, mailbox):
+    """Copy a baked model into independently bounded sections in draw order."""
+    original, origin, _ = scene.models[source]
+    models = {}
+    for name, faces in sections.items():
         mesh = Mesh()
         indices = {}
         layer = {}
         for i in faces:
-            for j in bed.faces[i]:
+            for j in original.faces[i]:
                 if j not in indices:
                     indices[j] = len(mesh.vertices)
-                    mesh.vertices.append(bed.vertices[j])
-                    mesh.uvs.append(bed.uvs[j])
-            if i in charts["Garden"]:
-                layer[len(mesh.faces)] = charts["Garden"][i]
-            mesh.faces.append(tuple(indices[j] for j in bed.faces[i]))
-            mesh.colors.append(bed.colors[i])
+                    mesh.vertices.append(original.vertices[j])
+                    mesh.uvs.append(original.uvs[j])
+            if i in charts[source]:
+                layer[len(mesh.faces)] = charts[source][i]
+            mesh.faces.append(tuple(indices[j] for j in original.faces[i]))
+            mesh.colors.append(original.colors[i])
         # Recentring each mesh would round common edges differently.
-        parts[name] = (mesh, origin, L.SPLIT_BANKS)
+        models[name] = (mesh, origin, mailbox)
         charts[name] = layer
-    # Keep the water and banks ahead of the hills in both layouts.
-    scene.models = {"Garden": scene.models["Garden"], **parts, **scene.models}
+    # Only one layout is visible. Keep both at the source's draw position.
+    ordered = {}
+    for name, model in scene.models.items():
+        ordered[name] = model
+        if name == source:
+            ordered.update(models)
+    scene.models = ordered
+
+
+def add_alternate_layouts(scene, charts):
+    """Add the diagnostic copies only after verifying the original bake."""
+    add_sections(scene, charts, "Garden", scene.bank_faces, L.SPLIT_BANKS)
+    add_sections(scene, charts, "OldOak", scene.oak_faces, L.SPLIT_OAK)
 
 
 def bank(s, rng):
@@ -607,6 +619,7 @@ def oak(s, rng):
     x, y, z = L.DIAL
     prism(m, x, y + 5.9, 0.13, 5.68, 17.7, 18, "oak")
     door(m, x, y - 0.03, 0.45, 2.05)
+    roots = m.triangles()
     for j in range(10):
         a = j * tau / 10
         limb(
@@ -618,12 +631,20 @@ def oak(s, rng):
             "oak",
             9,
         )
+    branches = m.triangles()
     for i in range(9):
         a = i * 2.4
         elbow = (x + 8 * cos(a), y + 6 + 6 * sin(a), 16 + i * 0.61)
         limb(m, (x, y + 5, 13), elbow, 2.8, 1.1, "oak", 8)
         limb(m, elbow, (x + 16 * cos(a), elbow[1], elbow[2] + 3), 1.4, 0.5, "oak", 7)
-    s.add("OldOak", m)
+    # The section order affects which overlapping fragments win depth ties.
+    # Keep the measured order and compare the moving route after edits.
+    s.oak_faces = {
+        "OakBranches": range(branches, m.triangles()),
+        "OakRoots": range(roots, branches),
+        "OakTrunk": range(roots),
+    }
+    s.add("OldOak", m, L.WHOLE_OAK)
     for i in range(5):
         m = Mesh()
         for j in range(13):
