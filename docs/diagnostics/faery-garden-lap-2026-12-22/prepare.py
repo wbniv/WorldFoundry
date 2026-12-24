@@ -19,7 +19,15 @@ trial.add_argument(
     action="store_true",
     help="two night entries differing only in Skip unreachable lights",
 )
+trial.add_argument(
+    "--wings",
+    action="store_true",
+    help="Opaque and translucent wings plus a daytime recording entry",
+)
+parser.add_argument("--skip", action="store_true", help="Test wing opacity with light skipping enabled")
 args = parser.parse_args()
+if args.skip and not args.wings:
+    parser.error("--skip requires --wings")
 night = args.night
 work, apk = args.work.resolve(), args.apk.resolve()
 oas = Path("wfsource/source/oas").resolve()
@@ -32,6 +40,13 @@ if args.materials:
     from materials_probe import make_pair
 
     s, oas = make_pair(target, s)
+
+
+if args.wings:
+    from wing_probe import make_wings
+
+    assert night
+    s, oas = make_wings(target, s)
 
 
 def replace(before, after):
@@ -72,6 +87,8 @@ if args.materials:
         "dup 325 >= if 1 else 0 then dup 685 mc! 298 * - 286 + dup 683 mc!",
     )
     replace("1 sys 10 0 sys then ;", "1 sys 686 mc@ 1 sys 10 0 sys then ;")
+if args.wings:
+    replace("1 sys 10 0 sys then ;", "1 sys 686 mc@ 1 sys 10 0 sys then ;")
 if args.visibility:
     import json
 
@@ -96,10 +113,30 @@ assert '"Cottage Walk"' in s and "\"Show framerate\" } { 'DATA' 1l" in s
 run = subprocess.run
 manifest = work / "levels.manifest"
 entries = ["title WF Clocks", "prompt Choose a clock"]
-for name in ("fg_off", "fg_on") if args.visibility else ("fg_lap",):
+names = (
+    ("fg_off", "fg_on", "fg_demo")
+    if args.wings
+    else ("fg_off", "fg_on")
+    if args.visibility
+    else ("fg_lap",)
+)
+# Reproduce the earlier controls even after the shipped default changes.
+light_off = "\"Skip unreachable lights\" } { 'DATA' 0l } { 'STR' \"0\" }"
+light_on = light_off.replace("0l", "1l").replace('"0"', '"1"')
+if args.skip:
+    assert light_on in s
+elif (args.wings or args.visibility) and light_on in s:
+    replace(light_on, light_off)
+for name in names:
+    if name == "fg_demo":
+        replace("266 + dup 683 mc!", "16 mc-mod 404 + dup 683 mc!")
+        replace("22 mc-hr mc!", "9 mc-hr mc!")
     if name == "fg_on":
-        field = "\"Skip unreachable lights\" } { 'DATA' 0l } { 'STR' \"0\" }"
-        replace(field, field.replace("0l", "1l").replace('"0"', '"1"'))
+        setting = "Glass wings" if args.wings else "Skip unreachable lights"
+        replace(
+            light_off.replace("Skip unreachable lights", setting),
+            light_on.replace("Skip unreachable lights", setting),
+        )
     lev.write_text(s)
     run(
         ["bash", "wftools/wf_blender/build_level_binary.sh", "faery_garden"],
@@ -135,7 +172,7 @@ profiles = (
     ("frame",)
     if args.materials
     else ("pacing",)
-    if args.visibility
+    if args.visibility or args.wings
     else ("pacing", "render")
 )
 for profile in profiles:

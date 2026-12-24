@@ -304,3 +304,39 @@ band(
 svg.append("""<text x="22" y="550" font-size="14">Bench shots shaded · dashed target at 30 FPS · normalized at 60 Hz and 1,125 scanlines per refresh</text>
 </g></svg>""")
 (OUT / "visibility.svg").write_text("\n".join(svg) + "\n")
+
+
+# Keep each transparency trial visible so an outlier cannot hide in an average.
+def repeat_series(name, label, color):
+    return label, color, intervals(read(OUT / f"repeat-{name}.json"))
+
+
+svg = comparison_plot(
+    "Night walk · cast1 · rolling five-second FPS",
+    "Same old garden with two native libraries, then two tests of the textured wing material in opposite orders. Bench scenes shaded.",
+)
+ticks = [10, 15, 20, 25, 30, 35]
+band(
+    78,
+    "Original level · native library",
+    ticks,
+    [
+        repeat_series("old", "Earlier", "#a15309"),
+        repeat_series("cross", "Later", "#174b79"),
+    ],
+    30,
+)
+for y, label, suffix in [(237, "Translucent first", ""), (394, "Opaque first", "2")]:
+    band(
+        y,
+        label + " · light skipping off",
+        ticks,
+        [
+            repeat_series("solid" + suffix, "Opaque", "#a15309"),
+            repeat_series("glass" + suffix, "Translucent", "#174b79"),
+        ],
+        30,
+    )
+svg.append("""<text x="22" y="550" font-size="14">Bench shots shaded · dashed target at 30 FPS · paired runs follow the same 292-second route</text>
+</g></svg>""")
+(OUT / "repeat.svg").write_text("\n".join(svg) + "\n")

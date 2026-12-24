@@ -86,6 +86,29 @@ The scorer checks the selected level, APK identity, resolution, camera, hour, tw
 
 The [desktop check](check_visibility.sh) advances the clock one second per frame with the FPS counter hidden. It hashes each full 1920 × 1080 RGB output before desktop scaling and cross-checks a captured PNG per mode. The GL probe tracks programs compiled with `WF_SKIP_LOCAL` and counts indexed triangle draws and indices using them. [Per-view counts and image comparisons](visibility-images.json) measure coverage by geometry. Pixel coverage and GPU cost can differ.
 
+## Replays and wing opacity on 23 December
+
+These jobs target cast1 and replace `org.worldfoundry.game.clocks` temporarily. Use the original APKs for the reverse pair and earlier control. The [build record](builds.json) identifies each frozen APK, its level bundle and its two native libraries. Cast1 uses ARMv7. The diagnostic APKs keep the base ARM64 library, so use them only on cast1.
+
+- `reverse-on` and `reverse-off` use `visibility-pacing` in reverse order with the original intent extras. `old` uses `night-pacing` with `fg_lap`.
+- `cross` and `cross-render` use the original night pacing and render APKs with just the ARMv7 library replaced by the one in `visibility-pacing`. The signing step also regenerates package signatures. `retry-render` repeats the exact render APK. `pre` substitutes a Release ARMv7 library built from the unmodified source at `d1d00857a` with the same CMake arguments as [build_visibility.sh](build_visibility.sh).
+- The wing comparison uses the textured garden from `fb38df6c6`. Run [prepare.py](prepare.py) with `--night --wings` and the frozen `visibility-pacing` base APK. The [scratch switch](wing_probe.py) places the wing membrane first in the material table because mailbox 3051 controls slot zero. Both slots reference the same texture. It swaps the face assignments and opacity values together, leaving 48 membrane triangles per resident. The director writes the selected opacity when the live setting changes. The logged value is the selected setting. The mailbox itself is write-only.
+- Launch `fg_on`, `fg_off`, `fg_off`, `fg_on` in that order for `glass`, `solid`, `solid2`, `glass2`. The switch selects 56% or 100% opacity. Light skipping is off throughout. Repeat with `--skip` on the revised default for `lit-solid` and `lit-glass` in that order. The comparison entries stay identical within each APK except for the initial live setting. The separate `fg_demo` recording entry loops seconds 404–420 of the morning hour to catch the bench even when recording starts late. The original wing APK used a continuous demo starting at 396. Only the recording entry changed between `wings` and `close`.
+- `combined` uses `--night --visibility` on the textured level with the original material order. Launch `fg_on`. The optional fourth argument to `check_visibility.sh` selects a separate desktop result file, [combined-images.json](combined-images.json).
+
+For the library substitutions use the following command with the corresponding base, stripped library and destination.
+
+```sh
+python3 scripts/swap-apk-assets.py --apk "$BASE" --file "lib/armeabi-v7a/libwf_dream.so=$ARM" --out "$APK"
+```
+
+Use the same 15-second warm-up, 355-second measurement and 292-second scoring interval as above. Retrieve each profile under `$WORK/<tag>/run-pacing`, using `run-render` for the two detailed render runs. Each [scored JSON](analyze.py) includes the coordinator job ID. Use the recorded hashes to replay the evidence. For a new build record its own hashes first.
+
+```sh
+python3 "$D/analyze.py" "$WORK" --repeat
+python3 "$D/chart.py"
+```
+
 ## Verify the export on desktop GL
 
 Run the following checks from the repository root using the same scratch models as the paired device test. The checker uses the desktop GL engine, a C compiler, Mesa, OpenSSL and Pillow. The diagnostic clock advances one garden second per rendered frame. The checker exercises Compare in one process and verifies the switch from second 610 in Original to 313 in Grouped. The comparison omits the FPS overlay only for pixel checks. Keep FPS on for all performance runs.

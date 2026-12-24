@@ -1,9 +1,14 @@
 | Date | Change |
 |------|--------|
+| [2026-12-23](https://github.com/wbniv/WorldFoundry/commit/2dfe51d55) | Record the Færy Garden night lighting and visibility experiment |
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/0d76f383c) | Document cast1 night GPU costs and the paired Færy Garden material trial |
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/13be91177) | Reduce Færy Garden density and profile Cottage Walk by day and night |
 
 <!--history-meta v1
+2dfe51d55	author	Will Norris
+2dfe51d55	added	31
+2dfe51d55	deleted	2
+2dfe51d55	files	1
 0d76f383c	author	Will Norris
 0d76f383c	added	65
 0d76f383c	deleted	8

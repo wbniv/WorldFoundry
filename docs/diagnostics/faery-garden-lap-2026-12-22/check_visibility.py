@@ -64,5 +64,7 @@ for label, frames in (("off", off), ("on", on)):
         sum(out[label]["skip_draws"]),
         sum(out[label]["skip_indices"]),
     )
-(OUT / "visibility-images.json").write_text(json.dumps(out, indent=1) + "\n")
+(Path(sys.argv[2]) if len(sys.argv) > 2 else OUT / "visibility-images.json").write_text(
+    json.dumps(out, indent=1) + "\n"
+)
 print("Changed views", len(out["changed_seconds"]))

@@ -32,4 +32,5 @@ for mode in 0 1; do
     --no-fps '--property=FaerySettings.Show framerate=0' "--property=FaerySettings.Skip unreachable lights=$mode" \
     >"$out/$mode.log" 2>&1
 done
-python3 "$dir/check_visibility.py" "$out"
+cd "$OLDPWD"
+python3 "$dir/check_visibility.py" "$out" "${@:4}"

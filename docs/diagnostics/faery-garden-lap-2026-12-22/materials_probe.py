@@ -37,13 +37,8 @@ def regroup(data):
     return out
 
 
-def make_pair(target, level):
-    """Give each cottage two adjacent, mutually exclusive copies in the test level."""
+def experiment_schema(target, field):
     root = Path.cwd()
-    sys.path.insert(0, str((root / "wflevels/faery_garden").resolve()))
-    import director
-    import layout
-
     oas = target.parent / "oas"
     shutil.copytree(root / "wfsource/source/oas", oas, dirs_exist_ok=True)
     schema = oas / "faerysettings.oas"
@@ -51,8 +46,8 @@ def make_pair(target, level):
     schema.write_text(
         schema.read_text().replace(
             marker,
-            """    PROPERTY_SHEET_HEADER(Experiment,0)
-    TYPEENTRYINT32(Group cottages,,0,2,2,"Original|Grouped|Compare",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Compare opaque material order")
+            f"""    PROPERTY_SHEET_HEADER(Experiment,0)
+    {field}
     PROPERTY_SHEET_FOOTER
 """
             + marker,
@@ -81,6 +76,20 @@ def make_pair(target, level):
     )
     fields = {f["key"]: f["index"] for f in catalog["fields"] if f["width"]}
     original = json.loads((target / "actor-map.json").read_text())["indices"]
+    return oas, fields, original
+
+
+def make_pair(target, level):
+    """Give each cottage two adjacent, mutually exclusive copies in the test level."""
+    root = Path.cwd()
+    sys.path.insert(0, str((root / "wflevels/faery_garden").resolve()))
+    import director
+    import layout
+
+    oas, fields, original = experiment_schema(
+        target,
+        'TYPEENTRYINT32(Group cottages,,0,2,2,"Original|Grouped|Compare",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Compare opaque material order")',
+    )
     marker = "\t{ 'OBJ'\n"
     head, *actors = level.split(marker)
     ordered = {}

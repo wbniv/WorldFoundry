@@ -2,7 +2,7 @@
 
 22–23 December 2026 · Chromecast HD · 800 × 450 scene · 1920 × 1080 output
 
-**23 December update.** [Skipping unreachable lights](../diagnostics/faery-garden-lap-2026-12-22/visibility.svg) improved the worst five seconds from **15.2 to 18.2 FPS** on a newer build. The gap to the earlier result is still unexplained.
+**23 December update.** The default textured garden reached **15.2 FPS at worst and 22.11 FPS overall** at night. In a separate matched pair with light skipping enabled, switching from opaque to translucent wings cost one frame across the slowest five seconds. The [native library comparison](../diagnostics/faery-garden-lap-2026-12-22/repeat.svg) traced the earlier slowdown to the shader merge interval.
 
 **On 22 December, the slowest five seconds in the revised garden ran at 20.2 FPS at night and 24.8 FPS by day.** At night the largest delay came during the second bench shot. Most of the extra elapsed time there occurred inside the display-buffer swap. GPU timings for scene rendering and bloom both peaked in that shot. Five seconds after the shot, every measured frame exceeded the main-thread CPU budget. Grouping cottage materials reduced draw calls by 14.8% on cast1. The slowest five seconds went from 20.2 to 20.0 FPS, so we kept the original materials in their authored order.
 
@@ -283,7 +283,58 @@ At 217–222 seconds, time off CPU inside EGL swap fell from 1,266 to 760 scanli
 
 **What the switch changes.** A mesh outside the reach of every local light can use a shader that omits local lighting. Cottage spill, lit windows and three levels of bloom stayed active. On desktop GL, all [292 sampled RGB images](../diagnostics/faery-garden-lap-2026-12-22/visibility-images.json) matched exactly and each view retained the same indexed draw and index counts. The simpler shader handled 8,532 draws and 23.6% of submitted triangle indices across the lap, including just 6.7% of indices at 217–222 seconds. These counts do not measure shaded pixels. Pixel equality was checked on desktop only.
 
-**Keep the default off pending a repeat in reverse order.** This pair used the same APK, first off and then on, with the level clock advancing from 22:05:16 to 22:10:08. The scorer verified 292 camera positions, all twelve lit cottages and the live value on each pass. The earlier build reached 20.2 FPS at its worst and averaged 24.29 FPS. Even the faster of these new runs fell short of both numbers. The change between builds and sessions remains unexplained. A reversed pair would help separate the switch’s effect from run order, especially for the rare long gaps.
+**Initial test.** The reverse-order follow-up below supersedes the initial decision to wait. This pair used the same APK, first off and then on, with the level clock advancing from 22:05:16 to 22:10:08. The scorer verified 292 camera positions, all twelve lit cottages and the live value on each pass. The earlier build reached 20.2 FPS at its worst and averaged 24.29 FPS. Even the faster of these new runs fell short of both numbers. The follow-up separates the library change from the level and repeats the test in reverse order.
+
+## Cast1 follow-up · 23 December
+
+**With the new fairy textures, translucent wings and light skipping, the slowest five seconds reached 15.2 FPS.** The [combined lap](../diagnostics/faery-garden-lap-2026-12-22/repeat-combined.json) averaged 22.11 FPS and its worst 15 seconds averaged 17.67 FPS. The low point still comes at the second bench. The 30 FPS goal remains open.
+
+![Cast1 frame showing the blue and green fairies, the bridge visible through the green wings and the solid pearl rims](../diagnostics/faery-garden-lap-2026-12-22/bench.jpg)
+
+[Watch the cast1 bench sequence](../diagnostics/faery-garden-lap-2026-12-22/bench.mp4). The garden remains visible through the membranes while the bodies and rims stay opaque. I saw no obvious texture sliding or disappearing wing panels in the sampled frames. The first recording missed the close-up. Job J‑3117628fc992 looped a moving daytime segment to capture it. The full recording contains 143 frames over 28.72 seconds, too sparse to establish smooth motion or exclude brief flicker. The FPS measurements below come from separate unrecorded nighttime runs.
+
+### How much did the wings cost?
+
+All runs scored the same moving Cottage Walk from 22:05:16 to 22:10:08, including both bench cutaways. The scene was 800 × 450 with 1920 × 1080 output, twelve lit cottages, five residents, seed 121, bloom and spill on, FPS visible and the settings panel hidden. After 15 seconds of warm-up the coordinator captured 355 seconds. Each 292-second lap passed camera, lighting, setting and presentation coverage checks. The opacity test uses the same textured meshes in both modes. Only the 48 membrane triangles per fairy switch between opaque and 56% opacity.
+
+![Rolling five-second FPS for the native library comparison and both orders of the wing experiment](../diagnostics/faery-garden-lap-2026-12-22/repeat.svg)
+
+| Light skipping | Wings in run order | Slowest 5 s | Second bench, 210–222 s | Slowest 15 s | Lap FPS | Gaps ≥5 refreshes |
+|---|---|---:|---:|---:|---:|---:|
+| Off | [Translucent](../diagnostics/faery-garden-lap-2026-12-22/repeat-glass.json) | 15.0 | 15.75 | 16.93 | 21.54 | 79 |
+| Off | [Opaque](../diagnostics/faery-garden-lap-2026-12-22/repeat-solid.json) | 15.0 | 16.58 | 17.60 | 21.68 | 101 |
+| Off | [Opaque](../diagnostics/faery-garden-lap-2026-12-22/repeat-solid2.json) | 15.0 | 16.25 | 17.40 | 21.76 | 74 |
+| Off | [Translucent](../diagnostics/faery-garden-lap-2026-12-22/repeat-glass2.json) | 15.0 | 16.00 | 17.20 | 21.62 | 84 |
+| On | [Opaque](../diagnostics/faery-garden-lap-2026-12-22/repeat-lit-solid.json) | 15.6 | 17.33 | 18.27 | 22.17 | 99 |
+| On | [Translucent](../diagnostics/faery-garden-lap-2026-12-22/repeat-lit-glass.json) | 15.4 | 16.67 | 17.67 | 22.09 | 93 |
+
+**Keep the translucent wings.** With light skipping enabled, opacity changed the minimum by just one frame over five seconds and the mean by 0.08 FPS. A single pair cannot distinguish such a small difference from run variation. The 12-second bench result favors opaque wings in all three comparisons. The separate 15.2 FPS result above uses the usual material order without the diagnostic wing switch.
+
+With light skipping off, both run orders showed a 0.14 FPS average cost and no measurable change to the five-second minimum. Over the whole bench shot the cost ranged from 0.25 to 0.83 FPS. Rare long gaps changed direction between pairs. Each value counts intervals between presentations on the 59.94 Hz output.
+
+### Should light skipping default on?
+
+**Yes for Færy Garden.** Reversing the order in the original APK reproduced the improvement on the untextured fairies. The [enabled replay](../diagnostics/faery-garden-lap-2026-12-22/repeat-reverse-on.json) ran first at 18.2 FPS worst and 22.43 FPS overall. The [disabled replay](../diagnostics/faery-garden-lap-2026-12-22/repeat-reverse-off.json) followed at 15.4 and 21.90 FPS. Both minima were at 217–222 seconds. Gaps lasting five refreshes or more went from 61 off to 54 on, reversing the direction of the first pair. Enabling the setting did not change any of the [292 sampled desktop images with textured fairies](../diagnostics/faery-garden-lap-2026-12-22/combined-images.json). Desktop parity does not establish exact pixel identity on cast1.
+
+### What caused the earlier 20.2 to 15.2 FPS drop?
+
+**The native library alone reproduced the drop.** The old level and all of its assets stayed byte-identical. The APK replays changed only the ARMv7 library used by cast1 and packaging signatures. The fairy artwork postdates this regression.
+
+| Original level | Worst 5 s | Full lap | Departure, 225–230 s |
+|---|---:|---:|---:|
+| [Original APK replay](../diagnostics/faery-garden-lap-2026-12-22/repeat-old.json) | 20.2 | 24.41 | 23.6 |
+| [Immediately before the shader merge](../diagnostics/faery-garden-lap-2026-12-22/repeat-pre.json) | 20.0 | 24.39 | 23.4 |
+| [Newer library](../diagnostics/faery-garden-lap-2026-12-22/repeat-cross.json) | 15.2 | 21.87 | 20.2 |
+
+At 217–222 seconds main-thread CPU rose from 2,080 to 2,307 scanlines. Time off CPU inside EGL swap rose from 1,006 to 1,256 scanlines. Both contributed to the slower frames. These are normalized equivalents at 60 Hz and 1,125 scanlines per refresh, independent of measured physical scanout.
+
+The unmodified parent `d1d00857a` includes static-model sharing. It stayed within 0.2 FPS of the original minimum. The later diagnostic library includes shader merge `5e07c7ca9`. That narrows the regression to the merge interval, which includes changes to normals, lighting, fog and materials. It does not identify an individual instruction. The default fragment shader in [backend_modern.cc](../../wfsource/source/gfx/glpipeline/backend_modern.cc) now has a runtime choice between interpolated and per-pixel lighting. Watercolor is conditional at shader compilation. The next controlled test would compile a dedicated path for the ordinary interpolated lighting case, holding the rest of the merged renderer fixed. That requires engine approval.
+
+The [detailed run](../diagnostics/faery-garden-lap-2026-12-22/repeat-cross-render.json) and its [retry](../diagnostics/faery-garden-lap-2026-12-22/repeat-retry-render.json) both reported all GPU queries pending and returned zero completed elapsed queries. Neither supplies a GPU cost breakdown. The CPU figures and presentation counts come from the separate pacing runs. The earlier GPU chart applies only to the older renderer.
+
+### Deployment check
+
+Job J‑c9ce4e609b28 verified the [release APK](../diagnostics/faery-garden-lap-2026-12-22/builds.json) on cast1, launched Færy Garden in the ordinary 25-level menu package, and recorded moving textured fairies with an 800 × 450 scene on a 1920 × 1080 surface. The check used normal game time. Another Clocks profile started later on the shared device. This record verifies deployment at the time of the job.
 
 ## Night measurement record
 

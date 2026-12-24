@@ -1115,7 +1115,7 @@
 		{ 'I32' { 'NAME' "Mipmapping" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'I32' { 'NAME' "Frustum culling" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'I32' { 'NAME' "Static batching" } { 'DATA' 1l } { 'STR' "1" } }
-		{ 'I32' { 'NAME' "Skip unreachable lights" } { 'DATA' 0l } { 'STR' "0" } }
+		{ 'I32' { 'NAME' "Skip unreachable lights" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'I32' { 'NAME' "About" } { 'DATA' 0l } { 'STR' "0" } }
 	}
 	{ 'OBJ'

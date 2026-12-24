@@ -203,7 +203,28 @@ def summarize_windows(windows):
     return result
 
 
-def analyze(root, mode, garden=False, night=False, variant=None, visibility=None):
+# Replacement builds and repeat runs share the original scoring rules.
+REPLAYS = {
+    "reverse-on": ("visibility-pacing", "on"),
+    "reverse-off": ("visibility-pacing", "off"),
+    "old": ("night-pacing", None),
+    "cross": ("cross", None),
+    "pre": ("pre", None),
+    "cross-render": ("cross-render", None),
+    "retry-render": ("cross-render", None),
+    "combined": ("combined", "on"),
+    "lit-solid": ("wings-skip", "off"),
+    "lit-glass": ("wings-skip", "on"),
+    "glass": ("wings", "on"),
+    "solid": ("wings", "off"),
+    "solid2": ("wings", "off"),
+    "glass2": ("wings", "on"),
+}
+
+
+def analyze(
+    root, mode, garden=False, night=False, variant=None, visibility=None, replay=None
+):
     pair = variant is not None
     name = (
         "pair-frame"
@@ -214,6 +235,10 @@ def analyze(root, mode, garden=False, night=False, variant=None, visibility=None
     if visibility is not None:
         level = "fg_" + visibility
         name = "visibility-pacing"
+    if replay:
+        name, visibility = REPLAYS[replay]
+        if visibility:
+            level = "fg_" + visibility
     p = root / ("run-" + mode)
     receipt = read(p / "receipt.json")
     assert (
@@ -260,6 +285,8 @@ def analyze(root, mode, garden=False, night=False, variant=None, visibility=None
     if visibility is not None:
         name = "visibility-" + visibility
         variant = int(visibility == "on")
+    if replay:
+        name = "repeat-" + replay
     markers = check_camera(log, night, variant)
     frames = [
         (m.start(), *[list(map(int, q.split(","))) for q in m.groups()])
@@ -339,7 +366,11 @@ def analyze(root, mode, garden=False, night=False, variant=None, visibility=None
                     if start + i * N <= row[0] < row[1] <= start + (i + 5) * N
                 ]
             )
-            for i in ((85, 113, 215, 217, 225) if visibility else (85, 113, 215, 225))
+            for i in (
+                (85, 113, 215, 217, 225)
+                if visibility or replay
+                else (85, 113, 215, 225)
+            )
         }
         by_cpu = sorted(rows, key=lambda row: row[2])
         peak = by_cpu[-1]
@@ -432,8 +463,20 @@ if __name__ == "__main__":
     trial.add_argument(
         "--visibility", action="store_true", help="score the off and on night walks"
     )
+    trial.add_argument(
+        "--repeat", action="store_true", help="Rescore the 23 December runs"
+    )
     parser.add_argument("modes", nargs="*")
     args = parser.parse_intermixed_args()
+    if args.repeat:
+        for tag in args.modes or REPLAYS:
+            analyze(
+                args.root / tag,
+                "render" if tag.endswith("-render") else "pacing",
+                night=True,
+                replay=tag,
+            )
+        sys.exit(0)
     if args.visibility:
         a, b = [
             analyze(args.root / label, "pacing", night=True, visibility=label)
