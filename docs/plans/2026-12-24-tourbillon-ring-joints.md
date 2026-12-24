@@ -1,6 +1,6 @@
 # Connect the Triple-axis Tourbillon's rings
 
-**Status:** built 2026‑12‑24 and checked in the desktop engine and on cast1; your look on the TV to come. · **Asked:** "i don't think all the rings are connected at their connection points correctly"
+**Status:** built 2026‑12‑24 and checked in the desktop engine and on cast1; and passed by you on the TV. · **Asked:** "i don't think all the rings are connected at their connection points correctly"
 
 ## What is wrong
 
@@ -180,7 +180,9 @@ No engine code, and no settings change. Phase 1 is `joints.py` with its tests, p
 
 8. On the TV: the rings look connected and the clock still reads. That is your call.
 
-    Pending: yours.
+    Will, 2026‑12‑24, watching it on cast1: "rings are connected, too".
+
+    **PASS:** your call.
 
 **Changed from the plan:** the two engine checks now wait for the engine's frame messages instead of sleeping, and the rollover check now also fails if any ring jumps as the six minutes wrap.
 
@@ -197,6 +199,6 @@ No engine code, and no settings change. Phase 1 is `joints.py` with its tests, p
 - [x] **Evidence.** Output under steps 1 to 6 and the engine captures beside this plan.
 - [x] **Shared state restored.** No selection or setting was changed.
 - [x] **Docs.** This plan and the original plan's note.
-- [x] **TODO.** `[verify T3]` until steps 7 and 8.
+- [x] **TODO.** Done.
 - [x] **Commits.** Only tourbillon files.
 - [ ] **Cleanup.** Scratch builds removed.

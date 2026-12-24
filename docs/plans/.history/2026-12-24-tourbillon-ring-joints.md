@@ -1,10 +1,16 @@
 | Date | Change |
 |------|--------|
+| [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/949bdee72) | Record cast1 frame rates with the starry sky and connected rings |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/5171f7320) | Restore the tourbillon settings object's class and fix the rollover check |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/b2e7b9f9e) | Connect the Triple-axis Tourbillon's rings |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/29815d72a) | Plan connected rings for the Triple-axis Tourbillon |
 
 <!--history-meta v1
+949bdee72	author	Will Norris
+949bdee72	added	14
+949bdee72	deleted	5
+949bdee72	files	1
+949bdee72	body	17.94 to 18.32 fps over three launches, installed and verified by hash. No\nslower than before the rings, still under the 30 fps floor.\n\nCo-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqMwFQ6ccdpbpsRCBAH
 5171f7320	author	Will Norris
 5171f7320	added	12
 5171f7320	deleted	10
