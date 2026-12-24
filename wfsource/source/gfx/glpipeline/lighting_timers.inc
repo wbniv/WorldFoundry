@@ -17,6 +17,7 @@ struct LightingTimers {
 #else
 #ifdef __ANDROID__
     static constexpr GLenum target = GL_TIME_ELAPSED_EXT;
+    unsigned seenDisjoint = 0;
     PFNGLGETQUERYOBJECTUI64VEXTPROC read64 = nullptr;
     PFNGLGETQUERYIVEXTPROC queryInfo = nullptr;
 #else
@@ -59,7 +60,7 @@ struct LightingTimers {
 #ifdef __ANDROID__
         GLint invalid = 0;
         glGetIntegerv(GL_GPU_DISJOINT_EXT, &invalid);
-        if (invalid) {
+        if (wf_profile::state().render.gpuDisjoint(invalid != 0, seenDisjoint)) {
             for (auto& slot : slots) slot.start = 0;
             std::fprintf(stderr, "render-gpu: discarded disjoint samples\n");
             return true;

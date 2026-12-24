@@ -42,12 +42,26 @@ struct RenderProfiler {
     double since = 0;
     RenderSamples window;
 
+    // Display::RenderBegin precedes start(). Both timer owners must agree
+    // before either begins a GL_TIME_ELAPSED query for this render.
+    bool nextGpuProbe() const { return enabled && frame % 5 == 2; }
+
+    // Reading GL_GPU_DISJOINT_EXT clears the flag for both query rings.
+    // Each ring must discard pending samples if either observed a reset.
+    unsigned disjointEpoch = 0;
+    bool gpuDisjoint(bool reset, unsigned& seen) {
+        if (reset) ++disjointEpoch;
+        if (seen == disjointEpoch) return false;
+        seen = disjointEpoch;
+        return true;
+    }
+
     void start(double now) {
         if (!enabled) return;
         // One detailed CPU frame and one GPU probe per five renders.
         // Other frames have only the existing outer CPU timer.
         sampling = frame % 5 == 0;
-        gpu = frame % 5 == 2;
+        gpu = nextGpuProbe();
         ++frame;
         part = Part::Traversal;
         since = now;

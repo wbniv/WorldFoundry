@@ -11,6 +11,7 @@ struct AndroidGpuTimer {
     Slot slots[8]{};
     Slot* active = nullptr;
     bool checked = false;
+    unsigned seenDisjoint = 0;
     long long window = 0;
     GLuint64 sum = 0;
     unsigned samples = 0, issued = 0, skipped = 0, disjoint = 0;
@@ -65,13 +66,16 @@ struct AndroidGpuTimer {
         }
         GLint invalid = 0;
         glGetIntegerv(GL_GPU_DISJOINT_EXT, &invalid);
-        if (invalid) {
+        if (wf_profile::state().render.gpuDisjoint(invalid != 0, seenDisjoint)) {
             ++disjoint;
             for (auto& slot : slots) slot.valid = false;
         } else {
             sum += batch;
             samples += ready;
         }
+        // Keep polling older results, but reserve this frame for the
+        // lighting pass queries. end() has no active query to close.
+        if (wf_profile::state().render.nextGpuProbe()) return;
         for (auto& slot : slots) {
             if (slot.pending || !slot.id) continue;
             active = &slot;
