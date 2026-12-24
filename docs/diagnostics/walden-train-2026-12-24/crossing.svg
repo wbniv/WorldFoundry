@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 610" font-family="sans-serif" fill="#183044" font-size="14"><rect width="100%" height="100%" fill="white"/>
+<text x="24" y="34" font-size="21" font-weight="bold">Walden Pond · Cast1 · Low · Rain · 16 ducks</text>
+<text x="24" y="61">Presented FPS by second of the train cycle. Shading marks the 3–8 second comparison.</text>
+<text x="60" y="101" font-size="18" font-weight="bold">Train reflection</text><rect x="120" y="126" width="100" height="144" fill="#eef2f6"/>
+<path d="M60 270h400" stroke="#ccd5db"/><text text-anchor="end" x="52" y="275">18</text>
+<path d="M60 234h400" stroke="#ccd5db"/><text text-anchor="end" x="52" y="239">21</text>
+<path d="M60 198h400" stroke="#ccd5db"/><text text-anchor="end" x="52" y="203">24</text>
+<path d="M60 162h400" stroke="#ccd5db"/><text text-anchor="end" x="52" y="167">27</text>
+<path d="M60 126h400" stroke="#ccd5db"/><text text-anchor="end" x="52" y="131">30</text>
+<text x="60" y="294" text-anchor="middle">0 s</text>
+<text x="160" y="294" text-anchor="middle">5 s</text>
+<text x="260" y="294" text-anchor="middle">10 s</text>
+<text x="360" y="294" text-anchor="middle">15 s</text>
+<text x="460" y="294" text-anchor="middle">20 s</text>
+<polyline points="70,218.0 90,232.0 110,234.0 130,234.0 150,236.0 170,244.0 190,236.0 210,233.0 230,238.0 250,222.0 270,192.0 290,156.0 310,138.0 330,136.0 350,138.0 370,132.0 390,136.0 410,136.0 430,144.0 450,202.0" stroke="#ad4612" stroke-dasharray="6 4" stroke-width="2.5" fill="none"/><path d="M60 319h28" stroke="#ad4612" stroke-dasharray="6 4" stroke-width="3"/><text x="96" y="324">Full train</text>
+<polyline points="70,222.0 90,226.0 110,226.0 130,234.0 150,242.0 170,242.0 190,238.0 210,238.0 230,234.0 250,222.0 270,198.0 290,150.0 310,130.0 330,138.0 350,138.0 370,134.0 390,142.0 410,130.0 430,146.0 450,206.0" stroke="#06687e"  stroke-width="2.5" fill="none"/><path d="M262 319h28" stroke="#06687e"  stroke-width="3"/><text x="298" y="324">No reflection</text>
+<text x="535" y="101" font-size="18" font-weight="bold">Stack smoke</text><rect x="595" y="126" width="100" height="144" fill="#eef2f6"/>
+<path d="M535 270h400" stroke="#ccd5db"/><text text-anchor="end" x="527" y="275">18</text>
+<path d="M535 234h400" stroke="#ccd5db"/><text text-anchor="end" x="527" y="239">21</text>
+<path d="M535 198h400" stroke="#ccd5db"/><text text-anchor="end" x="527" y="203">24</text>
+<path d="M535 162h400" stroke="#ccd5db"/><text text-anchor="end" x="527" y="167">27</text>
+<path d="M535 126h400" stroke="#ccd5db"/><text text-anchor="end" x="527" y="131">30</text>
+<text x="535" y="294" text-anchor="middle">0 s</text>
+<text x="635" y="294" text-anchor="middle">5 s</text>
+<text x="735" y="294" text-anchor="middle">10 s</text>
+<text x="835" y="294" text-anchor="middle">15 s</text>
+<text x="935" y="294" text-anchor="middle">20 s</text>
+<polyline points="545,218.0 565,232.0 585,234.0 605,234.0 625,236.0 645,244.0 665,236.0 685,233.0 705,238.0 725,222.0 745,192.0 765,156.0 785,138.0 805,136.0 825,138.0 845,132.0 865,136.0 885,136.0 905,144.0 925,202.0" stroke="#ad4612" stroke-dasharray="6 4" stroke-width="2.5" fill="none"/><path d="M535 319h28" stroke="#ad4612" stroke-dasharray="6 4" stroke-width="3"/><text x="571" y="324">Full train</text>
+<polyline points="545,134.0 565,146.0 585,138.0 605,138.0 625,142.0 645,146.0 665,146.0 685,142.0 705,146.0 725,142.0 745,146.0 765,150.0 785,138.0 805,142.0 825,142.0 845,134.0 865,138.0 885,138.0 905,134.0 925,144.0" stroke="#06687e"  stroke-width="2.5" fill="none"/><path d="M737 319h28" stroke="#06687e"  stroke-width="3"/><text x="773" y="324">No smoke</text>
+<text x="60" y="353" font-size="18" font-weight="bold">Cylinder steam</text><rect x="120" y="378" width="100" height="144" fill="#eef2f6"/>
+<path d="M60 522h400" stroke="#ccd5db"/><text text-anchor="end" x="52" y="527">18</text>
+<path d="M60 486h400" stroke="#ccd5db"/><text text-anchor="end" x="52" y="491">21</text>
+<path d="M60 450h400" stroke="#ccd5db"/><text text-anchor="end" x="52" y="455">24</text>
+<path d="M60 414h400" stroke="#ccd5db"/><text text-anchor="end" x="52" y="419">27</text>
+<path d="M60 378h400" stroke="#ccd5db"/><text text-anchor="end" x="52" y="383">30</text>
+<text x="60" y="546" text-anchor="middle">0 s</text>
+<text x="160" y="546" text-anchor="middle">5 s</text>
+<text x="260" y="546" text-anchor="middle">10 s</text>
+<text x="360" y="546" text-anchor="middle">15 s</text>
+<text x="460" y="546" text-anchor="middle">20 s</text>
+<polyline points="70,470.0 90,484.0 110,486.0 130,486.0 150,488.0 170,496.0 190,488.0 210,485.0 230,490.0 250,474.0 270,444.0 290,408.0 310,390.0 330,388.0 350,390.0 370,384.0 390,388.0 410,388.0 430,396.0 450,454.0" stroke="#ad4612" stroke-dasharray="6 4" stroke-width="2.5" fill="none"/><path d="M60 571h28" stroke="#ad4612" stroke-dasharray="6 4" stroke-width="3"/><text x="96" y="576">Full train</text>
+<polyline points="70,462.0 90,482.0 110,482.0 130,486.0 150,490.0 170,490.0 190,486.0 210,482.0 230,482.0 250,466.0 270,438.0 290,406.0 310,386.0 330,386.0 350,386.0 370,378.0 390,382.0 410,390.0 430,398.0 450,462.0" stroke="#06687e"  stroke-width="2.5" fill="none"/><path d="M262 571h28" stroke="#06687e"  stroke-width="3"/><text x="298" y="576">No steam</text>
+<text x="535" y="353" font-size="18" font-weight="bold">Train without effects</text><rect x="595" y="378" width="100" height="144" fill="#eef2f6"/>
+<path d="M535 522h400" stroke="#ccd5db"/><text text-anchor="end" x="527" y="527">18</text>
+<path d="M535 486h400" stroke="#ccd5db"/><text text-anchor="end" x="527" y="491">21</text>
+<path d="M535 450h400" stroke="#ccd5db"/><text text-anchor="end" x="527" y="455">24</text>
+<path d="M535 414h400" stroke="#ccd5db"/><text text-anchor="end" x="527" y="419">27</text>
+<path d="M535 378h400" stroke="#ccd5db"/><text text-anchor="end" x="527" y="383">30</text>
+<text x="535" y="546" text-anchor="middle">0 s</text>
+<text x="635" y="546" text-anchor="middle">5 s</text>
+<text x="735" y="546" text-anchor="middle">10 s</text>
+<text x="835" y="546" text-anchor="middle">15 s</text>
+<text x="935" y="546" text-anchor="middle">20 s</text>
+<polyline points="545,398.0 565,378.0 585,386.0 605,386.0 625,386.0 645,386.0 665,402.0 685,386.0 705,390.0 725,382.0 745,394.0 765,390.0 785,382.0 805,386.0 825,382.0 845,386.0 865,390.0 885,390.0 905,390.0 925,378.0" stroke="#ad4612" stroke-dasharray="6 4" stroke-width="2.5" fill="none"/><path d="M535 571h28" stroke="#ad4612" stroke-dasharray="6 4" stroke-width="3"/><text x="571" y="576">Bare train</text>
+<polyline points="545,382.0 565,390.0 585,386.0 605,378.0 625,386.0 645,382.0 665,382.0 685,390.0 705,390.0 725,386.0 745,378.0 765,390.0 785,386.0 805,378.0 825,386.0 845,378.0 865,378.0 885,386.0 905,378.0 925,390.0" stroke="#06687e"  stroke-width="2.5" fill="none"/><path d="M737 571h28" stroke="#06687e"  stroke-width="3"/><text x="773" y="576">No train</text>
+</svg>

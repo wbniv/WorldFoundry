@@ -1,0 +1,16 @@
+effect,without,with,full_fps_cost,crossing_fps_cost
+reflection,nomirror,all,0.002,-0.151
+reflection,bare,mirror,0.097,0.2
+reflection,smoke,nosteam,0.015,0.2
+reflection,steam,nosmoke,0.035,-0.2
+reflection,mean,mean,0.037,0.012
+smoke,nosmoke,all,4.221,7.849
+smoke,bare,smoke,4.458,7.933
+smoke,mirror,nosteam,4.376,7.933
+smoke,steam,nomirror,4.255,7.8
+smoke,mean,mean,4.328,7.879
+steam,nosteam,all,0.227,0.182
+steam,bare,steam,0.443,0.667
+steam,mirror,nosmoke,0.381,0.267
+steam,smoke,nomirror,0.24,0.533
+steam,mean,mean,0.323,0.412

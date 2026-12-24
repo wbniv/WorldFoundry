@@ -16,10 +16,10 @@ QUALITIES = dict(low=[], medium=[(480, 270)], high=[(960, 540)], ultra=[(1920, 1
 MODES = dict(calm="Calm", rain="Rain", rail="Rain + train")
 
 
-def inspect(folder):
+def inspect(folder, *, quality=None, crossing=None):
     r = measure(folder)
     assert r["level"] == "pond_" + folder.name[:-1]
-    q = folder.name[4:-1]
+    q = quality or folder.name[4:-1]
     # wf.log can contain launches from earlier sessions on this device.
     text = (
         (folder / "wf.log").read_text(errors="replace").rsplit("[Actor] idx=5 ", 1)[-1]
@@ -49,7 +49,9 @@ def inspect(folder):
     r["intervals_over_three"] = sum(
         n for gap, n in r["refresh_counts"].items() if gap > 3
     )
-    if folder.name.startswith("rail"):
+    if crossing is None:
+        crossing = folder.name.startswith("rail")
+    if crossing:
         # Offset the bins by the wall clock so passes in different runs line up.
         # Epoch seconds modulo 20 also match local seconds modulo 20.
         phase = r["first_present_wall"] % 20
