@@ -1,0 +1,102 @@
+{
+  "apk": "82a470c325560deab88c03feddf2da9148cea9424542ef2d7be9b250865c8510",
+  "captures": {
+    "off": {
+      "job": "J-86efc5278a32",
+      "sources": [
+        {
+          "sha256": "aafc55a09c470aadc316a523d179f62724cc04aedc98746f735e046326332761",
+          "frames": 726,
+          "capture_fps": 4.939,
+          "seconds": 147.007433
+        },
+        {
+          "sha256": "cbb5a6c58a334133cbef4a01391d5a706f6ff716e836dae34f158bfb593cd5dd",
+          "frames": 274,
+          "capture_fps": 5.071,
+          "seconds": 54.0288
+        }
+      ],
+      "bench_cuts_s": [
+        13.5,
+        25.75,
+        133.5,
+        145.75
+      ]
+    },
+    "on": {
+      "job": "J-e7dfa85750de",
+      "sources": [
+        {
+          "sha256": "0c6966101bdcb3660f4e8069d1a65d166e6b0f51aa69dc45115d980eb4282858",
+          "frames": 699,
+          "capture_fps": 4.761,
+          "seconds": 146.8261
+        },
+        {
+          "sha256": "5be0203367d3853657ab6c7d26d7866284cbd566c251dc349f55fc828834e27a",
+          "frames": 258,
+          "capture_fps": 4.876,
+          "seconds": 52.911678
+        }
+      ],
+      "bench_cuts_s": [
+        13.25,
+        25.5,
+        133.5,
+        145.25
+      ]
+    }
+  },
+  "on_offset_s": [
+    -0.5,
+    -0.75
+  ],
+  "clips": [
+    {
+      "shot": "First bench",
+      "segment": 1,
+      "starts_off_on_s": [
+        14.5,
+        14.0
+      ],
+      "seconds": 9
+    },
+    {
+      "shot": "Bridge",
+      "segment": 1,
+      "starts_off_on_s": [
+        65.5,
+        65.0
+      ],
+      "seconds": 10
+    },
+    {
+      "shot": "Cottages",
+      "segment": 1,
+      "starts_off_on_s": [
+        93.5,
+        93.0
+      ],
+      "seconds": 10
+    },
+    {
+      "shot": "Second bench",
+      "segment": 1,
+      "starts_off_on_s": [
+        134.5,
+        134.0
+      ],
+      "seconds": 9
+    },
+    {
+      "shot": "River",
+      "segment": 2,
+      "starts_off_on_s": [
+        20,
+        19.25
+      ],
+      "seconds": 14
+    }
+  ]
+}

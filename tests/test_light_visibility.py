@@ -47,6 +47,46 @@ int main() {
     view[0]=0;
     lights.capture(fx,view,identity);
     assert(lights.reaches(floor,mv)); // invalid camera
+    assert(lights.mask(box,mv)==wf_light::AllLights);
+    // Keep the original fixture slots when zero-power and offscreen boxes
+    // are dropped. Multiple transforms of the same mesh share the union.
+    {
+        Lights sparse;
+        sparse.fixtureCount = 8;
+        for (int i : {0,1,4,7}) {
+            sparse.fixtures[i][3] = 1;
+            sparse.fixtureTint[i][3] = .04f;
+            sparse.fixtureTint[i][1] = float(i);
+        }
+        sparse.fixtures[0][0] = 4;
+        sparse.fixtures[1][0] = -.5f;
+        sparse.fixtures[7][0] = .5f;
+        sparse.fixtureTint[4][3] = 1;
+        sparse.light[0] = -.5f;
+        sparse.light[3] = 1;
+        sparse.localTint[3] = .04f;
+        lights.capture(sparse,identity,identity);
+        assert(lights.count == 4);
+        mv[12] = -.5f;
+        const unsigned left = lights.mask(box,mv);
+        mv[12] = .5f;
+        const unsigned right = lights.mask(box,mv);
+        assert(left == (wf_light::Primary | 2 | 16));
+        assert(right == (16 | 128));
+        assert((left | right) == lights.candidates());
+        assert(lights.mask({},mv) == wf_light::AllLights);
+        wf_light::FixtureList packed(sparse, left | right);
+        assert(packed.count == 3);
+        assert(packed.positions[0][0] == -.5f && packed.tints[0][1] == 1);
+        assert(packed.positions[1][0] == 0 && packed.tints[1][1] == 4);
+        assert(packed.positions[2][0] == .5f && packed.tints[2][1] == 7);
+        assert(wf_light::FixtureList(sparse, wf_light::Primary).count == 0);
+        assert(wf_light::FixtureList(sparse, wf_light::AllLights).count == 8);
+        sparse.fixtures[7][3] = 0;
+        lights.capture(sparse,identity,identity);
+        assert(lights.mask(box,mv) == 16);
+        mv[12] = 0;
+    }
     // Put a lamp exactly on a visible point after the shader's eye-to-world
     // calculation, including camera rotation, translation and small scale error.
     std::mt19937 gen(121);
@@ -65,6 +105,7 @@ int main() {
         fx.fixtureTint[7][3]=.0001f;
         lights.capture(fx,camera,identity);
         assert(lights.count==1 && lights.reaches(box,mv));
+        assert(lights.mask(box,mv) == 128);
         mv[12]+=3;
         assert(!lights.reaches(box,mv));
     }

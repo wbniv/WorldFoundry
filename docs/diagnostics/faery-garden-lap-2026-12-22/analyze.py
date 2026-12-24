@@ -32,7 +32,7 @@ def read(path):
     return json.loads(path.read_text())
 
 
-def check_camera(log, night=False, variant=None):
+def check_camera(log, night=False, variant=None, expected_seconds=range(START - 2, END + 2)):
     pattern = r"LAP " + " ".join([r"([-+0-9.eE]+)"] * 6)
     markers = []
     for m in re.finditer(pattern, log):
@@ -66,9 +66,9 @@ def check_camera(log, night=False, variant=None):
             )
         )
     observed = [int(m[1]) for m in markers]
-    assert observed == list(range(START - 2, END + 2)), (
+    assert observed == list(expected_seconds), (
         len(observed),
-        sorted(set(range(START - 2, END + 2)) - set(observed))[:5],
+        sorted(set(expected_seconds) - set(observed))[:5],
     )
     return markers
 
@@ -144,6 +144,21 @@ def summarize_frames(rows):
     )
 
 
+def gpu_windows(log):
+    gpu = {}
+    for record in re.finditer(
+        r"gpu-window: start-ns=(\d+) samples=(\d+) sum-ns=(\d+) "
+        r"issued=(\d+) skipped=(\d+) disjoint=(\d+)", log
+    ):
+        t, n, total, issued, skipped, disjoint = map(int, record.groups())
+        assert n <= issued
+        gpu[t] = dict(
+            samples=n, issued=issued, skipped=skipped, disjoint=disjoint,
+            mean_scanlines=round(total * RATE / (n * N), 1) if n and not disjoint else None,
+        )
+    return gpu
+
+
 def gpu_intervals(log, start, end):
     # Use the frame's issue time, independent of when GL returns a query.
     rows = [
@@ -205,6 +220,15 @@ def summarize_windows(windows):
 
 # Replacement builds and repeat runs share the original scoring rules.
 SHADERS = {
+    "fixtures-off": ("fixtures", "off"),
+    "fixtures-on": ("fixtures", "on"),
+    "fixtures-back-on": ("fixtures", "on"),
+    "fixtures-back-off": ("fixtures", "off"),
+    "fixtures-off-render": ("fixtures-render", "off"),
+    "fixtures-on-render": ("fixtures-render", "on"),
+    "timer-render": ("timer-render", "on"),
+    "shader-render": ("shader-render", "on"),
+    "quarter-pacing": ("quarter-pacing", "on"),
     "shader-on": ("interpolated", "on"),
     "shader-off": ("interpolated", "off"),
 }
@@ -275,14 +299,23 @@ def analyze(
     sizes = re.findall(
         r"scene-size: start-ns=(\d+) requested=(\S+) actual=(\S+) output=(\S+)", log
     )
+    scene = "400x225" if replay == "quarter-pacing" else "800x450"
     assert len(sizes) >= 19 and all(
-        s[1:] == ("800x450", "800x450", "1920x1080") for s in sizes
+        s[1:] == (scene, scene, "1920x1080") for s in sizes
     )
-    assert "Scene lighting 800x450, 3 levels" in log
+    assert f"Scene lighting {scene}, 3 levels" in log
+    timer_trial = replay in ("timer-render", "fixtures-off-render", "fixtures-on-render")
+    specialized_trial = False
     if replay in SHADERS:
         links = re.findall(r"lighting: interpolated variant=(\d+) linked=(\d+)", log)
-        expected = {(str(i), "1") for i in range(6, 10)} if visibility == "on" else set()
-        assert set(links) == expected, links
+        specialized_trial = visibility == "on" or name in ("fixtures", "fixtures-render")
+        expected = {(str(i), "1") for i in range(6, 10)} if specialized_trial else set()
+        # Newer builds print successful links only under --pacing-profile.
+        # The lap markers still verify the live setting under comparison.
+        if timer_trial:
+            assert not links or set(links) == expected, links
+        else:
+            assert set(links) == expected, links
     if pair:
         name = "grouped" if variant else "ungrouped"
         # The in-level switch changes during the six seconds between laps.
@@ -375,7 +408,9 @@ def analyze(
                 ]
             )
             for i in (
-                (85, 113, 215, 217, 225)
+                (50, 85, 113, 120, 170, 215, 217, 225, 255)
+                if specialized_trial
+                else (85, 113, 215, 217, 225)
                 if visibility or replay
                 else (85, 113, 215, 225)
             )
@@ -387,6 +422,11 @@ def analyze(
             max_cpu=round(peak[2]),
             max_cpu_at=round((peak[0] - start) / N, 3),
         )
+    # The repaired render profiler reserves one in five frames for pass queries.
+    whole_frames = {}
+    if timer_trial or (specialized_trial and mode == "pacing"):
+        whole_frames = gpu_windows(log)
+        assert whole_frames
     windows = []
     for part in log.split("frame-window: ")[1:]:
         a, b = map(int, re.match(r"start-ns=(\d+) end-ns=(\d+)", part).groups())
@@ -418,6 +458,8 @@ def analyze(
             },
             counts={k: counters[k] for k in COUNTERS},
         )
+        if whole_frames:
+            win["gpu"] = whole_frames[a]
         if frames:
             win["thread"] = summarize_frames(
                 [r for r in rows if r[0] >= a and r[1] <= b]
@@ -446,6 +488,22 @@ def analyze(
     assert len(windows) >= 56 and all(
         a["hi"] == b["lo"] for a, b in zip(windows, windows[1:])
     )
+    if timer_trial:
+        passes = result["gpu_median_scanlines"]
+        assert all(w["queries"] > 0 for w in passes["windows"])
+        assert all(w["gpu"]["samples"] > 0 for w in windows)
+        result["timer_check"] = dict(
+            pending_in_launch=log.count("render-gpu: skipped (all queries pending)"),
+            zero_in_launch=log.count("render-gpu: discarded zero duration"),
+            whole_frame_samples=sum(w["gpu"]["samples"] for w in windows),
+            scheduled_pass_frames=sum(w["gpu_excluded"] for w in windows),
+            whole_frame_issued=sum(w["gpu"]["issued"] for w in windows),
+            whole_frame_skipped=sum(w["gpu"]["skipped"] for w in windows),
+            max_window_count_error=max(
+                abs(w["frames"] - w["gpu_excluded"] - w["gpu"]["issued"] - w["gpu"]["skipped"])
+                for w in windows
+            ),
+        )
     result["profile"] = summarize_windows(windows)
     print(mode, json.dumps(result, indent=1))
     result["windows"] = windows

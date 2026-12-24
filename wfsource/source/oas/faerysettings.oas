@@ -42,6 +42,7 @@ TYPEHEADER(Faery Settings,FaerySettings)
     @include mesh_rendering.inc
 @define DEFAULT_SKIP_UNREACHABLE 1
 @define DEFAULT_SPECIALIZE_VERTEX_LIGHTING 1
+@define DEFAULT_FILTER_FIXTURES 0
     @include light_visibility.inc
     @include about_settings.inc
 TYPEFOOTER

@@ -181,7 +181,7 @@ savings = [
 ]
 
 
-def comparison_plot(title, description):
+def comparison_plot(title, description, scene="800 × 450 scene", highlights=(90, 210), duration=12):
     svg = [
         f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 982 568" width="982" height="568" role="img" aria-labelledby="mt md">
     <title id="mt">{title}</title>
@@ -189,12 +189,12 @@ def comparison_plot(title, description):
     <rect width="982" height="568" rx="14" fill="#f6f8fb"/>
     <g font-family="sans-serif" fill="#192f44" font-size="15">
     <text x="22" y="33" font-size="21" font-weight="700">{title}</text>
-    <text x="955" y="32" text-anchor="end">800 × 450 scene · 1920 × 1080 output</text>"""
+    <text x="955" y="32" text-anchor="end">{scene} · 1920 × 1080 output</text>"""
     ]
-    for t in (90, 210):
+    for t in highlights:
         for y in (78, 237, 394):
             svg.append(
-                f'<rect x="{x(t):.1f}" y="{y}" width="{(x(t + 12) - x(t)):.1f}" height="101" fill="#dce6ef"/>'
+                f'<rect x="{x(t):.1f}" y="{y}" width="{(x(t + duration) - x(t)):.1f}" height="101" fill="#dce6ef"/>'
             )
     for t in [0, 60, 120, 180, 240, 292]:
         svg.append(
@@ -378,3 +378,114 @@ band(
 svg.append("""<text x="22" y="550" font-size="14">Bench shots shaded · dashed target at 30 FPS · normalized at 60 Hz and 1,125 scanlines per refresh</text>
 </g></svg>""")
 (OUT / "interpolated.svg").write_text("\n".join(svg) + "\n")
+
+# CPU scopes are exclusive. The director runs during update on a separate pass.
+normal = read(OUT / "repeat-shader-on.json")
+quarter = read(OUT / "repeat-quarter-pacing.json")
+detail = read(OUT / "repeat-shader-render.json")
+assert normal["bench_seconds"] == quarter["bench_seconds"] == detail["bench_seconds"]
+svg = comparison_plot(
+    "Night walk · cast1 · CPU and GPU",
+    "Two moving laps with the same output and different scene resolutions. Shading marks seconds 120–125, 170–175 and 255–260.",
+    "Two scene sizes", (120, 170, 255), 5,
+)
+sizes = [(normal, "800 × 450", "#174b79"), (quarter, "400 × 225", "#a15309")]
+band(
+    78,
+    "Rolling five-second FPS",
+    ticks,
+    [(label, color, intervals(run)) for run, label, color in sizes],
+    30,
+)
+band(
+    237,
+    "Whole-frame GPU · scanlines",
+    [0, 750, 1500, 2250, 3000, 3750],
+    [(label, color, samples(run, "gpu", "mean_scanlines")) for run, label, color in sizes],
+    2250,
+)
+band(
+    394,
+    "CPU · 800 × 450 · scanlines",
+    [0, 200, 400, 600, 800],
+    [
+        ("Draw calls", "#174b79", samples(detail, "stages", "draw")),
+        ("Faces", "#a15309", samples(detail, "stages", "faces")),
+        ("Indices", "#18754d", samples(detail, "stages", "indices")),
+        ("Director", "#803f85", samples(normal, "sections", "director")),
+    ],
+)
+svg.append("""<text x="22" y="550" font-size="14">Shaded intervals under test · dashed target at 30 FPS · normalized to 60 Hz and 1,125 scanlines per refresh</text>
+</g></svg>""")
+(OUT / "bottlenecks.svg").write_text("\n".join(svg) + "\n")
+
+# Compare the live setting with the same lighting and the same build.
+fixtures = [
+    (read(OUT / f"repeat-fixtures-{mode}.json"), label, color)
+    for mode, label, color in [
+        ("off", "Filter off", "#a15309"),
+        ("on", "Filter on", "#174b79"),
+    ]
+]
+assert all(run["bench_seconds"] == normal["bench_seconds"] for run, _, _ in fixtures)
+svg = comparison_plot(
+    "Night walk · cast1 · per-draw light selection",
+    "The same moving night lap with light filtering off and on. Shading marks the five matched stretches.",
+    highlights=(120, 170, 215, 225, 255),
+    duration=5,
+)
+band(
+    78,
+    "Presented FPS · rolling five seconds",
+    [10, 15, 20, 25, 30, 35],
+    [(label, color, intervals(run)) for run, label, color in fixtures],
+    30,
+)
+for y, title, group, key in [
+    (237, "Whole-frame GPU", "gpu", "mean_scanlines"),
+    (394, "Main-thread CPU", "thread", "cpu"),
+]:
+    band(
+        y,
+        f"{title} · normalized scanlines",
+        [0, 750, 1500, 2250, 3000, 3750],
+        [(label, color, samples(run, group, key)) for run, label, color in fixtures],
+        2250,
+    )
+svg.append("""<text x="22" y="550" font-size="14">Shaded intervals under test · dashed target at 30 FPS · normalized to 60 Hz and 1,125 scanlines per refresh</text>
+</g></svg>""")
+(OUT / "fixtures.svg").write_text("\n".join(svg) + "\n")
+
+# Compare run orders separately. Preserve setting colours across both panels.
+reverse = [
+    (read(OUT / f"repeat-fixtures-back-{mode}.json"), label, color)
+    for mode, label, color in [
+        ("on", "Filter on", "#174b79"),
+        ("off", "Filter off", "#a15309"),
+    ]
+]
+runs = [r for r, _, _ in fixtures + reverse]
+assert len({r["apk"] for r in runs}) == 1
+assert all(r["bench_seconds"] == normal["bench_seconds"] for r in runs)
+assert all(a["lap_start_ns"] < b["lap_start_ns"] for a, b in zip(runs, runs[1:]))
+svg = comparison_plot(
+    "Light filtering · cast1 · both run orders",
+    "Presented FPS over the same 292 seconds in both orders. The 170-second shot stays at 20 FPS. "
+    "The reverse pair shows the whole-frame GPU cost falling with the filter.",
+    highlights=(120, 170, 215, 225, 255),
+    duration=5,
+)
+for y, order, pair in [(78, "Off then on", fixtures), (237, "On then off", reverse)]:
+    band(
+        y, f"{order} · rolling five-second FPS", [10, 15, 20, 25, 30, 35],
+        [(label, color, intervals(run)) for run, label, color in pair], 30,
+    )
+band(
+    394, "On then off · whole-frame GPU · normalized scanlines",
+    [0, 750, 1500, 2250, 3000, 3750],
+    [(label, color, samples(run, "gpu", "mean_scanlines")) for run, label, color in reverse],
+    2250,
+)
+svg.append("""<text x="22" y="550" font-size="14">Five comparison windows shaded · dashed target at 30 FPS · normalized to 60 Hz and 1,125 scanlines per refresh</text>
+</g></svg>""")
+(OUT / "fixture-orders.svg").write_text("\n".join(svg) + "\n")

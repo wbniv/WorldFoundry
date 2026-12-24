@@ -72,6 +72,22 @@ A point or an emitting mesh requests scene lighting. Whole-scene bloom and non-n
 
 The primary slot stays reserved even at zero power. Additional points at zero effective power (base × scale) consume no fixture slot. Competing primary sources and excess fixtures are skipped in registration order with a capacity warning. Choose active lights in the director when there are more candidates. Distance culling reduces shader work after selection. A point just outside the camera can still illuminate a visible surface.
 
+## Choose which lights a draw needs
+
+The director chooses which sources are active in the scene. The shared GL and GLES renderer can then reduce the work for each draw. A light outside the camera view still matters if its **range** overlaps a visible surface.
+
+| Rendering control | Færy Garden default | When it helps |
+|---|---|---|
+| Skip unreachable lights | On | When no local light can contribute to a draw, the renderer can use a simpler shader. |
+| Filter lights per draw | Off | When only some secondary lights might reach a static draw, the existing shader receives a shorter list. The primary light stays separate. |
+| Specialize vertex lighting | On | Surfaces using interpolated lighting can use a dedicated shader. This choice is independent of how many lights reach them. |
+
+For example, one mesh might need fixtures 1 and 4 while another needs 4 and 6. If the renderer batches them, it uploads 1, 4 and 6 once each in their original order. The shader still checks the exact distance at each fragment. The meshes keep their own transforms. A large floor that overlaps every light can still need the full list.
+
+![Two meshes share fixture 4. Their batch uses three fixtures and keeps both transforms.](../plans/2026-12-24-per-draw-light-selection/batch.svg)
+
+Filtering works with light skipping on or off. Streamed draws and draws with unreliable bounds retain the full list. A primary reflection can remain visible on water beyond the light's ordinary range. Keep that reflection when checking a scene in motion. See [how to expose the controls in another level](../level-building.md#enable-per-draw-light-selection).
+
 ## Inspect the result
 
 | Lighting view | What to look for |
@@ -90,6 +106,8 @@ If a wall stays dark or the light appears on the wrong side, use the [troublesho
 ![Desktop garden with the moving light and porch lights](lighting/garden.png)
 
 The [director](../../wflevels/faery_garden/director.py) moves the lantern prop, controls the bridge shadow and reads sixteen porch positions to choose up to eight nearby fixtures. The wick follows its parent. Changing Emission leaves point power unchanged. See the [lighting investigation](../investigations/2026-12-22-lighting-mailboxes.md). Inspect [the generator](../../wflevels/faery_garden/generate.py) for the baked scenery and the [original performance study](../diagnostics/faery-garden-2026-12-21/README.md) for the earlier implementation.
+
+On cast1, [both orders of the moving night test](../diagnostics/faery-garden-lap-2026-12-22/fixture-orders.svg) improved average FPS with filtering on. The slowest 15 seconds stayed at 19.93 FPS across all four 800 × 450 laps. The [detailed comparison](../plans/2026-12-24-faery-garden-light-filter-validation.md) explains why filtering remains optional.
 
 ### Under the Beech
 
@@ -149,6 +167,8 @@ Leave **Scene resolution** at **Auto** to inherit the shared policy. Full, Half 
 
 ## Measure and release
 
-For a performance comparison, use one running build with live settings. Hold the camera, wall time, population, resolution, exposure and animation phase fixed. Show FPS. Change only one effect at a time. For the beech trial use off → on → off, settle for five seconds after each change and record three complete 30-second windows. Record FPS over time, device, backend, settings and the active light count. Restore normal defaults and replay a moving view. The seven separate builds above check correctness only.
+Replay the same moving route with the same starting time, population, resolution, exposure and animation phase. Show FPS and hide the settings panel. Change one live setting at a time in the same build. Compare rolling five-second FPS, the slowest 15 seconds, long presentation gaps and the complete lap. Revisit each setting's slowest stretch in both runs. Repeat in reverse order before changing defaults.
+
+Record the device, backend, settings and active light count. For the Beech diagnostic use off → on → off, settle for five seconds after each change and record three complete 30-second windows. Use fixed views to check image differences. The seven separate room builds above check correctness only.
 
 **Verification on 22 December 2026.** The migrated garden, village preview and seven room variants rendered on desktop GL. Recheck GLES, WebGL 2, Metal, fallback appearance, context recovery and sustained device performance before claiming parity. Earlier garden captures describe the earlier renderer path.

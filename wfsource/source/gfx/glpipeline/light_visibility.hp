@@ -3,7 +3,32 @@
 #include <gfx/glpipeline/frustum.hp>
 
 namespace wf_light {
+// Fixture bits always refer to the original scene slots, even when capture
+// has compacted the visible boxes. The primary light has a separate shader path.
+constexpr unsigned Primary = 1u << 8;
+constexpr unsigned AllLights = Primary | (Primary - 1);
+inline unsigned fixtureBits(int count) { return (1u << count) - 1; }
+
+struct FixtureList {
+    float positions[8][4], tints[8][4];
+    int count = 0;
+
+    template<class Lighting>
+    FixtureList(const Lighting& fx, unsigned mask) {
+        for (int i = 0; i < fx.fixtureCount; ++i) {
+            if (!(mask & (1u << i))) continue;
+            for (int j = 0; j < 4; ++j) {
+                positions[count][j] = fx.fixtures[i][j];
+                tints[count][j] = fx.fixtureTint[i][j];
+            }
+            ++count;
+        }
+    }
+};
+
 struct Visibility {
+    unsigned bits[9]{};
+    unsigned visibleMask = 0;
     wf_frustum::Bounds boxes[9];
     int count = -1; // no reliable camera, retain full lighting
 
@@ -47,14 +72,20 @@ struct Visibility {
                 if (!(r>0 && std::isfinite(centre) && std::isfinite(half))) return;
             }
             box.valid = true;
-            if (!box.outside(projection)) ++visible;
+            if (!box.outside(projection)) {
+                bits[visible++] = k < 0 ? Primary : 1u << k;
+            }
         }
+        visibleMask = 0;
+        for (int i = 0; i < visible; ++i) visibleMask |= bits[i];
         count = visible;
     }
 
-    bool reaches(const wf_frustum::Bounds& local, const float mv[16]) const {
-        if (count <= 0) return count != 0;
-        if (!local.valid) return true;
+    unsigned candidates() const { return count < 0 ? AllLights : visibleMask; }
+
+    unsigned mask(const wf_frustum::Bounds& local, const float mv[16], bool firstOnly = false) const {
+        if (count <= 0) return candidates();
+        if (!local.valid) return AllLights;
         float lo[3], hi[3];
         for (int i=0; i<3; ++i) {
             lo[i]=hi[i]=mv[12+i];
@@ -65,17 +96,25 @@ struct Visibility {
                 hi[i]+=std::max(a,b);
                 scale+=std::max(std::abs(a),std::abs(b));
             }
-            if (!std::isfinite(scale)) return true;
+            if (!std::isfinite(scale)) return AllLights;
             lo[i]-=.001f*scale;
             hi[i]+=.001f*scale;
         }
+        unsigned result = 0;
         for (int k=0; k<count; ++k) {
             const auto& b = boxes[k];
             if (b.lo[0]<=hi[0] && b.hi[0]>=lo[0] &&
                 b.lo[1]<=hi[1] && b.hi[1]>=lo[1] &&
-                b.lo[2]<=hi[2] && b.hi[2]>=lo[2]) return true;
+                b.lo[2]<=hi[2] && b.hi[2]>=lo[2]) {
+                result |= bits[k];
+                if (firstOnly) break;
+            }
         }
-        return false;
+        return result;
+    }
+
+    bool reaches(const wf_frustum::Bounds& local, const float mv[16]) const {
+        return mask(local, mv, true) != 0;
     }
 };
 }

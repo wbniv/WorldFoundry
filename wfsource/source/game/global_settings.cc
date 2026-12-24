@@ -78,6 +78,7 @@ void apply(const wfprops::Object& holder, bool atLoad)
             meshes.batch = *value == "1";
         }
         if (field.key == "Skip unreachable lights") meshes.skipUnreachable = *value == "1";
+        if (field.key == "Filter lights per draw") meshes.filterFixtures = *value == "1";
         if (field.key == "Specialize vertex lighting") meshes.interpolateOnly = *value == "1";
         // Present only in profiling descriptors.
         if (field.key == "Mesh comparison") meshes.profileCycle = *value == "1";

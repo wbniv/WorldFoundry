@@ -133,6 +133,7 @@ struct RBLighting {
     bool shadow = false;
     bool compactComposite = false, cullLights = false, skipUnreachable = false;
     bool interpolateOnly = false;
+    bool filterFixtures = false;
     float reflection = 0, phase = 0;
     float fixtures[8][4] = {}; // position and power
     int fixtureCount = 0;

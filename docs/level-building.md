@@ -692,6 +692,22 @@ Plan: [global level settings](plans/2026-11-22-global-level-settings.md).
 
 ### Materials and Cast1 performance
 
+#### Enable per-draw light selection
+
+Try this on levels where several point lights are active together but most static meshes overlap only a few of them. For a single lantern, start with **Skip unreachable lights**. A draw that needs that lantern has no other fixtures to remove.
+
+In the level's settings OAS, use the [shared Rendering group](../wfsource/source/oas/light_visibility.inc) once. The following example starts with whole-draw skipping enabled and list filtering disabled.
+
+```text
+@define DEFAULT_SKIP_UNREACHABLE 1
+@define DEFAULT_FILTER_FIXTURES 0
+    @include light_visibility.inc
+```
+
+If the level already includes this group, add only the filter definition before the include. Omitting `DEFAULT_FILTER_FIXTURES` hides the checkbox and leaves filtering off. Keep the shared field keys intact. [Global settings](../wfsource/source/game/global_settings.cc) reads them directly. No director code or per-mesh fixture assignments are required. [Færy Garden](../wfsource/source/oas/faerysettings.oas) also exposes an independent shader specialization switch.
+
+Rebuild the schema and level, regenerate the Android settings asset and verify the live checkbox under **Rendering**. Leave light skipping, batching, resolution and light powers fixed while comparing the filter. Check the [batch example](howto/lighting.md#choose-which-lights-a-draw-needs) before splitting meshes. Compare [moving laps](diagnostics/faery-garden-lap-2026-12-22/README.md#per-draw-light-lists) on the target device. Shorter lists can cost extra uniform uploads.
+
 #### Subdivide large surfaces around local lights
 
 A lantern can put an entire ground mesh on the full lighting program even when it lights only a few metres of snow. **Split the surface into independently drawable meshes** so the GL renderer can reject distant lights for each piece. Adding triangles inside the same draw leaves its bounds unchanged.
@@ -711,7 +727,9 @@ Start with presented FPS over time and `--frame-profile` for CPU totals and coun
 
 Compare the sampled and control means before interpreting individual sections. Detailed CPU sampling takes one frame in five. A different frame probes asynchronous GPU timings when the GL scene lighting path and timer queries are available. The remaining three use just the original frame timer. Unsupported, disjoint or pending GPU queries cannot establish a GPU cost. Report GPU measurements separately because CPU submission and GPU execution overlap.
 
-Use the [Beech profiling procedure](diagnostics/under-the-beech-cast1-2026-12-22/method.md#render-timers) for log fields and verification. Keep the camera, resolution, time of day, visible content and instrumentation fixed for feature comparisons.
+On Android, scene, bloom and composite probes use the elapsed-query target on one frame in five. The whole-frame GPU timer can use the other four. With `--frame-profile` alone the whole-frame timer can sample every frame. Check that both timers return results in a detailed capture. A GPU clock reset invalidates pending samples in both timers. The driver can defer scene work until bloom, so adding pass medians can overstate the total. See the [cast1 timer check](diagnostics/faery-garden-lap-2026-12-22/README.md#android-gpu-timer-verification).
+
+Use the [Beech profiling procedure](diagnostics/under-the-beech-cast1-2026-12-22/method.md#render-timers) for log fields and verification. Match the camera route, resolution, time of day, visible content and instrumentation across runs.
 
 Turning Bloom off still leaves the emission output and final composite in an active lighting pipeline. To measure them separately on modern GL, use the [fullscreen pass comparison](diagnostics/under-the-beech-cast1-2026-12-22/method.md#fullscreen-passes) with Full scene resolution and `--frame-profile`. Its scratch settings schema adds live Lighting views 4 (color only) and 5 (direct to screen). Keep both out of regular clock settings. Direct output skips the final color correction.
 

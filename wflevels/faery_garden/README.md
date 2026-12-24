@@ -49,7 +49,32 @@ Check Cottage Walk at 09:06:51 and 22:08:51 for the bench close-ups.
 
 ## Performance checks on cast1
 
-**Cottage Walk is the performance test.** At 800 × 450 on Chromecast HD,
+**Use the moving Cottage Walk route.** The 24 December [night comparison](../../docs/diagnostics/faery-garden-lap-2026-12-22/fixtures.svg)
+used the same APK at 800 × 450 with 1080p output on Chromecast HD.
+Only **Rendering → Filter lights per draw** changed.
+
+| Presented FPS | Off (default) | On |
+|---|---:|---:|
+| Complete 292-second lap | 22.53 | 24.10 |
+| Slowest five seconds | 19.2 | 19.8 |
+| Slowest 15 seconds | 19.93 | 19.93 |
+| 170–175 s | 20.0 | 20.0 |
+| 225–230 s | 21.4 | 22.8 |
+| 255–260 s | 20.2 | 23.2 |
+
+The filter saved GPU work at 170 seconds but the shot still ran at 20 FPS.
+At 255 seconds the main thread spent less time waiting for the display swap.
+All 292 [desktop image samples](../../docs/diagnostics/faery-garden-lap-2026-12-22/fixture-images.json)
+matched, including a replay that switched the setting between every frame.
+The [reverse pair](../../docs/plans/2026-12-24-faery-garden-light-filter-validation.md)
+ran **on at 23.80 FPS**, then **off at 22.95 FPS**. At 255 seconds it reached
+22.8 FPS on and 20.0 FPS off. The worst five seconds tied at 19.8 FPS. Every
+lap held at 20 FPS at 170 seconds and 19.93 FPS over the slowest 15 seconds.
+Keep filtering off by default.
+
+### Earlier comparisons
+
+At 800 × 450 on Chromecast HD,
 the slowest five seconds improved from 20.0 to 24.8 FPS. The original
 garden averaged 25.63 FPS and the revised garden averaged 28.61 FPS
 over the same 292 seconds in daylight. At night the revised garden
@@ -63,7 +88,7 @@ night lap averaged 22.11 FPS. A separate wing comparison measured 15.6 FPS
 at worst with opaque wings and 15.4 FPS with translucent wings.
 The [specialized vertex shader comparison](../../docs/diagnostics/faery-garden-lap-2026-12-22/interpolated.svg)
 raised the second bench bottleneck from 15.0 to 20.0 FPS and the full lap
-from 21.81 to 22.78 FPS. The new five-second minimum is 19.8 FPS.
+from 21.81 to 22.78 FPS. That pair reached a five-second minimum of 19.8 FPS.
 The goal is 30 FPS throughout the lap.
 Use Still for fixed-camera comparisons.
 
@@ -75,6 +100,10 @@ used a frozen Journey view at 640 × 360.
 
 [Complete lap report](../../docs/investigations/2026-12-22-faery-garden-lap.md) · [Compare the gardens](../../docs/diagnostics/faery-garden-lap-2026-12-22/index.html)
 
+### Repeat the night comparison
+
+Score 22:05:16–22:10:08 on the level clock. The [diagnostic procedure](../../docs/diagnostics/faery-garden-lap-2026-12-22/README.md#per-draw-light-lists)
+starts at 22:04:26 to allow 50 seconds for the scene to settle.
 Keep the clock advancing from the same start time, Garden seed at 121 and
 the FPS counter visible. A lap takes about five minutes. Compare five-second
 FPS at the same camera positions, including the bench cutaway, with the
@@ -83,7 +112,11 @@ are independent live switches. Both default on. **Skip unreachable lights**
 also defaults on. When enabled, meshes outside every local light’s range use a
 simpler shader. **Specialize vertex lighting** defaults on and selects a
 dedicated GL shader for surfaces that use interpolated lighting. Switch it
-off to compare the general shader. Keep cottage spill and bloom on when comparing this setting.
+off to compare the general shader. **Filter lights per draw** is an independent
+experiment, disabled by default. It shortens the list of secondary lights for
+static geometry while preserving batches and the primary light. See the
+[per-draw light test](../../docs/plans/2026-12-24-per-draw-light-selection.md).
+Keep cottage spill and bloom on when comparing this setting.
 
 [Moving-camera measurements](../../docs/investigations/2026-12-22-faery-garden-cpu.md) · [Renderer comparisons](../../docs/investigations/2026-12-22-faery-garden-performance.md) · [Chromecast Auto resolution](../../docs/plans/2026-12-22-chromecast-auto-resolution.md)
 

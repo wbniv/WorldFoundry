@@ -2,6 +2,7 @@
 
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
 import sys
 
@@ -39,7 +40,10 @@ work = Path(sys.argv[1])
 camera, off = capture(work, 0)
 repeat, on = capture(work, 1)
 assert camera == repeat
-assert not any(v["skip_draws"] for v in off)
+if os.environ.get("FIXTURES") == "1":
+    assert off == on, "fixture selection changed RGB, geometry or shader routing"
+else:
+    assert not any(v["skip_draws"] for v in off)
 assert any(v["skip_draws"] for v in on)
 assert all(a["indices"] == b["indices"] for a, b in zip(off, on, strict=True))
 out = dict(

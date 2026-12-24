@@ -1032,6 +1032,7 @@ public:
         if (!_scene.active) return;
         _probe = probe;
         _testLights = fx.skipUnreachable && probe == Workload::Disabled;
+        _filterFixtures = fx.filterFixtures && probe == Workload::Disabled;
         if (_probe == Workload::Depth) {
             glGetBooleanv(GL_COLOR_WRITEMASK,_savedColorMask);
             glColorMask(GL_FALSE,GL_FALSE,GL_FALSE,GL_FALSE);
@@ -1052,7 +1053,9 @@ public:
         }
         _interpolate = fx.interpolateOnly && !_styleActive && _style.watercolor.wash <= 0.f &&
                        probe == Workload::Disabled;
-        _alternateLights = {};
+        // General program is primed below. Each interpolated program is
+        // initialized on first use. Nothing is reused across lighting passes.
+        _fixtureMasks = {wf_light::fixtureBits(fx.fixtureCount), UnsetMask, UnsetMask};
         GLint prior;
         glGetIntegerv(GL_CURRENT_PROGRAM,&prior);
         glUseProgram(_sceneProgram);
@@ -1279,7 +1282,7 @@ public:
     bool BitmapTextSupported() const override { return true; }
     unsigned TextureGeneration() const override { return _contextGeneration; }
     void CaptureTextView() override {
-        if (_scene.active && _testLights) {
+        if (_scene.active && (_testLights || _filterFixtures)) {
             Flush();
             _visibleLights.capture(_scene.settings, _mv, _proj);
         }
@@ -1637,7 +1640,7 @@ public:
         _sceneProgram = 0;
         _scenePrograms = {};
         _alternates = {};
-        _testLights = false;
+        _testLights = _filterFixtures = false;
         _visibleLights.count = -1;
         _pageProgram = 0;
         _pages.clear();
@@ -1903,12 +1906,18 @@ public:
             : mesh == _curMesh && !eligible;
         if (!BatchEmpty() && (!sameSource || texture != _curTexture ||
             prelit != _curPrelit || changedConstants)) Flush();
-        // Preserve the page batch. If any member might receive light, retain
-        // the full shader for the entire draw, including earlier slots.
-        if (_scene.active && _testLights) {
-            if (BatchEmpty()) _batchLit = false;
-            if (!_batchLit && (!eligible || !(_slots & bit)))
-                _batchLit = _visibleLights.reaches(mesh->bounds, _mv);
+        // Preserve the page batch and its transforms. A newly added mesh
+        // may need lights that none of the earlier slots could see.
+        if (_scene.active && (_testLights || _filterFixtures)) {
+            if (BatchEmpty()) _batchLights = 0;
+            if (!eligible || !(_slots & bit)) {
+                if (_filterFixtures) {
+                    if ((_visibleLights.candidates() & ~_batchLights) != 0)
+                        _batchLights |= _visibleLights.mask(mesh->bounds, _mv);
+                } else if (!_batchLights) {
+                    _batchLights = _visibleLights.reaches(mesh->bounds, _mv);
+                }
+            }
         }
         if (eligible && !(_slots & bit)) {
             if (_slots) wf_profile::count(wf_profile::BatchedMeshes);
@@ -2007,7 +2016,8 @@ private:
     };
     std::array<SceneAlternate,6> _alternates{};
     wf_light::Visibility _visibleLights;
-    bool _testLights = false, _batchLit = false;
+    bool _testLights = false, _filterFixtures = false;
+    unsigned _batchLights = 0;
 
     // Variant 1 is also the existing NoLocal diagnostic. Variant 5 keeps
     // per-slot transforms for static pages. Never switch off reflections on
@@ -2015,7 +2025,7 @@ private:
     bool CanSkipLights() const {
         if (!_shader.receiveLocal) return true;
         if (_shader.code == wfshader::WATR && _scene.settings.reflection > 0.f) return false;
-        return _curMesh ? !_batchLit : _visibleLights.count == 0;
+        return _curMesh ? !_batchLights : _visibleLights.count == 0;
     }
 
     static void ReportProgram(GLuint program, unsigned variant) {
@@ -2032,7 +2042,31 @@ private:
     }
 
     bool _interpolate = false;
-    std::array<bool,2> _alternateLights{};
+    // One full scene program and its two interpolated variants. The
+    // local-light-free variants have no fixture uniforms to restore.
+    static constexpr unsigned UnsetMask = ~0u;
+    std::array<unsigned,3> _fixtureMasks{};
+
+    void BindLights(const RBLighting& fx, const SceneLocations& loc, bool alternate) {
+        unsigned& previous = _fixtureMasks[alternate ? (_slots ? 2 : 1) : 0];
+        const unsigned all = wf_light::fixtureBits(fx.fixtureCount);
+        if (previous == UnsetMask) {
+            UploadLights(fx, loc);
+            previous = all;
+        }
+        if (!_filterFixtures) return;
+        // Streamed draws have no conservative bounds. Restore the complete
+        // array when switching back to them after a filtered static draw.
+        const unsigned mask = _curMesh ? (_batchLights & all) : all;
+        if (mask == previous) return;
+        previous = mask;
+        const wf_light::FixtureList list(fx, mask);
+        glUniform1i(loc.count, list.count);
+        if (list.count) {
+            glUniform4fv(loc.fixtures, list.count, list.positions[0]);
+            glUniform4fv(loc.fixtureTint, list.count, list.tints[0]);
+        }
+    }
 
     static void UploadLights(const RBLighting& fx, const SceneLocations& loc) {
         // Bound the union of the authored fixture ranges.
@@ -2491,10 +2525,6 @@ private:
                                         : opaque ? _opaqueUniforms : _uniforms;
         if (sceneDraw) {
             const auto& fx = _scene.settings;
-            if (alternate && !skip && !_alternateLights[bool(_slots)]) {
-                UploadLights(fx, alternate->locations);
-                _alternateLights[bool(_slots)] = true;
-            }
             auto& tally = wf_profile::pacing().lights;
             if (tally.mode >= 0) {
                 const unsigned faces = (_curMesh ? (_curMesh->index32 ? _idx32.size() : _idx16.size()) : _cpu.size()) / 3;
@@ -2503,6 +2533,7 @@ private:
                 if (alternate && skip) { ++tally.skipped; tally.skippedTriangles += faces; }
             }
             const auto& loc = alternate ? alternate->locations : _sceneLoc;
+            if (!(alternate && skip)) BindLights(fx, loc, alternate != nullptr);
             glUniformMatrix4fv(loc.view,1,GL_FALSE,_textView);
             glUniform2f(loc.water,_shader.code==wfshader::WATR ? fx.reflection : 0.f,fx.phase);
             const bool baked=fx.baked && _shader.code==wfshader::LMAP && _shader.relief;

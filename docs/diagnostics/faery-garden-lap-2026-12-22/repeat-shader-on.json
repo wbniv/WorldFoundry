@@ -478,6 +478,18 @@
   "max_cpu_at": 88.497
  },
  "matched_thread": {
+  "50": {
+   "frames": 147,
+   "cpu": 2018.7,
+   "scene": 1193.1,
+   "update": 681.4,
+   "swap": 57.7,
+   "wall": 2279.7,
+   "scene_off_cpu": 76.6,
+   "update_off_cpu": 39.6,
+   "swap_off_cpu": 83.3,
+   "above_budget": 6
+  },
   "85": {
    "frames": 113,
    "cpu": 2757.6,
@@ -501,6 +513,30 @@
    "update_off_cpu": 85.5,
    "swap_off_cpu": 376.6,
    "above_budget": 101
+  },
+  "120": {
+   "frames": 99,
+   "cpu": 2294.5,
+   "scene": 1423.9,
+   "update": 728.5,
+   "swap": 58.2,
+   "wall": 3380.7,
+   "scene_off_cpu": 72.0,
+   "update_off_cpu": 71.1,
+   "swap_off_cpu": 848.1,
+   "above_budget": 58
+  },
+  "170": {
+   "frames": 99,
+   "cpu": 2020.9,
+   "scene": 1131.7,
+   "update": 746.5,
+   "swap": 58.8,
+   "wall": 3376.4,
+   "scene_off_cpu": 71.7,
+   "update_off_cpu": 100.1,
+   "swap_off_cpu": 1027.2,
+   "above_budget": 2
   },
   "215": {
    "frames": 99,
@@ -537,6 +573,18 @@
    "update_off_cpu": 46.3,
    "swap_off_cpu": 54.9,
    "above_budget": 109
+  },
+  "255": {
+   "frames": 99,
+   "cpu": 2470.4,
+   "scene": 1598.9,
+   "update": 712.4,
+   "swap": 63.7,
+   "wall": 3376.0,
+   "scene_off_cpu": 97.0,
+   "update_off_cpu": 43.9,
+   "swap_off_cpu": 355.3,
+   "above_budget": 98
   }
  },
  "profile": {
@@ -583,6 +631,13 @@
     "frustum-meshes": 82.127,
     "batched-meshes": 43.0
    },
+   "gpu": {
+    "samples": 116,
+    "issued": 118,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2230.8
+   },
    "thread": {
     "frames": 117,
     "cpu": 2633.3,
@@ -617,6 +672,13 @@
     "upload-bytes": 1172376.0,
     "frustum-meshes": 87.042,
     "batched-meshes": 41.737
+   },
+   "gpu": {
+    "samples": 116,
+    "issued": 118,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2168.9
    },
    "thread": {
     "frames": 117,
@@ -653,6 +715,13 @@
     "frustum-meshes": 90.286,
     "batched-meshes": 40.63
    },
+   "gpu": {
+    "samples": 117,
+    "issued": 119,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2101.7
+   },
    "thread": {
     "frames": 118,
     "cpu": 2634.1,
@@ -687,6 +756,13 @@
     "upload-bytes": 1172376.0,
     "frustum-meshes": 98.409,
     "batched-meshes": 37.783
+   },
+   "gpu": {
+    "samples": 113,
+    "issued": 115,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2279.5
    },
    "thread": {
     "frames": 114,
@@ -723,6 +799,13 @@
     "frustum-meshes": 121.151,
     "batched-meshes": 28.476
    },
+   "gpu": {
+    "samples": 124,
+    "issued": 126,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2146.7
+   },
    "thread": {
     "frames": 125,
     "cpu": 2376.4,
@@ -757,6 +840,13 @@
     "upload-bytes": 1172376.0,
     "frustum-meshes": 138.254,
     "batched-meshes": 23.778
+   },
+   "gpu": {
+    "samples": 124,
+    "issued": 126,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2237.4
    },
    "thread": {
     "frames": 125,
@@ -793,6 +883,13 @@
     "frustum-meshes": 150.656,
     "batched-meshes": 18.32
    },
+   "gpu": {
+    "samples": 123,
+    "issued": 125,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2251.6
+   },
    "thread": {
     "frames": 124,
     "cpu": 2123.3,
@@ -827,6 +924,13 @@
     "upload-bytes": 1172376.0,
     "frustum-meshes": 161.767,
     "batched-meshes": 11.88
+   },
+   "gpu": {
+    "samples": 131,
+    "issued": 133,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2160.0
    },
    "thread": {
     "frames": 132,
@@ -863,6 +967,13 @@
     "frustum-meshes": 167.569,
     "batched-meshes": 10.562
    },
+   "gpu": {
+    "samples": 142,
+    "issued": 144,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 1964.2
+   },
    "thread": {
     "frames": 143,
     "cpu": 2080.8,
@@ -897,6 +1008,13 @@
     "upload-bytes": 1172376.0,
     "frustum-meshes": 168.98,
     "batched-meshes": 11.311
+   },
+   "gpu": {
+    "samples": 146,
+    "issued": 148,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 1779.0
    },
    "thread": {
     "frames": 147,
@@ -933,6 +1051,13 @@
     "frustum-meshes": 169.807,
     "batched-meshes": 11.193
    },
+   "gpu": {
+    "samples": 148,
+    "issued": 150,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 1717.8
+   },
    "thread": {
     "frames": 149,
     "cpu": 1867.1,
@@ -967,6 +1092,13 @@
     "upload-bytes": 1172376.0,
     "frustum-meshes": 170.293,
     "batched-meshes": 10.28
+   },
+   "gpu": {
+    "samples": 148,
+    "issued": 150,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 1717.4
    },
    "thread": {
     "frames": 149,
@@ -1003,6 +1135,13 @@
     "frustum-meshes": 156.29,
     "batched-meshes": 17.462
    },
+   "gpu": {
+    "samples": 143,
+    "issued": 145,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 1768.7
+   },
    "thread": {
     "frames": 144,
     "cpu": 2093.8,
@@ -1037,6 +1176,13 @@
     "upload-bytes": 1172376.0,
     "frustum-meshes": 110.555,
     "batched-meshes": 37.039
+   },
+   "gpu": {
+    "samples": 126,
+    "issued": 128,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 1861.0
    },
    "thread": {
     "frames": 127,
@@ -1073,6 +1219,13 @@
     "frustum-meshes": 50.709,
     "batched-meshes": 69.598
    },
+   "gpu": {
+    "samples": 115,
+    "issued": 117,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 1954.1
+   },
    "thread": {
     "frames": 116,
     "cpu": 2697.9,
@@ -1107,6 +1260,13 @@
     "upload-bytes": 1172376.0,
     "frustum-meshes": 40.44,
     "batched-meshes": 75.707
+   },
+   "gpu": {
+    "samples": 114,
+    "issued": 116,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 1996.4
    },
    "thread": {
     "frames": 115,
@@ -1143,6 +1303,13 @@
     "frustum-meshes": 38.219,
     "batched-meshes": 76.781
    },
+   "gpu": {
+    "samples": 112,
+    "issued": 114,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2011.6
+   },
    "thread": {
     "frames": 113,
     "cpu": 2755.8,
@@ -1177,6 +1344,13 @@
     "upload-bytes": 1172376.0,
     "frustum-meshes": 142.451,
     "batched-meshes": 16.412
+   },
+   "gpu": {
+    "samples": 100,
+    "issued": 102,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 3027.7
    },
    "thread": {
     "frames": 101,
@@ -1213,6 +1387,13 @@
     "frustum-meshes": 154.17,
     "batched-meshes": 10.77
    },
+   "gpu": {
+    "samples": 98,
+    "issued": 100,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 3152.4
+   },
    "thread": {
     "frames": 99,
     "cpu": 2347.3,
@@ -1247,6 +1428,13 @@
     "upload-bytes": 1172376.0,
     "frustum-meshes": 112.633,
     "batched-meshes": 31.743
+   },
+   "gpu": {
+    "samples": 107,
+    "issued": 109,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2664.9
    },
    "thread": {
     "frames": 108,
@@ -1283,6 +1471,13 @@
     "frustum-meshes": 106.745,
     "batched-meshes": 35.1
    },
+   "gpu": {
+    "samples": 108,
+    "issued": 110,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2369.6
+   },
    "thread": {
     "frames": 109,
     "cpu": 2776.5,
@@ -1317,6 +1512,13 @@
     "upload-bytes": 1172376.0,
     "frustum-meshes": 124.953,
     "batched-meshes": 27.349
+   },
+   "gpu": {
+    "samples": 104,
+    "issued": 106,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2431.3
    },
    "thread": {
     "frames": 105,
@@ -1353,6 +1555,13 @@
     "frustum-meshes": 138.43,
     "batched-meshes": 19.06
    },
+   "gpu": {
+    "samples": 98,
+    "issued": 100,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2691.7
+   },
    "thread": {
     "frames": 99,
     "cpu": 2495.4,
@@ -1387,6 +1596,13 @@
     "upload-bytes": 1172376.0,
     "frustum-meshes": 151.37,
     "batched-meshes": 14.58
+   },
+   "gpu": {
+    "samples": 98,
+    "issued": 100,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 3122.9
    },
    "thread": {
     "frames": 99,
@@ -1423,6 +1639,13 @@
     "frustum-meshes": 159.45,
     "batched-meshes": 10.75
    },
+   "gpu": {
+    "samples": 98,
+    "issued": 100,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 3373.2
+   },
    "thread": {
     "frames": 99,
     "cpu": 2218.8,
@@ -1457,6 +1680,13 @@
     "upload-bytes": 1172376.0,
     "frustum-meshes": 148.51,
     "batched-meshes": 14.26
+   },
+   "gpu": {
+    "samples": 98,
+    "issued": 100,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 3224.5
    },
    "thread": {
     "frames": 99,
@@ -1493,6 +1723,13 @@
     "frustum-meshes": 139.28,
     "batched-meshes": 16.6
    },
+   "gpu": {
+    "samples": 98,
+    "issued": 100,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 3027.0
+   },
    "thread": {
     "frames": 99,
     "cpu": 2318.9,
@@ -1527,6 +1764,13 @@
     "upload-bytes": 1172376.0,
     "frustum-meshes": 149.62,
     "batched-meshes": 13.71
+   },
+   "gpu": {
+    "samples": 98,
+    "issued": 100,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 3294.1
    },
    "thread": {
     "frames": 99,
@@ -1563,6 +1807,13 @@
     "frustum-meshes": 162.02,
     "batched-meshes": 9.88
    },
+   "gpu": {
+    "samples": 98,
+    "issued": 100,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 3293.3
+   },
    "thread": {
     "frames": 99,
     "cpu": 2154.7,
@@ -1597,6 +1848,13 @@
     "upload-bytes": 1172376.0,
     "frustum-meshes": 180.594,
     "batched-meshes": 4.535
+   },
+   "gpu": {
+    "samples": 99,
+    "issued": 101,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2909.8
    },
    "thread": {
     "frames": 100,
@@ -1633,6 +1891,13 @@
     "frustum-meshes": 189.51,
     "batched-meshes": 1.62
    },
+   "gpu": {
+    "samples": 98,
+    "issued": 100,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2538.0
+   },
    "thread": {
     "frames": 99,
     "cpu": 1856.7,
@@ -1667,6 +1932,13 @@
     "upload-bytes": 1172376.0,
     "frustum-meshes": 190.25,
     "batched-meshes": 3.61
+   },
+   "gpu": {
+    "samples": 98,
+    "issued": 100,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2562.9
    },
    "thread": {
     "frames": 99,
@@ -1703,6 +1975,13 @@
     "frustum-meshes": 179.53,
     "batched-meshes": 8.15
    },
+   "gpu": {
+    "samples": 98,
+    "issued": 100,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 3002.1
+   },
    "thread": {
     "frames": 99,
     "cpu": 1988.9,
@@ -1737,6 +2016,13 @@
     "upload-bytes": 1172376.0,
     "frustum-meshes": 177.8,
     "batched-meshes": 9.06
+   },
+   "gpu": {
+    "samples": 98,
+    "issued": 100,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2839.8
    },
    "thread": {
     "frames": 99,
@@ -1773,6 +2059,13 @@
     "frustum-meshes": 169.96,
     "batched-meshes": 10.64
    },
+   "gpu": {
+    "samples": 98,
+    "issued": 100,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2698.8
+   },
    "thread": {
     "frames": 99,
     "cpu": 1983.1,
@@ -1807,6 +2100,13 @@
     "upload-bytes": 1172376.0,
     "frustum-meshes": 164.208,
     "batched-meshes": 11.257
+   },
+   "gpu": {
+    "samples": 99,
+    "issued": 101,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2362.2
    },
    "thread": {
     "frames": 100,
@@ -1843,6 +2143,13 @@
     "frustum-meshes": 162.731,
     "batched-meshes": 14.546
    },
+   "gpu": {
+    "samples": 117,
+    "issued": 119,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2193.1
+   },
    "thread": {
     "frames": 118,
     "cpu": 2074.6,
@@ -1877,6 +2184,13 @@
     "upload-bytes": 1172376.0,
     "frustum-meshes": 156.373,
     "batched-meshes": 18.056
+   },
+   "gpu": {
+    "samples": 140,
+    "issued": 142,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2046.8
    },
    "thread": {
     "frames": 141,
@@ -1913,6 +2227,13 @@
     "frustum-meshes": 150.321,
     "batched-meshes": 20.905
    },
+   "gpu": {
+    "samples": 135,
+    "issued": 137,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 1984.0
+   },
    "thread": {
     "frames": 136,
     "cpu": 2230.2,
@@ -1947,6 +2268,13 @@
     "upload-bytes": 1172376.0,
     "frustum-meshes": 146.5,
     "batched-meshes": 23.413
+   },
+   "gpu": {
+    "samples": 136,
+    "issued": 138,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2011.3
    },
    "thread": {
     "frames": 137,
@@ -1983,6 +2311,13 @@
     "frustum-meshes": 145.628,
     "batched-meshes": 22.949
    },
+   "gpu": {
+    "samples": 135,
+    "issued": 137,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2010.2
+   },
    "thread": {
     "frames": 136,
     "cpu": 2224.6,
@@ -2017,6 +2352,13 @@
     "upload-bytes": 1172376.0,
     "frustum-meshes": 151.2,
     "batched-meshes": 12.45
+   },
+   "gpu": {
+    "samples": 98,
+    "issued": 100,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 3355.2
    },
    "thread": {
     "frames": 99,
@@ -2053,6 +2395,13 @@
     "frustum-meshes": 154.3,
     "batched-meshes": 10.82
    },
+   "gpu": {
+    "samples": 98,
+    "issued": 100,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 3419.2
+   },
    "thread": {
     "frames": 99,
     "cpu": 2331.7,
@@ -2087,6 +2436,13 @@
     "upload-bytes": 1172376.0,
     "frustum-meshes": 105.991,
     "batched-meshes": 32.769
+   },
+   "gpu": {
+    "samples": 106,
+    "issued": 108,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2724.1
    },
    "thread": {
     "frames": 107,
@@ -2123,6 +2479,13 @@
     "frustum-meshes": 89.8,
     "batched-meshes": 40.782
    },
+   "gpu": {
+    "samples": 108,
+    "issued": 110,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2371.1
+   },
    "thread": {
     "frames": 109,
     "cpu": 2788.1,
@@ -2157,6 +2520,13 @@
     "upload-bytes": 1172376.0,
     "frustum-meshes": 131.75,
     "batched-meshes": 22.31
+   },
+   "gpu": {
+    "samples": 98,
+    "issued": 100,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2462.8
    },
    "thread": {
     "frames": 99,
@@ -2193,6 +2563,13 @@
     "frustum-meshes": 151.53,
     "batched-meshes": 15.46
    },
+   "gpu": {
+    "samples": 98,
+    "issued": 100,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2405.7
+   },
    "thread": {
     "frames": 99,
     "cpu": 2349.4,
@@ -2227,6 +2604,13 @@
     "upload-bytes": 1172376.0,
     "frustum-meshes": 151.81,
     "batched-meshes": 14.52
+   },
+   "gpu": {
+    "samples": 98,
+    "issued": 100,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2515.4
    },
    "thread": {
     "frames": 99,
@@ -2263,6 +2647,13 @@
     "frustum-meshes": 138.98,
     "batched-meshes": 17.62
    },
+   "gpu": {
+    "samples": 98,
+    "issued": 100,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2727.5
+   },
    "thread": {
     "frames": 99,
     "cpu": 2329.6,
@@ -2297,6 +2688,13 @@
     "upload-bytes": 1172376.0,
     "frustum-meshes": 125.96,
     "batched-meshes": 25.45
+   },
+   "gpu": {
+    "samples": 98,
+    "issued": 100,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2800.0
    },
    "thread": {
     "frames": 99,
@@ -2333,6 +2731,13 @@
     "frustum-meshes": 116.465,
     "batched-meshes": 27.901
    },
+   "gpu": {
+    "samples": 99,
+    "issued": 101,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2572.2
+   },
    "thread": {
     "frames": 100,
     "cpu": 2461.7,
@@ -2367,6 +2772,13 @@
     "upload-bytes": 1172376.0,
     "frustum-meshes": 111.177,
     "batched-meshes": 30.504
+   },
+   "gpu": {
+    "samples": 111,
+    "issued": 113,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2373.1
    },
    "thread": {
     "frames": 112,
@@ -2403,6 +2815,13 @@
     "frustum-meshes": 103.817,
     "batched-meshes": 34.513
    },
+   "gpu": {
+    "samples": 113,
+    "issued": 115,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2285.7
+   },
    "thread": {
     "frames": 114,
     "cpu": 2458.9,
@@ -2437,6 +2856,13 @@
     "upload-bytes": 1172376.0,
     "frustum-meshes": 96.568,
     "batched-meshes": 36.568
+   },
+   "gpu": {
+    "samples": 116,
+    "issued": 118,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2267.2
    },
    "thread": {
     "frames": 117,
@@ -2473,6 +2899,13 @@
     "frustum-meshes": 93.496,
     "batched-meshes": 37.81
    },
+   "gpu": {
+    "samples": 119,
+    "issued": 121,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2191.4
+   },
    "thread": {
     "frames": 120,
     "cpu": 2477.4,
@@ -2508,6 +2941,13 @@
     "frustum-meshes": 84.44,
     "batched-meshes": 43.302
    },
+   "gpu": {
+    "samples": 114,
+    "issued": 116,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2309.1
+   },
    "thread": {
     "frames": 115,
     "cpu": 2534.3,
@@ -2542,6 +2982,13 @@
     "upload-bytes": 1172376.0,
     "frustum-meshes": 83.052,
     "batched-meshes": 43.0
+   },
+   "gpu": {
+    "samples": 113,
+    "issued": 115,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2320.0
    },
    "thread": {
     "frames": 114,

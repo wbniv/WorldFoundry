@@ -1,0 +1,203 @@
+{
+  "job": "J-de1d49870c16",
+  "apk": "93cd64e058067b570fc2f7ee651f9a6f4a748947d146d0903845a5d4f993ffdf",
+  "rows": [
+    {
+      "lap": 2,
+      "on": false,
+      "power": 0.0,
+      "fps": 29.6,
+      "cpu": 1970.5,
+      "swap_off_cpu": 134.3,
+      "window": [
+        169.15,
+        174.177
+      ],
+      "director": 455.9,
+      "gpu": 1878.7,
+      "samples": 145
+    },
+    {
+      "lap": 3,
+      "on": true,
+      "power": 8.0,
+      "fps": 20.0,
+      "cpu": 2038.5,
+      "swap_off_cpu": 1021.4,
+      "window": [
+        169.211,
+        174.214
+      ],
+      "director": 480.0,
+      "gpu": 2867.3,
+      "samples": 98
+    },
+    {
+      "lap": 4,
+      "on": true,
+      "power": 8.0,
+      "fps": 20.0,
+      "cpu": 2034.8,
+      "swap_off_cpu": 1013.6,
+      "window": [
+        169.226,
+        174.229
+      ],
+      "director": 479.3,
+      "gpu": 2861.7,
+      "samples": 98
+    },
+    {
+      "lap": 5,
+      "on": false,
+      "power": 0.0,
+      "fps": 29.6,
+      "cpu": 1963.6,
+      "swap_off_cpu": 125.3,
+      "window": [
+        169.246,
+        174.247
+      ],
+      "director": 456.2,
+      "gpu": 1873.4,
+      "samples": 146
+    },
+    {
+      "lap": 6,
+      "on": false,
+      "power": 0.0,
+      "fps": 29.4,
+      "cpu": 1955.7,
+      "swap_off_cpu": 154.2,
+      "window": [
+        169.277,
+        174.31
+      ],
+      "director": 448.9,
+      "gpu": 1871.0,
+      "samples": 147
+    },
+    {
+      "lap": 7,
+      "on": true,
+      "power": 8.0,
+      "fps": 20.0,
+      "cpu": 2019.5,
+      "swap_off_cpu": 1031.2,
+      "window": [
+        169.371,
+        174.373
+      ],
+      "director": 476.3,
+      "gpu": 2858.5,
+      "samples": 98
+    },
+    {
+      "lap": 8,
+      "on": true,
+      "power": 8.0,
+      "fps": 20.0,
+      "cpu": 2026.9,
+      "swap_off_cpu": 1044.6,
+      "window": [
+        169.386,
+        174.389
+      ],
+      "director": 473.4,
+      "gpu": 2857.5,
+      "samples": 98
+    },
+    {
+      "lap": 9,
+      "on": false,
+      "power": 0.0,
+      "fps": 29.8,
+      "cpu": 1952.2,
+      "swap_off_cpu": 133.1,
+      "window": [
+        169.405,
+        174.439
+      ],
+      "director": 445.4,
+      "gpu": 1863.5,
+      "samples": 147
+    },
+    {
+      "lap": 10,
+      "on": false,
+      "power": 0.0,
+      "fps": 29.6,
+      "cpu": 1977.1,
+      "swap_off_cpu": 131.5,
+      "window": [
+        169.487,
+        174.52
+      ],
+      "director": 450.3,
+      "gpu": 1850.8,
+      "samples": 147
+    },
+    {
+      "lap": 11,
+      "on": true,
+      "power": 8.0,
+      "fps": 20.0,
+      "cpu": 2038.5,
+      "swap_off_cpu": 1018.4,
+      "window": [
+        169.565,
+        174.567
+      ],
+      "director": 472.4,
+      "gpu": 2847.9,
+      "samples": 98
+    },
+    {
+      "lap": 12,
+      "on": true,
+      "power": 8.0,
+      "fps": 20.0,
+      "cpu": 2049.7,
+      "swap_off_cpu": 990.6,
+      "window": [
+        169.58,
+        174.582
+      ],
+      "director": 469.6,
+      "gpu": 2844.0,
+      "samples": 98
+    },
+    {
+      "lap": 13,
+      "on": false,
+      "power": 0.0,
+      "fps": 29.8,
+      "cpu": 1951.7,
+      "swap_off_cpu": 156.1,
+      "window": [
+        169.599,
+        174.599
+      ],
+      "director": 444.4,
+      "gpu": 1850.8,
+      "samples": 147
+    }
+  ],
+  "thermal": [
+    "0"
+  ],
+  "on": {
+    "fps": 20.0,
+    "cpu": 2034.65,
+    "swap_off_cpu": 1019.97,
+    "director": 475.17,
+    "gpu": 2856.15
+  },
+  "off": {
+    "fps": 29.63,
+    "cpu": 1961.8,
+    "swap_off_cpu": 139.08,
+    "director": 450.18,
+    "gpu": 1864.7
+  }
+}

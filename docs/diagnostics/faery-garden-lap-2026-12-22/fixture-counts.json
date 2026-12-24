@@ -1,0 +1,176 @@
+{
+  "lap": {
+    "off": {
+      "views": 292,
+      "static_draws_by_fixture_count": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        40,
+        112,
+        21885
+      ],
+      "static_samples_by_fixture_count": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        883786,
+        2634387,
+        186136018
+      ],
+      "mean_per_static_draw": 7.991,
+      "mean_per_passing_static_sample": 7.977,
+      "count_uniform_writes_per_view": 3
+    },
+    "on": {
+      "views": 292,
+      "static_draws_by_fixture_count": [
+        2059,
+        7633,
+        6809,
+        2206,
+        989,
+        515,
+        446,
+        764,
+        616
+      ],
+      "static_samples_by_fixture_count": [
+        3022059,
+        16244323,
+        19731867,
+        20011353,
+        19494038,
+        17463328,
+        19493087,
+        41569864,
+        32624272
+      ],
+      "mean_per_static_draw": 2.149,
+      "mean_per_passing_static_sample": 5.009,
+      "count_uniform_writes_per_view": 31.89
+    }
+  },
+  "170-175": {
+    "off": {
+      "views": 5,
+      "static_draws_by_fixture_count": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        295
+      ],
+      "static_samples_by_fixture_count": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3930845
+      ],
+      "mean_per_static_draw": 8.0,
+      "mean_per_passing_static_sample": 8.0,
+      "count_uniform_writes_per_view": 3
+    },
+    "on": {
+      "views": 5,
+      "static_draws_by_fixture_count": [
+        15,
+        88,
+        97,
+        50,
+        1,
+        2,
+        42,
+        0,
+        0
+      ],
+      "static_samples_by_fixture_count": [
+        2006,
+        100099,
+        565491,
+        837686,
+        1124,
+        43400,
+        2381039,
+        0,
+        0
+      ],
+      "mean_per_static_draw": 2.366,
+      "mean_per_passing_static_sample": 4.643,
+      "count_uniform_writes_per_view": 23.8
+    }
+  },
+  "255-260": {
+    "off": {
+      "views": 5,
+      "static_draws_by_fixture_count": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        383
+      ],
+      "static_samples_by_fixture_count": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3559341
+      ],
+      "mean_per_static_draw": 8.0,
+      "mean_per_passing_static_sample": 8.0,
+      "count_uniform_writes_per_view": 3
+    },
+    "on": {
+      "views": 5,
+      "static_draws_by_fixture_count": [
+        12,
+        198,
+        91,
+        5,
+        12,
+        29,
+        27,
+        9,
+        0
+      ],
+      "static_samples_by_fixture_count": [
+        1102,
+        542443,
+        298158,
+        1241,
+        234536,
+        876961,
+        1190540,
+        414360,
+        0
+      ],
+      "mean_per_static_draw": 2.123,
+      "mean_per_passing_static_sample": 4.638,
+      "count_uniform_writes_per_view": 32.6
+    }
+  }
+}

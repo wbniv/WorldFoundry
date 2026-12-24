@@ -23,6 +23,7 @@ struct MeshSettings {
     bool profileCycle = false;
     bool skipUnreachable = false;
     bool interpolateOnly = false;
+    bool filterFixtures = false;
     bool compareLightVisibility = false;
 };
 MeshSettings meshSettings();

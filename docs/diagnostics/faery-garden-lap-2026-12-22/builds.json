@@ -234,5 +234,89 @@
       "lib/armeabi-v7a/libwf_dream.so": "539fad8cdc33f5961b95c76d53cbe4a8840b0c3a49c2a39ecd25a167b63a0502",
       "assets/cd.iff": "88d5159d98c60c569490ab34ae36563b1fc06c3c40dae8099f60fa634a44918a"
     }
+  },
+  "shader-render": {
+    "apk": "267cbc89125aa1b2895d009508dc775d82e9b974a0dd51530888681c5e0f0de9",
+    "args": [
+      "--vram-slot-width=2048",
+      "--vram-slot-height=1024",
+      "--render-profile",
+      "--scene-size=800x450,800x450"
+    ],
+    "digest": {
+      "lib/arm64-v8a/libwf_dream.so": "94d6a69ea4c82b9a79a1bc0b1bd4a9ab7ff7ca7bbaf941ec1d8f27c0b63d954c",
+      "lib/armeabi-v7a/libwf_dream.so": "539fad8cdc33f5961b95c76d53cbe4a8840b0c3a49c2a39ecd25a167b63a0502",
+      "assets/cd.iff": "88d5159d98c60c569490ab34ae36563b1fc06c3c40dae8099f60fa634a44918a"
+    }
+  },
+  "quarter-pacing": {
+    "apk": "3d892eef7f97c5e2707f03c958f945b34f562e55132cb5b35f5c99046e40ee77",
+    "args": [
+      "--vram-slot-width=2048",
+      "--vram-slot-height=1024",
+      "--pacing-profile",
+      "--scene-size=400x225,400x225"
+    ],
+    "digest": {
+      "lib/arm64-v8a/libwf_dream.so": "94d6a69ea4c82b9a79a1bc0b1bd4a9ab7ff7ca7bbaf941ec1d8f27c0b63d954c",
+      "lib/armeabi-v7a/libwf_dream.so": "539fad8cdc33f5961b95c76d53cbe4a8840b0c3a49c2a39ecd25a167b63a0502",
+      "assets/cd.iff": "88d5159d98c60c569490ab34ae36563b1fc06c3c40dae8099f60fa634a44918a"
+    }
+  },
+  "spill-loop": {
+    "apk": "93cd64e058067b570fc2f7ee651f9a6f4a748947d146d0903845a5d4f993ffdf",
+    "args": [
+      "--vram-slot-width=2048",
+      "--vram-slot-height=1024",
+      "--pacing-profile",
+      "--scene-size=800x450,800x450"
+    ],
+    "digest": {
+      "lib/arm64-v8a/libwf_dream.so": "94d6a69ea4c82b9a79a1bc0b1bd4a9ab7ff7ca7bbaf941ec1d8f27c0b63d954c",
+      "lib/armeabi-v7a/libwf_dream.so": "539fad8cdc33f5961b95c76d53cbe4a8840b0c3a49c2a39ecd25a167b63a0502",
+      "assets/cd.iff": "f3f04b6fca507114100b84c2b220684654bf22d099ec27e604234b9ecc73e4df"
+    }
+  },
+  "timer-render": {
+    "apk": "3a05bb364ce56281e5da70dcd2869f919addea9a98f07697cb7b5d7a28c7ab3e",
+    "args": [
+      "--vram-slot-width=2048",
+      "--vram-slot-height=1024",
+      "--render-profile",
+      "--scene-size=800x450,800x450"
+    ],
+    "digest": {
+      "lib/arm64-v8a/libwf_dream.so": "94d6a69ea4c82b9a79a1bc0b1bd4a9ab7ff7ca7bbaf941ec1d8f27c0b63d954c",
+      "lib/armeabi-v7a/libwf_dream.so": "563e2b90f7fe027cfd04faa1fbec131bf330b4a66bf510682b703b8c7ac4f6de",
+      "assets/cd.iff": "88d5159d98c60c569490ab34ae36563b1fc06c3c40dae8099f60fa634a44918a"
+    }
+  },
+  "fixtures": {
+    "apk": "82a470c325560deab88c03feddf2da9148cea9424542ef2d7be9b250865c8510",
+    "args": [
+      "--vram-slot-width=2048",
+      "--vram-slot-height=1024",
+      "--pacing-profile",
+      "--scene-size=800x450,800x450"
+    ],
+    "digest": {
+      "lib/arm64-v8a/libwf_dream.so": "355faf0d28ae0b3efeb71678c5bef797b4cae06dd9b6aab61c46754f82b46d85",
+      "lib/armeabi-v7a/libwf_dream.so": "e9070a6f952021f7b6091bd357779ea3f4f3d031e030edb0040bd1c2f10a27d9",
+      "assets/cd.iff": "02bdee856f1d8d2f8f89b4b9e7aa18cb2c196b69cfd0f6cb2c213baeca0de476"
+    }
+  },
+  "fixtures-render": {
+    "apk": "a08054bfaa3be9dbb87a10990e1f86bab5563f49cec7e8290aaf8c77d9a6f1b5",
+    "args": [
+      "--vram-slot-width=2048",
+      "--vram-slot-height=1024",
+      "--render-profile",
+      "--scene-size=800x450,800x450"
+    ],
+    "digest": {
+      "lib/arm64-v8a/libwf_dream.so": "355faf0d28ae0b3efeb71678c5bef797b4cae06dd9b6aab61c46754f82b46d85",
+      "lib/armeabi-v7a/libwf_dream.so": "e9070a6f952021f7b6091bd357779ea3f4f3d031e030edb0040bd1c2f10a27d9",
+      "assets/cd.iff": "02bdee856f1d8d2f8f89b4b9e7aa18cb2c196b69cfd0f6cb2c213baeca0de476"
+    }
   }
 }

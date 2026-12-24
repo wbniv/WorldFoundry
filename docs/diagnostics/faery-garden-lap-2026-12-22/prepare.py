@@ -13,6 +13,7 @@ parser.add_argument("work", type=Path)
 parser.add_argument("apk", type=Path)
 parser.add_argument("--night", action="store_true")
 trial = parser.add_mutually_exclusive_group()
+trial.add_argument("--fixtures", action="store_true", help="compare per-draw fixture lists on a night lap")
 trial.add_argument("--interpolated", action="store_true", help="compare specialized vertex lighting on a night lap")
 trial.add_argument("--materials", action="store_true")
 trial.add_argument(
@@ -26,7 +27,10 @@ trial.add_argument(
     help="Opaque and translucent wings plus a daytime recording entry",
 )
 parser.add_argument("--skip", action="store_true", help="Test wing opacity with light skipping enabled")
+parser.add_argument("--spill-loop", action="store_true", help="repeat 165–180 s and gate porch light power after ranking")
 args = parser.parse_args()
+if args.spill_loop and not (args.interpolated and args.night):
+    parser.error("--spill-loop requires --interpolated --night")
 if args.skip and not args.wings:
     parser.error("--skip requires --wings")
 night = args.night
@@ -40,6 +44,8 @@ s = lev.read_text()
 setting = "Glass wings" if args.wings else "Skip unreachable lights"
 if args.interpolated:
     setting = "Specialize vertex lighting"
+if args.fixtures:
+    setting = "Filter lights per draw"
 if args.materials:
     from materials_probe import make_pair
 
@@ -93,7 +99,7 @@ if args.materials:
     replace("1 sys 10 0 sys then ;", "1 sys 686 mc@ 1 sys 10 0 sys then ;")
 if args.wings:
     replace("1 sys 10 0 sys then ;", "1 sys 686 mc@ 1 sys 10 0 sys then ;")
-if args.visibility or args.interpolated:
+if args.visibility or args.interpolated or args.fixtures:
     import json
 
     assert night
@@ -121,18 +127,19 @@ names = (
     ("fg_off", "fg_on", "fg_demo")
     if args.wings
     else ("fg_off", "fg_on")
-    if args.visibility or args.interpolated
+    if args.visibility or args.interpolated or args.fixtures
     else ("fg_lap",)
 )
 # Reproduce the earlier controls even after the shipped default changes.
 light_off = "\"Skip unreachable lights\" } { 'DATA' 0l } { 'STR' \"0\" }"
 light_on = light_off.replace("0l", "1l").replace('"0"', '"1"')
 # Keep historical trials on the general shader. The shader pair starts disabled.
-replace(
-    light_on.replace("Skip unreachable lights", "Specialize vertex lighting"),
-    light_off.replace("Skip unreachable lights", "Specialize vertex lighting"),
-)
-if args.skip or args.interpolated:
+specialized = light_on.replace("Skip unreachable lights", "Specialize vertex lighting")
+if args.fixtures:
+    assert specialized in s
+else:
+    replace(specialized, light_off.replace("Skip unreachable lights", "Specialize vertex lighting"))
+if args.skip or args.interpolated or args.fixtures:
     assert light_on in s
 elif (args.wings or args.visibility) and light_on in s:
     replace(light_on, light_off)
@@ -145,6 +152,25 @@ for name in names:
             light_off.replace("Skip unreachable lights", setting),
             light_on.replace("Skip unreachable lights", setting),
         )
+        if args.spill_loop:
+            # Repeat the 15-second moving shot in ABBA order. Keep the normal
+            # live Cottage spill setting, ranking and fades active on all passes.
+            replace(
+                "266 + dup 683 mc!",
+                "dup 15 / floor dup 685 mc! 4 mc-mod dup 0 = swap 3 = + if 1 else 0 then 686 mc! "
+                "15 mc-mod 481 + dup 683 mc!",
+            )
+            replace("mc-spill 683 mc@", "0 687 mc! mc-spill 683 mc@")
+            replace(
+                "i 260 + mc@ 430 + mc@ * mc-night-factor *",
+                "i 260 + mc@ 430 + mc@ * mc-night-factor * 686 mc@ * "
+                "dup 687 mc@ + 687 mc!",
+            )
+            replace(
+                "drop -1 then 1 sys 10 0 sys then ;",
+                "drop -1 then 1 sys 685 mc@ 1 sys 686 mc@ 1 sys 687 mc@ 1 sys "
+                "536 mc@ 1 sys 10 0 sys then ;",
+            )
     lev.write_text(s)
     run(
         ["bash", "wftools/wf_blender/build_level_binary.sh", "faery_garden"],
@@ -180,7 +206,7 @@ profiles = (
     ("frame",)
     if args.materials
     else ("pacing",)
-    if args.visibility or args.interpolated or args.wings
+    if args.visibility or args.interpolated or args.fixtures or args.wings
     else ("pacing", "render")
 )
 for profile in profiles:

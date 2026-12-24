@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>2026-12-24-faery-garden-light-filter-validation</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; max-width: 900px; margin: 40px auto; padding: 0 20px; color: #1f2328; line-height: 1.5; }
+  p { margin: 0 0 1em 0; break-inside: avoid; }
+  h1 { border-bottom: 1px solid #d1d9e0; padding-bottom: 8px; }
+  h2 { border-bottom: 1px solid #d1d9e0; padding-bottom: 6px; margin-top: 24px; }
+  h3 { margin-top: 20px; }
+  h4 { margin-top: 16px; }
+  img { border-radius: 8px; margin: 4px; vertical-align: top; max-width: 100%; height: auto; }
+  img.interactive-svg { display: block; max-width: 100%; width: auto; height: auto; margin: 4px; border-radius: 8px; overflow: hidden; }
+  ul, ol { padding-left: 2em; }
+  li { margin-bottom: 4px; }
+  li.ol-suffix::marker { content: attr(data-marker) " "; }
+  li.task { list-style: none; margin-left: -1.5em; }
+  li.task input { margin-right: 6px; }
+  /* Delegation tier + status badges on TODO items (see rules/process/delegation.md in the Claude config dir).
+     Tier hue tracks cost: slate T0 -> teal/blue for sonnet -> amber/red for opus
+     -> violet T5 (do it inline, no subagent). */
+  .tier, .tstat { display: inline-block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.72em; font-weight: 600; line-height: 1.5; padding: 1px 6px; border-radius: 10px; margin-right: 6px; vertical-align: 1px; letter-spacing: 0.02em; }
+  .tier-0 { background: #eceff1; color: #455a64; }
+  .tier-1 { background: #d7f2ee; color: #0f6b5f; }
+  .tier-2 { background: #d9e8fb; color: #14508f; }
+  .tier-3 { background: #fdeacd; color: #8a5300; }
+  .tier-4 { background: #fbdcdc; color: #99201d; }
+  .tier-5 { background: #e9ddfa; color: #5b2ea6; }
+  .tstat-wip { background: #fff3c4; color: #7a5c00; }
+  .tstat-verify { background: #dbeafe; color: #1e4b8f; }
+  /* In-person official-visit question sheets: a question followed by a
+     labeled space to record the answer at the counter. Previously these
+     classes had no CSS at all, so admin-answer-line rendered as nothing
+     visible -- multiple consecutive empty inline spans collapsed to zero
+     width instead of stacking as separate writable lines. */
+  .admin-response { display: block; margin: 6px 0 12px; padding: 8px 12px; background: #f6f8fa; border: 1px solid #d1d9e0; border-radius: 6px; }
+  .admin-response-label { display: block; font-weight: 600; margin-bottom: 4px; color: #455a64; }
+  .admin-answer-line { display: block; min-height: 1.7em; border-bottom: 1px dashed #9aa5b1; margin: 3px 0; }
+  .admin-answer-line[data-label]::before { content: attr(data-label) ": "; font-weight: 600; color: #455a64; }
+  a { color: #0969da; text-decoration: none; }
+  .document-companions { margin: -8px 0 20px; color: #656d76; font-size: 0.88em; line-height: 1.5; }
+  .document-companions-label { font-weight: 600; }
+  .document-companions a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+  .toc-compact { display:grid; grid-template-columns:repeat(auto-fit,minmax(14rem,1fr)); gap:12px 22px; margin:18px 0 26px; padding:14px 16px; border:1px solid #d1d9e0; border-radius:7px; background:#f6f8fa; font-size:.9em; line-height:1.55; }
+  .toc-group { min-width:0; }
+  .toc-group strong { display:block; margin-bottom:2px; color:#24292f; font-size:.84em; letter-spacing:.04em; text-transform:uppercase; }
+  .toc-group a { text-decoration:none; }
+  .toc-group a:hover { text-decoration:underline; }
+  code { background: #f6f8fa; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+  pre { background: #f6f8fa; padding: 16px; border-radius: 6px; overflow-x: auto; }
+  pre code { background: none; padding: 0; }
+  blockquote { border-left: 4px solid #d1d9e0; margin: 16px 0; padding: 4px 16px; color: #656d76; }
+  blockquote p { margin: 4px 0; }
+  .alert { border-left: 4px solid; margin: 16px 0; padding: 8px 16px; border-radius: 0 6px 6px 0; }
+  .alert p { margin: 4px 0; }
+  .alert-title { font-weight: 600; margin: 0 0 4px 0 !important; }
+  .alert-note      { border-color: #0969da; background: #ddf4ff66; }
+  .alert-note      .alert-title { color: #0969da; }
+  .alert-tip       { border-color: #1a7f37; background: #dafbe166; }
+  .alert-tip       .alert-title { color: #1a7f37; }
+  .alert-important { border-color: #8250df; background: #fbefff66; }
+  .alert-important .alert-title { color: #8250df; }
+  .alert-warning   { border-color: #9a6700; background: #fff8c566; }
+  .alert-warning   .alert-title { color: #9a6700; }
+  .alert-caution   { border-color: #cf222e; background: #ffebe966; }
+  .alert-caution   .alert-title { color: #cf222e; }
+  del { color: #656d76; }
+  table { border-collapse: separate; border-spacing: 0; width: auto; max-width: 100%; margin: 18px 0; border: 1px solid #d1d9e0; border-radius: 9px; overflow: hidden; }
+  th, td { border: 0; border-bottom: 1px solid #d8dee4; padding: 9px 13px; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  th + th, td + td { border-left: 1px solid #e6e9ed; }
+  tbody tr:last-child td { border-bottom: 0; }
+  th { background: #eef2f6; font-weight: 700; letter-spacing: .01em; }
+  table.comparison-table { width: 100%; table-layout: auto; }
+  table.comparison-table th:first-child, table.comparison-table td:first-child { background: #f6f8fa; font-weight: 650; }
+  table.comparison-table tbody tr:hover td { background-color: rgba(9,105,218,.045); }
+  table.comparison-table tbody tr:hover td:first-child { background-color: #eef3f8; }
+  table.record-table { width: auto; max-width: 100%; font-size: .94em; }
+  table.record-table th:first-child, table.record-table td:first-child { width: 34%; background: #f6f8fa; font-weight: 650; }
+  table.timeline-table { width: 100%; }
+  table.timeline-table th:first-child, table.timeline-table td:first-child { width: 9.5rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  table.catalog-table { width: 100%; }
+  table.catalog-table tbody tr:nth-child(even) td { background-color: rgba(127,127,127,.035); }
+  tr:nth-child(even) { background: #f6f8fa; }
+  tr.note-row td { background: #fafafa; font-size: 0.88em; color: #555; padding: 3px 12px 5px 20px; border-top: none; }
+  td pre { margin: 0; padding: 4px 6px; background: #f0f0f0; border-radius: 3px; white-space: pre-wrap; overflow-wrap: break-word; font-size: 0.82em; border: none; }
+  td code { white-space: inherit; overflow-wrap: normal; }
+  td code.brk { overflow-wrap: anywhere; }
+  /* Command-line options are semantic atoms. A leading dash is never a legal
+     break point, and neither is any position within the option token. This
+     higher-specificity class overrides table and long-token wrapping rules. */
+  code.cli { white-space: nowrap; overflow-wrap: normal; word-break: normal; hyphens: none; }
+  /* Default: code spans in a table cell are ATOMIC. overflow-wrap:normal so a
+     short token (snes_ppu.h, an address like $420B, an identifier) never breaks
+     mid-string when auto-table-layout squeezes a narrow column — the SRC
+     atomic-token rule. white-space:inherit (not normal) lets <code> inside <span
+     style="white-space:nowrap"> stay nowrap (LICENSES-VENDORED.md).
+     The parser adds .brk to any code token whose longest unbroken run is long
+     (>= CODE_BREAK_LEN — a 64-char sha256, a long path): overflow-wrap:anywhere
+     feeds the broken width into the auto table-layout min-content sizing so the
+     hash wraps and the column shrinks, instead of being sized to the whole token
+     and squeezing sibling cells into tall narrow strips (SOURCES.md). anywhere is
+     a no-op under an inherited white-space:nowrap, so nowrap parents above are
+     unaffected either way. */
+  hr { border: none; border-top: 1px solid #d1d9e0; margin: 24px 0; }
+  .mermaid-diagram { margin: 24px -20px; }
+  .mermaid-diagram svg { width: 100%; height: auto; }
+  .iff-diagram { margin: 20px 0; overflow-x: auto; color: #1f2328; }
+  .iff-diagram svg { max-width: 100%; height: auto; display: block; }
+  .math-display { text-align: center; margin: 20px 0; font-size: 1.15em; overflow-x: auto; }
+  .math-display svg { vertical-align: middle; max-width: 100%; }
+  .math-inline svg { display: inline-block; }
+  .math-fallback { color: #cf222e; }
+  pre.math-fallback { background: #fff8f8; border-left: 3px solid #cf222e; }
+  .frontmatter { display: flex; gap: 24px; align-items: flex-start; background: #f6f8fa; border: 1px solid #d1d9e0; border-radius: 6px; padding: 16px 20px; margin: 0 0 20px 0; font-size: 0.92em; }
+  .fm-icon { font-size: 100pt; line-height: 1; flex-shrink: 0; }
+  .fm-rows { flex: 1; min-width: 0; }
+  .fm-row { display: flex; gap: 12px; padding: 3px 0; align-items: baseline; }
+  .fm-key { font-weight: 600; color: #57606a; min-width: 110px; flex-shrink: 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9em; }
+  .fm-value { color: #1f2328; overflow-wrap: anywhere; flex: 1; }
+  .fm-nested { padding-left: 18px; border-left: 2px solid #d1d9e0; margin: 2px 0 2px 12px; }
+  .mono { filter: grayscale(100%); }
+  .icon { font-size: 1.9em; line-height: 1; vertical-align: middle; }
+  .version-history { margin-top: 24px; padding-top: 12px; border-top: 1px solid #d1d9e0; font-size: 0.75em; }
+  .version-history h1, .version-history h2, .version-history h3 { font-size: 1em; border: none; margin: 8px 0 4px; font-weight: 600; }
+  .version-history p { margin: 4px 0; }
+  .version-history ul { padding-left: 1.6em; margin: 4px 0; }
+  .version-history li { margin-bottom: 2px; }
+  .version-history table { margin: 8px 0; }
+  .version-history th, .version-history td { padding: 4px 10px; }
+  /* Bundled-asset visualizer (skills): two-pane file browser — directory tree /
+     file selector on the left, file viewer on the right — + runnable iframe. */
+  .bundle-assets { margin-top: 24px; padding-top: 12px; border-top: 1px solid #d1d9e0; font-size: 0.85em; color: #1f2328; }
+  .bundle-assets > .ba-title { font-size: 1.1em; border: none; margin: 0 0 8px; padding: 0; }
+  .ba-summary { font-weight: 600; color: #57606a; margin-bottom: 10px; }
+  .ba-browser { display: flex; gap: 12px; align-items: flex-start; flex-wrap: wrap; }
+  .ba-tree { flex: 0 0 260px; max-height: 600px; overflow: auto; border: 1px solid #eaecef; border-radius: 6px; padding: 6px; background: #fff; }
+  .ba-views { flex: 1 1 360px; min-width: 0; border: 1px solid #eaecef; border-radius: 6px; background: #fff; overflow: hidden; }
+  .ba-dir { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #57606a; font-weight: 600; margin: 8px 0 2px; padding: 0 6px; font-size: 0.92em; }
+  .ba-group { margin-bottom: 2px; }
+  .ba-row { display: flex; align-items: center; width: 100%; text-align: left; border: 0; background: transparent; cursor: pointer; padding: 4px 8px; border-radius: 4px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: inherit; gap: 3px; }
+  .ba-conn { flex-shrink: 0; color: #c8d0da; font-size: 0.88em; user-select: none; }
+  .ba-icon { flex-shrink: 0; display: inline-block; min-width: 20px; text-align: center; font-size: 0.68em; font-weight: 700; border-radius: 2px; padding: 0 2px; line-height: 1.55; }
+  .ba-row:hover { background: #f0f3f6; }
+  .ba-row.active { background: #ddf4ff; }
+  .ba-row-run.active, .ba-row-run { color: #bc4c00; }
+  .ba-name { font-weight: 600; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ba-badge { color: #8b949e; font-size: 0.85em; font-weight: 400; }
+  .ba-view { display: none; }
+  .ba-view.active { display: block; }
+  .ba-view-head { display: flex; align-items: center; padding: 6px 10px; border-bottom: 1px solid #eaecef; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; background: #f6f8fa; border-radius: 6px 6px 0 0; }
+  .ba-pre { margin: 0; max-height: 600px; overflow: auto; font-size: 0.82em; border-radius: 0; }
+  .ba-img { display: block; max-width: 100%; margin: 10px; border-radius: 4px; }
+  .ba-meta { color: #57606a; font-style: italic; padding: 10px; }
+  .ba-note { color: #9a6700; font-size: 0.85em; margin: 4px 0 8px; padding: 0 6px; }
+  .ba-run { display: block; width: 100%; min-height: 560px; border: 0; }
+  /* Live HTML preview shown in the viewer pane when an .html file is selected. */
+  .ba-preview { margin: 0; border: 0; background: #fff; overflow: hidden; }
+  .ba-preview-head { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-bottom: 1px solid #eaecef; background: #f6f8fa; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .ba-zoom { margin-left: auto; display: flex; gap: 4px; }
+  .ba-z-btn { border: 1px solid #d1d9e0; background: #fff; border-radius: 3px; cursor: pointer; padding: 1px 8px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #57606a; font-size: 0.82em; line-height: 1.6; }
+  .ba-z-btn:hover { background: #f0f3f6; border-color: #b0b8c1; }
+  .ba-z-btn.ba-z-active { background: #ddf4ff; border-color: #79c0ff; color: #0969da; font-weight: 600; }
+  .ba-zoom-wrap { overflow: auto; background: #fff; max-height: 85vh; }
+  .ba-preview-frame { border: 0; transform-origin: 0 0; display: block; background: #fff; }
+  .ba-toolbar { display: flex; align-items: center; gap: 4px; padding: 5px 10px; border-bottom: 1px solid #eaecef; background: #f6f8fa; }
+  .ba-fs-label { color: #8b949e; font-size: 0.82em; margin-right: 2px; }
+  .ba-fs-btn { border: 1px solid #d1d9e0; background: #fff; border-radius: 3px; cursor: pointer; padding: 1px 7px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #57606a; font-size: 0.85em; line-height: 1.6; }
+  .ba-fs-btn:hover { background: #f0f3f6; border-color: #b0b8c1; }
+  .ba-fs-btn.ba-fs-active { background: #ddf4ff; border-color: #79c0ff; color: #0969da; font-weight: 600; }
+  .ba-fmt-btn { border: 1px solid #d1d9e0; background: #fff; border-radius: 3px; cursor: pointer; padding: 1px 7px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #57606a; font-size: 0.82em; line-height: 1.6; margin-left: auto; }
+  .ba-fmt-btn:hover { background: #f0f3f6; border-color: #b0b8c1; }
+  .ba-fmt-btn.ba-fmt-active { background: #ddf4ff; border-color: #79c0ff; color: #0969da; }
+  @media print {
+    body { max-width: 100%; margin: 0; }
+    img { break-inside: avoid; }
+    tr { break-inside: avoid; }
+    /* Never orphan a heading at the foot of a page: keep it with the content
+       that follows, and never split a heading across pages. Paragraphs and
+       list items keep at least three lines either side of a break. */
+    h1, h2, h3, h4, h5, h6 {
+      break-after: avoid-page; page-break-after: avoid;
+      break-inside: avoid;     page-break-inside: avoid;
+    }
+    p, li, blockquote { orphans: 3; widows: 3; }
+    /* A heading immediately followed by a table or figure travels with it. */
+    h1 + table, h2 + table, h3 + table, h4 + table,
+    h1 + figure, h2 + figure, h3 + figure, h4 + figure { break-before: avoid; }
+    /* Expand all <details> so their content (SVG diagrams, etc.) prints. */
+    details > :not(summary) { display: block !important; }
+    .mermaid-diagram { margin: 24px 0; page-break-inside: avoid; }
+    /* A diagram taller than a page cannot satisfy break-inside:avoid, so the
+       browser leaves the rest of the previous page blank and strands the
+       heading above it. Scale any diagram to fit one page instead. */
+    .mermaid-diagram svg { max-height: 8in; width: auto; max-width: 100%; height: auto; }
+    /* A lead-in paragraph (MappingitontoX.) stays with the diagram, figure,
+       code block, table or image it introduces, like a heading does. */
+    p:has(+ .mermaid-diagram), p:has(+ figure), p:has(+ pre), p:has(+ table),
+    p:has(+ p > img), p:has(+ p > a > img), p:has(+ img), p:has(+ a > img) { break-after: avoid-page; page-break-after: avoid; }
+    .math-display, .iff-diagram { page-break-inside: avoid; }
+    .document-companions { break-inside: avoid; color: #555; }
+    .toc-compact { grid-template-columns:repeat(2,minmax(0,1fr)); break-inside:avoid; background:none; }
+    /* Interactive revision history is screen-only. Legacy authored history and
+       bundled assets remain printable appendices. */
+    .doc-history { display: none !important; }
+    .version-history, .bundle-assets { break-before: page; }
+    /* On paper there is no clicking: hide the tree and reveal every viewer
+       stacked (each carries its filename header), lift the scroll caps, and
+       drop the sandboxed emulator (it cannot print). */
+    .ba-tree { display: none; }
+    .ba-views { border: 0; }
+    .ba-view { display: block !important; break-inside: avoid; border-bottom: 1px solid #eaecef; margin-bottom: 8px; }
+    .ba-pre { max-height: none; overflow: visible; }
+    .ba-run { display: none; }
+    /* The live HTML preview iframe can't print — the doc body's own
+       screenshots/mockups carry the visual on paper. */
+    .ba-preview { display: none; }
+    .ba-toolbar { display: none; }
+    .ba-fmt-btn { display: none; }
+    .ba-pre[hidden] { display: none !important; }
+    /* Frontmatter: simple clean format for print, works regardless of style
+       pack or the browser Background Graphics toggle. Strips all decorative
+       elements (backgrounds, pseudo-elements, fancy layout) → plain box. */
+    .frontmatter {
+      display: flex !important;
+      gap: 12px !important;
+      align-items: flex-start !important;
+      background: none !important;
+      border: 1px solid #888 !important;
+      border-radius: 0 !important;
+      padding: 10px 14px !important;
+      margin: 0 0 16px 0 !important;
+      box-shadow: none !important;
+      break-inside: avoid;
+      font-size: 0.85em !important;
+      position: static !important;
+      grid-template-columns: unset !important;
+    }
+    .frontmatter::before, .frontmatter::after { display: none !important; }
+    .fm-icon {
+      font-size: 28pt !important;
+      width: auto !important;
+      height: auto !important;
+      background: none !important;
+      border: none !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      line-height: 1 !important;
+      flex-shrink: 0 !important;
+      filter: none !important;
+      align-self: center !important;
+    }
+    .fm-icon::after { display: none !important; }
+    .fm-rows {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 0 !important;
+      padding: 0 !important;
+      flex: 1 !important;
+      min-width: 0 !important;
+      grid-template-columns: unset !important;
+    }
+    .fm-rows::before, .fm-rows::after { display: none !important; }
+    .fm-row {
+      display: flex !important;
+      gap: 10px !important;
+      padding: 2px 0 !important;
+      border-bottom: none !important;
+    }
+    .fm-key {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace !important;
+      font-size: 0.82em !important;
+      font-weight: 600 !important;
+      color: #555 !important;
+      min-width: 90px !important;
+      flex-shrink: 0 !important;
+      text-transform: uppercase !important;
+      letter-spacing: normal !important;
+      text-align: left !important;
+      line-height: 1.4 !important;
+      width: auto !important;
+    }
+    .fm-value {
+      font-family: inherit !important;
+      font-size: 0.9em !important;
+      font-weight: normal !important;
+      color: #000 !important;
+      line-height: 1.4 !important;
+    }
+    .fm-nested {
+      padding-left: 12px !important;
+      border-left: 1px solid #ccc !important;
+      margin: 2px 0 !important;
+    }
+  }
+  .frontmatter[data-type=plan] { background:#f0f6ff; border-color:#a5c7f5; }
+  body[data-doc-type=plan] h2[data-section] { padding-left:14px; border-left:4px solid #d1d9e0; margin-left:0; border-bottom:none; }
+  body[data-doc-type=plan] h2[data-section=context]        { border-left-color:#0969da; }
+  body[data-doc-type=plan] h2[data-section=verification]   { border-left-color:#1a7f37; }
+  body[data-doc-type=plan] h2[data-section=approach]       { border-left-color:#bf8700; }
+  body[data-doc-type=plan] h2[data-section=files]          { border-left-color:#7c3aed; }
+  body[data-doc-type=plan] h2[data-section=changes]        { border-left-color:#7c3aed; }
+  body[data-doc-type=plan] h2[data-section=scope]          { border-left-color:#57606a; }
+  body[data-doc-type=plan] h2[data-section=design]         { border-left-color:#0d7b5e; }
+  body[data-doc-type=plan] h2[data-section=implementation] { border-left-color:#bc4c00; }
+  body[data-doc-type=plan] h2[data-section=notes]          { border-left-color:#57606a; }
+  /* --- motion tokens: real-time ms durations, ONE knob; zeroed by reduced-motion AND print --- */
+  :root { --mo-scale:1; --mo-fast:calc(150ms * var(--mo-scale)); --mo-med:calc(320ms * var(--mo-scale)); --mo-ease:cubic-bezier(.2,.7,.3,1); }
+  @media (prefers-reduced-motion: reduce) { :root { --mo-scale:0; } }
+  /* --- document history: interactive timeline footer (Layer 2) --- */
+  .doc-history { margin-top:24px; padding-top:12px; border-top:1px solid #d1d9e0; font-size:0.82em; color:#57606a; }
+  .dh-summary { display:flex; flex-wrap:wrap; gap:14px; align-items:center; font-weight:600; margin-bottom:10px; }
+  .dh-history-help { margin-left:auto; position:relative; font-weight:400; }
+  .dh-history-help summary { color:#0969da; cursor:pointer; font-weight:600; list-style:none; }
+  .dh-history-help summary::-webkit-details-marker { display:none; }
+  .dh-history-help p { position:absolute; z-index:5; right:0; top:calc(100% + 6px); width:min(28rem,80vw); margin:0; padding:10px 12px; border:1px solid #d1d9e0; border-radius:6px; background:#fff; color:#24292f; box-shadow:0 6px 20px rgba(0,0,0,.14); font-weight:400; }
+  .dh-history-help summary:focus-visible { outline:2px solid #0969da; outline-offset:2px; }
+  .dh-timeline { list-style:none; margin:0; padding:0; position:relative; }
+  .dh-timeline::before { content:""; position:absolute; left:85px; top:6px; bottom:6px; width:2px; background:#d1d9e0; }
+  .dh-node { position:relative; display:grid; grid-template-columns:74px 1fr; gap:18px; padding:5px 0; align-items:start; }
+  .dh-node.dh-faded { opacity:.3; }
+  .dh-date { color:#57606a; text-align:right; font-variant-numeric:tabular-nums; }
+  .dh-rev { display:block; font-weight:700; color:#1f2328; }
+  .dh-d { display:block; font-size:0.85em; color:#8b949e; }
+  .dh-dot { position:absolute; left:79px; top:7px; width:13px; height:13px; padding:0; border-radius:50%; border:2px solid #fff; background:#0969da; box-shadow:0 0 0 1px #d1d9e0; cursor:pointer; }
+  .dh-dot-static { background:transparent !important; border-color:#8b949e; box-shadow:none; cursor:default; }
+  .dh-title-row { display:flex; align-items:center; gap:7px; min-width:0; }
+  .dh-subject { appearance:none; border:0; background:none; color:#0969da; padding:0; margin:0; font:inherit; font-weight:inherit; line-height:inherit; text-align:left; cursor:pointer; min-width:0; }
+  .dh-subject-static { color:#57606a; cursor:default; }
+  .dh-subject-static:hover { text-decoration:none; }
+  .dh-no-survivor { color:#8b949e; border-bottom:1px dotted #8b949e; font:600 .78em ui-monospace,SFMono-Regular,Menlo,monospace; white-space:nowrap; }
+  .dh-subject:focus-visible, .dh-dot:focus-visible, .dh-github-link:focus-visible { outline:2px solid #0969da; outline-offset:2px; }
+  .dh-github-link { display:inline-flex; align-items:center; justify-content:center; flex:0 0 26px; width:26px; height:24px; border:1px solid transparent; border-radius:5px; color:#57606a; }
+  .dh-github-link:hover { color:#24292f; background:#f6f8fa; border-color:#d1d9e0; }
+  .dh-github-link svg { display:block; flex:none; width:15px !important; height:15px !important; max-width:15px; max-height:15px; fill:currentColor; }
+  .dh-meta { color:#57606a; font-size:0.92em; }
+  .dh-add { color:#1a7f37; }
+  .dh-del { color:#cf222e; }
+  .dh-node[data-age="recent"]  .dh-dot { background:#cf222e; }
+  .dh-node[data-age="week"]    .dh-dot { background:#bc4c00; }
+  .dh-node[data-age="month"]   .dh-dot { background:#bf8700; }
+  .dh-node[data-age="quarter"] .dh-dot { background:#54aeff; }
+  .dh-node[data-age="old"]     .dh-dot { background:#afb8c1; }
+  /* --- in-document date gutter (Layer 1; only present when blocks carry data-date) --- */
+  body[data-history] { position:relative; padding-left:104px; }
+  body[data-history]::before { content:""; position:absolute; top:0; bottom:0; left:92px; border-left:1px solid #eaecef; }
+  [data-date-show]::before { content:"rev " attr(data-rev) "\A" attr(data-date); position:absolute; left:0; width:80px; text-align:right; font:0.66em ui-monospace, SFMono-Regular, Menlo, monospace; color:#8b949e; white-space:pre; line-height:1.2; }
+  /* table-internal rows must NOT get the gutter ::before: on a <tr>/<td> the browser hosts
+     generated content in an anonymous table-cell, adding a phantom leading column that shifts
+     every body cell one column right of the header. The <table> keeps its own marker, and
+     per-row history still drives the scrub-highlight via data-commit. (!important: the per-age
+     [data-age=working][data-date-show]::before content rule below is MORE specific — two attrs
+     vs this element+attr selector — so a plain content:none loses to it, and working-tree table
+     rows still grew the phantom cell. The bang makes the suppression win regardless.) */
+  tr[data-date-show]::before, thead[data-date-show]::before, tbody[data-date-show]::before, th[data-date-show]::before, td[data-date-show]::before { content:none !important; }
+  /* headings are tall — a 2-line marker straddles them, so show a single-line rev */
+  h1[data-date-show]::before, h2[data-date-show]::before, h3[data-date-show]::before, h4[data-date-show]::before { content:"rev " attr(data-rev); white-space:nowrap; }
+  [data-age="recent"][data-date-show]::before { color:#cf222e; }
+  [data-age="week"][data-date-show]::before { color:#bc4c00; }
+  [data-age="month"][data-date-show]::before { color:#bf8700; }
+  [data-age="quarter"][data-date-show]::before { color:#3592ff; }
+  [data-age="old"][data-date-show]::before { color:#8b949e; }
+  [data-age="working"][data-date-show]::before { content:"working"; color:#1a7f37; font-style:italic; }
+  /* --- click-to-highlight (timeline-driven): dim others, mark this commit's blocks
+        with a left accent bar, and underline the exact words it changed --- */
+  body[data-history] [data-commit] { transition:opacity var(--mo-med) var(--mo-ease); }
+  body[data-active-commit] [data-commit] { opacity:.5; }
+  body[data-active-commit] [data-commit].dh-match { opacity:1; }
+  body[data-active-commit] .dh-node[data-highlightable="false"] { opacity:.68; }
+  body[data-active-commit] .dh-node { transition:opacity var(--mo-med) var(--mo-ease), background-color var(--mo-med) var(--mo-ease), box-shadow var(--mo-med) var(--mo-ease); }
+  body[data-active-commit] .dh-node.dh-match { background:color-mix(in srgb, var(--accent,#0969da) 6%, transparent); box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--accent,#0969da) 28%, transparent); border-radius:6px; }
+  body[data-active-commit] :not(.dh-node):not(.dh-word)[data-commit].dh-match { border-left:3px solid var(--accent,#0969da); padding-left:9px; margin-left:-12px; }
+  body[data-active-commit] [data-commit].dh-word.dh-match { text-decoration:underline; text-decoration-color:var(--accent,#bf8700); text-decoration-thickness:2px; text-underline-offset:2px; }
+  /* one-shot accent ring on the activated commit dot (preserves the resting 1px ring) */
+  @keyframes dh-ring { from { box-shadow:0 0 0 1px #d1d9e0, 0 0 0 3px var(--accent,#0969da); } to { box-shadow:0 0 0 1px #d1d9e0, 0 0 0 13px rgba(9,105,218,0); } }
+  .dh-node.dh-match .dh-dot { animation:dh-ring var(--mo-med) var(--mo-ease) 1; }
+  /* one-shot accent tint flash on the block we scroll to / replay */
+  @keyframes dh-pulse { 0% { background:color-mix(in srgb, var(--accent,#0969da) 22%, transparent); } 100% { background:transparent; } }
+  .dh-pulse { animation:dh-pulse var(--mo-med) var(--mo-ease) 1; border-radius:3px; }
+  /* hover affordances + token-timed scrub crossfade */
+  .dh-dot { transition:transform var(--mo-fast) var(--mo-ease); }
+  .dh-node:hover .dh-dot { transform:scale(1.25); }
+  .dh-subject:hover { text-decoration:underline; }
+  .dh-node { transition:opacity var(--mo-med) var(--mo-ease); }
+  @media (max-width:720px) {
+    .dh-title-row { align-items:flex-start; flex-wrap:wrap; }
+    .dh-subject { overflow-wrap:anywhere; }
+  }
+  /* rewind slider: the timeline rail is the track; a draggable thumb marks the as-of revision */
+  .dh-timeline { touch-action:none; }
+  .dh-scrub { position:absolute; left:77px; width:18px; height:26px; padding:0; margin:0; border:1px solid #0b5cab; border-radius:5px; background:#0969da; box-shadow:0 1px 4px rgba(0,0,0,.35); cursor:grab; z-index:3; display:flex; align-items:center; justify-content:center; transition:top var(--mo-fast) var(--mo-ease); }
+  .dh-scrub::before { content:"⇕"; color:#fff; font-size:12px; line-height:1; }
+  .dh-scrub:hover { background:#0b5ed7; }
+  .dh-scrub:active { cursor:grabbing; }
+  .dh-scrub:focus-visible { outline:2px solid #0969da; outline-offset:2px; }
+  body[data-asof] .dh-scrub { background:#bc4c00; border-color:#9a3d00; }
+  .dh-asof { color:#bc4c00; font-weight:600; }
+  /* document blocks newer than the as-of revision: dimmed + desaturated (rewound away) */
+  .dh-future { opacity:.2; filter:grayscale(.6); transition:opacity var(--mo-med) var(--mo-ease), filter var(--mo-med) var(--mo-ease); }
+  /* --- compare mode: inline unified diff between two revisions
+     (docs/plans/2026-07-04-md-to-html-compare-revisions-diff.md) --- */
+  .dh-compare-toggle { margin-left:0; font:inherit; font-size:0.85em; padding:3px 10px; border:1px solid #d1d9e0; border-radius:14px; background:#fff; color:#24292f; cursor:pointer; transition:background var(--mo-fast) var(--mo-ease), border-color var(--mo-fast) var(--mo-ease); }
+  .dh-compare-toggle:hover:not(:disabled) { background:#f6f8fa; border-color:#8b949e; }
+  .dh-compare-toggle[aria-pressed="true"] { background:#0969da; border-color:#0969da; color:#fff; }
+  .dh-compare-toggle:disabled { opacity:.45; cursor:not-allowed; }
+  .dh-compare-readout { color:#0969da; font-weight:600; }
+  .dh-compare-exit { margin-left:6px; text-decoration:underline; cursor:pointer; color:inherit; background:none; border:none; font:inherit; padding:0; }
+  /* word-level chunks: the run of text that actually changed, inline with
+     unchanged prose either side (GitHub's own PR-diff convention) */
+  .dh-diff-del-word { background:#ffebe9; color:#82071e; text-decoration:line-through; }
+  .dh-diff-ins-word { background:#dafbe1; color:#116329; }
+  /* whole-block chunks: an entire added/removed paragraph, list item, table
+     row, heading, or code block (no context left in it to inline-highlight) */
+  [data-diff="del"] { background:#ffebe9; }
+  [data-diff="ins"] { background:#dafbe1; }
+  .dh-diff-placeholder { background:#fff8c5; color:#7d4e00; font-style:italic; border-radius:3px; padding:2px 6px; display:inline-block; }
+  /* two-thumb range slider: same rail the single rewind thumb uses, shown
+     only while body[data-compare-mode] is set (JS toggles it) */
+  .dh-scrub-from, .dh-scrub-to { position:absolute; left:77px; width:18px; height:22px; padding:0; margin:0; border:1px solid; border-radius:5px; box-shadow:0 1px 4px rgba(0,0,0,.35); cursor:grab; z-index:3; display:none; align-items:center; justify-content:center; transition:top var(--mo-fast) var(--mo-ease); }
+  .dh-scrub-from { border-color:#0b5cab; background:#218bff; }
+  .dh-scrub-to { border-color:#7a3e00; background:#e0862c; }
+  .dh-scrub-from::before { content:"▲"; color:#fff; font-size:10px; line-height:1; }
+  .dh-scrub-to::before { content:"▼"; color:#fff; font-size:10px; line-height:1; }
+  .dh-scrub-from:active, .dh-scrub-to:active { cursor:grabbing; }
+  .dh-scrub-from:focus-visible, .dh-scrub-to:focus-visible { outline:2px solid #0969da; outline-offset:2px; }
+  body[data-compare-mode] .dh-scrub-from, body[data-compare-mode] .dh-scrub-to { display:flex; }
+  body[data-compare-mode] .dh-scrub { display:none; }
+  /* Print: the Layer 1 gutter is screen-only — reclaim the rail padding for the
+     body and drop the divider + per-block rev/date markers (was: keep 92px and
+     grey the markers). The Layer 2 footer timeline is hidden by the general
+     print block above. */
+  @media print { body[data-history] { padding-left:0; } body[data-history]::before { display:none; } [data-date-show]::before { display:none; } body[data-active-commit] [data-commit] { opacity:1 !important; } body[data-active-commit] [data-commit].dh-match { border-left:none !important; padding-left:0 !important; margin-left:0 !important; text-decoration:none !important; } .dh-node.dh-faded { opacity:1 !important; } .dh-dot { box-shadow:none; } .dh-future { opacity:1 !important; filter:none !important; } .dh-scrub, .dh-scrub-from, .dh-scrub-to, .dh-compare-toggle { display:none !important; } :root { --mo-scale:0 !important; } }
+/* K · Caravaggio
+ * Velvet-black tenebrism, single warm light source, gilt-framed icon niche,
+ * Italian display titles + Latin small caps. Canvas texture via feTurbulence.
+ *
+ * Source: design-k-caravaggio.jsx
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+
+.frontmatter[data-type="memory"]        { --bg-warm:#3a3024; --bg-deep:#08060a; --gilt:#a89060; --gilt-dk:#5a4828; --light:#f4d8a8; --ink:#e8d8b8; --ink-dim:#9a8868; --key:#b8a070; --italian:'Memoria'; }
+.frontmatter[data-type="skill"]         { --bg-warm:#3a2010; --bg-deep:#0a0604; --gilt:#c89058; --gilt-dk:#7a4818; --light:#ffd498; --ink:#f0d4a0; --ink-dim:#a87838; --key:#d49058; --italian:'Maestria'; }
+.frontmatter[data-type="subagent"]      { --bg-warm:#3a1e30; --bg-deep:#0a0410; --gilt:#a878a0; --gilt-dk:#5a3858; --light:#e0b0d0; --ink:#e0c0d8; --ink-dim:#9a708c; --key:#b890b0; --italian:'Familiare'; }
+.frontmatter[data-type="slash-command"] { --bg-warm:#1e3018; --bg-deep:#040a04; --gilt:#a09060; --gilt-dk:#4a4828; --light:#d8d098; --ink:#d8d8a8; --ink-dim:#8a8858; --key:#b8b070; --italian:'Invocazione'; }
+.frontmatter[data-type="plan"]          { --bg-warm:#2a3028; --bg-deep:#060808; --gilt:#90a890; --gilt-dk:#485848; --light:#d4e0c8; --ink:#d0d8c8; --ink-dim:#8a9888; --key:#90a880; --italian:'Il Piano'; }
+
+.frontmatter {
+  display: grid !important;
+  grid-template-columns: 240px 1fr !important;
+  align-items: stretch !important;
+  background:
+    /* Warm light pouring from top-left */
+    radial-gradient(ellipse at 25% 0%, var(--bg-warm) 0%, color-mix(in srgb, var(--bg-warm) 30%, var(--bg-deep)) 50%, var(--bg-deep) 100%),
+    /* Canvas texture via feTurbulence */
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='280' height='280'><filter id='c'><feTurbulence baseFrequency='0.6' numOctaves='3'/><feColorMatrix values='0 0 0 0 0.4  0 0 0 0 0.3  0 0 0 0 0.15  0 0 0 0.18 0'/></filter><rect width='100%' height='100%' filter='url(%23c)'/></svg>") !important;
+  background-blend-mode: normal, overlay !important;
+  background-size: cover, 280px 280px !important;
+  border: 1px solid var(--gilt-dk) !important;
+  outline: 1px solid var(--gilt) !important;
+  outline-offset: 3px !important;
+  border-radius: 0 !important;
+  padding: 40px 44px !important;
+  margin: 8px 0 36px 0 !important;
+  font-family: 'Cormorant Garamond', 'EB Garamond', Georgia, serif !important;
+  color: var(--ink) !important;
+  gap: 32px !important;
+  position: relative !important;
+  box-shadow: 0 0 0 1px var(--gilt-dk), 0 30px 60px rgba(0,0,0,0.85) !important;
+}
+
+/* Gilt-framed circular niche for the icon */
+.frontmatter > .fm-icon {
+  font-size: 0 !important;
+  width: 200px !important;
+  height: 200px !important;
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--bg-warm) 80%, var(--light)), var(--bg-deep) 75%) !important;
+  border: 4px solid var(--gilt) !important;
+  border-radius: 50% !important;
+  position: relative !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  align-self: center !important;
+  filter: none !important;
+  box-shadow:
+    inset 0 -10px 30px rgba(0,0,0,0.7),
+    inset 0 4px 12px color-mix(in srgb, var(--light) 40%, transparent),
+    0 0 0 2px var(--gilt-dk),
+    0 0 36px color-mix(in srgb, var(--light) 25%, transparent),
+    0 12px 24px rgba(0,0,0,0.6) !important;
+}
+.frontmatter > .fm-icon::after {
+  content: attr(data-glyph);
+  font-family: 'Cinzel', serif;
+  font-weight: 600;
+  font-size: 100px;
+  line-height: 1;
+  color: var(--light);
+  text-shadow: 0 4px 14px rgba(0,0,0,0.7);
+}
+
+/* Rows — Italian title header + Latin small caps keys + serif values */
+.frontmatter > .fm-rows {
+  display: grid !important;
+  grid-template-columns: fit-content(220px) 1fr !important;
+  column-gap: 28px !important;
+  row-gap: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  min-width: 0 !important;
+  position: relative !important;
+}
+.frontmatter > .fm-rows::before {
+  content: var(--italian);
+  grid-column: 1 / -1;
+  font-family: 'Cinzel', serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 34px;
+  color: var(--light);
+  text-shadow: 0 2px 14px rgba(0,0,0,0.6);
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--gilt-dk);
+  margin-bottom: 18px;
+  letter-spacing: -0.005em;
+}
+.frontmatter .fm-row {
+  display: contents !important;
+}
+.frontmatter .fm-row > .fm-key,
+.frontmatter .fm-row > .fm-value {
+  padding: 10px 0 !important;
+  border-bottom: 1px dotted color-mix(in srgb, var(--gilt-dk) 70%, transparent) !important;
+  align-self: baseline !important;
+}
+.frontmatter > .fm-rows > .fm-row:last-child > .fm-key,
+.frontmatter > .fm-rows > .fm-row:last-child > .fm-value {
+  border-bottom: none !important;
+}
+.frontmatter .fm-key {
+  font-family: 'Cinzel', serif !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.24em !important;
+  text-transform: uppercase !important;
+  color: var(--key) !important;
+  text-align: right !important;
+  line-height: 1.5 !important;
+  min-width: 0 !important;
+  width: auto !important;
+}
+.frontmatter .fm-value {
+  font-family: 'Cormorant Garamond', 'EB Garamond', Georgia, serif !important;
+  font-size: 17px !important;
+  font-weight: 400 !important;
+  color: var(--ink) !important;
+  line-height: 1.5 !important;
+}
+.frontmatter .fm-nested {
+  grid-column: 2 !important;
+  padding-left: 16px !important;
+  border-left: 1px dotted var(--gilt-dk) !important;
+  margin: 4px 0 !important;
+}
+
+  /* Safety net (must follow the style pack so it wins on order AND specificity).
+     An untyped frontmatter card emits no .fm-icon and no data-type, so none of a
+     grid pack's --panel/--paper/--seal custom props are defined and .fm-rows
+     would auto-place into the empty icon column and crush the value sub-column
+     to one word per line. Force untyped cards to a plain full-width block under
+     any pack. The :not([data-type]) selector is specificity 0,2,0 vs a pack's
+     plain .frontmatter at 0,1,0, so it wins even against the pack's !important.
+     NB: no backticks in this comment — the whole program is still one bash
+     double-quoted string (now printf's argument, written to a temp .py file
+     and run as a python3 script to dodge the argv-length limit — see the
+     top of the script), so an unescaped backtick becomes command substitution. */
+  .frontmatter:not([data-type]) { display: block !important; }
+  .frontmatter:not([data-type]) > .fm-rows { display: block !important; }
+</style>
+</head>
+<body data-doc-type=plan>
+<div class="frontmatter" data-type="plan" data-type-label="Plan" data-suit="Blueprint" data-type-word="CONSILIUM"><div class="fm-icon" data-glyph="◈">📋</div><div class="fm-rows"><div class="fm-row"><span class="fm-key">plan</span><span class="fm-value">Færy Garden · Should light filtering default to on?</span></div></div></div>
+
+<p>24 December 2026 · Cast1 · Cottage Walk at night · Validation results and protocol</p>
+
+<h2>Both run orders · 24 December</h2>
+
+<p><strong>Keep Filter lights per draw off by default.</strong> The moving lap gained <strong>1.57 FPS</strong> with filtering on in the first pair and <strong>0.85 FPS</strong> in reverse. The 255-second stretch gained nearly three FPS both times. The 170-second shot stayed at 20 FPS in all four runs. Neither order improved the slowest 15 seconds.</p>
+
+<img class="interactive-svg" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5ODIgNTY4IiB3aWR0aD0iOTgyIiBoZWlnaHQ9IjU2OCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9Im10IG1kIj4KICAgIDx0aXRsZSBpZD0ibXQiPkxpZ2h0IGZpbHRlcmluZyDCtyBjYXN0MSDCtyBib3RoIHJ1biBvcmRlcnM8L3RpdGxlPgogICAgPGRlc2MgaWQ9Im1kIj5QcmVzZW50ZWQgRlBTIG92ZXIgdGhlIHNhbWUgMjkyIHNlY29uZHMgaW4gYm90aCBvcmRlcnMuIFRoZSAxNzAtc2Vjb25kIHNob3Qgc3RheXMgYXQgMjAgRlBTLiBUaGUgcmV2ZXJzZSBwYWlyIHNob3dzIHRoZSB3aG9sZS1mcmFtZSBHUFUgY29zdCBmYWxsaW5nIHdpdGggdGhlIGZpbHRlci48L2Rlc2M+CiAgICA8cmVjdCB3aWR0aD0iOTgyIiBoZWlnaHQ9IjU2OCIgcng9IjE0IiBmaWxsPSIjZjZmOGZiIi8+CiAgICA8ZyBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZmlsbD0iIzE5MmY0NCIgZm9udC1zaXplPSIxNSI+CiAgICA8dGV4dCB4PSIyMiIgeT0iMzMiIGZvbnQtc2l6ZT0iMjEiIGZvbnQtd2VpZ2h0PSI3MDAiPkxpZ2h0IGZpbHRlcmluZyDCtyBjYXN0MSDCtyBib3RoIHJ1biBvcmRlcnM8L3RleHQ+CiAgICA8dGV4dCB4PSI5NTUiIHk9IjMyIiB0ZXh0LWFuY2hvcj0iZW5kIj44MDAgw5cgNDUwIHNjZW5lIMK3IDE5MjAgw5cgMTA4MCBvdXRwdXQ8L3RleHQ+CjxyZWN0IHg9IjQzMC45IiB5PSI3OCIgd2lkdGg9IjE0LjgiIGhlaWdodD0iMTAxIiBmaWxsPSIjZGNlNmVmIi8+CjxyZWN0IHg9IjQzMC45IiB5PSIyMzciIHdpZHRoPSIxNC44IiBoZWlnaHQ9IjEwMSIgZmlsbD0iI2RjZTZlZiIvPgo8cmVjdCB4PSI0MzAuOSIgeT0iMzk0IiB3aWR0aD0iMTQuOCIgaGVpZ2h0PSIxMDEiIGZpbGw9IiNkY2U2ZWYiLz4KPHJlY3QgeD0iNTc5LjIiIHk9Ijc4IiB3aWR0aD0iMTQuOCIgaGVpZ2h0PSIxMDEiIGZpbGw9IiNkY2U2ZWYiLz4KPHJlY3QgeD0iNTc5LjIiIHk9IjIzNyIgd2lkdGg9IjE0LjgiIGhlaWdodD0iMTAxIiBmaWxsPSIjZGNlNmVmIi8+CjxyZWN0IHg9IjU3OS4yIiB5PSIzOTQiIHdpZHRoPSIxNC44IiBoZWlnaHQ9IjEwMSIgZmlsbD0iI2RjZTZlZiIvPgo8cmVjdCB4PSI3MTIuNiIgeT0iNzgiIHdpZHRoPSIxNC44IiBoZWlnaHQ9IjEwMSIgZmlsbD0iI2RjZTZlZiIvPgo8cmVjdCB4PSI3MTIuNiIgeT0iMjM3IiB3aWR0aD0iMTQuOCIgaGVpZ2h0PSIxMDEiIGZpbGw9IiNkY2U2ZWYiLz4KPHJlY3QgeD0iNzEyLjYiIHk9IjM5NCIgd2lkdGg9IjE0LjgiIGhlaWdodD0iMTAxIiBmaWxsPSIjZGNlNmVmIi8+CjxyZWN0IHg9Ijc0Mi4zIiB5PSI3OCIgd2lkdGg9IjE0LjgiIGhlaWdodD0iMTAxIiBmaWxsPSIjZGNlNmVmIi8+CjxyZWN0IHg9Ijc0Mi4zIiB5PSIyMzciIHdpZHRoPSIxNC44IiBoZWlnaHQ9IjEwMSIgZmlsbD0iI2RjZTZlZiIvPgo8cmVjdCB4PSI3NDIuMyIgeT0iMzk0IiB3aWR0aD0iMTQuOCIgaGVpZ2h0PSIxMDEiIGZpbGw9IiNkY2U2ZWYiLz4KPHJlY3QgeD0iODMxLjMiIHk9Ijc4IiB3aWR0aD0iMTQuOCIgaGVpZ2h0PSIxMDEiIGZpbGw9IiNkY2U2ZWYiLz4KPHJlY3QgeD0iODMxLjMiIHk9IjIzNyIgd2lkdGg9IjE0LjgiIGhlaWdodD0iMTAxIiBmaWxsPSIjZGNlNmVmIi8+CjxyZWN0IHg9IjgzMS4zIiB5PSIzOTQiIHdpZHRoPSIxNC44IiBoZWlnaHQ9IjEwMSIgZmlsbD0iI2RjZTZlZiIvPgo8cGF0aCBkPSJNNzUuMCA3OHY0MjAiIHN0cm9rZT0iI2QyZGRlNSIgc3Ryb2tlLWRhc2hhcnJheT0iMiA0Ii8+PHRleHQgeD0iNzUuMCIgeT0iNTE5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4wIHM8L3RleHQ+CjxwYXRoIGQ9Ik0yNTIuOSA3OHY0MjAiIHN0cm9rZT0iI2QyZGRlNSIgc3Ryb2tlLWRhc2hhcnJheT0iMiA0Ii8+PHRleHQgeD0iMjUyLjkiIHk9IjUxOSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+NjAgczwvdGV4dD4KPHBhdGggZD0iTTQzMC45IDc4djQyMCIgc3Ryb2tlPSIjZDJkZGU1IiBzdHJva2UtZGFzaGFycmF5PSIyIDQiLz48dGV4dCB4PSI0MzAuOSIgeT0iNTE5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4xMjAgczwvdGV4dD4KPHBhdGggZD0iTTYwOC44IDc4djQyMCIgc3Ryb2tlPSIjZDJkZGU1IiBzdHJva2UtZGFzaGFycmF5PSIyIDQiLz48dGV4dCB4PSI2MDguOCIgeT0iNTE5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4xODAgczwvdGV4dD4KPHBhdGggZD0iTTc4Ni44IDc4djQyMCIgc3Ryb2tlPSIjZDJkZGU1IiBzdHJva2UtZGFzaGFycmF5PSIyIDQiLz48dGV4dCB4PSI3ODYuOCIgeT0iNTE5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4yNDAgczwvdGV4dD4KPHBhdGggZD0iTTk0MS4wIDc4djQyMCIgc3Ryb2tlPSIjZDJkZGU1IiBzdHJva2UtZGFzaGFycmF5PSIyIDQiLz48dGV4dCB4PSI5NDEuMCIgeT0iNTE5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4yOTIgczwvdGV4dD4KPHRleHQgeD0iNzUiIHk9IjYwIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iYm9sZCI+T2ZmIHRoZW4gb24gwrcgcm9sbGluZyBmaXZlLXNlY29uZCBGUFM8L3RleHQ+Cjx0ZXh0IHg9Ijc5MiIgeT0iNjAiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjYTE1MzA5Ij5GaWx0ZXIgb2ZmPC90ZXh0Pgo8dGV4dCB4PSI5MzYiIHk9IjYwIiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzE3NGI3OSI+RmlsdGVyIG9uPC90ZXh0Pgo8cGF0aCBkPSJNNzUgMTc5LjBoODY2IiBzdHJva2U9IiNjYWQyZGMiLz48dGV4dCB4PSI2NSIgeT0iMTg0LjAiIHRleHQtYW5jaG9yPSJlbmQiPjEwPC90ZXh0Pgo8cGF0aCBkPSJNNzUgMTU4LjhoODY2IiBzdHJva2U9IiNjYWQyZGMiLz48dGV4dCB4PSI2NSIgeT0iMTYzLjgiIHRleHQtYW5jaG9yPSJlbmQiPjE1PC90ZXh0Pgo8cGF0aCBkPSJNNzUgMTM4LjZoODY2IiBzdHJva2U9IiNjYWQyZGMiLz48dGV4dCB4PSI2NSIgeT0iMTQzLjYiIHRleHQtYW5jaG9yPSJlbmQiPjIwPC90ZXh0Pgo8cGF0aCBkPSJNNzUgMTE4LjRoODY2IiBzdHJva2U9IiNjYWQyZGMiLz48dGV4dCB4PSI2NSIgeT0iMTIzLjQiIHRleHQtYW5jaG9yPSJlbmQiPjI1PC90ZXh0Pgo8cGF0aCBkPSJNNzUgOTguMmg4NjYiIHN0cm9rZT0iI2I1NDkyYSIgc3Ryb2tlLXdpZHRoPSIxLjYiIHN0cm9rZS1kYXNoYXJyYXk9IjYgNCIvPjx0ZXh0IHg9IjY1IiB5PSIxMDMuMiIgdGV4dC1hbmNob3I9ImVuZCI+MzA8L3RleHQ+CjxwYXRoIGQ9Ik03NSA3OC4waDg2NiIgc3Ryb2tlPSIjY2FkMmRjIi8+PHRleHQgeD0iNjUiIHk9IjgzLjAiIHRleHQtYW5jaG9yPSJlbmQiPjM1PC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYTE1MzA5IiBzdHJva2Utd2lkdGg9IjIuOCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgcG9pbnRzPSI4Mi40LDEyNy4zIDg1LjQsMTI3LjMgODguMywxMjguMSA5MS4zLDEyOC4xIDk0LjMsMTI3LjMgOTcuMiwxMjYuNSAxMDAuMiwxMjcuMyAxMDMuMiwxMjguMSAxMDYuMSwxMjcuMyAxMDkuMSwxMjguOSAxMTIuMSwxMjguMSAxMTUuMCwxMjcuMyAxMTguMCwxMjcuMyAxMjEuMCwxMjcuMyAxMjMuOSwxMjUuNyAxMjYuOSwxMjYuNSAxMjkuOSwxMjcuMyAxMzIuOCwxMjYuNSAxMzUuOCwxMjYuNSAxMzguOCwxMjcuMyAxNDEuNywxMjYuNSAxNDQuNywxMjQuOSAxNDcuNywxMjMuMiAxNTAuNiwxMjEuNiAxNTMuNiwxMjAuOCAxNTYuNiwxMjAuMCAxNTkuNSwxMjAuMCAxNjIuNSwxMjAuMCAxNjUuNSwxMjAuOCAxNjguNCwxMjAuOCAxNzEuNCwxMjAuOCAxNzQuNCwxMjAuOCAxNzcuMywxMjAuOCAxODAuMywxMjAuOCAxODMuMiwxMjAuOCAxODYuMiwxMjAuOCAxODkuMiwxMTkuMiAxOTIuMSwxMTguNCAxOTUuMSwxMTcuNiAxOTguMSwxMTUuMiAyMDEuMCwxMTQuNCAyMDQuMCwxMTUuMiAyMDcuMCwxMTEuOSAyMDkuOSwxMDkuNSAyMTIuOSwxMDcuOSAyMTUuOSwxMDQuNyAyMTguOCwxMDEuNCAyMjEuOCwxMDEuNCAyMjQuOCwxMDEuNCAyMjcuNywxMDAuNiAyMzAuNywxMDAuNiAyMzMuNywxMDAuNiAyMzYuNiwxMDAuNiAyMzkuNiw5OS4wIDI0Mi42LDk5LjggMjQ1LjUsOTkuOCAyNDguNSw5OS44IDI1MS41LDk5LjAgMjU0LjQsOTkuOCAyNTcuNCw5OS44IDI2MC40LDk5LjggMjYzLjMsOTkuOCAyNjYuMywxMDAuNiAyNjkuMywxMDAuNiAyNzIuMiwxMDIuMiAyNzUuMiwxMDUuNSAyNzguMiwxMDcuMSAyODEuMSwxMTEuMSAyODQuMSwxMTUuMiAyODcuMSwxMTYuOCAyOTAuMCwxMTguNCAyOTMuMCwxMjEuNiAyOTUuOSwxMjQuMSAyOTguOSwxMjQuOSAzMDEuOSwxMjYuNSAzMDQuOCwxMjcuMyAzMDcuOCwxMjcuMyAzMTAuOCwxMjYuNSAzMTMuNywxMjUuNyAzMTYuNywxMjYuNSAzMTkuNywxMjYuNSAzMjIuNiwxMjYuNSAzMjUuNiwxMjYuNSAzMjguNiwxMjguOSAzMzEuNSwxMjguOSAzMzQuNSwxMjkuNyAzMzcuNSwxMzIuMSAzNDAuNCwxMzQuNiAzNDMuNCwxMzUuNCAzNDYuNCwxMzcuMCAzNDkuMywxMzguNiAzNTIuMywxMzguNiAzNTUuMywxMzguNiAzNTguMiwxMzguNiAzNjEuMiwxMzguNiAzNjQuMiwxMzguNiAzNjcuMSwxMzguNiAzNzAuMSwxMzguNiAzNzMuMSwxMzcuMCAzNzYuMCwxMzQuNiAzNzkuMCwxMzIuMSAzODIuMCwxMzEuMyAzODQuOSwxMjguOSAzODcuOSwxMjguOSAzOTAuOSwxMzAuNSAzOTMuOCwxMzIuMSAzOTYuOCwxMzIuMSAzOTkuOCwxMzMuOCA0MDIuNywxMzQuNiA0MDUuNywxMzQuNiA0MDguNiwxMzUuNCA0MTEuNiwxMzYuMiA0MTQuNiwxMzcuMCA0MTcuNSwxMzcuOCA0MjAuNSwxMzguNiA0MjMuNSwxMzguNiA0MjYuNCwxMzguNiA0MjkuNCwxMzguNiA0MzIuNCwxMzguNiA0MzUuMywxMzguNiA0MzguMywxMzguNiA0NDEuMywxMzguNiA0NDQuMiwxMzguNiA0NDcuMiwxMzguNiA0NTAuMiwxMzguNiA0NTMuMSwxMzguNiA0NTYuMSwxMzguNiA0NTkuMSwxMzguNiA0NjIuMCwxMzguNiA0NjUuMCwxMzguNiA0NjguMCwxMzguNiA0NzAuOSwxMzguNiA0NzMuOSwxMzguNiA0NzYuOSwxMzguNiA0NzkuOCwxMzguNiA0ODIuOCwxMzguNiA0ODUuOCwxMzguNiA0ODguNywxMzguNiA0OTEuNywxMzguNiA0OTQuNywxMzguNiA0OTcuNiwxMzkuNCA1MDAuNiwxMzkuNCA1MDMuNiwxMzkuNCA1MDYuNSwxMzkuNCA1MDkuNSwxMzkuNCA1MTIuNCwxMzguNiA1MTUuNCwxMzguNiA1MTguNCwxMzguNiA1MjEuMywxMzguNiA1MjQuMywxMzguNiA1MjcuMywxMzguNiA1MzAuMiwxMzguNiA1MzMuMiwxMzguNiA1MzYuMiwxMzguNiA1MzkuMSwxMzguNiA1NDIuMSwxMzguNiA1NDUuMSwxMzguNiA1NDguMCwxMzguNiA1NTEuMCwxMzguNiA1NTQuMCwxMzguNiA1NTYuOSwxMzguNiA1NTkuOSwxMzguNiA1NjIuOSwxMzguNiA1NjUuOCwxMzguNiA1NjguOCwxMzguNiA1NzEuOCwxMzguNiA1NzQuNywxMzguNiA1NzcuNywxMzguNiA1ODAuNywxMzguNiA1ODMuNiwxMzguNiA1ODYuNiwxMzguNiA1ODkuNiwxMzguNiA1OTIuNSwxMzguNiA1OTUuNSwxMzkuNCA1OTguNSwxMzkuNCA2MDEuNCwxMzkuNCA2MDQuNCwxMzkuNCA2MDcuNCwxMzkuNCA2MTAuMywxMzguNiA2MTMuMywxMzcuOCA2MTYuMiwxMzcuOCA2MTkuMiwxMzcuOCA2MjIuMiwxMzcuMCA2MjUuMSwxMzMuOCA2MjguMSwxMzAuNSA2MzEuMSwxMjUuNyA2MzQuMCwxMjAuOCA2MzcuMCwxMTYuMCA2NDAuMCwxMTIuNyA2NDIuOSwxMTEuMSA2NDUuOSwxMDkuNSA2NDguOSwxMDcuOSA2NTEuOCwxMDcuOSA2NTQuOCwxMDguNyA2NTcuOCwxMDguNyA2NjAuNywxMDkuNSA2NjMuNywxMTAuMyA2NjYuNywxMDguNyA2NjkuNiwxMDguNyA2NzIuNiwxMDguNyA2NzUuNiwxMTAuMyA2NzguNSwxMTEuMSA2ODEuNSwxMTQuNCA2ODQuNSwxMTQuNCA2ODcuNCwxMTMuNiA2OTAuNCwxMTEuOSA2OTMuNCwxMTYuOCA2OTYuMywxMjAuOCA2OTkuMywxMjYuNSA3MDIuMywxMzIuOSA3MDUuMiwxMzguNiA3MDguMiwxMzguNiA3MTEuMiwxMzguNiA3MTQuMSwxMzguNiA3MTcuMSwxNDAuMiA3MjAuMSwxNDAuMiA3MjMuMCwxNDEuMCA3MjYuMCwxNDEuOCA3MjguOSwxMzkuNCA3MzEuOSwxMzUuNCA3MzQuOSwxMzIuOSA3MzcuOCwxMzAuNSA3NDAuOCwxMjguOSA3NDMuOCwxMjkuNyA3NDYuNywxMzAuNSA3NDkuNywxMzIuOSA3NTIuNywxMzQuNiA3NTUuNiwxMzUuNCA3NTguNiwxMzcuMCA3NjEuNiwxMzguNiA3NjQuNSwxMzguNiA3NjcuNSwxMzguNiA3NzAuNSwxMzguNiA3NzMuNCwxMzguNiA3NzYuNCwxMzguNiA3NzkuNCwxMzguNiA3ODIuMywxMzguNiA3ODUuMywxMzguNiA3ODguMywxMzguNiA3OTEuMiwxMzguNiA3OTQuMiwxMzkuNCA3OTcuMiwxMzkuNCA4MDAuMSwxMzkuNCA4MDMuMSwxMzkuNCA4MDYuMSwxMzkuNCA4MDkuMCwxMzguNiA4MTIuMCwxMzguNiA4MTUuMCwxMzguNiA4MTcuOSwxMzguNiA4MjAuOSwxMzguNiA4MjMuOSwxMzguNiA4MjYuOCwxMzguNiA4MjkuOCwxMzguNiA4MzIuOCwxMzguNiA4MzUuNywxMzguNiA4MzguNywxMzcuOCA4NDEuNiwxMzcuMCA4NDQuNiwxMzUuNCA4NDcuNiwxMzIuOSA4NTAuNSwxMzEuMyA4NTMuNSwxMjkuNyA4NTYuNSwxMjguMSA4NTkuNCwxMjcuMyA4NjIuNCwxMjguMSA4NjUuNCwxMjYuNSA4NjguMywxMjcuMyA4NzEuMywxMjcuMyA4NzQuMywxMjYuNSA4NzcuMiwxMjUuNyA4ODAuMiwxMjYuNSA4ODMuMiwxMjQuOSA4ODYuMSwxMjQuOSA4ODkuMSwxMjQuOSA4OTIuMSwxMjQuOSA4OTUuMCwxMjQuMSA4OTguMCwxMjQuOSA5MDEuMCwxMjQuMSA5MDMuOSwxMjQuOSA5MDYuOSwxMjQuOSA5MDkuOSwxMjUuNyA5MTIuOCwxMjUuNyA5MTUuOCwxMjYuNSA5MTguOCwxMjcuMyA5MjEuNywxMjguMSA5MjQuNywxMjguMSA5MjcuNywxMjguOSA5MzAuNiwxMjguOSA5MzMuNiwxMjguOSIvPgo8Y2lyY2xlIGN4PSI3MjYuMCIgY3k9IjE0MS44IiByPSIyLjMiIGZpbGw9IiNhMTUzMDkiPjx0aXRsZT4yMTkuNSBzIMK3IEZpbHRlciBvZmYgMTkuMjwvdGl0bGU+PC9jaXJjbGU+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBzdHJva2U9IiMxNzRiNzkiIHN0cm9rZS13aWR0aD0iMi44IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBwb2ludHM9IjgyLjQsMTI0LjEgODUuNCwxMjQuOSA4OC4zLDEyNC4xIDkxLjMsMTI1LjcgOTQuMywxMjQuMSA5Ny4yLDEyNC4xIDEwMC4yLDEyMy4yIDEwMy4yLDEyNC45IDEwNi4xLDEyMi40IDEwOS4xLDEyMi40IDExMi4xLDEyMi40IDExNS4wLDEyMi40IDExOC4wLDEyMS42IDEyMS4wLDEyMS42IDEyMy45LDEyMS42IDEyNi45LDEyMS42IDEyOS45LDEyMC44IDEzMi44LDEyMC44IDEzNS44LDEyMC44IDEzOC44LDEyMC44IDE0MS43LDExOC40IDE0NC43LDExOC40IDE0Ny43LDExNi44IDE1MC42LDExNi4wIDE1My42LDExNC40IDE1Ni42LDExMy42IDE1OS41LDExMS45IDE2Mi41LDExMC4zIDE2NS41LDEwOC43IDE2OC40LDEwNy4xIDE3MS40LDEwNy45IDE3NC40LDEwNy45IDE3Ny4zLDEwOS41IDE4MC4zLDEwOC43IDE4My4yLDEwOC43IDE4Ni4yLDEwNy4xIDE4OS4yLDEwNi4zIDE5Mi4xLDEwMy4wIDE5NS4xLDEwMy4wIDE5OC4xLDEwMi4yIDIwMS4wLDEwMS40IDIwNC4wLDEwMC42IDIwNy4wLDEwMS40IDIwOS45LDEwMC42IDIxMi45LDEwMC42IDIxNS45LDEwMS40IDIxOC44LDEwMC42IDIyMS44LDk5LjggMjI0LjgsOTkuOCAyMjcuNyw5OS4wIDIzMC43LDk4LjIgMjMzLjcsOTguMiAyMzYuNiw5OC4yIDIzOS42LDk5LjAgMjQyLjYsOTkuMCAyNDUuNSw5OS4wIDI0OC41LDk5LjAgMjUxLjUsOTkuMCAyNTQuNCw5OC4yIDI1Ny40LDk4LjIgMjYwLjQsOTguMiAyNjMuMyw5OC4yIDI2Ni4zLDk4LjIgMjY5LjMsOTkuMCAyNzIuMiwxMDAuNiAyNzUuMiwxMDEuNCAyNzguMiwxMDQuNyAyODEuMSwxMDcuMSAyODQuMSwxMDkuNSAyODcuMSwxMTEuOSAyOTAuMCwxMTYuMCAyOTMuMCwxMTcuNiAyOTUuOSwxMjAuOCAyOTguOSwxMjMuMiAzMDEuOSwxMjQuOSAzMDQuOCwxMjUuNyAzMDcuOCwxMjUuNyAzMTAuOCwxMjQuOSAzMTMuNywxMjMuMiAzMTYuNywxMjQuMSAzMTkuNywxMjMuMiAzMjIuNiwxMjMuMiAzMjUuNiwxMjQuOSAzMjguNiwxMjYuNSAzMzEuNSwxMjUuNyAzMzQuNSwxMjYuNSAzMzcuNSwxMjguOSAzNDAuNCwxMzAuNSAzNDMuNCwxMzIuOSAzNDYuNCwxMzUuNCAzNDkuMywxMzcuOCAzNTIuMywxMzguNiAzNTUuMywxMzguNiAzNTguMiwxMzguNiAzNjEuMiwxMzguNiAzNjQuMiwxMzguNiAzNjcuMSwxMzguNiAzNzAuMSwxMzkuNCAzNzMuMSwxMzcuMCAzNzYuMCwxMzMuOCAzNzkuMCwxMzAuNSAzODIuMCwxMjguMSAzODQuOSwxMjQuOSAzODcuOSwxMjQuMSAzOTAuOSwxMjQuOSAzOTMuOCwxMjQuOSAzOTYuOCwxMjUuNyAzOTkuOCwxMjUuNyA0MDIuNywxMjYuNSA0MDUuNywxMjYuNSA0MDguNiwxMjguMSA0MTEuNiwxMjcuMyA0MTQuNiwxMjguMSA0MTcuNSwxMjguMSA0MjAuNSwxMzAuNSA0MjMuNSwxMzIuMSA0MjYuNCwxMzQuNiA0MjkuNCwxMzYuMiA0MzIuNCwxMzguNiA0MzUuMywxMzguNiA0MzguMywxMzguNiA0NDEuMywxMzguNiA0NDQuMiwxMzguNiA0NDcuMiwxMzguNiA0NTAuMiwxMzguNiA0NTMuMSwxMzguNiA0NTYuMSwxMzguNiA0NTkuMSwxMzguNiA0NjIuMCwxMzguNiA0NjUuMCwxMzguNiA0NjguMCwxMzkuNCA0NzAuOSwxMzkuNCA0NzMuOSwxMzkuNCA0NzYuOSwxMzkuNCA0NzkuOCwxMzkuNCA0ODIuOCwxMzguNiA0ODUuOCwxMzguNiA0ODguNywxMzguNiA0OTEuNywxMzguNiA0OTQuNywxMzguNiA0OTcuNiwxMzguNiA1MDAuNiwxMzguNiA1MDMuNiwxMzguNiA1MDYuNSwxMzguNiA1MDkuNSwxMzguNiA1MTIuNCwxMzguNiA1MTUuNCwxMzguNiA1MTguNCwxMzguNiA1MjEuMywxMzguNiA1MjQuMywxMzguNiA1MjcuMywxMzcuOCA1MzAuMiwxMzYuMiA1MzMuMiwxMzEuMyA1MzYuMiwxMjQuMSA1MzkuMSwxMTYuMCA1NDIuMSwxMDguNyA1NDUuMSwxMDMuMCA1NDguMCwxMDAuNiA1NTEuMCwxMDEuNCA1NTQuMCwxMDguNyA1NTYuOSwxMTYuOCA1NTkuOSwxMjQuMSA1NjIuOSwxMzEuMyA1NjUuOCwxMzcuOCA1NjguOCwxMzguNiA1NzEuOCwxMzguNiA1NzQuNywxMzguNiA1NzcuNywxMzguNiA1ODAuNywxMzguNiA1ODMuNiwxMzguNiA1ODYuNiwxMzguNiA1ODkuNiwxMzguNiA1OTIuNSwxMzguNiA1OTUuNSwxMzguNiA1OTguNSwxMzguNiA2MDEuNCwxMzcuMCA2MDQuNCwxMzIuMSA2MDcuNCwxMjUuNyA2MTAuMywxMjAuMCA2MTMuMywxMTEuOSA2MTYuMiwxMDYuMyA2MTkuMiwxMDQuNyA2MjIuMiwxMDMuMCA2MjUuMSwxMDEuNCA2MjguMSwxMDIuMiA2MzEuMSwxMDIuMiA2MzQuMCwxMDEuNCA2MzcuMCwxMDEuNCA2NDAuMCwxMDIuMiA2NDIuOSwxMDEuNCA2NDUuOSwxMDEuNCA2NDguOSwxMDEuNCA2NTEuOCwxMDIuMiA2NTQuOCwxMDEuNCA2NTcuOCwxMDMuMCA2NjAuNywxMDMuMCA2NjMuNywxMDIuMiA2NjYuNywxMDMuOSA2NjkuNiwxMDMuOSA2NzIuNiwxMDMuOSA2NzUuNiwxMDQuNyA2NzguNSwxMDcuMSA2ODEuNSwxMDcuMSA2ODQuNSwxMDcuOSA2ODcuNCwxMDcuOSA2OTAuNCwxMDcuOSA2OTMuNCwxMTIuNyA2OTYuMywxMTguNCA2OTkuMywxMjQuOSA3MDIuMywxMzEuMyA3MDUuMiwxMzcuOCA3MDguMiwxMzguNiA3MTEuMiwxMzguNiA3MTQuMSwxMzguNiA3MTcuMSwxMzguNiA3MjAuMSwxMzguNiA3MjMuMCwxMzguNiA3MjYuMCwxMzguNiA3MjguOSwxMzUuNCA3MzEuOSwxMzIuOSA3MzQuOSwxMjkuNyA3MzcuOCwxMjguMSA3NDAuOCwxMjUuNyA3NDMuOCwxMjYuNSA3NDYuNywxMjYuNSA3NDkuNywxMjcuMyA3NTIuNywxMjYuNSA3NTUuNiwxMjcuMyA3NTguNiwxMjYuNSA3NjEuNiwxMjUuNyA3NjQuNSwxMjUuNyA3NjcuNSwxMjQuMSA3NzAuNSwxMjAuOCA3NzMuNCwxMjAuMCA3NzYuNCwxMTkuMiA3NzkuNCwxMTUuMiA3ODIuMywxMTQuNCA3ODUuMywxMTQuNCA3ODguMywxMTUuMiA3OTEuMiwxMTUuMiA3OTQuMiwxMjAuMCA3OTcuMiwxMjQuMSA4MDAuMSwxMjguOSA4MDMuMSwxMzIuMSA4MDYuMSwxMzYuMiA4MDkuMCwxMzcuOCA4MTIuMCwxMzguNiA4MTUuMCwxMzguNiA4MTcuOSwxMzguNiA4MjAuOSwxMzguNiA4MjMuOSwxMzguNiA4MjYuOCwxMzcuMCA4MjkuOCwxMzUuNCA4MzIuOCwxMzIuOSA4MzUuNywxMjkuNyA4MzguNywxMjUuNyA4NDEuNiwxMjQuOSA4NDQuNiwxMjIuNCA4NDcuNiwxMjEuNiA4NTAuNSwxMjAuOCA4NTMuNSwxMjAuMCA4NTYuNSwxMTcuNiA4NTkuNCwxMTcuNiA4NjIuNCwxMTYuMCA4NjUuNCwxMTYuMCA4NjguMywxMTYuOCA4NzEuMywxMTcuNiA4NzQuMywxMTguNCA4NzcuMiwxMTkuMiA4ODAuMiwxMTkuMiA4ODMuMiwxMTkuMiA4ODYuMSwxMTkuMiA4ODkuMSwxMTguNCA4OTIuMSwxMTguNCA4OTUuMCwxMTguNCA4OTguMCwxMTkuMiA5MDEuMCwxMjAuMCA5MDMuOSwxMjAuMCA5MDYuOSwxMjEuNiA5MDkuOSwxMjIuNCA5MTIuOCwxMjMuMiA5MTUuOCwxMjQuMSA5MTguOCwxMjQuOSA5MjEuNywxMjQuMSA5MjQuNywxMjQuOSA5MjcuNywxMjQuMSA5MzAuNiwxMjQuMSA5MzMuNiwxMjQuOSIvPgo8Y2lyY2xlIGN4PSIzNzAuMSIgY3k9IjEzOS40IiByPSIyLjMiIGZpbGw9IiMxNzRiNzkiPjx0aXRsZT45OS41IHMgwrcgRmlsdGVyIG9uIDE5Ljg8L3RpdGxlPjwvY2lyY2xlPgo8Y2lyY2xlIGN4PSI0NjguMCIgY3k9IjEzOS40IiByPSIyLjMiIGZpbGw9IiMxNzRiNzkiPjx0aXRsZT4xMzIuNSBzIMK3IEZpbHRlciBvbiAxOS44PC90aXRsZT48L2NpcmNsZT4KPGNpcmNsZSBjeD0iNDcwLjkiIGN5PSIxMzkuNCIgcj0iMi4zIiBmaWxsPSIjMTc0Yjc5Ij48dGl0bGU+MTMzLjUgcyDCtyBGaWx0ZXIgb24gMTkuODwvdGl0bGU+PC9jaXJjbGU+CjxjaXJjbGUgY3g9IjQ3My45IiBjeT0iMTM5LjQiIHI9IjIuMyIgZmlsbD0iIzE3NGI3OSI+PHRpdGxlPjEzNC41IHMgwrcgRmlsdGVyIG9uIDE5Ljg8L3RpdGxlPjwvY2lyY2xlPgo8Y2lyY2xlIGN4PSI0NzYuOSIgY3k9IjEzOS40IiByPSIyLjMiIGZpbGw9IiMxNzRiNzkiPjx0aXRsZT4xMzUuNSBzIMK3IEZpbHRlciBvbiAxOS44PC90aXRsZT48L2NpcmNsZT4KPGNpcmNsZSBjeD0iNDc5LjgiIGN5PSIxMzkuNCIgcj0iMi4zIiBmaWxsPSIjMTc0Yjc5Ij48dGl0bGU+MTM2LjUgcyDCtyBGaWx0ZXIgb24gMTkuODwvdGl0bGU+PC9jaXJjbGU+Cjx0ZXh0IHg9Ijc1IiB5PSIyMTkiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSJib2xkIj5PbiB0aGVuIG9mZiDCtyByb2xsaW5nIGZpdmUtc2Vjb25kIEZQUzwvdGV4dD4KPHRleHQgeD0iNzkyIiB5PSIyMTkiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjMTc0Yjc5Ij5GaWx0ZXIgb248L3RleHQ+Cjx0ZXh0IHg9IjkzNiIgeT0iMjE5IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iI2ExNTMwOSI+RmlsdGVyIG9mZjwvdGV4dD4KPHBhdGggZD0iTTc1IDMzOC4waDg2NiIgc3Ryb2tlPSIjY2FkMmRjIi8+PHRleHQgeD0iNjUiIHk9IjM0My4wIiB0ZXh0LWFuY2hvcj0iZW5kIj4xMDwvdGV4dD4KPHBhdGggZD0iTTc1IDMxNy44aDg2NiIgc3Ryb2tlPSIjY2FkMmRjIi8+PHRleHQgeD0iNjUiIHk9IjMyMi44IiB0ZXh0LWFuY2hvcj0iZW5kIj4xNTwvdGV4dD4KPHBhdGggZD0iTTc1IDI5Ny42aDg2NiIgc3Ryb2tlPSIjY2FkMmRjIi8+PHRleHQgeD0iNjUiIHk9IjMwMi42IiB0ZXh0LWFuY2hvcj0iZW5kIj4yMDwvdGV4dD4KPHBhdGggZD0iTTc1IDI3Ny40aDg2NiIgc3Ryb2tlPSIjY2FkMmRjIi8+PHRleHQgeD0iNjUiIHk9IjI4Mi40IiB0ZXh0LWFuY2hvcj0iZW5kIj4yNTwvdGV4dD4KPHBhdGggZD0iTTc1IDI1Ny4yaDg2NiIgc3Ryb2tlPSIjYjU0OTJhIiBzdHJva2Utd2lkdGg9IjEuNiIgc3Ryb2tlLWRhc2hhcnJheT0iNiA0Ii8+PHRleHQgeD0iNjUiIHk9IjI2Mi4yIiB0ZXh0LWFuY2hvcj0iZW5kIj4zMDwvdGV4dD4KPHBhdGggZD0iTTc1IDIzNy4waDg2NiIgc3Ryb2tlPSIjY2FkMmRjIi8+PHRleHQgeD0iNjUiIHk9IjI0Mi4wIiB0ZXh0LWFuY2hvcj0iZW5kIj4zNTwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzE3NGI3OSIgc3Ryb2tlLXdpZHRoPSIyLjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHBvaW50cz0iODIuNCwyODQuNyA4NS40LDI4Ni4zIDg4LjMsMjg2LjMgOTEuMywyODcuMSA5NC4zLDI4Ni4zIDk3LjIsMjg1LjUgMTAwLjIsMjg0LjcgMTAzLjIsMjgzLjkgMTA2LjEsMjgzLjEgMTA5LjEsMjg0LjcgMTEyLjEsMjg0LjcgMTE1LjAsMjg0LjcgMTE4LjAsMjg1LjUgMTIxLjAsMjg1LjUgMTIzLjksMjgzLjkgMTI2LjksMjgzLjkgMTI5LjksMjgzLjkgMTMyLjgsMjgzLjEgMTM1LjgsMjgzLjEgMTM4LjgsMjgyLjIgMTQxLjcsMjgwLjYgMTQ0LjcsMjc5LjAgMTQ3LjcsMjc2LjYgMTUwLjYsMjc1LjAgMTUzLjYsMjc0LjIgMTU2LjYsMjczLjQgMTU5LjUsMjcxLjcgMTYyLjUsMjcxLjcgMTY1LjUsMjcwLjEgMTY4LjQsMjY4LjUgMTcxLjQsMjY4LjUgMTc0LjQsMjY4LjUgMTc3LjMsMjY5LjMgMTgwLjMsMjcwLjEgMTgzLjIsMjcwLjkgMTg2LjIsMjY5LjMgMTg5LjIsMjY3LjcgMTkyLjEsMjY1LjMgMTk1LjEsMjYyLjkgMTk4LjEsMjU5LjYgMjAxLjAsMjU5LjYgMjA0LjAsMjYwLjQgMjA3LjAsMjYxLjIgMjA5LjksMjYyLjAgMjEyLjksMjYyLjAgMjE1LjksMjYyLjAgMjE4LjgsMjYxLjIgMjIxLjgsMjYwLjQgMjI0LjgsMjU5LjYgMjI3LjcsMjU5LjYgMjMwLjcsMjU4LjggMjMzLjcsMjU4LjggMjM2LjYsMjU4LjAgMjM5LjYsMjU4LjggMjQyLjYsMjU4LjggMjQ1LjUsMjU4LjggMjQ4LjUsMjU4LjAgMjUxLjUsMjU4LjAgMjU0LjQsMjU3LjIgMjU3LjQsMjU3LjIgMjYwLjQsMjU3LjIgMjYzLjMsMjU4LjggMjY2LjMsMjU4LjggMjY5LjMsMjU5LjYgMjcyLjIsMjYyLjAgMjc1LjIsMjYzLjcgMjc4LjIsMjY0LjUgMjgxLjEsMjY3LjcgMjg0LjEsMjcxLjcgMjg3LjEsMjczLjQgMjkwLjAsMjc3LjQgMjkzLjAsMjc5LjggMjk1LjksMjgzLjEgMjk4LjksMjgzLjkgMzAxLjksMjg1LjUgMzA0LjgsMjg0LjcgMzA3LjgsMjg1LjUgMzEwLjgsMjg1LjUgMzEzLjcsMjg0LjcgMzE2LjcsMjg0LjcgMzE5LjcsMjg0LjcgMzIyLjYsMjg1LjUgMzI1LjYsMjg0LjcgMzI4LjYsMjg1LjUgMzMxLjUsMjg2LjMgMzM0LjUsMjg3LjkgMzM3LjUsMjg5LjUgMzQwLjQsMjkxLjkgMzQzLjQsMjk0LjQgMzQ2LjQsMjk2LjAgMzQ5LjMsMjk3LjYgMzUyLjMsMjk3LjYgMzU1LjMsMjk3LjYgMzU4LjIsMjk3LjYgMzYxLjIsMjk3LjYgMzY0LjIsMjk3LjYgMzY3LjEsMjk3LjYgMzcwLjEsMjk3LjYgMzczLjEsMjk1LjIgMzc2LjAsMjkyLjggMzc5LjAsMjg5LjUgMzgyLjAsMjg3LjEgMzg0LjksMjg0LjcgMzg3LjksMjg0LjcgMzkwLjksMjg0LjcgMzkzLjgsMjg2LjMgMzk2LjgsMjg2LjMgMzk5LjgsMjg2LjMgNDAyLjcsMjg2LjMgNDA1LjcsMjg3LjEgNDA4LjYsMjg2LjMgNDExLjYsMjg3LjEgNDE0LjYsMjg3LjkgNDE3LjUsMjg5LjUgNDIwLjUsMjkxLjEgNDIzLjUsMjkzLjYgNDI2LjQsMjk1LjIgNDI5LjQsMjk2LjggNDMyLjQsMjk3LjYgNDM1LjMsMjk3LjYgNDM4LjMsMjk3LjYgNDQxLjMsMjk3LjYgNDQ0LjIsMjk3LjYgNDQ3LjIsMjk3LjYgNDUwLjIsMjk3LjYgNDUzLjEsMjk3LjYgNDU2LjEsMjk3LjYgNDU5LjEsMjk3LjYgNDYyLjAsMjk3LjYgNDY1LjAsMjk3LjYgNDY4LjAsMjk3LjYgNDcwLjksMjk3LjYgNDczLjksMjk3LjYgNDc2LjksMjk3LjYgNDc5LjgsMjk4LjQgNDgyLjgsMjk4LjQgNDg1LjgsMjk4LjQgNDg4LjcsMjk4LjQgNDkxLjcsMjk4LjQgNDk0LjcsMjk3LjYgNDk3LjYsMjk3LjYgNTAwLjYsMjk3LjYgNTAzLjYsMjk3LjYgNTA2LjUsMjk3LjYgNTA5LjUsMjk3LjYgNTEyLjQsMjk3LjYgNTE1LjQsMjk3LjYgNTE4LjQsMjk3LjYgNTIxLjMsMjk3LjYgNTI0LjMsMjk3LjYgNTI3LjMsMjk3LjYgNTMwLjIsMjk0LjQgNTMzLjIsMjg5LjUgNTM2LjIsMjgyLjIgNTM5LjEsMjc0LjIgNTQyLjEsMjY2LjkgNTQ1LjEsMjYyLjkgNTQ4LjAsMjYyLjAgNTUxLjAsMjYyLjkgNTU0LjAsMjcwLjkgNTU2LjksMjc4LjIgNTU5LjksMjg1LjUgNTYyLjksMjkxLjEgNTY1LjgsMjk3LjYgNTY4LjgsMjk3LjYgNTcxLjgsMjk3LjYgNTc0LjcsMjk3LjYgNTc3LjcsMjk3LjYgNTgwLjcsMjk3LjYgNTgzLjYsMjk3LjYgNTg2LjYsMjk3LjYgNTg5LjYsMjk3LjYgNTkyLjUsMjk3LjYgNTk1LjUsMjk3LjYgNTk4LjUsMjk2LjggNjAxLjQsMjk1LjIgNjA0LjQsMjkxLjEgNjA3LjQsMjg2LjMgNjEwLjMsMjc5LjggNjEzLjMsMjc0LjIgNjE2LjIsMjY3LjcgNjE5LjIsMjY1LjMgNjIyLjIsMjYyLjkgNjI1LjEsMjYzLjcgNjI4LjEsMjYyLjkgNjMxLjEsMjY0LjUgNjM0LjAsMjYzLjcgNjM3LjAsMjY0LjUgNjQwLjAsMjYzLjcgNjQyLjksMjYyLjkgNjQ1LjksMjYyLjkgNjQ4LjksMjYzLjcgNjUxLjgsMjYzLjcgNjU0LjgsMjYzLjcgNjU3LjgsMjY1LjMgNjYwLjcsMjY2LjEgNjYzLjcsMjY2LjEgNjY2LjcsMjY2LjEgNjY5LjYsMjY2LjEgNjcyLjYsMjY2LjEgNjc1LjYsMjY2LjEgNjc4LjUsMjY3LjcgNjgxLjUsMjY4LjUgNjg0LjUsMjY4LjUgNjg3LjQsMjY5LjMgNjkwLjQsMjY4LjUgNjkzLjQsMjcyLjYgNjk2LjMsMjc4LjIgNjk5LjMsMjg0LjcgNzAyLjMsMjkwLjMgNzA1LjIsMjk2LjggNzA4LjIsMjk3LjYgNzExLjIsMjk3LjYgNzE0LjEsMjk3LjYgNzE3LjEsMjk3LjYgNzIwLjEsMjk3LjYgNzIzLjAsMjk3LjYgNzI2LjAsMjk3LjYgNzI4LjksMjk2LjAgNzMxLjksMjkyLjggNzM0LjksMjg5LjUgNzM3LjgsMjg3LjkgNzQwLjgsMjg1LjUgNzQzLjgsMjg1LjUgNzQ2LjcsMjg2LjMgNzQ5LjcsMjg3LjkgNzUyLjcsMjg3LjkgNzU1LjYsMjg3LjEgNzU4LjYsMjg3LjEgNzYxLjYsMjg2LjMgNzY0LjUsMjg0LjcgNzY3LjUsMjgyLjIgNzcwLjUsMjgyLjIgNzczLjQsMjc5LjggNzc2LjQsMjc5LjAgNzc5LjQsMjc3LjQgNzgyLjMsMjc2LjYgNzg1LjMsMjc0LjIgNzg4LjMsMjc2LjYgNzkxLjIsMjc3LjQgNzk0LjIsMjc5LjggNzk3LjIsMjg0LjcgODAwLjEsMjkwLjMgODAzLjEsMjkxLjkgODA2LjEsMjk1LjIgODA5LjAsMjk3LjYgODEyLjAsMjk3LjYgODE1LjAsMjk3LjYgODE3LjksMjk3LjYgODIwLjksMjk3LjYgODIzLjksMjk2LjggODI2LjgsMjk1LjIgODI5LjgsMjkzLjYgODMyLjgsMjkxLjkgODM1LjcsMjg4LjcgODM4LjcsMjg2LjMgODQxLjYsMjgzLjkgODQ0LjYsMjgyLjIgODQ3LjYsMjgwLjYgODUwLjUsMjc5LjAgODUzLjUsMjc5LjAgODU2LjUsMjc5LjAgODU5LjQsMjc4LjIgODYyLjQsMjc4LjIgODY1LjQsMjc5LjAgODY4LjMsMjc4LjIgODcxLjMsMjc4LjIgODc0LjMsMjc5LjAgODc3LjIsMjc3LjQgODgwLjIsMjc4LjIgODgzLjIsMjc5LjAgODg2LjEsMjc5LjggODg5LjEsMjc5LjAgODkyLjEsMjgxLjQgODk1LjAsMjgwLjYgODk4LjAsMjgwLjYgOTAxLjAsMjc5LjggOTAzLjksMjgwLjYgOTA2LjksMjc5LjggOTA5LjksMjgxLjQgOTEyLjgsMjgxLjQgOTE1LjgsMjgzLjEgOTE4LjgsMjgzLjEgOTIxLjcsMjgzLjEgOTI0LjcsMjgzLjkgOTI3LjcsMjg0LjcgOTMwLjYsMjg0LjcgOTMzLjYsMjg2LjMiLz4KPGNpcmNsZSBjeD0iNDc5LjgiIGN5PSIyOTguNCIgcj0iMi4zIiBmaWxsPSIjMTc0Yjc5Ij48dGl0bGU+MTM2LjUgcyDCtyBGaWx0ZXIgb24gMTkuODwvdGl0bGU+PC9jaXJjbGU+CjxjaXJjbGUgY3g9IjQ4Mi44IiBjeT0iMjk4LjQiIHI9IjIuMyIgZmlsbD0iIzE3NGI3OSI+PHRpdGxlPjEzNy41IHMgwrcgRmlsdGVyIG9uIDE5Ljg8L3RpdGxlPjwvY2lyY2xlPgo8Y2lyY2xlIGN4PSI0ODUuOCIgY3k9IjI5OC40IiByPSIyLjMiIGZpbGw9IiMxNzRiNzkiPjx0aXRsZT4xMzguNSBzIMK3IEZpbHRlciBvbiAxOS44PC90aXRsZT48L2NpcmNsZT4KPGNpcmNsZSBjeD0iNDg4LjciIGN5PSIyOTguNCIgcj0iMi4zIiBmaWxsPSIjMTc0Yjc5Ij48dGl0bGU+MTM5LjUgcyDCtyBGaWx0ZXIgb24gMTkuODwvdGl0bGU+PC9jaXJjbGU+CjxjaXJjbGUgY3g9IjQ5MS43IiBjeT0iMjk4LjQiIHI9IjIuMyIgZmlsbD0iIzE3NGI3OSI+PHRpdGxlPjE0MC41IHMgwrcgRmlsdGVyIG9uIDE5Ljg8L3RpdGxlPjwvY2lyY2xlPgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYTE1MzA5IiBzdHJva2Utd2lkdGg9IjIuOCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgcG9pbnRzPSI4Mi40LDI4My4xIDg1LjQsMjgzLjkgODguMywyODMuOSA5MS4zLDI4NC43IDk0LjMsMjgzLjkgOTcuMiwyODMuMSAxMDAuMiwyODMuMSAxMDMuMiwyODMuOSAxMDYuMSwyODMuMSAxMDkuMSwyODMuOSAxMTIuMSwyODIuMiAxMTUuMCwyODIuMiAxMTguMCwyODEuNCAxMjEuMCwyODAuNiAxMjMuOSwyODAuNiAxMjYuOSwyODEuNCAxMjkuOSwyODEuNCAxMzIuOCwyODEuNCAxMzUuOCwyODMuMSAxMzguOCwyODMuMSAxNDEuNywyODMuMSAxNDQuNywyODAuNiAxNDcuNywyNzkuOCAxNTAuNiwyNzcuNCAxNTMuNiwyNzYuNiAxNTYuNiwyNzUuOCAxNTkuNSwyNzYuNiAxNjIuNSwyNzUuMCAxNjUuNSwyNzUuOCAxNjguNCwyNzUuOCAxNzEuNCwyNzUuMCAxNzQuNCwyNzUuMCAxNzcuMywyNzYuNiAxODAuMywyNzYuNiAxODMuMiwyNzUuOCAxODYuMiwyNzYuNiAxODkuMiwyNzUuMCAxOTIuMSwyNzUuMCAxOTUuMSwyNzMuNCAxOTguMSwyNzAuOSAyMDEuMCwyNjguNSAyMDQuMCwyNjYuOSAyMDcuMCwyNjQuNSAyMDkuOSwyNjIuMCAyMTIuOSwyNjIuMCAyMTUuOSwyNjEuMiAyMTguOCwyNjEuMiAyMjEuOCwyNTguOCAyMjQuOCwyNjAuNCAyMjcuNywyNTkuNiAyMzAuNywyNTguOCAyMzMuNywyNTguMCAyMzYuNiwyNTguOCAyMzkuNiwyNTcuMiAyNDIuNiwyNTcuMiAyNDUuNSwyNTguMCAyNDguNSwyNTguOCAyNTEuNSwyNTguOCAyNTQuNCwyNTguOCAyNTcuNCwyNTguOCAyNjAuNCwyNTguMCAyNjMuMywyNTcuMiAyNjYuMywyNTguMCAyNjkuMywyNTguOCAyNzIuMiwyNTguOCAyNzUuMiwyNjAuNCAyNzguMiwyNjMuNyAyODEuMSwyNjYuMSAyODQuMSwyNjguNSAyODcuMSwyNzEuNyAyOTAuMCwyNzQuMiAyOTMuMCwyNzYuNiAyOTUuOSwyNzguMiAyOTguOSwyODAuNiAzMDEuOSwyODEuNCAzMDQuOCwyODIuMiAzMDcuOCwyODEuNCAzMTAuOCwyODIuMiAzMTMuNywyODEuNCAzMTYuNywyODMuMSAzMTkuNywyODMuMSAzMjIuNiwyODYuMyAzMjUuNiwyODkuNSAzMjguNiwyOTEuOSAzMzEuNSwyOTIuOCAzMzQuNSwyOTMuNiAzMzcuNSwyOTIuOCAzNDAuNCwyOTEuOSAzNDMuNCwyOTIuOCAzNDYuNCwyOTQuNCAzNDkuMywyOTcuNiAzNTIuMywyOTguNCAzNTUuMywyOTguNCAzNTguMiwyOTguNCAzNjEuMiwyOTguNCAzNjQuMiwyOTcuNiAzNjcuMSwyOTcuNiAzNzAuMSwyOTcuNiAzNzMuMSwyOTMuNiAzNzYuMCwyOTEuOSAzNzkuMCwyODkuNSAzODIuMCwyODcuMSAzODQuOSwyODcuOSAzODcuOSwyOTEuMSAzOTAuOSwyOTQuNCAzOTMuOCwyOTUuMiAzOTYuOCwyOTYuOCAzOTkuOCwyOTQuNCA0MDIuNywyOTMuNiA0MDUuNywyOTEuMSA0MDguNiwyOTIuOCA0MTEuNiwyOTMuNiA0MTQuNiwyOTUuMiA0MTcuNSwyOTYuOCA0MjAuNSwyOTcuNiA0MjMuNSwyOTcuNiA0MjYuNCwyOTcuNiA0MjkuNCwyOTcuNiA0MzIuNCwyOTcuNiA0MzUuMywyOTcuNiA0MzguMywyOTcuNiA0NDEuMywyOTcuNiA0NDQuMiwyOTcuNiA0NDcuMiwyOTcuNiA0NTAuMiwyOTguNCA0NTMuMSwyOTguNCA0NTYuMSwyOTguNCA0NTkuMSwyOTguNCA0NjIuMCwyOTguNCA0NjUuMCwyOTcuNiA0NjguMCwyOTcuNiA0NzAuOSwyOTcuNiA0NzMuOSwyOTcuNiA0NzYuOSwyOTcuNiA0NzkuOCwyOTcuNiA0ODIuOCwyOTcuNiA0ODUuOCwyOTcuNiA0ODguNywyOTcuNiA0OTEuNywyOTcuNiA0OTQuNywyOTcuNiA0OTcuNiwyOTcuNiA1MDAuNiwyOTcuNiA1MDMuNiwyOTcuNiA1MDYuNSwyOTcuNiA1MDkuNSwyOTcuNiA1MTIuNCwyOTcuNiA1MTUuNCwyOTcuNiA1MTguNCwyOTcuNiA1MjEuMywyOTcuNiA1MjQuMywyOTcuNiA1MjcuMywyOTcuNiA1MzAuMiwyOTcuNiA1MzMuMiwyOTcuNiA1MzYuMiwyOTcuNiA1MzkuMSwyOTcuNiA1NDIuMSwyOTcuNiA1NDUuMSwyOTcuNiA1NDguMCwyOTcuNiA1NTEuMCwyOTcuNiA1NTQuMCwyOTcuNiA1NTYuOSwyOTcuNiA1NTkuOSwyOTcuNiA1NjIuOSwyOTcuNiA1NjUuOCwyOTcuNiA1NjguOCwyOTcuNiA1NzEuOCwyOTcuNiA1NzQuNywyOTcuNiA1NzcuNywyOTcuNiA1ODAuNywyOTcuNiA1ODMuNiwyOTcuNiA1ODYuNiwyOTcuNiA1ODkuNiwyOTcuNiA1OTIuNSwyOTcuNiA1OTUuNSwyOTguNCA1OTguNSwyOTguNCA2MDEuNCwyOTguNCA2MDQuNCwyOTguNCA2MDcuNCwyOTguNCA2MTAuMywyOTYuOCA2MTMuMywyOTYuMCA2MTYuMiwyOTYuMCA2MTkuMiwyOTYuMCA2MjIuMiwyOTMuNiA2MjUuMSwyODkuNSA2MjguMSwyODUuNSA2MzEuMSwyNzguMiA2MzQuMCwyNzIuNiA2MzcuMCwyNjcuNyA2NDAuMCwyNjUuMyA2NDIuOSwyNjIuOSA2NDUuOSwyNjIuOSA2NDguOSwyNjEuMiA2NTEuOCwyNjIuMCA2NTQuOCwyNjIuMCA2NTcuOCwyNjIuMCA2NjAuNywyNjIuOSA2NjMuNywyNjIuOSA2NjYuNywyNjIuMCA2NjkuNiwyNjIuMCA2NzIuNiwyNjIuOSA2NzUuNiwyNjMuNyA2NzguNSwyNjUuMyA2ODEuNSwyNjYuOSA2ODQuNSwyNjcuNyA2ODcuNCwyNjcuNyA2OTAuNCwyNjYuMSA2OTMuNCwyNzEuNyA2OTYuMywyNzcuNCA2OTkuMywyODMuOSA3MDIuMywyOTAuMyA3MDUuMiwyOTcuNiA3MDguMiwyOTcuNiA3MTEuMiwyOTcuNiA3MTQuMSwyOTcuNiA3MTcuMSwyOTcuNiA3MjAuMSwyOTcuNiA3MjMuMCwyOTcuNiA3MjYuMCwyOTcuNiA3MjguOSwyOTUuMiA3MzEuOSwyOTIuOCA3MzQuOSwyOTAuMyA3MzcuOCwyODcuOSA3NDAuOCwyODYuMyA3NDMuOCwyODcuMSA3NDYuNywyODguNyA3NDkuNywyODkuNSA3NTIuNywyOTEuOSA3NTUuNiwyOTMuNiA3NTguNiwyOTUuMiA3NjEuNiwyOTYuMCA3NjQuNSwyOTcuNiA3NjcuNSwyOTcuNiA3NzAuNSwyOTcuNiA3NzMuNCwyOTcuNiA3NzYuNCwyOTcuNiA3NzkuNCwyOTcuNiA3ODIuMywyOTcuNiA3ODUuMywyOTcuNiA3ODguMywyOTcuNiA3OTEuMiwyOTcuNiA3OTQuMiwyOTcuNiA3OTcuMiwyOTcuNiA4MDAuMSwyOTcuNiA4MDMuMSwyOTcuNiA4MDYuMSwyOTcuNiA4MDkuMCwyOTcuNiA4MTIuMCwyOTcuNiA4MTUuMCwyOTcuNiA4MTcuOSwyOTcuNiA4MjAuOSwyOTcuNiA4MjMuOSwyOTcuNiA4MjYuOCwyOTcuNiA4MjkuOCwyOTcuNiA4MzIuOCwyOTcuNiA4MzUuNywyOTcuNiA4MzguNywyOTcuNiA4NDEuNiwyOTYuMCA4NDQuNiwyOTQuNCA4NDcuNiwyOTIuOCA4NTAuNSwyOTAuMyA4NTMuNSwyODcuOSA4NTYuNSwyODcuMSA4NTkuNCwyODUuNSA4NjIuNCwyODUuNSA4NjUuNCwyODQuNyA4NjguMywyODMuOSA4NzEuMywyODMuMSA4NzQuMywyODMuOSA4NzcuMiwyODIuMiA4ODAuMiwyODIuMiA4ODMuMiwyODIuMiA4ODYuMSwyODIuMiA4ODkuMSwyODEuNCA4OTIuMSwyODEuNCA4OTUuMCwyODAuNiA4OTguMCwyODAuNiA5MDEuMCwyODAuNiA5MDMuOSwyODAuNiA5MDYuOSwyODEuNCA5MDkuOSwyODIuMiA5MTIuOCwyODMuMSA5MTUuOCwyODMuMSA5MTguOCwyODMuMSA5MjEuNywyODMuMSA5MjQuNywyODMuMSA5MjcuNywyODMuMSA5MzAuNiwyODMuMSA5MzMuNiwyODMuMSIvPgo8Y2lyY2xlIGN4PSIzNTIuMyIgY3k9IjI5OC40IiByPSIyLjMiIGZpbGw9IiNhMTUzMDkiPjx0aXRsZT45My41IHMgwrcgRmlsdGVyIG9mZiAxOS44PC90aXRsZT48L2NpcmNsZT4KPGNpcmNsZSBjeD0iMzU1LjMiIGN5PSIyOTguNCIgcj0iMi4zIiBmaWxsPSIjYTE1MzA5Ij48dGl0bGU+OTQuNSBzIMK3IEZpbHRlciBvZmYgMTkuODwvdGl0bGU+PC9jaXJjbGU+CjxjaXJjbGUgY3g9IjM1OC4yIiBjeT0iMjk4LjQiIHI9IjIuMyIgZmlsbD0iI2ExNTMwOSI+PHRpdGxlPjk1LjUgcyDCtyBGaWx0ZXIgb2ZmIDE5Ljg8L3RpdGxlPjwvY2lyY2xlPgo8Y2lyY2xlIGN4PSIzNjEuMiIgY3k9IjI5OC40IiByPSIyLjMiIGZpbGw9IiNhMTUzMDkiPjx0aXRsZT45Ni41IHMgwrcgRmlsdGVyIG9mZiAxOS44PC90aXRsZT48L2NpcmNsZT4KPGNpcmNsZSBjeD0iNDUwLjIiIGN5PSIyOTguNCIgcj0iMi4zIiBmaWxsPSIjYTE1MzA5Ij48dGl0bGU+MTI2LjUgcyDCtyBGaWx0ZXIgb2ZmIDE5Ljg8L3RpdGxlPjwvY2lyY2xlPgo8Y2lyY2xlIGN4PSI0NTMuMSIgY3k9IjI5OC40IiByPSIyLjMiIGZpbGw9IiNhMTUzMDkiPjx0aXRsZT4xMjcuNSBzIMK3IEZpbHRlciBvZmYgMTkuODwvdGl0bGU+PC9jaXJjbGU+CjxjaXJjbGUgY3g9IjQ1Ni4xIiBjeT0iMjk4LjQiIHI9IjIuMyIgZmlsbD0iI2ExNTMwOSI+PHRpdGxlPjEyOC41IHMgwrcgRmlsdGVyIG9mZiAxOS44PC90aXRsZT48L2NpcmNsZT4KPGNpcmNsZSBjeD0iNDU5LjEiIGN5PSIyOTguNCIgcj0iMi4zIiBmaWxsPSIjYTE1MzA5Ij48dGl0bGU+MTI5LjUgcyDCtyBGaWx0ZXIgb2ZmIDE5Ljg8L3RpdGxlPjwvY2lyY2xlPgo8Y2lyY2xlIGN4PSI0NjIuMCIgY3k9IjI5OC40IiByPSIyLjMiIGZpbGw9IiNhMTUzMDkiPjx0aXRsZT4xMzAuNSBzIMK3IEZpbHRlciBvZmYgMTkuODwvdGl0bGU+PC9jaXJjbGU+CjxjaXJjbGUgY3g9IjU5NS41IiBjeT0iMjk4LjQiIHI9IjIuMyIgZmlsbD0iI2ExNTMwOSI+PHRpdGxlPjE3NS41IHMgwrcgRmlsdGVyIG9mZiAxOS44PC90aXRsZT48L2NpcmNsZT4KPGNpcmNsZSBjeD0iNTk4LjUiIGN5PSIyOTguNCIgcj0iMi4zIiBmaWxsPSIjYTE1MzA5Ij48dGl0bGU+MTc2LjUgcyDCtyBGaWx0ZXIgb2ZmIDE5Ljg8L3RpdGxlPjwvY2lyY2xlPgo8Y2lyY2xlIGN4PSI2MDEuNCIgY3k9IjI5OC40IiByPSIyLjMiIGZpbGw9IiNhMTUzMDkiPjx0aXRsZT4xNzcuNSBzIMK3IEZpbHRlciBvZmYgMTkuODwvdGl0bGU+PC9jaXJjbGU+CjxjaXJjbGUgY3g9IjYwNC40IiBjeT0iMjk4LjQiIHI9IjIuMyIgZmlsbD0iI2ExNTMwOSI+PHRpdGxlPjE3OC41IHMgwrcgRmlsdGVyIG9mZiAxOS44PC90aXRsZT48L2NpcmNsZT4KPGNpcmNsZSBjeD0iNjA3LjQiIGN5PSIyOTguNCIgcj0iMi4zIiBmaWxsPSIjYTE1MzA5Ij48dGl0bGU+MTc5LjUgcyDCtyBGaWx0ZXIgb2ZmIDE5Ljg8L3RpdGxlPjwvY2lyY2xlPgo8dGV4dCB4PSI3NSIgeT0iMzc2IiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iYm9sZCI+T24gdGhlbiBvZmYgwrcgd2hvbGUtZnJhbWUgR1BVIMK3IG5vcm1hbGl6ZWQgc2NhbmxpbmVzPC90ZXh0Pgo8dGV4dCB4PSI3OTIiIHk9IjM3NiIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMxNzRiNzkiPkZpbHRlciBvbjwvdGV4dD4KPHRleHQgeD0iOTM2IiB5PSIzNzYiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjYTE1MzA5Ij5GaWx0ZXIgb2ZmPC90ZXh0Pgo8cGF0aCBkPSJNNzUgNDk1LjBoODY2IiBzdHJva2U9IiNjYWQyZGMiLz48dGV4dCB4PSI2NSIgeT0iNTAwLjAiIHRleHQtYW5jaG9yPSJlbmQiPjA8L3RleHQ+CjxwYXRoIGQ9Ik03NSA0NzQuOGg4NjYiIHN0cm9rZT0iI2NhZDJkYyIvPjx0ZXh0IHg9IjY1IiB5PSI0NzkuOCIgdGV4dC1hbmNob3I9ImVuZCI+NzUwPC90ZXh0Pgo8cGF0aCBkPSJNNzUgNDU0LjZoODY2IiBzdHJva2U9IiNjYWQyZGMiLz48dGV4dCB4PSI2NSIgeT0iNDU5LjYiIHRleHQtYW5jaG9yPSJlbmQiPjEsNTAwPC90ZXh0Pgo8cGF0aCBkPSJNNzUgNDM0LjRoODY2IiBzdHJva2U9IiNiNTQ5MmEiIHN0cm9rZS13aWR0aD0iMS42IiBzdHJva2UtZGFzaGFycmF5PSI2IDQiLz48dGV4dCB4PSI2NSIgeT0iNDM5LjQiIHRleHQtYW5jaG9yPSJlbmQiPjIsMjUwPC90ZXh0Pgo8cGF0aCBkPSJNNzUgNDE0LjJoODY2IiBzdHJva2U9IiNjYWQyZGMiLz48dGV4dCB4PSI2NSIgeT0iNDE5LjIiIHRleHQtYW5jaG9yPSJlbmQiPjMsMDAwPC90ZXh0Pgo8cGF0aCBkPSJNNzUgMzk0LjBoODY2IiBzdHJva2U9IiNjYWQyZGMiLz48dGV4dCB4PSI2NSIgeT0iMzk5LjAiIHRleHQtYW5jaG9yPSJlbmQiPjMsNzUwPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTc0Yjc5IiBzdHJva2Utd2lkdGg9IjIuOCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgcG9pbnRzPSI5NS41LDQzNy42IDExMC40LDQzOS4yIDEyNS4yLDQ0MS4wIDE0MC4yLDQzNy4wIDE1NS4wLDQ0MC42IDE2OS45LDQzOS4zIDE4NC44LDQzOC45IDE5OS43LDQ0MS42IDIxNC42LDQ0Ni4zIDIyOS41LDQ1MC4zIDI0NC4zLDQ1Mi40IDI1OS4yLDQ1MS45IDI3NC4xLDQ0OS41IDI4OS4wLDQ0Ni43IDMwMy45LDQ0NC40IDMxOC44LDQ0My4yIDMzMy43LDQ0Mi45IDM0OC42LDQyNS41IDM2My41LDQxOC45IDM3OC4zLDQyOC40IDM5My4yLDQzNS4wIDQwOC4xLDQzMy45IDQyMi45LDQzMC40IDQzNy44LDQyNS40IDQ1Mi42LDQxNy4yIDQ2Ny41LDQyMy42IDQ4Mi4zLDQyNy40IDQ5Ny4yLDQyMy4wIDUxMi4wLDQxOS43IDUyNi45LDQyOS4xIDU0MS44LDQzOC45IDU1Ni43LDQzNy40IDU3MS42LDQyNC45IDU4Ni41LDQyOS4yIDYwMS4zLDQzMy41IDYxNi4yLDQzOC4wIDYzMS4wLDQ0MS4yIDY0NS45LDQ0NC4zIDY2MC43LDQ0NS40IDY3NS42LDQ0NC43IDY5MC41LDQ0NC43IDcwNS40LDQxNi45IDcyMC4zLDQxMy40IDczNS4xLDQyNy42IDc1MC4wLDQzNS4wIDc2NC45LDQzNC41IDc3OS44LDQzNi42IDc5NC43LDQzNS4wIDgwOS42LDQyOC43IDgyNC41LDQyNy42IDgzOS4zLDQzMi45IDg1NC4yLDQzNy4wIDg2OS4wLDQzOC41IDg4My45LDQzOC4wIDg5OC44LDQzOS4wIDkxMy43LDQzNi44IDkyOC42LDQzNi40Ii8+CjxjaXJjbGUgY3g9Ijk1LjUiIGN5PSI0MzcuNiIgcj0iMi4zIiBmaWxsPSIjMTc0Yjc5Ij48dGl0bGU+Ni45IHMgwrcgRmlsdGVyIG9uIDIxMzAuMTwvdGl0bGU+PC9jaXJjbGU+CjxjaXJjbGUgY3g9IjExMC40IiBjeT0iNDM5LjIiIHI9IjIuMyIgZmlsbD0iIzE3NGI3OSI+PHRpdGxlPjExLjkgcyDCtyBGaWx0ZXIgb24gMjA3My4zPC90aXRsZT48L2NpcmNsZT4KPGNpcmNsZSBjeD0iMTI1LjIiIGN5PSI0NDEuMCIgcj0iMi4zIiBmaWxsPSIjMTc0Yjc5Ij48dGl0bGU+MTYuOSBzIMK3IEZpbHRlciBvbiAyMDA2LjU8L3RpdGxlPjwvY2lyY2xlPgo8Y2lyY2xlIGN4PSIxNDAuMiIgY3k9IjQzNy4wIiByPSIyLjMiIGZpbGw9IiMxNzRiNzkiPjx0aXRsZT4yMi4wIHMgwrcgRmlsdGVyIG9uIDIxNTIuMzwvdGl0bGU+PC9jaXJjbGU+CjxjaXJjbGUgY3g9IjE1NS4wIiBjeT0iNDQwLjYiIHI9IjIuMyIgZmlsbD0iIzE3NGI3OSI+PHRpdGxlPjI3LjAgcyDCtyBGaWx0ZXIgb24gMjAxOTwvdGl0bGU+PC9jaXJjbGU+CjxjaXJjbGUgY3g9IjE2OS45IiBjeT0iNDM5LjMiIHI9IjIuMyIgZmlsbD0iIzE3NGI3OSI+PHRpdGxlPjMyLjAgcyDCtyBGaWx0ZXIgb24gMjA2OS4zPC90aXRsZT48L2NpcmNsZT4KPGNpcmNsZSBjeD0iMTg0LjgiIGN5PSI0MzguOSIgcj0iMi4zIiBmaWxsPSIjMTc0Yjc5Ij48dGl0bGU+MzcuMCBzIMK3IEZpbHRlciBvbiAyMDg0LjE8L3RpdGxlPjwvY2lyY2xlPgo8Y2lyY2xlIGN4PSIxOTkuNyIgY3k9IjQ0MS42IiByPSIyLjMiIGZpbGw9IiMxNzRiNzkiPjx0aXRsZT40Mi4xIHMgwrcgRmlsdGVyIG9uIDE5ODQuMzwvdGl0bGU+PC9jaXJjbGU+CjxjaXJjbGUgY3g9IjIxNC42IiBjeT0iNDQ2LjMiIHI9IjIuMyIgZmlsbD0iIzE3NGI3OSI+PHRpdGxlPjQ3LjEgcyDCtyBGaWx0ZXIgb24gMTgwNy44PC90aXRsZT48L2NpcmNsZT4KPGNpcmNsZSBjeD0iMjI5LjUiIGN5PSI0NTAuMyIgcj0iMi4zIiBmaWxsPSIjMTc0Yjc5Ij48dGl0bGU+NTIuMSBzIMK3IEZpbHRlciBvbiAxNjU3Ljk8L3RpdGxlPjwvY2lyY2xlPgo8Y2lyY2xlIGN4PSIyNDQuMyIgY3k9IjQ1Mi40IiByPSIyLjMiIGZpbGw9IiMxNzRiNzkiPjx0aXRsZT41Ny4xIHMgwrcgRmlsdGVyIG9uIDE1ODIuMzwvdGl0bGU+PC9jaXJjbGU+CjxjaXJjbGUgY3g9IjI1OS4yIiBjeT0iNDUxLjkiIHI9IjIuMyIgZmlsbD0iIzE3NGI3OSI+PHRpdGxlPjYyLjEgcyDCtyBGaWx0ZXIgb24gMTYwMjwvdGl0bGU+PC9jaXJjbGU+CjxjaXJjbGUgY3g9IjI3NC4xIiBjeT0iNDQ5LjUiIHI9IjIuMyIgZmlsbD0iIzE3NGI3OSI+PHRpdGxlPjY3LjEgcyDCtyBGaWx0ZXIgb24gMTY5MS4yPC90aXRsZT48L2NpcmNsZT4KPGNpcmNsZSBjeD0iMjg5LjAiIGN5PSI0NDYuNyIgcj0iMi4zIiBmaWxsPSIjMTc0Yjc5Ij48dGl0bGU+NzIuMiBzIMK3IEZpbHRlciBvbiAxNzkyLjE8L3RpdGxlPjwvY2lyY2xlPgo8Y2lyY2xlIGN4PSIzMDMuOSIgY3k9IjQ0NC40IiByPSIyLjMiIGZpbGw9IiMxNzRiNzkiPjx0aXRsZT43Ny4yIHMgwrcgRmlsdGVyIG9uIDE4NzcuNDwvdGl0bGU+PC9jaXJjbGU+CjxjaXJjbGUgY3g9IjMxOC44IiBjeT0iNDQzLjIiIHI9IjIuMyIgZmlsbD0iIzE3NGI3OSI+PHRpdGxlPjgyLjIgcyDCtyBGaWx0ZXIgb24gMTkyMi4zPC90aXRsZT48L2NpcmNsZT4KPGNpcmNsZSBjeD0iMzMzLjciIGN5PSI0NDIuOSIgcj0iMi4zIiBmaWxsPSIjMTc0Yjc5Ij48dGl0bGU+ODcuMiBzIMK3IEZpbHRlciBvbiAxOTMzLjg8L3RpdGxlPjwvY2lyY2xlPgo8Y2lyY2xlIGN4PSIzNDguNiIgY3k9IjQyNS41IiByPSIyLjMiIGZpbGw9IiMxNzRiNzkiPjx0aXRsZT45Mi4zIHMgwrcgRmlsdGVyIG9uIDI1NzkuNTwvdGl0bGU+PC9jaXJjbGU+CjxjaXJjbGUgY3g9IjM2My41IiBjeT0iNDE4LjkiIHI9IjIuMyIgZmlsbD0iIzE3NGI3OSI+PHRpdGxlPjk3LjMgcyDCtyBGaWx0ZXIgb24gMjgyNi41PC90aXRsZT48L2NpcmNsZT4KPGNpcmNsZSBjeD0iMzc4LjMiIGN5PSI0MjguNCIgcj0iMi4zIiBmaWxsPSIjMTc0Yjc5Ij48dGl0bGU+MTAyLjMgcyDCtyBGaWx0ZXIgb24gMjQ3MS45PC90aXRsZT48L2NpcmNsZT4KPGNpcmNsZSBjeD0iMzkzLjIiIGN5PSI0MzUuMCIgcj0iMi4zIiBmaWxsPSIjMTc0Yjc5Ij48dGl0bGU+MTA3LjMgcyDCtyBGaWx0ZXIgb24gMjIyNi45PC90aXRsZT48L2NpcmNsZT4KPGNpcmNsZSBjeD0iNDA4LjEiIGN5PSI0MzMuOSIgcj0iMi4zIiBmaWxsPSIjMTc0Yjc5Ij48dGl0bGU+MTEyLjMgcyDCtyBGaWx0ZXIgb24gMjI2Ny4xPC90aXRsZT48L2NpcmNsZT4KPGNpcmNsZSBjeD0iNDIyLjkiIGN5PSI0MzAuNCIgcj0iMi4zIiBmaWxsPSIjMTc0Yjc5Ij48dGl0bGU+MTE3LjMgcyDCtyBGaWx0ZXIgb24gMjM5OTwvdGl0bGU+PC9jaXJjbGU+CjxjaXJjbGUgY3g9IjQzNy44IiBjeT0iNDI1LjQiIHI9IjIuMyIgZmlsbD0iIzE3NGI3OSI+PHRpdGxlPjEyMi4zIHMgwrcgRmlsdGVyIG9uIDI1ODUuMTwvdGl0bGU+PC9jaXJjbGU+CjxjaXJjbGUgY3g9IjQ1Mi42IiBjeT0iNDE3LjIiIHI9IjIuMyIgZmlsbD0iIzE3NGI3OSI+PHRpdGxlPjEyNy4zIHMgwrcgRmlsdGVyIG9uIDI4ODguOTwvdGl0bGU+PC9jaXJjbGU+CjxjaXJjbGUgY3g9IjQ2Ny41IiBjeT0iNDIzLjYiIHI9IjIuMyIgZmlsbD0iIzE3NGI3OSI+PHRpdGxlPjEzMi4zIHMgwrcgRmlsdGVyIG9uIDI2NTEuNjwvdGl0bGU+PC9jaXJjbGU+CjxjaXJjbGUgY3g9IjQ4Mi4zIiBjeT0iNDI3LjQiIHI9IjIuMyIgZmlsbD0iIzE3NGI3OSI+PHRpdGxlPjEzNy4zIHMgwrcgRmlsdGVyIG9uIDI1MTAuODwvdGl0bGU+PC9jaXJjbGU+CjxjaXJjbGUgY3g9IjQ5Ny4yIiBjeT0iNDIzLjAiIHI9IjIuMyIgZmlsbD0iIzE3NGI3OSI+PHRpdGxlPjE0Mi4zIHMgwrcgRmlsdGVyIG9uIDI2NzEuODwvdGl0bGU+PC9jaXJjbGU+CjxjaXJjbGUgY3g9IjUxMi4wIiBjeT0iNDE5LjciIHI9IjIuMyIgZmlsbD0iIzE3NGI3OSI+PHRpdGxlPjE0Ny40IHMgwrcgRmlsdGVyIG9uIDI3OTUuMjwvdGl0bGU+PC9jaXJjbGU+CjxjaXJjbGUgY3g9IjUyNi45IiBjeT0iNDI5LjEiIHI9IjIuMyIgZmlsbD0iIzE3NGI3OSI+PHRpdGxlPjE1Mi40IHMgwrcgRmlsdGVyIG9uIDI0NDYuNDwvdGl0bGU+PC9jaXJjbGU+CjxjaXJjbGUgY3g9IjU0MS44IiBjeT0iNDM4LjkiIHI9IjIuMyIgZmlsbD0iIzE3NGI3OSI+PHRpdGxlPjE1Ny40IHMgwrcgRmlsdGVyIG9uIDIwODEuNTwvdGl0bGU+PC9jaXJjbGU+CjxjaXJjbGUgY3g9IjU1Ni43IiBjeT0iNDM3LjQiIHI9IjIuMyIgZmlsbD0iIzE3NGI3OSI+PHRpdGxlPjE2Mi40IHMgwrcgRmlsdGVyIG9uIDIxMzkuOTwvdGl0bGU+PC9jaXJjbGU+CjxjaXJjbGUgY3g9IjU3MS42IiBjeT0iNDI0LjkiIHI9IjIuMyIgZmlsbD0iIzE3NGI3OSI+PHRpdGxlPjE2Ny41IHMgwrcgRmlsdGVyIG9uIDI2MDEuMjwvdGl0bGU+PC9jaXJjbGU+CjxjaXJjbGUgY3g9IjU4Ni41IiBjeT0iNDI5LjIiIHI9IjIuMyIgZmlsbD0iIzE3NGI3OSI+PHRpdGxlPjE3Mi41IHMgwrcgRmlsdGVyIG9uIDI0NDMuMzwvdGl0bGU+PC9jaXJjbGU+CjxjaXJjbGUgY3g9IjYwMS4zIiBjeT0iNDMzLjUiIHI9IjIuMyIgZmlsbD0iIzE3NGI3OSI+PHRpdGxlPjE3Ny41IHMgwrcgRmlsdGVyIG9uIDIyODQ8L3RpdGxlPjwvY2lyY2xlPgo8Y2lyY2xlIGN4PSI2MTYuMiIgY3k9IjQzOC4wIiByPSIyLjMiIGZpbGw9IiMxNzRiNzkiPjx0aXRsZT4xODIuNSBzIMK3IEZpbHRlciBvbiAyMTE0LjU8L3RpdGxlPjwvY2lyY2xlPgo8Y2lyY2xlIGN4PSI2MzEuMCIgY3k9IjQ0MS4yIiByPSIyLjMiIGZpbGw9IiMxNzRiNzkiPjx0aXRsZT4xODcuNSBzIMK3IEZpbHRlciBvbiAxOTk2LjU8L3RpdGxlPjwvY2lyY2xlPgo8Y2lyY2xlIGN4PSI2NDUuOSIgY3k9IjQ0NC4zIiByPSIyLjMiIGZpbGw9IiMxNzRiNzkiPjx0aXRsZT4xOTIuNSBzIMK3IEZpbHRlciBvbiAxODgyLjY8L3RpdGxlPjwvY2lyY2xlPgo8Y2lyY2xlIGN4PSI2NjAuNyIgY3k9IjQ0NS40IiByPSIyLjMiIGZpbGw9IiMxNzRiNzkiPjx0aXRsZT4xOTcuNSBzIMK3IEZpbHRlciBvbiAxODQyPC90aXRsZT48L2NpcmNsZT4KPGNpcmNsZSBjeD0iNjc1LjYiIGN5PSI0NDQuNyIgcj0iMi4zIiBmaWxsPSIjMTc0Yjc5Ij48dGl0bGU+MjAyLjUgcyDCtyBGaWx0ZXIgb24gMTg2Ny4zPC90aXRsZT48L2NpcmNsZT4KPGNpcmNsZSBjeD0iNjkwLjUiIGN5PSI0NDQuNyIgcj0iMi4zIiBmaWxsPSIjMTc0Yjc5Ij48dGl0bGU+MjA3LjUgcyDCtyBGaWx0ZXIgb24gMTg2Ny41PC90aXRsZT48L2NpcmNsZT4KPGNpcmNsZSBjeD0iNzA1LjQiIGN5PSI0MTYuOSIgcj0iMi4zIiBmaWxsPSIjMTc0Yjc5Ij48dGl0bGU+MjEyLjYgcyDCtyBGaWx0ZXIgb24gMjg5OC4xPC90aXRsZT48L2NpcmNsZT4KPGNpcmNsZSBjeD0iNzIwLjMiIGN5PSI0MTMuNCIgcj0iMi4zIiBmaWxsPSIjMTc0Yjc5Ij48dGl0bGU+MjE3LjYgcyDCtyBGaWx0ZXIgb24gMzAzMS4zPC90aXRsZT48L2NpcmNsZT4KPGNpcmNsZSBjeD0iNzM1LjEiIGN5PSI0MjcuNiIgcj0iMi4zIiBmaWxsPSIjMTc0Yjc5Ij48dGl0bGU+MjIyLjYgcyDCtyBGaWx0ZXIgb24gMjUwMy45PC90aXRsZT48L2NpcmNsZT4KPGNpcmNsZSBjeD0iNzUwLjAiIGN5PSI0MzUuMCIgcj0iMi4zIiBmaWxsPSIjMTc0Yjc5Ij48dGl0bGU+MjI3LjYgcyDCtyBGaWx0ZXIgb24gMjIyOC42PC90aXRsZT48L2NpcmNsZT4KPGNpcmNsZSBjeD0iNzY0LjkiIGN5PSI0MzQuNSIgcj0iMi4zIiBmaWxsPSIjMTc0Yjc5Ij48dGl0bGU+MjMyLjYgcyDCtyBGaWx0ZXIgb24gMjI0NS44PC90aXRsZT48L2NpcmNsZT4KPGNpcmNsZSBjeD0iNzc5LjgiIGN5PSI0MzYuNiIgcj0iMi4zIiBmaWxsPSIjMTc0Yjc5Ij48dGl0bGU+MjM3LjYgcyDCtyBGaWx0ZXIgb24gMjE2Ny40PC90aXRsZT48L2NpcmNsZT4KPGNpcmNsZSBjeD0iNzk0LjciIGN5PSI0MzUuMCIgcj0iMi4zIiBmaWxsPSIjMTc0Yjc5Ij48dGl0bGU+MjQyLjcgcyDCtyBGaWx0ZXIgb24gMjIyNi42PC90aXRsZT48L2NpcmNsZT4KPGNpcmNsZSBjeD0iODA5LjYiIGN5PSI0MjguNyIgcj0iMi4zIiBmaWxsPSIjMTc0Yjc5Ij48dGl0bGU+MjQ3LjcgcyDCtyBGaWx0ZXIgb24gMjQ2Mi45PC90aXRsZT48L2NpcmNsZT4KPGNpcmNsZSBjeD0iODI0LjUiIGN5PSI0MjcuNiIgcj0iMi4zIiBmaWxsPSIjMTc0Yjc5Ij48dGl0bGU+MjUyLjcgcyDCtyBGaWx0ZXIgb24gMjUwMC45PC90aXRsZT48L2NpcmNsZT4KPGNpcmNsZSBjeD0iODM5LjMiIGN5PSI0MzIuOSIgcj0iMi4zIiBmaWxsPSIjMTc0Yjc5Ij48dGl0bGU+MjU3LjcgcyDCtyBGaWx0ZXIgb24gMjMwNC4yPC90aXRsZT48L2NpcmNsZT4KPGNpcmNsZSBjeD0iODU0LjIiIGN5PSI0MzcuMCIgcj0iMi4zIiBmaWxsPSIjMTc0Yjc5Ij48dGl0bGU+MjYyLjcgcyDCtyBGaWx0ZXIgb24gMjE1My45PC90aXRsZT48L2NpcmNsZT4KPGNpcmNsZSBjeD0iODY5LjAiIGN5PSI0MzguNSIgcj0iMi4zIiBmaWxsPSIjMTc0Yjc5Ij48dGl0bGU+MjY3LjcgcyDCtyBGaWx0ZXIgb24gMjA5Ny40PC90aXRsZT48L2NpcmNsZT4KPGNpcmNsZSBjeD0iODgzLjkiIGN5PSI0MzguMCIgcj0iMi4zIiBmaWxsPSIjMTc0Yjc5Ij48dGl0bGU+MjcyLjggcyDCtyBGaWx0ZXIgb24gMjExNy41PC90aXRsZT48L2NpcmNsZT4KPGNpcmNsZSBjeD0iODk4LjgiIGN5PSI0MzkuMCIgcj0iMi4zIiBmaWxsPSIjMTc0Yjc5Ij48dGl0bGU+Mjc3LjggcyDCtyBGaWx0ZXIgb24gMjA4MDwvdGl0bGU+PC9jaXJjbGU+CjxjaXJjbGUgY3g9IjkxMy43IiBjeT0iNDM2LjgiIHI9IjIuMyIgZmlsbD0iIzE3NGI3OSI+PHRpdGxlPjI4Mi44IHMgwrcgRmlsdGVyIG9uIDIxNTkuODwvdGl0bGU+PC9jaXJjbGU+CjxjaXJjbGUgY3g9IjkyOC42IiBjeT0iNDM2LjQiIHI9IjIuMyIgZmlsbD0iIzE3NGI3OSI+PHRpdGxlPjI4Ny44IHMgwrcgRmlsdGVyIG9uIDIxNzcuMjwvdGl0bGU+PC9jaXJjbGU+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBzdHJva2U9IiNhMTUzMDkiIHN0cm9rZS13aWR0aD0iMi44IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBwb2ludHM9Ijk1LjcsNDM1LjYgMTEwLjYsNDM3LjQgMTI1LjUsNDM4LjggMTQwLjMsNDM0LjAgMTU1LjIsNDM3LjYgMTcwLjEsNDM1LjIgMTg1LjAsNDM0LjcgMTk5LjksNDM3LjAgMjE0LjcsNDQyLjMgMjI5LjYsNDQ3LjIgMjQ0LjQsNDQ5LjEgMjU5LjMsNDQ5LjAgMjc0LjMsNDQ3LjcgMjg5LjIsNDQ1LjEgMzA0LjEsNDQyLjggMzE4LjksNDQxLjYgMzMzLjgsNDQxLjEgMzQ4LjcsNDE0LjYgMzYzLjYsNDEwLjEgMzc4LjQsNDIzLjkgMzkzLjIsNDMxLjMgNDA4LjEsNDMwLjAgNDIyLjksNDIyLjcgNDM3LjgsNDExLjUgNDUyLjcsNDA0LjggNDY3LjUsNDA4LjggNDgyLjQsNDE0LjMgNDk3LjIsNDA3LjEgNTEyLjEsNDA3LjAgNTI3LjAsNDE2LjkgNTQxLjksNDI2LjkgNTU2LjcsNDI2LjUgNTcxLjYsNDE0LjYgNTg2LjQsNDE4LjggNjAxLjIsNDIyLjQgNjE2LjEsNDMxLjMgNjMxLjAsNDM2LjAgNjQ1LjgsNDM5LjggNjYwLjYsNDQxLjkgNjc1LjUsNDQxLjAgNjkwLjQsNDQxLjMgNzA1LjMsNDA1LjQgNzIwLjIsNDAzLjggNzM1LjEsNDIyLjYgNzUwLjAsNDMxLjUgNzY0LjksNDI4LjkgNzc5LjcsNDMwLjUgNzk0LjYsNDI3LjkgODA5LjQsNDIxLjcgODI0LjIsNDE5LjkgODM5LjEsNDI2LjIgODU0LjEsNDMxLjQgODY5LjAsNDMzLjcgODgzLjksNDM0LjQgODk4LjcsNDM2LjcgOTEzLjYsNDMzLjQgOTI4LjUsNDMzLjUiLz4KPGNpcmNsZSBjeD0iOTUuNyIgY3k9IjQzNS42IiByPSIyLjMiIGZpbGw9IiNhMTUzMDkiPjx0aXRsZT43LjAgcyDCtyBGaWx0ZXIgb2ZmIDIyMDUuOTwvdGl0bGU+PC9jaXJjbGU+CjxjaXJjbGUgY3g9IjExMC42IiBjeT0iNDM3LjQiIHI9IjIuMyIgZmlsbD0iI2ExNTMwOSI+PHRpdGxlPjEyLjAgcyDCtyBGaWx0ZXIgb2ZmIDIxMzkuNTwvdGl0bGU+PC9jaXJjbGU+CjxjaXJjbGUgY3g9IjEyNS41IiBjeT0iNDM4LjgiIHI9IjIuMyIgZmlsbD0iI2ExNTMwOSI+PHRpdGxlPjE3LjAgcyDCtyBGaWx0ZXIgb2ZmIDIwODYuNDwvdGl0bGU+PC9jaXJjbGU+CjxjaXJjbGUgY3g9IjE0MC4zIiBjeT0iNDM0LjAiIHI9IjIuMyIgZmlsbD0iI2ExNTMwOSI+PHRpdGxlPjIyLjAgcyDCtyBGaWx0ZXIgb2ZmIDIyNjUuODwvdGl0bGU+PC9jaXJjbGU+CjxjaXJjbGUgY3g9IjE1NS4yIiBjeT0iNDM3LjYiIHI9IjIuMyIgZmlsbD0iI2ExNTMwOSI+PHRpdGxlPjI3LjAgcyDCtyBGaWx0ZXIgb2ZmIDIxMzAuNDwvdGl0bGU+PC9jaXJjbGU+CjxjaXJjbGUgY3g9IjE3MC4xIiBjeT0iNDM1LjIiIHI9IjIuMyIgZmlsbD0iI2ExNTMwOSI+PHRpdGxlPjMyLjEgcyDCtyBGaWx0ZXIgb2ZmIDIyMjE8L3RpdGxlPjwvY2lyY2xlPgo8Y2lyY2xlIGN4PSIxODUuMCIgY3k9IjQzNC43IiByPSIyLjMiIGZpbGw9IiNhMTUzMDkiPjx0aXRsZT4zNy4xIHMgwrcgRmlsdGVyIG9mZiAyMjM3Ljg8L3RpdGxlPjwvY2lyY2xlPgo8Y2lyY2xlIGN4PSIxOTkuOSIgY3k9IjQzNy4wIiByPSIyLjMiIGZpbGw9IiNhMTUzMDkiPjx0aXRsZT40Mi4xIHMgwrcgRmlsdGVyIG9mZiAyMTU0LjE8L3RpdGxlPjwvY2lyY2xlPgo8Y2lyY2xlIGN4PSIyMTQuNyIgY3k9IjQ0Mi4zIiByPSIyLjMiIGZpbGw9IiNhMTUzMDkiPjx0aXRsZT40Ny4xIHMgwrcgRmlsdGVyIG9mZiAxOTU1Ljk8L3RpdGxlPjwvY2lyY2xlPgo8Y2lyY2xlIGN4PSIyMjkuNiIgY3k9IjQ0Ny4yIiByPSIyLjMiIGZpbGw9IiNhMTUzMDkiPjx0aXRsZT41Mi4xIHMgwrcgRmlsdGVyIG9mZiAxNzc1PC90aXRsZT48L2NpcmNsZT4KPGNpcmNsZSBjeD0iMjQ0LjQiIGN5PSI0NDkuMSIgcj0iMi4zIiBmaWxsPSIjYTE1MzA5Ij48dGl0bGU+NTcuMSBzIMK3IEZpbHRlciBvZmYgMTcwNC42PC90aXRsZT48L2NpcmNsZT4KPGNpcmNsZSBjeD0iMjU5LjMiIGN5PSI0NDkuMCIgcj0iMi4zIiBmaWxsPSIjYTE1MzA5Ij48dGl0bGU+NjIuMiBzIMK3IEZpbHRlciBvZmYgMTcwOS4zPC90aXRsZT48L2NpcmNsZT4KPGNpcmNsZSBjeD0iMjc0LjMiIGN5PSI0NDcuNyIgcj0iMi4zIiBmaWxsPSIjYTE1MzA5Ij48dGl0bGU+NjcuMiBzIMK3IEZpbHRlciBvZmYgMTc1NC41PC90aXRsZT48L2NpcmNsZT4KPGNpcmNsZSBjeD0iMjg5LjIiIGN5PSI0NDUuMSIgcj0iMi4zIiBmaWxsPSIjYTE1MzA5Ij48dGl0bGU+NzIuMiBzIMK3IEZpbHRlciBvZmYgMTg1MC45PC90aXRsZT48L2NpcmNsZT4KPGNpcmNsZSBjeD0iMzA0LjEiIGN5PSI0NDIuOCIgcj0iMi4zIiBmaWxsPSIjYTE1MzA5Ij48dGl0bGU+NzcuMiBzIMK3IEZpbHRlciBvZmYgMTkzNy4zPC90aXRsZT48L2NpcmNsZT4KPGNpcmNsZSBjeD0iMzE4LjkiIGN5PSI0NDEuNiIgcj0iMi4zIiBmaWxsPSIjYTE1MzA5Ij48dGl0bGU+ODIuMyBzIMK3IEZpbHRlciBvZmYgMTk4MS4yPC90aXRsZT48L2NpcmNsZT4KPGNpcmNsZSBjeD0iMzMzLjgiIGN5PSI0NDEuMSIgcj0iMi4zIiBmaWxsPSIjYTE1MzA5Ij48dGl0bGU+ODcuMyBzIMK3IEZpbHRlciBvZmYgMjAwMS4xPC90aXRsZT48L2NpcmNsZT4KPGNpcmNsZSBjeD0iMzQ4LjciIGN5PSI0MTQuNiIgcj0iMi4zIiBmaWxsPSIjYTE1MzA5Ij48dGl0bGU+OTIuMyBzIMK3IEZpbHRlciBvZmYgMjk4Ni44PC90aXRsZT48L2NpcmNsZT4KPGNpcmNsZSBjeD0iMzYzLjYiIGN5PSI0MTAuMSIgcj0iMi4zIiBmaWxsPSIjYTE1MzA5Ij48dGl0bGU+OTcuMyBzIMK3IEZpbHRlciBvZmYgMzE1MS40PC90aXRsZT48L2NpcmNsZT4KPGNpcmNsZSBjeD0iMzc4LjQiIGN5PSI0MjMuOSIgcj0iMi4zIiBmaWxsPSIjYTE1MzA5Ij48dGl0bGU+MTAyLjMgcyDCtyBGaWx0ZXIgb2ZmIDI2NDEuMzwvdGl0bGU+PC9jaXJjbGU+CjxjaXJjbGUgY3g9IjM5My4yIiBjeT0iNDMxLjMiIHI9IjIuMyIgZmlsbD0iI2ExNTMwOSI+PHRpdGxlPjEwNy4zIHMgwrcgRmlsdGVyIG9mZiAyMzY0LjY8L3RpdGxlPjwvY2lyY2xlPgo8Y2lyY2xlIGN4PSI0MDguMSIgY3k9IjQzMC4wIiByPSIyLjMiIGZpbGw9IiNhMTUzMDkiPjx0aXRsZT4xMTIuMyBzIMK3IEZpbHRlciBvZmYgMjQxNC4zPC90aXRsZT48L2NpcmNsZT4KPGNpcmNsZSBjeD0iNDIyLjkiIGN5PSI0MjIuNyIgcj0iMi4zIiBmaWxsPSIjYTE1MzA5Ij48dGl0bGU+MTE3LjMgcyDCtyBGaWx0ZXIgb2ZmIDI2ODMuOTwvdGl0bGU+PC9jaXJjbGU+CjxjaXJjbGUgY3g9IjQzNy44IiBjeT0iNDExLjUiIHI9IjIuMyIgZmlsbD0iI2ExNTMwOSI+PHRpdGxlPjEyMi4zIHMgwrcgRmlsdGVyIG9mZiAzMTAwLjY8L3RpdGxlPjwvY2lyY2xlPgo8Y2lyY2xlIGN4PSI0NTIuNyIgY3k9IjQwNC44IiByPSIyLjMiIGZpbGw9IiNhMTUzMDkiPjx0aXRsZT4xMjcuMyBzIMK3IEZpbHRlciBvZmYgMzM0Ny41PC90aXRsZT48L2NpcmNsZT4KPGNpcmNsZSBjeD0iNDY3LjUiIGN5PSI0MDguOCIgcj0iMi4zIiBmaWxsPSIjYTE1MzA5Ij48dGl0bGU+MTMyLjQgcyDCtyBGaWx0ZXIgb2ZmIDMyMDEuMzwvdGl0bGU+PC9jaXJjbGU+CjxjaXJjbGUgY3g9IjQ4Mi40IiBjeT0iNDE0LjMiIHI9IjIuMyIgZmlsbD0iI2ExNTMwOSI+PHRpdGxlPjEzNy40IHMgwrcgRmlsdGVyIG9mZiAyOTk1Ljg8L3RpdGxlPjwvY2lyY2xlPgo8Y2lyY2xlIGN4PSI0OTcuMiIgY3k9IjQwNy4xIiByPSIyLjMiIGZpbGw9IiNhMTUzMDkiPjx0aXRsZT4xNDIuNCBzIMK3IEZpbHRlciBvZmYgMzI2MS44PC90aXRsZT48L2NpcmNsZT4KPGNpcmNsZSBjeD0iNTEyLjEiIGN5PSI0MDcuMCIgcj0iMi4zIiBmaWxsPSIjYTE1MzA5Ij48dGl0bGU+MTQ3LjQgcyDCtyBGaWx0ZXIgb2ZmIDMyNjcuNDwvdGl0bGU+PC9jaXJjbGU+CjxjaXJjbGUgY3g9IjUyNy4wIiBjeT0iNDE2LjkiIHI9IjIuMyIgZmlsbD0iI2ExNTMwOSI+PHRpdGxlPjE1Mi40IHMgwrcgRmlsdGVyIG9mZiAyOTAwLjk8L3RpdGxlPjwvY2lyY2xlPgo8Y2lyY2xlIGN4PSI1NDEuOSIgY3k9IjQyNi45IiByPSIyLjMiIGZpbGw9IiNhMTUzMDkiPjx0aXRsZT4xNTcuNCBzIMK3IEZpbHRlciBvZmYgMjUyNy41PC90aXRsZT48L2NpcmNsZT4KPGNpcmNsZSBjeD0iNTU2LjciIGN5PSI0MjYuNSIgcj0iMi4zIiBmaWxsPSIjYTE1MzA5Ij48dGl0bGU+MTYyLjQgcyDCtyBGaWx0ZXIgb2ZmIDI1NDMuNzwvdGl0bGU+PC9jaXJjbGU+CjxjaXJjbGUgY3g9IjU3MS42IiBjeT0iNDE0LjYiIHI9IjIuMyIgZmlsbD0iI2ExNTMwOSI+PHRpdGxlPjE2Ny40IHMgwrcgRmlsdGVyIG9mZiAyOTg0LjU8L3RpdGxlPjwvY2lyY2xlPgo8Y2lyY2xlIGN4PSI1ODYuNCIgY3k9IjQxOC44IiByPSIyLjMiIGZpbGw9IiNhMTUzMDkiPjx0aXRsZT4xNzIuNCBzIMK3IEZpbHRlciBvZmYgMjgyOS4zPC90aXRsZT48L2NpcmNsZT4KPGNpcmNsZSBjeD0iNjAxLjIiIGN5PSI0MjIuNCIgcj0iMi4zIiBmaWxsPSIjYTE1MzA5Ij48dGl0bGU+MTc3LjQgcyDCtyBGaWx0ZXIgb2ZmIDI2OTQuMzwvdGl0bGU+PC9jaXJjbGU+CjxjaXJjbGUgY3g9IjYxNi4xIiBjeT0iNDMxLjMiIHI9IjIuMyIgZmlsbD0iI2ExNTMwOSI+PHRpdGxlPjE4Mi41IHMgwrcgRmlsdGVyIG9mZiAyMzY2LjE8L3RpdGxlPjwvY2lyY2xlPgo8Y2lyY2xlIGN4PSI2MzEuMCIgY3k9IjQzNi4wIiByPSIyLjMiIGZpbGw9IiNhMTUzMDkiPjx0aXRsZT4xODcuNSBzIMK3IEZpbHRlciBvZmYgMjE5MC42PC90aXRsZT48L2NpcmNsZT4KPGNpcmNsZSBjeD0iNjQ1LjgiIGN5PSI0MzkuOCIgcj0iMi4zIiBmaWxsPSIjYTE1MzA5Ij48dGl0bGU+MTkyLjUgcyDCtyBGaWx0ZXIgb2ZmIDIwNTAuODwvdGl0bGU+PC9jaXJjbGU+CjxjaXJjbGUgY3g9IjY2MC42IiBjeT0iNDQxLjkiIHI9IjIuMyIgZmlsbD0iI2ExNTMwOSI+PHRpdGxlPjE5Ny41IHMgwrcgRmlsdGVyIG9mZiAxOTcxLjY8L3RpdGxlPjwvY2lyY2xlPgo8Y2lyY2xlIGN4PSI2NzUuNSIgY3k9IjQ0MS4wIiByPSIyLjMiIGZpbGw9IiNhMTUzMDkiPjx0aXRsZT4yMDIuNSBzIMK3IEZpbHRlciBvZmYgMjAwNjwvdGl0bGU+PC9jaXJjbGU+CjxjaXJjbGUgY3g9IjY5MC40IiBjeT0iNDQxLjMiIHI9IjIuMyIgZmlsbD0iI2ExNTMwOSI+PHRpdGxlPjIwNy41IHMgwrcgRmlsdGVyIG9mZiAxOTk0LjU8L3RpdGxlPjwvY2lyY2xlPgo8Y2lyY2xlIGN4PSI3MDUuMyIgY3k9IjQwNS40IiByPSIyLjMiIGZpbGw9IiNhMTUzMDkiPjx0aXRsZT4yMTIuNSBzIMK3IEZpbHRlciBvZmYgMzMyNjwvdGl0bGU+PC9jaXJjbGU+CjxjaXJjbGUgY3g9IjcyMC4yIiBjeT0iNDAzLjgiIHI9IjIuMyIgZmlsbD0iI2ExNTMwOSI+PHRpdGxlPjIxNy42IHMgwrcgRmlsdGVyIG9mZiAzMzg1Ljg8L3RpdGxlPjwvY2lyY2xlPgo8Y2lyY2xlIGN4PSI3MzUuMSIgY3k9IjQyMi42IiByPSIyLjMiIGZpbGw9IiNhMTUzMDkiPjx0aXRsZT4yMjIuNiBzIMK3IEZpbHRlciBvZmYgMjY4OS42PC90aXRsZT48L2NpcmNsZT4KPGNpcmNsZSBjeD0iNzUwLjAiIGN5PSI0MzEuNSIgcj0iMi4zIiBmaWxsPSIjYTE1MzA5Ij48dGl0bGU+MjI3LjYgcyDCtyBGaWx0ZXIgb2ZmIDIzNTguNjwvdGl0bGU+PC9jaXJjbGU+CjxjaXJjbGUgY3g9Ijc2NC45IiBjeT0iNDI4LjkiIHI9IjIuMyIgZmlsbD0iI2ExNTMwOSI+PHRpdGxlPjIzMi42IHMgwrcgRmlsdGVyIG9mZiAyNDU0LjM8L3RpdGxlPjwvY2lyY2xlPgo8Y2lyY2xlIGN4PSI3NzkuNyIgY3k9IjQzMC41IiByPSIyLjMiIGZpbGw9IiNhMTUzMDkiPjx0aXRsZT4yMzcuNiBzIMK3IEZpbHRlciBvZmYgMjM5NC40PC90aXRsZT48L2NpcmNsZT4KPGNpcmNsZSBjeD0iNzk0LjYiIGN5PSI0MjcuOSIgcj0iMi4zIiBmaWxsPSIjYTE1MzA5Ij48dGl0bGU+MjQyLjYgcyDCtyBGaWx0ZXIgb2ZmIDI0OTEuODwvdGl0bGU+PC9jaXJjbGU+CjxjaXJjbGUgY3g9IjgwOS40IiBjeT0iNDIxLjciIHI9IjIuMyIgZmlsbD0iI2ExNTMwOSI+PHRpdGxlPjI0Ny42IHMgwrcgRmlsdGVyIG9mZiAyNzIwLjU8L3RpdGxlPjwvY2lyY2xlPgo8Y2lyY2xlIGN4PSI4MjQuMiIgY3k9IjQxOS45IiByPSIyLjMiIGZpbGw9IiNhMTUzMDkiPjx0aXRsZT4yNTIuNiBzIMK3IEZpbHRlciBvZmYgMjc4OC4yPC90aXRsZT48L2NpcmNsZT4KPGNpcmNsZSBjeD0iODM5LjEiIGN5PSI0MjYuMiIgcj0iMi4zIiBmaWxsPSIjYTE1MzA5Ij48dGl0bGU+MjU3LjcgcyDCtyBGaWx0ZXIgb2ZmIDI1NTQ8L3RpdGxlPjwvY2lyY2xlPgo8Y2lyY2xlIGN4PSI4NTQuMSIgY3k9IjQzMS40IiByPSIyLjMiIGZpbGw9IiNhMTUzMDkiPjx0aXRsZT4yNjIuNyBzIMK3IEZpbHRlciBvZmYgMjM2MS40PC90aXRsZT48L2NpcmNsZT4KPGNpcmNsZSBjeD0iODY5LjAiIGN5PSI0MzMuNyIgcj0iMi4zIiBmaWxsPSIjYTE1MzA5Ij48dGl0bGU+MjY3LjcgcyDCtyBGaWx0ZXIgb2ZmIDIyNzYuMjwvdGl0bGU+PC9jaXJjbGU+CjxjaXJjbGUgY3g9Ijg4My45IiBjeT0iNDM0LjQiIHI9IjIuMyIgZmlsbD0iI2ExNTMwOSI+PHRpdGxlPjI3Mi43IHMgwrcgRmlsdGVyIG9mZiAyMjQ5LjI8L3RpdGxlPjwvY2lyY2xlPgo8Y2lyY2xlIGN4PSI4OTguNyIgY3k9IjQzNi43IiByPSIyLjMiIGZpbGw9IiNhMTUzMDkiPjx0aXRsZT4yNzcuOCBzIMK3IEZpbHRlciBvZmYgMjE2NS4xPC90aXRsZT48L2NpcmNsZT4KPGNpcmNsZSBjeD0iOTEzLjYiIGN5PSI0MzMuNCIgcj0iMi4zIiBmaWxsPSIjYTE1MzA5Ij48dGl0bGU+MjgyLjggcyDCtyBGaWx0ZXIgb2ZmIDIyODcuNDwvdGl0bGU+PC9jaXJjbGU+CjxjaXJjbGUgY3g9IjkyOC41IiBjeT0iNDMzLjUiIHI9IjIuMyIgZmlsbD0iI2ExNTMwOSI+PHRpdGxlPjI4Ny44IHMgwrcgRmlsdGVyIG9mZiAyMjg1LjI8L3RpdGxlPjwvY2lyY2xlPgo8dGV4dCB4PSIyMiIgeT0iNTUwIiBmb250LXNpemU9IjE0Ij5GaXZlIGNvbXBhcmlzb24gd2luZG93cyBzaGFkZWQgwrcgZGFzaGVkIHRhcmdldCBhdCAzMCBGUFMgwrcgbm9ybWFsaXplZCB0byA2MCBIeiBhbmQgMSwxMjUgc2NhbmxpbmVzIHBlciByZWZyZXNoPC90ZXh0Pgo8L2c+PC9zdmc+Cg==" alt="Presented FPS in both orders and whole-frame GPU measurements for the reverse pair">
+
+<table class=catalog-table><thead><tr>
+<th>Presented FPS, in test order</th>
+<th>First · off</th>
+<th>Second · on</th>
+<th>Third · on</th>
+<th>Fourth · off</th>
+</tr></thead><tbody>
+<tr>
+<td>Entire lap</td>
+<td style=text-align:right>22.53</td>
+<td style=text-align:right><strong>24.10</strong></td>
+<td style=text-align:right><strong>23.80</strong></td>
+<td style=text-align:right>22.95</td>
+</tr>
+<tr>
+<td>Worst rolling 5 s</td>
+<td style=text-align:right>19.2</td>
+<td style=text-align:right>19.8</td>
+<td style=text-align:right>19.8</td>
+<td style=text-align:right>19.8</td>
+</tr>
+<tr>
+<td>Worst rolling 15 s</td>
+<td style=text-align:right>19.93</td>
+<td style=text-align:right>19.93</td>
+<td style=text-align:right>19.93</td>
+<td style=text-align:right>19.93</td>
+</tr>
+<tr>
+<td>120–125 s</td>
+<td style=text-align:right>20.0</td>
+<td style=text-align:right>20.0</td>
+<td style=text-align:right>20.0</td>
+<td style=text-align:right>20.0</td>
+</tr>
+<tr>
+<td>170–175 s</td>
+<td style=text-align:right>20.0</td>
+<td style=text-align:right>20.0</td>
+<td style=text-align:right>20.0</td>
+<td style=text-align:right>20.0</td>
+</tr>
+<tr>
+<td>215–220 s</td>
+<td style=text-align:right>19.6</td>
+<td style=text-align:right>20.0</td>
+<td style=text-align:right>20.0</td>
+<td style=text-align:right>20.0</td>
+</tr>
+<tr>
+<td>217–222 s</td>
+<td style=text-align:right>19.2</td>
+<td style=text-align:right>20.0</td>
+<td style=text-align:right>20.0</td>
+<td style=text-align:right>20.0</td>
+</tr>
+<tr>
+<td>225–230 s</td>
+<td style=text-align:right>21.4</td>
+<td style=text-align:right>22.8</td>
+<td style=text-align:right>22.4</td>
+<td style=text-align:right>22.0</td>
+</tr>
+<tr>
+<td>255–260 s</td>
+<td style=text-align:right>20.2</td>
+<td style=text-align:right><strong>23.2</strong></td>
+<td style=text-align:right><strong>22.8</strong></td>
+<td style=text-align:right>20.0</td>
+</tr>
+</tbody></table>
+
+<p><strong>Where the dips moved.</strong> The original control's 217-second low did not recur. Both filtered runs reached 19.8 FPS over 134–139 seconds, one fewer presentation than the two controls. The first filtered run also dipped at 97 and 130–133 seconds, the second at 135–138 seconds. The reverse control's minimum occurred in windows starting at 91–94, 124–128 and 173–177 seconds. Comparing the worst window alone would hide the repeatable gain at 255 seconds.</p>
+
+<table class=catalog-table><thead><tr>
+<th>Presentation gaps</th>
+<th>Off first</th>
+<th>On second</th>
+<th>On first in reverse</th>
+<th>Off last</th>
+</tr></thead><tbody>
+<tr>
+<td>At least five refreshes</td>
+<td style=text-align:right>159</td>
+<td style=text-align:right>125</td>
+<td style=text-align:right>141</td>
+<td style=text-align:right>78</td>
+</tr>
+<tr>
+<td>Longest gap in refreshes</td>
+<td style=text-align:right>6</td>
+<td style=text-align:right>6</td>
+<td style=text-align:right>5</td>
+<td style=text-align:right>6</td>
+</tr>
+<tr>
+<td>Longest gap at lap second</td>
+<td style=text-align:right>286.16</td>
+<td style=text-align:right>291.71</td>
+<td style=text-align:right>231.76</td>
+<td style=text-align:right>106.98</td>
+</tr>
+</tbody></table>
+
+<p>Both second launches had fewer long gaps. This pair of tests cannot attribute that change to filtering. All four launches reported thermal status 0. Each used the same frozen APK, seed 121, 12 lit cottages, three bloom levels, 800 × 450 scene and 1080p output. The scorer verified both launch entries, the live switch, route, easing and presentation timestamps. Video recording ran separately.</p>
+
+<p><strong>GPU savings reproduced.</strong> At 170 seconds the two comparisons, expressed as off → on, measured 2,829 → 2,455 and 2,829 → 2,443 GPU scanlines. Both filtered runs remained above the 30 FPS budget of 2,250. At 255 seconds the main thread waited less in EGL swap, from 367 → 97 and 444 → 95 scanlines off CPU. CPU work changed from 2,414 → 2,413 and 2,355 → 2,442 scanlines. All 113 complete frames in each filtered window exceeded the CPU budget. These are normalized equivalents at 60 Hz and 1,125 scanlines per refresh, independent of physical scanout.</p>
+
+<p><a href="../diagnostics/faery-garden-lap-2026-12-22/repeat-fixtures-off.json">First off · J‑dc4dc50f96ce</a> · <a href="../diagnostics/faery-garden-lap-2026-12-22/repeat-fixtures-on.json">First on · J‑e5f0cbdf0f0a</a> · <a href="../diagnostics/faery-garden-lap-2026-12-22/repeat-fixtures-back-on.json">Reverse on · J‑471a6250a7f8</a> · <a href="../diagnostics/faery-garden-lap-2026-12-22/repeat-fixtures-back-off.json">Reverse off · J‑60fc3dfc13e4</a></p>
+
+<h2>Separate render profiles</h2>
+
+<p>The <a href="../diagnostics/faery-garden-lap-2026-12-22/repeat-fixtures-off-render.json">off profile · J‑9f3ed6472e13</a> and <a href="../diagnostics/faery-garden-lap-2026-12-22/repeat-fixtures-on-render.json">on profile · J‑1eef7f4cd52f</a> used the same native libraries and level data as the pacing APK. Only the profiling flag changed. Detailed CPU sampling added about 35–36% to sampled render work, so the FPS comparison above uses separate pacing runs.</p>
+
+<table class=catalog-table><thead><tr>
+<th>Moving shot</th>
+<th>Whole GPU off → on</th>
+<th>Scene</th>
+<th>Bloom</th>
+<th>Composite</th>
+</tr></thead><tbody>
+<tr>
+<td>120–125 s</td>
+<td style=text-align:right>3,081 → 2,596</td>
+<td style=text-align:right>2,874 → 2,231</td>
+<td style=text-align:right>2,541 → 2,006</td>
+<td style=text-align:right>217 → 217</td>
+</tr>
+<tr>
+<td>170–175 s</td>
+<td style=text-align:right><strong>2,804 → 2,433</strong></td>
+<td style=text-align:right>2,524 → 2,177</td>
+<td style=text-align:right>2,341 → 2,019</td>
+<td style=text-align:right>218 → 217</td>
+</tr>
+<tr>
+<td>215–220 s</td>
+<td style=text-align:right>3,360 → 3,027</td>
+<td style=text-align:right>3,092 → 2,785</td>
+<td style=text-align:right>2,813 → 2,484</td>
+<td style=text-align:right>217 → 217</td>
+</tr>
+<tr>
+<td>225–230 s</td>
+<td style=text-align:right>2,371 → 2,239</td>
+<td style=text-align:right>2,063 → 1,903</td>
+<td style=text-align:right>1,769 → 1,620</td>
+<td style=text-align:right>217 → 217</td>
+</tr>
+<tr>
+<td>255–260 s</td>
+<td style=text-align:right>2,510 → 2,309</td>
+<td style=text-align:right>2,230 → 1,991</td>
+<td style=text-align:right>1,925 → 1,727</td>
+<td style=text-align:right>268 → 217</td>
+</tr>
+</tbody></table>
+
+<p>All table entries are normalized scanlines, off → on, at 60 Hz and 1,125 scanlines per refresh. The whole-frame GPU means use the closest complete engine windows. Pass medians use separate probe frames in each exact five-second interval. The driver can defer scene work until bloom. <strong>Do not sum the columns or attribute the bloom drop to cheaper blur.</strong> The two laps returned 1,315 and 1,374 complete pass triplets plus 5,065 and 5,295 whole-frame results in the complete engine windows. Each launch discarded one clock reset before its first result. No measured window lost GPU timing.</p>
+
+<table class=catalog-table><thead><tr>
+<th>CPU work, off → on</th>
+<th>225–230 s</th>
+<th>255–260 s</th>
+</tr></thead><tbody>
+<tr>
+<td>Face selection</td>
+<td style=text-align:right>378 → 371</td>
+<td style=text-align:right>314 → 317</td>
+</tr>
+<tr>
+<td>Index construction</td>
+<td style=text-align:right>146 → 147</td>
+<td style=text-align:right>118 → 124</td>
+</tr>
+<tr>
+<td>Index upload</td>
+<td style=text-align:right>130 → 122</td>
+<td style=text-align:right>103 → 104</td>
+</tr>
+<tr>
+<td>Render state</td>
+<td style=text-align:right>221 → 225</td>
+<td style=text-align:right>183 → 196</td>
+</tr>
+<tr>
+<td>Draw submission</td>
+<td style=text-align:right>602 → 591</td>
+<td style=text-align:right>501 → 521</td>
+</tr>
+<tr>
+<td>Director during update</td>
+<td style=text-align:right>623 → 646</td>
+<td style=text-align:right>446 → 451</td>
+</tr>
+</tbody></table>
+
+<p>At 225 seconds the GPU just reached budget with filtering on. The main thread still exceeded budget on every measured pacing frame in both orders. Director work and draw submission each cost about 600 scanlines there. At 255 seconds filtering saved GPU time while face, index and draw costs stayed similar or increased. Prioritize the moving departure for CPU experiments.</p>
+
+<p>The <a href="../diagnostics/faery-garden-lap-2026-12-22/check_toggle.sh">desktop live-switch replay</a> alternated the actual runtime property between consecutive views. All 292 matched their corresponding fixed controls for image digest, submitted indices, draws, coverage, uniform updates and light-count distributions. This exercises transitions in one GL context, including restoration of full lists.</p>
+
+<p><a href="2026-12-24-per-draw-light-selection.html">Implementation and batch diagram</a> · <a href="../investigations/2026-12-22-faery-garden-lap.html">Full investigation</a></p>
+
+<h2>How to repeat the reverse pair</h2>
+
+<p>Use the same frozen WF Clocks APK on Chromecast HD. The first pair was <strong>off → on</strong>. Run <strong>on → off</strong> with separate launches. Keeping both orders lets us see whether the second launch tends to perform better regardless of setting. The earlier reverse test covered <strong>Skip unreachable lights</strong>, a different control.</p>
+
+<table class=record-table><thead><tr>
+<th>Hold constant</th>
+<th>Value</th>
+</tr></thead><tbody>
+<tr>
+<td>Route and clock</td>
+<td>Cottage Walk, start at 22:04:26, score 22:05:16–22:10:08</td>
+</tr>
+<tr>
+<td>Scene and output</td>
+<td>800 × 450 rendered, 1920 × 1080 presented</td>
+</tr>
+<tr>
+<td>Garden</td>
+<td>Seed 121, five residents, textured translucent wings, twelve lit cottages</td>
+</tr>
+<tr>
+<td>Rendering</td>
+<td>Frustum culling, static batching, Skip unreachable lights and Specialize vertex lighting on</td>
+</tr>
+<tr>
+<td>Lighting</td>
+<td>Cottage spill on, three bloom levels, normal moving lantern</td>
+</tr>
+<tr>
+<td>Capture</td>
+<td>FPS visible, panel hidden, 15-second warm-up, 355-second capture per launch</td>
+</tr>
+<tr>
+<td>Only change</td>
+<td>Rendering → Filter lights per draw · <code>fg_on</code> first, <code>fg_off</code> second</td>
+</tr>
+</tbody></table>
+
+<p>Check the <a href="../diagnostics/faery-garden-lap-2026-12-22/builds.json">recorded build</a> before submitting. The original pacing APK has SHA-256 <code class="brk">82a470c325560deab88c03feddf2da9148cea9424542ef2d7be9b250865c8510</code>. If the exact APK is unavailable, freeze one replacement and repeat both orders on that build. Keep its results separate.</p>
+
+<p>Use the <a href="../diagnostics/faery-garden-lap-2026-12-22/README.md#skip-unreachable-lights">coordinator profile loop</a> with the fixture APK and the order <code>on off</code>. Check the queue and reservations first. Follow each job to completion and verify its receipt. Record actual execution order, device health, thermal status and job IDs. Keep video recording out of the timed runs.</p>
+
+<h3>Preserve the first pair</h3>
+
+<p>Download each job into a fresh directory under <code>$RUN</code>, using <code>fixtures-on/run-pacing</code> and <code>fixtures-off/run-pacing</code>. The scorer writes beside its own script. Run this from the repository root with <code>RUN</code> set to the new evidence directory. The scratch copy keeps the original scores intact.</p>
+
+<pre><code>D=docs/diagnostics/faery-garden-lap-2026-12-22
+SCORE=&quot;${RUN:?Set RUN to the reverse pair directory}/scores&quot;
+mkdir -p &quot;$SCORE&quot;
+cp &quot;$D/analyze.py&quot; &quot;$D/builds.json&quot; &quot;$SCORE/&quot;
+PYTHONPATH=&quot;$PWD/wflevels/faery_garden&quot; python3 &quot;$SCORE/analyze.py&quot; &quot;$RUN&quot; \
+  --repeat fixtures-on fixtures-off &gt; &quot;$SCORE/score.log&quot;</code></pre>
+
+<p>Verify the APK, launch entries, live switch, route markers, resolution and uninterrupted presentation timestamps. Repeat invalid captures. Archive the verified scores with distinct reverse-order filenames. Report each pair separately before combining results. If the gain follows launch order or changes sign, repeat the disputed stretch before drawing a conclusion.</p>
+
+<h2>Detailed profiling protocol</h2>
+
+<p>Make a separate diagnostic copy with <code class="cli">--render-profile</code> in place of <code class="cli">--pacing-profile</code>. Verify that the native library, level bundle and other arguments match. Capture both settings on the same route. Use the pacing runs for presented FPS. Keep detailed captures separate because the instrumentation itself adds work.</p>
+
+<ul>
+<li><strong>170–175 and 215–220 seconds</strong> · Compare whole-frame GPU samples with scene, bloom and composite probes. Check that both timer paths return valid samples throughout. The <a href="../diagnostics/faery-garden-lap-2026-12-22/README.md#android-gpu-timer-verification">repaired profiler</a> samples them on different frames. GPU work can cross pass boundaries, so never add the pass medians.
+</li>
+<li><strong>225–230 and 255–260 seconds</strong> · Compare face selection, index construction, uploads, draw submission and director work. Record draw counts and frames over budget. At 255 seconds the first pair reduced time off CPU in the display swap from 367 to 97 scanlines while CPU work barely changed.
+</li>
+<li><strong>Entire route</strong> · Plot rolling five-second FPS and both processors over time. Report the worst five and 15 seconds, all newly slow stretches, long gaps and their locations. Match by route time even when the frame counts differ.
+</li>
+</ul>
+<p>All timing figures use normalized scanlines at 60 Hz and 1,125 scanlines per refresh, independent of physical scanout. At 30 FPS each processor has a budget of 2,250 scanlines. CPU and GPU execution overlap.</p>
+
+<h2>Which surfaces keep the longest light lists?</h2>
+
+<p>The <strong>moss-covered banks</strong> are the largest single contributor in every matched window. The <a href="../../wflevels/faery_garden/scene.py">Garden model</a> puts the stream, its sloping edges and the ground extending far beyond both banks into one mesh. Its water and moss draws share those broad bounds. At 170 seconds, no filtered draw with passing samples needed all eight fixtures. Six-light draws still covered 60.6% of local static samples, and the banks alone accounted for 29.2% of the total.</p>
+
+<table class=catalog-table><thead><tr>
+<th>Night shot</th>
+<th>Longest list with passing samples</th>
+<th>Share with that length</th>
+<th>Banks alone at that length</th>
+</tr></thead><tbody>
+<tr>
+<td>120–125 s</td>
+<td style=text-align:right>8</td>
+<td style=text-align:right>33.1%</td>
+<td style=text-align:right>15.9%</td>
+</tr>
+<tr>
+<td>170–175 s</td>
+<td style=text-align:right>6</td>
+<td style=text-align:right>60.6%</td>
+<td style=text-align:right>29.2%</td>
+</tr>
+<tr>
+<td>215–220 s</td>
+<td style=text-align:right>6</td>
+<td style=text-align:right>7.4%</td>
+<td style=text-align:right>4.6%</td>
+</tr>
+<tr>
+<td>225–230 s</td>
+<td style=text-align:right>8</td>
+<td style=text-align:right>68.4%</td>
+<td style=text-align:right>38.8%</td>
+</tr>
+<tr>
+<td>255–260 s</td>
+<td style=text-align:right>7</td>
+<td style=text-align:right>11.6%</td>
+<td style=text-align:right>4.7%</td>
+</tr>
+</tbody></table>
+
+<p>Both percentages use all passing samples from static draws using the local-light program in that window. Overlapping surfaces count separately. At 215 seconds, most of the banks' coverage used five fixtures. The <a href="../diagnostics/faery-garden-lap-2026-12-22/fixture-receivers.json">per-mesh counts</a> also identify the hills, water, sky and oak. The 25 desktop replay views reproduced their reference images and sample counts. A long list measures potential work. Early shader exits can still avoid individual calculations.</p>
+
+<p><strong>Next experiment.</strong> Compare smaller sections of the banks with the original mesh behind a live level setting. Keep positions, borders, UVs and water unchanged. Require lower GPU cost at 170 seconds and check for extra CPU work at 225 and 255 seconds. No terrain changes were made in this test.</p>
+
+<h2>What changed in motion?</h2>
+
+<p><a href="../diagnostics/faery-garden-lap-2026-12-22/fixture-motion.mp4">Watch the side-by-side cast1 comparison</a> · <strong>Filter off on the left, on on the right.</strong> The clips show the first bench, bridge, cottage approach, second bench and river. <a href="../diagnostics/faery-garden-lap-2026-12-22/fixture-motion.json">Capture details</a> cover J‑86efc5278a32 and J‑e7dfa85750de.</p>
+
+<p>I saw no persistent loss of porch lighting, missing translucent wing panels or disappearing river reflections in the sampled views. The biggest differences near the bridge coincided with a foreground fairy beating her wings at slightly different times in the two recordings. Both views kept the lit windows and the light on the tree.</p>
+
+<p>The TV recorder captured only <strong>4.76–5.07 frames per second</strong>. Matching the camera cuts reduces the time offset, but individual wing poses can differ. These samples cannot rule out brief flicker. The live toggle test used the desktop property callback. On cast1 the two launches selected different values of the same setting. The FPS conclusions come from the four unrecorded pacing laps.</p>
+
+<h2>Decision criteria</h2>
+
+<table class=catalog-table><thead><tr>
+<th>Evidence</th>
+<th>Decision</th>
+</tr></thead><tbody>
+<tr>
+<td>Both orders improve the GPU-heavy shot and the worst moving stretches, CPU-heavy shots hold up, and motion checks pass</td>
+<td>Recommend enabling the Færy Garden setting. Verify first launch and reset after changing the schema default.</td>
+</tr>
+<tr>
+<td>The average improves while the GPU-heavy shot remains at 20 FPS</td>
+<td>Keep the filter optional. Identify the large surfaces that still receive seven or eight lights before considering mesh changes.</td>
+</tr>
+<tr>
+<td>CPU costs increase, the result depends on order or a visual defect appears</td>
+<td>Keep the default off. Reproduce the affected shot and isolate the cause.</td>
+</tr>
+</tbody></table>
+
+<p>The default remains off because neither the 170-second shot nor the slowest 15 seconds improved. For other levels, <a href="../level-building.md#enable-per-draw-light-selection">expose the switch independently</a> and test their own worst moving stretches.</p>
+
+
+
+</body>
+</html>

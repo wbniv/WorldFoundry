@@ -42,6 +42,9 @@ def check_director(tmp_path, monkeypatch):
         setting = settings[key]
         assert setting["group"] == "Rendering" and setting["type"] == "boolean"
         assert setting["value"] == "true" and not setting["readonly"]
+    filtering = settings["Filter lights per draw"]
+    assert filtering["group"] == "Rendering" and filtering["type"] == "boolean"
+    assert filtering["value"] == "false" and not filtering["readonly"]
     assert settings["Residents"]["maximum"] == settings["Residents"]["value"] == "5"
     for prefix in ("Faery", "Tool"):
         assert {

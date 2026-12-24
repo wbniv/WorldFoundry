@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 950 366" width="950" height="366" role="img" aria-labelledby="title desc">
+<title id="title">Two meshes keep one draw and share three lights</title>
+<desc id="desc">Mesh A may receive light from fixtures 1 and 4. Mesh B may receive light from fixtures 4 and 6. Their combined draw uses fixtures 1, 4 and 6 in original order. The primary light stays separate.</desc>
+<rect width="950" height="366" rx="16" fill="#f3f6f8"/>
+<g font-family="sans-serif" fill="#163343">
+<text x="32" y="42" font-size="23" font-weight="bold">One draw · two mesh transforms</text>
+<text x="914" y="41" text-anchor="end" font-size="16">Example with eight secondary lights</text>
+<g font-size="16" font-weight="bold">
+<text x="33" y="90">Receiver</text><text x="724" y="90">Fixture indices</text>
+<text x="229" y="90" text-anchor="middle">0</text>
+<text x="290" y="90" text-anchor="middle">1</text>
+<text x="351" y="90" text-anchor="middle">2</text>
+<text x="412" y="90" text-anchor="middle">3</text>
+<text x="473" y="90" text-anchor="middle">4</text>
+<text x="534" y="90" text-anchor="middle">5</text>
+<text x="595" y="90" text-anchor="middle">6</text>
+<text x="656" y="90" text-anchor="middle">7</text>
+</g>
+<g fill="#254c89" font-size="18" font-weight="bold"><text x="33" y="132">Mesh A · slot 0</text><text x="724" y="132">1, 4</text></g>
+<rect x="205" y="105" width="48" height="41" rx="7" fill="#dee6eb"/>
+<rect x="266" y="105" width="48" height="41" rx="7" fill="#254c89"/>
+<path d="M281 125l7 7 12-14" stroke="white" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="327" y="105" width="48" height="41" rx="7" fill="#dee6eb"/>
+<rect x="388" y="105" width="48" height="41" rx="7" fill="#dee6eb"/>
+<rect x="449" y="105" width="48" height="41" rx="7" fill="#254c89"/>
+<path d="M464 125l7 7 12-14" stroke="white" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="510" y="105" width="48" height="41" rx="7" fill="#dee6eb"/>
+<rect x="571" y="105" width="48" height="41" rx="7" fill="#dee6eb"/>
+<rect x="632" y="105" width="48" height="41" rx="7" fill="#dee6eb"/>
+<g fill="#254c89" font-size="18" font-weight="bold"><text x="33" y="187">Mesh B · slot 1</text><text x="724" y="187">4, 6</text></g>
+<rect x="205" y="160" width="48" height="41" rx="7" fill="#dee6eb"/>
+<rect x="266" y="160" width="48" height="41" rx="7" fill="#dee6eb"/>
+<rect x="327" y="160" width="48" height="41" rx="7" fill="#dee6eb"/>
+<rect x="388" y="160" width="48" height="41" rx="7" fill="#dee6eb"/>
+<rect x="449" y="160" width="48" height="41" rx="7" fill="#254c89"/>
+<path d="M464 180l7 7 12-14" stroke="white" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="510" y="160" width="48" height="41" rx="7" fill="#dee6eb"/>
+<rect x="571" y="160" width="48" height="41" rx="7" fill="#254c89"/>
+<path d="M586 180l7 7 12-14" stroke="white" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="632" y="160" width="48" height="41" rx="7" fill="#dee6eb"/>
+<path d="M32 216H915" stroke="#8dabb6"/>
+<g fill="#096557" font-size="18" font-weight="bold"><text x="33" y="259">Batch union</text><text x="724" y="259">1, 4, 6</text></g>
+<rect x="205" y="232" width="48" height="41" rx="7" fill="#dee6eb"/>
+<rect x="266" y="232" width="48" height="41" rx="7" fill="#096557"/>
+<path d="M281 252l7 7 12-14" stroke="white" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="327" y="232" width="48" height="41" rx="7" fill="#dee6eb"/>
+<rect x="388" y="232" width="48" height="41" rx="7" fill="#dee6eb"/>
+<rect x="449" y="232" width="48" height="41" rx="7" fill="#096557"/>
+<path d="M464 252l7 7 12-14" stroke="white" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="510" y="232" width="48" height="41" rx="7" fill="#dee6eb"/>
+<rect x="571" y="232" width="48" height="41" rx="7" fill="#096557"/>
+<path d="M586 252l7 7 12-14" stroke="white" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="632" y="232" width="48" height="41" rx="7" fill="#dee6eb"/>
+<rect x="32" y="295" width="883" height="48" rx="8" fill="#d6eae7"/>
+<text x="50" y="325" font-size="17" fill="#074b40">Upload slots 1, 4 and 6 once. The shader loops over three fixtures. The primary light stays separate.</text>
+</g></svg>

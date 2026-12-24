@@ -1,5 +1,7 @@
 # Complete Cottage Walk lap · cast1
 
+[Night light filtering](fixtures.svg) · [Desktop image comparison](fixture-images.json) · [Light counts](fixture-counts.svg) · [GPU timer retest](repeat-timer-render.json) · [Plan and results](../../plans/2026-12-24-per-draw-light-selection.md)
+
 [Full report](../../investigations/2026-12-22-faery-garden-lap.md) · [Interactive timeline](index.html) · [Original pacing](pacing.json) · [Revised pacing](garden-pacing.json) · [Original render detail](render.json) · [Revised render detail](garden-render.json) · [Night pacing](night-pacing.json) · [Night GPU timings](night-gpu.svg) · [Night render detail](night-render.json) · [Original order](ungrouped.json) · [Grouped](grouped.json)
 
 ## Test inputs
@@ -106,6 +108,159 @@ task chromecast:evidence JOB=J-3eadd99075c3 OUT="$WORK/shader-off/run-pacing"
 python3 "$D/analyze.py" "$WORK" --repeat shader-on shader-off
 python3 "$D/chart.py"
 ```
+
+## CPU and GPU bottlenecks on 24 December
+
+[Measurements and interpretation](../../investigations/2026-12-22-faery-garden-lap.md) · [Chart](bottlenecks.svg) · [800 × 450 pacing](repeat-shader-on.json) · [800 × 450 render](repeat-shader-render.json) · [400 × 225 pacing](repeat-quarter-pacing.json) · [Desktop coverage](coverage.json)
+
+Start with the specialized APK in the preceding section. Keep `fg_on` selected. These two variants replace only `assets/wf_args.txt`. The [hashes](builds.json) verify that the level bundle and native libraries match the original pacing APK. The duplicated resolution logs the actual target periodically without switching sizes. The smaller target is a diagnostic, with one quarter the scene pixels and the same aspect ratio.
+
+```sh
+unzip -p "$WORK/pacing.apk" assets/wf_args.txt >"$WORK/pacing.txt"
+sed 's/--pacing-profile/--render-profile/' "$WORK/pacing.txt" >"$WORK/shader-render.txt"
+sed 's/800x450/400x225/g' "$WORK/pacing.txt" >"$WORK/quarter-pacing.txt"
+for tag in shader-render quarter-pacing; do
+  python3 scripts/swap-apk-assets.py --apk "$WORK/pacing.apk" \
+    --file "assets/wf_args.txt=$WORK/$tag.txt" --out "$WORK/$tag.apk"
+done
+```
+
+Use each frozen APK in the same 15-second warm-up and 355-second profile recipe as the specialized run. To rescore the original recordings, use the following commands after downloading `shader-on` as above.
+
+```sh
+task chromecast:evidence JOB=J-8a31ab6ad448 OUT="$WORK/shader-render/run-render"
+task chromecast:evidence JOB=J-be7b7dbfd867 OUT="$WORK/quarter-pacing/run-pacing"
+python3 "$D/analyze.py" "$WORK" --repeat shader-on shader-render quarter-pacing
+python3 "$D/chart.py"
+```
+
+Read `matched_thread` for complete frames within the exact five seconds. The `windows` entries give actual engine boundaries for director time, detailed CPU samples and counts. In pacing mode the scorer joins Android whole-frame GPU results to these windows by the exact monotonic start timestamp. It uses only returned samples, excluding disjoint windows. Never sum these elapsed measurements with CPU time. The two processors overlap.
+
+For the separate desktop test, start with a clean image directory. This replay forces the same 292 one-second views as the earlier image comparison.
+
+```sh
+INTERPOLATED=1 COVERAGE=1 bash "$D/check_visibility.sh" "$WORK/pair" engine/wf_game \
+  "$WORK/coverage" "$WORK/digest.json"
+python3 "$D/check_coverage.py" "$WORK/coverage" "$WORK/digest.json"
+```
+
+[The GL probe](coverage.c) counts samples passing the tests on each scene draw with `GL_SAMPLES_PASSED`. It separates programs with the local-light uniforms active from simpler programs. The former split into indexed static geometry and streamed triangles. Blended samples are a subset. Repeated coverage counts each passing layer, so totals can exceed the number of screen pixels. These counts cannot establish fragment invocation counts or GPU time on cast1. The desktop run waits after every draw and is used only for coverage. The [check](check_coverage.py) also requires the image and indexed draw records to match the earlier replay.
+
+### Isolating cottage spill at 170–175 seconds
+
+[Spill measurements](spill.json) use the same ARMv7 library as the 800 × 450 pacing run. The scratch level loops from 165 to 180 seconds. It keeps the live **Cottage spill** control enabled, ranks the lights normally and multiplies their final powers by a diagnostic gate. This preserves the director work that turning off the live setting would otherwise skip. Windows, animated residents, bloom and unreachable-light skipping remain enabled. The normal level is untouched.
+
+```sh
+python3 "$D/prepare.py" "$WORK/loop" "$WORK/pacing.apk" --night --interpolated --spill-loop
+APK="$WORK/loop/pacing.apk"
+task chromecast:profile DEVICE=chromecast-test-01 APP=clocks RECIPE="$WORK/on/recipe.json" \
+  APK="$APK" LARGE_APK="$(stat -c %s "$APK")" ASYNC=true RUNS=1 WARMUP=15 \
+  DURATION=215 TRACE=idle PANEL=require-hidden
+```
+
+Use the `fg_on` launch recipe from the original comparison. After following the job, download its evidence. For the original recording run the following commands.
+
+```sh
+task chromecast:evidence JOB=J-de1d49870c16 OUT="$WORK/spill-pacing/run-pacing"
+python3 "$D/spill.py" "$WORK/spill-pacing/run-pacing"
+```
+
+[The scorer](spill.py) discards the first two loops, scores loops 2 through 13 and excludes the tail. It checks the camera, hour, visible window count, shader setting, live spill setting and summed power. Each group of four scored loops uses off, on, on, off. Count presentations in the middle five seconds of each loop. GPU and director figures use the closest engine window wholly inside the same loop. The JSON records those boundaries separately. Repeated views check both orders within one session. They are not twelve independent device launches.
+
+### Android GPU timer verification
+
+[The frame timer](../../../wfsource/source/gfx/gl/android_gpu_timer.hp) calls `nextGpuProbe()` before starting an elapsed query. On the designated frame it polls older results and leaves the elapsed target available for [the lighting passes](../../../wfsource/source/gfx/glpipeline/lighting_timers.inc). Reading the disjoint flag clears it. A shared counter tells the other timer to discard pending measurements too. The pacing-only path still schedules whole-frame queries every frame.
+
+[The host test](../../../tests/android_gpu_timer_test.cpp) drives the two rings together. Its GL stubs reject nested queries and unmatched ends, and simulate resets observed by each reader. To verify the fix against the original cast1 capture, rebuild the ARMv7 library with diagnostics using the settings in [build_visibility.sh](build_visibility.sh), use the 800 × 450 `shader-render` APK from above as the base and replace only its ARMv7 library. Preserve the original bundle and launch `fg_on`. The [recorded digests](builds.json) identify the retest as `timer-render`.
+
+```sh
+python3 -m pytest -q tests/test_android_phong_profile.py tests/test_phong_profile.py tests/test_scene_lighting.py tests/test_light_visibility.py tests/test_style_shader_compile.py
+python3 scripts/swap-apk-assets.py --apk "$WORK/shader-render.apk" \
+  --file "lib/armeabi-v7a/libwf_dream.so=$WORK/arm.so" --out "$WORK/fixed.apk"
+```
+
+The [cast1 retest](repeat-timer-render.json) returned 1,315 pass triplets. The 57 complete engine windows accounted for 1,288 scheduled pass probes and 5,152 whole-frame queries, exactly matching the 6,440 frames in those windows. The one disjoint event occurred before the first result. To reproduce the analysis, download and score the evidence. The scorer requires pass measurements in every five-second interval and whole-frame results in every complete engine window. Compare scheduled pass frames and issued whole-frame queries with the frame count. Inspect pending, zero and disjoint counts before using the medians. The last scheduled query may still be waiting for the next poll at shutdown.
+
+```sh
+task chromecast:watch JOB=J-66d8c2b753eb
+task chromecast:evidence JOB=J-66d8c2b753eb OUT="$WORK/timer-render/run-render"
+python3 "$D/analyze.py" "$WORK" --repeat timer-render
+```
+
+## Per-draw light lists
+
+Use a fresh scratch directory for the fixture test. Build the desktop engine and use a WF Clocks base APK for the Android build. The `fg_off` and `fg_on` entries keep specialized vertex lighting, cottage spill, light skipping, batching and frustum culling enabled. The lap markers verify the live **Filter lights per draw** switch every second.
+
+```sh
+python3 "$D/prepare.py" "$WORK/pair" "$BASE" --night --fixtures
+bash "$D/build_visibility.sh" "$WORK"
+FIXTURES=1 bash "$D/check_visibility.sh" "$WORK/pair" engine/wf_game "$WORK/images"
+python3 "$D/check_fixtures.py" "$WORK/images"
+```
+
+The [image check](fixture-images.json) compares both full outputs, geometry counts and program selection. The [GL probe](coverage.c) reads the active `u_count` at each local-light draw and counts updates to that uniform. Its synchronous queries deliberately stall the desktop renderer. Use this run only for image checks and [list-length distributions](fixture-counts.json). The [chart](fixture-counts.svg) counts local-light static draws and samples separately. Streamed geometry keeps the original list. The [scorer](check_fixtures.py) verifies unchanged coverage and streamed list lengths, and accepts shorter control lists when a porch light fades out.
+
+For a new pair, use the [profile loop](#skip-unreachable-lights) with the freshly built `$WORK/pacing.apk`. Use the same APK for both entries. The original [off lap](repeat-fixtures-off.json) preceded the [on lap](repeat-fixtures-on.json). Run `on off` for the reverse pair and keep its evidence in a separate directory. Warm up for 15 seconds and capture 355 seconds per launch. Score only 22:05:16–22:10:08. Keep the panel hidden and FPS visible.
+
+Compare the complete lap, rolling five- and 15-second minima and gaps of at least five refreshes. Check 120, 170, 215, 225 and 255 seconds in both runs, plus 217–222 seconds where the original control was slowest. Use the nearest engine windows for GPU timing. At 170 seconds, filtering reduced GPU work without increasing presented FPS. At 255 seconds, compare CPU time with time off CPU in EGL swap to distinguish faster submission from less waiting.
+
+The **fixtures** entry in [builds.json](builds.json) identifies the recorded APK. The commands below recreate the [original chart](fixtures.svg) from that pair. For a new build, update the digest in a working copy and preserve the original results before scoring under the same names.
+
+```sh
+task chromecast:evidence JOB=J-dc4dc50f96ce OUT="$WORK/fixtures-off/run-pacing"
+task chromecast:evidence JOB=J-e5f0cbdf0f0a OUT="$WORK/fixtures-on/run-pacing"
+python3 "$D/analyze.py" "$WORK" --repeat fixtures-off fixtures-on
+python3 "$D/chart.py"
+```
+
+### Validate the reverse order and render profiles
+
+The [four-lap chart](fixture-orders.svg) compares the same build in both orders. The scorer accepts distinct names for the reverse captures so they can coexist with the first pair. Both pairs used the same **fixtures** APK. The [results and decision](../../plans/2026-12-24-faery-garden-light-filter-validation.md) include the locations of the worst windows and the measured CPU and GPU costs.
+
+To reproduce the render comparison, replace only the pacing flag. Preserve the APK digest, level bundle and native library digests for each build. Use the same 355-second protocol with `fg_off` and `fg_on`. The APK digests for scoring the recordings below are in [builds.json](builds.json).
+
+```sh
+unzip -p "$WORK/pacing.apk" assets/wf_args.txt | sed 's/--pacing-profile/--render-profile/' > "$WORK/detail.txt"
+python3 scripts/swap-apk-assets.py --apk "$WORK/pacing.apk" \
+  --file "assets/wf_args.txt=$WORK/detail.txt" --out "$WORK/detail.apk"
+```
+
+To score the archived captures from the repository root, use the same `D` and `WORK` as above.
+
+```sh
+task chromecast:evidence JOB=J-471a6250a7f8 OUT="$WORK/fixtures-back-on/run-pacing"
+task chromecast:evidence JOB=J-60fc3dfc13e4 OUT="$WORK/fixtures-back-off/run-pacing"
+task chromecast:evidence JOB=J-9f3ed6472e13 OUT="$WORK/fixtures-off-render/run-render"
+task chromecast:evidence JOB=J-1eef7f4cd52f OUT="$WORK/fixtures-on-render/run-render"
+python3 "$D/analyze.py" "$WORK" --repeat fixtures-back-on fixtures-back-off fixtures-off-render fixtures-on-render
+python3 "$D/chart.py"
+```
+
+### Test live switching and identify surfaces
+
+Run these after the fixed-setting image comparison. Use the same desktop GL build for all replays. The first command links an isolated Linux test executable using the existing game objects, the second runs the selected shots and the last matches the submitted geometry to exported models.
+
+```sh
+bash "$D/check_toggle.sh" "$WORK/images" build-wf-game
+bash "$D/receivers.sh" "$WORK/images" engine/wf_game "$WORK/receivers"
+python3 "$D/receivers.py" "$WORK/images" "$WORK/receivers"
+```
+
+[The test executable](toggle_fixtures.cpp) changes the live property after each final blit. The [scorer](check_fixtures.py) requires the observed switch to alternate, and compares each frame with its matching control. All 292 views matched. This checks the live runtime callback in one desktop GL context. It does not exercise TV menu input.
+
+[The trace](coverage.c) reads twelve indexed local positions on static draws with four or more fixtures and passing samples. [The matcher](receivers.py) compares these positions at GL float precision with each exported model. A unique match identifies the model. The three sky variants share geometry, so they count together. The Garden model has separate water and bank draws. The water vertices lie at zero height. Ambiguous batches remain unresolved. The trace includes five settling frames before each jump and checks coverage, fixture histograms and image digests against the uninterrupted replay at all 25 scored positions. Use [these counts](fixture-receivers.json) only for locating candidate surfaces. Readbacks stall the desktop GPU.
+
+### Review motion separately from timing
+
+Both coordinator recordings used the same pacing APK and explicit entries as the four laps. They used a 120-second warm-up, 208-second recording and a hidden panel. [The comparison](fixture-motion.mp4) places off on the left and on on the right. [Source and excerpt metadata](fixture-motion.json) preserve the recording rates, hashes, alignment and offsets. These recordings have much lower frame rates than normal playback.
+
+```sh
+task chromecast:evidence JOB=J-86efc5278a32 OUT="$WORK/motion-off/run-motion"
+task chromecast:evidence JOB=J-e7dfa85750de OUT="$WORK/motion-on/run-motion"
+python3 "$D/motion.py" "$WORK"
+```
+
+[The clip builder](motion.py) requires NumPy and FFmpeg. It verifies each receipt, installed APK, launch entry, camera path and live setting. It estimates the offset for each segment from quarter-second samples, checking the first segment against both bench cuts. The review copy plays at normal speed with five frames per second. It cannot establish pixel equality or exclude single-frame artifacts.
 
 ## Replays and wing opacity on 23 December
 
