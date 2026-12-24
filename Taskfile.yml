@@ -1998,6 +1998,33 @@ tasks:
         done
         unzip -l "$d/screensaver-clocks-two-entry-release.apk" | grep -E ' lib/| assets/(cd.iff|levels.manifest)'
 
+  build-clocks-tourbillon-test-apk:
+    desc: "TEST ONLY: the WF Clocks Release APK with a two-entry bundle: this tree's Triple-axis Tourbillon (triple_axis_tourbillon, so its settings work) beside the one committed at REF (default 2026-new-level) as triple_axis_tourbillon_untextured, to compare the painted textures on a device (plan docs/plans/2026-12-24-tourbillon-textures.md). Same package id as the shipped app, so it replaces it on a device. The throwaway manifest and bundle live in android/screensaver/build/clocks-tourbillon-test/; wflevels/clocks-menu.manifest and src/clocks/assets/cd.iff are not touched. Lands at android/screensaver/build/clocks-tourbillon-test/screensaver-clocks-tourbillon-test-release.apk; run task build-clocks-apk afterwards to get the shipped APK back"
+    deps: [vendor-unpack-archives]
+    cmds:
+      - |
+        set -euo pipefail
+        d=android/screensaver/build/clocks-tourbillon-test
+        rm -rf "$d"
+        mkdir -p "$d/assets"
+        cp wflevels/triple_axis_tourbillon-standalone.iff "$d/triple_axis_tourbillon-standalone.iff"
+        git show "{{.REF | default "2026-new-level"}}:wflevels/triple_axis_tourbillon-standalone.iff" > "$d/triple_axis_tourbillon_untextured-standalone.iff"
+        cp android/screensaver/src/clocks/assets/triple-axis-tourbillon-settings.json "$d/assets/"
+        printf '%s\n' 'title WF Clocks (tourbillon texture test)' 'prompt Choose a clock' \
+          'level triple_axis_tourbillon-standalone.iff | Tourbillon, textured | Tourbillon Textured' \
+          'level triple_axis_tourbillon_untextured-standalone.iff | Tourbillon, untextured | Tourbillon Untextured' > "$d/clocks-menu.manifest"
+      - scripts/in-linux-container.sh bash -c 'set -euo pipefail; d=android/screensaver/build/clocks-tourbillon-test; cargo build --release --quiet --manifest-path wftools/cdpack-rs/Cargo.toml; python3 scripts/pack-clocks-bundle.py --manifest "$d/clocks-menu.manifest" --output "$d/clocks-cd.iff" --no-link'
+      - |
+        set -euo pipefail
+        d="$PWD/android/screensaver/build/clocks-tourbillon-test"
+        ln -sf ../clocks-cd.iff "$d/assets/cd.iff"
+        (cd android && ANDROID_HOME=${ANDROID_HOME:-/usr/lib/android-sdk} ./gradlew :screensaver:assembleClocksRelease --offline -PwfClocksManifest="$d/clocks-menu.manifest" -PwfClocksAssets="$d/assets")
+        cp android/screensaver/build/outputs/apk/clocks/release/screensaver-clocks-release.apk "$d/screensaver-clocks-tourbillon-test-release.apk"
+        for abi in arm64-v8a armeabi-v7a; do
+          unzip -l "$d/screensaver-clocks-tourbillon-test-release.apk" | grep "lib/$abi/libwf_dream.so" >/dev/null || { echo "no lib/$abi/libwf_dream.so" >&2; exit 1; }
+        done
+        unzip -l "$d/screensaver-clocks-tourbillon-test-release.apk" | grep -E ' lib/| assets/(cd.iff|levels.manifest|.*settings.json)'
+
   build-tide-spike-apk:
     desc: "Tide Harbour Phase 0 spike APK (Release; one app, four levels: am start -n org.worldfoundry.tidespike/org.worldfoundry.screensaver.TideSpikeActivity --ei level 0..3). Throwaway; plan docs/plans/2026-11-21-tide-harbour-clock.md"
     cmds:
