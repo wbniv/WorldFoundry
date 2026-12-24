@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/a883a4577) | Document Walden plume settings and seven matched Cast1 profiles |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/19845d5bc) | Give the Triple-axis Tourbillon a starry sky |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/810364edd) | Plan a starry sky for the Triple-axis Tourbillon |
 | [2026-12-23](https://github.com/wbniv/WorldFoundry/commit/eea14bbbd) | Plan Mirror Cove’s open water, seasonal ice and loon redesign with interactive comparisons |
@@ -202,6 +203,10 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+a883a4577	author	Will Norris
+a883a4577	added	1
+a883a4577	deleted	0
+a883a4577	files	1
 19845d5bc	author	Will Norris
 19845d5bc	added	1
 19845d5bc	deleted	1

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Triple-axis Tourbillon: ring joints</title>
+<style>
+body{margin:0;width:1440px;height:900px;background:#15171c;color:#e8e6e1;font:16px/1.45 system-ui,sans-serif;display:flex}
+#left{width:1080px;padding:20px}canvas{background:#10152a;border:10px solid #000;border-radius:8px;display:block}
+#side{width:320px;padding:20px 24px 0 8px}h1{font-size:19px;margin:0 0 10px}
+button{font:inherit;padding:6px 14px;background:#2a2e38;color:inherit;border:1px solid #555;border-radius:6px;margin-right:6px}
+button.on{background:#d6a84a;color:#111;border-color:#d6a84a}
+label{display:block;margin-top:12px}input[type=range]{width:520px;vertical-align:middle}
+li{margin:6px 0}.dot{display:inline-block;width:12px;height:12px;border-radius:6px;margin-right:6px}
+</style>
+<div id="left"><canvas id="c" width="1040" height="660"></canvas>
+<label><button id="bNow">Today</button><button id="bFix">Fixed</button><button id="bPlay">▶ Play</button></label>
+<label>Time <input id="t" type="range" min="0" max="360" step="0.1"> <span id="tv"></span></label>
+<label>View <input id="y" type="range" min="-80" max="80" step="1"> <span id="yv"></span></label></div>
+<div id="side"></div>
+<script>
+const q=new URLSearchParams(location.search),TAU=Math.PI*2;
+let mode=q.get('mode')||'fixed',t=+(q.get('t')??37),yaw=+(q.get('yaw')??28),playing=false,last=0;
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const Rx=a=>p=>{const c=Math.cos(TAU*a),s=Math.sin(TAU*a);return [p[0],c*p[1]-s*p[2],s*p[1]+c*p[2]]};
+const Ry=a=>p=>{const c=Math.cos(TAU*a),s=Math.sin(TAU*a);return [c*p[0]+s*p[2],p[1],-s*p[0]+c*p[2]]};
+const Rz=a=>p=>{const c=Math.cos(TAU*a),s=Math.sin(TAU*a);return [c*p[0]-s*p[1],s*p[0]+c*p[1],p[2]]};
+const chain=(...f)=>p=>f.reduceRight((v,h)=>h(v),p), up=p=>[p[0],p[1],p[2]+4.15];
+let segs=[];
+function line(a,b,w,col,xf=p=>p){const A=xf(a),B=xf(b);segs.push({a:A,b:B,w,col})}
+function poly(pts,w,col,xf){for(let i=1;i<pts.length;i++)line(pts[i-1],pts[i],w,col,xf)}
+function circle(r,plane,w,col,xf,n=64){const pts=[];for(let i=0;i<=n;i++){const u=TAU*i/n,x=r*Math.cos(u),y=r*Math.sin(u);
+  pts.push(plane==='xz'?[x,0,y]:[x,y,0])}poly(pts,w,col,xf)}
+function ring(r,plane,col,xf){circle(r-.13,plane,.07,col,xf);circle(r+.13,plane,.07,col,xf);
+  for(let i=0;i<24;i++){const u=TAU*i/24,c=Math.cos(u),s=Math.sin(u),at=k=>plane==='xz'?[k*c,0,k*s]:[k*c,k*s,0];line(at(r-.13),at(r+.13),.09,col,xf)}}
+function ball(p,r,col,xf=v=>v){segs.push({a:xf(p),b:xf(p),w:r*2,col})}
+function mark(p,col,xf){segs.push({a:xf(p),b:xf(p),w:.34,col,top:true,ring:true})}
+const GOLD='#d6a84a',STEEL='#b9c4cc',BRASS='#f0c465',RED='#ff5a5a',OK='#5ee08a',PIN='#ffffff';
+function base(){const h=[[-3.55,-3,.6],[3.55,-3,.6],[3.9,-2.65,.6],[3.9,2.65,.6],[3.55,3,.6],[-3.55,3,.6],[-3.9,2.65,.6],[-3.9,-2.65,.6],[-3.55,-3,.6]];
+  poly(h,.09,'#8a6a2c');poly(h.map(p=>[p[0],p[1],0]),.05,'#5c4a2a');for(const p of h)line(p,[p[0],p[1],0],.04,'#5c4a2a');
+  for(const r of [1.25,.86,.51]){const pts=[];for(let i=0;i<=48;i++){const u=TAU*i/48;pts.push([r*Math.cos(u),r*Math.sin(u),.65])}poly(pts,.05,'#9a7a35')}
+  const d=[];for(let i=0;i<=48;i++){const u=TAU*i/48;d.push([1.08*Math.sin(u),-3.02,1.25+1.08*Math.cos(u)])}poly(d,.12,GOLD);
+  line([0,-3.1,1.25],[-.4,-3.1,1.55],.08,'#eee');line([0,-3.1,1.25],[.65,-3.1,1.62],.05,'#eee')}
+function scene(){segs=[];base();const th=t/60,ph=t/120,ps=t/180,osc=.07*Math.sin(TAU*t/2);
+ if(mode==='fixed'){
+  const O=chain(up,Rx(th)),M=chain(up,Rx(th),Rz(ph)),I=chain(up,Rx(th),Rz(ph),Rx(ps)),B=chain(up,Rx(th),Rz(ph),Rx(ps),Ry(osc));
+  for(const s of [-1,1]){const arm=[];for(let i=0;i<=16;i++){const u=i/16;arm.push([s*(3.45+1.0*u*(1-u)),0,.6+3.55*u])}poly(arm,.24,GOLD);
+    ball([s*3.45,0,4.15],.24,BRASS);line([s*3.0,0,0],[s*3.45,0,0],.13,PIN,O);mark([s*3.45,0,4.15],OK,v=>v)}
+  ring(3,'xz',GOLD,O);ball([0,0,3],.2,'#4ff0c0',O);
+  for(const s of [-1,1]){line([0,0,s*2.25],[0,0,s*3],.11,PIN,M);mark([0,0,s*2.87],OK,M)}
+  ring(2.25,'xz',STEEL,M);
+  for(const s of [-1,1]){line([s*1.55,0,0],[s*2.25,0,0],.11,PIN,I);mark([s*2.1,0,0],OK,I)}
+  ring(1.55,'xy',BRASS,I);
+  line([-1.42,.5,0],[1.42,.5,0],.12,BRASS,I);
+  for(const [x,z,r] of [[-.45,-.2,.4],[.42,.25,.3],[0,.55,.2]]){const pts=[];for(let i=0;i<=24;i++){const u=TAU*i/24;pts.push([x+r*Math.cos(u),.42,z+r*Math.sin(u)])}poly(pts,.05,GOLD,I);line([x,.42,z],[0,.5,0],.06,STEEL,I)}
+  line([0,-1.42,0],[0,1.42,0],.07,PIN,I);for(const s of [-1,1])mark([0,s*1.42,0],OK,I);
+  circle(.95,'xz',.11,GOLD,B);for(const a of [0,1,2]){const c=Math.cos(a*TAU/6),s=Math.sin(a*TAU/6);line([-.95*c,0,-.95*s],[.95*c,0,.95*s],.06,STEEL,B)}ball([0,0,0],.16,'#e2334a',B)
+ }else{
+  const O=chain(up,Rz(th)),M=chain(up,Rz(th),Ry(ph)),I=chain(up,Rz(th),Ry(ph),Rx(ps)),B=chain(up,Rz(th),Ry(ph),Rx(ps+.07*Math.sin(TAU*t/2)));
+  for(const s of [-1,1]){line([s*2.8,0,.6],[s*2.74,0,4.15],.25,GOLD);ball([s*2.8,0,4.15],.22,BRASS);mark([s*2.8,0,4.15],RED,v=>v)}
+  ring(3,'xz',GOLD,O);ball([3,0,0],.2,'#4ff0c0',O);
+  ring(2.25,'xy',STEEL,M);for(const s of [-1,1])mark([0,s*2.25,0],RED,M);
+  ring(1.55,'xy',BRASS,I);for(const s of [-1,1]){line([s*.71,0,0],[s*1.43,0,0],.09,BRASS,I);line([s*1.04,0,0],[s*2.07,0,0],.09,STEEL,M)}
+  circle(.95,'xz',.11,GOLD,B);for(const a of [0,1,2]){const c=Math.cos(a*TAU/6),s=Math.sin(a*TAU/6);line([-.88*c,0,-.88*s],[.88*c,0,.88*s],.06,STEEL,B)}ball([0,0,0],.16,'#e2334a',B)
+ }}
+function project(p){const a=TAU*yaw/360,dist=13.2,eye=[dist*Math.sin(a),-dist*Math.cos(a),6.6],tg=[0,0,3.2];
+ const f=norm(sub(tg,eye)),r=norm(cross(f,[0,0,1])),u=cross(r,f),d=sub(p,eye),z=dot(d,f),k=900/z;return [520+dot(d,r)*k,330-dot(d,u)*k,z,k]}
+const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],norm=a=>{const n=Math.hypot(...a);return a.map(v=>v/n)};
+function draw(){scene();g.clearRect(0,0,1040,660);g.lineCap='round';
+ const list=segs.map(s=>{const A=project(s.a),B=project(s.b);return {...s,A,B,z:(A[2]+B[2])/2-(s.top?99:0)}}).sort((a,b)=>b.z-a.z);
+ for(const s of list){const w=Math.max(1,s.w*s.A[3]);g.strokeStyle=g.fillStyle=s.col;
+  if(s.ring){g.lineWidth=3;g.beginPath();g.arc(s.A[0],s.A[1],w/2+3,0,TAU);g.stroke()}
+  else{g.lineWidth=w;g.beginPath();g.moveTo(s.A[0],s.A[1]);g.lineTo(s.B[0]+.01,s.B[1]);g.stroke()}}
+ document.getElementById('tv').textContent=t.toFixed(1)+' s';document.getElementById('yv').textContent=yaw+'°';
+ document.getElementById('t').value=t;document.getElementById('y').value=yaw;
+ document.getElementById('bNow').className=mode==='now'?'on':'';document.getElementById('bFix').className=mode==='fixed'?'on':'';
+ document.getElementById('side').innerHTML=mode==='fixed'?
+ `<h1>Fixed: every ring hangs from the one outside it</h1><p><span class="dot" style="background:${OK}"></span>a joint: pin in a bearing</p><ol>
+ <li><b>Arms → outer ring.</b> Side pins, left and right. One turn in 60 s.</li><li><b>Outer → middle.</b> Pins at its top and bottom. 120 s.</li>
+ <li><b>Middle → inner.</b> Pins left and right. 180 s.</li><li><b>Inner → balance.</b> A staff front to back. Swings every 2 s.</li>
+ <li>The wheels sit behind the balance, on a bar fixed to the inner ring.</li></ol><p>Schematic: shapes and joints, not the final shading.</p>`:
+ `<h1>Today</h1><p><span class="dot" style="background:${RED}"></span>a joint that joins nothing</p><ol>
+ <li>The outer ring turns about a vertical axis and passes through the side posts.</li><li>The middle ring's pivots are 3.75 units from the outer ring.</li>
+ <li>The inner ring has bars that overshoot the pivot, with no pins.</li><li>Nothing holds the balance.</li></ol>`}
+document.getElementById('bNow').onclick=()=>{mode='now';draw()};document.getElementById('bFix').onclick=()=>{mode='fixed';draw()};
+document.getElementById('t').oninput=e=>{t=+e.target.value;draw()};document.getElementById('y').oninput=e=>{yaw=+e.target.value;draw()};
+function step(now){if(!playing)return;t=(t+(now-last)/1000)%360;last=now;draw();requestAnimationFrame(step)}
+document.getElementById('bPlay').onclick=e=>{playing=!playing;e.target.textContent=playing?'❚❚ Pause':'▶ Play';if(playing)requestAnimationFrame(n=>{last=n;step(n)})};
+draw();
+</script></html>

@@ -136,6 +136,8 @@ Unmeasured. The mattes draw only the uncovered pixels, but behind this clock tha
 
 **Installed:** the Clocks pack with the sky (SHA‑256 `ad5814ac…`) is on the Pixel 8 Pro (J‑20e8c187fe6c) and cast2 (J‑34bf2ec7222b), each verified by installed hash. The tablet was offline, and cast1 had no room for it.
 
+**Frame rate with the sky on cast1:** one launch so far, 17.53 fps (J‑77e5a0af520d), against 18.4 to 18.9 without it. The other two launches were not queued, so step 8 is not complete.
+
 ## What changed from the plan
 
 - **Faint stars are two meshes,** dim and brighter, not one, because the engine fades only an actor's first material.

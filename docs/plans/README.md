@@ -625,3 +625,4 @@ rows on commit.*
 | [Clocks loading artwork](2026-12-23-clocks-loading-art-compression.md) | Cast1 measurements and the full-resolution JPEG 90 build for all 26 clock paintings, saving 44.68 MB. | Shipped to Cast1 and Cast2 | Platform |
 | [Walden Pond · Recovering Mirror Cove](2026-12-23-mirror-cove.html) | Compare matching winter frames, scrub the proposed ice pattern and review a smaller loon before restoring open water and the sunset reflection. | Proposed | Fix |
 | [A starry sky for the Triple-axis Tourbillon](2026-12-24-tourbillon-starry-sky.md) | Replace the clock's flat brown background with a sphere of twinkling stars, a Milky Way and shooting stars, with a Sky setting. | Verifying | Feature |
+| [Connect the Triple-axis Tourbillon's rings](2026-12-24-tourbillon-ring-joints.md) | Hang each ring on the one outside it with pins and bearings, hold the balance, and test that the parts touch. |  | Planned | Feature |
