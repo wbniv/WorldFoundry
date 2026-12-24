@@ -60,6 +60,14 @@ Slots, holes and the gaps between spokes are **holes in the texture** (alpha 0, 
 | `tests/test_tourbillon_textures.py` (new) | See Verification. |
 | Level files | Rebuilt. |
 
+## A second set, painted by Codex
+
+Branch `tourbillon-textures-codex` (worktree `.worktrees/tourbillon-textures-codex`) has the same clock with the fourteen textures repainted by Codex's image generator at its highest effort, to the same sizes and layouts. They are the `<name>-source.png` files beside the generator; `generate.py` takes the colour from them and keeps the code's own holes, so the cut-outs still fit the faces. Codex's own view: the dial, the ruby settings, the large brass wheel and the bearing covers gained most, the two smallest wheels and the plain brass least.
+
+![Codex's fourteen textures, holes in magenta](2026-12-24-tourbillon-textures/codex-sheet.png)
+
+![Code-painted on the left, Codex on the right, in the engine](2026-12-24-tourbillon-textures/codex-engine.png)
+
 ## Test pack
 
 `task build-clocks-tourbillon-test-apk` builds a WF Clocks pack with two entries: **Tourbillon, textured** (this branch, under the real level name so its settings work) and **Tourbillon, untextured** (the clock as committed on `2026-new-level`, at its defaults). It uses the shipped app's package, so it replaces the full pack on a device until that is installed again.

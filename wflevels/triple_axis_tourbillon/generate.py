@@ -52,6 +52,18 @@ for key, rgb in COLORS.items():
 # The painted surfaces (textures.py): one material a texture, white so the picture shows as painted. The slots
 # in the bands and the gaps in the wheels are holes in the pictures, cut out when drawn.
 painted=textures.build(radii=(joints.R_OUTER,joints.R_MIDDLE,joints.R_INNER),top=joints.TOP,arm_length=joints.ARM_LENGTH)
+# A second set of the same textures, painted by Codex's image generator: <name>-source.png beside this file, the
+# same size and layout as the code's. The holes stay the code's own, so the cut-outs still fit the faces.
+def source_pixels(path,width,height):
+    image=bpy.data.images.load(str(path))
+    assert tuple(image.size)==(width,height),(path.name,tuple(image.size),(width,height))
+    data=np.empty(width*height*4,np.float32);image.pixels.foreach_get(data)
+    return np.rint(data.reshape(height,width,4)[::-1,:,:3]*255).astype(np.uint8)
+for key,pixels in painted.items():
+    source=HERE/(key+'-source.png')
+    if source.exists():
+        solid=pixels[...,3]==255
+        pixels[...,:3][solid]=np.maximum(source_pixels(source,pixels.shape[1],pixels.shape[0])[solid],9)
 for key,pixels in painted.items():
     image=bpy.data.images.new(key,width=pixels.shape[1],height=pixels.shape[0],alpha=True)
     image.pixels.foreach_set((pixels[::-1].astype(np.float32)/255).ravel())
