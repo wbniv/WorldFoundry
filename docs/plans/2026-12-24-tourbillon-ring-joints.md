@@ -100,16 +100,16 @@ No engine code, and no settings change. Phase 1 is `joints.py` with its tests, p
 
     ```console
     $ python3 -m pytest tests/test_tourbillon_joints.py -k joints -p no:cacheprovider -q
-    14 passed in 96.25s (0:01:36)
+    15 passed in 300.26s (0:05:00)
     ```
 
-    **PASS.** `-k joints` also matches the file's name, so this runs all 14 tests.
+    **PASS.** `-k joints` also matches the file's name, so this runs all 15 tests.
 
 2. `python3 -m pytest tests/test_tourbillon_joints.py -k clearance`: no ring, wheel or bead comes within 0.1 of the arms, pedestal, dial or lamps.
 
     ```console
     $ python3 -m pytest tests/test_tourbillon_joints.py -k clearance -p no:cacheprovider -q
-    2 passed, 12 deselected in 2.82s
+    2 passed, 13 deselected in 9.83s
     ```
 
     **PASS**
@@ -118,7 +118,7 @@ No engine code, and no settings change. Phase 1 is `joints.py` with its tests, p
 
     ```console
     $ python3 -m pytest tests/test_tourbillon_joints.py -k one_piece -p no:cacheprovider -q
-    8 passed, 6 deselected in 80.34s (0:01:20)
+    8 passed, 7 deselected in 291.36s (0:04:51)
     ```
 
     **PASS**, with a looser tolerance than written: parts up to 0.025 apart count as touching, because the dial's face, marks and backing sit 0.02 apart. One test proves the check sees a gap of 0.05.
@@ -127,7 +127,7 @@ No engine code, and no settings change. Phase 1 is `joints.py` with its tests, p
 
     ```console
     $ python3 -m pytest tests/test_tourbillon_joints.py -k director -p no:cacheprovider -q
-    1 passed, 13 deselected in 3.57s
+    1 passed, 14 deselected in 21.12s
     ```
 
     **PASS**
@@ -154,13 +154,13 @@ No engine code, and no settings change. Phase 1 is `joints.py` with its tests, p
 
     ```console
     $ python3 -m pytest tests/test_triple_axis_tourbillon.py tests/test_tourbillon_sky.py
-    15 passed in 12.32s
+    15 passed in 50.95s
     $ python3 -m pytest tests/test_clocks_settings_forth.py
-    16 passed in 48.19s
+    16 passed in 192.21s (0:03:12)
     $ python3 -m pytest tests/test_clock_time_of_day.py
-    31 passed in 22.01s
+    31 passed in 79.45s (0:01:19)
     $ xvfb-run -a python3 wflevels/triple_axis_tourbillon/rollover_pc.py
-    rollover crossed in 10 samples; last: [0.025, 0.0, 0.0, 0.025, 0.998, 0.012, 0.033, 0.998, 0.012]
+    rollover crossed in 10 samples, at cycle seconds [339.8, 341.7, 344.2, 346.6, 348.6, 350.0, 352.8, 355.6, 358.6, 1.2]
     ```
 
     **PASS.** The eight `capture_pc.py` runs are under step 5.
@@ -175,11 +175,13 @@ No engine code, and no settings change. Phase 1 is `joints.py` with its tests, p
 
 **Changed from the plan:** the two engine checks now wait for the engine's frame messages instead of sleeping, and the rollover check now also fails if any ring jumps as the six minutes wrap.
 
+**Fixed after the first commit:** the starry sky commit (`19845d5bc`) had compiled the tourbillon's settings schema without the class list, which left its default class at 0 instead of 45. The first ring build picked that up. The schema is recompiled, a test now fails on a zero class, and steps 1 to 6 were run again. The rollover check's first version also depended on the frame rate and failed on a loaded machine; it now compares each sample with the model at its own moment, and requires samples on both sides of the six-minute boundary.
+
 **Not verified:** cast1, a TV or a phone, the frame rate, and the motion itself (only stills and angles).
 
 ### Checklist
 
-- [x] **Tests.** 14 new and 62 existing tourbillon and clock tests pass.
+- [x] **Tests.** 15 new and 62 existing tourbillon and clock tests pass.
 - [x] **Baseline failures.** None in the tests run.
 - [x] **Generated files.** The tourbillon level files; the settings file came out unchanged.
 - [ ] **Real target.** cast1, three launches.

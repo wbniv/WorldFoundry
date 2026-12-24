@@ -223,3 +223,10 @@ def test_director_writes_the_model_angles(director):
                     assert abs((got - angle + .5) % 1 - .5) < .0005, (second_of_day, name, axis, got, angle)
         for axis, value in zip("YZ", joints.bead_position(t)[1:]):
             assert abs(writes[(indices["SecondBead"], ids[axis + "_POS"])] - value) < .002, (second_of_day, axis)
+
+
+def test_no_object_in_the_built_level_lost_its_class():
+    # A settings schema compiled without the class list leaves its object with MovementClass 0 (2026-12-24).
+    level = (LEVEL / "triple_axis_tourbillon.lev").read_text()
+    classes = re.findall(r"""'NAME' "MovementClass" \} \{ 'DATA' (\d+)l""", level)
+    assert classes and "0" not in classes

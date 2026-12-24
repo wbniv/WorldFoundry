@@ -1,8 +1,14 @@
 | Date | Change |
 |------|--------|
+| [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/b2e7b9f9e) | Connect the Triple-axis Tourbillon's rings |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/29815d72a) | Plan connected rings for the Triple-axis Tourbillon |
 
 <!--history-meta v1
+b2e7b9f9e	author	Will Norris
+b2e7b9f9e	added	73
+b2e7b9f9e	deleted	8
+b2e7b9f9e	files	1
+b2e7b9f9e	body	Each ring now hangs from the one outside it by pins in bearings, the outer one\non two curved arms, and the balance has a staff. The director composes each\nring's angles down the chain. The loose tilted rings are gone and the small\nwheels sit on a bar behind the balance.\n\nCo-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqMwFQ6ccdpbpsRCBAH
 29815d72a	author	Will Norris
 29815d72a	added	126
 29815d72a	deleted	0
