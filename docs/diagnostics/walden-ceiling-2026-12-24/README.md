@@ -25,7 +25,7 @@ Both Low runs slowed in the same part of the crossing even though the first meas
 
 [![Cast1 at High showing the reflected train, smoke, rain, four adults and twelve ducklings](train.png)](train.png)
 
-Keep Low for a 30 FPS target. First isolate the cost of the train reflection on Low by replaying the same crossing with **Train reflection** off, leaving the train, smoke and rain enabled. Then measure smoke separately if needed. This sweep measures their combined cost. It cannot attribute the dip to a particular draw.
+Keep Low for a 30 FPS target. The [follow-up measurements](../walden-train-2026-12-24/README.md) isolated the train effects at this quality. Across paired comparisons the original plume cost 7.88 FPS during the crossing, cylinder steam cost 0.41 FPS and hiding the train reflection gave no consistent improvement. See the [smoke detail plan](../../plans/2026-12-24-walden-smoke.md).
 
 The first live pass costs 9.94 displayed FPS in calm conditions. Medium and High both present at three refreshes per frame under most conditions, so reducing the reflection pixel count alone from High to Medium recovered no measurable calm FPS. The display cadence can hide differences in actual GPU time. Ultra produced 408 gaps longer than three refreshes during the train run, including five seven-refresh gaps.
 

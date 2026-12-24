@@ -288,7 +288,7 @@ The first wisp rises behind the pines two seconds before the hour. Watch the cou
 
 **Try it live** · Under Railway, switch Crossing from On the hour to Every 20 seconds. The hands keep ordinary time. Toggle Smoke for the stack, Steam for the cylinder jets or Train reflection for the moving silhouettes. Shore reflection controls the entire reflected landscape. The dial stays intact with both reflections off.
 
-**How the plume works** · The [level generator](../../wflevels/walden_pond/maps.py) cuts four nested shapes from one cloud of noise and stores them in the alpha channel of a shared texture. At the edges only one translucent layer catches the light. At the centre all four overlap. Each puff grows and fades as it rises. Smoke and steam stay out of the reflected scene.
+**How the plume works** · The [level generator](../../wflevels/walden_pond/maps.py) cuts four nested shapes from one cloud of noise and stores them in the alpha channel of a shared texture. At the edges only one translucent layer catches the light. At the centre all four overlap on Soft and Full. Light and Balanced use two contours on tilted cards. Choose the [smoke detail](2026-12-24-walden-smoke.md) under Locomotive smoke. Each puff grows and fades as it rises. Smoke and steam stay out of the reflected scene.
 
 ### Renderer proposal · Mirror Cove
 
@@ -568,7 +568,7 @@ Use the level schema as the source of defaults for direct builds, Blender, Andro
 | Connecting rod | Paired | Standard · steel | Follow wheel crank | Scene |
 | Tender | 1 | Standard · timber and iron | Follow engine | Scene |
 | Coach | Repeated | Standard · carriage | Shared body, fixed spacing | Scene |
-| Stack smoke | 30 | Standard · layered alpha masks | Rise, trail and dissipate | Exclude |
+| Stack smoke | 5, 10 or 30 active | Standard · layered alpha masks | Rise, trail and dissipate | Exclude |
 | Cylinder steam | 5 | Standard · same masks | Two pulses per wheel revolution | Exclude |
 
 ### Controls

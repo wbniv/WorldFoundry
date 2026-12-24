@@ -168,4 +168,6 @@ Extend [WaldenSettings](../../wfsource/source/oas/waldensettings.oas) and regene
 | Reflection | Low → Medium → High → Ultra, then toggle train reflection at fixed quality | Where is the first visible improvement worth its cost? |
 | Combined | Half ice, snow, moving train and twelve flashes, then repeat the five-minute year | Does the complete effect hold up through rotation and repeated loops? |
 
+**Cast1 follow-up · 24 December** · The [reflection sweep](../diagnostics/walden-ceiling-2026-12-24/README.md) measured 29.92 FPS on Low and 19.98 FPS on Medium and High in calm weather. With Low and rain, the [train controls](../diagnostics/walden-train-2026-12-24/README.md) isolated the original plume as the largest cost during the crossing. See the [smoke plan and comparisons](2026-12-24-walden-smoke.md).
+
 Keep the best measured configuration as a candidate until the clock remains readable at every boundary. If a renderer comparison needs a new engine switch, describe the missing control and obtain approval before adding it.

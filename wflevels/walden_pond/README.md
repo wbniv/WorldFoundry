@@ -67,7 +67,9 @@ Omit the wall-clock override to run in real time. The verification script saves 
 | Breeze | Set wind strength from 0 to 100. The default is 15. A travelling gust passes through 14 clumps on both banks. Set Breeze to zero to see just the water motion. Switch Ripples off as well to hold the reeds still. |
 | Train | Show the locomotive, tender, two coaches and their effects. The track and trees stay in place. |
 | Crossing | On the hour by default. Every minute and Every 20 seconds repeat the event without speeding up the hands. |
-| Smoke | Toggle the warm plume rising from the stack. |
+| Smoke | Master switch for stack animation and drawing. Cylinder steam remains independent. |
+| Smoke detail | Under Locomotive smoke select Light, Balanced (default), Soft or Full. The next frame takes its phase from the wall clock. |
+| Draw smoke | On by default. Turn off with Smoke enabled to measure animation while hiding the plume. |
 | Steam | Toggle the small cylinder jets timed to the driving wheels. |
 | Train reflection | Keep the shore visible while hiding just the reflected vehicles. |
 
@@ -95,7 +97,18 @@ wflevels/walden_pond/run.sh '--property=WaldenSettings.Crossing=2'
 
 Smoke starts to gather two seconds before the hour. The locomotive emerges from behind the trees, then the tender and two coaches cross. By 16 seconds past the hour, all moving railway actors are hidden. The director reads the wall clock each tick, so entering halfway through shows the current pose. Wheel angle follows distance divided by wheel radius. The crank pin and coupling rod share that angle. Mirrored copies turn in the opposite direction. The scene is silent.
 
-The stack uses 30 puffs and the cylinders use five. Each puff draws four two-triangle cards from one 256 × 256 RGBA texture. Each quadrant has a different alpha contour of the same turbulent shape. The stock shader discards transparent texels with `wf_alpha_cutout`. Stacking the contours makes the core denser than the edges. The director scales the puff and fades all four layers together via material slot zero. Keep `covevapour.tga` off the mipmap list. In this build adding it blackened the transparent margins. The verification script checks the sunset against the same shot without smoke.
+### Locomotive smoke
+
+For a matched comparison use Every 20 seconds, Low reflections, Rain, Summer and Dusk. Enable all four adults, twelve ducklings and Pan + zoom. Keep the train reflection and cylinder steam on. The [Cast1 study](../../docs/diagnostics/walden-train-2026-12-24/README.md) found that the original plume cost 7.88 FPS during seconds 3–8 of each crossing. In the [follow-up](../../docs/diagnostics/walden-smoke-2026-12-24/README.md), Balanced raised the crossing from 20.80 to 28.04 FPS at 1080p.
+
+| Smoke detail | Active puffs | Layers each | Quads |
+|---|---:|---:|---:|
+| Light | 5 | 2 | 10 |
+| Balanced | 10 | 2 | 20 |
+| Soft | 10 | 4 | 40 |
+| Full | 30 | 4 | 120 |
+
+The [director](railway.py) updates only the selected group. Each puff grows and fades over four seconds. Light and Balanced lean the cards along the trail and keep young puffs close to the chimney. Soft uses every third Full puff. Five cylinder jets have their own gate. All share one 256 × 256 RGBA texture with four nested alpha contours. The stock shader discards transparent texels with `wf_alpha_cutout`. The director fades the layers together via material slot zero. Keep `covevapour.tga` off the mipmap list. In this build adding it blackened the transparent margins. The verification script checks the sunset against the same shot without smoke.
 
 ## How the dial stays whole
 

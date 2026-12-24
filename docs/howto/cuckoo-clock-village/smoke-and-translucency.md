@@ -15,10 +15,17 @@ A supplement to [How to build a cuckoo clock village](../cuckoo-clock-village.md
 6. **Solid models are single-sided**; loose flat faces seen from both sides (cards, flakes, sheets, wings) take `wf_double_sided`.
 7. **Lights and the dial stay lit at night** with `wf_prelit`; smoke and cloud take the light unless the plan says why not.
 
+### Separate plume animation from drawing
+
+Give the stack and the cylinder jets independent controls. In [Walden Pond](../../../wflevels/walden_pond/railway.py), **Smoke** controls the stack updates. **Draw smoke** controls visibility. Measure the same moving crossing with both on, then with drawing disabled, then with Smoke off. Leave the rest of the train visible throughout. Count how many puffs are actually updated and how many transparent layers overlap. Changing visibility alone can leave the script doing all its work.
+
+For a lower count, keep the lifetime of the trail and spread the remaining puffs across that interval. Let the youngest puffs linger near the chimney. Tilt cards along the direction of travel so the next puff overlaps the previous one. Check a moving sequence for gaps and a frozen frame for hard edges. The [Walden comparison](../../plans/2026-12-24-walden-smoke.md) shows the same plume with two and four contours per puff.
+
 ### What it costs
 
 | What was measured | How | Result |
 |---|---|---|
+| Walden Pond on Cast1 at 1080p in rain with sixteen ducks | [Matched crossing](../../diagnostics/walden-smoke-2026-12-24/README.md) during seconds 3–8 of a 20-second replay | Full 20.80 FPS, Full animated but hidden 28.40 FPS, smoke off 28.13 FPS and Balanced 28.04 FPS. |
 | Yule Lads' Cove: historical 13 smoke actors (39 small spheres) opaque, then at `wf_opacity` 0.45 | Frame counters from the level's cost runs, day and night | Draws **fell** from 113 to 101 by day and 127 to 115 by night. This predates the textured-card animation and does not measure the current smoke. |
 | Gompa: chimney smoke off, then snow off too | cast1, fixed view, live settings, five-second windows | 18.5 to 19.8 FPS, then 19.3 to 19.9, then 18.7 to 20.0: **neither is the limit** (the level was capped by its terraces). |
 | Gompa: original snow (560 flakes, 1 120 triangles, prelit, untextured) against textured cards (160 cards, 320 triangles, 128-pixel image, alpha cutout, double-sided) | cast1, Journey, five-second windows, separate runs | 17.9 to 22.5 FPS against 18.5 to 23.9; the camera positions differed, so **no speed difference is established**. The original was kept for its look. |

@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 620" font-family="sans-serif" fill="#183044" font-size="14"><rect width="100%" height="100%" fill="white"/>
+<text x="24" y="34" font-size="21" font-weight="bold">Stack smoke · Cast1 · 1080p · Low reflections · Rain · 16 ducks</text>
+<text x="24" y="61">Presented FPS by second of the train cycle. Shading marks the 3–8 second comparison.</text>
+<text x="46" y="99" font-size="18" font-weight="bold">Full</text><rect x="85" y="123" width="65" height="144" fill="#eef2f6"/>
+<path d="M46 267h260" stroke="#ccd5db"/><text text-anchor="end" x="38" y="272">18</text>
+<path d="M46 231h260" stroke="#ccd5db"/><text text-anchor="end" x="38" y="236">21</text>
+<path d="M46 195h260" stroke="#ccd5db"/><text text-anchor="end" x="38" y="200">24</text>
+<path d="M46 159h260" stroke="#ccd5db"/><text text-anchor="end" x="38" y="164">27</text>
+<path d="M46 123h260" stroke="#ccd5db"/><text text-anchor="end" x="38" y="128">30</text>
+<text x="46" y="289" text-anchor="middle">0 s</text>
+<text x="111" y="289" text-anchor="middle">5 s</text>
+<text x="176" y="289" text-anchor="middle">10 s</text>
+<text x="241" y="289" text-anchor="middle">15 s</text>
+<text x="306" y="289" text-anchor="middle">20 s</text>
+<polyline points="52.5,223.0 65.5,235.0 78.5,223.0 91.5,227.0 104.5,227.0 117.5,243.0 130.5,235.0 143.5,235.0 156.5,239.0 169.5,219.0 182.5,183.0 195.5,159.0 208.5,135.0 221.5,135.0 234.5,151.0 247.5,127.0 260.5,135.0 273.5,135.0 286.5,131.0 299.5,195.0" stroke="#06687e"  stroke-width="2.5" fill="none"/><text x="46" y="313" fill="#06687e">Run 1 · 20.80</text>
+<text x="366" y="99" font-size="18" font-weight="bold">Full hidden</text><rect x="405" y="123" width="65" height="144" fill="#eef2f6"/>
+<path d="M366 267h260" stroke="#ccd5db"/><text text-anchor="end" x="358" y="272">18</text>
+<path d="M366 231h260" stroke="#ccd5db"/><text text-anchor="end" x="358" y="236">21</text>
+<path d="M366 195h260" stroke="#ccd5db"/><text text-anchor="end" x="358" y="200">24</text>
+<path d="M366 159h260" stroke="#ccd5db"/><text text-anchor="end" x="358" y="164">27</text>
+<path d="M366 123h260" stroke="#ccd5db"/><text text-anchor="end" x="358" y="128">30</text>
+<text x="366" y="289" text-anchor="middle">0 s</text>
+<text x="431" y="289" text-anchor="middle">5 s</text>
+<text x="496" y="289" text-anchor="middle">10 s</text>
+<text x="561" y="289" text-anchor="middle">15 s</text>
+<text x="626" y="289" text-anchor="middle">20 s</text>
+<polyline points="372.5,135.0 385.5,143.0 398.5,131.0 411.5,139.0 424.5,143.0 437.5,139.0 450.5,147.0 463.5,143.0 476.5,139.0 489.5,139.0 502.5,135.0 515.5,147.0 528.5,143.0 541.5,127.0 554.5,131.0 567.5,139.0 580.5,131.0 593.5,127.0 606.5,131.0 619.5,131.0" stroke="#06687e"  stroke-width="2.5" fill="none"/><text x="366" y="313" fill="#06687e">Run 1 · 28.40</text>
+<text x="686" y="99" font-size="18" font-weight="bold">Off</text><rect x="725" y="123" width="65" height="144" fill="#eef2f6"/>
+<path d="M686 267h260" stroke="#ccd5db"/><text text-anchor="end" x="678" y="272">18</text>
+<path d="M686 231h260" stroke="#ccd5db"/><text text-anchor="end" x="678" y="236">21</text>
+<path d="M686 195h260" stroke="#ccd5db"/><text text-anchor="end" x="678" y="200">24</text>
+<path d="M686 159h260" stroke="#ccd5db"/><text text-anchor="end" x="678" y="164">27</text>
+<path d="M686 123h260" stroke="#ccd5db"/><text text-anchor="end" x="678" y="128">30</text>
+<text x="686" y="289" text-anchor="middle">0 s</text>
+<text x="751" y="289" text-anchor="middle">5 s</text>
+<text x="816" y="289" text-anchor="middle">10 s</text>
+<text x="881" y="289" text-anchor="middle">15 s</text>
+<text x="946" y="289" text-anchor="middle">20 s</text>
+<polyline points="692.5,131.0 705.5,143.0 718.5,139.0 731.5,143.0 744.5,143.0 757.5,147.0 770.5,143.0 783.5,151.0 796.5,143.0 809.5,147.0 822.5,139.0 835.5,131.0 848.5,139.0 861.5,131.0 874.5,139.0 887.5,129.0 900.5,131.0 913.5,131.0 926.5,123.0 939.5,139.0" stroke="#06687e"  stroke-width="2.5" fill="none"/><text x="686" y="313" fill="#06687e">Run 1 · 28.13</text>
+<text x="46" y="359" font-size="18" font-weight="bold">Balanced</text><rect x="85" y="383" width="65" height="144" fill="#eef2f6"/>
+<path d="M46 527h260" stroke="#ccd5db"/><text text-anchor="end" x="38" y="532">18</text>
+<path d="M46 491h260" stroke="#ccd5db"/><text text-anchor="end" x="38" y="496">21</text>
+<path d="M46 455h260" stroke="#ccd5db"/><text text-anchor="end" x="38" y="460">24</text>
+<path d="M46 419h260" stroke="#ccd5db"/><text text-anchor="end" x="38" y="424">27</text>
+<path d="M46 383h260" stroke="#ccd5db"/><text text-anchor="end" x="38" y="388">30</text>
+<text x="46" y="549" text-anchor="middle">0 s</text>
+<text x="111" y="549" text-anchor="middle">5 s</text>
+<text x="176" y="549" text-anchor="middle">10 s</text>
+<text x="241" y="549" text-anchor="middle">15 s</text>
+<text x="306" y="549" text-anchor="middle">20 s</text>
+<polyline points="52.5,395.0 65.5,403.0 78.5,399.0 91.5,415.0 104.5,407.0 117.5,407.0 130.5,403.0 143.5,415.0 156.5,411.0 169.5,415.0 182.5,407.0 195.5,395.0 208.5,395.0 221.5,407.0 234.5,399.0 247.5,391.0 260.5,387.0 273.5,395.0 286.5,387.0 299.5,395.0" stroke="#06687e"  stroke-width="2.5" fill="none"/><text x="46" y="573" fill="#06687e">Run 1 · 27.80</text>
+<polyline points="52.5,395.0 65.5,403.0 78.5,403.0 91.5,395.0 104.5,399.0 117.5,415.0 130.5,407.0 143.5,403.0 156.5,411.0 169.5,407.0 182.5,407.0 195.5,407.0 208.5,395.0 221.5,391.0 234.5,391.0 247.5,387.0 260.5,391.0 273.5,395.0 286.5,399.0 299.5,399.0" stroke="#ad4612" stroke-dasharray="5 4" stroke-width="2.5" fill="none"/><text x="176" y="573" fill="#ad4612">Run 2 · 28.29</text>
+<text x="366" y="359" font-size="18" font-weight="bold">Soft</text><rect x="405" y="383" width="65" height="144" fill="#eef2f6"/>
+<path d="M366 527h260" stroke="#ccd5db"/><text text-anchor="end" x="358" y="532">18</text>
+<path d="M366 491h260" stroke="#ccd5db"/><text text-anchor="end" x="358" y="496">21</text>
+<path d="M366 455h260" stroke="#ccd5db"/><text text-anchor="end" x="358" y="460">24</text>
+<path d="M366 419h260" stroke="#ccd5db"/><text text-anchor="end" x="358" y="424">27</text>
+<path d="M366 383h260" stroke="#ccd5db"/><text text-anchor="end" x="358" y="388">30</text>
+<text x="366" y="549" text-anchor="middle">0 s</text>
+<text x="431" y="549" text-anchor="middle">5 s</text>
+<text x="496" y="549" text-anchor="middle">10 s</text>
+<text x="561" y="549" text-anchor="middle">15 s</text>
+<text x="626" y="549" text-anchor="middle">20 s</text>
+<polyline points="372.5,411.0 385.5,415.0 398.5,419.0 411.5,419.0 424.5,419.0 437.5,415.0 450.5,419.0 463.5,427.0 476.5,419.0 489.5,419.0 502.5,403.0 515.5,403.0 528.5,391.0 541.5,399.0 554.5,399.0 567.5,395.0 580.5,391.0 593.5,389.0 606.5,391.0 619.5,407.0" stroke="#06687e"  stroke-width="2.5" fill="none"/><text x="366" y="573" fill="#06687e">Run 1 · 26.93</text>
+<text x="686" y="359" font-size="18" font-weight="bold">Light</text><rect x="725" y="383" width="65" height="144" fill="#eef2f6"/>
+<path d="M686 527h260" stroke="#ccd5db"/><text text-anchor="end" x="678" y="532">18</text>
+<path d="M686 491h260" stroke="#ccd5db"/><text text-anchor="end" x="678" y="496">21</text>
+<path d="M686 455h260" stroke="#ccd5db"/><text text-anchor="end" x="678" y="460">24</text>
+<path d="M686 419h260" stroke="#ccd5db"/><text text-anchor="end" x="678" y="424">27</text>
+<path d="M686 383h260" stroke="#ccd5db"/><text text-anchor="end" x="678" y="388">30</text>
+<text x="686" y="549" text-anchor="middle">0 s</text>
+<text x="751" y="549" text-anchor="middle">5 s</text>
+<text x="816" y="549" text-anchor="middle">10 s</text>
+<text x="881" y="549" text-anchor="middle">15 s</text>
+<text x="946" y="549" text-anchor="middle">20 s</text>
+<polyline points="692.5,399.0 705.5,407.0 718.5,411.0 731.5,399.0 744.5,399.0 757.5,407.0 770.5,403.0 783.5,407.0 796.5,407.0 809.5,403.0 822.5,403.0 835.5,399.0 848.5,391.0 861.5,387.0 874.5,391.0 887.5,395.0 900.5,391.0 913.5,395.0 926.5,403.0 939.5,387.0" stroke="#06687e"  stroke-width="2.5" fill="none"/><text x="686" y="573" fill="#06687e">Run 1 · 28.33</text>
+</svg>
