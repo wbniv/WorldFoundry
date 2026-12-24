@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/b2e7b9f9e) | Connect the Triple-axis Tourbillon's rings |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/29815d72a) | Plan connected rings for the Triple-axis Tourbillon |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/a883a4577) | Document Walden plume settings and seven matched Cast1 profiles |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/19845d5bc) | Give the Triple-axis Tourbillon a starry sky |
@@ -204,6 +205,11 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+b2e7b9f9e	author	Will Norris
+b2e7b9f9e	added	1
+b2e7b9f9e	deleted	1
+b2e7b9f9e	files	1
+b2e7b9f9e	body	Each ring now hangs from the one outside it by pins in bearings, the outer one\non two curved arms, and the balance has a staff. The director composes each\nring's angles down the chain. The loose tilted rings are gone and the small\nwheels sit on a bar behind the balance.\n\nCo-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqMwFQ6ccdpbpsRCBAH
 29815d72a	author	Will Norris
 29815d72a	added	1
 29815d72a	deleted	0
