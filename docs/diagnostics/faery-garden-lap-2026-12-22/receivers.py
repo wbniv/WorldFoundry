@@ -1,7 +1,8 @@
-"""Identify draws with long fixture lists in the five matched night shots."""
+"""Identify draws with long fixture lists or trace all split bank receivers."""
 
 from collections import Counter, defaultdict
 import json
+import os
 from pathlib import Path
 import struct
 import sys
@@ -9,9 +10,15 @@ import sys
 from analyze import OUT, START
 
 control, replay = map(Path, sys.argv[1:])
+banks = os.environ.get("BANKS") == "1"
 # Exported local positions are 16.16. Match at the same precision as the GL float attribute.
 models = defaultdict(set)
 for asset in (replay / "level").glob("*.iff"):
+    # Both layouts reuse every local vertex. Exclude the hidden copy.
+    if asset.stem == "garden" and banks:
+        continue
+    if not banks and asset.stem.startswith(("bank", "riversurface")):
+        continue
     raw = asset.read_bytes()
     if raw[:4] != b"MODL" or raw[8:12] != b"VRTX":
         continue
@@ -26,6 +33,8 @@ def frames(path):
     for line in path.read_text(errors="replace").splitlines():
         if line.startswith("LAP "):
             sec = int(line.split()[1]) - START
+            if banks:
+                assert line.split()[-2:] == ["1", "1"]
             row = result[sec] = {"draws": []}
         elif line.startswith("RECEIVER "):
             count, passed, _, *values = line.split()[1:]
@@ -57,7 +66,7 @@ for start in (120, 170, 215, 225, 255):
             assert current[field] == expected[sec][field], (sec, field)
         assert len(current["hist"]) == 9
         total += sum(current["hist"])
-        for n in range(4, 9):
+        for n in range(0 if banks else 4, 9):
             assert sum(s for _, k, s in current["draws"] if k == n) == current["hist"][n]
         for name, n, samples in current["draws"]:
             counts[n][name] += samples
@@ -65,4 +74,5 @@ for start in (120, 170, 215, 225, 255):
     summary[start] = dict(local_static_samples=total, passing_by_fixture_count=by_count)
     for n, models_at_count in by_count.items():
         print(start, total, n, sum(models_at_count.values()), list(models_at_count.items())[:3])
-(OUT / "fixture-receivers.json").write_text(json.dumps(summary, indent=2) + "\n")
+filename = "bank-receivers.json" if banks else "fixture-receivers.json"
+(OUT / filename).write_text(json.dumps(summary, indent=2) + "\n")

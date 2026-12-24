@@ -43,7 +43,7 @@ static int start_draw(GLenum mode, int indexed) {
 }
 
 #ifdef TRACE_RECEIVERS
-// For long fixture lists, read local coordinates from the indexed draw.
+// Read local coordinates from the indexed draw.
 // Match them against exported mesh vertices offline, without changing materials.
 static void receiver(GLsizei n, GLenum type, const void *data, GLuint passed) {
     GLint buffer, stride, attr, old;
@@ -95,7 +95,11 @@ void glDrawElements(GLenum mode, GLsizei count, GLenum type, const void *data) {
     draw(mode, count, type, data);
     GLuint passed = end_draw(bucket);
 #ifdef TRACE_RECEIVERS
-    if (bucket == LocalStatic && fixtures >= 4 && passed) receiver(count, type, data, passed);
+#ifndef MIN_FIXTURES
+#define MIN_FIXTURES 4
+#endif
+    if (bucket == LocalStatic && fixtures >= MIN_FIXTURES && passed)
+        receiver(count, type, data, passed);
 #else
     (void)passed;
 #endif

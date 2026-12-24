@@ -19,7 +19,7 @@ import lightmaps  # noqa: E402
 import timeline as tl  # noqa: E402
 import director  # noqa: E402
 import planting  # noqa: E402
-from scene import build  # noqa: E402
+from scene import add_bank_sections, build  # noqa: E402
 import sky_dome  # noqa: E402
 from materials import PALETTE, TILES  # noqa: E402
 import wf_blender  # noqa: E402
@@ -222,6 +222,7 @@ materials["water"] = water
 scene = build(beds)
 shared = {}
 charts = lightmaps.verified(scene)
+add_bank_sections(scene, charts)
 for name, (m, at, cell) in scene.models.items():
     if id(m) in shared:
         mesh = shared[id(m)]
@@ -291,7 +292,11 @@ for name, (m, at, cell) in scene.models.items():
             slots[key] = len(mesh.materials)
             mesh.materials.append(materials[key])
         poly.material_index = slots[key]
-    actor(name, "platform", at, mesh, **{"Visibility Mailbox": cell})
+    obj = actor(name, "platform", at, mesh, **{"Visibility Mailbox": cell})
+    if cell == L.SPLIT_BANKS:
+        # Blender previews the default layout without coincident surfaces.
+        obj.hide_render = True
+        obj.hide_set(True)
 
 # The garden director selects the nearest eight lit thresholds. The renderer
 # knows only the light actors and their current powers.

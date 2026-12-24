@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/01ede6d44) | Filter secondary lights per static draw and validate both orders on cast1 |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/61fb4c303) | Specialize interpolated GL lighting for Færy Garden |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/932c9f868) | Enable unreachable-light skipping in Færy Garden and document cast1 night laps |
 | [2026-12-23](https://github.com/wbniv/WorldFoundry/commit/2dfe51d55) | Record the Færy Garden night lighting and visibility experiment |
@@ -7,6 +8,10 @@
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/13be91177) | Reduce Færy Garden density and profile Cottage Walk by day and night |
 
 <!--history-meta v1
+01ede6d44	author	Will Norris
+01ede6d44	added	207
+01ede6d44	deleted	0
+01ede6d44	files	1
 61fb4c303	author	Will Norris
 61fb4c303	added	30
 61fb4c303	deleted	2

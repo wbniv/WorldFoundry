@@ -318,5 +318,19 @@
       "lib/armeabi-v7a/libwf_dream.so": "e9070a6f952021f7b6091bd357779ea3f4f3d031e030edb0040bd1c2f10a27d9",
       "assets/cd.iff": "02bdee856f1d8d2f8f89b4b9e7aa18cb2c196b69cfd0f6cb2c213baeca0de476"
     }
+  },
+  "banks": {
+    "apk": "eb6c7129afd0292c814a04554ff94b8d2c0200df339083263cacfcec69817f72",
+    "args": [
+      "--vram-slot-width=2048",
+      "--vram-slot-height=1024",
+      "--pacing-profile",
+      "--scene-size=800x450,800x450"
+    ],
+    "digest": {
+      "lib/arm64-v8a/libwf_dream.so": "355faf0d28ae0b3efeb71678c5bef797b4cae06dd9b6aab61c46754f82b46d85",
+      "lib/armeabi-v7a/libwf_dream.so": "49b0ca560247bed720636bc282a24013f1c0abaa10d396f34af8f839d001b1dc",
+      "assets/cd.iff": "3b39d1e014b3063334cf6bef7917c13150d4b2227b0eee5d2b8e87b49b06fb79"
+    }
   }
 }

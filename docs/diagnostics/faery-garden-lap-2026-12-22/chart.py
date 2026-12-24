@@ -427,34 +427,43 @@ fixtures = [
         ("on", "Filter on", "#174b79"),
     ]
 ]
-assert all(run["bench_seconds"] == normal["bench_seconds"] for run, _, _ in fixtures)
-svg = comparison_plot(
-    "Night walk · cast1 · per-draw light selection",
-    "The same moving night lap with light filtering off and on. Shading marks the five matched stretches.",
-    highlights=(120, 170, 215, 225, 255),
-    duration=5,
-)
-band(
-    78,
-    "Presented FPS · rolling five seconds",
-    [10, 15, 20, 25, 30, 35],
-    [(label, color, intervals(run)) for run, label, color in fixtures],
-    30,
-)
-for y, title, group, key in [
-    (237, "Whole-frame GPU", "gpu", "mean_scanlines"),
-    (394, "Main-thread CPU", "thread", "cpu"),
+banks = [
+    (read(OUT / f"repeat-banks-{mode}.json"), label, color)
+    for mode, label, color in [
+        ("off", "Whole", "#a15309"),
+        ("on", "Split", "#174b79"),
+    ]
+]
+for pair, filename, title, description in [
+    (fixtures, "fixtures.svg", "Night walk · cast1 · per-draw light selection",
+     "The same moving night lap with light filtering off and on. Shading marks the five matched stretches."),
+    (banks, "banks.svg", "Night walk · cast1 · riverbanks",
+     "Whole and split banks with per-draw filtering on. Shading marks the five matched stretches."),
 ]:
+    assert pair[0][0]["apk"] == pair[1][0]["apk"]
+    assert all(run["bench_seconds"] == normal["bench_seconds"] for run, _, _ in pair)
+    svg = comparison_plot(title, description, highlights=(120, 170, 215, 225, 255), duration=5)
     band(
-        y,
-        f"{title} · normalized scanlines",
-        [0, 750, 1500, 2250, 3000, 3750],
-        [(label, color, samples(run, group, key)) for run, label, color in fixtures],
-        2250,
+        78,
+        "Presented FPS · rolling five seconds",
+        [10, 15, 20, 25, 30, 35],
+        [(label, color, intervals(run)) for run, label, color in pair],
+        30,
     )
-svg.append("""<text x="22" y="550" font-size="14">Shaded intervals under test · dashed target at 30 FPS · normalized to 60 Hz and 1,125 scanlines per refresh</text>
+    for y, title, group, key in [
+        (237, "Whole-frame GPU", "gpu", "mean_scanlines"),
+        (394, "Main-thread CPU", "thread", "cpu"),
+    ]:
+        band(
+            y,
+            f"{title} · normalized scanlines",
+            [0, 750, 1500, 2250, 3000, 3750],
+            [(label, color, samples(run, group, key)) for run, label, color in pair],
+            2250,
+        )
+    svg.append("""<text x="22" y="550" font-size="14">Shaded intervals under test · dashed target at 30 FPS · normalized to 60 Hz and 1,125 scanlines per refresh</text>
 </g></svg>""")
-(OUT / "fixtures.svg").write_text("\n".join(svg) + "\n")
+    (OUT / filename).write_text("\n".join(svg) + "\n")
 
 # Compare run orders separately. Preserve setting colours across both panels.
 reverse = [

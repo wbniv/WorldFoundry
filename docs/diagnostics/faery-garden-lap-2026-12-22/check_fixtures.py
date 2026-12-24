@@ -7,6 +7,8 @@ import sys
 
 from analyze import OUT, START, END, check_camera
 
+banks = sys.argv[2:] == ["--banks"]
+
 
 def capture(path, mode):
     log = path.read_text(errors="replace")
@@ -16,7 +18,9 @@ def capture(path, mode):
     for line in log.splitlines():
         if line.startswith("LAP "):
             sec = int(line.split()[1])
-            live = int(line.split()[-1])
+            live = int(line.split()[-2 if banks else -1])
+            if banks:
+                assert live == mode and line.split()[-1] == "1"
         if sec is None or not START <= sec < END:
             continue
         if line.startswith("FIXTURES "):
@@ -59,17 +63,37 @@ def summary(frames):
 work = Path(sys.argv[1])
 off, on = [capture(work / f"{mode}.log", mode) for mode in (0, 1)]
 for a, b in zip(off, on, strict=True):
-    assert a["image"] == b["image"]
-    assert a["coverage"] == b["coverage"] and a["streamed"] == b["streamed"]
     for f in (a, b):
         assert sum(f["draws"]) == f["coverage"][3]
         assert sum(f["passing"]) == f["coverage"][4]
         assert sum(f["streamed"]) == f["coverage"][7]
+    if banks:
+        # Smaller bounds change draw counts, face culling and depth overdraw.
+        assert a["image"][0] == b["image"][0]
+        continue
+    assert a["image"] == b["image"]
+    assert a["coverage"] == b["coverage"] and a["streamed"] == b["streamed"]
     # Fades can reduce the original scene list below eight. Every full
     # program sees one common list in the control view.
     active, = (i for i, n in enumerate(a["draws"]) if n)
     assert not any(b["draws"][active + 1:])
 assert any(sum(f["passing"][:-1]) for f in on)
+if banks:
+    out = {}
+    for lo, hi in [(0, END - START)] + [(s, s + 5) for s in (120, 170, 215, 225, 255)]:
+        row = out[f"{lo}-{hi}"] = {}
+        for label, frames in (("whole", off[lo:hi]), ("split", on[lo:hi])):
+            stats = row[label] = summary(frames)
+            # A proxy for fixture list work, independent of the changing
+            # number of draws routed to the simpler program.
+            hist = stats["static_samples_by_fixture_count"]
+            stats["candidate_lights_per_view"] = round(
+                sum(i * n for i, n in enumerate(hist)) / len(frames)
+            )
+            stats["draws_per_view"] = round(mean(int(f["image"][1]) for f in frames), 2)
+        print(lo, [s["candidate_lights_per_view"] for s in row.values()])
+    (OUT / "bank-counts.json").write_text(json.dumps(out, indent=2) + "\n")
+    sys.exit(0)
 if sys.argv[2:] == ["--toggle"]:
     mixed = capture(work / "toggle-live.log", None)
     for offset, frame in enumerate(mixed):

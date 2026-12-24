@@ -9,7 +9,11 @@ mkdir -p "$out/level"
 cp -a "$input/level/." "$out/level/"
 setting="Skip unreachable lights"
 flags=()
-if [[ ${FIXTURES:-0} == 1 ]]; then
+if [[ ${BANKS:-0} == 1 ]]; then
+  setting="Split riverbanks"
+  export BANKS=1
+  set -- "$1" "$2" "$3" "${4:-$dir/bank-images.json}"
+elif [[ ${FIXTURES:-0} == 1 ]]; then
   setting="Filter lights per draw"
   export FIXTURES=1
   set -- "$1" "$2" "$3" "${4:-$dir/fixture-images.json}"
@@ -36,11 +40,11 @@ export LIBGL_ALWAYS_SOFTWARE=1 LP_NUM_THREADS=2 WF_REST_PORT=0
 export WF_WALL_CLOCK=2026-12-22T22:05:10@0
 for mode in 0 1; do
   libs="$out/probe.so"
-  if [[ ${FIXTURES:-0} == 1 || ( ${COVERAGE:-0} == 1 && $mode == 1 ) ]]; then
+  if [[ ${BANKS:-0} == 1 || ${FIXTURES:-0} == 1 || ( ${COVERAGE:-0} == 1 && $mode == 1 ) ]]; then
     cc -shared -fPIC -O2 "$dir/coverage.c" -o "$out/coverage.so" -ldl -lGL
     libs="$out/coverage.so:$libs"
   fi
-  LD_PRELOAD="$libs" "$engine" "-L$out/faery_garden-standalone.iff" \
+  LD_PRELOAD="$libs${LD_PRELOAD:+:$LD_PRELOAD}" "$engine" "-L$out/faery_garden-standalone.iff" \
     -width=1920 -height=1080 -rate20 --static-mesh-bake-budget=0 \
     --vram-width=4096 --vram-height=2048 --vram-slot-width=2048 --vram-slot-height=1024 \
     --vram-perm-width=2048 --vram-perm-height=2048 --scene-size=800x450 \

@@ -220,6 +220,8 @@ def summarize_windows(windows):
 
 # Replacement builds and repeat runs share the original scoring rules.
 SHADERS = {
+    "banks-off": ("banks", "off"),
+    "banks-on": ("banks", "on"),
     "fixtures-off": ("fixtures", "off"),
     "fixtures-on": ("fixtures", "on"),
     "fixtures-back-on": ("fixtures", "on"),
@@ -308,7 +310,7 @@ def analyze(
     specialized_trial = False
     if replay in SHADERS:
         links = re.findall(r"lighting: interpolated variant=(\d+) linked=(\d+)", log)
-        specialized_trial = visibility == "on" or name in ("fixtures", "fixtures-render")
+        specialized_trial = visibility == "on" or name in ("fixtures", "fixtures-render", "banks")
         expected = {(str(i), "1") for i in range(6, 10)} if specialized_trial else set()
         # Newer builds print successful links only under --pacing-profile.
         # The lap markers still verify the live setting under comparison.
@@ -329,6 +331,8 @@ def analyze(
     if replay:
         name = "repeat-" + replay
     markers = check_camera(log, night, variant)
+    if replay in ("banks-off", "banks-on"):
+        assert all(log[pos:].split("\n", 1)[0].split()[-1] == "1" for pos, *_ in markers)
     frames = [
         (m.start(), *[list(map(int, q.split(","))) for q in m.groups()])
         for m in re.finditer(r"frame-pacing: wall-ns=([0-9,]+) cpu-ns=([0-9,]+)", log)

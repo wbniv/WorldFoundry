@@ -13,6 +13,7 @@ parser.add_argument("work", type=Path)
 parser.add_argument("apk", type=Path)
 parser.add_argument("--night", action="store_true")
 trial = parser.add_mutually_exclusive_group()
+trial.add_argument("--banks", action="store_true", help="compare whole and split banks with filtering on")
 trial.add_argument("--fixtures", action="store_true", help="compare per-draw fixture lists on a night lap")
 trial.add_argument("--interpolated", action="store_true", help="compare specialized vertex lighting on a night lap")
 trial.add_argument("--materials", action="store_true")
@@ -44,6 +45,8 @@ s = lev.read_text()
 setting = "Glass wings" if args.wings else "Skip unreachable lights"
 if args.interpolated:
     setting = "Specialize vertex lighting"
+if args.banks:
+    setting = "Split riverbanks"
 if args.fixtures:
     setting = "Filter lights per draw"
 if args.materials:
@@ -99,7 +102,8 @@ if args.materials:
     replace("1 sys 10 0 sys then ;", "1 sys 686 mc@ 1 sys 10 0 sys then ;")
 if args.wings:
     replace("1 sys 10 0 sys then ;", "1 sys 686 mc@ 1 sys 10 0 sys then ;")
-if args.visibility or args.interpolated or args.fixtures:
+paired_lighting = args.visibility or args.interpolated or args.fixtures or args.banks
+if paired_lighting:
     import json
 
     assert night
@@ -127,7 +131,7 @@ names = (
     ("fg_off", "fg_on", "fg_demo")
     if args.wings
     else ("fg_off", "fg_on")
-    if args.visibility or args.interpolated or args.fixtures
+    if paired_lighting
     else ("fg_lap",)
 )
 # Reproduce the earlier controls even after the shipped default changes.
@@ -135,11 +139,17 @@ light_off = "\"Skip unreachable lights\" } { 'DATA' 0l } { 'STR' \"0\" }"
 light_on = light_off.replace("0l", "1l").replace('"0"', '"1"')
 # Keep historical trials on the general shader. The shader pair starts disabled.
 specialized = light_on.replace("Skip unreachable lights", "Specialize vertex lighting")
-if args.fixtures:
+if args.banks:
+    replace(light_off.replace("Skip unreachable lights", "Filter lights per draw"),
+            light_on.replace("Skip unreachable lights", "Filter lights per draw"))
+    filter_index = next(f["index"] for f in catalog["fields"] if f["key"] == "Filter lights per draw")
+    replace("drop -1 then 1 sys 10 0 sys then ;",
+            f"drop -1 then 1 sys {actor} {filter_index} property@ if else drop -1 then 1 sys 10 0 sys then ;")
+if args.fixtures or args.banks:
     assert specialized in s
 else:
     replace(specialized, light_off.replace("Skip unreachable lights", "Specialize vertex lighting"))
-if args.skip or args.interpolated or args.fixtures:
+if args.skip or args.interpolated or args.fixtures or args.banks:
     assert light_on in s
 elif (args.wings or args.visibility) and light_on in s:
     replace(light_on, light_off)
@@ -206,7 +216,7 @@ profiles = (
     ("frame",)
     if args.materials
     else ("pacing",)
-    if args.visibility or args.interpolated or args.fixtures or args.wings
+    if paired_lighting or args.wings
     else ("pacing", "render")
 )
 for profile in profiles:

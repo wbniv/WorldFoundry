@@ -59,6 +59,7 @@ class Mesh:
 class Scene:
     sites: dict = field(default_factory=lambda: {"Spray": []})
     poses: dict = field(default_factory=dict)
+    bank_faces: dict = field(default_factory=dict)  # section -> original Garden face IDs
     models: dict = field(
         default_factory=dict
     )  # name -> (Mesh, origin, visibility mailbox)
@@ -447,12 +448,45 @@ def foliage(m, x, y, z, h, key="leaf"):
             m.poly([mid, edge, tip], key if v < 0 else "lime")
 
 
+def add_bank_sections(scene, charts):
+    """Export the alternate layout only after checking the original lightmap."""
+    bed, origin, _ = scene.models["Garden"]
+    parts = {}
+    for name, faces in scene.bank_faces.items():
+        mesh = Mesh()
+        indices = {}
+        layer = {}
+        for i in faces:
+            for j in bed.faces[i]:
+                if j not in indices:
+                    indices[j] = len(mesh.vertices)
+                    mesh.vertices.append(bed.vertices[j])
+                    mesh.uvs.append(bed.uvs[j])
+            if i in charts["Garden"]:
+                layer[len(mesh.faces)] = charts["Garden"][i]
+            mesh.faces.append(tuple(indices[j] for j in bed.faces[i]))
+            mesh.colors.append(bed.colors[i])
+        # Recentring each mesh would round common edges differently.
+        parts[name] = (mesh, origin, L.SPLIT_BANKS)
+        charts[name] = layer
+    # Keep the water and banks ahead of the hills in both layouts.
+    scene.models = {"Garden": scene.models["Garden"], **parts, **scene.models}
+
+
 def bank(s, rng):
     # The pond narrows to the stream under the bridge.
     bed = Mesh()
+    # Record face IDs as the original triangles are emitted. Keep the canonical
+    # Garden model intact for baking and the default layout.
+    def section(name, points, key):
+        first = bed.triangles()
+        bed.poly(points, key)
+        s.bank_faces.setdefault(name, []).extend(range(first, bed.triangles()))
+
     rows = L.STREAM
     for (y, a, b), (v, c, d) in zip(rows, rows[1:]):
-        bed.poly([(a, y, 0), (b, y, 0), (d, v, 0), (c, v, 0)], "pond")
+        reach = "South" if y < -5 else "Middle" if y < 14 else "North"
+        section("RiverSurface", [(a, y, 0), (b, y, 0), (d, v, 0), (c, v, 0)], "pond")
         for side, u, w in [(-1, a, c), (1, b, d)]:
             face = [
                 (u, y, 0),
@@ -460,7 +494,8 @@ def bank(s, rng):
                 (w + side * 0.65, v, 0.45),
                 (w, v, 0),
             ]
-            bed.poly(face if side > 0 else face[::-1], "moss")
+            name = "Bank" + ("West" if side < 0 else "East") + reach
+            section(name + "Inner", face if side > 0 else face[::-1], "moss")
             for j in range(10):
                 width = 0.65 + j * 10
                 pts = [
@@ -469,8 +504,8 @@ def bank(s, rng):
                     (w + side * (width + 10), v, 0.45),
                     (w + side * width, v, 0.45),
                 ]
-                bed.poly(pts if side > 0 else pts[::-1], "moss")
-    s.add("Garden", bed)
+                section(name + ("Inner" if j < 2 else "Outer"), pts if side > 0 else pts[::-1], "moss")
+    s.add("Garden", bed, L.WHOLE_BANKS)
     for k in range(6):
         m = Mesh()
         for j in range(14):

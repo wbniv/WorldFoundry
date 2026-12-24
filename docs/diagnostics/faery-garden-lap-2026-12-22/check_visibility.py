@@ -40,12 +40,16 @@ work = Path(sys.argv[1])
 camera, off = capture(work, 0)
 repeat, on = capture(work, 1)
 assert camera == repeat
-if os.environ.get("FIXTURES") == "1":
+banks = os.environ.get("BANKS") == "1"
+if banks:
+    assert any(v["skip_draws"] for v in off)
+elif os.environ.get("FIXTURES") == "1":
     assert off == on, "fixture selection changed RGB, geometry or shader routing"
 else:
     assert not any(v["skip_draws"] for v in off)
 assert any(v["skip_draws"] for v in on)
-assert all(a["indices"] == b["indices"] for a, b in zip(off, on, strict=True))
+if not banks:
+    assert all(a["indices"] == b["indices"] for a, b in zip(off, on, strict=True))
 out = dict(
     seconds=len(on),
     scene=[800, 450],
@@ -72,3 +76,7 @@ for label, frames in (("off", off), ("on", on)):
     json.dumps(out, indent=1) + "\n"
 )
 print("Changed views", len(out["changed_seconds"]))
+if banks:
+    expected = json.loads((OUT / "fixture-images.json").read_text())["on"]["digest"]
+    assert out["off"]["digest"] == expected, "bank control differs from original night lap"
+    assert not out["changed_seconds"], out["changed_seconds"]

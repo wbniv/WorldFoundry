@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="429" viewBox="0 0 960 429" role="img" aria-label="Garden stream and proposed bank sections seen from above">
+<rect width="960" height="429" rx="14" fill="#f4f7f5"/>
+<g font-family="sans-serif" fill="#163933">
+<text x="26" y="32" font-size="21" font-weight="bold">Twelve sections · one continuous stream</text>
+<text x="936" y="31" text-anchor="end" font-size="15">Plan view · axes scaled independently</text>
+<polygon fill="#83c5d5" points="428.4,357.4 435.6,281.8 446.4,267.1 457.2,254.5 468.0,241.9 471.6,225.1 475.2,214.6 475.2,176.8 475.2,55.0 496.8,55.0 496.8,176.8 496.8,214.6 500.4,225.1 504.0,241.9 507.6,254.5 511.2,267.1 518.4,281.8 525.6,357.4" stroke="white" stroke-width="2"/>
+<polygon fill="#a6d5a5" points="428.4,357.4 435.6,281.8 446.4,267.1 457.2,254.5 382.9,254.5 372.1,267.1 361.3,281.8 354.1,357.4" stroke="white" stroke-width="2"/>
+<polygon fill="#d5e5bf" points="354.1,357.4 361.3,281.8 372.1,267.1 382.9,254.5 94.9,254.5 84.1,267.1 73.3,281.8 66.1,357.4" stroke="white" stroke-width="2"/>
+<polygon fill="#a6d5a5" points="525.6,357.4 518.4,281.8 511.2,267.1 507.6,254.5 581.9,254.5 585.5,267.1 592.7,281.8 599.9,357.4" stroke="white" stroke-width="2"/>
+<polygon fill="#d5e5bf" points="599.9,357.4 592.7,281.8 585.5,267.1 581.9,254.5 869.9,254.5 873.5,267.1 880.7,281.8 887.9,357.4" stroke="white" stroke-width="2"/>
+<polygon fill="#a6d5a5" points="457.2,254.5 468.0,241.9 471.6,225.1 475.2,214.6 400.9,214.6 397.3,225.1 393.7,241.9 382.9,254.5" stroke="white" stroke-width="2"/>
+<polygon fill="#d5e5bf" points="382.9,254.5 393.7,241.9 397.3,225.1 400.9,214.6 112.9,214.6 109.3,225.1 105.7,241.9 94.9,254.5" stroke="white" stroke-width="2"/>
+<polygon fill="#a6d5a5" points="507.6,254.5 504.0,241.9 500.4,225.1 496.8,214.6 571.1,214.6 574.7,225.1 578.3,241.9 581.9,254.5" stroke="white" stroke-width="2"/>
+<polygon fill="#d5e5bf" points="581.9,254.5 578.3,241.9 574.7,225.1 571.1,214.6 859.1,214.6 862.7,225.1 866.3,241.9 869.9,254.5" stroke="white" stroke-width="2"/>
+<polygon fill="#a6d5a5" points="475.2,214.6 475.2,176.8 475.2,55.0 400.9,55.0 400.9,176.8 400.9,214.6" stroke="white" stroke-width="2"/>
+<polygon fill="#d5e5bf" points="400.9,214.6 400.9,176.8 400.9,55.0 112.9,55.0 112.9,176.8 112.9,214.6" stroke="white" stroke-width="2"/>
+<polygon fill="#a6d5a5" points="496.8,214.6 496.8,176.8 496.8,55.0 571.1,55.0 571.1,176.8 571.1,214.6" stroke="white" stroke-width="2"/>
+<polygon fill="#d5e5bf" points="571.1,214.6 571.1,176.8 571.1,55.0 859.1,55.0 859.1,176.8 859.1,214.6" stroke="white" stroke-width="2"/>
+<text x="225" y="118" font-size="15" text-anchor="middle">West · outer bank</text>
+<text x="733" y="118" font-size="15" text-anchor="middle">East · outer bank</text>
+<text x="438" y="119" font-size="15" text-anchor="middle">Inner</text>
+<text x="534" y="119" font-size="15" text-anchor="middle">Inner</text>
+<text x="223" y="237" font-size="15" text-anchor="middle">Middle reach</text>
+<text x="733" y="237" font-size="15" text-anchor="middle">Middle reach</text>
+<text x="223" y="307" font-size="15" text-anchor="middle">South reach</text>
+<text x="733" y="307" font-size="15" text-anchor="middle">South reach</text>
+<text x="74" y="218.6" font-size="13" text-anchor="end">14 m</text>
+<text x="74" y="258.5" font-size="13" text-anchor="end">-5 m</text>
+<text x="477" y="387" text-anchor="middle" font-weight="bold" font-size="16">Stream</text>
+<path d="M477 368v-54" stroke="#163933"/>
+<text x="480" y="412" text-anchor="middle" font-size="14">Each inner bank includes the slope and the first two ground strips. All sections share the original origin.</text>
+</g></svg>

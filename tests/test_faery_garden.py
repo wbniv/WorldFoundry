@@ -42,9 +42,10 @@ def check_director(tmp_path, monkeypatch):
         setting = settings[key]
         assert setting["group"] == "Rendering" and setting["type"] == "boolean"
         assert setting["value"] == "true" and not setting["readonly"]
-    filtering = settings["Filter lights per draw"]
-    assert filtering["group"] == "Rendering" and filtering["type"] == "boolean"
-    assert filtering["value"] == "false" and not filtering["readonly"]
+    for key in ("Filter lights per draw", "Split riverbanks"):
+        setting = settings[key]
+        assert setting["group"] == "Rendering" and setting["type"] == "boolean"
+        assert setting["value"] == "false" and not setting["readonly"]
     assert settings["Residents"]["maximum"] == settings["Residents"]["value"] == "5"
     for prefix in ("Faery", "Tool"):
         assert {
@@ -152,6 +153,12 @@ def check_director(tmp_path, monkeypatch):
         fixtures = [layout.porch_position(i) for i in range(16)]
         for i, pos in enumerate(fixtures):
             move_porch(i, pos)
+
+        for split in (0, 1, 0):
+            set_field("Split riverbanks", split)
+            sample(22, 8, 6)
+            assert cell(layout.SPLIT_BANKS) == split
+            assert cell(layout.WHOLE_BANKS) == 1 - split
 
         for hour, minute, second in [
             (9, 59, 59),
@@ -528,3 +535,32 @@ def test_garden_uv2_atlas():
         garden.models["Bridge"][0].vertices[0] = (999, 999, 999)
         with pytest.raises(ValueError, match="Stale garden bake"):
             lightmaps.verified(garden)
+
+
+def test_split_riverbanks_preserve_baked_triangles():
+    with patch.dict(sys.modules), patch.object(sys, "path", list(sys.path)):
+        scene, lightmaps, materials = level_modules.load(
+            "faery_garden", "scene", "lightmaps", "materials"
+        )
+        sys.modules["materials"] = materials
+        garden = scene.build()
+        atlas = lightmaps.verified(garden)
+        original, origin, cell = garden.models["Garden"]
+        assert cell == scene.L.WHOLE_BANKS
+        scene.add_bank_sections(garden, atlas)
+        assert len(garden.bank_faces) == 13
+        assert len(garden.bank_faces["RiverSurface"]) == 16
+        seen = []
+        for name, source in garden.bank_faces.items():
+            mesh, position, cell = garden.models[name]
+            assert position == origin and cell == scene.L.SPLIT_BANKS
+            assert len(mesh.faces) == len(source) > 0
+            for i, j in enumerate(source):
+                seen.append(j)
+                key = "pond" if name == "RiverSurface" else "moss"
+                assert mesh.colors[i] == original.colors[j] == key
+                assert atlas[name].get(i) == atlas["Garden"].get(j)
+                for a, b in zip(mesh.faces[i], original.faces[j], strict=True):
+                    assert mesh.vertices[a] == original.vertices[b]
+                    assert mesh.uvs[a] == original.uvs[b]
+        assert sorted(seen) == list(range(len(original.faces)))

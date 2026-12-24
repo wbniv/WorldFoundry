@@ -188,6 +188,7 @@ def script(ix, fields, sites=None):
         f"{setting('Daily activities')} {put('jobs')}",
         f"{setting('Fireflies')} {get('f')} .6 < if 1 else 0 then * {L.FIREFLIES} mc!",
         f"{setting('Water')} {L.WATER} mc!",
+        f"{setting('Split riverbanks', 0)} dup {L.SPLIT_BANKS} mc! 1 swap - {L.WHOLE_BANKS} mc!",
         f"{setting('Foliage')} {L.FOLIAGE} mc!",
     ]
     wick = ix["WickLight"]

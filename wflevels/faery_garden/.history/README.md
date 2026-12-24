@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/01ede6d44) | Filter secondary lights per static draw and validate both orders on cast1 |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/61fb4c303) | Specialize interpolated GL lighting for Færy Garden |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/932c9f868) | Enable unreachable-light skipping in Færy Garden and document cast1 night laps |
 | [2026-12-23](https://github.com/wbniv/WorldFoundry/commit/fb38df6c6) | Give Færy Garden residents mipmapped costumes and translucent wings |
@@ -13,6 +14,10 @@
 | [2026-12-21](https://github.com/wbniv/WorldFoundry/commit/98be1e04f) | Expand Færy Garden with Cottage Walk, live planting and a floral clock |
 
 <!--history-meta v1
+01ede6d44	author	Will Norris
+01ede6d44	added	36
+01ede6d44	deleted	3
+01ede6d44	files	1
 61fb4c303	author	Will Norris
 61fb4c303	added	6
 61fb4c303	deleted	1

@@ -2,7 +2,9 @@
 
 22–24 December 2026 · Chromecast HD · 800 × 450 scene · 1920 × 1080 output
 
-**Latest night laps.** The [per-draw light filter](../plans/2026-12-24-faery-garden-light-filter-validation.html) improved the full lap in both orders, by **1.57 and 0.85 FPS**. At 255 seconds it added about three FPS each time. At 170 seconds all four laps ran at 20 FPS. The slowest 15 seconds stayed at **19.93 FPS**. Filtering therefore remains off by default. See the [lighting controls](../howto/lighting.md#choose-which-lights-a-draw-needs).
+**Riverbank test.** The [split layout](../plans/2026-12-24-faery-garden-riverbanks.html) averaged **24.07 FPS** against **24.04 FPS** with whole banks. Both reached a low of 19.8 FPS over five seconds. GPU cost fell at 170 seconds, but longer presentation gaps became more frequent. The split stays off.
+
+**Per-draw lighting.** The [per-draw light filter](../plans/2026-12-24-faery-garden-light-filter-validation.html) improved the full lap in both orders, by **1.57 and 0.85 FPS**. At 255 seconds it added about three FPS each time. At 170 seconds all four laps ran at 20 FPS. The slowest 15 seconds stayed at **19.93 FPS**. Filtering therefore remains off by default. See the [lighting controls](../howto/lighting.md#choose-which-lights-a-draw-needs).
 
 **24 December update.** The [dedicated interpolated-lighting shader](../diagnostics/faery-garden-lap-2026-12-22/interpolated.svg) brought the second bench bottleneck from **15.0 to 20.0 FPS** on cast1. The slowest five seconds anywhere on the route improved from 15.0 to **19.8 FPS**, and the full lap rose from 21.81 to **22.78 FPS**. Færy Garden now enables **Rendering → Specialize vertex lighting** by default.
 
@@ -557,7 +559,7 @@ The **moss-covered banks** are the largest single contributor in every matched w
 
 Both percentages use all passing samples from static draws using the local-light program in that window. Overlapping surfaces count separately. At 215 seconds, most of the banks' coverage used five fixtures. The [per-mesh counts](../diagnostics/faery-garden-lap-2026-12-22/fixture-receivers.json) also identify the hills, water, sky and oak. The 25 desktop replay views reproduced their reference images and sample counts. A long list measures potential work. Early shader exits can still avoid individual calculations.
 
-**Next experiment.** Compare smaller sections of the banks with the original mesh behind a live level setting. Keep positions, borders, UVs and water unchanged. Require lower GPU cost at 170 seconds and check for extra CPU work at 225 and 255 seconds. No terrain changes were made in this test.
+The [riverbank experiment](../plans/2026-12-24-faery-garden-riverbanks.html) below tests whether shorter lists improve the moving route.
 
 ### What changed in motion?
 
@@ -570,6 +572,34 @@ The TV recorder captured only **4.76–5.07 frames per second**. Matching the ca
 ### Deployment check
 
 Job J‑c9ce4e609b28 verified the [release APK](../diagnostics/faery-garden-lap-2026-12-22/builds.json) on cast1, launched Færy Garden in the ordinary 25-level menu package, and recorded moving textured fairies with an 800 × 450 scene on a 1920 × 1080 surface. The check used normal game time. Another Clocks profile started later on the shared device. This record verifies deployment at the time of the job.
+
+## Riverbanks · 24 December
+
+**Cast1 ran the full lap at 24.04 FPS with whole banks and 24.07 FPS with split banks.** The slowest five seconds stayed at **19.8 FPS** and the slowest 15 at **20.0 FPS**. The split delivered eight extra frames over 292 seconds, with more long gaps. Keep **Split riverbanks** off.
+
+![Rolling five-second FPS, whole-frame GPU and main-thread CPU over a moving night lap with whole and split banks](../diagnostics/faery-garden-lap-2026-12-22/banks.svg)
+
+[Whole, J‑b641a63c7b88](../diagnostics/faery-garden-lap-2026-12-22/repeat-banks-off.json) ran first. [Split, J‑619ac0a7ae0e](../diagnostics/faery-garden-lap-2026-12-22/repeat-banks-on.json) reused the same installed APK. Both used per-draw filtering at 800 × 450 with 1080p output. The scorer verified the build, camera path, bench cuts and live settings. The ordinary level keeps both experimental switches off.
+
+| Moving interval | FPS, whole → split | GPU, whole → split | Main thread, whole → split | Draws per frame, whole → split |
+|---|---:|---:|---:|---:|
+| Full lap | 24.04 → 24.07 | 2,176 → 2,110 | 2,287 → 2,320 | 109.7 → 116.7 |
+| 120–125 s | 20.0 → 20.2 | 2,593 → 2,507 | 2,256 → 2,281 | 108.0 → 114.4 |
+| **170–175 s** | **19.8 → 20.2** | **2,461 → 2,324** | 2,021 → 2,031 | 70.1 → 76.3 |
+| 215–220 s | 20.0 → 20.0 | 3,089 → 2,971 | 2,309 → 2,316 | 100.2 → 106.8 |
+| 225–230 s | 22.4 → 22.4 | 2,232 → 2,151 | 2,797 → 2,814 | 149.7 → 158.1 |
+| 255–260 s | 22.8 → 23.0 | 2,309 → 2,255 | 2,437 → 2,448 | 124.8 → 132.0 |
+
+CPU and GPU costs are normalized scanline equivalents at 60 Hz and 1,125 scanlines per refresh, independent of physical scanout. Each processor has 2,250 scanlines at 30 FPS. FPS and CPU use the indicated route windows. GPU and draw counts use the nearest complete engine windows. The full GPU means cover 6,768 and 6,781 samples with no disjoint queries.
+
+- **At 170 seconds** GPU cost fell 5.6%, still 74 scanlines over budget. The five one-second counts went from 20, 20, 19, 20, 20 to 20, 20, 20, 20, 21. The main thread spent 714 → 582 scanlines off CPU in the display swap.
+- **At 225 seconds** all 111 measured main-thread frames exceeded budget in both runs. At 255 seconds the count went from 111 of 113 to 114 of 114. Across the lap, mean scene CPU rose by 41 scanlines while director work stayed near 414.
+- **The worst stretch moved.** At 168–173 seconds the whole layout's 19.8 FPS became 20.0. At 90–95 seconds the split dropped from 20.0 to 19.8. Both ran at 20.0 FPS over 121–136 seconds.
+- **Presentation gaps of four refreshes or more rose from 584 to 724.** The longest lasted 6,757 scanlines in each run, at 226.4 and 116.7 seconds respectively. The 99th percentile was 5,631 scanlines in both. Peak main-thread cost rose from 3,481 scanlines at 83.5 seconds to 3,651 at 4.8 seconds.
+
+Only one pair ran, whole first. The small FPS differences could be run variation. Before testing a default change, try six sections by keeping the three lengths on each side and dropping the inner/outer division. Check whether fewer submissions preserve the GPU savings. Repeat in reverse order if the moving minima improve.
+
+The [split mesh](../plans/2026-12-24-faery-garden-riverbanks.html) keeps the water continuous and divides each bank into six sections. All [292 desktop views](../diagnostics/faery-garden-lap-2026-12-22/bank-images.json) matched the original route pixel for pixel. At 170 seconds the [identified bank draws](../diagnostics/faery-garden-lap-2026-12-22/bank-receivers.json) averaged 3.30 candidate lights per passing sample, down from six. Across the whole scene the [sample-weighted light count](../diagnostics/faery-garden-lap-2026-12-22/bank-counts.json) fell 17.8% in that shot and 22.2% over the lap.
 
 ## Night measurement record
 

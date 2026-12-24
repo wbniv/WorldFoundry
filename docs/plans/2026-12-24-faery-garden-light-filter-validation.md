@@ -120,7 +120,7 @@ The **moss-covered banks** are the largest single contributor in every matched w
 
 Both percentages use all passing samples from static draws using the local-light program in that window. Overlapping surfaces count separately. At 215 seconds, most of the banks' coverage used five fixtures. The [per-mesh counts](../diagnostics/faery-garden-lap-2026-12-22/fixture-receivers.json) also identify the hills, water, sky and oak. The 25 desktop replay views reproduced their reference images and sample counts. A long list measures potential work. Early shader exits can still avoid individual calculations.
 
-**Next experiment.** Compare smaller sections of the banks with the original mesh behind a live level setting. Keep positions, borders, UVs and water unchanged. Require lower GPU cost at 170 seconds and check for extra CPU work at 225 and 255 seconds. No terrain changes were made in this test.
+**Follow-up.** The [riverbank comparison](2026-12-24-faery-garden-riverbanks.html) tests twelve smaller sections with the same baked charts. Both entries use the light filter.
 
 ## What changed in motion?
 

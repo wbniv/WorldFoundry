@@ -250,6 +250,32 @@ python3 "$D/receivers.py" "$WORK/images" "$WORK/receivers"
 
 [The trace](coverage.c) reads twelve indexed local positions on static draws with four or more fixtures and passing samples. [The matcher](receivers.py) compares these positions at GL float precision with each exported model. A unique match identifies the model. The three sky variants share geometry, so they count together. The Garden model has separate water and bank draws. The water vertices lie at zero height. Ambiguous batches remain unresolved. The trace includes five settling frames before each jump and checks coverage, fixture histograms and image digests against the uninterrupted replay at all 25 scored positions. Use [these counts](fixture-receivers.json) only for locating candidate surfaces. Readbacks stall the desktop GPU.
 
+### Split riverbanks
+
+[Plan and measurements](../../plans/2026-12-24-faery-garden-riverbanks.md) · [Frame rates](banks.svg) · [RGB checks](bank-images.json) · [Draw and sample counts](bank-counts.json) · [Section trace](bank-receivers.json)
+
+Build Færy Garden and a profiling-enabled Clocks APK from the same settings schema. The recorded pair used cast1's ARMv7 library. The two diagnostic entries enable per-draw filtering, the interpolated shader and unreachable-light rejection. They differ only in **Split riverbanks**. Each night marker ends with the hour, number of lit cottages, bank switch and filter switch.
+
+```sh
+D=docs/diagnostics/faery-garden-lap-2026-12-22
+python3 "$D/prepare.py" "$WORK/pair" "$BASE" --night --banks
+BANKS=1 bash "$D/check_visibility.sh" "$WORK/pair" engine/wf_game "$WORK/images"
+python3 "$D/check_fixtures.py" "$WORK/images" --banks
+BANKS=1 bash "$D/receivers.sh" "$WORK/images" engine/wf_game "$WORK/receivers"
+BANKS=1 python3 "$D/receivers.py" "$WORK/images" "$WORK/receivers"
+```
+
+The desktop control must match the earlier filtered route. Smaller sections can change the number of submitted indices and the amount of overdraw. Compare RGB independently. For each view, multiply passing static samples by the actual light count of their draw and sum across draws. This estimates candidate lights considered. Shader branches, early depth rejection and the cost of extra submissions require separate measurements. The section trace includes all list lengths and excludes the hidden original Garden from vertex matching. Ambiguous draws stay unresolved.
+
+For a new test use the [same profile loop](#skip-unreachable-lights) with `$WORK/pair/pacing.apk` and update the **banks** entry in [builds.json](builds.json) with the frozen hashes. The recorded pair ran whole first, then split. To reproduce the chart from coordinator evidence, run
+
+```sh
+task chromecast:evidence JOB=J-b641a63c7b88 OUT="$WORK/banks-off/run-pacing"
+task chromecast:evidence JOB=J-619ac0a7ae0e OUT="$WORK/banks-on/run-pacing"
+python3 "$D/analyze.py" "$WORK" --repeat banks-off banks-on
+python3 "$D/chart.py"
+```
+
 ### Review motion separately from timing
 
 Both coordinator recordings used the same pacing APK and explicit entries as the four laps. They used a 120-second warm-up, 208-second recording and a hidden panel. [The comparison](fixture-motion.mp4) places off on the left and on on the right. [Source and excerpt metadata](fixture-motion.json) preserve the recording rates, hashes, alignment and offsets. These recordings have much lower frame rates than normal playback.
