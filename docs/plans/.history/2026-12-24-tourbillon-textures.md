@@ -1,9 +1,15 @@
 | Date | Change |
 |------|--------|
+| [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/5c881688d) | Take a third clock into the tourbillon test pack |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/7885897e8) | Document painted textures, nested rotations and test packs |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/c1e464c38) | Paint the Triple-axis Tourbillon after its concept picture |
 
 <!--history-meta v1
+5c881688d	author	Will Norris
+5c881688d	added	1
+5c881688d	deleted	1
+5c881688d	files	1
+5c881688d	body	The task adds the clock at THIRD_REF (default tourbillon-textures-codex) as\ntriple_axis_tourbillon_codex when that branch exists.\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqMwFQ6ccdpbpsRCBAH
 7885897e8	author	Will Norris
 7885897e8	added	9
 7885897e8	deleted	1

@@ -1,6 +1,6 @@
 # Painted textures for the Triple-axis Tourbillon
 
-**Status:** built 2026‑12‑24 on branch `tourbillon-textures` (worktree `.worktrees/tourbillon-textures`), checked in the desktop engine; not merged, not on any device. · **Asked:** "put texture maps on the device, replicating as closely as possible the concept artwork"
+**Status:** built 2026‑12‑24 on branch `tourbillon-textures` (worktree `.worktrees/tourbillon-textures`), checked in the desktop engine and measured on cast1; in a test pack on cast1, cast2 and the Pixel; not merged. · **Asked:** "put texture maps on the device, replicating as closely as possible the concept artwork"
 
 ## What changed
 
@@ -119,22 +119,36 @@ Slots, holes and the gaps between spokes are **holes in the texture** (alpha 0, 
 
 5. cast1, three launches: frame rate against 17.9 to 18.3 fps before.
 
-    Pending: not installed anywhere yet.
+    ```console
+    $ task chromecast:profile DEVICE=chromecast-test-01 APP=clocks APK=clocks-tourbillon-test-3d90d39b.apk   (LEVEL alternated)
+    J-002906c1eaed textured    fps 37.84  p50 33.4 ms
+    J-c16f041a921e untextured  fps 18.12  p50 50.1 ms
+    J-bd12d52d11e8 textured    fps 36.54  p50 33.4 ms
+    J-281a0a92cf8c untextured  fps 18.00  p50 50.1 ms
+    J-a1c5467d63bc textured    fps 46.88  p50 16.7 ms
+    J-25ef9b8f026b untextured  fps 18.24  p50 50.1 ms
+    $ task chromecast:profile DEVICE=chromecast-test-01 APP=clocks APK=clocks-tourbillon-test-8d328f6e.apk   (LEVEL triple_axis_tourbillon_codex)
+    J-ef55c5527161 codex       fps 32.66  p50 33.4 ms
+    J-68a81e27fa5a codex       fps 43.69  p50 16.7 ms
+    J-ff99282a5128 codex       fps 34.73  p50 33.4 ms
+    ```
+
+    **PASS:** 36.5 to 46.9 fps painted against 18.0 to 18.2 fps untextured, in the same pack with the runs alternated; Codex's set 32.7 to 43.7 fps. The spread between launches is the frame time moving between two and three display frames. Installs verified by hash on cast1, cast2 and the Pixel.
 
 6. On the TV: it looks like the concept picture. That is your call.
 
     Pending: yours.
 
-**Not verified:** any device; the frame rate; the look in motion (cut-out edges can shimmer when small, because cut-out textures have no mipmaps); OpenGL ES.
+**Not verified:** the look in motion (cut-out edges can shimmer when small, because cut-out textures have no mipmaps); OpenGL ES.
 
 ### Checklist
 
 - [x] **Tests.** 6 new, 15 joint tests, 62 other tourbillon and clock tests.
 - [x] **Baseline failures.** None in the tests run.
 - [x] **Generated files.** The tourbillon level files only.
-- [ ] **Real target.** cast1 not run.
+- [x] **Real target.** cast1: nine launches across the three versions.
 - [x] **Evidence.** Output under steps 1 to 4, pictures beside this plan.
-- [x] **Shared state restored.** No device touched.
+- [ ] **Shared state restored.** The test pack stands in for the full WF Clocks pack on cast1, cast2 and the Pixel, and cast1's clock choice is pinned to the tourbillon (it was Random).
 - [x] **Docs.** This plan, two HOWTOs, the level's README and pointers from three guides.
 - [x] **TODO.** `[verify T3]`.
 - [x] **Commits.** On branch `tourbillon-textures` only.
