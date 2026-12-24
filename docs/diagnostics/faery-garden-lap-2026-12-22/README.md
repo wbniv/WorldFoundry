@@ -86,6 +86,27 @@ The scorer checks the selected level, APK identity, resolution, camera, hour, tw
 
 The [desktop check](check_visibility.sh) advances the clock one second per frame with the FPS counter hidden. It hashes each full 1920 × 1080 RGB output before desktop scaling and cross-checks a captured PNG per mode. The GL probe tracks programs compiled with `WF_SKIP_LOCAL` and counts indexed triangle draws and indices using them. [Per-view counts and image comparisons](visibility-images.json) measure coverage by geometry. Pixel coverage and GPU cost can differ.
 
+## Dedicated interpolated lighting on 24 December
+
+Use the same procedure as [Skip unreachable lights](#skip-unreachable-lights) with the commands below replacing its preparation, native build and desktop comparison. Leave light skipping enabled in both entries. The diagnostic level records **Specialize vertex lighting** once per second. Use a desktop engine built from the same sources.
+
+```sh
+python3 "$D/prepare.py" "$WORK/pair" "$BASE" --night --interpolated
+bash "$D/build_visibility.sh" "$WORK"
+INTERPOLATED=1 bash "$D/check_visibility.sh" "$WORK/pair" engine/wf_game "$WORK/images"
+```
+
+Run the profile loop in the order `on off`. For this comparison the desktop trace counts draws linked with `WF_INTERPOLATED` in the existing `skip_draws` and `skip_indices` fields, independently of local lighting. The [image record](interpolated-images.json) contains one sample per route second.
+
+To score the original cast1 evidence, use the following commands. For another APK update the `interpolated` digest in a working copy of [builds.json](builds.json) and substitute the corresponding job IDs.
+
+```sh
+task chromecast:evidence JOB=J-5ae26ee3ab19 OUT="$WORK/shader-on/run-pacing"
+task chromecast:evidence JOB=J-3eadd99075c3 OUT="$WORK/shader-off/run-pacing"
+python3 "$D/analyze.py" "$WORK" --repeat shader-on shader-off
+python3 "$D/chart.py"
+```
+
 ## Replays and wing opacity on 23 December
 
 These jobs target cast1 and replace `org.worldfoundry.game.clocks` temporarily. Use the original APKs for the reverse pair and earlier control. The [build record](builds.json) identifies each frozen APK, its level bundle and its two native libraries. Cast1 uses ARMv7. The diagnostic APKs keep the base ARM64 library, so use them only on cast1.

@@ -27,12 +27,16 @@ def _shader(name, source):
                    if (m := re.match(r'^\s*("(?:[^"\\]|\\.)*")', line)))
 
 
-def variants():
+def variants(style):
     opaque = "#define WF_OPAQUE 1\n"
     textured = opaque + "#define WF_TEX_MODE 1\n"
     ordinary = textured + "#define WF_NO_PALETTE 1\n"
     wash = "#define WF_WATERCOLOR 1\n"
-    return ("", "#define WF_PLANAR 1\n", "#define WF_SCENE 1\n", wash, wash + "#define WF_SCENE 1\n",
+    if not style:
+        for batch in ("", "#define WF_BATCH 1\n"):
+            for skip in ("", "#define WF_SKIP_LOCAL 1\n"):
+                yield "#define WF_SCENE 1\n#define WF_INTERPOLATED 1\n" + batch + skip
+    yield from ("", "#define WF_PLANAR 1\n", "#define WF_SCENE 1\n", wash, wash + "#define WF_SCENE 1\n",
             wash + opaque, wash + textured, wash + ordinary, opaque, textured, ordinary,
             ordinary + "#define WF_IMPASTO 1\n", ordinary + "#define WF_SKYI 1\n")
 
@@ -199,7 +203,7 @@ int main(int argc, char** argv) {
     binary = tmp_path / "compile"
     subprocess.run(["c++", "-std=c++17", str(runner), "-lGL", "-lX11", "-o", str(binary)], check=True, timeout=30)
     for style in (False, True):
-        for defines in variants():
+        for defines in variants(style):
             prefix = "#version 330 core\n" + ("#define WF_STYLE 1\n" if style else "")
             vs, fs = tmp_path / "shader.vert", tmp_path / "shader.frag"
             vs.write_text(prefix + defines + vertex)
@@ -250,7 +254,7 @@ int main(int argc, char** argv) {
     binary = tmp_path / "compile-es"
     subprocess.run(["c++", "-std=c++17", str(runner), "-lEGL", "-lGLESv2", "-o", str(binary)], check=True, timeout=30)
     for style in (False, True):
-        for defines in variants():
+        for defines in variants(style):
             prefix = "#version 300 es\nprecision highp float;\nprecision highp int;\n" + ("#define WF_STYLE 1\n" if style else "")
             vs, fs = tmp_path / "shader.vert", tmp_path / "shader.frag"
             vs.write_text(prefix + defines + vertex)

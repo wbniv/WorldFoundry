@@ -22,6 +22,7 @@ struct MeshSettings {
     bool hasBatchControl = false;
     bool profileCycle = false;
     bool skipUnreachable = false;
+    bool interpolateOnly = false;
     bool compareLightVisibility = false;
 };
 MeshSettings meshSettings();

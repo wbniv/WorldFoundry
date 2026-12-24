@@ -13,6 +13,7 @@ parser.add_argument("work", type=Path)
 parser.add_argument("apk", type=Path)
 parser.add_argument("--night", action="store_true")
 trial = parser.add_mutually_exclusive_group()
+trial.add_argument("--interpolated", action="store_true", help="compare specialized vertex lighting on a night lap")
 trial.add_argument("--materials", action="store_true")
 trial.add_argument(
     "--visibility",
@@ -36,6 +37,9 @@ target = work / "level"
 shutil.copytree(src, target, dirs_exist_ok=True)
 lev = target / "faery_garden.lev"
 s = lev.read_text()
+setting = "Glass wings" if args.wings else "Skip unreachable lights"
+if args.interpolated:
+    setting = "Specialize vertex lighting"
 if args.materials:
     from materials_probe import make_pair
 
@@ -89,7 +93,7 @@ if args.materials:
     replace("1 sys 10 0 sys then ;", "1 sys 686 mc@ 1 sys 10 0 sys then ;")
 if args.wings:
     replace("1 sys 10 0 sys then ;", "1 sys 686 mc@ 1 sys 10 0 sys then ;")
-if args.visibility:
+if args.visibility or args.interpolated:
     import json
 
     assert night
@@ -99,7 +103,7 @@ if args.visibility:
         )
     )
     index = next(
-        f["index"] for f in catalog["fields"] if f["key"] == "Skip unreachable lights"
+        f["index"] for f in catalog["fields"] if f["key"] == setting
     )
     actor = json.loads((target / "actor-map.json").read_text())["indices"][
         "FaerySettings"
@@ -117,13 +121,18 @@ names = (
     ("fg_off", "fg_on", "fg_demo")
     if args.wings
     else ("fg_off", "fg_on")
-    if args.visibility
+    if args.visibility or args.interpolated
     else ("fg_lap",)
 )
 # Reproduce the earlier controls even after the shipped default changes.
 light_off = "\"Skip unreachable lights\" } { 'DATA' 0l } { 'STR' \"0\" }"
 light_on = light_off.replace("0l", "1l").replace('"0"', '"1"')
-if args.skip:
+# Keep historical trials on the general shader. The shader pair starts disabled.
+replace(
+    light_on.replace("Skip unreachable lights", "Specialize vertex lighting"),
+    light_off.replace("Skip unreachable lights", "Specialize vertex lighting"),
+)
+if args.skip or args.interpolated:
     assert light_on in s
 elif (args.wings or args.visibility) and light_on in s:
     replace(light_on, light_off)
@@ -132,7 +141,6 @@ for name in names:
         replace("266 + dup 683 mc!", "16 mc-mod 404 + dup 683 mc!")
         replace("22 mc-hr mc!", "9 mc-hr mc!")
     if name == "fg_on":
-        setting = "Glass wings" if args.wings else "Skip unreachable lights"
         replace(
             light_off.replace("Skip unreachable lights", setting),
             light_on.replace("Skip unreachable lights", setting),
@@ -172,7 +180,7 @@ profiles = (
     ("frame",)
     if args.materials
     else ("pacing",)
-    if args.visibility or args.wings
+    if args.visibility or args.interpolated or args.wings
     else ("pacing", "render")
 )
 for profile in profiles:

@@ -16,7 +16,11 @@ static unsigned shaders, programs;
 void glShaderSource(GLuint id, GLsizei count, const GLchar *const *source, const GLint *length) {
     PFNGLSHADERSOURCEPROC next = dlsym(RTLD_NEXT, "glShaderSource");
     for (int i = 0; i < count; ++i) {
+#ifdef COUNT_INTERPOLATED
+        const char key[] = "#define WF_INTERPOLATED 1";
+#else
         const char key[] = "#define WF_SKIP_LOCAL 1";
+#endif
         size_t size = length && length[i] >= 0 ? (size_t)length[i] : strlen(source[i]);
         if (memmem(source[i], size, key, sizeof(key) - 1)) {
             if (shaders == 16) abort();

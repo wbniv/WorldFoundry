@@ -1794,6 +1794,7 @@ void Level::BeginSceneLighting()
     RBLighting fx = _lightingControls.defaults;
     const auto meshes = wfglobals::meshSettings();
     fx.skipUnreachable = meshes.skipUnreachable;
+    fx.interpolateOnly = meshes.interpolateOnly;
     auto& pacing = wf_profile::pacing();
     if (pacing.active && meshes.compareLightVisibility) {
         fx.skipUnreachable = (_mailboxes.ReadMailbox(EMAILBOX_WALL_SECOND).WholePart() / 15) % 2;

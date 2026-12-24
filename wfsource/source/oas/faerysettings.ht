@@ -68,6 +68,7 @@
     int32 Frustumculling;               /* Minumum: 0 Maximum: 1 Default: 1 */
     int32 Staticbatching;               /* Minumum: 0 Maximum: 1 Default: 1 */
     int32 Skipunreachablelights;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Specializevertexlighting;               /* Minumum: 0 Maximum: 1 Default: 1 */
 	int32 About;               /* Minumum: 0 Maximum: 0 Default: 0 */
 };
 /*============================================================================*/

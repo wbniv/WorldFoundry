@@ -38,7 +38,7 @@ def check_director(tmp_path, monkeypatch):
     )["objects"][0]
     settings = {s["key"]: s for s in owner["settings"]}
     fields = {key: int(setting["id"]) for key, setting in settings.items()}
-    for key in ("Frustum culling", "Static batching", "Skip unreachable lights"):
+    for key in ("Frustum culling", "Static batching", "Skip unreachable lights", "Specialize vertex lighting"):
         setting = settings[key]
         assert setting["group"] == "Rendering" and setting["type"] == "boolean"
         assert setting["value"] == "true" and not setting["readonly"]

@@ -340,3 +340,41 @@ for y, label, suffix in [(237, "Translucent first", ""), (394, "Opaque first", "
 svg.append("""<text x="22" y="550" font-size="14">Bench shots shaded · dashed target at 30 FPS · paired runs follow the same 292-second route</text>
 </g></svg>""")
 (OUT / "repeat.svg").write_text("\n".join(svg) + "\n")
+
+svg = comparison_plot(
+    "Night walk · cast1 · interpolated lighting",
+    "The first panel compares historical libraries. The last two compare shader programs in the same APK with textured fairies.",
+)
+band(
+    78,
+    "Older assets · rolling five-second FPS",
+    ticks,
+    [
+        repeat_series("pre", "Before merge", "#a15309"),
+        repeat_series("cross", "After merge", "#174b79"),
+    ],
+    30,
+)
+shaders = [
+    (read(OUT / f"repeat-shader-{mode}.json"), label, color)
+    for mode, label, color in [
+        ("off", "General", "#a15309"),
+        ("on", "Specialized", "#174b79"),
+    ]
+]
+band(
+    237,
+    "Textured fairies · rolling five-second FPS",
+    ticks,
+    [(label, color, intervals(run)) for run, label, color in shaders],
+    30,
+)
+band(
+    394,
+    "Textured fairies · off CPU in EGL swap · normalized scanlines",
+    [0, 500, 1000, 1500, 2000],
+    [(label, color, samples(run, "thread", "swap_off_cpu")) for run, label, color in shaders],
+)
+svg.append("""<text x="22" y="550" font-size="14">Bench shots shaded · dashed target at 30 FPS · normalized at 60 Hz and 1,125 scanlines per refresh</text>
+</g></svg>""")
+(OUT / "interpolated.svg").write_text("\n".join(svg) + "\n")

@@ -172,10 +172,12 @@ static const char* kVS =
     "        v_paintEye = (u_mv * vec4(a_pos, 1.0)).xyz;\n"
     "        v_paintNormal = N;\n"
     "#endif\n"
+    "#ifndef WF_INTERPOLATED\n"
     "        if (u_lighting == 2) {\n"
     "            vec3 smoothN = transpose(inverse(mat3(u_mv))) * sourceNormal;\n"
     "            v_lit = smoothN * inversesqrt(max(dot(smoothN,smoothN),1e-12));\n"
     "        } else {\n"
+    "#endif\n"
     "        vec3 lit = u_ambient;\n"
     "        if (u_hemisphere.w > 0.0) {\n"
     "            float sky = 0.5 + 0.5 * dot(N, u_hemisphere.xyz);\n"
@@ -186,7 +188,9 @@ static const char* kVS =
     "            lit += u_light_color[i] * max(0.0, dot(N, u_light_dir[i]));\n"
     "        }\n"
     "        v_lit = lit;\n"
+    "#ifndef WF_INTERPOLATED\n"
     "        }\n"
+    "#endif\n"
     "    } else {\n"
     "        v_lit = vec3(1.0);\n"
     "    }\n"
@@ -388,6 +392,8 @@ static const char* kFS =
     "    int bands = u_lighting == 2 ? u_toon_bands : 0;\n"
     "    vec3 style_lit = u_lighting == 2 ? diffuseLight(N,bands,web) : v_lit;\n"
     "    if (bands >= 0) style_lit += vec3(web);\n"
+    "#elif defined(WF_INTERPOLATED)\n"
+    "    vec3 diffuse = v_lit;\n"
     "#else\n"
     "    vec3 diffuse = u_lighting == 2 ? diffuseLight(N,0,0.0) : v_lit;\n"
     "#endif\n"
@@ -948,6 +954,7 @@ public:
             program = 0;
         }
         _sceneProgram = 0;
+        _alternates = {};
         _styleActive = active;
         if (_inited && !_customProgram) RelinkBuiltinPrograms();
     }
@@ -1043,28 +1050,13 @@ public:
             glGetIntegerv(GL_BLEND_DST_ALPHA,&_savedBlendFunc[3]);
             glDepthFunc(GL_ALWAYS);
         }
-        // Bound the union of the authored fixture ranges.
-        float lo[3]={}, hi[3]={};
-        for (int i=0; i<fx.fixtureCount; ++i) {
-            const float r = std::sqrt(fx.fixtureTint[i][3]);
-            for (int j=0; j<3; ++j) {
-                const float v=fx.fixtures[i][j];
-                lo[j]=i ? std::min(lo[j],v-r) : v-r;
-                hi[j]=i ? std::max(hi[j],v+r) : v+r;
-            }
-        }
+        _interpolate = fx.interpolateOnly && !_styleActive && _style.watercolor.wash <= 0.f &&
+                       probe == Workload::Disabled;
+        _alternateLights = {};
         GLint prior;
         glGetIntegerv(GL_CURRENT_PROGRAM,&prior);
         glUseProgram(_sceneProgram);
-        glUniform4f(_sceneLoc.fixtureMin,lo[0],lo[1],lo[2],fx.cullLights ? 1.f : 0.f);
-        glUniform3f(_sceneLoc.fixtureMax,hi[0],hi[1],hi[2]);
-        glUniform4fv(_sceneLoc.local,1,fx.light);
-        glUniform4fv(_sceneLoc.localTint,1,fx.localTint);
-        if (fx.fixtureCount) glUniform4fv(_sceneLoc.fixtureTint,fx.fixtureCount,fx.fixtureTint[0]);
-        glUniform1i(_sceneLoc.count,fx.fixtureCount);
-        if (fx.fixtureCount) glUniform4fv(_sceneLoc.fixtures,fx.fixtureCount,fx.fixtures[0]);
-        glUniform3fv(_sceneLoc.boxMin,1,fx.blockerMin);
-        glUniform3fv(_sceneLoc.boxMax,1,fx.blockerMax);
+        UploadLights(fx, _sceneLoc);
         glUseProgram(prior);
     }
     void ReleaseLighting() override
@@ -1644,7 +1636,7 @@ public:
         _scene = SceneLighting{};
         _sceneProgram = 0;
         _scenePrograms = {};
-        _unlitLocal = {};
+        _alternates = {};
         _testLights = false;
         _visibleLights.count = -1;
         _pageProgram = 0;
@@ -1993,7 +1985,9 @@ private:
     GLboolean _savedColorMask[4]{}, _savedDiscard{};
     GLboolean _savedBlend{}, _savedZWrite{};
     GLint _savedDepthFunc{}, _savedBlendFunc[4]{};
-    std::array<GLuint,6> _scenePrograms{};
+    // 0–5 are the existing scene, profiling and batch programs.
+    // 6–7 specialize vertex lighting, 8–9 also omit unreachable local lights.
+    std::array<GLuint,10> _scenePrograms{};
     GLuint _sceneProgram = 0;
     ProgramUniforms _sceneUniforms;
     struct SceneLocations {
@@ -2006,12 +2000,12 @@ private:
                        loc("u_boxMin"),loc("u_boxMax"),loc("u_effect"),loc("u_bakeUV"),loc("u_bake"),
                        loc("u_fixtureMin"),loc("u_fixtureMax"),loc("u_localTint"),loc("u_fixtureTint[0]"),loc("u_receiveLocal")};
     }
-    struct LocalFreeProgram {
+    struct SceneAlternate {
         ProgramUniforms uniforms;
         SceneLocations locations{};
         bool attempted = false;
     };
-    std::array<LocalFreeProgram,2> _unlitLocal{};
+    std::array<SceneAlternate,6> _alternates{};
     wf_light::Visibility _visibleLights;
     bool _testLights = false, _batchLit = false;
 
@@ -2030,26 +2024,59 @@ private:
             GLint bytes = 0;
             glGetProgramiv(program, GL_PROGRAM_BINARY_LENGTH, &bytes);
             std::fprintf(stderr,"light-program: variant=%u binary-bytes=%d visibility-bytes=%zu\n",
-                         variant, bytes, sizeof(_visibleLights)+sizeof(_unlitLocal)+sizeof(GLuint)+2);
+                         variant, bytes, sizeof(_visibleLights)+sizeof(_alternates)+sizeof(GLuint)+2);
         }
 #else
         (void)program; (void)variant;
 #endif
     }
 
-    GLuint LocalFreeShader(const LocalFreeProgram*& params) {
+    bool _interpolate = false;
+    std::array<bool,2> _alternateLights{};
+
+    static void UploadLights(const RBLighting& fx, const SceneLocations& loc) {
+        // Bound the union of the authored fixture ranges.
+        float lo[3]={}, hi[3]={};
+        for (int i=0; i<fx.fixtureCount; ++i) {
+            const float r = std::sqrt(fx.fixtureTint[i][3]);
+            for (int j=0; j<3; ++j) {
+                const float v=fx.fixtures[i][j];
+                lo[j]=i ? std::min(lo[j],v-r) : v-r;
+                hi[j]=i ? std::max(hi[j],v+r) : v+r;
+            }
+        }
+        glUniform4f(loc.fixtureMin,lo[0],lo[1],lo[2],fx.cullLights ? 1.f : 0.f);
+        glUniform3f(loc.fixtureMax,hi[0],hi[1],hi[2]);
+        glUniform4fv(loc.local,1,fx.light);
+        glUniform4fv(loc.localTint,1,fx.localTint);
+        if (fx.fixtureCount) glUniform4fv(loc.fixtureTint,fx.fixtureCount,fx.fixtureTint[0]);
+        glUniform1i(loc.count,fx.fixtureCount);
+        if (fx.fixtureCount) glUniform4fv(loc.fixtures,fx.fixtureCount,fx.fixtures[0]);
+        glUniform3fv(loc.boxMin,1,fx.blockerMin);
+        glUniform3fv(loc.boxMax,1,fx.blockerMax);
+    }
+
+    // Keep the general program available for Phong and cel materials in mixed scenes.
+    // Each pair includes an ordinary and a transform-page program.
+    GLuint AlternateShader(bool skip, bool interpolate, const SceneAlternate*& params) {
         const unsigned slot = _slots ? 1 : 0;
-        const unsigned variant = slot ? 5 : 1;
-        auto& entry = _unlitLocal[slot];
+        const unsigned index = (interpolate ? (skip ? 4 : 2) : 0) + slot;
+        constexpr unsigned variants[] = {1, 5, 6, 7, 8, 9};
+        const unsigned variant = variants[index];
+        auto& entry = _alternates[index];
         auto& program = _scenePrograms[variant];
         if (!entry.attempted) {
             entry.attempted = true;
             if (!program) {
                 wflifetime::Scope scope(wflifetime::Persistent);
-                std::string defines = "#define WF_SCENE 1\n#define WF_SKIP_LOCAL 1\n";
+                std::string defines = "#define WF_SCENE 1\n";
+                if (skip) defines += "#define WF_SKIP_LOCAL 1\n";
                 if (slot) defines += "#define WF_BATCH 1\n";
+                if (interpolate) defines += "#define WF_INTERPOLATED 1\n";
                 program = SceneLighting::link((defines+kVS).c_str(),(defines+kFS).c_str());
                 ReportProgram(program,variant);
+                if (interpolate && (!program || wf_profile::pacing().active))
+                    std::fprintf(stderr,"lighting: interpolated variant=%u linked=%d\n", variant, int(program != 0));
             }
             if (program) {
                 entry.uniforms = FetchUniformLocations(program);
@@ -2439,10 +2466,13 @@ private:
             _pageProgram = LinkBuiltinProgram("#define WF_BATCH 1\n#define WF_OPAQUE 1\n");
             _pageUniforms = FetchUniformLocations(_pageProgram);
         }
-        const LocalFreeProgram* simple = nullptr;
-        const GLuint sceneProgram = _scene.active && _testLights && CanSkipLights()
-            ? LocalFreeShader(simple) : _sceneProgram;
         const bool planar=_reflecting || _receiver || _coverage>=0;
+        const bool sceneDraw = _scene.active && !planar;
+        const SceneAlternate* alternate = nullptr;
+        const bool skip = sceneDraw && _testLights && CanSkipLights();
+        const bool interpolate = sceneDraw && _interpolate && !_shader.phong;
+        const GLuint sceneProgram = skip || interpolate
+            ? AlternateShader(skip, interpolate, alternate) : _sceneProgram;
         glUseProgram(planar ? _mirrorProgram : _scene.active ? sceneProgram : _slots ? _pageProgram : sky ? _skyProg : paint ? _impastoProg : noPalette ? _noPaletteProg : opaqueTex ? _opaqueTexProg : opaque ? _opaqueProg : _prog);
         if (planar) {
             glUniform1f(_coverageLocation,_coverage);
@@ -2455,20 +2485,24 @@ private:
             glBindTexture(GL_TEXTURE_2D,_receiver ? _mirror.color : 0);
             glActiveTexture(GL_TEXTURE0);
         }
-        const ProgramUniforms& uniforms = planar ? _mirrorUniforms : simple ? simple->uniforms : _scene.active ? _sceneUniforms : _slots ? _pageUniforms : sky ? _skyUniforms : paint ? _impastoUniforms
+        const ProgramUniforms& uniforms = planar ? _mirrorUniforms : alternate ? alternate->uniforms : _scene.active ? _sceneUniforms : _slots ? _pageUniforms : sky ? _skyUniforms : paint ? _impastoUniforms
                                         : noPalette ? _noPaletteUniforms
                                         : opaqueTex ? _opaqueTexUniforms
                                         : opaque ? _opaqueUniforms : _uniforms;
-        if (_scene.active) {
+        if (sceneDraw) {
             const auto& fx = _scene.settings;
+            if (alternate && !skip && !_alternateLights[bool(_slots)]) {
+                UploadLights(fx, alternate->locations);
+                _alternateLights[bool(_slots)] = true;
+            }
             auto& tally = wf_profile::pacing().lights;
             if (tally.mode >= 0) {
                 const unsigned faces = (_curMesh ? (_curMesh->index32 ? _idx32.size() : _idx16.size()) : _cpu.size()) / 3;
                 ++tally.draws;
                 tally.triangles += faces;
-                if (simple) { ++tally.skipped; tally.skippedTriangles += faces; }
+                if (alternate && skip) { ++tally.skipped; tally.skippedTriangles += faces; }
             }
-            const auto& loc = simple ? simple->locations : _sceneLoc;
+            const auto& loc = alternate ? alternate->locations : _sceneLoc;
             glUniformMatrix4fv(loc.view,1,GL_FALSE,_textView);
             glUniform2f(loc.water,_shader.code==wfshader::WATR ? fx.reflection : 0.f,fx.phase);
             const bool baked=fx.baked && _shader.code==wfshader::LMAP && _shader.relief;

@@ -204,6 +204,10 @@ def summarize_windows(windows):
 
 
 # Replacement builds and repeat runs share the original scoring rules.
+SHADERS = {
+    "shader-on": ("interpolated", "on"),
+    "shader-off": ("interpolated", "off"),
+}
 REPLAYS = {
     "reverse-on": ("visibility-pacing", "on"),
     "reverse-off": ("visibility-pacing", "off"),
@@ -236,7 +240,7 @@ def analyze(
         level = "fg_" + visibility
         name = "visibility-pacing"
     if replay:
-        name, visibility = REPLAYS[replay]
+        name, visibility = (REPLAYS | SHADERS)[replay]
         if visibility:
             level = "fg_" + visibility
     p = root / ("run-" + mode)
@@ -275,6 +279,10 @@ def analyze(
         s[1:] == ("800x450", "800x450", "1920x1080") for s in sizes
     )
     assert "Scene lighting 800x450, 3 levels" in log
+    if replay in SHADERS:
+        links = re.findall(r"lighting: interpolated variant=(\d+) linked=(\d+)", log)
+        expected = {(str(i), "1") for i in range(6, 10)} if visibility == "on" else set()
+        assert set(links) == expected, links
     if pair:
         name = "grouped" if variant else "ungrouped"
         # The in-level switch changes during the six seconds between laps.
@@ -464,7 +472,7 @@ if __name__ == "__main__":
         "--visibility", action="store_true", help="score the off and on night walks"
     )
     trial.add_argument(
-        "--repeat", action="store_true", help="Rescore the 23 December runs"
+        "--repeat", action="store_true", help="Rescore named runs"
     )
     parser.add_argument("modes", nargs="*")
     args = parser.parse_intermixed_args()

@@ -7,7 +7,14 @@ out=$(realpath -m "$3")
 dir=$(dirname "$(realpath "$0")")
 mkdir -p "$out/level"
 cp -a "$input/level/." "$out/level/"
-cc -shared -fPIC -O2 -DCOUNT_LIGHT_PROGRAMS "$dir/frame_digest.c" -o "$out/probe.so" -ldl -lcrypto -lGL
+setting="Skip unreachable lights"
+flags=()
+if [[ ${INTERPOLATED:-0} == 1 ]]; then
+  setting="Specialize vertex lighting"
+  flags=(-DCOUNT_INTERPOLATED)
+  set -- "$1" "$2" "$3" "${4:-$dir/interpolated-images.json}"
+fi
+cc "${flags[@]}" -shared -fPIC -O2 -DCOUNT_LIGHT_PROGRAMS "$dir/frame_digest.c" -o "$out/probe.so" -ldl -lcrypto -lGL
 # Drive one second per frame, keeping all twelve light gates intact.
 python3 - "$out/level/faery_garden.lev" <<'PY'
 from pathlib import Path
@@ -29,7 +36,7 @@ for mode in 0 1; do
     --vram-width=4096 --vram-height=2048 --vram-slot-width=2048 --vram-slot-height=1024 \
     --vram-perm-width=2048 --vram-perm-height=2048 --scene-size=800x450 \
     --frame-step-smoke=305 "--capture-frame=9=$out/$mode.png" \
-    --no-fps '--property=FaerySettings.Show framerate=0' "--property=FaerySettings.Skip unreachable lights=$mode" \
+    --no-fps '--property=FaerySettings.Show framerate=0' "--property=FaerySettings.$setting=$mode" \
     >"$out/$mode.log" 2>&1
 done
 cd "$OLDPWD"

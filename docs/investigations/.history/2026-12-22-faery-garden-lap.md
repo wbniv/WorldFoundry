@@ -1,10 +1,16 @@
 | Date | Change |
 |------|--------|
+| [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/932c9f868) | Enable unreachable-light skipping in Færy Garden and document cast1 night laps |
 | [2026-12-23](https://github.com/wbniv/WorldFoundry/commit/2dfe51d55) | Record the Færy Garden night lighting and visibility experiment |
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/0d76f383c) | Document cast1 night GPU costs and the paired Færy Garden material trial |
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/13be91177) | Reduce Færy Garden density and profile Cottage Walk by day and night |
 
 <!--history-meta v1
+932c9f868	author	Will Norris
+932c9f868	added	53
+932c9f868	deleted	2
+932c9f868	files	1
+932c9f868	body	Record the reverse-order lighting test, translucent wing comparisons and renderer regression measurements. Update the level defaults, generated assets and setting checks.
 2dfe51d55	author	Will Norris
 2dfe51d55	added	31
 2dfe51d55	deleted	2

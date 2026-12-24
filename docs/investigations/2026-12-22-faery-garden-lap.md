@@ -1,6 +1,8 @@
 # Færy Garden · Cottage Walk by day and night on cast1
 
-22–23 December 2026 · Chromecast HD · 800 × 450 scene · 1920 × 1080 output
+22–24 December 2026 · Chromecast HD · 800 × 450 scene · 1920 × 1080 output
+
+**24 December update.** The [dedicated interpolated-lighting shader](../diagnostics/faery-garden-lap-2026-12-22/interpolated.svg) brought the second bench bottleneck from **15.0 to 20.0 FPS** on cast1. The slowest five seconds anywhere on the route improved from 15.0 to **19.8 FPS**, and the full lap rose from 21.81 to **22.78 FPS**. Færy Garden now enables **Rendering → Specialize vertex lighting** by default.
 
 **23 December update.** The default textured garden reached **15.2 FPS at worst and 22.11 FPS overall** at night. In a separate matched pair with light skipping enabled, switching from opaque to translucent wings cost one frame across the slowest five seconds. The [native library comparison](../diagnostics/faery-garden-lap-2026-12-22/repeat.svg) traced the earlier slowdown to the shader merge interval.
 
@@ -328,9 +330,35 @@ With light skipping off, both run orders showed a 0.14 FPS average cost and no m
 
 At 217–222 seconds main-thread CPU rose from 2,080 to 2,307 scanlines. Time off CPU inside EGL swap rose from 1,006 to 1,256 scanlines. Both contributed to the slower frames. These are normalized equivalents at 60 Hz and 1,125 scanlines per refresh, independent of measured physical scanout.
 
-The unmodified parent `d1d00857a` includes static-model sharing. It stayed within 0.2 FPS of the original minimum. The later diagnostic library includes shader merge `5e07c7ca9`. That narrows the regression to the merge interval, which includes changes to normals, lighting, fog and materials. It does not identify an individual instruction. The default fragment shader in [backend_modern.cc](../../wfsource/source/gfx/glpipeline/backend_modern.cc) now has a runtime choice between interpolated and per-pixel lighting. Watercolor is conditional at shader compilation. The next controlled test would compile a dedicated path for the ordinary interpolated lighting case, holding the rest of the merged renderer fixed. That requires engine approval.
+The unmodified parent `d1d00857a` includes static-model sharing. It stayed within 0.2 FPS of the original minimum. The later diagnostic library includes shader merge `5e07c7ca9`. That narrows the regression to the merge interval, which includes changes to normals, lighting, fog and materials. It does not identify an individual instruction. The default fragment shader in [backend_modern.cc](../../wfsource/source/gfx/glpipeline/backend_modern.cc) now has a runtime choice between interpolated and per-pixel lighting. Watercolor is conditional at shader compilation. The 24 December test below holds the rest of the renderer fixed and specializes this choice at compile time.
 
 The [detailed run](../diagnostics/faery-garden-lap-2026-12-22/repeat-cross-render.json) and its [retry](../diagnostics/faery-garden-lap-2026-12-22/repeat-retry-render.json) both reported all GPU queries pending and returned zero completed elapsed queries. Neither supplies a GPU cost breakdown. The CPU figures and presentation counts come from the separate pacing runs. The earlier GPU chart applies only to the older renderer.
+
+### Dedicated interpolated lighting on 24 December
+
+![Rolling five-second FPS before and after the merge, followed by the paired shader test and time off CPU in EGL swap](../diagnostics/faery-garden-lap-2026-12-22/interpolated.svg)
+
+**The shader recovered the five FPS lost at the second bench.** The original 20.2 FPS measurement used earlier artwork. With the current artwork the dedicated shader reached 20.0 FPS at the same point, matching the pre-merge replay. The full lap still trails the older 24.39 FPS replay. This single pair measures the effect of the variant on the current build. It cannot attribute the entire historical slowdown to one change.
+
+| Nighttime cast1 interval | [General shader](../diagnostics/faery-garden-lap-2026-12-22/repeat-shader-off.json) | [Dedicated shader](../diagnostics/faery-garden-lap-2026-12-22/repeat-shader-on.json) |
+|---|---:|---:|
+| First bench, 90–102 s | 19.92 FPS | 20.00 FPS |
+| Second bench, 210–222 s | 16.25 FPS | 20.00 FPS |
+| Previous bottleneck, 217–222 s | 15.00 FPS | 20.00 FPS |
+| Departure, 225–230 s | 20.20 FPS | 22.00 FPS |
+| Worst rolling 5 s | 15.00 FPS | 19.80 FPS |
+| Worst rolling 15 s | 17.27 FPS | 19.93 FPS |
+| Full 292 s | 21.81 FPS | 22.78 FPS |
+
+Of 58 complete non-overlapping five-second intervals, 44 improved, 11 tied and three lost one frame each. The three losses were at 120–125, 170–175 and 255–260 seconds. They coincide with the new minimum. Gaps of five or more refreshes fell from 121 to 109. The longest gap stayed at six refreshes, moving from 93.7 to 288.0 seconds.
+
+At 217–222 seconds the mean time off CPU in EGL swap fell from 1,362 to 899 scanlines and main-thread CPU fell from 2,459 to 2,300 scanlines. Across the specialized lap, 3,742 of 6,651 measured frames still exceeded the 30 FPS main-thread budget of 2,250 scanlines. These are normalized equivalents at 60 Hz and 1,125 scanlines per refresh, independent of physical scanout. The next CPU comparison should replay the three slow stretches above.
+
+Both cast1 jobs ran the same [diagnostic APK](../diagnostics/faery-garden-lap-2026-12-22/builds.json). Job J‑5ae26ee3ab19 ran first with specialization enabled. J‑3eadd99075c3 reused that installation with the switch off. Both advanced from 22:05:16 through 22:10:08 with the textured fairies, translucent wings, twelve lit cottages, bloom, batching, frustum culling and unreachable-light skipping. The [scorer](../diagnostics/faery-garden-lap-2026-12-22/analyze.py) checks the switch, route and lighting once a second. All four specialized programs linked on cast1.
+
+The general shader chooses between vertex lighting and per-pixel lighting at runtime. The dedicated GL program lets the compiler discard the Phong normal transform and per-pixel diffuse calculation. It keeps the same vertex illumination, local lights, textures and alpha. Separate programs cover batched and individual draws with and without local lights. Phong materials, style effects and diagnostic workload modes keep their existing paths. A link failure falls back to the general program.
+
+[Desktop GL checks](../diagnostics/faery-garden-lap-2026-12-22/interpolated-images.json) matched all 292 full-resolution RGB samples exactly. The specialized programs handled 30,569 indexed draws across those views. The check also passed after moving the live switch from the experimental descriptor into Rendering and rebuilding the level. These are software-rendered desktop samples. The cast1 measurements count presented frames and do not establish device pixel identity or isolate individual GPU instructions.
 
 ### Deployment check
 

@@ -61,6 +61,9 @@ narrowed the regression to the shader merge. With [textured fairies](../../docs/
 and light skipping on, the slowest five seconds reached 15.2 FPS and the
 night lap averaged 22.11 FPS. A separate wing comparison measured 15.6 FPS
 at worst with opaque wings and 15.4 FPS with translucent wings.
+The [specialized vertex shader comparison](../../docs/diagnostics/faery-garden-lap-2026-12-22/interpolated.svg)
+raised the second bench bottleneck from 15.0 to 20.0 FPS and the full lap
+from 21.81 to 22.78 FPS. The new five-second minimum is 19.8 FPS.
 The goal is 30 FPS throughout the lap.
 Use Still for fixed-camera comparisons.
 
@@ -78,7 +81,9 @@ FPS at the same camera positions, including the bench cutaway, with the
 settings panel hidden. Under **Rendering**, Frustum culling and Static batching
 are independent live switches. Both default on. **Skip unreachable lights**
 also defaults on. When enabled, meshes outside every local light’s range use a
-simpler shader. Keep cottage spill and bloom on when comparing this setting.
+simpler shader. **Specialize vertex lighting** defaults on and selects a
+dedicated GL shader for surfaces that use interpolated lighting. Switch it
+off to compare the general shader. Keep cottage spill and bloom on when comparing this setting.
 
 [Moving-camera measurements](../../docs/investigations/2026-12-22-faery-garden-cpu.md) · [Renderer comparisons](../../docs/investigations/2026-12-22-faery-garden-performance.md) · [Chromecast Auto resolution](../../docs/plans/2026-12-22-chromecast-auto-resolution.md)
 
