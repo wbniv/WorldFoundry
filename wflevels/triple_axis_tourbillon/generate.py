@@ -17,6 +17,7 @@ import wf_core
 from wf_blender.export_level import _seed_defaults
 from clock_mesh import Mesh
 from sky_dome import _dome
+import joints
 import model
 import sky
 
@@ -98,95 +99,6 @@ def actor(name, cls, mesh=None, pos=(0,0,0), fields=None, bounds=None):
     return obj
 
 
-def torus(mesh,r,tube,plane,colour,n=72,m=8):
-    def point(a,b):
-        u=math.tau*a/n;v=math.tau*b/m
-        x=(r+tube*math.cos(v))*math.cos(u);y=(r+tube*math.cos(v))*math.sin(u);z=tube*math.sin(v)
-        return (x,z,y) if plane=='xz' else ((z,x,y) if plane=='yz' else (x,y,z))
-    for i in range(n):
-        for j in range(m):
-            shade=colour
-            if j in (3,4) and colour in ('gold','goldlight'):shade='goldshade'
-            if j in (3,4) and colour=='steel':shade='steelshade'
-            mesh.face([point(i,j),point(i+1,j),point(i+1,j+1),point(i,j+1)],shade)
-
-
-def beveled_base(mesh,half_x,half_y,z0,z1,cut,colour):
-    ring=[(-half_x+cut,-half_y),(half_x-cut,-half_y),(half_x,-half_y+cut),(half_x,half_y-cut),
-          (half_x-cut,half_y),(-half_x+cut,half_y),(-half_x,half_y-cut),(-half_x,-half_y+cut)]
-    mesh.face([(x,y,z0) for x,y in reversed(ring)],colour)
-    mesh.face([(x,y,z1) for x,y in ring],colour)
-    for i in range(len(ring)):
-        x,y=ring[i];u,v=ring[(i+1)%len(ring)]
-        mesh.face([(x,y,z0),(u,v,z0),(u,v,z1),(x,y,z1)],colour)
-
-
-def cage_web(mesh,r,plane,colour):
-    """Two continuous rails connected by narrow ribs leave true open slots."""
-    for edge in (r-.13,r+.13): torus(mesh,edge,.035,plane,colour)
-    for i in range(24):
-        a=math.tau*i/24; radial=(math.cos(a),math.sin(a)); tangent=(-radial[1],radial[0])
-        def pt(rad,tan,depth):
-            x=rad*radial[0]+tan*tangent[0];y=rad*radial[1]+tan*tangent[1]
-            return (x,depth,y) if plane=='xz' else ((depth,x,y) if plane=='yz' else (x,y,depth))
-        for depth in (-.065,.065):
-            mesh.face([pt(r-.13,-.045,depth),pt(r+.13,-.045,depth),pt(r+.13,.045,depth),pt(r-.13,.045,depth)],colour)
-        for tan in (-.045,.045):
-            mesh.face([pt(r-.13,tan,-.065),pt(r+.13,tan,-.065),pt(r+.13,tan,.065),pt(r-.13,tan,.065)],colour)
-
-
-def gear(mesh,r,z,colour,teeth=24):
-    # Open wheel: a toothed rim and a small hub connected by narrow spokes.
-    for radius,tube in ((r-.08,.045),(r*.22,.035)):
-        first=len(mesh.vertices);torus(mesh,radius,tube,'xy',colour)
-        for j in range(first,len(mesh.vertices)):
-            x,y,h=mesh.vertices[j];mesh.vertices[j]=(x,y,h+z+.04)
-    for i in range(8):
-        a=math.tau*i/8;dx,dy=math.cos(a),math.sin(a);nx,ny=-dy*.035,dx*.035
-        inner=r*.18;outer=r-.10
-        for height in (z,z+.08):
-            mesh.face([(inner*dx+nx,inner*dy+ny,height),(outer*dx+nx,outer*dy+ny,height),
-                       (outer*dx-nx,outer*dy-ny,height),(inner*dx-nx,inner*dy-ny,height)],colour)
-    for i in range(teeth):
-        a=math.tau*i/teeth;x=r*math.cos(a);y=r*math.sin(a)
-        mesh.box((x-.055,y-.055,z),(x+.055,y+.055,z+.08),colour)
-
-
-def movement_gear(mesh,cx,cy,cz,r,colour,teeth):
-    """Open toothed wheel on the movement's front plane, with hub and spokes."""
-    for radius,tube in ((r,.028),(r*.56,.018)):
-        first=len(mesh.vertices);torus(mesh,radius,tube,'xz',colour)
-        for j in range(first,len(mesh.vertices)):
-            x,y,z=mesh.vertices[j];mesh.vertices[j]=(x+cx,y+cy,z+cz)
-    for i in range(teeth):
-        a=math.tau*i/teeth
-        mesh.beam((cx+(r-.015)*math.cos(a),cz+(r-.015)*math.sin(a)),
-                  (cx+(r+.08)*math.cos(a),cz+(r+.08)*math.sin(a)),.045,cy-.025,cy+.025,colour)
-    for i in range(8):
-        a=math.tau*i/8
-        mesh.beam((cx,cz),(cx+r*.90*math.cos(a),cz+r*.90*math.sin(a)),.035,cy-.025,cy+.025,colour)
-    # Open metal rings around the inner plate provide visible perforations.
-    for i in range(6):
-        a=math.tau*i/6;first=len(mesh.vertices)
-        torus(mesh,r*.065,.012,'xz',colour,n=12,m=4)
-        for j in range(first,len(mesh.vertices)):
-            x,y,z=mesh.vertices[j]
-            mesh.vertices[j]=(x+cx+r*.31*math.cos(a),y+cy-.04,z+cz+r*.31*math.sin(a))
-    mesh.sphere((cx,cy,cz),.13,'goldshade',segments=12,rings=6)
-    mesh.sphere((cx,cy-.04,cz),.09,'ruby',segments=12,rings=6)
-
-
-def inner_ring(mesh,r,angle_x,angle_y,colour):
-    """An auxiliary open ring in the balance assembly at its own tilt."""
-    first=len(mesh.vertices);torus(mesh,r,.026,'xy',colour)
-    sx,cx=math.sin(angle_x),math.cos(angle_x)
-    sy,cy=math.sin(angle_y),math.cos(angle_y)
-    for i in range(first,len(mesh.vertices)):
-        x,y,z=mesh.vertices[i]
-        y,z=y*cx-z*sx,y*sx+z*cx
-        mesh.vertices[i]=(x*cy+z*sy,y,-x*sy+z*cy)
-
-
 actor('Level','levelobj');actor('Room','room',bounds=(-40,-40,-20,40,40,30))
 director=actor('Director','director')
 actor('Player','player',pos=(0,15,0))
@@ -198,97 +110,26 @@ actor('Sun','light',fields={'lightType':'Directional','lightRed':1.,'lightGreen'
 actor('Background','matte',fields={'Matte Type':'Color','Background Color':0x21180f})
 actor('TourbillonSettings','tourbillonsettings',fields={'Editor Label':'Triple-axis Tourbillon'})
 
-base=Mesh('pedestal');beveled_base(base,3.9,3.0,0,.48,.35,'base')
-beveled_base(base,3.86,2.96,.47,.54,.35,'gold')
-beveled_base(base,3.78,2.88,.53,.63,.35,'base')
-for x in (-2.8,2.8):
-    base.beam((x,.57),(x*.98,4.15),.25,-.13,.13,'gold')
-    base.sphere((x,0,4.15),.22,'goldlight',segments=12,rings=6)
-for x in (-2,2):
-    for y in (-1.8,1.8):base.sphere((x,y,.65),.10,'goldlight',segments=10,rings=5)
-gear(base,1.25,.61,'gold',36)
-gear(base,.86,.69,'steel',28)
-gear(base,.51,.77,'goldlight',20)
-actor('Pedestal','platform',base)
-night_lamps=Mesh('night_lamps')
-for x in (-2.8,2.8):
-    night_lamps.sphere((x,-.22,4.15),.13,'night_glow',segments=12,rings=6)
-actor('NightLamps','platform',night_lamps,fields={'Visibility Mailbox':780})
+actor('Pedestal','platform',joints.pedestal())
+actor('NightLamps','platform',joints.night_lamps(),fields={'Visibility Mailbox':780})
+# Each ring hangs from the one outside it, by pins in bearings (joints.py).
+parts=joints.parts()
+moving={}                      # director pose -> the actors that take it
+for name,(body,pins) in parts.items():
+    pieces=joints.split(joints.merge(name,body,pins))
+    moving[name]=[name if n==1 else f'{name}{n}' for n in range(1,len(pieces)+1)]
+    for actor_name,piece in zip(moving[name],pieces):
+        actor(actor_name,'platform',piece,pos=joints.CENTRE)
+pieces=joints.split(joints.movement())
+movement_names=['Movement' if n==1 else f'Movement{n}' for n in range(1,len(pieces)+1)]
+for actor_name,piece in zip(movement_names,pieces):
+    actor(actor_name,'platform',piece,pos=joints.CENTRE)
+moving['InnerCage']+=movement_names   # the bar and wheels turn with the inner ring
+actor('SecondBead','platform',joints.bead(),pos=joints.bead_position(0))
 
-for name,r,plane,colour in (('OuterCage',3.0,'xz','gold'),('MiddleCage',2.25,'xy','steel'),('InnerCage',1.55,'xy','goldlight')):
-    cage=Mesh(name);cage_web(cage,r,plane,colour)
-    for i in range(8):
-        a=math.tau*i/8
-        pos=(r*math.cos(a),0,r*math.sin(a)) if plane=='xz' else (r*math.cos(a),r*math.sin(a),0)
-        # A dark recessed bezel surrounds each coloured jewel.
-        cage.sphere(pos,.15,'goldshade' if plane=='xz' else 'steelshade',segments=12,rings=6)
-        jewel=(pos[0],pos[1]-.09,pos[2]) if plane=='xz' else (pos[0],pos[1],pos[2]+.09)
-        cage.sphere(jewel,.105,'ruby' if i%2 else 'goldlight',segments=12,rings=6)
-        if i%2==0:
-            if plane=='xz':
-                cage.beam((r*.78*math.cos(a),r*.78*math.sin(a)),(r*.98*math.cos(a),r*.98*math.sin(a)),.08,-.05,.05,colour)
-            else:
-                x,y=r*.84*math.cos(a),r*.84*math.sin(a)
-                cage.box((x-.055,y-.055,-.06),(x+.055,y+.055,.06),colour)
-    if plane=='xz':
-        cage.beam((-r*.72,-r*.62),(-r*.48,-r*.38),.09,-.08,.08,colour)
-        cage.beam((r*.72,-r*.62),(r*.48,-r*.38),.09,-.08,.08,colour)
-    else:
-        cage.box((-r*.92,-.045,-.035),(-r*.46,.045,.035),colour)
-        cage.box((r*.46,-.045,-.035),(r*.92,.045,.035),colour)
-    actor(name,'platform',cage,pos=(0,0,4.15))
-
-balance=Mesh('balance');torus(balance,.95,.055,'xz','gold')
-torus(balance,.68,.025,'xz','steel');torus(balance,.46,.025,'xz','goldlight')
-inner_ring(balance,.84,.62,.52,'steel')
-inner_ring(balance,.70,-.65,.90,'gold')
-inner_ring(balance,.54,1.05,-.42,'steel')
-movement_gear(balance,-.32,-.17,-.22,.40,'gold',20)
-movement_gear(balance,.38,-.20,.16,.28,'steel',16)
-movement_gear(balance,.02,-.22,.48,.18,'goldlight',12)
-movement_gear(balance,.34,-.27,-.43,.23,'goldlight',18)
-movement_gear(balance,-.54,-.31,.30,.20,'steel',16)
-movement_gear(balance,.03,-.34,-.63,.15,'gold',14)
-movement_gear(balance,.61,-.36,.46,.13,'gold',12)
-for i in range(100):
-    a=i*math.tau*3/100;b=(i+1)*math.tau*3/100
-    r0=.10+.0035*i;r1=.10+.0035*(i+1)
-    balance.beam((r0*math.cos(a),r0*math.sin(a)),(r1*math.cos(b),r1*math.sin(b)),.012,-.10,-.08,'steel')
-for angle in (0,math.pi/3,2*math.pi/3):
-    x,z=.88*math.cos(angle),.88*math.sin(angle)
-    balance.beam((-x,-z),(x,z),.055,-.04,.04,'steel')
-balance.sphere((0,0,0),.16,'ruby',segments=12,rings=6)
-# The exporter triangulates quads. Keep each render object below the engine's
-# 32,000-vertex and 32,000-face limits without changing the visible geometry.
-balance_parts=[]
-part=Mesh('balance_part')
-triangle_count=0
-for face, colour in zip(balance.faces, balance.colors):
-    triangles=len(face)-2
-    if part.faces and (len(part.vertices)+len(face)>24000 or triangle_count+triangles>24000):
-        balance_parts.append(part)
-        part=Mesh('balance_part')
-        triangle_count=0
-    part.face([balance.vertices[index] for index in face], colour)
-    triangle_count+=triangles
-if part.faces:
-    balance_parts.append(part)
-balance_names=[]
-for number, part in enumerate(balance_parts, 1):
-    name='Balance' if number==1 else f'Balance{number}'
-    balance_names.append(name)
-    actor(name,'platform',part,pos=(0,0,4.15))
-bead=Mesh('bead');bead.sphere((0,0,0),.20,'bead',segments=16,rings=8)
-actor('SecondBead','platform',bead,pos=(3,0,4.15))
-
-dial=Mesh('dial');dial.disc_y(0,0,1.08,0,'gold',sides=48);dial.disc_y(0,0,.96,-.02,'ivory',sides=48)
-for i in range(12):
-    a=math.tau*i/12;x,z=.78*math.sin(a),.78*math.cos(a)
-    dial.beam((x,z),(.89*math.sin(a),.89*math.cos(a)),.045,-.06,-.04,'gold')
-actor('Dial','platform',dial,pos=(0,-3.02,1.25))
-for name,length,width,colour in (('HourHand',.51,.07,'dark'),('MinuteHand',.78,.045,'dark')):
-    hand=Mesh(name);hand.beam((0,-.10),(0,length),width,-.01,.01,colour);hand.sphere((0,0,0),.075,'gold',segments=8,rings=4)
-    actor(name,'platform',hand,pos=(0,-3.10,1.25))
+actor('Dial','platform',joints.dial(),pos=joints.DIAL_POS)
+for name,length,width in (('HourHand',.51,.07),('MinuteHand',.78,.045)):
+    actor(name,'platform',joints.hand(name,length,width),pos=(0,-3.10,1.25))
 
 # --- The sky (plan docs/plans/2026-12-24-tourbillon-starry-sky.md): Mesh mattes, after every other actor so no number moves.
 
@@ -406,24 +247,47 @@ for i in range(6):
     lines.extend(spline_words(i))
 sky_fields={key:fields[key]['index'] for key in ('Sky','Twinkle','Shooting stars')}
 lines.extend(sky.forth(idx, idx['TourbillonSettings'], sky_fields, drift))
+# The rings' rotations. The engine builds an actor's matrix as Rz(c).Ry(b).Rx(a), and a ring hung inside
+# another needs the product down the chain, so the director turns that product back into a, b and c
+# (joints.pose and joints.euler are the same maths in Python). Revolutions throughout.
+SCRATCH=4020   # cos and sin of the outer, middle and inner turns, then of the balance's swing
+for n,word in enumerate(('co1','si1','co2','si2','co3','si3','cof','sif')):
+    lines.append(f': tb-{word} {SCRATCH+n} read-mailbox ;')
+def keep(n):   # ( sin cos -- ) into the pair of scratch mailboxes n
+    return f' {SCRATCH+2*n} write-mailbox {SCRATCH+2*n+1} write-mailbox'
+lines += [': tb-trig',
+          f' tb-time 60 / sincos-rev{keep(0)}',
+          f' tb-time 120 / sincos-rev{keep(1)}',
+          f' tb-time 180 / sincos-rev{keep(2)}',
+          f' INDEXOF_WALL_SECOND read-mailbox 2 / sin-rev {joints.SWING} * sincos-rev{keep(3)}',
+          ' ;',
+          ': tb-v tb-si1 tb-co2 * tb-co3 * tb-co1 tb-si3 * + ;',
+          ': tb-w tb-co1 tb-co3 * tb-si1 tb-co2 * tb-si3 * - ;',
+          ': tb-u tb-co1 tb-co2 * tb-si3 * tb-si1 tb-co3 * + ;',
+          ': tb-mid-a tb-si1 tb-co2 * tb-co1 atan2-rev ;',
+          ': tb-nest-b tb-si1 tb-si2 * negate asin-rev ;',
+          ': tb-nest-c tb-co1 tb-si2 * tb-co2 atan2-rev ;',
+          ': tb-inner-a tb-v tb-w atan2-rev ;',
+          ': tb-bal-a tb-v tb-sif tb-si1 * tb-si2 * tb-cof tb-w * + atan2-rev ;',
+          ': tb-bal-b tb-sif tb-w * tb-cof tb-si1 * tb-si2 * - asin-rev ;',
+          ': tb-bal-c tb-cof tb-co1 * tb-si2 * tb-sif tb-u * + tb-cof tb-co2 * tb-sif tb-si2 * tb-si3 * - atan2-rev ;']
+def turn(actor_name, a, b, c):
+    return [f' {value} INDEXOF_ROTATION_{axis} {idx[actor_name]} write-actor-mailbox' for value,axis in ((a,'A'),(b,'B'),(c,'C'))]
 lines += [': tb-tick',
-       ' tb-lamps 780 write-mailbox',
-       f' tb-time 60 / INDEXOF_ROTATION_C {idx["OuterCage"]} write-actor-mailbox',
-       # Euler order composes Z (outer), then Y (middle), then X (inner).
-       f' tb-time 60 / INDEXOF_ROTATION_C {idx["MiddleCage"]} write-actor-mailbox',
-       f' tb-time 120 / INDEXOF_ROTATION_B {idx["MiddleCage"]} write-actor-mailbox',
-       f' tb-time 60 / INDEXOF_ROTATION_C {idx["InnerCage"]} write-actor-mailbox',
-       f' tb-time 120 / INDEXOF_ROTATION_B {idx["InnerCage"]} write-actor-mailbox',
-       f' tb-time 180 / INDEXOF_ROTATION_A {idx["InnerCage"]} write-actor-mailbox',
-       f' tb-time 60 / cos-rev 3 * INDEXOF_X_POS {idx["SecondBead"]} write-actor-mailbox',
-       f' tb-time 60 / sin-rev 3 * INDEXOF_Y_POS {idx["SecondBead"]} write-actor-mailbox',
-       f' tb-hour negate INDEXOF_ROTATION_B {idx["HourHand"]} write-actor-mailbox',
-       f' tb-minute negate INDEXOF_ROTATION_B {idx["MinuteHand"]} write-actor-mailbox']
-for name in balance_names:
-    lines.extend((f' tb-time 60 / INDEXOF_ROTATION_C {idx[name]} write-actor-mailbox',
-                  f' tb-time 120 / INDEXOF_ROTATION_B {idx[name]} write-actor-mailbox',
-                  f' tb-time 180 / INDEXOF_WALL_SECOND read-mailbox 2 / sin-rev .07 * + INDEXOF_ROTATION_A {idx[name]} write-actor-mailbox'))
-for name in ('OuterCage','MiddleCage','InnerCage',*balance_names,'SecondBead','HourHand','MinuteHand'):
+          ' tb-lamps 780 write-mailbox',
+          ' tb-trig',
+          f' tb-time 60 / INDEXOF_ROTATION_A {idx["OuterCage"]} write-actor-mailbox']
+for name in moving['MiddleCage']:
+    lines += turn(name,'tb-mid-a','tb-nest-b','tb-nest-c')
+for name in moving['InnerCage']:
+    lines += turn(name,'tb-inner-a','tb-nest-b','tb-nest-c')
+for name in moving['Balance']:
+    lines += turn(name,'tb-bal-a','tb-bal-b','tb-bal-c')
+lines += [f' tb-si1 {-joints.R_OUTER} * INDEXOF_Y_POS {idx["SecondBead"]} write-actor-mailbox',
+          f' tb-co1 {joints.R_OUTER} * {joints.CENTRE[2]} + INDEXOF_Z_POS {idx["SecondBead"]} write-actor-mailbox',
+          f' tb-hour negate INDEXOF_ROTATION_B {idx["HourHand"]} write-actor-mailbox',
+          f' tb-minute negate INDEXOF_ROTATION_B {idx["MinuteHand"]} write-actor-mailbox']
+for name in (*(n for names in moving.values() for n in names),'SecondBead','HourHand','MinuteHand'):
     lines.append(f' 0 0 {idx[name]} fish-deform')
 lines.append(f' {idx["TourbillonSettings"]} {drift} property@ if 0 <> else drop 0 then if')
 axes=('INDEXOF_X_POS','INDEXOF_Y_POS','INDEXOF_Z_POS')

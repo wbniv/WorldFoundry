@@ -6,10 +6,10 @@ from pathlib import Path
 import re
 import subprocess
 import sys
-import time
 
-root=Path('/src');sys.path[:0]=[str(root/'tests'),str(root/'wflevels/triple_axis_tourbillon')]
+root=Path('/src');sys.path[:0]=[str(root/'tests'),str(root/'wflevels/clock_common'),str(root/'wflevels/triple_axis_tourbillon')]
 from debug_bridge_client import BridgeClient
+import joints
 import model
 
 stamp,output=sys.argv[1:3];args=sys.argv[3:]
@@ -24,18 +24,28 @@ with path.with_suffix('.log').open('w') as log:
         '--vram-slot-width=2048','--vram-slot-height=1024','--vram-perm-width=2048','--vram-perm-height=1024',*args],env=env,stdout=log,stderr=subprocess.STDOUT)
     try:
         c=BridgeClient(port=17798,timeout=90)
-        for name,mb in (('OuterCage',3014),('MiddleCage',3014),('MiddleCage',3013),('InnerCage',3014),('InnerCage',3013),('InnerCage',3012),('HourHand',3013),('MinuteHand',3013),('SecondBead',3009),('SecondBead',3010)):
-            c.watch(ids[name],mb)
+        # Each ring's three angles (mailboxes 3012 to 3014 are a, b, c); the outer one only rolls.
+        rings={'OuterCage':(3012,),'MiddleCage':(3012,3013,3014),'InnerCage':(3012,3013,3014),'Balance':(3012,3013,3014),'Movement':(3012,3013,3014)}
+        for name,boxes in rings.items():
+            for mb in boxes:c.watch(ids[name],mb)
+        for name,mb in (('HourHand',3013),('MinuteHand',3013),('SecondBead',3010),('SecondBead',3011)):c.watch(ids[name],mb)
         for name in ('cs_wide','LookAt'):
             for mb in (3009,3010,3011):c.watch(ids[name],mb)
-        time.sleep(8);v=dict(c.mailbox_values)
+        frames=[]             # the engine reports every sixth frame; wait until the level has drawn sixty
+        assert c.wait_for(lambda m:m.get('op')=='perf' and (frames.append(m) or len(frames)>=10),timeout=90)
+        v=dict(c.mailbox_values)
         h,mi,s=map(float,re.match(r'(\d+):(\d+):(\d+(?:\.\d+)?)',stamp).groups())
         phase=model.phases(int(h),int(mi),s)
-        for name,mb,key,sign in (('OuterCage',3014,'outer',1),('MiddleCage',3014,'outer',1),('MiddleCage',3013,'middle',1),('InnerCage',3014,'outer',1),('InnerCage',3013,'middle',1),('InnerCage',3012,'inner',1),('HourHand',3013,'hour',-1),('MinuteHand',3013,'minute',-1)):
-            value=v[(ids[name],mb)];expected=sign*phase[key]
-            assert abs((value-expected+.5)%1-.5)<.015,(name,value,expected)
-        a=phase['outer']*math.tau
-        assert math.dist((v[(ids['SecondBead'],3009)],v[(ids['SecondBead'],3010)]),(3*math.cos(a),3*math.sin(a)))<.04
+        t=(int(mi)%6)*60+s
+        pose=joints.pose(t,s)
+        for name,boxes in rings.items():
+            expected=joints.euler(pose['InnerCage' if name=='Movement' else name])
+            for mb,angle in zip(boxes,expected):
+                value=v.get((ids[name],mb),0.0)
+                assert abs((value-angle+.5)%1-.5)<.003,(name,mb,value,angle)
+        for name,key in (('HourHand','hour'),('MinuteHand','minute')):
+            assert abs((v[(ids[name],3013)]+phase[key]+.5)%1-.5)<.003,(name,v[(ids[name],3013)],phase[key])
+        assert math.dist((v[(ids['SecondBead'],3010)],v[(ids['SecondBead'],3011)]),joints.bead_position(t)[1:])<.04
         camera=model.CAMERA_STILL if '--property=TourbillonSettings.Camera drift=1' in args else model.camera_pose(s)
         for i,expected in enumerate(camera):
             name='cs_wide' if i<3 else 'LookAt'

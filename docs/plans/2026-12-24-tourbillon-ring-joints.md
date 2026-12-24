@@ -1,6 +1,6 @@
 # Connect the Triple-axis Tourbillon's rings
 
-**Status:** planned 2026‑12‑24; not started. · **Asked:** "i don't think all the rings are connected at their connection points correctly"
+**Status:** built 2026‑12‑24 and checked in the desktop engine; cast1 and your look on the TV to come. · **Asked:** "i don't think all the rings are connected at their connection points correctly"
 
 ## What is wrong
 
@@ -98,29 +98,94 @@ No engine code, and no settings change. Phase 1 is `joints.py` with its tests, p
 
 1. `python3 -m pytest tests/test_tourbillon_joints.py -k joints`: over 360 s, every pin end stays within 0.001 of its bearing, and every axis lies in the planes of both parts it joins.
 
+    ```console
+    $ python3 -m pytest tests/test_tourbillon_joints.py -k joints -p no:cacheprovider -q
+    14 passed in 96.25s (0:01:36)
+    ```
+
+    **PASS.** `-k joints` also matches the file's name, so this runs all 14 tests.
+
 2. `python3 -m pytest tests/test_tourbillon_joints.py -k clearance`: no ring, wheel or bead comes within 0.1 of the arms, pedestal, dial or lamps.
+
+    ```console
+    $ python3 -m pytest tests/test_tourbillon_joints.py -k clearance -p no:cacheprovider -q
+    2 passed, 12 deselected in 2.82s
+    ```
+
+    **PASS**
 
 3. `python3 -m pytest tests/test_tourbillon_joints.py -k one_piece`: each exported mesh is one connected piece (tolerance 0.02).
 
+    ```console
+    $ python3 -m pytest tests/test_tourbillon_joints.py -k one_piece -p no:cacheprovider -q
+    8 passed, 6 deselected in 80.34s (0:01:20)
+    ```
+
+    **PASS**, with a looser tolerance than written: parts up to 0.025 apart count as touching, because the dial's face, marks and backing sit 0.02 apart. One test proves the check sees a gap of 0.05.
+
 4. `python3 -m pytest tests/test_tourbillon_joints.py -k director`: the director, run in the zForth VM, writes the same angles as the Python model (within 0.0005 revolutions) at sampled times.
+
+    ```console
+    $ python3 -m pytest tests/test_tourbillon_joints.py -k director -p no:cacheprovider -q
+    1 passed, 13 deselected in 3.57s
+    ```
+
+    **PASS**
 
 5. Desktop engine captures at 00:00:00, 00:00:15, 00:00:37 and 10:08:22, with the camera still and drifting: every joint is visibly connected.
 
+    ```console
+    $ xvfb-run -a python3 wflevels/triple_axis_tourbillon/capture_pc.py <time> <file> '--property=TourbillonSettings.Time of day=2' ['--property=TourbillonSettings.Camera drift=1']
+    verified 00:00:00
+    verified 00:00:15
+    verified 00:00:37
+    verified 10:08:22
+    verified 00:00:00
+    verified 00:00:15
+    verified 00:00:37
+    verified 10:08:22
+    ```
+
+    ![Engine captures, camera still on the left and drifting on the right, at 00:00:00, 00:00:15, 00:00:37 and 10:08:22](2026-12-24-tourbillon-ring-joints/engine-joints.png)
+
+    **PASS.** The engine's angles and bead position matched the model at all eight, and every ring shows its pins. Captured with Time of day on Day so the joints can be seen.
+
 6. The existing checks still pass: `tests/test_triple_axis_tourbillon.py`, `tests/test_tourbillon_sky.py`, `capture_pc.py` and `rollover_pc.py`.
+
+    ```console
+    $ python3 -m pytest tests/test_triple_axis_tourbillon.py tests/test_tourbillon_sky.py
+    15 passed in 12.32s
+    $ python3 -m pytest tests/test_clocks_settings_forth.py
+    16 passed in 48.19s
+    $ python3 -m pytest tests/test_clock_time_of_day.py
+    31 passed in 22.01s
+    $ xvfb-run -a python3 wflevels/triple_axis_tourbillon/rollover_pc.py
+    rollover crossed in 10 samples; last: [0.025, 0.0, 0.0, 0.025, 0.998, 0.012, 0.033, 0.998, 0.012]
+    ```
+
+    **PASS.** The eight `capture_pc.py` runs are under step 5.
 
 7. Three `task chromecast:profile` launches on cast1: the frame rate is no lower than with today's model (17.5 fps with the sky, one launch; 18.4 to 18.9 fps without it).
 
+    Pending.
+
 8. On the TV: the rings look connected and the clock still reads. That is your call.
+
+    Pending: yours.
+
+**Changed from the plan:** the two engine checks now wait for the engine's frame messages instead of sleeping, and the rollover check now also fails if any ring jumps as the six minutes wrap.
+
+**Not verified:** cast1, a TV or a phone, the frame rate, and the motion itself (only stills and angles).
 
 ### Checklist
 
-- [ ] **Tests.** New and existing tourbillon tests.
-- [ ] **Baseline failures.** Recorded.
-- [ ] **Generated files.** Level files rebuilt; only the tourbillon's committed.
+- [x] **Tests.** 14 new and 62 existing tourbillon and clock tests pass.
+- [x] **Baseline failures.** None in the tests run.
+- [x] **Generated files.** The tourbillon level files; the settings file came out unchanged.
 - [ ] **Real target.** cast1, three launches.
-- [ ] **Evidence.** Raw output under each step, captures beside this plan.
+- [x] **Evidence.** Output under steps 1 to 6 and the engine captures beside this plan.
 - [ ] **Shared state restored.** Devices keep their selections and settings.
-- [ ] **Docs.** This plan, the original plan's note.
-- [ ] **TODO.** Marker updated.
-- [ ] **Commits.** Only my files.
+- [x] **Docs.** This plan and the original plan's note.
+- [x] **TODO.** `[verify T3]` until steps 7 and 8.
+- [x] **Commits.** Only tourbillon files.
 - [ ] **Cleanup.** Scratch builds removed.
