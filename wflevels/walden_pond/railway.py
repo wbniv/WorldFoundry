@@ -20,6 +20,18 @@ CARS = (("Engine", 0.0), ("Tender", -6.63), ("CoachA", -11.04), ("CoachB", -16.3
 PUFFS = 30
 JETS = 5
 
+# Each group has a visibility mailbox. Share evenly spaced puffs between
+# neighbouring quality settings. The second mesh set uses two atlas contours.
+PLUME_GROUPS = {
+    704: ("Smoke", range(0, PUFFS, 3)),
+    706: ("Smoke", [i for i in range(PUFFS) if i % 3]),
+    707: ("Wisp", range(0, 10, 2)),
+    708: ("Wisp", range(1, 10, 2)),
+}
+PLUME_GATES = {
+    label + str(i): gate for gate, (label, group) in PLUME_GROUPS.items() for i in group
+}
+
 
 def in_clearing(slope):
     """Horizontal sightline, measured as x / distance from the fixed eye."""
@@ -264,38 +276,42 @@ def build(Batch, material, eye, projected):
     slab(rod, brass, DRIVERS[0], DRIVERS[1], -0.045, 0.045, -0.81)
     emit_pair(rod, "CouplingRod", 0, 0, DRIVER_R)
 
-    # One lit slot per puff so the material opacity mailbox fades all four
+    # One lit slot per puff so the material opacity mailbox fades its
     # density contours together. The fixed eye only needs face-on cards.
     vapour = material("Vapour", (255, 255, 255), "vapour", lit=True)
     vapour["wf_opacity"] = 0.45
     vapour["wf_alpha_cutout"] = True
     vapour["wf_double_sided"] = True
-    for label, count, gate, z in [
-        ("Smoke", PUFFS, 704, 2.91),
-        ("Jet", JETS, 705, 0.47),
+    for label, count, layers, z in [
+        ("Smoke", PUFFS, range(4), 2.91),
+        ("Jet", JETS, range(4), 0.47),
+        ("Wisp", 10, (0, 2), 2.91),
     ]:
         for i in range(count):
             p = Batch()
-            w = rng.uniform(0.47, 0.62) if label == "Smoke" else 0.35
-            h = rng.uniform(0.32, 0.42) if label == "Smoke" else 0.31
-            for layer in range(4):
+            w = rng.uniform(0.47, 0.62) if label != "Jet" else 0.35
+            h = rng.uniform(0.32, 0.42) if label != "Jet" else 0.31
+            # Lean the two-contour cards along the plume so their edges
+            # overlap as they leave the stack, even with wider spacing.
+            lean = 0.72 * h if label == "Wisp" else 0
+            for layer in layers:
                 y = -0.006 * layer
                 u, v = (layer % 2) * 0.5, (layer // 2) * 0.5
                 a, b = (u, u + 0.5) if i % 2 else (u + 0.5, u)
                 p.face(
                     vapour,
                     [
-                        (-w, y, 0.18 - h),
-                        (w, y, 0.18 - h),
-                        (w, y, 0.18 + h),
-                        (-w, y, 0.18 + h),
+                        (-w + lean, y, 0.18 - h),
+                        (w + lean, y, 0.18 - h),
+                        (w - lean, y, 0.18 + h),
+                        (-w - lean, y, 0.18 + h),
                     ],
                     [(a, v + 0.5), (b, v + 0.5), (b, v), (a, v)],
                 )
             p.emit(
                 label + str(i),
                 (START, RAIL_Y - (0.85 if label == "Jet" else 0), RAIL_Z + z),
-                gate,
+                705 if label == "Jet" else PLUME_GATES[label + str(i)],
             )
     return mirror_scale
 
@@ -304,6 +320,9 @@ def director(ids, fields, mirror_scale, units, eye_z):
     """Derive each pass from wall time, so late entry never queues a crossing."""
     # The gates for each carriage sit behind the two wooded spurs.
     enter, leave = 7 * units, 34 * units
+    # Per-frame plume controls in the director's scratch mailboxes.
+    # 716 = opacity multiplier, 717/720 = width/height multipliers,
+    # 718 = selected detail, 719 = visibility independent of animation.
     rod_image_z = eye_z - (eye_z + RAIL_Z + DRIVER_R) * mirror_scale
     lines = [
         f"""
@@ -332,13 +351,15 @@ def director(ids, fields, mirror_scale, units, eye_z):
 
 : stack-wisp
     swap rail-t 4 / + puff-phase
-    puff-age dup .38 * .62 + * 713 write-mailbox
+    puff-age dup 718 read-mailbox 3 = if .38 * .62 + else .73 * .27 + then * 713 write-mailbox
     stack-x puff-age {units * 4 * (SPEED + 0.36):.6f} * - over rail-x
     puff-age 2 * puff-age dup * - 7.5 *
     puff-age 2.2 * rail-t .29 * - sin-rev puff-age * 1.3 * +
     {units * (RAIL_Z + 2.91) - 0.09:.6f} + over rail-z
-    puff-age 5.8 * 1.24 + over puff-scale
-    1 puff-age - dup * .30 *
+    puff-age 5.8 * 1.24 + dup 717 read-mailbox * 714 write-mailbox
+    720 read-mailbox * over INDEXOF_Z_SCALE swap write-actor-mailbox
+    714 read-mailbox over INDEXOF_X_SCALE swap write-actor-mailbox
+    1 puff-age - dup * .30 * 716 read-mailbox * .90 min
     rail-t 2 + 1 min 0 max *
     8.0 rail-t - puff-age 4 * + 1 min 0 max * swap puff-alpha ;
 : steam-jet
@@ -351,6 +372,7 @@ def director(ids, fields, mirror_scale, units, eye_z):
 
 cove-tick
 rail-time 710 write-mailbox
+0 704 write-mailbox 0 706 write-mailbox 0 707 write-mailbox 0 708 write-mailbox
 rail-t 16 < {fields["Train"]} setting & {fields["Parade"]} setting & if
     rail-t {SPEED * units} * {START * units} + 711 write-mailbox
     rail-t {SPEED / (tau * DRIVER_R):.8f} * 712 write-mailbox
@@ -378,19 +400,34 @@ rail-t 16 < {fields["Train"]} setting & {fields["Parade"]} setting & if
     lines += [
         f"""    revolutions cos-rev {units * 0.30} * dup {units * (RAIL_Z + DRIVER_R)} + {ids["CouplingRod"]} rail-z
     {-mirror_scale:.8f} * {units * rod_image_z:.8f} + {ids["CouplingRodLake"]} rail-z
-    {fields["Smoke"]} setting rail-t 12 < & 704 gate
-    {fields["Steam"]} setting 730 read-mailbox * 705 write-mailbox"""
+    {fields["Smoke"]} setting rail-t 12 < & if
+        {fields["Smoke detail"]} setting 718 write-mailbox
+        {fields["Draw smoke"]} setting 719 write-mailbox
+        718 read-mailbox 0 = if 3.6 1.45 1.6 else
+        718 read-mailbox 1 = if 2.95 1.16 1.12 else
+        718 read-mailbox 2 = if 2.1 1.22 1 else 1 1 1 then then then
+        720 write-mailbox 717 write-mailbox 716 write-mailbox"""
     ]
-    for label, count, gate in [("Smoke", PUFFS, 704), ("Jet", JETS, 705)]:
-        lines.append(f"    {gate} read-mailbox if")
-        for i in range(count):
-            idx = ids[label + str(i)]
+    # Run the exact same animation with drawing disabled for profiling.
+    conditions = {704: "2 >=", 706: "3 =", 707: "1 <=", 708: "1 ="}
+    for gate, (label, group) in PLUME_GROUPS.items():
+        count = PUFFS if label == "Smoke" else 10
+        lines.append(
+            f"        718 read-mailbox {conditions[gate]} if 719 read-mailbox {gate} write-mailbox"
+        )
+        for i in group:
             lines.append(
-                f"        {i / count:.6f} {idx} {'stack-wisp' if label == 'Smoke' else 'steam-jet'}"
+                f"            {i / count:.6f} {ids[label + str(i)]} stack-wisp"
             )
-        lines.append("    then")
+        lines.append("        then")
+    lines.append(f"""    then
+    {fields["Steam"]} setting 730 read-mailbox * 705 write-mailbox
+    705 read-mailbox if""")
+    for i in range(JETS):
+        lines.append(f"        {i / JETS:.6f} {ids['Jet' + str(i)]} steam-jet")
+    lines.append("    then")
     lines.append("else")
-    for gate in (704, 705, 730, 731, 732, 733, 740, 741, 742, 743):
+    for gate in (705, 730, 731, 732, 733, 740, 741, 742, 743):
         lines.append(f"    0 {gate} write-mailbox")
     lines.append("then")
     return "\n".join(lines)

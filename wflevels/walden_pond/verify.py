@@ -217,6 +217,19 @@ def check_railway(out, quiet):
             assert box[1] >= 188, (name, box)
         elif name in ("no-smoke", "no-steam"):
             assert box[3] < 190, (name, box)
+    # Visibility alone must remove every plume pixel. The VM test also
+    # compares per-puff transforms while the draw switch is disabled.
+    hidden = capture(out, "hidden-plume", time, **{"Smoke detail": 3, "Draw smoke": 0})
+    with Image.open(out / "no-smoke.png") as off:
+        assert not ImageChops.difference(hidden, off.convert("RGB")).getbbox()
+    looks = []
+    for detail, name in enumerate(("light", "balanced", "soft", "full")):
+        plume = capture(out, "plume-" + name, time, **{"Smoke detail": detail})
+        box = ImageChops.difference(plume, hidden).getbbox()
+        assert box and box[0] > 530 and box[3] < 190, (name, box)
+        assert all(ImageChops.difference(plume, other).getbbox() for other in looks)
+        looks.append(plume)
+
     # The far right beyond the hands isolates the scene from the current time.
     region = (550, 0, 960, 184)
 

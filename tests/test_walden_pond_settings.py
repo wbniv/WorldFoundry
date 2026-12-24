@@ -68,6 +68,11 @@ def sample(tmp_path_factory):
             "Loon dive": 1,
             "Marker flashes": 1,
             "Train": 1,
+            "Smoke": 1,
+            "Steam": 1,
+            "Train reflection": 1,
+            "Smoke detail": 1,
+            "Draw smoke": 1,
             "Ripples": 1,
             "Shore reflection": 1,
         }
@@ -90,6 +95,21 @@ def sample(tmp_path_factory):
             state[name] = writes[actors[name], ids[channel]]
         for name in ("IceDial", "Mirror", "MirrorWash", "Sheen"):
             state[name] = writes[actors[name], ids["MATERIAL_OPACITY"]]
+        state["plume"] = {
+            name: tuple(
+                writes[actor, ids[channel]]
+                for channel in (
+                    "X_POS",
+                    "Z_POS",
+                    "X_SCALE",
+                    "Z_SCALE",
+                    "MATERIAL_OPACITY",
+                )
+            )
+            for name, actor in actors.items()
+            if name.startswith(("Smoke", "Wisp"))
+            and (actor, ids["MATERIAL_OPACITY"]) in writes
+        }
         return state
 
     try:
@@ -360,3 +380,37 @@ def test_left_bank_follows_the_far_seasons(sample):
         for i in range(32):
             assert on[1200 + i] == on[1100 + i] == off[1100 + i]
             assert not off[1200 + i]
+
+
+def test_plume_detail_and_drawing_are_independent(sample):
+    gates = (704, 706, 707, 708)
+    for detail, prefix, indices, visible in (
+        (3, "Smoke", range(30), (1, 1, 0, 0)),
+        (0, "Wisp", range(0, 10, 2), (0, 0, 1, 0)),
+        (2, "Smoke", range(0, 30, 3), (1, 0, 0, 0)),
+        (1, "Wisp", range(10), (0, 0, 1, 1)),
+    ):
+        settings = {"Smoke detail": detail, "Crossing": 2}
+        frame = sample(10, 5, **settings)
+        assert tuple(frame[i] for i in gates) == visible
+        assert set(frame["plume"]) == {prefix + str(i) for i in indices}
+        for x, z, sx, sz, opacity in frame["plume"].values():
+            assert x > 0 and z > 0 and sx > 0 and sz > 0 and 0 <= opacity <= 1
+        hidden = sample(10, 5, **settings, **{"Draw smoke": 0})
+        assert hidden["plume"] == frame["plume"]
+        assert not any(hidden[i] for i in gates)
+        assert sample(10, 25, **settings)["plume"] == frame["plume"]
+        assert sample(10, 6, **settings)["plume"] != frame["plume"]
+        assert sample(10, 5, **settings, Steam=0)[705] == 0
+        for second, changes in (
+            (12, {}),
+            (17, {}),
+            (5, {"Smoke": 0}),
+            (5, {"Train": 0}),
+            (5, {"Parade": 0}),
+        ):
+            quiet = sample(10, second, **settings, **changes)
+            assert not any(quiet[i] for i in gates)
+            assert not quiet["plume"]
+            if changes == {"Smoke": 0}:
+                assert quiet[705] == quiet[740] == 1

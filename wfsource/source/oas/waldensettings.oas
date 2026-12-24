@@ -66,4 +66,8 @@ TYPEHEADER(Walden Settings,WaldenSettings)
     TYPEENTRYINT32(Merganser,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Swim in the open water on the right")
     TYPEENTRYINT32(Show ducklings,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Show the chosen brood only while the black duck hen is visible")
     PROPERTY_SHEET_FOOTER
+    PROPERTY_SHEET_HEADER(Locomotive smoke,1)
+    TYPEENTRYINT32(Smoke detail,,0,3,1,"Light|Balanced|Soft|Full",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Choose the density and softness of the stack plume")
+    TYPEENTRYINT32(Draw smoke,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Show the animated plume. Disable to measure animation alone while Smoke is enabled")
+    PROPERTY_SHEET_FOOTER
 TYPEFOOTER
