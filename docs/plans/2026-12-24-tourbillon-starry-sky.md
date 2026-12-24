@@ -270,7 +270,7 @@ Today's clock, without the sky, on cast1, three launches of the pack built at 09
 
     Will, 2026‑12‑24, after the Pixel and cast2 installs: "looks good".
 
-    **PASS:** your call. You did not say which screen you looked at, or comment on the twinkling or the Night setting separately.
+    **PASS:** your call. Later the same day, watching it on cast1: "sky looks amazing!"
 
 ### Checklist
 

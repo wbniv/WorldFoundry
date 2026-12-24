@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/949bdee72) | Record cast1 frame rates with the starry sky and connected rings |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/29815d72a) | Plan connected rings for the Triple-axis Tourbillon |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/53e0d59e5) | Record the starry sky on the Pixel and cast2, and the verdict |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/a7606ef9e) | Record that cast1 had no room for the pack with the starry sky |
@@ -7,6 +8,11 @@
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/810364edd) | Plan a starry sky for the Triple-axis Tourbillon |
 
 <!--history-meta v1
+949bdee72	author	Will Norris
+949bdee72	added	8
+949bdee72	deleted	7
+949bdee72	files	1
+949bdee72	body	17.94 to 18.32 fps over three launches, installed and verified by hash. No\nslower than before the rings, still under the 30 fps floor.\n\nCo-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqMwFQ6ccdpbpsRCBAH
 29815d72a	author	Will Norris
 29815d72a	added	2
 29815d72a	deleted	0
