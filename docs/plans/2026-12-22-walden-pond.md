@@ -8,7 +8,7 @@
 
 ## Implementation audit
 
-**24 December 2026** · The 27-clock bundle includes Mirror Cove. Cast1, Cast2 and Pixel passed installation and launcher checks for the release preceding the wildlife update. The [level guide](../../wflevels/walden_pond/README.md) describes the live controls. The maps, object catalogue and proposed settings below describe the larger design. [Walden Ducks](2026-12-23-walden-ducks-level.md) has a separate camera tour and schedule.
+**24 December 2026** · The 27-clock bundle includes Mirror Cove. Cast1, Cast2 and Pixel passed installation and launcher checks for the quarter-hour wildlife release. The [level guide](../../wflevels/walden_pond/README.md) describes the live controls. The maps, object catalogue and proposed settings below describe the larger design. [Walden Ducks](2026-12-23-walden-ducks-level.md) has a separate camera tour and schedule.
 
 | Area | In the level today | Still open |
 |---|---|---|
@@ -724,6 +724,18 @@ Each row ends with a review. Estimates are planning ranges in agent runs. Indepe
 - [x] The [director suite](../../tests/test_walden_pond_settings.py) passed all 20 tests on 24 December. It checks all three quarter-hour gates, late entry, review timing, POSE channel counts, wave and flash timing across 24 hours, independent switches, duck selection, ice progression in both directions at all five quality settings and smoke controls.
 - [x] The director requests no extra reflection view at full ice. The lower dial has its own geometry.
 - [x] Cast1 ran Low through Ultra at 1080p with sixteen ducks. The separate smoke study repeated the busiest stretch on Balanced.
+
+### Android deployment · 24 December
+
+The 27-clock APK built from `0b010e356` passed the asset checks. Both native libraries were present. The packaged Walden level and settings matched the committed inputs byte for byte. All three installed copies matched SHA-256 `99ba545d45ced056eafca0df404f38a0411338020832d381b437463a0c61b1ce`.
+
+| Device | Coordinator evidence | Result |
+|---|---|---|
+| Cast1 | J‑85f86028e644, J‑245f119a4046 | After two storage refusals, removal, installation and launcher verification passed. Clocks and Triple-axis Tourbillon were reselected. All 387 shared settings matched. The previous profiling build also exposed a Færy Garden light-filtering switch absent here. |
+| Cast2 | J‑03c7263e0ae6 | Installation and launcher verification passed. |
+| Pixel 8 Pro | J‑90de416ebae7, J‑9774f52fdd3e | Installation passed. The process exited during the first launcher check. A separate launcher check passed. |
+
+The [storage recovery procedure](../device-coordinator.md) applies to every APK update. Visual review of the solos on the TVs remains open.
 
 ### Remaining checks
 
