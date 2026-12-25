@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-25](https://github.com/wbniv/WorldFoundry/commit/43aca8f6a) | Close the tourbillon textures and starry sky: shipped, 43.5 to 50.1 fps on cast1 |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/29a11d43c) | Record the verdict on the starry sky on cast1 |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/949bdee72) | Record cast1 frame rates with the starry sky and connected rings |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/29815d72a) | Plan connected rings for the Triple-axis Tourbillon |
@@ -9,6 +10,11 @@
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/810364edd) | Plan a starry sky for the Triple-axis Tourbillon |
 
 <!--history-meta v1
+43aca8f6a	author	Will Norris
+43aca8f6a	added	16
+43aca8f6a	deleted	5
+43aca8f6a	files	1
+43aca8f6a	body	Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqMvEdss8qsJZt9F1Uc
 29a11d43c	author	Will Norris
 29a11d43c	added	1
 29a11d43c	deleted	1

@@ -265,7 +265,7 @@ Today's clock, without the sky, on cast1, three launches of the pack built at 09
 
     **FAIL:** installed and verified by hash, but 17.9 to 18.3 fps, under the 30 fps floor. The clock was already at 18.4 to 18.9 fps without the sky. These runs are on the pack with the connected rings; three earlier attempts with the sky alone were refused for storage, then one launch gave 17.53 fps.
 
-    Again on 2026‑12‑25, in the full pack with the painted textures, which cut the clock from about 90,000 vertices to 8,300:
+    Again on 2026‑12‑25, in the full pack with the painted textures, whose simpler shapes cut the scene from 59,798 triangles to 11,664:
 
     ```console
     $ task chromecast:profile DEVICE=chromecast-test-01 APP=clocks APK=clocks-full-47c5293a.apk LARGE_APK=336182131   (LEVEL triple_axis_tourbillon, ×3)

@@ -19,7 +19,7 @@ The clock was flat colours on thin tubes, so a texture had nowhere to show. Ever
 | Base | A dark slab | Black leather sides with a brass belt; a brushed slate top with a brass border, a sunk well and screws |
 | Arms | Plain bars with a ball on top | Brushed brass with two sunk panels, and a round cover over each bearing |
 
-The whole clock went from about 90,000 vertices to 8,300.
+Counted in the built level files, sky included, the scene went from 59,798 triangles and 36,940 vertices (`1802323e4`) to 11,664 triangles and 16,043 vertices. The simpler shapes, not the textures themselves, are the likely reason for the higher frame rate; CPU and GPU time were not measured separately. (An earlier version of this line said 90,000 vertices to 8,300, which the files do not support.)
 
 ## The textures
 
