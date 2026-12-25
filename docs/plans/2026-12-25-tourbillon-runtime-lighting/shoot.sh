@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Shoot the sketches' stills: lighting.png, steps.png, light.png, scenes.png and ideas.png. Run mockup.py first.
+# Shoot the sketches' stills: lighting.png, steps.png, light.png, scenes.png, ideas.png, form.png and forms.png. Run mockup.py first.
 #   bash docs/plans/2026-12-25-tourbillon-runtime-lighting/shoot.sh
 set -euo pipefail
 case "${1:-}" in -h|--help) sed -n '2,3p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;; esac
@@ -28,9 +28,13 @@ ideab light.html?idea=b
 ideac light.html?idea=c
 idead light.html?idea=all&move=3&clock=10:15
 ideae light.html?idea=e&steer=1
+form0 form.html?depth=0&opacity=100&at=1
+form1 form.html?depth=0&opacity=55&at=1
+form2 form.html?depth=50&opacity=100&at=1
+form3 form.html?depth=50&opacity=70&at=1
 L
 wait
-cp "$work/step5.png" lighting.png; cp "$work/scene1.png" light.png
+cp "$work/step5.png" lighting.png; cp "$work/scene1.png" light.png; cp "$work/form3.png" form.png
 python3 - "$work" <<'P'
 import sys
 from PIL import Image, ImageDraw, ImageFont
@@ -51,4 +55,6 @@ sheet('scenes.png', (150, 5, 855, 710), 3, (484, 484), [(f'scene{i}', n) for i, 
     ('As now', 'One lamp', 'Two lamps', 'Showcase', 'From behind', 'Candlelight'))])
 sheet('ideas.png', (0, 0, 1440, 900), 2, (720, 450), [('ideab', 'B  Place the lamp'), ('ideac', 'C  Moving light'),
     ('idead', 'D  Light from the minute hand, at 10:15'), ('ideae', 'E  Steer it live')])
+sheet('forms.png', (0, 0, 1440, 810), 2, (720, 405), [('form0', 'Today: depth 0%, opacity 100%'), ('form1', 'Opacity 55%'),
+    ('form2', 'Depth 50%'), ('form3', 'Depth 50%, opacity 70%')])
 P

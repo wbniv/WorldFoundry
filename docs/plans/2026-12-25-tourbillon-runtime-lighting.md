@@ -21,7 +21,7 @@ The Codex set ships in WF Clocks now and is the look to beat. In the full pack i
 
 [![The three rings with the lighting settings](2026-12-25-tourbillon-runtime-lighting/lighting.png)](2026-12-25-tourbillon-runtime-lighting/lighting.html)
 
-The page above is a sketch with its own shader, not the engine. The rings have their real sizes and the painted maps are the ones that ship; the flat maps and the relief are stand-ins. Its sun is also better placed than the clock's own, which [has never been aimed](#phase-3-control-of-the-lighting). The panel holds the settings the study would add. Watch it moving: with **Painted light** the glints travel round with the rings, with **Runtime light** they stay put.
+The page above is a sketch with its own shader, not the engine. The rings have their real sizes and the painted maps are the ones that ship; the flat maps and the relief are stand-ins. Its sun is also better placed than the clock's own directional light, which [has never been aimed](#phase-3-control-of-the-lighting). The panel holds the settings the study would add. Watch it moving: with **Painted light** the glints travel round with the rings, with **Runtime light** they stay put.
 
 ![The same moment at each step](2026-12-25-tourbillon-runtime-lighting/steps.png)
 
@@ -56,7 +56,7 @@ flowchart LR
 | **0 · Baseline** | Fixed test view and lap of the shipped clock on cast1, with GPU and CPU cost. Check whether relief stored at five bits a channel shows steps. | No | Numbers and captures recorded |
 | **1 · Flat maps** | `metal.py` paints a third set with colour, grain and cut-outs only, and a matching relief map. | No | No light left in the flat set: turning a tile changes nothing |
 | **2 · Highlights** | `METL` with Blinn–Phong, GGX and brushed highlights, on the three rings first, then the other metal. Also try brushed highlights **over the painted maps**, the cheap hybrid. Every reasonable option is a level setting, including which shader each group of parts uses. | **Yes** | All settings work live; other levels render the same pixels as before |
-| **3 · Lighting control** | You choose and move the lamps from the settings. [Options below](#phase-3-control-of-the-lighting). | None for the first part; new kinds of lamp follow the [survey](#what-the-engine-could-add) | Each row changes the picture live; the defaults still match the shipped clock |
+| **3 · Lighting control** | You choose, place, move and steer the lamps, through a [settings form with depth and opacity](#the-form-depth-and-opacity) that no longer hides the clock. [Options below](#phase-3-control-of-the-lighting). | The form's depth, opacity and not pausing; none for the lamps. New kinds of lamp follow the [survey](#what-the-engine-could-add) | Each row changes the picture live, with the form open; the defaults still match the shipped clock |
 | **4 · Relief** | Bevels, screws, jewel domes and settings catch the light. Then the wheels, caps, arms, plate and dial. | **Yes** | Edges read at the clock's size on the TV without sparkling |
 | **5 · Reflections** | The lamps' own light, reflected as soft pools in the metal. Pure light: no room, window or lamp to see. | **Yes** | It adds to the look at a cost we can afford |
 | **6 · Decide** | Painted, runtime and hybrid side by side on the TV, moving. | No | You pick one; the losers leave the level |
@@ -85,7 +85,7 @@ New live rows in the clock's Level Settings, defaulting to what ships. Will, 202
 | Metal | Painted light, Runtime light | Painted light |
 | Highlights | Off, Blinn–Phong, GGX, Brushed | Off |
 | Phase 2's other choices: shader per group of parts, maps, strength, sharpness, stretch, metal colour | Being worked out in Phase 2 | What ships |
-| Lighting, Turn, Raise, Brightness, Warmth, Room light, Movement | [Phase 3](#phase-3-control-of-the-lighting) | What ships |
+| Lighting, Turn, Raise, Brightness, Warmth, Room light, Movement, Form depth, Form opacity | [Phase 3](#phase-3-control-of-the-lighting) | What ships |
 | Relief | 0 to 100% | 0% |
 | Reflections | 0 to 100% | 0% |
 
@@ -109,27 +109,27 @@ The page above is a sketch you can use: pick an idea at the bottom, then change 
 
 **Three facts from the code shape this phase:**
 
-- **The clock's sun has never been aimed.** It has no rotation, so it shines dead level from the left. With painted light that hardly shows; a runtime highlight needs a better place to come from.
-- **By Day the even light is already at 100%,** so a lamp has almost no room to show. Any useful control has to turn that down too.
-- **On a TV the settings form covers most of the screen.** Placing a lamp with sliders there is nearly blind. Ready-made sets do not have that problem, and neither does a phone beside the TV.
+- **One of the clock's two lights has never been aimed.** The ambient light has no direction and needs none. The other, an actor called `Sun`, is a directional light with a colour but no rotation, so it shines dead level from the left. With painted light that hardly shows; a runtime highlight needs a better place to come from.
+- **By Day the ambient light is already at 100%,** so a lamp has almost no room to show. Any useful control has to turn that down too. The settings call it Room light.
+- **On a TV the settings form hides the clock completely, and pauses it.** It paints a solid sheet over the whole screen, and the level's script stops until it closes. A lamp moved there would not be seen, or even move. The [see-through form](#the-form-depth-and-opacity) fixes that.
 
 ### Ideas
 
 | | What you do | Good | Less good |
 |---|---|---|---|
 | **A · Scenes** | Choose from ready-made sets of lamps | One row, works with a remote, every choice checked | No fine control |
-| **B · Place the lamp** | Sliders for direction, height, brightness, warmth and room light | Full control | Nearly blind on the TV |
+| **B · Place the lamp** | Sliders for direction, height, brightness, warmth and room light | Full control | Blind on the TV without the see-through form |
 | **C · Moving light** | The lamps circle slowly or swing | Shows off brushed metal: the bright wedges slide even on a still ring | Another thing moving |
 | **D · Light that tells time** | The light comes from where the minute hand points, or follows the day's sun from left to right | Belongs to a clock, and changes through the day by itself | At half past, the light comes from below |
-| **E · Steer it live** | Arrow keys move the lamp with no form in the way; a small dial shows where it is | The most direct | Only when the clock is opened as an app. As a screensaver, any key wakes the TV |
+| **E · Steer it live** | Arrow keys move the lamp with no form in the way; a small dial shows where it is | The most direct | Two more things to learn: which keys, and the dial |
 
 ![The six ready-made sets](2026-12-25-tourbillon-runtime-lighting/scenes.png)
 
 ![Ideas B to E](2026-12-25-tourbillon-runtime-lighting/ideas.png)
 
-### Recommended: A to D on one sheet, E later
+### Recommended: all five
 
-They fit together: a scene sets the lamps, the sliders adjust that scene, and Movement moves the result.
+They fit together: a scene sets the lamps, the sliders or the arrow keys adjust that scene, and Movement moves the result. Steering changes the same Turn and Raise values as the sliders, so it is saved with them.
 
 | Row | Values | Default |
 |---|---|---|
@@ -141,7 +141,7 @@ They fit together: a scene sets the lamps, the sliders adjust that scene, and Mo
 | Room light | 0 to 100% | 100% |
 | Movement | Still, Slow circle, Swing, Minute hand, Follow the day | Still |
 
-- **All of this uses lights the engine already has:** three directional lamps and the even light, each with live colour and direction. The clock's director script does the rest, so it works on GL, Metal and the web alike, and even with today's painted maps.
+- **All of this uses lights the engine already has:** three directional lamps, whose colour and direction can change live, and the ambient light, whose colour can. The clock's director script does the rest, so it should work on GL, Metal and the web alike, and even with today's painted maps.
 - **Turn and Raise grey out** while the time aims the lamp.
 - **At Night,** the lamps of the five new scenes stay lit, and only the sky and the room light dim. "As now" keeps today's Night.
 
@@ -150,12 +150,46 @@ flowchart LR
     A["Lighting<br/>picks a scene"] --> R["Director script,<br/>every frame"]
     B["Turn, Raise, Brightness,<br/>Warmth, Room light"] --> R
     C["Movement"] --> R
+    K["Arrow keys,<br/>form closed"] --> B
     T["Clock time and<br/>Time of day"] --> R
     R --> L["Three lamps:<br/>direction and colour"]
-    R --> M["Even light:<br/>level and colour"]
+    R --> M["Ambient light:<br/>level and colour"]
     L --> E["Metal shader and<br/>ordinary materials"]
     M --> E
 ```
+
+### The form: depth and opacity
+
+Will, 2026‑12‑25: "i like the idea of a z-depth for the level settings dialog box / perhaps also opacity?"
+
+[![The settings form standing among the rings](2026-12-25-tourbillon-runtime-lighting/form.png)](2026-12-25-tourbillon-runtime-lighting/form.html)
+
+Today the form is painted flat over everything. With a **depth** it stands at a place in the scene, so whatever is nearer passes in front of it; the rings would turn through it. With **opacity** its background thins out and the clock shows behind. The sketch above does both: use the arrow keys, and **Display** for the two new rows.
+
+![Today, opacity alone, depth alone, and both](2026-12-25-tourbillon-runtime-lighting/forms.png)
+
+| Row | Values | Default |
+|---|---|---|
+| Form depth | 0 to 100%: nearest the viewer to behind everything | 0%, as today |
+| Form opacity | 0 to 100% | 100%, as today |
+
+- **The words never fade.** Opacity changes the backgrounds only.
+- **The backgrounds must not stack.** The form paints a dark sheet, then the panel, then each row. Made see-through one by one, 70% would hide about 97% of the clock behind a row. Each point gets one background, so 70% means 70%.
+- **The row you are on, and its help line, stay in front and solid.** Otherwise a ring could cover the very setting you are changing.
+- **Depth does not resize the form.** It stays the same size on screen and readable from the sofa; only what covers it changes.
+- **The clock keeps running behind the form.** The engine pauses the level today, so nothing would turn and no lamp would move. This clock asks to keep running; other levels keep the pause, because in a game it is what you want.
+
+```mermaid
+flowchart TD
+    S["Scene drawn,<br/>with its depths"] --> P["Form backgrounds,<br/>at Form depth and opacity"]
+    P --> W["Form words,<br/>at Form depth, always solid"]
+    W --> F["Focused row and help,<br/>always in front"]
+    R["Level script keeps running<br/>while the form is open"] --> S
+```
+
+**Work.** The engine draws the form's panel and words through separate paths, and only the glyph path can test depth now. The panel path needs the same test on GL and Metal. Levels with bloom or reduced resolution draw the scene to a separate target, so its depths have to be made available there; this clock does not use that, so it comes first. Drawing the clock behind an open form also costs frames, to be measured on cast1.
+
+**Where the rows go.** On this clock first. If you like them on the TV, they move to the Display sheet that every level shares.
 
 ### What the engine could add
 
@@ -203,7 +237,8 @@ To repeat: `TOURBILLON_MAPS=flat bash wflevels/triple_axis_tourbillon/build.sh` 
 |---|---|---|
 | **Change the shaders in Phases 2, 4 and 5**, as a separate material | It is the study; ordinary materials keep their programs | Phases 0 and 1 still give us clean maps |
 | ~~Reflect a workshop~~ **Reflect only light** (decided 2026‑12‑25) | Will: "no actual lamp or workshop to show. just lamp(s)' lighting in the abstract / pure light only" | |
-| **Build Phase 3 as ideas A to D on one sheet**, and leave E for later | A to D need no engine change and work as a screensaver | Any of the five alone, or E as well |
+| **Build Phase 3 as all five ideas, A to E** | They share the same few values, and steering works as well as the form does | Any of them alone |
+| **Keep the focused row in front and solid**, whatever the form's depth | A ring could otherwise hide the setting you are changing | The whole form takes its place in depth, the focused row included |
 | **Start with GL on cast1**; Metal and the web only if runtime wins | It answers the question soonest | Every phase costs more |
 | **Hold the 30 fps floor** for all three launches | Our usual floor, and the painted set manages it | Accept a lower rate for this clock |
 
@@ -269,6 +304,8 @@ Bloom around the highlights; changing the clock's shapes; bringing the engine's 
 6. cast1, a 30-second moving recording of the small gears at each step: no sparkle that the painted set does not have.
 7. On the TV, moving: which one looks most like the concept picture. That is your call.
 8. Desktop engine, Phase 3: each Lighting scene, each end of every slider and each Movement at two moments gives a different picture, and a lamp turned right lights the clock's right side.
+9. Desktop engine, Phase 3, form open: at depth 0% and opacity 100% it matches today's form pixel for pixel; at 50% depth a ring crosses in front of it, and the focused row is never covered; the clock goes on turning, and a changed lamp shows at once.
+10. cast1, Phase 3, form open over the close-up: fps recorded at 100% and 70% opacity, at depth 0% and 50%; Baseline still pauses while its form is open.
 
 ### Checklist
 

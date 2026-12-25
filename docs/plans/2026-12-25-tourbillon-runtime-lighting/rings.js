@@ -7,14 +7,14 @@ uniform mat3 R; uniform mat4 VP; out vec3 P,N,T; out vec2 U;
 void main(){P=R*p;N=R*n;T=R*t;U=uv;gl_Position=VP*vec4(P,1.);}`;
 const FS=`#version 300 es
 precision highp float; in vec3 P,N,T; in vec2 U; out vec4 o;
-uniform sampler2D baked,flat_,mat_; uniform vec3 eye,amb,lampD[3],lampC[3]; uniform float tex,hi,re,rf,steel;
+uniform sampler2D baked,flat_,mat_; uniform float cut; uniform vec3 fwd,eye,amb,lampD[3],lampC[3]; uniform float tex,hi,re,rf,steel;
 // Pure light, no room: each lamp is a soft pool where it stands, over a faint all-round glow.
 vec3 glow(vec3 d,float r){
   vec3 c=amb*mix(.10,.34,smoothstep(-.7,.9,d.z));
   for(int i=0;i<3;i++) c+=lampC[i]*1.3*smoothstep(.70-.35*r,.99,dot(d,lampD[i]));
   return c;}
 void main(){
-  vec4 b=texture(baked,U),f=texture(flat_,U); if(f.a<.5) discard;
+  vec4 b=texture(baked,U),f=texture(flat_,U); if(f.a<.5) discard; if(cut>0.&&dot(P-eye,fwd)>cut) discard;   // cut: only what is nearer than this
   vec3 m=texture(mat_,U).rgb, n=normalize(N), t=normalize(T), v=normalize(eye-P);
   if(dot(n,v)<0.) n=-n; vec3 bi=normalize(cross(n,t));
   vec3 a=mix(b.rgb,f.rgb,tex);
@@ -56,8 +56,8 @@ const f=nz(eye.map(x=>-x)),rt=nz(cr(f,[0,0,1])),up=cr(rt,f),k=1/Math.tan(.375),a
 const V=[rt[0],up[0],-f[0],0,rt[1],up[1],-f[1],0,rt[2],up[2],-f[2],0,-dt(rt,eye),-dt(up,eye),dt(f,eye),1],PJ=[k/as,0,0,0,0,k,0,0,0,0,-(fa+n)/(fa-n),-1,0,0,-2*fa*n/(fa-n),0];
 const VP=[];for(let c=0;c<4;c++)for(let r=0;r<4;r++){let s=0;for(let j=0;j<4;j++)s+=PJ[j*4+r]*V[c*4+j];VP.push(s);}
 // look: {bg, amb, lamps:[[direction, colour] up to 3], tex, hi, re, rf}
-function drawRings(t,look){gl.viewport(0,0,gl.canvas.width,gl.canvas.height);gl.clearColor(...look.bg,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);
- gl.uniformMatrix4fv(u('VP'),false,VP);gl.uniform3fv(u('eye'),eye);gl.uniform3fv(u('amb'),look.amb);
+function drawRings(t,look){gl.viewport(0,0,gl.canvas.width,gl.canvas.height);gl.clearColor(...(look.cut?[0,0,0,0]:[...look.bg,1]));gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);
+ gl.uniformMatrix4fv(u('VP'),false,VP);gl.uniform3fv(u('eye'),eye);gl.uniform3fv(u('fwd'),f);gl.uniform1f(u('cut'),look.cut||0);gl.uniform3fv(u('amb'),look.amb);
  const D=[],C=[];for(let i=0;i<3;i++){const l=look.lamps[i]||[[0,0,1],[0,0,0]];D.push(...nz(l[0]));C.push(...l[1]);}
  gl.uniform3fv(u('lampD'),D);gl.uniform3fv(u('lampC'),C);for(const k of ['tex','hi','re','rf'])gl.uniform1f(u(k),look[k]);
  let R=mul(RX(1.15),RY(.25));const w=[RX(t*.30),mul(RX(1.0),RY(t*.42)),mul(RY(.9),RX(t*.55))];
