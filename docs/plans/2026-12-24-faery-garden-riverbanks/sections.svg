@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="384" viewBox="0 0 960 384" role="img" aria-labelledby="title desc">
+<title id="title">How six sections replace twelve</title>
+<desc id="desc">Each bank retains three reaches, split at minus five and fourteen metres. Joining each inner strip to the outer ground removes six sections.</desc>
+<rect width="960" height="384" rx="14" fill="#f4f7f5"/>
+<g font-family="sans-serif" fill="#163933" text-anchor="middle">
+<text x="240" y="34" font-size="21" font-weight="bold">Previous · 12 sections</text>
+<text x="720" y="34" font-size="21" font-weight="bold">Current · 6 sections</text>
+<text x="480" y="358" font-size="15">Same stream, slopes and ground · the inner and outer strips now share one light list per reach</text>
+<polygon fill="#83c5d5" points="216.0,324.8 219.5,258.9 224.9,246.1 230.2,235.2 235.6,224.2 237.3,209.5 239.1,200.4 239.1,167.4 239.1,61.3 249.8,61.3 249.8,167.4 249.8,200.4 251.6,209.5 253.3,224.2 255.1,235.2 256.9,246.1 260.5,258.9 264.0,324.8" stroke="white" stroke-width="2"/>
+<polygon fill="#a6d5a5" points="216.0,324.8 219.5,258.9 224.9,246.1 230.2,235.2 193.5,235.2 188.1,246.1 182.8,258.9 179.2,324.8" stroke="white" stroke-width="2"/>
+<polygon fill="#d5e5bf" points="179.2,324.8 182.8,258.9 188.1,246.1 193.5,235.2 51.1,235.2 45.7,246.1 40.4,258.9 36.8,324.8" stroke="white" stroke-width="2"/>
+<text x="129" y="279" font-size="15">South</text>
+<polygon fill="#a6d5a5" points="264.0,324.8 260.5,258.9 256.9,246.1 255.1,235.2 291.9,235.2 293.7,246.1 297.2,258.9 300.8,324.8" stroke="white" stroke-width="2"/>
+<polygon fill="#d5e5bf" points="300.8,324.8 297.2,258.9 293.7,246.1 291.9,235.2 434.3,235.2 436.1,246.1 439.6,258.9 443.2,324.8" stroke="white" stroke-width="2"/>
+<text x="351" y="279" font-size="15">South</text>
+<polygon fill="#a6d5a5" points="230.2,235.2 235.6,224.2 237.3,209.5 239.1,200.4 202.4,200.4 200.6,209.5 198.8,224.2 193.5,235.2" stroke="white" stroke-width="2"/>
+<polygon fill="#d5e5bf" points="193.5,235.2 198.8,224.2 200.6,209.5 202.4,200.4 60.0,200.4 58.2,209.5 56.4,224.2 51.1,235.2" stroke="white" stroke-width="2"/>
+<text x="129" y="222" font-size="15">Middle</text>
+<polygon fill="#a6d5a5" points="255.1,235.2 253.3,224.2 251.6,209.5 249.8,200.4 286.5,200.4 288.3,209.5 290.1,224.2 291.9,235.2" stroke="white" stroke-width="2"/>
+<polygon fill="#d5e5bf" points="291.9,235.2 290.1,224.2 288.3,209.5 286.5,200.4 428.9,200.4 430.7,209.5 432.5,224.2 434.3,235.2" stroke="white" stroke-width="2"/>
+<text x="351" y="222" font-size="15">Middle</text>
+<polygon fill="#a6d5a5" points="239.1,200.4 239.1,167.4 239.1,61.3 202.4,61.3 202.4,167.4 202.4,200.4" stroke="white" stroke-width="2"/>
+<polygon fill="#d5e5bf" points="202.4,200.4 202.4,167.4 202.4,61.3 60.0,61.3 60.0,167.4 60.0,200.4" stroke="white" stroke-width="2"/>
+<text x="129" y="135" font-size="15">North</text>
+<polygon fill="#a6d5a5" points="249.8,200.4 249.8,167.4 249.8,61.3 286.5,61.3 286.5,167.4 286.5,200.4" stroke="white" stroke-width="2"/>
+<polygon fill="#d5e5bf" points="286.5,200.4 286.5,167.4 286.5,61.3 428.9,61.3 428.9,167.4 428.9,200.4" stroke="white" stroke-width="2"/>
+<text x="351" y="135" font-size="15">North</text>
+<polygon fill="#83c5d5" points="696.0,324.8 699.5,258.9 704.9,246.1 710.2,235.2 715.5,224.2 717.3,209.5 719.1,200.4 719.1,167.4 719.1,61.3 729.8,61.3 729.8,167.4 729.8,200.4 731.6,209.5 733.4,224.2 735.1,235.2 736.9,246.1 740.5,258.9 744.0,324.8" stroke="white" stroke-width="2"/>
+<polygon fill="#a6d5a5" points="696.0,324.8 699.5,258.9 704.9,246.1 710.2,235.2 531.1,235.2 525.7,246.1 520.4,258.9 516.8,324.8" stroke="white" stroke-width="2"/>
+<text x="609" y="279" font-size="15">South</text>
+<polygon fill="#a6d5a5" points="744.0,324.8 740.5,258.9 736.9,246.1 735.1,235.2 914.3,235.2 916.1,246.1 919.6,258.9 923.2,324.8" stroke="white" stroke-width="2"/>
+<text x="831" y="279" font-size="15">South</text>
+<polygon fill="#a6d5a5" points="710.2,235.2 715.5,224.2 717.3,209.5 719.1,200.4 540.0,200.4 538.2,209.5 536.4,224.2 531.1,235.2" stroke="white" stroke-width="2"/>
+<text x="609" y="222" font-size="15">Middle</text>
+<polygon fill="#a6d5a5" points="735.1,235.2 733.4,224.2 731.6,209.5 729.8,200.4 908.9,200.4 910.7,209.5 912.5,224.2 914.3,235.2" stroke="white" stroke-width="2"/>
+<text x="831" y="222" font-size="15">Middle</text>
+<polygon fill="#a6d5a5" points="719.1,200.4 719.1,167.4 719.1,61.3 540.0,61.3 540.0,167.4 540.0,200.4" stroke="white" stroke-width="2"/>
+<text x="609" y="135" font-size="15">North</text>
+<polygon fill="#a6d5a5" points="729.8,200.4 729.8,167.4 729.8,61.3 908.9,61.3 908.9,167.4 908.9,200.4" stroke="white" stroke-width="2"/>
+<text x="831" y="135" font-size="15">North</text>
+<text x="480" y="205.4" font-size="14">14 m</text>
+<text x="480" y="240.2" font-size="14">-5 m</text>
+</g></svg>

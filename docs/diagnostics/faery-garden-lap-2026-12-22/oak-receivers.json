@@ -1,0 +1,312 @@
+{
+  "120": {
+    "local_static_samples": 4231175,
+    "passing_by_fixture_count": {
+      "0": {
+        "dial": 79515,
+        "bench": 9656,
+        "dialflowers": 6565,
+        "unresolved": 3149,
+        "river0": 2968,
+        "flowers0": 2737,
+        "porch": 1197
+      },
+      "1": {
+        "dial": 246311,
+        "fourknots": 73720,
+        "unresolved": 66095,
+        "cap3": 25771,
+        "crown2": 4777,
+        "crown4": 3768,
+        "crown3": 3664,
+        "bell0": 1426,
+        "window4": 1150,
+        "meadow0": 376
+      },
+      "2": {
+        "unresolved": 195045,
+        "cap4": 77056,
+        "bridge": 31916,
+        "cap3": 15590
+      },
+      "3": {
+        "oaktrunk": 498529,
+        "oakbranches": 202455,
+        "cascade": 42743,
+        "unresolved": 4808,
+        "flowers0": 963
+      },
+      "4": {
+        "oakbranches": 110061
+      },
+      "5": {
+        "oakroots": 471738
+      },
+      "7": {
+        "banks": 364074,
+        "sky": 115112,
+        "hills2": 96672,
+        "hills0": 94202,
+        "hills1": 56411,
+        "water": 37170,
+        "hills5": 22071,
+        "hills3": 21430,
+        "hills4": 4993
+      },
+      "8": {
+        "banks": 592357,
+        "sky": 165640,
+        "hills2": 142687,
+        "hills0": 134999,
+        "hills1": 74109,
+        "water": 48403,
+        "hills5": 37178,
+        "hills3": 29764,
+        "hills4": 10154
+      }
+    }
+  },
+  "170": {
+    "local_static_samples": 3930845,
+    "passing_by_fixture_count": {
+      "0": {
+        "unresolved": 2006
+      },
+      "1": {
+        "unresolved": 97655,
+        "flowers0": 1867,
+        "meadow0": 577
+      },
+      "2": {
+        "unresolved": 201546,
+        "bridge": 191032,
+        "cap3": 172535,
+        "meadow0": 378
+      },
+      "3": {
+        "cascade": 620335,
+        "unresolved": 217351
+      },
+      "4": {
+        "hills4": 1124
+      },
+      "5": {
+        "hills5": 23689,
+        "hills1": 19711
+      },
+      "6": {
+        "banks": 1148747,
+        "hills0": 372371,
+        "water": 235092,
+        "hills2": 227290,
+        "sky": 118919,
+        "hills3": 114290,
+        "hills1": 84756,
+        "hills5": 71381,
+        "hills4": 8193
+      }
+    }
+  },
+  "215": {
+    "local_static_samples": 3586427,
+    "passing_by_fixture_count": {
+      "0": {
+        "bench": 197184,
+        "dial": 108029,
+        "fourknots": 31203,
+        "flowers0": 12642,
+        "dialflowers": 3059,
+        "river0": 2484,
+        "unresolved": 1861,
+        "porch": 1798,
+        "tool3": 171
+      },
+      "1": {
+        "cap3": 70254,
+        "unresolved": 59120,
+        "cap4": 54218,
+        "hills4": 6657,
+        "oakbranches": 5636,
+        "window4": 800,
+        "flowers0": 709,
+        "crown1": 35
+      },
+      "2": {
+        "cascade": 85843,
+        "bridge": 53622,
+        "hills0": 52056,
+        "unresolved": 44791,
+        "hills1": 31697,
+        "hills2": 30038,
+        "hills5": 19519,
+        "hills3": 11754,
+        "hills4": 9213,
+        "flowers0": 1093
+      },
+      "3": {
+        "oaktrunk": 342497,
+        "hills0": 163623,
+        "hills1": 94024,
+        "oakroots": 92460,
+        "hills2": 65736,
+        "cascade": 52648,
+        "hills5": 29766,
+        "hills3": 22254,
+        "hills4": 4794
+      },
+      "4": {
+        "oakroots": 381866,
+        "hills2": 71725,
+        "hills0": 53935,
+        "hills1": 30301,
+        "hills3": 21007
+      },
+      "5": {
+        "banks": 596896,
+        "water": 233319,
+        "sky": 180834
+      },
+      "6": {
+        "banks": 155583,
+        "water": 56366,
+        "sky": 41307
+      }
+    }
+  },
+  "225": {
+    "local_static_samples": 3147449,
+    "passing_by_fixture_count": {
+      "0": {
+        "dial": 3383,
+        "bench": 2215,
+        "river0": 931,
+        "fourknots": 533,
+        "unresolved": 348,
+        "tool3": 273,
+        "porch": 155,
+        "tool0": 117,
+        "dialflowers": 67
+      },
+      "1": {
+        "unresolved": 55033,
+        "cap3": 41038,
+        "crown1": 16081,
+        "meadow0": 2062,
+        "river0": 1776,
+        "dial": 1435,
+        "flowers0": 1422,
+        "fourknots": 526,
+        "tool2": 123
+      },
+      "2": {
+        "unresolved": 87857,
+        "oaktrunk": 56962,
+        "oakroots": 45143,
+        "crown3": 26028,
+        "crown0": 23498,
+        "crown2": 22894,
+        "crown4": 6960,
+        "flowers0": 4186,
+        "bridge": 1190,
+        "meadow0": 652
+      },
+      "3": {
+        "unresolved": 292845,
+        "oakbranches": 85597
+      },
+      "4": {
+        "cascade": 110417,
+        "unresolved": 18399
+      },
+      "5": {
+        "unresolved": 84150
+      },
+      "8": {
+        "banks": 1222968,
+        "sky": 238585,
+        "hills2": 198661,
+        "hills0": 147299,
+        "hills1": 118519,
+        "hills5": 75647,
+        "hills3": 73853,
+        "water": 53462,
+        "hills4": 24159
+      }
+    }
+  },
+  "255": {
+    "local_static_samples": 3573694,
+    "passing_by_fixture_count": {
+      "0": {
+        "river0": 976,
+        "unresolved": 81,
+        "tool1": 45
+      },
+      "1": {
+        "crown0": 137954,
+        "cap3": 94853,
+        "crown2": 90111,
+        "crown3": 79441,
+        "crown1": 53087,
+        "unresolved": 42695,
+        "crown4": 23190,
+        "cap4": 17506,
+        "flowers0": 2075,
+        "meadow0": 1352,
+        "window4": 139,
+        "tool2": 40
+      },
+      "2": {
+        "unresolved": 154478,
+        "oaktrunk": 145980,
+        "oakbranches": 90044,
+        "bridge": 81952,
+        "cascade": 56440,
+        "crown4": 4703,
+        "flowers0": 585
+      },
+      "3": {
+        "oakroots": 133997,
+        "oakbranches": 93571,
+        "flowers0": 1241
+      },
+      "4": {
+        "cascade": 234536,
+        "oakbranches": 46382
+      },
+      "5": {
+        "banks": 145354,
+        "sky": 83672,
+        "hills0": 48974,
+        "water": 39800,
+        "hills3": 20099,
+        "hills1": 13342,
+        "hills2": 12566,
+        "hills5": 10719,
+        "hills4": 6814
+      },
+      "6": {
+        "banks": 467641,
+        "sky": 232260,
+        "hills0": 154932,
+        "water": 128391,
+        "hills3": 73171,
+        "hills1": 41764,
+        "hills2": 39198,
+        "hills5": 32213,
+        "hills4": 20970
+      },
+      "7": {
+        "banks": 166888,
+        "sky": 72754,
+        "hills0": 54188,
+        "water": 46459,
+        "hills3": 27687,
+        "hills1": 14635,
+        "hills2": 13590,
+        "hills5": 10714,
+        "hills4": 7445
+      }
+    }
+  }
+}

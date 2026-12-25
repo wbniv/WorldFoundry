@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/c1e464c38) | Paint the Triple-axis Tourbillon after its concept picture |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/1802323e4) | Close the tourbillon ring joints: passed on cast1 |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/18430b7df) | Index the light filtering and Færy Garden riverbank experiments |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/b2e7b9f9e) | Connect the Triple-axis Tourbillon's rings |
@@ -207,6 +208,11 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+c1e464c38	author	Will Norris
+c1e464c38	added	1
+c1e464c38	deleted	0
+c1e464c38	files	1
+c1e464c38	body	Every surface now carries a painted texture in the concept's colours: slotted\nbrass and steel bands with jewels at the pivots, toothed wheels, a gilt balance\nwith a hairspring, a sunburst dial, a leather and slate base and brushed arms.\nThe slots and gaps are holes in the textures, drawn with the cut-out material.\nThe surfaces became flat bands and discs to carry them; joints and motion are\nunchanged, and the clock went from about 90,000 vertices to 8,300.\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqMwFQ6ccdpbpsRCBAH
 1802323e4	author	Will Norris
 1802323e4	added	1
 1802323e4	deleted	1

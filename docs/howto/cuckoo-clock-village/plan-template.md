@@ -169,6 +169,11 @@ The directory (`wflevels/<id>/` with `build.sh`, `timeline.py`, `forth.py`, the 
 order of work (the HOWTO's Process), and the gates: the layout checks print "layout holds together", the timeline
 self-test, the VM test, the PC run, then device checks in the HOWTO's batch order.
 
+Two gates that every plan needs, from the [level checklist](../screensaver-level-checklist.md#design-and-authoring):
+an engine capture beside the visual target, checked against a written list of what must match; and, for every moving
+part, what it is mounted on, with a test of the model that the mounts hold. A check that the engine matches the model
+does not count: it passes when the model is wrong.
+
 ## Implementation phases
 
 Divide the build into phases after the HOWTO's Process, each ending at a gate that Will reviews before the next starts. Give a Mermaid flowchart of the phases and their gates, and a table with, for each phase: the deliverable; the gate (the checks that must pass); what is measured on cast1; the tier of agent that builds it (T0 to T4, with a one-line reason); the estimated agent runs; what Will reviews before the next phase; and what can run in parallel. The usual split, to adjust to what the plan found:

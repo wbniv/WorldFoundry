@@ -89,12 +89,17 @@ def words(ids, fields, units, birds, eye):
     1169 read-mailbox .025 * {joint("neck", "y")} write-mailbox
     1170 27
   then 8 bird-id deform-block drop ;
+: save-wake ( position axis -- position )
+  chick if drop else
+    over over if 1508 read-mailbox sin-rev else 1508 read-mailbox cos-rev then
+    .18 * - swap bird 12 - 0 max 2 * + 1500 + write-mailbox
+  then ;
 : bird-loop ( x y rx ry phase -- )
   fraction 1167 write-mailbox
   over over bird-phase cos-rev * swap bird-phase sin-rev * negate
-  atan2-rev 1 + fraction INDEXOF_ROTATION_C bird-put
-  bird-phase sin-rev * rot + {units * SPACE} * {eye.y * units * (1 - SPACE)} + INDEXOF_Y_POS bird-put
-  bird-phase cos-rev * + {units * SPACE} * INDEXOF_X_POS bird-put
+  atan2-rev 1 + fraction dup 1508 write-mailbox INDEXOF_ROTATION_C bird-put
+  bird-phase sin-rev * rot + 1 save-wake {units * SPACE} * {eye.y * units * (1 - SPACE)} + INDEXOF_Y_POS bird-put
+  bird-phase cos-rev * + 0 save-wake {units * SPACE} * INDEXOF_X_POS bird-put
   {eye.z * units * (1 - SPACE)} dup INDEXOF_Z_POS bird-put
   bird-time .7 * bird .31 * + sin-rev {units * SPACE * 0.004} * + INDEXOF_Z_POS bird-id write-actor-mailbox ;
 : bird-swim

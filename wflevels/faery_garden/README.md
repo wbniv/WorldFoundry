@@ -72,11 +72,21 @@ ran **on at 23.80 FPS**, then **off at 22.95 FPS**. At 255 seconds it reached
 lap held at 20 FPS at 170 seconds and 19.93 FPS over the slowest 15 seconds.
 Keep filtering off by default.
 
+### Testing the old oak
+
+**Rendering → Split old oak** starts off. The live switch replaces the whole oak with separate branches, roots, and trunk with door. Keep **Split riverbanks** off and **Filter lights per draw** on for the oak comparison. The two geometry switches also work independently.
+
+The exporter checks the original bake first. Both layouts reuse the same origin, triangle positions, winding, materials, texture coordinates and lightmap charts. Blender previews the whole oak. The test adds three actors and 90 KiB to each level binary. Separate meshes can change which surface wins a depth tie, so check the moving pictures whenever the export order changes.
+
+At 800 × 450 on cast1 the whole oak averaged **24.13 FPS** and the split **24.06 FPS**. Both reached **19.8 FPS** at 140–145 seconds. Five of the 292 desktop views changed, so the split remains experimental.
+
+[Cast1 measurements](../../docs/investigations/2026-12-22-faery-garden-lap.md#old-oak) · [Reproduction and image checks](../../docs/diagnostics/faery-garden-lap-2026-12-22/README.md#split-old-oak)
+
 ### Testing smaller riverbanks
 
-**Rendering → Split riverbanks** switches between the original Garden mesh and twelve separately bounded bank sections with one continuous water surface. It starts off. Turn on **Filter lights per draw** in both runs to measure the effect of shorter porch-light lists. The two switches are independent.
+**Rendering → Split riverbanks** switches between the original Garden mesh and six separately bounded bank sections with one continuous water surface. It starts off. Turn on **Filter lights per draw** in both runs to measure the effect of shorter porch-light lists. The two switches are independent.
 
-The [generator](scene.py) records each triangle's source face as it builds the original river. Bake only that layout. After verifying the bake, the exporter copies the triangles, texture coordinates and baked charts into sections with the same origin. Blender hides the alternate layout for preview. The director selects one layout per update. The split adds 13 actors and 46 KiB to each level binary while both layouts are available.
+The [generator](scene.py) records each triangle's source face as it builds the original river. Bake only that layout. After verifying the bake, the exporter copies the triangles, texture coordinates and baked charts into sections with the same origin. Blender hides the alternate layout for preview. The director selects one layout per update. Each side has three sections, separated at y = −5 m and 14 m. The split adds seven actors and 40 KiB to each level binary while both layouts are available.
 
 [Riverbank plan and cast1 results](../../docs/plans/2026-12-24-faery-garden-riverbanks.md) · [Measurement procedure](../../docs/diagnostics/faery-garden-lap-2026-12-22/README.md#split-riverbanks)
 

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 490" font-family="sans-serif" font-size="14" fill="midnightblue">
+<rect width="100%" height="100%" fill="white"/>
+<text x="24" y="33" font-weight="bold" font-size="21">Mirror Cove · Cast1 · 1920 × 1080</text>
+<text x="24" y="59">Presented FPS per whole second from the start of each measurement · Dusk, rain, Low reflections</text>
+<text x="24" y="101" font-weight="bold">Autumn, on</text><text x="24" y="122">27.84 FPS</text>
+<text x="160" y="141.0" text-anchor="end">20</text><path d="M168 137.0h780" stroke="silver"/>
+<text x="160" y="87.0" text-anchor="end">30</text><path d="M168 83.0h780" stroke="silver"/>
+<rect x="636" y="83" width="65" height="54" fill="bisque"/>
+<path d="M168 83v54" stroke="lightgray"/>
+<path d="M298 83v54" stroke="lightgray"/>
+<path d="M428 83v54" stroke="lightgray"/>
+<path d="M558 83v54" stroke="lightgray"/>
+<path d="M688 83v54" stroke="lightgray"/>
+<path d="M818 83v54" stroke="lightgray"/>
+<path d="M948 83v54" stroke="lightgray"/>
+<polyline points="174.5,99.2 187.5,99.2 200.5,99.2 213.5,88.4 226.5,88.4 239.5,88.4 252.5,88.4 265.5,83.0 278.5,88.4 291.5,83.0 304.5,83.0 317.5,88.4 330.5,88.4 343.5,88.4 356.5,88.4 369.5,88.4 382.5,93.8 395.5,93.8 408.5,93.8 421.5,93.8 434.5,88.4 447.5,88.4 460.5,88.4 473.5,93.8 486.5,93.8 499.5,83.0 512.5,88.4 525.5,83.0 538.5,83.0 551.5,88.4 564.5,88.4 577.5,88.4 590.5,88.4 603.5,83.0 616.5,93.8 629.5,110.0 642.5,115.4 655.5,104.6 668.5,120.8 681.5,104.6 694.5,115.4 707.5,110.0 720.5,110.0 733.5,115.4 746.5,99.2 759.5,110.0 772.5,99.2 785.5,93.8 798.5,104.6 811.5,104.6 824.5,99.2 837.5,104.6 850.5,93.8 863.5,93.8 876.5,88.4 889.5,99.2 902.5,88.4 915.5,88.4 928.5,88.4 941.5,93.8" fill="none" stroke="teal" stroke-width="2.3"/>
+<text x="24" y="178" font-weight="bold">Autumn, off</text><text x="24" y="199">29.09 FPS</text>
+<text x="160" y="218.0" text-anchor="end">20</text><path d="M168 214.0h780" stroke="silver"/>
+<text x="160" y="164.0" text-anchor="end">30</text><path d="M168 160.0h780" stroke="silver"/>
+<rect x="311" y="160" width="65" height="54" fill="bisque"/>
+<path d="M168 160v54" stroke="lightgray"/>
+<path d="M298 160v54" stroke="lightgray"/>
+<path d="M428 160v54" stroke="lightgray"/>
+<path d="M558 160v54" stroke="lightgray"/>
+<path d="M688 160v54" stroke="lightgray"/>
+<path d="M818 160v54" stroke="lightgray"/>
+<path d="M948 160v54" stroke="lightgray"/>
+<polyline points="174.5,170.8 187.5,160.0 200.5,165.4 213.5,160.0 226.5,160.0 239.5,160.0 252.5,165.4 265.5,160.0 278.5,176.2 291.5,165.4 304.5,160.0 317.5,176.2 330.5,170.8 343.5,170.8 356.5,170.8 369.5,176.2 382.5,165.4 395.5,165.4 408.5,165.4 421.5,160.0 434.5,165.4 447.5,160.0 460.5,160.0 473.5,165.4 486.5,160.0 499.5,165.4 512.5,160.0 525.5,165.4 538.5,165.4 551.5,170.8 564.5,160.0 577.5,170.8 590.5,170.8 603.5,165.4 616.5,165.4 629.5,160.0 642.5,170.8 655.5,160.0 668.5,160.0 681.5,160.0 694.5,160.0 707.5,160.0 720.5,160.0 733.5,165.4 746.5,160.0 759.5,160.0 772.5,165.4 785.5,165.4 798.5,165.4 811.5,165.4 824.5,165.4 837.5,170.8 850.5,170.8 863.5,170.8 876.5,165.4 889.5,170.8 902.5,165.4 915.5,165.4 928.5,154.6 941.5,165.4" fill="none" stroke="teal" stroke-width="2.3"/>
+<text x="24" y="255" font-weight="bold">Autumn, repeat</text><text x="24" y="276">27.75 FPS</text>
+<text x="160" y="295.0" text-anchor="end">20</text><path d="M168 291.0h780" stroke="silver"/>
+<text x="160" y="241.0" text-anchor="end">30</text><path d="M168 237.0h780" stroke="silver"/>
+<rect x="636" y="237" width="65" height="54" fill="bisque"/>
+<path d="M168 237v54" stroke="lightgray"/>
+<path d="M298 237v54" stroke="lightgray"/>
+<path d="M428 237v54" stroke="lightgray"/>
+<path d="M558 237v54" stroke="lightgray"/>
+<path d="M688 237v54" stroke="lightgray"/>
+<path d="M818 237v54" stroke="lightgray"/>
+<path d="M948 237v54" stroke="lightgray"/>
+<polyline points="174.5,253.2 187.5,253.2 200.5,247.8 213.5,247.8 226.5,242.4 239.5,237.0 252.5,237.0 265.5,237.0 278.5,242.4 291.5,242.4 304.5,237.0 317.5,242.4 330.5,242.4 343.5,242.4 356.5,253.2 369.5,242.4 382.5,247.8 395.5,242.4 408.5,247.8 421.5,247.8 434.5,247.8 447.5,237.0 460.5,247.8 473.5,247.8 486.5,237.0 499.5,242.4 512.5,237.0 525.5,242.4 538.5,237.0 551.5,242.4 564.5,242.4 577.5,231.6 590.5,247.8 603.5,247.8 616.5,237.0 629.5,264.0 642.5,264.0 655.5,269.4 668.5,274.8 681.5,264.0 694.5,269.4 707.5,264.0 720.5,269.4 733.5,264.0 746.5,253.2 759.5,258.6 772.5,258.6 785.5,258.6 798.5,264.0 811.5,258.6 824.5,269.4 837.5,247.8 850.5,258.6 863.5,247.8 876.5,242.4 889.5,242.4 902.5,242.4 915.5,247.8 928.5,242.4 941.5,247.8" fill="none" stroke="teal" stroke-width="2.3"/>
+<text x="24" y="332" font-weight="bold">Summer</text><text x="24" y="353">26.72 FPS</text>
+<text x="160" y="372.0" text-anchor="end">20</text><path d="M168 368.0h780" stroke="silver"/>
+<text x="160" y="318.0" text-anchor="end">30</text><path d="M168 314.0h780" stroke="silver"/>
+<rect x="168" y="314" width="65" height="54" fill="bisque"/>
+<path d="M168 314v54" stroke="lightgray"/>
+<path d="M298 314v54" stroke="lightgray"/>
+<path d="M428 314v54" stroke="lightgray"/>
+<path d="M558 314v54" stroke="lightgray"/>
+<path d="M688 314v54" stroke="lightgray"/>
+<path d="M818 314v54" stroke="lightgray"/>
+<path d="M948 314v54" stroke="lightgray"/>
+<polyline points="174.5,335.6 187.5,335.6 200.5,346.4 213.5,335.6 226.5,341.0 239.5,330.2 252.5,324.8 265.5,324.8 278.5,330.2 291.5,324.8 304.5,324.8 317.5,319.4 330.5,324.8 343.5,330.2 356.5,335.6 369.5,330.2 382.5,341.0 395.5,330.2 408.5,335.6 421.5,341.0 434.5,335.6 447.5,341.0 460.5,341.0 473.5,335.6 486.5,330.2 499.5,335.6 512.5,330.2 525.5,324.8 538.5,324.8 551.5,324.8 564.5,319.4 577.5,319.4 590.5,324.8 603.5,330.2 616.5,330.2 629.5,335.6 642.5,341.0 655.5,335.6 668.5,335.6 681.5,335.6 694.5,335.6 707.5,335.6 720.5,330.2 733.5,341.0 746.5,335.6 759.5,335.6 772.5,319.4 785.5,330.2 798.5,319.4 811.5,324.8 824.5,330.2 837.5,319.4 850.5,319.4 863.5,330.2 876.5,330.2 889.5,341.0 902.5,330.2 915.5,341.0 928.5,346.4 941.5,335.6" fill="none" stroke="teal" stroke-width="2.3"/>
+<text x="24" y="409" font-weight="bold">Winter</text><text x="24" y="430">29.36 FPS</text>
+<text x="160" y="449.0" text-anchor="end">20</text><path d="M168 445.0h780" stroke="silver"/>
+<text x="160" y="395.0" text-anchor="end">30</text><path d="M168 391.0h780" stroke="silver"/>
+<rect x="402" y="391" width="65" height="54" fill="bisque"/>
+<path d="M168 391v54" stroke="lightgray"/>
+<path d="M298 391v54" stroke="lightgray"/>
+<path d="M428 391v54" stroke="lightgray"/>
+<path d="M558 391v54" stroke="lightgray"/>
+<path d="M688 391v54" stroke="lightgray"/>
+<path d="M818 391v54" stroke="lightgray"/>
+<path d="M948 391v54" stroke="lightgray"/>
+<polyline points="174.5,407.2 187.5,396.4 200.5,391.0 213.5,391.0 226.5,391.0 239.5,391.0 252.5,401.8 265.5,401.8 278.5,396.4 291.5,391.0 304.5,391.0 317.5,391.0 330.5,396.4 343.5,391.0 356.5,385.6 369.5,396.4 382.5,396.4 395.5,391.0 408.5,401.8 421.5,396.4 434.5,396.4 447.5,401.8 460.5,396.4 473.5,396.4 486.5,391.0 499.5,401.8 512.5,391.0 525.5,396.4 538.5,396.4 551.5,391.0 564.5,391.0 577.5,391.0 590.5,391.0 603.5,396.4 616.5,391.0 629.5,385.6 642.5,396.4 655.5,396.4 668.5,396.4 681.5,396.4 694.5,396.4 707.5,396.4 720.5,396.4 733.5,391.0 746.5,396.4 759.5,396.4 772.5,391.0 785.5,407.2 798.5,391.0 811.5,396.4 824.5,396.4 837.5,391.0 850.5,396.4 863.5,391.0 876.5,391.0 889.5,391.0 902.5,385.6 915.5,401.8 928.5,391.0 941.5,391.0" fill="none" stroke="teal" stroke-width="2.3"/>
+<text x="168" y="467" text-anchor="middle">0 s</text>
+<text x="298" y="467" text-anchor="middle">10 s</text>
+<text x="428" y="467" text-anchor="middle">20 s</text>
+<text x="558" y="467" text-anchor="middle">30 s</text>
+<text x="688" y="467" text-anchor="middle">40 s</text>
+<text x="818" y="467" text-anchor="middle">50 s</text>
+<text x="948" y="467" text-anchor="middle">60 s</text>
+<text x="24" y="486">Shading marks the slowest five consecutive whole seconds in each run.</text></svg>

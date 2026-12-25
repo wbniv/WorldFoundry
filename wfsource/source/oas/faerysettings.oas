@@ -46,6 +46,7 @@ TYPEHEADER(Faery Settings,FaerySettings)
     @include light_visibility.inc
     PROPERTY_SHEET_HEADER(Rendering,0)
     TYPEENTRYINT32(Split riverbanks,,0,1,0,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Draw smaller riverbank sections so each can exclude distant lights")
+    TYPEENTRYINT32(Split old oak,,0,1,0,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Give the trunk, roots and branches separate bounds for local lighting")
     PROPERTY_SHEET_FOOTER
     @include about_settings.inc
 TYPEFOOTER

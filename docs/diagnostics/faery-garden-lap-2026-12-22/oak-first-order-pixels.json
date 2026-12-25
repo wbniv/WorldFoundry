@@ -1,0 +1,106 @@
+[
+  {
+    "second": 37,
+    "changed_pixels": 20,
+    "maximum_channel_difference": 17,
+    "bounds": [
+      1696,
+      601,
+      1699,
+      605
+    ],
+    "whole_sha256": "7856adbb20487b45646d752230d5bc1cfd7f56480059299cac981099d0c02c80",
+    "split_sha256": "2fd77fe20ddcccfbbc463047e68cd53492a67273718f4ca86f3561c768ca28a3"
+  },
+  {
+    "second": 104,
+    "changed_pixels": 20,
+    "maximum_channel_difference": 11,
+    "bounds": [
+      1468,
+      11,
+      1471,
+      15
+    ],
+    "whole_sha256": "c8606d12d474605bebe6f29fb42f37599b64aee17a418121504f93e21b2e3eb0",
+    "split_sha256": "ab022dc40da2c1b55d8bcfa77eb9ce3108d0d1af71559e03a8fb9cffaabbf5ec"
+  },
+  {
+    "second": 229,
+    "changed_pixels": 20,
+    "maximum_channel_difference": 12,
+    "bounds": [
+      388,
+      126,
+      391,
+      130
+    ],
+    "whole_sha256": "2b3dd3c7d0bd025e1b3c4d6e41a45344d27e34e1d5f60f45be3484a0e6b1e3c8",
+    "split_sha256": "33b868f36855edd10bbc6d0b2b1f747fdf4511839c0345c60d2b68836e282461"
+  },
+  {
+    "second": 244,
+    "changed_pixels": 23,
+    "maximum_channel_difference": 14,
+    "bounds": [
+      1,
+      498,
+      5,
+      502
+    ],
+    "whole_sha256": "058fe173a770dbdb8197fac8ae0374d4f05dc29b852ee9cab82234b18f6c0405",
+    "split_sha256": "054389e1aaa7c22267a9b3836143595d87437c837a127dc8128473d4bd5354aa"
+  },
+  {
+    "second": 246,
+    "changed_pixels": 20,
+    "maximum_channel_difference": 12,
+    "bounds": [
+      56,
+      47,
+      60,
+      51
+    ],
+    "whole_sha256": "b414fa7cacc0d5a8143ed843d63be3d7d0fe3dd5c1689997dbd2410a17d04d72",
+    "split_sha256": "d9e3dc22a38fbadb6689e57eb5a42ac656537c3b2b2998aa50b43847df31ec43"
+  },
+  {
+    "second": 248,
+    "changed_pixels": 20,
+    "maximum_channel_difference": 12,
+    "bounds": [
+      280,
+      505,
+      283,
+      509
+    ],
+    "whole_sha256": "d4edb5e33462bec570492034f351b449af4f168277a91d94a07834e87839ed80",
+    "split_sha256": "d942992e739c1a13b7a00caa208e644549aa16e428ae7753ac5e269497c44e62"
+  },
+  {
+    "second": 254,
+    "changed_pixels": 22,
+    "maximum_channel_difference": 14,
+    "bounds": [
+      510,
+      90,
+      514,
+      94
+    ],
+    "whole_sha256": "21ef6d7463ed984e270868d5027c1a6ec117c0f28967127fcd23654874c0a764",
+    "split_sha256": "346c69a55eb2cf999472be7c5e5a8783142011af6a1c77a83e76e86810ed44a7"
+  },
+  {
+    "second": 258,
+    "changed_pixels": 19,
+    "maximum_channel_difference": 6,
+    "bounds": [
+      733,
+      666,
+      737,
+      669
+    ],
+    "whole_sha256": "5ae6a19f3af362c7766c254c66cb521af073eda35825c651753494c9e0f81334",
+    "split_sha256": "58fe81f8e162c6efe61b2278eec675f10757c30c47a53a63dce86ca2302524a0"
+  }
+]

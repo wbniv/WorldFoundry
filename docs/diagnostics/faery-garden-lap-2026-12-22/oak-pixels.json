@@ -1,0 +1,67 @@
+[
+  {
+    "second": 26,
+    "changed_pixels": 24,
+    "maximum_channel_difference": 21,
+    "bounds": [
+      966,
+      606,
+      970,
+      610
+    ],
+    "whole_sha256": "2e445c4989f43168566ac860ce6d8f40ad360071af620bc2017fd71e741596b7",
+    "split_sha256": "dea457dbf8beeaf1d819c48367961590da2846b42223b9ae4e00d6246a9f8dc1"
+  },
+  {
+    "second": 35,
+    "changed_pixels": 19,
+    "maximum_channel_difference": 12,
+    "bounds": [
+      1295,
+      4,
+      1299,
+      7
+    ],
+    "whole_sha256": "4dacbd81633041f74c2c927cc580a0b24e91e5ee7c3cdfc8c19558558d36ec7a",
+    "split_sha256": "94fcebefeaf0a930fa94570295bbcbc9e8f1fd4cdfd08b9c85a6f6f586b6658a"
+  },
+  {
+    "second": 110,
+    "changed_pixels": 21,
+    "maximum_channel_difference": 13,
+    "bounds": [
+      1290,
+      587,
+      1294,
+      591
+    ],
+    "whole_sha256": "da97e9adbcb4fe6fef9fb7f15f0d8ec9e4eb7541bf562c7494549f535f3af5f9",
+    "split_sha256": "b7def7bbf45bc3c198fbc47880fe9d9bcbcb0ae4cc36e886b4932426e833842e"
+  },
+  {
+    "second": 254,
+    "changed_pixels": 17,
+    "maximum_channel_difference": 9,
+    "bounds": [
+      484,
+      596,
+      487,
+      600
+    ],
+    "whole_sha256": "21ef6d7463ed984e270868d5027c1a6ec117c0f28967127fcd23654874c0a764",
+    "split_sha256": "f112e3a3c7c53e0debc0fb86643f29140b05843015c84c51514900189ecab467"
+  },
+  {
+    "second": 267,
+    "changed_pixels": 16,
+    "maximum_channel_difference": 11,
+    "bounds": [
+      880,
+      304,
+      883,
+      307
+    ],
+    "whole_sha256": "63072a11d3438889715a7caabf0e0e5eb7a9c5db58e9fbd902a2568d075f4bc7",
+    "split_sha256": "22a85a2d5c70c1fdba40d98cb3177c081231adaa9102cde874a17746bf0fa48c"
+  }
+]

@@ -59,23 +59,6 @@ def build(Batch, material, projected, hub, inset):
                 oval(foliage, rng.choice(haze), x, y - 0.05, z * 0.88, 0.22, 0.16)
         for j, foliage in enumerate(groups):
             foliage.emit(f"Grove{index}Part{j}", gate=1100 + index * 8 + j)
-    # Red-gold leaves drift on the water outside the hand sweep.
-    leaves = Batch()
-    copper = material("Drift", (231, 133, 46))
-    for i in range(24):
-        x = rng.uniform(0.22, 1.38)
-        y = rng.uniform(-2.23, -0.54)
-        r = rng.uniform(0.012, 0.038)
-        leaves.face(
-            copper,
-            [
-                (x - r, y, 0.009),
-                (x, y - r, 0.009),
-                (x + r, y, 0.009),
-                (x, y + r, 0.009),
-            ],
-        )
-    leaves.emit("Leaves", gate=772)
     # Frost on the sapling and a submerged string of bubbles under the
     # lower marks. Keep both halves on the original calibrated axes.
     frost = Batch()
@@ -174,10 +157,7 @@ def words(ids, fields, units):
     month-at 790 write-mailbox
     month 3 / floor 1 +
     dup 1 = 770 show-gate dup 2 = 771 show-gate dup 3 = 772 show-gate 4 = 773 show-gate
-    surface sky-weather canopy
-    772 read-mailbox if
-        INDEXOF_TIME read-mailbox .046 * sin-rev {units * 0.16} * INDEXOF_X_POS {ids["Leaves"]} write-actor-mailbox
-    then ;
+    surface sky-weather canopy ;
 : show-t 784 read-mailbox ;
 : count-hour INDEXOF_WALL_HOUR read-mailbox dup 12 / floor 12 * - dup 0 = if drop 12 then ;
 : ring-size

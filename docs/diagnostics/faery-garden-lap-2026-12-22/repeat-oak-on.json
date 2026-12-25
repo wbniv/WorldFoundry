@@ -1,0 +1,5031 @@
+{
+ "job": "J-7b8e729a5806",
+ "apk": "9c549d510942392393c8983ec69301618a36f27ec9ae56a0340c8ccb01545d00",
+ "refresh_hz": 59.94,
+ "thermal": [
+  "0"
+ ],
+ "lap_start_ns": 18092268963206,
+ "lap_seconds": 292,
+ "clock_bracket_relative_s": [
+  -0.0005,
+  0.0332
+ ],
+ "checked_positions": 292,
+ "bench_seconds": [
+  90,
+  91,
+  92,
+  93,
+  94,
+  95,
+  96,
+  97,
+  98,
+  99,
+  100,
+  101,
+  210,
+  211,
+  212,
+  213,
+  214,
+  215,
+  216,
+  217,
+  218,
+  219,
+  220,
+  221
+ ],
+ "presents": 7025,
+ "fps": 24.058,
+ "fps5_then_final_2s": [
+  23.6,
+  23.6,
+  23.6,
+  23.4,
+  24.4,
+  26.0,
+  27.2,
+  27.2,
+  28.4,
+  29.6,
+  29.6,
+  29.8,
+  29.8,
+  29.2,
+  25.8,
+  23.4,
+  23.4,
+  23.2,
+  20.0,
+  20.0,
+  22.0,
+  22.6,
+  22.0,
+  20.0,
+  20.0,
+  20.0,
+  20.0,
+  20.0,
+  19.8,
+  20.0,
+  20.2,
+  28.6,
+  25.8,
+  20.0,
+  20.0,
+  20.8,
+  28.0,
+  28.2,
+  29.0,
+  28.8,
+  28.4,
+  28.0,
+  20.0,
+  20.0,
+  22.2,
+  22.8,
+  23.2,
+  25.6,
+  25.2,
+  21.2,
+  20.2,
+  23.8,
+  25.4,
+  25.2,
+  24.8,
+  24.8,
+  24.0,
+  23.8,
+  23.5
+ ],
+ "fps1": [
+  25,
+  23,
+  23,
+  23,
+  24,
+  24,
+  24,
+  23,
+  23,
+  24,
+  23,
+  23,
+  25,
+  24,
+  23,
+  23,
+  24,
+  23,
+  23,
+  24,
+  24,
+  23,
+  25,
+  24,
+  26,
+  25,
+  27,
+  25,
+  27,
+  26,
+  27,
+  27,
+  27,
+  27,
+  28,
+  27,
+  27,
+  27,
+  27,
+  28,
+  29,
+  27,
+  29,
+  28,
+  29,
+  28,
+  30,
+  30,
+  30,
+  30,
+  29,
+  29,
+  30,
+  30,
+  30,
+  30,
+  30,
+  30,
+  29,
+  30,
+  30,
+  30,
+  30,
+  30,
+  29,
+  30,
+  30,
+  29,
+  28,
+  29,
+  27,
+  26,
+  26,
+  25,
+  25,
+  23,
+  23,
+  23,
+  24,
+  24,
+  23,
+  23,
+  24,
+  24,
+  23,
+  24,
+  24,
+  23,
+  23,
+  22,
+  20,
+  20,
+  20,
+  20,
+  20,
+  20,
+  20,
+  20,
+  20,
+  20,
+  20,
+  20,
+  23,
+  24,
+  23,
+  23,
+  23,
+  23,
+  22,
+  22,
+  22,
+  22,
+  23,
+  23,
+  20,
+  20,
+  20,
+  20,
+  20,
+  20,
+  20,
+  20,
+  20,
+  20,
+  20,
+  20,
+  20,
+  20,
+  20,
+  20,
+  20,
+  20,
+  20,
+  20,
+  20,
+  20,
+  20,
+  20,
+  20,
+  20,
+  20,
+  20,
+  20,
+  20,
+  19,
+  20,
+  20,
+  20,
+  20,
+  20,
+  20,
+  20,
+  20,
+  20,
+  21,
+  26,
+  28,
+  29,
+  30,
+  30,
+  29,
+  29,
+  28,
+  23,
+  20,
+  20,
+  20,
+  20,
+  20,
+  20,
+  20,
+  20,
+  20,
+  20,
+  20,
+  20,
+  21,
+  20,
+  20,
+  23,
+  26,
+  28,
+  28,
+  29,
+  29,
+  28,
+  29,
+  30,
+  28,
+  26,
+  29,
+  29,
+  28,
+  30,
+  29,
+  29,
+  28,
+  29,
+  29,
+  29,
+  29,
+  29,
+  29,
+  27,
+  28,
+  27,
+  27,
+  27,
+  29,
+  30,
+  20,
+  20,
+  20,
+  20,
+  20,
+  20,
+  20,
+  20,
+  20,
+  20,
+  20,
+  20,
+  25,
+  23,
+  23,
+  23,
+  24,
+  21,
+  23,
+  23,
+  22,
+  22,
+  23,
+  24,
+  25,
+  25,
+  25,
+  26,
+  25,
+  27,
+  26,
+  27,
+  26,
+  24,
+  23,
+  23,
+  22,
+  20,
+  20,
+  21,
+  20,
+  20,
+  20,
+  20,
+  21,
+  23,
+  24,
+  23,
+  25,
+  24,
+  25,
+  25,
+  25,
+  26,
+  26,
+  25,
+  26,
+  25,
+  25,
+  25,
+  24,
+  25,
+  26,
+  24,
+  25,
+  25,
+  24,
+  26,
+  25,
+  24,
+  24,
+  25,
+  23,
+  24,
+  24,
+  24,
+  23,
+  24,
+  24,
+  24,
+  24,
+  23
+ ],
+ "slowest": {
+  "1": {
+   "fps": 19.0,
+   "starts": [
+    144
+   ]
+  },
+  "5": {
+   "fps": 19.8,
+   "starts": [
+    140,
+    141,
+    142,
+    143,
+    144
+   ]
+  },
+  "15": {
+   "fps": 19.933,
+   "starts": [
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139
+   ]
+  }
+ },
+ "p99_present_scanlines": 5631,
+ "max_present_scanlines": 6757,
+ "max_present_at": 108.08,
+ "intervals_refreshes": {
+  "1": 592,
+  "2": 3106,
+  "3": 2728,
+  "4": 477,
+  "5": 120,
+  "6": 1
+ },
+ "over_two": 3326,
+ "thread": {
+  "frames": 7024,
+  "cpu": 2295.2,
+  "scene": 1460.7,
+  "update": 680.3,
+  "swap": 66.1,
+  "wall": 2805.7,
+  "scene_off_cpu": 86.0,
+  "update_off_cpu": 45.7,
+  "swap_off_cpu": 224.6,
+  "above_budget": 3858,
+  "p99_cpu": 2998,
+  "max_cpu": 3609,
+  "max_cpu_at": 109.131
+ },
+ "matched_thread": {
+  "50": {
+   "frames": 147,
+   "cpu": 2025.1,
+   "scene": 1204.1,
+   "update": 669.7,
+   "swap": 65.1,
+   "wall": 2279.0,
+   "scene_off_cpu": 77.2,
+   "update_off_cpu": 45.5,
+   "swap_off_cpu": 28.9,
+   "above_budget": 10
+  },
+  "85": {
+   "frames": 115,
+   "cpu": 2715.8,
+   "scene": 1877.4,
+   "update": 685.1,
+   "swap": 64.2,
+   "wall": 2907.5,
+   "scene_off_cpu": 101.2,
+   "update_off_cpu": 29.1,
+   "swap_off_cpu": 51.0,
+   "above_budget": 115
+  },
+  "113": {
+   "frames": 102,
+   "cpu": 2542.4,
+   "scene": 1528.1,
+   "update": 860.6,
+   "swap": 64.7,
+   "wall": 3268.4,
+   "scene_off_cpu": 73.9,
+   "update_off_cpu": 40.0,
+   "swap_off_cpu": 325.5,
+   "above_budget": 102
+  },
+  "120": {
+   "frames": 99,
+   "cpu": 2263.8,
+   "scene": 1412.4,
+   "update": 704.1,
+   "swap": 63.2,
+   "wall": 3380.3,
+   "scene_off_cpu": 68.6,
+   "update_off_cpu": 75.2,
+   "swap_off_cpu": 744.2,
+   "above_budget": 45
+  },
+  "170": {
+   "frames": 99,
+   "cpu": 2033.4,
+   "scene": 1164.5,
+   "update": 714.5,
+   "swap": 65.5,
+   "wall": 3377.4,
+   "scene_off_cpu": 73.9,
+   "update_off_cpu": 32.6,
+   "swap_off_cpu": 682.3,
+   "above_budget": 5
+  },
+  "215": {
+   "frames": 98,
+   "cpu": 2334.1,
+   "scene": 1331.9,
+   "update": 857.7,
+   "swap": 64.8,
+   "wall": 3378.7,
+   "scene_off_cpu": 71.9,
+   "update_off_cpu": 79.7,
+   "swap_off_cpu": 877.5,
+   "above_budget": 84
+  },
+  "217": {
+   "frames": 99,
+   "cpu": 2322.4,
+   "scene": 1355.4,
+   "update": 820.9,
+   "swap": 65.4,
+   "wall": 3378.8,
+   "scene_off_cpu": 82.5,
+   "update_off_cpu": 85.0,
+   "swap_off_cpu": 869.9,
+   "above_budget": 69
+  },
+  "225": {
+   "frames": 112,
+   "cpu": 2765.7,
+   "scene": 1730.9,
+   "update": 883.7,
+   "swap": 63.4,
+   "wall": 2976.8,
+   "scene_off_cpu": 103.6,
+   "update_off_cpu": 52.2,
+   "swap_off_cpu": 43.4,
+   "above_budget": 112
+  },
+  "255": {
+   "frames": 118,
+   "cpu": 2454.1,
+   "scene": 1565.7,
+   "update": 728.8,
+   "swap": 67.9,
+   "wall": 2846.4,
+   "scene_off_cpu": 94.7,
+   "update_off_cpu": 51.3,
+   "swap_off_cpu": 61.5,
+   "above_budget": 118
+  }
+ },
+ "profile": {
+  "windows": 57,
+  "frames": 6886,
+  "sections": {
+   "render": 1452.29,
+   "director": 425.7,
+   "actors": 225.4,
+   "update": 679.3
+  },
+  "counts": {
+   "draws": 111.25,
+   "static-draws": 104.25,
+   "static-cull-exact-faces": 41658.37,
+   "faces-submitted": 46800.37,
+   "static-index-bytes": 146622.2,
+   "uploads": 7.0,
+   "upload-bytes": 1172376.0,
+   "frustum-meshes": 133.98,
+   "batched-meshes": 24.17
+  }
+ },
+ "windows": [
+  {
+   "lo": 4.491,
+   "hi": 9.502,
+   "frames": 118,
+   "fps": 23.547,
+   "sections": {
+    "render": 1817.323,
+    "director": 398.236,
+    "actors": 225.518,
+    "update": 652.563
+   },
+   "counts": {
+    "draws": 161.873,
+    "static-draws": 154.873,
+    "static-cull-exact-faces": 56415.051,
+    "faces-submitted": 61557.051,
+    "static-index-bytes": 206626.881,
+    "uploads": 7.0,
+    "upload-bytes": 1172376.0,
+    "frustum-meshes": 82.127,
+    "batched-meshes": 43.0
+   },
+   "gpu": {
+    "samples": 116,
+    "issued": 118,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2123.5
+   },
+   "thread": {
+    "frames": 117,
+    "cpu": 2634.9,
+    "scene": 1819.2,
+    "update": 653.4,
+    "swap": 70.2,
+    "wall": 2866.2,
+    "scene_off_cpu": 105.7,
+    "update_off_cpu": 35.1,
+    "swap_off_cpu": 55.1,
+    "above_budget": 117
+   }
+  },
+  {
+   "lo": 9.502,
+   "hi": 14.522,
+   "frames": 119,
+   "fps": 23.706,
+   "sections": {
+    "render": 1782.52,
+    "director": 418.608,
+    "actors": 230.229,
+    "update": 677.099
+   },
+   "counts": {
+    "draws": 156.513,
+    "static-draws": 149.513,
+    "static-cull-exact-faces": 54302.319,
+    "faces-submitted": 59444.319,
+    "static-index-bytes": 199866.655,
+    "uploads": 7.0,
+    "upload-bytes": 1172376.0,
+    "frustum-meshes": 87.059,
+    "batched-meshes": 41.714
+   },
+   "gpu": {
+    "samples": 117,
+    "issued": 119,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2056.6
+   },
+   "thread": {
+    "frames": 118,
+    "cpu": 2625.7,
+    "scene": 1784.3,
+    "update": 678.7,
+    "swap": 70.3,
+    "wall": 2848.3,
+    "scene_off_cpu": 107.2,
+    "update_off_cpu": 35.0,
+    "swap_off_cpu": 52.3,
+    "above_budget": 118
+   }
+  },
+  {
+   "lo": 14.522,
+   "hi": 19.544,
+   "frames": 117,
+   "fps": 23.299,
+   "sections": {
+    "render": 1781.662,
+    "director": 455.126,
+    "actors": 235.386,
+    "update": 718.619
+   },
+   "counts": {
+    "draws": 152.103,
+    "static-draws": 145.103,
+    "static-cull-exact-faces": 53288.923,
+    "faces-submitted": 58430.923,
+    "static-index-bytes": 196426.923,
+    "uploads": 7.0,
+    "upload-bytes": 1172376.0,
+    "frustum-meshes": 90.239,
+    "batched-meshes": 40.658
+   },
+   "gpu": {
+    "samples": 115,
+    "issued": 117,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 1973.8
+   },
+   "thread": {
+    "frames": 116,
+    "cpu": 2663.8,
+    "scene": 1781.6,
+    "update": 719.7,
+    "swap": 69.7,
+    "wall": 2895.4,
+    "scene_off_cpu": 119.1,
+    "update_off_cpu": 47.3,
+    "swap_off_cpu": 49.6,
+    "above_budget": 116
+   }
+  },
+  {
+   "lo": 19.544,
+   "hi": 24.572,
+   "frames": 122,
+   "fps": 24.265,
+   "sections": {
+    "render": 1714.588,
+    "director": 366.971,
+    "actors": 228.717,
+    "update": 624.577
+   },
+   "counts": {
+    "draws": 141.475,
+    "static-draws": 134.475,
+    "static-cull-exact-faces": 51204.615,
+    "faces-submitted": 56346.615,
+    "static-index-bytes": 188672.852,
+    "uploads": 7.0,
+    "upload-bytes": 1172376.0,
+    "frustum-meshes": 98.533,
+    "batched-meshes": 37.713
+   },
+   "gpu": {
+    "samples": 120,
+    "issued": 122,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2160.8
+   },
+   "thread": {
+    "frames": 121,
+    "cpu": 2501.5,
+    "scene": 1715.7,
+    "update": 625.1,
+    "swap": 69.3,
+    "wall": 2781.6,
+    "scene_off_cpu": 105.1,
+    "update_off_cpu": 45.0,
+    "swap_off_cpu": 45.5,
+    "above_budget": 116
+   }
+  },
+  {
+   "lo": 24.572,
+   "hi": 29.606,
+   "frames": 131,
+   "fps": 26.023,
+   "sections": {
+    "render": 1570.624,
+    "director": 353.504,
+    "actors": 235.015,
+    "update": 617.423
+   },
+   "counts": {
+    "draws": 121.931,
+    "static-draws": 114.931,
+    "static-cull-exact-faces": 46758.252,
+    "faces-submitted": 51900.252,
+    "static-index-bytes": 173220.962,
+    "uploads": 7.0,
+    "upload-bytes": 1172376.0,
+    "frustum-meshes": 121.206,
+    "batched-meshes": 28.458
+   },
+   "gpu": {
+    "samples": 129,
+    "issued": 131,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2038.9
+   },
+   "thread": {
+    "frames": 130,
+    "cpu": 2352.2,
+    "scene": 1572.2,
+    "update": 619.2,
+    "swap": 69.5,
+    "wall": 2595.0,
+    "scene_off_cpu": 94.6,
+    "update_off_cpu": 37.6,
+    "swap_off_cpu": 50.6,
+    "above_budget": 107
+   }
+  },
+  {
+   "lo": 29.606,
+   "hi": 34.607,
+   "frames": 135,
+   "fps": 26.991,
+   "sections": {
+    "render": 1451.979,
+    "director": 285.093,
+    "actors": 225.565,
+    "update": 539.021
+   },
+   "counts": {
+    "draws": 102.956,
+    "static-draws": 95.956,
+    "static-cull-exact-faces": 42276.696,
+    "faces-submitted": 47418.696,
+    "static-index-bytes": 157936.444,
+    "uploads": 7.0,
+    "upload-bytes": 1172376.0,
+    "frustum-meshes": 138.289,
+    "batched-meshes": 23.756
+   },
+   "gpu": {
+    "samples": 133,
+    "issued": 135,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2106.1
+   },
+   "thread": {
+    "frames": 134,
+    "cpu": 2152.9,
+    "scene": 1452.0,
+    "update": 540.1,
+    "swap": 71.2,
+    "wall": 2499.0,
+    "scene_off_cpu": 93.9,
+    "update_off_cpu": 36.9,
+    "swap_off_cpu": 82.7,
+    "above_budget": 23
+   }
+  },
+  {
+   "lo": 34.607,
+   "hi": 39.613,
+   "frames": 136,
+   "fps": 27.172,
+   "sections": {
+    "render": 1391.688,
+    "director": 309.69,
+    "actors": 222.115,
+    "update": 560.486
+   },
+   "counts": {
+    "draws": 93.934,
+    "static-draws": 86.934,
+    "static-cull-exact-faces": 39783.544,
+    "faces-submitted": 44925.544,
+    "static-index-bytes": 149495.824,
+    "uploads": 7.0,
+    "upload-bytes": 1172376.0,
+    "frustum-meshes": 150.551,
+    "batched-meshes": 18.382
+   },
+   "gpu": {
+    "samples": 134,
+    "issued": 136,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2142.5
+   },
+   "thread": {
+    "frames": 135,
+    "cpu": 2115.6,
+    "scene": 1393.4,
+    "update": 562.3,
+    "swap": 70.3,
+    "wall": 2485.8,
+    "scene_off_cpu": 87.5,
+    "update_off_cpu": 45.0,
+    "swap_off_cpu": 108.0,
+    "above_budget": 22
+   }
+  },
+  {
+   "lo": 39.613,
+   "hi": 44.619,
+   "frames": 142,
+   "fps": 28.366,
+   "sections": {
+    "render": 1333.699,
+    "director": 306.747,
+    "actors": 227.266,
+    "update": 562.788
+   },
+   "counts": {
+    "draws": 88.394,
+    "static-draws": 81.394,
+    "static-cull-exact-faces": 37866.873,
+    "faces-submitted": 43008.873,
+    "static-index-bytes": 142832.577,
+    "uploads": 7.0,
+    "upload-bytes": 1172376.0,
+    "frustum-meshes": 161.662,
+    "batched-meshes": 11.944
+   },
+   "gpu": {
+    "samples": 140,
+    "issued": 142,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2052.7
+   },
+   "thread": {
+    "frames": 141,
+    "cpu": 2049.1,
+    "scene": 1335.4,
+    "update": 564.1,
+    "swap": 65.0,
+    "wall": 2380.6,
+    "scene_off_cpu": 88.6,
+    "update_off_cpu": 41.6,
+    "swap_off_cpu": 128.1,
+    "above_budget": 13
+   }
+  },
+  {
+   "lo": 44.619,
+   "hi": 49.65,
+   "frames": 149,
+   "fps": 29.413,
+   "sections": {
+    "render": 1236.019,
+    "director": 439.283,
+    "actors": 210.013,
+    "update": 677.457
+   },
+   "counts": {
+    "draws": 82.242,
+    "static-draws": 75.242,
+    "static-cull-exact-faces": 32575.007,
+    "faces-submitted": 37717.007,
+    "static-index-bytes": 114700.671,
+    "uploads": 7.0,
+    "upload-bytes": 1172376.0,
+    "frustum-meshes": 167.544,
+    "batched-meshes": 10.564
+   },
+   "gpu": {
+    "samples": 147,
+    "issued": 149,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 1814.3
+   },
+   "thread": {
+    "frames": 148,
+    "cpu": 2064.6,
+    "scene": 1236.9,
+    "update": 678.9,
+    "swap": 65.2,
+    "wall": 2279.0,
+    "scene_off_cpu": 70.5,
+    "update_off_cpu": 32.1,
+    "swap_off_cpu": 87.5,
+    "above_budget": 6
+   }
+  },
+  {
+   "lo": 49.65,
+   "hi": 54.659,
+   "frames": 148,
+   "fps": 29.549,
+   "sections": {
+    "render": 1207.683,
+    "director": 423.414,
+    "actors": 222.082,
+    "update": 673.677
+   },
+   "counts": {
+    "draws": 79.716,
+    "static-draws": 72.716,
+    "static-cull-exact-faces": 30417.162,
+    "faces-submitted": 35559.162,
+    "static-index-bytes": 103584.324,
+    "uploads": 7.0,
+    "upload-bytes": 1172376.0,
+    "frustum-meshes": 168.973,
+    "batched-meshes": 11.311
+   },
+   "gpu": {
+    "samples": 146,
+    "issued": 148,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 1627.6
+   },
+   "thread": {
+    "frames": 147,
+    "cpu": 2033.9,
+    "scene": 1208.1,
+    "update": 674.5,
+    "swap": 65.1,
+    "wall": 2282.4,
+    "scene_off_cpu": 79.6,
+    "update_off_cpu": 45.4,
+    "swap_off_cpu": 32.3,
+    "above_budget": 11
+   }
+  },
+  {
+   "lo": 54.659,
+   "hi": 59.677,
+   "frames": 150,
+   "fps": 29.894,
+   "sections": {
+    "render": 1204.322,
+    "director": 307.28,
+    "actors": 216.911,
+    "update": 554.141
+   },
+   "counts": {
+    "draws": 79.0,
+    "static-draws": 72.0,
+    "static-cull-exact-faces": 30372.013,
+    "faces-submitted": 35514.013,
+    "static-index-bytes": 104437.28,
+    "uploads": 7.0,
+    "upload-bytes": 1172376.0,
+    "frustum-meshes": 169.807,
+    "batched-meshes": 11.193
+   },
+   "gpu": {
+    "samples": 148,
+    "issued": 150,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 1566.2
+   },
+   "thread": {
+    "frames": 149,
+    "cpu": 1911.5,
+    "scene": 1204.8,
+    "update": 554.8,
+    "swap": 64.8,
+    "wall": 2257.5,
+    "scene_off_cpu": 68.6,
+    "update_off_cpu": 44.8,
+    "swap_off_cpu": 23.9,
+    "above_budget": 5
+   }
+  },
+  {
+   "lo": 59.677,
+   "hi": 64.678,
+   "frames": 149,
+   "fps": 29.994,
+   "sections": {
+    "render": 1207.899,
+    "director": 299.862,
+    "actors": 217.006,
+    "update": 546.952
+   },
+   "counts": {
+    "draws": 80.597,
+    "static-draws": 73.597,
+    "static-cull-exact-faces": 30401.906,
+    "faces-submitted": 35543.906,
+    "static-index-bytes": 104606.859,
+    "uploads": 7.0,
+    "upload-bytes": 1172376.0,
+    "frustum-meshes": 170.302,
+    "batched-meshes": 10.282
+   },
+   "gpu": {
+    "samples": 147,
+    "issued": 149,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 1591.4
+   },
+   "thread": {
+    "frames": 148,
+    "cpu": 1913.3,
+    "scene": 1209.7,
+    "update": 548.3,
+    "swap": 66.3,
+    "wall": 2265.6,
+    "scene_off_cpu": 71.4,
+    "update_off_cpu": 49.8,
+    "swap_off_cpu": 24.4,
+    "above_budget": 3
+   }
+  },
+  {
+   "lo": 64.678,
+   "hi": 69.71,
+   "frames": 147,
+   "fps": 29.21,
+   "sections": {
+    "render": 1301.987,
+    "director": 382.826,
+    "actors": 215.676,
+    "update": 627.176
+   },
+   "counts": {
+    "draws": 92.612,
+    "static-draws": 85.612,
+    "static-cull-exact-faces": 34134.558,
+    "faces-submitted": 39276.558,
+    "static-index-bytes": 115683.837,
+    "uploads": 7.0,
+    "upload-bytes": 1172376.0,
+    "frustum-meshes": 156.299,
+    "batched-meshes": 17.463
+   },
+   "gpu": {
+    "samples": 145,
+    "issued": 147,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 1687.9
+   },
+   "thread": {
+    "frames": 146,
+    "cpu": 2084.7,
+    "scene": 1304.0,
+    "update": 629.0,
+    "swap": 65.0,
+    "wall": 2312.2,
+    "scene_off_cpu": 71.5,
+    "update_off_cpu": 37.6,
+    "swap_off_cpu": 26.2,
+    "above_budget": 14
+   }
+  },
+  {
+   "lo": 69.71,
+   "hi": 74.731,
+   "frames": 130,
+   "fps": 26.092,
+   "sections": {
+    "render": 1568.68,
+    "director": 442.247,
+    "actors": 223.945,
+    "update": 693.481
+   },
+   "counts": {
+    "draws": 120.731,
+    "static-draws": 113.731,
+    "static-cull-exact-faces": 51512.192,
+    "faces-submitted": 56654.192,
+    "static-index-bytes": 150055.708,
+    "uploads": 7.0,
+    "upload-bytes": 1172376.0,
+    "frustum-meshes": 110.531,
+    "batched-meshes": 37.085
+   },
+   "gpu": {
+    "samples": 128,
+    "issued": 130,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 1827.3
+   },
+   "thread": {
+    "frames": 129,
+    "cpu": 2419.6,
+    "scene": 1571.9,
+    "update": 694.6,
+    "swap": 64.5,
+    "wall": 2608.9,
+    "scene_off_cpu": 94.3,
+    "update_off_cpu": 34.8,
+    "swap_off_cpu": 47.6,
+    "above_budget": 119
+   }
+  },
+  {
+   "lo": 74.731,
+   "hi": 79.737,
+   "frames": 118,
+   "fps": 23.368,
+   "sections": {
+    "render": 1774.656,
+    "director": 476.833,
+    "actors": 224.525,
+    "update": 728.575
+   },
+   "counts": {
+    "draws": 140.737,
+    "static-draws": 133.737,
+    "static-cull-exact-faces": 64587.788,
+    "faces-submitted": 69729.788,
+    "static-index-bytes": 182762.237,
+    "uploads": 7.0,
+    "upload-bytes": 1172376.0,
+    "frustum-meshes": 50.568,
+    "batched-meshes": 69.695
+   },
+   "gpu": {
+    "samples": 116,
+    "issued": 118,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 1907.7
+   },
+   "thread": {
+    "frames": 117,
+    "cpu": 2660.6,
+    "scene": 1777.3,
+    "update": 730.0,
+    "swap": 64.7,
+    "wall": 2865.3,
+    "scene_off_cpu": 103.6,
+    "update_off_cpu": 38.4,
+    "swap_off_cpu": 50.6,
+    "above_budget": 117
+   }
+  },
+  {
+   "lo": 79.737,
+   "hi": 84.778,
+   "frames": 118,
+   "fps": 23.411,
+   "sections": {
+    "render": 1809.229,
+    "director": 450.428,
+    "actors": 234.036,
+    "update": 712.139
+   },
+   "counts": {
+    "draws": 145.212,
+    "static-draws": 138.212,
+    "static-cull-exact-faces": 67731.407,
+    "faces-submitted": 72873.407,
+    "static-index-bytes": 192816.915,
+    "uploads": 7.0,
+    "upload-bytes": 1172376.0,
+    "frustum-meshes": 40.424,
+    "batched-meshes": 75.712
+   },
+   "gpu": {
+    "samples": 116,
+    "issued": 118,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 1946.3
+   },
+   "thread": {
+    "frames": 117,
+    "cpu": 2680.9,
+    "scene": 1810.9,
+    "update": 713.4,
+    "swap": 65.9,
+    "wall": 2883.9,
+    "scene_off_cpu": 100.3,
+    "update_off_cpu": 32.0,
+    "swap_off_cpu": 55.2,
+    "above_budget": 117
+   }
+  },
+  {
+   "lo": 84.778,
+   "hi": 89.809,
+   "frames": 117,
+   "fps": 23.255,
+   "sections": {
+    "render": 1871.964,
+    "director": 433.741,
+    "actors": 224.741,
+    "update": 686.327
+   },
+   "counts": {
+    "draws": 154.564,
+    "static-draws": 147.564,
+    "static-cull-exact-faces": 68084.564,
+    "faces-submitted": 73226.564,
+    "static-index-bytes": 208562.615,
+    "uploads": 7.0,
+    "upload-bytes": 1172376.0,
+    "frustum-meshes": 38.205,
+    "batched-meshes": 76.795
+   },
+   "gpu": {
+    "samples": 115,
+    "issued": 117,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 1949.7
+   },
+   "thread": {
+    "frames": 116,
+    "cpu": 2714.2,
+    "scene": 1873.7,
+    "update": 687.4,
+    "swap": 64.3,
+    "wall": 2902.9,
+    "scene_off_cpu": 97.6,
+    "update_off_cpu": 29.0,
+    "swap_off_cpu": 51.8,
+    "above_budget": 116
+   }
+  },
+  {
+   "lo": 89.809,
+   "hi": 94.809,
+   "frames": 101,
+   "fps": 20.0,
+   "sections": {
+    "render": 1395.839,
+    "director": 539.224,
+    "actors": 223.256,
+    "update": 789.986
+   },
+   "counts": {
+    "draws": 107.287,
+    "static-draws": 100.287,
+    "static-cull-exact-faces": 39988.861,
+    "faces-submitted": 45130.861,
+    "static-index-bytes": 148385.228,
+    "uploads": 7.0,
+    "upload-bytes": 1172376.0,
+    "frustum-meshes": 142.386,
+    "batched-meshes": 16.465
+   },
+   "gpu": {
+    "samples": 99,
+    "issued": 101,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2673.9
+   },
+   "thread": {
+    "frames": 100,
+    "cpu": 2329.8,
+    "scene": 1389.4,
+    "update": 792.8,
+    "swap": 64.4,
+    "wall": 3340.0,
+    "scene_off_cpu": 74.7,
+    "update_off_cpu": 64.6,
+    "swap_off_cpu": 654.7,
+    "above_budget": 70
+   }
+  },
+  {
+   "lo": 94.809,
+   "hi": 99.815,
+   "frames": 100,
+   "fps": 19.974,
+   "sections": {
+    "render": 1352.801,
+    "director": 588.35,
+    "actors": 226.138,
+    "update": 843.845
+   },
+   "counts": {
+    "draws": 101.58,
+    "static-draws": 94.58,
+    "static-cull-exact-faces": 37771.6,
+    "faces-submitted": 42913.6,
+    "static-index-bytes": 141340.2,
+    "uploads": 7.0,
+    "upload-bytes": 1172376.0,
+    "frustum-meshes": 154.19,
+    "batched-meshes": 10.78
+   },
+   "gpu": {
+    "samples": 98,
+    "issued": 100,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2835.9
+   },
+   "thread": {
+    "frames": 99,
+    "cpu": 2343.5,
+    "scene": 1353.3,
+    "update": 843.8,
+    "swap": 64.5,
+    "wall": 3379.3,
+    "scene_off_cpu": 79.6,
+    "update_off_cpu": 110.2,
+    "swap_off_cpu": 769.4,
+    "above_budget": 80
+   }
+  },
+  {
+   "lo": 99.815,
+   "hi": 104.848,
+   "frames": 110,
+   "fps": 22.058,
+   "sections": {
+    "render": 1594.546,
+    "director": 463.928,
+    "actors": 225.693,
+    "update": 717.741
+   },
+   "counts": {
+    "draws": 133.391,
+    "static-draws": 126.391,
+    "static-cull-exact-faces": 48050.645,
+    "faces-submitted": 53192.645,
+    "static-index-bytes": 177125.673,
+    "uploads": 7.0,
+    "upload-bytes": 1172376.0,
+    "frustum-meshes": 112.364,
+    "batched-meshes": 31.882
+   },
+   "gpu": {
+    "samples": 108,
+    "issued": 110,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2495.9
+   },
+   "thread": {
+    "frames": 109,
+    "cpu": 2467.6,
+    "scene": 1598.9,
+    "update": 718.1,
+    "swap": 65.1,
+    "wall": 3085.0,
+    "scene_off_cpu": 93.6,
+    "update_off_cpu": 74.0,
+    "swap_off_cpu": 365.9,
+    "above_budget": 87
+   }
+  },
+  {
+   "lo": 104.848,
+   "hi": 109.866,
+   "frames": 113,
+   "fps": 22.516,
+   "sections": {
+    "render": 1695.748,
+    "director": 628.303,
+    "actors": 226.435,
+    "update": 882.293
+   },
+   "counts": {
+    "draws": 143.814,
+    "static-draws": 136.814,
+    "static-cull-exact-faces": 51714.628,
+    "faces-submitted": 56856.628,
+    "static-index-bytes": 190892.814,
+    "uploads": 7.0,
+    "upload-bytes": 1172376.0,
+    "frustum-meshes": 106.46,
+    "batched-meshes": 35.204
+   },
+   "gpu": {
+    "samples": 111,
+    "issued": 113,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2282.2
+   },
+   "thread": {
+    "frames": 112,
+    "cpu": 2740.2,
+    "scene": 1696.0,
+    "update": 885.1,
+    "swap": 68.8,
+    "wall": 2998.6,
+    "scene_off_cpu": 106.1,
+    "update_off_cpu": 61.3,
+    "swap_off_cpu": 44.1,
+    "above_budget": 112
+   }
+  },
+  {
+   "lo": 109.866,
+   "hi": 114.91,
+   "frames": 112,
+   "fps": 22.007,
+   "sections": {
+    "render": 1601.08,
+    "director": 649.411,
+    "actors": 225.909,
+    "update": 902.894
+   },
+   "counts": {
+    "draws": 131.634,
+    "static-draws": 124.634,
+    "static-cull-exact-faces": 46981.652,
+    "faces-submitted": 52123.652,
+    "static-index-bytes": 175300.661,
+    "uploads": 7.0,
+    "upload-bytes": 1172376.0,
+    "frustum-meshes": 125.009,
+    "batched-meshes": 27.321
+   },
+   "gpu": {
+    "samples": 110,
+    "issued": 112,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2343.7
+   },
+   "thread": {
+    "frames": 111,
+    "cpu": 2666.1,
+    "scene": 1602.8,
+    "update": 903.9,
+    "swap": 68.5,
+    "wall": 3041.5,
+    "scene_off_cpu": 98.9,
+    "update_off_cpu": 45.9,
+    "swap_off_cpu": 90.6,
+    "above_budget": 111
+   }
+  },
+  {
+   "lo": 114.91,
+   "hi": 119.916,
+   "frames": 100,
+   "fps": 19.975,
+   "sections": {
+    "render": 1482.489,
+    "director": 590.848,
+    "actors": 215.089,
+    "update": 835.481
+   },
+   "counts": {
+    "draws": 120.95,
+    "static-draws": 113.95,
+    "static-cull-exact-faces": 43402.44,
+    "faces-submitted": 48544.44,
+    "static-index-bytes": 161775.06,
+    "uploads": 7.0,
+    "upload-bytes": 1172376.0,
+    "frustum-meshes": 138.49,
+    "batched-meshes": 19.04
+   },
+   "gpu": {
+    "samples": 98,
+    "issued": 100,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2551.6
+   },
+   "thread": {
+    "frames": 99,
+    "cpu": 2469.3,
+    "scene": 1482.1,
+    "update": 836.3,
+    "swap": 63.7,
+    "wall": 3380.2,
+    "scene_off_cpu": 75.0,
+    "update_off_cpu": 64.7,
+    "swap_off_cpu": 469.3,
+    "above_budget": 88
+   }
+  },
+  {
+   "lo": 119.916,
+   "hi": 124.925,
+   "frames": 100,
+   "fps": 19.967,
+   "sections": {
+    "render": 1411.742,
+    "director": 447.174,
+    "actors": 225.18,
+    "update": 701.608
+   },
+   "counts": {
+    "draws": 109.63,
+    "static-draws": 102.63,
+    "static-cull-exact-faces": 40507.8,
+    "faces-submitted": 45649.8,
+    "static-index-bytes": 151414.32,
+    "uploads": 7.0,
+    "upload-bytes": 1172376.0,
+    "frustum-meshes": 151.48,
+    "batched-meshes": 14.55
+   },
+   "gpu": {
+    "samples": 98,
+    "issued": 100,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2859.4
+   },
+   "thread": {
+    "frames": 99,
+    "cpu": 2263.9,
+    "scene": 1413.6,
+    "update": 703.2,
+    "swap": 63.2,
+    "wall": 3380.7,
+    "scene_off_cpu": 68.0,
+    "update_off_cpu": 76.1,
+    "swap_off_cpu": 741.9,
+    "above_budget": 45
+   }
+  },
+  {
+   "lo": 124.925,
+   "hi": 129.93,
+   "frames": 100,
+   "fps": 19.977,
+   "sections": {
+    "render": 1371.053,
+    "director": 442.976,
+    "actors": 227.428,
+    "update": 699.853
+   },
+   "counts": {
+    "draws": 101.42,
+    "static-draws": 94.42,
+    "static-cull-exact-faces": 37804.33,
+    "faces-submitted": 42946.33,
+    "static-index-bytes": 142825.44,
+    "uploads": 7.0,
+    "upload-bytes": 1172376.0,
+    "frustum-meshes": 159.44,
+    "batched-meshes": 10.74
+   },
+   "gpu": {
+    "samples": 98,
+    "issued": 100,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 3018.0
+   },
+   "thread": {
+    "frames": 99,
+    "cpu": 2221.3,
+    "scene": 1373.2,
+    "update": 700.2,
+    "swap": 63.5,
+    "wall": 3378.8,
+    "scene_off_cpu": 85.2,
+    "update_off_cpu": 73.5,
+    "swap_off_cpu": 869.9,
+    "above_budget": 33
+   }
+  },
+  {
+   "lo": 129.93,
+   "hi": 134.98,
+   "frames": 101,
+   "fps": 20.003,
+   "sections": {
+    "render": 1423.46,
+    "director": 443.111,
+    "actors": 223.155,
+    "update": 694.406
+   },
+   "counts": {
+    "draws": 108.327,
+    "static-draws": 101.327,
+    "static-cull-exact-faces": 38839.317,
+    "faces-submitted": 43981.317,
+    "static-index-bytes": 146844.95,
+    "uploads": 7.0,
+    "upload-bytes": 1172376.0,
+    "frustum-meshes": 148.386,
+    "batched-meshes": 14.287
+   },
+   "gpu": {
+    "samples": 99,
+    "issued": 101,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2672.9
+   },
+   "thread": {
+    "frames": 100,
+    "cpu": 2273.1,
+    "scene": 1425.4,
+    "update": 695.6,
+    "swap": 64.3,
+    "wall": 3374.8,
+    "scene_off_cpu": 75.6,
+    "update_off_cpu": 41.2,
+    "swap_off_cpu": 620.5,
+    "above_budget": 50
+   }
+  },
+  {
+   "lo": 134.98,
+   "hi": 139.985,
+   "frames": 100,
+   "fps": 19.979,
+   "sections": {
+    "render": 1459.472,
+    "director": 457.07,
+    "actors": 217.849,
+    "update": 701.338
+   },
+   "counts": {
+    "draws": 115.1,
+    "static-draws": 108.1,
+    "static-cull-exact-faces": 40063.66,
+    "faces-submitted": 45205.66,
+    "static-index-bytes": 150539.1,
+    "uploads": 7.0,
+    "upload-bytes": 1172376.0,
+    "frustum-meshes": 139.32,
+    "batched-meshes": 16.58
+   },
+   "gpu": {
+    "samples": 98,
+    "issued": 100,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2492.5
+   },
+   "thread": {
+    "frames": 99,
+    "cpu": 2319.6,
+    "scene": 1461.2,
+    "update": 702.4,
+    "swap": 65.1,
+    "wall": 3378.5,
+    "scene_off_cpu": 76.1,
+    "update_off_cpu": 27.9,
+    "swap_off_cpu": 456.5,
+    "above_budget": 69
+   }
+  },
+  {
+   "lo": 139.985,
+   "hi": 144.992,
+   "frames": 100,
+   "fps": 19.972,
+   "sections": {
+    "render": 1423.96,
+    "director": 363.636,
+    "actors": 222.075,
+    "update": 613.238
+   },
+   "counts": {
+    "draws": 107.53,
+    "static-draws": 100.53,
+    "static-cull-exact-faces": 38844.98,
+    "faces-submitted": 43986.98,
+    "static-index-bytes": 145949.16,
+    "uploads": 7.0,
+    "upload-bytes": 1172376.0,
+    "frustum-meshes": 149.8,
+    "batched-meshes": 13.67
+   },
+   "gpu": {
+    "samples": 98,
+    "issued": 100,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2631.6
+   },
+   "thread": {
+    "frames": 99,
+    "cpu": 2193.3,
+    "scene": 1425.2,
+    "update": 613.4,
+    "swap": 65.3,
+    "wall": 3380.0,
+    "scene_off_cpu": 83.5,
+    "update_off_cpu": 26.5,
+    "swap_off_cpu": 583.7,
+    "above_budget": 26
+   }
+  },
+  {
+   "lo": 144.992,
+   "hi": 149.995,
+   "frames": 100,
+   "fps": 19.989,
+   "sections": {
+    "render": 1373.713,
+    "director": 374.666,
+    "actors": 229.608,
+    "update": 632.698
+   },
+   "counts": {
+    "draws": 96.61,
+    "static-draws": 89.61,
+    "static-cull-exact-faces": 36949.69,
+    "faces-submitted": 42091.69,
+    "static-index-bytes": 137840.76,
+    "uploads": 7.0,
+    "upload-bytes": 1172376.0,
+    "frustum-meshes": 162.32,
+    "batched-meshes": 9.81
+   },
+   "gpu": {
+    "samples": 98,
+    "issued": 100,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2685.4
+   },
+   "thread": {
+    "frames": 99,
+    "cpu": 2156.1,
+    "scene": 1373.7,
+    "update": 633.9,
+    "swap": 63.6,
+    "wall": 3376.9,
+    "scene_off_cpu": 98.7,
+    "update_off_cpu": 39.8,
+    "swap_off_cpu": 676.3,
+    "above_budget": 16
+   }
+  },
+  {
+   "lo": 149.995,
+   "hi": 155.023,
+   "frames": 101,
+   "fps": 20.087,
+   "sections": {
+    "render": 1173.818,
+    "director": 310.358,
+    "actors": 235.872,
+    "update": 573.683
+   },
+   "counts": {
+    "draws": 70.772,
+    "static-draws": 63.772,
+    "static-cull-exact-faces": 26237.485,
+    "faces-submitted": 31379.485,
+    "static-index-bytes": 87014.198,
+    "uploads": 7.0,
+    "upload-bytes": 1172376.0,
+    "frustum-meshes": 180.812,
+    "batched-meshes": 4.436
+   },
+   "gpu": {
+    "samples": 99,
+    "issued": 101,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2388.1
+   },
+   "thread": {
+    "frames": 100,
+    "cpu": 1901.3,
+    "scene": 1174.8,
+    "update": 574.2,
+    "swap": 64.1,
+    "wall": 3359.8,
+    "scene_off_cpu": 68.4,
+    "update_off_cpu": 21.5,
+    "swap_off_cpu": 647.5,
+    "above_budget": 0
+   }
+  },
+  {
+   "lo": 155.023,
+   "hi": 160.049,
+   "frames": 144,
+   "fps": 28.651,
+   "sections": {
+    "render": 991.926,
+    "director": 337.459,
+    "actors": 224.465,
+    "update": 590.281
+   },
+   "counts": {
+    "draws": 53.222,
+    "static-draws": 46.222,
+    "static-cull-exact-faces": 23027.479,
+    "faces-submitted": 28169.479,
+    "static-index-bytes": 75388.208,
+    "uploads": 7.0,
+    "upload-bytes": 1172376.0,
+    "frustum-meshes": 189.701,
+    "batched-meshes": 1.569
+   },
+   "gpu": {
+    "samples": 142,
+    "issued": 144,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2063.5
+   },
+   "thread": {
+    "frames": 143,
+    "cpu": 1725.4,
+    "scene": 993.4,
+    "update": 590.9,
+    "swap": 57.9,
+    "wall": 2353.6,
+    "scene_off_cpu": 59.4,
+    "update_off_cpu": 61.9,
+    "swap_off_cpu": 405.4,
+    "above_budget": 1
+   }
+  },
+  {
+   "lo": 160.049,
+   "hi": 165.059,
+   "frames": 129,
+   "fps": 25.746,
+   "sections": {
+    "render": 1005.885,
+    "director": 302.015,
+    "actors": 242.825,
+    "update": 572.731
+   },
+   "counts": {
+    "draws": 50.364,
+    "static-draws": 43.364,
+    "static-cull-exact-faces": 21406.605,
+    "faces-submitted": 26548.605,
+    "static-index-bytes": 72070.186,
+    "uploads": 7.0,
+    "upload-bytes": 1172376.0,
+    "frustum-meshes": 191.085,
+    "batched-meshes": 3.488
+   },
+   "gpu": {
+    "samples": 127,
+    "issued": 129,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2128.3
+   },
+   "thread": {
+    "frames": 128,
+    "cpu": 1729.0,
+    "scene": 1008.0,
+    "update": 574.0,
+    "swap": 59.4,
+    "wall": 2624.5,
+    "scene_off_cpu": 62.1,
+    "update_off_cpu": 67.7,
+    "swap_off_cpu": 456.0,
+    "above_budget": 1
+   }
+  },
+  {
+   "lo": 165.059,
+   "hi": 170.064,
+   "frames": 100,
+   "fps": 19.981,
+   "sections": {
+    "render": 1128.56,
+    "director": 461.018,
+    "actors": 239.436,
+    "update": 730.37
+   },
+   "counts": {
+    "draws": 65.53,
+    "static-draws": 58.53,
+    "static-cull-exact-faces": 24191.92,
+    "faces-submitted": 29333.92,
+    "static-index-bytes": 83015.46,
+    "uploads": 7.0,
+    "upload-bytes": 1172376.0,
+    "frustum-meshes": 180.93,
+    "batched-meshes": 8.16
+   },
+   "gpu": {
+    "samples": 98,
+    "issued": 100,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2575.9
+   },
+   "thread": {
+    "frames": 99,
+    "cpu": 2013.2,
+    "scene": 1130.4,
+    "update": 731.9,
+    "swap": 63.9,
+    "wall": 3378.1,
+    "scene_off_cpu": 72.4,
+    "update_off_cpu": 48.9,
+    "swap_off_cpu": 851.7,
+    "above_budget": 2
+   }
+  },
+  {
+   "lo": 170.064,
+   "hi": 175.067,
+   "frames": 100,
+   "fps": 19.986,
+   "sections": {
+    "render": 1160.042,
+    "director": 446.155,
+    "actors": 237.701,
+    "update": 711.612
+   },
+   "counts": {
+    "draws": 68.16,
+    "static-draws": 61.16,
+    "static-cull-exact-faces": 24548.82,
+    "faces-submitted": 29690.82,
+    "static-index-bytes": 84829.86,
+    "uploads": 7.0,
+    "upload-bytes": 1172376.0,
+    "frustum-meshes": 178.77,
+    "batched-meshes": 9.07
+   },
+   "gpu": {
+    "samples": 98,
+    "issued": 100,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2418.2
+   },
+   "thread": {
+    "frames": 99,
+    "cpu": 2029.9,
+    "scene": 1162.5,
+    "update": 713.1,
+    "swap": 65.6,
+    "wall": 3376.8,
+    "scene_off_cpu": 69.9,
+    "update_off_cpu": 33.1,
+    "swap_off_cpu": 686.1,
+    "above_budget": 5
+   }
+  },
+  {
+   "lo": 175.067,
+   "hi": 180.104,
+   "frames": 105,
+   "fps": 21.045,
+   "sections": {
+    "render": 1254.38,
+    "director": 310.257,
+    "actors": 226.138,
+    "update": 563.679
+   },
+   "counts": {
+    "draws": 84.619,
+    "static-draws": 77.619,
+    "static-cull-exact-faces": 28540.962,
+    "faces-submitted": 33682.962,
+    "static-index-bytes": 98156.343,
+    "uploads": 7.0,
+    "upload-bytes": 1172376.0,
+    "frustum-meshes": 169.79,
+    "batched-meshes": 10.657
+   },
+   "gpu": {
+    "samples": 103,
+    "issued": 105,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2254.8
+   },
+   "thread": {
+    "frames": 104,
+    "cpu": 1973.6,
+    "scene": 1256.6,
+    "update": 563.6,
+    "swap": 65.3,
+    "wall": 3236.9,
+    "scene_off_cpu": 74.9,
+    "update_off_cpu": 30.6,
+    "swap_off_cpu": 425.3,
+    "above_budget": 1
+   }
+  },
+  {
+   "lo": 180.104,
+   "hi": 185.124,
+   "frames": 141,
+   "fps": 27.89,
+   "sections": {
+    "render": 1227.251,
+    "director": 306.45,
+    "actors": 218.261,
+    "update": 552.751
+   },
+   "counts": {
+    "draws": 85.404,
+    "static-draws": 78.404,
+    "static-cull-exact-faces": 31183.135,
+    "faces-submitted": 36325.135,
+    "static-index-bytes": 105293.872,
+    "uploads": 7.0,
+    "upload-bytes": 1172376.0,
+    "frustum-meshes": 165.092,
+    "batched-meshes": 11.312
+   },
+   "gpu": {
+    "samples": 139,
+    "issued": 141,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2093.5
+   },
+   "thread": {
+    "frames": 140,
+    "cpu": 1931.1,
+    "scene": 1228.2,
+    "update": 554.0,
+    "swap": 63.8,
+    "wall": 2397.3,
+    "scene_off_cpu": 74.5,
+    "update_off_cpu": 40.6,
+    "swap_off_cpu": 232.0,
+    "above_budget": 9
+   }
+  },
+  {
+   "lo": 185.124,
+   "hi": 190.16,
+   "frames": 142,
+   "fps": 28.197,
+   "sections": {
+    "render": 1213.609,
+    "director": 425.338,
+    "actors": 224.512,
+    "update": 678.051
+   },
+   "counts": {
+    "draws": 79.81,
+    "static-draws": 72.81,
+    "static-cull-exact-faces": 30408.331,
+    "faces-submitted": 35550.331,
+    "static-index-bytes": 103085.408,
+    "uploads": 7.0,
+    "upload-bytes": 1172376.0,
+    "frustum-meshes": 163.761,
+    "batched-meshes": 14.514
+   },
+   "gpu": {
+    "samples": 140,
+    "issued": 142,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 1978.4
+   },
+   "thread": {
+    "frames": 141,
+    "cpu": 2043.5,
+    "scene": 1215.7,
+    "update": 679.3,
+    "swap": 63.2,
+    "wall": 2395.0,
+    "scene_off_cpu": 80.4,
+    "update_off_cpu": 59.3,
+    "swap_off_cpu": 143.8,
+    "above_budget": 16
+   }
+  },
+  {
+   "lo": 190.16,
+   "hi": 195.181,
+   "frames": 146,
+   "fps": 29.077,
+   "sections": {
+    "render": 1267.832,
+    "director": 437.42,
+    "actors": 215.588,
+    "update": 681.284
+   },
+   "counts": {
+    "draws": 89.027,
+    "static-draws": 82.027,
+    "static-cull-exact-faces": 32455.493,
+    "faces-submitted": 37597.493,
+    "static-index-bytes": 110568.164,
+    "uploads": 7.0,
+    "upload-bytes": 1172376.0,
+    "frustum-meshes": 156.863,
+    "batched-meshes": 18.219
+   },
+   "gpu": {
+    "samples": 144,
+    "issued": 146,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 1860.1
+   },
+   "thread": {
+    "frames": 145,
+    "cpu": 2106.6,
+    "scene": 1269.8,
+    "update": 682.3,
+    "swap": 68.3,
+    "wall": 2321.7,
+    "scene_off_cpu": 67.2,
+    "update_off_cpu": 37.1,
+    "swap_off_cpu": 71.4,
+    "above_budget": 11
+   }
+  },
+  {
+   "lo": 195.181,
+   "hi": 200.186,
+   "frames": 144,
+   "fps": 28.771,
+   "sections": {
+    "render": 1324.046,
+    "director": 454.572,
+    "actors": 218.41,
+    "update": 701.379
+   },
+   "counts": {
+    "draws": 98.188,
+    "static-draws": 91.188,
+    "static-cull-exact-faces": 34523.771,
+    "faces-submitted": 39665.771,
+    "static-index-bytes": 116792.875,
+    "uploads": 7.0,
+    "upload-bytes": 1172376.0,
+    "frustum-meshes": 150.188,
+    "batched-meshes": 20.972
+   },
+   "gpu": {
+    "samples": 142,
+    "issued": 144,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 1820.7
+   },
+   "thread": {
+    "frames": 143,
+    "cpu": 2181.9,
+    "scene": 1325.8,
+    "update": 702.5,
+    "swap": 67.1,
+    "wall": 2346.6,
+    "scene_off_cpu": 69.9,
+    "update_off_cpu": 32.5,
+    "swap_off_cpu": 37.4,
+    "above_budget": 27
+   }
+  },
+  {
+   "lo": 200.186,
+   "hi": 205.221,
+   "frames": 142,
+   "fps": 28.399,
+   "sections": {
+    "render": 1334.63,
+    "director": 478.406,
+    "actors": 220.705,
+    "update": 727.13
+   },
+   "counts": {
+    "draws": 99.162,
+    "static-draws": 92.162,
+    "static-cull-exact-faces": 35275.014,
+    "faces-submitted": 40417.014,
+    "static-index-bytes": 117279.127,
+    "uploads": 7.0,
+    "upload-bytes": 1172376.0,
+    "frustum-meshes": 146.38,
+    "batched-meshes": 23.458
+   },
+   "gpu": {
+    "samples": 140,
+    "issued": 142,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 1854.2
+   },
+   "thread": {
+    "frames": 141,
+    "cpu": 2216.9,
+    "scene": 1336.4,
+    "update": 728.4,
+    "swap": 65.1,
+    "wall": 2394.0,
+    "scene_off_cpu": 82.5,
+    "update_off_cpu": 38.6,
+    "swap_off_cpu": 35.9,
+    "above_budget": 41
+   }
+  },
+  {
+   "lo": 205.221,
+   "hi": 210.244,
+   "frames": 140,
+   "fps": 27.677,
+   "sections": {
+    "render": 1356.466,
+    "director": 453.485,
+    "actors": 219.24,
+    "update": 701.041
+   },
+   "counts": {
+    "draws": 102.036,
+    "static-draws": 95.036,
+    "static-cull-exact-faces": 37030.329,
+    "faces-submitted": 42172.329,
+    "static-index-bytes": 121318.714,
+    "uploads": 7.0,
+    "upload-bytes": 1172376.0,
+    "frustum-meshes": 145.686,
+    "batched-meshes": 22.636
+   },
+   "gpu": {
+    "samples": 138,
+    "issued": 140,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 1852.2
+   },
+   "thread": {
+    "frames": 139,
+    "cpu": 2211.0,
+    "scene": 1357.1,
+    "update": 701.5,
+    "swap": 65.2,
+    "wall": 2419.7,
+    "scene_off_cpu": 84.6,
+    "update_off_cpu": 38.3,
+    "swap_off_cpu": 54.6,
+    "above_budget": 40
+   }
+  },
+  {
+   "lo": 210.244,
+   "hi": 215.249,
+   "frames": 100,
+   "fps": 19.98,
+   "sections": {
+    "render": 1348.745,
+    "director": 589.207,
+    "actors": 227.347,
+    "update": 844.256
+   },
+   "counts": {
+    "draws": 101.61,
+    "static-draws": 94.61,
+    "static-cull-exact-faces": 38003.37,
+    "faces-submitted": 43145.37,
+    "static-index-bytes": 141990.96,
+    "uploads": 7.0,
+    "upload-bytes": 1172376.0,
+    "frustum-meshes": 151.53,
+    "batched-meshes": 12.34
+   },
+   "gpu": {
+    "samples": 98,
+    "issued": 100,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2967.9
+   },
+   "thread": {
+    "frames": 99,
+    "cpu": 2344.4,
+    "scene": 1350.1,
+    "update": 847.4,
+    "swap": 64.2,
+    "wall": 3378.4,
+    "scene_off_cpu": 72.5,
+    "update_off_cpu": 93.1,
+    "swap_off_cpu": 799.1,
+    "above_budget": 74
+   }
+  },
+  {
+   "lo": 215.249,
+   "hi": 220.255,
+   "frames": 100,
+   "fps": 19.973,
+   "sections": {
+    "render": 1335.373,
+    "director": 593.325,
+    "actors": 232.983,
+    "update": 852.802
+   },
+   "counts": {
+    "draws": 102.4,
+    "static-draws": 95.4,
+    "static-cull-exact-faces": 37727.39,
+    "faces-submitted": 42869.39,
+    "static-index-bytes": 141128.46,
+    "uploads": 7.0,
+    "upload-bytes": 1172376.0,
+    "frustum-meshes": 154.15,
+    "batched-meshes": 10.85
+   },
+   "gpu": {
+    "samples": 98,
+    "issued": 100,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 3085.9
+   },
+   "thread": {
+    "frames": 99,
+    "cpu": 2333.0,
+    "scene": 1335.3,
+    "update": 852.9,
+    "swap": 64.9,
+    "wall": 3379.5,
+    "scene_off_cpu": 75.2,
+    "update_off_cpu": 75.2,
+    "swap_off_cpu": 879.7,
+    "above_budget": 84
+   }
+  },
+  {
+   "lo": 220.255,
+   "hi": 225.294,
+   "frames": 112,
+   "fps": 22.226,
+   "sections": {
+    "render": 1625.204,
+    "director": 474.404,
+    "actors": 228.163,
+    "update": 730.546
+   },
+   "counts": {
+    "draws": 136.679,
+    "static-draws": 129.679,
+    "static-cull-exact-faces": 51148.527,
+    "faces-submitted": 56290.527,
+    "static-index-bytes": 178443.375,
+    "uploads": 7.0,
+    "upload-bytes": 1172376.0,
+    "frustum-meshes": 102.446,
+    "batched-meshes": 34.411
+   },
+   "gpu": {
+    "samples": 110,
+    "issued": 112,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2443.4
+   },
+   "thread": {
+    "frames": 111,
+    "cpu": 2514.2,
+    "scene": 1629.4,
+    "update": 730.9,
+    "swap": 66.0,
+    "wall": 3033.9,
+    "scene_off_cpu": 103.3,
+    "update_off_cpu": 55.7,
+    "swap_off_cpu": 314.9,
+    "above_budget": 93
+   }
+  },
+  {
+   "lo": 225.294,
+   "hi": 230.315,
+   "frames": 114,
+   "fps": 22.709,
+   "sections": {
+    "render": 1722.404,
+    "director": 634.824,
+    "actors": 224.492,
+    "update": 886.261
+   },
+   "counts": {
+    "draws": 151.474,
+    "static-draws": 144.474,
+    "static-cull-exact-faces": 54069.939,
+    "faces-submitted": 59211.939,
+    "static-index-bytes": 191332.053,
+    "uploads": 7.0,
+    "upload-bytes": 1172376.0,
+    "frustum-meshes": 91.333,
+    "batched-meshes": 40.246
+   },
+   "gpu": {
+    "samples": 112,
+    "issued": 114,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2196.4
+   },
+   "thread": {
+    "frames": 113,
+    "cpu": 2762.4,
+    "scene": 1723.4,
+    "update": 887.7,
+    "swap": 63.6,
+    "wall": 2972.7,
+    "scene_off_cpu": 104.5,
+    "update_off_cpu": 53.1,
+    "swap_off_cpu": 41.4,
+    "above_budget": 113
+   }
+  },
+  {
+   "lo": 230.315,
+   "hi": 235.352,
+   "frames": 118,
+   "fps": 23.425,
+   "sections": {
+    "render": 1535.639,
+    "director": 660.609,
+    "actors": 232.362,
+    "update": 920.005
+   },
+   "counts": {
+    "draws": 125.644,
+    "static-draws": 118.644,
+    "static-cull-exact-faces": 44910.924,
+    "faces-submitted": 50052.924,
+    "static-index-bytes": 157986.458,
+    "uploads": 7.0,
+    "upload-bytes": 1172376.0,
+    "frustum-meshes": 133.661,
+    "batched-meshes": 21.458
+   },
+   "gpu": {
+    "samples": 116,
+    "issued": 118,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2211.2
+   },
+   "thread": {
+    "frames": 117,
+    "cpu": 2611.6,
+    "scene": 1536.0,
+    "update": 920.9,
+    "swap": 65.9,
+    "wall": 2880.4,
+    "scene_off_cpu": 98.8,
+    "update_off_cpu": 57.4,
+    "swap_off_cpu": 67.5,
+    "above_budget": 117
+   }
+  },
+  {
+   "lo": 235.352,
+   "hi": 240.367,
+   "frames": 129,
+   "fps": 26.124,
+   "sections": {
+    "render": 1333.361,
+    "director": 589.261,
+    "actors": 229.406,
+    "update": 846.767
+   },
+   "counts": {
+    "draws": 102.442,
+    "static-draws": 95.442,
+    "static-cull-exact-faces": 35731.093,
+    "faces-submitted": 40873.093,
+    "static-index-bytes": 119627.814,
+    "uploads": 7.0,
+    "upload-bytes": 1172376.0,
+    "frustum-meshes": 152.093,
+    "batched-meshes": 15.233
+   },
+   "gpu": {
+    "samples": 127,
+    "issued": 129,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2135.3
+   },
+   "thread": {
+    "frames": 128,
+    "cpu": 2336.2,
+    "scene": 1333.9,
+    "update": 847.1,
+    "swap": 67.8,
+    "wall": 2623.0,
+    "scene_off_cpu": 76.4,
+    "update_off_cpu": 52.7,
+    "swap_off_cpu": 99.0,
+    "above_budget": 98
+   }
+  },
+  {
+   "lo": 240.367,
+   "hi": 245.399,
+   "frames": 126,
+   "fps": 24.639,
+   "sections": {
+    "render": 1369.345,
+    "director": 429.604,
+    "actors": 220.232,
+    "update": 678.011
+   },
+   "counts": {
+    "draws": 106.413,
+    "static-draws": 99.413,
+    "static-cull-exact-faces": 35161.611,
+    "faces-submitted": 40303.611,
+    "static-index-bytes": 118275.667,
+    "uploads": 7.0,
+    "upload-bytes": 1172376.0,
+    "frustum-meshes": 151.532,
+    "batched-meshes": 14.524
+   },
+   "gpu": {
+    "samples": 124,
+    "issued": 126,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2208.4
+   },
+   "thread": {
+    "frames": 125,
+    "cpu": 2204.9,
+    "scene": 1371.3,
+    "update": 679.7,
+    "swap": 66.7,
+    "wall": 2698.1,
+    "scene_off_cpu": 96.0,
+    "update_off_cpu": 45.5,
+    "swap_off_cpu": 113.9,
+    "above_budget": 36
+   }
+  },
+  {
+   "lo": 245.399,
+   "hi": 250.427,
+   "frames": 105,
+   "fps": 20.882,
+   "sections": {
+    "render": 1516.806,
+    "director": 390.184,
+    "actors": 214.596,
+    "update": 630.943
+   },
+   "counts": {
+    "draws": 121.905,
+    "static-draws": 114.905,
+    "static-cull-exact-faces": 44511.029,
+    "faces-submitted": 49653.029,
+    "static-index-bytes": 162780.171,
+    "uploads": 7.0,
+    "upload-bytes": 1172376.0,
+    "frustum-meshes": 138.086,
+    "batched-meshes": 17.962
+   },
+   "gpu": {
+    "samples": 103,
+    "issued": 105,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2405.9
+   },
+   "thread": {
+    "frames": 104,
+    "cpu": 2305.9,
+    "scene": 1520.0,
+    "update": 631.9,
+    "swap": 65.1,
+    "wall": 3238.4,
+    "scene_off_cpu": 80.3,
+    "update_off_cpu": 34.6,
+    "swap_off_cpu": 254.6,
+    "above_budget": 72
+   }
+  },
+  {
+   "lo": 250.427,
+   "hi": 255.433,
+   "frames": 103,
+   "fps": 20.578,
+   "sections": {
+    "render": 1545.723,
+    "director": 445.345,
+    "actors": 221.933,
+    "update": 694.521
+   },
+   "counts": {
+    "draws": 124.282,
+    "static-draws": 117.282,
+    "static-cull-exact-faces": 45702.777,
+    "faces-submitted": 50844.777,
+    "static-index-bytes": 166269.204,
+    "uploads": 7.0,
+    "upload-bytes": 1172376.0,
+    "frustum-meshes": 125.243,
+    "batched-meshes": 25.864
+   },
+   "gpu": {
+    "samples": 101,
+    "issued": 103,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2439.6
+   },
+   "thread": {
+    "frames": 102,
+    "cpu": 2398.9,
+    "scene": 1547.2,
+    "update": 696.4,
+    "swap": 65.5,
+    "wall": 3279.1,
+    "scene_off_cpu": 97.7,
+    "update_off_cpu": 37.5,
+    "swap_off_cpu": 265.1,
+    "above_budget": 99
+   }
+  },
+  {
+   "lo": 255.433,
+   "hi": 260.46,
+   "frames": 120,
+   "fps": 23.869,
+   "sections": {
+    "render": 1565.636,
+    "director": 459.709,
+    "actors": 235.555,
+    "update": 723.269
+   },
+   "counts": {
+    "draws": 126.933,
+    "static-draws": 119.933,
+    "static-cull-exact-faces": 47442.733,
+    "faces-submitted": 52584.733,
+    "static-index-bytes": 171180.75,
+    "uploads": 7.0,
+    "upload-bytes": 1172376.0,
+    "frustum-meshes": 116.042,
+    "batched-meshes": 28.025
+   },
+   "gpu": {
+    "samples": 118,
+    "issued": 120,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2252.9
+   },
+   "thread": {
+    "frames": 119,
+    "cpu": 2445.8,
+    "scene": 1563.0,
+    "update": 724.1,
+    "swap": 68.3,
+    "wall": 2817.7,
+    "scene_off_cpu": 91.9,
+    "update_off_cpu": 51.1,
+    "swap_off_cpu": 60.2,
+    "above_budget": 119
+   }
+  },
+  {
+   "lo": 260.46,
+   "hi": 265.471,
+   "frames": 127,
+   "fps": 25.541,
+   "sections": {
+    "render": 1602.443,
+    "director": 345.357,
+    "actors": 224.201,
+    "update": 598.05
+   },
+   "counts": {
+    "draws": 129.283,
+    "static-draws": 122.283,
+    "static-cull-exact-faces": 49115.457,
+    "faces-submitted": 54257.457,
+    "static-index-bytes": 177621.78,
+    "uploads": 7.0,
+    "upload-bytes": 1172376.0,
+    "frustum-meshes": 111.134,
+    "batched-meshes": 30.583
+   },
+   "gpu": {
+    "samples": 125,
+    "issued": 127,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2115.1
+   },
+   "thread": {
+    "frames": 126,
+    "cpu": 2359.5,
+    "scene": 1602.6,
+    "update": 598.5,
+    "swap": 67.1,
+    "wall": 2660.9,
+    "scene_off_cpu": 86.4,
+    "update_off_cpu": 30.3,
+    "swap_off_cpu": 46.9,
+    "above_budget": 90
+   }
+  },
+  {
+   "lo": 265.471,
+   "hi": 270.511,
+   "frames": 126,
+   "fps": 25.004,
+   "sections": {
+    "render": 1658.731,
+    "director": 355.671,
+    "actors": 230.229,
+    "update": 614.628
+   },
+   "counts": {
+    "draws": 135.841,
+    "static-draws": 128.841,
+    "static-cull-exact-faces": 50443.563,
+    "faces-submitted": 55585.563,
+    "static-index-bytes": 183076.381,
+    "uploads": 7.0,
+    "upload-bytes": 1172376.0,
+    "frustum-meshes": 103.087,
+    "batched-meshes": 34.738
+   },
+   "gpu": {
+    "samples": 124,
+    "issued": 126,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2079.2
+   },
+   "thread": {
+    "frames": 125,
+    "cpu": 2435.3,
+    "scene": 1660.0,
+    "update": 615.6,
+    "swap": 68.1,
+    "wall": 2699.1,
+    "scene_off_cpu": 95.9,
+    "update_off_cpu": 42.1,
+    "swap_off_cpu": 42.2,
+    "above_budget": 125
+   }
+  },
+  {
+   "lo": 270.511,
+   "hi": 275.541,
+   "frames": 126,
+   "fps": 24.848,
+   "sections": {
+    "render": 1699.765,
+    "director": 276.412,
+    "actors": 231.14,
+    "update": 535.842
+   },
+   "counts": {
+    "draws": 145.825,
+    "static-draws": 138.825,
+    "static-cull-exact-faces": 51768.817,
+    "faces-submitted": 56910.817,
+    "static-index-bytes": 189413.333,
+    "uploads": 7.0,
+    "upload-bytes": 1172376.0,
+    "frustum-meshes": 96.421,
+    "batched-meshes": 36.611
+   },
+   "gpu": {
+    "samples": 124,
+    "issued": 126,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2104.9
+   },
+   "thread": {
+    "frames": 125,
+    "cpu": 2400.7,
+    "scene": 1701.6,
+    "update": 536.9,
+    "swap": 70.1,
+    "wall": 2693.6,
+    "scene_off_cpu": 95.1,
+    "update_off_cpu": 32.3,
+    "swap_off_cpu": 47.6,
+    "above_budget": 125
+   }
+  },
+  {
+   "lo": 275.541,
+   "hi": 280.556,
+   "frames": 124,
+   "fps": 24.926,
+   "sections": {
+    "render": 1734.905,
+    "director": 305.552,
+    "actors": 234.954,
+    "update": 569.396
+   },
+   "counts": {
+    "draws": 150.863,
+    "static-draws": 143.863,
+    "static-cull-exact-faces": 52747.113,
+    "faces-submitted": 57889.113,
+    "static-index-bytes": 194147.952,
+    "uploads": 7.0,
+    "upload-bytes": 1172376.0,
+    "frustum-meshes": 93.137,
+    "batched-meshes": 38.0
+   },
+   "gpu": {
+    "samples": 122,
+    "issued": 124,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2068.3
+   },
+   "thread": {
+    "frames": 123,
+    "cpu": 2468.3,
+    "scene": 1736.7,
+    "update": 570.9,
+    "swap": 68.9,
+    "wall": 2728.4,
+    "scene_off_cpu": 100.1,
+    "update_off_cpu": 40.3,
+    "swap_off_cpu": 45.9,
+    "above_budget": 123
+   }
+  },
+  {
+   "lo": 280.556,
+   "hi": 285.573,
+   "frames": 120,
+   "fps": 23.919,
+   "sections": {
+    "render": 1764.389,
+    "director": 319.302,
+    "actors": 225.436,
+    "update": 573.163
+   },
+   "counts": {
+    "draws": 157.35,
+    "static-draws": 150.35,
+    "static-cull-exact-faces": 55051.708,
+    "faces-submitted": 60193.708,
+    "static-index-bytes": 202557.0,
+    "uploads": 7.0,
+    "upload-bytes": 1172376.0,
+    "frustum-meshes": 84.233,
+    "batched-meshes": 43.417
+   },
+   "gpu": {
+    "samples": 118,
+    "issued": 120,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2155.3
+   },
+   "thread": {
+    "frames": 119,
+    "cpu": 2503.7,
+    "scene": 1766.5,
+    "update": 574.6,
+    "swap": 70.4,
+    "wall": 2824.5,
+    "scene_off_cpu": 96.4,
+    "update_off_cpu": 33.3,
+    "swap_off_cpu": 48.7,
+    "above_budget": 119
+   }
+  },
+  {
+   "lo": 285.573,
+   "hi": 290.59,
+   "frames": 119,
+   "fps": 23.522,
+   "sections": {
+    "render": 1779.644,
+    "director": 442.989,
+    "actors": 223.378,
+    "update": 694.723
+   },
+   "counts": {
+    "draws": 160.689,
+    "static-draws": 153.689,
+    "static-cull-exact-faces": 55945.202,
+    "faces-submitted": 61087.202,
+    "static-index-bytes": 205306.034,
+    "uploads": 7.0,
+    "upload-bytes": 1172376.0,
+    "frustum-meshes": 82.95,
+    "batched-meshes": 43.0
+   },
+   "gpu": {
+    "samples": 117,
+    "issued": 119,
+    "skipped": 0,
+    "disjoint": 0,
+    "mean_scanlines": 2159.4
+   },
+   "thread": {
+    "frames": 118,
+    "cpu": 2638.4,
+    "scene": 1781.2,
+    "update": 695.9,
+    "swap": 70.1,
+    "wall": 2845.0,
+    "scene_off_cpu": 87.0,
+    "update_off_cpu": 29.6,
+    "swap_off_cpu": 40.9,
+    "above_budget": 118
+   }
+  }
+ ],
+ "camera": [
+  [
+   0.002,
+   6e-06,
+   -0.0,
+   -27.0,
+   8.8
+  ],
+  [
+   1.026,
+   0.003515,
+   -0.017,
+   -27.003,
+   8.801
+  ],
+  [
+   2.018,
+   0.00691,
+   -0.064,
+   -27.009,
+   8.803
+  ],
+  [
+   3.018,
+   0.010336,
+   -0.144,
+   -27.02,
+   8.806
+  ],
+  [
+   4.012,
+   0.01374,
+   -0.255,
+   -27.033,
+   8.811
+  ],
+  [
+   5.009,
+   0.017155,
+   -0.399,
+   -27.046,
+   8.819
+  ],
+  [
+   6.036,
+   0.020673,
+   -0.581,
+   -27.058,
+   8.829
+  ],
+  [
+   7.001,
+   0.023975,
+   -0.785,
+   -27.064,
+   8.842
+  ],
+  [
+   8.029,
+   0.027497,
+   -1.037,
+   -27.062,
+   8.86
+  ],
+  [
+   9.039,
+   0.030955,
+   -1.321,
+   -27.048,
+   8.883
+  ],
+  [
+   10.008,
+   0.034272,
+   -1.629,
+   -27.02,
+   8.91
+  ],
+  [
+   11.032,
+   0.037782,
+   -1.992,
+   -26.97,
+   8.945
+  ],
+  [
+   12.012,
+   0.041138,
+   -2.376,
+   -26.899,
+   8.985
+  ],
+  [
+   13.042,
+   0.044664,
+   -2.82,
+   -26.796,
+   9.035
+  ],
+  [
+   14.01,
+   0.047981,
+   -3.275,
+   -26.668,
+   9.09
+  ],
+  [
+   15.026,
+   0.051459,
+   -3.793,
+   -26.498,
+   9.155
+  ],
+  [
+   16.024,
+   0.054877,
+   -4.343,
+   -26.292,
+   9.227
+  ],
+  [
+   17.005,
+   0.058235,
+   -4.922,
+   -26.049,
+   9.305
+  ],
+  [
+   18.008,
+   0.061671,
+   -5.556,
+   -25.756,
+   9.391
+  ],
+  [
+   19.02,
+   0.065137,
+   -6.236,
+   -25.414,
+   9.484
+  ],
+  [
+   20.032,
+   0.068602,
+   -6.958,
+   -25.025,
+   9.581
+  ],
+  [
+   21.007,
+   0.07194,
+   -7.69,
+   -24.605,
+   9.677
+  ],
+  [
+   22.016,
+   0.075396,
+   -8.486,
+   -24.127,
+   9.775
+  ],
+  [
+   23.035,
+   0.078886,
+   -9.327,
+   -23.602,
+   9.869
+  ],
+  [
+   24.023,
+   0.082271,
+   -10.176,
+   -23.058,
+   9.951
+  ],
+  [
+   25.037,
+   0.085744,
+   -11.078,
+   -22.47,
+   10.021
+  ],
+  [
+   26.008,
+   0.089069,
+   -11.967,
+   -21.889,
+   10.069
+  ],
+  [
+   27.018,
+   0.092529,
+   -12.913,
+   -21.276,
+   10.091
+  ],
+  [
+   28.007,
+   0.095913,
+   -13.856,
+   -20.682,
+   10.077
+  ],
+  [
+   29.034,
+   0.099433,
+   -14.847,
+   -20.088,
+   10.015
+  ],
+  [
+   30.02,
+   0.102807,
+   -15.79,
+   -19.527,
+   9.895
+  ],
+  [
+   31.035,
+   0.106284,
+   -16.735,
+   -18.908,
+   9.706
+  ],
+  [
+   32.021,
+   0.10966,
+   -17.631,
+   -18.273,
+   9.467
+  ],
+  [
+   33.023,
+   0.113091,
+   -18.523,
+   -17.603,
+   9.178
+  ],
+  [
+   34.024,
+   0.116519,
+   -19.402,
+   -16.915,
+   8.855
+  ],
+  [
+   35.024,
+   0.119945,
+   -20.271,
+   -16.217,
+   8.507
+  ],
+  [
+   36.028,
+   0.123383,
+   -21.14,
+   -15.515,
+   8.143
+  ],
+  [
+   37.033,
+   0.126825,
+   -22.012,
+   -14.818,
+   7.774
+  ],
+  [
+   38.004,
+   0.130152,
+   -22.86,
+   -14.158,
+   7.424
+  ],
+  [
+   39.017,
+   0.13362,
+   -23.754,
+   -13.491,
+   7.074
+  ],
+  [
+   40.029,
+   0.137086,
+   -24.663,
+   -12.855,
+   6.753
+  ],
+  [
+   41.029,
+   0.140512,
+   -25.582,
+   -12.263,
+   6.472
+  ],
+  [
+   42.014,
+   0.143883,
+   -26.51,
+   -11.726,
+   6.242
+  ],
+  [
+   43.021,
+   0.147331,
+   -27.489,
+   -11.229,
+   6.065
+  ],
+  [
+   44.029,
+   0.150784,
+   -28.508,
+   -10.8,
+   5.953
+  ],
+  [
+   45.015,
+   0.154161,
+   -29.566,
+   -10.482,
+   5.897
+  ],
+  [
+   46.032,
+   0.157645,
+   -30.711,
+   -10.245,
+   5.884
+  ],
+  [
+   47.033,
+   0.16107,
+   -31.88,
+   -10.084,
+   5.912
+  ],
+  [
+   48.003,
+   0.164394,
+   -33.042,
+   -9.976,
+   5.97
+  ],
+  [
+   49.017,
+   0.167866,
+   -34.271,
+   -9.895,
+   6.058
+  ],
+  [
+   50.024,
+   0.171316,
+   -35.495,
+   -9.825,
+   6.167
+  ],
+  [
+   51.001,
+   0.174661,
+   -36.674,
+   -9.75,
+   6.287
+  ],
+  [
+   52.002,
+   0.178089,
+   -37.858,
+   -9.645,
+   6.419
+  ],
+  [
+   53.003,
+   0.181517,
+   -39.008,
+   -9.492,
+   6.554
+  ],
+  [
+   54.02,
+   0.185001,
+   -40.127,
+   -9.267,
+   6.688
+  ],
+  [
+   55.021,
+   0.188428,
+   -41.166,
+   -8.957,
+   6.81
+  ],
+  [
+   56.023,
+   0.191859,
+   -42.132,
+   -8.539,
+   6.916
+  ],
+  [
+   57.028,
+   0.195301,
+   -43.013,
+   -7.99,
+   7.001
+  ],
+  [
+   58.028,
+   0.198725,
+   -43.823,
+   -7.327,
+   7.072
+  ],
+  [
+   59.008,
+   0.202083,
+   -44.579,
+   -6.592,
+   7.139
+  ],
+  [
+   60.01,
+   0.205514,
+   -45.312,
+   -5.763,
+   7.205
+  ],
+  [
+   61.01,
+   0.20894,
+   -46.005,
+   -4.866,
+   7.269
+  ],
+  [
+   62.021,
+   0.2124,
+   -46.667,
+   -3.9,
+   7.334
+  ],
+  [
+   63.013,
+   0.215797,
+   -47.279,
+   -2.902,
+   7.397
+  ],
+  [
+   64.021,
+   0.21925,
+   -47.864,
+   -1.847,
+   7.462
+  ],
+  [
+   65.034,
+   0.222719,
+   -48.414,
+   -0.756,
+   7.529
+  ],
+  [
+   66.033,
+   0.226142,
+   -48.921,
+   0.341,
+   7.596
+  ],
+  [
+   67.002,
+   0.229457,
+   -49.379,
+   1.415,
+   7.664
+  ],
+  [
+   68.003,
+   0.232888,
+   -49.818,
+   2.528,
+   7.737
+  ],
+  [
+   69.017,
+   0.236361,
+   -50.228,
+   3.647,
+   7.815
+  ],
+  [
+   70.007,
+   0.239751,
+   -50.595,
+   4.723,
+   7.895
+  ],
+  [
+   71.018,
+   0.243213,
+   -50.937,
+   5.794,
+   7.982
+  ],
+  [
+   72.031,
+   0.246681,
+   -51.182,
+   6.961,
+   8.081
+  ],
+  [
+   73.004,
+   0.250013,
+   -51.227,
+   8.349,
+   8.195
+  ],
+  [
+   74.007,
+   0.253448,
+   -51.124,
+   9.921,
+   8.326
+  ],
+  [
+   75.01,
+   0.256883,
+   -50.915,
+   11.499,
+   8.466
+  ],
+  [
+   76.004,
+   0.260288,
+   -50.654,
+   12.929,
+   8.606
+  ],
+  [
+   77.008,
+   0.263726,
+   -50.382,
+   14.098,
+   8.743
+  ],
+  [
+   78.017,
+   0.26718,
+   -50.152,
+   14.853,
+   8.87
+  ],
+  [
+   79.04,
+   0.270687,
+   -50.011,
+   15.04,
+   8.982
+  ],
+  [
+   80.004,
+   0.273985,
+   -49.992,
+   14.688,
+   9.073
+  ],
+  [
+   81.04,
+   0.277534,
+   -50.058,
+   14.009,
+   9.171
+  ],
+  [
+   82.024,
+   0.280904,
+   -50.182,
+   13.125,
+   9.263
+  ],
+  [
+   83.034,
+   0.284362,
+   -50.351,
+   12.019,
+   9.355
+  ],
+  [
+   84.029,
+   0.28777,
+   -50.538,
+   10.775,
+   9.444
+  ],
+  [
+   85.033,
+   0.291208,
+   -50.724,
+   9.408,
+   9.531
+  ],
+  [
+   86.036,
+   0.294645,
+   -50.888,
+   7.971,
+   9.613
+  ],
+  [
+   87.033,
+   0.29806,
+   -51.008,
+   6.518,
+   9.691
+  ],
+  [
+   88.044,
+   0.30152,
+   -51.063,
+   5.062,
+   9.764
+  ],
+  [
+   89.033,
+   0.304906,
+   -51.033,
+   3.695,
+   9.83
+  ],
+  [
+   90.036,
+   0.308343,
+   -2.9,
+   -8.85,
+   3.3
+  ],
+  [
+   91.003,
+   0.311655,
+   -2.883,
+   -8.832,
+   3.291
+  ],
+  [
+   92.005,
+   0.315085,
+   -2.837,
+   -8.78,
+   3.266
+  ],
+  [
+   93.007,
+   0.318516,
+   -2.767,
+   -8.702,
+   3.228
+  ],
+  [
+   94.009,
+   0.321949,
+   -2.679,
+   -8.605,
+   3.18
+  ],
+  [
+   95.009,
+   0.325373,
+   -2.579,
+   -8.496,
+   3.127
+  ],
+  [
+   96.011,
+   0.328804,
+   -2.474,
+   -8.379,
+   3.07
+  ],
+  [
+   97.012,
+   0.332234,
+   -2.368,
+   -8.262,
+   3.012
+  ],
+  [
+   98.014,
+   0.335663,
+   -2.269,
+   -8.152,
+   2.958
+  ],
+  [
+   99.013,
+   0.339087,
+   -2.182,
+   -8.056,
+   2.911
+  ],
+  [
+   100.015,
+   0.342518,
+   -2.112,
+   -7.979,
+   2.874
+  ],
+  [
+   101.016,
+   0.345947,
+   -2.066,
+   -7.928,
+   2.849
+  ],
+  [
+   102.017,
+   0.349373,
+   -40.513,
+   -4.771,
+   10.045
+  ],
+  [
+   103.0,
+   0.35274,
+   -39.303,
+   -5.05,
+   10.033
+  ],
+  [
+   104.026,
+   0.356254,
+   -38.043,
+   -5.31,
+   10.022
+  ],
+  [
+   105.016,
+   0.359645,
+   -36.841,
+   -5.535,
+   10.012
+  ],
+  [
+   106.007,
+   0.363039,
+   -35.664,
+   -5.737,
+   10.005
+  ],
+  [
+   107.008,
+   0.366465,
+   -34.515,
+   -5.921,
+   10.0
+  ],
+  [
+   108.029,
+   0.369962,
+   -33.382,
+   -6.077,
+   10.001
+  ],
+  [
+   109.04,
+   0.373425,
+   -32.251,
+   -6.144,
+   10.01
+  ],
+  [
+   110.005,
+   0.37673,
+   -31.157,
+   -6.13,
+   10.024
+  ],
+  [
+   111.021,
+   0.380208,
+   -29.993,
+   -6.049,
+   10.044
+  ],
+  [
+   112.051,
+   0.383738,
+   -28.803,
+   -5.912,
+   10.066
+  ],
+  [
+   113.024,
+   0.38707,
+   -27.673,
+   -5.746,
+   10.089
+  ],
+  [
+   114.019,
+   0.390477,
+   -26.515,
+   -5.553,
+   10.11
+  ],
+  [
+   115.009,
+   0.393866,
+   -25.364,
+   -5.354,
+   10.129
+  ],
+  [
+   116.01,
+   0.397296,
+   -24.201,
+   -5.157,
+   10.143
+  ],
+  [
+   117.011,
+   0.400724,
+   -23.044,
+   -4.981,
+   10.151
+  ],
+  [
+   118.013,
+   0.404155,
+   -21.896,
+   -4.839,
+   10.15
+  ],
+  [
+   119.015,
+   0.407587,
+   -20.759,
+   -4.747,
+   10.139
+  ],
+  [
+   120.017,
+   0.411017,
+   -19.637,
+   -4.718,
+   10.116
+  ],
+  [
+   121.019,
+   0.414447,
+   -18.533,
+   -4.767,
+   10.08
+  ],
+  [
+   122.02,
+   0.417875,
+   -17.451,
+   -4.909,
+   10.027
+  ],
+  [
+   123.021,
+   0.421305,
+   -16.39,
+   -5.165,
+   9.956
+  ],
+  [
+   124.023,
+   0.424736,
+   -15.342,
+   -5.571,
+   9.859
+  ],
+  [
+   125.025,
+   0.428167,
+   -14.305,
+   -6.104,
+   9.741
+  ],
+  [
+   126.026,
+   0.431595,
+   -13.281,
+   -6.738,
+   9.604
+  ],
+  [
+   127.027,
+   0.435022,
+   -12.269,
+   -7.447,
+   9.452
+  ],
+  [
+   128.028,
+   0.438453,
+   -11.266,
+   -8.207,
+   9.29
+  ],
+  [
+   129.029,
+   0.441881,
+   -10.276,
+   -8.991,
+   9.121
+  ],
+  [
+   130.029,
+   0.445303,
+   -9.298,
+   -9.77,
+   8.949
+  ],
+  [
+   131.028,
+   0.448727,
+   -8.33,
+   -10.522,
+   8.778
+  ],
+  [
+   132.028,
+   0.452151,
+   -7.372,
+   -11.219,
+   8.611
+  ],
+  [
+   133.028,
+   0.455577,
+   -6.424,
+   -11.837,
+   8.452
+  ],
+  [
+   134.029,
+   0.459003,
+   -5.486,
+   -12.349,
+   8.306
+  ],
+  [
+   135.03,
+   0.462431,
+   -4.557,
+   -12.73,
+   8.175
+  ],
+  [
+   136.03,
+   0.465856,
+   -3.637,
+   -12.952,
+   8.064
+  ],
+  [
+   137.031,
+   0.469285,
+   -2.725,
+   -12.987,
+   7.975
+  ],
+  [
+   138.033,
+   0.472714,
+   -1.803,
+   -12.767,
+   7.899
+  ],
+  [
+   139.033,
+   0.476141,
+   -0.875,
+   -12.307,
+   7.834
+  ],
+  [
+   140.035,
+   0.47957,
+   0.046,
+   -11.645,
+   7.782
+  ],
+  [
+   141.035,
+   0.482997,
+   0.946,
+   -10.821,
+   7.747
+  ],
+  [
+   142.037,
+   0.486428,
+   1.813,
+   -9.872,
+   7.731
+  ],
+  [
+   143.04,
+   0.489862,
+   2.633,
+   -8.839,
+   7.738
+  ],
+  [
+   144.042,
+   0.493295,
+   3.392,
+   -7.76,
+   7.77
+  ],
+  [
+   145.042,
+   0.496719,
+   4.076,
+   -6.679,
+   7.831
+  ],
+  [
+   146.044,
+   0.50015,
+   4.673,
+   -5.629,
+   7.924
+  ],
+  [
+   147.044,
+   0.503576,
+   5.171,
+   -4.636,
+   8.052
+  ],
+  [
+   148.044,
+   0.507,
+   5.583,
+   -3.545,
+   8.225
+  ],
+  [
+   149.045,
+   0.510429,
+   5.923,
+   -2.336,
+   8.44
+  ],
+  [
+   150.045,
+   0.513853,
+   6.203,
+   -1.045,
+   8.687
+  ],
+  [
+   151.046,
+   0.51728,
+   6.434,
+   0.297,
+   8.958
+  ],
+  [
+   152.046,
+   0.520704,
+   6.627,
+   1.654,
+   9.243
+  ],
+  [
+   153.045,
+   0.524128,
+   6.793,
+   2.995,
+   9.535
+  ],
+  [
+   154.046,
+   0.527555,
+   6.944,
+   4.286,
+   9.826
+  ],
+  [
+   155.023,
+   0.530902,
+   7.088,
+   5.467,
+   10.099
+  ],
+  [
+   156.03,
+   0.534349,
+   7.242,
+   6.568,
+   10.362
+  ],
+  [
+   157.03,
+   0.537773,
+   7.414,
+   7.511,
+   10.594
+  ],
+  [
+   158.013,
+   0.541142,
+   7.612,
+   8.261,
+   10.788
+  ],
+  [
+   159.014,
+   0.544569,
+   7.853,
+   8.81,
+   10.941
+  ],
+  [
+   160.016,
+   0.547999,
+   8.136,
+   9.054,
+   11.033
+  ],
+  [
+   161.001,
+   0.551372,
+   8.406,
+   8.678,
+   11.021
+  ],
+  [
+   162.018,
+   0.554857,
+   8.687,
+   7.743,
+   10.919
+  ],
+  [
+   163.012,
+   0.55826,
+   8.987,
+   6.465,
+   10.757
+  ],
+  [
+   164.005,
+   0.561662,
+   9.336,
+   4.994,
+   10.56
+  ],
+  [
+   165.009,
+   0.565099,
+   9.763,
+   3.483,
+   10.351
+  ],
+  [
+   166.012,
+   0.568534,
+   10.288,
+   2.118,
+   10.159
+  ],
+  [
+   167.013,
+   0.571963,
+   10.935,
+   1.073,
+   10.01
+  ],
+  [
+   168.013,
+   0.575388,
+   11.697,
+   0.31,
+   9.907
+  ],
+  [
+   169.014,
+   0.578815,
+   12.538,
+   -0.399,
+   9.823
+  ],
+  [
+   170.015,
+   0.582242,
+   13.445,
+   -1.06,
+   9.75
+  ],
+  [
+   171.015,
+   0.585669,
+   14.405,
+   -1.68,
+   9.684
+  ],
+  [
+   172.016,
+   0.589095,
+   15.406,
+   -2.262,
+   9.618
+  ],
+  [
+   173.016,
+   0.592521,
+   16.438,
+   -2.814,
+   9.546
+  ],
+  [
+   174.017,
+   0.595948,
+   17.487,
+   -3.34,
+   9.461
+  ],
+  [
+   175.017,
+   0.599375,
+   18.541,
+   -3.846,
+   9.357
+  ],
+  [
+   176.018,
+   0.6028,
+   19.589,
+   -4.337,
+   9.229
+  ],
+  [
+   177.036,
+   0.606288,
+   20.637,
+   -4.828,
+   9.066
+  ],
+  [
+   178.02,
+   0.609658,
+   21.628,
+   -5.3,
+   8.867
+  ],
+  [
+   179.004,
+   0.613027,
+   22.619,
+   -5.774,
+   8.611
+  ],
+  [
+   180.031,
+   0.616543,
+   23.657,
+   -6.265,
+   8.296
+  ],
+  [
+   181.026,
+   0.619953,
+   24.668,
+   -6.728,
+   7.958
+  ],
+  [
+   182.021,
+   0.62336,
+   25.684,
+   -7.171,
+   7.606
+  ],
+  [
+   183.005,
+   0.626729,
+   26.697,
+   -7.583,
+   7.257
+  ],
+  [
+   184.006,
+   0.630156,
+   27.734,
+   -7.967,
+   6.916
+  ],
+  [
+   185.007,
+   0.633584,
+   28.781,
+   -8.308,
+   6.604
+  ],
+  [
+   186.041,
+   0.637126,
+   29.874,
+   -8.608,
+   6.33
+  ],
+  [
+   187.008,
+   0.640438,
+   30.907,
+   -8.832,
+   6.132
+  ],
+  [
+   188.026,
+   0.643924,
+   32.007,
+   -9.001,
+   5.999
+  ],
+  [
+   189.024,
+   0.647343,
+   33.137,
+   -9.142,
+   5.937
+  ],
+  [
+   190.01,
+   0.650718,
+   34.325,
+   -9.292,
+   5.919
+  ],
+  [
+   191.006,
+   0.654131,
+   35.579,
+   -9.44,
+   5.94
+  ],
+  [
+   192.0,
+   0.657535,
+   36.861,
+   -9.57,
+   5.994
+  ],
+  [
+   193.032,
+   0.661067,
+   38.202,
+   -9.672,
+   6.079
+  ],
+  [
+   194.0,
+   0.664384,
+   39.449,
+   -9.723,
+   6.18
+  ],
+  [
+   195.007,
+   0.667834,
+   40.714,
+   -9.714,
+   6.302
+  ],
+  [
+   196.007,
+   0.671257,
+   41.915,
+   -9.629,
+   6.434
+  ],
+  [
+   197.009,
+   0.674689,
+   43.043,
+   -9.454,
+   6.571
+  ],
+  [
+   198.017,
+   0.678141,
+   44.078,
+   -9.172,
+   6.709
+  ],
+  [
+   199.011,
+   0.681546,
+   44.981,
+   -8.774,
+   6.84
+  ],
+  [
+   200.01,
+   0.684967,
+   45.748,
+   -8.242,
+   6.959
+  ],
+  [
+   201.026,
+   0.688446,
+   46.385,
+   -7.541,
+   7.067
+  ],
+  [
+   202.031,
+   0.691885,
+   46.939,
+   -6.667,
+   7.177
+  ],
+  [
+   203.001,
+   0.69521,
+   47.416,
+   -5.673,
+   7.287
+  ],
+  [
+   204.012,
+   0.698672,
+   47.854,
+   -4.509,
+   7.405
+  ],
+  [
+   205.002,
+   0.702063,
+   48.229,
+   -3.266,
+   7.524
+  ],
+  [
+   206.005,
+   0.705497,
+   48.559,
+   -1.932,
+   7.646
+  ],
+  [
+   207.031,
+   0.70901,
+   48.849,
+   -0.517,
+   7.774
+  ],
+  [
+   208.03,
+   0.712433,
+   49.088,
+   0.885,
+   7.9
+  ],
+  [
+   209.028,
+   0.71585,
+   49.29,
+   2.28,
+   8.027
+  ],
+  [
+   210.029,
+   0.719277,
+   -2.9,
+   -8.85,
+   3.3
+  ],
+  [
+   211.045,
+   0.722756,
+   -2.882,
+   -8.83,
+   3.29
+  ],
+  [
+   212.044,
+   0.726178,
+   -2.834,
+   -8.777,
+   3.264
+  ],
+  [
+   213.046,
+   0.729609,
+   -2.763,
+   -8.699,
+   3.226
+  ],
+  [
+   214.048,
+   0.73304,
+   -2.675,
+   -8.601,
+   3.178
+  ],
+  [
+   215.049,
+   0.73647,
+   -2.575,
+   -8.491,
+   3.124
+  ],
+  [
+   216.0,
+   0.739728,
+   -2.475,
+   -8.38,
+   3.07
+  ],
+  [
+   217.001,
+   0.743155,
+   -2.37,
+   -8.264,
+   3.013
+  ],
+  [
+   218.003,
+   0.746585,
+   -2.27,
+   -8.154,
+   2.959
+  ],
+  [
+   219.003,
+   0.750009,
+   -2.183,
+   -8.057,
+   2.912
+  ],
+  [
+   220.004,
+   0.753438,
+   -2.113,
+   -7.98,
+   2.874
+  ],
+  [
+   221.006,
+   0.75687,
+   -2.066,
+   -7.928,
+   2.849
+  ],
+  [
+   222.007,
+   0.760298,
+   48.897,
+   4.909,
+   9.729
+  ],
+  [
+   223.039,
+   0.763834,
+   48.367,
+   3.337,
+   9.846
+  ],
+  [
+   224.0,
+   0.767125,
+   47.778,
+   2.059,
+   9.934
+  ],
+  [
+   225.023,
+   0.770627,
+   47.049,
+   1.048,
+   9.997
+  ],
+  [
+   226.024,
+   0.774055,
+   46.254,
+   0.323,
+   10.033
+  ],
+  [
+   227.034,
+   0.777512,
+   45.4,
+   -0.395,
+   10.055
+  ],
+  [
+   228.023,
+   0.7809,
+   44.518,
+   -1.081,
+   10.064
+  ],
+  [
+   229.008,
+   0.784273,
+   43.6,
+   -1.745,
+   10.063
+  ],
+  [
+   230.01,
+   0.787706,
+   42.629,
+   -2.399,
+   10.054
+  ],
+  [
+   231.026,
+   0.791186,
+   41.614,
+   -3.035,
+   10.039
+  ],
+  [
+   232.014,
+   0.794569,
+   40.6,
+   -3.625,
+   10.021
+  ],
+  [
+   233.023,
+   0.798023,
+   39.543,
+   -4.196,
+   10.0
+  ],
+  [
+   234.027,
+   0.801463,
+   38.474,
+   -4.728,
+   9.981
+  ],
+  [
+   235.001,
+   0.804799,
+   37.425,
+   -5.208,
+   9.965
+  ],
+  [
+   236.023,
+   0.808299,
+   36.318,
+   -5.669,
+   9.953
+  ],
+  [
+   237.01,
+   0.811678,
+   35.247,
+   -6.071,
+   9.948
+  ],
+  [
+   238.028,
+   0.815164,
+   34.145,
+   -6.436,
+   9.953
+  ],
+  [
+   239.028,
+   0.81859,
+   33.07,
+   -6.744,
+   9.97
+  ],
+  [
+   240.033,
+   0.822029,
+   32.002,
+   -7.0,
+   10.0
+  ],
+  [
+   241.031,
+   0.825448,
+   30.92,
+   -7.117,
+   10.056
+  ],
+  [
+   242.01,
+   0.828802,
+   29.81,
+   -7.047,
+   10.14
+  ],
+  [
+   243.016,
+   0.832246,
+   28.634,
+   -6.827,
+   10.25
+  ],
+  [
+   244.002,
+   0.835623,
+   27.457,
+   -6.507,
+   10.373
+  ],
+  [
+   245.003,
+   0.839052,
+   26.253,
+   -6.118,
+   10.506
+  ],
+  [
+   246.002,
+   0.842472,
+   25.055,
+   -5.708,
+   10.638
+  ],
+  [
+   247.023,
+   0.845968,
+   23.848,
+   -5.31,
+   10.764
+  ],
+  [
+   248.041,
+   0.849456,
+   22.676,
+   -4.98,
+   10.873
+  ],
+  [
+   249.043,
+   0.852885,
+   21.567,
+   -4.763,
+   10.956
+  ],
+  [
+   250.027,
+   0.856256,
+   20.534,
+   -4.695,
+   11.005
+  ],
+  [
+   251.028,
+   0.859686,
+   19.552,
+   -4.816,
+   11.016
+  ],
+  [
+   252.029,
+   0.863114,
+   18.655,
+   -5.165,
+   10.979
+  ],
+  [
+   253.03,
+   0.866541,
+   17.841,
+   -5.7,
+   10.892
+  ],
+  [
+   254.033,
+   0.869976,
+   17.094,
+   -6.388,
+   10.762
+  ],
+  [
+   255.007,
+   0.873312,
+   16.424,
+   -7.179,
+   10.603
+  ],
+  [
+   256.013,
+   0.876757,
+   15.777,
+   -8.099,
+   10.414
+  ],
+  [
+   257.032,
+   0.880247,
+   15.156,
+   -9.112,
+   10.204
+  ],
+  [
+   258.03,
+   0.883664,
+   14.568,
+   -10.159,
+   9.989
+  ],
+  [
+   259.004,
+   0.887001,
+   14.002,
+   -11.212,
+   9.778
+  ],
+  [
+   260.029,
+   0.890509,
+   13.402,
+   -12.325,
+   9.565
+  ],
+  [
+   261.017,
+   0.893893,
+   12.807,
+   -13.382,
+   9.375
+  ],
+  [
+   262.028,
+   0.897357,
+   12.169,
+   -14.422,
+   9.205
+  ],
+  [
+   263.007,
+   0.90071,
+   11.511,
+   -15.365,
+   9.072
+  ],
+  [
+   264.025,
+   0.904194,
+   10.795,
+   -16.241,
+   8.977
+  ],
+  [
+   265.005,
+   0.907551,
+   10.112,
+   -17.079,
+   8.907
+  ],
+  [
+   266.005,
+   0.910975,
+   9.437,
+   -17.952,
+   8.849
+  ],
+  [
+   267.016,
+   0.914438,
+   8.776,
+   -18.834,
+   8.802
+  ],
+  [
+   268.017,
+   0.917867,
+   8.142,
+   -19.69,
+   8.765
+  ],
+  [
+   269.025,
+   0.921317,
+   7.524,
+   -20.521,
+   8.737
+  ],
+  [
+   270.036,
+   0.924783,
+   6.924,
+   -21.315,
+   8.716
+  ],
+  [
+   271.018,
+   0.928145,
+   6.362,
+   -22.038,
+   8.702
+  ],
+  [
+   272.009,
+   0.931536,
+   5.815,
+   -22.714,
+   8.694
+  ],
+  [
+   273.005,
+   0.934949,
+   5.285,
+   -23.339,
+   8.689
+  ],
+  [
+   274.02,
+   0.938424,
+   4.767,
+   -23.915,
+   8.688
+  ],
+  [
+   275.024,
+   0.941864,
+   4.277,
+   -24.425,
+   8.691
+  ],
+  [
+   276.005,
+   0.945223,
+   3.82,
+   -24.866,
+   8.695
+  ],
+  [
+   277.021,
+   0.948701,
+   3.371,
+   -25.266,
+   8.702
+  ],
+  [
+   278.017,
+   0.952112,
+   2.954,
+   -25.604,
+   8.71
+  ],
+  [
+   279.031,
+   0.955585,
+   2.555,
+   -25.897,
+   8.718
+  ],
+  [
+   280.022,
+   0.95898,
+   2.191,
+   -26.138,
+   8.728
+  ],
+  [
+   281.012,
+   0.962371,
+   1.852,
+   -26.338,
+   8.737
+  ],
+  [
+   282.036,
+   0.965877,
+   1.53,
+   -26.506,
+   8.747
+  ],
+  [
+   283.009,
+   0.969209,
+   1.251,
+   -26.634,
+   8.755
+  ],
+  [
+   284.016,
+   0.972657,
+   0.99,
+   -26.739,
+   8.764
+  ],
+  [
+   285.013,
+   0.97607,
+   0.761,
+   -26.818,
+   8.772
+  ],
+  [
+   286.031,
+   0.979559,
+   0.557,
+   -26.88,
+   8.779
+  ],
+  [
+   287.001,
+   0.982882,
+   0.391,
+   -26.923,
+   8.785
+  ],
+  [
+   288.021,
+   0.986373,
+   0.248,
+   -26.955,
+   8.791
+  ],
+  [
+   289.021,
+   0.989798,
+   0.139,
+   -26.976,
+   8.795
+  ],
+  [
+   290.003,
+   0.99316,
+   0.063,
+   -26.99,
+   8.798
+  ],
+  [
+   291.013,
+   0.996621,
+   0.015,
+   -26.998,
+   8.799
+  ]
+ ]
+}

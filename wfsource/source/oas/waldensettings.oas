@@ -76,4 +76,11 @@ TYPEHEADER(Walden Settings,WaldenSettings)
     TYPEENTRYINT32(Deer,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Visit the far bank at quarter to")
     TYPEENTRYINT32(Wildlife timing,,0,1,0,"Quarter hours|Review",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Review all three solos in a repeating 30-second loop without changing the dial")
     PROPERTY_SHEET_FOOTER
+    PROPERTY_SHEET_HEADER(Seasonal wildlife,1)
+    TYPEENTRYINT32(Blue jay,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Take the hour above the ice when Parade is enabled")
+    TYPEENTRYINT32(Fish rises,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Break the surface and leave rings in open water")
+    TYPEENTRYINT32(Fireflies,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Pulse over the reeds at summer dusk and night")
+    TYPEENTRYINT32(Migrating geese,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Cross the sky in spring and autumn")
+    TYPEENTRYINT32(Floating leaves,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Drift and turn in the autumn duck wakes")
+    PROPERTY_SHEET_FOOTER
 TYPEFOOTER

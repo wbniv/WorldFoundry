@@ -9,10 +9,11 @@ mkdir -p "$out/level"
 cp -a "$input/level/." "$out/level/"
 setting="Skip unreachable lights"
 flags=()
-if [[ ${BANKS:-0} == 1 ]]; then
+if [[ ${OAK:-0} == 1 ]]; then
+  setting="Split old oak"
+elif [[ ${BANKS:-0} == 1 ]]; then
   setting="Split riverbanks"
   export BANKS=1
-  set -- "$1" "$2" "$3" "${4:-$dir/bank-images.json}"
 elif [[ ${FIXTURES:-0} == 1 ]]; then
   setting="Filter lights per draw"
   export FIXTURES=1
@@ -40,7 +41,7 @@ export LIBGL_ALWAYS_SOFTWARE=1 LP_NUM_THREADS=2 WF_REST_PORT=0
 export WF_WALL_CLOCK=2026-12-22T22:05:10@0
 for mode in 0 1; do
   libs="$out/probe.so"
-  if [[ ${BANKS:-0} == 1 || ${FIXTURES:-0} == 1 || ( ${COVERAGE:-0} == 1 && $mode == 1 ) ]]; then
+  if [[ ${OAK:-0} == 1 || ${BANKS:-0} == 1 || ${FIXTURES:-0} == 1 || ( ${COVERAGE:-0} == 1 && $mode == 1 ) ]]; then
     cc -shared -fPIC -O2 "$dir/coverage.c" -o "$out/coverage.so" -ldl -lGL
     libs="$out/coverage.so:$libs"
   fi

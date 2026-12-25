@@ -387,11 +387,49 @@ def check_flock(out):
         assert not ImageChops.difference(maximum, none).getbbox()
 
 
+def check_seasonal(out):
+    # Check the cooked draws as well as the VM gates. A script error after
+    # placing the leaves once hid the rim while leaving the markers visible.
+    cases = [
+        ("Blue jay", 4, 2, 6, (95, 310, 182, 400)),
+        ("Fish rises", 2, 2, 12, (640, 235, 800, 357)),
+        ("Fish rises", 2, 2, 42, (680, 325, 834, 375)),
+        ("Migrating geese", 3, 2, 113, (530, 0, 920, 95)),
+        ("Floating leaves", 3, 2, 113, (585, 233, 955, 420)),
+        ("Fireflies", 2, 3, 33, (0, 290, 170, 480)),
+        ("Fireflies", 2, 4, 55, (756, 275, 960, 490)),
+    ]
+    cache = {}
+    for key, season, light, frame, box in cases:
+        label = f"season-{season}-{light}-{frame}"
+        opts = {
+            "Season": season,
+            "Time of day": light,
+            "Seasonal ice": 1,
+            "Ducklings": 12,
+            "frame_index": frame,
+        }
+        time = "06:00:04" if season == 4 else "10:08:00"
+        if label not in cache:
+            cache[label] = capture(out, label, time, **opts)
+            check_dial(cache[label])
+            check_rim(cache[label])
+        off = capture(
+            out, label + "-no-" + key.replace(" ", "-"), time, **opts, **{key: 0}
+        )
+        assert ImageChops.difference(cache[label], off).crop(box).getbbox(), label
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
-    out = parser.parse_args().out.resolve()
+    parser.add_argument("--seasonal-only", action="store_true")
+    args = parser.parse_args()
+    out = args.out.resolve()
     out.mkdir(exist_ok=True, parents=True)
+    check_seasonal(out)
+    if args.seasonal_only:
+        return
     base = capture(out, "phong")
     check_dial(base)
     check_drift(out)

@@ -5,9 +5,10 @@ from pathlib import Path
 from statistics import mean
 import sys
 
-from analyze import OUT, START, END, check_camera
+from analyze import OUT, START, END, section_output, check_camera
 
-banks = sys.argv[2:] == ["--banks"]
+oak = sys.argv[2:] == ["--oak"]
+split = oak or sys.argv[2:] == ["--banks"]
 
 
 def capture(path, mode):
@@ -18,8 +19,8 @@ def capture(path, mode):
     for line in log.splitlines():
         if line.startswith("LAP "):
             sec = int(line.split()[1])
-            live = int(line.split()[-2 if banks else -1])
-            if banks:
+            live = int(line.split()[-2 if split else -1])
+            if split:
                 assert live == mode and line.split()[-1] == "1"
         if sec is None or not START <= sec < END:
             continue
@@ -67,9 +68,8 @@ for a, b in zip(off, on, strict=True):
         assert sum(f["draws"]) == f["coverage"][3]
         assert sum(f["passing"]) == f["coverage"][4]
         assert sum(f["streamed"]) == f["coverage"][7]
-    if banks:
-        # Smaller bounds change draw counts, face culling and depth overdraw.
-        assert a["image"][0] == b["image"][0]
+    if split:
+        # Retain the workload evidence even when the picture check fails.
         continue
     assert a["image"] == b["image"]
     assert a["coverage"] == b["coverage"] and a["streamed"] == b["streamed"]
@@ -78,7 +78,7 @@ for a, b in zip(off, on, strict=True):
     active, = (i for i, n in enumerate(a["draws"]) if n)
     assert not any(b["draws"][active + 1:])
 assert any(sum(f["passing"][:-1]) for f in on)
-if banks:
+if split:
     out = {}
     for lo, hi in [(0, END - START)] + [(s, s + 5) for s in (120, 170, 215, 225, 255)]:
         row = out[f"{lo}-{hi}"] = {}
@@ -92,7 +92,10 @@ if banks:
             )
             stats["draws_per_view"] = round(mean(int(f["image"][1]) for f in frames), 2)
         print(lo, [s["candidate_lights_per_view"] for s in row.values()])
-    (OUT / "bank-counts.json").write_text(json.dumps(out, indent=2) + "\n")
+    section_output(work, "counts", oak).write_text(json.dumps(out, indent=2) + "\n")
+    assert all(a["image"][0] == b["image"][0] for a, b in zip(off, on, strict=True)), (
+        "RGB changed. Inspect the mismatched views before interpreting the counts."
+    )
     sys.exit(0)
 if sys.argv[2:] == ["--toggle"]:
     mixed = capture(work / "toggle-live.log", None)

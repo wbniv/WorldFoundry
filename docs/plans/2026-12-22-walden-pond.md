@@ -8,12 +8,12 @@
 
 ## Implementation audit
 
-**24 December 2026** · The 27-clock bundle includes Mirror Cove. Cast1, Cast2 and Pixel passed installation and launcher checks for the release preceding the wildlife update. The [level guide](../../wflevels/walden_pond/README.md) describes the live controls. The maps, object catalogue and proposed settings below describe the larger design. [Walden Ducks](2026-12-23-walden-ducks-level.md) has a separate camera tour and schedule.
+**24 December 2026** · The 27-clock bundle includes Mirror Cove. Cast1, Cast2 and Pixel passed installation and launcher checks for the quarter-hour wildlife release. The [level guide](../../wflevels/walden_pond/README.md) describes the live controls. The maps, object catalogue and proposed settings below describe the larger design. [Walden Ducks](2026-12-23-walden-ducks-level.md) has a separate camera tour and schedule.
 
 | Area | In the level today | Still open |
 |---|---|---|
-| [Clock and hourly show](../../wflevels/walden_pond/performance.py) | Sapling arch, reflected lower marks, animated loon with wing hands, diving loon, counted waves and flashes, train with smoke and steam, [three quarter-hour solos](../../wflevels/walden_pond/wildlife.py) | Skiff, winter substitutions and a coordinated ensemble |
-| [Pond life](../../wflevels/walden_pond/flock.py) | Four selectable adults, up to twelve ducklings dependent on the black duck hen, wakes and crossings on both sides of the arch | Fish rises, fireflies, migrating geese, leaves responding to wakes |
+| [Clock and hourly show](../../wflevels/walden_pond/performance.py) | Sapling arch, reflected lower marks, animated loon with wing hands, diving loon, counted waves and flashes, train with smoke and steam, [three quarter-hour solos](../../wflevels/walden_pond/wildlife.py), [blue jay on ice](2026-12-24-walden-seasonal-wildlife.md) | Skiff and a coordinated ensemble |
+| [Pond life](../../wflevels/walden_pond/flock.py) | Four selectable adults, up to twelve ducklings dependent on the black duck hen, wakes and crossings on both sides of the arch. [Fish rises, fireflies, migrating geese and wake-driven leaves](2026-12-24-walden-seasonal-wildlife.md) | Check the full seasonal cycle on TV |
 | [Weather and ice](../../wflevels/walden_pond/atmosphere.py) | Local and accelerated seasons, changing daylight, mist, precipitation, cloud shading, wind, sunset sheen and optional freeze–thaw with pond-wide activity switches | Check transitions during the full seasonal playback test. |
 | Woodland and settlement | Seasonal foliage, left-bank trees, reeds and railway | Tree count slider, optional cabin exterior, chimney smoke, window light, bean field, woodpile, Thoreau’s daily activities and seasonal work including ice harvesting |
 | Camera | Still composition with gradual lens and framing changes | Journey, Tour, event holds and a landscape that can be viewed from all points along both routes |
@@ -34,7 +34,7 @@ At **:30** the seven-joint kingfisher sweeps in from the right, banks and return
 
 **Scope** · Keep the cabin exterior only. Ducks stay off the pond whenever ice is visible. At 1% ice the dive and rain impacts switch off across the pond. Keep rain on the pond surface.
 
-**Suggested order** · Winter jay, pond life, cabin exterior and field, Thoreau’s outdoor routines and finally the ensemble. Keep the hourly count independent of the new performers.
+**Suggested order** · Cabin exterior and field, Thoreau’s outdoor routines and finally the ensemble. Keep the hourly count independent of the new performers.
 
 **Camera decision** · Keep Still available throughout. The [lower dial and swimmers](../../wflevels/walden_pond/README.md#how-the-dial-stays-whole) use a projection tied to one eye. Before building the two four-minute routes, move the eye in a small test scene. Check the arch ends at the waterline, all five lower marks and duck occlusion from several angles. A travelling camera also exposes the backs of scenery built for one view.
 
@@ -724,6 +724,18 @@ Each row ends with a review. Estimates are planning ranges in agent runs. Indepe
 - [x] The [director suite](../../tests/test_walden_pond_settings.py) passed all 20 tests on 24 December. It checks all three quarter-hour gates, late entry, review timing, POSE channel counts, wave and flash timing across 24 hours, independent switches, duck selection, ice progression in both directions at all five quality settings and smoke controls.
 - [x] The director requests no extra reflection view at full ice. The lower dial has its own geometry.
 - [x] Cast1 ran Low through Ultra at 1080p with sixteen ducks. The separate smoke study repeated the busiest stretch on Balanced.
+
+### Android deployment · 24 December
+
+The 27-clock APK built from `0b010e356` passed the asset checks. Both native libraries were present. The packaged Walden level and settings matched the committed inputs byte for byte. All three installed copies matched SHA-256 `99ba545d45ced056eafca0df404f38a0411338020832d381b437463a0c61b1ce`.
+
+| Device | Coordinator evidence | Result |
+|---|---|---|
+| Cast1 | J‑85f86028e644, J‑245f119a4046 | After two storage refusals, removal, installation and launcher verification passed. Clocks and Triple-axis Tourbillon were reselected. All 387 shared settings matched. The previous profiling build also exposed a Færy Garden light-filtering switch absent here. |
+| Cast2 | J‑03c7263e0ae6 | Installation and launcher verification passed. |
+| Pixel 8 Pro | J‑90de416ebae7, J‑9774f52fdd3e | Installation passed. The process exited during the first launcher check. A separate launcher check passed. |
+
+The [storage recovery procedure](../device-coordinator.md) applies to every APK update. Visual review of the solos on the TVs remains open.
 
 ### Remaining checks
 

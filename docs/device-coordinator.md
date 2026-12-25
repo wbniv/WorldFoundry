@@ -52,6 +52,21 @@ any retained packages and the reason so a later cleanup can distinguish them
 from abandoned experiments. This is a producer/session cleanup responsibility;
 the coordinator's normal job cleanup does not automatically uninstall APKs.
 
+**Recovering from insufficient storage on any APK update** · When Android reports
+`INSTALL_FAILED_INSUFFICIENT_STORAGE`, Will authorizes uninstalling and reinstalling
+the affected app without another confirmation. This can erase its settings and
+saved data. Have the verified replacement ready before removing anything.
+
+1. Check the queue and reservations. Record the installed package, selected
+   screensaver and available settings. If the target is selected, temporarily
+   select another installed provider. Check that the target has left the screen
+   and that no other session is using it.
+2. Use the coordinator to uninstall only that package and verify removal.
+   Install the frozen APK, compare the installed SHA-256 and check the launcher.
+   Leave other apps and their data alone.
+3. Restore the original screensaver selection and check the saved settings
+   against the earlier snapshot. Report anything that could not be restored.
+
 APK defaults remain here: Aquarium/other game flavor release outputs and verified
 Bomberman/Prime Numbers build receipts. Explicit APKs or recipes override them.
 The standalone client requires explicit artifacts and does not infer game paths.
