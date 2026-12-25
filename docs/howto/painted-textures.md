@@ -8,7 +8,7 @@ For photographs and hand-made images on Blender assets, see [Textured Blender as
 
 | Rule | Why |
 |---|---|
-| **Give the texture a face big enough to show it.** | A texture on a tube three pixels wide is one colour. The tourbillon's rings were rails and ribs; they became flat bands, and its wheels became discs. That also took the clock from about 90,000 vertices to 8,300. |
+| **Give the texture a face big enough to show it.** | A texture on a tube three pixels wide is one colour. The tourbillon's rings were rails and ribs; they became flat bands, and its wheels became discs. That also took the scene from 59,798 triangles to 11,664, and cast1 from 18 to about 42 fps. |
 | **Paint the light in.** | The engine has no highlights. Bevels, lips round openings, sunk panels and the shade under a raised ring are all paint. |
 | **A hole is alpha 0, and nothing solid is black.** | Textile keeps one bit of alpha. Give the material `wf_alpha_cutout` and write an RGBA image; a texel is fully there or it is a hole. Keep solid texels at 9 or above in every channel. |
 | **Size a cut-out texture to its size on screen.** | The renderer does not use mipmaps for cut-out materials, so a large texture drawn small shimmers. The tourbillon's small wheels use 64 × 64, its big wheel 256 × 256. |

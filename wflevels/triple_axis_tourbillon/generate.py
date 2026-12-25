@@ -1,6 +1,7 @@
 """Generate a live miniature railway clock using only existing level features."""
 import json
 import math
+import os
 import random
 import subprocess
 import sys
@@ -18,6 +19,7 @@ from wf_blender.export_level import _seed_defaults
 from clock_mesh import Mesh
 from sky_dome import _dome
 import joints
+import metal
 import model
 import sky
 import textures
@@ -59,9 +61,14 @@ def source_pixels(path,width,height):
     assert tuple(image.size)==(width,height),(path.name,tuple(image.size),(width,height))
     data=np.empty(width*height*4,np.float32);image.pixels.foreach_get(data)
     return np.rint(data.reshape(height,width,4)[::-1,:,:3]*255).astype(np.uint8)
+# TOURBILLON_MAPS=flat builds the clock for the runtime lighting study: no light in the pictures (metal.py).
+maps=os.environ.get('TOURBILLON_MAPS','codex')
+assert maps in ('codex','flat'),maps
+if maps=='flat':
+    painted,_=metal.build(radii=(joints.R_OUTER,joints.R_MIDDLE,joints.R_INNER),top=joints.TOP,arm_length=joints.ARM_LENGTH)
 for key,pixels in painted.items():
     source=HERE/(key+'-source.png')
-    if source.exists():
+    if maps=='codex':                       # a missing picture stops the build: it used to fall back to the painted one
         solid=pixels[...,3]==255
         pixels[...,:3][solid]=np.maximum(source_pixels(source,pixels.shape[1],pixels.shape[0])[solid],9)
 for key,pixels in painted.items():

@@ -74,7 +74,7 @@ wf_level_build() {
     local env=(CARGO_HOME=/build/cargo-home) name
     while IFS= read -r name; do
         case "$name" in
-            WF_ROTATION_TIMER|TANK_*|AQUARIUM_*|LIONFISH_*|BETTA_*|PLANTED_*|SHRIMP_*|ADVENT_*|LANTERN_*|DUTCH_*|GOMPA_*|FAERY_PLACEMENT) env+=("$name") ;;
+            WF_ROTATION_TIMER|TANK_*|AQUARIUM_*|LIONFISH_*|BETTA_*|PLANTED_*|SHRIMP_*|ADVENT_*|LANTERN_*|DUTCH_*|GOMPA_*|FAERY_PLACEMENT|TOURBILLON_MAPS) env+=("$name") ;;
         esac
     done < <(compgen -e)
     WF_CONTAINER_IMAGE=blender WF_CONTAINER_NETWORK=host WF_CONTAINER_ENV="${env[*]}" \

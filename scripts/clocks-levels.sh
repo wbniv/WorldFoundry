@@ -182,7 +182,7 @@ regenerate_in_container() {
                 "${inputs[@]}" --env WF_BUILD_BLENDER_VERSION --env WF_LEVCOMP_ARGS \
                 --schema-level "wflevels/$id/$id.lev" --trace-schemas \
                 --artifact-level "wflevels/$id/$id.lev" \
-                --env-prefix LANTERN_ --env-prefix DUTCH_ --env-prefix LAVA_ --env-prefix CUCKOO_ --env-prefix TULPENKADE_ \
+                --env-prefix LANTERN_ --env-prefix DUTCH_ --env-prefix LAVA_ --env-prefix CUCKOO_ --env-prefix TULPENKADE_ --env-prefix TOURBILLON_ \
                 "${tool_environment[@]}" "${excludes[@]}" \
                 --output "wflevels/$id/$id.lev" --output "wflevels/$id.iff" --output "wflevels/$id-standalone.iff" "${generated_outputs[@]}" -- \
                 env WF_ROTATION_TIMER=1 bash "wflevels/$id/build.sh"

@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-25](https://github.com/wbniv/WorldFoundry/commit/288006ba8) | Correct the tourbillon's before and after geometry counts |
 | [2026-12-25](https://github.com/wbniv/WorldFoundry/commit/43aca8f6a) | Close the tourbillon textures and starry sky: shipped, 43.5 to 50.1 fps on cast1 |
 | [2026-12-25](https://github.com/wbniv/WorldFoundry/commit/ad17493c7) | Keep the cast1 captures and transcripts from the tourbillon texture test |
 | [2026-12-25](https://github.com/wbniv/WorldFoundry/commit/f46be1343) | Record cast1 frame rates for the three tourbillon versions |
@@ -9,6 +10,11 @@
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/c1e464c38) | Paint the Triple-axis Tourbillon after its concept picture |
 
 <!--history-meta v1
+288006ba8	author	Will Norris
+288006ba8	added	1
+288006ba8	deleted	1
+288006ba8	files	1
+288006ba8	body	Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqMvEdss8qsJZt9F1Uc
 43aca8f6a	author	Will Norris
 43aca8f6a	added	19
 43aca8f6a	deleted	8

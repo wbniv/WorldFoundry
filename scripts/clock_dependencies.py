@@ -189,6 +189,10 @@ def dependencies(clock: str, root: Path = ROOT) -> list[Path]:
                 # when the filename is a separate literal in a Path expression.
                 matches = list(directory.rglob(value)) if "/" not in value else []
                 result.update(path for path in (matches or [candidate]) if path not in generated)
+    if clock == "triple_axis_tourbillon":
+        # generate.py puts the names together (key + "-source.png"), so the scan above finds only the ending.
+        result.discard(directory / "-source.png")
+        result.update(directory.glob("*-source.png"))
     return sorted(result)
 
 

@@ -10,7 +10,7 @@ A supplement to [How to build a cuckoo clock village](../cuckoo-clock-village.md
 2. **Every independently investigated effect has a live level setting** (snow, smoke, water, cloth, a geometry variant), so it is compared in one running build, not by swapping APKs.
 3. **A/B/A, everything else held:** the effect on, off, on again, with the same APK, device, resolution, camera, clock window and other settings. The effect counts only if it is larger than the drift between the two A runs.
 4. **Report windows, not a number:** five-second windows, their medians and ranges, the worst window, and which windows were dropped and why. An on-screen counter reading is not a measurement.
-5. **Name the counter:** engine frame windows (`--frame-profile`) measure frames the engine finished and its main-thread CPU; presented frames (`profile` jobs) measure what the display showed. Neither measures GPU time; cast1 has no GPU timer.
+5. **Name the counter:** engine frame windows (`--frame-profile`) measure frames the engine finished and its main-thread CPU; presented frames (`profile` jobs) measure what the display showed. Neither measures GPU time. cast1 does have a GPU timer (this guide used to say it had none), but it covers only part of a frame: see `gpu-window` below.
 6. **Record memory with every run** (total PSS and GL mtrack from `dumpsys meminfo`) and stay inside the 64&nbsp;MB engine arena and the level's texture page.
 7. **Leave the device as found** and say so, with the read-back job.
 
@@ -52,6 +52,7 @@ Add `--frame-profile` to the APK's `assets/wf_args.txt` (keep the Clocks slot li
 
 - `frame-window: start-ns=… end-ns=…`: the window on the steady clock; frames over its length is the **engine** frame rate.
 - `frame-profile: <section> frames=N mean p50 p95 max cpu-ms` for `update` (with `actors` and `director` inside it), `render`, and `total` = update + render. These are **main-thread CPU** times (`CLOCK_THREAD_CPUTIME_ID`): they exclude waits, so frame interval minus CPU is not GPU time.
+- `gpu-window: start-ns=… samples=N sum-ns=…`: `GL_TIME_ELAPSED` from the start of rendering to the engine's flush, summed over the frames it sampled; `frame_profile.py` shows it as **GPU ms to flush**. It is **not** the frame's GPU cost when a level draws straight to the screen. On the Triple-axis Tourbillon it stayed at 1.34 to 1.47&nbsp;ms while the frame rate moved between 30 and 54&nbsp;fps with the view (2026‑12‑25), probably because this tiled GPU shades most pixels after the flush. Judge GPU cost by presented frames.
 - `frame-count: <counter> frames=N mean max` for `level-objects`, `render-actors`, `draws`, `triangles`, uploads, culled faces and the static-mesh counters.
 
 [`frame_profile.py`](measuring-on-cast1/frame_profile.py) turns a logcat or `wf.log` into the row a plan reports:

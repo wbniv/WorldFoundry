@@ -9,6 +9,7 @@ A clock for the [WF Clocks](../clocks-menu.manifest) pack: three rings, each tur
 | [Starry sky](../../docs/plans/2026-12-24-tourbillon-starry-sky.md) | Stars that twinkle, a Milky Way, shooting stars |
 | [Ring joints](../../docs/plans/2026-12-24-tourbillon-ring-joints.md) | Every ring hung on the one outside it |
 | [Painted textures](../../docs/plans/2026-12-24-tourbillon-textures.md) | Textures after the concept picture |
+| [Runtime lighting study](../../docs/plans/2026-12-25-tourbillon-runtime-lighting.md) | In progress: unlit textures and relief, to be lit as the rings turn |
 
 ## Files
 
@@ -16,6 +17,8 @@ A clock for the [WF Clocks](../clocks-menu.manifest) pack: three rings, each tur
 |---|---|
 | [`joints.py`](joints.py) | The clockwork as plain Python: what hangs from what, the meshes with their texture corners, the rotations. No Blender. |
 | [`textures.py`](textures.py) | The fourteen painted textures, as numpy. `python3 textures.py sheet.png` writes a contact sheet. |
+| `*-source.png` | Codex's pictures of the same fourteen textures. They are what ships; the build stops if one is missing. |
+| [`metal.py`](metal.py) | The unlit set for the lighting study: flat colour, and a relief map for each texture. |
 | [`sky.py`](sky.py) | The star plan, the twinkle waves, the shooting stars and the sky's director words. |
 | [`model.py`](model.py) | The camera's route and the dial's phases. |
 | [`generate.py`](generate.py) | Blender: turns all of the above into actors, materials and the director script, and exports the level. |
@@ -30,8 +33,9 @@ The settings object is `TourbillonSettings` ([schema](../../wfsource/source/oas/
 ## Build and check
 
 ```sh
-bash wflevels/triple_axis_tourbillon/build.sh
-scripts/in-linux-container.sh python3 -m pytest tests/test_triple_axis_tourbillon.py tests/test_tourbillon_sky.py tests/test_tourbillon_joints.py tests/test_tourbillon_textures.py
+bash wflevels/triple_axis_tourbillon/build.sh                          # what ships
+TOURBILLON_MAPS=flat bash wflevels/triple_axis_tourbillon/build.sh     # the unlit set; do not commit its output
+scripts/in-linux-container.sh python3 -m pytest tests/test_triple_axis_tourbillon.py tests/test_tourbillon_sky.py tests/test_tourbillon_joints.py tests/test_tourbillon_textures.py tests/test_tourbillon_metal.py
 scripts/in-linux-container.sh xvfb-run -a python3 wflevels/triple_axis_tourbillon/capture_pc.py 10:08:22 check.png
 scripts/in-linux-container.sh xvfb-run -a python3 wflevels/triple_axis_tourbillon/rollover_pc.py
 ```
@@ -48,4 +52,4 @@ To compare this tree's clock with the untextured and code-painted ones on a devi
 
 ## Measured
 
-On cast1 the clock ran at 18.4 to 18.9 fps before the sky and 17.9 to 18.3 fps with the sky and the connected rings (2026‑12‑24). The painted version has not been measured.
+On cast1 the clock ran at 18.4 to 18.9 fps before the sky and 17.9 to 18.3 fps with the sky and the connected rings (2026‑12‑24). The painted version that ships runs at 41 to 43 fps over a full camera lap, 30 in the close-up (2026‑12‑25, [the lighting study](../../docs/plans/2026-12-25-tourbillon-runtime-lighting.md#results-of-phases-0-and-1)).

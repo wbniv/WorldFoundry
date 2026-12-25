@@ -44,6 +44,20 @@ def test_summary_reproduces_the_published_table(name):
     assert round(s['triangles']) == want['triangles'] and round(s['draws']) == want['draws']
 
 
+def test_gpu_windows_pair_with_their_frames_by_start_time():
+    # Two windows from a cast1 log: the engine prints the GPU line after its frame window.
+    sections = ''.join(f'frame-profile: {name} frames=102 mean=11 p50=10 p95=13 max=20 cpu-ms\n'
+                       for name in ('update', 'actors', 'director', 'render', 'total'))
+    text = ('frame-window: start-ns=18787607177622 end-ns=18792647086083\n' + sections +
+            'gpu-window: start-ns=18787607177622 samples=100 sum-ns=3596248796 issued=102 skipped=0 disjoint=0\n'
+            'frame-window: start-ns=18792647086083 end-ns=18797662721085\n' + sections +
+            'gpu-window: start-ns=18792647086083 samples=100 sum-ns=3636518648 issued=102 skipped=0 disjoint=1\n')
+    first, second = F.windows(text)
+    assert first['gpu'] == pytest.approx(35.96, abs=.01)
+    assert second['gpu'] is None                                   # the timer was interrupted, so it says nothing
+    assert F.summary([first, second])['gpu'] == first['gpu']
+
+
 def test_windows_merge_logcat_repeats_and_read_wall_time():
     text = ('12-11 00:41:14.434  1  2 I wf_dream: frame-window: start-ns=1000000000 end-ns=6000000000\n'
             '12-11 00:41:14.434  1  2 I wf_dream: frame-profile: total frames=150 mean=11 p50=10 p95=13 max=20 cpu-ms\n'

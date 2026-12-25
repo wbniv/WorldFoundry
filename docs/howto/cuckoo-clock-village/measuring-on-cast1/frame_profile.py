@@ -8,6 +8,7 @@ The standard reader for docs/howto/cuckoo-clock-village/measuring-on-cast1.md. W
     frame-window: start-ns=S end-ns=E
     frame-profile: <section> frames=N mean=.. p50=.. p95=.. max=.. cpu-ms     (update actors director render school pose animation total)
     frame-count: <counter> frames=N mean=.. max=..                             (level-objects render-actors draws triangles ...)
+    gpu-window: start-ns=S samples=N sum-ns=T issued=.. skipped=.. disjoint=.. (GPU time up to the flush, not the whole frame)
 
 Sections are main-thread CPU time (CLOCK_THREAD_CPUTIME_ID), `total` = update + render. The window is
 steady-clock wall time, so N / (E - S) is the engine's frame rate in that window: frames the engine
@@ -29,13 +30,14 @@ from pathlib import Path
 WALL = re.compile(r'^(\d\d-\d\d \d\d:\d\d:\d\d\.\d{3})\s')
 WINDOW = re.compile(r'frame-window: start-ns=(\d+) end-ns=(\d+)')
 SECTION = re.compile(r'frame-profile: (\w+) frames=(\d+) mean=([\d.]+) p50=([\d.]+) p95=([\d.]+) max=([\d.]+) cpu-ms')
+GPU = re.compile(r'gpu-window: start-ns=(\d+) samples=(\d+) sum-ns=(\d+) issued=\d+ skipped=\d+ disjoint=(\d+)')
 COUNT = re.compile(r'frame-count: ([\w-]+) frames=(\d+) mean=([\d.]+)(?: max=(\d+))?')
 
 
 def windows(text):
     """Every window in a log, in order: dicts with start_ns, end_ns, seconds, frames, fps, wall,
     sections {name: {mean, p50, p95, max}} and counts {name: {mean, max}}."""
-    out, by_key, cur = [], {}, None
+    out, by_key, cur, gpu = [], {}, None, {}
     for line in text.splitlines():
         m = WINDOW.search(line)
         if m:
@@ -47,6 +49,11 @@ def windows(text):
                            wall=w.group(1) if w else None, sections={}, counts={})
                 by_key[key] = cur
                 out.append(cur)
+            continue
+        m = GPU.search(line)
+        if m:
+            start, samples, total, disjoint = map(int, m.groups())
+            gpu[start] = total / samples / 1e6 if samples and not disjoint else None
             continue
         if cur is None:
             continue
@@ -61,6 +68,7 @@ def windows(text):
             cur['counts'][m.group(1)] = dict(mean=float(m.group(3)), max=int(m.group(4)) if m.group(4) else None)
     for w in out:
         w['fps'] = w['frames'] / w['seconds'] if w['seconds'] > 0 else 0.0
+        w['gpu'] = gpu.get(w['start_ns'])                    # mean GPU ms from render start to flush, or None: not the whole frame
     return [w for w in out if 'total' in w['sections']]
 
 
@@ -71,7 +79,8 @@ def summary(ws):
     med = statistics.median
     sec = lambda name, stat: med(w['sections'][name][stat] for w in ws if name in w['sections'])
     cnt = lambda name: med(w['counts'][name]['mean'] for w in ws) if all(name in w['counts'] for w in ws) else None
-    return dict(windows=len(ws),
+    timed = [w['gpu'] for w in ws if w.get('gpu') is not None]
+    return dict(windows=len(ws), gpu=med(timed) if timed else None,
                 cpu_p50=sec('total', 'p50'), cpu_p95=sec('total', 'p95'),
                 worst_p95=max(w['sections']['total']['p95'] for w in ws),
                 frames_min=min(w['frames'] for w in ws), frames_max=max(w['frames'] for w in ws),
@@ -101,8 +110,8 @@ def aba(phases):
         if la != lc or lb == la:
             continue
         row = dict(baseline=la, candidate=lb)
-        for key in ('fps', 'cpu_p50', 'draws', 'triangles'):
-            if a1[key] is None or b[key] is None or a2[key] is None:
+        for key in ('fps', 'cpu_p50', 'gpu', 'draws', 'triangles'):
+            if any(s.get(key) is None for s in (a1, b, a2)):
                 continue
             base = (a1[key] + a2[key]) / 2
             row[key] = dict(effect=b[key] - base, drift=abs(a2[key] - a1[key]),
@@ -153,11 +162,11 @@ def fmt(v, nd=2):
 def row(label, s):
     return (f"| {label} | {s['windows']} | {fmt(s['cpu_p50'])} ({fmt(s['cpu_p95'])}) | {fmt(s['worst_p95'])} | "
             f"{s['frames_min']}–{s['frames_max']} ({s['fps']:.1f}) | {fmt(s['update'])} | {fmt(s['render'])} | "
-            f"{fmt(s['triangles'], 0)} | {fmt(s['draws'], 0)} |")
+            f"{fmt(s['triangles'], 0)} | {fmt(s['draws'], 0)} | {fmt(s['gpu'])} |")
 
 
 HEADER = ('| Run | windows | CPU ms a frame: median p50 (p95) | worst window p95 | frames a window (median fps) | '
-          'update p50 | render p50 | triangles | draws |\n|---|---:|---|---:|---|---:|---:|---:|---:|')
+          'update p50 | render p50 | triangles | draws | GPU ms to flush |\n|---|---:|---|---:|---|---:|---:|---:|---:|---:|')
 
 
 def main(argv=None):
@@ -203,7 +212,7 @@ def main(argv=None):
     if a.compare:
         for r in aba(phases):
             print(f"\n{r['candidate']} against {r['baseline']}:")
-            for key in ('fps', 'cpu_p50', 'draws', 'triangles'):
+            for key in ('fps', 'cpu_p50', 'gpu', 'draws', 'triangles'):
                 if key in r:
                     e = r[key]
                     print(f"  {key}: {e['effect']:+.2f} (A-to-A drift {e['drift']:.2f}) "

@@ -84,6 +84,12 @@ def test_cross_level_and_nested_authored_assets_are_tracked():
     moon = deps.dependencies("moon_lantern")
     assert ROOT / "wflevels/moon_lantern/brass-source.png" in moon
     assert not [p for p in moon if ROOT / "wflevels/triple_axis_tourbillon" in p.parents]
+    # The tourbillon's shipped pictures: an edited one has to rebuild the clock.
+    tourbillon = deps.dependencies("triple_axis_tourbillon")
+    for name in ("bandout", "bandmid", "bandin", "geara", "gearb", "gearc", "geard", "balwheel", "dialface", "plate",
+                 "leather", "armface", "bearcap", "brass"):
+        assert ROOT / f"wflevels/triple_axis_tourbillon/{name}-source.png" in tourbillon, name
+    assert ROOT / "wflevels/triple_axis_tourbillon/metal.py" in tourbillon
     cuckoo = deps.dependencies("cuckoo_village")
     assert ROOT / "wflevels/cuckoo_village/alpine-panorama-source.png" in cuckoo
     assert ROOT / "wflevels/cuckoo_village/alpine-night-source.png" not in cuckoo

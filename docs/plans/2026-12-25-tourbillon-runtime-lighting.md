@@ -1,6 +1,6 @@
 # Runtime lighting study on the Triple-axis Tourbillon
 
-**Status:** planned, nothing built. Phases 2 to 4 change the engine's shaders and wait for your yes. · **Asked:** "ship the codex version until we've developed a real runtime replacement"
+**Status:** Phases 0 and 1 done 2026‑12‑25 ([results](#results-of-phases-0-and-1)); the clock that ships is unchanged. Phases 2 to 4 change the engine's shaders and wait for your yes. · **Asked:** "ship the codex version until we've developed a real runtime replacement"
 
 ## Context
 
@@ -37,7 +37,7 @@ Add one new material shader, `METL` (metal), through the engine's existing per-m
 
 ```mermaid
 flowchart LR
-    P["textures.py<br/>flat colour + relief"] --> G["generate.py<br/>METL on the metal parts"]
+    P["metal.py<br/>flat colour + relief"] --> G["generate.py<br/>METL on the metal parts"]
     G --> T["Textile<br/>colour and relief pages"]
     G --> M["Level meshes<br/>shader, gloss, grain"]
     S["Level settings<br/>Metal, Highlights,<br/>Relief, Reflections"] --> D["Director<br/>writes mailboxes"]
@@ -54,7 +54,7 @@ flowchart LR
 | Phase | Work | Engine change | Done when |
 |---|---|---|---|
 | **0 · Baseline** | Fixed test view and lap of the shipped clock on cast1, with GPU and CPU cost. Check whether relief stored at five bits a channel shows steps. | No | Numbers and captures recorded |
-| **1 · Flat maps** | `textures.py` paints a third set with colour, grain and cut-outs only, and a matching relief map. | No | No light left in the flat set: turning a tile changes nothing |
+| **1 · Flat maps** | `metal.py` paints a third set with colour, grain and cut-outs only, and a matching relief map. | No | No light left in the flat set: turning a tile changes nothing |
 | **2 · Highlights** | `METL` with Blinn–Phong, GGX and brushed highlights, on the three rings first. Also try brushed highlights **over the painted maps**, the cheap hybrid. | **Yes** | All settings work live; other levels render the same pixels as before |
 | **3 · Relief** | Bevels, screws, jewel domes and settings catch the light. Then the wheels, caps, arms, plate and dial. | **Yes** | Edges read at the clock's size on the TV without sparkling |
 | **4 · Reflections** | A small blurred room picture reflected in the metal. | **Yes** | It adds to the look at a cost we can afford |
@@ -94,6 +94,35 @@ After Phase 5 only the rows worth keeping stay.
 - **Night.** The sun is dim then, so highlights nearly vanish. Reflections have to carry the metal at Night, dimmed to match.
 - **Colour maths.** The engine multiplies light in display space. The study keeps that, so its results compare with every other level.
 
+## Results of Phases 0 and 1
+
+![The shipped clock beside the flat one, by day and at night](2026-12-25-tourbillon-runtime-lighting/phase1.png)
+
+**The flat clock looks like plain plastic,** which is the point: no picture holds any light, so everything a runtime highlight adds will be its own. Below, five of the fourteen textures: Codex's above, the flat colour in the middle, the relief at the bottom.
+
+![Five textures: shipped, flat and relief](2026-12-25-tourbillon-runtime-lighting/maps.png)
+
+**What cast1 can spare.** Nine launches of one pack, taking turns, each a full 60-second camera lap by day. The columns are the lap's six 10-second legs.
+
+| Version | Mean presented fps | 0–10 s | 10–20 s | 20–30 s | 30–40 s | 40–50 s | 50–60 s | CPU ms |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| shipped | 42.4 | 49 | 49 | 31 | 30 | 47 | 50 | 9.07 |
+| flat | 42.3 | 49 | 48 | 31 | 31 | 47 | 50 | 9.03 |
+| untextured | 18.0 | 18 | 18 | 18 | 18 | 18 | 18 | 49.71 |
+
+- **Flat costs the same as shipped,** as it should: same shapes, same number of textures.
+- **The close-up, 20 to 40 seconds into the lap, is the tight spot.** The clock already runs at our 30 fps floor there, so a dearer shader shows there first. Phase 2 is judged on that leg, not on the lap's average.
+- **The processor has room, about 9 ms a frame.** The untextured clock's 57,638 triangles kept it busy for 50 ms, which is why that one ran at 18 fps.
+- **The graphics chip's own time cannot be read directly.** cast1's GPU timer stops before most of the drawing; it read a flat 1.4 ms at every frame rate. The study goes by presented frames.
+
+**Relief fits in five bits a channel.** Under a sharp highlight from sixteen directions the median error is 0 of 255 and 95% of the picture is within 11; the largest errors sit on hard edges. I saw no steps at three times size ([`five_bits.py`](2026-12-25-tourbillon-runtime-lighting/five_bits.py)). Dithering the slopes made highlights slightly rougher, so there is none.
+
+![A highlight on the outer ring's relief: eight bits above, five bits below](2026-12-25-tourbillon-runtime-lighting/five-bits.png)
+
+**Found on the way.** The clock's build did not notice an edited Codex picture, and used the code-painted set without a word when one was missing. It now tracks all fourteen and stops if one is gone.
+
+To repeat: `TOURBILLON_MAPS=flat bash wflevels/triple_axis_tourbillon/build.sh` builds the flat clock, `scripts/tourbillon-lighting-probe.sh` makes the pack, and [`laps.py`](2026-12-25-tourbillon-runtime-lighting/laps.py) makes the tables.
+
 ## Decisions for you
 
 | I plan to | Because | If not |
@@ -105,7 +134,7 @@ After Phase 5 only the rows worth keeping stay.
 
 ## Critical files
 
-[`textures.py`](../../wflevels/triple_axis_tourbillon/textures.py) and [`generate.py`](../../wflevels/triple_axis_tourbillon/generate.py) for the maps and materials; [`tourbillonsettings.oas`](../../wfsource/source/oas/tourbillonsettings.oas) for the settings; [`backend_modern.cc`](../../wfsource/source/gfx/glpipeline/backend_modern.cc) and [`rendobj3.cc`](../../wfsource/source/gfx/rendobj3.cc) for the shader and its inputs. The [shader HOWTO](../howto/shaders.md) covers adding a material. `task build-clocks-tourbillon-test-apk` already packs versions side by side.
+[`metal.py`](../../wflevels/triple_axis_tourbillon/metal.py) and [`generate.py`](../../wflevels/triple_axis_tourbillon/generate.py) for the maps and materials; [`tourbillonsettings.oas`](../../wfsource/source/oas/tourbillonsettings.oas) for the settings; [`backend_modern.cc`](../../wfsource/source/gfx/glpipeline/backend_modern.cc) and [`rendobj3.cc`](../../wfsource/source/gfx/rendobj3.cc) for the shader and its inputs. The [shader HOWTO](../howto/shaders.md) covers adding a material. `task build-clocks-tourbillon-test-apk` already packs versions side by side.
 
 This also answers two items on the [curves and shaders list](../../TODO.md): Blinn–Phong against GGX (**Ceramic glaze**) and normal mapping (**Later shader comparisons**).
 
@@ -115,25 +144,67 @@ Shadows from the rings on the base; bloom around the highlights; point lights; c
 
 ## Verification
 
-1. `scripts/in-linux-container.sh python3 -m pytest tests/test_tourbillon_textures.py tests/test_tourbillon_joints.py tests/test_tourbillon_sky.py tests/test_triple_axis_tourbillon.py tests/test_material_shaders.py`: all pass, including new checks that the flat set has no painted light, that relief matches the cut-outs, and that every new setting reaches the shader.
+1. `scripts/in-linux-container.sh python3 -m pytest tests/test_tourbillon_textures.py tests/test_tourbillon_metal.py tests/test_tourbillon_joints.py tests/test_tourbillon_sky.py tests/test_triple_axis_tourbillon.py tests/test_material_shaders.py`: all pass, including new checks that the flat set has no painted light, that relief matches the cut-outs, and that every new setting reaches the shader.
+
+    2026‑12‑25, after Phase 1 (`test_tourbillon_metal.py` is this phase's addition to the command):
+
+    ```console
+    $ scripts/in-linux-container.sh python3 -m pytest tests/test_tourbillon_textures.py tests/test_tourbillon_metal.py tests/test_tourbillon_joints.py tests/test_tourbillon_sky.py tests/test_triple_axis_tourbillon.py tests/test_material_shaders.py
+    tests/test_tourbillon_textures.py ......                                 [ 10%]
+    tests/test_tourbillon_metal.py ......                                    [ 21%]
+    tests/test_tourbillon_joints.py ...............                          [ 47%]
+    tests/test_tourbillon_sky.py ............                                [ 68%]
+    tests/test_triple_axis_tourbillon.py ...                                 [ 73%]
+    tests/test_material_shaders.py ..............s                           [100%]
+    ======================== 56 passed, 1 skipped in 41.29s ========================
+    exit 0
+    ```
+
+    **PASS** for Phase 1. That every setting reaches the shader is checked in Phase 2: there are no new settings yet.
+
 2. Desktop engine, new settings at their defaults: captures match the shipped clock pixel for pixel, by Day and at Night.
+
+    2026‑12‑25, after Phase 1: not run yet, as nothing new is in the engine. The default build is byte for byte the clock that ships:
+
+    ```console
+    $ cmp codex-standalone.iff <(git show HEAD:wflevels/triple_axis_tourbillon-standalone.iff) && echo identical
+    identical
+    ```
+
 3. Desktop engine, three other levels (Baseline, Færy Garden, Midnight Painters): captures match the build before `METL` pixel for pixel.
 4. Desktop engine, one ring stopped at eight angles: the highlight stays toward the sun with Runtime light, and turns with the ring with Painted light.
 5. cast1, each step: three launches with the install checked by hash, fps and GPU cost recorded beside the painted set in the same pack. At least 30 fps in all three.
+
+    2026‑12‑25, Phases 0 and 1:
+
+    | Version | Job | Pack | Presented fps | Median frame ms | Slowest 5 s, engine fps | CPU ms a frame | Triangles |
+    |---|---|---|---:|---:|---:|---:|---:|
+    | shipped (triple_axis_tourbillon) | J‑9ac47fe54783 | ce3ead56 | 41.4 | 16.7 | 30.0 | 9.31 | 9504 |
+    | flat (tourbillon_flat) | J‑9b1ad9abecdd | ce3ead56 | 43.1 | 16.7 | 30.0 | 8.92 | 9504 |
+    | untextured (tourbillon_untextured) | J‑e081c98ec025 | ce3ead56 | 17.8 | 50.1 | 17.6 | 50.14 | 57638 |
+    | shipped (triple_axis_tourbillon) | J‑2737e0edcc30 | ce3ead56 | 43.0 | 16.7 | 30.0 | 9.07 | 9504 |
+    | flat (tourbillon_flat) | J‑7db80d0f4f5c | ce3ead56 | 42.8 | 16.7 | 30.0 | 9.03 | 9504 |
+    | untextured (tourbillon_untextured) | J‑3346e62fc170 | ce3ead56 | 18.0 | 50.1 | 17.7 | 49.64 | 57638 |
+    | shipped (triple_axis_tourbillon) | J‑9185e79ba98a | ce3ead56 | 42.9 | 16.7 | 30.0 | 9.03 | 9504 |
+    | flat (tourbillon_flat) | J‑acfa4655b93d | ce3ead56 | 41.1 | 16.7 | 30.0 | 9.10 | 9504 |
+    | untextured (tourbillon_untextured) | J‑b62eb04ce932 | ce3ead56 | 18.1 | 50.1 | 17.9 | 49.71 | 57638 |
+
+    **PASS** for the baseline and the flat clock: at least 41 fps over the lap, and no 5 seconds under 30.
+
 6. cast1, a 30-second moving recording of the small gears at each step: no sparkle that the painted set does not have.
 7. On the TV, moving: which one looks most like the concept picture. That is your call.
 
 ### Checklist
 
-- [ ] **Tests.**
+- [ ] **Tests.** Phases 0 and 1: 56 passed, 1 skipped (step 1); 24 in the dependency tests, 15 in the profile reader’s.
 - [ ] **Baseline failures.**
-- [ ] **Generated files.**
-- [ ] **Real target.**
+- [ ] **Generated files.** Phase 1 changes none that ship: the default level is byte for byte the same.
+- [ ] **Real target.** Phases 0 and 1: nine launches on cast1.
 - [ ] **Evidence.**
-- [ ] **Shared state restored.**
-- [ ] **Docs.**
+- [ ] **Shared state restored.** After Phases 0 and 1: the full pack is back on cast1, checked by hash, with its clock on Random.
+- [ ] **Docs.** Phase 1: level README, the painted textures and cast1 measuring guides.
 - [ ] **TODO.**
 - [ ] **Commits.**
 - [ ] **Cleanup.**
 
-**Not verified:** nothing has been built; the pictures here are a sketch.
+**Not verified:** the relief in the engine (nothing draws it until Phase 3; its up and down direction is checked then); the flat clock at Night on the TV; the pictures under "What each step should look like" are still a sketch, with its own stand-in maps.

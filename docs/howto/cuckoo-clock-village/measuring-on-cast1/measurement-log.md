@@ -40,11 +40,12 @@ Paste the output of `frame_profile.py --compare A=… B=… A=…` (engine windo
 | presented fps | | | | | | |
 | refresh cadence (share of frames at 1 / 2 / 3 refreshes) | | | | | | |
 | draws, triangles | | | | | | |
+| GPU ms to flush (part of the frame) | | | | | | |
 | PSS, GL mtrack (MiB) | | | | | | |
 
 ## Reading
 
 - **Verdict:** against the 30 fps floor (no steady window below 30) and the 60 fps aim.
-- **What it does not show:** GPU time (no GPU timer on cast1), other views, other devices.
+- **What it does not show:** the frame's whole GPU time, other views, other devices.
 - **Runs that did not count,** with their job ids and why.
 - **Device restored:** APK, settings, read back by job J‑….
