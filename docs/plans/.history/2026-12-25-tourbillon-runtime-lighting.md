@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-25](https://github.com/wbniv/WorldFoundry/commit/1640749fb) | Record the lighting study's Phase 2: highlights hold 30 fps on cast1 |
 | [2026-12-25](https://github.com/wbniv/WorldFoundry/commit/a587fb705) | Plan the engine's first three lighting steps from the survey |
 | [2026-12-25](https://github.com/wbniv/WorldFoundry/commit/67756ffca) | Open the tourbillon's settings form among the rings by default |
 | [2026-12-25](https://github.com/wbniv/WorldFoundry/commit/6b69968d7) | Plan a settings form with depth and opacity for the tourbillon's lighting phase |
@@ -9,6 +10,11 @@
 | [2026-12-25](https://github.com/wbniv/WorldFoundry/commit/c0b573b86) | Plan the tourbillon runtime lighting study |
 
 <!--history-meta v1
+1640749fb	author	Will Norris
+1640749fb	added	305
+1640749fb	deleted	16
+1640749fb	files	1
+1640749fb	body	Results, settings, raw output for steps 1 to 6 and the check scripts. Blinn-Phong, GGX and Brushed keep the 30 fps\nfloor in the close-up; Cel and Watercolor do not. The clock's own light leaves highlights no room, so Phase 3's lamps\ncome before anyone can judge them.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqMvEdss8qsJZt9F1Uc
 a587fb705	author	Will Norris
 a587fb705	added	13
 a587fb705	deleted	9

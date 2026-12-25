@@ -463,6 +463,20 @@ Bloom around the highlights; changing the clock's shapes; bringing the engine's 
 
     **PASS.**
 
+    2026‑12‑25, my review of Phase 2. The captures above use level files that were already built, so they say nothing about the **texture packer**, which every level build shares and which Phase 2 changed. The packer from before the phase and the one after it, on the same inputs:
+
+    ```console
+    $ scripts/in-linux-container.sh bash build-docker/packer.sh
+    faery_garden: old exit 0, new exit 0, 12 files, 12198656 bytes, SAME
+    midnight_painters: old exit 0, new exit 0, 12 files, 16917536 bytes, SAME
+    baseline: old exit 0, new exit 0, 8 files, 500120 bytes, SAME
+    lava_lamp: old exit 0, new exit 0, 8 files, 8440 bytes, SAME
+    cuckoo_village: old exit 0, new exit 0, 8 files, 7349112 bytes, SAME
+    hour_tree: old exit 0, new exit 0, 8 files, 74232 bytes, SAME
+    ```
+
+    **PASS.** The review also ran steps 1 and 2 again (67 passed, 1 skipped; 0 of 921,600 pixels differ in all nine pictures) and the packer’s 7 tests. It removed one leftover: the packer still accepted a `GRAN` field that the engine refuses and nothing writes.
+
 4. Desktop engine, one ring stopped at eight angles: the highlight stays toward the sun with Runtime light, and turns with the ring with Painted light.
 
     2026‑12‑25, after Phase 2, under a **test light only** (from the upper left, room light lowered). The outer ring, Brushed: where its brightest place is on the screen, and which part of the ring that is.

@@ -74,7 +74,7 @@ fn companion_maps(mut slots: &[u8]) -> Option<(Vec<String>, Vec<String>)> {
                         if value.len() != MATERIAL_NAME_LEN || value[255] != 0 || value[0] == 0 { return None; }
                         alternates.push(cstr_to_string(value)?);
                     }
-                    b"STRN" | b"GRAN" | b"GRUP" => if value.len() != 4 { return None; },
+                    b"STRN" | b"GRUP" => if value.len() != 4 { return None; },
                     _ => return None,
                 }
             }
