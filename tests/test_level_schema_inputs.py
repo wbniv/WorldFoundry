@@ -1,4 +1,5 @@
 import importlib.util
+import struct
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -31,3 +32,23 @@ def test_level_classes_and_shared_settings_are_discovered(tmp_path):
     assert folder / "unrelated.oad" in module.level_schema_inputs(level, tmp_path)
     level.unlink()
     assert folder / "unrelated.oad" in module.level_schema_inputs(level, tmp_path)
+
+
+def test_committed_settings_schemas_know_their_class():
+    """A schema compiled without objects.lc gets MovementClass 0; level builds use a cached copy and hide it."""
+    oas = ROOT / "wfsource/source/oas"
+    block = (oas / "objects.lc").read_text().split("{", 1)[1].split("}", 1)[0]
+    classes = [line.split()[0].lower() for line in block.splitlines()
+               if line.strip() and not line.strip().startswith(("//", "/*"))]
+    wrong = {}
+    checked = 0
+    for path in sorted(oas.glob("*settings.oad")):
+        data = path.read_bytes()
+        at = data.find(b"MovementClass")
+        if at < 0 or path.stem not in classes:
+            continue
+        checked += 1
+        value, = struct.unpack_from("<i", data, at + 72)
+        if value != classes.index(path.stem):
+            wrong[path.stem] = (value, classes.index(path.stem))
+    assert checked > 20 and not wrong

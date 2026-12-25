@@ -35,7 +35,7 @@ for key,rgb in COLORS.items():
 
 # Existing brass artwork gives the metal subtle surface variation.  The dark
 # dial texture is authored for this level, with fine mineral veins.
-for key, filename in (('gold', ROOT/'wflevels/triple_axis_tourbillon/brass-source.png'),
+for key, filename in (('gold', HERE/'brass-source.png'),
                       ('stone', HERE/'marble-source.png'),
                       ('moonlit', HERE/'moonlit-source.png'),
                       ('moonshade', HERE/'moonshade-source.png')):

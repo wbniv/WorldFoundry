@@ -80,7 +80,10 @@ def test_cross_level_and_nested_authored_assets_are_tracked():
     assert ROOT / "wflevels/tide_harbour/fonts/NotoSansThai-Bold.ttf" in tide
     assert ROOT / "wflevels/tide_harbour/tide_constants.json" in tide
     assert ROOT / "wflevels/hour_tree/hour_tree_art.blend" in deps.dependencies("hour_tree")
-    assert ROOT / "wflevels/triple_axis_tourbillon/brass-source.png" in deps.dependencies("moon_lantern")
+    # Moon Lantern once borrowed the tourbillon's brass, and a new tourbillon texture set repainted it.
+    moon = deps.dependencies("moon_lantern")
+    assert ROOT / "wflevels/moon_lantern/brass-source.png" in moon
+    assert not [p for p in moon if ROOT / "wflevels/triple_axis_tourbillon" in p.parents]
     cuckoo = deps.dependencies("cuckoo_village")
     assert ROOT / "wflevels/cuckoo_village/alpine-panorama-source.png" in cuckoo
     assert ROOT / "wflevels/cuckoo_village/alpine-night-source.png" not in cuckoo

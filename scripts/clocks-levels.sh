@@ -154,7 +154,7 @@ regenerate_in_container() {
                     --input wflevels/cuckoo_village_layout/tower_art.py --input wflevels/cuckoo_village_layout/tower-carved-wood.tga
                     --input wflevels/cuckoo_village_assets/village_assets.blend --input wflevels/cuckoo_village_assets/village_atlas.tga) ;;
                 dutch_cuckoo_village) ;;
-                moon_lantern) inputs+=(--input wflevels/triple_axis_tourbillon/brass-source.png) ;;
+                moon_lantern) ;;
                 iceland_cuckoo_village) inputs+=(--input wflevels/monastery_village/textures/src/chimney-smoke.png) ;;
                 tide_harbour|train_loops|bamboo_tipper_pond|triple_axis_tourbillon|metronome_forest|lighthouse|anamorphic_shards|hour_tree|corolla_gauge|mirror_haze|globe_sun_ring|lava_lamp|monastery_village|lantern_bridge|mondriaan_cuckoo_village|midnight_painters|shackleton_shift_cuckoo_village|bruegel_winter|faery_garden|gnome_cuckoo_village|walden_ducks|walden_pond) ;;
                 *) log "no audited dependency mapping for clock: $id"; return 1 ;;
