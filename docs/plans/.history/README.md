@@ -1,5 +1,7 @@
 | Date | Change |
 |------|--------|
+| [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/312e382be) | Classify seasonal wildlife as a level feature |
+| [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/81f9a3715) | Index the Mirror Cove seasonal wildlife study |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/c1e464c38) | Paint the Triple-axis Tourbillon after its concept picture |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/1802323e4) | Close the tourbillon ring joints: passed on cast1 |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/18430b7df) | Index the light filtering and Færy Garden riverbank experiments |
@@ -208,6 +210,14 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+312e382be	author	Will Norris
+312e382be	added	1
+312e382be	deleted	1
+312e382be	files	1
+81f9a3715	author	Will Norris
+81f9a3715	added	1
+81f9a3715	deleted	0
+81f9a3715	files	1
 c1e464c38	author	Will Norris
 c1e464c38	added	1
 c1e464c38	deleted	0
