@@ -23,7 +23,8 @@ for pair in "$@"; do
     cp "${pair#*=}" "$d/${pair%%=*}-standalone.iff"
     echo "level ${pair%%=*}-standalone.iff | ${pair%%=*} | ${pair%%=*}" >> "$d/levels.manifest"
 done
-unzip -p "$apk" assets/wf_args.txt > "$d/wf_args.txt"
+# A test APK (task build-clocks-tourbillon-test-apk) carries no engine flags: take the ones the pack ships with.
+unzip -p "$apk" assets/wf_args.txt > "$d/wf_args.txt" 2>/dev/null || git show HEAD:android/screensaver/src/clocks/assets/wf_args.txt > "$d/wf_args.txt"
 echo '--frame-profile' >> "$d/wf_args.txt"
 WF_CONTAINER_IMAGE=blender scripts/in-linux-container.sh python3 scripts/pack-clocks-bundle.py --manifest "$d/levels.manifest" --output "$d/cd.iff" --no-link
 python3 scripts/swap-apk-assets.py --apk "$apk" --file "assets/cd.iff=$d/cd.iff" --file "assets/wf_args.txt=$d/wf_args.txt" --file "assets/levels.manifest=$d/levels.manifest" --out "$out"

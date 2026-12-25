@@ -1,6 +1,10 @@
 # The night sky is 512 x 256 (plan docs/plans/2026-12-24-tourbillon-starry-sky.md) and the clock's painted
 # surfaces come to about as much again (plan docs/plans/2026-12-24-tourbillon-textures.md); all share the perm page.
+# It is twice as wide for the lighting study's three sets of those surfaces (the Metal setting,
+# plan docs/plans/2026-12-25-tourbillon-runtime-lighting.md).
 PAGEX=256
 PAGEY=256
-PERMPAGEX=1024
+PERMPAGEX=2048
 PERMPAGEY=1024
+# The two sets that do not ship keep to the right half, so the ones that do lie, and blend at their edges, as before.
+ALTX=1024

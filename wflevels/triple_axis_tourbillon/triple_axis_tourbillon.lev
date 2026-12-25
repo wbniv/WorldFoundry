@@ -545,7 +545,7 @@
 		{ 'FX32' { 'NAME' "CausticStrength" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'FX32' { 'NAME' "CausticScale" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'I32' { 'NAME' "ToonBands" } { 'DATA' 0l } { 'STR' "0" } }
-		{ 'I32' { 'NAME' "Watercolor" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
+		{ 'I32' { 'NAME' "Watercolor" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
 	}
 	{ 'OBJ' 
 		{ 'NAME' "LookAt" }
@@ -1164,6 +1164,19 @@
 		{ 'I32' { 'NAME' "Sky" } { 'DATA' 0l } { 'STR' "Stars" } }  //Stars|Follow Time of day|Plain
 		{ 'I32' { 'NAME' "Twinkle" } { 'DATA' 1l } { 'STR' "Real" } }  //Off|Real|Lively
 		{ 'I32' { 'NAME' "Shooting stars" } { 'DATA' 1l } { 'STR' "1" } }
+		{ 'I32' { 'NAME' "Metal" } { 'STR' "Painted light" } }
+		{ 'I32' { 'NAME' "Rings" } { 'STR' "Plain" } }
+		{ 'I32' { 'NAME' "Wheels" } { 'STR' "Plain" } }
+		{ 'I32' { 'NAME' "Base and arms" } { 'STR' "Plain" } }
+		{ 'I32' { 'NAME' "Dial" } { 'STR' "Plain" } }
+		{ 'I32' { 'NAME' "Highlight strength" } { 'DATA' 100l } { 'STR' "100" } }
+		{ 'I32' { 'NAME' "Highlight size" } { 'DATA' 35l } { 'STR' "35" } }
+		{ 'I32' { 'NAME' "Brushed stretch" } { 'DATA' 70l } { 'STR' "70" } }
+		{ 'I32' { 'NAME' "Grain" } { 'STR' "As made" } }
+		{ 'I32' { 'NAME' "Metal colour" } { 'DATA' 70l } { 'STR' "70" } }
+		{ 'I32' { 'NAME' "Steady small parts" } { 'DATA' 1l } { 'STR' "1" } }
+		{ 'I32' { 'NAME' "Cel bands" } { 'DATA' 3l } { 'STR' "3" } }
+		{ 'I32' { 'NAME' "Watercolor wash" } { 'DATA' 100l } { 'STR' "100" } }
 		{ 'I32' { 'NAME' "Show framerate" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'I32' { 'NAME' "Mipmapping" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'I32' { 'NAME' "About" } { 'DATA' 0l } { 'STR' "0" } }

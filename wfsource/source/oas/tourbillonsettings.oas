@@ -8,6 +8,23 @@ TYPEHEADER(Triple-axis Tourbillon Settings,TourbillonSettings)
 	TYPEENTRYINT32(Twinkle,,0,2,1,"Off|Real|Lively",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Real stars shimmer more near the horizon. Lively doubles it")
 	TYPEENTRYINT32(Shooting stars,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"A shooting star now and then")
 	PROPERTY_SHEET_FOOTER
+	PROPERTY_SHEET_HEADER(Metal,1)
+	TYPEENTRYINT32(Metal,,0,2,0,"Painted light|Painted in code|Runtime light",SHOW_AS_DROPMENU|SHOW_AS_LIVE,"Whose light is in the pictures. Runtime light has none: the shaders below add it")
+	TYPEENTRYINT32(Rings,,0,6,0,"Plain|Phong|Cel|Watercolor|Blinn-Phong|GGX|Brushed",SHOW_AS_DROPMENU|SHOW_AS_LIVE,"How the three rings answer the light. Plain is how they ship")
+	TYPEENTRYINT32(Wheels,,0,6,0,"Plain|Phong|Cel|Watercolor|Blinn-Phong|GGX|Brushed",SHOW_AS_DROPMENU|SHOW_AS_LIVE,"How the gears and the balance wheel answer the light")
+	TYPEENTRYINT32(Base and arms,,0,6,0,"Plain|Phong|Cel|Watercolor|Blinn-Phong|GGX|Brushed",SHOW_AS_DROPMENU|SHOW_AS_LIVE,"How the base, its arms and their caps answer the light")
+	TYPEENTRYINT32(Dial,,0,6,0,"Plain|Phong|Cel|Watercolor|Blinn-Phong|GGX|Brushed",SHOW_AS_DROPMENU|SHOW_AS_LIVE,"How the dial answers the light")
+	PROPERTY_SHEET_FOOTER
+	PROPERTY_SHEET_HEADER(Highlights,1)
+	TYPEENTRYINT32(Highlight strength,,0,200,100,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Per cent (needs Blinn-Phong, GGX or Brushed)",stepUp=>5)
+	TYPEENTRYINT32(Highlight size,,5,100,35,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Small is polished, large is satin (needs Blinn-Phong, GGX or Brushed)",stepUp=>5)
+	TYPEENTRYINT32(Brushed stretch,,0,100,70,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"How far a highlight spreads across the grain (needs Brushed)",stepUp=>5)
+	TYPEENTRYINT32(Grain,,0,1,0,"As made|Crossways",SHOW_AS_DROPMENU|SHOW_AS_LIVE,"As made runs along the rings and round the wheels (needs Brushed)")
+	TYPEENTRYINT32(Metal colour,,0,100,70,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"How much a highlight takes the colour of the metal (needs Blinn-Phong, GGX or Brushed)",stepUp=>5)
+	TYPEENTRYINT32(Steady small parts,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Keeps small highlights from flickering (needs Blinn-Phong, GGX or Brushed)")
+	TYPEENTRYINT32(Cel bands,,2,8,3,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Steps of light (needs Cel)")
+	TYPEENTRYINT32(Watercolor wash,,0,100,100,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Per cent (needs Watercolor)",stepUp=>5)
+	PROPERTY_SHEET_FOOTER
 	@include global_settings.inc
 	@include about_settings.inc
 TYPEFOOTER

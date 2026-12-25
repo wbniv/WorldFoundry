@@ -9,7 +9,7 @@ A clock for the [WF Clocks](../clocks-menu.manifest) pack: three rings, each tur
 | [Starry sky](../../docs/plans/2026-12-24-tourbillon-starry-sky.md) | Stars that twinkle, a Milky Way, shooting stars |
 | [Ring joints](../../docs/plans/2026-12-24-tourbillon-ring-joints.md) | Every ring hung on the one outside it |
 | [Painted textures](../../docs/plans/2026-12-24-tourbillon-textures.md) | Textures after the concept picture |
-| [Runtime lighting study](../../docs/plans/2026-12-25-tourbillon-runtime-lighting.md) | In progress: unlit textures and relief, to be lit as the rings turn |
+| [Runtime lighting study](../../docs/plans/2026-12-25-tourbillon-runtime-lighting.md) | In progress: unlit textures and relief, and highlights that stay toward the light as the rings turn |
 
 ## Files
 
@@ -18,26 +18,35 @@ A clock for the [WF Clocks](../clocks-menu.manifest) pack: three rings, each tur
 | [`joints.py`](joints.py) | The clockwork as plain Python: what hangs from what, the meshes with their texture corners, the rotations. No Blender. |
 | [`textures.py`](textures.py) | The fourteen painted textures, as numpy. `python3 textures.py sheet.png` writes a contact sheet. |
 | `*-source.png` | Codex's pictures of the same fourteen textures. They are what ships; the build stops if one is missing. |
-| [`metal.py`](metal.py) | The unlit set for the lighting study: flat colour, and a relief map for each texture. |
+| [`metal.py`](metal.py) | The unlit set for the lighting study: flat colour, and a relief map for each texture (no relief is drawn yet). |
 | [`sky.py`](sky.py) | The star plan, the twinkle waves, the shooting stars and the sky's director words. |
 | [`model.py`](model.py) | The camera's route and the dial's phases. |
 | [`generate.py`](generate.py) | Blender: turns all of the above into actors, materials and the director script, and exports the level. |
 | [`build.sh`](build.sh) | Builds the level in the Blender container. |
-| [`capture_pc.py`](capture_pc.py), [`rollover_pc.py`](rollover_pc.py), [`capture_sky.py`](capture_sky.py) | Desktop engine checks and captures. |
-| `textile.flags` | The atlas page sizes. |
+| [`capture_pc.py`](capture_pc.py), [`rollover_pc.py`](rollover_pc.py), [`capture_sky.py`](capture_sky.py), [`settings_pc.py`](settings_pc.py) | Desktop engine checks and captures. `settings_pc.py` proves that every Metal and Highlights row changes the picture. |
+| `textile.flags` | The atlas page sizes, and which half the study's extra pictures keep to. |
 
 ## Settings
 
 The settings object is `TourbillonSettings` ([schema](../../wfsource/source/oas/tourbillonsettings.oas)): **Camera drift**, **Time of day**, **Sky** (Stars, Follow Time of day, Plain), **Twinkle** (Off, Real, Lively) and **Shooting stars**, plus the shared Show framerate and Mipmapping.
 
+Two sheets belong to the lighting study, and their defaults are the clock as it ships:
+
+- **Metal** picks the set of pictures (Painted light, Painted in code, Runtime light) and a shader for each group of parts: Rings, Wheels, Base and arms, Dial. The choices are Plain, Phong, Cel, Watercolor, Blinn-Phong, GGX and Brushed.
+- **Highlights** shapes them: strength, size, Brushed stretch, Grain, Metal colour, Steady small parts, Cel bands, Watercolor wash. Each row's help says which shader it needs.
+
+The parts are material `METL` ([shader HOWTO](../../docs/howto/shaders.md#metal)); the hands, the seconds bead and the night lamps are not.
+
 ## Build and check
 
 ```sh
 bash wflevels/triple_axis_tourbillon/build.sh                          # what ships
-TOURBILLON_MAPS=flat bash wflevels/triple_axis_tourbillon/build.sh     # the unlit set; do not commit its output
-scripts/in-linux-container.sh python3 -m pytest tests/test_triple_axis_tourbillon.py tests/test_tourbillon_sky.py tests/test_tourbillon_joints.py tests/test_tourbillon_textures.py tests/test_tourbillon_metal.py
+TOURBILLON_SETTINGS='Rings=6,Metal=2' bash wflevels/triple_axis_tourbillon/build.sh   # other defaults, to measure; do not commit
+TOURBILLON_TEST_LIGHT=aimed bash wflevels/triple_axis_tourbillon/build.sh             # a test light (aimed, two); do not commit
+scripts/in-linux-container.sh python3 -m pytest tests/test_triple_axis_tourbillon.py tests/test_tourbillon_sky.py tests/test_tourbillon_joints.py tests/test_tourbillon_textures.py tests/test_tourbillon_metal.py tests/test_metal_settings.py
 scripts/in-linux-container.sh xvfb-run -a python3 wflevels/triple_axis_tourbillon/capture_pc.py 10:08:22 check.png
 scripts/in-linux-container.sh xvfb-run -a python3 wflevels/triple_axis_tourbillon/rollover_pc.py
+scripts/in-linux-container.sh python3 wflevels/triple_axis_tourbillon/settings_pc.py
 ```
 
 The engine checks need a desktop engine at `build-docker/tourbillon/` (`scripts/in-linux-container.sh scripts/build-wf-game-container.sh --out /build/tourbillon`).

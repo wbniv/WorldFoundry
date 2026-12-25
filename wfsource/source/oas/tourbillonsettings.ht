@@ -20,6 +20,19 @@
 	int32 Sky;               /* Minumum: 0 Maximum: 2 Default: 0 */
 	int32 Twinkle;               /* Minumum: 0 Maximum: 2 Default: 1 */
 	int32 Shootingstars;               /* Minumum: 0 Maximum: 1 Default: 1 */
+	int32 Metal;               /* Minumum: 0 Maximum: 2 Default: 0 */
+	int32 Rings;               /* Minumum: 0 Maximum: 6 Default: 0 */
+	int32 Wheels;               /* Minumum: 0 Maximum: 6 Default: 0 */
+	int32 Baseandarms;               /* Minumum: 0 Maximum: 6 Default: 0 */
+	int32 Dial;               /* Minumum: 0 Maximum: 6 Default: 0 */
+	int32 Highlightstrength;               /* Minumum: 0 Maximum: 200 Default: 100 */
+	int32 Highlightsize;               /* Minumum: 5 Maximum: 100 Default: 35 */
+	int32 Brushedstretch;               /* Minumum: 0 Maximum: 100 Default: 70 */
+	int32 Grain;               /* Minumum: 0 Maximum: 1 Default: 0 */
+	int32 Metalcolour;               /* Minumum: 0 Maximum: 100 Default: 70 */
+	int32 Steadysmallparts;               /* Minumum: 0 Maximum: 1 Default: 1 */
+	int32 Celbands;               /* Minumum: 2 Maximum: 8 Default: 3 */
+	int32 Watercolorwash;               /* Minumum: 0 Maximum: 100 Default: 100 */
 	int32 Showframerate;               /* Minumum: 0 Maximum: 1 Default: 1 */
 	int32 Maximumsurfaceheight;               /* Minumum: 0 Maximum: 4320 Default: 0 */
 	int32 Mipmapping;               /* Minumum: 0 Maximum: 1 Default: 1 */

@@ -61,20 +61,21 @@ def source_pixels(path,width,height):
     assert tuple(image.size)==(width,height),(path.name,tuple(image.size),(width,height))
     data=np.empty(width*height*4,np.float32);image.pixels.foreach_get(data)
     return np.rint(data.reshape(height,width,4)[::-1,:,:3]*255).astype(np.uint8)
-# TOURBILLON_MAPS=flat builds the clock for the runtime lighting study: no light in the pictures (metal.py).
-maps=os.environ.get('TOURBILLON_MAPS','codex')
-assert maps in ('codex','flat'),maps
-if maps=='flat':
-    painted,_=metal.build(radii=(joints.R_OUTER,joints.R_MIDDLE,joints.R_INNER),top=joints.TOP,arm_length=joints.ARM_LENGTH)
+# The level carries three sets, and the Metal setting picks one while it runs (shader METL, docs/howto/shaders.md):
+# Codex's as the base pictures, then the code's (<name>-code) and the ones with no light in them (<name>-flat, metal.py).
+coded={key:pixels.copy() for key,pixels in painted.items()}
+flat,_=metal.build(radii=(joints.R_OUTER,joints.R_MIDDLE,joints.R_INNER),top=joints.TOP,arm_length=joints.ARM_LENGTH)
 for key,pixels in painted.items():
-    source=HERE/(key+'-source.png')
-    if maps=='codex':                       # a missing picture stops the build: it used to fall back to the painted one
-        solid=pixels[...,3]==255
-        pixels[...,:3][solid]=np.maximum(source_pixels(source,pixels.shape[1],pixels.shape[0])[solid],9)
-for key,pixels in painted.items():
-    image=bpy.data.images.new(key,width=pixels.shape[1],height=pixels.shape[0],alpha=True)
+    solid=pixels[...,3]==255                # a missing picture stops the build: it used to fall back to the painted one
+    pixels[...,:3][solid]=np.maximum(source_pixels(HERE/(key+'-source.png'),pixels.shape[1],pixels.shape[0])[solid],9)
+def save_texture(name,pixels):
+    image=bpy.data.images.new(name,width=pixels.shape[1],height=pixels.shape[0],alpha=True)
     image.pixels.foreach_set((pixels[::-1].astype(np.float32)/255).ravel())
-    image.filepath_raw=str(HERE/(key+'.tga'));image.file_format='TARGA';image.save()
+    image.filepath_raw=str(HERE/(name+'.tga'));image.file_format='TARGA';image.save()
+    return image
+for key,pixels in painted.items():
+    image=save_texture(key,pixels)
+    save_texture(key+'-code',coded[key]);save_texture(key+'-flat',flat[key])
     mat=bpy.data.materials.new(key)
     mat.use_nodes=True
     mat.diffuse_color=(1,1,1,1)
@@ -86,15 +87,49 @@ for key,pixels in painted.items():
     mat.node_tree.links.new(tex.outputs['Color'],mat.node_tree.nodes.get('Principled BSDF').inputs['Base Color'])
     materials[key]=mat
 
+# Which group of parts each mesh belongs to: the Metal sheet's rows, in order. The hands, the seconds bead and the
+# night lamps are not metal and stay out of it.
+RINGS,WHEELS,BASE,DIAL=range(4)
+WHEEL_KEYS=('geara','gearb','gearc','geard','balwheel')
+# Which way each picture's grain runs, by metal.py's own streaks: 1 round its centre, 2 up it, 3 round the ring it is
+# on (smooth, where the picture's own long side would turn 7.5 degrees at every facet), otherwise along it.
+GRAIN={**dict.fromkeys((*WHEEL_KEYS,'dialface','bearcap'),1),'armface':2,**dict.fromkeys(('bandout','bandmid','bandin'),3)}
+SHINE={'leather':.2,'dialface':.5}
+metals={}
+def metal_material(key,group):
+    """The ordinary material as METL, one for each group that uses it: plain until the settings pick a shader."""
+    if (key,group) not in metals:
+        mat=materials[key].copy();mat.name=f'{key}.{group}'
+        mat['wf_shader']='METL';mat['wf_GRUP']=group;mat['wf_GRAN']=GRAIN.get(key,0);mat['wf_SHIN']=SHINE.get(key,1.)
+        if key in painted:
+            mat['wf_ALT1']=key+'-code.tga';mat['wf_ALT2']=key+'-flat.tga'
+        metals[key,group]=mat
+    return metals[key,group]
+def smooth_normals(data,colors,limit=40):
+    """One normal a corner for the shaders that light by it: round parts are shaded round, edges stay sharp. A corner
+    takes the area-weighted mean of the faces that meet there in the same material within `limit` degrees."""
+    at={}
+    for poly,key in zip(data.polygons,colors):
+        for v in poly.vertices:
+            at.setdefault((key,tuple(round(c,5) for c in data.vertices[v].co)),{})[poly.index]=poly.normal*poly.area
+    attribute=data.attributes.new('wf_normal','FLOAT_VECTOR','CORNER')
+    cosine=math.cos(math.radians(limit))
+    for poly,key in zip(data.polygons,colors):
+        for loop,v in zip(poly.loop_indices,poly.vertices):
+            faces=at[key,tuple(round(c,5) for c in data.vertices[v].co)]
+            total=sum((n for n in faces.values() if n.normalized().dot(poly.normal)>=cosine),poly.normal*1e-9)
+            attribute.data[loop].vector=total.normalized()
 
-def actor(name, cls, mesh=None, pos=(0,0,0), fields=None, bounds=None):
+
+def actor(name, cls, mesh=None, pos=(0,0,0), fields=None, bounds=None, group=None):
     data = None
     if mesh is not None:
         data = bpy.data.meshes.new(name)
         data.from_pydata(mesh.vertices, [], mesh.faces)
         keys = list(dict.fromkeys(mesh.colors))
         for key in keys:
-            data.materials.append(materials[key])
+            part=WHEELS if key in WHEEL_KEYS else group
+            data.materials.append(materials[key] if group is None else metal_material(key,part))
         for poly, key in zip(data.polygons, mesh.colors):
             poly.material_index = keys.index(key)
         data.update()
@@ -109,6 +144,8 @@ def actor(name, cls, mesh=None, pos=(0,0,0), fields=None, bounds=None):
                 for n,loop in enumerate(poly.loop_indices):
                     u,v=corners[n] if corners else (.5,.5)
                     uv.data[loop].uv=((1+u*(w-2))/w,1-(1+v*(h-2))/h)
+        if group is not None:
+            smooth_normals(data,mesh.colors)
     obj = bpy.data.objects.new(name, data)
     bpy.context.scene.collection.objects.link(obj)
     obj.location = pos
@@ -133,15 +170,30 @@ def actor(name, cls, mesh=None, pos=(0,0,0), fields=None, bounds=None):
 actor('Level','levelobj');actor('Room','room',bounds=(-40,-40,-20,40,40,30))
 director=actor('Director','director')
 actor('Player','player',pos=(0,15,0))
-actor('Camera','camera',pos=(0,-11,6),fields={'Mobility':'Camera','Moves Between Rooms':'True','FoggingStartDistance':900.,'FoggingCompleteDistance':1000.})
+actor('Camera','camera',pos=(0,-11,6),fields={'Watercolor':'True','Mobility':'Camera','Moves Between Rooms':'True','FoggingStartDistance':900.,'FoggingCompleteDistance':1000.})
 actor('LookAt','target',pos=(0,0,3.3))
 actor('cs_wide','camshot',pos=(0,-11,6),fields={'Follow':'LookAt','Target':'LookAt','Track Object':'LookAt','Rotation':'Fixed','Position X':'Absolute','Position Y':'Absolute','Position Z':'Absolute','Hither':1.,'Yon':200.,'FOV':50.,'Pan Time In Seconds':0.})
 actor('Ambient','light',fields={'lightType':'Ambient','lightRed':1.,'lightGreen':1.,'lightBlue':1.})
-actor('Sun','light',fields={'lightType':'Directional','lightRed':1.,'lightGreen':.9,'lightBlue':.75})
+sun=actor('Sun','light',fields={'lightType':'Directional','lightRed':1.,'lightGreen':.9,'lightBlue':.75})
+# Test builds only, never committed: the shipped sun is level and from the left, and Day leaves no room for a highlight.
+# TOURBILLON_TEST_LIGHT=aimed puts the sun 40 degrees left and 45 up with ambient at .3; two adds a red one on the right.
+test_light=os.environ.get('TOURBILLON_TEST_LIGHT','')
+assert test_light in ('','aimed','two'),test_light
+ambient=''
+if test_light:
+    sun.rotation_euler=(0,math.radians(45),math.radians(50));ambient='.3 * '
+if test_light=='two':
+    lamp=actor('TestLamp','light',fields={'lightType':'Directional','lightRed':.9,'lightGreen':.15,'lightBlue':.1})
+    lamp.rotation_euler=(0,math.radians(30),math.radians(130))
 actor('Background','matte',fields={'Matte Type':'Color','Background Color':0x21180f})
-actor('TourbillonSettings','tourbillonsettings',fields={'Editor Label':'Triple-axis Tourbillon'})
+# TOURBILLON_SETTINGS='Rings=Brushed,Metal=Runtime light' bakes other defaults, for measuring; do not commit that build.
+baked=dict(pair.split('=') for pair in os.environ.get('TOURBILLON_SETTINGS','').split(',') if pair)
+settings=actor('TourbillonSettings','tourbillonsettings',fields={'Editor Label':'Triple-axis Tourbillon'})
+for key,value in baked.items():
+    assert 'wf_'+key in settings,key
+    settings['wf_'+key]=type(settings['wf_'+key])(value)
 
-actor('Pedestal','platform',joints.pedestal())
+actor('Pedestal','platform',joints.pedestal(),group=BASE)
 actor('NightLamps','platform',joints.night_lamps(),fields={'Visibility Mailbox':780})
 # Each ring hangs from the one outside it, by pins in bearings (joints.py).
 parts=joints.parts()
@@ -150,15 +202,15 @@ for name,(body,pins) in parts.items():
     pieces=joints.split(joints.merge(name,body,pins))
     moving[name]=[name if n==1 else f'{name}{n}' for n in range(1,len(pieces)+1)]
     for actor_name,piece in zip(moving[name],pieces):
-        actor(actor_name,'platform',piece,pos=joints.CENTRE)
+        actor(actor_name,'platform',piece,pos=joints.CENTRE,group=WHEELS if name=='Balance' else RINGS)
 pieces=joints.split(joints.movement())
 movement_names=['Movement' if n==1 else f'Movement{n}' for n in range(1,len(pieces)+1)]
 for actor_name,piece in zip(movement_names,pieces):
-    actor(actor_name,'platform',piece,pos=joints.CENTRE)
+    actor(actor_name,'platform',piece,pos=joints.CENTRE,group=WHEELS)
 moving['InnerCage']+=movement_names   # the bar and wheels turn with the inner ring
 actor('SecondBead','platform',joints.bead(),pos=joints.bead_position(0))
 
-actor('Dial','platform',joints.dial(),pos=joints.DIAL_POS)
+actor('Dial','platform',joints.dial(),pos=joints.DIAL_POS,group=DIAL)
 for name,length,width in (('HourHand',.51,.07),('MinuteHand',.78,.045)):
     actor(name,'platform',joints.hand(name,length,width),pos=(0,-3.10,1.25))
 
@@ -261,9 +313,9 @@ lines=[r'\ Triple-axis tourbillon: cage periods are 60 120 and 180 seconds.',
        f' tb-vday .90 * .10 + tb-vwarm .22 * + 3048 {idx["Sun"]} write-actor-mailbox',
        f' tb-vday .76 * .14 + tb-vwarm .06 * + 3049 {idx["Sun"]} write-actor-mailbox',
        f' tb-vday .50 * .25 + tb-vwarm .10 * - 3050 {idx["Sun"]} write-actor-mailbox',
-       f' tb-vday .72 * .28 + tb-vwarm .08 * + 3048 {idx["Ambient"]} write-actor-mailbox',
-       f' tb-vday .67 * .33 + tb-vwarm .03 * - 3049 {idx["Ambient"]} write-actor-mailbox',
-       f' tb-vday .55 * .45 + tb-vwarm .08 * - 3050 {idx["Ambient"]} write-actor-mailbox',
+       f' tb-vday .72 * .28 + tb-vwarm .08 * + {ambient}3048 {idx["Ambient"]} write-actor-mailbox',
+       f' tb-vday .67 * .33 + tb-vwarm .03 * - {ambient}3049 {idx["Ambient"]} write-actor-mailbox',
+       f' tb-vday .55 * .45 + tb-vwarm .08 * - {ambient}3050 {idx["Ambient"]} write-actor-mailbox',
        ' ;']
 def spline_words(component):
     def polynomial(segment):
