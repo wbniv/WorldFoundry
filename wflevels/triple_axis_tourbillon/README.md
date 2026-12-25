@@ -38,7 +38,7 @@ scripts/in-linux-container.sh xvfb-run -a python3 wflevels/triple_axis_tourbillo
 
 The engine checks need a desktop engine at `build-docker/tourbillon/` (`scripts/in-linux-container.sh scripts/build-wf-game-container.sh --out /build/tourbillon`).
 
-To compare this tree's clock with the committed one on a device, `task build-clocks-tourbillon-test-apk` builds a WF Clocks pack holding just the two. It replaces the shipped pack on the device, so install the full pack again afterwards.
+To compare this tree's clock with the untextured and code-painted ones on a device, `task build-clocks-tourbillon-test-apk` builds a WF Clocks pack holding just those three. It replaces the shipped pack on the device, so install the full pack again afterwards.
 
 ## How it works
 

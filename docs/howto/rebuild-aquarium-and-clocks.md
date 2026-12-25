@@ -171,7 +171,7 @@ To look at one or two levels on a device without the whole pack, build WF Clocks
 | Task | What is in the pack |
 |---|---|
 | `task build-clocks-two-entry-apk` | Minute Machine twice, so the engine's chooser appears |
-| `task build-clocks-tourbillon-test-apk` | This tree's Triple-axis Tourbillon beside the one committed at `REF` (default `2026-new-level`), to compare a change on a device |
+| `task build-clocks-tourbillon-test-apk` | This tree's Triple-axis Tourbillon beside the untextured one (`REF`, default `1802323e4`) and the code-painted one (`THIRD_REF`, default `ad17493c7`), to compare a change on a device |
 
 Three things to know:
 
