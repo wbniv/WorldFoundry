@@ -91,16 +91,16 @@ for key,pixels in painted.items():
 # night lamps are not metal and stay out of it.
 RINGS,WHEELS,BASE,DIAL=range(4)
 WHEEL_KEYS=('geara','gearb','gearc','geard','balwheel')
-# Which way each picture's grain runs, by metal.py's own streaks: 1 round its centre, 2 up it, 3 round the ring it is
-# on (smooth, where the picture's own long side would turn 7.5 degrees at every facet), otherwise along it.
-GRAIN={**dict.fromkeys((*WHEEL_KEYS,'dialface','bearcap'),1),'armface':2,**dict.fromkeys(('bandout','bandmid','bandin'),3)}
+# Which way each part is brushed, by metal.py's own streaks: round its picture's centre, up the picture, round the ring
+# it is on (smooth, where the picture's own long side would turn 7.5 degrees at every facet), otherwise along it.
+GRAIN={**dict.fromkeys((*WHEEL_KEYS,'dialface','bearcap'),'centre'),'armface':'up',**dict.fromkeys(('bandout','bandmid','bandin'),'ring')}
 SHINE={'leather':.2,'dialface':.5}
 metals={}
 def metal_material(key,group):
     """The ordinary material as METL, one for each group that uses it: plain until the settings pick a shader."""
     if (key,group) not in metals:
         mat=materials[key].copy();mat.name=f'{key}.{group}'
-        mat['wf_shader']='METL';mat['wf_GRUP']=group;mat['wf_GRAN']=GRAIN.get(key,0);mat['wf_SHIN']=SHINE.get(key,1.)
+        mat['wf_shader']='METL';mat['wf_GRUP']=group;mat['wf_SHIN']=SHINE.get(key,1.)
         if key in painted:
             mat['wf_ALT1']=key+'-code.tga';mat['wf_ALT2']=key+'-flat.tga'
         metals[key,group]=mat
@@ -119,6 +119,32 @@ def smooth_normals(data,colors,limit=40):
             faces=at[key,tuple(round(c,5) for c in data.vertices[v].co)]
             total=sum((n for n in faces.values() if n.normalized().dot(poly.normal)>=cosine),poly.normal*1e-9)
             attribute.data[loop].vector=total.normalized()
+def grain(data,colors,uvs):
+    """One direction a corner for Brushed, along the metal's scratches. Parts with no picture have none and shine round."""
+    attribute=data.attributes.new('wf_grain','FLOAT_VECTOR','CORNER')
+    for poly,key,corners in zip(data.polygons,colors,uvs):
+        if key not in painted:
+            continue
+        points=[data.vertices[v].co for v in poly.vertices]
+        way=GRAIN.get(key,'along');along=None
+        if corners and way!='ring':     # where the picture's axes and its middle lie on this face
+            a,b=points[1]-points[0],points[2]-points[0]
+            (u0,v0),(u1,v1),(u2,v2)=corners[:3]
+            det=(u1-u0)*(v2-v0)-(u2-u0)*(v1-v0)
+            if abs(det)>1e-9:
+                across=(a*(v2-v0)-b*(v1-v0))/det;up=(b*(u1-u0)-a*(u2-u0))/det
+                along={'centre':points[0]+across*(.5-u0)+up*(.5-v0),'up':up,'along':across}[way]
+        middle=sum(points,points[0]*0)/len(points)
+        edge=max((q-p for p,q in zip(points,points[1:]+points[:1])),key=lambda e:e.length)
+        for loop,p in zip(poly.loop_indices,points):
+            if way=='ring' or (along and way=='centre'):
+                centre=along if way=='centre' else p*0
+                g=poly.normal.cross(p-centre)
+                if g.length<1e-4:
+                    g=poly.normal.cross(middle-centre)      # the very middle of a wheel
+            else:
+                g=along or edge
+            attribute.data[loop].vector=(g if g.length>1e-6 else edge).normalized()
 
 
 def actor(name, cls, mesh=None, pos=(0,0,0), fields=None, bounds=None, group=None):
@@ -146,6 +172,7 @@ def actor(name, cls, mesh=None, pos=(0,0,0), fields=None, bounds=None, group=Non
                     uv.data[loop].uv=((1+u*(w-2))/w,1-(1+v*(h-2))/h)
         if group is not None:
             smooth_normals(data,mesh.colors)
+            grain(data,mesh.colors,mesh.uvs)
     obj = bpy.data.objects.new(name, data)
     bpy.context.scene.collection.objects.link(obj)
     obj.location = pos

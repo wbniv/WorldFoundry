@@ -86,11 +86,6 @@ wfshader::Binding RenderObject3D::MetalShader(const Material& material) const
     b.strength = authored.strength;
     b.grain = authored.grain;
     b.scaleU = b.scaleV = b.offsetU = b.offsetV = 0;
-    if (material._texturePixelMap) {
-        const auto& tile = material._texture;
-        b.scaleU = (tile.u + .5f*(tile.w-1)) / material._texturePixelMap->GetBaseXSize();
-        b.scaleV = (tile.v + .5f*(tile.h-1)) / material._texturePixelMap->GetBaseYSize();
-    }
     if (map) {
         b.offsetU = map == 1 ? authored.scaleU : authored.offsetU;
         b.offsetV = map == 1 ? authored.scaleV : authored.offsetV;
@@ -613,7 +608,7 @@ RenderObject3D::RenderObject3D(Memory& memory, binistream& input,int32 userData,
                 const auto& base = mat._texture;
                 if (slot.code == wfshader::METL) {
                     const bool textured = mat._texturePixelMap && (mat.GetMaterialFlags() & Material::TEXTURE_MAPPED);
-                    if (mat.GetOpacity() != 1 || (!textured && (slot.grain || slot.other[0][0] || slot.other[1][0])) ||
+                    if (mat.GetOpacity() != 1 || (!textured && (slot.other[0][0] || slot.other[1][0])) ||
                         mat.GetMaterialFlags() & (Material::LIGHTING_PRELIT | Material::TEXTURE_PALETTE | Material::TEXTURE_INDEXED | Material::TEXTURE_MODULATE)) {
                         std::fprintf(stderr,"MSHD model %d slot %d incompatible shader surface, using STND\n",userData,i);
                         continue;
@@ -622,7 +617,11 @@ RenderObject3D::RenderObject3D(Memory& memory, binistream& input,int32 userData,
                     b.code = slot.code;
                     b.strength = slot.strength / 65536.f;
                     b.group = (unsigned char)slot.group;
-                    b.grain = (unsigned char)slot.grain;
+                    // Which way it is brushed, one direction a corner, travels where a lightmap's coordinates would.
+                    b.grain = _lightUV != nullptr;
+                    for (int n=0; b.grain && n<faceCount; ++n)
+                        if (faceList[n].materialIndex == i)
+                            b.grain = _lightUV[faceList[n].v1Index] && _lightUV[faceList[n].v2Index] && _lightUV[faceList[n].v3Index];
                     // Another picture is drawn by moving the UVs, so it must be the same size and share the page.
                     float* const place[2][2] = {{&b.scaleU,&b.scaleV},{&b.offsetU,&b.offsetV}};
                     bool fits = true;

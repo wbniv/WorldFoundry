@@ -424,11 +424,11 @@ cargo test --offline --manifest-path wftools/textile-rs/Cargo.toml pack_lightmap
 | Field | Code | Values |
 |---|---|---|
 | Shine | `STRN` | 0 to 1, multiplied by the level's highlight strength. Leather and enamel want less than brass |
-| Grain | `GRAN` | 0 along the texture's U, 1 round the tile's centre, 2 along V, 3 round the part's own origin |
 | Group of parts | `GRUP` | 0 to 3. The level's settings pick a shader for each group |
 | Other pictures | `ALT1`, `ALT2` | Two more pictures of the same tile, the same size and on the same page |
 
-- **Use grain 3 on a ring built round its actor's origin.** Grain 0 turns at every facet, and the wedge shows the steps.
+- **Which way the metal is brushed belongs to the mesh, not the material.** Give each corner a direction in a `wf_grain` corner attribute (a vector in the part's own space). The exporter folds it into `UV2`, where a lightmap's coordinates would go, so a mesh has one or the other. Corners without a direction shine round.
+- **On a ring, make the grain follow the circle,** not each facet's long side: that turns at every facet, and the wedge shows the steps.
 - **The other pictures are drawn by moving the texture coordinates.** `ALTX` in `textile.flags` keeps them right of that column, so the ordinary pictures keep their places and the default look does not change by a pixel.
 - **Give round parts smooth normals** (`wf_normal`). The ordinary look still uses each face's own; the highlights, Phong and Cel use the smooth ones.
 

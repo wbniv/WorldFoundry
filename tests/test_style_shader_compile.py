@@ -43,6 +43,10 @@ def variants(style):
     for kind in ("#define WF_TEX_MODE 1\n", textured, opaque + "#define WF_TEX_MODE 0\n"):
         metal = "#define WF_NO_PALETTE 1\n#define WF_METL 1\n" + kind
         yield from (metal, wash + metal)
+        for lamps in (1, 2, 3):
+            lit = metal + f"#define WF_METL_LAMPS {lamps}\n"
+            for shape in (lit, lit + "#define WF_METL_BLINN 1\n"):
+                yield from (shape + "#define WF_INTERPOLATED 1\n", wash + shape)
 
 
 @pytest.mark.skipif(not os.environ.get("DISPLAY"), reason="requires an X11 GL context")

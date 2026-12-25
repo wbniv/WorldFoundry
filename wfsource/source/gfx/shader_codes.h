@@ -19,10 +19,9 @@ constexpr unsigned GLOS = 0x534f4c47u;
 constexpr unsigned RGHN = 0x4e484752u;
 constexpr unsigned ALT1 = 0x31544c41u;
 constexpr unsigned ALT2 = 0x32544c41u;
-constexpr unsigned GRAN = 0x4e415247u;
 constexpr unsigned GRUP = 0x50555247u;
 constexpr unsigned defaultSTRN = 39322;
 constexpr unsigned defaultGLOS = 19661;
 constexpr unsigned defaultRGHN = 52429;
-constexpr unsigned metalShine = 65536, metalGrains = 4, metalGroups = 4;
+constexpr unsigned metalShine = 65536, metalGroups = 4;
 }

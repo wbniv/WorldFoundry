@@ -825,6 +825,10 @@ def _encode_mesh_iff(blobj, filepath: str) -> bytes:
             raise ValueError(f'{blobj.name}: LMAP requires a second UV map')
         uv_layer = bm.loops.layers.uv[mesh.uv_layers[0].name]
         light_layer = bm.loops.layers.uv[mesh.uv_layers[1].name]
+    grain_layer = bm.loops.layers.float_vector.get('wf_grain')
+    if grain_layer is not None and uses_lightmap:
+        bm.free()
+        raise ValueError(f'{blobj.name}: wf_grain and a lightmap share UV2')
     split_light = []
     normal_layer = bm.loops.layers.float_vector.get('wf_normal')
     split_normals = []
@@ -887,6 +891,8 @@ def _encode_mesh_iff(blobj, filepath: str) -> bytes:
                 if not all(0 <= c <= 1 for c in pair):
                     raise ValueError(f'{blobj.name}: UV2 outside unit square')
                 light_uv = tuple(round(c*65535) for c in pair)
+            elif grain_layer is not None:
+                light_uv = _shader_module().encode_grain(loop[grain_layer])
             normal = ()
             if normal_layer is not None:
                 n = loop[normal_layer]
@@ -946,7 +952,7 @@ def _encode_mesh_iff(blobj, filepath: str) -> bytes:
             struct.pack_into('<I', normals, dst*4, *packed)
         norm_chunk = _write_iff_chunk('NORM', normals)
     uv2_chunk = b''
-    if uses_lightmap:
+    if uses_lightmap or grain_layer is not None:
         pairs = [None]*len(_canon)
         for dst, pair in zip(_old_to_new, split_light):
             pairs[dst] = pair
@@ -1272,10 +1278,16 @@ class WF_OT_import_level(bpy.types.Operator, ImportHelper):
                     for loop in mesh.loops:
                         directions.data[loop.index].vector = materials[0]['normals'][loop.vertex_index]
                 if materials and 'uv2' in materials[0]:
-                    second = mesh.uv_layers.new(name="Lightmap")
-                    for loop in mesh.loops:
-                        second.data[loop.index].uv = materials[0]['uv2'][loop.vertex_index]
-                    mesh.uv_layers.active_index = 0
+                    if any((m.get('shader') or {}).get('wf_shader') == 'METL' for m in materials):
+                        grain = mesh.attributes.new('wf_grain', 'FLOAT_VECTOR', 'CORNER')
+                        for loop in mesh.loops:
+                            pair = materials[0]['uv2'][loop.vertex_index]
+                            grain.data[loop.index].vector = _shader_module().decode_grain([round(c*65535) for c in pair])
+                    else:
+                        second = mesh.uv_layers.new(name="Lightmap")
+                        for loop in mesh.loops:
+                            second.data[loop.index].uv = materials[0]['uv2'][loop.vertex_index]
+                        mesh.uv_layers.active_index = 0
                 blobj = bpy.data.objects.new(obj_name, mesh)
                 # Place object at actual WF world position (not bbox center).
                 # Mesh vertices are already in WF local space relative to this origin.

@@ -13,11 +13,10 @@ struct Binding {
     float scaleU = 1, scaleV = 1, offsetU = 0, offsetV = 0;
     bool receiveLocal = true;
     bool phong = false;
-    // METL only, and kept in what was padding so that no material grows. In a material: the group of parts, the way
-    // the grain runs, and which other pictures it has (bit 0, bit 1), whose places relative to the base picture are
+    // METL only, and kept in what was padding so that no material grows. In a material: the group of parts, whether its
+    // corners carry a grain, and which other pictures it has (bit 0, bit 1), whose places relative to the base picture are
     // (scaleU, scaleV) and (offsetU, offsetV) in page UV. In a draw (RenderObject3D::InstanceShader): the highlight
-    // model, the surface under it, the tile's centre in (scaleU, scaleV) and the chosen picture's place in
-    // (offsetU, offsetV).
+    // model, the surface under it, and the chosen picture's place in (offsetU, offsetV).
     unsigned char group = 0, grain = 0, maps = 0, light = 0, surface = 0;
     bool operator==(const Binding& b) const {
         return phong == b.phong && receiveLocal == b.receiveLocal && code == b.code && relief == b.relief && strength == b.strength &&

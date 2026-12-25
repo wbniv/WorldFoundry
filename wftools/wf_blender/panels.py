@@ -399,7 +399,7 @@ class WF_PT_material_shader(bpy.types.Panel):
                 self.layout.prop(mat, 'wf_' + code, slider=True)
             self.layout.label(text="Preview in World Foundry")
         if mat.get('wf_shader') == 'METL':
-            for code in ('SHIN', *shaders.METAL_CHOICES, *shaders.METAL_MAPS):
+            for code in ('SHIN', 'GRUP', *shaders.METAL_MAPS):
                 self.layout.prop(mat, 'wf_' + code)
             self.layout.label(text="An ordinary surface until the level's Metal settings pick a shader")
 
@@ -432,11 +432,8 @@ def register():
             set=lambda mat, v: mat.__setitem__(key, v))
 
     material.wf_SHIN = control('wf_SHIN', "Shine", shaders.METAL_SHINE)
-    material.wf_GRAN = bpy.props.EnumProperty(
-        name="Grain", items=[(str(i), name, name) for i, name in enumerate(shaders.GRAINS)],
-        get=lambda mat: int(mat.get('wf_GRAN', 0)), set=lambda mat, i: mat.__setitem__('wf_GRAN', i))
     material.wf_GRUP = bpy.props.IntProperty(
-        name="Group of parts", min=0, max=shaders.METAL_CHOICES['GRUP'] - 1,
+        name="Group of parts", min=0, max=shaders.METAL_GROUPS - 1,
         get=lambda mat: int(mat.get('wf_GRUP', 0)), set=lambda mat, i: mat.__setitem__('wf_GRUP', i))
 
     def picture(key, label):
@@ -453,7 +450,7 @@ def register():
 
 def unregister():
     for prop in ['wf_shader_picker', 'wf_relief', 'wf_lightmap', 'wf_ESTR', 'wf_SHIN'] + \
-            ['wf_' + code for code in (*shaders.CONTROLS, *shaders.METAL_CHOICES, *shaders.METAL_MAPS)]:
+            ['wf_' + code for code in (*shaders.CONTROLS, "GRUP", *shaders.METAL_MAPS)]:
         delattr(bpy.types.Material, prop)
     for cls in reversed(_CLASSES):
         bpy.utils.unregister_class(cls)

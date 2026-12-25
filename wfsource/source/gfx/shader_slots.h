@@ -9,7 +9,7 @@ struct Slot {
     char relief[256]{};
     // METL: strength is the material's shine, and these are other pictures of the same tile.
     char other[2][256]{};
-    unsigned grain = 0, group = 0;
+    unsigned group = 0;
 };
 
 inline unsigned word(const unsigned char* p) {
@@ -63,8 +63,7 @@ inline bool decode(const unsigned char* p, size_t bytes, size_t count,
                     const unsigned value = word(p);
                     switch (badTag) {
                     case STRN: bit=4; slot.strength=value; if (value > 65536) return false; break;
-                    case GRAN: bit=8; slot.grain=value; if (value >= metalGrains) return false; break;
-                    case GRUP: bit=16; slot.group=value; if (value >= metalGroups) return false; break;
+                    case GRUP: bit=8; slot.group=value; if (value >= metalGroups) return false; break;
                     default: return false;
                     }
                 }
