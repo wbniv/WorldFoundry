@@ -1,4 +1,4 @@
-"""Write lighting.html: a WebGL sketch of the runtime lighting steps on the tourbillon's three rings.
+"""Write lighting.html (the runtime lighting steps) and light.html (the lighting controls), WebGL sketches on the tourbillon's three rings.
 
     python3 docs/plans/2026-12-25-tourbillon-runtime-lighting/mockup.py
 
@@ -52,5 +52,8 @@ DATA = {n: maps(n) for n in NAMES}
 RINGS = [(joints.R_OUTER, 'bandout'), (joints.R_MIDDLE, 'bandmid'), (joints.R_INNER, 'bandin')]
 js = 'const MAPS={'+','.join(f'{n}:["{a}","{b}","{c}"]' for n, (a, b, c) in DATA.items())+'};\n'
 js += 'const RINGS='+repr([[r, n] for r, n in RINGS])+f', HALF={joints.HALF}, THICK={joints.THICK};\n'
-(HERE/'lighting.html').write_text((HERE/'lighting.src.html').read_text().replace('/*DATA*/', js))
-print((HERE/'lighting.html').stat().st_size)
+rings = (HERE/'rings.js').read_text()
+for page in ('lighting', 'light'):
+    out = HERE/f'{page}.html'
+    out.write_text((HERE/f'{page}.src.html').read_text().replace('/*DATA*/', js).replace('/*RINGS*/', rings))
+    print(out.name, out.stat().st_size)

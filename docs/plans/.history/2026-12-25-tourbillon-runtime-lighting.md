@@ -1,9 +1,15 @@
 | Date | Change |
 |------|--------|
+| [2026-12-25](https://github.com/wbniv/WorldFoundry/commit/7ecdf9f73) | Give the tourbillon unlit textures and relief maps, and measure its baseline |
 | [2026-12-25](https://github.com/wbniv/WorldFoundry/commit/43aca8f6a) | Close the tourbillon textures and starry sky: shipped, 43.5 to 50.1 fps on cast1 |
 | [2026-12-25](https://github.com/wbniv/WorldFoundry/commit/c0b573b86) | Plan the tourbillon runtime lighting study |
 
 <!--history-meta v1
+7ecdf9f73	author	Will Norris
+7ecdf9f73	added	82
+7ecdf9f73	deleted	11
+7ecdf9f73	files	1
+7ecdf9f73	body	Phases 0 and 1 of the runtime lighting study. metal.py paints the fourteen\ntextures with no light in them, and a relief map for each; TOURBILLON_MAPS=flat\nbuilds the clock from them. The clock that ships is byte for byte the same.\n\nOn cast1 shipped and flat both average 42 fps over a camera lap, 30 in the\nclose-up. The untextured clock spent 50 ms of CPU a frame against 9 ms now.\n\nThe build now tracks the Codex pictures and stops when one is missing. The\nprofile reader shows the GPU timer, and the guide says what it leaves out.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqMvEdss8qsJZt9F1Uc
 43aca8f6a	author	Will Norris
 43aca8f6a	added	1
 43aca8f6a	deleted	1

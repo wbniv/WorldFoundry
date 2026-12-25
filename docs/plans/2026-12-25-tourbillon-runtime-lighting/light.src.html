@@ -1,0 +1,76 @@
+<!doctype html><meta charset="utf-8"><title>Tourbillon lighting controls, sketch</title>
+<style>
+ body{margin:0;background:#070d14;color:#efeee4;font:16px/1.4 system-ui,sans-serif;width:1440px;height:900px;overflow:hidden}
+ canvas{position:absolute;left:0;top:0;width:1010px;height:711px}
+ #ideas{position:absolute;left:24px;top:724px;width:980px;display:flex;gap:8px;flex-wrap:wrap}
+ #ideas button{font:inherit;font-size:15px;color:#efeee4;background:#22305a;border:0;border-radius:6px;padding:7px 13px;cursor:pointer} #ideas button[aria-pressed=true]{background:#4a7f52}
+ #why{position:absolute;left:24px;top:772px;width:970px;color:#b7bfd2;font-size:15.5px} #why b{color:#efeee4}
+ .form{position:absolute;left:1022px;top:16px;width:404px;min-height:640px;background:#152d27;padding:16px 14px;box-sizing:border-box}
+ .form h1{margin:0 6px 2px;font-size:23px;font-weight:600} .form h2{margin:0 6px 10px;font-size:15px;font-weight:400;color:#a9b3aa}
+ .row{padding:7px 10px;margin-bottom:4px;cursor:pointer;outline:0} .row:focus{background:#4a7f52} .row .top{display:flex;justify-content:space-between}
+ .row input{width:100%;margin:5px 0 0;accent-color:#efce83;display:block} .off{color:#6f7d74} .off input{opacity:.35}
+ #help{margin:12px 10px 0;color:#a9b3aa;font-size:14px;min-height:42px}
+ #dome{position:absolute;left:24px;top:24px;opacity:0;transition:opacity .6s} #dome.on{opacity:1;transition:none}
+</style>
+<canvas id="c" width="1010" height="711"></canvas>
+<svg id="dome" width="120" height="120" viewBox="-60 -60 120 120"><circle r="50" fill="#0009" stroke="#efce83"/><path d="M-50 0H50M0-50V50" stroke="#efce8355"/><circle id="dot" r="8" fill="#efce83"/></svg>
+<div id="ideas"></div><div id="why" class="note"></div>
+<form class="form" id="f" onsubmit="return false"><h1>Level Settings</h1><h2>Lighting</h2><div id="rows"></div><div id="help"></div></form>
+<script>
+/*DATA*/
+const Q=new URLSearchParams(location.search), $=i=>document.getElementById(i);
+const WARM=[1,.82,.58], WHITE=[1,.95,.88], COOL=[.55,.70,1], FIRE=[1,.60,.25];
+// lamp: bearing (0 = from the viewer, + = right), height, colour, power
+const SCENES=[
+ {n:'As now',amb:1,l:[[-90,0,[1,.9,.75],1]]},
+ {n:'One lamp',amb:.30,l:[[-40,45,WARM,1]]},
+ {n:'Two lamps',amb:.24,l:[[-55,35,WARM,1],[60,25,COOL,.75]]},
+ {n:'Showcase',amb:.34,l:[[-30,55,WHITE,.45],[45,50,WHITE,.35],[180,30,WHITE,.5]]},
+ {n:'From behind',amb:.15,l:[[150,35,WARM,1.2],[-120,10,COOL,.7]]},
+ {n:'Candlelight',amb:.16,l:[[-20,-25,FIRE,1.05]]}];
+const MOVES=['Still','Slow circle','Swing','Minute hand','Follow the day'];
+const ROWS={
+ scene:{n:'Lighting',v:SCENES.map(s=>s.n),h:'A ready-made set of lamps. As now is the clock that ships'},
+ turn:{n:'Turn',lo:-180,hi:180,d:0,u:'°',h:'Moves the lamps around the clock'},
+ raise:{n:'Raise',lo:-90,hi:90,d:0,u:'°',h:'Lifts or lowers the lamps'},
+ bright:{n:'Brightness',lo:0,hi:200,d:100,u:'%',h:'How strong the lamps are'},
+ warm:{n:'Warmth',lo:-100,hi:100,d:0,u:'',h:'Cooler to the left and warmer to the right'},
+ room:{n:'Room light',lo:0,hi:100,d:100,u:'%',h:'The even light from everywhere. Less of it makes the lamps show more'},
+ move:{n:'Movement',v:MOVES,h:'What the lamps do by themselves'},
+ tex:{n:'Metal',v:['Painted light','Runtime light'],h:'From Phase 2'}};
+const ALL=['scene','turn','raise','bright','warm','room','move','tex'];
+const IDEAS=[
+ {k:'all',n:'Recommended: A + B + C + D',rows:ALL,s:{scene:1,move:0},w:'<b>One sheet, seven rows.</b> Pick a set of lamps, then nudge it. The sliders adjust whichever set is chosen. Everything at its default is the clock that ships.'},
+ {k:'a',n:'A · Scenes',rows:['scene','tex'],s:{scene:2,move:0},w:'<b>Choose from a few ready-made sets.</b> One row, works well with a remote, and every choice is one we have checked. No fine control.'},
+ {k:'b',n:'B · Place the lamp',rows:['turn','raise','bright','warm','room','tex'],s:{scene:1,turn:35,raise:-15,move:0},w:'<b>Move one lamp yourself.</b> Full control, but the settings form covers most of a TV, so you would adjust it nearly blind there. On a phone, beside the TV, it works.'},
+ {k:'c',n:'C · Moving light',rows:['move','tex'],s:{scene:1,move:1},w:'<b>The lamp travels.</b> A slow circle once a minute, or a gentle swing. Brushed metal shows it best: the bright wedges slide even on a ring that is not turning.'},
+ {k:'d',n:'D · Light that tells time',rows:['move','tex'],s:{scene:1,move:3},w:'<b>The light comes from where the minute hand points,</b> or follows the sun: low on the left in the morning, high at noon, low on the right in the evening.'},
+ {k:'e',n:'E · Steer it live',rows:[],s:{scene:1,move:0},w:'<b>No form in the way.</b> Press the arrow keys here: the lamp moves at once and a small dial shows where it is, then fades. In the engine this works only when the clock is opened as an app; as a screensaver any key wakes the TV.'}];
+const S={}; for(const k in ROWS) S[k]=ROWS[k].d??0; S.tex=1; let idea=IDEAS[0];
+const step=(k,d)=>{const r=ROWS[k];if(S.move>2&&(k==='turn'||k==='raise'))return;S[k]=r.v?(S[k]+d+r.v.length)%r.v.length:Math.max(r.lo,Math.min(r.hi,S[k]+d*5));form(k);};
+function form(focus){$('f').style.display=idea.rows.length?'':'none';$('rows').replaceChildren(...idea.rows.map(k=>{const r=ROWS[k],e=document.createElement('div');const off=S.move>2&&(k==='turn'||k==='raise');e.className=off?'row off':'row';e.tabIndex=0;
+  e.innerHTML=r.v?`${r.n}: ${r.v[S[k]]}`:`<div class="top"><span>${r.n}</span><span>${S[k]}${r.u}</span></div><input type="range" tabindex="-1" aria-label="${r.n}" ${off?'disabled':''} min="${r.lo}" max="${r.hi}" value="${S[k]}">`;
+  const i=e.querySelector('input');if(i)i.oninput=()=>{S[k]=+i.value;e.querySelector('.top').lastChild.textContent=S[k]+r.u;};else e.onclick=()=>step(k,1);
+  e.onfocus=()=>$('help').textContent=off?'The time aims the lamp now. Set Movement to Still to place it yourself':r.h;
+  e.onkeydown=x=>{const d={ArrowLeft:-1,ArrowRight:1}[x.key],m={ArrowUp:'previousElementSibling',ArrowDown:'nextElementSibling'}[x.key];if(d)step(k,d);else if(m)e[m]?.focus();else return;x.preventDefault();x.stopPropagation();};
+  return e;})); if(focus)$('rows').children[idea.rows.indexOf(focus)]?.focus({preventScroll:true});}
+function pick(i){idea=i;for(const k in ROWS)if(k!=='tex')S[k]=ROWS[k].d??0;Object.assign(S,i.s);$('why').innerHTML=i.w;for(const b of $('ideas').children)b.setAttribute('aria-pressed',b.dataset.k===i.k);$('help').textContent='';form();}
+for(const i of IDEAS){const b=document.createElement('button');b.textContent=i.n;b.dataset.k=i.k;b.onclick=()=>pick(i);$('ideas').append(b);}
+let fade; addEventListener('keydown',x=>{if(idea.k!=='e')return;const d={ArrowLeft:['turn',-5],ArrowRight:['turn',5],ArrowUp:['raise',5],ArrowDown:['raise',-5]}[x.key];if(!d)return;x.preventDefault();
+ S[d[0]]+=d[1];S.turn=(S.turn+540)%360-180;S.raise=Math.max(-90,Math.min(90,S.raise));dial();});
+function dial(){const l=lamps(0)[0][0];$('dot').setAttribute('cx',50*l[0]);$('dot').setAttribute('cy',-50*l[2]);$('dot').setAttribute('fill',l[1]>0?'#7c6a45':'#efce83');$('dome').classList.add('on');clearTimeout(fade);fade=setTimeout(()=>$('dome').classList.remove('on'),1500);}
+/*RINGS*/
+const clock=()=>{if(Q.get('clock')){const [h,m]=Q.get('clock').split(':');return +h+m/60;}const d=new Date();return d.getHours()+d.getMinutes()/60+d.getSeconds()/3600;};
+const DEG=Math.PI/180, aim=(b,h)=>[Math.sin(b*DEG)*Math.cos(h*DEG),-Math.cos(b*DEG)*Math.cos(h*DEG),Math.sin(h*DEG)];
+function lamps(t){const s=SCENES[S.scene],w=S.warm/100,mv=S.move,now=clock();
+ return s.l.map(([b,h,c,p],i)=>{let turn=S.turn,up=S.raise,dir=null,day=1;
+  if(mv===1)turn+=360*t/60; if(mv===2)turn+=50*Math.sin(2*Math.PI*t/20);
+  if(mv===3&&!i){const a=(now%1)*2*Math.PI;dir=[Math.sin(a),-.55,Math.cos(a)];}
+  if(mv===4&&!i){const a=(now-6)/12*Math.PI;dir=[-Math.cos(a),-.45,Math.abs(Math.sin(a))*.9+.08];day=now>=6&&now<18?1:.45;}
+  let k=p*S.bright/100*day; if(S.scene===5)k*=.9+.07*Math.sin(t*9.1)+.05*Math.sin(t*23.7);
+  const tint=[1+.22*w,1-.02*Math.abs(w),1-.38*w].map(x=>Math.min(1.25,x)); return [dir||aim(b+turn,h+up),c.map((x,j)=>x*tint[j]*k)];});}
+function draw(t){const a=SCENES[S.scene].amb*S.room/100;drawRings(t,{bg:[.035,.04,.065],amb:[a,a,a*(S.scene?1.08:1)],lamps:lamps(t),tex:S.tex,hi:S.tex?3:0,re:0,rf:0});}
+pick(IDEAS.find(i=>i.k===Q.get('idea'))||IDEAS[0]); for(const k in ROWS) if(Q.get(k)) S[k]=+Q.get(k); form();
+if(Q.get('steer')){S.turn=70;S.raise=-20;dial();clearTimeout(fade);}
+function start(){if(Q.get('t')){draw(+Q.get('t'));document.body.dataset.ready=1;return;}const loop=ms=>{draw(ms/1000);requestAnimationFrame(loop);};requestAnimationFrame(loop);}
+</script>

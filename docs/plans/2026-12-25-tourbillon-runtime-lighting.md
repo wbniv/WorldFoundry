@@ -1,6 +1,6 @@
 # Runtime lighting study on the Triple-axis Tourbillon
 
-**Status:** Phases 0 and 1 done 2026‑12‑25 ([results](#results-of-phases-0-and-1)); the clock that ships is unchanged. Phases 2 to 4 change the engine's shaders and wait for your yes. · **Asked:** "ship the codex version until we've developed a real runtime replacement"
+**Status:** Phases 0 and 1 done 2026‑12‑25 ([results](#results-of-phases-0-and-1)); the clock that ships is unchanged. Phase 2 approved and under way. Phase 3, control of the lighting, was added on 2026‑12‑25 and its options are [below](#phase-3-control-of-the-lighting); the later phases moved up by one. · **Asked:** "ship the codex version until we've developed a real runtime replacement"
 
 ## Context
 
@@ -21,7 +21,7 @@ The Codex set ships in WF Clocks now and is the look to beat. In the full pack i
 
 [![The three rings with the lighting settings](2026-12-25-tourbillon-runtime-lighting/lighting.png)](2026-12-25-tourbillon-runtime-lighting/lighting.html)
 
-The page above is a sketch with its own shader, not the engine. The rings have their real sizes and the painted maps are the ones that ship; the flat maps, the relief and the reflected room are stand-ins. The panel holds the settings the study would add. Watch it moving: with **Painted light** the glints travel round with the rings, with **Runtime light** they stay put.
+The page above is a sketch with its own shader, not the engine. The rings have their real sizes and the painted maps are the ones that ship; the flat maps and the relief are stand-ins. Its sun is also better placed than the clock's own, which [has never been aimed](#phase-3-control-of-the-lighting). The panel holds the settings the study would add. Watch it moving: with **Painted light** the glints travel round with the rings, with **Runtime light** they stay put.
 
 ![The same moment at each step](2026-12-25-tourbillon-runtime-lighting/steps.png)
 
@@ -40,12 +40,12 @@ flowchart LR
     P["metal.py<br/>flat colour + relief"] --> G["generate.py<br/>METL on the metal parts"]
     G --> T["Textile<br/>colour and relief pages"]
     G --> M["Level meshes<br/>shader, gloss, grain"]
-    S["Level settings<br/>Metal, Highlights,<br/>Relief, Reflections"] --> D["Director<br/>writes mailboxes"]
+    S["Level settings<br/>Metal, Highlights, Lighting,<br/>Relief, Reflections"] --> D["Director<br/>writes mailboxes"]
     T --> E["METL shader"]
     M --> E
     D --> E
-    L["Sun and ambient<br/>Time of day"] --> E
-    R["Small room picture"] --> E
+    D --> L
+    L["Lamps and room light<br/>Phase 3, Time of day"] --> E
     E --> V["cast1: look and fps"]
 ```
 
@@ -55,10 +55,11 @@ flowchart LR
 |---|---|---|---|
 | **0 · Baseline** | Fixed test view and lap of the shipped clock on cast1, with GPU and CPU cost. Check whether relief stored at five bits a channel shows steps. | No | Numbers and captures recorded |
 | **1 · Flat maps** | `metal.py` paints a third set with colour, grain and cut-outs only, and a matching relief map. | No | No light left in the flat set: turning a tile changes nothing |
-| **2 · Highlights** | `METL` with Blinn–Phong, GGX and brushed highlights, on the three rings first. Also try brushed highlights **over the painted maps**, the cheap hybrid. | **Yes** | All settings work live; other levels render the same pixels as before |
-| **3 · Relief** | Bevels, screws, jewel domes and settings catch the light. Then the wheels, caps, arms, plate and dial. | **Yes** | Edges read at the clock's size on the TV without sparkling |
-| **4 · Reflections** | A small blurred room picture reflected in the metal. | **Yes** | It adds to the look at a cost we can afford |
-| **5 · Decide** | Painted, runtime and hybrid side by side on the TV, moving. | No | You pick one; the losers leave the level |
+| **2 · Highlights** | `METL` with Blinn–Phong, GGX and brushed highlights, on the three rings first, then the other metal. Also try brushed highlights **over the painted maps**, the cheap hybrid. Every reasonable option is a level setting, including which shader each group of parts uses. | **Yes** | All settings work live; other levels render the same pixels as before |
+| **3 · Lighting control** | You choose and move the lamps from the settings. [Options below](#phase-3-control-of-the-lighting). | None for the first part; new kinds of lamp follow the [survey](#what-the-engine-could-add) | Each row changes the picture live; the defaults still match the shipped clock |
+| **4 · Relief** | Bevels, screws, jewel domes and settings catch the light. Then the wheels, caps, arms, plate and dial. | **Yes** | Edges read at the clock's size on the TV without sparkling |
+| **5 · Reflections** | The lamps' own light, reflected as soft pools in the metal. Pure light: no room, window or lamp to see. | **Yes** | It adds to the look at a cost we can afford |
+| **6 · Decide** | Painted, runtime and hybrid side by side on the TV, moving. | No | You pick one; the losers leave the level |
 
 ```mermaid
 flowchart TD
@@ -66,33 +67,106 @@ flowchart TD
     Q1 -->|yes| B["Phase 2: highlights"]
     Q1 -->|no| K["Keep the Codex set"]
     B --> Q2{"30 fps on cast1 and<br/>better than painted in motion?"}
-    Q2 -->|promising| C["Phase 3: relief"]
+    Q2 -->|promising| L["Phase 3: lighting control"]
     Q2 -->|hybrid wins| H["Ship painted maps<br/>with live highlights"]
     Q2 -->|no| K
-    C --> D["Phase 4: reflections"]
-    D --> F["Phase 5: your pick"]
+    L --> C["Phase 4: relief"]
+    C --> D["Phase 5: reflections"]
+    D --> F["Phase 6: your pick"]
+    V["Lighting survey"] -.->|new kinds of lamp| L
 ```
 
 ### Settings
 
-New live rows in the clock's Level Settings, defaulting to what ships:
+New live rows in the clock's Level Settings, defaulting to what ships. Will, 2026‑12‑25: "for this level specifically, and in large part because it is a study, offer all reasonable options as level settings (including which shader(s) to use)".
 
 | Row | Values | Default |
 |---|---|---|
 | Metal | Painted light, Runtime light | Painted light |
 | Highlights | Off, Blinn–Phong, GGX, Brushed | Off |
+| Phase 2's other choices: shader per group of parts, maps, strength, sharpness, stretch, metal colour | Being worked out in Phase 2 | What ships |
+| Lighting, Turn, Raise, Brightness, Warmth, Room light, Movement | [Phase 3](#phase-3-control-of-the-lighting) | What ships |
 | Relief | 0 to 100% | 0% |
 | Reflections | 0 to 100% | 0% |
 
-After Phase 5 only the rows worth keeping stay.
+After Phase 6 only the rows worth keeping stay.
 
 ### Details that could go wrong
 
 - **Texture room.** One set of the 14 textures is 368,640 texels and the sky is 133,120. Painted, flat and relief together come to 1,239,040, more than the 1024 × 1024 page holds. The study build uses 2048 × 1024 slots, as the Færy Garden test packs do on cast1. The final clock carries only the winner.
 - **Grain direction.** On the ring bands the grain follows the texture's long side. On wheels, caps and the dial it runs in circles round the centre. Each material says which.
 - **Sparkle.** Cut-out materials have no mipmaps, and sharp highlights on small gears will flicker. Widen the highlight as a part gets smaller on screen. The painted Codex gears are already patchy at 64 × 64, so flat ones may be calmer.
-- **Night.** The sun is dim then, so highlights nearly vanish. Reflections have to carry the metal at Night, dimmed to match.
+- **Night.** The sun is dim then, so highlights nearly vanish. From Phase 3 the lamps can carry the metal at Night.
 - **Colour maths.** The engine multiplies light in display space. The study keeps that, so its results compare with every other level.
+
+## Phase 3: control of the lighting
+
+**Added 2026‑12‑25.** Will: "add phase between 2 and 3 […] for user control of the lighting in the level. i'm not sure what that looks like. give me some ideas and options".
+
+[![One lamp on the three rings, with the proposed settings](2026-12-25-tourbillon-runtime-lighting/light.png)](2026-12-25-tourbillon-runtime-lighting/light.html)
+
+The page above is a sketch you can use: pick an idea at the bottom, then change the rows. It shows the rings with Phase 2's brushed highlight.
+
+**Three facts from the code shape this phase:**
+
+- **The clock's sun has never been aimed.** It has no rotation, so it shines dead level from the left. With painted light that hardly shows; a runtime highlight needs a better place to come from.
+- **By Day the even light is already at 100%,** so a lamp has almost no room to show. Any useful control has to turn that down too.
+- **On a TV the settings form covers most of the screen.** Placing a lamp with sliders there is nearly blind. Ready-made sets do not have that problem, and neither does a phone beside the TV.
+
+### Ideas
+
+| | What you do | Good | Less good |
+|---|---|---|---|
+| **A · Scenes** | Choose from ready-made sets of lamps | One row, works with a remote, every choice checked | No fine control |
+| **B · Place the lamp** | Sliders for direction, height, brightness, warmth and room light | Full control | Nearly blind on the TV |
+| **C · Moving light** | The lamps circle slowly or swing | Shows off brushed metal: the bright wedges slide even on a still ring | Another thing moving |
+| **D · Light that tells time** | The light comes from where the minute hand points, or follows the day's sun from left to right | Belongs to a clock, and changes through the day by itself | At half past, the light comes from below |
+| **E · Steer it live** | Arrow keys move the lamp with no form in the way; a small dial shows where it is | The most direct | Only when the clock is opened as an app. As a screensaver, any key wakes the TV |
+
+![The six ready-made sets](2026-12-25-tourbillon-runtime-lighting/scenes.png)
+
+![Ideas B to E](2026-12-25-tourbillon-runtime-lighting/ideas.png)
+
+### Recommended: A to D on one sheet, E later
+
+They fit together: a scene sets the lamps, the sliders adjust that scene, and Movement moves the result.
+
+| Row | Values | Default |
+|---|---|---|
+| Lighting | As now, One lamp, Two lamps, Showcase, From behind, Candlelight | As now |
+| Turn | −180° to 180° | 0° |
+| Raise | −90° to 90° | 0° |
+| Brightness | 0 to 200% | 100% |
+| Warmth | −100 to 100 | 0 |
+| Room light | 0 to 100% | 100% |
+| Movement | Still, Slow circle, Swing, Minute hand, Follow the day | Still |
+
+- **All of this uses lights the engine already has:** three directional lamps and the even light, each with live colour and direction. The clock's director script does the rest, so it works on GL, Metal and the web alike, and even with today's painted maps.
+- **Turn and Raise grey out** while the time aims the lamp.
+- **At Night,** the lamps of the five new scenes stay lit, and only the sky and the room light dim. "As now" keeps today's Night.
+
+```mermaid
+flowchart LR
+    A["Lighting<br/>picks a scene"] --> R["Director script,<br/>every frame"]
+    B["Turn, Raise, Brightness,<br/>Warmth, Room light"] --> R
+    C["Movement"] --> R
+    T["Clock time and<br/>Time of day"] --> R
+    R --> L["Three lamps:<br/>direction and colour"]
+    R --> M["Even light:<br/>level and colour"]
+    L --> E["Metal shader and<br/>ordinary materials"]
+    M --> E
+```
+
+### What the engine could add
+
+Will, 2026‑12‑25: "i am more than open to extending engine's lighting capabilities", with a survey of Unreal, Godot, Unity and others to "try to achieve at least parity". The survey is under way and will go beside the [engine comparison](../investigations/2026-12-20-engine-comparison.md). It covers every level, so it gets its own plan; this phase takes only what helps the clock. Candidates, to be ranked by the survey:
+
+| Kind of light | What it would do here |
+|---|---|
+| **A lamp close by** | Each ring catches it at a different angle and distance, so the glints stop moving in step. The engine has point lights; the metal shader would have to use them |
+| **A long soft lamp** | Long smooth streaks in the brass, as in watch photographs |
+| **Shadows from the rings** | Moving shadows across the base and dial. Today one lamp can be blocked by one box, no more |
+| **Patterned light** | A window's or leaves' shape falling over the clock, with nothing to see but the light |
 
 ## Results of Phases 0 and 1
 
@@ -127,8 +201,9 @@ To repeat: `TOURBILLON_MAPS=flat bash wflevels/triple_axis_tourbillon/build.sh` 
 
 | I plan to | Because | If not |
 |---|---|---|
-| **Change the shaders in Phases 2 to 4**, as a separate material | It is the study; ordinary materials keep their programs | Phases 0 and 1 still give us clean maps |
-| **Reflect a workshop**, the concept picture's warm lamp and window, though the clock floats in stars | Metal needs something bright to reflect, and a night sky is nearly black | Reflect the sky, and rely on highlights |
+| **Change the shaders in Phases 2, 4 and 5**, as a separate material | It is the study; ordinary materials keep their programs | Phases 0 and 1 still give us clean maps |
+| ~~Reflect a workshop~~ **Reflect only light** (decided 2026‑12‑25) | Will: "no actual lamp or workshop to show. just lamp(s)' lighting in the abstract / pure light only" | |
+| **Build Phase 3 as ideas A to D on one sheet**, and leave E for later | A to D need no engine change and work as a screensaver | Any of the five alone, or E as well |
 | **Start with GL on cast1**; Metal and the web only if runtime wins | It answers the question soonest | Every phase costs more |
 | **Hold the 30 fps floor** for all three launches | Our usual floor, and the painted set manages it | Accept a lower rate for this clock |
 
@@ -140,7 +215,7 @@ This also answers two items on the [curves and shaders list](../../TODO.md): Bli
 
 ## Out of scope
 
-Shadows from the rings on the base; bloom around the highlights; point lights; changing the clock's shapes.
+Bloom around the highlights; changing the clock's shapes; bringing the engine's lighting level with other engines, which gets its own plan after the survey. Point lights and shadows from the rings were out of scope and are now candidates for Phase 3.
 
 ## Verification
 
@@ -193,6 +268,7 @@ Shadows from the rings on the base; bloom around the highlights; point lights; c
 
 6. cast1, a 30-second moving recording of the small gears at each step: no sparkle that the painted set does not have.
 7. On the TV, moving: which one looks most like the concept picture. That is your call.
+8. Desktop engine, Phase 3: each Lighting scene, each end of every slider and each Movement at two moments gives a different picture, and a lamp turned right lights the clock's right side.
 
 ### Checklist
 
@@ -207,4 +283,4 @@ Shadows from the rings on the base; bloom around the highlights; point lights; c
 - [ ] **Commits.**
 - [ ] **Cleanup.**
 
-**Not verified:** the relief in the engine (nothing draws it until Phase 3; its up and down direction is checked then); the flat clock at Night on the TV; the pictures under "What each step should look like" are still a sketch, with its own stand-in maps.
+**Not verified:** the relief in the engine (nothing draws it until Phase 4; its up and down direction is checked then); the flat clock at Night on the TV; the pictures under "What each step should look like" are still a sketch, with its own stand-in maps.
