@@ -62,3 +62,5 @@ To compare this tree's clock with the untextured and code-painted ones on a devi
 ## Measured
 
 On cast1 the clock ran at 18.4 to 18.9 fps before the sky and 17.9 to 18.3 fps with the sky and the connected rings (2026‑12‑24). The painted version that ships runs at 41 to 43 fps over a full camera lap, 30 in the close-up (2026‑12‑25, [the lighting study](../../docs/plans/2026-12-25-tourbillon-runtime-lighting.md#results-of-phases-0-and-1)).
+
+With a Blinn-Phong, GGX or Brushed highlight on every part it holds 30 fps throughout. Cel (18 to 20 in the close-up) and Watercolor (9) do not reach our floor ([Phase 2](../../docs/plans/2026-12-25-tourbillon-runtime-lighting.md#what-it-costs-on-cast1)).

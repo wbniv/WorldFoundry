@@ -1,6 +1,6 @@
 # Runtime lighting study on the Triple-axis Tourbillon
 
-**Status:** Phases 0 and 1 done 2026‑12‑25 ([results](#results-of-phases-0-and-1)); the clock that ships is unchanged. Phase 2 approved and under way. Phase 3, control of the lighting, was added on 2026‑12‑25 and its options are [below](#phase-3-control-of-the-lighting); the later phases moved up by one. · **Asked:** "ship the codex version until we've developed a real runtime replacement"
+**Status:** Phases 0 and 1 done 2026‑12‑25 ([results](#results-of-phases-0-and-1)); the clock that ships is unchanged. Phase 2 done 2026‑12‑25 ([results](#results-of-phase-2)): highlights are in the engine and in the clock's settings, all off by default. Phase 3, control of the lighting, was added on 2026‑12‑25 and its options are [below](#phase-3-control-of-the-lighting); the later phases moved up by one. · **Asked:** "ship the codex version until we've developed a real runtime replacement"
 
 ## Context
 
@@ -40,7 +40,8 @@ flowchart LR
     P["metal.py<br/>flat colour + relief"] --> G["generate.py<br/>METL on the metal parts"]
     G --> T["Textile<br/>colour and relief pages"]
     G --> M["Level meshes<br/>shader, gloss, grain"]
-    S["Level settings<br/>Metal, Highlights, Lighting,<br/>Relief, Reflections"] --> D["Director<br/>writes mailboxes"]
+    S["Level settings"] -->|"Metal, Highlights: read by<br/>the engine, by name"| E
+    S -->|"Lighting"| D["Director<br/>writes mailboxes"]
     T --> E["METL shader"]
     M --> E
     D --> E
@@ -55,7 +56,7 @@ flowchart LR
 |---|---|---|---|
 | **0 · Baseline** | Fixed test view and lap of the shipped clock on cast1, with GPU and CPU cost. Check whether relief stored at five bits a channel shows steps. | No | Numbers and captures recorded |
 | **1 · Flat maps** | `metal.py` paints a third set with colour, grain and cut-outs only, and a matching relief map. | No | No light left in the flat set: turning a tile changes nothing |
-| **2 · Highlights** | `METL` with Blinn–Phong, GGX and brushed highlights, on the three rings first, then the other metal. Also try brushed highlights **over the painted maps**, the cheap hybrid. Every reasonable option is a level setting, including which shader each group of parts uses. | **Yes** | All settings work live; other levels render the same pixels as before |
+| **2 · Highlights** | `METL` with Blinn–Phong, GGX and brushed highlights, on the three rings first, then the other metal. Also try brushed highlights **over the painted maps**, the cheap hybrid. Every reasonable option is a level setting, including which shader each group of parts uses. **Done 2026‑12‑25**, on all four groups at once. | **Yes** | All settings work live; other levels render the same pixels as before |
 | **3 · Lighting control** | You choose, place, move and steer the lamps, through a [settings form with depth and opacity](#the-form-depth-and-opacity) that no longer hides the clock. [Options below](#phase-3-control-of-the-lighting). | The form's depth, opacity and not pausing; none for the lamps. New kinds of lamp come second, from the [engine lighting plan](2026-12-25-engine-lighting.md) | Each row changes the picture live, with the form open; the defaults still match the shipped clock |
 | **4 · Relief** | Bevels, screws, jewel domes and settings catch the light. Then the wheels, caps, arms, plate and dial. | **Yes** | Edges read at the clock's size on the TV without sparkling |
 | **5 · Reflections** | The lamps' own light, reflected as soft pools in the metal. Pure light: no room, window or lamp to see. | **Yes** | It adds to the look at a cost we can afford |
@@ -82,15 +83,28 @@ New live rows in the clock's Level Settings. The clock's own look defaults to wh
 
 | Row | Values | Default |
 |---|---|---|
-| Metal | Painted light, Runtime light | Painted light |
-| Highlights | Off, Blinn–Phong, GGX, Brushed | Off |
-| Phase 2's other choices: shader per group of parts, maps, strength, sharpness, stretch, metal colour | Being worked out in Phase 2 | What ships |
+| **Metal** | Painted light, Painted in code, Runtime light | Painted light |
+| **Rings**, **Wheels**, **Base and arms**, **Dial**: one row each | Plain, Phong, Cel, Watercolor, Blinn‑Phong, GGX, Brushed | Plain |
+| **Highlight strength** | 0 to 200% | 100% |
+| **Highlight size** | 5 to 100: polished to satin | 35 |
+| **Brushed stretch** | 0 to 100 | 70 |
+| **Grain** | As made, Crossways | As made |
+| **Metal colour** | 0 to 100: a white highlight, or one in the metal's colour | 70 |
+| **Steady small parts** | Off, On | On |
+| **Cel bands** | 2 to 8 | 3 |
+| **Watercolor wash** | 0 to 100% | 100% |
 | Lighting, Turn, Raise, Brightness, Warmth, Room light, Movement | [Phase 3](#phase-3-control-of-the-lighting) | What ships |
 | Form depth, Form opacity | [Phase 3](#the-form-depth-and-opacity) | About 50% and 70% |
 | Relief | 0 to 100% | 0% |
 | Reflections | 0 to 100% | 0% |
 
 After Phase 6 only the rows worth keeping stay.
+
+The rows from Metal to Watercolor wash are Phase 2's, on two sheets of the form, and work now. Each row's help line says which shader it needs.
+
+[![The Metal and Highlights sheets](2026-12-25-tourbillon-runtime-lighting/settings-sheet.png)](2026-12-25-tourbillon-runtime-lighting/settings-sheet.html)
+
+**Left out of Phase 2, and why:** Impasto refuses cut‑out pictures and needs a relief picture for each part, so it waits for Phase 4 with Relief; Reflections wait for Phase 5; everything about the lamps is Phase 3.
 
 ### Details that could go wrong
 
@@ -236,7 +250,72 @@ The Room light slider rules out the engine's present point lights: their light g
 
 **Found on the way.** The clock's build did not notice an edited Codex picture, and used the code-painted set without a word when one was missing. It now tracks all fourteen and stops if one is gone.
 
-To repeat: `TOURBILLON_MAPS=flat bash wflevels/triple_axis_tourbillon/build.sh` builds the flat clock, `scripts/tourbillon-lighting-probe.sh` makes the pack, and [`laps.py`](2026-12-25-tourbillon-runtime-lighting/laps.py) makes the tables.
+To repeat: `TOURBILLON_SETTINGS='Metal=Runtime light' bash wflevels/triple_axis_tourbillon/build.sh` builds the flat clock (Phase 2 replaced the `TOURBILLON_MAPS` switch with the Metal row), `scripts/tourbillon-lighting-probe.sh` makes the pack, and [`laps.py`](2026-12-25-tourbillon-runtime-lighting/laps.py) makes the tables.
+
+## Results of Phase 2
+
+**Highlights work, they run on cast1, and nothing that ships has changed.** The clock has 13 new live rows on two sheets, **Metal** and **Highlights**. All start at today's look.
+
+![Every choice on all four groups, under the test light](2026-12-25-tourbillon-runtime-lighting/phase2-choices.png)
+
+**Every picture marked "test light" uses a sun the clock does not have:** from the upper left, with the room light lowered to 30%. It exists only for judging the shader, through `TOURBILLON_TEST_LIGHT=aimed`.
+
+### What we learned
+
+- **The clock's own light hides almost everything.** By Day the room light is already at 100%, so lit metal is at or near white and a highlight has nowhere to go. The two right‑hand pictures below have Brushed on everything. Phase 3 has to come before anyone can judge these highlights on the shipped clock.
+
+  ![The clock's own light, without and with highlights](2026-12-25-tourbillon-runtime-lighting/phase2-own-light.png)
+
+- **A flat ring needs Brushed.** Over one full turn in 60 steps, under the test light, GGX lit the outer ring in only 18 steps, in short bursts. Brushed lit it in 44, and in 39 of those as a wedge covering part of the ring, sliding round as it turned. That is what the plan expected, except that the camera's perspective keeps GGX from ever lighting the whole ring at once: 79% was the most.
+
+- **Brushed light stays toward the lamp; painted light goes round with the ring.**
+
+  ![The outer ring at eight angles, painted, GGX and Brushed](2026-12-25-tourbillon-runtime-lighting/phase2-eight-angles.png)
+
+- **The best looking version is the hybrid:** the painted pictures with Brushed over them. It keeps the painted edges, screws and settings and adds light that moves properly. Runtime light alone still looks plain without relief, which is Phase 4.
+
+  ![The hybrid on the TV, under the test light](2026-12-25-tourbillon-runtime-lighting/phase2-tv.png)
+
+### What it costs on cast1
+
+Three launches of each, taking turns, the installed pack checked by hash each time. The close‑up is 20 to 40 seconds.
+
+| Version | Mean fps | 0–10 s | 10–20 s | **20–30 s** | **30–40 s** | 40–50 s | 50–60 s | CPU ms |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| As it ships | 42.2 | 51 | 49 | **31** | **30** | 46 | 49 | 9.15 |
+| Hybrid: painted light, Brushed on everything | 30.2 | 30 | 30 | **30** | **30** | 31 | 30 | 10.77 |
+| Hybrid with Blinn‑Phong instead | 30.3 | 30 | 30 | **30** | **30** | 31 | 30 | 10.70 |
+| Runtime light, Brushed on the rings only | 38.0 | 43 | 39 | **30** | **30** | 42 | 43 | 10.04 |
+| Runtime light, Brushed on everything | 30.3 | 30 | 30 | **30** | **30** | 31 | 31 | 10.96 |
+| Runtime light, GGX on everything | 30.0 | 30 | 30 | **30** | **30** | 30 | 30 | 10.97 |
+| Hybrid, aimed test light | 30.2 | 30 | 30 | **30** | **30** | 30 | 31 | 10.76 |
+| Hybrid, two test lamps | 30.0 | 30 | 30 | **30** | **30** | 30 | 30 | 10.77 |
+| Painted light, Cel on everything | 25.1 | 30 | 26 | **18** | **20** | 27 | 30 | 10.68 |
+| Painted light, Watercolor on everything | 13.2 | 15 | 14 | **9** | **9** | 15 | 16 | 11.91 |
+| Runtime light, a different shader on each group, Cel and Watercolor among them | 17.5 | 20 | 18 | **15** | **15** | 18 | 20 | 12.34 |
+
+- **All three highlights hold the 30 fps floor,** in the close‑up too, and a second lamp does not break it. Outside the close‑up the clock drops from about 50 fps to 30.
+- **How much room is left is not known.** The TV shows each frame for whole screen refreshes, so 30.0 can mean "just fits" or "fits easily". Relief in Phase 4 has to be measured afresh.
+- **Cel and Watercolor miss the floor.** They are the engine's existing painting styles, not part of the new shader. From the code, using one on any part puts its extra work into every other shader too, the sky's included, which would explain the last row; I did not measure that by itself. They stay in the form for comparison.
+- **Memory:** the clock's level file grows from 6.4 to 9.7 MB, because it now carries all three sets of pictures. Dropping the losers in Phase 6 gives that back.
+
+**The first version was too slow** and was rewritten. It worked out the metal's grain at every pixel and ran the hybrid at 21.7 fps, 15 in the close‑up. The grain now comes with the model, one direction for each corner, and most of the sum is done there too. The two versions look the same except on about 1,500 to 2,900 of 921,600 pixels.
+
+### Choices I made
+
+- **All three sets of pictures are in one texture,** and the Metal row moves the lookup from one to another. The shipped set stays exactly where it was, which is what keeps the default picture identical. I rejected three copies of every part, switched on and off: three times the parts to keep in step, and no way to mix shaders freely.
+- **The engine reads the rows itself,** so they change the picture as soon as the form closes, with no script involved.
+- **Apple Metal does not have the shader yet.** It draws the ordinary surface instead and says so once in its log. The web build shares the GL shader but has not been run.
+
+### To repeat
+
+The scripts behind steps 2 to 6 are in [`phase2-checks`](2026-12-25-tourbillon-runtime-lighting/phase2-checks/shots.py). Copy them to `build-docker/`; they expect the engine from before this phase in `build-docker/before/`, and `variants.sh` builds the level under the test lights.
+
+### Found on the way
+
+- **A help line longer than about 88 letters runs into the text beside it** in the form. That is how the form already behaves, "Night sky" included; I kept the new lines short.
+- **Steady small parts does not measurably calm anything in this view.** It changes the picture, but the count of one‑frame flashes is the same with it on or off (step 6).
+- **Phong on the base and arms does nothing you could see** under the clock's own light: one level of 255.
 
 ## Decisions for you
 
@@ -279,6 +358,69 @@ Bloom around the highlights; changing the clock's shapes; bringing the engine's 
 
     **PASS** for Phase 1. That every setting reaches the shader is checked in Phase 2: there are no new settings yet.
 
+    2026‑12‑25, after Phase 2, the same command with the two test files that cover the new rows, then the shader compile test and the engine check that each row changes the picture:
+
+    ```console
+    $ scripts/in-linux-container.sh python3 -m pytest tests/test_tourbillon_textures.py tests/test_tourbillon_metal.py tests/test_tourbillon_joints.py tests/test_tourbillon_sky.py tests/test_triple_axis_tourbillon.py tests/test_material_shaders.py tests/test_metal_settings.py tests/test_level_schema_inputs.py
+    tests/test_tourbillon_textures.py ......                                 [  8%]
+    tests/test_tourbillon_metal.py ......                                    [ 17%]
+    tests/test_tourbillon_joints.py ...............                          [ 39%]
+    tests/test_tourbillon_sky.py ............                                [ 57%]
+    tests/test_triple_axis_tourbillon.py ...                                 [ 61%]
+    tests/test_material_shaders.py .................s                        [ 88%]
+    tests/test_metal_settings.py .....                                       [ 95%]
+    tests/test_level_schema_inputs.py ...                                    [100%]
+
+    =================== 67 passed, 1 skipped in 71.86s (0:01:11) ===================
+    exit 0
+    ```
+
+    ```console
+    $ scripts/in-linux-container.sh xvfb-run -a python3 -m pytest -q tests/test_style_shader_compile.py
+    2 passed in 39.29s
+    ```
+
+    ```console
+    $ scripts/in-linux-container.sh xvfb-run -a python3 wflevels/triple_axis_tourbillon/settings_pc.py
+    metal-1 against day: 108758 pixels change, by up to 241
+    metal-2 against day: 108530 pixels change, by up to 241
+    group0-1 against day: 1377 pixels change, by up to 48
+    group0-2 against day: 3531 pixels change, by up to 63
+    group0-3 against day: 23546 pixels change, by up to 102
+    group0-4 against day: 2802 pixels change, by up to 213
+    group0-5 against day: 3581 pixels change, by up to 206
+    group0-6 against day: 3594 pixels change, by up to 206
+    group1-1 against day: 801 pixels change, by up to 44
+    group1-2 against day: 1046 pixels change, by up to 68
+    group1-3 against day: 2876 pixels change, by up to 78
+    group1-4 against day: 868 pixels change, by up to 58
+    group1-5 against day: 885 pixels change, by up to 49
+    group1-6 against day: 886 pixels change, by up to 68
+    group2-1 against day: 246 pixels change, by up to 1
+    group2-2 against day: 1007 pixels change, by up to 29
+    group2-3 against day: 70671 pixels change, by up to 88
+    group2-4 against day: 1130 pixels change, by up to 123
+    group2-5 against day: 1396 pixels change, by up to 122
+    group2-6 against day: 1468 pixels change, by up to 143
+    group3-1 against day: 345 pixels change, by up to 13
+    group3-2 against day: 368 pixels change, by up to 42
+    group3-3 against day: 15797 pixels change, by up to 86
+    group3-4 against day: 337 pixels change, by up to 105
+    group3-5 against day: 344 pixels change, by up to 105
+    group3-6 against day: 347 pixels change, by up to 105
+    highlight-strength against ggx: 4447 pixels change, by up to 76
+    highlight-size against ggx: 5376 pixels change, by up to 80
+    metal-colour against ggx: 3680 pixels change, by up to 136
+    steady-small-parts against ggx: 4908 pixels change, by up to 114
+    brushed-stretch against brushed: 4100 pixels change, by up to 72
+    grain against brushed: 4653 pixels change, by up to 78
+    cel-bands against cel: 2617 pixels change, by up to 51
+    watercolor-wash against wash: 112869 pixels change, by up to 85
+    PASS: all 34 change the picture
+    ```
+
+    **PASS.** Two rows can do very little under the clock's own light: Phong on the base and arms changes 246 pixels by one level, and Phong on the dial 345 pixels by up to 13.
+
 2. Desktop engine, new settings at their defaults: captures match the shipped clock pixel for pixel, by Day and at Night.
 
     2026‑12‑25, after Phase 1: not run yet, as nothing new is in the engine. The default build is byte for byte the clock that ships:
@@ -288,8 +430,69 @@ Bloom around the highlights; changing the clock's shapes; bringing the engine's 
     identical
     ```
 
+    2026‑12‑25, after Phase 2. `old` is the engine and level from before this phase, `rep` the same again, `new` this phase's engine and level:
+
+    ```console
+    $ scripts/in-linux-container.sh python3 build-docker/s1.py
+    old-1008000-day vs new-1008000-day: 0 of 921600 pixels differ, max 0
+    old-1008000-night vs new-1008000-night: 0 of 921600 pixels differ, max 0
+    old-1009000-day vs new-1009000-day: 0 of 921600 pixels differ, max 0
+    old-1009000-night vs new-1009000-night: 0 of 921600 pixels differ, max 0
+    old-1010000-day vs new-1010000-day: 0 of 921600 pixels differ, max 0
+    old-1010000-night vs new-1010000-night: 0 of 921600 pixels differ, max 0
+    old-1011000-day vs new-1011000-day: 0 of 921600 pixels differ, max 0
+    old-1011000-night vs new-1011000-night: 0 of 921600 pixels differ, max 0
+    old-local vs new-local: 0 of 921600 pixels differ, max 0
+    ```
+
+    **PASS.** The Debug engine, with its asserts and memory checks on, also draws the default, GGX, Brushed and a mix without a complaint.
+
 3. Desktop engine, three other levels (Baseline, Færy Garden, Midnight Painters): captures match the build before `METL` pixel for pixel.
+
+    2026‑12‑25, after Phase 2. Both engines are stopped at the same level time and photographed; the small on‑screen frame‑rate counter is left out, because it differs between two runs of the old engine too:
+
+    ```console
+    $ scripts/in-linux-container.sh python3 build-docker/s6.py; python3 build-docker/s6c.py
+    baseline at 4 s: old engine vs METL engine: 0 of 920118 pixels differ outside the frame-rate counter (398 inside its 57x26 box)
+    baseline at 10 s: old engine vs METL engine: 0 of 920118 pixels differ outside the frame-rate counter (381 inside its 57x26 box)
+    faery_garden at 4 s: old engine vs METL engine: 0 of 920118 pixels differ outside the frame-rate counter (178 inside its 57x26 box)
+    faery_garden at 10 s: old engine vs METL engine: 0 of 920118 pixels differ outside the frame-rate counter (409 inside its 57x26 box)
+    midnight_painters at 4 s: old engine vs METL engine: 0 of 920118 pixels differ outside the frame-rate counter (379 inside its 57x26 box)
+    midnight_painters at 10 s: old engine vs METL engine: 0 of 920118 pixels differ outside the frame-rate counter (247 inside its 57x26 box)
+    ```
+
+    **PASS.**
+
 4. Desktop engine, one ring stopped at eight angles: the highlight stays toward the sun with Runtime light, and turns with the ring with Painted light.
+
+    2026‑12‑25, after Phase 2, under a **test light only** (from the upper left, room light lowered). The outer ring, Brushed: where its brightest place is on the screen, and which part of the ring that is.
+
+    ```console
+    $ python3 build-docker/where.py aimed 60; python3 build-docker/stay.py
+    ring turned | faces camera | brushed: mean light added, brightest at (clock position on screen / place on the ring)   | GGX, Blinn-Phong: least..most 
+       0 deg | 0.99 |  10.7, 11.0 o'clock / 118 deg,  65.4 | 0.0..5.3, 0.0..4.3
+      45 deg | 0.58 |   0.1,  5.3 o'clock / 284 deg,   3.3 | -2.4..3.1, -2.4..0.3
+      90 deg | 0.17 |  16.1,  8.1 o'clock / 106 deg,  51.5 | 0.0..51.1, -1.4..46.0
+     135 deg | 0.81 |  22.2,  7.7 o'clock / 132 deg,  69.7 | 0.0..17.0, -0.4..18.9
+     180 deg | 0.99 |  10.8, 11.0 o'clock / 242 deg,  65.6 | 0.0..5.2, 0.0..4.3
+     225 deg | 0.58 |  -0.0,  6.9 o'clock / 108 deg,   4.6 | -2.4..4.6, -2.4..4.0
+     270 deg | 0.17 |  17.9,  9.5 o'clock / 126 deg,  57.7 | 0.0..57.7, -1.4..56.0
+     315 deg | 0.81 |  23.2,  7.6 o'clock / 230 deg,  69.4 | 0.0..17.1, -0.4..19.4
+
+    0 and 45 deg, same face: same place on the ring painted 0.25, brushed 0.11
+    315 and 0 deg, same face: same place on the ring painted 0.53, brushed -0.41
+    135 and 180 deg, same face: same place on the ring painted 0.46, brushed -0.39
+    180 and 225 deg, same face: same place on the ring painted 0.40, brushed -0.03
+    45 deg: 251 pixels brighten only with the second lamp, mean RGB added [31.  5.  3.], mean x 644; first lamp only: 3082, mean x 636
+    90 deg: 1037 pixels brighten only with the second lamp, mean RGB added [49.  7.  4.], mean x 641; first lamp only: 2908, mean x 621
+    135 deg: 511 pixels brighten only with the second lamp, mean RGB added [36.  5.  2.], mean x 574; first lamp only: 6469, mean x 623
+    315 deg: 801 pixels brighten only with the second lamp, mean RGB added [40.  6.  3.], mean x 614; first lamp only: 13200, mean x 638
+    ```
+
+    **PASS** under the test light. Half a turn apart (0° and 180°, 135° and 315°) the brightest place is at the same clock position on the screen and on a different part of the ring. At 90° and 270° the ring is nearly edge on and the two differ by about an hour; at 45° and 225° it faces away from the lamp and adds almost nothing. Between neighbouring angles, the painted glints keep their place on the ring (0.25 to 0.53) and the brushed ones do not (−0.41 to 0.11).
+
+    **Under the clock's own light this can hardly be seen:** Brushed adds 0 to 0.9 of 255 on average round the ring, and 16.5 at its brightest place, when the ring is nearly edge on.
+
 5. cast1, each step: three launches with the install checked by hash, fps and GPU cost recorded beside the painted set in the same pack. At least 30 fps in all three.
 
     2026‑12‑25, Phases 0 and 1:
@@ -308,7 +511,93 @@ Bloom around the highlights; changing the clock's shapes; bringing the engine's 
 
     **PASS** for the baseline and the flat clock: at least 41 fps over the lap, and no 5 seconds under 30.
 
+    2026‑12‑25, Phase 2, all in packs from one engine build. The frame rates by leg are in [Results of Phase 2](#what-it-costs-on-cast1). The graphics chip's own time cannot be read on cast1, as Phase 0 found.
+
+    | Version | Job | Pack | Presented fps | Median frame ms | Slowest 5 s, engine fps | CPU ms a frame | Triangles |
+    |---|---|---|---:|---:|---:|---:|---:|
+    | shipped (metl_shipped) | J‑5d1483d2931f | 8ca69403 | 42.2 | 16.7 | 29.9 | 9.41 | 9504 |
+    | shipped (metl_shipped) | J‑3e9ed31a6d55 | 8ca69403 | 42.4 | 16.7 | 30.0 | 9.15 | 9504 |
+    | shipped (metl_shipped) | J‑3661274f11a6 | 8ca69403 | 42.1 | 16.7 | 30.0 | 9.11 | 9504 |
+    | hybrid (metl_hybrid) | J‑095c6203f5bd | 8ca69403 | 30.0 | 33.4 | 29.9 | 10.72 | 9504 |
+    | hybrid (metl_hybrid) | J‑42da2b8c1536 | 8ca69403 | 30.5 | 33.4 | 29.9 | 10.85 | 9504 |
+    | hybrid (metl_hybrid) | J‑0f5b6f0af2a9 | 8ca69403 | 30.0 | 33.4 | 29.9 | 10.77 | 9504 |
+    | rings (metl_rings) | J‑040b7a09b3c7 | 8ca69403 | 37.9 | 33.4 | 30.0 | 10.50 | 9504 |
+    | rings (metl_rings) | J‑57adb3371431 | 8ca69403 | 38.0 | 33.4 | 30.0 | 10.04 | 9504 |
+    | rings (metl_rings) | J‑1c08a1a2ac93 | 8ca69403 | 38.0 | 33.4 | 30.0 | 9.99 | 9504 |
+    | brushed (metl_brushed) | J‑7e69b5ef38b8 | 8ca69403 | 30.5 | 33.4 | 29.9 | 11.06 | 9504 |
+    | brushed (metl_brushed) | J‑e0c36952cfd2 | 8ca69403 | 30.2 | 33.4 | 29.9 | 10.87 | 9504 |
+    | brushed (metl_brushed) | J‑66026bd49997 | 8ca69403 | 30.2 | 33.4 | 29.9 | 10.96 | 9504 |
+    | ggx (metl_ggx) | J‑09972ee47ba7 | 8ca69403 | 30.0 | 33.4 | 29.9 | 11.04 | 9504 |
+    | ggx (metl_ggx) | J‑491c031c8226 | 8ca69403 | 30.1 | 33.4 | 29.9 | 10.97 | 9504 |
+    | ggx (metl_ggx) | J‑d47376a9f1db | 8ca69403 | 30.0 | 33.4 | 29.9 | 10.94 | 9504 |
+    | mixed (metl_mixed) | J‑3d8c7abf6561 | 8ca69403 | 17.4 | 50.1 | 14.0 | 12.82 | 9504 |
+    | mixed (metl_mixed) | J‑8303970fdf65 | 8ca69403 | 17.6 | 50.1 | 14.2 | 12.31 | 9504 |
+    | mixed (metl_mixed) | J‑dee4b744eb7d | 8ca69403 | 17.6 | 50.1 | 14.4 | 12.34 | 9504 |
+    | cel (metl_cel) | J‑55c374e7b9e4 | dd65caad | 25.1 | 33.4 | 16.3 | 11.04 | 9504 |
+    | wash (metl_wash) | J‑35793dbc05ca | dd65caad | 13.2 | 66.7 | 8.2 | 12.19 | 9504 |
+    | bphybrid (metl_bphybrid) | J‑e825724f60fb | dd65caad | 30.3 | 33.4 | 29.9 | 10.82 | 9504 |
+    | bphybrid (metl_bphybrid) | J‑dfd4591e0cda | dd65caad | 30.5 | 33.4 | 30.0 | 10.70 | 9504 |
+    | wash (metl_wash) | J‑390f38bc8cd4 | dd65caad | 13.1 | 66.7 | 8.1 | 11.85 | 9504 |
+    | cel (metl_cel) | J‑65d43a26e29b | dd65caad | 25.2 | 33.4 | 17.4 | 10.68 | 9504 |
+    | cel (metl_cel) | J‑5ba89eae42dd | dd65caad | 25.1 | 33.4 | 16.1 | 10.57 | 9504 |
+    | wash (metl_wash) | J‑90bd9c99d93b | dd65caad | 13.2 | 66.7 | 8.5 | 11.91 | 9504 |
+    | bphybrid (metl_bphybrid) | J‑9552c62e5b1c | dd65caad | 30.3 | 33.4 | 30.0 | 10.69 | 9504 |
+    | twolamps (metl_twolamps) | J‑e45cbc44c234 | 63043a02 | 30.0 | 33.4 | 29.9 | 10.77 | 9504 |
+    | aimed (metl_aimed) | J‑e7dd153caf04 | 63043a02 | 30.3 | 33.4 | 29.9 | 10.76 | 9504 |
+    | aimed (metl_aimed) | J‑713e8056cedd | 63043a02 | 30.1 | 33.4 | 29.9 | 10.76 | 9504 |
+    | twolamps (metl_twolamps) | J‑2cc2ecb64f29 | 63043a02 | 30.0 | 33.4 | 29.9 | 10.75 | 9504 |
+    | twolamps (metl_twolamps) | J‑1184e4d50d5f | 63043a02 | 30.0 | 33.4 | 29.9 | 10.78 | 9504 |
+    | aimed (metl_aimed) | J‑fddccd7b62bb | 63043a02 | 30.2 | 33.4 | 29.9 | 10.64 | 9504 |
+
+    **PASS** for the clock as it ships and for every version with Blinn‑Phong, GGX or Brushed, one lamp or two: 30 fps or more over the lap and in the close‑up, in all three launches. A few 5‑second windows read 29.9, the same as the clock that ships.
+
+    **FAIL** for Cel (16 to 17 fps in its slowest 5 seconds), Watercolor (8 to 9) and the mix that uses both (14).
+
+    The first version of the shader, before the rewrite. The clock as it ships was fine; every version with highlights **failed**:
+
+    | Version | Job | Pack | Presented fps | Median frame ms | Slowest 5 s, engine fps | CPU ms a frame | Triangles |
+    |---|---|---|---:|---:|---:|---:|---:|
+    | shipped (metl_shipped) | J‑b02732f444a1 | 631b74f3 | 42.8 | 16.7 | 30.0 | 8.98 | 9504 |
+    | hybrid (metl_hybrid) | J‑744f7361193e | 631b74f3 | 21.6 | 50.0 | 15.0 | 10.89 | 9504 |
+    | rings (metl_rings) | J‑229f33241607 | 631b74f3 | 27.4 | 33.4 | 20.6 | 11.03 | 9504 |
+    | brushed (metl_brushed) | J‑0b3c5d465c8c | 631b74f3 | 21.7 | 50.0 | 14.9 | 11.02 | 9504 |
+    | ggx (metl_ggx) | J‑1e8a8c75dbf1 | 631b74f3 | 26.0 | 33.4 | 19.9 | 10.93 | 9504 |
+    | mixed (metl_mixed) | J‑25529fb58292 | 631b74f3 | 14.3 | 66.7 | 10.0 | 12.83 | 9504 |
+    | shipped (metl_shipped) | J‑10b9c1522024 | 631b74f3 | 43.0 | 16.7 | 30.0 | 8.89 | 9504 |
+    | hybrid (metl_hybrid) | J‑b9d8054c74af | 631b74f3 | 21.7 | 50.0 | 15.0 | 11.24 | 9504 |
+    | rings (metl_rings) | J‑c1b0a3d90bbc | 631b74f3 | 27.4 | 33.4 | 20.0 | 10.84 | 9504 |
+    | brushed (metl_brushed) | J‑3c98c7654b49 | 631b74f3 | 21.9 | 50.0 | 14.9 | 11.01 | 9504 |
+
 6. cast1, a 30-second moving recording of the small gears at each step: no sparkle that the painted set does not have.
+
+    2026‑12‑25, Phase 2. **The recording on cast1 cannot answer this.** One minute each of the shipped clock (J‑7d332d706739), the hybrid (J‑7fb98c8a5cf5), Runtime light with Brushed (J‑0d489c10d63a) and the hybrid under the test light (J‑ca404580be03): recording shares the graphics chip with the clock, and saved only about 6 frames a second.
+
+    ```console
+    $ ffprobe -count_frames … capture.mp4      # seconds, frames
+    shipped  57.18, 313
+    hybrid   57.53, 352
+    brushed  57.50, 350
+    ```
+
+    The frames show the gears drawn as expected, but not whether they flicker. So the desktop engine drew 30 frames in a row, a thirtieth of a second apart, from the same moments of the close‑up. A flash is a pixel at least 48 levels brighter, or darker, than in both the frame before and the frame after:
+
+    ```console
+    $ python3 build-docker/flash_sum.py       # unsteady: hybrid with Steady small parts off
+    light    version   | flashes a frame: whole picture | balance and its gears | gears on the base
+    own      painted   |   7071 (0.77%) |    446 (0.93%) |    339 (1.13%)
+    own      hybrid    |   6055 (0.66%) |    346 (0.72%) |    334 (1.11%)
+    own      runtime   |   1589 (0.17%) |    149 (0.31%) |     80 (0.27%)
+    own      unsteady  |   6176 (0.67%) |    370 (0.77%) |    335 (1.12%)
+    test     painted   |   5368 (0.58%) |    303 (0.63%) |    336 (1.12%)
+    test     hybrid    |   5354 (0.58%) |    302 (0.63%) |    339 (1.13%)
+    test     runtime   |   1444 (0.16%) |    138 (0.29%) |    135 (0.45%)
+    test     unsteady  |   5350 (0.58%) |    297 (0.62%) |    339 (1.13%)
+    ```
+
+    ![The small gears, painted, hybrid and runtime](2026-12-25-tourbillon-runtime-lighting/phase2-gears.png)
+
+    **PASS on the desktop:** the hybrid flashes no more than the painted set and Runtime light between a fifth and a half as much. **Not proven on cast1:** the recorder is too slow there, so whether the TV sparkles is for your eye.
+
 7. On the TV, moving: which one looks most like the concept picture. That is your call.
 8. Desktop engine, Phase 3: each Lighting scene, each end of every slider and each Movement at two moments gives a different picture, and a lamp turned right lights the clock's right side.
 9. Desktop engine, Phase 3, form open: at depth 0% and opacity 100% it matches today's form pixel for pixel; at 50% depth a ring crosses in front of it, and the focused row is never covered; the clock goes on turning, and a changed lamp shows at once.
@@ -316,15 +605,15 @@ Bloom around the highlights; changing the clock's shapes; bringing the engine's 
 
 ### Checklist
 
-- [ ] **Tests.** Phases 0 and 1: 56 passed, 1 skipped (step 1); 24 in the dependency tests, 15 in the profile reader’s.
-- [ ] **Baseline failures.**
-- [ ] **Generated files.** Phase 1 changes none that ship: the default level is byte for byte the same.
-- [ ] **Real target.** Phases 0 and 1: nine launches on cast1.
-- [ ] **Evidence.**
-- [ ] **Shared state restored.** After Phases 0 and 1: the full pack is back on cast1, checked by hash, with its clock on Random.
-- [ ] **Docs.** Phase 1: level README, the painted textures and cast1 measuring guides.
+- [ ] **Tests.** Phases 0 and 1: 56 passed, 1 skipped (step 1); 24 in the dependency tests, 15 in the profile reader’s. Phase 2: 67 passed, 1 skipped (step 1), 2 in the shader compile test, 7 in the texture packer’s, and 34 settings checked in the engine.
+- [ ] **Baseline failures.** `test_audit_level_settings.py::test_rosters_follow_the_manifests` expects 12 tanks and there are 14; it is not from this work.
+- [ ] **Generated files.** Phase 1 changes none that ship: the default level is byte for byte the same. Phase 2 rebuilt the clock’s two level files, its settings schema and the phone settings; the default picture is the same (step 2).
+- [ ] **Real target.** Phases 0 and 1: nine launches on cast1. Phase 2: 33 launches and 4 recordings of the final shader, 10 launches of the first version.
+- [ ] **Evidence.** Raw output is under steps 1 to 6; the pictures are in the results.
+- [ ] **Shared state restored.** After Phases 0 and 1: the full pack is back on cast1, checked by hash, with its clock on Random. After Phase 2 the same: job J‑c3d993a49db2, installed hash 47c5293a…, clock on Random.
+- [ ] **Docs.** Phase 1: level README, the painted textures and cast1 measuring guides. Phase 2: level README, the shader HOWTO’s Metal section.
 - [ ] **TODO.**
-- [ ] **Commits.**
+- [ ] **Commits.** Phase 2: `dc163ae41`, `195195e4b`, `fd41ddca3` on `tourbillon-lighting`.
 - [ ] **Cleanup.**
 
-**Not verified:** the relief in the engine (nothing draws it until Phase 4; its up and down direction is checked then); the flat clock at Night on the TV; the pictures under "What each step should look like" are still a sketch, with its own stand-in maps.
+**Not verified:** Phase 2 on Apple Metal and on the web; flicker on the TV itself, where the recorder is too slow (step 6); how much room is left under 30 fps; the highlights at Night on the TV; how it looks to you. The checklist stays open until the later phases are done. From Phases 0 and 1: the relief in the engine (nothing draws it until Phase 4; its up and down direction is checked then); the flat clock at Night on the TV; the pictures under "What each step should look like" are still a sketch, with its own stand-in maps.
