@@ -1,0 +1,47 @@
+<!doctype html><meta charset="utf-8"><title>Settings form with depth and opacity, sketch</title>
+<style>
+ body{margin:0;background:#070d14;color:#f1f2e4;font:16px/1.4 system-ui,sans-serif;width:1440px;height:900px;overflow:hidden}
+ #tv{position:relative;width:1440px;height:810px;overflow:hidden;background:#000}
+ #tv canvas,.layer{position:absolute;left:0;top:0} #c{display:none}
+ .layer{width:1920px;height:1080px;transform:scale(.75);transform-origin:0 0;font-size:36px;line-height:1.2} .layer>*{position:absolute;box-sizing:border-box}
+ .panel{left:180px;top:110px;width:1560px;height:820px}
+ h1{left:225px;top:140px;margin:0;font-size:46px;font-weight:600} .rail{left:225px;width:330px;height:68px;padding:12px 18px;background:#233e31;cursor:pointer} .rail.sel{background:#35563f;border-left:8px solid #efce83;padding-left:10px}
+ .row{left:600px;width:1080px;padding:13px 18px;background:#233e31;cursor:pointer} .row.on{background:#497b51;border-left:6px solid #ffdf96;padding-left:12px} .row.off{color:#9eb1a7}
+ .row .t{display:flex;justify-content:space-between} .row input{width:1000px;margin:22px 20px 0;accent-color:#efce83;height:14px}
+ .help{left:600px;top:790px;width:1090px;color:#cbd4ba;font-size:28px} .hint{left:225px;top:834px;font-size:28px;color:#ffdf96}
+ .bg{z-index:0} #front{pointer-events:none} #note{padding:12px 24px;color:#b7bfd2} #note b{color:#efeee4}
+</style>
+<div id="tv"><canvas id="c" width="1440" height="810"></canvas><canvas id="back" width="1440" height="810"></canvas>
+ <div class="layer" id="form"></div><canvas id="front" width="1440" height="810"></canvas><div class="layer" id="held" style="pointer-events:none"></div></div>
+<div id="note" class="note"><b>Sketch of the TV form at three-quarter size.</b> Arrow keys as on the remote; click Display for Form depth and Form opacity. The row you are on always stays in front, so nothing can hide what you are changing.</div>
+<script>
+/*DATA*/
+/*LAMPS*/
+const Q=new URLSearchParams(location.search), $=i=>document.getElementById(i);
+ROWS.fps={n:'Show framerate',v:['Off','On'],d:0,h:'Show the frames per second overlay at the bottom right'};
+ROWS.depth={n:'Form depth',lo:0,hi:100,d:50,u:'%',h:'How far back the form stands. Whatever is nearer passes in front of it'};
+ROWS.opacity={n:'Form opacity',lo:0,hi:100,d:70,u:'%',h:'How solid the form’s background is. The words never fade'};
+const PAGES={Lighting:['scene','turn','raise','bright','warm','room','move'],Display:['fps','depth','opacity']};
+for(const k in ROWS)S[k]=ROWS[k].d??0; S.scene=1; S.tex=1; for(const k in ROWS)if(Q.get(k))S[k]=+Q.get(k);
+let page=Q.get('page')||'Lighting', at=+(Q.get('at')||0);
+const held=k=>S.move>2&&(k==='turn'||k==='raise');
+function step(d){const k=PAGES[page][at],r=ROWS[k];if(held(k))return;S[k]=r.v?(S[k]+d+r.v.length)%r.v.length:Math.max(r.lo,Math.min(r.hi,S[k]+d*5));form();}
+function form(){const keys=PAGES[page],H=k=>ROWS[k].v?73:136; let from=0; const fits=()=>{let y=0;for(let i=from;i<=at;i++)y+=H(keys[i])+12;return y<=545;}; while(!fits())from++;
+ const a=S.opacity/100, el=(c,h,st={})=>{const e=document.createElement('div');e.className=c;e.innerHTML=h;Object.assign(e.style,st);return e;}, fade=(rgb,x=a)=>`rgb(${rgb} / ${x})`;
+ // Backgrounds must not stack, or 70% would hide nine tenths: the dark sheet surrounds the panel, and rows only tint it.
+ const tint=x=>`rgb(255 255 255 / ${x*a})`, out=[el('panel','',{background:fade('20 45 37'),boxShadow:`0 0 0 1200px ${fade('6 16 20')}`})], h=document.createElement('h1');h.textContent='Level Settings';out.push(h);
+ Object.keys(PAGES).forEach((p,i)=>{const e=el('rail'+(p===page?' sel':''),p,{top:240+i*85+'px',background:tint(p===page?.16:.07)});e.onclick=()=>{page=p;at=0;form();};out.push(e);});
+ let y=240, on=null; for(let i=from;i<keys.length;i++){const k=keys[i],r=ROWS[k];if(y+H(k)>785)break;
+  const e=el('row'+(i===at?' on':'')+(held(k)?' off':''),r.v?`${r.n}: ${r.v[S[k]]}`:`<div class="t"><span>${r.n}</span><span>${S[k]}${r.u}</span></div><input type="range" tabindex="-1" aria-label="${r.n}" min="${r.lo}" max="${r.hi}" value="${S[k]}">`,{top:y+'px',height:H(k)+'px'});
+  if(i!==at)e.style.background=tint(.07); e.onclick=()=>{const was=at===i;at=i;if(was&&r.v)step(1);else form();};
+  const inp=e.querySelector('input'); if(inp)inp.oninput=()=>{S[k]=+inp.value;at=i;form();}; if(i===at)on=e; out.push(e); y+=H(k)+12;}
+ const help=el('help',held(keys[at])?'The time aims the lamp now':ROWS[keys[at]].h); out.push(help,el('hint','Up / down: select &nbsp; Left / right: change'),el('hint','⇠ &nbsp;Apply / close',{left:'1260px',color:'#f1f2e4'}));
+ $('form').replaceChildren(...out); const copy=[on.cloneNode(true),help.cloneNode(true)]; if(S.depth>0)copy[1].style.cssText+='background:rgb(20 45 37 / .85);width:auto;padding:0 10px 0 0'; const c=copy[0].querySelector('input'); if(c)c.value=S[keys[at]]; $('held').replaceChildren(...copy);}
+addEventListener('keydown',x=>{const d={ArrowLeft:-1,ArrowRight:1}[x.key],m={ArrowUp:-1,ArrowDown:1}[x.key],n=PAGES[page].length;if(d)step(d);else if(m){at=(at+m+n)%n;form();}else return;x.preventDefault();});
+/*RINGS*/
+const NEAR=6.4, FAR=12.8, back=$('back').getContext('2d'), front=$('front').getContext('2d');
+function draw(t){const look=lampLook(t);look.bg=[.05,.055,.085];drawRings(t,look);back.drawImage(gl.canvas,0,0);front.clearRect(0,0,1440,810);
+ if(S.depth>0){look.cut=NEAR+(FAR-NEAR)*S.depth/100;drawRings(t,look);front.drawImage(gl.canvas,0,0);}}
+form();
+function start(){if(Q.get('t')){draw(+Q.get('t'));document.body.dataset.ready=1;return;}const loop=ms=>{draw(ms/1000);requestAnimationFrame(loop);};requestAnimationFrame(loop);}
+</script>

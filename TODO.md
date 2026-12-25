@@ -2,8 +2,8 @@
 
 ## Open
 
-- [wip T4] **Runtime lighting study on the Triple-axis Tourbillon** — highlights, relief and reflections worked out as the rings turn, to replace the painted-in light of the shipped Codex textures. Phases 0 and 1 done 2026-12-25 (unlit textures and relief; 42 fps on cast1, 30 in the close-up); Phase 2 (highlights, with every reasonable option, shaders included, as a level setting) approved and under way; Phase 3 (control of the lighting) has its options in the plan for Will to choose from; relief and reflections follow. Also covers Ceramic glaze and normal mapping under Later shader comparisons. See [plan](docs/plans/2026-12-25-tourbillon-runtime-lighting.md). <!-- agent:afc0e3dd8f5d731cf -->
-- [wip T4] **Engine lighting survey** — compare the lighting of Unreal, Unity, Godot and others with ours, starting from what our code really has, and rank the gaps to reach parity on low-end devices. Will: "try to achieve at least parity". An engine lighting plan follows from it. Builds on the [engine comparison](docs/investigations/2026-12-20-engine-comparison.md). <!-- agent:a1360c655a10f98be -->
+- [wip T4] **Runtime lighting study on the Triple-axis Tourbillon** — highlights, relief and reflections worked out as the rings turn, to replace the painted-in light of the shipped Codex textures. Phases 0 and 1 done 2026-12-25 (unlit textures and relief; 42 fps on cast1, 30 in the close-up); Phase 2 (highlights, with every reasonable option, shaders included, as a level setting) approved and under way; Phase 3 (control of the lighting, and a settings form with depth and opacity) is planned; relief and reflections follow. Also covers Ceramic glaze and normal mapping under Later shader comparisons. See [plan](docs/plans/2026-12-25-tourbillon-runtime-lighting.md). <!-- agent:afc0e3dd8f5d731cf -->
+- [T4] **Engine lighting: lamps for every material, ring shadows, strip lamp.** Steps 1 to 3 of nine ranked gaps; proposed, waits for Will and for the tourbillon study's Phase 2. See [plan](docs/plans/2026-12-25-engine-lighting.md).
 - [T3] **Walden Ducks at twelve ducklings on cast1** — profile Ducklings 12, Paddle on and off, and the whistle; the director takes 5 to 6 ms a frame at seven, so cut its cost if twelve falls under 30 fps. [plan](docs/plans/2026-12-23-walden-ducks-level.md#phase-5-record)
 - [ ] **Reconcile Aquarium settings IDs and generated phone assets.** The shared settings registry tests report Sea Stars “Chocolate-chip stars” at field 129 in the Android asset and 132 in the descriptor. `python3 scripts/gen-aquarium-settings-assets.py --check` also lists stale assets across tanks. Compare each exported actor and compiled descriptor against the current inherited field layout before regenerating. Verify saved choices, reset and launch on representative tanks, then require both the generator check and `pytest -q tests/test_level_settings_registry.py` to pass. Preserve authored defaults and avoid changing unrelated Clocks assets.
 
@@ -358,6 +358,7 @@
 
 ## Done
 
+- ✅ 2026-12-25 — [lighting-survey] compared our lighting with six engines on low-end devices. See [survey](docs/investigations/2026-12-25-lighting-capabilities-survey.md).
 - ✅ 2026-12-25 — [tourbillon-textures] Codex texture set ships in WF Clocks; 43.5+ fps on cast1. See [plan](docs/plans/2026-12-24-tourbillon-textures.md).
 - ✅ 2026-12-25 — [tourbillon-sky] Stars, Milky Way, shooting stars; approved, 43.5+ fps on cast1. See [plan](docs/plans/2026-12-24-tourbillon-starry-sky.md).
 - ✅ 2026-12-24 — [tourbillon-rings] Rings hang on pins and bearings; passed on cast1. See [plan](docs/plans/2026-12-24-tourbillon-ring-joints.md).
