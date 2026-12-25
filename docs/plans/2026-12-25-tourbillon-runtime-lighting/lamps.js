@@ -18,6 +18,10 @@ const ROWS={
  warm:{n:'Warmth',lo:-100,hi:100,d:0,u:'',h:'Cooler to the left and warmer to the right'},
  room:{n:'Room light',lo:0,hi:100,d:100,u:'%',h:'The even light from everywhere. Less of it makes the lamps show more'},
  move:{n:'Movement',v:MOVES,h:'What the lamps do by themselves'},
+ near:{n:'Distance',lo:35,hi:100,d:100,u:'%',h:'Bring the first lamp close. At 100% it is a sun and far away'},
+ spread:{n:'Spread',lo:10,hi:100,d:100,u:'%',h:'Narrow the first lamp to a spot. Needs a lamp that is close'},
+ strip:{n:'Lamp shape',v:['Point','Strip'],h:'A strip draws the highlight out into a long streak'},
+ shade:{n:'Ring shadows',v:['Off','On'],h:'The rings block the light from each other'},
  tex:{n:'Metal',v:['Painted light','Runtime light'],h:'From Phase 2'}};
 const clock=()=>{const q=new URLSearchParams(location.search).get('clock');if(q){const [h,m]=q.split(':');return +h+m/60;}const d=new Date();return d.getHours()+d.getMinutes()/60+d.getSeconds()/3600;};
 const DEG=Math.PI/180, aim=(b,h)=>[Math.sin(b*DEG)*Math.cos(h*DEG),-Math.cos(b*DEG)*Math.cos(h*DEG),Math.sin(h*DEG)];
@@ -28,4 +32,4 @@ function lamps(t){const s=SCENES[S.scene],w=S.warm/100,mv=S.move,now=clock();
   if(mv===4&&!i){const a=(now-6)/12*Math.PI;dir=[-Math.cos(a),-.45,Math.abs(Math.sin(a))*.9+.08];day=now>=6&&now<18?1:.45;}
   let k=p*S.bright/100*day; if(S.scene===5)k*=.9+.07*Math.sin(t*9.1)+.05*Math.sin(t*23.7);
   const tint=[1+.22*w,1-.02*Math.abs(w),1-.38*w].map(x=>Math.min(1.25,x)); return [dir||aim(b+turn,h+up),c.map((x,j)=>x*tint[j]*k)];});}
-const lampLook=t=>{const a=SCENES[S.scene].amb*S.room/100;return {bg:[.035,.04,.065],amb:[a,a,a*(S.scene?1.08:1)],lamps:lamps(t),tex:S.tex,hi:S.tex?3:0,re:0,rf:0};};
+const lampLook=t=>{const a=SCENES[S.scene].amb*S.room/100;return {bg:[.035,.04,.065],amb:[a,a,a*(S.scene?1.08:1)],lamps:lamps(t),tex:S.tex,hi:S.tex?3:0,re:0,rf:0,near:S.near<100?S.near*.12:S.strip?12:0,cone:S.near<100&&S.spread<100?Math.cos(S.spread/100*.9):0,strip:S.strip?2.6:0,shade:S.shade};};

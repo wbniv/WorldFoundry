@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-25](https://github.com/wbniv/WorldFoundry/commit/b1c2f42e2) | Add a lighting control phase to the tourbillon study, with five ideas to try |
 | [2026-12-25](https://github.com/wbniv/WorldFoundry/commit/43aca8f6a) | Close the tourbillon textures and starry sky: shipped, 43.5 to 50.1 fps on cast1 |
 | [2026-12-25](https://github.com/wbniv/WorldFoundry/commit/c0b573b86) | Plan the tourbillon runtime lighting study |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/312e382be) | Classify seasonal wildlife as a level feature |
@@ -212,6 +213,11 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+b1c2f42e2	author	Will Norris
+b1c2f42e2	added	1
+b1c2f42e2	deleted	1
+b1c2f42e2	files	1
+b1c2f42e2	body	The clock's reflections become pure light, with no room to see, and the later phases move up by one.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqMvEdss8qsJZt9F1Uc
 43aca8f6a	author	Will Norris
 43aca8f6a	added	2
 43aca8f6a	deleted	2

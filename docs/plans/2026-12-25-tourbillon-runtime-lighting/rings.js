@@ -6,8 +6,17 @@ layout(location=0) in vec3 p; layout(location=1) in vec3 n; layout(location=2) i
 uniform mat3 R; uniform mat4 VP; out vec3 P,N,T; out vec2 U;
 void main(){P=R*p;N=R*n;T=R*t;U=uv;gl_Position=VP*vec4(P,1.);}`;
 const FS=`#version 300 es
-precision highp float; in vec3 P,N,T; in vec2 U; out vec4 o;
+precision highp float; const float HALFW=${HALF.toFixed(4)}; in vec3 P,N,T; in vec2 U; out vec4 o;
 uniform sampler2D baked,flat_,mat_; uniform float cut; uniform vec3 fwd,eye,amb,lampD[3],lampC[3]; uniform float tex,hi,re,rf,steel;
+// The engine lighting plan's lamps, for lamp 0 only: near = its distance (0 = a sun), cone = cosine of its half angle, strip = half its length.
+uniform float near,cone,strip,shade,rad[3]; uniform mat3 RI[3];
+vec3 toLamp(int i,float s,out float fall){ fall=1.; if(i>0||near<=0.) return lampD[i];
+  vec3 at=lampD[0]*near+normalize(cross(lampD[0],vec3(0,.2,1)))*s, l=at-P; float d2=dot(l,l);
+  fall=min(2.2,.72*near*near/d2); if(cone>0.) fall*=smoothstep(cone,mix(cone,1.,.35),dot(normalize(-l),-normalize(at))); return normalize(l); }
+// Does a ring stand between this point and the lamp? Each is a flat washer, so one plane crossing per ring decides.
+float clear(vec3 l){ float open=1.; for(int j=0;j<3;j++){ vec3 a=P*RI[j], d=l*RI[j]; if(abs(d.z)<1e-3) continue;
+  float s=-a.z/d.z; if(s<.12||(near>0.&&s>near)) continue; float r=length(a.xy+d.xy*s), soft=.02+.02*s;
+  open*=1.-smoothstep(HALFW+soft,HALFW-soft,abs(r-rad[j])); } return open; }
 // Pure light, no room: each lamp is a soft pool where it stands, over a faint all-round glow.
 vec3 glow(vec3 d,float r){
   vec3 c=amb*mix(.10,.34,smoothstep(-.7,.9,d.z));
@@ -22,17 +31,19 @@ void main(){
     float dx=texture(mat_,U+vec2(s.x,0)).r-texture(mat_,U-vec2(s.x,0)).r, dy=texture(mat_,U+vec2(0,s.y)).r-texture(mat_,U-vec2(0,s.y)).r;
     float side=dot(bi,normalize(P-n*dot(P,n)))>0.?1.:-1.;
     n=normalize(n-re*3.6*(t*dx*.9+bi*side*dy)); }
-  vec3 lit=amb; for(int i=0;i<3;i++) lit+=lampC[i]*max(0.,dot(n,lampD[i]));
+  vec3 L[3],C[3]; for(int i=0;i<3;i++){ float fall; L[i]=toLamp(i,0.,fall); C[i]=lampC[i]*fall; if(shade>.5&&dot(lampC[i],vec3(1))>0.) C[i]*=clear(L[i]); }
+  vec3 lit=amb; for(int i=0;i<3;i++) lit+=C[i]*max(0.,dot(n,L[i]));
   vec3 c=a*lit; float ruby=m.g;
   vec3 spec=mix(mix(vec3(1.,.80,.48),vec3(.92,.94,.97),steel),vec3(1.,.7,.75),ruby);
   if(hi>.5) for(int i=0;i<3;i++){
-    if(dot(n,lampD[i])<=0.) continue;
-    vec3 h=normalize(lampD[i]+v); float nh=max(0.,dot(n,h)), k=0.;
+    if(dot(n,L[i])<=0.) continue; float best=0.;
+    for(int q=(i==0&&strip>0.?-6:0);q<=(i==0&&strip>0.?6:0);q++){ float fall,k=0.;   // a strip: the brightest of thirteen places along it
+    vec3 h=normalize(toLamp(i,strip*float(q)/6.,fall)+v); float nh=max(0.,dot(n,h));
     if(hi<1.5) k=.62*pow(nh,ruby>.5?120.:24.);
     else if(hi<2.5||ruby>.5){ float al=ruby>.5?.12:.36, a2=al*al, q=nh*nh*(a2-1.)+1.; k=.62*a2*a2/(q*q); }
     else { float th=dot(t,h), across=dot(bi,h);   // grooves run round the ring
       k=exp(-(across*across/.32+th*th/.012)/max(.05,nh*nh)); k*=.75+.5*fract(sin(floor(U.y*64.)*12.9898)*43758.5); }
-    c+=spec*lampC[i]*k; }
+    best=max(best,k); } c+=spec*C[i]*best; }
   if(tex>.5&&rf>0.){ float fr=mix(.55,1.,pow(1.-max(0.,dot(n,v)),5.));
     c=mix(c,c*.55+glow(reflect(-v,n),ruby>.5?.1:.45)*spec*fr*1.2,rf*(ruby>.5?.35:.8)); }
   o=vec4(min(c,vec3(1.)),1.);}`;
@@ -59,6 +70,7 @@ const VP=[];for(let c=0;c<4;c++)for(let r=0;r<4;r++){let s=0;for(let j=0;j<4;j++
 function drawRings(t,look){gl.viewport(0,0,gl.canvas.width,gl.canvas.height);gl.clearColor(...(look.cut?[0,0,0,0]:[...look.bg,1]));gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);
  gl.uniformMatrix4fv(u('VP'),false,VP);gl.uniform3fv(u('eye'),eye);gl.uniform3fv(u('fwd'),f);gl.uniform1f(u('cut'),look.cut||0);gl.uniform3fv(u('amb'),look.amb);
  const D=[],C=[];for(let i=0;i<3;i++){const l=look.lamps[i]||[[0,0,1],[0,0,0]];D.push(...nz(l[0]));C.push(...l[1]);}
- gl.uniform3fv(u('lampD'),D);gl.uniform3fv(u('lampC'),C);for(const k of ['tex','hi','re','rf'])gl.uniform1f(u(k),look[k]);
+ gl.uniform3fv(u('lampD'),D);gl.uniform3fv(u('lampC'),C);for(const k of ['tex','hi','re','rf','near','cone','strip','shade'])gl.uniform1f(u(k),look[k]||0);
  let R=mul(RX(1.15),RY(.25));const w=[RX(t*.30),mul(RX(1.0),RY(t*.42)),mul(RY(.9),RX(t*.55))];
- rings.forEach((g,i)=>{R=mul(R,w[i]);gl.uniformMatrix3fv(u('R'),false,R);gl.uniform1f(u('steel'),g.steel);['baked','flat_','mat_'].forEach((s,j)=>{gl.activeTexture(gl.TEXTURE0+j);gl.bindTexture(gl.TEXTURE_2D,g.t[j]);gl.uniform1i(u(s),j);});gl.bindVertexArray(g.g[0]);gl.drawArrays(gl.TRIANGLES,0,g.g[1]);});}
+ const Rs=w.map(x=>R=mul(R,x));gl.uniformMatrix3fv(u('RI'),false,Rs.flat());gl.uniform1fv(u('rad'),RINGS.map(x=>x[0]));
+ rings.forEach((g,i)=>{gl.uniformMatrix3fv(u('R'),false,Rs[i]);gl.uniform1f(u('steel'),g.steel);['baked','flat_','mat_'].forEach((s,j)=>{gl.activeTexture(gl.TEXTURE0+j);gl.bindTexture(gl.TEXTURE_2D,g.t[j]);gl.uniform1i(u(s),j);});gl.bindVertexArray(g.g[0]);gl.drawArrays(gl.TRIANGLES,0,g.g[1]);});}

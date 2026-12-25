@@ -56,7 +56,7 @@ flowchart LR
 | **0 · Baseline** | Fixed test view and lap of the shipped clock on cast1, with GPU and CPU cost. Check whether relief stored at five bits a channel shows steps. | No | Numbers and captures recorded |
 | **1 · Flat maps** | `metal.py` paints a third set with colour, grain and cut-outs only, and a matching relief map. | No | No light left in the flat set: turning a tile changes nothing |
 | **2 · Highlights** | `METL` with Blinn–Phong, GGX and brushed highlights, on the three rings first, then the other metal. Also try brushed highlights **over the painted maps**, the cheap hybrid. Every reasonable option is a level setting, including which shader each group of parts uses. | **Yes** | All settings work live; other levels render the same pixels as before |
-| **3 · Lighting control** | You choose, place, move and steer the lamps, through a [settings form with depth and opacity](#the-form-depth-and-opacity) that no longer hides the clock. [Options below](#phase-3-control-of-the-lighting). | The form's depth, opacity and not pausing; none for the lamps. New kinds of lamp follow the [survey](#what-the-engine-could-add) | Each row changes the picture live, with the form open; the defaults still match the shipped clock |
+| **3 · Lighting control** | You choose, place, move and steer the lamps, through a [settings form with depth and opacity](#the-form-depth-and-opacity) that no longer hides the clock. [Options below](#phase-3-control-of-the-lighting). | The form's depth, opacity and not pausing; none for the lamps. New kinds of lamp come second, from the [engine lighting plan](2026-12-25-engine-lighting.md) | Each row changes the picture live, with the form open; the defaults still match the shipped clock |
 | **4 · Relief** | Bevels, screws, jewel domes and settings catch the light. Then the wheels, caps, arms, plate and dial. | **Yes** | Edges read at the clock's size on the TV without sparkling |
 | **5 · Reflections** | The lamps' own light, reflected as soft pools in the metal. Pure light: no room, window or lamp to see. | **Yes** | It adds to the look at a cost we can afford |
 | **6 · Decide** | Painted, runtime and hybrid side by side on the TV, moving. | No | You pick one; the losers leave the level |
@@ -73,7 +73,7 @@ flowchart TD
     L --> C["Phase 4: relief"]
     C --> D["Phase 5: reflections"]
     D --> F["Phase 6: your pick"]
-    V["Lighting survey"] -.->|new kinds of lamp| L
+    V["Engine lighting plan"] -.->|new kinds of lamp| L
 ```
 
 ### Settings
@@ -196,14 +196,18 @@ flowchart TD
 
 ### What the engine could add
 
-Will, 2026‑12‑25: "i am more than open to extending engine's lighting capabilities", with a survey of Unreal, Godot, Unity and others to "try to achieve at least parity". The survey is under way and will go beside the [engine comparison](../investigations/2026-12-20-engine-comparison.md). It covers every level, so it gets its own plan; this phase takes only what helps the clock. Candidates, to be ranked by the survey:
+Will, 2026‑12‑25: "i am more than open to extending engine's lighting capabilities". The [survey](../investigations/2026-12-25-lighting-capabilities-survey.md) of six other engines is done, and the [engine lighting plan](2026-12-25-engine-lighting.md) takes its first three gaps as the second half of this phase:
 
-| Kind of light | What it would do here |
+[![A sun, a close lamp, a spot, a strip, and ring shadows](2026-12-25-engine-lighting/lamps.png)](2026-12-25-tourbillon-runtime-lighting/light.html?idea=new)
+
+| Row | What it does here |
 |---|---|
-| **A lamp close by** | Each ring catches it at a different angle and distance, so the glints stop moving in step. The engine has point lights; the metal shader would have to use them |
-| **A long soft lamp** | Long smooth streaks in the brass, as in watch photographs |
-| **Shadows from the rings** | Moving shadows across the base and dial. Today one lamp can be blocked by one box, no more |
-| **Patterned light** | A window's or leaves' shape falling over the clock, with nothing to see but the light |
+| **Distance** | Brings a lamp close, so each ring catches it at its own angle and the glints stop moving in step |
+| **Spread** | Narrows it to a spot |
+| **Lamp shape: Strip** | Long smooth streaks in the brass, as in watch photographs. This is also the pure light that Phase 5 asks for |
+| **Ring shadows** | The rings shade each other and the dial as they turn |
+
+The Room light slider rules out the engine's present point lights: their light goes out with the room light. Patterned light comes later in that plan.
 
 ## Results of Phases 0 and 1
 
@@ -253,7 +257,7 @@ This also answers two items on the [curves and shaders list](../../TODO.md): Bli
 
 ## Out of scope
 
-Bloom around the highlights; changing the clock's shapes; bringing the engine's lighting level with other engines, which gets its own plan after the survey. Point lights and shadows from the rings were out of scope and are now candidates for Phase 3.
+Bloom around the highlights; changing the clock's shapes; bringing the engine's lighting level with other engines, which has [its own plan](2026-12-25-engine-lighting.md). Point lights and shadows from the rings were out of scope and are now candidates for Phase 3.
 
 ## Verification
 
