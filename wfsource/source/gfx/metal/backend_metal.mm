@@ -814,6 +814,8 @@ public:
         if (shader == _shader) return;
         Flush();
         _shader = shader;
+        // METL has no program here yet. Report it once and draw the ordinary surface with the base picture.
+        if (shader.code == wfshader::METL) RendererBackend::SetMaterialShader(shader);
     }
     void SetClearColor(float r, float g, float b) override
     {

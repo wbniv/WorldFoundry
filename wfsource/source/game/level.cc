@@ -93,6 +93,7 @@
 
 #include "level.hp"
 #include "level_rotation.h"
+#include "metal_settings.hp"
 #include "actor.hp"
 #include "camera.hp"
 #include "levelobj.hp"
@@ -774,6 +775,7 @@ Level::Level
     // A level may carry indexed palette tables after its ordinary assets.
     // The sector-aligned locator is in RAM; the payload is immutable and its
     // selected table is copied into the shared runtime selection.
+    wfshader::Metal() = {};
     wfpalette::active().reset();
     bool indexedPaletteLoaded = false;
     for (unsigned off = 44; off + 12 <= ramSize + 8 && off + 12 <= 2048; off += 4) {
@@ -1092,6 +1094,7 @@ Level::Level
 				const auto* object = _runtimeProperties.object(index);
 				if (object && object->schema == "LevelRenderSettings") applyStainedGlassLight(*object);
 				if (object) applyWatercolor(*object);
+				if (object && _camera) wfmetal::apply(*object, _camera->GetRenderCamera());
                 if (object) _lightingControls.refresh(*object, changed);
                 if (object) wfglobals::applyChanged(*object);   // the settings every level offers
 			};
@@ -1164,6 +1167,7 @@ Level::Level
     for (auto id : _runtimeProperties.editableObjects())
         if (const auto* holder = _runtimeProperties.object(id)) {
             applyWatercolor(*holder);
+            if (_camera) wfmetal::apply(*holder, _camera->GetRenderCamera());
             for (const auto& field : holder->fields)
                 if (field.group == "Planar reflection" && field.key == "Reflection quality")
                     _hasPlanar = true;

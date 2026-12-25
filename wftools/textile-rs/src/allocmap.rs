@@ -23,6 +23,7 @@ pub struct AllocationMap {
     y_align:                i32,
     align_to_size_multiple: bool,
     k:                      i32,
+    pub columns:            (i32, i32),  // find() keeps to these slots
     x_max_allocated:        i32,
     y_max_allocated:        i32,
 }
@@ -40,6 +41,7 @@ impl AllocationMap {
             y_align:                ar.y_align,
             align_to_size_multiple: ar.align_to_size_multiple,
             k:                      ar.k,
+            columns:                (0, ar.width),
             x_max_allocated:        0,
             y_max_allocated:        0,
         };
@@ -111,8 +113,8 @@ impl AllocationMap {
         let x_step = 16 / src_bm.bitdepth; // 1 for 16-bit, 2 for 8-bit, 4 for 4-bit
 
         for y in 0..self.y_slots {
-            let mut x = 0;
-            while x < self.x_slots {
+            let mut x = self.columns.0;
+            while x + src_w <= self.columns.1 {
                 if self.check_if_fits(x, y, src_w, src_h, src_bm) {
                     self.mark(x, y, src_w, src_h, id);
                     return Some((x, y));

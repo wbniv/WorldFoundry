@@ -93,15 +93,20 @@ public:
     bool receiveLocal = true;
     wfshader::Binding InstanceShader(const Material& material) const {
         auto binding = material.Shader();
+        if (binding.code == wfshader::METL) binding = MetalShader(material);
         binding.receiveLocal = receiveLocal;
         // An actor can compare the same Standard mesh with either normal-based response.
         // Authored CELB applies only to the tagged material, never its ink or fins.
         const bool lit = _normals && !(material.GetMaterialFlags() & Material::LIGHTING_PRELIT);
         if (lit && _phong == 2 && binding.code == wfshader::STND) binding.code = wfshader::CELB;
-        binding.phong = lit && (binding.code == wfshader::CELB || (_phong && binding.code == wfshader::STND));
+        binding.phong = lit && (binding.phong || binding.code == wfshader::CELB ||
+                                (_phong && (binding.code == wfshader::STND || binding.code == wfshader::METL)));
         if (binding.code == wfshader::EMIS) binding.strength *= emissionScale;
         return binding;
     }
+    // The settings' choice for a METL material. An ordinary response with the base picture comes back as the code that
+    // already draws it (STND, CELB or WCOL); METL itself is left for highlights and for the other pictures.
+    wfshader::Binding MetalShader(const Material& material) const;
 	bool UpdateMaterialTextureRGBA8(int idx, int x, int y, int width, int height,
 	                                const unsigned char* pixels);
     void SetLionPalette(unsigned dark, unsigned light);
@@ -183,6 +188,7 @@ private:
 	StaticMeshBake* BakeFromRecording(RBStaticTriangle* triangles, RecordedFace* faces);
 	int StaticBakeStale();		// 0 = valid; see static_mesh.cc
 	void StaticMeshDiscard();
+	unsigned MetalNormals() const;	// METL groups in this mesh baked with its smooth normals
 
 	// Why an object is not baked; STATIC_BAKEABLE means it may be.
 	enum StaticMeshState

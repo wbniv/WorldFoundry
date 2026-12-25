@@ -446,6 +446,7 @@ struct StaticMeshBake
 	int32 largestGroup;
 	uint32 atlasGeneration;
 	uint16 version;
+	uint16 metalNormals;				// MetalNormals() when baked: a METL group's shader decides which normals
 	StaticMeshGroup* groups;			// same allocation, after this struct
 	float* planeD;						// per baked triangle; fast cull or check mode only
 	// The exact cull's inputs per baked triangle, structure of arrays: six
@@ -602,6 +603,7 @@ RenderObject3D::BakeStatic()
 	bake->faceCount = _faceCount;
 	bake->atlasGeneration = sAtlasGeneration;
 	bake->version = _staticVersion;
+	bake->metalNormals = uint16(MetalNormals());
 	slot = bake;
 	sCpuBytes += bake->bytes;
 	++sLiveBakes;
@@ -848,6 +850,9 @@ RenderObject3D::RenderStatic(const Matrix34& position)
 	if(!backend.StaticMeshSupported())
 		return false;
 
+	// The viewer picked a METL shader that needs the other kind of normals. Like SetPhong, not churn.
+	if(slot && slot->metalNormals != MetalNormals())
+		StaticMeshDiscard();
 	if(slot)
 	{
 		const int stale = StaticBakeStale();

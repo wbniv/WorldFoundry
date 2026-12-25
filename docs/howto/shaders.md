@@ -27,6 +27,7 @@ With the [Blender add-on](../../wftools/wf_blender/) enabled, select the mesh an
 | Watercolor fine line · `WLIN` | Same camera, smaller details | Uses 28% of the current wash for feathers and fine marks |
 | Impasto · `IMPA` | Opaque lit base texture, usable UVs and a linear relief map | Strength zero gives the ordinary surface |
 | Painted sky · `SKYI` | Opaque prelit textured mesh matte with a companion slope and star map | Zero relief keeps the sky palette and stars. Select **Prelit** to bypass the program |
+| Metal · `METL` | Opaque lit colour or texture, cut-out or not, and a settings object with the Metal and Highlights sheets | [Highlights that stay toward the light](#metal). Ordinary until a setting picks a shader |
 | Emission · `EMIS` | Luminous slot and emission power | Zero power removes the contribution to emission. The base material remains visible |
 | Lightmap · `LMAP` | Opaque lit diffuse texture, second UV layer and irradiance map | Compare the same camera with **Baked light** off and on |
 | Water reflection · `WATR` | Water faces and an active scene lighting pass with reflection | Switch **Reflection** independently of water visibility |
@@ -403,6 +404,47 @@ cargo test --offline --manifest-path wftools/textile-rs/Cargo.toml pack_lightmap
 | The relief looks inverted | Inspect V orientation after export, mirrored UVs and the slope sign with a known ridge. |
 | Moving light stands still | A frozen clock uses `@0`. Use `@1` and enable **Sweep light** in Midnight Painters. |
 | Good on desktop, absent elsewhere | Check the active backend and feature support. Desktop captures establish no TV performance result. |
+
+<a id="metal"></a>
+
+## Metal
+
+`METL` adds the highlight an ordinary material lacks. The [Triple-axis Tourbillon](../../wflevels/triple_axis_tourbillon/README.md) uses it, and the [lighting study](../plans/2026-12-25-tourbillon-runtime-lighting.md) says why.
+
+| Model | What it looks like | Use it for |
+|---|---|---|
+| Blinn-Phong | A round spot with a soft edge | Polished balls, pins and caps |
+| GGX | A tighter spot with a long faint tail | The same, more like real metal |
+| Brushed | GGX stretched across the grain | Flat rings, wheels, sunburst dials |
+
+**A flat face has one direction, so a round highlight lights all of it at once, then none of it.** Brushed is the one that shows on a flat ring: a bright wedge that slides round as the ring turns.
+
+### What the material stores
+
+| Field | Code | Values |
+|---|---|---|
+| Shine | `STRN` | 0 to 1, multiplied by the level's highlight strength. Leather and enamel want less than brass |
+| Grain | `GRAN` | 0 along the texture's U, 1 round the tile's centre, 2 along V, 3 round the part's own origin |
+| Group of parts | `GRUP` | 0 to 3. The level's settings pick a shader for each group |
+| Other pictures | `ALT1`, `ALT2` | Two more pictures of the same tile, the same size and on the same page |
+
+- **Use grain 3 on a ring built round its actor's origin.** Grain 0 turns at every facet, and the wedge shows the steps.
+- **The other pictures are drawn by moving the texture coordinates.** `ALTX` in `textile.flags` keeps them right of that column, so the ordinary pictures keep their places and the default look does not change by a pixel.
+- **Give round parts smooth normals** (`wf_normal`). The ordinary look still uses each face's own; the highlights, Phong and Cel use the smooth ones.
+
+### Where the settings go
+
+A level whose settings object has the **Metal** and **Highlights** sheets ([the clock's schema](../../wfsource/source/oas/tourbillonsettings.oas)) drives every `METL` material in it. [`metal_settings.hp`](../../wfsource/source/game/metal_settings.hp) reads the rows by name when the level loads and on each edit. No director script is involved. Without those sheets a `METL` material is an ordinary one.
+
+With every row at its default the material resolves to `STND` before it is drawn, so it uses the same program as any other ordinary material. The metal programs are linked the first time a highlight or another picture is chosen.
+
+### Before you judge a highlight
+
+- **Leave room for it.** Highlights are added in display space. Where the ambient light and the sun already bring a surface to white, nothing more can show.
+- **Aim the sun.** A light with no rotation shines level along +X and rarely reaches a camera in front.
+- **Small parts:** *Steady small parts* widens a highlight as texels crowd under a pixel, which stops it flickering.
+
+GL, GLES and WebGL share the program. Apple Metal reports `METL unavailable for this backend, using STND` once and draws the ordinary surface. So do the passes that do not know `METL`: scene lighting, mirrors, mattes and faded materials.
 
 ## Planar reflections
 

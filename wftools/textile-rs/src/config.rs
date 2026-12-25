@@ -30,6 +30,7 @@ pub struct Config {
     pub y_page:               i32,
     pub perm_x_page:          i32,
     pub perm_y_page:          i32,
+    pub alt_x:                i32,     // METL's other pictures go right of this column, everything else left of it (0: anywhere)
     pub pal_x_page:           i32,
     pub pal_y_page:           i32,
     pub pal_x_align:          i32,
@@ -72,6 +73,7 @@ impl Default for Config {
             y_page:               2048,
             perm_x_page:          128,
             perm_y_page:          512,
+            alt_x:                0,
             pal_x_page:           256,
             pal_y_page:           8,
             pal_x_align:          16,

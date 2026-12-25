@@ -1,0 +1,51 @@
+#pragma once
+// A level's Metal and Highlights settings (docs/howto/shaders.md, "Metal"). Found by group and key, like the Watercolor
+// sheet, so any settings object may carry them. Values are the schema's own integers.
+#include <gfx/material_shader.h>
+#include <algorithm>
+#include <cstdlib>
+
+namespace wfmetal {
+// Fills in the controls and the camera's cel and wash strengths. False, and nothing touched, when the object does not
+// carry both sheets in full. Templates only so that a test can stand in for the engine (tests/test_metal_settings.py).
+template <class Object, class Camera> bool apply(const Object& object, Camera& camera)
+{
+    enum { Map, Rings, Wheels, Base, Dial, Strength, Size, Stretch, Grain, Tint, Steady, Bands, Wash, Count };
+    static const struct { const char* group; const char* key; } names[Count] = {
+        {"Metal", "Metal"}, {"Metal", "Rings"}, {"Metal", "Wheels"}, {"Metal", "Base and arms"}, {"Metal", "Dial"},
+        {"Highlights", "Highlight strength"}, {"Highlights", "Highlight size"}, {"Highlights", "Brushed stretch"},
+        {"Highlights", "Grain"}, {"Highlights", "Metal colour"}, {"Highlights", "Steady small parts"},
+        {"Highlights", "Cel bands"}, {"Highlights", "Watercolor wash"}};
+    int values[Count] = {};
+    unsigned present = 0;
+    for (const auto& field : object.fields) {
+        if (!field.stored() || (field.group != "Metal" && field.group != "Highlights")) continue;
+        for (int i = 0; i < Count; ++i) {
+            if (field.group != names[i].group || field.key != names[i].key) continue;
+            const auto* value = object.get(field.id);
+            if (!value || field.width != 4 || field.scale != 0) return false;
+            values[i] = *value == "true" ? 1 : std::clamp(std::atoi(value->c_str()), int(field.minimum), int(field.maximum));
+            present |= 1u << i;
+        }
+    }
+    if (present != (1u << Count) - 1) return false;
+
+    using Controls = wfshader::MetalControls;
+    Controls controls;
+    controls.active = true;
+    controls.map = (unsigned char)std::clamp(values[Map], 0, 2);
+    for (int i = 0; i < int(wfshader::metalGroups); ++i)
+        controls.shader[i] = (unsigned char)std::clamp(values[Rings + i], 0, int(Controls::Shaders) - 1);
+    controls.strength = .01f * values[Strength];
+    controls.roughness = .01f * std::max(values[Size], 5);
+    controls.stretch = .01f * values[Stretch];
+    controls.crossways = values[Grain] != 0;
+    controls.tint = .01f * values[Tint];
+    controls.steady = values[Steady] != 0;
+    wfshader::Metal() = controls;
+    // The camera's own looks run only while a group asks for them, so the shipped clock keeps its programs.
+    camera.SetCel(controls.Uses(Controls::Cel) ? values[Bands] : 0, true);
+    camera.SetWatercolor({controls.Uses(Controls::Wash) ? .01f * values[Wash] : 0.f, .70f, .60f, .45f});
+    return true;
+}
+}

@@ -105,7 +105,7 @@ static const char* kVS =
     "out float v_opacity;\n"
     "out vec4 v_palette_dark;\n"
     "out vec3 v_palette_light;\n"
-    "#ifdef WF_IMPASTO\n"
+    "#if defined(WF_IMPASTO) || defined(WF_METL)\n"
     "out vec3 v_paintEye, v_paintNormal;\n"
     "#endif\n"
     "#ifdef WF_BATCH\n"
@@ -168,7 +168,7 @@ static const char* kVS =
     "            sourceNormal = normalize(decoded);\n"
     "        }\n"
     "        vec3 N = normalize((u_mv * vec4(sourceNormal, 0.0)).xyz);\n"
-    "#ifdef WF_IMPASTO\n"
+    "#if defined(WF_IMPASTO) || defined(WF_METL)\n"
     "        v_paintEye = (u_mv * vec4(a_pos, 1.0)).xyz;\n"
     "        v_paintNormal = N;\n"
     "#endif\n"
@@ -360,6 +360,64 @@ static const char* kFS =
     "    return delta;\n"
     "}\n"
     "#endif\n"
+    // Metal highlights (docs/howto/shaders.md, "Metal"). The colour below is the ordinary one; this is what is added.
+    // All three models are scaled to 1 where the half vector meets the normal, so Highlight strength means the same.
+    "#ifdef WF_METL\n"
+    "in vec3 v_paintEye, v_paintNormal;\n"
+    "uniform ivec3 u_metlMode;\n"      // highlight model (1 Blinn-Phong, 2 GGX, 3 brushed), grain (GRAN), crossways
+    "uniform vec4 u_metl;\n"           // strength, roughness, stretch, how much of the metal's colour
+    "uniform vec4 u_metlTile;\n"       // the tile's centre, then where the chosen picture lies from the base one
+    "uniform float u_metlSteady;\n"
+    "uniform mat4 u_mv;\n"            // its last column is where the part's own origin is
+    "vec3 metalHighlight(vec3 albedo, vec2 du, vec2 dv, vec3 px, vec3 py) {\n"
+    "    vec3 N = normalize(v_paintNormal), V = normalize(-v_paintEye);\n"
+    "    if (dot(N, V) <= 0.0) return vec3(0.0);\n"
+    // Texels under one pixel: a part drawn small gets a wider highlight, which moves smoothly instead of flickering.
+    "    vec2 size = vec2(textureSize(u_tex, 0));\n"
+    "    float footprint = u_metlSteady * max(length(size * du), length(size * dv));\n"
+    "    float a2 = min(u_metl.y * u_metl.y * u_metl.y * u_metl.y + footprint * footprint, 1.0);\n"
+    "    vec3 T = vec3(0.0), B = vec3(0.0);\n"
+    "    float across2 = a2;\n"
+    "    if (u_metlMode.x == 3) {\n"
+    // Position against U and against V, up to one common positive scale, so mirrored tiles keep their grain.
+    "        float det = du.x * dv.y - du.y * dv.x;\n"
+    "        vec3 pu = (px * dv.y - py * du.y) * sign(det);\n"
+    "        vec3 pv = (py * du.x - px * dv.x) * sign(det);\n"
+    "        vec2 r = v_uv - u_metlTile.xy;\n"
+    "        vec3 along = u_metlMode.y == 1 ? cross(N, pu * r.x + pv * r.y) : u_metlMode.y == 2 ? pv :\n"
+    "                     u_metlMode.y == 3 ? cross(N, v_paintEye - u_mv[3].xyz) : pu;\n"
+    "        if (u_metlMode.z != 0) along = cross(N, along);\n"
+    "        along -= N * dot(along, N);\n"
+    "        float l2 = dot(along, along);\n"
+    // No texture corners, or the very centre of a wheel: no grain, so the highlight stays round.
+    "        if (l2 > 0.0) {\n"
+    "            T = along * inversesqrt(l2);\n"
+    "            B = cross(N, T);\n"
+    "            float across = mix(sqrt(a2), 1.0, u_metl.z);\n"
+    "            across2 = across * across;\n"
+    "        }\n"
+    "    }\n"
+    "    vec3 glint = vec3(0.0);\n"
+    "    for (int i = 0; i < 3; ++i) {\n"
+    "        float lit = dot(N, u_light_dir[i]);\n"
+    "        if (lit <= 0.0 || u_light_color[i] == vec3(0.0)) continue;\n"
+    "        vec3 H = normalize(u_light_dir[i] + V);\n"
+    "        float nh = max(dot(N, H), 0.0), shape;\n"
+    "        if (u_metlMode.x == 1) shape = pow(nh, 2.0 / a2 - 2.0);\n"
+    "        else if (u_metlMode.x == 2) { shape = a2 / (nh * nh * (a2 - 1.0) + 1.0); shape *= shape; }\n"
+    "        else {\n"
+    // Ellipse of slopes: narrow along the grain, wide across it. With no grain T and B are zero: GGX again.
+    "            float t = dot(H, T), b = dot(H, B);\n"
+    "            float flat2 = max(1.0 - nh * nh - t * t - b * b, 0.0);\n"
+    "            shape = 1.0 / ((t * t + flat2) / a2 + b * b / across2 + nh * nh);\n"
+    "            shape *= shape;\n"
+    "        }\n"
+    "        glint += u_light_color[i] * lit * shape;\n"
+    "    }\n"
+    "    vec3 hue = albedo / max(max(albedo.r, max(albedo.g, albedo.b)), 0.004);\n"
+    "    return u_metl.x * glint * mix(vec3(1.0), hue, u_metl.w);\n"
+    "}\n"
+    "#endif\n"
     "#ifdef WF_PLANAR\n"
     "in float v_height; uniform float u_coverage; uniform sampler2D u_mirror; uniform vec4 u_window;\n"
     "#endif\n"
@@ -386,6 +444,11 @@ static const char* kFS =
     "#endif\n"
     "void main()\n"
     "{\n"
+    "#ifdef WF_METL\n"
+    // Before any discard: a derivative after one is undefined.
+    "    vec2 du = dFdx(v_uv), dv = dFdy(v_uv);\n"
+    "    vec3 px = dFdx(v_paintEye), py = dFdy(v_paintEye), metal = v_color;\n"
+    "#endif\n"
     "    vec3 N = v_lit * inversesqrt(max(dot(v_lit,v_lit),1e-12));\n"
     "#ifdef WF_STYLE\n"
     "    float web = u_fog != 0 ? waterWeb(v_caustic,u_caustic) : 0.0;\n"
@@ -400,7 +463,11 @@ static const char* kFS =
     "    vec4 c = vec4(v_color * WF_LIT, 1.0);\n"
     "    if (WF_TEX_MODE != 0) {\n"
     "        float is_white = step(0.99, min(v_color.r, min(v_color.g, v_color.b)));\n"
+    "#ifdef WF_METL\n"
+    "        vec4 texel = texture(u_tex, v_uv + u_metlTile.zw);\n"
+    "#else\n"
     "        vec4 texel = texture(u_tex, v_uv);\n"
+    "#endif\n"
     "        if (u_indexed != 0) {\n"
     "            ivec2 dims = textureSize(u_tex, 0);\n"
     "            ivec2 p = clamp(ivec2(floor(v_uv * vec2(dims))), ivec2(0), dims - 1);\n"
@@ -429,7 +496,13 @@ static const char* kFS =
     "#ifdef WF_IMPASTO\n"
     "        c.rgb += impasto(albedo) * is_white;\n"
     "#endif\n"
+    "#ifdef WF_METL\n"
+    "        metal = albedo;\n"
+    "#endif\n"
     "    }\n"
+    "#ifdef WF_METL\n"
+    "    if (u_metlMode.x != 0) c.rgb += metalHighlight(metal, du, dv, px, py);\n"
+    "#endif\n"
     "#ifdef WF_STYLE\n"
     "    bool underwater = u_fog != 0 && any(greaterThan(u_absorb, vec3(0.0)));\n"
     "    bool fog = waterFog(u_water_flags,underwater);\n"
@@ -1653,6 +1726,7 @@ public:
         _opaqueProg = 0;
         _opaqueTexProg = 0;
         _skyProg = _impastoProg = _noPaletteProg = 0;
+        for (auto& metal : _metal) metal = {};
         _indexedPaletteTexture = 0;
         _indexedPaletteRevision = 0;
         _uniforms = ProgramUniforms{};
@@ -1973,6 +2047,7 @@ private:
     {
         GLint slotVertices=-1;
         GLint middleBlue=-1, impasto=-1, relief=-1, reliefUV=-1;
+        GLint metlMode=-1, metl=-1, metlTile=-1, metlSteady=-1;
         GLint mvp=-1, mv=-1, tex=-1, useTex=-1, alphaCutout=-1;
         GLint indexed=-1, indexPalette=-1;
         GLint lighting=-1, compact=-1, ambient=-1, hemisphere=-1, watercolor=-1, lightDir=-1, lightColor=-1;
@@ -2135,8 +2210,29 @@ private:
     wfshader::PaintedSky _sky;
     GLuint _impastoProg = 0;
     ProgramUniforms _impastoUniforms;
+    // METL: cut-out pictures, opaque pictures and plain colours. Each is linked when first drawn.
+    struct MetalProgram { GLuint program = 0; ProgramUniforms uniforms; };
+    enum { kMetalCutout, kMetalTextured, kMetalPlain, kMetalPrograms };
+    MetalProgram _metal[kMetalPrograms];
+    const MetalProgram* MetalFor(bool cutout, bool textured)
+    {
+        static const char* const defines[kMetalPrograms] = {
+            "#define WF_TEX_MODE 1\n", "#define WF_OPAQUE 1\n#define WF_TEX_MODE 1\n",
+            "#define WF_OPAQUE 1\n#define WF_TEX_MODE 0\n"};
+        const int kind = !textured ? kMetalPlain : cutout ? kMetalCutout : kMetalTextured;
+        MetalProgram& metal = _metal[kind];
+        if (!metal.program) {
+            metal.program = LinkBuiltinProgram((std::string("#define WF_NO_PALETTE 1\n#define WF_METL 1\n") + defines[kind]).c_str());
+            metal.uniforms = FetchUniformLocations(metal.program);
+            std::fprintf(stderr, "Material shader METL linked for draw (%s)\n",
+                         kind == kMetalPlain ? "colour" : kind == kMetalCutout ? "cut-out" : "texture");
+        }
+        return &metal;
+    }
     wfshader::Binding _shader;
     std::string _paintVS, _paintFS;
+    // Highlight slope added for each texel under a pixel (Steady small parts).
+    static constexpr float MetalSteady = .03f;
     static constexpr const char* PaintDefines =
         "#define WF_OPAQUE 1\n#define WF_TEX_MODE 1\n#define WF_NO_PALETTE 1\n#define WF_IMPASTO 1\n";
     // Palette kinds of the geometry actually queued in the pending batch: set
@@ -2286,6 +2382,10 @@ private:
         uniforms.impasto = glGetUniformLocation(program, "u_impasto");
         uniforms.relief = glGetUniformLocation(program, "u_relief");
         uniforms.reliefUV = glGetUniformLocation(program, "u_reliefUV");
+        uniforms.metlMode = glGetUniformLocation(program, "u_metlMode");
+        uniforms.metl = glGetUniformLocation(program, "u_metl");
+        uniforms.metlTile = glGetUniformLocation(program, "u_metlTile");
+        uniforms.metlSteady = glGetUniformLocation(program, "u_metlSteady");
         return uniforms;
     }
 
@@ -2320,6 +2420,10 @@ private:
         if (_noPaletteProg) glDeleteProgram(_noPaletteProg);
         if (_skyProg) glDeleteProgram(_skyProg);
         _skyProg = 0;
+        for (auto& metal : _metal) {
+            if (metal.program) glDeleteProgram(metal.program);
+            metal = {};
+        }
         _opaqueProg = _opaqueTexProg = _noPaletteProg = 0;
         _opaqueUniforms = _opaqueTexUniforms = _noPaletteUniforms = ProgramUniforms{};
         _prog = LinkBuiltinProgram("");
@@ -2459,6 +2563,18 @@ private:
             if (!warned) std::fprintf(stderr,"IMPA unavailable for this backend, style or pass, using STND\n");
             warned = true;
         }
+        // Every other pass and state draws a METL slot as the ordinary surface, with its base picture.
+        const bool wantsMetal = _shader.code == wfshader::METL;
+        const MetalProgram* metal = nullptr;
+        if (wantsMetal && !_customProgram && drawOpacity >= 1.f && !_modulateTexture && !_indexedPaletteEnabled &&
+            _batchPaletteKinds == kBatchOrdinary && !_curPrelit && !_mattePass && _lightingEnabled && !_scene.active &&
+            !_reflecting && !_receiver && _coverage < 0 && _probe == Workload::Disabled)
+            metal = MetalFor(_alphaCutout, _curTexture != nullptr);
+        else if (wantsMetal) {
+            static bool warned = false;
+            if (!warned) std::fprintf(stderr,"METL unavailable for this pass, using STND\n");
+            warned = true;
+        }
         const bool sky = _shader.code == wfshader::SKYI && _shader.relief &&
                          SupportsPaintedSky() && _mattePass && opaqueTex && !_indexedPaletteEnabled;
         if (sky) {
@@ -2468,6 +2584,7 @@ private:
                 std::fprintf(stderr, "Material shader SKYI linked for draw\n");
             }
         }
+        else if (metal) {}
         else if (paint)
         {
             if (!_impastoProg)
@@ -2507,7 +2624,7 @@ private:
         const bool interpolate = sceneDraw && _interpolate && !_shader.phong;
         const GLuint sceneProgram = skip || interpolate
             ? AlternateShader(skip, interpolate, alternate) : _sceneProgram;
-        glUseProgram(planar ? _mirrorProgram : _scene.active ? sceneProgram : _slots ? _pageProgram : sky ? _skyProg : paint ? _impastoProg : noPalette ? _noPaletteProg : opaqueTex ? _opaqueTexProg : opaque ? _opaqueProg : _prog);
+        glUseProgram(planar ? _mirrorProgram : _scene.active ? sceneProgram : _slots ? _pageProgram : sky ? _skyProg : metal ? metal->program : paint ? _impastoProg : noPalette ? _noPaletteProg : opaqueTex ? _opaqueTexProg : opaque ? _opaqueProg : _prog);
         if (planar) {
             glUniform1f(_coverageLocation,_coverage);
             glUniform4f(_planeLocation,
@@ -2519,7 +2636,7 @@ private:
             glBindTexture(GL_TEXTURE_2D,_receiver ? _mirror.color : 0);
             glActiveTexture(GL_TEXTURE0);
         }
-        const ProgramUniforms& uniforms = planar ? _mirrorUniforms : alternate ? alternate->uniforms : _scene.active ? _sceneUniforms : _slots ? _pageUniforms : sky ? _skyUniforms : paint ? _impastoUniforms
+        const ProgramUniforms& uniforms = planar ? _mirrorUniforms : alternate ? alternate->uniforms : _scene.active ? _sceneUniforms : _slots ? _pageUniforms : sky ? _skyUniforms : metal ? metal->uniforms : paint ? _impastoUniforms
                                         : noPalette ? _noPaletteUniforms
                                         : opaqueTex ? _opaqueTexUniforms
                                         : opaque ? _opaqueUniforms : _uniforms;
@@ -2547,6 +2664,12 @@ private:
                 glUniform1i(loc.bake,2);
                 glActiveTexture(GL_TEXTURE0);
             }
+        } else if (metal) {
+            const auto& controls = wfshader::Metal();
+            glUniform3i(uniforms.metlMode, _shader.light, _shader.grain, controls.crossways ? 1 : 0);
+            glUniform4f(uniforms.metl, controls.strength * _shader.strength, controls.roughness, controls.stretch, controls.tint);
+            glUniform4f(uniforms.metlTile, _shader.scaleU, _shader.scaleV, _shader.offsetU, _shader.offsetV);
+            glUniform1f(uniforms.metlSteady, controls.steady ? MetalSteady : 0.f);
         } else if (sky || paint) {
             if (sky) {
                 glUniform3fv(uniforms.middleBlue,1,_sky.middleBlue);
@@ -2595,7 +2718,7 @@ private:
         const float fill = !_curTexture && _shader.code == wfshader::STND ? HemisphereFill() : 0.f;
         if (uniforms.watercolor >= 0) {
             const auto& w = _style.watercolor;
-            glUniform4f(uniforms.watercolor, w.strength(_shader.code), w.granulation, w.edge, w.paper);
+            glUniform4f(uniforms.watercolor, w.strength(_shader.SurfaceCode()), w.granulation, w.edge, w.paper);
         }
         glUniform4f(uniforms.hemisphere, _textView[8], _textView[9], _textView[10], fill);
         glUniform3fv(uniforms.lightDir,   RB_MAX_LIGHTS, &_lightDir[0][0]);
@@ -2609,7 +2732,7 @@ private:
             glUniformMatrix4fv(uniforms.eyeToWorld, 1, GL_FALSE, _style.eyeToWorld);
             glUniform1i(uniforms.waterFlags, _style.waterFlags);
             glUniform3fv(uniforms.absorb, 1, _style.absorb);
-            glUniform1i(uniforms.toonBands, _shader.code == wfshader::CELB ?
+            glUniform1i(uniforms.toonBands, _shader.SurfaceCode() == wfshader::CELB ?
                         (_style.celAfterWeb ? _style.toonBands : -_style.toonBands) : 0);
             const float cell = _style.causticScale > 0.0f ? _style.causticScale : 1.0f;
             glUniform3f(uniforms.caustic, _shader.code != wfshader::EMIS && _style.causticScale > 0 ? _style.causticStrength : 0.f,

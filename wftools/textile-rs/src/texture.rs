@@ -22,6 +22,7 @@ pub fn parse_iff(
     data: &[u8],
     texture_names: &mut Vec<String>,
     texture_dirs: &mut Vec<String>,
+    alternates: &mut Vec<String>,
     obj_dir: &str,
     verbose: bool,
 ) -> bool {
@@ -32,7 +33,7 @@ pub fn parse_iff(
     let payload = &data[8..8 + len];
 
     match tag {
-        b"MODL" => { parse_modl(payload, texture_names, texture_dirs, obj_dir, verbose); true }
+        b"MODL" => { parse_modl(payload, texture_names, texture_dirs, alternates, obj_dir, verbose); true }
         b"CROW" => { parse_crow(payload, texture_names, texture_dirs, obj_dir, verbose); true }
         _ => false,
     }
@@ -42,8 +43,9 @@ fn in_texture_list(names: &[String], name: &str) -> bool {
     names.iter().any(|n| n == name)
 }
 
-// MSHD contains ordered slot chunks. Both painted surfaces and lightmapped surfaces reference a second map.
-fn companion_maps(mut slots: &[u8]) -> Option<Vec<String>> {
+// MSHD contains ordered slot chunks. Painted and lightmapped surfaces reference a second map, metal up to two
+// (returned apart, so that -altx can keep them out of the ordinary pictures' way).
+fn companion_maps(mut slots: &[u8]) -> Option<(Vec<String>, Vec<String>)> {
     fn take<'a>(bytes: &mut &'a [u8]) -> Option<(&'a [u8], &'a [u8])> {
         let tag = bytes.get(..4)?;
         let size = u32::from_le_bytes(bytes.get(4..8)?.try_into().ok()?) as usize;
@@ -53,7 +55,7 @@ fn companion_maps(mut slots: &[u8]) -> Option<Vec<String>> {
         *bytes = &bytes[end..];
         Some((tag, payload))
     }
-    let mut maps = Vec::new();
+    let (mut maps, mut alternates) = (Vec::new(), Vec::new());
     while !slots.is_empty() {
         let (shader, mut inputs) = take(&mut slots)?;
         if (shader == b"STND" || shader == b"WATR" || shader == b"WCOL" || shader == b"WLIN" || shader == b"CELB") && inputs.is_empty() { continue; }
@@ -61,6 +63,21 @@ fn companion_maps(mut slots: &[u8]) -> Option<Vec<String>> {
             let (tag, value) = take(&mut inputs)?;
             if tag != b"ESTR" || value.len() != 4 || !inputs.is_empty()
                 || u32::from_le_bytes(value.try_into().ok()?) > 16 * 65536 { return None; }
+            continue;
+        }
+        if shader == b"METL" {
+            // ALT1 and ALT2 are other pictures of the same tile; the engine checks the numbers.
+            while !inputs.is_empty() {
+                let (tag, value) = take(&mut inputs)?;
+                match tag {
+                    b"ALT1" | b"ALT2" => {
+                        if value.len() != MATERIAL_NAME_LEN || value[255] != 0 || value[0] == 0 { return None; }
+                        alternates.push(cstr_to_string(value)?);
+                    }
+                    b"STRN" | b"GRAN" | b"GRUP" => if value.len() != 4 { return None; },
+                    _ => return None,
+                }
+            }
             continue;
         }
         if shader != b"IMPA" && shader != b"SKYI" && shader != b"LMAP" { return None; }
@@ -77,7 +94,7 @@ fn companion_maps(mut slots: &[u8]) -> Option<Vec<String>> {
         }
         maps.push(relief?);
     }
-    Some(maps)
+    Some((maps, alternates))
 }
 
 /// Parse MODL chunk payload: series of (tag[4] + size: u32 LE + payload) sub-chunks.
@@ -86,6 +103,7 @@ fn parse_modl(
     data: &[u8],
     texture_names: &mut Vec<String>,
     texture_dirs: &mut Vec<String>,
+    alternates: &mut Vec<String>,
     obj_dir: &str,
     verbose: bool,
 ) {
@@ -104,9 +122,10 @@ fn parse_modl(
         }
 
         if tag == b"MSHD" {
-            let maps = data.get(payload_start..payload_end).and_then(companion_maps)
+            let (maps, others) = data.get(payload_start..payload_end).and_then(companion_maps)
                 .expect("invalid MSHD shader slots or companion map");
-            for name in maps {
+            alternates.extend_from_slice(&others);
+            for name in maps.into_iter().chain(others) {
                 if !in_texture_list(texture_names, &name) {
                     texture_names.push(name);
                     texture_dirs.push(obj_dir.to_string());
@@ -190,6 +209,7 @@ pub fn lookup_textures(
     object_names: &[String],
     texture_names: &mut Vec<String>,
     texture_dirs: &mut Vec<String>,
+    alternates: &mut Vec<String>,
     cfg: &Config,
     log: &mut dyn Write,
 ) {
@@ -241,7 +261,7 @@ pub fn lookup_textures(
             .map(|p| p.to_string_lossy().into_owned())
             .unwrap_or_default();
 
-        if !parse_iff(&data, texture_names, texture_dirs, &obj_dir, cfg.verbose) {
+        if !parse_iff(&data, texture_names, texture_dirs, alternates, &obj_dir, cfg.verbose) {
             eprintln!("Don't know how to process file \"{}\" (not a valid IFF binary file)", obj);
         }
     }
@@ -335,6 +355,7 @@ pub fn load_textures(
 /// Sort textures by area (largest first) and pack into an atlas.
 pub fn texture_fit_all(
     textures: &mut Vec<Bitmap>,
+    alternates: &[String],
     x_page: i32,
     y_page: i32,
     ar: &AllocationRestrictions,
@@ -347,7 +368,9 @@ pub fn texture_fit_all(
     let mut atlas = Bitmap::new_blank(x_page, y_page, bg, cfg.power_of2);
 
     // Sort by area descending
-    textures.sort_by(|a, b| b.area().cmp(&a.area()).then_with(|| {
+    let other = |tex: &Bitmap| cfg.alt_x > 0 && Path::new(&tex.name).file_name().and_then(|n| n.to_str())
+        .is_some_and(|n| alternates.iter().any(|a| a.eq_ignore_ascii_case(n)));
+    textures.sort_by(|a, b| other(a).cmp(&other(b)).then_with(|| b.area().cmp(&a.area())).then_with(|| {
         // Place bordered tiles first among equally sized images so they share
         // one widened row instead of stranding space in several rows.
         mipmap::selected(b, cfg).cmp(&mipmap::selected(a, cfg))
@@ -381,12 +404,29 @@ pub fn texture_fit_all(
             tex.suby = 0;
             continue;
         }
+        if cfg.alt_x > 0 {
+            let split = (cfg.alt_x * ar.k / ar.x_align).min(ar.width);
+            am.columns = if other(tex) { (split, ar.width) } else { (0, split) };
+        }
         atlas.texture_fit(tex, &mut am, room_name, "texture", i as i32, cfg, log, global_error);
     }
 
     if cfg.crop_output {
         let new_w = am.x_extent() * ar.x_align / (16 / 4);
         let new_h = am.y_extent() * ar.y_align;
+        // Beside other pictures the ordinary ones' texture coordinates shrink by an exact power of two, so they
+        // sample the very texels they did in a page of their own.
+        let size = |n: i32| if cfg.alt_x > 0 { (n.max(1) as u32).next_power_of_two() as i32 } else { n };
+        let (new_w, new_h) = (size(new_w).min(x_page), size(new_h).min(y_page));
+        let rows = textures.iter().filter(|t| !other(t)).map(|t| t.suby + t.height).max().unwrap_or(0);
+        if cfg.alt_x > 0 && rows > 0 && rows < new_h {
+            // A page of their own repeats: past its last row a picture blends with the first one, and the other way
+            // about. Copy those two rows to where this taller page finds them.
+            let (row, width) = (atlas.cb_row as usize, cfg.alt_x.min(x_page) as usize * 2);
+            atlas.pixels.copy_within(0..width, rows as usize * row);
+            let last = (rows as usize - 1) * row;
+            atlas.pixels.copy_within(last..last + width, (new_h as usize - 1) * row);
+        }
         atlas.crop(new_w, new_h);
     }
 
@@ -471,8 +511,8 @@ pub fn room_objects(room_name: &str, cfg: &Config) -> Vec<String> {
 /// Whether the objects' textures pack into an x_page × y_page page (no output, no log).
 pub fn fits(object_names: &[String], x_page: i32, y_page: i32, cfg: &Config) -> bool {
     let trial = Config { quiet_fit: true, ..cfg.clone() };
-    let (mut names, mut dirs, mut error) = (Vec::new(), Vec::new(), false);
-    lookup_textures(object_names, &mut names, &mut dirs, &trial, &mut std::io::sink());
+    let (mut names, mut dirs, mut alternates, mut error) = (Vec::new(), Vec::new(), Vec::new(), false);
+    lookup_textures(object_names, &mut names, &mut dirs, &mut alternates, &trial, &mut std::io::sink());
     let mut textures = load_textures("trial", &names, &dirs, x_page, y_page, &trial, &mut error);
     let mip_page = textures.iter().any(|texture| mipmap::selected(texture, &trial));
     let ar = AllocationRestrictions {
@@ -480,7 +520,7 @@ pub fn fits(object_names: &[String], x_page: i32, y_page: i32, cfg: &Config) -> 
         x_align: trial.x_align, y_align: trial.y_align,
         align_to_size_multiple: trial.align_to_size_multiple && !mip_page, k: 16 / 4,
     };
-    texture_fit_all(&mut textures, x_page, y_page, &ar, "trial", &trial, &mut std::io::sink(), &mut error);
+    texture_fit_all(&mut textures, &alternates, x_page, y_page, &ar, "trial", &trial, &mut std::io::sink(), &mut error);
     !error
 }
 
@@ -518,8 +558,9 @@ pub fn process_objects(
 
     let mut texture_names: Vec<String> = Vec::new();
     let mut texture_dirs:  Vec<String> = Vec::new();
+    let mut alternates:    Vec<String> = Vec::new();
 
-    lookup_textures(object_names, &mut texture_names, &mut texture_dirs, cfg, log);
+    lookup_textures(object_names, &mut texture_names, &mut texture_dirs, &mut alternates, cfg, log);
 
     let _ = writeln!(log, "]</p>");
 
@@ -550,7 +591,7 @@ pub fn process_objects(
     };
 
     let mut atlas = texture_fit_all(
-        &mut textures, x_page, y_page, &ar_tex, room_name, cfg, log, global_error,
+        &mut textures, &alternates, x_page, y_page, &ar_tex, room_name, cfg, log, global_error,
     );
 
     if cfg.mip_mapping && !*global_error {
@@ -641,9 +682,24 @@ mod lighting_tests {
             slots.extend(chunk(code, &[]));
             assert!(companion_maps(&chunk(code, &power)).is_none());
         }
-        assert_eq!(companion_maps(&slots).unwrap(), ["irradiance.tga"]);
+        assert_eq!(companion_maps(&slots).unwrap().0, ["irradiance.tga"]);
         for bad in [vec![], power.clone(), [map.clone(), power].concat(), [map.clone(), map].concat()] {
             assert!(companion_maps(&chunk(b"LMAP", &bad)).is_none());
         }
+    }
+
+    #[test]
+    fn metal_names_its_other_pictures() {
+        let name = |text: &[u8]| { let mut field = [0; MATERIAL_NAME_LEN]; field[..text.len()].copy_from_slice(text); field };
+        let one = chunk(b"ALT1", &name(b"code.tga"));
+        let two = chunk(b"ALT2", &name(b"flat.tga"));
+        let number = chunk(b"STRN", &[0; 4]);
+        let (maps, others) = companion_maps(&chunk(b"METL", &[one.clone(), two, number.clone()].concat())).unwrap();
+        assert!(maps.is_empty());
+        assert_eq!(others, ["code.tga", "flat.tga"]);
+        assert!(companion_maps(&chunk(b"METL", &number)).unwrap().1.is_empty());
+        assert!(companion_maps(&chunk(b"METL", &chunk(b"ALT1", &[0; MATERIAL_NAME_LEN]))).is_none());
+        assert!(companion_maps(&chunk(b"METL", &chunk(b"RLF ", &name(b"x.tga")))).is_none());
+        assert!(companion_maps(&chunk(b"IMPA", &one)).is_none());
     }
 }

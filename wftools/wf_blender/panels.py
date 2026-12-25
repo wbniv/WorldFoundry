@@ -398,6 +398,10 @@ class WF_PT_material_shader(bpy.types.Panel):
             for code in controls:
                 self.layout.prop(mat, 'wf_' + code, slider=True)
             self.layout.label(text="Preview in World Foundry")
+        if mat.get('wf_shader') == 'METL':
+            for code in ('SHIN', *shaders.METAL_CHOICES, *shaders.METAL_MAPS):
+                self.layout.prop(mat, 'wf_' + code)
+            self.layout.label(text="An ordinary surface until the level's Metal settings pick a shader")
 
 
 _CODES = tuple(shaders.SHADERS)
@@ -427,6 +431,20 @@ def register():
             get=lambda mat: float(mat.get(key, value)),
             set=lambda mat, v: mat.__setitem__(key, v))
 
+    material.wf_SHIN = control('wf_SHIN', "Shine", shaders.METAL_SHINE)
+    material.wf_GRAN = bpy.props.EnumProperty(
+        name="Grain", items=[(str(i), name, name) for i, name in enumerate(shaders.GRAINS)],
+        get=lambda mat: int(mat.get('wf_GRAN', 0)), set=lambda mat, i: mat.__setitem__('wf_GRAN', i))
+    material.wf_GRUP = bpy.props.IntProperty(
+        name="Group of parts", min=0, max=shaders.METAL_CHOICES['GRUP'] - 1,
+        get=lambda mat: int(mat.get('wf_GRUP', 0)), set=lambda mat, i: mat.__setitem__('wf_GRUP', i))
+
+    def picture(key, label):
+        return bpy.props.StringProperty(name=label, get=lambda mat: mat.get(key, ""),
+                                        set=lambda mat, name: mat.__setitem__(key, name))
+
+    for n, code in enumerate(shaders.METAL_MAPS, 2):
+        setattr(material, 'wf_' + code, picture('wf_' + code, f"Picture {n}"))
     for code, (label, value) in shaders.CONTROLS.items():
         setattr(material, 'wf_' + code, control('wf_' + code, label, value))
     for cls in _CLASSES:
@@ -434,7 +452,8 @@ def register():
 
 
 def unregister():
-    for prop in ['wf_shader_picker', 'wf_relief', 'wf_lightmap', 'wf_ESTR'] + ['wf_' + code for code in shaders.CONTROLS]:
+    for prop in ['wf_shader_picker', 'wf_relief', 'wf_lightmap', 'wf_ESTR', 'wf_SHIN'] + \
+            ['wf_' + code for code in (*shaders.CONTROLS, *shaders.METAL_CHOICES, *shaders.METAL_MAPS)]:
         delattr(bpy.types.Material, prop)
     for cls in reversed(_CLASSES):
         bpy.utils.unregister_class(cls)

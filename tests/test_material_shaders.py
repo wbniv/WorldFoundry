@@ -41,7 +41,8 @@ int main(int argc, char** argv) {
     unsigned tag=0;
     if (!wfshader::decode(bytes.data(),bytes.size(),std::stoul(argv[1]),slots,tag)) return 1;
     for (const auto& s:slots)
-        std::cout << s.code << ' ' << s.strength << ' ' << s.gloss << ' ' << s.roughness << ' ' << s.relief << '\n';
+        std::cout << s.code << ' ' << s.strength << ' ' << s.gloss << ' ' << s.roughness << ' ' << s.relief << (s.code == wfshader::METL ? std::string(s.other[0]) + ' ' + s.other[1] + ' '
+            + std::to_string(s.grain) + ' ' + std::to_string(s.group) : "") << '\n';
 }
 """)
     exe = folder/'decode'
@@ -64,7 +65,7 @@ int main() {
     renderer.SetMaterialShader(paint); // zero relief is deliberately disabled
     std::fprintf(stderr, "begin active draws\n");
     for (int frame = 0; frame < 3; ++frame) {
-        for (unsigned code : {wfshader::IMPA, wfshader::SKYI, wfshader::WCOL, wfshader::WLIN, wfshader::IMPA}) {
+        for (unsigned code : {wfshader::IMPA, wfshader::SKYI, wfshader::WCOL, wfshader::WLIN, wfshader::METL, wfshader::IMPA}) {
             paint.code = code;
             paint.strength = 1.f;
             renderer.SetMaterialShader(paint);
@@ -85,8 +86,9 @@ int main() {
         'SKYI unavailable for this backend, using STND',
         'WCOL unavailable for this backend, using STND',
         'WLIN unavailable for this backend, using STND',
+        'METL unavailable for this backend, using STND',
     ]
-    assert result.stdout.count('DrawTriangle=5 ') == 3
+    assert result.stdout.count('DrawTriangle=6 ') == 3
 
 
 def test_registry_and_default_path(monkeypatch):
@@ -168,6 +170,37 @@ def test_watercolor_slots(decoder):
     for tag in ('WCOL', 'WLIN'):
         bad = chunk(tag, chunk('STRN', bytes(4)))
         assert decoder(bad, 1).returncode != 0
+        with pytest.raises(ValueError):
+            read(bad, 1)
+
+
+METAL = {'wf_shader': 'METL', 'wf_ALT1': 'code.tga', 'wf_ALT2': 'flat.tga', 'wf_SHIN': .5, 'wf_GRAN': 1, 'wf_GRUP': 3}
+
+
+def test_metal_slots(decoder):
+    plain = {'wf_shader': 'METL', 'wf_SHIN': 1.0, 'wf_GRAN': 0, 'wf_GRUP': 0}
+    slots = [(METAL, 18, 'gear.tga', 1), ({}, 2, 'base.tga', 1), ({'wf_shader': 'METL'}, 0, '', 1)]
+    data = sh.encode(slots, chunk, 'gear')[8:]
+    mats = [dict(flags=f, tex=t) for _, f, t, _ in slots]
+    sh.decode(data, mats, 'gear')
+    assert [m.get('shader') for m in mats] == [METAL, None, plain]
+    rows = decoder(data, 3).stdout.decode().splitlines()
+    assert rows[0].split()[1] == '32768' and rows[0].split()[4:] == ['code.tga', 'flat.tga', '1', '3']
+    assert rows[2].split()[1] == '65536' and rows[2].split()[4:] == ['0', '0']
+
+
+def test_metal_rejects_what_it_cannot_draw(decoder):
+    for flags, texture, opacity, extra in [
+            (6, 'a.tga', 1, {}), (66, 'a.tga', 1, {}), (130, 'a.tga', 1, {}), (2, 'a.tga', .9, {}),
+            (0, '', 1, {'wf_ALT1': 'b.tga'}), (0, '', 1, {'wf_GRAN': 1}), (2, 'a.tga', 1, {'wf_GRUP': 4}),
+            (2, 'a.tga', 1, {'wf_GRAN': 4}), (2, 'a.tga', 1, {'wf_SHIN': 1.1})]:
+        with pytest.raises(ValueError, match='gear MSHD slot 0'):
+            sh.encode([({'wf_shader': 'METL', **extra}, flags, texture, opacity)], chunk, 'gear')
+    good = sh.encode([(METAL, 2, 'gear.tga', 1)], chunk, 'gear')[8:]
+    number = lambda code, value: chunk('METL', chunk(code, struct.pack('<I', value)))
+    for bad in [good[:-4] + struct.pack('<I', 4), good.replace(b'ALT2', b'ALT1'), good.replace(b'code.tga', b'\0' * 8),
+                number('GRAN', 4), number('STRN', 65537), number('RLF ', 0)]:
+        assert decoder(bad, 1).returncode == 1
         with pytest.raises(ValueError):
             read(bad, 1)
 

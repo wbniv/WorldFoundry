@@ -39,6 +39,10 @@ def variants(style):
     yield from ("", "#define WF_PLANAR 1\n", "#define WF_SCENE 1\n", wash, wash + "#define WF_SCENE 1\n",
             wash + opaque, wash + textured, wash + ordinary, opaque, textured, ordinary,
             ordinary + "#define WF_IMPASTO 1\n", ordinary + "#define WF_SKYI 1\n")
+    # METL: cut-out pictures, opaque pictures and plain colours, alone and under the washes.
+    for kind in ("#define WF_TEX_MODE 1\n", textured, opaque + "#define WF_TEX_MODE 0\n"):
+        metal = "#define WF_NO_PALETTE 1\n#define WF_METL 1\n" + kind
+        yield from (metal, wash + metal)
 
 
 @pytest.mark.skipif(not os.environ.get("DISPLAY"), reason="requires an X11 GL context")

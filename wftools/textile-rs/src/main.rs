@@ -37,6 +37,7 @@ fn usage() -> ! {
     eprintln!("  -pagey=N             Page height [2048]");
     eprintln!("  -permpagex=N         Permanent page width [128]");
     eprintln!("  -permpagey=N         Permanent page height [512]");
+    eprintln!("  -altx=N              METL's ALT1 and ALT2 pictures go right of this column, the rest left of it [0: anywhere]");
     eprintln!("  -palx=N              Palette width [320]");
     eprintln!("  -paly=N              Palette height [8]");
     eprintln!("  -alignx=(N|w)        X-alignment [16] (w=texture width)");
@@ -124,6 +125,8 @@ fn main() {
             cfg.perm_x_page = v.parse().unwrap_or(cfg.perm_x_page);
         } else if let Some(v) = arg.strip_prefix("-permpagey=") {
             cfg.perm_y_page = v.parse().unwrap_or(cfg.perm_y_page);
+        } else if let Some(v) = arg.strip_prefix("-altx=") {
+            cfg.alt_x = v.parse().unwrap_or(cfg.alt_x);
         } else if let Some(v) = arg.strip_prefix("-palx=") {
             cfg.pal_x_page = v.parse().unwrap_or(cfg.pal_x_page);
         } else if let Some(v) = arg.strip_prefix("-paly=") {

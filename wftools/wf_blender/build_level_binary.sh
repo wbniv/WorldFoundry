@@ -105,6 +105,7 @@ PAGEX=256
 PAGEY=256
 PERMPAGEX=256
 PERMPAGEY=256
+ALTX=0           # METL's other pictures go right of this column of the page, the ordinary ones left of it
 KEEPROOMPAGE=0   # 1: a one-room level keeps its room page instead of joining the perm page
 MIPMAP_TEXTURES=""
 SEPARATE_TEXTURES=""
@@ -125,7 +126,7 @@ fi
 "$TEXTILE" -ini="$LEVEL.ini" -Tlinux -outdir="$TEXTILE_OUT_DIR" \
   -transparent=0,0,0 \
   -pagex=$PAGEX -pagey=$PAGEY \
-  -permpagex=$PERMPAGEX -permpagey=$PERMPAGEY \
+  -permpagex=$PERMPAGEX -permpagey=$PERMPAGEY -altx=$ALTX \
   -palx=256 -paly=8 \
   -alignx=w -aligny=h \
   -flipyout -powerof2size \
