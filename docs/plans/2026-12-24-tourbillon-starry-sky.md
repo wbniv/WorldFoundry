@@ -1,6 +1,6 @@
 # A starry sky for the Triple-axis Tourbillon
 
-**Status:** built 2026‑12‑24; checked in the desktop engine; cast1 measurement and your look on the TV to come. · **Asked:** "change turbillion's background (does it have any?) to be a skydome with stars that twinkle and such"
+**Status:** built 2026‑12‑24; checked in the desktop engine; passed on cast1 2026‑12‑25 at 43.5 to 50.1 fps, and approved on the TV. · **Asked:** "change turbillion's background (does it have any?) to be a skydome with stars that twinkle and such"
 
 ## Does it have a background now?
 
@@ -238,7 +238,7 @@ Today's clock, without the sky, on cast1, three launches of the pack built at 09
     Plain vs HEAD: differing pixels 17962 over 8 levels 0 max 8 mean diff of those 1.6
     ```
 
-    **FAIL** as written: not pixel for pixel. The brass pixels differ by at most 8 of 255 (one step of a 16-bit texture), from the one-texel inset. Without the inset, 369 edge pixels differed by up to 35. The background and everything untextured are the same.
+    **FAIL** as written: not pixel for pixel. The brass pixels differ by at most 8 of 255 (one step of a 16-bit texture), from the one-texel inset. Without the inset, 369 edge pixels differed by up to 35. The background and everything untextured are the same. Since then every brass surface has been repainted, so there is no longer an old picture to match.
 7. Follow Time of day captured at Day, Dusk and Night.
 
 
@@ -265,6 +265,17 @@ Today's clock, without the sky, on cast1, three launches of the pack built at 09
 
     **FAIL:** installed and verified by hash, but 17.9 to 18.3 fps, under the 30 fps floor. The clock was already at 18.4 to 18.9 fps without the sky. These runs are on the pack with the connected rings; three earlier attempts with the sky alone were refused for storage, then one launch gave 17.53 fps.
 
+    Again on 2026‑12‑25, in the full pack with the painted textures, which cut the clock from about 90,000 vertices to 8,300:
+
+    ```console
+    $ task chromecast:profile DEVICE=chromecast-test-01 APP=clocks APK=clocks-full-47c5293a.apk LARGE_APK=336182131   (LEVEL triple_axis_tourbillon, ×3)
+    J-67e8dd8f0c41 installed 47c5293a  fps 43.50  p50 16.7 ms
+    J-36d4a45089dd installed 47c5293a  fps 49.48  p50 16.7 ms
+    J-4ed384cdff3d installed 47c5293a  fps 50.10  p50 16.7 ms
+    ```
+
+    **PASS:** 43.5 to 50.1 fps with the sky on.
+
 9. On the TV: the twinkling can be seen and is not distracting, and the clock still reads at Night. That is your call.
 
 
@@ -274,12 +285,12 @@ Today's clock, without the sky, on cast1, three launches of the pack built at 09
 
 ### Checklist
 
-- [x] **Steps recorded.** 1 to 7 above; 8 and 9 pending.
+- [x] **Steps recorded.** All nine above.
 - [x] **Tests.** New [`tests/test_tourbillon_sky.py`](../../tests/test_tourbillon_sky.py), 12 tests, in the linux-test container.
 - [x] **Regression guard.** n/a: new feature. The brass-edge bleed was found by step 6's pixel comparison, which has no unit test.
 - [x] **Baseline failures.** `test_global_level_settings.py`: 180 passed, 1 failed on `balconysettings.oas` (Off|On radio buttons), which this work does not touch.
 - [x] **Generated files fresh.** Level, settings header and schema, phone settings asset rebuilt from sources. Three settings rows moved the ID numbers of the Display and About rows; saved values are stored by name, so none is lost.
-- [x] **Real target.** cast1, three launches with the sky and connected rings; under the 30 fps floor (step 8). Installed on cast2 and the Pixel too.
+- [x] **Real target.** cast1, three launches with the sky and connected rings; under the 30 fps floor; over it since the textures (step 8). Installed on cast2 and the Pixel too.
 - [x] **Before and after evidence.** [before](2026-12-24-tourbillon-starry-sky/before.png), [after](2026-12-24-tourbillon-starry-sky/engine-night.png).
 - [x] **Shared state restored.** cast1 keeps its earlier pack (hash read back after each refused install); no setting was changed.
 - [x] **Docs.** This plan; a background note in the first tourbillon plan.
@@ -287,4 +298,4 @@ Today's clock, without the sky, on cast1, three launches of the pack built at 09
 - [x] **Commits.** Only my files and my own lines of `TODO.md`.
 - [x] **Cleanup.** The captures are in `build-docker/tourbillon-captures/` (ignored by Git).
 
-**Not verified:** the sky on a TV or a phone by me (your "looks good" is the only check); frame rate with the sky; how the twinkling looks in motion (only stills and pixel differences were checked); a portrait screen; OpenGL ES (only the desktop's Mesa).
+**Not verified:** the sky on a TV or a phone by me (your "looks good" is the only check); how the twinkling looks in motion (only stills and pixel differences were checked); a portrait screen; OpenGL ES (only the desktop's Mesa).

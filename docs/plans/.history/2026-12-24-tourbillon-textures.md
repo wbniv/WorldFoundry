@@ -3,6 +3,7 @@
 | [2026-12-25](https://github.com/wbniv/WorldFoundry/commit/ad17493c7) | Keep the cast1 captures and transcripts from the tourbillon texture test |
 | [2026-12-25](https://github.com/wbniv/WorldFoundry/commit/f46be1343) | Record cast1 frame rates for the three tourbillon versions |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/5c881688d) | Take a third clock into the tourbillon test pack |
+| [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/1a7bddec3) | Add a second tourbillon texture set painted by Codex |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/7885897e8) | Document painted textures, nested rotations and test packs |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/c1e464c38) | Paint the Triple-axis Tourbillon after its concept picture |
 
@@ -22,6 +23,11 @@ f46be1343	body	Painted 36.5 to 46.9 fps against 18.0 to 18.2 untextured in the s
 5c881688d	deleted	1
 5c881688d	files	1
 5c881688d	body	The task adds the clock at THIRD_REF (default tourbillon-textures-codex) as\ntriple_axis_tourbillon_codex when that branch exists.\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqMwFQ6ccdpbpsRCBAH
+1a7bddec3	author	Will Norris
+1a7bddec3	added	8
+1a7bddec3	deleted	0
+1a7bddec3	files	1
+1a7bddec3	body	The same fourteen textures, repainted by Codex's image generator to the same\nsizes and layouts. The generator takes their colour and keeps the code's own\nholes, so the cut-outs still fit the faces.\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqMwFQ6ccdpbpsRCBAH
 7885897e8	author	Will Norris
 7885897e8	added	9
 7885897e8	deleted	1

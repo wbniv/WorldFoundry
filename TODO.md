@@ -2,9 +2,7 @@
 
 ## Open
 
-- [verify T3] **Painted textures for the Triple-axis Tourbillon** — brushed brass bands with slots and jewels, painted wheels, balance, dial and base, after the concept picture; on branch `tourbillon-textures`, awaiting cast1 and Will's look. See [plan](docs/plans/2026-12-24-tourbillon-textures.md).
 - [T4] **Runtime lighting study on the Triple-axis Tourbillon** — highlights, relief and reflections worked out as the rings turn, to replace the painted-in light of the shipped Codex textures. Phases 0 and 1 need no engine change; Phases 2 to 4 wait for Will's yes. Also covers Ceramic glaze and normal mapping under Later shader comparisons. See [plan](docs/plans/2026-12-25-tourbillon-runtime-lighting.md).
-- [verify T3] **Starry sky for the Triple-axis Tourbillon** — replace the flat brown background with a sphere of stars that twinkle, a Milky Way and shooting stars; planned, awaiting Will's look. [plan](docs/plans/2026-12-24-tourbillon-starry-sky.md)
 - [T3] **Walden Ducks at twelve ducklings on cast1** — profile Ducklings 12, Paddle on and off, and the whistle; the director takes 5 to 6 ms a frame at seven, so cut its cost if twelve falls under 30 fps. [plan](docs/plans/2026-12-23-walden-ducks-level.md#phase-5-record)
 - [ ] **Reconcile Aquarium settings IDs and generated phone assets.** The shared settings registry tests report Sea Stars “Chocolate-chip stars” at field 129 in the Android asset and 132 in the descriptor. `python3 scripts/gen-aquarium-settings-assets.py --check` also lists stale assets across tanks. Compare each exported actor and compiled descriptor against the current inherited field layout before regenerating. Verify saved choices, reset and launch on representative tanks, then require both the generator check and `pytest -q tests/test_level_settings_registry.py` to pass. Preserve authored defaults and avoid changing unrelated Clocks assets.
 
@@ -359,6 +357,8 @@
 
 ## Done
 
+- ✅ 2026-12-25 — [tourbillon-textures] Codex texture set ships in WF Clocks; 43.5+ fps on cast1. See [plan](docs/plans/2026-12-24-tourbillon-textures.md).
+- ✅ 2026-12-25 — [tourbillon-sky] Stars, Milky Way, shooting stars; approved, 43.5+ fps on cast1. See [plan](docs/plans/2026-12-24-tourbillon-starry-sky.md).
 - ✅ 2026-12-24 — [tourbillon-rings] Rings hang on pins and bearings; passed on cast1. See [plan](docs/plans/2026-12-24-tourbillon-ring-joints.md).
 - ✅ 2026‑12‑23 — [Walden Ducks capture review](docs/plans/2026-12-23-walden-ducks-level.md#after-the-capture-review): thinner wake crests and a feathered wing patch; the legs were by design.
 - ✅ 2026‑12‑23 — [Walden Ducks level](docs/plans/2026-12-23-walden-ducks-level.md): cove, brood and schedules in the Clocks pack; cast1 holds 30 fps at seven ducklings.
@@ -804,7 +804,6 @@ _Auto-added from plan "Out of scope"/"Deferred" sections at commit time. Triage 
 - [verify] **2026-12-22-shared-tv-picker** — Verification section present but no PASS recorded — run + record the steps. _from [2026-12-22-shared-tv-picker.md](docs/plans/2026-12-22-shared-tv-picker.md)_  <!-- fp:b530e6b26a1a82cc -->
 - [verify] **2026-12-22-chromecast-auto-resolution** — Verification section present but no PASS recorded — run + record the steps. _from [2026-12-22-chromecast-auto-resolution.md](docs/plans/2026-12-22-chromecast-auto-resolution.md)_  <!-- fp:1d1faa09aaca8818 -->
 - [verify] **2026-12-22-static-mesh-culling-and-batching** — Verification section present but no PASS recorded — run + record the steps. _from [2026-12-22-static-mesh-culling-and-batching.md](docs/plans/2026-12-22-static-mesh-culling-and-batching.md)_  <!-- fp:7bd6a073c12ef3a5 -->
-- [verify] **2026-12-25-tourbillon-runtime-lighting** — Verification section present but no PASS recorded — run + record the steps. _from [2026-12-25-tourbillon-runtime-lighting.md](docs/plans/2026-12-25-tourbillon-runtime-lighting.md)_  <!-- fp:de8f42ce6ac6c9ba -->
 <!-- END auto-captured-deferrals -->
 - [ ] **(triage)** A second machine, and the rule that picks one for each minute (D10). — _from [2026-11-21-sixty-second-chain-reaction.md](docs/plans/2026-11-21-sixty-second-chain-reaction.md)_  <!-- fp:9ef908da50e937e2 -->
 - [ ] **(triage)** Sound (D8). — _from [2026-11-21-sixty-second-chain-reaction.md](docs/plans/2026-11-21-sixty-second-chain-reaction.md)_  <!-- fp:208c993d9c8f6dc6 -->

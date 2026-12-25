@@ -1,6 +1,6 @@
 # Painted textures for the Triple-axis Tourbillon
 
-**Status:** built 2026‑12‑24 on branch `tourbillon-textures` (worktree `.worktrees/tourbillon-textures`), checked in the desktop engine and measured on cast1; in a test pack on cast1, cast2 and the Pixel; not merged. · **Asked:** "put texture maps on the device, replicating as closely as possible the concept artwork"
+**Status:** built 2026‑12‑24 on branch `tourbillon-textures` (worktree `.worktrees/tourbillon-textures`), shipped 2026‑12‑25 with the Codex set in the full WF Clocks pack on cast1 and cast2; the Pixel’s install is queued until it reconnects. To be replaced if the [runtime lighting study](2026-12-25-tourbillon-runtime-lighting.md) succeeds. · **Asked:** "put texture maps on the device, replicating as closely as possible the concept artwork"
 
 ## What changed
 
@@ -62,7 +62,7 @@ Slots, holes and the gaps between spokes are **holes in the texture** (alpha 0, 
 
 ## A second set, painted by Codex
 
-Branch `tourbillon-textures-codex` (worktree `.worktrees/tourbillon-textures-codex`) has the same clock with the fourteen textures repainted by Codex's image generator at its highest effort, to the same sizes and layouts. They are the `<name>-source.png` files beside the generator; `generate.py` takes the colour from them and keeps the code's own holes, so the cut-outs still fit the faces. Codex's own view: the dial, the ruby settings, the large brass wheel and the bearing covers gained most, the two smallest wheels and the plain brass least.
+**This is the set that ships.** It was made on branch `tourbillon-textures-codex`: the same clock, with the fourteen textures repainted by Codex's image generator at its highest effort, to the same sizes and layouts. They are the `<name>-source.png` files beside the generator; `generate.py` takes the colour from them and keeps the code's own holes, so the cut-outs still fit the faces. Codex's own view: the dial, the ruby settings, the large brass wheel and the bearing covers gained most, the two smallest wheels and the plain brass least.
 
 ![Codex's fourteen textures, holes in magenta](2026-12-24-tourbillon-textures/codex-sheet.png)
 
@@ -70,7 +70,7 @@ Branch `tourbillon-textures-codex` (worktree `.worktrees/tourbillon-textures-cod
 
 ## Test pack
 
-`task build-clocks-tourbillon-test-apk` builds a WF Clocks pack with three entries: **Tourbillon, textured** (this branch, under the real level name so its settings work), **Tourbillon, untextured** (the clock as committed on `2026-new-level`, at its defaults) and **Tourbillon, Codex textures** (branch `tourbillon-textures-codex`, at its defaults). It uses the shipped app's package, so it replaces the full pack on a device until that is installed again.
+`task build-clocks-tourbillon-test-apk` builds a WF Clocks pack with three entries: **Tourbillon, this tree** (under the real level name so its settings work), **Tourbillon, untextured** (commit `1802323e4`, at its defaults) and **Tourbillon, code-painted textures** (commit `ad17493c7`, at its defaults). It uses the shipped app's package, so it replaces the full pack on a device until that is installed again.
 
 ## Docs
 
@@ -145,7 +145,18 @@ Branch `tourbillon-textures-codex` (worktree `.worktrees/tourbillon-textures-cod
 
 6. On the TV: it looks like the concept picture. That is your call.
 
-    Pending: yours.
+    Will, 2026‑12‑25: "for the bundle, ship the codex version until we've developed a real runtime replacement".
+
+    **PASS:** your call. The full pack on cast1:
+
+    ```console
+    $ task chromecast:profile DEVICE=chromecast-test-01 APP=clocks APK=clocks-full-47c5293a.apk LARGE_APK=336182131   (LEVEL triple_axis_tourbillon, ×3)
+    J-67e8dd8f0c41 installed 47c5293a  fps 43.50  p50 16.7 ms
+    J-36d4a45089dd installed 47c5293a  fps 49.48  p50 16.7 ms
+    J-4ed384cdff3d installed 47c5293a  fps 50.10  p50 16.7 ms
+    ```
+
+    <img src="2026-12-24-tourbillon-textures/shipped-cast1.png" width="700">
 
     Still up on cast1 after the computer’s reboot at 00:40 on 2026‑12‑25, at 30.5 fps in the
     [captured frame](../diagnostics/chromecast-capture-J-968752fefb31/screenshot.png); the saved clock choice was the Codex set.
@@ -157,10 +168,10 @@ Branch `tourbillon-textures-codex` (worktree `.worktrees/tourbillon-textures-cod
 - [x] **Tests.** 6 new, 15 joint tests, 62 other tourbillon and clock tests.
 - [x] **Baseline failures.** None in the tests run.
 - [x] **Generated files.** The tourbillon level files only.
-- [x] **Real target.** cast1: nine launches across the three versions.
+- [x] **Real target.** cast1: nine launches across the three versions, then three of the full pack.
 - [x] **Evidence.** Output under steps 1 to 4, pictures beside this plan.
-- [ ] **Shared state restored.** The test pack stands in for the full WF Clocks pack on cast1, cast2 and the Pixel, and cast1's clock choice is pinned to the tourbillon (it was Random).
+- [ ] **Shared state restored.** The full pack (`47c5293a`) is back on cast1 and cast2, checked by hash, and cast1's clock is Random again. The Pixel still has the test pack: its install (J‑750dce57f506) waits for it to reconnect.
 - [x] **Docs.** This plan, two HOWTOs, the level's README and pointers from three guides.
 - [x] **TODO.** `[verify T3]`.
-- [x] **Commits.** On branch `tourbillon-textures` only.
-- [ ] **Cleanup.** The worktree stays until the branch is merged.
+- [x] **Commits.** Merged into `2026-new-level`. Moon Lantern had borrowed this level's `brass-source.png`, which the Codex set replaced; it now has its own copy (`ec41cb453`).
+- [x] **Cleanup.** Both worktrees and branches removed after the merge.

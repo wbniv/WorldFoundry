@@ -15,7 +15,7 @@ What the engine can do today:
 | Relief (light catching small bumps) | Only for impasto | `RLF` input in the [material shaders](2026-12-20-material-shaders.md) |
 | Reflections of surroundings | Flat water and floors only | [Planar reflections](../howto/shaders.md#planar-reflections) |
 
-The Codex set ships in WF Clocks now and is the look to beat. It runs at 32.7, 43.7 and 34.7 fps on cast1 over three launches, against our usual floor of 30.
+The Codex set ships in WF Clocks now and is the look to beat. In the full pack it runs at 43.5, 49.5 and 50.1 fps on cast1 over three launches (32.7, 43.7 and 34.7 in the earlier test pack), against our usual floor of 30.
 
 ## What each step should look like
 
