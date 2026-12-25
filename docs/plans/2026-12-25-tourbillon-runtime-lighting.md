@@ -78,14 +78,15 @@ flowchart TD
 
 ### Settings
 
-New live rows in the clock's Level Settings, defaulting to what ships. Will, 2026‑12‑25: "for this level specifically, and in large part because it is a study, offer all reasonable options as level settings (including which shader(s) to use)".
+New live rows in the clock's Level Settings. The clock's own look defaults to what ships. Will, 2026‑12‑25: "for this level specifically, and in large part because it is a study, offer all reasonable options as level settings (including which shader(s) to use)".
 
 | Row | Values | Default |
 |---|---|---|
 | Metal | Painted light, Runtime light | Painted light |
 | Highlights | Off, Blinn–Phong, GGX, Brushed | Off |
 | Phase 2's other choices: shader per group of parts, maps, strength, sharpness, stretch, metal colour | Being worked out in Phase 2 | What ships |
-| Lighting, Turn, Raise, Brightness, Warmth, Room light, Movement, Form depth, Form opacity | [Phase 3](#phase-3-control-of-the-lighting) | What ships |
+| Lighting, Turn, Raise, Brightness, Warmth, Room light, Movement | [Phase 3](#phase-3-control-of-the-lighting) | What ships |
+| Form depth, Form opacity | [Phase 3](#the-form-depth-and-opacity) | About 50% and 70% |
 | Relief | 0 to 100% | 0% |
 | Reflections | 0 to 100% | 0% |
 
@@ -170,8 +171,8 @@ Today the form is painted flat over everything. With a **depth** it stands at a 
 
 | Row | Values | Default |
 |---|---|---|
-| Form depth | 0 to 100%: nearest the viewer to behind everything | 0%, as today |
-| Form opacity | 0 to 100% | 100%, as today |
+| Form depth | 0 to 100%: nearest the viewer to behind everything | 50% |
+| Form opacity | 0 to 100% | 70% |
 
 - **The words never fade.** Opacity changes the backgrounds only.
 - **The backgrounds must not stack.** The form paints a dark sheet, then the panel, then each row. Made see-through one by one, 70% would hide about 97% of the clock behind a row. Each point gets one background, so 70% means 70%.
@@ -189,7 +190,9 @@ flowchart TD
 
 **Work.** The engine draws the form's panel and words through separate paths, and only the glyph path can test depth now. The panel path needs the same test on GL and Metal. Levels with bloom or reduced resolution draw the scene to a separate target, so its depths have to be made available there; this clock does not use that, so it comes first. Drawing the clock behind an open form also costs frames, to be measured on cast1.
 
-**Where the rows go.** On this clock first. If you like them on the TV, they move to the Display sheet that every level shares.
+**Defaults (Will agreed, 2026‑12‑25).** This clock opens its form among the rings, at about 50% depth and 70% opacity; the exact numbers are settled on the TV. The clock itself still looks as it ships. Every other level keeps today's solid form in front, 0% and 100%.
+
+**Where the rows go.** On this clock first. If you like them on the TV, they move to the Display sheet that every level shares, with each level choosing its own defaults.
 
 ### What the engine could add
 

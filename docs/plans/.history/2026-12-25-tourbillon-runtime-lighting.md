@@ -1,11 +1,17 @@
 | Date | Change |
 |------|--------|
+| [2026-12-25](https://github.com/wbniv/WorldFoundry/commit/6b69968d7) | Plan a settings form with depth and opacity for the tourbillon's lighting phase |
 | [2026-12-25](https://github.com/wbniv/WorldFoundry/commit/b1c2f42e2) | Add a lighting control phase to the tourbillon study, with five ideas to try |
 | [2026-12-25](https://github.com/wbniv/WorldFoundry/commit/7ecdf9f73) | Give the tourbillon unlit textures and relief maps, and measure its baseline |
 | [2026-12-25](https://github.com/wbniv/WorldFoundry/commit/43aca8f6a) | Close the tourbillon textures and starry sky: shipped, 43.5 to 50.1 fps on cast1 |
 | [2026-12-25](https://github.com/wbniv/WorldFoundry/commit/c0b573b86) | Plan the tourbillon runtime lighting study |
 
 <!--history-meta v1
+6b69968d7	author	Will Norris
+6b69968d7	added	50
+6b69968d7	deleted	13
+6b69968d7	files	1
+6b69968d7	body	The form hides and pauses the level today, so a lamp could not be seen while it is moved. Steering by arrow keys joins the recommended set.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqMvEdss8qsJZt9F1Uc
 b1c2f42e2	author	Will Norris
 b1c2f42e2	added	95
 b1c2f42e2	deleted	19
