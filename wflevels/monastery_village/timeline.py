@@ -30,6 +30,7 @@ import water as W  # noqa: E402  the shared water module: scroll_offset, with cl
 import day_night as DNS  # noqa: E402  the shared day-night module: daylight with clockexpr's sm, sky with its ite, the lights
 from clockexpr import Program, X, absx, asinr, cosr, floor, frac, fmod, ite, mn, mx, prop, sinr, sm, sqrtx, trow, tseg, tval  # noqa: E402
 import layout as L  # noqa: E402
+import mani  # noqa: E402
 import paths as PA  # noqa: E402
 
 TAU = math.tau
@@ -882,6 +883,11 @@ def program():
 
     # the dial
     real_hr, real_mi, real_sc = (X('v', k) for k in ('rh', 'rm', 'rs'))
+    set_('clockface', prop(None, 'Clockface', 1))
+    digital = P.var('clockface') > .5
+    P.cell(L.RACK_CELL, ite(digital, 1, 0))
+    P.cell(L.DIAL_CELL, ite(digital, 0, 1))
+    mani.animate(P, real_hr, real_mi, real_sc, digital)
     w('minute_hand', 'b', (real_mi + real_sc / 60) / 60)
     w('hour_hand', 'b', (fmod(real_hr, 12) + real_mi / 60 + real_sc / 3600) / 12)
 
@@ -1061,7 +1067,7 @@ def program():
     night = dl < .5
     for i in range(len(L.LAMPS)):
         P.cell(L.LAMP_CELL0 + i, ite(lights_on & night & (frac(t / LAMP_PERIODS[i] + .13 * i) < .88), 1, 0))
-    P.cell(L.DIALLIT_CELL, ite(lights_on & ((mday >= 1050) | (mday < 330)), 1, 0))
+    P.cell(L.DIALLIT_CELL, ite((P.var('clockface') < .5) & lights_on & ((mday >= 1050) | (mday < 330)), 1, 0))
     for i in range(len(L.LINES)):
         P.fin(f'Line{i}', wind * 1.1 + .3 * i, (.22 if L.LINES[i][7] == 'cloth' else .14) + .10 * gust)
 
@@ -1346,8 +1352,9 @@ def selftest():
     assert frame(12, 0, 0)[1][L.VULTURE_CELL] == 1 and frame(0, 0, 0)[1][L.VULTURE_CELL] == 0
     assert frame(7, 0, 0)[1][L.SMOKE_CELLS[0]] == 1 and frame(12, 0, 0)[1][L.SMOKE_CELLS[0]] == 0
     assert frame(7, 0, 0, houses=0)[1][L.SMOKE_CELLS[0]] == 0
-    assert frame(12, 0, 0)[1][L.DIALLIT_CELL] == 0 and frame(21, 40, 0)[1][L.DIALLIT_CELL] == 1
-    assert frame(21, 40, 0, lights=0)[1][L.DIALLIT_CELL] == 0
+    assert frame(21, 40, 0)[1][L.DIALLIT_CELL] == 0
+    assert frame(21, 40, 0, effects={'Clockface': 0})[1][L.DIALLIT_CELL] == 1
+    assert frame(21, 40, 0, lights=0, effects={'Clockface': 0})[1][L.DIALLIT_CELL] == 0
     assert sum(frame(21, 40, i / 3)[1][L.LAMP_CELL0 + 1] for i in range(60)) in range(40, 60) and frame(12, 0, 0)[1][L.LAMP_CELL0] == 0
     # legs swing while a yak walks out (and are still in its stable), cymbals clash, the mill drum turns with the water wheel
     walk = {t: [hour_frame(12, YAK_LEAVE + i / 10)[0][f'Yak0Legs{t}', 'a'] for i in range(0, int(YAK_OUT_SECONDS * 10))]

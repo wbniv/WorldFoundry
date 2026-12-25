@@ -14,6 +14,7 @@ wind time, amplitude, sweep and spread), which the host records; the stacks stay
 """
 from __future__ import annotations
 
+import json
 import subprocess
 import sys
 import tempfile
@@ -45,7 +46,7 @@ HOST = (mm.HOST
 assert HOST.count("mg-tick") == 1 and "(int)id == 178" in HOST and '"V %d' in HOST, "the Minute Machine host changed: patch points not found"
 CONSTANTS = ["X_POS", "Y_POS", "Z_POS", "ROTATION_A", "ROTATION_B", "ROTATION_C", "WALL_HOUR", "WALL_MINUTE", "WALL_SECOND", "WALL_DAY"]
 
-FIELDS = {"Camera motion": 129, "Window lights": 130, "Snowfall": 131, "Houses": 134, "Prayer wheels": 135, "Cloud sea": 136, "Flag flapping speed": 137, "Chimney smoke": 138, "Cliffs and court": 139, "Terraces": 140, "Retaining walls": 141, "Waterfall": 142, "Prayer flags": 143, "Smaller terrace stone": 144, "Smaller terrace earth": 145, "Waterfall streaks": 146, "Simplified waterfall": 147, "Dancer models": 148, "Time of day": 150}
+FIELDS = json.loads((ROOT / "wflevels/monastery_village/actor-map.json").read_text())["fields"]
 AXES = {"x": "X_POS", "y": "Y_POS", "z": "Z_POS", "a": "ROTATION_A", "b": "ROTATION_B", "c": "ROTATION_C"}
 
 
@@ -60,7 +61,7 @@ class Host:
         for label, value in (("Camera motion", still), ("Window lights", lights), ("Snowfall", snow), ("Houses", houses),
                              ("Prayer wheels", wheels), ("Cloud sea", cloud), ("Flag flapping speed", flag_speed), ("Chimney smoke", smoke)):
             self.proc.stdin.write(f"P {who} {FIELDS[label]} {value}\n")
-        for label in (*L.PERFORMANCE_VISIBILITY, 'Dancer models'):
+        for label in (*L.PERFORMANCE_VISIBILITY, "Dancer models", "Clockface"):
             self.proc.stdin.write(f"P {who} {FIELDS[label]} {(effects or {}).get(label, 1)}\n")
         for label in ('Smaller terrace stone', 'Smaller terrace earth'):
             self.proc.stdin.write(f"P {who} {FIELDS[label]} {(effects or {}).get(label, 0)}\n")
@@ -270,6 +271,12 @@ def run(tmp: Path):
                     compare(f"{h:02}:{m:02} time of day {choice} still={still}", host.frame(h, m, s),
                             tl.frame(h, m, s, day=WINTER, still=still, effects={'Time of day': choice}), ids, ix, bad, worst)
                     count += 1
+        for mode in (1, 0, 1):
+            effects = {'Clockface': mode}
+            host.settings(0, 1, 0, effects=effects)
+            compare(f"clockface {mode}", host.frame(0, 0, .6),
+                    tl.frame(0, 0, .6, day=WINTER, effects=effects), ids, ix, bad, worst)
+            count += 1
         for minute, second in ((0, 10), (45, 4), (5, 0)):
             for step, mode in enumerate((1, 0, 1)):
                 effects = {'Dancer models': mode}

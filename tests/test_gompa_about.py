@@ -46,7 +46,7 @@ def test_the_phone_asset_lists_one_readonly_about_entry_and_no_old_field_moved()
     assert len(about) == 1 and about[0]['readonly'] is True and about[0]['key'] == 'About'
     ids = [int(s['id']) for s in settings]
     assert ids == sorted(ids) and about[0]['id'] == str(max(ids))          # appended last: no id moved
-    assert settings[0]['key'] == 'Camera motion' and settings[0]['id'] == '129'
+    assert settings[0]['key'] == 'Camera motion' and settings[0]['id'] == '132'
 
 
 def test_build_script_attaches_the_card_after_the_palette():

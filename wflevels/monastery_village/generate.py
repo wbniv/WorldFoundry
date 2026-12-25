@@ -187,7 +187,7 @@ def build_mesh(name, m):
     mesh = bpy.data.meshes.new(name)
     mesh.from_pydata(m.vertices, [], m.faces)
     mesh.update()
-    lit = name.startswith(('LitWindows', 'SnowFlight', 'DialLit', 'Lamps', 'Fall', 'WaterfallBrink'))
+    lit = name.startswith(('LitWindows', 'SnowFlight', 'DialLit', 'Mani', 'Lamps', 'Fall', 'WaterfallBrink'))
     explicit = hasattr(m, 'uvs')                       # the yaks carry their own UVs into the yak sheet
     plain = (flat if name.startswith(('Vulture', 'WaterWheel', 'WaterFlume')) else fallsheet if name.startswith('FallSheet') else fall if name.startswith('Fall')
              else glow if lit else mist if name.startswith('CloudLayer')

@@ -30,7 +30,7 @@ FIELDS = {"Camera motion": (0, 1, 0), "Window lights": (0, 1, 1), "Snowfall": (0
           "Flag flapping speed": (0, 200, 100), "Chimney smoke": (0, 1, 1), "Cliffs and court": (0, 1, 1),
           "Terraces": (0, 1, 1), "Retaining walls": (0, 1, 1), "Waterfall": (0, 1, 1), "Prayer flags": (0, 1, 1),
           "Smaller terrace stone": (0, 1, 0), "Smaller terrace earth": (0, 1, 0),
-          "Waterfall streaks": (0, 1, 1), "Simplified waterfall": (0, 1, 1), "Dancer models": (0, 1, 1), "Time of day": (0, 4, 0)}
+          "Waterfall streaks": (0, 1, 1), "Simplified waterfall": (0, 1, 1), "Dancer models": (0, 1, 1), "Clockface": (0, 1, 1), "Time of day": (0, 4, 0)}
 
 
 def test_the_reference_model_checks_itself():

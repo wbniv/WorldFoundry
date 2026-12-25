@@ -19,6 +19,7 @@ for _module in (WATER_MODULE, SMOKE_MODULE):
         sys.path.insert(0, str(_module))
 from clock_mesh import Mesh  # noqa: E402
 import layout as L  # noqa: E402
+import mani  # noqa: E402
 import translucency as TR  # noqa: E402  the shared smoke and cloud module (docs/howto/cuckoo-clock-village/smoke-and-translucency.md)
 import water as W  # noqa: E402  the shared water module (docs/howto/cuckoo-clock-village/water.md)
 import yaks  # noqa: E402
@@ -587,16 +588,17 @@ def monastery(t):
     for sx in (x0 - .5, x1 + .5):
         for sy in (y0 - .4, y1 + .4):
             ellipsoid(m, (sx, sy, z + 6.2), (.3, .3, .5), 'gold', 8, 4)
+    mani.build(t, L.DIAL, L.RACK_CELL)
     # the dial: a face on the tower; numerals and minute marks are painted in clock-face.png
     d = L.DIAL
-    dial = t.mesh('Dial')
+    dial = t.mesh('Dial', visibility=L.DIAL_CELL)
     dial.disc_y(d['x'], d['z'], d['r'] + .2, d['y'] + .03, 'gold', 36)
     dial.disc_y(d['x'], d['z'], d['r'], d['y'] + .015, 'cream', 36)
     dial.disc_y(d['x'], d['z'], .11, d['y'] - .1, 'gold', 10)
     lit = t.mesh('DialLit', visibility=L.DIALLIT_CELL)                       # the face glows from dusk (self-lit)
     lit.disc_y(d['x'], d['z'], d['r'], d['y'] + .008, 'cream', 36)
     for name, length, width, dy in (('hour_hand', 1.1, .17, -.03), ('minute_hand', 1.6, .11, -.06)):
-        h = t.mesh(name, (d['x'], d['y'], d['z']))
+        h = t.mesh(name, (d['x'], d['y'], d['z']), visibility=L.DIAL_CELL)
         h.box((-width / 2, dy - .03, -.2), (width / 2, dy, length), 'dark')
     # the yak stable
     sx0, sy0, sx1, sy1 = L.STABLE

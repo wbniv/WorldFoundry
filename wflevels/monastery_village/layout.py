@@ -340,7 +340,7 @@ def _pole(k):
 
 
 STRINGS = [  # x0, y0, z0, x1, y1, z1, sag
-    (2.6, 12.6, 35.2, -2.6, -22.8, _pole(2), 2.4),         # tower to the pole at the first big turn
+    (-0.3, 11.0, 24.6, -2.6, -22.8, _pole(2), 2.4),        # hall roof to the first turn, clear of both clockfaces
     (11.4, 12.6, 35.2, 53.0, -1.0, 14.0, 2.4),            # tower to the far pinnacle
     (-0.3, 11.0, 24.6, -39.6, 8.0, _pole(1), 1.3),         # hall roof to the pole above the second big turn
     (-45.2, -20.6, _pole(0), -2.6, -22.8, _pole(2), 1.2),   # over the lower village, foot of the climb to the first big turn
@@ -511,6 +511,7 @@ SKY_CELLS = (284, 285, 286)
 # one cell per site, so the Houses and Prayer wheels settings switch whole sites on and off.
 CARAVAN_CELLS = (204, 217, 218, 219)          # caravan yaks 1 to 3, the herder
 PACK_CELL, VILLAGER_CELL0, VULTURE_CELL, DIALLIT_CELL, LAMP_CELL0 = 205, 206, 208, 210, 211
+DIAL_CELL, RACK_CELL = 1140, 1141
 SMOKE_CELLS = (209, 221, 222)
 PERFORMANCE_VISIBILITY = {
     'Cliffs and court': (223, ('Rock',)),

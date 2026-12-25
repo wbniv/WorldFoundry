@@ -23,6 +23,7 @@ TYPEHEADER(Monastery Settings,MonasterySettings)
     TYPEENTRYINT32(Waterfall streaks,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Show the waterfall's moving streak and foam layers")
     TYPEENTRYINT32(Simplified waterfall,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Use fewer and wider animated waterfall streaks")
     TYPEENTRYINT32(Dancer models,,0,1,1,"Original|Shared",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Compare six complete dancers with one shared body and separate masks")
+    TYPEENTRYINT32(Clockface,,0,1,1,"Dial|Prayer wheels",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Show the original dial or four prayer wheels with 24-hour local time")
     PROPERTY_SHEET_FOOTER
     @* After the fields above: MonasterySettings::update() reads two of them at their place in the structure.
     @include clocktime.inc
