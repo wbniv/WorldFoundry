@@ -1,11 +1,17 @@
 | Date | Change |
 |------|--------|
+| [2026-12-25](https://github.com/wbniv/WorldFoundry/commit/ad17493c7) | Keep the cast1 captures and transcripts from the tourbillon texture test |
 | [2026-12-25](https://github.com/wbniv/WorldFoundry/commit/f46be1343) | Record cast1 frame rates for the three tourbillon versions |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/5c881688d) | Take a third clock into the tourbillon test pack |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/7885897e8) | Document painted textures, nested rotations and test packs |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/c1e464c38) | Paint the Triple-axis Tourbillon after its concept picture |
 
 <!--history-meta v1
+ad17493c7	author	Will Norris
+ad17493c7	added	3
+ad17493c7	deleted	0
+ad17493c7	files	1
+ad17493c7	body	Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqMvEdss8qsJZt9F1Uc
 f46be1343	author	Will Norris
 f46be1343	added	19
 f46be1343	deleted	5
