@@ -1,6 +1,6 @@
 # Engine lighting: lamps for every material, shadows and long highlights
 
-**Status:** steps 1 to 3 built and checked on the desktop 2026‑12‑26 ([results](#results-of-steps-1-to-3-on-the-desktop)), all off by default. **Their cost on cast1 is not measured yet.** Steps 4 to 9 are for later. · **Asked:** "i am more than open to extending engine's lighting capabilities […] compare lighting capabilities and try to achieve at least parity"
+**Status:** steps 1 to 3 built and checked on the desktop 2026‑12‑26 ([results](#results-of-steps-1-to-3-on-the-desktop)), all off by default. Merged the same day. **Their cost on cast1 is not measured yet.** Steps 4 to 9 are for later. · **Asked:** "i am more than open to extending engine's lighting capabilities […] compare lighting capabilities and try to achieve at least parity"
 
 ## Context
 
@@ -121,6 +121,22 @@ The four new rows, after Movement on the Lighting sheet, here with every one cha
 - **Brass near a close lamp still turns yellow** before it turns white. Holding the light down helps but does not cure it; step 9 would.
 - **A strip shows only in a highlight,** so with every part on Plain the row does almost nothing.
 - **Expect a short stop when a row is first switched on,** while new programs are linked: six for each new combination on this clock. Not timed on cast1.
+
+### Checked again before merging
+
+2026‑12‑26, by the session that merged it, on an engine built from the committed source after the varying fix. I read the engine code, the clock's lamp script and the new count test. I did not read every document and check script.
+
+| Check | Result |
+|---|---|
+| The clock at its defaults against the merged engine, six states | 0 of 921,600 pixels differ, same programs |
+| Baseline, Færy Garden and Midnight Painters, two moments each | 0 pixels differ outside the frame‑rate counter |
+| `lamps_gl` on the real renderer | ok |
+| `test_shader_varyings.py` | 6,248 programs, at most 13 of 15 vectors used |
+| The clock's tests, the settings field names and the light types, with the count test | 64 passed |
+| Every Lighting row | All 42 change the picture |
+| A form open over a loading level | 1 passed |
+
+**Not run again:** the shadow reference, the Debug build and the shader compile test. Nothing here says what a lamp costs on cast1.
 
 ### Waiting for cast1
 
@@ -335,7 +351,7 @@ Steps 4 to 9; more than three lamps; ray tracing, live bounced light, screen-spa
 - [x] **Shared state restored.** Nothing was put on a device.
 - [x] **Docs.** The lighting HOWTO's Lamps in a place, the shader HOWTO, the scripted light controls, the level README and the clock's plan.
 - [ ] **TODO.** The coordinator keeps it.
-- [ ] **Commits.** On `tourbillon-lighting`: `d1d5575da` lamps, `383927fbc` shadows, `8e8add953` strip, `55469f9f1` a form over a loading level, `b8b426d00` the checkbox, `e89dd540c` the varying limit. Merging is the coordinator's.
+- [x] **Commits.** On `tourbillon-lighting`: `d1d5575da` lamps, `383927fbc` shadows, `8e8add953` strip, `55469f9f1` a form over a loading level, `b8b426d00` the checkbox, `e89dd540c` the varying limit. Checked again and merged into `2026-new-level` the same day.
 - [ ] **Cleanup.** The worktree stays for the measurements.
 
 **Not verified:** anything on cast1, above all the cost of each step in the 20–40 s close-up and the stop when programs are first linked; Apple Metal; the web; impasto under a lamp in a real level (checked on the renderer alone); how it looks to you. No feature of steps 4 to 9 has been measured.
