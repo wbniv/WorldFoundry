@@ -193,6 +193,20 @@ int main()
         float part = 1; for (const RBBlocker& each : one.blocker) part *= seen(each, world(x, y), lamp, down);
         sum += std::abs(got[y * N + x] - plain(world(x, y)) * part); }
     std::printf("%-34s mean difference %.4f\n", scene, sum / (N * N / 4)); check(sum / (N * N / 4) < .02f, "light differs");
+    // Under a style or a wash each pixel finds its own place in a blocker's frame; the shadows must not move.
+    // Both are set too weak to show.
+    for (const int washes : {1, 2, 3}) {
+        scene = washes == 1 ? "four blockers under a style" : washes == 2 ? "four blockers under a wash" : "four blockers under both";
+        RBStyleShading style = {}; style.eyeToWorld[0] = style.eyeToWorld[5] = style.eyeToWorld[10] = style.eyeToWorld[15] = 1;
+        if (washes & 1) style.waterFlags = RBUnderwater::PixelDistance;
+        if (washes & 2) style.watercolor.wash = 1e-6f;
+        const int before = linked(); backend->SetStyleShading(style);
+        const auto have = draw(one, down); float most = 0;
+        for (int i = 0; i < N * N; ++i) most = std::max(most, std::abs(have[i] - got[i]));
+        std::printf("%-34s largest difference from none %.4f\n", scene, most);
+        check(most < 1.5f / 255 && linked() == before + 1, "the shadows moved, or it is not another program");
+    }
+    backend->SetStyleShading({});
     // A lamp far off is the sun it stands for, in every material: matte, raised paint and both metal highlights.
     backend->SetProjection(60, 1, 1, 20);
     PixelMap white(PixelMap::MEMORY_VIDEO, 2, 2), relief(PixelMap::MEMORY_VIDEO, 2, 2);

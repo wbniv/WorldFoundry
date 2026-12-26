@@ -2,7 +2,6 @@ R"LAMP(
 #ifdef WF_LAMPS
 // Lamps in a place (docs/howto/lighting.md, "Lamps in a place"). Everything here is in eye space. A lamp whose place has
 // w = 0 is a sun: the place is then the direction to it, one unit long, and every distance comes out as 1.
-in vec3 v_lampEye, v_lampNormal;
 uniform vec4 u_lampPlace[WF_LAMPS];
 uniform vec4 u_lampFall[WF_LAMPS];      // power, 1 / reach squared, softening, size (below 0: no shadows)
 uniform vec3 u_lampColor[WF_LAMPS];
@@ -15,7 +14,14 @@ uniform vec3 u_lampAlong[WF_LAMPS];     // from the middle to one end
 float lampLight[WF_LAMPS];              // how much of each lamp reaches this pixel; highlights use it too
 
 #ifdef WF_BLOCKERS
-in vec3 v_blocked[WF_BLOCKERS];         // this pixel in each blocker's own frame
+// This pixel in each blocker's own frame, from the corners unless a wash needs the room (see kVS).
+#if !defined(WF_STYLE) && !defined(WF_WATERCOLOR)
+in vec3 v_blocked[WF_BLOCKERS];
+#define blocked(j) v_blocked[j]
+#else
+uniform mat4x3 u_blockFrame[WF_BLOCKERS];
+#define blocked(j) (u_blockFrame[j] * vec4(v_lampEye, 1.0))
+#endif
 uniform vec4 u_blockLamp[WF_BLOCKERS * WF_LAMPS];
 uniform vec3 u_blockShape[WF_BLOCKERS]; // radius, inner radius, half length
 // Half the width of a shadow's edge at the blocker, `t` of the way to the lamp: the lamp as wide as it looks from there.
@@ -53,7 +59,7 @@ float shadeCapsule(vec3 a, vec4 lamp, vec3 shape, float size, float near) {
     float edge = shadeEdge(t, size);
     return smoothstep(-edge, edge, length(a + d * t - vec3(0.0, 0.0, z)) - shape.x);
 }
-#define WF_BLOCK(shade, j) shade(v_blocked[j], u_blockLamp[i * WF_BLOCKERS + j], u_blockShape[j], u_lampFall[i].w, 0.02 * unit)
+#define WF_BLOCK(shade, j) shade(blocked(j), u_blockLamp[i * WF_BLOCKERS + j], u_blockShape[j], u_lampFall[i].w, 0.02 * unit)
 #endif
 
 // The lamps' matte light, to be multiplied by the bare surface colour. Fills in lampLight.
