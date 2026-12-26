@@ -741,14 +741,17 @@ WFGame::StepFrame(bool do_swap, Scalar* out_dt)
     // The input below may close settings (or consume its final release).
     // This frame's elapsed time was measured while the modal was still up;
     // start simulation on the next frame instead of charging it to the level.
-    const bool settingsPausedAtFrameStart = settings.pausesLevel();
+    // A level sets its camera as it runs: paused before that it would never draw, and Android would wait for
+    // its first frame for good.
+    const bool hasView = _curLevel->camera() && _curLevel->camera()->ValidView();
+    const bool settingsPausedAtFrameStart = hasView && settings.pausesLevel();
     if(settings.ownsInput())_curLevel->RefreshHardwareInput();
     auto buttons=uint32_t(_curLevel->GetMailboxes().ReadMailbox(1909).AsFloat());
     if(settings.gesture(buttons,_deltaTime.AsFloat())&&planted::state().active){auto& mb=_curLevel->GetMailboxes();mb.WriteMailbox(625,Scalar::one-mb.ReadMailbox(625));}
     propertyui::inputHost(buttons);
 
     pacing.mark(Pacing::UpdateStart);
-	if ( !DebugServer_IsPaused() && !settingsPausedAtFrameStart && !settings.pausesLevel() ) {
+	if ( !DebugServer_IsPaused() && !settingsPausedAtFrameStart && !(hasView && settings.pausesLevel()) ) {
 #ifdef WF_RUNTIME_DIAGNOSTICS
 		DebugServer_DiagnosticSimulation();
 #endif
