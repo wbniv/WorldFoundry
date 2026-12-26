@@ -9,6 +9,12 @@ includes:
     optional: true
     flatten: true
 
+env:
+  # The Android Gradle wrapper (8.9) cannot run on Java 25, the host's default since 2026-12-26 (it stops with only
+  # "What went wrong: 25.0.5.1"). Use the installed Java 21 or 17; a JAVA_HOME already in the environment wins.
+  JAVA_HOME:
+    sh: 'for d in "${JAVA_HOME:-}" /usr/lib/jvm/java-21-openjdk-amd64 /usr/lib/jvm/java-17-openjdk-amd64; do if [ -n "$d" ] && [ -x "$d/bin/java" ]; then echo "$d"; break; fi; done'
+
 tasks:
 
   beech-bench:build:
