@@ -171,8 +171,8 @@ def test_the_audit_prints_every_row_and_strict_fails_exactly_when_a_reachable_le
 def test_no_settings_holder_declares_an_on_off_setting_as_off_on_radio_buttons():
     """Every on/off setting is a checkbox. A 0..1 choice labelled Off|On draws as Off/On segments and looks
     different from the rest of the form."""
-    for oas in holders():
-        assert '"Off|On"' not in oas.read_text(), f"{oas.name}: declare it as a checkbox (see global_settings.inc)"
+    wrong = [oas.name for oas in holders() if '"Off|On"' in oas.read_text()]
+    assert not wrong, f"{', '.join(wrong)}: declare it as a checkbox (see global_settings.inc)"
 
 
 # Every level of both packs carries the global sheet and has a capabilities file

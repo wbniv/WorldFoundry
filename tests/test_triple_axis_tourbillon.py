@@ -52,7 +52,7 @@ def test_lighting_and_form_rows_and_their_defaults():
         'Room light':('100','0','100'),'Lamp distance':('100','0','100'),'Spread':('100','10','100'),'Form depth':('50','0','100'),'Form opacity':('70','0','100')}
     choices={s['key']:[o['label'] for o in s['options']] for s in rows if s['type']=='choice'}
     assert choices=={'Lighting':['As now',*_lighting().SCENES],'Movement':['Still','Slow circle','Swing','Minute hand','Follow the day'],
-                     'Lamp shape':['Point','Strip'],'Ring shadows':['Off','On']}
+                     'Lamp shape':['Point','Strip']}
     assert all(s['value']=='0' for s in rows if s['type']=='choice')
     assert [s['key'] for s in rows if s['group']=='Lighting']==list(_lighting().ROWS)
     # Help wraps at 84 letters and only two lines fit; a longer one runs into the buttons' line.

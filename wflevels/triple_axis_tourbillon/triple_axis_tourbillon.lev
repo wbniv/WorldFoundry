@@ -1196,7 +1196,7 @@
 		{ 'I32' { 'NAME' "Lamp distance" } { 'DATA' 100l } { 'STR' "100" } }
 		{ 'I32' { 'NAME' "Spread" } { 'DATA' 100l } { 'STR' "100" } }
 		{ 'I32' { 'NAME' "Lamp shape" } { 'STR' "Point" } }
-		{ 'I32' { 'NAME' "Ring shadows" } { 'STR' "Off" } }
+		{ 'I32' { 'NAME' "Ring shadows" } { 'DATA' 0l } { 'STR' "0" } }
 		{ 'I32' { 'NAME' "Metal" } { 'STR' "Painted light" } }
 		{ 'I32' { 'NAME' "Rings" } { 'STR' "Plain" } }
 		{ 'I32' { 'NAME' "Wheels" } { 'STR' "Plain" } }
