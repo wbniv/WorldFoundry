@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-26](https://github.com/wbniv/WorldFoundry/commit/f2af09953) | Record the lighting study's Phase 3, first half: lamps and the open form hold 30 fps on cast1 |
 | [2026-12-26](https://github.com/wbniv/WorldFoundry/commit/55f60ebbc) | Draw the standing form's backgrounds with a plain shader, so the open form holds 30 fps on cast1 |
 | [2026-12-26](https://github.com/wbniv/WorldFoundry/commit/7f1ce2655) | Give the tourbillon's viewer its lamps, and let its settings form stand among the rings |
 | [2026-12-26](https://github.com/wbniv/WorldFoundry/commit/31864d0ef) | Approve Phase 3 of the lighting study, with the engine's new lamps |
@@ -14,6 +15,11 @@
 | [2026-12-25](https://github.com/wbniv/WorldFoundry/commit/c0b573b86) | Plan the tourbillon runtime lighting study |
 
 <!--history-meta v1
+f2af09953	author	Will Norris
+f2af09953	added	122
+f2af09953	deleted	12
+f2af09953	files	1
+f2af09953	body	Baseline's pause on the TV and the restore of cast1's full pack are queued, not run: cast1 is offline.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqMvEdss8qsJZt9F1Uc
 55f60ebbc	author	Will Norris
 55f60ebbc	added	10
 55f60ebbc	deleted	10

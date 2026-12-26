@@ -1,6 +1,6 @@
 # Runtime lighting study on the Triple-axis Tourbillon
 
-**Status:** Phases 0 and 1 done 2026‑12‑25 ([results](#results-of-phases-0-and-1)); the clock that ships is unchanged. Phase 2 done 2026‑12‑25 ([results](#results-of-phase-2)): highlights are in the engine and in the clock's settings, all off by default. Phase 3, [control of the lighting](#phase-3-control-of-the-lighting), approved 2026‑12‑26 in full. Its first half, all five ideas and the see-through form, is built ([results](#results-of-the-first-half-of-phase-3)); the [new kinds of lamp](2026-12-25-engine-lighting.md) come next. · **Asked:** "ship the codex version until we've developed a real runtime replacement"
+**Status:** Phases 0 and 1 done 2026‑12‑25 ([results](#results-of-phases-0-and-1)); the clock that ships is unchanged. Phase 2 done 2026‑12‑25 ([results](#results-of-phase-2)): highlights are in the engine and in the clock's settings, all off by default. Phase 3, [control of the lighting](#phase-3-control-of-the-lighting), approved 2026‑12‑26 in full. Its first half, all five ideas and the see-through form, is built, checked and merged ([results](#results-of-the-first-half-of-phase-3)); it still has to be tried on the TV. The [new kinds of lamp](2026-12-25-engine-lighting.md) are under way. · **Asked:** "ship the codex version until we've developed a real runtime replacement"
 
 ## Context
 
@@ -411,6 +411,20 @@ Every launch is one camera lap of 60 seconds, with the installed pack checked b
 - **How much room is left under 30 is still not known,** for the reason given in Phase 2.
 
 ![Screen captures from the TV: a lamp scene, and the form standing in it](2026-12-25-tourbillon-runtime-lighting/phase3-tv.png)
+
+### Checked again before merging
+
+2026‑12‑26, by the session that merged it, on an engine built from scratch from the committed source. I read the engine, settings and lamp code first, not every test and document.
+
+| Check | Result |
+|---|---|
+| Step 1, the clock's tests | 75 passed, 1 skipped |
+| Step 1 and step 8, every Metal, Highlights and Lighting row, on the final engine | All 68 change the picture |
+| Step 2, defaults against Phase 2 | 0 of 921,600 pixels differ, all four moments |
+| Step 3, Baseline, Færy Garden and Midnight Painters | 0 pixels differ outside the frame‑rate counter, all six pictures |
+| Step 9, the form and the steering | PASS, every line |
+
+**Not run again:** the frame rates, and Baseline's pause on cast1. cast1 has been out of reach since 15:39 that day. The PC that runs the device coordinator lost its Wi‑Fi at 15:38:36, and at 16:00 cast1 and cast2 both answered for casting but refused the debugging connection. Wireless debugging has to be switched on again at the TV.
 
 ### To repeat it
 

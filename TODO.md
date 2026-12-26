@@ -806,6 +806,7 @@ _Auto-added from plan "Out of scope"/"Deferred" sections at commit time. Triage 
 - [verify] **2026-12-22-shared-tv-picker** — Verification section present but no PASS recorded — run + record the steps. _from [2026-12-22-shared-tv-picker.md](docs/plans/2026-12-22-shared-tv-picker.md)_  <!-- fp:b530e6b26a1a82cc -->
 - [verify] **2026-12-22-chromecast-auto-resolution** — Verification section present but no PASS recorded — run + record the steps. _from [2026-12-22-chromecast-auto-resolution.md](docs/plans/2026-12-22-chromecast-auto-resolution.md)_  <!-- fp:1d1faa09aaca8818 -->
 - [verify] **2026-12-22-static-mesh-culling-and-batching** — Verification section present but no PASS recorded — run + record the steps. _from [2026-12-22-static-mesh-culling-and-batching.md](docs/plans/2026-12-22-static-mesh-culling-and-batching.md)_  <!-- fp:7bd6a073c12ef3a5 -->
+- [verify] **2026-12-25-engine-lighting** — Verification section present but no PASS recorded — run + record the steps. _from [2026-12-25-engine-lighting.md](docs/plans/2026-12-25-engine-lighting.md)_  <!-- fp:5aac28409065bd7d -->
 <!-- END auto-captured-deferrals -->
 - [ ] **(triage)** A second machine, and the rule that picks one for each minute (D10). — _from [2026-11-21-sixty-second-chain-reaction.md](docs/plans/2026-11-21-sixty-second-chain-reaction.md)_  <!-- fp:9ef908da50e937e2 -->
 - [ ] **(triage)** Sound (D8). — _from [2026-11-21-sixty-second-chain-reaction.md](docs/plans/2026-11-21-sixty-second-chain-reaction.md)_  <!-- fp:208c993d9c8f6dc6 -->

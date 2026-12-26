@@ -1,6 +1,6 @@
 # Engine lighting: lamps for every material, shadows and long highlights
 
-**Status:** steps 1 to 3 approved 2026‑12‑26 as the second half of the clock's Phase 3; they start when the first half is on the TV. Nothing built yet; steps 4 to 9 are for later. · **Asked:** "i am more than open to extending engine's lighting capabilities […] compare lighting capabilities and try to achieve at least parity"
+**Status:** steps 1 to 3 approved 2026‑12‑26 as the second half of the clock's Phase 3; under way since 2026‑12‑26, on the desktop first because cast1 is out of reach. Nothing merged yet; steps 4 to 9 are for later. · **Asked:** "i am more than open to extending engine's lighting capabilities […] compare lighting capabilities and try to achieve at least parity"
 
 ## Context
 
