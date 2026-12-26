@@ -230,6 +230,18 @@ int main()
         std::printf("%-34s brightest %d, largest difference from the sun %d of 255\n", scene, *std::max_element(want.begin(), want.end()), most);
         check(most <= 2, "a far lamp is not the sun");
         check(kind.code == wfshader::STND || *std::max_element(want.begin(), want.end()) > 160, "no highlight to compare");
+        // A strip lights every pixel at least as much as its own middle does, a strip of no length.
+        put(l.along, {0, 1e-3f, 0}); const auto dot = surface(away, m, true);
+        put(l.along, {0, 600, 0}); const auto strip = surface(away, m, true);
+        int wider = 0, darker = 0, lost = 0, apart = 0;
+        for (int i = 0; i < N * N; ++i) {
+            wider += strip[i] > dot[i] + 2; darker += strip[i] < dot[i] - 2; lost = std::max(lost, dot[i] - strip[i]);
+            apart = std::max(apart, std::abs(dot[i] - have[i]));
+        }
+        std::printf("%-34s as a strip: %d of %d pixels brighter, %d darker, by at most %d; one of no length differs from the point by %d\n",
+                    scene, wider, N * N, darker, lost, apart);
+        check(kind.code == wfshader::STND ? wider + darker == 0 : wider > 100, "the strip does not reach the highlight");
+        check(lost <= 2, "a strip took light away");
     }
     scene = "GL"; check(glGetError() == GL_NO_ERROR, "an error was raised");
     if (failures) { std::fflush(stderr); std::ifstream in(path); std::string line; while (std::getline(in, line)) std::puts(line.c_str()); }

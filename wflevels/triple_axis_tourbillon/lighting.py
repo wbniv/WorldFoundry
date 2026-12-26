@@ -3,8 +3,8 @@
 Plan docs/plans/2026-12-25-tourbillon-runtime-lighting.md, Phase 3. The level has one ambient light (Room light) and three
 lamps: `Sun`, the only one that shipped, then `Lamp2` and `Lamp3`, black until a scene lights them. A lamp has a bearing (0
 from the viewer, 90 from the right, 180 from behind) and a height above level, both in degrees. The engine's light travels
-along its actor's +X, so bearing b is a heading of b + 90 and height h a roll of h. The first lamp can also come close
-and narrow to a spot, and the rings can block the lamps (docs/plans/2026-12-25-engine-lighting.md).
+along its actor's +X, so bearing b is a heading of b + 90 and height h a roll of h. The first lamp can also come close,
+narrow to a spot and become a strip, and the rings can block the lamps (docs/plans/2026-12-25-engine-lighting.md).
 Times come from the wall clock, and every movement and flicker fits a whole number of times into its minute, so none jumps.
 """
 import joints
@@ -30,10 +30,11 @@ CLOSEST, FARTHEST = 4.2, 23                               # from the rings' shar
                                                           # and an actor that leaves its room is removed
 FAR = 100                                                 # of the Distance row: a sun
 POOL = 5.5                                                # the spot's radius at the centre as Spread nears 100
+STRIP, STRIP_VIEW = 5.2, .433                             # a strip's length, and the least it may look for its distance
 SHADOWED = LAMPS                                          # which lamps the rings block
 UP, DOWN, RIGHT, LEFT = 1 << 11, 1 << 12, 1 << 13, 1 << 14
 ROWS = ('Lighting', 'Turn', 'Raise', 'Brightness', 'Warmth', 'Room light', 'Movement',
-        'Lamp distance', 'Spread', 'Ring shadows')
+        'Lamp distance', 'Spread', 'Lamp shape', 'Ring shadows')
 # Scratch mailboxes. Turn and Raise with their fractions; seconds left of the dial; the first
 # lamp's place for the dial (x right, y away, z up); this frame's movement, power, tint and room light; the last
 # frame's scene, so the two spare lamps cost nothing while As now leaves them dark; then five a lamp.
@@ -54,7 +55,7 @@ def words(idx, owner, fields):
     def row(word, key):
         return f': {word} {owner} {fields[key]["index"]} property@ if else drop {fields[key]["default"]} then ;'
     lines = [row(word, key) for word, key in zip(('tl-scene', 'tl-turn', 'tl-raise', 'tl-bright', 'tl-warm', 'tl-room', 'tl-move',
-                                              'tl-near', 'tl-spread', 'tl-shade'), ROWS)]
+                                              'tl-near', 'tl-spread', 'tl-strip', 'tl-shade'), ROWS)]
     lines += [
         # Steering: the arrows move Turn and Raise, the same rows as the sliders. The fraction lives here while a key is held.
         f': tl-turn! dup tl-turn = if drop else {owner} {fields["Turn"]["index"]} property! drop then ;',
@@ -139,7 +140,8 @@ def words(idx, owner, fields):
         *(f'  dup {get(axis)} * {centre} + INDEXOF_{axis.upper()}_POS {sun} write-actor-mailbox' for axis, centre in zip('xyz', CENTRE)),
         '  drop', f'  tl-distance dup * 3 * INDEXOF_POINT_POWER {sun} write-actor-mailbox ;',
         f': tl-beam tl-far? tl-spread 100 = | if 0 else {POOL} tl-spread * 100 / tl-distance atan2-rev 720 * then INDEXOF_LAMP_CONE {sun} write-actor-mailbox ;',
-        f': tl-lamp tl-far? if 0 else tl-stand 1000 then INDEXOF_POINT_RANGE {sun} write-actor-mailbox tl-beam',
+        f': tl-length tl-strip if tl-far? if 10 else tl-distance then {STRIP_VIEW} * tl-far? 0 = if {STRIP} max then else 0 then INDEXOF_LAMP_LENGTH {sun} write-actor-mailbox ;',
+        f': tl-lamp tl-far? if 0 else tl-stand 1000 then INDEXOF_POINT_RANGE {sun} write-actor-mailbox tl-beam tl-length',
         *(f'  tl-shade INDEXOF_POINT_SHADOW {idx[name]} write-actor-mailbox' for name in SHADOWED), ' ;',
     ]
     room = f'{get("room")} * tl-room 100 / *'

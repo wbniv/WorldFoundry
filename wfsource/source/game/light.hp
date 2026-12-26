@@ -74,7 +74,7 @@ public:
     const Color& Tint() const { return _color; }
     float EffectivePower() const { return power * powerScale; }
     float power = 0, powerScale = 1, range = 1;     // a Lamp's reach is its range
-    float cone = 0;                                 // a Lamp's beam in degrees
+    float cone = 0, length = 0;                     // a Lamp's beam in degrees, and its strip
     bool shadow = true;
 
 protected:

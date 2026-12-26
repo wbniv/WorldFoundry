@@ -55,6 +55,17 @@ if 'lighting' in wanted:
     for movement in range(1, 5):
         compare(f'movement-{movement}', {**LAMP, 'Movement': movement}, 'lamp')
         compare(f'movement-{movement}-later', {**LAMP, 'Movement': movement, 'at': LATER}, 'lamp-later')
+    # The first lamp in a place. Spread needs it near; a strip shows only in a highlight.
+    near = jobs['near'] = {**LAMP, 'Lamp distance': 0}
+    pairs.append(('near', 'lamp'))
+    compare('halfway', {**LAMP, 'Lamp distance': 50}, 'near')
+    compare('spread10', {**near, 'Spread': 10}, 'near')
+    compare('spread60', {**near, 'Spread': 60}, 'spread10')
+    compare('ring-shadows', {**LAMP, 'Ring shadows': 1}, 'lamp')
+    compare('ring-shadows-near', {**near, 'Ring shadows': 1}, 'near')
+    jobs['shiny'], jobs['shiny-near'] = ({**EVERY(6, base), 'Metal': 2} for base in (LAMP, near))
+    compare('strip', {**jobs['shiny'], 'Lamp shape': 1}, 'shiny')
+    compare('strip-near', {**jobs['shiny-near'], 'Lamp shape': 1}, 'shiny-near')
     for name in ('left', 'right'):                    # the lamp 45 degrees to one side
         jobs[name] = {**LAMP, 'Turn': {'left': -5, 'right': 85}[name]}
 

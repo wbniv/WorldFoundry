@@ -45,6 +45,8 @@
     Scalar GetLamplimit() const { return Scalar::FromFixed32(Lamplimit); }
     fixed32 Lampcone;         /* Minumum: ( ((long) 0 * 65536.0)) Maximum: ( ((long) 180 * 65536.0)) */
     Scalar GetLampcone() const { return Scalar::FromFixed32(Lampcone); }
+    fixed32 Lamplength;         /* Minumum: ( ((long) 0 * 65536.0)) Maximum: ( ((long) 1024 * 65536.0)) */
+    Scalar GetLamplength() const { return Scalar::FromFixed32(Lamplength); }
     fixed32 Lampsize;         /* Minumum: ( ((long) 0 * 65536.0)) Maximum: ( ((long) 64 * 65536.0)) */
     Scalar GetLampsize() const { return Scalar::FromFixed32(Lampsize); }
     int32 Lampshadows;        /* Default: 1 */

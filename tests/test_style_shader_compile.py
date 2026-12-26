@@ -45,9 +45,9 @@ def variants(style):
     plain = "#define WF_LAMPS 1\n"
     shades = "shadeRing", "shadeRing", "shadeBall", "shadeCapsule"
     shadows = "#define WF_BLOCKERS 4\n#define WF_SHADE " + " * ".join(f"WF_BLOCK({s}, {j})" for j, s in enumerate(shades)) + "\n"
-    every = "#define WF_LAMPS 3\n#define WF_LAMP_CONE 1\n" + shadows
+    every = "#define WF_LAMPS 3\n#define WF_LAMP_CONE 1\n#define WF_LAMP_STRIP 1\n" + shadows
     metal = "#define WF_NO_PALETTE 1\n#define WF_METL 1\n" + textured
-    for lamp in (plain, plain + "#define WF_LAMP_CONE 1\n", plain + shadows, every):
+    for lamp in (plain, plain + "#define WF_LAMP_CONE 1\n", plain + "#define WF_LAMP_STRIP 1\n", plain + shadows, every):
         for surface in ("", opaque, textured, ordinary, ordinary + "#define WF_IMPASTO 1\n", "#define WF_BATCH 1\n" + opaque,
                         metal, metal + "#define WF_METL_LAMPS 3\n", metal + "#define WF_METL_LAMPS 3\n#define WF_METL_BLINN 1\n"):
             yield from (surface + lamp, wash + surface + lamp)

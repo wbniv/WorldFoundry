@@ -9,6 +9,9 @@ uniform vec3 u_lampColor[WF_LAMPS];
 #ifdef WF_LAMP_CONE
 uniform vec4 u_lampCone[WF_LAMPS];      // the way it shines, and the cosine at the beam's edge
 #endif
+#ifdef WF_LAMP_STRIP
+uniform vec3 u_lampAlong[WF_LAMPS];     // from the middle to one end
+#endif
 float lampLight[WF_LAMPS];              // how much of each lamp reaches this pixel; highlights use it too
 
 #ifdef WF_BLOCKERS

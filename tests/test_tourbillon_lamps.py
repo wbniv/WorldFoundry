@@ -1,6 +1,6 @@
 """The Triple-axis Tourbillon's first lamp in a place: the director's own words in the shipped zForth VM.
 
-Plan docs/plans/2026-12-25-engine-lighting.md, steps 1 and 2. What the engine draws from this is tests/lamps_gl.cc.
+Plan docs/plans/2026-12-25-engine-lighting.md, steps 1 to 3. What the engine draws from this is tests/lamps_gl.cc.
 """
 import math
 import re
@@ -45,7 +45,7 @@ def lamp(tmp_path_factory):
 
 def test_at_its_defaults_it_is_a_sun(lamp):
     told = lamp()
-    assert told["Sun"]["POINT_RANGE"] == told["Sun"]["LAMP_CONE"] == 0
+    assert told["Sun"]["POINT_RANGE"] == told["Sun"]["LAMP_CONE"] == told["Sun"]["LAMP_LENGTH"] == 0
     assert "X_POS" not in told["Sun"]
     assert all(told[name]["POINT_SHADOW"] == 0 for name in lighting.LAMPS)
 
@@ -75,6 +75,8 @@ def test_spread_narrows_a_near_lamp_only(lamp):
     assert lamp(Lamp_distance=0, Spread=100)["Sun"]["LAMP_CONE"] == 0 == lamp(Lamp_distance=100, Spread=10)["Sun"]["LAMP_CONE"]
 
 
-def test_ring_shadows(lamp):
+def test_strip_and_ring_shadows(lamp):
+    assert abs(lamp(Lamp_distance=0, Lamp_shape=1)["Sun"]["LAMP_LENGTH"] - lighting.STRIP) < .01
+    assert abs(lamp(Lamp_shape=1)["Sun"]["LAMP_LENGTH"] - 10 * lighting.STRIP_VIEW) < .01           # a sun, measured ten away
     told = lamp(Ring_shadows=1)
     assert [told[name]["POINT_SHADOW"] for name in lighting.LAMPS] == [1 if name in lighting.SHADOWED else 0 for name in lighting.LAMPS]

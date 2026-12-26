@@ -122,6 +122,10 @@ static const char* kVS =
     "out vec3 v_blocked[WF_BLOCKERS];\n"
     "uniform mat4x3 u_blockFrame[WF_BLOCKERS];\n"
     "#endif\n"
+    "#if defined(WF_LAMP_STRIP) && defined(WF_METL_LAMPS)\n"
+    "out vec3 v_stripView, v_stripTo[WF_LAMPS], v_stripAlong[WF_LAMPS];\n"
+    "uniform vec3 u_lampAlong[WF_LAMPS];\n"
+    "#endif\n"
     "#endif\n"
     "#ifdef WF_BATCH\n"
     "uniform mat4 u_projections[16], u_models[16];\n"
@@ -220,6 +224,14 @@ static const char* kVS =
     "            vec3 H = normalize(L + V);\n"
     "            v_glint[i] = vec4(dot(H, T), dot(H, B), dot(H, N), seen * dot(N, L));\n"
     "        }\n"
+    "#ifdef WF_LAMP_STRIP\n"
+    "        v_stripView = vec3(dot(V, T), dot(V, B), dot(V, N));\n"
+    "        for (int i = 0; i < WF_LAMPS; ++i) {\n"
+    "            vec3 to = u_lampPlace[i].xyz - v_lampEye * u_lampPlace[i].w;\n"
+    "            v_stripTo[i] = vec3(dot(to, T), dot(to, B), dot(to, N));\n"
+    "            v_stripAlong[i] = vec3(dot(u_lampAlong[i], T), dot(u_lampAlong[i], B), dot(u_lampAlong[i], N));\n"
+    "        }\n"
+    "#endif\n"
     "#endif\n"
     "#ifndef WF_INTERPOLATED\n"
     "        if (u_lighting == 2) {\n"
@@ -420,7 +432,15 @@ static const char* kFS =
     "    for (int i = 0; i < WF_LAMPS; ++i) {\n"
     "        vec3 to = u_lampPlace[i].xyz - v_paintEye * u_lampPlace[i].w, L = normalize(to);\n"
     "        float diffuse = max(0.0, dot(raised, L));\n"
+    "#ifdef WF_LAMP_STRIP\n"
+    // The place along the strip nearest to the line that the paint reflects into the eye.
+    "        vec3 R = reflect(-V, raised), along = u_lampAlong[i];\n"
+    "        float ahead = dot(R, along);\n"
+    "        float s = (dot(R, to) * ahead - dot(to, along)) / max(dot(along, along) - ahead * ahead, 1e-6);\n"
+    "        vec3 H = normalize(to + along * clamp(s, -1.0, 1.0)) + V;\n"
+    "#else\n"
     "        vec3 H = L + V;\n"
+    "#endif\n"
     "        float gloss = max(0.0, dot(raised, H) * inversesqrt(max(dot(H,H), 1e-6)));\n"
     "        float glint = u_impasto.y * amount * data.b * diffuse * pow(gloss, mix(96.0, 8.0, u_impasto.z));\n"
     "        delta += u_lampColor[i] * lampLight[i] * (albedo * (diffuse - max(0.0, dot(N, L))) + glint);\n"
@@ -441,12 +461,29 @@ static const char* kFS =
     "uniform vec3 u_metlLamp[WF_METL_LAMPS];\n"
     "uniform vec4 u_metl;\n"              // strength, squared width along and across the grain, the metal's own colour
     "uniform vec3 u_metlTexels;\n"        // the page's size, then how far a texel under the pixel widens the highlight
+    "#ifdef WF_LAMP_STRIP\n"
+    // A strip's half vector for the place along it that answers best: least squares over where the highlight lies,
+    // counted in its own widths, so a brushed one is followed across the grain too.
+    "in vec3 v_stripView, v_stripTo[WF_LAMPS], v_stripAlong[WF_LAMPS];\n"
+    "vec3 stripHalf(int i, vec2 widths) {\n"
+    "    vec3 V = normalize(v_stripView), to = v_stripTo[i], along = v_stripAlong[i];\n"
+    "    vec2 off = (to.xy + V.xy * length(to)) / widths;\n"
+    "    float s = -dot(off, along.xy) / max(dot(along.xy / widths, along.xy), 1e-6);\n"
+    "    return normalize(to + along * clamp(s, -1.0, 1.0)) + V;\n"
+    "}\n"
+    "#endif\n"
     "vec3 metalHighlight(vec3 albedo, float widen) {\n"
     "    float along = min(u_metl.y + widen, 1.0), across = max(u_metl.z, along);\n"
     "    vec3 glint = vec3(0.0);\n"
     "    for (int i = 0; i < WF_METL_LAMPS; ++i) {\n"
     // Interpolated between corners it is no longer a unit vector, so its own length is the measure.
     "        vec3 h = v_glint[i].xyz * v_glint[i].xyz;\n"
+    "#ifdef WF_LAMP_STRIP\n"
+    "        if (i < WF_LAMPS) {\n"
+    "            h = stripHalf(min(i, WF_LAMPS - 1), vec2(along, across));\n"
+    "            h *= h;\n"
+    "        }\n"
+    "#endif\n"
     "        float whole = h.x + h.y + h.z;\n"
     "#ifdef WF_METL_BLINN\n"
     "        float shape = pow(h.z / whole, 1.0 / along - 1.0);\n"
@@ -1066,7 +1103,7 @@ public:
             const int i = _lamps.count++;
             _lamps.slot[i] = lamp.slot;
             const bool sun = lamp.reach <= 0;
-            const float scale = sun ? .1f : 1.f, size = lamp.size * scale;         // a sun's size is measured ten units away
+            const float scale = sun ? .1f : 1.f, size = lamp.size * scale;         // a sun is measured ten units away
             turn(lamp.place, _lamps.place[i]);
             for (int r = 0; r < 3; ++r) _lamps.place[i][r] = sun ? _lightDir[lamp.slot][r] : _lamps.place[i][r] + _mv[12+r];
             _lamps.place[i][3] = sun ? 0.f : 1.f;
@@ -1075,7 +1112,10 @@ public:
             std::memcpy(_lamps.fall[i], fall, sizeof(fall));
             turn(lamp.axis, _lamps.cone[i]);
             _lamps.cone[i][3] = lamp.cone > 0 ? std::cos(lamp.cone) : -2.f;        // -2: every direction is inside
+            turn(lamp.along, _lamps.along[i]);
+            for (float& v : _lamps.along[i]) v *= scale;
             _lamps.beam |= lamp.cone > 0;
+            _lamps.strip |= dot(lamp.along, lamp.along) > 0;
             shaded |= lamp.shadows;
         }
         if (!_lamps.count || !shaded) return;
@@ -2375,14 +2415,14 @@ private:
     // Lamps in a place (gfx/lamps.inc): this camera's, ready for the shaders. The lit ones only.
     struct EyeLamps {
         int count = 0, blockers = 0, slot[RB_MAX_LIGHTS] = {}, shapes[RB_MAX_BLOCKERS] = {};
-        bool beam = false;
-        float place[RB_MAX_LIGHTS][4] = {}, fall[RB_MAX_LIGHTS][4] = {}, cone[RB_MAX_LIGHTS][4] = {};
+        bool beam = false, strip = false;
+        float place[RB_MAX_LIGHTS][4] = {}, fall[RB_MAX_LIGHTS][4] = {}, cone[RB_MAX_LIGHTS][4] = {}, along[RB_MAX_LIGHTS][3] = {};
         float blockFrame[RB_MAX_BLOCKERS][12] = {}, blockShape[RB_MAX_BLOCKERS][3] = {};
         float blockLamp[RB_MAX_LIGHTS * RB_MAX_BLOCKERS][4] = {};
         bool has(int light) const { for (int i = 0; i < count; ++i) if (slot[i] == light) return true; return false; }
     } _lamps;
     struct LampProgram : MetalProgram {
-        GLint place = -1, fall = -1, color = -1, cone = -1, blockFrame = -1, blockLamp = -1, blockShape = -1;
+        GLint place = -1, fall = -1, color = -1, cone = -1, along = -1, blockFrame = -1, blockLamp = -1, blockShape = -1;
     };
     enum { kLampGeneral, kLampOpaque, kLampTextured, kLampOrdinary, kLampImpasto, kLampPage, kLampMetal };
     // One program for each surface under each kind of lamp, linked when first drawn. Without a lamp there are none.
@@ -2393,6 +2433,7 @@ private:
         auto mark = [&](unsigned value, unsigned bits) { key |= value << shift; shift += bits; };
         mark(_lamps.count, 2);
         mark(_lamps.beam, 1);
+        mark(_lamps.strip, 1);
         mark(_lamps.blockers, 3);
         for (int j = 0; j < _lamps.blockers; ++j) mark(_lamps.shapes[j], 2);
         const auto known = _lampPrograms.find(key);
@@ -2405,6 +2446,7 @@ private:
         std::string source = surface < kLampMetal ? surfaces[surface] : MetalDefines(surface - kLampMetal);
         source += "#define WF_LAMPS " + std::to_string(_lamps.count) + "\n";
         if (_lamps.beam) source += "#define WF_LAMP_CONE 1\n";
+        if (_lamps.strip) source += "#define WF_LAMP_STRIP 1\n";
         if (_lamps.blockers) {
             static const char* const shades[] = {"shadeRing", "shadeBall", "shadeCapsule"};
             source += "#define WF_BLOCKERS " + std::to_string(_lamps.blockers) + "\n#define WF_SHADE ";
@@ -2419,11 +2461,12 @@ private:
         entry.fall = at("u_lampFall");
         entry.color = at("u_lampColor");
         entry.cone = at("u_lampCone");
+        entry.along = at("u_lampAlong");
         entry.blockFrame = at("u_blockFrame");
         entry.blockLamp = at("u_blockLamp");
         entry.blockShape = at("u_blockShape");
-        std::fprintf(stderr, "Lamp program linked for draw (surface %u, %d lamps%s, %d blockers)\n", surface, _lamps.count,
-                     _lamps.beam ? ", beam" : "", _lamps.blockers);
+        std::fprintf(stderr, "Lamp program linked for draw (surface %u, %d lamps%s%s, %d blockers)\n", surface, _lamps.count,
+                     _lamps.beam ? ", beam" : "", _lamps.strip ? ", strip" : "", _lamps.blockers);
         return &entry;
     }
     void UploadLamps(const LampProgram& entry)
@@ -2434,6 +2477,7 @@ private:
         glUniform4fv(entry.fall, _lamps.count, _lamps.fall[0]);
         glUniform3fv(entry.color, _lamps.count, color[0]);
         if (_lamps.beam) glUniform4fv(entry.cone, _lamps.count, _lamps.cone[0]);
+        if (_lamps.strip) glUniform3fv(entry.along, _lamps.count, _lamps.along[0]);
         if (!_lamps.blockers) return;
         glUniformMatrix4x3fv(entry.blockFrame, _lamps.blockers, GL_FALSE, _lamps.blockFrame[0]);
         glUniform4fv(entry.blockLamp, _lamps.count * _lamps.blockers, _lamps.blockLamp[0]);

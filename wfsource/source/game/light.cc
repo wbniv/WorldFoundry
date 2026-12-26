@@ -72,6 +72,7 @@ Light::Light(const SObjectStartupData* startupData)
         power = myOAD->GetLamppower().AsFloat();
         range = myOAD->GetLampreach().AsFloat();
         cone = myOAD->GetLampcone().AsFloat();
+        length = myOAD->GetLamplength().AsFloat();
         shadow = myOAD->Lampshadows != 0;
     }
     else if(myOAD->lightType == DIRECTIONAL_LIGHT)
@@ -126,10 +127,12 @@ Matrix34 Light::Frame(const Actor* parent) const
 bool Light::Lamp(RBLamp& lamp, const Actor* parent, bool blockers) const
 {
     lamp.shadows = shadow && blockers;
-    if (range <= 0 && !lamp.shadows) return false;       // a sun has no place, so no beam either
+    const bool strip = length > 0;
+    if (range <= 0 && !lamp.shadows && !strip) return false;       // a sun has no place, so no beam either
     const Matrix34 frame = Frame(parent);
     for (int i = 0; i < 3; ++i) {
         lamp.axis[i] = frame[0][i].AsFloat();
+        lamp.along[i] = frame[1][i].AsFloat() * length * .5f;
         lamp.place[i] = frame[3][i].AsFloat();
     }
     lamp.reach = range;
@@ -160,6 +163,7 @@ Scalar Light::ReadSystemMailbox(int mailbox) const
     case EMAILBOX_POINT_RANGE: return Scalar::FromFloat(range);
     case EMAILBOX_POINT_SHADOW: return Scalar(shadow ? 1 : 0,0);
     case EMAILBOX_LAMP_CONE: return Scalar::FromFloat(cone);
+    case EMAILBOX_LAMP_LENGTH: return Scalar::FromFloat(length);
     case EMAILBOX_LIGHT_RED: return Scalar::FromFloat(_color.Red() / 255.0f);
     case EMAILBOX_LIGHT_GREEN: return Scalar::FromFloat(_color.Green() / 255.0f);
     case EMAILBOX_LIGHT_BLUE: return Scalar::FromFloat(_color.Blue() / 255.0f);
@@ -173,6 +177,7 @@ void Light::WriteSystemMailbox(int mailbox, Scalar value)
     if (mailbox == EMAILBOX_POINT_POWER) { power = std::clamp(value.AsFloat(), 0.f, Type() == LAMP_LIGHT ? 1e6f : 1024.f); return; }
     if (mailbox == EMAILBOX_POINT_RANGE) { range = std::clamp(value.AsFloat(), Type() == LAMP_LIGHT ? 0.f : .01f, 1024.f); return; }
     if (mailbox == EMAILBOX_LAMP_CONE) { cone = std::clamp(value.AsFloat(), 0.f, 180.f); return; }
+    if (mailbox == EMAILBOX_LAMP_LENGTH) { length = std::clamp(value.AsFloat(), 0.f, 1024.f); return; }
     if (mailbox == EMAILBOX_POINT_SHADOW) { shadow = value.AsBool(); return; }
     if (mailbox < EMAILBOX_LIGHT_RED || mailbox > EMAILBOX_LIGHT_BLUE) {
         Actor::WriteSystemMailbox(mailbox, value);
