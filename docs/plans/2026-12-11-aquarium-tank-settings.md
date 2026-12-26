@@ -186,3 +186,27 @@ Filled in 2026‑12‑12, from the shared plan template's checklist.
 - **The hold-OK form on the device.** Holding OK for a second has not been checked to open the form, and no value has been entered through the form; a check on cast1 with remote input would cover both.
 - **An override line in `wf.log`.** None appears for Population. The values were judged by counting fish against the default screenshots. A log line written when an override is read would make that check mechanical.
 - **Population at its maximum on the device.** This was checked only on the desktop (step 4).
+
+## Settings IDs checked again, 2026‑12‑26
+
+On 2026‑12‑22 every field ID after the inherited ones moved up by three (129 became 132), and the phone assets lagged behind the levels. `041b80961` and `3f8326f66` rebuilt both the same evening. This checks the result, on the desktop only.
+
+| Check | Result |
+|---|---|
+| `gen-aquarium-settings-assets.py --check` | exit 0, no stale asset |
+| `test_level_settings_registry.py`, with the Sea Stars and Jellyfish settings tests | 43 passed |
+| The tank settings, level, capability and Thai Reef tests, with the registry again | 114 passed |
+| `verify_aquarium_tank_settings_forth.py`: scripts read the fields by ID | 7 tanks, 0 failures |
+| All 14 levels compiled again from their committed `.lev` | The same bytes as the level inside each `-standalone.iff` |
+| All 14 started at the defaults, 40 frames each | All ran |
+| All 14 started with every phone setting changed | No value refused; 13 ran, **Jellyfish crashed** (below) |
+
+The levels were compiled with the light descriptor from before the [engine lamps](2026-12-25-engine-lighting.md). With today's, each Light actor gains 44 bytes, so a fresh rebuild no longer equals the committed levels until they are next regenerated. The settings IDs do not move.
+
+Saved values reach the right rows, and a start without them shows the defaults. Left: defaults; right: every setting changed, sent the way the phone's saved values are sent.
+
+<img src="2026-12-11-aquarium-tank-settings/saved-values-2026-12-26.png" width="700" alt="The settings forms of Sea Stars, Thai Reef and Tiger Barbs, at the defaults and with every value changed">
+
+**Jellyfish crashes above 12 companions**, and did before this check too. The slider goes to 50. The cause is the engine's fixed queue for see-through triangles, not the IDs: see the [level README](../../wflevels/aquarium_jellyfish/README.md).
+
+**Not verified:** nothing was run on a Chromecast, phone or tablet, so saving and resetting on the phone itself was covered only by the plain‑Java test.

@@ -16,8 +16,13 @@ On Chromecast HD, full-detail builds measured 59.8 fps with 0 companions,
 50.2 fps with 5, and 39.2 fps with 12. A later live slider test reached 15,
 30, and 50 companions without leaving the app; screenshots showed instantaneous
 rates of 32.7, 17.0, and 10.5 fps respectively. Earlier profile jobs starting
-at 15, 26, and 50 reported that the app left the foreground; their cause is
-unresolved and those failures do not establish a companion-count limit.
+at 15, 26, and 50 reported that the app left the foreground.
+**Known fault, found 2026-12-26 and not fixed: above 12 companions the tank can
+crash.** The engine queues at most 8,192 see-through triangles a frame, and on
+the desktop 13 companions overflow it. A debug build stops with `translucent
+triangle count must be < 8192`; a release build writes past the queue, so it may
+crash or carry on. That fits both device results above, but was not confirmed
+on a Chromecast. See [TODO](../../TODO.md).
 Earlier low-detail measurements of about
 58 fps at 5 and 35 fps at 26 are preserved in the diagnostics history.
 The size setting changes the visible meshes; the player's collision hull keeps

@@ -216,7 +216,7 @@ def _capability_commands():
 
 
 def test_capabilities_assets_without_steps_are_unchanged(tmp_path):
-    """Every committed level asset rebuilds byte for byte: keys appear only when a step is not 1."""
+    """Every committed level asset rebuilds byte for byte: keys appear only when a level's own rows declare a step."""
     checked = 0
     for level, words in _capability_commands():
         out = words.index('--out')
@@ -227,7 +227,9 @@ def test_capabilities_assets_without_steps_are_unchanged(tmp_path):
         subprocess.run([sys.executable, *words], cwd=ROOT, check=True, capture_output=True)
         rebuilt = (tmp_path / (level + '.json')).read_bytes()
         assert rebuilt == committed.read_bytes(), level
-        assert b'"stepUp"' not in rebuilt and b'"stepDown"' not in rebuilt, level
+        source = (ROOT / words[words.index('--oad') + 1]).with_suffix('.oas').read_text()
+        stepped = 'stepUp=>' in source or 'stepDown=>' in source
+        assert (b'"stepUp"' in rebuilt or b'"stepDown"' in rebuilt) == stepped, level
         checked += 1
     assert checked >= 10
 
