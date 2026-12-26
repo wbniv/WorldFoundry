@@ -1137,6 +1137,8 @@ For lamps, glowing windows, fire and baked light, follow [Lighting a World Found
 
 **Capacity.** The local pass has one primary slot and eight additional slots, separate from the base lights. The primary can use one actor’s bounding box for shadows. Select active fixtures in the level script when the scene contains more. See [lighting controls](reference/scripted-light-controls.md) for the mailbox targets.
 
+**Lamps and shadows on any material.** A Light of type **Lamp** has a place, a beam and an optional strip shape, and lights ordinary, impasto and metal surfaces. Lights of type **Blocker** give it shadows from rings, discs, spheres and capsules. Neither works in the local pass above, where a Lamp is drawn as a sun. See [Lamps in a place](howto/lighting.md#lamps-in-a-place), and measure on the target device before turning one on by default.
+
 WF's vertex shader (`wfsource/source/gfx/glpipeline/backend_modern.cc:124`) builds the per-vertex `v_lit` term as `u_ambient + Σ(N·L × light_color)`. **There is no implicit ambient term** — `u_ambient` comes from `Camera::SetAmbientColor`, which `wfsource/source/game/level.cc:1760` defaults to `Color::black`. The only way to raise it is to author an `Ambient`-type Light actor (`wfsource/source/game/light.hpi:67` is where that flows back to the camera).
 
 If you author only Directional lights, any face whose normal isn't facing one of them gets `N·L ≈ 0` → `v_lit ≈ 0` → the face renders pure black, regardless of the actor's material color or texture. Flat-shaded cubes (qbert, SMB blocks) get away with this because their lit faces *are* fully lit and their shadowed faces are intentionally pure black. Curved-geometry actors (spheres, terrain meshes, anything smooth-shaded) and any sub-grazing single-directional setup (the moon's near-horizon sun) fall apart.
@@ -1199,8 +1201,8 @@ ambient['wf_lightGreen'] = 0.42
 ambient['wf_lightBlue']  = 0.50
 ```
 
-A room may hold up to **three** Directional Lights plus **one** Ambient
-(`RenderCamera::MAX_LIGHTS`, `wfsource/source/gfx/camera.hp:93`; the room loop in
+A room may hold up to **three** Directional Lights and Lamps together, plus **one** Ambient
+(`RenderCamera::MAX_LIGHTS`, `wfsource/source/gfx/camera.hp:107`; the room loop in
 `wfsource/source/game/level.cc`). A second Directional is the usual "fill from the
 opposite quarter" trick — see `FillLight` in
 `wflevels/condo_639_640/blender_create_condo.py` and its `wf_light_aim()` helper. Before
@@ -1348,7 +1350,7 @@ The authoritative list of what actually instantiates at runtime is the factory i
 | `CamShot` | camera shot / keyframe (Track/Target toggles) |
 | `Camera` | camera control actor |
 | `Director` | orchestration; runs *after* the main loop each tick |
-| `Light` | light source (directional/omni) |
+| `Light` | light source (directional, ambient, point or lamp), or a shadow blocker |
 | `Matte` | the background: a fill colour (e.g. SMB sky colour) or a [sky mesh](#backgrounds--the-matte) |
 | `LevelObj` | level-wide object (mailbox count, etc.) |
 | `Shadow` | drop-shadow caster for a referenced template |

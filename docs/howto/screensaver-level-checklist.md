@@ -79,6 +79,10 @@ The list of standard settings, and how a level gets each one, is in the guide:
       with an appropriate control. Check that each control changes the intended
       feature live, has a sensible range and normal default, and works without
       disturbing unrelated settings. Record any limitation explicitly.
+- [ ] Give each setting a field name no actor field already uses, and put the short
+      name in its label. The level compiler fills fields by name: a row called
+      Distance opened at 524288000 because every actor has a Distance. Run
+      `tests/test_settings_field_names.py`.
 - [ ] Accept level settings as command-line parameters where the host supports
       them. Verify valid overrides take effect, invalid values are handled, and
       omitted parameters retain the normal defaults; document the invocation and
@@ -146,6 +150,14 @@ not a claim that every existing level has already implemented every control.
 - [ ] Add the level to the appropriate pack manifest and Dream bundle; verify
       level IDs, labels, bundle order and that the APK contains the current assets.
       Follow the pack recipe for any autopilot variant and separate menu bundle.
+- [ ] For a change to the engine or the shared settings form, also run a level it was
+      not made for, such as [Baseline](../../wflevels/baseline/README.md), and try it
+      while that level is still loading. A form that opened during loading worked on
+      the Triple-axis Tourbillon and left Baseline on "Drawing first frame…" for good
+      (`tests/test_form_over_a_loading_level.py`).
+- [ ] For a new or larger shader, run `tests/test_shader_varyings.py`. The desktop
+      links programs that a TV may refuse, and a program that does not link stops
+      the engine ([the shader contract](shaders.md#keep-the-shader-contract-intact)).
 - [ ] Run relevant level checks and record commands and results. Complete the
       [screensaver bundle checklist](screensaver-bundle-checklist.md) for pack
       packaging and integration, including Homeboard.

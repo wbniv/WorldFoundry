@@ -1404,6 +1404,11 @@ Hold the camera and stop animation. In **Lighting view** compare 1 (emission), 2
 | A lamp disappears when several turn on | Search the log for `Lighting capacity exceeded`. Resolve competing primary requests. Drive unused fixture powers to zero before choosing up to eight active fixtures. |
 | A clock face washes out | Inspect view 3. Disable reception on the face and hands if they catch spill. If view 3 is dark, inspect scene bloom, exposure and halo radius. |
 | The lamp is dark but the room still glows | Check the point separately from the emitting mesh. Restore each control in turn. Check other lamps and baked light too. |
+| A light of type Lamp behaves like a sun | Check **Lamp reach**: 0 is a sun. Scene lighting, mirrors, mattes, reloaded custom shaders and Apple Metal also draw every Lamp as a sun. |
+| A Lamp casts no shadow | Check **Lamp shadows** and that a **Blocker** stands for the part. Parts without one cast nothing. |
+| A fifth Blocker does nothing, or a Debug build stops with `a room takes 4 shadow blockers` | Remove Blockers until the room has four. |
+| The engine stops when a script moves a Lamp | The Lamp left every room, so it was removed, and the next write to it failed. Keep its path inside the room. |
+| Lamps work on the desktop, and the engine stops on a TV or phone | A shader program may need more varying vectors than the device has. Compare the startup line `modern backend: N varying vectors` with `python3 tests/test_shader_varyings.py`. |
 
 ## A directional light lights nothing: every face at exactly the ambient term
 

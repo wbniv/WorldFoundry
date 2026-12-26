@@ -281,19 +281,21 @@ properties. These volumes supply geometry at export and never update as triggers
 
 **Likely uses for arcade ports:** Exactly one per level. Q✱bert needs `Number Of Mailboxes ≥ 500` per the MVP plan; SFX bank slots reserved for future audio phase.
 
-### `Light` — Directional, Ambient and Point
+### `Light` — Directional, Ambient, Point, Lamp and Blocker
 
 **Source:** `light.oas`
 **Includes:** `actor.inc` (visibility=0, model=none)
-**Purpose.** Ambient supplies uniform fill. Directional uses the actor’s orientation. Point uses its world position or an offset from an exported actor. See the [lighting HOWTO](howto/lighting.md) and [scripted controls](reference/scripted-light-controls.md).
+**Purpose.** Ambient supplies uniform fill. Directional uses the actor’s orientation. Point uses its world position or an offset from an exported actor. A Lamp has a place and a direction and lights every material. A Blocker gives no light: it stands for a solid that shadows the Lamps. See the [lighting HOWTO](howto/lighting.md) and [scripted controls](reference/scripted-light-controls.md).
 
 **Key OAD fields:**
 - `lightRed`, `lightGreen`, `lightBlue` — Colour components (fixed, 0–1).
-- `lightX`, `lightY`, `lightZ` — Local offset for an attached Point. Directional orientation comes from the actor rotation.
-- `lightType` — Enum with Directional = 0, Ambient = 1 and Point = 2.
+- `lightX`, `lightY`, `lightZ` — Local offset for an attached Point, Lamp or Blocker. Directional orientation comes from the actor rotation.
+- `lightType` — Enum with Directional = 0, Ambient = 1, Point = 2, Lamp = 3 and Blocker = 4.
 - `Point power` and `Point range` — Intensity from 0 to 1024 and cutoff from 0.01 to 1024 world units.
 - `Light parent` — Exported actor supplying the moving coordinate frame.
-- `Primary light` and `Light blocker` — Request the single primary slot. A blocker supplies its world bounding box and also requests that slot.
+- `Primary light` and `Light blocker` — Request the single primary slot. A blocker supplies its world bounding box and also requests that slot. This box blocker is for Points and is not the Blocker type.
+- `Lamp power`, `Lamp reach`, `Lamp limit`, `Lamp cone`, `Lamp length`, `Lamp size`, `Lamp shadows` — For a Lamp. Reach 0 is a plain sun. A room holds three Directional lights and Lamps together.
+- `Blocker shape` (Ring, Disc, Sphere or Capsule), `Blocker radius`, `Blocker inner radius`, `Blocker length` — For a Blocker. A room takes four. [What each field does](howto/lighting.md#lamps-in-a-place).
 
 **Related mesh fields.** [Mesh OAD](../wfsource/source/oas/mesh.inc) adds `Emission scale` (default 1), `Receive local light` (default on) and `Linked light` (optional Point reference). The link establishes attachment during export. Scripts control brightness on the mesh and power on the light independently.
 

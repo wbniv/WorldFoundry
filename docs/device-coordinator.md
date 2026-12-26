@@ -132,6 +132,8 @@ APK lists.
 
 Installation and launcher verification have separate results. A reservation can
 hold launcher verification while later background installs continue.
+A newer install of the same app on the same device replaces one still waiting:
+the older job ends `superseded` and never runs. Submit it again if you still need it.
 `STAGE=install` returns when all installations succeed or fail and prints the
 installed and launcher-verified totals; default watching waits for complete
 workflows. A failed child does not cancel unrelated children. Recovery and

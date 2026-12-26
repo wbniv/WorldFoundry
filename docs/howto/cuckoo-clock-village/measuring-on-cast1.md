@@ -144,7 +144,8 @@ Fill in the [measurement log](measuring-on-cast1/measurement-log.md) for each ef
 - **CPU is not the frame.** Frame interval minus CPU time is unattributed (GPU, waits, presentation overlap); it is not GPU time. A Perfetto trace showed Gompa's render thread running about 2 050 of 2 245 scanline equivalents between swaps, so a long frame can be CPU-bound even when the scopes look small.
 - **Geometry is often not the cost.** Gompa's hidden-face removal, pre-tiling and shader repeat each cut triangles and left it at 20&nbsp;fps; texture sampling without mips was the limit. Measure before cutting.
 - **Mixed views.** Windows from different views, or a moving camera against a still one, do not compare.
-- **The settings form** keeps the profiler counting while updates pause: drop those windows.
+- **The settings form** keeps the profiler counting while updates pause: drop those windows. To measure with the form open on purpose, launch with `--open-form` ([switches](../../command-line-switches.md)), so no test presses the remote.
+- **Queue one install at a time.** A newer install of the same app replaces one still waiting, which ends `superseded` and never runs. After a restore, check the job's `installation` hash, and submit the restore again if it was replaced (met 2026‑12‑26).
 - **Bounded logs.** The logcat buffer can lose the baseline (one Gompa isolation run lost its full-scene windows), and a 100&nbsp;s run's logcat held 21 of its 22 windows where the `wf.log` tail held all 22. Collect both, and collect long runs during the run.
 - **`wf.log` holds earlier launches too.** It grows across launches and other builds up to about 4 MB, then drops the oldest. Read only from the last `frame-profile: update frames=1` line on, or the numbers are another build's (met 2026‑12‑16).
 - **First launch after install** and **another job on the device** (another app in the background) change the numbers: note both; a screenshot proves which app was in front.

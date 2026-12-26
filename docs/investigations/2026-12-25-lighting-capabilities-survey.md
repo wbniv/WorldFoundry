@@ -1,6 +1,8 @@
 # Lighting: World Foundry beside Unreal, Unity, Godot, PlayCanvas, Bevy and Filament
 
-**Researched 2026‑12‑25.** Asked by Will: "we should probably do a survey of unreal, godot, unity, other? and compare lighting capabilities and try to achieve at least parity". This feeds the [tourbillon lighting study](../plans/2026-12-25-tourbillon-runtime-lighting.md#phase-3-control-of-the-lighting) and a later lighting roadmap. It extends section 05 of the [engine comparison](2026-12-20-engine-comparison.md#05--rendering-animation-and-world-scale). No engine code changed.
+**Researched 2026‑12‑25.** Asked by Will: "we should probably do a survey of unreal, godot, unity, other? and compare lighting capabilities and try to achieve at least parity". This feeds the [tourbillon lighting study](../plans/2026-12-25-tourbillon-runtime-lighting.md#phase-3-control-of-the-lighting) and a later lighting roadmap. It extends section 05 of the [engine comparison](2026-12-20-engine-comparison.md#05--rendering-animation-and-world-scale). No engine code changed for the survey itself.
+
+**Update, 2026‑12‑26: numbers 1 to 3 of the [order of work](#order-of-work) are built and merged,** all off by default: [lamps](../howto/lighting.md#lamps-in-a-place) with a place, reach, cone and strip shape for ordinary, impasto and metal materials, and soft shadows calculated from up to four rings, discs, spheres or capsules. The metal highlights are in too. **Still open:** scene lighting and mirrors draw a lamp as a sun, and so does Apple Metal; the point lights described below are unchanged; and the cost on cast1 is not measured. The [engine lighting plan](../plans/2026-12-25-engine-lighting.md) has the results. The rest of this page describes the engine as it was on 2026‑12‑25.
 
 ## Short answer
 

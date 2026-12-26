@@ -16,6 +16,7 @@ wf_game {switches} [level#]
 | `-zb` | parsed legacy flag | No active renderer reader; unavailable in Runtime Options |
 | `-zs` | parsed legacy flag | No active renderer reader; unavailable in Runtime Options |
 | `--no-fps` | always | Hide the default bottom-right frame-rate number (one decimal place) |
+| `--open-form[=Sheet]` | always | Open the level's settings form once the level runs, on the named sheet or the first one. For measuring or picturing the form without pressing buttons. If the level has no single form with that sheet, the engine says so and exits with status 2 |
 | `-rateN` | always | Simulate fixed frame rate of N Hz |
 | `-nologo` | unavailable | Legacy documentation; no active parser branch |
 | `-sound` | unavailable | Legacy documentation; no active parser branch |

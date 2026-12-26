@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-26](https://github.com/wbniv/WorldFoundry/commit/ba4d485ac) | Review the engine's new lamps before the merge |
 | [2026-12-26](https://github.com/wbniv/WorldFoundry/commit/3e5188486) | Record the varying limit: what was found, the counts before and after, and the rebuilt packs |
 | [2026-12-26](https://github.com/wbniv/WorldFoundry/commit/94426d362) | Record the engine's new lamps: what works on the desktop, how it was checked, and the packs for cast1 |
 | [2026-12-26](https://github.com/wbniv/WorldFoundry/commit/751d54880) | Review the first half of Phase 3, and start the engine's new lamps on the desktop |
@@ -7,6 +8,11 @@
 | [2026-12-25](https://github.com/wbniv/WorldFoundry/commit/a587fb705) | Plan the engine's first three lighting steps from the survey |
 
 <!--history-meta v1
+ba4d485ac	author	Will Norris
+ba4d485ac	added	18
+ba4d485ac	deleted	2
+ba4d485ac	files	1
+ba4d485ac	body	Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqMvEdss8qsJZt9F1Uc
 3e5188486	author	Will Norris
 3e5188486	added	29
 3e5188486	deleted	16

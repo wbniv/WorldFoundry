@@ -349,7 +349,7 @@ Steps 4 to 9; more than three lamps; ray tracing, live bounced light, screen-spa
 - [ ] **Real target.** cast1 measurements are still to come (step 5).
 - [x] **Evidence.** Under steps 1 to 4 and 6; the pictures are in the results.
 - [x] **Shared state restored.** Nothing was put on a device.
-- [x] **Docs.** The lighting HOWTO's Lamps in a place, the shader HOWTO, the scripted light controls, the level README and the clock's plan.
+- [x] **Docs.** The lighting HOWTO's Lamps in a place, the shader HOWTO, the scripted light controls, the level README and the clock's plan. After the merge: the actor reference, the level building and troubleshooting guides, the command-line switches, the level checklist, the cast1 measuring guide, the survey and the engine comparison.
 - [ ] **TODO.** The coordinator keeps it.
 - [x] **Commits.** On `tourbillon-lighting`: `d1d5575da` lamps, `383927fbc` shadows, `8e8add953` strip, `55469f9f1` a form over a loading level, `b8b426d00` the checkbox, `e89dd540c` the varying limit. Checked again and merged into `2026-new-level` the same day.
 - [ ] **Cleanup.** The worktree stays for the measurements.
