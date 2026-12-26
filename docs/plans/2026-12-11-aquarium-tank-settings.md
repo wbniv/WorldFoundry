@@ -207,6 +207,18 @@ Saved values reach the right rows, and a start without them shows the defaults. 
 
 <img src="2026-12-11-aquarium-tank-settings/saved-values-2026-12-26.png" width="700" alt="The settings forms of Sea Stars, Thai Reef and Tiger Barbs, at the defaults and with every value changed">
 
-**Jellyfish crashes above 12 companions**, and did before this check too. The slider goes to 50. The cause is the engine's fixed queue for see-through triangles, not the IDs: see the [level README](../../wflevels/aquarium_jellyfish/README.md).
+**Jellyfish crashes above 12 companions**, and did before this check too. The slider went to 50. The cause is the engine's fixed queue for see-through triangles, not the IDs: see the [level README](../../wflevels/aquarium_jellyfish/README.md).
+
+**Fixed 2026‑12‑27: the Companions slider stops at 12.** No engine change was needed. Every jellyfish is 614 see‑through triangles, so 12 companions and the original draw 7,982 of the 8,192 the engine queues, and in October cast1 managed only 33 fps with 15 companions and 17 fps with 30. Checked on the desktop, 40 frames each:
+
+| Check | Result |
+|---|---|
+| Jellyfish with 12 companions, and with every setting at its maximum, debug and release | Ran |
+| Jellyfish started with a saved 13 or 50, debug and release | Value refused, the tank ran with its default of 5 |
+| The other 13 tanks with every setting at its maximum, then at its minimum, debug | All 26 ran |
+| `test_jellyfish_settings.py`, with a new test that the most companions fit the queue | Failed on 0 to 50, passes on 0 to 12 |
+| `test-codegen`, and `gen-aquarium-settings-assets.py --check` | Pass; only the Companions row changed, and its ID is still 134 |
+
+Not run on a Chromecast.
 
 **Not verified:** nothing was run on a Chromecast, phone or tablet, so saving and resetting on the phone itself was covered only by the plain‑Java test.

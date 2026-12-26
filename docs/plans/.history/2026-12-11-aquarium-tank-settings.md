@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-26](https://github.com/wbniv/WorldFoundry/commit/023df3d34) | Aquarium settings IDs: checked in all 14 levels, and closed |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/0b13b5ceb) | Aquarium tank settings plan: Cleanup ticked, remote WIP branch deleted |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/c5661e1bd) | Aquarium tank settings plan: filled verification checklist |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/7c3d9141c) | TODO: Aquarium phone settings done; cast1 shows saved Population taking effect |
@@ -7,6 +8,11 @@
 | [2026-12-11](https://github.com/wbniv/WorldFoundry/commit/77dd7e3ae) | Aquarium tank settings: plan and Step 0 (which fields can be wired) |
 
 <!--history-meta v1
+023df3d34	author	Will Norris
+023df3d34	added	24
+023df3d34	deleted	0
+023df3d34	files	1
+023df3d34	body	The IDs were already right since 041b80961 and 3f8326f66. This records the\ncheck: the generator, the registry tests, every level compiled again from\nits source, and every tank started with every phone setting changed.\n\nIt found that Jellyfish overflows the engine's see-through triangle queue\nabove 12 companions, which explains the unsolved failures in its README.\nAnamorphic Shards is right too; Wind Orchard still needs a rebuild.\n\nThe slider step test now asks for steps where a level declares them, as the\ntourbillon does.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqMvEdss8qsJZt9F1Uc
 0b13b5ceb	author	Will Norris
 0b13b5ceb	added	1
 0b13b5ceb	deleted	1

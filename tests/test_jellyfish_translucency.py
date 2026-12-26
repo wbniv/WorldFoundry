@@ -39,7 +39,7 @@ def test_exported_material_opacity_and_model_integrity():
 
 def test_all_six_jellies_share_the_translucent_models():
     mapping = json.loads((LEVEL / 'actor-map.json').read_text())
-    # 967a73460 added up to 45 companions (Companions 0-50, default 5): each is one jelly_full actor combining the
+    # 967a73460 added up to 45 companions (the slider stops at 12 since 2026-12-27, default 5): each is one jelly_full actor combining the
     # bell and arms meshes. The original six keep their two translucent parts.
     assert mapping['count'] >= 6
     assert mapping['parts'] == ['bell', 'arms']
