@@ -19,6 +19,11 @@ addon_utils.enable("wf_blender", default_set=False, persistent=False)
 print(f"[rt] Importing {IN_LEV}")
 bpy.ops.wf.import_level(filepath=IN_LEV)
 
+# Keep the shared asset name when Blender imports the numbered player actor.
+for obj in bpy.data.objects:
+    if os.path.basename(obj.get("wf_schema_path", "")) == "player.oad":
+        obj["wf_Mesh Name"] = "player.iff"
+
 print(f"[rt] Objects after import: {[o.name for o in bpy.data.objects]}")
 
 print(f"[rt] Exporting to {OUT_LEV}")

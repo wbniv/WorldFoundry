@@ -20,3 +20,13 @@ def test_generated_asset_list_tracks_mesh_and_texture(tmp_path):
     (tmp_path / "asset.inc").write_text("FILE_HEADER(tank,1)\nROOM_ENTRY(../other.iff,1)\n")
     with pytest.raises(ValueError, match="invalid generated asset list"):
         module.artifacts(level, strict=True)
+
+
+def test_mesh_library_is_resolved_from_the_level_directory(tmp_path):
+    directory = tmp_path / "smb_w1_1"
+    directory.mkdir()
+    (directory / "mesh.flags").write_text("MESH_DIR=../smb\nMESH_REF_PREFIX=../smb/\n")
+    (directory / "asset.inc").write_text("FILE_HEADER(smb_w1_1,1)\nROOM_ENTRY(player.iff,1)\n")
+    found = module.artifacts(directory / "smb_w1_1.lev", strict=True)
+    assert tmp_path / "smb" / "player.iff" in found
+    assert directory / "player.iff" not in found

@@ -142,6 +142,8 @@ if len(targets) >= 2:
 pl = find_by_class('player')
 if pl:
     pl.location = (0, 0, 5)
+    # Both practice variants link this mesh by its asset name, independent of the imported actor ID.
+    pl["wf_Mesh Name"] = "player.iff"
 
 # ── 5. Add the Ramp mesh as a statplat ─────────────────────────────────────────
 # Create a quad ramp mesh in Blender, then attach the statplat OAD schema

@@ -25,8 +25,16 @@ def artifacts(level: Path, *, strict: bool = False) -> list[Path]:
         if strict:
             raise ValueError(f"{index}: invalid generated asset list")
         return sorted(result | {directory / ".invalid-asset-list"})
+    # SMB levels share a sibling mesh library. Read the literal MESH_DIR
+    # assignment from mesh.flags without evaluating the shell file.
+    mesh_dir = directory
+    flags = directory / "mesh.flags"
+    if flags.is_file():
+        shared = re.search(r"^MESH_DIR=\.\./([a-zA-Z0-9_-]+)$", flags.read_text(), re.M)
+        if shared:
+            mesh_dir = directory.parent / shared.group(1)
     for name in names:
-        mesh = directory / name
+        mesh = mesh_dir / name
         result.add(mesh)
         if mesh.is_file():
             result.update(directory / name.decode("ascii") for name in TEXTURE.findall(mesh.read_bytes()))
