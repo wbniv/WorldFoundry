@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-25](https://github.com/wbniv/WorldFoundry/commit/a587fb705) | Plan the engine's first three lighting steps from the survey |
 | [2026-12-25](https://github.com/wbniv/WorldFoundry/commit/b1c2f42e2) | Add a lighting control phase to the tourbillon study, with five ideas to try |
 | [2026-12-25](https://github.com/wbniv/WorldFoundry/commit/43aca8f6a) | Close the tourbillon textures and starry sky: shipped, 43.5 to 50.1 fps on cast1 |
 | [2026-12-25](https://github.com/wbniv/WorldFoundry/commit/c0b573b86) | Plan the tourbillon runtime lighting study |
@@ -213,6 +214,11 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+a587fb705	author	Will Norris
+a587fb705	added	1
+a587fb705	deleted	0
+a587fb705	files	1
+a587fb705	body	Lamps that every material can use, calculated ring shadows and a strip lamp, with the tourbillon clock as their first user.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqMvEdss8qsJZt9F1Uc
 b1c2f42e2	author	Will Norris
 b1c2f42e2	added	1
 b1c2f42e2	deleted	1

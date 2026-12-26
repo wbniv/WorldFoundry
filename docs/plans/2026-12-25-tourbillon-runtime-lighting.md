@@ -1,6 +1,6 @@
 # Runtime lighting study on the Triple-axis Tourbillon
 
-**Status:** Phases 0 and 1 done 2026‑12‑25 ([results](#results-of-phases-0-and-1)); the clock that ships is unchanged. Phase 2 done 2026‑12‑25 ([results](#results-of-phase-2)): highlights are in the engine and in the clock's settings, all off by default. Phase 3, control of the lighting, was added on 2026‑12‑25 and its options are [below](#phase-3-control-of-the-lighting); the later phases moved up by one. · **Asked:** "ship the codex version until we've developed a real runtime replacement"
+**Status:** Phases 0 and 1 done 2026‑12‑25 ([results](#results-of-phases-0-and-1)); the clock that ships is unchanged. Phase 2 done 2026‑12‑25 ([results](#results-of-phase-2)): highlights are in the engine and in the clock's settings, all off by default. Phase 3, [control of the lighting](#phase-3-control-of-the-lighting), approved 2026‑12‑26 in full: all five ideas and the see-through form first, then the [new kinds of lamp](2026-12-25-engine-lighting.md). · **Asked:** "ship the codex version until we've developed a real runtime replacement"
 
 ## Context
 
@@ -142,7 +142,7 @@ The page above is a sketch you can use: pick an idea at the bottom, then change 
 
 ![Ideas B to E](2026-12-25-tourbillon-runtime-lighting/ideas.png)
 
-### Recommended: all five
+### Approved: all five (Will, 2026‑12‑26)
 
 They fit together: a scene sets the lamps, the sliders or the arrow keys adjust that scene, and Movement moves the result. Steering changes the same Turn and Raise values as the sliders, so it is saved with them.
 

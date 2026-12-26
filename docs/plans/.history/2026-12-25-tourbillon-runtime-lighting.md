@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-25](https://github.com/wbniv/WorldFoundry/commit/b3b40bf6d) | Review Phase 2: the texture packer still packs other levels the same |
 | [2026-12-25](https://github.com/wbniv/WorldFoundry/commit/1640749fb) | Record the lighting study's Phase 2: highlights hold 30 fps on cast1 |
 | [2026-12-25](https://github.com/wbniv/WorldFoundry/commit/a587fb705) | Plan the engine's first three lighting steps from the survey |
 | [2026-12-25](https://github.com/wbniv/WorldFoundry/commit/67756ffca) | Open the tourbillon's settings form among the rings by default |
@@ -10,6 +11,11 @@
 | [2026-12-25](https://github.com/wbniv/WorldFoundry/commit/c0b573b86) | Plan the tourbillon runtime lighting study |
 
 <!--history-meta v1
+b3b40bf6d	author	Will Norris
+b3b40bf6d	added	14
+b3b40bf6d	deleted	0
+b3b40bf6d	files	1
+b3b40bf6d	body	Six levels pack byte for byte as before the metal shader. The packer no longer\naccepts GRAN, a field the engine refuses and nothing writes.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqMvEdss8qsJZt9F1Uc
 1640749fb	author	Will Norris
 1640749fb	added	305
 1640749fb	deleted	16
