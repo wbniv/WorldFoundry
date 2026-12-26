@@ -109,6 +109,13 @@ def node_inputs(root: Path, prod: dict) -> list[Path]:
         if rel.endswith(".lev") and not keep_lev and Path(rel).stem in prod["levels"]:
             continue      # the .lev this producer generates
         files.add(rel)
+    # levcomp writes these beside the level. The standalone wrapper is an input.
+    for level in prod["levels"]:
+        files.difference_update(f"wflevels/{level}/{level}{suffix}" for suffix in
+                                (".ini", ".iff.txt", ".lev.bin"))
+    if prod["name"] == "snowgoons":
+        files.difference_update(f"wflevels/snowgoons-blender/snowgoons{suffix}"
+                                for suffix in (".ini", ".iff.txt", ".lev.bin"))
     if "balcony_window" in prod["levels"]:
         # build_window.py exports the script and field table along with the scene.
         files.difference_update("wflevels/balcony_window/" + name for name in
@@ -145,10 +152,23 @@ def run_node(root: Path, prod: dict, logf: Path) -> tuple[str, str]:
         with Redirect(logf):
             print(f"{time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())} {prod['name']}: {' '.join(command)}",
                   flush=True)
-            assets = (Path("wflevels/balcony_window/balcony_window.lev")
-                      if "balcony_window" in prod["levels"] else None)
+            outputs = [Path(o) for o in prod["outputs"]]
+            assets = None
+            for level in prod["levels"]:
+                directory = Path("wflevels") / level
+                if level in {"filesys", "qbert_practice", "balcony_window"} or level.startswith("smb_w1_"):
+                    assets = directory / f"{level}.lev"
+                if prod["name"].startswith(("blender:", "build-level:")):
+                    outputs.append(directory / f"{level}.lvl")
+                if level == "wind_orchard":
+                    outputs.append(directory / "settings-capabilities.json")
+                if level == "snowgoons":
+                    outputs.extend(Path("wflevels/snowgoons-blender") / name for name in
+                                   ("snowgoons.lvl", "snowgoons.lev.bin", "snowgoon.iff", "yard01.iff"))
+                if level in {"style_flat_anime", "style_flat_realistic"}:
+                    outputs.append(directory / "style_flat_shell.iff")
             ran = build_node.run(state.relative_to(root), node_inputs(root, prod),
-                                 [Path(o) for o in prod["outputs"]], command, ENVIRONMENT, artifact_level=assets)
+                                 outputs, command, ENVIRONMENT, artifact_level=assets)
     except (subprocess.CalledProcessError, RuntimeError, ValueError, OSError) as e:
         return "failed", f"{type(e).__name__}: {e}"[:300]
     return ("built" if ran else "up to date"), ""

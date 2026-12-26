@@ -78,6 +78,9 @@ def test_node_inputs_leave_out_built_files_and_keep_the_lev_only_for_build_level
     assert "wflevels/dome/blender_dome.py" in inputs
     assert "scripts/level-build.sh" in inputs and "wftools/levcomp-rs/target/release/levcomp" in inputs
     assert not {i for i in inputs if i.endswith((".iff", ".lvl", ".lev", ".blend")) or "/Room0." in i or "/Perm." in i}
+    assert "wflevels/dome/dome.ini" not in inputs
+    assert "wflevels/dome/dome.iff.txt" not in inputs
+    assert "wflevels/dome/dome-standalone.iff.txt" in inputs
     fallback = next(p for p in plan if p["name"] == "build-level:mm_practice")
     assert "wflevels/mm_practice/mm_practice.lev" in {str(p) for p in build.node_inputs(ROOT, fallback)}
 

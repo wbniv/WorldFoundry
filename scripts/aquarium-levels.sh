@@ -41,7 +41,7 @@ EOF
 INPUTS=(wftools wfsource/source scripts docker wflevels/snowgoons-blender wflevels/discus_asset
         wflevels/crabs wflevels/crabs-standalone.iff wflevels/scatter.py
         android/screensaver/art-src/seahorse-grid-frame.png
-        wflevels/seahorse_grid wflevels/seahorse_grid.iff wflevels/seahorse_grid-standalone.iff
+        wflevels/seahorse_grid wflevels/seahorse_grid-standalone.iff
         wflevels/aquarium-menu.manifest ':(glob)wflevels/aquarium*/**' ':(glob)wflevels/aquarium*.iff')
 REGENERATE_CMD="task aquarium-regenerate"
 
@@ -110,7 +110,7 @@ regenerate_in_container() {
             --env-prefix AQUARIUM_ --env-prefix TANK_ \
             --exclude __pycache__ --exclude '*.pyc' --exclude '*.md' --exclude '*.log' --exclude '*.log.htm' \
             --exclude '*screensaver*.fth' \
-            --output wflevels/aquarium/aquarium.lev --output wflevels/aquarium.iff --output wflevels/aquarium-standalone.iff -- \
+            --output wflevels/aquarium/aquarium.lev --output wflevels/aquarium/aquarium.lvl --output wflevels/aquarium.iff --output wflevels/aquarium-standalone.iff -- \
             bash -c 'set -e; AQUARIUM_PROFILE=keyboard blender --background --python-exit-code 1 --python wflevels/aquarium/blender_create_aquarium.py; test -s wflevels/aquarium/aquarium.lev; bash wftools/wf_blender/build_level_binary.sh aquarium; python3 scripts/aquarium_about.py aquarium wflevels/aquarium-standalone.iff wflevels/aquarium-standalone.iff'
       else
         step env AQUARIUM_PROFILE=keyboard blender --background --python-exit-code 1 \
@@ -179,7 +179,7 @@ regenerate_in_container() {
                 --env-prefix AQUARIUM_ --env-prefix TANK_ --env-prefix LIONFISH_ --env-prefix BETTA_ \
                 --env-prefix PLANTED_ --env-prefix SHRIMP_ \
                 "${excludes[@]}" --env WF_BUILD_PILLOW_VERSION \
-                --output "wflevels/$t/$t.lev" --output "$binary" --output "wflevels/$t-standalone.iff" -- bash "$recipe"
+                --output "wflevels/$t/$t.lev" --output "$level_dir/$t.lvl" --output "$binary" --output "wflevels/$t-standalone.iff" -- bash "$recipe"
         else
             step bash "$recipe"
         fi

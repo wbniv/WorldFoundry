@@ -481,10 +481,17 @@ build output.
 
 ### Committed Aquarium outputs stay fresh
 
-The built Aquarium level files are committed (`.lev`, `.lvl`, mesh `.iff`, `actor-map.json` and the
-level `.iff` files; the `aquarium-cd.iff` / `aquarium-menu-cd.iff` bundles are local and ignored), so a change to
-any input — the exporter, an `.oas` schema, a generator, a Forth script — leaves them stale until
-someone rebuilds them. `task aquarium-regenerate` rebuilds every tank of
+Run `task levels-build` after checkout and before testing levels. It uses the Blender
+image to regenerate missing levels, compiled `.lvl` files and meshes. Use
+`task levels-build -- --only aquarium` for just the tanks. The exceptions listed in
+`wflevels/tracked-levels.txt` still need their checked-in files. Keep the standalone
+packages in Git until Codemagic can fetch them from the private level cache.
+
+Aquarium keeps its `.lev`, `actor-map.json` and `-standalone.iff` files in Git.
+The generated meshes, compiled `.lvl` files, intermediate `wflevels/NAME.iff` files
+and bundles are local build products. Changes to the exporter, an `.oas` schema,
+a generator or a Forth script can make the tracked files stale.
+`task aquarium-regenerate` rebuilds every tank of
 `wflevels/aquarium-menu.manifest` and both bundles in the Blender container; commit what it
 changes together with the input change. `task aquarium-check` proves the commit is fresh: it
 `git archive`s HEAD's inputs into `build-docker/level-check/`, runs the same regenerate there,
