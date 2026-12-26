@@ -1,6 +1,6 @@
 """The Triple-axis Tourbillon's first lamp in a place: the director's own words in the shipped zForth VM.
 
-Plan docs/plans/2026-12-25-engine-lighting.md, step 1. What the engine draws from this is tests/lamps_gl.cc.
+Plan docs/plans/2026-12-25-engine-lighting.md, steps 1 and 2. What the engine draws from this is tests/lamps_gl.cc.
 """
 import math
 import re
@@ -47,6 +47,7 @@ def test_at_its_defaults_it_is_a_sun(lamp):
     told = lamp()
     assert told["Sun"]["POINT_RANGE"] == told["Sun"]["LAMP_CONE"] == 0
     assert "X_POS" not in told["Sun"]
+    assert all(told[name]["POINT_SHADOW"] == 0 for name in lighting.LAMPS)
 
 
 @pytest.mark.parametrize("turn, up", [(0, 0), (90, 0), (-150, 60), (0, 90), (35, -90)])
@@ -72,3 +73,8 @@ def test_spread_narrows_a_near_lamp_only(lamp):
     # Its pool of light at the centre is as wide as Spread says.
     assert abs(math.tan(math.radians(beams[1] / 2)) * lighting.CLOSEST - lighting.POOL * .4) < .02
     assert lamp(Lamp_distance=0, Spread=100)["Sun"]["LAMP_CONE"] == 0 == lamp(Lamp_distance=100, Spread=10)["Sun"]["LAMP_CONE"]
+
+
+def test_ring_shadows(lamp):
+    told = lamp(Ring_shadows=1)
+    assert [told[name]["POINT_SHADOW"] for name in lighting.LAMPS] == [1 if name in lighting.SHADOWED else 0 for name in lighting.LAMPS]

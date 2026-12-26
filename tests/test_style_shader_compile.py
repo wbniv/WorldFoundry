@@ -41,11 +41,13 @@ def variants(style):
     yield from ("", "#define WF_PLANAR 1\n", "#define WF_SCENE 1\n", wash, wash + "#define WF_SCENE 1\n",
             wash + opaque, wash + textured, wash + ordinary, opaque, textured, ordinary,
             ordinary + "#define WF_IMPASTO 1\n", ordinary + "#define WF_SKYI 1\n")
-    # Lamps in a place: each surface that takes one, under every kind of lamp.
+    # Lamps in a place: each surface that takes one, under every kind of lamp and blocker.
     plain = "#define WF_LAMPS 1\n"
-    every = "#define WF_LAMPS 3\n#define WF_LAMP_CONE 1\n"
+    shades = "shadeRing", "shadeRing", "shadeBall", "shadeCapsule"
+    shadows = "#define WF_BLOCKERS 4\n#define WF_SHADE " + " * ".join(f"WF_BLOCK({s}, {j})" for j, s in enumerate(shades)) + "\n"
+    every = "#define WF_LAMPS 3\n#define WF_LAMP_CONE 1\n" + shadows
     metal = "#define WF_NO_PALETTE 1\n#define WF_METL 1\n" + textured
-    for lamp in (plain, plain + "#define WF_LAMP_CONE 1\n", every):
+    for lamp in (plain, plain + "#define WF_LAMP_CONE 1\n", plain + shadows, every):
         for surface in ("", opaque, textured, ordinary, ordinary + "#define WF_IMPASTO 1\n", "#define WF_BATCH 1\n" + opaque,
                         metal, metal + "#define WF_METL_LAMPS 3\n", metal + "#define WF_METL_LAMPS 3\n#define WF_METL_BLINN 1\n"):
             yield from (surface + lamp, wash + surface + lamp)

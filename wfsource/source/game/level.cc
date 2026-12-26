@@ -1948,6 +1948,8 @@ Level::RenderScene()
 
 		int directionalLightIndex = 0;
 		int ambientLightIndex = 0;
+		const Light* lampActors[RB_MAX_LIGHTS];
+		int lampSlots[RB_MAX_LIGHTS], lampCount = 0;
 		RBLamps lamps;
 		auto parentOf = [this](const Light& light) -> const Actor* {
 			const int id = light.Settings().Lightparent;
@@ -1967,13 +1969,18 @@ Level::RenderScene()
 				<< " AMBIENT=" << int(AMBIENT_LIGHT) << ")" << std::endl; )
 
 			if(light->Type() == POINT_LIGHT) { ++lightIter; continue; }
-			if(light->Type() == LAMP_LIGHT)
+			if(light->Type() == BLOCKER_LIGHT)
+			{
+				AssertMsg(lamps.blockers < RB_MAX_BLOCKERS, "a room takes 4 shadow blockers");
+				if (lamps.blockers < RB_MAX_BLOCKERS)
+					light->Blocker(lamps.blocker[lamps.blockers++], parentOf(*light));
+			}
+			else if(light->Type() == LAMP_LIGHT)
 			{
 				assert(directionalLightIndex < 3);
 				light->Set(*_camera,directionalLightIndex,parentOf(*light));
-				RBLamp& lamp = lamps.lamp[lamps.lamps];
-				lamp.slot = directionalLightIndex++;
-				if (light->Lamp(lamp, parentOf(*light))) ++lamps.lamps;
+				lampActors[lampCount] = light;
+				lampSlots[lampCount++] = directionalLightIndex++;
 			}
 			else if(light->Type() == DIRECTIONAL_LIGHT)
 			{
@@ -1993,6 +2000,12 @@ Level::RenderScene()
 			++lightIter;
 		}
 
+		// After the loop: whether a lamp has shadows depends on every blocker in the room.
+		for (int i = 0; i < lampCount; ++i) {
+			RBLamp& lamp = lamps.lamp[lamps.lamps];
+			lamp.slot = lampSlots[i];
+			if (lampActors[i]->Lamp(lamp, parentOf(*lampActors[i]), lamps.blockers > 0)) ++lamps.lamps;
+		}
 		_camera->GetRenderCamera().SetLamps(lamps);
 
 #if SW_DBSTREAM

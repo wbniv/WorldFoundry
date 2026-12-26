@@ -1,5 +1,5 @@
-// Lamps in a place on the real GL backend, against the light worked out here for each pixel
-// (docs/plans/2026-12-25-engine-lighting.md, step 1).
+// Lamps in a place and their shadow blockers on the real GL backend, against the light worked out here for each pixel
+// (docs/plans/2026-12-25-engine-lighting.md, steps 1 and 2). Shadows are checked against rays walked through the solids.
 #include <gfx/renderer_backend.hp>
 #include <gfx/pixelmap.hp>
 #include <math/matrix34.hp>
@@ -14,6 +14,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <fstream>
+#include <random>
 #include <string>
 #include <vector>
 #include <unistd.h>
@@ -74,6 +75,33 @@ static std::vector<float> draw(const RBLamps& lamps, V sunDirection, float brigh
     return out;
 }
 
+static bool solid(const RBBlocker& b, V p)
+{
+    const V at = p - get(b.frame + 9);
+    const float x = dot(at, get(b.frame)), y = dot(at, get(b.frame + 3)), z = dot(at, get(b.frame + 6)), r = std::hypot(x, y);
+    switch (b.shape) {
+    case RBBlocker::Ring: return std::abs(z) < b.length / 2 && r < b.radius && r > b.inner;
+    case RBBlocker::Disc: return std::abs(z) < b.length / 2 && r < b.radius;
+    case RBBlocker::Sphere: return dot(at, at) < b.radius * b.radius;
+    default: { const float past = std::max(std::abs(z) - b.length / 2, 0.f); return r * r + past * past < b.radius * b.radius; }
+    }
+}
+// The share of the lamp in view past a blocker: rays to points all through the lamp's ball.
+static float seen(const RBBlocker& b, V from, const RBLamp& lamp, V direction)
+{
+    static std::vector<V> ball;
+    if (ball.empty()) { std::mt19937 rng(5); std::uniform_real_distribution<float> u(-1, 1);
+        while (ball.size() < 150) { const V v{u(rng), u(rng), u(rng)}; if (dot(v, v) < 1) ball.push_back(v); } }
+    int clear = 0;
+    for (const V v : ball) {
+        const V to = (lamp.reach > 0 ? get(lamp.place) - from : direction * 10) + v * lamp.size;
+        bool open = true;
+        for (float along = .02f, whole = std::min(std::sqrt(dot(to, to)), 4.f); open && along < whole; along += .012f)
+            open = !solid(b, from + unit(to) * along);
+        clear += open;
+    }
+    return float(clear) / ball.size();
+}
 static float expected(V p, const RBLamp& lamp, V direction)
 {
     if (lamp.reach <= 0) return direction.z;
@@ -107,7 +135,7 @@ int main()
     backend->SetLightingEnabled(true); backend->SetFogEnabled(false); backend->SetOpacity(1); backend->SetAlphaCutout(false);
 
     const V down = unit({.3f, -.2f, 1});                // toward the light
-    // Close to `want` at every pixel.
+    // Close to `want` at every pixel; `rough` for shadows, whose soft edges are close but not exact.
     auto compare = [&](const std::vector<float>& got, auto want, float worst, float mean) {
         float sum = 0, most = 0;
         for (int y = 0; y < N; ++y) for (int x = 0; x < N; ++x) {
@@ -120,7 +148,7 @@ int main()
     compare(sun, [&](V) { return down.z; }, .01f, .01f);
 
     RBLamps one; one.lamps = 1; RBLamp& lamp = one.lamp[0];
-    put(lamp.place, {.4f, .3f, 1.2f}); put(lamp.axis, {0, 0, -1}); lamp.power = .9f; lamp.limit = 1.5f; lamp.reach = 3;
+    put(lamp.place, {.4f, .3f, 1.2f}); put(lamp.axis, {0, 0, -1}); lamp.power = .9f; lamp.limit = 1.5f; lamp.reach = 3; lamp.size = .1f;
     scene = "a lamp whose colour is black"; check(draw(one, down, 0) == std::vector<float>(N * N, 0), "it lit something");
     check(linked() == 0, "a lamp program was linked without a lit lamp");
 
@@ -131,6 +159,40 @@ int main()
     check(linked() == 2, "a beam has its own program"); lamp.cone = 0;
     scene = "after the lamp has gone"; check(draw({}, down) == sun, "the sun's picture changed"); check(linked() == 2, "it linked a program");
 
+    // Each blocker in turn, upright and tilted, under a near lamp and a sun.
+    const char* names[] = {"ring", "disc", "sphere", "capsule"};
+    lamp.shadows = true; one.blockers = 1; RBBlocker& b = one.blocker[0];
+    static char label[80];
+    for (int shape = 0; shape < 4; ++shape) for (const bool far : {false, true}) for (const float tilt : {0.f, .6f, 1.45f}) {
+        b.shape = RBBlocker::Shape(shape); b.radius = shape < 2 ? .5f : .2f; b.inner = .3f; b.length = shape == 3 ? .7f : .06f;
+        const V z{std::sin(tilt), 0, std::cos(tilt)}, x = unit(cross({0, 1, 0}, z));
+        put(b.frame, x); put(b.frame + 3, cross(z, x)); put(b.frame + 6, z); put(b.frame + 9, {.1f, .05f, .55f});
+        lamp.reach = far ? 0 : 3; lamp.size = far ? .8f : .1f;
+        std::snprintf(label, sizeof(label), "%s, tilt %.2f, %s", names[shape], tilt, far ? "sun" : "lamp"); scene = label;
+        const auto got = draw(one, down);
+        float most = 0, sum = 0; int dark = 0, wrong = 0, open = 0;
+        for (int y = 0; y < N; y += 2) for (int x = 0; x < N; x += 2) {
+            const V p = world(x, y); const float light = std::min(expected(p, lamp, down), 1.f), part = seen(b, p, lamp, down);
+            const float gap = std::abs(got[y * N + x] / light - part); most = std::max(most, gap); sum += gap;
+            // The engine takes a soft edge as straight; at a capsule's round end that alone is off by .15.
+            if (part == 0) { ++dark; wrong += got[y * N + x] > .2f * light; }
+            if (part == 1) { ++open; wrong += got[y * N + x] < .8f * light; }
+        }
+        const float mean = sum / (N * N / 4);
+        std::printf("%-34s largest difference %.3f, mean %.4f; %d points fully blocked, %d fully clear, %d wrong\n", scene, most, mean, dark, open, wrong);
+        check(mean < .02f && wrong == 0 && open > 0, "shadow in the wrong place");
+        check(tilt > 1 || dark > 0 || shape == 0, "nothing was in shadow");
+    }
+    scene = "four blockers at once";
+    one.blockers = 4; lamp.reach = 3; lamp.size = .1f;
+    const V spots[] = {{-.5f, -.5f, .5f}, {.5f, -.4f, .5f}, {-.4f, .5f, .5f}, {.5f, .5f, .5f}};
+    for (int j = 0; j < 4; ++j) { one.blocker[j] = b; one.blocker[j].shape = RBBlocker::Shape(j); one.blocker[j].radius = .25f;
+        one.blocker[j].inner = .12f; put(one.blocker[j].frame + 9, spots[j]); }
+    const auto got = draw(one, down); float sum = 0;
+    for (int y = 0; y < N; y += 2) for (int x = 0; x < N; x += 2) {
+        float part = 1; for (const RBBlocker& each : one.blocker) part *= seen(each, world(x, y), lamp, down);
+        sum += std::abs(got[y * N + x] - plain(world(x, y)) * part); }
+    std::printf("%-34s mean difference %.4f\n", scene, sum / (N * N / 4)); check(sum / (N * N / 4) < .02f, "light differs");
     // A lamp far off is the sun it stands for, in every material: matte, raised paint and both metal highlights.
     backend->SetProjection(60, 1, 1, 20);
     PixelMap white(PixelMap::MEMORY_VIDEO, 2, 2), relief(PixelMap::MEMORY_VIDEO, 2, 2);

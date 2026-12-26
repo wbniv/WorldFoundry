@@ -66,7 +66,8 @@ enum	// These go in the lightType field of a Light OAD
 	DIRECTIONAL_LIGHT=0,
 	AMBIENT_LIGHT,
 	POINT_LIGHT,
-	LAMP_LIGHT
+	LAMP_LIGHT,
+	BLOCKER_LIGHT
 };
 
 /*============================================================================*/

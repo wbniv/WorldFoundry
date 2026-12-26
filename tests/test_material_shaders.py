@@ -99,7 +99,7 @@ def test_unsupported_backend_reports_a_lamp_once_and_keeps_its_sun(tmp_path):
 RendererBackend* HeadlessBackendInstance();
 int main() {
     auto& renderer = *HeadlessBackendInstance();
-    RBLamps none, one; one.lamps = 1;
+    RBLamps none, one; one.lamps = 1; none.blockers = 1;
     renderer.SetLamps(none);
     std::fprintf(stderr, "begin lamps\n");
     for (int frame = 0; frame < 3; ++frame) { renderer.SetLamps(one); renderer.SetLamps(none); }

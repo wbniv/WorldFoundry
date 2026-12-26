@@ -72,6 +72,7 @@ Light::Light(const SObjectStartupData* startupData)
         power = myOAD->GetLamppower().AsFloat();
         range = myOAD->GetLampreach().AsFloat();
         cone = myOAD->GetLampcone().AsFloat();
+        shadow = myOAD->Lampshadows != 0;
     }
     else if(myOAD->lightType == DIRECTIONAL_LIGHT)
 	{
@@ -122,9 +123,10 @@ Matrix34 Light::Frame(const Actor* parent) const
     return own * parent->GetPhysicalAttributes().Matrix();
 }
 
-bool Light::Lamp(RBLamp& lamp, const Actor* parent) const
+bool Light::Lamp(RBLamp& lamp, const Actor* parent, bool blockers) const
 {
-    if (range <= 0) return false;       // a sun has no place, so no beam either
+    lamp.shadows = shadow && blockers;
+    if (range <= 0 && !lamp.shadows) return false;       // a sun has no place, so no beam either
     const Matrix34 frame = Frame(parent);
     for (int i = 0; i < 3; ++i) {
         lamp.axis[i] = frame[0][i].AsFloat();
@@ -133,8 +135,21 @@ bool Light::Lamp(RBLamp& lamp, const Actor* parent) const
     lamp.reach = range;
     lamp.power = EffectivePower();
     lamp.limit = Settings().GetLamplimit().AsFloat();
+    lamp.size = Settings().GetLampsize().AsFloat();
     lamp.cone = range > 0 ? cone * float(M_PI) / 360.f : 0.f;
     return true;
+}
+
+void Light::Blocker(RBBlocker& blocker, const Actor* parent) const
+{
+    const _Light& spec = Settings();
+    const Matrix34 frame = Frame(parent);
+    for (int row = 0; row < 4; ++row)
+        for (int i = 0; i < 3; ++i) blocker.frame[3*row + i] = frame[row][i].AsFloat();
+    blocker.shape = RBBlocker::Shape(spec.Blockershape);
+    blocker.radius = spec.GetBlockerradius().AsFloat();
+    blocker.inner = spec.GetBlockerinnerradius().AsFloat();
+    blocker.length = spec.GetBlockerlength().AsFloat();
 }
 
 Scalar Light::ReadSystemMailbox(int mailbox) const

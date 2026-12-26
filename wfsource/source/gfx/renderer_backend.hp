@@ -143,19 +143,28 @@ struct RBLighting {
 };
 // Must match camera.cc's MAX_LIGHTS.
 constexpr int RB_MAX_LIGHTS = 3;
+constexpr int RB_MAX_BLOCKERS = 4;
 
 // Lamps (docs/howto/lighting.md, "Lamps in a place"): what a light slot needs beyond SetDirLight's direction and colour,
-// which stay set and serve as a sun wherever a lamp cannot be drawn. World coordinates.
+// which stay set and serve as a sun wherever a lamp cannot be drawn. World coordinates. A frame is three axes, then a place.
 struct RBLamp {
     int slot = 0;                       // the light slot it takes, which also has its colour
     float place[3] = {}, axis[3] = {};  // where it stands, and the way it shines
     float power = 1, limit = 1.5f;     // strength one unit away, and the most it comes to however close
-    float reach = 0;                    // where its light ends; zero is a sun
+    float size = 0;                     // radius
+    float reach = 0;                    // where its light ends; zero is a sun, ten units away for its size
     float cone = 0;                     // half the beam in radians; zero shines all round
+    bool shadows = false;
+};
+struct RBBlocker {
+    enum Shape { Ring, Disc, Sphere, Capsule } shape = Ring;
+    float radius = 1, inner = 0, length = 0;
+    float frame[12] = {};               // a ring faces along its third axis, and a capsule lies along it
 };
 struct RBLamps {
-    int lamps = 0;
+    int lamps = 0, blockers = 0;
     RBLamp lamp[RB_MAX_LIGHTS];
+    RBBlocker blocker[RB_MAX_BLOCKERS];
 };
 
 class RendererBackend

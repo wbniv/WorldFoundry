@@ -37,7 +37,7 @@ TYPEHEADER(Light)
 	TYPEENTRYFIXED32(lightY,, FIXED32(-32768), FIXED32(32767), FIXED32(0), , "Directional light vector Y")
 	TYPEENTRYFIXED32(lightZ,, FIXED32(-32768), FIXED32(32767), FIXED32(0), , "Directional light vector Z")
 
-	TYPEENTRYINT32(lightType,, 0, 3, 0, "Directional|Ambient|Point|Lamp", , "Light type")
+	TYPEENTRYINT32(lightType,, 0, 4, 0, "Directional|Ambient|Point|Lamp|Blocker", , "Light type")
     TYPEENTRYFIXED32(Point power,,FIXED32(0),FIXED32(1024),FIXED32(1),SHOW_AS_NUMBER,"Radiant intensity","lightType==2")
     TYPEENTRYFIXED32(Point range,,FIXED32(0.01),FIXED32(1024),FIXED32(7),SHOW_AS_NUMBER,"Cutoff in world units","lightType==2")
     TYPEENTRYOBJREFERENCE(Light parent,,,,,,,SHOW_AS_VECTOR)
@@ -47,11 +47,18 @@ TYPEHEADER(Light)
     TYPEENTRYFIXED32(Point power scale,,FIXED32(0),FIXED32(16),FIXED32(1),SHOW_AS_NUMBER,"Initial multiplier for scripted point lights","lightType==2")
 
 @* A Lamp takes one of the three directional slots (docs/howto/lighting.md, "Lamps in a place"). It shines along its own +X.
-@* It follows Light parent, with Directional light vector X Y Z as the place in the parent's frame.
+@* A Blocker gives no light: it stands for a part of the scene that stops the light of every Lamp with shadows.
+@* Both follow Light parent, with Directional light vector X Y Z as the place in the parent's frame.
     TYPEENTRYFIXED32(Lamp power,,FIXED32(0),FIXED32(1024),FIXED32(1),SHOW_AS_NUMBER,"Strength one unit away","lightType==3")
     TYPEENTRYFIXED32(Lamp reach,,FIXED32(0),FIXED32(1024),FIXED32(0),SHOW_AS_NUMBER,"Where its light ends in world units. 0 is a sun","lightType==3")
     TYPEENTRYFIXED32(Lamp limit,,FIXED32(0.1),FIXED32(64),FIXED32(1.5),SHOW_AS_NUMBER,"The strongest its light gets however close. 1 is white","lightType==3")
     TYPEENTRYFIXED32(Lamp cone,,FIXED32(0),FIXED32(180),FIXED32(0),SHOW_AS_NUMBER,"Degrees across the beam. 0 is all round","lightType==3")
+    TYPEENTRYFIXED32(Lamp size,,FIXED32(0),FIXED32(64),FIXED32(0.2),SHOW_AS_NUMBER,"Its radius. Larger has softer shadows","lightType==3")
+    TYPEENTRYBOOLEAN(Lamp shadows,,1,SHOW_AS_CHECKBOX,"The Blockers stop its light","lightType==3")
+    TYPEENTRYINT32(Blocker shape,,0,3,0,"Ring|Disc|Sphere|Capsule",SHOW_AS_DROPMENU,"Ring and Disc face along their own Z. A Capsule lies along it","lightType==4")
+    TYPEENTRYFIXED32(Blocker radius,,FIXED32(0),FIXED32(1024),FIXED32(1),SHOW_AS_NUMBER,"Outer radius in world units","lightType==4")
+    TYPEENTRYFIXED32(Blocker inner radius,,FIXED32(0),FIXED32(1024),FIXED32(0),SHOW_AS_NUMBER,"The hole of a Ring","lightType==4 && Blockershape==0")
+    TYPEENTRYFIXED32(Blocker length,,FIXED32(0),FIXED32(1024),FIXED32(0.1),SHOW_AS_NUMBER,"Thickness of a Ring or Disc. Length of a Capsule between its ends","lightType==4 && Blockershape!=2")
 
 	PROPERTY_SHEET_FOOTER
 

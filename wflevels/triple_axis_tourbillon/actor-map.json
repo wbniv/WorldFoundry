@@ -53,6 +53,9 @@
     "StarGroup23": 51,
     "ShootingStar": 52,
     "Lamp2": 53,
-    "Lamp3": 54
+    "Lamp3": 54,
+    "OuterCageShade": 55,
+    "MiddleCageShade": 56,
+    "InnerCageShade": 57
   }
 }

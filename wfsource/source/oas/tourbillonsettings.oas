@@ -20,6 +20,7 @@ TYPEHEADER(Triple-axis Tourbillon Settings,TourbillonSettings)
 	TYPEENTRYINT32(Movement,,0,4,0,"Still|Slow circle|Swing|Minute hand|Follow the day",SHOW_AS_DROPMENU|SHOW_AS_LIVE,"What the lamps do by themselves")
 	TYPEENTRYINT32(Lamp distance,Distance,0,100,100,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Brings the first lamp close: per cent. At 100 it is far away like the sun",stepUp=>5)
 	TYPEENTRYINT32(Spread,,10,100,100,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Narrows the first lamp to a spot: per cent. At 100 it shines all round",stepUp=>5)
+	TYPEENTRYINT32(Ring shadows,,0,1,0,"Off|On",SHOW_AS_DROPMENU|SHOW_AS_LIVE,"The rings block the light from each other")
 	PROPERTY_SHEET_FOOTER
 	PROPERTY_SHEET_HEADER(Metal,1)
 	TYPEENTRYINT32(Metal,,0,2,0,"Painted light|Painted in code|Runtime light",SHOW_AS_DROPMENU|SHOW_AS_LIVE,"Whose light is in the pictures. Runtime light has none: the shaders below add it")

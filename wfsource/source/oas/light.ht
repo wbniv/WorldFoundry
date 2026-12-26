@@ -27,7 +27,7 @@
     Scalar GetlightY() const { return Scalar::FromFixed32(lightY); }
 	fixed32 lightZ;         /* Minumum: ( ((long) -32768 * 65536.0)) Maximum: ( ((long) 32767 * 65536.0)) */
     Scalar GetlightZ() const { return Scalar::FromFixed32(lightZ); }
-	int32 lightType;               /* Minumum: 0 Maximum: 3 Default: 0 */
+	int32 lightType;               /* Minumum: 0 Maximum: 4 Default: 0 */
     fixed32 Pointpower;         /* Minumum: ( ((long) 0 * 65536.0)) Maximum: ( ((long) 1024 * 65536.0)) */
     Scalar GetPointpower() const { return Scalar::FromFixed32(Pointpower); }
     fixed32 Pointrange;         /* Minumum: ( ((long) 0.01 * 65536.0)) Maximum: ( ((long) 1024 * 65536.0)) */
@@ -45,6 +45,16 @@
     Scalar GetLamplimit() const { return Scalar::FromFixed32(Lamplimit); }
     fixed32 Lampcone;         /* Minumum: ( ((long) 0 * 65536.0)) Maximum: ( ((long) 180 * 65536.0)) */
     Scalar GetLampcone() const { return Scalar::FromFixed32(Lampcone); }
+    fixed32 Lampsize;         /* Minumum: ( ((long) 0 * 65536.0)) Maximum: ( ((long) 64 * 65536.0)) */
+    Scalar GetLampsize() const { return Scalar::FromFixed32(Lampsize); }
+    int32 Lampshadows;        /* Default: 1 */
+    int32 Blockershape;               /* Minumum: 0 Maximum: 3 Default: 0 */
+    fixed32 Blockerradius;         /* Minumum: ( ((long) 0 * 65536.0)) Maximum: ( ((long) 1024 * 65536.0)) */
+    Scalar GetBlockerradius() const { return Scalar::FromFixed32(Blockerradius); }
+    fixed32 Blockerinnerradius;         /* Minumum: ( ((long) 0 * 65536.0)) Maximum: ( ((long) 1024 * 65536.0)) */
+    Scalar GetBlockerinnerradius() const { return Scalar::FromFixed32(Blockerinnerradius); }
+    fixed32 Blockerlength;         /* Minumum: ( ((long) 0 * 65536.0)) Maximum: ( ((long) 1024 * 65536.0)) */
+    Scalar GetBlockerlength() const { return Scalar::FromFixed32(Blockerlength); }
 };
 /*============================================================================*/
 #endif         /* light_HT */
