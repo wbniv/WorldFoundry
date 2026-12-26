@@ -14,5 +14,7 @@ for depth in 0 50; do for opacity in 100 70; do
     one ship-d$depth-o$opacity "Form depth=$depth,Form opacity=$opacity"
     one lamp3-d$depth-o$opacity "$P,Lighting=Showcase,Form depth=$depth,Form opacity=$opacity"
 done; done
+one lamp1-d50-o70 "$P,Lighting=One lamp,Form depth=50,Form opacity=70"
+one lamp3plain-d50-o70 "Lighting=Showcase,Form depth=50,Form opacity=70"
 one ship ""
 sha256sum $out/*.iff

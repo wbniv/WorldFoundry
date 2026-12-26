@@ -308,7 +308,7 @@ public:
                             bool, float = 0, float = 0, float = 0) {}
     virtual void DrawImage(const bitmaptext::Quad*, int, int, RBTextureHandle) {}
     // Panels that stand in the scene at one depth (-1 near .. 1 far) and leave that depth behind, so of two quads that
-    // overlap only the first draws, and glyphs a little nearer (DrawGlyphs, testDepth) land on them. `white` is a
+    // overlap only the first draws (all of one opacity), and glyphs a little nearer (DrawGlyphs, testDepth) land on them. `white` is a
     // one-texel coverage texture. False, with nothing drawn, when the scene's depths are not in this frame's output.
     virtual bool DrawBackdrop(const bitmaptext::Quad*, int, int, int, RBTextureHandle /*white*/, float /*depth*/) { return false; }
 

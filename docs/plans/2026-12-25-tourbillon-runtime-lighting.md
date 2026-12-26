@@ -491,7 +491,7 @@ Bloom around the highlights; changing the clock's shapes; bringing the engine's 
 
     ```console
     $ scripts/in-linux-container.sh python3 -m pytest -q tests/test_tourbillon_textures.py tests/test_tourbillon_metal.py tests/test_tourbillon_joints.py tests/test_tourbillon_sky.py tests/test_triple_axis_tourbillon.py tests/test_material_shaders.py tests/test_metal_settings.py tests/test_level_schema_inputs.py tests/test_standing_form.py tests/test_screensaver_overlay.py
-    74 passed, 1 skipped in 100.75s (0:01:40)
+    75 passed, 1 skipped in 104.32s (0:01:44)
     $ scripts/in-linux-container.sh python3 wflevels/triple_axis_tourbillon/settings_pc.py metal
     PASS: all 34 change the picture
     ```
@@ -570,12 +570,12 @@ Bloom around the highlights; changing the clock's shapes; bringing the engine's 
 
     ```console
     $ scripts/in-linux-container.sh python3 build-docker/s6.py; python3 build-docker/s6c.py
-    baseline at 4 s: old engine vs Phase 3 engine: 0 of 920118 pixels differ outside the frame-rate counter (174 inside its 57x26 box)
-    baseline at 10 s: old engine vs Phase 3 engine: 0 of 920118 pixels differ outside the frame-rate counter (193 inside its 57x26 box)
-    faery_garden at 4 s: old engine vs Phase 3 engine: 0 of 920118 pixels differ outside the frame-rate counter (70 inside its 57x26 box)
-    faery_garden at 10 s: old engine vs Phase 3 engine: 0 of 920118 pixels differ outside the frame-rate counter (182 inside its 57x26 box)
-    midnight_painters at 4 s: old engine vs Phase 3 engine: 0 of 920118 pixels differ outside the frame-rate counter (176 inside its 57x26 box)
-    midnight_painters at 10 s: old engine vs Phase 3 engine: 0 of 920118 pixels differ outside the frame-rate counter (146 inside its 57x26 box)
+    baseline at 4 s: old engine vs Phase 3 engine: 0 of 920118 pixels differ outside the frame-rate counter (156 inside its 57x26 box)
+    baseline at 10 s: old engine vs Phase 3 engine: 0 of 920118 pixels differ outside the frame-rate counter (161 inside its 57x26 box)
+    faery_garden at 4 s: old engine vs Phase 3 engine: 0 of 920118 pixels differ outside the frame-rate counter (79 inside its 57x26 box)
+    faery_garden at 10 s: old engine vs Phase 3 engine: 0 of 920118 pixels differ outside the frame-rate counter (177 inside its 57x26 box)
+    midnight_painters at 4 s: old engine vs Phase 3 engine: 0 of 920118 pixels differ outside the frame-rate counter (395 inside its 57x26 box)
+    midnight_painters at 10 s: old engine vs Phase 3 engine: 0 of 920118 pixels differ outside the frame-rate counter (380 inside its 57x26 box)
     ```
 
     **PASS.**
@@ -795,13 +795,13 @@ Bloom around the highlights; changing the clock's shapes; bringing the engine's 
     ok   its help: 753 pixels of words, none covered
     ok   focused row 6: 74 lines of it, none covered at half depth
     ok   its help: 1323 pixels of words, none covered
-    ok   the clock turns behind the open form: 335825 pixels change
+    ok   the clock turns behind the open form: 339566 pixels change
     ok   back to As now in the form: 0 pixels differ from never having left it
     ok   the lamp turned from the form: 43869 pixels change outside the panel
     baseline old clock 3.10 to 4.25 before, 0.00 more behind the open form
     baseline new clock 3.10 to 4.25 before, 0.00 more behind the open form
-    faery_garden old clock 3.05 to 4.20 before, 0.00 more behind the open form
-    faery_garden new clock 3.10 to 4.20 before, 0.00 more behind the open form
+    faery_garden old clock 3.10 to 4.20 before, 0.00 more behind the open form
+    faery_garden new clock 3.05 to 4.20 before, 0.00 more behind the open form
     ok   baseline, press 0: 0 pixels differ from the earlier form
     ok   baseline, press 1: 0 pixels differ from the earlier form
     ok   baseline, press 2: 0 pixels differ from the earlier form

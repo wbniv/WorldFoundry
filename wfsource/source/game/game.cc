@@ -731,12 +731,12 @@ WFGame::StepFrame(bool do_swap, Scalar* out_dt)
         const bool opened = settings.open();
         const auto& titles = settings.form.titles;
         const auto sheet = std::find(titles.begin(), titles.end(), start.sheet);
-        if (!opened || settings.picker || (!start.sheet.empty() && sheet == titles.end())) {
+        if (!opened || (!start.sheet.empty() && (settings.picker || sheet == titles.end()))) {
             std::fprintf(stderr, "wf_game: --open-form: this level has no single form with a sheet \"%s\"\n", start.sheet.c_str());
             std::exit(2);
         }
         if (!start.sheet.empty()) settings.form.section = size_t(sheet - titles.begin());
-        std::fprintf(stderr, "open-form: %s\n", titles[settings.form.section].c_str());
+        std::fprintf(stderr, "open-form: %s\n", settings.picker ? "the list of objects" : titles[settings.form.section].c_str());
     }
     // The input below may close settings (or consume its final release).
     // This frame's elapsed time was measured while the modal was still up;

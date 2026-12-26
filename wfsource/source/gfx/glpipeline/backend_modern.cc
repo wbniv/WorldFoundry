@@ -1407,8 +1407,10 @@ public:
         if(!_glyphProgram){
             const char* vertex="layout(location=0) in vec3 a_pos;\nlayout(location=1) in vec2 a_uv;\nlayout(location=2) in vec4 a_color;\nuniform vec2 u_surface;\nuniform vec3 u_anchor;\nout vec2 v_uv;\nout vec4 v_color;\nvoid main(){vec2 p=a_pos.xy+u_anchor.xy;gl_Position=vec4(2.0*p.x/u_surface.x-1.0,1.0-2.0*p.y/u_surface.y,u_anchor.z,1.0);v_uv=a_uv;v_color=a_color;}\n";
             const char* fragment="in vec2 v_uv;\nin vec4 v_color;\nuniform sampler2D u_tex;\nuniform int u_image;\nout vec4 frag;\nvoid main(){vec4 sampleColor=texture(u_tex,v_uv);if(u_image!=0){frag=sampleColor*v_color;}else{float a=sampleColor.r;if(a==0.0)discard;frag=vec4(v_color.rgb,v_color.a*a);}}\n";
-            GLuint vs=CompileShader(GL_VERTEX_SHADER,vertex),fs=CompileShader(GL_FRAGMENT_SHADER,fragment);
-            _glyphProgram=LinkProgram(vs,fs);glDeleteShader(vs);glDeleteShader(fs);
+            // A backdrop fills the screen over a drawn scene. Without a discard the GPU can tell early which points are covered.
+            const char* plain="in vec4 v_color;\nout vec4 frag;\nvoid main(){frag=v_color;}\n";
+            GLuint vs=CompileShader(GL_VERTEX_SHADER,vertex),fs=CompileShader(GL_FRAGMENT_SHADER,fragment),plainFs=CompileShader(GL_FRAGMENT_SHADER,plain);
+            _glyphProgram=LinkProgram(vs,fs);_backdropProgram=LinkProgram(vs,plainFs);glDeleteShader(vs);glDeleteShader(fs);glDeleteShader(plainFs);
             glGenVertexArrays(1,&_glyphVao);glGenBuffers(1,&_glyphBuffer);
             glBindVertexArray(_glyphVao);glBindBuffer(GL_ARRAY_BUFFER,_glyphBuffer);
             glBufferData(GL_ARRAY_BUFFER,BATCH_QUADS*VERTICES_PER_QUAD*FLOATS_PER_VERTEX*sizeof(float),NULL,GL_STREAM_DRAW);
@@ -1417,12 +1419,14 @@ public:
             glVertexAttribPointer(1,2,GL_FLOAT,GL_FALSE,9*sizeof(float),(void*)(3*sizeof(float)));
             glVertexAttribPointer(2,4,GL_FLOAT,GL_FALSE,9*sizeof(float),(void*)(5*sizeof(float)));
         }
-        glViewport(0,0,width,height);glUseProgram(_glyphProgram);glBindVertexArray(_glyphVao);glBindBuffer(GL_ARRAY_BUFFER,_glyphBuffer);
-        glUniform2f(glGetUniformLocation(_glyphProgram,"u_surface"),float(width),float(height));
-        glUniform3f(glGetUniformLocation(_glyphProgram,"u_anchor"),anchorX,anchorY,anchorDepth);
-        glUniform1i(glGetUniformLocation(_glyphProgram,"u_tex"),0);glBindTexture(GL_TEXTURE_2D,(GLuint)(uintptr_t)texture);
-        glUniform1i(glGetUniformLocation(_glyphProgram,"u_image"),image?1:0);
-        glEnable(GL_BLEND);glBlendFunc(GL_SRC_ALPHA,GL_ONE_MINUS_SRC_ALPHA);glDepthMask(writeDepth?GL_TRUE:GL_FALSE);
+        const GLuint drawProgram=writeDepth?_backdropProgram:_glyphProgram;
+        glViewport(0,0,width,height);glUseProgram(drawProgram);glBindVertexArray(_glyphVao);glBindBuffer(GL_ARRAY_BUFFER,_glyphBuffer);
+        glUniform2f(glGetUniformLocation(drawProgram,"u_surface"),float(width),float(height));
+        glUniform3f(glGetUniformLocation(drawProgram,"u_anchor"),anchorX,anchorY,anchorDepth);
+        glUniform1i(glGetUniformLocation(drawProgram,"u_tex"),0);glBindTexture(GL_TEXTURE_2D,(GLuint)(uintptr_t)texture);
+        glUniform1i(glGetUniformLocation(drawProgram,"u_image"),image?1:0);
+        if(writeDepth&&(quads[0].rgba&255)==255)glDisable(GL_BLEND);else glEnable(GL_BLEND);     // a backdrop has one opacity
+        glBlendFunc(GL_SRC_ALPHA,GL_ONE_MINUS_SRC_ALPHA);glDepthMask(writeDepth?GL_TRUE:GL_FALSE);
         if(testDepth)glEnable(GL_DEPTH_TEST);else glDisable(GL_DEPTH_TEST);
         glDisable(GL_CULL_FACE);glDisable(GL_SCISSOR_TEST);
         // Borrow only one batch from the existing frame scratch arena. Uploads
@@ -1750,7 +1754,7 @@ public:
         // StaticMeshLive false for all existing handles, so their owners bake
         // again on next draw (from the resident RenderObject3D data, there is
         // no CPU copy of the packed vertices to re-upload).
-        _glyphProgram=_glyphVao=_glyphBuffer=0;
+        _glyphProgram=_backdropProgram=_glyphVao=_glyphBuffer=0;
         ++_contextGeneration;
         _idx16.clear();
         _idx32.clear();
@@ -2343,7 +2347,7 @@ private:
     std::vector<uint16_t> _idx16;
     std::vector<uint32_t> _idx32;
     unsigned _contextGeneration = 1;
-    GLuint _glyphProgram=0, _glyphVao=0, _glyphBuffer=0;
+    GLuint _glyphProgram=0, _backdropProgram=0, _glyphVao=0, _glyphBuffer=0;
     float _textView[16] = {};
     float _textProj[16] = {};
     bool _textCaptured = false;

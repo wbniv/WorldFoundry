@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-26](https://github.com/wbniv/WorldFoundry/commit/7f1ce2655) | Give the tourbillon's viewer its lamps, and let its settings form stand among the rings |
 | [2026-12-26](https://github.com/wbniv/WorldFoundry/commit/31864d0ef) | Approve Phase 3 of the lighting study, with the engine's new lamps |
 | [2026-12-25](https://github.com/wbniv/WorldFoundry/commit/b3b40bf6d) | Review Phase 2: the texture packer still packs other levels the same |
 | [2026-12-25](https://github.com/wbniv/WorldFoundry/commit/1640749fb) | Record the lighting study's Phase 2: highlights hold 30 fps on cast1 |
@@ -12,6 +13,11 @@
 | [2026-12-25](https://github.com/wbniv/WorldFoundry/commit/c0b573b86) | Plan the tourbillon runtime lighting study |
 
 <!--history-meta v1
+7f1ce2655	author	Will Norris
+7f1ce2655	added	216
+7f1ce2655	deleted	4
+7f1ce2655	files	1
+7f1ce2655	body	Lighting sheet: six scenes, Turn, Raise, Brightness, Warmth, Room light and Movement, all in the\nclock's director; the arrow keys steer the same Turn and Raise, with a small dial. As now is the\ndefault and matches the shipped clock pixel for pixel.\n\nForm sheet: Form depth and Form opacity. The clock runs on behind its form and changes show at once.\nLevels without the sheet keep their form and their pause unchanged. Apple Metal falls back to the\nsolid form.\n\nNew Forth words: property! and aim-dial. New engine option: --open-form.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqMvEdss8qsJZt9F1Uc
 31864d0ef	author	Will Norris
 31864d0ef	added	2
 31864d0ef	deleted	2

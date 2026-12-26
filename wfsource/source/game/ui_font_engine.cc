@@ -275,7 +275,8 @@ void DrawSettings(int width, int height)
     auto& host = wfprops::host();
     host.checkOwner();
     const auto place = host.place();
-    if (host.modal && !host.picker && !host.form.artwork && !place.solid() && RendererBackendGet().BitmapTextSupported())
+    // A level that keeps running also takes the standing form when it is solid and in front: the same picture, for less work.
+    if (host.modal && !host.picker && !host.form.artwork && (host.live() || !place.solid()) && RendererBackendGet().BitmapTextSupported())
     {
         if (DrawStandingForm(place, width, height)) return;
         static bool told = false;
