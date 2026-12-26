@@ -28,3 +28,7 @@ sheet('form-choices', 2, 800, [('Depth 0, opacity 100: like every other level', 
 sheet('settings', 2, 800, [('Lighting', ui / 'sheet-lighting.png'), ('Lighting, further down', ui / 'depth-50-70-row5.png'),
                            ('Movement on Minute hand: the time aims the lamp', ui / 'sheet-locked.png'), ('Form', ui / 'sheet-form.png')])
 sheet('steering', 2, 800, [('Before', ui / 'steer-0.png'), ('Right arrow held: the lamp turns, and the dial shows where it is', ui / 'steer-1.png')])
+tv = Path.home() / 'tmp/wf-clocks-codex/probe'        # the coordinator's evidence of step 10; the screen as the TV got it
+if tv.exists():
+    sheet('tv', 2, 800, [('Showcase', tv / 'J-4b7a124a2530/screenshot.png'), ('Showcase, the form at depth 50, opacity 70', tv / 'J-b661a338f904/screenshot.png'),
+                         ('As now, the same form', tv / 'J-a14451722c91/screenshot.png'), ('Showcase, depth 50, opacity 100', tv / 'J-c969b7060f0a/screenshot.png')])

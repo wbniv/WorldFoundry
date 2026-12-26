@@ -375,9 +375,42 @@ With the form closed, left and right turn the lamp and up and down raise it, 60�
 
 **Under As now, steering moves the clock's one weak lamp,** so little changes by Day. Choose a scene first.
 
-### What it costs on cast1
+### What the lamps and the form cost on cast1
 
-Still running; the numbers follow in the next commit.
+Every launch is one camera lap of 60 seconds, with the installed pack checked by hash. The close‑up is 20 to 40 seconds.
+
+**With the form closed,** any of the lamp scenes with highlights holds 30 fps, three lamps included. As now costs what it did.
+
+| Version | Launches | Mean fps | 0–10 s | 10–20 s | **20–30 s** | **30–40 s** | 40–50 s | 50–60 s | CPU ms |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Phase 2's clock, taking turns with the next row | 3 | 40.9 | 47 | 43 | **30** | **31** | 47 | 47 | 9.28 |
+| As now, at every default | 3 | 40.9 | 47 | 43 | **30** | **32** | 47 | 47 | 9.32 |
+| One lamp, Brushed on everything | 3 | 30.1 | 30 | 30 | **30** | **30** | 31 | 30 | 10.98 |
+| Two lamps, Brushed on everything | 3 | 30.0 | 30 | 30 | **30** | **30** | 30 | 30 | 10.98 |
+| Showcase (three lamps), Brushed on everything | 3 | 30.0 | 30 | 30 | **30** | **30** | 30 | 30 | 10.95 |
+| Showcase, Runtime light, Brushed on everything | 3 | 30.0 | 30 | 30 | **30** | **30** | 30 | 30 | 11.11 |
+
+**With the form open** over the running clock:
+
+| Version | Launches | Mean fps | 0–10 s | 10–20 s | **20–30 s** | **30–40 s** | 40–50 s | 50–60 s | CPU ms |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| As now, depth 0, opacity 100 | 2 | 51.8 | 58 | 55 | **39** | **43** | 55 | 58 | 8.69 |
+| As now, depth 0, opacity 70 | 2 | 35.6 | 40 | 37 | **30** | **30** | 36 | 40 | 9.80 |
+| As now, depth 50, opacity 100 | 2 | 49.0 | 56 | 52 | **38** | **42** | 53 | 55 | 8.95 |
+| As now, depth 50, opacity 70 | 2 | 36.1 | 40 | 38 | **30** | **30** | 37 | 41 | 9.66 |
+| Showcase and Brushed, depth 0, opacity 100 | 2 | 40.6 | 46 | 46 | **30** | **30** | 44 | 48 | 9.62 |
+| Showcase and Brushed, depth 0, opacity 70 | 3 | 29.9 | 30 | 30 | **29** | **30** | 30 | 30 | 10.65 |
+| Showcase and Brushed, depth 50, opacity 100 | 3 | 36.1 | 41 | 36 | **30** | **30** | 38 | 42 | 9.81 |
+| Showcase and Brushed, depth 50, opacity 70 | 3 | 29.9 | 30 | 30 | **30** | **30** | 30 | 30 | 10.72 |
+| One lamp and Brushed, depth 50, opacity 70 | 3 | 30.0 | 30 | 30 | **30** | **30** | 30 | 30 | 10.76 |
+| Showcase, plain metal, depth 50, opacity 70 | 3 | 35.7 | 40 | 36 | **30** | **30** | 37 | 40 | 9.62 |
+
+- **Every combination of depth and opacity holds our 30 fps floor**, but for a dip to 29 in the heaviest scene at depth 0, opacity 70. That was the risk in letting the clock run on behind the form.
+- **It did not at first.** Showcase with Brushed fell to 20 to 22 fps in the close‑up with the form open. The form's backgrounds went through the shader made for letters, which stops the GPU from skipping points it need not draw. They now have a plain one; the picture is the same to the pixel.
+- **A solid form makes the clock faster than no form,** because the GPU skips what the form hides.
+- **How much room is left under 30 is still not known,** for the reason given in Phase 2.
+
+![Screen captures from the TV: a lamp scene, and the form standing in it](2026-12-25-tourbillon-runtime-lighting/phase3-tv.png)
 
 ### To repeat it
 
@@ -829,17 +862,94 @@ Bloom around the highlights; changing the clock's shapes; bringing the engine's 
 
 10. cast1, Phase 3, form open over the close-up: fps recorded at 100% and 70% opacity, at depth 0% and 50%; Baseline still pauses while its form is open.
 
+    2026‑12‑26. No key was pressed on the TV: each test pack opens its form by itself (`--open-form`). In the names, `d` is Form depth and `o` Form opacity. `lamp3` is Showcase and has Brushed on every part, like `lamp1` and `lamp2`; `ship` is the default clock. `_new` and `_fin` are the engine with the faster form, the others the one before it:
+
+    ```console
+    $ python3 docs/plans/2026-12-25-tourbillon-runtime-lighting/laps.py ~/tmp/wf-clocks-codex/probe …
+    | Version | Job | Pack | Presented fps | Median frame ms | Slowest 5 s, engine fps | CPU ms a frame | Triangles |
+    |---|---|---|---:|---:|---:|---:|---:|
+    | lamp1 (lamp1) | J-194ed41188a0 | b3e9ddb0 | 30.0 | 33.4 | 29.9 | 10.98 | 9504 |
+    | lamp2 (lamp2) | J-c43b0fce237a | b3e9ddb0 | 30.0 | 33.4 | 29.9 | 10.99 | 9504 |
+    | lamp3 (lamp3) | J-4b7a124a2530 | b3e9ddb0 | 30.0 | 33.4 | 29.9 | 10.97 | 9504 |
+    | lamp3rt (lamp3rt) | J-45c1f79fb1de | b3e9ddb0 | 30.0 | 33.4 | 29.9 | 11.11 | 9504 |
+    | ship_d0_o100 (ship_d0_o100) | J-82212ccff376 | 552868d0 | 30.0 | 33.4 | 29.9 | 10.47 | 9504 |
+    | ship_d0_o70 (ship_d0_o70) | J-067c921c0598 | 552868d0 | 30.0 | 33.4 | 30.0 | 10.11 | 9504 |
+    | ship_d50_o100 (ship_d50_o100) | J-2b8d26b3b415 | 552868d0 | 30.0 | 33.4 | 29.9 | 10.10 | 9504 |
+    | ship_d50_o70 (ship_d50_o70) | J-fc29ebc571b8 | 552868d0 | 30.0 | 33.4 | 29.9 | 10.20 | 9504 |
+    | lamp3_d0_o70 (lamp3_d0_o70) | J-aa41303351e6 | 552868d0 | 26.5 | 33.4 | 20.0 | 10.53 | 9504 |
+    | lamp3_d50_o100 (lamp3_d50_o100) | J-db1caab00f9f | 552868d0 | 26.9 | 33.4 | 20.0 | 10.50 | 9504 |
+    | lamp3_d50_o70 (lamp3_d50_o70) | J-1eec07a75a2e | 552868d0 | 26.9 | 33.4 | 20.0 | 10.55 | 9504 |
+    | lamp1 (lamp1) | J-49031dbbb949 | b3e9ddb0 | 30.0 | 33.4 | 29.9 | 10.98 | 9504 |
+    | lamp2 (lamp2) | J-5cd4559c36ef | b3e9ddb0 | 30.0 | 33.4 | 29.9 | 10.98 | 9504 |
+    | lamp3 (lamp3) | J-6d0d7028c2ee | b3e9ddb0 | 30.0 | 33.4 | 29.9 | 10.95 | 9504 |
+    | lamp3rt (lamp3rt) | J-17391f43c2a5 | b3e9ddb0 | 30.0 | 33.4 | 29.9 | 11.05 | 9504 |
+    | baseline (baseline) | J-6d00afa8abe4 | a90fa632 | 30.0 | 33.4 | 29.9 | 16.11 | 54282 |
+    | lamp3_d0_o100 (lamp3_d0_o100) | J-b9835646eeed | 552868d0 | 29.3 | 33.4 | 23.3 | 10.70 | 9504 |
+    | lamp3_d0_o70 (lamp3_d0_o70) | J-15359ac1af15 | 552868d0 | 26.7 | 33.4 | 20.0 | 10.67 | 9504 |
+    | lamp3_d50_o100 (lamp3_d50_o100) | J-4fadc8fd1545 | 552868d0 | 26.9 | 33.4 | 20.0 | 10.60 | 9504 |
+    | lamp3_d50_o70 (lamp3_d50_o70) | J-f1101001d686 | 552868d0 | 27.0 | 33.4 | 20.0 | 10.68 | 9504 |
+    | lamp1 (lamp1) | J-d4bcc6e6a127 | b3e9ddb0 | 30.3 | 33.4 | 29.9 | 11.09 | 9504 |
+    | lamp2 (lamp2) | J-5a397cca13df | b3e9ddb0 | 30.0 | 33.4 | 29.9 | 10.95 | 9504 |
+    | lamp3 (lamp3) | J-bba28464a6df | b3e9ddb0 | 30.0 | 33.4 | 29.9 | 10.89 | 9504 |
+    | lamp3rt (lamp3rt) | J-b66f3e6936c7 | b3e9ddb0 | 30.0 | 33.4 | 29.9 | 11.19 | 9504 |
+    | phase2 (phase2) | J-d8021c3deab9 | 6f05d5af | 40.6 | 16.7 | 29.9 | 9.61 | 9504 |
+    | ship_ab (ship) | J-5c38fd8b755d | 6f05d5af | 40.8 | 16.7 | 30.0 | 9.43 | 9504 |
+    | phase2 (phase2) | J-04e75d6e7170 | 6f05d5af | 41.6 | 16.7 | 30.0 | 9.19 | 9504 |
+    | ship_ab (ship) | J-f28f3de97ad7 | 6f05d5af | 40.9 | 16.7 | 30.0 | 9.32 | 9504 |
+    | phase2 (phase2) | J-250f25175a89 | 6f05d5af | 40.5 | 16.7 | 30.0 | 9.28 | 9504 |
+    | ship_ab (ship) | J-6e3ad4ef0a16 | 6f05d5af | 41.0 | 16.7 | 29.9 | 9.29 | 9504 |
+    | lamp3_d0_o100_new (lamp3_d0_o100) | J-54f91aa73b84 | f13c53d7 | 28.4 | 33.4 | 20.9 | 10.58 | 9504 |
+    | lamp3_d50_o70_new (lamp3_d50_o70) | J-69ee50837e39 | f13c53d7 | 29.9 | 33.4 | 29.0 | 10.72 | 9504 |
+    | lamp3_d50_o100_new (lamp3_d50_o100) | J-f9df4ec4272a | f13c53d7 | 36.4 | 33.4 | 30.0 | 9.80 | 9504 |
+    | lamp3_d0_o70_new (lamp3_d0_o70) | J-ab602fe7216b | f13c53d7 | 29.9 | 33.4 | 29.8 | 10.56 | 9504 |
+    | lamp1_d50_o70_new (lamp1_d50_o70) | J-22ab0716da22 | f13c53d7 | 30.0 | 33.4 | 29.9 | 10.77 | 9504 |
+    | lamp3plain_d50_o70_new (lamp3plain_d50_o70) | J-633c138b4f90 | f13c53d7 | 35.4 | 33.4 | 30.0 | 9.62 | 9504 |
+    | ship_d50_o70_new (ship_d50_o70) | J-a14451722c91 | f13c53d7 | 36.1 | 33.4 | 30.0 | 9.56 | 9504 |
+    | ship_d50_o100_new (ship_d50_o100) | J-f40305133ef2 | f13c53d7 | 50.4 | 16.7 | 34.0 | 8.80 | 9504 |
+    | ship_d0_o70_new (ship_d0_o70) | J-596453a88749 | f13c53d7 | 35.6 | 33.4 | 30.0 | 9.58 | 9504 |
+    | lamp3_d50_o70_new (lamp3_d50_o70) | J-b661a338f904 | f13c53d7 | 30.0 | 33.4 | 29.9 | 10.72 | 9504 |
+    | lamp3_d50_o100_new (lamp3_d50_o100) | J-39b684e19f6d | f13c53d7 | 36.1 | 33.4 | 30.0 | 9.81 | 9504 |
+    | lamp3_d0_o70_new (lamp3_d0_o70) | J-b245dc26a09f | f13c53d7 | 29.9 | 33.4 | 28.4 | 10.65 | 9504 |
+    | lamp1_d50_o70_new (lamp1_d50_o70) | J-dc80e90589c3 | f13c53d7 | 30.0 | 33.4 | 29.9 | 10.56 | 9504 |
+    | lamp3plain_d50_o70_new (lamp3plain_d50_o70) | J-f4218c3f5f68 | f13c53d7 | 36.0 | 33.4 | 29.9 | 10.17 | 9504 |
+    | ship_d50_o70_new (ship_d50_o70) | J-abb6d5912608 | f13c53d7 | 36.1 | 33.4 | 29.9 | 9.75 | 9504 |
+    | ship_d50_o100_new (ship_d50_o100) | J-da3e1b6b0a7f | f13c53d7 | 47.7 | 16.7 | 33.5 | 9.10 | 9504 |
+    | ship_d0_o70_new (ship_d0_o70) | J-b5e4558d1c3d | f13c53d7 | 35.6 | 33.4 | 29.9 | 10.03 | 9504 |
+    | lamp3_d50_o70_new (lamp3_d50_o70) | J-01f4d20a6f02 | f13c53d7 | 29.9 | 33.4 | 29.7 | 10.69 | 9504 |
+    | lamp3_d50_o100_new (lamp3_d50_o100) | J-c969b7060f0a | f13c53d7 | 35.9 | 33.4 | 30.0 | 10.16 | 9504 |
+    | lamp3_d0_o70_new (lamp3_d0_o70) | J-0a486cb8c96b | f13c53d7 | 30.0 | 33.4 | 28.1 | 10.65 | 9504 |
+    | lamp1_d50_o70_new (lamp1_d50_o70) | J-b5f9554cb382 | f13c53d7 | 30.0 | 33.4 | 29.9 | 10.76 | 9504 |
+    | lamp3plain_d50_o70_new (lamp3plain_d50_o70) | J-de5ecc2b71de | f13c53d7 | 35.9 | 33.4 | 29.9 | 9.51 | 9504 |
+    | lamp3_d0_o100_fin (lamp3_d0_o100) | J-1b19f29385ac | c763eefa | 40.0 | 16.7 | 30.0 | 9.61 | 9504 |
+    | ship_d0_o100_fin (ship_d0_o100) | J-c77fbb462703 | c763eefa | 52.0 | 16.7 | 39.7 | 8.68 | 9504 |
+    | lamp3_d50_o70_fin (lamp3_d50_o70) | J-bd2f81dfc652 | c763eefa | 30.0 | 33.4 | 29.7 | 10.59 | 9504 |
+    | lamp3_d0_o100_fin (lamp3_d0_o100) | J-ccfbe7a23c74 | c763eefa | 41.3 | 16.7 | 30.0 | 9.63 | 9504 |
+    | ship_d0_o100_fin (ship_d0_o100) | J-a8cf5b462be1 | c763eefa | 51.7 | 16.7 | 35.0 | 8.69 | 9504 |
+    ```
+
+    Baseline, with its form open:
+
+    ```console
+    $ # J-202d9eed1f7d, Baseline with its form open: queued, not run yet
+    ```
+
+    **Frame rates: PASS.** Every combination holds 30 fps in the close‑up on the final engine; Showcase at depth 0%, opacity 70% dips to 29 between 20 and 30 seconds. The `d50` rows and `o70` rows marked `_new` ran before one last change, which touches only depth 0%, opacity 100%; `lamp3_d50_o70_fin` is one launch after it, and agrees.
+
+    **Baseline on cast1: NOT RUN YET.** The first try ended because `--open-form` refused a level whose form starts with a list, which is fixed; the second because the coordinator restarted. The third waits in the queue as J‑202d9eed1f7d. On the desktop engine Baseline does pause (step 9: 0.00 seconds pass behind the open form).
+
+    cast1 went offline at about 15:39 on 2026‑12‑26. The computer that runs the coordinator lost its Wi‑Fi access point at 15:38:36, and afterwards neither Cast offered Wireless debugging any more. That the TVs switched it off when they lost the same access point is likely, not proven.
+
 ### Checklist
 
-- [ ] **Tests.** Phases 0 and 1: 56 passed, 1 skipped (step 1); 24 in the dependency tests, 15 in the profile reader’s. Phase 2: 67 passed, 1 skipped (step 1), 2 in the shader compile test, 7 in the texture packer’s, and 34 settings checked in the engine.
-- [ ] **Baseline failures.** `test_audit_level_settings.py::test_rosters_follow_the_manifests` expects 12 tanks and there are 14; it is not from this work.
-- [ ] **Generated files.** Phase 1 changes none that ship: the default level is byte for byte the same. Phase 2 rebuilt the clock’s two level files, its settings schema and the phone settings; the default picture is the same (step 2).
-- [ ] **Real target.** Phases 0 and 1: nine launches on cast1. Phase 2: 33 launches and 4 recordings of the final shader, 10 launches of the first version.
-- [ ] **Evidence.** Raw output is under steps 1 to 6; the pictures are in the results.
-- [ ] **Shared state restored.** After Phases 0 and 1: the full pack is back on cast1, checked by hash, with its clock on Random. After Phase 2 the same: job J‑c3d993a49db2, installed hash 47c5293a…, clock on Random.
-- [ ] **Docs.** Phase 1: level README, the painted textures and cast1 measuring guides. Phase 2: level README, the shader HOWTO’s Metal section.
+- [ ] **Tests.** Phases 0 and 1: 56 passed, 1 skipped (step 1); 24 in the dependency tests, 15 in the profile reader’s. Phase 2: 67 passed, 1 skipped (step 1), 2 in the shader compile test, 7 in the texture packer’s, and 34 settings checked in the engine. Phase 3, first half: 75 passed, 1 skipped (step 1), the form and property test files (two failures, explained below), and 68 settings checked in the engine (steps 1 and 8).
+- [ ] **Baseline failures.** `test_audit_level_settings.py::test_rosters_follow_the_manifests` expects 12 tanks and there are 14; it is not from this work. Phase 3: `test_plant_runtime.py::test_seeded_growth_and_controls` fails the same way before this phase. `task test-level-scripts` stops at Monastery Village before this phase too; without it, the other 83 levels give the same result before and after. `test_object_properties.py` has one test that needs an aquarium level this checkout leaves out.
+- [ ] **Generated files.** Phase 1 changes none that ship: the default level is byte for byte the same. Phase 2 rebuilt the clock’s two level files, its settings schema and the phone settings; the default picture is the same (step 2). Phase 3 rebuilt the same files; a second build gives the same bytes.
+- [ ] **Real target.** Phases 0 and 1: nine launches on cast1. Phase 2: 33 launches and 4 recordings of the final shader, 10 launches of the first version. Phase 3: 59 launches on cast1.
+- [ ] **Evidence.** Raw output is under steps 1 to 6; the pictures are in the results. Phase 3: steps 1 to 3 and 8 to 10.
+- [ ] **Shared state restored.** After Phases 0 and 1: the full pack is back on cast1, checked by hash, with its clock on Random. After Phase 2 the same: job J‑c3d993a49db2, installed hash 47c5293a…, clock on Random. Phase 3: **not yet.** cast1 holds a test pack. The restore, J‑9e36bf990c47, is queued behind two checks and runs when cast1 is back. It installs the full pack 18e1ccb4…, which cast1 held before this phase and is newer than 47c5293a…; check its installed hash, and that the clock is on Random.
+- [ ] **Docs.** Phase 1: level README, the painted textures and cast1 measuring guides. Phase 2: level README, the shader HOWTO’s Metal section. Phase 3: level README; the lighting, shaders and combine-levels HOWTOs; level building; scripting languages.
 - [ ] **TODO.**
-- [ ] **Commits.** Phase 2: `dc163ae41`, `195195e4b`, `fd41ddca3` on `tourbillon-lighting`.
+- [ ] **Commits.** Phase 2: `dc163ae41`, `195195e4b`, `fd41ddca3` on `tourbillon-lighting`. Phase 3: `7f1ce2655`, `55f60ebbc`, and the one that records step 10.
 - [ ] **Cleanup.**
 
-**Not verified:** Phase 2 on Apple Metal and on the web; flicker on the TV itself, where the recorder is too slow (step 6); how much room is left under 30 fps; the highlights at Night on the TV; how it looks to you. The checklist stays open until the later phases are done. From Phases 0 and 1: the relief in the engine (nothing draws it until Phase 4; its up and down direction is checked then); the flat clock at Night on the TV; the pictures under "What each step should look like" are still a sketch, with its own stand-in maps.
+**Not verified:** Phase 2 on Apple Metal and on the web; flicker on the TV itself, where the recorder is too slow (step 6); how much room is left under 30 fps; the highlights at Night on the TV; how it looks to you. The checklist stays open until the later phases are done. From the first half of Phase 3: the standing form on Apple Metal, which falls back to today's solid form, and on the web; the form on a phone or tablet, by touch, outside its unit test; steering and changing rows with the real remote on the TV, where I pressed no keys; the scenes at Night and the dial on the TV; and whether a change made in the TV form should also reach the settings in the phone app, which today it does not, for any level. From Phases 0 and 1: the relief in the engine (nothing draws it until Phase 4; its up and down direction is checked then); the flat clock at Night on the TV; the pictures under "What each step should look like" are still a sketch, with its own stand-in maps.

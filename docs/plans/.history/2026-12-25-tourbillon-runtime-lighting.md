@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-26](https://github.com/wbniv/WorldFoundry/commit/55f60ebbc) | Draw the standing form's backgrounds with a plain shader, so the open form holds 30 fps on cast1 |
 | [2026-12-26](https://github.com/wbniv/WorldFoundry/commit/7f1ce2655) | Give the tourbillon's viewer its lamps, and let its settings form stand among the rings |
 | [2026-12-26](https://github.com/wbniv/WorldFoundry/commit/31864d0ef) | Approve Phase 3 of the lighting study, with the engine's new lamps |
 | [2026-12-25](https://github.com/wbniv/WorldFoundry/commit/b3b40bf6d) | Review Phase 2: the texture packer still packs other levels the same |
@@ -13,6 +14,11 @@
 | [2026-12-25](https://github.com/wbniv/WorldFoundry/commit/c0b573b86) | Plan the tourbillon runtime lighting study |
 
 <!--history-meta v1
+55f60ebbc	author	Will Norris
+55f60ebbc	added	10
+55f60ebbc	deleted	10
+55f60ebbc	files	1
+55f60ebbc	body	The glyph shader's discard kept the GPU from skipping covered points: Showcase with Brushed on every\npart and the form open fell to 20 fps in the close-up. The pictures are the same to the pixel. Also\nlet --open-form work on a level whose settings start with a list, such as Baseline.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqMvEdss8qsJZt9F1Uc
 7f1ce2655	author	Will Norris
 7f1ce2655	added	216
 7f1ce2655	deleted	4
