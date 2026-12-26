@@ -10,8 +10,7 @@ before it existed has no bytes for it: at that offset lies the next object.
 ``game/levelobj_fields.hp`` reads the field only when the payload's on-disk
 length (``_ObjectOnDisk::OADSize``) holds it.
 
-* An old level (``wflevels/mm_practice/mm_practice.lvl``, committed before the
-  field) decodes as off, from an allocation of exactly its payload, under
+* The original Level Object payload from mm_practice decodes as off, from an allocation of exactly its payload, under
   AddressSanitizer. The unchecked read of the same payload is the negative
   control: ASan must report the over-read, so the probe can detect one.
 * A level compiled after PrewarmNoPaletteProgram but before the Runtime Editing
@@ -21,8 +20,8 @@ length (``_ObjectOnDisk::OADSize``) holds it.
 * The same level's ``.lev`` recompiled with the current schema (levcomp reads
   ``wfsource/source/oas``) gains exactly the 16 appended bytes, defaults off
   without editing, decodes on when the field is authored ``True``, keeps the
-  original 568 bytes unchanged, and writes -1 (nothing editable) for each
-  Runtime Editing offset.
+  original values apart from relocated page offsets, and writes offsets
+  to the default settings holder.
 
 Needs g++ with -fsanitize=address and the iffcomp/levcomp Rust tools (built
 with cargo when absent; CARGO_TARGET_DIR is honoured).
@@ -45,6 +44,9 @@ OLD_LEVEL = REPO / "wflevels" / "mm_practice"
 PREWARM_LEVEL = REPO / "wflevels" / "aquarium_thai_reef" / "aquarium_thai_reef.lvl"
 LEVELOBJ_KIND = 15        # Actor::LevelObj_KIND, objects.e order
 OBJ_HEADER = 68           # sizeof(_ObjectOnDisk); OADSize is the int16 at 66
+# Exact payload from mm_practice.lvl at 8cb83a132. Keep the historical values
+# independent of levels-build, which recompiles the file with today's schema.
+ORIGINAL_PAYLOAD = struct.pack("<10I514xH12x", 2280, 1088, 1112, 0, 1816, 1312, 0, 101, 10, 200, 20)
 ORIGINAL_BYTES = 568      # Level Object payload before the field was appended
 PREWARM_BYTES = 572       # ... with PrewarmNoPaletteProgram, before Runtime Editing
 CURRENT_BYTES = 584       # ... with the three Runtime Editing offsets
@@ -128,7 +130,7 @@ def test_field_is_appended_after_the_original_layout(probe):
 
 
 def test_old_level_decodes_off_without_reading_past_its_payload(probe, tmp_path):
-    payload = level_object_payload((OLD_LEVEL / "mm_practice.lvl").read_bytes())
+    payload = ORIGINAL_PAYLOAD
     assert len(payload) == ORIGINAL_BYTES
     checked = run(probe, "decode", payload, tmp_path)
     assert checked.returncode == 0, checked.stderr
@@ -157,14 +159,18 @@ def test_level_before_runtime_editing_has_nothing_editable(probe, tmp_path):
 
 def test_recompiled_level_round_trips_the_field(probe, tmp_path):
     source = (OLD_LEVEL / "mm_practice.lev").read_text()
-    old = level_object_payload((OLD_LEVEL / "mm_practice.lvl").read_bytes())
+    # Three common-page offsets moved since the original fixture. Pin their
+    # current locations and compare every other byte against the old payload.
+    expected = bytearray(ORIGINAL_PAYLOAD)
+    struct.pack_into("<I", expected, 0, 2328)       # moveblocPageOffset
+    struct.pack_into("<II", expected, 16, 1840, 1324)  # meshPageOffset, shadowPageOffset
     results = {}
     for label, text in (("absent", source), ("false", with_field(source, False)), ("true", with_field(source, True))):
         work = tmp_path / label
         work.mkdir()
         payload = level_object_payload(compile_level(text, work))
         assert len(payload) == CURRENT_BYTES, label
-        assert payload[:ORIGINAL_BYTES] == old, f"{label}: original Level Object bytes changed"
+        assert payload[:ORIGINAL_BYTES] == expected, f"{label}: original Level Object bytes changed"
         # mm_practice authors no settings object; since 561119f5b levcomp adds the default LevelSettings holder,
         # so the three Runtime Editing offsets point at it instead of being -1.
         offsets = struct.unpack_from("<3i", payload, PREWARM_BYTES)
