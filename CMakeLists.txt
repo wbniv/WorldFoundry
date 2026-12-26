@@ -1645,7 +1645,11 @@ if(NOT ANDROID AND NOT IOS AND NOT APPLE AND NOT EMSCRIPTEN)
     target_link_libraries(wf_prelit_vertex_gl_test PRIVATE wfengine)
     target_compile_options(wf_prelit_vertex_gl_test PRIVATE -fpermissive -w -fno-rtti)
     add_test(NAME prelit_vertex_gl COMMAND wf_prelit_vertex_gl_test)
-    set_tests_properties(prelit_vertex_gl PROPERTIES LABELS "gl")
+    add_executable(wf_lamps_gl_test tests/lamps_gl.cc)
+    target_link_libraries(wf_lamps_gl_test PRIVATE wfengine)
+    target_compile_options(wf_lamps_gl_test PRIVATE -fpermissive -w -fno-rtti)
+    add_test(NAME lamps_gl COMMAND wf_lamps_gl_test)
+    set_tests_properties(prelit_vertex_gl lamps_gl PROPERTIES LABELS "gl")
     set_tests_properties(opaque_material_programs PROPERTIES LABELS "gl")
 
     # The four-lane static cull kernel against the scalar test (lanes model;

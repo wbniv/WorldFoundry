@@ -236,6 +236,7 @@ RenderCamera::RenderBegin()
         RendererBackendGet().SetDirLight(index, dx, dy, dz,
                                         lightColor[0], lightColor[1], lightColor[2]);
     }
+    RendererBackendGet().SetLamps(_lamps);
 
    ConvertToGLColor(_fogColor, lightColor);
    RendererBackendGet().SetFog(lightColor[0], lightColor[1], lightColor[2],

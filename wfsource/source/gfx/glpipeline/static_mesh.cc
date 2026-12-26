@@ -360,6 +360,7 @@ namespace
 		void ResetModelView() override {}
 		void SetAmbient(float, float, float) override {}
 		void SetDirLight(int, float, float, float, float, float, float) override {}
+		void SetLamps(const RBLamps&) override {}
 		void SetLightingEnabled(bool) override {}
 		void SetFog(float, float, float, float, float) override {}
 		void SetFogEnabled(bool) override {}

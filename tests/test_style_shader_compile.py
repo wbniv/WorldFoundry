@@ -22,6 +22,8 @@ def _shader(name, source):
     body = body.replace('#include "../underwater.inc"', json.dumps(shared))
     cel = (BACKEND.parent.parent / "cel.inc").read_text().split('R"CEL(')[1].split(')CEL"')[0]
     body = body.replace('#include "../cel.inc"', json.dumps(cel))
+    lamps = (BACKEND.parent.parent / "lamps.inc").read_text().split('R"LAMP(')[1].split(')LAMP"')[0]
+    body = body.replace('#include "../lamps.inc"', json.dumps(lamps))
     # Shader literals occupy their own C++ lines; ignore surrounding comments.
     return "".join(ast.literal_eval(m.group(1)) for line in body.splitlines()
                    if (m := re.match(r'^\s*("(?:[^"\\]|\\.)*")', line)))
@@ -39,6 +41,16 @@ def variants(style):
     yield from ("", "#define WF_PLANAR 1\n", "#define WF_SCENE 1\n", wash, wash + "#define WF_SCENE 1\n",
             wash + opaque, wash + textured, wash + ordinary, opaque, textured, ordinary,
             ordinary + "#define WF_IMPASTO 1\n", ordinary + "#define WF_SKYI 1\n")
+    # Lamps in a place: each surface that takes one, under every kind of lamp.
+    plain = "#define WF_LAMPS 1\n"
+    every = "#define WF_LAMPS 3\n#define WF_LAMP_CONE 1\n"
+    metal = "#define WF_NO_PALETTE 1\n#define WF_METL 1\n" + textured
+    for lamp in (plain, plain + "#define WF_LAMP_CONE 1\n", every):
+        for surface in ("", opaque, textured, ordinary, ordinary + "#define WF_IMPASTO 1\n", "#define WF_BATCH 1\n" + opaque,
+                        metal, metal + "#define WF_METL_LAMPS 3\n", metal + "#define WF_METL_LAMPS 3\n#define WF_METL_BLINN 1\n"):
+            yield from (surface + lamp, wash + surface + lamp)
+            if "WF_METL_LAMPS" in surface and not style:
+                yield surface + lamp + "#define WF_INTERPOLATED 1\n"
     # METL: cut-out pictures, opaque pictures and plain colours, alone and under the washes.
     for kind in ("#define WF_TEX_MODE 1\n", textured, opaque + "#define WF_TEX_MODE 0\n"):
         metal = "#define WF_NO_PALETTE 1\n#define WF_METL 1\n" + kind

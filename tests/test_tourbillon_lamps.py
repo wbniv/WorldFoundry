@@ -1,0 +1,74 @@
+"""The Triple-axis Tourbillon's first lamp in a place: the director's own words in the shipped zForth VM.
+
+Plan docs/plans/2026-12-25-engine-lighting.md, step 1. What the engine draws from this is tests/lamps_gl.cc.
+"""
+import math
+import re
+import shutil
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT / "tests"), str(ROOT / "wflevels/clock_common"), str(ROOT / "wflevels/triple_axis_tourbillon")]
+LEVEL = "triple_axis_tourbillon"
+
+import lighting  # noqa: E402
+
+
+@pytest.fixture(scope="module")
+def lamp(tmp_path_factory):
+    if shutil.which("cc") is None or shutil.which("c++") is None:
+        pytest.skip("needs the zForth VM's C and C++ compilers")
+    import test_clocks_settings_forth as clocks
+    import verify_minute_machine_forth as vm
+    script = clocks.director(LEVEL)
+    tmp = tmp_path_factory.mktemp("lamps-vm")
+    ids, actors = vm.build_with(tmp, clocks.host_source("tb-tick"), sorted(set(re.findall(r"INDEXOF_([A-Z0-9_]+)", script))), clocks.Generator(LEVEL))
+    owner, fields = clocks.fields(LEVEL)
+    host = clocks.Clock(tmp, ids)
+
+    def run(**rows):
+        """What the director tells each lamp, by mailbox name."""
+        host.clear()
+        for key, value in rows.items():
+            host.setting(owner, fields[key.replace("_", " ")], value)
+        host.time(ids)
+        status, dsp, rsp, writes = host.frame(15)
+        assert (status, dsp, rsp) == (0, 0, 0), rows
+        names = {number: name for name, number in ids.items()}
+        return {name: {names.get(box, box): value for (actor, box), value in writes.items() if actor == actors[name]} for name in lighting.LAMPS}
+    yield run
+    host.close()
+
+
+def test_at_its_defaults_it_is_a_sun(lamp):
+    told = lamp()
+    assert told["Sun"]["POINT_RANGE"] == told["Sun"]["LAMP_CONE"] == 0
+    assert "X_POS" not in told["Sun"]
+
+
+@pytest.mark.parametrize("turn, up", [(0, 0), (90, 0), (-150, 60), (0, 90), (35, -90)])
+def test_it_stands_at_its_distance_and_never_leaves_the_room(lamp, turn, up):
+    """An actor outside every room is removed, and the next write to it crashed the engine at Distance 90."""
+    last = 0
+    for near in (0, 25, 50, 75, 99):
+        sun = lamp(Lighting=1, Turn=turn, Raise=up, Lamp_distance=near)["Sun"]
+        place = [sun[axis] for axis in ("X_POS", "Y_POS", "Z_POS")]
+        away = math.dist(place, lighting.CENTRE)
+        q = near / 100
+        assert abs(away - 1 / ((1 - q) / lighting.CLOSEST + q / lighting.FARTHEST)) < .01 * away
+        assert away > last and all(abs(v) < 39 for v in place[:2]) and -19.9 < place[2] < 29.9
+        last = away
+        # The light at the rings' centre stays the sun's: power / (d^2 + power / limit) = 1.
+        assert abs(sun["POINT_POWER"] / (away * away + sun["POINT_POWER"] / 1.5) - 1) < .01
+        assert sun["POINT_RANGE"] > 3 * away
+
+
+def test_spread_narrows_a_near_lamp_only(lamp):
+    beams = [lamp(Lamp_distance=0, Spread=spread)["Sun"]["LAMP_CONE"] for spread in (10, 40, 70, 99)]
+    assert 5 < beams[0] < beams[1] < beams[2] < beams[3] < 180
+    # Its pool of light at the centre is as wide as Spread says.
+    assert abs(math.tan(math.radians(beams[1] / 2)) * lighting.CLOSEST - lighting.POOL * .4) < .02
+    assert lamp(Lamp_distance=0, Spread=100)["Sun"]["LAMP_CONE"] == 0 == lamp(Lamp_distance=100, Spread=10)["Sun"]["LAMP_CONE"]

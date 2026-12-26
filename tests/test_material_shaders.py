@@ -91,6 +91,28 @@ int main() {
     assert result.stdout.count('DrawTriangle=6 ') == 3
 
 
+def test_unsupported_backend_reports_a_lamp_once_and_keeps_its_sun(tmp_path):
+    # Metal inherits this. A lamp's colour and direction have already gone through SetDirLight, so a sun is what is left.
+    src = tmp_path / 'lamps.cc'
+    src.write_text(r"""
+#include <gfx/renderer_backend.hp>
+RendererBackend* HeadlessBackendInstance();
+int main() {
+    auto& renderer = *HeadlessBackendInstance();
+    RBLamps none, one; one.lamps = 1;
+    renderer.SetLamps(none);
+    std::fprintf(stderr, "begin lamps\n");
+    for (int frame = 0; frame < 3; ++frame) { renderer.SetLamps(one); renderer.SetLamps(none); }
+}
+""")
+    exe = tmp_path / 'lamps'
+    subprocess.run(['c++', '-std=c++17', '-DWF_TARGET_MACOS', '-I', GFX.parent,
+                    src, ROOT/'engine/stubs/renderer_stub.cc', '-o', exe], check=True)
+    result = subprocess.run([exe], check=True, capture_output=True, text=True)
+    assert result.stderr.splitlines() == ['begin lamps', 'Lamp unavailable for this backend, treating it as a sun']
+    assert 'SetLamps' not in (GFX/'metal/backend_metal.mm').read_text()
+
+
 def test_registry_and_default_path(monkeypatch):
     assert (GFX/'shader_codes.h').read_text() == sh.descriptor_header()
     assert sh.encode([({},2,'base.tga',1)],chunk,'panel') == b''

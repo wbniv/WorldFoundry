@@ -27,7 +27,7 @@
     Scalar GetlightY() const { return Scalar::FromFixed32(lightY); }
 	fixed32 lightZ;         /* Minumum: ( ((long) -32768 * 65536.0)) Maximum: ( ((long) 32767 * 65536.0)) */
     Scalar GetlightZ() const { return Scalar::FromFixed32(lightZ); }
-	int32 lightType;               /* Minumum: 0 Maximum: 2 Default: 0 */
+	int32 lightType;               /* Minumum: 0 Maximum: 3 Default: 0 */
     fixed32 Pointpower;         /* Minumum: ( ((long) 0 * 65536.0)) Maximum: ( ((long) 1024 * 65536.0)) */
     Scalar GetPointpower() const { return Scalar::FromFixed32(Pointpower); }
     fixed32 Pointrange;         /* Minumum: ( ((long) 0.01 * 65536.0)) Maximum: ( ((long) 1024 * 65536.0)) */
@@ -37,6 +37,14 @@
     int32 Primarylight;        /* Default: 0 */
     fixed32 Pointpowerscale;         /* Minumum: ( ((long) 0 * 65536.0)) Maximum: ( ((long) 16 * 65536.0)) */
     Scalar GetPointpowerscale() const { return Scalar::FromFixed32(Pointpowerscale); }
+    fixed32 Lamppower;         /* Minumum: ( ((long) 0 * 65536.0)) Maximum: ( ((long) 1024 * 65536.0)) */
+    Scalar GetLamppower() const { return Scalar::FromFixed32(Lamppower); }
+    fixed32 Lampreach;         /* Minumum: ( ((long) 0 * 65536.0)) Maximum: ( ((long) 1024 * 65536.0)) */
+    Scalar GetLampreach() const { return Scalar::FromFixed32(Lampreach); }
+    fixed32 Lamplimit;         /* Minumum: ( ((long) 0.1 * 65536.0)) Maximum: ( ((long) 64 * 65536.0)) */
+    Scalar GetLamplimit() const { return Scalar::FromFixed32(Lamplimit); }
+    fixed32 Lampcone;         /* Minumum: ( ((long) 0 * 65536.0)) Maximum: ( ((long) 180 * 65536.0)) */
+    Scalar GetLampcone() const { return Scalar::FromFixed32(Lampcone); }
 };
 /*============================================================================*/
 #endif         /* light_HT */

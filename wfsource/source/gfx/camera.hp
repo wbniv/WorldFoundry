@@ -63,6 +63,7 @@ public:
 	void SetAmbientColor(const Color& color);
 	void SetDirectionalLight(int lightIndex,const Vector3& direction, Color48 color);
 
+	void SetLamps(const RBLamps& lamps) { assert(!_renderInProgress); _lamps = lamps; }
 	void SetFog(const Color& color,Scalar near, Scalar far);
 	const Color& FogColor() const { return _fogColor; }
 	Scalar FogNear() const { return _fogNear; }
@@ -106,6 +107,7 @@ private:
 	enum { MAX_LIGHTS = 3 };
 	Vector3	_dirLightDirections[MAX_LIGHTS];
 	Color48	_dirLightColors[MAX_LIGHTS];
+	RBLamps	_lamps;
 	Color	_ambientColor;
 	Color	_fogColor;
 	Scalar	_fogNear;

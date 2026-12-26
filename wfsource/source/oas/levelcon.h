@@ -65,7 +65,8 @@ enum	// These go in the lightType field of a Light OAD
 	// locked by tests/test_light_type_enum.py.
 	DIRECTIONAL_LIGHT=0,
 	AMBIENT_LIGHT,
-	POINT_LIGHT
+	POINT_LIGHT,
+	LAMP_LIGHT
 };
 
 /*============================================================================*/

@@ -202,7 +202,7 @@ actor('Camera','camera',pos=(0,-11,6),fields={'Watercolor':'True','Mobility':'Ca
 actor('LookAt','target',pos=(0,0,3.3))
 actor('cs_wide','camshot',pos=(0,-11,6),fields={'Follow':'LookAt','Target':'LookAt','Track Object':'LookAt','Rotation':'Fixed','Position X':'Absolute','Position Y':'Absolute','Position Z':'Absolute','Hither':1.,'Yon':200.,'FOV':50.,'Pan Time In Seconds':0.})
 actor('Ambient','light',fields={'lightType':'Ambient','lightRed':1.,'lightGreen':1.,'lightBlue':1.})
-actor('Sun','light',fields={'lightType':'Directional','lightRed':1.,'lightGreen':.9,'lightBlue':.75})
+actor('Sun','light',fields={'lightType':'Lamp','lightRed':1.,'lightGreen':.9,'lightBlue':.75})
 actor('Background','matte',fields={'Matte Type':'Color','Background Color':0x21180f})
 # TOURBILLON_SETTINGS='Rings=Brushed,Metal=Runtime light' bakes other defaults, for measuring; do not commit that build.
 baked=dict(pair.split('=') for pair in os.environ.get('TOURBILLON_SETTINGS','').split(',') if pair)
@@ -315,7 +315,7 @@ matte('ShootingStar', polygons('ShootingStar', sky.streak()), sky_material('Shoo
 
 # The other two lamps of the Lighting sheet's scenes (lighting.py), black until one lights them. After the sky, for the same reason.
 for name in lighting.LAMPS[1:]:
-    actor(name,'light',fields={'lightType':'Directional','lightRed':0.,'lightGreen':0.,'lightBlue':0.})
+    actor(name,'light',fields={'lightType':'Lamp','lightRed':0.,'lightGreen':0.,'lightBlue':0.})
 
 bpy.context.view_layer.update();objects=[o for o in bpy.context.scene.objects if o.get('wf_schema_path')]
 idx={o.name:i+1 for i,o in enumerate(objects)}

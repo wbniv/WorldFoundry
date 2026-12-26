@@ -9,7 +9,7 @@
 #include <iostream>
 #include <iterator>
 
-enum { Movement = 2, Turn, Raise, Depth = 6, Opacity, Runs, Among };
+enum { Movement = 2, Turn, Raise, Depth = 6, Opacity, Runs, Among, Distance, Spread };
 
 static wfprops::Field row(uint32_t id, int kind, int show, const char* group, const char* key, int low, int high, int value, const char* choices = "")
 {
@@ -34,6 +34,8 @@ static void add(wfprops::Registry& registry, bool form)
         o.fields.push_back(row(Opacity, 0, 2, "Form", "Form opacity", 0, 100, 70));
         o.fields.push_back(row(Runs, 0, 6, "Form", "Form keeps running", 0, 1, 1));
         o.fields.push_back(row(Among, 0, 6, "Form", "Form depth actor", 0, 32767, 9));
+        o.fields.push_back(row(Distance, 0, 2, "Lighting", "Lamp distance", 0, 100, 100));
+        o.fields.push_back(row(Spread, 0, 2, "Lighting", "Spread", 10, 100, 100));
     }
     for (const auto& f : o.fields) if (f.stored()) o.values[f.id] = f.initial;
     std::string error;
@@ -97,6 +99,11 @@ int main(int, char** argv)
     assert(now(Turn) == "10" && turn->readonly);
     host.close(); host.gesture(0, .1f);
     assert(now(Turn) == "55" && now(Movement) == "0" && !turn->readonly);
+    // At the far end of Distance the lamp is a sun, which has no beam: Spread is locked until it comes nearer.
+    const auto* spread = registry.object(7)->field(Spread);
+    wflighting::refreshLocks(*registry.object(7));
+    assert(spread->readonly && !spread->lock.empty() && registry.set(7, Distance, "99", error) && !spread->readonly);
+    assert(registry.set(7, Spread, "40", error) && registry.set(7, Distance, "100", error) && spread->readonly && now(Spread) == "40");
     // A level that goes away under its open form: nothing is written to it.
     assert(host.open()); host.form.edit.set(Turn, "12"); propertyui::inputHost(0);
     host.bind(nullptr);

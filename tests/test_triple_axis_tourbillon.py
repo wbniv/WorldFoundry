@@ -1,6 +1,7 @@
 import importlib.util
 import json
 import math
+import sys
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -38,6 +39,7 @@ def _level(name):
 
 def _lighting():
     spec=importlib.util.spec_from_file_location('tourbillon_lighting',ROOT/'wflevels/triple_axis_tourbillon/lighting.py')
+    sys.path[:0]=[str(ROOT/'wflevels'/d) for d in ('triple_axis_tourbillon','clock_common')]
     lighting=importlib.util.module_from_spec(spec);spec.loader.exec_module(lighting)
     return lighting
 
@@ -47,7 +49,7 @@ def test_lighting_and_form_rows_and_their_defaults():
     rows=[s for s in _level('settings-capabilities.json')['objects'][0]['settings'] if s.get('group') in ('Lighting','Form')]
     assert {s['key']:(s['value'],s.get('minimum'),s.get('maximum')) for s in rows if s['type']=='integer'}=={
         'Turn':('0','-180','180'),'Raise':('0','-90','90'),'Brightness':('100','0','200'),'Warmth':('0','-100','100'),
-        'Room light':('100','0','100'),'Form depth':('50','0','100'),'Form opacity':('70','0','100')}
+        'Room light':('100','0','100'),'Lamp distance':('100','0','100'),'Spread':('100','10','100'),'Form depth':('50','0','100'),'Form opacity':('70','0','100')}
     choices={s['key']:[o['label'] for o in s['options']] for s in rows if s['type']=='choice'}
     assert choices=={'Lighting':['As now',*_lighting().SCENES],'Movement':['Still','Slow circle','Swing','Minute hand','Follow the day']}
     assert all(s['value']=='0' for s in rows if s['type']=='choice')
@@ -58,8 +60,9 @@ def test_lighting_and_form_rows_and_their_defaults():
 
 def test_lamps():
     lighting=_lighting();indices=_level('actor-map.json')['indices']
-    # A room takes three directional lights; the two new ones come after every older actor, so no number moved.
-    assert len(lighting.LAMPS)==3 and [indices[n] for n in lighting.LAMPS[1:]]==[len(indices)-1,len(indices)]
+    # A room takes three directional lights. The two spare ones come after every older actor.
+    assert len(lighting.LAMPS)==3
+    assert [indices[n] for n in lighting.LAMPS[1:]]==list(range(len(indices)-1,len(indices)+1))
     for room,lamps in lighting.SCENES.values():
         assert 0<room<.5 and 1<=len(lamps)<=3
         # Room for a highlight: with the room light on top, the strongest lamp still leaves something under 1.

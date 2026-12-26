@@ -67,6 +67,12 @@ Light::Light(const SObjectStartupData* startupData)
         powerScale = myOAD->GetPointpowerscale().AsFloat();
         range = myOAD->GetPointrange().AsFloat();
     }
+    else if(myOAD->lightType == LAMP_LIGHT)
+    {
+        power = myOAD->GetLamppower().AsFloat();
+        range = myOAD->GetLampreach().AsFloat();
+        cone = myOAD->GetLampcone().AsFloat();
+    }
     else if(myOAD->lightType == DIRECTIONAL_LIGHT)
 	{
 	}
@@ -107,6 +113,30 @@ Light::CanRender() const
 	return true;
 }
 
+Matrix34 Light::Frame(const Actor* parent) const
+{
+    Matrix34 own = GetPhysicalAttributes().Matrix();
+    if (!parent) return own;
+    const _Light& spec = Settings();
+    own[3] = Vector3(spec.GetlightX(), spec.GetlightY(), spec.GetlightZ());
+    return own * parent->GetPhysicalAttributes().Matrix();
+}
+
+bool Light::Lamp(RBLamp& lamp, const Actor* parent) const
+{
+    if (range <= 0) return false;       // a sun has no place, so no beam either
+    const Matrix34 frame = Frame(parent);
+    for (int i = 0; i < 3; ++i) {
+        lamp.axis[i] = frame[0][i].AsFloat();
+        lamp.place[i] = frame[3][i].AsFloat();
+    }
+    lamp.reach = range;
+    lamp.power = EffectivePower();
+    lamp.limit = Settings().GetLamplimit().AsFloat();
+    lamp.cone = range > 0 ? cone * float(M_PI) / 360.f : 0.f;
+    return true;
+}
+
 Scalar Light::ReadSystemMailbox(int mailbox) const
 {
     switch (mailbox) {
@@ -114,6 +144,7 @@ Scalar Light::ReadSystemMailbox(int mailbox) const
     case EMAILBOX_POINT_POWER: return Scalar::FromFloat(power);
     case EMAILBOX_POINT_RANGE: return Scalar::FromFloat(range);
     case EMAILBOX_POINT_SHADOW: return Scalar(shadow ? 1 : 0,0);
+    case EMAILBOX_LAMP_CONE: return Scalar::FromFloat(cone);
     case EMAILBOX_LIGHT_RED: return Scalar::FromFloat(_color.Red() / 255.0f);
     case EMAILBOX_LIGHT_GREEN: return Scalar::FromFloat(_color.Green() / 255.0f);
     case EMAILBOX_LIGHT_BLUE: return Scalar::FromFloat(_color.Blue() / 255.0f);
@@ -124,8 +155,9 @@ Scalar Light::ReadSystemMailbox(int mailbox) const
 void Light::WriteSystemMailbox(int mailbox, Scalar value)
 {
     if (mailbox == EMAILBOX_POINT_POWER_SCALE) { powerScale = std::clamp(value.AsFloat(), 0.f, 16.f); return; }
-    if (mailbox == EMAILBOX_POINT_POWER) { power = std::clamp(value.AsFloat(), 0.f, 1024.f); return; }
-    if (mailbox == EMAILBOX_POINT_RANGE) { range = std::clamp(value.AsFloat(), .01f, 1024.f); return; }
+    if (mailbox == EMAILBOX_POINT_POWER) { power = std::clamp(value.AsFloat(), 0.f, Type() == LAMP_LIGHT ? 1e6f : 1024.f); return; }
+    if (mailbox == EMAILBOX_POINT_RANGE) { range = std::clamp(value.AsFloat(), Type() == LAMP_LIGHT ? 0.f : .01f, 1024.f); return; }
+    if (mailbox == EMAILBOX_LAMP_CONE) { cone = std::clamp(value.AsFloat(), 0.f, 180.f); return; }
     if (mailbox == EMAILBOX_POINT_SHADOW) { shadow = value.AsBool(); return; }
     if (mailbox < EMAILBOX_LIGHT_RED || mailbox > EMAILBOX_LIGHT_BLUE) {
         Actor::WriteSystemMailbox(mailbox, value);

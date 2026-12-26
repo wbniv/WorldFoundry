@@ -1,11 +1,14 @@
 """The clock's lamps under the viewer's control: the Lighting sheet's rows as director words (docs/howto/lighting.md).
 
 Plan docs/plans/2026-12-25-tourbillon-runtime-lighting.md, Phase 3. The level has one ambient light (Room light) and three
-directional lamps: `Sun`, the only one that shipped, then `Lamp2` and `Lamp3`, black until a scene lights them. A lamp has a
-bearing (0 from the viewer, 90 from the right, 180 from behind) and a height above level, both in degrees. The engine's
-directional light travels along its actor's +X, so bearing b is a heading of b + 90 and height h a roll of h.
+lamps: `Sun`, the only one that shipped, then `Lamp2` and `Lamp3`, black until a scene lights them. A lamp has a bearing (0
+from the viewer, 90 from the right, 180 from behind) and a height above level, both in degrees. The engine's light travels
+along its actor's +X, so bearing b is a heading of b + 90 and height h a roll of h. The first lamp can also come close
+and narrow to a spot (docs/plans/2026-12-25-engine-lighting.md).
 Times come from the wall clock, and every movement and flicker fits a whole number of times into its minute, so none jumps.
 """
+import joints
+
 WARM, WHITE, COOL, FIRE = (1., .82, .58), (1., .95, .88), (.55, .70, 1.), (1., .60, .25)
 LAMPS = ('Sun', 'Lamp2', 'Lamp3')
 # Scene 0, As now, is written out in words(): its lamp and room follow the time of day as they always have. The others:
@@ -22,8 +25,14 @@ CANDLE = list(SCENES).index('Candlelight') + 1
 CIRCLE, SWING, MINUTE_HAND, FOLLOW_DAY = 1, 2, 3, 4       # the Movement row; from MINUTE_HAND on, the time aims the first lamp
 STEER = 60                                                # degrees a second while an arrow key is held
 DIAL_SECONDS = 2
+CENTRE = joints.CENTRE
+CLOSEST, FARTHEST = 4.2, 23                               # from the rings' shared centre; their edge is at 3.17. The room ends at 24,
+                                                          # and an actor that leaves its room is removed
+FAR = 100                                                 # of the Distance row: a sun
+POOL = 5.5                                                # the spot's radius at the centre as Spread nears 100
 UP, DOWN, RIGHT, LEFT = 1 << 11, 1 << 12, 1 << 13, 1 << 14
-ROWS = ('Lighting', 'Turn', 'Raise', 'Brightness', 'Warmth', 'Room light', 'Movement')
+ROWS = ('Lighting', 'Turn', 'Raise', 'Brightness', 'Warmth', 'Room light', 'Movement',
+        'Lamp distance', 'Spread')
 # Scratch mailboxes. Turn and Raise with their fractions; seconds left of the dial; the first
 # lamp's place for the dial (x right, y away, z up); this frame's movement, power, tint and room light; the last
 # frame's scene, so the two spare lamps cost nothing while As now leaves them dark; then five a lamp.
@@ -43,7 +52,8 @@ def words(idx, owner, fields):
     """Lines that define tb-visual-lights. They need tb-tod, tb-vsod, tb-vday, tb-vwarm and tb-minute."""
     def row(word, key):
         return f': {word} {owner} {fields[key]["index"]} property@ if else drop {fields[key]["default"]} then ;'
-    lines = [row(word, key) for word, key in zip(('tl-scene', 'tl-turn', 'tl-raise', 'tl-bright', 'tl-warm', 'tl-room', 'tl-move'), ROWS)]
+    lines = [row(word, key) for word, key in zip(('tl-scene', 'tl-turn', 'tl-raise', 'tl-bright', 'tl-warm', 'tl-room', 'tl-move',
+                                              'tl-near', 'tl-spread'), ROWS)]
     lines += [
         # Steering: the arrows move Turn and Raise, the same rows as the sliders. The fraction lives here while a key is held.
         f': tl-turn! dup tl-turn = if drop else {owner} {fields["Turn"]["index"]} property! drop then ;',
@@ -117,10 +127,23 @@ def words(idx, owner, fields):
         # A light stops at 1. Past that all three colours stop together, so a bright lamp keeps its colour.
         lines += [f'  {" ".join(channel)}', '  2 pick 2 pick max over max 1 max',
                   *(f'  swap over / {3050 - i} {idx[name]} write-actor-mailbox' for i in range(3)), '  drop ;']
+    # Where the first lamp stands. The row runs evenly in 1 / distance, as its light does. A power of 3 d^2 with the limit
+    # of 1.5 keeps the light at the rings' centre what the sun's was, 3 d^2 / (d^2 + 2 d^2), so only the difference
+    # between near and far parts grows as the lamp comes closer.
+    sun = idx[LAMPS[0]]
+    lines += [
+        f': tl-far? tl-near {FAR} = ;',
+        f': tl-distance 1 {1 / CLOSEST:.6f} tl-near 100 / {1 / CLOSEST - 1 / FARTHEST:.6f} * - / ;',
+        ': tl-stand', f'  tl-distance tl-hypot /',          # d / |xyz|
+        *(f'  dup {get(axis)} * {centre} + INDEXOF_{axis.upper()}_POS {sun} write-actor-mailbox' for axis, centre in zip('xyz', CENTRE)),
+        '  drop', f'  tl-distance dup * 3 * INDEXOF_POINT_POWER {sun} write-actor-mailbox ;',
+        f': tl-beam tl-far? tl-spread 100 = | if 0 else {POOL} tl-spread * 100 / tl-distance atan2-rev 720 * then INDEXOF_LAMP_CONE {sun} write-actor-mailbox ;',
+        f': tl-lamp tl-far? if 0 else tl-stand 1000 then INDEXOF_POINT_RANGE {sun} write-actor-mailbox tl-beam ;',
+    ]
     room = f'{get("room")} * tl-room 100 / *'
     lines += [
         f': tl-dial {get("dial")} dup 0 > if 2 * 1 min >r tl-hypot {get("x")} over / swap {get("y")} over / swap {get("z")} swap / r> aim-dial else drop then ;',
-        ': tb-visual-lights tl-steer tl-set tl-tint tl-motion tl-aim-first tl-colour0',
+        ': tb-visual-lights tl-steer tl-set tl-tint tl-motion tl-aim-first tl-lamp tl-colour0',
         f' tl-scene {get("spare")} + if tl-aim-rest tl-colour1 tl-colour2 then tl-scene {put("spare")}',
         f' tb-vday .72 * .28 + tb-vwarm .08 * + {room} 3048 {idx["Ambient"]} write-actor-mailbox',
         f' tb-vday .67 * .33 + tb-vwarm .03 * - {room} 3049 {idx["Ambient"]} write-actor-mailbox',

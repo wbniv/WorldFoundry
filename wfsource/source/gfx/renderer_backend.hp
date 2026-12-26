@@ -141,6 +141,23 @@ struct RBLighting {
     float localTint[4] = {1.f,.39f,.08f,49.f};
     float fixtureTint[8][4] = {};
 };
+// Must match camera.cc's MAX_LIGHTS.
+constexpr int RB_MAX_LIGHTS = 3;
+
+// Lamps (docs/howto/lighting.md, "Lamps in a place"): what a light slot needs beyond SetDirLight's direction and colour,
+// which stay set and serve as a sun wherever a lamp cannot be drawn. World coordinates.
+struct RBLamp {
+    int slot = 0;                       // the light slot it takes, which also has its colour
+    float place[3] = {}, axis[3] = {};  // where it stands, and the way it shines
+    float power = 1, limit = 1.5f;     // strength one unit away, and the most it comes to however close
+    float reach = 0;                    // where its light ends; zero is a sun
+    float cone = 0;                     // half the beam in radians; zero shines all round
+};
+struct RBLamps {
+    int lamps = 0;
+    RBLamp lamp[RB_MAX_LIGHTS];
+};
+
 class RendererBackend
 {
 public:
@@ -181,6 +198,14 @@ public:
     virtual void SetDirLight(int index,
                              float dirX, float dirY, float dirZ,
                              float r, float g, float b) = 0;
+
+    // This camera's lamps, after its SetDirLight calls and under the same modelview. Every camera calls it; most have none.
+    virtual void SetLamps(const RBLamps& scene)
+    {
+        if (scene.lamps && !_reportedLamps)
+            std::fprintf(stderr, "Lamp unavailable for this backend, treating it as a sun\n");
+        _reportedLamps |= scene.lamps > 0;
+    }
 
     // Global lighting on/off (for matte / unlit passes).
     virtual void SetLightingEnabled(bool enabled) = 0;
@@ -425,6 +450,7 @@ public:
 private:
     float _hemisphereFill = 0.f;
     std::vector<unsigned> _reportedShaders;
+    bool _reportedLamps = false;
 };
 
 // While a recorder is installed, RendererBackendGet() returns it instead of
@@ -432,9 +458,6 @@ private:
 // their normal code and the recorder keeps what they submit. NULL restores the
 // real backend.
 void RendererBackendSetRecorder(RendererBackend* recorder);
-
-// Must match camera.cc's MAX_LIGHTS.
-constexpr int RB_MAX_LIGHTS = 3;
 
 RendererBackend& RendererBackendGet();
 

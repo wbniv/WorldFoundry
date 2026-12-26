@@ -42,6 +42,7 @@
 
 #include "level.hp"
 #include <gfx/color.hp>
+#include <gfx/renderer_backend.hp>
 
 //============================================================================
 
@@ -62,12 +63,17 @@ public:
 	virtual Scalar ReadSystemMailbox(int mailbox) const;
 	virtual void WriteSystemMailbox(int mailbox, Scalar value);
 
-	void Set(Camera& camera, int index) const;
+	void Set(Camera& camera, int index, const Actor* parent = nullptr) const;
+	// The light's own axes and place, carried along by its Light parent.
+	Matrix34 Frame(const Actor* parent) const;
+	// Fills in what a Lamp needs beyond a sun. False when it needs nothing: a sun draws with the ordinary programs.
+	bool Lamp(RBLamp& lamp, const Actor* parent) const;
 	int Type() const;
     const _Light& Settings() const { return *getOad(); }
     const Color& Tint() const { return _color; }
     float EffectivePower() const { return power * powerScale; }
-    float power = 0, powerScale = 1, range = 1;
+    float power = 0, powerScale = 1, range = 1;     // a Lamp's reach is its range
+    float cone = 0;                                 // a Lamp's beam in degrees
     bool shadow = true;
 
 protected:

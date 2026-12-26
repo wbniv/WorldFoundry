@@ -1948,6 +1948,11 @@ Level::RenderScene()
 
 		int directionalLightIndex = 0;
 		int ambientLightIndex = 0;
+		RBLamps lamps;
+		auto parentOf = [this](const Light& light) -> const Actor* {
+			const int id = light.Settings().Lightparent;
+			return id > 0 && id < GetMaxObjectIndex() ? static_cast<const Actor*>(_actors[id]) : nullptr;
+		};
 		while(!lightIter.Empty())
 		{
          BaseObject& bo = *lightIter;
@@ -1962,7 +1967,15 @@ Level::RenderScene()
 				<< " AMBIENT=" << int(AMBIENT_LIGHT) << ")" << std::endl; )
 
 			if(light->Type() == POINT_LIGHT) { ++lightIter; continue; }
-            if(light->Type() == DIRECTIONAL_LIGHT)
+			if(light->Type() == LAMP_LIGHT)
+			{
+				assert(directionalLightIndex < 3);
+				light->Set(*_camera,directionalLightIndex,parentOf(*light));
+				RBLamp& lamp = lamps.lamp[lamps.lamps];
+				lamp.slot = directionalLightIndex++;
+				if (light->Lamp(lamp, parentOf(*light))) ++lamps.lamps;
+			}
+			else if(light->Type() == DIRECTIONAL_LIGHT)
 			{
 				// RenderCamera::MAX_LIGHTS — a level may author up to 3
 				// Directional Lights per room plus 1 Ambient.
@@ -1979,6 +1992,8 @@ Level::RenderScene()
 			}
 			++lightIter;
 		}
+
+		_camera->GetRenderCamera().SetLamps(lamps);
 
 #if SW_DBSTREAM
 		if(directionalLightIndex == 0 && ambientLightIndex == 0)

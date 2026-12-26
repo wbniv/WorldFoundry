@@ -58,6 +58,7 @@
 #include <string>
 #include <vector>
 #include <list>
+#include <map>
 
 #include <wf_lifetime_gl.hpp>
 
@@ -113,6 +114,10 @@ static const char* kVS =
     "out vec4 v_glint[WF_METL_LAMPS];\n"
     "uniform vec3 u_metlDir[WF_METL_LAMPS];\n"
     "uniform int u_metlCrossways;\n"
+    "#endif\n"
+    "#ifdef WF_LAMPS\n"
+    "out vec3 v_lampEye, v_lampNormal;\n"
+    "uniform vec4 u_lampPlace[WF_LAMPS];\n"
     "#endif\n"
     "#ifdef WF_BATCH\n"
     "uniform mat4 u_projections[16], u_models[16];\n"
@@ -174,6 +179,11 @@ static const char* kVS =
     "            sourceNormal = normalize(decoded);\n"
     "        }\n"
     "        vec3 N = normalize((u_mv * vec4(sourceNormal, 0.0)).xyz);\n"
+    // Everything that runs straight across a triangle is worked out here, so the pixels only divide and compare.
+    "#ifdef WF_LAMPS\n"
+    "        v_lampEye = (u_mv * vec4(a_pos, 1.0)).xyz;\n"
+    "        v_lampNormal = N;\n"
+    "#endif\n"
     "#ifdef WF_IMPASTO\n"
     "        v_paintEye = (u_mv * vec4(a_pos, 1.0)).xyz;\n"
     "        v_paintNormal = N;\n"
@@ -191,14 +201,26 @@ static const char* kVS =
     "        vec3 V = normalize(-(u_mv * vec4(a_pos, 1.0)).xyz);\n"
     "        float seen = dot(N, V) > 0.0 ? 1.0 : 0.0;\n"
     "        for (int i = 0; i < WF_METL_LAMPS; ++i) {\n"
-    "            vec3 H = normalize(u_metlDir[i] + V);\n"
-    "            v_glint[i] = vec4(dot(H, T), dot(H, B), dot(H, N), seen * dot(N, u_metlDir[i]));\n"
+    "#ifdef WF_LAMPS\n"
+    "            vec3 L = u_metlDir[i];\n"       // the lamps come first, then the suns
+    "            if (i < WF_LAMPS) {\n"
+    "                vec4 place = u_lampPlace[min(i, WF_LAMPS - 1)];\n"
+    "                L = normalize(place.xyz - v_lampEye * place.w);\n"
+    "            }\n"
+    "#else\n"
+    "#define L u_metlDir[i]\n"
+    "#endif\n"
+    "            vec3 H = normalize(L + V);\n"
+    "            v_glint[i] = vec4(dot(H, T), dot(H, B), dot(H, N), seen * dot(N, L));\n"
     "        }\n"
     "#endif\n"
     "#ifndef WF_INTERPOLATED\n"
     "        if (u_lighting == 2) {\n"
     "            vec3 smoothN = transpose(inverse(mat3(u_mv))) * sourceNormal;\n"
     "            v_lit = smoothN * inversesqrt(max(dot(smoothN,smoothN),1e-12));\n"
+    "#ifdef WF_LAMPS\n"
+    "            v_lampNormal = v_lit;\n"
+    "#endif\n"
     "        } else {\n"
     "#endif\n"
     "        vec3 lit = u_ambient;\n"
@@ -216,6 +238,9 @@ static const char* kVS =
     "#endif\n"
     "    } else {\n"
     "        v_lit = vec3(1.0);\n"
+    "#ifdef WF_LAMPS\n"
+    "        v_lampEye = v_lampNormal = vec3(0.0);\n"
+    "#endif\n"
     "#ifdef WF_METL_LAMPS\n"
     "        for (int i = 0; i < WF_METL_LAMPS; ++i) v_glint[i] = vec4(0.0, 0.0, 1.0, 0.0);\n"
     "#endif\n"
@@ -321,6 +346,7 @@ static const char* kFS =
     "uniform sampler2D u_tex;\n"
     "\n"
     "\n"
+#include "../lamps.inc"
     "#if defined(WF_SKYI) || defined(WF_IMPASTO)\n"
     "uniform vec3 u_impasto;\n"
     "uniform sampler2D u_relief;\n"
@@ -383,6 +409,16 @@ static const char* kFS =
     "        float glint = u_impasto.y * amount * data.b * diffuse * pow(gloss, mix(96.0, 8.0, u_impasto.z));\n"
     "        delta += u_light_color[i] * (albedo * (diffuse - max(0.0, dot(N, L))) + glint);\n"
     "    }\n"
+    "#ifdef WF_LAMPS\n"
+    "    for (int i = 0; i < WF_LAMPS; ++i) {\n"
+    "        vec3 to = u_lampPlace[i].xyz - v_paintEye * u_lampPlace[i].w, L = normalize(to);\n"
+    "        float diffuse = max(0.0, dot(raised, L));\n"
+    "        vec3 H = L + V;\n"
+    "        float gloss = max(0.0, dot(raised, H) * inversesqrt(max(dot(H,H), 1e-6)));\n"
+    "        float glint = u_impasto.y * amount * data.b * diffuse * pow(gloss, mix(96.0, 8.0, u_impasto.z));\n"
+    "        delta += u_lampColor[i] * lampLight[i] * (albedo * (diffuse - max(0.0, dot(N, L))) + glint);\n"
+    "    }\n"
+    "#endif\n"
     "    return delta;\n"
     "}\n"
     "#endif\n"
@@ -410,6 +446,9 @@ static const char* kFS =
     "#else\n"
     "        float shape = whole / (h.x / along + h.y / across + h.z);\n"
     "        shape *= shape;\n"
+    "#endif\n"
+    "#ifdef WF_LAMPS\n"
+    "        if (i < WF_LAMPS) shape *= lampLight[min(i, WF_LAMPS - 1)];\n"
     "#endif\n"
     "        glint += u_metlLamp[i] * (max(v_glint[i].w, 0.0) * shape);\n"
     "    }\n"
@@ -460,6 +499,15 @@ static const char* kFS =
     "    vec3 diffuse = v_lit;\n"
     "#else\n"
     "    vec3 diffuse = u_lighting == 2 ? diffuseLight(N,0,0.0) : v_lit;\n"
+    "#endif\n"
+    // Joins the light before the surface colour does, so a lamp needs no room light to show.
+    "#ifdef WF_LAMPS\n"
+    "    vec3 lampN = v_lampNormal * inversesqrt(max(dot(v_lampNormal,v_lampNormal),1e-12));\n"
+    "#ifdef WF_STYLE\n"
+    "    style_lit += lampDiffuse(lampN, bands);\n"
+    "#else\n"
+    "    diffuse += lampDiffuse(lampN, 0);\n"
+    "#endif\n"
     "#endif\n"
     "    vec4 c = vec4(v_color * WF_LIT, 1.0);\n"
     "    if (WF_TEX_MODE != 0) {\n"
@@ -991,6 +1039,34 @@ public:
         _lightColor[index][0] = r;
         _lightColor[index][1] = g;
         _lightColor[index][2] = b;
+    }
+
+    // Into eye space, once a camera: what is left for a draw is to pick a program.
+    void SetLamps(const RBLamps& scene) override
+    {
+        if (!scene.lamps && !_lamps.count) return;
+        Flush();
+        _lamps = {};
+        auto turn = [this](const float* v, float* out) {
+            for (int r = 0; r < 3; ++r) out[r] = _mv[r]*v[0] + _mv[4+r]*v[1] + _mv[8+r]*v[2];
+        };
+        for (int n = 0; n < scene.lamps; ++n) {
+            const RBLamp& lamp = scene.lamp[n];
+            const float* colour = _lightColor[lamp.slot];
+            if (colour[0] <= 0 && colour[1] <= 0 && colour[2] <= 0) continue;       // dark: costs nothing
+            const int i = _lamps.count++;
+            _lamps.slot[i] = lamp.slot;
+            const bool sun = lamp.reach <= 0;
+            turn(lamp.place, _lamps.place[i]);
+            for (int r = 0; r < 3; ++r) _lamps.place[i][r] = sun ? _lightDir[lamp.slot][r] : _lamps.place[i][r] + _mv[12+r];
+            _lamps.place[i][3] = sun ? 0.f : 1.f;
+            const float fall[4] = {sun ? 1.f : lamp.power, sun ? 0.f : 1.f / (lamp.reach * lamp.reach),
+                                   sun ? 0.f : lamp.power / lamp.limit, 0.f};   // power / (d² + power / limit)
+            std::memcpy(_lamps.fall[i], fall, sizeof(fall));
+            turn(lamp.axis, _lamps.cone[i]);
+            _lamps.cone[i][3] = lamp.cone > 0 ? std::cos(lamp.cone) : -2.f;        // -2: every direction is inside
+            _lamps.beam |= lamp.cone > 0;
+        }
     }
 
     void SetLightingEnabled(bool enabled) override
@@ -1740,6 +1816,7 @@ public:
         _opaqueTexProg = 0;
         _skyProg = _impastoProg = _noPaletteProg = 0;
         for (auto& metal : _metal) metal = {};
+        _lampPrograms.clear();
         _indexedPaletteTexture = 0;
         _indexedPaletteRevision = 0;
         _uniforms = ProgramUniforms{};
@@ -2229,26 +2306,88 @@ private:
     struct MetalProgram { GLuint program = 0; ProgramUniforms uniforms; };
     enum { kMetalCutout, kMetalTextured, kMetalPlain, kMetalKinds };
     MetalProgram _metal[kMetalKinds * (1 + 2 * RB_MAX_LIGHTS)];
-    const MetalProgram* MetalFor(bool cutout, bool textured, int lamps, bool blinn)
+    static unsigned MetalIndex(bool cutout, bool textured, int lamps, bool blinn)
+    {
+        const int kind = !textured ? kMetalPlain : cutout ? kMetalCutout : kMetalTextured;
+        return kind + kMetalKinds * (lamps ? lamps + (blinn ? RB_MAX_LIGHTS : 0) : 0);
+    }
+    std::string MetalDefines(unsigned index) const
     {
         static const char* const defines[kMetalKinds] = {
             "#define WF_TEX_MODE 1\n", "#define WF_OPAQUE 1\n#define WF_TEX_MODE 1\n",
             "#define WF_OPAQUE 1\n#define WF_TEX_MODE 0\n"};
-        const int kind = !textured ? kMetalPlain : cutout ? kMetalCutout : kMetalTextured;
-        MetalProgram& metal = _metal[kind + kMetalKinds * (lamps ? lamps + (blinn ? RB_MAX_LIGHTS : 0) : 0)];
+        const int kind = index % kMetalKinds, shape = index / kMetalKinds;
+        const bool blinn = shape > RB_MAX_LIGHTS;
+        const int lamps = blinn ? shape - RB_MAX_LIGHTS : shape;
+        std::string source = std::string("#define WF_NO_PALETTE 1\n#define WF_METL 1\n") + defines[kind];
+        if (lamps) source += "#define WF_METL_LAMPS " + std::to_string(lamps) + "\n";
+        if (lamps && blinn) source += "#define WF_METL_BLINN 1\n";
+        // Under a highlight the ordinary light comes from the vertices.
+        if (lamps && !_styleActive) source += "#define WF_INTERPOLATED 1\n";
+        return source;
+    }
+    const MetalProgram* MetalFor(bool cutout, bool textured, int lamps, bool blinn)
+    {
+        const unsigned index = MetalIndex(cutout, textured, lamps, blinn);
+        const int kind = index % kMetalKinds;
+        MetalProgram& metal = _metal[index];
         if (!metal.program) {
-            std::string source = std::string("#define WF_NO_PALETTE 1\n#define WF_METL 1\n") + defines[kind];
-            if (lamps) source += "#define WF_METL_LAMPS " + std::to_string(lamps) + "\n";
-            if (lamps && blinn) source += "#define WF_METL_BLINN 1\n";
-            // Under a highlight the ordinary light comes from the vertices.
-            if (lamps && !_styleActive) source += "#define WF_INTERPOLATED 1\n";
-            metal.program = LinkBuiltinProgram(source.c_str());
+            metal.program = LinkBuiltinProgram(MetalDefines(index).c_str());
             metal.uniforms = FetchUniformLocations(metal.program);
             std::fprintf(stderr, "Material shader METL linked for draw (%s, %d lamps%s)\n",
                          kind == kMetalPlain ? "colour" : kind == kMetalCutout ? "cut-out" : "texture",
                          lamps, lamps && blinn ? ", Blinn-Phong" : "");
         }
         return &metal;
+    }
+    // Lamps in a place (gfx/lamps.inc): this camera's, ready for the shaders. The lit ones only.
+    struct EyeLamps {
+        int count = 0, slot[RB_MAX_LIGHTS] = {};
+        bool beam = false;
+        float place[RB_MAX_LIGHTS][4] = {}, fall[RB_MAX_LIGHTS][4] = {}, cone[RB_MAX_LIGHTS][4] = {};
+        bool has(int light) const { for (int i = 0; i < count; ++i) if (slot[i] == light) return true; return false; }
+    } _lamps;
+    struct LampProgram : MetalProgram {
+        GLint place = -1, fall = -1, color = -1, cone = -1;
+    };
+    enum { kLampGeneral, kLampOpaque, kLampTextured, kLampOrdinary, kLampImpasto, kLampPage, kLampMetal };
+    // One program for each surface under each kind of lamp, linked when first drawn. Without a lamp there are none.
+    std::map<unsigned, LampProgram> _lampPrograms;
+    const LampProgram* LampProgramFor(unsigned surface)
+    {
+        unsigned key = surface, shift = 8;
+        auto mark = [&](unsigned value, unsigned bits) { key |= value << shift; shift += bits; };
+        mark(_lamps.count, 2);
+        mark(_lamps.beam, 1);
+        const auto known = _lampPrograms.find(key);
+        if (known != _lampPrograms.end()) return &known->second;
+        wflifetime::Scope scope(wflifetime::Persistent);
+        LampProgram& entry = _lampPrograms[key];
+        static const char* const surfaces[] = {"", "#define WF_OPAQUE 1\n", "#define WF_OPAQUE 1\n#define WF_TEX_MODE 1\n",
+            "#define WF_OPAQUE 1\n#define WF_TEX_MODE 1\n#define WF_NO_PALETTE 1\n", PaintDefines,
+            "#define WF_BATCH 1\n#define WF_OPAQUE 1\n"};
+        std::string source = surface < kLampMetal ? surfaces[surface] : MetalDefines(surface - kLampMetal);
+        source += "#define WF_LAMPS " + std::to_string(_lamps.count) + "\n";
+        if (_lamps.beam) source += "#define WF_LAMP_CONE 1\n";
+        entry.program = LinkBuiltinProgram(source.c_str());
+        entry.uniforms = FetchUniformLocations(entry.program);
+        auto at = [&](const char* name) { return glGetUniformLocation(entry.program, name); };
+        entry.place = at("u_lampPlace");
+        entry.fall = at("u_lampFall");
+        entry.color = at("u_lampColor");
+        entry.cone = at("u_lampCone");
+        std::fprintf(stderr, "Lamp program linked for draw (surface %u, %d lamps%s)\n", surface, _lamps.count,
+                     _lamps.beam ? ", beam" : "");
+        return &entry;
+    }
+    void UploadLamps(const LampProgram& entry)
+    {
+        float color[RB_MAX_LIGHTS][3];
+        for (int i = 0; i < _lamps.count; ++i) std::memcpy(color[i], _lightColor[_lamps.slot[i]], sizeof(color[i]));
+        glUniform4fv(entry.place, _lamps.count, _lamps.place[0]);
+        glUniform4fv(entry.fall, _lamps.count, _lamps.fall[0]);
+        glUniform3fv(entry.color, _lamps.count, color[0]);
+        if (_lamps.beam) glUniform4fv(entry.cone, _lamps.count, _lamps.cone[0]);
     }
     wfshader::Binding _shader;
     std::string _paintVS, _paintFS;
@@ -2447,6 +2586,8 @@ private:
             if (metal.program) glDeleteProgram(metal.program);
             metal = {};
         }
+        for (auto& entry : _lampPrograms) glDeleteProgram(entry.second.program);
+        _lampPrograms.clear();
         _opaqueProg = _opaqueTexProg = _noPaletteProg = 0;
         _opaqueUniforms = _opaqueTexUniforms = _noPaletteUniforms = ProgramUniforms{};
         _prog = LinkBuiltinProgram("");
@@ -2586,26 +2727,37 @@ private:
             if (!warned) std::fprintf(stderr,"IMPA unavailable for this backend, style or pass, using STND\n");
             warned = true;
         }
+        const bool planar=_reflecting || _receiver || _coverage>=0;
+        // The scene pass, mirrors, the matte pass and reloaded shaders draw a lamp as a sun.
+        const bool byLamp = _lamps.count && _lightingEnabled && !_curPrelit && !_customProgram && !_scene.active && !planar &&
+                            !_mattePass && _probe == Workload::Disabled && !(paint && !_paintVS.empty());
         // Every other pass and state draws a METL slot as the ordinary surface, with its base picture.
         const bool wantsMetal = _shader.code == wfshader::METL;
         const MetalProgram* metal = nullptr;
+        const LampProgram* lamp = nullptr;
         int lamps = 0;                              // the lights that are on, for a METL highlight
         float lampDir[RB_MAX_LIGHTS][3], lampColor[RB_MAX_LIGHTS][3];
-        for (int i=0; wantsMetal && _shader.light && i<RB_MAX_LIGHTS; ++i) {
+        for (int n=byLamp ? -_lamps.count : 0; wantsMetal && _shader.light && n<RB_MAX_LIGHTS; ++n) {
+            const int i = n < 0 ? _lamps.slot[n + _lamps.count] : n;                // the lamps first, then the suns
             const float* c = _lightColor[i];
-            if (c[0] <= 0 && c[1] <= 0 && c[2] <= 0) continue;
+            if ((n >= 0 && byLamp && _lamps.has(i)) || (c[0] <= 0 && c[1] <= 0 && c[2] <= 0)) continue;
             std::memcpy(lampDir[lamps],_lightDir[i],sizeof(lampDir[0]));
             std::memcpy(lampColor[lamps++],c,sizeof(lampColor[0]));
         }
         if (wantsMetal && !_customProgram && drawOpacity >= 1.f && !_modulateTexture && !_indexedPaletteEnabled &&
             _batchPaletteKinds == kBatchOrdinary && !_curPrelit && !_mattePass && _lightingEnabled && !_scene.active &&
             !_reflecting && !_receiver && _coverage < 0 && _probe == Workload::Disabled)
-            metal = MetalFor(_alphaCutout, _curTexture != nullptr, lamps, _shader.light == 1);
+            metal = byLamp && !_slots
+                ? lamp = LampProgramFor(kLampMetal + MetalIndex(_alphaCutout, _curTexture != nullptr, lamps, _shader.light == 1))
+                : MetalFor(_alphaCutout, _curTexture != nullptr, lamps, _shader.light == 1);
         else if (wantsMetal) {
             static bool warned = false;
             if (!warned) std::fprintf(stderr,"METL unavailable for this pass, using STND\n");
             warned = true;
         }
+        if (byLamp && !lamp)
+            lamp = LampProgramFor(_slots ? kLampPage : paint ? kLampImpasto : noPalette ? kLampOrdinary :
+                                  opaqueTex ? kLampTextured : opaque ? kLampOpaque : kLampGeneral);
         const bool sky = _shader.code == wfshader::SKYI && _shader.relief &&
                          SupportsPaintedSky() && _mattePass && opaqueTex && !_indexedPaletteEnabled;
         if (sky) {
@@ -2615,7 +2767,7 @@ private:
                 std::fprintf(stderr, "Material shader SKYI linked for draw\n");
             }
         }
-        else if (metal) {}
+        else if (metal || lamp) {}
         else if (paint)
         {
             if (!_impastoProg)
@@ -2644,18 +2796,17 @@ private:
                 wf_profile::count(wf_profile::MixedPaletteDraws);
         }
         else if (opaque) InitOpaqueProgram();
-        if (_slots && !_scene.active && !_pageProgram) {
+        if (_slots && !_scene.active && !_pageProgram && !lamp) {
             _pageProgram = LinkBuiltinProgram("#define WF_BATCH 1\n#define WF_OPAQUE 1\n");
             _pageUniforms = FetchUniformLocations(_pageProgram);
         }
-        const bool planar=_reflecting || _receiver || _coverage>=0;
         const bool sceneDraw = _scene.active && !planar;
         const SceneAlternate* alternate = nullptr;
         const bool skip = sceneDraw && _testLights && CanSkipLights();
         const bool interpolate = sceneDraw && _interpolate && !_shader.phong;
         const GLuint sceneProgram = skip || interpolate
             ? AlternateShader(skip, interpolate, alternate) : _sceneProgram;
-        glUseProgram(planar ? _mirrorProgram : _scene.active ? sceneProgram : _slots ? _pageProgram : sky ? _skyProg : metal ? metal->program : paint ? _impastoProg : noPalette ? _noPaletteProg : opaqueTex ? _opaqueTexProg : opaque ? _opaqueProg : _prog);
+        glUseProgram(lamp ? lamp->program : planar ? _mirrorProgram : _scene.active ? sceneProgram : _slots ? _pageProgram : sky ? _skyProg : metal ? metal->program : paint ? _impastoProg : noPalette ? _noPaletteProg : opaqueTex ? _opaqueTexProg : opaque ? _opaqueProg : _prog);
         if (planar) {
             glUniform1f(_coverageLocation,_coverage);
             glUniform4f(_planeLocation,
@@ -2667,10 +2818,11 @@ private:
             glBindTexture(GL_TEXTURE_2D,_receiver ? _mirror.color : 0);
             glActiveTexture(GL_TEXTURE0);
         }
-        const ProgramUniforms& uniforms = planar ? _mirrorUniforms : alternate ? alternate->uniforms : _scene.active ? _sceneUniforms : _slots ? _pageUniforms : sky ? _skyUniforms : metal ? metal->uniforms : paint ? _impastoUniforms
+        const ProgramUniforms& uniforms = lamp ? lamp->uniforms : planar ? _mirrorUniforms : alternate ? alternate->uniforms : _scene.active ? _sceneUniforms : _slots ? _pageUniforms : sky ? _skyUniforms : metal ? metal->uniforms : paint ? _impastoUniforms
                                         : noPalette ? _noPaletteUniforms
                                         : opaqueTex ? _opaqueTexUniforms
                                         : opaque ? _opaqueUniforms : _uniforms;
+        if (lamp) UploadLamps(*lamp);
         if (sceneDraw) {
             const auto& fx = _scene.settings;
             auto& tally = wf_profile::pacing().lights;
@@ -2762,7 +2914,13 @@ private:
         }
         glUniform4f(uniforms.hemisphere, _textView[8], _textView[9], _textView[10], fill);
         glUniform3fv(uniforms.lightDir,   RB_MAX_LIGHTS, &_lightDir[0][0]);
-        glUniform3fv(uniforms.lightColor, RB_MAX_LIGHTS, &_lightColor[0][0]);
+        if (lamp) {
+            float suns[RB_MAX_LIGHTS][3];                   // a lamp's slot is dark here: its light is added per pixel
+            std::memcpy(suns, _lightColor, sizeof(suns));
+            for (int i = 0; i < _lamps.count; ++i) std::memset(suns[_lamps.slot[i]], 0, sizeof(suns[0]));
+            glUniform3fv(uniforms.lightColor, RB_MAX_LIGHTS, suns[0]);
+        } else
+            glUniform3fv(uniforms.lightColor, RB_MAX_LIGHTS, &_lightColor[0][0]);
         glUniform1i(uniforms.fog, _fogEnabled && !_mattePass ? 1 : 0);
         glUniform3fv(uniforms.fogColor, 1, _fogColor);
         glUniform1f(uniforms.fogStart, _fogStart);

@@ -6,14 +6,22 @@
 namespace wflighting {
 // While the time aims the lamp (Movement: Minute hand, Follow the day), Turn and Raise have nothing to do.
 constexpr int firstTimed = 3;
+// At the far end of Distance the lamp is a sun, and a sun has no beam to narrow.
+constexpr int farthest = 100;
 template <class Object> void refreshLocks(Object& object)
 {
-    bool timed = false;
+    bool timed = false, far = false;
     for (const auto& field : object.fields)
-        if (field.stored() && field.group == "Lighting" && field.key == "Movement")
-            if (const auto* value = object.get(field.id)) timed = std::atoi(value->c_str()) >= firstTimed;
+        if (field.stored() && field.group == "Lighting")
+            if (const auto* value = object.get(field.id)) {
+                if (field.key == "Movement") timed = std::atoi(value->c_str()) >= firstTimed;
+                if (field.key == "Lamp distance") far = std::atoi(value->c_str()) >= farthest;
+            }
     for (auto& field : object.fields)
         if (field.stored() && field.group == "Lighting" && (field.key == "Turn" || field.key == "Raise"))
             field.setLock(timed ? "The time aims the lamp now. Set Movement to Still to place it yourself" : "");
+    for (auto& field : object.fields)
+        if (field.stored() && field.group == "Lighting" && field.key == "Spread")
+            field.setLock(far ? "A lamp far away has no beam. Lower Distance to narrow it" : "");
 }
 }

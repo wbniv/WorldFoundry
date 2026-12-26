@@ -160,6 +160,8 @@ public:
         if (length > 1e-6f) for (int32 c=0;c<3;++c) l[c] /= length;
         l[3]=r; l[4]=g; l[5]=b; _backend.SetDirLight(i,x,y,z,r,g,b);
     }
+    // Per camera, like the style: the drain draws under the lamps its faces were queued under.
+    void SetLamps(const RBLamps& lamps) override { Drain(); _backend.SetLamps(lamps); }
     void SetLightingEnabled(bool e) override { _state.lighting=e; _backend.SetLightingEnabled(e); }
     void SetFog(float r,float g,float b,float s,float e) override
     {

@@ -83,7 +83,7 @@ def _c_light_enum(header: Path) -> dict[str, int]:
 
 def test_oas_declares_directional_then_ambient():
     """Guard the premise: light.oas orders the labels Directional, Ambient."""
-    assert _oas_light_type_labels() == ["Directional", "Ambient", "Point"]
+    assert _oas_light_type_labels() == ["Directional", "Ambient", "Point", "Lamp"]
 
 
 @pytest.mark.parametrize(
