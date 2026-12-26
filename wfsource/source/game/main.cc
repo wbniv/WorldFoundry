@@ -309,6 +309,13 @@ ParseCommandLine(int argc, char** argv)
 		{
 			fpscounter::enabled = false;
 		}
+        // --open-form[=Sheet]: open the level's settings form, on that sheet, once the level runs. For a frame-rate
+        // measurement or a picture on a device whose buttons a test must not press.
+        else if (strcmp(argv[index], "--open-form") == 0 || strncmp(argv[index], "--open-form=", 12) == 0)
+        {
+            const char* sheet = strchr(argv[index], '=');
+            wfprops::openAtStart() = {true, sheet ? sheet + 1 : ""};
+        }
         else if (strncmp(argv[index], "--scene-size=", 13) == 0)
         {
             if (!wf_profile::sceneSizes().parse(argv[index]+13)) {

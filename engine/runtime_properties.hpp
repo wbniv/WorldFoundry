@@ -18,6 +18,9 @@ struct Field {
     // (docs/plans/2026-12-03-slider-up-down-steps.md). Fields built in code keep 1.
     int32_t defaultValue=0,stepUp=1,stepDown=1;
     std::string key,label,help,group,choices,initial;
+    // Why the row is read-only for now (a level's rule, such as "the time aims the lamp"). Shown in place of the help.
+    std::string lock;
+    void setLock(const std::string& reason){lock=reason;readonly=!reason.empty();}   // for rows the schema leaves editable
     bool stored() const {return kind<5 || kind==8;}
 };
 struct Object {
@@ -55,12 +58,15 @@ private:
 struct Edit {
     bool open=false;uint64_t session=0,generation=0,revision=0;
     uint32_t actor=0;Registry* registry=nullptr;
-    std::map<uint32_t,std::string> draft;std::string error;
+    std::map<uint32_t,std::string> draft,opening;std::string error;
     bool begin(Registry& registry,uint32_t actor);
     Object* object() const;
     bool set(uint32_t field,const std::string& value);
     bool validate();
     bool commit();
+    // A form over a running level (Host::live): give the object every valid change now, and take them all back.
+    void push();
+    void revert();
     void cancel();
 };
 int validate(const Field& field,const std::string& value);

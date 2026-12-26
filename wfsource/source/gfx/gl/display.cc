@@ -1329,7 +1329,7 @@ Display::PageFlip()
 #endif // 0
 
 
-    if((planted::state().active||wfprops::host().modal) && levelmenu::Drawer()){int w=0,h=0;GetSurfaceSize(w,h);std::vector<PhonepadRect> rects;std::vector<bitmaptext::Quad> glyphs;planted::buildUI(w,h,rects,&glyphs);levelmenu::Drawer()(rects.data(),int(rects.size()),w,h);wfui::DrawAboutArtwork(w,h);wfui::Draw(glyphs,w,h);}
+    if((planted::state().active||wfprops::host().modal) && levelmenu::Drawer()){int w=0,h=0;GetSurfaceSize(w,h);wfui::DrawSettings(w,h);}
 
 
 #if DESIGNER_CHEATS && defined(__LINUX__)

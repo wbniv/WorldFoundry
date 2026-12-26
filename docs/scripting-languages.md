@@ -86,6 +86,8 @@ valid for games that need no scripting at all.
 
 **Forth math words.** zForth has no floating-point maths of its own; the bridge adds `sin-rev`, `cos-rev`, `tan-rev`, `asin-rev`, `acos-rev`, `atan-rev`, `atan2-rev`, `sincos-rev` and `sqrt`, with angles in revolutions. See [Forth math words](forth-math-words.md).
 
+**Settings from a script.** `property@ ( actor field -- value valid )` reads a row of a settings object and `property! ( value actor field -- status )` writes one, as the form would. See [Lamps under the viewer's control](howto/lighting.md#lamps-under-the-viewers-control).
+
 ## Reference scripts: snowgoons player + director
 
 The same two gameplay scripts in each language. All access identical mailbox indices — the language is the only variable.

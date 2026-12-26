@@ -1,6 +1,6 @@
 # Runtime lighting study on the Triple-axis Tourbillon
 
-**Status:** Phases 0 and 1 done 2026‑12‑25 ([results](#results-of-phases-0-and-1)); the clock that ships is unchanged. Phase 2 done 2026‑12‑25 ([results](#results-of-phase-2)): highlights are in the engine and in the clock's settings, all off by default. Phase 3, [control of the lighting](#phase-3-control-of-the-lighting), approved 2026‑12‑26 in full: all five ideas and the see-through form first, then the [new kinds of lamp](2026-12-25-engine-lighting.md). · **Asked:** "ship the codex version until we've developed a real runtime replacement"
+**Status:** Phases 0 and 1 done 2026‑12‑25 ([results](#results-of-phases-0-and-1)); the clock that ships is unchanged. Phase 2 done 2026‑12‑25 ([results](#results-of-phase-2)): highlights are in the engine and in the clock's settings, all off by default. Phase 3, [control of the lighting](#phase-3-control-of-the-lighting), approved 2026‑12‑26 in full. Its first half, all five ideas and the see-through form, is built ([results](#results-of-the-first-half-of-phase-3)); the [new kinds of lamp](2026-12-25-engine-lighting.md) come next. · **Asked:** "ship the codex version until we've developed a real runtime replacement"
 
 ## Context
 
@@ -93,18 +93,29 @@ New live rows in the clock's Level Settings. The clock's own look defaults to wh
 | **Steady small parts** | Off, On | On |
 | **Cel bands** | 2 to 8 | 3 |
 | **Watercolor wash** | 0 to 100% | 100% |
-| Lighting, Turn, Raise, Brightness, Warmth, Room light, Movement | [Phase 3](#phase-3-control-of-the-lighting) | What ships |
-| Form depth, Form opacity | [Phase 3](#the-form-depth-and-opacity) | About 50% and 70% |
+| **Lighting** | As now, One lamp, Two lamps, Showcase, From behind, Candlelight | As now |
+| **Turn** | −180 to 180° | 0 |
+| **Raise** | −90 to 90° | 0 |
+| **Brightness** | 0 to 200% | 100% |
+| **Warmth** | −100 to 100 | 0 |
+| **Room light** | 0 to 100% | 100% |
+| **Movement** | Still, Slow circle, Swing, Minute hand, Follow the day | Still |
+| **Form depth** | 0 to 100% | 50% |
+| **Form opacity** | 0 to 100% | 70% |
 | Relief | 0 to 100% | 0% |
 | Reflections | 0 to 100% | 0% |
 
 After Phase 6 only the rows worth keeping stay.
 
-The rows from Metal to Watercolor wash are Phase 2's, on two sheets of the form, and work now. Each row's help line says which shader it needs.
+The rows in bold work now: Metal to Watercolor wash from Phase 2, Lighting to Form opacity from Phase 3. Each row's help line says which shader it needs.
 
 [![The Metal and Highlights sheets](2026-12-25-tourbillon-runtime-lighting/settings-sheet.png)](2026-12-25-tourbillon-runtime-lighting/settings-sheet.html)
 
 **Left out of Phase 2, and why:** Impasto refuses cut‑out pictures and needs a relief picture for each part, so it waits for Phase 4 with Relief; Reflections wait for Phase 5; everything about the lamps is Phase 3.
+
+Phase 3's two sheets, **Lighting** and **Form**, photographed in the engine:
+
+![The Lighting and Form sheets, standing among the rings](2026-12-25-tourbillon-runtime-lighting/phase3-settings.png)
 
 ### Details that could go wrong
 
@@ -207,6 +218,20 @@ flowchart TD
 **Defaults (Will agreed, 2026‑12‑25).** This clock opens its form among the rings, at about 50% depth and 70% opacity; the exact numbers are settled on the TV. The clock itself still looks as it ships. Every other level keeps today's solid form in front, 0% and 100%.
 
 **Where the rows go.** On this clock first. If you like them on the TV, they move to the Display sheet that every level shares, with each level choosing its own defaults.
+
+### How it is built
+
+| Part | Chosen | Turned down |
+|---|---|---|
+| Lamps | All in the clock's director. Two more directional lights, black until a scene lights them, placed after every other actor so no number moves | The engine reading the rows: another rule only this clock needs |
+| Steering | The director reads the arrow keys and writes the rows through a new word, `property!` | A second place to keep the lamp, which the form would not show |
+| One background per point | The backgrounds are drawn front to back at one depth and leave it behind, so each point keeps the first | Working out the overlaps on the CPU, or a stencil buffer the Android window does not ask for |
+| What 50% depth means | The form's place between the nearest and farthest point of the outer ring, worked out each frame | A fixed distance: the camera drifts, and the rings would leave it |
+| Changes while the form is open | Each one goes to the level at once. Cancel takes them all back | Waiting for Apply, as other levels do: the lamp would not move while you look |
+
+**The arrow keys were free.** The clock's script never read them, so they did nothing before this phase. Holding OK for a second still opens the form.
+
+**Room for the next four rows.** Distance, Spread, Lamp shape and Ring shadows go after Movement on the same sheet. In [`lighting.py`](../../wflevels/triple_axis_tourbillon/lighting.py) each lamp already has its own block of values, so a distance or a shape is one more value in it.
 
 ### What the engine could add
 
@@ -317,6 +342,47 @@ The scripts behind steps 2 to 6 are in [`phase2-checks`](2026-12-25-tourbillon-r
 - **Steady small parts does not measurably calm anything in this view.** It changes the picture, but the count of one‑frame flashes is the same with it on or off (step 6).
 - **Phong on the base and arms does nothing you could see** under the clock's own light: one level of 255.
 
+## Results of the first half of Phase 3
+
+**You can now choose the lamps, move them, and watch them move behind the settings form.** The clock still opens looking exactly as it ships: As now is the default, and only the form itself has changed.
+
+![The six scenes, painted metal with Brushed over it](2026-12-25-tourbillon-runtime-lighting/phase3-scenes.png)
+
+- **One lamp, Two lamps and Showcase are the ones to start with.** They keep the metal's colours and leave a highlight room to show, which As now does not.
+- **From behind and Candlelight are dark on purpose.** One edges the rings in light; the other sits low, is orange, and flickers a little.
+- **The runtime metal gains the most.** Under As now it is flat and near white; under a lamp it has shape.
+
+![The same six with Runtime light](2026-12-25-tourbillon-runtime-lighting/phase3-scenes-runtime.png)
+
+![The same six at Night, painted metal](2026-12-25-tourbillon-runtime-lighting/phase3-scenes-night.png)
+
+### The form among the rings
+
+![The settings form with a ring in front of it and another behind](2026-12-25-tourbillon-runtime-lighting/phase3-form.png)
+
+The clock goes on turning, and a lamp moves as you move its slider. Cancel puts everything back.
+
+![Four choices of depth and opacity](2026-12-25-tourbillon-runtime-lighting/phase3-form-choices.png)
+
+- **At 50% depth a ring can cover the name of a row you are not on.** That is what you asked for; the row you are on never is. Form depth 0 stops it.
+- **Every other level's form is the same to the pixel,** and still pauses its level.
+
+### Steering
+
+With the form closed, left and right turn the lamp and up and down raise it, 60° a second. The dial shows where the lamp is, seen from your side, and goes away two seconds after you let go. The arrow keys did nothing in this clock before.
+
+![Before, and with the right arrow held](2026-12-25-tourbillon-runtime-lighting/phase3-steering.png)
+
+**Under As now, steering moves the clock's one weak lamp,** so little changes by Day. Choose a scene first.
+
+### What it costs on cast1
+
+Still running; the numbers follow in the next commit.
+
+### To repeat it
+
+The scripts are in [`phase3-checks`](2026-12-25-tourbillon-runtime-lighting/phase3-checks/pictures.py): `s2.py` for step 2, `s9.py` and `steer.py` for step 9, `cast-variants.sh` for the builds of step 10, `pictures.py` then `sheets.py` for the pictures above. Phase 2's engine and level go in `build-docker/before2/`.
+
 ## Decisions for you
 
 | I plan to | Because | If not |
@@ -421,6 +487,17 @@ Bloom around the highlights; changing the clock's shapes; bringing the engine's 
 
     **PASS.** Two rows can do very little under the clock's own light: Phong on the base and arms changes 246 pixels by one level, and Phong on the dial 345 pixels by up to 13.
 
+    2026‑12‑26, after the first half of Phase 3, with this phase's own tests added:
+
+    ```console
+    $ scripts/in-linux-container.sh python3 -m pytest -q tests/test_tourbillon_textures.py tests/test_tourbillon_metal.py tests/test_tourbillon_joints.py tests/test_tourbillon_sky.py tests/test_triple_axis_tourbillon.py tests/test_material_shaders.py tests/test_metal_settings.py tests/test_level_schema_inputs.py tests/test_standing_form.py tests/test_screensaver_overlay.py
+    74 passed, 1 skipped in 100.75s (0:01:40)
+    $ scripts/in-linux-container.sh python3 wflevels/triple_axis_tourbillon/settings_pc.py metal
+    PASS: all 34 change the picture
+    ```
+
+    **PASS.** The first run failed six times, all for one reason: the small Forth machine the tests use did not know the two new words. It does now.
+
 2. Desktop engine, new settings at their defaults: captures match the shipped clock pixel for pixel, by Day and at Night.
 
     2026‑12‑25, after Phase 1: not run yet, as nothing new is in the engine. The default build is byte for byte the clock that ships:
@@ -446,6 +523,18 @@ Bloom around the highlights; changing the clock's shapes; bringing the engine's 
     ```
 
     **PASS.** The Debug engine, with its asserts and memory checks on, also draws the default, GGX, Brushed and a mix without a complaint.
+
+    2026‑12‑26, after the first half of Phase 3. `p2` is Phase 2's engine and level, which matched the clock that ships; `p3` is this phase's:
+
+    ```console
+    $ scripts/in-linux-container.sh python3 build-docker/p3s2.py
+    p2-day vs p3-day: 0 of 921600 pixels differ, max 0
+    p2-night vs p3-night: 0 of 921600 pixels differ, max 0
+    p2-dawn vs p3-dawn: 0 of 921600 pixels differ, max 0
+    p2-close vs p3-close: 0 of 921600 pixels differ, max 0
+    ```
+
+    **PASS.**
 
 3. Desktop engine, three other levels (Baseline, Færy Garden, Midnight Painters): captures match the build before `METL` pixel for pixel.
 
@@ -476,6 +565,20 @@ Bloom around the highlights; changing the clock's shapes; bringing the engine's 
     ```
 
     **PASS.** The review also ran steps 1 and 2 again (67 passed, 1 skipped; 0 of 921,600 pixels differ in all nine pictures) and the packer’s 7 tests. It removed one leftover: the packer still accepted a `GRAN` field that the engine refuses and nothing writes.
+
+    2026‑12‑26, this phase's engine against the engine from before `METL`:
+
+    ```console
+    $ scripts/in-linux-container.sh python3 build-docker/s6.py; python3 build-docker/s6c.py
+    baseline at 4 s: old engine vs Phase 3 engine: 0 of 920118 pixels differ outside the frame-rate counter (174 inside its 57x26 box)
+    baseline at 10 s: old engine vs Phase 3 engine: 0 of 920118 pixels differ outside the frame-rate counter (193 inside its 57x26 box)
+    faery_garden at 4 s: old engine vs Phase 3 engine: 0 of 920118 pixels differ outside the frame-rate counter (70 inside its 57x26 box)
+    faery_garden at 10 s: old engine vs Phase 3 engine: 0 of 920118 pixels differ outside the frame-rate counter (182 inside its 57x26 box)
+    midnight_painters at 4 s: old engine vs Phase 3 engine: 0 of 920118 pixels differ outside the frame-rate counter (176 inside its 57x26 box)
+    midnight_painters at 10 s: old engine vs Phase 3 engine: 0 of 920118 pixels differ outside the frame-rate counter (146 inside its 57x26 box)
+    ```
+
+    **PASS.**
 
 4. Desktop engine, one ring stopped at eight angles: the highlight stays toward the sun with Runtime light, and turns with the ring with Painted light.
 
@@ -614,7 +717,116 @@ Bloom around the highlights; changing the clock's shapes; bringing the engine's 
 
 7. On the TV, moving: which one looks most like the concept picture. That is your call.
 8. Desktop engine, Phase 3: each Lighting scene, each end of every slider and each Movement at two moments gives a different picture, and a lamp turned right lights the clock's right side.
+
+    2026‑12‑26, by Day with the painted, plain metal. `lamp` is One lamp with nothing else changed; `later` is 20 seconds on:
+
+    ```console
+    $ scripts/in-linux-container.sh python3 wflevels/triple_axis_tourbillon/settings_pc.py lighting
+    lighting-1 against day: 114517 pixels change, by up to 209
+    lighting-2 against day: 114517 pixels change, by up to 217
+    lighting-2 against lighting-1: 114507 pixels change, by up to 90
+    lighting-3 against day: 114517 pixels change, by up to 207
+    lighting-3 against lighting-1: 114517 pixels change, by up to 148
+    lighting-3 against lighting-2: 113364 pixels change, by up to 136
+    lighting-4 against day: 114517 pixels change, by up to 228
+    lighting-4 against lighting-1: 114517 pixels change, by up to 191
+    lighting-4 against lighting-2: 114517 pixels change, by up to 204
+    lighting-4 against lighting-3: 114517 pixels change, by up to 205
+    lighting-5 against day: 114517 pixels change, by up to 232
+    lighting-5 against lighting-1: 114517 pixels change, by up to 200
+    lighting-5 against lighting-2: 114517 pixels change, by up to 205
+    lighting-5 against lighting-3: 114517 pixels change, by up to 220
+    lighting-5 against lighting-4: 114504 pixels change, by up to 193
+    turn-90 against lamp: 64283 pixels change, by up to 151
+    turn90 against lamp: 64404 pixels change, by up to 148
+    turn-180 against lamp: 65779 pixels change, by up to 171
+    turn180 against lamp: 65779 pixels change, by up to 171
+    raise-90 against lamp: 74397 pixels change, by up to 174
+    raise90 against lamp: 65779 pixels change, by up to 171
+    brightness0 against lamp: 109173 pixels change, by up to 174
+    brightness200 against lamp: 109090 pixels change, by up to 58
+    warmth-100 against lamp: 108927 pixels change, by up to 39
+    warmth100 against lamp: 108933 pixels change, by up to 33
+    room-light0 against lamp: 114517 pixels change, by up to 80
+    movement-1 against lamp: 65716 pixels change, by up to 174
+    movement-1-later against lamp-later: 58478 pixels change, by up to 151
+    movement-2 against lamp: 63970 pixels change, by up to 80
+    movement-2-later against lamp-later: 57055 pixels change, by up to 30
+    movement-3 against lamp: 111145 pixels change, by up to 162
+    movement-3-later against lamp-later: 111318 pixels change, by up to 170
+    movement-4 against lamp: 109618 pixels change, by up to 80
+    movement-4-later against lamp-later: 106998 pixels change, by up to 84
+    lamp on the left: left corner 51.0, lamp on the left: right corner 39.4, lamp on the right: left corner 44.1, lamp on the right: right corner 46.9
+    PASS: all 34 change the picture
+    ```
+
+    **PASS.** The right and left sides are read from the two corners cut off the base, one facing each way. Comparing the halves of the whole picture, my first test, failed: the inner faces of a ring look the other way, so the two halves came out almost equal (0.935 and 0.932). One earlier run of this script stopped with an error from the capture helper and no message, while other jobs loaded the machine; the same command passed before it and after it. I did not find the cause; the script now prints the exit code and output if it happens again.
+
 9. Desktop engine, Phase 3, form open: at depth 0% and opacity 100% it matches today's form pixel for pixel; at 50% depth a ring crosses in front of it, and the focused row is never covered; the clock goes on turning, and a changed lamp shows at once.
+
+    2026‑12‑26. "Today's form" is the engine from before this phase, with the same buttons pressed. The four lines about a level's clock are that level's own seconds, before the form opened and while it was open:
+
+    ```console
+    $ scripts/in-linux-container.sh python3 docs/plans/2026-12-25-tourbillon-runtime-lighting/phase3-checks/s9.py solid depth live others
+    ok   solid, press 0: 0 pixels differ from the earlier form
+    ok   solid, press 1: 0 pixels differ from the earlier form
+    ok   solid, press 2: 0 pixels differ from the earlier form
+    ok   solid, press 3: 0 pixels differ from the earlier form
+    ok   solid, press 4: 0 pixels differ from the earlier form
+    ok   solid, press 5: 0 pixels differ from the earlier form
+    ok   solid, press 6: 0 pixels differ from the earlier form
+    ok   solid, press 7: 0 pixels differ from the earlier form
+    ok   solid, press 8: 0 pixels differ from the earlier form
+    ok   solid, press 9: 0 pixels differ from the earlier form
+    ok   solid, press 10: 0 pixels differ from the earlier form
+    ok   solid, press 11: 0 pixels differ from the earlier form
+    ok   the presses move the form: 8 different pictures
+    ok   at half depth the clock stands in front of 152035 pixels of the form
+    ok   at full depth, of 258073
+    ok   focused row 1: 49 lines of it, none covered at half depth
+    ok   its help: 1001 pixels of words, none covered
+    ok   focused row 2: 75 lines of it, none covered at half depth
+    ok   its help: 1323 pixels of words, none covered
+    ok   focused row 3: 74 lines of it, none covered at half depth
+    ok   its help: 1281 pixels of words, none covered
+    ok   focused row 4: 75 lines of it, none covered at half depth
+    ok   its help: 638 pixels of words, none covered
+    ok   focused row 5: 74 lines of it, none covered at half depth
+    ok   its help: 753 pixels of words, none covered
+    ok   focused row 6: 74 lines of it, none covered at half depth
+    ok   its help: 1323 pixels of words, none covered
+    ok   the clock turns behind the open form: 335825 pixels change
+    ok   back to As now in the form: 0 pixels differ from never having left it
+    ok   the lamp turned from the form: 43869 pixels change outside the panel
+    baseline old clock 3.10 to 4.25 before, 0.00 more behind the open form
+    baseline new clock 3.10 to 4.25 before, 0.00 more behind the open form
+    faery_garden old clock 3.05 to 4.20 before, 0.00 more behind the open form
+    faery_garden new clock 3.10 to 4.20 before, 0.00 more behind the open form
+    ok   baseline, press 0: 0 pixels differ from the earlier form
+    ok   baseline, press 1: 0 pixels differ from the earlier form
+    ok   baseline, press 2: 0 pixels differ from the earlier form
+    ok   baseline, press 3: 0 pixels differ from the earlier form
+    ok   baseline, press 4: 0 pixels differ from the earlier form
+    ok   baseline: the form is open
+    ok   faery_garden, press 0: 0 pixels differ from the earlier form
+    ok   faery_garden, press 1: 0 pixels differ from the earlier form
+    ok   faery_garden, press 2: 0 pixels differ from the earlier form
+    ok   faery_garden, press 3: 0 pixels differ from the earlier form
+    ok   faery_garden, press 4: 0 pixels differ from the earlier form
+    ok   faery_garden: the form is open
+    PASS
+    $ scripts/in-linux-container.sh xvfb-run -a python3 docs/plans/2026-12-25-tourbillon-runtime-lighting/phase3-checks/steer.py
+    ok   the lamp moved: 31318 pixels of the clock change
+    ok   the dial shows while steering and is gone two seconds later: 4872 pixels
+    ok   nothing is left where the dial was
+    ok   the lamp stays where it was put
+    ok   while the minute hand aims the lamp the arrows do not
+    ok   but the dial shows where it is
+    PASS
+    ```
+
+    **PASS.** `live` and the steering also ran on the Debug engine with its asserts and memory checks on, with no complaint.
+
 10. cast1, Phase 3, form open over the close-up: fps recorded at 100% and 70% opacity, at depth 0% and 50%; Baseline still pauses while its form is open.
 
 ### Checklist

@@ -103,6 +103,13 @@ void LoadOrDie(bool levelOverride);
 void Draw(const bitmaptext::Quad* quads, int count, int width, int height);
 // Draw the active About artwork over the settings background, if its viewer is open.
 void DrawAboutArtwork(int width, int height);
+// The settings screen: planted::buildUI's rectangles and text, flat over everything, or standing in the scene where the
+// form's own settings put it (wfprops::FormPlace).
+void DrawSettings(int width, int height);
+// A small round dial at the top left: where a lamp stands, seen from the viewer. x right, y away, z up, each -1..1.
+struct AimDial { float x = 0, y = 0, z = 0, opacity = 0; };
+AimDial& aimDial();                         // a script asks for it frame by frame (aim-dial in Forth)
+void DrawAimDial(int width, int height);    // draws and clears the request
 inline void Draw(const std::vector<bitmaptext::Quad>& quads, int width, int height)
 {
     Draw(quads.data(), int(quads.size()), width, height);

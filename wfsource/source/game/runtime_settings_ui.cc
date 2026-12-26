@@ -19,6 +19,7 @@ void inputHost(uint32_t buttons){
  wfdiag::Route(route,"modal-capture");
 #endif
  if(!host.phone){if(host.picker)host.inputPicker(buttons);else inputHandler()(host.form,buttons,nowMs);}
+ if(host.modal&&!host.picker&&host.live())host.form.edit.push();   // the level behind the form shows a change at once
  #ifdef WF_RUNTIME_DIAGNOSTICS
  wfdiag::Consume(route,"modal-capture",buttons);
 #endif
@@ -84,11 +85,11 @@ void buildPick(wfprops::Host& host,Painter& p){
  const float bw=p.width(back,kHintScale,wfui::Small);p.text(1880-bw,hintTop,kHintScale,back,kGreen,wfui::Small);p.leftArrow(1880-bw-44,kBarMiddle,kGreen);
 }
 }
-void buildHost(int w,int h,std::vector<PhonepadRect>& out,std::vector<bitmaptext::Quad>* glyphs){
+void buildHost(int w,int h,std::vector<PhonepadRect>& out,std::vector<bitmaptext::Quad>* glyphs,FormLayers* layers){
  auto& host=wfprops::host();host.checkOwner();
  if(!host.modal)return;
- if(touchEnabled()&&buildTouchHost(w,h,out,glyphs))return;
- if(!host.picker){build(host.form,host.phone,w,h,out,glyphs);return;}
+ if(touchEnabled()&&buildTouchHost(w,h,out,glyphs,layers))return;
+ if(!host.picker){build(host.form,host.phone,w,h,out,glyphs,layers);return;}
  Painter p{out,w/1920.f,h/1080.f,glyphs};
  if(host.pick!=wfprops::PickMode::Off){buildPick(host,p);return;}
  p.rect(0,0,1920,1080,0x061014ffu);p.rect(180,110,1560,820,0x142d25ffu);p.text(225,150,4,"Choose an object");

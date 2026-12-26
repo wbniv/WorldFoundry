@@ -726,21 +726,35 @@ WFGame::StepFrame(bool do_swap, Scalar* out_dt)
     wfoptions::surfaceSize(optionsWidth,optionsHeight);
     _curLevel->SetDisplaySize(optionsWidth,optionsHeight);   // the DISPLAY_* mailboxes: written at level start and when the size changes only
 	auto& settings=wfprops::host();
+    if (auto& start = wfprops::openAtStart(); start.wanted && settings.available()) {
+        start.wanted = false;
+        const bool opened = settings.open();
+        const auto& titles = settings.form.titles;
+        const auto sheet = std::find(titles.begin(), titles.end(), start.sheet);
+        if (!opened || settings.picker || (!start.sheet.empty() && sheet == titles.end())) {
+            std::fprintf(stderr, "wf_game: --open-form: this level has no single form with a sheet \"%s\"\n", start.sheet.c_str());
+            std::exit(2);
+        }
+        if (!start.sheet.empty()) settings.form.section = size_t(sheet - titles.begin());
+        std::fprintf(stderr, "open-form: %s\n", titles[settings.form.section].c_str());
+    }
     // The input below may close settings (or consume its final release).
     // This frame's elapsed time was measured while the modal was still up;
     // start simulation on the next frame instead of charging it to the level.
-    const bool settingsPausedAtFrameStart = settings.modal || settings.waitingForRelease();
-    if(settings.modal||settings.waitingForRelease())_curLevel->RefreshHardwareInput();
+    const bool settingsPausedAtFrameStart = settings.pausesLevel();
+    if(settings.ownsInput())_curLevel->RefreshHardwareInput();
     auto buttons=uint32_t(_curLevel->GetMailboxes().ReadMailbox(1909).AsFloat());
     if(settings.gesture(buttons,_deltaTime.AsFloat())&&planted::state().active){auto& mb=_curLevel->GetMailboxes();mb.WriteMailbox(625,Scalar::one-mb.ReadMailbox(625));}
     propertyui::inputHost(buttons);
 
     pacing.mark(Pacing::UpdateStart);
-	if ( !DebugServer_IsPaused() && !settingsPausedAtFrameStart && !settings.modal && !settings.waitingForRelease() ) {
+	if ( !DebugServer_IsPaused() && !settingsPausedAtFrameStart && !settings.pausesLevel() ) {
 #ifdef WF_RUNTIME_DIAGNOSTICS
 		DebugServer_DiagnosticSimulation();
 #endif
+		_curLevel->MaskInput(settings.ownsInput());
 		_curLevel->update(_deltaTime);
+		_curLevel->MaskInput(false);
 	}
     pacing.mark(Pacing::UpdateEnd);
     if (pacing.active && _curLevel->HasSceneLighting()) {
@@ -806,6 +820,7 @@ WFGame::StepFrame(bool do_swap, Scalar* out_dt)
 			RendererBackendGet().DrawOverlay(_fpsOverlay.Rects(), count, w, h);
 			wfui::Draw(_fpsOverlay.Glyphs(), w, h);
 		}
+		wfui::DrawAimDial(textWidth, textHeight);
 		// Metal presents in RenderEnd; GL presents later at PageFlip.
 		wfloading::rendered();
 		if (firstFrame) wfloading::progress(WFLoadingStage::FirstFrame, 1000, 1000);

@@ -82,12 +82,22 @@ std::vector<std::string> LaunchOverrides::apply(Registry& registry) const {
 }
 LaunchOverrides& launchOverrides(){static LaunchOverrides overrides;return overrides;}
 uint64_t nextSession(){static uint64_t next=0;return ++next;}
-bool Edit::begin(Registry& r,uint32_t a){cancel();Object* o=r.object(a);if(!o||!o->refresh())return false;session=nextSession();registry=&r;actor=a;generation=o->generation;revision=o->revision;draft=o->values;open=true;return true;}
+bool Edit::begin(Registry& r,uint32_t a){cancel();Object* o=r.object(a);if(!o||!o->refresh())return false;session=nextSession();registry=&r;actor=a;generation=o->generation;revision=o->revision;draft=opening=o->values;open=true;return true;}
 Object* Edit::object() const {Object* o=registry?registry->object(actor):nullptr;return o&&o->generation==generation?o:nullptr;}
 bool Edit::set(uint32_t id,const std::string& value){auto* o=object();const Field* f=o?o->field(id):nullptr;if(!open||!f||f->readonly||value.size()>65536)return false;draft[id]=value;error.clear();return true;}
 bool Edit::validate(){auto* o=object();if(!open||!o||o->revision!=revision){error="Properties changed; reopen the editor";return false;}if(o->read)for(const auto& current:o->values){std::string actual;if(!o->readValue(current.first,actual)||actual!=current.second){error="Properties changed; reopen the editor";return false;}}for(const auto& f:o->fields)if(f.stored()){auto i=draft.find(f.id);if(i==draft.end()){error="Missing property value";return false;}int s=wfprops::validate(f,i->second);if(s){error=f.label+": "+validationMessage(s);return false;}}error.clear();return true;}
 bool Edit::commit(){if(!validate())return false;auto* o=object();if(o->values!=draft){std::vector<uint32_t> changed;for(const auto& item:draft){auto old=o->values.find(item.first);if(old==o->values.end()||old->second!=item.second)changed.push_back(item.first);}if(o->apply&&!o->apply(draft,error))return false;o->values=draft;++o->revision;if(o->changed)o->changed(changed);}open=false;return true;}
-void Edit::cancel(){open=false;registry=nullptr;draft.clear();error.clear();}
+void Edit::push(){
+    auto* o=object();if(!open||!o)return;
+    for(const auto& item:draft){
+        const Field* f=o->field(item.first);const std::string* now=o->get(item.first);
+        if(!f||!now||*now==item.second||f->readonly||wfprops::validate(*f,item.second))continue;
+        std::string reason;if(!registry->set(actor,item.first,item.second,reason))error=f->label+": "+reason;
+    }
+    revision=o->revision;
+}
+void Edit::revert(){draft=opening;push();push();}   // twice: the first may lift a lock off a row before it in the sheet
+void Edit::cancel(){open=false;registry=nullptr;draft.clear();opening.clear();error.clear();}
 std::string json(const std::string& v){std::string out="\"";const char* hex="0123456789abcdef";for(unsigned char c:v){if(c=='"'||c=='\\'){out+='\\';out+=c;}else if(c<32){out+="\\u00";out+=hex[c>>4];out+=hex[c&15];}else out+=c;}return out+'"';}
 std::string snapshot(const Edit& e,bool available,bool phone){auto* o=e.object();std::string s="{\"available\":"+std::string(available?"true":"false")+",\"open\":"+(e.open?"true":"false")+",\"phone\":"+(phone?"true":"false")+",\"session\":"+std::to_string(e.session)+",\"error\":"+json(e.error)+",\"title\":"+json(o?o->title:"")+",\"fields\":[";bool first=true;if(o)for(const auto& f:o->fields){if(!first)s+=',';first=false;auto i=e.draft.find(f.id);s+="{\"id\":"+std::to_string(f.id)+",\"kind\":"+std::to_string(f.kind)+",\"show\":"+std::to_string(f.show)+",\"rule\":"+std::to_string(f.rule)+",\"readonly\":"+(f.readonly?"true":"false")+",\"min\":"+std::to_string(f.minimum)+",\"max\":"+std::to_string(f.maximum)+",\"scale\":"+std::to_string(f.scale)+",\"maxLength\":"+std::to_string(f.maxLength)+",\"key\":"+json(f.key)+",\"label\":"+json(f.label)+",\"help\":"+json(f.help)+",\"choices\":"+json(f.choices)+",\"value\":"+json(i==e.draft.end()?"":i->second)+"}";}return s+"]}";}
 bool decode(const std::string& in,std::string& out){out.clear();auto digit=[](char c){if(c>='0'&&c<='9')return c-'0';if(c>='A'&&c<='F')return c-'A'+10;if(c>='a'&&c<='f')return c-'a'+10;return -1;};for(size_t i=0;i<in.size();i++){if(in[i]=='%'){if(i+2>=in.size())return false;int a=digit(in[++i]),b=digit(in[++i]);if(a<0||b<0)return false;out+=char(a*16+b);}else out+=in[i];}return true;}

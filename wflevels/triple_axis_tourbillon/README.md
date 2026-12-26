@@ -19,19 +19,22 @@ A clock for the [WF Clocks](../clocks-menu.manifest) pack: three rings, each tur
 | [`textures.py`](textures.py) | The fourteen painted textures, as numpy. `python3 textures.py sheet.png` writes a contact sheet. |
 | `*-source.png` | Codex's pictures of the same fourteen textures. They are what ships; the build stops if one is missing. |
 | [`metal.py`](metal.py) | The unlit set for the lighting study: flat colour, and a relief map for each texture (no relief is drawn yet). |
+| [`lighting.py`](lighting.py) | The Lighting sheet's scenes, movements and steering, as director words. |
 | [`sky.py`](sky.py) | The star plan, the twinkle waves, the shooting stars and the sky's director words. |
 | [`model.py`](model.py) | The camera's route and the dial's phases. |
 | [`generate.py`](generate.py) | Blender: turns all of the above into actors, materials and the director script, and exports the level. |
 | [`build.sh`](build.sh) | Builds the level in the Blender container. |
-| [`capture_pc.py`](capture_pc.py), [`rollover_pc.py`](rollover_pc.py), [`capture_sky.py`](capture_sky.py), [`settings_pc.py`](settings_pc.py) | Desktop engine checks and captures. `settings_pc.py` proves that every Metal and Highlights row changes the picture. |
+| [`capture_pc.py`](capture_pc.py), [`rollover_pc.py`](rollover_pc.py), [`capture_sky.py`](capture_sky.py), [`settings_pc.py`](settings_pc.py) | Desktop engine checks and captures. `settings_pc.py` proves that every Metal, Highlights and Lighting row changes the picture. |
 | `textile.flags` | The atlas page sizes, and which half the study's extra pictures keep to. |
 
 ## Settings
 
 The settings object is `TourbillonSettings` ([schema](../../wfsource/source/oas/tourbillonsettings.oas)): **Camera drift**, **Time of day**, **Sky** (Stars, Follow Time of day, Plain), **Twinkle** (Off, Real, Lively) and **Shooting stars**, plus the shared Show framerate and Mipmapping.
 
-Two sheets belong to the lighting study, and their defaults are the clock as it ships:
+Four sheets belong to the lighting study. Their defaults leave the clock itself as it ships:
 
+- **Lighting** picks a set of lamps (As now, One lamp, Two lamps, Showcase, From behind, Candlelight) and adjusts it: Turn, Raise, Brightness, Warmth, Room light, and Movement (Still, Slow circle, Swing, Minute hand, Follow the day). With the form closed the arrow keys change the same Turn and Raise, and a small dial shows where the lamp is.
+- **Form** sets how far back this form stands among the rings and how solid it is. The clock runs on behind it.
 - **Metal** picks the set of pictures (Painted light, Painted in code, Runtime light) and a shader for each group of parts: Rings, Wheels, Base and arms, Dial. The choices are Plain, Phong, Cel, Watercolor, Blinn-Phong, GGX and Brushed.
 - **Highlights** shapes them: strength, size, Brushed stretch, Grain, Metal colour, Steady small parts, Cel bands, Watercolor wash. Each row's help says which shader it needs.
 
@@ -41,8 +44,7 @@ The parts are material `METL` ([shader HOWTO](../../docs/howto/shaders.md#metal)
 
 ```sh
 bash wflevels/triple_axis_tourbillon/build.sh                          # what ships
-TOURBILLON_SETTINGS='Rings=6,Metal=2' bash wflevels/triple_axis_tourbillon/build.sh   # other defaults, to measure; do not commit
-TOURBILLON_TEST_LIGHT=aimed bash wflevels/triple_axis_tourbillon/build.sh             # a test light (aimed, two); do not commit
+TOURBILLON_SETTINGS='Rings=Brushed,Lighting=Showcase' bash wflevels/triple_axis_tourbillon/build.sh   # other defaults, to measure; do not commit
 scripts/in-linux-container.sh python3 -m pytest tests/test_triple_axis_tourbillon.py tests/test_tourbillon_sky.py tests/test_tourbillon_joints.py tests/test_tourbillon_textures.py tests/test_tourbillon_metal.py tests/test_metal_settings.py
 scripts/in-linux-container.sh xvfb-run -a python3 wflevels/triple_axis_tourbillon/capture_pc.py 10:08:22 check.png
 scripts/in-linux-container.sh xvfb-run -a python3 wflevels/triple_axis_tourbillon/rollover_pc.py

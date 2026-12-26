@@ -768,7 +768,7 @@ Java_org_worldfoundry_screensaver_TankPlayer_nativeRun(
         char vramHeight[] = "--vram-height=8192";
         // No --no-fps: Show framerate defaults to On (2026-12-04), so a level's own setting decides,
         // and a saved "0" for a level is how it is turned off on the TV.
-        char* argv[] = {arg0, slotWidth, slotHeight, permWidth, permHeight, vramWidth, vramHeight, arg1, nullptr, nullptr, nullptr};
+        char* argv[] = {arg0, slotWidth, slotHeight, permWidth, permHeight, vramWidth, vramHeight, arg1, nullptr, nullptr, nullptr, nullptr};
         int argc = menu ? 7 : 8;
         argv[argc] = nullptr;
         // The flavor's own VRAM sizes, if it ships a wf_args.txt (argv[1..6] are slot, perm and page width/height).
@@ -805,6 +805,13 @@ Java_org_worldfoundry_screensaver_TankPlayer_nativeRun(
         if (vramOverride("--scene-size=", sceneSize, sizeof sceneSize)) {
             for (int i = argc; i > 1; --i) argv[i] = argv[i - 1];
             argv[1] = sceneSize;
+            argv[++argc] = nullptr;
+        }
+        // A probe pack's `--open-form=Sheet`: the settings form without a button press (engine: main.cc).
+        char openForm[64];
+        if (vramOverride("--open-form", openForm, sizeof openForm)) {
+            for (int i = argc; i > 1; --i) argv[i] = argv[i - 1];
+            argv[1] = openForm;
             argv[++argc] = nullptr;
         }
         __argc = argc;

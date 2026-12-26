@@ -1,6 +1,6 @@
-"""Does every Metal and Highlights row change the picture? Plan docs/plans/2026-12-25-tourbillon-runtime-lighting.md.
+"""Does every Metal, Highlights and Lighting row change the picture? Plan docs/plans/2026-12-25-tourbillon-runtime-lighting.md.
 
-In the linux-test container, with the engine built: python3 settings_pc.py. SKY_LEVEL shows another build of the level, as
+In the linux-test container, with the engine built: python3 settings_pc.py [metal] [lighting], both by default. SKY_LEVEL shows another build of the level, as
 in capture_sky.py. Prints one line a value and fails when a picture is the same as the one it is compared with.
 """
 from concurrent.futures import ThreadPoolExecutor
@@ -27,21 +27,43 @@ def compare(name, settings, against):
     pairs.append((name, against))
 
 
-compare('metal-1', {**DAY, 'Metal': 1}, 'day')
-compare('metal-2', FLAT, 'day')
-for n, group in enumerate(GROUPS):
-    for shader in range(1, 7):
-        compare(f'group{n}-{shader}', {**DAY, group: shader}, 'day')
-for key, value, base in (('Highlight strength', 30, 'ggx'), ('Highlight size', 80, 'ggx'), ('Metal colour', 0, 'ggx'),
-                         ('Steady small parts', 0, 'ggx'), ('Brushed stretch', 10, 'brushed'), ('Grain', 1, 'brushed'),
-                         ('Cel bands', 6, 'cel'), ('Watercolor wash', 30, 'wash')):
-    compare(key.lower().replace(' ', '-'), {**jobs[base], key: value}, base)
+wanted = sys.argv[1:] or ['metal', 'lighting']
+if 'metal' in wanted:
+    compare('metal-1', {**DAY, 'Metal': 1}, 'day')
+    compare('metal-2', FLAT, 'day')
+    for n, group in enumerate(GROUPS):
+        for shader in range(1, 7):
+            compare(f'group{n}-{shader}', {**DAY, group: shader}, 'day')
+    for key, value, base in (('Highlight strength', 30, 'ggx'), ('Highlight size', 80, 'ggx'), ('Metal colour', 0, 'ggx'),
+                             ('Steady small parts', 0, 'ggx'), ('Brushed stretch', 10, 'brushed'), ('Grain', 1, 'brushed'),
+                             ('Cel bands', 6, 'cel'), ('Watercolor wash', 30, 'wash')):
+        compare(key.lower().replace(' ', '-'), {**jobs[base], key: value}, base)
 
-specs = [f'row-{name}={",".join([STAMP, *(f"{k}={v}" for k, v in settings.items())])}' for name, settings in jobs.items()]
+if 'lighting' in wanted:
+    # The Lighting sheet, on one lamp, where every row has something to do; the movements at two moments, each against Still.
+    LATER = '10:38:41.0'
+    LAMP = {**DAY, 'Lighting': 1}
+    jobs['lamp'] = LAMP
+    for scene in range(1, 6):
+        for other in range(scene):
+            compare(f'lighting-{scene}', {**DAY, 'Lighting': scene}, f'lighting-{other}' if other else 'day')
+    for key, low, high in (('Turn', -90, 90), ('Turn', -180, 180), ('Raise', -90, 90), ('Brightness', 0, 200), ('Warmth', -100, 100), ('Room light', 0, 100)):
+        for value in (low, high):
+            if value != 100 or key == 'Warmth':
+                compare(f'{key.lower().replace(" ", "-")}{value}', {**LAMP, key: value}, 'lamp')
+    jobs['lamp-later'] = {**LAMP, 'at': LATER}
+    for movement in range(1, 5):
+        compare(f'movement-{movement}', {**LAMP, 'Movement': movement}, 'lamp')
+        compare(f'movement-{movement}-later', {**LAMP, 'Movement': movement, 'at': LATER}, 'lamp-later')
+    for name in ('left', 'right'):                    # the lamp 45 degrees to one side
+        jobs[name] = {**LAMP, 'Turn': {'left': -5, 'right': 85}[name]}
+
+used = {name for pair in pairs for name in pair} | ({'left', 'right'} & set(jobs))
+specs = [f'row-{name}={",".join([settings.get("at", STAMP), *(f"{k}={v}" for k, v in settings.items() if k != "at")])}' for name, settings in jobs.items() if name in used]
 with ThreadPoolExecutor(6) as pool:
     for run in pool.map(lambda part: subprocess.run(['xvfb-run', '-a', sys.executable, str(Path(__file__).with_name('capture_sky.py')), *part],
                                                     capture_output=True, text=True), [specs[i::6] for i in range(6)]):
-        assert run.returncode == 0, run.stderr[-2000:]
+        assert run.returncode == 0, f'exit {run.returncode}: {run.stdout[-500:]} {run.stderr[-2000:]}'
 load = lambda name: np.asarray(Image.open(shots / f'row-{name}.png').convert('RGB')).astype(int)
 same = []
 for name, against in pairs:
@@ -49,5 +71,13 @@ for name, against in pairs:
     print(f'{name} against {against}: {(changed > 0).sum()} pixels change, by up to {changed.max()}')
     if not changed.any():
         same.append(name)
+if 'lighting' in wanted:
+    # A lamp turned right lights the right side. Not each half of the picture: a ring's or a pillar's inner face looks the
+    # other way. The base has a corner cut off at each side, one facing left and one right, which is what tells.
+    corner = {'left': (slice(572, 624), slice(376, 402)), 'right': (slice(572, 624), slice(880, 904))}
+    lit = {(lamp, side): load(lamp)[corner[side]].mean() for lamp in corner for side in corner}
+    print(', '.join(f'lamp on the {lamp}: {side} corner {value:.1f}' for (lamp, side), value in lit.items()))
+    if not (lit['right', 'right'] > 1.05 * lit['left', 'right'] and lit['left', 'left'] > 1.05 * lit['right', 'left']):
+        same.append('a lamp turned right does not light the right side')
 print('FAIL, no change:' if same else f'PASS: all {len(pairs)} change the picture', *same)
 sys.exit(bool(same))

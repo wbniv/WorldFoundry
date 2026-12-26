@@ -20,6 +20,13 @@
 	int32 Sky;               /* Minumum: 0 Maximum: 2 Default: 0 */
 	int32 Twinkle;               /* Minumum: 0 Maximum: 2 Default: 1 */
 	int32 Shootingstars;               /* Minumum: 0 Maximum: 1 Default: 1 */
+	int32 Lighting;               /* Minumum: 0 Maximum: 5 Default: 0 */
+	int32 Turn;               /* Minumum: -180 Maximum: 180 Default: 0 */
+	int32 Raise;               /* Minumum: -90 Maximum: 90 Default: 0 */
+	int32 Brightness;               /* Minumum: 0 Maximum: 200 Default: 100 */
+	int32 Warmth;               /* Minumum: -100 Maximum: 100 Default: 0 */
+	int32 Roomlight;               /* Minumum: 0 Maximum: 100 Default: 100 */
+	int32 Movement;               /* Minumum: 0 Maximum: 4 Default: 0 */
 	int32 Metal;               /* Minumum: 0 Maximum: 2 Default: 0 */
 	int32 Rings;               /* Minumum: 0 Maximum: 6 Default: 0 */
 	int32 Wheels;               /* Minumum: 0 Maximum: 6 Default: 0 */
@@ -33,6 +40,10 @@
 	int32 Steadysmallparts;               /* Minumum: 0 Maximum: 1 Default: 1 */
 	int32 Celbands;               /* Minumum: 2 Maximum: 8 Default: 3 */
 	int32 Watercolorwash;               /* Minumum: 0 Maximum: 100 Default: 100 */
+	int32 Formdepth;               /* Minumum: 0 Maximum: 100 Default: 50 */
+	int32 Formopacity;               /* Minumum: 0 Maximum: 100 Default: 70 */
+	int32 Formkeepsrunning;               /* Minumum: 0 Maximum: 1 Default: 0 */
+	int32 Formdepthactor;               /* Minumum: 0 Maximum: 32767 Default: 0 */
 	int32 Showframerate;               /* Minumum: 0 Maximum: 1 Default: 1 */
 	int32 Maximumsurfaceheight;               /* Minumum: 0 Maximum: 4320 Default: 0 */
 	int32 Mipmapping;               /* Minumum: 0 Maximum: 1 Default: 1 */

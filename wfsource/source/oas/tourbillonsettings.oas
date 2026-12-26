@@ -8,6 +8,17 @@ TYPEHEADER(Triple-axis Tourbillon Settings,TourbillonSettings)
 	TYPEENTRYINT32(Twinkle,,0,2,1,"Off|Real|Lively",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Real stars shimmer more near the horizon. Lively doubles it")
 	TYPEENTRYINT32(Shooting stars,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"A shooting star now and then")
 	PROPERTY_SHEET_FOOTER
+@* The director reads these every frame (generate.py, lighting.py). The arrow keys write Turn and Raise with the form
+@* closed. Distance, Spread, Lamp shape and Ring shadows (docs/plans/2026-12-25-engine-lighting.md) join after Movement.
+	PROPERTY_SHEET_HEADER(Lighting,1)
+	TYPEENTRYINT32(Lighting,,0,5,0,"As now|One lamp|Two lamps|Showcase|From behind|Candlelight",SHOW_AS_DROPMENU|SHOW_AS_LIVE,"A ready-made set of lamps. As now is the clock that ships")
+	TYPEENTRYINT32(Turn,,-180,180,0,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Moves the lamps round the clock: degrees. Left and right do it with the form closed",stepUp=>5)
+	TYPEENTRYINT32(Raise,,-90,90,0,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Lifts or lowers the lamps: degrees. Up and down do it with the form closed",stepUp=>5)
+	TYPEENTRYINT32(Brightness,,0,200,100,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"How strong the lamps are: per cent",stepUp=>5)
+	TYPEENTRYINT32(Warmth,,-100,100,0,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Cooler to the left and warmer to the right",stepUp=>5)
+	TYPEENTRYINT32(Room light,,0,100,100,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"The even light from everywhere: per cent. Less of it makes the lamps show more",stepUp=>5)
+	TYPEENTRYINT32(Movement,,0,4,0,"Still|Slow circle|Swing|Minute hand|Follow the day",SHOW_AS_DROPMENU|SHOW_AS_LIVE,"What the lamps do by themselves")
+	PROPERTY_SHEET_FOOTER
 	PROPERTY_SHEET_HEADER(Metal,1)
 	TYPEENTRYINT32(Metal,,0,2,0,"Painted light|Painted in code|Runtime light",SHOW_AS_DROPMENU|SHOW_AS_LIVE,"Whose light is in the pictures. Runtime light has none: the shaders below add it")
 	TYPEENTRYINT32(Rings,,0,6,0,"Plain|Phong|Cel|Watercolor|Blinn-Phong|GGX|Brushed",SHOW_AS_DROPMENU|SHOW_AS_LIVE,"How the three rings answer the light. Plain is how they ship")
@@ -24,6 +35,15 @@ TYPEHEADER(Triple-axis Tourbillon Settings,TourbillonSettings)
 	TYPEENTRYINT32(Steady small parts,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Keeps small highlights from flickering (needs Blinn-Phong, GGX or Brushed)")
 	TYPEENTRYINT32(Cel bands,,2,8,3,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Steps of light (needs Cel)")
 	TYPEENTRYINT32(Watercolor wash,,0,100,100,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Per cent (needs Watercolor)",stepUp=>5)
+	PROPERTY_SHEET_FOOTER
+@* Read by the engine (engine/runtime_property_host.cpp, FormPlace). A settings type without these rows keeps the solid
+@* form in front and the pause. The two hidden fields are set by generate.py: whether the level runs behind its open
+@* form, and the actor whose nearest and farthest points are the ends of Form depth.
+	PROPERTY_SHEET_HEADER(Form,1)
+	TYPEENTRYINT32(Form depth,,0,100,50,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"How far back this form stands: per cent. Whatever is nearer passes in front of it",stepUp=>5)
+	TYPEENTRYINT32(Form opacity,,0,100,70,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"How solid the background of this form is: per cent. The words never fade",stepUp=>5)
+	TYPEENTRYINT32(Form keeps running,,0,1,0,"",SHOW_AS_HIDDEN,"The level goes on while its form is open")
+	TYPEENTRYINT32(Form depth actor,,0,32767,0,"",SHOW_AS_HIDDEN,"The actor among whose parts the form stands")
 	PROPERTY_SHEET_FOOTER
 	@include global_settings.inc
 	@include about_settings.inc

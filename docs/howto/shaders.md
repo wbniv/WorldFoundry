@@ -441,7 +441,7 @@ With every row at its default the material resolves to `STND` before it is drawn
 ### Before you judge a highlight
 
 - **Leave room for it.** Highlights are added in display space. Where the ambient light and the sun already bring a surface to white, nothing more can show.
-- **Aim the sun.** A light with no rotation shines level along +X and rarely reaches a camera in front.
+- **Aim the sun.** A light with no rotation shines level along +X and rarely reaches a camera in front. The clock's [Lighting sheet](lighting.md#lamps-under-the-viewers-control) does both: choose anything but As now.
 - **Small parts:** *Steady small parts* widens a highlight as texels crowd under a pixel, which stops it flickering.
 
 GL, GLES and WebGL share the program. Apple Metal reports `METL unavailable for this backend, using STND` once and draws the ordinary surface. So do the passes that do not know `METL`: scene lighting, mirrors, mattes and faded materials.

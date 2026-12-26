@@ -57,6 +57,20 @@ The engine defines both local and global lighting controls. From a director, use
 
 Here `wick` and `lantern` supply actor indices. The global multiplier leaves point power unchanged. See [mailbox scope rules](../level-building.md#mailbox-scope-rules) for direct reads and writes from another actor.
 
+## Lamps under the viewer's control
+
+The [Triple-axis Tourbillon](../../wflevels/triple_axis_tourbillon/README.md) lets the viewer choose and move its lamps, from its settings form or with the arrow keys. Everything is in its director, [`lighting.py`](../../wflevels/triple_axis_tourbillon/lighting.py), so another level can copy it. The parts to know:
+
+- **Aim a directional light by turning its actor.** Its light travels along the actor's own +X. For a lamp at bearing *b* (0° from the viewer, 90° from the right) and height *h*, write (b + 90) ÷ 360 to `INDEXOF_ROTATION_C` and h ÷ 360 to `INDEXOF_ROTATION_B`.
+- **Colour and strength are one thing:** mailboxes 3048 to 3050 on the light actor, red, green and blue, each stopping at 1. Scale all three together when one would pass 1, or a bright warm lamp turns white.
+- **Spare lamps start black.** A room takes three directional lights. Place the extra ones after every other actor, so no actor number moves.
+- **Leave room.** At full ambient light no lamp shows. The clock's scenes use 15 to 34% ambient and lamps that add up to at most 1 with it.
+- **A script can write a setting.** `property! ( value actor field -- status )` does what the form does with a row. Status is 0 when the row does not exist, is locked, or the value is out of range. The arrow keys use it, so the form shows where the keys left the lamp.
+- **`aim-dial ( x y z opacity -- )`** draws the small dial for one frame: where the lamp is, seen from the viewer (x right, y away, z up). It dims when the lamp is behind.
+- **Rows named Turn and Raise on a sheet named Lighting lock themselves** while a row named Movement is on its fourth choice or later ([`lighting_settings.hp`](../../wfsource/source/game/lighting_settings.hp)). A locked row is dimmed with a padlock, and its help says why.
+
+To let the viewer see the lamps while changing them, give the level [a form that stands in the scene](../level-building.md#a-form-that-stands-in-the-scene).
+
 ## Follow one frame
 
 | Stage | Data and owner |

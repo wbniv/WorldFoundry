@@ -118,7 +118,7 @@ def build(tmp: Path):
     consts = "\n".join(f"{ids[n]} constant INDEXOF_{n}" for n in CONSTANTS)
     (tmp / "bootstrap.fth").write_text(bootstrap + "\n: emit 0 sys ; : tell 2 sys ;\n" + strings +
                                        "\n: read-mailbox 128 sys ; : write-mailbox 129 sys ; : write-actor-mailbox 130 sys ; : read-actor-mailbox 152 sys ;\n"
-                                       ": fin-deform 172 sys ; : property@ 178 sys ;\n" + consts + "\n")
+                                       ": fin-deform 172 sys ; : property@ 178 sys ; : property! drop drop drop 0 ; : aim-dial drop drop drop drop ;\n" + consts + "\n")
     ix = forth.default_indices()
     (tmp / "director.fth").write_text(forth.definitions(ix))
     (tmp / "host.cc").write_text(HOST)

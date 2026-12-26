@@ -83,7 +83,7 @@ void DebugServer_DiagnosticBegin(bool simulation,const char* mode,int cursor){
 }
 void DebugServer_DiagnosticSimulation(){++state.step;wfdiag::Boundary(state);wfdiag::Route("game","awaiting-level-update");}
 void DebugServer_DiagnosticPump(Level* level,bool suspended){
-    const auto& settings=wfprops::host();state.suspended=suspended;state.paused=suspended||settings.modal||settings.waitingForRelease()||state.mode=="selector";
+    const auto& settings=wfprops::host();state.suspended=suspended;state.paused=suspended||settings.pausesLevel()||state.mode=="selector";
     state.modal=settings.modal?(settings.picker?"object-picker":settings.phone?"phone-form":settings.form.drawer?"keypad":"form"):"none";
     state.session=settings.modal?settings.session():0;
     state.clockAvailable=level!=nullptr;

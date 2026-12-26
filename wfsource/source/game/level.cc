@@ -94,6 +94,7 @@
 #include "level.hp"
 #include "level_rotation.h"
 #include "metal_settings.hp"
+#include "lighting_settings.hp"
 #include "actor.hp"
 #include "camera.hp"
 #include "levelobj.hp"
@@ -1095,6 +1096,7 @@ Level::Level
 				if (object && object->schema == "LevelRenderSettings") applyStainedGlassLight(*object);
 				if (object) applyWatercolor(*object);
 				if (object && _camera) wfmetal::apply(*object, _camera->GetRenderCamera());
+				if (auto* rows = _runtimeProperties.object(index)) wflighting::refreshLocks(*rows);
                 if (object) _lightingControls.refresh(*object, changed);
                 if (object) wfglobals::applyChanged(*object);   // the settings every level offers
 			};
@@ -1165,8 +1167,9 @@ Level::Level
 	if (_lightingControls.provider)
         _lightingControls.refresh(*_runtimeProperties.object(_lightingControls.provider));
     for (auto id : _runtimeProperties.editableObjects())
-        if (const auto* holder = _runtimeProperties.object(id)) {
+        if (auto* holder = _runtimeProperties.object(id)) {
             applyWatercolor(*holder);
+            wflighting::refreshLocks(*holder);
             if (_camera) wfmetal::apply(*holder, _camera->GetRenderCamera());
             for (const auto& field : holder->fields)
                 if (field.group == "Planar reflection" && field.key == "Reflection quality")
@@ -2505,6 +2508,7 @@ Level::ReadSystemMailbox( int boxnum ) const
     case EMAILBOX_HARDWARE_JOYSTICK4_RAW:
     case EMAILBOX_HARDWARE_JOYSTICK4_RAW_JUSTPRESSED:
     {
+        if (_inputMasked) return Scalar::zero;
         int32_t _ov;
         if (DebugServer_GetInputOverride(boxnum, &_ov))
             return Scalar(_ov, 0);

@@ -23,8 +23,13 @@ constexpr uint32_t bg=0x061014ffu,panel=0x142d25ffu,card=0x233e31ffu,
  selected=0x497b51ffu,ink=0xf1f2e4ffu,muted=0xb6c7baffu,accent=0xefce83ffu;
 
 struct Canvas {
- int width,height;float d,w,h,top;std::vector<PhonepadRect>* rects;std::vector<bitmaptext::Quad>* glyphs;
- void box(float x,float y,float bw,float bh,uint32_t colour){if(rects)rects->push_back({x*d,(y+top)*d,(x+bw)*d,(y+top+bh)*d,colour});}
+ int width,height;float d,w,h,top;std::vector<PhonepadRect>* rects;std::vector<bitmaptext::Quad>* glyphs;FormLayers* layers=nullptr;bool inFront=false;
+ // With layers, the panel colours are backgrounds and any other box is a mark on them (runtime_property_ui.h).
+ static bool background(uint32_t c){return c==bg||c==panel||c==card||c==selected||c==0x1c302affu||c==0x19382dffu;}
+ void front(bool on){if(layers){inFront=on;glyphs=on?&layers->frontWords:&layers->words;}}
+ void box(float x,float y,float bw,float bh,uint32_t colour){
+  auto* to=!layers?rects:inFront?&layers->front:background(colour)?&layers->backgrounds:&layers->marks;
+  if(to)to->push_back({x*d,(y+top)*d,(x+bw)*d,(y+top+bh)*d,colour});}
  void label(float x,float cy,float size,const std::string& value,uint32_t colour=ink,bool bold=false,float maxWidth=0){
   if(!glyphs||!wfui::Loaded())return;
   auto v=bold?wfui::BodyBold:wfui::Body;
@@ -143,6 +148,7 @@ void renderForm(Canvas& c,wfprops::Form& form){
  // Use the section menu if the final tab would fall below the rail.
  bool tablet=c.w>=650&&c.h>=500&&int(form.titles.size())<=visible(92,c.h-125,60);
  c.label(18,49,24,object->title,ink,true,c.w-36);
+ if(form.drawer||state.choiceMenu||state.sectionMenu)c.front(true);
  if(form.drawer){if(colour(form.field()))renderColour(c,form);else{c.label(18,125,18,"Editing with the system keyboard");c.button(16,c.h-75,c.w-32,55,"Close editor",Kind::Back);}return;}
  if(state.choiceMenu){renderChoice(c,form);return;}
  if(state.sectionMenu){
@@ -200,6 +206,7 @@ void renderForm(Canvas& c,wfprops::Form& form){
  state.firstRow=std::max(0,std::min(state.firstRow,std::max(0,int(rows.size())-shown)));
  for(int i=state.firstRow;i<int(rows.size())&&i<state.firstRow+shown;++i){
   const auto& field=object->fields[rows[size_t(i)]];float y=top+(i-state.firstRow)*82;
+  c.front(i==int(form.row));
   if(field.kind==10){c.box(listX,y+32,listW,2,muted);drawnRows().push_back({field.id,"spacer",listX,y,listX+listW,y+74,0});continue;}
   const bool aboutRow=wfprops::presentation(field)==wfprops::Control::About;   // information, not a locked setting: no padlock
   c.box(listX,y,listW,74,field.readonly&&!aboutRow?0x1c302affu:field.kind==9?selected:card);
@@ -262,18 +269,22 @@ void renderForm(Canvas& c,wfprops::Form& form){
    if(!field.readonly){c.box(sx+sw*frac-8,sy-12,16,24,ink);c.hit(sx-kBarPad,y+20,sw+2*kBarPad,50,Kind::Slider,i);}
   }
  }
+ c.front(false);
  if(int(rows.size())>shown){c.button(listX+listW-110,top-55,48,48,"^",Kind::ScrollUp);c.button(listX+listW-54,top-55,48,48,"v",Kind::ScrollDown);}
  const auto* focused=form.field();
  if(!form.edit.error.empty())c.label(18,c.h-104,15,form.edit.error,accent,false,c.w-36);
- else if(focused&&!focused->help.empty())c.label(18,c.h-104,15,focused->help,muted,false,c.w-36);
+ else if(focused&&!(focused->help.empty()&&focused->lock.empty())){
+  const std::string& help=focused->lock.empty()?focused->help:focused->lock;
+  c.front(true);if(c.layers)c.box(12,c.h-116,std::min(c.w-24,measure(15,help)+14),24,bg);c.label(18,c.h-104,15,help,muted,false,c.w-36);c.front(false);
+ }
  footer(c,false);
 }
-bool paint(int width,int height,std::vector<PhonepadRect>* rects,std::vector<bitmaptext::Quad>* glyphs){
+bool paint(int width,int height,std::vector<PhonepadRect>* rects,std::vector<bitmaptext::Quad>* glyphs,FormLayers* layers=nullptr){
  auto& host=wfprops::host();host.checkOwner();syncSession(host);state.targets.clear();drawnRows().clear();
  if(!state.enabled||!host.modal||width<=0||height<=0)return false;
  if(host.picker&&host.pick==wfprops::PickMode::Scene)return false;
  float d=layoutDensity(height),top=state.top/d;
- Canvas c{width,height,d,width/d,std::max(200.f,(height-state.top-state.bottom)/d),top,rects,glyphs};
+ Canvas c{width,height,d,width/d,std::max(200.f,(height-state.top-state.bottom)/d),top,rects,glyphs,layers};c.front(false);
  c.box(0,0,c.w,c.h,bg);
  if(host.picker)renderChooser(c,host);else renderForm(c,host.form);
  return true;
@@ -329,7 +340,7 @@ bool touchEnabled(){return state.enabled;}
 void touchReset(){state.pointer=-1;state.targets.clear();state.sectionMenu=state.choiceMenu=false;state.session=0;}
 TouchRect touchEntryRect(int width,int height){float d=density(),w=width/d,h=(height-state.top-state.bottom)/d,top=state.top/d;return {(w-122)*d,(top+16)*d,(w-12)*d,(top+std::min(h-12,68.f))*d};}
 TouchRect touchArtworkCloseRect(int width,int height){float d=layoutDensity(height);return {width-100*d,state.top+8*d,width-8*d,state.top+50*d};}
-bool buildTouchHost(int width,int height,std::vector<PhonepadRect>& rects,std::vector<bitmaptext::Quad>* glyphs){return paint(width,height,&rects,glyphs);}
+bool buildTouchHost(int width,int height,std::vector<PhonepadRect>& rects,std::vector<bitmaptext::Quad>* glyphs,FormLayers* layers){return paint(width,height,&rects,glyphs,layers);}
 bool touchEvent(TouchPhase phase,int pointer,float x,float y,int width,int height){
  if(!state.enabled)return false;
  auto& host=wfprops::host();host.checkOwner();

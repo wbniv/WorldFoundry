@@ -69,27 +69,32 @@ void drawText(std::vector<bitmaptext::Quad>* glyphs,float sx,float sy,float x,fl
  wfui::Transform t;t.s=std::min(sx,sy);t.ox=x*sx;t.oy=(y+3.5f*scale)*sy;
  wfui::Text(*glyphs,0,0,variant==wfui::VariantCount?variantFor(scale):variant,color,text,wfui::Middle,wfui::Left,t);
 }
-void build(wfprops::Form& editor,bool phone,int w,int h,std::vector<PhonepadRect>& out,std::vector<bitmaptext::Quad>* glyphs){
+void build(wfprops::Form& editor,bool phone,int w,int h,std::vector<PhonepadRect>& out,std::vector<bitmaptext::Quad>* glyphs,FormLayers* layers){
  float sx=w/1920.f,sy=h/1080.f;drawnRows().clear();
- auto rect=[&](float x,float y,float width,float height,uint32_t color){out.push_back({x*sx,y*sy,(x+width)*sx,(y+height)*sy,color});};
+ // `back` paints a background, `rect` a mark on it (a slider's knob, a tick). Without layers they are the same.
+ std::vector<PhonepadRect>* marks=layers?&layers->marks:&out;std::vector<PhonepadRect>* backs=layers?&layers->backgrounds:&out;
+ if(layers)glyphs=&layers->words;
+ auto front=[&](bool on){if(!layers)return;marks=on?&layers->front:&layers->marks;backs=on?&layers->front:&layers->backgrounds;glyphs=on?&layers->frontWords:&layers->words;};
+ auto rect=[&](float x,float y,float width,float height,uint32_t color){marks->push_back({x*sx,y*sy,(x+width)*sx,(y+height)*sy,color});};
+ auto back=[&](float x,float y,float width,float height,uint32_t color){backs->push_back({x*sx,y*sy,(x+width)*sx,(y+height)*sy,color});};
  auto text=[&](float x,float y,float scale,const std::string& str,uint32_t color=0xf1f2e4ffu){drawText(glyphs,sx,sy,x,y,scale,str,color);};
  if(editor.artwork&&wfabout::active().present()){
   out.push_back({0,0,float(w),float(h),0x061014ffu});
   return;
  }
- rect(0,0,1920,1080,0x061014ffu);rect(180,110,1560,820,0x142d25ffu);
+ back(0,0,1920,1080,0x061014ffu);back(180,110,1560,820,0x142d25ffu);
  syncText(editor,phone);auto& f=editor;auto* object=f.edit.object();if(!object)return;text(225,150,4,object->title);
  struct ArrowPainter {decltype(rect)& draw;void Rect(float x0,float y0,float x1,float y1,uint32_t c){draw(x0,y0,x1-x0,y1-y0,c);}} painter{rect};
- auto item=[&](bool focused,float x,float y,float width,float height,const std::string& label,bool ghost=false){rect(x,y,width,height,focused?0x497b51ffu:ghost?0x1c302affu:0x233e31ffu);// One-line rows centre their label (mockup 2); taller rows (slider, options) keep it at the top.
+ auto item=[&](bool focused,float x,float y,float width,float height,const std::string& label,bool ghost=false){back(x,y,width,height,focused?0x497b51ffu:ghost?0x1c302affu:0x233e31ffu);// One-line rows centre their label (mockup 2); taller rows (slider, options) keep it at the top.
   const float middle=height<=80?y+height*.5f:y+28.5f;
   if(ghost){const uint32_t c=0x9eb1a7ffu;rect(x+14,middle-3,20,15,c);rect(x+17,middle-12,3,10,c);rect(x+28,middle-12,3,10,c);rect(x+20,middle-15,8,3,c);}
   text(x+(ghost?46:18),middle-3.5f*3,3,label.substr(0,size_t((width-(ghost?28:0))/19)),ghost?0x9eb1a7ffu:0xf1f2e4ffu);};
  if(phone){text(225,350,4,"Edit properties on your connected phone");}
  else {
   size_t sectionStart=f.section>5?f.section-5:0;
-  for(size_t i=sectionStart;i<f.titles.size()&&i<sectionStart+6;++i){const float y=240+(i-sectionStart)*85;item(f.rail&&i==f.section,225,y,330,68,f.titles[i]);
+  for(size_t i=sectionStart;i<f.titles.size()&&i<sectionStart+6;++i){const float y=240+(i-sectionStart)*85;front(f.rail&&i==f.section);item(f.rail&&i==f.section,225,y,330,68,f.titles[i]);front(false);
    // The page whose rows are on the right keeps a mark while the focus is on a row: a lighter card with a bar at its left edge (Will, 2026-12-16).
-   if(!f.rail&&i==f.section&&f.titles.size()>1){rect(225,y,330,68,0x35563fffu);rect(225,y,8,68,0xefce83ffu);}
+   if(!f.rail&&i==f.section&&f.titles.size()>1){back(225,y,330,68,0x35563fffu);rect(225,y,8,68,0xefce83ffu);}
   }
   if(f.section<f.sections.size()){
    const auto& rows=f.sections[f.section];
@@ -112,7 +117,7 @@ void build(wfprops::Form& editor,bool phone,int w,int h,std::vector<PhonepadRect
    for(size_t i=first;i<rows.size();++i){const auto& field=object->fields[rows[i]];float rowHeight=height(i);if(y+rowHeight>765)break;if(field.kind==10){drawnRows().push_back({field.id,"spacer",600,y,1680,y+rowHeight-12,0});y+=rowHeight;continue;}
     float heading=groupHeight(i);if(heading>0){text(605,y+2,2.5f,category(i),0xcbd4baffu);y+=heading;rowHeight-=heading;}
     auto v=f.edit.draft.find(field.id);std::string value=v==f.edit.draft.end()?"":v->second;const std::string raw=value;
-    const auto control=wfprops::presentation(field);const bool focusedRow=!f.rail&&i==f.row;
+    const auto control=wfprops::presentation(field);const bool focusedRow=!f.rail&&i==f.row;front(focusedRow);
     if(field.kind==2)value=choiceText(field,raw);
     if(field.kind==4)value=value=="1"?"On":"Off";
     std::replace(value.begin(),value.end(),'\n',' ');std::replace(value.begin(),value.end(),'\r',' ');
@@ -128,12 +133,12 @@ void build(wfprops::Form& editor,bool phone,int w,int h,std::vector<PhonepadRect
     // The About card is information, not a locked setting: no padlock (Will, 2026-12-12: "a padlock???").
     const bool isCard=control==wfprops::Control::About;
     if(isCard){
-     rect(600,y,1080,rowHeight-12,0x233e31ffu);
+     back(600,y,1080,rowHeight-12,0x233e31ffu);
      if(focusedRow)rect(600,y,6,rowHeight-12,0xffdf96ffu);
     }else item(focusedRow,600,y,1080,rowHeight-12,rowText,field.readonly);
     DrawnRow drawn{field.id,wfprops::controlName(control),600,y,1680,y+rowHeight-12,1};
     const uint32_t ink=field.readonly&&!isCard?0x9eb1a7ffu:0xf1f2e4ffu,boxFill=0x102621ffu,edge=0x5d7d66ffu;
-    auto frame=[&](float x,float yy,float width,float h){rect(x,yy,width,h,edge);rect(x+2,yy+2,width-4,h-4,boxFill);};
+    auto frame=[&](float x,float yy,float width,float h){back(x,yy,width,h,edge);back(x+2,yy+2,width-4,h-4,boxFill);};
     if(underList){}
     else if(control==wfprops::Control::About){
      const auto& card=wfabout::active();
@@ -180,7 +185,7 @@ void build(wfprops::Form& editor,bool phone,int w,int h,std::vector<PhonepadRect
      drawn.lines=int(lines.size());
     }else if(control==wfprops::Control::Segments){
      auto labels=options(field);int selected=std::atoi(raw.c_str())-field.minimum;float x=1660;
-     for(size_t k=labels.size();k-->0;){const float w=textWidth(2.5f,labels[k])+44;x-=w;rect(x,y+14,w,rowHeight-40,int(k)==selected?0xe4efd9ffu:0x19382dffu);
+     for(size_t k=labels.size();k-->0;){const float w=textWidth(2.5f,labels[k])+44;x-=w;(int(k)==selected?marks:backs)->push_back({x*sx,(y+14)*sy,(x+w)*sx,(y+rowHeight-26)*sy,int(k)==selected?0xe4efd9ffu:0x19382dffu});
       text(x+22,y+14+(rowHeight-40)*.5f-3.5f*2.5f,2.5f,labels[k],int(k)==selected?0x132b26ffu:ink);x-=10;}
     }else if(control==wfprops::Control::Switch){
      const bool on=raw=="1";const float tx=1520,ty=y+(rowHeight-12)*.5f-17;
@@ -197,7 +202,7 @@ void build(wfprops::Form& editor,bool phone,int w,int h,std::vector<PhonepadRect
     drawnRows().push_back(drawn);
     if(colour(&field)&&!underList)rect(1570,y+16,70,40,(rgb(v==f.edit.draft.end()?"0":v->second)<<8)|255u);
     if(radio&&!underList){auto labels=options(field);int cols=columns(field);int selected=std::atoi(v==f.edit.draft.end()?"0":v->second.c_str())-field.minimum;int firstOptionRow=std::max(0,selected/cols-2);float cell=1040.f/cols;
-     for(size_t k=size_t(firstOptionRow*cols);k<labels.size()&&k<size_t((firstOptionRow+3)*cols);++k){float x=620+(k%cols)*cell,oy=y+62+(int(k)/cols-firstOptionRow)*48;rect(x,oy-17,cell-12,36,int(k)==selected?0xe4efd9ffu:0x19382dffu);text(x+12,oy-11,2.5f,labels[k].substr(0,size_t((cell-35)/16)),int(k)==selected?0x132b26ffu:0xe4efd9ffu);}
+     for(size_t k=size_t(firstOptionRow*cols);k<labels.size()&&k<size_t((firstOptionRow+3)*cols);++k){float x=620+(k%cols)*cell,oy=y+62+(int(k)/cols-firstOptionRow)*48;if(int(k)==selected)rect(x,oy-17,cell-12,36,0xe4efd9ffu);else back(x,oy-17,cell-12,36,0x19382dffu);text(x+12,oy-11,2.5f,labels[k].substr(0,size_t((cell-35)/16)),int(k)==selected?0x132b26ffu:0xe4efd9ffu);}
     }
     if(field.show==2&&field.kind<=2&&!underList){double scale=field.kind==1&&field.scale?field.scale:1;double low=field.minimum/scale,high=field.maximum/scale;double current=std::strtod(v==f.edit.draft.end()?"0":v->second.c_str(),nullptr);float fraction=high>low?float(std::max(0.0,std::min(1.0,(current-low)/(high-low)))):0;
      const float left=630,width=1000,cy=y+62;rect(left,cy-2,width,4,0x8aab8affu);rect(left,cy-2,width*fraction,4,0xe4efd9ffu);
@@ -209,11 +214,12 @@ void build(wfprops::Form& editor,bool phone,int w,int h,std::vector<PhonepadRect
     }
     y+=rowHeight;
    }
+   front(false);
    // The row counter sits right-aligned above the rows: at 775 it overlapped the help line's
    // Regular 28 on Cast1 (docs/diagnostics/ui-font/cast1/director-counter-overlap.png).
    // An open choice list sits over the rows: up to six options around the highlight, each
    // wrapped to two lines when wider than the list, with its id for a numbered list.
-   if(f.list){const auto* field=f.field();
+   if(f.list){const auto* field=f.field();front(true);
     if(field&&wfprops::choiceList(wfprops::presentation(*field))){
      auto labels=options(*field);const bool numbered=wfprops::presentation(*field)==wfprops::Control::NumberedChoiceList;
      const float lx=1000,lw=660;auto selectedRaw=f.edit.draft.find(field->id);const int selected=std::atoi(selectedRaw==f.edit.draft.end()?"0":selectedRaw->second.c_str())-field->minimum;
@@ -236,10 +242,11 @@ void build(wfprops::Form& editor,bool phone,int w,int h,std::vector<PhonepadRect
       drawnRows().push_back({field->id,numbered?"list-option-numbered":"list-option",lx+12,oy,lx+lw-12,oy+oh,int(wrapped[k].size()),int(index)});
       oy+=oh+8;}
     }
+    front(false);
    }
    if(rows.size()>6){const std::string count=std::to_string(f.row+1)+" / "+std::to_string(rows.size());text(1680-textWidth(2.5f,count),215-3.5f*2.5f,2.5f,count,0xcbd4baffu);}
   }
-  if(f.drawer){const auto* field=f.field();auto& ui=controls(f);
+  if(f.drawer){const auto* field=f.field();auto& ui=controls(f);front(true);
    if(colour(field)){rect(600,205,1080,625,0x102621ffu);text(630,235,3,field->label);
     auto outline=[&](float x,float y,float width,float height,uint32_t color){rect(x-4,y-4,width+8,4,color);rect(x-4,y+height,width+8,4,color);rect(x-4,y,4,height,color);rect(x+width,y,4,height,color);};
     auto swatch=[&](float x,float y,float size,uint32_t packed,bool focus){rect(x,y,size,size,(packed<<8)|255u);if(packed==ui.preview){rect(x+8,y+8,24,24,0x102621ffu);text(x+13,y+13,2,"X");}if(focus)outline(x,y,size,size,0xffffffffu);};
@@ -261,14 +268,15 @@ void build(wfprops::Form& editor,bool phone,int w,int h,std::vector<PhonepadRect
     }else {const char* names[]={"Red","Green","Blue","Hex"};for(int i=0;i<4;++i)item(ui.focus==i,630,300+i*95,530, 70,names[i]+std::string(": ")+(i==3?hex(ui.preview):std::to_string((ui.preview>>((2-i)*8))&255)));item(ui.focus==4,630,700,530,65,"Custom colour");}
     if(ui.nativeOpen){rect(620,270,1030,500,0x102621ffu);text(655,330,3,"Editing with the system keyboard");}
    }else {rect(600,205,1080,300,0x102621ffu);text(630,235,3,field?field->label:"");text(630,330,3,"Editing with the system keyboard");}
-
+   front(false);
   }
  }
  const auto* focused=f.field();
- if(!phone&&!f.drawer&&!f.rail&&focused&&!focused->help.empty()){
-   std::string help=wfprops::presentation(*focused)==wfprops::Control::About?"":focused->help;std::replace(help.begin(),help.end(),'\n',' ');
+ if(!phone&&!f.drawer&&!f.rail&&focused&&!(focused->help.empty()&&focused->lock.empty())){
+   std::string help=wfprops::presentation(*focused)==wfprops::Control::About?"":focused->lock.empty()?focused->help:focused->lock;front(true);std::replace(help.begin(),help.end(),'\n',' ');
    // Wrap at words; reserve two lines above the persistent Apply/Cancel footer.
-   for(int line=0;line<2&&!help.empty();++line){size_t length=std::min(size_t(84),help.size());if(length<help.size()){auto split=help.rfind(' ',length);if(split!=std::string::npos&&split>0)length=split;}text(600,791+line*22,2,help.substr(0,length),0xb6c7baffu);help.erase(0,length);while(!help.empty()&&help[0]==' ')help.erase(0,1);}
+   for(int line=0;line<2&&!help.empty();++line){size_t length=std::min(size_t(84),help.size());if(length<help.size()){auto split=help.rfind(' ',length);if(split!=std::string::npos&&split>0)length=split;}if(layers)rect(590,786+line*22,textWidth(2,help.substr(0,length))+20,line?22:26,0x142d25ffu);text(600,791+line*22,2,help.substr(0,length),0xb6c7baffu);help.erase(0,length);while(!help.empty()&&help[0]==' ')help.erase(0,1);}
+   front(false);
  }
  const auto focusedControl=focused?wfprops::presentation(*focused):wfprops::Control::Structure;
  const auto rule=focused?wfprops::keys(*focused):wfprops::Keys{};

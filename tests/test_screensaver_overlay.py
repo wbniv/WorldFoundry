@@ -13,8 +13,8 @@ DISPLAY = (ROOT / "wfsource/source/gfx/gl/display.cc").read_text()
 
 
 def test_engine_draws_overlay_only_through_the_drawer():
-    line = next(l for l in DISPLAY.splitlines() if "planted::buildUI" in l)
-    assert "levelmenu::Drawer()" in line.split("planted::buildUI")[0]
+    line = next(l for l in DISPLAY.splitlines() if "wfui::DrawSettings" in l)
+    assert "levelmenu::Drawer()" in line.split("wfui::DrawSettings")[0]
 
 
 def test_host_clears_the_drawer_every_frame():

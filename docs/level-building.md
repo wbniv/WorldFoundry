@@ -692,6 +692,22 @@ A settings object is an empty actor of its own `<Name>Settings` type whose field
 
 Plan: [global level settings](plans/2026-11-22-global-level-settings.md).
 
+#### A form that stands in the scene
+
+By default the form is a solid sheet in front, and the level pauses behind it. A level can instead let the form stand among its objects, see-through, while it goes on running. It needs four rows on a sheet named **Form** ([the clock's schema](../wfsource/source/oas/tourbillonsettings.oas)):
+
+| Row | Kind | What it does |
+|---|---|---|
+| Form depth | slider, 0 to 100 | 0 is in front of everything. Above that the form stands inside the actor named below, from its nearest point to its farthest; whatever is nearer covers it |
+| Form opacity | slider, 0 to 100 | How solid the backgrounds are. Words, sliders and the row in use stay solid |
+| Form keeps running | hidden, 0 or 1 | 1: the level is not paused, and each change shows at once. Cancel takes the changes back |
+| Form depth actor | hidden, an actor number | Whose nearest and farthest points those are. The generator fills it in from the export |
+
+- **The level's script sees no buttons while the form is open.** They belong to the form.
+- **The row in use and its help line are always in front.**
+- **A level without the sheet keeps today's form, pixel for pixel.** So does Apple Metal for now, and any frame whose scene is drawn to a separate target (bloom or reduced resolution). The log says so once.
+- **To look at it without pressing anything,** run the engine with `--open-form=Lighting` (any sheet's name, or none for the first). `scripts/tourbillon-lighting-probe.sh` puts it in a test pack.
+
 ### Materials and Cast1 performance
 
 #### Enable per-draw light selection

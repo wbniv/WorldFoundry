@@ -66,6 +66,7 @@ extern "C" {
 #include <renderassets/rendacto.hp>
 #include "level.hp"   // theLevel global (extern Level* theLevel); pulls in Actor/PhysicalAttributes
 #include <game/doom_fire.hp>
+#include <game/ui_font.hp>   // wfui::aimDial
 #include <math/euler.hp>     // Euler — connector orientation
 #include <math/angle.hp>
 
@@ -1439,6 +1440,25 @@ zf_input_state zf_host_sys(zf_ctx* ctx, zf_syscall_id id, const char* /*last_wor
                     valid=valid&&descriptor->kind==3&&position>=0&&size_t(position)<value->size();
                     zf_push(ctx,valid?uint8_t((*value)[position]):0);zf_push(ctx,valid?1:0);
                 }
+            } else if (custom == 109) {
+                // property! ( value actor field -- status ): what the level's own settings form does with a row. Status 1
+                // when the row now holds the value; 0 when there is no such row, it is locked, or the value is not valid.
+                const int field=int(zf_pop(ctx)),actor=int(zf_pop(ctx));const double number=double(zf_pop(ctx));
+                auto* registry=wfprops::activeRegistry();
+                auto* object=registry?registry->object(actor):nullptr;
+                const wfprops::Field* descriptor=object?object->field(field):nullptr;
+                bool valid=descriptor&&std::isfinite(number)&&(descriptor->kind<3||descriptor->kind==4);
+                if(valid) {
+                    char text[32];std::string reason;
+                    if(descriptor->kind==1)snprintf(text,sizeof text,"%.4f",number);
+                    else snprintf(text,sizeof text,"%lld",(long long)std::llround(number));
+                    valid=registry->set(actor,field,text,reason);
+                }
+                zf_push(ctx,valid?1:0);
+            } else if (custom == 110) {
+                // aim-dial ( x y z opacity -- ): the lamp dial on this frame (wfui::AimDial).
+                auto& dial=wfui::aimDial();
+                dial.opacity=float(zf_pop(ctx));dial.z=float(zf_pop(ctx));dial.y=float(zf_pop(ctx));dial.x=float(zf_pop(ctx));
             } else if (custom == 53 || custom == 54) {
                 // deform       (181) ( c0 .. cn-1 n kind actor -- status ): n <= 8 channels on the stack.
                 // deform-block (182) ( block n kind actor -- status ): n consecutive mailboxes from block.
@@ -1702,7 +1722,7 @@ void Init(MailboxesManager& mgr)
 
     // dfrm-pose ( block actor -- status ): a v1 DFRM block, cells 0..32 in.
     // dfrm-pose-curves ( block curves actor -- status ): a v2 block, 40 + 4 x curves cells.
-    r = zf_eval(&g_ctx, ": profile-begin 169 sys ; : profile-end 170 sys ; : fish-deform 171 sys ; : fin-deform 172 sys ; : swim-deform 173 sys ; : jelly-deform 174 sys ; : plant-register 175 sys ; : plant-step 176 sys ; : lion-pose 177 sys ; : property@ 178 sys ; : property-int-bytes@ 179 sys ; : property-text-byte@ 180 sys ; : deform 181 sys ; : deform-block 182 sys ; : lava-pairs 184 sys ; : dfrm-pose >r 33 6 r> deform-block ; : dfrm-pose-curves >r 4 * 40 + 6 r> deform-block ;");
+    r = zf_eval(&g_ctx, ": profile-begin 169 sys ; : profile-end 170 sys ; : fish-deform 171 sys ; : fin-deform 172 sys ; : swim-deform 173 sys ; : jelly-deform 174 sys ; : plant-register 175 sys ; : plant-step 176 sys ; : lion-pose 177 sys ; : property@ 178 sys ; : property-int-bytes@ 179 sys ; : property-text-byte@ 180 sys ; : property! 237 sys ; : aim-dial 238 sys ; : deform 181 sys ; : deform-block 182 sys ; : lava-pairs 184 sys ; : dfrm-pose >r 33 6 r> deform-block ; : dfrm-pose-curves >r 4 * 40 + 6 r> deform-block ;");
     if (r != ZF_OK) fprintf(stderr, "zforth: profiling/fish bridge init failed: %d\n", r);
 
     // FSN filesystem bridge words (custom 3-7 / sys 131-135)

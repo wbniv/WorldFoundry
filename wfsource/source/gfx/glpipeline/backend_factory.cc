@@ -247,6 +247,8 @@ public:
     { Drain(); _backend.DrawGlyphs(q,n,w,h,t,depth,x,y,z); }
     void DrawImage(const bitmaptext::Quad* q,int w,int h,RBTextureHandle t) override
     { Drain(); _backend.DrawImage(q,w,h,t); }
+    bool DrawBackdrop(const bitmaptext::Quad* q,int n,int w,int h,RBTextureHandle t,float depth) override
+    { Drain(); return _backend.DrawBackdrop(q,n,w,h,t,depth); }
     void EndFrame() override
     {
         Drain(); _backend.EndFrame();

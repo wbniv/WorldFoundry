@@ -1065,6 +1065,7 @@ public:
     void BeginLighting(const RBLighting& fx) override
     {
         Flush();
+        _depthElsewhere = false;
         if (_customProgram || _scene.failed || !fx.levels) return;
         if (!fx.debug && !fx.baked && !fx.intensity && !fx.light[3] && !fx.power &&
             !fx.fixtureCount && fx.exposure == 1.f) return;
@@ -1104,6 +1105,7 @@ public:
         _visibleLights.count = -1;
         _scene.begin(fx);
         if (!_scene.active) return;
+        _depthElsewhere = true;     // the scene and its depths go to a target of their own this frame
         _probe = probe;
         _testLights = fx.skipUnreachable && probe == Workload::Disabled;
         _filterFixtures = fx.filterFixtures && probe == Workload::Disabled;
@@ -1381,8 +1383,14 @@ public:
     { DrawTexturedQuads(quads,count,width,height,texture,testDepth,anchorX,anchorY,anchorDepth,false); }
     void DrawImage(const bitmaptext::Quad* quad,int width,int height,RBTextureHandle texture) override
     { DrawTexturedQuads(quad,1,width,height,texture,false,0,0,0,true); }
+    bool DrawBackdrop(const bitmaptext::Quad* quads,int count,int width,int height,RBTextureHandle white,float depth) override
+    {
+        if(_depthElsewhere)return false;
+        DrawTexturedQuads(quads,count,width,height,white,true,0,0,depth,false,true);
+        return true;
+    }
     void DrawTexturedQuads(const bitmaptext::Quad* quads,int count,int width,int height,RBTextureHandle texture,
-                    bool testDepth,float anchorX,float anchorY,float anchorDepth,bool image)
+                    bool testDepth,float anchorX,float anchorY,float anchorDepth,bool image,bool writeDepth=false)
     {
         wflifetime::Scope backendCache(wflifetime::Persistent);
         if(!texture||count<=0||width<=0||height<=0)return;
@@ -1414,7 +1422,7 @@ public:
         glUniform3f(glGetUniformLocation(_glyphProgram,"u_anchor"),anchorX,anchorY,anchorDepth);
         glUniform1i(glGetUniformLocation(_glyphProgram,"u_tex"),0);glBindTexture(GL_TEXTURE_2D,(GLuint)(uintptr_t)texture);
         glUniform1i(glGetUniformLocation(_glyphProgram,"u_image"),image?1:0);
-        glEnable(GL_BLEND);glBlendFunc(GL_SRC_ALPHA,GL_ONE_MINUS_SRC_ALPHA);glDepthMask(GL_FALSE);
+        glEnable(GL_BLEND);glBlendFunc(GL_SRC_ALPHA,GL_ONE_MINUS_SRC_ALPHA);glDepthMask(writeDepth?GL_TRUE:GL_FALSE);
         if(testDepth)glEnable(GL_DEPTH_TEST);else glDisable(GL_DEPTH_TEST);
         glDisable(GL_CULL_FACE);glDisable(GL_SCISSOR_TEST);
         // Borrow only one batch from the existing frame scratch arena. Uploads
@@ -2198,6 +2206,7 @@ private:
         return program;
     }
     bool _styleActive = false;
+    bool _depthElsewhere = false;
     RBStyleShading _style = {};
     ProgramUniforms _uniforms, _opaqueUniforms, _opaqueTexUniforms, _noPaletteUniforms;
     GLuint _opaqueProg = 0;

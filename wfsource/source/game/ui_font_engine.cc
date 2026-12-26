@@ -10,6 +10,8 @@
 //==============================================================================
 #include "ui_font.hp"
 #include "runtime_property_touch.h"
+#include "plant_ui.h"
+#include "level_menu.h"
 
 #include <gfx/renderer_backend.hp>
 #include <hal/asset_accessor.hp>
@@ -17,6 +19,7 @@
 #include "../../../engine/runtime_property_host.hpp"
 
 #include <algorithm>
+#include <cmath>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -125,12 +128,11 @@ void LoadOrDie(bool levelOverride)
     std::fprintf(stderr, "UI_FONT %dx%d atlas, %zu bytes\n", Catalog().Width(), Catalog().Height(), gBytes.size());
 }
 
-void Draw(const bitmaptext::Quad* quads, int count, int width, int height)
+namespace
 {
-    if (count <= 0 || width <= 0 || height <= 0) return;
+RBTextureHandle Atlas(RendererBackend& rb)
+{
     if (!Loaded()) Unavailable("text drawn before PIGSMain loaded the font");
-    RendererBackend& rb = RendererBackendGet();
-    if (!rb.BitmapTextSupported()) return;     // the headless backend draws nothing at all
     if (!gTexture || gGeneration != rb.TextureGeneration())
     {
         // A new GL context (Android context loss) already freed the old name.
@@ -138,7 +140,17 @@ void Draw(const bitmaptext::Quad* quads, int count, int width, int height)
         gTexture = rb.CreateTexture(Catalog().Width(), Catalog().Height(), RB_TEX_COVERAGE8, Catalog().Pixels());
         if (!gTexture) Unavailable("the atlas texture could not be created");
     }
-    rb.DrawGlyphs(quads, count, width, height, gTexture, false);
+    return gTexture;
+}
+}
+
+void Draw(const bitmaptext::Quad* quads, int count, int width, int height)
+{
+    if (count <= 0 || width <= 0 || height <= 0) return;
+    RendererBackend& rb = RendererBackendGet();
+    if (!Loaded()) Unavailable("text drawn before PIGSMain loaded the font");
+    if (!rb.BitmapTextSupported()) return;     // the headless backend draws nothing at all
+    rb.DrawGlyphs(quads, count, width, height, Atlas(rb), false);
 }
 
 void DrawAboutArtwork(int width, int height)
@@ -173,5 +185,148 @@ void DrawAboutArtwork(int width, int height)
         const PhonepadRect backdrop{close.x0, close.y0, close.x1, close.y1, 0x233e31ffu};
         rb.DrawOverlay(&backdrop, 1, width, height);
     }
+}
+
+namespace
+{
+// Coverage textures belong to a GL context; `made` is false after a loss, when the old name is already gone.
+struct Coverage
+{
+    RBTextureHandle texture = nullptr;
+    unsigned generation = 0;
+    int size = 0;
+    bool current(RendererBackend& rb, int wanted) const { return texture && generation == rb.TextureGeneration() && size == wanted; }
+    void make(RendererBackend& rb, int width, int height, int key, const uint8_t* pixels)
+    {
+        if (texture && generation == rb.TextureGeneration()) rb.DestroyTexture(texture);
+        texture = rb.CreateTexture(width, height, RB_TEX_COVERAGE8, pixels);
+        generation = rb.TextureGeneration();
+        size = key;
+        if (!texture) Unavailable("a coverage texture could not be created");
+    }
+};
+
+RBTextureHandle White(RendererBackend& rb)
+{
+    static Coverage white;
+    const uint8_t texel = 255;
+    if (!white.current(rb, 1)) white.make(rb, 1, 1, 1, &texel);
+    return white.texture;
+}
+
+std::vector<bitmaptext::Quad> Quads(const std::vector<PhonepadRect>& rects)
+{
+    std::vector<bitmaptext::Quad> quads;
+    quads.reserve(rects.size());
+    for (const auto& r : rects) quads.push_back({r.x0, r.y0, r.x1, r.y1, 0, 0, 1, 1, 0, r.rgba});
+    return quads;
+}
+
+// Four steps of a 16-bit depth buffer, the coarsest the engine asks for: enough for a mark to win over its background.
+constexpr float kLayer = 4 * 2 / 65535.f;
+
+// The form's own depth, -1 near .. 1 far, with room for its marks in front of it.
+bool FormDepth(const wfprops::FormPlace& place, float& depth)
+{
+    const float nearest = -1 + 2 * kLayer;
+    depth = nearest;
+    if (place.depth <= 0) return true;
+    wfpick::Camera camera;
+    float distance = 0;
+    if (!RendererBackendGet().CameraMatrices(camera.view, camera.proj)) return false;
+    if (!wfprops::host().placeDistance(place, camera, distance)) return false;
+    const float eye[4] = {0, 0, -distance, 1};
+    float clip[4];
+    wfpick::transform(camera.proj, eye, clip);
+    if (clip[3] > 0) depth = std::min(1 - kLayer, std::max(nearest, clip[2] / clip[3]));
+    return true;
+}
+
+bool DrawStandingForm(const wfprops::FormPlace& place, int width, int height)
+{
+    RendererBackend& rb = RendererBackendGet();
+    float depth = 0;
+    if (!FormDepth(place, depth)) return false;
+    std::vector<PhonepadRect> under;
+    std::vector<bitmaptext::Quad> underText;
+    propertyui::FormLayers form;
+    propertyui::buildHost(width, height, under, &underText, &form);
+    const RBTextureHandle white = White(rb);
+    // Nearest the viewer first: each point keeps the first background that reaches it, and the ones under it draw nothing.
+    auto backgrounds = Quads(form.backgrounds);
+    std::reverse(backgrounds.begin(), backgrounds.end());
+    const unsigned alpha = unsigned(std::lround(255 * std::min(1.f, std::max(0.f, place.opacity))));
+    for (auto& quad : backgrounds) quad.rgba = (quad.rgba & 0xffffff00u) | alpha;
+    if (!rb.DrawBackdrop(backgrounds.data(), int(backgrounds.size()), width, height, white, depth)) return false;
+    const auto marks = Quads(form.marks), front = Quads(form.front);
+    rb.DrawGlyphs(marks.data(), int(marks.size()), width, height, white, true, 0, 0, depth - kLayer);
+    if (!form.words.empty())
+    {
+        rb.DrawGlyphs(form.words.data(), int(form.words.size()), width, height, Atlas(rb), true, 0, 0, depth - kLayer);
+    }
+    rb.DrawGlyphs(front.data(), int(front.size()), width, height, white, false);
+    Draw(form.frontWords, width, height);
+    return true;
+}
+}
+
+void DrawSettings(int width, int height)
+{
+    auto& host = wfprops::host();
+    host.checkOwner();
+    const auto place = host.place();
+    if (host.modal && !host.picker && !host.form.artwork && !place.solid() && RendererBackendGet().BitmapTextSupported())
+    {
+        if (DrawStandingForm(place, width, height)) return;
+        static bool told = false;
+        if (!told) std::fprintf(stderr, "Settings form: no scene depths to stand among here, drawn solid in front\n");
+        told = true;
+    }
+    std::vector<PhonepadRect> rects;
+    std::vector<bitmaptext::Quad> glyphs;
+    planted::buildUI(width, height, rects, &glyphs);
+    levelmenu::Drawer()(rects.data(), int(rects.size()), width, height);
+    DrawAboutArtwork(width, height);
+    Draw(glyphs, width, height);
+}
+
+AimDial& aimDial() { static AimDial dial; return dial; }
+
+void DrawAimDial(int width, int height)
+{
+    const AimDial dial = aimDial();
+    aimDial() = {};
+    RendererBackend& rb = RendererBackendGet();
+    if (dial.opacity <= 0 || width <= 0 || height <= 0 || !rb.BitmapTextSupported()) return;
+    // Three pictures side by side at the size they are shown: a disc, its ring with cross hairs, and the dot.
+    const int size = std::max(24, height / 9);
+    const float radius = size * .5f - 1, dot = size * .07f;
+    static Coverage shapes;
+    if (!shapes.current(rb, size))
+    {
+        std::vector<uint8_t> pixels(size_t(size) * 3 * size);
+        for (int y = 0; y < size; ++y)
+            for (int x = 0; x < size; ++x)
+            {
+                const float dx = x + .5f - size * .5f, dy = y + .5f - size * .5f, r = std::sqrt(dx * dx + dy * dy);
+                const auto cover = [](float inside) { return std::min(1.f, std::max(0.f, inside + .5f)); };
+                const float line = std::max(1.f, size / 60.f);
+                const float ring = cover(radius - r) * cover(r - (radius - 2 * line));
+                const float hairs = r < radius ? .3f * std::max(cover(line * .5f - std::fabs(dx)), cover(line * .5f - std::fabs(dy))) : 0;
+                const float shape[3] = {cover(radius - r), std::max(ring, hairs), cover(dot - r)};
+                for (int i = 0; i < 3; ++i) pixels[size_t(y) * size * 3 + i * size + x] = uint8_t(std::lround(255 * shape[i]));
+            }
+        shapes.make(rb, size * 3, size, size, pixels.data());
+    }
+    const float left = std::round(width * .04f), top = std::round(height * .06f), reach = radius * .84f;
+    const auto alpha = [&](float a) { return unsigned(std::lround(255 * a * std::min(1.f, dial.opacity))); };
+    const auto quad = [&](int shape, float dx, float dy, uint32_t rgb, float a) {
+        const float x = left + std::round(dx), y = top + std::round(dy);
+        return bitmaptext::Quad{x, y, x + size, y + size, shape / 3.f, 0, (shape + 1) / 3.f, 1, 0, rgb << 8 | alpha(a)};
+    };
+    const bitmaptext::Quad quads[] = {
+        quad(0, 0, 0, 0x000000, .6f), quad(1, 0, 0, 0xefce83, 1),
+        quad(2, reach * dial.x, -reach * dial.z, dial.y > 0 ? 0x7c6a45 : 0xefce83, 1)};   // dim: the lamp is behind
+    rb.DrawGlyphs(quads, 3, width, height, shapes.texture, false);
 }
 }

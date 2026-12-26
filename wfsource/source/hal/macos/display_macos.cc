@@ -242,12 +242,7 @@ Display::RenderEnd()
     {
         int w = 0, h = 0;
         GetSurfaceSize(w, h);
-        std::vector<PhonepadRect> rects;
-        std::vector<bitmaptext::Quad> glyphs;
-        planted::buildUI(w, h, rects, &glyphs);
-        levelmenu::Drawer()(rects.data(), int(rects.size()), w, h);
-        wfui::DrawAboutArtwork(w, h);
-        wfui::Draw(glyphs, w, h);
+        wfui::DrawSettings(w, h);
     }
     // Flush the batch into the live encoder FIRST, then close the frame —
     // EndFrame() is what issues the draw call, so committing before it would

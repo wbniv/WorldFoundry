@@ -19,6 +19,7 @@ from wf_blender.export_level import _seed_defaults
 from clock_mesh import Mesh
 from sky_dome import _dome
 import joints
+import lighting
 import metal
 import model
 import sky
@@ -201,17 +202,7 @@ actor('Camera','camera',pos=(0,-11,6),fields={'Watercolor':'True','Mobility':'Ca
 actor('LookAt','target',pos=(0,0,3.3))
 actor('cs_wide','camshot',pos=(0,-11,6),fields={'Follow':'LookAt','Target':'LookAt','Track Object':'LookAt','Rotation':'Fixed','Position X':'Absolute','Position Y':'Absolute','Position Z':'Absolute','Hither':1.,'Yon':200.,'FOV':50.,'Pan Time In Seconds':0.})
 actor('Ambient','light',fields={'lightType':'Ambient','lightRed':1.,'lightGreen':1.,'lightBlue':1.})
-sun=actor('Sun','light',fields={'lightType':'Directional','lightRed':1.,'lightGreen':.9,'lightBlue':.75})
-# Test builds only, never committed: the shipped sun is level and from the left, and Day leaves no room for a highlight.
-# TOURBILLON_TEST_LIGHT=aimed puts the sun 40 degrees left and 45 up with ambient at .3; two adds a red one on the right.
-test_light=os.environ.get('TOURBILLON_TEST_LIGHT','')
-assert test_light in ('','aimed','two'),test_light
-ambient=''
-if test_light:
-    sun.rotation_euler=(0,math.radians(45),math.radians(50));ambient='.3 * '
-if test_light=='two':
-    lamp=actor('TestLamp','light',fields={'lightType':'Directional','lightRed':.9,'lightGreen':.15,'lightBlue':.1})
-    lamp.rotation_euler=(0,math.radians(30),math.radians(130))
+actor('Sun','light',fields={'lightType':'Directional','lightRed':1.,'lightGreen':.9,'lightBlue':.75})
 actor('Background','matte',fields={'Matte Type':'Color','Background Color':0x21180f})
 # TOURBILLON_SETTINGS='Rings=Brushed,Metal=Runtime light' bakes other defaults, for measuring; do not commit that build.
 baked=dict(pair.split('=') for pair in os.environ.get('TOURBILLON_SETTINGS','').split(',') if pair)
@@ -322,8 +313,14 @@ for group, name in enumerate(sky.GROUP_NAMES):
 matte('ShootingStar', polygons('ShootingStar', sky.streak()), sky_material('ShootingStar', (1.0, .97, .90)),
       sky.R_SHOOT, sky.CELLS['shoot'])
 
+# The other two lamps of the Lighting sheet's scenes (lighting.py), black until one lights them. After the sky, for the same reason.
+for name in lighting.LAMPS[1:]:
+    actor(name,'light',fields={'lightType':'Directional','lightRed':0.,'lightGreen':0.,'lightBlue':0.})
+
 bpy.context.view_layer.update();objects=[o for o in bpy.context.scene.objects if o.get('wf_schema_path')]
 idx={o.name:i+1 for i,o in enumerate(objects)}
+# The clock goes on behind its open form, which stands among the rings (tourbillonsettings.oas, Form).
+settings['wf_Form keeps running']=1;settings['wf_Form depth actor']=idx['OuterCage']
 catalog=json.loads(subprocess.check_output([str(ROOT/'wftools/wf_attr_edit/target/release/catalog'),str(OAS/'tourbillonsettings.oad')],text=True))
 fields={f['key']:f for f in catalog['fields']};drift=fields['Camera drift']['index'];tod=fields['Time of day']['index']
 lines=[r'\ Triple-axis tourbillon: cage periods are 60 120 and 180 seconds.',
@@ -336,14 +333,7 @@ lines=[r'\ Triple-axis tourbillon: cage periods are 60 120 and 180 seconds.',
        ': tb-vday tb-tod dup 0 = if drop tb-vsod 19800 - 3600 / tb-clamp 1 tb-vsod 63000 - 3600 / tb-clamp - * else dup 2 = if drop 1 else 4 = if 0 else .5 then then then ;',
        ': tb-vwarm tb-vday dup 1 swap - * 4 * ;',
        ': tb-lamps tb-tod 0 = if INDEXOF_WALL_HOUR read-mailbox dup 6 < swap 18 >= | else tb-tod 4 = then ;',
-       ': tb-visual-lights',
-       f' tb-vday .90 * .10 + tb-vwarm .22 * + 3048 {idx["Sun"]} write-actor-mailbox',
-       f' tb-vday .76 * .14 + tb-vwarm .06 * + 3049 {idx["Sun"]} write-actor-mailbox',
-       f' tb-vday .50 * .25 + tb-vwarm .10 * - 3050 {idx["Sun"]} write-actor-mailbox',
-       f' tb-vday .72 * .28 + tb-vwarm .08 * + {ambient}3048 {idx["Ambient"]} write-actor-mailbox',
-       f' tb-vday .67 * .33 + tb-vwarm .03 * - {ambient}3049 {idx["Ambient"]} write-actor-mailbox',
-       f' tb-vday .55 * .45 + tb-vwarm .08 * - {ambient}3050 {idx["Ambient"]} write-actor-mailbox',
-       ' ;']
+       *lighting.words(idx,idx['TourbillonSettings'],fields)]
 def spline_words(component):
     def polynomial(segment):
         a,b,c,d=model.spline_coefficients(segment,component)

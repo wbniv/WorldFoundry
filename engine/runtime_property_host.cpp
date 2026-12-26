@@ -2,17 +2,46 @@
 #include "runtime_property_host.hpp"
 #include <algorithm>
 #include <cmath>
+#include <cstdlib>
 namespace wfprops {
 Host& host(){static Host value;return value;}
-void Host::bind(Registry* registry){if(registry_==registry)return;close();registry_=registry;}
+void Host::bind(Registry* registry){if(registry_==registry)return;form.edit.cancel();close();live_=false;registry_=registry;}
 bool Host::available() const {return registry_&&!registry_->editableObjects().empty();}
 void Host::consumer(const std::string& schema,Consumer consumer){wflifetime::Scope hostOwner(wflifetime::Persistent);consumers_[schema]=std::move(consumer);}
-void Host::close(){form.edit.cancel();form.action={};modal=picker=false;owners.clear();selected=0;resetPick();previous_=pickerPrevious_=0;hold_=0;swallow_=true;}
+OpenAtStart& openAtStart(){static OpenAtStart request;return request;}
+namespace {
+// A whole-number field of a level's Form sheet, from the open draft; `otherwise` when the level has no such row.
+int formNumber(const Edit& edit,const char* key,int otherwise){
+    const auto* object=edit.object();if(!object)return otherwise;
+    for(const auto& field:object->fields)if(field.stored()&&field.group=="Form"&&field.key==key){
+        auto value=edit.draft.find(field.id);if(value!=edit.draft.end())return std::atoi(value->second.c_str());}
+    return otherwise;
+}
+}
+FormPlace Host::place() const {
+    FormPlace p;if(!modal||picker)return p;
+    p.depth=.01f*formNumber(form.edit,"Form depth",0);p.opacity=.01f*formNumber(form.edit,"Form opacity",100);
+    p.actor=uint32_t(formNumber(form.edit,"Form depth actor",0));return p;
+}
+bool Host::placeDistance(const FormPlace& p,const wfpick::Camera& camera,float& distance) const {
+    wfpick::Candidate at;if(!world.locate||!world.locate(p.actor,at)||!at.bounded)return false;
+    float low=0,high=0;
+    for(int i=0;i<8;++i){
+        const float corner[4]={(i&1)?at.hi.x:at.lo.x,(i&2)?at.hi.y:at.lo.y,(i&4)?at.hi.z:at.lo.z,1};float eye[4];
+        wfpick::transform(camera.view,corner,eye);
+        if(!i||-eye[2]<low)low=-eye[2];
+        if(!i||-eye[2]>high)high=-eye[2];
+    }
+    distance=low+(high-low)*p.depth;return std::isfinite(distance);
+}
+void Host::close(){
+    if(live_&&form.edit.open)form.edit.revert();   // closed without Apply: what the level was shown goes back
+    form.edit.cancel();form.action={};modal=picker=false;owners.clear();selected=0;resetPick();previous_=pickerPrevious_=0;hold_=0;swallow_=true;}
 void Host::resetPick(){pick=PickMode::Off;pickCandidates.clear();pickTargets.clear();highlight=-1;highlightActor_=0;group.clear();groupSelected=0;}
 void Host::suspend(){close();}
 bool Host::open(uint32_t openingButtons){
     if(!available())return false;
-    close();
+    close();live_=false;
     for(auto actor:registry_->editableObjects()){const auto* o=registry_->object(actor);owners.push_back({actor,o->generation,o->title});}
     if(owners.size()==1)return openOwner(owners[0].actor,openingButtons);
     modal=picker=true;pickerSession_=nextSession();pickerPrevious_=openingButtons;return true;
@@ -27,7 +56,7 @@ bool Host::openOwner(uint32_t actor,uint32_t openingButtons){
     auto consumer=object->oadBacked?consumers_.end():consumers_.find(name);
     if(consumer!=consumers_.end()&&consumer->second.beforeOpen)consumer->second.beforeOpen();
     if(!form.begin(*registry_,actor,openingButtons))return false;
-    picker=false;resetPick();modal=true;previous_=openingButtons;hold_=0;
+    picker=false;resetPick();modal=true;live_=formNumber(form.edit,"Form keeps running",0)!=0;previous_=openingButtons;hold_=0;
     form.action=[this](const std::string& action){if(action=="cancel")close();else apply(action);};
     return true;
 }

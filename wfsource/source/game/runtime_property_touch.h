@@ -14,5 +14,5 @@ TouchRect touchArtworkCloseRect(int width,int height);
 // Returns true when the event belongs to the settings UI or its entry button.
 bool touchEvent(TouchPhase phase,int pointer,float x,float y,int width,int height);
 // Returns false only for Pick in 3D, whose scene overlay remains the existing renderer.
-bool buildTouchHost(int width,int height,std::vector<PhonepadRect>& rects,std::vector<bitmaptext::Quad>* glyphs);
+bool buildTouchHost(int width,int height,std::vector<PhonepadRect>& rects,std::vector<bitmaptext::Quad>* glyphs,struct FormLayers* layers=nullptr);
 }

@@ -18,6 +18,15 @@ struct PickWorld {
     std::function<bool(wfpick::Camera&)> camera;
     std::function<bool(uint32_t actor,wfpick::Candidate&)> locate;
 };
+// Where an open form stands (docs/plans/2026-12-25-tourbillon-runtime-lighting.md, "The form: depth and opacity"), from
+// the owner's Form sheet. depth 0 is in front of everything and 1 is behind `actor`; opacity is the backgrounds' own.
+struct FormPlace {
+    float depth=0,opacity=1;uint32_t actor=0;
+    bool solid() const {return depth<=0&&opacity>=1;}
+};
+// A test's request to open the level's form without a button (--open-form[=Sheet]); the game loop consumes it.
+struct OpenAtStart { bool wanted=false; std::string sheet; };
+OpenAtStart& openAtStart();
 // One modal/session owner for all level catalogs and selector previews.
 class Host {
 public:
@@ -54,6 +63,14 @@ public:
     // Returns a short OK tap; gameplay consumers may retain their tap action.
     bool gesture(uint32_t buttons,float dt);
     bool waitingForRelease() const {return swallow_;}
+    // A level whose settings ask to keep running (Form keeps running) is not paused by its form, and sees each change
+    // at once. The buttons belong to the form all the same, until the press that closed it is over.
+    bool live() const {return live_;}
+    bool ownsInput() const {return modal||swallow_;}
+    bool pausesLevel() const {return ownsInput()&&!live_;}
+    FormPlace place() const;
+    // The view-space distance `place` stands at. False when nothing says where that is.
+    bool placeDistance(const FormPlace& place,const wfpick::Camera& camera,float& distance) const;
     void suspend();
     void consumer(const std::string& schema,Consumer consumer);
     void command(const std::string& text);
@@ -65,7 +82,7 @@ private:
     uint64_t pickerSession_=0;
     uint32_t previous_=0,pickerPrevious_=0,highlightActor_=0;
     float hold_=0;
-    bool swallow_=false;
+    bool swallow_=false,live_=false;
 };
 Host& host();
 }

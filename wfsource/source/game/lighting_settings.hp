@@ -1,0 +1,19 @@
+#pragma once
+// A level's Lighting sheet (docs/howto/lighting.md, "Lamps under the viewer's control"). The level's director turns the
+// rows into lights; the engine's one rule is which of them count for now. Found by group and key, like the Metal sheet.
+#include <cstdlib>
+
+namespace wflighting {
+// While the time aims the lamp (Movement: Minute hand, Follow the day), Turn and Raise have nothing to do.
+constexpr int firstTimed = 3;
+template <class Object> void refreshLocks(Object& object)
+{
+    bool timed = false;
+    for (const auto& field : object.fields)
+        if (field.stored() && field.group == "Lighting" && field.key == "Movement")
+            if (const auto* value = object.get(field.id)) timed = std::atoi(value->c_str()) >= firstTimed;
+    for (auto& field : object.fields)
+        if (field.stored() && field.group == "Lighting" && (field.key == "Turn" || field.key == "Raise"))
+            field.setLock(timed ? "The time aims the lamp now. Set Movement to Still to place it yourself" : "");
+}
+}

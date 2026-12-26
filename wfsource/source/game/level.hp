@@ -188,6 +188,8 @@ class Level
 	// Position mailboxes request teleport handling after the complete script.
 	void NotifyPositionWrite(const PhysicalObject& object);
     void RefreshHardwareInput();
+    // The level runs behind its open settings form: its scripts see no buttons, which belong to the form.
+    void MaskInput(bool masked) { _inputMasked = masked; }
 	void RenderScene();
     void RenderBitmapText(int width,int height);
 	inline bool done() const;                          // returns false when level ends
@@ -353,6 +355,7 @@ private:
 	};
    LevelRoomCallbacks* _roomCallbacks;
    wfprops::Registry _runtimeProperties;
+   bool _inputMasked = false;
    bool _renderCurrentRoomOnly = false;
    AssetCallbackRoom* _assetCallbackRoom;
 #if SW_DBSTREAM

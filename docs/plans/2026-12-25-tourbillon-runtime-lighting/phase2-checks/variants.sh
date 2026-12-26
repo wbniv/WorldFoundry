@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Works on commit 1640749fb. Phase 3 replaced the test lights by the Lighting row: TOURBILLON_SETTINGS='Lighting=One lamp'.
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 out=build-docker/variants; mkdir -p $out
