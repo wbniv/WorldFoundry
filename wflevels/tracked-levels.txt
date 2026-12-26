@@ -5,8 +5,6 @@
 # A level leaves this list, and Git, once its build is fixed.
 
 # build.py hashes engine/wf_game for its receipt; the Blender image has no engine
-wflevels/balcony_window.iff  # build.py needs engine/wf_game for its receipt (FileNotFoundError in the Blender image)
-wflevels/balcony_window-standalone.iff  # build.py needs engine/wf_game for its receipt (FileNotFoundError in the Blender image)
 wflevels/baseline.iff  # build.py needs engine/wf_game for its receipt (FileNotFoundError in the Blender image)
 wflevels/baseline-standalone.iff  # build.py needs engine/wf_game for its receipt (FileNotFoundError in the Blender image)
 

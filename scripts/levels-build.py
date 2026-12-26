@@ -109,6 +109,10 @@ def node_inputs(root: Path, prod: dict) -> list[Path]:
         if rel.endswith(".lev") and not keep_lev and Path(rel).stem in prod["levels"]:
             continue      # the .lev this producer generates
         files.add(rel)
+    if "balcony_window" in prod["levels"]:
+        # build_window.py exports the script and field table along with the scene.
+        files.difference_update("wflevels/balcony_window/" + name for name in
+                                ("actor-map.json", "scripts/window.fth", "settings-fields.json"))
     files -= set(prod["outputs"])
     return [Path(f) for f in sorted(files)] + [Path(t) for t in TOOL_INPUTS]
 
@@ -141,8 +145,10 @@ def run_node(root: Path, prod: dict, logf: Path) -> tuple[str, str]:
         with Redirect(logf):
             print(f"{time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())} {prod['name']}: {' '.join(command)}",
                   flush=True)
+            assets = (Path("wflevels/balcony_window/balcony_window.lev")
+                      if "balcony_window" in prod["levels"] else None)
             ran = build_node.run(state.relative_to(root), node_inputs(root, prod),
-                                 [Path(o) for o in prod["outputs"]], command, ENVIRONMENT)
+                                 [Path(o) for o in prod["outputs"]], command, ENVIRONMENT, artifact_level=assets)
     except (subprocess.CalledProcessError, RuntimeError, ValueError, OSError) as e:
         return "failed", f"{type(e).__name__}: {e}"[:300]
     return ("built" if ran else "up to date"), ""

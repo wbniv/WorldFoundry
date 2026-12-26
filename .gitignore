@@ -157,3 +157,6 @@ wflevels/*/Perm.miptex*.tga
 # tracked: some folders hold hand-made ones, and tests read a few (ar_body, discus, blob, liquid, cube) until they get them
 # from a build. Add a new piece you want committed with git add -f.
 wflevels/*/*.iff
+
+# Rebuilt by task levels-build -- --only balcony_window
+/wflevels/balcony_window.iff

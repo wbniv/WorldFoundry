@@ -33,6 +33,7 @@ def build():
  run('bash',ROOT/'wftools/wf_blender/build_level_binary.sh','balcony_window')
  out=HERE/'build';out.mkdir(exist_ok=True)
  run(ROOT/'wftools/cdpack-rs/target/release/cdpack',ROOT/'wfsource/source/game/shell.fth',ROOT/'wflevels/balcony_window-standalone.iff','-o',out/'cd.iff')
- receipt={str(p.relative_to(ROOT)):digest(p) for p in [HERE/'window-spec.json',HERE/'balcony_window.blend',HERE/'balcony_window.lev',ROOT/'wflevels/balcony_window-standalone.iff',ROOT/'engine/wf_game']}
+ receipt={str(p.relative_to(ROOT)):digest(p) for p in [HERE/'window-spec.json',HERE/'balcony_window.blend',HERE/'balcony_window.lev',ROOT/'wflevels/balcony_window-standalone.iff']}
+ if (ROOT/'engine/wf_game').is_file():receipt['engine/wf_game']=digest(ROOT/'engine/wf_game')
  (out/'receipt.json').write_text(json.dumps(receipt,indent=2)+'\n')
 if __name__=='__main__':build()
