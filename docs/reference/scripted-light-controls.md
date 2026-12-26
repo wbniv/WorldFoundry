@@ -18,11 +18,16 @@ Neither requires allocating user mailboxes. See [mailbox scope rules](../level-b
 | Point | `POINT_POWER_SCALE` | 3057 | Multiplier from 0 to 16, initially 1 unless authored otherwise. Effective power equals base × scale. |
 | Point | `POINT_RANGE` | 3055 | Cutoff from 0.01 to 1024 world units. |
 | Point | `POINT_SHADOW` | 3056 | Boolean, initially on. Requires a primary source with a blocker. Turning it off leaves the primary slot reserved. |
+| Lamp | `POINT_POWER`, `POINT_POWER_SCALE` | 3052, 3057 | As for a Point, but the power goes to 1,000,000, for a lamp far away. |
+| Lamp | `POINT_RANGE` | 3055 | Its reach, 0 to 1024. 0 makes it a sun. |
+| Lamp | `POINT_SHADOW` | 3056 | Whether the room's Blockers stop its light. |
+| Lamp | `LAMP_CONE` | 3059 | Degrees across its beam, 0 to 180. 0 shines all round. |
+| Lamp | `LAMP_LENGTH` | 3060 | Length of a strip along its own Y, 0 to 1024. 0 is a point. |
 | Mesh | `EMISSION_SCALE` | 3053 | Multiplier from 0 to 16, normally 1. Affects this actor’s emitting material slots. |
 | Mesh | `RECEIVE_LOCAL_LIGHT` | 3054 | Boolean, normally on. Controls local spill and the primary water reflection on this instance. |
 | Scene | `SCENE_EMISSION` | 1939 | Global multiplier from 0 to 16, initially 1. Combines with the **Emission** percentage and actor scale. Point power is independent. |
 
-For position use `X_POS`, `Y_POS` and `Z_POS` (3009–3011) on an unattached Point. For a parented Point, move the parent. Its transform carries the exported offset. Directional lights use the actor’s `ROTATION_A`, `ROTATION_B` and `ROTATION_C` (3012–3014), measured in revolutions. Ambient has no orientation.
+A Lamp is a light with a place ([how to use one](../howto/lighting.md#lamps-in-a-place)). For position use `X_POS`, `Y_POS` and `Z_POS` (3009–3011) on an unattached Point. For a parented Point, move the parent. Its transform carries the exported offset. Directional lights use the actor’s `ROTATION_A`, `ROTATION_B` and `ROTATION_C` (3012–3014), measured in revolutions. Ambient has no orientation.
 
 ## Two points with the same mailbox ID
 

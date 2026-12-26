@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-26](https://github.com/wbniv/WorldFoundry/commit/751d54880) | Review the first half of Phase 3, and start the engine's new lamps on the desktop |
 | [2026-12-26](https://github.com/wbniv/WorldFoundry/commit/f2af09953) | Record the lighting study's Phase 3, first half: lamps and the open form hold 30 fps on cast1 |
 | [2026-12-26](https://github.com/wbniv/WorldFoundry/commit/55f60ebbc) | Draw the standing form's backgrounds with a plain shader, so the open form holds 30 fps on cast1 |
 | [2026-12-26](https://github.com/wbniv/WorldFoundry/commit/7f1ce2655) | Give the tourbillon's viewer its lamps, and let its settings form stand among the rings |
@@ -15,6 +16,11 @@
 | [2026-12-25](https://github.com/wbniv/WorldFoundry/commit/c0b573b86) | Plan the tourbillon runtime lighting study |
 
 <!--history-meta v1
+751d54880	author	Will Norris
+751d54880	added	15
+751d54880	deleted	1
+751d54880	files	1
+751d54880	body	Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqMvEdss8qsJZt9F1Uc
 f2af09953	author	Will Norris
 f2af09953	added	122
 f2af09953	deleted	12

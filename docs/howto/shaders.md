@@ -444,6 +444,8 @@ With every row at its default the material resolves to `STND` before it is drawn
 - **Aim the sun.** A light with no rotation shines level along +X and rarely reaches a camera in front. The clock's [Lighting sheet](lighting.md#lamps-under-the-viewers-control) does both: choose anything but As now.
 - **Small parts:** *Steady small parts* widens a highlight as texels crowd under a pixel, which stops it flickering.
 
+A [Lamp in a place](lighting.md#lamps-in-a-place) moves its highlight across the metal, and a strip draws it out into a long streak.
+
 GL, GLES and WebGL share the program. Apple Metal reports `METL unavailable for this backend, using STND` once and draws the ordinary surface. So do the passes that do not know `METL`: scene lighting, mirrors, mattes and faded materials.
 
 ## Planar reflections

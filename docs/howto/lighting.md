@@ -15,6 +15,8 @@ These are desktop GL captures of **Under the Beech**. Frame counters in this gui
 | Readable shaded faces | Ambient Light actor | Inspect the side turned away from the sun. |
 | Sunlight with a direction | Directional Light actor | Rotate it and check the face normals. |
 | Warm patch on a nearby wall | Blender Point with Light OAD | Move it sideways and watch the patch follow. |
+| A lamp that stands somewhere, on any material, even in a dark room | [Light actor of type Lamp](#lamps-in-a-place) | Set the ambient light to zero. The lamp still shows. |
+| Shadows from turning rings, discs, balls and rods | [Light actors of type Blocker](#lamps-in-a-place) | Switch the lamp's shadows off and on. |
 | A luminous wick inside a dark cage | Wick material slot, `EMIS` and `ESTR` | Inspect the emission view. Keep the bars opaque. |
 | Soft fringe around a visible wick | Shared bloom settings | Inspect filtered bloom with **Scene bloom** off. |
 | Fixed indirect light under an arch | Baked irradiance, `LMAP` and UV2 | Compare the same view with **Baked light** off and on. |
@@ -63,13 +65,38 @@ The [Triple-axis Tourbillon](../../wflevels/triple_axis_tourbillon/README.md) le
 
 - **Aim a directional light by turning its actor.** Its light travels along the actor's own +X. For a lamp at bearing *b* (0° from the viewer, 90° from the right) and height *h*, write (b + 90) ÷ 360 to `INDEXOF_ROTATION_C` and h ÷ 360 to `INDEXOF_ROTATION_B`.
 - **Colour and strength are one thing:** mailboxes 3048 to 3050 on the light actor, red, green and blue, each stopping at 1. Scale all three together when one would pass 1, or a bright warm lamp turns white.
-- **Spare lamps start black.** A room takes three directional lights. Place the extra ones after every other actor, so no actor number moves.
+- **Spare lamps start black.** A room takes three lights of type Directional or Lamp together. Place the extra ones after every other actor, so no actor number moves.
 - **Leave room.** At full ambient light no lamp shows. The clock's scenes use 15 to 34% ambient and lamps that add up to at most 1 with it.
 - **A script can write a setting.** `property! ( value actor field -- status )` does what the form does with a row. Status is 0 when the row does not exist, is locked, or the value is out of range. The arrow keys use it, so the form shows where the keys left the lamp.
 - **`aim-dial ( x y z opacity -- )`** draws the small dial for one frame: where the lamp is, seen from the viewer (x right, y away, z up). It dims when the lamp is behind.
 - **Rows named Turn and Raise on a sheet named Lighting lock themselves** while a row named Movement is on its fourth choice or later ([`lighting_settings.hp`](../../wfsource/source/game/lighting_settings.hp)). A locked row is dimmed with a padlock, and its help says why.
 
 To let the viewer see the lamps while changing them, give the level [a form that stands in the scene](../level-building.md#a-form-that-stands-in-the-scene).
+
+## Lamps in a place
+
+A Directional light is a sun: the same direction everywhere. A **Lamp** has a place, so its light grows stronger towards it and its highlight moves across a surface. Unlike a Point, it works on ordinary, impasto and [metal](shaders.md#metal) materials, uses smooth normals, and lights a surface that has no other light. It takes one of the room's three light slots. The [Triple-axis Tourbillon](../../wflevels/triple_axis_tourbillon/README.md) uses it for Distance, Spread, Lamp shape and Ring shadows.
+
+Give a Light actor **lightType** Lamp. It shines along its own +X, like a Directional light.
+
+| Field | What it does |
+|---|---|
+| Lamp reach | Where its light ends. **0 is a sun**, and then the renderer uses the programs it always used |
+| Lamp power, Lamp limit | The light is power ÷ (d² + power ÷ limit) at distance d, faded to zero at the reach. The limit is the most it comes to however close, so a near surface does not burn out |
+| Lamp cone | Degrees across the beam. 0 shines all round |
+| Lamp length | A strip along its own Y, for long highlights. Matte light and shadows stay those of a point at its middle |
+| Lamp shadows, Lamp size | Whether Blockers stop its light, and its radius: a larger lamp has softer shadows |
+
+**Shadows are worked out, not drawn.** A Light actor of type **Blocker** gives no light. It stands for a simple solid: a Ring or Disc facing along its own Z, a Sphere, or a Capsule along its Z. A room takes four. Set **Light parent** to the moving part it stands for, and it turns with it. A ring with slots still casts a solid shadow, and parts without a Blocker cast none.
+
+From a script, on the Lamp's actor: `POINT_POWER`, `POINT_RANGE` (the reach), `POINT_SHADOW`, `LAMP_CONE`, `LAMP_LENGTH`, and `X_POS` to `Z_POS` ([reference](../reference/scripted-light-controls.md)).
+
+- **Keep the lamp inside the room.** An actor that leaves every room is removed, and the next write to it stops the engine.
+- **Keep the brightness while you move it.** With a limit of 1.5, a power of 3 d² keeps the light at distance d the same as the sun's.
+- **Each kind of lamp has its own programs,** linked the first time they are drawn: with or without a beam, a strip, and each set of blockers. Expect a short stop when a viewer first switches one on.
+- **What it costs on a weak device** is in the [engine lighting plan](../plans/2026-12-25-engine-lighting.md#verification). Measure before you turn one on by default.
+
+These draw a Lamp as a sun: Apple Metal, which logs `Lamp unavailable for this backend, treating it as a sun` once; scene lighting (glow and Points); mirrors; mattes; and reloaded custom shaders.
 
 ## Follow one frame
 

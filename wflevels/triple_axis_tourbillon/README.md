@@ -33,7 +33,7 @@ The settings object is `TourbillonSettings` ([schema](../../wfsource/source/oas/
 
 Four sheets belong to the lighting study. Their defaults leave the clock itself as it ships:
 
-- **Lighting** picks a set of lamps (As now, One lamp, Two lamps, Showcase, From behind, Candlelight) and adjusts it: Turn, Raise, Brightness, Warmth, Room light, and Movement (Still, Slow circle, Swing, Minute hand, Follow the day). With the form closed the arrow keys change the same Turn and Raise, and a small dial shows where the lamp is.
+- **Lighting** picks a set of lamps (As now, One lamp, Two lamps, Showcase, From behind, Candlelight) and adjusts it: Turn, Raise, Brightness, Warmth, Room light, and Movement (Still, Slow circle, Swing, Minute hand, Follow the day). Four more rows make the first lamp a [lamp in a place](../../docs/howto/lighting.md#lamps-in-a-place): Distance, Spread, Lamp shape (Point, Strip) and Ring shadows, which holds for all three lamps. With the form closed the arrow keys change the same Turn and Raise, and a small dial shows where the lamp is.
 - **Form** sets how far back this form stands among the rings and how solid it is. The clock runs on behind it.
 - **Metal** picks the set of pictures (Painted light, Painted in code, Runtime light) and a shader for each group of parts: Rings, Wheels, Base and arms, Dial. The choices are Plain, Phong, Cel, Watercolor, Blinn-Phong, GGX and Brushed.
 - **Highlights** shapes them: strength, size, Brushed stretch, Grain, Metal colour, Steady small parts, Cel bands, Watercolor wash. Each row's help says which shader it needs.
@@ -45,7 +45,7 @@ The parts are material `METL` ([shader HOWTO](../../docs/howto/shaders.md#metal)
 ```sh
 bash wflevels/triple_axis_tourbillon/build.sh                          # what ships
 TOURBILLON_SETTINGS='Rings=Brushed,Lighting=Showcase' bash wflevels/triple_axis_tourbillon/build.sh   # other defaults, to measure; do not commit
-scripts/in-linux-container.sh python3 -m pytest tests/test_triple_axis_tourbillon.py tests/test_tourbillon_sky.py tests/test_tourbillon_joints.py tests/test_tourbillon_textures.py tests/test_tourbillon_metal.py tests/test_metal_settings.py
+scripts/in-linux-container.sh python3 -m pytest tests/test_triple_axis_tourbillon.py tests/test_tourbillon_sky.py tests/test_tourbillon_joints.py tests/test_tourbillon_textures.py tests/test_tourbillon_metal.py tests/test_metal_settings.py tests/test_tourbillon_lamps.py
 scripts/in-linux-container.sh xvfb-run -a python3 wflevels/triple_axis_tourbillon/capture_pc.py 10:08:22 check.png
 scripts/in-linux-container.sh xvfb-run -a python3 wflevels/triple_axis_tourbillon/rollover_pc.py
 scripts/in-linux-container.sh python3 wflevels/triple_axis_tourbillon/settings_pc.py

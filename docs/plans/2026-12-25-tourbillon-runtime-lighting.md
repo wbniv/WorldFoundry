@@ -237,6 +237,10 @@ flowchart TD
 
 Will, 2026‑12‑25: "i am more than open to extending engine's lighting capabilities". The [survey](../investigations/2026-12-25-lighting-capabilities-survey.md) of six other engines is done, and the [engine lighting plan](2026-12-25-engine-lighting.md) takes its first three gaps as the second half of this phase:
 
+Built and checked on the desktop 2026‑12‑26, all four rows off by default ([results and pictures](2026-12-25-engine-lighting.md#results-of-steps-1-to-3-on-the-desktop)). What they cost on cast1 is still to be measured. The sketch that came first:
+
+Built and checked on the desktop 2026‑12‑26, all four rows off by default ([results and pictures](2026-12-25-engine-lighting.md#results-of-steps-1-to-3-on-the-desktop)). What they cost on cast1 is still to be measured. The sketch that came first:
+
 [![A sun, a close lamp, a spot, a strip, and ring shadows](2026-12-25-engine-lighting/lamps.png)](2026-12-25-tourbillon-runtime-lighting/light.html?idea=new)
 
 | Row | What it does here |
@@ -425,6 +429,8 @@ Every launch is one camera lap of 60 seconds, with the installed pack checked b
 | Step 9, the form and the steering | PASS, every line |
 
 **Not run again:** the frame rates, and Baseline's pause on cast1. cast1 has been out of reach since 15:39 that day. The PC that runs the device coordinator lost its Wi‑Fi at 15:38:36, and at 16:00 cast1 and cast2 both answered for casting but refused the debugging connection. Wireless debugging has to be switched on again at the TV.
+
+**Later that day** cast1 came back. The pack for you ran there for a minute at 39.3 fps, one launch, with the shipped settings (J‑e4ff7d01dbd6). Baseline with its form open did not get past the loading screen; that is fixed, and written up under step 10.
 
 ### To repeat it
 
@@ -944,12 +950,21 @@ Bloom around the highlights; changing the clock's shapes; bringing the engine's 
     Baseline, with its form open:
 
     ```console
-    $ # J-202d9eed1f7d, Baseline with its form open: queued, not run yet
+    $ # J-202d9eed1f7d, 2026-12-26: Baseline with its form open from the start
+    recovery-required: device-command-timeout (reading the log, after the measurement)
+    both screenshots, a minute apart: the loading screen, "Drawing first frame..."
     ```
 
     **Frame rates: PASS.** Every combination holds 30 fps in the close‑up on the final engine; Showcase at depth 0%, opacity 70% dips to 29 between 20 and 30 seconds. The `d50` rows and `o70` rows marked `_new` ran before one last change, which touches only depth 0%, opacity 100%; `lamp3_d50_o70_fin` is one launch after it, and agrees.
 
-    **Baseline on cast1: NOT RUN YET.** The first try ended because `--open-form` refused a level whose form starts with a list, which is fixed; the second because the coordinator restarted. The third waits in the queue as J‑202d9eed1f7d. On the desktop engine Baseline does pause (step 9: 0.00 seconds pass behind the open form).
+    **Baseline on cast1: FAIL, then fixed; not yet run again.** The first two tries never got that far (`--open-form` refused a level whose form starts with a list; the coordinator restarted). The third stayed on the loading screen for good. A form open before a level's first frame paused the level before its camera was set, so nothing was ever drawn. The same would happen to a viewer who holds the menu key while a level that pauses is loading. A form now pauses a level only once it has something to show. On the desktop, before and after, with `tests/test_form_over_a_loading_level.py`:
+
+    ```
+    engine before: AssertionError: the screen stayed blank behind the form
+    engine after:  1 passed
+    ```
+
+    Step 9 is not affected: there Baseline had run for 3 to 4 seconds before its form opened. The pack for another try on cast1 is `clocks-baseline-form.apk`. The coordinator re-added cast1 by itself after the time-out (J‑a56e5293736b).
 
     cast1 went offline at about 15:39 on 2026‑12‑26. The computer that runs the coordinator lost its Wi‑Fi access point at 15:38:36, and afterwards neither Cast offered Wireless debugging any more. That the TVs switched it off when they lost the same access point is likely, not proven.
 
