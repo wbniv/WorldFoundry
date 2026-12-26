@@ -234,20 +234,20 @@ Three states side by side:
 
 ### Checklist
 
-- [ ] **Steps recorded.** Every numbered step above has its raw output and a PASS/FAIL.
-- [ ] **Tests.** Added or updated, then run where the project runs them (its container, its CI). Record the command and the counts.
-- [ ] **Regression guard.** A fixed bug gets a test that fails before the fix and passes after.
-- [ ] **Baseline failures.** Name any failure that already existed before the change, so nobody takes it for a new one.
-- [ ] **Generated files fresh.** Run the generator's `--check` or rebuild from a clean tree. Any drift is recorded and its cause is either explained or filed.
+- [ ] **Steps recorded.** Every numbered step above has its raw output and a PASS/FAIL. Steps 1 (partial) and 3 to 5 have output and a verdict (3 PARTIAL, 4 PASS, 5 PASS: [Phase 2 results](#verification-steps-3-to-6)); 2 belongs to Phase 1's record; 6 to 8 are not run.
+- [x] **Tests.** Added or updated, then run where the project runs them (its container, its CI). Record the command and the counts. `tests/test_level_producers.py`, `tests/test_level_files_plugin.py`, and `tests/test_level_census.py` kept: `scripts/in-linux-container.sh python3 -m pytest -q -p no:cacheprovider tests/test_level_files_plugin.py tests/test_level_producers.py tests/test_level_census.py` → `23 passed in 8.17s` (from the worktree the main checkout's `.git` is mounted read-only, since a worktree's `.git` points outside `/src`). `--collect-only tests` with the plugin: `3362 tests collected`.
+- [x] **Regression guard.** A fixed bug gets a test that fails before the fix and passes after. The symlinked-piece input (`test_a_link_to_a_piece_the_producer_writes_is_not_an_input`: the old `levels-build.py` lists the link, `True`), the roster order (`test_snowgoons_producers_run_before_the_rosters_that_read_their_folder`) and the Midnight Painters timer (`test_midnight_painters_is_built_with_the_rotation_timer`).
+- [x] **Baseline failures.** Name any failure that already existed before the change, so nobody takes it for a new one. 43 built level files differ from their committed copies because the copies are stale (Phase 0); the commit hook's `plan-index drift: 1 committed plan(s) missing a row in docs/plans/README.md` predates this branch.
+- [x] **Generated files fresh.** Run the generator's `--check` or rebuild from a clean tree. Any drift is recorded and its cause is either explained or filed. `task levels-check`: 109 of 109 identical across two builds; the drift against the commit is the 43 stale files (explained in Phase 0) and the Midnight Painters (explained and fixed, step 3).
 - [ ] **Real target.** The change ran where it ships (device, browser, deployed host), not only in a simulation. Record the job or run IDs.
 - [ ] **Before and after evidence.** Anything visible has saved captures from both sides, with their paths.
 - [ ] **Shared state restored.** Anything changed for the test (settings, selections, a device's mode, test data) is put back and confirmed by reading it back.
-- [ ] **Docs.** Every document that describes the changed behaviour is updated in the same change: HOWTO, README, CLAUDE.md, script headers.
+- [ ] **Docs.** Every document that describes the changed behaviour is updated in the same change: HOWTO, README, CLAUDE.md, script headers. Done for the script headers, the Taskfile descriptions and `local-ci.sh --help`; the documents of Phase 3 describe committed levels and change with step 6.
 - [ ] **TODO.** The item is moved to Done, or marked `[verify T<n>]`, and links this plan. Related items it settles are updated.
-- [ ] **Commits.** Only your own files are staged (`git diff --cached` checked). List the commits and push.
+- [ ] **Commits.** Only your own files are staged (`git diff --cached` checked). List the commits and push. On branch `levels-build`: `1b7b3dd5e`, `5322daebf`, `5d2319326`, `951c384f1`, `53ca7de83`, `d28d23fad` and the plan commit; not pushed (this round's brief).
 - [ ] **Cleanup.** Worktrees, branches, scratch files and test builds are removed, or kept with a reason.
 
-**Not verified:** step 1 is partial (above); steps 2 to 8 belong to Phases 1 and 2, which have not started.
+**Not verified:** step 1 is partial (above). Step 3 is partial: 43 built levels differ from their stale committed copies (Will's call whether to commit the rebuilds), and the bundles-check run packs the committed levels, not the built ones. Step 6 (a local CI run, so also the sparse checkout's `docs/` list), step 7 (Codemagic and the level cache, D1: designed below, not built) and step 8 (cast1) are not run. Step 6 of the Approach (`git rm --cached` the levels) has not started.
 
 ## Phase 0 results (2026‑12‑19)
 
@@ -386,3 +386,212 @@ The three tooling regressions are fixed, each with a test: [`clock_dependencies.
 
 221 mesh pieces in 12 folders (the eight Aquarium tanks Arowana, Betta, Blue Shrimp, Discus, Sea Stars, Thai Reef, Thai Reef Anime and Tiger Barbs; `dome`, `filelight`, `treemap`, `qbert_practice`) and `qbert_practice.blend1` are untracked; the files stay on disk. `.gitignore` gained `wflevels/*/*.iff`. `task aquarium-check` (all 2 374 tracked files rebuild identically) and `task clocks-check` (all 2 266) pass on the commit. **Two corrections to the census's proposal.** Five pieces stay tracked because tests read them straight from the tree: `aquarium_arowana/ar_body.iff` and `lava_lamp/blob.iff`, `liquid.iff` (`tests/deformer_golden.cc`), `aquarium_discus/discus.iff` (`tests/test_discus_palettes.py`), `qbert_practice/cube.iff` (`tests/test_prelit_winding_invariant.py`); a later step gives those tests their pieces from a build. And the three further `.blend` files stay tracked: the census found no build that reads them, but `qbert_practice.blend` is the fixture of `tests/test_blender_addon_export.py` and `scripts/blender-matrix.sh`, `balcony_window.blend` is the file its README tells the reader to open, and `pilot_demo/.gitignore` calls `pilot_demo.blend` a golden source.
 
+
+## Phase 2 design: the level cache (D1)
+
+Design only. Nothing below exists yet: no bucket, no credentials, no uploads, no Codemagic change. It is what Phase 2 step 5 builds, and step 6 (untracking the levels) waits on it, because without it a Codemagic build of a commit has no levels.
+
+### What a cache entry is
+
+- **The key is a level's input hash, taken from its build node.** `task levels-build` already writes one `scripts/build_node.py` state file per producer: `build-docker/build-nodes/level-<producer>.json` for the wrapped producers, and the rosters' own `tank-<tank>.json` and `clock-<clock>.json`. Each holds an `identity`: the fingerprint of every input file, the command, and the environment (for the wrapped producers that includes the Blender image's ID). The key is `sha256` of that `identity`, serialised as `json.dumps(identity, sort_keys=True)`. Two commits whose level inputs are the same get the same key, so an unchanged level is uploaded once, not once per commit.
+- **Codemagic cannot compute the key itself.** The fingerprint covers the tool binaries the Blender image builds on Linux, and the image ID, neither of which exists on a Mac. So each green local CI run also uploads an index for its commit, and Codemagic reads the index rather than hashing anything.
+
+### Object layout
+
+One private R2 bucket, `wf-level-cache`, in the same Cloudflare account as the bucket behind [apt.worldfoundry.org](https://apt.worldfoundry.org/). It needs no public domain: both sides use the S3 API with a token.
+
+```
+wf-level-cache/
+  v1/levels/<key>/<file>          the level files one producer wrote, e.g.
+                                   v1/levels/3f9a…/aquarium_betta-standalone.iff
+  v1/commits/<sha40>.json         the index of one commit (below)
+```
+
+The index of a commit:
+
+```json
+{"commit": "<sha40>", "built": "2026-12-20T09:15:00Z", "ci_result": "build-docker/local-ci/<sha12>",
+ "levels": {"wflevels/aquarium_betta-standalone.iff": {"key": "3f9a…", "sha256": "…", "size": 3317248},
+            "…": {}}}
+```
+
+It lists every level file `task levels-build` writes (`python3 scripts/level_producers.py outputs`). The D2 levels are not in it: they stay tracked, so the clone has them. `v1/` is the layout version; a change of layout starts `v2/` beside it.
+
+### Upload: local CI, after a green run
+
+A new last step of `scripts/local-ci.sh`, `level-cache-upload`, runs only when every other step passed (a red run uploads nothing, so the cache never holds levels a failing commit built):
+
+1. For each build node in the clone's `build-docker/build-nodes/`, compute the key; for each level file that node declares as an output, `HEAD` the object `v1/levels/<key>/<file>`. Upload only the missing ones, with `x-amz-meta-sha256` set.
+2. Write `v1/commits/<sha40>.json` last, so an index never names an object that is not there yet.
+3. Record what it did in the run's `summary.txt` (objects uploaded, bytes, objects already present).
+
+The rosters' nodes declare `wflevels/<level>/<level>.lev` and the actor maps as outputs too; only the level files (`level_producers.is_level_file`) are uploaded. A level is a few MB except Cloudgate Gompa (63 MB); a run that changes nothing uploads nothing but the index.
+
+### Download: a Codemagic step
+
+A new first step, `Fetch levels from the level cache`, in every workflow that reads a level (table below), before any of them is read:
+
+1. `GET v1/commits/$CM_COMMIT.json`. If it is missing, fail at once with `level cache: no levels for commit <sha12>; local CI has not passed on it (scripts/local-ci.sh <sha12>)`. Never fall back to building with Blender on the Mac.
+2. Download every file it lists into the clone, check each `sha256`, and fail naming the file on a mismatch.
+3. A small script, `scripts/level-cache-fetch.sh`, does both, using only `curl` and `openssl` (SigV4 by hand) or the AWS CLI, whichever the Codemagic Mac image already has, so the step installs nothing. About 450 MB at today's sizes; on a Mac that is well under a minute, so it fits the free tier (250 minutes a month, kept under 200).
+
+Every workflow then reads levels from the clone exactly as now, so the steps below change only by gaining the fetch step in front of them. The fetch is needed in a workflow when it reads a level file or packs a bundle from levels:
+
+| Workflow (`codemagic.yaml`) | Step that reads levels | What it reads |
+|---|---|---|
+| `ios-simulator-debug` | Check loading lifecycle state machine (line 195) | `scripts/build-main-cd.py`: the main game levels |
+| `ios-simulator-debug` | Run on iPhone + iPad Simulators (line 261) | `wflevels/aquarium-cd.iff` (packed from `aquarium-standalone.iff`), and each `wflevels/$level-standalone.iff` of `WF_IOS_LEVELS` |
+| `macos-desktop-debug` | Configure CMake for macOS desktop (line 946) | `scripts/build-main-cd.py` |
+| `macos-desktop-debug` | Run headless frame-step smoke (979), Verify raw FPS (1040), Verify number-only FPS overlay (1051), Run windowed smoke (1173) | `wflevels/snowgoons-blender/snowgoons-standalone.iff`: a D2 file, tracked, so these need nothing |
+| `macos-desktop-debug` | Compare aquarium capture (1072), Aquarium screenshots through Metal (1153) | `wflevels/aquarium-standalone.iff` |
+| `macos-desktop-debug` | Translucency through Metal (1125) | `wflevels/aquarium_blue_shrimp-standalone.iff`, `wflevels/aquarium_jellyfish-standalone.iff` |
+| `macos-style-metal` (manual) | Style sweep and shared scene through Metal (1376) | every `*-standalone.iff` (`scripts/macos/style-metal-ci.sh`) |
+| `android-apk-debug` (twice, lines 68 and 837) | Build debug APK | the bundles `android/app/build.gradle.kts` names (`wflevels/snowgoons-cd.iff`, `condo-cd.iff`, `smb-cd.iff`, `qbert-cd.iff`), untracked since `e32da1324`. Not checked here whether this workflow still runs; if it does, it needs the levels and `task bundles-build`'s packing, which runs on any machine with cargo |
+
+`ios-simulator-release`, `ios-simulator-chapter`, `android-touch-bytes`, `macos-desktop-release` and `macos-style-metal-scenes` name no level file in their own steps; the fetch goes in front of them only if a script they call turns out to read one (the first Codemagic run after the change shows it, by failing with the missing file's name).
+
+### Credentials and where they live
+
+Following `~/CLAUDE.md` (SSM for the structure of secrets, values sourced separately), beside the apt repository's, in `us-west-2`:
+
+| Parameter | What | Read by |
+|---|---|---|
+| `/wf-org/cloudflare/api_token`, `/wf-org/cloudflare/account_id` | exist today (`~/worldfoundry.org`'s `task apt:*` read them with the `wf-org-terraform` profile) | the one-time setup script, to create the bucket and the two tokens below |
+| `/wf/level-cache/endpoint` | `https://<account_id>.r2.cloudflarestorage.com` | both |
+| `/wf/level-cache/writer/access_key_id`, `…/writer/secret_access_key` | R2 token, Object Read and Write, this bucket only | `scripts/local-ci.sh` (profile `wf-terraform`), at upload time only |
+| `/wf/level-cache/reader/access_key_id`, `…/reader/secret_access_key` | R2 token, Object Read, this bucket only | copied by the setup script into a Codemagic environment group `wf-level-cache` (secure variables) through the Codemagic API, with the token `~/.config/codemagic/token` that `scripts/codemagic-budget-run.sh` already uses |
+
+A one-time `scripts/level-cache-setup.sh` (idempotent, `--help`, `set -euo pipefail`) creates the bucket and both tokens with the Cloudflare API, writes the SSM parameters, and pushes the reader pair to Codemagic. A lifecycle rule on the bucket deletes `v1/commits/` indexes after 90 days; level objects no index has named for 90 days are deleted by a weekly sweep in the same script (`--prune`).
+
+### What Will has to provide
+
+One thing, and only if the existing token cannot do it: **a Cloudflare API token that may create R2 buckets and R2 API tokens** (permission *Workers R2 Storage: Edit* on the account). The setup script first tries `/wf-org/cloudflare/api_token`; if Cloudflare refuses, it stops and says so, and Will creates the token in the dashboard ([API tokens](https://dash.cloudflare.com/profile/api-tokens)) and stores it with one `aws ssm put-parameter` the script prints. Everything after that is automated. Nothing is paid: R2's free tier is 10 GB stored and no egress charge, and the cache holds about one copy of each level per input change.
+
+## Phase 2 results (2026‑12‑19, steps 1 to 4)
+
+**What was built** (branch `levels-build`, not merged):
+
+- [`scripts/level_producers.py`](../../scripts/level_producers.py): the census's producer map and "run one producer", moved out of `scripts/level-census.py`, which now imports them (its behaviour is unchanged; `tests/test_level_census.py` passes). It adds the plan levels-build runs (`build_plan`), the D2 list's parser, and `docs-inputs` for sparse clones.
+- `task levels-build` ([`scripts/levels-build.py`](../../scripts/levels-build.py)): the tools, then the two Snowgoons producers (they write into `wflevels/snowgoons-blender/`, which every tank and clock node reads), then the Aquarium and Clocks rosters through their own build nodes, then every other producer wrapped in a `scripts/build_node.py` node of its own. 25 producers write the 109 level files that are not on the D2 list; 17 producers are not run, each printed with its reason (12 by the D2 list, 5 never tracked: Advent, the Planted Tank screensaver, two spikes, the cichlid asset generator).
+- `task levels-check` ([`scripts/levels-check.py`](../../scripts/levels-check.py)): the tracked-level guard, then two fresh clones, two full builds and a sha256 comparison of every level file.
+- [`wflevels/tracked-levels.txt`](../../wflevels/tracked-levels.txt): the 31 level files of the D2 table above, each with its reason.
+- [`tests/level_files_plugin.py`](../../tests/level_files_plugin.py), registered by `tests/conftest.py`: a session whose collected tests name a level file that is missing errors, naming `task levels-build`.
+- `scripts/local-ci.sh`: a `levels-build` step after the engine build and before the tests. It adds the 163 `docs/` files level builds name (51 MB) to the sparse checkout, seeds the crate cache, and runs `scripts/levels-build.py` with a 12 GB container cap (`WF_CI_LEVELS_MEMORY`). A commit from before levels-build gets `SKIP (levels committed)`, which is not a failure.
+- Tests: [`tests/test_level_producers.py`](../../tests/test_level_producers.py) (every tracked level is built or listed, never both; the D2 producers are skipped with their reason; a built level's node leaves out built files; the guard names a stray level; Snowgoons before the rosters) and [`tests/test_level_files_plugin.py`](../../tests/test_level_files_plugin.py) (a missing level errors with `task levels-build` and is not a skip; a present one passes; a name nothing builds is ignored).
+
+**Two deviations from the brief, with reasons:**
+
+- **The tracked-level guard is armed by step 6's ignore rules.** Until step 6, all 109 buildable levels are tracked on purpose, so "fail when an unlisted level is tracked" would fail on every commit, and the brief also asks that `levels-check` pass at `HEAD`. The guard therefore fails on a level file that is tracked, not listed, *and* ignored by the commit's `.gitignore`, i.e. force-added over the rules. Step 6 adds the rules beside the bundle rules, and from then on any unlisted tracked level fails with no code change. Before that it reports the count (`109 tracked and not yet ignored`). A listed file that is not tracked fails at once.
+- **The wrapped producers' inputs are coarse.** The rosters keep their audited dependency lists. Every other producer's node hashes the files Git knows under `scripts/`, `wftools/wf_blender`, `wfsource/source/oas`, `wftools/wf_oad/tests/fixtures`, `docker/Dockerfile.blender`, the tool binaries, its level folder and the `wflevels/<dir>/` and `docs/` paths its scripts name literally; built files are left out. A change to any script rebuilds all 23 (218 s, measured in the clone of step 3); a file a script reaches by a path built at run time is not seen.
+
+**Bugs found on the way, each reproduced and fixed:**
+
+- The first full run in a fresh clone failed `mm_practice_blender` and `mm_practice_blender_rt` with `build inputs changed while the command was running`. Reproduced from the committed state: `wflevels/mm_practice_blender/player.iff` is a symlink to `wflevels/mm_practice/player.iff`, which that build rewrites. A link to a piece of the producer's own folders is now an output, not an input (`5d2319326`).
+- After the levels were built, a second levels-build rebuilt every tank: `building: tank-aquarium_arowana (changed: wflevels/snowgoons-blender)`. The Snowgoons producers ran after the rosters and rewrote that folder. They now run first; two runs in a row give `23 built` then `0 built, 23 up to date` with the rosters up to date (`951c384f1`).
+
+### Verification steps 3 to 6
+
+3. **Levels rebuild.** After Phase 2, in a fresh clone: `task levels-build`, then `task bundles-build`, then `task bundles-check`, all pass. Each built level matches the sha256 of the copy committed just before Phase 2.
+
+    Before step 6, on `5d2319326`: a fresh `git clone --local`, the 109 level files levels-build writes deleted, then `task levels-build`; `task bundles-build`'s commands and `scripts/check-bundle-reproducibility.py` in the Blender container, since neither image has `task` (script `~/tmp/levels-build-verify/run-a.sh`, log `run-a2.log`):
+
+    ```
+    2026-12-19T17:07:20Z clone 5d2319326
+    2026-12-19T17:09:27Z deleting 109 level files levels-build writes
+    2026-12-19T17:09:27Z task levels-build
+    2026-12-19T17:11:13Z levels-build: tools: ok in 105 s
+    2026-12-19T17:25:42Z levels-build: 25 producers in 974 s: 23 built, 0 up to date, 2 rosters run, 0 failed; 17 not built (listed above)
+    2026-12-19T17:25:46Z 64 of 109 match the committed copy; 45 differ: wflevels/midnight_painters.iff wflevels/midnight_painters-standalone.iff wflevels/yak_gait_study-standalone.iff wflevels/snowgoons.iff wflevels/snowgoons-standalone.iff wflevels/qbert_practice.iff wflevels/qbert_practice-standalone.iff wflevels/smb_w1_1.iff … wflevels/snowgoons-blender-standalone.iff
+    2026-12-19T17:25:51Z bundles-build passed in 4 s
+    clocks: 0ba3d22e1836e37e… (two identical builds from 5d2319326b3e…)
+    aquarium-menu: 41fae22fae38993d… (two identical builds from 5d2319326b3e…)
+    aquarium: bca553f4e3d8242f… · smb-menu: 0270846fcc4e3f3c… · smb: 7dafd4bcfa5e7cbc… · desktop: 231a8d2b0f8b857a…
+    condo_639_640: 5c300bf31fc43635… · snowgoons: c017b1d882918a44… · qbert_practice: 473add4d2ada30d5…
+    2026-12-19T17:26:08Z bundles-check passed in 17 s
+    2026-12-19T17:26:09Z all passed
+    ```
+
+    **PARTIAL.** levels-build, bundles-build and bundles-check pass in a fresh clone, and the whole levels-build takes 16 min 15 s (the Thai reef tanks are most of it). But only 64 of the 109 built level files match the committed copies. 43 of the 45 that differ are the stale levels Phase 0 found (all Blender-script and `build-level` levels, `snowgoons`, `seahorse_grid`, the style scenes, `yak_gait_study`), as expected. The other two were `midnight_painters.iff` and `midnight_painters-standalone.iff`, first committed after the census (`85f510b3d`, `2bac2cef1`): same size as the committed copies, but their `LVL` chunk 148 bytes shorter (0x170b4 against 0x17148), the `wf-rotation-tick` word Phase 0 found missing from clocks built without `WF_ROTATION_TIMER=1`. Built with it, both match the commit byte for byte, so levels-build now runs that build.sh with the timer (`53ca7de83`); with that change 66 of the 109 match. Whether to commit the stale rebuilds is still Will's call (Phase 0). Two caveats for step 6: `scripts/check-bundle-reproducibility.py` packs the levels it takes from the commit with `git archive`, so this bundles-check exercised the committed levels, not the built ones, and it will need the levels built once they leave Git; and "the copy committed just before Phase 2" can only be checked against step 6's parent.
+
+4. **`task levels-check`.** It passes on `HEAD`. It fails, naming the file, when a level's generator is changed so that its output is no longer reproducible. It also fails when a level not listed in `wflevels/tracked-levels.txt` is tracked.
+
+    On `HEAD` (`951c384f1`), `task levels-check` (log `~/tmp/levels-build-verify/levels-check-head.log`):
+
+    ```
+    2026-12-19T17:37:37Z levels-check: clone a: 951c384f1dda (HEAD) in build-docker/levels-check/951c384f1dda-a
+    2026-12-19T17:39:17Z levels-check: guard: 140 tracked level files; 31 listed (D2); 109 tracked and not yet ignored (untracked by Phase 2 step 6); 0 problems
+    2026-12-19T17:50:58Z levels-check: build a: exit 0 in 701 s, 109 level files (log build-docker/levels-check/951c384f1dda-a.log)
+    2026-12-19T17:50:59Z levels-check: clone b: 951c384f1dda (HEAD) in build-docker/levels-check/951c384f1dda-b
+    2026-12-19T18:04:08Z levels-check: build b: exit 0 in 687 s, 109 level files (log build-docker/levels-check/951c384f1dda-b.log)
+    2026-12-19T18:04:09Z levels-check: compare: 109 of 109 level files identical in both builds
+    2026-12-19T18:04:15Z levels-check: for information: 64 built level files match the copy 951c384f1dda tracks, 45 do not: wflevels/aquarium_idle-standalone.iff … (the 45 of step 3)
+    2026-12-19T18:04:18Z levels-check: ✓ levels reproducible, no stray tracked level (1601 s)
+    ```
+
+    The failing halves, in a scratch clone of `951c384f1` with `levels-check`'s own copy (scripts `~/tmp/levels-build-verify/run-b.sh` and `run-b2.sh`, logs `run-b.log`, `run-b2.log`). First the Dome generator made nondeterministic (`obj.location = (random.random(), 0.0, 0.0)` at `wflevels/dome/blender_dome.py:225`), committed, `levels-check --only dome`:
+
+    ```
+    2026-12-19T18:10:27Z levels-check: compare: 0 of 2 level files identical in both builds
+    2026-12-19T18:10:31Z levels-check: FAIL not reproducible: wflevels/dome-standalone.iff (a 002e85412b60, b cd999ee19e50)
+    2026-12-19T18:10:31Z levels-check: FAIL not reproducible: wflevels/dome.iff (a 34d67ed16afe, b 01cae9d6a84d)
+    2026-12-19T18:10:31Z levels-check: ✗ 2 problems (366 s)
+    2026-12-19T18:10:31Z (1) levels-check exit 1 (expected 1)
+    ```
+
+    Reverted (`git revert`), the same command:
+
+    ```
+    2026-12-19T18:17:08Z levels-check: compare: 2 of 2 level files identical in both builds
+    2026-12-19T18:17:12Z levels-check: ✓ levels reproducible, no stray tracked level (384 s)
+    2026-12-19T18:17:12Z (2) levels-check exit 0 (expected 0)
+    ```
+
+    Then the two Dome level files ignored in `.gitignore` as step 6 will ignore every level, and left tracked, `levels-check --guard-only`:
+
+    ```
+    2026-12-19T18:18:23Z levels-check: guard: 140 tracked level files; 31 listed (D2); 107 tracked and not yet ignored (untracked by Phase 2 step 6); 2 problems
+    2026-12-19T18:18:27Z levels-check: FAIL tracked but not listed in wflevels/tracked-levels.txt: wflevels/dome-standalone.iff (git rm --cached it, or list it with a reason)
+    2026-12-19T18:18:27Z levels-check: FAIL tracked but not listed in wflevels/tracked-levels.txt: wflevels/dome.iff (git rm --cached it, or list it with a reason)
+    2026-12-19T18:18:27Z (3) levels-check --guard-only exit 1 (expected 1)
+    ```
+
+    **PASS**, with the guard armed by the ignore rules as described above (a deviation). `tests/test_level_producers.py` covers the guard on a throwaway repository too: tracked and not ignored passes, tracked and ignored and not listed fails, listed and not tracked fails.
+
+5. **Tests fail loudly.** Remove one level from a fresh clone and run its test. The test fails, and its message names `task levels-build`. It does not skip.
+
+    In the clone of step 3, `rm wflevels/aquarium_arowana-standalone.iff`, then `scripts/in-linux-container.sh python3 -m pytest -rs -p no:cacheprovider tests/test_aquarium_arowana.py` (log `~/tmp/levels-build-verify/run-c.log`):
+
+    ```
+    ==================================== ERRORS ====================================
+    ________ ERROR at setup of test_species_geometry_and_animated_envelope _________
+    1 level file(s) the collected tests need are missing; run `task levels-build` first (levels are build output, not committed):
+      wflevels/aquarium_arowana-standalone.iff  (named by tests/test_aquarium_arowana.py; make it with: task levels-build)
+    __________ ERROR at setup of test_export_has_one_animal_and_bare_tank __________
+    … (the same for the other two tests)
+    ============================== 4 errors in 1.35s ===============================
+    ```
+
+    Then `task levels-build -- --only aquarium_arowana` rebuilt the missing file (the roster's node: `building: tank-aquarium_arowana`) and the same test run gave `4 passed in 1.43s`. **PASS.** A level a test names only through a run-time f-string (`f'{level}-standalone.iff'`) is not seen by the plugin; those tests still fail on the missing file, with a bare `FileNotFoundError` instead of the message.
+
+6. **Local CI.** `scripts/local-ci.sh` on the Phase 2 commit passes every step, and its log shows `levels-build` before the tests.
+
+    **Not run.** The brief for this round said not to run the full CI. The step itself (sparse checkout plus `docs-inputs`, crate cache, `scripts/levels-build.py`) is the same command whose full run in a fresh clone passed in step 3; the sparse part, that the 163 `docs/` files are all a level build needs from the excluded folders, is not proven until a CI run does it.
+
+**Also checked: the existing freshness checks still work unchanged** (log `~/tmp/levels-build-verify/run-d.log`):
+
+```
+== clocks-check 2026-12-19T18:18:34Z
+level outputs fresh: all 2274 tracked files rebuild identically from 53ca7de834c3
+== clocks-check exit 0 2026-12-19T18:24:57Z
+== aquarium-check
+level outputs fresh: all 2382 tracked files rebuild identically from d28d23fad4aa
+== aquarium-check exit 0 2026-12-19T18:31:56Z
+```
+
+**And the Midnight Painters after its fix**, `task levels-check -- --only midnight_painters` on `d28d23fad`:
+
+```
+2026-12-19T18:38:05Z levels-check: compare: 2 of 2 level files identical in both builds
+2026-12-19T18:38:06Z levels-check: for information: 2 built level files match the copy d28d23fad4aa tracks, 0 do not
+2026-12-19T18:38:09Z levels-check: ✓ levels reproducible, no stray tracked level (373 s)
+```

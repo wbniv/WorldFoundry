@@ -1,0 +1,46 @@
+# Level files that stay tracked because nothing can rebuild them today (decision D2 of
+# docs/plans/2026-12-18-stop-tracking-built-levels.md). One per line: `PATH  # reason`.
+# task levels-build skips the producers of these files by name; task levels-check fails on any
+# other tracked level file (once the .gitignore rules of Phase 2 step 6 ignore the levels).
+# A level leaves this list, and Git, once its build is fixed.
+
+# build.py hashes engine/wf_game for its receipt; the Blender image has no engine
+wflevels/balcony_window.iff  # build.py needs engine/wf_game for its receipt (FileNotFoundError in the Blender image)
+wflevels/balcony_window-standalone.iff  # build.py needs engine/wf_game for its receipt (FileNotFoundError in the Blender image)
+wflevels/baseline.iff  # build.py needs engine/wf_game for its receipt (FileNotFoundError in the Blender image)
+wflevels/baseline-standalone.iff  # build.py needs engine/wf_game for its receipt (FileNotFoundError in the Blender image)
+
+# The source .blend is outside the repository
+wflevels/condo_639_640.iff  # source ~/docs/aircon/units-639-640.blend is outside the repository
+wflevels/condo_639_640-standalone.iff  # source ~/docs/aircon/units-639-640.blend is outside the repository
+wflevels/condo_639_640_touch.iff  # source ~/docs/aircon/units-639-640.blend is outside the repository
+wflevels/condo_639_640_touch-standalone.iff  # source ~/docs/aircon/units-639-640.blend is outside the repository
+wflevels/condo_639_640_tour.iff  # source ~/docs/aircon/units-639-640.blend is outside the repository
+wflevels/condo_639_640_tour-standalone.iff  # source ~/docs/aircon/units-639-640.blend is outside the repository
+
+# Blender aborts in wf-blender:local
+wflevels/moon_site01.iff  # blender_create_moon.py: Couldn't open libEGL.so.1 (docker/Dockerfile.blender lacks libegl1)
+wflevels/moon_site01-standalone.iff  # blender_create_moon.py: Couldn't open libEGL.so.1 (docker/Dockerfile.blender lacks libegl1)
+
+# 1990s conversions and the old main game: task build-level fails
+wflevels/basic/basic.iff  # levcomp: the level has editable objects but no Level Object to list them in
+wflevels/cube/cube.iff  # levcomp: the level has editable objects but no Level Object to list them in
+wflevels/cyber/cyber.iff  # levcomp: the level has editable objects but no Level Object to list them in
+wflevels/primitives/primitives.iff  # levcomp: the level has editable objects but no Level Object to list them in
+wflevels/whitestar/whitestar.iff  # levcomp: the level has editable objects but no Level Object to list them in
+wflevels/main_game/main_game.iff  # task build-level fails at the textile-rs step
+
+# No producer: nothing in the repository writes these
+wflevels/cd_full.iff  # no producer
+wflevels/marble-madness-3d-astra-standalone.iff  # no producer
+wflevels/teleport_regression-standalone.iff  # no producer
+wflevels/unloaded_actor_regression-standalone.iff  # no producer
+wflevels/marble-madness/mm_fromscratch-standalone.iff  # no producer (a copy inside a level folder)
+wflevels/marble-madness/mm_intermediate-standalone.iff  # no producer (a copy inside a level folder)
+wflevels/marble-madness/mm_practice_rom-standalone.iff  # no producer (a copy inside a level folder)
+wflevels/marble-madness-2/marble-madness-2-standalone.iff  # no producer (a copy inside a level folder)
+wflevels/mm_practice/mm_practice-standalone.iff  # no producer (a copy inside a level folder)
+wflevels/mm_practice/mm_practice_blender-standalone.iff  # no producer (a copy inside a level folder)
+wflevels/qbert_practice/qbert_practice.iff  # no producer (an older copy inside the level folder)
+wflevels/qbert_practice/qbert_practice-standalone.iff  # no producer (an older copy inside the level folder)
+wflevels/snowgoons-blender/snowgoons-standalone.iff  # no producer (an older copy inside the level folder)

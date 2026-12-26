@@ -113,6 +113,19 @@ def pytest_collection_modifyitems(config, items):
 
 
 # ---------------------------------------------------------------------------
+# Built levels. Levels are build output (task levels-build); a session whose tests name a level
+# file that has not been built errors, never skips: tests/level_files_plugin.py.
+# ---------------------------------------------------------------------------
+def pytest_configure(config):
+    if not config.pluginmanager.has_plugin("wf-level-files"):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("level_files_plugin", Path(__file__).with_name("level_files_plugin.py"))
+        plugin = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(plugin)
+        config.pluginmanager.register(plugin, "wf-level-files")
+
+
+# ---------------------------------------------------------------------------
 # Per-module isolation of level-local modules.
 #
 # Level suites import their level's helpers by bare name after a sys.path.insert
