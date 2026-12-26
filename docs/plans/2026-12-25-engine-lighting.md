@@ -93,7 +93,7 @@ The four new rows, after Movement on the Lighting sheet, here with every one cha
 ### How it is built
 
 - **A Lamp at the far end of Distance is a plain sun** and goes through the programs that were always there. New programs are linked only when a lamp has a place, a strip or shadows, and each holds only the beam, strip and shadow code it needs.
-- **What runs straight across a triangle is worked out at its corners:** the place seen from the eye, the normal, and the place in each blocker's own frame. Each pixel then works out the falloff, the edges and the shading.
+- **What runs straight across a triangle is worked out at its corners:** the place seen from the eye, the normal, the grain, and the place in each blocker's own frame. Each pixel then works out the falloff, the edges and the shading.
 - **A blocker is a Light actor of type Blocker** with the ring as its Light parent. I rejected an actor class of its own: it touches about ten generated registries, and the light list and Light parent already do the job.
 - **I rejected rebuilding every built-in program when a lamp appears,** because that touches levels without one, and **a hard stop on brightness,** because it leaves a visible edge. The light instead levels off at 1.5 times white.
 - **The strip aims better than planned on brushed metal.** The nearest place along the line suits round highlights only; on brushed brass it missed a quarter of the light. The shader instead finds the part of the strip inside the highlight's own stretched shape, and misses 6% close up. Impasto uses the nearest place.
@@ -104,6 +104,16 @@ The four new rows, after Movement on the Lighting sheet, here with every one cha
 - **At Distance 90 the engine crashed.** The lamp had left the room, the engine removes an actor that leaves every room, and the next write to it crashed. The far end now stops 23 units out, inside the room, and a test keeps it there.
 - **The Distance row opened at 524288000.** Every actor already has a field called Distance, and the level compiler fills fields by name. The row is now `Lamp distance` with Distance as its label, and a test checks all 45 settings sheets for such a clash.
 - **A ring seen edge-on by the lamp shaded too much.** The slow render showed it. The share of the lamp a ring hides is now worked out properly at a slant.
+- **The largest programs could have stopped the engine on a TV.** OpenGL ES promises 15 varying vectors, the values passed from a triangle's corners to its pixels. Metal under three lamps with a strip and three rings needed 18, and with every option 25. The desktop allows 32, so nothing failed there; the coordinator's review found it. Now no program needs more than 13:
+
+    | Largest program of each kind, with lamps | Before | After | After, with a style and a wash |
+    |---|---|---|---|
+    | Metal | 19 | 13 | 13 (was 25) |
+    | Ordinary | 11 | 11 | 11 (was 17) |
+    | Raised paint | 11 | 10 | 8 (was 14; a style turns raised paint off) |
+    | Static pages | 11 | 11 | 11 (was 17) |
+
+    The place seen from the eye is now passed on once. A strip passes on the surface's grain instead of itself, so three strips cost no more than one. Under a style or a wash, which the clock does not use, each pixel works out its own place in the blockers' frames. `tests/test_shader_varyings.py` counts 6248 programs and fails on the old source. The engine logs the device's own limit at startup. **The picture:** a strip's highlight on metal changes slightly, most on the base (with one strip on brushed metal, 290 of 921600 pixels move by more than 8 of 255; with three strips and Ring shadows, 6821 do; none by more than 38). Every other lamp picture is the same to the pixel.
 - **Ring shadows is a checkbox,** like every other on/off setting. It was a list at first, and the test for that rule stopped at the Balcony's sheet, which breaks it too, so it did not name this one. The test now names every sheet that does: the Balcony's and Midnight Painters' remain, and are not from this work.
 
 ### What to know
@@ -118,11 +128,11 @@ Two packs of lamps, each level launched three times, 60 seconds a run. They hol
 
 | Pack in `~/tmp/wf-clocks-codex/` | Hash | Levels |
 |---|---|---|
-| `clocks-tourbillon-phase3b-alone.apk` | `10f766a3` | `sun1` (to compare with), `near`, `spot`, `nearplain`, `shade1`, `strip` |
-| `clocks-tourbillon-phase3b-together.apk` | `84c3215a` | `ship`, `sun3` (to compare with), `shade3`, `all1`, `all3` |
-| `clocks-baseline-form.apk` | `8cac2f58` | `baseline`, one launch with its form open, for the clock's [step 10](2026-12-25-tourbillon-runtime-lighting.md) |
+| `clocks-tourbillon-phase3b-alone.apk` | `a2af807a` | `sun1` (to compare with), `near`, `spot`, `nearplain`, `shade1`, `strip` |
+| `clocks-tourbillon-phase3b-together.apk` | `ce1799ee` | `ship`, `sun3` (to compare with), `shade3`, `all1`, `all3` |
+| `clocks-baseline-form.apk` | `b5293fe9` | `baseline`, one launch with its form open, for the clock's [step 10](2026-12-25-tourbillon-runtime-lighting.md) |
 
-What each one switches on is in [`cast-variants.sh`](2026-12-25-engine-lighting/checks/cast-variants.sh). If shadows from three lamps cost too much, the first cut is to let only the first lamp cast them: one line, `SHADOWED` in [`lighting.py`](../../wflevels/triple_axis_tourbillon/lighting.py).
+The first launch also logs `modern backend: N varying vectors`, cast1's own limit. What each one switches on is in [`cast-variants.sh`](2026-12-25-engine-lighting/checks/cast-variants.sh). If shadows from three lamps cost too much, the first cut is to let only the first lamp cast them: one line, `SHADOWED` in [`lighting.py`](../../wflevels/triple_axis_tourbillon/lighting.py).
 
 ## Decisions for you
 
@@ -172,30 +182,33 @@ Steps 4 to 9; more than three lamps; ray tracing, live bounced light, screen-spa
     capsule, tilt 0.60, sun            largest difference 0.131, mean 0.0026; 42 points fully blocked, 939 fully clear, 0 wrong
     capsule, tilt 1.45, sun            largest difference 0.106, mean 0.0033; 79 points fully blocked, 888 fully clear, 0 wrong
     four blockers at once              mean difference 0.0107
+    four blockers under a style        largest difference from none 0.0000
+    four blockers under a wash         largest difference from none 0.0000
+    four blockers under both           largest difference from none 0.0000
     far lamp, matte                    brightest 120, largest difference from the sun 0 of 255
     far lamp, matte                    as a strip: 0 of 4096 pixels brighter, 0 darker, by at most 0; one of no length differs from the point by 0
     far lamp, impasto                  brightest 247, largest difference from the sun 1 of 255
     far lamp, impasto                  as a strip: 3134 of 4096 pixels brighter, 0 darker, by at most 1; one of no length differs from the point by 0
     far lamp, metal, round             brightest 255, largest difference from the sun 1 of 255
-    far lamp, metal, round             as a strip: 1778 of 4096 pixels brighter, 0 darker, by at most 1; one of no length differs from the point by 94
+    far lamp, metal, round             as a strip: 1697 of 4096 pixels brighter, 0 darker, by at most 1; one of no length differs from the point by 89
     far lamp, metal, stretched         brightest 255, largest difference from the sun 1 of 255
-    far lamp, metal, stretched         as a strip: 2226 of 4096 pixels brighter, 0 darker, by at most 1; one of no length differs from the point by 90
+    far lamp, metal, stretched         as a strip: 2146 of 4096 pixels brighter, 0 darker, by at most 1; one of no length differs from the point by 85
     ok
     ```
 
     `ctest -R "lamps_gl|opaque_material_programs|prelit_vertex_gl"`:
 
     ```
-    1/3 Test #44: opaque_material_programs .........   Passed    1.65 sec
-    2/3 Test #46: prelit_vertex_gl .................   Passed    0.41 sec
-    3/3 Test #47: lamps_gl .........................   Passed   17.57 sec
+    1/3 Test #44: opaque_material_programs .........   Passed    4.14 sec
+    2/3 Test #46: prelit_vertex_gl .................   Passed    1.13 sec
+    3/3 Test #47: lamps_gl .........................   Passed   30.76 sec
     100% tests passed, 0 tests failed out of 3
     ```
 
-    What the clock's script tells its lamps is in `tests/test_tourbillon_lamps.py`, field names in `tests/test_settings_field_names.py`, and every shader variant compiles on desktop GL and GLES 3 in `tests/test_style_shader_compile.py`:
+    What the clock's script tells its lamps is in `tests/test_tourbillon_lamps.py`, field names in `tests/test_settings_field_names.py`, and every shader variant compiles on desktop GL and GLES 3 in `tests/test_style_shader_compile.py` and is counted against 15 varying vectors in `tests/test_shader_varyings.py` (the run shared the machine with the picture checks):
 
     ```
-    84 passed, 1 skipped in 155.17s (0:02:35)
+    87 passed, 1 skipped in 267.20s (0:04:27)
     ```
 
     Every new row changes the picture (`settings_pc.py lighting`; the last line counts the older rows too):
@@ -280,9 +293,9 @@ Steps 4 to 9; more than three lamps; ray tracing, live bounced light, screen-spa
     metal-sun    MiddleCage faces [-0.99 -0.15  0.05]:   43 brightest pixels, value 147.1, at -116.2 degrees round the middle
     metal-sun    InnerCage  faces [-0.9  -0.26 -0.34]:   29 brightest pixels, value 242.7, at   88.4 degrees round the middle
     metal-sun    the three lie 103, 53, 155 degrees apart
-    metal-strip  OuterCage  faces [ 0.   -0.95  0.31]: 2301 brightest pixels, value 255.0, at  122.9 degrees round the middle
-    metal-strip  MiddleCage faces [-0.99 -0.15  0.05]:   49 brightest pixels, value 225.4, at   79.9 degrees round the middle
-    metal-strip  InnerCage  faces [-0.9  -0.26 -0.34]:   32 brightest pixels, value 239.2, at   94.0 degrees round the middle
+    metal-strip  OuterCage  faces [ 0.   -0.95  0.31]: 2306 brightest pixels, value 255.0, at  123.0 degrees round the middle
+    metal-strip  MiddleCage faces [-0.99 -0.15  0.05]:   47 brightest pixels, value 225.6, at   80.0 degrees round the middle
+    metal-strip  InnerCage  faces [-0.9  -0.26 -0.34]:   35 brightest pixels, value 239.1, at   94.0 degrees round the middle
     metal-strip  the three lie 43, 29, 14 degrees apart
     ```
 
@@ -322,7 +335,7 @@ Steps 4 to 9; more than three lamps; ray tracing, live bounced light, screen-spa
 - [x] **Shared state restored.** Nothing was put on a device.
 - [x] **Docs.** The lighting HOWTO's Lamps in a place, the shader HOWTO, the scripted light controls, the level README and the clock's plan.
 - [ ] **TODO.** The coordinator keeps it.
-- [ ] **Commits.** On `tourbillon-lighting`: `d1d5575da` lamps, `383927fbc` shadows, `8e8add953` strip, `55469f9f1` a form over a loading level, `b8b426d00` the checkbox. Merging is the coordinator's.
+- [ ] **Commits.** On `tourbillon-lighting`: `d1d5575da` lamps, `383927fbc` shadows, `8e8add953` strip, `55469f9f1` a form over a loading level, `b8b426d00` the checkbox, `e89dd540c` the varying limit. Merging is the coordinator's.
 - [ ] **Cleanup.** The worktree stays for the measurements.
 
 **Not verified:** anything on cast1, above all the cost of each step in the 20–40 s close-up and the stop when programs are first linked; Apple Metal; the web; impasto under a lamp in a real level (checked on the renderer alone); how it looks to you. No feature of steps 4 to 9 has been measured.

@@ -367,7 +367,7 @@ In Sea Stars choose **Surface → Cel** and enable caustics. **Cel lighting → 
 Run these checks from the checkout root. Use a desktop GL display for GLX, Chrome with Playwright for WebGL 2, and a Mac with Apple Metal tools for native shader compilation.
 
 ```sh
-python3 -m pytest -q -rs tests/test_material_shaders.py tests/test_style_shader_compile.py \
+python3 -m pytest -q -rs tests/test_material_shaders.py tests/test_style_shader_compile.py tests/test_shader_varyings.py \
   tests/test_impasto_webgl.py tests/test_metal_style_variants.py
 cargo test --offline --manifest-path wftools/textile-rs/Cargo.toml pack_lightmap_alongside_emission_and_water
 ```
@@ -382,6 +382,7 @@ cargo test --offline --manifest-path wftools/textile-rs/Cargo.toml pack_lightmap
 ### Keep the shader contract intact
 
 - Desktop GL injects GLSL 330 core. Android GLES and WebGL 2 inject GLSL ES 300 with high precision for floats and integers. Omit `#version` in bridge sources.
+- **Keep every program within 15 varying vectors.** OpenGL ES 3 and WebGL2 promise no more, and a program that does not link stops the engine. Desktop drivers allow 32, so linking there proves nothing. Run `python3 tests/test_shader_varyings.py` for the count of each kind; its test fails above 15. A `vec3` or `vec4` takes a whole vector for each array element, two `vec2` share one, and a `float` fits beside a `vec3`.
 - The built-in vertex locations are 0 position, 1 colour, 2 UV, 3 normal, 4 opacity, 5 dark palette, 6 light palette and, in the scene variant, 7 UV2. Read the current declarations in `kVS` before copying an example. The compact mesh path decodes normals before lighting.
 - Flat lighting uses one normal per face. For per-pixel diffuse lighting on a rigid, lit Standard mesh, export unit corner normals with Blender’s `wf_normal` attribute and write 1 to the actor’s `INDEXOF_PHONG` mailbox. Write 0 to restore Flat. Missing `NORM` data leaves face lighting in place. See the [Baseline example](../../wflevels/baseline/README.md#flat-and-phong-teapots).
 - Measure static and streaming paths separately. Static draws reuse uploaded normals. Streaming unpacks them each frame. Compare [FPS, CPU and GPU](../plans/2026-12-22-phong.html#cost) on matched geometry and report both Flat controls. A change smaller than the drift between controls needs another run. On Android use the [Cast1 procedure](../../wflevels/baseline/README.md#cpu-and-gpu-profiling-on-cast1) to check valid GPU sample counts and compare [three release runs](../plans/2026-12-22-phong.html#cast1).
@@ -399,6 +400,7 @@ cargo test --offline --manifest-path wftools/textile-rs/Cargo.toml pack_lightmap
 | Relief is barely visible even at 100% | Rebuild the level and engine from matching schemas. Check that the director writes 1 to global user mailbox 578 in Midnight Painters. |
 | No response | Verify the localhost port, both nonempty sources, and a running render loop. |
 | Compilation or link error | Read the returned log. Remove duplicate headers and match varying names, types and precision across stages. |
+| Links on the desktop, stops at launch on a TV or phone | Count the varyings with `tests/test_shader_varyings.py`. The log gives the device's own limit at startup: `modern backend: N varying vectors`. |
 | A reload succeeds but everything changes | The bridge replaced the general program. Restart before evaluating built-in variants. |
 | One object changes when another appears | Compare batch keys, texture bindings and the static and streaming paths. |
 | The relief looks inverted | Inspect V orientation after export, mirrored UVs and the slope sign with a known ridge. |
