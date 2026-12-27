@@ -2,6 +2,7 @@
 
 ## Open
 
+- [T2] **Repack the full WF Clocks with the tourbillon's fixed gears** before cast1 gets the full pack back: `clocks-full-18e1ccb4.apk` still has the old ones. See [the fix](docs/plans/2026-12-24-tourbillon-ring-joints.md#fixed-20261227-the-gears).
 - [wip T4] **Runtime lighting study on the Triple-axis Tourbillon** — highlights, relief and reflections worked out as the rings turn, to replace the painted-in light of the shipped Codex textures. Phases 0 and 1 done 2026-12-25 (unlit textures and relief; 42 fps on cast1, 30 in the close-up); Phase 2 (highlights) done and merged 2026-12-25: 13 live settings, a shader per group of parts, 30 fps on cast1 with Blinn-Phong, GGX and Brushed (Cel and Watercolor miss it), the shipped look unchanged; Phase 3 (control of the lighting, and a settings form with depth and opacity) approved 2026-12-26: first half (six lamp scenes, arrow-key steering, see-through form) merged 2026-12-26, 30 fps on cast1; the pack for Will to try is on cast1 since 2026-12-26 19:21 (J‑4fa1ef7f952d); after the try-out: Baseline with its form open again, the engine lighting measurements, then restore the full pack clocks-full-18e1ccb4.apk (or a newer one); relief and reflections follow. Also covers Ceramic glaze and normal mapping under Later shader comparisons. See [plan](docs/plans/2026-12-25-tourbillon-runtime-lighting.md). <!-- agent:afc0e3dd8f5d731cf -->
 - [wip T4] **Engine lighting: lamps for every material, ring shadows, strip lamp.** Steps 1 to 3 of nine ranked gaps; approved 2026-12-26; built, checked on the desktop and merged 2026-12-26, all off by default; left: measure what each costs on cast1 after Will's try-out. See [plan](docs/plans/2026-12-25-engine-lighting.md). <!-- agent:afc0e3dd8f5d731cf -->
 - [T3] **Walden Ducks at twelve ducklings on cast1** — profile Ducklings 12, Paddle on and off, and the whistle; the director takes 5 to 6 ms a frame at seven, so cut its cost if twelve falls under 30 fps. [plan](docs/plans/2026-12-23-walden-ducks-level.md#phase-5-record)
@@ -359,6 +360,7 @@
 
 ## Done
 
+- ✅ 2026-12-27 — [tourbillon-gears] Stand gears no longer flicker; inner gears mesh in one plane. See [plan](docs/plans/2026-12-24-tourbillon-ring-joints.md).
 - ✅ 2026-12-27 — [jellyfish-companions] slider stops at 12, so it stays within the engine's limit; desktop only. See [plan](docs/plans/2026-12-11-aquarium-tank-settings.md).
 - ✅ 2026-12-26 — [aquarium-settings-ids] IDs match in all 14 Aquarium levels and in Anamorphic Shards; desktop only. See [plan](docs/plans/2026-12-11-aquarium-tank-settings.md).
 - ✅ 2026-12-25 — [lighting-survey] compared our lighting with six engines on low-end devices. See [survey](docs/investigations/2026-12-25-lighting-capabilities-survey.md).
