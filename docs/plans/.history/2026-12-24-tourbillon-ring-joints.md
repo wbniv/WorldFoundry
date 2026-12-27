@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-27](https://github.com/wbniv/WorldFoundry/commit/0a8266c74) | Record the full WF Clocks pack that holds the tourbillon's fixed gears |
 | [2026-12-27](https://github.com/wbniv/WorldFoundry/commit/b9df9bb4a) | Tourbillon: the stand's gears no longer flicker and the inner gears mesh in one plane |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/5ace5271a) | Make levels say how their parts connect, and test it |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/1802323e4) | Close the tourbillon ring joints: passed on cast1 |
@@ -9,6 +10,11 @@
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/29815d72a) | Plan connected rings for the Triple-axis Tourbillon |
 
 <!--history-meta v1
+0a8266c74	author	Will Norris
+0a8266c74	added	1
+0a8266c74	deleted	1
+0a8266c74	files	1
+0a8266c74	body	Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqMvEdss8qsJZt9F1Uc
 b9df9bb4a	author	Will Norris
 b9df9bb4a	added	24
 b9df9bb4a	deleted	0

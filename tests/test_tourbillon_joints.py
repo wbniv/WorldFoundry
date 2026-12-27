@@ -364,6 +364,21 @@ def test_director_writes_the_model_angles(director):
             assert abs(writes[(indices["SecondBead"], ids[axis + "_POS"])] - value) < .002, (second_of_day, axis)
 
 
+@pytest.mark.parametrize("hour, minute", [(3, 0), (9, 0), (11, 11), (15, 20), (20, 47)])
+def test_director_the_hands_point_at_the_time_as_you_see_it(director, hour, minute):
+    """Where each hand's tip lands on the dial, not whether an angle matches a model: until 2026-12-27 both had the
+    same wrong sign, so 3 o'clock read as 9 and every check passed."""
+    import model
+    host, indices, ids = director
+    assert all(key[1] < joints.DIAL_POS[1] for key in model.CAMERA_KEYS)      # always in front: +x is to the right
+    host.clear()
+    *_, writes = host.frame(hour * 3600 + minute * 60)
+    for name, length, clock in (("HourHand", .51, (hour % 12 + minute / 60) / 12), ("MinuteHand", .78, minute / 60)):
+        tip = max(joints.hand(name, length, .05).vertices, key=lambda v: v[2])
+        x, _, z = joints.apply(joints.ry(writes[(indices[name], ids["ROTATION_B"])]), (0, 0, tip[2]))
+        assert abs((math.atan2(x, z) / math.tau - clock + .5) % 1 - .5) < .002, (name, hour, minute)
+
+
 def test_no_object_in_the_built_level_lost_its_class():
     # A settings schema compiled without the class list leaves its object with MovementClass 0 (2026-12-24).
     level = (LEVEL / "triple_axis_tourbillon.lev").read_text()

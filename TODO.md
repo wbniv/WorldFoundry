@@ -359,6 +359,7 @@
 
 ## Done
 
+- ✅ 2026-12-27 — [tourbillon-hands] The dial's hands ran backwards (15:00 read 9:00); fixed, with a test. See [plan](docs/plans/2026-12-24-tourbillon-ring-joints.md).
 - ✅ 2026-12-27 — [clocks-repack] Full WF Clocks `cc0b68ab` holds the fixed gears and the new lamps; goes on cast1 after the try-out. See [plan](docs/plans/2026-12-24-tourbillon-ring-joints.md#fixed-20261227-the-gears).
 - ✅ 2026-12-27 — [tourbillon-gears] Stand gears no longer flicker; inner gears mesh in one plane. See [plan](docs/plans/2026-12-24-tourbillon-ring-joints.md).
 - ✅ 2026-12-27 — [jellyfish-companions] slider stops at 12, so it stays within the engine's limit; desktop only. See [plan](docs/plans/2026-12-11-aquarium-tank-settings.md).

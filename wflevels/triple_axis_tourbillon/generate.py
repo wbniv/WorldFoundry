@@ -390,8 +390,8 @@ for name in moving['Balance']:
     lines += turn(name,'tb-bal-a','tb-bal-b','tb-bal-c')
 lines += [f' tb-si1 {-joints.R_OUTER} * INDEXOF_Y_POS {idx["SecondBead"]} write-actor-mailbox',
           f' tb-co1 {joints.R_OUTER} * {joints.CENTRE[2]} + INDEXOF_Z_POS {idx["SecondBead"]} write-actor-mailbox',
-          f' tb-hour negate INDEXOF_ROTATION_B {idx["HourHand"]} write-actor-mailbox',
-          f' tb-minute negate INDEXOF_ROTATION_B {idx["MinuteHand"]} write-actor-mailbox']
+          f' tb-hour INDEXOF_ROTATION_B {idx["HourHand"]} write-actor-mailbox',
+          f' tb-minute INDEXOF_ROTATION_B {idx["MinuteHand"]} write-actor-mailbox']
 for name in (*(n for names in moving.values() for n in names),'SecondBead','HourHand','MinuteHand'):
     lines.append(f' 0 0 {idx[name]} fish-deform')
 lines.append(f' {idx["TourbillonSettings"]} {drift} property@ if 0 <> else drop 0 then if')

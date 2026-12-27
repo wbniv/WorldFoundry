@@ -44,7 +44,7 @@ with path.with_suffix('.log').open('w') as log:
                 value=v.get((ids[name],mb),0.0)
                 assert abs((value-angle+.5)%1-.5)<.003,(name,mb,value,angle)
         for name,key in (('HourHand','hour'),('MinuteHand','minute')):
-            assert abs((v[(ids[name],3013)]+phase[key]+.5)%1-.5)<.003,(name,v[(ids[name],3013)],phase[key])
+            assert abs((v[(ids[name],3013)]-phase[key]+.5)%1-.5)<.003,(name,v[(ids[name],3013)],phase[key])
         assert math.dist((v[(ids['SecondBead'],3010)],v[(ids['SecondBead'],3011)]),joints.bead_position(t)[1:])<.04
         camera=model.CAMERA_STILL if '--property=TourbillonSettings.Camera drift=1' in args else model.camera_pose(s)
         for i,expected in enumerate(camera):

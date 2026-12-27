@@ -216,6 +216,23 @@ $ python3 -m pytest -q (the other tourbillon, metal and form tests)
 
 Nine tests are new: six look for shared planes in each part, one proves that check sees the old stand, and two hold the inner gears in one plane with their teeth meshed. The [level checklist](../howto/screensaver-level-checklist.md#design-and-authoring) now asks for the same check. The full WF Clocks pack with it is `clocks-full-cc0b68ab.apk` (27 clocks). The other 26 were not rebuilt; each runs in the new debug engine and draws its scene. **Not verified:** a Chromecast; cast1 was not accepting a control connection.
 
+### Fixed 2026‑12‑27: the hands ran backwards
+
+The first picture of the new gears on cast2, taken at 11:11, showed about 12:49. Both hands turned the wrong way, and had since the level was first built on 2026‑11‑24. The director negated both angles. The engine check (`capture_pc.py`) expected the same negated angles, so it passed.
+
+![The dial at 15:00 before and after](2026-12-24-tourbillon-ring-joints/hands-fixed.png)
+
+The new test works out where each hand's tip lands as you see it, at five times. It failed on all five before the fix:
+
+```console
+$ python3 -m pytest -q tests/test_tourbillon_joints.py -k director      # before
+5 failed, 1 passed, 23 deselected in 5.38s
+$ python3 -m pytest -q tests/test_tourbillon_joints.py -k director      # after
+6 passed, 23 deselected in 4.61s
+```
+
+All 27 clocks were photographed at 15:20 (and 20:00). No other dial that could be seen in them is mirrored; Cuckoo Village and Midnight Painters had none in view.
+
 ### Checklist
 
 - [x] **Tests.** 15 new and 62 existing tourbillon and clock tests pass.

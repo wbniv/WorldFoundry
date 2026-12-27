@@ -56,6 +56,10 @@ point, not a completed release audit of the Aquarium roster.
       ([what was wrong and the fix](../plans/2026-12-24-tourbillon-ring-joints.md)).
 - [ ] For clock or calendar content, verify real local time, date, time zone
       and relevant transitions on the intended host.
+- [ ] For a dial with hands, read the time off a picture taken at 15:20 or another
+      time that looks different in a mirror; 12:00 and 6:00 do not. Test where the
+      hand's tip lands, not its angle: the Tourbillon's hands ran backwards for a
+      month because the model it was checked against had the same wrong sign.
 - [ ] For clock levels, make AM and PM distinguishable in the scene; changes in
       daylight, window lights or lamps are common techniques. Check both periods
       and their transitions against the local time.
