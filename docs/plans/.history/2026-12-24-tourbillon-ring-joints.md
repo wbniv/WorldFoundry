@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/5ace5271a) | Make levels say how their parts connect, and test it |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/1802323e4) | Close the tourbillon ring joints: passed on cast1 |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/949bdee72) | Record cast1 frame rates with the starry sky and connected rings |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/5171f7320) | Restore the tourbillon settings object's class and fix the rollover check |
@@ -7,6 +8,11 @@
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/29815d72a) | Plan connected rings for the Triple-axis Tourbillon |
 
 <!--history-meta v1
+5ace5271a	author	Will Norris
+5ace5271a	added	2
+5ace5271a	deleted	0
+5ace5271a	files	1
+5ace5271a	body	The tourbillon shipped with no ring mounted on another: its plan never said\nthe parts connect, and its checks only compared the engine with the model.\nThe level checklist now asks for the mounts in the plan with a test from the\nmodel alone, a capture beside the concept picture against a written list,\nand never the engine-matches-model check on its own. The village plan\ntemplate carries the same gates, with the nested rotations HOWTO.\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqMwFQ6ccdpbpsRCBAH
 1802323e4	author	Will Norris
 1802323e4	added	5
 1802323e4	deleted	3

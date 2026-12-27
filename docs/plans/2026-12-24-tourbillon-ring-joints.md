@@ -192,6 +192,30 @@ No engine code, and no settings change. Phase 1 is `joints.py` with its tests, p
 
 **Not verified:** a TV or a phone by eye, and the motion itself (only stills and angles).
 
+### Fixed 2026‑12‑27: the gears
+
+Will, watching the clock: "flickering of gears at base of stand (z-buffer fighting, probably)" and "the inner-most gears plane do not seem to be aligned correctly with gear above".
+
+| Fault | Cause | Fix |
+|---|---|---|
+| The stand's gears flicker | Three wheels 0.08 thick, stacked 0.08 apart: each top shared a plane with the next underside, and the hub pin's end with the top wheel. | Wheels 0.05 thick with 0.02 of air between them, a pin that stands proud, and no undersides, which the camera never sees. |
+| The inner gears are out of line | Seven wheels at seven depths, none centred on the balance's axle. The axle cut through the largest one's rim, and two pairs cut into each other. | One plane: a wheel on the axle and six round it, all with teeth of one size, each turned so its tooth sits in the middle wheel's gap. |
+| The inner ring's pins could flicker (found by the new test) | Their flat sides were 0.002 proud of the ring's face. | Slightly thicker pins. |
+
+![The gears before and after, in the desktop engine](2026-12-24-tourbillon-ring-joints/gears-fixed.png)
+
+The small wheels still do not turn against each other; they ride round with the inner ring, as before. Their teeth now have one size, so they could.
+
+```console
+$ python3 -m pytest tests/test_tourbillon_joints.py -q
+24 passed in 35.43s
+$ python3 -m pytest -q (the other tourbillon, metal and form tests)
+25 passed in 13.19s
+19 passed in 46.14s
+```
+
+Nine tests are new: six look for shared planes in each part, one proves that check sees the old stand, and two hold the inner gears in one plane with their teeth meshed. The [level checklist](../howto/screensaver-level-checklist.md#design-and-authoring) now asks for the same check. **Not verified:** a Chromecast; cast1 was not accepting a control connection.
+
 ### Checklist
 
 - [x] **Tests.** 15 new and 62 existing tourbillon and clock tests pass.

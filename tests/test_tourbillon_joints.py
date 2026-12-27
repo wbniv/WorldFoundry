@@ -185,6 +185,145 @@ def test_one_piece_the_small_wheels_sit_on_the_inner_ring():
     assert islands(whole) == 1
 
 
+# --- Faces that share a plane --------------------------------------------------------------------------------------
+
+APART = .012       # what a 16-bit depth buffer can still tell apart at the clock's distance, several times over
+
+
+def clip(subject, window):
+    """The part of one convex polygon inside another, both counter-clockwise in 2D."""
+    for (ax, ay), (bx, by) in zip(window, window[1:] + window[:1]):
+        side = [(bx - ax) * (y - ay) - (by - ay) * (x - ax) for x, y in subject]
+        out = []
+        for i, (p, d) in enumerate(zip(subject, side)):
+            q, e = subject[i - 1], side[i - 1]
+            if (d >= 0) != (e >= 0):
+                k = e / (e - d)
+                out.append((q[0] + (p[0] - q[0]) * k, q[1] + (p[1] - q[1]) * k))
+            if d >= 0:
+                out.append(p)
+        subject = out
+        if len(subject) < 3:
+            return []
+    return subject
+
+
+def area(poly):
+    return sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(poly, poly[1:] + poly[:1])) / 2
+
+
+def solid_at(points, flat, uv, alpha):
+    """Whether the picture on a face is solid at each point (flat and uv are the face's corners, in its plane and picture)."""
+    if uv is None or alpha is None:
+        return np.ones(len(points), bool)
+    fit = np.linalg.lstsq(np.c_[np.array(flat), np.ones(len(flat))], np.array(uv), rcond=None)[0]
+    u, v = (np.c_[points, np.ones(len(points))] @ fit).T
+    h, w = alpha.shape
+    return alpha[np.clip((v * h).astype(int), 0, h - 1), np.clip((u * w).astype(int), 0, w - 1)] == 255
+
+
+def fights(mesh, alphas):
+    """Pairs of faces that would flicker: different surfaces, one plane, both solid at the same place."""
+    planes = {}
+    for face, key, uv in zip(mesh.faces, mesh.colors, mesh.uvs):
+        p = np.array([mesh.vertices[i] for i in face], float)
+        n = np.array(joints.face_normal([tuple(v) for v in p]), float)
+        if np.linalg.norm(n) < 1e-9:
+            continue
+        n /= np.linalg.norm(n)
+        n *= np.sign(n[np.argmax(np.abs(n) > 1e-6)])
+        planes.setdefault(tuple(np.round(n, 3) + 0.0), []).append((float(p[0] @ n), p, key, uv))
+    found = set()
+    for n, faces in planes.items():
+        n = np.array(n)
+        u = np.cross(n, (1, 0, 0) if abs(n[0]) < .9 else (0, 1, 0))
+        u /= np.linalg.norm(u)
+        v = np.cross(n, u)
+        faces.sort(key=lambda f: f[0])
+        for i, (d, p, key, uv) in enumerate(faces):
+            for e, q, other, uv2 in faces[i + 1:]:
+                if e - d >= APART:
+                    break
+                if key == other and uv is None and uv2 is None:
+                    continue                                       # one flat colour: nothing to see
+                flats = []
+                for points in (p, q):
+                    flat = [(float(w @ u), float(w @ v)) for w in points]
+                    flats.append(flat)
+                a, b = (f if area(f) > 0 else f[::-1] for f in flats)
+                both = clip(a, b)
+                if not both or area(both) < 2e-5:
+                    continue
+                lo, hi = np.min(both, 0), np.max(both, 0)
+                x, y = np.meshgrid(*(np.linspace(l, h, max(3, int((h - l) / .004))) for l, h in zip(lo, hi)))
+                grid = np.c_[x.ravel(), y.ravel()]
+                for (ax, ay), (bx, by) in zip(both, both[1:] + both[:1]):
+                    grid = grid[(bx - ax) * (grid[:, 1] - ay) - (by - ay) * (grid[:, 0] - ax) > 0]
+                if (solid_at(grid, flats[0], uv, alphas.get(key)) & solid_at(grid, flats[1], uv2, alphas.get(other))).any():
+                    found.add((key, other, round(d, 3), round(e, 3)))
+    return found
+
+
+@pytest.fixture(scope="module")
+def alphas():
+    import textures
+    painted = textures.build(radii=(joints.R_OUTER, joints.R_MIDDLE, joints.R_INNER), top=joints.TOP, arm_length=joints.ARM_LENGTH)
+    return {key: painted[key][..., 3] for key in textures.CUTOUT}
+
+
+def test_flicker_the_check_sees_two_wheels_in_one_plane(alphas):
+    mesh = joints.Mesh("stand")            # as the stand's wheels were until 2026-12-27
+    joints.wheel(mesh, (0, 0, .65), 1.25, "z", "geara", .08, sides=24)
+    joints.wheel(mesh, (0, 0, .73), .86, "z", "gearb", .08, sides=24)
+    assert ("geara", "gearb", .69, .69) in fights(mesh, alphas) or ("gearb", "geara", .69, .69) in fights(mesh, alphas)
+
+
+@pytest.mark.parametrize("name", ["OuterCage", "MiddleCage", "InnerCage", "Balance", "Movement", "Pedestal, lamps and dial"])
+def test_flicker_no_two_surfaces_share_a_plane(name, alphas):
+    assert fights(assemblies()[name], alphas) == set()
+
+
+# --- The small wheels ----------------------------------------------------------------------------------------------
+
+def test_train_one_plane_and_one_wheel_on_the_balance_axle():
+    wheels = joints.train()
+    assert len(wheels) == 7
+    assert [(x, z) for x, z, *_ in wheels if math.hypot(x, z) < 1e-9] == [(0, 0)]
+    faces = {round(joints.TRAIN_Y + s * .025, 6) for s in (-1, 1)}
+    movement = joints.movement()
+    for face, key in zip(movement.faces, movement.colors):
+        if key in joints.TEETH:
+            assert {round(movement.vertices[i][1], 6) for i in face} <= faces
+    # nothing but the middle wheel is anywhere near the balance's axle
+    assert all(math.hypot(x, z) - r > .1 for x, z, r, *_ in wheels[1:])
+
+
+def test_train_the_teeth_mesh_without_touching(alphas):
+    """In the pictures themselves: at each meeting point teeth from both wheels reach past each other, none overlap."""
+    def solid(wheel, x, z):
+        cx, cz, r, turn, key = wheel
+        rho, a = np.hypot(x - cx, z - cz) / r, np.arctan2(z - cz, x - cx) - turn
+        h, w = alphas[key].shape
+        u, v = .5 + .5 * rho * np.cos(a), .5 - .5 * rho * np.sin(a)
+        inside = rho < 1
+        return inside & (alphas[key][np.clip((v * h).astype(int), 0, h - 1), np.clip((u * w).astype(int), 0, w - 1)] == 255)
+    wheels = joints.train()
+    x, z = np.meshgrid(np.arange(-1.1, 1.1, .002), np.arange(-1.1, 1.1, .002))
+    cover = [solid(w, x, z) for w in wheels]
+    for i, a in enumerate(cover):
+        for j in range(i + 1, len(cover)):
+            assert not (a & cover[j]).any(), (i, j)
+    hub = wheels[0]
+    for wheel in wheels[1:]:
+        d = math.hypot(wheel[0], wheel[1])
+        assert d < joints.TIP * (hub[2] + wheel[2]) - .02           # the tips pass each other
+        for w in (hub, wheel):                                      # same tooth size, so they could turn together
+            assert math.isclose(w[2] / joints.TEETH[w[4]], joints.MODULE)
+    for n, a in enumerate(wheels[1:], 1):                           # and neighbours in the circle stay apart
+        for b in wheels[n + 1:]:
+            assert math.hypot(a[0] - b[0], a[1] - b[1]) > joints.TIP * (a[2] + b[2]) + .02
+
+
 # --- The director in the shipped zForth VM -------------------------------------------------------------------------
 
 @pytest.fixture(scope="module")

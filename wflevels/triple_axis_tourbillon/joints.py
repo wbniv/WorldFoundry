@@ -41,11 +41,26 @@ JOINTS = (
     ('InnerCage', 'MiddleCage', (1, 0, 0), R_MIDDLE - RAIL),
     ('Balance', 'InnerCage', (0, 1, 0), R_INNER - RAIL),
 )
-# (x, z, y, radius, texture) of the small wheels, all behind the balance wheel.
-WHEELS = ((-.32, -.22, .40, .40, 'gearc'), (.38, .16, .43, .28, 'geard'), (.02, .48, .45, .18, 'gearc'),
-          (.34, -.43, .50, .23, 'gearc'), (-.54, .30, .54, .20, 'geard'), (.03, -.63, .57, .15, 'gearc'),
-          (.61, .46, .59, .13, 'gearc'))
+# The small wheels behind the balance: one on the balance's own axle and six round it, all in one plane, their teeth
+# in the middle one's gaps. Teeth of one size mesh, so a wheel's radius follows from how many its picture has.
+TRAIN_Y, MODULE = .46, .0165
+TEETH = {'geara': 24, 'gearb': 20, 'gearc': 16, 'geard': 14}     # as textures.py paints them
+TIP, ROOT = .98, .84                                             # of a wheel's radius, in its picture
+HUB = 'geara'
+AROUND = ('gearb', 'gearc', 'geard', 'gearc', 'geard', 'gearc')  # every 60 degrees from +x: steel, brass, steel...
 EDGE = {'geara': 'brass', 'gearb': 'steel', 'gearc': 'brass', 'geard': 'steel'}   # what a wheel's rim is made of
+
+
+def train():
+    """(x, z, radius, turn, texture) of each small wheel; `turn` is how far its picture is turned, in radians."""
+    hub = MODULE * TEETH[HUB]
+    wheels = [(0.0, 0.0, hub, 0.0, HUB)]
+    for n, key in enumerate(AROUND):
+        a, r = math.tau * n / len(AROUND), MODULE * TEETH[key]
+        reach = max(TIP * hub + ROOT * r, TIP * r + ROOT * hub) + .004      # tips just clear of the other's roots
+        # The middle wheel has a gap at every sixth of a turn, so this one needs a tooth pointing back at it.
+        wheels.append((reach * math.cos(a), reach * math.sin(a), r, a + math.pi - math.pi / TEETH[key], key))
+    return wheels
 
 
 # --- Rotations, in revolutions: the engine builds an actor's matrix as Rz(c) . Ry(b) . Rx(a) -----------------------
@@ -157,11 +172,12 @@ def _circle(centre, r, axis, a):
     return tuple(p)
 
 
-def disc(mesh, centre, r, axis, material, out, sides=16):
-    """A polygon with a whole round texture on it: the texture's edge is the circle through the corners."""
+def disc(mesh, centre, r, axis, material, out, sides=16, turn=0.0):
+    """A polygon with a whole round texture on it, turned by `turn` radians: the texture's edge is the circle through
+    the corners."""
     angles = [math.tau * n / sides for n in range(sides)]
     mesh.facing([_circle(centre, r, axis, a) for a in angles], material,
-                [(.5 + .5 * math.cos(a), .5 - .5 * math.sin(a)) for a in angles], out)
+                [(.5 + .5 * math.cos(a - turn), .5 - .5 * math.sin(a - turn)) for a in angles], out)
 
 
 def tube(mesh, centre, r, axis, length, material, sides=16):
@@ -178,14 +194,14 @@ def tube(mesh, centre, r, axis, length, material, sides=16):
         mesh.facing(quad, material, _edge_uv(material, n), out)
 
 
-def wheel(mesh, centre, r, axis, material, thick, sides=16):
+def wheel(mesh, centre, r, axis, material, thick, sides=16, turn=0.0, faces=(-1, 1)):
     """A toothed wheel: its two painted faces and the wall between them at the root of the teeth."""
     k = 'xyz'.index(axis)
-    for side in (-1, 1):
+    for side in faces:
         c, out = list(centre), [0, 0, 0]
         c[k] += side * thick / 2
         out[k] = side
-        disc(mesh, tuple(c), r, axis, material, tuple(out), sides)
+        disc(mesh, tuple(c), r, axis, material, tuple(out), sides, turn)
     tube(mesh, centre, r * .84, axis, thick, EDGE[material], sides)
 
 
@@ -282,8 +298,10 @@ def pedestal():
         for end in (-.16, .16):
             disc(base, (cover[0] + end, 0, CENTRE[2]), .36, 'x', 'bearcap', (end, 0, 0))
         base.sphere((side * ARM_X, 0, CENTRE[2]), .17, 'goldlight', segments=12, rings=6)   # the ball the pin runs in
-    for r, z, material in ((1.25, .61, 'geara'), (.86, .69, 'gearb'), (.51, .77, 'geara')):
-        wheel(base, (0, 0, z + .04), r, 'z', material, .08, sides=24)
+    # Air between the wheels, and under them: two faces in one plane flicker as the camera moves. No undersides: the
+    # camera is always above, and through the gaps they showed as a second row of teeth.
+    for r, z, material in ((1.25, .67, 'geara'), (.86, .74, 'gearb'), (.51, .81, 'geara')):
+        wheel(base, (0, 0, z), r, 'z', material, .05, sides=24, faces=(1,))
     base.sphere((0, 0, .70), .12, 'goldshade', segments=12, rings=6)   # the hub the three wheels share
     rod(base, (0, 0, .57), (0, 0, .85), .06, 'steel')
     return base
@@ -310,10 +328,13 @@ def movement():
     mesh = Mesh('movement')
     reach = math.sqrt((R_INNER - RAIL) ** 2 - PLATE_Y ** 2)   # a chord that ends inside the inner ring's band
     mesh.box((-reach, PLATE_Y - .03, -.045), (reach, PLATE_Y + .03, .045), 'brass')
-    for x, z, y, r, material in WHEELS:
-        mesh.beam((0, 0), (x, z), .07, PLATE_Y - .02, PLATE_Y + .02, 'steel')
-        rod(mesh, (x, y, z), (x, PLATE_Y, z), .03, 'steel', sides=8)
-        wheel(mesh, (x, y, z), r + .08, 'y', material, .05)
+    rod(mesh, (0, PLATE_Y - .045, 0), (0, PLATE_Y + .045, 0), .11, 'steel', sides=16)      # the boss the arms leave from
+    for n, (x, z, r, turn, material) in enumerate(train()):
+        d = math.hypot(x, z)
+        if abs(z) > .05:             # the wheels on the bar itself need no arm
+            mesh.beam((.08 * x / d, .08 * z / d), (x, z), .07, PLATE_Y - .02, PLATE_Y + .02, 'steel')
+        rod(mesh, (x, TRAIN_Y, z), (x, PLATE_Y, z), .03 if n else .055, 'steel', sides=8 if n else 12)  # a sleeve on the axle
+        wheel(mesh, (x, TRAIN_Y, z), r, 'y', material, .05, turn=turn)
     return mesh
 
 
@@ -329,7 +350,7 @@ def parts():
     return {
         'OuterCage': (bodies['OuterCage'], _pins('outer_pins', (1, 0, 0), R_OUTER, ARM_X, .065, 'steel')),
         'MiddleCage': (bodies['MiddleCage'], _pins('middle_pins', (0, 0, 1), R_MIDDLE, R_OUTER - RAIL, .055, 'steel')),
-        'InnerCage': (bodies['InnerCage'], _pins('inner_pins', (1, 0, 0), R_INNER, R_MIDDLE - RAIL, .055, 'steel')),
+        'InnerCage': (bodies['InnerCage'], _pins('inner_pins', (1, 0, 0), R_INNER, R_MIDDLE - RAIL, .068, 'steel')),
         'Balance': (balance(), _pins('staff', (0, 1, 0), 0, R_INNER - RAIL, .035, 'steel')),
     }
 

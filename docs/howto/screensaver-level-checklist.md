@@ -43,6 +43,11 @@ point, not a completed release audit of the Aquarium roster.
       each mount stays together through the whole cycle, nothing passes through
       anything else, and each mesh is one piece. See
       [parts that turn inside turning parts](nested-rotations.md).
+- [ ] No two different surfaces share a plane, or lie closer than 0.012 units, where
+      both can be seen: they flicker as the camera moves. Leave air between stacked
+      parts, and test the model for it. Copy `fights()` from
+      [test_tourbillon_joints.py](../../tests/test_tourbillon_joints.py), which also
+      looks at the holes in cut-out pictures. Wheels that should mesh share one plane.
 - [ ] Never let "the engine matches the model" be the only check: it passes when
       the model is wrong. At least one verification step tests what the viewer
       is meant to see. The Triple-axis Tourbillon shipped with no ring mounted
