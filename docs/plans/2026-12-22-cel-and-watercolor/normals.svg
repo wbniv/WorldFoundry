@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 422" width="1120" height="422" role="img" aria-labelledby="title desc">
+<title id="title">One shape, two ways to shade it</title><desc id="desc">Cross-section through two neighbouring triangles. The original normals are parallel within each face. Interpolated normals rotate across the same straight edges.</desc>
+<rect width="1120" height="422" rx="18" fill="#f7f9f8"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#17334b">
+<text x="32" y="41" font-size="27" font-weight="700" fill="#17334b" text-anchor="start">01    Same geometry, different surface directions</text>
+<text x="33" y="75" font-size="20" font-weight="400" fill="#435f72" text-anchor="start">A slice through two triangles on a rounded surface. Each arrow is a shading normal.</text>
+<path d="M560.00 102.00 L560.00 398.00" stroke="#c9d6dc" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<text x="280" y="132" font-size="23" font-weight="700" fill="#b34222" text-anchor="middle">Flat · one direction per face</text>
+<path d="M112 332 L280 248 L448 332 V351 H112Z" fill="#dbe5e8"/>
+<path d="M112.00 332.00 L280.00 248.00" stroke="#17334b" stroke-width="4" stroke-dasharray="none" fill="none"/>
+<path d="M280.00 248.00 L448.00 332.00" stroke="#17334b" stroke-width="4" stroke-dasharray="none" fill="none"/>
+<path d="M280.00 249.00 L280.00 351.00" stroke="#435f72" stroke-width="2" stroke-dasharray="5 5" fill="none"/>
+<circle cx="112.00" cy="332.00" r="6" fill="#17334b"/>
+<circle cx="280.00" cy="248.00" r="6" fill="#17334b"/>
+<circle cx="448.00" cy="332.00" r="6" fill="#17334b"/>
+<path d="M122.08 326.96 L88.99 260.77" stroke="#b34222" stroke-width="3.5" stroke-dasharray="none" fill="none"/>
+<path d="M88.99 260.77 l0.00 13.42 l10.73 -5.37 Z" fill="#b34222"/>
+<circle cx="122.08" cy="326.96" r="4" fill="#b34222"/>
+<path d="M172.48 301.76 L139.39 235.57" stroke="#b34222" stroke-width="3.5" stroke-dasharray="none" fill="none"/>
+<path d="M139.39 235.57 l0.00 13.42 l10.73 -5.37 Z" fill="#b34222"/>
+<circle cx="172.48" cy="301.76" r="4" fill="#b34222"/>
+<path d="M221.20 277.40 L188.11 211.21" stroke="#b34222" stroke-width="3.5" stroke-dasharray="none" fill="none"/>
+<path d="M188.11 211.21 l0.00 13.42 l10.73 -5.37 Z" fill="#b34222"/>
+<circle cx="221.20" cy="277.40" r="4" fill="#b34222"/>
+<path d="M269.92 253.04 L236.83 186.85" stroke="#b34222" stroke-width="3.5" stroke-dasharray="none" fill="none"/>
+<path d="M236.83 186.85 l0.00 13.42 l10.73 -5.37 Z" fill="#b34222"/>
+<circle cx="269.92" cy="253.04" r="4" fill="#b34222"/>
+<path d="M290.08 253.04 L323.17 186.85" stroke="#b34222" stroke-width="3.5" stroke-dasharray="none" fill="none"/>
+<path d="M323.17 186.85 l-10.73 8.05 l10.73 5.37 Z" fill="#b34222"/>
+<circle cx="290.08" cy="253.04" r="4" fill="#b34222"/>
+<path d="M338.80 277.40 L371.89 211.21" stroke="#b34222" stroke-width="3.5" stroke-dasharray="none" fill="none"/>
+<path d="M371.89 211.21 l-10.73 8.05 l10.73 5.37 Z" fill="#b34222"/>
+<circle cx="338.80" cy="277.40" r="4" fill="#b34222"/>
+<path d="M387.52 301.76 L420.61 235.57" stroke="#b34222" stroke-width="3.5" stroke-dasharray="none" fill="none"/>
+<path d="M420.61 235.57 l-10.73 8.05 l10.73 5.37 Z" fill="#b34222"/>
+<circle cx="387.52" cy="301.76" r="4" fill="#b34222"/>
+<path d="M437.92 326.96 L471.01 260.77" stroke="#b34222" stroke-width="3.5" stroke-dasharray="none" fill="none"/>
+<path d="M471.01 260.77 l-10.73 8.05 l10.73 5.37 Z" fill="#b34222"/>
+<circle cx="437.92" cy="326.96" r="4" fill="#b34222"/>
+<text x="280" y="389" font-size="20" font-weight="400" fill="#435f72" text-anchor="middle">The direction jumps at the shared edge.</text>
+<text x="840" y="132" font-size="23" font-weight="700" fill="#007868" text-anchor="middle">Phong and cel · smooth normals</text>
+<path d="M672 332 L840 248 L1008 332 V351 H672Z" fill="#dbe5e8"/>
+<path d="M672.00 332.00 L840.00 248.00" stroke="#17334b" stroke-width="4" stroke-dasharray="none" fill="none"/>
+<path d="M840.00 248.00 L1008.00 332.00" stroke="#17334b" stroke-width="4" stroke-dasharray="none" fill="none"/>
+<path d="M840.00 249.00 L840.00 351.00" stroke="#435f72" stroke-width="2" stroke-dasharray="5 5" fill="none"/>
+<circle cx="672.00" cy="332.00" r="6" fill="#17334b"/>
+<circle cx="840.00" cy="248.00" r="6" fill="#17334b"/>
+<circle cx="1008.00" cy="332.00" r="6" fill="#17334b"/>
+<path d="M672.00 332.00 L612.80 287.60" stroke="#007868" stroke-width="3.5" stroke-dasharray="none" fill="none"/>
+<path d="M612.80 287.60 l6.00 12.00 l7.20 -9.60 Z" fill="#007868"/>
+<circle cx="672.00" cy="332.00" r="4" fill="#007868"/>
+<path d="M714.00 311.00 L665.84 254.82" stroke="#007868" stroke-width="3.5" stroke-dasharray="none" fill="none"/>
+<path d="M665.84 254.82 l3.25 13.02 l9.11 -7.81 Z" fill="#007868"/>
+<circle cx="714.00" cy="311.00" r="4" fill="#007868"/>
+<path d="M756.00 290.00 L722.91 223.81" stroke="#007868" stroke-width="3.5" stroke-dasharray="none" fill="none"/>
+<path d="M722.91 223.81 l0.00 13.42 l10.73 -5.37 Z" fill="#007868"/>
+<circle cx="756.00" cy="290.00" r="4" fill="#007868"/>
+<path d="M798.00 269.00 L781.95 196.76" stroke="#007868" stroke-width="3.5" stroke-dasharray="none" fill="none"/>
+<path d="M781.95 196.76 l-3.25 13.02 l11.71 -2.60 Z" fill="#007868"/>
+<circle cx="798.00" cy="269.00" r="4" fill="#007868"/>
+<path d="M840.00 248.00 L840.00 174.00" stroke="#007868" stroke-width="3.5" stroke-dasharray="none" fill="none"/>
+<path d="M840.00 174.00 l-6.00 12.00 l12.00 0.00 Z" fill="#007868"/>
+<circle cx="840.00" cy="248.00" r="4" fill="#007868"/>
+<path d="M882.00 269.00 L898.05 196.76" stroke="#007868" stroke-width="3.5" stroke-dasharray="none" fill="none"/>
+<path d="M898.05 196.76 l-8.46 10.41 l11.71 2.60 Z" fill="#007868"/>
+<circle cx="882.00" cy="269.00" r="4" fill="#007868"/>
+<path d="M924.00 290.00 L957.09 223.81" stroke="#007868" stroke-width="3.5" stroke-dasharray="none" fill="none"/>
+<path d="M957.09 223.81 l-10.73 8.05 l10.73 5.37 Z" fill="#007868"/>
+<circle cx="924.00" cy="290.00" r="4" fill="#007868"/>
+<path d="M966.00 311.00 L1014.16 254.82" stroke="#007868" stroke-width="3.5" stroke-dasharray="none" fill="none"/>
+<path d="M1014.16 254.82 l-12.37 5.21 l9.11 7.81 Z" fill="#007868"/>
+<circle cx="966.00" cy="311.00" r="4" fill="#007868"/>
+<path d="M1008.00 332.00 L1067.20 287.60" stroke="#007868" stroke-width="3.5" stroke-dasharray="none" fill="none"/>
+<path d="M1067.20 287.60 l-13.20 2.40 l7.20 9.60 Z" fill="#007868"/>
+<circle cx="1008.00" cy="332.00" r="4" fill="#007868"/>
+<text x="840" y="389" font-size="20" font-weight="400" fill="#435f72" text-anchor="middle">The direction turns across the surface.</text>
+</g></svg>

@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-23](https://github.com/wbniv/WorldFoundry/commit/b61f19085) | Document grounded shader and Sea Stars Cast1 results across renderer and level guides |
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/6b316329a) | Record grounded Cast1 static trials and reproducible shader profiling controls |
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/3f8326f66) | Add per-material Cel shading, ground all three Baseline rows and highlight Sea Stars caustics |
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/041b80961) | Refresh Aquarium exports and phone settings for updated field indices and clarify shader status |
@@ -10,6 +11,10 @@
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/2631606f2) | Plan shared Phong and cel shading, Baseline teapot rows and Watercolor lighting trials |
 
 <!--history-meta v1
+b61f19085	author	Will Norris
+b61f19085	added	20
+b61f19085	deleted	9
+b61f19085	files	1
 6b316329a	author	Will Norris
 6b316329a	added	3
 6b316329a	deleted	1
