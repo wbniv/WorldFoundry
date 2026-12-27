@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-27](https://github.com/wbniv/WorldFoundry/commit/b9df9bb4a) | Tourbillon: the stand's gears no longer flicker and the inner gears mesh in one plane |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/5ace5271a) | Make levels say how their parts connect, and test it |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/1802323e4) | Close the tourbillon ring joints: passed on cast1 |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/949bdee72) | Record cast1 frame rates with the starry sky and connected rings |
@@ -8,6 +9,11 @@
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/29815d72a) | Plan connected rings for the Triple-axis Tourbillon |
 
 <!--history-meta v1
+b9df9bb4a	author	Will Norris
+b9df9bb4a	added	24
+b9df9bb4a	deleted	0
+b9df9bb4a	files	1
+b9df9bb4a	body	The stand's three wheels shared planes with each other and with the hub pin. They now have air\nbetween them. The seven small wheels behind the balance sat at seven depths, off its axle; now one\nis on the axle and six mesh with it. A new test finds any two surfaces that share a plane; it also\nfound the inner ring's pins, fixed here.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqMvEdss8qsJZt9F1Uc
 5ace5271a	author	Will Norris
 5ace5271a	added	2
 5ace5271a	deleted	0

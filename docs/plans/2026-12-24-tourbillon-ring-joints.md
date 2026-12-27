@@ -214,7 +214,7 @@ $ python3 -m pytest -q (the other tourbillon, metal and form tests)
 19 passed in 46.14s
 ```
 
-Nine tests are new: six look for shared planes in each part, one proves that check sees the old stand, and two hold the inner gears in one plane with their teeth meshed. The [level checklist](../howto/screensaver-level-checklist.md#design-and-authoring) now asks for the same check. **Not verified:** a Chromecast; cast1 was not accepting a control connection.
+Nine tests are new: six look for shared planes in each part, one proves that check sees the old stand, and two hold the inner gears in one plane with their teeth meshed. The [level checklist](../howto/screensaver-level-checklist.md#design-and-authoring) now asks for the same check. The full WF Clocks pack with it is `clocks-full-cc0b68ab.apk` (27 clocks). The other 26 were not rebuilt; each runs in the new debug engine and draws its scene. **Not verified:** a Chromecast; cast1 was not accepting a control connection.
 
 ### Checklist
 
