@@ -1,8 +1,14 @@
 | Date | Change |
 |------|--------|
+| [2026-12-29](https://github.com/wbniv/WorldFoundry/commit/2f78a6989) | Release gate plan: name the commits in the checklist |
 | [2026-12-29](https://github.com/wbniv/WorldFoundry/commit/16e76af92) | Release gate: fix six size-report findings and check each on every release build |
 
 <!--history-meta v1
+2f78a6989	author	Will Norris
+2f78a6989	added	1
+2f78a6989	deleted	1
+2f78a6989	files	1
+2f78a6989	body	Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQagEPKbpXVLuM9GAx
 16e76af92	author	Will Norris
 16e76af92	added	379
 16e76af92	deleted	0
