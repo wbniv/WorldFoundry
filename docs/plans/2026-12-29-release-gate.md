@@ -104,7 +104,7 @@ By the [Alan Cooper design filter](../../../docs/howtos/alan-cooper-design-filte
 - Giving `libwf_dream.so` the release link flags `libwf_game.so` has (`--gc-sections`, `--icf=safe`). It has none; that is a size and speed change that needs a device.
 - ~~Running the gate from Gradle. Typing `./gradlew assembleClocksRelease` skips it.~~ Done the same day: see [Follow-up: the gate inside Gradle](#follow-up-the-gate-inside-gradle).
 - Building the Android APKs in a container. They are built by Gradle on the host today; the gate checks the APKs but does not make them reproducible.
-- Containerising `task build-web-edit` (the browser editor). The image now has what it needs; the task still uses the host's SDK. The same goes for the JavaScript-only HOWTO and its `task build-web-host`.
+- ~~Containerising `task build-web-edit` (the browser editor). The image now has what it needs; the task still uses the host's SDK. The same goes for the JavaScript-only HOWTO and its `task build-web-host`.~~ Done the same day: see [Follow-up: the web editor and the JavaScript-only HOWTO in the container](#follow-up-the-web-editor-and-the-javascript-only-howto-in-the-container).
 - A desktop (Linux, macOS) release gate. The desktop engine bakes the source path of the UI font on purpose, so the path check does not apply to it as written.
 - The iOS build: `no-foreign-shader` has no Metal-side counterpart (GL tokens in a Metal binary) until an iOS artifact is at hand to test it on.
 - Missing sound assets in the web bundle (`audio: sfx[N] not found`, no soundfont). The gate allow-lists these lines by name; the bundle is not fixed here.
@@ -619,3 +619,112 @@ Gradle and the NDK still run on the host here (the existing exception; moving th
 - **Every flavor.** Two of the 14 release variants were built. The rule is registered per variant by one block of code and step 12 lists all 14 tasks, but the other 12 APKs were not assembled here (most need level bundles this worktree does not have).
 - **`install…Release` on a device.** Step 13 shows by dry run that the install task waits for the gate; nothing was installed.
 - **`scripts/check-screensaver-apk-assets.py` is still only in the Taskfile tasks**, so `./gradlew` typed by hand skips that one. It is a content check (roster, loading pictures, timer markers), not part of this gate; it is now its own `TODO.md` item.
+
+## Follow-up: the web editor and the JavaScript-only HOWTO in the container
+
+Added 2026‑12‑29. It settles the fourth line of Out of scope. A tier‑2 agent did the work on branch `web-edit-container` (commits `b46af124d` and `62dcbea60` here); the builds below were then repeated in this worktree.
+
+### What changed
+
+- `task build-web-edit` runs `scripts/in-linux-container.sh scripts/build-web-edit-container.sh`: the image's Emscripten 6.0.0 and Rust 1.85.1, the yrs patch applied to the `wftools/y-crdt` submodule first (idempotent, with `git apply` on the patch file, which needs no repository), CMake tree in `build-docker/web-edit-tree`, the four files to serve in `build-web-edit/`. `scripts/web-edit/smoke.sh` loads the page in headless Chromium and waits for the editor's own ready state.
+- [The JavaScript-only HOWTO](../howto/wf-game-without-webassembly.md) re-links from the container's Ninja tree (`build.py` takes the link line from `ninja -t commands`), and its check is `verify.sh` with `verify.js` in the Playwright container. It needs Rust 1.85.1 only (it used to ask for 1.97.1).
+- Gone from the Taskfile: `build-web-host`, `setup-emsdk`, `emsdk-manager`, `dev-setup-web-edit`. `tests/forth_math_agreement.py --target wasm`, the one other user of the host SDK, runs in the image. No task, script or current document sources the host's `emsdk_env.sh`; `tests/test_web_edit_container.py` pins that.
+
+### What the agent found broken first
+
+The web editor did not build at all before this, on any route:
+
+- `c50ef618f` (Release builds with `SW_DBSTREAM=0`) left uses of `cstats` and `cdebug` in `engine/wf_edit/oad_reader.cc` and `wftools/oaddump/oad.cc`: they no longer compiled. They are behind `DBSTREAM1` and `#if SW_DBSTREAM` now.
+- `33968b58e` added the Rust property core with full LTO; in the editor's link, which holds two more Rust static libraries (yrs, levtree), that gave `wasm-ld: error: duplicate symbol: rust_eh_personality`. `scripts/build-runtime-property-core.py` has `--no-lto`, passed only when `WF_ENABLE_WEB_EDITOR` is on. The engine's own build is unchanged.
+
+### Verification (web editor follow-up)
+
+20. `task build-web-edit` from a tree with no editor build, in this worktree.
+
+    ```text
+    $ task build-web-edit
+    2026-12-29T12:16:38Z build-web-edit: applied the yrs emscripten patch
+    2026-12-29T12:16:39Z build-web-edit: native levtree
+    2026-12-29T12:17:24Z build-web-edit: configure (emcc 6.0.0, rustc 1.85.1)
+    2026-12-29T12:17:29Z build-web-edit: build
+    2026-12-29T12:35:27Z build-web-edit: done: 4429432 bytes of wasm, 252759 of JavaScript in /src/build-web-edit
+    $ ls -l build-web-edit/ | awk '{print $5, $9}'
+    7158220 wf-edit.data
+    1748 wf-edit.html
+    252759 wf-edit.js
+    4429432 wf-edit.wasm
+    ```
+
+    **PASS**: exit 0 after 18 minutes; the same byte counts the agent reported from its own worktree.
+
+21. `scripts/web-edit/smoke.sh`: the editor page in headless Chromium.
+
+    ```text
+    $ scripts/web-edit/smoke.sh | tail -1
+    {"ok":true,"bridgeActors":38,"outlinerActors":38,"pngBytes":280396,"exportedLevBytes":273173,"errors":[]}
+    ```
+
+    **PASS**: 38 actors in the engine bridge and 38 in the Outliner, an exported `.lev` of 273,173 bytes, no page errors. Screenshot `build-web-edit/wf-edit-smoke.png` looked at: the viewport draws the Snowgoons yard, cabin and snowman, and the Outliner lists the actors by class.
+
+22. The HOWTO's steps 2 and 4 as written (`build.py` in the container, then `verify.sh`).
+
+    ```text
+    $ scripts/in-linux-container.sh python3 "$howto/build.py" "$work" | tail -3
+    clang → /src/build-docker/wf-js.DfTaSFbE/clang.log
+    link → /src/build-docker/wf-js.DfTaSFbE/link.log
+    Identical level data. Serve /src/build-docker/wf-js.DfTaSFbE/site
+    $ ls -l "$work/site" | awk '{print $5, $9}'
+    6981120 wf_game.data
+    11178 wf_game.html
+    29539148 wf_game.js
+    $ "$howto/verify.sh" "$work" | tail -3
+    {"boot":"undefined","draws":210,"frames":15,"shim":true}
+    Inspect standalone.png and standalone.log
+    PASS — Snowgoons drew frames without requesting a .wasm file.
+    ```
+
+    **PASS**: the engine as 29.5 MB of JavaScript, level data identical to the WebAssembly build's, and frames drawn with `WebAssembly` undefined in the page.
+
+23. `task build-web` on the combined tree (the agent's CMake change touches the Rust core's build line).
+
+    ```text
+    $ task build-web | grep "^PASS\|^FAIL\|release gate:"
+    PASS  container-build    /src/build-web/wf_game.wasm  wf-linux-test:local (docker/Dockerfile.linux-test), emcc 6.0.0, rustc 1.85.1
+    PASS  no-self-tests      /src/build-web/wf_game.wasm  built with WF_SELF_TESTS=OFF
+    PASS  no-build-paths     /src/build-web/wf_game.wasm  no absolute source path outside the toolchain's own
+    PASS  no-foreign-shader  /src/build-web/wf_game.wasm  no Metal shader source
+    release gate: 4 checks, 4 PASS, 0 FAIL
+    ```
+
+    **PASS**.
+
+24. `python3 -m pytest tests/test_release_gate.py tests/test_web_edit_container.py tests/test_android_size_trim.py -q` in the container.
+
+    ```text
+    .......................................s......ss                         [100%]
+    45 passed, 3 skipped in 26.65s
+    ```
+
+    **PASS**: 19 gate tests, 18 new web-editor tests, none skipping; the 3 skips are the older ones of `test_android_size_trim.py`.
+
+### Checklist (web editor follow-up)
+
+- [x] **Steps recorded.** 20 to 24 above, with raw output from this worktree.
+- [x] **Tests.** Step 24. The agent also ran `tests/forth_math_agreement.py --target pc --target wasm` in the image (0 ulp).
+- [x] **Regression guard.** `tests/test_web_edit_container.py`: the task runs in the container, the four host-toolchain tasks stay gone, nothing current names the host's Emscripten, `build.py` refuses a link line it does not understand.
+- [x] **Baseline failures.** None new. Of 14 other test files the agent ran, 26 cases fail with and without its change (no built levels in a sparse worktree).
+- [x] **Generated files fresh.** n/a.
+- [x] **Real target.** The editor and the JavaScript engine each ran a level in a browser (steps 21 and 22).
+- [x] **Shared state restored.** No image rebuild (a comment changed in the Dockerfile). The `wftools/y-crdt` submodule shows as modified in a worktree that has built the editor: that is the applied patch, by design.
+- [x] **Docs.** `CLAUDE.md`, `web/README.md`, the HOWTO, `docs/wf-edit-manual.md`, `docs/wf-edit-web-testing.md`, `engine/vendor/README.md`, the repository's `.claude/memory` note on the editor's toolchain.
+- [x] **TODO.** The item is in Done; three new sub-items (native editor link, levtree dependency, the website player's data).
+- [x] **Commits.** `b46af124d`, `62dcbea60`, and the commit that adds this record.
+- [ ] **Cleanup.** The agent's worktree `.worktrees/web-edit-container` and branch are merged and can go. Two leftovers outside the repository's control wait for approval: see Not verified.
+
+**Not verified (web editor follow-up):**
+
+- **The native editor** (`task build-wf-edit`). It links the same Rust libraries; whether it has the duplicate-symbol problem was not checked.
+- **Two peers.** Co-editing, the relay, audio and video in the web editor: the check loads one page.
+- **The HOWTO's optional website-player check** fails, as it should: the bundle deployed on the website holds 7,003,648 bytes of level data and this tree builds 6,981,120. The HOWTO says so. It passed against a throwaway copy of the player with this build's data.
+- **The HOWTO's step 3 by hand** (serve and click). Port 8080 is taken on this machine by the container engine's own process, so the HOWTO now serves on 8087.
+- **Leftovers, not deleted:** the host's Emscripten at `engine/vendor/emsdk-6.0.0` in the main checkout (971 MB; nothing current uses it, a checkout of an older commit would) and the Rust 1.97.1 toolchain in `~/.rustup` (977 MB; the old HOWTO asked for it, other users not checked).

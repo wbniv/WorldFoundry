@@ -63,10 +63,10 @@ There should be **no `wf_game.wasm`**. Serve only the `site` directory.
 ## 3. Play it
 
 ```bash
-python3 -m http.server 8080 --bind 127.0.0.1 --directory "$work/site"
+python3 -m http.server 8087 --bind 127.0.0.1 --directory "$work/site"
 ```
 
-Open [Snowgoons on localhost](http://127.0.0.1:8080/wf_game.html?level=snowgoons-standalone).
+Open [Snowgoons on localhost](http://127.0.0.1:8087/wf_game.html?level=snowgoons-standalone).
 Click in the game, hold an arrow key and release it. Look for the snowy yard,
 cabin and snowman. To try another bundled level, replace `snowgoons-standalone`
 with `moon_site01-standalone` in the URL. Stop the server with Ctrl+C before
