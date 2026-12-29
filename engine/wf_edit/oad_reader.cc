@@ -21,7 +21,9 @@ namespace {
 // The shared reader logs every entry to cstats/cdebug (useful in the dumper,
 // ~1.5k lines/class in the editor). Mute those two streams across a load and
 // restore them after — real errors (cerror/cfatal) are left alone.
+// With SW_DBSTREAM=0 (Release) the streams do not exist and nothing is logged.
 struct QuietDumperStreams {
+#if SW_DBSTREAM
     std::streambuf* saved_stats;
     std::streambuf* saved_debug;
     QuietDumperStreams() : saved_stats(cstats.rdbuf()), saved_debug(cdebug.rdbuf()) {
@@ -29,6 +31,7 @@ struct QuietDumperStreams {
         cdebug.rdbuf(cnull.rdbuf());
     }
     ~QuietDumperStreams() { cstats.rdbuf(saved_stats); cdebug.rdbuf(saved_debug); }
+#endif
 };
 
 // Split the OAD `string` field on '|' into enum option labels. Faithful: keeps

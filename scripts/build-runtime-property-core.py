@@ -9,6 +9,7 @@ ROOT=Path(__file__).resolve().parents[1]
 def main():
     p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);p.add_argument('--target-dir',type=Path,required=True)
     p.add_argument('--target',default='');p.add_argument('--ndk',default='');p.add_argument('--api',default='23')
+    p.add_argument('--no-lto',action='store_true')
     a=p.parse_args();env=os.environ.copy();env['CARGO_TARGET_DIR']=str(a.target_dir.resolve())
     # Gradle/NDK configurations can report CMAKE_SYSTEM_VERSION=1; use the
     # Android API level, bounded by Rust's supported Android minimum.
@@ -17,6 +18,10 @@ def main():
         triples={'armv7-linux-androideabi':'armv7a-linux-androideabi','aarch64-linux-android':'aarch64-linux-android','x86_64-linux-android':'x86_64-linux-android','i686-linux-android':'i686-linux-android'}
         linker=Path(a.ndk)/'toolchains/llvm/prebuilt/linux-x86_64/bin'/(triples[a.target]+a.api+'-clang')
         env['CARGO_TARGET_'+a.target.upper().replace('-','_')+'_LINKER']=str(linker)
+    # For a link that also holds other Rust static libraries (the web editor: yrs, levtree).
+    # LTO folds the std symbols this crate uses into its own object, which then collide with
+    # the copy of std in another library.
+    if a.no_lto:env['CARGO_PROFILE_RELEASE_LTO']='off'
     # Source paths in panic messages relative to the repository, not to where it is checked
     # out (scripts/release-gate.py, no-build-paths). Encoded form: a path may hold spaces.
     remap=f'--remap-path-prefix={ROOT}/='

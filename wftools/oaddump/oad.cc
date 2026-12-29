@@ -24,6 +24,7 @@
 using namespace std;
 #include <pigsys/assert.hp>
 #include <cpplib/stdstrm.hp>
+#include <streams/dbstrm.hp>	// DBSTREAM1: the debug streams exist only when SW_DBSTREAM > 0
 
 #include "oad.hp"
 
@@ -36,22 +37,22 @@ QObjectAttributeDataEntry::Load(istream& input, ostream& error)
 	assert(error.rdstate() == ios::goodbit);
 
 	streampos oldpos = input.tellg();
-	cstats << "Reading .oad entry from file offset <" << input.tellg() << ">" << endl;
-	cdebug << "sizeof(_typeDescriptor) = <" << sizeof(_typeDescriptor) << ">, offset+sizeof = <" <<
-	sizeof(_typeDescriptor)+input.tellg() << ">" << endl;
+	DBSTREAM1( cstats << "Reading .oad entry from file offset <" << input.tellg() << ">" << endl; )
+	DBSTREAM1( cdebug << "sizeof(_typeDescriptor) = <" << sizeof(_typeDescriptor) << ">, offset+sizeof = <" <<
+	sizeof(_typeDescriptor)+input.tellg() << ">" << endl; )
 
 	input.read((char*)&entry, sizeof(_typeDescriptor));
 
 	if(input.rdstate() != ios::goodbit)
 	 {
-		cdebug << "failed to read from stream" << endl;
+		DBSTREAM1( cdebug << "failed to read from stream" << endl; )
 		return(false);
 	 }
 
 #pragma message( __FILE__ ": this assertion doesn't compile" )
 //        assert((oldpos+sizeof(_typeDescriptor)) == input.tellg());
 
-	cstats << "Loaded entry " << (*this) << endl;
+	DBSTREAM1( cstats << "Loaded entry " << (*this) << endl; )
 	return(true);
 }
 
@@ -251,7 +252,7 @@ QObjectAttributeData::Load(istream& input, ostream& error)
 		error << "Incorrect header, is not an OAD file" << endl;
 	 	return(false);
 	 }
-	cstats << "Loading Object Header name <" << header.name << ">" << endl;
+	DBSTREAM1( cstats << "Loading Object Header name <" << header.name << ">" << endl; )
 
 	// now loop through the entries
 	QObjectAttributeDataEntry entry;

@@ -1050,10 +1050,14 @@ file(GLOB_RECURSE WF_PROPERTY_RUST_SOURCES CONFIGURE_DEPENDS
     "${CMAKE_SOURCE_DIR}/wftools/wf_attr_schema/src/*.rs"
     "${CMAKE_SOURCE_DIR}/wftools/wf_attr_validate/src/*.rs"
     "${CMAKE_SOURCE_DIR}/wftools/wf_oad/src/*.rs")
+set(WF_PROPERTY_LTO_ARGS)
+if(WF_ENABLE_WEB_EDITOR)
+    set(WF_PROPERTY_LTO_ARGS --no-lto)   # three Rust static libraries in one link
+endif()
 add_custom_command(OUTPUT "${WF_PROPERTY_LIB}"
     COMMAND python3 "${CMAKE_SOURCE_DIR}/scripts/build-runtime-property-core.py"
         --out "${WF_PROPERTY_LIB}" --target-dir "${CMAKE_CURRENT_BINARY_DIR}/runtime-properties/rust"
-        --target "${WF_PROPERTY_RUST_TARGET}" ${WF_PROPERTY_NDK_ARGS}
+        --target "${WF_PROPERTY_RUST_TARGET}" ${WF_PROPERTY_NDK_ARGS} ${WF_PROPERTY_LTO_ARGS}
     DEPENDS ${WF_PROPERTY_RUST_SOURCES} "${CMAKE_SOURCE_DIR}/scripts/build-runtime-property-core.py"
     VERBATIM)
 add_custom_target(wf_property_core_build DEPENDS "${WF_PROPERTY_LIB}")
