@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<!-- Plan mockup for docs/plans/2026-12-29-android-apk-container-build.md: the wrapper's terminal output in four states. Self-contained. -->
+<html lang="en"><head><meta charset="utf-8"><title>Mockup: Android build output</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;width:1440px;height:900px;overflow:hidden;background:#0d1117;color:#e6edf3;font:14px/1.5 ui-sans-serif,system-ui,sans-serif}
+header{display:flex;align-items:center;gap:12px;padding:10px 24px;border-bottom:1px solid #30363d;background:#161b22}
+header h1{margin:0;font-size:15px;font-weight:600}
+header .tag{margin-left:auto;font:600 11px ui-monospace,monospace;letter-spacing:.04em;color:#9198a1;border:1px solid #30363d;border-radius:10px;padding:2px 8px}
+main{padding:10px 24px}
+h2{font-size:13px;font-weight:600;margin:10px 0 4px;color:#9198a1}
+pre{margin:0;padding:10px 14px;background:#010409;border:1px solid #30363d;border-radius:6px;font:12px/1.45 ui-monospace,"DejaVu Sans Mono",Menlo,monospace;white-space:pre;overflow:hidden}
+.p{color:#3fb950} .f{color:#f85149;font-weight:700} .d{color:#c9d1d9} .c{color:#9198a1} .s{color:#e6edf3;font-weight:600}
+</style></head><body>
+<header><h1>scripts/android-gradle.sh: what the terminal shows</h1><span class="tag">MOCKUP — NOT SHIPPED</span></header>
+<main>
+<h2>1. The build passes: the APK is where it always was; exit 0</h2>
+<pre><span class="c">$ scripts/android-gradle.sh :screensaver:assembleCathedralRelease</span>
+2026-12-29T13:00:00Z android-gradle: removed android/screensaver/.cxx (its CMake cache was made in /home/dev/wf, not in the container)
+<span class="c">&gt; Task :screensaver:wfBuildStampCathedralRelease</span>
+<span class="c">  … Gradle's task lines …</span>
+<span class="c">&gt; Task :screensaver:releaseGateCathedralRelease</span>
+<span class="p">PASS</span>  container-build    …/screensaver-cathedral-release.apk   <span class="d">wf-android-build:local, ndk 26.2.11394342, jdk 21.0.5</span>
+<span class="p">PASS</span>  exports            screensaver-cathedral-release.apk: lib/arm64-v8a/libwf_dream.so  <span class="d">13 exported, all in the list, 13 required present</span>
+<span class="c">  … 7 more rows, one per check and library …</span>
+
+<span class="s">release gate: 9 checks, 9 PASS, 0 FAIL</span>
+BUILD SUCCESSFUL in 6m 10s</pre>
+<h2>2. The APK was built by Gradle on a host: the row names the command to use; the build fails</h2>
+<pre><span class="c">$ cd android &amp;&amp; ./gradlew :screensaver:assembleCathedralRelease</span>
+<span class="c">&gt; Task :screensaver:releaseGateCathedralRelease FAILED</span>
+<span class="f">FAIL</span>  container-build    …/screensaver-cathedral-release.apk   <span class="d">built outside the container: use scripts/android-gradle.sh, or the APK's task</span>
+<span class="p">PASS</span>  exports            screensaver-cathedral-release.apk: lib/arm64-v8a/libwf_dream.so  <span class="d">13 exported, all in the list, 13 required present</span>
+<span class="c">  … 7 more rows …</span>
+
+<span class="s">release gate: 9 checks, 8 PASS, 1 FAIL</span>
+BUILD FAILED in 6m 2s</pre>
+<h2>3. No signing key on this machine: stops before the container starts; exit 1</h2>
+<pre><span class="c">$ task build-clocks-apk</span>
+2026-12-29T13:00:00Z android-gradle: <span class="f">FAIL</span> no /home/dev/.android/debug.keystore. A new key would sign an APK that cannot be
+installed over the apps already on the devices. Copy the keystore from the machine that built them.</pre>
+<h2>4. Another build is running: one line says what this one waits for</h2>
+<pre>2026-12-29T13:00:00Z android-gradle: waiting for another Android build to finish (it holds the Gradle cache wf-gradle-cache)</pre>
+</main></body></html>
