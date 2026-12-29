@@ -1,10 +1,16 @@
 | Date | Change |
 |------|--------|
+| [2026-12-29](https://github.com/wbniv/WorldFoundry/commit/d0969b164) | Web editor in the container: the record, repeated in a second worktree |
 | [2026-12-29](https://github.com/wbniv/WorldFoundry/commit/1a9f52883) | Release gate in Gradle: the record, and a failing APK leaves its path |
 | [2026-12-29](https://github.com/wbniv/WorldFoundry/commit/2f78a6989) | Release gate plan: name the commits in the checklist |
 | [2026-12-29](https://github.com/wbniv/WorldFoundry/commit/16e76af92) | Release gate: fix six size-report findings and check each on every release build |
 
 <!--history-meta v1
+d0969b164	author	Will Norris
+d0969b164	added	110
+d0969b164	deleted	1
+d0969b164	files	1
+d0969b164	body	The plan gains a follow-up section for the web editor and the JavaScript-only HOWTO:\nwhat moved into the container, what the agent found broken first (the editor had not\ncompiled or linked since c50ef618f and 33968b58e), and the builds repeated here: task\nbuild-web-edit (4,429,432 bytes of wasm), its browser check (38 actors, no page errors),\nthe HOWTO's build and check as written, task build-web through the gate, and the tests\n(45 passed, 3 older skips).\n\nThe HOWTO serves on port 8087: 8080 is taken on the lab machine by the container\nengine's own process.\n\nTODO.md: the item is in Done; three sub-items it left (the native editor's Rust link,\nthe levtree library's missing dependency, the website player's older bundle).\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQagEPKbpXVLuM9GAx
 1a9f52883	author	Will Norris
 1a9f52883	added	244
 1a9f52883	deleted	2

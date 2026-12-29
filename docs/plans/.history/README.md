@@ -1,5 +1,7 @@
 | Date | Change |
 |------|--------|
+| [2026-12-29](https://github.com/wbniv/WorldFoundry/commit/6a518b284) | Release gate: index the plan, keep its deferrals triaged |
+| [2026-12-26](https://github.com/wbniv/WorldFoundry/commit/751d54880) | Review the first half of Phase 3, and start the engine's new lamps on the desktop |
 | [2026-12-26](https://github.com/wbniv/WorldFoundry/commit/31864d0ef) | Approve Phase 3 of the lighting study, with the engine's new lamps |
 | [2026-12-25](https://github.com/wbniv/WorldFoundry/commit/a587fb705) | Plan the engine's first three lighting steps from the survey |
 | [2026-12-25](https://github.com/wbniv/WorldFoundry/commit/b1c2f42e2) | Add a lighting control phase to the tourbillon study, with five ideas to try |
@@ -215,6 +217,16 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+6a518b284	author	Will Norris
+6a518b284	added	1
+6a518b284	deleted	0
+6a518b284	files	1
+6a518b284	body	The plan's eight out-of-scope items are already ranked under 'Release gate follow-ups'\nin TODO.md, so their auto-captured Inbox copies go; their fingerprints stay in the\nledger. Adds the plan's row to the plan index.\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQagEPKbpXVLuM9GAx
+751d54880	author	Will Norris
+751d54880	added	1
+751d54880	deleted	1
+751d54880	files	1
+751d54880	body	Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqMvEdss8qsJZt9F1Uc
 31864d0ef	author	Will Norris
 31864d0ef	added	1
 31864d0ef	deleted	1
