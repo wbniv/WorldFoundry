@@ -345,17 +345,86 @@ By the [Alan Cooper design filter](../../../docs/howtos/alan-cooper-design-filte
 - [x] **Before and after evidence.** Anything visible has saved captures from both sides, with their paths. **Done:** the gate tables above; the mockup shows the intended output.
 - [x] **Shared state restored.** Anything changed for the test (settings, selections, a device's mode, test data) is put back and confirmed by reading it back. **Done:** `android/local.properties` unchanged (step 10); no device was touched.
 - [x] **Docs.** Every document that describes the changed behaviour is updated in the same change: HOWTO, README, CLAUDE.md, script headers. **Done:** CLAUDE.md, `android/README.md`, `android/screensaver/README.md`, three HOWTOs, `docs/porting-status.md`, five level READMEs, script headers.
-- [ ] **TODO.** The item is moved to Done, or marked `[verify T<n>]`, and links this plan. Related items it settles are updated.
-- [ ] **Commits.** Only your own files are staged (`git diff --cached` checked). List the commits and push.
-- [ ] **Cleanup.** Worktrees, branches, scratch files and test builds are removed, or kept with a reason.
+- [x] **TODO.** The item is moved to Done, or marked `[verify T<n>]`, and links this plan. Related items it settles are updated. **Done** by the coordinating session: see Integration check.
+- [x] **Commits.** Only your own files are staged (`git diff --cached` checked). List the commits and push. **Done:** on `2026-new-level` as `7763a9b13`, `5b071626d`, `0dce4044e`, `8f049b460`, plus the commit that adds the Integration check.
+- [x] **Cleanup.** Worktrees, branches, scratch files and test builds are removed, or kept with a reason. **Done:** the agent's worktree and branch are removed after the merge; the image and the Gradle volume stay, by design.
 
 **Not verified:**
 
 - **No device ran a container-built APK** (installs were out of bounds for this work). The certificate match says it installs over the existing apps; a device run would prove it.
 - **The Clocks, Aquarium, Seahorse, Planted, Advent and Tide spike tasks were not run end to end:** their levels are not in this sparse worktree. They call the same wrapper; one Clocks build in a full checkout would check the loading pictures and the asset checker in the container.
 - **A full package over a tree that host Gradle built** was checked in parts only: the `.cxx` removal (step 10), and resources, Java and dex of the Crabs flavor over a copy of the main checkout’s host-built intermediates and `android/.gradle` (passed).
-- **Host Gradle failing the gate** was reproduced by unsetting `WF_BUILD_IMAGE` in the container, not by a host build.
-- **Reproducibility** was measured on one machine, one image and one checkout path.
+- ~~**Host Gradle failing the gate** was reproduced by unsetting `WF_BUILD_IMAGE` in the container, not by a host build.~~ Run for real in Integration check, steps 11 and 12.
+- **Reproducibility** was measured on one machine and one image. ~~One checkout path~~: a second worktree gave the same library hashes (Integration check, step 13).
 - Unticked above: the real target (no device), the TODO entry and the push (the coordinating session does both), and the cleanup of the worktree (after the merge).
 
 Also run: `task build-cmake-android` (316 s, passed), a second wrapper during a build (it waited and said so), and `-PwfClocksManifest=` with a host path (translated; the packed roster was the named file).
+
+## Integration check
+
+Added 2026‑12‑29 by the coordinating session, after the four commits were brought onto `2026-new-level` (over the gate's `--set-aside` option and the web editor's move into the container, both of which landed after this work branched). Run in a second worktree, `.worktrees/wasm-size`, whose `android/` trees host Gradle had built earlier the same day.
+
+11. The gate on an APK that host Gradle built before the stamp existed (`worldfoundry-qbert-release.apk`, built at 11:16 UTC by the run recorded in [the release-gate plan](2026-12-29-release-gate.md), step 14).
+
+    ```text
+    $ python3 scripts/release-gate.py binary android/app/build/outputs/apk/qbert/release/worldfoundry-qbert-release.apk | grep "^FAIL\|release gate:"; echo "exit ${PIPESTATUS[0]}"
+    FAIL  container-build    …/build/outputs/apk/qbert/release/worldfoundry-qbert-release.apk  no assets/wf-build-stamp.json: build it with scripts/android-gradle.sh, or the APK's task
+    release gate: 9 checks, 8 PASS, 1 FAIL
+    exit 1
+    ```
+
+    **PASS**: a real host-built APK fails `container-build` and nothing else.
+
+12. Host Gradle itself, once, to see it refused: `ANDROID_HOME=… JAVA_HOME=… ./gradlew --offline :screensaver:assembleCathedralRelease` from `android/`. This is the case the Not verified list below says was only simulated.
+
+    ```text
+    > Task :screensaver:wfBuildStampCathedralRelease
+    FAIL  container-build    …outputs/apk/cathedral/release/screensaver-cathedral-release.apk  built outside the container: use scripts/android-gradle.sh, or the APK's task
+    release gate: 9 checks, 8 PASS, 1 FAIL
+    release gate: set aside as android/screensaver/build/outputs/apk/cathedral/release/screensaver-cathedral-release.apk.failed-release-gate
+    FAILURE: Build failed with an exception.
+    Execution failed for task ':screensaver:releaseGateCathedralRelease'.
+    BUILD FAILED in 4m 9s
+    $ ls android/screensaver/build/outputs/apk/cathedral/release/
+    output-metadata.json
+    screensaver-cathedral-release.apk.failed-release-gate
+    ```
+
+    **PASS**: the stamp says `container: false`, the gate fails the build, and the APK leaves its path.
+
+13. `scripts/android-gradle.sh :screensaver:assembleCathedralRelease` in the same worktree, over those host-built trees.
+
+    ```text
+    2026-12-29T13:14:03Z android-gradle: removed android/app/.cxx (its CMake cache was made in /home/will/WorldFoundry-wbniv/.worktrees/wasm-size, not in the container)
+    2026-12-29T13:14:03Z android-gradle: removed android/screensaver/.cxx (its CMake cache was made in /home/will/WorldFoundry-wbniv/.worktrees/wasm-size, not in the container)
+    > Task :screensaver:wfBuildStampCathedralRelease
+    > Task :screensaver:releaseGateCathedralRelease
+    PASS  container-build    …outputs/apk/cathedral/release/screensaver-cathedral-release.apk  wf-android-build:local, ndk 26.2.11394342, jdk 21.0.13.1
+    release gate: 9 checks, 9 PASS, 0 FAIL
+    > Task :screensaver:assembleCathedralRelease
+    BUILD SUCCESSFUL in 10m 27s
+    55 actionable tasks: 53 executed, 2 up-to-date
+    $ unzip -p …/screensaver-cathedral-release.apk assets/wf-build-stamp.json
+    { "container": true, "image": "wf-android-build:local", "ndk": "26.2.11394342", "jdk": "21.0.13.1" }
+    $ sha256sum lib/*/libwf_dream.so
+    d52284b733be3cafd8ea30d77d89d53097af7723421d219ff243c6440333bc1b  lib/arm64-v8a/libwf_dream.so
+    de60be39e1eefe41d6ff753208ffdd98d2a0481ce6a38e6adc26afe20776dc5c  lib/armeabi-v7a/libwf_dream.so
+    $ apksigner verify --print-certs …/screensaver-cathedral-release.apk | grep SHA-256
+    Signer #1 certificate SHA-256 digest: 79f65b248ea21bbb89519566f035e63a4c6995b00e60079433357d611496c4cb
+    $ ls android/screensaver/build/outputs/apk/cathedral/release/
+    output-metadata.json
+    screensaver-cathedral-release.apk
+    ```
+
+    **PASS**: both host `.cxx` trees were removed with a line each, the build took 10 min 27 s, the gate passes 9 of 9, and the copy step 12 set aside is gone. The two libraries have the **same SHA‑256 as in step 7**, which was built in another worktree at another path: the native code does not depend on where the checkout stands. The certificate is the one of step 6.
+
+14. `python3 -m pytest tests/test_release_gate.py tests/test_web_edit_container.py tests/test_android_size_trim.py -q` in the linux-test container, on the combined tree.
+
+    ```text
+    ..........................................s......ss                      [100%]
+    48 passed, 3 skipped in 20.18s
+    ```
+
+    **PASS**.
+
+After this check: the `TODO.md` entry is in Done with four follow-ups, the plan index has its row, the container registry in `~/python-tui-lib` lists the image and the volume (`8f73554` there), and the commits are pushed. Still not verified: a device run, and the level-bearing packs (Clocks first), both in `TODO.md`.

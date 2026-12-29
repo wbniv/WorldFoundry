@@ -103,7 +103,7 @@ By the [Alan Cooper design filter](../../../docs/howtos/alan-cooper-design-filte
 
 - Giving `libwf_dream.so` the release link flags `libwf_game.so` has (`--gc-sections`, `--icf=safe`). It has none; that is a size and speed change that needs a device.
 - ~~Running the gate from Gradle. Typing `./gradlew assembleClocksRelease` skips it.~~ Done the same day: see [Follow-up: the gate inside Gradle](#follow-up-the-gate-inside-gradle).
-- Building the Android APKs in a container. They are built by Gradle on the host today; the gate checks the APKs but does not make them reproducible.
+- ~~Building the Android APKs in a container. They are built by Gradle on the host today; the gate checks the APKs but does not make them reproducible.~~ Done the same day: [Android APK builds in a container](2026-12-29-android-apk-container-build.md). The gate's `container-build` check now applies to release APKs too.
 - ~~Containerising `task build-web-edit` (the browser editor). The image now has what it needs; the task still uses the host's SDK. The same goes for the JavaScript-only HOWTO and its `task build-web-host`.~~ Done the same day: see [Follow-up: the web editor and the JavaScript-only HOWTO in the container](#follow-up-the-web-editor-and-the-javascript-only-howto-in-the-container).
 - A desktop (Linux, macOS) release gate. The desktop engine bakes the source path of the UI font on purpose, so the path check does not apply to it as written.
 - The iOS build: `no-foreign-shader` has no Metal-side counterpart (GL tokens in a Metal binary) until an iOS artifact is at hand to test it on.
@@ -420,7 +420,7 @@ What a failing build looks like in the terminal is in verification step 14 below
 
 ### Verification (follow-up)
 
-Gradle and the NDK still run on the host here (the existing exception; moving them into a container is its own item). Each Gradle command below was run from `android/` with `ANDROID_HOME=/home/will/android-sdk-local JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64 ./gradlew --offline --console=plain …`.
+Gradle and the NDK still ran on the host when these steps were run (the exception that [the container build plan](2026-12-29-android-apk-container-build.md) removed later the same day; today the same commands go through `scripts/android-gradle.sh`, and host Gradle fails the gate). Each Gradle command below was run from `android/` with `ANDROID_HOME=/home/will/android-sdk-local JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64 ./gradlew --offline --console=plain …`.
 
 12. `./gradlew :screensaver:tasks :app:tasks --all`: a `releaseGate…` task for each of the 14 release variants (10 screensaver flavors, 4 game flavors) and for nothing else.
 
