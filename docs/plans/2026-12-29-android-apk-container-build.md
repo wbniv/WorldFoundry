@@ -337,7 +337,7 @@ By the [Alan Cooper design filter](../../../docs/howtos/alan-cooper-design-filte
 ### Checklist
 
 - [x] **Steps recorded.** Every numbered step above has its raw output and a PASS/FAIL. **Done:** all ten, all PASS.
-- [x] **Tests.** Added or updated, then run where the project runs them (its container, its CI). Record the command and the counts. **Done:** three new ones and four extended in `tests/test_release_gate.py`; step 8: 29 passed, 3 skipped. `tests/test_screensaver_release_build.py` and `tests/test_clocks_screensaver_catalog.py` pass too.
+- [x] **Tests.** Added or updated, then run where the project runs them (its container, its CI). Record the command and the counts. **Done:** three new ones and two extended in `tests/test_release_gate.py`; step 8: 29 passed, 3 skipped. `tests/test_screensaver_release_build.py` and `tests/test_clocks_screensaver_catalog.py` pass too.
 - [x] **Regression guard.** A fixed bug gets a test that fails before the fix and passes after. **n/a:** for a fixed bug; the planted defects (no stamp, `container: false`, a broken stamp, a missing keystore) each fail their check.
 - [x] **Baseline failures.** Name any failure that already existed before the change, so nobody takes it for a new one. **Done:** `tests/test_game_apps_android.py` and `tests/test_phone_controller_android.py` have the same 10 failures in the sparse worktree of `ce1a4d66e`; `test_aquarium_android.py`, `test_condo_android.py`, `test_aquarium_menu.py` and `test_loading_art.py` cannot run in a sparse worktree (level files missing).
 - [x] **Generated files fresh.** Run the generator's `--check` or rebuild from a clean tree. Any drift is recorded and its cause is either explained or filed. **n/a:** no tracked generated file.
