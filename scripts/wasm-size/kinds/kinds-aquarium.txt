@@ -1,0 +1,24 @@
+# actor kinds used by the aquarium level set (lvldump -analysis)
+arowanasettings
+bettasettings
+blueshrimpsettings
+camera
+camshot
+clownfishsettings
+director
+discussettings
+jellyfishsettings
+levelobj
+levelsettings
+light
+lionfishsettings
+matte
+plantedtanksettings
+platform
+player
+reefsettings
+room
+seastarssettings
+statplat
+target
+tigerbarbssettings

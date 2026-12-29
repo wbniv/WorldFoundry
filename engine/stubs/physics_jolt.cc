@@ -36,6 +36,18 @@
 #include <Jolt/Physics/Collision/Shape/SphereShape.h>
 #include <Jolt/Physics/Collision/Shape/BoxShape.h>
 #include <Jolt/Physics/Body/BodyCreationSettings.h>
+#ifdef WF_JOLT_MINIMAL_TYPES
+// Size experiment (docs/investigations/2026-12-29-webassembly-engine-size.md): register only
+// the shape types the engine creates, so the linker can drop the rest of Jolt.
+#include <Jolt/Physics/Collision/CollisionDispatch.h>
+#include <Jolt/Physics/Collision/PhysicsMaterialSimple.h>
+#include <Jolt/Physics/Collision/Shape/TriangleShape.h>
+#include <Jolt/Physics/Collision/Shape/CapsuleShape.h>
+#include <Jolt/Physics/Collision/Shape/MeshShape.h>
+#include <Jolt/Physics/Collision/Shape/ConvexHullShape.h>
+#include <Jolt/Physics/Collision/Shape/RotatedTranslatedShape.h>
+#include <Jolt/Physics/Collision/Shape/ScaledShape.h>
+#endif
 #pragma GCC diagnostic pop
 
 JPH_SUPPRESS_WARNINGS
@@ -159,7 +171,25 @@ void JoltRuntimeInit()
     std::fprintf(stderr, "jolt: Factory\n");
     JPH::Factory::sInstance = new JPH::Factory();
     std::fprintf(stderr, "jolt: RegisterTypes\n");
+#ifdef WF_JOLT_MINIMAL_TYPES
+    // What JPH::RegisterTypes() does, for the seven shape types jolt_backend.cc creates
+    // (plus TriangleShape, which MeshShape collides through). No Factory registration:
+    // that serves Jolt's ObjectStream serialisation, which this build leaves out.
+    JPH::CollisionDispatch::sInit();
+    JPH::ConvexShape::sRegister();
+    JPH::TriangleShape::sRegister();
+    JPH::SphereShape::sRegister();
+    JPH::BoxShape::sRegister();
+    JPH::CapsuleShape::sRegister();
+    JPH::MeshShape::sRegister();
+    JPH::ConvexHullShape::sRegister();
+    JPH::RotatedTranslatedShape::sRegister();
+    JPH::ScaledShape::sRegister();
+    if (JPH::PhysicsMaterial::sDefault == nullptr)
+        JPH::PhysicsMaterial::sDefault = new JPH::PhysicsMaterialSimple("Default", JPH::Color::sGrey);
+#else
     JPH::RegisterTypes();
+#endif
     std::fprintf(stderr, "jolt: RunSelftest\n");
     RunSelftest();
     std::fprintf(stderr, "jolt: backend init\n");

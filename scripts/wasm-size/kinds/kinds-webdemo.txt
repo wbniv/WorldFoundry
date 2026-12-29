@@ -1,0 +1,21 @@
+# actor kinds used by the web demo (9) level set (lvldump -analysis)
+actbox
+actboxor
+camera
+camshot
+director
+enemy
+generator
+gold
+levelobj
+levelsettings
+light
+matte
+missile
+platform
+player
+room
+statplat
+target
+tool
+warp

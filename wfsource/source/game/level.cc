@@ -115,7 +115,11 @@
 //==============================================================================
 // this is where the case statment built by the oad conversion process is included
 
+#ifdef WF_OBJECT_FACTORY_FILTERED
+#include "objects_filtered.c"   // generated/: only the kinds of one level set (WF_LEVEL_SET_KINDS)
+#else
 #include "oas/objects.c"
+#endif
 
 namespace {
 const char* const kOadObjectNames[] = {

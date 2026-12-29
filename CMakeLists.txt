@@ -28,6 +28,12 @@ cmake_dependent_option(WF_NEURAL_FORTH
     "WF_FORTH_ENGINE STREQUAL \"zforth\""
     OFF)
 set(WF_PHYSICS_ENGINE "jolt"    CACHE STRING "legacy | jolt")
+# Size experiments (docs/investigations/2026-12-29-webassembly-engine-size.md): the
+# optimisation and LTO flags of the Release engine, of Jolt, and of the web link.
+set(WF_REL_OPT      "-O3;-flto=thin" CACHE STRING "Release optimisation + LTO flags for engine TUs (Clang)")
+set(WF_JOLT_OPT     "-O2"            CACHE STRING "Optimisation (+ LTO) flags for Jolt TUs")
+set(WF_WEB_LINK_OPT "-O3;-flto=thin" CACHE STRING "Release link-time optimisation flags for the web build")
+set(WF_WEB_EXTRA_LINK ""             CACHE STRING "Extra emcc link options for the web build (list)")
 option(WF_REST_API        "REST API box PoC (HTTP runtime-mutation debug)" ON)
 option(WF_DEBUG_BRIDGE    "TCP/JSON debug bridge — level-design + AI-agent debugging (Blender live edit, etc.). Independent of WF_ENABLE_EDITOR." ON)
 option(WF_TELEPORT_UBSAN "Instrument room transitions for teleport regression diagnostics" OFF)
@@ -184,6 +190,27 @@ set(WF_INCLUDES  ${SRC} ${SRC}/game ${ENG_INC} ${STUB_SRC}
                  ${CMAKE_SOURCE_DIR}/engine/mutation
                  ${VENDOR}/miniaudio-0.11.25 ${VENDOR}/tsf)
 set(WF_DEFS)
+# Level-set-specific engine (prototype, docs/investigations/2026-12-29-webassembly-engine-size.md):
+# WF_LEVEL_SET_KINDS names a text file listing the actor kinds a level set uses. The actor
+# factory then constructs only those, and link-time optimisation drops the other classes.
+option(WF_JOLT_MINIMAL_TYPES "Register only the Jolt shape types the engine creates (size experiment)" OFF)
+if(WF_JOLT_MINIMAL_TYPES)
+    list(APPEND WF_DEFS WF_JOLT_MINIMAL_TYPES)
+endif()
+set(WF_LEVEL_SET_KINDS "" CACHE FILEPATH "Kinds file: build an actor factory for one level set only")
+if(WF_LEVEL_SET_KINDS)
+    file(MAKE_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/generated")
+    execute_process(
+        COMMAND python3 ${CMAKE_SOURCE_DIR}/scripts/filter-object-factory.py
+                --kinds ${WF_LEVEL_SET_KINDS}
+                --out ${CMAKE_CURRENT_BINARY_DIR}/generated/objects_filtered.c
+        RESULT_VARIABLE _wf_kinds_result)
+    if(NOT _wf_kinds_result EQUAL 0)
+        message(FATAL_ERROR "filter-object-factory.py failed for ${WF_LEVEL_SET_KINDS}")
+    endif()
+    set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${WF_LEVEL_SET_KINDS})
+    list(APPEND WF_DEFS WF_OBJECT_FACTORY_FILTERED)
+endif()
 if(WF_LIFETIME_DIAGNOSTICS)
     list(APPEND WF_DEFS WF_LIFETIME_DIAGNOSTICS)
 endif()
@@ -793,7 +820,7 @@ if(WF_PHYSICS_ENGINE STREQUAL "jolt")
     # C++ dynamic_cast/typeid — safe to drop the type_info tables (size only).
     set_source_files_properties(${JOLT_PHYSICS_SRC_FILES} PROPERTIES
         COMPILE_DEFINITIONS "NDEBUG"
-        COMPILE_OPTIONS     "-O2;-w;-fno-rtti"
+        COMPILE_OPTIONS     "${WF_JOLT_OPT};-w;-fno-rtti"
     )
     if(CMAKE_CXX_COMPILER_ID MATCHES "Clang")
         # Jolt.cmake unconditionally enables a PCH, but the source-file
@@ -1058,7 +1085,7 @@ target_compile_options(wfengine PRIVATE
     "-D__GAME__=\"wf_game\""
     "-DERR_DEBUG(x)="
     "$<$<OR:$<CONFIG:Debug>,$<CONFIG:RelWithDebInfo>>:-O0;-g>"
-    "$<$<AND:$<CONFIG:Release>,$<CXX_COMPILER_ID:Clang>>:-O3;-flto=thin;-ffunction-sections;-fdata-sections;-fvisibility=hidden;-fno-exceptions;-fno-unwind-tables;-fno-asynchronous-unwind-tables>"
+    "$<$<AND:$<CONFIG:Release>,$<CXX_COMPILER_ID:Clang>>:${WF_REL_OPT};-ffunction-sections;-fdata-sections;-fvisibility=hidden;-fno-exceptions;-fno-unwind-tables;-fno-asynchronous-unwind-tables>"
 )
 if(ANDROID OR IOS OR APPLE OR EMSCRIPTEN)
     # Legacy `register` keyword is C++17-removed; WF's pigsys/endian.cc still
@@ -1142,7 +1169,7 @@ target_compile_options(wf_game PRIVATE
     "-D__GAME__=\"wf_game\""
     "-DERR_DEBUG(x)="
     "$<$<OR:$<CONFIG:Debug>,$<CONFIG:RelWithDebInfo>>:-O0;-g>"
-    "$<$<AND:$<CONFIG:Release>,$<CXX_COMPILER_ID:Clang>>:-O3;-flto=thin;-ffunction-sections;-fdata-sections;-fvisibility=hidden;-fno-exceptions;-fno-unwind-tables;-fno-asynchronous-unwind-tables>"
+    "$<$<AND:$<CONFIG:Release>,$<CXX_COMPILER_ID:Clang>>:${WF_REL_OPT};-ffunction-sections;-fdata-sections;-fvisibility=hidden;-fno-exceptions;-fno-unwind-tables;-fno-asynchronous-unwind-tables>"
 )
 # These are native GNU ld / LLVM lld link flags. Emscripten's wasm-ld rejects
 # --icf and --export-dynamic-symbol (unknown arguments), and ANativeActivity_onCreate
@@ -1249,7 +1276,8 @@ elseif(EMSCRIPTEN)
         # wfengine.a objects are thin-LTO bitcode (Release+Clang compile flags);
         # match at link so wasm-ld LTO-compiles them, and run binaryen -O3 over
         # the final wasm.
-        "$<$<CONFIG:Release>:-O3;-flto=thin>"
+        "$<$<CONFIG:Release>:${WF_WEB_LINK_OPT}>"
+        ${WF_WEB_EXTRA_LINK}
         # The custom shell (web/shell.html) selects the level via ?level=<name>.
         "SHELL:--shell-file ${CMAKE_SOURCE_DIR}/web/shell.html"
     )
