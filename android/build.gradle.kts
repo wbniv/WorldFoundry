@@ -17,6 +17,8 @@ plugins {
 //   assemble, install, an aggregate assembleRelease, or package<Variant> named directly.
 // - It also depends on that task: when packaging fails the gate does not run on a stale APK.
 // - It declares no outputs, so it runs every time, also when the APK is up to date.
+// - An APK that fails is renamed <name>.apk.failed-release-gate (--set-aside), so a failed
+//   build leaves nothing at the path an install job would take; the next build repackages.
 // - There is no property that turns it off. Gradle's own `-x releaseGate<Variant>` remains,
 //   and shows in the command line that was typed.
 //
@@ -35,7 +37,7 @@ subprojects {
                 description = "Release gate on the ${variant.name} APK (scripts/release-gate.py binary): fails the build when a check fails."
                 dependsOn(variant.packageApplicationProvider)
                 workingDir = repo
-                commandLine("python3", "scripts/release-gate.py", "binary")
+                commandLine("python3", "scripts/release-gate.py", "binary", "--set-aside")
                 // Asked at execution time: a module may rename its APK (android/app does).
                 argumentProviders.add(CommandLineArgumentProvider {
                     variant.outputs.map { it.outputFile.relativeTo(repo).path }

@@ -23,10 +23,15 @@ Usage:
   release-gate.py summary RESULTS        print the table for a results file and exit by it
 Options:
   --results FILE     also append the rows to FILE (tab-separated), for `summary`
+  --set-aside        with `binary`: rename each ARTIFACT file that fails a check to
+                     <name>.failed-release-gate, so that a build that failed the gate leaves
+                     nothing at the path an install would take; a later pass removes that
+                     copy. The Gradle build uses it.
   -h, --help         this text
 
 A missing artifact is a failure, never a skip. Exit status: 0 every check passed, 1 a check
-failed, 2 usage error. The release build tasks in Taskfile.yml run `binary` on what they build;
+failed, 2 usage error. The release builds run `binary` on what they build: the web build in
+scripts/build-web-container.sh, every release APK inside Gradle (android/build.gradle.kts).
 `task release-gate` (scripts/release-gate.sh) runs everything and prints one table.
 """
 
@@ -45,6 +50,7 @@ sys.path.insert(0, str(REPO / "scripts"))
 import android_exports  # noqa: E402
 
 PASS, FAIL = "PASS", "FAIL"
+SET_ASIDE_SUFFIX = ".failed-release-gate"
 
 # ── quiet-run: what a release run may print ─────────────────────────────────────────────
 # Every entry names who reads the line, or why it stands. A line that matches nothing fails
@@ -299,6 +305,9 @@ def main(argv: list[str]) -> int:
     if any(a in ("-h", "--help") for a in args):
         print(__doc__)
         return 0
+    set_aside = "--set-aside" in args
+    args = [a for a in args if a != "--set-aside"]
+    moved = []
     if command == "summary":
         if len(args) != 1 or not Path(args[0]).is_file():
             print("release-gate: summary needs one results file", file=sys.stderr)
@@ -309,7 +318,15 @@ def main(argv: list[str]) -> int:
     elif command in ("binary", "output") and args:
         rows = []
         for a in args:
-            rows += check_binary(Path(a)) if command == "binary" else check_output(Path(a))
+            found = check_binary(Path(a)) if command == "binary" else check_output(Path(a))
+            rows += found
+            if set_aside and command == "binary" and Path(a).is_file():
+                aside = Path(a + SET_ASIDE_SUFFIX)
+                if any(r[0] != PASS for r in found):
+                    Path(a).replace(aside)
+                    moved.append(aside)
+                else:
+                    aside.unlink(missing_ok=True)   # the copy an earlier failed build left
         if results is not None:
             with results.open("a") as f:
                 for row in rows:
@@ -318,6 +335,8 @@ def main(argv: list[str]) -> int:
         print(__doc__, file=sys.stderr)
         return 2
     print(table(rows))
+    for aside in moved:
+        print("release gate: set aside as %s" % aside)
     return 0 if all(r[0] == PASS for r in rows) else 1
 
 

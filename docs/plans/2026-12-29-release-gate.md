@@ -102,7 +102,7 @@ By the [Alan Cooper design filter](../../../docs/howtos/alan-cooper-design-filte
 ## Out of scope
 
 - Giving `libwf_dream.so` the release link flags `libwf_game.so` has (`--gc-sections`, `--icf=safe`). It has none; that is a size and speed change that needs a device.
-- Running the gate from Gradle. Typing `./gradlew assembleClocksRelease` skips it.
+- ~~Running the gate from Gradle. Typing `./gradlew assembleClocksRelease` skips it.~~ Done the same day: see [Follow-up: the gate inside Gradle](#follow-up-the-gate-inside-gradle).
 - Building the Android APKs in a container. They are built by Gradle on the host today; the gate checks the APKs but does not make them reproducible.
 - Containerising `task build-web-edit` (the browser editor). The image now has what it needs; the task still uses the host's SDK. The same goes for the JavaScript-only HOWTO and its `task build-web-host`.
 - A desktop (Linux, macOS) release gate. The desktop engine bakes the source path of the UI font on purpose, so the path check does not apply to it as written.
@@ -375,5 +375,247 @@ By the [Alan Cooper design filter](../../../docs/howtos/alan-cooper-design-filte
 
 - **The Android libraries on a device.** Both now link with a version script, so the linker drops what the allow-list does not name: `libwf_dream.so` lost 31% of its size. The gate proves every JNI function the Java side calls is exported, on the built libraries of both ABIs, and the engine's own code was already hidden in both libraries; but no APK with these libraries has been launched. No device was free on 2026‑12‑29: cast2 was held for personal use, cast1 needed recovery, the tablet and the Pixel were offline. To check: `scripts/android-native-libs.sh`, then `scripts/apk-swap-native-libs.sh <current Clocks APK> build-docker/android-native <out.apk>`, then `task chromecast:profile DEVICE=… APP=clocks APK=<out.apk> LARGE_APK=<bytes>`, then install the full pack again and compare the installed hash.
 - **The Metal shader source in a Metal compiler.** Step 9 shows the same tokens; `tests/test_metal_style_variants.py` needs a Mac.
-- **A Gradle-assembled APK from this change** (step 5 used libraries swapped into an existing APK). The first `task build-apk` or `task build-clocks-apk` after this commit runs the gate on its own output.
+- ~~**A Gradle-assembled APK from this change** (step 5 used libraries swapped into an existing APK). The first `task build-apk` or `task build-clocks-apk` after this commit runs the gate on its own output.~~ Done in step 14 of the follow-up below.
 - **Speed.** No frame rate was measured for any of the changes. None of them touches per-frame code except the removed prints.
+
+## Follow-up: the gate inside Gradle
+
+Added 2026‑12‑29, after the work above was pushed. It settles the second line of Out of scope ("Running the gate from Gradle") and the third line of Not verified ("A Gradle-assembled APK from this change").
+
+### Context
+
+The gate ran on APKs only because nine Taskfile tasks called `release-gate.py binary` after their `./gradlew assemble…Release` line. `./gradlew assembleClocksRelease` typed in `android/`, a script that calls Gradle itself (`scripts/android-device-run.sh --build`), or a new APK task written without the extra line all produced a release APK that nothing had checked. That is the shape of the original defect: a check that exists and is not on the path the build takes.
+
+### Approach
+
+The gate moves to where the APK is made. [`android/build.gradle.kts`](../../android/build.gradle.kts), the root build file, registers one task `releaseGate<Variant>` for every variant of build type `release` in every application module, and ties it to the task that writes the APK:
+
+- `package<Variant>` is **finalized by** the gate, so every route to an APK passes it: `assemble<Variant>`, `install<Variant>`, an aggregate `assembleRelease`, or `package<Variant>` named directly.
+- The gate **depends on** `package<Variant>`, so when packaging fails it does not run on an APK left from an earlier build.
+- `assemble<Variant>` and `install<Variant>` depend on the gate, so neither reports success, and nothing is installed, before the gate has passed.
+- The gate declares no outputs: it runs on every invocation, also when the APK is up to date.
+- No property or environment variable turns it off. Gradle's own `-x releaseGate<Variant>` remains; it has to be typed, and the test below fails if a task or script in the repository does.
+
+It lives in the root build file, not in each module, so a module added later is covered without anyone remembering to. Debug variants and the app's `diagnostic` and `inputprobe` build types are not releases and are not gated.
+
+The nine Taskfile lines are removed: one place checks an APK. `scripts/release-gate.sh --only apks` stays, for checking an APK file that came from somewhere else.
+
+```mermaid
+flowchart LR
+    A["assemble‹Variant›"] -->|depends on| G["releaseGate‹Variant›<br/>release-gate.py binary APK"]
+    I["install‹Variant›"] -->|depends on| G
+    G -->|depends on| P["package‹Variant›<br/>writes the APK"]
+    P -.->|finalized by| G
+    AR["assembleRelease<br/>(aggregate)"] --> A
+    T["task build-*-apk"] --> A
+    H["./gradlew typed by hand"] --> A
+    H --> P
+    G -->|a check fails| F["BUILD FAILED"]
+    G -->|all pass| S["BUILD SUCCESSFUL"]
+```
+
+### Mockup
+
+What a failing build looks like in the terminal is in verification step 14 below: the gate's table, unchanged from the mockup above, followed by Gradle's `Execution failed for task ':screensaver:releaseGateCathedralRelease'`. The table is printed by the same script, so the design review above applies as it stands; the one new finding is that Gradle adds its own failure block after the table, which names the task and so tells the reader which variant failed when several were built.
+
+### Verification (follow-up)
+
+Gradle and the NDK still run on the host here (the existing exception; moving them into a container is its own item). Each Gradle command below was run from `android/` with `ANDROID_HOME=/home/will/android-sdk-local JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64 ./gradlew --offline --console=plain …`.
+
+12. `./gradlew :screensaver:tasks :app:tasks --all`: a `releaseGate…` task for each of the 14 release variants (10 screensaver flavors, 4 game flavors) and for nothing else.
+
+    ```text
+    $ grep -c "^releaseGate" tasks.log
+    14
+    $ grep -o "^releaseGate[A-Za-z]*" tasks.log | tr "\n" " "
+    releaseGateAdventRelease releaseGateAquariumRelease releaseGateCathedralRelease releaseGateChoirRelease releaseGateClocksRelease releaseGateCrabsRelease releaseGateLavaspikeRelease releaseGatePlantedRelease releaseGateSeahorseRelease releaseGateTidespikeRelease releaseGateCondoRelease releaseGateQbertRelease releaseGateSmbRelease releaseGateSnowgoonsRelease
+    ```
+
+    **PASS**: 14 tasks, every one ending in `Release`; none for a debug, diagnostic or inputprobe variant.
+
+13. `--dry-run` of four routes for one flavor, and of the game module's aggregate tasks: the gate comes after `package…` and before `assemble…` or `install…` on every release route, and is absent from debug and inputprobe.
+
+    ```text
+    $ ./gradlew :screensaver:assembleCathedralRelease --dry-run | grep -n "packageCathedral\(Release\|Debug\) \|releaseGate\|assembleCathedral\|installCathedral"
+    :screensaver:packageCathedralRelease SKIPPED
+    :screensaver:releaseGateCathedralRelease SKIPPED
+    :screensaver:assembleCathedralRelease SKIPPED
+    $ ./gradlew :screensaver:packageCathedralRelease --dry-run | grep -n "packageCathedral\(Release\|Debug\) \|releaseGate\|assembleCathedral\|installCathedral"
+    :screensaver:packageCathedralRelease SKIPPED
+    :screensaver:releaseGateCathedralRelease SKIPPED
+    $ ./gradlew :screensaver:installCathedralRelease --dry-run | grep -n "packageCathedral\(Release\|Debug\) \|releaseGate\|assembleCathedral\|installCathedral"
+    :screensaver:packageCathedralRelease SKIPPED
+    :screensaver:releaseGateCathedralRelease SKIPPED
+    :screensaver:installCathedralRelease SKIPPED
+    $ ./gradlew :screensaver:assembleCathedralDebug --dry-run | grep -n "packageCathedral\(Release\|Debug\) \|releaseGate\|assembleCathedral\|installCathedral"
+    :screensaver:packageCathedralDebug SKIPPED
+    :screensaver:assembleCathedralDebug SKIPPED
+    $ ./gradlew :app:assembleRelease :app:assembleInputprobe --dry-run | grep "releaseGate\|:app:assemble"
+    :app:releaseGateCondoRelease SKIPPED
+    :app:assembleCondoRelease SKIPPED
+    :app:releaseGateQbertRelease SKIPPED
+    :app:assembleQbertRelease SKIPPED
+    :app:releaseGateSmbRelease SKIPPED
+    :app:assembleSmbRelease SKIPPED
+    :app:releaseGateSnowgoonsRelease SKIPPED
+    :app:assembleSnowgoonsRelease SKIPPED
+    :app:assembleRelease SKIPPED
+    :app:assembleCondoInputprobe SKIPPED
+    :app:assembleQbertInputprobe SKIPPED
+    :app:assembleSmbInputprobe SKIPPED
+    :app:assembleSnowgoonsInputprobe SKIPPED
+    :app:assembleInputprobe SKIPPED
+    ```
+
+    **PASS**: `package → releaseGate → assemble` and `package → releaseGate → install`; `packageCathedralRelease` alone still schedules the gate; the debug and inputprobe graphs have no gate task.
+
+14. `./gradlew :screensaver:assembleCathedralRelease :app:assembleQbertRelease` from clean native trees: the first APKs assembled by Gradle with this change. The gate runs inside the build, on both ABIs of both libraries.
+
+    ```text
+    > Task :screensaver:packageCathedralRelease
+    > Task :screensaver:releaseGateCathedralRelease
+    PASS  exports            screensaver-cathedral-release.apk: lib/arm64-v8a/libwf_dream.so   13 exported, all in the list, 13 required present
+    PASS  no-self-tests      screensaver-cathedral-release.apk: lib/arm64-v8a/libwf_dream.so   built with WF_SELF_TESTS=OFF
+    PASS  no-build-paths     screensaver-cathedral-release.apk: lib/arm64-v8a/libwf_dream.so   no absolute source path outside the toolchain's own
+    PASS  no-foreign-shader  screensaver-cathedral-release.apk: lib/arm64-v8a/libwf_dream.so   no Metal shader source
+    PASS  exports            …reensaver-cathedral-release.apk: lib/armeabi-v7a/libwf_dream.so  13 exported, all in the list, 13 required present
+    PASS  no-self-tests      …reensaver-cathedral-release.apk: lib/armeabi-v7a/libwf_dream.so  built with WF_SELF_TESTS=OFF
+    PASS  no-build-paths     …reensaver-cathedral-release.apk: lib/armeabi-v7a/libwf_dream.so  no absolute source path outside the toolchain's own
+    PASS  no-foreign-shader  …reensaver-cathedral-release.apk: lib/armeabi-v7a/libwf_dream.so  no Metal shader source
+    release gate: 8 checks, 8 PASS, 0 FAIL
+    > Task :screensaver:assembleCathedralRelease
+    > Task :app:packageQbertRelease
+    > Task :app:releaseGateQbertRelease
+    PASS  exports            worldfoundry-qbert-release.apk: lib/arm64-v8a/libwf_game.so    26 exported, all in the list, 2 required present
+    PASS  no-self-tests      worldfoundry-qbert-release.apk: lib/arm64-v8a/libwf_game.so    built with WF_SELF_TESTS=OFF
+    PASS  no-build-paths     worldfoundry-qbert-release.apk: lib/arm64-v8a/libwf_game.so    no absolute source path outside the toolchain's own
+    PASS  no-foreign-shader  worldfoundry-qbert-release.apk: lib/arm64-v8a/libwf_game.so    no Metal shader source
+    PASS  exports            worldfoundry-qbert-release.apk: lib/armeabi-v7a/libwf_game.so  26 exported, all in the list, 2 required present
+    PASS  no-self-tests      worldfoundry-qbert-release.apk: lib/armeabi-v7a/libwf_game.so  built with WF_SELF_TESTS=OFF
+    PASS  no-build-paths     worldfoundry-qbert-release.apk: lib/armeabi-v7a/libwf_game.so  no absolute source path outside the toolchain's own
+    PASS  no-foreign-shader  worldfoundry-qbert-release.apk: lib/armeabi-v7a/libwf_game.so  no Metal shader source
+    release gate: 8 checks, 8 PASS, 0 FAIL
+    > Task :app:assembleQbertRelease
+    > Task :app:verifyQbertReleaseApkPageAlignment
+    BUILD SUCCESSFUL in 33m 12s
+    107 actionable tasks: 107 executed
+    2026-12-29T11:16:44Z gradle exit 0
+    ```
+
+    **PASS**: 16 checks, 16 PASS, exit 0. `libwf_dream.so` exports 13 symbols and `libwf_game.so` 26, as the NDK build of step 3 did. (33 minutes because two other builds were running on the machine; the same build alone takes about 10.)
+
+15. The same task again with everything up to date, then `:screensaver:packageCathedralRelease` named directly: the gate runs both times.
+
+    ```text
+    $ ./gradlew :screensaver:assembleCathedralRelease
+    > Task :screensaver:packageCathedralRelease UP-TO-DATE
+    > Task :screensaver:releaseGateCathedralRelease
+    release gate: 8 checks, 8 PASS, 0 FAIL
+    > Task :screensaver:assembleCathedralRelease
+    BUILD SUCCESSFUL in 12s
+    54 actionable tasks: 6 executed, 48 up-to-date
+    $ ./gradlew :screensaver:packageCathedralRelease
+    > Task :screensaver:packageCathedralRelease UP-TO-DATE
+    > Task :screensaver:releaseGateCathedralRelease
+    release gate: 8 checks, 8 PASS, 0 FAIL
+    BUILD SUCCESSFUL in 14s
+    47 actionable tasks: 5 executed, 42 up-to-date
+    ```
+
+    **PASS**: `packageCathedralRelease UP-TO-DATE` and the gate still executed; the direct package route is gated without `assemble`.
+
+16. A build that fails before packaging (an `#error` planted in `android/screensaver/src/main/cpp/dream_host.cc`): the gate must not run on the APK the earlier build left.
+
+    ```text
+    $ ./gradlew :screensaver:assembleCathedralRelease
+    C/C++: android/screensaver/src/main/cpp/dream_host.cc:900:2: error: planted compile error: packaging must fail and the 
+    Execution failed for task ':screensaver:buildCMakeRelease[arm64-v8a][wf_dream]'.
+      android/screensaver/src/main/cpp/dream_host.cc:900:2: error: planted compile error: packaging must fail and the gate 
+    BUILD FAILED in 20s
+    24 actionable tasks: 3 executed, 21 up-to-date
+    $ grep -c releaseGate broken.log
+    0
+    ```
+
+    **PASS**: the build failed in `buildCMakeRelease` and no gate task ran.
+
+17. A defect planted in the screensaver library (a retained constant holding `/home/builder/checkout/wfsource/source/game/planted.cc`): Gradle must fail, and the APK must leave its path.
+
+    ```text
+    $ ./gradlew :screensaver:assembleCathedralRelease
+    > Task :screensaver:releaseGateCathedralRelease FAILED
+    PASS  exports            screensaver-cathedral-release.apk: lib/arm64-v8a/libwf_dream.so   13 exported, all in the list, 13 required present
+    PASS  no-self-tests      screensaver-cathedral-release.apk: lib/arm64-v8a/libwf_dream.so   built with WF_SELF_TESTS=OFF
+    FAIL  no-build-paths     screensaver-cathedral-release.apk: lib/arm64-v8a/libwf_dream.so   1 absolute source paths: /home/builder/checkout/wfsource/source/game/planted.cc
+    PASS  no-foreign-shader  screensaver-cathedral-release.apk: lib/arm64-v8a/libwf_dream.so   no Metal shader source
+    PASS  exports            …reensaver-cathedral-release.apk: lib/armeabi-v7a/libwf_dream.so  13 exported, all in the list, 13 required present
+    PASS  no-self-tests      …reensaver-cathedral-release.apk: lib/armeabi-v7a/libwf_dream.so  built with WF_SELF_TESTS=OFF
+    FAIL  no-build-paths     …reensaver-cathedral-release.apk: lib/armeabi-v7a/libwf_dream.so  1 absolute source paths: /home/builder/checkout/wfsource/source/game/planted.cc
+    PASS  no-foreign-shader  …reensaver-cathedral-release.apk: lib/armeabi-v7a/libwf_dream.so  no Metal shader source
+    release gate: 8 checks, 6 PASS, 2 FAIL
+    release gate: set aside as android/screensaver/build/outputs/apk/cathedral/release/screensaver-cathedral-release.apk.failed-release-gate
+    FAILURE: Build failed with an exception.
+    * What went wrong:
+    Execution failed for task ':screensaver:releaseGateCathedralRelease'.
+    > Process 'command 'python3'' finished with non-zero exit value 1
+    BUILD FAILED in 1m 45s
+    54 actionable tasks: 6 executed, 48 up-to-date
+    2026-12-29T11:34:12Z gradle exit 1
+    $ ls android/screensaver/build/outputs/apk/cathedral/release/
+    output-metadata.json
+    screensaver-cathedral-release.apk.failed-release-gate
+    ```
+
+    **PASS**: `BUILD FAILED`, exit 1, `assembleCathedralRelease` never ran, and the APK is `…release.apk.failed-release-gate`.
+
+    The first attempt at this step passed the gate, correctly: the constant was planted with `__attribute__((used))` only, and the linker's section garbage collection (`-Wl,--gc-sections`, which the NDK toolchain file adds by default) removed it, so the defect never reached the library (`grep -c planted.cc` on both rebuilt libraries: 0). With `retain` it stays, and the gate fails. Moving the failing APK aside (`--set-aside`) was added after the second attempt, which failed the build but left the defective APK at the path an install job takes.
+
+18. The planted lines removed, the same task again: the APK is repackaged, passes, and the set-aside copy is gone.
+
+    ```text
+    $ ./gradlew :screensaver:assembleCathedralRelease
+    > Task :screensaver:packageCathedralRelease
+    > Task :screensaver:releaseGateCathedralRelease
+    release gate: 8 checks, 8 PASS, 0 FAIL
+    > Task :screensaver:assembleCathedralRelease
+    BUILD SUCCESSFUL in 9m 54s
+    54 actionable tasks: 11 executed, 43 up-to-date
+    2026-12-29T11:44:49Z gradle exit 0
+    $ ls android/screensaver/build/outputs/apk/cathedral/release/
+    output-metadata.json
+    screensaver-cathedral-release.apk
+    $ git status --short android/
+    (nothing: the planted source is restored)
+    ```
+
+    **PASS**.
+
+19. `python3 -m pytest tests/test_release_gate.py tests/test_android_size_trim.py -q` in the container.
+
+    ```text
+    .....................s......ss                                           [100%]
+    27 passed, 3 skipped in 17.35s
+    ```
+
+    **PASS**: 27 passed; the 3 skips are the older ones of `test_android_size_trim.py` (no `ffmpeg`, no NDK tools in the image). `test_release_gate.py` has 19 tests and none skips: one new (`--set-aside`), one rewritten (the wiring is pinned in `android/build.gradle.kts`, and no Taskfile task or script may exclude the gate task or run the gate a second time).
+
+### Checklist (follow-up)
+
+- [x] **Steps recorded.** 12 to 19 above, with raw output.
+- [x] **Tests.** Step 19.
+- [x] **Regression guard.** `test_every_release_build_runs_the_gate` fails when the Gradle wiring loses a line, gains an off switch, or a module is added that the rule does not reach; `test_set_aside_…` covers the renamed APK.
+- [x] **Baseline failures.** None new.
+- [x] **Generated files fresh.** n/a: nothing generated is committed.
+- [x] **Real target.** Real Gradle builds of one screensaver APK and one game APK, both ABIs (step 14). Neither APK was installed on a device: this change adds a check to the build and does not alter what is built.
+- [x] **Before and after evidence.** Before: the gate ran only from nine Taskfile lines. After: steps 13 to 15.
+- [x] **Shared state restored.** The planted lines are out of `dream_host.cc` (step 18). No device was touched.
+- [x] **Docs.** This section, the header of `scripts/release-gate.py`, the comment block in `android/build.gradle.kts`.
+- [x] **TODO.** The follow-up item is in Done; one new sub-item (the screensaver asset check from Gradle).
+- [x] **Commits.** `ce1a4d66e` (wiring, test) and the commit that adds this record and `--set-aside`.
+- [x] **Cleanup.** Logs of the runs above are build output under `build-docker/gradle-gate/`, not committed.
+
+**Not verified (follow-up):**
+
+- **Every flavor.** Two of the 14 release variants were built. The rule is registered per variant by one block of code and step 12 lists all 14 tasks, but the other 12 APKs were not assembled here (most need level bundles this worktree does not have).
+- **`install…Release` on a device.** Step 13 shows by dry run that the install task waits for the gate; nothing was installed.
+- **`scripts/check-screensaver-apk-assets.py` is still only in the Taskfile tasks**, so `./gradlew` typed by hand skips that one. It is a content check (roster, loading pictures, timer markers), not part of this gate; it is now its own `TODO.md` item.

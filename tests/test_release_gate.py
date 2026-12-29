@@ -319,6 +319,31 @@ def test_command_line_exit_codes_and_results_file(tmp_path):
                           capture_output=True).returncode == 1
 
 
+def test_set_aside_moves_a_failing_artifact_off_its_path_and_leaves_a_passing_one(tmp_path):
+    """A build that fails the gate must not leave the artifact where an install would find it."""
+    good = tmp_path / "good" / "libwf_dream.so"
+    bad = tmp_path / "bad" / "libwf_dream.so"
+    for lib in (good, bad):
+        lib.parent.mkdir()
+    good.write_bytes(make_elf(sorted(android_exports.required("wf_dream"))) + CLEAN)
+    bad.write_bytes(good.read_bytes() + b"/home/builder/checkout/wfsource/source/game/planted.cc\0")
+    run = subprocess.run([sys.executable, str(GATE), "binary", "--set-aside", str(good), str(bad)],
+                         capture_output=True, text=True)
+    assert run.returncode == 1, run.stdout
+    aside = Path(str(bad) + gate.SET_ASIDE_SUFFIX)
+    assert good.is_file() and not bad.exists() and aside.is_file()
+    assert f"set aside as {aside}" in run.stdout
+    # The next build passes: the copy the failed one left is gone.
+    bad.write_bytes(good.read_bytes())
+    assert subprocess.run([sys.executable, str(GATE), "binary", "--set-aside", str(bad)],
+                          capture_output=True).returncode == 0
+    assert bad.is_file() and not aside.exists()
+    # Without the option the gate only reads.
+    bad.write_bytes(good.read_bytes() + b"/home/builder/checkout/wfsource/source/game/planted.cc\0")
+    assert subprocess.run([sys.executable, str(GATE), "binary", str(bad)], capture_output=True).returncode == 1
+    assert bad.is_file()
+
+
 def test_every_release_build_runs_the_gate():
     """Web: the build script gates its own output. Android: Gradle gates every release APK
     itself (android/build.gradle.kts), so no route to an APK goes round it: not a task of the
@@ -338,7 +363,7 @@ def test_every_release_build_runs_the_gate():
         'plugins.withId("com.android.application")',
         'variant.buildType.name != "release"',                  # release variants, each of them
         'tasks.register<Exec>("releaseGate$cap")',
-        '"scripts/release-gate.py", "binary"',
+        '"scripts/release-gate.py", "binary", "--set-aside"',   # a failing APK leaves its path
         "dependsOn(variant.packageApplicationProvider)",        # never on a stale APK
         "variant.packageApplicationProvider.configure { finalizedBy(gate) }",   # every route to an APK
         "variant.assembleProvider.configure { dependsOn(gate) }",
