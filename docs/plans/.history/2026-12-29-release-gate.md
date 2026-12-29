@@ -1,11 +1,17 @@
 | Date | Change |
 |------|--------|
+| [2026-12-29](https://github.com/wbniv/WorldFoundry/commit/696643d83) | Android container build: integration check, TODO, plan index |
 | [2026-12-29](https://github.com/wbniv/WorldFoundry/commit/d0969b164) | Web editor in the container: the record, repeated in a second worktree |
 | [2026-12-29](https://github.com/wbniv/WorldFoundry/commit/1a9f52883) | Release gate in Gradle: the record, and a failing APK leaves its path |
 | [2026-12-29](https://github.com/wbniv/WorldFoundry/commit/2f78a6989) | Release gate plan: name the commits in the checklist |
 | [2026-12-29](https://github.com/wbniv/WorldFoundry/commit/16e76af92) | Release gate: fix six size-report findings and check each on every release build |
 
 <!--history-meta v1
+696643d83	author	Will Norris
+696643d83	added	2
+696643d83	deleted	2
+696643d83	files	1
+696643d83	body	The four commits of the container build are on 2026-new-level, over the gate's\n--set-aside option and the web editor's move into the container. Repeated in a second\nworktree: an APK host Gradle built earlier fails the new container-build check; host\nGradle itself is refused (stamp says container: false, build fails, APK set aside); the\ncontainer build over the same host-built trees passes 9 of 9, with the certificate of\nthe installed apps and the same library hashes as the agent's builds at another path.\n48 tests pass in the container.\n\nTODO.md: the item is in Done; four follow-ups (Clocks end to end in the container, the\nsigning certificate in the gate, the two APKs made without Gradle, byte-identical APK\nfiles); the device item names the container route. The plan index has the row, and the\nrelease-gate plan's out-of-scope line points here.\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQagEPKbpXVLuM9GAx
 d0969b164	author	Will Norris
 d0969b164	added	110
 d0969b164	deleted	1
