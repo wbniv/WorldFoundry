@@ -92,29 +92,270 @@ By the [Alan Cooper design filter](../../../docs/howtos/alan-cooper-design-filte
 ## Verification
 
 1. Build the image: `task android-build-image`, then print its digest and size and the tool versions inside it.
+
+    ```text
+    $ task android-build-image
+    real    12m42.007s
+    sha256:8910c0cec095e8f62f14f2eb6d1ebd8a9b96d5b7f612d3f9a8d4d2f7d1e32ee0 2378717805
+
+    openjdk version "21.0.13.1" 2026-11-17
+    cmake version 3.22.1-g37088a8
+    /opt/android-sdk/build-tools:
+    34.0.0
+
+    /opt/android-sdk/platforms:
+    android-34
+    Pkg.Revision = 26.2.11394342
+    rustc 1.85.1 (4eb161250 2025-03-15)
+    aarch64-linux-android
+    armv7-linux-androideabi
+    manifest-rust-std-aarch64-linux-android
+    manifest-rust-std-armv7-linux-androideabi
+    Python 3.12.3
+    10.2.0 8.0 2.1.5
+    ls: cannot access '/opt/android-sdk/platform-tools': No such file or directory
+    ```
+
+    **PASS.** The digest is the image index; 2.4 GB compressed, 9.26 GB on disk as Docker counts it, of which 5.35 GB is not shared with `wf-linux-test:local`. `platform-tools` is absent on purpose.
+
 2. `scripts/android-gradle.sh :screensaver:assembleCathedralRelease` succeeds, its gate table shows `container-build` PASS, and the APK is at `android/screensaver/build/outputs/apk/cathedral/release/screensaver-cathedral-release.apk`.
+
+    ```text
+    > Task :screensaver:releaseGateCathedralRelease
+    PASS  container-build    …outputs/apk/cathedral/release/screensaver-cathedral-release.apk  wf-android-build:local, ndk 26.2.11394342, jdk 21.0.13.1
+    PASS  exports            screensaver-cathedral-release.apk: lib/arm64-v8a/libwf_dream.so   13 exported, all in the list, 13 required present
+    PASS  no-self-tests      screensaver-cathedral-release.apk: lib/arm64-v8a/libwf_dream.so   built with WF_SELF_TESTS=OFF
+    PASS  no-build-paths     screensaver-cathedral-release.apk: lib/arm64-v8a/libwf_dream.so   no absolute source path outside the toolchain's own
+    PASS  no-foreign-shader  screensaver-cathedral-release.apk: lib/arm64-v8a/libwf_dream.so   no Metal shader source
+    PASS  exports            …reensaver-cathedral-release.apk: lib/armeabi-v7a/libwf_dream.so  13 exported, all in the list, 13 required present
+    PASS  no-self-tests      …reensaver-cathedral-release.apk: lib/armeabi-v7a/libwf_dream.so  built with WF_SELF_TESTS=OFF
+    PASS  no-build-paths     …reensaver-cathedral-release.apk: lib/armeabi-v7a/libwf_dream.so  no absolute source path outside the toolchain's own
+    PASS  no-foreign-shader  …reensaver-cathedral-release.apk: lib/armeabi-v7a/libwf_dream.so  no Metal shader source
+
+    release gate: 9 checks, 9 PASS, 0 FAIL
+
+    BUILD SUCCESSFUL in 22m 13s
+
+    $ ls android/screensaver/build/outputs/apk/cathedral/release/screensaver-cathedral-release.apk
+    android/screensaver/build/outputs/apk/cathedral/release/screensaver-cathedral-release.apk
+    ```
+
+    **PASS.** From clean, on a machine with a load average of 30 to 45. A second run with nothing changed took 42 s, and `check-screensaver-apk-assets.py cathedral` passed on the APK in the same image.
+
 3. `scripts/android-gradle.sh :app:assembleQbertRelease` succeeds and its gate table shows `container-build` PASS.
+
+    ```text
+    > Task :app:releaseGateQbertRelease
+    PASS  container-build    …/build/outputs/apk/qbert/release/worldfoundry-qbert-release.apk  wf-android-build:local, ndk 26.2.11394342, jdk 21.0.13.1
+    PASS  exports            worldfoundry-qbert-release.apk: lib/arm64-v8a/libwf_game.so       26 exported, all in the list, 2 required present
+    PASS  no-self-tests      worldfoundry-qbert-release.apk: lib/arm64-v8a/libwf_game.so       built with WF_SELF_TESTS=OFF
+    PASS  no-build-paths     worldfoundry-qbert-release.apk: lib/arm64-v8a/libwf_game.so       no absolute source path outside the toolchain's own
+    PASS  no-foreign-shader  worldfoundry-qbert-release.apk: lib/arm64-v8a/libwf_game.so       no Metal shader source
+    PASS  exports            worldfoundry-qbert-release.apk: lib/armeabi-v7a/libwf_game.so     26 exported, all in the list, 2 required present
+    PASS  no-self-tests      worldfoundry-qbert-release.apk: lib/armeabi-v7a/libwf_game.so     built with WF_SELF_TESTS=OFF
+    PASS  no-build-paths     worldfoundry-qbert-release.apk: lib/armeabi-v7a/libwf_game.so     no absolute source path outside the toolchain's own
+    PASS  no-foreign-shader  worldfoundry-qbert-release.apk: lib/armeabi-v7a/libwf_game.so     no Metal shader source
+
+    release gate: 9 checks, 9 PASS, 0 FAIL
+
+    BUILD SUCCESSFUL in 20m 56s
+    ```
+
+    **PASS.** `verifyQbertReleaseApkPageAlignment` passed too.
+
 4. `scripts/android-gradle.sh :app:assembleQbertDebug` succeeds, runs no `releaseGate` task, and the APK holds no `wf-build-stamp.json`.
+
+    ```text
+    > Task :app:verifyQbertDebugApkPageAlignment
+    APK page alignment: PASS (/src/android/app/build/outputs/apk/qbert/debug/worldfoundry-qbert-debug.apk)
+
+    BUILD SUCCESSFUL in 10m 20s
+    39 actionable tasks: 24 executed, 15 up-to-date
+
+
+    $ grep -c releaseGate LOG
+    0
+    $ unzip -l worldfoundry-qbert-debug.apk | grep -E "stamp|\.so|iff"
+      7489632  1981-01-01 01:01   lib/arm64-v8a/libwf_game.so
+      4733276  1981-01-01 01:01   lib/armeabi-v7a/libwf_game.so
+      3145728  1981-01-01 01:01   assets/cd.iff
+    ```
+
+    **PASS.**
+
 5. With `WF_BUILD_IMAGE` unset inside the container, `:screensaver:assembleCathedralRelease` fails on `container-build`. With `HOME` pointing at a directory without a keystore, `scripts/android-gradle.sh` stops before Docker with a message naming the file.
+
+    ```text
+    $ … in-linux-container.sh env -u WF_BUILD_IMAGE bash -c "cd /src/android && ./gradlew :screensaver:assembleCathedralRelease"
+    > Task :screensaver:releaseGateCathedralRelease FAILED
+    FAIL  container-build    …outputs/apk/cathedral/release/screensaver-cathedral-release.apk  built outside the container: use scripts/android-gradle.sh, or the APK's task
+    PASS  exports            screensaver-cathedral-release.apk: lib/arm64-v8a/libwf_dream.so   13 exported, all in the list, 13 required present
+    PASS  no-self-tests      screensaver-cathedral-release.apk: lib/arm64-v8a/libwf_dream.so   built with WF_SELF_TESTS=OFF
+    PASS  no-build-paths     screensaver-cathedral-release.apk: lib/arm64-v8a/libwf_dream.so   no absolute source path outside the toolchain's own
+    PASS  no-foreign-shader  screensaver-cathedral-release.apk: lib/arm64-v8a/libwf_dream.so   no Metal shader source
+    PASS  exports            …reensaver-cathedral-release.apk: lib/armeabi-v7a/libwf_dream.so  13 exported, all in the list, 13 required present
+    PASS  no-self-tests      …reensaver-cathedral-release.apk: lib/armeabi-v7a/libwf_dream.so  built with WF_SELF_TESTS=OFF
+    PASS  no-build-paths     …reensaver-cathedral-release.apk: lib/armeabi-v7a/libwf_dream.so  no absolute source path outside the toolchain's own
+    PASS  no-foreign-shader  …reensaver-cathedral-release.apk: lib/armeabi-v7a/libwf_dream.so  no Metal shader source
+
+    release gate: 9 checks, 8 PASS, 1 FAIL
+
+    BUILD FAILED in 38s
+
+    $ HOME=/tmp/…/h scripts/android-gradle.sh :app:assembleQbertRelease
+    2026-12-29T12:11:04Z android-gradle: FAIL no /tmp/…/h/.android/debug.keystore. A new key would sign an APK that cannot be installed over the apps already on the devices. Copy the keystore from the machine that built them.
+    rc=1
+    ```
+
+    **PASS.** The build fails on the one check. This stands in for host Gradle, which was not run.
+
 6. `apksigner verify --print-certs` prints the same certificate SHA-256 for a container-built release APK and a host-built one from the main checkout.
+
+    ```text
+    /l/A.apk
+    Signer #1 certificate SHA-256 digest: 79f65b248ea21bbb89519566f035e63a4c6995b00e60079433357d611496c4cb
+    /m/screensaver/build/outputs/apk/choir/release/screensaver-choir-release.apk
+    Signer #1 certificate SHA-256 digest: 79f65b248ea21bbb89519566f035e63a4c6995b00e60079433357d611496c4cb
+    /m/app/build/outputs/apk/qbert/release/worldfoundry-qbert-release.apk
+    Signer #1 certificate SHA-256 digest: 79f65b248ea21bbb89519566f035e63a4c6995b00e60079433357d611496c4cb
+    ```
+
+    **PASS.** `/l/A.apk` is the container build; the other two were built on the host on 2026‑12‑21 and 2026‑10‑27.
+
 7. Build `:screensaver:assembleCathedralRelease` twice from clean and compare the SHA-256 of each `lib/<abi>/*.so`.
+
+    ```text
+    A lib/arm64-v8a/libwf_dream.so    d52284b733be3cafd8ea30d77d89d53097af7723421d219ff243c6440333bc1b
+    B lib/arm64-v8a/libwf_dream.so    d52284b733be3cafd8ea30d77d89d53097af7723421d219ff243c6440333bc1b
+    A lib/armeabi-v7a/libwf_dream.so  de60be39e1eefe41d6ff753208ffdd98d2a0481ce6a38e6adc26afe20776dc5c
+    B lib/armeabi-v7a/libwf_dream.so  de60be39e1eefe41d6ff753208ffdd98d2a0481ce6a38e6adc26afe20776dc5c
+    A APK 65d25a9f997320a428560eb20ea0086208fc89c25a1f1e22714c7ff36a90ba3a
+    B APK 85e90357d22df5f707cbdc185a70a6987d9ad511189d8c81e52fb4c1b19ff1e0
+    ```
+
+    **PASS: the libraries are identical.** No native build output existed before either build: build A was the first in the tree (step 10), and `.cxx` and `build/{intermediates,outputs,tmp,generated}` were deleted before build B (step 2). The image and the Gradle cache were the same. The two APK files differ, though all 34 entries, the central directory and the v2 signature are the same: the only different bytes are the 189-byte block `0x504b4453` of the APK signing block, the dependency list that the Android plugin adds encrypted. Both builds ran at `/src` on one machine; a second machine was not tried.
+
 8. `python3 -m pytest tests/test_release_gate.py tests/test_android_size_trim.py -v` in the linux-test container.
+
+    ```text
+    tests/test_release_gate.py::test_elf_reader_lists_the_defined_dynamic_symbols PASSED [  3%]
+    tests/test_release_gate.py::test_exports_fails_on_a_leaked_symbol_and_on_a_missing_jni_function PASSED [  6%]
+    tests/test_release_gate.py::test_exports_for_the_game_library_needs_its_entry_point PASSED [  9%]
+    tests/test_release_gate.py::test_apk_and_directory_artifacts_are_opened PASSED [ 12%]
+    tests/test_release_gate.py::test_container_build_needs_a_stamp_that_names_this_wasm PASSED [ 15%]
+    tests/test_release_gate.py::test_container_build_needs_a_container_stamp_in_a_release_apk PASSED [ 18%]
+    tests/test_release_gate.py::test_the_web_build_runs_in_the_container_with_the_pinned_toolchain PASSED [ 21%]
+    tests/test_release_gate.py::test_every_android_build_runs_in_the_android_container PASSED [ 25%]
+    tests/test_release_gate.py::test_the_android_wrapper_stops_without_the_signing_key PASSED [ 28%]
+    tests/test_release_gate.py::test_no_self_tests_fails_when_pooltest_is_linked_in PASSED [ 31%]
+    tests/test_release_gate.py::test_self_tests_are_off_in_shipping_builds_and_fail_loudly_when_asked_for PASSED [ 34%]
+    tests/test_release_gate.py::test_quiet_run_allows_the_start_up_lines_and_nothing_else PASSED [ 37%]
+    tests/test_release_gate.py::test_every_allowed_line_has_a_reason_and_the_frame_dump_is_gone PASSED [ 40%]
+    tests/test_release_gate.py::test_the_smoke_log_carries_frame_numbers PASSED [ 43%]
+    tests/test_release_gate.py::test_no_build_paths_fails_on_a_checkout_path_and_allows_the_toolchains PASSED [ 46%]
+    tests/test_release_gate.py::test_the_builds_map_source_paths PASSED      [ 50%]
+    tests/test_release_gate.py::test_no_foreign_shader_fails_on_metal_source PASSED [ 53%]
+    tests/test_release_gate.py::test_shared_shader_files_leave_the_type_aliases_to_each_backend PASSED [ 56%]
+    tests/test_release_gate.py::test_a_missing_artifact_is_a_failure_not_a_skip PASSED [ 59%]
+    tests/test_release_gate.py::test_command_line_exit_codes_and_results_file PASSED [ 62%]
+    tests/test_release_gate.py::test_every_release_build_runs_the_gate PASSED [ 65%]
+    tests/test_android_size_trim.py::test_miniaudio_is_wav_only PASSED       [ 68%]
+    tests/test_android_size_trim.py::test_sfx_decoder_init_names_the_wav_format PASSED [ 71%]
+    tests/test_android_size_trim.py::test_wav_decoder_init_decodes_exactly_like_the_generic_init SKIPPED [ 75%]
+    tests/test_android_size_trim.py::test_release_compile_options_trim_exceptions_and_visibility PASSED [ 78%]
+    tests/test_android_size_trim.py::test_no_live_exception_code_in_android_sources PASSED [ 81%]
+    tests/test_android_size_trim.py::test_source_exports_match_the_list PASSED [ 84%]
+    tests/test_android_size_trim.py::test_android_link_hides_static_archives_by_name PASSED [ 87%]
+    tests/test_android_size_trim.py::test_both_android_libraries_link_with_the_export_allow_list PASSED [ 90%]
+    tests/test_android_size_trim.py::test_every_native_method_has_a_jni_function PASSED [ 93%]
+    tests/test_android_size_trim.py::test_built_release_so_exports_exactly_the_list[arm64-v8a] SKIPPED [ 96%]
+    tests/test_android_size_trim.py::test_built_release_so_exports_exactly_the_list[armeabi-v7a] SKIPPED [100%]
+
+    =========================== short test summary info ============================
+    SKIPPED [1] tests/test_android_size_trim.py:72: needs c++ and ffmpeg on PATH
+    SKIPPED [2] tests/test_android_size_trim.py:228: llvm-nm / llvm-readelf not found (NDK or PATH)
+    ======================== 29 passed, 3 skipped in 17.40s ========================
+    ```
+
+    **PASS.** The three skips are not new: this image has no `ffmpeg` and no NDK. In the android-build image the two NDK ones run and pass (31 passed, 1 skipped).
+
 9. `scripts/release-gate.sh --only android` builds both libraries in the image and passes.
+
+    ```text
+    2026-12-29T12:31:43Z release-gate: android: building both libraries for both ABIs (log: /home/will/WorldFoundry-wbniv/.worktrees/android-container-build/build-docker/release-gate/android-build.log)
+    PASS  android-build      build-docker/android-native                                 libwf_game.so and libwf_dream.so, arm64-v8a and armeabi-v7a
+    PASS  exports            build-docker/android-native/lib/arm64-v8a/libwf_game.so     26 exported, all in the list, 2 required present
+    PASS  no-self-tests      build-docker/android-native/lib/arm64-v8a/libwf_game.so     built with WF_SELF_TESTS=OFF
+    PASS  no-build-paths     build-docker/android-native/lib/arm64-v8a/libwf_game.so     no absolute source path outside the toolchain's own
+    PASS  no-foreign-shader  build-docker/android-native/lib/arm64-v8a/libwf_game.so     no Metal shader source
+    PASS  exports            build-docker/android-native/lib/arm64-v8a/libwf_dream.so    13 exported, all in the list, 13 required present
+    PASS  no-self-tests      build-docker/android-native/lib/arm64-v8a/libwf_dream.so    built with WF_SELF_TESTS=OFF
+    PASS  no-build-paths     build-docker/android-native/lib/arm64-v8a/libwf_dream.so    no absolute source path outside the toolchain's own
+    PASS  no-foreign-shader  build-docker/android-native/lib/arm64-v8a/libwf_dream.so    no Metal shader source
+    PASS  exports            build-docker/android-native/lib/armeabi-v7a/libwf_game.so   26 exported, all in the list, 2 required present
+    PASS  no-self-tests      build-docker/android-native/lib/armeabi-v7a/libwf_game.so   built with WF_SELF_TESTS=OFF
+    PASS  no-build-paths     build-docker/android-native/lib/armeabi-v7a/libwf_game.so   no absolute source path outside the toolchain's own
+    PASS  no-foreign-shader  build-docker/android-native/lib/armeabi-v7a/libwf_game.so   no Metal shader source
+    PASS  exports            build-docker/android-native/lib/armeabi-v7a/libwf_dream.so  13 exported, all in the list, 13 required present
+    PASS  no-self-tests      build-docker/android-native/lib/armeabi-v7a/libwf_dream.so  built with WF_SELF_TESTS=OFF
+    PASS  no-build-paths     build-docker/android-native/lib/armeabi-v7a/libwf_dream.so  no absolute source path outside the toolchain's own
+    PASS  no-foreign-shader  build-docker/android-native/lib/armeabi-v7a/libwf_dream.so  no Metal shader source
+
+    release gate: 17 checks, 17 PASS, 0 FAIL
+    partial run (--only android): not a release verdict
+    ```
+
+    **PASS.** 13 minutes.
+
 10. A `.cxx` and a `local.properties` from the host do not break the build: put a `CMakeCache.txt` with a host `CMAKE_HOME_DIRECTORY` in `android/screensaver/.cxx` and a host `sdk.dir` in `android/local.properties`, build, and check that the log names the removed directory and that `local.properties` is unchanged.
+
+    ```text
+    2026-12-29T11:21:26Z android-gradle: removed android/screensaver/.cxx (its CMake cache was made in /home/will/WorldFoundry-wbniv, not in the container)
+    …
+    > Task :screensaver:releaseGateCathedralRelease
+    PASS  container-build    …outputs/apk/cathedral/release/screensaver-cathedral-release.apk  wf-android-build:local, ndk 26.2.11394342, jdk 21.0.13.1
+    PASS  exports            screensaver-cathedral-release.apk: lib/arm64-v8a/libwf_dream.so   13 exported, all in the list, 13 required present
+    PASS  no-self-tests      screensaver-cathedral-release.apk: lib/arm64-v8a/libwf_dream.so   built with WF_SELF_TESTS=OFF
+    PASS  no-build-paths     screensaver-cathedral-release.apk: lib/arm64-v8a/libwf_dream.so   no absolute source path outside the toolchain's own
+    PASS  no-foreign-shader  screensaver-cathedral-release.apk: lib/arm64-v8a/libwf_dream.so   no Metal shader source
+    PASS  exports            …reensaver-cathedral-release.apk: lib/armeabi-v7a/libwf_dream.so  13 exported, all in the list, 13 required present
+    PASS  no-self-tests      …reensaver-cathedral-release.apk: lib/armeabi-v7a/libwf_dream.so  built with WF_SELF_TESTS=OFF
+    PASS  no-build-paths     …reensaver-cathedral-release.apk: lib/armeabi-v7a/libwf_dream.so  no absolute source path outside the toolchain's own
+    PASS  no-foreign-shader  …reensaver-cathedral-release.apk: lib/armeabi-v7a/libwf_dream.so  no Metal shader source
+
+    release gate: 9 checks, 9 PASS, 0 FAIL
+
+    BUILD SUCCESSFUL in 24m 51s
+
+    $ sha256sum -c lp.before
+    android/local.properties: OK
+    ```
+
+    **PASS.** This build ran with `--offline`, on a cache that only `task android-gradle-prime` had filled (336 s, 907.5 MB).
+
 
 ### Checklist
 
-- [ ] **Steps recorded.** Every numbered step above has its raw output and a PASS/FAIL.
-- [ ] **Tests.** Added or updated, then run where the project runs them (its container, its CI). Record the command and the counts.
-- [ ] **Regression guard.** A fixed bug gets a test that fails before the fix and passes after.
-- [ ] **Baseline failures.** Name any failure that already existed before the change, so nobody takes it for a new one.
-- [ ] **Generated files fresh.** Run the generator's `--check` or rebuild from a clean tree. Any drift is recorded and its cause is either explained or filed.
+- [x] **Steps recorded.** Every numbered step above has its raw output and a PASS/FAIL. **Done:** all ten, all PASS.
+- [x] **Tests.** Added or updated, then run where the project runs them (its container, its CI). Record the command and the counts. **Done:** three new ones and four extended in `tests/test_release_gate.py`; step 8: 29 passed, 3 skipped. `tests/test_screensaver_release_build.py` and `tests/test_clocks_screensaver_catalog.py` pass too.
+- [x] **Regression guard.** A fixed bug gets a test that fails before the fix and passes after. **n/a:** for a fixed bug; the planted defects (no stamp, `container: false`, a broken stamp, a missing keystore) each fail their check.
+- [x] **Baseline failures.** Name any failure that already existed before the change, so nobody takes it for a new one. **Done:** `tests/test_game_apps_android.py` and `tests/test_phone_controller_android.py` have the same 10 failures in the sparse worktree of `ce1a4d66e`; `test_aquarium_android.py`, `test_condo_android.py`, `test_aquarium_menu.py` and `test_loading_art.py` cannot run in a sparse worktree (level files missing).
+- [x] **Generated files fresh.** Run the generator's `--check` or rebuild from a clean tree. Any drift is recorded and its cause is either explained or filed. **n/a:** no tracked generated file.
 - [ ] **Real target.** The change ran where it ships (device, browser, deployed host), not only in a simulation. Record the job or run IDs.
-- [ ] **Before and after evidence.** Anything visible has saved captures from both sides, with their paths.
-- [ ] **Shared state restored.** Anything changed for the test (settings, selections, a device's mode, test data) is put back and confirmed by reading it back.
-- [ ] **Docs.** Every document that describes the changed behaviour is updated in the same change: HOWTO, README, CLAUDE.md, script headers.
+- [x] **Before and after evidence.** Anything visible has saved captures from both sides, with their paths. **Done:** the gate tables above; the mockup shows the intended output.
+- [x] **Shared state restored.** Anything changed for the test (settings, selections, a device's mode, test data) is put back and confirmed by reading it back. **Done:** `android/local.properties` unchanged (step 10); no device was touched.
+- [x] **Docs.** Every document that describes the changed behaviour is updated in the same change: HOWTO, README, CLAUDE.md, script headers. **Done:** CLAUDE.md, `android/README.md`, `android/screensaver/README.md`, three HOWTOs, `docs/porting-status.md`, five level READMEs, script headers.
 - [ ] **TODO.** The item is moved to Done, or marked `[verify T<n>]`, and links this plan. Related items it settles are updated.
 - [ ] **Commits.** Only your own files are staged (`git diff --cached` checked). List the commits and push.
 - [ ] **Cleanup.** Worktrees, branches, scratch files and test builds are removed, or kept with a reason.
 
-**Not verified:** nothing is built yet.
+**Not verified:**
+
+- **No device ran a container-built APK** (installs were out of bounds for this work). The certificate match says it installs over the existing apps; a device run would prove it.
+- **The Clocks, Aquarium, Seahorse, Planted, Advent and Tide spike tasks were not run end to end:** their levels are not in this sparse worktree. They call the same wrapper; one Clocks build in a full checkout would check the loading pictures and the asset checker in the container.
+- **A full package over a tree that host Gradle built** was checked in parts only: the `.cxx` removal (step 10), and resources, Java and dex of the Crabs flavor over a copy of the main checkout’s host-built intermediates and `android/.gradle` (passed).
+- **Host Gradle failing the gate** was reproduced by unsetting `WF_BUILD_IMAGE` in the container, not by a host build.
+- **Reproducibility** was measured on one machine, one image and one checkout path.
+- Unticked above: the real target (no device), the TODO entry and the push (the coordinating session does both), and the cleanup of the worktree (after the merge).
+
+Also run: `task build-cmake-android` (316 s, passed), a second wrapper during a build (it waited and said so), and `-PwfClocksManifest=` with a host path (translated; the packed roster was the named file).

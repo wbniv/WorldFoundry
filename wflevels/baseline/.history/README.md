@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-23](https://github.com/wbniv/WorldFoundry/commit/b61f19085) | Document grounded shader and Sea Stars Cast1 results across renderer and level guides |
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/3f8326f66) | Add per-material Cel shading, ground all three Baseline rows and highlight Sea Stars caustics |
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/c7abffd02) | Measure Phong CPU and GPU cost on Cast1 and fix 32-bit mailbox conversion |
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/a217f82cf) | Add Phong shading, matched Baseline teapots and level catalogue with profiling evidence |
@@ -17,6 +18,10 @@
 | [2026-10-06](https://github.com/wbniv/WorldFoundry/commit/ef6806c23) | Implement reusable World Foundry baseline level and verification toolkit |
 
 <!--history-meta v1
+b61f19085	author	Will Norris
+b61f19085	added	6
+b61f19085	deleted	0
+b61f19085	files	1
 3f8326f66	author	Will Norris
 3f8326f66	added	8
 3f8326f66	deleted	8
