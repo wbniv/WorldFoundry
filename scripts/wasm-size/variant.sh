@@ -22,9 +22,11 @@ esac
 [ "$#" -ge 2 ] || { usage >&2; exit 2; }
 tree="$1"; variant="$2"; shift 2
 
-. /src/engine/vendor/emsdk-6.0.0/emsdk_env.sh >/dev/null 2>&1
+set +u   # emsdk_env.sh reads variables that may be unset
+# shellcheck disable=SC1091
+. "$EMSDK/emsdk_env.sh" >/dev/null 2>&1   # the image's Emscripten 6.0.0 (docker/Dockerfile.linux-test)
+set -u
 export EM_CACHE=/build/emcache          # after emsdk_env.sh, which clears it
-export PATH=/opt/rust/bin:$PATH         # a toolchain with the wasm32-unknown-emscripten std
 b=/build/wasm-size/tree/$tree; o=/build/wasm-size/out/$variant
 mkdir -p "$b" "$o" /build/wasm-size/out/_data
 ts() { date -u +%Y-%m-%dT%H:%M:%SZ; }

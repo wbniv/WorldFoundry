@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<!-- Plan mockup for docs/plans/2026-12-29-release-gate.md: the release gate's terminal output in its three states. Self-contained. -->
+<html lang="en"><head><meta charset="utf-8"><title>Mockup — release gate output</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;width:1440px;height:900px;overflow:hidden;background:#0d1117;color:#e6edf3;font:14px/1.5 ui-sans-serif,system-ui,sans-serif}
+header{display:flex;align-items:center;gap:12px;padding:10px 24px;border-bottom:1px solid #30363d;background:#161b22}
+header h1{margin:0;font-size:15px;font-weight:600}
+header .tag{margin-left:auto;font:600 11px ui-monospace,monospace;letter-spacing:.04em;color:#9198a1;border:1px solid #30363d;border-radius:10px;padding:2px 8px}
+main{padding:10px 24px}
+h2{font-size:13px;font-weight:600;margin:10px 0 4px;color:#9198a1}
+pre{margin:0;padding:10px 14px;background:#010409;border:1px solid #30363d;border-radius:6px;font:12px/1.45 ui-monospace,"DejaVu Sans Mono",Menlo,monospace;white-space:pre;overflow:hidden}
+.p{color:#3fb950} .f{color:#f85149;font-weight:700} .d{color:#c9d1d9} .c{color:#9198a1} .s{color:#e6edf3;font-weight:600}
+</style></head><body>
+<header><h1>task release-gate — what the terminal shows</h1><span class="tag">MOCKUP — NOT SHIPPED</span></header>
+<main>
+<h2>1. Everything passes (the last Android rows are cut here): exit 0</h2>
+<pre><span class="c">$ task release-gate</span>
+<span class="p">PASS</span>  web-build          build-web                                               <span class="d">built in the Linux test container</span>
+<span class="p">PASS</span>  container-build    build-web/wf_game.wasm                                  <span class="d">wf-linux-test:local, emcc 6.0.0, rustc 1.85.1</span>
+<span class="p">PASS</span>  no-self-tests      build-web/wf_game.wasm                                  <span class="d">built with WF_SELF_TESTS=OFF</span>
+<span class="p">PASS</span>  no-build-paths     build-web/wf_game.wasm                                  <span class="d">no absolute source path outside the toolchain&#x27;s own</span>
+<span class="p">PASS</span>  no-foreign-shader  build-web/wf_game.wasm                                  <span class="d">no Metal shader source</span>
+<span class="p">PASS</span>  browser-run        build-web                                               <span class="d">240 frames drawn, no trap</span>
+<span class="p">PASS</span>  quiet-run          build-web/smoke-snowgoons-standalone.log                <span class="d">19 lines, all on the allow-list, none after frame 60</span>
+<span class="p">PASS</span>  exports            …android-native/lib/arm64-v8a/libwf_dream.so            <span class="d">13 exported, all in the list, 13 required present</span>
+<span class="c">  … 15 more rows, one per check and library …</span>
+
+<span class="s">release gate: 23 checks, 23 PASS, 0 FAIL</span></pre>
+<h2>2. A check fails: the row names the check, the artifact and the first offending items; exit 1</h2>
+<pre><span class="c">$ task release-gate -- android/screensaver/build/outputs/apk/clocks/release/screensaver-clocks-release.apk</span>
+<span class="p">PASS</span>  no-self-tests      screensaver-clocks-release.apk: lib/arm64-v8a/libwf_dream.so  <span class="d">built with WF_SELF_TESTS=OFF</span>
+<span class="f">FAIL</span>  exports            screensaver-clocks-release.apk: lib/arm64-v8a/libwf_dream.so  <span class="d">3948 exported symbols are not in the allowed set: ClearHostGLContext, GetHostGLContext, HALCloseWindow, HALCreateAAssetAccessor, HALIsSuspended ...</span>
+<span class="f">FAIL</span>  quiet-run          build-web/smoke-snowgoons-standalone.log                <span class="d">1072 lines not on the allow-list (56 kinds): PixelMap::Load: this = N | [Actor] idx=N … ; 965 lines after frame 60: frame 61: delta too large: 0.25</span>
+
+<span class="s">release gate: 31 checks, 28 PASS, 3 FAIL</span></pre>
+<h2>3. An input is missing or does not build: a FAIL row that says what to do, never a skip; exit 1</h2>
+<pre><span class="c">$ task release-gate -- android/app/build/outputs/apk/condo/release/worldfoundry-condo-release.apk</span>
+<span class="f">FAIL</span>  artifact           android/app/build/outputs/apk/condo/release/worldfoundry-condo-release.apk  <span class="d">missing: build it first</span>
+<span class="f">FAIL</span>  web-build          build-web                                               <span class="d">the build failed: see build-docker/release-gate/web-build.log</span>
+
+<span class="s">release gate: 2 checks, 0 PASS, 2 FAIL</span>
+<span class="c">$ task release-gate -- --only android</span>
+<span class="c">  … rows …</span>
+<span class="s">release gate: 16 checks, 16 PASS, 0 FAIL</span>
+partial run (--only android): not a release verdict</pre>
+</main></body></html>

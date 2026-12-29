@@ -26,8 +26,16 @@ const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.wasm': 'applic
   // The engine's stderr arrives as console.error: only a trap, an abort or an assert is a failure.
   const FATAL = /RuntimeError|abort\(|Aborted|unreachable|Assertion|FatalError|exception thrown|out of memory/i;
   let stderrLines = 0, stdoutLines = 0;
+  // Every console line, in order, beside the screenshot: "out <frame> <text>" or
+  // "err <frame> <text>", where <frame> is the animation-frame count when the page printed it
+  // (0 for the browser's own notices). scripts/release-gate.py output reads this file.
+  const logPath = outPng.replace(/\.png$/, '.log');
+  const logFile = fs.createWriteStream(logPath);
   page.on('console', (m) => {
-    const t = m.text().slice(0, 300);
+    const stamped = /^\u0001(\d+)\u0001 ?([\s\S]*)$/.exec(m.text());
+    const frame = stamped ? stamped[1] : '0', text = stamped ? stamped[2] : m.text();
+    const t = text.slice(0, 300);
+    logFile.write((m.type() === 'error' ? 'err ' : 'out ') + frame + ' ' + text.replace(/\n/g, ' ') + '\n');
     if (m.type() === 'error') { stderrLines++; if (FATAL.test(t)) errors.push(t); }
     else { stdoutLines++; logs.push(t); if (logs.length > 8) logs.shift(); }
   });
@@ -35,6 +43,11 @@ const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.wasm': 'applic
     window.__frames = 0;
     const raf = window.requestAnimationFrame.bind(window);
     window.requestAnimationFrame = (cb) => raf((t) => { window.__frames++; cb(t); });
+    // Stamp each console line with the frame count, before the engine binds console.log.
+    for (const kind of ['log', 'info', 'warn', 'error', 'debug']) {
+      const print = console[kind].bind(console);
+      console[kind] = (...args) => print('\u0001' + window.__frames + '\u0001', ...args);
+    }
   });
   const t0 = Date.now();
   let result = { level, ok: false };
@@ -54,6 +67,7 @@ const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.wasm': 'applic
   result.errors = errors.slice(0, 8);
   result.stderrLines = stderrLines; result.stdoutLines = stdoutLines;
   console.log(JSON.stringify(result));
+  await new Promise((ok) => logFile.end(ok));
   await browser.close();
   server.close();
   process.exit(result.ok ? 0 : 1);

@@ -23,7 +23,7 @@ Every size here is in bytes, or in decimal KB and MB (1 KB = 1,000 bytes). "gzi
 
 **How to build for a level set.** Three mechanisms, in [section 5](#5-an-engine-built-for-one-level-set). The one to build first: a scan of the packed levels writes a feature list, CMake turns that list into the engine's few dispatch tables (which actor kinds, which script words, which collision shapes), and the linker removes everything those tables no longer reach. The engine refuses, loudly, a level that needs something it was built without. A second mechanism needs no source change at all: Snowgoons runs 760 of the engine's 3,224 functions, and [Binaryen](https://github.com/WebAssembly/binaryen)'s `wasm-split` can ship those first (1.1 MB of the 2.4 MB) and fetch the rest only if it is ever called.
 
-**Baselines.** The same engine as native C++ in the Android app is 4.2 MB (ARM64) and 3.4 MB (ARMv7), so the WebAssembly build is the smallest form we have, at 57% of the ARM64 library. Yes, both forms are possible, but where depends on the host: an Android app and a Flutter mobile app can load the native library; a web page and a Flutter web app can only run WebAssembly. The table is in [section 2](#2-baselines).
+**Baselines.** The same engine as native C++ in the Android app is 4.2 MB (ARM64) and 3.4 MB (ARMv7), as shipped on 2026‑12‑26 (3.3 MB and 2.8 MB since the export fix of section 6), so the WebAssembly build is the smallest form we have, at 57% of the ARM64 library as shipped and 72% of the fixed one. Yes, both forms are possible, but where depends on the host: an Android app and a Flutter mobile app can load the native library; a web page and a Flutter web app can only run WebAssembly. The table is in [section 2](#2-baselines).
 
 ## 1. The baseline
 
@@ -185,7 +185,7 @@ Half of the data section is string literals, 90,145 bytes of them:
 
 | Strings | Bytes | Note |
 |---|---|---|
-| GLSL shader source | 32,018 | one shader is 22,664 bytes and carries its Metal (`__METAL_VERSION__`) branches into the web build |
+| GLSL shader source | 32,018 | one shader is 22,664 bytes; 19 of its lines were Metal (`__METAL_VERSION__`) branches, removed since (section 6) |
 | Names and plain words | 22,706 | property names, option names, C library messages |
 | Other text | 17,697 | much of it Rust panic messages |
 | `printf` formats and log lines | 12,299 | includes test and diagnostic output such as `static-mesh-check:` |
@@ -435,14 +435,18 @@ The coarse switches are already CMake options: the scripting languages and `WF_N
 
 ## 6. Side findings
 
-- **The Android library exports 1,808 Rust symbols.** The release `libwf_game.so` in the 2026‑12‑26 APK has 1,843 defined dynamic symbols; the [October size trim](2026-10-01-android-size-trim-iter-2-results.md) left 20. All but 35 are from the Rust attribute library, which joined the link after `--exclude-libs` was written and is not in its list. Exported symbols also keep their code from being collected. Adding `libwf_attr_edit.a` to the list in `CMakeLists.txt` should restore the trim; `tests/test_android_size_trim.py` was meant to catch this.
-- **The web build cannot be built in a container as the repository stands.** The `linux-test` image has Rust 1.85.1 without the `wasm32-unknown-emscripten` target, so the Rust step fails there. Today's builds mounted the host's rustup 1.97.1 toolchain read-only. The image needs that target, and the Emscripten SDK, to make `task build-web` reproducible.
+Six of these were fixed the same day, and each now has a check in the release gate (`task release-gate`, [plan](../plans/2026‑12‑29‑release-gate.md)). They stay here, struck through, with what was done.
+
+- ~~**The Android library exports 1,808 Rust symbols.**~~ Fixed, and it was worse than reported: the screensaver library `libwf_dream.so`, the one on the Chromecasts, never had the trim and exported 3,961 symbols. Both libraries now link with an allow-list the linker enforces ([`scripts/android_exports.py`](../../scripts/android_exports.py)): 26 and 13 exports. arm64 `libwf_game.so` went from 4,205,256 to 3,332,624 bytes and `libwf_dream.so` from 4,724,816 to 3,250,624. Gate check: `exports`.
+- ~~**The web build cannot be built in a container as the repository stands.**~~ Fixed: the `linux-test` image carries Emscripten 6.0.0 and the wasm target for Rust 1.85.1, and `task build-web` builds there. Gate check: `container-build`.
 - **`-DWF_PHYSICS_ENGINE=legacy` no longer builds.** `movement/movevehicle.cc` uses the Jolt vehicle interface without a guard (eight errors). The option should be removed, or become the null backend that a level set without physics needs.
-- **`memory/pooltest.cc`, an allocator self-test, is compiled into the release engine** (it serves `--memory-test`), and its messages are in the string table.
-- **The release build prints constantly.** 240 frames of Snowgoons wrote between 380 and 1,200 lines to standard output, depending on how loaded the machine was, and 97 to standard error.
-- **Build paths are in the binary** (`/src/wfsource/source/memory/mempool.cc`). `-ffile-prefix-map` would make them relative and the build independent of where it was checked out.
+- ~~**`memory/pooltest.cc`, an allocator self-test, is compiled into the release engine.**~~ Fixed: `WF_SELF_TESTS` is off for Android, web and iOS, which also leaves out a Jolt self-test that ran on every start. Gate check: `no-self-tests`.
+- ~~**The release build prints constantly.**~~ Fixed: 240 frames of Snowgoons now print 17 lines, all at start-up, where they printed 147 to 1,087. Gate check: `quiet-run`.
+- ~~**Build paths are in the binary.**~~ Fixed with `-fmacro-prefix-map` and Rust's `--remap-path-prefix`. The Android libraries carried `/home/<user>/…` paths. Gate check: `no-build-paths`.
 - **`setjmp` goes through JavaScript.** zForth and miniaudio use `setjmp`/`longjmp`, which Emscripten implements by default with JavaScript trampolines (`invoke_…` imports). `-sSUPPORT_LONGJMP=wasm` uses WebAssembly exceptions instead. Not measured.
-- **The one large shader carries its Metal half** into the web build: 22,664 bytes of source of which the `__METAL_VERSION__` branches are never compiled by WebGL. Preprocessing shaders per backend at build time would shrink it.
+- ~~**The one large shader carries its Metal half into the web build.**~~ Fixed, and the claim was overstated: the Metal branches were 19 lines of two shared files, not half the shader. Each backend now defines the type aliases itself; the GLSL fragment shader went from 22,664 to 22,305 bytes. Gate check: `no-foreign-shader`.
+
+Together the fixes took the web engine from 2,414,728 to 2,390,632 bytes (718,095 with Brotli, from 724,239). Part of that difference is the Rust standard library: the container builds with Rust 1.85.1, the earlier builds used the host's 1.97.1.
 
 ## 7. Order of work
 
@@ -461,7 +465,7 @@ Everything ran in containers: the builds in `linux-test` with the pinned Emscrip
 | Script | What it does |
 |---|---|
 | [`scripts/wasm-size-breakdown.py`](../../scripts/wasm-size-breakdown.py) | attributes a `.wasm`'s code and data to objects, libraries and components |
-| [`scripts/wasm-size/run.sh`](../../scripts/wasm-size/run.sh) | runs one of the scripts below in the `linux-test` container with the SDK and Rust toolchain mounted |
+| [`scripts/wasm-size/run.sh`](../../scripts/wasm-size/run.sh) | runs one of the scripts below in the `linux-test` container, which carries the SDK and the Rust toolchain (the first runs mounted the host's) |
 | [`scripts/wasm-size/variant.sh`](../../scripts/wasm-size/variant.sh) | configures and builds one variant, and keeps its three files |
 | [`scripts/wasm-size/matrix.sh`](../../scripts/wasm-size/matrix.sh) | the variants of this report, by group |
 | [`scripts/wasm-size/measure.py`](../../scripts/wasm-size/measure.py) | raw, gzip and Brotli sizes of every variant |

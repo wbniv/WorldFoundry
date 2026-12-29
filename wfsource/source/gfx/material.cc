@@ -123,13 +123,14 @@ Material::Construct()
 		// contains col_transparent (0x0000 by default) — even a single black
 		// pixel flips the flag. Remove once the roof transparency question
 		// is answered.
-		std::cerr << "material: texture=\"" << _texture.szTextureName
+		// Behind DBSTREAM3 since 2026-12-29: it printed one line per material in Release.
+		DBSTREAM3( std::cerr << "material: texture=\"" << _texture.szTextureName
 		          << "\"  bTranslucent=" << int(_texture.bTranslucent)
 		          << "  bitdepth=" << int(_texture.bitdepth)
 		          << "  flags_in=0x" << std::hex << _materialFlags
 		          << std::dec
 		          << (_texture.bTranslucent ? "  ← flipping HALF_BACK_HALF_PRIM" : "")
-		          << std::endl;
+		          << std::endl; )
 
 		if(_texture.bTranslucent)
 			_materialFlags |= TEXTURE_TRANSLUCENCY_HALF_BACK_HALF_PRIMITIVE;

@@ -156,7 +156,7 @@ MovementManager::InitMovementHandler(MovementObject& movementObject)
          if(!_memory)
          {
             _memory = &movementObject.GetMemory();
-            std::cout << "this = " << this << ",setting _memory to " << _memory << std::endl;
+            DBSTREAM3( cmovement << "this = " << this << ",setting _memory to " << _memory << std::endl; )
          }
 
          // kts this doesn't work because the destructors never run

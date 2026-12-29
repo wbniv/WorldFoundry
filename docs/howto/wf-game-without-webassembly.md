@@ -32,15 +32,18 @@ rustc -vV
 ```
 
 **Starting fresh?** With the [development tools](../dev-setup.md) installed,
-use rustup's Cargo and the Emscripten target. The normal build also installs
-the pinned SDK and needs the demo level files listed in `CMakeLists.txt`.
+use rustup's Cargo and the Emscripten target. This recipe re-links from a CMake
+tree on the host, so it uses `task build-web-host`, which also installs the
+pinned SDK and needs the demo level files listed in `CMakeLists.txt`. (The
+normal `task build-web` builds in the Linux test container and leaves only the
+four files to serve in `build-web/`.)
 
 ```bash
 export PATH="$HOME/.cargo/bin:$PATH"
 rustup toolchain install 1.97.1
 export RUSTUP_TOOLCHAIN=1.97.1
 rustup target add wasm32-unknown-emscripten
-CMAKE_GENERATOR='Unix Makefiles' task build-web
+CMAKE_GENERATOR='Unix Makefiles' task build-web-host
 ```
 
 ## 2. Build the JavaScript version

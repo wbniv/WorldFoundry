@@ -14,7 +14,7 @@ It reuses the web build and still requires WebGL 2.
 ## Build & run locally
 
 ```sh
-task build-web      # emcmake cmake -B build-web && cmake --build  (needs task setup-emsdk first)
+task build-web      # builds in the Linux test container (its own Emscripten 6.0.0 and Rust), then runs the release gate's static checks
 task serve-web      # python3 -m http.server 8080  → http://localhost:8080/wf_game.html
 ```
 

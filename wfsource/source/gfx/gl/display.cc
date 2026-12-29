@@ -1424,11 +1424,10 @@ Display::MeasureDelta()
 
     if(delta > SCALAR_CONSTANT(1.0/5.0))            // if delta less than 1/5 of a second, prop it up
     {
-        std::cout << "delta too large: " << delta << std::endl;
-        std::cout << "timeofday:" << tv.tv_sec << ":" << tv.tv_usec << std::endl;
-        std::cout << "lasttimeofday: " << _clockLastTime.tv_sec << ":" << _clockLastTime.tv_usec << std::endl;
-        std::cout << "deltatime:" << deltatime.tv_sec << ":" << deltatime.tv_usec << std::endl;
-        std::cout << "delta: " << delta << std::endl;
+        // Debug builds only: a Release build printed five lines here for every frame over
+        // 1/5 s, which on a loaded machine is every frame (scripts/release-gate.py, quiet-run).
+        DBSTREAM1( std::cout << "delta too large: " << delta << " (deltatime " << deltatime.tv_sec << ":"
+                             << deltatime.tv_usec << "), clamping to 1/5 s" << std::endl; )
         delta = SCALAR_CONSTANT(1.0/5.0);
     }
 

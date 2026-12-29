@@ -213,7 +213,7 @@ PixelMap::Load(const void* memory, int xSize, int ySize)
 void
 PixelMap::Load(const void* memory, int xOffset, int yOffset, int xSize, int ySize) 
 {
-    std::cout << "PixelMap::Load: this = " << (void*)this << std::endl;
+    DBSTREAM3( std::cout << "PixelMap::Load: this = " << (void*)this << std::endl; )
 //    std::cout << "PixelMap::load: " << xOffset << "," << yOffset << "," << xSize << "," << ySize << std::endl;
 //    std::cout << "PixelMap::Load: xSize = " << xSize << ", ySize = " << ySize << std::endl;
 //	std::cout << *this << std::endl;

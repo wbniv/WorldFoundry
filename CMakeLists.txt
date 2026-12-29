@@ -1,6 +1,14 @@
 cmake_minimum_required(VERSION 3.22)
 project(wf_game VERSION 1.0.0 LANGUAGES CXX C)
 
+# __FILE__ relative to the source tree ("wfsource/source/memory/mempool.cc"), so no binary
+# records where its checkout stood and two checkouts build the same bytes. Only the macro:
+# debug info keeps absolute paths, which gdb needs to find the sources.
+# scripts/release-gate.py (no-build-paths) checks the release artifacts.
+if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    add_compile_options("-fmacro-prefix-map=${CMAKE_SOURCE_DIR}/=")
+endif()
+
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
@@ -196,6 +204,20 @@ set(WF_DEFS)
 option(WF_JOLT_MINIMAL_TYPES "Register only the Jolt shape types the engine creates (size experiment)" OFF)
 if(WF_JOLT_MINIMAL_TYPES)
     list(APPEND WF_DEFS WF_JOLT_MINIMAL_TYPES)
+endif()
+# Self-tests inside wf_game: memory/pooltest.cc (--memory-test, run by ctest's
+# memory_pool_arrays and by tests/check_engine_lifetimes.py) and the Jolt start-up
+# self-test (engine/stubs/physics_jolt.cc). Desktop builds, where those tests run, keep
+# them. The builds that ship (Android, web, iOS) leave them out, and --memory-test there
+# stops with a named error. scripts/release-gate.py (no-self-tests) checks the artifacts.
+if(ANDROID OR EMSCRIPTEN OR CMAKE_SYSTEM_NAME STREQUAL "iOS")
+    set(_wf_self_tests_default OFF)
+else()
+    set(_wf_self_tests_default ON)
+endif()
+option(WF_SELF_TESTS "Compile the self-tests (--memory-test, Jolt start-up test) into wf_game" ${_wf_self_tests_default})
+if(WF_SELF_TESTS)
+    list(APPEND WF_DEFS WF_SELF_TESTS)
 endif()
 set(WF_LEVEL_SET_KINDS "" CACHE FILEPATH "Kinds file: build an actor factory for one level set only")
 if(WF_LEVEL_SET_KINDS)
@@ -474,6 +496,9 @@ endif()
 # This re-runs the glob on every build and regenerates when the file list changes.
 if(NOT WF_DEBUG_DEFINES)
     list(APPEND WF_SKIP "cpplib/libstrm.cc" "cpplib/stdstrm.cc" "cpplib/strmnull.cc" "game/gamestrm.cc")
+endif()
+if(NOT WF_SELF_TESTS)
+    list(APPEND WF_SKIP "memory/pooltest.cc")
 endif()
 foreach(dir ${WF_DIRS})
     file(GLOB dir_srcs CONFIGURE_DEPENDS "${SRC}/${dir}/*.cc" "${SRC}/${dir}/*.mm")
@@ -1139,8 +1164,26 @@ if(ANDROID)
     # Plan: docs/plans/2026-04-18-android-size-trim-iter-2.md (item 2).
     # tests/test_android_size_trim.py pins the resulting export set.
     target_link_options(wf_game PRIVATE
-        "$<$<AND:$<CONFIG:Release>,$<CXX_COMPILER_ID:Clang>>:-Wl,--exclude-libs,libc++_static.a;-Wl,--exclude-libs,libc++abi.a;-Wl,--exclude-libs,libunwind.a;-Wl,--exclude-libs,libclang_rt.builtins-aarch64-android.a;-Wl,--exclude-libs,libclang_rt.builtins-arm-android.a;-Wl,--exclude-libs,libzforth.a>"
+        "$<$<AND:$<CONFIG:Release>,$<CXX_COMPILER_ID:Clang>>:-Wl,--exclude-libs,libc++_static.a;-Wl,--exclude-libs,libc++abi.a;-Wl,--exclude-libs,libunwind.a;-Wl,--exclude-libs,libclang_rt.builtins-aarch64-android.a;-Wl,--exclude-libs,libclang_rt.builtins-arm-android.a;-Wl,--exclude-libs,libzforth.a;-Wl,--exclude-libs,libwf_attr_edit.a>"
     )
+    # The list above names archives, so it lapses whenever one joins the link: the Rust
+    # attribute library (libwf_attr_edit.a) did, and the release library exported 1,843
+    # symbols instead of 20 until 2026-12-29. The version script is the allow-list that
+    # cannot lapse: only the names in scripts/android_exports.py are exported, in every
+    # configuration. --undefined-version: a name may be absent from one flavor
+    # (WFAndroidInputProbe* exist only with WF_INPUT_PROBE). scripts/release-gate.py
+    # (exports) checks the built library. Plan: docs/plans/2026-12-29-release-gate.md.
+    set(WF_GAME_EXPORT_MAP "${CMAKE_CURRENT_BINARY_DIR}/generated/wf_game.exports.map")
+    file(MAKE_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/generated")
+    execute_process(
+        COMMAND python3 "${CMAKE_SOURCE_DIR}/scripts/android_exports.py" --version-script wf_game
+        OUTPUT_FILE "${WF_GAME_EXPORT_MAP}" RESULT_VARIABLE _wf_export_map_rc)
+    if(NOT _wf_export_map_rc EQUAL 0)
+        message(FATAL_ERROR "scripts/android_exports.py --version-script wf_game failed")
+    endif()
+    set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${CMAKE_SOURCE_DIR}/scripts/android_exports.py")
+    target_link_options(wf_game PRIVATE "-Wl,--version-script=${WF_GAME_EXPORT_MAP}" "-Wl,--undefined-version")
+    set_property(TARGET wf_game APPEND PROPERTY LINK_DEPENDS "${WF_GAME_EXPORT_MAP}")
 elseif(IOS)
     # MACOSX_BUNDLE makes this an .app directory rather than a bare Mach-O.
     # Phase 1C fills in the Info.plist + launch screen via target properties.
@@ -1613,9 +1656,11 @@ if(NOT ANDROID AND NOT IOS AND NOT APPLE AND NOT EMSCRIPTEN)
     # pair stays correct on every ABI (8-byte Itanium cookie on x86_64 vs
     # 16-byte ARM cookie on arm64 is what broke ~Room on macOS; see
     # memory/pooltest.cc and docs/plans/2026-09-20-macos-phase0-green-baseline.md).
-    add_test(NAME memory_pool_arrays
-        COMMAND $<TARGET_FILE:wf_game> --memory-test
-        WORKING_DIRECTORY ${WF_TEST_RUN_DIR})
+    if(WF_SELF_TESTS)
+        add_test(NAME memory_pool_arrays
+            COMMAND $<TARGET_FILE:wf_game> --memory-test
+            WORKING_DIRECTORY ${WF_TEST_RUN_DIR})
+    endif()
 
     add_test(NAME wf_game_smoke_cycle1
         COMMAND $<TARGET_FILE:wf_game> --frame-step-smoke=30 --cycles=1 -L${WF_TEST_LEVEL}

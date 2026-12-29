@@ -1,19 +1,9 @@
-R"WC(
 // Shared GLSL / Metal fragment code. The caller supplies linear RGB and
 // a model-space pigment coordinate, independent of the display-space grain.
-#ifdef __METAL_VERSION__
-#define WC2 float2
-#define WC3 float3
-#define WC4 float4
-#define WC_DX dfdx
-#define WC_DY dfdy
-#else
-#define WC2 vec2
-#define WC3 vec3
-#define WC4 vec4
-#define WC_DX dFdx
-#define WC_DY dFdy
-#endif
+// The including backend defines WC2, WC3, WC4, WC_DX and WC_DY just before this file
+// (vec* and dFdx/dFdy, or float* and dfdx/dfdy), so neither backend's binary carries
+// the other's branch; this file undefines them at its end.
+R"WC(
 
 float wcHash(WC2 p) {
     WC3 q = fract(p.xyx * WC3(0.1031, 0.1030, 0.0973));

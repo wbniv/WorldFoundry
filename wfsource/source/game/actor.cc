@@ -688,11 +688,11 @@ Actor::Actor( const SObjectStartupData* startupData ) :
     _mailboxes(*this, EMAILBOX_LOCAL_START,GetCommonBlockPtr()->NumberOfLocalMailboxes,startupData->mailboxes)
 {
 	DBSTREAM3( cactor << "Actor::Actor:" << std::endl; )
-    fprintf(stderr, "[Actor] idx=%d class=%d commonOff=%d NumberOfLocalMailboxes=%d\n",
+    DBSTREAM3( fprintf(stderr, "[Actor] idx=%d class=%d commonOff=%d NumberOfLocalMailboxes=%d\n",
         startupData->idxActor,
         startupData->objectData ? ((int16*)startupData->objectData)[0] : -1,
         (int)((_Actor*)_oadData)->commonPageOffset,
-        GetCommonBlockPtr()->NumberOfLocalMailboxes);
+        GetCommonBlockPtr()->NumberOfLocalMailboxes); )
 	assert( ValidPtr( startupData ) );
     assert(ValidPtr( startupData->mailboxes));
 	assert( ValidPtr( _oadData ) );

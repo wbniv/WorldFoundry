@@ -280,8 +280,15 @@
   - [T3] **Audio off and physics off as CMake switches**, then a preset per product (web demo, clocks, aquarium).
   - [T4] **Feature scan and manifest:** build the engine for one level set, and stop with a named fatal error when a level needs a feature the build lacks. The actor factory's default branch is `assert(0)` today, which Release compiles out.
   - [T2] **A size baseline that fails the build when it grows:** web engine and both Android libraries, like `tests/test_android_size_trim.py`.
-- [T1] **The Android library exports 1,808 Rust symbols again.** `libwf_attr_edit.a` is missing from the `--exclude-libs` list in `CMakeLists.txt`, so the 2026-12-26 release `libwf_game.so` has 1,843 dynamic symbols where the October trim left 20; `tests/test_android_size_trim.py` should have caught it. Found by the [size report](docs/investigations/2026-12-29-webassembly-engine-size.md#6-side-findings).
-- [T3] **`task build-web` cannot run in a container.** The `linux-test` image has no `wasm32-unknown-emscripten` Rust target and no Emscripten SDK; [`scripts/wasm-size/run.sh`](scripts/wasm-size/run.sh) mounts both from the host. Add them to the image and move the task into it.
+- [T3] **Release gate follow-ups** ([plan](docs/plans/2026-12-29-release-gate.md), Out of scope). The gate exists (`task release-gate`) and every release build task runs its static checks; these are the gaps it leaves.
+  - [T2] **Launch an APK with the new libraries on a device.** Both Android libraries now link with an export allow-list and came out 19–31% smaller; the gate proves the JNI functions are exported, but nothing built this way has run on a device (none was free on 2026-12-29). Commands are in the plan's Not verified list; ten minutes with `scripts/android-native-libs.sh` and `scripts/apk-swap-native-libs.sh`, then a `chromecast:profile` run and a restore.
+  - [T3] **Build the Android APKs in a container.** Gradle and the NDK run on the host; the gate checks the APKs but cannot make them reproducible. The NDK and SDK need an image, and the Gradle cache a volume.
+  - [T2] **Run the gate from Gradle, not only from `task`.** `./gradlew assembleClocksRelease` typed directly skips it, as it skips `check-screensaver-apk-assets.py`.
+  - [T2] **Give `libwf_dream.so` the release link flags of `libwf_game.so`** (`--gc-sections`, `--icf=safe`, `-Wl,-O2`). It has none; the export allow-list alone took it from 4.72 MB to 3.31 MB (arm64). Measure the size and the frame rate on a Chromecast.
+  - [T2] **Compile the changed Metal shader on a Mac.** `gfx/metal/backend_metal.mm` now defines the shared files' type aliases itself; the sources preprocess to the same tokens as before, but no Metal compiler has seen them (`tests/test_metal_style_variants.py` skips off macOS).
+  - [T2] **Containerise `task build-web-edit`.** The image now has Emscripten and the wasm Rust target; the task still uses the host's. `task build-web-host` (kept for the JavaScript-only HOWTO) can go once that HOWTO builds in the container too.
+  - [T2] **Sound in the web bundle.** The web engine reports seven missing Q*bert effects and no soundfont on every start (`game.cc` loads the Q*bert effects in every game); the gate allow-lists those lines by name. Ship the files or stop asking for them.
+  - [T3] **A gate for the desktop and iOS builds.** Desktop bakes the UI font's source path on purpose, so `no-build-paths` needs an exception there; iOS needs the mirror of `no-foreign-shader` (no GLSL in a Metal build).
 
 ## Watch
 
@@ -379,6 +386,7 @@
 
 ## Done
 
+- ✅ 2026-12-29 — [release-gate] Six size-report findings fixed; each has a check in `task release-gate`. See [plan](docs/plans/2026-12-29-release-gate.md).
 - ✅ 2026-12-27 — [tourbillon-hands] The dial's hands ran backwards (15:00 read 9:00); fixed, with a test. See [plan](docs/plans/2026-12-24-tourbillon-ring-joints.md).
 - ✅ 2026-12-27 — [clocks-repack] Full WF Clocks `cc0b68ab` holds the fixed gears and the new lamps; goes on cast1 after the try-out. See [plan](docs/plans/2026-12-24-tourbillon-ring-joints.md#fixed-20261227-the-gears).
 - ✅ 2026-12-27 — [tourbillon-gears] Stand gears no longer flicker; inner gears mesh in one plane. See [plan](docs/plans/2026-12-24-tourbillon-ring-joints.md).
@@ -852,6 +860,14 @@ _Auto-added from plan "Out of scope"/"Deferred" sections at commit time. Triage 
 - [ ] **(triage)** **Turn and Raise grey out** while the time aims the lamp. — _from [2026-12-25-tourbillon-runtime-lighting.md](docs/plans/2026-12-25-tourbillon-runtime-lighting.md)_  <!-- fp:69f7fd710d70af15 -->
 - [ ] **(triage)** **At Night,** the lamps of the five new scenes stay lit, and only the sky and the room light dim. "As now" keeps today's Night. — _from [2026-12-25-tourbillon-runtime-lighting.md](docs/plans/2026-12-25-tourbillon-runtime-lighting.md)_  <!-- fp:2b38e42017cea648 -->
 - [verify] **2026-12-25-engine-lighting** — Verification section present but no PASS recorded — run + record the steps. _from [2026-12-25-engine-lighting.md](docs/plans/2026-12-25-engine-lighting.md)_  <!-- fp:5aac28409065bd7d -->
+- [ ] **(triage)** Giving `libwf_dream.so` the release link flags `libwf_game.so` has (`--gc-sections`, `--icf=safe`). It has none; that is a size and speed change that needs a device. — _from [2026-12-29-release-gate.md](docs/plans/2026-12-29-release-gate.md)_  <!-- fp:143b233272377aac -->
+- [ ] **(triage)** Running the gate from Gradle. Typing `./gradlew assembleClocksRelease` skips it. — _from [2026-12-29-release-gate.md](docs/plans/2026-12-29-release-gate.md)_  <!-- fp:21a96348b4976728 -->
+- [ ] **(triage)** Building the Android APKs in a container. They are built by Gradle on the host today; the gate checks the APKs but does not make them reproducible. — _from [2026-12-29-release-gate.md](docs/plans/2026-12-29-release-gate.md)_  <!-- fp:2f2d947d8f90cbaf -->
+- [ ] **(triage)** Containerising `task build-web-edit` (the browser editor). The image now has what it needs; the task still uses the host's SDK. The same goes for the JavaScript-only HOWTO and its `task build-web-host`. — _from [2026-12-29-release-gate.md](docs/plans/2026-12-29-release-gate.md)_  <!-- fp:cf63645032e536e0 -->
+- [ ] **(triage)** A desktop (Linux, macOS) release gate. The desktop engine bakes the source path of the UI font on purpose, so the path check does not apply to it as written. — _from [2026-12-29-release-gate.md](docs/plans/2026-12-29-release-gate.md)_  <!-- fp:c069e239a237b39a -->
+- [ ] **(triage)** The iOS build: `no-foreign-shader` has no Metal-side counterpart (GL tokens in a Metal binary) until an iOS artifact is at hand to test it on. — _from [2026-12-29-release-gate.md](docs/plans/2026-12-29-release-gate.md)_  <!-- fp:992fbefdf8359bb3 -->
+- [ ] **(triage)** Missing sound assets in the web bundle (`audio: sfx[N] not found`, no soundfont). The gate allow-lists these lines by name; the bundle is not fixed here. — _from [2026-12-29-release-gate.md](docs/plans/2026-12-29-release-gate.md)_  <!-- fp:768f865113375136 -->
+- [ ] **(triage)** A size baseline that fails when the engine grows (already in `TODO.md`). — _from [2026-12-29-release-gate.md](docs/plans/2026-12-29-release-gate.md)_  <!-- fp:17e6abab4b77b993 -->
 <!-- END auto-captured-deferrals -->
 - [ ] **(triage)** A second machine, and the rule that picks one for each minute (D10). — _from [2026-11-21-sixty-second-chain-reaction.md](docs/plans/2026-11-21-sixty-second-chain-reaction.md)_  <!-- fp:9ef908da50e937e2 -->
 - [ ] **(triage)** Sound (D8). — _from [2026-11-21-sixty-second-chain-reaction.md](docs/plans/2026-11-21-sixty-second-chain-reaction.md)_  <!-- fp:208c993d9c8f6dc6 -->

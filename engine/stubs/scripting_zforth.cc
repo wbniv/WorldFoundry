@@ -1919,10 +1919,11 @@ void AddConstantArray(IntArrayEntry* entryList)
         if (r != ZF_OK)
             fprintf(stderr, "zforth: failed to define constant %s: %d\n", p->name, r);
     }
-    // Spot-check: verify INDEXOF_CAMSHOT loaded correctly.
+    // Spot-check: verify INDEXOF_CAMSHOT loaded correctly. Silent when it did.
     if (zf_eval(&g_ctx, "INDEXOF_CAMSHOT") == ZF_OK) {
         zf_cell v = zf_pop(&g_ctx);
-        fprintf(stderr, "zforth: INDEXOF_CAMSHOT = %d (expect 1921)\n", (int)v);
+        if ((int)v != 1921)
+            fprintf(stderr, "zforth: INDEXOF_CAMSHOT = %d (expect 1921)\n", (int)v);
     }
 }
 

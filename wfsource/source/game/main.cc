@@ -591,8 +591,15 @@ PIGSMain( int argc, char* * argv )
 	// exits with the failure count so ctest sees a red on regression.
 	if (gMemoryTest)
 	{
+#ifdef WF_SELF_TESTS
 		extern int TestPoolArrays();
 		std::_Exit( TestPoolArrays() );
+#else
+		// Shipping builds leave the self-tests out (CMake WF_SELF_TESTS=OFF). Say so and
+		// fail, so a caller cannot take a test that never ran for one that passed.
+		fprintf( stderr, "--memory-test: not in this build (configured with WF_SELF_TESTS=OFF)\n" );
+		std::_Exit( 2 );
+#endif
 	}
 
 

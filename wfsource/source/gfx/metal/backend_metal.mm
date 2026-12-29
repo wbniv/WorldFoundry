@@ -135,11 +135,18 @@ static inline void ReleaseTexHandle(RBTextureHandle h)
 static constexpr const char* kMSL = R"MSL(
 #include <metal_stdlib>
 using namespace metal;
+#define UW2 float2
+#define UW3 float3
 )MSL"
 #include "../underwater.inc"
 #include "../cel.inc"
 R"MSL(
 #ifdef WF_WATERCOLOR
+#define WC2 float2
+#define WC3 float3
+#define WC4 float4
+#define WC_DX dfdx
+#define WC_DY dfdy
 )MSL"
 #include "../watercolor.inc"
 R"MSL(

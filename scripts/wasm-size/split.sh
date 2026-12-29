@@ -19,7 +19,7 @@ case "${1:-}" in
     -h|--help) usage; exit 0 ;;
 esac
 [ "$#" -ge 2 ] || { usage >&2; exit 2; }
-bin=/src/engine/vendor/emsdk-6.0.0/upstream/bin
+bin="$EMSDK/upstream/bin"
 o=/build/wasm-size/out
 cmd="$1"; v="$2"; shift 2
 case "$cmd" in

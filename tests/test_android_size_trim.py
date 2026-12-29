@@ -9,13 +9,17 @@ Static checks (no build needed):
     SoundBuffer::play() decoder inits name the WAV format instead of probing every format.
   * the Clang Release compile options of wfengine, wf_game and Jolt carry -fno-exceptions and
     -fvisibility=hidden, and no engine source compiled for Android has a live try/throw.
-  * every WF_ANDROID_EXPORT in the sources is in EXPORTS below, and the Android link hides the
-    static archives (C++ runtime, builtins, zForth) by name, never with ALL.
+  * every WF_ANDROID_EXPORT in the sources is in the export list (scripts/android_exports.py), the
+    Android link hides the static archives (C++ runtime, builtins, zForth, the Rust core) by name,
+    never with ALL, both libraries link with the version script written from the list, and every
+    Java native method has its JNI function.
 
 With a built release APK's stripped libwf_game.so (cd android && ./gradlew :app:assembleCondoRelease):
 
-  * its defined dynamic symbols are exactly EXPORTS, android_main and ANativeActivity_onCreate
-    among them, for both ABIs; its NEEDED libraries are the expected system set.
+  * its defined dynamic symbols are within the list, android_main and ANativeActivity_onCreate
+    among them, for both ABIs; its NEEDED libraries are the expected system set. These two tests
+    skip without a build: the release gate (scripts/release-gate.py) runs the same check on every
+    release APK, where a missing library is a failure.
 
     python3 -m pytest tests/test_android_size_trim.py -v
 """
@@ -25,6 +29,7 @@ from __future__ import annotations
 import re
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -149,26 +154,12 @@ def test_no_live_exception_code_in_android_sources():
     assert "#if defined(__cpp_exceptions) || defined(__EXCEPTIONS)" in fatal
 
 
-# The defined dynamic symbols of the release libwf_game.so: nothing more, nothing less.
-# Only ANativeActivity_onCreate is looked up by name (the framework's NativeActivity dlsym()s it,
-# AndroidManifest android.app.lib_name=wf_game). android_main is called directly by
-# android_native_app_glue.c; the others are WF_ANDROID_EXPORT HAL calls, kept visible as the plan
-# specifies (cheap: 27 symbols, under 1 KB of .dynsym).
-EXPORTS = {
-    "ANativeActivity_onCreate", "android_main",
-    "WFAndroidEglInit", "WFAndroidEglTerm", "WFAndroidSetHudEnabled",
-    "WFAndroidGetAssetManager", "WFAndroidHasWindow", "WFAndroidPumpEvents",
-    "WFAndroidPhoneOverlayRects", "HALCreateAAssetAccessor",
-    "HALNotifySuspend", "HALNotifyResume", "HALIsSuspended", "HALPumpSuspendedEvents",
-    "HALWindowCloseRequested", "HALCloseWindow", "HALRequestClose",
-    "SetHostGLContext", "GetHostGLContext", "ClearHostGLContext",
-    # Added with their features, each marked WF_ANDROID_EXPORT in the source (this list had not followed them):
-    "WFAndroidRequestClose", "WFAndroidCloseRequested",               # 1bfe10f5c, 2026-10-02
-    "HALLifecycleGeneration",                                         # 402d0f2f1, 2026-10-03
-    "WFAndroidTouchLayout",                                           # ef99d415e, 2026-10-09
-    "WFAndroidInputProbeFlash", "WFAndroidInputProbeSwapped",         # 8200a7663, 2026-11-13
-    "WFAndroidSetBundleAsset",                                        # e381a6b13, 2026-11-21
-}
+# The export lists live in scripts/android_exports.py, which also writes the linker's version
+# script and feeds the release gate (scripts/release-gate.py, exports).
+sys.path.insert(0, str(REPO / "scripts"))
+import android_exports  # noqa: E402
+
+EXPORTS = android_exports.WF_GAME_EXPORTS
 NEEDED = {"libEGL.so", "libGLESv3.so", "libandroid.so", "liblog.so", "libm.so", "libdl.so", "libc.so",
           "libOpenSLES.so"}
 
@@ -183,11 +174,34 @@ def test_source_exports_match_the_list():
 def test_android_link_hides_static_archives_by_name():
     text = CMAKE.read_text()
     excluded = set(re.findall(r"--exclude-libs,([\w.+-]+)", text))
-    assert {"libc++_static.a", "libc++abi.a", "libunwind.a", "libzforth.a",
+    assert {"libc++_static.a", "libc++abi.a", "libunwind.a", "libzforth.a", "libwf_attr_edit.a",
             "libclang_rt.builtins-aarch64-android.a", "libclang_rt.builtins-arm-android.a"} <= excluded
     # ALL would also hide the WF_ANDROID_EXPORT functions that live in libwfengine.a.
     assert "ALL" not in excluded and "libwfengine.a" not in excluded
     assert "--export-dynamic-symbol=ANativeActivity_onCreate" in text
+
+
+def test_both_android_libraries_link_with_the_export_allow_list():
+    """The archive list above lapsed once (libwf_attr_edit.a, 1,843 exports). The version script cannot."""
+    for lib, cmake in (("wf_game", CMAKE), ("wf_dream", REPO / "android" / "screensaver" / "dream-target.cmake")):
+        text = cmake.read_text()
+        assert f"android_exports.py\" --version-script {lib}" in text, lib
+        assert re.search(rf"target_link_options\({lib} PRIVATE \"-Wl,--version-script=", text), lib
+        script = android_exports.version_script(lib)
+        assert "local:\n    *;" in script
+        for name in android_exports.required(lib):
+            assert f"    {name};\n" in script, (lib, name)
+
+
+def test_every_native_method_has_a_jni_function():
+    """A Java native method without its exported function is an UnsatisfiedLinkError on the device."""
+    for lib in android_exports.LIBRARIES:
+        need, have = android_exports.required(lib), android_exports.allowed(lib)
+        assert need, lib
+        assert need <= have, (lib, sorted(need - have))
+    assert "Java_org_worldfoundry_screensaver_TankPlayer_nativeRun" in android_exports.required("wf_dream")
+    assert android_exports.jni_mangle("org.worldfoundry.wf_game.WorldFoundryActivity") == \
+        "org_worldfoundry_wf_1game_WorldFoundryActivity"
 
 
 def _ndk_tool(name: str) -> str | None:
@@ -199,7 +213,9 @@ def _ndk_tool(name: str) -> str | None:
 
 def _built_release_libs() -> list[Path]:
     base = REPO / "android" / "app" / "build" / "intermediates" / "stripped_native_libs"
-    return sorted(base.glob("*Release/*/out/lib/*/libwf_game.so"))
+    # Gradle's release flavors, and the NDK-only build of scripts/android-native-libs.sh.
+    return sorted(base.glob("*Release/*/out/lib/*/libwf_game.so")) + \
+        sorted((REPO / "build-docker" / "android-native" / "lib").glob("*/libwf_game.so"))
 
 
 @pytest.mark.parametrize("abi", ["arm64-v8a", "armeabi-v7a"])
@@ -215,6 +231,6 @@ def test_built_release_so_exports_exactly_the_list(abi):
                          check=True).stdout
     exported = {line.split()[-1] for line in out.splitlines() if line.strip()}
     assert "android_main" in exported and "ANativeActivity_onCreate" in exported
-    assert exported == EXPORTS, (sorted(exported - EXPORTS)[:20], sorted(EXPORTS - exported))
+    assert android_exports.check("wf_game", exported) == []
     dyn = subprocess.run([readelf, "-d", str(lib)], capture_output=True, text=True, check=True).stdout
     assert set(re.findall(r"\(NEEDED\)\s+Shared library: \[([^\]]+)\]", dyn)) == NEEDED

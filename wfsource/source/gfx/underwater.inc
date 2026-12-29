@@ -1,12 +1,7 @@
+// Shared GLSL / Metal code. The including backend defines UW2 and UW3 (vec2/vec3 or float2/float3)
+// just before this file, so neither backend's binary carries the other's branch.
 R"UW(
 #ifdef WF_STYLE
-#ifdef __METAL_VERSION__
-#define UW2 float2
-#define UW3 float3
-#else
-#define UW2 vec2
-#define UW3 vec3
-#endif
 
 // Projection is in world units. The receiver normal controls incidence.
 // Attenuate once on the return path, after shading and emission.

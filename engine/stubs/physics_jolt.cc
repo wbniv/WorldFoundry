@@ -4,10 +4,12 @@
 //   JoltRuntimeInit()     — call once at engine startup (after subsystem init)
 //   JoltRuntimeShutdown() — call once at engine shutdown (before memory release)
 //
-// At init time runs a self-contained smoke test: creates a PhysicsSystem,
-// drops a sphere from height 10, steps 60 frames at 1/60 s, asserts it
-// moved downward, prints "jolt: selftest ok".  If the assertion fails the
-// process aborts — a broken Jolt build should never silently continue.
+// In a build with WF_SELF_TESTS (desktop; CMakeLists.txt) init first runs a
+// self-contained smoke test: creates a PhysicsSystem, drops a sphere from height
+// 10, steps 60 frames at 1/60 s and asserts it moved downward.  If the assertion
+// fails the process aborts — a broken Jolt build should never silently continue.
+// Shipping builds (Android, web, iOS) leave the test out: their asserts are
+// compiled out, so there it could only cost start-up time.
 //
 // This file is compiled only when WF_PHYSICS_ENGINE=jolt
 // (-DPHYSICS_ENGINE_JOLT comes from CMakeLists.txt).
@@ -106,6 +108,7 @@ public:
 // ---------------------------------------------------------------------------
 // Selftest: drop a sphere from Z=10, step 60 frames, assert it fell.
 
+#ifdef WF_SELF_TESTS
 static void RunSelftest()
 {
     JPH::TempAllocatorImpl   tmpAlloc(2 * 1024 * 1024); // 2 MB
@@ -150,9 +153,9 @@ static void RunSelftest()
 
     bi.RemoveBody(sphereID);  bi.DestroyBody(sphereID);
     bi.RemoveBody(floorID);   bi.DestroyBody(floorID);
-
-    std::fprintf(stderr, "jolt: selftest ok (sphere fell to z=%.3f)\n", finalZ);
+    (void)finalZ;   // read only by the assert
 }
+#endif // WF_SELF_TESTS
 
 // ---------------------------------------------------------------------------
 // Forward declarations for the game-source backend (jolt_backend.cc).
@@ -166,11 +169,8 @@ void JoltBackendShutdown();
 
 void JoltRuntimeInit()
 {
-    std::fprintf(stderr, "jolt: RegisterDefaultAllocator\n");
     JPH::RegisterDefaultAllocator();
-    std::fprintf(stderr, "jolt: Factory\n");
     JPH::Factory::sInstance = new JPH::Factory();
-    std::fprintf(stderr, "jolt: RegisterTypes\n");
 #ifdef WF_JOLT_MINIMAL_TYPES
     // What JPH::RegisterTypes() does, for the seven shape types jolt_backend.cc creates
     // (plus TriangleShape, which MeshShape collides through). No Factory registration:
@@ -190,11 +190,10 @@ void JoltRuntimeInit()
 #else
     JPH::RegisterTypes();
 #endif
-    std::fprintf(stderr, "jolt: RunSelftest\n");
+#ifdef WF_SELF_TESTS
     RunSelftest();
-    std::fprintf(stderr, "jolt: backend init\n");
+#endif
     JoltBackendInit();
-    std::fprintf(stderr, "jolt: init complete\n");
 }
 
 void JoltRuntimeShutdown()

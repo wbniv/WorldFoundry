@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-11-28](https://github.com/wbniv/WorldFoundry/commit/153ec22c9) | docs: CI is local now; Cuckoo Village Houses/Trees sliders; fl_walk; level verdicts |
 | [2026-11-14](https://github.com/wbniv/WorldFoundry/commit/0c6761810) | docs: sweep living docs for stale claims |
 | [2026-11-09](https://github.com/wbniv/WorldFoundry/commit/b49e88517) | CLAUDE.md: catalog the build/test containers and what each can run |
 | [2026-06-13](https://github.com/wbniv/WorldFoundry/commit/3031c87f1) | docs(wf-edit/web): document the browser build + finalize plan as completed record |
@@ -8,6 +9,11 @@
 | [2026-04-30](https://github.com/wbniv/WorldFoundry/commit/b10d115fc) | chore: baseline standardization — hooks, CLAUDE.md, migrate prompts/ |
 
 <!--history-meta v1
+153ec22c9	author	Will Norris
+153ec22c9	added	1
+153ec22c9	deleted	1
+153ec22c9	files	1
+153ec22c9	body	CLAUDE.md stack table drops GitHub Actions for the local CI timer. The\nCuckoo Village plan lists Houses and Trees (sliders, Cast1 check). The\nfilesystem-viz plan notes fl_walk and check-fl-scan. The unreachable-levels\nreview records Will's 2026-11-28 verdicts and flags its stale screenshots.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqNTUqFTmHmqAtzA9X1
 0c6761810	author	Will Norris
 0c6761810	added	2
 0c6761810	deleted	2

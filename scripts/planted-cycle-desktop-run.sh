@@ -129,6 +129,8 @@ for k in range(1, len(starts)):
 for l in lines:
     m = re.search(r"level-load: index=(\d+) start-ns=(\d+) end-ns=(\d+)", l)
     if m: print("  level-load index=%s took %.3f s (at %.2f)" % (m.group(1), (int(m.group(3)) - int(m.group(2))) / 1e9, t(l)))
+# Only a debug-stream build prints "delta too large" (gfx/gl/display.cc, DBSTREAM1 since 2026-12-29):
+# a Release engine prints nothing per frame, so there this count is 0 whatever the frame times were.
 print("delta-too-large lines: %d" % sum(1 for l in lines if "delta too large" in l))
 for key in ("PROPERTIES launch-override", "Assert", "assert", "Segmentation", "Aborted",
             "ENGINE-EXIT", "WARNING", "rror"):

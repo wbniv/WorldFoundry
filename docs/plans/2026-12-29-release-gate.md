@@ -1,0 +1,379 @@
+# Release gate: fix six findings of the engine-size investigation and keep them fixed
+
+## Context
+
+The [WebAssembly engine size investigation](../investigations/2026-12-29-webassembly-engine-size.md) (section 6) recorded six defects in release builds that are not about size alone. Will, 2026‑12‑29: "fix these AND turn into release gate checks".
+
+What is true today, measured on commit `dad2a9ab2`:
+
+| # | Finding | Evidence |
+|---|---|---|
+| 1 | The Android library exports Rust symbols | `libwf_game.so` in the 2026‑12‑26 condo APK has 1,843 defined dynamic symbols; the list in `tests/test_android_size_trim.py` has 27. `libwf_attr_edit.a` is not in `--exclude-libs`. The test that pins the list skips when no APK is built, so nobody saw it fail. |
+| 2 | The web build cannot run in a container | `task build-web` sources the host's `engine/vendor/emsdk-6.0.0` and uses the host's Rust; the `linux-test` image has neither Emscripten nor the `wasm32-unknown-emscripten` target. |
+| 3 | A self-test ships in release | `memory/pooltest.cc` (`--memory-test`) is linked into every `wf_game`; so is the Jolt start-up self-test (`RunSelftest`), which runs on every launch. |
+| 4 | The release build prints | 240 frames of Snowgoons in the browser: 147 console lines on an idle machine, up to 1,200 on a loaded one. Five lines per slow frame come from `gfx/gl/display.cc` ("delta too large"); the rest are start-up leftovers (`[Actor] idx=`, `material: texture=`, `jolt: Factory`, …). |
+| 5 | Build paths are in the binary | 7 strings under `/src/` (six `__FILE__`s and one Rust source path). |
+| 6 | The GL shader carries Metal branches | `gfx/watercolor.inc` and `gfx/underwater.inc` are shared by both backends and choose their types with `#ifdef __METAL_VERSION__`. The report called this the shader's "Metal half"; it is 19 lines, about 0.3 KB of 22.7 KB. The report is corrected in this change. |
+
+The common cause of 1 is the one worth designing against: a check that exists but only runs when someone remembers, and passes by skipping.
+
+## Approach
+
+One checker, `scripts/release-gate.py`, holds one check per finding. It runs in two places:
+
+- **Inside every task that makes a release artifact** (`build-web`, `build-apk`, the five screensaver APK tasks). The task fails when a check fails, so a release artifact that breaks a check cannot come out of a `task`.
+- **`task release-gate`** (`scripts/release-gate.sh`), which builds the web engine in the container, runs it in headless Chromium, builds both Android libraries with the NDK (`scripts/android-native-libs.sh`, ten minutes, no level assets needed), checks any APK named on the command line, and prints one table. A missing input is a failure, never a skip.
+
+`tests/test_release_gate.py` proves each check fails on a planted defect and passes on a clean input, and pins the wiring (every release task calls the gate). It has no skips, so the local CI can run it.
+
+The fixes, one per finding:
+
+1. **Exports.** Both Android libraries link with a version script written from one allow-list, [`scripts/android_exports.py`](../../scripts/android_exports.py): the linker hides every symbol the list does not name, whatever archive joins the link later. The list is what the sources mark (`WF_ANDROID_EXPORT`, JNI functions); the gate also requires what Android looks up by name (`ANativeActivity_onCreate`, and one `Java_…` function for every `native` method in the Java sources). `libwf_attr_edit.a` also joins `--exclude-libs`, as first planned. Found while fixing: `libwf_dream.so`, the screensaver library, never had the trim at all and exported 3,961 symbols, so the script went on both libraries from the start instead of being the fallback this plan first described. `tests/test_android_size_trim.py` reads the same list.
+2. **Container.** `docker/Dockerfile.linux-test` gains two late layers: the wasm target for the pinned Rust 1.85.1, and Emscripten 6.0.0 installed by the emsdk manager at the commit the Taskfile already pins. `task build-web` becomes `scripts/in-linux-container.sh scripts/build-web-container.sh`: the CMake tree is `build-docker/web-tree`, the four files to serve go to `build-web/` with `wf-build-stamp.json` (image, compiler versions, the wasm's SHA‑256), and the gate requires the stamp to name the file. `scripts/wasm-size/run.sh` stops mounting the host's SDK and Rust. The old host build stays as `task build-web-host`, because [the JavaScript-only HOWTO](../howto/wf-game-without-webassembly.md) re-links from a host tree.
+3. **Self-tests.** `option(WF_SELF_TESTS)`: on for desktop builds, where ctest and `tests/check_engine_lifetimes.py` run `--memory-test`; off for Android, Emscripten and iOS. Off leaves out `memory/pooltest.cc` and the Jolt start-up self-test; `--memory-test` then stops with a named error and a non-zero exit, so a caller cannot take a missing test for a passing one.
+4. **Output.** Leftover debug prints move behind `DBSTREAM` (compiled out of Release) or go; the per-frame timing dump is one `DBSTREAM1` line. Lines other tools read stay (`VIEW authored=`, `UI_FONT`, `Level::Level: leveldata=`, the varying count). The gate's rule: every line a release run prints matches an allow-list entry that names its reader or reason, and nothing prints after frame 60.
+5. **Paths.** `-fmacro-prefix-map=<source dir>/=` on every C and C++ target, and `--remap-path-prefix` for the Rust core. `__FILE__` becomes `wfsource/source/…` in every configuration. Rejected: `-ffile-prefix-map`, which also rewrites debug info and would make gdb in the dev build need a path substitution.
+6. **Shader.** Each backend defines the type aliases (`WC2`, `UW3`, …) in its own source just before the include; the shared files keep only the common body. No build step. Rejected: preprocessing at build time, which would break the harnesses that compile `backend_modern.cc` without CMake, for the same bytes.
+
+Critical files: `CMakeLists.txt`, `docker/Dockerfile.linux-test`, `Taskfile.yml`, `scripts/release-gate.py`, `scripts/release-gate.sh`, `scripts/build-web-container.sh`, `scripts/android_exports.py`, `scripts/wasm-size/smoke.js`, `wfsource/source/gfx/{watercolor,underwater}.inc`, `wfsource/source/gfx/glpipeline/backend_modern.cc`, `wfsource/source/gfx/metal/backend_metal.mm`, `wfsource/source/game/main.cc`, `engine/stubs/physics_jolt.cc`, and the print sites (`game/actor.cc`, `gfx/material.cc`, `gfx/pixelmap.cc`, `gfx/gl/display.cc`, `movement/movementmanager.cc`, `engine/stubs/scripting_zforth.cc`).
+
+## Diagrams
+
+Where the gate runs, and what each run needs:
+
+```mermaid
+flowchart TD
+    subgraph tasks["Release build tasks"]
+        BW["task build-web<br/>(linux-test container)"]
+        BA["task build-apk and<br/>build-*-apk (Gradle)"]
+    end
+    BW --> WASM["build-web/wf_game.wasm<br/>wf-build-stamp.json"]
+    BA --> APK["release APKs"]
+    WASM --> BIN["release-gate.py binary"]
+    APK --> BIN
+    BIN -->|a check fails| STOP["task fails:<br/>no artifact to ship"]
+    BIN -->|all pass| OK["artifact stands"]
+
+    RG["task release-gate"] --> BW
+    RG --> NDK["android-native-libs.sh<br/>(NDK, both ABIs)"]
+    NDK --> LIBS["libwf_game.so, libwf_dream.so"]
+    LIBS --> BIN
+    RG --> SMOKE["headless Chromium<br/>240 frames (Playwright container)"]
+    WASM --> SMOKE
+    SMOKE --> LOG["console log with frame numbers"]
+    LOG --> OUT["release-gate.py output"]
+    RG --> APK
+    BIN --> TABLE["one table: PASS or FAIL per check"]
+    OUT --> TABLE
+```
+
+Which check guards which finding:
+
+```mermaid
+flowchart LR
+    F1["1 Rust exports"] --> C1["exports: dynamic symbols<br/>equal the allowed set"]
+    F2["2 host-built web engine"] --> C2["container-build: stamp present<br/>and written in the image"]
+    F3["3 self-tests in release"] --> C3["no-self-tests: no string of<br/>pooltest.cc or the Jolt self-test"]
+    F4["4 release prints"] --> C4["quiet-run: allow-list,<br/>nothing after frame 60"]
+    F5["5 build paths"] --> C5["no-build-paths: no absolute<br/>source path outside the toolchain's"]
+    F6["6 Metal in GL shader"] --> C6["no-foreign-shader: no Metal<br/>token in a GL binary"]
+```
+
+## Mockups
+
+The gate's only visible surface is its table on the terminal: all passing, one failing, and an input that is missing.
+
+[![Release gate output: pass, fail, missing input](2026-12-29-release-gate/gate-output.png)](2026-12-29-release-gate/gate-output.html)
+
+Three states of the same table. A failure names the check, the artifact and the first offending items; a missing input reads FAIL with what to build. [Open the mockup](2026-12-29-release-gate/gate-output.html).
+
+### Design review
+
+By the [Alan Cooper design filter](../../../docs/howtos/alan-cooper-design-filter.md), scaled to a command with one table.
+
+- **Scope and baseline:** the output of `task release-gate` and of the gate step inside a build task, in a terminal. Baseline: no gate; `pytest tests/test_android_size_trim.py` printed `7 passed, 2 skipped` while the defect was live.
+- **Primary profile and goal:** Will, or an agent working for him, about to ship a build. Goal: know in one look whether this artifact may ship, and if not, what to fix. Evidence: finding 1 went unseen for weeks behind a skip. Assumption: the reader does not open log files unless a line tells them to.
+- **Scenarios:** (a) everything passes; (b) one check fails on one APK of several; (c) an APK was never built; (d) the browser run crashes before frame 240.
+- **Findings:** a skip that reads as success → the defect ships → a missing input is FAIL with the command that builds it (blocks the goal). A failure that only says "FAIL" → a second run to find out why → each failure prints up to five offending items and the path of the full list (substantial friction). Colour as the only signal → unreadable in a log file → the words PASS and FAIL carry it, colour is extra (polish).
+- **Proposed framework:** the mockup above. One row per check and artifact, verdict first; a final line with the count and the exit status. No prompts, no state to restore: the gate only reads.
+- **Acceptance:** verification steps 6 to 8 below show the three states on real artifacts.
+- **Disposition:** resolved as designed. Remaining: the gate does not build APKs itself (see Out of scope).
+
+## Out of scope
+
+- Giving `libwf_dream.so` the release link flags `libwf_game.so` has (`--gc-sections`, `--icf=safe`). It has none; that is a size and speed change that needs a device.
+- Running the gate from Gradle. Typing `./gradlew assembleClocksRelease` skips it.
+- Building the Android APKs in a container. They are built by Gradle on the host today; the gate checks the APKs but does not make them reproducible.
+- Containerising `task build-web-edit` (the browser editor). The image now has what it needs; the task still uses the host's SDK. The same goes for the JavaScript-only HOWTO and its `task build-web-host`.
+- A desktop (Linux, macOS) release gate. The desktop engine bakes the source path of the UI font on purpose, so the path check does not apply to it as written.
+- The iOS build: `no-foreign-shader` has no Metal-side counterpart (GL tokens in a Metal binary) until an iOS artifact is at hand to test it on.
+- Missing sound assets in the web bundle (`audio: sfx[N] not found`, no soundfont). The gate allow-lists these lines by name; the bundle is not fixed here.
+- A size baseline that fails when the engine grows (already in `TODO.md`).
+
+## Verification
+
+1. `python3 -m pytest tests/test_release_gate.py tests/test_android_size_trim.py -v` in the container: every test passes, none skips in `test_release_gate.py`.
+
+    ```
+    $ WF_CONTAINER_MOUNTS="$HOME/WorldFoundry-wbniv/.git:$HOME/WorldFoundry-wbniv/.git:ro" scripts/in-linux-container.sh bash -c 'git config --global --add safe.directory "*"; python3 -m pytest -p no:cacheprovider -rs -v tests/test_release_gate.py tests/test_android_size_trim.py'
+    ============================= test session starts ==============================
+    platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0 -- /usr/bin/python3
+    rootdir: /src
+    collecting ... collected 29 items
+
+    tests/test_release_gate.py::test_elf_reader_lists_the_defined_dynamic_symbols PASSED [  3%]
+    tests/test_release_gate.py::test_exports_fails_on_a_leaked_symbol_and_on_a_missing_jni_function PASSED [  6%]
+    tests/test_release_gate.py::test_exports_for_the_game_library_needs_its_entry_point PASSED [ 10%]
+    tests/test_release_gate.py::test_apk_and_directory_artifacts_are_opened PASSED [ 13%]
+    tests/test_release_gate.py::test_container_build_needs_a_stamp_that_names_this_wasm PASSED [ 17%]
+    tests/test_release_gate.py::test_the_web_build_runs_in_the_container_with_the_pinned_toolchain PASSED [ 20%]
+    tests/test_release_gate.py::test_no_self_tests_fails_when_pooltest_is_linked_in PASSED [ 24%]
+    tests/test_release_gate.py::test_self_tests_are_off_in_shipping_builds_and_fail_loudly_when_asked_for PASSED [ 27%]
+    tests/test_release_gate.py::test_quiet_run_allows_the_start_up_lines_and_nothing_else PASSED [ 31%]
+    tests/test_release_gate.py::test_every_allowed_line_has_a_reason_and_the_frame_dump_is_gone PASSED [ 34%]
+    tests/test_release_gate.py::test_the_smoke_log_carries_frame_numbers PASSED [ 37%]
+    tests/test_release_gate.py::test_no_build_paths_fails_on_a_checkout_path_and_allows_the_toolchains PASSED [ 41%]
+    tests/test_release_gate.py::test_the_builds_map_source_paths PASSED      [ 44%]
+    tests/test_release_gate.py::test_no_foreign_shader_fails_on_metal_source PASSED [ 48%]
+    tests/test_release_gate.py::test_shared_shader_files_leave_the_type_aliases_to_each_backend PASSED [ 51%]
+    tests/test_release_gate.py::test_a_missing_artifact_is_a_failure_not_a_skip PASSED [ 55%]
+    tests/test_release_gate.py::test_command_line_exit_codes_and_results_file PASSED [ 58%]
+    tests/test_release_gate.py::test_every_release_build_task_runs_the_gate PASSED [ 62%]
+    tests/test_android_size_trim.py::test_miniaudio_is_wav_only PASSED       [ 65%]
+    tests/test_android_size_trim.py::test_sfx_decoder_init_names_the_wav_format PASSED [ 68%]
+    tests/test_android_size_trim.py::test_wav_decoder_init_decodes_exactly_like_the_generic_init SKIPPED [ 72%]
+    tests/test_android_size_trim.py::test_release_compile_options_trim_exceptions_and_visibility PASSED [ 75%]
+    tests/test_android_size_trim.py::test_no_live_exception_code_in_android_sources PASSED [ 79%]
+    tests/test_android_size_trim.py::test_source_exports_match_the_list PASSED [ 82%]
+    tests/test_android_size_trim.py::test_android_link_hides_static_archives_by_name PASSED [ 86%]
+    tests/test_android_size_trim.py::test_both_android_libraries_link_with_the_export_allow_list PASSED [ 89%]
+    tests/test_android_size_trim.py::test_every_native_method_has_a_jni_function PASSED [ 93%]
+    tests/test_android_size_trim.py::test_built_release_so_exports_exactly_the_list[arm64-v8a] SKIPPED [ 96%]
+    tests/test_android_size_trim.py::test_built_release_so_exports_exactly_the_list[armeabi-v7a] SKIPPED [100%]
+
+    =========================== short test summary info ============================
+    SKIPPED [1] tests/test_android_size_trim.py:72: needs c++ and ffmpeg on PATH
+    SKIPPED [2] tests/test_android_size_trim.py:228: llvm-nm / llvm-readelf not found (NDK or PATH)
+    ======================== 26 passed, 3 skipped in 12.23s ========================
+    exit status 0
+    ```
+
+    **PASS**: 26 passed; the 18 tests of `test_release_gate.py` all ran. The 3 skips are in `test_android_size_trim.py` and are older than this change (the image has no `ffmpeg` and no NDK `llvm-nm`); on the host, where the NDK is, that file runs 11 passed, 0 skipped. The `.git` mount is only needed in a worktree, whose `.git` points outside the container.
+
+2. `task linux-test-image` builds; in the image, `emcc --version` reports 6.0.0 and `rustup target list --installed --toolchain 1.85.1` lists `wasm32-unknown-emscripten`.
+
+    ```
+    $ task linux-test-image   # then, in the image:
+    $ scripts/in-linux-container.sh bash -c '. "$EMSDK/emsdk_env.sh"; emcc --version | head -1; rustup target list --installed --toolchain 1.85.1'
+    emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 6.0.0 (afa15e0c56d1292e073c2c91bafc1d5e0cdf0dd3)
+    wasm32-unknown-emscripten
+    x86_64-unknown-linux-gnu
+    ```
+
+    **PASS**: Emscripten 6.0.0 and the wasm target are in the image (1.34 GB, from 0.80 GB).
+
+3. `task build-web` builds the engine in the container with no host SDK mounted, and its gate step passes.
+
+    ```
+    $ task build-web
+    task: [vendor-unpack-archives] test -d engine/vendor/jolt-physics-5.5.0 || tar -xzf engine/vendor/jolt-physics-5.5.0.tar.gz --one-top-level=engine/vendor/jolt-physics-5.5.0 --strip-components=1
+    task: [vendor-unpack] git submodule update --init cmake/Corrosion wftools/y-crdt third_party/glfw third_party/imgui
+    task: [build-web] scripts/in-linux-container.sh scripts/build-web-container.sh 
+    2026-12-29T08:35:14Z build-web: configure (emcc 6.0.0, rustc 1.85.1)
+    2026-12-29T08:35:16Z build-web: build
+    2026-12-29T08:38:33Z build-web: done: 2390632 bytes of wasm, 142805 of JavaScript in /src/build-web
+    PASS  container-build    /src/build-web/wf_game.wasm  wf-linux-test:local (docker/Dockerfile.linux-test), emcc 6.0.0, rustc 1.85.1
+    PASS  no-self-tests      /src/build-web/wf_game.wasm  built with WF_SELF_TESTS=OFF
+    PASS  no-build-paths     /src/build-web/wf_game.wasm  no absolute source path outside the toolchain's own
+    PASS  no-foreign-shader  /src/build-web/wf_game.wasm  no Metal shader source
+
+    release gate: 4 checks, 4 PASS, 0 FAIL
+    rc=0
+    ```
+
+    **PASS**: built in the container with nothing of the host mounted, and its four gate checks pass. The first attempt failed in the Rust step (the crate's `cdylib` does not link for Emscripten with Rust 1.85.1: "undefined symbol: main"); `scripts/build-runtime-property-core.py` now builds only the static library the engine links.
+
+4. `scripts/release-gate.py binary` on the engine built before this change (`build-docker/wasm-size/out/baseline/wf_game.wasm`) fails `no-self-tests`, `no-build-paths`, `no-foreign-shader` and `container-build`.
+
+    ```
+    $ scripts/release-gate.py binary build-docker/wasm-size/out/baseline/wf_game.wasm
+    FAIL  container-build    build-docker/wasm-size/out/baseline/wf_game.wasm  no wf-build-stamp.json: build with `task build-web` (scripts/build-web-container.sh)
+    FAIL  no-self-tests      build-docker/wasm-size/out/baseline/wf_game.wasm  memory/pooltest.cc is linked in (13 of its strings, e.g. " but the pool allocated "): configure with WF_SELF_TESTS=OFF
+    FAIL  no-build-paths     build-docker/wasm-size/out/baseline/wf_game.wasm  7 absolute source paths: /src/wfsource/source/game/movecam.cc, /src/wfsource/source/hal/mempool.cc, /src/wfsource/source/hal/sjoystic.cc, /src/wfsource/source/memory/dmalloc.cc, /src/wfsource/source/memory/lmalloc.cc ...
+    FAIL  no-foreign-shader  build-docker/wasm-size/out/baseline/wf_game.wasm  Metal shader source in a GL build: __METAL_VERSION__
+
+    release gate: 4 checks, 0 PASS, 4 FAIL
+    exit status 1
+    ```
+
+    **PASS**: the engine built before this change fails all four, as the step says.
+
+5. `scripts/release-gate.py binary` on the condo APK of 2026‑12‑26 fails `exports`; on a condo release APK built from this change it passes, for both ABIs.
+
+    ```
+    $ scripts/release-gate.py binary android/app/build/outputs/apk/condo/release/worldfoundry-condo-release.apk build-docker/apk-swap/worldfoundry-condo-release-gate.apk
+    FAIL  exports            worldfoundry-condo-release.apk: lib/arm64-v8a/libwf_game.so       1817 exported symbols are not in the allowed set: _RINvCsl399eANdNk8_6wf_oad14read_exact_bufINtNtNtCs6TP2fQJueZm_4core2io6cursor6CursorRShEKj1_ECsgqgrMBfzTdQ_12wf_attr_edit, _RINvCsl399eANdNk8_6wf_oad14read_exact_bufINtNtNtCs6TP2fQJueZm_4core2io6cursor6CursorRShEKj200_ECsgqgrMBfzTdQ_12wf_attr_edit, _RINvCsl399eANdNk8_6wf_oad14read_exact_bufINtNtNtCs6TP2fQJueZm_4core2io6cursor6CursorRShEKj2_ECsgqgrMBfzTdQ_12wf_attr_edit, _RINvCsl399eANdNk8_6wf_oad14read_exact_bufINtNtNtCs6TP2fQJueZm_4core2io6cursor6CursorRShEKj40_ECsgqgrMBfzTdQ_12wf_attr_edit, _RINvCsl399eANdNk8_6wf_oad14read_exact_bufINtNtNtCs6TP2fQJueZm_4core2io6cursor6CursorRShEKj44_ECsgqgrMBfzTdQ_12wf_attr_edit ...
+    FAIL  no-self-tests      worldfoundry-condo-release.apk: lib/arm64-v8a/libwf_game.so       memory/pooltest.cc is linked in (13 of its strings, e.g. " but the pool allocated "): configure with WF_SELF_TESTS=OFF
+    FAIL  no-build-paths     worldfoundry-condo-release.apk: lib/arm64-v8a/libwf_game.so       7 absolute source paths: /home/will/WorldFoundry-wbniv/wfsource/source/game/movecam.cc, /home/will/WorldFoundry-wbniv/wfsource/source/hal/mempool.cc, /home/will/WorldFoundry-wbniv/wfsource/source/hal/sjoystic.cc, /home/will/WorldFoundry-wbniv/wfsource/source/memory/dmalloc.cc, /home/will/WorldFoundry-wbniv/wfsource/source/memory/lmalloc.cc ...
+    FAIL  no-foreign-shader  worldfoundry-condo-release.apk: lib/arm64-v8a/libwf_game.so       Metal shader source in a GL build: __METAL_VERSION__
+    FAIL  exports            worldfoundry-condo-release.apk: lib/armeabi-v7a/libwf_game.so     1807 exported symbols are not in the allowed set: _RINvCslAkzB4QuPJT_6wf_oad14read_exact_bufINtNtNtCs5GRUs7vpIZJ_4core2io6cursor6CursorRShEKj1_ECs8OSu8xqIrdm_12wf_attr_edit, _RINvCslAkzB4QuPJT_6wf_oad14read_exact_bufINtNtNtCs5GRUs7vpIZJ_4core2io6cursor6CursorRShEKj200_ECs8OSu8xqIrdm_12wf_attr_edit, _RINvCslAkzB4QuPJT_6wf_oad14read_exact_bufINtNtNtCs5GRUs7vpIZJ_4core2io6cursor6CursorRShEKj2_ECs8OSu8xqIrdm_12wf_attr_edit, _RINvCslAkzB4QuPJT_6wf_oad14read_exact_bufINtNtNtCs5GRUs7vpIZJ_4core2io6cursor6CursorRShEKj40_ECs8OSu8xqIrdm_12wf_attr_edit, _RINvCslAkzB4QuPJT_6wf_oad14read_exact_bufINtNtNtCs5GRUs7vpIZJ_4core2io6cursor6CursorRShEKj44_ECs8OSu8xqIrdm_12wf_attr_edit ...
+    FAIL  no-self-tests      worldfoundry-condo-release.apk: lib/armeabi-v7a/libwf_game.so     memory/pooltest.cc is linked in (13 of its strings, e.g. " but the pool allocated "): configure with WF_SELF_TESTS=OFF
+    FAIL  no-build-paths     worldfoundry-condo-release.apk: lib/armeabi-v7a/libwf_game.so     7 absolute source paths: /home/will/WorldFoundry-wbniv/wfsource/source/game/movecam.cc, /home/will/WorldFoundry-wbniv/wfsource/source/hal/mempool.cc, /home/will/WorldFoundry-wbniv/wfsource/source/hal/sjoystic.cc, /home/will/WorldFoundry-wbniv/wfsource/source/memory/dmalloc.cc, /home/will/WorldFoundry-wbniv/wfsource/source/memory/lmalloc.cc ...
+    FAIL  no-foreign-shader  worldfoundry-condo-release.apk: lib/armeabi-v7a/libwf_game.so     Metal shader source in a GL build: __METAL_VERSION__
+    PASS  exports            worldfoundry-condo-release-gate.apk: lib/arm64-v8a/libwf_game.so  26 exported, all in the list, 2 required present
+    PASS  no-self-tests      worldfoundry-condo-release-gate.apk: lib/arm64-v8a/libwf_game.so  built with WF_SELF_TESTS=OFF
+    PASS  no-build-paths     worldfoundry-condo-release-gate.apk: lib/arm64-v8a/libwf_game.so  no absolute source path outside the toolchain's own
+    PASS  no-foreign-shader  worldfoundry-condo-release-gate.apk: lib/arm64-v8a/libwf_game.so  no Metal shader source
+    PASS  exports            …ldfoundry-condo-release-gate.apk: lib/armeabi-v7a/libwf_game.so  26 exported, all in the list, 2 required present
+    PASS  no-self-tests      …ldfoundry-condo-release-gate.apk: lib/armeabi-v7a/libwf_game.so  built with WF_SELF_TESTS=OFF
+    PASS  no-build-paths     …ldfoundry-condo-release-gate.apk: lib/armeabi-v7a/libwf_game.so  no absolute source path outside the toolchain's own
+    PASS  no-foreign-shader  …ldfoundry-condo-release-gate.apk: lib/armeabi-v7a/libwf_game.so  no Metal shader source
+
+    release gate: 16 checks, 8 PASS, 8 FAIL
+    exit status 1
+    ```
+
+    **PASS, with one difference from the step as written**: the old APK fails `exports` (and the three other checks) on both ABIs. The second APK was not assembled by Gradle: it is the 2026‑12‑26 condo APK with the libraries of this change put in (`scripts/android-native-libs.sh`, then `scripts/apk-swap-native-libs.sh`), because a worktree has no level assets to assemble from. It passes on both ABIs.
+
+6. `task release-gate` with the new web build: every row PASS, exit 0; the browser run shows a picture after 240 frames.
+
+    ```
+    $ task release-gate
+    task: [release-gate] scripts/release-gate.sh 
+    2026-12-29T08:47:08Z release-gate: web: building in the container (log: /home/will/WorldFoundry-wbniv/.worktrees/wasm-size/build-docker/release-gate/web-build.log)
+    2026-12-29T08:47:16Z release-gate: web: 240 frames of Snowgoons in headless Chromium (log: /home/will/WorldFoundry-wbniv/.worktrees/wasm-size/build-docker/release-gate/web-run.log)
+    2026-12-29T08:48:40Z release-gate: android: building both libraries for both ABIs (log: /home/will/WorldFoundry-wbniv/.worktrees/wasm-size/build-docker/release-gate/android-build.log)
+    PASS  web-build          build-web                                                   built in the Linux test container
+    PASS  container-build    build-web/wf_game.wasm                                      wf-linux-test:local (docker/Dockerfile.linux-test), emcc 6.0.0, rustc 1.85.1
+    PASS  no-self-tests      build-web/wf_game.wasm                                      built with WF_SELF_TESTS=OFF
+    PASS  no-build-paths     build-web/wf_game.wasm                                      no absolute source path outside the toolchain's own
+    PASS  no-foreign-shader  build-web/wf_game.wasm                                      no Metal shader source
+    PASS  browser-run        build-web                                                   240 frames drawn, no trap: build-web/smoke-snowgoons-standalone.png
+    PASS  quiet-run          build-web/smoke-snowgoons-standalone.log                    16 lines, all on the allow-list, none after frame 60
+    PASS  android-build      build-docker/android-native                                 libwf_game.so and libwf_dream.so, arm64-v8a and armeabi-v7a
+    PASS  exports            build-docker/android-native/lib/arm64-v8a/libwf_game.so     26 exported, all in the list, 2 required present
+    PASS  no-self-tests      build-docker/android-native/lib/arm64-v8a/libwf_game.so     built with WF_SELF_TESTS=OFF
+    PASS  no-build-paths     build-docker/android-native/lib/arm64-v8a/libwf_game.so     no absolute source path outside the toolchain's own
+    PASS  no-foreign-shader  build-docker/android-native/lib/arm64-v8a/libwf_game.so     no Metal shader source
+    PASS  exports            build-docker/android-native/lib/arm64-v8a/libwf_dream.so    13 exported, all in the list, 13 required present
+    PASS  no-self-tests      build-docker/android-native/lib/arm64-v8a/libwf_dream.so    built with WF_SELF_TESTS=OFF
+    PASS  no-build-paths     build-docker/android-native/lib/arm64-v8a/libwf_dream.so    no absolute source path outside the toolchain's own
+    PASS  no-foreign-shader  build-docker/android-native/lib/arm64-v8a/libwf_dream.so    no Metal shader source
+    PASS  exports            build-docker/android-native/lib/armeabi-v7a/libwf_game.so   26 exported, all in the list, 2 required present
+    PASS  no-self-tests      build-docker/android-native/lib/armeabi-v7a/libwf_game.so   built with WF_SELF_TESTS=OFF
+    PASS  no-build-paths     build-docker/android-native/lib/armeabi-v7a/libwf_game.so   no absolute source path outside the toolchain's own
+    PASS  no-foreign-shader  build-docker/android-native/lib/armeabi-v7a/libwf_game.so   no Metal shader source
+    PASS  exports            build-docker/android-native/lib/armeabi-v7a/libwf_dream.so  13 exported, all in the list, 13 required present
+    PASS  no-self-tests      build-docker/android-native/lib/armeabi-v7a/libwf_dream.so  built with WF_SELF_TESTS=OFF
+    PASS  no-build-paths     build-docker/android-native/lib/armeabi-v7a/libwf_dream.so  no absolute source path outside the toolchain's own
+    PASS  no-foreign-shader  build-docker/android-native/lib/armeabi-v7a/libwf_dream.so  no Metal shader source
+
+    release gate: 24 checks, 24 PASS, 0 FAIL
+    exit status 0
+    ```
+
+    **PASS**: 24 rows, all PASS, exit 0. The frame after 240 frames is `build-web/smoke-snowgoons-standalone.png` (the Snowgoons yard, viewed). The first full run failed `quiet-run` on two lines that were not on the allow-list (`ROOM-RENDER scope=…`, which `scripts/ios_sim_chapter.py` reads, and Chromium's autoplay notice); both were added with their reasons.
+
+7. `scripts/release-gate.py output` on the browser log of the old build fails `quiet-run`.
+
+    ```
+    $ scripts/release-gate.py output build-docker/wasm-size/out/baseline/smoke-snowgoons-standalone.log
+    FAIL  quiet-run  …ld-docker/wasm-size/out/baseline/smoke-snowgoons-standalone.log  1071 lines not on the allow-list (55 kinds): PixelMap::Load: this = NxNdN | PixelMap::Load: this = NxNdNc | PixelMap::Load: this = NxNdbNfN | PixelMap::Load: this = NxNdbcN | PixelMap::Load: this = NxNeN ...; 830 lines after frame 60: frame 63: delta too large: 0.4119873047
+
+    release gate: 1 check, 0 PASS, 1 FAIL
+    exit status 1
+    ```
+
+    **PASS**: the old build's log fails, on both rules.
+
+8. `task release-gate` naming an APK that does not exist: that row is FAIL, exit 1.
+
+    ```
+    $ task release-gate -- --only apks android/app/build/outputs/apk/condo/release/worldfoundry-condo-release.apk   # not built in this worktree
+    task: [release-gate] scripts/release-gate.sh --only apks android/app/build/outputs/apk/condo/release/worldfoundry-condo-release.apk
+    FAIL  artifact  …/build/outputs/apk/condo/release/worldfoundry-condo-release.apk  missing: build it first
+
+    release gate: 1 check, 0 PASS, 1 FAIL
+    partial run (--only apks): not a release verdict
+    task: Failed to run task "release-gate": exit status 1
+    exit status 201
+    ```
+
+    **PASS**: a FAIL row, exit 1 (Task reports it as 201), and the line that says a partial run is not a verdict.
+
+9. The Metal and GL shader sources are token-for-token what they were: the old and new sources, assembled and run through `cpp -P` with and without `-D__METAL_VERSION__`, are identical.
+
+    ```
+    $ python3 docs/plans/2026-12-29-release-gate/compare-shaders.py . OLD   # OLD holds `git show dad2a9ab2:` copies of the six shader files
+    GLSL kVS   old   6787 bytes, new   6787 bytes; 32 of 32 define combinations preprocess to identical tokens (453 tokens with all five)
+    GLSL kFS   old  22664 bytes, new  22305 bytes; 32 of 32 define combinations preprocess to identical tokens (1156 tokens with all five)
+    Metal kMSL old  21499 bytes, new  21150 bytes; 32 of 32 define combinations preprocess to identical tokens (1252 tokens with all five)
+    exit status 0
+    ```
+
+    **PASS**: for the GLSL vertex and fragment shaders and the Metal source, all 32 combinations of five feature defines preprocess to the same tokens before and after. The fragment shader source is 359 bytes shorter.
+
+10. The desktop dev engine still builds in the container and `wf_game --memory-test` exits 0; the web engine's `--memory-test` path is absent (`no-self-tests` passes).
+
+    ```
+    $ scripts/in-linux-container.sh scripts/build-wf-game-container.sh --dev
+    $ scripts/in-linux-container.sh bash -c 'cd /build/wf-game-dev/src/wfsource/source/game && /build/wf-game-dev/src/engine/wf_game --memory-test; echo "exit status $?"'
+    -rwxr-xr-x 1 root root 250311008 Dec 29 08:54 /build/wf-game-dev/src/engine/wf_game
+    rc=0
+    audio: miniaudio v0.11.25 ready
+    DEBUG = 1,
+    DO_ASSERTIONS = 1, NO_ASSERT_EXPR = 0, USE_INLINE_DEFS = 1, WF_BIG_ENDIAN = 0
+    argc = 2, argv: /build/wf-game-dev/src/engine/wf_game --memory-test 
+    cbHalLmalloc = 64000000, cbHalScratchLmalloc = 180000
+    wf_game v0.4.1, Built:Dec 29 2026,08:53:13 by kts
+    --memory-test
+    DMalloc of 28 not 8-byte aligned, rounding up
+    memory pool-array test: this ABI's compiler array cookie = 8 bytes (8 = generic Itanium / x86_64, 16 = ARM C++ ABI / arm64)
+    DMalloc of 402 not 8-byte aligned, rounding up
+    DMalloc of 404 not 8-byte aligned, rounding up
+    DMalloc of 406 not 8-byte aligned, rounding up
+    memory pool-array test: 0 failure(s)
+    exit status 0
+    ```
+
+    **PASS**: the dev engine (Debug, ASan, `SW_DBSTREAM=1`) builds; `--memory-test` reports 0 failures and exits 0. A 30-frame headless Snowgoons run of the same binary exits 0 and prints one `delta too large` line (the first frame, through `DBSTREAM1`) and none of the lines moved behind `DBSTREAM3`. For the web engine, `no-self-tests` passes in steps 3 and 6.
+
+11. Sizes of the web engine before and after, from `scripts/wasm-size/measure.py`.
+
+    ```
+    $ python3 scripts/wasm-size/measure.py baseline after-gate; stat -c '%s %n' <libraries before and after>
+    baseline                   wasm 2,414,728 gz  961,516 br  724,239 | js 142,452 gz 37,725 br 33,327 | all br  759,243
+    after-gate                 wasm 2,390,632 gz  951,804 br  718,095 | js 142,805 gz 37,814 br 33,373 | all br  753,145
+    4205256 2026-12-26/27 APK: condo/lib/arm64-v8a/libwf_game.so
+    3399400 2026-12-26/27 APK: condo/lib/armeabi-v7a/libwf_game.so
+    4724816 2026-12-26/27 APK: clocks/lib/arm64-v8a/libwf_dream.so
+    3755776 2026-12-26/27 APK: clocks/lib/armeabi-v7a/libwf_dream.so
+    3250624 this change: lib/arm64-v8a/libwf_dream.so
+    3332624 this change: lib/arm64-v8a/libwf_game.so
+    2684864 this change: lib/armeabi-v7a/libwf_dream.so
+    2762704 this change: lib/armeabi-v7a/libwf_game.so
+    ```
+
+    **PASS**: the web engine is 24,096 bytes smaller (1.0%); arm64 `libwf_game.so` 872,632 smaller (21%) and `libwf_dream.so` 1,474,192 smaller (31%); ARMv7 636,696 (19%) and 1,070,912 (29%).
+
+### Checklist
+
+- [x] **Steps recorded.** All 11 above, with raw output.
+- [x] **Tests.** `tests/test_release_gate.py` (new, 18 tests) and `tests/test_android_size_trim.py` (3 new tests, export list moved to `scripts/android_exports.py`): 26 passed, 3 skipped in the container (step 1). `tests/test_style_shader_compile.py`, `test_shader_varyings.py` and `test_metal_style_variants.py` under `xvfb-run` in the container: 13 passed, 1 skipped (Metal needs Apple's tools). The gate's tests are also a new local CI step, `release-gate` (`scripts/local-ci.sh`).
+- [x] **Regression guard.** Each check fails on a planted defect in `tests/test_release_gate.py`, and on the real artifacts from before the change (steps 4, 5 and 7).
+- [x] **Baseline failures.** None new. The 3 skips of `test_android_size_trim.py` in the container are older than this change (no `ffmpeg`, no NDK tools in the image).
+- [x] **Generated files fresh.** n/a — nothing generated is committed. The linker version scripts are written at configure time into the build tree.
+- [ ] **Real target.** The web engine ran in a browser (headless Chromium, step 6). The Android libraries did **not** run on a device: see Not verified.
+- [x] **Before and after evidence.** Console output: `build-docker/wasm-size/out/baseline/smoke-snowgoons-standalone.log` (1,087 lines) against `build-web/smoke-snowgoons-standalone.log` (17 lines); sizes in step 11. Build output, not committed.
+- [x] **Shared state restored.** The `wf-linux-test:local` image was rebuilt (it only gained layers). No device was touched: no job was queued.
+- [x] **Docs.** `CLAUDE.md` (commands, container table), `web/README.md`, `docs/howto/wf-game-without-webassembly.md` (now `task build-web-host`), the [size report](../investigations/2026‑12‑29‑webassembly-engine-size.md) (section 6 and the shader claim), script headers, and the container registry in `~/python-tui-lib`.
+- [x] **TODO.** The two items this settles are gone from Open, a Done line links here, and the follow-ups are one Open item.
+- [x] **Commits.** One commit on `2026-new-level`, and one in `~/python-tui-lib` for the registry row.
+- [x] **Cleanup.** The worktree `.worktrees/wasm-size` is kept until the device check below is done: it holds the NDK build and the two test APKs.
+
+**Not verified:**
+
+- **The Android libraries on a device.** Both now link with a version script, so the linker drops what the allow-list does not name: `libwf_dream.so` lost 31% of its size. The gate proves every JNI function the Java side calls is exported, on the built libraries of both ABIs, and the engine's own code was already hidden in both libraries; but no APK with these libraries has been launched. No device was free on 2026‑12‑29: cast2 was held for personal use, cast1 needed recovery, the tablet and the Pixel were offline. To check: `scripts/android-native-libs.sh`, then `scripts/apk-swap-native-libs.sh <current Clocks APK> build-docker/android-native <out.apk>`, then `task chromecast:profile DEVICE=… APP=clocks APK=<out.apk> LARGE_APK=<bytes>`, then install the full pack again and compare the installed hash.
+- **The Metal shader source in a Metal compiler.** Step 9 shows the same tokens; `tests/test_metal_style_variants.py` needs a Mac.
+- **A Gradle-assembled APK from this change** (step 5 used libraries swapped into an existing APK). The first `task build-apk` or `task build-clocks-apk` after this commit runs the gate on its own output.
+- **Speed.** No frame rate was measured for any of the changes. None of them touches per-frame code except the removed prints.

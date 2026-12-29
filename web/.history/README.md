@@ -1,10 +1,16 @@
 | Date | Change |
 |------|--------|
+| [2026-12-19](https://github.com/wbniv/WorldFoundry/commit/05e58a02f) | web/README: update from the working tree |
 | [2026-06-12](https://github.com/wbniv/WorldFoundry/commit/b1e605d15) | docs(web): plan + README reflect publish to /v2/play/ and fullscreen fix |
 | [2026-06-12](https://github.com/wbniv/WorldFoundry/commit/06797647f) | fix(web): moon_site01 renders — pass its VRAM-override args from the shell |
 | [2026-06-12](https://github.com/wbniv/WorldFoundry/commit/e5d53c083) | feat(web): deploy bundle + fix task build-web; record ASYNCIFY tax |
 
 <!--history-meta v1
+05e58a02f	author	Will Norris
+05e58a02f	added	4
+05e58a02f	deleted	0
+05e58a02f	files	1
+05e58a02f	body	Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQ9uDjrg9ufGTdbTgg
 b1e605d15	author	Will Norris
 b1e605d15	added	18
 b1e605d15	deleted	9

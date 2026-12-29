@@ -313,6 +313,8 @@ static const char* kVS =
     "}\n";
 
 static const char* kFS =
+    "#define UW2 vec2\n"               // the GLSL spellings for the shared files (see underwater.inc)
+    "#define UW3 vec3\n"
 #include "../underwater.inc"
 #include "../cel.inc"
     "#ifdef WF_LAMPS\n"                 // one place seen from the eye for all of them, see kVS
@@ -327,6 +329,11 @@ static const char* kFS =
     "in vec3 v_eye;\n"
     "#endif\n"
     "uniform vec4 u_watercolor;\n"
+    "#define WC2 vec2\n"
+    "#define WC3 vec3\n"
+    "#define WC4 vec4\n"
+    "#define WC_DX dFdx\n"
+    "#define WC_DY dFdy\n"
 #include "../watercolor.inc"
     "#endif\n"
     "in vec3  v_color;\n"

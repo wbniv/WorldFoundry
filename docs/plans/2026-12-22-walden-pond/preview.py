@@ -31,6 +31,11 @@ test=doc.new_tag('iframe',src=(folder/'sightline.html').as_uri(),title='Railway 
 doc.select_one('img[src$="woods.jpg"]').find_parent('p').insert_after(test)
 shader = (folder.parents[2] / 'wfsource/source/gfx/watercolor.inc').read_text()
 glsl = shader.split('R"WC(', 1)[1].split(')WC"', 1)[0]
+# The shared file leaves its type aliases (WC2, WC_DX, ...) to the including backend: take the GL backend's.
+backend = (folder.parents[2] / 'wfsource/source/gfx/glpipeline/backend_modern.cc').read_text()
+aliases = re.findall(r'"(#define WC\w+ \w+)\\n"', backend)
+assert len(aliases) == 5, aliases
+glsl = '\n'.join(aliases) + '\n' + glsl
 wood = (folder/'wood.html').read_text().replace('/* SHARED_GLSL */', glsl)
 wood = wood.replace('WOOD_DATA', base64.b64encode((folder/'materials.jpg').read_bytes()).decode())
 doc.select_one('[id^=wood-trial]').find_next_sibling('p').insert_after(BeautifulSoup(wood, 'html.parser'))

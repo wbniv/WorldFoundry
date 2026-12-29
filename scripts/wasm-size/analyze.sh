@@ -17,7 +17,7 @@ case "${1:-}" in
 esac
 [ "$#" -eq 2 ] || { usage >&2; exit 2; }
 tree="$1"; variant="$2"
-bin=/src/engine/vendor/emsdk-6.0.0/upstream/bin
+bin="$EMSDK/upstream/bin"
 map=()
 [ -f "/build/wasm-size/out/$variant/wf_game.map" ] && map=(--map "/build/wasm-size/out/$variant/wf_game.map")
 python3 /src/scripts/wasm-size-breakdown.py "/build/wasm-size/out/$variant/wf_game.wasm" \

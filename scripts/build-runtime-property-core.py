@@ -17,8 +17,18 @@ def main():
         triples={'armv7-linux-androideabi':'armv7a-linux-androideabi','aarch64-linux-android':'aarch64-linux-android','x86_64-linux-android':'x86_64-linux-android','i686-linux-android':'i686-linux-android'}
         linker=Path(a.ndk)/'toolchains/llvm/prebuilt/linux-x86_64/bin'/(triples[a.target]+a.api+'-clang')
         env['CARGO_TARGET_'+a.target.upper().replace('-','_')+'_LINKER']=str(linker)
-    cmd=['cargo','build','--release','--lib','--offline','--manifest-path',str(ROOT/'wftools/wf_attr_edit/Cargo.toml')]
+    # Source paths in panic messages relative to the repository, not to where it is checked
+    # out (scripts/release-gate.py, no-build-paths). Encoded form: a path may hold spaces.
+    remap=f'--remap-path-prefix={ROOT}/='
+    if env.get('CARGO_ENCODED_RUSTFLAGS'):env['CARGO_ENCODED_RUSTFLAGS']+='\x1f'+remap
+    elif env.get('RUSTFLAGS'):env['RUSTFLAGS']+=' '+remap
+    else:env['CARGO_ENCODED_RUSTFLAGS']=remap
+    # Only the static library, which is all the engine links. The crate is also a cdylib (for
+    # Python's ctypes in the tools and tests); building that for wasm32-unknown-emscripten means
+    # an emcc link with no main, which the container's Rust 1.85.1 fails ("undefined symbol: main").
+    cmd=['cargo','rustc','--release','--lib','--offline','--manifest-path',str(ROOT/'wftools/wf_attr_edit/Cargo.toml')]
     if a.target:cmd+=['--target',a.target]
+    cmd+=['--crate-type','staticlib']
     subprocess.run(cmd,env=env,check=True)
     src=a.target_dir/Path(a.target)/'release/libwf_attr_edit.a'
     a.out.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(src,a.out)

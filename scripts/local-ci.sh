@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # local-ci.sh: the local CI. Builds wf_game and the levels, and runs the renderer-freshness, snowgoons
-# arena-faces and village HOWTO tests on one commit, in a throwaway sparse clone, in the Linux test container;
+# arena-faces, village HOWTO and release-gate tests on one commit, in a throwaway sparse clone, in the Linux test container;
 # when their inputs changed, also the Aquarium-outputs check and the Blender add-on test
 # in the Blender image (these replaced two GitHub workflows on 2026-11-27).
 # Plan: docs/plans/2026-11-14-local-ci.md. Installed as a systemd user timer by
@@ -25,6 +25,10 @@ Steps:   build            the engine, by --builder (below)
          village-howto    the tests beside the village HOWTO's shared modules
                           (docs/howto/cuckoo-clock-village), which compare them with the
                           shipped villages; every run, since a level change can break them
+         release-gate     tests/test_release_gate.py: every check of scripts/release-gate.py
+                          fails on a planted defect, the fixes it guards are in the sources,
+                          and every release build task runs it. Needs no build. "SKIP (not
+                          touched)" on a commit from before the gate
          renderer-fresh   tests/test_renderer_references_fresh.py (under xvfb-run)
          aquarium-check   scripts/aquarium-levels.sh check --ref COMMIT (Blender image);
                           only when the Aquarium inputs changed
@@ -327,6 +331,20 @@ record village-howto "$(pytest_verdict "$rc" "$out/village-howto.log")" $((SECON
 else
     echo "not run: --only $only" >"$out/village-howto.log"
     record village-howto "SKIP (not selected)" 0
+fi
+
+# The release gate's own tests (docs/plans/2026-12-29-release-gate.md): static, no build needed.
+if ! selected release-gate; then
+    echo "not run: --only $only" >"$out/release-gate.log"
+    record release-gate "SKIP (not selected)" 0
+elif [ ! -f "$wt/tests/test_release_gate.py" ]; then
+    echo "not run: ${sha:0:12} is from before the release gate (no tests/test_release_gate.py)" >"$out/release-gate.log"
+    record release-gate "SKIP (not touched)" 0
+else
+    s=$SECONDS rc=0
+    in_container python3 -m pytest -v -rs -p no:cacheprovider tests/test_release_gate.py \
+        >"$out/release-gate.log" 2>&1 || rc=$?
+    record release-gate "$(pytest_verdict "$rc" "$out/release-gate.log")" $((SECONDS - s))
 fi
 
 if ! selected renderer-fresh; then
