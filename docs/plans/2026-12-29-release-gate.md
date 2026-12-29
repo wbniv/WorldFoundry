@@ -368,7 +368,7 @@ By the [Alan Cooper design filter](../../../docs/howtos/alan-cooper-design-filte
 - [x] **Shared state restored.** The `wf-linux-test:local` image was rebuilt (it only gained layers). No device was touched: no job was queued.
 - [x] **Docs.** `CLAUDE.md` (commands, container table), `web/README.md`, `docs/howto/wf-game-without-webassembly.md` (now `task build-web-host`), the [size report](../investigations/2026‑12‑29‑webassembly-engine-size.md) (section 6 and the shader claim), script headers, and the container registry in `~/python-tui-lib`.
 - [x] **TODO.** The two items this settles are gone from Open, a Done line links here, and the follow-ups are one Open item.
-- [x] **Commits.** One commit on `2026-new-level`, and one in `~/python-tui-lib` for the registry row.
+- [x] **Commits.** `16e76af92` (the work) and `6a518b284` (plan index, deferrals) on `2026-new-level`, pushed from the worktree; `f83e36e` in `~/python-tui-lib` for the registry row. The main checkout could not be fast-forwarded: another session has left an exec bit on `wfsource/source/game/main.cc` there since 2026‑12‑26, and these commits touch that file.
 - [x] **Cleanup.** The worktree `.worktrees/wasm-size` is kept until the device check below is done: it holds the NDK build and the two test APKs.
 
 **Not verified:**
