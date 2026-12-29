@@ -46,7 +46,7 @@ as source and is linked in at build time.
 
 ## Web toolchain SHA256 (Emscripten 6.0.0, not committed)
 
-`task emsdk-manager` + `task setup-emsdk` install these into the ignored `engine/vendor/emsdk-6.0.0/`; emsdk itself checks no checksum. Linux x86_64 only; measured 2026-10-10. The machine-readable copy, offline installer and mirror design are in finding-your-way: `game/parmenides-slice/web/web-deps.json`, `web_deps.py` and `docs/plans/2026-10-10-web-build-dependency-mirror.md` (its test fails if this list drifts).
+The Linux test image ([`docker/Dockerfile.linux-test`](../../docker/Dockerfile.linux-test), `task linux-test-image`) installs these into `/opt/emsdk`, for `task build-web` and `task build-web-edit`; nothing installs them on the host. emsdk itself checks no checksum. Linux x86_64 only; measured 2026-10-10. The machine-readable copy, offline installer and mirror design are in finding-your-way: `game/parmenides-slice/web/web-deps.json`, `web_deps.py` and `docs/plans/2026-10-10-web-build-dependency-mirror.md` (its test fails if this list drifts).
 
 - emsdk manager — commit `b44154299bdefe75ba287874bb63fc9806243771` ([emscripten-core/emsdk](https://github.com/emscripten-core/emsdk))
 - `772bb4648be4a897ca062d6adc65bc70223d2703-wasm-binaries.tar.xz` (Emscripten 6.0.0 = releases hash `772bb464…`: LLVM, Binaryen, Emscripten; 269,920,796 bytes) — `b5ed0963521f1d35b8967f20b1776327980bcfd5133166b40e018f27f2380e89` ([upstream](https://storage.googleapis.com/webassembly/emscripten-releases-builds/linux/772bb4648be4a897ca062d6adc65bc70223d2703/wasm-binaries.tar.xz); GCS md5 `omQfiKFSwcJyytIFMJLuYw==` matches)

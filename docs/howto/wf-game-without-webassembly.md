@@ -13,59 +13,49 @@ startup test with software WebGL. It tells us nothing about Roku performance.*
 ## 1. Start with a working web build
 
 Run the examples from the World Foundry repository root in one Bash session.
+The compiler and the browser run in containers, so the desktop needs only Docker,
+[Task](https://taskfile.dev/) and Python 3 (which serves the files in step 3).
 The [build helper](wf-game-without-webassembly/build.py) reuses the compiled
-C++ objects, libraries and link instructions from the
+C++ objects, libraries and link command of the
 [ordinary web build](../../web/README.md). The four files downloaded by
 a browser lack those inputs.
 
-The tested setup was x86-64 Linux, the project's Emscripten 6.0.0, a Release
-build made with CMake's Unix Makefiles generator, and rustup Rust 1.97.1
-with LLVM 22. The headless checks used Python 3, Playwright 1.62.0 and installed
-Google Chrome 158.
-
-**Already have the web build?** Check for the following files and skip the
-setup commands if the matching toolchain and build are in place.
+The tested setup was the [Linux test image](../../docker/Dockerfile.linux-test)
+on x86-64 Linux (Emscripten 6.0.0, a Release build made with CMake's Ninja
+generator, rustup Rust 1.85.1 with LLVM 19), and for the checks the Playwright
+1.59.1 image's Chromium.
 
 ```bash
-ls build-web/CMakeFiles/wf_game.dir/link.txt build-web/libwfengine.a build-web/wf_game.data
-rustc -vV
+task build-web
 ```
 
-**Starting fresh?** With the [development tools](../dev-setup.md) installed,
-use rustup's Cargo and the Emscripten target. This recipe re-links from a CMake
-tree on the host, so it uses `task build-web-host`, which also installs the
-pinned SDK and needs the demo level files listed in `CMakeLists.txt`. (The
-normal `task build-web` builds in the Linux test container and leaves only the
-four files to serve in `build-web/`.)
+This needs the demo level files listed in `CMakeLists.txt`. It leaves the four
+files to serve in `build-web/` and the CMake tree in `build-docker/web-tree`,
+which is what the next step re-links. If both are there already, skip it:
 
 ```bash
-export PATH="$HOME/.cargo/bin:$PATH"
-rustup toolchain install 1.97.1
-export RUSTUP_TOOLCHAIN=1.97.1
-rustup target add wasm32-unknown-emscripten
-CMAKE_GENERATOR='Unix Makefiles' task build-web-host
+ls build-docker/web-tree/build.ninja build-web/wf_game.data
 ```
 
 ## 2. Build the JavaScript version
 
 ```bash
 howto=docs/howto/wf-game-without-webassembly
-work=$(mktemp -d /tmp/wf-js.XXXXXXXX)
+work=$(mktemp -d build-docker/wf-js.XXXXXXXX)
 echo "Build and test output in $work"
-source engine/vendor/emsdk-6.0.0/emsdk_env.sh
-python3 "$howto/build.py" "$work"
+scripts/in-linux-container.sh python3 "$howto/build.py" "$work"
 ls -lh "$work/site"
 ```
 
 Wait for `Identical level data`. The helper checks every byte of the new
-`wf_game.data` against `build-web/wf_game.data`. It leaves the normal build
-alone. The compiler uses WebAssembly internally and translates it to JavaScript
-before writing the three files you serve.
+`wf_game.data` against the one in `build-docker/web-tree`. It leaves the normal
+build alone. The compiler uses WebAssembly internally and translates it to
+JavaScript before writing the three files you serve.
 
 | File in `$work/site` | Purpose | Size in the test build |
 |---|---|---:|
-| `wf_game.html` | Standalone player and canvas | 10.5 KiB |
-| `wf_game.js` | Translated game, physics and browser integration | 25.6 MiB |
+| `wf_game.html` | Standalone player and canvas | 10.9 KiB |
+| `wf_game.js` | Translated game, physics and browser integration | 28.2 MiB |
 | `wf_game.data` | Level data and UI font | 6.7 MiB |
 
 There should be **no `wf_game.wasm`**. Serve only the `site` directory.
@@ -85,28 +75,21 @@ continuing.
 ## 4. Prove the game runs without native WebAssembly
 
 An ordinary browser already has a `WebAssembly` object. The
-[verification helper](wf-game-without-webassembly/verify.py) opens a fresh
-Chrome page and deletes that global **before any player code runs**. It serves
-a temporary copy on loopback, rejects requests for `.wasm` files and counts
-WebGL draws on the game canvas. It holds and releases Right and waits for
-another frame. Inspect the screenshot to check what the engine drew.
-
-If Python cannot import `playwright`, install it in a virtual environment.
-The helper uses the installed Chrome executable.
-
-```bash
-python3 -m venv "$work/venv"
-source "$work/venv/bin/activate"
-python3 -m pip install playwright==1.62.0
-```
+[verification helper](wf-game-without-webassembly/verify.sh) starts headless
+Chromium in the Playwright container, opens a fresh page and deletes that global
+**before any player code runs** ([the steps](wf-game-without-webassembly/verify.js)).
+It serves a temporary copy on loopback, rejects requests for `.wasm` files and
+counts WebGL draws on the game canvas. It holds Right across several frames,
+releases it and waits for another frame. Inspect the screenshot to check what the
+engine drew.
 
 ```bash
-python3 "$howto/verify.py" "$work"
+"$howto/verify.sh" "$work"
 ```
 
-Expect `PASS`, `standalone.png` and `standalone.log` in `$work`. If Chrome
-has a different name, append `--chrome /path/to/chrome`. The helper uses
-SwiftShader for headless WebGL 2.
+Expect a result such as `{"boot":"undefined","draws":222,"frames":16,"shim":true}`,
+then `PASS`, with `standalone.png` and `standalone.log` in `$work`. Chromium draws
+WebGL 2 with SwiftShader, its software renderer.
 
 ### Optional check with the website player
 
@@ -114,7 +97,7 @@ If [worldfoundry.org/v2/play/](https://worldfoundry.org/v2/play/) is checked
 out in the sibling repository, run the same test with its player.
 
 ```bash
-python3 "$howto/verify.py" "$work" --player ../worldfoundry.org
+"$howto/verify.sh" "$work" --player ../worldfoundry.org
 ```
 
 The helper reads `public/v2/play/component/manifest.json` to find the active
@@ -123,20 +106,25 @@ bundle and requires its data to match. The stock player stops immediately if
 that check in a temporary copy of `player.js`. The WebGL 2 check stays active.
 The website checkout and deployed player remain unchanged.
 
-The website run pictured above produced `player.png`, `player.log` and this
-result with bundle `bgp1-e3bc78fafe4f6f1bb016b428`.
+The website run pictured above (18 December 2026) produced `player.png`,
+`player.log` and this result with bundle `bgp1-e3bc78fafe4f6f1bb016b428`.
 
 ```text
 {'boot': 'undefined', 'draws': 196, 'frames': 14, 'shim': True}
 PASS — Snowgoons drew frames without requesting a .wasm file.
 ```
 
+The website's bundle is published separately, so its level data falls behind the
+engine tree. When the two differ the helper stops with `Player level data
+differs`, as it did with that bundle on 2026‑12‑29; the standalone check above
+does not depend on the website.
+
 `boot` records the missing native API. `shim` confirms Emscripten later
 installed its own JavaScript object named `WebAssembly`. This explains why
 checking only `typeof WebAssembly` in the console *after* startup can mislead
 you. Frame and draw counts vary. Each counted frame is a browser animation
-interval with at least one game draw. Both test logs also showed the Jolt
-self-test passing and the level loading 40 objects.
+interval with at least one game draw. Both test logs also showed the level
+loading 40 objects.
 
 ## Why the build takes extra steps
 
@@ -148,7 +136,7 @@ The setting is deprecated. Keep the tested SDK for this experiment.
 |---|---|
 | `wasm2js cannot convert (try` | Build `wf_attr_edit` as Rust LLVM bitcode with `panic=abort` and full link-time optimization. Run LLVM's `lower-invoke` and `simplifycfg` on the combined module, including library code. Use Emscripten's C and compiler runtime libraries for arithmetic helpers. |
 | Assertion mentioning `curr->align` | Run `llvm-memory-copy-fill-lowering` and `alignment-lowering` before translation. Use `-O0` for the final conversion. |
-| Missing `link.txt` | Check the generator in `build-web/CMakeCache.txt`. For an existing Ninja build, configure a separate Release build with Unix Makefiles and pass its directory with `--build`. |
+| Missing `build.ninja` | Run `task build-web` first. The helper takes the link command from that tree with `ninja -t commands wf_game`. |
 | Level data differs | Check the preloaded levels and font. Refresh the ordinary build if the inputs changed. If only the website differs, use the standalone check. |
 
 Read `cargo.log`, `clang.log` and `link.log` in `$work` for the exact commands.

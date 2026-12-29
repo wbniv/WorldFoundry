@@ -152,8 +152,8 @@ def test_the_web_build_runs_in_the_container_with_the_pinned_toolchain():
     assert "scripts/in-linux-container.sh scripts/build-web-container.sh" in cmds
     assert "emsdk_env.sh" not in cmds and "setup-emsdk" not in tasks["build-web"].get("deps", [])
     dockerfile = (REPO / "docker" / "Dockerfile.linux-test").read_text()
-    commit = tasks["emsdk-manager"]["vars"]["EMSDK_COMMIT"]
-    assert commit in dockerfile, "the image and the host's `task emsdk-manager` pin different emsdk commits"
+    assert re.search(r"git -C /opt/emsdk checkout --quiet --detach [0-9a-f]{40}\b", dockerfile), \
+        "the image no longer pins the emsdk manager to a commit"
     assert "./emsdk install 6.0.0" in dockerfile
     assert "rustup target add --toolchain 1.85.1 wasm32-unknown-emscripten" in dockerfile
     script = (REPO / "scripts" / "build-web-container.sh").read_text()

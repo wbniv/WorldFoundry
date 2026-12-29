@@ -9,7 +9,12 @@ Feasibility: [docs/investigations/2026-06-11-web-canvas-embedding.md](../docs/in
 
 For an experimental JavaScript build, see [Run World Foundry in a browser
 without native WebAssembly](../docs/howto/wf-game-without-webassembly.md).
-It reuses the web build and still requires WebGL 2.
+It re-links the CMake tree `task build-web` leaves in `build-docker/web-tree`, in the
+same container, and still requires WebGL 2.
+
+The browser level editor is a separate build from the same container,
+`task build-web-edit`: see
+[Running in the browser](../docs/wf-edit-manual.md#running-in-the-browser-wasmwebgl2).
 
 ## Build & run locally
 

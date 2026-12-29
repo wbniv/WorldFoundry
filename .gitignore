@@ -88,9 +88,8 @@ imgui.ini
 # wf_blender test harness cache (built wf_core.so)
 tests/.cache/
 
-# emsdk: the manager scripts are NOT in git; `task emsdk-manager` clones them at a pinned
-# commit into engine/vendor/emsdk-6.0.0/, and `task setup-emsdk` fetches the toolchain
-# binaries. Ignore the whole directory (it is a nested git clone).
+# emsdk: a host copy left from before the web builds moved into the Linux test container, which
+# has its own (docker/Dockerfile.linux-test). Nothing uses it; ignored so it stays untracked.
 engine/vendor/emsdk-6.0.0/
 
 # Web build output

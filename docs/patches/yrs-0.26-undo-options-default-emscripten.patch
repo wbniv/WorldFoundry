@@ -5,7 +5,7 @@
 # dependency (SystemClock, sync/time.rs) is gated the narrower `not(all(wasm, os=unknown))`
 # and IS present on emscripten. Apply from the submodule root:
 #   git -C wftools/y-crdt apply docs/patches/yrs-0.26-undo-options-default-emscripten.patch
-# Applied idempotently by: task dev-setup-web-edit
+# Applied idempotently by: task build-web-edit (scripts/build-web-edit-container.sh)
 #
 diff --git a/yrs/src/undo.rs b/yrs/src/undo.rs
 index 63222e7..c96e742 100644

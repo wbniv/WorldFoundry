@@ -13,8 +13,8 @@ bits. This script builds and runs it per target and compares the targets with th
 
 Targets:
   pc     g++ and glibc in the wf-linux-test container (docker/Dockerfile.linux-test)
-  wasm   em++ (Emscripten), run under Emscripten's Node. The compiler is $EMCC_DIR/em++, by default the
-         repo's pinned emsdk (engine/vendor/emsdk-6.0.0/upstream/emscripten; `task setup-emsdk`).
+  wasm   em++ (Emscripten), run under Emscripten's Node, both from the same container (/opt/emsdk, the
+         compiler `task build-web` uses).
   <device>  an Android device by coordinator name: the same tests/forth_math_dump.cpp, compiled by the NDK into
          the WF Native Tests APK and run on the device through the coordinator's ordinary `check`
          (docs/plans/2026-11-26-device-native-test-route.md). This script reads the collected output,
@@ -26,7 +26,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import subprocess
 import sys
 import tempfile
@@ -35,34 +34,29 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 EXACT = {"floor", "ceil", "trunc", "round", "roundeven", "fma", "copysign", "fmod", "popcount", "clz", "ctz"}
 TRIG = {"sin-rev", "cos-rev", "tan-rev", "asin-rev", "acos-rev", "atan-rev", "atan2-rev", "sincos-rev", "sqrt"}
-DEFAULT_EMCC_DIR = ROOT / "engine/vendor/emsdk-6.0.0/upstream/emscripten"
+
+
+def run_in_image(cmd: str) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(["docker", "run", "--rm", "--ulimit", "core=0", "--memory", "2g", "-v", f"{ROOT}:/src:ro",
+                           "wf-linux-test:local", "bash", "-c", cmd], capture_output=True, text=True, check=True)
 
 
 def run_pc(tmp: Path) -> str:
     cmd = ("set -euo pipefail; g++ -std=c++17 -O2 -I/src/engine/stubs -I/src/tests /src/tests/forth_math_dump.cpp "
            "-o /tmp/dump && /tmp/dump")
-    r = subprocess.run(["docker", "run", "--rm", "--ulimit", "core=0", "--memory", "2g", "-v", f"{ROOT}:/src:ro",
-                        "wf-linux-test:local", "bash", "-c", cmd], capture_output=True, text=True, check=True)
-    return r.stdout
+    return run_in_image(cmd).stdout
 
 
 def run_wasm(tmp: Path) -> str:
-    emdir = Path(os.environ.get("EMCC_DIR", DEFAULT_EMCC_DIR))
-    empp = emdir / "em++"
-    if not empp.exists():
-        sys.exit(f"wasm: no Emscripten at {emdir} (run `task setup-emsdk`, or set EMCC_DIR to an emscripten directory)")
-    out = tmp / "dump.js"
-    subprocess.run([str(empp), "-std=c++17", "-O2", "-sENVIRONMENT=node", f"-I{ROOT / 'engine/stubs'}", f"-I{ROOT / 'tests'}",
-                    str(ROOT / "tests/forth_math_dump.cpp"), "-o", str(out)], check=True, capture_output=True, text=True)
-    cfg = emdir.parent.parent / ".emscripten"
-    node = "node"
-    if cfg.exists():                                   # Emscripten's own Node, as its config names it
-        for line in cfg.read_text().splitlines():
-            if line.startswith("NODE_JS"):
-                node = line.split("=", 1)[1].strip().strip("'\"").replace("$CFGDIR", str(cfg.parent))
-    version = subprocess.run([str(emdir / "emcc"), "--version"], capture_output=True, text=True).stdout.splitlines()[0]
-    print(f"wasm: {version}; node {subprocess.run([node, '--version'], capture_output=True, text=True).stdout.strip()}")
-    return subprocess.run([node, str(out)], capture_output=True, text=True, check=True).stdout
+    # -u comes on after emsdk_env.sh, which reads variables that may be unset.
+    cmd = ('set -eo pipefail; . "$EMSDK/emsdk_env.sh" >/dev/null 2>&1; set -u; '
+           "em++ -std=c++17 -O2 -sENVIRONMENT=node -I/src/engine/stubs -I/src/tests /src/tests/forth_math_dump.cpp "
+           "-o /tmp/dump.js; "
+           'echo "wasm: emcc $(emcc -dumpversion); node $("$EMSDK_NODE" --version)" >&2; '
+           '"$EMSDK_NODE" /tmp/dump.js')
+    r = run_in_image(cmd)
+    print(next(line for line in r.stderr.splitlines() if line.startswith("wasm: ")))
+    return r.stdout
 
 
 DEVICE_RESULTS = ROOT / "build/device-native-tests"

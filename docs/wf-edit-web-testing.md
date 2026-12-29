@@ -5,22 +5,20 @@ text chat, and **voice + video** — on one machine. See
 [wf-edit-manual.md → Running in the browser](wf-edit-manual.md#running-in-the-browser-wasmwebgl2)
 for what it is; this is the run-it-yourself recipe.
 
-## 1. One-time toolchain setup
-
-The CRDT + levtree layers cross-compile from Rust to `wasm32-unknown-emscripten`, which
-needs an isolated rustup toolchain (the distro Rust can't target it):
-
-```bash
-task dev-setup-web-edit
-```
-
-## 2. Build
+## 1. Build
 
 ```bash
 task build-web-edit          # → build-web-edit/wf-edit.{html,js,wasm,data}
 ```
 
-## 3. Start a local relay + web server
+It builds in the Linux test container, so there is no toolchain to set up. To check that the
+page starts and loads the demo level, in headless Chromium:
+
+```bash
+scripts/web-edit/smoke.sh    # → build-web-edit/wf-edit-smoke.{png,log}
+```
+
+## 2. Start a local relay + web server
 
 Co-edit / presence / chat / A/V all flow through a `wf-relay` WebSocket server. For a
 local test, run the relay binary and serve the build dir:
@@ -33,7 +31,7 @@ wftools/wf_collab/target/release/wf-relay --port 9900
 python3 -m http.server 8081 --directory build-web-edit
 ```
 
-## 4. Open two peers
+## 3. Open two peers
 
 Open the editor in **two separate browser windows** (separate windows/profiles, **not** two
 tabs in one window — see the gotcha below) on the **same room**:

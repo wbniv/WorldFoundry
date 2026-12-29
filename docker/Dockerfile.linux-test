@@ -96,12 +96,11 @@ RUN apt-get update \
  && apt-get install -y --no-install-recommends fonts-liberation \
  && rm -rf /var/lib/apt/lists/*
 
-# The web build (task build-web, scripts/build-web-container.sh): the wasm target for the pinned Rust above, and
-# Emscripten 6.0.0 installed by the emsdk manager at the commit the Taskfile pins for the host (emsdk-manager), so the
-# container and a host set up by `task setup-emsdk` have the same compiler. Before this the web engine could only be
-# built on a host with its own SDK and Rust (docs/plans/2026-12-29-release-gate.md, finding 2). The SDK's own cache
-# directory is not writable by the build's user: the build script points EM_CACHE at /build. Its own layers.
-# Added 2026-12-29.
+# The web builds (task build-web and build-web-edit, scripts/build-web*-container.sh): the wasm target for the pinned
+# Rust above, and Emscripten 6.0.0 installed by the emsdk manager at a pinned commit, so every build has the same
+# compiler. Before this the web engine could only be built on a host with its own SDK and Rust
+# (docs/plans/2026-12-29-release-gate.md, finding 2). The SDK's own cache directory is not writable by the build's
+# user: the build scripts point EM_CACHE at /build. Its own layers. Added 2026-12-29.
 RUN CARGO_HOME=/opt/cargo /opt/cargo/bin/rustup target add --toolchain 1.85.1 wasm32-unknown-emscripten \
  && chmod -R a+rX /opt/rustup /opt/cargo
 ENV EMSDK=/opt/emsdk

@@ -139,24 +139,26 @@ The full bring-up is recorded in the
 [web A/V plan](plans/2026-06-13-web-editor-audio-video.md). To run + exercise it locally
 (relay + two peers + A/V), see [wf-edit-web-testing.md](wf-edit-web-testing.md).
 
-### One-time toolchain setup
-
-The CRDT layer (`wfcrdt`→`libyrs.a`) is Rust cross-compiled to `wasm32-unknown-emscripten`,
-which needs an isolated rustup toolchain (the distro Rust can't target it) plus a vendored
-`yrs` patch:
-
-```bash
-task dev-setup-web-edit      # isolated rustup 1.85.1 + wasm32-unknown-emscripten + yrs patch
-```
-
 ### Build + serve
 
 ```bash
-task build-web-edit          # emcmake … -DWF_ENABLE_WEB_EDITOR=ON -DRust_CARGO_TARGET=wasm32-unknown-emscripten
+task build-web-edit          # builds in the Linux test container
 task serve-web-edit          # http://localhost:8081/wf-edit.html
 ```
 
-`build-web-edit` produces `build-web-edit/wf-edit.{html,js,wasm,data}`. At configure time it
+There is no toolchain to set up. The build runs in the
+[Linux test image](../docker/Dockerfile.linux-test), which has Emscripten 6.0.0 and Rust
+1.85.1 with the `wasm32-unknown-emscripten` target
+([`scripts/build-web-edit-container.sh`](../scripts/build-web-edit-container.sh); it needs
+Docker, and the network on the first run for the Rust crates). The CRDT layer
+(`wfcrdt`→`libyrs.a`) is Rust cross-compiled to wasm and needs a small
+[`yrs` patch](patches/yrs-0.26-undo-options-default-emscripten.patch), which the build applies
+to the `wftools/y-crdt` submodule itself; the submodule then shows as modified in
+`git status`, which is expected.
+
+`build-web-edit` produces `build-web-edit/wf-edit.{html,js,wasm,data}`; the CMake tree is in
+`build-docker/web-edit-tree`. To check the page in headless Chromium, run
+[`scripts/web-edit/smoke.sh`](../scripts/web-edit/smoke.sh). At configure time the build
 pre-parses the level tree to `<lev>.json` (the browser can't `popen` a native levtree pass)
 and `--preload-file`s the level into MEMFS.
 

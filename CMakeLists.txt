@@ -2244,7 +2244,12 @@ if(WF_ENABLE_WEB_EDITOR AND EMSCRIPTEN)
     # the web RunLevtreeParse reads that file instead (engine/wf_edit/level_doc.cc).
     set(_WF_WEB_LEV  ${CMAKE_SOURCE_DIR}/wflevels/snowgoons-blender/snowgoons-blender.lev)
     set(_WF_WEB_JSON ${CMAKE_CURRENT_BINARY_DIR}/snowgoons-blender.lev.json)
-    set(_WF_LEVTREE  ${CMAKE_SOURCE_DIR}/wftools/levtree-rs/target/release/levtree)
+    # Where Cargo puts both levtree builds. The container build moves it into its
+    # own /build (scripts/build-web-edit-container.sh), so a levtree built on the
+    # host, against another glibc, is never picked up.
+    set(WF_LEVTREE_TARGET_DIR "${CMAKE_SOURCE_DIR}/wftools/levtree-rs/target"
+        CACHE PATH "Cargo target directory for levtree (web editor build)")
+    set(_WF_LEVTREE  ${WF_LEVTREE_TARGET_DIR}/release/levtree)
     # Run at configure time (execute_process OUTPUT_FILE captures stdout cleanly —
     # add_custom_command can't redirect). The .lev is a static demo asset, so a
     # configure-time parse is fine; reconfigure if it changes.
@@ -2288,13 +2293,14 @@ if(WF_ENABLE_WEB_EDITOR AND EMSCRIPTEN)
     # crate-type staticlib) as a wasm static lib and convert JSON→.lev in-process.
     # Built via cargo (not Corrosion — the crate's lib and bin share the name
     # "levtree", which would collide as two CMake targets). The build inherits the
-    # emcmake env (emsdk on PATH) + the Taskfile's RUSTUP_TOOLCHAIN/Rust_CARGO_TARGET.
+    # emcmake env (emsdk on PATH) and the image's Rust (task build-web-edit).
     set(_WF_LEVTREE_WASM_A
-        ${CMAKE_SOURCE_DIR}/wftools/levtree-rs/target/wasm32-unknown-emscripten/release/liblevtree.a)
+        ${WF_LEVTREE_TARGET_DIR}/wasm32-unknown-emscripten/release/liblevtree.a)
     add_custom_command(
         OUTPUT ${_WF_LEVTREE_WASM_A}
         COMMAND cargo build --lib --release --target wasm32-unknown-emscripten
                 --manifest-path ${CMAKE_SOURCE_DIR}/wftools/levtree-rs/Cargo.toml
+                --target-dir ${WF_LEVTREE_TARGET_DIR}
         COMMENT "Building levtree wasm staticlib (one-click .lev export)"
         VERBATIM)
     add_custom_target(levtree_wasm_build DEPENDS ${_WF_LEVTREE_WASM_A})
