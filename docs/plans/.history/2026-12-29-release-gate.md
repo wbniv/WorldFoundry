@@ -1,9 +1,15 @@
 | Date | Change |
 |------|--------|
+| [2026-12-29](https://github.com/wbniv/WorldFoundry/commit/1a9f52883) | Release gate in Gradle: the record, and a failing APK leaves its path |
 | [2026-12-29](https://github.com/wbniv/WorldFoundry/commit/2f78a6989) | Release gate plan: name the commits in the checklist |
 | [2026-12-29](https://github.com/wbniv/WorldFoundry/commit/16e76af92) | Release gate: fix six size-report findings and check each on every release build |
 
 <!--history-meta v1
+1a9f52883	author	Will Norris
+1a9f52883	added	244
+1a9f52883	deleted	2
+1a9f52883	files	1
+1a9f52883	body	The plan gains a follow-up section with the real Gradle builds: 14 gate tasks, one per\nrelease variant; the gate on every route (assemble, install, package named directly, an\nup-to-date rerun); a cathedral screensaver APK and a qbert game APK assembled by Gradle\nwith 16 of 16 checks passing; a build that breaks before packaging not reaching the gate;\nand a planted build path failing the build.\n\nThat last run showed a hole: the failed build left the defective APK at the path an\ninstall job takes. release-gate.py binary --set-aside renames a failing artifact to\n<name>.failed-release-gate (a later pass removes the copy), and Gradle uses it.\n\nTODO.md: the item is in Done; the screensaver asset check from Gradle is its own item;\nthe libwf_dream.so link-flags item no longer claims it lacks --gc-sections (the NDK\ntoolchain file adds it); two items are marked in progress with their agents.\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQagEPKbpXVLuM9GAx
 2f78a6989	author	Will Norris
 2f78a6989	added	1
 2f78a6989	deleted	1
