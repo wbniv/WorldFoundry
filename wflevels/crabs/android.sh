@@ -11,9 +11,10 @@ python3 scripts/about_art.py build/crabs/crabs-standalone.iff \
 cargo build -q --release --locked --manifest-path wftools/cdpack-rs/Cargo.toml
 wftools/cdpack-rs/target/release/cdpack wfsource/source/game/shell.fth \
     build/crabs/crabs-about.iff -o "$assets/cd.iff"
-(cd android && ./gradlew :screensaver:assembleCrabsRelease ${WF_GRADLE_OFFLINE:-})
+# shellcheck disable=SC2086  # empty, or one option
+scripts/android-gradle.sh :screensaver:assembleCrabsRelease ${WF_GRADLE_OFFLINE:-}
 apk=android/screensaver/build/outputs/apk/crabs/release/screensaver-crabs-release.apk
-python3 scripts/check-screensaver-apk-assets.py crabs "$apk"
+WF_CONTAINER_IMAGE=android-build scripts/in-linux-container.sh python3 scripts/check-screensaver-apk-assets.py crabs "$apk"
 python3 - "$apk" <<'PY'
 import sys
 import zipfile

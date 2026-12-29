@@ -14,7 +14,7 @@ bash scripts/clocks-levels.sh update shackleton_shift_cuckoo_village
 python3 -m pytest -q tests/test_shackleton_shift.py
 WF_WALL_CLOCK=2026-12-20T11:59:55@1 wflevels/shackleton_shift_cuckoo_village/run.sh --property=ShackletonSettings.Houses=12
 scripts/in-linux-container.sh xvfb-run -a -s "-screen 0 1280x720x24" python3 wflevels/shackleton_shift_cuckoo_village/capture.py /build/ssdev SkyPass Survey21 Survey15 Survey8 FullFront Dial Disk0 Disk12 Disk23 Stride Profile Helmet Overhead Roman journey
-ANDROID_HOME=/home/will/android-sdk-local task build-clocks-apk
+task build-clocks-apk
 ```
 
 The targeted build updates the level and its settings. The APK task packs the entire roster and verifies each standalone against the installed assets. The Dream rotation timer is supplied at build time. The original shift-change illustration supplies the loading screen and About artwork.

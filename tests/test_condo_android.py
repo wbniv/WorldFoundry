@@ -102,10 +102,10 @@ def test_condo_tasks_and_device_script():
 def test_built_condo_apk_contents():
     p = APP / "build" / "outputs" / "apk" / "condo" / "release" / "worldfoundry-condo-release.apk"
     if not p.exists():
-        pytest.skip(f"{p.relative_to(REPO)} not built (cd android && ./gradlew :app:assembleCondoRelease)")
+        pytest.skip(f"{p.relative_to(REPO)} not built (scripts/android-gradle.sh :app:assembleCondoRelease)")
     from build_freshness import stale_reason
     stale = stale_reason(p, [CONDO_CD, REPO / "wfsource/source/hal/phonepad/controller.html", SRC / "condo/assets/layout.json"],
-                         "cd android && ./gradlew :app:assembleCondoRelease")
+                         "scripts/android-gradle.sh :app:assembleCondoRelease")
     if stale:
         pytest.skip(stale)
     with zipfile.ZipFile(p) as z:

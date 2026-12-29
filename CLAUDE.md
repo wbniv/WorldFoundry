@@ -19,8 +19,9 @@
 
 ```
 task build               # CMake build (Linux)
-task build-cmake-android # Android NDK build
-task build-apk           # Android APK
+task build-cmake-android # Android NDK build (android-build container)
+task build-apk           # Android APKs, one per game (android-build container; every APK task goes through scripts/android-gradle.sh)
+scripts/android-gradle.sh :app:assembleQbertRelease  # any other Gradle task; never ./gradlew on the host: the release gate fails that APK
 task build-wf-edit       # native collaborative editor (ASan; build-editor/)
 task build-wf-edit-fast  # native editor, no ASan (build-editor-fast/) — for collab/RAM
 task build-web           # engine → WASM/WebGL2 (build-web/), built in the linux-test container; fails if a release-gate check fails
@@ -46,6 +47,7 @@ Builds, tests and engine runs happen in containers, never on the host. The one e
 | `WF_CONTAINER_IMAGE` | Image (Dockerfile) | Base | Use it for |
 |---|---|---|---|
 | `linux-test` (default) | `wf-linux-test:local` ([`docker/Dockerfile.linux-test`](docker/Dockerfile.linux-test), `task linux-test-image`) | Ubuntu 24.04 | the C++ toolchain, ctest, pytest; the web builds (Emscripten 6.0.0 in `/opt/emsdk`, Rust 1.85.1 with the wasm target: `task build-web`, `task build-web-edit`); **running `wf_game` headless** under `xvfb-run` with Mesa llvmpipe (precedent: `scripts/planted-cycle-desktop-run.sh`). Build the engine inside it (`scripts/build-wf-game-container.sh`); the host-built `engine/wf_game` doesn't run there (glibc) |
+| `android-build` | `wf-android-build:local` ([`docker/Dockerfile.android-build`](docker/Dockerfile.android-build), `task android-build-image`) | `wf-linux-test:local` | every APK, through `scripts/android-gradle.sh` (Android SDK 34, NDK 26.2.11394342, JDK 21; Gradle's cache in the volume `wf-gradle-cache`; signs with the host's `~/.android/debug.keystore`); `scripts/android-native-libs.sh`; `scripts/check-screensaver-apk-assets.py` |
 | `blender` | `wf-blender:local` ([`docker/Dockerfile.blender`](docker/Dockerfile.blender), `task blender-image`) | Ubuntu 26.04, the host's Blender | `blender --background` level generation (`wflevels/*/build.sh`), Cycles renders for reviews. No GL: use CPU Cycles, not Workbench/EEVEE |
 | `blender` + `WF_BLENDER_DOCKERFILE=Dockerfile.blender.public` | same, from bare `ubuntu:26.04` ([`docker/Dockerfile.blender.public`](docker/Dockerfile.blender.public), `task blender-image-public`) | Ubuntu 26.04 | CI and builds outside the lab |
 

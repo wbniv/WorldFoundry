@@ -18,7 +18,7 @@ Everything here is static (no device, no display):
   * the Android CI workflow publishes apk/<flavor>/debug/*.apk; no task or workflow points at
     the pre-flavor APK paths.
   * scripts/android-device-run.sh (task chromecast-aquarium) parses and answers -h.
-  * with a built APK present (cd android && ./gradlew :app:assembleDebug), its contents.
+  * with a built APK present (scripts/android-gradle.sh :app:assembleDebug), its contents.
 
     python3 -m pytest tests/test_aquarium_android.py -v
 """

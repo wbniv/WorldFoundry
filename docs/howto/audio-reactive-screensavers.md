@@ -88,12 +88,13 @@ the app grid or Android Dream supplies no session. Design a good resting view.
    cases. Discovery alone only gets the scene into the picker. Both updated
    apps must be installed to exercise the feed.
 5. Run the [level build and bridge check](../../wflevels/signal_cathedral/README.md).
-   In the Android build container run `./gradlew :screensaver:assembleCathedralRelease`
-   from `android/`. From the repository root in a container with the Android SDK,
-   Pillow and AAPT2, run the following check before distributing the APK.
+   From the repository root run `scripts/android-gradle.sh :screensaver:assembleCathedralRelease`,
+   which builds in the Android build container and runs the release gate. Then run
+   the following check, in the same container, before distributing the APK.
 
 ```sh
-python3 scripts/check-screensaver-apk-assets.py cathedral \
+WF_CONTAINER_IMAGE=android-build scripts/in-linux-container.sh \
+  python3 scripts/check-screensaver-apk-assets.py cathedral \
   android/screensaver/build/outputs/apk/cathedral/release/screensaver-cathedral-release.apk
 ```
 

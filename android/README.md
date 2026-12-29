@@ -6,24 +6,24 @@ This directory is the Android Gradle project that packages `libwf_game.so`
 ## One-time setup
 
 ```
-task dev-setup            # NDK + JDK + adb (from repo root)
-task android-sdk-install  # cmdline-tools + platforms;android-34 + build-tools;34.0.0 + Gradle 8.7
+task android-build-image    # docker/Dockerfile.android-build: SDK 34, NDK, JDK 21, Rust targets (also built on first use)
+task android-gradle-prime   # optional: fill the Gradle cache (volume wf-gradle-cache) for --offline builds
 ```
 
-`android-sdk-install` is idempotent — re-runs skip already-installed pieces.
-Needs sudo to write under `/usr/lib/android-sdk/` and `/opt/`. It also writes
-`android/local.properties` pointing Gradle at the SDK.
+APKs are built in a container, by [`scripts/android-gradle.sh`](../scripts/android-gradle.sh); the host needs Docker,
+no Android SDK or Java. Copy the shared `~/.android/debug.keystore` onto a new machine first: release APKs are signed
+with it, and the build stops without it. **A release APK built by `./gradlew` on a host fails the
+release gate, by design**: each release APK carries `assets/wf-build-stamp.json`, and the gate's `container-build` check
+wants it to say the container built it ([plan](../docs/plans/2026-12-29-android-apk-container-build.md)).
 
-After it finishes, add the env-var lines it prints to `~/.bashrc` /
-`~/.zshrc` so Gradle + adb are always on PATH.
+Only installing and debugging need tools on the host (`adb`, `apksigner`): `task android-sdk-install`, or an SDK in
+`~/android-sdk-local`.
 
 ## Screensaver loading artwork
 
-The Clocks, Aquarium and standalone Crabs builds and APK verifier use Python 3.10+ and Pillow with JPEG
-support. `task dev-setup` installs `python3-pil` on Ubuntu. On existing workstations
-run `sudo apt-get install python3-pil` if needed. Check the active Python environment
-with `python3 scripts/screensaver_loading_art.py --version` from the repository root.
-Use the same Pillow and JPEG library versions for building and checking the APK.
+The Clocks, Aquarium and standalone Crabs builds and the APK verifier use Pillow with JPEG support, both from the
+Android build image. The verifier compares JPEG bytes, so run it in the same image as the build:
+`WF_CONTAINER_IMAGE=android-build scripts/in-linux-container.sh python3 scripts/check-screensaver-apk-assets.py …`.
 The shared Gradle task tracks both versions, the source mappings, PNGs and encoder.
 It generates full-size JPEG 90 artwork with 4:4:4 sampling under the build directory.
 Android decodes the JPEGs with the existing bitmap loader.
@@ -37,8 +37,7 @@ task install-apk      # APP=snowgoons|condo|smb|qbert: install + start the relea
 adb logcat -s wf_game # stream engine logs
 ```
 
-Without sudo, the SDK + NDK in `~/android-sdk-local` also build it (`task build-apk` stops at its `android-sdk-install` step, which wants `sudo`):
-`cd android && ANDROID_HOME=~/android-sdk-local ./gradlew :app:assembleCondoRelease` (or `SmbRelease`, `QbertRelease`; the `snowgoons` release also needs the gitignored
+One app only: `scripts/android-gradle.sh :app:assembleCondoRelease` (or `SmbRelease`, `QbertRelease`; the `snowgoons` release also needs the gitignored
 soundfont, `task soundfont`, or `-x lintVitalAnalyzeSnowgoonsRelease -x lintVitalReportSnowgoonsRelease -x lintVitalSnowgoonsRelease`; the other flavors ship no soundfont and need neither).
 
 **One app per game.** Gradle product flavors (`android/app/build.gradle.kts`) build the same

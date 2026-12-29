@@ -154,10 +154,10 @@ def test_built_release_apk_has_the_controller(app):
     import zipfile
     p = APK / app / "release" / f"worldfoundry-{app}-release.apk"
     if not p.exists():
-        pytest.skip(f"{p.relative_to(REPO)} not built (cd android && ./gradlew :app:assemble{app.title()}Release)")
+        pytest.skip(f"{p.relative_to(REPO)} not built (scripts/android-gradle.sh :app:assemble{app.title()}Release)")
     from build_freshness import stale_reason
     stale = stale_reason(p, [REPO / "wfsource/source/hal/phonepad/controller.html", LAYOUTS[app]],
-                         f"cd android && ./gradlew :app:assemble{app.title()}Release")
+                         f"scripts/android-gradle.sh :app:assemble{app.title()}Release")
     if stale:
         pytest.skip(stale)
     with zipfile.ZipFile(p) as z:

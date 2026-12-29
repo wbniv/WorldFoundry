@@ -13,7 +13,7 @@ Parts, all run unless --only names some:
             (scripts/build-web-container.sh), run the static checks on build-web/wf_game.wasm,
             run it for N frames of Snowgoons in headless Chromium (scripts/wasm-size/smoke.sh)
             and check what it printed (quiet-run)
-  android   build libwf_game.so and libwf_dream.so for both ABIs with the NDK
+  android   build libwf_game.so and libwf_dream.so for both ABIs in the Android build container
             (scripts/android-native-libs.sh) and run the static checks on them
   apks      run the static checks on each APK named on the command line
 

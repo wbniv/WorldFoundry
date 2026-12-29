@@ -9,12 +9,6 @@ includes:
     optional: true
     flatten: true
 
-env:
-  # The Android Gradle wrapper (8.9) cannot run on Java 25, the host's default since 2026-12-26 (it stops with only
-  # "What went wrong: 25.0.5.1"). Use the installed Java 21 or 17; a JAVA_HOME already in the environment wins.
-  JAVA_HOME:
-    sh: 'for d in "${JAVA_HOME:-}" /usr/lib/jvm/java-21-openjdk-amd64 /usr/lib/jvm/java-17-openjdk-amd64; do if [ -n "$d" ] && [ -x "$d/bin/java" ]; then echo "$d"; break; fi; done'
-
 tasks:
 
   beech-bench:build:
@@ -513,19 +507,20 @@ tasks:
   build-cmake-android:
     desc: "Build libwf_game.so via CMake + NDK (arm64-v8a)"
     deps: [vendor-unpack]
-    vars:
-      NDK: /usr/lib/android-sdk/ndk/26.2.11394342
     cmds:
+      # In the Android build image, like the APKs. The tree is build-docker/cmake-android.
       - |
-        cmake -S . -B cmake-build-android \
-          -DCMAKE_TOOLCHAIN_FILE={{.NDK}}/build/cmake/android.toolchain.cmake \
-          -DANDROID_ABI=arm64-v8a \
-          -DANDROID_PLATFORM=android-21 \
-          -DCMAKE_BUILD_TYPE=RelWithDebInfo
-      - cmake --build cmake-build-android -j
+        WF_CONTAINER_IMAGE=android-build scripts/in-linux-container.sh bash -c 'set -euo pipefail
+          export PATH="$ANDROID_HOME/cmake/3.22.1/bin:$PATH"
+          cmake -S . -B /build/cmake-android -G Ninja \
+            -DCMAKE_TOOLCHAIN_FILE="$ANDROID_HOME/ndk/26.2.11394342/build/cmake/android.toolchain.cmake" \
+            -DANDROID_ABI=arm64-v8a \
+            -DANDROID_PLATFORM=android-21 \
+            -DCMAKE_BUILD_TYPE=RelWithDebInfo
+          cmake --build /build/cmake-android'
 
   android-sdk-install:
-    desc: "Install Android SDK platforms + build-tools + cmake (idempotent; downloads + verifies cmdline-tools on first run)"
+    desc: "Host tools only: install Android SDK platforms + build-tools + cmake on this machine (idempotent; downloads + verifies cmdline-tools on first run). No APK build needs it: those run in the android-build image, which pins the same versions"
     vars:
       SDK_HOME: /usr/lib/android-sdk
       CMDTOOLS_VERSION: "11076708"
@@ -544,8 +539,7 @@ tasks:
       - |
         set -euo pipefail
 
-        # Fast-path: everything is already installed and user-owned. This is
-        # the hot case when `task build-apk` triggers us as a dep.
+        # Fast-path: everything is already installed and user-owned.
         if [ -d "{{.SDK_HOME}}/platforms/android-34" ] \
             && [ -d "{{.SDK_HOME}}/build-tools/34.0.0" ] \
             && [ -d "{{.SDK_HOME}}/cmake/3.22.1" ] \
@@ -599,31 +593,27 @@ tasks:
         test -d "{{.SDK_HOME}}/cmake/3.22.1"         || { echo "FAIL: cmake;3.22.1 missing"; exit 1; }
         echo "    OK"
 
-        echo "==> Writing android/local.properties"
-        echo "sdk.dir={{.SDK_HOME}}" > android/local.properties
-
-        echo
-        echo "Done. Run: task build-apk"
-        echo "Gradle itself is via the repo-vendored android/gradlew wrapper — no system install needed."
+  android-gradle-prime:
+    desc: "Fill the Gradle cache (Docker volume wf-gradle-cache) with Gradle 8.9 and the dependencies, without building an APK, so the tasks that pass --offline work. Needs the network; any first online APK build does the same."
+    cmds:
+      - scripts/android-gradle.sh {{.PRIME}}
+    vars:
+      PRIME: ":app:compileQbertReleaseJavaWithJavac :app:compileQbertDebugJavaWithJavac :screensaver:processCathedralReleaseResources :screensaver:mergeDexCathedralRelease :screensaver:lintVitalAnalyzeCathedralRelease"
 
   build-apk:
     desc: "Assemble the Android APKs, one per app flavor (snowgoons, condo, smb, qbert) (release: -O3 + LTO + section GC; debug-keystore signed for sideload)"
-    deps: [android-sdk-install]
-    dir: android
-    env:
-      ANDROID_HOME: /usr/lib/android-sdk
+    # A fresh worktree has no unpacked Jolt, and CMake configure stops without it.
+    deps: [vendor-unpack-archives]
     cmds:
-      - ./gradlew assembleRelease
+      - scripts/android-gradle.sh assembleRelease
       - echo "APKs → android/app/build/outputs/apk/{snowgoons,condo,smb,qbert}/release/worldfoundry-{snowgoons,condo,smb,qbert}-release.apk"
 
   build-apk-debug:
     desc: "Assemble the Android APKs, one per app flavor (snowgoons, condo, smb, qbert) (debug: -O0 -g, for attaching ndk-gdb / lldb)"
-    deps: [android-sdk-install]
-    dir: android
-    env:
-      ANDROID_HOME: /usr/lib/android-sdk
+    # A fresh worktree has no unpacked Jolt, and CMake configure stops without it.
+    deps: [vendor-unpack-archives]
     cmds:
-      - ./gradlew assembleDebug
+      - scripts/android-gradle.sh assembleDebug
       - echo "APKs → android/app/build/outputs/apk/{snowgoons,condo,smb,qbert}/debug/worldfoundry-{snowgoons,condo,smb,qbert}-debug.apk"
 
   install-apk:
@@ -1785,8 +1775,8 @@ tasks:
     deps: [aquarium-update, vendor-unpack-archives]
     cmds:
       - WF_SCHEMA_PROFILE=aquarium-dream bash scripts/run-with-schema-view.sh scripts/in-linux-container.sh python3 scripts/build-aquarium-screensaver-levels.py --aquarium-only --incremental
-      - cd android && ANDROID_HOME=${ANDROID_HOME:-/usr/lib/android-sdk} ./gradlew :screensaver:assembleAquariumRelease ${WF_GRADLE_OFFLINE:-}
-      - python3 scripts/check-screensaver-apk-assets.py aquarium android/screensaver/build/outputs/apk/aquarium/release/screensaver-aquarium-release.apk
+      - scripts/android-gradle.sh :screensaver:assembleAquariumRelease ${WF_GRADLE_OFFLINE:-}
+      - WF_CONTAINER_IMAGE=android-build scripts/in-linux-container.sh python3 scripts/check-screensaver-apk-assets.py aquarium android/screensaver/build/outputs/apk/aquarium/release/screensaver-aquarium-release.apk
 
   test-level-catalog:
     desc: "LevelCatalog (the screensaver's generic level roster) in plain Java: parser cases, plus the real wflevels/aquarium-menu.manifest and wflevels/clocks-menu.manifest, and the Aquarium's order against the order build-aquarium-screensaver-levels.py packs the Dream bundle in. Repo mounted read-only."
@@ -1825,8 +1815,8 @@ tasks:
     cmds:
       - bash scripts/aquarium-levels.sh update aquarium_plants
       - WF_SCHEMA_PROFILE=seahorse bash scripts/run-with-schema-view.sh scripts/in-linux-container.sh python3 scripts/update-seahorse-grid.py
-      - cd android && ANDROID_HOME=${ANDROID_HOME:-/usr/lib/android-sdk} ./gradlew :screensaver:assembleSeahorseRelease ${WF_GRADLE_OFFLINE:-}
-      - python3 scripts/check-screensaver-apk-assets.py seahorse android/screensaver/build/outputs/apk/seahorse/release/screensaver-seahorse-release.apk
+      - scripts/android-gradle.sh :screensaver:assembleSeahorseRelease ${WF_GRADLE_OFFLINE:-}
+      - WF_CONTAINER_IMAGE=android-build scripts/in-linux-container.sh python3 scripts/check-screensaver-apk-assets.py seahorse android/screensaver/build/outputs/apk/seahorse/release/screensaver-seahorse-release.apk
 
   minute-machine-level:
     desc: "Build the Minute Machine level (Blender container -> wflevels/minute_machine-standalone.iff); plan docs/plans/2026-11-21-sixty-second-chain-reaction.md"
@@ -1868,8 +1858,8 @@ tasks:
     desc: "Advent Calendar release APK (org.worldfoundry.game.advent, arm64-v8a + armeabi-v7a). Updates changed levels and bundles before packaging. Output: android/screensaver/build/outputs/apk/advent/release/screensaver-advent-release.apk."
     deps: [advent-update, vendor-unpack-archives]
     cmds:
-      - cd android && ANDROID_HOME=${ANDROID_HOME:-/usr/lib/android-sdk} ./gradlew :screensaver:assembleAdventRelease ${WF_GRADLE_OFFLINE:-}
-      - python3 scripts/check-screensaver-apk-assets.py advent android/screensaver/build/outputs/apk/advent/release/screensaver-advent-release.apk
+      - scripts/android-gradle.sh :screensaver:assembleAdventRelease ${WF_GRADLE_OFFLINE:-}
+      - WF_CONTAINER_IMAGE=android-build scripts/in-linux-container.sh python3 scripts/check-screensaver-apk-assets.py advent android/screensaver/build/outputs/apk/advent/release/screensaver-advent-release.apk
       - |
         set -euo pipefail
         apk=android/screensaver/build/outputs/apk/advent/release/screensaver-advent-release.apk
@@ -1941,8 +1931,8 @@ tasks:
     desc: "WF Clocks release APK (org.worldfoundry.game.clocks, arm64-v8a + armeabi-v7a). Updates changed clocks and the bundle before packaging. Output: android/screensaver/build/outputs/apk/clocks/release/screensaver-clocks-release.apk."
     deps: [clocks-update, vendor-unpack-archives]
     cmds:
-      - cd android && ANDROID_HOME=${ANDROID_HOME:-/usr/lib/android-sdk} ./gradlew :screensaver:assembleClocksRelease ${WF_GRADLE_OFFLINE:-}
-      - python3 scripts/check-screensaver-apk-assets.py clocks android/screensaver/build/outputs/apk/clocks/release/screensaver-clocks-release.apk
+      - scripts/android-gradle.sh :screensaver:assembleClocksRelease ${WF_GRADLE_OFFLINE:-}
+      - WF_CONTAINER_IMAGE=android-build scripts/in-linux-container.sh python3 scripts/check-screensaver-apk-assets.py clocks android/screensaver/build/outputs/apk/clocks/release/screensaver-clocks-release.apk
       - |
         set -euo pipefail
         apk=android/screensaver/build/outputs/apk/clocks/release/screensaver-clocks-release.apk
@@ -1970,7 +1960,7 @@ tasks:
         set -euo pipefail
         d="$PWD/android/screensaver/build/clocks-two-entry"
         ln -sf ../clocks-cd.iff "$d/assets/cd.iff"
-        (cd android && ANDROID_HOME=${ANDROID_HOME:-/usr/lib/android-sdk} ./gradlew :screensaver:assembleClocksRelease --offline -PwfClocksManifest="$d/clocks-menu.manifest" -PwfClocksAssets="$d/assets")
+        scripts/android-gradle.sh :screensaver:assembleClocksRelease --offline -PwfClocksManifest="$d/clocks-menu.manifest" -PwfClocksAssets="$d/assets"
         cp android/screensaver/build/outputs/apk/clocks/release/screensaver-clocks-release.apk "$d/screensaver-clocks-two-entry-release.apk"
         for abi in arm64-v8a armeabi-v7a; do
           unzip -l "$d/screensaver-clocks-two-entry-release.apk" | grep "lib/$abi/libwf_dream.so" >/dev/null || { echo "no lib/$abi/libwf_dream.so" >&2; exit 1; }
@@ -2002,7 +1992,7 @@ tasks:
         set -euo pipefail
         d="$PWD/android/screensaver/build/clocks-tourbillon-test"
         ln -sf ../clocks-cd.iff "$d/assets/cd.iff"
-        (cd android && ANDROID_HOME=${ANDROID_HOME:-/usr/lib/android-sdk} ./gradlew :screensaver:assembleClocksRelease --offline -PwfClocksManifest="$d/clocks-menu.manifest" -PwfClocksAssets="$d/assets")
+        scripts/android-gradle.sh :screensaver:assembleClocksRelease --offline -PwfClocksManifest="$d/clocks-menu.manifest" -PwfClocksAssets="$d/assets"
         cp android/screensaver/build/outputs/apk/clocks/release/screensaver-clocks-release.apk "$d/screensaver-clocks-tourbillon-test-release.apk"
         for abi in arm64-v8a armeabi-v7a; do
           unzip -l "$d/screensaver-clocks-tourbillon-test-release.apk" | grep "lib/$abi/libwf_dream.so" >/dev/null || { echo "no lib/$abi/libwf_dream.so" >&2; exit 1; }
@@ -2014,15 +2004,14 @@ tasks:
     cmds:
       - bash wflevels/tide_spike/build.sh
       - python3 wflevels/tide_spike/pack_bundle.py
-      - cd android && ANDROID_HOME=${ANDROID_HOME:-/usr/lib/android-sdk} ./gradlew :screensaver:assembleTidespikeRelease --offline
+      - scripts/android-gradle.sh :screensaver:assembleTidespikeRelease --offline
 
   build-planted-apk:
     desc: "Planted Tank screensaver APK as a Release build (CMake Release: -O3 + thin LTO; debug-keystore signed for sideload) for arm64-v8a and armeabi-v7a (the Chromecasts need armeabi-v7a), offline Gradle per android/screensaver/README.md. Debug 6.1 FPS, Release 40.0 FPS on cast1 (docs/diagnostics/dream-release-2026-11-09). Lands at android/screensaver/build/outputs/apk/planted/release/screensaver-planted-release.apk; freeze a copy before submitting coordinator jobs."
     deps: [build-planted-level]
-    dir: android
     cmds:
-      - ./gradlew :screensaver:assemblePlantedRelease --offline
-      - python3 ../scripts/check-screensaver-apk-assets.py planted screensaver/build/outputs/apk/planted/release/screensaver-planted-release.apk
+      - scripts/android-gradle.sh :screensaver:assemblePlantedRelease --offline
+      - WF_CONTAINER_IMAGE=android-build scripts/in-linux-container.sh python3 scripts/check-screensaver-apk-assets.py planted android/screensaver/build/outputs/apk/planted/release/screensaver-planted-release.apk
 
   test-screensaver-orientation:
     desc: "Plain-Java OrientationChoiceTest for the screensavers' orientation setting (docs/plans/2026-10-24-screensaver-landscape-orientation.md): values, parsing, saved-value fallback and the ActivityInfo mapping. Repo mounted read-only."
@@ -2308,7 +2297,7 @@ tasks:
           2>&1 | tee "$LOG"
 
   dev-setup:
-    desc: "Install runtime dev dependencies (Linux build + Android toolchain)"
+    desc: "Install runtime dev dependencies (Linux build, adb, and Java for the host's Android SDK tools; APKs are built in the android-build container)"
     cmds:
       - |
         sudo apt-get install -y \
@@ -2322,8 +2311,7 @@ tasks:
           python3 \
           python3-pil \
           openjdk-17-jdk \
-          adb \
-          google-android-ndk-r26c-installer
+          adb
 
   dev-setup-editor:
     desc: "Install editor-only dev dependencies (wf-edit: TLS for wss:// signaling, WebRTC VP8/VP9 video, quick-tunnel calling)"
@@ -2548,6 +2536,13 @@ tasks:
     desc: "Build the Linux build/test container image (toolchain, X11/GL headers, Xvfb, Mesa llvmpipe): docker/Dockerfile.linux-test. Builds and tests run in this container, not on the host."
     cmds:
       - docker build --network=host -f docker/Dockerfile.linux-test -t wf-linux-test:local docker
+
+  android-build-image:
+    desc: "Build the Android build image (docker/Dockerfile.android-build: wf-linux-test:local plus the Android SDK, NDK 26.2.11394342 and the Android Rust targets, all pinned). scripts/android-gradle.sh builds every APK in it."
+    cmds:
+      # The base, only when missing: rebuilding it here would retag the image another worktree may have just built.
+      - docker image inspect wf-linux-test:local >/dev/null 2>&1 || docker build --network=host -f docker/Dockerfile.linux-test -t wf-linux-test:local docker
+      - docker build --network=host -f docker/Dockerfile.android-build -t wf-android-build:local docker
 
   blender-image:
     desc: "Build the Blender level-build image (docker/Dockerfile.blender: Ubuntu 26.04 with Foundry Linux's blender package, versions pinned to an Ubuntu snapshot). wflevels/aquarium_*/build.sh run in it."

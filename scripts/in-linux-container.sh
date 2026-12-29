@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # in-linux-container.sh: run a command in the Linux test image (docker/Dockerfile.linux-test),
-# or in the Blender level-build image (docker/Dockerfile.blender: Ubuntu 26.04 with the host's Blender).
+# in the Blender level-build image (docker/Dockerfile.blender: Ubuntu 26.04 with the host's Blender),
+# or in the Android build image (docker/Dockerfile.android-build: the test image plus SDK and NDK;
+# Gradle builds go through scripts/android-gradle.sh, which adds the Gradle cache and the signing key).
 #
 #   scripts/in-linux-container.sh ctest --test-dir /build
 #   WF_CONTAINER_IMAGE=blender scripts/in-linux-container.sh blender --version
@@ -22,8 +24,10 @@ Usage: scripts/in-linux-container.sh [-h|--help] COMMAND [ARGS...]
 
 Runs COMMAND in a container with the repo at /src and build-docker/ at /build.
 Environment:
-  WF_CONTAINER_IMAGE    linux-test (default: wf-linux-test:local) or blender
+  WF_CONTAINER_IMAGE    linux-test (default: wf-linux-test:local), blender
                         (wf-blender:local, docker/Dockerfile.blender: Foundry Linux's Blender 5.0.1)
+                        or android-build (wf-android-build:local, docker/Dockerfile.android-build:
+                        linux-test plus the Android SDK and NDK; for Gradle use scripts/android-gradle.sh)
   WF_CONTAINER_MEMORY   memory cap (default 12g)
   WF_CONTAINER_CPUS     CPU cap (default all)
   WF_CONTAINER_ENV      space-separated docker -e entries, NAME or NAME=VALUE (no
@@ -61,8 +65,12 @@ case "${WF_CONTAINER_IMAGE:-linux-test}" in
     blender)
         image="${WF_BLENDER_IMAGE:-wf-blender:local}"
         ensure_image "$image" "${WF_BLENDER_DOCKERFILE:-Dockerfile.blender}" ;;
+    android-build)
+        image="wf-android-build:local"
+        ensure_image wf-linux-test:local Dockerfile.linux-test   # its base
+        ensure_image "$image" Dockerfile.android-build ;;
     *)
-        echo "in-linux-container.sh: unknown WF_CONTAINER_IMAGE '${WF_CONTAINER_IMAGE}' (linux-test|blender)" >&2
+        echo "in-linux-container.sh: unknown WF_CONTAINER_IMAGE '${WF_CONTAINER_IMAGE}' (linux-test|blender|android-build)" >&2
         exit 2 ;;
 esac
 mkdir -p "$root/build-docker"

@@ -8,13 +8,14 @@ The incremental dependency work is implemented and pushed. Its isolated test
 outputs are not release APKs: build and freeze the intended revision, then
 verify and deploy those artifacts on the target devices before release.
 
-On Linux, install Docker, Task, Rust, Python 3, Java 21 and the Android SDK
-(including the CMake and NDK versions required by `android/screensaver`). Build
+On Linux, install Docker, Task, Rust and Python 3. The Android SDK, NDK, Java and
+Gradle are in the Android build image, not on your machine: the first APK build
+makes the image (`task android-build-image` does it by hand). You need the shared
+signing key at `~/.android/debug.keystore`; the build stops without it. Build
 the project's Blender and Linux test container images using the instructions in
-`docker/` and `docs/level-building.md`. Point `ANDROID_HOME` at the SDK, then:
+`docker/` and `docs/level-building.md`. Then:
 
 ```sh
-export ANDROID_HOME=/path/to/android-sdk
 task build-clocks-apk
 task build-aquarium-screensaver-apk
 task build-seahorse-screensaver-apk
@@ -35,10 +36,16 @@ after any concurrent level builds have finished. For Clocks, see [Verify clock r
 The tasks unpack the bundled
 Jolt archive when necessary.
 
-Gradle can download dependencies on its first run. When the Android SDK and
-Gradle dependencies are already installed, set `WF_GRADLE_OFFLINE=--offline` for
-the Aquarium, Clocks, Seahorse and Advent tasks; the Planted task already uses offline
-Gradle. The release APKs are written to:
+Every task runs Gradle through `scripts/android-gradle.sh`, in the container. A
+release APK that Gradle builds directly on a host fails the release gate
+(check `container-build`), by design.
+
+Gradle downloads itself and its dependencies on its first run, into the Docker
+volume `wf-gradle-cache`. After that, set `WF_GRADLE_OFFLINE=--offline` for
+the Aquarium, Clocks, Seahorse and Advent tasks to build without the network.
+The Planted task always uses offline Gradle: on a new machine run
+`task android-gradle-prime` first. Builds share that volume, so a second one
+waits for the first. The release APKs are written to:
 
 | App | APK |
 | --- | --- |
@@ -48,8 +55,9 @@ Gradle. The release APKs are written to:
 | Planted Tank | `android/screensaver/build/outputs/apk/planted/release/screensaver-planted-release.apk` |
 | Advent Calendar | `android/screensaver/build/outputs/apk/advent/release/screensaver-advent-release.apk` |
 
-Signing uses the local debug keystore, so another computer's APK signature and
-byte hash can differ. Freeze a copy and hash it before a device test; use the
+Signing uses the host's `~/.android/debug.keystore`, mounted read-only into the
+container. A machine with another keystore makes APKs that do not install over
+the existing apps, so copy the keystore rather than letting a tool create one. Freeze a copy and hash it before a device test; use the
 [shared Chromecast coordinator](../device-coordinator.md) for installation
 and testing.
 
@@ -179,16 +187,15 @@ Three things to know:
 - **`-PwfClocksAssets` replaces the whole assets folder.** Copy in the settings file of every level whose settings should work (`<stem>-settings.json`). Settings are looked up by level id, so only an entry under a level's real id has them.
 - **A level under a new id has no loading picture and no settings.** Give the version you want to study the real id.
 
-To write another, copy the tourbillon task: put each `<id>-standalone.iff` and a `clocks-menu.manifest` in a folder under `android/screensaver/build/`, pack it with `scripts/pack-clocks-bundle.py --manifest … --output … --no-link`, and pass both properties to `assembleClocksRelease`.
+To write another, copy the tourbillon task: put each `<id>-standalone.iff` and a `clocks-menu.manifest` in a folder under `android/screensaver/build/`, pack it with `scripts/pack-clocks-bundle.py --manifest … --output … --no-link`, and pass both properties to `scripts/android-gradle.sh :screensaver:assembleClocksRelease` (paths in the repository are translated for the container).
 
 ## Building in a sparse worktree
 
-A worktree that leaves out `docs/diagnostics/` and the plans' pictures needs four things before `assembleClocksRelease` works:
+A worktree that leaves out `docs/diagnostics/` and the plans' pictures needs three things before `assembleClocksRelease` works. It needs no SDK, `ANDROID_HOME` or `android/local.properties`: those are the container's.
 
-1. `android/local.properties` with `sdk.dir`, copied from the main checkout, and `ANDROID_HOME` pointing at an SDK that has the NDK.
-2. `task vendor-unpack-archives` for the Jolt sources (the test-pack tasks depend on it).
-3. `git sparse-checkout add /docs/diagnostics/reef-triangle-normal-2026-11-06/loader-probe.cpp`, which CMake compiles.
-4. Every picture the build file names, or the loading-art step fails on the first one missing:
+1. `task vendor-unpack-archives` for the Jolt sources (the test-pack tasks depend on it).
+2. `git sparse-checkout add /docs/diagnostics/reef-triangle-normal-2026-11-06/loader-probe.cpp`, which CMake compiles.
+3. Every picture the build file names, or the loading-art step fails on the first one missing:
 
     ```sh
     grep -o '"docs/[^"]*"' android/screensaver/build.gradle.kts | tr -d '"' | sort -u | sed 's|^|/|' | xargs git sparse-checkout add
@@ -226,7 +233,7 @@ and validates the packaged levels. To recheck the exact release file before
 submission, run the following with the path to the APK being deployed.
 
 ```sh
-python3 scripts/check-screensaver-apk-assets.py clocks android/screensaver/build/outputs/apk/clocks/release/screensaver-clocks-release.apk
+WF_CONTAINER_IMAGE=android-build scripts/in-linux-container.sh python3 scripts/check-screensaver-apk-assets.py clocks android/screensaver/build/outputs/apk/clocks/release/screensaver-clocks-release.apk
 ```
 
 The validator checks each entry separately for the timer and compares the

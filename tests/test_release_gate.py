@@ -75,6 +75,10 @@ def make_elf(symbols: list[str], bits: int = 64) -> bytes:
     return header + symtab + strtab + sections
 
 
+# What android/build.gradle.kts writes into a release APK built by scripts/android-gradle.sh.
+APK_STAMP = {"container": True, "image": "wf-android-build:local", "ndk": "26.2.11394342", "jdk": "21.0.5"}
+
+
 def verdicts(rows) -> dict[str, str]:
     return {check: verdict for verdict, check, _, _ in rows}
 
@@ -114,8 +118,9 @@ def test_apk_and_directory_artifacts_are_opened(tmp_path):
         z.writestr("lib/arm64-v8a/libwf_dream.so", lib)
         z.writestr("lib/armeabi-v7a/libwf_dream.so", lib + b"/home/somebody/repo/wfsource/source/hal/mempool.cc\0")
         z.writestr("assets/cd.iff", b"not a library")
+        z.writestr(gate.APK_STAMP, json.dumps(APK_STAMP))
     rows = gate.check_binary(apk)
-    assert len(rows) == 8
+    assert len(rows) == 9
     assert [r[0] for r in rows if "arm64-v8a" in r[2]] == [gate.PASS] * 4
     assert {r[1]: r[0] for r in rows if "armeabi-v7a" in r[2]}["no-build-paths"] == gate.FAIL
     (tmp_path / "lib" / "arm64-v8a").mkdir(parents=True)
@@ -124,7 +129,10 @@ def test_apk_and_directory_artifacts_are_opened(tmp_path):
     empty = tmp_path / "empty.apk"
     with zipfile.ZipFile(empty, "w") as z:
         z.writestr("assets/cd.iff", b"")
-    assert gate.check_binary(empty)[0][0] == gate.FAIL
+    assert (gate.FAIL, "artifact", str(empty), "holds no lib/<abi>/*.so") in gate.check_binary(empty)
+    broken = tmp_path / "broken.apk"
+    broken.write_bytes(b"not a zip")
+    assert gate.check_binary(broken)[0][:2] == (gate.FAIL, "artifact")
 
 
 # ── 2. container-build ──────────────────────────────────────────────────────────────────
@@ -146,6 +154,32 @@ def test_container_build_needs_a_stamp_that_names_this_wasm(tmp_path):
     assert _web(tmp_path, wasm, None)["container-build"] == gate.FAIL
 
 
+def test_container_build_needs_a_container_stamp_in_a_release_apk(tmp_path):
+    lib = make_elf(sorted(android_exports.required("wf_dream"))) + CLEAN
+
+    def check(stamp: bytes | None):
+        apk = tmp_path / "screensaver-x-release.apk"
+        with zipfile.ZipFile(apk, "w") as z:
+            z.writestr("lib/arm64-v8a/libwf_dream.so", lib)
+            if stamp is not None:
+                z.writestr("assets/wf-build-stamp.json", stamp)
+        rows = gate.check_binary(apk)
+        assert len(rows) == 5
+        assert [r[0] for r in rows if r[1] != "container-build"] == [gate.PASS] * 4
+        return next((r[0], r[3]) for r in rows if r[1] == "container-build")
+
+    # Gradle on a host: WF_BUILD_IMAGE is not set there.
+    verdict, detail = check(json.dumps(dict(APK_STAMP, container=False, image="")).encode())
+    assert verdict == gate.FAIL and "scripts/android-gradle.sh" in detail
+    # An APK from before the stamp, or one whose stamp was lost.
+    verdict, detail = check(None)
+    assert verdict == gate.FAIL and "wf-build-stamp.json" in detail
+    for bad in (b"{", b"[]", b"{}", b'{"container": "false"}'):
+        assert check(bad)[0] == gate.FAIL, bad
+    verdict, detail = check(json.dumps(APK_STAMP).encode())
+    assert verdict == gate.PASS and "26.2.11394342" in detail
+
+
 def test_the_web_build_runs_in_the_container_with_the_pinned_toolchain():
     tasks = yaml.safe_load((REPO / "Taskfile.yml").read_text())["tasks"]
     cmds = " ".join(tasks["build-web"]["cmds"])
@@ -160,6 +194,63 @@ def test_the_web_build_runs_in_the_container_with_the_pinned_toolchain():
     assert "release-gate.py binary" in script and "wf-build-stamp.json" in script
     # The size-investigation harness no longer borrows the host's SDK and Rust.
     assert "WF_CONTAINER_MOUNTS" not in (REPO / "scripts" / "wasm-size" / "run.sh").read_text()
+
+
+def test_every_android_build_runs_in_the_android_container():
+    tasks = yaml.safe_load((REPO / "Taskfile.yml").read_text())["tasks"]
+    docker = (REPO / "docker" / "Dockerfile.android-build").read_text()
+    instructions = "\n".join(line for line in docker.splitlines() if not line.lstrip().startswith("#"))
+    assert "FROM wf-linux-test:local" in instructions
+    assert "ENV WF_BUILD_IMAGE=wf-android-build:local" in instructions
+    assert "docker/Dockerfile.android-build -t wf-android-build:local" in " ".join(tasks["android-build-image"]["cmds"])
+    entry = (REPO / "scripts" / "in-linux-container.sh").read_text()
+    assert 'ensure_image "$image" Dockerfile.android-build' in entry
+
+    # One set of versions: the image, the Gradle files, the NDK-only build and the Taskfile's host SDK.
+    pins = tasks["android-sdk-install"]["vars"]
+    assert f'ARG CMDTOOLS_VERSION={pins["CMDTOOLS_VERSION"]}\n' in instructions
+    assert f'ARG CMDTOOLS_SHA256={pins["CMDTOOLS_SHA256"]}\n' in instructions and "sha256sum -c -" in instructions
+    for package in (pins["PLATFORM"], pins["BUILDTOOLS"], pins["CMAKEPKG"]):
+        assert f'"{package}"' in instructions, package
+    for module in ("app", "screensaver"):
+        text = (REPO / "android" / module / "build.gradle.kts").read_text()
+        assert f'"platforms;android-{re.search(r"compileSdk = (.+)", text).group(1)}"' in instructions, module
+        ndk = re.search(r'ndkVersion = "(.+)"', text).group(1)
+        assert f'"ndk;{ndk}"' in instructions, module
+        cmake = re.search(r'version = "([\d.]+)\+?"', text[text.index("externalNativeBuild"):]).group(1)
+        assert f'"cmake;{cmake}"' in instructions, module
+    native = (REPO / "scripts" / "android-native-libs.sh").read_text()
+    assert f"ndk_version={ndk} " in native and "WF_CONTAINER_IMAGE=android-build exec" in native
+    rust = re.search(r"--default-toolchain (\S+)", (REPO / "docker" / "Dockerfile.linux-test").read_text()).group(1)
+    assert re.search(rf"rustup target add --toolchain {re.escape(rust)} \\\s+aarch64-linux-android armv7-linux-androideabi",
+                     instructions)
+
+    wrapper = (REPO / "scripts" / "android-gradle.sh").read_text()
+    assert "export WF_CONTAINER_IMAGE=android-build" in wrapper
+    # The host's signing key, read-only, and a stop without it: a new key would not install over the apps.
+    assert "$keystore:/android-user/debug.keystore:ro" in wrapper and "ANDROID_USER_HOME=/android-user" in instructions
+    assert wrapper.index('if [ ! -f "$keystore" ]') < wrapper.index("in-linux-container.sh\" bash")
+    assert "$volume:/gradle" in wrapper and "volume=wf-gradle-cache" in wrapper and "GRADLE_USER_HOME=/gradle" in instructions
+    assert "sdk.dir=/opt/android-sdk\n" in (REPO / "docker" / "android-local.properties").read_text()
+
+    # No caller starts Gradle on the host.
+    for name, task in tasks.items():
+        cmds = " ".join(c if isinstance(c, str) else json.dumps(c) for c in task.get("cmds", []))
+        assert "gradlew" not in cmds, f"task {name} runs Gradle outside scripts/android-gradle.sh"
+        if "check-screensaver-apk-assets.py" in cmds:   # compares JPEGs, so it needs the encoder Gradle used
+            assert "WF_CONTAINER_IMAGE=android-build scripts/in-linux-container.sh python3 scripts/check-screensaver" in cmds, name
+    for script in sorted((REPO / "scripts").glob("*.sh")):
+        if script.name != "android-gradle.sh":
+            assert "gradlew" not in script.read_text(), script
+
+
+def test_the_android_wrapper_stops_without_the_signing_key(tmp_path):
+    run = subprocess.run(["bash", str(REPO / "scripts" / "android-gradle.sh"), ":app:assembleQbertRelease"],
+                         capture_output=True, text=True, env={"PATH": "/usr/bin:/bin", "HOME": str(tmp_path)})
+    assert run.returncode == 1 and f"FAIL no {tmp_path}/.android/debug.keystore" in run.stderr
+    assert list(tmp_path.iterdir()) == []
+    usage = subprocess.run(["bash", str(REPO / "scripts" / "android-gradle.sh"), "--help"], capture_output=True, text=True)
+    assert usage.returncode == 0 and "Usage:" in usage.stdout
 
 
 # ── 3. no-self-tests ────────────────────────────────────────────────────────────────────
@@ -347,7 +438,7 @@ def test_set_aside_moves_a_failing_artifact_off_its_path_and_leaves_a_passing_on
 def test_every_release_build_runs_the_gate():
     """Web: the build script gates its own output. Android: Gradle gates every release APK
     itself (android/build.gradle.kts), so no route to an APK goes round it: not a task of the
-    Taskfile, not `./gradlew assembleClocksRelease` typed by hand, not `package…Release`."""
+    Taskfile, not `scripts/android-gradle.sh assembleClocksRelease` typed by hand, not `package…Release`."""
     tasks = yaml.safe_load((REPO / "Taskfile.yml").read_text())["tasks"]
     assert "scripts/release-gate.sh" in " ".join(tasks["release-gate"]["cmds"])
     script = (REPO / "scripts" / "release-gate.sh").read_text()
@@ -367,6 +458,10 @@ def test_every_release_build_runs_the_gate():
         "dependsOn(variant.packageApplicationProvider)",        # never on a stale APK
         "variant.packageApplicationProvider.configure { finalizedBy(gate) }",   # every route to an APK
         "variant.assembleProvider.configure { dependsOn(gate) }",
+        'withBuildType("release")',                             # the build stamp, on the same variants
+        'providers.environmentVariable("WF_BUILD_IMAGE").orElse("")',
+        '"container" to image.get().isNotEmpty()',
+        "addGeneratedSourceDirectory(stamp, WfBuildStamp::outputDir)",
     ):
         assert wiring in code, f"android/build.gradle.kts lost: {wiring}"
     for switch in ("findProperty", "hasProperty", "gradleProperty", "onlyIf", "enabled", "isIgnoreExitValue",
@@ -389,7 +484,7 @@ def test_every_release_build_runs_the_gate():
             release[name] = cmds
     assert {"build-apk", "build-clocks-apk", "build-aquarium-screensaver-apk", "build-planted-apk"} <= set(release)
     for name, cmds in release.items():
-        assert "gradlew" in cmds, f"task {name} assembles a release APK without android/gradlew"
+        assert "scripts/android-gradle.sh " in cmds, f"task {name} assembles a release APK outside the container"
         assert "release-gate.py binary" not in cmds, f"task {name}: Gradle already runs the gate on this APK"
     callers = [REPO / "Taskfile.yml", REPO / "codemagic.yaml", *sorted((REPO / "scripts").glob("*.sh"))]
     for path in callers:

@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/42645fb7b) | Share the TV scene picker across Clocks and Aquarium and fix held D-pad scrolling |
 | [2026-12-21](https://github.com/wbniv/WorldFoundry/commit/ff57045e5) | Brand the standalone WF Crabs launcher and verify screensaver badges in release APKs |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/bd5b0b458) | Docs: check plan statuses, TODO.md and long guides against the code |
 | [2026-12-14](https://github.com/wbniv/WorldFoundry/commit/f5d42a247) | Enable remote input for direct launcher levels |
@@ -35,6 +36,10 @@
 | [2026-10-18](https://github.com/wbniv/WorldFoundry/commit/54f44b515) | Add live aquarium screensaver with per-tank players |
 
 <!--history-meta v1
+42645fb7b	author	Will Norris
+42645fb7b	added	9
+42645fb7b	deleted	1
+42645fb7b	files	1
 ff57045e5	author	Will Norris
 ff57045e5	added	5
 ff57045e5	deleted	1

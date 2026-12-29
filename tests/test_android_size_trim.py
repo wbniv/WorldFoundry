@@ -14,7 +14,7 @@ Static checks (no build needed):
     never with ALL, both libraries link with the version script written from the list, and every
     Java native method has its JNI function.
 
-With a built release APK's stripped libwf_game.so (cd android && ./gradlew :app:assembleCondoRelease):
+With a built release APK's stripped libwf_game.so (scripts/android-gradle.sh :app:assembleCondoRelease):
 
   * its defined dynamic symbols are within the list, android_main and ANativeActivity_onCreate
     among them, for both ABIs; its NEEDED libraries are the expected system set. These two tests
@@ -205,7 +205,7 @@ def test_every_native_method_has_a_jni_function():
 
 
 def _ndk_tool(name: str) -> str | None:
-    for sdk in (Path.home() / "android-sdk-local", Path("/usr/lib/android-sdk")):
+    for sdk in (Path("/opt/android-sdk"), Path.home() / "android-sdk-local", Path("/usr/lib/android-sdk")):
         for tool in sorted(sdk.glob(f"ndk/*/toolchains/llvm/prebuilt/linux-x86_64/bin/{name}")):
             return str(tool)
     return shutil.which(name)
@@ -222,7 +222,7 @@ def _built_release_libs() -> list[Path]:
 def test_built_release_so_exports_exactly_the_list(abi):
     libs = [p for p in _built_release_libs() if p.parent.name == abi]
     if not libs:
-        pytest.skip(f"no release libwf_game.so for {abi} (cd android && ./gradlew :app:assembleCondoRelease)")
+        pytest.skip(f"no release libwf_game.so for {abi} (scripts/android-gradle.sh :app:assembleCondoRelease)")
     nm, readelf = _ndk_tool("llvm-nm"), _ndk_tool("llvm-readelf")
     if not nm or not readelf:
         pytest.skip("llvm-nm / llvm-readelf not found (NDK or PATH)")

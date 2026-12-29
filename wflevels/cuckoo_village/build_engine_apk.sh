@@ -9,10 +9,7 @@ esac
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 MAIN=/home/will/WorldFoundry-wbniv
 cd "$ROOT"
-printf 'sdk.dir=/home/will/android-sdk-local\n' > android/local.properties          # gitignored
 [[ -d engine/vendor/jolt-physics-5.5.0 ]] || cp -r "$MAIN/engine/vendor/jolt-physics-5.5.0" engine/vendor/   # gitignored, extracted tree
-export ANDROID_HOME=/home/will/android-sdk-local
-cd android
 FLAVOR="${FLAVOR:-clocks}"
-./gradlew --no-daemon ":screensaver:assemble${FLAVOR^}Release"
-ls -l "screensaver/build/outputs/apk/${FLAVOR}/release/"*.apk
+scripts/android-gradle.sh ":screensaver:assemble${FLAVOR^}Release"
+ls -l "android/screensaver/build/outputs/apk/${FLAVOR}/release/"*.apk

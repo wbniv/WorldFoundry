@@ -17,10 +17,9 @@ container. Run `xvfb-run -a python3 wflevels/crab_choir/check.py` in that
 container with WF_GAME pointing at a debug-bridge-enabled native executable.
 The test checks the visible actors and pose results, then captures three frames.
 
-In the Android build container with the NDK and both Android Rust targets,
-run `./gradlew :screensaver:assembleChoirRelease` from android. Check the APK
-from the repository root with
-`python3 scripts/check-screensaver-apk-assets.py choir android/screensaver/build/outputs/apk/choir/release/screensaver-choir-release.apk`.
+Run `scripts/android-gradle.sh :screensaver:assembleChoirRelease` from the
+repository root (it builds in the Android build container). Check the APK with
+`WF_CONTAINER_IMAGE=android-build scripts/in-linux-container.sh python3 scripts/check-screensaver-apk-assets.py choir android/screensaver/build/outputs/apk/choir/release/screensaver-choir-release.apk`.
 Use the coordinator for device installs and tests.
 
 ## Audio
@@ -39,7 +38,7 @@ uses 240 through 263. The first companion joins above 40% and leaves below
 
 ## Sound Check
 
-Add `-PsoundCheck=true` to the container Gradle command to include the
+Add `-PsoundCheck=true` to the `scripts/android-gradle.sh` command to include the
 diagnostic strip. Launch from Homeboard debug's Sound Check screen. The
 Director echoes input sequence 609 in mailbox 610. The host reads that
 sequence with smoothed levels 330 through 337 on the next game thread

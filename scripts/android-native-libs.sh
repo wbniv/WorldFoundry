@@ -16,15 +16,16 @@ per ABI. Stripped copies, as an APK carries them, land in
   DIR/lib/<abi>/libwf_game.so and DIR/lib/<abi>/libwf_dream.so
 
   --abi ABI   arm64-v8a or armeabi-v7a; repeat for both (default: both)
-  --out DIR   work and output directory (default build-docker/android-native)
+  --out DIR   work and output directory inside the repository, relative to its root or
+              absolute (default build-docker/android-native)
 
-Runs on the host, like the Gradle APK builds: the NDK is not in the build container.
-Environment:
-  WF_ANDROID_SDK   the SDK to use. Default: the first of ANDROID_HOME, ~/android-sdk-local and
-                   /usr/lib/android-sdk that holds ndk/26.2.11394342 (and cmake/3.22.1)
+Runs itself in the Android build container (wf-android-build:local, the image the APKs are built
+in; scripts/in-linux-container.sh builds it on first use). A build tree that was configured
+outside the container is removed first: its CMake cache names host paths.
 EOF2
 }
 
+original=("$@")
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 out="$root/build-docker/android-native"
 abis=()
@@ -38,14 +39,15 @@ while [ $# -gt 0 ]; do
 done
 [ "${#abis[@]}" -gt 0 ] || abis=(arm64-v8a armeabi-v7a)
 
+case "$out" in /*) ;; *) out="$root/$out" ;; esac
+case "$out" in "$root"/*) ;; *) echo "android-native-libs: --out must be inside $root (the container sees nothing else)" >&2; exit 2 ;; esac
+if [ -z "${WF_BUILD_IMAGE:-}" ]; then
+    WF_CONTAINER_IMAGE=android-build exec "$root/scripts/in-linux-container.sh" \
+        scripts/android-native-libs.sh ${original[@]+"${original[@]//"$root/"//src/}"}
+fi
+
 ndk_version=26.2.11394342          # android/app/build.gradle.kts ndkVersion
-sdk=""
-for candidate in "${WF_ANDROID_SDK:-}" "${ANDROID_HOME:-}" "$HOME/android-sdk-local" /usr/lib/android-sdk; do
-    if [ -n "$candidate" ] && [ -f "$candidate/ndk/$ndk_version/build/cmake/android.toolchain.cmake" ]; then
-        sdk="$candidate"; break
-    fi
-done
-[ -n "$sdk" ] || { echo "android-native-libs: no SDK with ndk/$ndk_version (looked in WF_ANDROID_SDK, ANDROID_HOME, ~/android-sdk-local, /usr/lib/android-sdk; task android-sdk-install)" >&2; exit 2; }
+sdk="$ANDROID_HOME"
 ndk="$sdk/ndk/$ndk_version"
 cmake_dir="$sdk/cmake/3.22.1/bin"
 [ -x "$cmake_dir/cmake" ] || { echo "android-native-libs: no CMake at $cmake_dir" >&2; exit 2; }
@@ -57,6 +59,10 @@ log() { printf '%s android-native-libs: %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "
 for abi in "${abis[@]}"; do
     case "$abi" in arm64-v8a|armeabi-v7a) ;; *) echo "android-native-libs: unknown ABI $abi" >&2; exit 2 ;; esac
     build="$out/build/$abi"
+    if [ -f "$build/CMakeCache.txt" ] && ! grep -qx "CMAKE_HOME_DIRECTORY:INTERNAL=$root" "$build/CMakeCache.txt"; then
+        rm -rf "$build"
+        log "$abi: removed ${build#"$root"/} (configured outside the container)"
+    fi
     mkdir -p "$build" "$out/lib/$abi"
     log "$abi: configure"
     "$cmake_dir/cmake" -S "$root" -B "$build" -G Ninja -DCMAKE_MAKE_PROGRAM="$cmake_dir/ninja" \

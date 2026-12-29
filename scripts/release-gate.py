@@ -6,8 +6,9 @@ One check per defect that once reached a release build unseen
 
   exports            an Android library exports only the symbols in scripts/android_exports.py,
                      and every JNI entry point the Java sources call
-  container-build    the web engine came out of the build container (its stamp says so and
-                     names this exact file)
+  container-build    the artifact came out of the build container: the web engine's stamp says so
+                     and names this exact file; a release APK carries its stamp as an asset
+                     (assets/wf-build-stamp.json, written by android/build.gradle.kts)
   no-self-tests      no self-test is compiled in (memory/pooltest.cc, WF_SELF_TESTS)
   no-build-paths     no absolute path of a source file, so the bytes do not depend on where the
                      checkout stood; the toolchain's own constant paths are allowed by name
@@ -88,6 +89,7 @@ TOOLCHAIN_PATHS = [
 
 FOREIGN_SHADER_TOKENS = [b"__METAL_VERSION__", b"metal_stdlib", b"using namespace metal"]
 NO_SELF_TESTS_MARKER = b"--memory-test: not in this build"
+APK_STAMP = "assets/wf-build-stamp.json"
 POOLTEST = REPO / "wfsource" / "source" / "memory" / "pooltest.cc"
 
 
@@ -207,6 +209,20 @@ def check_container_build(wasm: Path, data: bytes):
     return PASS, "%s, emcc %s, rustc %s" % (stamp.get("image", "?"), stamp.get("emcc", "?"), stamp.get("rustc", "?"))
 
 
+def check_apk_container_build(apk: Path):
+    """The stamp Gradle packs into every release variant (android/build.gradle.kts, WfBuildStamp)."""
+    with zipfile.ZipFile(apk) as z:
+        try:
+            stamp = json.loads(z.read(APK_STAMP))
+        except KeyError:
+            return FAIL, "no %s: build it with scripts/android-gradle.sh, or the APK's task" % APK_STAMP
+        except ValueError as error:
+            return FAIL, "%s does not parse: %s" % (APK_STAMP, error)
+    if not isinstance(stamp, dict) or stamp.get("container") is not True:
+        return FAIL, "built outside the container: use scripts/android-gradle.sh, or the APK's task"
+    return PASS, "%s, ndk %s, jdk %s" % (stamp.get("image", "?"), stamp.get("ndk", "?"), stamp.get("jdk", "?"))
+
+
 def check_binary(artifact: Path) -> list[tuple[str, str, str, str]]:
     rows = []
     shown = str(artifact)
@@ -221,9 +237,15 @@ def check_binary(artifact: Path) -> list[tuple[str, str, str, str]]:
             verdict, detail = check(data)
             rows.append((verdict, name, shown, detail))
         return rows
+    if artifact.suffix == ".apk":
+        try:
+            verdict, detail = check_apk_container_build(artifact)
+        except zipfile.BadZipFile as error:
+            return [(FAIL, "artifact", shown, "not a readable APK: %s" % error)]
+        rows.append((verdict, "container-build", shown, detail))
     libs = _libraries(artifact)
     if not libs:
-        return [(FAIL, "artifact", shown, "holds no lib/<abi>/*.so")]
+        return rows + [(FAIL, "artifact", shown, "holds no lib/<abi>/*.so")]
     for label, data in libs:
         try:
             verdict, detail = check_exports(label, data)

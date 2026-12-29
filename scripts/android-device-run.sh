@@ -29,7 +29,8 @@ Options:
   --release      install the release APK (-O3 + LTO, debug-keystore signed)
                  instead of the debug APK (-O0); the release APK is the one to
                  judge frame rate with
-  --build        build the APK first (gradlew assemble<App><Type>)
+  --build        build the APK first, in the Android build container
+                 (scripts/android-gradle.sh :app:assemble<App><Type>)
   --apk PATH     install this APK instead of the Gradle output
   --seconds N    how long the app runs before the screenshot (default 20)
   --poke         after the first screenshot, send D-pad RIGHT (held 1.5 s),
@@ -44,7 +45,7 @@ Options:
 Environment:
   ADB            adb binary (default: <SDK>/platform-tools/adb)
   ANDROID_HOME   the SDK, used when it has platform-tools/; else ~/android-sdk-local
-                 (also the SDK --build hands to Gradle)
+                 (for adb only: --build uses the container's SDK)
   DEVICE_RUN_OUT output root (default ~/tmp/android-device-run)
 
 The one manual step (Chromecast): Settings → System → About → Android TV OS
@@ -127,12 +128,12 @@ die() {   # die "what failed" "next step" ...
 # ---- build (optional) -----------------------------------------------------------
 if ((BUILD)); then
     task="assemble${APP^}${TYPE^}"
-    say "building: (cd android && ./gradlew :app:$task)"
-    (cd "$REPO/android" && ./gradlew ":app:$task" --console=plain) \
-        || die "Gradle $task failed" "read the Gradle output above; ANDROID_HOME=$ANDROID_HOME"
+    say "building: scripts/android-gradle.sh :app:$task"
+    "$REPO/scripts/android-gradle.sh" ":app:$task" \
+        || die "Gradle $task failed" "read the output above"
 fi
 [[ -f "$APK" ]] || die "APK not found: $APK" \
-    "build it: scripts/android-device-run.sh --build ... (or: cd android && ANDROID_HOME=$ANDROID_HOME ./gradlew :app:assemble${APP^}${TYPE^})" \
+    "build it: scripts/android-device-run.sh --build ... (or: scripts/android-gradle.sh :app:assemble${APP^}${TYPE^})" \
     "or download worldfoundry-$APP-debug.apk from the Codemagic android-apk-debug build and pass --apk PATH"
 
 # Registered Chromecast targets use the shared service; other Android hardware

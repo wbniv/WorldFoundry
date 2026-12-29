@@ -85,8 +85,7 @@ other tanks:
 bash wflevels/aquarium_lionfish/build.sh
 wftools/cdpack-rs/target/release/cdpack wfsource/source/game/shell-menu.fth \
   --manifest wflevels/aquarium-menu.manifest -o wflevels/aquarium-menu-cd.iff
-cd android
-./gradlew assembleAquariumRelease
+scripts/android-gradle.sh :screensaver:assembleAquariumRelease
 ```
 
 The standalone `run.sh` and Aquarium `wf_args.txt` both configure 512² texture

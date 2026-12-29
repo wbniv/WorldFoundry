@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-29](https://github.com/wbniv/WorldFoundry/commit/62dcbea60) | Web editor and JavaScript-only HOWTO build and run in containers |
 | [2026-12-29](https://github.com/wbniv/WorldFoundry/commit/16e76af92) | Release gate: fix six size-report findings and check each on every release build |
 | [2026-11-28](https://github.com/wbniv/WorldFoundry/commit/153ec22c9) | docs: CI is local now; Cuckoo Village Houses/Trees sliders; fl_walk; level verdicts |
 | [2026-11-14](https://github.com/wbniv/WorldFoundry/commit/0c6761810) | docs: sweep living docs for stale claims |
@@ -10,6 +11,11 @@
 | [2026-04-30](https://github.com/wbniv/WorldFoundry/commit/b10d115fc) | chore: baseline standardization — hooks, CLAUDE.md, migrate prompts/ |
 
 <!--history-meta v1
+62dcbea60	author	Will Norris
+62dcbea60	added	2
+62dcbea60	deleted	2
+62dcbea60	files	1
+62dcbea60	body	task build-web-edit now runs scripts/build-web-edit-container.sh in the Linux\ntest image (its Emscripten 6.0.0 and Rust 1.85.1), from build-docker/web-edit-tree\ninto build-web-edit/. The script applies the yrs emscripten patch itself, once,\nand builds the native levtree that pre-parses the demo level; levtree's Cargo\noutput moves out of the source tree (WF_LEVTREE_TARGET_DIR).\nscripts/web-edit/smoke.sh loads the page in headless Chromium, waits for the\neditor's own report of a live level and exports the level with Ctrl+S.\n\nThe JavaScript-only HOWTO re-links the Ninja tree task build-web leaves (the\nlink command comes from `ninja -t commands`), inside the same container. Its\ncheck moves from a host Python/Chrome script (verify.py) to verify.sh and\nverify.js in the Playwright container.\n\nRemoved, with nothing left that uses a host SDK: build-web-host, emsdk-manager,\nsetup-emsdk, dev-setup-web-edit. tests/forth_math_agreement.py --target wasm\ncompiles and runs in the same image as its pc target.\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQagEPKbpXVLuM9GAx
 16e76af92	author	Will Norris
 16e76af92	added	3
 16e76af92	deleted	1

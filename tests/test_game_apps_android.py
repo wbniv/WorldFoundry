@@ -213,10 +213,10 @@ def test_built_release_apk(flavor):
     import zipfile
     p = APP / "build" / "outputs" / "apk" / flavor / "release" / f"worldfoundry-{flavor}-release.apk"
     if not p.exists():
-        pytest.skip(f"{p.relative_to(REPO)} not built (cd android && ./gradlew :app:assemble{flavor.title()}Release)")
+        pytest.skip(f"{p.relative_to(REPO)} not built (scripts/android-gradle.sh :app:assemble{flavor.title()}Release)")
     from build_freshness import stale_reason
     stale = stale_reason(p, [shipped(flavor), *(SRC / flavor / "assets").iterdir()],
-                         f"cd android && ./gradlew :app:assemble{flavor.title()}Release")
+                         f"scripts/android-gradle.sh :app:assemble{flavor.title()}Release")
     if stale:
         pytest.skip(stale)
     with zipfile.ZipFile(p) as z:

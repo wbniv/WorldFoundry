@@ -132,7 +132,7 @@ use `org.worldfoundry.wf_game.baseline` and the normal Baseline signing key.
 Their launcher labels identify the path. Save a normal APK for restoration.
 
 ```sh
-(cd android && ./gradlew --offline :app:assembleCondoRelease)
+scripts/android-gradle.sh --offline :app:assembleCondoRelease
 runtime=android/app/build/outputs/apk/condo/release/worldfoundry-condo-release.apk
 python3 wflevels/baseline/build.py --package-only --runtime "$runtime"
 python3 wflevels/baseline/profile_android.py --runtime "$runtime"

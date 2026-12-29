@@ -7,7 +7,7 @@ plugins {
 
 // Release gate (docs/plans/2026-12-29-release-gate.md, "Follow-up: the gate inside Gradle").
 // Every release APK is checked by scripts/release-gate.py inside the Gradle build that makes
-// it, so `./gradlew assembleClocksRelease` typed by hand is gated exactly like `task
+// it, so `scripts/android-gradle.sh assembleClocksRelease` typed by hand is gated exactly like `task
 // build-clocks-apk`. For each variant of build type "release" in each application module:
 //
 //   package<Variant>  --finalizedBy-->  releaseGate<Variant>  <--dependsOn--  assemble<Variant>
@@ -24,9 +24,45 @@ plugins {
 //
 // Debug variants and the app's diagnostic and inputprobe build types are not releases and are
 // not gated. tests/test_release_gate.py pins this block.
+//
+// Build stamp (docs/plans/2026-12-29-android-apk-container-build.md). Every release variant also
+// carries assets/wf-build-stamp.json, which says where it was built. The gate's container-build
+// check reads it, so a release APK that Gradle built on a host FAILS the gate: use
+// scripts/android-gradle.sh. WF_BUILD_IMAGE is set by docker/Dockerfile.android-build.
+abstract class WfBuildStamp : DefaultTask() {
+    @get:Input abstract val image: Property<String>
+    @get:Input abstract val ndk: Property<String>
+    @get:Input abstract val jdk: Property<String>
+    @get:OutputDirectory abstract val outputDir: DirectoryProperty
+
+    @TaskAction
+    fun write() {
+        val stamp = linkedMapOf(
+            "container" to image.get().isNotEmpty(),
+            "image" to image.get(),
+            "ndk" to ndk.get(),
+            "jdk" to jdk.get(),
+        )
+        outputDir.file("wf-build-stamp.json").get().asFile
+            .writeText(groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(stamp)) + "\n")
+    }
+}
+
 subprojects {
     plugins.withId("com.android.application") {
         val android = extensions.getByType(com.android.build.gradle.AppExtension::class.java)
+        val components = extensions.getByType(
+            com.android.build.api.variant.ApplicationAndroidComponentsExtension::class.java)
+        components.onVariants(components.selector().withBuildType("release")) { variant ->
+            val stamp = tasks.register<WfBuildStamp>("wfBuildStamp${variant.name.replaceFirstChar { it.uppercase() }}") {
+                description = "Writes wf-build-stamp.json, where the ${variant.name} APK was built, into its assets."
+                image.set(providers.environmentVariable("WF_BUILD_IMAGE").orElse(""))
+                ndk.set(provider { android.ndkVersion })
+                jdk.set(providers.systemProperty("java.version"))
+            }
+            variant.sources.assets?.addGeneratedSourceDirectory(stamp, WfBuildStamp::outputDir)
+        }
+
         val repo = rootProject.file("..")
         android.applicationVariants.all {
             val variant = this
