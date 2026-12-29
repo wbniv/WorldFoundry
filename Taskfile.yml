@@ -662,7 +662,6 @@ tasks:
       ANDROID_HOME: /usr/lib/android-sdk
     cmds:
       - ./gradlew assembleRelease
-      - python3 ../scripts/release-gate.py binary app/build/outputs/apk/snowgoons/release/worldfoundry-snowgoons-release.apk app/build/outputs/apk/condo/release/worldfoundry-condo-release.apk app/build/outputs/apk/smb/release/worldfoundry-smb-release.apk app/build/outputs/apk/qbert/release/worldfoundry-qbert-release.apk
       - echo "APKs → android/app/build/outputs/apk/{snowgoons,condo,smb,qbert}/release/worldfoundry-{snowgoons,condo,smb,qbert}-release.apk"
 
   build-apk-debug:
@@ -1836,7 +1835,6 @@ tasks:
       - WF_SCHEMA_PROFILE=aquarium-dream bash scripts/run-with-schema-view.sh scripts/in-linux-container.sh python3 scripts/build-aquarium-screensaver-levels.py --aquarium-only --incremental
       - cd android && ANDROID_HOME=${ANDROID_HOME:-/usr/lib/android-sdk} ./gradlew :screensaver:assembleAquariumRelease ${WF_GRADLE_OFFLINE:-}
       - python3 scripts/check-screensaver-apk-assets.py aquarium android/screensaver/build/outputs/apk/aquarium/release/screensaver-aquarium-release.apk
-      - python3 scripts/release-gate.py binary android/screensaver/build/outputs/apk/aquarium/release/screensaver-aquarium-release.apk
 
   test-level-catalog:
     desc: "LevelCatalog (the screensaver's generic level roster) in plain Java: parser cases, plus the real wflevels/aquarium-menu.manifest and wflevels/clocks-menu.manifest, and the Aquarium's order against the order build-aquarium-screensaver-levels.py packs the Dream bundle in. Repo mounted read-only."
@@ -1877,7 +1875,6 @@ tasks:
       - WF_SCHEMA_PROFILE=seahorse bash scripts/run-with-schema-view.sh scripts/in-linux-container.sh python3 scripts/update-seahorse-grid.py
       - cd android && ANDROID_HOME=${ANDROID_HOME:-/usr/lib/android-sdk} ./gradlew :screensaver:assembleSeahorseRelease ${WF_GRADLE_OFFLINE:-}
       - python3 scripts/check-screensaver-apk-assets.py seahorse android/screensaver/build/outputs/apk/seahorse/release/screensaver-seahorse-release.apk
-      - python3 scripts/release-gate.py binary android/screensaver/build/outputs/apk/seahorse/release/screensaver-seahorse-release.apk
 
   minute-machine-level:
     desc: "Build the Minute Machine level (Blender container -> wflevels/minute_machine-standalone.iff); plan docs/plans/2026-11-21-sixty-second-chain-reaction.md"
@@ -1921,7 +1918,6 @@ tasks:
     cmds:
       - cd android && ANDROID_HOME=${ANDROID_HOME:-/usr/lib/android-sdk} ./gradlew :screensaver:assembleAdventRelease ${WF_GRADLE_OFFLINE:-}
       - python3 scripts/check-screensaver-apk-assets.py advent android/screensaver/build/outputs/apk/advent/release/screensaver-advent-release.apk
-      - python3 scripts/release-gate.py binary android/screensaver/build/outputs/apk/advent/release/screensaver-advent-release.apk
       - |
         set -euo pipefail
         apk=android/screensaver/build/outputs/apk/advent/release/screensaver-advent-release.apk
@@ -1995,7 +1991,6 @@ tasks:
     cmds:
       - cd android && ANDROID_HOME=${ANDROID_HOME:-/usr/lib/android-sdk} ./gradlew :screensaver:assembleClocksRelease ${WF_GRADLE_OFFLINE:-}
       - python3 scripts/check-screensaver-apk-assets.py clocks android/screensaver/build/outputs/apk/clocks/release/screensaver-clocks-release.apk
-      - python3 scripts/release-gate.py binary android/screensaver/build/outputs/apk/clocks/release/screensaver-clocks-release.apk
       - |
         set -euo pipefail
         apk=android/screensaver/build/outputs/apk/clocks/release/screensaver-clocks-release.apk
@@ -2025,7 +2020,6 @@ tasks:
         ln -sf ../clocks-cd.iff "$d/assets/cd.iff"
         (cd android && ANDROID_HOME=${ANDROID_HOME:-/usr/lib/android-sdk} ./gradlew :screensaver:assembleClocksRelease --offline -PwfClocksManifest="$d/clocks-menu.manifest" -PwfClocksAssets="$d/assets")
         cp android/screensaver/build/outputs/apk/clocks/release/screensaver-clocks-release.apk "$d/screensaver-clocks-two-entry-release.apk"
-        python3 scripts/release-gate.py binary "$d/screensaver-clocks-two-entry-release.apk"
         for abi in arm64-v8a armeabi-v7a; do
           unzip -l "$d/screensaver-clocks-two-entry-release.apk" | grep "lib/$abi/libwf_dream.so" >/dev/null || { echo "no lib/$abi/libwf_dream.so" >&2; exit 1; }
         done
@@ -2058,7 +2052,6 @@ tasks:
         ln -sf ../clocks-cd.iff "$d/assets/cd.iff"
         (cd android && ANDROID_HOME=${ANDROID_HOME:-/usr/lib/android-sdk} ./gradlew :screensaver:assembleClocksRelease --offline -PwfClocksManifest="$d/clocks-menu.manifest" -PwfClocksAssets="$d/assets")
         cp android/screensaver/build/outputs/apk/clocks/release/screensaver-clocks-release.apk "$d/screensaver-clocks-tourbillon-test-release.apk"
-        python3 scripts/release-gate.py binary "$d/screensaver-clocks-tourbillon-test-release.apk"
         for abi in arm64-v8a armeabi-v7a; do
           unzip -l "$d/screensaver-clocks-tourbillon-test-release.apk" | grep "lib/$abi/libwf_dream.so" >/dev/null || { echo "no lib/$abi/libwf_dream.so" >&2; exit 1; }
         done
@@ -2070,7 +2063,6 @@ tasks:
       - bash wflevels/tide_spike/build.sh
       - python3 wflevels/tide_spike/pack_bundle.py
       - cd android && ANDROID_HOME=${ANDROID_HOME:-/usr/lib/android-sdk} ./gradlew :screensaver:assembleTidespikeRelease --offline
-      - python3 scripts/release-gate.py binary android/screensaver/build/outputs/apk/tidespike/release/screensaver-tidespike-release.apk
 
   build-planted-apk:
     desc: "Planted Tank screensaver APK as a Release build (CMake Release: -O3 + thin LTO; debug-keystore signed for sideload) for arm64-v8a and armeabi-v7a (the Chromecasts need armeabi-v7a), offline Gradle per android/screensaver/README.md. Debug 6.1 FPS, Release 40.0 FPS on cast1 (docs/diagnostics/dream-release-2026-11-09). Lands at android/screensaver/build/outputs/apk/planted/release/screensaver-planted-release.apk; freeze a copy before submitting coordinator jobs."
@@ -2079,7 +2071,6 @@ tasks:
     cmds:
       - ./gradlew :screensaver:assemblePlantedRelease --offline
       - python3 ../scripts/check-screensaver-apk-assets.py planted screensaver/build/outputs/apk/planted/release/screensaver-planted-release.apk
-      - python3 ../scripts/release-gate.py binary screensaver/build/outputs/apk/planted/release/screensaver-planted-release.apk
 
   test-screensaver-orientation:
     desc: "Plain-Java OrientationChoiceTest for the screensavers' orientation setting (docs/plans/2026-10-24-screensaver-landscape-orientation.md): values, parsing, saved-value fallback and the ActivityInfo mapping. Repo mounted read-only."

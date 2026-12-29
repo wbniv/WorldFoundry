@@ -319,8 +319,44 @@ def test_command_line_exit_codes_and_results_file(tmp_path):
                           capture_output=True).returncode == 1
 
 
-def test_every_release_build_task_runs_the_gate():
+def test_every_release_build_runs_the_gate():
+    """Web: the build script gates its own output. Android: Gradle gates every release APK
+    itself (android/build.gradle.kts), so no route to an APK goes round it: not a task of the
+    Taskfile, not `./gradlew assembleClocksRelease` typed by hand, not `package…Release`."""
     tasks = yaml.safe_load((REPO / "Taskfile.yml").read_text())["tasks"]
+    assert "scripts/release-gate.sh" in " ".join(tasks["release-gate"]["cmds"])
+    script = (REPO / "scripts" / "release-gate.sh").read_text()
+    for step in ("build-web-container.sh", "smoke.sh --site build-web", "android-native-libs.sh",
+                 "gate binary", "gate output", "release-gate.py summary"):
+        assert step in script, step
+
+    android = REPO / "android"
+    root = (android / "build.gradle.kts").read_text()
+    code = "\n".join(line for line in root.splitlines() if not line.lstrip().startswith("//"))
+    for wiring in (
+        "subprojects {",                                        # every module, also a future one
+        'plugins.withId("com.android.application")',
+        'variant.buildType.name != "release"',                  # release variants, each of them
+        'tasks.register<Exec>("releaseGate$cap")',
+        '"scripts/release-gate.py", "binary"',
+        "dependsOn(variant.packageApplicationProvider)",        # never on a stale APK
+        "variant.packageApplicationProvider.configure { finalizedBy(gate) }",   # every route to an APK
+        "variant.assembleProvider.configure { dependsOn(gate) }",
+    ):
+        assert wiring in code, f"android/build.gradle.kts lost: {wiring}"
+    for switch in ("findProperty", "hasProperty", "gradleProperty", "onlyIf", "enabled", "isIgnoreExitValue",
+                   "System.getenv"):
+        assert switch not in code, f"android/build.gradle.kts: `{switch}` could turn the release gate off"
+
+    # The rule reaches a module only if it is an application module of this build.
+    modules = re.findall(r'include\(":(\w+)"\)', (android / "settings.gradle.kts").read_text())
+    assert {"app", "screensaver"} <= set(modules)
+    for module in modules:
+        text = (android / module / "build.gradle.kts").read_text()
+        assert 'id("com.android.application")' in text, f"android/{module} is not covered by the release gate"
+
+    # Nothing in the repository's own build commands excludes the gate task, and the Taskfile
+    # does not run the gate a second time on what Gradle has just checked.
     release = {}
     for name, task in tasks.items():
         cmds = " ".join(c if isinstance(c, str) else json.dumps(c) for c in task.get("cmds", []))
@@ -328,10 +364,9 @@ def test_every_release_build_task_runs_the_gate():
             release[name] = cmds
     assert {"build-apk", "build-clocks-apk", "build-aquarium-screensaver-apk", "build-planted-apk"} <= set(release)
     for name, cmds in release.items():
-        assert "release-gate.py binary" in cmds, f"task {name} assembles a release APK without the release gate"
-        assert cmds.index("release-gate.py binary") > cmds.index("Release"), name
-    assert "scripts/release-gate.sh" in " ".join(tasks["release-gate"]["cmds"])
-    script = (REPO / "scripts" / "release-gate.sh").read_text()
-    for step in ("build-web-container.sh", "smoke.sh --site build-web", "android-native-libs.sh",
-                 "gate binary", "gate output", "release-gate.py summary"):
-        assert step in script, step
+        assert "gradlew" in cmds, f"task {name} assembles a release APK without android/gradlew"
+        assert "release-gate.py binary" not in cmds, f"task {name}: Gradle already runs the gate on this APK"
+    callers = [REPO / "Taskfile.yml", REPO / "codemagic.yaml", *sorted((REPO / "scripts").glob("*.sh"))]
+    for path in callers:
+        if path.exists():
+            assert not re.search(r"-x\s+\S*releaseGate|--exclude-task\s+\S*releaseGate", path.read_text()), path
