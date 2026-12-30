@@ -20,7 +20,6 @@ from clock_mesh import Mesh
 from sky_dome import _dome
 import joints
 import lighting
-import metal
 import model
 import sky
 import textures
@@ -62,16 +61,13 @@ def source_pixels(path,width,height):
     assert tuple(image.size)==(width,height),(path.name,tuple(image.size),(width,height))
     data=np.empty(width*height*4,np.float32);image.pixels.foreach_get(data)
     return np.rint(data.reshape(height,width,4)[::-1,:,:3]*255).astype(np.uint8)
-# The level carries three sets, and the Metal setting picks one while it runs (shader METL, docs/howto/shaders.md):
-# Codex's as the base pictures, then the code's (<name>-code) and the ones with no light in them (<name>-flat, metal.py).
-# A fourth, <name>-relief, holds the bumps for the Relief setting.
-coded={key:pixels.copy() for key,pixels in painted.items()}
-flat,relief=metal.build(radii=(joints.R_OUTER,joints.R_MIDDLE,joints.R_INNER),top=joints.TOP,arm_length=joints.ARM_LENGTH)
+# The light is painted into these pictures, and the lamps add their own on top (shader METL, docs/howto/shaders.md): plan
+# docs/plans/2026-12-25-tourbillon-runtime-lighting.md, Phase 6.
 for key,pixels in painted.items():
     solid=pixels[...,3]==255                # a missing picture stops the build: it used to fall back to the painted one
     pixels[...,:3][solid]=np.maximum(source_pixels(HERE/(key+'-source.png'),pixels.shape[1],pixels.shape[0])[solid],9)
 WHEEL_KEYS=('geara','gearb','gearc','geard','balwheel')
-# Which way each part is brushed, by metal.py's own streaks: round its picture's centre, up the picture, round the ring
+# Which way each part is brushed: round its picture's centre, up the picture, round the ring
 # it is on (smooth, where the picture's own long side would turn 7.5 degrees at every facet), otherwise along it.
 GRAIN={**dict.fromkeys((*WHEEL_KEYS,'dialface','bearcap'),'centre'),'armface':'up',**dict.fromkeys(('bandout','bandmid','bandin'),'ring')}
 SHINE={'leather':.2,'dialface':.5}
@@ -82,11 +78,6 @@ def save_texture(name,pixels):
     return image
 for key,pixels in painted.items():
     image=save_texture(key,pixels)
-    save_texture(key+'-code',coded[key]);save_texture(key+'-flat',flat[key])
-    # Blue is the shine relative to the whole material's (SHINE), which the shader has already counted.
-    bumps=metal.along_grain(relief[key],GRAIN.get(key,'along'))
-    bumps[...,2]=np.minimum(np.rint(bumps[...,2]/SHINE.get(key,1.)),248)
-    save_texture(key+'-relief',np.dstack([bumps,np.full(bumps.shape[:2],255,np.uint8)]))
     mat=bpy.data.materials.new(key)
     mat.use_nodes=True
     mat.diffuse_color=(1,1,1,1)
@@ -103,12 +94,10 @@ for key,pixels in painted.items():
 RINGS,WHEELS,BASE,DIAL=range(4)
 metals={}
 def metal_material(key,group):
-    """The ordinary material as METL, one for each group that uses it: plain until the settings pick a shader."""
+    """The ordinary material as METL, one for each group that uses it: plain while its setting says Plain."""
     if (key,group) not in metals:
         mat=materials[key].copy();mat.name=f'{key}.{group}'
         mat['wf_shader']='METL';mat['wf_GRUP']=group;mat['wf_SHIN']=SHINE.get(key,1.)
-        if key in painted:
-            mat['wf_ALT1']=key+'-code.tga';mat['wf_ALT2']=key+'-flat.tga';mat['wf_relief']=key+'-relief.tga'
         metals[key,group]=mat
     return metals[key,group]
 def smooth_normals(data,colors,limit=40):
@@ -209,7 +198,7 @@ actor('cs_wide','camshot',pos=(0,-11,6),fields={'Follow':'LookAt','Target':'Look
 actor('Ambient','light',fields={'lightType':'Ambient','lightRed':1.,'lightGreen':1.,'lightBlue':1.})
 actor('Sun','light',fields={'lightType':'Lamp','lightRed':1.,'lightGreen':.9,'lightBlue':.75,'Lamp shadows':'False'})
 actor('Background','matte',fields={'Matte Type':'Color','Background Color':0x21180f})
-# TOURBILLON_SETTINGS='Rings=Brushed,Metal=Runtime light' bakes other defaults, for measuring; do not commit that build.
+# TOURBILLON_SETTINGS='Rings=GGX,Lighting=Showcase' bakes other defaults, for measuring; do not commit that build.
 baked=dict(pair.split('=') for pair in os.environ.get('TOURBILLON_SETTINGS','').split(',') if pair)
 settings=actor('TourbillonSettings','tourbillonsettings',fields={'Editor Label':'Triple-axis Tourbillon'})
 if 'Maximum surface height' in baked:

@@ -11,7 +11,7 @@ TYPEHEADER(Triple-axis Tourbillon Settings,TourbillonSettings)
 @* The director reads these every frame (generate.py, lighting.py). The arrow keys write Turn and Raise with the form
 @* closed. Distance, Spread and Lamp shape are for the first lamp (docs/plans/2026-12-25-engine-lighting.md).
 	PROPERTY_SHEET_HEADER(Lighting,1)
-	TYPEENTRYINT32(Lighting,,0,5,0,"As now|One lamp|Two lamps|Showcase|From behind|Candlelight",SHOW_AS_DROPMENU|SHOW_AS_LIVE,"A ready-made set of lamps. As now is the clock that ships")
+	TYPEENTRYINT32(Lighting,,0,5,1,"As painted|One lamp|Two lamps|Showcase|From behind|Candlelight",SHOW_AS_DROPMENU|SHOW_AS_LIVE,"A ready-made set of lamps. As painted is the even light the pictures were made for")
 	TYPEENTRYINT32(Turn,,-180,180,0,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Moves the lamps round the clock: degrees. Left and right do it with the form closed",stepUp=>5)
 	TYPEENTRYINT32(Raise,,-90,90,0,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Lifts or lowers the lamps: degrees. Up and down do it with the form closed",stepUp=>5)
 	TYPEENTRYINT32(Brightness,,0,200,100,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"How strong the lamps are: per cent",stepUp=>5)
@@ -24,24 +24,15 @@ TYPEHEADER(Triple-axis Tourbillon Settings,TourbillonSettings)
 	TYPEENTRYINT32(Ring shadows,,0,1,0,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"The rings block the light from each other")
 	PROPERTY_SHEET_FOOTER
 	PROPERTY_SHEET_HEADER(Metal,1)
-	TYPEENTRYINT32(Metal,,0,2,0,"Painted light|Painted in code|Runtime light",SHOW_AS_DROPMENU|SHOW_AS_LIVE,"Whose light is in the pictures. Runtime light has none: the shaders below add it")
-	TYPEENTRYINT32(Rings,,0,6,0,"Plain|Phong|Cel|Watercolor|Blinn-Phong|GGX|Brushed",SHOW_AS_DROPMENU|SHOW_AS_LIVE,"How the three rings answer the light. Plain is how they ship")
-	TYPEENTRYINT32(Wheels,,0,6,0,"Plain|Phong|Cel|Watercolor|Blinn-Phong|GGX|Brushed",SHOW_AS_DROPMENU|SHOW_AS_LIVE,"How the gears and the balance wheel answer the light")
-	TYPEENTRYINT32(Base and arms,,0,6,0,"Plain|Phong|Cel|Watercolor|Blinn-Phong|GGX|Brushed",SHOW_AS_DROPMENU|SHOW_AS_LIVE,"How the base, its arms and their caps answer the light")
-	TYPEENTRYINT32(Dial,,0,6,0,"Plain|Phong|Cel|Watercolor|Blinn-Phong|GGX|Brushed",SHOW_AS_DROPMENU|SHOW_AS_LIVE,"How the dial answers the light")
+	TYPEENTRYINT32(Rings,,0,6,6,"Plain|Phong|Cel|Watercolor|Blinn-Phong|GGX|Brushed",SHOW_AS_DROPMENU|SHOW_AS_LIVE,"How the three rings answer the light. Plain is only the painted light")
+	TYPEENTRYINT32(Wheels,,0,6,6,"Plain|Phong|Cel|Watercolor|Blinn-Phong|GGX|Brushed",SHOW_AS_DROPMENU|SHOW_AS_LIVE,"How the gears and the balance wheel answer the light")
+	TYPEENTRYINT32(Base and arms,,0,6,6,"Plain|Phong|Cel|Watercolor|Blinn-Phong|GGX|Brushed",SHOW_AS_DROPMENU|SHOW_AS_LIVE,"How the base, its arms and their caps answer the light")
+	TYPEENTRYINT32(Dial,,0,6,6,"Plain|Phong|Cel|Watercolor|Blinn-Phong|GGX|Brushed",SHOW_AS_DROPMENU|SHOW_AS_LIVE,"How the dial answers the light")
 	PROPERTY_SHEET_FOOTER
-	PROPERTY_SHEET_HEADER(Highlights,1)
-	TYPEENTRYINT32(Highlight strength,,0,200,100,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Per cent (needs Blinn-Phong, GGX or Brushed)",stepUp=>5)
-	TYPEENTRYINT32(Highlight size,,5,100,35,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Small is polished, large is satin (needs Blinn-Phong, GGX or Brushed)",stepUp=>5)
-	TYPEENTRYINT32(Brushed stretch,,0,100,70,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"How far a highlight spreads across the grain (needs Brushed)",stepUp=>5)
-	TYPEENTRYINT32(Grain,,0,1,0,"As made|Crossways",SHOW_AS_DROPMENU|SHOW_AS_LIVE,"As made runs along the rings and round the wheels (needs Brushed)")
-	TYPEENTRYINT32(Metal colour,,0,100,70,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"How much a highlight takes the colour of the metal (needs Blinn-Phong, GGX or Brushed)",stepUp=>5)
-	TYPEENTRYINT32(Steady small parts,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Keeps small highlights from flickering (needs Blinn-Phong, GGX or Brushed)")
-	TYPEENTRYINT32(Relief,,0,100,0,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Bevels, screws and jewels catch the light: per cent (needs Blinn-Phong, GGX or Brushed)",stepUp=>5)
-	TYPEENTRYINT32(Reflections,,0,100,0,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"The lamps mirrored as wide soft pools: per cent (needs Blinn-Phong, GGX or Brushed)",stepUp=>5)
-	TYPEENTRYINT32(Cel bands,,2,8,3,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Steps of light (needs Cel)")
-	TYPEENTRYINT32(Watercolor wash,,0,100,100,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Per cent (needs Watercolor)",stepUp=>5)
-	PROPERTY_SHEET_FOOTER
+@* The pictures carry the bevels as paint, so the clock has no relief (docs/plans/2026-12-25-tourbillon-runtime-lighting.md, Phase 6).
+@define NO_RELIEF 1
+@define DEFAULT_REFLECTIONS 100
+	@include highlights.inc
 @* Read by the engine (engine/runtime_property_host.cpp, FormPlace). A settings type without these rows keeps the solid
 @* form in front and the pause. The two hidden fields are set by generate.py: whether the level runs behind its open
 @* form, and the actor whose nearest and farthest points are the ends of Form depth.

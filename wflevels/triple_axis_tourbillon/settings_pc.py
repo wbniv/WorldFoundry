@@ -16,10 +16,10 @@ shots = root / 'build-docker/tourbillon-captures/sky'
 STAMP = '10:08:27.0'
 SHADERS = ('Plain', 'Phong', 'Cel', 'Watercolor', 'Blinn-Phong', 'GGX', 'Brushed')
 GROUPS = ('Rings', 'Wheels', 'Base and arms', 'Dial')
-DAY = {'Time of day': 2, 'Camera drift': 1}       # the still view, which shows every group; close to, the dial is out of sight
-FLAT = {**DAY, 'Metal': 2}
-EVERY = lambda shader, base=FLAT: {**base, **{g: shader for g in GROUPS}}
-jobs, pairs = {'day': DAY, 'flat': FLAT, 'ggx': EVERY(5), 'brushed': EVERY(6), 'cel': EVERY(2, DAY), 'wash': EVERY(3, DAY)}, []
+# The still view, which shows every group (close to, the dial is out of sight), as the clock was before it got its lamp.
+DAY = {'Time of day': 2, 'Camera drift': 1, 'Lighting': 0, 'Reflections': 0, **{g: 0 for g in GROUPS}}
+EVERY = lambda shader, base=DAY: {**base, **{g: shader for g in GROUPS}}
+jobs, pairs = {'day': DAY, 'ggx': EVERY(5), 'brushed': EVERY(6), 'cel': EVERY(2), 'wash': EVERY(3)}, []
 
 
 def compare(name, settings, against):
@@ -29,13 +29,11 @@ def compare(name, settings, against):
 
 wanted = sys.argv[1:] or ['metal', 'lighting']
 if 'metal' in wanted:
-    compare('metal-1', {**DAY, 'Metal': 1}, 'day')
-    compare('metal-2', FLAT, 'day')
     for n, group in enumerate(GROUPS):
         for shader in range(1, 7):
             compare(f'group{n}-{shader}', {**DAY, group: shader}, 'day')
     for key, value, base in (('Highlight strength', 30, 'ggx'), ('Highlight size', 80, 'ggx'), ('Metal colour', 0, 'ggx'),
-                             ('Steady small parts', 0, 'ggx'), ('Brushed stretch', 10, 'brushed'), ('Relief', 100, 'brushed'), ('Reflections', 100, 'brushed'), ('Grain', 1, 'brushed'),
+                             ('Steady small parts', 0, 'ggx'), ('Brushed stretch', 10, 'brushed'), ('Reflections', 100, 'brushed'), ('Grain', 1, 'brushed'),
                              ('Cel bands', 6, 'cel'), ('Watercolor wash', 30, 'wash')):
         compare(key.lower().replace(' ', '-'), {**jobs[base], key: value}, base)
 
@@ -63,7 +61,7 @@ if 'lighting' in wanted:
     compare('spread60', {**near, 'Spread': 60}, 'spread10')
     compare('ring-shadows', {**LAMP, 'Ring shadows': 1}, 'lamp')
     compare('ring-shadows-near', {**near, 'Ring shadows': 1}, 'near')
-    jobs['shiny'], jobs['shiny-near'] = ({**EVERY(6, base), 'Metal': 2} for base in (LAMP, near))
+    jobs['shiny'], jobs['shiny-near'] = (EVERY(6, base) for base in (LAMP, near))
     compare('strip', {**jobs['shiny'], 'Lamp shape': 1}, 'shiny')
     compare('strip-near', {**jobs['shiny-near'], 'Lamp shape': 1}, 'shiny-near')
     for name in ('left', 'right'):                    # the lamp 45 degrees to one side

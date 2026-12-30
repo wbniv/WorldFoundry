@@ -1,7 +1,7 @@
 """A level's Metal and Highlights rows, from the schema to what the METL shader is given (game/metal_settings.hp).
 
-Plan docs/plans/2026-12-25-tourbillon-runtime-lighting.md, Phase 2. That each row also changes the picture needs the
-engine: wflevels/triple_axis_tourbillon/settings_pc.py.
+Plan docs/plans/2026-12-25-tourbillon-runtime-lighting.md, Phases 2 and 7. That each row also changes the picture needs the
+engine: wflevels/triple_axis_tourbillon/settings_pc.py, and tests/runtime_lights/run.sh for a level that is not the clock.
 """
 import json
 from pathlib import Path
@@ -53,18 +53,25 @@ int main() {                                     // group, key, value lines; pri
     exe = folder / "controls"
     subprocess.run(["c++", "-std=c++17", "-Wall", "-Werror", "-I", SOURCE, src, "-o", exe], check=True)
 
-    def run(changes=(), drop=None):
-        text = "".join(f"{s['group']}\n{s['key']}\n{dict(changes).get(s['key'], DEFAULTS[s['key']])}\n" for s in ROWS if s["key"] != drop)
+    def run(changes=(), drop=None, sheet=None):
+        """The clock's rows with some changed or one left out, or another level's: (group, key, value) each."""
+        rows = sheet if sheet is not None else [(s["group"], s["key"], dict(changes).get(s["key"], DEFAULTS[s["key"]])) for s in ROWS if s["key"] != drop]
+        text = "".join(f"{group}\n{key}\n{value}\n" for group, key, value in rows)
         return subprocess.run([exe], input=text, check=True, capture_output=True, text=True).stdout.strip()
     return run
 
 
-def test_defaults_ask_for_nothing(controls):
-    assert controls() == "11 map0 0 0 0 0 | 1 0.35 0.7 0.7 01 0 0 | 0 0 smooth0"
+PLAIN = dict.fromkeys(("Rings", "Wheels", "Base and arms", "Dial"), 0)
+NOTHING = "00 map0 0 0 0 0 | 1 0.35 0.7 0.7 01 0 0 | -1 -1 smooth0"
+
+
+def test_the_clock_opens_brushed_with_reflections(controls):
+    assert controls() == "11 map0 6 6 6 6 | 1 0.35 0.7 0.7 01 0 1 | 0 0 smooth15"
+    assert controls(PLAIN).startswith("11 map0 0 0 0 0 |")
 
 
 def test_every_row_reaches_the_renderer(controls):
-    assert len(ROWS) == 15
+    assert len(ROWS) == 13
     everything = {"Rings": 2, "Wheels": 3, "Base and arms": 4, "Dial": 6}      # Cel and Watercolor in use, so their rows count
     before = controls(everything)
     for row in ROWS:
@@ -73,18 +80,37 @@ def test_every_row_reaches_the_renderer(controls):
         assert controls({**everything, row["key"]: other}) != before, row["key"]
 
 
+def test_another_level_names_its_own_parts(controls):
+    """The Metal sheet's rows drive groups 0 to 3 in order, whatever they are called, and a fifth is nobody's."""
+    assert controls(sheet=[("Metal", "Bell", 5)]) == "11 map0 5 0 0 0 | 1 0.35 0.7 0.7 01 0 0 | 0 0 smooth1"
+    rows = [("Metal", name, n + 1) for n, name in enumerate(("Lid", "Handle", "Feet", "Lock", "Hinge"))]
+    assert controls(sheet=rows).startswith("11 map0 1 2 3 4 |")
+    # A row called Metal picks between a material's pictures and is no group.
+    assert controls(sheet=[("Metal", "Metal", 2), *rows[:1]]).startswith("11 map2 1 0 0 0 |")
+
+
+def test_a_level_takes_only_the_rows_it_wants(controls):
+    assert controls(sheet=[("Metal", "Bell", 6), ("Highlights", "Reflections", 100)]) == "11 map0 6 0 0 0 | 1 0.35 0.7 0.7 01 0 1 | 0 0 smooth1"
+    assert controls(sheet=[("Metal", "Bell", 6), ("Highlights", "Relief", 50)]) == "11 map0 6 0 0 0 | 1 0.35 0.7 0.7 01 0.5 0 | 0 0 smooth1"
+    # No shader row, no metal: nothing is touched, the camera's own looks included.
+    for sheet in ([], [("Highlights", "Reflections", 100)], [("Metal", "Metal", 1)], [("Clock", "Rings", 6)]):
+        assert controls(sheet=sheet) == NOTHING
+
+
+def test_a_watercolor_sheet_keeps_its_wash(controls):
+    assert " | 0 -1 smooth" in controls(sheet=[("Metal", "Bell", 6), ("Watercolor", "Wash", 40)])
+
+
 def test_shaders_that_want_smooth_normals(controls):
     # Phong, Cel and the three highlights; the ordinary surface and the wash keep the faces' own normals.
     for shader, smooth in enumerate((0, 1, 1, 0, 1, 1, 1)):
-        assert controls({"Rings": shader}).endswith(f"smooth{smooth}")
+        assert controls({**PLAIN, "Rings": shader}).endswith(f"smooth{smooth}")
 
 
-def test_a_sheet_with_a_row_missing_changes_nothing(controls):
+def test_a_missing_highlights_row_keeps_its_default(controls):
     for row in ROWS:
-        if row["key"] in ("Relief", "Reflections"):   # younger than the rest: a level without it keeps its other rows
-            assert controls({"Rings": 6}, drop=row["key"]) == controls({"Rings": 6}) != controls()
-            continue
-        assert controls({"Rings": 6}, drop=row["key"]) == "00 map0 0 0 0 0 | 1 0.35 0.7 0.7 01 0 0 | -1 -1 smooth0"
+        if row["group"] == "Highlights" and row["key"] != "Reflections":        # the clock's own default for that one is 100
+            assert controls(drop=row["key"]) == controls(), row["key"]
 
 
 def test_rows_say_what_they_need():

@@ -1,42 +1,44 @@
 #pragma once
-// A level's Metal and Highlights settings (docs/howto/shaders.md, "Metal"). Found by group and key, like the Watercolor
-// sheet, so any settings object may carry them. Values are the schema's own integers.
+// A level's Metal and Highlights settings (docs/howto/shaders.md, "Use the runtime lights in your level"). Found by group
+// and key, like the Watercolor sheet, so any settings object may carry them. Values are the schema's own integers.
 #include <gfx/material_shader.h>
 #include <algorithm>
 #include <cstdlib>
+#include <string>
 
 namespace wfmetal {
-// Fills in the controls and the camera's cel and wash strengths. False, and nothing touched, when the object does not
-// carry both sheets in full. Templates only so that a test can stand in for the engine (tests/test_metal_settings.py).
+// Fills in the controls and the camera's cel and wash strengths. False, and nothing touched, when the object has no Metal
+// sheet. That sheet's first rows, up to four and whatever they are called, pick the shaders of groups 0 to 3; a row called
+// Metal picks between a material's pictures. Every row of the Highlights sheet (oas/highlights.inc) may be left out, and
+// then keeps its default. Templates only so that a test can stand in for the engine (tests/test_metal_settings.py).
 template <class Object, class Camera> bool apply(const Object& object, Camera& camera)
 {
-    enum { Map, Rings, Wheels, Base, Dial, Strength, Size, Stretch, Grain, Tint, Steady, Relief, Pool, Bands, Wash, Count };
-    static const struct { const char* group; const char* key; } names[Count] = {
-        {"Metal", "Metal"}, {"Metal", "Rings"}, {"Metal", "Wheels"}, {"Metal", "Base and arms"}, {"Metal", "Dial"},
-        {"Highlights", "Highlight strength"}, {"Highlights", "Highlight size"}, {"Highlights", "Brushed stretch"},
-        {"Highlights", "Grain"}, {"Highlights", "Metal colour"}, {"Highlights", "Steady small parts"},
-        {"Highlights", "Relief"}, {"Highlights", "Reflections"}, {"Highlights", "Cel bands"}, {"Highlights", "Watercolor wash"}};
-    int values[Count] = {};
-    unsigned present = 0;
-    for (const auto& field : object.fields) {
-        if (!field.stored() || (field.group != "Metal" && field.group != "Highlights")) continue;
-        for (int i = 0; i < Count; ++i) {
-            if (field.group != names[i].group || field.key != names[i].key) continue;
-            const auto* value = object.get(field.id);
-            if (!value || field.width != 4 || field.scale != 0) return false;
-            values[i] = *value == "true" ? 1 : std::clamp(std::atoi(value->c_str()), int(field.minimum), int(field.maximum));
-            present |= 1u << i;
-        }
-    }
-    // A level from before the Relief and Reflections rows has neither, and keeps the rest.
-    if ((present | 1u << Relief | 1u << Pool) != (1u << Count) - 1) return false;
-
+    enum { Strength, Size, Stretch, Grain, Tint, Steady, Relief, Pool, Bands, Wash, Count };
+    static const char* const names[Count] = {"Highlight strength", "Highlight size", "Brushed stretch", "Grain", "Metal colour",
+        "Steady small parts", "Relief", "Reflections", "Cel bands", "Watercolor wash"};
+    int values[Count] = {100, 35, 70, 0, 70, 1, 0, 0, 3, 100};
     using Controls = wfshader::MetalControls;
     Controls controls;
+    unsigned groups = 0;
+    bool ownWash = false;
+    for (const auto& field : object.fields) {
+        if (!field.stored()) continue;
+        ownWash |= field.group == "Watercolor";
+        const bool metal = field.group == "Metal";
+        if (!metal && field.group != "Highlights") continue;
+        int which = 0;
+        while (!metal && which < Count && field.key != names[which]) ++which;
+        if (which == Count) continue;
+        const auto* value = object.get(field.id);
+        if (!value || field.width != 4 || field.scale != 0) return false;
+        const int number = *value == "true" ? 1 : std::clamp(std::atoi(value->c_str()), int(field.minimum), int(field.maximum));
+        if (!metal) values[which] = number;
+        else if (field.key == "Metal") controls.map = (unsigned char)std::clamp(number, 0, 2);
+        else if (groups < wfshader::metalGroups) controls.shader[groups++] = (unsigned char)std::clamp(number, 0, int(Controls::Shaders) - 1);
+    }
+    if (!groups) return false;
+
     controls.active = true;
-    controls.map = (unsigned char)std::clamp(values[Map], 0, 2);
-    for (int i = 0; i < int(wfshader::metalGroups); ++i)
-        controls.shader[i] = (unsigned char)std::clamp(values[Rings + i], 0, int(Controls::Shaders) - 1);
     controls.strength = .01f * values[Strength];
     controls.roughness = .01f * std::max(values[Size], 5);
     controls.stretch = .01f * values[Stretch];
@@ -46,9 +48,10 @@ template <class Object, class Camera> bool apply(const Object& object, Camera& c
     controls.relief = .01f * values[Relief];
     controls.pool = .01f * values[Pool];
     wfshader::Metal() = controls;
-    // The camera's own looks run only while a group asks for them, so the shipped clock keeps its programs.
+    // The camera's own looks run only while a group asks for them, so a clock without them keeps its programs. A level with
+    // a Watercolor sheet sets the wash there.
     camera.SetCel(controls.Uses(Controls::Cel) ? values[Bands] : 0, true);
-    camera.SetWatercolor({controls.Uses(Controls::Wash) ? .01f * values[Wash] : 0.f, .70f, .60f, .45f});
+    if (!ownWash) camera.SetWatercolor({controls.Uses(Controls::Wash) ? .01f * values[Wash] : 0.f, .70f, .60f, .45f});
     return true;
 }
 }

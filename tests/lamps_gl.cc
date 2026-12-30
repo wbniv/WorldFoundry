@@ -274,7 +274,7 @@ int main()
         }
     }
     // Relief on metal: a picture that says "tilted" is lit like a surface that is. These corners carry no grain, so theirs is
-    // eye y, and w (wflevels/triple_axis_tourbillon/metal.py, along_grain) is u: red is minus the tilt along v, green minus that along u.
+    // eye y, and w (wftools/wf_blender/relief.py, along_grain) is u: red is minus the tilt along v, green minus that along u.
     {
         wfshader::Metal().strength = 0; wfshader::Metal().relief = 1; wfshader::Metal().steady = false;
         wfshader::Binding m; m.code = wfshader::METL; m.light = 2; m.strength = 1; m.maps = 4; m.gloss = .5f;     // half a page to the right

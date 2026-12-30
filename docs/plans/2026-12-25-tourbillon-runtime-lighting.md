@@ -488,7 +488,7 @@ The mix is the painted Codex pictures with the lamp's own light on top. It held 
 
 1. **Change the defaults** in `tourbillonsettings.oas` and rebuild the schema, the level and the phone settings.
 2. **Take out the pictures that lost:** the code-painted set, the set with no light, and their relief pictures. The **Metal** and **Relief** rows go with them. The texture page should go back from 2048 × 1024 to 1024 × 1024. Phase 7's reader comes first, because today's ignores the whole sheet when the Metal row is missing.
-3. **Keep the painted clock within reach:** Plain on all four groups, As now, and Reflections 0% still give today's picture.
+3. **Keep the painted clock within reach:** Plain on all four groups, As painted, and Reflections 0% still give today's picture.
 4. **Settings people saved win over new defaults.** If cast1 has saved values for these rows, the new defaults do not show there. Check, and say so before changing any.
 5. **Rebuild the WF Clocks pack,** measure the clock three times on cast1, and leave the pack there.
 
@@ -526,6 +526,18 @@ flowchart LR
 **Left with the clock:** the **Lighting** sheet's ready-made scenes, movements and arrow-key steering. They are the clock's own script, placed round its centre. They move to a shared place when a second level wants them.
 
 **Order:** Phase 7's points 1 to 4 first, then Phase 6, then the test level and HOWTO.
+
+### Results of Phases 6 and 7
+
+**The clock opens as the mix, and any level can opt in to every light** (2026‑12‑31). The new default is the measured mix to the pixel, by day, by night and with the camera moving; Plain, As painted and Reflections 0% give the old clock to the pixel.
+
+![The test level: Brushed and GGX under one lamp; with relief; with relief, reflections and a ring's shadow](../howto/shaders/runtime-lights.png)
+
+- **The level shrank by a third,** from 9.8 to 6.6 MB, and its texture page is 1024 × 1024 again.
+- **The test level** is [`tests/runtime_lights`](../../tests/runtime_lights/generate.py): a shield and three beads under one lamp. It borrows the tourbillon's settings type with a schema of its own, so the engine has no code for it.
+- **Phong and Cel need corner normals** (`wf_normal`), even on a flat part. The test level showed it; the HOWTO says so.
+- **“As now” is now “As painted”.**
+- **At Night the clock no longer goes dark.** One lamp stays lit at Night, by the choice made for the new scenes in Phase 3. That was optional then and is the default now.
 
 ## Decisions for you
 
@@ -1158,12 +1170,79 @@ Bloom around the highlights; changing the clock's shapes; bringing the engine's 
 
 ### Steps for Phases 6 and 7
 
-Not run yet.
+Steps 18 to 21 ran on the desktop engine on 2026‑12‑31, steps 22 and 23 on cast1.
 
 18. **Other levels unchanged:** Baseline, Færy Garden and Midnight Painters, before and after: 0 pixels differ.
+    ```
+    $ python3 same_levels_now.py
+    baseline at 4 s: old engine vs new engine: 0 of 921600 pixels differ, max 0; 2221 colours
+    baseline at 10 s: old engine vs new engine: 0 of 921600 pixels differ, max 0; 2201 colours
+    faery_garden at 4 s: old engine vs new engine: 0 of 921600 pixels differ, max 0; 82885 colours
+    faery_garden at 10 s: old engine vs new engine: 0 of 921600 pixels differ, max 0; 82885 colours
+    midnight_painters at 4 s: old engine vs new engine: 0 of 921600 pixels differ, max 0; 492706 colours
+    midnight_painters at 10 s: old engine vs new engine: 0 of 921600 pixels differ, max 0; 492706 colours
+    ```
+
+    **PASS.**
+
 19. **Opting in:** the test level's own group names each change only their group; each light changes the picture; a level with only a shader row and Reflections works; one with none stays ordinary.
+    ```
+    $ tests/runtime_lights/run.sh; pytest tests/test_metal_settings.py tests/test_relief_pictures.py
+    ok   plain against near: shield side 65044, beads side 29927 pixels, by up to 129
+    ok   shield-plain against near: shield side 65044, beads side 0 pixels, by up to 126
+    ok   beads-plain against near: shield side 0, beads side 29927 pixels, by up to 129
+    ok   shield-1 against shield-plain: shield side 0, beads side 0 pixels, by up to 0
+    ok   shield-2 against shield-plain: shield side 65328, beads side 1 pixels, by up to 17
+    ok   shield-3 against shield-plain: shield side 65330, beads side 1 pixels, by up to 70
+    ok   shield-4 against shield-plain: shield side 13120, beads side 0 pixels, by up to 103
+    ok   shield-5 against shield-plain: shield side 50055, beads side 0 pixels, by up to 98
+    ok   beads-1 against beads-plain: shield side 0, beads side 29320 pixels, by up to 15
+    ok   beads-2 against beads-plain: shield side 0, beads side 31025 pixels, by up to 33
+    ok   beads-3 against beads-plain: shield side 0, beads side 33671 pixels, by up to 72
+    ok   beads-4 against beads-plain: shield side 0, beads side 29632 pixels, by up to 130
+    ok   beads-6 against beads-plain: shield side 0, beads side 29927 pixels, by up to 129
+    ok   relief against near: shield side 38324, beads side 0 pixels, by up to 140
+    ok   reflections against near: shield side 65330, beads side 30546 pixels, by up to 68
+    ok   strength against near: shield side 63887, beads side 10006 pixels, by up to 103
+    ok   size against near: shield side 65330, beads side 30961 pixels, by up to 114
+    ok   stretch against near: shield side 45996, beads side 0 pixels, by up to 99
+    ok   grain against near: shield side 63058, beads side 1 pixels, by up to 110
+    ok   colour against near: shield side 50942, beads side 3606 pixels, by up to 51
+    ok   sun against near: shield side 65330, beads side 32085 pixels, by up to 168
+    ok   spot against near: shield side 49734, beads side 31088 pixels, by up to 214
+    ok   strip against near: shield side 62594, beads side 10119 pixels, by up to 130
+    ok   shadow against near: shield side 15087, beads side 129 pixels, by up to 122
+    ok   everything against shadow: shield side 63964, beads side 30545 pixels, by up to 167
+    PASS: all 25
+
+    12 passed in 2.92s
+    ```
+
+    **PASS.** The test level has its own names, Shield and Beads. Levels with few rows or none are checked in the reader itself (`test_a_level_takes_only_the_rows_it_wants`), not in the engine. Phong on the flat shield must change nothing: one face has one normal, and a lamp already lights it per pixel.
+
 20. **The clock's defaults are the mix:** the default picture matches the measured `hybrid` clock, by day and by night. Plain, As now and Reflections 0% match today's clock.
+    ```
+    $ bash build-docker/p67/shots.sh
+    hyb against new day 0 pixels differ, max 0
+    hyb against new night 0 pixels differ, max 0
+    hyb against new auto 0 pixels differ, max 0
+    ship against old day 0 pixels differ, max 0
+    ship against old night 0 pixels differ, max 0
+    ship against old auto 0 pixels differ, max 0
+    ```
+
+    **PASS.** “As now” is called **As painted** since this phase: the old name no longer fits.
+
 21. **Every remaining Metal, Highlights and Lighting row** still changes the picture (`settings_pc.py`).
+    ```
+    $ python3 settings_pc.py metal; python3 settings_pc.py lighting
+    PASS: all 33 change the picture
+    lamp on the left: left corner 51.0, lamp on the left: right corner 39.4, lamp on the right: left corner 44.1, lamp on the right: right corner 46.9
+    PASS: all 42 change the picture
+    ```
+
+    **PASS.**
+
 22. **cast1, from the full Clocks pack:** three launches of the clock, mean and slowest 20 seconds, 30 fps or close to it.
 23. **After installing:** the installed hash matches the new pack, and all other saved settings are as before.
 

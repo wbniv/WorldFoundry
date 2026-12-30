@@ -45,15 +45,15 @@ def _lighting():
 
 
 def test_lighting_and_form_rows_and_their_defaults():
-    # docs/plans/2026-12-25-tourbillon-runtime-lighting.md, Phase 3: at these the clock is the one that shipped before them.
+    # docs/plans/2026-12-25-tourbillon-runtime-lighting.md, Phases 3 and 6: one lamp, over the painted pictures.
     rows=[s for s in _level('settings-capabilities.json')['objects'][0]['settings'] if s.get('group') in ('Lighting','Form')]
     assert {s['key']:(s['value'],s.get('minimum'),s.get('maximum')) for s in rows if s['type']=='integer'}=={
         'Turn':('0','-180','180'),'Raise':('0','-90','90'),'Brightness':('100','0','200'),'Warmth':('0','-100','100'),
         'Room light':('100','0','100'),'Lamp distance':('100','0','100'),'Spread':('100','10','100'),'Form depth':('50','0','100'),'Form opacity':('70','0','100')}
     choices={s['key']:[o['label'] for o in s['options']] for s in rows if s['type']=='choice'}
-    assert choices=={'Lighting':['As now',*_lighting().SCENES],'Movement':['Still','Slow circle','Swing','Minute hand','Follow the day'],
+    assert choices=={'Lighting':['As painted',*_lighting().SCENES],'Movement':['Still','Slow circle','Swing','Minute hand','Follow the day'],
                      'Lamp shape':['Point','Strip']}
-    assert all(s['value']=='0' for s in rows if s['type']=='choice')
+    assert {s['key']:s['value'] for s in rows if s['type']=='choice'}=={'Lighting':'1','Movement':'0','Lamp shape':'0'}
     assert [s['key'] for s in rows if s['group']=='Lighting']==list(_lighting().ROWS)
     # Help wraps at 84 letters and only two lines fit; a longer one runs into the buttons' line.
     assert all(len(s['help'])<=88 for s in rows)

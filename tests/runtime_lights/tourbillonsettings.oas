@@ -1,0 +1,12 @@
+@* The settings of the runtime lights' test level: two groups of parts under its own names, then the shared rows
+@* (docs/howto/shaders.md, "Use the runtime lights in your level"). It borrows an existing settings type, so the engine
+@* knows nothing about it; a real level brings its own type.
+TYPEHEADER(Runtime lights test,TourbillonSettings)
+	@include settings.inc
+	PROPERTY_SHEET_HEADER(Metal,1)
+	TYPEENTRYINT32(Shield,,0,6,6,"Plain|Phong|Cel|Watercolor|Blinn-Phong|GGX|Brushed",SHOW_AS_DROPMENU|SHOW_AS_LIVE,"How the shield answers the light")
+	TYPEENTRYINT32(Beads,,0,6,5,"Plain|Phong|Cel|Watercolor|Blinn-Phong|GGX|Brushed",SHOW_AS_DROPMENU|SHOW_AS_LIVE,"How the beads answer the light")
+	PROPERTY_SHEET_FOOTER
+	@include highlights.inc
+	@include global_settings.inc
+TYPEFOOTER

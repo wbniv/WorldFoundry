@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-30](https://github.com/wbniv/WorldFoundry/commit/86a0dd352) | Tourbillon plan: the mix ships on this clock; runtime lights open to any level |
 | [2026-12-30](https://github.com/wbniv/WorldFoundry/commit/a5c3042dc) | Tourbillon: reflections of the lamps in the metal, off by default, 30 fps on cast1 |
 | [2026-12-30](https://github.com/wbniv/WorldFoundry/commit/638740700) | Tourbillon: relief on the metal, off by default, 30 fps on cast1 |
 | [2026-12-30](https://github.com/wbniv/WorldFoundry/commit/b56dd8f0e) | Lamp costs on cast1, headroom under the engine limits, 10,000 actors |
@@ -20,6 +21,11 @@
 | [2026-12-25](https://github.com/wbniv/WorldFoundry/commit/c0b573b86) | Plan the tourbillon runtime lighting study |
 
 <!--history-meta v1
+86a0dd352	author	Will Norris
+86a0dd352	added	69
+86a0dd352	deleted	6
+86a0dd352	files	1
+86a0dd352	body	Will picked the painted pictures with live highlights and reflections. Phase 6\nmakes that the clock's default; Phase 7 lets any level opt in to every light.\nAlso logs Wind Orchard's narrow night sky.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPvBDrRFhhj8ZVgcfm
 a5c3042dc	author	Will Norris
 a5c3042dc	added	60
 a5c3042dc	deleted	3

@@ -8,7 +8,7 @@ SHADERS = {'STND': 'Standard', 'IMPA': 'Impasto', 'SKYI': 'Painted sky',
 RELIEF = 'RLF '
 CONTROLS = {'STRN': ('Strength', .60), 'GLOS': ('Gloss', .30), 'RGHN': ('Roughness', .80)}
 # METL, in wire order: up to two other pictures for the same tile, its relief (red and green are the slopes along and
-# across the brushing, blue the shine; wflevels/triple_axis_tourbillon/metal.py), the share of the level's highlight strength this
+# across the brushing, blue the shine; relief.py), the share of the level's highlight strength this
 # material takes, and which group of parts it belongs to (the level's settings pick a shader for each group). Which way
 # the metal is brushed is a corner attribute of the mesh, wf_grain. A METL slot is an ordinary surface until a level's Metal sheet says otherwise.
 METAL_MAPS = ('ALT1', 'ALT2')

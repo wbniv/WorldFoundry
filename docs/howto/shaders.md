@@ -411,7 +411,7 @@ cargo test --offline --manifest-path wftools/textile-rs/Cargo.toml pack_lightmap
 
 ## Metal
 
-`METL` adds the highlight an ordinary material lacks. The [Triple-axis Tourbillon](../../wflevels/triple_axis_tourbillon/README.md) uses it, and the [lighting study](../plans/2026-12-25-tourbillon-runtime-lighting.md) says why.
+`METL` adds the highlight an ordinary material lacks. The [Triple-axis Tourbillon](../../wflevels/triple_axis_tourbillon/README.md) uses it, [your level can too](#use-the-runtime-lights-in-your-level), and the [lighting study](../plans/2026-12-25-tourbillon-runtime-lighting.md) says why.
 
 | Model | What it looks like | Use it for |
 |---|---|---|
@@ -433,7 +433,7 @@ cargo test --offline --manifest-path wftools/textile-rs/Cargo.toml pack_lightmap
 - **Which way the metal is brushed belongs to the mesh, not the material.** Give each corner a direction in a `wf_grain` corner attribute (a vector in the part's own space). The exporter folds it into `UV2`, where a lightmap's coordinates would go, so a mesh has one or the other. Corners without a direction shine round.
 - **On a ring, make the grain follow the circle,** not each facet's long side: that turns at every facet, and the wedge shows the steps.
 - **The other pictures are drawn by moving the texture coordinates.** `ALTX` in `textile.flags` keeps them right of that column, so the ordinary pictures keep their places and the default look does not change by a pixel.
-- **A relief picture holds slopes measured from the grain,** not from the picture: red along it, green across it (128 is flat, 120 is a slope of 1), blue how shiny the spot is (248 is full). [`along_grain`](../../wflevels/triple_axis_tourbillon/metal.py) turns an ordinary relief picture into one. The shader already has the grain's direction, so relief costs one more texture read and no extra vectors.
+- **A relief picture holds slopes measured from the grain,** not from the picture: red along it, green across it (128 is flat, 120 is a slope of 1), blue how shiny the spot is (248 is full). [`along_grain`](../../wftools/wf_blender/relief.py) turns an ordinary relief picture into one. The shader already has the grain's direction, so relief costs one more texture read and no extra vectors.
 - **Textile keeps reliefs away from colours.** With `ALTX` set they go in free space below the ordinary pictures, each with a border and a blank ring. Side by side, slopes blended into the metal as stray pink pixels.
 - **Relief needs a highlight shader** (Blinn-Phong, GGX or Brushed) on that group. It fades out as its texels shrink below a pixel, so it does not sparkle.
 - **Give round parts smooth normals** (`wf_normal`). The ordinary look still uses each face's own; the highlights, Phong and Cel use the smooth ones.
@@ -442,16 +442,45 @@ cargo test --offline --manifest-path wftools/textile-rs/Cargo.toml pack_lightmap
 
 The level's *Reflections* setting mirrors each lamp as a wide soft pool in the metal's own colour, whatever the highlight's size. It needs no picture and nothing in the material. Relief and reflections both shade a pixel at a price, so metal that uses either is drawn for depth first and only the front is lit.
 
-### Where the settings go
+### Use the runtime lights in your level
 
-A level whose settings object has the **Metal** and **Highlights** sheets ([the clock's schema](../../wfsource/source/oas/tourbillonsettings.oas)) drives every `METL` material in it. [`metal_settings.hp`](../../wfsource/source/game/metal_settings.hp) reads the rows by name when the level loads and on each edit. No director script is involved. Without those sheets a `METL` material is an ordinary one.
+Nothing in the engine knows your level. The [test level](../../tests/runtime_lights/generate.py) does all of this in one short file, and `tests/runtime_lights/run.sh` checks that every light and every row changes its picture.
 
-With every row at its default the material resolves to `STND` before it is drawn, so it uses the same program as any other ordinary material. The metal programs are linked the first time a highlight or another picture is chosen.
+![A shield and three beads: Brushed and GGX under one lamp; with relief; with relief, reflections and a ring's shadow](shaders/runtime-lights.png)
+
+1. **Give your settings type the rows.** One to four shader rows on a **Metal** sheet, in the order of your groups 0 to 3 and under your own names, then the shared rows:
+
+   ```
+   PROPERTY_SHEET_HEADER(Metal,1)
+   TYPEENTRYINT32(Shield,,0,6,6,"Plain|Phong|Cel|Watercolor|Blinn-Phong|GGX|Brushed",SHOW_AS_DROPMENU|SHOW_AS_LIVE,"How the shield answers the light")
+   TYPEENTRYINT32(Beads,,0,6,5,"Plain|Phong|Cel|Watercolor|Blinn-Phong|GGX|Brushed",SHOW_AS_DROPMENU|SHOW_AS_LIVE,"How the beads answer the light")
+   PROPERTY_SHEET_FOOTER
+   @include highlights.inc
+   ```
+
+   [`highlights.inc`](../../wfsource/source/oas/highlights.inc) brings strength, size, stretch, grain, colour, steadiness, relief, reflections, cel bands and wash. Before it, `@define NO_RELIEF 1` leaves the Relief row out and `@define DEFAULT_REFLECTIONS 100` starts with reflections on.
+2. **Make the parts `METL`,** each with its group (`wf_shader`, `wf_GRUP`, `wf_SHIN`).
+3. **Give the mesh its corner directions:** `wf_grain` for Brushed, `wf_normal` for Phong, Cel and round parts. Without `wf_normal` those two draw as Plain. In Blender, add all the attributes first and then look each one up: adding one moves the others.
+4. **For relief,** make a picture from heights with [`relief.py`](../../wftools/wf_blender/relief.py) (`slopes`, then `along_grain`), name it in `wf_relief`, and set `ALTX` in `textile.flags`.
+5. **Light it with a [Lamp in a place](lighting.md#lamps-in-a-place)** or an aimed Directional light. Spot, strip and shadows are fields on the Lamp and need no settings.
+
+**What you leave out costs nothing.** Any Highlights row may be missing and then keeps its default; relief and reflections default to none. [`metal_settings.hp`](../../wfsource/source/game/metal_settings.hp) reads the rows when the level loads and on each edit, with no script. Without a Metal sheet a `METL` material is an ordinary one, and so is a group set to Plain: it resolves to `STND` and uses the same program. A row called **Metal** on that sheet is not a group: it picks between a material's `ALT1` and `ALT2` pictures. A level with a [Watercolor](#camera-styles-and-watercolor) sheet sets the wash there.
+
+**What it costs on a Chromecast HD** (the tourbillon, over one camera lap; the floor is 30 fps):
+
+| | Mean fps | Slowest 20 s |
+|---|---|---|
+| Painted pictures alone | 41.1 | 35.5 |
+| Brushed, one lamp, reflections | 30.0 | 29.95 |
+| The same with relief | 29.8 to 30.0 | 29.55 |
+| Relief with ring shadows | 28.2 | about 25: too slow |
+
+Three lamps held 30 without reflections; with them they are not measured.
 
 ### Before you judge a highlight
 
 - **Leave room for it.** Highlights are added in display space. Where the ambient light and the sun already bring a surface to white, nothing more can show.
-- **Aim the sun.** A light with no rotation shines level along +X and rarely reaches a camera in front. The clock's [Lighting sheet](lighting.md#lamps-under-the-viewers-control) does both: choose anything but As now.
+- **Aim the sun.** A light with no rotation shines level along +X and rarely reaches a camera in front. The clock's [Lighting sheet](lighting.md#lamps-under-the-viewers-control) does both: choose anything but As painted.
 - **Small parts:** *Steady small parts* widens a highlight as texels crowd under a pixel, which stops it flickering.
 
 A [Lamp in a place](lighting.md#lamps-in-a-place) moves its highlight across the metal, and a strip draws it out into a long streak.

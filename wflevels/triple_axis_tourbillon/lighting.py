@@ -11,7 +11,7 @@ import joints
 
 WARM, WHITE, COOL, FIRE = (1., .82, .58), (1., .95, .88), (.55, .70, 1.), (1., .60, .25)
 LAMPS = ('Sun', 'Lamp2', 'Lamp3')
-# Scene 0, As now, is written out in words(): its lamp and room follow the time of day as they always have. The others:
+# Scene 0, As painted, is written out in words(): its lamp and room follow the time of day as they always have. The others:
 # room light, then for each lamp its bearing, height, colour and power. The rows can double a power, but the engine's
 # lights stop at 1, so a main lamp well under 1 leaves Brightness somewhere to go.
 SCENES = {
@@ -39,7 +39,7 @@ ROWS = ('Lighting', 'Turn', 'Raise', 'Brightness', 'Warmth', 'Room light', 'Move
         'Lamp distance', 'Spread', 'Lamp shape', 'Ring shadows')
 # Scratch mailboxes. Turn and Raise with their fractions; seconds left of the dial; the first
 # lamp's place for the dial (x right, y away, z up); this frame's movement, power, tint and room light; the last
-# frame's scene, so the two spare lamps cost nothing while As now leaves them dark; then five a lamp.
+# frame's scene, so the two spare lamps cost nothing while As painted leaves them dark; then five a lamp.
 CELLS = {name: 4030 + n for n, name in enumerate(('turn', 'raise', 'dial', 'x', 'y', 'z', 'motion', 'power', 'tr', 'tg', 'tb', 'room', 'spare'))}
 LAMP_CELLS = 4045         # bearing, height, red, green, blue
 
@@ -82,7 +82,7 @@ def words(idx, owner, fields):
         base = LAMP_CELLS + 5 * n
         return [f'  {value} {put(base + i)}' for i, value in enumerate((bearing, height, *colour))]
     dark = [lamp(n, 0, 0, 0, 0, 0) for n in range(3)]
-    lines += [': tl-as-now', *lamp(0, -90, 0, 'tb-vday .90 * .10 + tb-vwarm .22 * +', 'tb-vday .76 * .14 + tb-vwarm .06 * +',
+    lines += [': tl-as-painted', *lamp(0, -90, 0, 'tb-vday .90 * .10 + tb-vwarm .22 * +', 'tb-vday .76 * .14 + tb-vwarm .06 * +',
                                    'tb-vday .50 * .25 + tb-vwarm .10 * -'), *dark[1], *dark[2], f'  1 {put("room")} ;']
     for n, (name, (room, lamps)) in enumerate(SCENES.items(), 1):
         lines.append(f': tl-scene{n}')
@@ -95,7 +95,7 @@ def words(idx, owner, fields):
         lines.append(f'  {room} {put("room")} ;')
     lines += [
         ': tl-set tl-scene ' + ' '.join(f'dup {n} = if drop tl-scene{n} else' for n in range(1, len(SCENES) + 1))
-        + ' drop tl-as-now' + ' then' * len(SCENES) + ' ;',
+        + ' drop tl-as-painted' + ' then' * len(SCENES) + ' ;',
         # Warmth: up to a third off the blue one way and more red the other, never more than the lamp can give.
         ': tl-tint tl-warm 100 /',
         f' dup .22 * 1 + {put("tr")} dup 0 < if dup negate else dup then .02 * 1 swap - {put("tg")} -.38 * 1 + 1.25 min {put("tb")} ;',
