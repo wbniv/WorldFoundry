@@ -124,13 +124,19 @@ def post(m, x=0, y=0, z=0):
 
 # Beyond the last posts, layered ridges cover the far edge of the field.
 sky = Mesh('night')
-sky.quad_y(-49, -15, 49, 39, 34, 'night')
+# The camera turns with its glide: at 16:9 it sees out to |x| = 91 at this depth (tests/test_wind_orchard_night.py).
+sky.quad_y(-104, -15, 104, 39, 34, 'night')
 stars = random.Random(312)
 for _ in range(225):
     x, z = stars.uniform(-48,48), stars.uniform(0,29)
     sky.disc_y(x,z,stars.uniform(.03,.09),33,'star',5)
 sky.disc_y(12,8,2.1,31,'moon',48)
 sky.disc_y(12.8,8.55,1.95,30.9,'night',48)
+# Stars for the sides the glide turns to, from their own generator: `stars` goes on to place the buttercups.
+outer = random.Random(313)
+for _ in range(200):
+    x, z = outer.choice((-1,1))*outer.uniform(48,92), outer.uniform(0,29)
+    sky.disc_y(x,z,outer.uniform(.03,.09),33,'star',5)
 actor('Moonlight','platform',sky,fields={'Visibility Mailbox':850})
 day = Mesh('day')
 day.disc_y(12,8,2.1,31,'sun',64)
@@ -251,7 +257,9 @@ for first in range(0,len(phases),32):
         sector,wave = phases[n]
         lines.append(f' {idx["Wheel"+str(n)]} {sector:.5f} {wave:.5f} wo-turn')
     lines.append(';')
-lines += [': wo-tick wo-lights wo-dark dup 850 write-mailbox 0 = 851 write-mailbox',
+# Local's night by the clock is lit like Time of day: Night, as its sky already shows.
+lines.append(': wo-shade wo-tod 0 = wo-dark & if wo-look-4 else wo-lights then ;')
+lines += [': wo-tick wo-shade wo-dark dup 850 write-mailbox 0 = 851 write-mailbox',
           f' wo-hour {idx["Hour"]} wo-roll wo-minute {idx["Minute"]} wo-roll wo-sec {idx["Second"]} wo-roll',
           ' wo-wind if wo-sec 9 * else 0 then 840 write-mailbox',
           ' wo-sec 3 * wo-minute + 841 write-mailbox',

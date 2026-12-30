@@ -47,7 +47,6 @@
   - [ ] Archive the three APKs and update links before retiring local copies.
   - [ ] Recheck Git status and documentation links. Account for any remaining untracked files.
 
-- [T2] **Wind Orchard at night: the night sky is too narrow, and the ground stays day-bright.** With the moving camera at 22:10 a strip of day-blue sky shows at the right edge; the same in the level from 2026-12-20. Widen the night sky in `wflevels/wind_orchard/generate.py`, and check whether the clock's own night should darken the ground as **Time of day: Night** does.
 - [ ] **Explore smoother circles and curves with fewer polygons.** Keep the [baseline Utah teapot ladder](docs/plans/2026-10-31-baseline-utah-teapots.md) as the reference. Add one row per shader with the same eight input face counts aligned by column.
   - [x] **[Build the grounded Baseline comparison](docs/plans/2026-12-22-phong.html#phase1).** Flat, Phong and Cel each have eight pots on the ground. The shaded rows use analytic normals from the same 32 Bézier patches.
   - [x] **[Measure grounded teapots on Cast1](docs/plans/2026-12-22-phong.html#cast1).** Static meshes held 29.96–29.97 FPS. Streaming measured 28.82 → 28.54 → 28.80 → 28.73 → 28.87 FPS for Flat → Phong → Flat → Cel → Flat. Streaming raised main-thread CPU time by 5.42% for Phong and 5.10% for Cel relative to adjacent Flat controls.
@@ -381,6 +380,7 @@
 
 ## Done
 
+- ✅ 2026-12-31 — [wind-orchard] Night sky widened to fill the gliding 16:9 view; night by the clock now darkens the field too.
 - ✅ 2026-12-30 — [wind-orchard] Rebuilt the level and phone settings asset on current IDs (Camera motion 132); renders unchanged.
 - ✅ 2026-12-30 — [engine-lighting] One lamp's ring shadows hold 30 fps on cast1 at 900 rows; the strip stays off. See [plan](docs/plans/2026-12-25-engine-lighting.md).
 - ✅ 2026-12-30 — [engine-limits] Engine limits stop loudly in every build; five levels run on cast1. See [plan](docs/plans/2026-12-30-loud-engine-limits.md).
