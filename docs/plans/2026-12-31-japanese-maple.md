@@ -1,0 +1,60 @@
+# Japanese maple on a measuring grid
+
+**Goal** · Watch one *Acer palmatum* grow from a sapling into a spreading tree in World Foundry. Pause at any point and use the grid to judge how much the trunk, crown and individual shoots have grown.
+
+[Leaf development study](../investigations/2026-12-31-japanese-maple-growth.md) · [Illustrated A3 guide](../reference/japanese-maple-poster/japanese-maple-a3.pdf) · [Planted Tank](2026-10-03-aquatic-plant-clumps-and-poster.md)
+
+## The first view
+
+A bare grid reaches across the floor. At its origin a slender stem already carries a few leaves. Start with the player, both rulers and the future crown in frame. Walk closer to examine the shoots. A plain backdrop leaves clear gaps between branches. A movable Baseline player stands to one side for scale. A floor ruler shows spread and an upright ruler shows height. Both start visible. Keep the FPS counter available.
+
+| Time at normal speed | What to look for |
+|---|---|
+| Entry | The first shoot meets the grid at the origin. |
+| 10 seconds | A curved leader extends and the first fork separates. |
+| 30 seconds | Lateral shoots spread away from the trunk. Leaf pairs open at different times. |
+| 60 seconds | The crown has distinct layers. You can still see through it. |
+| 120 seconds | A mature tree holds its shape. A light breeze moves the tips. |
+
+These are playback targets for the first build. One grid unit represents a metre **in this level**. Aim for a garden tree about four units high. Check its silhouette from the side as well as the front.
+
+## What to borrow
+
+Use [Baseline’s grid](../../wflevels/baseline/README.md) and [coordinate system](../../wflevels/baseline/docs/coordinates-and-scale.md) in a new standalone level called `japanese_maple`. Keep the floor at Z = 0, one unit between minor lines and ten between major lines. Leave Baseline and its diagnostics intact. Keep the player, walk controls and floor ruler. Add a vertical scale with matching ticks, clear of the crown. Omit loose coordinate labels, test models and obstacle fixtures. Do not add soil, pots, sky art or scenery.
+
+Use [Planted Tank’s controls](../../wfsource/source/oas/plantedtanksettings.oas) for growth and replay. Its native generator knows aquatic shoots and water types. The maple can use the existing Blender exporter, shape keys, [mesh deformation](../level-building.md) and a zForth director. The only new native type is an ordinary level settings holder.
+
+## Controls
+
+| Setting | First build | Behaviour |
+|---|---|---|
+| Growth speed | 1× | Paused, ¼×, ½×, 1×, 2×, 4× and 8×. Changing rate preserves age. |
+| Initial age | 0 seconds | Set the starting point through 120 seconds for repeatable checks. |
+| Seed | Fixed for the first review | Replay a variation. A new seed restarts growth. Show which traits change. |
+| Random seed on entry | Off for review | Opt into a different variation on entry like Planted Tank. |
+| Grid, player, rulers, wood, leaves | On | Switch each layer independently without disturbing the clock. |
+| Sway | On | Keep the base anchored. Pause freezes motion too. |
+| Leaf colour | Summer | Preview spring, summer and autumn on the same tree. Winter exposes the woody silhouette. |
+| Camera | Full tree | Switch to player follow for walking and an orbit for comparisons. |
+| Display and About | Standard | FPS, mipmapping and the level card. |
+
+Use the standard settings form. Hold Space on desktop. Let the director read the exported field indices by name. A camera or visibility change must leave age and seed alone.
+
+## How to grow it
+
+1. **Build the skeleton.** Start with an asymmetric trunk and a small number of low forks. Sweep tapered rings along curved branches. Each child starts on its parent. Distribute terminal twigs in flattened groups with open space between them. See the [crown algorithm notes](../reference/japanese-maple-poster/README.md).
+2. **Give each shoot a birth time.** Evaluate the position of a child from its parent at the same age. At every sampled pose, collapse unopened shoots onto their attachment and grow the distal portion last. Blend between adjacent poses using the existing morph path. Keep wood and foliage synchronized, including during wind.
+3. **Keep the same lobes.** Put opposing pairs on young shoots. The [leaf study](../investigations/2026-12-31-japanese-maple-growth.md) follows a seven-lobed example through flat widths of 7, 21, 42 and 70 mm. Open the blade around its veins and extend the stalk from its fixed node. Use a spread of final widths within 50–100 mm. New leaves drive later canopy growth once older ones reach full size.
+4. **Bound the work.** Generate a finite set of mesh groups offline. Reuse the same topology and blend weights during playback. Split groups before exporter or renderer limits. Start with a small set of repeatable variations. Reserve arbitrary new branch topology, full seasonal shedding and airborne leaves for later work.
+
+## Delivery checks
+
+- [ ] Register the maple settings holder at the end of the object registry. Verify the generated schema, defaults and header tests.
+- [ ] Generate the standalone Blender scene, pack the level locally and run it in the desktop engine. Check the empty grid by hiding wood, foliage, player and rulers. Check both rulers against the grid. Walk, release, turn and reset the player.
+- [ ] Compare entry, early, middle and mature views with the same seed. Verify a stable base, continuous forks, visible leaf expansion and a clear frame around the crown.
+- [ ] Exercise pause, resume, seed changes, first and last ages, live layer toggles, seasonal preview and camera changes. Save desktop evidence with the settings used.
+- [ ] Before making performance claims, show FPS over the same moving orbit. Record seed, settings and windows. Compare full runs and the slowest repeatable stretch with each feature switched independently.
+
+### If the first build falls short
+
+Inspect the shape interpolation before changing any renderer. Increase the number of shoot groups or spend a pose on the interval with the most visible sliding. If arbitrary trees at runtime become necessary, first document the measured limits of the baked poses and discuss any proposed engine change separately.
