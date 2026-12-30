@@ -577,7 +577,7 @@ def _packed_texture_writes(objects, directory: str):
                 key = 'wf_lightmap' if mat.get('wf_shader') == 'LMAP' else 'wf_relief'
                 companion_files.add(str(mat.get(key, '')))
             if mat is not None and mat.get('wf_shader') == 'METL':
-                companion_files.update(str(mat[key]) for key in ('wf_ALT1', 'wf_ALT2') if mat.get(key))
+                companion_files.update(str(mat[key]) for key in ('wf_ALT1', 'wf_ALT2', 'wf_relief') if mat.get(key))
             if mat is not None and mat.get('wf_texture_palette', False):
                 companion_files.add(str(mat.get('wf_palette_texture', '')))
     if companion_files:

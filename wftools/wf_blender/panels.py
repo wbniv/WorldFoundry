@@ -399,7 +399,7 @@ class WF_PT_material_shader(bpy.types.Panel):
                 self.layout.prop(mat, 'wf_' + code, slider=True)
             self.layout.label(text="Preview in World Foundry")
         if mat.get('wf_shader') == 'METL':
-            for code in ('SHIN', 'GRUP', *shaders.METAL_MAPS):
+            for code in ('SHIN', 'GRUP', *shaders.METAL_MAPS, 'relief'):
                 self.layout.prop(mat, 'wf_' + code)
             self.layout.label(text="An ordinary surface until the level's Metal settings pick a shader")
 

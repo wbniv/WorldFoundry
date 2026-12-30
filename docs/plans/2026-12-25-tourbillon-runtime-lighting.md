@@ -102,7 +102,7 @@ New live rows in the clock's Level Settings. The clock's own look defaults to wh
 | **Movement** | Still, Slow circle, Swing, Minute hand, Follow the day | Still |
 | **Form depth** | 0 to 100% | 50% |
 | **Form opacity** | 0 to 100% | 70% |
-| Relief | 0 to 100% | 0% |
+| **Relief** | 0 to 100% | 0% |
 | Reflections | 0 to 100% | 0% |
 
 After Phase 6 only the rows worth keeping stay.
@@ -237,9 +237,9 @@ flowchart TD
 
 Will, 2026‑12‑25: "i am more than open to extending engine's lighting capabilities". The [survey](../investigations/2026-12-25-lighting-capabilities-survey.md) of six other engines is done, and the [engine lighting plan](2026-12-25-engine-lighting.md) takes its first three gaps as the second half of this phase:
 
-Built and checked on the desktop 2026‑12‑26, all four rows off by default ([results and pictures](2026-12-25-engine-lighting.md#results-of-steps-1-to-3-on-the-desktop)). On cast1 near lamps and beams hold 30 fps; ring shadows and the strip do not ([numbers](2026-12-25-engine-lighting.md#what-each-costs-on-cast1)). The sketch that came first:
+Built and checked on the desktop 2026‑12‑26, all four rows off by default ([results and pictures](2026-12-25-engine-lighting.md#results-of-steps-1-to-3-on-the-desktop)). On cast1 near lamps and beams hold 30 fps; ring shadows and the strip do not ([numbers](2026-12-25-engine-lighting.md#what-each-costs-on-cast1)). The sketch that came first:
 
-Built and checked on the desktop 2026‑12‑26, all four rows off by default ([results and pictures](2026-12-25-engine-lighting.md#results-of-steps-1-to-3-on-the-desktop)). On cast1 near lamps and beams hold 30 fps; ring shadows and the strip do not ([numbers](2026-12-25-engine-lighting.md#what-each-costs-on-cast1)). The sketch that came first:
+Built and checked on the desktop 2026‑12‑26, all four rows off by default ([results and pictures](2026-12-25-engine-lighting.md#results-of-steps-1-to-3-on-the-desktop)). On cast1 near lamps and beams hold 30 fps; ring shadows and the strip do not ([numbers](2026-12-25-engine-lighting.md#what-each-costs-on-cast1)). The sketch that came first:
 
 [![A sun, a close lamp, a spot, a strip, and ring shadows](2026-12-25-engine-lighting/lamps.png)](2026-12-25-tourbillon-runtime-lighting/light.html?idea=new)
 
@@ -324,7 +324,7 @@ Three launches of each, taking turns, the installed pack checked by hash each ti
 | Runtime light, a different shader on each group, Cel and Watercolor among them | 17.5 | 20 | 18 | **15** | **15** | 18 | 20 | 12.34 |
 
 - **All three highlights hold the 30 fps floor,** in the close‑up too, and a second lamp does not break it. Outside the close‑up the clock drops from about 50 fps to 30.
-- **How much room is left is not known.** The TV shows each frame for whole screen refreshes, so 30.0 can mean "just fits" or "fits easily". Relief in Phase 4 has to be measured afresh.
+- **How much room is left is not known.** The TV shows each frame for whole screen refreshes, so 30.0 can mean "just fits" or "fits easily". Relief was measured afresh in Phase 4.
 - **Cel and Watercolor miss the floor.** They are the engine's existing painting styles, not part of the new shader. From the code, using one on any part puts its extra work into every other shader too, the sky's included, which would explain the last row; I did not measure that by itself. They stay in the form for comparison.
 - **Memory:** the clock's level file grows from 6.4 to 9.7 MB, because it now carries all three sets of pictures. Dropping the losers in Phase 6 gives that back.
 
@@ -435,6 +435,28 @@ Every launch is one camera lap of 60 seconds, with the installed pack checked b
 ### To repeat it
 
 The scripts are in [`phase3-checks`](2026-12-25-tourbillon-runtime-lighting/phase3-checks/pictures.py): `s2.py` for step 2, `s9.py` and `steer.py` for step 9, `cast-variants.sh` for the builds of step 10, `pictures.py` then `sheets.py` for the pictures above. Phase 2's engine and level go in `build-docker/before2/`.
+
+## Results of Phase 4
+
+**Relief works, is off by default, and holds 30 fps on cast1.** The bare metal gets its rims, slots, screw heads and cut jewels back, and they are lit from wherever the lamp is.
+
+![The clock and one jewel: painted as it ships, Brushed without relief, Brushed with relief](2026-12-25-tourbillon-runtime-lighting/phase4-relief.png)
+
+- **One new row, Relief,** 0 to 100% on the Highlights page. It needs Blinn-Phong, GGX or Brushed on the group.
+- **As a still, the painted set is still brighter and richer.** Which one wins on the TV is Phase 6.
+- **It does not sparkle:** 28 and 31 lone flashes a frame, against 153 and 564 for the painted set (step 13).
+- **Relief with ring shadows is too slow:** 25 fps in the worst 20 seconds. Use one or the other on a Chromecast HD.
+
+How it is built:
+
+- **The slopes are stored along and across the grain,** which every corner already carries, so the shader needs one more texture read and no tangent.
+- **Hidden metal is not lit.** The first version dipped to 28 fps with the rings filling the screen. Relief now uses the depth pass that ring shadows brought, and does its sums after the holes are cut.
+- **The relief pictures lie apart on the page.** Beside the colours they bled into the metal as pink pixels. Textile now puts them in free space below, each with a border and a blank ring.
+- **A level from before this row keeps its other metal settings.** The engine first ignored them all.
+
+The scripts behind steps 12 and 13 are in [`phase4-checks`](2026-12-25-tourbillon-runtime-lighting/phase4-checks/sparkle.py); they expect the level from before in `build-docker/x/ship.iff` and the new one in `build-docker/x/new.iff`.
+
+**Not verified:** relief on Apple Metal, which has no metal shader yet; on the web; sparkle on the TV itself, where the recorder is too slow.
 
 ## Decisions for you
 
@@ -957,7 +979,7 @@ Bloom around the highlights; changing the clock's shapes; bringing the engine's 
 
     **Frame rates: PASS.** Every combination holds 30 fps in the close‑up on the final engine; Showcase at depth 0%, opacity 70% dips to 29 between 20 and 30 seconds. The `d50` rows and `o70` rows marked `_new` ran before one last change, which touches only depth 0%, opacity 100%; `lamp3_d50_o70_fin` is one launch after it, and agrees.
 
-    **Baseline on cast1: PASS on 2026‑12‑30** (J‑af30d648d9d5, pack `b5293fe9`). The form opens over the loading level and stays up at 30.0 fps for the whole minute. The level is paused behind it: update time is 0.0000 ms in the 18 profile windows after the form opened. **Before that it failed and was fixed.** The first two tries never got that far (`--open-form` refused a level whose form starts with a list; the coordinator restarted). The third stayed on the loading screen for good. A form open before a level's first frame paused the level before its camera was set, so nothing was ever drawn. The same would happen to a viewer who holds the menu key while a level that pauses is loading. A form now pauses a level only once it has something to show. On the desktop, before and after, with `tests/test_form_over_a_loading_level.py`:
+    **Baseline on cast1: PASS on 2026‑12‑30** (J‑af30d648d9d5, pack `b5293fe9`). The form opens over the loading level and stays up at 30.0 fps for the whole minute. The level is paused behind it: update time is 0.0000 ms in the 18 profile windows after the form opened. **Before that it failed and was fixed.** The first two tries never got that far (`--open-form` refused a level whose form starts with a list; the coordinator restarted). The third stayed on the loading screen for good. A form open before a level's first frame paused the level before its camera was set, so nothing was ever drawn. The same would happen to a viewer who holds the menu key while a level that pauses is loading. A form now pauses a level only once it has something to show. On the desktop, before and after, with `tests/test_form_over_a_loading_level.py`:
 
     ```
     engine before: AssertionError: the screen stayed blank behind the form
@@ -968,14 +990,71 @@ Bloom around the highlights; changing the clock's shapes; bringing the engine's 
 
     cast1 went offline at about 15:39 on 2026‑12‑26. The computer that runs the coordinator lost its Wi‑Fi access point at 15:38:36, and afterwards neither Cast offered Wireless debugging any more. That the TVs switched it off when they lost the same access point is likely, not proven.
 
+11. Phase 4: the relief block of `tests/lamps_gl.cc`: a picture that says "tilted" is lit like a surface that is, under a sun and a lamp, in both picture orientations, and the same with the depth pass.
+
+    ```
+    $ ctest -V -R lamps_gl        # in the linux-test container, under xvfb-run
+    relief 0.0 0.0, as made, sun             brightest 0.434, largest difference 0.002
+    relief 0.4 0.0, as made, sun             brightest 0.451, largest difference 0.000
+    relief 0.0 -0.6, mirrored, lamp          brightest 0.222, largest difference 0.002
+    relief -0.5 0.3, mirrored, lamp          brightest 0.222, largest difference 0.002
+    (16 cases, none over 0.002)
+    100% tests passed, 0 tests failed out of 3
+    ```
+
+    **PASS.**
+
+12. Phase 4, desktop engine: the default clock before and after, by Day and at Night; the lit metals with Relief at 0; every Metal and Highlights row changes the picture.
+
+    ```
+    $ bash relief-shots.sh; python3 wflevels/triple_axis_tourbillon/settings_pc.py metal
+    def changed 0 max 0
+    night changed 0 max 0
+    brush changed 357 max 1
+    paint changed 370 max 1
+    relief against brushed: 16109 pixels change, by up to 120
+    PASS: all 35 change the picture
+    ```
+
+    **PASS.** The default is identical. Lit metals move by one step of 255 at most. Baseline, Færy Garden and Midnight Painters: 0 of 921600 pixels differ from the engine before, at two moments each.
+
+13. Phase 4, desktop engine: eight frames 1/30 s apart at two moments; count pixels brighter than both the frame before and the frame after by more than 30 of 255.
+
+    ```
+    $ bash sparkle.sh; python3 sparkle.py
+    a paint  153   a off  8   a on 28
+    b paint  564   b off 21   b on 31
+    ```
+
+    **PASS.** Relief flashes far less than the painted set.
+
+14. Phase 4, cast1: three launches with Relief at 100%, Brushed on everything, one lamp; at least 30 fps in all three.
+
+    ```
+    first version (pack 45471cb3)
+    ship     J-842614b0edca mean 41.3 slowest20 30.8
+    plain    J-f34727091aa5 mean 31.0 slowest20 29.95
+    relief   J-e6c696160972 mean 29.3 slowest20 28.0
+    relief   J-37036a6fcac7 mean 28.9 slowest20 28.1
+    reshade  J-1bd705907437 mean 28.5 slowest20 26.2
+    second version (pack 021b9bcd)
+    relief   J-a5a81380f735 mean 30.0 slowest20 29.95
+    relief   J-49d737c117de mean 30.0 slowest20 29.95
+    relief   J-02c2af7ca9bf mean 30.0 slowest20 29.9
+    reshade  J-b1ab1f09cf7f mean 28.2 slowest20 24.6
+    reshade  J-2c9549b93776 mean 28.2 slowest20 24.65
+    ```
+
+    **PASS for relief** on the second version. **Relief with ring shadows misses the floor** (`reshade`, 1600 × 900); both are off by default.
+
 ### Checklist
 
 - [ ] **Tests.** Phases 0 and 1: 56 passed, 1 skipped (step 1); 24 in the dependency tests, 15 in the profile reader’s. Phase 2: 67 passed, 1 skipped (step 1), 2 in the shader compile test, 7 in the texture packer’s, and 34 settings checked in the engine. Phase 3, first half: 75 passed, 1 skipped (step 1), the form and property test files (two failures, explained below), and 68 settings checked in the engine (steps 1 and 8).
 - [ ] **Baseline failures.** `test_audit_level_settings.py::test_rosters_follow_the_manifests` expects 12 tanks and there are 14; it is not from this work. Phase 3: `test_plant_runtime.py::test_seeded_growth_and_controls` fails the same way before this phase. `task test-level-scripts` stops at Monastery Village before this phase too; without it, the other 83 levels give the same result before and after. `test_object_properties.py` has one test that needs an aquarium level this checkout leaves out.
 - [ ] **Generated files.** Phase 1 changes none that ship: the default level is byte for byte the same. Phase 2 rebuilt the clock’s two level files, its settings schema and the phone settings; the default picture is the same (step 2). Phase 3 rebuilt the same files; a second build gives the same bytes.
-- [ ] **Real target.** Phases 0 and 1: nine launches on cast1. Phase 2: 33 launches and 4 recordings of the final shader, 10 launches of the first version. Phase 3: 59 launches on cast1.
+- [ ] **Real target.** Phases 0 and 1: nine launches on cast1. Phase 2: 33 launches and 4 recordings of the final shader, 10 launches of the first version. Phase 3: 59 launches on cast1. Phase 4: 10 launches on cast1.
 - [ ] **Evidence.** Raw output is under steps 1 to 6; the pictures are in the results. Phase 3: steps 1 to 3 and 8 to 10.
-- [ ] **Shared state restored.** After Phases 0 and 1: the full pack is back on cast1, checked by hash, with its clock on Random. After Phase 2 the same: job J‑c3d993a49db2, installed hash 47c5293a…, clock on Random. Phase 3: the full pack is back, J‑4a2680abc92b, installed hash `466f4a05` checked. The clock is on Random and Clocks is the selected screensaver, checked 2026‑12‑30.
+- [ ] **Shared state restored.** After Phases 0 and 1: the full pack is back on cast1, checked by hash, with its clock on Random. After Phase 2 the same: job J‑c3d993a49db2, installed hash 47c5293a…, clock on Random. Phase 3: the full pack is back, J‑4a2680abc92b, installed hash `466f4a05` checked. The clock is on Random and Clocks is the selected screensaver, checked 2026‑12‑30. Phase 4: the full pack `466f4a05` is back (J‑3645e9d477dd) and all 422 settings are as before.
 - [ ] **Docs.** Phase 1: level README, the painted textures and cast1 measuring guides. Phase 2: level README, the shader HOWTO’s Metal section. Phase 3: level README; the lighting, shaders and combine-levels HOWTOs; level building; scripting languages.
 - [ ] **TODO.**
 - [ ] **Commits.** Phase 2: `dc163ae41`, `195195e4b`, `fd41ddca3` on `tourbillon-lighting`. Phase 3: `7f1ce2655`, `55f60ebbc`, and the one that records step 10.

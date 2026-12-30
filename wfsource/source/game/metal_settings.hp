@@ -10,12 +10,12 @@ namespace wfmetal {
 // carry both sheets in full. Templates only so that a test can stand in for the engine (tests/test_metal_settings.py).
 template <class Object, class Camera> bool apply(const Object& object, Camera& camera)
 {
-    enum { Map, Rings, Wheels, Base, Dial, Strength, Size, Stretch, Grain, Tint, Steady, Bands, Wash, Count };
+    enum { Map, Rings, Wheels, Base, Dial, Strength, Size, Stretch, Grain, Tint, Steady, Relief, Bands, Wash, Count };
     static const struct { const char* group; const char* key; } names[Count] = {
         {"Metal", "Metal"}, {"Metal", "Rings"}, {"Metal", "Wheels"}, {"Metal", "Base and arms"}, {"Metal", "Dial"},
         {"Highlights", "Highlight strength"}, {"Highlights", "Highlight size"}, {"Highlights", "Brushed stretch"},
         {"Highlights", "Grain"}, {"Highlights", "Metal colour"}, {"Highlights", "Steady small parts"},
-        {"Highlights", "Cel bands"}, {"Highlights", "Watercolor wash"}};
+        {"Highlights", "Relief"}, {"Highlights", "Cel bands"}, {"Highlights", "Watercolor wash"}};
     int values[Count] = {};
     unsigned present = 0;
     for (const auto& field : object.fields) {
@@ -28,7 +28,8 @@ template <class Object, class Camera> bool apply(const Object& object, Camera& c
             present |= 1u << i;
         }
     }
-    if (present != (1u << Count) - 1) return false;
+    // A level from before the Relief row has none, and keeps the rest.
+    if ((present | 1u << Relief) != (1u << Count) - 1) return false;
 
     using Controls = wfshader::MetalControls;
     Controls controls;
@@ -42,6 +43,7 @@ template <class Object, class Camera> bool apply(const Object& object, Camera& c
     controls.crossways = values[Grain] != 0;
     controls.tint = .01f * values[Tint];
     controls.steady = values[Steady] != 0;
+    controls.relief = .01f * values[Relief];
     wfshader::Metal() = controls;
     // The camera's own looks run only while a group asks for them, so the shipped clock keeps its programs.
     camera.SetCel(controls.Uses(Controls::Cel) ? values[Bands] : 0, true);

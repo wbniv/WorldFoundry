@@ -123,6 +123,7 @@ fi
 if [[ -n "$SEPARATE_TEXTURES" ]]; then
   TEXTILE_MIP_ARGS+=("-separate=$SEPARATE_TEXTURES")
 fi
+TEXTILE_SAID="$(mktemp)"
 "$TEXTILE" -ini="$LEVEL.ini" -Tlinux -outdir="$TEXTILE_OUT_DIR" \
   -transparent=0,0,0 \
   -pagex=$PAGEX -pagey=$PAGEY \
@@ -132,7 +133,8 @@ fi
   -flipyout -powerof2size \
   $([[ "$KEEPROOMPAGE" == 1 ]] && echo -keeproompage) \
   "${TEXTILE_MIP_ARGS[@]}" \
-  >/dev/null 2>&1
+  >"$TEXTILE_SAID" 2>&1 || { rc=$?; cat "$TEXTILE_SAID" >&2; rm -f "$TEXTILE_SAID"; exit "$rc"; }
+rm -f "$TEXTILE_SAID"
 
 if [[ -n "$MIPMAP_TEXTURES" ]]; then
   python3 "$REPO/wftools/wf_blender/add-texture-mip-assets.py" "$LEVEL.iff.txt" "$TEXTILE_OUT_DIR" "$COMPACT_BINARY_ALPHA"

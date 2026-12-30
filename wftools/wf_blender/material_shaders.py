@@ -7,7 +7,8 @@ SHADERS = {'STND': 'Standard', 'IMPA': 'Impasto', 'SKYI': 'Painted sky',
 # DIFF is inherited from MATL. The remaining inputs are in wire order.
 RELIEF = 'RLF '
 CONTROLS = {'STRN': ('Strength', .60), 'GLOS': ('Gloss', .30), 'RGHN': ('Roughness', .80)}
-# METL, in wire order: up to two other pictures for the same tile, the share of the level's highlight strength this
+# METL, in wire order: up to two other pictures for the same tile, its relief (red and green are the slopes along and
+# across the brushing, blue the shine; wflevels/triple_axis_tourbillon/metal.py), the share of the level's highlight strength this
 # material takes, and which group of parts it belongs to (the level's settings pick a shader for each group). Which way
 # the metal is brushed is a corner attribute of the mesh, wf_grain. A METL slot is an ordinary surface until a level's Metal sheet says otherwise.
 METAL_MAPS = ('ALT1', 'ALT2')
@@ -117,6 +118,10 @@ def encode_metal(props, texture, write):
             if not texture:
                 raise ValueError(f'{code!r} needs a base texture')
             body += write(code, texture_name(name, code))
+    if name := props.get('wf_relief', ''):
+        if not texture:
+            raise ValueError(f'{RELIEF!r} needs a base texture')
+        body += write(RELIEF, texture_name(name, RELIEF))
     shine = float(props.get('wf_SHIN', METAL_SHINE))
     if not 0 <= shine <= 1:
         raise ValueError('STRN outside 0..1')
@@ -134,10 +139,10 @@ def decode_metal(body, texture):
         if code in seen:
             raise ValueError(f'duplicate {code!r}')
         seen.add(code)
-        if code in METAL_MAPS:
+        if code in METAL_MAPS or code == RELIEF:
             if not texture:
                 raise ValueError(f'{code!r} needs a base texture')
-            props['wf_' + code] = read_texture_name(payload, code)
+            props['wf_relief' if code == RELIEF else 'wf_' + code] = read_texture_name(payload, code)
             continue
         value = int.from_bytes(payload, 'little')
         if len(payload) == 4 and code == 'STRN' and value <= 65536:

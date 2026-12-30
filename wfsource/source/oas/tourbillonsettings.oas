@@ -37,6 +37,7 @@ TYPEHEADER(Triple-axis Tourbillon Settings,TourbillonSettings)
 	TYPEENTRYINT32(Grain,,0,1,0,"As made|Crossways",SHOW_AS_DROPMENU|SHOW_AS_LIVE,"As made runs along the rings and round the wheels (needs Brushed)")
 	TYPEENTRYINT32(Metal colour,,0,100,70,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"How much a highlight takes the colour of the metal (needs Blinn-Phong, GGX or Brushed)",stepUp=>5)
 	TYPEENTRYINT32(Steady small parts,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Keeps small highlights from flickering (needs Blinn-Phong, GGX or Brushed)")
+	TYPEENTRYINT32(Relief,,0,100,0,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Bevels, screws and jewels catch the light: per cent (needs Blinn-Phong, GGX or Brushed)",stepUp=>5)
 	TYPEENTRYINT32(Cel bands,,2,8,3,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Steps of light (needs Cel)")
 	TYPEENTRYINT32(Watercolor wash,,0,100,100,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Per cent (needs Watercolor)",stepUp=>5)
 	PROPERTY_SHEET_FOOTER

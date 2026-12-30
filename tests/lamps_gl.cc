@@ -257,6 +257,56 @@ int main()
         check(kind.code == wfshader::STND ? wider + darker == 0 : wider > 100, "the strip does not reach the highlight");
         check(lost <= 2, "a strip took light away");
     }
+    // Relief on metal: a picture that says "tilted" is lit like a surface that is. These corners carry no grain, so theirs is
+    // eye y, and w (wflevels/triple_axis_tourbillon/metal.py, along_grain) is u: red is minus the tilt along v, green minus that along u.
+    {
+        wfshader::Metal().strength = 0; wfshader::Metal().relief = 1; wfshader::Metal().steady = false;
+        wfshader::Binding m; m.code = wfshader::METL; m.light = 2; m.strength = 1; m.maps = 4; m.gloss = .5f;     // half a page to the right
+        for (const V tilt : {V{0, 0, 1}, V{.4f, 0, 1}, V{0, -.6f, 1}, V{-.5f, .3f, 1}}) for (const bool mirrored : {false, true}) for (const bool near : {false, true}) {
+            const auto five = [](float v) { return unsigned(std::lround((128 + 120 * v) / 8)); };
+            const unsigned short flat = 0x4210, bump = (unsigned short)(five(-tilt.y) << 10 | five(-tilt.x) << 5 | 31);
+            const unsigned short page[8] = {flat, flat, bump, bump, flat, flat, bump, bump};
+            PixelMap both(PixelMap::MEMORY_VIDEO, 4, 2); both.Load(page, 4, 2);
+            const auto held = [&](unsigned v) { return ((v * 8) - 128.f) / 120; };
+            const V n = unit({-held(five(-tilt.x)), (mirrored ? -1 : 1) * -held(five(-tilt.y)), 1});
+            glClear(GL_COLOR_BUFFER_BIT);
+            auto f = [](float v) { return Scalar::FromFloat(v); };
+            backend->SetModelView(Matrix34(Vector3(f(0), f(0), f(-2))));
+            const V to = unit({.3f, .5f, 1}); const V at{.8f, .9f, -.6f};
+            for (int i = 0; i < RB_MAX_LIGHTS; ++i) backend->SetDirLight(i, to.x, to.y, to.z, i == 0, i == 0, i == 0);
+            RBLamps lamps; if (near) { lamps.lamps = 1; RBLamp& l = lamps.lamp[0]; put(l.place, at + V{0, 0, 2}); put(l.axis, {0, 0, -1}); l.power = 1.5f; l.limit = 1.5f; l.reach = 9; }
+            const float lo = mirrored ? .7f : .3f, hi = 1 - lo;
+            constexpr int cells = 24;            // small faces, as a clock has: directions are blended between corners
+            const auto corner = [&](int x, int y) { const float u = float(x) / cells, v = float(y) / cells;
+                return RBVertex{3 * (2 * u - 1), 3 * (2 * v - 1), 0, 1, 1, 1, .1f + .1f * u, lo + (hi - lo) * v}; };
+            const auto draw = [&] {
+            backend->SetMaterialShader(m);
+            for (int y = 0; y < cells; ++y) for (int x = 0; x < cells; ++x) {
+                backend->DrawTriangle(corner(x, y), corner(x + 1, y), corner(x + 1, y + 1), 0, 0, 1, &both);
+                backend->DrawTriangle(corner(x, y), corner(x + 1, y + 1), corner(x, y + 1), 0, 0, 1, &both);
+            }
+            backend->SetMaterialShader({}); };
+            std::vector<unsigned char> raw(N * N * 4), again(N * N * 4);
+            backend->SetLamps(lamps); draw(); backend->EndFrame();
+            glReadPixels(0, 0, N, N, GL_RGBA, GL_UNSIGNED_BYTE, raw.data());
+            // The frame after one with relief lays the depth first, and looks the same.
+            glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT); backend->SetLamps(lamps);
+            check(backend->BeginDepthFirst(), "relief asks for no depth pass"); draw(); backend->EndDepthFirst(); draw(); backend->EndFrame();
+            glReadPixels(0, 0, N, N, GL_RGBA, GL_UNSIGNED_BYTE, again.data());
+            check(raw == again, "relief looks different after the depth pass");
+            float most = 0, spread = 0; const float edge = 2 * std::tan(30 * 3.14159265f / 180);
+            for (int y = 0; y < N; ++y) for (int x = 0; x < N; ++x) {
+                const V p{((x + .5f) / N * 2 - 1) * edge, ((y + .5f) / N * 2 - 1) * edge, -2};
+                const V way = near ? at - p : to; const float d2 = dot(way, way), fade = 1 - d2 / 81;
+                const float light = (near ? 1.5f * fade * fade / (d2 + 1) : 1) * std::max(0.f, dot(n, unit(way)));
+                const float want = std::min(light, 1.f) * 128 / 255, have = raw[4 * (y * N + x)] / 255.f;
+                most = std::max(most, std::abs(have - want)); spread = std::max(spread, want);
+            }
+            static char label[90]; std::snprintf(label, sizeof(label), "relief %.1f %.1f, %s, %s", tilt.x, tilt.y, mirrored ? "mirrored" : "as made", near ? "lamp" : "sun"); scene = label;
+            std::printf("%-40s brightest %.3f, largest difference %.3f\n", scene, spread, most);
+            check(most < (near ? .03f : .012f), "a tilted picture is not lit as a tilted surface");
+        }
+    }
     scene = "GL"; check(glGetError() == GL_NO_ERROR, "an error was raised");
     if (failures) { std::fflush(stderr); std::ifstream in(path); std::string line; while (std::getline(in, line)) std::puts(line.c_str()); }
     unlink(path);

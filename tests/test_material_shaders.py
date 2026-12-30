@@ -41,7 +41,7 @@ int main(int argc, char** argv) {
     unsigned tag=0;
     if (!wfshader::decode(bytes.data(),bytes.size(),std::stoul(argv[1]),slots,tag)) return 1;
     for (const auto& s:slots)
-        std::cout << s.code << ' ' << s.strength << ' ' << s.gloss << ' ' << s.roughness << ' ' << s.relief << (s.code == wfshader::METL ? std::string(s.other[0]) + ' ' + s.other[1] + ' '
+        std::cout << s.code << ' ' << s.strength << ' ' << s.gloss << ' ' << s.roughness << ' ' << s.relief << (s.code == wfshader::METL ? std::string(s.other[0]) + ' ' + s.other[1] + ' ' + s.other[2] + ' '
             + std::to_string(s.group) : "") << '\n';
 }
 """)
@@ -196,7 +196,7 @@ def test_watercolor_slots(decoder):
             read(bad, 1)
 
 
-METAL = {'wf_shader': 'METL', 'wf_ALT1': 'code.tga', 'wf_ALT2': 'flat.tga', 'wf_SHIN': .5, 'wf_GRUP': 3}
+METAL = {'wf_shader': 'METL', 'wf_ALT1': 'code.tga', 'wf_ALT2': 'flat.tga', 'wf_relief': 'bumps.tga', 'wf_SHIN': .5, 'wf_GRUP': 3}
 
 
 def test_metal_slots(decoder):
@@ -207,7 +207,7 @@ def test_metal_slots(decoder):
     sh.decode(data, mats, 'gear')
     assert [m.get('shader') for m in mats] == [METAL, None, plain]
     rows = decoder(data, 3).stdout.decode().splitlines()
-    assert rows[0].split()[1] == '32768' and rows[0].split()[4:] == ['code.tga', 'flat.tga', '3']
+    assert rows[0].split()[1] == '32768' and rows[0].split()[4:] == ['code.tga', 'flat.tga', 'bumps.tga', '3']
     assert rows[2].split()[1] == '65536' and rows[2].split()[4:] == ['0']
 
 
@@ -225,13 +225,13 @@ def test_grain_directions_survive_the_file():
 def test_metal_rejects_what_it_cannot_draw(decoder):
     for flags, texture, opacity, extra in [
             (6, 'a.tga', 1, {}), (66, 'a.tga', 1, {}), (130, 'a.tga', 1, {}), (2, 'a.tga', .9, {}),
-            (0, '', 1, {'wf_ALT1': 'b.tga'}), (2, 'a.tga', 1, {'wf_GRUP': 4}),
+            (0, '', 1, {'wf_ALT1': 'b.tga'}), (0, '', 1, {'wf_relief': 'b.tga'}), (2, 'a.tga', 1, {'wf_GRUP': 4}),
             (2, 'a.tga', 1, {'wf_SHIN': 1.1})]:
         with pytest.raises(ValueError, match='gear MSHD slot 0'):
             sh.encode([({'wf_shader': 'METL', **extra}, flags, texture, opacity)], chunk, 'gear')
     good = sh.encode([(METAL, 2, 'gear.tga', 1)], chunk, 'gear')[8:]
     number = lambda code, value: chunk('METL', chunk(code, struct.pack('<I', value)))
-    for bad in [good[:-4] + struct.pack('<I', 4), good.replace(b'ALT2', b'ALT1'), good.replace(b'code.tga', b'\0' * 8),
+    for bad in [good[:-4] + struct.pack('<I', 4), good.replace(b'ALT2', b'ALT1'), good.replace(b'bumps.tga', b'\0' * 9), good.replace(b'code.tga', b'\0' * 8),
                 number('GRUP', 4), number('STRN', 65537), number('RLF ', 0)]:
         assert decoder(bad, 1).returncode == 1
         with pytest.raises(ValueError):

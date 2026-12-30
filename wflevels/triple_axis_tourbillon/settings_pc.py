@@ -35,7 +35,7 @@ if 'metal' in wanted:
         for shader in range(1, 7):
             compare(f'group{n}-{shader}', {**DAY, group: shader}, 'day')
     for key, value, base in (('Highlight strength', 30, 'ggx'), ('Highlight size', 80, 'ggx'), ('Metal colour', 0, 'ggx'),
-                             ('Steady small parts', 0, 'ggx'), ('Brushed stretch', 10, 'brushed'), ('Grain', 1, 'brushed'),
+                             ('Steady small parts', 0, 'ggx'), ('Brushed stretch', 10, 'brushed'), ('Relief', 100, 'brushed'), ('Grain', 1, 'brushed'),
                              ('Cel bands', 6, 'cel'), ('Watercolor wash', 30, 'wash')):
         compare(key.lower().replace(' ', '-'), {**jobs[base], key: value}, base)
 

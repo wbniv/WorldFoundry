@@ -81,8 +81,8 @@ mediump vec3 lampDiffuse(vec3 N, int bands) {
         light *= smoothstep(u_lampCone[i].w, mix(u_lampCone[i].w, 1.0, 0.35), -dot(to, u_lampCone[i].xyz) * unit);
 #endif
 #ifdef WF_BLOCKERS
-#ifdef WF_IMPASTO
-        const mediump float turned = -0.5;      // raised paint can face a lamp that its wall does not
+#if defined(WF_IMPASTO) || defined(WF_METL_RELIEF)
+        const mediump float turned = -0.5;      // raised paint or a bevel can face a lamp that its surface does not
 #else
         const mediump float turned = 0.0;
 #endif

@@ -126,22 +126,23 @@ impl AllocationMap {
     }
 
     // Reserve a 16-bit image and its border on an integer texel grid. The
-    // content origin must remain aligned at every generated mip level.
-    pub fn find_padded(&mut self, src: &Bitmap, id: i32, padding: i32) -> Option<(i32, i32)> {
+    // content origin must remain aligned at every generated mip level. Keeps to
+    // `columns`, and starts no higher than the slot `top`.
+    pub fn find_padded(&mut self, src: &Bitmap, id: i32, padding: i32, top: i32) -> Option<(i32, i32)> {
         if src.bitdepth != 16 || padding <= 0 || self.x_align % self.k != 0 {
             return None;
         }
         let pixels_per_slot = self.x_align / self.k;
         let src_w = (src.width + 2 * padding + pixels_per_slot - 1) / pixels_per_slot;
         let src_h = (src.height + 2 * padding + self.y_align - 1) / self.y_align;
-        for y in 0..self.y_slots {
-            for x in 0..self.x_slots {
+        for y in top..self.y_slots {
+            for x in self.columns.0..self.columns.1 {
                 let content_x = x * pixels_per_slot + padding;
                 let content_y = y * self.y_align + padding;
                 if content_x % padding != 0 || content_y % padding != 0 {
                     continue;
                 }
-                if x + src_w > self.x_slots || y + src_h > self.y_slots {
+                if x + src_w > self.columns.1 || y + src_h > self.y_slots {
                     continue;
                 }
                 // A padded texture only needs the content origin aligned to
@@ -186,4 +187,22 @@ impl AllocationMap {
 
 pub fn round(n: i32, align: i32) -> i32 {
     ((n + align - 1) / align) * align
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_bordered_picture_keeps_to_its_columns_and_rows() {
+        let ar = AllocationRestrictions { width: 64, height: 64, x_align: 4, y_align: 1, align_to_size_multiple: false, k: 4 };
+        let tile = Bitmap::new_blank(16, 16, 0, false);
+        let mut am = AllocationMap::new(&ar);
+        am.columns = (1, 40);
+        assert_eq!(am.find_padded(&tile, 0, 1, 20), Some((2, 21)));     // one texel of border on every side
+        assert_eq!(am.find_padded(&tile, 1, 1, 20), Some((20, 21)));
+        assert_eq!(am.find_padded(&tile, 2, 1, 20), Some((2, 39)));     // a third would pass column 40
+        assert_eq!(am.find_padded(&tile, 3, 1, 20), Some((20, 39)));
+        assert_eq!(am.find_padded(&tile, 4, 1, 20), None);
+    }
 }

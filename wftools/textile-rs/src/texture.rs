@@ -22,7 +22,7 @@ pub fn parse_iff(
     data: &[u8],
     texture_names: &mut Vec<String>,
     texture_dirs: &mut Vec<String>,
-    alternates: &mut Vec<String>,
+    alternates: &mut Vec<Alternate>,
     obj_dir: &str,
     verbose: bool,
 ) -> bool {
@@ -45,7 +45,11 @@ fn in_texture_list(names: &[String], name: &str) -> bool {
 
 // MSHD contains ordered slot chunks. Painted and lightmapped surfaces reference a second map, metal up to two
 // (returned apart, so that -altx can keep them out of the ordinary pictures' way).
-fn companion_maps(mut slots: &[u8]) -> Option<(Vec<String>, Vec<String>)> {
+/// Another picture of a tile, for METL; `relief` when it holds slopes and not colour.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Alternate { name: String, relief: bool }
+
+fn companion_maps(mut slots: &[u8]) -> Option<(Vec<String>, Vec<Alternate>)> {
     fn take<'a>(bytes: &mut &'a [u8]) -> Option<(&'a [u8], &'a [u8])> {
         let tag = bytes.get(..4)?;
         let size = u32::from_le_bytes(bytes.get(4..8)?.try_into().ok()?) as usize;
@@ -66,13 +70,13 @@ fn companion_maps(mut slots: &[u8]) -> Option<(Vec<String>, Vec<String>)> {
             continue;
         }
         if shader == b"METL" {
-            // ALT1 and ALT2 are other pictures of the same tile; the engine checks the numbers.
+            // ALT1, ALT2 and the relief are other pictures of the same tile; the engine checks the numbers.
             while !inputs.is_empty() {
                 let (tag, value) = take(&mut inputs)?;
                 match tag {
-                    b"ALT1" | b"ALT2" => {
+                    b"ALT1" | b"ALT2" | b"RLF " => {
                         if value.len() != MATERIAL_NAME_LEN || value[255] != 0 || value[0] == 0 { return None; }
-                        alternates.push(cstr_to_string(value)?);
+                        alternates.push(Alternate { name: cstr_to_string(value)?, relief: tag == b"RLF " });
                     }
                     b"STRN" | b"GRUP" => if value.len() != 4 { return None; },
                     _ => return None,
@@ -103,7 +107,7 @@ fn parse_modl(
     data: &[u8],
     texture_names: &mut Vec<String>,
     texture_dirs: &mut Vec<String>,
-    alternates: &mut Vec<String>,
+    alternates: &mut Vec<Alternate>,
     obj_dir: &str,
     verbose: bool,
 ) {
@@ -125,7 +129,7 @@ fn parse_modl(
             let (maps, others) = data.get(payload_start..payload_end).and_then(companion_maps)
                 .expect("invalid MSHD shader slots or companion map");
             alternates.extend_from_slice(&others);
-            for name in maps.into_iter().chain(others) {
+            for name in maps.into_iter().chain(others.into_iter().map(|a| a.name)) {
                 if !in_texture_list(texture_names, &name) {
                     texture_names.push(name);
                     texture_dirs.push(obj_dir.to_string());
@@ -209,7 +213,7 @@ pub fn lookup_textures(
     object_names: &[String],
     texture_names: &mut Vec<String>,
     texture_dirs: &mut Vec<String>,
-    alternates: &mut Vec<String>,
+    alternates: &mut Vec<Alternate>,
     cfg: &Config,
     log: &mut dyn Write,
 ) {
@@ -355,7 +359,7 @@ pub fn load_textures(
 /// Sort textures by area (largest first) and pack into an atlas.
 pub fn texture_fit_all(
     textures: &mut Vec<Bitmap>,
-    alternates: &[String],
+    alternates: &[Alternate],
     x_page: i32,
     y_page: i32,
     ar: &AllocationRestrictions,
@@ -368,15 +372,18 @@ pub fn texture_fit_all(
     let mut atlas = Bitmap::new_blank(x_page, y_page, bg, cfg.power_of2);
 
     // Sort by area descending
-    let other = |tex: &Bitmap| cfg.alt_x > 0 && Path::new(&tex.name).file_name().and_then(|n| n.to_str())
-        .is_some_and(|n| alternates.iter().any(|a| a.eq_ignore_ascii_case(n)));
-    textures.sort_by(|a, b| other(a).cmp(&other(b)).then_with(|| b.area().cmp(&a.area())).then_with(|| {
+    let listed = |tex: &Bitmap, relief: bool| cfg.alt_x > 0 && Path::new(&tex.name).file_name().and_then(|n| n.to_str())
+        .is_some_and(|n| alternates.iter().any(|a| a.relief == relief && a.name.eq_ignore_ascii_case(n)));
+    let relief = |tex: &Bitmap| listed(tex, true);
+    let other = |tex: &Bitmap| listed(tex, false) || relief(tex);
+    textures.sort_by(|a, b| (other(a), relief(a)).cmp(&(other(b), relief(b))).then_with(|| b.area().cmp(&a.area())).then_with(|| {
         // Place bordered tiles first among equally sized images so they share
         // one widened row instead of stranding space in several rows.
         mipmap::selected(b, cfg).cmp(&mipmap::selected(a, cfg))
     }));
 
     let mut am = AllocationMap::new(ar);
+    let mut below = 0;                          // the first row under the ordinary pictures
 
     for (i, tex) in textures.iter_mut().enumerate() {
         if let Some(page) = mipmap::page_index(tex, cfg) {
@@ -406,9 +413,29 @@ pub fn texture_fit_all(
         }
         if cfg.alt_x > 0 {
             let split = (cfg.alt_x * ar.k / ar.x_align).min(ar.width);
+            // Slopes blended into a colour show as pink edges, and the other way about as false ones. So the reliefs lie
+            // apart, wherever the page is free below the ordinary pictures: each in a border of its own with a blank ring
+            // round it, which also keeps it clear of the two rows that are copied further down.
+            if relief(tex) {
+                am.columns = (0, ar.width);
+                match am.find_padded(tex, i as i32, 2, below / ar.y_align + 1) {        // in slots
+                    Some((x, y)) => {
+                        mipmap::write_wrapped(&mut atlas, tex, x, y, 1);
+                        (tex.subx, tex.suby) = (x, y);
+                    }
+                    None => {
+                        if !cfg.quiet_fit {
+                            eprintln!("TEXTILE error: couldn't fit relief \"{}\" in room \"{}\"", tex.name, room_name);
+                        }
+                        *global_error = true;
+                    }
+                }
+                continue;
+            }
             am.columns = if other(tex) { (split, ar.width) } else { (0, split) };
         }
         atlas.texture_fit(tex, &mut am, room_name, "texture", i as i32, cfg, log, global_error);
+        if !other(tex) { below = below.max(tex.suby + tex.height); }
     }
 
     if cfg.crop_output {
@@ -558,7 +585,7 @@ pub fn process_objects(
 
     let mut texture_names: Vec<String> = Vec::new();
     let mut texture_dirs:  Vec<String> = Vec::new();
-    let mut alternates:    Vec<String> = Vec::new();
+    let mut alternates:    Vec<Alternate> = Vec::new();
 
     lookup_textures(object_names, &mut texture_names, &mut texture_dirs, &mut alternates, cfg, log);
 
@@ -696,10 +723,12 @@ mod lighting_tests {
         let number = chunk(b"STRN", &[0; 4]);
         let (maps, others) = companion_maps(&chunk(b"METL", &[one.clone(), two, number.clone()].concat())).unwrap();
         assert!(maps.is_empty());
-        assert_eq!(others, ["code.tga", "flat.tga"]);
+        assert_eq!(others.iter().map(|a| (a.name.as_str(), a.relief)).collect::<Vec<_>>(), [("code.tga", false), ("flat.tga", false)]);
+        let raised = companion_maps(&chunk(b"METL", &chunk(b"RLF ", &name(b"x.tga")))).unwrap().1;
+        assert!(raised.len() == 1 && raised[0].relief);
         assert!(companion_maps(&chunk(b"METL", &number)).unwrap().1.is_empty());
         assert!(companion_maps(&chunk(b"METL", &chunk(b"ALT1", &[0; MATERIAL_NAME_LEN]))).is_none());
-        assert!(companion_maps(&chunk(b"METL", &chunk(b"RLF ", &name(b"x.tga")))).is_none());
+        assert!(companion_maps(&chunk(b"METL", &chunk(b"EMIS", &name(b"x.tga")))).is_none());
         assert!(companion_maps(&chunk(b"IMPA", &one)).is_none());
     }
 }

@@ -7,8 +7,8 @@ namespace wfshader {
 struct Slot {
     unsigned code = STND, strength = defaultSTRN, gloss = defaultGLOS, roughness = defaultRGHN;
     char relief[256]{};
-    // METL: strength is the material's shine, and these are other pictures of the same tile.
-    char other[2][256]{};
+    // METL: strength is the material's shine, and these are other pictures of the same tile, the last its relief.
+    char other[3][256]{};
     unsigned group = 0;
 };
 
@@ -54,9 +54,9 @@ inline bool decode(const unsigned char* p, size_t bytes, size_t count,
                 p += 8;
                 if (n > length-8) return false;
                 unsigned bit = 0;
-                if (badTag == ALT1 || badTag == ALT2) {
-                    const int i = badTag == ALT2;
-                    bit = 1u << i;
+                if (badTag == ALT1 || badTag == ALT2 || badTag == RLF) {
+                    const int i = badTag == RLF ? 2 : badTag == ALT2;
+                    bit = i == 2 ? 16 : 1u << i;
                     if (!textureName(p,n,slot.other[i])) return false;
                 } else {
                     if (n != 4) return false;

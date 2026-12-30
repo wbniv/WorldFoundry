@@ -7,8 +7,9 @@ jewel is a height instead. The cut-outs are textures.py's own, so the faces and 
     flat, relief = build()          # name -> (rows, columns, 4) and (rows, columns, 3) uint8, top row first
     python3 metal.py sheet.png      # a contact sheet: flat colour above, relief below
 
-Relief is stored as the engine's relief input wants it (docs/howto/shaders.md): red and green are the slopes along
-u and v, neutral 132 (the middle of a five-bit step) and 120 a unit, and blue is how much the surface shines.
+Relief is worked out along u and v: red and green carry minus the slope, neutral 132 (the middle of a five-bit step)
+and 120 a unit, and blue is how much the surface shines. The metal shader wants it in the frame of the brushing
+instead, which every corner of the mesh carries: along_grain() turns it.
 """
 from __future__ import annotations
 
@@ -85,6 +86,26 @@ class Tile:
         relief[..., 2] = np.clip(np.rint(248 * self.shine), 0, 248)
         relief[~self.solid] = (NEUTRAL, NEUTRAL, 0)
         return flat, relief
+
+
+def along_grain(relief, way):
+    """The same relief with red along the brushing and green across it, as the METL shader reads it (docs/howto/shaders.md).
+
+    `way` is how the picture is brushed (generate.py, GRAIN). Each corner's grain is normal x w, where w is the direction
+    across the brushing that the picture itself fixes: down its rows, along them, or outward from its middle. So `across`
+    is minus w on either face of a part, and only the sense along the grain turns over with a mirrored picture."""
+    h, w = relief.shape[:2]
+    tilt = (relief[..., :2].astype(float) - NEUTRAL) / SCALE
+    if way == 'centre':
+        x, y = np.meshgrid(np.arange(w) - (w - 1) / 2, np.arange(h) - (h - 1) / 2)
+        r = np.maximum(np.hypot(x, y), 1e-6)
+        wx, wy = x / r, y / r
+    else:
+        wx, wy = (1., 0.) if way == 'up' else (0., 1.)
+    turned = np.stack([tilt[..., 0] * wy - tilt[..., 1] * wx, -(tilt[..., 0] * wx + tilt[..., 1] * wy)], -1)
+    out = relief.copy()
+    out[..., :2] = np.clip(np.rint(NEUTRAL + SCALE * turned), 0, 255)
+    return out
 
 
 def band(solid, pal, radius, style, rng):

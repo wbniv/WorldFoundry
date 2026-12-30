@@ -37,7 +37,7 @@ fn usage() -> ! {
     eprintln!("  -pagey=N             Page height [2048]");
     eprintln!("  -permpagex=N         Permanent page width [128]");
     eprintln!("  -permpagey=N         Permanent page height [512]");
-    eprintln!("  -altx=N              METL's ALT1 and ALT2 pictures go right of this column, the rest left of it [0: anywhere]");
+    eprintln!("  -altx=N              METL's ALT1 and ALT2 pictures go right of this column, the rest left of it with METL's reliefs below [0: anywhere]");
     eprintln!("  -palx=N              Palette width [320]");
     eprintln!("  -paly=N              Palette height [8]");
     eprintln!("  -alignx=(N|w)        X-alignment [16] (w=texture width)");

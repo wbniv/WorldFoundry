@@ -50,7 +50,7 @@ pub fn write_packed(textures: &mut [Bitmap], room: &str, cfg: &Config) -> Result
         let mut placements = Vec::new();
         let mut fit = true;
         for &i in &selected {
-            match map.find_padded(&textures[i], i as i32, PADDING) {
+            match map.find_padded(&textures[i], i as i32, PADDING, 0) {
                 Some(p) => placements.push(p),
                 None => { fit = false; break; }
             }

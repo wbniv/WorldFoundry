@@ -80,3 +80,20 @@ def test_relief_falls_away_from_a_jewel_and_at_the_rims():
     # The jewel sits on the tile's ends: just right of column 0 it leans to the right (+u), left of it to the left.
     assert relief[h // 2, 3:6, 0].mean() > 160 and relief[h // 2, -6:-3, 0].mean() < 104
     assert relief[1:5, w // 2, 1].mean() < 104 and relief[-5:-1, w // 2, 1].mean() > 160     # the two bevels lean outward
+
+
+def test_relief_along_the_grain():
+    """A dome on a turned disc slopes outward only: nothing along the brushing, the same amount across it all the way round."""
+    n = 64
+    x, y = np.meshgrid(np.arange(n) - (n - 1) / 2, np.arange(n) - (n - 1) / 2)
+    r = np.hypot(x, y)
+    dome = np.full((n, n, 3), 248, np.uint8)
+    dome[..., 0], dome[..., 1] = np.rint(metal.NEUTRAL + metal.SCALE * .5 * x / r), np.rint(metal.NEUTRAL + metal.SCALE * .5 * y / r)
+    turned = metal.along_grain(dome, 'centre').astype(int)
+    assert abs(turned[..., 0] - metal.NEUTRAL).max() <= 1
+    assert abs(turned[..., 1] - (metal.NEUTRAL - metal.SCALE * .5)).max() <= 1
+    assert (turned[..., 2] == 248).all()
+    # Straight brushing only swaps the axes about: the steepness stays.
+    for way in ('along', 'up'):
+        a, b = (metal.along_grain(dome, way)[..., :2].astype(int) - metal.NEUTRAL), (dome[..., :2].astype(int) - metal.NEUTRAL)
+        assert abs(np.hypot(a[..., 0], a[..., 1]) - np.hypot(b[..., 0], b[..., 1])).max() < 1e-9

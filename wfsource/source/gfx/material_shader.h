@@ -14,9 +14,9 @@ struct Binding {
     bool receiveLocal = true;
     bool phong = false;
     // METL only, and kept in what was padding so that no material grows. In a material: the group of parts, whether its
-    // corners carry a grain, and which other pictures it has (bit 0, bit 1), whose places relative to the base picture are
-    // (scaleU, scaleV) and (offsetU, offsetV) in page UV. In a draw (RenderObject3D::InstanceShader): the highlight
-    // model, the surface under it, and the chosen picture's place in (offsetU, offsetV).
+    // corners carry a grain, and which other pictures it has (bit 0, bit 1, and bit 2 the relief), whose places relative to
+    // the base picture are (scaleU, scaleV), (offsetU, offsetV) and (gloss, roughness) in page UV. In a draw (RenderObject3D::InstanceShader): the highlight
+    // model, the surface under it, the chosen picture's place in (offsetU, offsetV), and maps says whether relief is drawn.
     unsigned char group = 0, grain = 0, maps = 0, light = 0, surface = 0;
     bool operator==(const Binding& b) const {
         return phong == b.phong && receiveLocal == b.receiveLocal && code == b.code && relief == b.relief && strength == b.strength &&
@@ -39,7 +39,7 @@ struct MetalControls {
     bool active = false;
     unsigned char map = 0;                   // 0 the base picture, 1 ALT1, 2 ALT2
     unsigned char shader[metalGroups] = {};
-    float strength = 1.f, roughness = .35f, stretch = .7f, tint = .7f;
+    float strength = 1.f, roughness = .35f, stretch = .7f, tint = .7f, relief = 0.f;
     bool crossways = false, steady = true;
     // The groups whose shader wants the mesh's own normals, where it has them: a static mesh is baked with one kind.
     unsigned Smooth() const {

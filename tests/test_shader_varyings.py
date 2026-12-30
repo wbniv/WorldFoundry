@@ -139,10 +139,13 @@ def lamp_surfaces():
         yield one, 0
     kinds = ast.literal_eval("[" + re.search(r"const defines\[kMetalKinds\] = \{(.*?)\};", SOURCE, re.S).group(1) + "]")
     assert len(kinds) == 3
-    for kind, highlights, blinn in itertools.product(kinds, range(LIGHTS + 1), (False, True)):
+    for kind, highlights, blinn, relief in itertools.product(kinds, range(LIGHTS + 1), (False, True), (False, True)):
+        if relief and (not highlights or "WF_TEX_MODE 0" in kind):
+            continue                                # relief needs a picture and a highlight
         yield ("#define WF_NO_PALETTE 1\n#define WF_METL 1\n" + kind +
                (f"#define WF_METL_LAMPS {highlights}\n" if highlights else "") +
-               ("#define WF_METL_BLINN 1\n" if highlights and blinn else "")), highlights
+               ("#define WF_METL_BLINN 1\n" if highlights and blinn else "") +
+               ("#define WF_METL_RELIEF 1\n" if relief else "")), highlights
 
 
 def every_program():

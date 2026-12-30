@@ -86,6 +86,11 @@ wfshader::Binding RenderObject3D::MetalShader(const Material& material) const
     b.strength = authored.strength;
     b.grain = authored.grain;
     b.scaleU = b.scaleV = b.offsetU = b.offsetV = 0;
+    if (b.light && controls.relief > 0 && authored.maps & 4) {
+        b.maps = 4;
+        b.gloss = authored.gloss;
+        b.roughness = authored.roughness;
+    }
     if (map) {
         b.offsetU = map == 1 ? authored.scaleU : authored.offsetU;
         b.offsetV = map == 1 ? authored.scaleV : authored.offsetV;
@@ -608,7 +613,7 @@ RenderObject3D::RenderObject3D(Memory& memory, binistream& input,int32 userData,
                 const auto& base = mat._texture;
                 if (slot.code == wfshader::METL) {
                     const bool textured = mat._texturePixelMap && (mat.GetMaterialFlags() & Material::TEXTURE_MAPPED);
-                    if (mat.GetOpacity() != 1 || (!textured && (slot.other[0][0] || slot.other[1][0])) ||
+                    if (mat.GetOpacity() != 1 || (!textured && (slot.other[0][0] || slot.other[1][0] || slot.other[2][0])) ||
                         mat.GetMaterialFlags() & (Material::LIGHTING_PRELIT | Material::TEXTURE_PALETTE | Material::TEXTURE_INDEXED | Material::TEXTURE_MODULATE)) {
                         std::fprintf(stderr,"MSHD model %d slot %d incompatible shader surface, using STND\n",userData,i);
                         continue;
@@ -623,9 +628,9 @@ RenderObject3D::RenderObject3D(Memory& memory, binistream& input,int32 userData,
                         if (faceList[n].materialIndex == i)
                             b.grain = _lightUV[faceList[n].v1Index] && _lightUV[faceList[n].v2Index] && _lightUV[faceList[n].v3Index];
                     // Another picture is drawn by moving the UVs, so it must be the same size and share the page.
-                    float* const place[2][2] = {{&b.scaleU,&b.scaleV},{&b.offsetU,&b.offsetV}};
+                    float* const place[3][2] = {{&b.scaleU,&b.scaleV},{&b.offsetU,&b.offsetV},{&b.gloss,&b.roughness}};
                     bool fits = true;
-                    for (int n=0; n<2; ++n) {
+                    for (int n=0; n<3; ++n) {
                         *place[n][0] = *place[n][1] = 0;
                         if (!slot.other[n][0]) continue;
                         const auto map = callbacks.LookupTexture(slot.other[n],userData);

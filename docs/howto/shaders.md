@@ -428,10 +428,14 @@ cargo test --offline --manifest-path wftools/textile-rs/Cargo.toml pack_lightmap
 | Shine | `STRN` | 0 to 1, multiplied by the level's highlight strength. Leather and enamel want less than brass |
 | Group of parts | `GRUP` | 0 to 3. The level's settings pick a shader for each group |
 | Other pictures | `ALT1`, `ALT2` | Two more pictures of the same tile, the same size and on the same page |
+| Relief | `RLF` | A picture of the tile's slopes, the same size and on the same page. The level's *Relief* setting turns it on |
 
 - **Which way the metal is brushed belongs to the mesh, not the material.** Give each corner a direction in a `wf_grain` corner attribute (a vector in the part's own space). The exporter folds it into `UV2`, where a lightmap's coordinates would go, so a mesh has one or the other. Corners without a direction shine round.
 - **On a ring, make the grain follow the circle,** not each facet's long side: that turns at every facet, and the wedge shows the steps.
 - **The other pictures are drawn by moving the texture coordinates.** `ALTX` in `textile.flags` keeps them right of that column, so the ordinary pictures keep their places and the default look does not change by a pixel.
+- **A relief picture holds slopes measured from the grain,** not from the picture: red along it, green across it (128 is flat, 120 is a slope of 1), blue how shiny the spot is (248 is full). [`along_grain`](../../wflevels/triple_axis_tourbillon/metal.py) turns an ordinary relief picture into one. The shader already has the grain's direction, so relief costs one more texture read and no extra vectors.
+- **Textile keeps reliefs away from colours.** With `ALTX` set they go in free space below the ordinary pictures, each with a border and a blank ring. Side by side, slopes blended into the metal as stray pink pixels.
+- **Relief needs a highlight shader** (Blinn-Phong, GGX or Brushed) on that group. It fades out as its texels shrink below a pixel, so it does not sparkle.
 - **Give round parts smooth normals** (`wf_normal`). The ordinary look still uses each face's own; the highlights, Phong and Cel use the smooth ones.
 
 ### Where the settings go

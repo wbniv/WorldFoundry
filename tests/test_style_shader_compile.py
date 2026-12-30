@@ -49,7 +49,8 @@ def variants(style):
     metal = "#define WF_NO_PALETTE 1\n#define WF_METL 1\n" + textured
     for lamp in (plain, plain + "#define WF_LAMP_CONE 1\n", plain + "#define WF_LAMP_STRIP 1\n", plain + shadows, every):
         for surface in ("", opaque, textured, ordinary, ordinary + "#define WF_IMPASTO 1\n", "#define WF_BATCH 1\n" + opaque,
-                        metal, metal + "#define WF_METL_LAMPS 3\n", metal + "#define WF_METL_LAMPS 3\n#define WF_METL_BLINN 1\n"):
+                        metal, metal + "#define WF_METL_LAMPS 3\n", metal + "#define WF_METL_LAMPS 3\n#define WF_METL_BLINN 1\n",
+                        metal + "#define WF_METL_LAMPS 3\n#define WF_METL_RELIEF 1\n"):
             yield from (surface + lamp, wash + surface + lamp)
             if "WF_METL_LAMPS" in surface and not style:
                 yield surface + lamp + "#define WF_INTERPOLATED 1\n"
@@ -61,6 +62,9 @@ def variants(style):
             lit = metal + f"#define WF_METL_LAMPS {lamps}\n"
             for shape in (lit, lit + "#define WF_METL_BLINN 1\n"):
                 yield from (shape + "#define WF_INTERPOLATED 1\n", wash + shape)
+                if "WF_TEX_MODE 0" not in kind:
+                    raised = shape + "#define WF_METL_RELIEF 1\n"
+                    yield from (raised + "#define WF_INTERPOLATED 1\n", wash + raised)
 
 
 @pytest.mark.skipif(not os.environ.get("DISPLAY"), reason="requires an X11 GL context")

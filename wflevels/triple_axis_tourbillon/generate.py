@@ -64,11 +64,17 @@ def source_pixels(path,width,height):
     return np.rint(data.reshape(height,width,4)[::-1,:,:3]*255).astype(np.uint8)
 # The level carries three sets, and the Metal setting picks one while it runs (shader METL, docs/howto/shaders.md):
 # Codex's as the base pictures, then the code's (<name>-code) and the ones with no light in them (<name>-flat, metal.py).
+# A fourth, <name>-relief, holds the bumps for the Relief setting.
 coded={key:pixels.copy() for key,pixels in painted.items()}
-flat,_=metal.build(radii=(joints.R_OUTER,joints.R_MIDDLE,joints.R_INNER),top=joints.TOP,arm_length=joints.ARM_LENGTH)
+flat,relief=metal.build(radii=(joints.R_OUTER,joints.R_MIDDLE,joints.R_INNER),top=joints.TOP,arm_length=joints.ARM_LENGTH)
 for key,pixels in painted.items():
     solid=pixels[...,3]==255                # a missing picture stops the build: it used to fall back to the painted one
     pixels[...,:3][solid]=np.maximum(source_pixels(HERE/(key+'-source.png'),pixels.shape[1],pixels.shape[0])[solid],9)
+WHEEL_KEYS=('geara','gearb','gearc','geard','balwheel')
+# Which way each part is brushed, by metal.py's own streaks: round its picture's centre, up the picture, round the ring
+# it is on (smooth, where the picture's own long side would turn 7.5 degrees at every facet), otherwise along it.
+GRAIN={**dict.fromkeys((*WHEEL_KEYS,'dialface','bearcap'),'centre'),'armface':'up',**dict.fromkeys(('bandout','bandmid','bandin'),'ring')}
+SHINE={'leather':.2,'dialface':.5}
 def save_texture(name,pixels):
     image=bpy.data.images.new(name,width=pixels.shape[1],height=pixels.shape[0],alpha=True)
     image.pixels.foreach_set((pixels[::-1].astype(np.float32)/255).ravel())
@@ -77,6 +83,10 @@ def save_texture(name,pixels):
 for key,pixels in painted.items():
     image=save_texture(key,pixels)
     save_texture(key+'-code',coded[key]);save_texture(key+'-flat',flat[key])
+    # Blue is the shine relative to the whole material's (SHINE), which the shader has already counted.
+    bumps=metal.along_grain(relief[key],GRAIN.get(key,'along'))
+    bumps[...,2]=np.minimum(np.rint(bumps[...,2]/SHINE.get(key,1.)),248)
+    save_texture(key+'-relief',np.dstack([bumps,np.full(bumps.shape[:2],255,np.uint8)]))
     mat=bpy.data.materials.new(key)
     mat.use_nodes=True
     mat.diffuse_color=(1,1,1,1)
@@ -91,11 +101,6 @@ for key,pixels in painted.items():
 # Which group of parts each mesh belongs to: the Metal sheet's rows, in order. The hands, the seconds bead and the
 # night lamps are not metal and stay out of it.
 RINGS,WHEELS,BASE,DIAL=range(4)
-WHEEL_KEYS=('geara','gearb','gearc','geard','balwheel')
-# Which way each part is brushed, by metal.py's own streaks: round its picture's centre, up the picture, round the ring
-# it is on (smooth, where the picture's own long side would turn 7.5 degrees at every facet), otherwise along it.
-GRAIN={**dict.fromkeys((*WHEEL_KEYS,'dialface','bearcap'),'centre'),'armface':'up',**dict.fromkeys(('bandout','bandmid','bandin'),'ring')}
-SHINE={'leather':.2,'dialface':.5}
 metals={}
 def metal_material(key,group):
     """The ordinary material as METL, one for each group that uses it: plain until the settings pick a shader."""
@@ -103,7 +108,7 @@ def metal_material(key,group):
         mat=materials[key].copy();mat.name=f'{key}.{group}'
         mat['wf_shader']='METL';mat['wf_GRUP']=group;mat['wf_SHIN']=SHINE.get(key,1.)
         if key in painted:
-            mat['wf_ALT1']=key+'-code.tga';mat['wf_ALT2']=key+'-flat.tga'
+            mat['wf_ALT1']=key+'-code.tga';mat['wf_ALT2']=key+'-flat.tga';mat['wf_relief']=key+'-relief.tga'
         metals[key,group]=mat
     return metals[key,group]
 def smooth_normals(data,colors,limit=40):
@@ -134,7 +139,7 @@ def grain(data,colors,uvs):
             det=(u1-u0)*(v2-v0)-(u2-u0)*(v1-v0)
             if abs(det)>1e-9:
                 across=(a*(v2-v0)-b*(v1-v0))/det;up=(b*(u1-u0)-a*(u2-u0))/det
-                along={'centre':points[0]+across*(.5-u0)+up*(.5-v0),'up':up,'along':across}[way]
+                along={'centre':points[0]+across*(.5-u0)+up*(.5-v0),'up':poly.normal.cross(across),'along':poly.normal.cross(up)}[way]
         middle=sum(points,points[0]*0)/len(points)
         edge=max((q-p for p,q in zip(points,points[1:]+points[:1])),key=lambda e:e.length)
         for loop,p in zip(poly.loop_indices,points):
