@@ -164,6 +164,8 @@
 #include "waldenduckssettings.hp"
         	
 #include "waldensettings.hp"
+        	
+#include "maplesettings.hp"
 
 
 

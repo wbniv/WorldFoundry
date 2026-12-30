@@ -104,6 +104,7 @@ OBJECTSHEADER
         OBJECTENTRY(BeechSettings,0)
         OBJECTENTRY(WaldenDucksSettings,0)
         OBJECTENTRY(WaldenSettings,0)
+        OBJECTENTRY(MapleSettings,0)
 OBJECTSFOOTER
 
 @*============================================================================

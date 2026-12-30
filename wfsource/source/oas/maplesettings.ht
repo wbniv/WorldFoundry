@@ -1,0 +1,37 @@
+/*============================================================================*/
+/* maplesettings.ht: created from OADTYPES.S and maplesettings.oas DO NOT MODIFY */
+/*============================================================================*/
+#include <pigsys/pigsys.hp>
+#include <math/scalar.hp>
+/*      maximum value of a long int     */
+/* minimum value of a long int  */
+#ifndef maplesettings_HT
+#define maplesettings_HT
+ struct _MapleSettings {
+	int32 moveblocPageOffset;                 /* offset in page data for this objects page */
+	int32 toolsetPageOffset;                 /* offset in page data for this objects page */
+	int32 commonPageOffset;                 /* offset in page data for this objects page */
+			int32 MeshName;	/* This is a packedAssetID */
+	int32 meshPageOffset;                 /* offset in page data for this objects page */
+	int32 shadowPageOffset;                 /* offset in page data for this objects page */
+	int32 TemplateObject;        /* Default: 0 */
+    int32 Growthspeed;               /* Minumum: 0 Maximum: 6 Default: 3 */
+    int32 Initialage;               /* Minumum: 0 Maximum: 120 Default: 0 */
+    int32 Seed;               /* Minumum: 0 Maximum: 65535 Default: 42 */
+    int32 Randomseedonentry;        /* Default: 0 */
+    int32 Wood;        /* Default: 1 */
+    int32 Leaves;        /* Default: 1 */
+    int32 Leafcolour;               /* Minumum: 0 Maximum: 3 Default: 0 */
+    int32 Sway;        /* Default: 1 */
+    int32 Cameraview;               /* Minumum: 0 Maximum: 2 Default: 0 */
+    int32 Grid;        /* Default: 1 */
+    int32 Playervisible;        /* Default: 1 */
+    int32 Rulers;        /* Default: 1 */
+	int32 Showframerate;               /* Minumum: 0 Maximum: 1 Default: 1 */
+	int32 Maximumsurfaceheight;               /* Minumum: 0 Maximum: 4320 Default: 0 */
+	int32 Mipmapping;               /* Minumum: 0 Maximum: 1 Default: 1 */
+	int32 About;               /* Minumum: 0 Maximum: 0 Default: 0 */
+};
+/*============================================================================*/
+#endif         /* maplesettings_HT */
+/*============================================================================*/

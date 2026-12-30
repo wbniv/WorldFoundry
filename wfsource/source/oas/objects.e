@@ -98,6 +98,7 @@
         BeechSettings_KIND,
         WaldenDucksSettings_KIND,
         WaldenSettings_KIND,
+        MapleSettings_KIND,
 
 
 

@@ -1,0 +1,33 @@
+"""Settings exported to the maple director and the live form."""
+import json
+import subprocess
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+OAS = ROOT / 'wfsource/source/oas'
+
+
+def test_maple_registration():
+    names = (OAS / 'objects.lc').read_text().split()
+    assert names.count('maplesettings') == 1
+    assert names[names.index('waldensettings') + 1] == 'maplesettings'
+
+
+def test_maple_controls():
+    catalog = ROOT / 'wftools/wf_attr_edit/target/release/catalog'
+    if not catalog.exists():
+        pytest.skip('Build the wf_attr_edit catalog first')
+    result = json.loads(subprocess.check_output([catalog, OAS / 'maplesettings.oad']))
+    fields = {f['key']: f for f in result['fields']}
+    live = {'Growth speed', 'Initial age', 'Seed', 'Grid', 'Player visible', 'Rulers',
+            'Sway', 'Camera view', 'Wood', 'Leaves', 'Leaf colour', 'Show framerate', 'Mipmapping'}
+    assert {name for name, f in fields.items() if f['live']} == live
+    for name, high, default in [('Growth speed', 6, 3), ('Initial age', 120, 0),
+                                ('Camera view', 2, 0), ('Leaf colour', 3, 0),
+                                ('Seed', 65535, 42), ('Random seed on entry', 1, 0)]:
+        field = fields[name]
+        assert (field['min'], field['max'], field['default']) == (0, high, default)
+    for name in ['Grid', 'Player visible', 'Rulers', 'Wood', 'Leaves', 'Sway']:
+        assert fields[name]['default'] == 1
