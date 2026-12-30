@@ -7,7 +7,8 @@ when a hit surprises the network. Coral contracts when an expected hit is missin
 Starting the app directly or selecting it as an Android Dream gives a quiet hall.
 
 [Audio handoff and troubleshooting](../../docs/howto/audio-reactive-screensavers.md) ·
-[Design study](../../docs/plans/2026-12-22-signal-cathedral.md)
+[Design study](../../docs/plans/2026-12-22-signal-cathedral.md) ·
+[A3 poster](../../docs/reference/signal-cathedral-poster/README.md)
 
 ## Reproduce the native run
 
