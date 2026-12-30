@@ -21,3 +21,16 @@ scripts/in-linux-container.sh xvfb-run -a -s '-screen 0 1600x900x24' python3 wfl
 The local alternative is `WF_LEVEL_BUILD_HOST=1 bash wflevels/japanese_maple/build.sh` with Blender, Pillow, the Rust tools and the matching Blender extension installed. Run the generated `wflevels/japanese_maple-standalone.iff` with the engine’s `-L` option. The desktop test writes to `build-docker/maple-evidence/`. It exercises live settings through the existing property setter and debug bridge, plus native player input. It does not navigate the on-screen form.
 
 The generator appends selected actors from Baseline, then writes an editable `japanese_maple.blend` and exports it. Scrub frames 1–3601 at 30 fps. Blender shows the summer geometry. The director uses piecewise linear weights, live tints and an additive wind pose. Blender’s default interpolation and the preview shading of the textured sprays differ. The source generator owns the scene and replaces the generated file on rebuild.
+
+## Cast1 build
+
+Run `bash wflevels/japanese_maple/device_apk.sh` after rebuilding the standalone level. It packs the level, invokes the opt-in Maple release variant in the Android container, checks that the bundle matches, and prints the frozen APK path. The launcher resources are tracked. Regenerate them with `python3 wflevels/japanese_maple/launcher.py` if the leaf design changes.
+
+The separate app is `org.worldfoundry.wf_game.maple`. The coordinator knows its launcher as `japanese-maple`. Check the queue first and use the frozen APK for a complete coordinator session.
+
+```sh
+task chromecast:queue
+task chromecast:record DEVICE=chromecast-test-01 APP=japanese-maple APK="$apk" DURATION=150 ASYNC=true
+```
+
+Use the job ID the coordinator prints to watch the run and collect evidence. It cleans up at the end of the session.

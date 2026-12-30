@@ -51,6 +51,14 @@ android {
             // bundles the snowgoons-only cd.iff, so it boots snowgoons (the
             // multi-level desktop cd.iff booted SMB W1-1, its TOC level 0).
         }
+        // Opt-in standalone study. Its generated bundle is outside the games pack.
+        if (project.hasProperty("mapleLevel")) {
+            create("maple") {
+                dimension = "game"
+                applicationIdSuffix = ".maple"
+                manifestPlaceholders["gameOrientation"] = "landscape"
+            }
+        }
         create("condo") {
             dimension = "game"
             applicationIdSuffix = ".condo"      // org.worldfoundry.wf_game.condo

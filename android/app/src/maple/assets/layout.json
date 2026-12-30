@@ -1,0 +1,11 @@
+{
+  "app": "maple",
+  "title": "Japanese Maple",
+  "threshold": 0.5,
+  "stick": {"up": 2048, "down": 4096, "right": 8192, "left": 16384},
+  "buttons": [
+    {"id": "A", "bit": 1, "label": "jump", "x": 0.88, "y": 0.65, "size": 0.8},
+    {"id": "B", "bit": 2, "label": "reset", "x": 0.70, "y": 0.65, "size": 0.8}
+  ],
+  "hint": "Walk with the stick. A jumps and B resets your position."
+}
