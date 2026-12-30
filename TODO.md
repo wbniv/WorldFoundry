@@ -8,7 +8,7 @@
 - [T3] **Recheck room memory at 10,000 actors**, after the [gnome benchmark](docs/investigations/2026-12-22-gnome-benchmark.html). The index limits are now 32,767 ([plan](docs/plans/2026-12-30-loud-engine-limits.md)), but that alone does not make a large level fit. Keep the benchmark at 0–4,000 gnomes.
   - Temporarily widening the checks exposed a separate failure with unshared geometry. The 48,000,000-byte room pool had 82,664 bytes left for a 193,136-byte allocation. Recheck after sharing, including object data, asset pools and room unload/reload. A larger index range alone cannot guarantee a working level.
 
-- [verify T3] **Engine limits stop loudly in every build**: the see-through triangle queue, actor lists, and object and room numbers at load and export. Unit tests pass. Left: run the whole engine and every level, then an Android pack. See [plan](docs/plans/2026-12-30-loud-engine-limits.md).
+- [verify T3] **Engine limits stop loudly in every build**: the see-through triangle queue, actor lists, and object and room numbers at load and export. Unit tests and all 95 standalone levels pass on the desktop. Left: an Android pack, and levels at their highest settings. See [plan](docs/plans/2026-12-30-loud-engine-limits.md).
 
 - [ ] **Upgrade articulated performers with [POSE](docs/howto/pose-rigging.md).** See the [illustrated candidate catalog](docs/investigations/2026-12-21-pose-candidates.html). Verify bind axes, isolated joint pulses and contacts before converting each group.
   - [ ] **First · Shackleton Shift** — Two EVA walkers. Replace six independently placed parts with two posed suits. Test the knee plane, planted boots and turns first.

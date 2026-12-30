@@ -1,0 +1,11 @@
+| Date | Change |
+|------|--------|
+| [2026-12-30](https://github.com/wbniv/WorldFoundry/commit/41dde7e48) | Engine limits stop loudly in every build |
+
+<!--history-meta v1
+41dde7e48	author	Will Norris
+41dde7e48	added	89
+41dde7e48	deleted	0
+41dde7e48	files	1
+41dde7e48	body	The see-through triangle queue (8,192 triangles, 64 states) was checked only\nby assertions, so a release build wrote past its end. It now calls FatalError.\nActor lists, and object, room and count values in level data, are checked the\nsame way. Arbitrary 5,000 and 10,000 limits become the container's own size and\n32,767, the highest 16-bit actor index; levcomp-rs refuses more objects.\n\nAlso: Array::end() returned the beginning, ArrayIter::Validate() had no\ndefinition, and Int16List[0] failed its range check.\n\nUnit tests pass with assertions on and off. The full engine and the levels\nhave not run with this yet.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPvBDrRFhhj8ZVgcfm
+-->

@@ -1,6 +1,6 @@
 # Engine limits that stop loudly in every build
 
-**Status:** the limits are written and unit-tested; the full engine has not run with them yet (steps 3 to 5). Will approved it on 2026‑12‑30. Not yet in an Android pack.
+**Status:** built and checked on the desktop; all five steps pass. Will approved it on 2026‑12‑30. Not yet in an Android pack.
 
 ## Why
 
@@ -63,17 +63,43 @@ Two faults in the containers came up on the way. `Array::end()` returned the beg
     **PASS.**
 3. The engine builds as Release and with assertions, and passes `--memory-test`.
 
-    **NOT RUN.** Both builds were still going at the commit. The changed files and the main files that use them (nine in all) compile with each build's own flags.
+    ```
+    Release:     [452/452] Linking CXX executable /build/wf-game/src/engine/wf_game
+                 memory pool-array test: 0 failure(s)      rc 0
+    Assertions:  [456/456] Linking CXX executable /build/wf-game-dbg/src/engine/wf_game
+                 memory pool-array test: 0 failure(s)      rc 0
+    ```
+
+    **PASS.** Six levels, with the largest among them, also run for 60 frames in the assertions build: wind_orchard, faery_garden, aquarium_jellyfish, marble-madness-3d-astra, triple_axis_tourbillon, gnome_cuckoo_village.
 4. Every built standalone level runs in the release engine without reaching a limit.
 
-    **NOT RUN.** Read from the files: the largest of the 95 levels has 1,166 objects (Wind Orchard), and no room record is out of range. See-through triangles can only be counted by running them.
+    ```
+    $ wf_game --frame-step-smoke=120 --cycles=1 -L/levels/<level>-standalone.iff      (95 levels)
+         88 0
+          7 1
+    the 7: "LoadTexture: 1024x1024 texture does not fit its 256x256 VRAM slot" (one says 1024x512)
+    $ the same 7 with --vram-slot-width=1024 --vram-slot-height=1024 --vram-perm-width=2048 --vram-perm-height=2048
+    rc 0, seven times
+    ```
+
+    **PASS.** The seven stopped on an older check, for launch options the first run left out. This covers 120 frames of each level at its default settings, not every setting or a long run.
 5. A level with a damaged object number stops with the message in the release engine.
 
-    **NOT RUN.**
+    ```
+    == good rc 0
+    == bad-object rc 1
+    Fatal Error: bad level data in room 0: object is 16, outside 0 to 10
+    == bad-count rc 1
+    Fatal Error: bad level data in room 0: object count is 20, outside 0 to 11
+    == bad-adjacent rc 1
+    Fatal Error: bad level data in room 0: adjacent room is 99, outside 0 to 0
+    ```
+
+    **PASS.**
 
 ### Checklist
 
-- [ ] **Steps recorded.** Steps 1 and 2 are; 3 to 5 have not run.
+- [x] **Steps recorded.** All five.
 - [x] **Tests.** 39 in pytest and 27 in cargo, in the Linux test container.
 - [x] **Regression guard.** `test_queue_limits_stop_every_build` failed before the fix.
 - [x] **Baseline failures.** None in these suites.
@@ -83,7 +109,7 @@ Two faults in the containers came up on the way. `Array::end()` returned the beg
 - [x] **Shared state restored.** Nothing was put on a device.
 - [x] **Docs.** This plan.
 - [x] **TODO.** The queue item is `[verify T3]`; the actor item keeps its memory question.
-- [ ] **Commits.** On branch `loud-limits`, not yet on `2026-new-level`.
-- [ ] **Cleanup.** The worktree `.worktrees/loud-limits` stays until steps 3 to 5 pass.
+- [x] **Commits.** `41dde7e48`, and the commit that records these results, on `2026-new-level`.
+- [x] **Cleanup.** The worktree, its builds and the branch are removed after the push.
 
-**Not verified:** the full engine, any level running, and Android.
+**Not verified:** Android, and levels at their highest settings or over a long run, where more see-through faces may be drawn.
