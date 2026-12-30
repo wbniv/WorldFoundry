@@ -4,13 +4,31 @@
 
 [Leaf development study](../investigations/2026-12-31-japanese-maple-growth.md) · [Illustrated A3 guide](../reference/japanese-maple-poster/japanese-maple-a3.pdf) · [Planted Tank](2026-10-03-aquatic-plant-clumps-and-poster.md)
 
-## Desktop review
+## Autumn growth tour
+
+Start with **View → Camera view → Growth tour** and **Tree → Leaf colour → Autumn**. Both are the defaults. Follow the first fork, look down into two clusters of opening leaves, then pull back to see the crown against the rulers. The camera moves with growth age. Pause to examine a branch or change **Initial age** to revisit it.
+
+![Growth tour from above with six numbered camera positions, ages and heights](2026-12-31-japanese-maple/tour.png)
+
+| 1 · Entry | 2 · Low fork at 18 s |
+|---|---|
+| ![Small shoot at the grid origin](2026-12-31-japanese-maple/tour-entry.jpg) | ![First branching shoots](2026-12-31-japanese-maple/tour-18.jpg) |
+| **3 · Back of the crown at 52 s** | **4 · Outer branch at 78 s** |
+| ![Foliage seen from behind the tree](2026-12-31-japanese-maple/tour-52.jpg) | ![Red foliage on an outer branch](2026-12-31-japanese-maple/tour-78.jpg) |
+| **5 · Above the canopy at 90 s** | **6 · Measuring view at 120 s** |
+| ![The crown seen from above](2026-12-31-japanese-maple/tour-90.jpg) | ![Autumn maple framed by rulers](2026-12-31-japanese-maple/tour-120.jpg) |
+
+*Desktop engine captures with seed 42. The diagram samples the [same camera path](../../wflevels/japanese_maple/tour.py) used for the Blender preview and the level script. The engine limits camera speed, so the view takes a moment to settle after a large jump in age.*
+
+Choose **Full tree** for a fixed measuring view, **Orbit** to circle a paused tree or **Follow player** to walk. Selecting **Growth tour** again brings the camera to the current age. Switching views preserves growth and season.
+
+## Fixed camera comparison
 
 ![The running level in autumn at 120 simulated seconds](2026-12-31-japanese-maple/autumn.png)
 
 *Engine capture, seed 42. The player stands 1.8 metres tall. The upright ruler is four metres high, and the floor scale runs four metres each way from the centre. The numbers in the mockup below are annotations.*
 
-The [standalone level](../../wflevels/japanese_maple/README.md) uses one branch structure. Seed changes the viewing side of the tree and the phase of its sway. Switch **Leaf sprays** off to see the individually modelled leaves. Winter hides both kinds. The season is a manual preview, independent of the growth clock.
+The fixed comparison below uses summer foliage until the winter preview. The [standalone level](../../wflevels/japanese_maple/README.md) uses one branch structure. Seed changes the viewing side of the tree and the phase of its sway. Switch **Leaf sprays** off to see the individually modelled leaves. Winter hides both kinds. The season is a manual preview, independent of the growth clock.
 
 | Entry | 30 seconds |
 |---|---|
@@ -30,7 +48,7 @@ The [desktop check](../../wflevels/japanese_maple/check.py) paused the clock and
 
 ## The first view
 
-A bare grid reaches across the floor. At its origin a slender stem already carries a few leaves. Start with the player, both rulers and the future crown in frame. Walk closer to examine the shoots. A plain backdrop leaves clear gaps between branches. A movable Baseline player stands to one side for scale. A floor ruler shows spread and an upright ruler shows height. Both start visible. Keep the FPS counter available.
+A bare grid reaches across the floor. At its origin a slender stem already carries a few leaves. The tour starts close to the stem. Switch to **Full tree** to include the player, both rulers and the space the crown will fill. A plain backdrop leaves clear gaps between branches. A movable Baseline player stands to one side for scale. A floor ruler shows spread and an upright ruler shows height. Both start visible. Keep the FPS counter available.
 
 ![A single forked tree at entry and at 10, 30, 60 and 120 seconds](2026-12-31-japanese-maple/growth.png)
 
@@ -56,16 +74,16 @@ Use [Planted Tank’s controls](../../wfsource/source/oas/plantedtanksettings.oa
 
 *Form mockup. Growth controls time and variation. Tree controls wood, foliage, colour and sway. View controls the camera and measuring aids.*
 
-| Setting | First build | Behaviour |
+| Setting | Default | Behaviour |
 |---|---|---|
 | Growth speed | 1× | Paused, ¼×, ½×, 1×, 2×, 4× and 8×. Changing rate preserves age. |
 | Initial age | 0 seconds | Set the starting point through 120 seconds for repeatable checks. |
-| Seed | Fixed for the first review | Replay a variation. A new seed restarts growth at the selected age and changes orientation and wind phase. |
-| Random seed on entry | Off for review | Opt into a different variation on entry like Planted Tank. |
+| Seed | 42 | Replay a variation. A new seed restarts growth at the selected age and changes orientation and wind phase. |
+| Random seed on entry | Off | Opt into a different variation on entry like Planted Tank. |
 | Grid, player, rulers, wood, leaves, leaf sprays | On | Switch each layer independently without disturbing the clock. |
 | Sway | On | Keep the base anchored. Pause freezes motion too. |
-| Leaf colour | Summer | Preview spring, summer and autumn on the same tree. Winter exposes the woody silhouette. |
-| Camera | Full tree | Switch to player follow for walking and an orbit for comparisons. |
+| Leaf colour | Autumn | Preview spring, summer and autumn on the same tree. Winter exposes the woody silhouette. |
+| Camera view | Growth tour | Choose Full tree for measurements, Follow player for walking or Orbit to keep circling. |
 | Display and About | Standard | FPS, mipmapping and the level card. |
 
 Use the standard settings form. Hold Space on desktop. Let the director read the exported field indices by name. A camera or visibility change must leave age and seed alone.

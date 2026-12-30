@@ -2,11 +2,11 @@
 
 A standalone measuring scene. [Illustrated plan and captures](../../docs/plans/2026-12-31-japanese-maple.md) · [Leaf development](../../docs/investigations/2026-12-31-japanese-maple-growth.md)
 
-Start at seed 42 with a small sapling and watch it grow for 120 simulated seconds. The Baseline player is 1.8 units tall. Long ticks mark metres, intermediate ticks half metres and the smallest ticks tenths. The horizontal ruler spans eight metres. The upright is four metres tall. The grid has one-metre divisions and a heavier line every ten metres.
+The level starts with autumn foliage, seed 42 and a 120-second growth tour. The Baseline player is 1.8 units tall. Long ticks mark metres, intermediate ticks half metres and the smallest ticks tenths. The horizontal ruler spans eight metres. The upright is four metres tall. The grid has one-metre divisions and a heavier line every ten metres.
 
-Walk with the directional controls. B returns to spawn. Hold Space to open the desktop settings. **View** offers the whole tree, a camera following the player, and an orbit. Switch off the player and rulers independently. Hiding the floor leaves its collision active. Tree and ruler meshes are visual guides.
+Walk with the directional controls. B returns to spawn. Hold Space to open the desktop settings. Under **View → Camera view**, **Growth tour** follows the first fork and outer branches, rises above the canopy and finishes at the measuring view. **Full tree** holds that view at any age. **Orbit** circles the tree even when growth is paused. **Follow player** tracks the walker. Returning to the tour picks up at the current age. The camera can take a moment to settle after a large seek. Switch off the player and rulers independently. Hiding the floor leaves its collision active. Tree and ruler meshes are visual guides.
 
-**Growth** changes playback from paused through 8×. Changing Initial age seeks to that time. A seed change restarts at the selected initial age. The seed maps to one of 256 orientations and wind phases of the same branching structure. Random seed on entry is an authored option. **Tree** switches wood, leaves, extra textured leaf sprays and sway. Leaf colour previews the seasons at the current age. Winter hides foliage. Leaves do not fall individually.
+**Growth** changes playback from paused through 8×. Changing Initial age seeks to that time. A seed change restarts at the selected initial age. The seed maps to one of 256 orientations and wind phases of the same branching structure. Random seed on entry is an authored option. **Tree** switches wood, leaves, extra textured leaf sprays and sway. **Tree → Leaf colour** starts on **Autumn** and previews each season at the current age. Winter hides foliage. Leaves do not fall individually.
 
 ## Rebuild and inspect
 
@@ -20,15 +20,16 @@ scripts/in-linux-container.sh xvfb-run -a -s '-screen 0 1600x900x24' python3 wfl
 
 The local alternative is `WF_LEVEL_BUILD_HOST=1 bash wflevels/japanese_maple/build.sh` with Blender, Pillow, the Rust tools and the matching Blender extension installed. Run the generated `wflevels/japanese_maple-standalone.iff` with the engine’s `-L` option. The desktop test writes to `build-docker/maple-evidence/`. It exercises live settings through the existing property setter and debug bridge, plus native player input. It does not navigate the on-screen form.
 
-The generator appends selected actors from Baseline, then writes an editable `japanese_maple.blend` and exports it. Scrub frames 1–3601 at 30 fps. Blender shows the summer geometry. The director uses piecewise linear weights, live tints and an additive wind pose. Blender’s default interpolation and the preview shading of the textured sprays differ. The source generator owns the scene and replaces the generated file on rebuild.
+The generator appends selected actors from Baseline, then writes an editable `japanese_maple.blend` and exports it. Scrub frames 1–3601 at 30 fps. The Blender Review camera samples the [growth tour](tour.py) every half second and previews the autumn tint for seed 42. The director uses piecewise linear weights, live tints and an additive wind pose. Blender interpolates between samples and approximates the tint of the textured sprays. The wind pose is available as a shape key. The source generator owns the scene and replaces the generated file on rebuild.
 
 ## Cast1 build
 
 Run `bash wflevels/japanese_maple/device_apk.sh` after rebuilding the standalone level. It packs the level, invokes the opt-in Maple release variant in the Android container, checks that the bundle matches, and prints the frozen APK path. The launcher resources are tracked. Regenerate them with `python3 wflevels/japanese_maple/launcher.py` if the leaf design changes.
 
-The separate app is `org.worldfoundry.wf_game.maple`. The coordinator knows its launcher as `japanese-maple`. Check the queue first and use the frozen APK for a complete coordinator session.
+The separate app is `org.worldfoundry.wf_game.maple`. The coordinator knows its launcher as `japanese-maple`. Set `apk` to the frozen path. Register the replacement when the APK changes, check the queue and use a complete coordinator session.
 
 ```sh
+task -d ../chromecast-coordinator chromecast:app:register APP=japanese-maple APK="$apk" ACTIVITY=android.app.NativeActivity REPLACE=true
 task chromecast:queue
 task chromecast:record DEVICE=chromecast-test-01 APP=japanese-maple APK="$apk" DURATION=150 ASYNC=true
 ```

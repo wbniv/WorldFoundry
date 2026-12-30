@@ -1,9 +1,14 @@
 | Date | Change |
 |------|--------|
+| [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/49e5da3a9) | Compare Japanese maple design sketches with desktop growth and seasonal captures |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/5144a23f8) | Illustrate the maple view, controls, branching and leaf growth |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/09b8a4ae5) | Plan a growing Japanese maple with Baseline player, grid and rulers |
 
 <!--history-meta v1
+49e5da3a9	author	Will Norris
+49e5da3a9	added	29
+49e5da3a9	deleted	9
+49e5da3a9	files	1
 5144a23f8	author	Will Norris
 5144a23f8	added	14
 5144a23f8	deleted	0

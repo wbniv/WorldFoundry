@@ -157,3 +157,46 @@ for i,(sec,age) in enumerate([(0,.12),(10,.32),(30,.56),(60,.79),(120,1)]):
     fork(x,290,.1,72,4)
     text(x,334,str(sec)+' s',22,gold,'Bold',True)
 finish('growth')
+
+# Read the actual runtime track so the diagram stays in sync with Blender.
+import sys
+sys.path.insert(0, str(base.parents[2]/'wflevels/japanese_maple'))
+from tour import pose
+
+start(594)
+text(36,45,'GROWTH TOUR    /    TOP VIEW',18,mint,'Black')
+text(589,45,'SEED 42    /    CAMERA HEIGHT ABOVE THE GRID',18,mint,'Black')
+
+def project(p):
+    return 278+p[0]*46,255-p[1]*46
+
+for i in range(-5,6):
+    x,_=project((i,0))
+    line(x,71,x,531,'#47615A')
+for j in range(-6,5):
+    _,y=project((0,j))
+    line(48,y,508,y,'#47615A')
+dot(278,255,9,coral)
+text(296,261,'Trunk',17)
+track = [project(pose(i/4)[0]) for i in range(481)]
+for p,q in zip(track,track[1:]):
+    line(*p,*q,gold,3)
+for i in [48,164,251,346,433]:
+    x,y=track[i]
+    u,v=track[i+2]
+    angle=math.atan2(v-y,u-x)
+    for turn in (-.57,.57):
+        line(x,y,x-12*math.cos(angle+turn),y-12*math.sin(angle+turn),gold,3)
+for i,(age,label) in enumerate([(0,'First shoot'),(18,'Low fork'),(52,'Back of the crown'),
+                                (78,'Outer branch'),(90,'Over the canopy'),(120,'Full tree and rulers')]):
+    p=pose(age)[0]
+    y=108+i*78
+    for x0,y0 in [project(p),(606,y)]:
+        dot(x0,y0,17,gold)
+        text(x0,y0+6,str(i+1),18,ink,'Black',True)
+    text(646,y+7,f'{age} s',21,gold)
+    text(728,y+7,label,23)
+    text(1064,y+7,f'{p[2]:.2f} m',21,mint)
+    line(588,y+38,1150,y+38,'#47615A')
+text(48,570,'Each square is one metre wide.',18,mint)
+finish('tour')
