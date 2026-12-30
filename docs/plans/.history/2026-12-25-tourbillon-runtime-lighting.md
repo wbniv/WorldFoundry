@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-26](https://github.com/wbniv/WorldFoundry/commit/94426d362) | Record the engine's new lamps: what works on the desktop, how it was checked, and the packs for cast1 |
 | [2026-12-26](https://github.com/wbniv/WorldFoundry/commit/751d54880) | Review the first half of Phase 3, and start the engine's new lamps on the desktop |
 | [2026-12-26](https://github.com/wbniv/WorldFoundry/commit/f2af09953) | Record the lighting study's Phase 3, first half: lamps and the open form hold 30 fps on cast1 |
 | [2026-12-26](https://github.com/wbniv/WorldFoundry/commit/55f60ebbc) | Draw the standing form's backgrounds with a plain shader, so the open form holds 30 fps on cast1 |
@@ -16,6 +17,11 @@
 | [2026-12-25](https://github.com/wbniv/WorldFoundry/commit/c0b573b86) | Plan the tourbillon runtime lighting study |
 
 <!--history-meta v1
+94426d362	author	Will Norris
+94426d362	added	17
+94426d362	deleted	2
+94426d362	files	1
+94426d362	body	Results under the engine lighting plan's own steps, with pictures and the check scripts; Lamps in a\nplace in the lighting HOWTO; the Lamp mailboxes; and what cast1 said about the first half.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqMvEdss8qsJZt9F1Uc
 751d54880	author	Will Norris
 751d54880	added	15
 751d54880	deleted	1

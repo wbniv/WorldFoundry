@@ -1,8 +1,14 @@
 | Date | Change |
 |------|--------|
+| [2026-12-30](https://github.com/wbniv/WorldFoundry/commit/8a4b1a073) | Engine limits: all five checks pass on the desktop |
 | [2026-12-30](https://github.com/wbniv/WorldFoundry/commit/41dde7e48) | Engine limits stop loudly in every build |
 
 <!--history-meta v1
+8a4b1a073	author	Will Norris
+8a4b1a073	added	34
+8a4b1a073	deleted	8
+8a4b1a073	files	1
+8a4b1a073	body	Release and assertions builds, 95 standalone levels, three damaged levels.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPvBDrRFhhj8ZVgcfm
 41dde7e48	author	Will Norris
 41dde7e48	added	89
 41dde7e48	deleted	0

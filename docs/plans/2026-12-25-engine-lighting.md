@@ -1,6 +1,6 @@
 # Engine lighting: lamps for every material, shadows and long highlights
 
-**Status:** steps 1 to 3 built and checked on the desktop 2026‑12‑26 ([results](#results-of-steps-1-to-3-on-the-desktop)), all off by default. Merged the same day. **Their cost on cast1 is not measured yet.** Steps 4 to 9 are for later. · **Asked:** "i am more than open to extending engine's lighting capabilities […] compare lighting capabilities and try to achieve at least parity"
+**Status:** steps 1 to 3 built and checked on the desktop 2026‑12‑26 ([results](#results-of-steps-1-to-3-on-the-desktop)), all off by default. Merged the same day. **On cast1 (measured 2026‑12‑30) near lamps and beams hold 30 fps; ring shadows and the strip lamp do not** ([numbers](#what-each-costs-on-cast1)). Steps 4 to 9 are for later. · **Asked:** "i am more than open to extending engine's lighting capabilities […] compare lighting capabilities and try to achieve at least parity"
 
 ## Context
 
@@ -136,19 +136,33 @@ The four new rows, after Movement on the Lighting sheet, here with every one cha
 | Every Lighting row | All 42 change the picture |
 | A form open over a loading level | 1 passed |
 
-**Not run again:** the shadow reference, the Debug build and the shader compile test. Nothing here says what a lamp costs on cast1.
+**Not run again:** the shadow reference, the Debug build and the shader compile test. What a lamp costs on cast1 was measured later, [below](#what-each-costs-on-cast1).
 
-### Waiting for cast1
+### What each costs on cast1
 
-Two packs of lamps, each level launched three times, 60 seconds a run. They hold test builds, so the shipped pack goes back afterwards.
+2026‑12‑28 to 2026‑12‑30, one camera lap of 60 seconds a launch, installed pack checked by hash. Brushed metal is on every part, except where the table says plain. The lap does not start with the recording, so the close-up falls at a different time in each launch. The table therefore gives each launch's slowest 20 seconds in a row instead of 20–40 s.
 
-| Pack in `~/tmp/wf-clocks-codex/` | Hash | Levels |
-|---|---|---|
-| `clocks-tourbillon-phase3b-alone.apk` | `a2af807a` | `sun1` (to compare with), `near`, `spot`, `nearplain`, `shade1`, `strip` |
-| `clocks-tourbillon-phase3b-together.apk` | `ce1799ee` | `ship`, `sun3` (to compare with), `shade3`, `all1`, `all3` |
-| `clocks-baseline-form.apk` | `b5293fe9` | `baseline`, one launch with its form open, for the clock's [step 10](2026-12-25-tourbillon-runtime-lighting.md) |
+| Setup | Name | Launches | Mean fps | Slowest 20 s, fps | Holds 30 |
+|---|---|---:|---|---|---|
+| Shipped settings | `ship` | 3 | 42.1, 42.1, 39.7 | 30.2, 30.1, 34.2 | yes |
+| One lamp, far away | `sun1` | 2 | 30.2, 30.1 | 29.9, 29.9 | yes |
+| One lamp, near | `near` | 2 | 30.0, 30.0 | 29.9, 29.9 | yes |
+| One lamp, near, plain metal | `nearplain` | 2 | 33.9, 33.4 | 29.9, 29.9 | yes |
+| One lamp, near, narrow beam | `spot` | 2 | 30.0, 30.0 | 29.9, 29.9 | yes |
+| One strip lamp | `strip` | 2 | 26.4, 26.5 | 20.2, 24.0 | **no** |
+| One lamp, ring shadows | `shade1` | 2 | 24.8, 25.0 | 18.4, 19.9 | **no** |
+| One lamp, everything on | `all1` | 3 | 18.5, 18.4, 18.1 | 13.7, 13.9, 14.4 | **no** |
+| Three lamps, far away | `sun3` | 3 | 30.0, 30.0, 30.0 | 29.9, 29.9, 29.9 | yes |
+| Three lamps, ring shadows | `shade3` | 3 | 12.0, 12.0, 12.0 | 8.3, 8.2, 8.2 | **no** |
+| Three lamps, everything on | `all3` | 3 | 8.9, 9.1, 9.0 | 5.7, 5.8, 5.9 | **no** |
 
-The first launch also logs `modern backend: N varying vectors`, cast1's own limit. What each one switches on is in [`cast-variants.sh`](2026-12-25-engine-lighting/checks/cast-variants.sh). If shadows from three lamps cost too much, the first cut is to let only the first lamp cast them: one line, `SHADOWED` in [`lighting.py`](../../wflevels/triple_axis_tourbillon/lighting.py).
+- **Step 1, a lamp in a place, costs nothing you can see.** Near lamps and beams hold 30, like the far lamp.
+- **Step 2, ring shadows, costs too much,** even from one lamp. The planned first cut, only the first lamp casting them, would still leave three lamps below 30, because one lamp alone drops to 18 to 20.
+- **Step 3, the strip, costs too much on Brushed metal everywhere.** Its slow part is not the close-up but the last 20 seconds of the recording. A strip on fewer brushed parts was not measured.
+- **Two launches, not three, for the six setups of the first pack.** Earlier launches of `near` and `sun1` ended on 2026‑12‑27, and the coordinator deletes a job's files after a day. The launches that count agree closely.
+- **cast1 allows 31 varying vectors,** so the 13 of the largest program leave plenty of room.
+
+Packs in `~/tmp/wf-clocks-codex/`: `clocks-tourbillon-phase3b-alone.apk` (`a2af807a`) for `sun1`, `near`, `nearplain`, `spot`, `strip` and `shade1`, and `clocks-tourbillon-phase3b-together.apk` (`ce1799ee`) for the rest. What each one switches on is in [`cast-variants.sh`](2026-12-25-engine-lighting/checks/cast-variants.sh). Jobs: `ship` J‑17ac4a771676, J‑482f330d9a13, J‑8d6abf4caf10; `sun1` J‑89222bfb6816, J‑549a1455f5be; `near` J‑faa6b6174f5a, J‑43d7da4ec299; `nearplain` J‑6a02d336cd09, J‑e46404a9345d; `spot` J‑7955fe219f01, J‑5b31905bf568; `strip` J‑f3bd94352eae, J‑119b5122123a; `shade1` J‑90235dfdcda5, J‑f70fbe874ff4; `all1` J‑0db544793cbb, J‑1505ca08123b, J‑57495a6380a3; `sun3` J‑f938df754d1e, J‑bf104adfd652, J‑b1d7a8596c50; `shade3` J‑d6cfb3dcd7ea, J‑6d211d2b7e30, J‑030a15484a77; `all3` J‑5f6e214f9790, J‑e383635c0e29, J‑744ddf951754.
 
 ## Decisions for you
 
@@ -330,7 +344,7 @@ Steps 4 to 9; more than three lamps; ray tracing, live bounced light, screen-spa
     **PASS.** In `side` the lamp is almost level with a ring, whose half-shadow is wide there: the engine is off by about 0.15 in it. The reference uses plain washers too, so it does not test the slots, which cast no light through by design.
 5. cast1: three launches for each step switched on alone and all together, with the 20–40 s close-up reported separately. At least 30 fps, or the step stays off.
 
-    **NOT RUN.** cast1 was out of reach while this was built. It is back, and the measurements start once you have tried the first half there. The packs are ready ([above](#waiting-for-cast1)), and every row is off by default.
+    2026‑12‑30, the table [above](#what-each-costs-on-cast1). **PASS for a lamp in a place** (`near`, `nearplain`, `spot`: 29.9 in the slowest 20 seconds, two launches each). **FAIL for ring shadows** (`shade1` 18 to 20, `shade3` 8) **and the strip** (`strip` 20 to 24), and so for everything together (`all1` 14, `all3` 6). By the rule of this step those two stay off, as they are by default.
 6. Metal: a level with a lamp still draws, and the log says once that the lamp is treated as a sun.
 
     `tests/test_material_shaders.py::test_unsupported_backend_reports_a_lamp_once_and_keeps_its_sun` builds a renderer that inherits the same default as Metal and sends it a lamp in three frames. The log holds one line:
@@ -346,12 +360,12 @@ Steps 4 to 9; more than three lamps; ray tracing, live bounced light, screen-spa
 - [x] **Tests.** Steps 1 to 4, and a Debug build with the address sanitizer with every row on, at Distance 99 with Raise −90, and at the defaults: no report.
 - [x] **Baseline failures.** Two in `test_clock_dependencies.py` (Iceland, Mirror Cove) need files this sparse checkout leaves out, and so do 40 cases of `test_global_level_settings.py`. Its rule for on/off settings fails on the Balcony's and Midnight Painters' sheets, which this work does not touch.
 - [x] **Generated files.** The light and tourbillon schemas, the clock's two level files, its actor map and capabilities, and the phone settings. Other levels keep their files.
-- [ ] **Real target.** cast1 measurements are still to come (step 5).
+- [x] **Real target.** 27 launches on cast1 (step 5); two each, not three, for six of the setups.
 - [x] **Evidence.** Under steps 1 to 4 and 6; the pictures are in the results.
-- [x] **Shared state restored.** Nothing was put on a device.
+- [x] **Shared state restored.** The full Clocks pack is back on cast1 (J‑4a2680abc92b), installed hash `466f4a05` checked.
 - [x] **Docs.** The lighting HOWTO's Lamps in a place, the shader HOWTO, the scripted light controls, the level README and the clock's plan. After the merge: the actor reference, the level building and troubleshooting guides, the command-line switches, the level checklist, the cast1 measuring guide, the survey and the engine comparison.
 - [ ] **TODO.** The coordinator keeps it.
 - [x] **Commits.** On `tourbillon-lighting`: `d1d5575da` lamps, `383927fbc` shadows, `8e8add953` strip, `55469f9f1` a form over a loading level, `b8b426d00` the checkbox, `e89dd540c` the varying limit. Checked again and merged into `2026-new-level` the same day.
 - [ ] **Cleanup.** The worktree stays for the measurements.
 
-**Not verified:** anything on cast1, above all the cost of each step in the 20–40 s close-up and the stop when programs are first linked; Apple Metal; the web; impasto under a lamp in a real level (checked on the renderer alone); how it looks to you. No feature of steps 4 to 9 has been measured.
+**Not verified:** the stop on cast1 when programs are first linked; the strip on fewer brushed parts there; Apple Metal; the web; impasto under a lamp in a real level (checked on the renderer alone); how it looks to you. No feature of steps 4 to 9 has been measured.

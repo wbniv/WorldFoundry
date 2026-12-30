@@ -39,8 +39,46 @@ Two faults in the containers came up on the way. `Array::end()` returned the beg
 
 ## Not covered
 
-- **Memory.** A larger index range does not make a large level fit. The 10,000-gnome probe ran out of room pool before geometry was shared, and has not been repeated since. That stays in `TODO.md`.
 - **Other arbitrary limits.** The order table, mailbox and render-object checks still use 10,000.
+
+## How close the levels come
+
+Checked on 2026‑12‑30. Each level's see-through faces were counted from its `.lev` and mesh files, leaving out Mesh mattes, which never enter the queue. No setting can draw more than that. A temporary counter in the engine then measured the peak with every slider at its maximum, for the 33 levels with sliders. Where everything see-through was on screen, the two agree exactly: Blue Shrimp, Crabs, Tide Harbour, Bruegel, Faery Garden and Iceland.
+
+| Level | Ceiling | Measured peak |
+|---|---:|---:|
+| Jellyfish | 7,982 (13 animals of 614; the slider stops at 12 companions) | 7,982 |
+| Walden Pond | about 7,124 (rain and snow never show together) | 3,194 |
+| Lionfish | 6,720 | not run at maximum: no sliders |
+| Blue Shrimp | 6,528 | 6,528 |
+| Crabs | 6,310 | 6,310 |
+| Every other level read | 5,888 or less | 1,432 or less |
+
+- Walden Pond was measured in five weathers against no ice, patchy ice and continuous ice, with the other effects turned up. Rain with no ice drew the most.
+- Scripts can also fade solid objects, which the file count leaves out. Only Advent, Tide Harbour, the Tourbillon and the two Walden levels do it, on parts too few to matter: the largest is Tide Harbour's skyline, 4,155 triangles, which with everything else there comes to about 5,000.
+- Faery Garden and Under the Beech ran out of time at maximum on a busy PC. Their peaks are for part of the run.
+- Not counted: `marble-madness-3d-astra`, `snowgoons`, `teleport_regression` and `unloaded_actor_regression` (no `.lev` beside them), and the four Mario levels and `yak_gait_study` (meshes the script could not read). They ran at their defaults without a stop.
+
+## Memory at 10,000 actors
+
+The gnome benchmark was built with 10,000 gnomes (10,015 slots) and run in the release engine. It fits.
+
+| Object pool | Room pool | Gnomes shown | Loads | Result |
+|---:|---:|---:|---:|---|
+| 10 MB | 48 MB (as authored) | 1 | 1 | stops: the 64 MB engine heap is 7,088 bytes short |
+| 10 MB | 40 MB | 1 | 1 | runs |
+| 10 MB | 20 MB | 10,000 | 3 | runs |
+| 10 MB | 20 MB | 0 | 1 | runs |
+| 10 MB | 12 MB, 8 MB | 1 | 1 | runs |
+| 10 MB | 5 MB, 1 MB | 1 | 1 | stops: room pool full |
+| 7 MB | 20 MB | 1 | 1 | runs |
+| 6.2 MB | 20 MB | 10,000 | 1 | runs |
+| 5.5 MB | 20 MB | 1 | 1 | runs |
+| 4 MB | 20 MB | 1 | 1 | stops: object pool full |
+
+Every stop names its pool. The earlier failure, a 193,136-byte allocation in a 48,000,000-byte room pool, came from each gnome holding its own geometry. Shared geometry removed it. A level this size has to ask for a smaller room pool, because the engine heap is 64 MB on Android too. The shipped benchmark stays at 0–4,000 gnomes. Frame rate at 10,000 was not measured.
+
+`wflevels/beech_bench/generate.py` no longer built: the gnome data gained a fourth value for each part. That is fixed.
 
 ## Verification
 
@@ -52,7 +90,7 @@ Two faults in the containers came up on the way. `Array::end()` returned the beg
     39 passed in 61.61s (0:01:01)
     ```
 
-    **PASS.** Before the fix both queue-limit cases failed, and the actor cases did not compile because the checks did not exist.
+    **PASS**, and again on 2026‑12‑30 with the benchmark fix (39 passed in 54.58s; cargo 27 passed). Before the fix both queue-limit cases failed, and the actor cases did not compile because the checks did not exist.
 2. `cargo test` in `wftools/levcomp-rs`.
 
     ```
@@ -108,8 +146,8 @@ Two faults in the containers came up on the way. `Array::end()` returned the beg
 - [x] **Before and after evidence.** n/a: nothing visible changes.
 - [x] **Shared state restored.** Nothing was put on a device.
 - [x] **Docs.** This plan.
-- [x] **TODO.** The queue item is `[verify T3]`; the actor item keeps its memory question.
+- [x] **TODO.** The queue item is `[verify T3]`; the actor memory item is done.
 - [x] **Commits.** `41dde7e48`, and the commit that records these results, on `2026-new-level`.
 - [x] **Cleanup.** The worktree, its builds and the branch are removed after the push.
 
-**Not verified:** Android, and levels at their highest settings or over a long run, where more see-through faces may be drawn.
+**Not verified:** Android.

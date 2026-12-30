@@ -52,7 +52,7 @@ def gnome():
         if g["layer"] not in ("Worker0", "Hat0", "Tool0"):
             continue
         vs = g["vertices"]
-        for m, c, _ in g["items"]:
+        for m, c, *_ in g["items"]:
             mat = Matrix([m[i : i + 4] for i in range(0, 16, 4)]).transposed()
             start = len(vertices)
             for i in range(0, len(vs), 3):

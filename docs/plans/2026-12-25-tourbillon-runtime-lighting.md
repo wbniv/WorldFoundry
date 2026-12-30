@@ -237,9 +237,9 @@ flowchart TD
 
 Will, 2026‑12‑25: "i am more than open to extending engine's lighting capabilities". The [survey](../investigations/2026-12-25-lighting-capabilities-survey.md) of six other engines is done, and the [engine lighting plan](2026-12-25-engine-lighting.md) takes its first three gaps as the second half of this phase:
 
-Built and checked on the desktop 2026‑12‑26, all four rows off by default ([results and pictures](2026-12-25-engine-lighting.md#results-of-steps-1-to-3-on-the-desktop)). What they cost on cast1 is still to be measured. The sketch that came first:
+Built and checked on the desktop 2026‑12‑26, all four rows off by default ([results and pictures](2026-12-25-engine-lighting.md#results-of-steps-1-to-3-on-the-desktop)). On cast1 near lamps and beams hold 30 fps; ring shadows and the strip do not ([numbers](2026-12-25-engine-lighting.md#what-each-costs-on-cast1)). The sketch that came first:
 
-Built and checked on the desktop 2026‑12‑26, all four rows off by default ([results and pictures](2026-12-25-engine-lighting.md#results-of-steps-1-to-3-on-the-desktop)). What they cost on cast1 is still to be measured. The sketch that came first:
+Built and checked on the desktop 2026‑12‑26, all four rows off by default ([results and pictures](2026-12-25-engine-lighting.md#results-of-steps-1-to-3-on-the-desktop)). On cast1 near lamps and beams hold 30 fps; ring shadows and the strip do not ([numbers](2026-12-25-engine-lighting.md#what-each-costs-on-cast1)). The sketch that came first:
 
 [![A sun, a close lamp, a spot, a strip, and ring shadows](2026-12-25-engine-lighting/lamps.png)](2026-12-25-tourbillon-runtime-lighting/light.html?idea=new)
 
@@ -957,14 +957,14 @@ Bloom around the highlights; changing the clock's shapes; bringing the engine's 
 
     **Frame rates: PASS.** Every combination holds 30 fps in the close‑up on the final engine; Showcase at depth 0%, opacity 70% dips to 29 between 20 and 30 seconds. The `d50` rows and `o70` rows marked `_new` ran before one last change, which touches only depth 0%, opacity 100%; `lamp3_d50_o70_fin` is one launch after it, and agrees.
 
-    **Baseline on cast1: FAIL, then fixed; not yet run again.** The first two tries never got that far (`--open-form` refused a level whose form starts with a list; the coordinator restarted). The third stayed on the loading screen for good. A form open before a level's first frame paused the level before its camera was set, so nothing was ever drawn. The same would happen to a viewer who holds the menu key while a level that pauses is loading. A form now pauses a level only once it has something to show. On the desktop, before and after, with `tests/test_form_over_a_loading_level.py`:
+    **Baseline on cast1: PASS on 2026‑12‑30** (J‑af30d648d9d5, pack `b5293fe9`). The form opens over the loading level and stays up at 30.0 fps for the whole minute. The level is paused behind it: update time is 0.0000 ms in the 18 profile windows after the form opened. **Before that it failed and was fixed.** The first two tries never got that far (`--open-form` refused a level whose form starts with a list; the coordinator restarted). The third stayed on the loading screen for good. A form open before a level's first frame paused the level before its camera was set, so nothing was ever drawn. The same would happen to a viewer who holds the menu key while a level that pauses is loading. A form now pauses a level only once it has something to show. On the desktop, before and after, with `tests/test_form_over_a_loading_level.py`:
 
     ```
     engine before: AssertionError: the screen stayed blank behind the form
     engine after:  1 passed
     ```
 
-    Step 9 is not affected: there Baseline had run for 3 to 4 seconds before its form opened. The pack for another try on cast1 is `clocks-baseline-form.apk`. The coordinator re-added cast1 by itself after the time-out (J‑a56e5293736b).
+    Step 9 is not affected: there Baseline had run for 3 to 4 seconds before its form opened. The pack used on cast1 is `clocks-baseline-form.apk`. The coordinator re-added cast1 by itself after the time-out (J‑a56e5293736b).
 
     cast1 went offline at about 15:39 on 2026‑12‑26. The computer that runs the coordinator lost its Wi‑Fi access point at 15:38:36, and afterwards neither Cast offered Wireless debugging any more. That the TVs switched it off when they lost the same access point is likely, not proven.
 
@@ -975,7 +975,7 @@ Bloom around the highlights; changing the clock's shapes; bringing the engine's 
 - [ ] **Generated files.** Phase 1 changes none that ship: the default level is byte for byte the same. Phase 2 rebuilt the clock’s two level files, its settings schema and the phone settings; the default picture is the same (step 2). Phase 3 rebuilt the same files; a second build gives the same bytes.
 - [ ] **Real target.** Phases 0 and 1: nine launches on cast1. Phase 2: 33 launches and 4 recordings of the final shader, 10 launches of the first version. Phase 3: 59 launches on cast1.
 - [ ] **Evidence.** Raw output is under steps 1 to 6; the pictures are in the results. Phase 3: steps 1 to 3 and 8 to 10.
-- [ ] **Shared state restored.** After Phases 0 and 1: the full pack is back on cast1, checked by hash, with its clock on Random. After Phase 2 the same: job J‑c3d993a49db2, installed hash 47c5293a…, clock on Random. Phase 3: **not yet.** cast1 holds a test pack. The restore, J‑9e36bf990c47, is queued behind two checks and runs when cast1 is back. It installs the full pack 18e1ccb4…, which cast1 held before this phase and is newer than 47c5293a…; check its installed hash, and that the clock is on Random.
+- [ ] **Shared state restored.** After Phases 0 and 1: the full pack is back on cast1, checked by hash, with its clock on Random. After Phase 2 the same: job J‑c3d993a49db2, installed hash 47c5293a…, clock on Random. Phase 3: the full pack is back, J‑4a2680abc92b, installed hash `466f4a05` checked. The clock is on Random and Clocks is the selected screensaver, checked 2026‑12‑30.
 - [ ] **Docs.** Phase 1: level README, the painted textures and cast1 measuring guides. Phase 2: level README, the shader HOWTO’s Metal section. Phase 3: level README; the lighting, shaders and combine-levels HOWTOs; level building; scripting languages.
 - [ ] **TODO.**
 - [ ] **Commits.** Phase 2: `dc163ae41`, `195195e4b`, `fd41ddca3` on `tourbillon-lighting`. Phase 3: `7f1ce2655`, `55f60ebbc`, and the one that records step 10.
