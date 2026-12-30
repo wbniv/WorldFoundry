@@ -10,6 +10,7 @@ TYPEHEADER(Maple Settings,MapleSettings)
     PROPERTY_SHEET_HEADER(Tree,0)
     TYPEENTRYBOOLEAN(Wood,,1,SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Show trunk and branches")
     TYPEENTRYBOOLEAN(Leaves,,1,SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Show leaf pairs outside winter")
+    TYPEENTRYBOOLEAN(Leaf sprays,,1,SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Fill the gaps between individual leaves with textured sprays")
     TYPEENTRYINT32(Leaf colour,,0,3,0,"Summer|Spring|Autumn|Winter",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Preview a season without changing growth")
     TYPEENTRYBOOLEAN(Sway,,1,SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Let growing shoots move in a breeze")
     PROPERTY_SHEET_FOOTER

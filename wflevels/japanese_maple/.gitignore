@@ -1,0 +1,8 @@
+*
+!.gitignore
+!*.py
+!*.sh
+!*-standalone.iff.txt
+!README.md
+!actor-map.json
+!settings-capabilities.json

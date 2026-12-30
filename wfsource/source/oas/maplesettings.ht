@@ -21,6 +21,7 @@
     int32 Randomseedonentry;        /* Default: 0 */
     int32 Wood;        /* Default: 1 */
     int32 Leaves;        /* Default: 1 */
+    int32 Leafsprays;        /* Default: 1 */
     int32 Leafcolour;               /* Minumum: 0 Maximum: 3 Default: 0 */
     int32 Sway;        /* Default: 1 */
     int32 Cameraview;               /* Minumum: 0 Maximum: 2 Default: 0 */

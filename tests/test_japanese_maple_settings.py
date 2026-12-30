@@ -22,12 +22,12 @@ def test_maple_controls():
     result = json.loads(subprocess.check_output([catalog, OAS / 'maplesettings.oad']))
     fields = {f['key']: f for f in result['fields']}
     live = {'Growth speed', 'Initial age', 'Seed', 'Grid', 'Player visible', 'Rulers',
-            'Sway', 'Camera view', 'Wood', 'Leaves', 'Leaf colour', 'Show framerate', 'Mipmapping'}
+            'Sway', 'Camera view', 'Wood', 'Leaves', 'Leaf sprays', 'Leaf colour', 'Show framerate', 'Mipmapping'}
     assert {name for name, f in fields.items() if f['live']} == live
     for name, high, default in [('Growth speed', 6, 3), ('Initial age', 120, 0),
                                 ('Camera view', 2, 0), ('Leaf colour', 3, 0),
                                 ('Seed', 65535, 42), ('Random seed on entry', 1, 0)]:
         field = fields[name]
         assert (field['min'], field['max'], field['default']) == (0, high, default)
-    for name in ['Grid', 'Player visible', 'Rulers', 'Wood', 'Leaves', 'Sway']:
+    for name in ['Grid', 'Player visible', 'Rulers', 'Wood', 'Leaves', 'Leaf sprays', 'Sway']:
         assert fields[name]['default'] == 1

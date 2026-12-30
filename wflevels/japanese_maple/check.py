@@ -1,0 +1,143 @@
+"""Run in a dedicated display with an isolated engine and a local debug bridge."""
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import time
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+sys.path.insert(0,str(ROOT/'tests'))
+from debug_bridge_client import BridgeClient
+
+OUT = ROOT/'build-docker/maple-evidence'
+ENGINE = os.environ.get('WF_GAME','/build/maple-engine/src/engine/wf_game')
+ids = json.loads((HERE/'actor-map.json').read_text())['indices']
+D, P = ids['Director'], ids['Player']
+PORT = 17863
+
+
+def check(client):
+    def wait(until, description, timeout=15):
+        end = time.monotonic()+timeout
+        while not until():
+            if time.monotonic()>end:
+                raise AssertionError((description,client.mailbox_values))
+            time.sleep(.05)
+
+    def value(m, actor=D):
+        return client.mailbox_values.get((actor,m))
+
+    def shot(name):
+        path = str(OUT/(name+'.png'))
+        client.send(dict(op='screenshot',filename=path))
+        assert client.wait_for(lambda m:m.get('op')=='screenshot_done' and m.get('filename')==path,
+                               timeout=30),name
+        print(name, value(121), value(130), flush=True)
+
+    for m in [100,101,102,103,104,105,120,121,122,127,128,129,130,135]:
+        client.watch(D,m)
+    for m in [3009,3010,3011,3014]:
+        client.watch(P,m)
+    wait(lambda:value(120)==1,'director started')
+    shot('entry')
+    wait(lambda:(value(121) or 0)>.3,'time advances')
+    assert value(130)==0, 'morph error'
+    # Test-only harness uses the existing property setter once per change.
+    # Keep the compiled director's m-tick intact.
+    catalog = json.loads((HERE/'settings-capabilities.json').read_text())
+    fields = {row['key']:int(row['id']) for section in catalog['objects'] for row in section['settings']}
+    client.send(dict(op='reload_script',idx=D,source=(
+        f'133 read-mailbox if 134 read-mailbox {ids["MapleSettings"]} 133 read-mailbox property! '
+        '135 write-mailbox 0 133 write-mailbox then m-tick')))
+    time.sleep(.35)
+    def set_field(key,n):
+        client.set_mailbox(135,-1,D)
+        wait(lambda:value(135)==-1,'reset write flag')
+        client.set_mailbox(134,n,D)
+        client.set_mailbox(133,fields[key],D)
+        wait(lambda:value(135)==1,key)
+        time.sleep(.2)
+
+    set_field('Growth speed',0)
+    paused = (value(121),value(122))
+    time.sleep(.4)
+    assert paused == (value(121),value(122))
+    for age in [10,30,60,120]:
+        set_field('Initial age',age)
+        wait(lambda:value(121)==age,'seek')
+        shot(str(age))
+    set_field('Leaf sprays',0)
+    assert value(105)==0 and value(104)==1
+    shot('individual')
+    set_field('Leaf sprays',1)
+    assert value(105)==1
+    for season in [1,2,3]:
+        set_field('Leaf colour',season)
+        wait(lambda:value(129)==season,'season')
+        shot(['summer','spring','autumn','winter'][season])
+    assert value(104)==0 and value(105)==0
+    for key in ['Wood','Player visible','Rulers']:
+        set_field(key,0)
+    shot('grid')
+    for key in ['Wood','Player visible','Rulers']:
+        set_field(key,1)
+    set_field('Leaf colour',0)
+    set_field('Leaves',0)
+    assert value(104)==0 and value(105)==0
+    set_field('Leaves',1)
+    set_field('Grid',0)
+    assert value(100)==0 and value(104)==1
+    set_field('Grid',1)
+    set_field('Camera view',2)
+    wait(lambda:(value(128) or 0)>.02,'orbit')
+    assert value(121)==120
+    shot('orbit')
+    set_field('Camera view',1)
+    shot('follow')
+    def hold(key,seconds):
+        client.inject_input('joystick1_raw',key,-1)
+        time.sleep(seconds)
+        client.inject_input('joystick1_raw',0,-1)
+        time.sleep(.7)
+    hold(2048,.65)
+    y = value(3010,P)
+    assert y>.15, y
+    time.sleep(.5)
+    assert abs(y-value(3010,P))<.1
+    hold(2,.22)
+    assert abs(value(3010,P))<.1
+    set_field('Camera view',0)
+    angle = value(127)
+    set_field('Seed',43)
+    assert value(127)!=angle
+    set_field('Initial age',10)
+    set_field('Growth speed',6)
+    wait(lambda:value(121)>13,'resume')
+    assert value(130)==0
+    print('PASS',flush=True)
+
+
+def main():
+    OUT.mkdir(exist_ok=True,parents=True)
+    with (OUT/'engine.log').open('w') as log:
+        engine = subprocess.Popen([ENGINE,'-L'+str(HERE.parent/'japanese_maple-standalone.iff'),
+                                   '--debug-port',str(PORT),'--debug-bind','127.0.0.1',
+                                   '-width=1280','-height=720'],
+                                  env=dict(os.environ,WF_REST_PORT='0'),cwd=ROOT/'wfsource/source/game',
+                                  stdout=log,stderr=subprocess.STDOUT)
+        try:
+            client = BridgeClient(port=PORT,timeout=25)
+            try:
+                check(client)
+            finally:
+                client.close()
+        finally:
+            if engine.poll() is None:
+                engine.terminate()
+                engine.wait(timeout=15)
+
+
+if __name__=='__main__':
+    main()
