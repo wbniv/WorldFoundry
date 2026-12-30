@@ -13,7 +13,8 @@ ROOT = HERE.parents[1]
 sys.path.insert(0,str(ROOT/'tests'))
 from debug_bridge_client import BridgeClient
 
-OUT = ROOT/'build-docker/maple-evidence'
+OUT = Path(os.environ.get('MAPLE_OUT',ROOT/'build-docker/maple-evidence'))
+LEVEL = Path(os.environ.get('MAPLE_LEVEL',HERE.parent/'japanese_maple-standalone.iff'))
 ENGINE = os.environ.get('WF_GAME','/build/maple-engine/src/engine/wf_game')
 ids = json.loads((HERE/'actor-map.json').read_text())['indices']
 D, P = ids['Director'], ids['Player']
@@ -70,9 +71,10 @@ def check(client):
     # Keep the compiled director's m-tick intact.
     catalog = json.loads((HERE/'settings-capabilities.json').read_text())
     fields = {row['key']:int(row['id']) for section in catalog['objects'] for row in section['settings']}
-    client.send(dict(op='reload_script',idx=D,source=(
+    harness = (
         f'133 read-mailbox if 134 read-mailbox {ids["MapleSettings"]} 133 read-mailbox property! '
-        '135 write-mailbox 0 133 write-mailbox then m-tick')))
+        '135 write-mailbox 0 133 write-mailbox then m-tick')
+    client.send(dict(op='reload_script',idx=D,source=harness))
     time.sleep(.35)
     def set_field(key,n):
         client.set_mailbox(135,-1,D)
@@ -110,6 +112,15 @@ def check(client):
         wait(lambda:value(129)==season,'season')
         shot(['summer','spring','autumn','winter'][season])
     assert value(104)==0 and value(105)==0
+    # Use repeatable close-ups to compare the bare trunk across builds.
+    for name,eye in [('front',(0,-2.65,1.25)),('side',(2.65,0,1.25)),('rear',(-1.95,1.95,1.25))]:
+        source = harness + ' 0 0 1.1 m-aim ' + ' '.join(map(str,eye)) + ' m-eye'
+        client.send(dict(op='reload_script',idx=D,source=source))
+        wait(lambda:all(abs(value(m,ids['Camera'])-v)<.025 for m,v in zip((3009,3010,3011),eye)),
+             f'close-up {name}')
+        shot('trunk-'+name)
+    client.send(dict(op='reload_script',idx=D,source=harness))
+    check_pose(120)
     for key in ['Wood','Player visible','Rulers']:
         set_field(key,0)
     shot('grid')
@@ -159,7 +170,7 @@ def check(client):
 def main():
     OUT.mkdir(exist_ok=True,parents=True)
     with (OUT/'engine.log').open('w') as log:
-        engine = subprocess.Popen([ENGINE,'-L'+str(HERE.parent/'japanese_maple-standalone.iff'),
+        engine = subprocess.Popen([ENGINE,'-L'+str(LEVEL),
                                    '--debug-port',str(PORT),'--debug-bind','127.0.0.1',
                                    '-width=1280','-height=720'],
                                   env=dict(os.environ,WF_REST_PORT='0'),cwd=ROOT/'wfsource/source/game',

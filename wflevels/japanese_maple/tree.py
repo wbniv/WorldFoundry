@@ -3,6 +3,8 @@ import math
 import random
 from mathutils import Vector
 
+import trunk
+
 AGES = (0, 10, 30, 60, 90, 120)
 Z = Vector((0, 0, 1))
 
@@ -36,7 +38,6 @@ class Group:
 def generate():
     rng = random.Random(42)
     groups = {}
-    origin = [Vector((0, 0, 0)) for t in AGES]
 
     def limb(group, parent, vector, radius, end_radius, born, duration, sides=5):
         # A segment starts at its parent's moving endpoint, at every sample.
@@ -111,19 +112,12 @@ def generate():
                 if k>-7:
                     group.faces.append((hub,hub+7+k,hub+8+k))
 
-    trunk = groups['WoodTrunk'] = Group()
-    nodes = [origin]
-    path = [(0,0,0),(.03,0,.48),(.27,.04,.96),(.35,.12,1.38),(.08,.08,1.8),
-            (-.13,.12,2.25),(.04,.09,2.59),(.11,.06,2.99),(.36,.18,3.38),(.25,.26,3.75)]
-    for i,(a,b) in enumerate(zip(path,path[1:])):
-        nodes.append(limb(trunk,nodes[-1],Vector(b)-Vector(a),.164-.016*i,
-                          .153-.016*i,-12+i*6,20,12))
-    for i in range(10):
-        limb(trunk,origin,unit(i*2.4)*rng.uniform(.4,.69)-Z*.011,.11,.008,-8,55,8)
+    groups['WoodTrunk'] = Group()
+    nodes = trunk.sweep(groups['WoodTrunk'], AGES, rng)
 
     # Low sweeping boughs, then successively shorter groups higher up.
     for i,(node,azimuth,reach,lift) in enumerate([
-            (3,3.32,2.12,.36),(3,-.36,1.65,.71),(4,1.72,1.54,.68),
+            (3,3.32,2.12,.76),(3,-.36,1.65,1.08),(4,1.72,1.54,.68),
             (5,-1.85,1.51,.57),(5,2.7,1.80,.67),(6,.5,1.77,.52),
             (6,-.71,1.45,.64),(7,2.01,1.23,.57),(7,3.63,1.45,.51),
             (8,-.63,.87,.32),(9,1.2,.61,.14)]):
@@ -135,10 +129,15 @@ def generate():
             for j in range(3):
                 pair(leaves,nodes[1],j*2.4,-24+j*4)
         stem = nodes[node]
+        edge = None
         for j in range(4):
             angle = azimuth+rng.uniform(-.23,.23)
             v = unit(angle)*reach*.25 + Z*lift*(.52,.36,.24,-.12)[j]
-            stem = limb(wood,stem,v,.076-.016*j,.06-.016*j,born+j*5,18,8)
+            if i<3 and j<2:
+                stem,edge = trunk.bough(wood,stem,v,born+j*5,AGES,rng,edge,
+                                        .08 if i%2 else -.08)
+            else:
+                stem = limb(wood,stem,v,.076-.016*j,.06-.016*j,born+j*5,18,8)
             if j==0:
                 pair(leaves,stem,angle,born)
             for side in (-1,1):
