@@ -4,9 +4,15 @@
 
 [Leaf development study](../investigations/2026-12-31-japanese-maple-growth.md) · [Illustrated A3 guide](../reference/japanese-maple-poster/japanese-maple-a3.pdf) · [Planted Tank](2026-10-03-aquatic-plant-clumps-and-poster.md)
 
+![Framing mockup with a mature tree, Baseline player and two rulers](2026-12-31-japanese-maple/view.png)
+
+*Framing mockup with the poster illustration at full growth. The measurement labels explain the view. The level will draw the tree from geometry.*
+
 ## The first view
 
 A bare grid reaches across the floor. At its origin a slender stem already carries a few leaves. Start with the player, both rulers and the future crown in frame. Walk closer to examine the shoots. A plain backdrop leaves clear gaps between branches. A movable Baseline player stands to one side for scale. A floor ruler shows spread and an upright ruler shows height. Both start visible. Keep the FPS counter available.
+
+![A single forked tree at entry and at 10, 30, 60 and 120 seconds](2026-12-31-japanese-maple/growth.png)
 
 | Time at normal speed | What to look for |
 |---|---|
@@ -26,6 +32,10 @@ Use [Planted Tank’s controls](../../wfsource/source/oas/plantedtanksettings.oa
 
 ## Controls
 
+![Mockup of the Growth page in the standard settings form](2026-12-31-japanese-maple/settings.png)
+
+*Form mockup. Growth controls time and variation. Tree controls wood, foliage, colour and sway. View controls the camera and measuring aids.*
+
 | Setting | First build | Behaviour |
 |---|---|---|
 | Growth speed | 1× | Paused, ¼×, ½×, 1×, 2×, 4× and 8×. Changing rate preserves age. |
@@ -41,6 +51,10 @@ Use [Planted Tank’s controls](../../wfsource/source/oas/plantedtanksettings.oa
 Use the standard settings form. Hold Space on desktop. Let the director read the exported field indices by name. A camera or visibility change must leave age and seed alone.
 
 ## How to grow it
+
+![Four stages of leaf opening above the same point on a twig](2026-12-31-japanese-maple/shoot.png)
+
+*Follow the dot at the base of the stalk. It moves with the parent twig. Blade widths are measured flat. The foreshortened blades show how folds hide some of that width.*
 
 1. **Build the skeleton.** Start with an asymmetric trunk and a small number of low forks. Sweep tapered rings along curved branches. Each child starts on its parent. Distribute terminal twigs in flattened groups with open space between them. See the [crown algorithm notes](../reference/japanese-maple-poster/README.md).
 2. **Give each shoot a birth time.** Evaluate the position of a child from its parent at the same age. At every sampled pose, collapse unopened shoots onto their attachment and grow the distal portion last. Blend between adjacent poses using the existing morph path. Keep wood and foliage synchronized, including during wind.

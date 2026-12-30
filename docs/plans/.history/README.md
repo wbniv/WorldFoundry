@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-30](https://github.com/wbniv/WorldFoundry/commit/66e1d9267) | Lamps: one lamp's ring shadows hold 30 fps on cast1 |
 | [2026-12-30](https://github.com/wbniv/WorldFoundry/commit/8a4b1a073) | Engine limits: all five checks pass on the desktop |
 | [2026-12-30](https://github.com/wbniv/WorldFoundry/commit/41dde7e48) | Engine limits stop loudly in every build |
 | [2026-12-29](https://github.com/wbniv/WorldFoundry/commit/696643d83) | Android container build: integration check, TODO, plan index |
@@ -220,6 +221,11 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+66e1d9267	author	Will Norris
+66e1d9267	added	1
+66e1d9267	deleted	1
+66e1d9267	files	1
+66e1d9267	body	Solid actors are drawn once for depth before they are lit, lamp maths uses\nhalf precision where it can, and the Tourbillon asks for 900 rows while Ring\nshadows is on (a script may now write DISPLAY_HEIGHT). The strip lamp still\nmisses and stays off by default. --profile-uncapped shows a frame's real cost.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPvBDrRFhhj8ZVgcfm
 8a4b1a073	author	Will Norris
 8a4b1a073	added	1
 8a4b1a073	deleted	1
