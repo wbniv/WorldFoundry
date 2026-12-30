@@ -56,6 +56,12 @@
     "Lamp3": 54,
     "OuterCageShade": 55,
     "MiddleCageShade": 56,
-    "InnerCageShade": 57
+    "InnerCageShade": 57,
+    "Gear1": 58,
+    "Gear2": 59,
+    "Gear3": 60,
+    "Gear4": 61,
+    "Gear5": 62,
+    "Gear6": 63
   }
 }

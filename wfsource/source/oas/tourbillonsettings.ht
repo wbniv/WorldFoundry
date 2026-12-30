@@ -24,6 +24,7 @@
 	int32 Turn;               /* Minumum: -180 Maximum: 180 Default: 0 */
 	int32 Raise;               /* Minumum: -90 Maximum: 90 Default: 0 */
 	int32 Brightness;               /* Minumum: 0 Maximum: 200 Default: 100 */
+	int32 Nightlamps;               /* Minumum: 0 Maximum: 100 Default: 45 */
 	int32 Warmth;               /* Minumum: -100 Maximum: 100 Default: 0 */
 	int32 Roomlight;               /* Minumum: 0 Maximum: 100 Default: 100 */
 	int32 Movement;               /* Minumum: 0 Maximum: 4 Default: 0 */

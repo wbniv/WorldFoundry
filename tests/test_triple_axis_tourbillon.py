@@ -48,7 +48,7 @@ def test_lighting_and_form_rows_and_their_defaults():
     # docs/plans/2026-12-25-tourbillon-runtime-lighting.md, Phases 3 and 6: one lamp, over the painted pictures.
     rows=[s for s in _level('settings-capabilities.json')['objects'][0]['settings'] if s.get('group') in ('Lighting','Form')]
     assert {s['key']:(s['value'],s.get('minimum'),s.get('maximum')) for s in rows if s['type']=='integer'}=={
-        'Turn':('0','-180','180'),'Raise':('0','-90','90'),'Brightness':('100','0','200'),'Warmth':('0','-100','100'),
+        'Turn':('0','-180','180'),'Raise':('0','-90','90'),'Brightness':('100','0','200'),'Night lamps':('45','0','100'),'Warmth':('0','-100','100'),
         'Room light':('100','0','100'),'Lamp distance':('100','0','100'),'Spread':('100','10','100'),'Form depth':('50','0','100'),'Form opacity':('70','0','100')}
     choices={s['key']:[o['label'] for o in s['options']] for s in rows if s['type']=='choice'}
     assert choices=={'Lighting':['As painted',*_lighting().SCENES],'Movement':['Still','Slow circle','Swing','Minute hand','Follow the day'],
@@ -61,9 +61,9 @@ def test_lighting_and_form_rows_and_their_defaults():
 
 def test_lamps():
     lighting=_lighting();indices=_level('actor-map.json')['indices']
-    # A room takes three directional lights. The two spare ones, then the rings' shades, come after every older actor.
+    # A room takes three directional lights. The two spare ones, the rings' shades, then the wheels that rock come after every older actor.
     assert len(lighting.LAMPS)==3
-    assert [indices[n] for n in (*lighting.LAMPS[1:],'OuterCageShade','MiddleCageShade','InnerCageShade')]==list(range(len(indices)-4,len(indices)+1))
+    assert [indices[n] for n in (*lighting.LAMPS[1:],'OuterCageShade','MiddleCageShade','InnerCageShade',*(f'Gear{n}' for n in range(1,7)))]==list(range(len(indices)-10,len(indices)+1))
     for room,lamps in lighting.SCENES.values():
         assert 0<room<.5 and 1<=len(lamps)<=3
         # Room for a highlight: with the room light on top, the strongest lamp still leaves something under 1.

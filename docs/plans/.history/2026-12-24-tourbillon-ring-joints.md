@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-27](https://github.com/wbniv/WorldFoundry/commit/21be6b76f) | Tourbillon: the dial's hands run clockwise |
 | [2026-12-27](https://github.com/wbniv/WorldFoundry/commit/0a8266c74) | Record the full WF Clocks pack that holds the tourbillon's fixed gears |
 | [2026-12-27](https://github.com/wbniv/WorldFoundry/commit/b9df9bb4a) | Tourbillon: the stand's gears no longer flicker and the inner gears mesh in one plane |
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/5ace5271a) | Make levels say how their parts connect, and test it |
@@ -10,6 +11,11 @@
 | [2026-12-24](https://github.com/wbniv/WorldFoundry/commit/29815d72a) | Plan connected rings for the Triple-axis Tourbillon |
 
 <!--history-meta v1
+21be6b76f	author	Will Norris
+21be6b76f	added	17
+21be6b76f	deleted	0
+21be6b76f	files	1
+21be6b76f	body	Both hands turned backwards since the level was first built, so 15:00 read as 9:00. The engine check\nexpected the same negated angles and passed. A new test works out where each hand's tip lands.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqMvEdss8qsJZt9F1Uc
 0a8266c74	author	Will Norris
 0a8266c74	added	1
 0a8266c74	deleted	1

@@ -7,6 +7,9 @@ Every part pivots on the one outside it, by a pin in a bearing at both ends of i
 
     arms --(X, 60 s)--> outer --(Z, 120 s)--> middle --(X, 180 s)--> inner --(Y, swing)--> balance
 
+The middle one of the seven small wheels is fixed to the balance and swings with it. The six round it sit on arms from
+the inner ring and rock the other way, each by its own number of teeth.
+
 A ring's mesh is authored round the clockwork's centre, in the pose where every angle is zero: the outer
 and middle rings in x-z (facing the camera), the inner ring flat in x-y, the balance wheel in x-z.
 
@@ -29,7 +32,7 @@ HALF, THICK = RAIL + TUBE, .05  # a ring is a flat band: HALF each side of its r
 ARM_X = 3.45                    # where the arms' bearings are
 BEAD_R = .20
 SWING = .07                     # the balance's swing, in revolutions, once every 2 s
-PLATE_Y = .68                   # the bar behind the balance that carries the small wheels
+PLATE_Y = .34                   # the bar behind the balance that carries the small wheels
 DIAL_POS = (0.0, -3.02, 1.25)
 TOP = (3.9, 3.0)                # half the base's top, which the plate texture covers
 ARM_LENGTH = 3.62
@@ -41,9 +44,9 @@ JOINTS = (
     ('InnerCage', 'MiddleCage', (1, 0, 0), R_MIDDLE - RAIL),
     ('Balance', 'InnerCage', (0, 1, 0), R_INNER - RAIL),
 )
-# The small wheels behind the balance: one on the balance's own axle and six round it, all in one plane, their teeth
-# in the middle one's gaps. Teeth of one size mesh, so a wheel's radius follows from how many its picture has.
-TRAIN_Y, MODULE = .46, .0165
+# The small wheels close behind the balance: one fixed on the balance's own axle and six round it, all in one plane, their
+# teeth in the middle one's gaps, however far the balance has swung. The balance's jewel reaches .09 back. Teeth of one size mesh, so a wheel's radius follows from how many its picture has.
+TRAIN_Y, MODULE = .17, .0165
 TEETH = {'geara': 24, 'gearb': 20, 'gearc': 16, 'geard': 14}     # as textures.py paints them
 TIP, ROOT = .98, .84                                             # of a wheel's radius, in its picture
 HUB = 'geara'
@@ -57,10 +60,20 @@ def train():
     wheels = [(0.0, 0.0, hub, 0.0, HUB)]
     for n, key in enumerate(AROUND):
         a, r = math.tau * n / len(AROUND), MODULE * TEETH[key]
-        reach = max(TIP * hub + ROOT * r, TIP * r + ROOT * hub) + .004      # tips just clear of the other's roots
+        reach = max(TIP * hub + ROOT * r, TIP * r + ROOT * hub) + .012      # tips clear of the other's roots all through the swing
         # The middle wheel has a gap at every sixth of a turn, so this one needs a tooth pointing back at it.
         wheels.append((reach * math.cos(a), reach * math.sin(a), r, a + math.pi - math.pi / TEETH[key], key))
     return wheels
+
+
+GEARS = tuple(f'Gear{n}' for n in range(1, len(AROUND) + 1))     # the six, each an actor of its own that turns about its middle
+RATIO = {key: -TEETH[HUB] / n for key, n in TEETH.items() if key != HUB}    # turns of a wheel for one of the middle wheel's
+
+
+def gear_offset(n):
+    """Where the n-th of the six (from 0) sits on the inner ring, from the rings' centre, in the zero pose."""
+    x, z, *_ = train()[1 + n]
+    return x, TRAIN_Y, z
 
 
 # --- Rotations, in revolutions: the engine builds an actor's matrix as Rz(c) . Ry(b) . Rx(a) -----------------------
@@ -104,7 +117,13 @@ def pose(t, second):
     outer = rx(t / 60)
     middle = mul(outer, rz(t / 120))
     inner = mul(middle, rx(t / 180))
-    return {'OuterCage': outer, 'MiddleCage': middle, 'InnerCage': inner, 'Balance': mul(inner, ry(swing))}
+    return {'OuterCage': outer, 'MiddleCage': middle, 'InnerCage': inner, 'Balance': mul(inner, ry(swing)),
+            **{name: mul(inner, ry(RATIO[key] * swing)) for name, key in zip(GEARS, AROUND)}}
+
+
+def gear_position(t, n):
+    """The middle of the n-th of the six wheels in the level: carried round by the inner ring."""
+    return tuple(p + c for p, c in zip(apply(pose(t, 0)['InnerCage'], gear_offset(n)), CENTRE))
 
 
 def bead_position(t):
@@ -320,21 +339,31 @@ def balance():
         disc(mesh, (0, side * .03, 0), R_BALANCE / .955, 'y', 'balwheel', (0, side, 0), sides=24)
     tube(mesh, (0, 0, 0), R_BALANCE, 'y', .06, 'brass', 24)
     mesh.sphere((0, 0, 0), .09, 'ruby', segments=12, rings=6)
+    rod(mesh, (0, 0, 0), (0, TRAIN_Y, 0), .055, 'steel', sides=12)       # the collar that carries the middle small wheel
+    _, _, r, turn, material = train()[0]
+    wheel(mesh, (0, TRAIN_Y, 0), r, 'y', material, .05, turn=turn)
+    return mesh
+
+
+def gear(n):
+    """The n-th of the six wheels round the middle one, about its own middle."""
+    _, _, r, turn, material = train()[1 + n]
+    mesh = Mesh(GEARS[n])
+    wheel(mesh, (0, 0, 0), r, 'y', material, .05, turn=turn)
     return mesh
 
 
 def movement():
-    """The bar behind the balance and the small wheels it carries. Turns with the inner ring."""
+    """The bar behind the balance, and the arms and axles of the six small wheels. Turns with the inner ring."""
     mesh = Mesh('movement')
     reach = math.sqrt((R_INNER - RAIL) ** 2 - PLATE_Y ** 2)   # a chord that ends inside the inner ring's band
     mesh.box((-reach, PLATE_Y - .03, -.045), (reach, PLATE_Y + .03, .045), 'brass')
     rod(mesh, (0, PLATE_Y - .045, 0), (0, PLATE_Y + .045, 0), .11, 'steel', sides=16)      # the boss the arms leave from
-    for n, (x, z, r, turn, material) in enumerate(train()):
+    for x, z, *_ in train()[1:]:
         d = math.hypot(x, z)
         if abs(z) > .05:             # the wheels on the bar itself need no arm
             mesh.beam((.08 * x / d, .08 * z / d), (x, z), .07, PLATE_Y - .02, PLATE_Y + .02, 'steel')
-        rod(mesh, (x, TRAIN_Y, z), (x, PLATE_Y, z), .03 if n else .055, 'steel', sides=8 if n else 12)  # a sleeve on the axle
-        wheel(mesh, (x, TRAIN_Y, z), r, 'y', material, .05, turn=turn)
+        rod(mesh, (x, TRAIN_Y, z), (x, PLATE_Y, z), .03, 'steel', sides=8)
     return mesh
 
 

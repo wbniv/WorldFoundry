@@ -25,11 +25,12 @@ with path.with_suffix('.log').open('w') as log:
     try:
         c=BridgeClient(port=17798,timeout=90)
         # Each ring's three angles (mailboxes 3012 to 3014 are a, b, c); the outer one only rolls.
-        rings={'OuterCage':(3012,),'MiddleCage':(3012,3013,3014),'InnerCage':(3012,3013,3014),'Balance':(3012,3013,3014),'Movement':(3012,3013,3014)}
+        rings={'OuterCage':(3012,),'MiddleCage':(3012,3013,3014),'InnerCage':(3012,3013,3014),'Balance':(3012,3013,3014),'Movement':(3012,3013,3014),
+               **{name:(3012,3013,3014) for name in joints.GEARS}}
         for name,boxes in rings.items():
             for mb in boxes:c.watch(ids[name],mb)
         for name,mb in (('HourHand',3013),('MinuteHand',3013),('SecondBead',3010),('SecondBead',3011)):c.watch(ids[name],mb)
-        for name in ('cs_wide','LookAt'):
+        for name in ('cs_wide','LookAt',*joints.GEARS):
             for mb in (3009,3010,3011):c.watch(ids[name],mb)
         frames=[]             # the engine reports every sixth frame; wait until the level has drawn sixty
         assert c.wait_for(lambda m:m.get('op')=='perf' and (frames.append(m) or len(frames)>=10),timeout=90)
@@ -46,6 +47,8 @@ with path.with_suffix('.log').open('w') as log:
         for name,key in (('HourHand','hour'),('MinuteHand','minute')):
             assert abs((v[(ids[name],3013)]-phase[key]+.5)%1-.5)<.003,(name,v[(ids[name],3013)],phase[key])
         assert math.dist((v[(ids['SecondBead'],3010)],v[(ids['SecondBead'],3011)]),joints.bead_position(t)[1:])<.04
+        for n,name in enumerate(joints.GEARS):
+            assert math.dist([v[(ids[name],mb)] for mb in (3009,3010,3011)],joints.gear_position(t,n))<.04,name
         camera=model.CAMERA_STILL if '--property=TourbillonSettings.Camera drift=1' in args else model.camera_pose(s)
         for i,expected in enumerate(camera):
             name='cs_wide' if i<3 else 'LookAt'

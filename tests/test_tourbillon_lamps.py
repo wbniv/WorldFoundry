@@ -89,3 +89,19 @@ def test_strip_and_ring_shadows(lamp):
     assert abs(lamp(Lamp_shape=1)["Sun"]["LAMP_LENGTH"] - 10 * lighting.STRIP_VIEW) < .01           # a sun, measured ten away
     told = lamp(Ring_shadows=1)
     assert [told[name]["POINT_SHADOW"] for name in lighting.LAMPS] == [1 if name in lighting.SHADOWED else 0 for name in lighting.LAMPS]
+
+
+def test_night_lamps_dims_every_lamp_at_night_only(lamp):
+    def red(told):
+        return [told[name].get(3050, told[name].get("LIGHT_RED")) for name in lighting.LAMPS[:2]]
+    for scene in (1, 2):
+        day = red(lamp(Lighting=scene, Time_of_day=2))
+        assert day[0] > .3 and red(lamp(Lighting=scene, Time_of_day=4, Night_lamps=100)) == day
+        for tod in (1, 3):                                          # Dawn and Dusk keep the lamps whole
+            assert red(lamp(Lighting=scene, Time_of_day=tod)) == pytest.approx(day, abs=.001)
+        assert red(lamp(Lighting=scene, Time_of_day=4)) == pytest.approx([.45 * v for v in day], abs=.001)
+        assert red(lamp(Lighting=scene, Time_of_day=4, Night_lamps=0)) == pytest.approx([0, 0], abs=.001)
+        assert red(lamp(Lighting=scene, Time_of_day=4, Movement=lighting.FOLLOW_DAY))[0] == pytest.approx(.45 * day[0], abs=.001)
+    # As painted has its own night, which the row leaves alone.
+    painted = red(lamp(Lighting=0, Time_of_day=4))[0]
+    assert painted > 0 and red(lamp(Lighting=0, Time_of_day=4, Night_lamps=0))[0] == painted

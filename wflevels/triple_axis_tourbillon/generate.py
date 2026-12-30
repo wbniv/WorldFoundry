@@ -221,7 +221,7 @@ pieces=joints.split(joints.movement())
 movement_names=['Movement' if n==1 else f'Movement{n}' for n in range(1,len(pieces)+1)]
 for actor_name,piece in zip(movement_names,pieces):
     actor(actor_name,'platform',piece,pos=joints.CENTRE,group=WHEELS)
-moving['InnerCage']+=movement_names   # the bar and wheels turn with the inner ring
+moving['InnerCage']+=movement_names   # the bar and the wheels' axles turn with the inner ring
 actor('SecondBead','platform',joints.bead(),pos=joints.bead_position(0))
 
 actor('Dial','platform',joints.dial(),pos=joints.DIAL_POS,group=DIAL)
@@ -317,6 +317,10 @@ for name,(r,plane) in {'OuterCage':(joints.R_OUTER,'xz'),'MiddleCage':(joints.R_
     washer=actor(name+'Shade','light',fields={'lightType':'Blocker','Light parent':name,'Blocker shape':'Ring','Blocker radius':r+joints.HALF,
                                               'Blocker inner radius':r-joints.HALF,'Blocker length':2*joints.THICK})
     washer.rotation_euler[0]=math.pi/2 if plane=='xz' else 0        # it faces along its own Z
+# The six small wheels that rock against the one on the balance. Last, so that no older actor's number moves.
+for n,name in enumerate(joints.GEARS):
+    actor(name,'platform',joints.gear(n),pos=joints.gear_position(0,n),group=WHEELS)
+    moving[name]=[name]
 
 bpy.context.view_layer.update();objects=[o for o in bpy.context.scene.objects if o.get('wf_schema_path')]
 idx={o.name:i+1 for i,o in enumerate(objects)}
@@ -351,7 +355,7 @@ lines.extend(sky.forth(idx, idx['TourbillonSettings'], sky_fields, drift))
 # The rings' rotations. The engine builds an actor's matrix as Rz(c).Ry(b).Rx(a), and a ring hung inside
 # another needs the product down the chain, so the director turns that product back into a, b and c
 # (joints.pose and joints.euler are the same maths in Python). Revolutions throughout.
-SCRATCH=4020   # cos and sin of the outer, middle and inner turns, then of the balance's swing
+SCRATCH=4020   # cos and sin of the outer, middle and inner turns, then of the swing of the balance, or of the small wheel in hand
 for n,word in enumerate(('co1','si1','co2','si2','co3','si3','cof','sif')):
     lines.append(f': tb-{word} {SCRATCH+n} read-mailbox ;')
 def keep(n):   # ( sin cos -- ) into the pair of scratch mailboxes n
@@ -360,11 +364,12 @@ lines += [': tb-trig',
           f' tb-time 60 / sincos-rev{keep(0)}',
           f' tb-time 120 / sincos-rev{keep(1)}',
           f' tb-time 180 / sincos-rev{keep(2)}',
-          f' INDEXOF_WALL_SECOND read-mailbox 2 / sin-rev {joints.SWING} * sincos-rev{keep(3)}',
           ' ;',
+          f': tb-swing INDEXOF_WALL_SECOND read-mailbox 2 / sin-rev {joints.SWING} * * sincos-rev{keep(3)} ;',   # ( turns for one of the balance's -- )
           ': tb-v tb-si1 tb-co2 * tb-co3 * tb-co1 tb-si3 * + ;',
           ': tb-w tb-co1 tb-co3 * tb-si1 tb-co2 * tb-si3 * - ;',
           ': tb-u tb-co1 tb-co2 * tb-si3 * tb-si1 tb-co3 * + ;',
+          ': tb-p tb-co1 tb-co2 * tb-co3 * tb-si1 tb-si3 * - ;',
           ': tb-mid-a tb-si1 tb-co2 * tb-co1 atan2-rev ;',
           ': tb-nest-b tb-si1 tb-si2 * negate asin-rev ;',
           ': tb-nest-c tb-co1 tb-si2 * tb-co2 atan2-rev ;',
@@ -382,8 +387,20 @@ for name in moving['MiddleCage']:
     lines += turn(name,'tb-mid-a','tb-nest-b','tb-nest-c')
 for name in moving['InnerCage']:
     lines += turn(name,'tb-inner-a','tb-nest-b','tb-nest-c')
+lines.append(' 1 tb-swing')
 for name in moving['Balance']:
     lines += turn(name,'tb-bal-a','tb-bal-b','tb-bal-c')
+# The small wheels: each turns as the balance does, by its own teeth, and its middle rides on the inner ring.
+for key in dict.fromkeys(joints.AROUND):
+    lines.append(f' {joints.RATIO[key]:.7f} tb-swing')
+    for n,name in enumerate(joints.GEARS):
+        if joints.AROUND[n]==key:
+            lines += turn(name,'tb-bal-a','tb-bal-b','tb-bal-c')
+for n,name in enumerate(joints.GEARS):
+    x,y,z=(f'{v:.7f}' for v in joints.gear_offset(n))
+    lines += [f' tb-co2 {x} * tb-si2 tb-co3 * {y} * - tb-si2 tb-si3 * {z} * + {joints.CENTRE[0]} + INDEXOF_X_POS {idx[name]} write-actor-mailbox',
+              f' tb-co1 tb-si2 * {x} * tb-p {y} * + tb-u {z} * - {joints.CENTRE[1]} + INDEXOF_Y_POS {idx[name]} write-actor-mailbox',
+              f' tb-si1 tb-si2 * {x} * tb-v {y} * + tb-w {z} * + {joints.CENTRE[2]} + INDEXOF_Z_POS {idx[name]} write-actor-mailbox']
 lines += [f' tb-si1 {-joints.R_OUTER} * INDEXOF_Y_POS {idx["SecondBead"]} write-actor-mailbox',
           f' tb-co1 {joints.R_OUTER} * {joints.CENTRE[2]} + INDEXOF_Z_POS {idx["SecondBead"]} write-actor-mailbox',
           f' tb-hour INDEXOF_ROTATION_B {idx["HourHand"]} write-actor-mailbox',

@@ -72,8 +72,16 @@ def test_clearance_each_ring_turns_inside_the_one_outside_it():
     for child, parent in (("MiddleCage", "OuterCage"), ("InnerCage", "MiddleCage"), ("Balance", "InnerCage")):
         assert radii(bodies[child]).max() + .1 <= radii(bodies[parent]).min(), (child, parent)
     assert radii(movement).max() + .1 <= radii(bodies["MiddleCage"]).min()
-    # the balance swings about y, so it can never reach a bar that stays behind it
-    assert np.array(bodies["Balance"].vertices)[:, 1].max() + .1 <= np.array(movement.vertices)[:, 1].min()
+    # The balance swings about y, so it can never reach what stays behind it: the bar and arms behind the small wheels,
+    # and the small wheels behind the balance wheel. Its jewel is thicker, but only near the axle.
+    y = lambda mesh: np.array(mesh.vertices)[:, 1]
+    assert y(bodies["Balance"]).max() + .1 <= joints.PLATE_Y - .03
+    for n in range(len(joints.GEARS)):
+        assert radii(joints.gear(n)).max() + math.hypot(*joints.gear_offset(n)) + .1 <= radii(bodies["InnerCage"]).min()
+        assert .03 + .1 <= joints.gear_offset(n)[1] + y(joints.gear(n)).min()
+        assert joints.gear_offset(n)[1] + y(joints.gear(n)).max() + .05 <= joints.PLATE_Y - .03
+    # and close: until 2026-12-31 they stood .41 off and seemed to float
+    assert joints.TRAIN_Y - .025 - .03 <= .15
 
 
 def test_clearance_nothing_fixed_is_inside_the_sweep():
@@ -161,7 +169,8 @@ def assemblies():
     parts = joints.parts()
     whole = {name: joints.merge(name, body, pins) for name, (body, pins) in parts.items()}
     whole["OuterCage"] = joints.merge("outer", whole["OuterCage"], shifted(joints.bead(), (0, 0, joints.R_OUTER)))
-    whole["Movement"] = joints.movement()
+    whole["Movement"] = joints.merge("movement", joints.movement(),
+                                     *(shifted(joints.gear(n), joints.gear_offset(n)) for n in range(len(joints.GEARS))))
     whole["Pedestal, lamps and dial"] = joints.merge(
         "fixed", joints.pedestal(), joints.night_lamps(), shifted(joints.dial(), joints.DIAL_POS),
         shifted(joints.hand("h", .51, .07), (0, -3.10, 1.25)))
@@ -290,19 +299,23 @@ def test_train_one_plane_and_one_wheel_on_the_balance_axle():
     assert len(wheels) == 7
     assert [(x, z) for x, z, *_ in wheels if math.hypot(x, z) < 1e-9] == [(0, 0)]
     faces = {round(joints.TRAIN_Y + s * .025, 6) for s in (-1, 1)}
-    movement = joints.movement()
-    for face, key in zip(movement.faces, movement.colors):
+    whole = joints.merge("train", joints.balance(), assemblies()["Movement"])
+    found = [key for key in whole.colors if key in joints.TEETH]
+    assert sorted(found) == sorted(2 * [key for *_, key in wheels])
+    for face, key in zip(whole.faces, whole.colors):
         if key in joints.TEETH:
-            assert {round(movement.vertices[i][1], 6) for i in face} <= faces
+            assert {round(whole.vertices[i][1], 6) for i in face} <= faces
+    assert "geara" in joints.balance().colors and not set(joints.TEETH) & set(joints.movement().colors)
     # nothing but the middle wheel is anywhere near the balance's axle
     assert all(math.hypot(x, z) - r > .1 for x, z, r, *_ in wheels[1:])
 
 
 def test_train_the_teeth_mesh_without_touching(alphas):
-    """In the pictures themselves: at each meeting point teeth from both wheels reach past each other, none overlap."""
-    def solid(wheel, x, z):
+    """In the pictures themselves: at each meeting point teeth from both wheels reach past each other, none overlap,
+    at rest and wherever the balance has swung to (a tooth's turn covers every case)."""
+    def solid(wheel, x, z, more=0.0):
         cx, cz, r, turn, key = wheel
-        rho, a = np.hypot(x - cx, z - cz) / r, np.arctan2(z - cz, x - cx) - turn
+        rho, a = np.hypot(x - cx, z - cz) / r, np.arctan2(z - cz, x - cx) - turn - more
         h, w = alphas[key].shape
         u, v = .5 + .5 * rho * np.cos(a), .5 - .5 * rho * np.sin(a)
         inside = rho < 1
@@ -314,10 +327,15 @@ def test_train_the_teeth_mesh_without_touching(alphas):
         for j in range(i + 1, len(cover)):
             assert not (a & cover[j]).any(), (i, j)
     hub = wheels[0]
+    for step in range(1, 12):
+        swung = math.tau / joints.TEETH[joints.HUB] * step / 12
+        middle = solid(hub, x, z, swung)
+        for wheel in wheels[1:]:
+            assert not (middle & solid(wheel, x, z, swung * joints.RATIO[wheel[4]])).any(), (step, wheel[4])
     for wheel in wheels[1:]:
         d = math.hypot(wheel[0], wheel[1])
         assert d < joints.TIP * (hub[2] + wheel[2]) - .02           # the tips pass each other
-        for w in (hub, wheel):                                      # same tooth size, so they could turn together
+        for w in (hub, wheel):                                      # same tooth size, so they turn together
             assert math.isclose(w[2] / joints.TEETH[w[4]], joints.MODULE)
     for n, a in enumerate(wheels[1:], 1):                           # and neighbours in the circle stay apart
         for b in wheels[n + 1:]:
@@ -342,6 +360,19 @@ def director(tmp_path_factory):
     host.close()
 
 
+def test_the_small_wheels_rock_against_the_balance():
+    """Seen from the inner ring: the middle wheel goes with the balance, the six the other way, tooth for tooth."""
+    pose = joints.pose(100, .5)                    # the balance at the end of its swing
+    back = np.array(pose["InnerCage"]).T
+    def turned(name):
+        m = back @ np.array(pose[name])
+        assert np.allclose(m[1], (0, 1, 0), atol=1e-9) and np.allclose(m[:, 1], (0, 1, 0), atol=1e-9)
+        return math.atan2(m[0, 2], m[0, 0]) / math.tau
+    assert math.isclose(turned("Balance"), joints.SWING)
+    for name, key in zip(joints.GEARS, joints.AROUND):
+        assert math.isclose(turned(name) * joints.TEETH[key], -joints.SWING * joints.TEETH[joints.HUB])
+
+
 def test_director_writes_the_model_angles(director):
     host, indices, ids = director
     moving = {name: [n for n in indices if re.fullmatch(name + r"\d*", n)] for name in ("MiddleCage", "InnerCage", "Balance")}
@@ -360,6 +391,12 @@ def test_director_writes_the_model_angles(director):
                 for axis, angle in zip("ABC", want):
                     got = writes.get((indices[name], ids["ROTATION_" + axis]), 0.0)
                     assert abs((got - angle + .5) % 1 - .5) < .0005, (second_of_day, name, axis, got, angle)
+        for n, name in enumerate(joints.GEARS):
+            for axis, angle in zip("ABC", joints.euler(pose[name])):
+                got = writes.get((indices[name], ids["ROTATION_" + axis]), 0.0)
+                assert abs((got - angle + .5) % 1 - .5) < .0005, (second_of_day, name, axis, got, angle)
+            for axis, value in zip("XYZ", joints.gear_position(t, n)):
+                assert abs(writes[(indices[name], ids[axis + "_POS"])] - value) < .002, (second_of_day, name, axis)
         for axis, value in zip("YZ", joints.bead_position(t)[1:]):
             assert abs(writes[(indices["SecondBead"], ids[axis + "_POS"])] - value) < .002, (second_of_day, axis)
 

@@ -204,7 +204,7 @@ Will, watching the clock: "flickering of gears at base of stand (z-buffer fighti
 
 ![The gears before and after, in the desktop engine](2026-12-24-tourbillon-ring-joints/gears-fixed.png)
 
-The small wheels still do not turn against each other; they ride round with the inner ring, as before. Their teeth now have one size, so they could.
+The small wheels still do not turn against each other; they ride round with the inner ring, as before. Their teeth now have one size, so they could. Since 2026‑12‑31 they do: [the gears move](2026-12-31-tourbillon-moving-gears.md).
 
 ```console
 $ python3 -m pytest tests/test_tourbillon_joints.py -q

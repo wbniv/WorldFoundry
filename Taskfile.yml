@@ -5,7 +5,7 @@ includes:
     taskfile: ./Taskfile.balcony.yml
     dir: .
   shared:
-    taskfile: ../python-tui-lib/Taskfile.shared.yml
+    taskfile: "{{.HOME}}/python-tui-lib/Taskfile.shared.yml"   # not ../: a worktree is two folders deeper
     optional: true
     flatten: true
 

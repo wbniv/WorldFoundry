@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600">
+<rect width="960" height="600" rx="10" fill="#fbf8f1"/>
+<text x="230.0" y="36.0" font-size="20" text-anchor="middle" font-weight="700" font-family="system-ui,sans-serif" fill="#2b2a28">Before</text>
+<rect x="60.0" y="283.4" width="323.4" height="13.3" fill="#b9c0c8" />
+<rect x="89.7" y="109.5" width="19.8" height="361.0" fill="#c8923c" />
+<ellipse cx="99.6" cy="290" rx="29.7" ry="17.1" fill="#b3263a"/>
+<rect x="243.1" y="217.0" width="16.5" height="146.0" fill="#d9a94f" stroke="#2b2a28" stroke-width="1"/>
+<rect x="243.1" y="139.0" width="16.5" height="97.3" fill="#c8923c" stroke="#2b2a28" stroke-width="1"/>
+<rect x="243.1" y="345.2" width="16.5" height="85.1" fill="#c8923c" stroke="#2b2a28" stroke-width="1"/>
+<rect x="259.6" y="182.0" width="64.4" height="11.4" fill="#8d98a5" />
+<rect x="259.6" y="382.1" width="64.4" height="11.4" fill="#8d98a5" />
+<rect x="317.4" y="180.1" width="13.2" height="215.3" fill="#8d98a5" />
+<rect x="314.1" y="272.9" width="19.8" height="34.2" fill="#9a6a22" />
+<path d="M109.5 491.0V507.0M243.1 491.0V507.0M109.5 499.0H243.1" stroke="#b3263a" stroke-width="2.5" fill="none"/>
+<text x="176.3" y="529.0" font-size="17" text-anchor="middle" font-weight="700" font-family="system-ui,sans-serif" fill="#b3263a">gap 0.41</text>
+<text x="99.6" y="99.5" font-size="14" text-anchor="middle" font-weight="400" font-family="system-ui,sans-serif" fill="#5d594f">balance wheel</text>
+<text x="251.4" y="127.5" font-size="14" text-anchor="middle" font-weight="400" font-family="system-ui,sans-serif" fill="#5d594f">gears</text>
+<text x="338.0" y="172.2" font-size="14" text-anchor="start" font-weight="400" font-family="system-ui,sans-serif" fill="#5d594f">bar and arms</text>
+<text x="230.0" y="575.0" font-size="15" text-anchor="middle" font-weight="400" font-family="system-ui,sans-serif" fill="#5d594f">the bar holds the middle gear; the balance wheel does not</text>
+<path d="M480 60V560" stroke="#d8d1c0" stroke-width="1.5"/>
+<text x="710.0" y="36.0" font-size="20" text-anchor="middle" font-weight="700" font-family="system-ui,sans-serif" fill="#2b2a28">Now</text>
+<rect x="540.0" y="283.4" width="323.4" height="13.3" fill="#b9c0c8" />
+<rect x="569.7" y="109.5" width="19.8" height="361.0" fill="#c8923c" />
+<ellipse cx="579.6" cy="290" rx="29.7" ry="17.1" fill="#b3263a"/>
+<rect x="627.5" y="217.0" width="16.5" height="146.0" fill="#d9a94f" stroke="#2b2a28" stroke-width="1"/>
+<rect x="627.5" y="139.0" width="16.5" height="97.3" fill="#c8923c" stroke="#2b2a28" stroke-width="1"/>
+<rect x="627.5" y="345.2" width="16.5" height="85.1" fill="#c8923c" stroke="#2b2a28" stroke-width="1"/>
+<rect x="644.0" y="182.0" width="47.8" height="11.4" fill="#8d98a5" />
+<rect x="644.0" y="382.1" width="47.8" height="11.4" fill="#8d98a5" />
+<rect x="685.2" y="180.1" width="13.2" height="215.3" fill="#8d98a5" />
+<rect x="681.9" y="272.9" width="19.8" height="34.2" fill="#9a6a22" />
+<path d="M589.5 491.0V507.0M627.5 491.0V507.0M589.5 499.0H627.5" stroke="#b3263a" stroke-width="2.5" fill="none"/>
+<text x="608.5" y="529.0" font-size="17" text-anchor="middle" font-weight="700" font-family="system-ui,sans-serif" fill="#b3263a">gap 0.12</text>
+<text x="579.6" y="99.5" font-size="14" text-anchor="middle" font-weight="400" font-family="system-ui,sans-serif" fill="#5d594f">balance wheel</text>
+<text x="647.7" y="111.5" font-size="14" text-anchor="start" font-weight="400" font-family="system-ui,sans-serif" fill="#5d594f">gears</text>
+<text x="705.8" y="172.2" font-size="14" text-anchor="start" font-weight="400" font-family="system-ui,sans-serif" fill="#5d594f">bar and arms</text>
+<text x="710.0" y="575.0" font-size="15" text-anchor="middle" font-weight="400" font-family="system-ui,sans-serif" fill="#5d594f">the middle gear is fixed to the balance wheel</text>
+</svg>

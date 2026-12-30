@@ -1,6 +1,6 @@
 # Triple-axis Tourbillon
 
-A clock for the [WF Clocks](../clocks-menu.manifest) pack: three rings, each turning inside the one outside it, round a balance wheel, on a pedestal with an hour dial, under a starry sky. A bead on the outer ring goes round once a minute. The rings take 60, 120 and 180 seconds a turn, so the whole pose repeats every six minutes.
+A clock for the [WF Clocks](../clocks-menu.manifest) pack: three rings, each turning inside the one outside it, round a balance wheel, on a pedestal with an hour dial, under a starry sky. A bead on the outer ring goes round once a minute. The rings take 60, 120 and 180 seconds a turn, so the whole pose repeats every six minutes. Close behind the balance wheel, a small gear swings with it and rocks the six gears round it the other way, tooth for tooth.
 
 | Plan | What it added |
 |---|---|
@@ -10,6 +10,7 @@ A clock for the [WF Clocks](../clocks-menu.manifest) pack: three rings, each tur
 | [Ring joints](../../docs/plans/2026-12-24-tourbillon-ring-joints.md) | Every ring hung on the one outside it |
 | [Painted textures](../../docs/plans/2026-12-24-tourbillon-textures.md) | Textures after the concept picture |
 | [Runtime lighting study](../../docs/plans/2026-12-25-tourbillon-runtime-lighting.md) | The lamp's own light over the painted textures: brushed highlights and reflections that stay toward the lamp as the rings turn |
+| [The gears move](../../docs/plans/2026-12-31-tourbillon-moving-gears.md) | Gears that turn, close behind the balance wheel, and lamps that dim at Night |
 
 ## Files
 
@@ -32,7 +33,7 @@ The settings object is `TourbillonSettings` ([schema](../../wfsource/source/oas/
 
 Four sheets came from the lighting study. The clock opens with one lamp, Brushed on every group and Reflections at 100%. For the clock as painted, set Lighting to As painted, the four groups to Plain and Reflections to 0:
 
-- **Lighting** picks a set of lamps (As painted, One lamp, Two lamps, Showcase, From behind, Candlelight) and adjusts it: Turn, Raise, Brightness, Warmth, Room light, and Movement (Still, Slow circle, Swing, Minute hand, Follow the day). Four more rows make the first lamp a [lamp in a place](../../docs/howto/lighting.md#lamps-in-a-place): Distance, Spread, Lamp shape (Point, Strip) and Ring shadows, which holds for all three lamps. With the form closed the arrow keys change the same Turn and Raise, and a small dial shows where the lamp is.
+- **Lighting** picks a set of lamps (As painted, One lamp, Two lamps, Showcase, From behind, Candlelight) and adjusts it: Turn, Raise, Brightness, Night lamps (how much of the lamps is left at Night), Warmth, Room light, and Movement (Still, Slow circle, Swing, Minute hand, Follow the day). Four more rows make the first lamp a [lamp in a place](../../docs/howto/lighting.md#lamps-in-a-place): Distance, Spread, Lamp shape (Point, Strip) and Ring shadows, which holds for all three lamps. With the form closed the arrow keys change the same Turn and Raise, and a small dial shows where the lamp is.
 - **Form** sets how far back this form stands among the rings and how solid it is. The clock runs on behind it.
 - **Metal** picks a shader for each group of parts: Rings, Wheels, Base and arms, Dial. The choices are Plain, Phong, Cel, Watercolor, Blinn-Phong, GGX and Brushed.
 - **Highlights** shapes them: strength, size, Brushed stretch, Reflections, Grain, Metal colour, Steady small parts, Cel bands, Watercolor wash. Each row's help says which shader it needs.

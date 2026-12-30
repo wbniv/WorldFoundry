@@ -35,7 +35,7 @@ SHADOWED = LAMPS                                          # which lamps the ring
 SHADE_ROWS = 900                                          # rows an Android device draws while they do: a Chromecast HD holds
                                                           # 30 fps with one lamp at 900, and falls to 20 at 1080
 UP, DOWN, RIGHT, LEFT = 1 << 11, 1 << 12, 1 << 13, 1 << 14
-ROWS = ('Lighting', 'Turn', 'Raise', 'Brightness', 'Warmth', 'Room light', 'Movement',
+ROWS = ('Lighting', 'Turn', 'Raise', 'Brightness', 'Night lamps', 'Warmth', 'Room light', 'Movement',
         'Lamp distance', 'Spread', 'Lamp shape', 'Ring shadows')
 # Scratch mailboxes. Turn and Raise with their fractions; seconds left of the dial; the first
 # lamp's place for the dial (x right, y away, z up); this frame's movement, power, tint and room light; the last
@@ -56,7 +56,7 @@ def words(idx, owner, fields):
     """Lines that define tb-visual-lights. They need tb-tod, tb-vsod, tb-vday, tb-vwarm and tb-minute."""
     def row(word, key):
         return f': {word} {owner} {fields[key]["index"]} property@ if else drop {fields[key]["default"]} then ;'
-    lines = [row(word, key) for word, key in zip(('tl-scene', 'tl-turn', 'tl-raise', 'tl-bright', 'tl-warm', 'tl-room', 'tl-move',
+    lines = [row(word, key) for word, key in zip(('tl-scene', 'tl-turn', 'tl-raise', 'tl-bright', 'tl-dark', 'tl-warm', 'tl-room', 'tl-move',
                                               'tl-near', 'tl-spread', 'tl-strip', 'tl-shade'), ROWS)]
     lines += [
         # Steering: the arrows move Turn and Raise, the same rows as the sliders. The fraction lives here while a key is held.
@@ -103,11 +103,12 @@ def words(idx, owner, fields):
         f': tl-flicker tl-scene {CANDLE} = if tl-second 87 * 60 / sin-rev .07 * .9 + tl-second 226 * 60 / sin-rev .05 * + else 1 then ;',
         f': tl-motion tl-move dup {CIRCLE} = if drop tl-second 6 * else {SWING} = if tl-second 20 / sin-rev 50 * else 0 then then {put("motion")} ;',
         # The first lamp's place when the time aims it. Follow the day crosses from left to right, 06:00 to 18:00, and goes
-        # back, lower in power, by night; the previews of Time of day stand at 06:00, 12:00, 18:00 and 00:00.
+        # back by night; the previews of Time of day stand at 06:00, 12:00, 18:00 and 00:00.
         ': tl-hour tb-tod dup 0 = if drop tb-vsod 3600 / else dup 4 = if drop 0 else 6 * then then ;',
         f': tl-minute-hand tb-minute sincos-rev {put("z")} {put("x")} -.55 {put("y")} ;',
         f': tl-follow tl-hour 6 - 24 / sincos-rev negate {put("x")} dup 0 < if negate then .9 * .08 + {put("z")} -.45 {put("y")} ;',
-        f': tl-day tl-move {FOLLOW_DAY} = if tl-hour dup 6 >= swap 18 < & if 1 else .45 then else 1 then ;',
+        # Night lamps: the lamps' share of their power at Night, all of it by Dawn and Dusk. As painted has a night of its own.
+        ': tl-night tl-scene if 1 1 tl-dark 100 / - 1 tb-vday 2 * 1 min - * - else 1 then ;',
         f': tl-hypot {get("x")} dup * {get("y")} dup * + {get("z")} dup * + sqrt ;',
     ]
     turned = lambda n: f'{get(LAMP_CELLS + 5 * n)} {get("turn")} + {get("motion")} +'
@@ -126,8 +127,7 @@ def words(idx, owner, fields):
     for n, name in enumerate(LAMPS):
         base = LAMP_CELLS + 5 * n
         channel = [f'{get(base + 2 + i)} {get("power")} * {get(tint)} *' for i, tint in enumerate(('tr', 'tg', 'tb'))]
-        lines += [f': tl-colour{n}'] + (['  tl-bright 100 / tl-flicker * tl-day * ' + put('power')] if n == 0 else
-                                        ['  tl-bright 100 / tl-flicker * ' + put('power')] if n == 1 else [])
+        lines += [f': tl-colour{n}'] + (['  tl-bright 100 / tl-flicker * tl-night * ' + put('power')] if n < 2 else [])
         # A light stops at 1. Past that all three colours stop together, so a bright lamp keeps its colour.
         lines += [f'  {" ".join(channel)}', '  2 pick 2 pick max over max 1 max',
                   *(f'  swap over / {3050 - i} {idx[name]} write-actor-mailbox' for i in range(3)), '  drop ;']

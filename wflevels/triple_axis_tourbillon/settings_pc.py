@@ -49,6 +49,10 @@ if 'lighting' in wanted:
         for value in (low, high):
             if value != 100 or key == 'Warmth':
                 compare(f'{key.lower().replace(" ", "-")}{value}', {**LAMP, key: value}, 'lamp')
+    jobs['lamp-night'] = {**LAMP, 'Time of day': 4}
+    pairs.append(('lamp-night', 'lamp'))
+    for value in (0, 100):
+        compare(f'night-lamps{value}', {**jobs['lamp-night'], 'Night lamps': value}, 'lamp-night')
     jobs['lamp-later'] = {**LAMP, 'at': LATER}
     for movement in range(1, 5):
         compare(f'movement-{movement}', {**LAMP, 'Movement': movement}, 'lamp')

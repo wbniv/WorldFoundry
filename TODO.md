@@ -3,6 +3,7 @@
 ## Open
 
 
+- [wip T3] **Triple-axis Tourbillon: the gears turn, close behind the balance wheel, and the lamps dim at Night.** Built and checked on the desktop 2026‑12‑31; left: a new Clocks pack, timed on cast1. See [plan](docs/plans/2026-12-31-tourbillon-moving-gears.md).
 - [ ] **Upgrade articulated performers with [POSE](docs/howto/pose-rigging.md).** See the [illustrated candidate catalog](docs/investigations/2026-12-21-pose-candidates.html). Verify bind axes, isolated joint pulses and contacts before converting each group.
   - [ ] **First · Shackleton Shift** — Two EVA walkers. Replace six independently placed parts with two posed suits. Test the knee plane, planted boots and turns first.
   - [ ] **First · Yak gait study** — Yak gait test animal. Use the ground stripes to measure hoof slip and check the four-beat sequence before changing the caravan.
@@ -862,7 +863,6 @@ _Auto-added from plan "Out of scope"/"Deferred" sections at commit time. Triage 
 - [verify] **2026-12-22-walden-pond** — Verification section present but no PASS recorded — run + record the steps. _from [2026-12-22-walden-pond.md](docs/plans/2026-12-22-walden-pond.md)_  <!-- fp:f321d139a2ebbca0 -->
 - [ ] **(triage)** **All of this uses lights the engine already has:** three directional lamps and the even light, each with live colour and direction. The clock's director script does the rest, so it works on GL, Metal and the web alike, and even with today's painted maps. — _from [2026-12-25-tourbillon-runtime-lighting.md](docs/plans/2026-12-25-tourbillon-runtime-lighting.md)_  <!-- fp:bf3bd96ee276b02b -->
 - [ ] **(triage)** **Turn and Raise grey out** while the time aims the lamp. — _from [2026-12-25-tourbillon-runtime-lighting.md](docs/plans/2026-12-25-tourbillon-runtime-lighting.md)_  <!-- fp:69f7fd710d70af15 -->
-- [T2] **Triple-axis Tourbillon at Night: the clock stays lit.** One lamp is the default since 2026‑12‑31 and does not dim at Night; only the sky and the room light do. Will to say whether Night should be dimmer. — _from [2026-12-25-tourbillon-runtime-lighting.md](docs/plans/2026-12-25-tourbillon-runtime-lighting.md)_  <!-- fp:2b38e42017cea648 -->
 - [verify] **2026-12-25-engine-lighting** — Verification section present but no PASS recorded — run + record the steps. _from [2026-12-25-engine-lighting.md](docs/plans/2026-12-25-engine-lighting.md)_  <!-- fp:5aac28409065bd7d -->
 <!-- END auto-captured-deferrals -->
 - [ ] **(triage)** A second machine, and the rule that picks one for each minute (D10). — _from [2026-11-21-sixty-second-chain-reaction.md](docs/plans/2026-11-21-sixty-second-chain-reaction.md)_  <!-- fp:9ef908da50e937e2 -->
