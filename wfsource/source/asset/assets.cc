@@ -24,6 +24,7 @@
 //=============================================================================
 
 #include <cpplib/libstrm.hp>
+#include <iff/chunksectors.hp>
 #include "assets.hp"
 #include "assslot.hp"
 #include <asset/permread.hp>
@@ -191,7 +192,7 @@ AssetManager::LoadRoomSlot(int roomIndex, int slotNum)
 	_diskFile.ReadBytes(streamBuffer,entry._size);
  	CHUNKHDR& chdr = *((CHUNKHDR*)streamBuffer);
 #if DO_ASSERTIONS
-	int roundedSize = chdr.size + (DiskFileCD::_SECTOR_SIZE-(chdr.size%DiskFileCD::_SECTOR_SIZE));  // round up to next sector size
+	int roundedSize = chunkSectorBytes(chdr.size, DiskFileCD::_SECTOR_SIZE);
 #endif
 	AssertMsg(roundedSize == entry._size, chdr.size << "," << entry._size << "," << roundedSize << ",toc = " << _levelTOC);
 

@@ -1125,9 +1125,9 @@ if (dt > 0.0f)
 
 ## Invalid editable object data at a sector boundary {#lvl-sector}
 
-If a small script or actor change causes `Invalid editable object data in level` even though the settings table is intact on disk, check the byte length of the generated `.lvl` modulo 2048. [DiskTOC](../wfsource/source/iff/disktoc.cc) rounds the payload length up to the next sector. [LoadLevelData](../wfsource/source/game/level.cc) starts reading at the eight-byte chunk header. With a remainder of 2044, the last four bytes of the settings descriptor table fall outside the read.
+**Fixed 2026‑12‑30.** A level whose `.lvl` length modulo 2048 was above 2040 stopped with `Invalid editable object data in level`, though its settings table was intact on disk. An app built before that date still does.
 
-The Midnight Painters reproduced this at 92,156 bytes. Sharing a repeated Forth visibility word brought it to 91,216 bytes and the same engine loaded the level. Check for a remainder greater than 2040 after building, as in [the village build](../wflevels/midnight_painters/build.sh). The underlying reader still has this limitation.
+The loader reads whole 2,048-byte sectors, starting at the chunk's eight-byte header, but rounded up the payload's length alone, so the last bytes were never read. The Midnight Painters hit it at 92,156 bytes and the Triple-axis Tourbillon at 102,396. Every loader now rounds with [`chunkSectorBytes`](../wfsource/source/iff/chunksectors.hp), which counts the header, and [`test_chunk_sectors.py`](../tests/test_chunk_sectors.py) tries every remainder.
 
 ## Added a `<Name>Settings` holder, level aborts with `Missing editable descriptors for actor N` {#missing-editable-descriptors}
 

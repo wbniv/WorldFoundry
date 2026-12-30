@@ -24,6 +24,7 @@
 //=============================================================================
 
 #include <iff/iffread.hp>
+#include <iff/chunksectors.hp>
 #include <cpplib/libstrm.hp>
 #include <iff/disktoc.hp>
 
@@ -123,7 +124,7 @@ DiskTOC::LoadTOC(_DiskFile& diskFile, int32 tocOffset)
 		_toc[_tocEntries]._offsetInDiskFile = tocOnDisk.offset+tocOffset;
 //#pragma message ("KTS " __FILE__ ": turn this assertion back on when iffcomp is fixed")
 		assert(tocOnDisk.size >= 0); 
-		_toc[_tocEntries]._size = tocOnDisk.size + (DiskFileCD::_SECTOR_SIZE-(tocOnDisk.size%DiskFileCD::_SECTOR_SIZE));  // round up to next sector size
+		_toc[_tocEntries]._size = chunkSectorBytes(tocOnDisk.size, DiskFileCD::_SECTOR_SIZE);
 		++_tocEntries;
 		assert(_tocEntries <= entryCount);
 	}

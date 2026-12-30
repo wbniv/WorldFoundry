@@ -1,0 +1,6 @@
+#ifndef WF_IFF_CHUNKSECTORS_HP
+#define WF_IFF_CHUNKSECTORS_HP
+// How many bytes to read, in whole sectors, for a chunk whose header says `size`. The 8-byte header (tag and size) sits
+// in front and is not counted in `size`: rounding `size` alone loses the end of a chunk that finishes within 8 bytes of a sector.
+constexpr int chunkSectorBytes(int size, int sector) { return (size + 8 + sector - 1) / sector * sector; }
+#endif
