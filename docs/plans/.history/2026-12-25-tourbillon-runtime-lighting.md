@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-30](https://github.com/wbniv/WorldFoundry/commit/a5c3042dc) | Tourbillon: reflections of the lamps in the metal, off by default, 30 fps on cast1 |
 | [2026-12-30](https://github.com/wbniv/WorldFoundry/commit/638740700) | Tourbillon: relief on the metal, off by default, 30 fps on cast1 |
 | [2026-12-30](https://github.com/wbniv/WorldFoundry/commit/b56dd8f0e) | Lamp costs on cast1, headroom under the engine limits, 10,000 actors |
 | [2026-12-26](https://github.com/wbniv/WorldFoundry/commit/94426d362) | Record the engine's new lamps: what works on the desktop, how it was checked, and the packs for cast1 |
@@ -19,6 +20,11 @@
 | [2026-12-25](https://github.com/wbniv/WorldFoundry/commit/c0b573b86) | Plan the tourbillon runtime lighting study |
 
 <!--history-meta v1
+a5c3042dc	author	Will Norris
+a5c3042dc	added	60
+a5c3042dc	deleted	3
+a5c3042dc	files	1
+a5c3042dc	body	A second, wide lobe from the same half vector mirrors each lamp as a soft pool\nin the metal's colour (METL, Reflections row). It is a program of its own, and\nmetal that uses it is drawn for depth first. The study now waits for the pick\nbetween painted, hybrid and runtime light.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPvBDrRFhhj8ZVgcfm
 638740700	author	Will Norris
 638740700	added	86
 638740700	deleted	7

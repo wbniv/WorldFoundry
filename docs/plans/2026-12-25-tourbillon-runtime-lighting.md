@@ -1,6 +1,6 @@
 # Runtime lighting study on the Triple-axis Tourbillon
 
-**Status:** Phases 0 and 1 done 2026‑12‑25 ([results](#results-of-phases-0-and-1)); the clock that ships is unchanged. Phase 2 done 2026‑12‑25 ([results](#results-of-phase-2)): highlights are in the engine and in the clock's settings, all off by default. Phase 3, [control of the lighting](#phase-3-control-of-the-lighting), approved 2026‑12‑26 in full. Its first half, all five ideas and the see-through form, is built, checked and merged ([results](#results-of-the-first-half-of-phase-3)); it still has to be tried on the TV. The [new kinds of lamp](2026-12-25-engine-lighting.md) are under way. · **Asked:** "ship the codex version until we've developed a real runtime replacement"
+**Status:** Phases 0 to 5 are done and merged, all off by default. **Will picked the mix for this clock on 2026‑12‑30** ([Phase 6](#phase-6-the-mix-ships)). Still to do: ship it (Phase 6), and open every runtime light to other levels ([Phase 7](#phase-7-every-runtime-light-open-to-any-level)). · **Asked:** "ship the codex version until we've developed a real runtime replacement"
 
 ## Context
 
@@ -60,7 +60,8 @@ flowchart LR
 | **3 · Lighting control** | You choose, place, move and steer the lamps, through a [settings form with depth and opacity](#the-form-depth-and-opacity) that no longer hides the clock. [Options below](#phase-3-control-of-the-lighting). | The form's depth, opacity and not pausing; none for the lamps. New kinds of lamp come second, from the [engine lighting plan](2026-12-25-engine-lighting.md) | Each row changes the picture live, with the form open; the defaults still match the shipped clock |
 | **4 · Relief** | Bevels, screws, jewel domes and settings catch the light. Then the wheels, caps, arms, plate and dial. | **Yes** | Edges read at the clock's size on the TV without sparkling |
 | **5 · Reflections** | The lamps' own light, reflected as soft pools in the metal. Pure light: no room, window or lamp to see. | **Yes** | It adds to the look at a cost we can afford |
-| **6 · Decide** | Painted, runtime and hybrid side by side on the TV, moving. | No | You pick one; the losers leave the level |
+| **6 · Ship the mix** | Decided 2026‑12‑30: painted pictures with live brushed highlights and reflections. Make it the clock's default and take the other picture sets out. | No | The Clocks pack on cast1 has the mix, at 30 fps or close to it |
+| **7 · Open to any level** | Shared settings sheets for the metal shaders, relief and reflections, with each level's own names for its parts. | **Yes**, the settings reader only | A second level uses all of it without touching the engine |
 
 ```mermaid
 flowchart TD
@@ -73,7 +74,8 @@ flowchart TD
     Q2 -->|no| K
     L --> C["Phase 4: relief"]
     C --> D["Phase 5: reflections"]
-    D --> F["Phase 6: your pick"]
+    D --> F["Phase 6: the mix ships"]
+    F --> G["Phase 7: open to any level"]
     V["Engine lighting plan"] -.->|new kinds of lamp| L
 ```
 
@@ -105,7 +107,7 @@ New live rows in the clock's Level Settings. The clock's own look defaults to wh
 | **Relief** | 0 to 100% | 0% |
 | **Reflections** | 0 to 100% | 0% |
 
-After Phase 6 only the rows worth keeping stay.
+After Phase 6 the clock loses the **Metal** and **Relief** rows, whose pictures leave, and [seven defaults change](#phase-6-the-mix-ships).
 
 The rows in bold work now: Metal to Watercolor wash from Phase 2, Lighting to Form opacity from Phase 3. Each row's help line says which shader it needs.
 
@@ -471,9 +473,59 @@ The scripts behind steps 12 and 13 are in [`phase4-checks`](2026-12-25-tourbillo
 
 **Not verified:** reflections on Apple Metal, which has no metal shader yet; on the web; with three lamps or with ring shadows on cast1; sparkle on the TV itself.
 
-## Phase 6: your pick
+## Phase 6: the mix ships
 
-Three clocks to compare on the TV, moving: painted as it ships, the hybrid, and runtime light. The test pack `lamps-pools-alone.apk` (`1a012432`) holds all three as `ship`, `hybrid` and `runtime`. The losers' pictures then leave the level.
+**Decided (Will, 2026‑12‑30):** "for this level in particular, use mixed in order to hit the 30 fps (or close to it) but ofc make all runtime lights available for other levels to opt-in to use all". Will picked from the [side-by-side still](2026-12-25-tourbillon-runtime-lighting/phase5-candidates.png), not on the TV.
+
+The mix is the painted Codex pictures with the lamp's own light on top. It held 30.0 fps on cast1 in three launches, 29.95 in the slowest 20 seconds (step 17). Full runtime light came to 29.8 to 30.0 in the same test, so both make the floor; the mix has the steadier numbers and keeps the painted detail.
+
+| Row | Default now | Default in the mix |
+|---|---|---|
+| Rings, Wheels, Base and arms, Dial | Plain | Brushed |
+| Lighting | As now | One lamp |
+| Reflections | 0% | 100% |
+| Ring shadows | Off | Off |
+
+1. **Change the defaults** in `tourbillonsettings.oas` and rebuild the schema, the level and the phone settings.
+2. **Take out the pictures that lost:** the code-painted set, the set with no light, and their relief pictures. The **Metal** and **Relief** rows go with them. The texture page should go back from 2048 × 1024 to 1024 × 1024. Phase 7's reader comes first, because today's ignores the whole sheet when the Metal row is missing.
+3. **Keep the painted clock within reach:** Plain on all four groups, As now, and Reflections 0% still give today's picture.
+4. **Settings people saved win over new defaults.** If cast1 has saved values for these rows, the new defaults do not show there. Check, and say so before changing any.
+5. **Rebuild the WF Clocks pack,** measure the clock three times on cast1, and leave the pack there.
+
+## Phase 7: every runtime light, open to any level
+
+The engine draws all of it for any level already. Lamps can be used today. The metal settings cannot be used cleanly: the engine looks for the clock's own row names.
+
+| Light | Can another level use it today? | Phase 7 |
+|---|---|---|
+| Lamp in a place: distance, spot, strip | Yes, on any Light actor ([HOWTO](../howto/lighting.md#lamps-in-a-place)) | Nothing |
+| Ring shadows | Yes: `Lamp shadows` and Blocker actors | Nothing |
+| Phong, Cel, Watercolor, Blinn‑Phong, GGX, Brushed, per group of parts | Only with rows named Rings, Wheels, Base and arms, and Dial | The level names its own groups |
+| Reflections | Only with every other Metal and Highlights row present | A row of its own |
+| Relief | The same, and with a relief picture for each part | A row of its own; the picture tool becomes shared |
+
+```mermaid
+flowchart LR
+    I["highlights.inc<br/>shared rows"] --> A["Clock's settings<br/>Rings, Wheels, Base and arms, Dial"]
+    I --> B["Another level's settings<br/>one to four groups, its own names"]
+    A --> R["metal_settings.hp"]
+    B --> R
+    R --> M["METL shader"]
+    N["Level without these rows"] --> O["Ordinary programs,<br/>same pixels as before"]
+```
+
+1. **One shared file of rows,** `highlights.inc`, beside `watercolor.inc`. A level's schema includes it and gets strength, size, stretch, grain, colour, steadiness, relief, reflections, cel bands and wash. The clock uses it too, less Relief.
+2. **Groups by order, not by name.** The first to the fourth shader row on a level's **Metal** sheet drive groups 0 to 3, whatever they are called. The picture-set row (**Metal**) becomes optional.
+3. **Every row optional.** A missing one takes its default, and relief and reflections default to 0. A level that leaves a row out pays nothing for it.
+4. **`along_grain` moves out of the clock** into the Blender tools, so any level can make relief pictures.
+5. **A small test level uses everything:** two groups with their own names, a lamp with a spot and a strip, blockers, relief and reflections. It also keeps relief under test once the clock drops it.
+6. **HOWTO:** "Use the runtime lights in your level" in [shaders.md](../howto/shaders.md#metal): the rows, the pictures, and what each light costs on cast1, including that relief with ring shadows is too slow there (28 fps mean, 25 at worst).
+
+**Opt-in means no change for anyone else.** Existing levels keep their programs and pixels until their own schema and materials ask.
+
+**Left with the clock:** the **Lighting** sheet's ready-made scenes, movements and arrow-key steering. They are the clock's own script, placed round its centre. They move to a shared place when a second level wants them.
+
+**Order:** Phase 7's points 1 to 4 first, then Phase 6, then the test level and HOWTO.
 
 ## Decisions for you
 
@@ -1103,6 +1155,17 @@ Bloom around the highlights; changing the clock's shapes; bringing the engine's 
     ```
 
     **PASS.** One runtime launch lost a few frames in its first ten seconds (29.2) and held 30 after that. Step 14 measured relief on the painted pictures; these runs measure it on the bare metal as well.
+
+### Steps for Phases 6 and 7
+
+Not run yet.
+
+18. **Other levels unchanged:** Baseline, Færy Garden and Midnight Painters, before and after: 0 pixels differ.
+19. **Opting in:** the test level's own group names each change only their group; each light changes the picture; a level with only a shader row and Reflections works; one with none stays ordinary.
+20. **The clock's defaults are the mix:** the default picture matches the measured `hybrid` clock, by day and by night. Plain, As now and Reflections 0% match today's clock.
+21. **Every remaining Metal, Highlights and Lighting row** still changes the picture (`settings_pc.py`).
+22. **cast1, from the full Clocks pack:** three launches of the clock, mean and slowest 20 seconds, 30 fps or close to it.
+23. **After installing:** the installed hash matches the new pack, and all other saved settings are as before.
 
 ### Checklist
 
