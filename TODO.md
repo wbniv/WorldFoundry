@@ -3,7 +3,6 @@
 ## Open
 
 
-- [wip T3] **Triple-axis Tourbillon: the gears turn, close behind the balance wheel, and the lamps dim at Night.** Built and checked on the desktop 2026‑12‑31; left: a new Clocks pack, timed on cast1. See [plan](docs/plans/2026-12-31-tourbillon-moving-gears.md).
 - [ ] **Upgrade articulated performers with [POSE](docs/howto/pose-rigging.md).** See the [illustrated candidate catalog](docs/investigations/2026-12-21-pose-candidates.html). Verify bind axes, isolated joint pulses and contacts before converting each group.
   - [ ] **First · Shackleton Shift** — Two EVA walkers. Replace six independently placed parts with two posed suits. Test the knee plane, planted boots and turns first.
   - [ ] **First · Yak gait study** — Yak gait test animal. Use the ground stripes to measure hoof slip and check the four-beat sequence before changing the caravan.
@@ -380,6 +379,7 @@
 
 ## Done
 
+- ✅ 2026-12-31 — [tourbillon-gears] The gears turn, close behind the balance wheel; lamps dim at Night; 30 fps on cast1. See [plan](docs/plans/2026-12-31-tourbillon-moving-gears.md).
 - ✅ 2026-12-31 — [tourbillon-lighting] The mix ships at 30 fps on cast1; every runtime light is open to any level. See [plan](docs/plans/2026-12-25-tourbillon-runtime-lighting.md).
 - ✅ 2026-12-31 — [wind-orchard] The far hills run off both sides of the view over the whole glide, with a test.
 - ✅ 2026-12-31 — [wind-orchard] Night sky widened to fill the gliding 16:9 view; night by the clock now darkens the field too.

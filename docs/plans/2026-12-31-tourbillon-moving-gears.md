@@ -1,6 +1,6 @@
 # Tourbillon: the gears move
 
-**Status:** Built and checked on the desktop, 2026‑12‑31. Next: a new Clocks pack, timed on cast1. · **Asked:** "we want those gears to move, too!!!", and a darker Night: "probably. i suppose so"
+**Status:** Done, 2026‑12‑31. The new pack `71c9ec02` is on cast1 at 30 fps. · **Asked:** "we want those gears to move, too!!!", and a darker Night: "probably. i suppose so"
 
 ## Context
 
@@ -130,19 +130,34 @@ flowchart LR
     **PASS.**
 
 6. **cast1, from the full Clocks pack:** three launches, mean and slowest 20 seconds, 30 fps or close to it.
+    ```
+    triple_axis_tourbillon J-6f653bb55547 71c9ec02 mean 30.0 slowest20 29.95 at 26 | [30.0, 30.0, 30.4, 29.9, 30.0, 30.0]
+    triple_axis_tourbillon J-d80e586dc5bf 71c9ec02 mean 30.0 slowest20 29.95 at 14 | [30.0, 30.0, 30.0, 29.9, 30.0, 30.0]
+    triple_axis_tourbillon J-b71cd514fcac 71c9ec02 mean 30.0 slowest20 29.95 at 14 | [30.0, 30.0, 30.0, 29.9, 30.0, 30.0]
+    ```
+
+    **PASS.**
+
 7. **After installing:** the installed hash matches the new pack, and all other saved settings are as before.
+    ```
+    422 423
+    DIFF {'triple-axis-tourbillon.night-lamps': (None, ['"45"', '"45"'])}
+    ```
+
+    **PASS.**
+
 
 ### Checklist
 
-- [ ] **Tests.**
-- [ ] **Baseline failures.**
-- [ ] **Generated files.**
-- [ ] **Real target.**
-- [ ] **Evidence.**
-- [ ] **Shared state restored.**
-- [ ] **Docs.**
-- [ ] **TODO.**
-- [ ] **Commits.**
-- [ ] **Cleanup.**
+- [x] **Tests.** Steps 1 to 5; the `task md` include has a test that fails on the old line.
+- [x] **Baseline failures.** Two in `test_clock_dependencies.py`, for Iceland and Mirror Cove files this partial checkout leaves out.
+- [x] **Generated files.** The level, its schema and the phone settings are rebuilt.
+- [x] **Real target.** Three launches on cast1 from the full pack.
+- [x] **Evidence.** Under each step; the pictures are above.
+- [x] **Shared state restored.** cast1 keeps the new pack; Clocks on Random, changing every minute, after 1 minute idle, as before.
+- [x] **Docs.** Level README and the ring joints plan.
+- [x] **TODO.** In Done.
+- [x] **Commits.** `1feff4f71`, `b09b1a971`, and the one that records steps 6 and 7.
+- [x] **Cleanup.** Worktree, branch and scratch builds removed.
 
-**Not verified:**
+**Not verified:** the gears on the web and on Apple Metal; whether their small teeth shimmer on the TV itself; cast1’s frame rate with ring shadows or three lamps on; how Night looks to Will.
