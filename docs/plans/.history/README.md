@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/5144a23f8) | Illustrate the maple view, controls, branching and leaf growth |
 | [2026-12-30](https://github.com/wbniv/WorldFoundry/commit/66e1d9267) | Lamps: one lamp's ring shadows hold 30 fps on cast1 |
 | [2026-12-30](https://github.com/wbniv/WorldFoundry/commit/8a4b1a073) | Engine limits: all five checks pass on the desktop |
 | [2026-12-30](https://github.com/wbniv/WorldFoundry/commit/41dde7e48) | Engine limits stop loudly in every build |
@@ -221,6 +222,10 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+5144a23f8	author	Will Norris
+5144a23f8	added	1
+5144a23f8	deleted	0
+5144a23f8	files	1
 66e1d9267	author	Will Norris
 66e1d9267	added	1
 66e1d9267	deleted	1
