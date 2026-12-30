@@ -1,6 +1,6 @@
 # Generating a Japanese maple
 
-[Open the A3 field guide](japanese-maple-a3.pdf). Print at actual size and check the width between the dimension marks with a ruler. Run `python3 generate.py` with ReportLab and the Debian Lato font package to rebuild the poster. The script draws the leaves and diagrams. The tree growth steps below are a proposal for a 3D generator.
+[Open the landscape A3 field guide](japanese-maple-a3.pdf). Print at actual size and check the width between the dimension marks with a ruler. Run `python3 generate.py` with ReportLab and the Debian Lato font package to rebuild the poster. The script draws the leaves and diagrams and embeds the transparent tree illustration from `autumn-maple.png`. The tree growth steps below are a proposal for a 3D generator.
 
 ## Start with the silhouette
 
