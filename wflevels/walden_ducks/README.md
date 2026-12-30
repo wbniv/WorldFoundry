@@ -113,4 +113,4 @@ The engine index is the actor's place in the level. `generate.py` checks that th
 
 ## On cast1
 
-Three launches on 2026‑12‑23 presented 29.97, 30.18 and 29.97 fps with the default seven ducklings, every frame two refreshes. Update plus render took about 31 ms of main-thread CPU a frame, of which the Forth director took 5.3 to 6.4 ms. Twelve ducklings are not yet measured. See the [cast1 record](../../docs/diagnostics/walden-ducks-cast1-2026-12-23/README.md).
+Three launches on 2026‑12‑23 presented 29.97, 30.18 and 29.97 fps with the default seven ducklings, every frame two refreshes. Update plus render took about 31 ms of main-thread CPU a frame, of which the Forth director took 5.3 to 6.4 ms. Twelve ducklings hold the same 30 fps, over a full four-minute loop with the whistle (2026‑12‑30). See the [cast1 record](../../docs/diagnostics/walden-ducks-cast1-2026-12-23/README.md).

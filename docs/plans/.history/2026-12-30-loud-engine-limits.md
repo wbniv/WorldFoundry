@@ -1,9 +1,15 @@
 | Date | Change |
 |------|--------|
+| [2026-12-30](https://github.com/wbniv/WorldFoundry/commit/b56dd8f0e) | Lamp costs on cast1, headroom under the engine limits, 10,000 actors |
 | [2026-12-30](https://github.com/wbniv/WorldFoundry/commit/8a4b1a073) | Engine limits: all five checks pass on the desktop |
 | [2026-12-30](https://github.com/wbniv/WorldFoundry/commit/41dde7e48) | Engine limits stop loudly in every build |
 
 <!--history-meta v1
+b56dd8f0e	author	Will Norris
+b56dd8f0e	added	42
+b56dd8f0e	deleted	4
+b56dd8f0e	files	1
+b56dd8f0e	body	- Engine lighting: 27 launches on cast1. Near lamps and beams hold 30 fps;\n  ring shadows and the strip lamp do not, and stay off by default.\n- Baseline pauses behind its form on cast1; the full Clocks pack is back.\n- No level can reach the see-through limit at any setting read; the closest\n  is Jellyfish, 7,982 of 8,192.\n- 10,000 actors load, show and reload inside the 64 MB engine heap.\n- Gnome benchmark generator: accept the fourth value of each part.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPvBDrRFhhj8ZVgcfm
 8a4b1a073	author	Will Norris
 8a4b1a073	added	34
 8a4b1a073	deleted	8

@@ -1,9 +1,15 @@
 | Date | Change |
 |------|--------|
+| [2026-12-23](https://github.com/wbniv/WorldFoundry/commit/7fb82b9d5) | Record Walden Ducks on cast1: three launches at the 30 fps floor |
 | [2026-12-23](https://github.com/wbniv/WorldFoundry/commit/fbfac4855) | Add Walden Ducks to the Clocks pack with the standard clock settings |
 | [2026-12-23](https://github.com/wbniv/WorldFoundry/commit/a39c5b0c7) | Build the Walden Ducks level and prove it in the desktop engine |
 
 <!--history-meta v1
+7fb82b9d5	author	Will Norris
+7fb82b9d5	added	4
+7fb82b9d5	deleted	0
+7fb82b9d5	files	1
+7fb82b9d5	body	Three coordinator profile jobs on cast1 with APK 4156984b, each a fresh\nlaunch by level id with default settings: 29.97, 30.18 and 29.97 fps\npresented, every frame two refreshes, install verified by hash, the\nlevel on screen in each screenshot. Main-thread update plus render is\nabout 31 ms of the 33.4 ms budget; the Forth director is 5.3 to 6.4 ms.\n\nThe plan's checklist is filled in. Step 12 is not met as written: I\nchanged no device setting, but have no screensaver reading from before\nthe first job, and the installed APK is this build. Twelve ducklings on\ncast1 are an open TODO item.\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqMwFQ6ccdpbpsRCBAH
 fbfac4855	author	Will Norris
 fbfac4855	added	21
 fbfac4855	deleted	4

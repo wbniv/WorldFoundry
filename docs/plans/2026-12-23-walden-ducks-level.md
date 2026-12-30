@@ -1,6 +1,6 @@
 # Walden Ducks: a cove, a brood and a day's schedule
 
-**Status: built, in the Clocks pack and shown on cast1, 2026‑12‑23.** Three launches on cast1 presented 29.97, 30.18 and 29.97 fps with the default seven ducklings. Twelve ducklings are not yet measured there. Builds on the [duck study](2026-12-23-walden-ducks-study.md) and the [duck models](2026-12-23-walden-duck-models.md).
+**Status: built, in the Clocks pack and shown on cast1, 2026‑12‑23.** Three launches on cast1 presented 29.97, 30.18 and 29.97 fps with the default seven ducklings. Twelve ducklings hold 30 fps there too, whistle included ([measured 2026‑12‑30](#twelve-ducklings-on-cast1)). Builds on the [duck study](2026-12-23-walden-ducks-study.md) and the [duck models](2026-12-23-walden-duck-models.md).
 
 ## Context
 
@@ -249,7 +249,7 @@ I review and commit each phase. Agents do not commit.
 - [x] **Commits.** `d3546233f` plan, `679604131` engine check, `5dfadcdeb` timeline, `f860fac8f` duckling, `584a3ce43` Forth, `a39c5b0c7` level, `fbfac4855` pack, `1d0854499` rebuilt clocks, then this record. All pushed to `2026-new-level`.
 - [x] **Cleanup.** No worktree. Agents' build output is under ignored `build/` directories. The frozen APK is kept at `~/tmp/walden-ducks/` while the level is under review.
 
-**Not verified:** twelve ducklings on cast1; Paddle off on cast1; the whistle, the other seasons and the pinned times of day on cast1; more than 12 seconds per launch; cast2, the phone and the web build; the 23 rebuilt clocks one by one (I checked Minute Machine's field numbers, and the pack's desktop check drew all 26). The ducklings' colours and the plumage are still drawn from descriptions, not photographs. Will has not reviewed the decisions table.
+**Not verified:** the other seasons and the pinned times of day on cast1; CPU time a frame with twelve ducklings; cast2, the phone and the web build; the 23 rebuilt clocks one by one (I checked Minute Machine's field numbers, and the pack's desktop check drew all 26). The ducklings' colours and the plumage are still drawn from descriptions, not photographs. Will has not reviewed the decisions table.
 
 
 ## Phase 3b record
@@ -553,6 +553,26 @@ $ task chromecast:screensaver-list DEVICE=chromecast-test-01      # J-6fcdedd098
 ```
 
 **NOT MET as written.** I changed no setting, and this one reading shows the Clocks pack selected. But there is no reading from before the first job, because my first query was piped through `tail` and kept only its end. The installed APK is this build, not the one found.
+
+## Twelve ducklings on cast1
+
+2026‑12‑30, the installed Clocks pack `466f4a05`, 1080p at 59.94 Hz. Fast day on, Journey camera, Wakes on. The fast day
+repeats every four minutes and has one whistle in it, in its first 24 seconds, so a 240-second run covers everything.
+
+| Paddle | Job | Length | Presented | Slowest frame | Frames over 33.4 ms | Whistle |
+|---|---|---|---|---|---|---|
+| on | J‑b7487b7d8924 | 240 s | 30.53 fps | 50.1 ms | 1 of 7,331 | 29.97 fps, slowest 33.4 ms |
+| on | J‑3da62140db9b | 60 s | 30.68 fps | 33.4 ms | 0 | 29.97 fps, slowest 33.4 ms |
+| on | J‑361b93ee3424 | 60 s | 30.47 fps | 33.4 ms | 0 | outside the run |
+| off | J‑7c7356307ad4 | 240 s | 30.49 fps | 50.0 ms | 2 of 7,316 | 29.97 fps, slowest 33.4 ms |
+| off | J‑38471fc39a72 | 60 s | 30.24 fps | 33.4 ms | 0 | outside the run |
+| off | J‑0d65f342b60d | 60 s | 30.46 fps | 33.4 ms | 0 | 29.97 fps over the last 15 s of it |
+
+**PASS.** Twelve ducklings hold 30 fps with Paddle on and off, so the director's cost stays as it is. No ten-second
+stretch of the loop fell below 30. The screenshot of J‑3da62140db9b shows all twelve in line behind the hen.
+
+CPU time a frame was not measured: this pack does not write the engine's profile lines for the level. Paddle and
+Ducklings were put back to on and 7.
 
 ## After the capture review
 

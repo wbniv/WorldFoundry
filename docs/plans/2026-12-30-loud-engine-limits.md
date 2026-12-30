@@ -1,6 +1,6 @@
 # Engine limits that stop loudly in every build
 
-**Status:** built and checked on the desktop; all five steps pass. Will approved it on 2026‑12‑30. Not yet in an Android pack.
+**Status:** built and checked on the desktop, where all five steps pass, and run on cast1. Will approved it on 2026‑12‑30. The shipped Clocks pack does not have this engine yet; the next pack built will.
 
 ## Why
 
@@ -80,6 +80,24 @@ Every stop names its pool. The earlier failure, a 193,136-byte allocation in a 4
 
 `wflevels/beech_bench/generate.py` no longer built: the gnome data gained a fourth value for each part. That is fixed.
 
+## On cast1
+
+2026‑12‑30. Both Android libraries were built from `b56dd8f0e` and pass all 16 checks of the release gate. They were
+swapped into a copy of the shipped Clocks pack `466f4a05`, cut down to five levels. Each level ran for 20 seconds and
+drew its picture; none stopped.
+
+| Level | Job | Presented |
+|---|---|---|
+| Walden Ducks | J‑87c20c1c6e8f | 31.3 fps |
+| Walden Pond | J‑3065d1df3eb6 | 30.0 fps |
+| Tide Harbour | J‑24b6ccb5124f | 31.0 fps |
+| Cuckoo Village | J‑b1f8eb232a07 | 30.0 fps |
+| Triple-axis Tourbillon | J‑adfed6b27191 | 44.8 fps |
+
+The full 339 MB pack with this engine would not install over the shipped one: cast1 answered
+`INSTALL_FAILED_INSUFFICIENT_STORAGE` five times. Replacing one full pack with another needs a small pack in between,
+which frees the room; the five-level pack (81 MB) went on, and the full one went back over it.
+
 ## Verification
 
 1. `pytest tests/test_translucent_queue.py tests/test_actor_capacity.py`: below, at and above each limit, with assertions on and off.
@@ -142,12 +160,12 @@ Every stop names its pool. The earlier failure, a 193,136-byte allocation in a 4
 - [x] **Regression guard.** `test_queue_limits_stop_every_build` failed before the fix.
 - [x] **Baseline failures.** None in these suites.
 - [x] **Generated files fresh.** n/a: no generated file changes.
-- [ ] **Real target.** Needs an Android pack with this engine.
+- [x] **Real target.** Five levels on cast1 with this engine, see [On cast1](#on-cast1).
 - [x] **Before and after evidence.** n/a: nothing visible changes.
-- [x] **Shared state restored.** Nothing was put on a device.
+- [x] **Shared state restored.** cast1 has its Clocks pack back (`466f4a05`, hash read from the device) and the same 422 saved values as before.
 - [x] **Docs.** This plan.
 - [x] **TODO.** The queue item is `[verify T3]`; the actor memory item is done.
 - [x] **Commits.** `41dde7e48`, and the commit that records these results, on `2026-new-level`.
 - [x] **Cleanup.** The worktree, its builds and the branch are removed after the push.
 
-**Not verified:** Android.
+**Not verified:** a stop set off on purpose on Android (the messages are in both libraries, and the stop itself is the one Android already uses); the other Clocks levels on cast1 with this engine; the 64-bit library on a device.

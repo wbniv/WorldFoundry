@@ -1,8 +1,14 @@
 | Date | Change |
 |------|--------|
+| [2026-12-23](https://github.com/wbniv/WorldFoundry/commit/bf29cad81) | Record the fixed Walden Ducks build on cast1: one launch at 32.4 fps |
 | [2026-12-23](https://github.com/wbniv/WorldFoundry/commit/7fb82b9d5) | Record Walden Ducks on cast1: three launches at the 30 fps floor |
 
 <!--history-meta v1
+bf29cad81	author	Will Norris
+bf29cad81	added	6
+bf29cad81	deleted	0
+bf29cad81	files	1
+bf29cad81	body	Build ef4de472 installed over another session's ae2f1cfa and verified by hash.\nThe Journey camera was too far off to judge the wake or wing patch on the TV.\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqMwFQ6ccdpbpsRCBAH
 7fb82b9d5	author	Will Norris
 7fb82b9d5	added	31
 7fb82b9d5	deleted	0
