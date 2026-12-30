@@ -18,12 +18,14 @@
 #include <gfx/static_mesh.hp>
 #include <game/runtime_profile.hp>
 #include <math/matrix34.hp>
+#include <hal/hal.h>		// FatalError
 #include <hal/halbase.h>
 #include <memory/lmalloc.hp>
 #include <cmath>
 #include <cstdlib>
 #include <cstring>
 #include <cstddef>
+#include <cstdio>
 
 // Translucent faces must follow ALL opaque submissions, including scenery
 // encountered later in the level. Store vertices in eye space so sorting is
@@ -61,6 +63,14 @@ class CompositingBackend : public RendererBackend
     bool _identity = true;
     bool _mipmappingEnabled = true;
 
+    // Always on: a release build has no assertions, and used to write past the end of these arrays.
+    static void Full(int limit, const char* what)
+    {
+        char message[160];
+        std::snprintf(message, sizeof(message),
+            "more than %d %s in one frame; the level draws too many see-through faces at once\n", limit, what);
+        FatalError(message);
+    }
     void Transform(float x, float y, float z, float* out, bool position) const
     {
         for (int32 i = 0; i < 3; ++i)
@@ -71,7 +81,7 @@ class CompositingBackend : public RendererBackend
     {
         for (int32 i = 0; i < _stateCount; ++i)
             if (!std::memcmp(&_state, &_states[i], sizeof(State))) return i;
-        AssertMsg(_stateCount < MAX_STATES, "translucent state count must be < 64");
+        if (_stateCount >= MAX_STATES) Full(MAX_STATES, "see-through shading states");
         _states[_stateCount] = _state;
         return _stateCount++;
     }
@@ -218,7 +228,7 @@ public:
         if (_matte) { _backend.SetOpacity(_opacity); _backend.DrawTriangle(a,b,c,nx,ny,nz,texture,exempt,prelit); return; }
         if (!_triangles) _triangles = static_cast<Triangle*>(_memory.Allocate(
             MAX_TRIANGLES*sizeof(Triangle) ASSERTIONS(COMMA __FILE__ COMMA __LINE__)));
-        AssertMsg(_count < MAX_TRIANGLES, "translucent triangle count must be < 8192");
+        if (_count >= MAX_TRIANGLES) Full(MAX_TRIANGLES, "see-through triangles");
         Triangle& t = _triangles[_count];
         t.vertices[0]=a; t.vertices[1]=b; t.vertices[2]=c;
         for (int32 i=0;i<3;++i) {

@@ -56,7 +56,21 @@ pub struct LevelPlan<'a> {
     pub assets: &'a mut AssetRegistry,
 }
 
+/// The highest object index a level can hold: rooms store indices as i16 (`_RoomOnDiskEntry`), and the engine
+/// keeps them in an `Int16List`. Past it `as i16` would wrap and name another object.
+pub const MAX_OBJECT_INDEX: usize = i16::MAX as usize;
+
+/// Objects are numbered from 1, so the last one's index is `objects`. (The engine also needs room for the level's
+/// temporary objects after these, and checks the sum at load: `RequireActorIndices`.)
+fn check_object_count(objects: usize) -> Result<(), String> {
+    if objects > MAX_OBJECT_INDEX {
+        return Err(format!("the level has {objects} objects; the level format holds at most {MAX_OBJECT_INDEX}"));
+    }
+    Ok(())
+}
+
 pub fn write(plan: &mut LevelPlan) -> Result<Vec<u8>, String> {
+    check_object_count(plan.objects.len())?;
     // Object count includes the NULL_Object placeholder at index 0.
     let total_objects = plan.objects.len() + 1;
 
@@ -611,4 +625,16 @@ fn moves_between_rooms(obj: &crate::lev_parser::LevObject) -> bool {
             }
         })
         .unwrap_or(false)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn object_count_stops_at_the_16_bit_index() {
+        assert!(check_object_count(32_766).is_ok());
+        assert!(check_object_count(32_767).is_ok());
+        assert!(check_object_count(32_768).unwrap_err().contains("32768 objects"));
+    }
 }

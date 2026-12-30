@@ -100,13 +100,10 @@ Room::Construct
 )
 {
    assert(ValidPtr(roomData));
-   (void)maxObjects;
-   RangeCheck(1,maxObjects,10000);               // arbitrary
    assert(ValidPtr(levelRooms));
-   RangeCheck(1,levelNumRooms, 1000);             // arbitrary
-   RangeCheck(0,roomIndex,1000);                      // arbitrary
+   RangeCheck(0,roomIndex,levelNumRooms);
    memory.Validate();
-   RangeCheck(0,numberOfTemporaryObjects,4000);  // arbitrary (raised 1000→4000 for the fs-viz levels)
+   RequireActorIndices(maxObjects,numberOfTemporaryObjects);
    assert(ValidPtr(listCheckFuncList));
    RangeCheck(0,checkListEntries,100);           // arbitrary
    assert(ValidPtr(roomCallbacks));
@@ -135,7 +132,11 @@ Room::Construct
 
 	_roomIndex = roomIndex;
 
-	// read in objects in the room
+	// read in objects in the room: each at most once, so no more than the level has. Checked in every
+	// build, because the values index the actor and room arrays.
+	char where[32];
+	snprintf(where, sizeof(where), "room %d", roomIndex);
+	RequireLevelIndex(where, "object count", roomData->count, int64_t(maxObjects)+1);
 	_allObjects.Construct(memory, roomData->count);
 
 	DBSTREAM1( croom << "  Creating allobjects array" << std::endl; )
@@ -144,7 +145,7 @@ Room::Construct
 	for( entry = 0; entry < roomData->count; ++entry )
 	{
       DBSTREAM1( croom << "   checking array entry " << entry << ": object # " << objectIndexArray[entry].object << std::endl; )
-		RangeCheck(0,objectIndexArray[entry].object,maxObjects);
+		RequireLevelIndex(where, "object", objectIndexArray[entry].object, maxObjects);
 
 		if((*_masterObjectList)[objectIndexArray[entry].object] != NULL)
 		 {
@@ -167,8 +168,7 @@ Room::Construct
 		 }
 		else
 		 {
-			(void)levelNumRooms;
-			RangeCheck(0,roomnum,levelNumRooms);
+			RequireLevelIndex(where, "adjacent room", roomnum, levelNumRooms);
 			adjacentRooms[entry+1] = &levelRooms[roomnum];
 		 }
 	 }

@@ -20,6 +20,34 @@
 
 //=============================================================================
 
+#include <hal/hal.h>		// FatalError
+#include <cstdio>
+
+//============================================================================
+
+inline void
+RequireActorIndices(int64_t objectCount, int64_t temporaryObjects)
+{
+	if (objectCount >= 1 && temporaryObjects >= 0 && objectCount + temporaryObjects - 1 <= MAX_ACTOR_INDEX)
+		return;
+	char message[200];
+	snprintf(message, sizeof(message), "level has %lld objects and %lld temporary objects: "
+		"the highest actor index would be %lld, and the limit is %d\n", (long long)objectCount,
+		(long long)temporaryObjects, (long long)(objectCount + temporaryObjects - 1), int(MAX_ACTOR_INDEX));
+	FatalError(message);
+}
+
+inline void
+RequireLevelIndex(const char* where, const char* what, int64_t value, int64_t count)
+{
+	if (value >= 0 && value < count)
+		return;
+	char message[200];
+	snprintf(message, sizeof(message), "bad level data in %s: %s is %lld, outside 0 to %lld\n",
+		where, what, (long long)value, (long long)(count - 1));
+	FatalError(message);
+}
+
 //============================================================================
 // new iterator functions
 //============================================================================
@@ -33,14 +61,13 @@ Int16List::Validate() const
       _memory->Validate();
       assert(ValidPtr(_data));
       assert(_max >=  0);
-      assert(_max <  MAX_ACTOR_ENTRIES);
       assert(_num >= 0);
       assert(_num <= _max);
    #if DO_VALIDATION > 1
       for(int index=0;index<_num;++index)
       {
          if(_data[index] != NULL_ENTRY)
-            RangeCheckExclusive(0,_data[index],MAX_ACTOR_INDEX);
+            assert(_data[index] > 0);
       }
    #endif
    }
@@ -90,7 +117,6 @@ Int16List::Construct(Memory& memory, int32 max)
 	assert(_num == 0);
 	assert( _max == 0);
 	assert( max > 0);
-	assert( max < MAX_ACTOR_ENTRIES);
 
 	_max = max;
 	_data = new (*_memory) int16[_max];
@@ -112,7 +138,13 @@ Int16List::Size() const					// returns current # of entries
 INLINE void
 Int16List::Add(int32 value)
 {
-	RangeCheckExclusive(0,value,MAX_ACTOR_INDEX);
+	// Always on: outside these the 16-bit entry would hold another actor's index.
+	if (value <= 0 || value > MAX_ACTOR_INDEX)
+	{
+		char message[100];
+		snprintf(message, sizeof(message), "actor index %d is outside 1 to %d\n", int(value), int(MAX_ACTOR_INDEX));
+		FatalError(message);
+	}
 	Validate();
    assert(_max > 0);
 	bool added = false;
@@ -127,7 +159,15 @@ Int16List::Add(int32 value)
 	}
 	if (!added)
 	{
-		assert(_num < _max);
+		// Always on. A room's list is sized for the actors it starts with plus the temporary ones, so
+		// actors that move in from another room can fill it.
+		if (_num >= _max)
+		{
+			char message[160];
+			snprintf(message, sizeof(message), "actor list is full: %d entries, no room for actor %d; "
+				"raise the level's Number Of Temporary Objects\n", _max, int(value));
+			FatalError(message);
+		}
 		_data[_num] = value;
 		++_num;
 	}
@@ -160,7 +200,7 @@ Int16List::Remove(int32 value)
 INLINE void
 Int16List::RemoveIfInList( int32 value )
 {
-	RangeCheckExclusive(0,value,MAX_ACTOR_INDEX);
+	assert(value > 0 && value <= MAX_ACTOR_INDEX);
 	Validate();
 	int32 listIndex = 0;
 	while(listIndex < _num)
@@ -180,7 +220,7 @@ Int16List::RemoveIfInList( int32 value )
 INLINE bool
 Int16List::IsInList( int32 value )
 {
-	RangeCheckExclusive(0,value,MAX_ACTOR_INDEX);
+	assert(value > 0 && value <= MAX_ACTOR_INDEX);
 	Validate();
 	assert(value > 0);
 	int32 listIndex = 0;
@@ -198,7 +238,7 @@ Int16List::IsInList( int32 value )
 INLINE int32
 Int16List::operator[](int32 index) const
 {
-	RangeCheckExclusive(0,index,_num);
+	RangeCheck(0,index,_num);
 	Validate();
 	return(_data[index]);
 }
@@ -261,7 +301,6 @@ Int16ListIter::SkipNullObjects()
 		if ( _int16List->_data[_objIndex] >= 0 )
 		{
 // kts move this code into the validate function, and figure out how to make it work in a general way
-			//RangeCheckExclusive(0,_int16List->_data[_objIndex],Int16List::MAX_ACTOR_INDEX);
 			//AssertMsg( theLevel->getActor(_int16List->_data[_objIndex]), "Actor Index " << _int16List->_data[_objIndex] << " seems to be missing"  );
 			return;
 		}
@@ -292,10 +331,6 @@ Int16ListIter::operator++()
 
 	++_objIndex;
 	 SkipNullObjects();
-#if DO_ASSERTIONS
-	if(_objIndex < _int16List->_num)
-		RangeCheck(0,_int16List->_data[_objIndex],Int16List::MAX_ACTOR_INDEX);
-#endif
 	return(*this);
 }
 

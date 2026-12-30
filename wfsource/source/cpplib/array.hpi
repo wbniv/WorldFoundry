@@ -114,9 +114,8 @@ Array<T>::Validate() const
     {
         assert(ValidPtr(_items));
     }
-    RangeCheck(0,_num,10000 );       // kts 10000 is arbitrary
-    assert(_num <= _max);
-    RangeCheck(0,_max,10000 );       // kts 10000 is arbitrary
+    assert(_max >= 0);
+    RangeCheckInclusive(0,_num,_max);
     assert(ValidPtr(_memory));
     _memory->Validate();
 }
@@ -222,7 +221,7 @@ Array<T>::end()
 {
    ArrayIter<T> iter(*this);
    iter+=Size();
-   return ArrayIter<T>(*this);
+   return iter;
 }
 
 
@@ -246,6 +245,14 @@ template<class T> inline std::ostream& operator <<( std::ostream& s, const Array
 
 //============================================================================
 //============================================================================
+
+template<class T> INLINE void
+ArrayIter<T>::Validate() const
+{
+    assert(ValidPtr(_pArray));
+    _pArray->Validate();
+    RangeCheckInclusive(0,_itemIndex,_pArray->_num);		// _num is the end iterator
+}
 
 template<class T> INLINE bool
 ArrayIter<T>::Empty() const
@@ -340,8 +347,7 @@ ArrayIterConst<T>::Validate() const
 {
     assert(ValidPtr(_pArray));
     _pArray->Validate();
-    RangeCheck(0,_itemIndex,10000);         // kts arbitray
-	assert(_itemIndex <= _pArray->_num);
+    RangeCheckInclusive(0,_itemIndex,_pArray->_num);		// _num is the end iterator
 }
 
 

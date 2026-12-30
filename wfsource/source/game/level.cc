@@ -975,6 +975,7 @@ Level::Level
 
 	int32 numTempObjects = _levelOad ? _levelOad->NumberOfTemporaryObjects : 0;
 	DBSTREAM3( cnull << "Number of temp objects = " << numTempObjects << std::endl; )
+   RequireActorIndices(_levelData->objectCount, numTempObjects);
    _actors.SetMax(_levelData->objectCount + numTempObjects);
 	// kts clear array
 	for( int actIndex=0; actIndex<_levelData->objectCount + numTempObjects; ++actIndex )

@@ -27,6 +27,18 @@
 
 #include <pigsys/pigsys.hp>
 #include <memory/memory.hp>
+#include <cstdint>
+
+//==============================================================================
+// Actor indices are stored in 16 bits, here and in the level file (_RoomOnDiskEntry), with -1 for an empty
+// entry. So 32,767 is the highest index there can be. Index 0 is reserved: it means "no actor".
+
+const int32 MAX_ACTOR_INDEX = INT16_MAX;
+
+// Level data, checked once at load, in every build: a bad file stops with a FatalError that names the value.
+// objectCount includes the reserved index 0; temporary objects take the indices after it.
+void RequireActorIndices(int64_t objectCount, int64_t temporaryObjects);
+void RequireLevelIndex(const char* where, const char* what, int64_t value, int64_t count);	// 0 <= value < count
 
 //==============================================================================
 
@@ -53,10 +65,7 @@ public:
 private:
 	enum
 	{
-		NULL_ENTRY=-1,
-		MAX_ACTOR_INDEX = 5000,			// kts arbitrary
-		MAX_ACTOR_ENTRIES = 5000			// kts arbitrary
-
+		NULL_ENTRY=-1
 	};
 	int16* _data;
 	int _num;

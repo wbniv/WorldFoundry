@@ -2,11 +2,13 @@
 from pathlib import Path
 import subprocess
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def test_cross_actor_sort_state_and_frame_lifetime(tmp_path):
-    """Also: the matte pass draws Mesh mattes at once, in order; queued world faces wait until after it."""
+def build_queue(tmp_path, main, *flags):
+    """Compile the production compositor with a recording backend and the given main()."""
     # Small platform/allocator adapters let us compile the production compositor
     # without a window. Backend records verify submitted geometry and state.
     files = {
@@ -14,7 +16,7 @@ def test_cross_actor_sort_state_and_frame_lifetime(tmp_path):
 #include <cassert>
 #include <cstdint>
 using int32 = int32_t;
-#define AssertMsg(condition, message) assert(condition)
+#define AssertMsg(condition, message) assert(condition)  // -DNDEBUG compiles it out, like a release engine
 #define ASSERTIONS(args)
 struct Scalar { float value=0; float AsFloat() const { return value; } };
 struct Matrix34 {
@@ -36,6 +38,12 @@ using LMalloc = Memory;
         'hal/halbase.h': '''#include <memory/lmalloc.hp>
 extern LMalloc testMemory;
 #define HALLmalloc testMemory
+''',
+        'hal/hal.h': '''#pragma once
+#include <cstdio>
+#include <cstdlib>
+// As hal/linux/platform_init.cc: always on, whatever the build's assertions.
+inline void FatalError(const char* s) { fprintf(stderr, "Fatal Error: %s", s); exit(1); }
 ''',
     }
     for name, source in files.items():
@@ -77,6 +85,18 @@ struct Backend : RendererBackend {
  void DestroyTexture(RBTextureHandle) override {}
 } backend;
 RendererBackend* ModernBackendInstance() { return &backend; }
+''' + main
+    source = tmp_path/'queue.cc'
+    source.write_text(harness)
+    binary = tmp_path/'queue'
+    subprocess.run(['c++', '-std=c++17', *flags, '-I'+str(tmp_path),
+                    '-I'+str(ROOT/'wfsource/source'), str(source), '-o', str(binary)], check=True)
+    return binary
+
+
+def test_cross_actor_sort_state_and_frame_lifetime(tmp_path):
+    """Also: the matte pass draws Mesh mattes at once, in order; queued world faces wait until after it."""
+    binary = build_queue(tmp_path, r'''
 int main() {
  RendererBackend& r=RendererBackendGet();
  RBVertex v={0,0,-2,1,1,1,0,0};
@@ -145,10 +165,35 @@ int main() {
  assert(backend.draws.back().x==4 && !backend.draws.back().matte);
  assert(testMemory.allocated==0);
 }
-'''
-    source = tmp_path/'queue.cc'
-    source.write_text(harness)
-    binary = tmp_path/'queue'
-    subprocess.run(['c++', '-std=c++17', '-I'+str(tmp_path),
-                    '-I'+str(ROOT/'wfsource/source'), str(source), '-o', str(binary)], check=True)
+''')
     subprocess.run([str(binary)], check=True)
+
+
+# argv: how many faces to queue in one frame, and how many different ambient colours to spread them over.
+LIMITS_MAIN = r'''
+int main(int, char** argv) {
+ const int faces=atoi(argv[1]), states=atoi(argv[2]);
+ RendererBackend& r=RendererBackendGet();
+ RBVertex v={0,0,-2,1,1,1,0,0};
+ r.SetOpacity(.5f);
+ for(int i=0;i<faces;++i) { r.SetAmbient(float(i%states)/states,0,0); r.DrawTriangle(v,v,v,0,0,1,nullptr,false,false); }
+ r.EndFrame();
+ printf("drew %zu\n", backend.draws.size());
+}
+'''
+
+
+@pytest.mark.parametrize('flags', [(), ('-DNDEBUG',)], ids=['assertions', 'release'])
+def test_queue_limits_stop_every_build(tmp_path, flags):
+    """One past either limit stops with a message that names it; at the limit everything is drawn.
+
+    The release build used to write past the end of the queue (TODO, found through Jellyfish).
+    """
+    binary = build_queue(tmp_path, LIMITS_MAIN, *flags)
+    run = lambda faces, states: subprocess.run([str(binary), str(faces), str(states)], capture_output=True, text=True)
+    for faces, states in [(8191, 1), (8192, 1), (640, 63), (640, 64)]:
+        result = run(faces, states)
+        assert (result.returncode, result.stdout) == (0, f'drew {faces}\n'), result.stderr
+    for faces, states, message in [(8193, 1, '8192 see-through triangles'), (640, 65, '64 see-through shading states')]:
+        result = run(faces, states)
+        assert result.returncode == 1 and message in result.stderr, (result.returncode, result.stderr)
