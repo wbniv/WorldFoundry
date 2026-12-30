@@ -69,12 +69,12 @@ def declared_varyings(kept, macros, word):
     declared, rest = {}, []
     for line in kept:
         found = False
-        for m in re.finditer(rf"(?:^|;)\s*{word} (\w+)\s+([^;()]+);", line):
+        for m in re.finditer(rf"(?:^|;)\s*{word} (?:(?:lowp|mediump|highp) )?(\w+)\s+([^;()]+);", line):
             found = True
             for one in m.group(2).split(","):
                 name, count = re.fullmatch(r"\s*(\w+)\s*(?:\[(\w+)\])?\s*", one).groups()
                 declared[name] = m.group(1), int(macros.get(count, count) if count else 1)
-        rest.append(re.sub(rf"(?:^|;)\s*{word} \w+\s+[^;()]+;", ";", line) if found else line)
+        rest.append(re.sub(rf"(?:^|;)\s*{word} (?:(?:lowp|mediump|highp) )?\w+\s+[^;()]+;", ";", line) if found else line)
     return declared, rest
 
 
@@ -193,6 +193,7 @@ def test_the_packing_rules():
 
 def test_only_what_the_fragment_shader_uses_counts():
     assert used_varyings("", "in vec3 v_a, v_b[2];\nvoid main() { frag = v_b[1]; }") == {"v_b": ("vec3", 2)}
+    assert used_varyings("", "in mediump vec3 v_a, v_b[2];\nvoid main() { frag = v_b[1]; }") == {"v_b": ("vec3", 2)}
 
 
 def test_every_program_fits_the_promised_varyings():

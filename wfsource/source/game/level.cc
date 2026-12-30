@@ -2061,6 +2061,14 @@ Level::RenderScene()
                 renderer.EndPlanar();
             }
         }
+		// Mirrors choose what to draw as they go, and a bitmap label takes its actor's place, so neither is drawn ahead.
+		if (!_hasPlanar && !_bitmapPresenter && renderer.BeginDepthFirst()) {
+			for (auto ahead = cur_room->ListIter(ROOM_OBJECT_LIST_RENDER); !ahead.Empty(); ++ahead) {
+				Actor* const actor = static_cast<Actor*>(&*ahead);
+				if (actor && actor->isVisible() && !IsMeshMatte(actor)) _camera->Render(*actor, LevelClock());
+			}
+			renderer.EndDepthFirst();
+		}
 		BaseObjectIteratorWrapper poIter = cur_room->ListIter(ROOM_OBJECT_LIST_RENDER);
 		while( !poIter.Empty() )
 		{
@@ -2429,6 +2437,9 @@ Level::WriteSystemMailbox( int boxnum, Scalar value )
             _camRollMailBox = value.WholePart();
             break;
 
+        case EMAILBOX_DISPLAY_HEIGHT:
+            wfglobals::limitSurfaceHeight(value.WholePart());
+            break;
         case EMAILBOX_SCENE_EMISSION:
             _sceneEmission=std::clamp(value.AsFloat(),0.f,16.f);
             break;

@@ -35,14 +35,14 @@ for job in sys.argv[1:]:
              *(f'--property=TourbillonSettings.{setting}' for setting in settings)],
             env=env, stdout=log, stderr=subprocess.STDOUT)
         try:
-            client = BridgeClient(port=port, timeout=60)
+            client = BridgeClient(port=port, timeout=240)
             frames = []             # the engine reports every sixth frame; wait until the level has drawn sixty
-            assert client.wait_for(lambda m: m.get('op') == 'perf' and (frames.append(m) or len(frames) >= 10), timeout=60), name
+            assert client.wait_for(lambda m: m.get('op') == 'perf' and (frames.append(m) or len(frames) >= 10), timeout=240), name
             # The camera eases to its place over real time: a frozen clock's picture is ready when it stops changing.
             seen = b''
             for _ in range(200):
                 client.send({'op': 'screenshot', 'filename': str(out / f'{name}.png')})
-                assert client.wait_for(lambda m: m.get('op') == 'screenshot_done', timeout=60), name
+                assert client.wait_for(lambda m: m.get('op') == 'screenshot_done', timeout=240), name
                 if (out / f'{name}.png').read_bytes() == seen:
                     break
                 seen = (out / f'{name}.png').read_bytes()

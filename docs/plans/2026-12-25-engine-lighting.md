@@ -1,6 +1,6 @@
 # Engine lighting: lamps for every material, shadows and long highlights
 
-**Status:** steps 1 to 3 built and checked on the desktop 2026‑12‑26 ([results](#results-of-steps-1-to-3-on-the-desktop)), all off by default. Merged the same day. **On cast1 (measured 2026‑12‑30) near lamps and beams hold 30 fps; ring shadows and the strip lamp do not** ([numbers](#what-each-costs-on-cast1)). Steps 4 to 9 are for later. · **Asked:** "i am more than open to extending engine's lighting capabilities […] compare lighting capabilities and try to achieve at least parity"
+**Status:** steps 1 to 3 built and checked on the desktop 2026‑12‑26 ([results](#results-of-steps-1-to-3-on-the-desktop)), all off by default. Merged the same day. **On cast1 (measured 2026‑12‑30) near lamps and beams hold 30 fps, and so do one lamp's ring shadows at 900 rows; the strip lamp and three lamps' shadows do not and stay off** ([numbers](#making-one-lamps-shadows-and-the-strip-cheaper)). Steps 4 to 9 are for later. · **Asked:** "i am more than open to extending engine's lighting capabilities […] compare lighting capabilities and try to achieve at least parity"
 
 ## Context
 
@@ -163,6 +163,32 @@ The four new rows, after Movement on the Lighting sheet, here with every one cha
 - **cast1 allows 31 varying vectors,** so the 13 of the largest program leave plenty of room.
 
 Packs in `~/tmp/wf-clocks-codex/`: `clocks-tourbillon-phase3b-alone.apk` (`a2af807a`) for `sun1`, `near`, `nearplain`, `spot`, `strip` and `shade1`, and `clocks-tourbillon-phase3b-together.apk` (`ce1799ee`) for the rest. What each one switches on is in [`cast-variants.sh`](2026-12-25-engine-lighting/checks/cast-variants.sh). Jobs: `ship` J‑17ac4a771676, J‑482f330d9a13, J‑8d6abf4caf10; `sun1` J‑89222bfb6816, J‑549a1455f5be; `near` J‑faa6b6174f5a, J‑43d7da4ec299; `nearplain` J‑6a02d336cd09, J‑e46404a9345d; `spot` J‑7955fe219f01, J‑5b31905bf568; `strip` J‑f3bd94352eae, J‑119b5122123a; `shade1` J‑90235dfdcda5, J‑f70fbe874ff4; `all1` J‑0db544793cbb, J‑1505ca08123b, J‑57495a6380a3; `sun3` J‑f938df754d1e, J‑bf104adfd652, J‑b1d7a8596c50; `shade3` J‑d6cfb3dcd7ea, J‑6d211d2b7e30, J‑030a15484a77; `all3` J‑5f6e214f9790, J‑e383635c0e29, J‑744ddf951754.
+
+### Making one lamp's shadows and the strip cheaper
+
+Will, 2026‑12‑30: "focus on one lamp, leave three-lamp shadows off". So the target is `shade1` and `strip` at 30 fps on cast1. Three lamps with ring shadows ran at 8 fps and get no further work.
+
+Worst five seconds of a minute, in milliseconds a frame, on cast1 with `--profile-uncapped` (finished frames replace each other, so the count shows the real cost; one launch each unless noted):
+
+| Engine | Plain lamp | Ring shadows | Strip |
+|---|---|---|---|
+| Before | 23.6 | 42.5 | 38.1 |
+| Squared distances, one strip way a corner | 24.2 | 37.7 | 35.4 |
+| Half precision for brightness | 24.2 | 37.2 | 35.4 |
+| Depth first | 23.3 | 32.7 | 29.3 |
+| Depth first, then only equal depth | not run | 32.4 | 28.4 |
+
+- **The waste was hidden parts.** The desktop counted 267,899 lit pixels for 114,746 seen, 2.3 each. With lamps on, the solid actors are now drawn once for depth alone and then lit only where they are in front (`BeginDepthFirst`). Levels without lamps, with mirrors or with bitmap labels draw as before.
+- **At the TV's own pace that is not enough at 1080 rows.** Three launches each: shadows 23.5 to 24 fps in the slowest 20 s and 17 to 19 seconds of 60 under 28 fps; the strip 27 to 28.7 fps and 5 to 7 seconds. Why frames of 32 ms miss a 33 ms slot is not known.
+- **At 900 rows ring shadows hold 30.** Three launches: 29.95 fps in the slowest 20 s, no second under 29. The control at 1080 in the same pack had 17 seconds under 28; 810 rows ran once and held too. Will chose to try 900 ("let's try 1600x900 first").
+- **So the clock asks for 900 rows while Ring shadows is on** (`tl-rows` in `lighting.py`), on every Android device. A script asks by writing the `DISPLAY_HEIGHT` mailbox; the hidden Maximum surface height setting is not one a script may change. Off, the clock draws at the display's size.
+- **A tried shortcut that failed:** leaving out the hole test in the second pass saved about 2 ms and drew 17 black specks where parts cross at one depth.
+- **The finished clock, 2026‑12‑30:** ring shadows 29.95 fps in the slowest 20 s in all three launches, no second under 29, and the log says `surface capped: 1920x1080 -> 1600x900`. The shipped settings never ask, ran once at full size, and averaged 39.8 fps, no second under 29. **The strip still misses:** one launch, 26.15 fps in the slowest 20 s, 8 seconds of 60 under 28, lowest 20. It stays off by default at full size.
+- **Building it exposed an old loader fault:** a level whose data ends within 8 bytes of a sector lost its last bytes ([what it was](../level-design-troubleshooting.md#lvl-sector)).
+- **Checked again on the final engine:** the three OpenGL renderer tests; every shader combination compiles (2 passed in 166 s); the clock at its defaults, 0 pixels changed; three levels without lamps (`same_levels.py`), 0 of 921,600 pixels differ at 4 and 10 s. The shadow reference puts 0.01, 0.15, 2.26 and 0.01% of pixels on the wrong side by more than a pixel (0.00, 0.15, 2.27 and 0.01% before), and `lit.py` finds the highlights in the same places. The 64-bit Android library builds.
+- **Not verified on cast1:** the size going back to 1080 when a viewer switches Ring shadows off while the clock runs. The script asks for it (`test_tourbillon_lamps.py`) and the host has code for it.
+
+Packs: `lamps-final-alone.apk` (`82429bfb`), jobs shadows J‑42c2ca4c29e2, J‑00de9747ffc8, J‑e514ba142a8b, shipped J‑8a5969416365, strip J‑17907525c658. Earlier: `lamps-v6c-alone.apk` (`8e1ca131`) and `lamps-rows-alone.apk` (`2421681f`). Jobs at 900 rows: J‑c6ad9621c0e5, J‑672f18aace12, J‑659a68c3a6e9; 1080: J‑12b5d574bc64; 810: J‑0c80a5b843a1. Strip: J‑cac9c5b2e5c9, J‑f0ad7ce366d3, J‑b7fc55d2b348. Shadows at 1080: J‑8364000e1602, J‑d51fb56260bd, J‑3d2f3d9a7683.
 
 ## Decisions for you
 
@@ -364,8 +390,8 @@ Steps 4 to 9; more than three lamps; ray tracing, live bounced light, screen-spa
 - [x] **Evidence.** Under steps 1 to 4 and 6; the pictures are in the results.
 - [x] **Shared state restored.** The full Clocks pack is back on cast1 (J‑4a2680abc92b), installed hash `466f4a05` checked.
 - [x] **Docs.** The lighting HOWTO's Lamps in a place, the shader HOWTO, the scripted light controls, the level README and the clock's plan. After the merge: the actor reference, the level building and troubleshooting guides, the command-line switches, the level checklist, the cast1 measuring guide, the survey and the engine comparison.
-- [ ] **TODO.** The coordinator keeps it.
+- [x] **TODO.** Moved to Done 2026‑12‑30.
 - [x] **Commits.** On `tourbillon-lighting`: `d1d5575da` lamps, `383927fbc` shadows, `8e8add953` strip, `55469f9f1` a form over a loading level, `b8b426d00` the checkbox, `e89dd540c` the varying limit. Checked again and merged into `2026-new-level` the same day.
-- [ ] **Cleanup.** The worktree stays for the measurements.
+- [x] **Cleanup.** The `lamps-cheaper` worktree and its test packs go when this is merged.
 
 **Not verified:** the stop on cast1 when programs are first linked; the strip on fewer brushed parts there; Apple Metal; the web; impasto under a lamp in a real level (checked on the renderer alone); how it looks to you. No feature of steps 4 to 9 has been measured.

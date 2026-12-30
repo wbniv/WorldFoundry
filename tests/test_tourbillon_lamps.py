@@ -38,7 +38,9 @@ def lamp(tmp_path_factory):
         status, dsp, rsp, writes = host.frame(15)
         assert (status, dsp, rsp) == (0, 0, 0), rows
         names = {number: name for name, number in ids.items()}
-        return {name: {names.get(box, box): value for (actor, box), value in writes.items() if actor == actors[name]} for name in lighting.LAMPS}
+        told = {name: {names.get(box, box): value for (actor, box), value in writes.items() if actor == actors[name]} for name in lighting.LAMPS}
+        told["rows"] = [value for (_, box), value in writes.items() if names.get(box) == "DISPLAY_HEIGHT"]
+        return told
     yield run
     host.close()
 
@@ -73,6 +75,13 @@ def test_spread_narrows_a_near_lamp_only(lamp):
     # Its pool of light at the centre is as wide as Spread says.
     assert abs(math.tan(math.radians(beams[1] / 2)) * lighting.CLOSEST - lighting.POOL * .4) < .02
     assert lamp(Lamp_distance=0, Spread=100)["Sun"]["LAMP_CONE"] == 0 == lamp(Lamp_distance=100, Spread=10)["Sun"]["LAMP_CONE"]
+
+
+def test_it_asks_for_fewer_rows_only_while_ring_shadows_is_on(lamp):
+    """Every frame, so that switching the row off while the clock runs brings the full size back."""
+    for on in (0, 1, 0, 1, 0):
+        assert lamp(Ring_shadows=on)["rows"] == [lighting.SHADE_ROWS if on else 0]
+    assert lamp(Lamp_shape=1)["rows"] == [0]
 
 
 def test_strip_and_ring_shadows(lamp):

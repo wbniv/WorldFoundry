@@ -76,6 +76,7 @@ inline double cpu_ms() {
 #endif
 }
 inline bool enabled() { return state().enabled; }
+inline bool& uncapped() { static bool on=false; return on; }   // --profile-uncapped
 inline void enable() { state().enabled=true; state().last=std::chrono::steady_clock::now(); }
 inline void enableRender() { enable(); state().render.enabled = true; }
 inline void enableFresh() { auto& s=state(); s.frame.fill(0); s.started.fill(0); s.frames.clear(); s.counters.fill(0); s.totals.fill(0); s.maxima.fill(0); s.pending=false; enable(); }

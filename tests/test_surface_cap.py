@@ -20,7 +20,7 @@ ATTR = ROOT / "wftools/wf_attr_edit/target/release/libwf_attr_edit.a"
 @pytest.mark.skipif(not ATTR.exists(), reason="task build-rust-test-tools builds libwf_attr_edit")
 def test_the_engine_reads_the_field(tmp_path):
     exe = tmp_path / "surface_cap_test"
-    subprocess.run(["c++", "-std=c++17", "-O1", "-pthread", "-I" + str(ROOT / "engine"), str(ROOT / "tests/surface_cap_test.cpp"),
+    subprocess.run(["c++", "-std=c++17", "-O1", "-pthread", "-I" + str(ROOT / "engine"), "-I" + str(ROOT / "wfsource/source"), str(ROOT / "tests/surface_cap_test.cpp"),
                     str(ROOT / "wfsource/source/game/global_settings.cc"), str(ROOT / "engine/runtime_properties.cpp"), str(ATTR), "-ldl", "-lpthread", "-lm", "-o", str(exe)], check=True)
     r = subprocess.run([str(exe)], capture_output=True, text=True)
     assert r.returncode == 0 and "surface cap: PASS" in r.stdout, r.stdout + r.stderr

@@ -32,6 +32,8 @@ FAR = 100                                                 # of the Distance row:
 POOL = 5.5                                                # the spot's radius at the centre as Spread nears 100
 STRIP, STRIP_VIEW = 5.2, .433                             # a strip's length, and the least it may look for its distance
 SHADOWED = LAMPS                                          # which lamps the rings block
+SHADE_ROWS = 900                                          # rows an Android device draws while they do: a Chromecast HD holds
+                                                          # 30 fps with one lamp at 900, and falls to 20 at 1080
 UP, DOWN, RIGHT, LEFT = 1 << 11, 1 << 12, 1 << 13, 1 << 14
 ROWS = ('Lighting', 'Turn', 'Raise', 'Brightness', 'Warmth', 'Room light', 'Movement',
         'Lamp distance', 'Spread', 'Lamp shape', 'Ring shadows')
@@ -144,6 +146,7 @@ def words(idx, owner, fields):
         f': tl-lamp tl-far? if 0 else tl-stand 1000 then INDEXOF_POINT_RANGE {sun} write-actor-mailbox tl-beam tl-length',
         *(f'  tl-shade INDEXOF_POINT_SHADOW {idx[name]} write-actor-mailbox' for name in SHADOWED), ' ;',
     ]
+    lines.append(f': tl-rows tl-shade if {SHADE_ROWS} else 0 then INDEXOF_DISPLAY_HEIGHT write-mailbox ;')
     room = f'{get("room")} * tl-room 100 / *'
     lines += [
         f': tl-dial {get("dial")} dup 0 > if 2 * 1 min >r tl-hypot {get("x")} over / swap {get("y")} over / swap {get("z")} swap / r> aim-dial else drop then ;',
@@ -152,6 +155,6 @@ def words(idx, owner, fields):
         f' tb-vday .72 * .28 + tb-vwarm .08 * + {room} 3048 {idx["Ambient"]} write-actor-mailbox',
         f' tb-vday .67 * .33 + tb-vwarm .03 * - {room} 3049 {idx["Ambient"]} write-actor-mailbox',
         f' tb-vday .55 * .45 + tb-vwarm .08 * - {room} tl-scene if 1.08 * then 3050 {idx["Ambient"]} write-actor-mailbox',
-        ' tl-dial ;',
+        ' tl-dial tl-rows ;',
     ]
     return lines

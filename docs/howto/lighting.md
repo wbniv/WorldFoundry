@@ -94,7 +94,7 @@ From a script, on the Lamp's actor: `POINT_POWER`, `POINT_RANGE` (the reach), `P
 - **Keep the lamp inside the room.** An actor that leaves every room is removed, and the next write to it stops the engine.
 - **Keep the brightness while you move it.** With a limit of 1.5, a power of 3 d² keeps the light at distance d the same as the sun's.
 - **Each kind of lamp has its own programs,** linked the first time they are drawn: with or without a beam, a strip, and each set of blockers. Expect a short stop when a viewer first switches one on.
-- **What it costs on a weak device** is in the [engine lighting plan](../plans/2026-12-25-engine-lighting.md#verification). Measure before you turn one on by default.
+- **What it costs on a weak device** is in the [engine lighting plan](../plans/2026-12-25-engine-lighting.md#what-each-costs-on-cast1). A Chromecast HD holds 30 fps with one lamp and ring shadows at 900 rows, not at 1080: a script asks for fewer by writing `DISPLAY_HEIGHT`, and 0 gives the full size back. Measure before you turn one on by default.
 
 These draw a Lamp as a sun: Apple Metal, which logs `Lamp unavailable for this backend, treating it as a sun` once; scene lighting (glow and Points); mirrors; mattes; and reloaded custom shaders.
 

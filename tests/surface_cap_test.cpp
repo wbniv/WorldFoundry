@@ -35,6 +35,11 @@ int main() {
     expect(load("5000") == 0, "5000 refused");
     expect(load("-1") == 0, "-1 refused");
     expect(load("10x") == 0, "10x refused");
+    expect(load("1080") == 1080 && (wfglobals::limitSurfaceHeight(900), WFMaximumSurfaceHeight()) == 900, "the script asks for less");
+    expect((wfglobals::limitSurfaceHeight(2000), WFMaximumSurfaceHeight()) == 1080, "a script cannot lift the level's limit");
+    expect((wfglobals::limitSurfaceHeight(0), WFMaximumSurfaceHeight()) == 1080, "0: the level's own again");
+    expect(load("0") == 0 && (wfglobals::limitSurfaceHeight(900), WFMaximumSurfaceHeight()) == 900, "a script alone");
+    expect(load("0") == 0, "the next level starts without it");
     std::printf(failures ? "FAIL\n" : "surface cap: PASS\n");
     return failures ? 1 : 0;
 }

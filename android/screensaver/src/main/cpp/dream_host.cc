@@ -790,11 +790,14 @@ Java_org_worldfoundry_screensaver_TankPlayer_nativeRun(
         char basicProfile[] = "--frame-profile";
         char renderProfile[] = "--render-profile";
         char pacingProfile[] = "--pacing-profile";
+        char uncappedProfile[] = "--profile-uncapped";
         char frameProfileLine[48];
         char* frameProfile = vramOverride(renderProfile, frameProfileLine, sizeof frameProfileLine)
             ? renderProfile : basicProfile;
         if (vramOverride(pacingProfile, frameProfileLine, sizeof frameProfileLine))
             frameProfile = pacingProfile;
+        if (vramOverride(uncappedProfile, frameProfileLine, sizeof frameProfileLine))
+            frameProfile = uncappedProfile;
         if (vramOverride(frameProfile, frameProfileLine, sizeof frameProfileLine)) {
             for (int i = argc; i > 1; --i) argv[i] = argv[i - 1];
             argv[1] = frameProfile;

@@ -58,6 +58,7 @@ class CompositingBackend : public RendererBackend
     Matrix34 _modelView;
     float _matrix[12] = {1,0,0,0,1,0,0,0,1,0,0,0};
     float _opacity = 1;
+    bool _depthFirst = false;
     bool _planarSource = false;
     bool _matte = false;		// the matte pass: translucent faces drawn at once, in order
     bool _identity = true;
@@ -224,7 +225,7 @@ public:
                       float nx,float ny,float nz,const PixelMap* texture,bool exempt,bool prelit) override
     {
         if (_opacity >= 1) { _backend.SetOpacity(1); _backend.DrawTriangle(a,b,c,nx,ny,nz,texture,exempt,prelit); return; }
-        if (_opacity == 0 || _planarSource) return;
+        if (_opacity == 0 || _planarSource || _depthFirst) return;
         if (_matte) { _backend.SetOpacity(_opacity); _backend.DrawTriangle(a,b,c,nx,ny,nz,texture,exempt,prelit); return; }
         if (!_triangles) _triangles = static_cast<Triangle*>(_memory.Allocate(
             MAX_TRIANGLES*sizeof(Triangle) ASSERTIONS(COMMA __FILE__ COMMA __LINE__)));
@@ -247,6 +248,8 @@ public:
     unsigned TextureGeneration() const override { return _backend.TextureGeneration(); }
     bool BeginPlanar(int divisor, const float* plane) override { _planarSource = _backend.BeginPlanar(divisor,plane); return _planarSource; }
     void EndPlanar() override { _backend.EndPlanar(); _planarSource=false; }
+    bool BeginDepthFirst() override { _depthFirst = _backend.BeginDepthFirst(); return _depthFirst; }
+    void EndDepthFirst() override { _backend.EndDepthFirst(); _depthFirst = false; }
     bool SupportsPlanarMask() override { return _backend.SupportsPlanarMask(); }
     void PlanarMask(float coverage) override { _backend.PlanarMask(coverage); }
     void PlanarReceiver(bool on) override { _backend.PlanarReceiver(on); }

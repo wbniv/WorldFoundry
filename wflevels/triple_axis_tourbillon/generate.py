@@ -207,6 +207,8 @@ actor('Background','matte',fields={'Matte Type':'Color','Background Color':0x211
 # TOURBILLON_SETTINGS='Rings=Brushed,Metal=Runtime light' bakes other defaults, for measuring; do not commit that build.
 baked=dict(pair.split('=') for pair in os.environ.get('TOURBILLON_SETTINGS','').split(',') if pair)
 settings=actor('TourbillonSettings','tourbillonsettings',fields={'Editor Label':'Triple-axis Tourbillon'})
+if 'Maximum surface height' in baked:
+    settings['wf_Maximum surface height']=0       # hidden, so not on the object until it is set
 for key,value in baked.items():
     assert 'wf_'+key in settings,key
     settings['wf_'+key]=type(settings['wf_'+key])(value)

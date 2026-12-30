@@ -362,8 +362,6 @@ to check the shipped result.
 
 ### Adding a level to the main cd.iff
 
-Check that the generated `.lvl` byte length modulo 2048 is at most 2040 so the [sector read includes the settings table](level-design-troubleshooting.md#lvl-sector).
-
 The main bundle, `wfsource/source/game/cd.iff`, is packed from one list:
 [`wflevels/main-cd.manifest`](../wflevels/main-cd.manifest). A level's position in that file is its
 TOC index, and `task build-cd-iff` (`scripts/build-main-cd.py`), `wflevels/baseline/verify.py` and
@@ -758,7 +756,7 @@ Use the [Beech profiling procedure](diagnostics/under-the-beech-cast1-2026-12-22
 
 Turning Bloom off still leaves the emission output and final composite in an active lighting pipeline. To measure them separately on modern GL, use the [fullscreen pass comparison](diagnostics/under-the-beech-cast1-2026-12-22/method.md#fullscreen-passes) with Full scene resolution and `--frame-profile`. Its scratch settings schema adds live Lighting views 4 (color only) and 5 (direct to screen). Keep both out of regular clock settings. Direct output skips the final color correction.
 
-For presentation stalls, use `--pacing-profile` on a diagnostic build. It includes `--frame-profile` and records steady wall and thread CPU timestamps around frame setup, updates, rendering, overlays, PageFlip and the Android EGL swap. Choose this separately from `--render-profile`. The Android launcher selects pacing if both are present. Keep EGL within the PageFlip budget and distinguish time off CPU from GPU execution. See [the two-device Beech protocol](diagnostics/under-the-beech-cast1-2026-12-22/method.md#frame-pacing).
+For presentation stalls, use `--pacing-profile` on a diagnostic build. It includes `--frame-profile` and records steady wall and thread CPU timestamps around frame setup, updates, rendering, overlays, PageFlip and the Android EGL swap. For the real cost of a frame on Android, use `--profile-uncapped`: finished frames replace each other instead of waiting for the screen, so the frame count is no longer a whole number of refreshes. A pass still has to be shown without it. Choose this separately from `--render-profile`. The Android launcher selects pacing if both are present. Keep EGL within the PageFlip budget and distinguish time off CPU from GPU execution. See [the two-device Beech protocol](diagnostics/under-the-beech-cast1-2026-12-22/method.md#frame-pacing).
 For curved objects, test [Phong on rigid meshes](howto/shaders.md) first. If the outer rim looks polygonal, change the geometry. Compare Flat and Phong on the same mesh before reducing triangle count.
 
 [Cast1’s static teapots](plans/2026-12-22-phong.html#cast1) ran at 52.91 → 53.70 → 54.17 FPS for Flat → Phong → Flat. At spawn the change was within normal variation. Streaming used 5.43% more main-thread CPU time. Check the actual draw path with the [Cast1 profiler](../wflevels/baseline/README.md#cpu-and-gpu-profiling-on-cast1) and repeat at the closest intended camera distance.

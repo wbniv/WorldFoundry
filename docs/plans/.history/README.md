@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-30](https://github.com/wbniv/WorldFoundry/commit/8a4b1a073) | Engine limits: all five checks pass on the desktop |
 | [2026-12-30](https://github.com/wbniv/WorldFoundry/commit/41dde7e48) | Engine limits stop loudly in every build |
 | [2026-12-29](https://github.com/wbniv/WorldFoundry/commit/696643d83) | Android container build: integration check, TODO, plan index |
 | [2026-12-29](https://github.com/wbniv/WorldFoundry/commit/6a518b284) | Release gate: index the plan, keep its deferrals triaged |
@@ -219,6 +220,11 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+8a4b1a073	author	Will Norris
+8a4b1a073	added	1
+8a4b1a073	deleted	1
+8a4b1a073	files	1
+8a4b1a073	body	Release and assertions builds, 95 standalone levels, three damaged levels.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPvBDrRFhhj8ZVgcfm
 41dde7e48	author	Will Norris
 41dde7e48	added	1
 41dde7e48	deleted	0

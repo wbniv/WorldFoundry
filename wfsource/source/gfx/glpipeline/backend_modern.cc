@@ -98,6 +98,10 @@ static const char* kVS =
     "#ifdef WF_LAMPS\n"
     "out vec3 v_lampEye, v_lampNormal;\n"
     "#endif\n"
+    // The same depth to the last bit in both passes, or the second would lose pixels to the first (BeginDepthFirst).
+    "#if defined(WF_LAMPS) || defined(WF_DEPTH_ONLY)\n"
+    "invariant gl_Position;\n"
+    "#endif\n"
     "#ifdef WF_WATERCOLOR\n"
     "out vec3 v_surface;\n"
     "#ifndef WF_LAMPS\n"
@@ -243,6 +247,14 @@ static const char* kVS =
     "#endif\n"
     "            vec3 H = normalize(L + V);\n"
     "            v_glint[i] = vec4(dot(H, T), dot(H, B), dot(H, N), seen * dot(N, L));\n"
+    // A strip has no one half vector: its pixels need the way to its middle instead, which runs straight.
+    "#ifdef WF_LAMP_STRIP\n"
+    "            if (i < WF_LAMPS) {\n"
+    "                vec4 place = u_lampPlace[min(i, WF_LAMPS - 1)];\n"
+    "                vec3 to = place.xyz - v_lampEye * place.w;\n"
+    "                v_glint[i].xyz = vec3(dot(to, T), dot(to, B), dot(to, N));\n"
+    "            }\n"
+    "#endif\n"
     "        }\n"
     "#ifdef WF_LAMP_STRIP\n"
     "        v_grain = T;\n"
@@ -493,7 +505,7 @@ static const char* kFS =
     "uniform vec2 u_metlPicture;\n"       // where the chosen picture lies from the base one
     "#endif\n"
     "#ifdef WF_METL_LAMPS\n"
-    "in vec4 v_glint[WF_METL_LAMPS];\n"   // half vector along the grain, across it and out of the surface; how lit
+    "in mediump vec4 v_glint[WF_METL_LAMPS];\n"   // half vector along the grain, across it and out of the surface; how lit
     "uniform vec3 u_metlLamp[WF_METL_LAMPS];\n"
     "uniform vec4 u_metl;\n"              // strength, squared width along and across the grain, the metal's own colour
     "uniform vec3 u_metlTexels;\n"        // the page's size, then how far a texel under the pixel widens the highlight
@@ -501,36 +513,37 @@ static const char* kFS =
     // A strip's half vector for the place along it that answers best: least squares over where the highlight lies,
     // counted in its own widths, so a brushed one is followed across the grain too.
     // The surface's own frame is passed on rather than each strip in it, which would take two vectors a lamp.
-    "in vec3 v_grain;\n"
-    "vec3 stripHalf(int i, vec2 widths, mat3 frame) {\n"
-    "    vec3 V = normalize(-v_lampEye * frame), to = (u_lampPlace[i].xyz - v_lampEye * u_lampPlace[i].w) * frame;\n"
-    "    vec3 along = u_lampAlong[i] * frame;\n"
-    "    vec2 off = (to.xy + V.xy * length(to)) / widths;\n"
-    "    float s = -dot(off, along.xy) / max(dot(along.xy / widths, along.xy), 1e-6);\n"
-    "    return normalize(to + along * clamp(s, -1.0, 1.0)) + V;\n"
+    "in mediump vec3 v_grain;\n"
+    "mediump vec3 stripHalf(int i, mediump vec3 to, mediump vec3 view, mediump vec2 tight, mediump mat3 frame) {\n"
+    "    mediump vec3 along = u_lampAlong[i] * frame;\n"
+    "    mediump vec2 off = (to.xy + view.xy * length(to)) * tight;\n"
+    "    mediump float s = -dot(off, along.xy) / max(dot(along.xy * tight, along.xy), 1e-4);\n"
+    "    return normalize(to + along * clamp(s, -1.0, 1.0)) + view;\n"
     "}\n"
     "#endif\n"
-    "vec3 metalHighlight(vec3 albedo, float widen) {\n"
-    "    float along = min(u_metl.y + widen, 1.0), across = max(u_metl.z, along);\n"
-    "    vec3 glint = vec3(0.0);\n"
+    "mediump vec3 metalHighlight(mediump vec3 albedo, float widen) {\n"
+    "    mediump float along = min(u_metl.y + widen, 1.0), across = max(u_metl.z, along);\n"
+    "    mediump vec2 tight = 1.0 / vec2(along, across);\n"
+    "    mediump vec3 glint = vec3(0.0);\n"
     "#ifdef WF_LAMP_STRIP\n"
     // Not made whole again between corners: at the hub of a turned disc the grain points every way, and shrinks to nothing.
-    "    mat3 frame = mat3(v_grain, cross(v_lampNormal, v_grain), v_lampNormal);\n"
+    "    mediump mat3 frame = mat3(v_grain, cross(v_lampNormal, v_grain), v_lampNormal);\n"
+    "    mediump vec3 view = normalize(-v_lampEye) * frame;\n"
     "#endif\n"
     "    for (int i = 0; i < WF_METL_LAMPS; ++i) {\n"
     // Interpolated between corners it is no longer a unit vector, so its own length is the measure.
-    "        vec3 h = v_glint[i].xyz * v_glint[i].xyz;\n"
+    "        mediump vec3 h = v_glint[i].xyz * v_glint[i].xyz;\n"
     "#ifdef WF_LAMP_STRIP\n"
     "        if (i < WF_LAMPS) {\n"
-    "            h = stripHalf(min(i, WF_LAMPS - 1), vec2(along, across), frame);\n"
+    "            h = stripHalf(min(i, WF_LAMPS - 1), v_glint[i].xyz, view, tight, frame);\n"
     "            h *= h;\n"
     "        }\n"
     "#endif\n"
-    "        float whole = h.x + h.y + h.z;\n"
+    "        mediump float whole = h.x + h.y + h.z;\n"
     "#ifdef WF_METL_BLINN\n"
-    "        float shape = pow(h.z / whole, 1.0 / along - 1.0);\n"
+    "        mediump float shape = pow(h.z / whole, tight.x - 1.0);\n"
     "#else\n"
-    "        float shape = whole / (h.x / along + h.y / across + h.z);\n"
+    "        mediump float shape = whole / (h.x * tight.x + h.y * tight.y + h.z);\n"
     "        shape *= shape;\n"
     "#endif\n"
     "#ifdef WF_LAMPS\n"
@@ -538,7 +551,7 @@ static const char* kFS =
     "#endif\n"
     "        glint += u_metlLamp[i] * (max(v_glint[i].w, 0.0) * shape);\n"
     "    }\n"
-    "    vec3 hue = albedo / max(max(albedo.r, max(albedo.g, albedo.b)), 0.004);\n"
+    "    mediump vec3 hue = albedo / max(max(albedo.r, max(albedo.g, albedo.b)), 0.004);\n"
     "    return u_metl.x * glint * mix(vec3(1.0), hue, u_metl.w);\n"
     "}\n"
     "#endif\n"
@@ -570,6 +583,9 @@ static const char* kFS =
     "#endif\n"
     "void main()\n"
     "{\n"
+    "#ifdef WF_DEPTH_ONLY\n"
+    "    if (WF_TEX_MODE == 0) { frag = vec4(0.0); return; }\n"
+    "#endif\n"
     "#ifdef WF_METL_LAMPS\n"
     // Before any discard: a derivative after one is undefined. Texels under one pixel: a part drawn small gets a wider
     // highlight, which moves smoothly instead of flickering.
@@ -588,14 +604,16 @@ static const char* kFS =
     "#else\n"
     "    vec3 diffuse = u_lighting == 2 ? diffuseLight(N,0,0.0) : v_lit;\n"
     "#endif\n"
-    // Joins the light before the surface colour does, so a lamp needs no room light to show.
+    // Joins the light before the surface colour does, so a lamp needs no room light to show. A cut-out waits until the
+    // holes are gone: what is thrown away needs no light.
     "#ifdef WF_LAMPS\n"
     "    vec3 lampN = v_lampNormal * inversesqrt(max(dot(v_lampNormal,v_lampNormal),1e-12));\n"
     "#ifdef WF_STYLE\n"
-    "    style_lit += lampDiffuse(lampN, bands);\n"
+    "#define WF_JOIN_LAMPS style_lit += lampDiffuse(lampN, bands)\n"
     "#else\n"
-    "    diffuse += lampDiffuse(lampN, 0);\n"
+    "#define WF_JOIN_LAMPS diffuse += lampDiffuse(lampN, 0)\n"
     "#endif\n"
+    "    if (WF_TEX_MODE == 0) WF_JOIN_LAMPS;\n"
     "#endif\n"
     "    vec4 c = vec4(v_color * WF_LIT, 1.0);\n"
     "    if (WF_TEX_MODE != 0) {\n"
@@ -617,6 +635,12 @@ static const char* kFS =
     "        }\n"
     "#ifndef WF_OPAQUE\n"
     "        if (u_alpha_cutout != 0 && (is_white > 0.5 || (WF_TEX_MODE & 2) != 0) && texel.a < 0.5) discard;\n"
+    "#endif\n"
+    "#ifdef WF_DEPTH_ONLY\n"
+    "        frag = vec4(0.0); return;\n"
+    "#endif\n"
+    "#ifdef WF_LAMPS\n"
+    "        WF_JOIN_LAMPS;\n"
     "#endif\n"
     // WF_NO_PALETTE drops the palette branch for batches whose every vertex
     // has the palette disabled (v_palette_dark.a == 0): the same expression
@@ -996,6 +1020,21 @@ public:
         }
         return true;
     }
+    // Lamp-lit solid faces, depth only (see renderer_backend.hp). Flush leaves out whatever it cannot place exactly.
+    bool BeginDepthFirst() override {
+        if (!_lamps.count || !_lightingEnabled || _customProgram || _scene.active || _reflecting || _mattePass ||
+            _probe != Workload::Disabled) return false;
+        Flush();
+        _depthFirst = true;
+        glColorMask(GL_FALSE,GL_FALSE,GL_FALSE,GL_FALSE);
+        return true;
+    }
+    void EndDepthFirst() override {
+        Flush();
+        _depthFirst = false;
+        glColorMask(GL_TRUE,GL_TRUE,GL_TRUE,GL_TRUE);
+        _depthLaid = true;              // until the matte pass or the frame ends
+    }
     bool BeginPlanar(int divisor, const float* plane) override {
         if (_scene.active || _customProgram || !_textCaptured || _reflecting) return false;
         const float len = std::sqrt(plane[0]*plane[0]+plane[1]*plane[1]+plane[2]*plane[2]);
@@ -1179,8 +1218,11 @@ public:
                 for (int k = 0; k < 3; ++k) lamp[k] = dot(axis[k], _lamps.place[i]) + m[9+k] * _lamps.place[i][3];
                 lamp[3] = _lamps.place[i][3];
             }
-            const float shape[3] = {b.radius, b.shape == RBBlocker::Ring ? b.inner : -1e3f, b.length * .5f};
+            const bool flat = b.shape == RBBlocker::Ring || b.shape == RBBlocker::Disc;
+            const float inner = b.shape == RBBlocker::Ring ? std::max(b.inner, 1e-3f) : -1e3f;         // a disc: no hole
+            const float shape[4] = {flat ? b.radius * .5f : b.radius, .5f / b.radius, inner * .5f, .5f / inner};
             std::memcpy(_lamps.blockShape[j], shape, sizeof(shape));
+            _lamps.blockThick[j] = b.length * .5f;
             _lamps.shapes[j] = b.shape == RBBlocker::Sphere ? 1 : b.shape == RBBlocker::Capsule ? 2 : 0;
         }
     }
@@ -1360,6 +1402,7 @@ public:
     {
         if (_mattePass == on) return;
         Flush();
+        _depthLaid = false;
         _mattePass = on;
         // Every matte pixel sits at the far end of the depth range, so it passes only where nothing solid was drawn, and
         // the GPU skips the covered ones (Gompa at Dusk on a Chromecast HD: 21 to 27 fps). No depth writes: see the flush.
@@ -1650,6 +1693,8 @@ public:
         Flush();
         if (_mirror.surface && !_mirrorUsed) _mirror.release();
         _mirrorUsed=false;
+        _depthLaid = false;
+        glDepthFunc(GL_LESS);
         // glClear also honours the depth write mask on the next frame.
         glDepthMask(GL_TRUE);
         glDisable(GL_BLEND);
@@ -1876,6 +1921,7 @@ public:
         // Never substitute a built-in specialization for a successful reload.
         if (_opaqueProg) glDeleteProgram(_opaqueProg);
         _opaqueProg = 0;
+        _depthProg[0] = _depthProg[1] = 0;
         _opaqueUniforms = ProgramUniforms{};
         if (_opaqueTexProg) glDeleteProgram(_opaqueTexProg);
         _opaqueTexProg = 0;
@@ -1929,6 +1975,7 @@ public:
         _vbo         = 0;
         _prog        = 0;
         _opaqueProg = 0;
+        _depthProg[0] = _depthProg[1] = 0;
         _opaqueTexProg = 0;
         _skyProg = _impastoProg = _noPaletteProg = 0;
         for (auto& metal : _metal) metal = {};
@@ -2267,6 +2314,9 @@ private:
     float _coverage=-1;
     GLint _planeLocation=-1, _windowLocation=-1, _mirrorLocation=-1, _coverageLocation=-1;
     bool _receiver=false, _reflecting=false, _scissored=false;
+    bool _depthFirst=false, _depthLaid=false;
+    GLuint _depthProg[2]={};            // solid faces, and those with holes
+    ProgramUniforms _depthUniforms[2];
     GLint _window[4]{}, _previousTarget=0, _front=0;
     float _plane[4]{};
     SceneLighting _scene;
@@ -2461,12 +2511,12 @@ private:
         int count = 0, blockers = 0, slot[RB_MAX_LIGHTS] = {}, shapes[RB_MAX_BLOCKERS] = {};
         bool beam = false, strip = false;
         float place[RB_MAX_LIGHTS][4] = {}, fall[RB_MAX_LIGHTS][4] = {}, cone[RB_MAX_LIGHTS][4] = {}, along[RB_MAX_LIGHTS][3] = {};
-        float blockFrame[RB_MAX_BLOCKERS][12] = {}, blockShape[RB_MAX_BLOCKERS][3] = {};
+        float blockFrame[RB_MAX_BLOCKERS][12] = {}, blockShape[RB_MAX_BLOCKERS][4] = {}, blockThick[RB_MAX_BLOCKERS] = {};
         float blockLamp[RB_MAX_LIGHTS * RB_MAX_BLOCKERS][4] = {};
         bool has(int light) const { for (int i = 0; i < count; ++i) if (slot[i] == light) return true; return false; }
     } _lamps;
     struct LampProgram : MetalProgram {
-        GLint place = -1, fall = -1, color = -1, cone = -1, along = -1, blockFrame = -1, blockLamp = -1, blockShape = -1;
+        GLint place = -1, fall = -1, color = -1, cone = -1, along = -1, blockFrame = -1, blockLamp = -1, blockShape = -1, blockThick = -1;
     };
     enum { kLampGeneral, kLampOpaque, kLampTextured, kLampOrdinary, kLampImpasto, kLampPage, kLampMetal };
     // One program for each surface under each kind of lamp, linked when first drawn. Without a lamp there are none.
@@ -2509,6 +2559,7 @@ private:
         entry.blockFrame = at("u_blockFrame");
         entry.blockLamp = at("u_blockLamp");
         entry.blockShape = at("u_blockShape");
+        entry.blockThick = at("u_blockThick");
         std::fprintf(stderr, "Lamp program linked for draw (surface %u, %d lamps%s%s, %d blockers)\n", surface, _lamps.count,
                      _lamps.beam ? ", beam" : "", _lamps.strip ? ", strip" : "", _lamps.blockers);
         return &entry;
@@ -2525,7 +2576,8 @@ private:
         if (!_lamps.blockers) return;
         glUniformMatrix4x3fv(entry.blockFrame, _lamps.blockers, GL_FALSE, _lamps.blockFrame[0]);
         glUniform4fv(entry.blockLamp, _lamps.count * _lamps.blockers, _lamps.blockLamp[0]);
-        glUniform3fv(entry.blockShape, _lamps.blockers, _lamps.blockShape[0]);
+        glUniform4fv(entry.blockShape, _lamps.blockers, _lamps.blockShape[0]);
+        glUniform1fv(entry.blockThick, _lamps.blockers, _lamps.blockThick);
     }
     wfshader::Binding _shader;
     std::string _paintVS, _paintFS;
@@ -2873,6 +2925,11 @@ private:
         // The scene pass, mirrors, the matte pass and reloaded shaders draw a lamp as a sun.
         const bool byLamp = _lamps.count && _lightingEnabled && !_curPrelit && !_customProgram && !_scene.active && !planar &&
                             !_mattePass && _probe == Workload::Disabled && !(paint && !_paintVS.empty());
+        // What the depth pass places, and no other: the real draw then lights exactly the pixels whose depth is already there.
+        const bool placed = byLamp && drawOpacity >= 1.f && !_slots;
+        if (_depthFirst && !placed) { DropBatch(); return; }
+        // Holes are still cut out there: where two parts cross, a hole can have the very depth that was placed.
+        const bool inFront = _depthLaid && placed;
         // Every other pass and state draws a METL slot as the ordinary surface, with its base picture.
         const bool wantsMetal = _shader.code == wfshader::METL;
         const MetalProgram* metal = nullptr;
@@ -2942,13 +2999,18 @@ private:
             _pageProgram = LinkBuiltinProgram("#define WF_BATCH 1\n#define WF_OPAQUE 1\n");
             _pageUniforms = FetchUniformLocations(_pageProgram);
         }
+        if (_depthFirst && !_depthProg[_alphaCutout]) {
+            _depthProg[_alphaCutout] = LinkBuiltinProgram(_alphaCutout ? "#define WF_DEPTH_ONLY 1\n#define WF_METL 1\n"
+                                                                       : "#define WF_DEPTH_ONLY 1\n#define WF_OPAQUE 1\n#define WF_TEX_MODE 0\n");
+            _depthUniforms[_alphaCutout] = FetchUniformLocations(_depthProg[_alphaCutout]);
+        }
         const bool sceneDraw = _scene.active && !planar;
         const SceneAlternate* alternate = nullptr;
         const bool skip = sceneDraw && _testLights && CanSkipLights();
         const bool interpolate = sceneDraw && _interpolate && !_shader.phong;
         const GLuint sceneProgram = skip || interpolate
             ? AlternateShader(skip, interpolate, alternate) : _sceneProgram;
-        glUseProgram(lamp ? lamp->program : planar ? _mirrorProgram : _scene.active ? sceneProgram : _slots ? _pageProgram : sky ? _skyProg : metal ? metal->program : paint ? _impastoProg : noPalette ? _noPaletteProg : opaqueTex ? _opaqueTexProg : opaque ? _opaqueProg : _prog);
+        glUseProgram(_depthFirst ? _depthProg[_alphaCutout] : lamp ? lamp->program : planar ? _mirrorProgram : _scene.active ? sceneProgram : _slots ? _pageProgram : sky ? _skyProg : metal ? metal->program : paint ? _impastoProg : noPalette ? _noPaletteProg : opaqueTex ? _opaqueTexProg : opaque ? _opaqueProg : _prog);
         if (planar) {
             glUniform1f(_coverageLocation,_coverage);
             glUniform4f(_planeLocation,
@@ -2960,11 +3022,11 @@ private:
             glBindTexture(GL_TEXTURE_2D,_receiver ? _mirror.color : 0);
             glActiveTexture(GL_TEXTURE0);
         }
-        const ProgramUniforms& uniforms = lamp ? lamp->uniforms : planar ? _mirrorUniforms : alternate ? alternate->uniforms : _scene.active ? _sceneUniforms : _slots ? _pageUniforms : sky ? _skyUniforms : metal ? metal->uniforms : paint ? _impastoUniforms
+        const ProgramUniforms& uniforms = _depthFirst ? _depthUniforms[_alphaCutout] : lamp ? lamp->uniforms : planar ? _mirrorUniforms : alternate ? alternate->uniforms : _scene.active ? _sceneUniforms : _slots ? _pageUniforms : sky ? _skyUniforms : metal ? metal->uniforms : paint ? _impastoUniforms
                                         : noPalette ? _noPaletteUniforms
                                         : opaqueTex ? _opaqueTexUniforms
                                         : opaque ? _opaqueUniforms : _uniforms;
-        if (lamp) UploadLamps(*lamp);
+        if (lamp && !_depthFirst) UploadLamps(*lamp);
         if (sceneDraw) {
             const auto& fx = _scene.settings;
             auto& tally = wf_profile::pacing().lights;
@@ -3022,6 +3084,7 @@ private:
             workload.cutouts += _alphaCutout;
             workload.triangles += (_curMesh ? (_curMesh->index32 ? _idx32.size() : _idx16.size()) : _cpu.size()) / 3;
         }
+        if (_depthLaid) glDepthFunc(inFront ? GL_EQUAL : GL_LESS);
         if (_probe == Workload::Overdraw) {
             glEnable(GL_BLEND);
             glBlendFunc(GL_ONE, GL_ONE);
@@ -3033,7 +3096,7 @@ private:
             glDepthMask(GL_FALSE);
         } else {
             glDisable(GL_BLEND);
-            glDepthMask(_mattePass ? GL_FALSE : GL_TRUE);	// the matte pass writes no depth
+            glDepthMask(_mattePass || inFront ? GL_FALSE : GL_TRUE);	// the matte pass writes no depth
         }
         if (uniforms.slotVertices >= 0)
             glUniform1i(uniforms.slotVertices, _slots ? int(_curMesh->page->slotVertices) : 0);
@@ -3203,8 +3266,13 @@ private:
         glBindVertexArray(0);
         glBindBuffer(GL_ARRAY_BUFFER, 0);
         glUseProgram(0);
-
+        DropBatch();
+    }
+    void DropBatch()
+    {
         _cpu.clear();
+        _idx16.clear();
+        _idx32.clear();
         _slots = _matrixCount = 0;
         _batchPaletteKinds = 0;
         _curTexture = nullptr;

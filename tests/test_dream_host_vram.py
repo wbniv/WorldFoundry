@@ -176,6 +176,8 @@ def test_frame_profile_line_goes_before_the_level_and_no_flavor_ships_it():
     assert 'char renderProfile[] = "--render-profile";' in block
     assert 'char pacingProfile[] = "--pacing-profile";' in block
     assert 'vramOverride(pacingProfile' in block and 'frameProfile = pacingProfile;' in block
+    assert 'char uncappedProfile[] = "--profile-uncapped";' in block
+    assert 'vramOverride(uncappedProfile' in block and 'frameProfile = uncappedProfile;' in block
     assert 'vramOverride(renderProfile' in block and '? renderProfile : basicProfile' in block
     assert 'vramOverride(frameProfile' in block, 'the host does not look for --frame-profile in wf_args.txt'
     assert 'argv[1] = frameProfile;' in block and 'argv[++argc] = nullptr;' in block
@@ -184,6 +186,7 @@ def test_frame_profile_line_goes_before_the_level_and_no_flavor_ships_it():
     assert 'vramOverride("--scene-size="' in block and 'argv[1] = sceneSize;' in block
     for args in sorted((ROOT / 'android/screensaver/src').glob('*/assets/wf_args.txt')):
         assert '--pacing-profile' not in args.read_text(), f'{args} ships --pacing-profile'
+        assert '--profile-uncapped' not in args.read_text(), f'{args} ships --profile-uncapped'
         assert '--render-profile' not in args.read_text(), f'{args} ships --render-profile'
         assert '--frame-profile' not in args.read_text(), f'{args} ships --frame-profile'
         assert '--scene-size=' not in args.read_text(), f'{args} ships --scene-size'

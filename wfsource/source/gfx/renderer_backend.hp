@@ -192,6 +192,10 @@ public:
     virtual void EndPlanar() {}
     virtual void PlanarReceiver(bool) {}
     virtual void PlanarCullEye(float*) const {}
+    // Lamps cost most of a pixel's time, and parts that end up behind others would pay it too. After SetLamps, true asks
+    // the caller to draw the solid actors once more, before the real draw: only their depth is kept.
+    virtual bool BeginDepthFirst() { return false; }
+    virtual void EndDepthFirst() {}
     virtual void SetModelView(const Matrix34& m) = 0;
 
     // Modelview identity.

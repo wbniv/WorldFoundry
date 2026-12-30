@@ -328,6 +328,13 @@ ParseCommandLine(int argc, char** argv)
 		{
 			wf_profile::enable();
 		}
+		// Android: finished frames replace each other instead of waiting for the screen, so the frame count shows what
+		// a frame really costs rather than a whole number of refreshes. For measuring only.
+		else if (strcmp(argv[index], "--profile-uncapped") == 0)
+		{
+			wf_profile::enable();
+			wf_profile::uncapped() = true;
+		}
 		else if (strcmp(argv[index], "--pacing-profile") == 0)
         {
             wf_profile::enable();

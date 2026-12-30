@@ -33,6 +33,7 @@ void showFramerate(const std::string& value, bool)
 // size and the compositor scales it up (android/screensaver/src/main/cpp/dream_host.cc). 0: the display's size.
 // The lava lamp asks for 1080 so a 4K TV holds its refresh (docs/plans/2026-11-26-lava-lamp.md, build record).
 int gMaximumSurfaceHeight = 0;
+int gScriptSurfaceHeight = 0;                          // the same, asked for by the level's script (DISPLAY_HEIGHT)
 bool gMipmappingEnabled = true;
 MeshSettings meshes;
 wfview::DriftSettings drift;
@@ -98,6 +99,7 @@ void applyChanged(const wfprops::Object& holder) { apply(holder, false); }
 
 void applyAtLoad(const wfprops::Registry& registry)
 {
+    gScriptSurfaceHeight = 0;
     gMaximumSurfaceHeight = 0;                          // a level without the field draws at the display's size
     gMipmappingEnabled = true;
     meshes = {};
@@ -107,8 +109,19 @@ void applyAtLoad(const wfprops::Registry& registry)
 }
 MeshSettings meshSettings() { return meshes; }
 wfview::DriftSettings screenDrift() { return drift; }
+void limitSurfaceHeight(int rows)
+{
+    rows = rows < 0 ? 0 : rows > 4320 ? 4320 : rows;
+    if (rows == gScriptSurfaceHeight) return;
+    gScriptSurfaceHeight = rows;
+    std::fprintf(stderr, "VIEW script surface height %d\n", rows);
+}
 bool mipmappingEnabled() { return gMipmappingEnabled; }
 }  // namespace wfglobals
 
-// The level's Maximum surface height, read by the Android TV host every frame.
-extern "C" int WFMaximumSurfaceHeight() { return wfglobals::gMaximumSurfaceHeight; }
+// The level's Maximum surface height or its script's, whichever is lower, read by the Android TV host every frame.
+extern "C" int WFMaximumSurfaceHeight() 
+{
+    const int level = wfglobals::gMaximumSurfaceHeight, script = wfglobals::gScriptSurfaceHeight;
+    return !script || (level && level < script) ? level : script;
+}
