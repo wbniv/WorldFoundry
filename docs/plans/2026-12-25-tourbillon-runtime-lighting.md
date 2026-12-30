@@ -1,6 +1,6 @@
 # Runtime lighting study on the Triple-axis Tourbillon
 
-**Status:** Phases 0 to 5 are done and merged, all off by default. **Will picked the mix for this clock on 2026‑12‑30** ([Phase 6](#phase-6-the-mix-ships)). Still to do: ship it (Phase 6), and open every runtime light to other levels ([Phase 7](#phase-7-every-runtime-light-open-to-any-level)). · **Asked:** "ship the codex version until we've developed a real runtime replacement"
+**Status:** Done, 2026‑12‑31. Will picked the mix for this clock on 2026‑12‑30; it ships as the default ([Phase 6](#phase-6-the-mix-ships)), and every runtime light is open to other levels ([Phase 7](#phase-7-every-runtime-light-open-to-any-level)). The new pack `ed587b7c` is on cast1 at 30 fps. · **Asked:** "ship the codex version until we've developed a real runtime replacement"
 
 ## Context
 
@@ -1244,19 +1244,38 @@ Steps 18 to 21 ran on the desktop engine on 2026‑12‑31, steps 22 and 23 on c
     **PASS.**
 
 22. **cast1, from the full Clocks pack:** three launches of the clock, mean and slowest 20 seconds, 30 fps or close to it.
+    ```
+    triple_axis_tourbillon J-c6d664cd22a4 ed587b7c mean 30.0 slowest20 29.95 at 14 | [30.0, 30.0, 30.0, 29.9, 30.0, 30.0]
+    triple_axis_tourbillon J-03495bc5b1b9 ed587b7c mean 30.0 slowest20 29.95 at 14 | [30.0, 30.0, 30.0, 29.9, 30.0, 30.0]
+    triple_axis_tourbillon J-cfa25751eb19 ed587b7c mean 30.0 slowest20 29.95 at 14 | [30.0, 30.0, 30.0, 29.9, 30.0, 30.0]
+    J-c6d664cd22a4 26f12a50 1805 first 80734478519658 max gap ms 33.4 gaps>40ms 0 install
+    J-03495bc5b1b9 ea4c9f13 1800 first 80857651735514 max gap ms 33.4 gaps>40ms 0 reuse
+    J-cfa25751eb19 51be0d6d 1824 first 80977054512982 max gap ms 50.1 gaps>40ms 3 reuse
+    ```
+
+    **PASS.** The three recordings are different files; the last lines count their frames and longest gaps.
+
+    The first try to install (J‑695d378976b1, J‑62881ab5d814, J‑9252ff31f0a7) was refused with `INSTALL_FAILED_INSUFFICIENT_STORAGE`, and the old pack stayed. A 48 MB test pack first (J‑25df955c2910) made the room. That job is marked failed, `target-left-foreground`: it installed, but I asked it for a level name the test pack does not have.
+
 23. **After installing:** the installed hash matches the new pack, and all other saved settings are as before.
+    ```
+    422 422
+    DIFF {'triple-axis-tourbillon.metal': (['"0"', '"0"'], None), 'triple-axis-tourbillon.reflections': (None, ['"100"', '"100"']), 'triple-axis-tourbillon.base-and-arms': (['"0"', '"0"'], ['"6"', '"6"']), 'triple-axis-tourbillon.dial': (['"0"', '"0"'], ['"6"', '"6"']), 'triple-axis-tourbillon.rings': (['"0"', '"0"'], ['"6"', '"6"']), 'triple-axis-tourbillon.lighting': (['"0"', '"0"'], ['"1"', '"1"']), 'triple-axis-tourbillon.wheels': (['"0"', '"0"'], ['"6"', '"6"'])}
+    ```
+
+    **PASS.** The installed hash is `ed587b7c` in all three jobs. The seven differences are this clock's new defaults; nothing else moved. Clocks is the selected screensaver, the clock is on Random, it changes after 1 minute and starts after 1 minute idle.
 
 ### Checklist
 
-- [ ] **Tests.** Phases 0 and 1: 56 passed, 1 skipped (step 1); 24 in the dependency tests, 15 in the profile reader’s. Phase 2: 67 passed, 1 skipped (step 1), 2 in the shader compile test, 7 in the texture packer’s, and 34 settings checked in the engine. Phase 3, first half: 75 passed, 1 skipped (step 1), the form and property test files (two failures, explained below), and 68 settings checked in the engine (steps 1 and 8).
-- [ ] **Baseline failures.** `test_audit_level_settings.py::test_rosters_follow_the_manifests` expects 12 tanks and there are 14; it is not from this work. Phase 3: `test_plant_runtime.py::test_seeded_growth_and_controls` fails the same way before this phase. `task test-level-scripts` stops at Monastery Village before this phase too; without it, the other 83 levels give the same result before and after. `test_object_properties.py` has one test that needs an aquarium level this checkout leaves out.
-- [ ] **Generated files.** Phase 1 changes none that ship: the default level is byte for byte the same. Phase 2 rebuilt the clock’s two level files, its settings schema and the phone settings; the default picture is the same (step 2). Phase 3 rebuilt the same files; a second build gives the same bytes.
-- [ ] **Real target.** Phases 0 and 1: nine launches on cast1. Phase 2: 33 launches and 4 recordings of the final shader, 10 launches of the first version. Phase 3: 59 launches on cast1. Phase 4: 10 launches on cast1. Phase 5: 7.
-- [ ] **Evidence.** Raw output is under steps 1 to 6; the pictures are in the results. Phase 3: steps 1 to 3 and 8 to 10.
-- [ ] **Shared state restored.** After Phases 0 and 1: the full pack is back on cast1, checked by hash, with its clock on Random. After Phase 2 the same: job J‑c3d993a49db2, installed hash 47c5293a…, clock on Random. Phase 3: the full pack is back, J‑4a2680abc92b, installed hash `466f4a05` checked. The clock is on Random and Clocks is the selected screensaver, checked 2026‑12‑30. Phase 4: the full pack `466f4a05` is back (J‑3645e9d477dd) and all 422 settings are as before. Phase 5: the same, J‑cc21ffa21a5c.
-- [ ] **Docs.** Phase 1: level README, the painted textures and cast1 measuring guides. Phase 2: level README, the shader HOWTO’s Metal section. Phase 3: level README; the lighting, shaders and combine-levels HOWTOs; level building; scripting languages.
-- [ ] **TODO.**
-- [ ] **Commits.** Phase 2: `dc163ae41`, `195195e4b`, `fd41ddca3` on `tourbillon-lighting`. Phase 3: `7f1ce2655`, `55f60ebbc`, and the one that records step 10.
-- [ ] **Cleanup.**
+- [x] **Tests.** Phases 0 and 1: 56 passed, 1 skipped (step 1); 24 in the dependency tests, 15 in the profile reader’s. Phase 2: 67 passed, 1 skipped (step 1), 2 in the shader compile test, 7 in the texture packer’s, and 34 settings checked in the engine. Phase 3, first half: 75 passed, 1 skipped (step 1), the form and property test files (two failures, explained below), and 68 settings checked in the engine (steps 1 and 8). Phases 6 and 7: 113 passed, 1 skipped, 2 failed; three GL tests pass; the default matches the measured mix to the pixel (steps 18 to 21).
+- [x] **Baseline failures.** `test_audit_level_settings.py::test_rosters_follow_the_manifests` expects 12 tanks and there are 14; it is not from this work. Phase 3: `test_plant_runtime.py::test_seeded_growth_and_controls` fails the same way before this phase. `task test-level-scripts` stops at Monastery Village before this phase too; without it, the other 83 levels give the same result before and after. `test_object_properties.py` has one test that needs an aquarium level this checkout leaves out. Phases 6 and 7: the two failures are in `test_clock_dependencies.py`, for Iceland and Mirror Cove files this partial checkout leaves out; the Off/On radio buttons in Balcony and Midnight Painters fail as before.
+- [x] **Generated files.** Phase 1 changes none that ship: the default level is byte for byte the same. Phase 2 rebuilt the clock’s two level files, its settings schema and the phone settings; the default picture is the same (step 2). Phase 3 rebuilt the same files; a second build gives the same bytes. Phases 6 and 7: the level, its schema and the phone settings are rebuilt, and the level is 6.6 MB instead of 9.8.
+- [x] **Real target.** Phases 0 and 1: nine launches on cast1. Phase 2: 33 launches and 4 recordings of the final shader, 10 launches of the first version. Phase 3: 59 launches on cast1. Phase 4: 10 launches on cast1. Phase 5: 7. Phases 6 and 7: three launches from the full pack (step 22).
+- [x] **Evidence.** Raw output is under steps 1 to 6; the pictures are in the results. Phase 3: steps 1 to 3 and 8 to 10. Phases 6 and 7: steps 18 to 23.
+- [x] **Shared state restored.** After Phases 0 and 1: the full pack is back on cast1, checked by hash, with its clock on Random. After Phase 2 the same: job J‑c3d993a49db2, installed hash 47c5293a…, clock on Random. Phase 3: the full pack is back, J‑4a2680abc92b, installed hash `466f4a05` checked. The clock is on Random and Clocks is the selected screensaver, checked 2026‑12‑30. Phase 4: the full pack `466f4a05` is back (J‑3645e9d477dd) and all 422 settings are as before. Phase 5: the same, J‑cc21ffa21a5c. Phase 6: the new pack `ed587b7c` stays on, and Will’s settings are as before (step 23).
+- [x] **Docs.** Phase 1: level README, the painted textures and cast1 measuring guides. Phase 2: level README, the shader HOWTO’s Metal section. Phase 3: level README; the lighting, shaders and combine-levels HOWTOs; level building; scripting languages. Phases 6 and 7: level README, the shader HOWTO’s section on opting in, and the cast1 guide’s pitfall about storage.
+- [x] **TODO.** The study is in Done; the question about Night stays open.
+- [x] **Commits.** Phase 2: `dc163ae41`, `195195e4b`, `fd41ddca3` on `tourbillon-lighting`. Phase 3: `7f1ce2655`, `55f60ebbc`, and the one that records step 10. Phases 6 and 7: `8ae5da529`, and the one that records steps 22 and 23.
+- [x] **Cleanup.** The scratch builds are deleted. The worktree stays until Will has decided about the gears, then goes.
 
-**Not verified:** Phase 2 on Apple Metal and on the web; flicker on the TV itself, where the recorder is too slow (step 6); how much room is left under 30 fps; the highlights at Night on the TV; how it looks to you. The checklist stays open until the later phases are done. From the first half of Phase 3: the standing form on Apple Metal, which falls back to today's solid form, and on the web; the form on a phone or tablet, by touch, outside its unit test; steering and changing rows with the real remote on the TV, where I pressed no keys; the scenes at Night and the dial on the TV; and whether a change made in the TV form should also reach the settings in the phone app, which today it does not, for any level. From Phases 0 and 1: the relief in the engine (nothing draws it until Phase 4; its up and down direction is checked then); the flat clock at Night on the TV; the pictures under "What each step should look like" are still a sketch, with its own stand-in maps.
+**Not verified:** Phase 2 on Apple Metal and on the web; flicker on the TV itself, where the recorder is too slow (step 6); how much room is left under 30 fps; the highlights at Night on the TV; how it looks to you. From Phases 6 and 7: relief and reflections on the web and on Apple Metal; sparkle on the TV; reflections together with ring shadows or three lamps on cast1; and a level with only a few of the rows in the engine itself, which only the reader’s test covers. From the first half of Phase 3: the standing form on Apple Metal, which falls back to today's solid form, and on the web; the form on a phone or tablet, by touch, outside its unit test; steering and changing rows with the real remote on the TV, where I pressed no keys; the scenes at Night and the dial on the TV; and whether a change made in the TV form should also reach the settings in the phone app, which today it does not, for any level. From Phases 0 and 1: the relief in the engine (nothing draws it until Phase 4; its up and down direction is checked then); the flat clock at Night on the TV; the pictures under "What each step should look like" are still a sketch, with its own stand-in maps.

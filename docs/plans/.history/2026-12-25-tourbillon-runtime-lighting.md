@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/8ae5da529) | Tourbillon: open as the mix; every runtime light open to any level |
 | [2026-12-30](https://github.com/wbniv/WorldFoundry/commit/86a0dd352) | Tourbillon plan: the mix ships on this clock; runtime lights open to any level |
 | [2026-12-30](https://github.com/wbniv/WorldFoundry/commit/a5c3042dc) | Tourbillon: reflections of the lamps in the metal, off by default, 30 fps on cast1 |
 | [2026-12-30](https://github.com/wbniv/WorldFoundry/commit/638740700) | Tourbillon: relief on the metal, off by default, 30 fps on cast1 |
@@ -21,6 +22,11 @@
 | [2026-12-25](https://github.com/wbniv/WorldFoundry/commit/c0b573b86) | Plan the tourbillon runtime lighting study |
 
 <!--history-meta v1
+8ae5da529	author	Will Norris
+8ae5da529	added	81
+8ae5da529	deleted	2
+8ae5da529	files	1
+8ae5da529	body	The clock now opens with one lamp, Brushed on every group and reflections over\nthe painted pictures. The code-painted and unlit picture sets and their reliefs\nleave the level, which shrinks by a third.\n\nA level opts in with one to four shader rows under its own names and\nhighlights.inc; any row may be left out. relief.py makes relief pictures for\nany level. tests/runtime_lights is a level that uses all of it.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPvBDrRFhhj8ZVgcfm
 86a0dd352	author	Will Norris
 86a0dd352	added	69
 86a0dd352	deleted	6

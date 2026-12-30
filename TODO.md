@@ -2,7 +2,6 @@
 
 ## Open
 
-- [wip T4] **Runtime lighting study on the Triple-axis Tourbillon** — highlights, relief and reflections worked out as the rings turn, to replace the painted-in light of the shipped Codex textures. Phases 0 and 1 done 2026-12-25 (unlit textures and relief; 42 fps on cast1, 30 in the close-up); Phase 2 (highlights) done and merged 2026-12-25: 13 live settings, a shader per group of parts, 30 fps on cast1 with Blinn-Phong, GGX and Brushed (Cel and Watercolor miss it), the shipped look unchanged; Phase 3 (control of the lighting, and a settings form with depth and opacity) approved 2026-12-26: first half (six lamp scenes, arrow-key steering, see-through form) merged 2026-12-26, 30 fps on cast1; the pack for Will to try is on cast1 since 2026-12-26 19:21 (J‑4fa1ef7f952d); Baseline with its form open passed, the lamps were measured and the full pack `466f4a05` is back on cast1, 2026-12-30; Phase 4 (relief, off by default) done 2026-12-30, 30 fps on cast1, too slow together with ring shadows; Phase 5 (reflections, off by default) done 2026-12-30, 30 fps on cast1 with relief; Will picked the mix (painted pictures, live brushed highlights and reflections) 2026-12-30; next: Phase 7, the metal settings open to any level, then Phase 6, the mix as the clock's default and a new Clocks pack. Also covers Ceramic glaze and normal mapping under Later shader comparisons. See [plan](docs/plans/2026-12-25-tourbillon-runtime-lighting.md). <!-- agent:afc0e3dd8f5d731cf -->
 
 - [ ] **Upgrade articulated performers with [POSE](docs/howto/pose-rigging.md).** See the [illustrated candidate catalog](docs/investigations/2026-12-21-pose-candidates.html). Verify bind axes, isolated joint pulses and contacts before converting each group.
   - [ ] **First · Shackleton Shift** — Two EVA walkers. Replace six independently placed parts with two posed suits. Test the knee plane, planted boots and turns first.
@@ -380,6 +379,7 @@
 
 ## Done
 
+- ✅ 2026-12-31 — [tourbillon-lighting] The mix ships at 30 fps on cast1; every runtime light is open to any level. See [plan](docs/plans/2026-12-25-tourbillon-runtime-lighting.md).
 - ✅ 2026-12-31 — [wind-orchard] The far hills run off both sides of the view over the whole glide, with a test.
 - ✅ 2026-12-31 — [wind-orchard] Night sky widened to fill the gliding 16:9 view; night by the clock now darkens the field too.
 - ✅ 2026-12-30 — [wind-orchard] Rebuilt the level and phone settings asset on current IDs (Camera motion 132); renders unchanged.
@@ -862,7 +862,7 @@ _Auto-added from plan "Out of scope"/"Deferred" sections at commit time. Triage 
 - [verify] **2026-12-22-walden-pond** — Verification section present but no PASS recorded — run + record the steps. _from [2026-12-22-walden-pond.md](docs/plans/2026-12-22-walden-pond.md)_  <!-- fp:f321d139a2ebbca0 -->
 - [ ] **(triage)** **All of this uses lights the engine already has:** three directional lamps and the even light, each with live colour and direction. The clock's director script does the rest, so it works on GL, Metal and the web alike, and even with today's painted maps. — _from [2026-12-25-tourbillon-runtime-lighting.md](docs/plans/2026-12-25-tourbillon-runtime-lighting.md)_  <!-- fp:bf3bd96ee276b02b -->
 - [ ] **(triage)** **Turn and Raise grey out** while the time aims the lamp. — _from [2026-12-25-tourbillon-runtime-lighting.md](docs/plans/2026-12-25-tourbillon-runtime-lighting.md)_  <!-- fp:69f7fd710d70af15 -->
-- [ ] **(triage)** **At Night,** the lamps of the five new scenes stay lit, and only the sky and the room light dim. "As now" keeps today's Night. — _from [2026-12-25-tourbillon-runtime-lighting.md](docs/plans/2026-12-25-tourbillon-runtime-lighting.md)_  <!-- fp:2b38e42017cea648 -->
+- [T2] **Triple-axis Tourbillon at Night: the clock stays lit.** One lamp is the default since 2026‑12‑31 and does not dim at Night; only the sky and the room light do. Will to say whether Night should be dimmer. — _from [2026-12-25-tourbillon-runtime-lighting.md](docs/plans/2026-12-25-tourbillon-runtime-lighting.md)_  <!-- fp:2b38e42017cea648 -->
 - [verify] **2026-12-25-engine-lighting** — Verification section present but no PASS recorded — run + record the steps. _from [2026-12-25-engine-lighting.md](docs/plans/2026-12-25-engine-lighting.md)_  <!-- fp:5aac28409065bd7d -->
 <!-- END auto-captured-deferrals -->
 - [ ] **(triage)** A second machine, and the rule that picks one for each minute (D10). — _from [2026-11-21-sixty-second-chain-reaction.md](docs/plans/2026-11-21-sixty-second-chain-reaction.md)_  <!-- fp:9ef908da50e937e2 -->
