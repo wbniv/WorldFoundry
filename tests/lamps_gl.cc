@@ -257,6 +257,22 @@ int main()
         check(kind.code == wfshader::STND ? wider + darker == 0 : wider > 100, "the strip does not reach the highlight");
         check(lost <= 2, "a strip took light away");
     }
+    // Reflections: a pool much wider than the highlight, that only adds light.
+    {
+        scene = "reflections"; wfshader::Metal().steady = false;
+        for (const int light : {1, 2}) {
+            wfshader::Binding m; m.code = wfshader::METL; m.light = light; m.strength = 1;
+            wfshader::Metal().strength = 0; const auto none = surface({}, m, true);
+            wfshader::Metal().strength = 1; const auto spot = surface({}, m, true);
+            wfshader::Metal().strength = 0; wfshader::Metal().pool = 1; const auto pool = surface({}, m, true);
+            wfshader::Metal().strength = 1; wfshader::Metal().pool = 0;
+            int darker = 0, wide = 0, narrow = 0;
+            const int top = *std::max_element(pool.begin(), pool.end()), peak = *std::max_element(spot.begin(), spot.end());
+            for (int i = 0; i < N * N; ++i) { darker += pool[i] < none[i]; wide += pool[i] - none[i] > (top - none[i]) / 2; narrow += spot[i] - none[i] > (peak - none[i]) / 2; }
+            std::printf("reflections, shape %d: %d pixels over half as bright as the pool's middle, %d for the highlight, %d darker\n", light, wide, narrow, darker);
+            check(!darker && wide > 2 * narrow && top > none[0] + 20, "no wide pool of light");
+        }
+    }
     // Relief on metal: a picture that says "tilted" is lit like a surface that is. These corners carry no grain, so theirs is
     // eye y, and w (wflevels/triple_axis_tourbillon/metal.py, along_grain) is u: red is minus the tilt along v, green minus that along u.
     {

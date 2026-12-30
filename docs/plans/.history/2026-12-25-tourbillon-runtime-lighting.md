@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-30](https://github.com/wbniv/WorldFoundry/commit/638740700) | Tourbillon: relief on the metal, off by default, 30 fps on cast1 |
 | [2026-12-30](https://github.com/wbniv/WorldFoundry/commit/b56dd8f0e) | Lamp costs on cast1, headroom under the engine limits, 10,000 actors |
 | [2026-12-26](https://github.com/wbniv/WorldFoundry/commit/94426d362) | Record the engine's new lamps: what works on the desktop, how it was checked, and the packs for cast1 |
 | [2026-12-26](https://github.com/wbniv/WorldFoundry/commit/751d54880) | Review the first half of Phase 3, and start the engine's new lamps on the desktop |
@@ -18,6 +19,11 @@
 | [2026-12-25](https://github.com/wbniv/WorldFoundry/commit/c0b573b86) | Plan the tourbillon runtime lighting study |
 
 <!--history-meta v1
+638740700	author	Will Norris
+638740700	added	86
+638740700	deleted	7
+638740700	files	1
+638740700	body	Bevels, slots, screws and jewels catch the lamp through a slope picture kept\nin the grain's frame (METL's RLF input and the Relief row). Metal in relief\nuses the depth pass, so hidden parts are not lit. Textile keeps reliefs in\nbordered free space, the level build shows Textile's errors, and programs\nwithout a palette stop passing one on. Too slow with ring shadows on cast1.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPvBDrRFhhj8ZVgcfm
 b56dd8f0e	author	Will Norris
 b56dd8f0e	added	5
 b56dd8f0e	deleted	5

@@ -103,7 +103,7 @@ New live rows in the clock's Level Settings. The clock's own look defaults to wh
 | **Form depth** | 0 to 100% | 50% |
 | **Form opacity** | 0 to 100% | 70% |
 | **Relief** | 0 to 100% | 0% |
-| Reflections | 0 to 100% | 0% |
+| **Reflections** | 0 to 100% | 0% |
 
 After Phase 6 only the rows worth keeping stay.
 
@@ -457,6 +457,23 @@ How it is built:
 The scripts behind steps 12 and 13 are in [`phase4-checks`](2026-12-25-tourbillon-runtime-lighting/phase4-checks/sparkle.py); they expect the level from before in `build-docker/x/ship.iff` and the new one in `build-docker/x/new.iff`.
 
 **Not verified:** relief on Apple Metal, which has no metal shader yet; on the web; sparkle on the TV itself, where the recorder is too slow.
+
+## Results of Phase 5
+
+**Reflections work, are off by default, and hold 30 fps on cast1,** with relief too. Each lamp appears a second time in the metal as a wide, soft pool of light, in the metal's own colour. There is no room, window or lamp to see.
+
+![Painted as it ships, the hybrid with reflections, runtime light with relief and reflections](2026-12-25-tourbillon-runtime-lighting/phase5-candidates.png)
+
+- **One new row, Reflections,** 0 to 100% on the Highlights page. It needs Blinn-Phong, GGX or Brushed on the group.
+- **The hybrid gains the most:** the rings glow where the lamp catches them, and the painted edges stay.
+- **The pool ignores Highlight size,** so a small sharp highlight can sit in a wide glow. A strip lamp draws the pool out too.
+- **It costs no picture and no extra vector.** It is a second lobe from the same half vector, in programs of its own, so a clock without it runs what it ran before.
+
+**Not verified:** reflections on Apple Metal, which has no metal shader yet; on the web; with three lamps or with ring shadows on cast1; sparkle on the TV itself.
+
+## Phase 6: your pick
+
+Three clocks to compare on the TV, moving: painted as it ships, the hybrid, and runtime light. The test pack `lamps-pools-alone.apk` (`1a012432`) holds all three as `ship`, `hybrid` and `runtime`. The losers' pictures then leave the level.
 
 ## Decisions for you
 
@@ -1047,14 +1064,54 @@ Bloom around the highlights; changing the clock's shapes; bringing the engine's 
 
     **PASS for relief** on the second version. **Relief with ring shadows misses the floor** (`reshade`, 1600 × 900); both are off by default.
 
+15. Phase 5, desktop engine: the default clock before and after, by Day and at Night; every Metal and Highlights row changes the picture; three other levels; the pool is wider than the highlight and takes no light away.
+
+    ```
+    $ ctest -V -R lamps_gl; bash pool-shots.sh; python3 wflevels/triple_axis_tourbillon/settings_pc.py metal
+    reflections, shape 1: 2529 pixels over half as bright as the pool's middle, 816 for the highlight, 0 darker
+    reflections, shape 2: 2529 pixels over half as bright as the pool's middle, 562 for the highlight, 0 darker
+    def changed 0
+    night changed 0
+    reflections against brushed: 5378 pixels change, by up to 54
+    PASS: all 36 change the picture
+    baseline, faery_garden, midnight_painters at 4 s and 10 s: 0 of 921600 pixels differ
+    ```
+
+    **PASS.**
+
+16. Phase 5, desktop engine: lone flashes a frame, counted as in step 13.
+
+    ```
+    $ bash sparkle.sh; python3 sparkle.py
+    a  painted 153   hybrid 94, with reflections 95    runtime with relief 28, with reflections 36
+    b  painted 564   hybrid 120, with reflections 123  runtime with relief 31, with reflections 55
+    ```
+
+    **PASS.** All stay well under the painted set.
+
+17. Phase 5, cast1: three launches each of the hybrid with reflections and of runtime light with relief and reflections; at least 30 fps.
+
+    ```
+    pack 1a012432
+    runtime  J-7140ffaf21c9 mean 29.8 slowest20 29.55 | 29.2 29.9 30.0 30.0 29.9 30.0
+    runtime  J-cc048ebedb53 mean 30.0 slowest20 29.9
+    runtime  J-2844876d5442 mean 30.0 slowest20 29.9
+    hybrid   J-c1309eda9750 mean 30.0 slowest20 29.95
+    hybrid   J-e09450262143 mean 30.0 slowest20 29.95
+    hybrid   J-7466926a02a1 mean 30.0 slowest20 29.95
+    ship     J-8df9b87735c5 mean 41.1 slowest20 35.5
+    ```
+
+    **PASS.** One runtime launch lost a few frames in its first ten seconds (29.2) and held 30 after that. Step 14 measured relief on the painted pictures; these runs measure it on the bare metal as well.
+
 ### Checklist
 
 - [ ] **Tests.** Phases 0 and 1: 56 passed, 1 skipped (step 1); 24 in the dependency tests, 15 in the profile reader’s. Phase 2: 67 passed, 1 skipped (step 1), 2 in the shader compile test, 7 in the texture packer’s, and 34 settings checked in the engine. Phase 3, first half: 75 passed, 1 skipped (step 1), the form and property test files (two failures, explained below), and 68 settings checked in the engine (steps 1 and 8).
 - [ ] **Baseline failures.** `test_audit_level_settings.py::test_rosters_follow_the_manifests` expects 12 tanks and there are 14; it is not from this work. Phase 3: `test_plant_runtime.py::test_seeded_growth_and_controls` fails the same way before this phase. `task test-level-scripts` stops at Monastery Village before this phase too; without it, the other 83 levels give the same result before and after. `test_object_properties.py` has one test that needs an aquarium level this checkout leaves out.
 - [ ] **Generated files.** Phase 1 changes none that ship: the default level is byte for byte the same. Phase 2 rebuilt the clock’s two level files, its settings schema and the phone settings; the default picture is the same (step 2). Phase 3 rebuilt the same files; a second build gives the same bytes.
-- [ ] **Real target.** Phases 0 and 1: nine launches on cast1. Phase 2: 33 launches and 4 recordings of the final shader, 10 launches of the first version. Phase 3: 59 launches on cast1. Phase 4: 10 launches on cast1.
+- [ ] **Real target.** Phases 0 and 1: nine launches on cast1. Phase 2: 33 launches and 4 recordings of the final shader, 10 launches of the first version. Phase 3: 59 launches on cast1. Phase 4: 10 launches on cast1. Phase 5: 7.
 - [ ] **Evidence.** Raw output is under steps 1 to 6; the pictures are in the results. Phase 3: steps 1 to 3 and 8 to 10.
-- [ ] **Shared state restored.** After Phases 0 and 1: the full pack is back on cast1, checked by hash, with its clock on Random. After Phase 2 the same: job J‑c3d993a49db2, installed hash 47c5293a…, clock on Random. Phase 3: the full pack is back, J‑4a2680abc92b, installed hash `466f4a05` checked. The clock is on Random and Clocks is the selected screensaver, checked 2026‑12‑30. Phase 4: the full pack `466f4a05` is back (J‑3645e9d477dd) and all 422 settings are as before.
+- [ ] **Shared state restored.** After Phases 0 and 1: the full pack is back on cast1, checked by hash, with its clock on Random. After Phase 2 the same: job J‑c3d993a49db2, installed hash 47c5293a…, clock on Random. Phase 3: the full pack is back, J‑4a2680abc92b, installed hash `466f4a05` checked. The clock is on Random and Clocks is the selected screensaver, checked 2026‑12‑30. Phase 4: the full pack `466f4a05` is back (J‑3645e9d477dd) and all 422 settings are as before. Phase 5: the same, J‑cc21ffa21a5c.
 - [ ] **Docs.** Phase 1: level README, the painted textures and cast1 measuring guides. Phase 2: level README, the shader HOWTO’s Metal section. Phase 3: level README; the lighting, shaders and combine-levels HOWTOs; level building; scripting languages.
 - [ ] **TODO.**
 - [ ] **Commits.** Phase 2: `dc163ae41`, `195195e4b`, `fd41ddca3` on `tourbillon-lighting`. Phase 3: `7f1ce2655`, `55f60ebbc`, and the one that records step 10.

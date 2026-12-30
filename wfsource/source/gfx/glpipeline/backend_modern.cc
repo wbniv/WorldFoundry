@@ -99,7 +99,7 @@ static const char* kVS =
     "out vec3 v_lampEye, v_lampNormal;\n"
     "#endif\n"
     // The same depth to the last bit in both passes, or the second would lose pixels to the first (BeginDepthFirst).
-    "#if defined(WF_LAMPS) || defined(WF_METL_RELIEF) || defined(WF_DEPTH_ONLY)\n"
+    "#if defined(WF_LAMPS) || defined(WF_METL_RELIEF) || defined(WF_METL_POOL) || defined(WF_DEPTH_ONLY)\n"
     "invariant gl_Position;\n"
     "#endif\n"
     "#ifdef WF_WATERCOLOR\n"
@@ -523,6 +523,9 @@ static const char* kFS =
     "in mediump vec4 v_glint[WF_METL_LAMPS];\n"   // half vector along the grain, across it and out of the surface; how lit
     "uniform vec3 u_metlLamp[WF_METL_LAMPS];\n"
     "uniform vec4 u_metl;\n"              // strength, squared width along and across the grain, the metal's own colour
+    "#ifdef WF_METL_POOL\n"
+    "uniform float u_metlPool;\n"
+    "#endif\n"
     "uniform vec3 u_metlTexels;\n"        // the page's size, then how far a texel under the pixel widens the highlight
     "#ifdef WF_LAMP_STRIP\n"
     // A strip's half vector for the place along it that answers best: least squares over where the highlight lies,
@@ -560,6 +563,9 @@ static const char* kFS =
     "    mediump float along = min(u_metl.y + widen, 1.0), across = max(u_metl.z, along);\n"
     "    mediump vec2 tight = 1.0 / vec2(along, across);\n"
     "    mediump vec3 glint = vec3(0.0);\n"
+    "#ifdef WF_METL_POOL\n"
+    "    mediump vec3 pool = vec3(0.0);\n"
+    "#endif\n"
     "#ifdef WF_LAMP_STRIP\n"
     // Not made whole again between corners: at the hub of a turned disc the grain points every way, and shrinks to nothing.
     "    mediump mat3 frame = mat3(v_grain, cross(v_lampNormal, v_grain), v_lampNormal);\n"
@@ -612,12 +618,21 @@ static const char* kFS =
     "        const mediump float reaches = 1.0;\n"
     "#endif\n"
     "        glint += u_metlLamp[i] * (facing * shape);\n"
+    "#ifdef WF_METL_POOL\n"
+    // Reflections: the lamp again, blurred into a wide pool that does not follow the highlight's own size. A mirror keeps
+    // a lamp's brightness however slanted it is, so this fades only close to the edge of what the lamp reaches.
+    "        mediump float soft = whole / (h.x * 9.0 + h.y * 2.5 + h.z);\n"
+    "        pool += u_metlLamp[i] * (min(4.0 * facing, 1.0) * reaches * soft * soft);\n"
+    "#endif\n"
     "#ifdef WF_METL_RELIEF\n"
     "        turned += u_metlLamp[i] * (reaches * (facing - max(v_glint[i].w, 0.0)));\n"
     "#endif\n"
     "    }\n"
     "    mediump vec3 hue = albedo / max(max(albedo.r, max(albedo.g, albedo.b)), 0.004);\n"
     "    glint *= u_metl.x * mix(vec3(1.0), hue, u_metl.w);\n"
+    "#ifdef WF_METL_POOL\n"
+    "    glint += u_metlPool * pool * hue;\n"     // metal colours what it mirrors
+    "#endif\n"
     "#ifdef WF_METL_RELIEF\n"
     // The ordinary light in the colour so far fell on the level surface.
     "    return albedo * turned + shine * glint;\n"
@@ -1097,10 +1112,10 @@ public:
         }
         return true;
     }
-    // Lamp-lit solid faces and metal in relief, depth only (see renderer_backend.hp). Relief is known by the frame before. Flush leaves out whatever it cannot place exactly.
+    // Lamp-lit solid faces and metal with relief or reflections, depth only (see renderer_backend.hp). Those are known by the frame before. Flush leaves out whatever it cannot place exactly.
     bool BeginDepthFirst() override {
-        const bool worthIt = _lamps.count || _reliefDrawn;
-        _reliefDrawn = false;
+        const bool worthIt = _lamps.count || _dearDrawn;
+        _dearDrawn = false;
         if (!worthIt || !_lightingEnabled || _customProgram || _scene.active || _reflecting || _mattePass ||
             _probe != Workload::Disabled) return false;
         Flush();
@@ -2379,7 +2394,7 @@ private:
     {
         GLint slotVertices=-1;
         GLint middleBlue=-1, impasto=-1, relief=-1, reliefUV=-1;
-        GLint metl=-1, metlPicture=-1, metlTexels=-1, metlLamp=-1, metlDir=-1, metlCrossways=-1, metlRelief=-1;
+        GLint metl=-1, metlPicture=-1, metlTexels=-1, metlLamp=-1, metlDir=-1, metlCrossways=-1, metlRelief=-1, metlPool=-1;
         GLint mvp=-1, mv=-1, tex=-1, useTex=-1, alphaCutout=-1;
         GLint indexed=-1, indexPalette=-1;
         GLint lighting=-1, compact=-1, ambient=-1, hemisphere=-1, watercolor=-1, lightDir=-1, lightColor=-1;
@@ -2393,7 +2408,7 @@ private:
     float _coverage=-1;
     GLint _planeLocation=-1, _windowLocation=-1, _mirrorLocation=-1, _coverageLocation=-1;
     bool _receiver=false, _reflecting=false, _scissored=false;
-    bool _depthFirst=false, _depthLaid=false, _reliefDrawn=false;
+    bool _depthFirst=false, _depthLaid=false, _dearDrawn=false;
     GLuint _depthProg[2]={};            // solid faces, and those with holes
     ProgramUniforms _depthUniforms[2];
     GLint _window[4]{}, _previousTarget=0, _front=0;
@@ -2550,16 +2565,17 @@ private:
     // Blinn-Phong's shape or GGX's (which Brushed stretches). Each is linked when first drawn.
     struct MetalProgram { GLuint program = 0; ProgramUniforms uniforms; };
     enum { kMetalCutout, kMetalTextured, kMetalPlain, kMetalKinds };
-    enum { kMetalFlat = kMetalKinds * (1 + 2 * RB_MAX_LIGHTS) };          // the same again with relief
-    MetalProgram _metal[2 * kMetalFlat];
+    enum { kMetalFlat = kMetalKinds * (1 + 2 * RB_MAX_LIGHTS), kMetalDull = 2 * kMetalFlat };     // the same again with relief, and all with pools
+    MetalProgram _metal[2 * kMetalDull];
     static unsigned MetalIndex(bool cutout, bool textured, int lamps, bool blinn, bool relief)
     {
         const int kind = !textured ? kMetalPlain : cutout ? kMetalCutout : kMetalTextured;
-        return kind + kMetalKinds * (lamps ? lamps + (blinn ? RB_MAX_LIGHTS : 0) : 0) + (relief && textured && lamps ? kMetalFlat : 0);
+        return kind + kMetalKinds * (lamps ? lamps + (blinn ? RB_MAX_LIGHTS : 0) : 0) + (relief && textured && lamps ? kMetalFlat : 0) +
+               (wfshader::Metal().pool > 0 && lamps ? kMetalDull : 0);
     }
     std::string MetalDefines(unsigned index) const
     {
-        const bool relief = index >= kMetalFlat;
+        const bool pool = index >= kMetalDull, relief = index % kMetalDull >= kMetalFlat;
         index %= kMetalFlat;
         static const char* const defines[kMetalKinds] = {
             "#define WF_TEX_MODE 1\n", "#define WF_OPAQUE 1\n#define WF_TEX_MODE 1\n",
@@ -2571,6 +2587,7 @@ private:
         if (lamps) source += "#define WF_METL_LAMPS " + std::to_string(lamps) + "\n";
         if (lamps && blinn) source += "#define WF_METL_BLINN 1\n";
         if (relief) source += "#define WF_METL_RELIEF 1\n";
+        if (pool) source += "#define WF_METL_POOL 1\n";
         // Under a highlight the ordinary light comes from the vertices.
         if (lamps && !_styleActive) source += "#define WF_INTERPOLATED 1\n";
         return source;
@@ -2583,9 +2600,9 @@ private:
         if (!metal.program) {
             metal.program = LinkBuiltinProgram(MetalDefines(index).c_str());
             metal.uniforms = FetchUniformLocations(metal.program);
-            std::fprintf(stderr, "Material shader METL linked for draw (%s, %d lamps%s%s)\n",
+            std::fprintf(stderr, "Material shader METL linked for draw (%s, %d lamps%s%s%s)\n",
                          kind == kMetalPlain ? "colour" : kind == kMetalCutout ? "cut-out" : "texture",
-                         lamps, lamps && blinn ? ", Blinn-Phong" : "", index >= kMetalFlat ? ", relief" : "");
+                         lamps, lamps && blinn ? ", Blinn-Phong" : "", index % kMetalDull >= kMetalFlat ? ", relief" : "", index >= kMetalDull ? ", pools" : "");
         }
         return &metal;
     }
@@ -2822,6 +2839,7 @@ private:
         uniforms.metlDir = glGetUniformLocation(program, "u_metlDir");
         uniforms.metlCrossways = glGetUniformLocation(program, "u_metlCrossways");
         uniforms.metlRelief = glGetUniformLocation(program, "u_metlRelief");
+        uniforms.metlPool = glGetUniformLocation(program, "u_metlPool");
         return uniforms;
     }
 
@@ -3025,11 +3043,11 @@ private:
         const bool metalPass = wantsMetal && !_customProgram && drawOpacity >= 1.f && !_modulateTexture && !_indexedPaletteEnabled &&
             _batchPaletteKinds == kBatchOrdinary && !_curPrelit && !_mattePass && _lightingEnabled && !_scene.active &&
             !_reflecting && !_receiver && _coverage < 0 && _probe == Workload::Disabled;
-        const bool raised = metalPass && lamps && (_shader.maps & 4) && _curTexture && !_slots;
+        const bool dear = metalPass && lamps && !_slots && (((_shader.maps & 4) && _curTexture) || wfshader::Metal().pool > 0);
         // What the depth pass places, and no other: the real draw then lights exactly the pixels whose depth is already there.
-        const bool placed = (byLamp || raised) && drawOpacity >= 1.f && !_slots;
+        const bool placed = (byLamp || dear) && drawOpacity >= 1.f && !_slots;
         if (_depthFirst && !placed) { DropBatch(); return; }
-        if (raised) _reliefDrawn = true;
+        if (dear) _dearDrawn = true;
         // Holes are still cut out there: where two parts cross, a hole can have the very depth that was placed.
         const bool inFront = _depthLaid && placed;
         if (metalPass)
@@ -3152,6 +3170,7 @@ private:
                 glUniform3fv(uniforms.metlDir, lamps, lampDir[0]);
                 glUniform1i(uniforms.metlCrossways, controls.crossways ? 1 : 0);
                 glUniform4f(uniforms.metlRelief, _shader.gloss, _shader.roughness, controls.relief, controls.crossways ? 1.f : 0.f);
+                glUniform1f(uniforms.metlPool, .5f * controls.pool * _shader.strength);
             }
         } else if (sky || paint) {
             if (sky) {

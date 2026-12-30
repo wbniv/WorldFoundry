@@ -438,6 +438,10 @@ cargo test --offline --manifest-path wftools/textile-rs/Cargo.toml pack_lightmap
 - **Relief needs a highlight shader** (Blinn-Phong, GGX or Brushed) on that group. It fades out as its texels shrink below a pixel, so it does not sparkle.
 - **Give round parts smooth normals** (`wf_normal`). The ordinary look still uses each face's own; the highlights, Phong and Cel use the smooth ones.
 
+### Reflections
+
+The level's *Reflections* setting mirrors each lamp as a wide soft pool in the metal's own colour, whatever the highlight's size. It needs no picture and nothing in the material. Relief and reflections both shade a pixel at a price, so metal that uses either is drawn for depth first and only the front is lit.
+
 ### Where the settings go
 
 A level whose settings object has the **Metal** and **Highlights** sheets ([the clock's schema](../../wfsource/source/oas/tourbillonsettings.oas)) drives every `METL` material in it. [`metal_settings.hp`](../../wfsource/source/game/metal_settings.hp) reads the rows by name when the level loads and on each edit. No director script is involved. Without those sheets a `METL` material is an ordinary one.

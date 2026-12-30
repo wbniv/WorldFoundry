@@ -1209,6 +1209,7 @@
 		{ 'I32' { 'NAME' "Metal colour" } { 'DATA' 70l } { 'STR' "70" } }
 		{ 'I32' { 'NAME' "Steady small parts" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'I32' { 'NAME' "Relief" } { 'DATA' 0l } { 'STR' "0" } }
+		{ 'I32' { 'NAME' "Reflections" } { 'DATA' 0l } { 'STR' "0" } }
 		{ 'I32' { 'NAME' "Cel bands" } { 'DATA' 3l } { 'STR' "3" } }
 		{ 'I32' { 'NAME' "Watercolor wash" } { 'DATA' 100l } { 'STR' "100" } }
 		{ 'I32' { 'NAME' "Form depth" } { 'DATA' 50l } { 'STR' "50" } }

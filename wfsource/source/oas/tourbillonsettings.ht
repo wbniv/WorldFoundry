@@ -43,6 +43,7 @@
 	int32 Metalcolour;               /* Minumum: 0 Maximum: 100 Default: 70 */
 	int32 Steadysmallparts;               /* Minumum: 0 Maximum: 1 Default: 1 */
 	int32 Relief;               /* Minumum: 0 Maximum: 100 Default: 0 */
+	int32 Reflections;               /* Minumum: 0 Maximum: 100 Default: 0 */
 	int32 Celbands;               /* Minumum: 2 Maximum: 8 Default: 3 */
 	int32 Watercolorwash;               /* Minumum: 0 Maximum: 100 Default: 100 */
 	int32 Formdepth;               /* Minumum: 0 Maximum: 100 Default: 50 */

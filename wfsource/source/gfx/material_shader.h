@@ -39,7 +39,7 @@ struct MetalControls {
     bool active = false;
     unsigned char map = 0;                   // 0 the base picture, 1 ALT1, 2 ALT2
     unsigned char shader[metalGroups] = {};
-    float strength = 1.f, roughness = .35f, stretch = .7f, tint = .7f, relief = 0.f;
+    float strength = 1.f, roughness = .35f, stretch = .7f, tint = .7f, relief = 0.f, pool = 0.f;
     bool crossways = false, steady = true;
     // The groups whose shader wants the mesh's own normals, where it has them: a static mesh is baked with one kind.
     unsigned Smooth() const {

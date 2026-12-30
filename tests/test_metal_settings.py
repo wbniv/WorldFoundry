@@ -46,7 +46,7 @@ int main() {                                     // group, key, value lines; pri
     const auto& m = wfshader::Metal();
     std::cout << applied << m.active << " map" << int(m.map);
     for (int s : m.shader) std::cout << " " << s;
-    std::cout << " | " << m.strength << " " << m.roughness << " " << m.stretch << " " << m.tint << " " << m.crossways << m.steady << " " << m.relief
+    std::cout << " | " << m.strength << " " << m.roughness << " " << m.stretch << " " << m.tint << " " << m.crossways << m.steady << " " << m.relief << " " << m.pool
               << " | " << camera.bands << " " << camera.wash << " smooth" << m.Smooth() << "\n";
 }
 """)
@@ -60,11 +60,11 @@ int main() {                                     // group, key, value lines; pri
 
 
 def test_defaults_ask_for_nothing(controls):
-    assert controls() == "11 map0 0 0 0 0 | 1 0.35 0.7 0.7 01 0 | 0 0 smooth0"
+    assert controls() == "11 map0 0 0 0 0 | 1 0.35 0.7 0.7 01 0 0 | 0 0 smooth0"
 
 
 def test_every_row_reaches_the_renderer(controls):
-    assert len(ROWS) == 14
+    assert len(ROWS) == 15
     everything = {"Rings": 2, "Wheels": 3, "Base and arms": 4, "Dial": 6}      # Cel and Watercolor in use, so their rows count
     before = controls(everything)
     for row in ROWS:
@@ -81,10 +81,10 @@ def test_shaders_that_want_smooth_normals(controls):
 
 def test_a_sheet_with_a_row_missing_changes_nothing(controls):
     for row in ROWS:
-        if row["key"] == "Relief":              # younger than the rest: a level without it keeps its other rows
-            assert controls({"Rings": 6}, drop="Relief") == controls({"Rings": 6}) != controls()
+        if row["key"] in ("Relief", "Reflections"):   # younger than the rest: a level without it keeps its other rows
+            assert controls({"Rings": 6}, drop=row["key"]) == controls({"Rings": 6}) != controls()
             continue
-        assert controls({"Rings": 6}, drop=row["key"]) == "00 map0 0 0 0 0 | 1 0.35 0.7 0.7 01 0 | -1 -1 smooth0"
+        assert controls({"Rings": 6}, drop=row["key"]) == "00 map0 0 0 0 0 | 1 0.35 0.7 0.7 01 0 0 | -1 -1 smooth0"
 
 
 def test_rows_say_what_they_need():

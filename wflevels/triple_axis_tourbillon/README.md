@@ -36,7 +36,7 @@ Four sheets belong to the lighting study. Their defaults leave the clock itself 
 - **Lighting** picks a set of lamps (As now, One lamp, Two lamps, Showcase, From behind, Candlelight) and adjusts it: Turn, Raise, Brightness, Warmth, Room light, and Movement (Still, Slow circle, Swing, Minute hand, Follow the day). Four more rows make the first lamp a [lamp in a place](../../docs/howto/lighting.md#lamps-in-a-place): Distance, Spread, Lamp shape (Point, Strip) and Ring shadows, which holds for all three lamps. With the form closed the arrow keys change the same Turn and Raise, and a small dial shows where the lamp is.
 - **Form** sets how far back this form stands among the rings and how solid it is. The clock runs on behind it.
 - **Metal** picks the set of pictures (Painted light, Painted in code, Runtime light) and a shader for each group of parts: Rings, Wheels, Base and arms, Dial. The choices are Plain, Phong, Cel, Watercolor, Blinn-Phong, GGX and Brushed.
-- **Highlights** shapes them: strength, size, Brushed stretch, Relief, Grain, Metal colour, Steady small parts, Cel bands, Watercolor wash. Each row's help says which shader it needs.
+- **Highlights** shapes them: strength, size, Brushed stretch, Relief, Reflections, Grain, Metal colour, Steady small parts, Cel bands, Watercolor wash. Each row's help says which shader it needs.
 
 The parts are material `METL` ([shader HOWTO](../../docs/howto/shaders.md#metal)); the hands, the seconds bead and the night lamps are not.
 
