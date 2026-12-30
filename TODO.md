@@ -39,6 +39,8 @@
 - [ ] **Finish the untracked workspace cleanup.** The 2026-12-20 audit found 737 files (598.1 MiB). Refresh the inventory with `git ls-files --others --exclude-standard` before acting. Leave active work such as the engine comparison with its author.
   - [x] Committed the Clocks director tests (16 passed), WebAssembly-free HOWTO, village concepts and linked Gompa mockups.
   - [x] Reconciled `TODO.md.orig` against `3cce19bee`. The backup adds a duplicate Gompa verification item and the Advent depth haze checkbox completed in `2de07dbd0`. No outstanding tasks were missing.
+  - [x] 2026‑12‑31: removed three merged worktrees with their branches and 26 superseded Clocks APKs (27 GB). Committed the neural network, Gompa ridge, krathong, train loop, tank form and tourbillon studies, and the coordinator patch.
+  - [ ] Decide whether the [coordinator runtime patch](docs/plans/2026-10-16-runtime-object-editing/followups/coordinator-runtime-followups.patch) is still wanted: most of it never landed in `chromecast-coordinator`.
   - [ ] Review the village prototype sources and validate the coordinator recipes. Check the coordinator patch, Blender studies, research downloads and transcripts for unique material. Preserve Discus source photos and exclude local configuration and budget state through `.git/info/exclude`.
   - [ ] Verify regeneration of Advent variants, flag, deformation and reef benchmarks, village builds and Discus derivatives before clearing outputs. Remove stale bytecode.
   - [x] Matched all three December 13 Clocks APKs against the SHA-256 values in the [checklist sweep](docs/investigations/2026-12-13-clocks-checklist-sweep.md).

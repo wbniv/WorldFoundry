@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Mockup: tank settings form on the TV</title>
+<style>
+:root{--bg:#06141c;--fg:#e8f3f6;--muted:#7fa3b0;--line:#1d4a5c;--panel:#0b2330;--accent:#3fd0c9}
+*{box-sizing:border-box}
+body{margin:0;width:1440px;height:900px;overflow:hidden;background:linear-gradient(180deg,#0a3a4f,#04121a);color:var(--fg);font:28px/1.4 ui-sans-serif,system-ui,sans-serif}
+.tank{position:absolute;inset:0;opacity:.55;background:radial-gradient(ellipse at 30% 60%,#1c7a8c 0,#0a3a4f 55%,#04121a 100%)}
+.fish{position:absolute;left:210px;top:560px;width:120px;height:48px;background:#e8943a;border-radius:60% 40% 40% 60%/50%}
+.panel{position:absolute;left:380px;top:110px;width:680px;background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:34px 44px}
+h1{margin:0 0 6px;font-size:34px}
+.sub{color:var(--muted);font-size:22px;margin-bottom:22px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-radius:12px}
+.row.sel{background:#124a5e;outline:3px solid var(--accent)}
+.val{color:var(--accent)}
+.hint{margin-top:22px;color:var(--muted);font-size:22px;border-top:1px solid var(--line);padding-top:14px}
+.badge{position:absolute;left:380px;top:40px;color:var(--muted);font-size:22px}
+</style></head><body>
+<div class="tank"></div><div class="fish"></div>
+<div class="badge">Calm Betta, held OK for 1 s</div>
+<div class="panel">
+<h1>Tank settings</h1><div class="sub">Calm Betta</div>
+<div class="row sel"><span>Swim speed</span><span class="val">◀ Normal ▶</span></div>
+<div class="row"><span>Sound</span><span class="val">On</span></div>
+<div class="hint">▲▼ choose &nbsp; ◀▶ change &nbsp; Back closes</div>
+</div></body></html>

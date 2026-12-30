@@ -1,0 +1,110 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shoreline · Decision lab</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1180px;background:#091820;color:#edf6ed;font:16px/1.48 system-ui;padding:24px}
+h1,h2,p{margin:0}h1{font-size:clamp(26px,4vw,42px);letter-spacing:-.045em}h2{font-size:19px;letter-spacing:-.02em}small,header b{color:#7ae4cd;font:600 13px monospace;letter-spacing:.08em}header,.row,label,.controls{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header{margin:0 0 18px}section{background:#102833;border:1px solid #2d4a55;border-radius:17px;padding:20px;margin-bottom:16px;min-width:0}main{display:grid;grid-template-columns:1.65fr 1fr;gap:16px}
+main section{display:flex;flex-direction:column;justify-content:space-between;gap:14px}button{color:inherit;background:#1b3f50;border:1px solid #497180;font:600 14px system-ui;padding:10px 14px;min-height:44px;border-radius:9px;cursor:pointer}
+button:hover,button[aria-pressed=true]{color:#092329;background:#7ae4cd}input{accent-color:#7ae4cd;width:100%;height:22px;margin:3px 0}output,strong{color:#ffd184}
+p{color:#c1d6df;font-size:15px}svg{display:block;width:100%;height:auto}#shore{border-radius:12px;background:#0a333e}
+.score{display:grid;grid-template-columns:54px 1fr 66px;align-items:center;gap:8px;font-size:14px;margin:6px 0}.score b{text-align:right;font:14px monospace}
+.track{height:9px;background:linear-gradient(90deg,#244554 49.7%,#d7e4ed 49.7% 50.3%,#244554 50.3%);border-radius:6px;position:relative}.track i{position:absolute;height:100%;border-radius:5px}
+#decision{font-size:25px;color:#ffd184;font-weight:650}#compare{padding:12px;background:#0a1f29;border-left:3px solid #7ae4cd;border-radius:5px}
+.plot{overflow:auto}#network{min-width:700px}#cycle{min-width:680px}.legend{color:#b8d7dc;font-size:14px}#selected{color:#9ce9d9}footer{color:#acc4cc;font-size:14px}
+@media(max-width:800px){main{display:block}body{padding:12px}section{padding:14px}button{padding:9px}.controls{justify-content:flex-start}}
+</style>
+<header><div><b>WORLD FOUNDRY　/　BEHAVIOR LAB</b><h1>Risk a bite?</h1></div><button id="reset">Reset encounter</button></header>
+<main>
+<section><div class="row"><h2>01　Shoreline</h2><small>FROZEN DECISION</small></div>
+<svg id="shore" viewBox="0 0 660 270" role="img" aria-label="Crab between a rock shelter and food near a predator"></svg>
+<div class="controls"><button id="flip" aria-pressed="false">Mirror shore</button><button id="remove" aria-pressed="false">Hide predator</button><button id="near" aria-pressed="false">Food in reach</button></div>
+<p id="compare" aria-live="polite"></p></section>
+<section><div class="row"><h2>02　Action scores</h2><small>HAND-SET</small></div>
+<div><label for="energy">Energy <output id="value"></output></label><input id="energy" type="range" value="80" min="0" max="100" step="1"></div>
+<div class="controls"><button id="low">Hungry · 15%</button><button id="high">Fed · 80%</button></div>
+<div id="scores"></div><div><div id="decision"></div><p>Highest legal score wins. The middle tick is zero. A blocked bite cannot win.</p></div></section>
+</main>
+<section id="wiring"><div class="row"><h2>03　Inside one decision</h2><small>8 INPUTS　/　12 HIDDEN　/　4 OUTPUTS</small></div>
+<div class="plot"><svg id="network" viewBox="0 0 1040 445" role="img" aria-label="Neural network showing contributions through a selected hidden unit"></svg></div>
+<div class="row"><div class="controls"><button id="prev" aria-label="Previous hidden unit">←</button><b id="selected"></b><button id="next" aria-label="Next hidden unit">→</button></div><span class="legend">Mint adds · Coral subtracts · Width shows magnitude</span></div>
+<p id="terms"></p></section>
+<section id="loop"><div class="row"><h2>04　How to evolve the weights</h2><small>PROPOSED EXPERIMENT</small></div>
+<div class="plot"><svg id="cycle" viewBox="0 0 1040 285" role="img" aria-label="Evaluate the population, score and select elites, mutate and repeat. Select by validation and test once on untouched shores."></svg></div>
+<p>Keep scenario seeds separate from mutation seeds. Compare finalists against random, authored and fuzzy controllers on the same shores.</p></section>
+<footer>Illustrative controller · No training run. This inspector compares decisions at a fixed instant. No physics, movement or fitness is simulated.</footer>
+<script>
+const $=id=>document.getElementById(id)
+const mint='#78e6cb',coral='#ff9582',ink='#dcebf0',gold='#ffd184'
+const text=(x,y,s,c=ink,size=17,anchor='middle')=>`<text x="${x}" y="${y}" fill="${c}" font-size="${size}" text-anchor="${anchor}">${s}</text>`
+const dot=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`
+let flipped=false,hidden=false,near=false,unit=10
+const labels=['Food L','Food R','Threat L','Threat R','Shelter L','Shelter R','Energy','Reach']
+const names=['Left','Right','Wait','Feed']
+const W=Array.from({length:12},(_,j)=>Array.from({length:8},(_,i)=>j<8?+(j===i):j<10?+(i===j-8)-+(i===j-6):j===10?-2*+(i===6):+(i===2||i===3)))
+const B=[0,0,0,0,0,0,0,0,0,0,1,0]
+const V=[[1,-.3,-1,.2,.5,0,0,0,1.2,0,0,0],[-.3,1,.2,-1,0,.5,0,0,0,1.2,0,0],[0,0,0,0,0,0,.3,0,0,0,-.75,.8],[0,0,0,0,0,0,0,2,0,0,.3,0]]
+const sum=(a,x)=>a.reduce((s,v,i)=>s+v*x[i],0)
+function run(e){
+ const pair=v=>flipped?v.reverse():v
+ const x=[...pair([0,near?1:.67]),...pair([0,hidden?0:.5]),...pair([.5,0]),e/100,+near]
+ const h=W.map((a,i)=>Math.tanh(sum(a,x)+B[i]))
+ const q=V.map(a=>sum(a,h))
+ const best=q.indexOf(Math.max(...q.slice(0,near?4:3)))
+ return {x,h,q,best}
+}
+function shore(best){
+ const f=near?381:456
+ let s='<defs><linearGradient id="sea" x2="0" y2="1"><stop stop-color="#165566"/><stop offset="1" stop-color="#102833"/></linearGradient></defs><rect width="660" height="270" fill="url(#sea)"/>'
+ s+='<g transform="'+(flipped?'translate(660 0) scale(-1 1)':'')+'">'
+ for(let i=0;i<19;i++)s+='<path d="M0 '+i*16+' q 90 -20 170 0 t 170 0 t170 0 t170 0" fill="none" stroke="#83d9d4" opacity=".13"/>'
+ s+='<path fill="#63796e" d="M0 156Q150 193 258 170 T660 170 V270H0Z"/><path fill="#bda37b" d="M0 168Q150 205 258 182 T660 182 V270H0Z"/>'
+ for(let i=0;i<85;i++)s+=dot(i*193%660,198+i*31%70,1+i%3,'#927957')
+ s+='<path d="M47 177L72 111L114 85L173 97L212 143L220 179Z" fill="#506471"/><path d="M47 177L72 111L114 85L173 97L113 110Z" fill="#8fa0a1"/><path d="M91 181Q133 97 183 181Z" fill="#11232d"/>'
+ for(let d of [-1,1]){
+ s+='<g transform="translate(324 159) scale('+d+' 1)" stroke="#f58855" stroke-width="6" stroke-linecap="round" fill="none">'
+ for(let j=0;j<3;j++)s+='<path d="M14 '+j*6+' l'+(26-j*6)+' '+j*3+' l9 15"/>'
+ s+='<path d="M18 -2L36 -15L42 -31"/><path fill="#f58855" stroke="none" d="M32 -32Q19 -42 35 -55L39 -41L50 -55Q60 -30 32 -32"/></g>'
+ }
+ s+='<ellipse cx="324" cy="159" rx="32" ry="21" fill="#ff9758"/>'
+ for(let x of [311,337])s+=dot(x,141,8,'#ffd195')+dot(x+2,140,4,'#0c1c2c')
+ s+=dot(f,181,10,gold)+dot(f+11,186,6,'#f8bf55')
+ if(!hidden)s+='<path d="M502 116Q550 62 609 105L644 78L638 143L609 122Q552 157 502 116" fill="#90c2cd"/><path d="M551 91L578 68L584 97" fill="#62929f"/>'+dot(531,110,5,'#0d1d2b')
+ s+='</g>'
+ const pos=x=>flipped?660-x:x
+ s+=text(pos(130),55,'Shelter',ink,22)+text(pos(f),near?78:137,'Food',gold,21)+text(pos(573),50,hidden?'Clear':'Predator',ink,21)
+ s+=text(pos(324),243,['← Left','Right →','Wait','Feed'][best],'#102833',24)
+ $('shore').innerHTML=s
+}
+function render(){
+ let e=+$('energy').value
+ const {x,h,q,best}=run(e)
+ shore(best)
+ $('value').textContent=e+'%'
+ $('decision').textContent=['Scuttle left','Scuttle right','Wait','Feed'][best]
+ $('compare').textContent='Same shore, same weights. At 15% energy: '+names[run(15).best]+'. At 80%: '+names[run(80).best]+'.'
+ $('scores').innerHTML=q.map((v,i)=>`<div class="score" style="color:${i===best?gold:ink}">${names[i]}<div class="track"><i style="left:${50+Math.min(0,v)*25}%;width:${Math.abs(v)*25}%;background:${v<0?coral:mint}"></i></div><b>${i===3&&!near?'blocked':v.toFixed(3)}</b></div>`).join('')
+ const X=i=>38+i*53,H=i=>25+i*36,Y=i=>70+i*101
+ const edge=(a,b,c,d,v,focus)=>`<path d="M${a} ${b} C${a+125} ${b} ${c-125} ${d} ${c} ${d}" stroke="${focus&&v?(v>0?mint:coral):'#618391'}" opacity="${focus&&v?1:.16}" stroke-width="${focus?1+Math.abs(v)*4:1}" fill="none"/>`
+ let s=''
+ for(let focus of [false,true])h.forEach((v,j)=>{if((j===unit)!==focus)return
+ x.forEach((u,i)=>s+=edge(188,X(i),500,H(j),W[j][i]*u,focus))
+ q.forEach((_,k)=>s+=edge(500,H(j),804,Y(k),V[k][j]*v,focus))})
+ x.forEach((v,i)=>s+=text(6,X(i)+6,labels[i],ink,18,'start')+text(158,X(i)+6,v.toFixed(2),mint,17,'end')+dot(188,X(i),7+v*4,mint))
+ h.forEach((v,j)=>{if(j===unit)s+=dot(500,H(j),16,gold)
+ s+=dot(500,H(j),11,v<0?coral:mint)+text(500,H(j)+4,j+1,'#092329',12)})
+ q.forEach((v,i)=>s+=dot(804,Y(i),11,i===best?gold:ink)+text(834,Y(i)+6,names[i],i===best?gold:ink,19,'start')+text(1032,Y(i)+6,i===3&&!near?'blocked':v.toFixed(3),ink,18,'end'))
+ $('network').innerHTML=s
+ $('selected').textContent='Unit '+(unit+1)+' / 12'
+ $('terms').textContent='Weighted sum '+sum(W[unit],x).toFixed(3)+' + bias '+B[unit]+' → tanh → '+h[unit].toFixed(3)+' · '+names.map((n,i)=>n+' '+(h[unit]*V[i][unit]).toFixed(3)).join(' · ')
+ for(const [id,v] of [['flip',flipped],['remove',hidden],['near',near]])$(id).setAttribute('aria-pressed',v)
+}
+for(const [id,f] of Object.entries({flip:()=>flipped=!flipped,remove:()=>hidden=!hidden,near:()=>near=!near,prev:()=>unit=(unit+11)%12,next:()=>unit=(unit+1)%12,low:()=>$('energy').value=15,high:()=>$('energy').value=80,reset:()=>{flipped=hidden=near=false;unit=10;$('energy').value=80}}))$(id).onclick=()=>{f();render()}
+$('energy').oninput=render
+$('cycle').innerHTML='<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#7ae4cd"/></marker></defs>'+
+[[236,65,270,65],[496,65,530,65],[756,65,790,65],[905,112,905,166],[790,212,756,212],[530,212,496,212]].map(([a,b,c,d])=>`<path d="M${a} ${b}L${c} ${d}" stroke="${mint}" stroke-width="2" marker-end="url(#arrow)"/>`).join('')+
+'<path d="M124 166V112" stroke="#7ae4cd" stroke-width="2" marker-end="url(#arrow)"/>'+
+[['64 brains','One population'],['16 encounters','Same seeds for all'],['Score each','Survival + food'],['Keep four','Save checkpoint'],['Mutate 60 copies','Repeat to round 100'],['Test once','Untouched shores'],['Freeze winner','Use validation set'],['100 rounds?','← Yes     No ↓']].map(([a,b],i)=>{
+const x=12+i%4*260,y=i<4?20:167
+return `<rect x="${x}" y="${y}" width="223" height="90" rx="14" fill="#193c49" stroke="#39606d"/>`+text(x+111,y+38,a,i===5?gold:mint,20)+text(x+111,y+66,b,ink,16)}).join('')+'<path d="M900 257V276H124V260" fill="none" stroke="#7ae4cd" stroke-width="2" marker-end="url(#arrow)"/>'
+render()
+</script></html>
