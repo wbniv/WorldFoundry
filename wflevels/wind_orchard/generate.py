@@ -142,11 +142,12 @@ day = Mesh('day')
 day.disc_y(12,8,2.1,31,'sun',64)
 actor('Sunrise','platform',day,fields={'Visibility Mailbox':851})
 ridges = Mesh('ridges')
+# As wide as the glide sees at their depth: a strip that stops short ends in a straight edge against the sky.
 for k,key in enumerate(('haze','distant','ridge')):
     y = 29-3*k
     def skyline(x):
         return 5.5-1.5*k + 1.65*math.sin(.22*x+2*k) + .85*math.sin(.38*x+k)
-    for x in range(-48,48):
+    for x in range(-92,92):
         ridges.face([(x,y,-12),(x+1,y,-12),(x+1,y,skyline(x+1)),(x,y,skyline(x))],key)
 actor('Foothills','platform',ridges)
 

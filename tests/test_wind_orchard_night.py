@@ -92,14 +92,14 @@ def cross(a, b):
     return a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]
 
 
-def test_the_night_sky_covers_the_view_over_the_whole_glide(level, director):
+def missed(level, director, name: str, depth, low: float, high: float) -> list:
+    """The rays of the glide's whole view that reach the depth of `name` between these heights, past the ground, but beside it."""
     vfov = float(re.search(r"kVerticalFovDegrees\s*=\s*([\d.]+)f",
                            (ROOT / "wfsource/source/gfx/authored_view.hp").read_text()).group(1))
     half = math.tan(math.radians(vfov) / 2)
     target = numbers(level["LookAt"][1], "VEC3", "Position")
-    sky = numbers(level["Moonlight"][1], "BOX3", "Global Bounding Box")  # min x y z, max x y z
+    box = numbers(level[name][1], "BOX3", "Global Bounding Box")  # min x y z, max x y z
     ground = numbers(level["Hills"][1], "BOX3", "Global Bounding Box")
-    sky_y = sky[4]  # the backdrop quad is the farthest part; the stars and the moon stand in front of it
     path = camera_path(level, director)
     assert len({p for _, p in path}) > 30, "the camera glides"
 
@@ -112,17 +112,29 @@ def test_the_night_sky_covers_the_view_over_the_whole_glide(level, director):
             for j in range(-20, 21):
                 sx, sy = i / 20, j / 20
                 ray = tuple(forward[k] + right[k] * sx * half * ASPECT + up[k] * sy * half for k in range(3))
-                if ray[2] < 0:  # down to the ground's lowest height, still over the field: the hills hide the sky
+                if ray[2] < 0:  # down to the ground's lowest height, still over the field: the hills hide what is behind
                     s = (ground[2] - camera[2]) / ray[2]
                     x, y = camera[0] + s * ray[0], camera[1] + s * ray[1]
                     if ground[0] <= x <= ground[3] and ground[1] <= y <= ground[4]:
                         continue
-                s = (sky_y - camera[1]) / ray[1]
+                s = (box[depth] - camera[1]) / ray[1]
                 x, z = camera[0] + s * ray[0], camera[2] + s * ray[2]
-                if not (sky[0] <= x <= sky[3] and sky[2] <= z <= sky[5]):
+                if low <= z <= high and not (box[0] <= x <= box[3] and box[2] <= z <= box[5]):
                     holes.append((abs(x), second, sx, sy, round(x, 1), round(z, 1)))
-    assert not holes, (f"{len(holes)} rays miss the night sky (x {sky[0]:.0f}..{sky[3]:.0f}); the farthest at "
-                       f"(|x|, second, screen x, screen y, x, z) = {max(holes)}")
+    return holes
+
+
+def test_the_night_sky_covers_the_view_over_the_whole_glide(level, director):
+    # The backdrop quad is the farthest part (4: the box's largest y); the stars and the moon stand in front of it.
+    holes = missed(level, director, "Moonlight", 4, -math.inf, math.inf)
+    assert not holes, f"{len(holes)} rays miss the night sky; the farthest at (|x|, second, screen x, screen y, x, z) = {max(holes)}"
+
+
+def test_the_ridges_run_out_of_view_on_both_sides(level, director):
+    # The haze stands farthest back, so it needs the most width; its skyline lies between 3 and 8.
+    box = numbers(level["Foothills"][1], "BOX3", "Global Bounding Box")
+    holes = missed(level, director, "Foothills", 4, box[2], box[5])
+    assert not holes, f"{len(holes)} rays pass a ridge's end; the farthest at (|x|, second, screen x, screen y, x, z) = {max(holes)}"
 
 
 def lights(level, director, hour: int, choice: int = tod.LOCAL) -> dict:

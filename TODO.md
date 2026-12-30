@@ -3,7 +3,6 @@
 ## Open
 
 - [wip T4] **Runtime lighting study on the Triple-axis Tourbillon** — highlights, relief and reflections worked out as the rings turn, to replace the painted-in light of the shipped Codex textures. Phases 0 and 1 done 2026-12-25 (unlit textures and relief; 42 fps on cast1, 30 in the close-up); Phase 2 (highlights) done and merged 2026-12-25: 13 live settings, a shader per group of parts, 30 fps on cast1 with Blinn-Phong, GGX and Brushed (Cel and Watercolor miss it), the shipped look unchanged; Phase 3 (control of the lighting, and a settings form with depth and opacity) approved 2026-12-26: first half (six lamp scenes, arrow-key steering, see-through form) merged 2026-12-26, 30 fps on cast1; the pack for Will to try is on cast1 since 2026-12-26 19:21 (J‑4fa1ef7f952d); Baseline with its form open passed, the lamps were measured and the full pack `466f4a05` is back on cast1, 2026-12-30; Phase 4 (relief, off by default) done 2026-12-30, 30 fps on cast1, too slow together with ring shadows; Phase 5 (reflections, off by default) done 2026-12-30, 30 fps on cast1 with relief; Will picked the mix (painted pictures, live brushed highlights and reflections) 2026-12-30; next: Phase 7, the metal settings open to any level, then Phase 6, the mix as the clock's default and a new Clocks pack. Also covers Ceramic glaze and normal mapping under Later shader comparisons. See [plan](docs/plans/2026-12-25-tourbillon-runtime-lighting.md). <!-- agent:afc0e3dd8f5d731cf -->
-- [T1] **Wind Orchard: the hill ridges stop in a straight edge in view.** The three strips in `wflevels/wind_orchard/generate.py` end at x = ±48 and show at about seconds 5 to 28 (left) and 32 to 56 (right) of every minute, by day and night. Widen them as the night sky was (±104).
 
 - [ ] **Upgrade articulated performers with [POSE](docs/howto/pose-rigging.md).** See the [illustrated candidate catalog](docs/investigations/2026-12-21-pose-candidates.html). Verify bind axes, isolated joint pulses and contacts before converting each group.
   - [ ] **First · Shackleton Shift** — Two EVA walkers. Replace six independently placed parts with two posed suits. Test the knee plane, planted boots and turns first.
@@ -381,6 +380,7 @@
 
 ## Done
 
+- ✅ 2026-12-31 — [wind-orchard] The far hills run off both sides of the view over the whole glide, with a test.
 - ✅ 2026-12-31 — [wind-orchard] Night sky widened to fill the gliding 16:9 view; night by the clock now darkens the field too.
 - ✅ 2026-12-30 — [wind-orchard] Rebuilt the level and phone settings asset on current IDs (Camera motion 132); renders unchanged.
 - ✅ 2026-12-30 — [engine-lighting] One lamp's ring shadows hold 30 fps on cast1 at 900 rows; the strip stays off. See [plan](docs/plans/2026-12-25-engine-lighting.md).
