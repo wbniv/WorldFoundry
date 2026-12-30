@@ -2,6 +2,8 @@
 
 [Open the landscape A3 field guide](japanese-maple-a3.pdf). Print at actual size and check the width between the dimension marks with a ruler. Run `python3 generate.py` with ReportLab and the Debian Lato font package to rebuild the poster. The script draws the leaves and diagrams and embeds the transparent tree illustration from `autumn-maple.png`. The tree growth steps below are a proposal for a 3D generator.
 
+See [how a Japanese maple leaf grows](../../investigations/2026-12-31-japanese-maple-growth.md) for the evidence, animation targets and folding model behind the seven stages. The main anatomy drawing prints at actual size. The growth sequence uses a smaller common scale with a magnified view of the emerging leaf.
+
 ## Start with the silhouette
 
 For a still tree, I would use [Runions’ space colonization algorithm](https://algorithmicbotany.org/papers/runionsa.th2008.html). An artist can change the outline by moving target points. For a tree that grows over several seasons, [Palubicki and colleagues’ self-organizing model](https://algorithmicbotany.org/papers/selforg.sig2009.html) adds competition for light and redistribution of growth among shoots. This makes sense when the tree must react to pruning or shade.

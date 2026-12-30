@@ -44,7 +44,7 @@ def dot(x,y,r,c):
     pdf.circle(x,H-y,r,fill=1,stroke=0)
 
 
-def leaf(x,y,width,fill,vein,n=7,angle=0,stalk=0):
+def leaf(x,y,width,fill,vein,n=7,angle=0,stalk=0,opening=1,stem=red):
     # Fan of major veins. Join each pair of tips through a deep sinus.
     angles = [-100,-68,-34,0,34,68,100] if n==7 else [-79,-40,0,40,79]
     lengths = [.52,.86,.98,1.08,.98,.86,.52] if n==7 else [.77,.99,1.08,.99,.77]
@@ -53,6 +53,8 @@ def leaf(x,y,width,fill,vein,n=7,angle=0,stalk=0):
     tips = [polar(a,r) for a,r in zip(angles,lengths)]
     scale = width/(2*max(t[0] for t in tips))
     def pos(p):
+        # Project the folded blade into the page while keeping the stalk fixed.
+        p = (p[0]*opening, p[1]-abs(p[0])*(1-opening))
         a = radians(angle)
         return (x+scale*(p[0]*cos(a)-p[1]*sin(a)),
                 y+scale*(p[0]*sin(a)+p[1]*cos(a)))
@@ -78,7 +80,7 @@ def leaf(x,y,width,fill,vein,n=7,angle=0,stalk=0):
                     veins.append((mix(base,tip,.06+.83*t),point,.45))
             edge.append(tip)
             outline.extend(edge if side==-1 else edge[::-1])
-    line((x,y),pos((0,stalk/scale)),red,max(1,width*.013))
+    line((x,y),pos((0,stalk/scale)),stem,max(1,width*.013))
     path = pdf.beginPath()
     path.moveTo(x,H-y)
     for p in outline:
@@ -156,21 +158,61 @@ for i,(name,caption,colours) in enumerate(seasons):
         box(x-36,y+48,72,21,c,4)
         label(x,y+85,c,13,'Bold',ink,'center')
 
-label(22,592,'GENERATING A TREE',23,'Black',cream)
-label(W-22,592,'Rules for a digital model',17,'Regular',lime,'right')
-steps = [
-    ('Shape the crown',['Scatter targets in a broad dome. Grow','towards nearby targets and remove','those reached. [3]']),
-    ('Choose shoots',['Give well-lit buds more growth. Let','shaded shoots slow down or die back','over time. [4]']),
-    ('Build the blade',['Fan veins from the stalk. Cut deeply','between tips, then add small teeth','along each edge.']),
-    ('Place opposite pairs',['Attach two leaf stalks at each node','on a young twig. Rotate each pair','together to vary its orientation. [2]'])]
-for j,(title,lines) in enumerate(steps):
-    x = 22+290*j
-    label(x,699,title,18,'Bold',lime)
-    for k,s in enumerate(lines):
-        label(x,722+18*k,s,14.5,'Regular',cream)
+label(22,587,'ONE LEAF THROUGH THE YEAR',18,'Black',cream)
+label(W-22,587,'Model targets • flat blade width',15,'Bold',lime,'right')
+# Flat blade width and petiole length in mm, then projected opening and pose.
+stages = [
+    ('Winter bud',0,0,0,0,'#AF3640','Outline already formed [5]'),
+    ('Emerging',7,3,.45,0,'#DCEB88','Lobes held together'),
+    ('Unfurling',21,12,.63,0,'#AAC854','Tips spread apart'),
+    ('Expanding',42,24,.84,0,'#8DB953','Stalk lengthens'),
+    ('Mature',70,35,1,0,'#79AD58','Blade fully open'),
+    ('Autumn',70,35,1,0,'#F47C31','Pigments change'),
+    ('Falling',70,35,.83,58,'#F4B533','Stalk detaches')]
+for j,(name,width,petiole,opening,angle,fill,caption) in enumerate(stages):
+    x = 91+168*j
+    if j<6:
+        line((x-29,678),(x+29,678),'#DFAF74',3)
+    if j==0:
+        line((x,677),(x,667),fill,8)
+        line((x,668),(x,662),'#EE9A72',3)
+    else:
+        leaf(x,678-petiole if j<6 else 634,width,fill,cream,
+             angle=angle,stalk=petiole,opening=opening,stem='#EFA572')
+    if j==1:
+        # Retain the common-scale silhouette below a magnified view.
+        leaf(x,636,6*width,fill,cream,stalk=6*petiole,opening=opening,stem='#EFA572')
+        label(x+19,628,'6×',12,'Bold',lime)
+        line((x,658),(x,665),lime,.6)
+    if j<6:
+        for dy in (-4,4):
+            line((x+78,642+dy),(x+84,642),lime,1.5)
+        line((x+65,642),(x+84,642),lime,1.5)
+    title = f'{name}  ·  {width} mm' if width else name
+    label(x,700,title,15,'Bold',cream,'center')
+    label(x,718,caption,12.5,'Regular',lime,'center')
 
-pdf.saveState()
-pdf.translate(-320,-106)
+line((22,731),(W-22,731),lime,.6)
+steps = [
+    ('Shape the crown',['Grow towards nearby targets.','Remove those reached. [3]']),
+    ('Choose shoots',['Favour well-lit buds and slow','shaded shoots. [4]']),
+    ('Build the blade',['Keep the same lobes as the','blade opens and grows.']),
+    ('Place opposite pairs',['Attach two leaves at each','node on the young twig. [2]'])]
+for j,(title,lines) in enumerate(steps):
+    x = 100+290*j
+    label(x,754,title,16,'Bold',lime)
+    for k,s in enumerate(lines):
+        label(x,773+16*k,s,13.5,'Regular',cream)
+
+# Place each diagram in a common strip beside its description.
+def icon_frame(x,cx,cy):
+    pdf.saveState()
+    pdf.translate(x,H-766)
+    pdf.scale(.7,.7)
+    pdf.translate(-cx,cy-H)
+
+
+icon_frame(57,475,540)
 rng = Random(4)
 for _ in range(82):
     x,y = rng.uniform(-51,51),rng.uniform(-22,22)
@@ -180,28 +222,32 @@ for a,b in [((475,573),(474,542)),((474,542),(447,532)),((474,542),(495,526)),
             ((447,532),(440,518)),((447,532),(431,536)),((495,526),(511,531))]:
     line(a,b,cream,2)
 pdf.restoreState()
-pdf.saveState()
-pdf.translate(-35,-15)
+icon_frame(347,475,630)
 dot(508,604,9,'#F4B533')
 for a,b in [((465,661),(466,634)),((466,634),(487,604)),((466,634),(441,620)),
             ((476,620),(470,604))]:
     line(a,b,cream,3)
     dot(*b,4,lime)
 pdf.restoreState()
+icon_frame(637,727,640)
 leaf(727,660,78,'#DF6324',cream,stalk=17)
+pdf.restoreState()
+icon_frame(927,1024,643)
 line((1024,674),(1024,611),'#DFAF74',4)
 for y in [624,661]:
     for sign in [-1,1]:
         leaf(1024+sign*27,y,32,'#9FCA73',cream,5,sign*90,27)
     dot(1024,y,3,cream)
-line((22,776),(W-22,776),lime,.6)
+pdf.restoreState()
+line((22,803),(W-22,803),lime,.6)
 sources = [
     ('[1] HortFlora • Acer palmatum','https://hortflora.rbg.vic.gov.au/taxon/ad9c508e-5340-11e7-b82b-005056b0018f'),
-    ('[2] Oregon State • Landscape Plants','https://landscapeplants.oregonstate.edu/plants/acer-palmatum'),
-    ('[3] Runions (2008) • Space colonization','https://algorithmicbotany.org/papers/runionsa.th2008.html'),
-    ('[4] Palubicki et al. (2009) • Self-organizing tree models','https://algorithmicbotany.org/papers/selforg.sig2009.html')]
+    ('[2] Oregon State • Leaf form','https://landscapeplants.oregonstate.edu/plants/acer-palmatum'),
+    ('[3] Runions • Space colonization','https://algorithmicbotany.org/papers/runionsa.th2008.html'),
+    ('[4] Palubicki et al. • Tree models','https://algorithmicbotany.org/papers/selforg.sig2009.html'),
+    ('[5] Critchfield • Maple buds, p. 264','https://research.fs.usda.gov/download/treesearch/32750.pdf#page=26')]
 for i,(title,url) in enumerate(sources):
-    x,y = 22+580*(i%2),799+20*(i//2)
-    label(x,y,title,13,'Regular',cream)
-    pdf.linkURL(url,(x,H-y-3,x+333,H-y+12))
+    x,y = 22+230*i,827
+    label(x,y,title,12,'Regular',cream)
+    pdf.linkURL(url,(x,H-y-3,x+225,H-y+12))
 pdf.save()
