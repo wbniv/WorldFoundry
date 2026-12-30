@@ -4,9 +4,29 @@
 
 [Leaf development study](../investigations/2026-12-31-japanese-maple-growth.md) · [Illustrated A3 guide](../reference/japanese-maple-poster/japanese-maple-a3.pdf) · [Planted Tank](2026-10-03-aquatic-plant-clumps-and-poster.md)
 
+## Desktop review
+
+![The running level in autumn at 120 simulated seconds](2026-12-31-japanese-maple/autumn.png)
+
+*Engine capture, seed 42. The player stands 1.8 metres tall. The upright ruler is four metres high, and the floor scale runs four metres each way from the centre. The numbers in the mockup below are annotations.*
+
+The [standalone level](../../wflevels/japanese_maple/README.md) uses one branch structure. Seed changes the viewing side of the tree and the phase of its sway. Switch **Leaf sprays** off to see the individually modelled leaves. Winter hides both kinds. The season is a manual preview, independent of the growth clock.
+
+| Entry | 30 seconds |
+|---|---|
+| ![Stem at the origin](2026-12-31-japanese-maple/entry.png) | ![Young forked tree](2026-12-31-japanese-maple/30.png) |
+| **60 seconds** | **120 seconds** |
+| ![Broadening crown](2026-12-31-japanese-maple/60.png) | ![Summer canopy](2026-12-31-japanese-maple/120.png) |
+| **Individual leaves only** | **Winter** |
+| ![Leaf pairs and exposed twigs](2026-12-31-japanese-maple/individual.png) | ![Bare winter branches](2026-12-31-japanese-maple/winter.png) |
+
+The [desktop check](../../wflevels/japanese_maple/check.py) paused the clock and set the intermediate ages in the same running build. It checked changes to the speed, seed, foliage, visibility and camera through the property system. It also held and released forward input and reset the player. These captures show geometry and controls. The FPS readings on this virtual display are unsuitable for device performance comparisons.
+
+## Design reference
+
 ![Framing mockup with a mature tree, Baseline player and two rulers](2026-12-31-japanese-maple/view.png)
 
-*Framing mockup with the poster illustration at full growth. The measurement labels explain the view. The level will draw the tree from geometry.*
+*Framing mockup with the poster illustration at full growth. The measurement labels explain the view. The level draws the tree from geometry.*
 
 ## The first view
 
@@ -17,7 +37,7 @@ A bare grid reaches across the floor. At its origin a slender stem already carri
 | Time at normal speed | What to look for |
 |---|---|
 | Entry | The first shoot meets the grid at the origin. |
-| 10 seconds | A curved leader extends and the first fork separates. |
+| 10 seconds | The leader extends and the first short shoots emerge. |
 | 30 seconds | Lateral shoots spread away from the trunk. Leaf pairs open at different times. |
 | 60 seconds | The crown has distinct layers. You can still see through it. |
 | 120 seconds | A mature tree holds its shape. A light breeze moves the tips. |
@@ -26,7 +46,7 @@ These are playback targets for the first build. One grid unit represents a metre
 
 ## What to borrow
 
-Use [Baseline’s grid](../../wflevels/baseline/README.md) and [coordinate system](../../wflevels/baseline/docs/coordinates-and-scale.md) in a new standalone level called `japanese_maple`. Keep the floor at Z = 0, one unit between minor lines and ten between major lines. Leave Baseline and its diagnostics intact. Keep the player, walk controls and floor ruler. Add a vertical scale with matching ticks, clear of the crown. Omit loose coordinate labels, test models and obstacle fixtures. Do not add soil, pots, sky art or scenery.
+Use [Baseline’s grid](../../wflevels/baseline/README.md) and [coordinate system](../../wflevels/baseline/docs/coordinates-and-scale.md) in a new standalone level called `japanese_maple`. Keep the floor at Z = 0, one unit between minor lines and ten between major lines. Leave Baseline and its diagnostics intact. Keep the player and walk controls. Centre the floor ruler on the tree. Add a vertical scale with matching ticks, clear of the crown. Omit loose coordinate labels, test models and obstacle fixtures. Do not add soil, pots, sky art or scenery.
 
 Use [Planted Tank’s controls](../../wfsource/source/oas/plantedtanksettings.oas) for growth and replay. Its native generator knows aquatic shoots and water types. The maple can use the existing Blender exporter, shape keys, [mesh deformation](../level-building.md) and a zForth director. The only new native type is an ordinary level settings holder.
 
@@ -40,9 +60,9 @@ Use [Planted Tank’s controls](../../wfsource/source/oas/plantedtanksettings.oa
 |---|---|---|
 | Growth speed | 1× | Paused, ¼×, ½×, 1×, 2×, 4× and 8×. Changing rate preserves age. |
 | Initial age | 0 seconds | Set the starting point through 120 seconds for repeatable checks. |
-| Seed | Fixed for the first review | Replay a variation. A new seed restarts growth. Show which traits change. |
+| Seed | Fixed for the first review | Replay a variation. A new seed restarts growth at the selected age and changes orientation and wind phase. |
 | Random seed on entry | Off for review | Opt into a different variation on entry like Planted Tank. |
-| Grid, player, rulers, wood, leaves | On | Switch each layer independently without disturbing the clock. |
+| Grid, player, rulers, wood, leaves, leaf sprays | On | Switch each layer independently without disturbing the clock. |
 | Sway | On | Keep the base anchored. Pause freezes motion too. |
 | Leaf colour | Summer | Preview spring, summer and autumn on the same tree. Winter exposes the woody silhouette. |
 | Camera | Full tree | Switch to player follow for walking and an orbit for comparisons. |
@@ -63,10 +83,10 @@ Use the standard settings form. Hold Space on desktop. Let the director read the
 
 ## Delivery checks
 
-- [ ] Register the maple settings holder at the end of the object registry. Verify the generated schema, defaults and header tests.
-- [ ] Generate the standalone Blender scene, pack the level locally and run it in the desktop engine. Check the empty grid by hiding wood, foliage, player and rulers. Check both rulers against the grid. Walk, release, turn and reset the player.
-- [ ] Compare entry, early, middle and mature views with the same seed. Verify a stable base, continuous forks, visible leaf expansion and a clear frame around the crown.
-- [ ] Exercise pause, resume, seed changes, first and last ages, live layer toggles, seasonal preview and camera changes. Save desktop evidence with the settings used.
+- [x] Register the maple settings holder at the end of the object registry. Verify the generated schema, defaults and header tests.
+- [x] Generate the standalone Blender scene, pack the level locally and run it in the desktop engine. Check the empty grid by hiding wood, foliage, player and rulers. Check both rulers against the grid. Walk, release, turn and reset the player.
+- [x] Compare entry, early, middle and mature views with the same seed. Verify a stable base, continuous forks, visible leaf expansion and a clear frame around the crown.
+- [x] Exercise pause, resume, seed changes, first and last ages, live layer toggles, seasonal preview and camera changes. Save desktop evidence with the settings used.
 - [ ] Before making performance claims, show FPS over the same moving orbit. Record seed, settings and windows. Compare full runs and the slowest repeatable stretch with each feature switched independently.
 
 ### If the first build falls short
