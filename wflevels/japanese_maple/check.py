@@ -6,6 +6,8 @@ import subprocess
 import sys
 import time
 
+import tour
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0,str(ROOT/'tests'))
@@ -40,7 +42,27 @@ def check(client):
         client.watch(D,m)
     for m in [3009,3010,3011,3014]:
         client.watch(P,m)
+
+    def camera():
+        return tuple(value(m,ids[name]) for name in ('TreeView','TreeTarget')
+                     for m in (3009,3010,3011))
+
+    def check_pose(age):
+        pos,focus = tour.pose(age)
+        wait(lambda:all(a is not None and abs(a-b)<.025 for a,b in zip(camera(),pos+focus)),
+             f'camera at {age}')
+
+        # The engine limits camera travel per frame after large seeks.
+        wait(lambda:all(value(m,ids['Camera']) is not None and
+                        abs(value(m,ids['Camera'])-v)<.025
+                        for m,v in zip((3009,3010,3011),pos)), f'settled at {age}')
+
+    for name in ('TreeView','TreeTarget','Camera'):
+        for m in (3009,3010,3011):
+            client.watch(ids[name],m)
     wait(lambda:value(120)==1,'director started')
+    assert value(129)==2, 'default foliage must be autumn'
+    wait(lambda:(value(3011,ids['Camera']) or 9)<.62,'close-up')
     shot('entry')
     wait(lambda:(value(121) or 0)>.3,'time advances')
     assert value(130)==0, 'morph error'
@@ -64,16 +86,26 @@ def check(client):
     paused = (value(121),value(122))
     time.sleep(.4)
     assert paused == (value(121),value(122))
-    for age in [10,30,60,120]:
+    for age in [10,18,30,43,52,60,65,78,90,105,120]:
         set_field('Initial age',age)
         wait(lambda:value(121)==age,'seek')
+        check_pose(age)
         shot(str(age))
+        if age==52:
+            pose = camera()
+            set_field('Camera view',3)
+            check_pose(120)
+            assert value(121)==age
+            shot('full')
+            set_field('Camera view',0)
+            check_pose(age)
+            assert camera()==pose
     set_field('Leaf sprays',0)
     assert value(105)==0 and value(104)==1
     shot('individual')
     set_field('Leaf sprays',1)
     assert value(105)==1
-    for season in [1,2,3]:
+    for season in [0,1,2,3]:
         set_field('Leaf colour',season)
         wait(lambda:value(129)==season,'season')
         shot(['summer','spring','autumn','winter'][season])
@@ -95,6 +127,7 @@ def check(client):
     assert value(121)==120
     shot('orbit')
     set_field('Camera view',1)
+    wait(lambda:abs(value(3009,ids['Camera'])-value(3009,ids['TreeView']))>.4,'following player')
     shot('follow')
     def hold(key,seconds):
         client.inject_input('joystick1_raw',key,-1)
@@ -113,6 +146,10 @@ def check(client):
     set_field('Seed',43)
     assert value(127)!=angle
     set_field('Initial age',10)
+    rotated_view = camera()
+    set_field('Seed',42)
+    check_pose(10)
+    assert camera() != rotated_view
     set_field('Growth speed',6)
     wait(lambda:value(121)>13,'resume')
     assert value(130)==0

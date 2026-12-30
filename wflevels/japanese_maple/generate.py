@@ -15,6 +15,7 @@ sys.path[:0] = [str(HERE), str(HERE.parent)]
 from baseline import generate as base
 import tree
 import director
+import tour
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 base.wf_blender.register()
@@ -25,8 +26,7 @@ scene.render.fps = 30
 scene.frame_end = 3601
 actor = base.actor
 spawn = (-3.5,0,.92)
-eye = (0,-5.85,2.55)
-target = (0,0,1.89)
+eye,target = tour.pose(0)
 # Append only the reviewed Baseline actors we need. Keep the source untouched.
 names = ['Level','Room','Director','Player','Camera','CameraOrigin','TargetFollow',
          'Follow','Directional','Ambient','Background','Floor']
@@ -48,7 +48,7 @@ actor('TreeTarget','target',pos=target)
 actor('TreeView','camshot',pos=eye,fields={
     'Follow':'TreeTarget','Target':'TreeTarget','Track Object':'TreeTarget','Rotation':'Fixed',
     'Position X':'Absolute','Position Y':'Absolute','Position Z':'Absolute',
-    'Hither':.08,'Yon':350.,'FOV':60.,'Pan Time In Seconds':0.})
+    'Hither':1.,'Yon':1000.,'FOV':60.,'Pan Time In Seconds':0.})
 actor('MapleSettings','maplesettings',fields={'Editor Label':'Japanese maple'})
 
 ruler = base.Geometry('rulers')
@@ -103,22 +103,23 @@ def make_group(name,g):
     wind.slider_min = -1
     for v,p in zip(wind.data,g.wind()):
         v.co = p
-    # Preview the same summer tint in Blender. Export keeps the vertex shade
+    # Preview the same autumn tint in Blender. Export keeps the vertex shade
     # independent of the runtime tint applied by the director.
-    if g.uv:
-        nodes,links = material.node_tree.nodes,material.node_tree.links
-        tex = next(n for n in nodes if n.type=='TEX_IMAGE')
-        links.new(tex.outputs['Alpha'],nodes.get('Principled BSDF').inputs['Alpha'])
-        tex.image.pack()
-    elif material.node_tree.nodes.get('shade') is None:
-        nodes,links = material.node_tree.nodes,material.node_tree.links
+    nodes,links = material.node_tree.nodes,material.node_tree.links
+    if nodes.get('shade') is None:
         attr = nodes.new('ShaderNodeVertexColor')
         attr.name = attr.layer_name = 'shade'
+        colour = attr.outputs['Color']
+        if g.uv:
+            tex = next(n for n in nodes if n.type=='TEX_IMAGE')
+            links.new(tex.outputs['Alpha'],nodes.get('Principled BSDF').inputs['Alpha'])
+            tex.image.pack()
+            colour = tex.outputs['Color']
         mul = nodes.new('ShaderNodeMixRGB')
         mul.blend_type = 'MULTIPLY'
         mul.inputs[0].default_value = 1
-        mul.inputs[2].default_value = (.12,.53,.075,1) if leaves else (1,1,1,1)
-        links.new(attr.outputs['Color'],mul.inputs[1])
+        mul.inputs[2].default_value = (1,.064,.010,1) if leaves else (1,1,1,1)
+        links.new(colour,mul.inputs[1])
         links.new(mul.outputs[0],nodes.get('Principled BSDF').inputs['Base Color'])
 
 groups = tree.generate()
@@ -126,13 +127,22 @@ for name,g in groups.items():
     make_group(name,g)
 scene.frame_set(scene.frame_end)
 cam = bpy.data.cameras.new('Review')
-cam.angle_y = radians(60)
+cam.clip_start = 1.
 cam.sensor_fit = 'VERTICAL'
 cam.angle = radians(60)
 view = bpy.data.objects.new('Review',cam)
 base.collection('AUTHORING_ONLY').objects.link(view)
-view.location = eye
-view.rotation_euler = (Vector(target)-Vector(eye)).to_track_quat('-Z','Y').to_euler()
+view.rotation_mode = 'QUATERNION'
+previous = None
+for frame in range(1,scene.frame_end+1,15):
+    pos,focus = tour.pose((frame-1)/scene.render.fps)
+    view.location = pos
+    rotation = (Vector(focus)-Vector(pos)).to_track_quat('-Z','Y')
+    if previous is not None:
+        rotation.make_compatible(previous)
+    view.rotation_quaternion = previous = rotation
+    view.keyframe_insert('location',frame=frame)
+    view.keyframe_insert('rotation_quaternion',frame=frame)
 scene.camera = view
 bpy.context.view_layer.update()
 objects = [o for o in scene.objects if o.get('wf_schema_path')]
@@ -140,9 +150,14 @@ ids = {o.name:i+1 for i,o in enumerate(objects)}
 catalog = json.loads(subprocess.check_output([ROOT/'wftools/wf_attr_edit/target/release/catalog',
                                               OAS/'maplesettings.oad']))
 fields = {f['key']:f['index'] for f in catalog['fields']}
-by_name['Director']['wf_Script'] = director.script(ids,fields,groups,eye,spawn)
+by_name['Director']['wf_Script'] = director.script(ids,fields,groups,spawn)
 (HERE/'actor-map.json').write_text(json.dumps({'indices':ids},indent=2)+'\n')
 bpy.ops.wm.save_as_mainfile(filepath=str(HERE/'japanese_maple.blend'))
+# The exporter discovers the image via the direct Base Color link. Leave
+# the preview tint in the saved scene and supply the untinted source here.
+spray = base.MATERIALS['Spray'].node_tree
+tex = next(n for n in spray.nodes if n.type=='TEX_IMAGE')
+spray.links.new(tex.outputs['Color'],spray.nodes.get('Principled BSDF').inputs['Base Color'])
 ok,message = base.export_scene_to_lev(bpy.context,str(HERE/'japanese_maple.lev'))
 if not ok:
     raise RuntimeError(message)
