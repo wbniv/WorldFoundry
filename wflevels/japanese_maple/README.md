@@ -1,6 +1,6 @@
 # Japanese maple
 
-A standalone measuring scene. [Illustrated plan and captures](../../docs/plans/2026-12-31-japanese-maple.md) · [Leaf development](../../docs/investigations/2026-12-31-japanese-maple-growth.md)
+A standalone measuring scene. [Illustrated plan and captures](../../docs/plans/2026-12-31-japanese-maple.md) · [Trunk comparison and proposed settings](../../docs/plans/2026-12-31-japanese-maple-trunk.md) · [Leaf development](../../docs/investigations/2026-12-31-japanese-maple-growth.md)
 
 The level starts with autumn foliage, seed 42 and a 120-second growth tour. The Baseline player is 1.8 units tall. Long ticks mark metres, intermediate ticks half metres and the smallest ticks tenths. The horizontal ruler spans eight metres. The upright is four metres tall. The grid has one-metre divisions and a heavier line every ten metres.
 
