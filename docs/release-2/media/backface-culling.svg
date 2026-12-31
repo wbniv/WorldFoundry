@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" width="780" height="400" role="img">
+  <title>The camera sees the front face. The other face points away.</title>
+  <defs>
+    <linearGradient id="sky" x2=".85" y2="1"><stop stop-color="#173f50"/><stop offset="1" stop-color="#101e31"/></linearGradient>
+    <pattern id="graph" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#8edcff" opacity=".14"/></pattern>
+  </defs>
+  <rect width="780" height="400" fill="url(#sky)"/>
+  <rect width="780" height="400" fill="url(#graph)"/>
+  <g stroke-linejoin="round" stroke-linecap="round" font-family="Space Grotesk,DejaVu Sans,sans-serif" font-weight="bold">
+  <path d="M104 202L365 76M104 202L474 328" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="9 10"/>
+  <rect x="50" y="167" width="66" height="66" rx="10" fill="#ffd598" stroke="none" stroke-width="2"/>
+  <path d="M116 187L149 167V233L116 213Z" stroke="#ffd598" stroke-width="3" fill="#ffd598" stroke-dasharray="none"/>
+  <text x="100" y="280" font-size="23" text-anchor="middle" fill="#ffd598">Camera</text>
+  <path d="M330 64L294 282L486 331Z" stroke="#83edc4" stroke-width="4" fill="#22625e" stroke-dasharray="none"/>
+  <path d="M330 64L486 331L681 186Z" stroke="#ff765c" stroke-width="4" fill="none" stroke-dasharray="12 9"/>
+  <path d="M370 226L203 169" stroke="#83edc4" stroke-width="6" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(203 169) scale(1) rotate(-161.1543357783129)" opacity="1">
+  <path d="M0 0L-17 -8L-14 0L-17 8Z" stroke="#83edc4" stroke-width="2" fill="#83edc4" stroke-dasharray="none"/>
+  </g>
+  <circle cx="370" cy="226" r="6" fill="#f2ede6" stroke="none" stroke-width="3"/>
+  <path d="M499 194L634 111" stroke="#ff765c" stroke-width="6" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(634 111) scale(1) rotate(-31.5838165181591)" opacity="1">
+  <path d="M0 0L-17 -8L-14 0L-17 8Z" stroke="#ff765c" stroke-width="2" fill="#ff765c" stroke-dasharray="none"/>
+  </g>
+  <circle cx="499" cy="194" r="6" fill="#f2ede6" stroke="none" stroke-width="3"/>
+  <text x="346" y="346" font-size="27" text-anchor="middle" fill="#83edc4">Front</text>
+  <text x="590" y="70" font-size="27" text-anchor="middle" fill="#ff765c">Back</text>
+  </g>
+</svg>

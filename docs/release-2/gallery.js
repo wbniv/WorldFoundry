@@ -1,10 +1,10 @@
 const get = selector => document.querySelector(selector);
-const imagePath = id => 'media/' + id + '.webp';
+const imagePath = filename => 'media/' + filename;
 const scenes = [['monastery_village', 'Cloudgate Gompa'], ['walden_pond', 'Walden Pond'], ['midnight_painters', 'The Midnight Painters']];
 let scene = 0;
 function move(step) {
   scene = (scene + step + scenes.length) % scenes.length;
-  get('#scene').src = imagePath(scenes[scene][0]);
+  get('#scene').src = imagePath(scenes[scene][0] + '.webp');
   get('#caption').textContent = scenes[scene][1];
 }
 get('#prev').onclick = () => move(-1);
@@ -25,31 +25,30 @@ function element(parent, tag, text) {
 
 function gallery(section, entries, noun) {
   const find = selector => section.querySelector(selector);
-  const cards = entries.map(([category, title, copy, image]) => {
+  const cards = entries.map(([category, title, copy, image, kind, description]) => {
     const card = element(find('.cards'), 'article');
     card.dataset.category = category;
-    if (image !== undefined) {
-      const button = element(card, 'button');
-      button.className = 'photo';
-      button.setAttribute('aria-label', 'Enlarge ' + title);
-      const img = element(button, 'img');
-      img.alt = '';
-      img.loading = 'lazy';
-      img.src = imagePath(image);
-      button.onclick = () => {
-        get('dialog img').src = img.src;
-        get('#title').textContent = title;
-        get('dialog p').textContent = copy;
-        dialog.showModal();
-      };
-    }
+    const button = element(card, 'button');
+    button.className = 'photo';
+    button.setAttribute('aria-label', 'Enlarge ' + title);
+    const img = element(button, 'img');
+    img.alt = kind === 'Demo' ? title : description;
+    img.loading = 'lazy';
+    img.src = imagePath(image);
+    button.onclick = () => {
+      const large = get('dialog img');
+      large.alt = description;
+      large.src = img.src;
+      get('#kind').textContent = kind;
+      get('#title').textContent = title;
+      get('dialog p').textContent = description;
+      dialog.showModal();
+    };
     if (examples[title]) {
       const sample = element(card, 'div');
       sample.className = 'sample';
       element(sample, 'span', 'Mailbox 100 → 101');
       element(sample, 'pre', examples[title]);
-    } else if (!image) {
-      drawSymbol(card, title);
     }
     const body = element(card, 'div');
     body.className = 'copy';
@@ -100,4 +99,4 @@ function gallery(section, entries, noun) {
 }
 
 gallery(get('#features'), features, 'feature');
-const demosGallery = gallery(get('#demos'), Object.entries(demos).map(([id, row]) => [...row, id]), 'demo');
+const demosGallery = gallery(get('#demos'), Object.entries(demos).map(([id, row]) => [...row, id + '.webp', 'Demo', row[2]]), 'demo');

@@ -4,13 +4,15 @@ Open [index.html](index.html) directly. The preview has no server or build depen
 
 ## Replacing artwork
 
-1. Find the key in [sources.json](sources.json). Demo keys match the level IDs in [demos.js](demos.js). A [feature](features.js) can use the same key as its fourth field. The hero uses three of these keys in [gallery.js](gallery.js).
-2. Refresh the referenced capture or change its repository-relative source. A width and quality request a WebP thumbnail from ImageMagick’s `convert`. A WebP source without those options is copied as supplied.
-3. Run `python3 docs/release-2/media.py` from the repository root. It checks the source bytes, conversion settings and thumbnail bytes against [media-lock.json](media-lock.json). It rebuilds only changed or missing files. Commit the source, recipe, generated WebP and lock changes together.
+1. Find the key in [sources.json](sources.json). Demo keys match the level IDs in [demos.js](demos.js). Each [feature](features.js) specifies the output filename, artwork type and accessible description after its copy. The filename stem is the source key. The hero uses three of these keys in [gallery.js](gallery.js).
+2. Refresh the referenced capture or change its repository-relative source. A width and quality request a WebP thumbnail from ImageMagick’s `convert`. SVG and WebP originals without those options are copied directly. A `crop` uses ImageMagick geometry before resizing. A `time` selects a video frame in seconds with FFmpeg.
+3. Run `python3 docs/release-2/media.py` from the repository root. It checks the source bytes, conversion settings and thumbnail bytes against [media-lock.json](media-lock.json). It rebuilds only changed or missing files. Commit the source, recipe, generated media and lock changes together.
 4. Run `python3 docs/release-2/media.py --check` for a read-only check. Run `python3 -m pytest -q tests/test_release_gallery.py` to check the cards and dependencies too. Review the crop in both the card and expanded views. A visible FPS counter is acceptable.
 
-The dependency starts at the approved picture. Rebuilding a level does not automatically take another screenshot. Most sources are existing captures in docs or previews from the Android scene picker. The two local captures come from the desktop walkthrough camera check (`runtime-640.png`) and the Crab Choir check (`loud.png`). Replace these after reviewing new runs.
+## Regeneration
 
-## Cards without screenshots
+The [illustrated plan](../plans/2026-12-31-world-foundry-2-card-artwork.md#source-tracking-and-delivery) gives the commands for regenerating diagrams, the type sample and Blender studies. The optional `inputs` list tracks shared scripts, fonts and reference material. When these change, regenerate and inspect affected sources **before** refreshing the lock. The media tool packages the reviewed originals and does not run Blender or recapture levels. The condo image comes from the guided tour video. Desktop captures live in [captures](captures/).
 
-The Languages filter compares snippets that copy one mailbox to another. The WebAssembly excerpt assumes the host function imports in the [language guide](../scripting-languages.md#reference-scripts-snowgoons-player--director). Features without a screenshot or code sample use an illustration from [symbols.js](symbols.js). Assign a motif by title when adding a card. Remove its motif when adding a screenshot. Keep the category labels readable without relying on colour.
+## Language examples
+
+The Languages filter compares snippets that copy one mailbox to another. The WebAssembly excerpt assumes the host function imports in the [language guide](../scripting-languages.md#reference-scripts-snowgoons-player--director).

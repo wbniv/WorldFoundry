@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" width="780" height="400" role="img">
+  <title>A module reaches the host through imported read and write functions.</title>
+  <defs>
+    <linearGradient id="sky" x2=".85" y2="1"><stop stop-color="#173e50"/><stop offset="1" stop-color="#13182e"/></linearGradient>
+    <pattern id="graph" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#8edcff" opacity=".14"/></pattern>
+  </defs>
+  <rect width="780" height="400" fill="url(#sky)"/>
+  <rect width="780" height="400" fill="url(#graph)"/>
+  <g stroke-linejoin="round" stroke-linecap="round" font-family="Space Grotesk,DejaVu Sans,sans-serif" font-weight="bold">
+  <rect x="62" y="49" width="292" height="300" rx="18" fill="#10202a" stroke="#8edcff" stroke-width="2"/>
+  <rect x="428" y="49" width="292" height="300" rx="18" fill="#10202a" stroke="#83edc4" stroke-width="2"/>
+  <text x="208" y="106" font-size="28" text-anchor="middle" fill="#8edcff">Module</text>
+  <text x="574" y="106" font-size="28" text-anchor="middle" fill="#83edc4">Host</text>
+  <rect x="132" y="159" width="146" height="48" rx="9" fill="#10202a" stroke="#8edcff" stroke-width="2"/>
+  <text x="205" y="191" font-size="24" text-anchor="middle" fill="#8edcff">$read</text>
+  <rect x="495.5" y="159" width="157" height="48" rx="9" fill="#10202a" stroke="#83edc4" stroke-width="2"/>
+  <text x="574" y="191" font-size="24" text-anchor="middle" fill="#83edc4">Slot 100</text>
+  <path d="M291 183L481 183" stroke="#ffd598" stroke-width="4" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(481 183) scale(1) rotate(0)" opacity="1">
+  <path d="M0 0L-17 -8L-14 0L-17 8Z" stroke="#ffd598" stroke-width="2" fill="#ffd598" stroke-dasharray="none"/>
+  </g>
+  <rect x="132" y="257" width="146" height="48" rx="9" fill="#10202a" stroke="#8edcff" stroke-width="2"/>
+  <text x="205" y="289" font-size="24" text-anchor="middle" fill="#8edcff">$write</text>
+  <rect x="495.5" y="257" width="157" height="48" rx="9" fill="#10202a" stroke="#83edc4" stroke-width="2"/>
+  <text x="574" y="289" font-size="24" text-anchor="middle" fill="#83edc4">Slot 101</text>
+  <path d="M291 281L481 281" stroke="#ffd598" stroke-width="4" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(481 281) scale(1) rotate(0)" opacity="1">
+  <path d="M0 0L-17 -8L-14 0L-17 8Z" stroke="#ffd598" stroke-width="2" fill="#ffd598" stroke-dasharray="none"/>
+  </g>
+  </g>
+</svg>

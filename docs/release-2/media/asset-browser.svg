@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" width="780" height="400" role="img">
+  <title>Choose a chair from an asset shelf and place it on a grid.</title>
+  <defs>
+    <linearGradient id="sky" x2=".85" y2="1"><stop stop-color="#4c3021"/><stop offset="1" stop-color="#211b20"/></linearGradient>
+    <pattern id="graph" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#ffd598" opacity=".14"/></pattern>
+  </defs>
+  <rect width="780" height="400" fill="url(#sky)"/>
+  <rect width="780" height="400" fill="url(#graph)"/>
+  <g stroke-linejoin="round" stroke-linecap="round" font-family="Space Grotesk,DejaVu Sans,sans-serif" font-weight="bold">
+  <rect x="76" y="38" width="172" height="102" rx="10" fill="#10202a" stroke="#77909d" stroke-width="2"/>
+  <rect x="76" y="152" width="172" height="102" rx="10" fill="#10202a" stroke="#ffd598" stroke-width="2"/>
+  <rect x="76" y="266" width="172" height="102" rx="10" fill="#10202a" stroke="#77909d" stroke-width="2"/>
+  <g transform="translate(160 86) scale(0.49) rotate(0)" opacity="1">
+  <g transform="translate(0 0) scale(1) rotate(0)" opacity="0.52">
+  <path d="M0 -70L81 -34L0 3L-81 -34Z" stroke="none" stroke-width="0" fill="#77909d" stroke-dasharray="none"/>
+  </g>
+  <path d="M0 -70L81 -34L0 3L-81 -34Z" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(0 0) scale(1) rotate(0)" opacity="0.24">
+  <path d="M-81 -34L0 3V87L-81 50Z" stroke="none" stroke-width="0" fill="#77909d" stroke-dasharray="none"/>
+  </g>
+  <path d="M-81 -34L0 3V87L-81 50Z" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(0 0) scale(1) rotate(0)" opacity="0.08">
+  <path d="M81 -34L0 3V87L81 50Z" stroke="none" stroke-width="0" fill="#77909d" stroke-dasharray="none"/>
+  </g>
+  <path d="M81 -34L0 3V87L81 50Z" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  </g>
+  <g transform="translate(157 205) scale(0.57) rotate(0)" opacity="1">
+  <path d="M-43 62V-65H37V62M-43 0H64V62M37 0L65 0" stroke="#ffd598" stroke-width="7" fill="none" stroke-dasharray="none"/>
+  <rect x="-47" y="-71" width="88" height="46" rx="10" fill="#ffd598" stroke="none" stroke-width="2"/>
+  <rect x="-48" y="-4" width="118" height="15" rx="10" fill="#ffd598" stroke="none" stroke-width="2"/>
+  </g>
+  <g transform="translate(163 319) scale(0.57) rotate(0)" opacity="1">
+  <path d="M0 -38L0 -59" stroke="#77909d" stroke-width="6" fill="none" stroke-dasharray="none"/>
+  <circle cx="0" cy="-60" r="7" fill="#77909d" stroke="none" stroke-width="3"/>
+  <rect x="-52" y="-41" width="104" height="74" rx="19" fill="#77909d" stroke="none" stroke-width="2"/>
+  <rect x="-41" y="-27" width="82" height="42" rx="14" fill="#10202a" stroke="none" stroke-width="2"/>
+  <rect x="-25" y="-17" width="10" height="21" rx="10" fill="#77909d" stroke="none" stroke-width="2"/>
+  <rect x="-38" y="37" width="26" height="12" rx="10" fill="#77909d" stroke="none" stroke-width="2"/>
+  <rect x="15" y="-17" width="10" height="21" rx="10" fill="#77909d" stroke="none" stroke-width="2"/>
+  <rect x="12" y="37" width="26" height="12" rx="10" fill="#77909d" stroke="none" stroke-width="2"/>
+  </g>
+  <g transform="translate(203 208) scale(1) rotate(0)" opacity="1">
+  <path d="M0 0L14 74L31 55L51 87L67 76L47 46L74 41Z" stroke="#10202a" stroke-width="5" fill="#f2ede6" stroke-dasharray="none"/>
+  </g>
+  <path d="M282 208L413 208" stroke="#ffd598" stroke-width="4" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(413 208) scale(1) rotate(0)" opacity="1">
+  <path d="M0 0L-17 -8L-14 0L-17 8Z" stroke="#ffd598" stroke-width="2" fill="#ffd598" stroke-dasharray="none"/>
+  </g>
+  <path d="M400 284L555 223L710 284L555 347Z" stroke="#77909d" stroke-width="3" fill="#10202a" stroke-dasharray="none"/>
+  <g transform="translate(537 197) scale(1.54) rotate(0)" opacity="1">
+  <path d="M-43 62V-65H37V62M-43 0H64V62M37 0L65 0" stroke="#83edc4" stroke-width="7" fill="none" stroke-dasharray="none"/>
+  <rect x="-47" y="-71" width="88" height="46" rx="10" fill="#83edc4" stroke="none" stroke-width="2"/>
+  <rect x="-48" y="-4" width="118" height="15" rx="10" fill="#83edc4" stroke="none" stroke-width="2"/>
+  </g>
+  </g>
+</svg>

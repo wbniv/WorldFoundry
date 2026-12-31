@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" width="780" height="400" role="img">
+  <title>After upload the source slot clears and the GPU retains the texture.</title>
+  <defs>
+    <linearGradient id="sky" x2=".85" y2="1"><stop stop-color="#133f3d"/><stop offset="1" stop-color="#0f2028"/></linearGradient>
+    <pattern id="graph" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#83edc4" opacity=".14"/></pattern>
+  </defs>
+  <rect width="780" height="400" fill="url(#sky)"/>
+  <rect width="780" height="400" fill="url(#graph)"/>
+  <g stroke-linejoin="round" stroke-linecap="round" font-family="Space Grotesk,DejaVu Sans,sans-serif" font-weight="bold">
+  <text x="183" y="69" font-size="30" text-anchor="middle" fill="#f2ede6">CPU</text>
+  <rect x="98" y="100" width="42" height="42" rx="3" fill="none" stroke="#77909d" stroke-width="2"/>
+  <rect x="142" y="100" width="42" height="42" rx="3" fill="none" stroke="#77909d" stroke-width="2"/>
+  <rect x="186" y="100" width="42" height="42" rx="3" fill="none" stroke="#77909d" stroke-width="2"/>
+  <rect x="230" y="100" width="42" height="42" rx="3" fill="none" stroke="#77909d" stroke-width="2"/>
+  <rect x="98" y="144" width="42" height="42" rx="3" fill="none" stroke="#77909d" stroke-width="2"/>
+  <rect x="142" y="144" width="42" height="42" rx="3" fill="none" stroke="#77909d" stroke-width="2"/>
+  <rect x="186" y="144" width="42" height="42" rx="3" fill="none" stroke="#77909d" stroke-width="2"/>
+  <rect x="230" y="144" width="42" height="42" rx="3" fill="none" stroke="#77909d" stroke-width="2"/>
+  <rect x="98" y="188" width="42" height="42" rx="3" fill="none" stroke="#77909d" stroke-width="2"/>
+  <rect x="142" y="188" width="42" height="42" rx="3" fill="none" stroke="#77909d" stroke-width="2"/>
+  <rect x="186" y="188" width="42" height="42" rx="3" fill="none" stroke="#77909d" stroke-width="2"/>
+  <rect x="230" y="188" width="42" height="42" rx="3" fill="none" stroke="#77909d" stroke-width="2"/>
+  <rect x="98" y="232" width="42" height="42" rx="3" fill="none" stroke="#77909d" stroke-width="2"/>
+  <rect x="142" y="232" width="42" height="42" rx="3" fill="none" stroke="#77909d" stroke-width="2"/>
+  <rect x="186" y="232" width="42" height="42" rx="3" fill="none" stroke="#77909d" stroke-width="2"/>
+  <rect x="230" y="232" width="42" height="42" rx="3" fill="none" stroke="#77909d" stroke-width="2"/>
+  <text x="185" y="333" font-size="23" text-anchor="middle" fill="#77909d">Freed</text>
+  <text x="596" y="69" font-size="30" text-anchor="middle" fill="#f2ede6">GPU</text>
+  <rect x="511" y="100" width="42" height="42" rx="3" fill="#10202a" stroke="none" stroke-width="2"/>
+  <rect x="555" y="100" width="42" height="42" rx="3" fill="#83edc4" stroke="none" stroke-width="2"/>
+  <rect x="599" y="100" width="42" height="42" rx="3" fill="#10202a" stroke="none" stroke-width="2"/>
+  <rect x="643" y="100" width="42" height="42" rx="3" fill="#83edc4" stroke="none" stroke-width="2"/>
+  <rect x="511" y="144" width="42" height="42" rx="3" fill="#83edc4" stroke="none" stroke-width="2"/>
+  <rect x="555" y="144" width="42" height="42" rx="3" fill="#10202a" stroke="none" stroke-width="2"/>
+  <rect x="599" y="144" width="42" height="42" rx="3" fill="#83edc4" stroke="none" stroke-width="2"/>
+  <rect x="643" y="144" width="42" height="42" rx="3" fill="#10202a" stroke="none" stroke-width="2"/>
+  <rect x="511" y="188" width="42" height="42" rx="3" fill="#10202a" stroke="none" stroke-width="2"/>
+  <rect x="555" y="188" width="42" height="42" rx="3" fill="#83edc4" stroke="none" stroke-width="2"/>
+  <rect x="599" y="188" width="42" height="42" rx="3" fill="#10202a" stroke="none" stroke-width="2"/>
+  <rect x="643" y="188" width="42" height="42" rx="3" fill="#83edc4" stroke="none" stroke-width="2"/>
+  <rect x="511" y="232" width="42" height="42" rx="3" fill="#83edc4" stroke="none" stroke-width="2"/>
+  <rect x="555" y="232" width="42" height="42" rx="3" fill="#10202a" stroke="none" stroke-width="2"/>
+  <rect x="599" y="232" width="42" height="42" rx="3" fill="#83edc4" stroke="none" stroke-width="2"/>
+  <rect x="643" y="232" width="42" height="42" rx="3" fill="#10202a" stroke="none" stroke-width="2"/>
+  <text x="598" y="333" font-size="23" text-anchor="middle" fill="#83edc4">Resident</text>
+  <path d="M305 188L475 188" stroke="#ffd598" stroke-width="4" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(475 188) scale(1) rotate(0)" opacity="1">
+  <path d="M0 0L-17 -8L-14 0L-17 8Z" stroke="#ffd598" stroke-width="2" fill="#ffd598" stroke-dasharray="none"/>
+  </g>
+  <text x="390" y="154" font-size="23" text-anchor="middle" fill="#ffd598">Upload</text>
+  </g>
+</svg>

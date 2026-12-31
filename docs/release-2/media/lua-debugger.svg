@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" width="780" height="400" role="img">
+  <title>A breakpoint pauses execution while the current value is inspected.</title>
+  <defs>
+    <linearGradient id="sky" x2=".85" y2="1"><stop stop-color="#343359"/><stop offset="1" stop-color="#121e32"/></linearGradient>
+    <pattern id="graph" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#c7afff" opacity=".14"/></pattern>
+  </defs>
+  <rect width="780" height="400" fill="url(#sky)"/>
+  <rect width="780" height="400" fill="url(#graph)"/>
+  <g stroke-linejoin="round" stroke-linecap="round" font-family="Space Grotesk,DejaVu Sans,sans-serif" font-weight="bold">
+  <rect x="56" y="72" width="390" height="252" rx="10" fill="#10202a" stroke="#77909d" stroke-width="2"/>
+  <text x="127" y="117" font-size="23" text-anchor="start" fill="#f2ede6">local v = 0</text>
+  <text x="127" y="160" font-size="23" text-anchor="start" fill="#f2ede6">v = v + 1</text>
+  <rect x="72" y="177" width="357" height="40" rx="10" fill="#51454e" stroke="none" stroke-width="2"/>
+  <circle cx="98" cy="197" r="9" fill="#ff765c" stroke="none" stroke-width="3"/>
+  <text x="127" y="203" font-size="23" text-anchor="start" fill="#ffd598">step(v)</text>
+  <text x="127" y="246" font-size="23" text-anchor="start" fill="#f2ede6">move(v)</text>
+  <text x="127" y="289" font-size="23" text-anchor="start" fill="#f2ede6">return v</text>
+  <path d="M455 199L531 199" stroke="#ffd598" stroke-width="4" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(531 199) scale(1) rotate(0)" opacity="1">
+  <path d="M0 0L-17 -8L-14 0L-17 8Z" stroke="#ffd598" stroke-width="2" fill="#ffd598" stroke-dasharray="none"/>
+  </g>
+  <rect x="548.5" y="175" width="173" height="48" rx="9" fill="#10202a" stroke="#ffd598" stroke-width="2"/>
+  <text x="635" y="207" font-size="29" text-anchor="middle" fill="#ffd598">v = 1</text>
+  <text x="635" y="133" font-size="24" text-anchor="middle" fill="#f2ede6">Watch</text>
+  </g>
+</svg>

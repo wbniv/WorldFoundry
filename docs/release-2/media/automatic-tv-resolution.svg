@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" width="780" height="400" role="img">
+  <title>Initial grid of 800 by 450 pixels inside a television.</title>
+  <defs>
+    <linearGradient id="sky" x2=".85" y2="1"><stop stop-color="#3a3153"/><stop offset="1" stop-color="#191929"/></linearGradient>
+    <pattern id="graph" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#c7afff" opacity=".14"/></pattern>
+  </defs>
+  <rect width="780" height="400" fill="url(#sky)"/>
+  <rect width="780" height="400" fill="url(#graph)"/>
+  <g stroke-linejoin="round" stroke-linecap="round" font-family="Space Grotesk,DejaVu Sans,sans-serif" font-weight="bold">
+  <rect x="142" y="37.5" width="496" height="279" rx="12" fill="#10202a" stroke="#f2ede6" stroke-width="4"/>
+  <path d="M390 316.5L390 338.5" stroke="#f2ede6" stroke-width="6" fill="none" stroke-dasharray="none"/>
+  <path d="M275.92 339.5L504.08 339.5" stroke="#f2ede6" stroke-width="5" fill="none" stroke-dasharray="none"/>
+  <path d="M173 40L173 313" stroke="#77909d" stroke-width="1" fill="none" stroke-dasharray="none"/>
+  <path d="M204 40L204 313" stroke="#77909d" stroke-width="1" fill="none" stroke-dasharray="none"/>
+  <path d="M235 40L235 313" stroke="#77909d" stroke-width="1" fill="none" stroke-dasharray="none"/>
+  <path d="M266 40L266 313" stroke="#77909d" stroke-width="1" fill="none" stroke-dasharray="none"/>
+  <path d="M297 40L297 313" stroke="#77909d" stroke-width="1" fill="none" stroke-dasharray="none"/>
+  <path d="M328 40L328 313" stroke="#77909d" stroke-width="1" fill="none" stroke-dasharray="none"/>
+  <path d="M359 40L359 313" stroke="#77909d" stroke-width="1" fill="none" stroke-dasharray="none"/>
+  <path d="M390 40L390 313" stroke="#77909d" stroke-width="1" fill="none" stroke-dasharray="none"/>
+  <path d="M421 40L421 313" stroke="#77909d" stroke-width="1" fill="none" stroke-dasharray="none"/>
+  <path d="M452 40L452 313" stroke="#77909d" stroke-width="1" fill="none" stroke-dasharray="none"/>
+  <path d="M483 40L483 313" stroke="#77909d" stroke-width="1" fill="none" stroke-dasharray="none"/>
+  <path d="M514 40L514 313" stroke="#77909d" stroke-width="1" fill="none" stroke-dasharray="none"/>
+  <path d="M545 40L545 313" stroke="#77909d" stroke-width="1" fill="none" stroke-dasharray="none"/>
+  <path d="M576 40L576 313" stroke="#77909d" stroke-width="1" fill="none" stroke-dasharray="none"/>
+  <path d="M607 40L607 313" stroke="#77909d" stroke-width="1" fill="none" stroke-dasharray="none"/>
+  <path d="M145 69L636 69" stroke="#77909d" stroke-width="1" fill="none" stroke-dasharray="none"/>
+  <path d="M145 100L636 100" stroke="#77909d" stroke-width="1" fill="none" stroke-dasharray="none"/>
+  <path d="M145 131L636 131" stroke="#77909d" stroke-width="1" fill="none" stroke-dasharray="none"/>
+  <path d="M145 162L636 162" stroke="#77909d" stroke-width="1" fill="none" stroke-dasharray="none"/>
+  <path d="M145 193L636 193" stroke="#77909d" stroke-width="1" fill="none" stroke-dasharray="none"/>
+  <path d="M145 224L636 224" stroke="#77909d" stroke-width="1" fill="none" stroke-dasharray="none"/>
+  <path d="M145 255L636 255" stroke="#77909d" stroke-width="1" fill="none" stroke-dasharray="none"/>
+  <path d="M145 286L636 286" stroke="#77909d" stroke-width="1" fill="none" stroke-dasharray="none"/>
+  <rect x="209" y="129" width="362" height="94" rx="10" fill="#10202a" stroke="#ffd598" stroke-width="2"/>
+  <text x="390" y="190" font-size="46" text-anchor="middle" fill="#ffd598">800 × 450</text>
+  <text x="390" y="275" font-size="24" text-anchor="middle" fill="#f2ede6">Auto start</text>
+  </g>
+</svg>

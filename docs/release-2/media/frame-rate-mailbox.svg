@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" width="780" height="400" role="img">
+  <title>Frame ticks feed a mailbox that a level script reads.</title>
+  <defs>
+    <linearGradient id="sky" x2=".85" y2="1"><stop stop-color="#343359"/><stop offset="1" stop-color="#121e32"/></linearGradient>
+    <pattern id="graph" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#c7afff" opacity=".14"/></pattern>
+  </defs>
+  <rect width="780" height="400" fill="url(#sky)"/>
+  <rect width="780" height="400" fill="url(#graph)"/>
+  <g stroke-linejoin="round" stroke-linecap="round" font-family="Space Grotesk,DejaVu Sans,sans-serif" font-weight="bold">
+  <path d="M80 80L80 155" stroke="#8edcff" stroke-width="8" fill="none" stroke-dasharray="none"/>
+  <path d="M139 80L139 155" stroke="#83edc4" stroke-width="8" fill="none" stroke-dasharray="none"/>
+  <path d="M201 80L201 155" stroke="#8edcff" stroke-width="8" fill="none" stroke-dasharray="none"/>
+  <path d="M252 80L252 155" stroke="#83edc4" stroke-width="8" fill="none" stroke-dasharray="none"/>
+  <path d="M311 80L311 155" stroke="#8edcff" stroke-width="8" fill="none" stroke-dasharray="none"/>
+  <path d="M383 80L383 155" stroke="#83edc4" stroke-width="8" fill="none" stroke-dasharray="none"/>
+  <path d="M454 80L454 155" stroke="#8edcff" stroke-width="8" fill="none" stroke-dasharray="none"/>
+  <path d="M532 80L532 155" stroke="#83edc4" stroke-width="8" fill="none" stroke-dasharray="none"/>
+  <path d="M587 80L587 155" stroke="#8edcff" stroke-width="8" fill="none" stroke-dasharray="none"/>
+  <path d="M644 80L644 155" stroke="#83edc4" stroke-width="8" fill="none" stroke-dasharray="none"/>
+  <path d="M701 80L701 155" stroke="#8edcff" stroke-width="8" fill="none" stroke-dasharray="none"/>
+  <path d="M71 155L711 155" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <path d="M390 169L390 229" stroke="#ffd598" stroke-width="4" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(390 229) scale(1) rotate(90)" opacity="1">
+  <path d="M0 0L-17 -8L-14 0L-17 8Z" stroke="#ffd598" stroke-width="2" fill="#ffd598" stroke-dasharray="none"/>
+  </g>
+  <rect x="296" y="249" width="188" height="48" rx="9" fill="#10202a" stroke="#ffd598" stroke-width="2"/>
+  <text x="390" y="281" font-size="25" text-anchor="middle" fill="#ffd598">Frame rate</text>
+  <path d="M500 273L555 273" stroke="#83edc4" stroke-width="4" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(555 273) scale(1) rotate(0)" opacity="1">
+  <path d="M0 0L-17 -8L-14 0L-17 8Z" stroke="#83edc4" stroke-width="2" fill="#83edc4" stroke-dasharray="none"/>
+  </g>
+  <rect x="576" y="249" width="130" height="48" rx="9" fill="#10202a" stroke="#83edc4" stroke-width="2"/>
+  <text x="641" y="281" font-size="22" text-anchor="middle" fill="#83edc4">Script</text>
+  </g>
+</svg>

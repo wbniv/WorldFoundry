@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" width="780" height="400" role="img">
+  <title>Overlapping fuzzy distance sets feed the low-health flee rule.</title>
+  <defs>
+    <linearGradient id="sky" x2=".85" y2="1"><stop stop-color="#343359"/><stop offset="1" stop-color="#121e32"/></linearGradient>
+    <pattern id="graph" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#c7afff" opacity=".14"/></pattern>
+  </defs>
+  <rect width="780" height="400" fill="url(#sky)"/>
+  <rect width="780" height="400" fill="url(#graph)"/>
+  <g stroke-linejoin="round" stroke-linecap="round" font-family="Space Grotesk,DejaVu Sans,sans-serif" font-weight="bold">
+  <path d="M68 73V268H428" stroke="#77909d" stroke-width="4" fill="none" stroke-dasharray="none"/>
+  <path d="M68 106H194L284 268" stroke="#ff765c" stroke-width="6" fill="none" stroke-dasharray="none"/>
+  <path d="M212 268L302 106H428" stroke="#83edc4" stroke-width="6" fill="none" stroke-dasharray="none"/>
+  <text x="144" y="77" font-size="23" text-anchor="middle" fill="#ff765c">Close</text>
+  <text x="361" y="77" font-size="23" text-anchor="middle" fill="#83edc4">Far</text>
+  <text x="70" y="302" font-size="23" text-anchor="middle" fill="#77909d">0</text>
+  <text x="427" y="302" font-size="23" text-anchor="middle" fill="#77909d">1</text>
+  <text x="248" y="332" font-size="25" text-anchor="middle" fill="#f2ede6">Distance</text>
+  <rect x="495" y="70" width="222" height="48" rx="9" fill="#10202a" stroke="#ff765c" stroke-width="2"/>
+  <text x="606" y="102" font-size="22" text-anchor="middle" fill="#ff765c">Close</text>
+  <rect x="495" y="137" width="222" height="48" rx="9" fill="#10202a" stroke="#ff765c" stroke-width="2"/>
+  <text x="606" y="169" font-size="22" text-anchor="middle" fill="#ff765c">Low health</text>
+  <path d="M606 196L606 248" stroke="#ffd598" stroke-width="4" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(606 248) scale(1) rotate(90)" opacity="1">
+  <path d="M0 0L-17 -8L-14 0L-17 8Z" stroke="#ffd598" stroke-width="2" fill="#ffd598" stroke-dasharray="none"/>
+  </g>
+  <rect x="495" y="267" width="222" height="48" rx="9" fill="#10202a" stroke="#ffd598" stroke-width="2"/>
+  <text x="606" y="299" font-size="26" text-anchor="middle" fill="#ffd598">Strong flee</text>
+  </g>
+</svg>

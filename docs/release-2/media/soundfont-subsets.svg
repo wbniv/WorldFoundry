@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" width="780" height="400" role="img">
+  <title>Extract only the instrument rows used in the score.</title>
+  <defs>
+    <linearGradient id="sky" x2=".85" y2="1"><stop stop-color="#4c3021"/><stop offset="1" stop-color="#211b20"/></linearGradient>
+    <pattern id="graph" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#ffd598" opacity=".14"/></pattern>
+  </defs>
+  <rect width="780" height="400" fill="url(#sky)"/>
+  <rect width="780" height="400" fill="url(#graph)"/>
+  <g stroke-linejoin="round" stroke-linecap="round" font-family="Space Grotesk,DejaVu Sans,sans-serif" font-weight="bold">
+  <rect x="75.5" y="38" width="217" height="48" rx="9" fill="#10202a" stroke="#77909d" stroke-width="2"/>
+  <text x="184" y="70" font-size="24" text-anchor="middle" fill="#77909d">Organ</text>
+  <rect x="75.5" y="107" width="217" height="48" rx="9" fill="#10202a" stroke="#83edc4" stroke-width="2"/>
+  <text x="184" y="139" font-size="24" text-anchor="middle" fill="#83edc4">Flute</text>
+  <path d="M313 131L493 153" stroke="#ffd598" stroke-width="4" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(493 153) scale(1) rotate(6.968256741378543)" opacity="1">
+  <path d="M0 0L-17 -8L-14 0L-17 8Z" stroke="#ffd598" stroke-width="2" fill="#ffd598" stroke-dasharray="none"/>
+  </g>
+  <rect x="514" y="129" width="192" height="48" rx="9" fill="#10202a" stroke="#83edc4" stroke-width="2"/>
+  <text x="610" y="161" font-size="24" text-anchor="middle" fill="#83edc4">Flute</text>
+  <rect x="75.5" y="176" width="217" height="48" rx="9" fill="#10202a" stroke="#77909d" stroke-width="2"/>
+  <text x="184" y="208" font-size="24" text-anchor="middle" fill="#77909d">Harp</text>
+  <rect x="75.5" y="245" width="217" height="48" rx="9" fill="#10202a" stroke="#83edc4" stroke-width="2"/>
+  <text x="184" y="277" font-size="24" text-anchor="middle" fill="#83edc4">Brass</text>
+  <path d="M313 269L493 249" stroke="#ffd598" stroke-width="4" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(493 249) scale(1) rotate(-6.340191745909909)" opacity="1">
+  <path d="M0 0L-17 -8L-14 0L-17 8Z" stroke="#ffd598" stroke-width="2" fill="#ffd598" stroke-dasharray="none"/>
+  </g>
+  <rect x="514" y="225" width="192" height="48" rx="9" fill="#10202a" stroke="#83edc4" stroke-width="2"/>
+  <text x="610" y="257" font-size="24" text-anchor="middle" fill="#83edc4">Brass</text>
+  <rect x="75.5" y="314" width="217" height="48" rx="9" fill="#10202a" stroke="#77909d" stroke-width="2"/>
+  <text x="184" y="346" font-size="24" text-anchor="middle" fill="#77909d">Cello</text>
+  <text x="610" y="78" font-size="24" text-anchor="middle" fill="#ffd598">Subset</text>
+  </g>
+</svg>

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" width="780" height="400" role="img">
+  <title>An extra actor crosses the end of an occupied row of slots.</title>
+  <defs>
+    <linearGradient id="sky" x2=".85" y2="1"><stop stop-color="#133f3d"/><stop offset="1" stop-color="#0f2028"/></linearGradient>
+    <pattern id="graph" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#83edc4" opacity=".14"/></pattern>
+  </defs>
+  <rect width="780" height="400" fill="url(#sky)"/>
+  <rect width="780" height="400" fill="url(#graph)"/>
+  <g stroke-linejoin="round" stroke-linecap="round" font-family="Space Grotesk,DejaVu Sans,sans-serif" font-weight="bold">
+  <rect x="66" y="121" width="94" height="120" rx="10" fill="#10202a" stroke="#83edc4" stroke-width="2"/>
+  <g transform="translate(113 183) scale(0.68) rotate(0)" opacity="1">
+  <path d="M0 -38L0 -59" stroke="#83edc4" stroke-width="6" fill="none" stroke-dasharray="none"/>
+  <circle cx="0" cy="-60" r="7" fill="#83edc4" stroke="none" stroke-width="3"/>
+  <rect x="-52" y="-41" width="104" height="74" rx="19" fill="#83edc4" stroke="none" stroke-width="2"/>
+  <rect x="-41" y="-27" width="82" height="42" rx="14" fill="#10202a" stroke="none" stroke-width="2"/>
+  <rect x="-25" y="-17" width="10" height="21" rx="10" fill="#83edc4" stroke="none" stroke-width="2"/>
+  <rect x="-38" y="37" width="26" height="12" rx="10" fill="#83edc4" stroke="none" stroke-width="2"/>
+  <rect x="15" y="-17" width="10" height="21" rx="10" fill="#83edc4" stroke="none" stroke-width="2"/>
+  <rect x="12" y="37" width="26" height="12" rx="10" fill="#83edc4" stroke="none" stroke-width="2"/>
+  </g>
+  <rect x="178" y="121" width="94" height="120" rx="10" fill="#10202a" stroke="#83edc4" stroke-width="2"/>
+  <g transform="translate(225 183) scale(0.68) rotate(0)" opacity="1">
+  <path d="M0 -38L0 -59" stroke="#83edc4" stroke-width="6" fill="none" stroke-dasharray="none"/>
+  <circle cx="0" cy="-60" r="7" fill="#83edc4" stroke="none" stroke-width="3"/>
+  <rect x="-52" y="-41" width="104" height="74" rx="19" fill="#83edc4" stroke="none" stroke-width="2"/>
+  <rect x="-41" y="-27" width="82" height="42" rx="14" fill="#10202a" stroke="none" stroke-width="2"/>
+  <rect x="-25" y="-17" width="10" height="21" rx="10" fill="#83edc4" stroke="none" stroke-width="2"/>
+  <rect x="-38" y="37" width="26" height="12" rx="10" fill="#83edc4" stroke="none" stroke-width="2"/>
+  <rect x="15" y="-17" width="10" height="21" rx="10" fill="#83edc4" stroke="none" stroke-width="2"/>
+  <rect x="12" y="37" width="26" height="12" rx="10" fill="#83edc4" stroke="none" stroke-width="2"/>
+  </g>
+  <rect x="290" y="121" width="94" height="120" rx="10" fill="#10202a" stroke="#83edc4" stroke-width="2"/>
+  <g transform="translate(337 183) scale(0.68) rotate(0)" opacity="1">
+  <path d="M0 -38L0 -59" stroke="#83edc4" stroke-width="6" fill="none" stroke-dasharray="none"/>
+  <circle cx="0" cy="-60" r="7" fill="#83edc4" stroke="none" stroke-width="3"/>
+  <rect x="-52" y="-41" width="104" height="74" rx="19" fill="#83edc4" stroke="none" stroke-width="2"/>
+  <rect x="-41" y="-27" width="82" height="42" rx="14" fill="#10202a" stroke="none" stroke-width="2"/>
+  <rect x="-25" y="-17" width="10" height="21" rx="10" fill="#83edc4" stroke="none" stroke-width="2"/>
+  <rect x="-38" y="37" width="26" height="12" rx="10" fill="#83edc4" stroke="none" stroke-width="2"/>
+  <rect x="15" y="-17" width="10" height="21" rx="10" fill="#83edc4" stroke="none" stroke-width="2"/>
+  <rect x="12" y="37" width="26" height="12" rx="10" fill="#83edc4" stroke="none" stroke-width="2"/>
+  </g>
+  <rect x="402" y="121" width="94" height="120" rx="10" fill="#10202a" stroke="#83edc4" stroke-width="2"/>
+  <g transform="translate(449 183) scale(0.68) rotate(0)" opacity="1">
+  <path d="M0 -38L0 -59" stroke="#83edc4" stroke-width="6" fill="none" stroke-dasharray="none"/>
+  <circle cx="0" cy="-60" r="7" fill="#83edc4" stroke="none" stroke-width="3"/>
+  <rect x="-52" y="-41" width="104" height="74" rx="19" fill="#83edc4" stroke="none" stroke-width="2"/>
+  <rect x="-41" y="-27" width="82" height="42" rx="14" fill="#10202a" stroke="none" stroke-width="2"/>
+  <rect x="-25" y="-17" width="10" height="21" rx="10" fill="#83edc4" stroke="none" stroke-width="2"/>
+  <rect x="-38" y="37" width="26" height="12" rx="10" fill="#83edc4" stroke="none" stroke-width="2"/>
+  <rect x="15" y="-17" width="10" height="21" rx="10" fill="#83edc4" stroke="none" stroke-width="2"/>
+  <rect x="12" y="37" width="26" height="12" rx="10" fill="#83edc4" stroke="none" stroke-width="2"/>
+  </g>
+  <rect x="514" y="121" width="94" height="120" rx="10" fill="#10202a" stroke="#83edc4" stroke-width="2"/>
+  <g transform="translate(561 183) scale(0.68) rotate(0)" opacity="1">
+  <path d="M0 -38L0 -59" stroke="#83edc4" stroke-width="6" fill="none" stroke-dasharray="none"/>
+  <circle cx="0" cy="-60" r="7" fill="#83edc4" stroke="none" stroke-width="3"/>
+  <rect x="-52" y="-41" width="104" height="74" rx="19" fill="#83edc4" stroke="none" stroke-width="2"/>
+  <rect x="-41" y="-27" width="82" height="42" rx="14" fill="#10202a" stroke="none" stroke-width="2"/>
+  <rect x="-25" y="-17" width="10" height="21" rx="10" fill="#83edc4" stroke="none" stroke-width="2"/>
+  <rect x="-38" y="37" width="26" height="12" rx="10" fill="#83edc4" stroke="none" stroke-width="2"/>
+  <rect x="15" y="-17" width="10" height="21" rx="10" fill="#83edc4" stroke="none" stroke-width="2"/>
+  <rect x="12" y="37" width="26" height="12" rx="10" fill="#83edc4" stroke="none" stroke-width="2"/>
+  </g>
+  <path d="M623 67L623 300" stroke="#ff765c" stroke-width="5" fill="none" stroke-dasharray="9 8"/>
+  <g transform="translate(695 182) scale(0.75) rotate(0)" opacity="1">
+  <path d="M0 -38L0 -59" stroke="#ff765c" stroke-width="6" fill="none" stroke-dasharray="none"/>
+  <circle cx="0" cy="-60" r="7" fill="#ff765c" stroke="none" stroke-width="3"/>
+  <rect x="-52" y="-41" width="104" height="74" rx="19" fill="#ff765c" stroke="none" stroke-width="2"/>
+  <rect x="-41" y="-27" width="82" height="42" rx="14" fill="#10202a" stroke="none" stroke-width="2"/>
+  <rect x="-25" y="-17" width="10" height="21" rx="10" fill="#ff765c" stroke="none" stroke-width="2"/>
+  <rect x="-38" y="37" width="26" height="12" rx="10" fill="#ff765c" stroke="none" stroke-width="2"/>
+  <rect x="15" y="-17" width="10" height="21" rx="10" fill="#ff765c" stroke="none" stroke-width="2"/>
+  <rect x="12" y="37" width="26" height="12" rx="10" fill="#ff765c" stroke="none" stroke-width="2"/>
+  </g>
+  <text x="340" y="292" font-size="26" text-anchor="middle" fill="#f2ede6">All slots in use</text>
+  <text x="624" y="347" font-size="26" text-anchor="middle" fill="#ff765c">Limit reached</text>
+  </g>
+</svg>

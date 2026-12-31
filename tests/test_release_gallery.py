@@ -41,9 +41,9 @@ def test_source_and_output_changes(tmp_path):
 def test_gallery_art_and_languages():
     if not shutil.which('node'):
         pytest.skip('Node is required to read the static JS catalog')
-    code = '\n'.join((SITE / name).read_text() for name in ['features.js', 'demos.js', 'symbols.js'])
+    code = '\n'.join((SITE / name).read_text() for name in ['features.js', 'demos.js'])
     data = json.loads(subprocess.check_output(['node', '-'], text=True, input=code + '''
-        console.log(JSON.stringify({features, demos, examples, motifs, drawings}));
+        console.log(JSON.stringify({features, demos, examples}));
     '''))
     images = set(data['demos'])
     assert 'condo_639_640' in images
@@ -53,19 +53,40 @@ def test_gallery_art_and_languages():
         for line in (ROOT / 'wflevels' / (menu + '.manifest')).read_text().splitlines():
             if line.startswith('level '):
                 assert line.split()[1].removesuffix('-standalone.iff') in images
-    assert data['motifs'].keys() <= data['drawings'].keys()
-    illustrated = [title for titles in data['motifs'].values() for title in titles]
     languages = set()
     titles = set()
-    for category, title, _, *photo in data['features']:
+    artwork = set()
+    for category, title, _, filename, kind, description in data['features']:
         assert title not in titles
         titles.add(title)
-        assert len(photo) + illustrated.count(title) + int(title in data['examples']) == 1, title
-        images.update(photo)
+        assert kind and description.strip(), title
+        assert filename not in artwork, title
+        artwork.add(filename)
+        assert (SITE / 'media' / filename).is_file(), title
+        images.add(Path(filename).stem)
         if category == 'Languages':
             languages.add(title)
     assert languages == set(data['examples']) == {
         'Lua 5.4', 'Forth', 'Fennel', 'JavaScript', 'Wren', 'PILOT', 'WebAssembly'}
     assert 'neural-forth' in titles
-    assert set(illustrated) <= titles
     assert images == set(json.loads((SITE / 'sources.json').read_text()))
+
+
+def test_shared_art_inputs(tmp_path):
+    site = tmp_path / 'docs/release-2'
+    site.mkdir(parents=True)
+    shutil.copy(SITE / 'media.py', site)
+    source = tmp_path / 'drawing.svg'
+    source.write_text('<svg/>')
+    generator = tmp_path / 'draw.mjs'
+    generator.write_text('first')
+    recipes = {name: {'source': 'drawing.svg', 'inputs': ['draw.mjs'] if name != 'other' else []}
+               for name in ['face', 'rotation', 'other']}
+    (site / 'sources.json').write_text(json.dumps(recipes))
+    tool = [sys.executable, site / 'media.py']
+    subprocess.run(tool, check=True)
+    assert (site / 'media/face.svg').read_bytes() == source.read_bytes()
+    generator.write_text('second')
+    result = subprocess.run(tool + ['--check'], text=True, capture_output=True)
+    assert result.returncode != 0
+    assert {line.split(':')[0] for line in result.stderr.splitlines()} == {'face', 'rotation'}

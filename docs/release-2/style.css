@@ -45,11 +45,13 @@ input::placeholder{color:var(--muted)}
 .filters [aria-pressed=true]{background:var(--red);border-color:var(--red);color:white;font-weight:bold}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 article,dialog{background:var(--panel);border:1px solid var(--line);color:inherit}
-.photo{display:block;position:relative;width:100%;padding:0;overflow:hidden;aspect-ratio:1.95;cursor:zoom-in}
-.photo img,dialog img{width:100%;display:block;object-fit:cover;height:100%;object-position:center top}
+.photo{display:block;position:relative;width:100%;padding:0;overflow:hidden;background:var(--bg);aspect-ratio:1.95;cursor:zoom-in}
+.photo img,dialog img{width:100%;display:block;object-fit:contain;height:100%;object-position:center}
 .photo:after{content:"⤢";position:absolute;bottom:10px;right:10px;background:#110f0ecc;width:32px;font:22px/32px Arial}
-.photo:has(img[src$="/blender_round_trip.webp"]):after{inset:10px auto auto 10px}
-.photo:hover:after{background:var(--red)}
+@media(hover:hover){
+.photo:after{opacity:0}
+.photo:hover:after,.photo:focus-visible:after{opacity:1;background:var(--red)}
+}
 .copy{padding:24px}
 .tag{font-size:11px;color:var(--bright);margin-bottom:11px}
 .tag:before{width:17px}
@@ -57,10 +59,12 @@ article h3{font-size:28px}
 article p,dialog p{margin:10px 0 0;color:#d0c7bd}
 footer{justify-content:space-between;border-top:1px solid var(--line);padding:26px 0}
 dialog{padding:0 0 24px;width:min(92%,1040px)}
-dialog img{height:auto;clip-path:inset(0 0 8%);margin-bottom:-2%}
+dialog img{height:auto;max-height:62vh;background:var(--bg)}
 dialog h3,dialog p{padding:0 24px}
+dialog h3{margin-top:16px}
 dialog::backdrop{background:#000c}
-#close{position:absolute;right:12px;top:12px;z-index:1}
+#kind{height:56px;margin:0 24px}
+#close{float:right;margin:7px 12px 0}
 @media(max-width:950px){
 .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
 .hero p{max-width:360px}
@@ -122,12 +126,6 @@ article {
 .tag:before {background:currentColor}
 .copy a {display:inline-block;margin-top:14px;text-decoration:underline;text-underline-offset:4px}
 article p {color:var(--ink)}
-article>svg {
-  width:60px; height:60px; margin:24px 24px 0; padding:5px;
-  display:block; color:var(--label); stroke:currentColor;
-  fill:none; stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round;
-  background:radial-gradient(var(--surface),transparent);
-}
 .sample {
   padding:22px 24px; background:#110f0e66;
   border-bottom:1px solid #ffffff26;

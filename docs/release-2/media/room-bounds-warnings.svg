@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" width="780" height="400" role="img">
+  <title>A single actor sits beyond the edge of its assigned room.</title>
+  <defs>
+    <linearGradient id="sky" x2=".85" y2="1"><stop stop-color="#173f50"/><stop offset="1" stop-color="#101e31"/></linearGradient>
+    <pattern id="graph" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#8edcff" opacity=".14"/></pattern>
+  </defs>
+  <rect width="780" height="400" fill="url(#sky)"/>
+  <rect width="780" height="400" fill="url(#graph)"/>
+  <g stroke-linejoin="round" stroke-linecap="round" font-family="Space Grotesk,DejaVu Sans,sans-serif" font-weight="bold">
+  <rect x="80" y="69" width="246" height="260" rx="4" fill="#10202a" stroke="#8edcff" stroke-width="4"/>
+  <text x="203" y="114" font-size="23" text-anchor="middle" fill="#8edcff">Room 1</text>
+  <g transform="translate(202 221) scale(0.83) rotate(0)" opacity="1">
+  <path d="M0 -38L0 -59" stroke="#83edc4" stroke-width="6" fill="none" stroke-dasharray="none"/>
+  <circle cx="0" cy="-60" r="7" fill="#83edc4" stroke="none" stroke-width="3"/>
+  <rect x="-52" y="-41" width="104" height="74" rx="19" fill="#83edc4" stroke="none" stroke-width="2"/>
+  <rect x="-41" y="-27" width="82" height="42" rx="14" fill="#10202a" stroke="none" stroke-width="2"/>
+  <rect x="-25" y="-17" width="10" height="21" rx="10" fill="#83edc4" stroke="none" stroke-width="2"/>
+  <rect x="-38" y="37" width="26" height="12" rx="10" fill="#83edc4" stroke="none" stroke-width="2"/>
+  <rect x="15" y="-17" width="10" height="21" rx="10" fill="#83edc4" stroke="none" stroke-width="2"/>
+  <rect x="12" y="37" width="26" height="12" rx="10" fill="#83edc4" stroke="none" stroke-width="2"/>
+  </g>
+  <rect x="336" y="69" width="246" height="260" rx="4" fill="#10202a" stroke="#8edcff" stroke-width="4"/>
+  <text x="459" y="114" font-size="23" text-anchor="middle" fill="#8edcff">Room 2</text>
+  <g transform="translate(458 221) scale(0.83) rotate(0)" opacity="1">
+  <path d="M0 -38L0 -59" stroke="#83edc4" stroke-width="6" fill="none" stroke-dasharray="none"/>
+  <circle cx="0" cy="-60" r="7" fill="#83edc4" stroke="none" stroke-width="3"/>
+  <rect x="-52" y="-41" width="104" height="74" rx="19" fill="#83edc4" stroke="none" stroke-width="2"/>
+  <rect x="-41" y="-27" width="82" height="42" rx="14" fill="#10202a" stroke="none" stroke-width="2"/>
+  <rect x="-25" y="-17" width="10" height="21" rx="10" fill="#83edc4" stroke="none" stroke-width="2"/>
+  <rect x="-38" y="37" width="26" height="12" rx="10" fill="#83edc4" stroke="none" stroke-width="2"/>
+  <rect x="15" y="-17" width="10" height="21" rx="10" fill="#83edc4" stroke="none" stroke-width="2"/>
+  <rect x="12" y="37" width="26" height="12" rx="10" fill="#83edc4" stroke="none" stroke-width="2"/>
+  </g>
+  <g transform="translate(675 215) scale(0.74) rotate(0)" opacity="1">
+  <path d="M0 -38L0 -59" stroke="#ff765c" stroke-width="6" fill="none" stroke-dasharray="none"/>
+  <circle cx="0" cy="-60" r="7" fill="#ff765c" stroke="none" stroke-width="3"/>
+  <rect x="-52" y="-41" width="104" height="74" rx="19" fill="#ff765c" stroke="none" stroke-width="2"/>
+  <rect x="-41" y="-27" width="82" height="42" rx="14" fill="#10202a" stroke="none" stroke-width="2"/>
+  <rect x="-25" y="-17" width="10" height="21" rx="10" fill="#ff765c" stroke="none" stroke-width="2"/>
+  <rect x="-38" y="37" width="26" height="12" rx="10" fill="#ff765c" stroke="none" stroke-width="2"/>
+  <rect x="15" y="-17" width="10" height="21" rx="10" fill="#ff765c" stroke="none" stroke-width="2"/>
+  <rect x="12" y="37" width="26" height="12" rx="10" fill="#ff765c" stroke="none" stroke-width="2"/>
+  </g>
+  <circle cx="675" cy="212" r="61" fill="none" stroke="#ff765c" stroke-width="4"/>
+  <text x="674" y="322" font-size="23" text-anchor="middle" fill="#ff765c">Outside</text>
+  </g>
+</svg>

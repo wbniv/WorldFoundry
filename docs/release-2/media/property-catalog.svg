@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" width="780" height="400" role="img">
+  <title>Two objects receive one field definition and maintain independent values.</title>
+  <defs>
+    <linearGradient id="sky" x2=".85" y2="1"><stop stop-color="#3a3153"/><stop offset="1" stop-color="#191929"/></linearGradient>
+    <pattern id="graph" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#c7afff" opacity=".14"/></pattern>
+  </defs>
+  <rect width="780" height="400" fill="url(#sky)"/>
+  <rect width="780" height="400" fill="url(#graph)"/>
+  <g stroke-linejoin="round" stroke-linecap="round" font-family="Space Grotesk,DejaVu Sans,sans-serif" font-weight="bold">
+  <rect x="264" y="55" width="252" height="48" rx="9" fill="#10202a" stroke="#ffd598" stroke-width="2"/>
+  <text x="390" y="87" font-size="26" text-anchor="middle" fill="#ffd598">Light intensity</text>
+  <path d="M390 103V144H199V191M390 144H581V191" stroke="#ffd598" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(199 199) scale(1) rotate(0)" opacity="0.13">
+  <circle cx="0" cy="0" r="40.5" fill="#8edcff" stroke="none" stroke-width="3"/>
+  </g>
+  <g transform="translate(199 199) scale(1) rotate(0)" opacity="0.13">
+  <circle cx="0" cy="0" r="35" fill="#8edcff" stroke="none" stroke-width="3"/>
+  </g>
+  <g transform="translate(199 199) scale(1) rotate(0)" opacity="0.13">
+  <circle cx="0" cy="0" r="29.5" fill="#8edcff" stroke="none" stroke-width="3"/>
+  </g>
+  <circle cx="199" cy="199" r="21" fill="#8edcff" stroke="none" stroke-width="3"/>
+  <path d="M74 285L324 285" stroke="#77909d" stroke-width="9" fill="none" stroke-dasharray="none"/>
+  <path d="M74 285L129 285" stroke="#8edcff" stroke-width="9" fill="none" stroke-dasharray="none"/>
+  <circle cx="129" cy="285" r="16" fill="#10202a" stroke="#8edcff" stroke-width="6"/>
+  <text x="199" y="349" font-size="24" text-anchor="middle" fill="#f2ede6">Lamp A</text>
+  <g transform="translate(581 199) scale(1) rotate(0)" opacity="0.13">
+  <circle cx="0" cy="0" r="87.75" fill="#83edc4" stroke="none" stroke-width="3"/>
+  </g>
+  <g transform="translate(581 199) scale(1) rotate(0)" opacity="0.13">
+  <circle cx="0" cy="0" r="66.5" fill="#83edc4" stroke="none" stroke-width="3"/>
+  </g>
+  <g transform="translate(581 199) scale(1) rotate(0)" opacity="0.13">
+  <circle cx="0" cy="0" r="45.25" fill="#83edc4" stroke="none" stroke-width="3"/>
+  </g>
+  <circle cx="581" cy="199" r="21" fill="#83edc4" stroke="none" stroke-width="3"/>
+  <path d="M456 285L706 285" stroke="#77909d" stroke-width="9" fill="none" stroke-dasharray="none"/>
+  <path d="M456 285L668.5 285" stroke="#83edc4" stroke-width="9" fill="none" stroke-dasharray="none"/>
+  <circle cx="668.5" cy="285" r="16" fill="#10202a" stroke="#83edc4" stroke-width="6"/>
+  <text x="581" y="349" font-size="24" text-anchor="middle" fill="#f2ede6">Lamp B</text>
+  </g>
+</svg>

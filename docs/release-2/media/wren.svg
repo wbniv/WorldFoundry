@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" width="780" height="400" role="img">
+  <title>The active fiber passes control to a second fiber and later resumes.</title>
+  <defs>
+    <linearGradient id="sky" x2=".85" y2="1"><stop stop-color="#173e50"/><stop offset="1" stop-color="#13182e"/></linearGradient>
+    <pattern id="graph" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#8edcff" opacity=".14"/></pattern>
+  </defs>
+  <rect width="780" height="400" fill="url(#sky)"/>
+  <rect width="780" height="400" fill="url(#graph)"/>
+  <g stroke-linejoin="round" stroke-linecap="round" font-family="Space Grotesk,DejaVu Sans,sans-serif" font-weight="bold">
+  <text x="51" y="131" font-size="24" text-anchor="start" fill="#8edcff">Fiber A</text>
+  <path d="M175 125L712 125" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="8 9"/>
+  <text x="51" y="281" font-size="24" text-anchor="start" fill="#83edc4">Fiber B</text>
+  <path d="M175 275L712 275" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="8 9"/>
+  <path d="M175 125L328 125" stroke="#8edcff" stroke-width="12" fill="none" stroke-dasharray="none"/>
+  <path d="M328 275L556 275" stroke="#83edc4" stroke-width="12" fill="none" stroke-dasharray="none"/>
+  <path d="M556 125L712 125" stroke="#8edcff" stroke-width="12" fill="none" stroke-dasharray="none"/>
+  <path d="M328 132L328 257" stroke="#ffd598" stroke-width="4" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(328 257) scale(1) rotate(90)" opacity="1">
+  <path d="M0 0L-17 -8L-14 0L-17 8Z" stroke="#ffd598" stroke-width="2" fill="#ffd598" stroke-dasharray="none"/>
+  </g>
+  <path d="M556 268L556 144" stroke="#ffd598" stroke-width="4" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(556 144) scale(1) rotate(-90)" opacity="1">
+  <path d="M0 0L-17 -8L-14 0L-17 8Z" stroke="#ffd598" stroke-width="2" fill="#ffd598" stroke-dasharray="none"/>
+  </g>
+  <text x="251" y="210" font-size="23" text-anchor="middle" fill="#ffd598">Call</text>
+  <text x="635" y="210" font-size="23" text-anchor="middle" fill="#ffd598">Return</text>
+  </g>
+</svg>

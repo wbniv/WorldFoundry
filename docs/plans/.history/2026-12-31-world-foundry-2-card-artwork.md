@@ -1,10 +1,15 @@
 | Date | Change |
 |------|--------|
+| [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/dc9da0644) | Accept visible FPS counters in release artwork and keep 34 more demo captures |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/03954469f) | Remove three ramp studies from the 2.0 demo gallery and artwork plan |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/914e3b582) | Illustrate every feature and demo in the World Foundry 2.0 artwork plan |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/1e3e9f92e) | Plan dedicated artwork for every World Foundry 2.0 card |
 
 <!--history-meta v1
+dc9da0644	author	Will Norris
+dc9da0644	added	31
+dc9da0644	deleted	31
+dc9da0644	files	1
 03954469f	author	Will Norris
 03954469f	added	5
 03954469f	deleted	6

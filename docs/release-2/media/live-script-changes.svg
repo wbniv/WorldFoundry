@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" width="780" height="400" role="img">
+  <title>A live script edit changes the next segment of an actor’s path.</title>
+  <defs>
+    <linearGradient id="sky" x2=".85" y2="1"><stop stop-color="#343359"/><stop offset="1" stop-color="#121e32"/></linearGradient>
+    <pattern id="graph" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#c7afff" opacity=".14"/></pattern>
+  </defs>
+  <rect width="780" height="400" fill="url(#sky)"/>
+  <rect width="780" height="400" fill="url(#graph)"/>
+  <g stroke-linejoin="round" stroke-linecap="round" font-family="Space Grotesk,DejaVu Sans,sans-serif" font-weight="bold">
+  <g transform="translate(108 263) scale(0.81) rotate(0)" opacity="1">
+  <path d="M0 -38L0 -59" stroke="#83edc4" stroke-width="6" fill="none" stroke-dasharray="none"/>
+  <circle cx="0" cy="-60" r="7" fill="#83edc4" stroke="none" stroke-width="3"/>
+  <rect x="-52" y="-41" width="104" height="74" rx="19" fill="#83edc4" stroke="none" stroke-width="2"/>
+  <rect x="-41" y="-27" width="82" height="42" rx="14" fill="#10202a" stroke="none" stroke-width="2"/>
+  <rect x="-25" y="-17" width="10" height="21" rx="10" fill="#83edc4" stroke="none" stroke-width="2"/>
+  <rect x="-38" y="37" width="26" height="12" rx="10" fill="#83edc4" stroke="none" stroke-width="2"/>
+  <rect x="15" y="-17" width="10" height="21" rx="10" fill="#83edc4" stroke="none" stroke-width="2"/>
+  <rect x="12" y="37" width="26" height="12" rx="10" fill="#83edc4" stroke="none" stroke-width="2"/>
+  </g>
+  <path d="M177 258H379L692 258" stroke="#77909d" stroke-width="4" fill="none" stroke-dasharray="8 12"/>
+  <path d="M177 258L379 258" stroke="#83edc4" stroke-width="6" fill="none" stroke-dasharray="none"/>
+  <path d="M379 258L638 95" stroke="#ffd598" stroke-width="6" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(638 95) scale(1) rotate(-32.18399780634132)" opacity="1">
+  <path d="M0 0L-17 -8L-14 0L-17 8Z" stroke="#ffd598" stroke-width="2" fill="#ffd598" stroke-dasharray="none"/>
+  </g>
+  <circle cx="190" cy="258" r="7" fill="#83edc4" stroke="none" stroke-width="3"/>
+  <circle cx="242" cy="258" r="7" fill="#83edc4" stroke="none" stroke-width="3"/>
+  <circle cx="294" cy="258" r="7" fill="#83edc4" stroke="none" stroke-width="3"/>
+  <circle cx="346" cy="258" r="7" fill="#83edc4" stroke="none" stroke-width="3"/>
+  <rect x="290.5" y="85" width="177" height="48" rx="9" fill="#10202a" stroke="#ffd598" stroke-width="2"/>
+  <text x="379" y="117" font-size="24" text-anchor="middle" fill="#ffd598">Edit script</text>
+  <path d="M379 138L379 239" stroke="#ffd598" stroke-width="3" fill="none" stroke-dasharray="5 9"/>
+  <circle cx="379" cy="258" r="14" fill="#10202a" stroke="#ffd598" stroke-width="3"/>
+  <g transform="translate(683 73) scale(0.64) rotate(0)" opacity="1">
+  <path d="M0 -38L0 -59" stroke="#ffd598" stroke-width="6" fill="none" stroke-dasharray="none"/>
+  <circle cx="0" cy="-60" r="7" fill="#ffd598" stroke="none" stroke-width="3"/>
+  <rect x="-52" y="-41" width="104" height="74" rx="19" fill="#ffd598" stroke="none" stroke-width="2"/>
+  <rect x="-41" y="-27" width="82" height="42" rx="14" fill="#10202a" stroke="none" stroke-width="2"/>
+  <rect x="-25" y="-17" width="10" height="21" rx="10" fill="#ffd598" stroke="none" stroke-width="2"/>
+  <rect x="-38" y="37" width="26" height="12" rx="10" fill="#ffd598" stroke="none" stroke-width="2"/>
+  <rect x="15" y="-17" width="10" height="21" rx="10" fill="#ffd598" stroke="none" stroke-width="2"/>
+  <rect x="12" y="37" width="26" height="12" rx="10" fill="#ffd598" stroke="none" stroke-width="2"/>
+  </g>
+  <text x="593" y="313" font-size="23" text-anchor="middle" fill="#77909d">Old path</text>
+  </g>
+</svg>

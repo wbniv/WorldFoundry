@@ -26,6 +26,7 @@ def main():
     sources = json.loads(SOURCES.read_text())
     previous = json.loads(LOCK.read_text()) if LOCK.exists() else {}
     records = {}
+    expected = set()
     errors = []
     if not args.check:
         MEDIA.mkdir(exist_ok=True)
@@ -36,8 +37,16 @@ def main():
         if not src.is_relative_to(ROOT) or not src.is_file():
             errors.append(f'{name}: missing source {src}')
             continue
-        target = MEDIA / (name + '.webp')
+        suffix = '.svg' if src.suffix == '.svg' and 'width' not in recipe else '.webp'
+        target = MEDIA / (name + suffix)
+        expected.add(target)
         record = dict(recipe, source_hash=digest(src))
+        for dependency in recipe.get('inputs', []):
+            source = (ROOT / dependency).resolve()
+            if not source.is_relative_to(ROOT) or not source.is_file():
+                errors.append(f'{name}: missing input {dependency}')
+                continue
+            record.setdefault('input_hashes', {})[dependency] = digest(source)
         if target.exists():
             record['output_hash'] = digest(target)
         if not target.exists() or previous.get(name) != record:
@@ -47,19 +56,25 @@ def main():
             with tempfile.TemporaryDirectory(dir=MEDIA) as tmp:
                 output = Path(tmp) / target.name
                 if 'width' in recipe:
-                    subprocess.run(['convert', str(src), '-resize', f"{recipe['width']}x>",
+                    picture = src
+                    if 'time' in recipe:
+                        picture = Path(tmp) / 'frame.png'
+                        subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(recipe['time']),
+                                        '-i', str(src), '-frames:v', '1', str(picture)], check=True)
+                    crop = ['-crop', recipe['crop'], '+repage'] if 'crop' in recipe else []
+                    subprocess.run(['convert', str(picture), *crop, '-resize', f"{recipe['width']}x>",
                                     '-quality', str(recipe['quality']), str(output)], check=True)
                 else:
-                    if src.suffix != '.webp':
-                        raise ValueError(f'{name}: only WebP can be copied directly')
+                    if src.suffix not in ('.webp', '.svg'):
+                        raise ValueError(f'{name}: only SVG or WebP can be copied directly')
                     shutil.copyfile(src, output)
                 output.replace(target)
             record['output_hash'] = digest(target)
             print('Updated', target.name)
         records[name] = record
 
-    for path in MEDIA.glob('*.webp'):
-        if path.stem not in sources:
+    for path in MEDIA.iterdir():
+        if path not in expected:
             errors.append(f'Unreferenced output {path.name}')
     if args.check and previous.keys() != sources.keys():
         errors.append('Source list changed')

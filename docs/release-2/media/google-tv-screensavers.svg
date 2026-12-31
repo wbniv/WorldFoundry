@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" width="780" height="400" role="img">
+  <title>The same landscape scene composed for wide and tall screens.</title>
+  <defs>
+    <linearGradient id="sky" x2=".85" y2="1"><stop stop-color="#3a3153"/><stop offset="1" stop-color="#191929"/></linearGradient>
+    <pattern id="graph" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#c7afff" opacity=".14"/></pattern>
+  </defs>
+  <rect width="780" height="400" fill="url(#sky)"/>
+  <rect width="780" height="400" fill="url(#graph)"/>
+  <g stroke-linejoin="round" stroke-linecap="round" font-family="Space Grotesk,DejaVu Sans,sans-serif" font-weight="bold">
+  <rect x="63" y="77.5" width="400" height="223" rx="12" fill="#10202a" stroke="#83edc4" stroke-width="4"/>
+  <path d="M263 300.5L263 322.5" stroke="#83edc4" stroke-width="6" fill="none" stroke-dasharray="none"/>
+  <path d="M171 323.5L355 323.5" stroke="#83edc4" stroke-width="5" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(263 232) scale(1.84) rotate(0)" opacity="1">
+  <circle cx="52" cy="-49" r="22" fill="#ffd598" stroke="none" stroke-width="3"/>
+  <path d="M-95 16L-21 -66L18 -20L41 -38L95 16Z" stroke="#8edcff" stroke-width="3" fill="#8edcff" stroke-dasharray="none"/>
+  <path d="M-52 -31L-21 -66L6 -34L-20 -43Z" stroke="#f2ede6" stroke-width="2" fill="#f2ede6" stroke-dasharray="none"/>
+  </g>
+  <rect x="527.5" y="33.5" width="163" height="289" rx="12" fill="#10202a" stroke="#ffd598" stroke-width="4"/>
+  <path d="M609 322.5L609 344.5" stroke="#ffd598" stroke-width="6" fill="none" stroke-dasharray="none"/>
+  <path d="M571.51 345.5L646.49 345.5" stroke="#ffd598" stroke-width="5" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(609 189) scale(0.79) rotate(0)" opacity="1">
+  <circle cx="52" cy="-49" r="22" fill="#ffd598" stroke="none" stroke-width="3"/>
+  <path d="M-95 16L-21 -66L18 -20L41 -38L95 16Z" stroke="#8edcff" stroke-width="3" fill="#8edcff" stroke-dasharray="none"/>
+  <path d="M-52 -31L-21 -66L6 -34L-20 -43Z" stroke="#f2ede6" stroke-width="2" fill="#f2ede6" stroke-dasharray="none"/>
+  </g>
+  </g>
+</svg>

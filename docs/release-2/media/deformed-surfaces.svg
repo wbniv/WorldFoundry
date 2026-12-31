@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" width="780" height="400" role="img">
+  <title>The normal turns with a tilted face.</title>
+  <defs>
+    <linearGradient id="sky" x2=".85" y2="1"><stop stop-color="#173f50"/><stop offset="1" stop-color="#101e31"/></linearGradient>
+    <pattern id="graph" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#8edcff" opacity=".14"/></pattern>
+  </defs>
+  <rect width="780" height="400" fill="url(#sky)"/>
+  <rect width="780" height="400" fill="url(#graph)"/>
+  <g stroke-linejoin="round" stroke-linecap="round" font-family="Space Grotesk,DejaVu Sans,sans-serif" font-weight="bold">
+  <g transform="translate(213 225) scale(1) rotate(0)" opacity="1">
+  <g transform="translate(0 0) scale(1) rotate(0)" opacity="1">
+  <path d="M-148 34L-80 -34H150L76 34Z" stroke="#8edcff" stroke-width="4" fill="#1c526d" stroke-dasharray="none"/>
+  <path d="M-80 -34L76 34" stroke="#8edcff" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <path d="M0 0L0 -150" stroke="#83edc4" stroke-width="6" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(0 -150) scale(1) rotate(-90)" opacity="1">
+  <path d="M0 0L-17 -8L-14 0L-17 8Z" stroke="#83edc4" stroke-width="2" fill="#83edc4" stroke-dasharray="none"/>
+  </g>
+  <path d="M22 0V-22H0" stroke="#ffd598" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <circle cx="0" cy="0" r="7" fill="#ffd598" stroke="none" stroke-width="3"/>
+  </g>
+  </g>
+  <text x="213" y="363" font-size="24" text-anchor="middle" fill="#f2ede6">Original face</text>
+  <g transform="translate(574 225) scale(1) rotate(0)" opacity="1">
+  <path d="M0 0L0 -145" stroke="#77909d" stroke-width="4" fill="none" stroke-dasharray="7 9"/>
+  <g transform="translate(0 0) scale(1) rotate(-32)" opacity="1">
+  <path d="M-148 34L-80 -34H150L76 34Z" stroke="#8edcff" stroke-width="4" fill="#1c526d" stroke-dasharray="none"/>
+  <path d="M-80 -34L76 34" stroke="#8edcff" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <path d="M0 0L0 -150" stroke="#83edc4" stroke-width="6" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(0 -150) scale(1) rotate(-90)" opacity="1">
+  <path d="M0 0L-17 -8L-14 0L-17 8Z" stroke="#83edc4" stroke-width="2" fill="#83edc4" stroke-dasharray="none"/>
+  </g>
+  <path d="M22 0V-22H0" stroke="#ffd598" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <circle cx="0" cy="0" r="7" fill="#ffd598" stroke="none" stroke-width="3"/>
+  </g>
+  </g>
+  <text x="574" y="363" font-size="24" text-anchor="middle" fill="#f2ede6">After deformation</text>
+  </g>
+</svg>
