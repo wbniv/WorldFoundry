@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-29](https://github.com/wbniv/WorldFoundry/commit/5b071626d) | Android APKs are built in a container, and the release gate requires it |
 | [2026-12-29](https://github.com/wbniv/WorldFoundry/commit/62dcbea60) | Web editor and JavaScript-only HOWTO build and run in containers |
 | [2026-12-29](https://github.com/wbniv/WorldFoundry/commit/16e76af92) | Release gate: fix six size-report findings and check each on every release build |
 | [2026-11-28](https://github.com/wbniv/WorldFoundry/commit/153ec22c9) | docs: CI is local now; Cuckoo Village Houses/Trees sliders; fl_walk; level verdicts |
@@ -11,6 +12,11 @@
 | [2026-04-30](https://github.com/wbniv/WorldFoundry/commit/b10d115fc) | chore: baseline standardization — hooks, CLAUDE.md, migrate prompts/ |
 
 <!--history-meta v1
+5b071626d	author	Will Norris
+5b071626d	added	4
+5b071626d	deleted	2
+5b071626d	files	1
+5b071626d	body	docker/Dockerfile.android-build (wf-android-build:local) holds the pinned SDK,\nNDK 26.2.11394342, JDK 21 and the Android Rust targets. scripts/android-gradle.sh\nruns Gradle in it, with the Gradle cache in the volume wf-gradle-cache and the\nhost's debug keystore read-only, and every caller goes through it. Each release\nAPK carries assets/wf-build-stamp.json; the gate's container-build check fails an\nAPK that host Gradle built.\n\nRemoved: the Taskfile's JAVA_HOME search and ANDROID_HOME entries, and\nandroid-sdk-install as a build dependency. TODO.md: the three lines the deferral\nhook added with the plan are taken out again.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQagEPKbpXVLuM9GAx
 62dcbea60	author	Will Norris
 62dcbea60	added	2
 62dcbea60	deleted	2

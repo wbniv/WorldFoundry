@@ -267,7 +267,7 @@ def producers(root: Path, per_level_rosters: bool = True) -> list[dict]:
             continue
         args = args.format(condo_blend=condo_blend)
         # task condo-textures, a dependency of the condo tasks
-        pre = ("cargo build --release --manifest-path wftools/wf_attr_edit/Cargo.toml --bin catalog\n"
+        pre = ("python3 scripts/level_tools.py wf_attr_edit\n"
                "python3 wflevels/condo_639_640/make_site_textures.py render\n"
                if name.startswith("condo_") and (root / "wflevels/condo_639_640/make_site_textures.py").is_file() else "")
         add(f"blender:{name}", [name], in_blender(

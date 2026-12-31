@@ -6,7 +6,7 @@ if [[ -z "${WF_IN_CONTAINER:-}" ]]; then
     echo "run inside the Blender container" >&2
     exit 1
 fi
-cargo build -q --release --locked --manifest-path wftools/oas2oad-rs/Cargo.toml
+python3 scripts/level_tools.py oas2oad-rs
 export WF_PREP_CXX_VERSION
 WF_PREP_CXX_VERSION="$(g++ --version)"
 python3 scripts/build_node.py --state build-docker/build-nodes/prep.json \

@@ -1078,20 +1078,7 @@ tasks:
   tools-build:
     desc: "Build the Rust level tools (iffcomp-rs, levcomp-rs, textile-rs) in release mode; build_level_binary.sh needs all three"
     cmds:
-      - cargo build --release --manifest-path wftools/iffcomp-rs/Cargo.toml
-      - cargo build --release --manifest-path wftools/levcomp-rs/Cargo.toml
-      - cargo build --release --manifest-path wftools/textile-rs/Cargo.toml
-    sources:
-      - wftools/iffcomp-rs/src/**/*.rs
-      - wftools/levcomp-rs/src/**/*.rs
-      - wftools/textile-rs/src/**/*.rs
-      - wftools/wf_iff/src/**/*.rs
-      - wftools/wf_oad/src/**/*.rs
-      - wftools/*/Cargo.toml
-    generates:
-      - wftools/iffcomp-rs/target/release/iffcomp
-      - wftools/levcomp-rs/target/release/levcomp
-      - wftools/textile-rs/target/release/textile
+      - python3 scripts/level_tools.py iffcomp-rs levcomp-rs textile-rs
 
   baseline:generate:
     desc: "Generate a new empty-scene baseline Blender file; never overwrites baseline.blend"
@@ -1140,9 +1127,7 @@ tasks:
   build-test-tools:
     desc: "Build the Rust tools the baseline and settings tests link against or run (wf_attr_edit library and catalog, oas2oad, cdpack); a no-op when up to date. tests/conftest.py skips a suite with this command in its reason when one is missing"
     cmds:
-      - cargo build --release --manifest-path wftools/wf_attr_edit/Cargo.toml
-      - cargo build --release --manifest-path wftools/oas2oad-rs/Cargo.toml
-      - cargo build --release --manifest-path wftools/cdpack-rs/Cargo.toml
+      - python3 scripts/level_tools.py wf_attr_edit oas2oad-rs cdpack-rs
 
   test-baseline:
     desc: "Baseline and settings suites (teapots, field types, main cd.iff manifest, runtime options, host, touch examples, level memory, capabilities), with the build outputs they need declared as deps"
@@ -1166,7 +1151,7 @@ tasks:
   build-cd-iff:
     desc: "Assemble wfsource/source/game/cd.iff from shell.fth + the levels of wflevels/main-cd.manifest, in manifest order = TOC index (SMB W1-1=0 … baseline=7). To add a level, append a line to that manifest (docs/level-building.md)"
     cmds:
-      - cargo build --release --manifest-path wftools/cdpack-rs/Cargo.toml
+      - python3 scripts/level_tools.py cdpack-rs
       # The level list, its order and the rules for changing it live in wflevels/main-cd.manifest;
       # scripts/build-main-cd.py (via scripts/cd_manifest.py) packs it, and wflevels/baseline/verify.py
       # and tests/level_menu_harness.py read the same file. Order = TOC index: shell.fth boots level 0
@@ -1180,7 +1165,7 @@ tasks:
       # Not OUT: run_aquarium_checks.py takes OUT= for its screenshot dir, and Task reads env vars.
       CD_OUT: '{{.CD_OUT | default "wflevels/aquarium-cd.iff"}}'
     cmds:
-      - cargo build --release --manifest-path wftools/cdpack-rs/Cargo.toml
+      - python3 scripts/level_tools.py cdpack-rs
       # The same recipe as build-cd-iff with one level: shell.fth's first run writes LEVEL_TO_RUN = 0,
       # the aquarium never writes it, so the game stays in the tank. The generated bundle is rebuilt
       # when its standalone level, shell, font or packer changes.
@@ -1195,7 +1180,7 @@ tasks:
     vars:
       CD_OUT: '{{.CD_OUT | default "wflevels/condo-cd.iff"}}'
     cmds:
-      - cargo build --release --manifest-path wftools/cdpack-rs/Cargo.toml
+      - python3 scripts/level_tools.py cdpack-rs
       # Same recipe as build-cd-iff-aquarium. The local wflevels/condo-cd.iff is checked against
       # wflevels/condo_639_640-standalone.iff by tests/test_condo_android.py: rebuild it whenever the level changes.
       - python3 scripts/pack-game-bundle.py condo '{{.CD_OUT}}'
@@ -1208,7 +1193,7 @@ tasks:
     vars:
       CD_OUT: '{{.CD_OUT | default "wflevels/smb-cd.iff"}}'
     cmds:
-      - cargo build --release --manifest-path wftools/cdpack-rs/Cargo.toml
+      - python3 scripts/level_tools.py cdpack-rs
       - python3 scripts/pack-game-bundle.py smb '{{.CD_OUT}}'
 
   snowgoons-yard:
@@ -1254,7 +1239,7 @@ tasks:
     vars:
       CD_OUT: '{{.CD_OUT | default "wflevels/snowgoons-cd.iff"}}'
     cmds:
-      - cargo build --release --manifest-path wftools/cdpack-rs/Cargo.toml
+      - python3 scripts/level_tools.py cdpack-rs
       - python3 scripts/pack-game-bundle.py snowgoons '{{.CD_OUT}}'
 
   build-cd-iff-qbert:
@@ -1262,7 +1247,7 @@ tasks:
     vars:
       CD_OUT: '{{.CD_OUT | default "wflevels/qbert-cd.iff"}}'
     cmds:
-      - cargo build --release --manifest-path wftools/cdpack-rs/Cargo.toml
+      - python3 scripts/level_tools.py cdpack-rs
       - python3 scripts/pack-game-bundle.py qbert '{{.CD_OUT}}'
 
   run-marble-3d-astra:
@@ -1328,7 +1313,7 @@ tasks:
       # Task does not expand $HOME inside `sources:` globs — use the template env lookup.
       CONDO_BLEND: '{{.CONDO_BLEND | default (printf "%s/docs/aircon/units-639-640.blend" (env "HOME"))}}'
     cmds:
-      - cargo build --release --manifest-path wftools/wf_attr_edit/Cargo.toml --bin catalog
+      - python3 scripts/level_tools.py wf_attr_edit
       - |
         set -euo pipefail
         blender --factory-startup --background --python-exit-code 1 \
@@ -1859,7 +1844,7 @@ tasks:
   bundles-build:
     desc: "Build local desktop, Android game, Clocks and Aquarium bundles from committed standalone levels."
     cmds:
-      - cargo build --release --locked --manifest-path wftools/cdpack-rs/Cargo.toml
+      - python3 scripts/level_tools.py cdpack-rs
       - python3 scripts/build-main-cd.py
       - python3 scripts/pack-game-bundle.py condo wflevels/condo-cd.iff
       - python3 scripts/pack-game-bundle.py smb wflevels/smb-cd.iff
@@ -1918,7 +1903,7 @@ tasks:
         printf '%s\n' 'title WF Clocks (two-entry test)' 'prompt Choose a clock' \
           'level minute_machine-standalone.iff | Minute Machine | Minute Machine' \
           'level minute_machine_b-standalone.iff | Minute Machine (second entry) | Minute Machine B' > "$d/clocks-menu.manifest"
-      - scripts/in-linux-container.sh bash -c 'set -euo pipefail; d=android/screensaver/build/clocks-two-entry; cargo build --release --quiet --manifest-path wftools/cdpack-rs/Cargo.toml; python3 scripts/pack-clocks-bundle.py --manifest "$d/clocks-menu.manifest" --output "$d/clocks-cd.iff" --no-link'
+      - scripts/in-linux-container.sh bash -c 'set -euo pipefail; d=android/screensaver/build/clocks-two-entry; python3 scripts/level_tools.py cdpack-rs; python3 scripts/pack-clocks-bundle.py --manifest "$d/clocks-menu.manifest" --output "$d/clocks-cd.iff" --no-link'
       - |
         set -euo pipefail
         d="$PWD/android/screensaver/build/clocks-two-entry"
@@ -1950,7 +1935,7 @@ tasks:
           git show "$third:wflevels/triple_axis_tourbillon-standalone.iff" > "$d/triple_axis_tourbillon_code_painted-standalone.iff"
           echo 'level triple_axis_tourbillon_code_painted-standalone.iff | Tourbillon, code-painted textures | Tourbillon Code' >> "$d/clocks-menu.manifest"
         fi
-      - scripts/in-linux-container.sh bash -c 'set -euo pipefail; d=android/screensaver/build/clocks-tourbillon-test; cargo build --release --quiet --manifest-path wftools/cdpack-rs/Cargo.toml; python3 scripts/pack-clocks-bundle.py --manifest "$d/clocks-menu.manifest" --output "$d/clocks-cd.iff" --no-link'
+      - scripts/in-linux-container.sh bash -c 'set -euo pipefail; d=android/screensaver/build/clocks-tourbillon-test; python3 scripts/level_tools.py cdpack-rs; python3 scripts/pack-clocks-bundle.py --manifest "$d/clocks-menu.manifest" --output "$d/clocks-cd.iff" --no-link'
       - |
         set -euo pipefail
         d="$PWD/android/screensaver/build/clocks-tourbillon-test"
@@ -2472,7 +2457,7 @@ tasks:
     vars:
       CD_OUT: '{{.CD_OUT | default "wflevels/smb-menu-cd.iff"}}'
     cmds:
-      - cargo build --release --manifest-path wftools/cdpack-rs/Cargo.toml
+      - python3 scripts/level_tools.py cdpack-rs
       # The manifest lists the levels (paths relative to it) and their menu names; shell-menu.fth
       # writes LEVEL_TO_RUN = -1 so the engine shows the menu (game/level_menu.cc).
       - python3 scripts/pack-game-bundle.py smb-menu '{{.CD_OUT}}'

@@ -34,14 +34,12 @@ Environment:
 EOF
 }
 
-# Build what the level build runs, for the toolchain of the place it runs in. Cargo is a
-# no-op when nothing changed. wf_core is the add-on's Rust extension (abi3, Python 3.10+);
+# Put what the level build runs in place, for the toolchain of the place it runs in: from the
+# store every checkout shares, compiled only when the store lacks this version. wf_core is the add-on's Rust extension (abi3, Python 3.10+);
 # it sits beside the add-on, where wf_blender/__init__.py imports it.
 wf_level_build_tools() {
-    local root="$1" crate
-    for crate in iffcomp-rs levcomp-rs textile-rs wf_py; do
-        cargo build -q --release --locked --manifest-path "$root/wftools/$crate/Cargo.toml"
-    done
+    local root="$1"
+    python3 "$root/scripts/level_tools.py" iffcomp-rs levcomp-rs textile-rs cdpack-rs wf_attr_edit wf_py
     cmp -s "$root/wftools/wf_py/target/release/libwf_core.so" "$root/wftools/wf_blender/wf_core.so" \
         || cp "$root/wftools/wf_py/target/release/libwf_core.so" "$root/wftools/wf_blender/wf_core.so"
 }

@@ -84,8 +84,6 @@ update_in_container() {
     source scripts/level-build.sh
     log "tools (cargo, $(cargo --version | cut -d' ' -f2)); $(blender --version | head -1)"
     step wf_level_build_tools "$root"
-    step cargo build -q --release --locked --manifest-path wftools/cdpack-rs/Cargo.toml
-    step cargo build -q --release --locked --manifest-path wftools/wf_attr_edit/Cargo.toml --bin catalog
     export WF_BUILD_BLENDER_VERSION
     WF_BUILD_BLENDER_VERSION="$(blender --version)"
 

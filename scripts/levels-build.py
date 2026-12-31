@@ -216,10 +216,7 @@ def main() -> int:
     log(f"tools, in the Blender image {IMAGE} ({image.stdout.strip()[7:19]})")
     t0 = time.monotonic()
     tools = {"name": "tools", "env": BLENDER_ENV, "command": in_blender(
-        "source scripts/level-build.sh\nwf_level_build_tools /src\n"
-        "for c in cdpack-rs wf_attr_edit; do\n"
-        "  cargo build -q --release --locked --manifest-path wftools/$c/Cargo.toml\n"
-        "done\n")}
+        "source scripts/level-build.sh\nwf_level_build_tools /src\n")}
     rc = run_one(tools, ROOT, OUT / "logs" / "tools.log")
     if rc != 0:
         log(f"tools FAILED ({rc}) in {time.monotonic() - t0:.0f} s: {error_line(OUT / 'logs' / 'tools.log')}")

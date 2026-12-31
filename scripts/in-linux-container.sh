@@ -38,6 +38,9 @@ Environment:
   WF_CONTAINER_MOUNTS   space-separated extra bind mounts, HOST:CONTAINER[:ro] (no spaces
                         inside an entry), e.g. the Android SDK for the native-test APK:
                         /home/will/android-sdk-local:/opt/android-sdk:ro
+  WF_LEVEL_TOOLS_STORE  the compiled level tools all checkouts share (default
+                        ~/.cache/wf-level-tools, mounted at /level-tools; "off" for none):
+                        scripts/level_tools.py
   WF_BLENDER_DOCKERFILE the Dockerfile for blender's first build (default Dockerfile.blender;
                         Dockerfile.blender.public where the lab registry is unreachable)
   WF_BLENDER_IMAGE      the blender image tag (default wf-blender:local)
@@ -89,6 +92,14 @@ done
 for entry in ${WF_CONTAINER_MOUNTS:-}; do
     extra+=(-v "$entry")
 done
+# The level tools every checkout shares (scripts/level_tools.py).
+tools_store="${WF_LEVEL_TOOLS_STORE:-$HOME/.cache/wf-level-tools}"
+if [ "$tools_store" = off ]; then
+    extra+=(-e WF_LEVEL_TOOLS_STORE=off)
+else
+    mkdir -p "$tools_store"
+    extra+=(-v "$tools_store":/level-tools -e WF_LEVEL_TOOLS_STORE=/level-tools)
+fi
 # Files must come out owned by the calling user. A rootful daemon maps container
 # uids 1:1, so run as $(id -u). A rootless daemon maps container uid 0 to the
 # calling user and every other uid to an unprivileged sub-uid that cannot write

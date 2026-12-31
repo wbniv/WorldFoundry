@@ -51,6 +51,8 @@ Builds, tests and engine runs happen in containers, never on the host. The one e
 | `blender` | `wf-blender:local` ([`docker/Dockerfile.blender`](docker/Dockerfile.blender), `task blender-image`) | Ubuntu 26.04, the host's Blender | `blender --background` level generation (`wflevels/*/build.sh`), Cycles renders for reviews. No GL: use CPU Cycles, not Workbench/EEVEE |
 | `blender` + `WF_BLENDER_DOCKERFILE=Dockerfile.blender.public` | same, from bare `ubuntu:26.04` ([`docker/Dockerfile.blender.public`](docker/Dockerfile.blender.public), `task blender-image-public`) | Ubuntu 26.04 | CI and builds outside the lab |
 
+The level tools (iffcomp, levcomp, textile, cdpack, catalog, oas2oad, prep) are compiled once per machine and shared by every checkout: `python3 scripts/level_tools.py [TOOL…]` puts them at their usual paths from `~/.cache/wf-level-tools`, inside a container or on the host. Use it instead of `cargo build` for these crates ([plan](docs/plans/2026-12-31-shared-level-tools.md)).
+
 `linux-test` is still on 24.04 while the host and the Blender image are on 26.04 (resolute).
 
 ## Coordinate Systems
