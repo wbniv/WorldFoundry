@@ -28,6 +28,7 @@
     int32 Grid;        /* Default: 1 */
     int32 Playervisible;        /* Default: 1 */
     int32 Rulers;        /* Default: 1 */
+    int32 Treedetail;               /* Minumum: 0 Maximum: 1 Default: 0 */
 	int32 Showframerate;               /* Minumum: 0 Maximum: 1 Default: 1 */
 	int32 Maximumsurfaceheight;               /* Minumum: 0 Maximum: 4320 Default: 0 */
 	int32 Mipmapping;               /* Minumum: 0 Maximum: 1 Default: 1 */
