@@ -1,0 +1,33 @@
+{
+  "workflow": "record",
+  "app": "qbert",
+  "panel": "require-hidden",
+  "warmup": 2,
+  "duration": 16,
+  "input_script": [
+    {
+      "at": 0.5,
+      "key": "DPAD_CENTER",
+      "action": "hold",
+      "ms": 100
+    },
+    {
+      "at": 2,
+      "capture": "before"
+    },
+    {
+      "at": 4,
+      "key": "DPAD_RIGHT",
+      "action": "hold",
+      "ms": 500
+    },
+    {
+      "at": 6,
+      "capture": "after-release"
+    },
+    {
+      "at": 10,
+      "capture": "still-stopped"
+    }
+  ]
+}

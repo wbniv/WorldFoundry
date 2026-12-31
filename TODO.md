@@ -49,8 +49,8 @@
   - [x] 2026‑12‑31: rebuilt the ignored [Discus outputs](wflevels/discus_asset/README.md) (96 MB); every texture and level file matched byte for byte.
   - [x] 2026‑12‑31: deleted those 73 Discus outputs with Will’s approval.
   - [x] 2026‑12‑31: sorted 42 stray device-job folders. All 38 Clocks screensaver jobs succeeded; kept the three pictures the [Midnight Painters report](docs/diagnostics/midnight-painters-2026-12-20/deployment.md) cites and the [Bomberman install outcomes](docs/diagnostics/bomberman-chromecast/installs-2026-12-28.md).
-  - [ ] Delete those 42 folders once Will approves. Never commit the phone’s: they list personal apps, and this repo is public.
-  - [ ] Remove stale bytecode elsewhere.
+  - [x] 2026‑12‑31: deleted those 42 folders with Will’s approval, and removed two October phone logs from the repo (they stay in Git history). Never commit a phone’s foreground dumps: they list personal apps and links, and this repo is public.
+  - [x] 2026‑12‑31: deleted the crown benchmark levels (rebuilt identically from `49f031ef4`), `TODO.md.orig`, a saved Wikipedia page, a map query result, a PDF of old lighting diffs, an unused diagram, and Python caches. Committed the two coordinator recipes.
   - [x] Matched all three December 13 Clocks APKs against the SHA-256 values in the [checklist sweep](docs/investigations/2026-12-13-clocks-checklist-sweep.md).
   - [x] Removed 17 redundant local files and 95 expired records from 15 successful Chromecast sessions. Checked the coordinator's one-day retention window and hold list. Preserved captures and failure evidence.
   - [ ] Archive the three APKs and update links before retiring local copies.
