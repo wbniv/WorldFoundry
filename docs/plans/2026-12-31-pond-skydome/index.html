@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pond sky study • Bamboo Tipper and Pond</title>
+<style>
+*{box-sizing:border-box}body{background:#091c24;color:#edf4df;font:17px/1.45 system-ui;margin:0}main{width:min(1120px,96%);margin:24px auto}h1,h2,p{margin:0}h1{font:normal clamp(30px,5vw,48px) Georgia,serif}small{letter-spacing:.16em;font-size:13px;text-transform:uppercase;font-weight:bold;color:#f6c27b}section{margin:20px 0;background:#102e35}canvas{width:100%;display:block}p{margin:8px 0 18px;max-width:88ch;color:#c1d9d2}.bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;padding:12px;background:#173c40;position:sticky;top:0;z-index:1}input{accent-color:#ffba63;vertical-align:middle;max-width:32vw}input[type=range]{width:170px}button{background:#25545a;color:white;border:1px solid #719b9c;border-radius:4px;padding:7px 12px;font:inherit;cursor:pointer}button[aria-pressed=true]{background:#f6c27b;color:#102e35}output{color:#ffd694;font-variant-numeric:tabular-nums}a{color:#ffd694}label{white-space:nowrap}#orbit{cursor:grab;touch-action:pan-y}
+</style>
+<main>
+<small>Garden clock &nbsp; / &nbsp; Design study</small>
+<h1>A horizon all the way around</h1>
+<p>Drag the wireframe to turn it. Scrub the actual slow camera path to see where the top of the picture meets the sky. The drawings show proposed geometry.</p>
+<div class="bar">
+<button id="wide">Wide</button><button id="near">Tipper</button>
+<label>Camera <input id="time" type="range" min="0" max="599" value="300"><output id="sec"></output></label>
+<label>Orbit <input id="yaw" type="range" min="-180" max="180" value="-27"></label>
+<label><input type="checkbox" checked id="cut"> Cutaway</label>
+</div>
+<section><canvas id="orbit" width="2240" height="1110" aria-label="Perspective study of a dome centred on the camera, orbit and pond"></canvas></section>
+<section><canvas id="slice" width="2240" height="840" aria-label="Vertical section through the camera showing the sky mesh continuing below the horizon"></canvas></section>
+<section><canvas id="dial" width="2240" height="1080" aria-label="Plan of twelve stones and elevation of the fixed lantern"></canvas></section>
+<div id="groveControls">
+<label>Bamboo clusters <input id="clusters" type="range" min="0" max="8" value="5"></label>
+<label>Stalks per cluster <input id="stalks" type="range" min="1" max="6" value="3"></label>
+<output id="count"></output></div>
+<section><canvas id="grove" width="2240" height="820" aria-label="Seeded bamboo planting on two sections of bank"></canvas></section>
+<a href="../2026-12-31-pond-skydome.html">Read the plan and verification steps</a>
+</main>
+<script>
+const el=id=>document.getElementById(id),pi=Math.PI,tau=pi*2,rad=pi/180,C=Math.cos,S=Math.sin;
+const gold='#ffbd68',mint='#7ce4c5',sky='#8ad5ed',ink='#eef7e6',dim='#a8c7c4',bg='#102e35';
+let c;
+function begin(id,num,title,detail){
+ const canvas=el(id);c=canvas.getContext('2d');c.setTransform(2,0,0,2,0,0);c.fillStyle=bg;c.fillRect(0,0,1120,600);
+ for(let x=0;x<1120;x+=28)for(let y=84;y<560;y+=28){c.fillStyle='#21444a';c.fillRect(x,y,1.4,1.4)}
+ text(num,28,45,gold,20);text(title,78,46,ink,27);text(detail,1092,44,dim,16,'right');line([[28,68],[1092,68]],'#33585e')
+}
+function text(t,x,y,col=ink,n=17,align='left'){c.fillStyle=col;c.font='500 '+n+'px system-ui';c.textAlign=align;c.fillText(t,x,y)}
+function line(P,color,w=1,fill='',dash=[]){
+ c.beginPath();P.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.setLineDash(dash);
+ if(fill){c.closePath();c.fillStyle=fill;c.fill()}if(color){c.strokeStyle=color;c.lineWidth=w;c.stroke()}c.setLineDash([])
+}
+function dot(p,r,color){c.fillStyle=color;c.beginPath();c.arc(p[0],p[1],r,0,tau);c.fill()}
+const arc=(n,fn)=>Array.from({length:n+1},(_,i)=>fn(i/n));
+const keys=[[0,-11,10,.7,0,0],[-3,-9,7.5,-.8,.5,0],[1,-6,5,2,0,.1],[6.8,-5,3.6,5.4,0,1.2],[8,-9,6,4,0,.4],[3,-13,9,1,0,0]];
+function pose(t){
+ const k=Math.floor(t/10),u=t/10-k;
+ return keys[0].map((_,j)=>{
+ const [a,b,d,e]=[-1,0,1,2].map(i=>keys[(k+i+6)%6][j]);
+ return b+u*.5*(d-a+u*(2*a-5*b+4*d-e+u*(-a+3*b-3*d+e)))
+ })
+}
+function redraw(){
+ const t=el('time').value/10,[x,y,z,X,Y,Z]=pose(t),a=el('yaw').value*rad,b=23*rad;
+ const h=Math.hypot(X-x,Y-y),pitch=Math.atan2(Z-z,h),top=pitch+30*rad;
+ el('sec').value=' '+t.toFixed(1)+' s';
+ for(const [id,v] of [['wide',0],['near',30]])el(id).setAttribute('aria-pressed',t===v);
+ begin('orbit','01','Camera-centred dome','64 meridians   /   24 latitude bands   /   34 m radius');
+ const project=([i,j,k])=>[343+6.58*(i*C(a)-j*S(a)),308-6.58*((i*S(a)+j*C(a))*S(b)+k*C(b))];
+ const world=([i,j,k])=>project([i-x,j-y,k-z]);
+ const shell=(u,v)=>project([34*C(u)*C(v),34*S(u)*C(v),34*S(v)]);
+ for(let face=0;face<=1;face++){
+  if(face&&el('cut').checked)break;
+  for(let i=0;i<=32;i++){
+   let u=i*pi/32-a+face*pi;
+   line(arc(24,k=>shell(u,(k-.5)*pi)),face?'#45758299':'#427580',.85)
+  }
+  for(let j=1;j<24;j++){
+   let v=j*pi/24-pi/2;
+   line(arc(32,k=>shell(k*pi-a+face*pi,v)),j===12?sky:face?'#5584998c':'#5894a2',j===12?2:1)
+  }
+ }
+ const ring=(r,h)=>arc(96,k=>world([r*C(k*tau),r*S(k*tau),h]));
+ line(ring(11,.3),mint,1.5,'#1d5047cd');line(ring(4.7,0),sky,1.5,'#164050');
+ for(let i=0;i<12;i++)dot(world([4.2*C(i*pi/6),4.2*S(i*pi/6),.05]),2.5,ink);
+ line(arc(120,k=>world(pose(60*k))),gold,2.4);
+ const eye=project([0,0,0]),target=world([X,Y,Z]);
+ const edge=sign=>world([X+sign*(Y-y)*1.026,Y-sign*(X-x)*1.026,Z]);
+ line([eye,edge(1),edge(-1)],gold,1,'#ffbd682a');line([eye,target],gold,1.6);dot(eye,6,gold);
+ line([eye,[620,eye[1]],[670,252]],gold,1,'',[4,4]);line([[605,94],[605,522]],'#365662');
+ text('Sky mesh',653,128,sky,22);text('The shell moves with the eye.',653,158);text('Its panorama keeps a fixed bearing.',653,182);
+ text('Camera at '+t.toFixed(1)+' s',690,256,gold,22);
+ text('Height    '+z.toFixed(2)+' m',653,292);text('Distance from pond centre    '+Math.hypot(x,y).toFixed(2)+' m',653,320);
+ text('Garden in world space',653,389,mint,22);text('The bank stays put as the camera moves.',653,421);text('The pond radius is 4.70 m.',653,449);
+ text(el('cut').checked?'Front half hidden for inspection':'Full shell shown',28,531,dim,15);
+ begin('slice','02','What fills the top of the frame?','Vertical section   /   60° field of view');
+ // Equal scales in camera space for the angle drawing.
+ const r=(d,v)=>[210+d*6.35,164-v*6.35],end=u=>r(34*C(u),34*S(u));
+ line(arc(96,k=>end((-90+109*k)*rad)),sky,3);
+ for(let j=-12;j<=2;j++){let u=j*7.5*rad;dot(end(u),3,sky)}
+ const ground=-z-.14;
+ line([r(-18,ground),r(h+11,ground),r(h+11,ground+.85),r(h+9,ground+.4),r(h+6,ground)],mint,2,'#225b4d');
+ const eye2=r(0,0);
+ line([eye2,...arc(40,k=>end(top-k*pi/3))],gold,1.5,'#fbbb6120');
+ line([r(-18,0),r(39,0)],dim,1,'',[6,6]);
+ line([eye2,end(pitch)],gold,1,'',[3,4]);dot(eye2,5,gold);
+ text('Eye',178,146,gold,16);text('Horizon',465,170,dim,16);
+ text('Bank',104,ground*-6.35+191,mint);text('Below eye level',407,353,sky);
+ text('Upper ray   '+(top>0?'+':'')+(top/rad).toFixed(1)+'°',612,136,gold,24);
+ text('At the wide view it points down 12.2°.',612,178);text('At the tipper it points up 5.2°.',612,206);
+ text('Carry the landscape below the horizon.',612,276,mint,19);
+ text('A hemisphere ending at eye level would',612,312);text('leave a gap above the far bank.',612,338);
+ text('Angular section · bank position schematic',28,399,dim,15)
+}
+function lantern(){
+ begin('dial','03','One fixed landmark, one moving hand','Plan view   /   proposed lantern elevation');
+ const P=(x,y)=>[267+x*34,308-y*34];
+ function circle(r,color,fill,dash=[]){line(arc(100,k=>P(r*C(tau*k),r*S(tau*k))),color,1.6,fill,dash)}
+ circle(4.7,sky,'#164353');circle(3.55,gold,'',[5,5]);circle(2.85,mint,'',[3,5]);
+ for(let i=0;i<12;i++)dot(P(4.2*S(i*pi/6),4.2*C(i*pi/6)),11,'#92aaa4');
+ const square=([x,y],r,col)=>line([[x-r,y-r],[x+r,y-r],[x+r,y+r],[x-r,y+r]],ink,1.5,col);
+ square(P(0,5.12),14,gold);text('12',267,104,gold,19,'center');
+ const f=P(-3.04,1.83);square(f,8,gold);line([f,[116,223],[39,223]],gold);
+ text('Hour',39,214,gold);const fish=P(2.12,1.9);dot(fish,6,mint);line([fish,[413,224],[499,224]],mint);text('Minute',440,211,mint);
+ text('Twelve plain stones   ·   radius 4.20 m',267,502,ink,17,'center');
+ line([[545,100],[545,509]],'#3b6268');
+ const l=(x,y)=>[790+x*192,464-y*192];
+ const profile=(points,col,fill)=>line([...points,...points.slice().reverse().map(([x,z])=>[-x,z])].map(([x,z])=>l(x,z)),col,1.7,fill);
+ profile([[.38,0],[.38,.1],[.27,.17],[.17,.2],[.14,.63],[.23,.68],[.35,.7],[.35,.79],[.27,.83]],mint,'#365c59');
+ profile([[.22,.83],[.22,1.25]],mint,'#374f4b');
+ profile([[.166,.87],[.166,1.21]],gold,'#ebac56');
+ for(const x of [-.07,.07])line([l(x,.87),l(x,1.21)],bg,4);
+ line([l(-.18,1.04),l(.18,1.04)],bg,4);
+ profile([[.42,1.25],[.42,1.31],[.23,1.37],[.12,1.47],[.07,1.48],[.05,1.55],[.08,1.59],[0,1.68]],mint,'#355a54');
+ for(const h of [0,1.68])line([l(.12,h),l(.86,h)],dim,1,'',[4,5]);
+ line([l(.8,0),l(.8,1.68)],ink);text('1.68 m',965,310,ink);
+ text('0.84 m roof',790,105,ink,17,'center');line([l(-.42,1.79),l(.42,1.79)],ink);
+ for(const side of [-1,1])line([l(side*.42,1.75),l(side*.42,1.83)],ink);
+ text('Fixed stone lantern   ·   5.12 m from centre',824,502,ink,17,'center')
+}
+for(const id of ['time','yaw','cut'])el(id).oninput=redraw;
+el('wide').onclick=()=>{el('time').value=0;redraw()};el('near').onclick=()=>{el('time').value=300;redraw()};
+let origin,angle;
+el('orbit').onpointerdown=e=>{origin=e.clientX;angle=+el('yaw').value;e.target.setPointerCapture(e.pointerId)};
+el('orbit').onpointermove=e=>{if(e.target.hasPointerCapture(e.pointerId)){el('yaw').value=(angle+(e.clientX-origin)*.7+540)%360-180;redraw()}};
+redraw();lantern();
+const sites=[[-4.141, 7.797, [[-4.372, 7.992], [-3.955, 7.56], [-3.839, 7.976], [-4.507, 7.668], [-3.673, 7.597], [-4.058, 8.177]]], [4.929, 7.478, [[5.164, 7.08], [5.303, 7.364], [5.266, 7.737], [4.669, 7.806], [4.951, 7.972], [4.855, 7.481]]], [-5.871, 5.115, [[-5.738, 5.447], [-5.849, 4.732], [-5.549, 5.05], [-6.17, 5.322], [-5.897, 5.015], [-5.416, 5.345]]], [2.198, 8.355, [[2.353, 8.637], [1.792, 8.626], [2.623, 8.13], [1.882, 8.265], [2.675, 8.46], [2.15, 8.435]]], [-1.88, 8.557, [[-1.99, 8.442], [-1.704, 8.601], [-2.197, 8.639], [-1.661, 8.892], [-1.643, 8.149], [-2.017, 9.04]]], [3.434, 6.096, [[3.432, 6.333], [3.271, 6.102], [3.531, 5.895], [3.043, 5.873], [3.598, 6.547], [3.307, 5.7]]], [-4.054, 5.72, [[-4.161, 6.031], [-3.867, 6.169], [-3.577, 5.6], [-3.938, 5.316], [-4.37, 5.775], [-4.463, 5.417]]], [6.174, 5.162, [[6.004, 4.923], [6.406, 5.035], [6.475, 4.734], [6.198, 5.346], [5.679, 5.332], [5.981, 5.56]]]];
+function grove(){
+ const n=+el('clusters').value,k=+el('stalks').value;
+ el('count').value=n+' × '+k+' = '+n*k+' stalks';
+ begin('grove','04','Bamboo on the far bank',el('count').value+'    /    seed 42');
+ const P=(x,y)=>[350+x*37,475-y*37];
+ for(const side of [-1,1]){
+ const bed=[[1.1,6],[7,4],[8,6],[5,9],[1.1,10]].map(([x,y])=>P(side*x,y));
+ line(bed,mint,1,'#174640',[6,5])
+ }
+ line(arc(64,i=>P(4.7*C(pi*i),4.7*S(pi*i))),sky,2,'#164353');
+ for(const [x,y,pts] of sites.slice(0,n)){
+ line(arc(40,i=>P(x+.68*C(tau*i),y+.68*S(tau*i))),mint,1.4,'#255853');
+ for(const [a,b] of pts.slice(0,k))dot(P(a,b),3.8,ink)
+ }
+ dot(P(0,5.12),10,gold);text('12',350,266,gold,17,'center');text('Pond',350,365,sky,20,'center');
+ text('Two planting beds',735,133,mint,23);
+ text('Alternate banks as clusters appear.',735,169);
+ text('Keep the lantern visible through the gap.',735,198);
+ text('One dot per stalk',735,261,gold,23);
+ text('Add stalks without moving the others.',735,296);
+ text('Circles reserve space for the full cluster.',735,325);
+ text('Proposed layout   /   top view',735,380,dim,15)
+}
+el('clusters').oninput=el('stalks').oninput=grove;grove();
+</script></html>
