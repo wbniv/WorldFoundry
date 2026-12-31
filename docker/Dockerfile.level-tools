@@ -1,0 +1,15 @@
+# The Blender level-build image: the base from docker/Dockerfile.blender (or .public) plus the level tools
+# of the checkout it was built from, compiled with the base's pinned Rust, so a new machine starts with them.
+# scripts/build-blender-image.sh builds both steps; its --tools option builds only this one.
+#
+# scripts/level_tools.py uses a copy only when its source is exactly the checkout's; after a tool change it
+# compiles once into the shared store instead, so this image may lag. The source comes from the "level-tools"
+# build context, which the script prepares. Plan: docs/plans/2026-12-31-shared-level-tools.md.
+ARG BASE=wf-blender-base:local
+FROM ${BASE}
+RUN --mount=type=bind,from=level-tools,target=/level-tools-source \
+    cp -r /level-tools-source /tmp/level-tools \
+ && WF_LEVEL_TOOLS_STORE=/opt/level-tools CARGO_HOME=/tmp/cargo-build python3 /tmp/level-tools/scripts/level_tools.py \
+ && rm -rf /tmp/level-tools /tmp/cargo-build \
+ && chmod -R a+rX /opt/level-tools
+ENV WF_LEVEL_TOOLS_IMAGE=/opt/level-tools

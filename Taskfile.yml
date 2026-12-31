@@ -2500,12 +2500,17 @@ tasks:
   blender-image:
     desc: "Build the Blender level-build image (docker/Dockerfile.blender: Ubuntu 26.04 with Foundry Linux's blender package, versions pinned to an Ubuntu snapshot). wflevels/aquarium_*/build.sh run in it."
     cmds:
-      - docker build --network=host -f docker/Dockerfile.blender -t wf-blender:local docker
+      - scripts/build-blender-image.sh
 
   blender-image-public:
     desc: "Build the same Blender level-build image from bare ubuntu:26.04 (docker/Dockerfile.blender.public), for machines that cannot reach the maintainers' lab registry"
     cmds:
-      - docker build --network=host -f docker/Dockerfile.blender.public -t wf-blender:local docker
+      - scripts/build-blender-image.sh Dockerfile.blender.public
+
+  blender-image-tools:
+    desc: "Put this checkout's level tools into the Blender image (docker/Dockerfile.level-tools), keeping its Blender base: minutes instead of the full build's hour"
+    cmds:
+      - scripts/build-blender-image.sh --tools
 
   level-build-compare:
     desc: "Build each aquarium tank with host Blender and in the Blender container and compare every output by sha256: task level-build-compare [-- aquarium_betta ...]"

@@ -126,6 +126,27 @@ def test_off_compiles_in_place(machine):
     assert machine.compiles() == 1 and binary(a).is_file() and not machine.store.exists()
 
 
+def test_the_image_copy_is_used_only_when_the_store_has_none_and_the_source_matches(machine, tmp_path):
+    a, b = machine("a"), machine("b")
+    machine.run(a)
+    image = tmp_path / "image"
+    machine.store.rename(image)
+    assert "from the image: levcomp-rs" in machine.run(b, WF_LEVEL_TOOLS_IMAGE=str(image)).stderr
+    assert machine.compiles() == 1 and binary(b).read_text() == "main 1\noad 1\n"
+    (b / "wftools/wf_oad/src/lib.rs").write_text("oad 2\n")
+    assert "compiled" in machine.run(b, WF_LEVEL_TOOLS_IMAGE=str(image)).stderr
+    assert "oad 2" in binary(b).read_text()
+
+
+def test_the_exported_source_alone_gives_the_same_version(machine, tmp_path):
+    a = machine("a")
+    machine.run(a)
+    out = tmp_path / "exported"
+    subprocess.run([sys.executable, a / "scripts/level_tools.py", "--export", out, "levcomp-rs"], check=True)
+    assert not (out / "wftools/levcomp-rs/target").exists()
+    assert "from the store" in machine.run(out).stderr and machine.compiles() == 1
+
+
 def test_copies_unused_for_sixty_days_are_removed(machine):
     a = machine("a")
     old = machine.store / "levcomp-rs" / "old"
@@ -142,3 +163,10 @@ def test_every_tool_names_a_real_crate_and_its_own_output():
         assert (ROOT / "wftools" / tool).is_dir()
         assert level_tools.sources(tool)
         assert len({Path(o).name for o in outputs}) == len(outputs)
+
+
+def test_prep_compiles_from_its_listed_source_alone(tmp_path):
+    """A header missing from the list would let a change to it hand out the old prep (.hpi, 2026-12-31)."""
+    subprocess.run([sys.executable, ROOT / "scripts/level_tools.py", "--export", tmp_path, "prep"], check=True)
+    built = subprocess.run(["bash", tmp_path / "wftools/prep/build.sh"], capture_output=True, text=True)
+    assert built.returncode == 0 and (tmp_path / "wftools/prep/prep").is_file(), built.stdout + built.stderr

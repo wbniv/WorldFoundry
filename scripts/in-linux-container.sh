@@ -67,7 +67,8 @@ case "${WF_CONTAINER_IMAGE:-linux-test}" in
         ensure_image "$image" Dockerfile.linux-test ;;
     blender)
         image="${WF_BLENDER_IMAGE:-wf-blender:local}"
-        ensure_image "$image" "${WF_BLENDER_DOCKERFILE:-Dockerfile.blender}" ;;
+        docker image inspect "$image" >/dev/null 2>&1 \
+            || WF_BLENDER_IMAGE="$image" "$root/scripts/build-blender-image.sh" --tools "${WF_BLENDER_DOCKERFILE:-Dockerfile.blender}" >&2 ;;
     android-build)
         image="wf-android-build:local"
         ensure_image wf-linux-test:local Dockerfile.linux-test   # its base

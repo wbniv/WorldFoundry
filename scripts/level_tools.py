@@ -4,6 +4,7 @@
     python3 scripts/level_tools.py                 # every level tool
     python3 scripts/level_tools.py cdpack-rs       # only the named ones
     python3 scripts/level_tools.py --list          # what is stored, and what this checkout needs
+    python3 scripts/level_tools.py --export DIR    # copy only the tools' source, for the image build
 
 Builds use the tools at wftools/<crate>/target/release/<tool>. This fills those paths from a store
 shared by every checkout, keyed by the tool's source, the compiler and the Linux version. When the
@@ -11,7 +12,9 @@ store has no copy, the tool is compiled here and the result is stored. Run it wh
 run: a container's copy and the host's are different keys, so neither gets the other's binary.
 
 The store is WF_LEVEL_TOOLS_STORE, by default ~/.cache/wf-level-tools;
-scripts/in-linux-container.sh mounts the host's store and sets it. Deleting the store is safe.
+scripts/in-linux-container.sh mounts the host's store and sets it. The Blender image also holds the
+versions it was built with (WF_LEVEL_TOOLS_IMAGE, read-only), used when the store has no copy.
+Deleting the store is safe.
 WF_LEVEL_TOOLS_STORE=off compiles in place, as before. Copies unused for 60 days are removed.
 Plan: docs/plans/2026-12-31-shared-level-tools.md
 """
@@ -70,9 +73,9 @@ def sources(tool):
     if tool == "prep":
         folder = ROOT / "wftools/prep"
         found = [p for p in folder.rglob("*") if p.is_file() and p != folder / "prep"
-                 and p.suffix in (".cc", ".c", ".hp", ".h", ".sh", ".y", ".l")]
+                 and p.suffix in (".cc", ".c", ".hp", ".h", ".hpi", ".inc", ".sh", ".y", ".l")]
         for name in PREP_HEADERS:
-            found += [p for p in (ROOT / "wfsource/source" / name).rglob("*") if p.suffix in (".hp", ".h", ".hpi")]
+            found += [p for p in (ROOT / "wfsource/source" / name).rglob("*") if p.suffix in (".hp", ".h", ".hpi", ".inc")]
         return sorted(found)
     found = set()
     for folder in closure(tool):
@@ -175,25 +178,36 @@ def save(entry, folder, names):
         shutil.rmtree(part, ignore_errors=True)
 
 
-def ensure(tool, store):
-    """Put TOOL in place; returns 'in place', 'from the store' or 'compiled'."""
+def export(target, tools):
+    """Copy this script and every source file of TOOLS under TARGET, at their paths in the checkout."""
+    for path in {Path(__file__).resolve(), *(p for tool in tools for p in sources(tool))}:
+        copy = target / path.relative_to(ROOT)
+        copy.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(path, copy)
+
+
+def ensure(tool, store, image=None):
+    """Put TOOL in place; returns 'in place', 'from the store', 'from the image' or 'compiled'."""
     folder, names = ROOT / "wftools" / tool, TOOLS[tool]
     if store is None:
         compile_tool(tool)
         return "compiled"
     wanted = key(tool)
     entry = store / tool / wanted
-    files = stored(entry, names)
+    files, origin = stored(entry, names), "from the store"
+    if files:
+        os.utime(entry)
+    elif image:
+        files, origin = stored(image / tool / wanted, names), "from the image"
     if files is None:
         compile_tool(tool)
         if key(tool) == wanted:  # the source did not change while it compiled
             save(entry, folder, names)
         return "compiled"
-    os.utime(entry)
     changed = [n for n, p in files.items() if not (folder / n).is_file() or sha(folder / n) != sha(p)]
     for name in changed:
         place(files[name], folder / name)
-    return "from the store" if changed else "in place"
+    return origin if changed else "in place"
 
 
 def prune(store):
@@ -210,29 +224,39 @@ def store_path():
     return Path(value) if value else Path.home() / ".cache/wf-level-tools"
 
 
+def image_path():
+    value = os.environ.get("WF_LEVEL_TOOLS_IMAGE", "")
+    return Path(value) if value else None
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("tools", nargs="*", metavar="TOOL", help="any of: " + ", ".join(TOOLS))
     parser.add_argument("--list", action="store_true", help="show the store and this checkout's versions; change nothing")
+    parser.add_argument("--export", type=Path, metavar="DIR", help="copy the tools' source to DIR; change nothing else")
     args = parser.parse_args()
     unknown = [t for t in args.tools if t not in TOOLS]
     if unknown:
         parser.error("unknown tool %s; the tools are %s" % (", ".join(unknown), ", ".join(TOOLS)))
-    store, tools = store_path(), args.tools or list(TOOLS)
+    store, image, tools = store_path(), image_path(), args.tools or list(TOOLS)
+    if args.export:
+        export(args.export, tools)
+        return
     if args.list:
         print("store: %s (%s)" % (store or "off", linux()))
         for tool in tools:
             wanted = key(tool)
-            state = "stored" if store and stored(store / tool / wanted, TOOLS[tool]) else "not stored"
+            state = next((name for name, base in (("stored", store), ("in image", image))
+                          if base and stored(base / tool / wanted, TOOLS[tool])), "not stored")
             kept = len([p for p in (store / tool).glob("*") if not p.name.startswith(".")]) if store else 0
             print("%-13s %s  %-10s  %d kept" % (tool, wanted, state, kept))
         return
     results = {}
     for tool in tools:
-        results.setdefault(ensure(tool, store), []).append(tool)
+        results.setdefault(ensure(tool, store, image), []).append(tool)
     if store and store.is_dir():
         prune(store)
-    for state in ("compiled", "from the store"):
+    for state in ("compiled", "from the store", "from the image"):
         if state in results:
             print("level-tools: %s: %s" % (state, ", ".join(results[state])), file=sys.stderr)
 
