@@ -2,7 +2,7 @@
 // under docs/investigations and the December plans named below.
 const features = [
   // Scenes illustrate capabilities. Count each upgrade once across levels.
-  ['Graphics','Impasto shading','Catch the light on raised brushstrokes as the sun moves across The Midnight Painters.', "impasto-shading.webp", "Engine capture", "Raking sunlight catches the raised yellow paint on the café wall in the desktop GL prototype."],
+  ['Graphics','Impasto shading','Give painted surfaces raised brushstrokes. A relief map tells the shader where moving light should catch the paint.', "impasto-shading.webp", "Engine capture", "Light catches the ridges of gold and vermilion paint around the sun."],
   ['Graphics','Particle effects','Send snow drifting across Cloudgate Gompa. Eight groups of 70 flakes fall at different speeds, sway and drift downwind.', "particle-effects.webp", "Engine capture", "Snow falls between the prayer flags and the illuminated clock tower in Cloudgate Gompa."],
   ['Settings','Time of day','Preview any hour in Clocks without changing the device clock. Try sunset at Walden Pond.', "time-of-day.webp", "Capture", "Walden’s clock at noon."],
   ['Graphics','Light filtering','Skip lamps beyond the reach of each piece of scenery. This optional setting was tested along the paths of Færy Garden.', "light-filtering.webp", "Engine capture", "The path through Færy Garden passes houses with individual porch lights."],

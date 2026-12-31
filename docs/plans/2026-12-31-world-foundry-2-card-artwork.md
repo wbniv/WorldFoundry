@@ -1,6 +1,6 @@
 # World Foundry 2.0 card artwork
 
-**99 feature proofs and 71 demo previews** for the [release page](../release-2/index.html). Review each image at card size, then compare it with the brief. Use actual engine frames for runtime visuals. Keep diagrams for code, data flow and technical explanations.
+**99 feature proofs and 72 demo previews** for the [release page](../release-2/index.html). Review each image at card size, then compare it with the brief. Use actual engine frames for runtime visuals. Keep diagrams for code, data flow and technical explanations.
 
 [Graphics](#graphics) · [Settings](#settings) · [Platforms](#platforms) · [Editor](#editor) · [Engine](#engine) · [Tools](#tools) · [Scripting](#scripting) · [Languages](#languages) · [Demos](#demo-review)
 
@@ -32,7 +32,7 @@ The [snow generator](../howto/cuckoo-clock-village/smoke-and-translucency/transl
 
 | <a id="graphics"></a>Proof | Card and art direction |
 |---|---|
-| <img src="../release-2/media/impasto-shading.webp" width="352" alt="Raking sunlight catches the raised yellow paint on the café wall in the desktop GL prototype."> | **Impasto shading** · Engine capture<br>Raking sunlight catches the raised yellow paint on the café wall in the desktop GL prototype. |
+| <img src="../release-2/media/impasto-shading.webp" width="352" alt="Light catches the ridges of gold and vermilion paint around the sun."> | **Impasto shading** · Engine capture<br>Light catches the ridges of gold and vermilion paint around the sun. |
 | <img src="../release-2/media/particle-effects.webp" width="352" alt="Snow falls between the prayer flags and the illuminated clock tower in Cloudgate Gompa."> | **Particle effects** · Engine capture<br>Snow falls between the prayer flags and the illuminated clock tower in Cloudgate Gompa. |
 | <img src="../release-2/media/light-filtering.webp" width="352" alt="The path through Færy Garden passes houses with individual porch lights."> | **Light filtering** · Engine capture<br>The path through Færy Garden passes houses with individual porch lights. |
 | <img src="../release-2/media/aquarium_blue_shrimp.webp" width="352" alt="The tank floor shows through the blue shrimp."> | **Translucent materials** · Engine capture<br>The tank floor shows through the blue shrimp. |
@@ -171,7 +171,7 @@ The [snow generator](../howto/cuckoo-clock-village/smoke-and-translucency/transl
 
 ## Demo review
 
-All **71 demos** have a selected picture in the [demo gallery](../release-2/demos.js). The review kept 53 original selections and addressed 18 flags with fresh frames, alternate views, tighter crops or corrected descriptions. A visible FPS counter alone is fine.
+All **72 demos** have a selected picture in the [demo gallery](../release-2/demos.js). The review kept 53 original selections and addressed 18 flags with fresh frames, alternate views, tighter crops or corrected descriptions. A visible FPS counter alone is fine.
 
 ### Clocks · 27
 
@@ -204,14 +204,14 @@ All **71 demos** have a selected picture in the [demo gallery](../release-2/demo
 | **Sea Stars**<br><img src="../release-2/media/aquarium_sea_stars.webp" width="394" alt="Sea Stars"><br>**Keep** · The tank floor and rock shelters are in view. | **Discus**<br><img src="../release-2/media/aquarium_discus.webp" width="394" alt="Discus"><br>**Keep** · The school fills the centre of the tank. |
 | **Crabs**<br><img src="../release-2/media/crabs.webp" width="394" alt="Crabs"><br>**Keep** · The underwater view shows the crab among the plants. | **Seahorse Grid**<br><img src="../release-2/media/seahorse_grid.webp" width="394" alt="Seahorse Grid"><br>**Keep** · A detail of the grid makes each silhouette larger. |
 
-### Studies · 11
+### Studies · 12
 
 | Preview | Preview |
 |---|---|
 | **Japanese Maple**<br><img src="../release-2/media/japanese_maple.webp" width="394" alt="Japanese Maple"><br>**Keep** · The red canopy stands out against the measuring grid. | **Wind Orchard**<br><img src="../release-2/media/wind_orchard.webp" width="394" alt="Wind Orchard"><br>**Keep** · Fly over a field of independently turning paper pinwheels. |
 | **World Foundry baseline**<br><img src="../release-2/media/baseline.webp" width="394" alt="World Foundry baseline"><br>**Keep** · The player and grid establish the scale of the scene. | **PILOT demo**<br><img src="../release-2/media/pilot_demo.webp" width="394" alt="PILOT demo"><br>**Keep** · The player stands on the test platform. The script changes gold internally. |
 | **Marigold Plaza**<br><img src="../release-2/media/mexican_cuckoo_village.webp" width="394" alt="Marigold Plaza"><br>**Keep** · Explore an early block model of a Mexican clock village beside Lake Pátzcuaro. | **Yak gait**<br><img src="../release-2/media/yak_gait_study.webp" width="394" alt="Yak gait"><br>**Keep** · Check a yak’s four-leg walking sequence against striped ground. |
-| **Idle aquarium**<br><img src="../release-2/media/aquarium_idle.webp" width="394" alt="Idle aquarium"><br>**Keep** · Observe how the clownfish moves without player input. |   |
+| **Idle aquarium**<br><img src="../release-2/media/aquarium_idle.webp" width="394" alt="Idle aquarium"><br>**Keep** · Observe how the clownfish moves without player input. | **Impasto study**<br><img src="../release-2/media/impasto_study.webp" width="394" alt="Golden sun above blue waves"><br>**New** · [Recreate the study](../../wflevels/impasto_study/README.md) with a moving light and adjustable relief. |
 | **Flat shading · anime**<br><img src="../release-2/media/style_flat_anime.webp" width="394" alt="Flat shading · anime"><br>**Keep** · The untextured blocks isolate anime shading. | **Flat shading · realistic**<br><img src="../release-2/media/style_flat_realistic.webp" width="394" alt="Flat shading · realistic"><br>**Keep** · The same blocks provide a direct comparison with anime shading. |
 | **Modeled reef · anime**<br><img src="../release-2/media/style_geom_anime.webp" width="394" alt="Modeled reef · anime"><br>**Keep** · See illustrated textures on reef geometry. | **Modeled reef · realistic**<br><img src="../release-2/media/style_geom_realistic.webp" width="394" alt="Modeled reef · realistic"><br>**Keep** · Compare realistic textures on the modeled reef. |
 
@@ -244,7 +244,7 @@ All **71 demos** have a selected picture in the [demo gallery](../release-2/demo
 
 For an enlarged view, run `python3 docs/plans/2026-12-31-world-foundry-2-card-artwork/preview.py` with Python Markdown installed. Open the printed HTML file and select any picture. Escape closes it.
 
-The earlier Blender studies remain available for design reference only. The proof uses local files. The [SVG generator](2026-12-31-world-foundry-2-card-artwork/draw.mjs), [Blender scenes](2026-12-31-world-foundry-2-card-artwork/render.py) and [font outline script](2026-12-31-world-foundry-2-card-artwork/type_sample.py) sit beside the outputs. Regenerate from the repository root with Node, Blender 5.0 and Python with fontTools. The optional name after `--` limits Blender to one study. Omit the separator and name for all ten.
+The [original impasto reference](2026-12-31-world-foundry-2-card-artwork/impasto-shading.webp) guided the stroke layout. The feature detail and study preview use the same desktop engine capture with Sweep light off, Sun bearing at 155 degrees and Surface relief at 100. Recapture both from the same frame after changing the generator or standalone level. The proof uses local files. The [SVG generator](2026-12-31-world-foundry-2-card-artwork/draw.mjs), [Blender scenes](2026-12-31-world-foundry-2-card-artwork/render.py) and [font outline script](2026-12-31-world-foundry-2-card-artwork/type_sample.py) sit beside the outputs. Regenerate from the repository root with Node, Blender 5.0 and Python with fontTools. The optional name after `--` limits Blender to one study. Omit the separator and name for all ten.
 
 ```sh
 art=docs/plans/2026-12-31-world-foundry-2-card-artwork

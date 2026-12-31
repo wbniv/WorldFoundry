@@ -585,11 +585,35 @@
     "width": 860
   },
   "impasto-shading": {
-    "output_hash": "59d55f1099a5e89b7535997a19d0a3e8d820a6464faed81fea7de5372354c360",
+    "crop": "756x426+455+46",
+    "input_hashes": {
+      "wflevels/impasto_study-standalone.iff": "acc6f154243ef0c49b26870ea453a83c8561cf5c61957e0b756b79b589711fcd",
+      "wflevels/impasto_study/generate.py": "abd230b624896ff6a86d09476d798cc31750a7bd12ae18121c3b6ffc182f8130"
+    },
+    "inputs": [
+      "wflevels/impasto_study/generate.py",
+      "wflevels/impasto_study-standalone.iff"
+    ],
+    "output_hash": "ee20ad8034b18d8b100a9ec5a692370bf41c2019352cebc1672b1355810f1ee7",
     "quality": 92,
-    "source": "docs/investigations/impasto/Cafe-150-85.png",
-    "source_hash": "2979f5b67f9e3fa9e341c1e0f3b00e5226feeea2b36d8134abdba8f0532edc35",
-    "width": 1200
+    "source": "docs/release-2/captures/impasto_study.png",
+    "source_hash": "a8f7c0546b1428b0b7c067d540c588fd98f7c8823410e1dd75542ac617a78665",
+    "width": 756
+  },
+  "impasto_study": {
+    "input_hashes": {
+      "wflevels/impasto_study-standalone.iff": "acc6f154243ef0c49b26870ea453a83c8561cf5c61957e0b756b79b589711fcd",
+      "wflevels/impasto_study/generate.py": "abd230b624896ff6a86d09476d798cc31750a7bd12ae18121c3b6ffc182f8130"
+    },
+    "inputs": [
+      "wflevels/impasto_study/generate.py",
+      "wflevels/impasto_study-standalone.iff"
+    ],
+    "output_hash": "d6e1d37525ef902cd74375159795d6bb8e9fb5d011cb03e122fd5d8a32a5ee3f",
+    "quality": 92,
+    "source": "docs/release-2/captures/impasto_study.png",
+    "source_hash": "a8f7c0546b1428b0b7c067d540c588fd98f7c8823410e1dd75542ac617a78665",
+    "width": 1280
   },
   "incremental-screensaver-builds": {
     "input_hashes": {

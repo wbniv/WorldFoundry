@@ -119,6 +119,12 @@
     "source": "docs/plans/2026-06-13-planetarium-dome-view-engine-wide-backface-culling/qbert-cull-on.png",
     "width": 1200
   },
+  "backface-culling-diagram": {
+    "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/backface-culling.svg",
+    "inputs": [
+      "docs/plans/2026-12-31-world-foundry-2-card-artwork/draw.mjs"
+    ]
+  },
   "bamboo_tipper_pond": {
     "quality": 86,
     "source": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/bamboo_tipper_pond-120000.png",
@@ -251,6 +257,12 @@
     "source": "docs/diagnostics/2026-12-07-jellyfish-level/baseline/screenshot.png",
     "width": 860
   },
+  "deformed-surfaces-diagram": {
+    "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/deformed-surfaces.svg",
+    "inputs": [
+      "docs/plans/2026-12-31-world-foundry-2-card-artwork/draw.mjs"
+    ]
+  },
   "desktop-builds": {
     "inputs": [
       "docs/plans/2026-12-31-world-foundry-2-card-artwork/draw.mjs"
@@ -370,8 +382,22 @@
   },
   "impasto-shading": {
     "quality": 92,
-    "source": "docs/investigations/impasto/Cafe-150-85.png",
-    "width": 1200
+    "source": "docs/release-2/captures/impasto_study.png",
+    "width": 756,
+    "inputs": [
+      "wflevels/impasto_study/generate.py",
+      "wflevels/impasto_study-standalone.iff"
+    ],
+    "crop": "756x426+455+46"
+  },
+  "impasto_study": {
+    "quality": 92,
+    "source": "docs/release-2/captures/impasto_study.png",
+    "width": 1280,
+    "inputs": [
+      "wflevels/impasto_study/generate.py",
+      "wflevels/impasto_study-standalone.iff"
+    ]
   },
   "incremental-screensaver-builds": {
     "inputs": [
@@ -894,17 +920,5 @@
     "quality": 86,
     "source": "docs/plans/2026-12-02-himalayan-monastery-cuckoo-village/yaks/gait-study-three-quarter.png",
     "width": 860
-  },
-  "backface-culling-diagram": {
-    "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/backface-culling.svg",
-    "inputs": [
-      "docs/plans/2026-12-31-world-foundry-2-card-artwork/draw.mjs"
-    ]
-  },
-  "deformed-surfaces-diagram": {
-    "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/deformed-surfaces.svg",
-    "inputs": [
-      "docs/plans/2026-12-31-world-foundry-2-card-artwork/draw.mjs"
-    ]
   }
 }

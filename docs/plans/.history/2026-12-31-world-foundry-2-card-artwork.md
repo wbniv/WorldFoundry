@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/805a58de1) | Show runtime captures alongside geometry diagrams and feature Gompa snowfall |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/6649ebb37) | Illustrate all 169 release cards and track their reviewed artwork sources |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/dc9da0644) | Accept visible FPS counters in release artwork and keep 34 more demo captures |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/03954469f) | Remove three ramp studies from the 2.0 demo gallery and artwork plan |
@@ -7,6 +8,10 @@
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/1e3e9f92e) | Plan dedicated artwork for every World Foundry 2.0 card |
 
 <!--history-meta v1
+805a58de1	author	Will Norris
+805a58de1	added	37
+805a58de1	deleted	37
+805a58de1	files	1
 6649ebb37	author	Will Norris
 6649ebb37	added	17
 6649ebb37	deleted	17

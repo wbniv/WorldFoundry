@@ -66,6 +66,7 @@ const demos = {
   "pilot_demo": ["Studies", "PILOT demo", "A PILOT script increases the player’s gold in a minimal test scene."],
   "mexican_cuckoo_village": ["Studies", "Marigold Plaza", "Explore an early block model of a Mexican clock village beside Lake Pátzcuaro."],
   "yak_gait_study": ["Studies", "Yak gait", "Check a yak’s four-leg walking sequence against striped ground."],
+  "impasto_study": ["Studies", "Impasto study", "Watch light sweep over 600 brushstrokes. Turn Surface relief down to zero to see the underlying pigment."],
   "aquarium_idle": ["Studies", "Idle aquarium", "Observe how the clownfish moves without player input."],
   "style_flat_anime": ["Studies", "Flat shading · anime", "Compare the colour blocks under the anime shading model."],
   "style_flat_realistic": ["Studies", "Flat shading · realistic", "See how realistic shading changes the same untextured blocks."],

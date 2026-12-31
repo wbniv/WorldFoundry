@@ -7,7 +7,7 @@ import markdown
 
 art = Path(__file__).resolve().parent
 plan = art.with_suffix('.md')
-body = markdown.markdown(plan.read_text(), extensions=['tables', 'fenced_code'])
+body = markdown.markdown(plan.read_text(), extensions=['tables', 'fenced_code', 'toc'])
 
 
 def local_file(match):
