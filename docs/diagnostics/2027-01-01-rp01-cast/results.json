@@ -1,0 +1,239 @@
+{
+  "chromecast-test-02": {
+    "runtime-options": {
+      "job": "J-0d789a8302ce",
+      "assertions": {
+        "baseline_catalog": true,
+        "actual_clock_readback": true,
+        "tv_opens_runtime_settings": true,
+        "default_fps_and_realtime": true,
+        "tv_draft_has_no_effect": true,
+        "two_owners": true,
+        "tv_back_applies_fps": true,
+        "phone_draft_has_no_effect": true,
+        "cancel_keeps_realtime": true,
+        "actual_fixed_clock_20": true,
+        "actual_fixed_clock_37": true,
+        "field_types_number_present": true,
+        "field_types_unaffected": true,
+        "reopened_owner_reads_process_globals": true,
+        "actual_realtime_clock": true,
+        "active_profilers_readonly": true,
+        "renderer_ghost_readonly": true,
+        "actual_frame_profile_output": true,
+        "actual_script_profile_output": true
+      },
+      "clock_measurements": [
+        {
+          "steps": 27,
+          "elapsed": 1.3499794006347656,
+          "delta": 0.049999237060546875,
+          "hz": 20
+        },
+        {
+          "steps": 28,
+          "elapsed": 0.7567596435546875,
+          "delta": 0.027027130126953125,
+          "hz": 37
+        }
+      ]
+    },
+    "selector": {
+      "job": "J-7a65e0a81caf",
+      "launches": [
+        "PLANTS settings-source=OAD seed=0 water=freshwater age=0 speed=3 textures=1 sway=1 random_entry=1 selector_override=1",
+        "PLANTS settings-source=OAD seed=1734236582 water=freshwater age=0 speed=3 textures=1 sway=1 random_entry=1 selector_override=1"
+      ]
+    },
+    "baseline": {
+      "job": "J-aded8f04dd83",
+      "assertions": {
+        "baseline_catalog_attached": true,
+        "grounded_spawn": true,
+        "hardware_up_moves_positive_y": true,
+        "hardware_press_release_received": true,
+        "released_input_settles": true,
+        "released_direction_20": true,
+        "released_direction_22": true,
+        "released_direction_21": true,
+        "picker_pauses_simulation": true,
+        "tv_selects_second_owner": true,
+        "stable_two_owner_picker": true,
+        "chooser_offers_pick_in_3d": true,
+        "field_types_rows_present": true,
+        "stale_picker_session_ignored": true,
+        "other_owner_separate": true,
+        "reconnect_preserves_invalid_draft": true,
+        "apply_readback": true,
+        "home_resume_same_process": true,
+        "home_resume_releases_input": true,
+        "home_cancels_uncommitted_draft": true,
+        "reset_chord_without_settings_or_jump": true,
+        "reset_chord_keeps_gameplay": true
+      },
+      "deferred": {
+        "bounded_text": "No editable text rows in the FieldTypes schema; text entry was not checked"
+      },
+      "reconnect": {
+        "session": 8,
+        "draft": 90000,
+        "validation": "Hold seconds: Value is outside the field range"
+      }
+    },
+    "live": {
+      "job": "J-f9be69e48800",
+      "readbackFrame": 7
+    }
+  },
+  "chromecast-test-01": {
+    "runtime-options": {
+      "job": "J-90a6bbf2dce5",
+      "assertions": {
+        "baseline_catalog": true,
+        "actual_clock_readback": true,
+        "tv_opens_runtime_settings": true,
+        "default_fps_and_realtime": true,
+        "tv_draft_has_no_effect": true,
+        "two_owners": true,
+        "tv_back_applies_fps": true,
+        "phone_draft_has_no_effect": true,
+        "cancel_keeps_realtime": true,
+        "actual_fixed_clock_20": true,
+        "actual_fixed_clock_37": true,
+        "field_types_number_present": true,
+        "field_types_unaffected": true,
+        "reopened_owner_reads_process_globals": true,
+        "actual_realtime_clock": true,
+        "active_profilers_readonly": true,
+        "renderer_ghost_readonly": true,
+        "actual_frame_profile_output": true,
+        "actual_script_profile_output": true
+      },
+      "clock_measurements": [
+        {
+          "steps": 25,
+          "elapsed": 1.2499809265136719,
+          "delta": 0.049999237060546875,
+          "hz": 20
+        },
+        {
+          "steps": 25,
+          "elapsed": 0.6756782531738281,
+          "delta": 0.027027130126953125,
+          "hz": 37
+        }
+      ]
+    },
+    "live": {
+      "job": "J-95569be2c0a1",
+      "readbackFrame": 7
+    },
+    "selector": {
+      "job": "J-a48c41ad36f5",
+      "launches": [
+        "PLANTS settings-source=OAD seed=0 water=freshwater age=0 speed=3 textures=1 sway=1 random_entry=1 selector_override=1",
+        "PLANTS settings-source=OAD seed=263829646 water=freshwater age=0 speed=3 textures=1 sway=1 random_entry=1 selector_override=1"
+      ]
+    },
+    "baselineAttempts": [
+      {
+        "job": "J-ab0add311b59",
+        "status": "uncertain",
+        "assertions": {
+          "baseline_catalog_attached": true,
+          "grounded_spawn": true,
+          "hardware_up_moves_positive_y": true,
+          "hardware_press_release_received": true,
+          "released_input_settles": true,
+          "released_direction_20": true,
+          "released_direction_22": true,
+          "released_direction_21": true,
+          "picker_pauses_simulation": true,
+          "tv_selects_second_owner": true,
+          "stable_two_owner_picker": true,
+          "chooser_offers_pick_in_3d": true,
+          "field_types_rows_present": true,
+          "stale_picker_session_ignored": true
+        },
+        "stoppedAt": "apply",
+        "error": "BrokenPipeError"
+      },
+      {
+        "job": "J-ac3444d8fe39",
+        "status": "uncertain",
+        "assertions": {
+          "baseline_catalog_attached": true,
+          "grounded_spawn": true,
+          "hardware_up_moves_positive_y": true,
+          "hardware_press_release_received": true,
+          "released_input_settles": true,
+          "released_direction_20": true,
+          "released_direction_22": true,
+          "released_direction_21": true,
+          "picker_pauses_simulation": true,
+          "tv_selects_second_owner": true,
+          "stable_two_owner_picker": true,
+          "chooser_offers_pick_in_3d": true,
+          "field_types_rows_present": true,
+          "stale_picker_session_ignored": true,
+          "other_owner_separate": true,
+          "reconnect_preserves_invalid_draft": true,
+          "apply_readback": true,
+          "home_resume_same_process": true,
+          "home_resume_releases_input": true
+        },
+        "stoppedAt": "post-resume phone connection",
+        "error": "ConnectionRefusedError"
+      },
+      {
+        "job": "J-c0f348387867",
+        "status": "uncertain",
+        "assertions": {
+          "baseline_catalog_attached": true,
+          "grounded_spawn": true,
+          "hardware_up_moves_positive_y": true,
+          "hardware_press_release_received": true,
+          "released_input_settles": true,
+          "released_direction_20": true,
+          "released_direction_22": true,
+          "released_direction_21": true,
+          "picker_pauses_simulation": true,
+          "tv_selects_second_owner": true,
+          "stable_two_owner_picker": true,
+          "chooser_offers_pick_in_3d": true,
+          "field_types_rows_present": true,
+          "stale_picker_session_ignored": true,
+          "other_owner_separate": true,
+          "reconnect_preserves_invalid_draft": true,
+          "apply_readback": true,
+          "home_resume_same_process": true,
+          "home_resume_releases_input": true
+        },
+        "stoppedAt": "post-resume phone connection",
+        "error": "ConnectionRefusedError"
+      },
+      {
+        "job": "J-d6e07da2752a",
+        "status": "uncertain",
+        "assertions": {
+          "baseline_catalog_attached": true,
+          "grounded_spawn": true,
+          "hardware_up_moves_positive_y": true,
+          "hardware_press_release_received": true,
+          "released_input_settles": true,
+          "released_direction_20": true,
+          "released_direction_22": true,
+          "released_direction_21": true,
+          "picker_pauses_simulation": true,
+          "tv_selects_second_owner": true,
+          "stable_two_owner_picker": true,
+          "chooser_offers_pick_in_3d": true,
+          "field_types_rows_present": true,
+          "stale_picker_session_ignored": true
+        },
+        "stoppedAt": "apply",
+        "error": "BrokenPipeError"
+      }
+    ]
+  }
+}
