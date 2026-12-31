@@ -2,8 +2,9 @@
 
 `task build-cd-iff`, wflevels/baseline/verify.py and tests/level_menu_harness.py all read it, so
 adding a level is one appended line. These tests keep it that way: the manifest is valid, the
-generated bundle matches it, the build script reproduces the local bytes, and no hand-written
-copy of the list creeps back in.
+bundle the build script makes matches it, a second build gives the same bytes, and no
+hand-written copy of the list creeps back in. They pack their own bundle: the checkout's cd.iff
+is untracked build output, as old as the last `task build-cd-iff`, and says nothing about the source.
 """
 import importlib.util
 import struct
@@ -14,8 +15,6 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-GAME = ROOT / "wfsource/source/game"
-BUNDLE = GAME / "cd.iff"
 CDPACK = ROOT / "wftools/cdpack-rs/target/release/cdpack"
 
 
@@ -65,25 +64,34 @@ def test_loader_rejects_bad_manifests(tmp_path, text, message):
         cd_manifest.load(manifest)
 
 
-def test_generated_bundle_matches_the_manifest():
+def _pack(out):
+    subprocess.run([sys.executable, str(ROOT / "scripts/build-main-cd.py"), "-o", str(out)],
+                   check=True, capture_output=True)
+    return out.read_bytes()
+
+
+@pytest.fixture(scope="module")
+def bundle(tmp_path_factory):
+    if not CDPACK.is_file():
+        pytest.skip("cdpack is not built (python3 scripts/level_tools.py cdpack-rs)")
+    return _pack(tmp_path_factory.mktemp("main-cd") / "cd.iff")
+
+
+def test_built_bundle_matches_the_manifest(bundle):
     levels = cd_manifest.load()
-    data = BUNDLE.read_bytes()
+    data = bundle
     toc = _toc(data)
-    assert len(toc) == len(levels) + 2, "shell + manifest levels + UI font; run task build-cd-iff"
+    assert len(toc) == len(levels) + 2, "shell + manifest levels + UI font"
     assert toc[0][0] == b"SHEL" and toc[-1][0] == b"UIFT"
     for level in levels:
         tag, offset, size = toc[level.index + 1]
         assert offset % 2048 == 0
         assert data[offset:offset + size] == level.path.read_bytes(), \
-            "%s is stale in wfsource/source/game/cd.iff: run task build-cd-iff" % level.slug
+            "%s is not packed as committed" % level.slug
 
 
-@pytest.mark.skipif(not CDPACK.is_file(), reason="cdpack is not built (cargo build --release --manifest-path wftools/cdpack-rs/Cargo.toml)")
-def test_build_script_reproduces_the_generated_bundle(tmp_path):
-    out = tmp_path / "cd.iff"
-    subprocess.run([sys.executable, str(ROOT / "scripts/build-main-cd.py"), "-o", str(out)],
-                   check=True, capture_output=True)
-    assert out.read_bytes() == BUNDLE.read_bytes()
+def test_a_second_build_gives_the_same_bytes(bundle, tmp_path):
+    assert _pack(tmp_path / "cd.iff") == bundle
 
 
 def test_no_hand_written_copy_of_the_level_list():

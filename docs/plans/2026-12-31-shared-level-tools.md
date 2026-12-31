@@ -67,7 +67,7 @@ No mockup: the only visible output is one line naming what was compiled or taken
 - [x] **Tests.** [`tests/test_level_tools.py`](../../tests/test_level_tools.py): sharing, changed source and going back, other compiler or flags, damaged copy, failed compile, off, removal after 60 days.
 - [x] **Real target.** The Blender container, on a complete level build.
 - [x] **Generated files fresh.** The Pier Boogie rebuild differs from the committed level only because the committed one predates the lamp settings; restored, not committed.
-- [x] **Baseline failures.** Failing before this change too: `test_aquarium_update_skips_and_rebuilds_only_affected_tank`, `test_every_tracked_level_is_built_or_listed`, `test_generated_bundle_matches_the_manifest`, `test_build_script_reproduces_the_generated_bundle`.
+- [x] **Baseline failures.** Failing before this change too: `test_aquarium_update_skips_and_rebuilds_only_affected_tank`, `test_every_tracked_level_is_built_or_listed`, `test_generated_bundle_matches_the_manifest`, `test_build_script_reproduces_the_generated_bundle`. All four were fixed afterwards on 2026‑12‑31; the last two now pack their own bundle and are renamed.
 - [x] **Docs.** [CLAUDE.md](../../CLAUDE.md), script help.
 - [x] **Before and after evidence.** Timings above.
 

@@ -46,6 +46,7 @@ cp wflevels/aquarium/aquarium_swim.fth wflevels/aquarium/aquarium.lev
 cp wflevels/aquarium/aquarium.lev wflevels/aquarium.iff
 cp wflevels/aquarium.iff wflevels/aquarium-standalone.iff
 cp wflevels/aquarium.iff wflevels/aquarium/mesh.iff
+cp wflevels/aquarium.iff wflevels/aquarium/aquarium.lvl
 printf 'FILE_HEADER(aquarium,1)\nROOM_ENTRY(mesh.iff,1)\n' > wflevels/aquarium/asset.inc
 printf x >> build-docker/aquarium-count
 """)
@@ -58,6 +59,7 @@ cp wflevels/{tank}/{asset} wflevels/{tank}.iff
 cp wflevels/{tank}.iff wflevels/{tank}-standalone.iff
 cp wflevels/{tank}.iff wflevels/{tank}/{tank}.lev
 cp wflevels/{tank}.iff wflevels/{tank}/mesh.iff
+cp wflevels/{tank}.iff wflevels/{tank}/{tank}.lvl
 printf 'FILE_HEADER({tank},1)\\nROOM_ENTRY(mesh.iff,1)\\n' > wflevels/{tank}/asset.inc
 printf x >> build-docker/{tank}-count
 """)

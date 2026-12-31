@@ -11,10 +11,6 @@ wflevels/baseline-standalone.iff  # build.py needs engine/wf_game for its receip
 # The source .blend is outside the repository
 wflevels/condo_639_640.iff  # source ~/docs/aircon/units-639-640.blend is outside the repository
 wflevels/condo_639_640-standalone.iff  # source ~/docs/aircon/units-639-640.blend is outside the repository
-wflevels/condo_639_640_touch.iff  # source ~/docs/aircon/units-639-640.blend is outside the repository
-wflevels/condo_639_640_touch-standalone.iff  # source ~/docs/aircon/units-639-640.blend is outside the repository
-wflevels/condo_639_640_tour.iff  # source ~/docs/aircon/units-639-640.blend is outside the repository
-wflevels/condo_639_640_tour-standalone.iff  # source ~/docs/aircon/units-639-640.blend is outside the repository
 
 # Blender aborts in wf-blender:local
 wflevels/moon_site01.iff  # blender_create_moon.py: Couldn't open libEGL.so.1 (docker/Dockerfile.blender lacks libegl1)
