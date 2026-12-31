@@ -17,9 +17,9 @@ output{font:13px monospace}p{color:#a3bacf;font-size:14px;margin:8px 0}footer{bo
 <main>
 <header><div><small>WORLD FOUNDRY　 /　 MOTION STUDY</small><h1>Crab Tanks</h1></div>
 <nav aria-label="Test pattern"><button id="mixing" aria-pressed="true">Ensemble</button><button id="sweep">Solo sweep</button><button id="quiet">Quiet</button><button id="loud">All high</button><button id="freeze">Pause</button></nav></header>
-<canvas width="1600" height="900" aria-label="Eight illuminated square water columns, one crab in each, from bass at left to treble at right"></canvas>
+<canvas width="1600" height="900" aria-label="Eight illuminated square water columns, one crab riding each waterline, from bass at left to treble at right"></canvas>
 <section id="mix" aria-label="Manual band levels"></section>
-<footer><button id="glow" aria-pressed="true">Base lights</button><button id="motion">Reduce motion</button><p>Silent simulation · Drag a slider to hold the mix and set individual waterlines. Controls sit outside the TV picture.</p></footer>
+<footer><button id="glow" aria-pressed="true">Base lights</button><button id="motion">Reduce motion</button><p>Silent simulation · Drag a slider to lift a crab on its own waterline. Controls sit outside the TV picture.</p></footer>
 </main>
 <script>
 const $=id=>document.getElementById(id), c=document.querySelector('canvas').getContext('2d');
@@ -32,10 +32,10 @@ function oval(x,y,a,b,f,r=0){c.beginPath();c.ellipse(x,y,a,b,r,0,Math.PI*2);c.fi
 function grad(x,y,u,v,...colors){let g=c.createLinearGradient(x,y,u,v);colors.forEach((s,i)=>g.addColorStop(i/(colors.length-1),s));return g}
 function halo(x,y,w,h,color){c.save();c.translate(x,y);c.scale(w,h);let g=c.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,color);g.addColorStop(1,'transparent');box(-1,-1,2,2,g);c.restore()}
 c.lineCap=c.lineJoin='round';
-function crab(i,a,t){
- c.save();c.translate(0,687);c.scale(.79,.85);const ink='#190f21',body=shell[i],spider=i===1;
+function crab(i,a,t,surface){
+ c.save();c.translate(0,surface-11);c.scale(.79,.85);const ink='#190f21',body=shell[i],spider=i===1;
  const sx=[35,22,26,31,34,29,38,24][i],sy=[25,20,19,18,24,23,18,22][i];
- oval(0,39,60,7,'#02061da8');
+ oval(0,14,57,6,'#02061d61');
  for(let s of [-1,1]){
   c.save();c.scale(s,1);
   for(let j=0;j<4;j++){
@@ -70,7 +70,7 @@ function crab(i,a,t){
  c.restore();c.restore()
 }
 function tank(i,v,t){
- const h=hue[i],x=170+i*180,y=560-425*v,a=reduced?0:v,g=lit?.53+.37*v:0;
+ const h=hue[i],x=170+i*180,y=560-386*v,a=reduced?0:v,g=lit?.53+.37*v:0;
  c.save();c.translate(x,0);
  if(lit){halo(0,751,168,66,H(h,65,g));halo(0,765,75,176,H(h,57,.19*g))}
  box(-77,732,154,26,grad(0,732,0,758,'#69859c','#253347','#081323'));
@@ -88,13 +88,16 @@ function tank(i,v,t){
   let q=53*Math.sin(i*20+j*7)+4*Math.sin(t+j+z*.03),r=1+j%5*.78;
   oval(q,b,r,r,'#e5ffff38');oval(q-r*.3,b-r*.4,r*.44,r*.34,'#ffffffaf');
  }
- crab(i,a,t);
  let wave=Array.from({length:36},(_,j)=>[j*4-70,y+2.6*a*Math.sin(j*.4+t*6)]);
  path([[-62,y-7],[62,y-7],...wave.slice().reverse()],H(h,78,.8));
- path(wave,H(h,92),3.6);path([[-61,y-7],[61,y-7]],H(h,85),1.6);
+ path([[-61,y-7],[61,y-7]],H(h,85),1.6);
+ crab(i,a,t,y);
+ box(-69,y,138,30,grad(0,y,0,y+30,H(h,52,.46),H(h,58,0)));
+ path(wave.slice(0,12),H(h,92),3.6);path(wave.slice(24),H(h,92),3.6);
+ path(wave.slice(11,25),H(h,90,.55),1.8);
  box(-72,88,144,644,grad(-72,0,72,0,'#f0ffff38','#eaffff08','#bffaff00','#bffaff00','#ffffff13'));
  box(-66,105,3,605,'#dffaff44');box(-59,112,7,522,'#dffaff0f');
- for(let j=0;j<=20;j++)box(68-(j%5?5:12),135+j*21.25,j%5?5:12,1.5,'#e0faff94');
+ for(let j=0;j<=20;j++)box(68-(j%5?5:12),174+j*19.3,j%5?5:12,1.5,'#e0faff94');
  for(let s of [-1,1])box(71*s-1,88,2,644,'#d6f2ff94');
  box(-73,85,146,4,'#a8caddaa');box(-71,90,142,2,'#e7fbffb0');
  if(lit){halo(0,731,108,22,H(h,72,g));box(-67,728,134,5,H(h,90))}

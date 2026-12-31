@@ -4,11 +4,11 @@
 
 [Play the silent mockup, sweep the bands and adjust the water by hand](2026-12-31-crab-tanks/index.html)
 
-![A front view of eight illuminated towers. The water is at a different height above each crab.](2026-12-31-crab-tanks/tanks.png)
+![A front view of eight illuminated towers. Each crab floats on its own waterline.](2026-12-31-crab-tanks/tanks.png)
 
 *Concept illustration from the interactive study. The finished level will use the rigged World Foundry crabs. The mockup generates sample levels locally and never listens to the room.*
 
-Imagine a kick drum lifting a column of ruby water on the far left. A cymbal sends the pink tank on the right almost to the rim. In the pause between them the water falls, exposing little lines of light on the glass. The crabs stay on their illuminated floors, close enough to see their claws move.
+Imagine a kick drum lifting a column of ruby water on the far left. A cymbal sends the pink tank on the right almost to the rim. In the pause between them the water falls, exposing little lines of light on the glass. **Each crab rides the top of its own water column.** Its eyes and claws stay above the surface and the tips of its legs trail in the water. The eight crabs trace the sound across the screen. The lights stay at the bottom.
 
 ## Keep Sound Check’s order
 
@@ -16,7 +16,7 @@ Keep the eight equal columns of Homeboard’s `SoundCheckActivity`. Give every b
 
 | Band in Hz | Model | Water | Gesture on a rise |
 |---|---|---|---|
-| 32–70 | Red · Christmas Island | Ruby | Plant both feet and lift both claws |
+| 32–70 | Red · Christmas Island | Ruby | Open both claws as the water lifts the shell |
 | 70–150 | Spider · Japanese spider crab | Tangerine | Unfold the long legs slightly |
 | 150–330 | Fiddler | Gold | Raise the large claw |
 | 330–710 | Ghost | Mint | Look up on tall eyestalks |
@@ -25,7 +25,7 @@ Keep the eight equal columns of Homeboard’s `SoundCheckActivity`. Give every b
 | 3,350–7,300 | Blue | Violet | Fan the rear paddles |
 | 7,300–16,000 | Bubbler · sand bubbler | Rose | Flick both tips over a few bubbles |
 
-Use the existing [Crabs model factory](../../wflevels/crabs/generate.py), bind and export helpers. Reuse Choir’s bone-name conventions, clear the Blue paddle channels before the next rig, and fit **each animated pose** inside 0.90 m width and below 1.05 m. Keep feet planted. Make a separate sizing pass for Spider. One principal per tank gives eight visible actors at every volume. Leave Choir’s extra singers, stage layout and threshold joins in Choir.
+Use the existing [Crabs model factory](../../wflevels/crabs/generate.py), bind and export helpers. Reuse Choir’s bone-name conventions, clear the Blue paddle channels before the next rig, and fit **each animated pose** inside 0.90 m width, with the highest claw at most 0.50 m above its waterline. Give each rig a fixed vertical offset from its pivot to the point where its lower shell meets the water. Make a separate sizing pass for Spider. One principal per tank gives eight visible actors at every volume. Leave Choir’s extra singers, stage layout and threshold joins in Choir.
 
 ## Make the water the instrument
 
@@ -33,9 +33,9 @@ Use the existing [Crabs model factory](../../wflevels/crabs/generate.py), bind a
 
 Start with **1 × 1 m square footprints, 4.50 m of clear height and 0.25 m gaps**. The row spans 9.75 m. Give the fixed camera a slight view down into the glass and frame the whole row inside the TV safe area. Keep all eight sills on a shared baseline. Try a centred letterboxed row first on portrait displays. Keep text, sliders and frequency labels in the study and debug tools.
 
-For normalized level `u`, set the water height to **1.20 + 2.98 × u metres**. Silence covers the tallest claw by at least 15 cm. Peaks leave 32 cm of air. Give each surface a narrow bright edge, a faint top face and a few short graduation marks on the side rail. Make the height legible in greyscale. The crab’s own shell colours should survive the tint.
+For normalized level `u`, set the water height to **1.20 + 2.70 × u metres**. The crabs settle at 1.20 m in silence, ride at 2.55 m on a half signal and rise to 3.90 m at full signal. Leave 60 cm above the highest waterline so even the tallest claw clears the rim by 10 cm. Give each surface a narrow bright edge, a faint top face and a few short graduation marks on the side rail. Make the height legible in greyscale. The crab’s own shell colours should survive the tint.
 
-1. Author a one-metre fill mesh with the pivot on its floor. Drive Z scale from the water height. Move a separate horizontal cap to the same world height in the same update. Use the [pond’s scale and position writes](../../wflevels/bamboo_tipper_pond/generate.py) as the reference. Verify pivot preservation after export.
+1. Author a one-metre fill mesh with the pivot on its floor. Drive Z scale from the water height. Compute the surface Z once per tick. Move the horizontal cap and the crab root together using that value and the rig’s constant offset. Apply smoothing once, before splitting the signal. Keep small claw gestures local to the bones so the crab never hangs above a falling wave or sinks on an attack. Use the [pond’s scale and position writes](../../wflevels/bamboo_tipper_pond/generate.py) as the reference. Verify pivot preservation after export.
 2. Draw one tinted layer behind the crab. Keep opaque rails and thin highlights in front. Limit transparency to the water edge and local accents. Look for rear faces drawing over the shell, double edges, gaps below the fill and incorrect ordering at half height.
 3. Fit a **prelit strip** into every square base. Give it a matching vertical falloff on the back panel and a soft elliptical patch on the dark floor. Keep a constant pilot glow. Drive the size of a second, feathered accent from the same smoothed level. Stop it before the adjacent plinth. Test without a full-screen bloom pass.
 4. Use a dim ambient light and a shared key for shell relief. [A Lamp occupies one of three room light slots](../howto/lighting.md). Eight independently coloured pools therefore come from the authored surfaces. Compare one short-reach, shadowless fill Lamp across the centre pair only as a diagnostic. Drop it if the row looks uneven. In Blender, preview the emissive mesh, falloff and shell lighting at quiet, half and full. Document any runtime differences in the comparison sheet.
@@ -50,24 +50,25 @@ CrabChoirSession  →  CHOIR_V1  →  ChoirActivity
                          eight targets + reduced motion
                                      ↓
                          one envelope per tank
-                            ├─ fill and surface
+                            ├─ fill, surface and crab height
                             ├─ pool of light
                             └─ claw pose and bubbles
 ```
 
 Follow the [audio companion guide](../howto/audio-reactive-screensavers.md). Keep a single outstanding request and use the freshest reply. Read the original eight bands in order, independent of Signal Cathedral’s wall controls. Keep the host’s clamp, invalid-sample handling and 300 ms expiry. No microphone permission or new audio transport is needed.
 
-**An ordinary Android Dream or standalone launch starts quiet.** Homeboard supplies live levels when it explicitly starts the companion with a session for local playback. In quiet mode show eight shallow pools and breathing crabs. If updates stop, drain smoothly to that same view. A connected session reporting silence should look identical. Don’t invent music pulses during idle.
+**An ordinary Android Dream or standalone launch starts quiet.** Homeboard supplies live levels when it explicitly starts the companion with a session for local playback. In quiet mode let all eight crabs float on the resting waterlines. If updates stop, drain smoothly to that same view. A connected session reporting silence should look identical. Don’t invent music pulses during idle.
 
 Start with the [Choir Director’s follow word](../../wflevels/crab_choir/choir.fth). For each band, choose attack when the target exceeds the envelope and release otherwise. Each tick closes a fraction `min(1, dt × rate)` of the gap, with elapsed seconds capped at 0.055. Try rates of 12 per second up and 4 per second down. Keep a small ripple local to the edge. Reserve any input marker for the diagnostic build.
 
-Generate the mailbox constants from the band table once. Name inputs `BAND_RED` through `BAND_BUBBLER` for host slots 600–607 and `REDUCED_MOTION` for 608. Give each envelope and each actor a separate name. With the height in metres on the stack, the proposed generated Forth for one tank reads
+Generate the mailbox constants from the band table once. Name inputs `BAND_RED` through `BAND_BUBBLER` for host slots 600–607 and `REDUCED_MOTION` for 608. Give each envelope and each actor a separate name. The proposed Forth for one tank shares the same surface position between water and crab
 
 ```forth
 : red-water ( -- )
   RED_LEVEL read-mailbox WATER_TRAVEL * QUIET_DEPTH +
   dup INDEXOF_Z_SCALE RED_FILL write-actor-mailbox
-  SILL_Z + INDEXOF_Z_POS RED_SURFACE write-actor-mailbox ;
+  SILL_Z + dup INDEXOF_Z_POS RED_SURFACE write-actor-mailbox
+  RED_PIVOT_OFFSET + INDEXOF_Z_POS RED_CRAB write-actor-mailbox ;
 ```
 
 Keep `WATER_TRAVEL`, `QUIET_DEPTH` and `SILL_Z` in the level’s dimensions table. Convert the local surface height to world coordinates once. Check the first and last bands with single impulses to catch a misplaced slot.
@@ -82,21 +83,21 @@ Build `wflevels/crab_tanks/` beside [Crab Choir](../../wflevels/crab_choir/READM
 
 ### 2 · Make playback and lighting testable
 
-Create a desktop bridge check like [Choir’s](../../wflevels/crab_choir/check.py). Feed silence, eight single-band holds, an alternating high/low pattern, all high, a short pulse, then a lost session. Record targets, envelopes, surface Z and base scale at the same ticks. After settling, require each surface within 2 cm of the formula and adjacent quiet surfaces within 2 cm of the rest line. Check the host’s expiry separately from the visual release. Play the same trace at different frame rates.
+Create a desktop bridge check like [Choir’s](../../wflevels/crab_choir/check.py). Feed silence, eight single-band holds, an alternating high/low pattern, all high, a short pulse, then a lost session. Record targets, envelopes, surface Z, crab root Z and base scale at the same ticks. On every frame of attack and release require the crab root minus its pivot offset to match the surface within 1 cm. Repeat with crab gestures off and reduced motion on. After settling, require each surface within 2 cm of the formula and adjacent quiet surfaces within 2 cm of the rest line. Check the host’s expiry separately from the visual release. Play the same trace at different frame rates.
 
 | Live level setting | Proposed default | How to compare |
 |---|---|---|
 | Response | Quick rise, gentle fall | Slow, normal and fast presets. Reduced motion always wins |
 | Water surface | On | Hold height and toggle ripple detail |
-| Crab motion | On | Keep the eight models visible in their rest poses when off |
+| Crab motion | On | Disable claw and leg gestures only. The shell always travels with the surface |
 | Base lights | On | Toggle the luminous sills, spill and accents as one group |
 | Bubbles | Sparse | Compare off, sparse and full inside the current water bounds |
 | Camera | Fixed | Diagnostic orbit checks corners, side walls and sorting |
 | Show framerate | Off | Turn on for internal measurements |
 
-Reduced motion keeps the camera fixed, removes rocking, ripples and travelling bubbles, slows both rates to 3 per second and holds the base light steady. Water height still conveys the signal. Start with the existing settings mechanism and mailbox operations. Any engine change needs a separate discussion.
+Reduced motion keeps the camera fixed, removes rocking, ripples and travelling bubbles, slows both rates to 3 per second and holds the base light steady. Both crab and surface still rise and fall together. Start with the existing settings mechanism and mailbox operations. Any engine change needs a separate discussion.
 
-**Screenshots** · Store `solo-01.png` through `solo-08.png`, `alternating.png`, a matched `lights-off.png` and `lights-on.png` pair, `reduced.png` and `expired.png`. Assemble a labelled contact sheet. Check that each isolated pulse moves exactly one tank and one crab.
+**Screenshots** · Store `solo-01.png` through `solo-08.png`, `alternating.png`, a three-frame strip of the Fiddler rising, cresting and falling with its surface, a matched `lights-off.png` and `lights-on.png` pair, `reduced.png` and `expired.png`. Assemble a labelled contact sheet. Check that each isolated pulse moves exactly one tank and one crab.
 
 ### 3 · Connect Homeboard and package the Dream
 
