@@ -1036,6 +1036,9 @@
     "quality": 90
   },
   "video-capture-diagram": {
+    "inputs": [
+      "docs/plans/2026-12-31-world-foundry-2-card-artwork/filmstrips.mjs"
+    ],
     "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/video-capture-diagram.svg"
   },
   "video_call": {

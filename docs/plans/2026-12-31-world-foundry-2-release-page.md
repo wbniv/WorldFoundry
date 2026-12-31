@@ -16,7 +16,7 @@ Use one **Level picker** for choosing levels within a bundle on TV. Keep the sep
 
 Give Linux, macOS, iOS, Android, Chromecast with Google TV and the browser player a card each. Use icons for the native platforms. Show the browser player in context with its controls visible. Name and show both iPhone and iPad on the iOS card and label it as Simulator-tested. Cover individual apps in Android, including launcher icons and TV banners. Use the 4K Ultra HD badge for display support and distinguish output resolution from scene resolution.
 
-Show how Video capture turns frames into an MPEG-4 recording. Keep a recorded frame as the alternate view. Show Incremental builds with one changed level and two reused levels feeding a complete `cd.iff`.
+Show Video capture with filmstrip 06 and the continuous arc from 05. Keep a recorded frame as the alternate view. Show Incremental builds with one changed level and two reused levels feeding a complete `cd.iff`.
 
 ## Language cards
 

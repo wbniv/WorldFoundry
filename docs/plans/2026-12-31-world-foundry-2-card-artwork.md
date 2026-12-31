@@ -30,7 +30,7 @@ The frame rate sparkline uses the [Walden Pond measurements](../diagnostics/wald
 
 ## Video capture alternatives
 
-Compare these ten stills at card size. Each strip reads left to right. [Regenerate the artwork](2026-12-31-world-foundry-2-card-artwork/filmstrips.mjs) with Node. Keep the current card until a strip is selected.
+Compare these ten stills at card size. Each strip reads left to right. [Regenerate the artwork](2026-12-31-world-foundry-2-card-artwork/filmstrips.mjs) with Node. The selected artwork combines the tilted strip from **06** with the continuous arc from **05**.
 
 | Filmstrip | Filmstrip |
 |---|---|
@@ -160,7 +160,7 @@ Only visible cards appear below. To restore a hidden card, change its `enabled` 
 | <img src="../release-2/media/blender-in-a-container.svg" width="352" alt="The Blender icon inside an open container with a level output."> | **Blender in a container** · Diagram<br>The Blender icon inside an open container with a level output. |
 | <img src="../release-2/media/baseline.webp" width="352" alt="Baseline level · The controllable player and measuring grid."> | **Baseline level** · Capture<br>The controllable player and measuring grid.<br>**Brief** · Frame the player on the measuring grid from a low angle that makes the grid spacing obvious. |
 | <img src="../release-2/media/asset-browser.webp" width="352" alt="A chair search in the WF Asset Browser with a Poly Haven model selected and its CC0 licence visible."> | **Asset browser** · Screenshot<br>A chair search in the WF Asset Browser with a Poly Haven model selected and its CC0 licence visible. |
-| <img src="../release-2/media/video-capture-diagram.svg" width="352" alt="Three recorded frames"> | **Video capture** · Diagram<br>Show a bouncing ball across successive frames. [Recorded frame](../release-2/media/video-capture.webp) |
+| <img src="../release-2/media/video-capture-diagram.svg" width="352" alt="A golden ball traces an arc across a tilted filmstrip"> | **Video capture** · Diagram<br>The arc from 05 runs across the filmstrip from 06. [Recorded frame](../release-2/media/video-capture.webp) |
 | <img src="../release-2/media/debian-packages.svg" width="352" alt="The Debian swirl beside packages for the command line tools and Blender add-on."> | **Debian packages** · Diagram<br>The Debian swirl beside packages for the command line tools and Blender add-on. |
 | <img src="2026-12-31-world-foundry-2-card-artwork/level-recreation.svg" width="352" alt="The mesh, texture and script combine into a scene."> | **Level recreation** · Diagram<br>The mesh, texture and script combine into a scene.<br>**Brief** · Trace a mesh, texture and script from their authoring files into one rebuilt scene. Match each source to a visible detail. |
 | <img src="../release-2/media/incremental-builds.svg" width="352" alt="Rebuild Level 2, reuse Levels 1 and 3, then repack cd.iff with all three levels."> | **Incremental builds** · Diagram<br>Only Level 2 changed. [Reuse unchanged levels](../../scripts/levels-build.py) and [repack the full bundle](../../scripts/build-main-cd.py) when its inputs change. |

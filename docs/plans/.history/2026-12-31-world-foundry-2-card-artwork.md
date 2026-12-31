@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/4516369c5) | Compare ten filmstrip designs, restore the browser capture and hide Sound banks |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/d433d92c1) | Illustrate six platforms, Google TV screensavers and the Android, Blender and Debian tools |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/cb2a2f5f9) | Name the menu typeface, hide short presses and compare TV resolution illustrations |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/dc1d08038) | Identify the runtime object picker in the gallery and artwork plan |
@@ -18,6 +19,10 @@
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/1e3e9f92e) | Plan dedicated artwork for every World Foundry 2.0 card |
 
 <!--history-meta v1
+4516369c5	author	Will Norris
+4516369c5	added	15
+4516369c5	deleted	4
+4516369c5	files	1
 d433d92c1	author	Will Norris
 d433d92c1	added	12
 d433d92c1	deleted	10

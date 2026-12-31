@@ -2,18 +2,18 @@
 import {writeFileSync} from 'node:fs';
 const paper='#f2ede6',black='#10202a',gold='#ffd598',mint='#83edc4',blue='#8edcff',red='#ff765c';
 const names=['Bounce test','Rolling wheel','Camera pan','Takeoff','Follow the arc','Pendulum','Downhill','Wave','Motion trails','Loop the loop'];
-for(const [index,name] of names.entries()){
-  const n=index+1, id=String(n).padStart(2,'0');
+function render(index,strip,title){
+  const n=index+1;
   const out=[], add=s=>out.push(s);
   const box=(x,y,w,h,c,r=0)=>add(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`);
   const dot=(x,y,r,c)=>add(`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`);
   const path=(d,c,w=3,f='none')=>add(`<path d="${d}" fill="${f}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`);
   const label=(x,y,t,c,z)=>add(`<text x="${x}" y="${y}" fill="${c}" font-size="${z}">${t}</text>`);
-  add(`<svg xmlns="http://www.w3.org/2000/svg" width="780" height="400" viewBox="0 0 780 400" font-family="DejaVu Sans,sans-serif" font-weight="bold"><title>${id} · ${name}</title>`);
+  add(`<svg xmlns="http://www.w3.org/2000/svg" width="780" height="400" viewBox="0 0 780 400" font-family="DejaVu Sans,sans-serif" font-weight="bold"><title>${title}</title>`);
   const accent=[mint,gold,blue,red,gold,blue,mint,blue,gold,red][index];
-  const bg=['#4c3021','#173f50','#225556','#343359','#211b20','#173f50','#3a3153','#101e31','#4c3021','#285349'][index];
+  const bg=['#4c3021','#173f50','#225556','#343359','#211b20','#173f50','#3a3153','#101e31','#4c3021','#285349'][strip];
   box(0,0,780,400,bg);
-  const angle=[0,-8,0,-9,0,7,9,0,-5,6][index];
+  const angle=[0,-8,0,-9,0,7,9,0,-5,6][strip];
   const xRec=angle>0?620:55;
   dot(xRec,46,12,red);label(xRec+26,56,'REC',paper,30);
   label(angle>0?45:595,366,'MPEG-4',paper,32);
@@ -74,5 +74,13 @@ for(const [index,name] of names.entries()){
     for(let x=82;x<740;x+=112)path(`M${x} 120v160`,black,7);
   }
   add('</g></svg>');
-  writeFileSync(new URL('film-'+id+'.svg',import.meta.url),out.join('\n')+'\n');
+  return out.join('\n')+'\n';
 }
+
+for(const [index,name] of names.entries()){
+  const id=String(index+1).padStart(2,'0');
+  writeFileSync(new URL('film-'+id+'.svg',import.meta.url),render(index,index,id+' · '+name));
+}
+// Final selection uses the motion in 05 on the strip from 06.
+writeFileSync(new URL('video-capture-diagram.svg',import.meta.url),
+  render(4,5,'A golden ball traces an arc across a tilted filmstrip.'));

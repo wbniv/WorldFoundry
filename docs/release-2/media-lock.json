@@ -1590,9 +1590,15 @@
     "width": 860
   },
   "video-capture-diagram": {
-    "output_hash": "9c9acc9d700db3e29853b399884677488d7302ff74237b350d053eecd01b1a05",
+    "input_hashes": {
+      "docs/plans/2026-12-31-world-foundry-2-card-artwork/filmstrips.mjs": "8d783276aeb29c452e691fed4cdbf1aa40522653b6329630b52785ebcec8bc03"
+    },
+    "inputs": [
+      "docs/plans/2026-12-31-world-foundry-2-card-artwork/filmstrips.mjs"
+    ],
+    "output_hash": "e011bf6d3a405e05f07b2df9eef17abd648530907e7b0e689c4546bda20b2af6",
     "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/video-capture-diagram.svg",
-    "source_hash": "9c9acc9d700db3e29853b399884677488d7302ff74237b350d053eecd01b1a05"
+    "source_hash": "e011bf6d3a405e05f07b2df9eef17abd648530907e7b0e689c4546bda20b2af6"
   },
   "video_call": {
     "output_hash": "85acdf08b1bf7a799078aa1a9637888b4ce0c7e086486a33b005c532ac394227",
