@@ -15,6 +15,9 @@ ivory, brass, ink = "fff2cd", "b58b5e", "101530"
 inputs = [(-8,10,5), (-6,10,10), (-2.8,10,14), (2.8,10,14), (6,10,10), (8,10,5)]
 hidden = [(-9,28,8),(-7,28,13),(-4,28,16),(0,28,18),(4,28,16),(7,28,13),(9,28,8),(0,28,4)]
 outputs = [(0,46,16),(-5.5,46,9),(5.5,46,4.5)]
+# The walls: one pitch range a bay, bass by the rose window. Homeboard sends ten left, then ten right.
+ranges = ["4f8dff","3fb9ff","45dff0","62efc4","a5b8ff","c393ff","f08fd0","ff8f8f","ffb35c","ffe9a8"]
+sill, height, half = 1.6, 13.8, 2.3
 
 
 def face(m, points, color):
@@ -49,6 +52,39 @@ def rose():
     place("Rose",m)
 
 
+def window(m, side, y):
+    """Dark glass level with the columns' inner faces, and the leading that stays in front of the light."""
+    face(m,[(side*11.1,y+a,z) for a,z in ((-half,sill),(half,sill),(half,sill+height),(-half,sill+height))],"0d1630")
+    slope,width=1.5,.17
+    for k in range(-6,11):
+        for d in (-1,1):
+            z=k*1.3+(6.9 if d<0 else 0)
+            # the part of z + d*slope*(a+half) that lies on the glass
+            ends=sorted((v-z)*d/slope for v in (0,height-width))
+            a,b=max(ends[0],0),min(ends[1],2*half)
+            if b-a>.05:
+                pts=[(a,0),(b,0),(b,width),(a,width)]
+                face(m,[(side*10.98,y-half+u,sill+z+d*slope*u+v) for u,v in pts],"070b1a")
+
+
+def meters():
+    """A bar and a peak line for each range on each wall. The Director stretches one and lifts the other."""
+    cues=[]
+    for k in range(20):
+        side,i=(-1 if k<10 else 1),k%10
+        y=57-6*i
+        bar,line=Mesh(),Mesh()
+        face(bar,[(0,-half,0),(0,half,0),(0,half,height),(0,-half,height)],ranges[i])
+        face(line,[(0,-half,0),(0,half,0),(0,half,.24),(0,-half,.24)],"fff6df")
+        found=[]
+        for name,mesh,x,z in (("Bar%02d"%k,bar,11.04,sill),("Peak%02d"%k,line,10.94,-5)):
+            obj=place(name,mesh,(side*x,y,z))
+            actors=[o for o in bpy.context.scene.objects if o.get("wf_schema_path")]
+            found.append(actors.index(obj)+1)
+        cues.append("%d %d %d meter"%(k,*found))
+    return cues
+
+
 def hall():
     m=Mesh()
     for i in range(-6,6):
@@ -68,14 +104,7 @@ def hall():
         for side in (-1,1):
             x=12*side
             face(m,[(x,y-6,0),(x,y,0),(x,y,25),(x,y-6,25)],ink)
-            for i in range(5):
-                for j in range(8):
-                    if j==7 and i!=2:
-                        continue
-                    mid=y-5+i
-                    z=3.3+1.8*j
-                    face(m,[(x*.995,mid+a,z+b) for a,b in [(0,-.91),(.5,0),(0,.91),(-.5,0)]],
-                         ("384881","256287","54589b","6c509b","ab6475")[(i*i+j*3+n)%5])
+            window(m,side,y-3)
             x=side*11.45
             m.rod((x,y,0),(x,y,12),.48,.38,"3b3658",10)
             for z in (.4,.77,11.5,12):
@@ -91,7 +120,7 @@ def hall():
 
 
 def glazing():
-    """Independent low/high thresholds light panes on both sides of every bay."""
+    """Independent low/high thresholds light the floor beside every bay."""
     for j in range(8):
         for tier in range(2):
             m=Mesh()
@@ -99,11 +128,6 @@ def glazing():
                    "ac86d2", "e29099", "efb573", "ffe1a5")[j]
             for y in range(0,61,6):
                 for side in (-1,1):
-                    for i in ([2] if tier==0 else [1,3]):
-                        mid=y-5+i
-                        z=3.3+1.8*j
-                        face(m,[(side*11.88,mid+a,z+b) for a,b in
-                                [(0,-.79),(.42,0),(0,.79),(-.42,0)]],color)
                     x=side*(3.2+j*.72)
                     w=.09+.13*tier
                     face(m,[(x+a,y-3+b,.04+tier*.02) for a,b in
@@ -190,7 +214,7 @@ def build(out):
     hall()
     rose()
     glazing()
-    motion=network()
+    motion=network()+meters()
     seed=701
     init=[]
     for k in range(56):

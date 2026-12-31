@@ -19,7 +19,7 @@ with (out/"run.log").open("w") as log:
     client=None
     try:
         client=BridgeClient(port=17949,timeout=20)
-        for n in [*range(300,310),*range(240,258),264,281,282,*range(350,358),*range(360,366),324,320,321,608,*range(500,516)]:
+        for n in [*range(300,310),*range(240,258),264,281,282,*range(350,358),*range(360,366),324,320,321,608,*range(500,516),*range(620,641),*range(650,690),1906]:
             client.watch(idx=3,mailbox=n)
         def read(n):
             return client.mailbox_values.get((3,n))
@@ -51,6 +51,44 @@ with (out/"run.log").open("w") as log:
             print("band",i,"mix",k,read(360+k),flush=True)
             if i==0: capture("bass")
             if i==7: capture("air")
+        # The walls. Without wall levels, the eight bands above are spread over the ten bays on both sides.
+        wait(lambda: (read(659) or 0)>.9 and (read(669) or 0)>.9 and (read(650) or 0)<.1)
+        for i in range(8): write(600+i,0)
+        write(640,1)
+        wait(lambda: all((read(650+k) or 0)<.01 for k in range(20)))
+        wait(lambda: all((read(670+k) or 0)<.02 for k in range(20)))
+        capture("walls-empty")
+        for k in range(20):
+            write(620+k,.9)
+            wait(lambda: (read(650+k) or 0)>.85)
+            loud=[j for j in range(20) if (read(650+j) or 0)>.3]
+            assert loud==[k],(k,loud)
+            write(620+k,0)
+            wait(lambda: (read(650+k) or 0)<.05)
+            # the bar has gone but its peak line is still up
+            assert read(670+k)>.8,(k,read(670+k))
+        print("walls: each of 20 levels raises only its own bar",flush=True)
+        wait(lambda: all((read(670+k) or 0)<.02 for k in range(20)))
+        # The peak line holds a second, then falls a third of the wall each second (20 dB of 60).
+        # Timed on the scene clock: a loaded computer draws a few frames a second and the engine then slows its clock.
+        write(620,.9)
+        wait(lambda: (read(650) or 0)>.88)
+        write(620,0)
+        wait(lambda: (read(650) or 0)<.4)
+        dropped=read(1906)
+        top=read(670)
+        wait(lambda: read(670)<top-.01)
+        held=read(1906)-dropped
+        wait(lambda: read(670)<top-.41)
+        fell=read(1906)-dropped-held
+        print("peak held %.2f s, then fell .40 in %.2f s"%(held,fell),flush=True)
+        assert .5<held<1.5 and .8<fell<1.7,(held,fell)
+        for name,on in (("walls-bass",[0,1,10,11]),("walls-treble",[8,9,18,19]),("walls-left",range(10)),("walls-right",range(10,20))):
+            for k in range(20): write(620+k,.75 if k in on else 0)
+            wait(lambda: all(abs((read(650+k) or 0)-(.75 if k in on else 0))<.02 for k in range(20)))
+            capture(name)
+        for k in range(20): write(620+k,.25+.6*abs((k%10)-4.5)/4.5)
+        capture("walls-music")
         for i in range(8): write(600+i,1)
         wait(lambda: all((read(350+i) or 0)>.92 for i in range(8)))
         capture("all")
@@ -65,6 +103,9 @@ with (out/"run.log").open("w") as log:
         write(309,43)
         time.sleep(.7)
         capture("flight")
+        write(309,48)
+        time.sleep(.7)
+        capture("flight-near")
         write(320,1)
         write(321,1)
         write(300,0)

@@ -12,7 +12,7 @@ import android.view.WindowManager;
 /** One outstanding request. Launching directly or losing the sender leaves a quiet, autonomous level. */
 public final class ChoirActivity extends Activity {
     private static final String EXTRA = "org.worldfoundry.screensaver.CHOIR_V1";
-    private static native void nativeBands(float[] bands, boolean reduced, int sequence);
+    private static native void nativeBands(float[] bands, float[] walls, boolean reduced, int sequence);
     static native void nativeReport(float[] values);
     interface Inspector {
         void receive(Bundle data);
@@ -71,7 +71,7 @@ public final class ChoirActivity extends Activity {
         if (source == null || message.what != 1) return true;
         float[] levels = message.getData().getFloatArray("bands");
         if (levels != null && levels.length == 8) {
-            nativeBands(levels, message.arg1 != 0, inspector == null ? 0 : message.getData().getInt("seq"));
+            nativeBands(levels, message.getData().getFloatArray("walls"), message.arg1 != 0, inspector == null ? 0 : message.getData().getInt("seq"));
             if (inspector != null) inspector.receive(message.getData());
         }
         handler.postDelayed(this::request, 50);

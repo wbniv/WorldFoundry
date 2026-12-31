@@ -109,6 +109,25 @@
     then
     phase .52 >= 303 getsc 0 = & if observe then
   then ;
+\ Wall meters, like Homeboard's analyser. 620..639 levels, left wall then right, bass first; 640 set when the
+\ player sends them, else the eight bands are spread over the ten bays. 650.. bar, 670.. peak, 690.. hold.
+: which 341 getsc ;
+: goal which 640 getsc if 620 + else 10 mod .8 * floor 600 + then getsc sat ;
+: bar which 650 + ;
+: peak which 670 + ;
+: hold which 690 + ;
+: beat INDEXOF_DELTA_TIME getsc 0 max .2 min ;
+: meter ( k bar-actor peak-actor -- )
+  343 putsc 342 putsc 341 putsc
+  goal bar getsc - beat 16 * 1 min * bar add-to
+  bar getsc peak getsc >= if
+    bar getsc peak putsc 1 hold putsc
+  else
+    hold getsc 0 > if beat -1 * hold add-to else
+      peak getsc beat .3333 * - bar getsc max peak putsc then
+  then
+  bar getsc .002 max 3042 342 getsc write-actor-mailbox
+  peak getsc .015 > if peak getsc 13.8 * 1.6 + else -5 then INDEXOF_Z_POS 343 getsc write-actor-mailbox ;
 : xyz >r INDEXOF_Z_POS r@ write-actor-mailbox
   INDEXOF_Y_POS r@ write-actor-mailbox INDEXOF_X_POS r> write-actor-mailbox ;
 : flight 309 getsc 96 / ;

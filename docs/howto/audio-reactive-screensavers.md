@@ -111,8 +111,15 @@ WF_CONTAINER_IMAGE=android-build scripts/in-linux-container.sh \
 | 606 | 3350–7300 | 356 |
 | 607 | 7300–16000 | 357 |
 | 608 | Reduced motion, 0 or 1 | Hold camera, shorten travel, suppress ripples |
+| 620–629 | Left channel, ten ranges from 32 to 16000 | Left wall's bars, 650–659 |
+| 630–639 | Right channel, the same ten ranges | Right wall's bars, 660–669 |
+| 640 | 1 once the sender has sent wall levels | Use 620–639 instead of spreading 600–607 over the bays |
 
-Treat 600…608 as read-only in the level. For a first experiment put this
+Homeboard sends the wall levels only to Signal Cathedral, as a second array named
+`walls`. The ten ranges meet at 60, 111, 206, 384, 716, 1332, 2480, 4617 and 8595 Hz.
+A level of 0 is −65 dB and 1 is −5 dB.
+
+Treat 600…608 and 620…640 as read-only in the level. For a first experiment put this
 word in the Director and call it once per tick. Reserve 350 for its state
 and bind a lamp’s height or intensity to that value.
 
@@ -127,9 +134,13 @@ and bind a lamp’s height or intensity to that value.
 A fast rise and slower release keep a kick visible across frames. Capping the
 time step keeps the interpolation from overshooting after a stall.
 [Cathedral’s Director](../../wflevels/signal_cathedral/director.fth) repeats this
-for eight bands. A pane turns on above 0.20 and stays on until the envelope
+for eight bands. A floor light turns on above 0.20 and stays on until the envelope
 falls to 0.12. A brighter layer uses 0.63 and 0.48. This gap stops flicker
 near a threshold.
+
+The walls are meters. Each bay's bar is a flat sheet whose Z scale, mailbox 3042,
+is its level, behind dark leading that never moves. A peak line above it holds for
+a second and then falls a third of the wall each second. Bass is by the rose window.
 
 The forecast is an independent path. A rise greater than 0.115 in
 `max(B0, B1, 0.65 × B2)` latches an attack. Six past hit flags feed eight
@@ -149,6 +160,7 @@ stops scoring silence and clears transient effects. Learned weights survive.
 | Sound Check is also flat | In a debug Homeboard build, check the player and its analysis first. Try a known loud local passage. |
 | Sound Check moves but the scene stays quiet | Check the exact target pair, calling package, session extra and request UID. Verify replies reach nativeBands and the roster loads the intended IFF. |
 | Levels change but nothing lights | In a desktop bridge run drive 600 alone to 1. Watch 350 rise and 500 and 508 turn on. Return 600 to zero and verify both clear. |
+| Both walls always match | The Homeboard build does not send `walls`, or the music is mono. Mailbox 640 is 0 in the first case. |
 | Glass moves but the ring seems wrong | Check for rising bass edges and compare forecast 304, hit 305 and signed error 306. Sustained high frequencies light glass without a kick. |
 
 Eight zeroes alone cannot distinguish silence from a disconnected sender.

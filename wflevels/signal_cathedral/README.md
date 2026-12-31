@@ -1,7 +1,10 @@
 # Signal Cathedral
 
 Play music locally in Homeboard and open **Home settings → Screensaver → WF Signal Cathedral → Preview**.
-Listen for a kick. The windows and hanging lights follow the sound immediately.
+Listen for a kick. The walls and hanging lights follow the sound immediately.
+Each bay between two columns is one pitch range, bass by the rose window and treble
+by the entrance. Its glass fills upward with the sound, and a bright line marks the
+recent peak. The left wall is the left channel and the right wall the right.
 The dotted ring shows the forecast. Gold marks a detected attack. Mint expands
 when a hit surprises the network. Coral contracts when an expected hit is missing.
 Starting the app directly or selecting it as an Android Dream gives a quiet hall.
@@ -26,8 +29,8 @@ The first command regenerates the scene and standalone IFF under
 `build/signal_cathedral/`, packs the shell and stages `cd.iff` for Gradle.
 The second uses `build-docker/wf-game-dev/src/engine/wf_game` by default.
 Override with `-e WF_GAME=/src/…` on the test container. Inspect
-`quiet.png`, `bass.png`, `air.png`, `all.png`, `reduced.png`, `flight.png` and
-`miss.png` in the output directory. The test writes levels directly to the
+`quiet.png`, `bass.png`, `air.png`, `all.png`, `reduced.png`, `flight.png`,
+`flight-near.png`, `miss.png` and the `walls-*.png` files in the output directory. The test writes levels directly to the
 desktop bridge. It exercises the renderer and director independently of Android.
 
 ## Read the prediction

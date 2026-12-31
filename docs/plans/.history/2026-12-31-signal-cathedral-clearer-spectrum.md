@@ -1,9 +1,15 @@
 | Date | Change |
 |------|--------|
+| [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/5d10188ae) | Signal Cathedral plan: one colour per pitch range instead of one per wall |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/bf836d828) | Signal Cathedral plan: one rising and falling meter per bay, like Homeboard's analyser |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/e7c8f2397) | Plan a clearer wall spectrum for Signal Cathedral, with a before-and-after mockup |
 
 <!--history-meta v1
+5d10188ae	author	Will Norris
+5d10188ae	added	4
+5d10188ae	deleted	2
+5d10188ae	files	1
+5d10188ae	body	Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPvBDrRFhhj8ZVgcfm
 bf836d828	author	Will Norris
 bf836d828	added	74
 bf836d828	deleted	43

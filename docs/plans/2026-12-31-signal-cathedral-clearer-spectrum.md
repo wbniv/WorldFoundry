@@ -113,9 +113,54 @@ Nothing.
 ## Verification
 
 1. Homeboard: unit tests feed a tone in each range on each channel, and only that bay's level rises. The eight existing levels are unchanged.
+
+   ```
+   $ dev/container.sh run ./gradlew --no-daemon :app:testDebugUnitTest --tests com.gathin.tvhome.CrabBandsTest --tests com.gathin.tvhome.AudioCompanionTest --tests 'com.gathin.tvhome.SoundCheck*'
+   BUILD SUCCESSFUL in 8m 49s
+   <testsuite name="com.gathin.tvhome.CrabBandsTest" tests="4" skipped="0" failures="0"
+   <testsuite name="com.gathin.tvhome.AudioCompanionTest" tests="1" skipped="0" failures="0"
+   <testsuite name="com.gathin.tvhome.SoundCheckActivityTest" tests="1" skipped="0" failures="0"
+   <testsuite name="com.gathin.tvhome.SoundCheckPickerTest" tests="2" skipped="0" failures="0"
+   <testsuite name="com.gathin.tvhome.SoundCheckSignalTest" tests="3" skipped="0" failures="0"
+   ```
+
+   **PASS.** The new test also compares the eight levels with an analyser that has no walls, at both sample rates.
+
 2. Build the level in the Blender container and run `check.py` with the new inputs: silence leaves every bar empty, and each input raises only its own bar.
+
+   ```
+   $ WF_CONTAINER_IMAGE=blender scripts/in-linux-container.sh bash wflevels/signal_cathedral/build.sh
+   $ scripts/in-linux-container.sh bash -c 'xvfb-run -a -s "-screen 0 1280x720x24" python3 -u wflevels/signal_cathedral/check.py'
+   band 0 mix 0 0.99
+   band 1 mix 1 0.99
+   band 2 mix 2 0.495
+   band 3 mix 2 0.773438
+   band 4 mix 3 0.99
+   band 5 mix 4 0.99
+   band 6 mix 5 0.495
+   band 7 mix 5 0.773438
+   walls: each of 20 levels raises only its own bar
+   peak held 1.00 s, then fell .40 in 1.20 s
+   [1.0, 37.0, 0.599761, 1.0, 0.875124, 0.0, -0.875124, 0.0, 0.0, 0.0]
+   exit 0
+   ```
+
+   **PASS.**
+
 3. In the same run, a peak line holds for 1 s and then falls at Homeboard's rate.
+
+   ```
+   peak held 1.00 s, then fell .40 in 1.20 s
+   ```
+
+   **PASS.** One third of the wall a second is 20 dB. An earlier run failed because the script counted at most 0.05 s a frame and the loaded computer drew about 3 a second; the script now follows the engine's own limit of 0.2 s, and the check reads the scene clock.
+
 4. Engine pictures of silence, bass, treble, left only and right only, from both ends of the camera's drift.
+
+   ![Engine pictures: empty, music, bass, treble, left only, right only, and two from near the end of the camera drift](2026-12-31-signal-cathedral-clearer-spectrum/engine.png)
+
+   **PASS.** The last two have the same uneven levels as “music”. The peak line can stay up on the silent side for a second, as intended.
+
 5. Play three different songs through Homeboard on a Chromecast and record each bar's range. Set the height scale so that loud passages reach near the top and bars rarely stay full. Start from −65 dB empty and −5 dB full.
 6. Measure frame rate on cast1 in the same musical passage, three launches of the current build and three of the new one. The new median is not lower.
 7. Run Crab Choir with the new Homeboard: its choir still follows the music.
@@ -136,4 +181,4 @@ Nothing.
 - [ ] **Commits.** Only this work's files.
 - [ ] **Cleanup.** Test builds and scratch removed.
 
-**Not verified:** nothing is built yet.
+**Not verified:** steps 5 to 8, which need the TV.

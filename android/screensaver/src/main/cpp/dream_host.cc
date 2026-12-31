@@ -443,6 +443,9 @@ namespace {
 std::mutex choirLock;
 std::atomic<bool> choirActive{false};
 float choirBands[8]{};
+// Optional: ten ranges of the left channel, then ten of the right (Signal Cathedral's walls).
+float choirWalls[20]{};
+bool choirHasWalls = false;
 int choirSequence = 0;
 float choirReport[10]{};
 bool choirReduced = false;
@@ -463,18 +466,28 @@ void pumpChoir() {
     for (int i = 0; i < 8; ++i)
         boxes.WriteMailbox(600+i, Scalar(fresh ? choirBands[i] : 0.f));
     boxes.WriteMailbox(608, choirReduced ? Scalar::one : Scalar::zero);
+    if (choirHasWalls) {
+        for (int i = 0; i < 20; ++i)
+            boxes.WriteMailbox(620+i, Scalar(fresh ? choirWalls[i] : 0.f));
+        boxes.WriteMailbox(640, Scalar::one);
+    }
 }
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_org_worldfoundry_screensaver_ChoirActivity_nativeBands(JNIEnv* env, jclass, jfloatArray values, jboolean reduced, jint sequence) {
+Java_org_worldfoundry_screensaver_ChoirActivity_nativeBands(JNIEnv* env, jclass, jfloatArray values, jfloatArray walls, jboolean reduced, jint sequence) {
     if (!values || env->GetArrayLength(values) != 8) return;
     jfloat input[8];
     env->GetFloatArrayRegion(values, 0, 8, input);
+    const bool hasWalls = walls && env->GetArrayLength(walls) == 20;
+    jfloat wallInput[20]{};
+    if (hasWalls) env->GetFloatArrayRegion(walls, 0, 20, wallInput);
     if (env->ExceptionCheck()) return;
+    const auto unit = [](float v) { return std::isfinite(v) ? std::max(0.f, std::min(1.f, v)) : 0.f; };
     std::lock_guard<std::mutex> lock(choirLock);
-    for (int i = 0; i < 8; ++i)
-        choirBands[i] = std::isfinite(input[i]) ? std::max(0.f, std::min(1.f, input[i])) : 0.f;
+    for (int i = 0; i < 8; ++i) choirBands[i] = unit(input[i]);
+    for (int i = 0; i < 20; ++i) choirWalls[i] = unit(wallInput[i]);
+    choirHasWalls = hasWalls;
     choirReceived = std::chrono::steady_clock::now();
     choirSequence = sequence;
     choirReduced = reduced == JNI_TRUE;
