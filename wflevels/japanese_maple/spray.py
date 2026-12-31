@@ -2,6 +2,7 @@
 from math import sin, cos
 from pathlib import Path
 from random import Random
+import sys
 from PIL import Image, ImageDraw
 
 rng = Random(7)
@@ -25,4 +26,4 @@ for j in range(-2,3):
                 points.append((u+sin(d)*r,v-cos(d)*r))
             grey = rng.randint(152,255)
             draw.polygon(points,fill=(grey,grey,grey,255))
-img.save(Path(__file__).with_name('spray.tga'))
+img.save(Path(sys.argv[1]) if len(sys.argv)>1 else Path(__file__).with_name('spray.tga'))

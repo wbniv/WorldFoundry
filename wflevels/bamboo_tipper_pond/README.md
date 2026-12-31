@@ -1,0 +1,22 @@
+# Bamboo Tipper and Pond
+
+The lantern shows the hour and the koi shows the minute. The bamboo tube tips on the minute. The maple grows on the opposite bank, outside the twelve clock stones. [Clock design and controls](../../docs/plans/2026-11-24-bamboo-tipper-pond.md)
+
+**Pond → Japanese maple** hides the whole tree for a direct comparison. Growth continues while it is hidden. The pond contains only the four garden meshes from the [Japanese maple study](../japanese_maple/README.md). The clock keeps its own drifting camera, lighting, water and controls.
+
+- **Growth** starts at 120 seconds with seed 42. Set Initial age to zero to grow from a sapling. Growth speed changes the tree and breeze together. It leaves the time on the clock alone. Seed changes orientation and wind phase, and restarts at the selected age.
+- **Tree** switches the wood, leaves, extra sprays and sway independently. Leaf colour starts in Autumn. Winter hides the leaves and sprays.
+- **Time** changes the lighting preview. Dusk and Night also dim the prelit maple. **Display** includes the FPS counter.
+
+## Build and check
+
+Run from the repository root. Rebuild the runtime after changing the settings schema. The desktop check uses an isolated display and a frozen wall clock to compare the settings in one session. The second check runs across a real minute boundary in the simulated clock.
+
+```sh
+bash wflevels/bamboo_tipper_pond/build.sh
+scripts/in-linux-container.sh scripts/build-wf-game-container.sh --out /build/bamboo-pond
+scripts/in-linux-container.sh xvfb-run -a python3 wflevels/bamboo_tipper_pond/capture_pc.py 10:08:10 maple.png --test-maple
+scripts/in-linux-container.sh xvfb-run -a python3 wflevels/bamboo_tipper_pond/rollover_pc.py
+```
+
+Set `WF_GAME` inside the container to use a different test executable. Captures go to `build-docker/bamboo-pond-captures/`.

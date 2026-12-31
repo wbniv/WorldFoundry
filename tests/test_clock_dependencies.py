@@ -47,6 +47,7 @@ def test_mondriaan_tracks_layout_numerals_and_solid_sky():
 
 def test_bamboo_tracks_used_textures_not_unrelated_art():
     names = {path.name for path in deps.dependencies("bamboo_tipper_pond")}
+    assert {"director.py", "maple_mesh.py", "tree.py", "trunk.py", "spray.py"} <= names
     assert {"generate.py", "model.py", "water-source.png", "stone-grain-source.png"} <= names
     assert "stone-source.png" not in names
     assert "bamboo_tipper_pond.blend" not in names

@@ -1,4 +1,4 @@
-"""Generate a live miniature railway clock using only existing level features."""
+"""Generate the bamboo tipper clock and its growing Japanese maple."""
 import json
 import math
 import random
@@ -10,13 +10,16 @@ import bpy
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
-sys.path[:0] = [str(ROOT/'wftools'), str(ROOT/'wflevels/clock_common'), str(HERE)]
+sys.path[:0] = [str(ROOT/'wftools'), str(ROOT/'wflevels/clock_common'), str(HERE),
+                str(HERE.parent/'japanese_maple')]
 import wf_blender
 import wf_core
 from wf_blender.export_level import _seed_defaults
 from clock_mesh import Mesh
 import model
 import time_of_day as tod
+import maple_mesh
+import director as maple_director
 
 OAS = ROOT/'wfsource/source/oas'
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -46,7 +49,9 @@ for key, rgb in COLORS.items():
 
 def actor(name, cls, mesh=None, pos=(0,0,0), fields=None, bounds=None):
     data = None
-    if mesh is not None:
+    if isinstance(mesh,bpy.types.Mesh):
+        data = mesh  # The maple brings its own vertex colours, UVs and cutouts.
+    elif mesh is not None:
         data = bpy.data.meshes.new(name)
         data.from_pydata(mesh.vertices, [], mesh.faces)
         keys = list(dict.fromkeys(mesh.colors))
@@ -256,6 +261,13 @@ texture_uv(actor('TubeWater','platform',fillmesh,pos=(5.55,0,1.4)))
 stream=Mesh('stream');stream.column_z(6.05,0,1.45,2.48,.035,'stream',sides=6)
 actor('SpoutWater','platform',stream)
 
+# The left bank is outside the clock stones and opposite the tipper. No
+# measuring props, player controls or tree camera come with the garden mesh.
+layers = maple_mesh.plant(HERE/'spray.tga',actor,pos=(-6.2,.95,-.14))
+scene = bpy.context.scene
+scene.render.fps = 30
+scene.frame_end = 3601
+scene.frame_set(scene.frame_end)
 bpy.context.view_layer.update()
 objects=[o for o in bpy.context.scene.objects if o.get('wf_schema_path')]
 idx={o.name:i+1 for i,o in enumerate(objects)}
@@ -278,7 +290,10 @@ def spline_word(component):
 lines.extend(spline_word(i) for i in range(6))
 lines += tod.choice_word('bp',settings,fields[tod.FIELD]['index'])+tod.dark_word('bp')
 lines += tod.light_words('bp',dict(zip((idx['Ambient'],idx['Sun']),tod.bright_night())))
-lines.append(': bp-tick bp-lights bp-dark 780 write-mailbox')
+lines.append(': bp-maple-light bp-tod dup 4 = if drop .48 else 3 = if .72 else 1 then then ;')
+lines += maple_director.growth_words(idx,settings,{key:f['index'] for key,f in fields.items()},
+                                     layers,light='bp-maple-light')
+lines.append(': bp-tick bp-lights bp-dark 780 write-mailbox m-clock m-tree')
 for name,phase,radius in (('FloatingLantern','bp-hour',3.55),('NightLantern','bp-hour',3.55),('LanternRipples','bp-hour',3.55),('Koi','bp-minute',2.85),('KoiRipples','bp-minute',2.85)):
     lines += [f' {phase} sin-rev {radius} * INDEXOF_X_POS {idx[name]} write-actor-mailbox',
               f' {phase} cos-rev {radius} * INDEXOF_Y_POS {idx[name]} write-actor-mailbox']
@@ -306,5 +321,6 @@ lines += [' then',';','bp-tick']
 director['wf_Script']='\n'.join(lines)
 (HERE/'actor-map.json').write_text(json.dumps({'indices':idx},indent=2)+'\n')
 bpy.ops.wm.save_as_mainfile(filepath=str(HERE/'bamboo_tipper_pond.blend'))
+maple_mesh.prepare_export()
 bpy.ops.wf.export_level(filepath=str(HERE/'bamboo_tipper_pond.lev'))
 

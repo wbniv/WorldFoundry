@@ -12,7 +12,7 @@ from debug_bridge_client import BridgeClient
 idx=json.loads((root/'wflevels/bamboo_tipper_pond/actor-map.json').read_text())['indices']
 env=dict(os.environ,WF_WALL_CLOCK='11:59:55@1',WF_REST_PORT='0')
 with (root/'build-docker/bamboo-pond-captures/rollover.log').open('w') as log:
-    p=subprocess.Popen([str(root/'build-docker/bamboo-pond/src/engine/wf_game'),
+    p=subprocess.Popen([os.environ.get('WF_GAME',str(root/'build-docker/bamboo-pond/src/engine/wf_game')),
         '-L'+str(root/'wflevels/bamboo_tipper_pond-standalone.iff'),
         '--debug-port','17797','--debug-bind','127.0.0.1','-width=1280','-height=720','--no-fps'],
         env=env,stdout=log,stderr=subprocess.STDOUT)

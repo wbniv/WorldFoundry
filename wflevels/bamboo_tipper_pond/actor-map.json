@@ -23,6 +23,10 @@
     "BambooSupport": 21,
     "Tipper": 22,
     "TubeWater": 23,
-    "SpoutWater": 24
+    "SpoutWater": 24,
+    "GardenWood": 25,
+    "GardenLeaves": 26,
+    "GardenTips": 27,
+    "GardenSprays": 28
   }
 }

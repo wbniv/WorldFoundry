@@ -16,15 +16,16 @@ import model
 stamp, output = sys.argv[1:3]
 args=sys.argv[3:]
 pond_ui='--test-pond-ui' in args
+maple='--test-maple' in args
 settings_ui='--test-settings-ui' in args or pond_ui
-args=[a for a in args if a not in ('--test-settings-ui','--test-pond-ui')]
+args=[a for a in args if a not in ('--test-settings-ui','--test-pond-ui','--test-maple')]
 idx=json.loads((root/'wflevels/bamboo_tipper_pond/actor-map.json').read_text())['indices']
 path=root/'build-docker/bamboo-pond-captures'/output;path.parent.mkdir(parents=True,exist_ok=True)
 env=dict(os.environ,WF_WALL_CLOCK=stamp+'@0',WF_REST_PORT='0')
 with path.with_suffix('.log').open('w') as log:
-    p=subprocess.Popen([str(root/'build-docker/bamboo-pond/src/engine/wf_game'),
+    p=subprocess.Popen([os.environ.get('WF_GAME',str(root/'build-docker/bamboo-pond/src/engine/wf_game')),
         '-L'+str(root/'wflevels/bamboo_tipper_pond-standalone.iff'),
-        '--debug-port','17797','--debug-bind','127.0.0.1','-width=1280','-height=720','--no-fps',*args],env=env,stdout=log,stderr=subprocess.STDOUT)
+        '--debug-port','17797','--debug-bind','127.0.0.1','-width=1280','-height=720',*args],env=env,stdout=log,stderr=subprocess.STDOUT)
     try:
         c=BridgeClient(port=17797,timeout=60)
         for name in ('FloatingLantern','Koi'):
@@ -63,6 +64,9 @@ with path.with_suffix('.log').open('w') as log:
                 c.inject_input('joystick1_raw',0,-1);time.sleep(.4)
         c.send({'op':'screenshot','filename':str(path)})
         assert c.wait_for(lambda m:m.get('op')=='screenshot_done',timeout=30)
+        if maple:
+            from check_maple import exercise
+            exercise(c,idx,path)
         print('verified',stamp,values,flush=True)
         c.close()
     finally:
