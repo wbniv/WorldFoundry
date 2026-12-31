@@ -59,6 +59,13 @@ android {
                 manifestPlaceholders["gameOrientation"] = "landscape"
             }
         }
+        if (project.hasProperty("impastoLevel")) {
+            create("impasto") {
+                dimension = "game"
+                applicationIdSuffix = ".impasto"
+                manifestPlaceholders["gameOrientation"] = "landscape"
+            }
+        }
         create("condo") {
             dimension = "game"
             applicationIdSuffix = ".condo"      // org.worldfoundry.wf_game.condo

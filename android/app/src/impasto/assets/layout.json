@@ -1,0 +1,8 @@
+{
+  "app": "impasto",
+  "title": "Impasto Study",
+  "threshold": 0.5,
+  "stick": {"up": 2048, "down": 4096, "right": 8192, "left": 16384},
+  "buttons": [{"id": "A", "bit": 1, "label": "select", "x": 0.88, "y": 0.65, "size": 0.8}],
+  "hint": "In Level Settings, adjust Surface relief, Sun bearing and Sweep light."
+}
