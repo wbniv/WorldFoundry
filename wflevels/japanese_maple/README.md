@@ -8,12 +8,15 @@ Walk with the directional controls. B returns to spawn. Hold Space to open the d
 
 **Growth** changes playback from paused through 8×. Changing Initial age seeks to that time. A seed change restarts at the selected initial age. The seed maps to one of 256 orientations and wind phases of the same branching structure. Random seed on entry is an authored option. **Tree** switches wood, leaves, extra textured leaf sprays and sway. **Tree → Leaf colour** starts on **Autumn** and previews each season at the current age. Winter hides foliage. Leaves do not fall individually.
 
+**View → Tree detail** switches between Garden (default) and Full at the current age and camera position. Garden is the same tree used by [Bamboo Tipper and Pond](../bamboo_tipper_pond/). It keeps the sweeping trunk, eight roots, main forks and early leaf pairs. At the ends of the branches it uses tapered faces and textured shoots. Full shows the individual leaf blades, stalks and cylindrical twigs. Switch off Leaf sprays to remove the extra fill between shoots. The inactive set stays hidden and receives no morph calls.
+
 ## Rebuild and inspect
 
 Run from the repository root with the standard level tools. Use a runtime built after the MapleSettings registration.
 
 ```sh
 bash wflevels/japanese_maple/build.sh
+blender --background --factory-startup --python-exit-code 1 --python wflevels/japanese_maple/check_garden.py
 scripts/in-linux-container.sh scripts/build-wf-game-container.sh --out /build/maple-engine
 scripts/in-linux-container.sh xvfb-run -a -s '-screen 0 1600x900x24' python3 wflevels/japanese_maple/check.py
 ```

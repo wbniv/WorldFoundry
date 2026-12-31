@@ -35,7 +35,8 @@ class Group:
             yield p + Vector((.053, .014, -.008)) * (p.z / 4)**2 * (1 + .22 * p.x)
 
 
-def generate():
+def generate(garden=False):
+    """Sample the same tree at either detail level, including the same RNG draws."""
     rng = random.Random(42)
     groups = {}
 
@@ -45,11 +46,16 @@ def generate():
         normal = vector.normalized().cross(across)
         length = [ramp((t-born)/duration) for t in AGES]
         tip = [p + vector * f for p, f in zip(parent, length)]
+        grain = [rng.uniform(.84, 1.06) for _ in range(sides)]
+        if group is None:
+            return tip
+        if garden:
+            sides = 4 if sides==8 else 3
         start = len(group.shades)
         for k in range(sides):
             a = math.tau*k/sides
             n = across*math.cos(a) + normal*math.sin(a)
-            shade = (.70 + .22*n.z - .12*n.x - .1*n.y) * rng.uniform(.84, 1.06)
+            shade = (.70 + .22*n.z - .12*n.x - .1*n.y) * grain[k]
             rgb = tuple(v*shade for v in (.63, .415, .265))
             for path, r in ((parent, radius), (tip, end_radius)):
                 # Extend wood into the next segment to close the outer elbow.
@@ -60,12 +66,22 @@ def generate():
             group.faces.append((i, j, j+1, i+1))
         return tip
 
+    def fine_twig(group,root,tip):
+        # The tiny final four lengths are collinear. Their endpoint still
+        # follows all four growth stages, even on this single tapered face.
+        start = len(group.shades)
+        for sign in (-1,1):
+            group.vertex([p+Z*(sign*.025*(q-p).length) for p,q in zip(root,tip)],
+                         (.39,.25,.16))
+        group.vertex(tip,(.54,.32,.18))
+        group.faces.append((start,start+1,start+2))
+
     def spray(group, root, d, born, index):
         # Each card carries a lateral shoot. The base follows its parent twig.
         # Turn neighbouring cards around the shoot to preserve depth in orbit.
         span = unit(d+math.pi/2)
         axis = (unit(d)*.78 + Z*(.67 if index%2 else -.56)).normalized()
-        length = .39 + .06*math.cos(d*4)
+        length = (.39 + .06*math.cos(d*4)) * (1.16 if garden else 1)
         b = .91+.09*math.sin(d*11)
         start = len(group.shades)
         for u,v in [(0,0),(1,0),(1,1),(0,1)]:
@@ -87,6 +103,8 @@ def generate():
             stalk = rng.uniform(.03,.04)
             brightness = rng.uniform(.58,1)
             hue = rng.uniform(.72,1)
+            if group is None:
+                continue
             def shade(light):
                 return tuple(light*brightness*v for v in (hue,1,.72))
             size = [ramp((t-born)/32) for t in AGES]
@@ -112,8 +130,16 @@ def generate():
                 if k>-7:
                     group.faces.append((hub,hub+7+k,hub+8+k))
 
-    groups['WoodTrunk'] = Group()
-    nodes = trunk.sweep(groups['WoodTrunk'], AGES, rng)
+    trunk_mesh = Group()
+    nodes = trunk.sweep(trunk_mesh, AGES, rng, garden)
+    if garden:
+        # Merge by material and visibility so the pond has four tree actors.
+        wood = groups['GardenWood'] = trunk_mesh
+        leaves = groups['GardenLeaves'] = Group()
+        tips = groups['GardenTips'] = Group()
+        sprays = groups['GardenSprays'] = Group()
+    else:
+        groups['WoodTrunk'] = trunk_mesh
 
     # Low sweeping boughs, then successively shorter groups higher up.
     for i,(node,azimuth,reach,lift) in enumerate([
@@ -121,9 +147,10 @@ def generate():
             (5,-1.85,1.51,.57),(5,2.7,1.80,.67),(6,.5,1.77,.52),
             (6,-.71,1.45,.64),(7,2.01,1.23,.57),(7,3.63,1.45,.51),
             (8,-.63,.87,.32),(9,1.2,.61,.14)]):
-        wood = groups[f'Wood{i}'] = Group()
-        leaves = groups[f'Foliage{i}'] = Group()
-        sprays = groups[f'FoliageSpray{i}'] = Group()
+        if not garden:
+            wood = groups[f'Wood{i}'] = Group()
+            leaves = groups[f'Foliage{i}'] = Group()
+            sprays = groups[f'FoliageSpray{i}'] = Group()
         born = i*4+2
         if i==0:
             for j in range(3):
@@ -151,9 +178,12 @@ def generate():
                     v = unit(direction)*rng.uniform(.18,.39)+Z*rng.uniform(-.13,.24)
                     twig = fork
                     for m in range(4):
-                        twig = limb(wood,twig,v*.25,.0055,.003,t+m*2,14,3)
-                        if m in (0,2,3):
-                            spray(sprays,twig,direction+m*.85-.9,t+m*2,m+k)
+                        twig = limb(None if garden else wood,twig,v*.25,.0055,.003,t+m*2,14,3)
+                        if m in (0,3) or (m==2 and not garden):
+                            cards = tips if garden and m==3 else sprays
+                            spray(cards,twig,direction+m*.85-.9,t+m*2,m+k)
                         if m in (1,3):
-                            pair(leaves,twig,d+m*1.57+rng.uniform(-.4,.4),t+m*2)
+                            pair(None if garden else leaves,twig,d+m*1.57+rng.uniform(-.4,.4),t+m*2)
+                    if garden:
+                        fine_twig(wood,fork,twig)
     return groups

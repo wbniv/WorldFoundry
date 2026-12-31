@@ -39,7 +39,7 @@ def check(client):
                                timeout=30),name
         print(name, value(121), value(130), flush=True)
 
-    for m in [100,101,102,103,104,105,120,121,122,127,128,129,130,135]:
+    for m in [100,101,102,103,104,105,106,107,108,120,121,122,127,128,129,130,135]:
         client.watch(D,m)
     for m in [3009,3010,3011,3014]:
         client.watch(P,m)
@@ -93,6 +93,17 @@ def check(client):
         wait(lambda:value(121)==age,'seek')
         check_pose(age)
         shot(str(age))
+        if age in (10,52,120):
+            def layers():
+                return tuple(value(m) for m in range(103,109))
+            assert layers()==(1,1,1,0,0,0)
+            set_field('Tree detail',1)
+            wait(lambda:layers()==(0,0,0,1,1,1),'full tree')
+            check_pose(age)
+            shot(f'full-detail-{age}')
+            set_field('Tree detail',0)
+            wait(lambda:layers()==(1,1,1,0,0,0),'garden tree')
+            assert value(121)==age and value(130)==0
         if age==52:
             pose = camera()
             set_field('Camera view',3)

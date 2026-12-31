@@ -50,7 +50,7 @@ def axes(points):
         yield across, tangent.cross(across)
 
 
-def sweep(group, ages, rng):
+def sweep(group, ages, rng, garden=False):
     path = [Vector(row) for row in STATIONS]
     rings = []
     for i in range(len(path)-1):
@@ -74,9 +74,15 @@ def sweep(group, ages, rng):
 
     # A sparse field of bark tones interpolates lengthwise along each ridge.
     grain = [[rng.uniform(.88,1.10) for k in range(SIDES)] for j in range(11)]
+    # Sample the same rings and transport frames for both views. The wider
+    # garden view needs fewer points between sockets and around each ring.
+    stride = 2 if garden else 1
+    width = SIDES//stride
     for i,(_,_,z,r) in enumerate(rings):
+        if i%stride:
+            continue
         start = len(group.shades)
-        for k in range(SIDES):
+        for k in range(0,SIDES,stride):
             angle = math.tau*k/SIDES
             ridge = .091*math.cos(4*angle-2.8*z) + .057*math.sin(7*angle+2.3*z)
             # Local swelling on the outside of the low fork and next elbow.
@@ -102,8 +108,8 @@ def sweep(group, ages, rng):
             shade *= .70 + .22*normal.z - .15*normal.x - .16*normal.y + ridge
             group.vertex(points,tuple(shade*c for c in (.58,.455,.363)))
         if i:
-            connect(group,start-SIDES,SIDES)
-    roots(group,ages)
+            connect(group,start-width,width)
+    roots(group,ages, garden)
     return [[line[index*STEPS] for line in centres] for index in SOCKETS]
 
 
@@ -139,17 +145,18 @@ def bough(group,stem,vector,born,ages,rng,edge,bend):
     return [p+vector*f for p,f in zip(stem,growth,strict=True)],edge
 
 
-def roots(group,ages):
+def roots(group,ages,garden=False):
     # Each buttress starts inside the swollen base, sweeps sideways and
     # sinks below the floor. Precompute the same rings at every growth age.
+    sides,steps = (5,3) if garden else (10,9)
     for a,reach,bend,width in ROOTS:
         out = Vector((math.cos(a), math.sin(a),0))
         side = Vector((-out.y,out.x,0))
-        for i in range(10):
-            t = i/9
+        for i in range(steps+1):
+            t = i/steps
             start = len(group.shades)
-            for k in range(10):
-                angle = math.tau*k/10
+            for k in range(sides):
+                angle = math.tau*k/sides
                 x = .08 + (reach-.08)*t
                 y = bend*math.sin(4*t)*t + width*(1-t)**.82*math.cos(angle)
                 z = .215*(1-t)**2 - .041*t + width*1.03*(1-t)*math.sin(angle)
@@ -160,4 +167,4 @@ def roots(group,ages):
                 shade = .53+.32*math.sin(angle)-.08*side.y*math.cos(angle)
                 group.vertex(points,tuple(shade*c for c in (.58,.455,.363)))
             if i:
-                connect(group,start-10,10)
+                connect(group,start-sides,sides)

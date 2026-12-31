@@ -1,4 +1,5 @@
 """Generate and export the standalone Japanese maple Blender scene."""
+from functools import partial
 import json
 from math import radians
 from pathlib import Path
@@ -13,7 +14,7 @@ ROOT = HERE.parents[1]
 OAS = ROOT/'wfsource/source/oas'
 sys.path[:0] = [str(HERE), str(HERE.parent)]
 from baseline import generate as base
-import tree
+import maple_mesh
 import director
 import tour
 
@@ -67,64 +68,7 @@ for i in range(81):
         bar((3.45,0,i/10),(3.45+length,.025,i/10+.017))
 actor('Rulers','platform',mesh=ruler.mesh(),fields={'Visibility Mailbox':102})
 
-def make_group(name,g):
-    leaves = name.startswith('Foliage')
-    mesh = bpy.data.meshes.new(name)
-    mesh.from_pydata(g.pose[-1],[],g.faces)
-    mesh.update()
-    if g.uv:
-        material = base.material('Spray',(1,1,1),str(HERE/'spray.tga'))
-        material['wf_alpha_cutout'] = True
-        uv = mesh.uv_layers.new(name='UVMap')
-        for loop in mesh.loops:
-            uv.data[loop.index].uv = g.uv[loop.vertex_index]
-    else:
-        material = base.material('Foliage' if leaves else 'Bark',(1,1,1))
-    material['wf_baked_vertex_color'] = True
-    material['wf_prelit'] = True
-    material['wf_double_sided'] = True
-    mesh.materials.append(material)
-    layer = mesh.color_attributes.new('shade','BYTE_COLOR','CORNER')
-    for loop in mesh.loops:
-        layer.data[loop.index].color_srgb = (*g.shades[loop.vertex_index],1)
-    obj = actor(name,'platform','MAPLE',mesh,bounds=(-4,-4,-.3,4,4,5),
-                fields={'Visibility Mailbox':105 if g.uv else 104 if leaves else 103})
-    obj['wf_baked_vertex_color'] = 'shade'
-    obj['wf_morph'] = mesh['wf_morph'] = True
-    obj.shape_key_add(name='Basis')
-    for age,points in zip(tree.AGES[:-1],g.pose[:-1]):
-        key = obj.shape_key_add(name=f'morph_age{age}',from_mix=False)
-        for v,p in zip(key.data,points):
-            v.co = p
-        for t in tree.AGES:
-            key.value = float(t==age)
-            key.keyframe_insert('value',frame=t*30+1)
-    wind = obj.shape_key_add(name='morph_wind',from_mix=False)
-    wind.slider_min = -1
-    for v,p in zip(wind.data,g.wind()):
-        v.co = p
-    # Preview the same autumn tint in Blender. Export keeps the vertex shade
-    # independent of the runtime tint applied by the director.
-    nodes,links = material.node_tree.nodes,material.node_tree.links
-    if nodes.get('shade') is None:
-        attr = nodes.new('ShaderNodeVertexColor')
-        attr.name = attr.layer_name = 'shade'
-        colour = attr.outputs['Color']
-        if g.uv:
-            tex = next(n for n in nodes if n.type=='TEX_IMAGE')
-            links.new(tex.outputs['Alpha'],nodes.get('Principled BSDF').inputs['Alpha'])
-            tex.image.pack()
-            colour = tex.outputs['Color']
-        mul = nodes.new('ShaderNodeMixRGB')
-        mul.blend_type = 'MULTIPLY'
-        mul.inputs[0].default_value = 1
-        mul.inputs[2].default_value = (1,.064,.010,1) if leaves else (1,1,1,1)
-        links.new(colour,mul.inputs[1])
-        links.new(mul.outputs[0],nodes.get('Principled BSDF').inputs['Base Color'])
-
-groups = tree.generate()
-for name,g in groups.items():
-    make_group(name,g)
+layers = maple_mesh.plant(HERE/'spray.tga',partial(actor,group='MAPLE'),include_full=True)
 scene.frame_set(scene.frame_end)
 cam = bpy.data.cameras.new('Review')
 cam.clip_start = 1.
@@ -150,14 +94,10 @@ ids = {o.name:i+1 for i,o in enumerate(objects)}
 catalog = json.loads(subprocess.check_output([ROOT/'wftools/wf_attr_edit/target/release/catalog',
                                               OAS/'maplesettings.oad']))
 fields = {f['key']:f['index'] for f in catalog['fields']}
-by_name['Director']['wf_Script'] = director.script(ids,fields,groups,spawn)
+by_name['Director']['wf_Script'] = director.script(ids,fields,layers,spawn)
 (HERE/'actor-map.json').write_text(json.dumps({'indices':ids},indent=2)+'\n')
 bpy.ops.wm.save_as_mainfile(filepath=str(HERE/'japanese_maple.blend'))
-# The exporter discovers the image via the direct Base Color link. Leave
-# the preview tint in the saved scene and supply the untinted source here.
-spray = base.MATERIALS['Spray'].node_tree
-tex = next(n for n in spray.nodes if n.type=='TEX_IMAGE')
-spray.links.new(tex.outputs['Color'],spray.nodes.get('Principled BSDF').inputs['Base Color'])
+maple_mesh.prepare_export()
 ok,message = base.export_scene_to_lev(bpy.context,str(HERE/'japanese_maple.lev'))
 if not ok:
     raise RuntimeError(message)
