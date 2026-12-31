@@ -20,6 +20,8 @@ The **Tanks** section adjusts response, claw and leg motion, surface tilt, bubbl
 
 The [design study](../../docs/plans/2026-12-31-crab-tanks.md) shows the intended square footprints. The level uses shallow glass sides to keep the outside columns clear of one another at the engine’s fixed 60-degree vertical field of view. The bubbles move as a group in each column. The lighting comparison in the study is simulated. The images here are native desktop captures.
 
+[See the Android screenshots, install receipts and Cast1 FPS over time](../../docs/diagnostics/2026-12-31-crab-tanks/README.md).
+
 ## Reproduce the checks
 
 Build the level tools first. The builder imports the Crabs mesh factory, Crab Choir’s cast, eye treatment and bone poses, the Blender exporter and the live property catalog. It always regenerates the standalone and Android bundle together. The Android app uses the shared Choir receiver with a separate package and Dream.

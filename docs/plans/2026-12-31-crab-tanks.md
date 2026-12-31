@@ -2,6 +2,8 @@
 
 **Design proposal · 31 December 2026 · WF Crab Tanks**
 
+[Android deployment, screenshots and Cast1 baseline](../diagnostics/2026-12-31-crab-tanks/README.md)
+
 [Play the silent mockup, sweep the bands and adjust the water by hand](2026-12-31-crab-tanks/index.html)
 
 ![A front view of eight illuminated towers. Each crab floats on its own waterline.](2026-12-31-crab-tanks/tanks.png)

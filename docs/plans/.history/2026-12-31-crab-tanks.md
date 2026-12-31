@@ -1,10 +1,15 @@
 | Date | Change |
 |------|--------|
+| [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/a88789443) | Specify and preview a stable reflection on the leading crab tank |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/1d1a1631f) | Plan eight independent Point lights and preview reactive glow on each tank |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/85a6e5878) | Ride every crab on its own waterline throughout attack and release |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/ffa51f8c0) | Plan Max’s eight-band Crab Tanks screensaver with interactive water and lighting study |
 
 <!--history-meta v1
+a88789443	author	Will Norris
+a88789443	added	18
+a88789443	deleted	4
+a88789443	files	1
 1d1a1631f	author	Will Norris
 1d1a1631f	added	33
 1d1a1631f	deleted	4
