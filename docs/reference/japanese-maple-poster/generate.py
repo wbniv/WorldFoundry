@@ -15,6 +15,8 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen.canvas import Canvas
 
+from mailboxes import POSE_30S_WEIGHT, named
+
 HERE = Path(__file__).resolve().parent
 with TemporaryDirectory() as directory:
     data = Path(directory)/'wood.json'
@@ -22,7 +24,7 @@ with TemporaryDirectory() as directory:
                     '--python',str(HERE/'profiles.py'),'--',str(data)],check=True)
     wood = json.loads(data.read_text())
 
-# Print the actual words from the standalone level. Only line breaks change.
+# Format the shipped Forth with symbolic mailbox names and print line breaks.
 level = (HERE.parents[2]/'wflevels/japanese_maple-standalone.iff').read_bytes()
 
 
@@ -32,14 +34,14 @@ def word(name):
     return definitions[0].decode('ascii')
 
 
-ramp = word('m-ramp').split()
-ramp_lines = [' '.join(ramp[:2]),'  '+' '.join(ramp[2:8]),'  '+' '.join(ramp[8:])]
+ramp = named(word('m-ramp').split())
+assert ramp[2:4]==['TREE_AGE','read-mailbox']
+ramp_lines = [' '.join(ramp[:2]),'  '+' '.join(ramp[2:4]),'  '+' '.join(ramp[4:])]
 weights = word('m-weights').split()
-end = weights.index('112')
+end = weights.index(str(POSE_30S_WEIGHT))
 start = max(i for i in range(end) if weights[i]=='write-mailbox')+1
-weight_lines = [' '.join(weights[start:end]),' '.join(weights[end:end+2])]
-assert ramp[2:4]==['121','read-mailbox']
-assert weight_lines[1]=='112 write-mailbox'
+weight_lines = [' '.join(weights[start:end]),' '.join(named(weights[end:end+2]))]
+assert weight_lines[1]=='POSE_30S_WEIGHT write-mailbox'
 
 W, H = landscape(A3)
 for style in ['Regular', 'Bold', 'Black', 'Italic']:
@@ -291,10 +293,10 @@ label(469,753,'Proposed tree forms',13,'Black',red)
 label(469,770,'Upright   /   Gnarled   /   Spreading',13.5,'Bold')
 label(469,787,'Vary bend, fork height and root flare.',13)
 
-# Two verbatim fragments, with notes outside the code as on the lamp poster.
+# Keep notes outside the code column, as on the lamp poster.
 box(724,668,W-724,139,'#102F2A')
 label(743,691,'POSE BLENDING IN zFORTH',17,'Black',cream)
-label(W-22,690,'Cell 121 holds age in seconds',12.5,'Bold',lime,'right')
+label(W-22,690,'TREE_AGE is in seconds',12.5,'Bold',lime,'right')
 for i,s in enumerate(ramp_lines):
     label(743,714+15*i,s,12,'Mono',cream)
 for i,s in enumerate(weight_lines):
@@ -302,7 +304,7 @@ for i,s in enumerate(weight_lines):
 line((990,705),(990,793),'#5B8070',.7)
 for i,s in enumerate(['Enter duration, then start.','The result runs from 0 to 1.']):
     label(1004,717+i*16,s,12.5,'Regular',lime)
-for i,s in enumerate(['At 45 s, the 30 s and 60 s','poses blend equally. Cell 112','holds the 30 s weight, 0.5.']):
+for i,s in enumerate(['At 45 s, the 30 s and 60 s','poses each contribute half','of the tree’s shape.']):
     label(1004,756+i*16,s,12.5,'Regular',lime)
 
 sources = [

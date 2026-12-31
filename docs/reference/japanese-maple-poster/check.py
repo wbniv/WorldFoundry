@@ -7,22 +7,28 @@ from tempfile import TemporaryDirectory
 
 from PIL import Image
 
+from mailboxes import NAMES, POSE_30S_WEIGHT, TREE_AGE
+
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE.parent/'swarming-poster'))
 import zfhost
 
 
 def check_forth(text, directory):
-    code = re.search(r': m-ramp\s+.*?112 write-mailbox',text,re.S).group()
+    assert not re.search(r'\b\d+\s+(?:read|write)-mailbox|\bCell \d+',text)
+    code = re.search(r': m-ramp\s+.*?POSE_30S_WEIGHT write-mailbox',text,re.S).group()
+    assert 'TREE_AGE read-mailbox' in code
     ramp,fragment = code.split(';')
     zfhost.BIN = directory/'zf_host'
     host = zfhost.Host()
     try:
+        for cell,name in NAMES.items():
+            assert host.eval(f': {name} {cell} ;')=='ok'
         assert host.eval(' '.join(ramp.split())+' ;')=='ok'
         for age,expected in [(0,0),(10,0),(20,.5),(30,1),(45,.5),(60,0),(120,0)]:
-            host.write(121,age)
+            host.write(TREE_AGE,age)
             assert host.eval(' '.join(fragment.split()))=='ok'
-            assert host.read(112)==expected, age
+            assert host.read(POSE_30S_WEIGHT)==expected, age
     finally:
         host.close()
 
