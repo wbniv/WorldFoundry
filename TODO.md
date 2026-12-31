@@ -45,7 +45,8 @@
   - [x] 2026‑12‑31: proved the ten Advent, reef and flag test levels (86 MB) can be rebuilt. Reef: `build-reef-caustic-variants.py` on `52e3b25d7`, level text identical. Flags: `flag_spike/build.sh` on `6cfbb64dd`, every file identical. Advent: [steps and result](docs/diagnostics/2026-12-13-advent-night-sky/README.md#rebuilding-the-startup-controls).
   - [x] 2026‑12‑31: deleted those ten test levels, with Will’s approval.
   - [x] 2026‑12‑31: committed the [layout](wflevels/cuckoo_village_layout/README.md) and [asset](wflevels/cuckoo_village_assets/README.md) village prototypes’ scripts, artwork and reviews, and ignored their outputs. Both rebuild byte for byte from `eb2ced9ec`. Discus was settled in `fc60bd899`.
-  - [ ] Clear the ignored village and Discus outputs once Will approves. Keep `village_assets.blend1`, an earlier tower draft that cannot be rebuilt. Remove stale bytecode.
+  - [x] 2026‑12‑31: deleted the village prototypes’ 47 generated files (11 MB) with Will’s approval. Kept `village_assets.blend1`, an earlier tower draft that cannot be rebuilt.
+  - [ ] Test that the ignored Discus outputs (96 MB) can be rebuilt, then ask Will before clearing them. Remove stale bytecode elsewhere.
   - [x] Matched all three December 13 Clocks APKs against the SHA-256 values in the [checklist sweep](docs/investigations/2026-12-13-clocks-checklist-sweep.md).
   - [x] Removed 17 redundant local files and 95 expired records from 15 successful Chromecast sessions. Checked the coordinator's one-day retention window and hold list. Preserved captures and failure evidence.
   - [ ] Archive the three APKs and update links before retiring local copies.
