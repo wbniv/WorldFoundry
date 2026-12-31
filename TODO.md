@@ -43,7 +43,7 @@
   - [ ] Decide whether the [coordinator runtime patch](docs/plans/2026-10-16-runtime-object-editing/followups/coordinator-runtime-followups.patch) is still wanted: most of it never landed in `chromecast-coordinator`.
   - [ ] Review the village prototype sources and validate the coordinator recipes. Check the coordinator patch, Blender studies, research downloads and transcripts for unique material. Preserve Discus source photos and exclude local configuration and budget state through `.git/info/exclude`.
   - [x] 2026‑12‑31: proved the ten Advent, reef and flag test levels (86 MB) can be rebuilt. Reef: `build-reef-caustic-variants.py` on `52e3b25d7`, level text identical. Flags: `flag_spike/build.sh` on `6cfbb64dd`, every file identical. Advent: [steps and result](docs/diagnostics/2026-12-13-advent-night-sky/README.md#rebuilding-the-startup-controls).
-  - [ ] Delete those ten test levels once Will approves.
+  - [x] 2026‑12‑31: deleted those ten test levels, with Will’s approval.
   - [ ] Verify regeneration of village builds and Discus derivatives before clearing outputs. Remove stale bytecode.
   - [x] Matched all three December 13 Clocks APKs against the SHA-256 values in the [checklist sweep](docs/investigations/2026-12-13-clocks-checklist-sweep.md).
   - [x] Removed 17 redundant local files and 95 expired records from 15 successful Chromecast sessions. Checked the coordinator's one-day retention window and hold list. Preserved captures and failure evidence.
