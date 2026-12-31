@@ -853,13 +853,24 @@
 		{ 'FX32' { 'NAME' "lightX" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'FX32' { 'NAME' "lightY" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'FX32' { 'NAME' "lightZ" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
-		{ 'I32' { 'NAME' "lightType" } { 'DATA' 1l } { 'STR' "Ambient" } }  //Directional|Ambient|Point
+		{ 'I32' { 'NAME' "lightType" } { 'DATA' 1l } { 'STR' "Ambient" } }  //Directional|Ambient|Point|Lamp|Blocker
 		{ 'FX32' { 'NAME' "Point power" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
 		{ 'FX32' { 'NAME' "Point range" } { 'DATA' 7.0000000000000000(1.15.16) } { 'STR' "7.0" } }
 		{ 'STR' { 'NAME' "Light parent" } { 'STR' "" } }
 		{ 'STR' { 'NAME' "Light blocker" } { 'STR' "" } }
 		{ 'I32' { 'NAME' "Primary light" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
 		{ 'FX32' { 'NAME' "Point power scale" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'FX32' { 'NAME' "Lamp power" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'FX32' { 'NAME' "Lamp reach" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "Lamp limit" } { 'DATA' 1.5000000000000000(1.15.16) } { 'STR' "1.5" } }
+		{ 'FX32' { 'NAME' "Lamp cone" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "Lamp length" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "Lamp size" } { 'DATA' 0.1999969482421875(1.15.16) } { 'STR' "0.1999969482421875" } }
+		{ 'I32' { 'NAME' "Lamp shadows" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
+		{ 'I32' { 'NAME' "Blocker shape" } { 'STR' "Ring" } }
+		{ 'FX32' { 'NAME' "Blocker radius" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'FX32' { 'NAME' "Blocker inner radius" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "Blocker length" } { 'DATA' 0.0999908447265625(1.15.16) } { 'STR' "0.0999908447265625" } }
 	}
 	{ 'OBJ'
 		{ 'NAME' "Sun" }
@@ -961,13 +972,24 @@
 		{ 'FX32' { 'NAME' "lightX" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'FX32' { 'NAME' "lightY" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'FX32' { 'NAME' "lightZ" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
-		{ 'I32' { 'NAME' "lightType" } { 'DATA' 0l } { 'STR' "Directional" } }  //Directional|Ambient|Point
+		{ 'I32' { 'NAME' "lightType" } { 'DATA' 0l } { 'STR' "Directional" } }  //Directional|Ambient|Point|Lamp|Blocker
 		{ 'FX32' { 'NAME' "Point power" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
 		{ 'FX32' { 'NAME' "Point range" } { 'DATA' 7.0000000000000000(1.15.16) } { 'STR' "7.0" } }
 		{ 'STR' { 'NAME' "Light parent" } { 'STR' "" } }
 		{ 'STR' { 'NAME' "Light blocker" } { 'STR' "" } }
 		{ 'I32' { 'NAME' "Primary light" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
 		{ 'FX32' { 'NAME' "Point power scale" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'FX32' { 'NAME' "Lamp power" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'FX32' { 'NAME' "Lamp reach" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "Lamp limit" } { 'DATA' 1.5000000000000000(1.15.16) } { 'STR' "1.5" } }
+		{ 'FX32' { 'NAME' "Lamp cone" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "Lamp length" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "Lamp size" } { 'DATA' 0.1999969482421875(1.15.16) } { 'STR' "0.1999969482421875" } }
+		{ 'I32' { 'NAME' "Lamp shadows" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
+		{ 'I32' { 'NAME' "Blocker shape" } { 'STR' "Ring" } }
+		{ 'FX32' { 'NAME' "Blocker radius" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'FX32' { 'NAME' "Blocker inner radius" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "Blocker length" } { 'DATA' 0.0999908447265625(1.15.16) } { 'STR' "0.0999908447265625" } }
 	}
 	{ 'OBJ'
 		{ 'NAME' "BeechSkyNight" }
@@ -43452,13 +43474,24 @@
 		{ 'FX32' { 'NAME' "lightX" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'FX32' { 'NAME' "lightY" } { 'DATA' -0.1900000572204590(1.15.16) } { 'STR' "-0.19000005722045898" } }
 		{ 'FX32' { 'NAME' "lightZ" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
-		{ 'I32' { 'NAME' "lightType" } { 'DATA' 2l } { 'STR' "Point" } }  //Directional|Ambient|Point
+		{ 'I32' { 'NAME' "lightType" } { 'DATA' 2l } { 'STR' "Point" } }  //Directional|Ambient|Point|Lamp|Blocker
 		{ 'FX32' { 'NAME' "Point power" } { 'DATA' 1.5000000037958074(1.15.16) } { 'STR' "1.5000000037958074" } }
 		{ 'FX32' { 'NAME' "Point range" } { 'DATA' 3.0000000000000000(1.15.16) } { 'STR' "3.0" } }
 		{ 'STR' { 'NAME' "Light parent" } { 'STR' "Lantern" } }
 		{ 'STR' { 'NAME' "Light blocker" } { 'STR' "" } }
 		{ 'I32' { 'NAME' "Primary light" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
 		{ 'FX32' { 'NAME' "Point power scale" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "Lamp power" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'FX32' { 'NAME' "Lamp reach" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "Lamp limit" } { 'DATA' 1.5000000000000000(1.15.16) } { 'STR' "1.5" } }
+		{ 'FX32' { 'NAME' "Lamp cone" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "Lamp length" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "Lamp size" } { 'DATA' 0.1999969482421875(1.15.16) } { 'STR' "0.1999969482421875" } }
+		{ 'I32' { 'NAME' "Lamp shadows" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
+		{ 'I32' { 'NAME' "Blocker shape" } { 'STR' "Ring" } }
+		{ 'FX32' { 'NAME' "Blocker radius" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'FX32' { 'NAME' "Blocker inner radius" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "Blocker length" } { 'DATA' 0.0999908447265625(1.15.16) } { 'STR' "0.0999908447265625" } }
 	}
 	{ 'OBJ'
 		{ 'NAME' "TrailLight" }
@@ -43560,13 +43593,24 @@
 		{ 'FX32' { 'NAME' "lightX" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'FX32' { 'NAME' "lightY" } { 'DATA' -0.1900024414062500(1.15.16) } { 'STR' "-0.19000244140625" } }
 		{ 'FX32' { 'NAME' "lightZ" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
-		{ 'I32' { 'NAME' "lightType" } { 'DATA' 2l } { 'STR' "Point" } }  //Directional|Ambient|Point
+		{ 'I32' { 'NAME' "lightType" } { 'DATA' 2l } { 'STR' "Point" } }  //Directional|Ambient|Point|Lamp|Blocker
 		{ 'FX32' { 'NAME' "Point power" } { 'DATA' 1.5000000037958074(1.15.16) } { 'STR' "1.5000000037958074" } }
 		{ 'FX32' { 'NAME' "Point range" } { 'DATA' 3.0000000000000000(1.15.16) } { 'STR' "3.0" } }
 		{ 'STR' { 'NAME' "Light parent" } { 'STR' "TrailLantern" } }
 		{ 'STR' { 'NAME' "Light blocker" } { 'STR' "" } }
 		{ 'I32' { 'NAME' "Primary light" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
 		{ 'FX32' { 'NAME' "Point power scale" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "Lamp power" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'FX32' { 'NAME' "Lamp reach" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "Lamp limit" } { 'DATA' 1.5000000000000000(1.15.16) } { 'STR' "1.5" } }
+		{ 'FX32' { 'NAME' "Lamp cone" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "Lamp length" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "Lamp size" } { 'DATA' 0.1999969482421875(1.15.16) } { 'STR' "0.1999969482421875" } }
+		{ 'I32' { 'NAME' "Lamp shadows" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
+		{ 'I32' { 'NAME' "Blocker shape" } { 'STR' "Ring" } }
+		{ 'FX32' { 'NAME' "Blocker radius" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'FX32' { 'NAME' "Blocker inner radius" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "Blocker length" } { 'DATA' 0.0999908447265625(1.15.16) } { 'STR' "0.0999908447265625" } }
 	}
 	{ 'OBJ'
 		{ 'NAME' "FireLight" }
@@ -43668,13 +43712,24 @@
 		{ 'FX32' { 'NAME' "lightX" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'FX32' { 'NAME' "lightY" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'FX32' { 'NAME' "lightZ" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
-		{ 'I32' { 'NAME' "lightType" } { 'DATA' 2l } { 'STR' "Point" } }  //Directional|Ambient|Point
+		{ 'I32' { 'NAME' "lightType" } { 'DATA' 2l } { 'STR' "Point" } }  //Directional|Ambient|Point|Lamp|Blocker
 		{ 'FX32' { 'NAME' "Point power" } { 'DATA' 2.7599999098438173(1.15.16) } { 'STR' "2.7599999098438173" } }
 		{ 'FX32' { 'NAME' "Point range" } { 'DATA' 5.0000000000000000(1.15.16) } { 'STR' "5.0" } }
 		{ 'STR' { 'NAME' "Light parent" } { 'STR' "" } }
 		{ 'STR' { 'NAME' "Light blocker" } { 'STR' "" } }
 		{ 'I32' { 'NAME' "Primary light" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
 		{ 'FX32' { 'NAME' "Point power scale" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "Lamp power" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'FX32' { 'NAME' "Lamp reach" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "Lamp limit" } { 'DATA' 1.5000000000000000(1.15.16) } { 'STR' "1.5" } }
+		{ 'FX32' { 'NAME' "Lamp cone" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "Lamp length" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "Lamp size" } { 'DATA' 0.1999969482421875(1.15.16) } { 'STR' "0.1999969482421875" } }
+		{ 'I32' { 'NAME' "Lamp shadows" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
+		{ 'I32' { 'NAME' "Blocker shape" } { 'STR' "Ring" } }
+		{ 'FX32' { 'NAME' "Blocker radius" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'FX32' { 'NAME' "Blocker inner radius" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "Blocker length" } { 'DATA' 0.0999908447265625(1.15.16) } { 'STR' "0.0999908447265625" } }
 	}
 	{ 'OBJ'
 		{ 'NAME' "RoomLight" }
@@ -43776,13 +43831,24 @@
 		{ 'FX32' { 'NAME' "lightX" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'FX32' { 'NAME' "lightY" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'FX32' { 'NAME' "lightZ" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
-		{ 'I32' { 'NAME' "lightType" } { 'DATA' 2l } { 'STR' "Point" } }  //Directional|Ambient|Point
+		{ 'I32' { 'NAME' "lightType" } { 'DATA' 2l } { 'STR' "Point" } }  //Directional|Ambient|Point|Lamp|Blocker
 		{ 'FX32' { 'NAME' "Point power" } { 'DATA' 3.0000000075916149(1.15.16) } { 'STR' "3.000000007591615" } }
 		{ 'FX32' { 'NAME' "Point range" } { 'DATA' 7.0000000000000000(1.15.16) } { 'STR' "7.0" } }
 		{ 'STR' { 'NAME' "Light parent" } { 'STR' "" } }
 		{ 'STR' { 'NAME' "Light blocker" } { 'STR' "" } }
 		{ 'I32' { 'NAME' "Primary light" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
 		{ 'FX32' { 'NAME' "Point power scale" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "Lamp power" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'FX32' { 'NAME' "Lamp reach" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "Lamp limit" } { 'DATA' 1.5000000000000000(1.15.16) } { 'STR' "1.5" } }
+		{ 'FX32' { 'NAME' "Lamp cone" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "Lamp length" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "Lamp size" } { 'DATA' 0.1999969482421875(1.15.16) } { 'STR' "0.1999969482421875" } }
+		{ 'I32' { 'NAME' "Lamp shadows" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
+		{ 'I32' { 'NAME' "Blocker shape" } { 'STR' "Ring" } }
+		{ 'FX32' { 'NAME' "Blocker radius" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'FX32' { 'NAME' "Blocker inner radius" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "Blocker length" } { 'DATA' 0.0999908447265625(1.15.16) } { 'STR' "0.0999908447265625" } }
 	}
 	{ 'OBJ'
 		{ 'NAME' "PorchLight" }
@@ -43884,13 +43950,24 @@
 		{ 'FX32' { 'NAME' "lightX" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'FX32' { 'NAME' "lightY" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'FX32' { 'NAME' "lightZ" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
-		{ 'I32' { 'NAME' "lightType" } { 'DATA' 2l } { 'STR' "Point" } }  //Directional|Ambient|Point
+		{ 'I32' { 'NAME' "lightType" } { 'DATA' 2l } { 'STR' "Point" } }  //Directional|Ambient|Point|Lamp|Blocker
 		{ 'FX32' { 'NAME' "Point power" } { 'DATA' 4.0000001113101407(1.15.16) } { 'STR' "4.000000111310141" } }
 		{ 'FX32' { 'NAME' "Point range" } { 'DATA' 11.0000000000000000(1.15.16) } { 'STR' "11.0" } }
 		{ 'STR' { 'NAME' "Light parent" } { 'STR' "" } }
 		{ 'STR' { 'NAME' "Light blocker" } { 'STR' "" } }
 		{ 'I32' { 'NAME' "Primary light" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
 		{ 'FX32' { 'NAME' "Point power scale" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "Lamp power" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'FX32' { 'NAME' "Lamp reach" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "Lamp limit" } { 'DATA' 1.5000000000000000(1.15.16) } { 'STR' "1.5" } }
+		{ 'FX32' { 'NAME' "Lamp cone" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "Lamp length" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "Lamp size" } { 'DATA' 0.1999969482421875(1.15.16) } { 'STR' "0.1999969482421875" } }
+		{ 'I32' { 'NAME' "Lamp shadows" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
+		{ 'I32' { 'NAME' "Blocker shape" } { 'STR' "Ring" } }
+		{ 'FX32' { 'NAME' "Blocker radius" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'FX32' { 'NAME' "Blocker inner radius" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "Blocker length" } { 'DATA' 0.0999908447265625(1.15.16) } { 'STR' "0.0999908447265625" } }
 	}
 	{ 'OBJ'
 		{ 'NAME' "PerchLight" }
@@ -43992,13 +44069,24 @@
 		{ 'FX32' { 'NAME' "lightX" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'FX32' { 'NAME' "lightY" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'FX32' { 'NAME' "lightZ" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
-		{ 'I32' { 'NAME' "lightType" } { 'DATA' 2l } { 'STR' "Point" } }  //Directional|Ambient|Point
+		{ 'I32' { 'NAME' "lightType" } { 'DATA' 2l } { 'STR' "Point" } }  //Directional|Ambient|Point|Lamp|Blocker
 		{ 'FX32' { 'NAME' "Point power" } { 'DATA' 0.6599999652424797(1.15.16) } { 'STR' "0.6599999652424797" } }
 		{ 'FX32' { 'NAME' "Point range" } { 'DATA' 2.5999999046325684(1.15.16) } { 'STR' "2.5999999046325684" } }
 		{ 'STR' { 'NAME' "Light parent" } { 'STR' "" } }
 		{ 'STR' { 'NAME' "Light blocker" } { 'STR' "" } }
 		{ 'I32' { 'NAME' "Primary light" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
 		{ 'FX32' { 'NAME' "Point power scale" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "Lamp power" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'FX32' { 'NAME' "Lamp reach" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "Lamp limit" } { 'DATA' 1.5000000000000000(1.15.16) } { 'STR' "1.5" } }
+		{ 'FX32' { 'NAME' "Lamp cone" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "Lamp length" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "Lamp size" } { 'DATA' 0.1999969482421875(1.15.16) } { 'STR' "0.1999969482421875" } }
+		{ 'I32' { 'NAME' "Lamp shadows" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
+		{ 'I32' { 'NAME' "Blocker shape" } { 'STR' "Ring" } }
+		{ 'FX32' { 'NAME' "Blocker radius" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'FX32' { 'NAME' "Blocker inner radius" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "Blocker length" } { 'DATA' 0.0999908447265625(1.15.16) } { 'STR' "0.0999908447265625" } }
 	}
 	{ 'OBJ'
 		{ 'NAME' "SnowDecor" }
