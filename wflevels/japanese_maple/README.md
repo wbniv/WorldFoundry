@@ -10,6 +10,21 @@ Walk with the directional controls. B returns to spawn. Hold Space to open the d
 
 **View → Tree detail** switches between Garden (default) and Full at the current age and camera position. Garden is the same tree used by [Bamboo Tipper and Pond](../bamboo_tipper_pond/). It keeps the sweeping trunk, eight roots, main forks and early leaf pairs. At the ends of the branches it uses tapered faces and textured shoots. Full shows the individual leaf blades, stalks and cylindrical twigs. Switch off Leaf sprays to remove the extra fill between shoots. The inactive set stays hidden and receives no morph calls.
 
+### Isolate the foliage
+
+On **Garden**, change these live **Tree** controls without restarting the growth tour. The pond has the same controls. **Leaves** hides every layer, and Winter hides all foliage while remembering the switches.
+
+| Control | Default | Effect |
+|---|---|---|
+| Early leaves | On | Show the 14 pairs of individual blades. These stay on the tree as it matures. |
+| Tip leaves | On | Show the 440 textured shoots at the ends of the twigs. |
+| Leaf sprays | On | Fill gaps with another 440 shoots. |
+| Leaf cards | Square | Choose Trimmed to remove transparent corners from both sets of textured shoots. |
+
+Try turning **Tip leaves** and **Leaf sprays** off together to inspect the early pairs. Turn one back on to see its contribution to the crown. Switching to Full uses its own blades and twigs. Only Leaves and Leaf sprays change its foliage visibility.
+
+The Trimmed option uses a trapezoid with the same attachment, texture scale and vertex count. It removes 18.62% of the card area before wind and perspective. The alternative meshes add about 512 KiB to each level. Only the visible set receives pose updates. The saved Blender scene previews Square. Hide GardenTips and GardenSprays and reveal TrimTips and TrimSprays to preview the other shape. The material flips the texture vertically for Blender so that both views read it from the same edge.
+
 **Display → Mipmapping** filters the grid at a distance. The leaf cutouts keep their original texture. [Compare the two views and cast1 frame rates](../../docs/diagnostics/2026-12-31-maple/index.html).
 
 ## Rebuild and inspect

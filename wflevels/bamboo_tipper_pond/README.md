@@ -2,10 +2,10 @@
 
 The lantern shows the hour and the koi shows the minute. The bamboo tube tips on the minute. The maple grows on the opposite bank, outside the twelve clock stones. [Clock design and controls](../../docs/plans/2026-11-24-bamboo-tipper-pond.md)
 
-**Pond → Japanese maple** hides the whole tree for a direct comparison. Growth continues while it is hidden. The pond contains only the four garden meshes from the [Japanese maple study](../japanese_maple/README.md). The clock keeps its own drifting camera, lighting, water and controls.
+**Pond → Japanese maple** hides the whole tree for a direct comparison. Growth continues while it is hidden. The pond draws up to four Garden meshes at once from the [Japanese maple study](../japanese_maple/README.md). The clock keeps its own drifting camera, lighting, water and controls.
 
 - **Growth** starts at 120 seconds with seed 42. Set Initial age to zero to grow from a sapling. Growth speed changes the tree and breeze together. It leaves the time on the clock alone. Seed changes orientation and wind phase, and restarts at the selected age.
-- **Tree** switches the wood, leaves, extra sprays and sway independently. Leaf colour starts in Autumn. Winter hides the leaves and sprays.
+- **Tree** starts in Autumn with all layers visible and sway on. **Early leaves** controls the individual pairs, **Tip leaves** controls shoots at twig ends and **Leaf sprays** controls the extra fill. **Leaves** hides all three, as does Winter. **Leaf cards** switches between Square and Trimmed on the same moving tree. [Compare the layers and their geometry](../japanese_maple/README.md#isolate-the-foliage).
 - **Time** changes the lighting preview. Dusk and Night also dim the prelit maple. **Display** includes the FPS counter and mipmapping. Mipmapping filters the surface textures, including moss, stones and water. The renderer leaves the cutout foliage alone. [Compare the two views and cast1 frame rates](../../docs/diagnostics/2026-12-31-maple/index.html).
 
 ## Build and check
