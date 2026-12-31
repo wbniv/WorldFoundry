@@ -22,6 +22,11 @@
 	int32 Koisize;               /* Minumum: 0 Maximum: 2 Default: 1 */
 	int32 Japanesemaple;        /* Default: 1 */
 	int32 Lanternlight;        /* Default: 1 */
+	int32 Skydome;        /* Default: 1 */
+	int32 Rimlantern;        /* Default: 1 */
+	int32 Bambooclusters;               /* Minumum: 0 Maximum: 8 Default: 5 */
+	int32 Stalkspercluster;               /* Minumum: 1 Maximum: 6 Default: 3 */
+	int32 Bamboorow;        /* Default: 0 */
     int32 Growthspeed;               /* Minumum: 0 Maximum: 6 Default: 3 */
     int32 Initialage;               /* Minumum: 0 Maximum: 120 Default: 120 */
     int32 Seed;               /* Minumum: 0 Maximum: 65535 Default: 42 */

@@ -9,6 +9,11 @@ TYPEHEADER(Bamboo Tipper and Pond Settings,BambooPondSettings)
 	TYPEENTRYINT32(Koi size,,0,2,1,"Small|Normal|Large",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Choose the size of the koi")
 	TYPEENTRYBOOLEAN(Japanese maple,,1,SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Show the maple on the bank without interrupting its growth")
 	TYPEENTRYBOOLEAN(Lantern light,,1,SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Cast warm light on the water and stones at dusk and night")
+	TYPEENTRYBOOLEAN(Sky dome,,1,SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Wrap the garden in misty hills and a raised bank")
+	TYPEENTRYBOOLEAN(Rim lantern,,1,SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Mark twelve with a stone lantern on the bank")
+	TYPEENTRYINT32(Bamboo clusters,,0,8,5,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Plant groups on alternating banks, or clear the grove at zero")
+	TYPEENTRYINT32(Stalks per cluster,,1,6,3,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Set the number of bamboo stalks in each group")
+	TYPEENTRYBOOLEAN(Bamboo row,,0,SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Compare the original row of fifteen stalks with the clusters")
 	PROPERTY_SHEET_FOOTER
 	@define DEFAULT_MAPLE_AGE 120
 	@include maple.inc

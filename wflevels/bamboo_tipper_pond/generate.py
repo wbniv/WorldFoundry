@@ -11,13 +11,15 @@ import bpy
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 sys.path[:0] = [str(ROOT/'wftools'), str(ROOT/'wflevels/clock_common'), str(HERE),
-                str(HERE.parent/'japanese_maple')]
+                str(HERE.parent/'japanese_maple'), str(HERE.parent)]
 import wf_blender
 import wf_core
 from wf_blender.export_level import _seed_defaults
 from clock_mesh import Mesh
 import model
 import time_of_day as tod
+import landscape
+import planting
 import maple_mesh
 import director as maple_director
 
@@ -35,6 +37,8 @@ COLORS = {
     'white': (.90,.93,.88), 'express': (.72,.80,.78), 'express_trim': (.13,.42,.62),
 }
 COLORS.update({'water':(.65,.85,.75), 'bamboo':(.90,.86,.44), 'fishwhite':(1.,.98,.90), 'fishred':(1.,.23,.12), 'koi_skin':(1.,1.,1.), 'moss':(.43,.66,.29), 'stone':(.72,.72,.62), 'dialstone':(.82,.80,.70), 'lantern':(1.,.84,.43), 'dark':(.32,.23,.12), 'stream':(.85,1.,1.), 'ripple':(.40,.61,.54), 'tree_light':(.18,.43,.14),'sky':(.55,.72,.63),'scene':(1.,1.,1.)})
+COLORS.update(thicket=(1,1,1), culm=(.25,.43,.12), joint=(.085,.14,.045), leaf=(.06,.26,.09),
+              tip=(.21,.41,.10), granite=(.46,.47,.40), lichen=(.23,.31,.12), amber=(1.,.47,.105))
 COLORS['night_glow']=(1.,.91,.62)
 LAMP_COLOUR = (1., .30, .055)
 LAMP_Z, LAMP_POWER, LAMP_REACH = .35, 6., 3.2
@@ -44,8 +48,8 @@ for key, rgb in COLORS.items():
     mat.use_nodes = True
     mat.diffuse_color = (*rgb, 1)
     mat.node_tree.nodes.get('Principled BSDF').inputs['Base Color'].default_value = (*rgb, 1)
-    mat['wf_prelit'] = key in ('lantern', 'night_glow')       # the lantern shines; the lights do the rest
-    if key in ('lantern', 'night_glow'):
+    mat['wf_prelit'] = key in ('lantern', 'night_glow', 'amber')       # the lantern shines; the lights do the rest
+    if key in ('lantern', 'night_glow', 'amber'):
         paper = mat.node_tree.nodes.get('Principled BSDF')
         paper.inputs['Emission Color'].default_value = (*rgb, 1)
         paper.inputs['Emission Strength'].default_value = 1
@@ -83,6 +87,8 @@ def actor(name, cls, mesh=None, pos=(0,0,0), fields=None, bounds=None):
     if bounds or not data:
         obj['wf_original_bbox'] = tuple(bounds or (-.05,-.05,-.05,.05,.05,.05))
         obj['wf_had_authored_bbox'] = True
+    if values['Visibility Mailbox'] in {700,702,703,705,707,708}:
+        obj.hide_viewport = obj.hide_render = True
     return obj
 
 
@@ -156,6 +162,14 @@ def cylinder_x(mesh,x0,x1,y,z,r,colour):
         mesh.face([(x,y+r*math.cos(math.tau*i/12),z+r*math.sin(math.tau*i/12)) for i in range(12)],colour)
 
 
+shrub = materials['thicket']
+shrub['wf_alpha_cutout'] = True
+node = shrub.node_tree.nodes.new('ShaderNodeTexImage')
+node.image = bpy.data.images.load(str(HERE/'thicket.tga'))
+shader = shrub.node_tree.nodes.get('Principled BSDF')
+for channel in ('Color', 'Alpha'):
+    shrub.node_tree.links.new(node.outputs[channel], shader.inputs['Base Color' if channel == 'Color' else channel])
+
 texture('water','water-source.png',(128,128))
 texture('bamboo','bamboo-source.png',(64,64))
 texture('moss','moss-source.png',(128,128))
@@ -176,26 +190,47 @@ actor('Background','matte',fields={'Matte Type':'Color','Background Color':0x203
 actor('BambooPondSettings','bamboopondsettings',fields={'Editor Label':'Bamboo Tipper and Pond'})
 
 background=Mesh('background');background.quad_y(-80,-15,80,40,18,'scene')
-texture_uv(actor('GardenBackdrop','platform',background))
+def switch(cell):
+    return {'Visibility Mailbox': cell}
+
+
+texture_uv(actor('GardenBackdrop','platform',background,fields=switch(700)))
+landscape.sky(HERE, actor)
+bank, shrubs = landscape.bank()
+texture_uv(actor('Bank','platform',bank,fields=switch(704)))
+hedge = actor('Shrubs','platform',shrubs,fields=switch(704)).data
+uv = hedge.uv_layers.new(name='UVMap')
+for poly in hedge.polygons:
+    offset = .5 * (poly.index % 2)
+    for index, (u, v) in zip(poly.loop_indices, ((.01,.49),(.99,.49),(.99,.01),(.01,.01))):
+        uv.data[index].uv = (u, offset+v)
+outer = Mesh('outer')
 
 garden=Mesh('garden')
 for ix in range(-6,6):
     for iy in range(-6,6):
         x,y=ix*5,iy*5
         # Adjacent tiles share exact edges: coplanar overlap causes z-fighting.
-        garden.face([(x,y,-.14),(x+5,y,-.14),(x+5,y+5,-.14),(x,y+5,-.14)],'moss')
+        ground = garden if -10 <= x < 10 and -10 <= y < 10 else outer
+        ground.face([(x,y,-.14),(x+5,y,-.14),(x+5,y+5,-.14),(x,y+5,-.14)],'moss')
+texture_uv(actor('OuterLawn','platform',outer,fields=switch(700)))
 random.seed(39)
 for i in range(12):
     a=math.tau*i/12
     ellipse(garden,(4.20*math.sin(a),4.20*math.cos(a),.055),(.37,.37,.14),'dialstone')
 # A small brass sun inset distinguishes the twelve o'clock stone without a numeral.
 # It sits just above the irregular stone surface to avoid coplanar flicker.
+brass=Mesh("brass")
 for i in range(16):
     a,b=math.tau*i/16,math.tau*(i+1)/16
     ra=.25 if i%2==0 else .12
     rb=.25 if (i+1)%2==0 else .12
-    garden.face([(0,4.20,.23),(ra*math.sin(a),4.20+ra*math.cos(a),.23),
+    brass.face([(0,4.20,.23),(ra*math.sin(a),4.20+ra*math.cos(a),.23),
                  (rb*math.sin(b),4.20+rb*math.cos(b),.23)],'lantern')
+actor('BrassSun','platform',brass,fields=switch(705))
+frame, panes = planting.lantern()
+actor('RimLantern','platform',frame,pos=(0,5.12,0),fields=switch(706))
+actor('RimGlass','platform',panes,pos=(0,5.12,0),fields=switch(707))
 for i in range(30):
     a=random.random()*math.tau;r=random.uniform(5.8,8)
     x,y=r*math.sin(a),r*math.cos(a)
@@ -229,7 +264,12 @@ for i in range(15):
         for j in range(4):
             reach=.38+j*.10
             grove.face([(x+side*.06,y,z),(x+side*reach,y-.04,z+.18+j*.05),(x+side*(reach-.10),y+.06,z+.10+j*.05)],'tree_light')
-texture_uv(actor('BambooGrove','platform',grove))
+texture_uv(actor('BambooGrove','platform',grove,fields=switch(708)))
+STALK_BASE = 710
+for group, slot, site in planting.sites():
+    obj = actor(f'Culm{group}_{slot}', 'platform', planting.stalk(group, slot, site),
+                pos=(site.x, site.y, -.15), fields=switch(STALK_BASE + group*6 + slot))
+    obj.hide_render = obj.hide_viewport = group >= 5 or slot >= 3
 pond=Mesh('pond');pond.column_z(0,0,-.13,-.04,4.7,'water',sides=96)
 texture_uv(actor('PondWater','platform',pond))
 
@@ -324,7 +364,28 @@ lines += [
 lines.append(': bp-maple-light bp-look-tod dup 4 = if drop .48 else 3 = if .72 else 1 then then ;')
 lines += maple_director.growth_words(idx,settings,{key:f['index'] for key,f in fields.items()},
                                      layers,light='bp-maple-light')
-lines.append(': bp-tick bp-lights m-clock m-tree')
+# The three sky looks share one bearing. Only one matte draws at a time.
+for word, key, default in [('sky', 'Sky dome', 1), ('rim', 'Rim lantern', 1),
+                           ('groups', 'Bamboo clusters', 5), ('stalks', 'Stalks per cluster', 3),
+                           ('row', 'Bamboo row', 0)]:
+    lines.append(f": bp-{word} {settings} {fields[key]['index']} property@ if else drop {default} then ;")
+lines += [
+    ': bp-garden bp-sky dup 0 = 700 write-mailbox dup 704 write-mailbox',
+    ' dup bp-look-tod 3 < * 701 write-mailbox dup bp-look-tod 3 = * 702 write-mailbox',
+    ' bp-look-tod 4 = * 703 write-mailbox',
+    ' bp-rim dup 0 = 705 write-mailbox dup 706 write-mailbox bp-look-tod 3 >= * 707 write-mailbox ;',
+    ': bp-clump dup 6 * ' + str(STALK_BASE) + ' + swap 760 read-mailbox <',
+]
+for slot in range(6):
+    lines.append(f' dup {slot} 761 read-mailbox < * >r swap dup r> swap write-mailbox 1 + swap')
+lines += [
+    ' drop drop ;',
+    ': bp-bamboo bp-row dup 708 write-mailbox if 0 else bp-groups then bp-stalks',
+    ' dup 761 read-mailbox <> >r swap dup 760 read-mailbox <> r> | if',
+    ' 760 write-mailbox 761 write-mailbox ' + ' '.join(f'{i} bp-clump' for i in range(8)),
+    ' else drop drop then ;',
+]
+lines.append(': bp-tick bp-lights bp-garden bp-bamboo m-clock m-tree')
 for name,phase,radius in (('FloatingLantern','bp-hour',3.55),('NightLantern','bp-hour',3.55),('LanternRipples','bp-hour',3.55),('Koi','bp-minute',2.85),('KoiRipples','bp-minute',2.85)):
     lines += [f' {phase} sin-rev {radius} * INDEXOF_X_POS {idx[name]} write-actor-mailbox',
               f' {phase} cos-rev {radius} * INDEXOF_Y_POS {idx[name]} write-actor-mailbox']
@@ -365,6 +426,10 @@ scene.collection.objects.link(bulb)
 bulb.parent = float_obj
 bulb.location = (0,0,LAMP_Z)
 bpy.ops.wm.save_as_mainfile(filepath=str(HERE/'bamboo_tipper_pond.blend'))
+# Hidden preview objects need an evaluated world matrix before export.
+for obj in objects:
+    obj.hide_viewport = False
+bpy.context.view_layer.update()
 maple_mesh.prepare_export()
 bpy.ops.wf.export_level(filepath=str(HERE/'bamboo_tipper_pond.lev'))
 

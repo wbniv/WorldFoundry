@@ -30,3 +30,36 @@ def test_camera_path_closes_and_approaches_tipper():
     for t in range(0,60,10):
         a,b,c=(m.camera_pose(t-eps),m.camera_pose(t),m.camera_pose(t+eps))
         assert all(abs((y-x)-(z-y))<1e-5 for x,y,z in zip(a,b,c))
+
+
+def test_seeded_grove_clearances(monkeypatch):
+    levels = path.parents[1]
+    for folder in (levels, levels/'clock_common', path.parent):
+        monkeypatch.syspath_prepend(str(folder))
+    import planting
+    rows = list(planting.sites())
+    assert rows == list(planting.sites())
+    assert [(g, k) for g, k, _ in rows] == [(g, k) for g in range(8) for k in range(6)]
+    roots = []
+    for group, slot, p in rows:
+        assert (p.x < 0) == (group % 2 == 0)
+        assert math.hypot(p.x, p.y) > 4.81 and abs(p.x) > 1.1
+        assert all(math.dist(root, (p.x, p.y)) >= .27 for root in roots)
+        roots.append((p.x, p.y))
+        mesh = planting.stalk(group, slot, p)
+        assert all(abs(p.x + x) < 10 and abs(p.y + y) < 10 for x, y, z in mesh.vertices)
+
+
+def test_export_preserves_hidden_garden_positions():
+    import re
+    source = path.with_name('bamboo_tipper_pond.lev').read_text()
+
+    def position(actor):
+        row = source.split(f"{{ 'NAME' \"{actor}\" }}\n", 1)[1].splitlines()[0]
+        return tuple(float(n) for n in re.findall(r'(-?\d+\.\d+)\(1\.15\.16\)', row))
+
+    for part in ('RimGlass', 'RimLantern'):
+        assert math.dist(position(part), (0, 5.12, 0)) < .001
+    roots = [position(f'Culm{g}_{s}') for g in range(8) for s in range(6)]
+    assert len(set(roots)) == 48
+    assert all(math.hypot(x, y) > 4.81 and abs(z + .15) < .001 for x, y, z in roots)

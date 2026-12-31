@@ -142,6 +142,29 @@ def test_live_clock_settings_change_the_director_output(level, tmp_path):
             large = frame(clock, ids, owner, field_ids["Koi size"], 2)
             key = actors["Koi"], ids["X_SCALE"]
             assert small[key] == pytest.approx(0.75) and large[key] == pytest.approx(1.35)
+            # Stalk masks update on changes only. Repeated frames keep the same roots.
+            for groups, stalks, row in [(0, 3, 0), (1, 1, 0), (5, 3, 0), (3, 5, 0),
+                                        (8, 6, 0), (8, 6, 1), (5, 3, 0)]:
+                for field, value in [('Bamboo clusters', groups), ('Stalks per cluster', stalks),
+                                     ('Bamboo row', row)]:
+                    clock.setting(owner, field_ids[field], value)
+                status, dsp, rsp, writes = clock.frame(15)
+                assert (status, dsp, rsp) == (0, 0, 0)
+                assert writes[-1, 708] == row
+                for g in range(8):
+                    for k in range(6):
+                        assert writes[-1, 710+g*6+k] == int(g < groups and k < stalks and not row)
+                assert (-1, 710) not in clock.frame(16)[3]
+            for sky in (0, 1):
+                for rim in (0, 1):
+                    for look in range(5):
+                        for field, value in [('Sky dome', sky), ('Rim lantern', rim), ('Time of day', look)]:
+                            clock.setting(owner, field_ids[field], value)
+                        status, dsp, rsp, writes = clock.frame(12*3600)
+                        assert (status, dsp, rsp) == (0, 0, 0)
+                        assert [bool(writes[-1, m]) for m in range(700, 708)] == [
+                            1-sky, sky*(look < 3), sky*(look == 3), sky*(look == 4), sky,
+                            1-rim, rim, rim*(look >= 3)]
             lamp = actors["LanternLamp"]
             clock.clear()
             for hour, look, enabled, power in [

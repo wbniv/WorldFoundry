@@ -5,6 +5,7 @@ cd "$ROOT"
 source scripts/level-build.sh
 wf_level_build "$0" "$@"
 cargo build -q --release --offline --manifest-path wftools/wf_attr_edit/Cargo.toml
+python3 wflevels/bamboo_tipper_pond/thicket.py
 python3 wflevels/japanese_maple/spray.py wflevels/bamboo_tipper_pond/spray.tga
 blender --background --python-exit-code 1 --python wflevels/bamboo_tipper_pond/generate.py
 # The Blender exporter leaves a space after every opening object tag.

@@ -66,6 +66,7 @@ CROSS_LEVEL = {"cuckoo_village": {
 CROSS_LEVEL["train_loops"] = {"about_art": "scripts/about_art.py"}
 CROSS_LEVEL["bamboo_tipper_pond"] = {name: f"wflevels/japanese_maple/{name}.py"
                                      for name in ("director", "maple_mesh")}
+CROSS_LEVEL["bamboo_tipper_pond"]["scatter"] = "wflevels/scatter.py"
 CROSS_LEVEL["midnight_painters"] = {
     "about_art": "scripts/about_art.py",
     "layout_data": "docs/plans/2026-12-19-midnight-painters/layout_data.py",
@@ -116,6 +117,7 @@ def dependencies(clock: str, root: Path = ROOT) -> list[Path]:
                        root / CARDS[clock][2]))
     if clock == "bamboo_tipper_pond":
         result.add(root / "wflevels/japanese_maple/spray.py")
+        result.add(directory / "thicket.py")
     if clock == "shackleton_shift_cuckoo_village":
         result.add(root / "wflevels/moon_site01/earth.tga")
     if clock == "gnome_cuckoo_village":
