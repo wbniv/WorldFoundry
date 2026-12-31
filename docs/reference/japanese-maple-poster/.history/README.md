@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/4f071e959) | Show the cast1 maple beside editable growth times in the A3 zForth example |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/111366b66) | Name the growth stages and derive zForth ramp durations on the maple poster |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/f66af5fe2) | Name the tree age and pose weight mailboxes on the maple poster |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/40145d921) | Show the growing maple trunk and its running zForth on the A3 field guide |
@@ -8,6 +9,10 @@
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/2b3696525) | Illustrate maple leaf anatomy, seasonal palettes and procedural growth on A3 |
 
 <!--history-meta v1
+4f071e959	author	Will Norris
+4f071e959	added	6
+4f071e959	deleted	4
+4f071e959	files	1
 111366b66	author	Will Norris
 111366b66	added	5
 111366b66	deleted	3

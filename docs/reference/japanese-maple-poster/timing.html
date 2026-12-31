@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Japanese maple · Growth study</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#173c36;--leaf:#a43829;--paper:#fffdf6;--line:#d5d7c7;--lime:#cce19d}
+body{margin:0;color:var(--ink);background:#f6efde;font:16px/1.4 Lato,Arial,sans-serif;font-variant-numeric:tabular-nums}
+header{background:var(--ink);color:var(--paper)}
+header div,main{width:min(1260px,94%);margin:auto}
+header div,.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header div{padding:18px 0}
+h1,h2,p,figure,fieldset{margin:0}
+h1{font-size:clamp(21px,3vw,33px);font-weight:900;line-height:1.12}
+em{color:var(--lime);font:italic 21px Georgia,serif;margin-left:12px}
+a{color:inherit;text-underline-offset:4px;font-weight:700}
+main{margin:22px auto}
+h2{font-size:23px;line-height:1.2}
+.study{display:grid;grid-template-columns:1.7fr 1fr;background:var(--paper);border:1px solid var(--line)}
+figure{display:flex;flex-direction:column;border-right:1px solid var(--line);min-width:0}
+.view{flex:1;display:grid;place-items:center;position:relative;background:linear-gradient(#fffdf6,#faf6e8)}
+canvas{width:100%;display:block}
+aside,.playback{padding:20px 26px}
+.tag,legend{font-size:12px;letter-spacing:.1em;font-weight:900;text-transform:uppercase}
+.tag{color:var(--leaf)}
+.view .tag{position:absolute;top:15px;left:18px}
+.playback{border-top:1px solid var(--line);padding:16px 22px}
+input[type=range]{display:block;margin:6px 0;width:100%;accent-color:var(--leaf);height:19px;cursor:pointer}
+button{font:inherit;font-weight:700;border:1px solid var(--line);padding:6px 13px;border-radius:5px;background:transparent;color:var(--ink);cursor:pointer}
+button[aria-pressed=true],#play{background:var(--ink);color:white;border-color:var(--ink)}
+button:hover{box-shadow:0 0 0 2px #91ad91}
+#play{min-width:82px}
+#age{flex:1;min-width:0}
+output{font-weight:900;color:var(--leaf);white-space:nowrap}
+#seconds{min-width:48px;text-align:right}
+#mix{text-align:center;margin-top:6px;font-weight:bold}
+aside p,.note{font-size:15px}
+aside p{margin-top:7px}
+fieldset{border:0;border-top:1px solid var(--line);padding:15px 0 0;margin:20px 0 0;min-width:0}
+legend{padding:0 12px 0 0}
+code{font:14px 'DejaVu Sans Mono',monospace}
+.knob{display:block;margin-bottom:9px}
+#forms{display:flex;gap:5px}
+#forms button{flex:1;padding:7px 3px;font-size:15px}
+#foliage{accent-color:var(--leaf);margin:13px 7px 0 0}
+#weight{font-weight:700;display:flex;justify-content:space-between;gap:6px}
+.note{background:var(--ink);color:var(--paper);display:flex;align-items:center;gap:20px;padding:14px 20px}
+.note img{display:block;width:168px}
+.note .tag{color:var(--lime);margin-bottom:4px}
+.note p{max-width:72ch}
+.note a:last-child{margin-left:auto;white-space:nowrap}
+@media(max-width:860px){
+.study{grid-template-columns:1fr}figure{border-right:none;border-bottom:1px solid var(--line)}
+em{display:none}header a{font-size:14px}.note{flex-wrap:wrap;gap:10px}.note a:last-child{margin:0}
+.view .tag{font-size:10px;top:8px;left:10px}aside{padding:18px}
+.note img{width:100%}#mix{font-size:14px}.playback{padding:12px}
+}
+</style>
+<header><div><h1>Japanese maple <em>Acer palmatum</em></h1><a href="japanese-maple-a3.pdf">View A3 poster ↗</a></div></header>
+<main>
+<section class="study">
+<figure>
+<div class="view"><span class="tag">Growth study</span>
+<canvas id="tree" width="1500" height="940" aria-label="Front projection of the growing Japanese maple, with a scale in metres"></canvas></div>
+<figcaption class="playback">
+<div class="row"><button type="button" id="play">Play 6×</button>
+<input id="age" type="range" step="1" min="0" max="120" value="45" aria-label="Simulation age in seconds">
+<output id="seconds" for="age"></output></div>
+<p id="mix"></p>
+</figcaption>
+</figure>
+<aside>
+<div class="row"><h2>Stage timing</h2><button id="reset">Reset</button></div>
+<p class="tag">Proposed controls</p>
+<p>Choose when each pose arrives. Try moving the crown to 75 s while the tree is 45 s old.</p>
+<fieldset><legend>Time in seconds</legend>
+<div class="knob"><div class="row"><label for="shoots"><code>T_SHOOTS</code></label><output for="shoots"></output></div><input type="range" id="shoots"></div>
+<div class="knob"><div class="row"><label for="branches"><code>T_BRANCHES</code></label><output for="branches"></output></div><input type="range" id="branches"></div>
+<div class="knob"><div class="row"><label for="crown"><code>T_CROWN</code></label><output for="crown"></output></div><input type="range" id="crown"></div>
+<div id="weight"><code>BRANCH_WEIGHT</code><output id="value"></output></div>
+</fieldset>
+<fieldset><legend>Tree form</legend>
+<div id="forms"><button>Upright</button><button>Gnarled</button><button>Spreading</button></div>
+<label><input type="checkbox" id="foliage" checked>Autumn foliage</label>
+<p>Compare the same tree with different trunk bends and branch reach. Hide leaves to inspect the forks.</p>
+</fieldset>
+</aside>
+</section>
+<section class="note">
+<a href="cast1.png" aria-label="Open the full cast1 screenshot"><img src="cast1.png" alt="Japanese maple on cast1 with both rulers and the player"></a>
+<div><p class="tag">Cast1 · Current level</p><p>The level uses one tree. The seed changes its orientation and sway.
+This preview uses the level’s wood poses with simplified foliage. Changes stay in this page.</p></div>
+<a href="cast1.png">Full screenshot ↗</a>
+</section>
+</main>
+<script src="timing-data.js"></script>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const sliders=['shoots','branches','crown'].map(byId);
+const forms=Array.from(document.querySelectorAll('#forms button'));
+const age=byId('age'),play=byId('play'),foliage=byId('foliage');
+const context=byId('tree').getContext('2d');
+const times=maple.times.slice(), names=['Sapling','Shoots','Branches','Crown','Thickening','Mature'];
+const decode=s=>new DataView(Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer);
+function unpack(s){
+    const raw=decode(s);
+    return Int16Array.from({length:raw.byteLength/2},(_,i)=>raw.getInt16(i*2,true));
+}
+const poses=maple.poses.map(unpack),sizes=maple.sizes.map(unpack),faces=unpack(maple.faces);
+const xy=new Float32Array(poses[0].length);
+const centres=new Float32Array(maple.rings);
+const shapes=[[.42,.76,.23],[1,1,0],[1.15,1.18,-.12]];
+let form=1,clock=45,frame=0,last=0;
+const blend=(a,b,t)=>a+(b-a)*t;
+function draw(){
+    let i=0;
+    while(i<times.length-2 && clock>=times[i+1])i++;
+    const f=(clock-times[i])/(times[i+1]-times[i]);
+    const pct=Math.round(f*100);
+    byId('mix').textContent=pct===0?names[i]:pct===100?names[i+1]:
+        names[i]+' '+(100-pct)+'%   ·   '+names[i+1]+' '+pct+'%';
+    byId('value').textContent=(i===1?f:i===2?1-f:0).toFixed(3);
+    age.value=Math.round(clock);
+    byId('seconds').textContent=Math.round(clock)+' s';
+    for(let j=0;j<xy.length;j++)xy[j]=blend(poses[i][j],poses[i+1][j],f);
+    // Shift whole rings, keeping their width. Each bough and its sprays
+    // follow the corresponding ring and change reach about that attachment.
+    const [bend,reach,lift]=shapes[form];
+    for(let r=0;r<maple.rings;r++){
+        let x=0;
+        for(let j=0;j<maple.sides;j++)x+=xy[2*(r*maple.sides+j)];
+        centres[r]=x/maple.sides;
+    }
+    for(const [start,end,count,ring] of maple.layers){
+        for(let j=start;j<count;j++){
+            if(start===0){
+                if(j<maple.rings*maple.sides)xy[2*j]+=centres[Math.floor(j/maple.sides)]*(bend-1);
+            }else{
+                const dx=xy[2*j]-centres[ring];
+                xy[2*j]=centres[ring]*bend+dx*reach;
+                xy[2*j+1]+=Math.abs(dx)*lift;
+            }
+        }
+    }
+    const c=context;
+    c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,1500,940);
+    const fontSize=Math.max(23,Math.min(46,Math.round(16500/c.canvas.clientWidth)));
+    const margin=24+fontSize*2.6;
+    c.font='bold '+fontSize+'px Lato, sans-serif';c.fillStyle='#597467';
+    for(let m=0;m<=4;m++){
+        const y=872-167*m;
+        c.fillText(m+' m',24,y+fontSize*.32);
+        c.fillStyle=m?'#e4e4d5':'#91a595';c.fillRect(margin,y,1470-margin,m?1.5:3);
+        c.fillStyle='#597467';
+    }
+    c.save();c.beginPath();c.rect(0,0,1500,873);c.clip();
+    c.setTransform(.167,0,0,-.167,750,872);
+    c.fillStyle='#50392e';
+    // Paint all front and back faces with consistent winding.
+    c.beginPath();
+    for(let j=0;j<faces.length;j+=4){
+        const a=faces[j]*2,b=faces[j+1]*2,d=faces[j+2]*2,e=faces[j+3]*2;
+        const forward=(xy[d]-xy[a])*(xy[e+1]-xy[b+1])>(xy[d+1]-xy[a+1])*(xy[e]-xy[b]);
+        const p=forward?b:e,q=forward?e:b;
+        c.moveTo(xy[a],xy[a+1]);c.lineTo(xy[p],xy[p+1]);
+        c.lineTo(xy[d],xy[d+1]);c.lineTo(xy[q],xy[q+1]);c.closePath();
+    }
+    c.fill();
+    if(foliage.checked){
+        const colours=['#982923','#af2e1e','#ce421d','#d7431d','#ed691e','#a12622'];
+        let k=0;
+        for(const [,end,count] of maple.layers){
+            for(let j=end;j<count;j++,k++){
+                const radius=blend(sizes[i][k],sizes[i+1][k],f)*.31;
+                if(radius<2)continue;
+                c.fillStyle=colours[(k*17+Math.floor(k/7))%colours.length];
+                c.beginPath();
+                for(let l=0;l<14;l++){
+                    const a=k*2.4+l*Math.PI/7, r=radius*(l%2?.45:1);
+                    c.lineTo(xy[2*j]+r*Math.sin(a),xy[2*j+1]+.68*r*Math.cos(a));
+                }
+                c.closePath();c.fill();
+            }
+        }
+    }
+    c.restore();
+}
+function update(){
+    sliders.forEach((s,j)=>{
+        s.min=times[j]+1;s.max=times[j+2]-1;s.value=times[j+1];
+        s.parentElement.querySelector('output').textContent=s.value+' s';
+    });
+    forms.forEach((b,j)=>b.setAttribute('aria-pressed',String(form===j)));
+    draw();
+}
+function stop(){
+    cancelAnimationFrame(frame);frame=0;play.textContent='Play 6×';
+}
+function tick(now){
+    clock=Math.min(times[5],clock+(now-last)*.006);
+    last=now;draw();
+    if(clock===times[5])stop();else frame=requestAnimationFrame(tick);
+}
+play.onclick=()=>{
+    if(frame){stop();clock=Math.round(clock);draw();return;}
+    if(clock>=times[5])clock=0;
+    play.textContent='Pause';last=performance.now();frame=requestAnimationFrame(tick);
+};
+sliders.forEach((s,j)=>s.oninput=()=>{stop();times[j+1]=Number(s.value);update();});
+forms.forEach((b,j)=>b.onclick=()=>{form=j;update();});
+age.oninput=()=>{stop();clock=Number(age.value);draw();};
+foliage.onchange=draw;
+byId('reset').onclick=()=>{
+    stop();clock=45;form=1;foliage.checked=true;
+    times.splice(0,times.length,...maple.times);update();
+};
+window.addEventListener('resize',draw);
+update();
+</script>
+</html>

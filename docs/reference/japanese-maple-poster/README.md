@@ -1,5 +1,7 @@
 # Generating a Japanese maple
 
+[Try the growth controls in your browser](timing.html). Scrub to a particular age or play the two-minute sequence at six times normal speed. Choose Upright, Gnarled or Spreading and switch off the leaves to compare the forks. Gnarled shows the level’s six wood poses projected from the front. The other two forms reshape the same branches by adjusting trunk bend, branch reach and lift. Small leaf symbols stand in for sprays of autumn foliage. These controls only affect the preview.
+
 [Open the landscape A3 field guide](japanese-maple-a3.pdf). Print at actual size and check the width between the dimension marks with a ruler. The central autumn illustration shows the low fork and root flare. The smaller profiles below come from the [Japanese maple level](../../../wflevels/japanese_maple/README.md) and share a scale. Each shows the bottom two metres of the stem, roots and first two boughs. Width is the horizontal span of the lowest trunk ring, excluding the projecting roots.
 
 The [cast1 screenshot](cast1.png) shows the running level with autumn leaves and the rulers. The poster frames the capture above the FPS counter. The coordinator captured the current display without launching or changing the app in job J‑f6517017a212.
@@ -14,7 +16,7 @@ The [director](../../../wflevels/japanese_maple/director.py) reads simulation ag
 
 The three sliders show the [growth schedule](../../../wflevels/japanese_maple/tree.py) as editable parameters. The `@` word fetches a time in seconds from a named cell. The defaults for `T_SHOOTS`, `T_BRANCHES` and `T_CROWN` are 10, 30 and 60 seconds. Each time must follow the previous one and precede the fixed pose at 90 seconds. These values retime existing poses. An in-level implementation would also have to keep the camera tour and all other pose weights in sync.
 
-At 45 seconds with the defaults, the first ramp has finished and the second is halfway through. Subtraction leaves 0.5 in `BRANCH_WEIGHT`. The crown pose receives the other half. The same calculation drives the trunk, branches and leaves.
+At 45 seconds with the defaults, the first ramp has finished and the second is halfway through. Subtraction leaves 0.5 in `BRANCH_WEIGHT`. The crown pose receives the other half. Move `T_CROWN` from 60 to 75 seconds in the preview. At the same age the branch pose now contributes two thirds of the shape and the crown contributes one third.
 
 ## Rebuild and check
 
@@ -23,7 +25,10 @@ Run these commands from this directory with Blender, Python 3, ReportLab, Shapel
 ```sh
 python3 generate.py
 python3 check.py
+blender --background --factory-startup --python-exit-code 1 --python export_preview.py
 ```
+
+The last command rebuilds `timing-data.js` from the level generator. Keep that file beside `timing.html` to open the preview offline.
 
 The generator runs [profiles.py](profiles.py) in Blender, merges the projected faces into vector silhouettes and checks the named intervals against the director in [the standalone level](../../../wflevels/japanese_maple-standalone.iff). The test defines the [mailbox names](mailboxes.py) and allocates three adjustable timing cells. It runs the Forth extracted from the PDF at every whole second on three schedules using the [swarming poster’s zForth host](../swarming-poster/zfhost.py). The large tree is the original transparent illustration from `autumn-maple.png`.
 
