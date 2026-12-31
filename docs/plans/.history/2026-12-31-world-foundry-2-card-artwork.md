@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/2f9ae86c8) | Show Blender add-ons and selected Ember in the release gallery and add 40 artwork options |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/4e8580e85) | Combine the continuous gold arc from 05 with filmstrip 06 for Video capture |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/4516369c5) | Compare ten filmstrip designs, restore the browser capture and hide Sound banks |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/d433d92c1) | Illustrate six platforms, Google TV screensavers and the Android, Blender and Debian tools |
@@ -20,6 +21,10 @@
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/1e3e9f92e) | Plan dedicated artwork for every World Foundry 2.0 card |
 
 <!--history-meta v1
+2f9ae86c8	author	Will Norris
+2f9ae86c8	added	62
+2f9ae86c8	deleted	16
+2f9ae86c8	files	1
 4e8580e85	author	Will Norris
 4e8580e85	added	2
 4e8580e85	deleted	2

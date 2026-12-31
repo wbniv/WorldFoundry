@@ -128,9 +128,9 @@
   },
   "automatic-tv-resolution": {
     "inputs": [
-      "docs/plans/2026-12-31-world-foundry-2-card-artwork/draw.mjs"
+      "docs/plans/2026-12-31-world-foundry-2-card-artwork/options.mjs"
     ],
-    "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/automatic-tv-resolution.svg"
+    "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/resolution-10.svg"
   },
   "backface-culling": {
     "quality": 92,

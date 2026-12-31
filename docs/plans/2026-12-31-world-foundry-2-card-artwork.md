@@ -46,7 +46,7 @@ Compare these ten stills at card size. Each strip reads left to right. [Regenera
 
 [Automatic TV resolution](#automatic-tv-resolution-alternatives) · [Scene debugging](#scene-debugging-alternatives) · [Texture memory](#texture-memory-alternatives) · [Resource diagnostics](#resource-diagnostics-alternatives)
 
-Each set has ten new options. The current cards stay in place during review. Positions, memory traces and counters illustrate the concepts. The TV dimensions show the actual starting resolution on Auto. Run `node docs/plans/2026-12-31-world-foundry-2-card-artwork/options.mjs` to regenerate these sheets and the Live object changes diagram.
+Each set has ten new options. The gallery uses the selected artwork for each reviewed set. Positions, memory traces and counters illustrate the concepts. The TV dimensions show the actual starting resolution on Auto. Run `node docs/plans/2026-12-31-world-foundry-2-card-artwork/options.mjs` to regenerate these sheets and the Live object changes diagram.
 
 ## Automatic TV resolution alternatives
 
@@ -56,7 +56,7 @@ Each set has ten new options. The current cards stay in place during review. Pos
 | **03 · Resolution dial**<br><img src="2026-12-31-world-foundry-2-card-artwork/resolution-03.svg" width="352" alt="Resolution dial"> | **04 · Scene dimensions**<br><img src="2026-12-31-world-foundry-2-card-artwork/resolution-04.svg" width="352" alt="Scene dimensions"> |
 | **05 · A pixel under glass**<br><img src="2026-12-31-world-foundry-2-card-artwork/resolution-05.svg" width="352" alt="A pixel under glass"> | **06 · Auto switch**<br><img src="2026-12-31-world-foundry-2-card-artwork/resolution-06.svg" width="352" alt="Auto switch"> |
 | **07 · Signal badge**<br><img src="2026-12-31-world-foundry-2-card-artwork/resolution-07.svg" width="352" alt="Signal badge"> | **08 · Framing guides**<br><img src="2026-12-31-world-foundry-2-card-artwork/resolution-08.svg" width="352" alt="Framing guides"> |
-| **09 · Pixel type**<br><img src="2026-12-31-world-foundry-2-card-artwork/resolution-09.svg" width="352" alt="Pixel type"> | **10 · Scene to screen**<br><img src="2026-12-31-world-foundry-2-card-artwork/resolution-10.svg" width="352" alt="Scene to screen"> |
+| **09 · Pixel type**<br><img src="2026-12-31-world-foundry-2-card-artwork/resolution-09.svg" width="352" alt="Pixel type"> | **10 · Scene to screen (selected)**<br><img src="2026-12-31-world-foundry-2-card-artwork/resolution-10.svg" width="352" alt="Scene to screen"> |
 
 ## Scene debugging alternatives
 
@@ -152,7 +152,7 @@ Only visible cards appear below. To restore a hidden card, change its `enabled` 
 |---|---|
 | <img src="../release-2/media/browser_player.webp" width="352" alt="Moon · Site 01 running in WebGL with the joystick, fullscreen, menu, camera and action controls."> | **Browser player** · Engine capture<br>Moon · Site 01 running in WebGL with the joystick, fullscreen, menu, camera and action controls. |
 | <img src="../release-2/media/4k-support.svg" width="352" alt="4K Ultra HD"> | **4K support** · Icon<br>The [Chromecast capture](../diagnostics/android-4k-baseline-2026-11-25/cast2-bamboo/input-frame-003.png) shows a 1920 × 1080 preview of the 3840 × 2160 output surface. See the [display log](../diagnostics/android-4k-baseline-2026-11-25/cast2-bamboo/logcat.txt) and [scene resolution](2026-12-22-chromecast-auto-resolution.md). |
-| <img src="2026-12-31-world-foundry-2-card-artwork/automatic-tv-resolution.svg" width="352" alt="Initial grid of 800 by 450 pixels inside a television."> | **Automatic TV resolution** · Diagram<br>Initial grid of 800 by 450 pixels inside a television.<br>**Brief** · Nest an 800 × 450 sample grid in a TV outline beside the Auto selection. Mark it as the starting resolution. |
+| <img src="../release-2/media/automatic-tv-resolution.svg" width="352" alt="An 800 × 450 scene scales up to fill the TV screen."> | **Automatic TV resolution** · Diagram<br>[10 · Scene to screen](#automatic-tv-resolution-alternatives)<br>An 800 × 450 scene scales up to fill the TV screen. |
 | <img src="../release-2/media/linux.svg" width="352" alt="A penguin on a Linux desktop monitor."> | **Linux** · Icon<br>A penguin on a Linux desktop monitor. |
 | <img src="../release-2/media/macos.svg" width="352" alt="A Mac desktop with the macOS Dock."> | **macOS** · Icon<br>A Mac desktop with the macOS Dock. |
 | <img src="../release-2/media/ios.svg" width="352" alt="An iPhone in front of an iPad."> | **iOS · iPhone and iPad** · Icon<br>An iPhone in front of an iPad. |
