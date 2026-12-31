@@ -1,20 +1,28 @@
 # Bamboo Tipper and Pond
 
-Status (2026‑12‑17): in the WF Clocks pack (`scripts/clocks-levels.sh`), which TODO.md records as installed on cast1 2026‑12‑15; cast1 showed it at 56.9 FPS on 2026‑12‑15 ([evidence](../diagnostics/clocks-aquarium-cast1-2026-12-15/README.md)); this plan records no other device check.
+**Updated 31 December 2026.** The floating lantern now lights the water, ripples and nearby stones. On cast1 the pond averaged 29.29 FPS with the lamp on and 32.15 FPS with it off. [Jump to the screenshot checks](#build-and-verification) or [drag between the two night views](../diagnostics/2026-12-31-pond-lantern/index.html).
 
 ## Experience and appearance
 
-A small shishi-odoshi stands beside a circular garden pond, with moss, rocks and foliage. Twelve distinct stones around the water form the dial. A floating lantern moves clockwise once every twelve hours, a koi swims clockwise once an hour, and water builds in the bamboo cup over each minute. As the minute changes, the tube tips, empties and returns to its resting position against its stone. The knock is **silent**. A smooth closed camera path travels from a wide pond view toward the bamboo mechanism and back; the camera-drift setting holds the original wide view still.
+A Japanese maple overhangs a circular garden pond. Twelve stones mark the hours. A small bamboo shishi-odoshi fills, tips silently on the minute and returns to rest against its stone. The moving camera follows a closed path from the wide view to the bamboo and back.
 
-![High-fidelity visual target for the bamboo tipper and pond](2026-11-24-bamboo-tipper-pond/concept-mockup.png)
+[![Concept illustration of the bamboo tipper, lantern and pond](2026-11-24-bamboo-tipper-pond/concept-mockup.png)](2026-11-24-bamboo-tipper-pond/concept-mockup.png)
 
-The illustration is an appearance target, not a capture of the level. The actual dial has exactly twelve stones, and the lantern and koi must be visually distinct and easy to follow.
+*Original concept illustration. The verification steps below use screenshots from the running level.*
 
 ## Level settings
 
-The Pond section exposes **Water motion** (on by default), **Ripples** around the koi and lantern (on by default), and **Koi size** (Small, Normal or Large; Normal by default). The shared Clock section offers camera drift or a still camera, and Display includes Show framerate. These change the presentation without changing how the clock reads. The bamboo knock remains silent.
+| Section | What to try |
+|---|---|
+| Clock | Switch **Camera drift** between **Slow** and **Off**. |
+| Time | **Local** uses Night from 18:00 until 06:00. **Dawn**, **Day**, **Dusk** and **Night** preview the lighting while the clock keeps local time. |
+| Pond | **Lantern light**, **Water motion**, **Ripples** and **Japanese maple** start on. **Koi size** starts at Normal. |
+| Growth and Tree | The [maple](../../wflevels/japanese_maple/README.md) starts mature at age 120, with autumn leaves and sway. |
+| Display | Keep **Mipmapping** on. Enable **Show framerate** for performance checks. |
 
 ## Reading the time
+
+The lantern takes twelve hours to circle the pond. The koi takes one hour. The brass sun on the far stone marks twelve.
 
 ```text
                          12
@@ -23,41 +31,84 @@ The Pond section exposes **Water motion** (on by default), **Ripples** around th
                9    round pond    3       water spout
                 8      koi       4             |
                     7   6   5               bamboo → stone
-
-Lantern = hour       Koi = minute       Tube filling = seconds
 ```
 
-```text
-Local hour, minute, second
-   ├── (hour mod 12 + minute/60 + second/3600) / 12 → lantern orbit
-   ├── (minute + second/60) / 60 ───────────────────→ koi orbit
-   └── second / 60 ─────────────────────────────────→ water fill
-                                                        ↓ at minute change
-                                               tip → empty → return (silent)
-```
+| Marker | Position or motion |
+|---|---|
+| Lantern | (hour mod 12 + minute / 60 + second / 3600) / 12 turns clockwise |
+| Koi | (minute + second / 60) / 60 turns clockwise |
+| Bamboo | The tube tips during the first second, holds through the second and returns by the third. Water then fills it over the remaining 57 seconds. |
+
+<a id="build-and-verification"></a>
 
 ## Build and verification
 
-Create an editable Blender scene and standalone level using existing engine features, and add the normal pre-approved settings holder with camera drift and Show framerate. Keep the clock time and animation smooth. Use the actual host local time for the visible PC run.
+Use the [standalone build and capture instructions](../../wflevels/bamboo_tipper_pond/README.md#build-and-check). Steps 1–5 show the desktop engine. The final step shows cast1. Open a screenshot to inspect the detail.
 
-On PC verify the lantern and koi positions at 12:00 and 10:08:22, 59:xx-to-00:xx rollover, the tip and empty/reset motion, a quiet soundtrack, moving and still camera views and settings. Inspect rendered frames against the mockup, then run the real standalone visibly for Will's feedback. Record any visual compromises honestly. Do not add the clock to bundles or deploy until Will says the batch is ready.
+### 1 · Find the two lighting controls
 
-PC results: the engine's lantern and koi positions matched the model at 10:08:22 and 12:00:01. A live 11:59:55 rollover showed the water reset and the tube tip and return; the still-camera override held the camera in place. The koi uses the Aquarium's fish-deformation primitive. The pond has moving surface texture and ripples; the Aquarium's underwater camera caustics are not applied to the outdoor garden. No knock is played. PC property overrides confirmed small and large koi, still water and hidden ripples; the [settings screen](2026-11-24-bamboo-tipper-pond/pc-settings.png) shows the Clock, Pond and Display sections. The spline camera and target matched the model at wide, across-pond and close-tipper positions. The current [wide view](2026-11-24-bamboo-tipper-pond/pc-wide.png) and an earlier [close view](2026-11-24-bamboo-tipper-pond/pc-tipper-close.png) show the actual stylized engine rendering; the concept illustration is not a screenshot.
+Open **Time → Time of day** and select **Night**. Then open **Pond** and find **Lantern light** directly below **Japanese maple**. Leave **Ripples** on so the three rings catch the light.
 
-## Appendix: nighttime lantern, 2026‑11‑24
+| Time · Local is the default | Pond · Lantern light starts on |
+|---|---|
+| [![Time menu with Local, Dawn, Day, Dusk and Night](2026-11-24-bamboo-tipper-pond/verification/time.png)](2026-11-24-bamboo-tipper-pond/verification/time.png) | [![Pond menu with the Lantern light switch below Japanese maple](2026-11-24-bamboo-tipper-pond/verification/pond.png)](2026-11-24-bamboo-tipper-pond/verification/pond.png) |
 
-The hour is indicated by the floating lantern's position, not hour numerals. The lantern now gains a warm orange inner glow from 18:00 through 05:59 local time. The glow follows the same orbit as the lantern and is controlled by the current wall-clock hour; it uses prelit geometry, not a runtime light source.
+### 2 · Check where the light lands
 
-**Before:** the original PC engine view, before the extra nighttime glow. Its capture time and camera position differ from the after captures.
+Hold the clock at **18:13:14** and switch **Lantern light** off and on. With it off, the paper stays bright enough to read the hour. With it on, look for a warm pool under the raft, highlights on the three ripple crests and light on the inward faces of the two nearest stones. The koi, moonlight and camera should stay in place.
 
-![Before the nighttime glow, the original pond and floating lantern.](2026-11-24-bamboo-tipper-pond/pc-wide.png)
+| Night · Lamp off | Night · Lamp on |
+|---|---|
+| [![The paper remains visible over dark water](../diagnostics/2026-12-31-pond-lantern/off.png)](../diagnostics/2026-12-31-pond-lantern/off.png) | [![The lantern lights the water, the ripple crests and two nearby stones](../diagnostics/2026-12-31-pond-lantern/on.png)](../diagnostics/2026-12-31-pond-lantern/on.png) |
 
-**After:** PC engine captures at 10:08:22 and 22:08:22 show the same clock and camera phases with the night glow off and on.
+[Slide between these two frames](../diagnostics/2026-12-31-pond-lantern/index.html). The desktop counters in the corners reflect the capture machine. Step 6 gives the cast1 measurements.
 
-![After the change, the pond at 10:08.](2026-11-24-bamboo-tipper-pond/day-night-sweep.png)
+Select **Dusk** without changing the clock. The garden takes on the evening light and the lamp runs at 45% power. The lantern should still sit just past six. **Dawn** and **Day** switch off the local light.
 
-![After the change, the lantern glows at 22:08.](2026-11-24-bamboo-tipper-pond/night-night-sweep.png)
+[![Dusk at 18:13:14 with the lantern still at the near bank](2026-11-24-bamboo-tipper-pond/verification/dusk.jpg)](2026-11-24-bamboo-tipper-pond/verification/dusk.jpg)
 
-The standalone rebuilt and both PC captures passed the existing lantern, koi, tipper, water and camera position checks. Boundary transitions, direct entry and time jumps, full camera-path readability, and Chromecast testing and profiling remain outstanding. This change is not yet in the installed APK.
+### 3 · Follow the hour marker after dark
 
-![Earlier PC pond capture](2026-11-24-bamboo-tipper-pond/pc-1008.png)
+Return to **Local**. Compare **10:08:11** with **22:08:11**. Twelve hours apart, the lantern and koi occupy the same positions. The maple is on the left and the lamp now lights the stone beside the ten o’clock position. The light should move with the lantern from the near bank in step 2.
+
+| 10:08:11 · Daylight | 22:08:11 · Night |
+|---|---|
+| [![The lantern passes the left bank beneath the maple during the day](2026-11-24-bamboo-tipper-pond/verification/day.jpg)](2026-11-24-bamboo-tipper-pond/verification/day.jpg) | [![At night the light has followed the lantern to the left bank](2026-11-24-bamboo-tipper-pond/verification/late.jpg)](2026-11-24-bamboo-tipper-pond/verification/late.jpg) |
+
+The [clock script tests](../../tests/test_clocks_settings_forth.py) also check Local at hours 05, 06, 17 and 18. They verify the lamp power, reach, colour, paper and maple brightness. The screenshots show the resulting scenes.
+
+### 4 · Compare the two camera views
+
+At **10:08:30**, switch **Clock → Camera drift** from **Off** to **Slow**. Off holds the wide view of the dial. Slow brings the camera beside the tipper at this point in its one-minute route. Watch the spout and pivot while the marker positions stay fixed in the world.
+
+| Off · Wide view | Slow · Tipper pass |
+|---|---|
+| [![The still camera frames the pond and the maple](2026-11-24-bamboo-tipper-pond/verification/wide.jpg)](2026-11-24-bamboo-tipper-pond/verification/wide.jpg) | [![The moving camera approaches the bamboo spout and pivot](2026-11-24-bamboo-tipper-pond/verification/close.jpg)](2026-11-24-bamboo-tipper-pond/verification/close.jpg) |
+
+### 5 · Watch the minute roll over
+
+Keep **Slow** selected and run from **11:59:55** through noon. Watch the right side of the pond. The tube should tip, empty and return level without a knock. At noon the hour and minute markers meet at the far end of the dial on separate orbits.
+
+| 11:59:59 · Full | 12:00:01 · Tipped | 12:00:03 · Level again |
+|---|---|---|
+| [![Bamboo tube horizontal before noon](2026-11-24-bamboo-tipper-pond/verification/fill.jpg)](2026-11-24-bamboo-tipper-pond/verification/fill.jpg) | [![Bamboo tube tilted as the markers pass twelve](2026-11-24-bamboo-tipper-pond/verification/tip.jpg)](2026-11-24-bamboo-tipper-pond/verification/tip.jpg) | [![Bamboo tube returned to its horizontal position](2026-11-24-bamboo-tipper-pond/verification/reset.jpg)](2026-11-24-bamboo-tipper-pond/verification/reset.jpg) |
+
+The [rollover test](../../wflevels/bamboo_tipper_pond/rollover_pc.py) checks the tip and water reset during continuous playback. These three desktop frames use fixed clock times so the motion can be inspected one stage at a time.
+
+### 6 · Check the moving view on cast1
+
+This frame comes from the first cast1 diagnostic run. Look for the lit ripple rings on the near bank, the red maple on the left and the visible koi against the water. The image shows one instant. Use the graph below to judge the whole route.
+
+[![Cast1 capture of the pond at night with the illuminated lantern and koi](2026-11-24-bamboo-tipper-pond/verification/cast1.jpg)](2026-11-24-bamboo-tipper-pond/verification/cast1.jpg)
+
+The lamp averaged **29.29 FPS** at 1080p. The slowest repeatable stretch was **11–16 seconds**, when the camera approaches the lantern. Both passes slowed there, to 25.0 and 24.2 FPS. The paired average was **24.6 FPS** with the lamp on and **30.0 FPS** off. This falls short of the 30 FPS target. At 37–42 seconds both settings held 29.9 FPS.
+
+[![Measured FPS by camera second with the 11–16 second interval shaded and separate results for both passes](2026-11-24-bamboo-tipper-pond/verification/fps.png)](2026-11-24-bamboo-tipper-pond/verification/fps.png)
+
+Coordinator job **J‑4290ae696166** used one diagnostic build for two 128-second runs. It repeated 18:13, alternating the lamp each minute while keeping the camera, autumn maple, wind, water and mipmapping matched. The complete runs include the switches. [Inspect the traces and measurement windows](../diagnostics/2026-12-31-pond-lantern/index.html).
+
+## Earlier checks
+
+The [November daytime](2026-11-24-bamboo-tipper-pond/day-night-sweep.png) and [nighttime](2026-11-24-bamboo-tipper-pond/night-night-sweep.png) views show the original glowing insert. It brightened the lantern itself. The December version also lights nearby surfaces with the engine’s [Lamp](../howto/lighting.md#lamps-in-a-place). The [15 December Clocks pack check](../diagnostics/clocks-aquarium-cast1-2026-12-15/README.md) predates the new maple and lamp.
+
+Earlier desktop checks also covered small and large koi, still water and hidden ripples. The koi uses the Aquarium’s fish animation. The outdoor pond uses moving water texture and ripple geometry. The December desktop checks covered the new settings and the moving clock. The cast1 comparison used a separate diagnostic package. The installed regular clock was unchanged by that test.
