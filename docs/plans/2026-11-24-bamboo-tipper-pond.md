@@ -1,6 +1,8 @@
 # Bamboo Tipper and Pond
 
-**Updated 31 December 2026.** The floating lantern now lights the water, ripples and nearby stones. On cast1 the pond averaged 29.29 FPS with the lamp on and 32.15 FPS with it off. [Jump to the screenshot checks](#build-and-verification) or [drag between the two night views](../diagnostics/2026-12-31-pond-lantern/index.html).
+**Updated 31 December 2026.** The stone lantern on the rim marks twelve. The floating paper lantern tells the hour. The garden now has a rounded bank, misty hills and adjustable bamboo groves. [Compare the garden views and cast1 frame rates](../diagnostics/2026-12-31-pond-sky/index.html) or [jump to the screenshot checks](#build-and-verification).
+
+![The current garden with the stone lantern, maple, koi and floating hour marker](../release-2/captures/bamboo_tipper_pond.png)
 
 ## Experience and appearance
 
@@ -17,12 +19,14 @@ A Japanese maple overhangs a circular garden pond. Twelve stones mark the hours.
 | Clock | Switch **Camera drift** between **Slow** and **Off**. |
 | Time | **Local** uses Night from 18:00 until 06:00. **Dawn**, **Day**, **Dusk** and **Night** preview the lighting while the clock keeps local time. |
 | Pond | **Lantern light**, **Water motion**, **Ripples** and **Japanese maple** start on. **Koi size** starts at Normal. |
+| Pond · Sky dome and Rim lantern | Both start on. Switch them off individually to compare the earlier backdrop and brass marker. |
+| Pond · Bamboo | Start with 5 clusters of 3 stalks. Try 0–8 clusters and 1–6 stalks per cluster. **Bamboo row** overrides both counts with the original 15 stalks. |
 | Growth and Tree | The [maple](../../wflevels/japanese_maple/README.md) starts mature at age 120, with autumn leaves and sway. |
 | Display | Keep **Mipmapping** on. Enable **Show framerate** for performance checks. |
 
 ## Reading the time
 
-The lantern takes twelve hours to circle the pond. The koi takes one hour. The brass sun on the far stone marks twelve.
+The floating lantern takes twelve hours to circle the pond. The koi takes one hour. At noon both line up with the fixed lantern on the far bank. Turn **Rim lantern** off to see the earlier brass sun on the stone.
 
 ```text
                          12
@@ -35,7 +39,7 @@ The lantern takes twelve hours to circle the pond. The koi takes one hour. The b
 
 | Marker | Position or motion |
 |---|---|
-| Lantern | (hour mod 12 + minute / 60 + second / 3600) / 12 turns clockwise |
+| Floating lantern | (hour mod 12 + minute / 60 + second / 3600) / 12 turns clockwise |
 | Koi | (minute + second / 60) / 60 turns clockwise |
 | Bamboo | The tube tips during the first second, holds through the second and returns by the third. Water then fills it over the remaining 57 seconds. |
 
@@ -43,7 +47,9 @@ The lantern takes twelve hours to circle the pond. The koi takes one hour. The b
 
 ## Build and verification
 
-Use the [standalone build and capture instructions](../../wflevels/bamboo_tipper_pond/README.md#build-and-check). Steps 1–5 show the desktop engine. The final step shows cast1. Open a screenshot to inspect the detail.
+Use the [standalone build and capture instructions](../../wflevels/bamboo_tipper_pond/README.md#build-and-check). Start with the current garden. Check [noon alignment](../diagnostics/2026-12-31-pond-sky/noon.jpg), [the bank from above and beside the tipper](../diagnostics/2026-12-31-pond-sky/bank.jpg) and [the night view](../diagnostics/2026-12-31-pond-sky/night.jpg). At night the stationary lantern’s panes glow. **Lantern light** controls the moving pool of light around the floating hour marker. Compare [no bamboo](../diagnostics/2026-12-31-pond-sky/bare.jpg) with [eight clusters of six](../diagnostics/2026-12-31-pond-sky/dense.jpg). The working tipper remains visible in both.
+
+The following six steps preserve the earlier floating-lamp experiment. Their screenshots and performance figures predate the new garden. Use the [current garden measurements](../diagnostics/2026-12-31-pond-sky/README.md) for the sky, rim marker and bamboo comparison.
 
 ### 1 · Find the two lighting controls
 
