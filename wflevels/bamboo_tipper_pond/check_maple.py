@@ -10,7 +10,7 @@ def exercise(client,idx,path):
     fields = {item['key']:int(item['id']) for obj in catalog['objects'] if obj['owner']==owner
               for item in obj['settings']}
     director = idx['Director']
-    for m in (103,104,105,115,119,120,121,122,127,129,130,135):
+    for m in (103,104,105,109,131,132,115,119,120,121,122,127,129,130,135):
         client.watch(director,m)
 
     def read(m):
@@ -53,10 +53,39 @@ def exercise(client,idx,path):
     change('Japanese maple',1)
     wait(lambda:layers()==(1,1,1) and read(121)==45,'seek while hidden')
     snapshot('young')
+    change('Initial age',120)
+    wait(lambda:read(121)==120,'mature again')
+
+    def foliage(expected):
+        wait(lambda:tuple(read(m) for m in (104,109,105,131,132))==expected, str(expected))
+        assert read(121)==120 and read(130)==0
+
+    foliage((1,1,1,0,0))
+    change('Early leaves',0)
+    foliage((0,1,1,0,0))
+    change('Tip leaves',0)
+    foliage((0,0,1,0,0))
+    change('Leaf cards',1)
+    foliage((0,0,0,0,1))
+    change('Tip leaves',1)
+    change('Early leaves',1)
+    foliage((1,0,0,1,1))
+    snapshot('trimmed')
+    change('Leaf colour',3)
+    foliage((0,0,0,0,0))
+    change('Leaf colour',2)
     change('Leaf sprays',0)
+    foliage((1,0,0,1,0))
+    change('Leaves',0)
+    foliage((0,0,0,0,0))
+    change('Leaves',1)
+    change('Japanese maple',0)
+    foliage((0,0,0,0,0))
+    change('Japanese maple',1)
+    change('Leaf cards',0)
+    foliage((1,1,0,0,0))
     wait(lambda:layers()==(1,1,0),'shoot fill off')
     change('Leaf sprays',1)
-    change('Initial age',120)
     for season,name in enumerate(('summer','spring','autumn','winter')):
         change('Leaf colour',season)
         wait(lambda:read(129)==season,name)

@@ -4,7 +4,7 @@ import tree
 
 
 def plant(texture, actor, pos=(0,0,0), include_full=False):
-    layers = {'GardenWood':103,'GardenLeaves':104,'GardenTips':104,'GardenSprays':105}
+    layers = tree.GARDEN.copy()
     for name,group in tree.generate(garden=True).items():
         make_group(name,group,layers[name],pos,texture,actor)
     if include_full:
@@ -76,6 +76,14 @@ def make_group(name,g,mailbox,pos,texture,actor):
         colour = attr.outputs['Color']
         if g.uv:
             tex = next(n for n in nodes if n.type=='TEX_IMAGE')
+            # WF measures V from the top. Blender samples the same TGA from the bottom.
+            uv = nodes.new('ShaderNodeTexCoord')
+            invert = nodes.new('ShaderNodeVectorMath')
+            invert.operation = 'MULTIPLY_ADD'
+            invert.inputs[1].default_value = (1, -1, 1)
+            invert.inputs[2].default_value = (0, 1, 0)
+            links.new(uv.outputs['UV'], invert.inputs[0])
+            links.new(invert.outputs['Vector'], tex.inputs['Vector'])
             links.new(tex.outputs['Alpha'],nodes.get('Principled BSDF').inputs['Alpha'])
             tex.image.pack()
             colour = tex.outputs['Color']

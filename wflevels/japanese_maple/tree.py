@@ -7,6 +7,13 @@ import trunk
 
 AGES = (0, 10, 30, 60, 90, 120)
 Z = Vector((0, 0, 1))
+# Both garden scenes use the same visibility channels. Only one card set is active.
+GARDEN = {'GardenWood': 103, 'GardenLeaves': 104, 'GardenSprays': 105,
+          'GardenTips': 109, 'TrimTips': 131, 'TrimSprays': 132}
+# Coordinates in the 256 px shoot texture, measured from the top left.
+# Leave a filtering margin around the silhouette and keep the root at (128,256).
+TRIM = ((30, 256), (226, 256), (256, 20), (0, 20))
+
 
 
 def unit(angle):
@@ -33,6 +40,20 @@ class Group:
         for p in self.pose[-1]:
             # Same displacement at each join, including across separate actors.
             yield p + Vector((.053, .014, -.008)) * (p.z / 4)**2 * (1 + .22 * p.x)
+
+
+def trimmed_cards(source):
+    """Restrict each quad to a trapezoid in the same texture and pose planes."""
+    result = Group()
+    for face in source.faces:
+        a, b, _, d = face
+        for x, y in TRIM:
+            u, v = x/256, y/256
+            result.uv.append((u, v))
+            result.vertex([pose[a] + (pose[b]-pose[a])*u + (pose[d]-pose[a])*(1-v)
+                           for pose in source.pose], source.shades[a])
+        result.faces.append(face)
+    return result
 
 
 def generate(garden=False):
@@ -186,4 +207,7 @@ def generate(garden=False):
                             pair(None if garden else leaves,twig,d+m*1.57+rng.uniform(-.4,.4),t+m*2)
                     if garden:
                         fine_twig(wood,fork,twig)
+    if garden:
+        groups['TrimTips'] = trimmed_cards(tips)
+        groups['TrimSprays'] = trimmed_cards(sprays)
     return groups

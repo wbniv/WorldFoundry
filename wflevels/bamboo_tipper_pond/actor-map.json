@@ -27,6 +27,8 @@
     "GardenWood": 25,
     "GardenLeaves": 26,
     "GardenTips": 27,
-    "GardenSprays": 28
+    "GardenSprays": 28,
+    "TrimTips": 29,
+    "TrimSprays": 30
   }
 }

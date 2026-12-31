@@ -1,10 +1,10 @@
 """Compile actor ids and the settings catalog into a zForth growth director."""
-from tree import AGES
+from tree import AGES, GARDEN
 import tour
 
 
 def growth_words(ids, owner, fields, layers, on_entry='', light='1'):
-    # Visibility 103..105 controls the garden actors, 106..108 the full set.
+    # GARDEN supplies the garden layer channels. Full uses 106..108.
     # 110..119 hold morph channels and 120..130 hold shared playback state.
     def prop(name):
         return f'{owner} {fields[name]} property@ drop'
@@ -28,21 +28,33 @@ def growth_words(ids, owner, fields, layers, on_entry='', light='1'):
         'dup 121 read-mailbox + 120 min 121 write-mailbox '
         '.25 * 122 read-mailbox + dup floor - 122 write-mailbox ;',
 
-        f': m-visible {prop("Wood")} {prop("Leaf colour")} dup 129 write-mailbox '
-        f'3 = if 0 else {prop("Leaves")} then dup {prop("Leaf sprays")} * ;',
+        f': m-leaves {prop("Leaf colour")} dup 129 write-mailbox '
+        f'3 = if 0 else {prop("Leaves")} then ;',
         ': m-ramp 121 read-mailbox swap - swap / 0 max 1 min ;',
     ]
 
-    # Consume wood, foliage and spray flags in reverse stack order. Skip all
-    # morph calls for hidden layers, including the inactive detail level.
-    def show(first):
-        return ' '.join(f'{m} write-mailbox' for m in range(first+2,first-1,-1))
+    def clear(channels):
+        return ' '.join(f'0 {m} write-mailbox' for m in channels)
 
+    def cards(tips, sprays):
+        return (f'dup {prop("Tip leaves")} * {GARDEN[tips]} write-mailbox '
+                f'{prop("Leaf sprays")} * {GARDEN[sprays]} write-mailbox')
+
+    square = ('GardenTips', 'GardenSprays')
+    trimmed = ('TrimTips', 'TrimSprays')
+    # Consume the master leaf flag after applying the per-layer switches.
+    words.append(f': m-garden {prop("Wood")} {GARDEN["GardenWood"]} write-mailbox '
+                 f'm-leaves dup {prop("Early leaves")} * {GARDEN["GardenLeaves"]} write-mailbox '
+                 f'{prop("Leaf cards")} if {clear(GARDEN[k] for k in square)} {cards(*trimmed)} '
+                 f'else {clear(GARDEN[k] for k in trimmed)} {cards(*square)} then ;')
+    hide = clear(GARDEN.values())
     if 'Tree detail' in fields:
-        words.append(f': m-layers {prop("Tree detail")} if 0 0 0 {show(103)} m-visible {show(106)} '
-                     f'else 0 0 0 {show(106)} m-visible {show(103)} then ;')
+        words.append(f': m-layers {prop("Tree detail")} if {hide} '
+                     f'{prop("Wood")} 106 write-mailbox m-leaves dup 107 write-mailbox '
+                     f'{prop("Leaf sprays")} * 108 write-mailbox '
+                     f'else {clear((106,107,108))} m-garden then ;')
     else:
-        words.append(f': m-layers {prop("Japanese maple")} if m-visible else 0 0 0 then {show(103)} ;')
+        words.append(f': m-layers {prop("Japanese maple")} if m-garden else {hide} then ;')
     # Coefficients are differences of successive ramps. The residual
     # weight belongs to the mature basis. All groups use the same clock.
     previous = '1'
@@ -60,16 +72,17 @@ def growth_words(ids, owner, fields, layers, on_entry='', light='1'):
         '>r 110 10 7 r> deform-block 130 read-mailbox max 130 write-mailbox ;',
     ]
     tick = ['m-layers','m-weights']
-    # Each set visits wood, leaves and then extra sprays, which share leaf tint.
-    for mailbox in sorted(set(layers.values())):
-        tint = ('1 1 1 m-tint',
-                '129 read-mailbox 1 = if .74 .94 .36 else '
-                '129 read-mailbox 2 = if 1 .28 .10 else .39 .82 .35 then then m-tint',
-                '')[(mailbox-103)%3]
-        calls = ' '.join(f'{ids[name]} m-show' for name,m in layers.items() if m==mailbox)
-        word = f'm-layer-{mailbox}'
-        words.append(f': {word} {mailbox} read-mailbox if {tint} {calls} then ;')
-        tick.append(word)
+    # Tint the two materials independently, even when the first foliage layer
+    # is hidden. No hidden actor gets a deform-block call.
+    for wood in (True, False):
+        tick.append('1 1 1 m-tint' if wood else
+                    '129 read-mailbox 1 = if .74 .94 .36 else '
+                    '129 read-mailbox 2 = if 1 .28 .10 else .39 .82 .35 then then m-tint')
+        for mailbox in sorted(set(layers.values())):
+            if (mailbox in (GARDEN['GardenWood'],106)) != wood:
+                continue
+            calls = ' '.join(f'{ids[name]} m-show' for name,m in layers.items() if m==mailbox)
+            tick.append(f'{mailbox} read-mailbox if {calls} then')
     words.append(': m-tree '+' '.join(tick)+' ;')
     return words
 
