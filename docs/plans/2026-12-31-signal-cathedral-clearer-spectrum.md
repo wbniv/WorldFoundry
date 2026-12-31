@@ -1,4 +1,5 @@
-# Make Signal Cathedral's wall spectrum easy to see
+# Turn Signal Cathedral's walls into rising and falling meters
+
 
 ## Context
 
@@ -14,91 +15,121 @@ Three causes, read from [`level.py`](../../wflevels/signal_cathedral/level.py) a
 
 The [Cast2 captures of 22 December](https://github.com/wbniv/homeboard-tv/blob/main/docs/testing/2026-12-22-signal-cathedral.md) show it: the floor clearly changes with the music and the walls barely do.
 
+Will then set the design, 2026‑12‑31: “i was thinking each wall between the columns would be a range, and it would rise and fall like the standard spectrum analyzer in ../homeboard-tv/”.
+
 ## Approach
 
-Keep the spectrum, the rows, the pitch ranges and both walls. Change four things:
+**Each bay, the stretch of wall between two columns, is one pitch range. Its glass fills upward with the sound and falls back.** The rules come from Homeboard's analyser ([`SoundBand.java`](https://github.com/wbniv/homeboard-tv/blob/main/launcher/app/src/main/java/com/gathin/tvhome/SoundBand.java), [`SpectrumPeaks.java`](https://github.com/wbniv/homeboard-tv/blob/main/launcher/app/src/main/java/com/gathin/tvhome/SpectrumPeaks.java)):
 
-1. **Unlit glass goes dark, in its own row's hue.** Lighting a pane becomes a change in brightness. Contrast is at least 5.9 in every row.
-2. **Lit glass is brighter and fills its pane.** Bass becomes a clear blue.
-3. **Three loudness steps instead of two:** 1, 3 or 5 panes wide, growing from the middle. The top row gets all five panes too.
-4. **Higher switching levels,** so a row rests between notes. On/off: 0.30/0.22, 0.55/0.47 and 0.75/0.67. These are starting values, to be set from real music in step 3 of the verification.
+| | Homeboard's analyser | The walls |
+|---|---|---|
+| Channels | Left mint, right gold | Left wall mint, right wall gold |
+| Ranges | 32 per channel | 10 per channel, one for each bay the camera can see |
+| Bar | Moves smoothly to each new reading over 150 ms | The same |
+| Peak line | Holds 1 s, then falls 20 dB a second | The same |
+| Silence | Empty | Dark glass |
 
-The floor keeps its two lights per band and takes the new colours. Reduced motion does not change.
+- **Bass is by the rose window, treble by the entrance.** The camera drifts down the hall and back. With bass at the entrance, its bay would be out of sight about two-thirds of the time.
+- **The glass moves forward,** level with the columns' inner faces. Set back in the wall as now, the far bays are hidden behind the columns.
+- **Dark leading stays in front of the light,** so each bar still looks like stained glass.
+- **The floor and lanterns stay as they are,** on the existing eight levels.
+- **Ranges in Hz:** the edges are 32, 60, 111, 206, 384, 716, 1,332, 2,480, 4,617, 8,595 and 16,000.
 
 ```mermaid
 flowchart LR
-    A[Music in Homeboard] --> B[Eight levels, 0 to 1<br/>mailboxes 600 to 607]
-    B --> C[Smoothed level<br/>fast rise, slower fall]
-    C --> D{How loud?}
-    D -- quiet --> E[Row stays dark]
-    D -- step 1 --> F[Middle pane]
-    D -- step 2 --> G[3 panes]
-    D -- step 3 --> H[All 5 panes]
+    A[Music in Homeboard] --> B[Stereo spectrum]
+    B --> C[8 levels, as today]
+    B --> D[10 left + 10 right levels<br/>new]
+    C --> E[Lanterns, floor<br/>and beat prediction]
+    D --> F[Bar height in each bay]
+    F --> G[Peak line above it]
 ```
 
 ```mermaid
-stateDiagram-v2
-    Dark --> One: above 0.30
-    One --> Three: above 0.55
-    Three --> Five: above 0.75
-    Five --> Three: below 0.67
-    Three --> One: below 0.47
-    One --> Dark: below 0.22
+sequenceDiagram
+    participant W as Cathedral app
+    participant H as Homeboard
+    participant D as Level script
+    loop about 20 times a second
+        W->>H: request
+        H-->>W: bands (8) and walls (20)
+        W->>D: mailboxes 600 to 607 and 620 to 639
+    end
+    D->>D: every frame, ease bars and drop peaks
 ```
 
-**Files.** `level.py`: `hall()` colours the unlit panes by row and `glazing()` builds three tiers. `director.fth`: `listen` drives mailboxes 516–523 for the third. `check.py`: watches them. No engine or Homeboard change.
+**One peak line:**
 
-**Cost.** Eight more objects, and at most 704 more triangles when every row is at full. Frame rate needs care: the Cast2 captures with music read 20.6–30.2 FPS, already below the 30 FPS floor at times. The new build must not be slower than the current one in the same passage.
+```mermaid
+stateDiagram-v2
+    Riding --> Holding: bar drops away
+    Holding --> Falling: after 1 s
+    Falling --> Riding: bar reaches it
+    Holding --> Riding: bar reaches it
+```
+
+**Files.**
+
+- Homeboard: `CrabBands.java` works out the 20 wall levels, and `CrabChoirSession.java` sends them beside the eight. Crab Choir ignores the addition.
+- World Foundry: `ChoirActivity.java` and `dream_host.cc` pass them to the level. `level.py` replaces the wall panes with 20 bars, 20 peak lines and fixed leading. `director.fth` sets each bar's height through its Z scale (mailbox 3042).
+- With an older Homeboard, the eight levels are spread over the ten bays and both walls match.
+
+**Cost.** 40 small moving objects replace the 16 wall-pane objects. The Cast2 captures with music read 20.6–30.2 FPS, already below the 30 FPS floor at times, so the new build must not be slower than the current one in the same passage.
+
+The earlier version of this plan kept rows of diamonds and made them brighter. This replaces it.
 
 ## Mockup
 
-[![The hall with the same music, now on the left and proposed on the right, with one bay shown straight on and its eight levels](2026-12-31-signal-cathedral-clearer-spectrum/walls.png)](2026-12-31-signal-cathedral-clearer-spectrum/walls.html)
+[![The hall with bass by the rose window on the left and by the entrance on the right, each from the start of the camera's drift and from its closest point](2026-12-31-signal-cathedral-clearer-spectrum/meters.png)](2026-12-31-signal-cathedral-clearer-spectrum/meters.html)
 
-Both sides follow the same simulated music through the level's own smoothing. The panes, colours and switching levels on the left are the level's; the hall around them is simplified. The music is invented, so it does not show how often real songs reach each step.
+A is proposed; B shows the other direction. The hall and lattice are simplified, the lanterns are left out, and the music is invented, so it does not show how high real songs reach.
 
-**Silence.** Now the wall still looks lit. Proposed, it goes dark.
+**Silence.** The bars drain and the peak lines follow them down.
 
-![The hall in silence: the current wall is full of colour, the proposed wall is dark](2026-12-31-signal-cathedral-clearer-spectrum/walls-silence.png)
+![The hall in silence: every bay is dark glass](2026-12-31-signal-cathedral-clearer-spectrum/meters-silence.png)
 
 ## Design review
 
 The [Alan Cooper design filter](../../../docs/howtos/alan-cooper-design-filter.md), applied to a scene with no controls.
 
 - **Scope and baseline:** the side walls on a TV, at commit `30aa2372b`.
-- **Primary profile and goal:** someone across the room with music playing, who wants to see the music in the hall without being told how. Evidence: Will's report above and the Cast2 captures. Assumption: other viewers have the same difficulty.
-- **Scenarios:** a song with drums plays and the rows move with it; a quiet passage leaves most rows dark; the music stops and the walls go dark within a second or two; the app is opened without Homeboard and the hall is dark and still.
+- **Primary profile and goal:** someone across the room with music playing, who wants to see the music in the hall without being told how. Evidence: Will's two messages above and the Cast2 captures. Assumption: other viewers have the same difficulty.
+- **Scenarios:** a song with drums plays and the far bays jump with the kick; an instrument on the left lifts only the left wall; the music stops and the walls drain; the app is opened without Homeboard and the glass is dark.
 - **Findings:**
-  - Silence looks like sound → the viewer cannot tell whether it works → unlit glass goes dark. Blocks the goal.
-  - Bass is invisible → the strongest part of the music is missing → brighter blue on dark. Blocks the goal.
-  - Two steps, mostly on → loud and quiet look alike → three steps, set higher. Substantial friction.
-  - Colour alone could be hard to tell apart → height gives pitch and width gives loudness, so neither depends on colour. No change needed.
-- **Proposed framework:** the mockup and the state diagram above. Nothing to commit, undo or configure.
+  - Silence looks like sound → the viewer cannot tell whether it works → dark glass that fills. Blocks the goal.
+  - Rows of lit diamonds do not look like a meter → the viewer has to be told → bars that rise and fall, which people already know. Blocks the goal.
+  - All bays show the same thing → the hall's length says nothing → one range per bay. Substantial friction.
+  - Mint and gold could be hard to tell apart → the channel is also the side of the hall. No change needed.
+- **Proposed framework:** the mockup and diagrams above. Nothing to commit, undo or configure.
 - **Acceptance:** the verification steps below, ending with Will watching a song on the TV.
-- **Disposition:** conditional. The switching levels and the frame rate are open until measured.
+- **Disposition:** conditional. The height scale and the frame rate are open until measured.
 
 ## Out of scope
 
-Nothing. Sound travelling along the walls was considered and dropped: Will prefers the walls as they are, made clearer.
+Nothing.
 
 ## Verification
 
-1. Build the level in the Blender container and run `check.py` with the third step added: silence leaves all 24 lights off, and each band alone lights only its own row.
-2. Compare engine pictures of silence, bass, treble and all bands, before and after. Every lit row is at least 4.5 times the contrast of its unlit panes.
-3. Play three different songs through Homeboard on a Chromecast and record how often each row is at each step. Set the switching levels so that no row stays at one step for most of a song.
-4. Measure frame rate on cast1 in the same musical passage, three launches of the current build and three of the new one. The new median is not lower.
-5. Will watches a song on the TV and can see the walls follow it.
+1. Homeboard: unit tests feed a tone in each range on each channel, and only that bay's level rises. The eight existing levels are unchanged.
+2. Build the level in the Blender container and run `check.py` with the new inputs: silence leaves every bar empty, and each input raises only its own bar.
+3. In the same run, a peak line holds for 1 s and then falls at Homeboard's rate.
+4. Engine pictures of silence, bass, treble, left only and right only, from both ends of the camera's drift.
+5. Play three different songs through Homeboard on a Chromecast and record each bar's range. Set the height scale so that loud passages reach near the top and bars rarely stay full. Start from −65 dB empty and −5 dB full.
+6. Measure frame rate on cast1 in the same musical passage, three launches of the current build and three of the new one. The new median is not lower.
+7. Run Crab Choir with the new Homeboard: its choir still follows the music.
+8. Will watches a song on the TV and can see the walls follow it.
 
 ### Checklist
 
 - [ ] **Steps recorded.** Every numbered step above has its raw output and a PASS/FAIL.
-- [ ] **Tests.** `check.py` updated and run in its container.
-- [ ] **Regression guard.** The contrast check in step 2 runs with the level's checks.
+- [ ] **Tests.** Homeboard's unit tests and `check.py`, each run in its container.
+- [ ] **Regression guard.** The checks in steps 1 to 3 stay with each project's tests.
 - [ ] **Baseline failures.** Named, if any.
 - [ ] **Generated files fresh.** The level is rebuilt from a clean tree.
 - [ ] **Real target.** Job IDs from the Chromecasts.
 - [ ] **Before and after evidence.** Engine pictures and TV captures.
 - [ ] **Shared state restored.** Both Chromecasts keep their screensaver choice.
-- [ ] **Docs.** The level README, and the poster if its wording no longer fits.
+- [ ] **Docs.** The level README, the audio-reactive HOWTO, and the poster, whose “Eight rows of glass” note will be wrong.
 - [ ] **TODO.** Item moved to Done.
 - [ ] **Commits.** Only this work's files.
 - [ ] **Cleanup.** Test builds and scratch removed.

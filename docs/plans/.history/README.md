@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/e7c8f2397) | Plan a clearer wall spectrum for Signal Cathedral, with a before-and-after mockup |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/4516369c5) | Compare ten filmstrip designs, restore the browser capture and hide Sound banks |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/cb2a2f5f9) | Name the menu typeface, hide short presses and compare TV resolution illustrations |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/203ad790f) | Lead with collaborative editing, cover all six platforms and consolidate level selection |
@@ -238,6 +239,11 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+e7c8f2397	author	Will Norris
+e7c8f2397	added	1
+e7c8f2397	deleted	0
+e7c8f2397	files	1
+e7c8f2397	body	Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPvBDrRFhhj8ZVgcfm
 4516369c5	author	Will Norris
 4516369c5	added	1
 4516369c5	deleted	1
