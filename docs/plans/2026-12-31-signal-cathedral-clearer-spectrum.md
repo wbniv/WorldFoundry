@@ -214,7 +214,28 @@ At six points on the camera's path, the picture before and after removing faces 
 
 5. Play three different songs through Homeboard on a Chromecast and record each bar's range. Set the height scale so that loud passages reach near the top and bars rarely stay full. Start from −65 dB empty and −5 dB full.
 
-   **Not run as written.** No bar ranges were recorded for three songs. Will watched the walls on the TV on 2026‑12‑31 and said they "seem fine", so the starting scale of −65 to −5 dB stays. The runs in step 6 used a generated test tune, not songs. With it the bars peaked at roughly half to three quarters of the wall.
+   Three openly licensed songs, 60 seconds each from 0:30, played muted by Homeboard's own player on Cast2 with Signal Cathedral in front (Homeboard 0.1.508, app `027995d5`). Homeboard logged all 20 wall levels about nine times a second. Heights are percentages of the full wall. "Usual" is the median, averaged over both walls. "Loud" is the level exceeded 5% of the time, and "Peak" the highest reading, both from the higher wall.
+
+   - Drum and bass: [Leuviah, Blokone](https://archive.org/details/tkep017) (`J‑d9860e4252c2`, 568 readings)
+   - Punk: [Romper Room, Low Tolerance](https://archive.org/details/cdclt) (`J‑28674596721d`, 538 readings)
+   - Piano: [Behemot, Adam Balusik](https://archive.org/details/adamb_three_trees) (`J‑15843d32742e`, 572 readings)
+
+   | Range, Hz | D&B usual | Loud | Peak | Punk usual | Loud | Peak | Piano usual | Loud | Peak |
+   |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+   | 32–60 | 42 | 63 | 99 | 58 | 71 | 80 | 0 | 5 | 19 |
+   | 60–111 | 64 | 86 | 94 | 70 | 81 | 91 | 41 | 65 | 75 |
+   | 111–206 | 65 | 78 | 91 | 70 | 81 | 87 | 58 | 76 | 79 |
+   | 206–384 | 65 | 80 | 86 | 60 | 73 | 79 | 61 | 75 | 79 |
+   | 384–716 | 56 | 78 | 92 | 61 | 78 | 88 | 67 | 82 | 86 |
+   | 716–1,332 | 38 | 61 | 74 | 62 | 78 | 85 | 54 | 67 | 71 |
+   | 1,332–2,480 | 28 | 62 | 74 | 65 | 73 | 77 | 35 | 55 | 64 |
+   | 2,480–4,617 | 27 | 65 | 75 | 61 | 69 | 74 | 4 | 34 | 51 |
+   | 4,617–8,595 | 16 | 68 | 79 | 54 | 68 | 73 | 0 | 0 | 15 |
+   | 8,595–16,000 | 22 | 59 | 68 | 31 | 51 | 59 | 0 | 0 | 0 |
+
+   **PASS.** Loud passages reach near the top: the tallest bar peaks at 99, 91 and 86 percent, and no bar was ever full. The scale stays at −65 dB empty and −5 dB full. The piano piece leaves the lowest and the two highest ranges almost empty, because it has little sound there. Will had already watched the walls and said they "seem fine".
+
+   The coordinator marked all three jobs failed because its log still held Homeboard crashes from 31 December, the last at 22:51, before these runs. The songs played to the end.
 
 6. Measure frame rate on cast1 in the same musical passage, three launches of the current build and three of the new one. The new median is not lower.
 
@@ -255,7 +276,7 @@ At six points on the camera's path, the picture before and after removing faces 
 
 ### Checklist
 
-- [x] **Steps recorded.** Every numbered step above has its raw output and a PASS/FAIL. Step 5 was replaced by Will’s viewing.
+- [x] **Steps recorded.** Every numbered step above has its raw output and a PASS/FAIL.
 - [x] **Tests.** Homeboard's unit tests and `check.py`, each run in its container. All pass.
 - [x] **Regression guard.** The checks in steps 1 to 3 stay with each project's tests. Done.
 - [x] **Baseline failures.** Named, if any. None in these tests.
@@ -268,4 +289,4 @@ At six points on the camera's path, the picture before and after removing faces 
 - [x] **Commits.** Only this work's files.
 - [x] **Cleanup.** Test builds and scratch removed.
 
-**Not verified:** recorded bar ranges for three songs (step 5), and the frame rate with music on Cast1 after the speed change.
+**Not verified:** the frame rate with music on Cast1 after the speed change.

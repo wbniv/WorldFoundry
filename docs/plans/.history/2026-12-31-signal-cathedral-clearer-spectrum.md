@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/781640ae5) | Close Signal Cathedral's walls: Will watched them on the TV |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/a97556f10) | Signal Cathedral: 26 to 59 FPS on Chromecast 4K |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/b50ce5647) | Signal Cathedral walls: installed and checked on cast2 |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/1c055f83f) | Signal Cathedral walls: Crab Choir still follows its eight levels |
@@ -10,6 +11,11 @@
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/e7c8f2397) | Plan a clearer wall spectrum for Signal Cathedral, with a before-and-after mockup |
 
 <!--history-meta v1
+781640ae5	author	Will Norris
+781640ae5	added	11
+781640ae5	deleted	7
+781640ae5	files	1
+781640ae5	body	Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPvBDrRFhhj8ZVgcfm
 a97556f10	author	Will Norris
 a97556f10	added	54
 a97556f10	deleted	3
