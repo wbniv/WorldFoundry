@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/4e8580e85) | Combine the continuous gold arc from 05 with filmstrip 06 for Video capture |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/4516369c5) | Compare ten filmstrip designs, restore the browser capture and hide Sound banks |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/d433d92c1) | Illustrate six platforms, Google TV screensavers and the Android, Blender and Debian tools |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/203ad790f) | Lead with collaborative editing, cover all six platforms and consolidate level selection |
@@ -14,6 +15,10 @@
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/95d80db8c) | Plan the World Foundry 2.0 feature page and release review |
 
 <!--history-meta v1
+4e8580e85	author	Will Norris
+4e8580e85	added	1
+4e8580e85	deleted	1
+4e8580e85	files	1
 4516369c5	author	Will Norris
 4516369c5	added	1
 4516369c5	deleted	1

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="400" viewBox="0 0 780 400" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" stroke-linejoin="round" stroke-linecap="round"><title>Transfer timeline</title>
+<rect x="0" y="0" width="780" height="400" rx="0" fill="#173e50" stroke="none" stroke-width="4"/>
+<text x="107" y="120" font-size="32" fill="#f2ede6">CPU</text>
+<text x="107" y="261" font-size="32" fill="#83edc4">GPU</text>
+<rect x="190" y="82" width="257" height="55" rx="12" fill="#ffd598" stroke="none" stroke-width="4"/>
+<rect x="347" y="222" width="356" height="55" rx="12" fill="#83edc4" stroke="none" stroke-width="4"/>
+<path d="M448 42L448 313" stroke="#f2ede6" stroke-width="3" fill="none" stroke-dasharray="6 9"/>
+<path d="M361 152L361 210" stroke="#ffd598" stroke-width="6" fill="none" stroke-dasharray="none"/>
+<g transform="translate(361 210) rotate(90) scale(1)">
+<path d="M-18 -11L0 0 -18 11" stroke="#ffd598" stroke-width="6" fill="none" stroke-dasharray="none"/>
+</g>
+<text x="571" y="122" font-size="32" fill="#f2ede6">Free</text>
+<text x="531" y="260" font-size="30" fill="#10202a">Texture</text>
+<path d="M182 335L711 335" stroke="#8edcff" stroke-width="6" fill="none" stroke-dasharray="none"/>
+<g transform="translate(711 335) rotate(0) scale(1)">
+<path d="M-18 -11L0 0 -18 11" stroke="#8edcff" stroke-width="6" fill="none" stroke-dasharray="none"/>
+</g>
+</svg>

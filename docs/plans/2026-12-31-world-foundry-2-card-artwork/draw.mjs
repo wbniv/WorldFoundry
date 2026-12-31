@@ -597,15 +597,11 @@ card('incremental-builds','Rebuild Level 2, reuse Levels 1 and 3, then repack cd
   text(434,336,'Repack cd.iff',ink,33);
 });
 
-card('blender-add-ons','An object in the outliner corresponds to the selected wireframe mesh.',()=>{
-  rect(52,54,282,292,dark,dim);
-  text(89,110,'Scene',ink,28,'start');
-  path('M98 137V296H145M98 170H145M98 231H145',dim,3);
-  for(let [i,t] of ['Camera','Mesh','Light'].entries()){
-    tag(218,171+i*62,t,i===1?gold:ice,134);
-  }
-  arrow(305,232,420,232,gold);cube(571,183,1.36,gold);
-  circle(571,187,9,ink);
+card('blender-add-ons','Blender logo with a plus badge for add-ons.',()=>{
+  const logo=readFileSync(new URL('blender.svg',import.meta.url),'utf8');
+  layer(212,22,()=>write(logo),2.65);
+  circle(523,278,52,dark,mint,5);
+  path('M498 278H548M523 253V303',mint,12);
 });
 
 group='scripts';

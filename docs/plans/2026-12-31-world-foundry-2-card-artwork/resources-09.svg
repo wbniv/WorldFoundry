@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="400" viewBox="0 0 780 400" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" stroke-linejoin="round" stroke-linecap="round"><title>Object lifetime</title>
+<rect x="0" y="0" width="780" height="400" rx="0" fill="#191929" stroke="none" stroke-width="4"/>
+<g transform="translate(158 188) rotate(0) scale(1.03)">
+<path d="M0 -65L0 -100" stroke="#ffd598" stroke-width="8" fill="none" stroke-dasharray="none"/>
+<circle cx="0" cy="-101" r="10" fill="#8edcff" stroke="none" stroke-width="4"/>
+<rect x="-47" y="55" width="38" height="29" rx="7" fill="#10202a" stroke="#77909d" stroke-width="4"/>
+<rect x="-71" y="1" width="24" height="45" rx="12" fill="#ffd598" stroke="none" stroke-width="4"/>
+<rect x="9" y="55" width="38" height="29" rx="7" fill="#10202a" stroke="#77909d" stroke-width="4"/>
+<rect x="47" y="1" width="24" height="45" rx="12" fill="#ffd598" stroke="none" stroke-width="4"/>
+<rect x="-48" y="-8" width="96" height="73" rx="16" fill="#ff765c" stroke="#10202a" stroke-width="4"/>
+<rect x="-65" y="-78" width="130" height="79" rx="18" fill="#ff765c" stroke="#10202a" stroke-width="4"/>
+<rect x="-53" y="-62" width="106" height="48" rx="10" fill="#10202a" stroke="none" stroke-width="4"/>
+<rect x="-31" y="-52" width="14" height="28" rx="7" fill="#8edcff" stroke="none" stroke-width="4"/>
+<rect x="17" y="-52" width="14" height="28" rx="7" fill="#8edcff" stroke="none" stroke-width="4"/>
+</g>
+<rect x="60" y="302" width="196" height="62" rx="14" fill="#10202a" stroke="#83edc4" stroke-width="3"/>
+<text x="158" y="344" font-size="30" fill="#83edc4">Created</text>
+<path d="M254 185L530 185" stroke="#ffd598" stroke-width="6" fill="none" stroke-dasharray="11 12"/>
+<path d="M542 141V105H578" stroke="#f2ede6" stroke-width="6" fill="none" stroke-dasharray="none"/>
+<path d="M542 229V265H578" stroke="#f2ede6" stroke-width="6" fill="none" stroke-dasharray="none"/>
+<path d="M702 141V105H666" stroke="#f2ede6" stroke-width="6" fill="none" stroke-dasharray="none"/>
+<path d="M702 229V265H666" stroke="#f2ede6" stroke-width="6" fill="none" stroke-dasharray="none"/>
+<text x="621" y="207" font-size="69" fill="#ff765c">?</text>
+<rect x="530.5" y="302" width="183" height="62" rx="14" fill="#10202a" stroke="#f2ede6" stroke-width="3"/>
+<text x="622" y="344" font-size="30" fill="#f2ede6">Freed?</text>
+</svg>

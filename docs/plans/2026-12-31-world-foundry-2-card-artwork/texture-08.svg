@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="400" viewBox="0 0 780 400" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" stroke-linejoin="round" stroke-linecap="round"><title>After upload</title>
+<rect x="0" y="0" width="780" height="400" rx="0" fill="#225556" stroke="none" stroke-width="4"/>
+<text x="158" y="89" font-size="32" fill="#f2ede6">CPU</text>
+<text x="622" y="89" font-size="32" fill="#83edc4">GPU</text>
+<path d="M49 130H729M49 272H729" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<rect x="87" y="173" width="33" height="56" rx="4" fill="none" stroke="#77909d" stroke-width="4"/>
+<rect x="480" y="173" width="33" height="56" rx="4" fill="#8edcff" stroke="none" stroke-width="4"/>
+<rect x="133" y="173" width="33" height="56" rx="4" fill="none" stroke="#77909d" stroke-width="4"/>
+<rect x="526" y="173" width="33" height="56" rx="4" fill="#83edc4" stroke="none" stroke-width="4"/>
+<rect x="179" y="173" width="33" height="56" rx="4" fill="none" stroke="#77909d" stroke-width="4"/>
+<rect x="572" y="173" width="33" height="56" rx="4" fill="#ffd598" stroke="none" stroke-width="4"/>
+<rect x="225" y="173" width="33" height="56" rx="4" fill="none" stroke="#77909d" stroke-width="4"/>
+<rect x="618" y="173" width="33" height="56" rx="4" fill="#8edcff" stroke="none" stroke-width="4"/>
+<rect x="271" y="173" width="33" height="56" rx="4" fill="none" stroke="#77909d" stroke-width="4"/>
+<rect x="664" y="173" width="33" height="56" rx="4" fill="#83edc4" stroke="none" stroke-width="4"/>
+<path d="M335 199L442 199" stroke="#ffd598" stroke-width="6" fill="none" stroke-dasharray="none"/>
+<g transform="translate(442 199) rotate(0) scale(1)">
+<path d="M-18 -11L0 0 -18 11" stroke="#ffd598" stroke-width="6" fill="none" stroke-dasharray="none"/>
+</g>
+<text x="161" y="332" font-size="32" fill="#f2ede6">Released</text>
+<text x="607" y="332" font-size="32" fill="#83edc4">Resident</text>
+</svg>

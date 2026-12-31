@@ -8,9 +8,17 @@
     "width": 1120
   },
   "actor-editing": {
-    "quality": 90,
-    "source": "docs/plans/screenshots/add_actor_result.png",
-    "width": 1120
+    "crop": "1480x784+0+0",
+    "inputs": [
+      "docs/plans/2026-12-31-world-foundry-2-card-artwork/editor-actor.py",
+      "docs/plans/2026-12-31-world-foundry-2-card-artwork/capture-editor.py",
+      "wflevels/spawn_study/generate.py",
+      "wflevels/spawn_study/spawn_study-standalone.iff.txt",
+      "engine/wf_edit/main.cc"
+    ],
+    "quality": 94,
+    "source": "docs/release-2/captures/editor-ember.png",
+    "width": 1480
   },
   "actor-mailboxes": {
     "inputs": [
@@ -153,7 +161,8 @@
   },
   "blender-add-ons": {
     "inputs": [
-      "docs/plans/2026-12-31-world-foundry-2-card-artwork/draw.mjs"
+      "docs/plans/2026-12-31-world-foundry-2-card-artwork/draw.mjs",
+      "docs/plans/2026-12-31-world-foundry-2-card-artwork/blender.svg"
     ],
     "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/blender-add-ons.svg"
   },
@@ -564,6 +573,12 @@
     "source": "tests/screenshots/wfedit_statplat_move_fixed.png",
     "quality": 94,
     "width": 1280
+  },
+  "live-object-changes-diagram": {
+    "inputs": [
+      "docs/plans/2026-12-31-world-foundry-2-card-artwork/options.mjs"
+    ],
+    "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/live-object-changes-01.svg"
   },
   "live-script-changes": {
     "inputs": [

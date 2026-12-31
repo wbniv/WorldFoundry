@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="400" viewBox="0 0 780 400" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" stroke-linejoin="round" stroke-linecap="round"><title>Watch a mailbox</title>
+<rect x="0" y="0" width="780" height="400" rx="0" fill="#225556" stroke="none" stroke-width="4"/>
+<rect x="73" y="71" width="238" height="62" rx="14" fill="#10202a" stroke="#8edcff" stroke-width="3"/>
+<text x="192" y="113" font-size="30" fill="#8edcff">Mailbox 7</text>
+<rect x="96" y="206" width="192" height="62" rx="14" fill="#10202a" stroke="#f2ede6" stroke-width="3"/>
+<text x="192" y="248" font-size="30" fill="#f2ede6">0  →  1</text>
+<path d="M302 236L442 236" stroke="#83edc4" stroke-width="6" fill="none" stroke-dasharray="none"/>
+<g transform="translate(442 236) rotate(0) scale(1)">
+<path d="M-18 -11L0 0 -18 11" stroke="#83edc4" stroke-width="6" fill="none" stroke-dasharray="none"/>
+</g>
+<rect x="484" y="62" width="200" height="269" rx="4" fill="#10202a" stroke="#f2ede6" stroke-width="4"/>
+<path d="M484 62L598 102V361L484 331Z" stroke="#ffd598" stroke-width="5" fill="#4c3021" stroke-dasharray="none"/>
+<circle cx="570" cy="221" r="10" fill="#ffd598" stroke="none" stroke-width="4"/>
+<path d="M622 198l14 16 28 -40" stroke="#83edc4" stroke-width="7" fill="none" stroke-dasharray="none"/>
+</svg>

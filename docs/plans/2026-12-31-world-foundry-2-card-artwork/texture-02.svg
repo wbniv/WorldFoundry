@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="400" viewBox="0 0 780 400" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" stroke-linejoin="round" stroke-linecap="round"><title>Upload in three steps</title>
+<rect x="0" y="0" width="780" height="400" rx="0" fill="#343359" stroke="none" stroke-width="4"/>
+<text x="147" y="92" font-size="36" fill="#f2ede6">CPU</text>
+<g transform="translate(147 192) rotate(0) scale(0.8)">
+<g transform="translate(0 0) rotate(0) scale(0.65)">
+<rect x="-160" y="-90" width="320" height="180" rx="2" fill="#1c526d" stroke="none" stroke-width="4"/>
+<circle cx="83" cy="-38" r="29" fill="#ffd598" stroke="none" stroke-width="4"/>
+<path d="M-160 90V35L-54 -58 22 15 67 -11 160 49V90Z" stroke="none" stroke-width="0" fill="#83edc4" stroke-dasharray="none"/>
+<path d="M-160 90V69L-7 -13 160 80V90Z" stroke="none" stroke-width="0" fill="#10202a" stroke-dasharray="none"/>
+</g>
+<path d="M-104 -58.5L-104 58.5" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M-78 -58.5L-78 58.5" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M-52 -58.5L-52 58.5" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M-26 -58.5L-26 58.5" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M0 -58.5L0 58.5" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M26 -58.5L26 58.5" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M52 -58.5L52 58.5" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M78 -58.5L78 58.5" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M104 -58.5L104 58.5" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M-104 -58.5L104 -58.5" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M-104 -35.1L104 -35.1" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M-104 -11.700000000000003L104 -11.700000000000003" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M-104 11.700000000000003L104 11.700000000000003" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M-104 35.099999999999994L104 35.099999999999994" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M-104 58.5L104 58.5" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<rect x="-104" y="-58.5" width="208" height="117" rx="2" fill="none" stroke="#f2ede6" stroke-width="3"/>
+</g>
+<path d="M237 192L299 192" stroke="#ffd598" stroke-width="6" fill="none" stroke-dasharray="none"/>
+<g transform="translate(299 192) rotate(0) scale(1)">
+<path d="M-18 -11L0 0 -18 11" stroke="#ffd598" stroke-width="6" fill="none" stroke-dasharray="none"/>
+</g>
+<text x="390" y="92" font-size="36" fill="#f2ede6">Upload</text>
+<g transform="translate(390 192) rotate(0) scale(0.8)">
+<g transform="translate(0 0) rotate(0) scale(0.65)">
+<rect x="-160" y="-90" width="320" height="180" rx="2" fill="#1c526d" stroke="none" stroke-width="4"/>
+<circle cx="83" cy="-38" r="29" fill="#ffd598" stroke="none" stroke-width="4"/>
+<path d="M-160 90V35L-54 -58 22 15 67 -11 160 49V90Z" stroke="none" stroke-width="0" fill="#83edc4" stroke-dasharray="none"/>
+<path d="M-160 90V69L-7 -13 160 80V90Z" stroke="none" stroke-width="0" fill="#10202a" stroke-dasharray="none"/>
+</g>
+<path d="M-104 -58.5L-104 58.5" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M-78 -58.5L-78 58.5" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M-52 -58.5L-52 58.5" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M-26 -58.5L-26 58.5" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M0 -58.5L0 58.5" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M26 -58.5L26 58.5" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M52 -58.5L52 58.5" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M78 -58.5L78 58.5" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M104 -58.5L104 58.5" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M-104 -58.5L104 -58.5" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M-104 -35.1L104 -35.1" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M-104 -11.700000000000003L104 -11.700000000000003" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M-104 11.700000000000003L104 11.700000000000003" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M-104 35.099999999999994L104 35.099999999999994" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M-104 58.5L104 58.5" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<rect x="-104" y="-58.5" width="208" height="117" rx="2" fill="none" stroke="#f2ede6" stroke-width="3"/>
+</g>
+<path d="M480 192L542 192" stroke="#ffd598" stroke-width="6" fill="none" stroke-dasharray="none"/>
+<g transform="translate(542 192) rotate(0) scale(1)">
+<path d="M-18 -11L0 0 -18 11" stroke="#ffd598" stroke-width="6" fill="none" stroke-dasharray="none"/>
+</g>
+<text x="633" y="92" font-size="36" fill="#f2ede6">GPU</text>
+<g transform="translate(633 192) rotate(0) scale(0.8)">
+<g transform="translate(0 0) rotate(0) scale(0.65)">
+<rect x="-160" y="-90" width="320" height="180" rx="2" fill="#1c526d" stroke="none" stroke-width="4"/>
+<circle cx="83" cy="-38" r="29" fill="#ffd598" stroke="none" stroke-width="4"/>
+<path d="M-160 90V35L-54 -58 22 15 67 -11 160 49V90Z" stroke="none" stroke-width="0" fill="#83edc4" stroke-dasharray="none"/>
+<path d="M-160 90V69L-7 -13 160 80V90Z" stroke="none" stroke-width="0" fill="#10202a" stroke-dasharray="none"/>
+</g>
+<path d="M-104 -58.5L-104 58.5" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M-78 -58.5L-78 58.5" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M-52 -58.5L-52 58.5" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M-26 -58.5L-26 58.5" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M0 -58.5L0 58.5" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M26 -58.5L26 58.5" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M52 -58.5L52 58.5" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M78 -58.5L78 58.5" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M104 -58.5L104 58.5" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M-104 -58.5L104 -58.5" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M-104 -35.1L104 -35.1" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M-104 -11.700000000000003L104 -11.700000000000003" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M-104 11.700000000000003L104 11.700000000000003" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M-104 35.099999999999994L104 35.099999999999994" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M-104 58.5L104 58.5" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<rect x="-104" y="-58.5" width="208" height="117" rx="2" fill="none" stroke="#f2ede6" stroke-width="3"/>
+</g>
+<rect x="48.5" y="283" width="197" height="62" rx="14" fill="#10202a" stroke="#ffd598" stroke-width="3"/>
+<text x="147" y="325" font-size="30" fill="#ffd598">Released</text>
+<rect x="534.5" y="283" width="197" height="62" rx="14" fill="#10202a" stroke="#83edc4" stroke-width="3"/>
+<text x="633" y="325" font-size="30" fill="#83edc4">Resident</text>
+</svg>

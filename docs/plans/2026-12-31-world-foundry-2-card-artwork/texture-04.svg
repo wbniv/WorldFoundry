@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="400" viewBox="0 0 780 400" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" stroke-linejoin="round" stroke-linecap="round"><title>Texture atlas</title>
+<rect x="0" y="0" width="780" height="400" rx="0" fill="#133f3d" stroke="none" stroke-width="4"/>
+<rect x="65" y="47" width="308" height="307" rx="8" fill="#10202a" stroke="#f2ede6" stroke-width="4"/>
+<rect x="79" y="61" width="84" height="84" rx="6" fill="#8edcff" stroke="none" stroke-width="4"/>
+<circle cx="121" cy="103" r="25" fill="#10202a" stroke="none" stroke-width="4"/>
+<rect x="79" y="159" width="84" height="84" rx="6" fill="#c7afff" stroke="none" stroke-width="4"/>
+<path d="M91 223l29 -45 31 45Z" stroke="#10202a" stroke-width="3" fill="#10202a" stroke-dasharray="none"/>
+<rect x="79" y="257" width="84" height="84" rx="6" fill="#ffd598" stroke="none" stroke-width="4"/>
+<path d="M91 321l29 -45 31 45Z" stroke="#10202a" stroke-width="3" fill="#10202a" stroke-dasharray="none"/>
+<rect x="177" y="61" width="84" height="84" rx="6" fill="#c7afff" stroke="none" stroke-width="4"/>
+<path d="M189 125l29 -45 31 45Z" stroke="#10202a" stroke-width="3" fill="#10202a" stroke-dasharray="none"/>
+<rect x="177" y="159" width="84" height="84" rx="6" fill="#ffd598" stroke="none" stroke-width="4"/>
+<circle cx="219" cy="201" r="25" fill="#10202a" stroke="none" stroke-width="4"/>
+<rect x="177" y="257" width="84" height="84" rx="6" fill="#83edc4" stroke="none" stroke-width="4"/>
+<path d="M189 321l29 -45 31 45Z" stroke="#10202a" stroke-width="3" fill="#10202a" stroke-dasharray="none"/>
+<rect x="275" y="61" width="84" height="84" rx="6" fill="#ffd598" stroke="none" stroke-width="4"/>
+<path d="M287 125l29 -45 31 45Z" stroke="#10202a" stroke-width="3" fill="#10202a" stroke-dasharray="none"/>
+<rect x="275" y="159" width="84" height="84" rx="6" fill="#83edc4" stroke="none" stroke-width="4"/>
+<path d="M287 223l29 -45 31 45Z" stroke="#10202a" stroke-width="3" fill="#10202a" stroke-dasharray="none"/>
+<rect x="275" y="257" width="84" height="84" rx="6" fill="#8edcff" stroke="none" stroke-width="4"/>
+<circle cx="317" cy="299" r="25" fill="#10202a" stroke="none" stroke-width="4"/>
+<rect x="456" y="107" width="222" height="62" rx="14" fill="#10202a" stroke="#83edc4" stroke-width="3"/>
+<text x="567" y="149" font-size="30" fill="#83edc4">GPU</text>
+<text x="571" y="230" font-size="35" fill="#f2ede6">CPU copy</text>
+<text x="570" y="280" font-size="37" fill="#83edc4">released</text>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="400" viewBox="0 0 780 400" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" stroke-linejoin="round" stroke-linecap="round"><title>Resource ledger</title>
+<rect x="0" y="0" width="780" height="400" rx="0" fill="#3a3153" stroke="none" stroke-width="4"/>
+<rect x="112" y="43" width="556" height="313" rx="12" fill="#10202a" stroke="#77909d" stroke-width="4"/>
+<text x="243" y="101" font-size="32" fill="#f2ede6">Objects</text>
+<text x="542" y="101" font-size="32" fill="#f2ede6">Count</text>
+<path d="M149 130L629 130" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<text x="239" y="180" font-size="32" fill="#f2ede6">Created</text>
+<text x="548" y="180" font-size="34" fill="#f2ede6">12</text>
+<text x="239" y="247" font-size="32" fill="#f2ede6">Freed</text>
+<text x="548" y="247" font-size="34" fill="#f2ede6">11</text>
+<text x="239" y="314" font-size="32" fill="#ffd598">Live</text>
+<text x="548" y="314" font-size="34" fill="#ffd598">1</text>
+</svg>

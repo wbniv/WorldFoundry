@@ -4,9 +4,11 @@
 
 [Graphics](#graphics) · [Settings](#settings) · [Platforms](#platforms) · [Editor](#editor) · [Engine](#engine) · [Tools](#tools) · [Scripting](#scripting) · [Languages](#languages) · [Demos](#demo-review)
 
+[Compare the 40 new options](#artwork-choices) · [Editor artwork](#editor-artwork)
+
 ## First proof sheet
 
-Ten cards open with diagrams. Choose **Engine view** or **Editor view** to see the capture.
+Eleven cards open with diagrams. Choose **Engine view** or **Editor view** to see the capture.
 
 | Backface culling | Deformed surfaces |
 |---|---|
@@ -40,25 +42,69 @@ Compare these ten stills at card size. Each strip reads left to right. [Regenera
 | **07 · Downhill**<br><img src="2026-12-31-world-foundry-2-card-artwork/film-07.svg" width="352" alt="07 · Downhill"> | **08 · Wave**<br><img src="2026-12-31-world-foundry-2-card-artwork/film-08.svg" width="352" alt="08 · Wave"> |
 | **09 · Motion trails**<br><img src="2026-12-31-world-foundry-2-card-artwork/film-09.svg" width="352" alt="09 · Motion trails"> | **10 · Loop the loop**<br><img src="2026-12-31-world-foundry-2-card-artwork/film-10.svg" width="352" alt="10 · Loop the loop"> |
 
+## Artwork choices
+
+[Automatic TV resolution](#automatic-tv-resolution-alternatives) · [Scene debugging](#scene-debugging-alternatives) · [Texture memory](#texture-memory-alternatives) · [Resource diagnostics](#resource-diagnostics-alternatives)
+
+Each set has ten new options. The current cards stay in place during review. Positions, memory traces and counters illustrate the concepts. The TV dimensions show the actual starting resolution on Auto. Run `node docs/plans/2026-12-31-world-foundry-2-card-artwork/options.mjs` to regenerate these sheets and the Live object changes diagram.
+
 ## Automatic TV resolution alternatives
 
-| One scene, two displays | Matched Færy Garden frames |
+| | |
 |---|---|
-| <img src="2026-12-31-world-foundry-2-card-artwork/auto-displays.svg" width="392" alt="Auto renders at 800 × 450 for both 1080p and 4K displays"> | <img src="../diagnostics/faery-garden-gpu-2026-12-22/800x450.png" width="196" alt="800 × 450 scene"><img src="../diagnostics/faery-garden-gpu-2026-12-22/1280x720.png" width="196" alt="1280 × 720 scene"> |
-| **Recommended.** The same scene resolution feeds both displays on Chromecast. Keep the 4K badge on the separate display support card. | **Capture comparison.** Compare 800 × 450 and 1280 × 720 at the same output size. Enlarge the clock face to make the difference visible. [Interactive comparison](../diagnostics/faery-garden-gpu-2026-12-22/index.html) |
+| **01 · Pixel sunset**<br><img src="2026-12-31-world-foundry-2-card-artwork/resolution-01.svg" width="352" alt="Pixel sunset"> | **02 · Focus on the scene**<br><img src="2026-12-31-world-foundry-2-card-artwork/resolution-02.svg" width="352" alt="Focus on the scene"> |
+| **03 · Resolution dial**<br><img src="2026-12-31-world-foundry-2-card-artwork/resolution-03.svg" width="352" alt="Resolution dial"> | **04 · Scene dimensions**<br><img src="2026-12-31-world-foundry-2-card-artwork/resolution-04.svg" width="352" alt="Scene dimensions"> |
+| **05 · A pixel under glass**<br><img src="2026-12-31-world-foundry-2-card-artwork/resolution-05.svg" width="352" alt="A pixel under glass"> | **06 · Auto switch**<br><img src="2026-12-31-world-foundry-2-card-artwork/resolution-06.svg" width="352" alt="Auto switch"> |
+| **07 · Signal badge**<br><img src="2026-12-31-world-foundry-2-card-artwork/resolution-07.svg" width="352" alt="Signal badge"> | **08 · Framing guides**<br><img src="2026-12-31-world-foundry-2-card-artwork/resolution-08.svg" width="352" alt="Framing guides"> |
+| **09 · Pixel type**<br><img src="2026-12-31-world-foundry-2-card-artwork/resolution-09.svg" width="352" alt="Pixel type"> | **10 · Scene to screen**<br><img src="2026-12-31-world-foundry-2-card-artwork/resolution-10.svg" width="352" alt="Scene to screen"> |
 
-A third option is a capture of the Auto control over gameplay. Verify the selected mode against the [Chromecast scene resolution measurements](2026-12-22-chromecast-auto-resolution.md). Keep the current card until an alternative is selected.
+## Scene debugging alternatives
 
-## Editor artwork alternatives
-
-Keep the current cards visible while reviewing these choices. The [release plan](2026-12-31-world-foundry-2-release-page.md#editorial-decisions) describes the combined Level picker and the new first card.
-
-| Actor editing | Scene debugging |
+| | |
 |---|---|
-| <img src="../../tests/screenshots/wfedit_m3_before.png" width="196" alt="House before moving"><img src="../../tests/screenshots/wfedit_m3_after.png" width="196" alt="House raised in the viewport"> | <img src="2026-12-31-world-foundry-2-card-artwork/remote-inspection.svg" width="392" alt="A laptop watches a platform on a TV"> |
-| **Before and after.** These captures show a house moving. For the add and delete feature, use the same framing with the new actor absent and present. | **Remote inspection.** The laptop and TV make the connection visible. The position values illustrate a watch. |
-| <img src="../../tests/screenshots/wfedit_m4_outliner.png" width="392" alt="Snowgoons with the outliner open"> | <img src="../../tests/screenshots/wfedit_p1_fields.png" width="392" alt="The editor property panel beside the scene"> |
-| **Outliner.** Pair a highlighted row with the actor in the viewport, or diagram how adding and deleting actors changes the saved list. | **Inspector.** A real panel shows the fields. To demonstrate a live connection, pair a watched value with the same actor moving on the target device. |
+| **01 · Actor under the lens**<br><img src="2026-12-31-world-foundry-2-card-artwork/debug-01.svg" width="352" alt="Actor under the lens"> | **02 · Live position**<br><img src="2026-12-31-world-foundry-2-card-artwork/debug-02.svg" width="352" alt="Live position"> |
+| **03 · Watch a moving actor**<br><img src="2026-12-31-world-foundry-2-card-artwork/debug-03.svg" width="352" alt="Watch a moving actor"> | **04 · Inspect a paused frame**<br><img src="2026-12-31-world-foundry-2-card-artwork/debug-04.svg" width="352" alt="Inspect a paused frame"> |
+| **05 · Follow the selection**<br><img src="2026-12-31-world-foundry-2-card-artwork/debug-05.svg" width="352" alt="Follow the selection"> | **06 · Debug bridge**<br><img src="2026-12-31-world-foundry-2-card-artwork/debug-06.svg" width="352" alt="Debug bridge"> |
+| **07 · Two views of one actor**<br><img src="2026-12-31-world-foundry-2-card-artwork/debug-07.svg" width="352" alt="Two views of one actor"> | **08 · Watch a mailbox**<br><img src="2026-12-31-world-foundry-2-card-artwork/debug-08.svg" width="352" alt="Watch a mailbox"> |
+| **09 · Frame by frame**<br><img src="2026-12-31-world-foundry-2-card-artwork/debug-09.svg" width="352" alt="Frame by frame"> | **10 · Locate in the world**<br><img src="2026-12-31-world-foundry-2-card-artwork/debug-10.svg" width="352" alt="Locate in the world"> |
+
+## Texture memory alternatives
+
+| | |
+|---|---|
+| **01 · Free the source**<br><img src="2026-12-31-world-foundry-2-card-artwork/texture-01.svg" width="352" alt="Free the source"> | **02 · Upload in three steps**<br><img src="2026-12-31-world-foundry-2-card-artwork/texture-02.svg" width="352" alt="Upload in three steps"> |
+| **03 · Graphics chip**<br><img src="2026-12-31-world-foundry-2-card-artwork/texture-03.svg" width="352" alt="Graphics chip"> | **04 · Texture atlas**<br><img src="2026-12-31-world-foundry-2-card-artwork/texture-04.svg" width="352" alt="Texture atlas"> |
+| **05 · One copy stays**<br><img src="2026-12-31-world-foundry-2-card-artwork/texture-05.svg" width="352" alt="One copy stays"> | **06 · Memory banks**<br><img src="2026-12-31-world-foundry-2-card-artwork/texture-06.svg" width="352" alt="Memory banks"> |
+| **07 · Texture on a cube**<br><img src="2026-12-31-world-foundry-2-card-artwork/texture-07.svg" width="352" alt="Texture on a cube"> | **08 · After upload**<br><img src="2026-12-31-world-foundry-2-card-artwork/texture-08.svg" width="352" alt="After upload"> |
+| **09 · Keep the pixels**<br><img src="2026-12-31-world-foundry-2-card-artwork/texture-09.svg" width="352" alt="Keep the pixels"> | **10 · Transfer timeline**<br><img src="2026-12-31-world-foundry-2-card-artwork/texture-10.svg" width="352" alt="Transfer timeline"> |
+
+## Resource diagnostics alternatives
+
+| | |
+|---|---|
+| **01 · Still open**<br><img src="2026-12-31-world-foundry-2-card-artwork/resources-01.svg" width="352" alt="Still open"> | **02 · Allocation history**<br><img src="2026-12-31-world-foundry-2-card-artwork/resources-02.svg" width="352" alt="Allocation history"> |
+| **03 · Missing release**<br><img src="2026-12-31-world-foundry-2-card-artwork/resources-03.svg" width="352" alt="Missing release"> | **04 · Outstanding handles**<br><img src="2026-12-31-world-foundry-2-card-artwork/resources-04.svg" width="352" alt="Outstanding handles"> |
+| **05 · After scene unload**<br><img src="2026-12-31-world-foundry-2-card-artwork/resources-05.svg" width="352" alt="After scene unload"> | **06 · Resource ledger**<br><img src="2026-12-31-world-foundry-2-card-artwork/resources-06.svg" width="352" alt="Resource ledger"> |
+| **07 · Trace the owner**<br><img src="2026-12-31-world-foundry-2-card-artwork/resources-07.svg" width="352" alt="Trace the owner"> | **08 · Unreleased block**<br><img src="2026-12-31-world-foundry-2-card-artwork/resources-08.svg" width="352" alt="Unreleased block"> |
+| **09 · Object lifetime**<br><img src="2026-12-31-world-foundry-2-card-artwork/resources-09.svg" width="352" alt="Object lifetime"> | **10 · Watch the baseline**<br><img src="2026-12-31-world-foundry-2-card-artwork/resources-10.svg" width="352" alt="Watch the baseline"> |
+
+## Editor artwork
+
+Ember is a single editable actor built from the Robot lineup meshes. The close-up uses a scratch level in the browser editor. Select Ember in the outliner to see its properties. Keep the study out of the demo list.
+
+| Actor editing | Live object changes |
+|---|---|
+| <img src="../release-2/media/actor-editing.webp" width="352" alt="Ember selected in wf-edit"> | <img src="../release-2/media/live-object-changes-diagram.svg" width="352" alt="Moving Ember along X"> |
+
+To recapture, build the web editor and levtree, then run these commands from the repository root with Playwright and Chrome installed. Pass `--editor` and `--levtree` for alternate build locations. Check the selection, properties and framing before refreshing the media lock.
+
+```sh
+D=docs/plans/2026-12-31-world-foundry-2-card-artwork
+blender -b --factory-startup --python-exit-code 1 --python "$D/editor-actor.py"
+WF_LEVEL_DIR="$PWD/build-docker/editor_actor" WF_LEVEL_OUT_DIR="$PWD/build-docker" bash wftools/wf_blender/build_level_binary.sh editor_actor
+python3 "$D/capture-editor.py"
+python3 docs/release-2/media.py
+```
 
 ## Feature art list
 
@@ -127,7 +173,7 @@ Only visible cards appear below. To restore a hidden card, change its `enabled` 
 | <img src="../release-2/media/chat-diagram.svg" width="352" alt="Markdown input and the formatted chat message"> | **Markdown chat** · Diagram<br>Show the source and the bold word in context. [Editor view](../release-2/media/chat.webp) |
 | <img src="2026-12-31-world-foundry-2-card-artwork/transform-gizmos.svg" width="352" alt="Three translation axes and a rotation about the upright axis."> | **Transform gizmos** · Diagram<br>Axis handles meet at the pivot. The arc shows a rotation around Z. Compare the [editor capture](../../tests/screenshots/wfedit_gizmo.png).<br>**Brief** · Wrap a selected mesh in labelled axis handles and a rotation arc. Ghost the starting pose and mark the pivot. |
 | <img src="2026-12-31-world-foundry-2-card-artwork/undo-and-redo.svg" width="352" alt="Reverse and replay a change to the orientation of one object."> | **Undo and redo** · Diagram<br>Reverse and replay a change to the orientation of one object.<br>**Brief** · Draw three object poses along an edit history. Trace one undo and a forward redo with separate arrows. |
-| <img src="screenshots/add_actor_result.png" width="352" alt="Actor editing · An actor added in the Snowgoons editor session."> | **Actor editing** · Capture<br>An actor added in the Snowgoons editor session.<br>**Brief** · Compare the actor tree before and after an addition. Show the preserved property after reopening the saved level. |
+| <img src="../release-2/media/actor-editing.webp" width="352" alt="Ember selected in wf-edit with the transform gizmo and properties visible."> | **Actor editing** · Capture<br>Ember selected in wf-edit with the transform gizmo and properties visible. |
 | <img src="2026-12-31-world-foundry-2-card-artwork/scene-debugging.svg" width="352" alt="A live bridge links a watched position to one selected actor."> | **Scene debugging** · Diagram<br>A live bridge links a watched position to one selected actor.<br>**Brief** · Pair a bridge connection indicator and a watched field with the corresponding highlighted scene object. |
 
 ### Engine
@@ -136,12 +182,12 @@ Only visible cards appear below. To restore a hidden card, change its `enabled` 
 |---|---|
 | <img src="../release-2/media/jolt-physics.webp" width="352" alt="A marble reaches the finish on the Astra course under Jolt physics."> | **Jolt Physics** · Engine capture<br>A marble reaches the finish on the Astra course under Jolt physics. |
 | <img src="../release-2/media/static-mesh-culling-diagram.svg" width="352" alt="Only mesh groups inside the camera’s field of view are drawn."> | **Static mesh culling** · Diagram<br>Only mesh groups inside the camera’s field of view are drawn.<br>[Engine view](../release-2/media/static-mesh-culling.webp) · The camera passes a small part of the village along the Færy Garden route. |
-| <img src="../release-2/media/static-mesh-batching-diagram.svg" width="352" alt="Three compatible meshes share a draw call. A fourth uses a separate call."> | **Static mesh batching** · Diagram<br>Three compatible meshes share a draw call. A fourth uses a separate call.<br>[Engine view](../release-2/media/static-mesh-batching.webp) · Repeated houses and flower beds line the river in Færy Garden. |
+| <img src="../release-2/media/static-mesh-batching-diagram.svg" width="352" alt="Three compatible meshes share a draw call. A fourth uses a separate call."> | **Static mesh batching** · Diagram<br>Three compatible meshes share a draw call. A fourth uses a separate call.<br>[Engine view](../release-2/media/static-mesh-batching.webp) · Repeated houses and flower beds line the river in Færy Garden. The [OpenGL renderer](../../wfsource/source/gfx/glpipeline/backend_modern.cc#L2305) batches compatible visible triangles at runtime. |
 | <img src="2026-12-31-world-foundry-2-card-artwork/explicit-engine-limits.svg" width="352" alt="An extra actor crosses the end of an occupied row of slots."> | **Explicit engine limits** · Diagram<br>An extra actor crosses the end of an occupied row of slots.<br>**Brief** · Fill a row of actor slots. Connect the next attempted insertion to a real limit name from a diagnostic. |
 | <img src="../release-2/media/per-object-scale.webp" width="352" alt="Three instances of one pine mesh at 0.6×, 1× and 1.5× scale on identical bases."> | **Per-object scale** · Engine capture<br>Three instances of one pine mesh at 0.6×, 1× and 1.5× scale on identical bases. |
 | <img src="../release-2/media/frame-stepping-diagram.svg" width="352" alt="Debug playback controls paused at frame 42"> | **Frame stepping** · Diagram<br>Pause, advance one frame and resume playback. [Engine view](../release-2/media/frame-stepping.webp) |
 | <img src="../release-2/media/embedded-rendering.webp" width="352" alt="Moon Site 01 with its overview map during the countdown."> | **Embedded rendering** · Engine capture<br>Moon Site 01 with its overview map during the countdown. |
-| <img src="../release-2/media/live-object-changes.webp" width="352" alt="The selected platform and its position fields in wf-edit alongside the running level."> | **Live object changes** · Engine capture<br>The selected platform and its position fields in wf-edit alongside the running level. |
+| <img src="../release-2/media/live-object-changes-diagram.svg" width="352" alt="Changing X moves Ember to the right. Editor view shows a platform being edited."> | **Live object changes** · Diagram<br>Changing X moves Ember to the right. Editor view shows a platform being edited. |
 | <img src="2026-12-31-world-foundry-2-card-artwork/texture-memory.svg" width="352" alt="After upload the source slot clears and the GPU retains the texture."> | **Texture memory** · Diagram<br>After upload the source slot clears and the GPU retains the texture.<br>**Brief** · Follow a checker texture from CPU to GPU. Empty the source slot after upload while the textured cube stays visible. |
 | <img src="2026-12-31-world-foundry-2-card-artwork/resource-diagnostics.svg" width="352" alt="Three illustrative resource lifetimes. The third remains open."> | **Resource diagnostics** · Diagram<br>Three illustrative resource lifetimes. The third remains open.<br>**Brief** · Plot lifetimes for three allocations from a trace. Highlight the resource still open at the end of the interval. |
 | <img src="2026-12-31-world-foundry-2-card-artwork/memory-checks.svg" width="352" alt="The first overrun crosses a buffer boundary into its guard."> | **Memory checks** · Diagram<br>The first overrun crosses a buffer boundary into its guard.<br>**Brief** · Draw a write crossing the end of a buffer into a patterned guard region. Flag the first invalid byte. |
@@ -156,7 +202,7 @@ Only visible cards appear below. To restore a hidden card, change its `enabled` 
 | <img src="../release-2/media/containerized-android-builds.svg" width="352" alt="The Android robot inside an open container with an APK output."> | **Containerized Android builds** · Diagram<br>The Android robot inside an open container with an APK output. |
 | <img src="2026-12-31-world-foundry-2-card-artwork/rust-compilers.svg" width="352" alt="Two Rust compilers handle text chunks and level data."> | **Rust compilers** · Diagram<br>Two Rust compilers handle text chunks and level data.<br>**Brief** · Show iffcomp and levcomp on separate paths from real source file types to their respective outputs. |
 | <img src="2026-12-31-world-foundry-2-card-artwork/room-bounds-warnings.svg" width="352" alt="A single actor sits beyond the edge of its assigned room."> | **Room bounds warnings** · Diagram<br>A single actor sits beyond the edge of its assigned room.<br>**Brief** · Draw adjacent wireframe rooms in plan view. Flag one misplaced actor beyond its assigned boundary. |
-| <img src="2026-12-31-world-foundry-2-card-artwork/blender-add-ons.svg" width="352" alt="An object in the outliner corresponds to the selected wireframe mesh."> | **Blender add-ons** · Diagram<br>Match the selected mesh to its [Blender outliner entry](screenshots/2026-05-31-outliner-grouped.png).<br>**Brief** · Zoom in on the installed World Foundry controls and the selected Blender object they apply to. |
+| <img src="../release-2/media/blender-add-ons.svg" width="352" alt="Blender logo with a plus badge for add-ons."> | **Blender add-ons** · Icon<br>Blender logo with a plus badge for add-ons. |
 | <img src="../release-2/media/blender-in-a-container.svg" width="352" alt="The Blender icon inside an open container with a level output."> | **Blender in a container** · Diagram<br>The Blender icon inside an open container with a level output. |
 | <img src="../release-2/media/baseline.webp" width="352" alt="Baseline level · The controllable player and measuring grid."> | **Baseline level** · Capture<br>The controllable player and measuring grid.<br>**Brief** · Frame the player on the measuring grid from a low angle that makes the grid spacing obvious. |
 | <img src="../release-2/media/asset-browser.webp" width="352" alt="A chair search in the WF Asset Browser with a Poly Haven model selected and its CC0 licence visible."> | **Asset browser** · Screenshot<br>A chair search in the WF Asset Browser with a Poly Haven model selected and its CC0 licence visible. |

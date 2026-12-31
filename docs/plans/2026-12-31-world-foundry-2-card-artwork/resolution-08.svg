@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="400" viewBox="0 0 780 400" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" stroke-linejoin="round" stroke-linecap="round"><title>Framing guides</title>
+<rect x="0" y="0" width="780" height="400" rx="0" fill="#225556" stroke="none" stroke-width="4"/>
+<path d="M64 47L64 353" stroke="#338576" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M104.75 47L104.75 353" stroke="#338576" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M145.5 47L145.5 353" stroke="#338576" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M186.25 47L186.25 353" stroke="#338576" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M227 47L227 353" stroke="#338576" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M267.75 47L267.75 353" stroke="#338576" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M308.5 47L308.5 353" stroke="#338576" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M349.25 47L349.25 353" stroke="#338576" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M390 47L390 353" stroke="#338576" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M430.75 47L430.75 353" stroke="#338576" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M471.5 47L471.5 353" stroke="#338576" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M512.25 47L512.25 353" stroke="#338576" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M553 47L553 353" stroke="#338576" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M593.75 47L593.75 353" stroke="#338576" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M634.5 47L634.5 353" stroke="#338576" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M675.25 47L675.25 353" stroke="#338576" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M716 47L716 353" stroke="#338576" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M64 47L716 47" stroke="#338576" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M64 81L716 81" stroke="#338576" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M64 115L716 115" stroke="#338576" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M64 149L716 149" stroke="#338576" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M64 183L716 183" stroke="#338576" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M64 217L716 217" stroke="#338576" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M64 251L716 251" stroke="#338576" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M64 285L716 285" stroke="#338576" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M64 319L716 319" stroke="#338576" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M64 353L716 353" stroke="#338576" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M65 118V47H146M634 47H716V118M716 283V353H634M146 353H65V283" stroke="#f2ede6" stroke-width="8" fill="none" stroke-dasharray="none"/>
+<g transform="translate(246 208) rotate(0) scale(1.26)">
+<path d="M0 -65L0 -100" stroke="#ffd598" stroke-width="8" fill="none" stroke-dasharray="none"/>
+<circle cx="0" cy="-101" r="10" fill="#8edcff" stroke="none" stroke-width="4"/>
+<rect x="-47" y="55" width="38" height="29" rx="7" fill="#10202a" stroke="#77909d" stroke-width="4"/>
+<rect x="-71" y="1" width="24" height="45" rx="12" fill="#ffd598" stroke="none" stroke-width="4"/>
+<rect x="9" y="55" width="38" height="29" rx="7" fill="#10202a" stroke="#77909d" stroke-width="4"/>
+<rect x="47" y="1" width="24" height="45" rx="12" fill="#ffd598" stroke="none" stroke-width="4"/>
+<rect x="-48" y="-8" width="96" height="73" rx="16" fill="#ff765c" stroke="#10202a" stroke-width="4"/>
+<rect x="-65" y="-78" width="130" height="79" rx="18" fill="#ff765c" stroke="#10202a" stroke-width="4"/>
+<rect x="-53" y="-62" width="106" height="48" rx="10" fill="#10202a" stroke="none" stroke-width="4"/>
+<rect x="-31" y="-52" width="14" height="28" rx="7" fill="#8edcff" stroke="none" stroke-width="4"/>
+<rect x="17" y="-52" width="14" height="28" rx="7" fill="#8edcff" stroke="none" stroke-width="4"/>
+</g>
+<rect x="425.5" y="120" width="169" height="62" rx="14" fill="#10202a" stroke="#83edc4" stroke-width="3"/>
+<text x="510" y="162" font-size="30" fill="#83edc4">AUTO</text>
+<text x="508" y="264" font-size="49" fill="#f2ede6">800 × 450</text>
+</svg>

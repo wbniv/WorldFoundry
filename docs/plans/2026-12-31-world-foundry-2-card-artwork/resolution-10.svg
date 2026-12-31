@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="400" viewBox="0 0 780 400" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" stroke-linejoin="round" stroke-linecap="round"><title>Scene to screen</title>
+<rect x="0" y="0" width="780" height="400" rx="0" fill="#173e50" stroke="none" stroke-width="4"/>
+<g transform="translate(200 176) rotate(0) scale(0.79)">
+<rect x="-160" y="-90" width="320" height="180" rx="2" fill="#1c526d" stroke="none" stroke-width="4"/>
+<circle cx="83" cy="-38" r="29" fill="#ffd598" stroke="none" stroke-width="4"/>
+<path d="M-160 90V35L-54 -58 22 15 67 -11 160 49V90Z" stroke="none" stroke-width="0" fill="#83edc4" stroke-dasharray="none"/>
+<path d="M-160 90V69L-7 -13 160 80V90Z" stroke="none" stroke-width="0" fill="#10202a" stroke-dasharray="none"/>
+</g>
+<path d="M74 105L74 247" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M95 105L95 247" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M116 105L116 247" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M137 105L137 247" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M158 105L158 247" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M179 105L179 247" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M200 105L200 247" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M221 105L221 247" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M242 105L242 247" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M263 105L263 247" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M284 105L284 247" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M305 105L305 247" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M326 105L326 247" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M74 105L326 105" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M74 125.28571428571428L326 125.28571428571428" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M74 145.57142857142856L326 145.57142857142856" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M74 165.85714285714286L326 165.85714285714286" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M74 186.14285714285714L326 186.14285714285714" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M74 206.42857142857144L326 206.42857142857144" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M74 226.71428571428572L326 226.71428571428572" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M74 247L326 247" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M348 176L417 176" stroke="#ffd598" stroke-width="6" fill="none" stroke-dasharray="none"/>
+<g transform="translate(417 176) rotate(0) scale(1)">
+<path d="M-18 -11L0 0 -18 11" stroke="#ffd598" stroke-width="6" fill="none" stroke-dasharray="none"/>
+</g>
+<g transform="translate(582 176) rotate(0) scale(0.87)">
+<rect x="-160" y="-90" width="320" height="180" rx="2" fill="#1c526d" stroke="none" stroke-width="4"/>
+<circle cx="83" cy="-38" r="29" fill="#ffd598" stroke="none" stroke-width="4"/>
+<path d="M-160 90V35L-54 -58 22 15 67 -11 160 49V90Z" stroke="none" stroke-width="0" fill="#83edc4" stroke-dasharray="none"/>
+<path d="M-160 90V69L-7 -13 160 80V90Z" stroke="none" stroke-width="0" fill="#10202a" stroke-dasharray="none"/>
+</g>
+<rect x="436" y="90" width="292" height="172" rx="9" fill="none" stroke="#f2ede6" stroke-width="4"/>
+<path d="M582 263V279M528 279H636" stroke="#f2ede6" stroke-width="5" fill="none" stroke-dasharray="none"/>
+<text x="200" y="312" font-size="36" fill="#83edc4">800 × 450</text>
+<text x="582" y="332" font-size="30" fill="#f2ede6">TV output</text>
+</svg>

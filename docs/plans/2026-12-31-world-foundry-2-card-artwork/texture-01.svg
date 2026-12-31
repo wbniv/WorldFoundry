@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="400" viewBox="0 0 780 400" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" stroke-linejoin="round" stroke-linecap="round"><title>Free the source</title>
+<rect x="0" y="0" width="780" height="400" rx="0" fill="#173f50" stroke="none" stroke-width="4"/>
+<rect x="66" y="84" width="252" height="170" rx="12" fill="#10202a" stroke="#f2ede6" stroke-width="4"/>
+<path d="M96 115h192v108h-192Z" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="10 10"/>
+<text x="192" y="180" font-size="32" fill="#83edc4">Free</text>
+<text x="192" y="305" font-size="31" fill="#f2ede6">CPU</text>
+<rect x="462" y="84" width="252" height="170" rx="12" fill="#10202a" stroke="#83edc4" stroke-width="4"/>
+<g transform="translate(588 169) rotate(0) scale(1)">
+<g transform="translate(0 0) rotate(0) scale(0.65)">
+<rect x="-160" y="-90" width="320" height="180" rx="2" fill="#1c526d" stroke="none" stroke-width="4"/>
+<circle cx="83" cy="-38" r="29" fill="#ffd598" stroke="none" stroke-width="4"/>
+<path d="M-160 90V35L-54 -58 22 15 67 -11 160 49V90Z" stroke="none" stroke-width="0" fill="#83edc4" stroke-dasharray="none"/>
+<path d="M-160 90V69L-7 -13 160 80V90Z" stroke="none" stroke-width="0" fill="#10202a" stroke-dasharray="none"/>
+</g>
+<path d="M-104 -58.5L-104 58.5" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M-78 -58.5L-78 58.5" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M-52 -58.5L-52 58.5" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M-26 -58.5L-26 58.5" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M0 -58.5L0 58.5" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M26 -58.5L26 58.5" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M52 -58.5L52 58.5" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M78 -58.5L78 58.5" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M104 -58.5L104 58.5" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M-104 -58.5L104 -58.5" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M-104 -35.1L104 -35.1" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M-104 -11.700000000000003L104 -11.700000000000003" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M-104 11.700000000000003L104 11.700000000000003" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M-104 35.099999999999994L104 35.099999999999994" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M-104 58.5L104 58.5" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<rect x="-104" y="-58.5" width="208" height="117" rx="2" fill="none" stroke="#f2ede6" stroke-width="3"/>
+</g>
+<text x="588" y="305" font-size="31" fill="#83edc4">GPU</text>
+<path d="M345 169L435 169" stroke="#ffd598" stroke-width="6" fill="none" stroke-dasharray="none"/>
+<g transform="translate(435 169) rotate(0) scale(1)">
+<path d="M-18 -11L0 0 -18 11" stroke="#ffd598" stroke-width="6" fill="none" stroke-dasharray="none"/>
+</g>
+</svg>

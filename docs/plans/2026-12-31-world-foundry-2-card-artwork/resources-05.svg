@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="400" viewBox="0 0 780 400" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" stroke-linejoin="round" stroke-linecap="round"><title>After scene unload</title>
+<rect x="0" y="0" width="780" height="400" rx="0" fill="#101e31" stroke="none" stroke-width="4"/>
+<rect x="71" y="187" width="38" height="84" rx="5" fill="#8edcff" stroke="none" stroke-width="4"/>
+<rect x="126" y="136" width="38" height="135" rx="5" fill="#8edcff" stroke="none" stroke-width="4"/>
+<rect x="181" y="86" width="38" height="185" rx="5" fill="#8edcff" stroke="none" stroke-width="4"/>
+<rect x="236" y="117" width="38" height="154" rx="5" fill="#8edcff" stroke="none" stroke-width="4"/>
+<rect x="291" y="159" width="38" height="112" rx="5" fill="#ff765c" stroke="none" stroke-width="4"/>
+<path d="M367 202L450 202" stroke="#ffd598" stroke-width="6" fill="none" stroke-dasharray="none"/>
+<g transform="translate(450 202) rotate(0) scale(1)">
+<path d="M-18 -11L0 0 -18 11" stroke="#ffd598" stroke-width="6" fill="none" stroke-dasharray="none"/>
+</g>
+<rect x="497" y="263" width="38" height="8" rx="5" fill="#83edc4" stroke="none" stroke-width="4"/>
+<rect x="552" y="263" width="38" height="8" rx="5" fill="#83edc4" stroke="none" stroke-width="4"/>
+<rect x="607" y="263" width="38" height="8" rx="5" fill="#83edc4" stroke="none" stroke-width="4"/>
+<rect x="662" y="190" width="38" height="81" rx="5" fill="#ff765c" stroke="none" stroke-width="4"/>
+<path d="M48 279L337 279" stroke="#f2ede6" stroke-width="5" fill="none" stroke-dasharray="none"/>
+<path d="M479 279L724 279" stroke="#f2ede6" stroke-width="5" fill="none" stroke-dasharray="none"/>
+<text x="192" y="342" font-size="32" fill="#f2ede6">Loaded</text>
+<text x="610" y="342" font-size="32" fill="#f2ede6">Unloaded</text>
+</svg>

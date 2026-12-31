@@ -10,6 +10,8 @@ Build a local, standalone [preview](../release-2/index.html) in this checkout. K
 
 ## Editorial decisions
 
+Review the [four sets of ten artwork options](2026-12-31-world-foundry-2-card-artwork.md#artwork-choices) before changing those cards. Show Ember selected in the browser editor for Actor editing. Lead Live object changes with a position diagram and keep the editor capture available. Use the Blender logo with a plus badge for Blender add-ons. Describe static mesh batching as a runtime OpenGL optimization.
+
 Lead with **Real-time collaboration** in the introduction and first card. Show two people changing the same level at once. Give shared selections, voice and video, and Markdown chat distinct examples. Show Markdown source alongside the formatted result. Compare [actor editing and scene debugging artwork](2026-12-31-world-foundry-2-card-artwork.md#editor-artwork-alternatives) before replacing either card.
 
 Use one **Level picker** for choosing levels within a bundle on TV. Keep the separate menu and editor picker disabled. Retain hidden entries and artwork using `"enabled": false` in [sources.json](../release-2/sources.json). Keep Packed audio, Local CI and Blender test matrix off the release page.

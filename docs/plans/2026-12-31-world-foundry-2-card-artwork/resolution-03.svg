@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="400" viewBox="0 0 780 400" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" stroke-linejoin="round" stroke-linecap="round"><title>Resolution dial</title>
+<rect x="0" y="0" width="780" height="400" rx="0" fill="#4c3021" stroke="none" stroke-width="4"/>
+<circle cx="390" cy="226" r="145" fill="#10202a" stroke="#77909d" stroke-width="6"/>
+<g transform="translate(390 226) rotate(-135) scale(1)">
+<path d="M0 -135L0 -108" stroke="#77909d" stroke-width="6" fill="none" stroke-dasharray="none"/>
+</g>
+<g transform="translate(390 226) rotate(-120) scale(1)">
+<path d="M0 -135L0 -121" stroke="#77909d" stroke-width="6" fill="none" stroke-dasharray="none"/>
+</g>
+<g transform="translate(390 226) rotate(-105) scale(1)">
+<path d="M0 -135L0 -121" stroke="#77909d" stroke-width="6" fill="none" stroke-dasharray="none"/>
+</g>
+<g transform="translate(390 226) rotate(-90) scale(1)">
+<path d="M0 -135L0 -108" stroke="#77909d" stroke-width="6" fill="none" stroke-dasharray="none"/>
+</g>
+<g transform="translate(390 226) rotate(-75) scale(1)">
+<path d="M0 -135L0 -121" stroke="#77909d" stroke-width="6" fill="none" stroke-dasharray="none"/>
+</g>
+<g transform="translate(390 226) rotate(-60) scale(1)">
+<path d="M0 -135L0 -121" stroke="#77909d" stroke-width="6" fill="none" stroke-dasharray="none"/>
+</g>
+<g transform="translate(390 226) rotate(-45) scale(1)">
+<path d="M0 -135L0 -108" stroke="#77909d" stroke-width="6" fill="none" stroke-dasharray="none"/>
+</g>
+<g transform="translate(390 226) rotate(-30) scale(1)">
+<path d="M0 -135L0 -121" stroke="#77909d" stroke-width="6" fill="none" stroke-dasharray="none"/>
+</g>
+<g transform="translate(390 226) rotate(-15) scale(1)">
+<path d="M0 -135L0 -121" stroke="#77909d" stroke-width="6" fill="none" stroke-dasharray="none"/>
+</g>
+<g transform="translate(390 226) rotate(0) scale(1)">
+<path d="M0 -135L0 -108" stroke="#ffd598" stroke-width="6" fill="none" stroke-dasharray="none"/>
+</g>
+<g transform="translate(390 226) rotate(15) scale(1)">
+<path d="M0 -135L0 -121" stroke="#77909d" stroke-width="6" fill="none" stroke-dasharray="none"/>
+</g>
+<g transform="translate(390 226) rotate(30) scale(1)">
+<path d="M0 -135L0 -121" stroke="#77909d" stroke-width="6" fill="none" stroke-dasharray="none"/>
+</g>
+<g transform="translate(390 226) rotate(45) scale(1)">
+<path d="M0 -135L0 -108" stroke="#77909d" stroke-width="6" fill="none" stroke-dasharray="none"/>
+</g>
+<g transform="translate(390 226) rotate(60) scale(1)">
+<path d="M0 -135L0 -121" stroke="#77909d" stroke-width="6" fill="none" stroke-dasharray="none"/>
+</g>
+<g transform="translate(390 226) rotate(75) scale(1)">
+<path d="M0 -135L0 -121" stroke="#77909d" stroke-width="6" fill="none" stroke-dasharray="none"/>
+</g>
+<g transform="translate(390 226) rotate(90) scale(1)">
+<path d="M0 -135L0 -108" stroke="#77909d" stroke-width="6" fill="none" stroke-dasharray="none"/>
+</g>
+<g transform="translate(390 226) rotate(105) scale(1)">
+<path d="M0 -135L0 -121" stroke="#77909d" stroke-width="6" fill="none" stroke-dasharray="none"/>
+</g>
+<g transform="translate(390 226) rotate(120) scale(1)">
+<path d="M0 -135L0 -121" stroke="#77909d" stroke-width="6" fill="none" stroke-dasharray="none"/>
+</g>
+<g transform="translate(390 226) rotate(135) scale(1)">
+<path d="M0 -135L0 -108" stroke="#77909d" stroke-width="6" fill="none" stroke-dasharray="none"/>
+</g>
+<path d="M390 109L376 145H404Z" stroke="#ffd598" stroke-width="2" fill="#ffd598" stroke-dasharray="none"/>
+<text x="390" y="227" font-size="57" fill="#ffd598">AUTO</text>
+<text x="390" y="283" font-size="33" fill="#f2ede6">800 × 450</text>
+<rect x="142" y="251" width="36" height="29" rx="5" fill="#77909d" stroke="none" stroke-width="4"/>
+<rect x="142" y="207" width="36" height="29" rx="5" fill="#ffd598" stroke="none" stroke-width="4"/>
+<rect x="142" y="163" width="36" height="29" rx="5" fill="#77909d" stroke="none" stroke-width="4"/>
+<rect x="602" y="251" width="36" height="29" rx="5" fill="#77909d" stroke="none" stroke-width="4"/>
+<rect x="602" y="207" width="36" height="29" rx="5" fill="#ffd598" stroke="none" stroke-width="4"/>
+<rect x="602" y="163" width="36" height="29" rx="5" fill="#77909d" stroke="none" stroke-width="4"/>
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="400" viewBox="0 0 780 400" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" stroke-linejoin="round" stroke-linecap="round"><title>Locate in the world</title>
+<rect x="0" y="0" width="780" height="400" rx="0" fill="#173e50" stroke="none" stroke-width="4"/>
+<path d="M55 51L55 349" stroke="#225556" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M102.85714285714286 51L102.85714285714286 349" stroke="#225556" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M150.71428571428572 51L150.71428571428572 349" stroke="#225556" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M198.57142857142858 51L198.57142857142858 349" stroke="#225556" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M246.42857142857142 51L246.42857142857142 349" stroke="#225556" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M294.2857142857143 51L294.2857142857143 349" stroke="#225556" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M342.14285714285717 51L342.14285714285717 349" stroke="#225556" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M390 51L390 349" stroke="#225556" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M437.85714285714283 51L437.85714285714283 349" stroke="#225556" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M485.7142857142857 51L485.7142857142857 349" stroke="#225556" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M533.5714285714286 51L533.5714285714286 349" stroke="#225556" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M581.4285714285714 51L581.4285714285714 349" stroke="#225556" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M629.2857142857143 51L629.2857142857143 349" stroke="#225556" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M677.1428571428571 51L677.1428571428571 349" stroke="#225556" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M725 51L725 349" stroke="#225556" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M55 51L725 51" stroke="#225556" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M55 93.57142857142857L725 93.57142857142857" stroke="#225556" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M55 136.14285714285714L725 136.14285714285714" stroke="#225556" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M55 178.71428571428572L725 178.71428571428572" stroke="#225556" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M55 221.28571428571428L725 221.28571428571428" stroke="#225556" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M55 263.8571428571429L725 263.8571428571429" stroke="#225556" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M55 306.42857142857144L725 306.42857142857144" stroke="#225556" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M55 349L725 349" stroke="#225556" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M101 295L213 211 355 240 452 133 643 119" stroke="#83edc4" stroke-width="6" fill="none" stroke-dasharray="13 11"/>
+<circle cx="101" cy="295" r="9" fill="#ffd598" stroke="none" stroke-width="4"/>
+<circle cx="213" cy="211" r="9" fill="#ffd598" stroke="none" stroke-width="4"/>
+<circle cx="355" cy="240" r="9" fill="#ffd598" stroke="none" stroke-width="4"/>
+<circle cx="452" cy="133" r="9" fill="#ffd598" stroke="none" stroke-width="4"/>
+<path d="M572 82.05V51H603.05" stroke="#ffd598" stroke-width="6" fill="none" stroke-dasharray="none"/>
+<path d="M572 157.95V189H603.05" stroke="#ffd598" stroke-width="6" fill="none" stroke-dasharray="none"/>
+<path d="M710 82.05V51H678.95" stroke="#ffd598" stroke-width="6" fill="none" stroke-dasharray="none"/>
+<path d="M710 157.95V189H678.95" stroke="#ffd598" stroke-width="6" fill="none" stroke-dasharray="none"/>
+<g transform="translate(641 126) rotate(0) scale(0.58)">
+<path d="M0 -65L0 -100" stroke="#ffd598" stroke-width="8" fill="none" stroke-dasharray="none"/>
+<circle cx="0" cy="-101" r="10" fill="#8edcff" stroke="none" stroke-width="4"/>
+<rect x="-47" y="55" width="38" height="29" rx="7" fill="#10202a" stroke="#77909d" stroke-width="4"/>
+<rect x="-71" y="1" width="24" height="45" rx="12" fill="#ffd598" stroke="none" stroke-width="4"/>
+<rect x="9" y="55" width="38" height="29" rx="7" fill="#10202a" stroke="#77909d" stroke-width="4"/>
+<rect x="47" y="1" width="24" height="45" rx="12" fill="#ffd598" stroke="none" stroke-width="4"/>
+<rect x="-48" y="-8" width="96" height="73" rx="16" fill="#ff765c" stroke="#10202a" stroke-width="4"/>
+<rect x="-65" y="-78" width="130" height="79" rx="18" fill="#ff765c" stroke="#10202a" stroke-width="4"/>
+<rect x="-53" y="-62" width="106" height="48" rx="10" fill="#10202a" stroke="none" stroke-width="4"/>
+<rect x="-31" y="-52" width="14" height="28" rx="7" fill="#8edcff" stroke="none" stroke-width="4"/>
+<rect x="17" y="-52" width="14" height="28" rx="7" fill="#8edcff" stroke="none" stroke-width="4"/>
+</g>
+<rect x="108" y="72" width="170" height="62" rx="14" fill="#10202a" stroke="#f2ede6" stroke-width="3"/>
+<text x="193" y="114" font-size="30" fill="#f2ede6">Ember</text>
+</svg>

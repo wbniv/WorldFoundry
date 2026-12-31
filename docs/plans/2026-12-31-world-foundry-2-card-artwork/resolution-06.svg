@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="400" viewBox="0 0 780 400" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" stroke-linejoin="round" stroke-linecap="round"><title>Auto switch</title>
+<rect x="0" y="0" width="780" height="400" rx="0" fill="#3a3153" stroke="none" stroke-width="4"/>
+<rect x="212" y="66" width="356" height="159" rx="81" fill="#10202a" stroke="#83edc4" stroke-width="7"/>
+<circle cx="485" cy="145" r="62" fill="#83edc4" stroke="none" stroke-width="4"/>
+<path d="M463 144l14 14 32 -34" stroke="#10202a" stroke-width="9" fill="none" stroke-dasharray="none"/>
+<text x="330" y="163" font-size="48" fill="#f2ede6">Auto</text>
+<text x="390" y="324" font-size="68" fill="#83edc4">800 × 450</text>
+</svg>

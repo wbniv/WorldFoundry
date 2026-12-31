@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="400" viewBox="0 0 780 400" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" stroke-linejoin="round" stroke-linecap="round"><title>Watch a moving actor</title>
+<rect x="0" y="0" width="780" height="400" rx="0" fill="#4c3021" stroke="none" stroke-width="4"/>
+<path d="M62 292H716M62 116V292" stroke="#77909d" stroke-width="4" fill="none" stroke-dasharray="none"/>
+<path d="M66 285L119.83333333333334 265.8L173.66666666666669 238.6L227.5 200.2L281.33333333333337 153.8L335.1666666666667 133L389 133L442.8333333333333 153.8L496.6666666666667 206.6L550.5 257.79999999999995L604.3333333333334 281.8L658.1666666666666 243.4L712 192.2" stroke="#83edc4" stroke-width="6" fill="none" stroke-dasharray="none"/>
+<path d="M389 64L389 321" stroke="#ffd598" stroke-width="3" fill="none" stroke-dasharray="9 8"/>
+<circle cx="389" cy="133" r="13" fill="#ffd598" stroke="none" stroke-width="4"/>
+<g transform="translate(389 83) rotate(0) scale(0.48)">
+<path d="M0 -65L0 -100" stroke="#ffd598" stroke-width="8" fill="none" stroke-dasharray="none"/>
+<circle cx="0" cy="-101" r="10" fill="#8edcff" stroke="none" stroke-width="4"/>
+<rect x="-47" y="55" width="38" height="29" rx="7" fill="#10202a" stroke="#77909d" stroke-width="4"/>
+<rect x="-71" y="1" width="24" height="45" rx="12" fill="#ffd598" stroke="none" stroke-width="4"/>
+<rect x="9" y="55" width="38" height="29" rx="7" fill="#10202a" stroke="#77909d" stroke-width="4"/>
+<rect x="47" y="1" width="24" height="45" rx="12" fill="#ffd598" stroke="none" stroke-width="4"/>
+<rect x="-48" y="-8" width="96" height="73" rx="16" fill="#ff765c" stroke="#10202a" stroke-width="4"/>
+<rect x="-65" y="-78" width="130" height="79" rx="18" fill="#ff765c" stroke="#10202a" stroke-width="4"/>
+<rect x="-53" y="-62" width="106" height="48" rx="10" fill="#10202a" stroke="none" stroke-width="4"/>
+<rect x="-31" y="-52" width="14" height="28" rx="7" fill="#8edcff" stroke="none" stroke-width="4"/>
+<rect x="17" y="-52" width="14" height="28" rx="7" fill="#8edcff" stroke="none" stroke-width="4"/>
+</g>
+<text x="107" y="83" font-size="30" fill="#f2ede6">Y</text>
+<text x="629" y="344" font-size="29" fill="#f2ede6">Frames</text>
+</svg>

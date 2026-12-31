@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="400" viewBox="0 0 780 400" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" stroke-linejoin="round" stroke-linecap="round"><title>Trace the owner</title>
+<rect x="0" y="0" width="780" height="400" rx="0" fill="#211b20" stroke="none" stroke-width="4"/>
+<rect x="305" y="42" width="170" height="62" rx="14" fill="#10202a" stroke="#f2ede6" stroke-width="3"/>
+<text x="390" y="84" font-size="30" fill="#f2ede6">Scene</text>
+<path d="M390 104V155H159V195M390 155H621V195M390 155V195" stroke="#77909d" stroke-width="5" fill="none" stroke-dasharray="none"/>
+<rect x="63" y="193" width="192" height="62" rx="14" fill="#10202a" stroke="#8edcff" stroke-width="3"/>
+<text x="159" y="235" font-size="30" fill="#8edcff">Mesh</text>
+<path d="M137 315l14 14 32 -34" stroke="#83edc4" stroke-width="9" fill="none" stroke-dasharray="none"/>
+<rect x="294" y="193" width="192" height="62" rx="14" fill="#10202a" stroke="#8edcff" stroke-width="3"/>
+<text x="390" y="235" font-size="30" fill="#8edcff">Sound</text>
+<path d="M368 315l14 14 32 -34" stroke="#83edc4" stroke-width="9" fill="none" stroke-dasharray="none"/>
+<rect x="525" y="193" width="192" height="62" rx="14" fill="#10202a" stroke="#ff765c" stroke-width="3"/>
+<text x="621" y="235" font-size="30" fill="#ff765c">Texture</text>
+<path d="M621 256L621 293" stroke="#ff765c" stroke-width="5" fill="none" stroke-dasharray="none"/>
+<text x="621" y="337" font-size="32" fill="#ff765c">Live</text>
+</svg>

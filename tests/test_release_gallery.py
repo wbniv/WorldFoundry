@@ -88,7 +88,7 @@ def test_gallery_art_and_languages():
         if Path(filename).stem in disabled:
             titles.remove(title)
             continue
-        if title in {'Linux', 'macOS', 'iOS · iPhone and iPad', 'Android', 'Chromecast with Google TV'}:
+        if title in {'Blender add-ons', 'Linux', 'macOS', 'iOS · iPhone and iPad', 'Android', 'Chromecast with Google TV'}:
             assert kind == 'Icon' and filename.endswith('.svg')
         if category == 'Graphics':
             assert kind == 'Engine capture', title
@@ -105,7 +105,7 @@ def test_gallery_art_and_languages():
     assert {'asset-browser.webp', 'browser_player.webp', 'per-object-scale.webp'} <= artwork
     assert {'backface-culling.webp', 'deformed-surfaces.webp', 'static-mesh-culling.webp',
             'static-mesh-batching.webp', 'calculated-shadows.webp', 'key-lighting.webp',
-            'ambient-light-from-blender.webp', 'frame-stepping.webp', 'chat.webp', 'video-capture.webp'} <= data['diagrams'].keys()
+            'ambient-light-from-blender.webp', 'frame-stepping.webp', 'chat.webp', 'live-object-changes.webp', 'video-capture.webp'} <= data['diagrams'].keys()
     for capture, (diagram, alt) in data['diagrams'].items():
         assert capture in artwork and alt and (SITE / 'media' / diagram).is_file()
         images.add(Path(diagram).stem)
