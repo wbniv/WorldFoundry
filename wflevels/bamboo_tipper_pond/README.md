@@ -8,6 +8,28 @@ The lantern shows the hour and the koi shows the minute. The bamboo tube tips on
 - **Tree** starts in Autumn with all layers visible and sway on. **Early leaves** controls the individual pairs, **Tip leaves** controls shoots at twig ends and **Leaf sprays** controls the extra fill. **Leaves** hides all three, as does Winter. **Leaf cards** switches between Square and Trimmed on the same moving tree. [Compare the layers and their geometry](../japanese_maple/README.md#isolate-the-foliage) or [compare six foliage settings by camera position on cast1](../../docs/diagnostics/2026-12-31-maple-foliage/index.html).
 - **Time** changes the lighting preview. Dusk and Night also dim the prelit maple. **Display** includes the FPS counter and mipmapping. Mipmapping filters the surface textures, including moss, stones and water. The renderer leaves the cutout foliage alone. [Compare the two views and cast1 frame rates](../../docs/diagnostics/2026-12-31-maple/index.html).
 
+## Garden controls
+
+[Compare the garden views, noon alignment and moving-camera FPS traces](../../docs/diagnostics/2026-12-31-pond-sky/index.html).
+
+| Pond setting | Default | Effect |
+|---|---|---|
+| Sky dome | On | Surrounds the camera with misty ridges. The raised bank and shrubs stay rooted as the camera moves. Off restores the flat backdrop and square lawn. |
+| Rim lantern | On | Marks twelve on the dry bank. Its panes glow at dusk and night. Off brings back the brass sun on the inner stone. |
+| Bamboo clusters | 5 | Adds whole groups on alternating banks, from 0 to 8. Zero clears the bank. |
+| Stalks per cluster | 3 | Adds 1–6 stalks per group. Changing density preserves the other stalks. |
+| Bamboo row | Off | Overrides both counts with the original 15-stalk row for comparison. The working tipper is independent. |
+
+| [Tipper approach](../../docs/diagnostics/2026-12-31-pond-sky/tipper.jpg) | [Night](../../docs/diagnostics/2026-12-31-pond-sky/night.jpg) |
+|---|---|
+| ![Hills behind the bamboo and the rim lantern](../../docs/diagnostics/2026-12-31-pond-sky/tipper.jpg) | ![Amber glass above the plain twelve stone](../../docs/diagnostics/2026-12-31-pond-sky/night.jpg) |
+
+The normal build uses device time. The diagnostic APK freezes the displayed hour and minute at 18:13 and keeps the seconds running so each pass has the same hands, tipper motion and light.
+
+The fixed planting seed is 42. [Planting](planting.py) uses the shared scatter helper for the centres and again for shoots. [Landscape](landscape.py) concentrates latitude bands and texture detail near the horizon. Each look uses one 960-triangle mesh matte. The 1024 × 1024 permanent page includes three 1024 × 256 panoramas. The standalone level with its About card grew from 7.0 to 12.7 MiB.
+
+Blender saves the daylight preview with optional actors hidden. Enabling them and updating the view layer before export refreshes their world matrices. Keeping them disabled during export can leave their translations at the origin. The export test checks the glass against the pedestal and verifies all 48 roots.
+
 ## Floating lantern
 
 Choose **Time → Time of day → Night** and toggle **Pond → Lantern light**. The lantern keeps its place on the clock. Its paper remains readable with the switch off. With the switch on, the [Lamp](../../docs/howto/lighting.md#lamps-in-a-place) travels with the hour marker and lights the ripple crests, nearby stones and water.

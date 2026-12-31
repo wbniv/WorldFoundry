@@ -1,6 +1,12 @@
 # Bamboo Tipper and Pond · A seamless sky, a lantern at twelve and bamboo groves
 
-**Design plan · 31 December 2026**
+**Implemented · 31 December 2026 · `ea7be0623` and `0014f75f2`**
+
+[Compare the finished views and cast1 frame rates](../diagnostics/2026-12-31-pond-sky/index.html)
+
+![The new bank and misty hills from the tipper](../diagnostics/2026-12-31-pond-sky/tipper.jpg)
+
+The level geometry uses 48 meridians and 11 latitude bands, with 960 triangles in the active sky. The original design study below shows the denser proposal. Three 1024 × 256 panoramas share a 1024 × 1024 permanent page with the surface textures. The comparison settings preserve the old backdrop, inset sun and bamboo row.
 
 [Turn the wireframe, scrub the camera path and try the bamboo controls](2026-12-31-pond-skydome/index.html)
 
@@ -59,6 +65,14 @@ Let recessed amber panes glow softly at dusk and night. Use a prelit surface ini
 **Integration.** Add the two counts plus independent **Sky dome** and **Rim lantern** switches to `bamboopondsettings.oas` and regenerate the settings schema. Default both art switches on. Keep the current backdrop and marked stone available for matched comparisons during development. Preview the same meshes, camera and lighting in Blender, with planting guides wire-only. Scope the work to level generation, assets, scripts and established settings. Discuss any required engine changes separately before editing.
 
 ## Verification · Capture the same views after each phase
+
+**Cast1 PASS · 1080p.** [FPS over time and both full runs](../diagnostics/2026-12-31-pond-sky/index.html) show the default at 29.03 FPS after cutting shrub overlap, up from 25.32. The 11–16 second window rose from 19.9 to 25.3 FPS. Keep 5 × 3 as the default. At 8 × 6 the average fell to 24.79 FPS. The benchmark repeats 18:13 for each lap. The regular build reads device time.
+
+**Desktop PASS.** The engine preserved the hour and minute orbits, passed a continuous minute rollover and placed the glass on the rim in the dark. The camera checks sampled 20 poses at each aspect ratio, twelve bearings and both poles. [16:9](../diagnostics/2026-12-31-pond-sky/route169.jpg) · [4:3](../diagnostics/2026-12-31-pond-sky/route43.jpg) · [Full turn](../diagnostics/2026-12-31-pond-sky/turn.jpg)
+
+| Noon | Night | Eight clusters of six |
+|---|---|---|
+| ![Noon](../diagnostics/2026-12-31-pond-sky/noon.jpg) | ![Both lamps](../diagnostics/2026-12-31-pond-sky/night.jpg) | ![Full density](../diagnostics/2026-12-31-pond-sky/dense.jpg) |
 
 The screenshots below are **existing baselines**. Pair each with a new full-resolution capture from the same pose, clock time and settings. Record the build, seed, camera phase and settings beside each pair.
 

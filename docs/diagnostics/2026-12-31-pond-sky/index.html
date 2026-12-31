@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bamboo Tipper and Pond · Garden review</title>
+<style>
+*{box-sizing:border-box}body{background:#0a1c1b;color:#eae8d3;margin:0;font:17px/1.5 system-ui}main{width:min(1120px,94%);margin:40px auto}h1,h2{font:normal clamp(32px,5vw,56px)/1.1 Georgia;margin:10px 0 18px}h2{font-size:34px;margin-top:46px}small{color:#fbba74;letter-spacing:.14em;font-weight:bold}p,figcaption{max-width:84ch;color:#bdd0c9}a{color:#acdaca}button,select{background:#183e36;border:1px solid #48655e;color:inherit;padding:7px 12px;border-radius:5px;font:inherit;cursor:pointer}button[aria-pressed=true]{background:#ffc587;color:#0c1e19}nav{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 15px}img,svg{display:block;width:100%;border-radius:5px}img{background:#153932}#view{aspect-ratio:16/9}figure{margin:0}figcaption{margin:8px 0 18px;font-size:.96em}.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse;white-space:nowrap}td,th{padding:8px;text-align:right;border-bottom:1px solid #3b5550}td:first-child,th:first-child{text-align:left}tr.hot{background:#25433a}svg{background:#112b27;margin:12px 0}label{display:inline-block;margin-right:14px}#compare{color:#feb977}.scroll{overflow-x:auto}@media(max-width:660px){.strip{grid-template-columns:1fr}body{font-size:15px}button{padding:6px 8px}}
+</style>
+<main>
+<small>WORLD FOUNDRY &nbsp; / &nbsp; GARDEN CLOCK</small>
+<h1>Bamboo Tipper and Pond</h1>
+<p>Follow the floating paper lantern for hours and the koi for minutes. The stone lantern marks twelve. Choose a view to compare the planting, sky and light.</p>
+<nav id="choices" aria-label="Desktop captures"></nav>
+<figure><a id="zoom" href="day.jpg"><img id="view" src="day.jpg" alt="Garden in daylight"></a><figcaption id="caption"></figcaption></figure>
+<p>These are desktop engine captures. Open the picture for full resolution. The frame counters reflect the desktop test environment. The measurements below come from cast1.</p>
+<h2>Frames per second on cast1</h2>
+<label><span style="color:#8debcf">Default garden</span> against <select id="compare"></select></label>
+<svg id="plot" viewBox="0 0 1040 270" role="img" aria-label="Frames per second by second on the moving camera path"></svg>
+<p>Each point averages two passes at the same second. The shaded band marks the default garden’s slowest five seconds. A full lap takes 60 seconds. The first and last two seconds of each mode are excluded from the comparison.</p>
+<div class="scroll"><table><thead><tr><th>Scene</th><th>FPS</th><th>11–16 s</th><th>Low · 5 s</th><th>Window</th><th>Spikes</th><th>Peak scanlines</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p>Flat uses the backdrop and square lawn. Sky includes the raised bank and shrubs. Brass marks a stone in the pond. Stone puts the lantern on the rim. Default uses the sky, stone lantern and five groups of three. No shrubs retains the dome, raised bank and 15 bamboo stalks. Dense fills all 48 slots. First pass shows the previous build with three overlapping layers of shrubs. Row trial comes from that same build with bamboo in a single row.</p>
+<p>Each spike spans at least 2.5 refresh intervals. Peak costs are normalized scanline equivalents at 59.94 Hz and 1,125 scanlines per refresh. They describe presentation intervals, without a physical scanout measurement.</p>
+<h2>Complete runs</h2>
+<select id="build" aria-label="Garden version"><option>Staggered shrubs</option><option>First pass</option></select>
+<svg id="whole" viewBox="0 0 1040 270" role="img" aria-label="Frame counts for every second including changes of scene"></svg>
+<div id="summary"></div>
+<p>Chromecast HD · 1080p · Slow camera · mature autumn maple at 120 seconds · seed 42 · sway, mipmapping, ripples and lamp enabled. Each minute replays 18:13 with the same breeze phase. Each 368-second run starts wherever the wall clock falls in the six-minute cycle. Full runs include every switch.</p>
+<h2>Device time on the regular build</h2>
+<figure><a href="cast1.jpg"><img src="cast1.jpg" alt="Night view from cast1, looking past the tipper towards the fixed lantern"></a><figcaption>Chromecast HD · 19:24:26 Bangkok time. The koi is near minute 24. The floating hour lantern is outside the close-up. The regular clock uses local time. Only the benchmark repeats 18:13.</figcaption></figure>
+<h2>Noon on the water</h2>
+<div class="strip">
+<figure><a href="fill.jpg"><img src="fill.jpg" alt="Before noon"></a><figcaption>11:59:59 · Filling</figcaption></figure>
+<figure><a href="noon.jpg"><img src="noon.jpg" alt="Noon alignment"></a><figcaption>12:00:01 · Tipping</figcaption></figure>
+<figure><a href="reset.jpg"><img src="reset.jpg" alt="After noon"></a><figcaption>12:00:03 · Reset</figcaption></figure>
+</div>
+<h2>Beyond the bank</h2>
+<p>Each camera study samples the 60-second path at three-second intervals with the clock hands held still. The last sheet checks the sky in 30° increments from above the garden, then looks up and down. The overhead view deliberately exposes the footprint of the level outside the playback path.</p>
+<div class="strip">
+<figure><a href="route169.jpg"><img src="route169.jpg" alt="Widescreen camera pass"></a><figcaption>16:9 · 1280 × 720</figcaption></figure>
+<figure><a href="route43.jpg"><img src="route43.jpg" alt="Four by three camera pass"></a><figcaption>4:3 · 960 × 720</figcaption></figure>
+<figure><a href="turn.jpg"><img src="turn.jpg" alt="A full turn of the sky and both poles"></a><figcaption>360° · Night sky and poles</figcaption></figure>
+</div>
+<p><a href="../../plans/2026-12-31-pond-skydome/index.html">Explore the design wireframes</a> · <a href="presents.json.gz">Presentation intervals</a> · <a href="first.json.gz">First pass intervals</a></p>
+</main>
+<script src="rates.js"></script>
+<script>
+const get=id=>document.getElementById(id);
+for(const [key,label,detail] of [
+ ['old','Original','Flat backdrop, brass marker and original row of 15 stalks.'],
+ ['day','Day','Five groups of three. The central gap frames the rim lantern.'],
+ ['dusk','Dusk','The inset panes light up. The floating lantern casts a warm pool at reduced power.'],
+ ['night','Night','The lamp reaches full power. The rim marker stays fixed.'],
+ ['bare','Clear bank','Zero clusters. The working tipper stays in place.'],
+ ['11','1 × 1','One stalk on the left bank.'],
+ ['35','3 × 5','The same 15 stalk count as Day, concentrated in three groups.'],
+ ['dense','8 × 6','All 48 stalks. The central sightline remains open.'],
+ ['wide','Still','Camera drift off at 10:08:30.'],
+ ['tipper','Tipper','Slow camera at 10:08:30, looking towards the foothills.']
+]){
+ const b=document.createElement('button'); b.textContent=label;get('choices').append(b);
+ b.onclick=()=>{
+   get('zoom').href=get('view').src=key+'.jpg';get('view').alt=get('caption').textContent=detail;
+   for(const item of get('choices').children)item.setAttribute('aria-pressed',String(item===b))
+ };if(key==='day')b.click()
+}
+const fmt=x=>x.toFixed(2),m=rates.modes,base=m.Default;
+m['First pass']=rates.first.modes.Default;
+m['Row trial']=rates.first.modes['Original row'];
+function chart(id,tracks,offset,band){
+ const w=tracks[0].length,x=i=>56+960*i/w,y=v=>220-v*3.2;
+ let s='<g font-family="system-ui" font-size="16" fill="#b4d2c7">';
+ if(band!=null)s+='<rect x="'+x(band-offset)+'" y="20" width="'+(4800/w)+'" height="200" fill="#265549"/>';
+ for(let v=0;v<=60;v+=15)s+='<path stroke="#36574c" d="M56 '+y(v)+'h960"/><text x="18" y="'+(y(v)+5)+'">'+v+'</text>';
+ for(let i=0;i<w;i+=w>100?30:5)s+='<text x="'+x(i)+'" y="250" text-anchor="middle">'+(i+offset)+'s</text>';
+ tracks.forEach((arr,j)=>s+='<polyline fill="none" stroke="'+(j?'#ffc07f':'#8debcf')+'" stroke-width="2.5" points="'+arr.map((v,i)=>x(i+.5)+','+y(v)).join(' ')+'"/>');
+ get(id).innerHTML=s+'</g>'
+}
+for(const [name,r] of Object.entries(m)){
+ if(r!==base)get('compare').add(new Option(name,name));
+ const row=get('rows').insertRow();if(r===base)row.className='hot';
+ for(const val of [name,fmt(r.fps),fmt(r.counts.slice(9,14).reduce((a,b)=>a+b)/5),fmt(r.low),r.at+'–'+(r.at+5)+' s',r.long,r.worst])row.insertCell().textContent=val
+}
+get('compare').onchange=()=>chart('plot',[base.counts,m[get('compare').value].counts],2,base.at);
+get('compare').onchange();
+get('build').onchange=()=>{
+const full=get('build').selectedIndex?rates.first.full:rates.full;
+chart('whole',full.map(v=>v.counts),0);get('summary').textContent='';
+full.forEach((r,i)=>{
+ const p=document.createElement('p');p.style.color=i?'#ffc07f':'#8debcf';
+ p.textContent='Run '+(i+1)+' · '+fmt(r.fps)+' FPS · '+r.low+' FPS at '+r.at+'–'+(r.at+5)+' s · '+r.long+' spikes · peak '+r.worst+' scanlines at '+r.peak+' s';get('summary').append(p)
+});
+};
+get('build').onchange();
+</script></html>
