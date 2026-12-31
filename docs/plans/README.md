@@ -645,3 +645,4 @@ rows on commit.*
 | [Compile the level tools once and share them](2026-12-31-shared-level-tools.md) | Keep one compiled copy of each level tool version per machine, so a new checkout no longer compiles its own. | — | Tooling |
 | [Turn Signal Cathedral's walls into rising and falling meters](2026-12-31-signal-cathedral-clearer-spectrum.md) | Make each bay between columns one pitch range that fills and falls like Homeboard's stereo spectrum analyser. | — | Feature |
 | [Crab Tanks · Eight water meters for Max](2026-12-31-crab-tanks.md) | Turn Sound Check’s eight bands into tall illuminated water tanks, each with a different Crab Choir resident. | — | Feature |
+| [Declare settings actions in OAS](2026-12-31-declarative-settings-actions.md) | After RP01 cleanup, declare selector and actor buttons in OAS and bind them to native handlers or scripts. | — | Feature |
