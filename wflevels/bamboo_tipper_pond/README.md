@@ -6,7 +6,7 @@ The lantern shows the hour and the koi shows the minute. The bamboo tube tips on
 
 - **Growth** starts at 120 seconds with seed 42. Set Initial age to zero to grow from a sapling. Growth speed changes the tree and breeze together. It leaves the time on the clock alone. Seed changes orientation and wind phase, and restarts at the selected age.
 - **Tree** switches the wood, leaves, extra sprays and sway independently. Leaf colour starts in Autumn. Winter hides the leaves and sprays.
-- **Time** changes the lighting preview. Dusk and Night also dim the prelit maple. **Display** includes the FPS counter.
+- **Time** changes the lighting preview. Dusk and Night also dim the prelit maple. **Display** includes the FPS counter and mipmapping. Mipmapping filters the surface textures, including moss, stones and water. The renderer leaves the cutout foliage alone. [Compare the two views and cast1 frame rates](../../docs/diagnostics/2026-12-31-maple/index.html).
 
 ## Build and check
 

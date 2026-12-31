@@ -10,6 +10,8 @@ Walk with the directional controls. B returns to spawn. Hold Space to open the d
 
 **View → Tree detail** switches between Garden (default) and Full at the current age and camera position. Garden is the same tree used by [Bamboo Tipper and Pond](../bamboo_tipper_pond/). It keeps the sweeping trunk, eight roots, main forks and early leaf pairs. At the ends of the branches it uses tapered faces and textured shoots. Full shows the individual leaf blades, stalks and cylindrical twigs. Switch off Leaf sprays to remove the extra fill between shoots. The inactive set stays hidden and receives no morph calls.
 
+**Display → Mipmapping** filters the grid at a distance. The leaf cutouts keep their original texture. [Compare the two views and cast1 frame rates](../../docs/diagnostics/2026-12-31-maple/index.html).
+
 ## Rebuild and inspect
 
 Run from the repository root with the standard level tools. Use a runtime built after the MapleSettings registration.

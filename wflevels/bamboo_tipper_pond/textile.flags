@@ -2,3 +2,4 @@ PAGEX=256
 PAGEY=256
 PERMPAGEX=512
 PERMPAGEY=256
+MIPMAP_TEXTURES=bamboo-texture.tga,dialstone-texture.tga,koi_skin-texture.tga,moss-texture.tga,scene-texture.tga,stone-texture.tga,water-texture.tga

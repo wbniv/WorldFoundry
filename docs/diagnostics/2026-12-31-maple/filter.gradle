@@ -1,0 +1,17 @@
+beforeProject { p ->
+    if (p.path == ':app') {
+        p.pluginManager.withPlugin('com.android.application') {
+            p.androidComponents.finalizeDsl { ext ->
+                ['pondfilter','maplefilter'].each { name ->
+                    ext.productFlavors.create(name) { f ->
+                        f.dimension = 'game'
+                        f.applicationIdSuffix = '.'+name
+                        f.manifestPlaceholders['gameOrientation'] = 'landscape'
+                    }
+                    ext.sourceSets.getByName(name).assets.srcDir('/src/build-docker/maple-filter/'+name+'/assets')
+                    ext.sourceSets.getByName(name).res.srcDir('/src/build-docker/maple-filter/'+name+'/res')
+                }
+            }
+        }
+    }
+}

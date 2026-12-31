@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cast1 · Japanese maple performance</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#183c36;background:#f6efde;font:16px/1.45 Lato,Arial,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#173c36;color:#fffbef}
+main,.head{margin:auto;width:min(1240px,94%)}
+.head,.bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.head{padding:20px 0}
+h1,h2,p,figure{margin:0}
+h1{font-size:clamp(23px,3vw,34px);font-weight:900}
+h2{font-size:21px;line-height:1.2}
+header span,.label{font-size:13px;letter-spacing:.09em;text-transform:uppercase;font-weight:900}
+header span{color:#d2e79e}
+main{padding:22px 0}
+.tabs{display:flex;gap:4px}
+button{cursor:pointer;font:inherit;font-weight:900;border:0;padding:9px 16px;background:#e4e6d2;color:inherit}
+button[aria-pressed=true]{color:white;background:#173c36}
+button:hover{box-shadow:0 0 0 2px #a74530}
+section{background:#fffdf6;padding:22px;margin-bottom:18px}
+.cols{display:grid;grid-template-columns:1.09fr 1fr;gap:26px;margin-top:16px}
+figure{min-width:0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:7px 4px;text-align:right;border-bottom:1px solid #e1dfcc}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+th{color:#4c6258;font-size:13px;font-weight:700}
+td{font-weight:900}td:first-child{white-space:nowrap}
+p{margin-top:10px}small,figcaption,.note{display:block;font-size:14px;color:#4c6258}
+figcaption{margin-top:7px}
+.label{color:#a33926;margin-bottom:5px}
+.grid{position:relative;aspect-ratio:16/9;background:#173c36;overflow:hidden}
+.grid img{width:100%;display:block;position:absolute;inset:0}
+#right{clip-path:inset(0 0 0 50%)}
+#rule{position:absolute;left:50%;top:0;bottom:0;width:2px;box-shadow:0 0 3px black;background:#fffdf6;pointer-events:none}
+span.chip{display:inline-block;width:13px;height:13px;margin-right:7px;vertical-align:-1px}
+input{width:100%;accent-color:#a33926;cursor:pointer;margin:7px 0}
+.compare{display:flex;gap:12px;align-items:center;font-weight:900}
+.compare span{white-space:nowrap}
+svg{display:block;width:100%;overflow:visible;font-family:inherit}
+#cursor{font-weight:700;font-size:15px;min-height:22px}
+.legend{display:flex;gap:20px;flex-wrap:wrap;font-weight:700}
+.full{padding:4px 0 8px}
+#speed{margin-top:8px}
+a{color:inherit}
+@media(max-width:930px){.cols{grid-template-columns:1fr}.bar{align-items:flex-start}section{padding:16px}button{padding:9px 11px}}
+@media(max-width:460px){th,td{font-size:12px}.legend{font-size:13px;gap:10px}header span{font-size:11px}.head{gap:2px}section{padding:12px}}
+</style>
+<header><div class="head"><h1>Japanese maple on cast1</h1><span>Chromecast HD &nbsp; / &nbsp; 31 December 2026</span></div></header>
+<main>
+<section>
+<div class="bar"><div><div class="label">Moving camera</div><h2>Presented frames per second</h2></div>
+<div class="tabs" role="group" aria-label="Scene"><button id="pond">Bamboo Tipper and Pond</button><button id="tree">Growth tour</button></div></div>
+<div class="cols">
+<figure><div class="legend" id="ordinaryKey"></div><svg id="ordinary" role="img" aria-label="Presented FPS over the complete sample"></svg>
+<figcaption>Seconds since sampling started. Each point covers five seconds. The two scenes follow different camera paths.</figcaption></figure>
+<div><table><thead><tr><th>Scene</th><th>Mean FPS</th><th>Low 5 s</th><th>Worst frame¹</th></tr></thead><tbody id="normal"></tbody></table>
+<p id="route"></p><p class="note">¹ Normalized scanlines at 59.94 Hz and 1,125 scanlines per refresh. These are equivalents derived from presentation intervals. Physical scanout was not measured.</p></div>
+</div>
+</section>
+<section>
+<div class="label">Live setting · same build</div>
+<h2 id="topic">Mipmapping on and off</h2>
+<div class="cols">
+<figure>
+<div class="grid"><img id="left" alt="Mipmapping off"><img id="right" alt="Mipmapping on"><div id="rule"></div></div>
+<div class="compare"><span>Off</span><input id="wipe" aria-label="Move the image divider" type="range" min="0" max="100" value="50"><span>On</span></div>
+<figcaption id="caption"></figcaption>
+</figure>
+<div>
+<table><thead><tr><th>Filtering</th><th>Mean FPS</th><th>Low 5 s</th><th>Worst frame¹</th></tr></thead><tbody id="matched"></tbody></table>
+<div id="speed"><svg id="filter" role="img" aria-label="Five-second moving averages by camera position for mipmapping off and on"></svg></div>
+<div id="cursor"></div>
+<input type="range" aria-label="Start of five-second camera window" id="seek" min="2" step="1">
+<p id="detail" class="note"></p>
+</div></div>
+</section>
+<p class="note">The top chart uses normal play. The lower chart uses separate test copies with mipmaps. The renderer skips the maple’s cutout leaves. The counter in each desktop still is local to that capture. All chart data comes from cast1.</p>
+</main>
+<script src="measurements.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const rust='#ad3925', green='#17624f', gold='#b6701b';
+const chip=c=>'<span class="chip" style="background:'+c+'"></span>';
+function row(label,color,r){
+    return '<tr><td>'+chip(color)+label+'</td><td>'+r.fps.toFixed(2)+'</td><td>'+r.low.toFixed(1)+'</td><td>'+r.worst.toLocaleString('en-US')+'</td></tr>';
+}
+function five(counts,t){return counts.slice(t,t+5).reduce((a,b)=>a+b,0)/5;}
+function chart(id,series,length,matching){
+    const el=$(id), left=36, width=515, y0=172;
+    const x=t=>left+width*t/length, y=v=>y0-v*3.65;
+    let body='';
+    for(let v=0;v<=40;v+=10)body+='<path d="M36 '+y(v)+'h515" stroke="#d9dacb"/><text x="28" y="'+(y(v)+5)+'" text-anchor="end">'+v+'</text>';
+    for(let t=0;t<=length;t+=length===60?10:20)body+='<text x="'+x(t)+'" y="194" text-anchor="middle">'+t+'</text>';
+    for(const [r,c,dashed] of series){
+        let path='';
+        for(let i=0;i<=r.counts.length-5;i+=matching?1:5){
+            const v=five(r.counts,i);
+            path+=(i?'L':'M')+x(i+(matching?4.5:2.5))+' '+y(v)+' ';
+        }
+        body+='<path d="'+path+'" fill="none" stroke="'+c+'" stroke-width="3" '+(dashed?'stroke-dasharray="6 6"':'')+'/>';
+    }
+    el.setAttribute('viewBox','0 0 570 204');
+    el.innerHTML='<g font-size="14" fill="#48645b">'+body+'</g>';
+    if(matching){
+        el.insertAdjacentHTML('beforeend','<path id="marker" stroke="#152e2a" stroke-width="1.3"/>');
+        $('seek').max=length-7;
+        $('seek').value=series[0][0].at;
+        $('seek').oninput=()=>{
+            const t=Number($('seek').value);
+            $('marker').setAttribute('d','M'+x(t+2.5)+' 18V172');
+            const [on,off]=series.map(([r])=>five(r.counts,t-2).toFixed(1));
+            $('cursor').textContent=t+'–'+(t+5)+' s     ·     Off '+off+' FPS     ·     On '+on+' FPS';
+        };
+        $('seek').oninput();
+    }
+}
+function loadScene(pond){
+    $('pond').setAttribute('aria-pressed',String(pond));
+    $('tree').setAttribute('aria-pressed',String(!pond));
+    const rows=pond?[['Pond + maple',green,runs.pond]]:[['Original',gold,runs.base],['Garden',green,runs.garden]];
+    $('normal').innerHTML=rows.map(r=>row(...r)).join('');
+    $('ordinaryKey').innerHTML=rows.map(([label,color])=>'<span>'+chip(color)+label+'</span>').join('');
+    chart('ordinary',rows.map(([,c,r])=>[r,c]),rows[0][2].seconds,false);
+    $('route').textContent=pond?'The clock starts with a mature autumn maple. The camera visits the pond and tipper once a minute. The 135-second sample includes two full circuits.':'The Garden mesh keeps the same forks and growth poses with 7,001 vertices. The original uses 55,370. Both tours ran at 1× for a 145-second sample.';
+    const r=runs[pond?'pond-filter':'grid-filter'], name=pond?'bamboo_tipper_pond':'japanese_maple';
+    $('matched').innerHTML=row('Off',rust,r.off)+row('On',green,r.on);
+    $('left').src=name+'-0.png';
+    $('right').src=name+'-1.png';
+    $('caption').textContent=pond?'Desktop detail at 10:08:10. Drag to compare the moss, stones and water.':'Desktop detail at age 55 s. Drag to compare the distant grid through the canopy.';
+    $('detail').textContent=(pond?'Two one-minute laps per state, averaged by camera position. Seven opaque textures carry mipmaps.':'One two-minute tour per state. Only the grid carries mipmaps.')+' The first and last two seconds of each lap are excluded. Drag the time slider to compare the same five seconds.';
+    chart('filter',[[r.on,green,false],[r.off,rust,true]],pond?60:120,true);
+}
+$('wipe').oninput=()=>{
+    const edge=$('wipe').value+'%';
+    $('right').style.clipPath='inset(0 0 0 '+edge+')';
+    $('rule').style.left=edge;
+};
+$('pond').onclick=()=>loadScene(true);
+$('tree').onclick=()=>loadScene(false);
+loadScene(true);
+</script>
+</html>
