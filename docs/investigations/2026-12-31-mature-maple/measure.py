@@ -17,11 +17,11 @@ SCANLINES = 1125
 ARCHIVE = HERE/'samples.json.gz'
 
 
-def extract(folder):
+def extract(folder, package='org.worldfoundry.wf_game.pondwood'):
     s = json.loads((folder/'summary.json').read_text())
     times = json.loads((folder/'presents-ns.json').read_text())
     assert s['duration_seconds'] == SECONDS
-    assert 'org.worldfoundry.wf_game.pondwood/' in s['layer']
+    assert package+'/' in s['layer']
     assert not s['sampling_holes'] and not s['empty_sample_indices']
     assert not s['latency_statistics_may_include_unobserved_bridges']
     assert abs(s['refresh_ms']-1000/HZ) < .01
@@ -74,8 +74,9 @@ def series(groups, start):
                 **stats([v for g in groups for v in g]))
 
 
-def reduce(samples, shift=0, trim=2):
-    full, laps = [], {name: [] for name in NAMES}
+def reduce(samples, shift=0, trim=2, names=NAMES):
+    assert len(set(names)) == len(names) == len(NAMES)
+    full, laps = [], {name: [] for name in names}
     for sample in samples:
         whole, minutes = bins(sample,shift)
         out = series(whole, 0)
@@ -85,7 +86,7 @@ def reduce(samples, shift=0, trim=2):
                    peak=round(sum(all_deltas[:all_deltas.index(max(all_deltas))+1])/1e9, 2),
                    span=round(sum(all_deltas)/1e9, 3), phase=round(sample['phase'], 3))
         full.append(out)
-        for name, minute in zip(NAMES, minutes, strict=True):
+        for name, minute in zip(names, minutes, strict=True):
             laps[name].append(minute[trim:60-trim])
     modes = {}
     for name, passes in laps.items():

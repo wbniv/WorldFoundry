@@ -12,7 +12,11 @@ from mrph_chunk import decode, find_chunk
 
 
 def mesh(name):
-    data = (OUT/LEVEL/('garden'+name+'.iff')).read_bytes()
+    return wind_mesh(OUT/LEVEL/('garden'+name+'.iff'))
+
+
+def wind_mesh(path):
+    data = path.read_bytes()
     targets, positions, shades, n = decode(find_chunk(data))
     assert targets == ['age0', 'age10', 'age30', 'age60', 'age90', 'wind']
     assert not any(any(s) for table in shades for s in table)

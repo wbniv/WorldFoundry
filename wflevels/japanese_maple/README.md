@@ -23,6 +23,8 @@ On **Garden**, change these live **Tree** controls without restarting the growth
 
 Try turning **Tip leaves** and **Leaf sprays** off together to inspect the early pairs. Turn one back on to see its contribution to the crown. Switching to Full uses its own blades and twigs. Only Leaves and Leaf sprays change its foliage visibility.
 
+[Compare six views of the crown](../../docs/diagnostics/2026-12-31-maple-foliage/index.html) or [read the cast1 measurements](../../docs/investigations/2026-12-31-maple-foliage.md). The performance runs use the moving pond camera.
+
 The Trimmed option uses a trapezoid with the same attachment, texture scale and vertex count. It removes 18.62% of the card area before wind and perspective. The alternative meshes add about 512 KiB to each level. Only the visible set receives pose updates. The saved Blender scene previews Square. Hide GardenTips and GardenSprays and reveal TrimTips and TrimSprays to preview the other shape. The material flips the texture vertically for Blender so that both views read it from the same edge.
 
 **Display → Mipmapping** filters the grid at a distance. The leaf cutouts keep their original texture. [Compare the two views and cast1 frame rates](../../docs/diagnostics/2026-12-31-maple/index.html).

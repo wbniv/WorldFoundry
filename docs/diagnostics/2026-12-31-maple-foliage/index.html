@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Japanese maple foliage · Cast1</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eee8d8;color:#183e36;font:17px/1.45 Lato,Arial,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#183e36;color:#fff8e6;padding:22px 0}
+header div,main{width:min(1150px,96%);margin:auto}
+header div,.bar,.controls{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:12px}
+h1,h2,p{margin:0}h1{font-size:clamp(23px,4vw,34px)}h2{font-size:25px}
+small{font-weight:bold;letter-spacing:.08em;text-transform:uppercase}
+main{padding:16px 0 30px}section{background:#fffdf7;padding:24px;margin-bottom:16px}
+p{margin-top:10px}a{color:inherit}svg,img{display:block;width:100%;height:auto}
+.controls{justify-content:flex-start;margin:12px 0;align-items:center}
+select,input,button{font:inherit;color:inherit;cursor:pointer;accent-color:#b24620}
+select,button{background:#e9eadc;padding:6px;border:0;font-weight:bold}
+input{max-width:44vw;vertical-align:middle}label{font-weight:bold}
+#readout{background:#183e36;padding:12px 18px;color:white;display:flex;gap:1em;justify-content:space-between;flex-wrap:wrap}
+#readout b{color:#ffcd80}
+#trace{cursor:crosshair;touch-action:pan-y}
+.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;margin:10px 0}
+td,th{text-align:right;padding:8px 6px;border-bottom:1px solid #d6d5c7}
+th{font-size:.91em}td:first-child,th:first-child{text-align:left}
+td:nth-child(2){width:30%;min-width:205px}
+td:nth-child(5){font-weight:bold;color:#00634e}
+th:nth-child(2){text-align:center}
+#summary p,#full p{font-size:16px}
+#full svg{margin-top:8px}
+img{margin-top:16px}
+@media(max-width:700px){section{padding:13px}body{font-size:15px}h2{font-size:21px}#readout{gap:6px}td,th{padding:5px 4px}}
+</style>
+<header><div><h1>Japanese maple foliage</h1><small>Cast1 · Bamboo Tipper and Pond</small></div></header>
+<main>
+<section>
+<h2>FPS along the moving camera path</h2>
+<div class="controls">
+<label>Compare Square with <select id="state"></select></label>
+<label>Pass <select id="run"><option value="-1">Both runs</option><option value="0">Run 1</option><option value="1">Run 2</option></select></label>
+<label>Window <input id="start" type="range" min="2" max="53" value="10" aria-label="Five-second window start"></label>
+</div>
+<div class="controls">
+<button id="slow">Slowest Square window</button>
+<button id="low">Slowest selected window</button>
+<button id="tipper">Tipper pass</button>
+<button id="return">Tree returns</button>
+</div>
+<svg id="trace" viewBox="0 0 1060 275" role="img" aria-label="FPS for the selected setting and default at matched camera seconds"></svg>
+<div id="readout" aria-live="polite"></div>
+<p>The solid green curve shows the default. The dashed orange curve shows the selected setting. Drag the gold window to compare the same five seconds. Each point counts one second of presented frames.</p>
+<p>Dots above the curves mark long frames. Hover for the pass and camera second. The grey band marks the estimated interval with the whole maple outside the view, including both wind extremes.</p>
+</section>
+<section id="summary">
+<div class="bar"><h2>Which leaves cost the most?</h2><small>Cast1 · Autumn · Sway and mipmapping on</small></div>
+<div class="scroll"><table>
+<thead><tr><th>Foliage</th><th>Camera time · 2–58 s</th><th>Run 1 FPS</th><th>Run 2 FPS</th><th>Mean FPS</th><th>Low 5 s</th><th>Long frames</th><th>Worst<br>scanlines</th></tr></thead>
+<tbody></tbody></table></div>
+<p>The curves span 0–60 FPS with a guide at 30 FPS. The low is the slowest five seconds after averaging both runs at matching camera positions. Each setting covers 112 seconds across two passes.</p>
+<p>A long frame spans three or more refreshes after rounding. Scanlines are normalized equivalents at 59.94 Hz and 1,125 scanlines per refresh. Physical scanout was not measured.</p>
+</section>
+<section>
+<h2>The same crown at 10:08:11</h2>
+<p>Desktop views show the visual change at age 120 and seed 42. The measurements above come from cast1. The two upper left views keep all three layers. The other four use Square cards wherever textured shoots remain.</p>
+<img src="crowns.png" alt="Six pond views show the effects of trimming the shoot texture, hiding early leaves and removing one or both sets of shoots.">
+</section>
+<section id="full">
+<h2>Both complete runs</h2>
+<p>Each trace includes all 368 seconds, including switches. Red marks show long frames. The dotted guide is 30 FPS. The starting position within the six-minute cycle depends on the device clock.</p>
+</section>
+<a href="../../investigations/2026-12-31-maple-foliage.html">Read the investigation</a>
+</main>
+<script src="measurements.js"></script>
+<script>
+const names = {square:'Square', trimmed:'Trimmed', 'no-early':'Early leaves off',
+    'no-tips':'Tip leaves off', 'no-sprays':'Leaf sprays off', 'no-cards':'Both card sets off'};
+const el = id => document.getElementById(id);
+const states = Object.keys(names);
+const green = '#006a55', orange = '#ba4518';
+const label = (x,y,text,anchor='middle') =>
+    '<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" font-size="18" fill="#29473f">'+text+'</text>';
+function curve(values,x,y,ink,width,dash='none'){
+    const d = values.map((v,i)=>(i?'L':'M')+x(i).toFixed(2)+' '+y(v).toFixed(2)).join('');
+    return '<path d="'+d+'" stroke="'+ink+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'" fill="none"/>';
+}
+function guide(y, end, start=0){
+    return '<line x1="'+start+'" x2="'+end+'" y1="'+y+'" y2="'+y+'" stroke="#8f9785" stroke-dasharray="5 5"/>';
+}
+function selected(key){
+    const run = Number(el('run').value), m = laps.modes[key];
+    return run < 0 ? m : m.runs[run];
+}
+function plot(){
+    const start = Number(el('start').value), key = el('state').value, run = Number(el('run').value);
+    const a = selected('square').counts, b = selected(key).counts;
+    const x = t=>48+(t-2)*17.7, mid = i=>x(i+2.5), y = fps=>242-3.8*fps;
+    let chart = '<rect x="'+x(21.883)+'" y="14" width="'+(x(27.85)-x(21.883))+'" height="228" fill="#d9dedc"/>';
+    chart += '<rect x="'+x(start)+'" y="14" width="88.5" height="228" fill="#f5c05c" opacity=".5"/>';
+    laps.full.forEach((r,i)=>{
+        if(run >= 0 && run !== i) return;
+        for(const s of r.spikes){
+            if(!s.matched || (s.mode !== 'square' && s.mode !== key)) continue;
+            const base = s.mode === 'square';
+            chart += '<circle cx="'+x(s.second)+'" cy="'+(base?6:16)+'" r="4" fill="'+(base?green:orange)+
+                '"><title>Run '+(i+1)+' · '+names[s.mode]+' · '+s.second+' s · '+s.scanlines+' scanlines</title></circle>';
+        }
+    });
+    for(let f=0; f<=60; f+=15) chart += guide(y(f),x(58),48)+label(36,y(f)+6,f,'end');
+    for(const t of [2,10,20,30,40,50,58]) chart += label(x(t),265,t+' s');
+    el('trace').innerHTML = chart+curve(a,mid,y,green,4)+curve(b,mid,y,orange,3,'8 5');
+    const avg = v=>v.slice(start-2,start+3).reduce((s,n)=>s+n,0)/5;
+    const gain = avg(b)-avg(a);
+    el('readout').innerHTML = '<b>'+start+'–'+(start+5)+' s</b><span>Square · '+avg(a).toFixed(1)+
+        ' FPS</span><span>'+names[key]+' · '+avg(b).toFixed(1)+' FPS</span><b>'+
+        (gain>0?'+':'')+gain.toFixed(1)+' FPS</b>';
+}
+for(const key of states){
+    const m = laps.modes[key];
+    el('state').add(new Option(names[key],key));
+    const line = '<svg viewBox="0 0 280 46">'+guide(23,280)+curve(m.counts,i=>2.5+5*i,v=>45-v*44/60,green,2.5)+'</svg>';
+    const row = [names[key],line,...m.runs.map(r=>r.fps.toFixed(2)),m.fps.toFixed(2),m.low.toFixed(1),m.long,m.worst.toLocaleString('en-US')];
+    document.querySelector('#summary tbody').insertRow().innerHTML = row.map(v=>'<td>'+v+'</td>').join('');
+}
+laps.full.forEach((r,i)=>{
+    let html = '<p><b>Run '+(i+1)+' · '+r.fps.toFixed(2)+' FPS</b> · Low '+r.low+
+      ' FPS at '+r.at+'–'+(r.at+5)+' s · '+r.long+' long frames · Worst '+r.worst.toLocaleString('en-US')+' scanlines</p>';
+    const x = t=>42+t*2.69, y = f=>107-1.55*f;
+    html += '<svg viewBox="0 0 1060 136" role="img" aria-label="Full run '+(i+1)+'">'+guide(y(30),x(368),42);
+    for(const t of [0,60,120,180,240,300,368]) html += label(x(t),130,t+' s');
+    for(const f of [0,30,60]) html += label(34,y(f)+5,f,'end');
+    html += curve(r.counts,j=>x(j+.5),y,green,2);
+    for(const s of r.spikes) html += '<circle cx="'+x(s.elapsed)+'" cy="6" r="3" fill="#b83b1b"><title>'+
+        s.elapsed+' s · '+names[s.mode]+' · '+s.scanlines+' scanlines</title></circle>';
+    el('full').insertAdjacentHTML('beforeend',html+'</svg>');
+});
+el('state').value = 'trimmed';
+for(const id of ['state','run','start']) el(id).addEventListener('input',plot);
+for(const id of ['slow','low','tipper','return']) el(id).addEventListener('click',()=>{
+    el('start').value = {slow:selected('square').at, low:selected(el('state').value).at, tipper:22, return:27}[id];
+    plot();
+});
+function move(event){
+    const bounds = el('trace').getBoundingClientRect();
+    const centre = 2+((event.clientX-bounds.left)/bounds.width*1060-48)/17.7;
+    el('start').value = Math.round(centre-2.5);
+    plot();
+}
+el('trace').addEventListener('pointerdown',move);
+el('trace').addEventListener('pointermove',event=>{if(event.buttons) move(event)});
+plot();
+</script>
+</html>
