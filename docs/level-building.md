@@ -305,11 +305,39 @@ The source list is `CMakeLists.txt`'s, the same one every other target builds fr
 old `engine/build_game.sh` directory sweep was retired on 2026‑11‑14
 ([plan](plans/2026-11-14-single-desktop-build.md)).
 
-For per-level builds (Q✱bert / mm_practice / etc.) use the four-stage Rust pipeline:
+### Incremental level and bundle builds
+
+Register each standalone producer in [build-levels.json](../wflevels/build-levels.json).
+The build checks this list against the producer map, top-level tracked standalone files
+and every bundle manifest. A new level needs a unique producer. Declare prerequisite
+levels in `requires` and any additional repository-relative file dependencies in
+`inputs`. Shared build inputs apply to all ordinary producers. The Aquarium and Clocks
+drivers track their own dependencies for each member of their menu manifests.
 
 ```bash
-bash wftools/wf_blender/build_level_binary.sh <level-name>
+task levels-build -- --list --only style_flat_anime
+task levels-build -- --only walden_pond
+task levels-build -- --bundle main-cd --output build-docker/preview/cd.iff
 ```
+
+Use `--only` to select one level or a comma-separated list. For example, the anime
+flat study needs its geometry study and the anime reef. It skips the realistic variants.
+The full build uses the roster drivers together so each roster can share setup work.
+The `optional` section names app, study and benchmark recipes selected on demand.
+
+Use `--bundle` with the manifest stem and an output path to update the required
+levels and pack the complete game in manifest order. Direct launch and world
+selection for SMB share `smb-menu.manifest`. Use `smb` for direct launch.
+The packer checks the shell, font, levels and manifest. The build cache checks
+the output too, so deleting or damaging the bundle triggers a repair.
+For a bundle made from existing standalone files, `task bundles-build` skips
+the source builds.
+
+[Supplied binaries](../wflevels/tracked-levels.txt) have no reproducible source
+build in a clean checkout. They are explicit bundle inputs. Selecting one with
+`--only` reports the reason and exits with an error. The raw
+`wftools/wf_blender/build_level_binary.sh` command compiles an existing export
+directly and bypasses the incremental build graph.
 
 ### Level builds run in the Blender container
 

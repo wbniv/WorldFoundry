@@ -271,12 +271,12 @@ def main() -> None:
     parser.add_argument("--aquarium-only", action="store_true",
                         help="Build the Aquarium variants and bundle without rebuilding Seahorse Grid")
     parser.add_argument("--incremental", action="store_true",
-                        help="Update only changed Aquarium variants and bundle; requires --aquarium-only")
+                        help="Update only changed Aquarium variants or the full --aquarium-only roster")
     args = parser.parse_args()
     if args.aquarium_only and args.tanks:
         parser.error("--aquarium-only builds the complete Aquarium roster; do not specify tanks")
-    if args.incremental and not args.aquarium_only:
-        parser.error("--incremental requires --aquarium-only")
+    if args.incremental and not (args.aquarium_only or args.tanks):
+        parser.error("--incremental requires tank names or --aquarium-only")
     if "planted" in args.tanks:
         if len(args.tanks) != 1:
             parser.error("'planted' builds on its own")

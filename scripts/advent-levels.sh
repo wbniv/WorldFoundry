@@ -8,7 +8,7 @@
 #            scripts/advent_dependencies.py; then android/screensaver/build/advent-assets/ (cd.iff,
 #            menu-cd.iff, wf_args.txt), with a separate node for each output. A node whose inputs,
 #            command, environment and outputs are unchanged is skipped (scripts/build_node.py).
-#   pack-release  force-repack all asset bundles without rebuilding levels
+#   pack-release  update all asset bundles without rebuilding levels
 #
 # There is no `check` mode: Advent commits its generator outputs (.lev, .blend, actor-map.json) but not
 # its engine files, so there is no committed bundle to compare. The FPS review and probe builds
@@ -20,11 +20,13 @@ set -euo pipefail
 
 usage() {
     cat <<'EOF'
-Usage: scripts/advent-levels.sh [-h|--help] update|pack-release
+Usage: scripts/advent-levels.sh [-h|--help] update [app|dream] | pack-release
 
   update        build the changed Advent levels and repack the Android asset bundles in the Blender
                 container, using content-based build nodes in build-docker/build-nodes/ (task advent-update)
-  pack-release  force-repack android/screensaver/build/advent-assets/ from the current standalone
+  update app    update only the interactive level
+  update dream  update only the screensaver level
+  pack-release  update android/screensaver/build/advent-assets/ from the current standalone
                 levels (needs wftools/cdpack-rs/target/release/cdpack)
 
 The ADVENT_* generator knobs (ADVENT_SHOW_FPS, ADVENT_TEXTURE_PROBE and so on) build differently named
@@ -96,6 +98,7 @@ update_in_container() {
         --input docker/Dockerfile.blender)
     local mode name path discovered
     for mode in app dream; do
+        [[ -z "${1:-}" || "$mode" == "$1" ]] || continue
         local inputs=("${common[@]}") outputs=()
         discovered="$(python3 scripts/advent_dependencies.py inputs "$mode")" || return
         while IFS= read -r path; do [[ -z "$path" ]] || inputs+=(--input "$path"); done <<< "$discovered"
@@ -110,6 +113,7 @@ update_in_container() {
             "${outputs[@]}" -- bash "wflevels/$name/build.sh"
     done
 
+    [[ -z "${1:-}" ]] || return 0
     log "asset bundles: android/screensaver/build/advent-assets"
     local out=android/screensaver/build/advent-assets
     mkdir -p "$out"
@@ -124,19 +128,22 @@ update_in_container() {
 update() {
     refuse_probe_knobs
     if [ -n "${WF_IN_CONTAINER:-}" ]; then
-        update_in_container
+        update_in_container "$@"
         return
     fi
     if [[ "${WF_SCHEMA_VIEW_ACTIVE:-}" != 1 ]]; then
-        WF_SCHEMA_PROFILE=advent exec bash "$root/scripts/run-with-schema-view.sh" bash "$root/scripts/advent-levels.sh" update
+        WF_SCHEMA_PROFILE=advent exec bash "$root/scripts/run-with-schema-view.sh" bash "$root/scripts/advent-levels.sh" update "$@"
     fi
     WF_CONTAINER_IMAGE=blender WF_CONTAINER_NETWORK=host WF_CONTAINER_ENV="CARGO_HOME=/build/cargo-home" \
-        "$root/scripts/in-linux-container.sh" bash scripts/advent-levels.sh update
+        "$root/scripts/in-linux-container.sh" bash scripts/advent-levels.sh update "$@"
 }
 
 case "${1:-}" in
     -h|--help) usage; exit 0 ;;
-    update) [ $# -eq 1 ] || { usage >&2; exit 2; }; update ;;
+    update)
+        shift
+        [[ $# -eq 0 || ( $# -eq 1 && ( "$1" == app || "$1" == dream ) ) ]] || { usage >&2; exit 2; }
+        update "$@" ;;
     pack-release) [ $# -eq 1 ] || { usage >&2; exit 2; }; pack_release ;;
     *) usage >&2; exit 2 ;;
 esac

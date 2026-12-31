@@ -64,9 +64,13 @@ count.write_text((count.read_text() if count.exists() else "") + "x")
     env = {k: v for k, v in os.environ.items() if not k.startswith("ADVENT_")}
     env.update(WF_IN_CONTAINER="1", PATH=f"{tmp_path}/bin:{os.environ['PATH']}")
 
-    def update():
-        subprocess.run(["bash", "scripts/advent-levels.sh", "update"], cwd=tmp_path, env=env, check=True)
+    def update(*args):
+        subprocess.run(["bash", "scripts/advent-levels.sh", "update", *args], cwd=tmp_path, env=env, check=True)
 
+    update("app")
+    assert (tmp_path / "wflevels/advent_24_buildings-standalone.iff").is_file()
+    assert not (tmp_path / "wflevels/advent_24_buildings_screensaver-standalone.iff").exists()
+    assert not (tmp_path / "build-docker/menu-pack-count").exists()
     update()
     update()
     counts = lambda name: (tmp_path / f"build-docker/{name}-count").read_text()

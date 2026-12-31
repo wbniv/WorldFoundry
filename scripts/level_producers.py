@@ -283,12 +283,12 @@ def producers(root: Path, per_level_rosters: bool = True) -> list[dict]:
             task=task_for(tasks, "build-seahorse-grid-level.py"), env=BLENDER_ENV)
         covered.add("seahorse_grid")
     if (root / "scripts/build-style-flat-scene.py").is_file():
-        levels = ["style_geom_realistic", "style_geom_anime", "style_flat_realistic", "style_flat_anime"]
-        add("scripts/build-style-*-scene.py", levels, in_blender(
-            "python3 scripts/build-style-geometry-scene.py --build\n"
-            "python3 scripts/build-style-flat-scene.py --build"),
-            task=task_for(tasks, "build-style-geometry-scene.py"), env=BLENDER_ENV)
-        covered |= set(levels)
+        for prefix, recipe in (("geom", "geometry"), ("flat", "flat")):
+            script = f"scripts/build-style-{recipe}-scene.py"
+            for variant in ("realistic", "anime"):
+                name = f"style_{prefix}_{variant}"
+                add(f"style:{name}", [name], in_blender(f"python3 {script} --build --only {name}"),
+                    task=task_for(tasks, script), env=BLENDER_ENV)
     return out
 
 

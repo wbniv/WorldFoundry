@@ -9,7 +9,10 @@ cd "$ROOT"
 # shellcheck source=scripts/level-build.sh
 source scripts/level-build.sh
 wf_level_build "$0" "$@"
-for v in static deform deformlo pivot segment; do
+variants=("$@")
+[[ ${#variants[@]} -gt 0 ]] || variants=(static deform deformlo pivot segment)
+for v in "${variants[@]}"; do
+    case "$v" in static|deform|deformlo|pivot|segment) ;; *) echo "Unknown flag variant: $v" >&2; exit 2 ;; esac
     WF_FLAG_VARIANT="$v" blender --background --python-exit-code 1 --python wflevels/flag_spike/generate.py | grep "flag actors"
     bash wftools/wf_blender/build_level_binary.sh "flag_spike_$v" | grep "✓" | tail -1
 done

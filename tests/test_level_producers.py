@@ -161,3 +161,58 @@ def test_docs_inputs_cover_every_plan_module_a_level_imports():
         for folder in folders:
             modules = {str(p.relative_to(ROOT)) for p in (ROOT / folder).glob("*.py")}
             assert modules and modules <= listed, (layout, sorted(modules - listed))
+
+
+def test_select_individual_levels_and_prerequisites():
+    graph = build.level_graph
+    plan, _ = lp.build_plan(ROOT)
+    selection = graph.resolve(ROOT, plan, ["aquarium", "style_flat_anime", "walden_pond"])
+    assert [p["levels"] for p in selection] == [
+        ["aquarium"], ["aquarium_thai_reef_anime"], ["style_geom_anime"], ["style_flat_anime"], ["walden_pond"]]
+    assert selection[0]["command"][-2:] == ["update", "aquarium"]
+    assert selection[-1]["command"][-2:] == ["update", "walden_pond"]
+    assert "--only style_flat_anime" in selection[-2]["command"][-1]
+    assert Path("wflevels/style_geom_anime/style_geom_anime.lev") in build.node_inputs(ROOT, selection[-2])
+    assert graph.resolve(ROOT, plan, {"advent_24_buildings_screensaver"})[0]["command"][-1] == "dream"
+    assert graph.resolve(ROOT, plan, {"tide_spike_v"})[0]["command"][-1] == "v"
+
+
+def test_level_graph_rejects_drift_cycles_and_binary_only_requests():
+    graph = build.level_graph
+    plan, _ = lp.build_plan(ROOT)
+    rules = graph.read_manifest(ROOT)
+    with pytest.raises(ValueError, match="register"):
+        graph.resolve(ROOT, plan, set(), dict(rules, levels={}))
+    with pytest.raises(ValueError, match="outside the repository"):
+        graph.resolve(ROOT, plan, {"condo_639_640"})
+    rules["levels"]["style_geom_anime"]["requires"] = ["style_flat_anime"]
+    with pytest.raises(ValueError, match="cyclic"):
+        graph.resolve(ROOT, plan, {"dome"}, rules)
+
+
+def test_every_standalone_has_one_job_and_all_bundles_resolve():
+    graph = build.level_graph
+    plan, _ = lp.build_plan(ROOT)
+    rules = graph.read_manifest(ROOT)
+    targets = set(rules["levels"]) | set(rules["optional"])
+    targets.update(n + "_screensaver" for n in graph.level_manifest.read().ids)
+    jobs = graph.resolve(ROOT, plan, targets)
+    assert len(jobs) == len(targets)
+    outputs = [o for p in jobs for o in p["outputs"] if o.endswith("-standalone.iff")]
+    assert len(outputs) == len(set(outputs)) == len(targets)
+    assert all(len(p["levels"]) == 1 for p in jobs)
+
+
+def test_bundle_plans_include_every_source_and_preserve_supplied_levels():
+    graph = build.level_graph
+    plan, _ = lp.build_plan(ROOT)
+    for path in sorted((ROOT / "wflevels").glob("*.manifest")):
+        names, imported, command = graph.bundle(ROOT, path.stem, "build/test/cd.iff")
+        entries = graph.level_manifest.read(path).entries
+        assert [e.id for e in entries if e.file not in imported] == names
+        assert command[-1] == "build/test/cd.iff"
+        jobs = graph.resolve(ROOT, plan, names)
+        assert set(names) <= {level for job in jobs for level in job["levels"]}
+    assert graph.bundle(ROOT, "smb", "test.iff")[0] == graph.bundle(ROOT, "smb-menu", "test.iff")[0]
+    assert graph.bundle(ROOT, "condo", "test.iff")[:2] == ([], ["condo_639_640-standalone.iff"])
+    assert graph.resolve(ROOT, plan, []) == []

@@ -3,9 +3,10 @@
 
     python3 scripts/levels-build.py [--only NAME,...] [--list]
     task levels-build [-- ARGS]
+    task levels-build -- --bundle main-cd --output build-docker/demo/cd.iff
 
-Phase 2 of docs/plans/2026-12-18-stop-tracking-built-levels.md. The producers, and the order they
-run in, come from scripts/level_producers.py (the census's producer map):
+wflevels/build-levels.json declares the producers and prerequisite levels.
+scripts/level_graph.py checks them against the producer map and bundle manifests.
 
   1. The tools (iffcomp, levcomp, textile, wf_core, catalog, cdpack), in the Blender image.
   2. The rosters: scripts/aquarium-levels.sh update and scripts/clocks-levels.sh update. Each keeps
@@ -31,7 +32,9 @@ one that does not write every level file it should, fails the run (exit 1) after
 run. Logs: build-docker/levels-build/logs/<producer>.log.
 
 Options:
-  --only NAMES   only these producers or levels (comma-separated); the tools always build
+  --only NAMES   selected targets and their prerequisites, comma-separated
+  --bundle NAME  update the levels in NAME.manifest then pack them in order
+  --output PATH  required destination for --bundle
   --list         print the plan (producer, levels, or why it is not built) and exit
 Exit: 0 every producer built or up to date; 1 a producer failed; 2 usage or setup error.
 """
@@ -46,13 +49,12 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import level_graph  # noqa: E402
 import build_node  # noqa: E402
 from level_producers import (BLENDER_ENV, IMAGE, ROOT, build_plan, error_line, in_blender,  # noqa: E402
                              log as _log, run as run_one)
 
 OUT = ROOT / "build-docker" / "levels-build"
-SHARED_INPUTS = ["scripts", "wftools/wf_blender", "wfsource/source/oas", "wftools/wf_oad/tests/fixtures",
-                 "docker/Dockerfile.blender"]
 TOOL_INPUTS = ["wftools/iffcomp-rs/target/release/iffcomp", "wftools/levcomp-rs/target/release/levcomp",
                "wftools/textile-rs/target/release/textile", "wftools/wf_py/target/release/libwf_core.so",
                "wftools/wf_attr_edit/target/release/catalog"]
@@ -91,7 +93,8 @@ def referenced_paths(root: Path, prod: dict) -> list[str]:
 def node_inputs(root: Path, prod: dict) -> list[Path]:
     """The files a wrapped producer's node fingerprints (see the module docstring)."""
     own = referenced_paths(root, prod)
-    paths = SHARED_INPUTS + own
+    shared = prod["shared_inputs"] if "shared_inputs" in prod else level_graph.read_manifest(root)["shared_inputs"]
+    paths = shared + own
     own_dirs = [(root / d).resolve() for d in own if (root / d).is_dir()]
     listed = subprocess.run(["git", "ls-files", "-z", "-co", "--exclude-standard", "--", *paths], cwd=root,
                             check=True, capture_output=True, text=True).stdout.split("\0")
@@ -120,6 +123,10 @@ def node_inputs(root: Path, prod: dict) -> list[Path]:
         # build_window.py exports the script and field table along with the scene.
         files.difference_update("wflevels/balcony_window/" + name for name in
                                 ("actor-map.json", "scripts/window.fth", "settings-fields.json"))
+    for level in prod.get("requires", []):
+        files.update((f"wflevels/{level}/{level}.lev", f"wflevels/{level}/{level}-standalone.iff.txt",
+                      f"wflevels/{level}-standalone.iff"))
+    files.update(prod.get("extra_inputs", []))
     files -= set(prod["outputs"])
     return [Path(f) for f in sorted(files)] + [Path(t) for t in TOOL_INPUTS]
 
@@ -165,10 +172,15 @@ def run_node(root: Path, prod: dict, logf: Path) -> tuple[str, str]:
                 if level == "snowgoons":
                     outputs.extend(Path("wflevels/snowgoons-blender") / name for name in
                                    ("snowgoons.lvl", "snowgoons.lev.bin", "snowgoon.iff", "yard01.iff"))
+                if level.startswith("style_"):
+                    outputs.extend([directory / f"{level}.lev", directory / f"{level}-standalone.iff.txt"])
                 if level in {"style_flat_anime", "style_flat_realistic"}:
                     outputs.append(directory / "style_flat_shell.iff")
             ran = build_node.run(state.relative_to(root), node_inputs(root, prod),
-                                 outputs, command, ENVIRONMENT, artifact_level=assets)
+                                 outputs, command, ENVIRONMENT + ["WF_ROTATION_TIMER", "FAERY_PLACEMENT"],
+                                 environment_prefixes=["TANK_", "AQUARIUM_", "LIONFISH_", "BETTA_", "PLANTED_",
+                                                       "SHRIMP_", "ADVENT_", "LANTERN_", "DUTCH_", "GOMPA_", "TOURBILLON_"],
+                                 artifact_level=assets)
     except (subprocess.CalledProcessError, RuntimeError, ValueError, OSError) as e:
         return "failed", f"{type(e).__name__}: {e}"[:300]
     return ("built" if ran else "up to date"), ""
@@ -176,30 +188,43 @@ def run_node(root: Path, prod: dict, logf: Path) -> tuple[str, str]:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--only", default="")
+    mode = ap.add_mutually_exclusive_group()
+    mode.add_argument("--only")
+    mode.add_argument("--bundle")
+    ap.add_argument("--output", type=Path)
     ap.add_argument("--list", action="store_true")
     args = ap.parse_args()
     os.chdir(ROOT)
+    if bool(args.bundle) != bool(args.output):
+        ap.error("--bundle and --output must be used together")
+    only = args.only.split(",") if args.only is not None else None
+    pack = None
     try:
         plan, skipped = build_plan(ROOT)
+        if args.bundle:
+            only, binaries, pack = level_graph.bundle(ROOT, args.bundle, str(args.output))
+            for path in binaries:
+                print(f"using supplied standalone: {path}", file=sys.stderr)
+        plan = level_graph.resolve(ROOT, plan, only)
     except (OSError, ValueError) as e:
         print(f"levels-build: {e}", file=sys.stderr)
         return 2
-    only = {s for s in args.only.split(",") if s}
-    if only:
-        known = {p["name"] for p in plan} | {lvl for p in plan for lvl in p["levels"]}
-        unknown = only - known - {n for n, _ in skipped}
-        if unknown:
-            print(f"levels-build: no such producer or level: {', '.join(sorted(unknown))}", file=sys.stderr)
-            return 2
-        plan = [p for p in plan if p["name"] in only or set(p["levels"]) & only]
-        skipped = [(n, r) for n, r in skipped if n in only]
+    if only is not None:
+        skipped = []
     if args.list:
         for p in plan:
             print(f"{p['name']}\t{' '.join(p['outputs'])}")
         for name, reason in skipped:
             print(f"{name}\tnot built: {reason}")
         return 0
+
+    if pack and not plan:
+        # Binary-only bundles need the packer, not a Blender or Docker build.
+        tools = subprocess.run([sys.executable, "scripts/level_tools.py", "cdpack-rs"])
+        if tools.returncode:
+            return tools.returncode
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        return subprocess.run(pack).returncode
 
     image = subprocess.run(["docker", "image", "inspect", IMAGE, "--format", "{{.Id}}"],
                            capture_output=True, text=True)
@@ -224,11 +249,15 @@ def main() -> int:
     log(f"tools: ok in {time.monotonic() - t0:.0f} s")
 
     results = []
+    failed_levels = set()
     for i, prod in enumerate(plan, 1):
         logf = OUT / "logs" / f"{slug(prod['name'])}.log"
         log(f"[{i}/{len(plan)}] {prod['name']}" + (f" (task {prod['task']})" if prod.get("task") else ""))
         t0 = time.monotonic()
-        if prod["roster"]:
+        blocked = failed_levels.intersection(prod.get("requires", []))
+        if blocked:
+            status, error = "failed", f"failed prerequisites: {sorted(blocked)}"
+        elif prod["roster"]:
             rc = run_one(prod, ROOT, logf)
             status, error = ("ran", "") if rc == 0 else ("failed", f"exit {rc}: {error_line(logf)}")
         else:
@@ -236,6 +265,8 @@ def main() -> int:
         missing = [o for o in prod["outputs"] if not (ROOT / o).is_file()]
         if status != "failed" and missing:
             status, error = "failed", f"did not write {', '.join(missing)}"
+        if status == "failed":
+            failed_levels.update(prod["levels"])
         seconds = time.monotonic() - t0
         results.append((prod["name"], status, seconds, error))
         log(f"    {status} in {seconds:.0f} s" + (f": {error}" if error else "") +
@@ -248,7 +279,12 @@ def main() -> int:
         f"{len(skipped)} not built (listed above)")
     for name, _, _, error in failed:
         log(f"FAILED {name}: {error}")
-    return 1 if failed else 0
+    if failed:
+        return 1
+    if pack:
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        return subprocess.run(pack, cwd=ROOT).returncode
+    return 0
 
 
 if __name__ == "__main__":

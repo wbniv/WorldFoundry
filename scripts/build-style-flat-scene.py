@@ -112,9 +112,11 @@ def generate(name, source_name, build):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--build', action='store_true', help='also compile both levels with the Rust tools')
+    ap.add_argument('--only', choices=SCENES, help='generate one variant')
     args = ap.parse_args()
     for name, source_name in SCENES.items():
-        generate(name, source_name, args.build)
+        if not args.only or args.only == name:
+            generate(name, source_name, args.build)
 
 
 if __name__ == '__main__':
