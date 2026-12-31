@@ -8,7 +8,7 @@
 main{max-width:1260px;margin:auto;padding:22px 3vw}header,nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px}header{justify-content:space-between}h1{font-weight:550;font-size:clamp(25px,3vw,42px);margin:0;letter-spacing:-.04em}
 small,label,button{font:600 12px/1.4 system-ui,sans-serif}small{color:#78decf;letter-spacing:.16em}
 button{background:#112136;border:1px solid #29405a;color:#cee4f4;padding:9px 15px;border-radius:20px;cursor:pointer}
-button[aria-pressed=true]{color:#061a1d;background:#8eecdb}button:hover{border-color:white}
+button[aria-pressed=true]{color:#061a1d;background:#8eecdb}button:hover{border-color:white}button:disabled{cursor:default;opacity:.45}
 canvas{display:block;width:100%;border-radius:14px;margin:16px 0 0}#mix{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));padding:14px 5%;gap:1%}
 label{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}input{width:90%;cursor:pointer}
 output{font:13px monospace}p{color:#a3bacf;font-size:14px;margin:8px 0}footer{border-top:1px solid #20354b;padding-top:9px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
@@ -20,7 +20,7 @@ output{font:13px monospace}p{color:#a3bacf;font-size:14px;margin:8px 0}footer{bo
 <nav aria-label="Test pattern"><button id="mixing" aria-pressed="true">Ensemble</button><button id="sweep">Solo sweep</button><button id="quiet">Quiet</button><button id="loud">All high</button><button id="freeze">Pause</button></nav></header>
 <canvas width="1600" height="900" aria-label="Eight illuminated square water columns, one crab riding each waterline, from bass at left to treble at right"></canvas>
 <section id="mix" aria-label="Manual band levels"></section>
-<footer><button id="glow" aria-pressed="true">Sills</button><button id="spill" aria-pressed="true">Point lights</button><button id="rim" aria-pressed="true">Surface light</button><button id="bloom" aria-pressed="true">Bloom</button><button id="pulse" aria-pressed="false">Rising pulse</button><button id="motion">Reduce motion</button><p>Silent study · Drag a slider to lift a crab. Toggle the simulated lights separately. Try Solo sweep with Rising pulse.</p></footer>
+<footer><button id="glow" aria-pressed="true">Sills</button><button id="spill" aria-pressed="true">Point lights</button><button id="rim" aria-pressed="true">Surface light</button><button id="bloom" aria-pressed="true">Bloom</button><button id="pulse" aria-pressed="false">Rising pulse</button><button id="reflection" aria-pressed="false">Reflection</button><button id="motion">Reduce motion</button><p>Silent study · Drag a slider to lift a crab. Toggle the simulated lights separately. Try Solo sweep with Rising pulse and Reflection.</p></footer>
 </main>
 <script>
 const $=id=>document.getElementById(id), c=document.querySelector('canvas').getContext('2d');
@@ -70,7 +70,23 @@ function crab(i,a,t,surface){
  }
  c.restore();c.restore()
 }
-const fx={spill:true,rim:true,bloom:true,pulse:false},pulses=Array(8).fill(-1);
+const fx={spill:true,rim:true,bloom:true,pulse:false,reflection:false},pulses=Array(8).fill(-1);
+// One primary light can follow a strong band. All eight base Points stay fixed.
+let leader=-1,challenger=-1,held=0;
+function resetReflection(){
+ leader=-1;challenger=-1;held=0;
+}
+function selectReflection(dt){
+ if(!fx.reflection||reduced){resetReflection();return}
+ if(leader>=0&&vals[leader]<.20)resetReflection();
+ const peak=Math.max(...vals),next=vals.indexOf(peak);
+ if(peak<.45||next===leader||(leader>=0&&peak<vals[leader]+.12)){
+  challenger=-1;held=0;return
+ }
+ if(next!==challenger){challenger=next;held=0}
+ held+=dt;
+ if(held>=.18){leader=next;challenger=-1;held=0}
+}
 function tank(i,v,t){
  const h=hue[i],x=170+i*180,y=560-386*v,a=reduced?0:v,g=.43+.49*(reduced?.35:v);
  c.save();c.translate(x,0);
@@ -111,6 +127,15 @@ function tank(i,v,t){
  box(-69,y,138,30,grad(0,y,0,y+30,H(h,52,.46),H(h,58,0)));
  path(wave.slice(0,12),fx.rim?H(h,95):H(h,72),fx.rim?4:1.8);path(wave.slice(24),fx.rim?H(h,95):H(h,72),fx.rim?4:1.8);
  path(wave.slice(11,25),H(h,90,.55),1.8);
+ if(fx.reflection&&!reduced&&i===leader){
+  // Approximate the glint on the near side of the cap in the head-on study.
+  const k=13*Math.sin(t*2.1),strength=Math.max(0,Math.min(1,(v-.2)*2.5));
+  halo(k,y+3,62,20,H(h,94,.83*strength));
+  for(let j=0;j<5;j++){
+   const offset=k+6*Math.sin(t*4+j*2);
+   oval(offset,y+1+j*2.3,(23-j*4)*(.9+.1*Math.cos(t*5+j)),1.2,H(h,99,strength*(1-j*.16)));
+  }
+ }
  box(-72,88,144,644,grad(-72,0,72,0,'#f0ffff38','#eaffff08','#bffaff00','#bffaff00','#ffffff13'));
  box(-66,105,3,605,'#dffaff44');box(-59,112,7,522,'#dffaff0f');
  for(let j=0;j<=20;j++)box(68-(j%5?5:12),174+j*19.3,j%5?5:12,1.5,'#e0faff94');
@@ -154,7 +179,7 @@ function step(now){
     if(pulses[i]>=1)pulses[i]=-1;
    }else if(fx.pulse&&!reduced&&v<.45&&v+d*Math.min(1,dt*12)>=.45)pulses[i]=0;
    vals[i]+=d*Math.min(1,dt*(reduced?3:d>0?12:4));
-  });draw()
+  });selectReflection(dt);draw()
  }requestAnimationFrame(step)
 }
 for(let key of ['mixing','sweep','quiet','loud'])$(key).onclick=()=>{setPattern(key);paused=false;$('freeze').textContent='Pause'};
@@ -163,10 +188,16 @@ $('glow').onclick=()=>{lit=!lit;$('glow').setAttribute('aria-pressed',lit);draw(
 for(const id of Object.keys(fx))$(id).onclick=()=>{
  fx[id]=!fx[id];$(id).setAttribute('aria-pressed',fx[id]);
  if(id==='pulse')pulses.fill(-1);
+ if(id==='reflection')resetReflection();
  draw()
 };
-$('motion').setAttribute('aria-pressed',reduced);
-$('motion').onclick=()=>{reduced=!reduced;$('motion').setAttribute('aria-pressed',reduced);draw()};
+function motionControls(){
+ $('motion').setAttribute('aria-pressed',reduced);
+ for(const id of ['pulse','reflection'])$(id).disabled=reduced;
+ if(reduced){resetReflection();pulses.fill(-1)}
+}
+$('motion').onclick=()=>{reduced=!reduced;motionControls();draw()};
+motionControls();
 draw();requestAnimationFrame(step)
 </script>
 </html>

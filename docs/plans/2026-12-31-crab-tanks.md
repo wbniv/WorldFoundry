@@ -8,7 +8,7 @@
 
 *Concept illustration from the interactive study. The finished level will use the rigged World Foundry crabs. The mockup generates sample levels locally and never listens to the room.*
 
-Imagine a kick drum lifting a column of ruby water on the far left. A cymbal sends the pink tank on the right almost to the rim. In the pause between them the water falls, exposing little lines of light on the glass. **Each crab rides the top of its own water column.** Its eyes and claws stay above the surface and the tips of its legs trail in the water. The eight crabs trace the sound across the screen. The lights stay at the bottom.
+Imagine a kick drum lifting a column of ruby water on the far left. A cymbal sends the pink tank on the right almost to the rim. In the pause between them the water falls, exposing little lines of light on the glass. **Each crab rides the top of its own water column.** Its eyes and claws stay above the surface and the tips of its legs trail in the water. The eight crabs trace the sound across the screen. Eight fixed lights illuminate the bases. A narrow highlight travels with each crab.
 
 ## Keep Sound Check’s order
 
@@ -40,7 +40,11 @@ For normalized level `u`, set the water height to **1.20 + 2.70 × u metres**. T
 
 ## Give each tank its own light
 
-[Try the light switches in the study](2026-12-31-crab-tanks/index.html). Pause on a mixed chord, then toggle **Sills**, **Point lights**, **Surface light** and **Bloom** separately. Turn on **Rising pulse** and run **Solo sweep**. The browser approximates these effects in Canvas. The implementation below uses the existing [scene lighting system](../howto/lighting.md#follow-one-frame).
+![The same Decorator crab at the same water level with six lighting combinations](2026-12-31-crab-tanks/lighting.png)
+
+*Browser study at 74% level. The first three views isolate the base effects. The last two add one optional effect each to the fourth view.*
+
+[Try the light switches in the study](2026-12-31-crab-tanks/index.html). Pause on a mixed chord, then toggle **Sills**, **Point lights**, **Surface light** and **Bloom** separately. Turn on **Rising pulse** and **Reflection** and run **Solo sweep**. The browser approximates these effects in Canvas. The implementation below uses the existing [scene lighting system](../howto/lighting.md#follow-one-frame).
 
 **Start with one coloured Point per base, an emitting strip at the sill and a thin emitting lip at the surface.** Only the lip travels with the crab. Let the eye follow the two bright ends of each water column. Leave the middle dark enough to read the height from across the room.
 
@@ -51,8 +55,16 @@ For normalized level `u`, set the water height to **1.20 + 2.70 × u metres**. T
 | Surface light | A fine line catches both rails and outlines the wet legs | Use an emitting edge and two short end highlights on the moving cap. Drive their emission gently with height. Leave the crab’s eyes and claws sharp. |
 | Bloom | A soft fringe around the sill and surface highlights | Select emission-only bloom. Start with low intensity and one blur level. Keep **Scene bloom** off and exposure fixed. Inspect the isolated emission and blur views before increasing radius. |
 | Rising pulse · optional | A short band of light travels up the water after a strong attack | Move a feathered emitting strip behind the fill. Trigger on a rising crossing of 45%, allow one pulse per tank, fade it over 0.55 seconds and clamp the top to the moving waterline. Suppress it in reduced motion. |
+| Reflection · optional | A pale glint catches the leading tank’s waterline | Use one shadowless primary Point and horizontal water caps. The browser draws a stylized glint. |
 
-The engine has two distinct limits. Lamp lights share the directional slots. The [Point collection loop](../../wfsource/source/game/level.cc) and [renderer view data](../../wfsource/source/gfx/renderer_backend.hp) provide **one primary Point plus eight secondary Points**. Keep Primary light off and Light blocker unset on all eight. Leave the primary unused initially. An optional experiment could put a single pale primary just above the strongest crab, using a level margin and a hold time to prevent rapid switching. A primary reflection or shadow belongs to that one source. Avoid promising eight independent water reflections.
+The engine has two distinct limits. Lamp lights share the directional slots. The [Point collection loop](../../wfsource/source/game/level.cc) and [renderer view data](../../wfsource/source/gfx/renderer_backend.hp) provide **one primary Point plus eight secondary Points**. Keep Primary light off and Light blocker unset on all eight. Leave the primary off by default.
+
+### Follow the strongest band
+
+1. Choose the highest smoothed band above or equal to 45%. For an initial tie, prefer the lowest frequency. Give it 180 ms in the lead before switching on the glint.
+2. Keep the current leader through ties. Switch only after a challenger holds a lead of at least 12 percentage points for 180 ms. Reset the timer when the lead breaks. Release below 20%. Clear the selection for reduced motion and silence.
+3. Put the primary just above the leading water surface. Give each horizontal cap the `WATR` material. Enable **Receive local light** on the leading cap alone. The [renderer](../../wfsource/source/gfx/glpipeline/backend_modern.cc) can show a reflection beyond the Point’s range. Keep the eight plinth lights independent of this choice.
+4. Freeze two adjacent bands at 72%. Raise the second to 83%, then 90%. Capture the tie, the narrow lead, the handoff and the release. Verify that no glint jumps to a neighbour or stays lit after the surface falls. Compare the grazing angle against the gameplay camera before accepting the effect.
 
 The [original crab exporter](../../wflevels/crabs/generate.py) marks the shared material prelit and bakes vertex colour. Preserve that look on the shells. Use dedicated light-receiving materials on the plinth, floor and lower rails. Compare spill with **Receive local light** off and on. If the moving shell needs extra definition, test a small highlight mesh bound to the shell before changing the shared crab material. Match the native Blender Point power and custom distance, preview the emissive strips and compare the falloff in a paired screenshot.
 
@@ -95,6 +107,7 @@ Generate the mailbox constants from the band table once. Name inputs `BAND_RED` 
   RED_LEVEL read-mailbox WATER_TRAVEL * QUIET_DEPTH +
   dup INDEXOF_Z_SCALE RED_FILL write-actor-mailbox
   SILL_Z + dup INDEXOF_Z_POS RED_SURFACE write-actor-mailbox
+  dup INDEXOF_Z_POS RED_EDGE write-actor-mailbox
   RED_PIVOT_OFFSET + INDEXOF_Z_POS RED_CRAB write-actor-mailbox ;
 ```
 
@@ -120,11 +133,12 @@ Create a desktop bridge check like [Choir’s](../../wflevels/crab_choir/check.p
 | Sills, Point lights and Surface light | On | Switch each layer independently without affecting the waterline |
 | Bloom | Low | Compare off and on with the same point powers and exposure |
 | Rising pulse | Off | Compare with a single travelling accent on each strong rise |
+| Reflection | Off | Test leadership, ties and release with all base lights enabled |
 | Bubbles | Sparse | Compare off, sparse and full inside the current water bounds |
 | Camera | Fixed | Diagnostic orbit checks corners, side walls and sorting |
 | Show framerate | Off | Turn on for internal measurements |
 
-Reduced motion keeps the camera fixed, removes rocking, ripples and travelling bubbles, slows both rates to 3 per second and holds the base light steady. Both crab and surface still rise and fall together. Start with the existing settings mechanism and mailbox operations. Any engine change needs a separate discussion.
+Reduced motion keeps the camera fixed, removes rocking, ripples, reflection, pulses and travelling bubbles, slows both rates to 3 per second and holds the base light steady. Both crab and surface still rise and fall together. Start with the existing settings mechanism and mailbox operations. Any engine change needs a separate discussion.
 
 **Screenshots** · Store `solo-01.png` through `solo-08.png`, `alternating.png`, a three-frame strip of the Fiddler rising, cresting and falling with its surface, a matched `lights-off.png` and `lights-on.png` pair, `reduced.png` and `expired.png`. For lighting, freeze the alternating pattern and capture sills alone, Point spill alone, surface light alone, all three with bloom off, and all three with bloom on. Check the dark gaps and look for a missing eighth light or a capacity warning. Assemble a labelled contact sheet. Check that each isolated pulse moves exactly one tank and one crab.
 
