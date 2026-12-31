@@ -8,9 +8,11 @@ See [how a Japanese maple leaf grows](../../investigations/2026-12-31-japanese-m
 
 ## How the level blends two poses
 
-The poster shows `m-ramp` and an excerpt of `m-weights` from the shipped level with [named mailboxes](mailboxes.py). The [director](../../../wflevels/japanese_maple/director.py) reads simulation age in seconds from `TREE_AGE`. A call to `m-ramp` takes the duration followed by the starting age and returns progress clamped to the interval from 0 to 1.
+The [director](../../../wflevels/japanese_maple/director.py) reads simulation age in seconds from `TREE_AGE`. Its `m-ramp` word takes a duration followed by a starting age and returns progress from 0 to 1. The poster adds `stage-ramp` so the reader can supply two named times in chronological order. It subtracts the start from the end and puts the duration and start in the order `m-ramp` expects.
 
-At 45 seconds the ramp from 10 to 30 seconds has finished. The ramp from 30 to 60 seconds is halfway through. Subtracting the second value from the first leaves 0.5 for the 30-second shape in `POSE_30S_WEIGHT`. The 60-second shape receives the other half. The same calculation drives the trunk, branches and leaves.
+The three names refer to poses in the [growth schedule](../../../wflevels/japanese_maple/tree.py). `T_SHOOTS` is 10 seconds, `T_BRANCHES` is 30 seconds and `T_CROWN` is 60 seconds. The first interval lasts 20 seconds and the second lasts 30 seconds.
+
+At 45 seconds the first ramp has finished and the second is halfway through. Subtraction leaves 0.5 in `BRANCH_WEIGHT`. The crown pose receives the other half. The same calculation drives the trunk, branches and leaves.
 
 ## Rebuild and check
 
@@ -21,7 +23,7 @@ python3 generate.py
 python3 check.py
 ```
 
-The generator runs [profiles.py](profiles.py) in Blender, merges the projected faces into vector silhouettes and checks the printed tokens against the director in [the standalone level](../../../wflevels/japanese_maple-standalone.iff). The test defines both mailbox names in zForth and runs the text extracted from the final PDF with the [swarming poster’s zForth host](../swarming-poster/zfhost.py). The large tree is the original transparent illustration from `autumn-maple.png`.
+The generator runs [profiles.py](profiles.py) in Blender, merges the projected faces into vector silhouettes and checks the named intervals against the director in [the standalone level](../../../wflevels/japanese_maple-standalone.iff). The test defines the [mailbox names](mailboxes.py) in zForth and runs the text extracted from the final PDF with the [swarming poster’s zForth host](../swarming-poster/zfhost.py). The large tree is the original transparent illustration from `autumn-maple.png`.
 
 ## Other ways to generate the crown
 

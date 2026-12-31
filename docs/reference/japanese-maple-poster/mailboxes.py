@@ -1,7 +1,7 @@
 """Symbolic names for the maple director's two mailboxes shown on the poster."""
 TREE_AGE = 121
-POSE_30S_WEIGHT = 112
-NAMES = {TREE_AGE: 'TREE_AGE', POSE_30S_WEIGHT: 'POSE_30S_WEIGHT'}
+BRANCH_WEIGHT = 112
+NAMES = {TREE_AGE: 'TREE_AGE', BRANCH_WEIGHT: 'BRANCH_WEIGHT'}
 
 
 def named(tokens):

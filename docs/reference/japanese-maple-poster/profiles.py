@@ -28,5 +28,5 @@ out = Path(sys.argv[sys.argv.index('--')+1])
 out.write_text(json.dumps({
     'fork': trunk.STATIONS[trunk.SOCKETS[3]][2],
     'roots': len(trunk.ROOTS),
-    'profiles': [profile(groups,t) for t in (10,30,60,120)],
+    'profiles': [profile(groups,t) for t in (*tree.AGES[1:4],tree.AGES[-1])],
 }))

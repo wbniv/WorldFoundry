@@ -15,7 +15,7 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen.canvas import Canvas
 
-from mailboxes import POSE_30S_WEIGHT, named
+from mailboxes import BRANCH_WEIGHT, named
 
 HERE = Path(__file__).resolve().parent
 with TemporaryDirectory() as directory:
@@ -38,10 +38,20 @@ ramp = named(word('m-ramp').split())
 assert ramp[2:4]==['TREE_AGE','read-mailbox']
 ramp_lines = [' '.join(ramp[:2]),'  '+' '.join(ramp[2:4]),'  '+' '.join(ramp[4:])]
 weights = word('m-weights').split()
-end = weights.index(str(POSE_30S_WEIGHT))
+end = weights.index(str(BRANCH_WEIGHT))
 start = max(i for i in range(end) if weights[i]=='write-mailbox')+1
-weight_lines = [' '.join(weights[start:end]),' '.join(named(weights[end:end+2]))]
-assert weight_lines[1]=='POSE_30S_WEIGHT write-mailbox'
+# Stage times are endpoints. The director stores each gap followed by its start.
+stages = ['T_SHOOTS','T_BRANCHES','T_CROWN']
+times = [pose['age'] for pose in wood['profiles'][:3]]
+stage_lines = [f': {name:<10} {age} ;' for name,age in zip(stages,times,strict=True)]
+expected = [token for a,b in zip(times,times[1:]) for token in (str(b-a),str(a),'m-ramp')]
+assert weights[start:end] == expected+['-']
+# With (start end) on the stack, over - swap leaves (duration start).
+ramp_lines.append(': stage-ramp over - swap m-ramp ;')
+weight_lines = [f'{stages[0]} {stages[1]} stage-ramp',
+                f'{stages[1]} {stages[2]} stage-ramp -',
+                ' '.join(named(weights[end:end+2]))]
+assert weight_lines[-1]=='BRANCH_WEIGHT write-mailbox'
 
 W, H = landscape(A3)
 for style in ['Regular', 'Bold', 'Black', 'Italic']:
@@ -296,16 +306,16 @@ label(469,787,'Vary bend, fork height and root flare.',13)
 # Keep notes outside the code column, as on the lamp poster.
 box(724,668,W-724,139,'#102F2A')
 label(743,691,'POSE BLENDING IN zFORTH',17,'Black',cream)
-label(W-22,690,'TREE_AGE is in seconds',12.5,'Bold',lime,'right')
+label(W-22,690,'Stage times in seconds',12.5,'Bold',lime,'right')
+for i,s in enumerate(stage_lines):
+    label(1004,711+14*i,s,12,'Mono',lime)
 for i,s in enumerate(ramp_lines):
-    label(743,714+15*i,s,12,'Mono',cream)
+    label(743,711+13*i,s,11.75,'Mono',cream)
 for i,s in enumerate(weight_lines):
-    label(743,771+15*i,s,12,'Mono',cream)
-line((990,705),(990,793),'#5B8070',.7)
-for i,s in enumerate(['Enter duration, then start.','The result runs from 0 to 1.']):
-    label(1004,717+i*16,s,12.5,'Regular',lime)
-for i,s in enumerate(['At 45 s, the 30 s and 60 s','poses each contribute half','of the tree’s shape.']):
-    label(1004,756+i*16,s,12.5,'Regular',lime)
+    label(743,768+13*i,s,11.75,'Mono',cream)
+line((990,702),(990,795),'#5B8070',.7)
+for i,s in enumerate(['Pass start and end times.','At 45 s, the branch and','crown poses each carry','half the weight.']):
+    label(1004,752+i*14,s,12.5,'Regular',lime)
 
 sources = [
     ('[1] HortFlora • Acer palmatum','https://hortflora.rbg.vic.gov.au/taxon/ad9c508e-5340-11e7-b82b-005056b0018f'),

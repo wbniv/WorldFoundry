@@ -1,11 +1,16 @@
 | Date | Change |
 |------|--------|
+| [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/f66af5fe2) | Name the tree age and pose weight mailboxes on the maple poster |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/40145d921) | Show the growing maple trunk and its running zForth on the A3 field guide |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/55803fd6b) | Show seven stages of maple leaf development on the A3 poster |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/9ee1e1e90) | Use a transparent maple and exposed roots to divide the landscape A3 field guide |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/2b3696525) | Illustrate maple leaf anatomy, seasonal palettes and procedural growth on A3 |
 
 <!--history-meta v1
+f66af5fe2	author	Will Norris
+f66af5fe2	added	3
+f66af5fe2	deleted	3
+f66af5fe2	files	1
 40145d921	author	Will Norris
 40145d921	added	21
 40145d921	deleted	2
