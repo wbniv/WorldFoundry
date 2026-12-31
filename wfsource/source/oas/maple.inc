@@ -8,7 +8,10 @@
     PROPERTY_SHEET_HEADER(Tree,0)
     TYPEENTRYBOOLEAN(Wood,,1,SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Show trunk and branches")
     TYPEENTRYBOOLEAN(Leaves,,1,SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Show leaves outside winter")
+    TYPEENTRYBOOLEAN(Early leaves,,1,SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Show the individual leaf pairs on the Garden tree")
+    TYPEENTRYBOOLEAN(Tip leaves,,1,SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Show the main textured shoots at Garden branch tips")
     TYPEENTRYBOOLEAN(Leaf sprays,,1,SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Add extra textured shoots between leaves")
+    TYPEENTRYINT32(Leaf cards,,0,1,0,"Square|Trimmed",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Trim transparent borders on Garden shoots without thinning the crown")
     TYPEENTRYINT32(Leaf colour,,0,3,2,"Summer|Spring|Autumn|Winter",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Preview a season without changing growth")
     TYPEENTRYBOOLEAN(Sway,,1,SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Let growing shoots move in a breeze")
     PROPERTY_SHEET_FOOTER
