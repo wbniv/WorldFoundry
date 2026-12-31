@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/6adaa2385) | Compare 50 more release card designs for textures, resource lifetimes and touch controls |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/3a27891a5) | Use Watch the landing for Scene debugging |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/35ef092a6) | Illustrate position watches and playback controls in ten scene debugging options |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/41415b9aa) | Use Scene to screen artwork for Automatic TV resolution |
@@ -24,6 +25,10 @@
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/1e3e9f92e) | Plan dedicated artwork for every World Foundry 2.0 card |
 
 <!--history-meta v1
+6adaa2385	author	Will Norris
+6adaa2385	added	79
+6adaa2385	deleted	3
+6adaa2385	files	1
 3a27891a5	author	Will Norris
 3a27891a5	added	2
 3a27891a5	deleted	2

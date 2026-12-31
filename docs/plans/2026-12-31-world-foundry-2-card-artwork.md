@@ -96,9 +96,9 @@ The [debug bridge](../../engine/stubs/debug_server.cc#L1036) streams actor posit
 
 Compare the handoff from CPU to GPU with the memory left in use after upload. The squares represent one example texture.
 
-**Current card**
+**Original for comparison**
 
-<img src="../release-2/media/texture-memory.svg" width="352" alt="Texture memory on the release page">
+<img src="2026-12-31-world-foundry-2-card-artwork/texture-memory.svg" width="352" alt="After upload the source slot clears and the GPU retains the texture.">
 
 ### Texture memory 11–20
 
@@ -107,7 +107,7 @@ Compare the handoff from CPU to GPU with the memory left in use after upload. Th
 | **11 · From chip to chip**<br><img src="2026-12-31-world-foundry-2-card-artwork/texture-11.svg" width="352" alt="From chip to chip"> | **12 · Release at upload**<br><img src="2026-12-31-world-foundry-2-card-artwork/texture-12.svg" width="352" alt="Release at upload"> |
 | **13 · Hand off the pixels**<br><img src="2026-12-31-world-foundry-2-card-artwork/texture-13.svg" width="352" alt="Hand off the pixels"> | **14 · One texture in use**<br><img src="2026-12-31-world-foundry-2-card-artwork/texture-14.svg" width="352" alt="One texture in use"> |
 | **15 · Texture sample**<br><img src="2026-12-31-world-foundry-2-card-artwork/texture-15.svg" width="352" alt="Texture sample"> | **16 · The CPU copy ends here**<br><img src="2026-12-31-world-foundry-2-card-artwork/texture-16.svg" width="352" alt="The CPU copy ends here"> |
-| **17 · Unpin the source**<br><img src="2026-12-31-world-foundry-2-card-artwork/texture-17.svg" width="352" alt="Unpin the source"> | **18 · Free space returns**<br><img src="2026-12-31-world-foundry-2-card-artwork/texture-18.svg" width="352" alt="Free space returns"> |
+| **17 · Unpin the source (selected)**<br><img src="2026-12-31-world-foundry-2-card-artwork/texture-17.svg" width="352" alt="Unpin the source"> | **18 · Free space returns**<br><img src="2026-12-31-world-foundry-2-card-artwork/texture-18.svg" width="352" alt="Free space returns"> |
 | **19 · Pixel to polygon**<br><img src="2026-12-31-world-foundry-2-card-artwork/texture-19.svg" width="352" alt="Pixel to polygon"> | **20 · A single resident copy**<br><img src="2026-12-31-world-foundry-2-card-artwork/texture-20.svg" width="352" alt="A single resident copy"> |
 
 ### Texture memory 21–30
@@ -132,11 +132,11 @@ Compare the handoff from CPU to GPU with the memory left in use after upload. Th
 
 ## Resource diagnostics alternatives 11–30
 
-The original stays on the release card. An open circle marks allocation, a filled endpoint marks release and an arrow indicates a resource still live at the end of the example.
+Option 22 shows the texture lifetime extending past the actor’s lifetime. An open circle marks allocation, a filled endpoint marks release and an arrow indicates a resource still live at the end of the example.
 
-**Current card**
+**Original for comparison**
 
-<img src="../release-2/media/resource-diagnostics.svg" width="352" alt="Resource diagnostics on the release page">
+<img src="2026-12-31-world-foundry-2-card-artwork/resource-diagnostics.svg" width="352" alt="Three illustrative resource lifetimes. The third remains open.">
 
 ### Resource diagnostics 11–20
 
@@ -152,7 +152,7 @@ The original stays on the release card. An open circle marks allocation, a fille
 
 | | |
 |---|---|
-| **21 · Resource lanes**<br><img src="2026-12-31-world-foundry-2-card-artwork/resources-21.svg" width="352" alt="Resource lanes"> | **22 · Texture outlives its owner**<br><img src="2026-12-31-world-foundry-2-card-artwork/resources-22.svg" width="352" alt="Texture outlives its owner"> |
+| **21 · Resource lanes**<br><img src="2026-12-31-world-foundry-2-card-artwork/resources-21.svg" width="352" alt="Resource lanes"> | **22 · Texture outlives its owner (selected)**<br><img src="2026-12-31-world-foundry-2-card-artwork/resources-22.svg" width="352" alt="Texture outlives its owner"> |
 | **23 · Allocation staircase**<br><img src="2026-12-31-world-foundry-2-card-artwork/resources-23.svg" width="352" alt="Allocation staircase"> | **24 · Created and freed**<br><img src="2026-12-31-world-foundry-2-card-artwork/resources-24.svg" width="352" alt="Created and freed"> |
 | **25 · Lifetime brackets**<br><img src="2026-12-31-world-foundry-2-card-artwork/resources-25.svg" width="352" alt="Lifetime brackets"> | **26 · Live at this frame**<br><img src="2026-12-31-world-foundry-2-card-artwork/resources-26.svg" width="352" alt="Live at this frame"> |
 | **27 · Resource waterfall**<br><img src="2026-12-31-world-foundry-2-card-artwork/resources-27.svg" width="352" alt="Resource waterfall"> | **28 · Missing partner**<br><img src="2026-12-31-world-foundry-2-card-artwork/resources-28.svg" width="352" alt="Missing partner"> |
@@ -276,8 +276,8 @@ Only visible cards appear below. To restore a hidden card, change its `enabled` 
 | <img src="../release-2/media/frame-stepping-diagram.svg" width="352" alt="Debug playback controls paused at frame 42"> | **Frame stepping** · Diagram<br>Pause, advance one frame and resume playback. [Engine view](../release-2/media/frame-stepping.webp) |
 | <img src="../release-2/media/embedded-rendering.webp" width="352" alt="Moon Site 01 with its overview map during the countdown."> | **Embedded rendering** · Engine capture<br>Moon Site 01 with its overview map during the countdown. |
 | <img src="../release-2/media/live-object-changes-diagram.svg" width="352" alt="Changing X moves Ember to the right. Editor view shows a platform being edited."> | **Live object changes** · Diagram<br>Changing X moves Ember to the right. Editor view shows a platform being edited. |
-| <img src="2026-12-31-world-foundry-2-card-artwork/texture-memory.svg" width="352" alt="After upload the source slot clears and the GPU retains the texture."> | **Texture memory** · Diagram<br>After upload the source slot clears and the GPU retains the texture.<br>**Brief** · Follow a checker texture from CPU to GPU. Empty the source slot after upload while the textured cube stays visible. |
-| <img src="2026-12-31-world-foundry-2-card-artwork/resource-diagnostics.svg" width="352" alt="Three illustrative resource lifetimes. The third remains open."> | **Resource diagnostics** · Diagram<br>Three illustrative resource lifetimes. The third remains open.<br>**Brief** · Plot lifetimes for three allocations from a trace. Highlight the resource still open at the end of the interval. |
+| <img src="../release-2/media/texture-memory.svg" width="352" alt="After upload, the CPU slot is empty and the GPU keeps the patterned texture."> | **Texture memory** · Diagram<br>[17 · Unpin the source](#texture-memory-alternatives-1130)<br>After upload, the CPU slot is empty and the GPU keeps the patterned texture. |
+| <img src="../release-2/media/resource-diagnostics.svg" width="352" alt="The actor’s lifetime ends while its texture remains live beyond the dotted line."> | **Resource diagnostics** · Diagram<br>[22 · Texture outlives its owner](#resource-diagnostics-alternatives-1130)<br>The actor’s lifetime ends while its texture remains live beyond the dotted line. |
 | <img src="2026-12-31-world-foundry-2-card-artwork/memory-checks.svg" width="352" alt="The first overrun crosses a buffer boundary into its guard."> | **Memory checks** · Diagram<br>The first overrun crosses a buffer boundary into its guard.<br>**Brief** · Draw a write crossing the end of a buffer into a patterned guard region. Flag the first invalid byte. |
 | <img src="2026-12-31-world-foundry-2-card-artwork/level-memory-budgets.svg" width="352" alt="An override changes the video allocation without changing the other pool."> | **Level memory budgets** · Diagram<br>An override changes the video allocation without changing the other pool.<br>**Brief** · Compare the same level’s allocation bars before and after a video memory override. Label only verified sizes. |
 

@@ -1,30 +1,67 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" width="780" height="400" role="img">
-  <title>Three illustrative resource lifetimes. The third remains open.</title>
-  <defs>
-    <linearGradient id="sky" x2=".85" y2="1"><stop stop-color="#133f3d"/><stop offset="1" stop-color="#0f2028"/></linearGradient>
-    <pattern id="graph" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#83edc4" opacity=".14"/></pattern>
-  </defs>
-  <rect width="780" height="400" fill="url(#sky)"/>
-  <rect width="780" height="400" fill="url(#graph)"/>
-  <g stroke-linejoin="round" stroke-linecap="round" font-family="Space Grotesk,DejaVu Sans,sans-serif" font-weight="bold">
-  <text x="60" y="98" font-size="24" text-anchor="start" fill="#f2ede6">Mesh</text>
-  <path d="M206 90L468 90" stroke="#83edc4" stroke-width="10" fill="none" stroke-dasharray="none"/>
-  <circle cx="206" cy="90" r="11" fill="#10202a" stroke="#83edc4" stroke-width="3"/>
-  <circle cx="468" cy="90" r="11" fill="#83edc4" stroke="none" stroke-width="3"/>
-  <text x="60" y="190" font-size="24" text-anchor="start" fill="#f2ede6">Sound</text>
-  <path d="M308 182L572 182" stroke="#83edc4" stroke-width="10" fill="none" stroke-dasharray="none"/>
-  <circle cx="308" cy="182" r="11" fill="#10202a" stroke="#83edc4" stroke-width="3"/>
-  <circle cx="572" cy="182" r="11" fill="#83edc4" stroke="none" stroke-width="3"/>
-  <text x="60" y="282" font-size="24" text-anchor="start" fill="#f2ede6">Texture</text>
-  <path d="M398 274L708 274" stroke="#ffd598" stroke-width="10" fill="none" stroke-dasharray="none"/>
-  <circle cx="398" cy="274" r="11" fill="#10202a" stroke="#ffd598" stroke-width="3"/>
-  <g transform="translate(708 274) scale(1) rotate(0)" opacity="1">
-  <path d="M0 0L-17 -8L-14 0L-17 8Z" stroke="#ffd598" stroke-width="2" fill="#ffd598" stroke-dasharray="none"/>
-  </g>
-  <path d="M205 341L712 341" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
-  <g transform="translate(712 341) scale(1) rotate(0)" opacity="1">
-  <path d="M0 0L-17 -8L-14 0L-17 8Z" stroke="#77909d" stroke-width="2" fill="#77909d" stroke-dasharray="none"/>
-  </g>
-  <text x="113" y="349" font-size="23" text-anchor="middle" fill="#77909d">Time</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="400" viewBox="0 0 780 400" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" stroke-linejoin="round" stroke-linecap="round"><title>Texture outlives its owner</title>
+<rect x="0" y="0" width="780" height="400" rx="0" fill="#343359" stroke="none" stroke-width="4"/>
+<g transform="translate(134 133) rotate(0) scale(0.8)">
+<path d="M0 -65L0 -100" stroke="#ffd598" stroke-width="8" fill="none" stroke-dasharray="none"/>
+<circle cx="0" cy="-101" r="10" fill="#8edcff" stroke="none" stroke-width="4"/>
+<rect x="-47" y="55" width="38" height="29" rx="7" fill="#10202a" stroke="#77909d" stroke-width="4"/>
+<rect x="-71" y="1" width="24" height="45" rx="12" fill="#ffd598" stroke="none" stroke-width="4"/>
+<rect x="9" y="55" width="38" height="29" rx="7" fill="#10202a" stroke="#77909d" stroke-width="4"/>
+<rect x="47" y="1" width="24" height="45" rx="12" fill="#ffd598" stroke="none" stroke-width="4"/>
+<rect x="-48" y="-8" width="96" height="73" rx="16" fill="#ff765c" stroke="#10202a" stroke-width="4"/>
+<rect x="-65" y="-78" width="130" height="79" rx="18" fill="#ff765c" stroke="#10202a" stroke-width="4"/>
+<rect x="-53" y="-62" width="106" height="48" rx="10" fill="#10202a" stroke="none" stroke-width="4"/>
+<rect x="-31" y="-52" width="14" height="28" rx="7" fill="#8edcff" stroke="none" stroke-width="4"/>
+<rect x="17" y="-52" width="14" height="28" rx="7" fill="#8edcff" stroke="none" stroke-width="4"/>
+</g>
+<g transform="translate(134 297) rotate(0) scale(0.43)">
+<rect x="-82" y="-82" width="164" height="164" rx="9" fill="#10202a" stroke="#f2ede6" stroke-width="4"/>
+<rect x="-75" y="-75" width="23" height="23" rx="2" fill="#c7afff" stroke="none" stroke-width="1"/>
+<rect x="-50" y="-75" width="23" height="23" rx="2" fill="#ff765c" stroke="none" stroke-width="1"/>
+<rect x="-25" y="-75" width="23" height="23" rx="2" fill="#ffd598" stroke="none" stroke-width="1"/>
+<rect x="0" y="-75" width="23" height="23" rx="2" fill="#ffd598" stroke="none" stroke-width="1"/>
+<rect x="25" y="-75" width="23" height="23" rx="2" fill="#ff765c" stroke="none" stroke-width="1"/>
+<rect x="50" y="-75" width="23" height="23" rx="2" fill="#c7afff" stroke="none" stroke-width="1"/>
+<rect x="-75" y="-50" width="23" height="23" rx="2" fill="#ff765c" stroke="none" stroke-width="1"/>
+<rect x="-50" y="-50" width="23" height="23" rx="2" fill="#ffd598" stroke="none" stroke-width="1"/>
+<rect x="-25" y="-50" width="23" height="23" rx="2" fill="#83edc4" stroke="none" stroke-width="1"/>
+<rect x="0" y="-50" width="23" height="23" rx="2" fill="#83edc4" stroke="none" stroke-width="1"/>
+<rect x="25" y="-50" width="23" height="23" rx="2" fill="#ffd598" stroke="none" stroke-width="1"/>
+<rect x="50" y="-50" width="23" height="23" rx="2" fill="#ff765c" stroke="none" stroke-width="1"/>
+<rect x="-75" y="-25" width="23" height="23" rx="2" fill="#ffd598" stroke="none" stroke-width="1"/>
+<rect x="-50" y="-25" width="23" height="23" rx="2" fill="#83edc4" stroke="none" stroke-width="1"/>
+<rect x="-25" y="-25" width="23" height="23" rx="2" fill="#8edcff" stroke="none" stroke-width="1"/>
+<rect x="0" y="-25" width="23" height="23" rx="2" fill="#8edcff" stroke="none" stroke-width="1"/>
+<rect x="25" y="-25" width="23" height="23" rx="2" fill="#83edc4" stroke="none" stroke-width="1"/>
+<rect x="50" y="-25" width="23" height="23" rx="2" fill="#ffd598" stroke="none" stroke-width="1"/>
+<rect x="-75" y="0" width="23" height="23" rx="2" fill="#ffd598" stroke="none" stroke-width="1"/>
+<rect x="-50" y="0" width="23" height="23" rx="2" fill="#83edc4" stroke="none" stroke-width="1"/>
+<rect x="-25" y="0" width="23" height="23" rx="2" fill="#8edcff" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="23" height="23" rx="2" fill="#8edcff" stroke="none" stroke-width="1"/>
+<rect x="25" y="0" width="23" height="23" rx="2" fill="#83edc4" stroke="none" stroke-width="1"/>
+<rect x="50" y="0" width="23" height="23" rx="2" fill="#ffd598" stroke="none" stroke-width="1"/>
+<rect x="-75" y="25" width="23" height="23" rx="2" fill="#ff765c" stroke="none" stroke-width="1"/>
+<rect x="-50" y="25" width="23" height="23" rx="2" fill="#ffd598" stroke="none" stroke-width="1"/>
+<rect x="-25" y="25" width="23" height="23" rx="2" fill="#83edc4" stroke="none" stroke-width="1"/>
+<rect x="0" y="25" width="23" height="23" rx="2" fill="#83edc4" stroke="none" stroke-width="1"/>
+<rect x="25" y="25" width="23" height="23" rx="2" fill="#ffd598" stroke="none" stroke-width="1"/>
+<rect x="50" y="25" width="23" height="23" rx="2" fill="#ff765c" stroke="none" stroke-width="1"/>
+<rect x="-75" y="50" width="23" height="23" rx="2" fill="#c7afff" stroke="none" stroke-width="1"/>
+<rect x="-50" y="50" width="23" height="23" rx="2" fill="#ff765c" stroke="none" stroke-width="1"/>
+<rect x="-25" y="50" width="23" height="23" rx="2" fill="#ffd598" stroke="none" stroke-width="1"/>
+<rect x="0" y="50" width="23" height="23" rx="2" fill="#ffd598" stroke="none" stroke-width="1"/>
+<rect x="25" y="50" width="23" height="23" rx="2" fill="#ff765c" stroke="none" stroke-width="1"/>
+<rect x="50" y="50" width="23" height="23" rx="2" fill="#c7afff" stroke="none" stroke-width="1"/>
+</g>
+<path d="M249 132L504 132" stroke="#83edc4" stroke-width="9" fill="none" stroke-dasharray="none"/>
+<circle cx="249" cy="132" r="11" fill="#10202a" stroke="#83edc4" stroke-width="4"/>
+<circle cx="504" cy="132" r="11" fill="#83edc4" stroke="none" stroke-width="4"/>
+<path d="M249 295L707 295" stroke="#ffd598" stroke-width="9" fill="none" stroke-dasharray="none"/>
+<circle cx="249" cy="295" r="11" fill="#10202a" stroke="#ffd598" stroke-width="4"/>
+<path d="M683 295L713 295" stroke="#ffd598" stroke-width="6" fill="none" stroke-dasharray="none"/>
+<g transform="translate(713 295) rotate(0) scale(1)">
+<path d="M-18 -11L0 0 -18 11" stroke="#ffd598" stroke-width="6" fill="none" stroke-dasharray="none"/>
+</g>
+<text x="381" y="85" font-size="32" fill="#83edc4">Actor</text>
+<text x="407" y="248" font-size="32" fill="#ffd598">Texture</text>
+<path d="M504 165L504 350" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="6 8"/>
 </svg>

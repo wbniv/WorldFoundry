@@ -1251,14 +1251,14 @@
   },
   "resource-diagnostics": {
     "input_hashes": {
-      "docs/plans/2026-12-31-world-foundry-2-card-artwork/draw.mjs": "ca08b6c0a1493d280923caf8d2f6b63e3aa65b1018901baacd241a39c2a6795c"
+      "docs/plans/2026-12-31-world-foundry-2-card-artwork/options.mjs": "46e83d35eba81ac416f1f375dcd003c0b46fa2bbe41b2144b0225fad797060a5"
     },
     "inputs": [
-      "docs/plans/2026-12-31-world-foundry-2-card-artwork/draw.mjs"
+      "docs/plans/2026-12-31-world-foundry-2-card-artwork/options.mjs"
     ],
-    "output_hash": "14a17f182a338be324748013a0645f61aac9f0389cbccfa6690b7a8f20c4d900",
-    "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/resource-diagnostics.svg",
-    "source_hash": "14a17f182a338be324748013a0645f61aac9f0389cbccfa6690b7a8f20c4d900"
+    "output_hash": "11b23b5959b711c1d212ff29d6e1f787fc860b019572b70c81bae724549aed53",
+    "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/resources-22.svg",
+    "source_hash": "11b23b5959b711c1d212ff29d6e1f787fc860b019572b70c81bae724549aed53"
   },
   "room-bounds-warnings": {
     "input_hashes": {
@@ -1529,14 +1529,14 @@
   },
   "texture-memory": {
     "input_hashes": {
-      "docs/plans/2026-12-31-world-foundry-2-card-artwork/draw.mjs": "ca08b6c0a1493d280923caf8d2f6b63e3aa65b1018901baacd241a39c2a6795c"
+      "docs/plans/2026-12-31-world-foundry-2-card-artwork/options.mjs": "46e83d35eba81ac416f1f375dcd003c0b46fa2bbe41b2144b0225fad797060a5"
     },
     "inputs": [
-      "docs/plans/2026-12-31-world-foundry-2-card-artwork/draw.mjs"
+      "docs/plans/2026-12-31-world-foundry-2-card-artwork/options.mjs"
     ],
-    "output_hash": "5062b5e6a20316f846afb98eb08b7e35a2de230195e5646a51cbe519dcbde9aa",
-    "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/texture-memory.svg",
-    "source_hash": "5062b5e6a20316f846afb98eb08b7e35a2de230195e5646a51cbe519dcbde9aa"
+    "output_hash": "4c129ad54472dc74cfc5b31b789578572bf92c432d7eaeb4cdf570463c5baa27",
+    "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/texture-17.svg",
+    "source_hash": "4c129ad54472dc74cfc5b31b789578572bf92c432d7eaeb4cdf570463c5baa27"
   },
   "tide_harbour": {
     "output_hash": "28fc387c1d09e2d630fc13802316d74e50d06e6bc9a7a8c9fa1d979c33052839",

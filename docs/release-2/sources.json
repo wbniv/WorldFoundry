@@ -812,9 +812,9 @@
   },
   "resource-diagnostics": {
     "inputs": [
-      "docs/plans/2026-12-31-world-foundry-2-card-artwork/draw.mjs"
+      "docs/plans/2026-12-31-world-foundry-2-card-artwork/options.mjs"
     ],
-    "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/resource-diagnostics.svg"
+    "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/resources-22.svg"
   },
   "room-bounds-warnings": {
     "inputs": [
@@ -993,9 +993,9 @@
   },
   "texture-memory": {
     "inputs": [
-      "docs/plans/2026-12-31-world-foundry-2-card-artwork/draw.mjs"
+      "docs/plans/2026-12-31-world-foundry-2-card-artwork/options.mjs"
     ],
-    "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/texture-memory.svg"
+    "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/texture-17.svg"
   },
   "tide_harbour": {
     "quality": 86,
