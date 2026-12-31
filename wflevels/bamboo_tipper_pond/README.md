@@ -12,6 +12,8 @@ The lantern shows the hour and the koi shows the minute. The bamboo tube tips on
 
 Choose **Time → Time of day → Night** and toggle **Pond → Lantern light**. The lantern keeps its place on the clock. Its paper remains readable with the switch off. With the switch on, the [Lamp](../../docs/howto/lighting.md#lamps-in-a-place) travels with the hour marker and lights the ripple crests, nearby stones and water.
 
+[Drag between the two views and inspect the cast1 FPS traces](../../docs/diagnostics/2026-12-31-pond-lantern/index.html). The lit pond averaged 29.29 FPS at 1080p. The slowest five seconds averaged 24.6 FPS at 11–16 seconds, compared with 30.0 FPS in the same window with the lamp off.
+
 | [Night with the lamp off](../../docs/diagnostics/2026-12-31-pond-lantern/off.png) | [Night with the lamp on](../../docs/diagnostics/2026-12-31-pond-lantern/on.png) |
 |---|---|
 | ![Unlit pond at 18:13:14](../../docs/diagnostics/2026-12-31-pond-lantern/off.png) | ![Warm pool of light and illuminated ripples at 18:13:14](../../docs/diagnostics/2026-12-31-pond-lantern/on.png) |

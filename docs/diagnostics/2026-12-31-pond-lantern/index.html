@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The floating lantern · Bamboo Tipper and Pond</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0c1721;color:#e0edf0;font:17px/1.5 Lato,Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1000px,95%);margin:30px auto}
+header,.bar{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+h1,h2,p,figure{margin:0}
+h1,h2{color:#fff2cf}h1{font-size:clamp(26px,4vw,36px)}h2{font-size:23px}
+p{margin:.65em 0}
+small{color:#ffc976;font-size:14px;letter-spacing:.08em;font-weight:bold;text-transform:uppercase}
+section{background:#152733;padding:22px;margin:24px 0}
+button{background:#203946;border:1px solid #647b83;border-radius:5px;color:inherit;font:inherit;padding:5px 18px;cursor:pointer}
+input{accent-color:#ffc976;flex:1;min-width:20px;cursor:ew-resize}
+.controls{display:flex;gap:12px;margin:14px 0;align-items:center}
+#scene{position:relative;cursor:ew-resize;touch-action:pan-y;--x:44%}
+img,svg{display:block;width:100%;height:auto}
+#dark{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+#edge{position:absolute;top:0;bottom:0;left:var(--x);border-left:2px solid white}
+figcaption,.note{font-size:15px;color:#c0d5df}
+#on{color:#ffcf7b}#off{color:#9fe3fc}
+table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:16px}
+.scroll{overflow:auto}
+td,th{border-bottom:1px solid #37505b;padding:8px 5px;text-align:right}
+td:first-child,th:first-child{text-align:left}
+a{color:#ffd285}
+@media(max-width:620px){section{padding:12px}button{font-size:15px;padding:4px 9px}body{font-size:16px}}
+</style>
+<main>
+<header><h1>The floating lantern</h1><small>Bamboo Tipper and Pond · Night</small></header>
+<p>Drag across the pond to compare the same moment at 18:13:14. Watch the ripples and the two stones closest to the lantern.</p>
+<figure>
+<div id="scene">
+<img src="on.png" alt="Warm highlights on the water and the closest stones">
+<img id="dark" src="off.png" alt="Moonlight on the pond without the lantern spilling light">
+<div id="edge"></div>
+</div>
+<div class="controls">
+<button id="off">Lamp off</button>
+<input id="split" type="range" min="0" max="100" value="44" aria-label="Percentage of the view with the lamp off">
+<button id="on">Lamp on</button>
+</div>
+<figcaption>The images come from the desktop renderer. The counters in the corner belong to that test machine. Use <b>Pond → Lantern light</b> to try this in the clock.</figcaption>
+</figure>
+<section>
+<div class="bar"><h2>FPS along the pond drift</h2><small>Cast1 · 1920 × 1080</small></div>
+<p>The lamp averaged <b>29.29 FPS</b> over the matched route. Both passes slowed most at 11–16 seconds, the view shown above. They reached 25.0 and 24.2 FPS there, averaging <b>24.6 FPS</b> with the lamp on and <b>30.0 FPS</b> off. At 37–42 seconds both settings held 29.9 FPS.</p>
+<p><b style="color:#9fe3fc">Lamp off · dashed</b> &nbsp; <b style="color:#ffcf7b">Lamp on · solid</b></p>
+<svg viewBox="0 0 950 260" role="img" aria-label="Frames per second by camera second, averaged over the two passes"></svg>
+<div class="scroll"><table>
+<thead><tr><th>Night</th><th>Run 1 FPS</th><th>Run 2 FPS</th><th>Mean FPS</th><th>Lowest 5 s</th><th>Long frames</th><th>Worst scanlines</th></tr></thead>
+<tbody></tbody>
+</table></div>
+<p id="runs"></p>
+<p class="note">The full runs include switches. For each setting the graph counts presented frames per second, dropping two seconds at either end of the minute. The lowest five seconds use both passes at matching camera positions. A long frame spans three or more refreshes after rounding. Scanlines are normalized equivalents at 59.94 Hz and 1,125 scanlines per refresh. Physical scanout was not measured.</p>
+</section>
+<h2>How the comparison works</h2>
+<p>One diagnostic build repeats 18:13. The lamp follows the hour marker while the koi, tipper, water, camera and wind repeat their motion. The live light switch changes every minute. The full autumn maple stays at age 120 with seed 42. Sway, ripples, mipmapping and the FPS counter stay on.</p>
+<p class="note">Chromecast HD · J‑4290ae696166 · Two 128-second runs after four seconds of warmup each. The temporary benchmark uses the pond diagnostics package <code style="overflow-wrap:anywhere">org.worldfoundry.wf_game.pondfoliage</code>. The regular clock follows local time.</p>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+const scene=el('scene'),split=el('split');
+function update(value){
+  split.value=value;
+  scene.style.setProperty('--x',split.value+'%');
+  el('edge').hidden=split.value==='0'||split.value==='100';
+}
+split.oninput=()=>update(split.value);
+el('on').onclick=()=>update(0);
+el('off').onclick=()=>update(100);
+function drag(e){
+  const box=scene.getBoundingClientRect();
+  update(Math.round(100*(e.clientX-box.left)/box.width));
+}
+scene.onpointerdown=e=>{scene.setPointerCapture(e.pointerId);drag(e)};
+scene.onpointermove=e=>{if(scene.hasPointerCapture(e.pointerId))drag(e)};
+scene.ondragstart=()=>false;
+</script>
+<script src="fps.js"></script>
+<script>
+const x=t=>42+(t-2)*15.8,y=f=>223-f*3.45;
+const text=(x,y,t)=>'<text x="'+x+'" y="'+y+'" fill="#c6d9df" font-size="18" text-anchor="middle">'+t+'</text>';
+let graph='<rect x="'+x(11)+'" y="16" width="79" height="207" fill="#394246"/>';
+for(let f=0;f<=60;f+=10)graph+=text(18,y(f)+6,f)+'<line x1="42" x2="927" y1="'+y(f)+'" y2="'+y(f)+'" stroke="#38535d"/>';
+for(const t of [2,10,20,30,40,50,58])graph+=text(x(t),249,t+' s');
+for(const [i,m] of results.modes.entries()){
+  const ink=i?'#ffcf7b':'#9fe3fc';
+  const path=m.counts.map((v,j)=>(j?'L':'M')+x(2.5+j).toFixed(1)+' '+y(v).toFixed(1)).join('');
+  graph+='<path d="'+path+'" fill="none" stroke="'+ink+'" stroke-width="'+(i?3:5)+'" stroke-dasharray="'+(i?'none':'9 5')+'"/>';
+  const row=[i?'Lamp on':'Lamp off',...m.runs.map(f=>f.toFixed(2)),m.fps.toFixed(2),
+    m.low.toFixed(1)+' FPS at '+m.at+'–'+(m.at+5)+' s',m.long,m.worst.toLocaleString('en-US')];
+  document.querySelector('tbody').insertRow().innerHTML=row.map(v=>'<td>'+v+'</td>').join('');
+}
+document.querySelector('svg').innerHTML=graph;
+el('runs').innerText=results.full.map((r,i)=>'Run '+(i+1)+' averaged '+r.fps.toFixed(2)+' FPS with '+r.long+' long frames.').join(' ');
+</script>
+</html>
