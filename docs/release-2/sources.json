@@ -1,11 +1,6 @@
 {
   "4k-support": {
-    "source": "docs/diagnostics/android-4k-baseline-2026-11-25/cast2-bamboo/input-frame-003.png",
-    "inputs": [
-      "docs/diagnostics/android-4k-baseline-2026-11-25/cast2-bamboo/logcat.txt"
-    ],
-    "quality": 92,
-    "width": 1920
+    "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/4k-support.svg"
   },
   "about-sheets": {
     "quality": 90,
@@ -698,6 +693,7 @@
     "width": 860
   },
   "packed-audio": {
+    "enabled": false,
     "inputs": [
       "docs/plans/2026-12-31-world-foundry-2-card-artwork/draw.mjs"
     ],

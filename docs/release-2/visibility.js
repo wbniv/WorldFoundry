@@ -12,6 +12,7 @@ const disabledCards = new Set([
   "mm_practice",
   "mm_practice_blender",
   "mm_practice_blender_rt",
+  "packed-audio",
   "show-framerate",
   "smoke-detail",
   "soundfont-subsets",

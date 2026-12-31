@@ -1,16 +1,8 @@
 {
   "4k-support": {
-    "input_hashes": {
-      "docs/diagnostics/android-4k-baseline-2026-11-25/cast2-bamboo/logcat.txt": "2d709472c9f5df1b0be68d6c03b9c9c44917f92dbc879eff74a8f30b068e481d"
-    },
-    "inputs": [
-      "docs/diagnostics/android-4k-baseline-2026-11-25/cast2-bamboo/logcat.txt"
-    ],
-    "output_hash": "09018a2142c8f1dfb07c8d9cddbd49b13f9e919501ebedcdd8eb3795f0fc19d4",
-    "quality": 92,
-    "source": "docs/diagnostics/android-4k-baseline-2026-11-25/cast2-bamboo/input-frame-003.png",
-    "source_hash": "e4b6fd1764f58b5ed247b95d27cd58423da5d3cdd746dc3b4882bf2dce8b6fe1",
-    "width": 1920
+    "output_hash": "e7c33c16afcfd4d46314d2fd90cab8ceaf1ec85062b38420840956c488e263e1",
+    "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/4k-support.svg",
+    "source_hash": "e7c33c16afcfd4d46314d2fd90cab8ceaf1ec85062b38420840956c488e263e1"
   },
   "about-sheets": {
     "output_hash": "8cc8695be9f767ad67057d8285e51b57f116c59bc93d14c5201206d84ba9738f",

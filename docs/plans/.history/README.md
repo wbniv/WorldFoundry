@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/e657a1fba) | Show incremental level and bundle builds in the release gallery |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/f7c91781d) | Keep hidden release cards in JSON and refresh debugger, Moon, editor and robot artwork |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/6f051cfce) | Clarify lighting, face orientation and CMake changes and show 4K support |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/8bc4448ee) | Pair lighting and mesh diagrams with runtime views and refresh release card captures |
@@ -233,6 +234,10 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+e657a1fba	author	Will Norris
+e657a1fba	added	1
+e657a1fba	deleted	1
+e657a1fba	files	1
 f7c91781d	author	Will Norris
 f7c91781d	added	1
 f7c91781d	deleted	1

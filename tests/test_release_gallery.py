@@ -61,7 +61,7 @@ def test_gallery_art_and_languages():
     assert {'condo_639_640_touch', 'condo_639_640_tour', 'balcony_window',
             'mm_practice', 'mm_practice_blender', 'mm_practice_blender_rt',
             'style_flat_anime', 'style_flat_realistic'} <= images & disabled
-    assert {'level-picker', 'desktop-builds',
+    assert {'level-picker', 'desktop-builds', 'packed-audio',
             'frame-rate-mailbox', 'show-framerate', 'soundfont-subsets',
             'desktop-navigation', 'hold-to-repeat', 'smoke-detail',
             'device-performance-tiers'} <= disabled
@@ -91,7 +91,8 @@ def test_gallery_art_and_languages():
         'Lua 5.4', 'Forth', 'Fennel', 'JavaScript', 'Wren', 'PILOT', 'WebAssembly'}
     assert 'neural-forth' in titles
     assert 'Particle effects' in titles
-    assert {'Frame rate', '4K support', 'Incremental builds'} <= titles
+    assert {'Frame rate', '4K support', 'Incremental builds', 'Level picker'} <= titles
+    assert '4k-support.svg' in artwork
     assert titles.isdisjoint({'Frame rate mailbox', 'Show framerate', 'SoundFont subsets',
                               'Desktop navigation', 'Hold to repeat', 'Smoke detail presets'})
     assert {'asset-browser.webp', 'browser_player.webp', 'per-object-scale.webp'} <= artwork
