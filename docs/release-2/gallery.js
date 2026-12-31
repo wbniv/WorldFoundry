@@ -23,55 +23,61 @@ function element(parent, tag, text) {
   return node;
 }
 
-const cards = features.map(([category, title, copy, image]) => {
-  const card = element(get('#cards'), 'article');
-  if (image !== undefined) {
-    const button = element(card, 'button');
-    button.className = 'photo';
-    button.setAttribute('aria-label', 'Enlarge ' + title);
-    const img = element(button, 'img');
-    img.alt = '';
-    img.loading = 'lazy';
-    img.src = imagePath(image);
-    button.onclick = () => {
-      get('dialog img').src = img.src;
-      get('#title').textContent = title;
-      get('dialog p').textContent = copy;
-      dialog.showModal();
-    };
-  }
-  const body = element(card, 'div');
-  body.className = 'copy';
-  element(body, 'div', category).className = 'tag';
-  element(body, 'h3', title);
-  element(body, 'p', copy);
-  return {card, category, keywords: [category, title, copy].join(' ').toLowerCase()};
-});
+function gallery(section, entries, noun) {
+  const find = selector => section.querySelector(selector);
+  const cards = entries.map(([category, title, copy, image]) => {
+    const card = element(find('.cards'), 'article');
+    if (image !== undefined) {
+      const button = element(card, 'button');
+      button.className = 'photo';
+      button.setAttribute('aria-label', 'Enlarge ' + title);
+      const img = element(button, 'img');
+      img.alt = '';
+      img.loading = 'lazy';
+      img.src = imagePath(image);
+      button.onclick = () => {
+        get('dialog img').src = img.src;
+        get('#title').textContent = title;
+        get('dialog p').textContent = copy;
+        dialog.showModal();
+      };
+    }
+    const body = element(card, 'div');
+    body.className = 'copy';
+    element(body, 'div', category).className = 'tag';
+    element(body, 'h3', title);
+    element(body, 'p', copy);
+    return {card, category, keywords: [category, title, copy].join(' ').toLowerCase()};
+  });
 
-const search = get('input');
-const categories = ['All', ...new Set(cards.map(item => item.category).sort())];
-const buttons = categories.map(name => {
-  const button = element(get('#filters'), 'button', name);
-  button.onclick = () => filter(name);
-  return button;
-});
-let selected = 'All';
-function filter(name) {
-  selected = name;
-  buttons.forEach(button => button.setAttribute('aria-pressed', button.textContent === name));
-  const words = search.value.trim().toLowerCase().split(/\s+/);
-  let count = 0;
-  for (const {card, category, keywords} of cards) {
-    card.hidden = (name !== 'All' && name !== category) || !words.every(word => keywords.includes(word));
-    if (!card.hidden) count++;
+  const search = find('input');
+  const categories = ['All', ...new Set(cards.map(item => item.category).sort())];
+  const buttons = categories.map(name => {
+    const button = element(find('.filters'), 'button', name);
+    button.onclick = () => filter(name);
+    return button;
+  });
+  let selected = 'All';
+  function filter(name) {
+    selected = name;
+    buttons.forEach(button => button.setAttribute('aria-pressed', button.textContent === name));
+    const words = search.value.trim().toLowerCase().split(/\s+/);
+    let count = 0;
+    for (const {card, category, keywords} of cards) {
+      card.hidden = (name !== 'All' && name !== category) || !words.every(word => keywords.includes(word));
+      if (!card.hidden) count++;
+    }
+    find('.total').textContent = count + ' ' + noun + (count === 1 ? '' : 's');
+    find('.empty').hidden = count !== 0;
   }
-  get('#total').textContent = count + (count === 1 ? ' feature' : ' features');
-  get('#empty').hidden = count !== 0;
-}
-search.oninput = () => filter(selected);
-get('#empty button').onclick = () => {
-  search.value = '';
+  search.oninput = () => filter(selected);
+  find('.empty button').onclick = () => {
+    search.value = '';
+    filter('All');
+    search.focus();
+  };
   filter('All');
-  search.focus();
-};
-filter('All');
+}
+
+gallery(get('#features'), features, 'feature');
+gallery(get('#demos'), Object.values(demos), 'demo');
