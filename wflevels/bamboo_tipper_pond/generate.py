@@ -198,7 +198,7 @@ texture_uv(actor('GardenBackdrop','platform',background,fields=switch(700)))
 landscape.sky(HERE, actor)
 bank, shrubs = landscape.bank()
 texture_uv(actor('Bank','platform',bank,fields=switch(704)))
-hedge = actor('Shrubs','platform',shrubs,fields=switch(704)).data
+hedge = actor('Shrubs','platform',shrubs,fields=switch(709)).data
 uv = hedge.uv_layers.new(name='UVMap')
 for poly in hedge.polygons:
     offset = .5 * (poly.index % 2)
@@ -370,7 +370,7 @@ for word, key, default in [('sky', 'Sky dome', 1), ('rim', 'Rim lantern', 1),
                            ('row', 'Bamboo row', 0)]:
     lines.append(f": bp-{word} {settings} {fields[key]['index']} property@ if else drop {default} then ;")
 lines += [
-    ': bp-garden bp-sky dup 0 = 700 write-mailbox dup 704 write-mailbox',
+    ': bp-garden bp-sky dup 0 = 700 write-mailbox dup 704 write-mailbox dup 709 write-mailbox',
     ' dup bp-look-tod 3 < * 701 write-mailbox dup bp-look-tod 3 = * 702 write-mailbox',
     ' bp-look-tod 4 = * 703 write-mailbox',
     ' bp-rim dup 0 = 705 write-mailbox dup 706 write-mailbox bp-look-tod 3 >= * 707 write-mailbox ;',

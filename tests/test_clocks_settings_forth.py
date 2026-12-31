@@ -162,6 +162,7 @@ def test_live_clock_settings_change_the_director_output(level, tmp_path):
                             clock.setting(owner, field_ids[field], value)
                         status, dsp, rsp, writes = clock.frame(12*3600)
                         assert (status, dsp, rsp) == (0, 0, 0)
+                        assert writes[-1, 709] == sky
                         assert [bool(writes[-1, m]) for m in range(700, 708)] == [
                             1-sky, sky*(look < 3), sky*(look == 3), sky*(look == 4), sky,
                             1-rim, rim, rim*(look >= 3)]

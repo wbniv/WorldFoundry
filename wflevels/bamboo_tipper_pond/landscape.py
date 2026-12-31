@@ -94,18 +94,19 @@ def bank():
             a, b = strip(x, y), strip(*edge[i+1]) if i < 19 else strip(*end)
             for j in range(4):
                 mesh.face([a[j], a[j+1], b[j+1], b[j]], 'moss')
-            if turn and rng.random() < .80:
+            # One broken line of foliage at the crest. Avoid stacks of cutouts
+            # down the slope, especially on the right of the tipper approach.
+            if turn and i % 2 == 0 and rng.random() < .88:
                 x, y, z = a[1]
-                for layer in range(3):
-                    angle = math.atan2(y, x) + rng.uniform(-.75, .75)
-                    r = rng.uniform(1., 2.45)
-                    u, v = r * math.cos(angle), r * math.sin(angle)
-                    h = r * rng.uniform(.77, 1.16)
-                    offset = .8 - layer*.72
-                    cx, cy = x + offset*u/r, y + offset*v/r
-                    base = z - .9
-                    bushes.face([(cx-v, cy+u, base), (cx+v, cy-u, base),
-                                 (cx+v+.28*u, cy-u+.28*v, base+h),
-                                 (cx-v+.28*u, cy+u+.28*v, base+h)], 'thicket')
+                angle = math.atan2(y, x) + rng.uniform(-.48, .48)
+                r = rng.uniform(1.4, 2.1)
+                u, v = r * math.cos(angle), r * math.sin(angle)
+                h = r * rng.uniform(.68, 1.04)
+                offset = rng.uniform(-.35, .25)
+                cx, cy = x + offset*u/r, y + offset*v/r
+                base = z - .56
+                bushes.face([(cx-v, cy+u, base), (cx+v, cy-u, base),
+                             (cx+v+.28*u, cy-u+.28*v, base+h),
+                             (cx-v+.28*u, cy+u+.28*v, base+h)], 'thicket')
         edge = [(-y, x) for x, y in edge]
     return mesh, bushes
