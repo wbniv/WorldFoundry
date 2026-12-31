@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" width="780" height="400" role="img">
-  <title>Matched ambient illumination in an authoring viewport and a player.</title>
+  <title>Ambient light fills the dark side of a sphere under the same key light.</title>
   <defs>
     <linearGradient id="sky" x2=".85" y2="1"><stop stop-color="#173f50"/><stop offset="1" stop-color="#101e31"/></linearGradient>
     <pattern id="graph" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#8edcff" opacity=".14"/></pattern>
@@ -7,100 +7,50 @@
   <rect width="780" height="400" fill="url(#sky)"/>
   <rect width="780" height="400" fill="url(#graph)"/>
   <g stroke-linejoin="round" stroke-linecap="round" font-family="Space Grotesk,DejaVu Sans,sans-serif" font-weight="bold">
-  <rect x="51.5" y="77.5" width="265" height="225" rx="12" fill="#10202a" stroke="#ffd598" stroke-width="4"/>
-  <path d="M184 302.5L184 324.5" stroke="#ffd598" stroke-width="6" fill="none" stroke-dasharray="none"/>
-  <path d="M123.05 325.5L244.95 325.5" stroke="#ffd598" stroke-width="5" fill="none" stroke-dasharray="none"/>
-  <g transform="translate(184 182) scale(1) rotate(0)" opacity="1">
-  <circle cx="0" cy="7" r="93" fill="none" stroke="#c7afff" stroke-width="2"/>
-  <g transform="translate(0 7) scale(1) rotate(0)" opacity="1">
-  <path d="M0 -82L0 -73" stroke="#c7afff" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(195 0) scale(1) rotate(0)" opacity="1">
+  <defs><radialGradient id="direct" cx="28%" cy="24%" r="74%">
+      <stop stop-color="#f2ede6"/><stop offset=".33" stop-color="#ffd598"/>
+      <stop offset=".63" stop-color="#c28347"/>
+      <stop offset=".83" stop-color="#10202a"/>
+      <stop offset="1" stop-color="#10202a"/></radialGradient></defs>
+  <text x="0" y="54" font-size="31" text-anchor="middle" fill="#f2ede6">Ambient off</text>
+  <ellipse cx="22" cy="322" rx="134" ry="19" fill="#10202a"/>
+  <circle cx="0" cy="198" r="116" fill="url(#direct)" stroke="#77909d" stroke-width="2"/>
   </g>
-  <g transform="translate(0 7) scale(1) rotate(30)" opacity="1">
-  <path d="M0 -82L0 -73" stroke="#c7afff" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(585 0) scale(1) rotate(0)" opacity="1">
+  <defs><radialGradient id="fill" cx="28%" cy="24%" r="74%">
+      <stop stop-color="#f2ede6"/><stop offset=".33" stop-color="#ffd598"/>
+      <stop offset=".63" stop-color="#c7afff"/>
+      <stop offset=".83" stop-color="#1c526d"/>
+      <stop offset="1" stop-color="#285349"/></radialGradient></defs>
+  <text x="0" y="54" font-size="31" text-anchor="middle" fill="#8edcff">Ambient on</text>
+  <ellipse cx="22" cy="322" rx="134" ry="19" fill="#10202a"/>
+  <circle cx="0" cy="198" r="116" fill="url(#fill)" stroke="#8edcff" stroke-width="2"/>
+  <g transform="translate(0 198) scale(1) rotate(-35)" opacity="1">
+  <path d="M175 0L131 0" stroke="#8edcff" stroke-width="4" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(131 0) scale(1) rotate(180)" opacity="1">
+  <path d="M0 0L-17 -8L-14 0L-17 8Z" stroke="#8edcff" stroke-width="2" fill="#8edcff" stroke-dasharray="none"/>
   </g>
-  <g transform="translate(0 7) scale(1) rotate(60)" opacity="1">
-  <path d="M0 -82L0 -73" stroke="#c7afff" stroke-width="3" fill="none" stroke-dasharray="none"/>
   </g>
-  <g transform="translate(0 7) scale(1) rotate(90)" opacity="1">
-  <path d="M0 -82L0 -73" stroke="#c7afff" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(0 198) scale(1) rotate(0)" opacity="1">
+  <path d="M175 0L131 0" stroke="#8edcff" stroke-width="4" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(131 0) scale(1) rotate(180)" opacity="1">
+  <path d="M0 0L-17 -8L-14 0L-17 8Z" stroke="#8edcff" stroke-width="2" fill="#8edcff" stroke-dasharray="none"/>
   </g>
-  <g transform="translate(0 7) scale(1) rotate(120)" opacity="1">
-  <path d="M0 -82L0 -73" stroke="#c7afff" stroke-width="3" fill="none" stroke-dasharray="none"/>
   </g>
-  <g transform="translate(0 7) scale(1) rotate(150)" opacity="1">
-  <path d="M0 -82L0 -73" stroke="#c7afff" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(0 198) scale(1) rotate(35)" opacity="1">
+  <path d="M175 0L131 0" stroke="#8edcff" stroke-width="4" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(131 0) scale(1) rotate(180)" opacity="1">
+  <path d="M0 0L-17 -8L-14 0L-17 8Z" stroke="#8edcff" stroke-width="2" fill="#8edcff" stroke-dasharray="none"/>
   </g>
-  <g transform="translate(0 7) scale(1) rotate(180)" opacity="1">
-  <path d="M0 -82L0 -73" stroke="#c7afff" stroke-width="3" fill="none" stroke-dasharray="none"/>
   </g>
-  <g transform="translate(0 7) scale(1) rotate(210)" opacity="1">
-  <path d="M0 -82L0 -73" stroke="#c7afff" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(0 198) scale(1) rotate(70)" opacity="1">
+  <path d="M175 0L131 0" stroke="#8edcff" stroke-width="4" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(131 0) scale(1) rotate(180)" opacity="1">
+  <path d="M0 0L-17 -8L-14 0L-17 8Z" stroke="#8edcff" stroke-width="2" fill="#8edcff" stroke-dasharray="none"/>
   </g>
-  <g transform="translate(0 7) scale(1) rotate(240)" opacity="1">
-  <path d="M0 -82L0 -73" stroke="#c7afff" stroke-width="3" fill="none" stroke-dasharray="none"/>
   </g>
-  <g transform="translate(0 7) scale(1) rotate(270)" opacity="1">
-  <path d="M0 -82L0 -73" stroke="#c7afff" stroke-width="3" fill="none" stroke-dasharray="none"/>
   </g>
-  <g transform="translate(0 7) scale(1) rotate(300)" opacity="1">
-  <path d="M0 -82L0 -73" stroke="#c7afff" stroke-width="3" fill="none" stroke-dasharray="none"/>
-  </g>
-  <g transform="translate(0 7) scale(1) rotate(330)" opacity="1">
-  <path d="M0 -82L0 -73" stroke="#c7afff" stroke-width="3" fill="none" stroke-dasharray="none"/>
-  </g>
-  <path d="M0 -54L60 -27V36L0 64L-60 36V-27Z" stroke="#f2ede6" stroke-width="3" fill="#c7afff" stroke-dasharray="none"/>
-  <path d="M-60 -27L0 0L60 -27M0 0V64" stroke="#f2ede6" stroke-width="3" fill="none" stroke-dasharray="none"/>
-  </g>
-  <text x="184" y="366" font-size="25" text-anchor="middle" fill="#ffd598">Blender</text>
-  <rect x="463.5" y="77.5" width="265" height="225" rx="12" fill="#10202a" stroke="#83edc4" stroke-width="4"/>
-  <path d="M596 302.5L596 324.5" stroke="#83edc4" stroke-width="6" fill="none" stroke-dasharray="none"/>
-  <path d="M535.05 325.5L656.95 325.5" stroke="#83edc4" stroke-width="5" fill="none" stroke-dasharray="none"/>
-  <g transform="translate(596 182) scale(1) rotate(0)" opacity="1">
-  <circle cx="0" cy="7" r="93" fill="none" stroke="#c7afff" stroke-width="2"/>
-  <g transform="translate(0 7) scale(1) rotate(0)" opacity="1">
-  <path d="M0 -82L0 -73" stroke="#c7afff" stroke-width="3" fill="none" stroke-dasharray="none"/>
-  </g>
-  <g transform="translate(0 7) scale(1) rotate(30)" opacity="1">
-  <path d="M0 -82L0 -73" stroke="#c7afff" stroke-width="3" fill="none" stroke-dasharray="none"/>
-  </g>
-  <g transform="translate(0 7) scale(1) rotate(60)" opacity="1">
-  <path d="M0 -82L0 -73" stroke="#c7afff" stroke-width="3" fill="none" stroke-dasharray="none"/>
-  </g>
-  <g transform="translate(0 7) scale(1) rotate(90)" opacity="1">
-  <path d="M0 -82L0 -73" stroke="#c7afff" stroke-width="3" fill="none" stroke-dasharray="none"/>
-  </g>
-  <g transform="translate(0 7) scale(1) rotate(120)" opacity="1">
-  <path d="M0 -82L0 -73" stroke="#c7afff" stroke-width="3" fill="none" stroke-dasharray="none"/>
-  </g>
-  <g transform="translate(0 7) scale(1) rotate(150)" opacity="1">
-  <path d="M0 -82L0 -73" stroke="#c7afff" stroke-width="3" fill="none" stroke-dasharray="none"/>
-  </g>
-  <g transform="translate(0 7) scale(1) rotate(180)" opacity="1">
-  <path d="M0 -82L0 -73" stroke="#c7afff" stroke-width="3" fill="none" stroke-dasharray="none"/>
-  </g>
-  <g transform="translate(0 7) scale(1) rotate(210)" opacity="1">
-  <path d="M0 -82L0 -73" stroke="#c7afff" stroke-width="3" fill="none" stroke-dasharray="none"/>
-  </g>
-  <g transform="translate(0 7) scale(1) rotate(240)" opacity="1">
-  <path d="M0 -82L0 -73" stroke="#c7afff" stroke-width="3" fill="none" stroke-dasharray="none"/>
-  </g>
-  <g transform="translate(0 7) scale(1) rotate(270)" opacity="1">
-  <path d="M0 -82L0 -73" stroke="#c7afff" stroke-width="3" fill="none" stroke-dasharray="none"/>
-  </g>
-  <g transform="translate(0 7) scale(1) rotate(300)" opacity="1">
-  <path d="M0 -82L0 -73" stroke="#c7afff" stroke-width="3" fill="none" stroke-dasharray="none"/>
-  </g>
-  <g transform="translate(0 7) scale(1) rotate(330)" opacity="1">
-  <path d="M0 -82L0 -73" stroke="#c7afff" stroke-width="3" fill="none" stroke-dasharray="none"/>
-  </g>
-  <path d="M0 -54L60 -27V36L0 64L-60 36V-27Z" stroke="#f2ede6" stroke-width="3" fill="#c7afff" stroke-dasharray="none"/>
-  <path d="M-60 -27L0 0L60 -27M0 0V64" stroke="#f2ede6" stroke-width="3" fill="none" stroke-dasharray="none"/>
-  </g>
-  <text x="596" y="366" font-size="25" text-anchor="middle" fill="#83edc4">World Foundry</text>
-  <path d="M341 187L439 187" stroke="#ffd598" stroke-width="4" fill="none" stroke-dasharray="none"/>
-  <g transform="translate(439 187) scale(1) rotate(0)" opacity="1">
-  <path d="M0 0L-17 -8L-14 0L-17 8Z" stroke="#ffd598" stroke-width="2" fill="#ffd598" stroke-dasharray="none"/>
-  </g>
-  <text x="390" y="51" font-size="28" text-anchor="middle" fill="#c7afff">Ambient fill</text>
+  <path d="M390 36L390 364" stroke="#77909d" stroke-width="2" fill="none" stroke-dasharray="6 10"/>
   </g>
 </svg>

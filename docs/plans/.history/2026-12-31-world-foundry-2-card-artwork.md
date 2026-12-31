@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/8bc4448ee) | Pair lighting and mesh diagrams with runtime views and refresh release card captures |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/c3bbb2fb9) | Show the desktop impasto study in the release gallery and artwork plan |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/805a58de1) | Show runtime captures alongside geometry diagrams and feature Gompa snowfall |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/6649ebb37) | Illustrate all 169 release cards and track their reviewed artwork sources |
@@ -9,6 +10,10 @@
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/1e3e9f92e) | Plan dedicated artwork for every World Foundry 2.0 card |
 
 <!--history-meta v1
+8bc4448ee	author	Will Norris
+8bc4448ee	added	27
+8bc4448ee	deleted	14
+8bc4448ee	files	1
 c3bbb2fb9	author	Will Norris
 c3bbb2fb9	added	6
 c3bbb2fb9	deleted	6

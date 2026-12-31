@@ -1,6 +1,4 @@
 // Editable vector plates for the release artwork plan. Run with Node.
-import {execFileSync} from 'node:child_process';
-import {fileURLToPath} from 'node:url';
 import {readFileSync,writeFileSync} from 'node:fs';
 const ink='#f2ede6', gold='#ffd598', mint='#83edc4', ice='#8edcff', red='#ff765c',
   purple='#c7afff', dim='#77909d', dark='#10202a', none='none';
@@ -82,15 +80,20 @@ function mountain(x,y,s,c){
   },s);
 }
 group='geometry';
-card('backface-culling','The camera sees the front face. The other face points away.',()=>{
-  path('M104 202L365 76M104 202L474 328',dim,3,none,'9 10');
-  rect(50,167,66,66,gold);path('M116 187L149 167V233L116 213Z',gold,3,gold);
-  text(100,280,'Camera',gold);
-  path('M330 64L294 282L486 331Z',mint,4,'#22625e');
-  path('M330 64L486 331L681 186Z',red,4,none,'12 9');
-  arrow(370,226,203,169,mint,6);circle(370,226,6,ink);
-  arrow(499,194,634,111,red,6);circle(499,194,6,ink);
-  text(346,346,'Front',mint,27);text(590,70,'Back',red,27);
+card('backface-culling','A front-facing triangle is drawn. A reversed triangle is culled.',()=>{
+  // The same camera and projected triangle, with the face normal reversed.
+  line(390,44,390,356,dim,2,'6 10');
+  for(const [x,facing] of [[0,true],[390,false]]) layer(x,0,()=>{
+    const c=facing?mint:red;
+    text(195,60,facing?'Front face':'Back face',c,31);
+    path('M101 196L204 108M101 196L211 278',dim,2,none,'6 7');
+    rect(27,177,46,38,gold,none,6);
+    path('M74 187L98 175V217L74 205Z',gold,2,gold);
+    path('M204 108L211 278L295 203Z',c,4,facing?'#22625e':none,facing?'':'10 8');
+    arrow(237,196,facing?121:351,196,c,6);
+    circle(237,196,7,ink);
+    tag(195,338,facing?'Drawn':'Culled',c,168,27);
+  });
 });
 card('deformed-surfaces','The normal turns with a tilted face.',()=>{
   for(let [x,a] of [[213,0],[574,-32]]){
@@ -137,19 +140,22 @@ card('mipmapping','A checkerboard texture sampled from successively smaller leve
   }
   for(const [a,b] of [[288,338],[476,539],[621,675]])arrow(a,193,b,193,gold);
 });
-card('ambient-light-from-blender','Matched ambient illumination in an authoring viewport and a player.',()=>{
-  for(let [x,c,label] of [[184,gold,'Blender'],[596,mint,'World Foundry']]){
-    screen(x,190,265,225,c);
-    layer(x,182,()=>{
-      circle(0,7,93,none,purple,2);
-      for(let i=0;i<12;i++) layer(0,7,()=>line(0,-82,0,-73,purple,3),1,i*30);
-      path('M0 -54L60 -27V36L0 64L-60 36V-27Z',ink,3,purple);
-      path('M-60 -27L0 0L60 -27M0 0V64',ink,3);
-    });
-    text(x,366,label,c,25);
-  }
-  arrow(341,187,439,187);
-  text(390,51,'Ambient fill',purple,28);
+card('ambient-light-from-blender','Ambient light fills the dark side of a sphere under the same key light.',()=>{
+  for(const [x,on] of [[195,false],[585,true]]) layer(x,0,()=>{
+    const id=on?'fill':'direct';
+    write(`<defs><radialGradient id="${id}" cx="28%" cy="24%" r="74%">
+      <stop stop-color="${ink}"/><stop offset=".33" stop-color="${gold}"/>
+      <stop offset=".63" stop-color="${on?purple:'#c28347'}"/>
+      <stop offset=".83" stop-color="${on?'#1c526d':dark}"/>
+      <stop offset="1" stop-color="${on?'#285349':dark}"/></radialGradient></defs>`);
+    text(0,54,on?'Ambient on':'Ambient off',on?ice:ink,31);
+    write(`<ellipse cx="22" cy="322" rx="134" ry="19" fill="${dark}"/>`);
+    circle(0,198,116,'url(#'+id+')',on?ice:dim,2);
+    if(on) for(const a of [-35,0,35,70]){
+      layer(0,198,()=>arrow(175,0,131,0,ice,4),1,a);
+    }
+  });
+  line(390,36,390,364,dim,2,'6 10');
 });
 card('key-lighting','Parallel light rays brighten the facing side of a cube.',()=>{
   text(163,76,'Key light',gold,32);
@@ -215,23 +221,8 @@ group='controls';
 function slider(x,y,w,k,c){
   line(x,y,x+w,y,dim,9);line(x,y,x+w*k,y,c,9);circle(x+w*k,y,16,dark,c,6);
 }
-card('hold-to-repeat','Hold the key through the first delay to repeat the action.',()=>{
-  tag(126,116,'Hold →',gold,156,25);
-  path('M232 154H268V85H657V154H715',gold,5);
-  for(const x of [268,478,538,598,658]){
-    line(x,162,x,267,dim,2,'4 9');circle(x,213,9,mint);
-  }
-  text(373,193,'Delay',ink,21);
-  slider(83,292,615,.934,mint);
-});
-card('desktop-navigation','Select a row with a pointer and return using Backspace.',()=>{
-  for(let i=0;i<3;i++){
-    rect(69,78+i*80,303,63,i===1?mint:dark,dim);
-    text(96,118+i*80,['Level','Display','Sound'][i],i===1?dark:ice,25,'start');
-  }
-  cursor(268,185);tag(551,189,'⌫   Backspace',gold,262,27);
-  path('M650 239V300H420',gold,5);head(420,300,180,gold);
-});
+
+
 card('short-menu-presses','A brief tap between two frame boundaries reaches the menu.',()=>{
   for(let [x,l] of [[185,'Frame A'],[449,'Frame B']]){
     line(x,85,x,321,dim,3,'8 10');text(x,65,l,ice);
@@ -282,15 +273,7 @@ card('google-tv-screensavers','The same landscape scene composed for wide and ta
 });
 
 group='engines';
-card('smoke-detail','Light, Balanced and Full smoke detail on the same train at Walden Pond.',()=>{
-  for(const [i,name] of ['Light','Balanced','Full'].entries()){
-    const file=new URL('plume-'+name.toLowerCase()+'.png',smokeDir);
-    const crop=execFileSync('convert',[fileURLToPath(file),'-crop','182x280+564+32','+repage','png:-']);
-    write(`<image x="${i*260}" width="260" height="400" href="data:image/png;base64,${crop.toString('base64')}"/>`);
-    tag(130+i*260,343,name,ink,194,29);
-  }
-  for(const x of [260,520]) line(x,0,x,400,ink,5);
-});
+
 
 card('static-mesh-culling','Buildings outside the camera view are excluded.',()=>{
   path('M388 319L130 50H650Z',ice,3,'#225556');
@@ -436,14 +419,19 @@ card('debian-packages','APT delivers the command line tools and Blender add-on.'
     head(437,y,0,ice);tag(585,y,t,mint,235,24);
   }
 });
-card('desktop-builds','CMake generates a build tree and the desktop game starts.',()=>{
-  tag(137,191,'CMake',gold,164,30);
-  path('M223 191H284V87H333M284 191H333M284 191V295H333',dim,4);
-  for(const y of [87,191,295]){
-    rect(334,y-27,88,54,dark,mint);
-    for(let i=0;i<3;i++)line(350,y-12+12*i,403-i*9,y-12+12*i,mint,3);
+card('desktop-builds','One CMake source list feeds both development and release builds.',()=>{
+  for(let i=2;i>=0;i--){
+    rect(79-i*10,96+i*11,135,158,dark,ice,8,3);
   }
-  arrow(433,191,506,191);screen(618,192,211,152,ice);mountain(618,228,.93,ice);
+  for(let i=0;i<5;i++)line(102,130+i*22,189-(i%2)*29,130+i*22,ice,5);
+  text(138,326,'Source list',ice,26);
+  arrow(238,187,295,187,gold);
+  tag(389,187,'CMake',gold,164,30);
+  path('M472 187H505V103H547M505 187V271H547',mint,4);
+  for(const [y,label] of [[103,'Development'],[271,'Release']]){
+    head(547,y,0,mint);
+    tag(654,y,label,mint,190,24);
+  }
 });
 card('local-ci','The local workstation runs its build and tests together.',()=>{
   screen(390,172,525,260,ice);
