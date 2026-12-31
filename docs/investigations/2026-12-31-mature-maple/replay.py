@@ -35,7 +35,8 @@ def settings():
     return obj['owner'], {k: int(v['id']) for k, v in fields.items()}
 
 
-def director(script):
+def director(script, keys=KEYS, modes=MODES):
+    assert len(modes) == 6 and all(len(row) == len(keys) for row in modes.values())
     owner, fields = settings()
     script = script.replace('INDEXOF_WALL_HOUR read-mailbox', '10').replace(
         'INDEXOF_WALL_MINUTE read-mailbox', '8')
@@ -47,29 +48,31 @@ def director(script):
         f': bench-set >r dup r@ bench-get <> if dup {owner} r@ property! drop then r> bench-get = ;',
     ]
     checks = []
-    for n, key in enumerate(KEYS):
-        off = [i for i, values in enumerate(MODES.values()) if not values[n]]
+    for n, key in enumerate(keys):
+        off = [i for i, values in enumerate(modes.values()) if not values[n]]
+        assert off and key in fields
         condition = ' '.join(f'bench-mode {i} ='+(' |' if j else '') for j, i in enumerate(off))
         checks.append(f'{condition} if 0 else 1 then {fields[key]} bench-set')
     checks.extend(f"{fields[key]} bench-get 1 =" for key in ['Show framerate', 'Mipmapping'])
     words.append(': bench-ok '+' '.join(v+(' *' if i else '') for i, v in enumerate(checks))+' ;')
+    hidden = ' '.join(f'0 {i} write-mailbox' for i in (103,104,105,109,131,132))
     words.append(': bench-tree INDEXOF_WALL_SECOND read-mailbox 4 / dup floor - 122 write-mailbox '
-                 'bench-ok if m-tree else 0 103 write-mailbox 0 104 write-mailbox 0 105 write-mailbox then ;')
+                 f'bench-ok if m-tree else {hidden} then ;')
     assert script.count(': bp-tick ') == script.count('m-clock m-tree') == 1
     return script.replace(': bp-tick ', ' '.join(words)+' : bp-tick ').replace(
         'm-clock m-tree', 'm-clock bench-tree')
 
 
-def prepare():
-    dest = OUT/LEVEL
+def prepare(out=OUT, keys=KEYS, modes=MODES):
+    dest = out/LEVEL
     dest.mkdir(parents=True, exist_ok=True)
     for pattern in ('*.iff', '*.tga', '*-standalone.iff.txt', 'textile.flags'):
         for f in SOURCE.glob(pattern):
             shutil.copy(f, dest/f.name)
     lev = LEVEL+'.lev'
-    (dest/lev).write_text(director((SOURCE/lev).read_text()))
+    (dest/lev).write_text(director((SOURCE/lev).read_text(), keys, modes))
     subprocess.run(['bash', 'wftools/wf_blender/build_level_binary.sh', LEVEL], cwd=ROOT,
-                   env=dict(os.environ, WF_LEVEL_DIR=str(dest), WF_LEVEL_OUT_DIR=str(OUT),
+                   env=dict(os.environ, WF_LEVEL_DIR=str(dest), WF_LEVEL_OUT_DIR=str(out),
                             WF_ROTATION_TIMER='1'), check=True)
     data = (dest/'Perm.ruv').read_bytes()
     assert sum(struct.unpack_from('<H', data, i+46)[0] & 1 for i in range(12, len(data), 48)) == 7
