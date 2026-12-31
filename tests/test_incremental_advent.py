@@ -22,7 +22,9 @@ def test_advent_rebuilds_only_the_affected_bundle(tmp_path):
     for name in ("advent-levels.sh", "build_node.py", "schema_access.py", "level_artifacts.py", "level_schema_inputs.py"):
         shutil.copy(ROOT / "scripts" / name, scripts / name)
     write("scripts/level-build.sh", "wf_level_build_tools() { :; }\n")
-    write("scripts/level_manifest.py", "class M: ids=('advent_24_buildings',)\ndef read(_): return M()\n")
+    for script in ("level_manifest.py", "pack-game-bundle.py"):
+        shutil.copy(ROOT / "scripts" / script, tmp_path / "scripts" / script)
+    shutil.copy(ROOT / "wflevels/advent.manifest", write("wflevels/advent.manifest", ""))
     write("scripts/advent_dependencies.py", '''import sys
 mode = sys.argv[2]
 name = "advent_24_buildings" + ("_screensaver" if mode == "dream" else "")
@@ -38,7 +40,7 @@ else:
     write("wfsource/source/game/shell-menu.fth", "menu shell")
     write("wfsource/source/game/ui-font.wfga", "font")
     write("wfsource/source/oas/.fixture", "")
-    write("wflevels/advent-menu.manifest", "manifest")
+    write("wflevels/advent-menu.manifest", "level advent_24_buildings-standalone.iff | Calendar\n")
     for name in ("advent_24_buildings", "advent_24_buildings_screensaver"):
         write(f"wflevels/{name}/source.txt", name)
         write(f"wflevels/{name}/build.sh", f'''#!/bin/sh

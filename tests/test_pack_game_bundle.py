@@ -31,9 +31,12 @@ def test_game_bundle_tracks_its_actual_inputs(tmp_path, game, levels):
         path = tmp_path / name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(name)
+    manifest = tmp_path / "wflevels" / (("smb-menu" if game == "smb" else game) + ".manifest")
     if game == "smb-menu":
-        (tmp_path / "wflevels/smb-menu.manifest").write_text("title Game\nprompt Choose\n" +
+        manifest.write_text("title Game\nprompt Choose\n" +
             "".join(f"level {name}-standalone.iff | {name}\n" for name in levels))
+    else:
+        shutil.copyfile(ROOT / "wflevels" / manifest.name, manifest)
     def pack(output):
         subprocess.run([sys.executable, "scripts/pack-game-bundle.py", game, output], cwd=tmp_path, check=True)
     count = tmp_path / "count"
@@ -49,11 +52,9 @@ def test_game_bundle_tracks_its_actual_inputs(tmp_path, game, levels):
     (tmp_path / paths[0]).write_text("changed font")
     pack("output/cd.iff")
     assert count.read_text() == "4"
-    if game == "smb-menu":
-        manifest = tmp_path / "wflevels/smb-menu.manifest"
-        manifest.write_text(manifest.read_text().replace("title Game", "title New Game"))
-        pack("output/cd.iff")
-        assert count.read_text() == "5"
+    manifest.write_text(manifest.read_text() + "\n# changed manifest\n")
+    pack("output/cd.iff")
+    assert count.read_text() == "5"
     before = int(count.read_text())
     recipe = scripts / "pack-game-bundle.py"
     recipe.write_text(recipe.read_text() + "\n# changed recipe\n")

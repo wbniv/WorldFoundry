@@ -13,7 +13,11 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent
-LEVELS = [ROOT / f"wflevels/tide_spike_{v}-standalone.iff" for v in "abcdnvg"]
+sys.path.insert(0, str(ROOT / "scripts"))
+import level_manifest
+
+MANIFEST = ROOT / "wflevels/tide_spike.manifest"
+LEVELS = [MANIFEST.parent / e.file for e in level_manifest.read(MANIFEST).entries]
 BUNDLE = ROOT / "wflevels/tide_spike_cd.iff"
 ASSETS = ROOT / "android/screensaver/src/tidespike/assets"
 
@@ -38,7 +42,8 @@ def main():
     if missing:
         print("levels not built:", *missing, file=sys.stderr)
         return 2
-    subprocess.run([str(cdpack), str(ROOT / "wfsource/source/game/shell.fth"), *map(str, LEVELS), "-o", str(BUNDLE)], cwd=ROOT, check=True)
+    subprocess.run([sys.executable, "scripts/pack-game-bundle.py", "tide_spike", str(BUNDLE)],
+                   cwd=ROOT, check=True, env=dict(os.environ, WF_CDPACK=str(cdpack.resolve())))
     if b"UIFT" not in BUNDLE.read_bytes()[:2048]:
         print("cdpack is stale: rebuild wftools/cdpack-rs to include the UI font", file=sys.stderr)
         return 1

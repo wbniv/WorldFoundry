@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_single_bundle_shares_state_and_tracks_inputs(tmp_path):
-    for name in ("build_node.py", "pack-single-aquarium.py"):
+    for name in ("build_node.py", "pack-game-bundle.py", "level_manifest.py"):
         (tmp_path / "scripts").mkdir(exist_ok=True)
         shutil.copyfile(ROOT / "scripts" / name, tmp_path / "scripts" / name)
     packer = tmp_path / "wftools/cdpack-rs/target/release/cdpack"
@@ -21,14 +21,10 @@ def test_single_bundle_shares_state_and_tracks_inputs(tmp_path):
         path.write_text(name)
     default = "wflevels/aquarium-cd.iff"
     inputs = ["wftools/cdpack-rs/target/release/cdpack", "wfsource/source/game/ui-font.wfga", "wfsource/source/game/shell.fth", "wflevels/aquarium-standalone.iff"]
-    command = [inputs[0], inputs[2], inputs[3], "-o", default]
-    cli = [sys.executable, "scripts/build_node.py", "--state", "build-docker/build-nodes/aquarium-single-bundle.json"]
-    for name in inputs:
-        cli += ["--input", name]
-    cli += ["--output", default, "--", *command]
-    subprocess.run(cli, cwd=tmp_path, check=True)
+    shutil.copy(ROOT / "wflevels/aquarium.manifest", tmp_path / "wflevels")
     def pack(output):
-        subprocess.run([sys.executable, "scripts/pack-single-aquarium.py", output], cwd=tmp_path, check=True)
+        subprocess.run([sys.executable, "scripts/pack-game-bundle.py", "aquarium", output], cwd=tmp_path, check=True)
+    pack(default)
     count = tmp_path / "count"
     pack(default)
     assert count.read_text() == "1"

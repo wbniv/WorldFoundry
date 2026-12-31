@@ -73,8 +73,8 @@ pack_release() {
     # one-room level's cooked perm page (2048 x 1920 since b7ebf8f5d) needs; a 1024 x 1024 perm limit aborts
     # the app at load (docs/plans/2026-12-04-single-room-levels-use-perm-vram.md, "Defaults change").
     printf '%s\n' '--vram-slot-width=2048' '--vram-slot-height=2048' > "$out/wf_args.txt"
-    "$cdpack" wfsource/source/game/shell.fth wflevels/advent_24_buildings_screensaver-standalone.iff -o "$out/cd.iff"
-    "$cdpack" wfsource/source/game/shell-menu.fth --manifest wflevels/advent-menu.manifest -o "$out/menu-cd.iff"
+    python3 scripts/pack-game-bundle.py advent "$out/cd.iff"
+    python3 scripts/pack-game-bundle.py advent-menu "$out/menu-cd.iff"
 }
 
 update_in_container() {
@@ -112,22 +112,9 @@ update_in_container() {
 
     log "asset bundles: android/screensaver/build/advent-assets"
     local out=android/screensaver/build/advent-assets
-    local cdpack=wftools/cdpack-rs/target/release/cdpack
     mkdir -p "$out"
-    step python3 scripts/build_node.py --state build-docker/build-nodes/advent-dream-bundle.json \
-        --input "$cdpack" --input wfsource/source/game/shell.fth --input wfsource/source/game/ui-font.wfga \
-        --input wflevels/advent_24_buildings_screensaver-standalone.iff \
-        --output "$out/cd.iff" -- "$cdpack" wfsource/source/game/shell.fth \
-        wflevels/advent_24_buildings_screensaver-standalone.iff -o "$out/cd.iff"
-    local bundle_inputs=(--input "$cdpack" --input wfsource/source/game/shell-menu.fth
-        --input wfsource/source/game/ui-font.wfga --input wflevels/advent-menu.manifest)
-    local id
-    for id in $(python3 -c 'import sys; sys.path.insert(0, "scripts"); import level_manifest; print(" ".join(level_manifest.read("wflevels/advent-menu.manifest").ids))'); do
-        bundle_inputs+=(--input "wflevels/$id-standalone.iff")
-    done
-    step python3 scripts/build_node.py --state build-docker/build-nodes/advent-menu-bundle.json \
-        "${bundle_inputs[@]}" --output "$out/menu-cd.iff" -- \
-        "$cdpack" wfsource/source/game/shell-menu.fth --manifest wflevels/advent-menu.manifest -o "$out/menu-cd.iff"
+    step python3 scripts/pack-game-bundle.py advent "$out/cd.iff"
+    step python3 scripts/pack-game-bundle.py advent-menu "$out/menu-cd.iff"
     step python3 scripts/build_node.py --state build-docker/build-nodes/advent-args.json \
         --output "$out/wf_args.txt" -- python3 -c \
         'from pathlib import Path; Path("android/screensaver/build/advent-assets/wf_args.txt").write_text("--vram-slot-width=2048\n--vram-slot-height=2048\n")'

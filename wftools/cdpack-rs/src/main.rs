@@ -17,7 +17,7 @@
 //! it (docs/plans/2026-10-17-settings-editor-font.md). --no-ui-font leaves it out, for that test.
 
 use std::fs;
-use std::io::Write;
+use std::io::{Read, Write};
 use std::path::Path;
 use std::process;
 
@@ -134,13 +134,6 @@ fn write_u32_le(buf: &mut Vec<u8>, v: u32) {
     buf.extend_from_slice(&v.to_le_bytes());
 }
 
-fn pad_to_sector(buf: &mut Vec<u8>) {
-    let rem = buf.len() % SECTOR;
-    if rem != 0 {
-        buf.resize(buf.len() + (SECTOR - rem), 0);
-    }
-}
-
 const USAGE: &str = "Usage: cdpack <shel.fth> <L0.iff> [<L1.iff> ...] -o <cd.iff>\n       \
                      cdpack <shel.fth> --manifest <menu.manifest> -o <cd.iff>\n\n\
                      --manifest  levels and their menu names, one `level <path> | <name>` per line\n            \
@@ -154,6 +147,21 @@ const USAGE: &str = "Usage: cdpack <shel.fth> <L0.iff> [<L1.iff> ...] -o <cd.iff
 fn usage() -> ! {
     eprintln!("{}", USAGE);
     process::exit(1);
+}
+
+// Direct callers (including one-off device builds) may have no build-node
+// state. Compare against the actual sectors, including padding, before opening
+// the output for writing. Bounded memory and no sidecar in packaged assets.
+fn matches_bundle(path: &Path, size: usize, parts: &[&[u8]]) -> bool {
+    let mut file = match fs::File::open(path) {
+        Ok(f) if f.metadata().map(|m| m.is_file() && m.len() == size as u64).unwrap_or(false) => f,
+        _ => return false,
+    };
+    let mut buf = [0; 65536];
+    parts.iter().all(|part| part.chunks(buf.len()).all(|chunk| {
+        let piece = &mut buf[..chunk.len()];
+        file.read_exact(piece).is_ok() && piece == chunk
+    }))
 }
 
 fn main() {
@@ -345,35 +353,23 @@ fn main() {
     write_u32_le(&mut sector1, algn_data_len1 as u32);
     sector1.resize(SECTOR, 0);
 
-    // ── Write output ─────────────────────────────────────────────────────────
+    let zeros = [0u8; SECTOR];
+    let mut parts: Vec<&[u8]> = vec![&sector0, &sector1];
+    for bytes in level_data.iter().chain(menu.iter()).chain(ui_font.iter()) {
+        parts.push(bytes);
+        parts.push(&zeros[..(SECTOR - bytes.len() % SECTOR) % SECTOR]);
+    }
+    debug_assert_eq!(parts.iter().map(|p| p.len()).sum::<usize>(), total_file_size);
+    if matches_bundle(Path::new(out_path), total_file_size, &parts) {
+        eprintln!("cdpack: up to date: {}", out_path);
+        return;
+    }
     let mut out = fs::File::create(out_path).unwrap_or_else(|e| {
         eprintln!("error: creating {}: {}", out_path, e);
         process::exit(1);
     });
-
-    out.write_all(&sector0).unwrap();
-    out.write_all(&sector1).unwrap();
-
-    for (lvl, &off) in level_data.iter().zip(level_offsets.iter()) {
-        // Sanity: current write position should match expected offset
-        let _ = off;   // offset already validated by construction
-        out.write_all(lvl).unwrap();
-        let padded = (lvl.len() + SECTOR - 1) / SECTOR * SECTOR;
-        let pad = padded - lvl.len();
-        if pad > 0 {
-            let zeros = vec![0u8; pad];
-            out.write_all(&zeros).unwrap();
-        }
-    }
-    if let Some(m) = &menu {
-        out.write_all(m).unwrap();
-        let pad = (m.len() + SECTOR - 1) / SECTOR * SECTOR - m.len();
-        out.write_all(&vec![0u8; pad]).unwrap();
-    }
-    if let Some(f) = &ui_font {
-        out.write_all(f).unwrap();
-        let pad = (f.len() + SECTOR - 1) / SECTOR * SECTOR - f.len();
-        out.write_all(&vec![0u8; pad]).unwrap();
+    for part in parts {
+        out.write_all(part).unwrap();
     }
 
     let meta = fs::metadata(out_path).unwrap();

@@ -20,10 +20,10 @@ def main():
     sha = git('rev-parse', '--verify', args.ref + '^{commit}').decode().strip()
     manifests = ['wflevels/clocks-menu.manifest', 'wflevels/aquarium-menu.manifest',
                  'wflevels/smb-menu.manifest', 'wflevels/main-cd.manifest']
-    single_levels = ['aquarium', 'condo_639_640', 'snowgoons', 'qbert_practice']
+    manifests += [f'wflevels/{game}.manifest' for game in ('aquarium', 'condo', 'snowgoons', 'qbert')]
     paths = ['wftools/cdpack-rs', 'wfsource/source/game/shell.fth',
              'wfsource/source/game/shell-menu.fth', 'wfsource/source/game/ui-font.wfga',
-             *(f'wflevels/{name}-standalone.iff' for name in single_levels), *manifests]
+             *manifests]
     manifest_levels = {}
     for manifest in manifests:
         manifest_levels[manifest] = []
@@ -50,13 +50,12 @@ def main():
         recipes = {
             'clocks': [game / 'shell-menu.fth', '--manifest', scratch / manifests[0]],
             'aquarium-menu': [game / 'shell-menu.fth', '--manifest', scratch / manifests[1]],
-            'aquarium': [game / 'shell.fth', scratch / 'wflevels/aquarium-standalone.iff'],
             'smb-menu': [game / 'shell-menu.fth', '--manifest', scratch / manifests[2]],
             'smb': [game / 'shell.fth', *(scratch / p for p in manifest_levels[manifests[2]])],
             'desktop': [game / 'shell.fth', *(scratch / p for p in manifest_levels[manifests[3]])],
         }
-        for name in single_levels[1:]:
-            recipes[name] = [game / 'shell.fth', scratch / f'wflevels/{name}-standalone.iff']
+        for manifest in manifests[4:]:
+            recipes[Path(manifest).stem] = [game / 'shell.fth', *(scratch / p for p in manifest_levels[manifest])]
         for name, inputs in recipes.items():
             hashes = []
             for attempt in (1, 2):

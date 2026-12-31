@@ -89,9 +89,9 @@ def test_condo_flavor_and_art():
 
 def test_condo_tasks_and_device_script():
     tasks = yaml.safe_load((REPO / "Taskfile.yml").read_text())["tasks"]
-    # the task names the game; scripts/pack-game-bundle.py holds which levels that game packs (since e32da1324)
+    # the task names the game; its manifest holds which levels that game packs (since e32da1324)
     assert "pack-game-bundle.py condo" in str(tasks["build-cd-iff-condo"]["cmds"])
-    assert re.search(r'"condo":\s*\["condo_639_640"\]', (REPO / "scripts/pack-game-bundle.py").read_text())
+    assert (REPO / "wflevels/condo.manifest").read_text().split()[:2] == ["level", "condo_639_640-standalone.iff"]
     alias = tasks["chromecast-condo"]["cmds"][0]
     assert alias["task"] == "chromecast:check" and alias["vars"]["APP"] == "condo"
     body = SCRIPT.read_text()

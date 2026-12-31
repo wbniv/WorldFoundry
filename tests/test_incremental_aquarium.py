@@ -23,13 +23,15 @@ def test_aquarium_update_skips_and_rebuilds_only_affected_tank(tmp_path):
         shutil.copy(ROOT / "scripts" / name, dest)
     write("scripts/level-build.sh", "wf_level_build_tools() { :; }\n")
     write("scripts/update-plant-atlas.py", "pass\n")
-    write("scripts/level_manifest.py", f"class M: ids={('aquarium', *TANKS)!r}\ndef read(*args): return M()\n")
+    for script in ("level_manifest.py", "pack-game-bundle.py"):
+        shutil.copy(ROOT / "scripts" / script, tmp_path / "scripts" / script)
+    shutil.copy(ROOT / "wflevels/aquarium.manifest", write("wflevels/aquarium.manifest", ""))
     # The real card attaches to a real level; here each tank's picture only has to be a build input.
     write("scripts/aquarium_about.py", "from pathlib import Path\nCARDS = dict.fromkeys(" + repr(("aquarium", *TANKS)) + ")\n"
           "def inputs(tank, root):\n    return [root / 'cards' / (tank + '.png')]\n")
     for tank in ("aquarium", *TANKS):
         write(f"cards/{tank}.png", "picture")
-    write("wflevels/aquarium-menu.manifest", "menu")
+    write("wflevels/aquarium-menu.manifest", "".join(f"level {n}-standalone.iff | {n}\n" for n in ("aquarium", *TANKS)))
     write("wfsource/source/game/shell-menu.fth", "menu")
     write("wfsource/source/game/shell.fth", "shell")
     write("wfsource/source/game/ui-font.wfga", "font")

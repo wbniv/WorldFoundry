@@ -1169,7 +1169,7 @@ tasks:
       # The same recipe as build-cd-iff with one level: shell.fth's first run writes LEVEL_TO_RUN = 0,
       # the aquarium never writes it, so the game stays in the tank. The generated bundle is rebuilt
       # when its standalone level, shell, font or packer changes.
-      - python3 scripts/pack-single-aquarium.py '{{.CD_OUT}}'
+      - python3 scripts/pack-game-bundle.py aquarium '{{.CD_OUT}}'
 
   build-cd-iff-aquarium-menu:
     desc: "Update Aquarium levels and their menu bundle using content-based dependencies."
@@ -1851,8 +1851,8 @@ tasks:
       - python3 scripts/pack-game-bundle.py smb-menu wflevels/smb-menu-cd.iff
       - python3 scripts/pack-game-bundle.py snowgoons wflevels/snowgoons-cd.iff
       - python3 scripts/pack-game-bundle.py qbert wflevels/qbert-cd.iff
-      - python3 scripts/pack-single-aquarium.py wflevels/aquarium-cd.iff
-      - wftools/cdpack-rs/target/release/cdpack wfsource/source/game/shell-menu.fth --manifest wflevels/aquarium-menu.manifest -o wflevels/aquarium-menu-cd.iff
+      - python3 scripts/pack-game-bundle.py aquarium wflevels/aquarium-cd.iff
+      - python3 scripts/pack-game-bundle.py aquarium-menu wflevels/aquarium-menu-cd.iff
       - python3 scripts/pack-clocks-bundle.py
 
   levels-census:
