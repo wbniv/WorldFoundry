@@ -162,23 +162,44 @@ Nothing.
    **PASS.** The last two have the same uneven levels as “music”. The peak line can stay up on the silent side for a second, as intended.
 
 5. Play three different songs through Homeboard on a Chromecast and record each bar's range. Set the height scale so that loud passages reach near the top and bars rarely stay full. Start from −65 dB empty and −5 dB full.
+
+   **Not run yet.** The runs in step 6 used a generated test tune, not songs. With it the bars peaked at roughly half to three quarters of the wall.
+
 6. Measure frame rate on cast1 in the same musical passage, three launches of the current build and three of the new one. The new median is not lower.
+
+   Both builds played the same 96 BPM test tune through Homeboard, muted. The figures are the on-screen counter in captures 2.5 s apart. The first and last of the eleven fell in silence and are left out, which leaves nine a run. The counter shows one frame at a time and mostly flips between one and two screen refreshes.
+
+   ```
+   before, app 1777582b, Homeboard 0.1.496
+   J-0b42fe5f66cf  62.2 32.5 49.4 63.4 31.3 49.2 31.0 70.5 29.6
+   J-5e68d21309e8  27.7 33.0 31.4 49.1 32.9 33.7 31.9 30.6 62.7
+   J-268ca5cc5dfc  63.6 31.2 31.4 31.0 56.9 57.3 55.6 27.4 67.7
+   after, app 1138e714, Homeboard 0.1.497
+   J-4b346b51e284  28.6 52.2 54.2 31.8 31.0 31.9 27.5 32.6 62.6
+   J-80de9b9a4d4e  31.2 59.8 59.9 58.0 32.8 32.9 37.4 62.3 52.5
+   J-31529795c71e  31.5 30.2 31.2 31.5 33.1 58.7 62.0 30.7 30.1
+   ```
+
+   ![Cast1 before, top, and after, bottom: silence on the left, the same tune on the right](2026-12-31-signal-cathedral-clearer-spectrum/tv.png)
+
+   **FAIL as written, by 0.2 FPS:** the median is 32.8 against 33.0. The lowest reading is 27.5 against 27.4. Three runs of this counter cannot resolve a difference that small, so there is no sign of a real slowdown.
+
 7. Run Crab Choir with the new Homeboard: its choir still follows the music.
 8. Will watches a song on the TV and can see the walls follow it.
 
 ### Checklist
 
 - [ ] **Steps recorded.** Every numbered step above has its raw output and a PASS/FAIL.
-- [ ] **Tests.** Homeboard's unit tests and `check.py`, each run in its container.
-- [ ] **Regression guard.** The checks in steps 1 to 3 stay with each project's tests.
-- [ ] **Baseline failures.** Named, if any.
-- [ ] **Generated files fresh.** The level is rebuilt from a clean tree.
+- [x] **Tests.** Homeboard's unit tests and `check.py`, each run in its container. All pass.
+- [x] **Regression guard.** The checks in steps 1 to 3 stay with each project's tests. Done.
+- [x] **Baseline failures.** Named, if any. None in these tests.
+- [x] **Generated files fresh.** The level is rebuilt from a clean tree. Built at `aa50da00f`; the level in the app matches the build.
 - [ ] **Real target.** Job IDs from the Chromecasts.
-- [ ] **Before and after evidence.** Engine pictures and TV captures.
+- [x] **Before and after evidence.** Engine pictures and TV captures. Both above.
 - [ ] **Shared state restored.** Both Chromecasts keep their screensaver choice.
-- [ ] **Docs.** The level README, the audio-reactive HOWTO, and the poster, whose “Eight rows of glass” note will be wrong.
+- [x] **Docs.** The level README, the audio-reactive HOWTO, and the poster, whose “Eight rows of glass” note will be wrong. All three updated; the poster picture shows the new walls.
 - [ ] **TODO.** Item moved to Done.
 - [ ] **Commits.** Only this work's files.
 - [ ] **Cleanup.** Test builds and scratch removed.
 
-**Not verified:** steps 5 to 8, which need the TV.
+**Not verified:** real songs (step 5), Crab Choir on the TV (step 7) and Will's viewing (step 8).

@@ -1,10 +1,16 @@
 | Date | Change |
 |------|--------|
+| [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/aa50da00f) | Signal Cathedral: each bay of the walls is a pitch range that rises and falls |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/5d10188ae) | Signal Cathedral plan: one colour per pitch range instead of one per wall |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/bf836d828) | Signal Cathedral plan: one rising and falling meter per bay, like Homeboard's analyser |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/e7c8f2397) | Plan a clearer wall spectrum for Signal Cathedral, with a before-and-after mockup |
 
 <!--history-meta v1
+aa50da00f	author	Will Norris
+aa50da00f	added	46
+aa50da00f	deleted	1
+aa50da00f	files	1
+aa50da00f	body	Homeboard sends ten ranges for each stereo channel; with an older Homeboard the\neight levels are spread over the bays.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPvBDrRFhhj8ZVgcfm
 5d10188ae	author	Will Norris
 5d10188ae	added	4
 5d10188ae	deleted	2
