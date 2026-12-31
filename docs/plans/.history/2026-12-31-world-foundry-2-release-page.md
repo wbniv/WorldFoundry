@@ -1,9 +1,14 @@
 | Date | Change |
 |------|--------|
+| [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/dff4cc1b8) | Give 77 World Foundry demos their own searchable release gallery |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/a1b542cc2) | Count capabilities independently of the levels that illustrate them |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/95d80db8c) | Plan the World Foundry 2.0 feature page and release review |
 
 <!--history-meta v1
+dff4cc1b8	author	Will Norris
+dff4cc1b8	added	3
+dff4cc1b8	deleted	2
+dff4cc1b8	files	1
 a1b542cc2	author	Will Norris
 a1b542cc2	added	1
 a1b542cc2	deleted	1
