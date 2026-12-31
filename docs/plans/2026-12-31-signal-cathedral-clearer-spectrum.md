@@ -185,6 +185,17 @@ Nothing.
    **FAIL as written, by 0.2 FPS:** the median is 32.8 against 33.0. The lowest reading is 27.5 against 27.4. Three runs of this counter cannot resolve a difference that small, so there is no sign of a real slowdown.
 
 7. Run Crab Choir with the new Homeboard: its choir still follows the music.
+
+   ```
+   J-245d8f863316: completed   (Homeboard 0.1.498, which contains this change)
+   220 Hz   Sent Male fiddler 94%     Applied 93%
+   2300 Hz  Sent Female fiddler 100%  Applied 98%
+   Silence  Sent Red 0%               Applied 0%   At rest
+   Drop and restore link: Ghost 90% applied, link expired 0%, Blue 90% applied
+   ```
+
+   **PASS.**
+
 8. Will watches a song on the TV and can see the walls follow it.
 
 ### Checklist
@@ -202,4 +213,4 @@ Nothing.
 - [ ] **Commits.** Only this work's files.
 - [ ] **Cleanup.** Test builds and scratch removed.
 
-**Not verified:** real songs (step 5), Crab Choir on the TV (step 7) and Will's viewing (step 8).
+**Not verified:** real songs (step 5) and Will's viewing (step 8).
