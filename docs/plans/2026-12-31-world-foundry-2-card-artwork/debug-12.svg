@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="400" viewBox="0 0 780 400" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" stroke-linejoin="round" stroke-linecap="round"><title>Three live variables</title>
+<rect x="0" y="0" width="780" height="400" rx="0" fill="#343359" stroke="none" stroke-width="4"/>
+<rect x="45" y="36" width="690" height="94" rx="12" fill="#10202a" stroke="none" stroke-width="4"/>
+<text x="121" y="95" font-size="44" fill="#8edcff">X</text>
+<path d="M208 108L249.71428571428572 100.5L291.42857142857144 94L333.1428571428571 87.5L374.8571428571429 82.5L416.57142857142856 75L458.2857142857143 67L500 58.5" stroke="#8edcff" stroke-width="6" fill="none" stroke-dasharray="none"/>
+<circle cx="500" cy="58.5" r="8" fill="#8edcff" stroke="none" stroke-width="4"/>
+<text x="628" y="96" font-size="39" fill="#f2ede6">4.00</text>
+<rect x="45" y="153" width="690" height="94" rx="12" fill="#10202a" stroke="none" stroke-width="4"/>
+<text x="121" y="212" font-size="44" fill="#83edc4">Y</text>
+<path d="M208 202L249.71428571428572 189L291.42857142857144 185L333.1428571428571 192L374.8571428571429 205.5L416.57142857142856 213.5L458.2857142857143 211L500 202.5" stroke="#83edc4" stroke-width="6" fill="none" stroke-dasharray="none"/>
+<circle cx="500" cy="202.5" r="8" fill="#83edc4" stroke="none" stroke-width="4"/>
+<text x="628" y="213" font-size="39" fill="#f2ede6">1.25</text>
+<rect x="45" y="270" width="690" height="94" rx="12" fill="#10202a" stroke="none" stroke-width="4"/>
+<text x="121" y="329" font-size="44" fill="#ffd598">Z</text>
+<path d="M208 342L249.71428571428572 326L291.42857142857144 310.5L333.1428571428571 298.5L374.8571428571429 292L416.57142857142856 298.5L458.2857142857143 310.5L500 326" stroke="#ffd598" stroke-width="6" fill="none" stroke-dasharray="none"/>
+<circle cx="500" cy="326" r="8" fill="#ffd598" stroke="none" stroke-width="4"/>
+<text x="628" y="330" font-size="39" fill="#f2ede6">0.80</text>
+</svg>

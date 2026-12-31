@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="400" viewBox="0 0 780 400" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" stroke-linejoin="round" stroke-linecap="round"><title>Track two axes</title>
+<rect x="0" y="0" width="780" height="400" rx="0" fill="#211b20" stroke="none" stroke-width="4"/>
+<text x="196" y="75" font-size="40" fill="#f2ede6">Position</text>
+<circle cx="456" cy="63" r="11" fill="#8edcff" stroke="none" stroke-width="4"/>
+<text x="499" y="75" font-size="34" fill="#8edcff">X</text>
+<circle cx="617" cy="63" r="11" fill="#83edc4" stroke="none" stroke-width="4"/>
+<text x="660" y="75" font-size="34" fill="#83edc4">Y</text>
+<path d="M70 117L70 290" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M134 117L134 290" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M198 117L198 290" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M262 117L262 290" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M326 117L326 290" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M390 117L390 290" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M454 117L454 290" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M518 117L518 290" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M582 117L582 290" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M646 117L646 290" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M710 117L710 290" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M70 117L710 117" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M70 160.25L710 160.25" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M70 203.5L710 203.5" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M70 246.75L710 246.75" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M70 290L710 290" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M70 290L134 279.62L198 265.78L262 245.02L326 219.07L390 184.47L454 158.51999999999998L518 146.41L582 132.57L646 122.19L710 117" stroke="#8edcff" stroke-width="6" fill="none" stroke-dasharray="none"/>
+<path d="M70 137.76L134 122.19L198 134.3L262 182.74L326 251.94L390 270.97L454 250.21L518 201.76999999999998L582 167.17000000000002L646 161.98000000000002L710 177.55" stroke="#83edc4" stroke-width="6" fill="none" stroke-dasharray="none"/>
+<path d="M518 107L518 302" stroke="#ffd598" stroke-width="4" fill="none" stroke-dasharray="6 7"/>
+<circle cx="518" cy="146" r="11" fill="#8edcff" stroke="none" stroke-width="4"/>
+<circle cx="518" cy="202" r="11" fill="#83edc4" stroke="none" stroke-width="4"/>
+<text x="195" y="355" font-size="36" fill="#8edcff">X  4.15</text>
+<text x="530" y="355" font-size="36" fill="#83edc4">Y  2.55</text>
+</svg>

@@ -16,7 +16,7 @@ function tag(x,y,t,c=I,w=170){box(x-w/2,y-31,w,62,K,c,14,3);txt(x,y+11,t,c,30)}
 function card(name,fn){
   const id=group+'-'+String(++number).padStart(2,'0');
   svg=[`<svg xmlns="http://www.w3.org/2000/svg" width="780" height="400" viewBox="0 0 780 400" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" stroke-linejoin="round" stroke-linecap="round"><title>${name}</title>`];
-  box(0,0,780,400,colors[number-1],N,0);
+  box(0,0,780,400,colors[(number-1)%colors.length],N,0);
   fn();push('</svg>');
   writeFileSync(new URL(id+'.svg',import.meta.url),svg.join('\n')+'\n');
 }
@@ -178,6 +178,113 @@ card('Locate in the world',()=>{
   path('M101 295L213 211 355 240 452 133 643 119',M,6,N,'13 11');
   for(const [x,y] of [[101,295],[213,211],[355,240],[452,133]])dot(x,y,9,G);
   aim(641,120,69,G);robot(641,126,.58);tag(193,103,'Ember',I);
+});
+// VTR-style transport for the debug bridge's resume, pause and step commands.
+function transport(x,y,active=1,s=1){
+  at(x,y,s,()=>times(3,i=>{
+    const u=(i-1)*114,c=i===active?K:I;
+    box(u-50,-36,100,72,i===active?M:K,i===active?M:D,13,3);
+    if(i===1){
+      for(const dx of [-15,5])box(u+dx,-17,10,34,c,N,2);
+    }else{
+      const left=u-(i?21:12);
+      path('M'+left+' -18l28 18 -28 18Z',c,3,c);
+      if(i===2)line(u+17,-18,u+17,18,c,7);
+    }
+  }));
+}
+card('Watch the jump',()=>{
+  grid(52,70,676,226,12,4,K);
+  path('M55 294Q355 -94 655 294',M,7);
+  line(355,105,355,294,G,4,'6 9');
+  dot(355,100,11,G);robot(355,62,.41);
+  tag(546,82,'Z = 2.50',G,188);
+  transport(390,343,1,.93);
+});
+card('Three live variables',()=>{
+  const values=[[0,.15,.28,.41,.51,.66,.82,.99],[.46,.72,.8,.66,.39,.23,.28,.45],[0,.32,.63,.87,1,.87,.63,.32]];
+  times(3,i=>{
+    const y=83+117*i,c=[B,M,G][i];
+    box(45,y-47,690,94,K);
+    txt(121,y+12,'XYZ'[i],c,44);
+    plot(208,y-25,292,50,values[i],c);
+    dot(500,y+25-50*values[i][7],8,c);
+    txt(628,y+13,['4.00','1.25','0.80'][i],I,39);
+  });
+});
+card('Step across the grid',()=>{
+  grid(62,58,656,210,8,3,K);
+  for(const [i,x] of [144,308,472].entries()){
+    at(x,174,1,()=>{push('<g opacity="'+[.2,.45,1][i]+'">');robot(0,0,.84);push('</g>')});
+  }
+  arrow(546,170,636,170,M);
+  tag(180,335,'X = 5.00',I,215);
+  transport(537,335,2);
+});
+card('Position probe',()=>{
+  grid(55,43,670,307,12,6,K);
+  path('M55 350L487 350V125H55',G,4,N,'9 10');
+  path('M100 297C261 300 313 125 487 125',M,7);
+  target(487,125,55);dot(487,125,12,I);
+  robot(633,135,.88);tag(157,125,'Y = 4',G,152);tag(487,336,'X = 8',G,152);
+});
+card('Single frame advance',()=>{
+  for(const i of [0,1]){
+    const x=195+390*i;
+    box(x-144,40,288,226,K,i?M:D);
+    txt(x,88,'Frame '+(41+i),i?M:I,31);
+    line(x-108,144,x+108,144,D,4);
+    dot(x+(i?48:-48),144,16,i?M:B);
+    txt(x,227,i?'X = 1.50':'X = 1.25',I,36);
+  }
+  arrow(357,143,422,143,G);transport(390,333,2,1.12);
+});
+card('Paused on the trail',()=>{
+  scene(226,158,1.13);aim(231,168,91,G);
+  box(446,56,283,203,K,D);
+  txt(587,115,'Z = 1.75',M,36);
+  plot(479,151,218,73,[0,.08,.3,.62,.88,1,.92,.7],M);
+  dot(697,173,10,G);
+  transport(227,330);tag(586,330,'Paused',G,205);
+});
+card('Track two axes',()=>{
+  txt(196,75,'Position',I,40);
+  for(const [i,c] of [B,M].entries()){
+    const x=456+i*161;
+    dot(x,63,11,c);txt(x+43,75,'XY'[i],c,34);
+  }
+  grid(70,117,640,173,10,4,K);
+  plot(70,117,640,173,[0,.06,.14,.26,.41,.61,.76,.83,.91,.97,1],B);
+  plot(70,117,640,173,[.88,.97,.9,.62,.22,.11,.23,.51,.71,.74,.65],M);
+  line(518,107,518,302,G,4,'6 7');
+  dot(518,146,11,B);dot(518,202,11,M);
+  txt(195,355,'X  4.15',B,36);txt(530,355,'Y  2.55',M,36);
+});
+card('Watch the landing',()=>{
+  path('M60 76Q180 76 290 245Q414 84 538 245Q606 165 704 245',M,6,N,'8 10');
+  line(54,247,725,247,D,5);robot(290,175,.84);
+  tag(573,82,'Z = 0.00',G,213);
+  path('M463 82H418L327 244',G,3);dot(327,244,8,G);
+  transport(390,330,1,1.23);
+});
+card('Frame log',()=>{
+  box(56,35,668,330,K,D);
+  for(const [i,t] of ['Frame','X','Y','Z'].entries())txt(160+i*157,91,t,B,31);
+  box(76,264,628,76,M);
+  times(3,i=>{
+    [40+i,['1.00','1.25','1.50'][i],'0.00',['2.10','2.40','2.50'][i]].forEach((t,j)=>txt(160+j*157,166+i*74,t,i===2?K:I,35));
+  });
+});
+card('Transport and playhead',()=>{
+  box(44,33,692,334,K,D,25);
+  txt(163,105,'Frame 42',G,34);
+  transport(525,92,2,.97);
+  line(78,155,703,155,D,3);
+  times(21,i=>line(90+30*i,175,90+30*i,i%5?186:200,D,3));
+  plot(90,213,600,105,[0,.04,.13,.31,.85,1,.89,.48,.25,.3,.56],M);
+  line(390,178,390,329,G,4);
+  dot(390,213,11,G);
+  tag(170,231,'Z = 2.50',G,189);
 });
 group='live-object-changes';number=0;
 card('Ember moves as its X position changes in the editor',()=>{

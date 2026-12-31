@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="400" viewBox="0 0 780 400" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" stroke-linejoin="round" stroke-linecap="round"><title>Frame log</title>
+<rect x="0" y="0" width="780" height="400" rx="0" fill="#191929" stroke="none" stroke-width="4"/>
+<rect x="56" y="35" width="668" height="330" rx="12" fill="#10202a" stroke="#77909d" stroke-width="4"/>
+<text x="160" y="91" font-size="31" fill="#8edcff">Frame</text>
+<text x="317" y="91" font-size="31" fill="#8edcff">X</text>
+<text x="474" y="91" font-size="31" fill="#8edcff">Y</text>
+<text x="631" y="91" font-size="31" fill="#8edcff">Z</text>
+<rect x="76" y="264" width="628" height="76" rx="12" fill="#83edc4" stroke="none" stroke-width="4"/>
+<text x="160" y="166" font-size="35" fill="#f2ede6">40</text>
+<text x="317" y="166" font-size="35" fill="#f2ede6">1.00</text>
+<text x="474" y="166" font-size="35" fill="#f2ede6">0.00</text>
+<text x="631" y="166" font-size="35" fill="#f2ede6">2.10</text>
+<text x="160" y="240" font-size="35" fill="#f2ede6">41</text>
+<text x="317" y="240" font-size="35" fill="#f2ede6">1.25</text>
+<text x="474" y="240" font-size="35" fill="#f2ede6">0.00</text>
+<text x="631" y="240" font-size="35" fill="#f2ede6">2.40</text>
+<text x="160" y="314" font-size="35" fill="#10202a">42</text>
+<text x="317" y="314" font-size="35" fill="#10202a">1.50</text>
+<text x="474" y="314" font-size="35" fill="#10202a">0.00</text>
+<text x="631" y="314" font-size="35" fill="#10202a">2.50</text>
+</svg>

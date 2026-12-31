@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="400" viewBox="0 0 780 400" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" stroke-linejoin="round" stroke-linecap="round"><title>Transport and playhead</title>
+<rect x="0" y="0" width="780" height="400" rx="0" fill="#173e50" stroke="none" stroke-width="4"/>
+<rect x="44" y="33" width="692" height="334" rx="25" fill="#10202a" stroke="#77909d" stroke-width="4"/>
+<text x="163" y="105" font-size="34" fill="#ffd598">Frame 42</text>
+<g transform="translate(525 92) rotate(0) scale(0.97)">
+<rect x="-164" y="-36" width="100" height="72" rx="13" fill="#10202a" stroke="#77909d" stroke-width="3"/>
+<path d="M-126 -18l28 18 -28 18Z" stroke="#f2ede6" stroke-width="3" fill="#f2ede6" stroke-dasharray="none"/>
+<rect x="-50" y="-36" width="100" height="72" rx="13" fill="#10202a" stroke="#77909d" stroke-width="3"/>
+<rect x="-15" y="-17" width="10" height="34" rx="2" fill="#f2ede6" stroke="none" stroke-width="4"/>
+<rect x="5" y="-17" width="10" height="34" rx="2" fill="#f2ede6" stroke="none" stroke-width="4"/>
+<rect x="64" y="-36" width="100" height="72" rx="13" fill="#83edc4" stroke="#83edc4" stroke-width="3"/>
+<path d="M93 -18l28 18 -28 18Z" stroke="#10202a" stroke-width="3" fill="#10202a" stroke-dasharray="none"/>
+<path d="M131 -18L131 18" stroke="#10202a" stroke-width="7" fill="none" stroke-dasharray="none"/>
+</g>
+<path d="M78 155L703 155" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<path d="M90 175L90 200" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<path d="M120 175L120 186" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<path d="M150 175L150 186" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<path d="M180 175L180 186" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<path d="M210 175L210 186" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<path d="M240 175L240 200" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<path d="M270 175L270 186" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<path d="M300 175L300 186" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<path d="M330 175L330 186" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<path d="M360 175L360 186" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<path d="M390 175L390 200" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<path d="M420 175L420 186" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<path d="M450 175L450 186" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<path d="M480 175L480 186" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<path d="M510 175L510 186" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<path d="M540 175L540 200" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<path d="M570 175L570 186" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<path d="M600 175L600 186" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<path d="M630 175L630 186" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<path d="M660 175L660 186" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<path d="M690 175L690 200" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<path d="M90 318L150 313.8L210 304.35L270 285.45L330 228.75L390 213L450 224.55L510 267.6L570 291.75L630 286.5L690 259.2" stroke="#83edc4" stroke-width="6" fill="none" stroke-dasharray="none"/>
+<path d="M390 178L390 329" stroke="#ffd598" stroke-width="4" fill="none" stroke-dasharray="none"/>
+<circle cx="390" cy="213" r="11" fill="#ffd598" stroke="none" stroke-width="4"/>
+<rect x="75.5" y="200" width="189" height="62" rx="14" fill="#10202a" stroke="#ffd598" stroke-width="3"/>
+<text x="170" y="242" font-size="30" fill="#ffd598">Z = 2.50</text>
+</svg>

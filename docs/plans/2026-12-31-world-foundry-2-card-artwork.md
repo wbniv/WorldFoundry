@@ -4,7 +4,7 @@
 
 [Graphics](#graphics) · [Settings](#settings) · [Platforms](#platforms) · [Editor](#editor) · [Engine](#engine) · [Tools](#tools) · [Scripting](#scripting) · [Languages](#languages) · [Demos](#demo-review)
 
-[Compare the 40 new options](#artwork-choices) · [Editor artwork](#editor-artwork)
+[Compare the 50 options](#artwork-choices) · [Editor artwork](#editor-artwork)
 
 ## First proof sheet
 
@@ -44,9 +44,9 @@ Compare these ten stills at card size. Each strip reads left to right. [Regenera
 
 ## Artwork choices
 
-[Automatic TV resolution](#automatic-tv-resolution-alternatives) · [Scene debugging](#scene-debugging-alternatives) · [Texture memory](#texture-memory-alternatives) · [Resource diagnostics](#resource-diagnostics-alternatives)
+[Automatic TV resolution](#automatic-tv-resolution-alternatives) · [Scene debugging 01–10](#scene-debugging-alternatives) · [Scene debugging 11–20](#scene-debugging-alternatives-1120) · [Texture memory](#texture-memory-alternatives) · [Resource diagnostics](#resource-diagnostics-alternatives)
 
-Each set has ten new options. The gallery uses the selected artwork for each reviewed set. Positions, memory traces and counters illustrate the concepts. The TV dimensions show the actual starting resolution on Auto. Run `node docs/plans/2026-12-31-world-foundry-2-card-artwork/options.mjs` to regenerate these sheets and the Live object changes diagram.
+Scene debugging has twenty options. The other sets have ten each. The gallery uses the selected artwork for each reviewed set. Positions, memory traces and counters illustrate the concepts. The TV dimensions show the actual starting resolution on Auto. Run `node docs/plans/2026-12-31-world-foundry-2-card-artwork/options.mjs` to regenerate these sheets and the Live object changes diagram.
 
 ## Automatic TV resolution alternatives
 
@@ -67,6 +67,18 @@ Each set has ten new options. The gallery uses the selected artwork for each rev
 | **05 · Follow the selection**<br><img src="2026-12-31-world-foundry-2-card-artwork/debug-05.svg" width="352" alt="Follow the selection"> | **06 · Debug bridge**<br><img src="2026-12-31-world-foundry-2-card-artwork/debug-06.svg" width="352" alt="Debug bridge"> |
 | **07 · Two views of one actor**<br><img src="2026-12-31-world-foundry-2-card-artwork/debug-07.svg" width="352" alt="Two views of one actor"> | **08 · Watch a mailbox**<br><img src="2026-12-31-world-foundry-2-card-artwork/debug-08.svg" width="352" alt="Watch a mailbox"> |
 | **09 · Frame by frame**<br><img src="2026-12-31-world-foundry-2-card-artwork/debug-09.svg" width="352" alt="Frame by frame"> | **10 · Locate in the world**<br><img src="2026-12-31-world-foundry-2-card-artwork/debug-10.svg" width="352" alt="Locate in the world"> |
+
+## Scene debugging alternatives 11–20
+
+The [debug bridge](../../engine/stubs/debug_server.cc#L1036) streams actor positions. These diagrams use example values to show how X, Y and Z change over time. The VTR buttons represent [resume, pause and step forward](../../engine/stubs/debug_server.cc#L378). The bridge’s `watch` command tracks mailboxes. The charts and controls here are artwork concepts.
+
+| | |
+|---|---|
+| **11 · Watch the jump**<br><img src="2026-12-31-world-foundry-2-card-artwork/debug-11.svg" width="352" alt="Watch the jump"> | **12 · Three live variables**<br><img src="2026-12-31-world-foundry-2-card-artwork/debug-12.svg" width="352" alt="Three live variables"> |
+| **13 · Step across the grid**<br><img src="2026-12-31-world-foundry-2-card-artwork/debug-13.svg" width="352" alt="Step across the grid"> | **14 · Position probe**<br><img src="2026-12-31-world-foundry-2-card-artwork/debug-14.svg" width="352" alt="Position probe"> |
+| **15 · Single frame advance**<br><img src="2026-12-31-world-foundry-2-card-artwork/debug-15.svg" width="352" alt="Single frame advance"> | **16 · Paused on the trail**<br><img src="2026-12-31-world-foundry-2-card-artwork/debug-16.svg" width="352" alt="Paused on the trail"> |
+| **17 · Track two axes**<br><img src="2026-12-31-world-foundry-2-card-artwork/debug-17.svg" width="352" alt="Track two axes"> | **18 · Watch the landing**<br><img src="2026-12-31-world-foundry-2-card-artwork/debug-18.svg" width="352" alt="Watch the landing"> |
+| **19 · Frame log**<br><img src="2026-12-31-world-foundry-2-card-artwork/debug-19.svg" width="352" alt="Frame log"> | **20 · Transport and playhead**<br><img src="2026-12-31-world-foundry-2-card-artwork/debug-20.svg" width="352" alt="Transport and playhead"> |
 
 ## Texture memory alternatives
 
