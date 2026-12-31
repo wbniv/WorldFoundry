@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/5d964ecc1) | Give each scripting language a release card and track artwork by source |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/42ff4e107) | Plan individual language cards and maintainable artwork for the v2 page |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/ada1a3afa) | Show one condo walkthrough in the release gallery |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/dff4cc1b8) | Give 77 World Foundry demos their own searchable release gallery |
@@ -7,6 +8,10 @@
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/95d80db8c) | Plan the World Foundry 2.0 feature page and release review |
 
 <!--history-meta v1
+5d964ecc1	author	Will Norris
+5d964ecc1	added	11
+5d964ecc1	deleted	9
+5d964ecc1	files	1
 42ff4e107	author	Will Norris
 42ff4e107	added	22
 42ff4e107	deleted	0

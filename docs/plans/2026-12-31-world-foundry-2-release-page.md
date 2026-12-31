@@ -30,4 +30,4 @@ Give [neural-forth](../../engine/neural-forth/) a separate Scripting card. Illus
 
 Use a named image source for each demo and share it by name wherever the feature grid or hero uses that scene. Track approved captures and thumbnail settings in the repository. Provide a command to refresh changed sources and a check for stale or missing outputs. Improving a level may require a fresh capture before the gallery reflects it.
 
-Use category-specific background colours and relevant artwork on every card. For abstract features, use purpose-drawn symbols or code examples. Keep the brand red for primary actions. Check contrast, image crops, palette swatches and filters in the rendered page.
+Follow the [card artwork plan](2026-12-31-world-foundry-2-card-artwork.md) for a dedicated graphic on every card. Use fresh renders, diagrams, wireframes and captures. Keep language examples alongside their graphics. Use category-specific background colours and keep the brand red for primary actions. Check contrast, image crops, palette swatches and filters in the rendered page.
