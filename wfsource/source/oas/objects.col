@@ -99,6 +99,7 @@ int collisionTable[] =
         	0,	// WaldenDucksSettings
         	0,	// WaldenSettings
         	0,	// MapleSettings
+        	0,	// CondoSettings
 	
 };
 

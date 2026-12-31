@@ -325,6 +325,10 @@ ConstructOadObject(int32 type, const SObjectStartupData* startData)
 			if(!(startData->objectData->oadFlags & (1<<OADFLAG_TEMPLATE_OBJECT))) 
 				object = OadMapleSettings(startData); 
 			break;
+        	case Actor::CondoSettings_KIND:
+			if(!(startData->objectData->oadFlags & (1<<OADFLAG_TEMPLATE_OBJECT))) 
+				object = OadCondoSettings(startData); 
+			break;
 
 
 
@@ -625,6 +629,9 @@ ConstructTemplateObject(int32 type, const SObjectStartupData* startData)
 			break;
         	case Actor::MapleSettings_KIND:
 			object = OadMapleSettings(startData); 
+			break;
+        	case Actor::CondoSettings_KIND:
+			object = OadCondoSettings(startData); 
 			break;
 
 

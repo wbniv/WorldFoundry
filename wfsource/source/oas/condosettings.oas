@@ -1,0 +1,9 @@
+TYPEHEADER(Condo walkthrough,CondoSettings)
+    @include settings.inc
+    PROPERTY_SHEET_HEADER(Walkthrough,1)
+    TYPEENTRYINT32(Controls,,0,1,0,"Keyboard or controller|Two-button touch",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Touch: A cycles Walk Look Zoom. Tap B to interact. Hold B to reset. A+B switches units.")
+    TYPEENTRYINT32(Guided tour,,0,1,0,"Walk freely|Start tour",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Start at the entrance and visit eleven rooms. Choose Walk freely to take control.")
+    TYPEENTRYINT32(Balcony,,0,3,0,"Motorised shade|Mesh screens|Rain inserts|Solar inserts",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Choose the fitting in the recessed balcony opening.")
+    PROPERTY_SHEET_FOOTER
+    @include global_settings.inc
+TYPEFOOTER

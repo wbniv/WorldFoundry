@@ -166,6 +166,8 @@
 #include "waldensettings.hp"
         	
 #include "maplesettings.hp"
+        	
+#include "condosettings.hp"
 
 
 
