@@ -630,29 +630,9 @@ card('webassembly','A module reaches the host through imported read and write fu
   }
 });
 
-// The corners follow the 10 by 20 quad and four-unit drop in
-// wflevels/mm_practice/blender_create_mm_practice.py.
-group='geometry';
-for(const [i,id] of ['mm_practice','mm_practice_blender','mm_practice_blender_rt'].entries()){
-  card(id,['Practice ramp in motion','Blender quad with four corner vertices','Triangulation on the exported ramp'][i],()=>{
-    const project=(x,y,z)=>[194+21*y+19*x,211+3*y-9*x-21*z];
-    const corners=[[-5,0,4],[5,0,4],[5,20,0],[-5,20,0]].map(v=>project(...v));
-    const c=[gold,ice,mint][i];
-    path('M'+corners.join('L')+'Z',c,5,'#254256');
-    if(i===2)line(...corners[0],...corners[2],mint,3,'8 8');
-    if(i)for(const v of corners)circle(...v,8,c);
-    for(const y of [1,7,13]){
-      const [x,v]=project(0,y,4-y/5);
-      if(!i||y===1)circle(x,v-26,26,y===1?red:dark,y===1?ink:dim,3);
-    }
-    if(i===0)arrow(349,108,576,186,gold,4);
-    text(390,360,['Downhill','Four vertices','Two triangles'][i],c,26);
-  });
-}
-
 // Adjacent swatch legend includes every SVG paint used by these drawings.
 const paints = [...new Set([ink,gold,mint,ice,red,purple,dim,dark,...Object.values(palettes).flat(),
-  '#22625e','#1c526d','#225556','#51454e','#2c575b','#254256','#132a30','#285349'])];
+  '#22625e','#1c526d','#225556','#51454e','#2c575b','#132a30','#285349'])];
 const swatches=paints.map((p,i)=>{
   const x=16+i%5*154,y=22+Math.floor(i/5)*72;
   return `  <rect x="${x}" y="${y}" width="137" height="36" fill="${p}" stroke="${dim}"/>

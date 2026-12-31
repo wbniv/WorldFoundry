@@ -1,6 +1,6 @@
 # World Foundry 2.0 card artwork
 
-**98 feature proofs and 74 demo previews** for the [release page](../release-2/index.html). Review each image at card size, then compare it with the brief. The diagrams explain behaviour. The Blender studies illustrate form, materials and light. Only captures show the software running.
+**98 feature proofs and 71 demo previews** for the [release page](../release-2/index.html). Review each image at card size, then compare it with the brief. The diagrams explain behaviour. The Blender studies illustrate form, materials and light. Only captures show the software running.
 
 [Graphics](#graphics) · [Settings](#settings) · [Platforms](#platforms) · [Editor](#editor) · [Engine](#engine) · [Tools](#tools) · [Scripting](#scripting) · [Languages](#languages) · [Demos](#demo-review)
 
@@ -25,7 +25,7 @@ The first pair tests whether the camera, face and normal are readable together. 
 - **63 diagrams and one type study** cover geometry, interfaces, data flow and language behaviour. Some replace planned captures where a still frame would hide the behaviour. The original brief remains alongside each picture.
 - **Ten new Blender renders** show physical forms and material studies. Compare against World Foundry before using a study to document exact shader or physics behaviour.
 - **23 captures and one existing illustration** come from the editor, engine, device tests and the Blender round trip artwork.
-- **71 demo captures and three ramp drawings** cover the current [demo inventory](../release-2/demos.js). Keep one condo walkthrough. Treat HUDs, FPS counters and debug labels in archived proofs as publication blockers.
+- **71 demo captures** cover the current [demo inventory](../release-2/demos.js). Keep one condo walkthrough. Treat HUDs, FPS counters and debug labels in archived proofs as publication blockers.
 
 ## Feature art list
 
@@ -171,7 +171,7 @@ The first pair tests whether the camera, face and normal are readable together. 
 
 ## Demo review
 
-The current review marks **19 to keep, 52 to recapture and three to illustrate**. These are the working selections for every [demo](../release-2/demos.js). **Keep** identifies a useful composition, subject to the final full-resolution check. **Recapture** marks a specific change. **Illustrate** uses a diagram of the [authored ramp](../../wflevels/mm_practice/blender_create_mm_practice.py) with the original frame linked for reference. The ball is a movement marker.
+The current review marks **19 to keep and 52 to recapture**. These are the working selections for every [demo](../release-2/demos.js). **Keep** identifies a useful composition, subject to the final full-resolution check. **Recapture** marks a specific change.
 
 ### Clocks · 27
 
@@ -204,15 +204,14 @@ The current review marks **19 to keep, 52 to recapture and three to illustrate**
 | **Sea Stars**<br><img src="../release-2/media/aquarium_sea_stars.webp" width="394" alt="Sea Stars"><br>**Recapture** · Retake with the frame counter disabled. | **Discus**<br><img src="../release-2/media/aquarium_discus.webp" width="394" alt="Discus"><br>**Recapture** · Bring the school closer to the camera. |
 | **Crabs**<br><img src="../release-2/media/crabs.webp" width="394" alt="Crabs"><br>**Recapture** · Retake with the frame counter disabled. | **Seahorse Grid**<br><img src="../release-2/media/seahorse_grid.webp" width="394" alt="Seahorse Grid"><br>**Recapture** · Move closer so that the seahorse profiles read at phone size. |
 
-### Studies · 14
+### Studies · 11
 
 | Preview | Preview |
 |---|---|
 | **Japanese Maple**<br><img src="../release-2/media/japanese_maple.webp" width="394" alt="Japanese Maple"><br>**Recapture** · Retake with the frame counter disabled. | **Wind Orchard**<br><img src="../release-2/media/wind_orchard.webp" width="394" alt="Wind Orchard"><br>**Keep** · Fly over a field of independently turning paper pinwheels. |
 | **World Foundry baseline**<br><img src="../release-2/media/baseline.webp" width="394" alt="World Foundry baseline"><br>**Recapture** · Retake with the frame counter disabled. | **PILOT demo**<br><img src="../release-2/media/pilot_demo.webp" width="394" alt="PILOT demo"><br>**Recapture** · Capture the prompt and a response in a running script. |
 | **Marigold Plaza**<br><img src="../release-2/media/mexican_cuckoo_village.webp" width="394" alt="Marigold Plaza"><br>**Keep** · Explore an early block model of a Mexican clock village beside Lake Pátzcuaro. | **Yak gait**<br><img src="../release-2/media/yak_gait_study.webp" width="394" alt="Yak gait"><br>**Keep** · Check a yak’s four-leg walking sequence against striped ground. |
-| **Marble practice**<br><img src="2026-12-31-world-foundry-2-card-artwork/mm_practice.svg" width="394" alt="Marble practice"><br>**Illustrate** · [Original frame](../release-2/media/mm_practice.webp) lacks a readable slope. | **Blender ramp**<br><img src="2026-12-31-world-foundry-2-card-artwork/mm_practice_blender.svg" width="394" alt="Blender ramp"><br>**Illustrate** · [Original frame](../release-2/media/mm_practice_blender.webp) lacks a readable slope. |
-| **Ramp round trip**<br><img src="2026-12-31-world-foundry-2-card-artwork/mm_practice_blender_rt.svg" width="394" alt="Ramp round trip"><br>**Illustrate** · [Original frame](../release-2/media/mm_practice_blender_rt.webp) lacks a readable slope. | **Idle aquarium**<br><img src="../release-2/media/aquarium_idle.webp" width="394" alt="Idle aquarium"><br>**Keep** · Observe how the clownfish moves without player input. |
+| **Idle aquarium**<br><img src="../release-2/media/aquarium_idle.webp" width="394" alt="Idle aquarium"><br>**Keep** · Observe how the clownfish moves without player input. |   |
 | **Flat reef · anime**<br><img src="../release-2/media/style_flat_anime.webp" width="394" alt="Flat reef · anime"><br>**Recapture** · Capture a representative reef view. This frame shows only colour blocks. | **Flat reef · realistic**<br><img src="../release-2/media/style_flat_realistic.webp" width="394" alt="Flat reef · realistic"><br>**Recapture** · Replace the colour blocks with a matched reef view. |
 | **Modeled reef · anime**<br><img src="../release-2/media/style_geom_anime.webp" width="394" alt="Modeled reef · anime"><br>**Keep** · See illustrated textures on reef geometry. | **Modeled reef · realistic**<br><img src="../release-2/media/style_geom_realistic.webp" width="394" alt="Modeled reef · realistic"><br>**Keep** · Compare realistic textures on the modeled reef. |
 

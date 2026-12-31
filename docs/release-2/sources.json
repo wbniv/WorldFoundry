@@ -241,21 +241,6 @@
     "width": 860,
     "quality": 86
   },
-  "mm_practice": {
-    "source": "docs/diagnostics/2026-11-27-unreachable-levels/mm_practice.png",
-    "width": 860,
-    "quality": 86
-  },
-  "mm_practice_blender": {
-    "source": "docs/diagnostics/2026-11-27-unreachable-levels/mm_practice_blender.png",
-    "width": 860,
-    "quality": 86
-  },
-  "mm_practice_blender_rt": {
-    "source": "docs/diagnostics/2026-11-27-unreachable-levels/mm_practice_blender_rt.png",
-    "width": 860,
-    "quality": 86
-  },
   "monastery_village": {
     "source": "docs/plans/2026-12-15-gompa-village-climb/engine/still.png",
     "width": 1800,

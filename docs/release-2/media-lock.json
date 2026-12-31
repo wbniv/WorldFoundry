@@ -341,27 +341,6 @@
     "source_hash": "64c3a7ed468e80bd3353c70a3c0dc7c34a2957878b7310a085b443adccaf9698",
     "width": 860
   },
-  "mm_practice": {
-    "output_hash": "b3f7f236d5b737d737a5a7c1a2a47628a65b240489584800e947bdb1937acf93",
-    "quality": 86,
-    "source": "docs/diagnostics/2026-11-27-unreachable-levels/mm_practice.png",
-    "source_hash": "8fb3a57cf2286c97cb7ced8f9e84873b288243915c0fa06bddfd47ec7cba7ee7",
-    "width": 860
-  },
-  "mm_practice_blender": {
-    "output_hash": "365a92a486622ff784ec22911f5a40c61db1f09459f72e5c2d9db57dd3f17c36",
-    "quality": 86,
-    "source": "docs/diagnostics/2026-11-27-unreachable-levels/mm_practice_blender.png",
-    "source_hash": "4a7853385f14c48eee09d1e60485cc14c11f302ec1310f5089be3395242ee8f3",
-    "width": 860
-  },
-  "mm_practice_blender_rt": {
-    "output_hash": "365a92a486622ff784ec22911f5a40c61db1f09459f72e5c2d9db57dd3f17c36",
-    "quality": 86,
-    "source": "docs/diagnostics/2026-11-27-unreachable-levels/mm_practice_blender_rt.png",
-    "source_hash": "4a7853385f14c48eee09d1e60485cc14c11f302ec1310f5089be3395242ee8f3",
-    "width": 860
-  },
   "monastery_village": {
     "output_hash": "a2de983e94d1d2d81fed2706d422cd3fe171f0a788363ceab7da0ec74bf77c84",
     "quality": 86,

@@ -48,6 +48,7 @@ def test_gallery_art_and_languages():
     images = set(data['demos'])
     assert 'condo_639_640' in images
     assert images.isdisjoint({'condo_639_640_touch', 'condo_639_640_tour', 'balcony_window'})
+    assert images.isdisjoint({'mm_practice', 'mm_practice_blender', 'mm_practice_blender_rt'})
     for menu in ('clocks-menu', 'aquarium-menu', 'advent-menu', 'main-cd', 'smb-menu'):
         for line in (ROOT / 'wflevels' / (menu + '.manifest')).read_text().splitlines():
             if line.startswith('level '):
