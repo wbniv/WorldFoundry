@@ -96,7 +96,7 @@ def test_gallery_art_and_languages():
         'Lua 5.4', 'Forth', 'Fennel', 'JavaScript', 'Wren', 'PILOT', 'WebAssembly'}
     assert 'neural-forth' in titles
     assert 'Particle effects' in titles
-    assert {'Frame rate', '4K support', 'Incremental builds', 'Level picker'} <= titles
+    assert {'Frame rate', '4K support', 'Incremental builds', 'Level picker', 'Runtime object picker'} <= titles
     assert '4k-support.svg' in artwork
     assert titles.isdisjoint({'Frame rate mailbox', 'Show framerate', 'SoundFont subsets',
                               'Desktop navigation', 'Hold to repeat', 'Smoke detail presets'})

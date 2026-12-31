@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/203ad790f) | Lead with collaborative editing, cover all six platforms and consolidate level selection |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/5955ac822) | Use a 4K badge, label the TV Level picker and hide Packed audio |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/e657a1fba) | Show incremental level and bundle builds in the release gallery |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/f7c91781d) | Keep hidden release cards in JSON and refresh debugger, Moon, editor and robot artwork |
@@ -14,6 +15,10 @@
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/1e3e9f92e) | Plan dedicated artwork for every World Foundry 2.0 card |
 
 <!--history-meta v1
+203ad790f	author	Will Norris
+203ad790f	added	21
+203ad790f	deleted	11
+203ad790f	files	1
 5955ac822	author	Will Norris
 5955ac822	added	3
 5955ac822	deleted	4

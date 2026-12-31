@@ -73,7 +73,7 @@ const features = [
   ['Platforms','Google TV screensavers','Run a World Foundry scene as the system screensaver in landscape orientation.', "google-tv-screensavers.webp", "Engine capture", "The harbour clock running in landscape orientation."],
   ['Platforms','Individual game apps','Give each Android game its own app, launcher icon and TV banner.', "individual-game-apps.webp", "Capture", "The condo TV banner."],
   ['Platforms','Touch controls','Use on-screen controls on phones and tablets, including touch access to settings.', "touch-controls.webp", "Engine capture", "On-screen controls flank the harbour on an Android phone."],
-  ['Settings','Object picker','Select an object on the device or desktop to inspect and edit its properties live.', "object_picker.webp", "Capture", "The on-device object list with a highlighted selection."],
+  ['Settings','Runtime object picker','Select an object while the level is running to inspect and edit its properties.', "object_picker.webp", "Capture", "The on-device object list with a highlighted selection."],
   ['Settings','Color picker','Preview color changes directly in the running scene.', "color-picker.webp", "Capture", "Phone palette with selectable colour swatches."],
   ["Settings", "Frame rate", "Enable Show framerate in Graphics for a live FPS counter. Scripts can read the frame rate mailbox.", "frame-rate.svg", "Measured data", "One minute of measured FPS on Chromecast 1 with full smoke detail in Walden Pond. Each dip marks a train crossing."],
   ['Settings','About sheets','Read about the scene from inside the app, including individual Aquarium tanks.', "about-sheets.webp", "Capture", "Cloudgate Gompa’s information page with the scene name, artwork and description."],
