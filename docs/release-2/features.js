@@ -127,6 +127,7 @@ const examples = {
 
 const diagrams = {
   'chat.webp': ['chat-diagram.svg', 'Type **bridge** in chat to show the word in bold.'],
+  'touch-controls.webp': ['touch-controls-diagram.svg', 'A virtual stick controls movement on the left. Four action buttons sit on the right.'],
   'video-capture.webp': ['video-capture-diagram.svg', 'A golden ball traces an arc across a tilted filmstrip as the engine records MPEG-4 video.'],
   'frame-stepping.webp': ['frame-stepping-diagram.svg', 'The debugger is paused at frame 42. Step advances the game by one frame.'],
   'key-lighting.webp': ['key-lighting-diagram.svg', 'Parallel rays brighten the faces turned toward the key light.'],

@@ -8,7 +8,7 @@
 
 ## First proof sheet
 
-Eleven cards open with diagrams. Choose **Engine view** or **Editor view** to see the capture.
+Twelve cards open with diagrams. Choose **Engine view** or **Editor view** to see the capture.
 
 | Backface culling | Deformed surfaces |
 |---|---|
@@ -20,7 +20,7 @@ Eleven cards open with diagrams. Choose **Engine view** or **Editor view** to se
 
 | Forth | Touch controls |
 |---|---|
-| <img src="2026-12-31-world-foundry-2-card-artwork/forth.svg" width="402" alt="The value is below the destination index on the Forth stack."> | <img src="../release-2/media/touch-controls.webp" width="402" alt="Touch controls in World Foundry"> |
+| <img src="2026-12-31-world-foundry-2-card-artwork/forth.svg" width="402" alt="The value is below the destination index on the Forth stack."> | <img src="../release-2/media/touch-controls-diagram.svg" width="402" alt="A virtual stick controls movement on the left. Four action buttons sit on the right."> |
 
 ## What is in this proof
 
@@ -162,13 +162,13 @@ Option 22 shows the texture lifetime extending past the actor’s lifetime. An o
 
 The current phone capture shows the directional stick, four action buttons and Settings. These diagrams explore how to make the gestures easier to see at card size.
 
-**Current card**
+**Engine view**
 
 <img src="../release-2/media/touch-controls.webp" width="352" alt="Touch controls on the release page">
 
 | | |
 |---|---|
-| **01 · Two thumbs on screen**<br><img src="2026-12-31-world-foundry-2-card-artwork/touch-01.svg" width="352" alt="Two thumbs on screen"> | **02 · Virtual gamepad**<br><img src="2026-12-31-world-foundry-2-card-artwork/touch-02.svg" width="352" alt="Virtual gamepad"> |
+| **01 · Two thumbs on screen**<br><img src="2026-12-31-world-foundry-2-card-artwork/touch-01.svg" width="352" alt="Two thumbs on screen"> | **02 · Virtual gamepad (selected)**<br><img src="2026-12-31-world-foundry-2-card-artwork/touch-02.svg" width="352" alt="Virtual gamepad"> |
 | **03 · Drag to steer**<br><img src="2026-12-31-world-foundry-2-card-artwork/touch-03.svg" width="352" alt="Drag to steer"> | **04 · Tap settings**<br><img src="2026-12-31-world-foundry-2-card-artwork/touch-04.svg" width="352" alt="Tap settings"> |
 | **05 · Action button close-up**<br><img src="2026-12-31-world-foundry-2-card-artwork/touch-05.svg" width="352" alt="Action button close-up"> | **06 · Play on a phone**<br><img src="2026-12-31-world-foundry-2-card-artwork/touch-06.svg" width="352" alt="Play on a phone"> |
 | **07 · Direction and tap**<br><img src="2026-12-31-world-foundry-2-card-artwork/touch-07.svg" width="352" alt="Direction and tap"> | **08 · Reach zones**<br><img src="2026-12-31-world-foundry-2-card-artwork/touch-08.svg" width="352" alt="Reach zones"> |
@@ -247,7 +247,7 @@ Only visible cards appear below. To restore a hidden card, change its `enabled` 
 | <img src="../release-2/media/android-player.svg" width="352" alt="The Android robot in a landscape phone."> | **Android** · Icon<br>The Android robot in a landscape phone. |
 | <img src="../release-2/media/chromecast-with-google-tv.svg" width="352" alt="Chromecast with Google TV and a directional remote."> | **Chromecast with Google TV** · Icon<br>Chromecast with Google TV and a directional remote. |
 | <img src="../release-2/media/google-tv-screensavers.svg" width="352" alt="A television shows a clock over moonlit mountains and a lake."> | **Google TV screensavers** · Icon<br>A television shows a clock over moonlit mountains and a lake. |
-| <img src="../release-2/media/touch-controls.webp" width="352" alt="On-screen controls flank the harbour on an Android phone."> | **Touch controls** · Engine capture<br>On-screen controls flank the harbour on an Android phone. |
+| <img src="../release-2/media/touch-controls-diagram.svg" width="352" alt="A virtual stick controls movement on the left. Four action buttons sit on the right."> | **Touch controls** · Diagram<br>[02 · Virtual gamepad](#touch-controls-alternatives)<br>Choose **Engine view** to see the controls and Settings on an Android phone. |
 
 ### Editor
 

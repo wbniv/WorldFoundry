@@ -1559,6 +1559,17 @@
     "source_hash": "d77d1dd8c3d8fc83627979ecc18c21ce97a1be8639f8878a53762281f461e0e0",
     "width": 1200
   },
+  "touch-controls-diagram": {
+    "input_hashes": {
+      "docs/plans/2026-12-31-world-foundry-2-card-artwork/options.mjs": "46e83d35eba81ac416f1f375dcd003c0b46fa2bbe41b2144b0225fad797060a5"
+    },
+    "inputs": [
+      "docs/plans/2026-12-31-world-foundry-2-card-artwork/options.mjs"
+    ],
+    "output_hash": "235d688c9393ee6763482065ef3ef795fd9f3c53b0fc02f2969339f141acfd7a",
+    "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/touch-02.svg",
+    "source_hash": "235d688c9393ee6763482065ef3ef795fd9f3c53b0fc02f2969339f141acfd7a"
+  },
   "train_loops": {
     "output_hash": "9e5b0c7dd5181543bd6151b5eadb93488af0427ba3f699d94480c0e95c2fa806",
     "quality": 86,
