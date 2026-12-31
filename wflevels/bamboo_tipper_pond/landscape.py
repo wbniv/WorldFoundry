@@ -4,6 +4,7 @@ import random
 
 import bpy
 import numpy as np
+import model
 import sky_dome
 from clock_mesh import Mesh
 
@@ -77,36 +78,34 @@ def bank():
     mesh = Mesh('bank')
     bushes = Mesh('shrubs')
     rng = random.Random(83)
-    # A square hole exactly matches the four central lawn tiles on each axis.
-    def strip(x, y):
-        a = math.atan2(y, x)
-        crest = 1.1 + .44 * math.sin(5*a) + .26 * math.cos(11*a)
-        def point(r, z):
-            return r * math.cos(a), r * math.sin(a), z
-        r = math.hypot(x, y)
-        return [(x, y, -.14), point(r + 1.5, crest), point(r + 3, crest*.8),
-                point(r + 6, -2), point(r + 9, -8)]
+    # Join the four centre tiles under the flat apron. Only this buried
+    # join follows the grid. All visible contours use evenly spaced bearings.
+    strips = []
+    for i in range(80):
+        a = math.tau * (i / 80 - 3/8)
+        u, v = math.cos(a), math.sin(a)
+        inner = 5 / max(abs(u), abs(v))
+        section = model.bank_profile(a)
+        # Split the flat apron so no face stretches beyond a 5 m moss tile.
+        radii = [(inner, -.14), ((inner + section[0][0]) / 2, -.14), *section]
+        strips.append([(r*u, r*v, z) for r, z in radii])
 
-    edge = [(x, -10) for x in range(-10, 10)]
-    for turn in range(4):
-        end = (-edge[0][1], edge[0][0])
-        for i, (x, y) in enumerate(edge):
-            a, b = strip(x, y), strip(*edge[i+1]) if i < 19 else strip(*end)
-            for j in range(4):
-                mesh.face([a[j], a[j+1], b[j+1], b[j]], 'moss')
-            # One broken line of foliage at the crest. Avoid stacks of cutouts
-            # down the slope, especially on the right of the tipper approach.
-            if turn and i % 2 == 0 and rng.random() < .88:
-                x, y, z = a[1]
-                angle = math.atan2(y, x) + rng.uniform(-.48, .48)
-                r = rng.uniform(1.4, 2.1)
-                u, v = r * math.cos(angle), r * math.sin(angle)
-                h = r * rng.uniform(.68, 1.04)
-                offset = rng.uniform(-.35, .25)
-                cx, cy = x + offset*u/r, y + offset*v/r
-                base = z - .56
-                bushes.face([(cx-v, cy+u, base), (cx+v, cy-u, base),
-                             (cx+v+.28*u, cy-u+.28*v, base+h),
-                             (cx-v+.28*u, cy+u+.28*v, base+h)], 'thicket')
-        edge = [(-y, x) for x, y in edge]
+    for i, a in enumerate(strips):
+        b = strips[(i+1) % len(strips)]
+        for j in range(len(a)-1):
+            mesh.face([a[j], a[j+1], b[j+1], b[j]], 'moss')
+        # One broken line of foliage at the crest. Avoid stacks of cutouts
+        # down the slope, especially on the right of the tipper approach.
+        if i >= 20 and i % 2 == 0 and rng.random() < .88:
+            x, y, z = a[4]
+            angle = math.atan2(y, x) + rng.uniform(-.48, .48)
+            r = rng.uniform(1.4, 2.1)
+            u, v = r * math.cos(angle), r * math.sin(angle)
+            h = r * rng.uniform(.68, 1.04)
+            offset = rng.uniform(-.35, .25)
+            cx, cy = x + offset*u/r, y + offset*v/r
+            base = z - .56
+            bushes.face([(cx-v, cy+u, base), (cx+v, cy-u, base),
+                         (cx+v+.28*u, cy-u+.28*v, base+h),
+                         (cx-v+.28*u, cy+u+.28*v, base+h)], 'thicket')
     return mesh, bushes

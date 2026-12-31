@@ -211,7 +211,7 @@ for ix in range(-6,6):
     for iy in range(-6,6):
         x,y=ix*5,iy*5
         # Adjacent tiles share exact edges: coplanar overlap causes z-fighting.
-        ground = garden if -10 <= x < 10 and -10 <= y < 10 else outer
+        ground = garden if -5 <= x < 5 and -5 <= y < 5 else outer
         ground.face([(x,y,-.14),(x+5,y,-.14),(x+5,y+5,-.14),(x,y+5,-.14)],'moss')
 texture_uv(actor('OuterLawn','platform',outer,fields=switch(700)))
 random.seed(39)

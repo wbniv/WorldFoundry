@@ -44,6 +44,8 @@ def test_seeded_grove_clearances(monkeypatch):
     for group, slot, p in rows:
         assert (p.x < 0) == (group % 2 == 0)
         assert math.hypot(p.x, p.y) > 4.81 and abs(p.x) > 1.1
+        toe, _ = m.bank_profile(math.atan2(p.y, p.x))[0]
+        assert math.hypot(p.x, p.y) + .11 < toe
         assert all(math.dist(root, (p.x, p.y)) >= .27 for root in roots)
         roots.append((p.x, p.y))
         mesh = planting.stalk(group, slot, p)
@@ -63,3 +65,15 @@ def test_export_preserves_hidden_garden_positions():
     roots = [position(f'Culm{g}_{s}') for g in range(8) for s in range(6)]
     assert len(set(roots)) == 48
     assert all(math.hypot(x, y) > 4.81 and abs(z + .15) < .001 for x, y, z in roots)
+
+
+def test_bank_has_a_continuous_rolling_crest():
+    sections = [m.bank_profile(i*math.tau/80) for i in range(80)]
+    for section in sections:
+        assert all(a[0] < b[0] for a, b in zip(section, section[1:]))
+        assert section[0][1] == -.14 and section[-1][1] < -.14
+    assert math.dist(m.bank_profile(0)[2], m.bank_profile(math.tau)[2]) < 1e-8
+    crest = [max(section, key=lambda point: point[1])[0] for section in sections]
+    # A square perimeter has sharp radial changes at the four diagonals.
+    assert max(crest) - min(crest) > 1
+    assert max(abs(crest[i] - 2*crest[i-1] + crest[i-2]) for i in range(80)) < .2

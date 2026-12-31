@@ -46,3 +46,15 @@ def tip_angle(second):
 
 def fill(second):
     return 0.0 if second < 3 else (second-3)/57
+
+
+def bank_profile(a):
+    """Radial section in metres, from the flat moss apron to the outer skirt."""
+    # Keep roots on level ground. Stagger the foothills and ridge so the slope
+    # widens into shallow coves instead of following a constant-width ring.
+    toe = 10.05 + .30*math.sin(3*a+.6) + .18*math.cos(5*a)
+    ridge = 12.65 + .92*math.sin(2*a-.7) + .56*math.cos(3*a+.5) + .33*math.sin(5*a)
+    height = 1.04 + .42*math.sin(3*a+.8) + .22*math.cos(7*a-.3)
+    span = ridge - toe
+    return ((toe, -.14), (toe + .31*span, .17*height), (ridge, height),
+            (ridge + 1.1, .81*height), (ridge + 4, -2), (ridge + 7, -8))
