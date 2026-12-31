@@ -205,7 +205,7 @@ Nothing.
 - [x] **Regression guard.** The checks in steps 1 to 3 stay with each project's tests. Done.
 - [x] **Baseline failures.** Named, if any. None in these tests.
 - [x] **Generated files fresh.** The level is rebuilt from a clean tree. Built at `aa50da00f`; the level in the app matches the build.
-- [ ] **Real target.** Job IDs from the Chromecasts.
+- [x] **Real target.** Installed on Cast1 (`J‑32f4f31657cf`) and Cast2 (`J‑e96ad06fdb06`), app `1138e714`. On Cast2 the same tune fills the walls (`J‑ac2ea9b158ff`, Homeboard 0.1.498); its counter read 20.1–38.4 FPS during the music in one run. The old walls read 20.6–30.2 FPS there on 22 December with a different capture set.
 - [x] **Before and after evidence.** Engine pictures and TV captures. Both above.
 - [ ] **Shared state restored.** Both Chromecasts keep their screensaver choice.
 - [x] **Docs.** The level README, the audio-reactive HOWTO, and the poster, whose “Eight rows of glass” note will be wrong. All three updated; the poster picture shows the new walls.
