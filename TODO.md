@@ -69,11 +69,7 @@
   - [ ] **Ceramic glaze.** Compare Blinn–Phong and GGX highlights with the same geometry, normals and lighting.
   - [ ] **Geometry comparisons.** For each new technique, use the same actors, camera and lighting. Record FPS over equal windows and the lowest rendered triangle count that looks smooth.
 
-- [T4] **Pier Boogie · Mondriaan cuckoo village.** [Clock 20](docs/plans/2026-12-19-mondriaan-cuckoo-village.md) is in 3D Clocks. [Deployment and captures](docs/diagnostics/mondriaan-2026-12-20/deployment.md).
-  - [x] Moving-camera review of the tower, piers and plaza, device verification and final visual review. Will tested and closed all three.
-  - [x] [Verify solid materials and live hemisphere fill on desktop](docs/diagnostics/mondriaan-2026-12-20/fill/README.md) as the second consumer of the shared renderer.
-  - [x] [Cast1 Day comparison](docs/diagnostics/mondriaan-2026-12-20/fill/README.md#cast1--live-comparison), moving camera, macOS Metal and hardware WebGL 2. Selected 50% fill.
-  - [ ] Measure texture removal performance independently of hemisphere fill. [Cast1 comparison plan](docs/plans/2026-12-20-pier-boogie-zero-textures.md#separate-texture-comparisons-on-cast1)
+- [T3] **Build the level tools once and share them between checkouts.** The containers hold only the Rust compiler, so every new worktree compiles its own iffcomp, levcomp, textile, cdpack, oas2oad, catalog and prep. Keep built copies keyed by a hash of the tool source, and rebuild only when it changes (Will 2026‑12‑31: "seems like they should be" prebuilt).
 
 
 
@@ -391,6 +387,7 @@
 
 ## Done
 
+- ✅ 2026-12-31 — [pier-boogie] Solid look measured on cast1: +0.7 FPS, half the graphics memory. See [report](docs/diagnostics/mondriaan-2026-12-20/textures/README.md).
 - ✅ 2026-12-31 — [tourbillon-gears] The gears turn, close behind the balance wheel; lamps dim at Night; 30 fps on cast1. See [plan](docs/plans/2026-12-31-tourbillon-moving-gears.md).
 - ✅ 2026-12-31 — [tourbillon-lighting] The mix ships at 30 fps on cast1; every runtime light is open to any level. See [plan](docs/plans/2026-12-25-tourbillon-runtime-lighting.md).
 - ✅ 2026-12-31 — [wind-orchard] The far hills run off both sides of the view over the whole glide, with a test.

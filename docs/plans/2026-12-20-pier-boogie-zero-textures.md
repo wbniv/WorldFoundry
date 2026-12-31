@@ -105,6 +105,8 @@ The asset checks cover the solid version. The separate texture comparison runs A
 
 ## Separate texture comparisons on cast1
 
+**Result, 2026‑12‑31:** removing all textures gained about 0.7 FPS (58.50 → 59.17), halved graphics memory and cut the level load from 564 to 101 ms. [Measurements and limits](../diagnostics/mondriaan-2026-12-20/textures/README.md). Only the combined effect (A against D) was measured, by day with 30 houses.
+
 This is the original experimental design. The release uses solid surfaces and sky. The [completed Cast1 run](../diagnostics/mondriaan-2026-12-20/fill/README.md#cast1--live-comparison) varied only hemisphere fill. It cannot establish the individual cost of the old paint and sky textures.
 
 The asset comparisons below isolate texture removal. Leave the proposed lighting control at zero throughout these runs.

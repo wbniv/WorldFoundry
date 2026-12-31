@@ -1,11 +1,16 @@
 | Date | Change |
 |------|--------|
+| [2026-12-20](https://github.com/wbniv/WorldFoundry/commit/a181136c0) | Document the Pier Boogie release and distinguish solid materials from textured references |
 | [2026-12-20](https://github.com/wbniv/WorldFoundry/commit/bb9fb7818) | Record Pier Boogie fill comparisons, platform checks and 21-clock deployment |
 | [2026-12-20](https://github.com/wbniv/WorldFoundry/commit/44e64469f) | Report unsupported material shaders once per renderer and skip warnings during mesh baking |
 | [2026-12-20](https://github.com/wbniv/WorldFoundry/commit/d4d79ef06) | Clarify the remaining shader fallback check before Pier Boogie integration |
 | [2026-12-20](https://github.com/wbniv/WorldFoundry/commit/52fbbbd3a) | Use solid materials throughout Pier Boogie and preserve the textured reference |
 
 <!--history-meta v1
+a181136c0	author	Will Norris
+a181136c0	added	7
+a181136c0	deleted	5
+a181136c0	files	1
 bb9fb7818	author	Will Norris
 bb9fb7818	added	15
 bb9fb7818	deleted	12
