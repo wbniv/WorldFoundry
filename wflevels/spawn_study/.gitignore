@@ -1,0 +1,8 @@
+*
+!.gitignore
+!*.py
+!*.sh
+!*.md
+!*.lev
+!*-standalone.iff.txt
+!textile.flags
