@@ -56,5 +56,9 @@
   <text x="84" y="440" text-anchor="middle">#132a30</text>
   <rect x="170" y="382" width="137" height="36" fill="#285349" stroke="#77909d"/>
   <text x="238" y="440" text-anchor="middle">#285349</text>
+  <rect x="324" y="382" width="137" height="36" fill="#c28347" stroke="#77909d"/>
+  <text x="392" y="440" text-anchor="middle">#c28347</text>
+  <rect x="478" y="382" width="137" height="36" fill="#338576" stroke="#77909d"/>
+  <text x="546" y="440" text-anchor="middle">#338576</text>
   </g>
 </svg>

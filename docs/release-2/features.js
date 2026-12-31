@@ -9,7 +9,7 @@ const features = [
   ['Graphics','Translucent materials','See through layers of glass and the bodies of Blue Jelly shrimp with material opacity and compositing.', "aquarium_blue_shrimp.webp", "Engine capture", "The tank floor shows through the blue shrimp."],
   ['Settings','Live level settings','Adjust a running level with controls tailored to each field. In Japanese Maple, change the tree’s age and season as you watch.', "live-level-settings.webp", "Capture", "The Japanese Maple growth control."],
   ['Graphics','Mipmapping','Keep distant textures steady as the camera moves. Try toggling mipmapping while looking across the rooftops of Cloudgate Gompa.', "mipmapping.webp", "Engine capture", "Mipmaps smooth the distant terraces of Cloudgate Gompa at night."],
-  ['Platforms','Browser player','Open a level in a browser. Emscripten brings the engine to WebAssembly and WebGL 2 draws the scene.', "browser_player.webp", "Capture", "The lunar lander scene rendered by the browser player."],
+  ["Platforms", "Browser player", "Play a level in your browser with the keyboard or the on-screen joystick. Switch to fullscreen or open the camera controls.", "browser_player.webp", "Engine capture", "Moon · Site 01 running in WebGL with the joystick, fullscreen, menu, camera and action controls."],
   ['Editor','Edit together','Work in the same level from different computers and see where collaborators are making changes.', "coedit.webp", "Capture", "A second session in the same Snowgoons world."],
   ['Engine','Jolt Physics','Simulate rigid bodies with Jolt. Scripted movement stays in sync with the physics world.', "jolt-physics.webp", "Engine capture", "A marble reaches the finish on the Astra course under Jolt physics."],
   ['Tools','Blender round trip','Export a level from Blender and bring it back to continue editing.', "blender_round_trip.webp", "Illustration", "The same lighthouse moves from wireframe to shaded form and back. Editable drawing."],
@@ -34,18 +34,17 @@ const features = [
   ['Graphics','Key lighting','Bring out the shape of older scenes such as Snowgoons with directional light.', "key-lighting.webp", "Engine capture", "Directional lighting brings out the edges of the blocks and cabin in Snowgoons."],
   ['Graphics','Backface culling','Skip triangles that face away from the camera across the engine.', "backface-culling.webp", "Engine capture", "The practice pyramid with backface culling enabled."],
   ['Graphics','Deformed surfaces','Update face normals as geometry changes so lighting follows the new shape.', "deformed-surfaces.webp", "Engine capture", "Jellyfish bells flex as they swim. The engine updates the face normals with each deformation."],
-  ['Engine','Per-object scale','Reuse one mesh at different sizes by carrying each actor’s scale through export.', "per-object-scale.webp", "Engine capture", "The spatial file browser stretches copies of a tower mesh to different heights."],
+  ["Engine", "Per-object scale", "Set a different size for each instance in Blender. The exported actors share one mesh.", "per-object-scale.webp", "Engine capture", "Three instances of one pine mesh at 0.6×, 1× and 1.5× scale on identical bases."],
   ['Engine','Frame stepping','Advance the game one frame at a time to inspect a particular instant.', "frame-stepping.webp", "Engine capture", "A single frame of the player landing on an enemy above the treetops."],
   ['Engine','Embedded rendering','Draw the live game directly inside another application’s window.', "embedded-rendering.webp", "Engine capture", "Snowgoons running in the viewport between the editor panels."],
   ['Engine','Live object changes','Create, change or remove objects in a running level.', "live-object-changes.webp", "Engine capture", "A new pickup appears above a block during play."],
   ['Engine','Texture memory','Release the CPU copy once a texture reaches graphics memory.', "texture-memory.svg", "Diagram", "After upload the source slot clears and the GPU retains the texture."],
-  ['Engine','Device performance tiers','Select effects such as smoke by default according to the device’s capabilities.', "device-performance-tiers.webp", "Capture", "A full chimney plume above Walden Pond."],
+  ["Engine", "Smoke detail presets", "Tune Walden Pond’s train smoke to suit the device. Compare Light, Balanced and Full here, or try Soft for a more diffuse plume.", "smoke-detail.svg", "Engine capture", "Three views of the same locomotive with Light, Balanced and Full smoke detail."],
   ['Engine','Resource diagnostics','Track object lifetimes, allocations and resources when investigating leaks.', "resource-diagnostics.svg", "Diagram", "Three illustrative resource lifetimes. The third remains open."],
   ['Engine','Memory checks','Catch memory overruns in debug builds.', "memory-checks.svg", "Diagram", "The first overrun crosses a buffer boundary into its guard."],
   ['Engine','Level memory budgets','Set memory allocations per level and override video memory size from the command line.', "level-memory-budgets.svg", "Diagram", "An override changes the video allocation without changing the other pool."],
   ['Engine','Packed audio','Load audio directly from the compiled IFF file so sound travels with the level.', "packed-audio.svg", "Diagram", "A sound waveform and a scene travel together in one level file."],
   ['Engine','Sound banks','Trigger effects from a level’s own sound bank without requiring Lua.', "sound-banks.svg", "Diagram", "Two different triggers select two different sound effects."],
-  ['Tools','SoundFont subsets','Rebuild the same reduced instrument bank from the source SoundFont.', "soundfont-subsets.svg", "Diagram", "Extract only the instrument rows used in the score."],
   // Each excerpt copies mailbox 100 to 101. The WAT excerpt uses host imports.
   ['Languages','Forth','Read and write game state with stack operations. Choose zForth, Ficl, Atlast, embed, libforth or pForth.', "forth.svg", "Diagram", "The value is below the destination index on the Forth stack."],
   ['Languages','Lua 5.4','Give each actor its own environment so scripts can use the same variable names without sharing state.', "lua-5-4.svg", "Diagram", "The same local name in two different actor environments."],
@@ -64,7 +63,6 @@ const features = [
   ['Scripting','Collision reports','Respond to contacts using collision values recorded for each actor.', "collision-reports.svg", "Diagram", "Two actors touch at a shared contact point."],
   ['Scripting','Spawn templates','Create actors from a reusable definition with spawn-template.', "spawn-templates.webp", "Engine capture", "Each coloured tile in Treemap starts as an instance of one box template."],
   ['Scripting','Display dimensions','Read the screen shape from a script and adapt the layout.', "display-dimensions.svg", "Diagram", "One control stays pinned to the bottom right as screen dimensions change."],
-  ['Scripting','Frame rate mailbox','Read the current frame rate from level code.', "frame-rate-mailbox.svg", "Diagram", "Frame ticks feed a mailbox that a level script reads."],
   // Platforms, settings, tools and wf-edit
   ['Platforms','Android player','Play on 64-bit Android devices with GLES 3 graphics, touch input and gamepad support.', "android-player.webp", "Capture", "Tide Harbour running on a phone with the touch controls visible."],
   ['Platforms','Chromecast with Google TV','Use the remote’s OK button as button A on the 32-bit ARM build.', "chromecast-with-google-tv.svg", "Diagram", "OK on the remote maps to button A to open a scene."],
@@ -73,7 +71,7 @@ const features = [
   ['Platforms','Touch controls','Use on-screen controls on phones and tablets, including touch access to settings.', "touch-controls.webp", "Engine capture", "On-screen controls flank the harbour on an Android phone."],
   ['Settings','Object picker','Select an object on the device or desktop to inspect and edit its properties live.', "object_picker.webp", "Capture", "The on-device object list with a highlighted selection."],
   ['Settings','Color picker','Preview color changes directly in the running scene.', "color-picker.webp", "Capture", "Phone palette with selectable colour swatches."],
-  ['Settings','Show framerate','Switch on a live FPS counter from the graphics page in any level.', "show-framerate.webp", "Capture", "The graphics page with the framerate counter switched off."],
+  ["Settings", "Frame rate", "Enable Show framerate in Graphics for a live FPS counter. Scripts can read the frame rate mailbox.", "frame-rate-mailbox.svg", "Measured data", "One minute of measured FPS on Chromecast 1 with full smoke detail in Walden Pond. Each dip marks a train crossing."],
   ['Settings','About sheets','Read about the scene from inside the app, including individual Aquarium tanks.', "about-sheets.webp", "Capture", "Cloudgate Gompa’s information page with the scene name, artwork and description."],
   ['Settings','Hold to repeat','Keep a direction pressed to step through a slider range.', "hold-to-repeat.svg", "Diagram", "Hold the key through the first delay to repeat the action."],
   ['Settings','Desktop navigation','Use the mouse to select controls and Backspace to go back.', "desktop-navigation.svg", "Diagram", "Select a row with a pointer and return using Backspace."],
@@ -86,7 +84,7 @@ const features = [
   ['Tools','Blender add-ons','Install the packaged add-ons and follow the authoring manual.', "blender-add-ons.svg", "Diagram", "An object in the outliner corresponds to the selected wireframe mesh."],
   ['Tools','Blender in a container','Run Blender exports in a repeatable environment.', "blender-in-a-container.svg", "Diagram", "A Blender container exports a scene into a level."],
   ['Tools','Baseline level','Start a new world on a measuring grid with a controllable player.', "baseline.webp", "Capture", "The controllable player and measuring grid."],
-  ['Tools','Asset browser','Browse licensed assets through the Python provider while assembling a scene.', "asset-browser.svg", "Diagram", "Choose a chair from an asset shelf and place it on a grid."],
+  ["Tools", "Asset browser", "Search across providers in Blender. Preview a model and check its source and licence before importing it.", "asset-browser.webp", "Screenshot", "A chair search in the WF Asset Browser with a Poly Haven model selected and its CC0 licence visible."],
   ['Tools','Video capture','Record engine frames directly to MPEG-4 video.', "video-capture.webp", "Engine capture", "A recorded frame from the condo walkthrough."],
   ['Tools','Debian packages','Install authoring tools and the Blender add-on from apt.worldfoundry.org.', "debian-packages.svg", "Diagram", "APT delivers the command line tools and Blender add-on."],
   ['Tools','Desktop builds','Configure and build the desktop engine through CMake.', "desktop-builds.svg", "Diagram", "CMake generates a build tree and the desktop game starts."],
@@ -119,6 +117,11 @@ const examples = {
 };
 
 const diagrams = {
+  'key-lighting.webp': ['key-lighting-diagram.svg', 'Parallel rays brighten the faces turned toward the key light.'],
+  'ambient-light-from-blender.webp': ['ambient-light-from-blender-diagram.svg', 'Ambient light gives every face the same fill in Blender and World Foundry.'],
+  'calculated-shadows.webp': ['calculated-shadows-diagram.svg', 'A sphere blocks light from a point lamp, casting a shadow on the floor.'],
+  'static-mesh-batching.webp': ['static-mesh-batching-diagram.svg', 'Three compatible meshes share a draw call. A fourth uses a separate call.'],
+  'static-mesh-culling.webp': ['static-mesh-culling-diagram.svg', 'Only mesh groups inside the camera’s field of view are drawn.'],
   'backface-culling.webp': ['backface-culling-diagram.svg', 'The front normal points towards the camera and the back normal points away.'],
   'deformed-surfaces.webp': ['deformed-surfaces-diagram.svg', 'A face normal turns as the surface tilts.']
 };

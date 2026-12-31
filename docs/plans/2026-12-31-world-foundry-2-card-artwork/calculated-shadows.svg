@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" width="780" height="400" role="img">
+  <title>A sphere blocks rays from a point light before they reach the floor.</title>
+  <defs>
+    <linearGradient id="sky" x2=".85" y2="1"><stop stop-color="#173f50"/><stop offset="1" stop-color="#101e31"/></linearGradient>
+    <pattern id="graph" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#8edcff" opacity=".14"/></pattern>
+  </defs>
+  <rect width="780" height="400" fill="url(#sky)"/>
+  <rect width="780" height="400" fill="url(#graph)"/>
+  <g stroke-linejoin="round" stroke-linecap="round" font-family="Space Grotesk,DejaVu Sans,sans-serif" font-weight="bold">
+  <path d="M166 68L385 304H692Z" stroke="none" stroke-width="0" fill="#10202a" stroke-dasharray="none"/>
+  <rect x="55" y="304" width="670" height="21" rx="3" fill="#8edcff" stroke="none" stroke-width="2"/>
+  <rect x="385" y="304" width="307" height="21" rx="2" fill="#10202a" stroke="none" stroke-width="2"/>
+  <path d="M166 68L82 302" stroke="#ffd598" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <path d="M166 68L222 302" stroke="#ffd598" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <path d="M166 68L385 302" stroke="#ffd598" stroke-width="3" fill="none" stroke-dasharray="8 7"/>
+  <path d="M166 68L692 302" stroke="#ffd598" stroke-width="3" fill="none" stroke-dasharray="8 7"/>
+  <circle cx="166" cy="68" r="18" fill="#ffd598" stroke="none" stroke-width="3"/>
+  <g transform="translate(166 68) scale(1) rotate(0)" opacity="1">
+  <path d="M28 0L38 0" stroke="#ffd598" stroke-width="4" fill="none" stroke-dasharray="none"/>
+  </g>
+  <g transform="translate(166 68) scale(1) rotate(36)" opacity="1">
+  <path d="M28 0L38 0" stroke="#ffd598" stroke-width="4" fill="none" stroke-dasharray="none"/>
+  </g>
+  <g transform="translate(166 68) scale(1) rotate(72)" opacity="1">
+  <path d="M28 0L38 0" stroke="#ffd598" stroke-width="4" fill="none" stroke-dasharray="none"/>
+  </g>
+  <g transform="translate(166 68) scale(1) rotate(108)" opacity="1">
+  <path d="M28 0L38 0" stroke="#ffd598" stroke-width="4" fill="none" stroke-dasharray="none"/>
+  </g>
+  <g transform="translate(166 68) scale(1) rotate(144)" opacity="1">
+  <path d="M28 0L38 0" stroke="#ffd598" stroke-width="4" fill="none" stroke-dasharray="none"/>
+  </g>
+  <g transform="translate(166 68) scale(1) rotate(180)" opacity="1">
+  <path d="M28 0L38 0" stroke="#ffd598" stroke-width="4" fill="none" stroke-dasharray="none"/>
+  </g>
+  <g transform="translate(166 68) scale(1) rotate(216)" opacity="1">
+  <path d="M28 0L38 0" stroke="#ffd598" stroke-width="4" fill="none" stroke-dasharray="none"/>
+  </g>
+  <g transform="translate(166 68) scale(1) rotate(252)" opacity="1">
+  <path d="M28 0L38 0" stroke="#ffd598" stroke-width="4" fill="none" stroke-dasharray="none"/>
+  </g>
+  <g transform="translate(166 68) scale(1) rotate(288)" opacity="1">
+  <path d="M28 0L38 0" stroke="#ffd598" stroke-width="4" fill="none" stroke-dasharray="none"/>
+  </g>
+  <g transform="translate(166 68) scale(1) rotate(324)" opacity="1">
+  <path d="M28 0L38 0" stroke="#ffd598" stroke-width="4" fill="none" stroke-dasharray="none"/>
+  </g>
+  <text x="231" y="77" font-size="27" text-anchor="start" fill="#ffd598">Lamp</text>
+  <circle cx="339" cy="191" r="40" fill="#83edc4" stroke="#f2ede6" stroke-width="3"/>
+  <path d="M306 214Q356 219 360 157Q394 184 367 218Q337 246 306 214" stroke="none" stroke-width="0" fill="#338576" stroke-dasharray="none"/>
+  <path d="M386 190H490" stroke="#83edc4" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <text x="508" y="198" font-size="27" text-anchor="start" fill="#83edc4">Blocker</text>
+  <text x="540" y="367" font-size="29" text-anchor="middle" fill="#f2ede6">Shadow</text>
+  </g>
+</svg>

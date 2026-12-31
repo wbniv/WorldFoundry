@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="784" height="390" viewBox="0 0 784 390">
+  <title>Scale scene colours, approximate sRGB previews for Blender linear RGB</title>
+  <rect width="784" height="390" fill="#10202a"/>
+  <g font-family="monospace" font-size="18" fill="#f2ede6">
+    <rect x="18" y="14" width="76" height="27" fill="#244659" stroke="#77909d"/><text x="114" y="34">Sky</text><text x="330" y="34">sRGB 0x244659</text>
+    <rect x="18" y="51" width="76" height="27" fill="#95a2b3" stroke="#77909d"/><text x="114" y="71">Ambient</text><text x="330" y="71">linear RGB (0.3, 0.36, 0.45)</text>
+    <rect x="18" y="88" width="76" height="27" fill="#fdf6ec" stroke="#77909d"/><text x="114" y="108">Sun</text><text x="330" y="108">linear RGB (0.98, 0.92, 0.84)</text>
+    <rect x="18" y="125" width="76" height="27" fill="#ce9055" stroke="#77909d"/><text x="114" y="145">Trunk</text><text x="330" y="145">linear RGB (0.62, 0.28, 0.09)</text>
+    <rect x="18" y="162" width="76" height="27" fill="#1f937c" stroke="#77909d"/><text x="114" y="182">Lower branches</text><text x="330" y="182">linear RGB (0.014, 0.29, 0.2)</text>
+    <rect x="18" y="199" width="76" height="27" fill="#2cb699" stroke="#77909d"/><text x="114" y="219">Middle branches</text><text x="330" y="219">linear RGB (0.025, 0.47, 0.32)</text>
+    <rect x="18" y="236" width="76" height="27" fill="#42d1a6" stroke="#77909d"/><text x="114" y="256">Upper branches</text><text x="330" y="256">linear RGB (0.055, 0.64, 0.38)</text>
+    <rect x="18" y="273" width="76" height="27" fill="#fcf8e5" stroke="#77909d"/><text x="114" y="293">Snow</text><text x="330" y="293">linear RGB (0.97, 0.94, 0.78)</text>
+    <rect x="18" y="310" width="76" height="27" fill="#4b7697" stroke="#77909d"/><text x="114" y="330">Base edge</text><text x="330" y="330">linear RGB (0.07, 0.18, 0.31)</text>
+    <rect x="18" y="347" width="76" height="27" fill="#acd6e7" stroke="#77909d"/><text x="114" y="367">Base top</text><text x="330" y="367">linear RGB (0.41, 0.67, 0.8)</text>
+  </g>
+</svg>

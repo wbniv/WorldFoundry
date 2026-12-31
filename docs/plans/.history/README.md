@@ -1,5 +1,7 @@
 | Date | Change |
 |------|--------|
+| [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/c8778e195) | Compile the level tools once per machine and share them between checkouts |
+| [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/c3bbb2fb9) | Show the desktop impasto study in the release gallery and artwork plan |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/805a58de1) | Show runtime captures alongside geometry diagrams and feature Gompa snowfall |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/03954469f) | Remove three ramp studies from the 2.0 demo gallery and artwork plan |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/4efe3db59) | Index the World Foundry card artwork plan |
@@ -228,6 +230,15 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+c8778e195	author	Will Norris
+c8778e195	added	1
+c8778e195	deleted	0
+c8778e195	files	1
+c8778e195	body	Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPvBDrRFhhj8ZVgcfm
+c3bbb2fb9	author	Will Norris
+c3bbb2fb9	added	1
+c3bbb2fb9	deleted	1
+c3bbb2fb9	files	1
 805a58de1	author	Will Norris
 805a58de1	added	1
 805a58de1	deleted	1

@@ -10,66 +10,97 @@
   <rect x="51.5" y="77.5" width="265" height="225" rx="12" fill="#10202a" stroke="#ffd598" stroke-width="4"/>
   <path d="M184 302.5L184 324.5" stroke="#ffd598" stroke-width="6" fill="none" stroke-dasharray="none"/>
   <path d="M123.05 325.5L244.95 325.5" stroke="#ffd598" stroke-width="5" fill="none" stroke-dasharray="none"/>
-  <g transform="translate(184 192) scale(0.85) rotate(0)" opacity="1">
-  <g transform="translate(0 0) scale(1) rotate(0)" opacity="0.52">
-  <path d="M0 -70L81 -34L0 3L-81 -34Z" stroke="none" stroke-width="0" fill="#c7afff" stroke-dasharray="none"/>
+  <g transform="translate(184 182) scale(1) rotate(0)" opacity="1">
+  <circle cx="0" cy="7" r="93" fill="none" stroke="#c7afff" stroke-width="2"/>
+  <g transform="translate(0 7) scale(1) rotate(0)" opacity="1">
+  <path d="M0 -82L0 -73" stroke="#c7afff" stroke-width="3" fill="none" stroke-dasharray="none"/>
   </g>
-  <path d="M0 -70L81 -34L0 3L-81 -34Z" stroke="#c7afff" stroke-width="3" fill="none" stroke-dasharray="none"/>
-  <g transform="translate(0 0) scale(1) rotate(0)" opacity="0.24">
-  <path d="M-81 -34L0 3V87L-81 50Z" stroke="none" stroke-width="0" fill="#c7afff" stroke-dasharray="none"/>
+  <g transform="translate(0 7) scale(1) rotate(30)" opacity="1">
+  <path d="M0 -82L0 -73" stroke="#c7afff" stroke-width="3" fill="none" stroke-dasharray="none"/>
   </g>
-  <path d="M-81 -34L0 3V87L-81 50Z" stroke="#c7afff" stroke-width="3" fill="none" stroke-dasharray="none"/>
-  <g transform="translate(0 0) scale(1) rotate(0)" opacity="0.08">
-  <path d="M81 -34L0 3V87L81 50Z" stroke="none" stroke-width="0" fill="#c7afff" stroke-dasharray="none"/>
+  <g transform="translate(0 7) scale(1) rotate(60)" opacity="1">
+  <path d="M0 -82L0 -73" stroke="#c7afff" stroke-width="3" fill="none" stroke-dasharray="none"/>
   </g>
-  <path d="M81 -34L0 3V87L81 50Z" stroke="#c7afff" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(0 7) scale(1) rotate(90)" opacity="1">
+  <path d="M0 -82L0 -73" stroke="#c7afff" stroke-width="3" fill="none" stroke-dasharray="none"/>
   </g>
-  <path d="M85 104L107 149" stroke="#c7afff" stroke-width="4" fill="none" stroke-dasharray="none"/>
-  <g transform="translate(107 149) scale(1) rotate(63.94650468950905)" opacity="1">
-  <path d="M0 0L-17 -8L-14 0L-17 8Z" stroke="#c7afff" stroke-width="2" fill="#c7afff" stroke-dasharray="none"/>
+  <g transform="translate(0 7) scale(1) rotate(120)" opacity="1">
+  <path d="M0 -82L0 -73" stroke="#c7afff" stroke-width="3" fill="none" stroke-dasharray="none"/>
   </g>
-  <path d="M184 104L184 149" stroke="#c7afff" stroke-width="4" fill="none" stroke-dasharray="none"/>
-  <g transform="translate(184 149) scale(1) rotate(90)" opacity="1">
-  <path d="M0 0L-17 -8L-14 0L-17 8Z" stroke="#c7afff" stroke-width="2" fill="#c7afff" stroke-dasharray="none"/>
+  <g transform="translate(0 7) scale(1) rotate(150)" opacity="1">
+  <path d="M0 -82L0 -73" stroke="#c7afff" stroke-width="3" fill="none" stroke-dasharray="none"/>
   </g>
-  <path d="M283 104L261 149" stroke="#c7afff" stroke-width="4" fill="none" stroke-dasharray="none"/>
-  <g transform="translate(261 149) scale(1) rotate(116.05349531049096)" opacity="1">
-  <path d="M0 0L-17 -8L-14 0L-17 8Z" stroke="#c7afff" stroke-width="2" fill="#c7afff" stroke-dasharray="none"/>
+  <g transform="translate(0 7) scale(1) rotate(180)" opacity="1">
+  <path d="M0 -82L0 -73" stroke="#c7afff" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  </g>
+  <g transform="translate(0 7) scale(1) rotate(210)" opacity="1">
+  <path d="M0 -82L0 -73" stroke="#c7afff" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  </g>
+  <g transform="translate(0 7) scale(1) rotate(240)" opacity="1">
+  <path d="M0 -82L0 -73" stroke="#c7afff" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  </g>
+  <g transform="translate(0 7) scale(1) rotate(270)" opacity="1">
+  <path d="M0 -82L0 -73" stroke="#c7afff" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  </g>
+  <g transform="translate(0 7) scale(1) rotate(300)" opacity="1">
+  <path d="M0 -82L0 -73" stroke="#c7afff" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  </g>
+  <g transform="translate(0 7) scale(1) rotate(330)" opacity="1">
+  <path d="M0 -82L0 -73" stroke="#c7afff" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  </g>
+  <path d="M0 -54L60 -27V36L0 64L-60 36V-27Z" stroke="#f2ede6" stroke-width="3" fill="#c7afff" stroke-dasharray="none"/>
+  <path d="M-60 -27L0 0L60 -27M0 0V64" stroke="#f2ede6" stroke-width="3" fill="none" stroke-dasharray="none"/>
   </g>
   <text x="184" y="366" font-size="25" text-anchor="middle" fill="#ffd598">Blender</text>
   <rect x="463.5" y="77.5" width="265" height="225" rx="12" fill="#10202a" stroke="#83edc4" stroke-width="4"/>
   <path d="M596 302.5L596 324.5" stroke="#83edc4" stroke-width="6" fill="none" stroke-dasharray="none"/>
   <path d="M535.05 325.5L656.95 325.5" stroke="#83edc4" stroke-width="5" fill="none" stroke-dasharray="none"/>
-  <g transform="translate(596 192) scale(0.85) rotate(0)" opacity="1">
-  <g transform="translate(0 0) scale(1) rotate(0)" opacity="0.52">
-  <path d="M0 -70L81 -34L0 3L-81 -34Z" stroke="none" stroke-width="0" fill="#c7afff" stroke-dasharray="none"/>
+  <g transform="translate(596 182) scale(1) rotate(0)" opacity="1">
+  <circle cx="0" cy="7" r="93" fill="none" stroke="#c7afff" stroke-width="2"/>
+  <g transform="translate(0 7) scale(1) rotate(0)" opacity="1">
+  <path d="M0 -82L0 -73" stroke="#c7afff" stroke-width="3" fill="none" stroke-dasharray="none"/>
   </g>
-  <path d="M0 -70L81 -34L0 3L-81 -34Z" stroke="#c7afff" stroke-width="3" fill="none" stroke-dasharray="none"/>
-  <g transform="translate(0 0) scale(1) rotate(0)" opacity="0.24">
-  <path d="M-81 -34L0 3V87L-81 50Z" stroke="none" stroke-width="0" fill="#c7afff" stroke-dasharray="none"/>
+  <g transform="translate(0 7) scale(1) rotate(30)" opacity="1">
+  <path d="M0 -82L0 -73" stroke="#c7afff" stroke-width="3" fill="none" stroke-dasharray="none"/>
   </g>
-  <path d="M-81 -34L0 3V87L-81 50Z" stroke="#c7afff" stroke-width="3" fill="none" stroke-dasharray="none"/>
-  <g transform="translate(0 0) scale(1) rotate(0)" opacity="0.08">
-  <path d="M81 -34L0 3V87L81 50Z" stroke="none" stroke-width="0" fill="#c7afff" stroke-dasharray="none"/>
+  <g transform="translate(0 7) scale(1) rotate(60)" opacity="1">
+  <path d="M0 -82L0 -73" stroke="#c7afff" stroke-width="3" fill="none" stroke-dasharray="none"/>
   </g>
-  <path d="M81 -34L0 3V87L81 50Z" stroke="#c7afff" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(0 7) scale(1) rotate(90)" opacity="1">
+  <path d="M0 -82L0 -73" stroke="#c7afff" stroke-width="3" fill="none" stroke-dasharray="none"/>
   </g>
-  <path d="M497 104L519 149" stroke="#c7afff" stroke-width="4" fill="none" stroke-dasharray="none"/>
-  <g transform="translate(519 149) scale(1) rotate(63.94650468950905)" opacity="1">
-  <path d="M0 0L-17 -8L-14 0L-17 8Z" stroke="#c7afff" stroke-width="2" fill="#c7afff" stroke-dasharray="none"/>
+  <g transform="translate(0 7) scale(1) rotate(120)" opacity="1">
+  <path d="M0 -82L0 -73" stroke="#c7afff" stroke-width="3" fill="none" stroke-dasharray="none"/>
   </g>
-  <path d="M596 104L596 149" stroke="#c7afff" stroke-width="4" fill="none" stroke-dasharray="none"/>
-  <g transform="translate(596 149) scale(1) rotate(90)" opacity="1">
-  <path d="M0 0L-17 -8L-14 0L-17 8Z" stroke="#c7afff" stroke-width="2" fill="#c7afff" stroke-dasharray="none"/>
+  <g transform="translate(0 7) scale(1) rotate(150)" opacity="1">
+  <path d="M0 -82L0 -73" stroke="#c7afff" stroke-width="3" fill="none" stroke-dasharray="none"/>
   </g>
-  <path d="M695 104L673 149" stroke="#c7afff" stroke-width="4" fill="none" stroke-dasharray="none"/>
-  <g transform="translate(673 149) scale(1) rotate(116.05349531049096)" opacity="1">
-  <path d="M0 0L-17 -8L-14 0L-17 8Z" stroke="#c7afff" stroke-width="2" fill="#c7afff" stroke-dasharray="none"/>
+  <g transform="translate(0 7) scale(1) rotate(180)" opacity="1">
+  <path d="M0 -82L0 -73" stroke="#c7afff" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  </g>
+  <g transform="translate(0 7) scale(1) rotate(210)" opacity="1">
+  <path d="M0 -82L0 -73" stroke="#c7afff" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  </g>
+  <g transform="translate(0 7) scale(1) rotate(240)" opacity="1">
+  <path d="M0 -82L0 -73" stroke="#c7afff" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  </g>
+  <g transform="translate(0 7) scale(1) rotate(270)" opacity="1">
+  <path d="M0 -82L0 -73" stroke="#c7afff" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  </g>
+  <g transform="translate(0 7) scale(1) rotate(300)" opacity="1">
+  <path d="M0 -82L0 -73" stroke="#c7afff" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  </g>
+  <g transform="translate(0 7) scale(1) rotate(330)" opacity="1">
+  <path d="M0 -82L0 -73" stroke="#c7afff" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  </g>
+  <path d="M0 -54L60 -27V36L0 64L-60 36V-27Z" stroke="#f2ede6" stroke-width="3" fill="#c7afff" stroke-dasharray="none"/>
+  <path d="M-60 -27L0 0L60 -27M0 0V64" stroke="#f2ede6" stroke-width="3" fill="none" stroke-dasharray="none"/>
   </g>
   <text x="596" y="366" font-size="25" text-anchor="middle" fill="#83edc4">World Foundry</text>
   <path d="M341 187L439 187" stroke="#ffd598" stroke-width="4" fill="none" stroke-dasharray="none"/>
   <g transform="translate(439 187) scale(1) rotate(0)" opacity="1">
   <path d="M0 0L-17 -8L-14 0L-17 8Z" stroke="#ffd598" stroke-width="2" fill="#ffd598" stroke-dasharray="none"/>
   </g>
+  <text x="390" y="51" font-size="28" text-anchor="middle" fill="#c7afff">Ambient fill</text>
   </g>
 </svg>

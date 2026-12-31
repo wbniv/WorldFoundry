@@ -1,5 +1,7 @@
 // Editable vector plates for the release artwork plan. Run with Node.
-import {writeFileSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+import {readFileSync,writeFileSync} from 'node:fs';
 const ink='#f2ede6', gold='#ffd598', mint='#83edc4', ice='#8edcff', red='#ff765c',
   purple='#c7afff', dim='#77909d', dark='#10202a', none='none';
 const palettes={
@@ -8,6 +10,7 @@ const palettes={
   scripts:['#343359','#121e32',purple], languages:['#173e50','#13182e',ice]
 };
 let group, buf;
+const smokeDir=new URL('../../diagnostics/walden-smoke-2026-12-24/',import.meta.url);
 const write = s=>buf.push('  '+s);
 const seq=n=>Array.from({length:n},(_,i)=>i);
 const path=(d,c=ink,w=3,f=none,dash='')=>write(`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="${f}" stroke-dasharray="${dash||'none'}"/>`);
@@ -136,17 +139,42 @@ card('mipmapping','A checkerboard texture sampled from successively smaller leve
 });
 card('ambient-light-from-blender','Matched ambient illumination in an authoring viewport and a player.',()=>{
   for(let [x,c,label] of [[184,gold,'Blender'],[596,mint,'World Foundry']]){
-    screen(x,190,265,225,c);cube(x,192,.85,purple);
-    for(let i of [-1,0,1])arrow(x+i*99,104,x+i*77,149,purple);
+    screen(x,190,265,225,c);
+    layer(x,182,()=>{
+      circle(0,7,93,none,purple,2);
+      for(let i=0;i<12;i++) layer(0,7,()=>line(0,-82,0,-73,purple,3),1,i*30);
+      path('M0 -54L60 -27V36L0 64L-60 36V-27Z',ink,3,purple);
+      path('M-60 -27L0 0L60 -27M0 0V64',ink,3);
+    });
     text(x,366,label,c,25);
   }
   arrow(341,187,439,187);
+  text(390,51,'Ambient fill',purple,28);
 });
-card('key-lighting','Directional rays illuminate one side of a solid and project a shadow.',()=>{
-  path('M309 264L544 334L692 288L460 225Z',none,0,dark);
-  cube(381,196,1.48,gold);
-  for(let i=0;i<4;i++)arrow(65+i*70,49,176+i*70,126,gold,4);
-  text(586,113,'Key light',gold,29);text(624,353,'Shadow',ice);
+card('key-lighting','Parallel light rays brighten the facing side of a cube.',()=>{
+  text(163,76,'Key light',gold,32);
+  for(let i=0;i<3;i++) arrow(62+i*56,114,277,264-i*39,gold,5);
+  const top='M460 68L620 141L460 214L300 141Z';
+  path(top,gold,3,gold);
+  path('M300 141L460 214V359L300 286Z',gold,3,'#c28347');
+  path('M620 141L460 214V359L620 286Z',ice,3,dark);
+  path('M545 258H672V229',ice,3);
+  text(670,211,'Shade',ice,27);
+});
+card('calculated-shadows','A sphere blocks rays from a point light before they reach the floor.',()=>{
+  const x=166, y=68;
+  path('M166 68L385 304H692Z',none,0,dark);
+  rect(55,304,670,21,ice,none,3);
+  rect(385,304,307,21,dark,none,2);
+  for(const end of [82,222,385,692]) line(x,y,end,302,gold,3,end===385||end===692?'8 7':'');
+  circle(x,y,18,gold);
+  for(let i=0;i<10;i++) layer(x,y,()=>line(28,0,38,0,gold,4),1,36*i);
+  text(231,77,'Lamp',gold,27,'start');
+  circle(339,191,40,mint,ink,3);
+  path('M306 214Q356 219 360 157Q394 184 367 218Q337 246 306 214',none,0,'#338576');
+  path('M386 190H490',mint,3);
+  text(508,198,'Blocker',mint,27,'start');
+  text(540,367,'Shadow',ink,29);
 });
 card('frame-stepping','One bouncing ball before contact, at contact and after contact.',()=>{
   for(let [i,y] of [169,267,188].entries()){
@@ -254,6 +282,16 @@ card('google-tv-screensavers','The same landscape scene composed for wide and ta
 });
 
 group='engines';
+card('smoke-detail','Light, Balanced and Full smoke detail on the same train at Walden Pond.',()=>{
+  for(const [i,name] of ['Light','Balanced','Full'].entries()){
+    const file=new URL('plume-'+name.toLowerCase()+'.png',smokeDir);
+    const crop=execFileSync('convert',[fileURLToPath(file),'-crop','182x280+564+32','+repage','png:-']);
+    write(`<image x="${i*260}" width="260" height="400" href="data:image/png;base64,${crop.toString('base64')}"/>`);
+    tag(130+i*260,343,name,ink,194,29);
+  }
+  for(const x of [260,520]) line(x,0,x,400,ink,5);
+});
+
 card('static-mesh-culling','Buildings outside the camera view are excluded.',()=>{
   path('M388 319L130 50H650Z',ice,3,'#225556');
   for(const [x,y,on] of [[114,205,0],[237,260,0],[316,129,1],[444,169,1],[552,92,1],[631,227,0]]){
@@ -373,17 +411,7 @@ card('blender-in-a-container','A Blender container exports a scene into a level.
   cube(116,189,.84,ice);text(116,323,'Scene',ice,24);arrow(200,192,244,192);
   vessel(396,192,'Blender');arrow(546,192,589,192);file(660,192,'.lev',mint,.86);
 });
-card('soundfont-subsets','Extract only the instrument rows used in the score.',()=>{
-  for(const [i,l] of ['Organ','Flute','Harp','Brass','Cello'].entries()){
-    const y=62+i*69,c=i%2?mint:dim;
-    tag(184,y,l,c,217,24);
-    if(i%2){
-      const z=i===1?153:249;
-      arrow(313,y,493,z,gold);tag(610,z,l,mint,192,24);
-    }
-  }
-  text(610,78,'Subset',gold,24);
-});
+
 card('rust-compilers','Two Rust compilers handle text chunks and level data.',()=>{
   for(const [i,a,b,c] of [[0,'Text','iffcomp','IFF'],[1,'.lev','levcomp','Level']]){
     let y=111+i*178;
@@ -453,18 +481,7 @@ card('incremental-screensaver-builds','Rebuild the changed clock and keep the ca
   }
   path('M147 313V341H629V313M388 313V341',mint,4);
 });
-card('asset-browser','Choose a chair from an asset shelf and place it on a grid.',()=>{
-  function chair(x,y,s,c){
-    layer(x,y,()=>{
-      path('M-43 62V-65H37V62M-43 0H64V62M37 0L65 0',c,7);
-      rect(-47,-71,88,46,c);rect(-48,-4,118,15,c);
-    },s);
-  }
-  for(let i of seq(3))rect(76,38+i*114,172,102,dark,i===1?gold:dim);
-  cube(160,86,.49,dim);chair(157,205,.57,gold);robot(163,319,dim,.57);
-  cursor(203,208);arrow(282,208,413,208,gold);
-  path('M400 284L555 223L710 284L555 347Z',dim,3,dark);chair(537,197,1.54,mint);
-});
+
 card('blender-add-ons','An object in the outliner corresponds to the selected wireframe mesh.',()=>{
   rect(52,54,282,292,dark,dim);
   text(89,110,'Scene',ink,28,'start');
@@ -562,13 +579,19 @@ card('display-dimensions','One control stays pinned to the bottom right as scree
     circle(x+w-44,y+h-44,22,red);text(x+w-44,y+h-36,'A',dark);
   }
 });
-card('frame-rate-mailbox','Frame ticks feed a mailbox that a level script reads.',()=>{
-  for(const [i,x] of [80,139,201,252,311,383,454,532,587,644,701].entries()){
-    line(x,80,x,155,i%2?mint:ice,8);
+card('frame-rate-mailbox','Measured FPS on Cast 1 during one minute at Walden Pond, full smoke detail.',()=>{
+  const samples=readFileSync(new URL('fps.csv',smokeDir),'utf8').trim().split('\n').slice(1).map(row=>Number(row.split(',')[1]));
+  text(58,75,'FPS',mint,41,'start');
+  text(718,72,'Walden Pond  /  Cast 1',ink,25,'end');
+  for(const fps of [20,25,30]){
+    const y=120+(30-fps)*15;
+    line(102,y,718,y,dim,2,'5 9'); text(56,y+9,String(fps),ice,24);
   }
-  line(71,155,711,155,dim,3);arrow(390,169,390,229,gold);
-  tag(390,273,'Frame rate',gold,188,25);
-  arrow(500,273,555,273,mint);tag(641,273,'Script',mint,130);
+  const curve=samples.map((v,i)=>(i?'L':'M')+(102+i*616/(samples.length-1))+' '+(120+(30-v)*15)).join('');
+  layer(0,0,()=>path(curve+'V320H102Z',none,0,mint),1,0,.14);
+  path(curve,mint,5);
+  circle(718,120+(30-samples[samples.length-1])*15,8,gold);
+  text(102,360,'0 s',ink,24);text(718,360,'60 s',ink,24);
 });
 
 group='languages';
@@ -632,15 +655,16 @@ card('webassembly','A module reaches the host through imported read and write fu
 
 // Adjacent swatch legend includes every SVG paint used by these drawings.
 const paints = [...new Set([ink,gold,mint,ice,red,purple,dim,dark,...Object.values(palettes).flat(),
-  '#22625e','#1c526d','#225556','#51454e','#2c575b','#132a30','#285349'])];
+  '#22625e','#1c526d','#225556','#51454e','#2c575b','#132a30','#285349','#c28347','#338576'])];
+const height=34+Math.ceil(paints.length/5)*72;
 const swatches=paints.map((p,i)=>{
   const x=16+i%5*154,y=22+Math.floor(i/5)*72;
   return `  <rect x="${x}" y="${y}" width="137" height="36" fill="${p}" stroke="${dim}"/>
   <text x="${x+68}" y="${y+58}" text-anchor="middle">${p}</text>`;
 });
-writeFileSync(new URL('swatches.svg',import.meta.url),`<svg xmlns="http://www.w3.org/2000/svg" width="784" height="466" viewBox="0 0 784 466">
+writeFileSync(new URL('swatches.svg',import.meta.url),`<svg xmlns="http://www.w3.org/2000/svg" width="784" height="${height}" viewBox="0 0 784 ${height}">
   <title>sRGB paints for the vector studies</title>
-  <rect width="784" height="466" fill="${dark}"/>
+  <rect width="784" height="${height}" fill="${dark}"/>
   <g font-family="monospace" font-size="19" fill="${ink}">
 ${swatches.join('\n')}
   </g>
