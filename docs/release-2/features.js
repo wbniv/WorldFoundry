@@ -11,7 +11,7 @@ const features = [
   ['Platforms','Browser player','Open a level in a browser. Emscripten brings the engine to WebAssembly and WebGL 2 draws the scene.','browser_player'],
   ['Editor','Edit together','Work in the same level from different computers and see where collaborators are making changes.','coedit'],
   ['Engine','Jolt Physics','Simulate rigid bodies with Jolt. Scripted movement stays in sync with the physics world.','marble-madness-3d-astra'],
-  ['Tools','Blender round trip','Export a level from Blender and bring it back to continue editing.'],
+  ['Tools','Blender round trip','Export a level from Blender and bring it back to continue editing.','blender_round_trip'],
   ['Scripting','Live script changes','Swap a script through the debug bridge and try the next iteration without restarting the level.'],
   // December 19–30 material shaders, lighting, batching and deployment plans
   ['Graphics','Cel shading','Give selected materials distinct bands of light and shade while the rest of the scene keeps its own lighting.'],

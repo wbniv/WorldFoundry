@@ -1,4 +1,9 @@
 {
+  "blender_round_trip": {
+    "source": "docs/release-2/blender_round_trip.svg",
+    "width": 1200,
+    "quality": 95
+  },
   "advent_24_buildings": {
     "source": "docs/diagnostics/advent-winter-sky-2026-12-02/app-dec24-wide.png",
     "width": 860,

@@ -118,6 +118,13 @@
     "source_hash": "8ad7a71ba2dae441bec2185b89ebcb050232e350e6b7ba21970433bcdde17b91",
     "width": 860
   },
+  "blender_round_trip": {
+    "output_hash": "16fe26d9b2e78913487042519cc9b0cee88dbf0c9fd3429030767ef322ef37ac",
+    "quality": 95,
+    "source": "docs/release-2/blender_round_trip.svg",
+    "source_hash": "05118afc36516e86fd6af5b32aa314a485a595adcaca6a579b03c4b397d59f23",
+    "width": 1200
+  },
   "browser_editor": {
     "output_hash": "7b58afb49aedba4adcb15f574694e44a56c69b6e74e089b5d56ebe1358564984",
     "quality": 86,

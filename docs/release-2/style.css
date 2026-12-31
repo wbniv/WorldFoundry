@@ -48,6 +48,7 @@ article,dialog{background:var(--panel);border:1px solid var(--line);color:inheri
 .photo{display:block;position:relative;width:100%;padding:0;overflow:hidden;aspect-ratio:1.95;cursor:zoom-in}
 .photo img,dialog img{width:100%;display:block;object-fit:cover;height:100%;object-position:center top}
 .photo:after{content:"⤢";position:absolute;bottom:10px;right:10px;background:#110f0ecc;width:32px;font:22px/32px Arial}
+.photo:has(img[src$="/blender_round_trip.webp"]):after{inset:10px auto auto 10px}
 .photo:hover:after{background:var(--red)}
 .copy{padding:24px}
 .tag{font-size:11px;color:var(--bright);margin-bottom:11px}

@@ -49,7 +49,7 @@ const motifs = {
   steps: ['Frame stepping'],
   codebox: ['Rust compilers', 'Desktop builds', 'Mailbox writes'],
   refresh: ['Incremental screensaver builds', 'Undo and redo', 'Level recreation'],
-  arrow: ['Blender round trip', 'Actor mailboxes'],
+  arrow: ['Actor mailboxes'],
   target: ['Room bounds warnings', 'Collision reports', 'Transform gizmos'],
   text: ['Readable menus', 'About sheets'],
   clock: ['Hold to repeat'],
