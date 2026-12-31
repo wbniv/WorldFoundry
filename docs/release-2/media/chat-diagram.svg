@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" width="780" height="400" font-family="DejaVu Sans,sans-serif" fill="#f2ede6">
+ <title>Markdown in the level chat</title>
+ <rect width="780" height="400" fill="#191929"/>
+ <rect x="35" y="28" width="710" height="344" rx="18" fill="#10202a" stroke="#77909d" stroke-width="3"/>
+ <circle cx="77" cy="76" r="11" fill="#83edc4"/>
+ <text x="105" y="86" font-weight="bold" font-size="30">Level chat</text>
+ <path d="M36 112H744" stroke="#77909d" stroke-width="2"/>
+ <circle cx="97" cy="187" r="32" fill="#c7afff"/>
+ <text x="97" y="198" text-anchor="middle" font-weight="bold" font-size="32" fill="#191929">A</text>
+ <text x="156" y="167" font-size="26" fill="#c7afff" font-weight="bold">Alex</text>
+ <text x="156" y="218" font-size="34">Move the <tspan font-weight="bold">bridge</tspan> left.</text>
+ <rect x="59" y="265" width="660" height="80" rx="12" fill="#191929" stroke="#8edcff" stroke-width="3"/>
+ <text x="82" y="315" font-family="DejaVu Sans Mono,monospace" font-size="30">Move the <tspan fill="#ffd598">**bridge**</tspan> left.</text>
+ <path d="M645 282L695 305 645 328 655 308 676 305 655 302Z" fill="#83edc4"/>
+</svg>

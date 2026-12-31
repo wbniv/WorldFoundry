@@ -64,7 +64,7 @@ function gallery(section, entries, noun) {
         img.src = imagePath(file);
         img.alt = description = alt;
         kind = type;
-        toggle.textContent = view === diagram ? 'Engine view' : 'Diagram';
+        toggle.textContent = view === diagram ? (capture[2] === 'Capture' ? 'Editor view' : 'Engine view') : 'Diagram';
         toggle.onclick = () => show(view === diagram ? capture : diagram);
       }
       show(diagram);

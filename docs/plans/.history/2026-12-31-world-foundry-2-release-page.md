@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/805a58de1) | Show runtime captures alongside geometry diagrams and feature Gompa snowfall |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/dc9da0644) | Accept visible FPS counters in release artwork and keep 34 more demo captures |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/1e3e9f92e) | Plan dedicated artwork for every World Foundry 2.0 card |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/5d964ecc1) | Give each scripting language a release card and track artwork by source |
@@ -10,6 +11,10 @@
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/95d80db8c) | Plan the World Foundry 2.0 feature page and release review |
 
 <!--history-meta v1
+805a58de1	author	Will Norris
+805a58de1	added	1
+805a58de1	deleted	1
+805a58de1	files	1
 dc9da0644	author	Will Norris
 dc9da0644	added	1
 dc9da0644	deleted	1

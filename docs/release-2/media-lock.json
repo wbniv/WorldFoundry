@@ -320,6 +320,11 @@
     "source_hash": "b1b672f299605cf07b07ef66c60979369ae3b5349a658e1f6eee9e90029c0217",
     "width": 860
   },
+  "chat-diagram": {
+    "output_hash": "de701f6a4d5baec40b8d20a56d16f87ab1f95b15894500c3475a1e42357c40e5",
+    "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/chat-diagram.svg",
+    "source_hash": "de701f6a4d5baec40b8d20a56d16f87ab1f95b15894500c3475a1e42357c40e5"
+  },
   "chromecast-with-google-tv": {
     "input_hashes": {
       "docs/plans/2026-12-31-world-foundry-2-card-artwork/draw.mjs": "6f9b4b087e8853be95f8a1b7041decbca90a7cd519255d9be8274a51269f933a"
@@ -703,6 +708,13 @@
     "source_hash": "1e552ae99b1ba7203186c909d2e4c1a3c2b18f9c179c2fed9b79ce95edf72abf",
     "width": 1120
   },
+  "ios": {
+    "output_hash": "9451949538e530fbb930905c11ec66c476e51949319f5c7911809aaa6bd96d59",
+    "quality": 92,
+    "source": "docs/diagnostics/aquarium-discus-2026-11-22/ios-aquarium-ipad.png",
+    "source_hash": "196a51e97984e3f45a2ead53cfa2ed385d4a63235f90dad37c86ce34badec52c",
+    "width": 1280
+  },
   "japanese_maple": {
     "output_hash": "f97d8a2272cf683748e3fe25ff71a0d2c01b77149b858177a1873d818f1fdd5d",
     "quality": 86,
@@ -810,6 +822,13 @@
     "source_hash": "f85c2456746ab95a0f1bc4fa27415452dddb087c824a542571163c1bddbe79f7",
     "width": 860
   },
+  "linux": {
+    "output_hash": "142e56c2e1ec1a782fd80e10f8af54b533516daa0cb72e5f693da67b4778515a",
+    "quality": 92,
+    "source": "docs/porting-status/aquarium-linux-gl.png",
+    "source_hash": "4fa2758cd729a598b99f988a3d080c5c4e6c6bcaa9e1fec99ce5c0a2114dd583",
+    "width": 1280
+  },
   "live-level-settings": {
     "output_hash": "8a70cd9173ddb5fae8281f5325147204ff280a2dd9ca73f98b84bc503dfc8169",
     "quality": 90,
@@ -882,6 +901,13 @@
     "output_hash": "46d2850eedc03352d59f52224da8d7bb930e53748e804faa3af0852a47a19d30",
     "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/lua-debugger.svg",
     "source_hash": "46d2850eedc03352d59f52224da8d7bb930e53748e804faa3af0852a47a19d30"
+  },
+  "macos": {
+    "output_hash": "c1adb9b50ac0033e9bf8ab9417c498f18a76189ec59cfe79ae8856a16309dcad",
+    "quality": 92,
+    "source": "docs/diagnostics/aquarium-discus-2026-11-22/macos-discus-0.png",
+    "source_hash": "d8e8aacefee09fcd229afcdb9a77d6b850ba245221b4fe1f5baab0d2b22706e8",
+    "width": 1280
   },
   "mailbox-writes": {
     "input_hashes": {
@@ -1538,6 +1564,11 @@
     "source_hash": "b763ab597d28132316741738a08ba0deb9a57d6fac4f5a1a4b17f468fac19f7a",
     "time": 8,
     "width": 860
+  },
+  "video-capture-diagram": {
+    "output_hash": "9c9acc9d700db3e29853b399884677488d7302ff74237b350d053eecd01b1a05",
+    "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/video-capture-diagram.svg",
+    "source_hash": "9c9acc9d700db3e29853b399884677488d7302ff74237b350d053eecd01b1a05"
   },
   "video_call": {
     "output_hash": "85acdf08b1bf7a799078aa1a9637888b4ce0c7e086486a33b005c532ac394227",

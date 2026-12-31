@@ -61,7 +61,8 @@ def test_gallery_art_and_languages():
     assert {'condo_639_640_touch', 'condo_639_640_tour', 'balcony_window',
             'mm_practice', 'mm_practice_blender', 'mm_practice_blender_rt',
             'style_flat_anime', 'style_flat_realistic'} <= images & disabled
-    assert {'level-picker', 'desktop-builds', 'packed-audio',
+    assert {'level-picker', 'desktop-builds', 'packed-audio', 'level-menu',
+            'local-ci', 'blender-test-matrix', 'individual-game-apps',
             'frame-rate-mailbox', 'show-framerate', 'soundfont-subsets',
             'desktop-navigation', 'hold-to-repeat', 'smoke-detail',
             'device-performance-tiers'} <= disabled
@@ -69,6 +70,10 @@ def test_gallery_art_and_languages():
         for line in (ROOT / 'wflevels' / (menu + '.manifest')).read_text().splitlines():
             if line.startswith('level '):
                 assert line.split()[1].removesuffix('-standalone.iff') in images
+    assert data['features'][0][1] == 'Real-time collaboration'
+    platforms = {title for category, title, _, file, *_ in data['features']
+                 if category == 'Platforms' and Path(file).stem not in disabled}
+    assert {'Linux', 'macOS', 'iOS', 'Android', 'Chromecast with Google TV', 'Browser player'} <= platforms
     languages = set()
     titles = set()
     artwork = set()
@@ -98,7 +103,7 @@ def test_gallery_art_and_languages():
     assert {'asset-browser.webp', 'browser_player.webp', 'per-object-scale.webp'} <= artwork
     assert {'backface-culling.webp', 'deformed-surfaces.webp', 'static-mesh-culling.webp',
             'static-mesh-batching.webp', 'calculated-shadows.webp', 'key-lighting.webp',
-            'ambient-light-from-blender.webp', 'frame-stepping.webp'} <= data['diagrams'].keys()
+            'ambient-light-from-blender.webp', 'frame-stepping.webp', 'chat.webp', 'video-capture.webp'} <= data['diagrams'].keys()
     for capture, (diagram, alt) in data['diagrams'].items():
         assert capture in artwork and alt and (SITE / 'media' / diagram).is_file()
         images.add(Path(diagram).stem)

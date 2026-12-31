@@ -1,6 +1,7 @@
 // Category, title, copy, media filename, artwork type and description. See the Dec 18 inventory
 // under docs/investigations and the December plans named below.
 const features = [
+  ['Editor','Real-time collaboration','Build the same level together. Move a platform while a teammate adds a light and see both changes in the scene.', "shared-documents.svg", "Diagram", "A moved block and a new light from two edits appear together."],
   // Scenes illustrate capabilities. Count each upgrade once across levels.
   ['Graphics','Impasto shading','Give painted surfaces raised brushstrokes. A relief map tells the shader where moving light should catch the paint.', "impasto-shading.webp", "Engine capture", "Light catches the ridges of gold and vermilion paint around the sun."],
   ['Graphics','Particle effects','Send snow drifting across Cloudgate Gompa. Eight groups of 70 flakes fall at different speeds, sway and drift downwind.', "particle-effects.webp", "Engine capture", "Snow falls between the prayer flags and the illuminated clock tower in Cloudgate Gompa."],
@@ -10,7 +11,7 @@ const features = [
   ['Settings','Live level settings','Adjust a running level with controls tailored to each field. In Japanese Maple, change the tree’s age and season as you watch.', "live-level-settings.webp", "Capture", "The Japanese Maple growth control."],
   ['Graphics','Mipmapping','Keep distant textures steady as the camera moves. Try toggling mipmapping while looking across the rooftops of Cloudgate Gompa.', "mipmapping.webp", "Engine capture", "Mipmaps smooth the distant terraces of Cloudgate Gompa at night."],
   ["Platforms", "Browser player", "Play a level in your browser with the keyboard or the on-screen joystick. Switch to fullscreen or open the camera controls.", "browser_player.webp", "Engine capture", "Moon · Site 01 running in WebGL with the joystick, fullscreen, menu, camera and action controls."],
-  ['Editor','Edit together','Work in the same level from different computers and see where collaborators are making changes.', "coedit.webp", "Capture", "A second session in the same Snowgoons world."],
+  ['Editor','Shared selections','See what teammates have selected and where they’re looking as they edit.', "coedit.webp", "Capture", "A second session in the same Snowgoons world."],
   ['Engine','Jolt Physics','Simulate rigid bodies with Jolt. Scripted movement stays in sync with the physics world.', "jolt-physics.webp", "Engine capture", "A marble reaches the finish on the Astra course under Jolt physics."],
   ['Tools','Blender round trip','Export a level from Blender and bring it back to continue editing.', "blender_round_trip.webp", "Illustration", "The same lighthouse moves from wireframe to shaded form and back. Editable drawing."],
   ['Scripting','Live script changes','Swap a script through the debug bridge and try the next iteration without restarting the level.', "live-script-changes.svg", "Diagram", "A live script edit changes the next segment of an actor’s path."],
@@ -26,7 +27,7 @@ const features = [
   ['Engine','Static mesh batching','Group compatible scenery into fewer drawing commands.', "static-mesh-batching.webp", "Engine capture", "Repeated houses and flower beds line the river in Færy Garden."],
   ['Platforms','4K support','On Android TV, use a 3840 × 2160 output surface when the display is in 4K mode. The 3D scene can render at a lower resolution.', "4k-support.svg", "Icon", "4K Ultra HD"],
   ['Platforms','Automatic TV resolution','Chromecast scenes on Auto start at 800 × 450 to reduce the work per frame.', "automatic-tv-resolution.svg", "Diagram", "Initial grid of 800 by 450 pixels inside a television."],
-  ['Settings','Level picker','Browse Clocks and Aquarium with the same controls. Hold a direction to scroll through scenes.', "tv_picker.webp", "Capture", "Clocks navigation beside the selected clock preview."],
+  ['Settings','Level picker','Choose a level without leaving the app. Browse Clocks and Aquarium with the same TV remote controls.', "tv_picker.webp", "Capture", "Clocks navigation beside the selected clock preview."],
   ['Tools','Release checks','Run automated checks on release builds, including every release APK built through Gradle.', "release-checks.svg", "Diagram", "A release package is checked for a signature, alignment and required assets."],
   ['Tools','Containerized Android builds','Build APKs with the Android tools inside a container for a consistent build environment.', "containerized-android-builds.svg", "Diagram", "Android tools inside a build container produce an APK."],
   ['Engine','Explicit engine limits','Get a named error when a checked engine limit is exceeded, even in a release build.', "explicit-engine-limits.svg", "Diagram", "An extra actor crosses the end of an occupied row of slots."],
@@ -64,7 +65,10 @@ const features = [
   ['Scripting','Spawn templates','Use spawn-template to build actors at runtime. Each robot pairs the same chassis with a different shell.', "spawn-templates.webp", "Engine capture", "One shared chassis appears four times with wireframe, porcelain, vermilion and brass shells."],
   ['Scripting','Display dimensions','Read the screen shape from a script and adapt the layout.', "display-dimensions.svg", "Diagram", "One control stays pinned to the bottom right as screen dimensions change."],
   // Platforms, settings, tools and wf-edit
-  ['Platforms','Android player','Play on 64-bit Android devices with GLES 3 graphics, touch input and gamepad support.', "android-player.webp", "Capture", "Tide Harbour running on a phone with the touch controls visible."],
+  ["Platforms", "Linux", "Play on the desktop with OpenGL, a keyboard or a gamepad.", "linux.webp", "Engine capture", "Clownfish in the Linux OpenGL reference frame."],
+  ["Platforms", "macOS", "Launch the Mac app in a window or play fullscreen with Metal.", "macos.webp", "Engine capture", "Discus swimming in the macOS Metal renderer."],
+  ["Platforms", "iOS", "Run the Metal player on iPhone and iPad. Tested in the iOS Simulator.", "ios.webp", "Engine capture", "The aquarium and touch controls in the iPad simulator."],
+  ['Platforms','Android','Play with touch or a gamepad on Android phones and tablets. Each game can have its own app, launcher icon and TV banner.', "android-player.webp", "Capture", "Tide Harbour running on a phone with the touch controls visible."],
   ['Platforms','Chromecast with Google TV','Use the remote’s OK button as button A on the 32-bit ARM build.', "chromecast-with-google-tv.svg", "Diagram", "OK on the remote maps to button A to open a scene."],
   ['Platforms','Google TV screensavers','Run a World Foundry scene as the system screensaver in landscape orientation.', "google-tv-screensavers.webp", "Engine capture", "The harbour clock running in landscape orientation."],
   ['Platforms','Individual game apps','Give each Android game its own app, launcher icon and TV banner.', "individual-game-apps.webp", "Capture", "The condo TV banner."],
@@ -91,10 +95,9 @@ const features = [
   ['Tools','Level recreation','Rebuild level assets from their authoring sources.', "level-recreation.svg", "Diagram", "The mesh, texture and script combine into a scene."],
   ['Tools','Incremental builds','Edit one level and reuse the others. World Foundry skips repacking cd.iff when its inputs are unchanged.', "incremental-builds.svg", "Diagram", "Rebuild Level 2, reuse Levels 1 and 3, then repack cd.iff with all three levels."],
   ['Editor','Browser editing','Open wf-edit in a web browser to work on a shared level.', "browser_editor.webp", "Capture", "The scene tree and inspector frame the web editor’s viewport."],
-  ['Editor','Shared documents','Merge simultaneous edits into one level document.', "shared-documents.svg", "Diagram", "A moved block and a new light from two edits appear together."],
   ['Editor','Play in the editor','Run the game between the editor panels and inspect the live scene.', "editor.webp", "Capture", "The game running between the editor panels in Snowgoons."],
   ['Editor','Voice and video','Talk through changes with collaborators inside the editor over the internet.', "video_call.webp", "Capture", "Test video overlays in a shared scene."],
-  ['Editor','Markdown chat','Share formatted notes in the editing session.', "chat.webp", "Capture", "The web editor with a chat panel over Snowgoons."],
+  ['Editor','Markdown chat','Use Markdown to share bold text, lists and links while you edit.', "chat.webp", "Capture", "The web editor with a chat panel over Snowgoons."],
   ['Editor','Transform gizmos','Move and rotate actors with handles inside the viewport.', "transform-gizmos.svg", "Diagram", "Three translation axes and a rotation about the upright axis."],
   ['Editor','Undo and redo','Step back through changes and restore edits from the native editor.', "undo-and-redo.svg", "Diagram", "Reverse and replay a change to the orientation of one object."],
   ['Editor','Actor editing','Add and delete actors while preserving schema data through save and reload.', "actor-editing.webp", "Capture", "An actor added in the Snowgoons editor session."],
@@ -123,6 +126,8 @@ const examples = {
 };
 
 const diagrams = {
+  'chat.webp': ['chat-diagram.svg', 'Type **bridge** in chat to show the word in bold.'],
+  'video-capture.webp': ['video-capture-diagram.svg', 'Successive engine frames become an MPEG-4 recording.'],
   'frame-stepping.webp': ['frame-stepping-diagram.svg', 'The debugger is paused at frame 42. Step advances the game by one frame.'],
   'key-lighting.webp': ['key-lighting-diagram.svg', 'Parallel rays brighten the faces turned toward the key light.'],
   'ambient-light-from-blender.webp': ['ambient-light-from-blender-diagram.svg', 'The same sphere under one key light, first without ambient light and then with blue ambient fill.'],

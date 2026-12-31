@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" width="780" height="400" font-family="DejaVu Sans,sans-serif" fill="#f2ede6">
+ <title>A laptop watches the position of a selected actor on a TV</title>
+ <rect width="780" height="400" fill="#101e31"/>
+ <rect x="50" y="100" width="259" height="184" rx="12" fill="#10202a" stroke="#8edcff" stroke-width="5"/>
+ <path d="M22 288H337L311 311H48Z" fill="#8edcff"/>
+ <text x="78" y="151" font-size="28" font-weight="bold">Platform</text>
+ <g fill="#83edc4" font-family="DejaVu Sans Mono,monospace" font-size="26">
+  <text x="78" y="207">X   12.5</text><text x="78" y="251">Y    4.0</text>
+ </g>
+ <path d="M333 198H409M347 185L333 198 347 211M395 185L409 198 395 211" fill="none" stroke="#83edc4" stroke-width="6"/>
+ <rect x="432" y="76" width="312" height="216" rx="10" fill="#173f50" stroke="#f2ede6" stroke-width="5"/>
+ <path d="M588 293V318M530 318H646" stroke="#f2ede6" stroke-width="9"/>
+ <path d="M435 238L505 166 567 225 660 140 741 229V288H435Z" fill="#10202a"/>
+ <rect x="522" y="193" width="132" height="30" rx="5" fill="#ffd598"/>
+ <rect x="510" y="181" width="156" height="54" rx="6" fill="none" stroke="#83edc4" stroke-width="4" stroke-dasharray="8 5"/>
+</svg>

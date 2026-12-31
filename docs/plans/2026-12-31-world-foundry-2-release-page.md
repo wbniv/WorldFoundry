@@ -8,6 +8,16 @@ Build a local, standalone [preview](../release-2/index.html) in this checkout. K
 4. Test the local file at desktop and phone widths. Check that the subject stays clear at card size. FPS counters are acceptable. Exercise filtering and keyboard navigation, check links and open the preview in Chrome.
 5. Before publication, reconcile cards with the final release tag and supported builds, confirm image rights and public links, then integrate into the worldfoundry.org Astro site. The preview makes no release date or download availability commitment.
 
+## Editorial decisions
+
+Lead with **Real-time collaboration** in the introduction and first card. Show two people changing the same level at once. Give shared selections, voice and video, and Markdown chat distinct examples. Show Markdown source alongside the formatted result. Compare [actor editing and scene debugging artwork](2026-12-31-world-foundry-2-card-artwork.md#editor-artwork-alternatives) before replacing either card.
+
+Use one **Level picker** for choosing levels within a bundle on TV. Keep the separate menu and editor picker disabled. Retain hidden entries and artwork using `"enabled": false` in [sources.json](../release-2/sources.json). Keep Packed audio, Local CI and Blender test matrix off the release page.
+
+Give Linux, macOS, iOS, Android, Chromecast with Google TV and the browser player a card each. Label iOS as tested in the Simulator. Cover individual apps in Android, including launcher icons and TV banners. Use the 4K Ultra HD badge for display support and distinguish output resolution from scene resolution.
+
+Show how Video capture turns frames into an MPEG-4 recording. Keep a recorded frame as the alternate view. Show Incremental builds with one changed level and two reused levels feeding a complete `cd.iff`.
+
 ## Language cards
 
 Give **each scripting language its own card** in a Languages filter on the [v2 release page](../release-2/index.html#features). Preserve the separate Scripting filter for shared features such as debugging and mailbox access. Check the [language guide](../scripting-languages.md), [build options](../../CMakeLists.txt) and [desktop development preset](../../cmake/wf-game-dev.cmake) whenever this list changes.

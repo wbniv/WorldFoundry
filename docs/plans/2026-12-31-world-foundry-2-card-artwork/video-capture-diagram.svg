@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" width="780" height="400" font-family="DejaVu Sans,sans-serif" font-weight="bold" text-anchor="middle">
+ <title>Three frames of a bouncing ball recorded as MPEG-4</title>
+ <rect width="780" height="400" fill="#211b20"/>
+ <defs><g id="frame"><rect width="178" height="138" rx="8" fill="#10202a" stroke="#ffd598" stroke-width="4"/><path d="M18 114H160" stroke="#77909d" stroke-width="4"/></g></defs>
+ <circle cx="312" cy="56" r="14" fill="#ff765c"/><text x="403" y="67" font-size="32" fill="#f2ede6">REC</text>
+ <rect x="67" y="100" width="646" height="178" rx="12" fill="#10202a"/>
+ <path d="M80 110H700M80 267H700" stroke-dasharray="14 12" stroke-width="9" stroke="#77909d"/>
+ <use href="#frame" x="92" y="120"/><use href="#frame" x="301" y="120"/><use href="#frame" x="510" y="120"/>
+ <g fill="#83edc4"><circle cx="142" cy="164" r="23"/><circle cx="390" cy="211" r="23"/><circle cx="637" cy="164" r="23"/></g>
+ <path d="M91 322H263M517 322H690" stroke="#ffd598" stroke-width="4"/>
+ <text x="390" y="336" fill="#ffd598" font-size="42">MPEG-4</text>
+</svg>

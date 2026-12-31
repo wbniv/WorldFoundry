@@ -166,7 +166,8 @@
     "inputs": [
       "docs/plans/2026-12-31-world-foundry-2-card-artwork/draw.mjs"
     ],
-    "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/blender-test-matrix.svg"
+    "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/blender-test-matrix.svg",
+    "enabled": false
   },
   "blender_round_trip": {
     "quality": 95,
@@ -214,6 +215,9 @@
     "quality": 86,
     "source": "docs/plans/screenshots/2026-06-13-web-presence-chat-joiner.png",
     "width": 860
+  },
+  "chat-diagram": {
+    "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/chat-diagram.svg"
   },
   "chromecast-with-google-tv": {
     "inputs": [
@@ -461,7 +465,13 @@
   "individual-game-apps": {
     "quality": 90,
     "source": "docs/plans/2026-10-02-android-wflogo-badge/set-c/condo/res/drawable/tv_banner.png",
-    "width": 1120
+    "width": 1120,
+    "enabled": false
+  },
+  "ios": {
+    "source": "docs/diagnostics/aquarium-discus-2026-11-22/ios-aquarium-ipad.png",
+    "width": 1280,
+    "quality": 92
   },
   "japanese_maple": {
     "quality": 86,
@@ -509,7 +519,8 @@
   "level-menu": {
     "quality": 90,
     "source": "docs/diagnostics/aquarium-cast1-menu-latch-2026-11-22/menu-2-after-20ms-tap.png",
-    "width": 1120
+    "width": 1120,
+    "enabled": false
   },
   "level-picker": {
     "enabled": false,
@@ -532,6 +543,11 @@
     "quality": 86,
     "source": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/lighthouse-120000.png",
     "width": 860
+  },
+  "linux": {
+    "source": "docs/porting-status/aquarium-linux-gl.png",
+    "width": 1280,
+    "quality": 92
   },
   "live-level-settings": {
     "quality": 90,
@@ -558,7 +574,8 @@
     "inputs": [
       "docs/plans/2026-12-31-world-foundry-2-card-artwork/draw.mjs"
     ],
-    "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/local-ci.svg"
+    "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/local-ci.svg",
+    "enabled": false
   },
   "local-lamps": {
     "crop": "800x450+0+510",
@@ -577,6 +594,11 @@
       "docs/plans/2026-12-31-world-foundry-2-card-artwork/draw.mjs"
     ],
     "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/lua-debugger.svg"
+  },
+  "macos": {
+    "source": "docs/diagnostics/aquarium-discus-2026-11-22/macos-discus-0.png",
+    "width": 1280,
+    "quality": 92
   },
   "mailbox-writes": {
     "inputs": [
@@ -1003,6 +1025,9 @@
     "time": 8,
     "width": 860,
     "quality": 90
+  },
+  "video-capture-diagram": {
+    "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/video-capture-diagram.svg"
   },
   "video_call": {
     "quality": 86,
