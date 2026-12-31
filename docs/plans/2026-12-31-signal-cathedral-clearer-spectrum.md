@@ -23,7 +23,8 @@ Will then set the design, 2026‑12‑31: “i was thinking each wall between th
 
 | | Homeboard's analyser | The walls |
 |---|---|---|
-| Channels | Left mint, right gold | Left wall mint, right wall gold |
+| Channels | Left mint, right gold | Left wall is left, right wall is right |
+| Colour | One per channel | One per range: blue bass, through mint, violet and rose, to pale gold treble |
 | Ranges | 32 per channel | 10 per channel, one for each bay the camera can see |
 | Bar | Moves smoothly to each new reading over 150 ms | The same |
 | Peak line | Holds 1 s, then falls 20 dB a second | The same |
@@ -99,7 +100,8 @@ The [Alan Cooper design filter](../../../docs/howtos/alan-cooper-design-filter.m
   - Silence looks like sound → the viewer cannot tell whether it works → dark glass that fills. Blocks the goal.
   - Rows of lit diamonds do not look like a meter → the viewer has to be told → bars that rise and fall, which people already know. Blocks the goal.
   - All bays show the same thing → the hall's length says nothing → one range per bay. Substantial friction.
-  - Mint and gold could be hard to tell apart → the channel is also the side of the hall. No change needed.
+  - One colour per wall, as first drawn, only repeats which side it is on, and loses the stained glass → Will asked “why all the same color?” → one colour per range. Substantial friction.
+  - Colours could be hard to tell apart → place gives the range and height the loudness, so neither depends on colour. No change needed.
 - **Proposed framework:** the mockup and diagrams above. Nothing to commit, undo or configure.
 - **Acceptance:** the verification steps below, ending with Will watching a song on the TV.
 - **Disposition:** conditional. The height scale and the frame rate are open until measured.

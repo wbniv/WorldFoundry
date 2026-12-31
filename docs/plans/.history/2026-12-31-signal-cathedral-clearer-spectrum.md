@@ -1,8 +1,14 @@
 | Date | Change |
 |------|--------|
+| [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/bf836d828) | Signal Cathedral plan: one rising and falling meter per bay, like Homeboard's analyser |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/e7c8f2397) | Plan a clearer wall spectrum for Signal Cathedral, with a before-and-after mockup |
 
 <!--history-meta v1
+bf836d828	author	Will Norris
+bf836d828	added	74
+bf836d828	deleted	43
+bf836d828	files	1
+bf836d828	body	Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPvBDrRFhhj8ZVgcfm
 e7c8f2397	author	Will Norris
 e7c8f2397	added	106
 e7c8f2397	deleted	0
