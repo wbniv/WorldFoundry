@@ -37,25 +37,27 @@ inline void applyActorSettings(uint32_t seed,bool salt,int speed,bool textures,b
  s.textures=textures;s.sway=sway;
  if(changed)regenerate(seed,salt);
 }
+inline const wfprops::Field* fieldNamed(const wfprops::Object& object,const char* key){for(const auto& field:object.fields)if(field.stored()&&field.key==key)return &field;return nullptr;}
+inline const std::string* valueNamed(const wfprops::Object& object,const char* key){auto* field=fieldNamed(object,key);return field?object.get(field->id):nullptr;}
 inline void syncProperties();
 inline void registerSettings();
 inline void enter(){
  auto& s=state();const bool selected=s.explicitSeed;s.active=true;s.selector=false;
  auto* registry=wfprops::activeRegistry();auto* object=registry?registry->schema("PlantedTankSettings"):nullptr;
- auto value=[&](unsigned id,const char* key,const std::string& fallback){
-  if(object&&object->oadBacked){for(const auto& field:object->fields)if(field.stored()&&field.key==key){auto* v=object->get(field.id);return v?*v:fallback;}return fallback;}
-  auto* v=object?object->get(id):nullptr;return v?*v:fallback;
+ auto value=[&](const char* key,const std::string& fallback){
+  const auto* current=object?valueNamed(*object,key):nullptr;
+  return current?*current:fallback;
  };
  if(!selected){
-  s.randomEntry=value(7,"Random seed on entry","1")!="0";uint32_t authored=0;
-  s.seed=!s.randomEntry&&parseSeed(value(1,"Seed","0"),authored)?authored:freshSeed();
-  s.salt=value(2,"Water type","0")=="1";s.speed=std::max(0,std::min(6,std::atoi(value(3,"Growth speed","3").c_str())));
-  auto age=value(4,"Initial age","0");char* end=nullptr;double parsed=std::strtod(age.c_str(),&end);
+  s.randomEntry=value("Random seed on entry","1")!="0";uint32_t authored=0;
+  s.seed=!s.randomEntry&&parseSeed(value("Seed","0"),authored)?authored:freshSeed();
+  s.salt=value("Water type","0")=="1";s.speed=std::max(0,std::min(6,std::atoi(value("Growth speed","3").c_str())));
+  auto age=value("Initial age","0");char* end=nullptr;double parsed=std::strtod(age.c_str(),&end);
   s.initialAge=end&&end!=age.c_str()&&!*end&&std::isfinite(parsed)&&parsed>=0&&parsed<=240?float(parsed):0;
-  s.textures=value(5,"Textures","1")!="0";s.sway=value(6,"Sway","1")!="0";
+  s.textures=value("Textures","1")!="0";s.sway=value("Sway","1")!="0";
  }
  s.explicitSeed=false;regenerate(s.seed,s.salt);s.age=s.initialAge;
- std::fprintf(stderr,"PLANTS settings-source=%s seed=%u water=%s age=%.6g speed=%d textures=%d sway=%d random_entry=%d selector_override=%d\n",object?(object->oadBacked?"OAD":"RPRP"):"legacy-defaults",s.seed,s.salt?"saltwater":"freshwater",s.age,s.speed,int(s.textures),int(s.sway),int(s.randomEntry),int(selected));
+ std::fprintf(stderr,"PLANTS settings-source=%s seed=%u water=%s age=%.6g speed=%d textures=%d sway=%d random_entry=%d selector_override=%d\n",object?"OAD":"defaults",s.seed,s.salt?"saltwater":"freshwater",s.age,s.speed,int(s.textures),int(s.sway),int(s.randomEntry),int(selected));
  syncProperties();registerSettings();
 }
 inline wfprops::Form& form();
@@ -63,9 +65,7 @@ inline void leave(){wfprops::host().close();auto& s=state();s.active=s.selector=
 inline wfprops::Form& form(){return wfprops::host().form;}
 inline wfprops::Registry& previewProperties(){return oadPreviewProperties();}
 inline wfprops::Registry& properties(){auto* r=wfprops::activeRegistry();return state().active&&r&&r->schema("PlantedTankSettings")?*r:previewProperties();}
-inline const wfprops::Field* fieldNamed(const wfprops::Object& object,const char* key){for(const auto& field:object.fields)if(field.stored()&&field.key==key)return &field;return nullptr;}
-inline const std::string* valueNamed(const wfprops::Object& object,const char* key){auto* field=fieldNamed(object,key);return field?object.get(field->id):nullptr;}
-inline void syncProperties(){auto& s=state();auto& r=properties();auto* o=r.schema("PlantedTankSettings");if(!o||o->oadBacked)return;std::string error;auto set=[&](const char* key,const std::string& value){auto* field=fieldNamed(*o,key);if(field)r.set(o->actor,field->id,value,error);};set("Seed",std::to_string(s.seed));set("Water type",s.salt?"1":"0");set("Growth speed",std::to_string(s.speed));set("Textures",s.textures?"1":"0");set("Sway",s.sway?"1":"0");}
+inline void syncProperties(){auto& s=state();auto& r=properties();auto* o=r.schema("PlantedTankSettings");if(!o||!o->useConsumer)return;std::string error;auto set=[&](const char* key,const std::string& value){auto* field=fieldNamed(*o,key);if(field)r.set(o->actor,field->id,value,error);};set("Seed",std::to_string(s.seed));set("Water type",s.salt?"1":"0");set("Growth speed",std::to_string(s.speed));set("Textures",s.textures?"1":"0");set("Sway",s.sway?"1":"0");}
 // Simulation callbacks consume committed values; the shared host owns drafts/UI.
 inline void registerSettings(){
  wfprops::Consumer consumer;

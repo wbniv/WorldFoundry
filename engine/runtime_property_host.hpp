@@ -27,7 +27,7 @@ struct FormPlace {
 // A test's request to open the level's form without a button (--open-form[=Sheet]); the game loop consumes it.
 struct OpenAtStart { bool wanted=false; std::string sheet; };
 OpenAtStart& openAtStart();
-// One modal/session owner for all level catalogs and selector previews.
+// One modal/session owner for level actors, diagnostics and selector previews.
 class Host {
 public:
     Form form;
@@ -40,8 +40,7 @@ public:
     std::vector<wfpick::Target> pickTargets;
     int highlight=-1;                               // index into pickTargets
     std::vector<uint32_t> group;size_t groupSelected=0;
-    // The picker's candidates: (actor id, label). Phase P reads today's owners;
-    // the redesign feeds the LevelObj Editable Objects list through here.
+    // The picker's candidates: (actor id, label).
     std::vector<wfpick::Entry> candidates() const;
     void enterPick();
     void refreshPick();
@@ -77,6 +76,7 @@ public:
     std::string message() const;
     uint64_t session() const {return picker?pickerSession_:form.edit.session;}
 private:
+    Consumer consumerFor(const Object& object) const;
     Registry* registry_=nullptr;
     std::map<std::string,Consumer> consumers_;
     uint64_t pickerSession_=0;

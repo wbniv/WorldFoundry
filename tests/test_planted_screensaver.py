@@ -113,7 +113,7 @@ def test_end_of_level_is_only_ever_written_with_one():
         assert len(re.findall(r"INDEXOF_END_OF_LEVEL|\b1905\b", text)) == 1
 
 
-# --- The catalog -------------------------------------------------------------------------
+# --- The settings actor -------------------------------------------------------------------------
 
 def test_settings_actor_has_screensaver_hold():
     oas = (ROOT / "wfsource/source/oas/plantedtanksettings.oas").read_text()
@@ -218,7 +218,7 @@ def _constants(script: str) -> str:
 class Tank:
     """One level load: the generated Director script on a fresh zForth host."""
 
-    def __init__(self, binary, tmp_path, speed_index=3, hold=120, age=0.0, catalog=True):
+    def __init__(self, binary, tmp_path, speed_index=3, hold=120, age=0.0, actor=True):
         zf.BIN = binary
         self.h = zf.Host()
         script = director_script()
@@ -229,7 +229,7 @@ class Tank:
         path.write_text(MOCKS + _constants(script) + body + "\n")
         assert self.h.load(path) == "ok"
         self.time = 0.0
-        if catalog:
+        if actor:
             speed = int(re.search(r": pt-speed-field (\d+) ;", script).group(1))
             age_field = int(re.search(r": pt-age-field (\d+) ;", script).group(1))
             for field, value in ((speed, speed_index), (age_field, age)):
@@ -341,6 +341,6 @@ def test_hold_above_32767_seconds_reads_through_int_bytes(tank):
     assert not t.ended()
 
 
-def test_missing_catalog_falls_back_to_1x_and_120_s(tank):
-    t = tank(catalog=False)
+def test_missing_actor_falls_back_to_1x_and_120_s(tank):
+    t = tank(actor=False)
     assert t.run(dt=.1) == pytest.approx(315, abs=0.21)

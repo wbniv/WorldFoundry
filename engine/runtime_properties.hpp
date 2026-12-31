@@ -26,6 +26,9 @@ struct Field {
 struct Object {
     uint32_t actor=0; uint64_t generation=0,revision=0;
     bool oadBacked=false;
+    // Selector previews and process diagnostics opt into schema callbacks.
+    // Level actors deliver edits through their own storage and change hooks.
+    bool useConsumer=false;
     std::string schema,title;std::vector<Field> fields;
     std::map<uint32_t,std::string> values;
     // Optional backing store for OAD-derived objects. The callback must either
@@ -79,8 +82,8 @@ uint64_t nextSession();
 
 // Values a host sets before a level activates (docs/plans/2026-10-21-planted-tank-screensaver.md,
 // Phase 2c). Applied to every object whose schema matches, each time a level registry loads,
-// before activeRegistry() is set and before any script runs. Keys are field keys (RP01
-// Field::key, the OAS field name), never numeric ids. An override whose schema is absent from
+// before activeRegistry() is set and before any script runs. Keys use the OAS field name
+// (Field::key). An override whose schema is absent from
 // the level is skipped silently (most levels lack most schemas); a key the matching schema
 // lacks, or a value that fails wfprops::validate, is reported and leaves the old value.
 class LaunchOverrides {

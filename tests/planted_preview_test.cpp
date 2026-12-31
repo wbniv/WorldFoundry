@@ -6,7 +6,8 @@
 int main() {
     auto& registry = planted::oadPreviewProperties();
     auto* object = registry.schema("PlantedTankSettings");
-    assert(object);
+    assert(object && object->oadBacked && object->useConsumer);
+    assert(!registry.clone(object->actor, 2));
     auto id = [&](const char* key) {
         for (const auto& field : object->fields) if (field.stored() && field.key == key) return field.id;
         assert(false); return uint32_t(0);

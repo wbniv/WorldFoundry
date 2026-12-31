@@ -46,15 +46,17 @@ bool Host::open(uint32_t openingButtons){
     if(owners.size()==1)return openOwner(owners[0].actor,openingButtons);
     modal=picker=true;pickerSession_=nextSession();pickerPrevious_=openingButtons;return true;
 }
+Consumer Host::consumerFor(const Object& object) const {
+    if(!object.useConsumer)return {};
+    const auto it=consumers_.find(object.schema);
+    return it==consumers_.end()?Consumer{}:it->second;
+}
 bool Host::openOwner(uint32_t actor,uint32_t openingButtons){
     if(!registry_)return false;
     const auto eligible=registry_->editableObjects();
     if(std::find(eligible.begin(),eligible.end(),actor)==eligible.end())return false;
-    auto* object=registry_->object(actor);const auto name=object->schema;
-    // Legacy RP01 consumers use binding IDs, which differ from OAD descriptor
-    // indices. OAD-backed actors get their own change hook during migration.
-    auto consumer=object->oadBacked?consumers_.end():consumers_.find(name);
-    if(consumer!=consumers_.end()&&consumer->second.beforeOpen)consumer->second.beforeOpen();
+    auto consumer=consumerFor(*registry_->object(actor));
+    if(consumer.beforeOpen)consumer.beforeOpen();
     if(!form.begin(*registry_,actor,openingButtons))return false;
     picker=false;resetPick();modal=true;live_=formNumber(form.edit,"Form keeps running",0)!=0;previous_=openingButtons;hold_=0;
     form.action=[this](const std::string& action){if(action=="cancel")close();else apply(action);};
@@ -68,7 +70,7 @@ void Host::checkOwner(){
 bool Host::apply(const std::string& action){
     checkOwner();if(!modal||picker)return false;
     auto* object=form.edit.object();if(!object)return false;
-    auto it=object->oadBacked?consumers_.end():consumers_.find(object->schema);Consumer consumer=it==consumers_.end()?Consumer{}:it->second;
+    auto consumer=consumerFor(*object);
     if(!consumer.committed&&action!="apply")return false;
     if(consumer.beforeCommit&&!consumer.beforeCommit(form,action))return false;
     if(!form.edit.commit())return false;

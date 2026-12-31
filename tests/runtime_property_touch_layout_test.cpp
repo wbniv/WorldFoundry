@@ -27,7 +27,6 @@ int main(int argc,char** argv){
   object->fields.push_back(field);object->values[field.id]=field.initial;
  }
  auto& host=wfprops::host();host.bind(&registry);
- host.consumer(object->schema,wfprops::Consumer{{},{},[](const wfprops::Object&,const std::string&){}});
  // A Pixel 8 Pro as the standalone app saw it held sideways: 2244 x 1008 px at density 2.25, so 997 x 448 dp.
  constexpr int w=2244,h=1008;constexpr float density=2.25f;
  propertyui::touchConfigure(true,density);

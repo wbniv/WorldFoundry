@@ -42,7 +42,7 @@ struct Preview {
         };
         // The selector still uses its plant-specific actions; level actors use
         // their own hook and never call this preview consumer.
-        object.oadBacked = false;
+        object.useConsumer = true;
         wfprops::Field section; section.kind = 5; section.label = "Actions"; object.fields.push_back(section);
         wfprops::Field action; action.kind = 9; action.id = 100; action.key = "regenerate"; action.label = "Regenerate"; object.fields.push_back(action);
         action.id = 101; action.key = "random-seed"; action.label = "New random seed"; object.fields.push_back(action);

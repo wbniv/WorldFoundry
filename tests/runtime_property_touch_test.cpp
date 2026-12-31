@@ -18,7 +18,7 @@ int main(int argc,char** argv){
  static std::vector<uint8_t> atlas;{std::ifstream font(argv[5],std::ios::binary);atlas.assign(std::istreambuf_iterator<char>(font),{});}
  {const char* fontError=nullptr;assert(wfui::Load(atlas.data(),atlas.size(),fontError));}
  wfprops::Registry registry;std::string error;
- wfprops::Object model;model.actor=1;model.schema="Touch";model.title="Touch";
+ wfprops::Object model;model.actor=1;model.useConsumer=true;model.schema="Touch";model.title="Touch";
  assert(registry.add(std::move(model),error));
  auto* object=registry.object(1);assert(object);
  wfprops::Field field;field.id=301;field.key=field.label=id;field.show=uint8_t(show);

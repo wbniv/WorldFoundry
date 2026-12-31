@@ -99,10 +99,10 @@ int main(int argc, char** argv) {
     assert(!overrides.applyObject(*registry.object(7)).empty());
     assert(*registry.object(7)->get(uint32_t(seed)) == "73");
     edit.cancel();
-    wfprops::Host host; bool legacyCalled = false;
-    host.consumer("PlantedTankSettings", wfprops::Consumer{[&](){legacyCalled = true;}, {}, {}});
-    host.bind(&registry); assert(host.open() && !host.picker && !legacyCalled);
-    assert(host.form.edit.set(uint32_t(seed), "37") && host.apply() && !legacyCalled);
+    wfprops::Host host; bool previewCalled = false;
+    host.consumer("PlantedTankSettings", wfprops::Consumer{[&](){previewCalled = true;}, {}, {}});
+    host.bind(&registry); assert(host.open() && !host.picker && !previewCalled);
+    assert(host.form.edit.set(uint32_t(seed), "37") && host.apply() && !previewCalled);
     std::memcpy(&stored, payload.data() + prefix.offset, 4); assert(stored == 37);
     stored = 58; std::memcpy(payload.data() + prefix.offset, &stored, 4);
     std::string direct;

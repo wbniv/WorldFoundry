@@ -4,6 +4,7 @@ namespace wfoptions {
 wfprops::Object diagnosticsForm(uint32_t actor, const std::string& title,
                                 const std::map<std::string, std::string>& memory) {
     wfprops::Object object; object.actor = actor; object.schema = "RuntimeDiagnostics"; object.title = title;
+    object.useConsumer = true;
     auto section = [&](const char* name) { wfprops::Field f; f.kind=5; f.label=name; object.fields.push_back(std::move(f)); };
     auto runtime = [&](uint32_t id,const char* key,const char* label,const char* group,const char* help,
                        int kind,int low,int high,const char* initial,bool readonly) {

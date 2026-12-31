@@ -3,9 +3,7 @@
 //
 // Header-only and engine-free, so tests/object_picker_test.cc runs it without a
 // level, a GL context or the property host. The host feeds it:
-//   - Entry: the chooser's candidates, (actor id, label). Phase P takes them from
-//     today's RP01 owners; the redesign swaps in the LevelObj Editable Objects
-//     list without touching anything below.
+//   - Entry: the chooser's candidates, (actor id, label).
 //   - Candidate: where an Entry is in the world (bounds, or a gear at a point).
 //   - Camera: the active camera's view and projection (column-major, GL style).
 // Layout is in a 1920x1080 logical screen, the same space the TV form draws in.

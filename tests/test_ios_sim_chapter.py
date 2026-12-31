@@ -85,7 +85,7 @@ def test_fire_palette_excludes_hud_and_trim():
 def test_log_findings():
     text = "\n".join([
         "wf_game: wf_args.txt found, gave 8 argument(s); 0 launch argument(s)",
-        "ROOM-RENDER scope=current-only source=RPRP",
+        "ROOM-RENDER scope=current-only source=actor",
         "zforth: INDEXOF_CAMSHOT = 1921 (expect 1921)",
         "wf_game: touch buttons 0x0001",
     ])
