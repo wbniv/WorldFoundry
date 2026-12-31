@@ -195,35 +195,44 @@ for x,n in [(227,5),(288,7)]:
 label(22,483,'Leaves grow in opposite pairs on young shoots. [2]',12.5)
 
 label(807,91,'SEASONAL PALETTE',22,'Black')
-label(807,113,'A green-leaved form   •   Artist’s sRGB swatches',14)
+label(807,113,'Green-leaved form',14)
+label(1169,91,'sRGB',15,'Mono',ink,'right')
+tones = ('Shade','Midtone','Sunlit')
 seasons = [
-    ('Spring','New leaves unfold.',['#72873D','#AAC854','#DCEB88']),
-    ('Summer','The canopy fills out.',['#204E35','#407D41','#8DB953']),
-    ('Autumn','Leaves change at different rates.',['#F4B533','#E35F21','#B31C2C']),
-    ('Winter','Bare shoots carry next year’s buds.',['#49362F','#926044','#AF3640'])]
-for i,(name,caption,colours) in enumerate(seasons):
-    y = 125+91*i
-    box(804,y,365,86,sand,7)
-    label(816,y+19,name,16,'Black',red if i==2 else ink)
-    label(906,y+19,caption,13.5)
+    ('Spring','New leaves unfold.',tones,('#72873D','#AAC854','#DCEB88')),
+    ('Summer','The canopy fills out.',tones,('#204E35','#407D41','#8DB953')),
+    ('Autumn','Leaves change at different rates.',('Gold','Orange','Scarlet'),('#F4B533','#E35F21','#B31C2C')),
+    ('Winter','Bare shoots carry next year’s buds.',('Old bark','Twig','Bud'),('#49362F','#926044','#AF3640'))]
+
+
+def swatch_ink(fill):
+    # Pick the higher-contrast lettering for each printed sRGB sample.
+    def linear(c):
+        return c/12.92 if c<=.04045 else ((c+.055)/1.055)**2.4
+    r,g,b = (linear(v/255) for v in bytes.fromhex(fill[1:]))
+    luminance = .2126*r+.7152*g+.0722*b
+    return '#000000' if (luminance+.05)**2 >= .05*1.05 else '#FFFFFF'
+
+
+for i,(name,caption,names,colours) in enumerate(seasons):
+    y = 151+92*i
+    label(838,y-8,name.upper(),16,'Black')
+    label(1169,y-8,caption,13.5,'Regular',ink,'right')
     if i<3:
-        leaf(851,y+63,55,colours[1],colours[2] if i!=2 else colours[0],angle=12,stalk=16)
+        leaf(818,y-10,24,colours[1],colours[2] if i!=2 else colours[0],angle=12,stalk=6)
     else:
-        pdf.saveState()
-        pdf.translate(-11,6)
-        line((853,y+85),(872,y+38),colours[0],5)
-        for u,v in [(860,y+69),(867,y+52)]:
+        line((815,y-5),(822,y-24),colours[0],2.5)
+        for u,v in [(817,y-10),(820,y-17)]:
             for sign in [-1,1]:
-                line((u,v),(u+sign*16,v-13),colours[1],3)
-                line((u+sign*16,v-13),(u+sign*19,v-20),colours[2],6)
-        line((872,y+38),(875,y+32),colours[2],7)
-        pdf.restoreState()
-    names = [['Shade','Midtone','Sunlit']]*2+[['Gold','Orange','Scarlet'],['Old bark','Twig','Bud']]
-    for j,c in enumerate(colours):
-        x = 940+j*90
-        label(x,y+37,names[i][j],13,'Bold',ink,'center')
-        box(x-36,y+42,72,21,c,4)
-        label(x,y+78,c,13,'Bold',ink,'center')
+                line((u,v),(u+sign*7,v-4),colours[1],1.5)
+                line((u+sign*7,v-4),(u+sign*8,v-7),colours[2],3)
+        line((822,y-24),(823,y-27),colours[2],3)
+    for j,(tone,c) in enumerate(zip(names,colours,strict=True)):
+        x = 807+j*121
+        box(x,y,121,57,c)
+        foreground = swatch_ink(c)
+        label(x+11,y+22,tone,15,'Black',foreground)
+        label(x+11,y+44,c,14,'Mono',foreground)
 
 label(22,531,'ONE LEAF THROUGH THE YEAR',17,'Black',cream)
 label(W-22,531,'Model targets   •   Flat blade width',14,'Bold',lime,'right')

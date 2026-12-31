@@ -46,17 +46,33 @@ def check_forth(text, directory):
         host.close()
 
 
+def luminance(rgb):
+    def linear(c):
+        return c/12.92 if c<=.04045 else ((c+.055)/1.055)**2.4
+    r,g,b = (linear(v/255) for v in rgb)
+    return .2126*r+.7152*g+.0722*b
+
+
 def check_print(pdf, text, directory):
     # At 144 dpi one PDF point is two pixels. Use the actual rendered fills.
     subprocess.run(['pdftoppm','-r','144','-singlefile','-png',pdf,directory/'page'],check=True)
     page = Image.open(directory/'page.png').convert('RGB')
     assert page.size==(2382,1684), page.size
     colours = re.findall(r'#[A-F0-9]{6}',text)
-    assert len(colours)==12
+    assert 'sRGB' in text and len(colours)==12
     for i,code in enumerate(colours):
         row,col = divmod(i,3)
-        pixel = page.getpixel((2*(940+90*col),2*(125+91*row+52)))
-        assert all(abs(a-b)<=1 for a,b in zip(pixel,bytes.fromhex(code[1:]))), code
+        x,y = 807+121*col,151+92*row
+        # Check the square corners and the uninterrupted band between labels.
+        for dx,dy in [(1,1),(120,1),(1,56),(120,56),(60,29)]:
+            pixel = page.getpixel((2*(x+dx),2*(y+dy)))
+            assert all(abs(a-b)<=1 for a,b in zip(pixel,bytes.fromhex(code[1:]))), code
+        # Sample the solid ink in both lines of type on the rendered block.
+        for top,bottom in [(8,26),(31,49)]:
+            region = page.crop((2*(x+7),2*(y+top),2*(x+110),2*(y+bottom)))
+            fg = max(region.getcolors(65536),key=lambda p:abs(sum(p[1])-sum(pixel)))[1]
+            dark,light = sorted((luminance(pixel),luminance(fg)))
+            assert (light+.05)/(dark+.05)>=4.5, (code,fg)
     # Measure between the two blade marks, then the two petiole marks.
     for start,end in [((38,167),(236,167)),((172,306),(172,405))]:
         for x,y in (start,end):
