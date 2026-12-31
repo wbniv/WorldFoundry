@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" width="780" height="400" role="img">
+  <title>The same local name in two different actor environments.</title>
+  <defs>
+    <linearGradient id="sky" x2=".85" y2="1"><stop stop-color="#173e50"/><stop offset="1" stop-color="#13182e"/></linearGradient>
+    <pattern id="graph" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#8edcff" opacity=".14"/></pattern>
+  </defs>
+  <rect width="780" height="400" fill="url(#sky)"/>
+  <rect width="780" height="400" fill="url(#graph)"/>
+  <g stroke-linejoin="round" stroke-linecap="round" font-family="Space Grotesk,DejaVu Sans,sans-serif" font-weight="bold">
+  <rect x="69" y="51" width="286" height="298" rx="25" fill="#10202a" stroke="#83edc4" stroke-width="2"/>
+  <g transform="translate(212 146) scale(0.87) rotate(0)" opacity="1">
+  <path d="M0 -38L0 -59" stroke="#83edc4" stroke-width="6" fill="none" stroke-dasharray="none"/>
+  <circle cx="0" cy="-60" r="7" fill="#83edc4" stroke="none" stroke-width="3"/>
+  <rect x="-52" y="-41" width="104" height="74" rx="19" fill="#83edc4" stroke="none" stroke-width="2"/>
+  <rect x="-41" y="-27" width="82" height="42" rx="14" fill="#10202a" stroke="none" stroke-width="2"/>
+  <rect x="-25" y="-17" width="10" height="21" rx="10" fill="#83edc4" stroke="none" stroke-width="2"/>
+  <rect x="-38" y="37" width="26" height="12" rx="10" fill="#83edc4" stroke="none" stroke-width="2"/>
+  <rect x="15" y="-17" width="10" height="21" rx="10" fill="#83edc4" stroke="none" stroke-width="2"/>
+  <rect x="12" y="37" width="26" height="12" rx="10" fill="#83edc4" stroke="none" stroke-width="2"/>
+  </g>
+  <text x="212" y="224" font-size="25" text-anchor="middle" fill="#83edc4">Actor A</text>
+  <rect x="111.5" y="265" width="201" height="48" rx="9" fill="#10202a" stroke="#f2ede6" stroke-width="2"/>
+  <text x="212" y="297" font-size="22" text-anchor="middle" fill="#f2ede6">local v = 3</text>
+  <rect x="425" y="51" width="286" height="298" rx="25" fill="#10202a" stroke="#ffd598" stroke-width="2"/>
+  <g transform="translate(568 146) scale(0.87) rotate(0)" opacity="1">
+  <path d="M0 -38L0 -59" stroke="#ffd598" stroke-width="6" fill="none" stroke-dasharray="none"/>
+  <circle cx="0" cy="-60" r="7" fill="#ffd598" stroke="none" stroke-width="3"/>
+  <rect x="-52" y="-41" width="104" height="74" rx="19" fill="#ffd598" stroke="none" stroke-width="2"/>
+  <rect x="-41" y="-27" width="82" height="42" rx="14" fill="#10202a" stroke="none" stroke-width="2"/>
+  <rect x="-25" y="-17" width="10" height="21" rx="10" fill="#ffd598" stroke="none" stroke-width="2"/>
+  <rect x="-38" y="37" width="26" height="12" rx="10" fill="#ffd598" stroke="none" stroke-width="2"/>
+  <rect x="15" y="-17" width="10" height="21" rx="10" fill="#ffd598" stroke="none" stroke-width="2"/>
+  <rect x="12" y="37" width="26" height="12" rx="10" fill="#ffd598" stroke="none" stroke-width="2"/>
+  </g>
+  <text x="568" y="224" font-size="25" text-anchor="middle" fill="#ffd598">Actor B</text>
+  <rect x="467.5" y="265" width="201" height="48" rx="9" fill="#10202a" stroke="#f2ede6" stroke-width="2"/>
+  <text x="568" y="297" font-size="22" text-anchor="middle" fill="#f2ede6">local v = 7</text>
+  </g>
+</svg>

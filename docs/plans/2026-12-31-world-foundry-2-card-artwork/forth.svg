@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" width="780" height="400" role="img">
+  <title>The value is below the destination index on the Forth stack.</title>
+  <defs>
+    <linearGradient id="sky" x2=".85" y2="1"><stop stop-color="#173e50"/><stop offset="1" stop-color="#13182e"/></linearGradient>
+    <pattern id="graph" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#8edcff" opacity=".14"/></pattern>
+  </defs>
+  <rect width="780" height="400" fill="url(#sky)"/>
+  <rect width="780" height="400" fill="url(#graph)"/>
+  <g stroke-linejoin="round" stroke-linecap="round" font-family="Space Grotesk,DejaVu Sans,sans-serif" font-weight="bold">
+  <path d="M70 80V267H228V80" stroke="#8edcff" stroke-width="5" fill="none" stroke-dasharray="none"/>
+  <rect x="80" y="199" width="138" height="48" rx="9" fill="#10202a" stroke="#83edc4" stroke-width="2"/>
+  <text x="149" y="231" font-size="24" text-anchor="middle" fill="#83edc4">Value</text>
+  <text x="149" y="328" font-size="25" text-anchor="middle" fill="#f2ede6">Read 100</text>
+  <path d="M312 80V267H470V80" stroke="#8edcff" stroke-width="5" fill="none" stroke-dasharray="none"/>
+  <rect x="322" y="199" width="138" height="48" rx="9" fill="#10202a" stroke="#83edc4" stroke-width="2"/>
+  <text x="391" y="231" font-size="24" text-anchor="middle" fill="#83edc4">Value</text>
+  <rect x="322" y="134" width="138" height="48" rx="9" fill="#10202a" stroke="#ffd598" stroke-width="2"/>
+  <text x="391" y="166" font-size="24" text-anchor="middle" fill="#ffd598">101</text>
+  <text x="391" y="328" font-size="25" text-anchor="middle" fill="#f2ede6">Push 101</text>
+  <path d="M553 80V267H711V80" stroke="#8edcff" stroke-width="5" fill="none" stroke-dasharray="none"/>
+  <text x="632" y="328" font-size="25" text-anchor="middle" fill="#f2ede6">Write 101</text>
+  <path d="M244 187L296 187" stroke="#ffd598" stroke-width="4" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(296 187) scale(1) rotate(0)" opacity="1">
+  <path d="M0 0L-17 -8L-14 0L-17 8Z" stroke="#ffd598" stroke-width="2" fill="#ffd598" stroke-dasharray="none"/>
+  </g>
+  <path d="M487 187L539 187" stroke="#ffd598" stroke-width="4" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(539 187) scale(1) rotate(0)" opacity="1">
+  <path d="M0 0L-17 -8L-14 0L-17 8Z" stroke="#ffd598" stroke-width="2" fill="#ffd598" stroke-dasharray="none"/>
+  </g>
+  </g>
+</svg>

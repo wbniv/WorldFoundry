@@ -1,0 +1,667 @@
+// Editable vector plates for the release artwork plan. Run with Node.
+import {writeFileSync} from 'node:fs';
+const ink='#f2ede6', gold='#ffd598', mint='#83edc4', ice='#8edcff', red='#ff765c',
+  purple='#c7afff', dim='#77909d', dark='#10202a', none='none';
+const palettes={
+  geometry:['#173f50','#101e31',ice], controls:['#3a3153','#191929',purple],
+  engines:['#133f3d','#0f2028',mint], tools:['#4c3021','#211b20',gold],
+  scripts:['#343359','#121e32',purple], languages:['#173e50','#13182e',ice]
+};
+let group, buf;
+const write = s=>buf.push('  '+s);
+const seq=n=>Array.from({length:n},(_,i)=>i);
+const path=(d,c=ink,w=3,f=none,dash='')=>write(`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="${f}" stroke-dasharray="${dash||'none'}"/>`);
+const line=(x,y,u,v,c,w,dash)=>path(`M${x} ${y}L${u} ${v}`,c,w,none,dash);
+const rect=(x,y,w,h,f=dark,c=none,r=10,b=2)=>write(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" stroke="${c}" stroke-width="${b}"/>`);
+const circle=(x,y,r,c=ink,s=none,w=3)=>write(`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${s}" stroke-width="${w}"/>`);
+const text=(x,y,t,c=ink,z=23,align='middle')=>write(`<text x="${x}" y="${y}" font-size="${z}" text-anchor="${align}" fill="${c}">${t}</text>`);
+function tag(x,y,t,c=ink,w=148,z=22){
+  rect(x-w/2,y-24,w,48,dark,c,9); text(x,y+8,t,c,z);
+}
+function layer(x,y,draw,s=1,a=0,opacity=1){
+  write(`<g transform="translate(${x} ${y}) scale(${s}) rotate(${a})" opacity="${opacity}">`);
+  draw(); write('</g>');
+}
+function head(u,v,a,c){
+  layer(u,v,()=>path('M0 0L-17 -8L-14 0L-17 8Z',c,2,c),1,a);
+}
+function arrow(x,y,u,v,c=gold,w=4,dash=''){
+  line(x,y,u,v,c,w,dash);head(u,v,Math.atan2(v-y,u-x)*180/Math.PI,c);
+}
+function card(name,title,draw){
+  const [a,b,g]=palettes[group];
+  buf=[`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" width="780" height="400" role="img">
+  <title>${title}</title>
+  <defs>
+    <linearGradient id="sky" x2=".85" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>
+    <pattern id="graph" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="${g}" opacity=".14"/></pattern>
+  </defs>
+  <rect width="780" height="400" fill="url(#sky)"/>
+  <rect width="780" height="400" fill="url(#graph)"/>
+  <g stroke-linejoin="round" stroke-linecap="round" font-family="Space Grotesk,DejaVu Sans,sans-serif" font-weight="bold">`];
+  draw();
+  write('</g>');
+  writeFileSync(new URL(name+'.svg',import.meta.url),buf.join('\n')+'\n</svg>\n');
+}
+function cube(x,y,s,c,ghost=false){
+  layer(x,y,()=>{
+    for(const [d,o] of [['M0 -70L81 -34L0 3L-81 -34Z',.52],['M-81 -34L0 3V87L-81 50Z',.24],['M81 -34L0 3V87L81 50Z',.08]]){
+      if(!ghost) layer(0,0,()=>path(d,none,0,c),1,0,o);
+      path(d,c,3,none,ghost?'9 9':'');
+    }
+  },s);
+}
+function robot(x,y,c,s=1){
+  layer(x,y,()=>{
+    line(0,-38,0,-59,c,6);circle(0,-60,7,c);
+    rect(-52,-41,104,74,c,none,19);rect(-41,-27,82,42,dark,none,14);
+    for(const a of [-1,1]){rect(20*a-5,-17,10,21,c);rect(25*a-13,37,26,12,c);}
+  },s);
+}
+function cursor(x,y){
+  layer(x,y,()=>path('M0 0L14 74L31 55L51 87L67 76L47 46L74 41Z',dark,5,ink));
+}
+function wave(x,y,c,k=1){
+  for(const i of seq(29)){
+    let h=5+Math.abs(Math.sin(i*.25*k)*Math.cos(i*.88))*45;
+    line(x+i*7,y-h,x+i*7,y+h,c,4);
+  }
+}
+function screen(x,y,w,h,c){
+  rect(x-w/2,y-h/2,w,h,dark,c,12,4);
+  line(x,y+h/2,x,y+h/2+22,c,6);line(x-w*.23,y+h/2+23,x+w*.23,y+h/2+23,c,5);
+}
+function mountain(x,y,s,c){
+  layer(x,y,()=>{
+    circle(52,-49,22,gold);
+    path('M-95 16L-21 -66L18 -20L41 -38L95 16Z',c,3,c);
+    path('M-52 -31L-21 -66L6 -34L-20 -43Z',ink,2,ink);
+  },s);
+}
+group='geometry';
+card('backface-culling','The camera sees the front face. The other face points away.',()=>{
+  path('M104 202L365 76M104 202L474 328',dim,3,none,'9 10');
+  rect(50,167,66,66,gold);path('M116 187L149 167V233L116 213Z',gold,3,gold);
+  text(100,280,'Camera',gold);
+  path('M330 64L294 282L486 331Z',mint,4,'#22625e');
+  path('M330 64L486 331L681 186Z',red,4,none,'12 9');
+  arrow(370,226,203,169,mint,6);circle(370,226,6,ink);
+  arrow(499,194,634,111,red,6);circle(499,194,6,ink);
+  text(346,346,'Front',mint,27);text(590,70,'Back',red,27);
+});
+card('deformed-surfaces','The normal turns with a tilted face.',()=>{
+  for(let [x,a] of [[213,0],[574,-32]]){
+    layer(x,225,()=>{
+      if(a)line(0,0,0,-145,dim,4,'7 9');
+      layer(0,0,()=>{
+        path('M-148 34L-80 -34H150L76 34Z',ice,4,'#1c526d');
+        line(-80,-34,76,34,ice);
+        arrow(0,0,0,-150,mint,6);
+        path('M22 0V-22H0',gold,3);circle(0,0,7,gold);
+      },1,a);
+    });
+    text(x,363,a?'After deformation':'Original face',ink,24);
+  }
+});
+card('transform-gizmos','Three translation axes and a rotation about the upright axis.',()=>{
+  cube(484,204,1.22,dim,true);
+  cube(370,205,1.35,ice);
+  arrow(370,205,370,44,ice,6);text(395,55,'Z',ice,26);
+  arrow(370,205,608,99,mint,6);text(637,103,'Y',mint,26);
+  arrow(370,205,607,312,red,6);text(637,326,'X',red,26);
+  path('M229 147C49 211 232 316 464 283',gold,6); head(464,283,-9,gold);
+  circle(370,205,10,ink,dark);text(154,309,'Rotate',gold,25);
+});
+card('light-filtering','One light reaches the cottage and the other falls short.',()=>{
+  for(const [x,r,c] of [[220,177,gold],[626,95,ice]]){
+    layer(x,202,()=>circle(0,0,r,c),1,0,.09);
+    circle(x,202,r,none,c,2);
+    for(const i of seq(8))layer(x,202,()=>line(26,0,40,0,c,4),1,i*45);
+    circle(x,202,15,c);
+  }
+  rect(345,176,112,116,dark,mint);
+  path('M309 188Q319 100 399 100Q477 100 490 188Z',ink,3,red);
+  circle(370,146,15,ink);circle(426,128,11,ink);
+  rect(382,230,36,62,gold,none,15);
+  text(219,302,'In range',gold);text(624,342,'Excluded',ice);
+});
+card('mipmapping','A checkerboard texture sampled from successively smaller levels.',()=>{
+  for(const [j,n] of [8,4,2,1].entries()){
+    const x=[158,405,580,700][j],w=240/2**j;
+    for(const i of seq(n*n))rect(x-w/2+i%n*30,193-w/2+Math.floor(i/n)*30,30,30,n===1?dim:(i+Math.floor(i/n))%2?ice:dark,none,0);
+    rect(x-w/2,193-w/2,w,w,none,ice,1);
+    text(x,355,'Level '+j,ink,20);
+  }
+  for(const [a,b] of [[288,338],[476,539],[621,675]])arrow(a,193,b,193,gold);
+});
+card('ambient-light-from-blender','Matched ambient illumination in an authoring viewport and a player.',()=>{
+  for(let [x,c,label] of [[184,gold,'Blender'],[596,mint,'World Foundry']]){
+    screen(x,190,265,225,c);cube(x,192,.85,purple);
+    for(let i of [-1,0,1])arrow(x+i*99,104,x+i*77,149,purple);
+    text(x,366,label,c,25);
+  }
+  arrow(341,187,439,187);
+});
+card('key-lighting','Directional rays illuminate one side of a solid and project a shadow.',()=>{
+  path('M309 264L544 334L692 288L460 225Z',none,0,dark);
+  cube(381,196,1.48,gold);
+  for(let i=0;i<4;i++)arrow(65+i*70,49,176+i*70,126,gold,4);
+  text(586,113,'Key light',gold,29);text(624,353,'Shadow',ice);
+});
+card('frame-stepping','One bouncing ball before contact, at contact and after contact.',()=>{
+  for(let [i,y] of [169,267,188].entries()){
+    const x=153+237*i;
+    rect(x-104,59,208,262,dark,i===1?gold:dim,9,3);
+    line(x-89,303,x+89,303,mint,4);
+    circle(x,y,36,i===1?gold:ice);
+    if(i!==1)arrow(x+51,y+(i===0?-25:42),x+51,y+(i===0?42:-25),ink);
+    text(x,364,['Previous','Contact','Next'][i],i===1?gold:ink);
+  }
+});
+card('live-object-changes','An empty base gains a cube and its size changes.',()=>{
+  for(let i=0;i<3;i++){
+    let x=151+i*238;
+    path(`M${x} 197l96 46 -96 46 -96 -46Z`,ice,3,dark);
+    if(i)cube(x,243-i*56,.64*i,i===1?gold:mint);
+    text(x,339,['Empty','Create','Resize'][i],ink,24);
+  }
+  arrow(215,156,306,156);arrow(459,156,510,156);
+});
+card('undo-and-redo','Reverse and replay a change to the orientation of one object.',()=>{
+  for(let i=0;i<3;i++)layer(160+i*230,204,()=>cube(0,0,.91,[dim,ice,mint][i]),1,30*i);
+  path('M466 126Q322 3 181 113',gold,4);head(181,113,142,gold);text(521,72,'Undo',gold,26);
+  path('M307 279Q448 397 607 291',mint,4);head(607,291,-34,mint);text(244,334,'Redo',mint,26);
+});
+card('room-bounds-warnings','A single actor sits beyond the edge of its assigned room.',()=>{
+  for(let i=0;i<2;i++){
+    const x=80+i*256;
+    rect(x,69,246,260,dark,ice,4,4);
+    text(x+123,114,'Room '+(i+1),ice,23);
+    robot(x+122,221,mint,.83);
+  }
+  robot(675,215,red,.74);circle(675,212,61,none,red,4);
+  text(674,322,'Outside',red,23);
+});
+
+group='controls';
+function slider(x,y,w,k,c){
+  line(x,y,x+w,y,dim,9);line(x,y,x+w*k,y,c,9);circle(x+w*k,y,16,dark,c,6);
+}
+card('hold-to-repeat','Hold the key through the first delay to repeat the action.',()=>{
+  tag(126,116,'Hold →',gold,156,25);
+  path('M232 154H268V85H657V154H715',gold,5);
+  for(const x of [268,478,538,598,658]){
+    line(x,162,x,267,dim,2,'4 9');circle(x,213,9,mint);
+  }
+  text(373,193,'Delay',ink,21);
+  slider(83,292,615,.934,mint);
+});
+card('desktop-navigation','Select a row with a pointer and return using Backspace.',()=>{
+  for(let i=0;i<3;i++){
+    rect(69,78+i*80,303,63,i===1?mint:dark,dim);
+    text(96,118+i*80,['Level','Display','Sound'][i],i===1?dark:ice,25,'start');
+  }
+  cursor(268,185);tag(551,189,'⌫   Backspace',gold,262,27);
+  path('M650 239V300H420',gold,5);head(420,300,180,gold);
+});
+card('short-menu-presses','A brief tap between two frame boundaries reaches the menu.',()=>{
+  for(let [x,l] of [[185,'Frame A'],[449,'Frame B']]){
+    line(x,85,x,321,dim,3,'8 10');text(x,65,l,ice);
+  }
+  path('M65 238H277V133H334V238H479',mint,6);
+  text(305,104,'Tap',mint,24);
+  arrow(446,238,540,238,gold);
+  rect(553,99,168,202,dark,gold);
+  for(let i=0;i<3;i++)rect(575,133+i*49,124,33,i?dim:gold);
+  text(637,345,'Menu',gold,24);
+});
+card('property-catalog','Two objects receive one field definition and maintain independent values.',()=>{
+  tag(390,79,'Light intensity',gold,252,26);
+  path('M390 103V144H199V191M390 144H581V191',gold,3);
+  for(let [x,k,c,t] of [[199,.22,ice,'Lamp A'],[581,.85,mint,'Lamp B']]){
+    for(let i=3;i>0;i--)layer(x,199,()=>circle(0,0,24+i*k*25,c),1,0,.13);
+    circle(x,199,21,c);slider(x-125,285,250,k,c);text(x,349,t,ink,24);
+  }
+});
+card('automatic-tv-resolution','Initial grid of 800 by 450 pixels inside a television.',()=>{
+  screen(390,177,496,279,ink);
+  for(let i=1;i<16;i++)line(142+i*31,40,142+i*31,313,dim,1);
+  for(let i=1;i<9;i++)line(145,38+i*31,636,38+i*31,dim,1);
+  rect(209,129,362,94,dark,gold);text(390,190,'800 × 450',gold,46);
+  text(390,275,'Auto start',ink,24);
+});
+card('chromecast-with-google-tv','OK on the remote maps to button A to open a scene.',()=>{
+  rect(92,29,119,342,dark,ink,60,4);
+  circle(152,115,49,dim);circle(152,115,33,dark,gold);text(152,123,'OK',gold,22);
+  for(let i=0;i<3;i++)for(const x of [132,172])circle(x,205+i*45,12,ice);
+  arrow(190,115,310,115,gold);circle(357,115,39,gold);text(357,126,'A',dark,33);
+  arrow(413,115,483,115,gold);screen(602,183,220,185,ice);mountain(602,217,1,mint);
+  text(602,337,'Open scene',ice,25);
+});
+card('touch-controls','A thumb drag moves the viewpoint while a second touch steers the camera.',()=>{
+  rect(67,45,646,309,dark,ink,38,5);
+  path('M117 277L300 184H467L645 277M300 184V86H467V184M300 86L127 45M467 86L650 45',dim,3);
+  rect(348,110,65,74,none,gold,1);
+  for(const [x,c] of [[198,mint],[579,gold]]){
+    circle(x,233,68,dark,c,3);circle(x,233,38,none,dim,2);circle(x,233,13,c);
+  }
+  arrow(198,226,198,123,mint,6);arrow(565,233,477,233,gold,6);
+  text(198,336,'Move',mint);text(579,336,'Look',gold);
+});
+card('google-tv-screensavers','The same landscape scene composed for wide and tall screens.',()=>{
+  screen(263,189,400,223,mint);mountain(263,232,1.84,ice);
+  screen(609,178,163,289,gold);mountain(609,189,.79,ice);
+});
+
+group='engines';
+card('static-mesh-culling','Buildings outside the camera view are excluded.',()=>{
+  path('M388 319L130 50H650Z',ice,3,'#225556');
+  for(const [x,y,on] of [[114,205,0],[237,260,0],[316,129,1],[444,169,1],[552,92,1],[631,227,0]]){
+    cube(x,y,.53,on?mint:dim,!on);
+  }
+  rect(350,318,76,43,gold);
+  path('M365 315L351 288H425L411 315Z',gold,2,gold);
+});
+card('static-mesh-batching','Three compatible objects feed one draw while another stays separate.',()=>{
+  for(let [i,x] of [121,293,465,657].entries()){
+    cube(x,113,.73,i===3?gold:mint);
+    line(x,183,x,226,i===3?gold:mint);
+  }
+  path('M121 226H465',mint);arrow(293,226,293,284,mint);arrow(657,226,657,284,gold);
+  tag(293,316,'One draw',mint,227,25);tag(657,316,'Separate',gold,173);
+});
+card('explicit-engine-limits','An extra actor crosses the end of an occupied row of slots.',()=>{
+  for(let i=0;i<5;i++){
+    const x=113+i*112;
+    rect(x-47,121,94,120,dark,mint);robot(x,183,mint,.68);
+  }
+  line(623,67,623,300,red,5,'9 8');robot(695,182,red,.75);
+  text(340,292,'All slots in use',ink,26);text(624,347,'Limit reached',red,26);
+});
+card('texture-memory','After upload the source slot clears and the GPU retains the texture.',()=>{
+  for(let i of [0,1]){
+    const x=98+i*413;
+    text(x+85,69,i?'GPU':'CPU',ink,30);
+    for(let j of seq(16))rect(x+j%4*44,100+Math.floor(j/4)*44,42,42,i?(j+Math.floor(j/4))%2?mint:dark:none,i?none:dim,3);
+    text(x+87,333,i?'Resident':'Freed',i?mint:dim,23);
+  }
+  arrow(305,188,475,188,gold);text(390,154,'Upload',gold,23);
+});
+card('resource-diagnostics','Three illustrative resource lifetimes. The third remains open.',()=>{
+  for(let [i,x,u,t] of [[0,206,468,'Mesh'],[1,308,572,'Sound'],[2,398,708,'Texture']]){
+    const y=90+i*92,c=i===2?gold:mint;
+    text(60,y+8,t,ink,24,'start');line(x,y,u,y,c,10);circle(x,y,11,dark,c);
+    if(i===2)head(u,y,0,c);else circle(u,y,11,c);
+  }
+  arrow(205,341,712,341,dim,3);text(113,349,'Time',dim);
+});
+card('memory-checks','The first overrun crosses a buffer boundary into its guard.',()=>{
+  for(const i of seq(10)){
+    const x=75+i*63;
+    rect(x,168,56,79,dark,i<7?ice:red,6,3);
+    if(i>=7)for(const j of seq(3))line(x+10,200+j*16,x+45,177+j*16,red,3);
+  }
+  text(290,300,'Buffer',ice,27);text(610,300,'Guard',red,27);
+  path('M107 102H543V150',gold,5);head(543,151,90,gold);text(390,73,'Write past end',gold,22);
+});
+card('level-memory-budgets','An override changes the video allocation without changing the other pool.',()=>{
+  for(const i of [0,1]){
+    let y=101+i*115;
+    text(47,y+41,i?'Override':'Default',ink,22,'start');
+    rect(187,y,503,66,dark,dim);rect(193,y+6,167,54,ice);rect(368,y+6,145+i*170,54,gold);
+  }
+  rect(194,322,22,22,ice);text(231,341,'Level',ice,22,'start');
+  rect(370,322,22,22,gold);text(409,341,'Video memory',gold,22,'start');
+});
+card('packed-audio','A sound waveform and a scene travel together in one level file.',()=>{
+  mountain(185,139,1.06,mint);wave(83,264,ice);arrow(310,200,448,200,gold);
+  path('M480 54H632L692 114V346H480ZM632 54V114H692',gold,4,dark);
+  text(539,108,'IFF',gold,30);mountain(586,195,.84,mint);wave(489,271,ice);
+});
+card('sound-banks','Two different triggers select two different sound effects.',()=>{
+  rect(364,50,332,300,dark,ice);
+  for(let i of [0,1]){
+    let y=132+i*135,c=i?dim:gold;
+    tag(152,y,i?'Step':'Impact',c,178,25);
+    arrow(255,y,405,y,c);
+    wave(445,y,c,1+i*.5);
+  }
+});
+card('shared-documents','A moved block and a new light from two edits appear together.',()=>{
+  for(let [x,y,lit,block] of [[176,109,false,true],[176,292,true,false],[589,202,true,true]]){
+    rect(x-98,y-73,196,146,dark,ice,3);
+    if(lit)circle(x+55,y-34,18,gold);
+    if(block)cube(x-26,y+12,.55,mint);else cube(x+31,y+16,.5,dim,true);
+  }
+  path('M275 109H345L417 202L345 292H275',gold,4);arrow(417,202,476,202,gold);
+});
+card('embedded-rendering','The game is drawn inside the viewport of a host application.',()=>{
+  rect(92,41,596,315,dark,ice,10,3);
+  for(let i=0;i<3;i++)circle(123+26*i,68,6,[red,gold,mint][i]);
+  rect(111,96,397,233,none,mint);mountain(314,253,1.6,mint);
+  for(let i=0;i<5;i++)slider(539,132+i*41,116,[.1,.5,.2,.8,.55][i],i===1?gold:dim);
+});
+
+group='tools';
+function file(x,y,label,c=gold,s=1){
+  layer(x,y,()=>{
+    path('M-66 -85H20L66 -39V85H-66ZM20 -85V-39H66',c,4,dark);
+    text(0,29,label,c,30);
+  },s);
+}
+function vessel(x,y,label){
+  layer(x,y,()=>{
+    rect(-142,-98,284,196,dark,gold,8,4);
+    for(const i of seq(10))line(i*28-126,-83,i*28-126,83,dim,2);
+    tag(0,0,label,gold,244,27);
+  });
+}
+card('release-checks','A release package is checked for a signature, alignment and required assets.',()=>{
+  file(145,201,'APK');
+  for(const [i,l] of ['Signature','Alignment','Assets'].entries()){
+    let y=92+i*108;
+    path(`M220 201H331V${y}H397`,dim,4);head(397,y,0,dim);
+    tag(535,y,l,mint,204,25);circle(681,y,25,mint);
+    path(`M666 ${y}l10 11 18 -23`,dark,5);
+  }
+});
+card('containerized-android-builds','Android tools inside a build container produce an APK.',()=>{
+  file(126,198,'App',ice,.86);arrow(193,198,240,198);
+  vessel(390,198,'Android tools');arrow(540,198,595,198);file(664,198,'APK',mint,.86);
+});
+card('blender-in-a-container','A Blender container exports a scene into a level.',()=>{
+  cube(116,189,.84,ice);text(116,323,'Scene',ice,24);arrow(200,192,244,192);
+  vessel(396,192,'Blender');arrow(546,192,589,192);file(660,192,'.lev',mint,.86);
+});
+card('soundfont-subsets','Extract only the instrument rows used in the score.',()=>{
+  for(const [i,l] of ['Organ','Flute','Harp','Brass','Cello'].entries()){
+    const y=62+i*69,c=i%2?mint:dim;
+    tag(184,y,l,c,217,24);
+    if(i%2){
+      const z=i===1?153:249;
+      arrow(313,y,493,z,gold);tag(610,z,l,mint,192,24);
+    }
+  }
+  text(610,78,'Subset',gold,24);
+});
+card('rust-compilers','Two Rust compilers handle text chunks and level data.',()=>{
+  for(const [i,a,b,c] of [[0,'Text','iffcomp','IFF'],[1,'.lev','levcomp','Level']]){
+    let y=111+i*178;
+    file(117,y,a,ice,.78);arrow(194,y,263,y);tag(390,y,b,gold,203,29);
+    arrow(516,y,583,y);file(665,y,c,mint,.78);
+  }
+});
+card('video-capture','A sequence of rendered frames enters an MPEG-4 file.',()=>{
+  rect(53,95,470,206,dark,ink,6);
+  for(let y of [105,278])for(let i of seq(19))rect(65+i*24,y,13,13,ink,none,2);
+  for(let i of seq(3)){
+    rect(67+i*151,130,141,135,none,dim,4);
+    circle(92+i*196,166,16,gold);
+    mountain(136+i*151,232,.61,ice);
+  }
+  arrow(534,199,591,199,gold);file(665,199,'.mp4',gold,.9);
+});
+card('debian-packages','APT delivers the command line tools and Blender add-on.',()=>{
+  cube(179,170,1.16,gold);text(179,323,'APT',gold,28);
+  path('M285 179H359V112H437M359 179V277H437',ice,4);
+  for(const [y,t] of [[112,'CLI tools'],[277,'Blender add-on']]){
+    head(437,y,0,ice);tag(585,y,t,mint,235,24);
+  }
+});
+card('desktop-builds','CMake generates a build tree and the desktop game starts.',()=>{
+  tag(137,191,'CMake',gold,164,30);
+  path('M223 191H284V87H333M284 191H333M284 191V295H333',dim,4);
+  for(const y of [87,191,295]){
+    rect(334,y-27,88,54,dark,mint);
+    for(let i=0;i<3;i++)line(350,y-12+12*i,403-i*9,y-12+12*i,mint,3);
+  }
+  arrow(433,191,506,191);screen(618,192,211,152,ice);mountain(618,228,.93,ice);
+});
+card('local-ci','The local workstation runs its build and tests together.',()=>{
+  screen(390,172,525,260,ice);
+  for(const [i,t] of ['Build','Test','Verify'].entries()){
+    let x=227+i*163;
+    circle(x,148,45,mint);
+    path(`M${x-21} 146l16 18 26 -32`,dark,8);text(x,249,t,ink,25);
+    if(i<2)arrow(x+55,148,x+108,148,dim);
+  }
+  line(183,357,597,357,ice,9);
+});
+card('blender-test-matrix','Each version is tested against the same set of example shapes.',()=>{
+  for(const [i,c] of [gold,mint,ice].entries()){
+    const x=308+i*160;
+    cube(x,77,.39,c);circle(x,205,30,c);robot(x,316,c,.53);
+    text(58,105+i*105,'Build '+['A','B','C'][i],ink,23,'start');
+  }
+  for(let y of [143,262])line(53,y,716,y,dim,2);
+  for(let x of [220,391,550])line(x,37,x,370,dim,2);
+});
+card('level-recreation','The mesh, texture and script combine into a scene.',()=>{
+  for(let [i,t] of ['Mesh','Texture','Script'].entries()){
+    let y=96+i*107;tag(155,y,t,[ice,mint,gold][i],189,25);
+    arrow(270,y,430,203,[ice,mint,gold][i]);
+  }
+  cube(582,197,1.48,mint);robot(582,241,gold,.68);
+});
+card('incremental-screensaver-builds','Rebuild the changed clock and keep the cached clocks.',()=>{
+  for(const [i,c] of [dim,gold,dim].entries()){
+    let x=147+i*241;
+    circle(x,143,87,dark,c,5);
+    for(let j=0;j<12;j++)layer(x,143,()=>line(0,-68,0,-76,c,3),1,j*30);
+    layer(x,143,()=>line(0,0,0,-40,c,8),1,30+90*i);line(x,143,x+45,115,c,5);
+    text(x,288,i===1?'Rebuild':'Reuse',i===1?gold:ink,26);
+  }
+  path('M147 313V341H629V313M388 313V341',mint,4);
+});
+card('asset-browser','Choose a chair from an asset shelf and place it on a grid.',()=>{
+  function chair(x,y,s,c){
+    layer(x,y,()=>{
+      path('M-43 62V-65H37V62M-43 0H64V62M37 0L65 0',c,7);
+      rect(-47,-71,88,46,c);rect(-48,-4,118,15,c);
+    },s);
+  }
+  for(let i of seq(3))rect(76,38+i*114,172,102,dark,i===1?gold:dim);
+  cube(160,86,.49,dim);chair(157,205,.57,gold);robot(163,319,dim,.57);
+  cursor(203,208);arrow(282,208,413,208,gold);
+  path('M400 284L555 223L710 284L555 347Z',dim,3,dark);chair(537,197,1.54,mint);
+});
+card('blender-add-ons','An object in the outliner corresponds to the selected wireframe mesh.',()=>{
+  rect(52,54,282,292,dark,dim);
+  text(89,110,'Scene',ink,28,'start');
+  path('M98 137V296H145M98 170H145M98 231H145',dim,3);
+  for(let [i,t] of ['Camera','Mesh','Light'].entries()){
+    tag(218,171+i*62,t,i===1?gold:ice,134);
+  }
+  arrow(305,232,420,232,gold);cube(571,183,1.36,gold);
+  circle(571,187,9,ink);
+});
+
+group='scripts';
+card('live-script-changes','A live script edit changes the next segment of an actor’s path.',()=>{
+  robot(108,263,mint,.81);
+  path('M177 258H379L692 258',dim,4,none,'8 12');
+  line(177,258,379,258,mint,6);arrow(379,258,638,95,gold,6);
+  for(const i of seq(4))circle(190+i*52,258,7,mint);
+  tag(379,109,'Edit script',gold,177,24);line(379,138,379,239,gold,3,'5 9');circle(379,258,14,dark,gold);
+  robot(683,73,gold,.64);text(593,313,'Old path',dim);
+});
+card('neural-forth','Overlapping fuzzy distance sets feed the low-health flee rule.',()=>{
+  // Breakpoints from engine/neural-forth/examples/mamdani-npc.fth.
+  path('M68 73V268H428',dim,4);
+  path('M68 106H194L284 268',red,6);
+  path('M212 268L302 106H428',mint,6);
+  text(144,77,'Close',red,23);text(361,77,'Far',mint,23);
+  text(70,302,'0',dim);text(427,302,'1',dim);text(248,332,'Distance',ink,25);
+  tag(606,94,'Close',red,222);tag(606,161,'Low health',red,222);
+  arrow(606,196,606,248,gold);
+  tag(606,291,'Strong flee',gold,222,26);
+});
+card('math-words','A rotating unit vector projects to the matching sample of a sine wave.',()=>{
+  circle(171,203,105,none,dim,3);
+  line(45,203,734,203,dim);line(171,66,171,339,dim);line(316,68,316,339,dim);
+  const a=Math.PI/3,x=171+105*Math.cos(a),y=203-105*Math.sin(a);
+  arrow(171,203,x,y,mint,5);line(x,y,382,y,gold,3,'7 7');line(382,y,382,203,gold,4);
+  path(seq(133).map(i=>(i?'L':'M')+(316+3*i)+' '+(203-105*Math.sin(i*Math.PI/66)).toFixed(3)).join(''),ice,5);
+  circle(382,y,9,gold);text(430,74,'sin θ',gold,26);text(224,190,'θ',mint,25);
+});
+card('per-script-language','Each script selects its own language handler.',()=>{
+  for(const [i,t,u,c] of [[0,'Forth','zForth',ice],[1,'JavaScript','QuickJS',gold],[2,'Wren','Wren',mint]]){
+    let y=94+105*i;
+    file(121,y,'&lt;/&gt;',c,.49);tag(305,y,t,c,188);
+    arrow(417,y,527,y,c);tag(630,y,u,c,168);
+  }
+});
+card('lua-debugger','A breakpoint pauses execution while the current value is inspected.',()=>{
+  rect(56,72,390,252,dark,dim);
+  for(let i of seq(5)){
+    let y=117+i*43;
+    if(i===2){rect(72,y-26,357,40,'#51454e');circle(98,y-6,9,red);}
+    text(127,y,['local v = 0','v = v + 1','step(v)','move(v)','return v'][i],i===2?gold:ink,23,'start');
+  }
+  arrow(455,199,531,199,gold);tag(635,199,'v = 1',gold,173,29);
+  text(635,133,'Watch',ink,24);
+});
+card('scene-debugging','A live bridge links a watched position to one selected actor.',()=>{
+  screen(208,195,297,216,ice);robot(208,198,mint,1.1);
+  path('M120 158V132H150M266 132H296V158M296 229V255H266M150 255H120V229',gold,4);
+  arrow(379,169,489,169,gold);arrow(489,226,379,226,ice);
+  tag(621,197,'Position',mint,199,25);text(470,339,'Debug bridge',ink,22);
+});
+card('remote-input','Holding right and pressing up produces a right-angle path.',()=>{
+  for(const [i,t] of ['Press →','Hold →','Release','Press ↑'].entries())tag(148,84+77*i,t,i===2?dim:mint,181,23);
+  rect(308,52,401,296,dark,dim);
+  line(392,272,626,272,mint,5);arrow(626,272,626,103,gold,5);
+  for(let i of seq(5))circle(390+59*i,272,8,ice);
+  robot(388,271,mint,.55);
+});
+card('mailbox-writes','A mailbox write changes the state of a door.',()=>{
+  tag(151,193,'Write 1',gold,176,28);arrow(258,193,318,193);
+  for(let i of seq(4))rect(338,79+62*i,134,56,i===1?gold:dark,dim);
+  text(405,179,'1',dark,29);arrow(489,193,547,193);
+  path('M571 295V96H684V295Z',mint,5,dark);
+  path('M571 96L648 62V326L571 295Z',mint,4,'#2c575b');circle(631,196,7,gold);
+});
+card('actor-mailboxes','An actor requests a mailbox from another actor, which returns a value.',()=>{
+  robot(138,187,ice,1.15);robot(637,187,mint,1.15);
+  text(138,295,'Actor A',ice,25);text(637,295,'Actor B',mint,25);
+  arrow(229,157,536,157,ice);text(385,119,'Read slot',ice,22);
+  arrow(536,234,229,234,gold);text(385,283,'Value',gold,22);
+});
+card('collision-reports','Two actors touch at a shared contact point.',()=>{
+  circle(281,184,109,dark,ice,5);
+  rect(390,75,207,218,dark,mint,1,5);
+  arrow(221,184,335,184,ice,6);arrow(536,184,444,184,mint,6);
+  circle(390,184,12,gold);line(390,198,390,314,gold,3,'6 8');
+  text(390,354,'Contact',gold,26);text(274,344,'A',ice,24);text(501,344,'B',mint,24);
+});
+card('display-dimensions','One control stays pinned to the bottom right as screen dimensions change.',()=>{
+  for(const [x,y,w,h] of [[81,106,356,197],[536,45,159,290]]){
+    rect(x,y,w,h,dark,ice,17,4);
+    arrow(x+27,y+28,x+w-28,y+28,mint);arrow(x+27,y+28,x+27,y+h-28,gold);
+    text(x+w/2,y+63,'W',mint,22);text(x+58,y+h/2+12,'H',gold,22);
+    circle(x+w-44,y+h-44,22,red);text(x+w-44,y+h-36,'A',dark);
+  }
+});
+card('frame-rate-mailbox','Frame ticks feed a mailbox that a level script reads.',()=>{
+  for(const [i,x] of [80,139,201,252,311,383,454,532,587,644,701].entries()){
+    line(x,80,x,155,i%2?mint:ice,8);
+  }
+  line(71,155,711,155,dim,3);arrow(390,169,390,229,gold);
+  tag(390,273,'Frame rate',gold,188,25);
+  arrow(500,273,555,273,mint);tag(641,273,'Script',mint,130);
+});
+
+group='languages';
+card('forth','The value is below the destination index on the Forth stack.',()=>{
+  for(let [i,x,t] of [[0,149,'Read 100'],[1,391,'Push 101'],[2,632,'Write 101']]){
+    path(`M${x-79} 80V267H${x+79}V80`,ice,5);
+    if(i<2)tag(x,223,'Value',mint,138,24);
+    if(i===1)tag(x,158,'101',gold,138,24);
+    text(x,328,t,ink,25);
+  }
+  arrow(244,187,296,187);arrow(487,187,539,187);
+});
+card('lua-5-4','The same local name in two different actor environments.',()=>{
+  for(let [x,c,t,v] of [[212,mint,'Actor A',3],[568,gold,'Actor B',7]]){
+    rect(x-143,51,286,298,dark,c,25);
+    robot(x,146,c,.87);text(x,224,t,c,25);tag(x,289,'local v = '+v,ink,201);
+  }
+});
+card('pilot','Matching a response follows the success branch. A miss returns to the prompt.',()=>{
+  tag(155,183,'Ask',ice,158,25);arrow(232,182,299,182,ice);
+  path('M396 91L492 182L396 273L300 182Z',gold,4,dark);text(396,190,'Match?',gold,23);
+  arrow(499,182,574,182,mint);text(540,146,'Yes',mint);
+  tag(656,182,'Next',mint,126,24);path('M396 273V328H155V219',red,4);head(155,219,-90,red);
+  text(277,306,'Retry',red);
+});
+card('fennel','A nested expression compiles into a Lua call.',()=>{
+  path('M229 99V165H128V203M229 165H316V203M316 251V299',ice,4);
+  tag(229,80,'write-mailbox',ice,237);tag(128,226,'101',gold,106);
+  tag(316,226,'read-mailbox',mint,197);tag(316,323,'100',gold,106);
+  arrow(429,188,482,188,gold);
+  rect(498,90,245,210,dark,purple);
+  text(621,145,'Lua',purple,29);text(621,208,'write_mailbox(101,',ink,19);text(621,246,'read_mailbox(100))',mint,19);
+});
+card('javascript','A QuickJS generator yields and resumes on another update.',()=>{
+  for(let i of seq(3)){
+    let x=148+i*241;
+    rect(x-84,112,168,146,dark,i===1?gold:mint);
+    text(x,193,['Run','Yield','Resume'][i],i===1?gold:mint,25);
+    if(i)arrow(x-145,186,x-94,186,ice);
+  }
+  text(390,64,'QuickJS',ink,26);path('M65 287V306H476V287M549 287V306H715V287',dim,3);
+  text(268,350,'Update',ice);text(632,350,'Next update',ice);
+});
+card('wren','The active fiber passes control to a second fiber and later resumes.',()=>{
+  for(let i of [0,1]){
+    text(51,131+i*150,'Fiber '+(i?'B':'A'),i?mint:ice,24,'start');
+    line(175,125+i*150,712,125+i*150,dim,3,'8 9');
+  }
+  line(175,125,328,125,ice,12);line(328,275,556,275,mint,12);line(556,125,712,125,ice,12);
+  arrow(328,132,328,257,gold);arrow(556,268,556,144,gold);
+  text(251,210,'Call',gold);text(635,210,'Return',gold);
+});
+card('webassembly','A module reaches the host through imported read and write functions.',()=>{
+  rect(62,49,292,300,dark,ice,18);rect(428,49,292,300,dark,mint,18);
+  text(208,106,'Module',ice,28);text(574,106,'Host',mint,28);
+  for(let [i,t,n] of [[0,'$read','Slot 100'],[1,'$write','Slot 101']]){
+    let y=183+98*i;tag(205,y,t,ice,146,24);tag(574,y,n,mint,157,24);
+    arrow(291,y,481,y,gold);
+  }
+});
+
+// The corners follow the 10 by 20 quad and four-unit drop in
+// wflevels/mm_practice/blender_create_mm_practice.py.
+group='geometry';
+for(const [i,id] of ['mm_practice','mm_practice_blender','mm_practice_blender_rt'].entries()){
+  card(id,['Practice ramp in motion','Blender quad with four corner vertices','Triangulation on the exported ramp'][i],()=>{
+    const project=(x,y,z)=>[194+21*y+19*x,211+3*y-9*x-21*z];
+    const corners=[[-5,0,4],[5,0,4],[5,20,0],[-5,20,0]].map(v=>project(...v));
+    const c=[gold,ice,mint][i];
+    path('M'+corners.join('L')+'Z',c,5,'#254256');
+    if(i===2)line(...corners[0],...corners[2],mint,3,'8 8');
+    if(i)for(const v of corners)circle(...v,8,c);
+    for(const y of [1,7,13]){
+      const [x,v]=project(0,y,4-y/5);
+      if(!i||y===1)circle(x,v-26,26,y===1?red:dark,y===1?ink:dim,3);
+    }
+    if(i===0)arrow(349,108,576,186,gold,4);
+    text(390,360,['Downhill','Four vertices','Two triangles'][i],c,26);
+  });
+}
+
+// Adjacent swatch legend includes every SVG paint used by these drawings.
+const paints = [...new Set([ink,gold,mint,ice,red,purple,dim,dark,...Object.values(palettes).flat(),
+  '#22625e','#1c526d','#225556','#51454e','#2c575b','#254256','#132a30','#285349'])];
+const swatches=paints.map((p,i)=>{
+  const x=16+i%5*154,y=22+Math.floor(i/5)*72;
+  return `  <rect x="${x}" y="${y}" width="137" height="36" fill="${p}" stroke="${dim}"/>
+  <text x="${x+68}" y="${y+58}" text-anchor="middle">${p}</text>`;
+});
+writeFileSync(new URL('swatches.svg',import.meta.url),`<svg xmlns="http://www.w3.org/2000/svg" width="784" height="466" viewBox="0 0 784 466">
+  <title>sRGB paints for the vector studies</title>
+  <rect width="784" height="466" fill="${dark}"/>
+  <g font-family="monospace" font-size="19" fill="${ink}">
+${swatches.join('\n')}
+  </g>
+</svg>\n`);

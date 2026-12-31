@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" width="780" height="400" role="img">
+  <title>Two Rust compilers handle text chunks and level data.</title>
+  <defs>
+    <linearGradient id="sky" x2=".85" y2="1"><stop stop-color="#4c3021"/><stop offset="1" stop-color="#211b20"/></linearGradient>
+    <pattern id="graph" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#ffd598" opacity=".14"/></pattern>
+  </defs>
+  <rect width="780" height="400" fill="url(#sky)"/>
+  <rect width="780" height="400" fill="url(#graph)"/>
+  <g stroke-linejoin="round" stroke-linecap="round" font-family="Space Grotesk,DejaVu Sans,sans-serif" font-weight="bold">
+  <g transform="translate(117 111) scale(0.78) rotate(0)" opacity="1">
+  <path d="M-66 -85H20L66 -39V85H-66ZM20 -85V-39H66" stroke="#8edcff" stroke-width="4" fill="#10202a" stroke-dasharray="none"/>
+  <text x="0" y="29" font-size="30" text-anchor="middle" fill="#8edcff">Text</text>
+  </g>
+  <path d="M194 111L263 111" stroke="#ffd598" stroke-width="4" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(263 111) scale(1) rotate(0)" opacity="1">
+  <path d="M0 0L-17 -8L-14 0L-17 8Z" stroke="#ffd598" stroke-width="2" fill="#ffd598" stroke-dasharray="none"/>
+  </g>
+  <rect x="288.5" y="87" width="203" height="48" rx="9" fill="#10202a" stroke="#ffd598" stroke-width="2"/>
+  <text x="390" y="119" font-size="29" text-anchor="middle" fill="#ffd598">iffcomp</text>
+  <path d="M516 111L583 111" stroke="#ffd598" stroke-width="4" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(583 111) scale(1) rotate(0)" opacity="1">
+  <path d="M0 0L-17 -8L-14 0L-17 8Z" stroke="#ffd598" stroke-width="2" fill="#ffd598" stroke-dasharray="none"/>
+  </g>
+  <g transform="translate(665 111) scale(0.78) rotate(0)" opacity="1">
+  <path d="M-66 -85H20L66 -39V85H-66ZM20 -85V-39H66" stroke="#83edc4" stroke-width="4" fill="#10202a" stroke-dasharray="none"/>
+  <text x="0" y="29" font-size="30" text-anchor="middle" fill="#83edc4">IFF</text>
+  </g>
+  <g transform="translate(117 289) scale(0.78) rotate(0)" opacity="1">
+  <path d="M-66 -85H20L66 -39V85H-66ZM20 -85V-39H66" stroke="#8edcff" stroke-width="4" fill="#10202a" stroke-dasharray="none"/>
+  <text x="0" y="29" font-size="30" text-anchor="middle" fill="#8edcff">.lev</text>
+  </g>
+  <path d="M194 289L263 289" stroke="#ffd598" stroke-width="4" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(263 289) scale(1) rotate(0)" opacity="1">
+  <path d="M0 0L-17 -8L-14 0L-17 8Z" stroke="#ffd598" stroke-width="2" fill="#ffd598" stroke-dasharray="none"/>
+  </g>
+  <rect x="288.5" y="265" width="203" height="48" rx="9" fill="#10202a" stroke="#ffd598" stroke-width="2"/>
+  <text x="390" y="297" font-size="29" text-anchor="middle" fill="#ffd598">levcomp</text>
+  <path d="M516 289L583 289" stroke="#ffd598" stroke-width="4" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(583 289) scale(1) rotate(0)" opacity="1">
+  <path d="M0 0L-17 -8L-14 0L-17 8Z" stroke="#ffd598" stroke-width="2" fill="#ffd598" stroke-dasharray="none"/>
+  </g>
+  <g transform="translate(665 289) scale(0.78) rotate(0)" opacity="1">
+  <path d="M-66 -85H20L66 -39V85H-66ZM20 -85V-39H66" stroke="#83edc4" stroke-width="4" fill="#10202a" stroke-dasharray="none"/>
+  <text x="0" y="29" font-size="30" text-anchor="middle" fill="#83edc4">Level</text>
+  </g>
+  </g>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" width="780" height="400" role="img">
+  <title>A nested expression compiles into a Lua call.</title>
+  <defs>
+    <linearGradient id="sky" x2=".85" y2="1"><stop stop-color="#173e50"/><stop offset="1" stop-color="#13182e"/></linearGradient>
+    <pattern id="graph" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#8edcff" opacity=".14"/></pattern>
+  </defs>
+  <rect width="780" height="400" fill="url(#sky)"/>
+  <rect width="780" height="400" fill="url(#graph)"/>
+  <g stroke-linejoin="round" stroke-linecap="round" font-family="Space Grotesk,DejaVu Sans,sans-serif" font-weight="bold">
+  <path d="M229 99V165H128V203M229 165H316V203M316 251V299" stroke="#8edcff" stroke-width="4" fill="none" stroke-dasharray="none"/>
+  <rect x="110.5" y="56" width="237" height="48" rx="9" fill="#10202a" stroke="#8edcff" stroke-width="2"/>
+  <text x="229" y="88" font-size="22" text-anchor="middle" fill="#8edcff">write-mailbox</text>
+  <rect x="75" y="202" width="106" height="48" rx="9" fill="#10202a" stroke="#ffd598" stroke-width="2"/>
+  <text x="128" y="234" font-size="22" text-anchor="middle" fill="#ffd598">101</text>
+  <rect x="217.5" y="202" width="197" height="48" rx="9" fill="#10202a" stroke="#83edc4" stroke-width="2"/>
+  <text x="316" y="234" font-size="22" text-anchor="middle" fill="#83edc4">read-mailbox</text>
+  <rect x="263" y="299" width="106" height="48" rx="9" fill="#10202a" stroke="#ffd598" stroke-width="2"/>
+  <text x="316" y="331" font-size="22" text-anchor="middle" fill="#ffd598">100</text>
+  <path d="M429 188L482 188" stroke="#ffd598" stroke-width="4" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(482 188) scale(1) rotate(0)" opacity="1">
+  <path d="M0 0L-17 -8L-14 0L-17 8Z" stroke="#ffd598" stroke-width="2" fill="#ffd598" stroke-dasharray="none"/>
+  </g>
+  <rect x="498" y="90" width="245" height="210" rx="10" fill="#10202a" stroke="#c7afff" stroke-width="2"/>
+  <text x="621" y="145" font-size="29" text-anchor="middle" fill="#c7afff">Lua</text>
+  <text x="621" y="208" font-size="19" text-anchor="middle" fill="#f2ede6">write_mailbox(101,</text>
+  <text x="621" y="246" font-size="19" text-anchor="middle" fill="#83edc4">read_mailbox(100))</text>
+  </g>
+</svg>

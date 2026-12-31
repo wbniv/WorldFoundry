@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" width="780" height="400" role="img">
+  <title>APT delivers the command line tools and Blender add-on.</title>
+  <defs>
+    <linearGradient id="sky" x2=".85" y2="1"><stop stop-color="#4c3021"/><stop offset="1" stop-color="#211b20"/></linearGradient>
+    <pattern id="graph" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#ffd598" opacity=".14"/></pattern>
+  </defs>
+  <rect width="780" height="400" fill="url(#sky)"/>
+  <rect width="780" height="400" fill="url(#graph)"/>
+  <g stroke-linejoin="round" stroke-linecap="round" font-family="Space Grotesk,DejaVu Sans,sans-serif" font-weight="bold">
+  <g transform="translate(179 170) scale(1.16) rotate(0)" opacity="1">
+  <g transform="translate(0 0) scale(1) rotate(0)" opacity="0.52">
+  <path d="M0 -70L81 -34L0 3L-81 -34Z" stroke="none" stroke-width="0" fill="#ffd598" stroke-dasharray="none"/>
+  </g>
+  <path d="M0 -70L81 -34L0 3L-81 -34Z" stroke="#ffd598" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(0 0) scale(1) rotate(0)" opacity="0.24">
+  <path d="M-81 -34L0 3V87L-81 50Z" stroke="none" stroke-width="0" fill="#ffd598" stroke-dasharray="none"/>
+  </g>
+  <path d="M-81 -34L0 3V87L-81 50Z" stroke="#ffd598" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(0 0) scale(1) rotate(0)" opacity="0.08">
+  <path d="M81 -34L0 3V87L81 50Z" stroke="none" stroke-width="0" fill="#ffd598" stroke-dasharray="none"/>
+  </g>
+  <path d="M81 -34L0 3V87L81 50Z" stroke="#ffd598" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  </g>
+  <text x="179" y="323" font-size="28" text-anchor="middle" fill="#ffd598">APT</text>
+  <path d="M285 179H359V112H437M359 179V277H437" stroke="#8edcff" stroke-width="4" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(437 112) scale(1) rotate(0)" opacity="1">
+  <path d="M0 0L-17 -8L-14 0L-17 8Z" stroke="#8edcff" stroke-width="2" fill="#8edcff" stroke-dasharray="none"/>
+  </g>
+  <rect x="467.5" y="88" width="235" height="48" rx="9" fill="#10202a" stroke="#83edc4" stroke-width="2"/>
+  <text x="585" y="120" font-size="24" text-anchor="middle" fill="#83edc4">CLI tools</text>
+  <g transform="translate(437 277) scale(1) rotate(0)" opacity="1">
+  <path d="M0 0L-17 -8L-14 0L-17 8Z" stroke="#8edcff" stroke-width="2" fill="#8edcff" stroke-dasharray="none"/>
+  </g>
+  <rect x="467.5" y="253" width="235" height="48" rx="9" fill="#10202a" stroke="#83edc4" stroke-width="2"/>
+  <text x="585" y="285" font-size="24" text-anchor="middle" fill="#83edc4">Blender add-on</text>
+  </g>
+</svg>

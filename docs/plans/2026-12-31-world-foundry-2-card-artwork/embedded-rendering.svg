@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" width="780" height="400" role="img">
+  <title>The game is drawn inside the viewport of a host application.</title>
+  <defs>
+    <linearGradient id="sky" x2=".85" y2="1"><stop stop-color="#133f3d"/><stop offset="1" stop-color="#0f2028"/></linearGradient>
+    <pattern id="graph" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#83edc4" opacity=".14"/></pattern>
+  </defs>
+  <rect width="780" height="400" fill="url(#sky)"/>
+  <rect width="780" height="400" fill="url(#graph)"/>
+  <g stroke-linejoin="round" stroke-linecap="round" font-family="Space Grotesk,DejaVu Sans,sans-serif" font-weight="bold">
+  <rect x="92" y="41" width="596" height="315" rx="10" fill="#10202a" stroke="#8edcff" stroke-width="3"/>
+  <circle cx="123" cy="68" r="6" fill="#ff765c" stroke="none" stroke-width="3"/>
+  <circle cx="149" cy="68" r="6" fill="#ffd598" stroke="none" stroke-width="3"/>
+  <circle cx="175" cy="68" r="6" fill="#83edc4" stroke="none" stroke-width="3"/>
+  <rect x="111" y="96" width="397" height="233" rx="10" fill="none" stroke="#83edc4" stroke-width="2"/>
+  <g transform="translate(314 253) scale(1.6) rotate(0)" opacity="1">
+  <circle cx="52" cy="-49" r="22" fill="#ffd598" stroke="none" stroke-width="3"/>
+  <path d="M-95 16L-21 -66L18 -20L41 -38L95 16Z" stroke="#83edc4" stroke-width="3" fill="#83edc4" stroke-dasharray="none"/>
+  <path d="M-52 -31L-21 -66L6 -34L-20 -43Z" stroke="#f2ede6" stroke-width="2" fill="#f2ede6" stroke-dasharray="none"/>
+  </g>
+  <path d="M539 132L655 132" stroke="#77909d" stroke-width="9" fill="none" stroke-dasharray="none"/>
+  <path d="M539 132L550.6 132" stroke="#77909d" stroke-width="9" fill="none" stroke-dasharray="none"/>
+  <circle cx="550.6" cy="132" r="16" fill="#10202a" stroke="#77909d" stroke-width="6"/>
+  <path d="M539 173L655 173" stroke="#77909d" stroke-width="9" fill="none" stroke-dasharray="none"/>
+  <path d="M539 173L597 173" stroke="#ffd598" stroke-width="9" fill="none" stroke-dasharray="none"/>
+  <circle cx="597" cy="173" r="16" fill="#10202a" stroke="#ffd598" stroke-width="6"/>
+  <path d="M539 214L655 214" stroke="#77909d" stroke-width="9" fill="none" stroke-dasharray="none"/>
+  <path d="M539 214L562.2 214" stroke="#77909d" stroke-width="9" fill="none" stroke-dasharray="none"/>
+  <circle cx="562.2" cy="214" r="16" fill="#10202a" stroke="#77909d" stroke-width="6"/>
+  <path d="M539 255L655 255" stroke="#77909d" stroke-width="9" fill="none" stroke-dasharray="none"/>
+  <path d="M539 255L631.8 255" stroke="#77909d" stroke-width="9" fill="none" stroke-dasharray="none"/>
+  <circle cx="631.8" cy="255" r="16" fill="#10202a" stroke="#77909d" stroke-width="6"/>
+  <path d="M539 296L655 296" stroke="#77909d" stroke-width="9" fill="none" stroke-dasharray="none"/>
+  <path d="M539 296L602.8 296" stroke="#77909d" stroke-width="9" fill="none" stroke-dasharray="none"/>
+  <circle cx="602.8" cy="296" r="16" fill="#10202a" stroke="#77909d" stroke-width="6"/>
+  </g>
+</svg>

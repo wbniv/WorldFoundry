@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" width="780" height="400" role="img">
+  <title>A brief tap between two frame boundaries reaches the menu.</title>
+  <defs>
+    <linearGradient id="sky" x2=".85" y2="1"><stop stop-color="#3a3153"/><stop offset="1" stop-color="#191929"/></linearGradient>
+    <pattern id="graph" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#c7afff" opacity=".14"/></pattern>
+  </defs>
+  <rect width="780" height="400" fill="url(#sky)"/>
+  <rect width="780" height="400" fill="url(#graph)"/>
+  <g stroke-linejoin="round" stroke-linecap="round" font-family="Space Grotesk,DejaVu Sans,sans-serif" font-weight="bold">
+  <path d="M185 85L185 321" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="8 10"/>
+  <text x="185" y="65" font-size="23" text-anchor="middle" fill="#8edcff">Frame A</text>
+  <path d="M449 85L449 321" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="8 10"/>
+  <text x="449" y="65" font-size="23" text-anchor="middle" fill="#8edcff">Frame B</text>
+  <path d="M65 238H277V133H334V238H479" stroke="#83edc4" stroke-width="6" fill="none" stroke-dasharray="none"/>
+  <text x="305" y="104" font-size="24" text-anchor="middle" fill="#83edc4">Tap</text>
+  <path d="M446 238L540 238" stroke="#ffd598" stroke-width="4" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(540 238) scale(1) rotate(0)" opacity="1">
+  <path d="M0 0L-17 -8L-14 0L-17 8Z" stroke="#ffd598" stroke-width="2" fill="#ffd598" stroke-dasharray="none"/>
+  </g>
+  <rect x="553" y="99" width="168" height="202" rx="10" fill="#10202a" stroke="#ffd598" stroke-width="2"/>
+  <rect x="575" y="133" width="124" height="33" rx="10" fill="#ffd598" stroke="none" stroke-width="2"/>
+  <rect x="575" y="182" width="124" height="33" rx="10" fill="#77909d" stroke="none" stroke-width="2"/>
+  <rect x="575" y="231" width="124" height="33" rx="10" fill="#77909d" stroke="none" stroke-width="2"/>
+  <text x="637" y="345" font-size="24" text-anchor="middle" fill="#ffd598">Menu</text>
+  </g>
+</svg>

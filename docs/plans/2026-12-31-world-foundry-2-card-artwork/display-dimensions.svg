@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" width="780" height="400" role="img">
+  <title>One control stays pinned to the bottom right as screen dimensions change.</title>
+  <defs>
+    <linearGradient id="sky" x2=".85" y2="1"><stop stop-color="#343359"/><stop offset="1" stop-color="#121e32"/></linearGradient>
+    <pattern id="graph" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#c7afff" opacity=".14"/></pattern>
+  </defs>
+  <rect width="780" height="400" fill="url(#sky)"/>
+  <rect width="780" height="400" fill="url(#graph)"/>
+  <g stroke-linejoin="round" stroke-linecap="round" font-family="Space Grotesk,DejaVu Sans,sans-serif" font-weight="bold">
+  <rect x="81" y="106" width="356" height="197" rx="17" fill="#10202a" stroke="#8edcff" stroke-width="4"/>
+  <path d="M108 134L409 134" stroke="#83edc4" stroke-width="4" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(409 134) scale(1) rotate(0)" opacity="1">
+  <path d="M0 0L-17 -8L-14 0L-17 8Z" stroke="#83edc4" stroke-width="2" fill="#83edc4" stroke-dasharray="none"/>
+  </g>
+  <path d="M108 134L108 275" stroke="#ffd598" stroke-width="4" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(108 275) scale(1) rotate(90)" opacity="1">
+  <path d="M0 0L-17 -8L-14 0L-17 8Z" stroke="#ffd598" stroke-width="2" fill="#ffd598" stroke-dasharray="none"/>
+  </g>
+  <text x="259" y="169" font-size="22" text-anchor="middle" fill="#83edc4">W</text>
+  <text x="139" y="216.5" font-size="22" text-anchor="middle" fill="#ffd598">H</text>
+  <circle cx="393" cy="259" r="22" fill="#ff765c" stroke="none" stroke-width="3"/>
+  <text x="393" y="267" font-size="23" text-anchor="middle" fill="#10202a">A</text>
+  <rect x="536" y="45" width="159" height="290" rx="17" fill="#10202a" stroke="#8edcff" stroke-width="4"/>
+  <path d="M563 73L667 73" stroke="#83edc4" stroke-width="4" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(667 73) scale(1) rotate(0)" opacity="1">
+  <path d="M0 0L-17 -8L-14 0L-17 8Z" stroke="#83edc4" stroke-width="2" fill="#83edc4" stroke-dasharray="none"/>
+  </g>
+  <path d="M563 73L563 307" stroke="#ffd598" stroke-width="4" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(563 307) scale(1) rotate(90)" opacity="1">
+  <path d="M0 0L-17 -8L-14 0L-17 8Z" stroke="#ffd598" stroke-width="2" fill="#ffd598" stroke-dasharray="none"/>
+  </g>
+  <text x="615.5" y="108" font-size="22" text-anchor="middle" fill="#83edc4">W</text>
+  <text x="594" y="202" font-size="22" text-anchor="middle" fill="#ffd598">H</text>
+  <circle cx="651" cy="291" r="22" fill="#ff765c" stroke="none" stroke-width="3"/>
+  <text x="651" y="299" font-size="23" text-anchor="middle" fill="#10202a">A</text>
+  </g>
+</svg>

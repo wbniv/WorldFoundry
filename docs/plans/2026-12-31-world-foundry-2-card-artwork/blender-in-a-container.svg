@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" width="780" height="400" role="img">
+  <title>A Blender container exports a scene into a level.</title>
+  <defs>
+    <linearGradient id="sky" x2=".85" y2="1"><stop stop-color="#4c3021"/><stop offset="1" stop-color="#211b20"/></linearGradient>
+    <pattern id="graph" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#ffd598" opacity=".14"/></pattern>
+  </defs>
+  <rect width="780" height="400" fill="url(#sky)"/>
+  <rect width="780" height="400" fill="url(#graph)"/>
+  <g stroke-linejoin="round" stroke-linecap="round" font-family="Space Grotesk,DejaVu Sans,sans-serif" font-weight="bold">
+  <g transform="translate(116 189) scale(0.84) rotate(0)" opacity="1">
+  <g transform="translate(0 0) scale(1) rotate(0)" opacity="0.52">
+  <path d="M0 -70L81 -34L0 3L-81 -34Z" stroke="none" stroke-width="0" fill="#8edcff" stroke-dasharray="none"/>
+  </g>
+  <path d="M0 -70L81 -34L0 3L-81 -34Z" stroke="#8edcff" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(0 0) scale(1) rotate(0)" opacity="0.24">
+  <path d="M-81 -34L0 3V87L-81 50Z" stroke="none" stroke-width="0" fill="#8edcff" stroke-dasharray="none"/>
+  </g>
+  <path d="M-81 -34L0 3V87L-81 50Z" stroke="#8edcff" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(0 0) scale(1) rotate(0)" opacity="0.08">
+  <path d="M81 -34L0 3V87L81 50Z" stroke="none" stroke-width="0" fill="#8edcff" stroke-dasharray="none"/>
+  </g>
+  <path d="M81 -34L0 3V87L81 50Z" stroke="#8edcff" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  </g>
+  <text x="116" y="323" font-size="24" text-anchor="middle" fill="#8edcff">Scene</text>
+  <path d="M200 192L244 192" stroke="#ffd598" stroke-width="4" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(244 192) scale(1) rotate(0)" opacity="1">
+  <path d="M0 0L-17 -8L-14 0L-17 8Z" stroke="#ffd598" stroke-width="2" fill="#ffd598" stroke-dasharray="none"/>
+  </g>
+  <g transform="translate(396 192) scale(1) rotate(0)" opacity="1">
+  <rect x="-142" y="-98" width="284" height="196" rx="8" fill="#10202a" stroke="#ffd598" stroke-width="4"/>
+  <path d="M-126 -83L-126 83" stroke="#77909d" stroke-width="2" fill="none" stroke-dasharray="none"/>
+  <path d="M-98 -83L-98 83" stroke="#77909d" stroke-width="2" fill="none" stroke-dasharray="none"/>
+  <path d="M-70 -83L-70 83" stroke="#77909d" stroke-width="2" fill="none" stroke-dasharray="none"/>
+  <path d="M-42 -83L-42 83" stroke="#77909d" stroke-width="2" fill="none" stroke-dasharray="none"/>
+  <path d="M-14 -83L-14 83" stroke="#77909d" stroke-width="2" fill="none" stroke-dasharray="none"/>
+  <path d="M14 -83L14 83" stroke="#77909d" stroke-width="2" fill="none" stroke-dasharray="none"/>
+  <path d="M42 -83L42 83" stroke="#77909d" stroke-width="2" fill="none" stroke-dasharray="none"/>
+  <path d="M70 -83L70 83" stroke="#77909d" stroke-width="2" fill="none" stroke-dasharray="none"/>
+  <path d="M98 -83L98 83" stroke="#77909d" stroke-width="2" fill="none" stroke-dasharray="none"/>
+  <path d="M126 -83L126 83" stroke="#77909d" stroke-width="2" fill="none" stroke-dasharray="none"/>
+  <rect x="-122" y="-24" width="244" height="48" rx="9" fill="#10202a" stroke="#ffd598" stroke-width="2"/>
+  <text x="0" y="8" font-size="27" text-anchor="middle" fill="#ffd598">Blender</text>
+  </g>
+  <path d="M546 192L589 192" stroke="#ffd598" stroke-width="4" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(589 192) scale(1) rotate(0)" opacity="1">
+  <path d="M0 0L-17 -8L-14 0L-17 8Z" stroke="#ffd598" stroke-width="2" fill="#ffd598" stroke-dasharray="none"/>
+  </g>
+  <g transform="translate(660 192) scale(0.86) rotate(0)" opacity="1">
+  <path d="M-66 -85H20L66 -39V85H-66ZM20 -85V-39H66" stroke="#83edc4" stroke-width="4" fill="#10202a" stroke-dasharray="none"/>
+  <text x="0" y="29" font-size="30" text-anchor="middle" fill="#83edc4">.lev</text>
+  </g>
+  </g>
+</svg>

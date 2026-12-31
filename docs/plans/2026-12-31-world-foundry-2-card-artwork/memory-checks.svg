@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" width="780" height="400" role="img">
+  <title>The first overrun crosses a buffer boundary into its guard.</title>
+  <defs>
+    <linearGradient id="sky" x2=".85" y2="1"><stop stop-color="#133f3d"/><stop offset="1" stop-color="#0f2028"/></linearGradient>
+    <pattern id="graph" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#83edc4" opacity=".14"/></pattern>
+  </defs>
+  <rect width="780" height="400" fill="url(#sky)"/>
+  <rect width="780" height="400" fill="url(#graph)"/>
+  <g stroke-linejoin="round" stroke-linecap="round" font-family="Space Grotesk,DejaVu Sans,sans-serif" font-weight="bold">
+  <rect x="75" y="168" width="56" height="79" rx="6" fill="#10202a" stroke="#8edcff" stroke-width="3"/>
+  <rect x="138" y="168" width="56" height="79" rx="6" fill="#10202a" stroke="#8edcff" stroke-width="3"/>
+  <rect x="201" y="168" width="56" height="79" rx="6" fill="#10202a" stroke="#8edcff" stroke-width="3"/>
+  <rect x="264" y="168" width="56" height="79" rx="6" fill="#10202a" stroke="#8edcff" stroke-width="3"/>
+  <rect x="327" y="168" width="56" height="79" rx="6" fill="#10202a" stroke="#8edcff" stroke-width="3"/>
+  <rect x="390" y="168" width="56" height="79" rx="6" fill="#10202a" stroke="#8edcff" stroke-width="3"/>
+  <rect x="453" y="168" width="56" height="79" rx="6" fill="#10202a" stroke="#8edcff" stroke-width="3"/>
+  <rect x="516" y="168" width="56" height="79" rx="6" fill="#10202a" stroke="#ff765c" stroke-width="3"/>
+  <path d="M526 200L561 177" stroke="#ff765c" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <path d="M526 216L561 193" stroke="#ff765c" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <path d="M526 232L561 209" stroke="#ff765c" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <rect x="579" y="168" width="56" height="79" rx="6" fill="#10202a" stroke="#ff765c" stroke-width="3"/>
+  <path d="M589 200L624 177" stroke="#ff765c" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <path d="M589 216L624 193" stroke="#ff765c" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <path d="M589 232L624 209" stroke="#ff765c" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <rect x="642" y="168" width="56" height="79" rx="6" fill="#10202a" stroke="#ff765c" stroke-width="3"/>
+  <path d="M652 200L687 177" stroke="#ff765c" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <path d="M652 216L687 193" stroke="#ff765c" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <path d="M652 232L687 209" stroke="#ff765c" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <text x="290" y="300" font-size="27" text-anchor="middle" fill="#8edcff">Buffer</text>
+  <text x="610" y="300" font-size="27" text-anchor="middle" fill="#ff765c">Guard</text>
+  <path d="M107 102H543V150" stroke="#ffd598" stroke-width="5" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(543 151) scale(1) rotate(90)" opacity="1">
+  <path d="M0 0L-17 -8L-14 0L-17 8Z" stroke="#ffd598" stroke-width="2" fill="#ffd598" stroke-dasharray="none"/>
+  </g>
+  <text x="390" y="73" font-size="22" text-anchor="middle" fill="#ffd598">Write past end</text>
+  </g>
+</svg>

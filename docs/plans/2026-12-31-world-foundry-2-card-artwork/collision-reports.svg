@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" width="780" height="400" role="img">
+  <title>Two actors touch at a shared contact point.</title>
+  <defs>
+    <linearGradient id="sky" x2=".85" y2="1"><stop stop-color="#343359"/><stop offset="1" stop-color="#121e32"/></linearGradient>
+    <pattern id="graph" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#c7afff" opacity=".14"/></pattern>
+  </defs>
+  <rect width="780" height="400" fill="url(#sky)"/>
+  <rect width="780" height="400" fill="url(#graph)"/>
+  <g stroke-linejoin="round" stroke-linecap="round" font-family="Space Grotesk,DejaVu Sans,sans-serif" font-weight="bold">
+  <circle cx="281" cy="184" r="109" fill="#10202a" stroke="#8edcff" stroke-width="5"/>
+  <rect x="390" y="75" width="207" height="218" rx="1" fill="#10202a" stroke="#83edc4" stroke-width="5"/>
+  <path d="M221 184L335 184" stroke="#8edcff" stroke-width="6" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(335 184) scale(1) rotate(0)" opacity="1">
+  <path d="M0 0L-17 -8L-14 0L-17 8Z" stroke="#8edcff" stroke-width="2" fill="#8edcff" stroke-dasharray="none"/>
+  </g>
+  <path d="M536 184L444 184" stroke="#83edc4" stroke-width="6" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(444 184) scale(1) rotate(180)" opacity="1">
+  <path d="M0 0L-17 -8L-14 0L-17 8Z" stroke="#83edc4" stroke-width="2" fill="#83edc4" stroke-dasharray="none"/>
+  </g>
+  <circle cx="390" cy="184" r="12" fill="#ffd598" stroke="none" stroke-width="3"/>
+  <path d="M390 198L390 314" stroke="#ffd598" stroke-width="3" fill="none" stroke-dasharray="6 8"/>
+  <text x="390" y="354" font-size="26" text-anchor="middle" fill="#ffd598">Contact</text>
+  <text x="274" y="344" font-size="24" text-anchor="middle" fill="#8edcff">A</text>
+  <text x="501" y="344" font-size="24" text-anchor="middle" fill="#83edc4">B</text>
+  </g>
+</svg>

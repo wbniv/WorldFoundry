@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" width="780" height="400" role="img">
+  <title>An object in the outliner corresponds to the selected wireframe mesh.</title>
+  <defs>
+    <linearGradient id="sky" x2=".85" y2="1"><stop stop-color="#4c3021"/><stop offset="1" stop-color="#211b20"/></linearGradient>
+    <pattern id="graph" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#ffd598" opacity=".14"/></pattern>
+  </defs>
+  <rect width="780" height="400" fill="url(#sky)"/>
+  <rect width="780" height="400" fill="url(#graph)"/>
+  <g stroke-linejoin="round" stroke-linecap="round" font-family="Space Grotesk,DejaVu Sans,sans-serif" font-weight="bold">
+  <rect x="52" y="54" width="282" height="292" rx="10" fill="#10202a" stroke="#77909d" stroke-width="2"/>
+  <text x="89" y="110" font-size="28" text-anchor="start" fill="#f2ede6">Scene</text>
+  <path d="M98 137V296H145M98 170H145M98 231H145" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <rect x="151" y="147" width="134" height="48" rx="9" fill="#10202a" stroke="#8edcff" stroke-width="2"/>
+  <text x="218" y="179" font-size="22" text-anchor="middle" fill="#8edcff">Camera</text>
+  <rect x="151" y="209" width="134" height="48" rx="9" fill="#10202a" stroke="#ffd598" stroke-width="2"/>
+  <text x="218" y="241" font-size="22" text-anchor="middle" fill="#ffd598">Mesh</text>
+  <rect x="151" y="271" width="134" height="48" rx="9" fill="#10202a" stroke="#8edcff" stroke-width="2"/>
+  <text x="218" y="303" font-size="22" text-anchor="middle" fill="#8edcff">Light</text>
+  <path d="M305 232L420 232" stroke="#ffd598" stroke-width="4" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(420 232) scale(1) rotate(0)" opacity="1">
+  <path d="M0 0L-17 -8L-14 0L-17 8Z" stroke="#ffd598" stroke-width="2" fill="#ffd598" stroke-dasharray="none"/>
+  </g>
+  <g transform="translate(571 183) scale(1.36) rotate(0)" opacity="1">
+  <g transform="translate(0 0) scale(1) rotate(0)" opacity="0.52">
+  <path d="M0 -70L81 -34L0 3L-81 -34Z" stroke="none" stroke-width="0" fill="#ffd598" stroke-dasharray="none"/>
+  </g>
+  <path d="M0 -70L81 -34L0 3L-81 -34Z" stroke="#ffd598" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(0 0) scale(1) rotate(0)" opacity="0.24">
+  <path d="M-81 -34L0 3V87L-81 50Z" stroke="none" stroke-width="0" fill="#ffd598" stroke-dasharray="none"/>
+  </g>
+  <path d="M-81 -34L0 3V87L-81 50Z" stroke="#ffd598" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(0 0) scale(1) rotate(0)" opacity="0.08">
+  <path d="M81 -34L0 3V87L81 50Z" stroke="none" stroke-width="0" fill="#ffd598" stroke-dasharray="none"/>
+  </g>
+  <path d="M81 -34L0 3V87L81 50Z" stroke="#ffd598" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  </g>
+  <circle cx="571" cy="187" r="9" fill="#f2ede6" stroke="none" stroke-width="3"/>
+  </g>
+</svg>

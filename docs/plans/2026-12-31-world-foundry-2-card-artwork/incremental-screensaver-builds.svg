@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" width="780" height="400" role="img">
+  <title>Rebuild the changed clock and keep the cached clocks.</title>
+  <defs>
+    <linearGradient id="sky" x2=".85" y2="1"><stop stop-color="#4c3021"/><stop offset="1" stop-color="#211b20"/></linearGradient>
+    <pattern id="graph" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#ffd598" opacity=".14"/></pattern>
+  </defs>
+  <rect width="780" height="400" fill="url(#sky)"/>
+  <rect width="780" height="400" fill="url(#graph)"/>
+  <g stroke-linejoin="round" stroke-linecap="round" font-family="Space Grotesk,DejaVu Sans,sans-serif" font-weight="bold">
+  <circle cx="147" cy="143" r="87" fill="#10202a" stroke="#77909d" stroke-width="5"/>
+  <g transform="translate(147 143) scale(1) rotate(0)" opacity="1">
+  <path d="M0 -68L0 -76" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  </g>
+  <g transform="translate(147 143) scale(1) rotate(30)" opacity="1">
+  <path d="M0 -68L0 -76" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  </g>
+  <g transform="translate(147 143) scale(1) rotate(60)" opacity="1">
+  <path d="M0 -68L0 -76" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  </g>
+  <g transform="translate(147 143) scale(1) rotate(90)" opacity="1">
+  <path d="M0 -68L0 -76" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  </g>
+  <g transform="translate(147 143) scale(1) rotate(120)" opacity="1">
+  <path d="M0 -68L0 -76" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  </g>
+  <g transform="translate(147 143) scale(1) rotate(150)" opacity="1">
+  <path d="M0 -68L0 -76" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  </g>
+  <g transform="translate(147 143) scale(1) rotate(180)" opacity="1">
+  <path d="M0 -68L0 -76" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  </g>
+  <g transform="translate(147 143) scale(1) rotate(210)" opacity="1">
+  <path d="M0 -68L0 -76" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  </g>
+  <g transform="translate(147 143) scale(1) rotate(240)" opacity="1">
+  <path d="M0 -68L0 -76" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  </g>
+  <g transform="translate(147 143) scale(1) rotate(270)" opacity="1">
+  <path d="M0 -68L0 -76" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  </g>
+  <g transform="translate(147 143) scale(1) rotate(300)" opacity="1">
+  <path d="M0 -68L0 -76" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  </g>
+  <g transform="translate(147 143) scale(1) rotate(330)" opacity="1">
+  <path d="M0 -68L0 -76" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  </g>
+  <g transform="translate(147 143) scale(1) rotate(30)" opacity="1">
+  <path d="M0 0L0 -40" stroke="#77909d" stroke-width="8" fill="none" stroke-dasharray="none"/>
+  </g>
+  <path d="M147 143L192 115" stroke="#77909d" stroke-width="5" fill="none" stroke-dasharray="none"/>
+  <text x="147" y="288" font-size="26" text-anchor="middle" fill="#f2ede6">Reuse</text>
+  <circle cx="388" cy="143" r="87" fill="#10202a" stroke="#ffd598" stroke-width="5"/>
+  <g transform="translate(388 143) scale(1) rotate(0)" opacity="1">
+  <path d="M0 -68L0 -76" stroke="#ffd598" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  </g>
+  <g transform="translate(388 143) scale(1) rotate(30)" opacity="1">
+  <path d="M0 -68L0 -76" stroke="#ffd598" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  </g>
+  <g transform="translate(388 143) scale(1) rotate(60)" opacity="1">
+  <path d="M0 -68L0 -76" stroke="#ffd598" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  </g>
+  <g transform="translate(388 143) scale(1) rotate(90)" opacity="1">
+  <path d="M0 -68L0 -76" stroke="#ffd598" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  </g>
+  <g transform="translate(388 143) scale(1) rotate(120)" opacity="1">
+  <path d="M0 -68L0 -76" stroke="#ffd598" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  </g>
+  <g transform="translate(388 143) scale(1) rotate(150)" opacity="1">
+  <path d="M0 -68L0 -76" stroke="#ffd598" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  </g>
+  <g transform="translate(388 143) scale(1) rotate(180)" opacity="1">
+  <path d="M0 -68L0 -76" stroke="#ffd598" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  </g>
+  <g transform="translate(388 143) scale(1) rotate(210)" opacity="1">
+  <path d="M0 -68L0 -76" stroke="#ffd598" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  </g>
+  <g transform="translate(388 143) scale(1) rotate(240)" opacity="1">
+  <path d="M0 -68L0 -76" stroke="#ffd598" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  </g>
+  <g transform="translate(388 143) scale(1) rotate(270)" opacity="1">
+  <path d="M0 -68L0 -76" stroke="#ffd598" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  </g>
+  <g transform="translate(388 143) scale(1) rotate(300)" opacity="1">
+  <path d="M0 -68L0 -76" stroke="#ffd598" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  </g>
+  <g transform="translate(388 143) scale(1) rotate(330)" opacity="1">
+  <path d="M0 -68L0 -76" stroke="#ffd598" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  </g>
+  <g transform="translate(388 143) scale(1) rotate(120)" opacity="1">
+  <path d="M0 0L0 -40" stroke="#ffd598" stroke-width="8" fill="none" stroke-dasharray="none"/>
+  </g>
+  <path d="M388 143L433 115" stroke="#ffd598" stroke-width="5" fill="none" stroke-dasharray="none"/>
+  <text x="388" y="288" font-size="26" text-anchor="middle" fill="#ffd598">Rebuild</text>
+  <circle cx="629" cy="143" r="87" fill="#10202a" stroke="#77909d" stroke-width="5"/>
+  <g transform="translate(629 143) scale(1) rotate(0)" opacity="1">
+  <path d="M0 -68L0 -76" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  </g>
+  <g transform="translate(629 143) scale(1) rotate(30)" opacity="1">
+  <path d="M0 -68L0 -76" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  </g>
+  <g transform="translate(629 143) scale(1) rotate(60)" opacity="1">
+  <path d="M0 -68L0 -76" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  </g>
+  <g transform="translate(629 143) scale(1) rotate(90)" opacity="1">
+  <path d="M0 -68L0 -76" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  </g>
+  <g transform="translate(629 143) scale(1) rotate(120)" opacity="1">
+  <path d="M0 -68L0 -76" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  </g>
+  <g transform="translate(629 143) scale(1) rotate(150)" opacity="1">
+  <path d="M0 -68L0 -76" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  </g>
+  <g transform="translate(629 143) scale(1) rotate(180)" opacity="1">
+  <path d="M0 -68L0 -76" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  </g>
+  <g transform="translate(629 143) scale(1) rotate(210)" opacity="1">
+  <path d="M0 -68L0 -76" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  </g>
+  <g transform="translate(629 143) scale(1) rotate(240)" opacity="1">
+  <path d="M0 -68L0 -76" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  </g>
+  <g transform="translate(629 143) scale(1) rotate(270)" opacity="1">
+  <path d="M0 -68L0 -76" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  </g>
+  <g transform="translate(629 143) scale(1) rotate(300)" opacity="1">
+  <path d="M0 -68L0 -76" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  </g>
+  <g transform="translate(629 143) scale(1) rotate(330)" opacity="1">
+  <path d="M0 -68L0 -76" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  </g>
+  <g transform="translate(629 143) scale(1) rotate(210)" opacity="1">
+  <path d="M0 0L0 -40" stroke="#77909d" stroke-width="8" fill="none" stroke-dasharray="none"/>
+  </g>
+  <path d="M629 143L674 115" stroke="#77909d" stroke-width="5" fill="none" stroke-dasharray="none"/>
+  <text x="629" y="288" font-size="26" text-anchor="middle" fill="#f2ede6">Reuse</text>
+  <path d="M147 313V341H629V313M388 313V341" stroke="#83edc4" stroke-width="4" fill="none" stroke-dasharray="none"/>
+  </g>
+</svg>

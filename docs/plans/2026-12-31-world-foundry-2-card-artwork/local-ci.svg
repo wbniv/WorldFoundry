@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" width="780" height="400" role="img">
+  <title>The local workstation runs its build and tests together.</title>
+  <defs>
+    <linearGradient id="sky" x2=".85" y2="1"><stop stop-color="#4c3021"/><stop offset="1" stop-color="#211b20"/></linearGradient>
+    <pattern id="graph" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#ffd598" opacity=".14"/></pattern>
+  </defs>
+  <rect width="780" height="400" fill="url(#sky)"/>
+  <rect width="780" height="400" fill="url(#graph)"/>
+  <g stroke-linejoin="round" stroke-linecap="round" font-family="Space Grotesk,DejaVu Sans,sans-serif" font-weight="bold">
+  <rect x="127.5" y="42" width="525" height="260" rx="12" fill="#10202a" stroke="#8edcff" stroke-width="4"/>
+  <path d="M390 302L390 324" stroke="#8edcff" stroke-width="6" fill="none" stroke-dasharray="none"/>
+  <path d="M269.25 325L510.75 325" stroke="#8edcff" stroke-width="5" fill="none" stroke-dasharray="none"/>
+  <circle cx="227" cy="148" r="45" fill="#83edc4" stroke="none" stroke-width="3"/>
+  <path d="M206 146l16 18 26 -32" stroke="#10202a" stroke-width="8" fill="none" stroke-dasharray="none"/>
+  <text x="227" y="249" font-size="25" text-anchor="middle" fill="#f2ede6">Build</text>
+  <path d="M282 148L335 148" stroke="#77909d" stroke-width="4" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(335 148) scale(1) rotate(0)" opacity="1">
+  <path d="M0 0L-17 -8L-14 0L-17 8Z" stroke="#77909d" stroke-width="2" fill="#77909d" stroke-dasharray="none"/>
+  </g>
+  <circle cx="390" cy="148" r="45" fill="#83edc4" stroke="none" stroke-width="3"/>
+  <path d="M369 146l16 18 26 -32" stroke="#10202a" stroke-width="8" fill="none" stroke-dasharray="none"/>
+  <text x="390" y="249" font-size="25" text-anchor="middle" fill="#f2ede6">Test</text>
+  <path d="M445 148L498 148" stroke="#77909d" stroke-width="4" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(498 148) scale(1) rotate(0)" opacity="1">
+  <path d="M0 0L-17 -8L-14 0L-17 8Z" stroke="#77909d" stroke-width="2" fill="#77909d" stroke-dasharray="none"/>
+  </g>
+  <circle cx="553" cy="148" r="45" fill="#83edc4" stroke="none" stroke-width="3"/>
+  <path d="M532 146l16 18 26 -32" stroke="#10202a" stroke-width="8" fill="none" stroke-dasharray="none"/>
+  <text x="553" y="249" font-size="25" text-anchor="middle" fill="#f2ede6">Verify</text>
+  <path d="M183 357L597 357" stroke="#8edcff" stroke-width="9" fill="none" stroke-dasharray="none"/>
+  </g>
+</svg>

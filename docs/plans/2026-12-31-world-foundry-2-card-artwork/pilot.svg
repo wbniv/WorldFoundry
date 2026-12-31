@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" width="780" height="400" role="img">
+  <title>Matching a response follows the success branch. A miss returns to the prompt.</title>
+  <defs>
+    <linearGradient id="sky" x2=".85" y2="1"><stop stop-color="#173e50"/><stop offset="1" stop-color="#13182e"/></linearGradient>
+    <pattern id="graph" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#8edcff" opacity=".14"/></pattern>
+  </defs>
+  <rect width="780" height="400" fill="url(#sky)"/>
+  <rect width="780" height="400" fill="url(#graph)"/>
+  <g stroke-linejoin="round" stroke-linecap="round" font-family="Space Grotesk,DejaVu Sans,sans-serif" font-weight="bold">
+  <rect x="76" y="159" width="158" height="48" rx="9" fill="#10202a" stroke="#8edcff" stroke-width="2"/>
+  <text x="155" y="191" font-size="25" text-anchor="middle" fill="#8edcff">Ask</text>
+  <path d="M232 182L299 182" stroke="#8edcff" stroke-width="4" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(299 182) scale(1) rotate(0)" opacity="1">
+  <path d="M0 0L-17 -8L-14 0L-17 8Z" stroke="#8edcff" stroke-width="2" fill="#8edcff" stroke-dasharray="none"/>
+  </g>
+  <path d="M396 91L492 182L396 273L300 182Z" stroke="#ffd598" stroke-width="4" fill="#10202a" stroke-dasharray="none"/>
+  <text x="396" y="190" font-size="23" text-anchor="middle" fill="#ffd598">Match?</text>
+  <path d="M499 182L574 182" stroke="#83edc4" stroke-width="4" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(574 182) scale(1) rotate(0)" opacity="1">
+  <path d="M0 0L-17 -8L-14 0L-17 8Z" stroke="#83edc4" stroke-width="2" fill="#83edc4" stroke-dasharray="none"/>
+  </g>
+  <text x="540" y="146" font-size="23" text-anchor="middle" fill="#83edc4">Yes</text>
+  <rect x="593" y="158" width="126" height="48" rx="9" fill="#10202a" stroke="#83edc4" stroke-width="2"/>
+  <text x="656" y="190" font-size="24" text-anchor="middle" fill="#83edc4">Next</text>
+  <path d="M396 273V328H155V219" stroke="#ff765c" stroke-width="4" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(155 219) scale(1) rotate(-90)" opacity="1">
+  <path d="M0 0L-17 -8L-14 0L-17 8Z" stroke="#ff765c" stroke-width="2" fill="#ff765c" stroke-dasharray="none"/>
+  </g>
+  <text x="277" y="306" font-size="23" text-anchor="middle" fill="#ff765c">Retry</text>
+  </g>
+</svg>

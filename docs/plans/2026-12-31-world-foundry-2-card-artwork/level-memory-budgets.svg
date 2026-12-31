@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" width="780" height="400" role="img">
+  <title>An override changes the video allocation without changing the other pool.</title>
+  <defs>
+    <linearGradient id="sky" x2=".85" y2="1"><stop stop-color="#133f3d"/><stop offset="1" stop-color="#0f2028"/></linearGradient>
+    <pattern id="graph" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#83edc4" opacity=".14"/></pattern>
+  </defs>
+  <rect width="780" height="400" fill="url(#sky)"/>
+  <rect width="780" height="400" fill="url(#graph)"/>
+  <g stroke-linejoin="round" stroke-linecap="round" font-family="Space Grotesk,DejaVu Sans,sans-serif" font-weight="bold">
+  <text x="47" y="142" font-size="22" text-anchor="start" fill="#f2ede6">Default</text>
+  <rect x="187" y="101" width="503" height="66" rx="10" fill="#10202a" stroke="#77909d" stroke-width="2"/>
+  <rect x="193" y="107" width="167" height="54" rx="10" fill="#8edcff" stroke="none" stroke-width="2"/>
+  <rect x="368" y="107" width="145" height="54" rx="10" fill="#ffd598" stroke="none" stroke-width="2"/>
+  <text x="47" y="257" font-size="22" text-anchor="start" fill="#f2ede6">Override</text>
+  <rect x="187" y="216" width="503" height="66" rx="10" fill="#10202a" stroke="#77909d" stroke-width="2"/>
+  <rect x="193" y="222" width="167" height="54" rx="10" fill="#8edcff" stroke="none" stroke-width="2"/>
+  <rect x="368" y="222" width="315" height="54" rx="10" fill="#ffd598" stroke="none" stroke-width="2"/>
+  <rect x="194" y="322" width="22" height="22" rx="10" fill="#8edcff" stroke="none" stroke-width="2"/>
+  <text x="231" y="341" font-size="22" text-anchor="start" fill="#8edcff">Level</text>
+  <rect x="370" y="322" width="22" height="22" rx="10" fill="#ffd598" stroke="none" stroke-width="2"/>
+  <text x="409" y="341" font-size="22" text-anchor="start" fill="#ffd598">Video memory</text>
+  </g>
+</svg>

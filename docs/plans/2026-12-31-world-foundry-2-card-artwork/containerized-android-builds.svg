@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" width="780" height="400" role="img">
+  <title>Android tools inside a build container produce an APK.</title>
+  <defs>
+    <linearGradient id="sky" x2=".85" y2="1"><stop stop-color="#4c3021"/><stop offset="1" stop-color="#211b20"/></linearGradient>
+    <pattern id="graph" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#ffd598" opacity=".14"/></pattern>
+  </defs>
+  <rect width="780" height="400" fill="url(#sky)"/>
+  <rect width="780" height="400" fill="url(#graph)"/>
+  <g stroke-linejoin="round" stroke-linecap="round" font-family="Space Grotesk,DejaVu Sans,sans-serif" font-weight="bold">
+  <g transform="translate(126 198) scale(0.86) rotate(0)" opacity="1">
+  <path d="M-66 -85H20L66 -39V85H-66ZM20 -85V-39H66" stroke="#8edcff" stroke-width="4" fill="#10202a" stroke-dasharray="none"/>
+  <text x="0" y="29" font-size="30" text-anchor="middle" fill="#8edcff">App</text>
+  </g>
+  <path d="M193 198L240 198" stroke="#ffd598" stroke-width="4" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(240 198) scale(1) rotate(0)" opacity="1">
+  <path d="M0 0L-17 -8L-14 0L-17 8Z" stroke="#ffd598" stroke-width="2" fill="#ffd598" stroke-dasharray="none"/>
+  </g>
+  <g transform="translate(390 198) scale(1) rotate(0)" opacity="1">
+  <rect x="-142" y="-98" width="284" height="196" rx="8" fill="#10202a" stroke="#ffd598" stroke-width="4"/>
+  <path d="M-126 -83L-126 83" stroke="#77909d" stroke-width="2" fill="none" stroke-dasharray="none"/>
+  <path d="M-98 -83L-98 83" stroke="#77909d" stroke-width="2" fill="none" stroke-dasharray="none"/>
+  <path d="M-70 -83L-70 83" stroke="#77909d" stroke-width="2" fill="none" stroke-dasharray="none"/>
+  <path d="M-42 -83L-42 83" stroke="#77909d" stroke-width="2" fill="none" stroke-dasharray="none"/>
+  <path d="M-14 -83L-14 83" stroke="#77909d" stroke-width="2" fill="none" stroke-dasharray="none"/>
+  <path d="M14 -83L14 83" stroke="#77909d" stroke-width="2" fill="none" stroke-dasharray="none"/>
+  <path d="M42 -83L42 83" stroke="#77909d" stroke-width="2" fill="none" stroke-dasharray="none"/>
+  <path d="M70 -83L70 83" stroke="#77909d" stroke-width="2" fill="none" stroke-dasharray="none"/>
+  <path d="M98 -83L98 83" stroke="#77909d" stroke-width="2" fill="none" stroke-dasharray="none"/>
+  <path d="M126 -83L126 83" stroke="#77909d" stroke-width="2" fill="none" stroke-dasharray="none"/>
+  <rect x="-122" y="-24" width="244" height="48" rx="9" fill="#10202a" stroke="#ffd598" stroke-width="2"/>
+  <text x="0" y="8" font-size="27" text-anchor="middle" fill="#ffd598">Android tools</text>
+  </g>
+  <path d="M540 198L595 198" stroke="#ffd598" stroke-width="4" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(595 198) scale(1) rotate(0)" opacity="1">
+  <path d="M0 0L-17 -8L-14 0L-17 8Z" stroke="#ffd598" stroke-width="2" fill="#ffd598" stroke-dasharray="none"/>
+  </g>
+  <g transform="translate(664 198) scale(0.86) rotate(0)" opacity="1">
+  <path d="M-66 -85H20L66 -39V85H-66ZM20 -85V-39H66" stroke="#83edc4" stroke-width="4" fill="#10202a" stroke-dasharray="none"/>
+  <text x="0" y="29" font-size="30" text-anchor="middle" fill="#83edc4">APK</text>
+  </g>
+  </g>
+</svg>

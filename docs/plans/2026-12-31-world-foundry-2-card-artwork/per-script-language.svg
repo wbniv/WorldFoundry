@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" width="780" height="400" role="img">
+  <title>Each script selects its own language handler.</title>
+  <defs>
+    <linearGradient id="sky" x2=".85" y2="1"><stop stop-color="#343359"/><stop offset="1" stop-color="#121e32"/></linearGradient>
+    <pattern id="graph" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#c7afff" opacity=".14"/></pattern>
+  </defs>
+  <rect width="780" height="400" fill="url(#sky)"/>
+  <rect width="780" height="400" fill="url(#graph)"/>
+  <g stroke-linejoin="round" stroke-linecap="round" font-family="Space Grotesk,DejaVu Sans,sans-serif" font-weight="bold">
+  <g transform="translate(121 94) scale(0.49) rotate(0)" opacity="1">
+  <path d="M-66 -85H20L66 -39V85H-66ZM20 -85V-39H66" stroke="#8edcff" stroke-width="4" fill="#10202a" stroke-dasharray="none"/>
+  <text x="0" y="29" font-size="30" text-anchor="middle" fill="#8edcff">&lt;/&gt;</text>
+  </g>
+  <rect x="211" y="70" width="188" height="48" rx="9" fill="#10202a" stroke="#8edcff" stroke-width="2"/>
+  <text x="305" y="102" font-size="22" text-anchor="middle" fill="#8edcff">Forth</text>
+  <path d="M417 94L527 94" stroke="#8edcff" stroke-width="4" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(527 94) scale(1) rotate(0)" opacity="1">
+  <path d="M0 0L-17 -8L-14 0L-17 8Z" stroke="#8edcff" stroke-width="2" fill="#8edcff" stroke-dasharray="none"/>
+  </g>
+  <rect x="546" y="70" width="168" height="48" rx="9" fill="#10202a" stroke="#8edcff" stroke-width="2"/>
+  <text x="630" y="102" font-size="22" text-anchor="middle" fill="#8edcff">zForth</text>
+  <g transform="translate(121 199) scale(0.49) rotate(0)" opacity="1">
+  <path d="M-66 -85H20L66 -39V85H-66ZM20 -85V-39H66" stroke="#ffd598" stroke-width="4" fill="#10202a" stroke-dasharray="none"/>
+  <text x="0" y="29" font-size="30" text-anchor="middle" fill="#ffd598">&lt;/&gt;</text>
+  </g>
+  <rect x="211" y="175" width="188" height="48" rx="9" fill="#10202a" stroke="#ffd598" stroke-width="2"/>
+  <text x="305" y="207" font-size="22" text-anchor="middle" fill="#ffd598">JavaScript</text>
+  <path d="M417 199L527 199" stroke="#ffd598" stroke-width="4" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(527 199) scale(1) rotate(0)" opacity="1">
+  <path d="M0 0L-17 -8L-14 0L-17 8Z" stroke="#ffd598" stroke-width="2" fill="#ffd598" stroke-dasharray="none"/>
+  </g>
+  <rect x="546" y="175" width="168" height="48" rx="9" fill="#10202a" stroke="#ffd598" stroke-width="2"/>
+  <text x="630" y="207" font-size="22" text-anchor="middle" fill="#ffd598">QuickJS</text>
+  <g transform="translate(121 304) scale(0.49) rotate(0)" opacity="1">
+  <path d="M-66 -85H20L66 -39V85H-66ZM20 -85V-39H66" stroke="#83edc4" stroke-width="4" fill="#10202a" stroke-dasharray="none"/>
+  <text x="0" y="29" font-size="30" text-anchor="middle" fill="#83edc4">&lt;/&gt;</text>
+  </g>
+  <rect x="211" y="280" width="188" height="48" rx="9" fill="#10202a" stroke="#83edc4" stroke-width="2"/>
+  <text x="305" y="312" font-size="22" text-anchor="middle" fill="#83edc4">Wren</text>
+  <path d="M417 304L527 304" stroke="#83edc4" stroke-width="4" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(527 304) scale(1) rotate(0)" opacity="1">
+  <path d="M0 0L-17 -8L-14 0L-17 8Z" stroke="#83edc4" stroke-width="2" fill="#83edc4" stroke-dasharray="none"/>
+  </g>
+  <rect x="546" y="280" width="168" height="48" rx="9" fill="#10202a" stroke="#83edc4" stroke-width="2"/>
+  <text x="630" y="312" font-size="22" text-anchor="middle" fill="#83edc4">Wren</text>
+  </g>
+</svg>

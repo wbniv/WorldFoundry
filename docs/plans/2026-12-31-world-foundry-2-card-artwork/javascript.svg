@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" width="780" height="400" role="img">
+  <title>A QuickJS generator yields and resumes on another update.</title>
+  <defs>
+    <linearGradient id="sky" x2=".85" y2="1"><stop stop-color="#173e50"/><stop offset="1" stop-color="#13182e"/></linearGradient>
+    <pattern id="graph" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#8edcff" opacity=".14"/></pattern>
+  </defs>
+  <rect width="780" height="400" fill="url(#sky)"/>
+  <rect width="780" height="400" fill="url(#graph)"/>
+  <g stroke-linejoin="round" stroke-linecap="round" font-family="Space Grotesk,DejaVu Sans,sans-serif" font-weight="bold">
+  <rect x="64" y="112" width="168" height="146" rx="10" fill="#10202a" stroke="#83edc4" stroke-width="2"/>
+  <text x="148" y="193" font-size="25" text-anchor="middle" fill="#83edc4">Run</text>
+  <rect x="305" y="112" width="168" height="146" rx="10" fill="#10202a" stroke="#ffd598" stroke-width="2"/>
+  <text x="389" y="193" font-size="25" text-anchor="middle" fill="#ffd598">Yield</text>
+  <path d="M244 186L295 186" stroke="#8edcff" stroke-width="4" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(295 186) scale(1) rotate(0)" opacity="1">
+  <path d="M0 0L-17 -8L-14 0L-17 8Z" stroke="#8edcff" stroke-width="2" fill="#8edcff" stroke-dasharray="none"/>
+  </g>
+  <rect x="546" y="112" width="168" height="146" rx="10" fill="#10202a" stroke="#83edc4" stroke-width="2"/>
+  <text x="630" y="193" font-size="25" text-anchor="middle" fill="#83edc4">Resume</text>
+  <path d="M485 186L536 186" stroke="#8edcff" stroke-width="4" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(536 186) scale(1) rotate(0)" opacity="1">
+  <path d="M0 0L-17 -8L-14 0L-17 8Z" stroke="#8edcff" stroke-width="2" fill="#8edcff" stroke-dasharray="none"/>
+  </g>
+  <text x="390" y="64" font-size="26" text-anchor="middle" fill="#f2ede6">QuickJS</text>
+  <path d="M65 287V306H476V287M549 287V306H715V287" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <text x="268" y="350" font-size="23" text-anchor="middle" fill="#8edcff">Update</text>
+  <text x="632" y="350" font-size="23" text-anchor="middle" fill="#8edcff">Next update</text>
+  </g>
+</svg>

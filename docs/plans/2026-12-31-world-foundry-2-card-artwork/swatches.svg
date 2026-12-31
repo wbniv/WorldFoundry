@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="784" height="466" viewBox="0 0 784 466">
+  <title>sRGB paints for the vector studies</title>
+  <rect width="784" height="466" fill="#10202a"/>
+  <g font-family="monospace" font-size="19" fill="#f2ede6">
+  <rect x="16" y="22" width="137" height="36" fill="#f2ede6" stroke="#77909d"/>
+  <text x="84" y="80" text-anchor="middle">#f2ede6</text>
+  <rect x="170" y="22" width="137" height="36" fill="#ffd598" stroke="#77909d"/>
+  <text x="238" y="80" text-anchor="middle">#ffd598</text>
+  <rect x="324" y="22" width="137" height="36" fill="#83edc4" stroke="#77909d"/>
+  <text x="392" y="80" text-anchor="middle">#83edc4</text>
+  <rect x="478" y="22" width="137" height="36" fill="#8edcff" stroke="#77909d"/>
+  <text x="546" y="80" text-anchor="middle">#8edcff</text>
+  <rect x="632" y="22" width="137" height="36" fill="#ff765c" stroke="#77909d"/>
+  <text x="700" y="80" text-anchor="middle">#ff765c</text>
+  <rect x="16" y="94" width="137" height="36" fill="#c7afff" stroke="#77909d"/>
+  <text x="84" y="152" text-anchor="middle">#c7afff</text>
+  <rect x="170" y="94" width="137" height="36" fill="#77909d" stroke="#77909d"/>
+  <text x="238" y="152" text-anchor="middle">#77909d</text>
+  <rect x="324" y="94" width="137" height="36" fill="#10202a" stroke="#77909d"/>
+  <text x="392" y="152" text-anchor="middle">#10202a</text>
+  <rect x="478" y="94" width="137" height="36" fill="#173f50" stroke="#77909d"/>
+  <text x="546" y="152" text-anchor="middle">#173f50</text>
+  <rect x="632" y="94" width="137" height="36" fill="#101e31" stroke="#77909d"/>
+  <text x="700" y="152" text-anchor="middle">#101e31</text>
+  <rect x="16" y="166" width="137" height="36" fill="#3a3153" stroke="#77909d"/>
+  <text x="84" y="224" text-anchor="middle">#3a3153</text>
+  <rect x="170" y="166" width="137" height="36" fill="#191929" stroke="#77909d"/>
+  <text x="238" y="224" text-anchor="middle">#191929</text>
+  <rect x="324" y="166" width="137" height="36" fill="#133f3d" stroke="#77909d"/>
+  <text x="392" y="224" text-anchor="middle">#133f3d</text>
+  <rect x="478" y="166" width="137" height="36" fill="#0f2028" stroke="#77909d"/>
+  <text x="546" y="224" text-anchor="middle">#0f2028</text>
+  <rect x="632" y="166" width="137" height="36" fill="#4c3021" stroke="#77909d"/>
+  <text x="700" y="224" text-anchor="middle">#4c3021</text>
+  <rect x="16" y="238" width="137" height="36" fill="#211b20" stroke="#77909d"/>
+  <text x="84" y="296" text-anchor="middle">#211b20</text>
+  <rect x="170" y="238" width="137" height="36" fill="#343359" stroke="#77909d"/>
+  <text x="238" y="296" text-anchor="middle">#343359</text>
+  <rect x="324" y="238" width="137" height="36" fill="#121e32" stroke="#77909d"/>
+  <text x="392" y="296" text-anchor="middle">#121e32</text>
+  <rect x="478" y="238" width="137" height="36" fill="#173e50" stroke="#77909d"/>
+  <text x="546" y="296" text-anchor="middle">#173e50</text>
+  <rect x="632" y="238" width="137" height="36" fill="#13182e" stroke="#77909d"/>
+  <text x="700" y="296" text-anchor="middle">#13182e</text>
+  <rect x="16" y="310" width="137" height="36" fill="#22625e" stroke="#77909d"/>
+  <text x="84" y="368" text-anchor="middle">#22625e</text>
+  <rect x="170" y="310" width="137" height="36" fill="#1c526d" stroke="#77909d"/>
+  <text x="238" y="368" text-anchor="middle">#1c526d</text>
+  <rect x="324" y="310" width="137" height="36" fill="#225556" stroke="#77909d"/>
+  <text x="392" y="368" text-anchor="middle">#225556</text>
+  <rect x="478" y="310" width="137" height="36" fill="#51454e" stroke="#77909d"/>
+  <text x="546" y="368" text-anchor="middle">#51454e</text>
+  <rect x="632" y="310" width="137" height="36" fill="#2c575b" stroke="#77909d"/>
+  <text x="700" y="368" text-anchor="middle">#2c575b</text>
+  <rect x="16" y="382" width="137" height="36" fill="#254256" stroke="#77909d"/>
+  <text x="84" y="440" text-anchor="middle">#254256</text>
+  <rect x="170" y="382" width="137" height="36" fill="#132a30" stroke="#77909d"/>
+  <text x="238" y="440" text-anchor="middle">#132a30</text>
+  <rect x="324" y="382" width="137" height="36" fill="#285349" stroke="#77909d"/>
+  <text x="392" y="440" text-anchor="middle">#285349</text>
+  </g>
+</svg>

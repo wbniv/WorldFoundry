@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" width="780" height="400" role="img">
+  <title>A moved block and a new light from two edits appear together.</title>
+  <defs>
+    <linearGradient id="sky" x2=".85" y2="1"><stop stop-color="#133f3d"/><stop offset="1" stop-color="#0f2028"/></linearGradient>
+    <pattern id="graph" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#83edc4" opacity=".14"/></pattern>
+  </defs>
+  <rect width="780" height="400" fill="url(#sky)"/>
+  <rect width="780" height="400" fill="url(#graph)"/>
+  <g stroke-linejoin="round" stroke-linecap="round" font-family="Space Grotesk,DejaVu Sans,sans-serif" font-weight="bold">
+  <rect x="78" y="36" width="196" height="146" rx="3" fill="#10202a" stroke="#8edcff" stroke-width="2"/>
+  <g transform="translate(150 121) scale(0.55) rotate(0)" opacity="1">
+  <g transform="translate(0 0) scale(1) rotate(0)" opacity="0.52">
+  <path d="M0 -70L81 -34L0 3L-81 -34Z" stroke="none" stroke-width="0" fill="#83edc4" stroke-dasharray="none"/>
+  </g>
+  <path d="M0 -70L81 -34L0 3L-81 -34Z" stroke="#83edc4" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(0 0) scale(1) rotate(0)" opacity="0.24">
+  <path d="M-81 -34L0 3V87L-81 50Z" stroke="none" stroke-width="0" fill="#83edc4" stroke-dasharray="none"/>
+  </g>
+  <path d="M-81 -34L0 3V87L-81 50Z" stroke="#83edc4" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(0 0) scale(1) rotate(0)" opacity="0.08">
+  <path d="M81 -34L0 3V87L81 50Z" stroke="none" stroke-width="0" fill="#83edc4" stroke-dasharray="none"/>
+  </g>
+  <path d="M81 -34L0 3V87L81 50Z" stroke="#83edc4" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  </g>
+  <rect x="78" y="219" width="196" height="146" rx="3" fill="#10202a" stroke="#8edcff" stroke-width="2"/>
+  <circle cx="231" cy="258" r="18" fill="#ffd598" stroke="none" stroke-width="3"/>
+  <g transform="translate(207 308) scale(0.5) rotate(0)" opacity="1">
+  <path d="M0 -70L81 -34L0 3L-81 -34Z" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="9 9"/>
+  <path d="M-81 -34L0 3V87L-81 50Z" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="9 9"/>
+  <path d="M81 -34L0 3V87L81 50Z" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="9 9"/>
+  </g>
+  <rect x="491" y="129" width="196" height="146" rx="3" fill="#10202a" stroke="#8edcff" stroke-width="2"/>
+  <circle cx="644" cy="168" r="18" fill="#ffd598" stroke="none" stroke-width="3"/>
+  <g transform="translate(563 214) scale(0.55) rotate(0)" opacity="1">
+  <g transform="translate(0 0) scale(1) rotate(0)" opacity="0.52">
+  <path d="M0 -70L81 -34L0 3L-81 -34Z" stroke="none" stroke-width="0" fill="#83edc4" stroke-dasharray="none"/>
+  </g>
+  <path d="M0 -70L81 -34L0 3L-81 -34Z" stroke="#83edc4" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(0 0) scale(1) rotate(0)" opacity="0.24">
+  <path d="M-81 -34L0 3V87L-81 50Z" stroke="none" stroke-width="0" fill="#83edc4" stroke-dasharray="none"/>
+  </g>
+  <path d="M-81 -34L0 3V87L-81 50Z" stroke="#83edc4" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(0 0) scale(1) rotate(0)" opacity="0.08">
+  <path d="M81 -34L0 3V87L81 50Z" stroke="none" stroke-width="0" fill="#83edc4" stroke-dasharray="none"/>
+  </g>
+  <path d="M81 -34L0 3V87L81 50Z" stroke="#83edc4" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  </g>
+  <path d="M275 109H345L417 202L345 292H275" stroke="#ffd598" stroke-width="4" fill="none" stroke-dasharray="none"/>
+  <path d="M417 202L476 202" stroke="#ffd598" stroke-width="4" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(476 202) scale(1) rotate(0)" opacity="1">
+  <path d="M0 0L-17 -8L-14 0L-17 8Z" stroke="#ffd598" stroke-width="2" fill="#ffd598" stroke-dasharray="none"/>
+  </g>
+  </g>
+</svg>

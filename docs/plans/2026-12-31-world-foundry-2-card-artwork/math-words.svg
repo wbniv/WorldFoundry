@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" width="780" height="400" role="img">
+  <title>A rotating unit vector projects to the matching sample of a sine wave.</title>
+  <defs>
+    <linearGradient id="sky" x2=".85" y2="1"><stop stop-color="#343359"/><stop offset="1" stop-color="#121e32"/></linearGradient>
+    <pattern id="graph" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#c7afff" opacity=".14"/></pattern>
+  </defs>
+  <rect width="780" height="400" fill="url(#sky)"/>
+  <rect width="780" height="400" fill="url(#graph)"/>
+  <g stroke-linejoin="round" stroke-linecap="round" font-family="Space Grotesk,DejaVu Sans,sans-serif" font-weight="bold">
+  <circle cx="171" cy="203" r="105" fill="none" stroke="#77909d" stroke-width="3"/>
+  <path d="M45 203L734 203" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <path d="M171 66L171 339" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <path d="M316 68L316 339" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <path d="M171 203L223.5 112.06733260263395" stroke="#83edc4" stroke-width="5" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(223.5 112.06733260263395) scale(1) rotate(-59.99999999999999)" opacity="1">
+  <path d="M0 0L-17 -8L-14 0L-17 8Z" stroke="#83edc4" stroke-width="2" fill="#83edc4" stroke-dasharray="none"/>
+  </g>
+  <path d="M223.5 112.06733260263395L382 112.06733260263395" stroke="#ffd598" stroke-width="3" fill="none" stroke-dasharray="7 7"/>
+  <path d="M382 112.06733260263395L382 203" stroke="#ffd598" stroke-width="4" fill="none" stroke-dasharray="none"/>
+  <path d="M316 203.000L319 198.004L322 193.019L325 188.057L328 183.129L331 178.245L334 173.418L337 168.658L340 163.975L343 159.381L346 154.886L349 150.500L352 146.233L355 142.094L358 138.093L361 134.240L364 130.542L367 127.008L370 123.646L373 120.464L376 117.470L379 114.668L382 112.067L385 109.672L388 107.489L391 105.521L394 103.775L397 102.253L400 100.960L403 99.897L406 99.069L409 98.475L412 98.119L415 98.000L418 98.119L421 98.475L424 99.069L427 99.897L430 100.960L433 102.253L436 103.775L439 105.521L442 107.489L445 109.672L448 112.067L451 114.668L454 117.470L457 120.464L460 123.646L463 127.008L466 130.542L469 134.240L472 138.093L475 142.094L478 146.233L481 150.500L484 154.886L487 159.381L490 163.975L493 168.658L496 173.418L499 178.245L502 183.129L505 188.057L508 193.019L511 198.004L514 203.000L517 207.996L520 212.981L523 217.943L526 222.871L529 227.755L532 232.582L535 237.342L538 242.025L541 246.619L544 251.114L547 255.500L550 259.767L553 263.906L556 267.907L559 271.760L562 275.458L565 278.992L568 282.354L571 285.536L574 288.530L577 291.332L580 293.933L583 296.328L586 298.511L589 300.479L592 302.225L595 303.747L598 305.040L601 306.103L604 306.931L607 307.525L610 307.881L613 308.000L616 307.881L619 307.525L622 306.931L625 306.103L628 305.040L631 303.747L634 302.225L637 300.479L640 298.511L643 296.328L646 293.933L649 291.332L652 288.530L655 285.536L658 282.354L661 278.992L664 275.458L667 271.760L670 267.907L673 263.906L676 259.767L679 255.500L682 251.114L685 246.619L688 242.025L691 237.342L694 232.582L697 227.755L700 222.871L703 217.943L706 212.981L709 207.996L712 203.000" stroke="#8edcff" stroke-width="5" fill="none" stroke-dasharray="none"/>
+  <circle cx="382" cy="112.06733260263395" r="9" fill="#ffd598" stroke="none" stroke-width="3"/>
+  <text x="430" y="74" font-size="26" text-anchor="middle" fill="#ffd598">sin θ</text>
+  <text x="224" y="190" font-size="25" text-anchor="middle" fill="#83edc4">θ</text>
+  </g>
+</svg>
