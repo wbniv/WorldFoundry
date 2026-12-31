@@ -6,14 +6,21 @@ UV.x identifies rays across a fin. No texture sampling or alpha is required.
 import math
 from mesh import Mesh
 
-COLORS={'betta_body':(.035,.21,.28),'betta_scale':(.10,.37,.43),
-        'betta_iris':(.67,.40,.13),'betta_eye':(.014,.020,.025),
-        'betta_glint':(.84,.92,.91)}
+COLORS={'betta_body':(.13,.18,.72),'betta_scale':(.08,.74,.84),
+        'betta_iris':(.95,.72,.25),'betta_eye':(.014,.020,.035),
+        'betta_glint':(.90,.97,1.)}
+
+def blend(stops,t):
+    """The colour at t along the stops, from a fin's root (0) to its edge (1)."""
+    at=t*(len(stops)-1);i=min(int(at),len(stops)-2)
+    return tuple(a+(b-a)*(at-i) for a,b in zip(stops[i],stops[i+1]))
+
+BLUE,VIOLET,MAGENTA,PINK=(.14,.22,.78),(.46,.20,.78),(.84,.20,.68),(1.,.52,.84)
+TURQUOISE=(.10,.78,.88)
 for j in range(8):
-    t=j/7
-    COLORS[f'betta_mem{j}']=(.32+.24*t,.045+.10*t,.15+.15*t)
-    COLORS[f'betta_ray{j}']=(.36+.25*t,.060+.12*t,.18+.16*t)
-COLORS['betta_margin']=(.66,.24,.36)
+    COLORS[f'betta_mem{j}']=blend((BLUE,VIOLET,MAGENTA),j/7)
+    COLORS[f'betta_ray{j}']=blend((TURQUOISE,(.42,.42,.92),PINK),j/7)
+COLORS['betta_margin']=(1.,.70,.90)
 
 def membrane(name,nu,nv,point):
     m=Mesh(name);m.uvs=[]

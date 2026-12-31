@@ -1,6 +1,6 @@
 \ Betta: unhurried side-to-side patrol at midwater.
 : ss-leg 761 ; : ss-rest 762 ;
-: ss-target-x ss-leg read-mailbox if -3.3 else 3.3 then ;
+: ss-target-x ss-leg read-mailbox if -1.5 else 1.5 then ;
 : ss-drive
   ss-rest read-mailbox 0 > if
     ss-rest read-mailbox INDEXOF_DELTA_TIME read-mailbox - 0 max ss-rest write-mailbox

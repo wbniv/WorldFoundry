@@ -61,6 +61,7 @@ COLORS.update(URCHIN_COLORS)
 COLORS.update(goby.COLORS)
 COLORS.update(seahorse.COLORS)
 if BETTA_FINS:COLORS.update(BETTA_COLORS)
+COLORS.update(getattr(C,'COLORS',{}))   # a level's own colours, such as its sand
 if C.KIND=='arowana':
     import arowana
     COLORS.update(arowana.COLORS)
@@ -319,6 +320,7 @@ water=Mesh('water_back')
 for j in range(10):
     f=j/9
     COLORS[f'water{j}']=(.025+.035*f,.075+.14*f,.12+.19*f) if C.KIND=='jellyfish' else (.045+.05*f,.14+.16*f,.18+.17*f)
+    if hasattr(C,'WATER'):COLORS[f'water{j}']=tuple(a+(b-a)*f for a,b in zip(*C.WATER))
     cube(water,(-HX+WALL,HY-WALL,SAND+(WATER-SAND)*j/10),(HX-WALL,HY,SAND+(WATER-SAND)*(j+1)/10),f'water{j}')
 actor('water-back',water,kind='statplat')
 static_box('back-air',(-HX,HY-WALL,WATER),(HX,HY,HEIGHT),'backdrop')
