@@ -73,7 +73,7 @@ def test_gallery_art_and_languages():
     assert data['features'][0][1] == 'Real-time collaboration'
     platforms = {title for category, title, _, file, *_ in data['features']
                  if category == 'Platforms' and Path(file).stem not in disabled}
-    assert {'Linux', 'macOS', 'iOS', 'Android', 'Chromecast with Google TV', 'Browser player'} <= platforms
+    assert {'Linux', 'macOS', 'iOS · iPhone and iPad', 'Android', 'Chromecast with Google TV', 'Browser player'} <= platforms
     languages = set()
     titles = set()
     artwork = set()
@@ -88,6 +88,8 @@ def test_gallery_art_and_languages():
         if Path(filename).stem in disabled:
             titles.remove(title)
             continue
+        if title in {'Linux', 'macOS', 'iOS · iPhone and iPad', 'Android', 'Chromecast with Google TV', 'Browser player'}:
+            assert kind == 'Icon' and filename.endswith('.svg')
         if category == 'Graphics':
             assert kind == 'Engine capture', title
         if category == 'Languages':
@@ -100,7 +102,7 @@ def test_gallery_art_and_languages():
     assert '4k-support.svg' in artwork
     assert titles.isdisjoint({'Frame rate mailbox', 'Show framerate', 'SoundFont subsets',
                               'Desktop navigation', 'Hold to repeat', 'Smoke detail presets'})
-    assert {'asset-browser.webp', 'browser_player.webp', 'per-object-scale.webp'} <= artwork
+    assert {'asset-browser.webp', 'browser_player.svg', 'per-object-scale.webp'} <= artwork
     assert {'backface-culling.webp', 'deformed-surfaces.webp', 'static-mesh-culling.webp',
             'static-mesh-batching.webp', 'calculated-shadows.webp', 'key-lighting.webp',
             'ambient-light-from-blender.webp', 'frame-stepping.webp', 'chat.webp', 'video-capture.webp'} <= data['diagrams'].keys()

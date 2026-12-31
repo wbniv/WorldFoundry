@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="784" height="466" viewBox="0 0 784 466">
+<svg xmlns="http://www.w3.org/2000/svg" width="784" height="538" viewBox="0 0 784 538">
   <title>sRGB paints for the vector studies</title>
-  <rect width="784" height="466" fill="#10202a"/>
+  <rect width="784" height="538" fill="#10202a"/>
   <g font-family="monospace" font-size="19" fill="#f2ede6">
   <rect x="16" y="22" width="137" height="36" fill="#f2ede6" stroke="#77909d"/>
   <text x="84" y="80" text-anchor="middle">#f2ede6</text>
@@ -60,5 +60,11 @@
   <text x="392" y="440" text-anchor="middle">#c28347</text>
   <rect x="478" y="382" width="137" height="36" fill="#338576" stroke="#77909d"/>
   <text x="546" y="440" text-anchor="middle">#338576</text>
+  <rect x="632" y="382" width="137" height="36" fill="#ffffff" stroke="#77909d"/>
+  <text x="700" y="440" text-anchor="middle">#ffffff</text>
+  <rect x="16" y="454" width="137" height="36" fill="#265787" stroke="#77909d"/>
+  <text x="84" y="512" text-anchor="middle">#265787</text>
+  <rect x="170" y="454" width="137" height="36" fill="#e87d0d" stroke="#77909d"/>
+  <text x="238" y="512" text-anchor="middle">#e87d0d</text>
   </g>
 </svg>

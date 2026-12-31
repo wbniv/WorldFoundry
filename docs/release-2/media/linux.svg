@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" width="780" height="400" role="img">
+  <title>A penguin on a Linux desktop monitor.</title>
+  <defs>
+    <linearGradient id="sky" x2=".85" y2="1"><stop stop-color="#3a3153"/><stop offset="1" stop-color="#191929"/></linearGradient>
+    <pattern id="graph" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#c7afff" opacity=".14"/></pattern>
+  </defs>
+  <rect width="780" height="400" fill="url(#sky)"/>
+  <rect width="780" height="400" fill="url(#graph)"/>
+  <g stroke-linejoin="round" stroke-linecap="round" font-family="Space Grotesk,DejaVu Sans,sans-serif" font-weight="bold">
+  <rect x="160" y="41" width="460" height="270" rx="12" fill="#10202a" stroke="#8edcff" stroke-width="4"/>
+  <path d="M390 311L390 333" stroke="#8edcff" stroke-width="6" fill="none" stroke-dasharray="none"/>
+  <path d="M284.2 334L495.8 334" stroke="#8edcff" stroke-width="5" fill="none" stroke-dasharray="none"/>
+  <path d="M312 265Q265 255 304 188Q324 162 325 129C329 36 451 36 455 129Q456 162 476 188Q515 255 468 265Z" stroke="#77909d" stroke-width="3" fill="#10202a" stroke-dasharray="none"/>
+  <path d="M390 143C342 143 303 268 390 268C477 268 438 143 390 143Z" stroke="#f2ede6" stroke-width="2" fill="#f2ede6" stroke-dasharray="none"/>
+  <circle cx="371" cy="124" r="15" fill="#f2ede6" stroke="none" stroke-width="3"/>
+  <circle cx="375" cy="126" r="7" fill="#10202a" stroke="none" stroke-width="3"/>
+  <g transform="translate(342 255) scale(1) rotate(17)" opacity="1">
+  <rect x="-32" y="-15" width="64" height="30" rx="13" fill="#ffd598" stroke="none" stroke-width="2"/>
+  </g>
+  <circle cx="409" cy="124" r="15" fill="#f2ede6" stroke="none" stroke-width="3"/>
+  <circle cx="405" cy="126" r="7" fill="#10202a" stroke="none" stroke-width="3"/>
+  <g transform="translate(438 255) scale(1) rotate(-17)" opacity="1">
+  <rect x="-32" y="-15" width="64" height="30" rx="13" fill="#ffd598" stroke="none" stroke-width="2"/>
+  </g>
+  <path d="M363 149Q390 126 417 149L390 166Z" stroke="#ffd598" stroke-width="3" fill="#ffd598" stroke-dasharray="none"/>
+  </g>
+</svg>

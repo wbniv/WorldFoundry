@@ -40,9 +40,10 @@
     "width": 860
   },
   "android-player": {
-    "quality": 90,
-    "source": "docs/diagnostics/tide-pixel-panel-final-2026-11-24/touch-frame-001.png",
-    "width": 1120
+    "inputs": [
+      "docs/plans/2026-12-31-world-foundry-2-card-artwork/draw.mjs"
+    ],
+    "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/android-player.svg"
   },
   "aquarium": {
     "quality": 86,
@@ -158,7 +159,8 @@
   },
   "blender-in-a-container": {
     "inputs": [
-      "docs/plans/2026-12-31-world-foundry-2-card-artwork/draw.mjs"
+      "docs/plans/2026-12-31-world-foundry-2-card-artwork/draw.mjs",
+      "docs/plans/2026-12-31-world-foundry-2-card-artwork/blender.svg"
     ],
     "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/blender-in-a-container.svg"
   },
@@ -180,9 +182,10 @@
     "width": 860
   },
   "browser_player": {
-    "source": "docs/release-2/captures/browser-player.png",
-    "width": 910,
-    "quality": 95
+    "inputs": [
+      "docs/plans/2026-12-31-world-foundry-2-card-artwork/draw.mjs"
+    ],
+    "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/browser_player.svg"
   },
   "bruegel_winter": {
     "source": "android/screensaver/src/clocks/assets/previews/bruegel_winter.webp"
@@ -285,7 +288,8 @@
   },
   "debian-packages": {
     "inputs": [
-      "docs/plans/2026-12-31-world-foundry-2-card-artwork/draw.mjs"
+      "docs/plans/2026-12-31-world-foundry-2-card-artwork/draw.mjs",
+      "docs/plans/2026-12-31-world-foundry-2-card-artwork/debian-logo.png"
     ],
     "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/debian-packages.svg"
   },
@@ -415,9 +419,10 @@
     "source": "android/screensaver/src/clocks/assets/previews/gnome_cuckoo_village.webp"
   },
   "google-tv-screensavers": {
-    "quality": 86,
-    "source": "docs/diagnostics/tide-scenery-fidelity-2026-12-15/day-1080p.png",
-    "width": 860
+    "inputs": [
+      "docs/plans/2026-12-31-world-foundry-2-card-artwork/draw.mjs"
+    ],
+    "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/google-tv-screensavers.svg"
   },
   "hold-to-repeat": {
     "enabled": false,
@@ -469,9 +474,10 @@
     "enabled": false
   },
   "ios": {
-    "source": "docs/diagnostics/aquarium-discus-2026-11-22/ios-aquarium-ipad.png",
-    "width": 1280,
-    "quality": 92
+    "inputs": [
+      "docs/plans/2026-12-31-world-foundry-2-card-artwork/draw.mjs"
+    ],
+    "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/ios.svg"
   },
   "japanese_maple": {
     "quality": 86,
@@ -545,9 +551,10 @@
     "width": 860
   },
   "linux": {
-    "source": "docs/porting-status/aquarium-linux-gl.png",
-    "width": 1280,
-    "quality": 92
+    "inputs": [
+      "docs/plans/2026-12-31-world-foundry-2-card-artwork/draw.mjs"
+    ],
+    "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/linux.svg"
   },
   "live-level-settings": {
     "quality": 90,
@@ -596,9 +603,10 @@
     "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/lua-debugger.svg"
   },
   "macos": {
-    "source": "docs/diagnostics/aquarium-discus-2026-11-22/macos-discus-0.png",
-    "width": 1280,
-    "quality": 92
+    "inputs": [
+      "docs/plans/2026-12-31-world-foundry-2-card-artwork/draw.mjs"
+    ],
+    "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/macos.svg"
   },
   "mailbox-writes": {
     "inputs": [

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" width="780" height="400" role="img">
+  <title>A Mac desktop with the macOS Dock.</title>
+  <defs>
+    <linearGradient id="sky" x2=".85" y2="1"><stop stop-color="#3a3153"/><stop offset="1" stop-color="#191929"/></linearGradient>
+    <pattern id="graph" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#c7afff" opacity=".14"/></pattern>
+  </defs>
+  <rect width="780" height="400" fill="url(#sky)"/>
+  <rect width="780" height="400" fill="url(#graph)"/>
+  <g stroke-linejoin="round" stroke-linecap="round" font-family="Space Grotesk,DejaVu Sans,sans-serif" font-weight="bold">
+  <rect x="167" y="32" width="446" height="275" rx="16" fill="#f2ede6" stroke="none" stroke-width="2"/>
+  <rect x="177" y="42" width="426" height="218" rx="9" fill="#10202a" stroke="none" stroke-width="2"/>
+  <path d="M340 306H440L455 349H325Z" stroke="#f2ede6" stroke-width="2" fill="#f2ede6" stroke-dasharray="none"/>
+  <path d="M299 349L481 349" stroke="#f2ede6" stroke-width="9" fill="none" stroke-dasharray="none"/>
+  <text x="390" y="161" font-size="62" text-anchor="middle" fill="#f2ede6">macOS</text>
+  <rect x="244" y="200" width="292" height="48" rx="14" fill="none" stroke="#77909d" stroke-width="2"/>
+  <rect x="257" y="209" width="30" height="30" rx="8" fill="#8edcff" stroke="none" stroke-width="2"/>
+  <rect x="296" y="209" width="30" height="30" rx="8" fill="#83edc4" stroke="none" stroke-width="2"/>
+  <rect x="335" y="209" width="30" height="30" rx="8" fill="#c7afff" stroke="none" stroke-width="2"/>
+  <rect x="374" y="209" width="30" height="30" rx="8" fill="#ffd598" stroke="none" stroke-width="2"/>
+  <rect x="413" y="209" width="30" height="30" rx="8" fill="#ff765c" stroke="none" stroke-width="2"/>
+  <rect x="452" y="209" width="30" height="30" rx="8" fill="#8edcff" stroke="none" stroke-width="2"/>
+  <rect x="491" y="209" width="30" height="30" rx="8" fill="#83edc4" stroke="none" stroke-width="2"/>
+  </g>
+</svg>

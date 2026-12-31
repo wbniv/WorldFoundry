@@ -14,7 +14,7 @@ Lead with **Real-time collaboration** in the introduction and first card. Show t
 
 Use one **Level picker** for choosing levels within a bundle on TV. Keep the separate menu and editor picker disabled. Retain hidden entries and artwork using `"enabled": false` in [sources.json](../release-2/sources.json). Keep Packed audio, Local CI and Blender test matrix off the release page.
 
-Give Linux, macOS, iOS, Android, Chromecast with Google TV and the browser player a card each. Label iOS as tested in the Simulator. Cover individual apps in Android, including launcher icons and TV banners. Use the 4K Ultra HD badge for display support and distinguish output resolution from scene resolution.
+Give Linux, macOS, iOS, Android, Chromecast with Google TV and the browser player a card each. Illustrate each platform with an icon. Name and show both iPhone and iPad on the iOS card and label it as Simulator-tested. Cover individual apps in Android, including launcher icons and TV banners. Use the 4K Ultra HD badge for display support and distinguish output resolution from scene resolution.
 
 Show how Video capture turns frames into an MPEG-4 recording. Keep a recorded frame as the alternate view. Show Incremental builds with one changed level and two reused levels feeding a complete `cd.iff`.
 

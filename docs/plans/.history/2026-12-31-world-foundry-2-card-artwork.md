@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/cb2a2f5f9) | Name the menu typeface, hide short presses and compare TV resolution illustrations |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/dc1d08038) | Identify the runtime object picker in the gallery and artwork plan |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/203ad790f) | Lead with collaborative editing, cover all six platforms and consolidate level selection |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/5955ac822) | Use a 4K badge, label the TV Level picker and hide Packed audio |
@@ -16,6 +17,10 @@
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/1e3e9f92e) | Plan dedicated artwork for every World Foundry 2.0 card |
 
 <!--history-meta v1
+cb2a2f5f9	author	Will Norris
+cb2a2f5f9	added	11
+cb2a2f5f9	deleted	3
+cb2a2f5f9	files	1
 dc1d08038	author	Will Norris
 dc1d08038	added	1
 dc1d08038	deleted	1

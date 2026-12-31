@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" width="780" height="400" role="img">
-  <title>Android tools inside a build container produce an APK.</title>
+  <title>The Android robot inside an open container with an APK output.</title>
   <defs>
     <linearGradient id="sky" x2=".85" y2="1"><stop stop-color="#4c3021"/><stop offset="1" stop-color="#211b20"/></linearGradient>
     <pattern id="graph" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#ffd598" opacity=".14"/></pattern>
@@ -7,34 +7,37 @@
   <rect width="780" height="400" fill="url(#sky)"/>
   <rect width="780" height="400" fill="url(#graph)"/>
   <g stroke-linejoin="round" stroke-linecap="round" font-family="Space Grotesk,DejaVu Sans,sans-serif" font-weight="bold">
-  <g transform="translate(126 198) scale(0.86) rotate(0)" opacity="1">
-  <path d="M-66 -85H20L66 -39V85H-66ZM20 -85V-39H66" stroke="#8edcff" stroke-width="4" fill="#10202a" stroke-dasharray="none"/>
-  <text x="0" y="29" font-size="30" text-anchor="middle" fill="#8edcff">App</text>
+  <rect x="149" y="77" width="304" height="246" rx="6" fill="#10202a" stroke="#83edc4" stroke-width="6"/>
+  <rect x="165" y="92" width="272" height="216" rx="4" fill="none" stroke="#77909d" stroke-width="3"/>
+  <g transform="translate(149 200) scale(1) rotate(0)" opacity="1">
+  <path d="M0 -123L-95 -157V157L0 123Z" stroke="#83edc4" stroke-width="5" fill="#10202a" stroke-dasharray="none"/>
+  <path d="M-23.75 -119L-23.75 119" stroke="#77909d" stroke-width="8" fill="none" stroke-dasharray="none"/>
+  <path d="M-47.5 -127L-47.5 127" stroke="#77909d" stroke-width="8" fill="none" stroke-dasharray="none"/>
+  <path d="M-71.25 -135L-71.25 135" stroke="#77909d" stroke-width="8" fill="none" stroke-dasharray="none"/>
   </g>
-  <path d="M193 198L240 198" stroke="#ffd598" stroke-width="4" fill="none" stroke-dasharray="none"/>
-  <g transform="translate(240 198) scale(1) rotate(0)" opacity="1">
-  <path d="M0 0L-17 -8L-14 0L-17 8Z" stroke="#ffd598" stroke-width="2" fill="#ffd598" stroke-dasharray="none"/>
+  <g transform="translate(453 200) scale(1) rotate(0)" opacity="1">
+  <path d="M0 -123L95 -157V157L0 123Z" stroke="#83edc4" stroke-width="5" fill="#10202a" stroke-dasharray="none"/>
+  <path d="M23.75 -119L23.75 119" stroke="#77909d" stroke-width="8" fill="none" stroke-dasharray="none"/>
+  <path d="M47.5 -127L47.5 127" stroke="#77909d" stroke-width="8" fill="none" stroke-dasharray="none"/>
+  <path d="M71.25 -135L71.25 135" stroke="#77909d" stroke-width="8" fill="none" stroke-dasharray="none"/>
   </g>
-  <g transform="translate(390 198) scale(1) rotate(0)" opacity="1">
-  <rect x="-142" y="-98" width="284" height="196" rx="8" fill="#10202a" stroke="#ffd598" stroke-width="4"/>
-  <path d="M-126 -83L-126 83" stroke="#77909d" stroke-width="2" fill="none" stroke-dasharray="none"/>
-  <path d="M-98 -83L-98 83" stroke="#77909d" stroke-width="2" fill="none" stroke-dasharray="none"/>
-  <path d="M-70 -83L-70 83" stroke="#77909d" stroke-width="2" fill="none" stroke-dasharray="none"/>
-  <path d="M-42 -83L-42 83" stroke="#77909d" stroke-width="2" fill="none" stroke-dasharray="none"/>
-  <path d="M-14 -83L-14 83" stroke="#77909d" stroke-width="2" fill="none" stroke-dasharray="none"/>
-  <path d="M14 -83L14 83" stroke="#77909d" stroke-width="2" fill="none" stroke-dasharray="none"/>
-  <path d="M42 -83L42 83" stroke="#77909d" stroke-width="2" fill="none" stroke-dasharray="none"/>
-  <path d="M70 -83L70 83" stroke="#77909d" stroke-width="2" fill="none" stroke-dasharray="none"/>
-  <path d="M98 -83L98 83" stroke="#77909d" stroke-width="2" fill="none" stroke-dasharray="none"/>
-  <path d="M126 -83L126 83" stroke="#77909d" stroke-width="2" fill="none" stroke-dasharray="none"/>
-  <rect x="-122" y="-24" width="244" height="48" rx="9" fill="#10202a" stroke="#ffd598" stroke-width="2"/>
-  <text x="0" y="8" font-size="27" text-anchor="middle" fill="#ffd598">Android tools</text>
+  <g transform="translate(301 170) scale(0.68) rotate(0)" opacity="1">
+  <path d="M-53 -38L-82 -89" stroke="#83edc4" stroke-width="9" fill="none" stroke-dasharray="none"/>
+  <rect x="-136" y="20" width="32" height="104" rx="16" fill="#83edc4" stroke="none" stroke-width="2"/>
+  <rect x="-65" y="120" width="34" height="66" rx="16" fill="#83edc4" stroke="none" stroke-width="2"/>
+  <path d="M53 -38L82 -89" stroke="#83edc4" stroke-width="9" fill="none" stroke-dasharray="none"/>
+  <rect x="104" y="20" width="32" height="104" rx="16" fill="#83edc4" stroke="none" stroke-width="2"/>
+  <rect x="31" y="120" width="34" height="66" rx="16" fill="#83edc4" stroke="none" stroke-width="2"/>
+  <path d="M-93 4A93 75 0 0 1 93 4Z" stroke="#83edc4" stroke-width="2" fill="#83edc4" stroke-dasharray="none"/>
+  <path d="M-93 20H93V120Q93 140 73 140H-73Q-93 140-93 120Z" stroke="#83edc4" stroke-width="2" fill="#83edc4" stroke-dasharray="none"/>
+  <circle cx="-43" cy="-27" r="7" fill="#10202a" stroke="none" stroke-width="3"/>
+  <circle cx="43" cy="-27" r="7" fill="#10202a" stroke="none" stroke-width="3"/>
   </g>
-  <path d="M540 198L595 198" stroke="#ffd598" stroke-width="4" fill="none" stroke-dasharray="none"/>
-  <g transform="translate(595 198) scale(1) rotate(0)" opacity="1">
-  <path d="M0 0L-17 -8L-14 0L-17 8Z" stroke="#ffd598" stroke-width="2" fill="#ffd598" stroke-dasharray="none"/>
+  <path d="M576 200L631 200" stroke="#83edc4" stroke-width="6" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(631 200) scale(1) rotate(0)" opacity="1">
+  <path d="M0 0L-17 -8L-14 0L-17 8Z" stroke="#83edc4" stroke-width="2" fill="#83edc4" stroke-dasharray="none"/>
   </g>
-  <g transform="translate(664 198) scale(0.86) rotate(0)" opacity="1">
+  <g transform="translate(690 200) scale(0.72) rotate(0)" opacity="1">
   <path d="M-66 -85H20L66 -39V85H-66ZM20 -85V-39H66" stroke="#83edc4" stroke-width="4" fill="#10202a" stroke-dasharray="none"/>
   <text x="0" y="29" font-size="30" text-anchor="middle" fill="#83edc4">APK</text>
   </g>

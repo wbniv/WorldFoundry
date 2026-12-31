@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" width="780" height="400" role="img">
+  <title>A television shows a clock over moonlit mountains and a lake.</title>
+  <defs>
+    <linearGradient id="sky" x2=".85" y2="1"><stop stop-color="#3a3153"/><stop offset="1" stop-color="#191929"/></linearGradient>
+    <pattern id="graph" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#c7afff" opacity=".14"/></pattern>
+  </defs>
+  <rect width="780" height="400" fill="url(#sky)"/>
+  <rect width="780" height="400" fill="url(#graph)"/>
+  <g stroke-linejoin="round" stroke-linecap="round" font-family="Space Grotesk,DejaVu Sans,sans-serif" font-weight="bold">
+  <rect x="130" y="41" width="520" height="292" rx="12" fill="#10202a" stroke="#f2ede6" stroke-width="4"/>
+  <path d="M390 333L390 355" stroke="#f2ede6" stroke-width="6" fill="none" stroke-dasharray="none"/>
+  <path d="M270.4 356L509.6 356" stroke="#f2ede6" stroke-width="5" fill="none" stroke-dasharray="none"/>
+  <rect x="144" y="55" width="492" height="264" rx="4" fill="#173f50" stroke="none" stroke-width="2"/>
+  <circle cx="537" cy="127" r="46" fill="#ffd598" stroke="none" stroke-width="3"/>
+  <circle cx="555" cy="109" r="41" fill="#173f50" stroke="none" stroke-width="3"/>
+  <path d="M184 115h12m-6 -6v12" stroke="#8edcff" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <path d="M306 91h12m-6 -6v12" stroke="#8edcff" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <path d="M412 157h12m-6 -6v12" stroke="#8edcff" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <path d="M460 92h12m-6 -6v12" stroke="#8edcff" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <path d="M582 165h12m-6 -6v12" stroke="#8edcff" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <path d="M231 167h12m-6 -6v12" stroke="#8edcff" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <path d="M381 107h12m-6 -6v12" stroke="#8edcff" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <path d="M145 242L240 188L299 211L403 148L523 235L591 189L635 214V289H145Z" stroke="none" stroke-width="0" fill="#22625e" stroke-dasharray="none"/>
+  <path d="M145 225L202 192L353 267L510 200L579 236L635 227V297H145Z" stroke="none" stroke-width="0" fill="#10202a" stroke-dasharray="none"/>
+  <rect x="144" y="267" width="492" height="52" rx="1" fill="#1c526d" stroke="none" stroke-width="2"/>
+  <path d="M478 275L570 275" stroke="#ffd598" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <path d="M487 286L560 286" stroke="#ffd598" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <path d="M496 297L550 297" stroke="#ffd598" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <path d="M505 308L540 308" stroke="#ffd598" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <circle cx="304" cy="191" r="82" fill="#10202a" stroke="#f2ede6" stroke-width="5"/>
+  <g transform="translate(304 191) scale(1) rotate(0)" opacity="1">
+  <path d="M0 -70L0 -62" stroke="#ffd598" stroke-width="4" fill="none" stroke-dasharray="none"/>
+  </g>
+  <g transform="translate(304 191) scale(1) rotate(30)" opacity="1">
+  <path d="M0 -70L0 -62" stroke="#ffd598" stroke-width="4" fill="none" stroke-dasharray="none"/>
+  </g>
+  <g transform="translate(304 191) scale(1) rotate(60)" opacity="1">
+  <path d="M0 -70L0 -62" stroke="#ffd598" stroke-width="4" fill="none" stroke-dasharray="none"/>
+  </g>
+  <g transform="translate(304 191) scale(1) rotate(90)" opacity="1">
+  <path d="M0 -70L0 -62" stroke="#ffd598" stroke-width="4" fill="none" stroke-dasharray="none"/>
+  </g>
+  <g transform="translate(304 191) scale(1) rotate(120)" opacity="1">
+  <path d="M0 -70L0 -62" stroke="#ffd598" stroke-width="4" fill="none" stroke-dasharray="none"/>
+  </g>
+  <g transform="translate(304 191) scale(1) rotate(150)" opacity="1">
+  <path d="M0 -70L0 -62" stroke="#ffd598" stroke-width="4" fill="none" stroke-dasharray="none"/>
+  </g>
+  <g transform="translate(304 191) scale(1) rotate(180)" opacity="1">
+  <path d="M0 -70L0 -62" stroke="#ffd598" stroke-width="4" fill="none" stroke-dasharray="none"/>
+  </g>
+  <g transform="translate(304 191) scale(1) rotate(210)" opacity="1">
+  <path d="M0 -70L0 -62" stroke="#ffd598" stroke-width="4" fill="none" stroke-dasharray="none"/>
+  </g>
+  <g transform="translate(304 191) scale(1) rotate(240)" opacity="1">
+  <path d="M0 -70L0 -62" stroke="#ffd598" stroke-width="4" fill="none" stroke-dasharray="none"/>
+  </g>
+  <g transform="translate(304 191) scale(1) rotate(270)" opacity="1">
+  <path d="M0 -70L0 -62" stroke="#ffd598" stroke-width="4" fill="none" stroke-dasharray="none"/>
+  </g>
+  <g transform="translate(304 191) scale(1) rotate(300)" opacity="1">
+  <path d="M0 -70L0 -62" stroke="#ffd598" stroke-width="4" fill="none" stroke-dasharray="none"/>
+  </g>
+  <g transform="translate(304 191) scale(1) rotate(330)" opacity="1">
+  <path d="M0 -70L0 -62" stroke="#ffd598" stroke-width="4" fill="none" stroke-dasharray="none"/>
+  </g>
+  <path d="M266 167L304 191L349 152" stroke="#f2ede6" stroke-width="9" fill="none" stroke-dasharray="none"/>
+  <circle cx="304" cy="191" r="8" fill="#ffd598" stroke="none" stroke-width="3"/>
+  </g>
+</svg>

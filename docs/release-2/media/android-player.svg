@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" width="780" height="400" role="img">
+  <title>The Android robot in a landscape phone.</title>
+  <defs>
+    <linearGradient id="sky" x2=".85" y2="1"><stop stop-color="#3a3153"/><stop offset="1" stop-color="#191929"/></linearGradient>
+    <pattern id="graph" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#c7afff" opacity=".14"/></pattern>
+  </defs>
+  <rect width="780" height="400" fill="url(#sky)"/>
+  <rect width="780" height="400" fill="url(#graph)"/>
+  <g stroke-linejoin="round" stroke-linecap="round" font-family="Space Grotesk,DejaVu Sans,sans-serif" font-weight="bold">
+  <rect x="122" y="45" width="536" height="310" rx="44" fill="#10202a" stroke="#83edc4" stroke-width="6"/>
+  <rect x="175" y="61" width="435" height="278" rx="20" fill="none" stroke="#77909d" stroke-width="3"/>
+  <path d="M148 170L148 230" stroke="#77909d" stroke-width="7" fill="none" stroke-dasharray="none"/>
+  <circle cx="634" cy="200" r="11" fill="none" stroke="#77909d" stroke-width="4"/>
+  <g transform="translate(391 160) scale(0.87) rotate(0)" opacity="1">
+  <path d="M-53 -38L-82 -89" stroke="#83edc4" stroke-width="9" fill="none" stroke-dasharray="none"/>
+  <rect x="-136" y="20" width="32" height="104" rx="16" fill="#83edc4" stroke="none" stroke-width="2"/>
+  <rect x="-65" y="120" width="34" height="66" rx="16" fill="#83edc4" stroke="none" stroke-width="2"/>
+  <path d="M53 -38L82 -89" stroke="#83edc4" stroke-width="9" fill="none" stroke-dasharray="none"/>
+  <rect x="104" y="20" width="32" height="104" rx="16" fill="#83edc4" stroke="none" stroke-width="2"/>
+  <rect x="31" y="120" width="34" height="66" rx="16" fill="#83edc4" stroke="none" stroke-width="2"/>
+  <path d="M-93 4A93 75 0 0 1 93 4Z" stroke="#83edc4" stroke-width="2" fill="#83edc4" stroke-dasharray="none"/>
+  <path d="M-93 20H93V120Q93 140 73 140H-73Q-93 140-93 120Z" stroke="#83edc4" stroke-width="2" fill="#83edc4" stroke-dasharray="none"/>
+  <circle cx="-43" cy="-27" r="7" fill="#10202a" stroke="none" stroke-width="3"/>
+  <circle cx="43" cy="-27" r="7" fill="#10202a" stroke="none" stroke-width="3"/>
+  </g>
+  </g>
+</svg>

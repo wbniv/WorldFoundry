@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" width="780" height="400" role="img">
-  <title>OK on the remote maps to button A to open a scene.</title>
+  <title>Chromecast with Google TV and a directional remote.</title>
   <defs>
     <linearGradient id="sky" x2=".85" y2="1"><stop stop-color="#3a3153"/><stop offset="1" stop-color="#191929"/></linearGradient>
     <pattern id="graph" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#c7afff" opacity=".14"/></pattern>
@@ -7,34 +7,27 @@
   <rect width="780" height="400" fill="url(#sky)"/>
   <rect width="780" height="400" fill="url(#graph)"/>
   <g stroke-linejoin="round" stroke-linecap="round" font-family="Space Grotesk,DejaVu Sans,sans-serif" font-weight="bold">
-  <rect x="92" y="29" width="119" height="342" rx="60" fill="#10202a" stroke="#f2ede6" stroke-width="4"/>
-  <circle cx="152" cy="115" r="49" fill="#77909d" stroke="none" stroke-width="3"/>
-  <circle cx="152" cy="115" r="33" fill="#10202a" stroke="#ffd598" stroke-width="3"/>
-  <text x="152" y="123" font-size="22" text-anchor="middle" fill="#ffd598">OK</text>
-  <circle cx="132" cy="205" r="12" fill="#8edcff" stroke="none" stroke-width="3"/>
-  <circle cx="172" cy="205" r="12" fill="#8edcff" stroke="none" stroke-width="3"/>
-  <circle cx="132" cy="250" r="12" fill="#8edcff" stroke="none" stroke-width="3"/>
-  <circle cx="172" cy="250" r="12" fill="#8edcff" stroke="none" stroke-width="3"/>
-  <circle cx="132" cy="295" r="12" fill="#8edcff" stroke="none" stroke-width="3"/>
-  <circle cx="172" cy="295" r="12" fill="#8edcff" stroke="none" stroke-width="3"/>
-  <path d="M190 115L310 115" stroke="#ffd598" stroke-width="4" fill="none" stroke-dasharray="none"/>
-  <g transform="translate(310 115) scale(1) rotate(0)" opacity="1">
-  <path d="M0 0L-17 -8L-14 0L-17 8Z" stroke="#ffd598" stroke-width="2" fill="#ffd598" stroke-dasharray="none"/>
+  <rect x="137" y="52" width="440" height="250" rx="12" fill="#10202a" stroke="#f2ede6" stroke-width="4"/>
+  <path d="M357 302L357 324" stroke="#f2ede6" stroke-width="6" fill="none" stroke-dasharray="none"/>
+  <path d="M255.8 325L458.2 325" stroke="#f2ede6" stroke-width="5" fill="none" stroke-dasharray="none"/>
+  <text x="357" y="189" font-size="48" text-anchor="middle" fill="#f2ede6">Google TV</text>
+  <circle cx="309" cy="231" r="9" fill="#8edcff" stroke="none" stroke-width="3"/>
+  <circle cx="341" cy="231" r="9" fill="#ff765c" stroke="none" stroke-width="3"/>
+  <circle cx="373" cy="231" r="9" fill="#ffd598" stroke="none" stroke-width="3"/>
+  <circle cx="405" cy="231" r="9" fill="#83edc4" stroke="none" stroke-width="3"/>
+  <g transform="translate(594 222) scale(1) rotate(14)" opacity="1">
+  <rect x="-49" y="-148" width="98" height="296" rx="49" fill="#10202a" stroke="#f2ede6" stroke-width="5"/>
+  <circle cx="0" cy="-90" r="38" fill="#f2ede6" stroke="none" stroke-width="3"/>
+  <circle cx="0" cy="-90" r="23" fill="#10202a" stroke="none" stroke-width="3"/>
+  <text x="0" y="-82" font-size="19" text-anchor="middle" fill="#ffd598">OK</text>
+  <circle cx="-18" cy="-20" r="10" fill="#f2ede6" stroke="none" stroke-width="3"/>
+  <circle cx="18" cy="-20" r="10" fill="#8edcff" stroke="none" stroke-width="3"/>
+  <circle cx="-18" cy="16" r="10" fill="#f2ede6" stroke="none" stroke-width="3"/>
+  <circle cx="18" cy="16" r="10" fill="#f2ede6" stroke="none" stroke-width="3"/>
+  <circle cx="-18" cy="52" r="10" fill="#f2ede6" stroke="none" stroke-width="3"/>
+  <circle cx="18" cy="52" r="10" fill="#f2ede6" stroke="none" stroke-width="3"/>
+  <circle cx="-18" cy="88" r="10" fill="#f2ede6" stroke="none" stroke-width="3"/>
+  <circle cx="18" cy="88" r="10" fill="#f2ede6" stroke="none" stroke-width="3"/>
   </g>
-  <circle cx="357" cy="115" r="39" fill="#ffd598" stroke="none" stroke-width="3"/>
-  <text x="357" y="126" font-size="33" text-anchor="middle" fill="#10202a">A</text>
-  <path d="M413 115L483 115" stroke="#ffd598" stroke-width="4" fill="none" stroke-dasharray="none"/>
-  <g transform="translate(483 115) scale(1) rotate(0)" opacity="1">
-  <path d="M0 0L-17 -8L-14 0L-17 8Z" stroke="#ffd598" stroke-width="2" fill="#ffd598" stroke-dasharray="none"/>
-  </g>
-  <rect x="492" y="90.5" width="220" height="185" rx="12" fill="#10202a" stroke="#8edcff" stroke-width="4"/>
-  <path d="M602 275.5L602 297.5" stroke="#8edcff" stroke-width="6" fill="none" stroke-dasharray="none"/>
-  <path d="M551.4 298.5L652.6 298.5" stroke="#8edcff" stroke-width="5" fill="none" stroke-dasharray="none"/>
-  <g transform="translate(602 217) scale(1) rotate(0)" opacity="1">
-  <circle cx="52" cy="-49" r="22" fill="#ffd598" stroke="none" stroke-width="3"/>
-  <path d="M-95 16L-21 -66L18 -20L41 -38L95 16Z" stroke="#83edc4" stroke-width="3" fill="#83edc4" stroke-dasharray="none"/>
-  <path d="M-52 -31L-21 -66L6 -34L-20 -43Z" stroke="#f2ede6" stroke-width="2" fill="#f2ede6" stroke-dasharray="none"/>
-  </g>
-  <text x="602" y="337" font-size="25" text-anchor="middle" fill="#8edcff">Open scene</text>
   </g>
 </svg>

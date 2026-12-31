@@ -7,21 +7,9 @@
   <rect width="780" height="400" fill="url(#sky)"/>
   <rect width="780" height="400" fill="url(#graph)"/>
   <g stroke-linejoin="round" stroke-linecap="round" font-family="Space Grotesk,DejaVu Sans,sans-serif" font-weight="bold">
-  <g transform="translate(179 170) scale(1.16) rotate(0)" opacity="1">
-  <g transform="translate(0 0) scale(1) rotate(0)" opacity="0.52">
-  <path d="M0 -70L81 -34L0 3L-81 -34Z" stroke="none" stroke-width="0" fill="#ffd598" stroke-dasharray="none"/>
-  </g>
-  <path d="M0 -70L81 -34L0 3L-81 -34Z" stroke="#ffd598" stroke-width="3" fill="none" stroke-dasharray="none"/>
-  <g transform="translate(0 0) scale(1) rotate(0)" opacity="0.24">
-  <path d="M-81 -34L0 3V87L-81 50Z" stroke="none" stroke-width="0" fill="#ffd598" stroke-dasharray="none"/>
-  </g>
-  <path d="M-81 -34L0 3V87L-81 50Z" stroke="#ffd598" stroke-width="3" fill="none" stroke-dasharray="none"/>
-  <g transform="translate(0 0) scale(1) rotate(0)" opacity="0.08">
-  <path d="M81 -34L0 3V87L81 50Z" stroke="none" stroke-width="0" fill="#ffd598" stroke-dasharray="none"/>
-  </g>
-  <path d="M81 -34L0 3V87L81 50Z" stroke="#ffd598" stroke-width="3" fill="none" stroke-dasharray="none"/>
-  </g>
-  <text x="179" y="323" font-size="28" text-anchor="middle" fill="#ffd598">APT</text>
+  <rect x="85" y="88" width="188" height="188" rx="25" fill="#f2ede6" stroke="none" stroke-width="2"/>
+  <image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAEfUlEQVR42u1ZA7QsRxC9sY1/YjuZrt7n2LZt27Ztm9s1E9u2bdu2k3u297zJ6gyeJuffx1Wrqm7dqsZw/N9QRilQmC0cZNcygoWvRMf0FyOYFACuQudEGIo4EBhRISso5C6F/F3z845CXlPIdwr5SiGvO8jhl8FOg6EAhVlWYZ/jYlP+/O4goUJOV9hTzkLbKBhI0C0UxnExffTzYAjZ4G9ghIE49W0V8muzxYSQTxX2Sge5xMEe4mD2CCF7VU5bblXI9y0+e1uEtvHQX+BCWkz+vkJ2uwALjo4WiNAzRgi7ioPc32Ssxy7DXBOgr8HFNZnw+UpgykxIAboLGUshvzQY83F/EH2DEGYhhfzVYKIT8vqtgyyokB8ajH0i+gJkCNLffwc3HyvMzhHMFH2UP5ZUyB81G/irDFkMWeEXhxBm3fjADvLQJWibrB/i64AGVngqs4UdjL0JM45GH48NeA2fQz8gwhyjKuTF2FzfKORzhTV5/POeXpaxdyYPrMyxtnpsvl3IVhHaps5sgdhpvJmFnyPY2RWyIwOSLhLCLEHp0fz9q42kkE/8nN872HaFmTmDOUszKuScWNDujBS4GjJ+CLmc+sfBnOFg11PIaiHslgpzRASRFnR9QcwKW16KYEqkxbXoGhajtj/KaJsVCcFERX3kIGdzI40X2TZDs9eoZHsJwy5/LWYZJ4v7rNR7+laRAlw4E1v2uAvmi7nu0Vmz7kXVQSKU2pAQDDqFfZK+nCPjd8Qo+/Csgu1iP8gPaXhYYe5QmI2QAwzcmAXeZtBnOYWz/ACvIyEYJ1SpEeYYO427tHIhuiOIrBugYkyRSZdWyFtpq7kG46xYtb6DXSTXBkiFKdxnZYV87WAnz1lvLO43cPdVrKezgKbzGzg1paokd8+fUDpMSMptsIGTPYUekolCCSaxtJKWmVohfzrY/RJm6R7UgLyvkG8V8lMZcw67Hm1jZmWC89JagIgg1yvkXUrwRslLUeq+GMFYLeLoNhY4IczBZL+7seDIWUXVSd4CNyEhOFlU0fW/NeJvnqYiKLVwwbV9rX0RfMWWR4XuXW1/lNE2cUKrrUq/dpBt6EoKuz4SgEmPbucrvgepw5AXXExvJraTJNVAIeaaP4Lp9Hrmdwq3Vi7jmetxP9f1yX0+gRqNaaE10/A6qzXfXtyQkjiEfERNE8IuSlniafJohdzr5/iSrZo+7wkp7HtZApkg/YWQw9gfUphzFfJSTc37A4slB7t94joju5wwP9Ov6SLpLRnMQm1EdcvOBlkogogXe/0LJqSaAvusvO3IyzDX9D459Tt840lejQmre3yQFQchZLOYBT4hTaJA8K0O83JsE5ujaOBNS2wDT/gALBYUclm13efVZrFABqnmBRYtnruLBfJ37HLiQd+lKxb8Zd6fFVo1O6GI8F22X5mhWfgwQxeVmb7xYu8WhzmnKqA7BXNWcwQLIC+biwV/YXekv+d6W2GOLZzc8KpzOnahFfKjwt7nO8rFw6XoGpdXUqwBQsjxFS0VlJp064bjH0xf9BdY2cL/AAAAAElFTkSuQmCC" x="103" y="106" width="152" height="152"/>
+  <text x="179" y="326" font-size="34" text-anchor="middle" fill="#f2ede6">Debian</text>
   <path d="M285 179H359V112H437M359 179V277H437" stroke="#8edcff" stroke-width="4" fill="none" stroke-dasharray="none"/>
   <g transform="translate(437 112) scale(1) rotate(0)" opacity="1">
   <path d="M0 0L-17 -8L-14 0L-17 8Z" stroke="#8edcff" stroke-width="2" fill="#8edcff" stroke-dasharray="none"/>

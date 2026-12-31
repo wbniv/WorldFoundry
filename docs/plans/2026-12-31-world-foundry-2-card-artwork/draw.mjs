@@ -275,13 +275,71 @@ card('automatic-tv-resolution','Initial grid of 800 by 450 pixels inside a telev
   rect(209,129,362,94,dark,gold);text(390,190,'800 × 450',gold,46);
   text(390,275,'Auto start',ink,24);
 });
-card('chromecast-with-google-tv','OK on the remote maps to button A to open a scene.',()=>{
-  rect(92,29,119,342,dark,ink,60,4);
-  circle(152,115,49,dim);circle(152,115,33,dark,gold);text(152,123,'OK',gold,22);
-  for(let i=0;i<3;i++)for(const x of [132,172])circle(x,205+i*45,12,ice);
-  arrow(190,115,310,115,gold);circle(357,115,39,gold);text(357,126,'A',dark,33);
-  arrow(413,115,483,115,gold);screen(602,183,220,185,ice);mountain(602,217,1,mint);
-  text(602,337,'Open scene',ice,25);
+function android(x,y,s){
+  layer(x,y,()=>{
+    for(const side of [-1,1]){
+      line(side*53,-38,side*82,-89,mint,9);
+      rect(side*120-16,20,32,104,mint,none,16);
+      rect(side*48-17,120,34,66,mint,none,16);
+    }
+    path('M-93 4A93 75 0 0 1 93 4Z',mint,2,mint);
+    path('M-93 20H93V120Q93 140 73 140H-73Q-93 140-93 120Z',mint,2,mint);
+    for(const side of [-1,1])circle(side*43,-27,7,dark);
+  },s);
+}
+card('android-player','The Android robot in a landscape phone.',()=>{
+  rect(122,45,536,310,dark,mint,44,6);
+  rect(175,61,435,278,none,dim,20,3);
+  line(148,170,148,230,dim,7);circle(634,200,11,none,dim,4);
+  android(391,160,.87);
+});
+card('linux','A penguin on a Linux desktop monitor.',()=>{
+  screen(390,176,460,270,ice);
+  path('M312 265Q265 255 304 188Q324 162 325 129C329 36 451 36 455 129Q456 162 476 188Q515 255 468 265Z',dim,3,dark);
+  path('M390 143C342 143 303 268 390 268C477 268 438 143 390 143Z',ink,2,ink);
+  for(const side of [-1,1]){
+    circle(390+side*19,124,15,ink);circle(390+side*15,126,7,dark);
+    layer(390+side*48,255,()=>rect(-32,-15,64,30,gold,none,13),1,side*-17);
+  }
+  path('M363 149Q390 126 417 149L390 166Z',gold,3,gold);
+});
+card('macos','A Mac desktop with the macOS Dock.',()=>{
+  rect(167,32,446,275,ink,none,16);
+  rect(177,42,426,218,dark,none,9);
+  path('M340 306H440L455 349H325Z',ink,2,ink);
+  line(299,349,481,349,ink,9);
+  text(390,161,'macOS',ink,62);
+  rect(244,200,292,48,none,dim,14);
+  for(const [i,c] of [ice,mint,purple,gold,red,ice,mint].entries())rect(257+i*39,209,30,30,c,none,8);
+});
+card('ios','An iPhone in front of an iPad.',()=>{
+  rect(254,30,371,282,dark,ink,26,6);
+  rect(270,47,339,248,none,purple,15,3);
+  text(449,191,'iPad',purple,54);
+  rect(154,119,134,248,dark,ink,25,6);
+  rect(193,132,56,11,ink,none,6);
+  text(221,253,'iPhone',ice,30);
+  line(198,351,244,351,ink,5);
+});
+card('browser_player','Browser player with a joystick, play button and fullscreen control.',()=>{
+  rect(137,46,506,308,dark,ice,23,5);
+  line(138,109,642,109,ice,4);
+  for(const [i,c] of [red,gold,mint].entries())circle(173+i*31,78,9,c);
+  rect(273,67,330,22,none,dim,10);
+  circle(390,223,68,none,mint,6);
+  path('M370 184L432 223 370 262Z',mint,3,mint);
+  circle(210,280,41,none,dim,4);circle(221,271,19,ice);
+  path('M558 268V250H576M591 250H609V268M609 283V301H591M576 301H558V283',ink,5);
+});
+card('chromecast-with-google-tv','Chromecast with Google TV and a directional remote.',()=>{
+  screen(357,177,440,250,ink);
+  text(357,189,'Google TV',ink,48);
+  for(const [i,c] of [ice,red,gold,mint].entries())circle(309+i*32,231,9,c);
+  layer(594,222,()=>{
+    rect(-49,-148,98,296,dark,ink,49,5);
+    circle(0,-90,38,ink);circle(0,-90,23,dark);text(0,-82,'OK',gold,19);
+    for(const i of seq(4))for(const x of [-18,18])circle(x,-20+i*36,10,i===0&&x>0?ice:ink);
+  },1,14);
 });
 card('touch-controls','A thumb drag moves the viewpoint while a second touch steers the camera.',()=>{
   rect(67,45,646,309,dark,ink,38,5);
@@ -293,10 +351,22 @@ card('touch-controls','A thumb drag moves the viewpoint while a second touch ste
   arrow(198,226,198,123,mint,6);arrow(565,233,477,233,gold,6);
   text(198,336,'Move',mint);text(579,336,'Look',gold);
 });
-card('google-tv-screensavers','The same landscape scene composed for wide and tall screens.',()=>{
-  screen(263,189,400,223,mint);mountain(263,232,1.84,ice);
-  screen(609,178,163,289,gold);mountain(609,189,.79,ice);
+card('google-tv-screensavers','A television shows a clock over moonlit mountains and a lake.',()=>{
+  screen(390,187,520,292,ink);
+  rect(144,55,492,264,'#173f50',none,4);
+  circle(537,127,46,gold);circle(555,109,41,'#173f50');
+  for(const [x,y] of [[190,115],[312,91],[418,157],[466,92],[588,165],[237,167],[387,107]]){
+    path(`M${x-6} ${y}h12m-6 -6v12`,ice,3);
+  }
+  path('M145 242L240 188L299 211L403 148L523 235L591 189L635 214V289H145Z',none,0,'#22625e');
+  path('M145 225L202 192L353 267L510 200L579 236L635 227V297H145Z',none,0,dark);
+  rect(144,267,492,52,'#1c526d',none,1);
+  for(let i=0;i<4;i++)line(478+9*i,275+i*11,570-10*i,275+i*11,gold,3);
+  circle(304,191,82,dark,ink,5);
+  for(let i=0;i<12;i++)layer(304,191,()=>line(0,-70,0,-62,gold,4),1,i*30);
+  path('M266 167L304 191L349 152',ink,9);circle(304,191,8,gold);
 });
+
 
 group='engines';
 card('smoke-detail','Light, Balanced and Full smoke detail on the same train at Walden Pond.',()=>{
@@ -416,12 +486,17 @@ function file(x,y,label,c=gold,s=1){
     text(0,29,label,c,30);
   },s);
 }
-function vessel(x,y,label){
-  layer(x,y,()=>{
-    rect(-142,-98,284,196,dark,gold,8,4);
-    for(const i of seq(10))line(i*28-126,-83,i*28-126,83,dim,2);
-    tag(0,0,label,gold,244,27);
+function container(icon,accent,label){
+  rect(149,77,304,246,dark,accent,6,6);
+  rect(165,92,272,216,none,dim,4,3);
+  for(const side of [-1,1])layer(side<0?149:453,200,()=>{
+    const h=side*95;
+    path(`M0 -123L${h} -157V157L0 123Z`,accent,5,dark);
+    for(const i of [1,2,3])line(h*i/4,-111-i*8,h*i/4,111+i*8,dim,8);
   });
+  icon();
+  arrow(576,200,631,200,accent,6);
+  file(690,200,label,accent,.72);
 }
 card('release-checks','A release package is checked for a signature, alignment and required assets.',()=>{
   file(145,201,'APK');
@@ -432,13 +507,12 @@ card('release-checks','A release package is checked for a signature, alignment a
     path(`M666 ${y}l10 11 18 -23`,dark,5);
   }
 });
-card('containerized-android-builds','Android tools inside a build container produce an APK.',()=>{
-  file(126,198,'App',ice,.86);arrow(193,198,240,198);
-  vessel(390,198,'Android tools');arrow(540,198,595,198);file(664,198,'APK',mint,.86);
+card('containerized-android-builds','The Android robot inside an open container with an APK output.',()=>{
+  container(()=>android(301,170,.68),mint,'APK');
 });
-card('blender-in-a-container','A Blender container exports a scene into a level.',()=>{
-  cube(116,189,.84,ice);text(116,323,'Scene',ice,24);arrow(200,192,244,192);
-  vessel(396,192,'Blender');arrow(546,192,589,192);file(660,192,'.lev',mint,.86);
+card('blender-in-a-container','The Blender icon inside an open container with a level output.',()=>{
+  const logo=readFileSync(new URL('blender.svg',import.meta.url),'utf8');
+  container(()=>layer(196,94,()=>write(logo),1.65),gold,'.lev');
 });
 
 card('rust-compilers','Two Rust compilers handle text chunks and level data.',()=>{
@@ -459,7 +533,10 @@ card('video-capture','A sequence of rendered frames enters an MPEG-4 file.',()=>
   arrow(534,199,591,199,gold);file(665,199,'.mp4',gold,.9);
 });
 card('debian-packages','APT delivers the command line tools and Blender add-on.',()=>{
-  cube(179,170,1.16,gold);text(179,323,'APT',gold,28);
+  const swirl=readFileSync(new URL('debian-logo.png',import.meta.url)).toString('base64');
+  rect(85,88,188,188,ink,none,25);
+  write(`<image href="data:image/png;base64,${swirl}" x="103" y="106" width="152" height="152"/>`);
+  text(179,326,'Debian',ink,34);
   path('M285 179H359V112H437M359 179V277H437',ice,4);
   for(const [y,t] of [[112,'CLI tools'],[277,'Blender add-on']]){
     head(437,y,0,ice);tag(585,y,t,mint,235,24);
@@ -701,7 +778,7 @@ card('webassembly','A module reaches the host through imported read and write fu
 
 // Adjacent swatch legend includes every SVG paint used by these drawings.
 const paints = [...new Set([ink,gold,mint,ice,red,purple,dim,dark,...Object.values(palettes).flat(),
-  '#22625e','#1c526d','#225556','#51454e','#2c575b','#132a30','#285349','#c28347','#338576'])];
+  '#22625e','#1c526d','#225556','#51454e','#2c575b','#132a30','#285349','#c28347','#338576','#ffffff','#265787','#e87d0d'])];
 const height=34+Math.ceil(paints.length/5)*72;
 const swatches=paints.map((p,i)=>{
   const x=16+i%5*154,y=22+Math.floor(i/5)*72;

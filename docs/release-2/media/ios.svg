@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" width="780" height="400" role="img">
+  <title>An iPhone in front of an iPad.</title>
+  <defs>
+    <linearGradient id="sky" x2=".85" y2="1"><stop stop-color="#3a3153"/><stop offset="1" stop-color="#191929"/></linearGradient>
+    <pattern id="graph" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#c7afff" opacity=".14"/></pattern>
+  </defs>
+  <rect width="780" height="400" fill="url(#sky)"/>
+  <rect width="780" height="400" fill="url(#graph)"/>
+  <g stroke-linejoin="round" stroke-linecap="round" font-family="Space Grotesk,DejaVu Sans,sans-serif" font-weight="bold">
+  <rect x="254" y="30" width="371" height="282" rx="26" fill="#10202a" stroke="#f2ede6" stroke-width="6"/>
+  <rect x="270" y="47" width="339" height="248" rx="15" fill="none" stroke="#c7afff" stroke-width="3"/>
+  <text x="449" y="191" font-size="54" text-anchor="middle" fill="#c7afff">iPad</text>
+  <rect x="154" y="119" width="134" height="248" rx="25" fill="#10202a" stroke="#f2ede6" stroke-width="6"/>
+  <rect x="193" y="132" width="56" height="11" rx="6" fill="#f2ede6" stroke="none" stroke-width="2"/>
+  <text x="221" y="253" font-size="30" text-anchor="middle" fill="#8edcff">iPhone</text>
+  <path d="M198 351L244 351" stroke="#f2ede6" stroke-width="5" fill="none" stroke-dasharray="none"/>
+  </g>
+</svg>
