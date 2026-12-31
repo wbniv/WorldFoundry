@@ -29,7 +29,7 @@ The 280,520,431-byte APK has SHA-256 `2487b6bc6db2ce6072e68a4acd7ca3aafda9666ce9
 | Job | Evidence |
 |---|---|
 | Cast1 J‑0897e6e3701e | Verified the installed hash. Level 20 started loading at 12:15:48.713. The renderer logged IMPA at 12:15:50.384 and SKYI at 12:15:50.567. The engine presented at 12:15:50.579. |
-| Cast1 J‑28663b5f8828 | The second launch was a one-time screensaver preview of The Midnight Painters. The screenshot shows the church, café and sky. |
+| Cast1 J‑28663b5f8828 | The second launch was a one-time screensaver preview of The Midnight Painters. The [screenshot](cast1-first-preview.png) shows the church, café and sky. |
 | Cast2 J‑052a9b392ba1 | Verified the same hash in a background install. Personal use deferred playback checks. |
 
 On desktop GL, the same 1280 × 720 views at full and zero Surface relief differed at 238,020 pixels in Detail, 112,579 in Cafe and 71,588 in Cypresses. The zero-strength runs linked SKYI alone. Turning only Sky relief down to zero in the late view changed 576,672 pixels and kept both programs active. These checks used the frozen clock and fixed camera in [capture.py](../../../wflevels/midnight_painters/capture.py).
@@ -62,5 +62,5 @@ Cast1 and Pixel 8 Pro verified the same 21-clock APK with SHA-256 `af5e655b050c5
 
 | Device | Install or check | Midnight Painters preview |
 |---|---|---|
-| Cast1 | J‑1c673f784ff3 | J‑d528d49d20e3 |
-| Pixel 8 Pro | J‑5b54c8c9d50f logged both IMPA and SKYI linked for draw | J‑6480f32c1cd9 |
+| Cast1 | J‑1c673f784ff3 | J‑d528d49d20e3, [picture](cast1-mainline.png) |
+| Pixel 8 Pro | J‑5b54c8c9d50f logged both IMPA and SKYI linked for draw | J‑6480f32c1cd9, [picture](pixel-mainline.png) |

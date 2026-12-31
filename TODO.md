@@ -48,6 +48,8 @@
   - [x] 2026‑12‑31: deleted the village prototypes’ 47 generated files (11 MB) with Will’s approval. Kept `village_assets.blend1`, an earlier tower draft that cannot be rebuilt.
   - [x] 2026‑12‑31: rebuilt the ignored [Discus outputs](wflevels/discus_asset/README.md) (96 MB); every texture and level file matched byte for byte.
   - [x] 2026‑12‑31: deleted those 73 Discus outputs with Will’s approval.
+  - [x] 2026‑12‑31: sorted 42 stray device-job folders. All 38 Clocks screensaver jobs succeeded; kept the three pictures the [Midnight Painters report](docs/diagnostics/midnight-painters-2026-12-20/deployment.md) cites and the [Bomberman install outcomes](docs/diagnostics/bomberman-chromecast/installs-2026-12-28.md).
+  - [ ] Delete those 42 folders once Will approves. Never commit the phone’s: they list personal apps, and this repo is public.
   - [ ] Remove stale bytecode elsewhere.
   - [x] Matched all three December 13 Clocks APKs against the SHA-256 values in the [checklist sweep](docs/investigations/2026-12-13-clocks-checklist-sweep.md).
   - [x] Removed 17 redundant local files and 95 expired records from 15 successful Chromecast sessions. Checked the coordinator's one-day retention window and hold list. Preserved captures and failure evidence.
