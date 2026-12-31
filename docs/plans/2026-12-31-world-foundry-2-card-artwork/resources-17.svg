@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="400" viewBox="0 0 780 400" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" stroke-linejoin="round" stroke-linecap="round"><title>Where the texture stays</title>
+<rect x="0" y="0" width="780" height="400" rx="0" fill="#211b20" stroke="none" stroke-width="4"/>
+<path d="M501 92L501 352" stroke="#f2ede6" stroke-width="3" fill="none" stroke-dasharray="7 10"/>
+<rect x="407" y="24" width="188" height="62" rx="14" fill="#10202a" stroke="#f2ede6" stroke-width="3"/>
+<text x="501" y="66" font-size="30" fill="#f2ede6">End</text>
+<path d="M94 116L340 116" stroke="#83edc4" stroke-width="9" fill="none" stroke-dasharray="none"/>
+<circle cx="94" cy="116" r="11" fill="#10202a" stroke="#83edc4" stroke-width="4"/>
+<circle cx="340" cy="116" r="11" fill="#83edc4" stroke="none" stroke-width="4"/>
+<path d="M144 183L386 183" stroke="#83edc4" stroke-width="9" fill="none" stroke-dasharray="none"/>
+<circle cx="144" cy="183" r="11" fill="#10202a" stroke="#83edc4" stroke-width="4"/>
+<circle cx="386" cy="183" r="11" fill="#83edc4" stroke="none" stroke-width="4"/>
+<path d="M181 250L480 250" stroke="#83edc4" stroke-width="9" fill="none" stroke-dasharray="none"/>
+<circle cx="181" cy="250" r="11" fill="#10202a" stroke="#83edc4" stroke-width="4"/>
+<circle cx="480" cy="250" r="11" fill="#83edc4" stroke="none" stroke-width="4"/>
+<path d="M249 317L706 317" stroke="#ffd598" stroke-width="9" fill="none" stroke-dasharray="none"/>
+<circle cx="249" cy="317" r="11" fill="#10202a" stroke="#ffd598" stroke-width="4"/>
+<path d="M682 317L712 317" stroke="#ffd598" stroke-width="6" fill="none" stroke-dasharray="none"/>
+<g transform="translate(712 317) rotate(0) scale(1)">
+<path d="M-18 -11L0 0 -18 11" stroke="#ffd598" stroke-width="6" fill="none" stroke-dasharray="none"/>
+</g>
+<text x="625" y="269" font-size="31" fill="#ffd598">Live</text>
+</svg>

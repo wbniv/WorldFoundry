@@ -4,7 +4,7 @@
 
 [Graphics](#graphics) · [Settings](#settings) · [Platforms](#platforms) · [Editor](#editor) · [Engine](#engine) · [Tools](#tools) · [Scripting](#scripting) · [Languages](#languages) · [Demos](#demo-review)
 
-[Compare the 50 options](#artwork-choices) · [Editor artwork](#editor-artwork)
+[Compare the 100 options](#artwork-choices) · [Editor artwork](#editor-artwork)
 
 ## First proof sheet
 
@@ -44,9 +44,11 @@ Compare these ten stills at card size. Each strip reads left to right. [Regenera
 
 ## Artwork choices
 
-[Automatic TV resolution](#automatic-tv-resolution-alternatives) · [Scene debugging 01–10](#scene-debugging-alternatives) · [Scene debugging 11–20](#scene-debugging-alternatives-1120) · [Texture memory](#texture-memory-alternatives) · [Resource diagnostics](#resource-diagnostics-alternatives)
+[Texture memory 11–30](#texture-memory-alternatives-1130) · [Resource diagnostics 11–30](#resource-diagnostics-alternatives-1130) · [Touch controls 01–10](#touch-controls-alternatives)
 
-Scene debugging has twenty options. The other sets have ten each. The gallery uses the selected artwork for each reviewed set. Positions, memory traces and counters illustrate the concepts. The TV dimensions show the actual starting resolution on Auto. Run `node docs/plans/2026-12-31-world-foundry-2-card-artwork/options.mjs` to regenerate these sheets and the Live object changes diagram.
+[Automatic TV resolution](#automatic-tv-resolution-alternatives) · [Scene debugging 01–10](#scene-debugging-alternatives) · [Scene debugging 11–20](#scene-debugging-alternatives-1120) · [Texture memory 01–10](#texture-memory-alternatives) · [Resource diagnostics 01–10](#resource-diagnostics-alternatives)
+
+Texture memory and Resource diagnostics each have thirty options. Scene debugging has twenty. Automatic TV resolution and Touch controls each have ten. The gallery uses the selected artwork for each reviewed set. Positions, memory traces and counters illustrate the concepts. The TV dimensions show the actual starting resolution on Auto. Run `node docs/plans/2026-12-31-world-foundry-2-card-artwork/options.mjs` to regenerate these sheets and the Live object changes diagram.
 
 ## Automatic TV resolution alternatives
 
@@ -90,6 +92,34 @@ The [debug bridge](../../engine/stubs/debug_server.cc#L1036) streams actor posit
 | **07 · Texture on a cube**<br><img src="2026-12-31-world-foundry-2-card-artwork/texture-07.svg" width="352" alt="Texture on a cube"> | **08 · After upload**<br><img src="2026-12-31-world-foundry-2-card-artwork/texture-08.svg" width="352" alt="After upload"> |
 | **09 · Keep the pixels**<br><img src="2026-12-31-world-foundry-2-card-artwork/texture-09.svg" width="352" alt="Keep the pixels"> | **10 · Transfer timeline**<br><img src="2026-12-31-world-foundry-2-card-artwork/texture-10.svg" width="352" alt="Transfer timeline"> |
 
+## Texture memory alternatives 11–30
+
+Compare the handoff from CPU to GPU with the memory left in use after upload. The squares represent one example texture.
+
+**Current card**
+
+<img src="../release-2/media/texture-memory.svg" width="352" alt="Texture memory on the release page">
+
+### Texture memory 11–20
+
+| | |
+|---|---|
+| **11 · From chip to chip**<br><img src="2026-12-31-world-foundry-2-card-artwork/texture-11.svg" width="352" alt="From chip to chip"> | **12 · Release at upload**<br><img src="2026-12-31-world-foundry-2-card-artwork/texture-12.svg" width="352" alt="Release at upload"> |
+| **13 · Hand off the pixels**<br><img src="2026-12-31-world-foundry-2-card-artwork/texture-13.svg" width="352" alt="Hand off the pixels"> | **14 · One texture in use**<br><img src="2026-12-31-world-foundry-2-card-artwork/texture-14.svg" width="352" alt="One texture in use"> |
+| **15 · Texture sample**<br><img src="2026-12-31-world-foundry-2-card-artwork/texture-15.svg" width="352" alt="Texture sample"> | **16 · The CPU copy ends here**<br><img src="2026-12-31-world-foundry-2-card-artwork/texture-16.svg" width="352" alt="The CPU copy ends here"> |
+| **17 · Unpin the source**<br><img src="2026-12-31-world-foundry-2-card-artwork/texture-17.svg" width="352" alt="Unpin the source"> | **18 · Free space returns**<br><img src="2026-12-31-world-foundry-2-card-artwork/texture-18.svg" width="352" alt="Free space returns"> |
+| **19 · Pixel to polygon**<br><img src="2026-12-31-world-foundry-2-card-artwork/texture-19.svg" width="352" alt="Pixel to polygon"> | **20 · A single resident copy**<br><img src="2026-12-31-world-foundry-2-card-artwork/texture-20.svg" width="352" alt="A single resident copy"> |
+
+### Texture memory 21–30
+
+| | |
+|---|---|
+| **21 · Memory pulse**<br><img src="2026-12-31-world-foundry-2-card-artwork/texture-21.svg" width="352" alt="Memory pulse"> | **22 · Kept for drawing**<br><img src="2026-12-31-world-foundry-2-card-artwork/texture-22.svg" width="352" alt="Kept for drawing"> |
+| **23 · Release the staging area**<br><img src="2026-12-31-world-foundry-2-card-artwork/texture-23.svg" width="352" alt="Release the staging area"> | **24 · Upload complete**<br><img src="2026-12-31-world-foundry-2-card-artwork/texture-24.svg" width="352" alt="Upload complete"> |
+| **25 · Two rows become one**<br><img src="2026-12-31-world-foundry-2-card-artwork/texture-25.svg" width="352" alt="Two rows become one"> | **26 · Texture in the graphics card**<br><img src="2026-12-31-world-foundry-2-card-artwork/texture-26.svg" width="352" alt="Texture in the graphics card"> |
+| **27 · End of the CPU lifetime**<br><img src="2026-12-31-world-foundry-2-card-artwork/texture-27.svg" width="352" alt="End of the CPU lifetime"> | **28 · Magnify the GPU copy**<br><img src="2026-12-31-world-foundry-2-card-artwork/texture-28.svg" width="352" alt="Magnify the GPU copy"> |
+| **29 · Keep the surface**<br><img src="2026-12-31-world-foundry-2-card-artwork/texture-29.svg" width="352" alt="Keep the surface"> | **30 · The last copy**<br><img src="2026-12-31-world-foundry-2-card-artwork/texture-30.svg" width="352" alt="The last copy"> |
+
 ## Resource diagnostics alternatives
 
 | | |
@@ -100,7 +130,53 @@ The [debug bridge](../../engine/stubs/debug_server.cc#L1036) streams actor posit
 | **07 · Trace the owner**<br><img src="2026-12-31-world-foundry-2-card-artwork/resources-07.svg" width="352" alt="Trace the owner"> | **08 · Unreleased block**<br><img src="2026-12-31-world-foundry-2-card-artwork/resources-08.svg" width="352" alt="Unreleased block"> |
 | **09 · Object lifetime**<br><img src="2026-12-31-world-foundry-2-card-artwork/resources-09.svg" width="352" alt="Object lifetime"> | **10 · Watch the baseline**<br><img src="2026-12-31-world-foundry-2-card-artwork/resources-10.svg" width="352" alt="Watch the baseline"> |
 
+## Resource diagnostics alternatives 11–30
+
+The original stays on the release card. An open circle marks allocation, a filled endpoint marks release and an arrow indicates a resource still live at the end of the example.
+
+**Current card**
+
+<img src="../release-2/media/resource-diagnostics.svg" width="352" alt="Resource diagnostics on the release page">
+
+### Resource diagnostics 11–20
+
+| | |
+|---|---|
+| **11 · One line keeps going**<br><img src="2026-12-31-world-foundry-2-card-artwork/resources-11.svg" width="352" alt="One line keeps going"> | **12 · Past scene unload**<br><img src="2026-12-31-world-foundry-2-card-artwork/resources-12.svg" width="352" alt="Past scene unload"> |
+| **13 · Three stops and a survivor**<br><img src="2026-12-31-world-foundry-2-card-artwork/resources-13.svg" width="352" alt="Three stops and a survivor"> | **14 · Open versus closed**<br><img src="2026-12-31-world-foundry-2-card-artwork/resources-14.svg" width="352" alt="Open versus closed"> |
+| **15 · Overlapping lifetimes**<br><img src="2026-12-31-world-foundry-2-card-artwork/resources-15.svg" width="352" alt="Overlapping lifetimes"> | **16 · Spot the open handle**<br><img src="2026-12-31-world-foundry-2-card-artwork/resources-16.svg" width="352" alt="Spot the open handle"> |
+| **17 · Where the texture stays**<br><img src="2026-12-31-world-foundry-2-card-artwork/resources-17.svg" width="352" alt="Where the texture stays"> | **18 · Lifetime key**<br><img src="2026-12-31-world-foundry-2-card-artwork/resources-18.svg" width="352" alt="Lifetime key"> |
+| **19 · Time since allocation**<br><img src="2026-12-31-world-foundry-2-card-artwork/resources-19.svg" width="352" alt="Time since allocation"> | **20 · Two scene cycles**<br><img src="2026-12-31-world-foundry-2-card-artwork/resources-20.svg" width="352" alt="Two scene cycles"> |
+
+### Resource diagnostics 21–30
+
+| | |
+|---|---|
+| **21 · Resource lanes**<br><img src="2026-12-31-world-foundry-2-card-artwork/resources-21.svg" width="352" alt="Resource lanes"> | **22 · Texture outlives its owner**<br><img src="2026-12-31-world-foundry-2-card-artwork/resources-22.svg" width="352" alt="Texture outlives its owner"> |
+| **23 · Allocation staircase**<br><img src="2026-12-31-world-foundry-2-card-artwork/resources-23.svg" width="352" alt="Allocation staircase"> | **24 · Created and freed**<br><img src="2026-12-31-world-foundry-2-card-artwork/resources-24.svg" width="352" alt="Created and freed"> |
+| **25 · Lifetime brackets**<br><img src="2026-12-31-world-foundry-2-card-artwork/resources-25.svg" width="352" alt="Lifetime brackets"> | **26 · Live at this frame**<br><img src="2026-12-31-world-foundry-2-card-artwork/resources-26.svg" width="352" alt="Live at this frame"> |
+| **27 · Resource waterfall**<br><img src="2026-12-31-world-foundry-2-card-artwork/resources-27.svg" width="352" alt="Resource waterfall"> | **28 · Missing partner**<br><img src="2026-12-31-world-foundry-2-card-artwork/resources-28.svg" width="352" alt="Missing partner"> |
+| **29 · After cleanup**<br><img src="2026-12-31-world-foundry-2-card-artwork/resources-29.svg" width="352" alt="After cleanup"> | **30 · One texture still live**<br><img src="2026-12-31-world-foundry-2-card-artwork/resources-30.svg" width="352" alt="One texture still live"> |
+
+## Touch controls alternatives
+
+The current phone capture shows the directional stick, four action buttons and Settings. These diagrams explore how to make the gestures easier to see at card size.
+
+**Current card**
+
+<img src="../release-2/media/touch-controls.webp" width="352" alt="Touch controls on the release page">
+
+| | |
+|---|---|
+| **01 · Two thumbs on screen**<br><img src="2026-12-31-world-foundry-2-card-artwork/touch-01.svg" width="352" alt="Two thumbs on screen"> | **02 · Virtual gamepad**<br><img src="2026-12-31-world-foundry-2-card-artwork/touch-02.svg" width="352" alt="Virtual gamepad"> |
+| **03 · Drag to steer**<br><img src="2026-12-31-world-foundry-2-card-artwork/touch-03.svg" width="352" alt="Drag to steer"> | **04 · Tap settings**<br><img src="2026-12-31-world-foundry-2-card-artwork/touch-04.svg" width="352" alt="Tap settings"> |
+| **05 · Action button close-up**<br><img src="2026-12-31-world-foundry-2-card-artwork/touch-05.svg" width="352" alt="Action button close-up"> | **06 · Play on a phone**<br><img src="2026-12-31-world-foundry-2-card-artwork/touch-06.svg" width="352" alt="Play on a phone"> |
+| **07 · Direction and tap**<br><img src="2026-12-31-world-foundry-2-card-artwork/touch-07.svg" width="352" alt="Direction and tap"> | **08 · Reach zones**<br><img src="2026-12-31-world-foundry-2-card-artwork/touch-08.svg" width="352" alt="Reach zones"> |
+| **09 · Controller overlay**<br><img src="2026-12-31-world-foundry-2-card-artwork/touch-09.svg" width="352" alt="Controller overlay"> | **10 · Move and press together**<br><img src="2026-12-31-world-foundry-2-card-artwork/touch-10.svg" width="352" alt="Move and press together"> |
+
 ## Editor artwork
+
+Approved for the gallery. Keep the selected actor close-up and the position diagram with its editor view.
 
 Ember is a single editable actor built from the Robot lineup meshes. The close-up uses a scratch level in the browser editor. Select Ember in the outliner to see its properties. Keep the study out of the demo list.
 

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="400" viewBox="0 0 780 400" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" stroke-linejoin="round" stroke-linecap="round"><title>Lifetime key</title>
+<rect x="0" y="0" width="780" height="400" rx="0" fill="#225556" stroke="none" stroke-width="4"/>
+<circle cx="94" cy="73" r="11" fill="#10202a" stroke="#8edcff" stroke-width="4"/>
+<text x="196" y="83" font-size="27" fill="#f2ede6">Create</text>
+<circle cx="337" cy="73" r="11" fill="#83edc4" stroke="none" stroke-width="4"/>
+<text x="420" y="83" font-size="27" fill="#f2ede6">Free</text>
+<path d="M534 73L575 73" stroke="#ffd598" stroke-width="6" fill="none" stroke-dasharray="none"/>
+<g transform="translate(575 73) rotate(0) scale(1)">
+<path d="M-18 -11L0 0 -18 11" stroke="#ffd598" stroke-width="6" fill="none" stroke-dasharray="none"/>
+</g>
+<text x="655" y="83" font-size="27" fill="#f2ede6">Live</text>
+<path d="M97 158L375 158" stroke="#83edc4" stroke-width="9" fill="none" stroke-dasharray="none"/>
+<circle cx="97" cy="158" r="11" fill="#10202a" stroke="#83edc4" stroke-width="4"/>
+<circle cx="375" cy="158" r="11" fill="#83edc4" stroke="none" stroke-width="4"/>
+<path d="M196 237L508 237" stroke="#83edc4" stroke-width="9" fill="none" stroke-dasharray="none"/>
+<circle cx="196" cy="237" r="11" fill="#10202a" stroke="#83edc4" stroke-width="4"/>
+<circle cx="508" cy="237" r="11" fill="#83edc4" stroke="none" stroke-width="4"/>
+<path d="M295 316L697 316" stroke="#ffd598" stroke-width="9" fill="none" stroke-dasharray="none"/>
+<circle cx="295" cy="316" r="11" fill="#10202a" stroke="#ffd598" stroke-width="4"/>
+<path d="M673 316L703 316" stroke="#ffd598" stroke-width="6" fill="none" stroke-dasharray="none"/>
+<g transform="translate(703 316) rotate(0) scale(1)">
+<path d="M-18 -11L0 0 -18 11" stroke="#ffd598" stroke-width="6" fill="none" stroke-dasharray="none"/>
+</g>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="400" viewBox="0 0 780 400" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" stroke-linejoin="round" stroke-linecap="round"><title>Action button close-up</title>
+<rect x="0" y="0" width="780" height="400" rx="0" fill="#101e31" stroke="none" stroke-width="4"/>
+<g transform="translate(303 189) rotate(0) scale(2.04)">
+<circle cx="-37" cy="-37" r="31" fill="#10202a" stroke="#ffd598" stroke-width="3"/>
+<text x="-37" y="-27" font-size="28" fill="#f2ede6">D</text>
+<circle cx="37" cy="-37" r="31" fill="#10202a" stroke="#ffd598" stroke-width="3"/>
+<text x="37" y="-27" font-size="28" fill="#f2ede6">B</text>
+<circle cx="-37" cy="37" r="31" fill="#10202a" stroke="#ffd598" stroke-width="3"/>
+<text x="-37" y="47" font-size="28" fill="#f2ede6">C</text>
+<circle cx="37" cy="37" r="31" fill="#ffd598" stroke="#ffd598" stroke-width="3"/>
+<text x="37" y="47" font-size="28" fill="#10202a">A</text>
+</g>
+<circle cx="381" cy="265" r="45" fill="none" stroke="#f2ede6" stroke-width="3"/>
+<circle cx="381" cy="265" r="30" fill="none" stroke="#f2ede6" stroke-width="4"/>
+<circle cx="381" cy="265" r="15" fill="#f2ede6" stroke="#10202a" stroke-width="3"/>
+<g transform="translate(382 260) rotate(-42) scale(1.12)">
+<path d="M-23 142L-80 88Q-100 51 -68 51L-23 77V0Q-23 -43 23 -6V40L84 55Q106 60 106 90L95 152Z" stroke="#10202a" stroke-width="6" fill="#ffd598" stroke-dasharray="none"/>
+<rect x="-12" y="-9" width="24" height="32" rx="10" fill="#f2ede6" stroke="none" stroke-width="4"/>
+</g>
+<rect x="486" y="93" width="186" height="62" rx="14" fill="#10202a" stroke="#ffd598" stroke-width="3"/>
+<text x="579" y="135" font-size="30" fill="#ffd598">Tap A</text>
+</svg>

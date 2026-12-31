@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="400" viewBox="0 0 780 400" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" stroke-linejoin="round" stroke-linecap="round"><title>Time since allocation</title>
+<rect x="0" y="0" width="780" height="400" rx="0" fill="#191929" stroke="none" stroke-width="4"/>
+<text x="116" y="95" font-size="29" fill="#f2ede6">Mesh</text>
+<rect x="223" y="61" width="483" height="48" rx="12" fill="#10202a" stroke="none" stroke-width="4"/>
+<rect x="223" y="61" width="160" height="48" rx="7" fill="#83edc4" stroke="none" stroke-width="4"/>
+<text x="116" y="190" font-size="29" fill="#f2ede6">Sound</text>
+<rect x="223" y="156" width="483" height="48" rx="12" fill="#10202a" stroke="none" stroke-width="4"/>
+<rect x="223" y="156" width="275" height="48" rx="7" fill="#83edc4" stroke="none" stroke-width="4"/>
+<text x="116" y="285" font-size="29" fill="#f2ede6">Texture</text>
+<rect x="223" y="251" width="483" height="48" rx="12" fill="#10202a" stroke="none" stroke-width="4"/>
+<rect x="223" y="251" width="470" height="48" rx="7" fill="#ffd598" stroke="none" stroke-width="4"/>
+<path d="M679 275L729 275" stroke="#ffd598" stroke-width="6" fill="none" stroke-dasharray="none"/>
+<g transform="translate(729 275) rotate(0) scale(1)">
+<path d="M-18 -11L0 0 -18 11" stroke="#ffd598" stroke-width="6" fill="none" stroke-dasharray="none"/>
+</g>
+<text x="455" y="358" font-size="32" fill="#f2ede6">Frames alive</text>
+</svg>

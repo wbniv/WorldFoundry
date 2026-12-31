@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="400" viewBox="0 0 780 400" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" stroke-linejoin="round" stroke-linecap="round"><title>Direction and tap</title>
+<rect x="0" y="0" width="780" height="400" rx="0" fill="#211b20" stroke="none" stroke-width="4"/>
+<g transform="translate(180 185) rotate(0) scale(1.4)">
+<circle cx="0" cy="0" r="73" fill="#10202a" stroke="#83edc4" stroke-width="5"/>
+<circle cx="0" cy="0" r="48" fill="none" stroke="#77909d" stroke-width="3"/>
+<circle cx="19" cy="-19" r="30" fill="#83edc4" stroke="#10202a" stroke-width="3"/>
+</g>
+<path d="M236 121L300 57" stroke="#83edc4" stroke-width="6" fill="none" stroke-dasharray="none"/>
+<g transform="translate(300 57) rotate(-45) scale(1)">
+<path d="M-18 -11L0 0 -18 11" stroke="#83edc4" stroke-width="6" fill="none" stroke-dasharray="none"/>
+</g>
+<g transform="translate(572 185) rotate(0) scale(1.42)">
+<circle cx="-37" cy="-37" r="31" fill="#10202a" stroke="#ffd598" stroke-width="3"/>
+<text x="-37" y="-27" font-size="28" fill="#f2ede6">D</text>
+<circle cx="37" cy="-37" r="31" fill="#10202a" stroke="#ffd598" stroke-width="3"/>
+<text x="37" y="-27" font-size="28" fill="#f2ede6">B</text>
+<circle cx="-37" cy="37" r="31" fill="#10202a" stroke="#ffd598" stroke-width="3"/>
+<text x="-37" y="47" font-size="28" fill="#f2ede6">C</text>
+<circle cx="37" cy="37" r="31" fill="#ffd598" stroke="#ffd598" stroke-width="3"/>
+<text x="37" y="47" font-size="28" fill="#10202a">A</text>
+</g>
+<g transform="translate(624 236) rotate(-20) scale(0.92)">
+<path d="M-23 142L-80 88Q-100 51 -68 51L-23 77V0Q-23 -43 23 -6V40L84 55Q106 60 106 90L95 152Z" stroke="#10202a" stroke-width="6" fill="#ffd598" stroke-dasharray="none"/>
+<rect x="-12" y="-9" width="24" height="32" rx="10" fill="#f2ede6" stroke="none" stroke-width="4"/>
+</g>
+<rect x="95.5" y="311" width="165" height="62" rx="14" fill="#10202a" stroke="#83edc4" stroke-width="3"/>
+<text x="178" y="353" font-size="30" fill="#83edc4">Drag</text>
+<rect x="403" y="311" width="136" height="62" rx="14" fill="#10202a" stroke="#ffd598" stroke-width="3"/>
+<text x="471" y="353" font-size="30" fill="#ffd598">Tap</text>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="400" viewBox="0 0 780 400" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" stroke-linejoin="round" stroke-linecap="round"><title>Past scene unload</title>
+<rect x="0" y="0" width="780" height="400" rx="0" fill="#343359" stroke="none" stroke-width="4"/>
+<path d="M549 92L549 352" stroke="#f2ede6" stroke-width="3" fill="none" stroke-dasharray="7 10"/>
+<rect x="455" y="24" width="188" height="62" rx="14" fill="#10202a" stroke="#f2ede6" stroke-width="3"/>
+<text x="549" y="66" font-size="30" fill="#f2ede6">Unload</text>
+<text x="117" y="149" font-size="29" fill="#f2ede6">Mesh</text>
+<path d="M219 139L454 139" stroke="#83edc4" stroke-width="9" fill="none" stroke-dasharray="none"/>
+<circle cx="219" cy="139" r="11" fill="#10202a" stroke="#83edc4" stroke-width="4"/>
+<circle cx="454" cy="139" r="11" fill="#83edc4" stroke="none" stroke-width="4"/>
+<text x="117" y="235" font-size="29" fill="#f2ede6">Sound</text>
+<path d="M254 225L514 225" stroke="#83edc4" stroke-width="9" fill="none" stroke-dasharray="none"/>
+<circle cx="254" cy="225" r="11" fill="#10202a" stroke="#83edc4" stroke-width="4"/>
+<circle cx="514" cy="225" r="11" fill="#83edc4" stroke="none" stroke-width="4"/>
+<text x="117" y="321" font-size="29" fill="#f2ede6">Texture</text>
+<path d="M289 311L713 311" stroke="#ffd598" stroke-width="9" fill="none" stroke-dasharray="none"/>
+<circle cx="289" cy="311" r="11" fill="#10202a" stroke="#ffd598" stroke-width="4"/>
+<path d="M689 311L719 311" stroke="#ffd598" stroke-width="6" fill="none" stroke-dasharray="none"/>
+<g transform="translate(719 311) rotate(0) scale(1)">
+<path d="M-18 -11L0 0 -18 11" stroke="#ffd598" stroke-width="6" fill="none" stroke-dasharray="none"/>
+</g>
+</svg>

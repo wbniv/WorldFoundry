@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="400" viewBox="0 0 780 400" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" stroke-linejoin="round" stroke-linecap="round"><title>One line keeps going</title>
+<rect x="0" y="0" width="780" height="400" rx="0" fill="#173f50" stroke="none" stroke-width="4"/>
+<text x="116" y="95" font-size="29" fill="#f2ede6">Mesh</text>
+<path d="M220 85L472 85" stroke="#83edc4" stroke-width="9" fill="none" stroke-dasharray="none"/>
+<circle cx="220" cy="85" r="11" fill="#10202a" stroke="#83edc4" stroke-width="4"/>
+<circle cx="472" cy="85" r="11" fill="#83edc4" stroke="none" stroke-width="4"/>
+<text x="116" y="190" font-size="29" fill="#f2ede6">Sound</text>
+<path d="M284 180L560 180" stroke="#83edc4" stroke-width="9" fill="none" stroke-dasharray="none"/>
+<circle cx="284" cy="180" r="11" fill="#10202a" stroke="#83edc4" stroke-width="4"/>
+<circle cx="560" cy="180" r="11" fill="#83edc4" stroke="none" stroke-width="4"/>
+<text x="116" y="285" font-size="29" fill="#f2ede6">Texture</text>
+<path d="M348 275L713 275" stroke="#ffd598" stroke-width="9" fill="none" stroke-dasharray="none"/>
+<circle cx="348" cy="275" r="11" fill="#10202a" stroke="#ffd598" stroke-width="4"/>
+<path d="M689 275L719 275" stroke="#ffd598" stroke-width="6" fill="none" stroke-dasharray="none"/>
+<g transform="translate(719 275) rotate(0) scale(1)">
+<path d="M-18 -11L0 0 -18 11" stroke="#ffd598" stroke-width="6" fill="none" stroke-dasharray="none"/>
+</g>
+<path d="M212 348L715 348" stroke="#77909d" stroke-width="6" fill="none" stroke-dasharray="none"/>
+<g transform="translate(715 348) rotate(0) scale(1)">
+<path d="M-18 -11L0 0 -18 11" stroke="#77909d" stroke-width="6" fill="none" stroke-dasharray="none"/>
+</g>
+<text x="117" y="358" font-size="28" fill="#f2ede6">Time</text>
+</svg>

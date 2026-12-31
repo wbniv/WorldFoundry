@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="400" viewBox="0 0 780 400" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" stroke-linejoin="round" stroke-linecap="round"><title>Two thumbs on screen</title>
+<rect x="0" y="0" width="780" height="400" rx="0" fill="#173f50" stroke="none" stroke-width="4"/>
+<g transform="translate(390 200) rotate(0) scale(1)">
+<rect x="-330" y="-164" width="660" height="328" rx="45" fill="#10202a" stroke="#f2ede6" stroke-width="6"/>
+<g transform="translate(0 0) rotate(0) scale(1.59)">
+<rect x="-160" y="-90" width="320" height="180" rx="2" fill="#1c526d" stroke="none" stroke-width="4"/>
+<circle cx="83" cy="-38" r="29" fill="#ffd598" stroke="none" stroke-width="4"/>
+<path d="M-160 90V35L-54 -58 22 15 67 -11 160 49V90Z" stroke="none" stroke-width="0" fill="#83edc4" stroke-dasharray="none"/>
+<path d="M-160 90V69L-7 -13 160 80V90Z" stroke="none" stroke-width="0" fill="#10202a" stroke-dasharray="none"/>
+</g>
+<g transform="translate(0 31) rotate(0) scale(0.78)">
+<path d="M0 -65L0 -100" stroke="#ffd598" stroke-width="8" fill="none" stroke-dasharray="none"/>
+<circle cx="0" cy="-101" r="10" fill="#8edcff" stroke="none" stroke-width="4"/>
+<rect x="-47" y="55" width="38" height="29" rx="7" fill="#10202a" stroke="#77909d" stroke-width="4"/>
+<rect x="-71" y="1" width="24" height="45" rx="12" fill="#ffd598" stroke="none" stroke-width="4"/>
+<rect x="9" y="55" width="38" height="29" rx="7" fill="#10202a" stroke="#77909d" stroke-width="4"/>
+<rect x="47" y="1" width="24" height="45" rx="12" fill="#ffd598" stroke="none" stroke-width="4"/>
+<rect x="-48" y="-8" width="96" height="73" rx="16" fill="#ff765c" stroke="#10202a" stroke-width="4"/>
+<rect x="-65" y="-78" width="130" height="79" rx="18" fill="#ff765c" stroke="#10202a" stroke-width="4"/>
+<rect x="-53" y="-62" width="106" height="48" rx="10" fill="#10202a" stroke="none" stroke-width="4"/>
+<rect x="-31" y="-52" width="14" height="28" rx="7" fill="#8edcff" stroke="none" stroke-width="4"/>
+<rect x="17" y="-52" width="14" height="28" rx="7" fill="#8edcff" stroke="none" stroke-width="4"/>
+</g>
+<rect x="-307" y="-111" width="11" height="222" rx="5" fill="#77909d" stroke="none" stroke-width="4"/>
+</g>
+<g transform="translate(193 250) rotate(0) scale(0.99)">
+<circle cx="0" cy="0" r="73" fill="#10202a" stroke="#83edc4" stroke-width="5"/>
+<circle cx="0" cy="0" r="48" fill="none" stroke="#77909d" stroke-width="3"/>
+<circle cx="-12" cy="-17" r="30" fill="#83edc4" stroke="#10202a" stroke-width="3"/>
+</g>
+<g transform="translate(585 250) rotate(0) scale(1)">
+<circle cx="-37" cy="-37" r="31" fill="#10202a" stroke="#ffd598" stroke-width="3"/>
+<text x="-37" y="-27" font-size="28" fill="#f2ede6">D</text>
+<circle cx="37" cy="-37" r="31" fill="#10202a" stroke="#ffd598" stroke-width="3"/>
+<text x="37" y="-27" font-size="28" fill="#f2ede6">B</text>
+<circle cx="-37" cy="37" r="31" fill="#10202a" stroke="#ffd598" stroke-width="3"/>
+<text x="-37" y="47" font-size="28" fill="#f2ede6">C</text>
+<circle cx="37" cy="37" r="31" fill="#ffd598" stroke="#ffd598" stroke-width="3"/>
+<text x="37" y="47" font-size="28" fill="#10202a">A</text>
+</g>
+<g transform="translate(178 230) rotate(33) scale(0.85)">
+<path d="M-23 142L-80 88Q-100 51 -68 51L-23 77V0Q-23 -43 23 -6V40L84 55Q106 60 106 90L95 152Z" stroke="#10202a" stroke-width="6" fill="#ffd598" stroke-dasharray="none"/>
+<rect x="-12" y="-9" width="24" height="32" rx="10" fill="#f2ede6" stroke="none" stroke-width="4"/>
+</g>
+<g transform="translate(624 287) rotate(-23) scale(0.72)">
+<path d="M-23 142L-80 88Q-100 51 -68 51L-23 77V0Q-23 -43 23 -6V40L84 55Q106 60 106 90L95 152Z" stroke="#10202a" stroke-width="6" fill="#ffd598" stroke-dasharray="none"/>
+<rect x="-12" y="-9" width="24" height="32" rx="10" fill="#f2ede6" stroke="none" stroke-width="4"/>
+</g>
+</svg>

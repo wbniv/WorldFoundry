@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="400" viewBox="0 0 780 400" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" stroke-linejoin="round" stroke-linecap="round"><title>Missing partner</title>
+<rect x="0" y="0" width="780" height="400" rx="0" fill="#225556" stroke="none" stroke-width="4"/>
+<circle cx="106" cy="85" r="29" fill="#10202a" stroke="#83edc4" stroke-width="4"/>
+<path d="M91 85h30m-15 -15v30" stroke="#83edc4" stroke-width="6" fill="none" stroke-dasharray="none"/>
+<path d="M174 85L573 85" stroke="#83edc4" stroke-width="9" fill="none" stroke-dasharray="none"/>
+<circle cx="174" cy="85" r="11" fill="#10202a" stroke="#83edc4" stroke-width="4"/>
+<circle cx="573" cy="85" r="11" fill="#83edc4" stroke="none" stroke-width="4"/>
+<circle cx="667" cy="85" r="29" fill="#10202a" stroke="#8edcff" stroke-width="4"/>
+<path d="M651 85L683 85" stroke="#8edcff" stroke-width="6" fill="none" stroke-dasharray="none"/>
+<circle cx="106" cy="198" r="29" fill="#10202a" stroke="#83edc4" stroke-width="4"/>
+<path d="M91 198h30m-15 -15v30" stroke="#83edc4" stroke-width="6" fill="none" stroke-dasharray="none"/>
+<path d="M174 198L573 198" stroke="#83edc4" stroke-width="9" fill="none" stroke-dasharray="none"/>
+<circle cx="174" cy="198" r="11" fill="#10202a" stroke="#83edc4" stroke-width="4"/>
+<circle cx="573" cy="198" r="11" fill="#83edc4" stroke="none" stroke-width="4"/>
+<circle cx="667" cy="198" r="29" fill="#10202a" stroke="#8edcff" stroke-width="4"/>
+<path d="M651 198L683 198" stroke="#8edcff" stroke-width="6" fill="none" stroke-dasharray="none"/>
+<circle cx="106" cy="311" r="29" fill="#10202a" stroke="#83edc4" stroke-width="4"/>
+<path d="M91 311h30m-15 -15v30" stroke="#83edc4" stroke-width="6" fill="none" stroke-dasharray="none"/>
+<path d="M174 311L606 311" stroke="#ffd598" stroke-width="9" fill="none" stroke-dasharray="none"/>
+<circle cx="174" cy="311" r="11" fill="#10202a" stroke="#ffd598" stroke-width="4"/>
+<path d="M582 311L612 311" stroke="#ffd598" stroke-width="6" fill="none" stroke-dasharray="none"/>
+<g transform="translate(612 311) rotate(0) scale(1)">
+<path d="M-18 -11L0 0 -18 11" stroke="#ffd598" stroke-width="6" fill="none" stroke-dasharray="none"/>
+</g>
+<text x="667" y="329" font-size="55" fill="#ffd598">?</text>
+</svg>

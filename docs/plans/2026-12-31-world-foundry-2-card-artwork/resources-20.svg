@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="400" viewBox="0 0 780 400" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" stroke-linejoin="round" stroke-linecap="round"><title>Two scene cycles</title>
+<rect x="0" y="0" width="780" height="400" rx="0" fill="#173e50" stroke="none" stroke-width="4"/>
+<rect x="66" y="44" width="308" height="312" rx="12" fill="#10202a" stroke="#77909d" stroke-width="4"/>
+<text x="220" y="102" font-size="32" fill="#f2ede6">Scene 1</text>
+<path d="M111 160L302 160" stroke="#83edc4" stroke-width="9" fill="none" stroke-dasharray="none"/>
+<circle cx="111" cy="160" r="11" fill="#10202a" stroke="#83edc4" stroke-width="4"/>
+<circle cx="302" cy="160" r="11" fill="#83edc4" stroke="none" stroke-width="4"/>
+<path d="M175 224L329 224" stroke="#83edc4" stroke-width="9" fill="none" stroke-dasharray="none"/>
+<circle cx="175" cy="224" r="11" fill="#10202a" stroke="#83edc4" stroke-width="4"/>
+<circle cx="329" cy="224" r="11" fill="#83edc4" stroke="none" stroke-width="4"/>
+<rect x="402" y="44" width="308" height="312" rx="12" fill="#10202a" stroke="#77909d" stroke-width="4"/>
+<text x="556" y="102" font-size="32" fill="#f2ede6">Scene 2</text>
+<path d="M447 160L638 160" stroke="#83edc4" stroke-width="9" fill="none" stroke-dasharray="none"/>
+<circle cx="447" cy="160" r="11" fill="#10202a" stroke="#83edc4" stroke-width="4"/>
+<circle cx="638" cy="160" r="11" fill="#83edc4" stroke="none" stroke-width="4"/>
+<path d="M511 224L665 224" stroke="#83edc4" stroke-width="9" fill="none" stroke-dasharray="none"/>
+<circle cx="511" cy="224" r="11" fill="#10202a" stroke="#83edc4" stroke-width="4"/>
+<circle cx="665" cy="224" r="11" fill="#83edc4" stroke="none" stroke-width="4"/>
+<path d="M189 298L692 298" stroke="#ffd598" stroke-width="9" fill="none" stroke-dasharray="none"/>
+<circle cx="189" cy="298" r="11" fill="#10202a" stroke="#ffd598" stroke-width="4"/>
+<path d="M668 298L698 298" stroke="#ffd598" stroke-width="6" fill="none" stroke-dasharray="none"/>
+<g transform="translate(698 298) rotate(0) scale(1)">
+<path d="M-18 -11L0 0 -18 11" stroke="#ffd598" stroke-width="6" fill="none" stroke-dasharray="none"/>
+</g>
+</svg>

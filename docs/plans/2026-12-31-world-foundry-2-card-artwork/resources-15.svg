@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="400" viewBox="0 0 780 400" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" stroke-linejoin="round" stroke-linecap="round"><title>Overlapping lifetimes</title>
+<rect x="0" y="0" width="780" height="400" rx="0" fill="#101e31" stroke="none" stroke-width="4"/>
+<path d="M70 55L70 303" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M123.5 55L123.5 303" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M177 55L177 303" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M230.5 55L230.5 303" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M284 55L284 303" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M337.5 55L337.5 303" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M391 55L391 303" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M444.5 55L444.5 303" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M498 55L498 303" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M551.5 55L551.5 303" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M605 55L605 303" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M658.5 55L658.5 303" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M712 55L712 303" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M70 55L712 55" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M70 117L712 117" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M70 179L712 179" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M70 241L712 241" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M70 303L712 303" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M88 79L301 79" stroke="#83edc4" stroke-width="9" fill="none" stroke-dasharray="none"/>
+<circle cx="88" cy="79" r="11" fill="#10202a" stroke="#83edc4" stroke-width="4"/>
+<circle cx="301" cy="79" r="11" fill="#83edc4" stroke="none" stroke-width="4"/>
+<path d="M170 129L469 129" stroke="#83edc4" stroke-width="9" fill="none" stroke-dasharray="none"/>
+<circle cx="170" cy="129" r="11" fill="#10202a" stroke="#83edc4" stroke-width="4"/>
+<circle cx="469" cy="129" r="11" fill="#83edc4" stroke="none" stroke-width="4"/>
+<path d="M282 179L704 179" stroke="#ffd598" stroke-width="9" fill="none" stroke-dasharray="none"/>
+<circle cx="282" cy="179" r="11" fill="#10202a" stroke="#ffd598" stroke-width="4"/>
+<path d="M680 179L710 179" stroke="#ffd598" stroke-width="6" fill="none" stroke-dasharray="none"/>
+<g transform="translate(710 179) rotate(0) scale(1)">
+<path d="M-18 -11L0 0 -18 11" stroke="#ffd598" stroke-width="6" fill="none" stroke-dasharray="none"/>
+</g>
+<path d="M389 229L560 229" stroke="#83edc4" stroke-width="9" fill="none" stroke-dasharray="none"/>
+<circle cx="389" cy="229" r="11" fill="#10202a" stroke="#83edc4" stroke-width="4"/>
+<circle cx="560" cy="229" r="11" fill="#83edc4" stroke="none" stroke-width="4"/>
+<path d="M502 279L649 279" stroke="#83edc4" stroke-width="9" fill="none" stroke-dasharray="none"/>
+<circle cx="502" cy="279" r="11" fill="#10202a" stroke="#83edc4" stroke-width="4"/>
+<circle cx="649" cy="279" r="11" fill="#83edc4" stroke="none" stroke-width="4"/>
+<path d="M74 345L704 345" stroke="#f2ede6" stroke-width="6" fill="none" stroke-dasharray="none"/>
+<g transform="translate(704 345) rotate(0) scale(1)">
+<path d="M-18 -11L0 0 -18 11" stroke="#f2ede6" stroke-width="6" fill="none" stroke-dasharray="none"/>
+</g>
+</svg>

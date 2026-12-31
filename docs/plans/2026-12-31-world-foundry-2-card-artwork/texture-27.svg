@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="400" viewBox="0 0 780 400" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" stroke-linejoin="round" stroke-linecap="round"><title>End of the CPU lifetime</title>
+<rect x="0" y="0" width="780" height="400" rx="0" fill="#211b20" stroke="none" stroke-width="4"/>
+<text x="136" y="124" font-size="39" fill="#8edcff">CPU</text>
+<text x="136" y="283" font-size="39" fill="#83edc4">GPU</text>
+<path d="M240 109L513 109" stroke="#8edcff" stroke-width="12" fill="none" stroke-dasharray="none"/>
+<circle cx="240" cy="109" r="14" fill="#10202a" stroke="#8edcff" stroke-width="4"/>
+<circle cx="513" cy="109" r="15" fill="#8edcff" stroke="none" stroke-width="4"/>
+<path d="M400 268L687 268" stroke="#83edc4" stroke-width="12" fill="none" stroke-dasharray="none"/>
+<circle cx="400" cy="268" r="14" fill="#10202a" stroke="#83edc4" stroke-width="4"/>
+<path d="M667 268L714 268" stroke="#83edc4" stroke-width="6" fill="none" stroke-dasharray="none"/>
+<g transform="translate(714 268) rotate(0) scale(1)">
+<path d="M-18 -11L0 0 -18 11" stroke="#83edc4" stroke-width="6" fill="none" stroke-dasharray="none"/>
+</g>
+<path d="M400 137L400 236" stroke="#ffd598" stroke-width="6" fill="none" stroke-dasharray="none"/>
+<g transform="translate(400 236) rotate(90) scale(1)">
+<path d="M-18 -11L0 0 -18 11" stroke="#ffd598" stroke-width="6" fill="none" stroke-dasharray="none"/>
+</g>
+<text x="612" y="119" font-size="32" fill="#f2ede6">Free</text>
+<g transform="translate(552 268) rotate(0) scale(0.61)">
+<rect x="-82" y="-82" width="164" height="164" rx="9" fill="#10202a" stroke="#f2ede6" stroke-width="4"/>
+<rect x="-75" y="-75" width="23" height="23" rx="2" fill="#c7afff" stroke="none" stroke-width="1"/>
+<rect x="-50" y="-75" width="23" height="23" rx="2" fill="#ff765c" stroke="none" stroke-width="1"/>
+<rect x="-25" y="-75" width="23" height="23" rx="2" fill="#ffd598" stroke="none" stroke-width="1"/>
+<rect x="0" y="-75" width="23" height="23" rx="2" fill="#ffd598" stroke="none" stroke-width="1"/>
+<rect x="25" y="-75" width="23" height="23" rx="2" fill="#ff765c" stroke="none" stroke-width="1"/>
+<rect x="50" y="-75" width="23" height="23" rx="2" fill="#c7afff" stroke="none" stroke-width="1"/>
+<rect x="-75" y="-50" width="23" height="23" rx="2" fill="#ff765c" stroke="none" stroke-width="1"/>
+<rect x="-50" y="-50" width="23" height="23" rx="2" fill="#ffd598" stroke="none" stroke-width="1"/>
+<rect x="-25" y="-50" width="23" height="23" rx="2" fill="#83edc4" stroke="none" stroke-width="1"/>
+<rect x="0" y="-50" width="23" height="23" rx="2" fill="#83edc4" stroke="none" stroke-width="1"/>
+<rect x="25" y="-50" width="23" height="23" rx="2" fill="#ffd598" stroke="none" stroke-width="1"/>
+<rect x="50" y="-50" width="23" height="23" rx="2" fill="#ff765c" stroke="none" stroke-width="1"/>
+<rect x="-75" y="-25" width="23" height="23" rx="2" fill="#ffd598" stroke="none" stroke-width="1"/>
+<rect x="-50" y="-25" width="23" height="23" rx="2" fill="#83edc4" stroke="none" stroke-width="1"/>
+<rect x="-25" y="-25" width="23" height="23" rx="2" fill="#8edcff" stroke="none" stroke-width="1"/>
+<rect x="0" y="-25" width="23" height="23" rx="2" fill="#8edcff" stroke="none" stroke-width="1"/>
+<rect x="25" y="-25" width="23" height="23" rx="2" fill="#83edc4" stroke="none" stroke-width="1"/>
+<rect x="50" y="-25" width="23" height="23" rx="2" fill="#ffd598" stroke="none" stroke-width="1"/>
+<rect x="-75" y="0" width="23" height="23" rx="2" fill="#ffd598" stroke="none" stroke-width="1"/>
+<rect x="-50" y="0" width="23" height="23" rx="2" fill="#83edc4" stroke="none" stroke-width="1"/>
+<rect x="-25" y="0" width="23" height="23" rx="2" fill="#8edcff" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="23" height="23" rx="2" fill="#8edcff" stroke="none" stroke-width="1"/>
+<rect x="25" y="0" width="23" height="23" rx="2" fill="#83edc4" stroke="none" stroke-width="1"/>
+<rect x="50" y="0" width="23" height="23" rx="2" fill="#ffd598" stroke="none" stroke-width="1"/>
+<rect x="-75" y="25" width="23" height="23" rx="2" fill="#ff765c" stroke="none" stroke-width="1"/>
+<rect x="-50" y="25" width="23" height="23" rx="2" fill="#ffd598" stroke="none" stroke-width="1"/>
+<rect x="-25" y="25" width="23" height="23" rx="2" fill="#83edc4" stroke="none" stroke-width="1"/>
+<rect x="0" y="25" width="23" height="23" rx="2" fill="#83edc4" stroke="none" stroke-width="1"/>
+<rect x="25" y="25" width="23" height="23" rx="2" fill="#ffd598" stroke="none" stroke-width="1"/>
+<rect x="50" y="25" width="23" height="23" rx="2" fill="#ff765c" stroke="none" stroke-width="1"/>
+<rect x="-75" y="50" width="23" height="23" rx="2" fill="#c7afff" stroke="none" stroke-width="1"/>
+<rect x="-50" y="50" width="23" height="23" rx="2" fill="#ff765c" stroke="none" stroke-width="1"/>
+<rect x="-25" y="50" width="23" height="23" rx="2" fill="#ffd598" stroke="none" stroke-width="1"/>
+<rect x="0" y="50" width="23" height="23" rx="2" fill="#ffd598" stroke="none" stroke-width="1"/>
+<rect x="25" y="50" width="23" height="23" rx="2" fill="#ff765c" stroke="none" stroke-width="1"/>
+<rect x="50" y="50" width="23" height="23" rx="2" fill="#c7afff" stroke="none" stroke-width="1"/>
+</g>
+</svg>

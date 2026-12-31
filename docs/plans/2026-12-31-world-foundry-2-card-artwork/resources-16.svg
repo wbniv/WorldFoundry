@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="400" viewBox="0 0 780 400" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" stroke-linejoin="round" stroke-linecap="round"><title>Spot the open handle</title>
+<rect x="0" y="0" width="780" height="400" rx="0" fill="#3a3153" stroke="none" stroke-width="4"/>
+<text x="116" y="95" font-size="29" fill="#f2ede6">Mesh</text>
+<path d="M223 85L416 85" stroke="#83edc4" stroke-width="9" fill="none" stroke-dasharray="none"/>
+<circle cx="223" cy="85" r="11" fill="#10202a" stroke="#83edc4" stroke-width="4"/>
+<circle cx="416" cy="85" r="11" fill="#83edc4" stroke="none" stroke-width="4"/>
+<text x="116" y="190" font-size="29" fill="#f2ede6">Sound</text>
+<path d="M259 180L500 180" stroke="#83edc4" stroke-width="9" fill="none" stroke-dasharray="none"/>
+<circle cx="259" cy="180" r="11" fill="#10202a" stroke="#83edc4" stroke-width="4"/>
+<circle cx="500" cy="180" r="11" fill="#83edc4" stroke="none" stroke-width="4"/>
+<text x="116" y="285" font-size="29" fill="#f2ede6">Texture</text>
+<path d="M295 275L586 275" stroke="#ffd598" stroke-width="9" fill="none" stroke-dasharray="none"/>
+<circle cx="295" cy="275" r="11" fill="#10202a" stroke="#ffd598" stroke-width="4"/>
+<path d="M562 275L592 275" stroke="#ffd598" stroke-width="6" fill="none" stroke-dasharray="none"/>
+<g transform="translate(592 275) rotate(0) scale(1)">
+<path d="M-18 -11L0 0 -18 11" stroke="#ffd598" stroke-width="6" fill="none" stroke-dasharray="none"/>
+</g>
+<path d="M641.5 326.5L690.25 375.25" stroke="#ffd598" stroke-width="19" fill="none" stroke-dasharray="none"/>
+<circle cx="589" cy="274" r="75" fill="#10202a" stroke="#ffd598" stroke-width="9"/>
+<path d="M542 274L635 274" stroke="#ffd598" stroke-width="9" fill="none" stroke-dasharray="none"/>
+<circle cx="542" cy="274" r="11" fill="#10202a" stroke="#ffd598" stroke-width="4"/>
+<path d="M611 274L641 274" stroke="#ffd598" stroke-width="6" fill="none" stroke-dasharray="none"/>
+<g transform="translate(641 274) rotate(0) scale(1)">
+<path d="M-18 -11L0 0 -18 11" stroke="#ffd598" stroke-width="6" fill="none" stroke-dasharray="none"/>
+</g>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="400" viewBox="0 0 780 400" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" stroke-linejoin="round" stroke-linecap="round"><title>Live at this frame</title>
+<rect x="0" y="0" width="780" height="400" rx="0" fill="#3a3153" stroke="none" stroke-width="4"/>
+<path d="M462 92L462 352" stroke="#f2ede6" stroke-width="3" fill="none" stroke-dasharray="7 10"/>
+<rect x="368" y="24" width="188" height="62" rx="14" fill="#10202a" stroke="#f2ede6" stroke-width="3"/>
+<text x="462" y="66" font-size="30" fill="#f2ede6">Frame 42</text>
+<path d="M89 114L314 114" stroke="#83edc4" stroke-width="9" fill="none" stroke-dasharray="none"/>
+<circle cx="89" cy="114" r="11" fill="#10202a" stroke="#83edc4" stroke-width="4"/>
+<circle cx="314" cy="114" r="11" fill="#83edc4" stroke="none" stroke-width="4"/>
+<path d="M168 183L607 183" stroke="#83edc4" stroke-width="9" fill="none" stroke-dasharray="none"/>
+<circle cx="168" cy="183" r="11" fill="#10202a" stroke="#83edc4" stroke-width="4"/>
+<circle cx="607" cy="183" r="11" fill="#83edc4" stroke="none" stroke-width="4"/>
+<circle cx="462" cy="183" r="14" fill="#f2ede6" stroke="#10202a" stroke-width="4"/>
+<path d="M259 252L412 252" stroke="#83edc4" stroke-width="9" fill="none" stroke-dasharray="none"/>
+<circle cx="259" cy="252" r="11" fill="#10202a" stroke="#83edc4" stroke-width="4"/>
+<circle cx="412" cy="252" r="11" fill="#83edc4" stroke="none" stroke-width="4"/>
+<path d="M321 321L711 321" stroke="#ffd598" stroke-width="9" fill="none" stroke-dasharray="none"/>
+<circle cx="321" cy="321" r="11" fill="#10202a" stroke="#ffd598" stroke-width="4"/>
+<path d="M687 321L717 321" stroke="#ffd598" stroke-width="6" fill="none" stroke-dasharray="none"/>
+<g transform="translate(717 321) rotate(0) scale(1)">
+<path d="M-18 -11L0 0 -18 11" stroke="#ffd598" stroke-width="6" fill="none" stroke-dasharray="none"/>
+</g>
+<circle cx="462" cy="321" r="14" fill="#f2ede6" stroke="#10202a" stroke-width="4"/>
+<text x="620" y="78" font-size="31" fill="#ffd598">2 live</text>
+</svg>

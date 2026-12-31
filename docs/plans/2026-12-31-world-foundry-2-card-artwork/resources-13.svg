@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="400" viewBox="0 0 780 400" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" stroke-linejoin="round" stroke-linecap="round"><title>Three stops and a survivor</title>
+<rect x="0" y="0" width="780" height="400" rx="0" fill="#4c3021" stroke="none" stroke-width="4"/>
+<text x="98" y="86" font-size="34" fill="#f2ede6">01</text>
+<path d="M178 74L364 74" stroke="#83edc4" stroke-width="9" fill="none" stroke-dasharray="none"/>
+<circle cx="178" cy="74" r="11" fill="#10202a" stroke="#83edc4" stroke-width="4"/>
+<circle cx="364" cy="74" r="11" fill="#83edc4" stroke="none" stroke-width="4"/>
+<path d="M663 74l14 14 32 -34" stroke="#83edc4" stroke-width="9" fill="none" stroke-dasharray="none"/>
+<text x="98" y="168" font-size="34" fill="#f2ede6">02</text>
+<path d="M257 156L508 156" stroke="#83edc4" stroke-width="9" fill="none" stroke-dasharray="none"/>
+<circle cx="257" cy="156" r="11" fill="#10202a" stroke="#83edc4" stroke-width="4"/>
+<circle cx="508" cy="156" r="11" fill="#83edc4" stroke="none" stroke-width="4"/>
+<path d="M663 156l14 14 32 -34" stroke="#83edc4" stroke-width="9" fill="none" stroke-dasharray="none"/>
+<text x="98" y="250" font-size="34" fill="#f2ede6">03</text>
+<path d="M336 238L695 238" stroke="#ffd598" stroke-width="9" fill="none" stroke-dasharray="none"/>
+<circle cx="336" cy="238" r="11" fill="#10202a" stroke="#ffd598" stroke-width="4"/>
+<path d="M671 238L701 238" stroke="#ffd598" stroke-width="6" fill="none" stroke-dasharray="none"/>
+<g transform="translate(701 238) rotate(0) scale(1)">
+<path d="M-18 -11L0 0 -18 11" stroke="#ffd598" stroke-width="6" fill="none" stroke-dasharray="none"/>
+</g>
+<text x="98" y="332" font-size="34" fill="#f2ede6">04</text>
+<path d="M415 320L598 320" stroke="#83edc4" stroke-width="9" fill="none" stroke-dasharray="none"/>
+<circle cx="415" cy="320" r="11" fill="#10202a" stroke="#83edc4" stroke-width="4"/>
+<circle cx="598" cy="320" r="11" fill="#83edc4" stroke="none" stroke-width="4"/>
+<path d="M663 320l14 14 32 -34" stroke="#83edc4" stroke-width="9" fill="none" stroke-dasharray="none"/>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="400" viewBox="0 0 780 400" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" stroke-linejoin="round" stroke-linecap="round"><title>After cleanup</title>
+<rect x="0" y="0" width="780" height="400" rx="0" fill="#191929" stroke="none" stroke-width="4"/>
+<rect x="78.5" y="45" width="211" height="62" rx="14" fill="#10202a" stroke="#f2ede6" stroke-width="3"/>
+<text x="184" y="87" font-size="30" fill="#f2ede6">Loaded</text>
+<rect x="490.5" y="45" width="207" height="62" rx="14" fill="#10202a" stroke="#f2ede6" stroke-width="3"/>
+<text x="594" y="87" font-size="30" fill="#f2ede6">After</text>
+<rect x="93" y="128" width="51" height="51" rx="7" fill="#83edc4" stroke="none" stroke-width="4"/>
+<rect x="160" y="128" width="51" height="51" rx="7" fill="#83edc4" stroke="none" stroke-width="4"/>
+<rect x="227" y="128" width="51" height="51" rx="7" fill="#83edc4" stroke="none" stroke-width="4"/>
+<rect x="504" y="128" width="51" height="51" rx="7" fill="#10202a" stroke="#77909d" stroke-width="2"/>
+<rect x="571" y="128" width="51" height="51" rx="7" fill="#10202a" stroke="#77909d" stroke-width="2"/>
+<rect x="638" y="128" width="51" height="51" rx="7" fill="#10202a" stroke="#77909d" stroke-width="2"/>
+<rect x="93" y="210" width="51" height="51" rx="7" fill="#83edc4" stroke="none" stroke-width="4"/>
+<rect x="160" y="210" width="51" height="51" rx="7" fill="#83edc4" stroke="none" stroke-width="4"/>
+<rect x="227" y="210" width="51" height="51" rx="7" fill="#83edc4" stroke="none" stroke-width="4"/>
+<rect x="504" y="210" width="51" height="51" rx="7" fill="#10202a" stroke="#77909d" stroke-width="2"/>
+<rect x="571" y="210" width="51" height="51" rx="7" fill="#10202a" stroke="#77909d" stroke-width="2"/>
+<rect x="638" y="210" width="51" height="51" rx="7" fill="#10202a" stroke="#77909d" stroke-width="2"/>
+<rect x="93" y="292" width="51" height="51" rx="7" fill="#83edc4" stroke="none" stroke-width="4"/>
+<rect x="160" y="292" width="51" height="51" rx="7" fill="#83edc4" stroke="none" stroke-width="4"/>
+<rect x="227" y="292" width="51" height="51" rx="7" fill="#ffd598" stroke="none" stroke-width="4"/>
+<rect x="504" y="292" width="51" height="51" rx="7" fill="#10202a" stroke="#77909d" stroke-width="2"/>
+<rect x="571" y="292" width="51" height="51" rx="7" fill="#10202a" stroke="#77909d" stroke-width="2"/>
+<rect x="638" y="292" width="51" height="51" rx="7" fill="#ffd598" stroke="#77909d" stroke-width="2"/>
+<path d="M332 235L444 235" stroke="#f2ede6" stroke-width="6" fill="none" stroke-dasharray="none"/>
+<g transform="translate(444 235) rotate(0) scale(1)">
+<path d="M-18 -11L0 0 -18 11" stroke="#f2ede6" stroke-width="6" fill="none" stroke-dasharray="none"/>
+</g>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="400" viewBox="0 0 780 400" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" stroke-linejoin="round" stroke-linecap="round"><title>Resource lanes</title>
+<rect x="0" y="0" width="780" height="400" rx="0" fill="#173f50" stroke="none" stroke-width="4"/>
+<text x="116" y="95" font-size="29" fill="#f2ede6">Mesh</text>
+<path d="M222 85L331 85" stroke="#83edc4" stroke-width="9" fill="none" stroke-dasharray="none"/>
+<circle cx="222" cy="85" r="11" fill="#10202a" stroke="#83edc4" stroke-width="4"/>
+<circle cx="331" cy="85" r="11" fill="#83edc4" stroke="none" stroke-width="4"/>
+<path d="M394 85L503 85" stroke="#83edc4" stroke-width="9" fill="none" stroke-dasharray="none"/>
+<circle cx="394" cy="85" r="11" fill="#10202a" stroke="#83edc4" stroke-width="4"/>
+<circle cx="503" cy="85" r="11" fill="#83edc4" stroke="none" stroke-width="4"/>
+<path d="M566 85L675 85" stroke="#83edc4" stroke-width="9" fill="none" stroke-dasharray="none"/>
+<circle cx="566" cy="85" r="11" fill="#10202a" stroke="#83edc4" stroke-width="4"/>
+<circle cx="675" cy="85" r="11" fill="#83edc4" stroke="none" stroke-width="4"/>
+<text x="116" y="190" font-size="29" fill="#f2ede6">Sound</text>
+<path d="M222 180L331 180" stroke="#83edc4" stroke-width="9" fill="none" stroke-dasharray="none"/>
+<circle cx="222" cy="180" r="11" fill="#10202a" stroke="#83edc4" stroke-width="4"/>
+<circle cx="331" cy="180" r="11" fill="#83edc4" stroke="none" stroke-width="4"/>
+<path d="M394 180L503 180" stroke="#83edc4" stroke-width="9" fill="none" stroke-dasharray="none"/>
+<circle cx="394" cy="180" r="11" fill="#10202a" stroke="#83edc4" stroke-width="4"/>
+<circle cx="503" cy="180" r="11" fill="#83edc4" stroke="none" stroke-width="4"/>
+<path d="M566 180L675 180" stroke="#83edc4" stroke-width="9" fill="none" stroke-dasharray="none"/>
+<circle cx="566" cy="180" r="11" fill="#10202a" stroke="#83edc4" stroke-width="4"/>
+<circle cx="675" cy="180" r="11" fill="#83edc4" stroke="none" stroke-width="4"/>
+<text x="116" y="285" font-size="29" fill="#f2ede6">Texture</text>
+<path d="M222 275L331 275" stroke="#83edc4" stroke-width="9" fill="none" stroke-dasharray="none"/>
+<circle cx="222" cy="275" r="11" fill="#10202a" stroke="#83edc4" stroke-width="4"/>
+<circle cx="331" cy="275" r="11" fill="#83edc4" stroke="none" stroke-width="4"/>
+<path d="M394 275L503 275" stroke="#83edc4" stroke-width="9" fill="none" stroke-dasharray="none"/>
+<circle cx="394" cy="275" r="11" fill="#10202a" stroke="#83edc4" stroke-width="4"/>
+<circle cx="503" cy="275" r="11" fill="#83edc4" stroke="none" stroke-width="4"/>
+<path d="M566 275L717 275" stroke="#ffd598" stroke-width="9" fill="none" stroke-dasharray="none"/>
+<circle cx="566" cy="275" r="11" fill="#10202a" stroke="#ffd598" stroke-width="4"/>
+<path d="M693 275L723 275" stroke="#ffd598" stroke-width="6" fill="none" stroke-dasharray="none"/>
+<g transform="translate(723 275) rotate(0) scale(1)">
+<path d="M-18 -11L0 0 -18 11" stroke="#ffd598" stroke-width="6" fill="none" stroke-dasharray="none"/>
+</g>
+<path d="M212 348L715 348" stroke="#77909d" stroke-width="6" fill="none" stroke-dasharray="none"/>
+<g transform="translate(715 348) rotate(0) scale(1)">
+<path d="M-18 -11L0 0 -18 11" stroke="#77909d" stroke-width="6" fill="none" stroke-dasharray="none"/>
+</g>
+<text x="117" y="358" font-size="28" fill="#f2ede6">Time</text>
+</svg>

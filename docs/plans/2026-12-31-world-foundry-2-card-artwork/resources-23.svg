@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="400" viewBox="0 0 780 400" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" stroke-linejoin="round" stroke-linecap="round"><title>Allocation staircase</title>
+<rect x="0" y="0" width="780" height="400" rx="0" fill="#4c3021" stroke="none" stroke-width="4"/>
+<path d="M67 52L67 288" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M146.75 52L146.75 288" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M226.5 52L226.5 288" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M306.25 52L306.25 288" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M386 52L386 288" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M465.75 52L465.75 288" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M545.5 52L545.5 288" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M625.25 52L625.25 288" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M705 52L705 288" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M67 52L705 52" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M67 111L705 111" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M67 170L705 170" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M67 229L705 229" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M67 288L705 288" stroke="#10202a" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M68 288H146V217H229V146H312V75H395V146H478V217H560" stroke="#83edc4" stroke-width="8" fill="none" stroke-dasharray="none"/>
+<path d="M560 217L703 217" stroke="#ffd598" stroke-width="6" fill="none" stroke-dasharray="none"/>
+<g transform="translate(703 217) rotate(0) scale(1)">
+<path d="M-18 -11L0 0 -18 11" stroke="#ffd598" stroke-width="6" fill="none" stroke-dasharray="none"/>
+</g>
+<text x="617" y="165" font-size="36" fill="#ffd598">1 live</text>
+<text x="381" y="356" font-size="35" fill="#f2ede6">Active resources</text>
+</svg>

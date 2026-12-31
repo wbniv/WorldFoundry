@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="400" viewBox="0 0 780 400" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" stroke-linejoin="round" stroke-linecap="round"><title>Unpin the source</title>
+<rect x="0" y="0" width="780" height="400" rx="0" fill="#211b20" stroke="none" stroke-width="4"/>
+<rect x="66" y="53" width="256" height="230" rx="12" fill="#10202a" stroke="#77909d" stroke-width="4"/>
+<path d="M113 92h162v162h-162Z" stroke="#77909d" stroke-width="4" fill="none" stroke-dasharray="9 10"/>
+<circle cx="194" cy="54" r="15" fill="#77909d" stroke="#10202a" stroke-width="5"/>
+<text x="194" y="349" font-size="34" fill="#f2ede6">CPU · free</text>
+<rect x="458" y="53" width="256" height="230" rx="12" fill="#10202a" stroke="#83edc4" stroke-width="4"/>
+<g transform="translate(586 173) rotate(0) scale(0.99)">
+<rect x="-82" y="-82" width="164" height="164" rx="9" fill="#10202a" stroke="#f2ede6" stroke-width="4"/>
+<rect x="-75" y="-75" width="23" height="23" rx="2" fill="#c7afff" stroke="none" stroke-width="1"/>
+<rect x="-50" y="-75" width="23" height="23" rx="2" fill="#ff765c" stroke="none" stroke-width="1"/>
+<rect x="-25" y="-75" width="23" height="23" rx="2" fill="#ffd598" stroke="none" stroke-width="1"/>
+<rect x="0" y="-75" width="23" height="23" rx="2" fill="#ffd598" stroke="none" stroke-width="1"/>
+<rect x="25" y="-75" width="23" height="23" rx="2" fill="#ff765c" stroke="none" stroke-width="1"/>
+<rect x="50" y="-75" width="23" height="23" rx="2" fill="#c7afff" stroke="none" stroke-width="1"/>
+<rect x="-75" y="-50" width="23" height="23" rx="2" fill="#ff765c" stroke="none" stroke-width="1"/>
+<rect x="-50" y="-50" width="23" height="23" rx="2" fill="#ffd598" stroke="none" stroke-width="1"/>
+<rect x="-25" y="-50" width="23" height="23" rx="2" fill="#83edc4" stroke="none" stroke-width="1"/>
+<rect x="0" y="-50" width="23" height="23" rx="2" fill="#83edc4" stroke="none" stroke-width="1"/>
+<rect x="25" y="-50" width="23" height="23" rx="2" fill="#ffd598" stroke="none" stroke-width="1"/>
+<rect x="50" y="-50" width="23" height="23" rx="2" fill="#ff765c" stroke="none" stroke-width="1"/>
+<rect x="-75" y="-25" width="23" height="23" rx="2" fill="#ffd598" stroke="none" stroke-width="1"/>
+<rect x="-50" y="-25" width="23" height="23" rx="2" fill="#83edc4" stroke="none" stroke-width="1"/>
+<rect x="-25" y="-25" width="23" height="23" rx="2" fill="#8edcff" stroke="none" stroke-width="1"/>
+<rect x="0" y="-25" width="23" height="23" rx="2" fill="#8edcff" stroke="none" stroke-width="1"/>
+<rect x="25" y="-25" width="23" height="23" rx="2" fill="#83edc4" stroke="none" stroke-width="1"/>
+<rect x="50" y="-25" width="23" height="23" rx="2" fill="#ffd598" stroke="none" stroke-width="1"/>
+<rect x="-75" y="0" width="23" height="23" rx="2" fill="#ffd598" stroke="none" stroke-width="1"/>
+<rect x="-50" y="0" width="23" height="23" rx="2" fill="#83edc4" stroke="none" stroke-width="1"/>
+<rect x="-25" y="0" width="23" height="23" rx="2" fill="#8edcff" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="23" height="23" rx="2" fill="#8edcff" stroke="none" stroke-width="1"/>
+<rect x="25" y="0" width="23" height="23" rx="2" fill="#83edc4" stroke="none" stroke-width="1"/>
+<rect x="50" y="0" width="23" height="23" rx="2" fill="#ffd598" stroke="none" stroke-width="1"/>
+<rect x="-75" y="25" width="23" height="23" rx="2" fill="#ff765c" stroke="none" stroke-width="1"/>
+<rect x="-50" y="25" width="23" height="23" rx="2" fill="#ffd598" stroke="none" stroke-width="1"/>
+<rect x="-25" y="25" width="23" height="23" rx="2" fill="#83edc4" stroke="none" stroke-width="1"/>
+<rect x="0" y="25" width="23" height="23" rx="2" fill="#83edc4" stroke="none" stroke-width="1"/>
+<rect x="25" y="25" width="23" height="23" rx="2" fill="#ffd598" stroke="none" stroke-width="1"/>
+<rect x="50" y="25" width="23" height="23" rx="2" fill="#ff765c" stroke="none" stroke-width="1"/>
+<rect x="-75" y="50" width="23" height="23" rx="2" fill="#c7afff" stroke="none" stroke-width="1"/>
+<rect x="-50" y="50" width="23" height="23" rx="2" fill="#ff765c" stroke="none" stroke-width="1"/>
+<rect x="-25" y="50" width="23" height="23" rx="2" fill="#ffd598" stroke="none" stroke-width="1"/>
+<rect x="0" y="50" width="23" height="23" rx="2" fill="#ffd598" stroke="none" stroke-width="1"/>
+<rect x="25" y="50" width="23" height="23" rx="2" fill="#ff765c" stroke="none" stroke-width="1"/>
+<rect x="50" y="50" width="23" height="23" rx="2" fill="#c7afff" stroke="none" stroke-width="1"/>
+</g>
+<circle cx="586" cy="54" r="15" fill="#83edc4" stroke="#10202a" stroke-width="5"/>
+<text x="586" y="349" font-size="34" fill="#83edc4">GPU · kept</text>
+<path d="M347 166L432 166" stroke="#ffd598" stroke-width="6" fill="none" stroke-dasharray="none"/>
+<g transform="translate(432 166) rotate(0) scale(1)">
+<path d="M-18 -11L0 0 -18 11" stroke="#ffd598" stroke-width="6" fill="none" stroke-dasharray="none"/>
+</g>
+</svg>

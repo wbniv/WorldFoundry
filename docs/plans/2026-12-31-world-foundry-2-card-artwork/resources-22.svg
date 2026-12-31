@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="400" viewBox="0 0 780 400" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" stroke-linejoin="round" stroke-linecap="round"><title>Texture outlives its owner</title>
+<rect x="0" y="0" width="780" height="400" rx="0" fill="#343359" stroke="none" stroke-width="4"/>
+<g transform="translate(134 133) rotate(0) scale(0.8)">
+<path d="M0 -65L0 -100" stroke="#ffd598" stroke-width="8" fill="none" stroke-dasharray="none"/>
+<circle cx="0" cy="-101" r="10" fill="#8edcff" stroke="none" stroke-width="4"/>
+<rect x="-47" y="55" width="38" height="29" rx="7" fill="#10202a" stroke="#77909d" stroke-width="4"/>
+<rect x="-71" y="1" width="24" height="45" rx="12" fill="#ffd598" stroke="none" stroke-width="4"/>
+<rect x="9" y="55" width="38" height="29" rx="7" fill="#10202a" stroke="#77909d" stroke-width="4"/>
+<rect x="47" y="1" width="24" height="45" rx="12" fill="#ffd598" stroke="none" stroke-width="4"/>
+<rect x="-48" y="-8" width="96" height="73" rx="16" fill="#ff765c" stroke="#10202a" stroke-width="4"/>
+<rect x="-65" y="-78" width="130" height="79" rx="18" fill="#ff765c" stroke="#10202a" stroke-width="4"/>
+<rect x="-53" y="-62" width="106" height="48" rx="10" fill="#10202a" stroke="none" stroke-width="4"/>
+<rect x="-31" y="-52" width="14" height="28" rx="7" fill="#8edcff" stroke="none" stroke-width="4"/>
+<rect x="17" y="-52" width="14" height="28" rx="7" fill="#8edcff" stroke="none" stroke-width="4"/>
+</g>
+<g transform="translate(134 297) rotate(0) scale(0.43)">
+<rect x="-82" y="-82" width="164" height="164" rx="9" fill="#10202a" stroke="#f2ede6" stroke-width="4"/>
+<rect x="-75" y="-75" width="23" height="23" rx="2" fill="#c7afff" stroke="none" stroke-width="1"/>
+<rect x="-50" y="-75" width="23" height="23" rx="2" fill="#ff765c" stroke="none" stroke-width="1"/>
+<rect x="-25" y="-75" width="23" height="23" rx="2" fill="#ffd598" stroke="none" stroke-width="1"/>
+<rect x="0" y="-75" width="23" height="23" rx="2" fill="#ffd598" stroke="none" stroke-width="1"/>
+<rect x="25" y="-75" width="23" height="23" rx="2" fill="#ff765c" stroke="none" stroke-width="1"/>
+<rect x="50" y="-75" width="23" height="23" rx="2" fill="#c7afff" stroke="none" stroke-width="1"/>
+<rect x="-75" y="-50" width="23" height="23" rx="2" fill="#ff765c" stroke="none" stroke-width="1"/>
+<rect x="-50" y="-50" width="23" height="23" rx="2" fill="#ffd598" stroke="none" stroke-width="1"/>
+<rect x="-25" y="-50" width="23" height="23" rx="2" fill="#83edc4" stroke="none" stroke-width="1"/>
+<rect x="0" y="-50" width="23" height="23" rx="2" fill="#83edc4" stroke="none" stroke-width="1"/>
+<rect x="25" y="-50" width="23" height="23" rx="2" fill="#ffd598" stroke="none" stroke-width="1"/>
+<rect x="50" y="-50" width="23" height="23" rx="2" fill="#ff765c" stroke="none" stroke-width="1"/>
+<rect x="-75" y="-25" width="23" height="23" rx="2" fill="#ffd598" stroke="none" stroke-width="1"/>
+<rect x="-50" y="-25" width="23" height="23" rx="2" fill="#83edc4" stroke="none" stroke-width="1"/>
+<rect x="-25" y="-25" width="23" height="23" rx="2" fill="#8edcff" stroke="none" stroke-width="1"/>
+<rect x="0" y="-25" width="23" height="23" rx="2" fill="#8edcff" stroke="none" stroke-width="1"/>
+<rect x="25" y="-25" width="23" height="23" rx="2" fill="#83edc4" stroke="none" stroke-width="1"/>
+<rect x="50" y="-25" width="23" height="23" rx="2" fill="#ffd598" stroke="none" stroke-width="1"/>
+<rect x="-75" y="0" width="23" height="23" rx="2" fill="#ffd598" stroke="none" stroke-width="1"/>
+<rect x="-50" y="0" width="23" height="23" rx="2" fill="#83edc4" stroke="none" stroke-width="1"/>
+<rect x="-25" y="0" width="23" height="23" rx="2" fill="#8edcff" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="23" height="23" rx="2" fill="#8edcff" stroke="none" stroke-width="1"/>
+<rect x="25" y="0" width="23" height="23" rx="2" fill="#83edc4" stroke="none" stroke-width="1"/>
+<rect x="50" y="0" width="23" height="23" rx="2" fill="#ffd598" stroke="none" stroke-width="1"/>
+<rect x="-75" y="25" width="23" height="23" rx="2" fill="#ff765c" stroke="none" stroke-width="1"/>
+<rect x="-50" y="25" width="23" height="23" rx="2" fill="#ffd598" stroke="none" stroke-width="1"/>
+<rect x="-25" y="25" width="23" height="23" rx="2" fill="#83edc4" stroke="none" stroke-width="1"/>
+<rect x="0" y="25" width="23" height="23" rx="2" fill="#83edc4" stroke="none" stroke-width="1"/>
+<rect x="25" y="25" width="23" height="23" rx="2" fill="#ffd598" stroke="none" stroke-width="1"/>
+<rect x="50" y="25" width="23" height="23" rx="2" fill="#ff765c" stroke="none" stroke-width="1"/>
+<rect x="-75" y="50" width="23" height="23" rx="2" fill="#c7afff" stroke="none" stroke-width="1"/>
+<rect x="-50" y="50" width="23" height="23" rx="2" fill="#ff765c" stroke="none" stroke-width="1"/>
+<rect x="-25" y="50" width="23" height="23" rx="2" fill="#ffd598" stroke="none" stroke-width="1"/>
+<rect x="0" y="50" width="23" height="23" rx="2" fill="#ffd598" stroke="none" stroke-width="1"/>
+<rect x="25" y="50" width="23" height="23" rx="2" fill="#ff765c" stroke="none" stroke-width="1"/>
+<rect x="50" y="50" width="23" height="23" rx="2" fill="#c7afff" stroke="none" stroke-width="1"/>
+</g>
+<path d="M249 132L504 132" stroke="#83edc4" stroke-width="9" fill="none" stroke-dasharray="none"/>
+<circle cx="249" cy="132" r="11" fill="#10202a" stroke="#83edc4" stroke-width="4"/>
+<circle cx="504" cy="132" r="11" fill="#83edc4" stroke="none" stroke-width="4"/>
+<path d="M249 295L707 295" stroke="#ffd598" stroke-width="9" fill="none" stroke-dasharray="none"/>
+<circle cx="249" cy="295" r="11" fill="#10202a" stroke="#ffd598" stroke-width="4"/>
+<path d="M683 295L713 295" stroke="#ffd598" stroke-width="6" fill="none" stroke-dasharray="none"/>
+<g transform="translate(713 295) rotate(0) scale(1)">
+<path d="M-18 -11L0 0 -18 11" stroke="#ffd598" stroke-width="6" fill="none" stroke-dasharray="none"/>
+</g>
+<text x="381" y="85" font-size="32" fill="#83edc4">Actor</text>
+<text x="407" y="248" font-size="32" fill="#ffd598">Texture</text>
+<path d="M504 165L504 350" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="6 8"/>
+</svg>

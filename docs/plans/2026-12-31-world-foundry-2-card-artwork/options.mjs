@@ -442,3 +442,416 @@ card('Watch the baseline',()=>{
   line(72,276,707,276,I,3,'8 10');dot(694,202,13,R);
   path('M669 204V276M660 204H678M660 276H678',R,4);txt(390,350,'Memory across reloads',I,35);
 });
+
+// More texture studies. A patterned square represents the same pixels throughout.
+function tex(x,y,s=1,ghost=false){
+  at(x,y,s,()=>{
+    box(-82,-82,164,164,K,ghost?D:I,9,4);
+    times(6,j=>times(6,i=>{
+      const c=[B,M,G,R,P][Math.floor(Math.abs(i-2.5)+Math.abs(j-2.5))-1];
+      box(-75+i*25,-75+j*25,23,23,ghost?K:c,ghost?D:N,2,1);
+    }));
+  });
+}
+function chip(x,y,label,c,filled){
+  at(x,y,1,()=>{
+    times(8,i=>times(4,k=>at(0,0,1,()=>line(-91+26*i,-118,-91+26*i,-137,c,6),90*k)));
+    box(-118,-118,236,236,K,c,22);
+    if(filled)tex(0,0,1.02);else txt(0,12,'Free',I,39);
+    txt(0,191,label,c,35);
+  });
+}
+function emptySlot(x,y,w,h){
+  path('M'+(x-w/2)+' '+(y-h/2)+'h'+w+'v'+h+'h-'+w+'Z',D,4,N,'9 10');
+}
+function faded(a,fn){push('<g opacity="'+a+'">');fn();push('</g>')}
+group='texture';number=10;
+card('From chip to chip',()=>{
+  chip(200,172,'CPU',B,false);chip(580,172,'GPU',M,true);arrow(353,172,428,172,G);
+});
+card('Release at upload',()=>{
+  const labels=['CPU','GPU'];
+  for(const i of [0,1]){
+    const y=140+143*i;
+    txt(110,y+12,labels[i],i?M:I,36);
+    times(3,j=>tex(254+j*198,y,.69,i===0?j===2:j===0));
+  }
+  ['Load','Upload','Draw'].forEach((t,i)=>txt(254+i*198,53,t,i===1?G:I,29));
+});
+card('Hand off the pixels',()=>{
+  tex(168,179,1.22,true);tex(613,179,1.22);
+  times(6,i=>times(3,j=>{
+    const x=295+i*34,y=120+j*35+(i%2)*16;
+    if((i+j)%4!==0)box(x,y,23,23,[B,M,G][(i+j)%3],N,3);
+  }));
+  arrow(302,260,478,260,G);
+  txt(168,352,'CPU',I,34);txt(613,352,'GPU',M,34);
+});
+card('One texture in use',()=>{
+  tex(225,195,1.68);
+  txt(559,120,'GPU',M,46);txt(559,169,'In use',I,32);
+  line(440,204,684,204,D,3);
+  txt(559,266,'CPU',B,46);txt(559,316,'Released',I,32);
+});
+card('Texture sample',()=>{
+  tile(220,175,1.53);box(272,96,72,72,N,G,3,5);
+  path('M344 96L499 55M344 168L499 295',G,3);
+  box(499,55,240,240,K,G,5);
+  times(6,j=>times(6,i=>box(505+i*38,61+j*38,36,36,Math.hypot(i-2.5,j-2.5)<2.4?G:B,N,1)));
+  txt(390,356,'GPU texture',I,42);
+});
+card('The CPU copy ends here',()=>{
+  txt(440,66,'Upload complete',G,32);
+  line(440,87,440,347,G,4,'8 8');
+  for(const i of [0,1]){
+    const y=155+i*132;
+    txt(102,y+12,i?'GPU':'CPU',i?M:B,34);
+    times(7,j=>{
+      const x=204+j*78;
+      if(i?j>1:j<3)tex(x,y,.39);else emptySlot(x,y,60,60);
+    });
+  }
+});
+card('Unpin the source',()=>{
+  for(const i of [0,1]){
+    const x=194+i*392;
+    box(x-128,53,256,230,K,i?M:D);
+    if(i)tex(x,173,.99);else emptySlot(x,173,162,162);
+    dot(x,54,15,i?M:D,K,5);
+    txt(x,349,i?'GPU · kept':'CPU · free',i?M:I,34);
+  }
+  arrow(347,166,432,166);
+});
+card('Free space returns',()=>{
+  txt(390,65,'CPU memory',I,39);
+  for(const i of [0,1]){
+    const y=149+i*133;
+    txt(111,y+10,i?'After':'Before',i?M:I,30);
+    box(199,y-46,523,92,K,D);
+    for(const j of [0,1,6,7])box(210+63*j,y-34,57,68,B,N,5);
+    if(i)txt(462,y+12,'Free',M,38);
+    else times(4,j=>tex(368+j*63,y,.34));
+  }
+});
+card('Pixel to polygon',()=>{
+  tex(172,191,1.23);
+  arrow(302,190,422,190,G);
+  path('M463 283L564 62 707 283Z',I,5,K);
+  times(5,j=>times(j+1,i=>box(555+i*34-j*14,127+j*30,28,26,[B,G,M,P][(j+i)%4],N,2)));
+  txt(172,352,'Upload',I);txt(589,352,'GPU',M);
+});
+card('A single resident copy',()=>{
+  for(let i=3;i>=1;i--)faded(.15*i,()=>emptySlot(304-i*47,194,228,228));
+  tex(351,193,1.4);
+  txt(606,196,'1',M,132);txt(606,249,'GPU copy',I,33);
+});
+card('Memory pulse',()=>{
+  grid(70,102,640,216,10,4,K);
+  path('M70 313H180V159H390V313H708',B,8);
+  path('M70 328H292V175H708',M,8);
+  dot(389,313,10,B);dot(292,175,10,M);
+  txt(194,68,'CPU',B,37);txt(589,68,'GPU',M,37);
+  arrow(381,77,381,140,G);txt(387,375,'Time',I,28);
+});
+card('Kept for drawing',()=>{
+  scene(528,175,1.15);
+  tile(161,175,1.03);arrow(284,175,326,175,G);
+  txt(158,337,'Texture',B,32);txt(529,337,'GPU draw',M,32);
+});
+card('Release the staging area',()=>{
+  for(const i of [0,1]){
+    const y=117+i*167;
+    txt(124,y+13,i?'GPU':'CPU',i?M:B,37);
+    box(216,y-62,492,124,K,i?M:D);
+    if(i)times(4,j=>tex(282+j*120,y,.59));
+    else{emptySlot(462,y,430,87);txt(462,y+12,'Released',I,35)}
+  }
+});
+card('Upload complete',()=>{
+  for(let i=3;i>=0;i--)at(319+24*i,148+14*i,1,()=>tile(0,0,1.69),-8);
+  dot(550,236,60,M,K,9);at(550,236,1.58,()=>tick(0,0,K));
+  txt(390,360,'GPU ready · CPU free',I,39);
+});
+card('Two rows become one',()=>{
+  times(2,i=>{
+    const x=191+i*395;
+    txt(x,82,i?'After':'Upload',i?M:I,37);
+    for(const j of [0,1]){
+      const y=169+j*116;
+      txt(x-78,y+10,j?'GPU':'CPU',j?M:B,29);
+      tile(x+62,y,.79);
+      if(i&&!j){box(x-28,y-53,180,106,K);emptySlot(x+62,y,164,92);txt(x+62,y+11,'Free',I,28)}
+    }
+  });
+  arrow(357,220,423,220,G);
+});
+card('Texture in the graphics card',()=>{
+  box(67,63,646,236,K,M,20,6);
+  times(19,i=>box(116+i*23,301,16,27,G,N,2));
+  times(4,i=>{box(109,101+i*45,82,31,D,N,3);line(196,117+i*45,268,117+i*45,M,3)});
+  tex(366,180,1.16);txt(584,200,'GPU',M,64);
+});
+card('End of the CPU lifetime',()=>{
+  txt(136,124,'CPU',B,39);txt(136,283,'GPU',M,39);
+  line(240,109,513,109,B,12);dot(240,109,14,K,B);dot(513,109,15,B);
+  line(400,268,687,268,M,12);dot(400,268,14,K,M);arrow(667,268,714,268,M);
+  arrow(400,137,400,236,G);
+  txt(612,119,'Free',I,32);tex(552,268,.61);
+});
+card('Magnify the GPU copy',()=>{
+  chip(251,170,'GPU',M,true);
+  glass(516,156,117);tex(516,156,.92);
+  txt(555,358,'CPU free',I,33);
+});
+card('Keep the surface',()=>{
+  path('M115 230L382 93 670 212 409 348Z',I,5,K);
+  push('<g transform="matrix(1.55 -.79 1.70 .70 394 220)">');tex(0,0,1);push('</g>');
+  tag(152,74,'GPU',M,152);path('M152 106V158L246 218',M,4);dot(246,218,9,I);
+});
+card('The last copy',()=>{
+  box(56,48,668,304,K,D);
+  txt(202,118,'CPU',B,45);txt(579,118,'GPU',M,45);
+  txt(203,261,'0',D,128);
+  line(390,80,390,320,D,4);
+  tex(534,220,.82);txt(660,254,'1',I,82);
+  txt(205,312,'copies',I,27);txt(579,323,'copy',I,27);
+});
+
+group='resources';number=10;
+function lifetime(x,y,end,open=false,c=open?G:M,w=9){
+  line(x,y,end,y,c,w);dot(x,y,11,K,c,4);
+  if(open)arrow(end-24,y,end+6,y,c);else dot(end,y,11,c);
+}
+const types=['Mesh','Sound','Texture'];
+function tracks(fn){
+  types.forEach((name,i)=>{
+    const y=85+i*95;
+    txt(116,y+10,name,I,29);fn(y,i);
+  });
+}
+function timeAxis(){
+  arrow(212,348,715,348,D);txt(117,358,'Time',I,28);
+}
+function marker(x,t){
+  line(x,92,x,352,I,3,'7 10');tag(x,55,t,I,188);
+}
+card('One line keeps going',()=>{
+  tracks((y,i)=>lifetime(220+i*64,y,[472,560,713][i],i===2));
+  timeAxis();
+});
+card('Past scene unload',()=>{
+  marker(549,'Unload');
+  types.forEach((v,i)=>{
+    const y=139+i*86;
+    txt(117,y+10,v,I,29);lifetime(219+35*i,y,i===2?713:454+i*60,i===2);
+  });
+});
+card('Three stops and a survivor',()=>{
+  times(4,i=>{
+    const y=74+i*82;
+    txt(98,y+12,'0'+(i+1),I,34);
+    lifetime(178+i*79,y,[364,508,695,598][i],i===2);
+    if(i!==2)tick(685,y,M);
+  });
+});
+card('Open versus closed',()=>{
+  lifetime(81,151,620);lifetime(81,302,705,true);
+  txt(205,100,'Released',M,39);txt(205,254,'Still live',G,39);
+  tick(688,151,M);
+});
+card('Overlapping lifetimes',()=>{
+  grid(70,55,642,248,12,4,K);
+  [[88,301],[170,469],[282,704],[389,560],[502,649]].forEach(([a,b],i)=>lifetime(a,79+50*i,b,i===2));
+  arrow(74,345,704,345,I);
+});
+card('Spot the open handle',()=>{
+  tracks((y,i)=>lifetime(223+36*i,y,[416,500,586][i],i===2));
+  glass(589,274,75);lifetime(542,274,635,true);
+});
+card('Where the texture stays',()=>{
+  marker(501,'End');
+  [[94,340],[144,386],[181,480],[249,706]].forEach(([a,b],i)=>lifetime(a,116+i*67,b,i===3));
+  txt(625,269,'Live',G,31);
+});
+card('Lifetime key',()=>{
+  dot(94,73,11,K,B);txt(196,83,'Create',I,27);
+  dot(337,73,11,M);txt(420,83,'Free',I,27);
+  arrow(534,73,575,73);txt(655,83,'Live',I,27);
+  times(3,i=>lifetime(97+i*99,158+i*79,[375,508,697][i],i===2));
+});
+card('Time since allocation',()=>{
+  tracks((y,i)=>{
+    box(223,y-24,483,48,K);
+    box(223,y-24,[160,275,470][i],48,i===2?G:M,N,7);
+    if(i===2)arrow(679,y,729,y,G);
+  });
+  txt(455,358,'Frames alive',I,32);
+});
+card('Two scene cycles',()=>{
+  for(const i of [0,1]){
+    const x=66+i*336;
+    box(x,44,308,312,K,D);
+    txt(x+154,102,'Scene '+(i+1),I,32);
+    lifetime(x+45,160,x+236);lifetime(x+109,224,x+263);
+  }
+  lifetime(189,298,692,true);
+});
+card('Resource lanes',()=>{
+  tracks((y,i)=>{
+    for(const j of [0,1,2]){
+      const a=222+j*172;
+      lifetime(a,y,a+109+(i===2&&j===2?42:0),i===2&&j===2);
+    }
+  });
+  timeAxis();
+});
+card('Texture outlives its owner',()=>{
+  robot(134,133,.8);tex(134,297,.43);
+  lifetime(249,132,504);lifetime(249,295,707,true);
+  txt(381,85,'Actor',M);txt(407,248,'Texture',G);
+  line(504,165,504,350,D,3,'6 8');
+});
+card('Allocation staircase',()=>{
+  grid(67,52,638,236,8,4,K);
+  path('M68 288H146V217H229V146H312V75H395V146H478V217H560',M,8);
+  arrow(560,217,703,217,G);
+  txt(617,165,'1 live',G,36);txt(381,356,'Active resources',I,35);
+});
+card('Created and freed',()=>{
+  for(const i of [0,1]){
+    const x=174+417*i;
+    txt(x,78,i?'Freed':'Created',I,34);
+    times(3,j=>{
+      const y=143+j*85;
+      if(i===1&&j===2)emptySlot(x,y,77,58);else tex(x,y,.36);
+    });
+  }
+  for(const i of [0,1,2])lifetime(260,143+i*85,i===2?512:502,i===2);
+});
+card('Lifetime brackets',()=>{
+  tracks((y,i)=>{
+    const x=225+i*49,b=483+i*77,c=i===2?G:M;
+    path('M'+(x+18)+' '+(y-24)+'h-18v48h18',c,6);
+    line(x,y,b,y,c,6);
+    if(i===2)arrow(b,y,715,y,c);
+    else path('M'+(b-18)+' '+(y-24)+'h18v48h-18',c,6);
+  });timeAxis();
+});
+card('Live at this frame',()=>{
+  marker(462,'Frame 42');
+  [[89,314],[168,607],[259,412],[321,711]].forEach(([x,u],i)=>{
+    const y=114+i*69;
+    lifetime(x,y,u,i===3);
+    if(u>462)dot(462,y,14,I,K,4);
+  });
+  txt(620,78,'2 live',G,31);
+});
+card('Resource waterfall',()=>{
+  times(7,i=>lifetime(67+i*61,60+i*41,i===4?709:264+i*66,i===4));
+  txt(387,365,'Load order',I,32);
+});
+card('Missing partner',()=>{
+  for(const i of [0,1,2]){
+    const y=85+i*113;
+    dot(106,y,29,K,M);path('M91 '+y+'h30m-15 -15v30',M,6);
+    lifetime(174,y,i===2?606:573,i===2);
+    if(i<2){dot(667,y,29,K,B);line(651,y,683,y,B,6)}
+    else txt(667,y+18,'?',G,55);
+  }
+});
+card('After cleanup',()=>{
+  tag(184,76,'Loaded',I,211);tag(594,76,'After',I,207);
+  times(3,i=>{
+    const y=154+i*82;
+    times(3,j=>box(93+j*67,y-26,51,51,i===2&&j===2?G:M,N,7));
+    times(3,j=>box(504+j*67,y-26,51,51,i===2&&j===2?G:K,D,7,2));
+  });
+  arrow(332,235,444,235,I);
+});
+card('One texture still live',()=>{
+  for(const i of [0,1,2]){
+    const y=91+i*96;
+    if(i===2)tex(105,y,.36);
+    if(!i)path('M66 117L104 59 144 117ZM66 117L116 94 144 117M104 59L116 94',B,4);
+    if(i===1)times(7,j=>{const h=[7,17,32,13,26,15,5][j];line(70+j*12,y-h,70+j*12,y+h,B,6)});
+    lifetime(192+i*77,y,[441,559,700][i],i===2);
+  }
+  txt(586,359,'Still live',G,32);
+});
+
+group='touch';number=0;
+function stick(x,y,s=1,dx=0,dy=0){
+  at(x,y,s,()=>{
+    dot(0,0,73,K,M,5);dot(0,0,48,N,D,3);
+    dot(dx,dy,30,M,K,3);
+  });
+}
+function buttons(x,y,s=1,active=3){
+  at(x,y,s,()=>[...'DBCA'].forEach((v,i)=>{
+    const a=i%2?37:-37,b=i>1?37:-37;
+    dot(a,b,31,i===active?G:K,G,3);
+    txt(a,b+10,v,i===active?K:I,28);
+  }));
+}
+function phone(x=390,y=200,s=1){
+  at(x,y,s,()=>{
+    box(-330,-164,660,328,K,I,45,6);
+    sun(0,0,1.59);robot(0,31,.78);
+    box(-307,-111,11,222,D,N,5);
+  });
+}
+function touchPoint(x,y,c=G){
+  dot(x,y,45,N,c,3);dot(x,y,30,N,c,4);dot(x,y,15,I,K,3);
+}
+function finger(x,y,a,s=1){
+  at(x,y,s,()=>{
+    path('M-23 142L-80 88Q-100 51 -68 51L-23 77V0Q-23 -43 23 -6V40L84 55Q106 60 106 90L95 152Z',K,6,G);
+    box(-12,-9,24,32,I,N,10);
+  },a);
+}
+card('Two thumbs on screen',()=>{
+  phone();stick(193,250,.99,-12,-17);buttons(585,250);
+  finger(178,230,33,.85);finger(624,287,-23,.72);
+});
+card('Virtual gamepad',()=>{
+  stick(200,188,1.54,19,-19);buttons(579,188,1.59);
+  txt(200,358,'Move',M,37);txt(579,358,'Actions',G,37);
+});
+card('Drag to steer',()=>{
+  stick(180,222,1.38);arrow(319,213,451,213,I);
+  stick(591,222,1.38,26,-30);arrow(635,164,704,85,M);
+  finger(178,219,15,.97);finger(629,180,-15,.97);
+});
+card('Tap settings',()=>{
+  phone();stick(199,264,.8);buttons(573,270,.8);
+  tag(540,104,'Settings',G,206);
+  touchPoint(632,134);finger(633,135,-9,.92);
+});
+card('Action button close-up',()=>{
+  buttons(303,189,2.04);touchPoint(381,265,I);
+  finger(382,260,-42,1.12);tag(579,124,'Tap A',G,186);
+});
+card('Play on a phone',()=>{
+  phone();stick(196,255,1.06,18,-17);buttons(578,255,1.06);
+  box(491,78,132,48,K);txt(557,110,'Settings',I,24);
+});
+card('Direction and tap',()=>{
+  stick(180,185,1.4,19,-19);arrow(236,121,300,57,M);
+  buttons(572,185,1.42);finger(624,236,-20,.92);
+  tag(178,342,'Drag',M,165);tag(471,342,'Tap',G,136);
+});
+card('Reach zones',()=>{
+  phone();faded(.46,()=>{dot(208,244,118,K);dot(571,244,118,K)});
+  for(const [x,c] of [[208,M],[571,G]])dot(x,244,116,N,c,5);
+  stick(208,244,1.03,-18,9);buttons(571,244,1.05);
+});
+card('Controller overlay',()=>{
+  scene(391,190,1.49);stick(144,233,1.23,16,-20);buttons(633,233,1.23);
+  line(241,357,541,357,I,8);
+});
+card('Move and press together',()=>{
+  grid(55,53,670,290,14,6,K);
+  stick(181,213,1.24,22,-17);buttons(594,213,1.24);
+  robot(382,162,.96);arrow(322,285,457,285,M);
+  finger(208,191,24,1.11);finger(640,258,-17,.81);
+});
