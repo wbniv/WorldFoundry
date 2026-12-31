@@ -37,8 +37,35 @@ For normalized level `u`, set the water height to **1.20 + 2.70 × u metres**. T
 
 1. Author a one-metre fill mesh with the pivot on its floor. Drive Z scale from the water height. Compute the surface Z once per tick. Move the horizontal cap and the crab root together using that value and the rig’s constant offset. Apply smoothing once, before splitting the signal. Keep small claw gestures local to the bones so the crab never hangs above a falling wave or sinks on an attack. Use the [pond’s scale and position writes](../../wflevels/bamboo_tipper_pond/generate.py) as the reference. Verify pivot preservation after export.
 2. Draw one tinted layer behind the crab. Keep opaque rails and thin highlights in front. Limit transparency to the water edge and local accents. Look for rear faces drawing over the shell, double edges, gaps below the fill and incorrect ordering at half height.
-3. Fit a **prelit strip** into every square base. Give it a matching vertical falloff on the back panel and a soft elliptical patch on the dark floor. Keep a constant pilot glow. Drive the size of a second, feathered accent from the same smoothed level. Stop it before the adjacent plinth. Test without a full-screen bloom pass.
-4. Use a dim ambient light and a shared key for shell relief. [A Lamp occupies one of three room light slots](../howto/lighting.md). Eight independently coloured pools therefore come from the authored surfaces. Compare one short-reach, shadowless fill Lamp across the centre pair only as a diagnostic. Drop it if the row looks uneven. In Blender, preview the emissive mesh, falloff and shell lighting at quiet, half and full. Document any runtime differences in the comparison sheet.
+
+## Give each tank its own light
+
+[Try the light switches in the study](2026-12-31-crab-tanks/index.html). Pause on a mixed chord, then toggle **Sills**, **Point lights**, **Surface light** and **Bloom** separately. Turn on **Rising pulse** and run **Solo sweep**. The browser approximates these effects in Canvas. The implementation below uses the existing [scene lighting system](../howto/lighting.md#follow-one-frame).
+
+**Start with one coloured Point per base, an emitting strip at the sill and a thin emitting lip at the surface.** Only the lip travels with the crab. Let the eye follow the two bright ends of each water column. Leave the middle dark enough to read the height from across the room.
+
+| Layer | What the viewer sees | How it runs |
+|---|---|---|
+| Sill | A thin line of light remains on in silence | Separate emitting material on each plinth. Scale its brightness from 0.40 at rest to 1.00 at full level. |
+| Point light | Colour pools on the floor and catches the bottom corners of the frame | Put a shadowless secondary Point just above the front of each sill. Start with 0.70 m reach and power scale 0.20–1.00. Adjust in Blender against the 1.25 m centre spacing. |
+| Surface light | A fine line catches both rails and outlines the wet legs | Use an emitting edge and two short end highlights on the moving cap. Drive their emission gently with height. Leave the crab’s eyes and claws sharp. |
+| Bloom | A soft fringe around the sill and surface highlights | Select emission-only bloom. Start with low intensity and one blur level. Keep **Scene bloom** off and exposure fixed. Inspect the isolated emission and blur views before increasing radius. |
+| Rising pulse · optional | A short band of light travels up the water after a strong attack | Move a feathered emitting strip behind the fill. Trigger on a rising crossing of 45%, allow one pulse per tank, fade it over 0.55 seconds and clamp the top to the moving waterline. Suppress it in reduced motion. |
+
+The engine has two distinct limits. Lamp lights share the directional slots. The [Point collection loop](../../wfsource/source/game/level.cc) and [renderer view data](../../wfsource/source/gfx/renderer_backend.hp) provide **one primary Point plus eight secondary Points**. Keep Primary light off and Light blocker unset on all eight. Leave the primary unused initially. An optional experiment could put a single pale primary just above the strongest crab, using a level margin and a hold time to prevent rapid switching. A primary reflection or shadow belongs to that one source. Avoid promising eight independent water reflections.
+
+The [original crab exporter](../../wflevels/crabs/generate.py) marks the shared material prelit and bakes vertex colour. Preserve that look on the shells. Use dedicated light-receiving materials on the plinth, floor and lower rails. Compare spill with **Receive local light** off and on. If the moving shell needs extra definition, test a small highlight mesh bound to the shell before changing the shared crab material. Match the native Blender Point power and custom distance, preview the emissive strips and compare the falloff in a paired screenshot.
+
+Reuse the [scripted controls](../reference/scripted-light-controls.md) on named actors. Here the Director has already applied the live switches and reduced-motion policy to the per-band scales.
+
+```forth
+: red-light ( -- )
+  RED_SILL_LEVEL read-mailbox INDEXOF_EMISSION_SCALE RED_SILL write-actor-mailbox
+  RED_SPILL_LEVEL read-mailbox INDEXOF_POINT_POWER_SCALE RED_POINT write-actor-mailbox
+  RED_EDGE_LEVEL read-mailbox INDEXOF_EMISSION_SCALE RED_EDGE write-actor-mailbox ;
+```
+
+Zero the Point scale to remove its pool while retaining the visible strip. Zero the strip scale for the opposite comparison. Use the existing LevelRenderSettings lighting group for shared bloom controls. Keep colour fixed per band, avoid global brightness swings and use steady light scales in reduced motion. Test the eight active Points on cast1 before committing to bloom quality. If direct lighting is too costly, compare the same scene with local floor patches and emitting sills alone.
 
 ## From a sample to the waterline
 
@@ -90,14 +117,16 @@ Create a desktop bridge check like [Choir’s](../../wflevels/crab_choir/check.p
 | Response | Quick rise, gentle fall | Slow, normal and fast presets. Reduced motion always wins |
 | Water surface | On | Hold height and toggle ripple detail |
 | Crab motion | On | Disable claw and leg gestures only. The shell always travels with the surface |
-| Base lights | On | Toggle the luminous sills, spill and accents as one group |
+| Sills, Point lights and Surface light | On | Switch each layer independently without affecting the waterline |
+| Bloom | Low | Compare off and on with the same point powers and exposure |
+| Rising pulse | Off | Compare with a single travelling accent on each strong rise |
 | Bubbles | Sparse | Compare off, sparse and full inside the current water bounds |
 | Camera | Fixed | Diagnostic orbit checks corners, side walls and sorting |
 | Show framerate | Off | Turn on for internal measurements |
 
 Reduced motion keeps the camera fixed, removes rocking, ripples and travelling bubbles, slows both rates to 3 per second and holds the base light steady. Both crab and surface still rise and fall together. Start with the existing settings mechanism and mailbox operations. Any engine change needs a separate discussion.
 
-**Screenshots** · Store `solo-01.png` through `solo-08.png`, `alternating.png`, a three-frame strip of the Fiddler rising, cresting and falling with its surface, a matched `lights-off.png` and `lights-on.png` pair, `reduced.png` and `expired.png`. Assemble a labelled contact sheet. Check that each isolated pulse moves exactly one tank and one crab.
+**Screenshots** · Store `solo-01.png` through `solo-08.png`, `alternating.png`, a three-frame strip of the Fiddler rising, cresting and falling with its surface, a matched `lights-off.png` and `lights-on.png` pair, `reduced.png` and `expired.png`. For lighting, freeze the alternating pattern and capture sills alone, Point spill alone, surface light alone, all three with bloom off, and all three with bloom on. Check the dark gaps and look for a missing eighth light or a capacity warning. Assemble a labelled contact sheet. Check that each isolated pulse moves exactly one tank and one crab.
 
 ### 3 · Connect Homeboard and package the Dream
 

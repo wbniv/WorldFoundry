@@ -12,6 +12,7 @@ button[aria-pressed=true]{color:#061a1d;background:#8eecdb}button:hover{border-c
 canvas{display:block;width:100%;border-radius:14px;margin:16px 0 0}#mix{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));padding:14px 5%;gap:1%}
 label{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}input{width:90%;cursor:pointer}
 output{font:13px monospace}p{color:#a3bacf;font-size:14px;margin:8px 0}footer{border-top:1px solid #20354b;padding-top:9px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+@media(min-width:1000px){main{max-width:clamp(972px,calc(177.78vh - 385px),1260px);padding:10px 2vw}canvas{margin-top:8px}#mix{padding-top:9px;padding-bottom:9px}footer{gap:8px;justify-content:center}footer p{width:100%;text-align:center;margin:0}}
 @media(max-width:760px){#mix{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:16px 0}main{padding:12px}button{padding:7px 10px}}
 </style>
 <main>
@@ -19,7 +20,7 @@ output{font:13px monospace}p{color:#a3bacf;font-size:14px;margin:8px 0}footer{bo
 <nav aria-label="Test pattern"><button id="mixing" aria-pressed="true">Ensemble</button><button id="sweep">Solo sweep</button><button id="quiet">Quiet</button><button id="loud">All high</button><button id="freeze">Pause</button></nav></header>
 <canvas width="1600" height="900" aria-label="Eight illuminated square water columns, one crab riding each waterline, from bass at left to treble at right"></canvas>
 <section id="mix" aria-label="Manual band levels"></section>
-<footer><button id="glow" aria-pressed="true">Base lights</button><button id="motion">Reduce motion</button><p>Silent simulation · Drag a slider to lift a crab on its own waterline. Controls sit outside the TV picture.</p></footer>
+<footer><button id="glow" aria-pressed="true">Sills</button><button id="spill" aria-pressed="true">Point lights</button><button id="rim" aria-pressed="true">Surface light</button><button id="bloom" aria-pressed="true">Bloom</button><button id="pulse" aria-pressed="false">Rising pulse</button><button id="motion">Reduce motion</button><p>Silent study · Drag a slider to lift a crab. Toggle the simulated lights separately. Try Solo sweep with Rising pulse.</p></footer>
 </main>
 <script>
 const $=id=>document.getElementById(id), c=document.querySelector('canvas').getContext('2d');
@@ -69,19 +70,34 @@ function crab(i,a,t,surface){
  }
  c.restore();c.restore()
 }
+const fx={spill:true,rim:true,bloom:true,pulse:false},pulses=Array(8).fill(-1);
 function tank(i,v,t){
- const h=hue[i],x=170+i*180,y=560-386*v,a=reduced?0:v,g=lit?.53+.37*v:0;
+ const h=hue[i],x=170+i*180,y=560-386*v,a=reduced?0:v,g=.43+.49*(reduced?.35:v);
  c.save();c.translate(x,0);
- if(lit){halo(0,751,168,66,H(h,65,g));halo(0,765,75,176,H(h,57,.19*g))}
+ if(fx.spill){halo(0,751,121,62,H(h,65,g));halo(0,765,78,176,H(h,57,.22*g))}
  box(-77,732,154,26,grad(0,732,0,758,'#69859c','#253347','#081323'));
- box(-72,738,144,5,lit?H(h,76):'#596573');
+ box(-72,738,144,5,lit?H(h,64+28*g):'#596573');
  box(-72,88,144,644,grad(-72,0,72,0,'#aacaff21','#679bb108','#b5d4f01b'));
  path([[-72,88],[-62,99],[62,99],[72,88],[-72,88]],'#81adca77',2);
  path([[-72,732],[-62,718],[62,718],[72,732]],'#9ed7ee99',2);
  for(let s of [-1,1])box(62*s,99,1,618,'#b0c9df38');
  box(-70,y,140,731-y,grad(0,y,0,731,H(h,63,.83),H(h,40,.45),H(h,35,.67)));
  box(-70,y,140,731-y,grad(-70,0,70,0,H(h,82,.31),H(h,56,.04),H(h,56,.03),H(h,78,.26)));
- if(lit){halo(0,710,102,232,H(h,72,.89*g));halo(0,732,102,96,H(h,88,g))}
+ if(fx.spill){
+  halo(0,707,109,102,H(h,72,g));
+  for(const side of [-1,1])box(side*69-2,644,4,87,grad(0,644,0,731,H(h,84,0),H(h,88,g)));
+ }
+ if(fx.pulse&&!reduced&&pulses[i]>=0){
+  const u=pulses[i],level=715-(707-y)*u;
+  c.save();c.beginPath();c.rect(-70,y,140,730-y);c.clip();
+  halo(0,level,105,57,H(h,87,.65*Math.sin(u*Math.PI)));
+  c.restore();
+ }
+ if(fx.rim){
+  const power=reduced?.55:.4+.45*v;
+  if(fx.bloom)halo(0,y-3,117,65,H(h,73,power));
+  for(const side of [-1,1])box(side*69-2,y-7,4,26,H(h,91,power));
+ }
  for(let j=0;j<20;j++){
   let z=(j*97+i*37+t*(29+(j%4)*9))%600,b=694-z;
   if(b<=y+10)continue;
@@ -93,14 +109,14 @@ function tank(i,v,t){
  path([[-61,y-7],[61,y-7]],H(h,85),1.6);
  crab(i,a,t,y);
  box(-69,y,138,30,grad(0,y,0,y+30,H(h,52,.46),H(h,58,0)));
- path(wave.slice(0,12),H(h,92),3.6);path(wave.slice(24),H(h,92),3.6);
+ path(wave.slice(0,12),fx.rim?H(h,95):H(h,72),fx.rim?4:1.8);path(wave.slice(24),fx.rim?H(h,95):H(h,72),fx.rim?4:1.8);
  path(wave.slice(11,25),H(h,90,.55),1.8);
  box(-72,88,144,644,grad(-72,0,72,0,'#f0ffff38','#eaffff08','#bffaff00','#bffaff00','#ffffff13'));
  box(-66,105,3,605,'#dffaff44');box(-59,112,7,522,'#dffaff0f');
  for(let j=0;j<=20;j++)box(68-(j%5?5:12),174+j*19.3,j%5?5:12,1.5,'#e0faff94');
  for(let s of [-1,1])box(71*s-1,88,2,644,'#d6f2ff94');
  box(-73,85,146,4,'#a8caddaa');box(-71,90,142,2,'#e7fbffb0');
- if(lit){halo(0,731,108,22,H(h,72,g));box(-67,728,134,5,H(h,90))}
+ if(lit){if(fx.bloom)halo(0,731,131,66,H(h,74,g));box(-67,728,134,5,H(h,68+g*28))}
  c.restore()
 }
 let vals=[.81,.38,.66,.19,.89,.48,.25,.58],goals=vals.slice(),pattern='mixing',paused=false,lit=true,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -133,6 +149,10 @@ function step(now){
    let w=time*(1.7+i*.18)+i*2.31;
    if(pattern!=='manual')goals[i]=pattern==='quiet'?0:pattern==='loud'?1:pattern==='sweep'?Number(Math.floor(time/1.35)%8===i):.42+.29*Math.cos(w)+.20*Math.sin(time*5+i);
    let d=Math.max(0,goals[i])-v;
+   if(pulses[i]>=0){
+    pulses[i]+=dt/.55;
+    if(pulses[i]>=1)pulses[i]=-1;
+   }else if(fx.pulse&&!reduced&&v<.45&&v+d*Math.min(1,dt*12)>=.45)pulses[i]=0;
    vals[i]+=d*Math.min(1,dt*(reduced?3:d>0?12:4));
   });draw()
  }requestAnimationFrame(step)
@@ -140,6 +160,11 @@ function step(now){
 for(let key of ['mixing','sweep','quiet','loud'])$(key).onclick=()=>{setPattern(key);paused=false;$('freeze').textContent='Pause'};
 $('freeze').onclick=()=>{paused=!paused;$('freeze').textContent=paused?'Resume':'Pause'};
 $('glow').onclick=()=>{lit=!lit;$('glow').setAttribute('aria-pressed',lit);draw()};
+for(const id of Object.keys(fx))$(id).onclick=()=>{
+ fx[id]=!fx[id];$(id).setAttribute('aria-pressed',fx[id]);
+ if(id==='pulse')pulses.fill(-1);
+ draw()
+};
 $('motion').setAttribute('aria-pressed',reduced);
 $('motion').onclick=()=>{reduced=!reduced;$('motion').setAttribute('aria-pressed',reduced);draw()};
 draw();requestAnimationFrame(step)
