@@ -62,7 +62,7 @@ def test_gallery_art_and_languages():
             'mm_practice', 'mm_practice_blender', 'mm_practice_blender_rt',
             'style_flat_anime', 'style_flat_realistic'} <= images & disabled
     assert {'level-picker', 'desktop-builds', 'packed-audio', 'level-menu',
-            'local-ci', 'blender-test-matrix', 'individual-game-apps',
+            'short-menu-presses', 'local-ci', 'blender-test-matrix', 'individual-game-apps',
             'frame-rate-mailbox', 'show-framerate', 'soundfont-subsets',
             'desktop-navigation', 'hold-to-repeat', 'smoke-detail',
             'device-performance-tiers'} <= disabled

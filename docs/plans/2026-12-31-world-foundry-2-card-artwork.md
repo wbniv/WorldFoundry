@@ -1,6 +1,6 @@
 # World Foundry 2.0 card artwork
 
-**91 feature proofs and 71 demo previews** for the [release page](../release-2/index.html). Review each image at card size, then compare it with the brief. Use actual engine frames for runtime visuals. Keep diagrams for code, data flow and technical explanations.
+**90 feature proofs and 71 demo previews** for the [release page](../release-2/index.html). Review each image at card size, then compare it with the brief. Use actual engine frames for runtime visuals. Keep diagrams for code, data flow and technical explanations.
 
 [Graphics](#graphics) · [Settings](#settings) · [Platforms](#platforms) · [Editor](#editor) · [Engine](#engine) · [Tools](#tools) · [Scripting](#scripting) · [Languages](#languages) · [Demos](#demo-review)
 
@@ -27,6 +27,15 @@ Runtime cards use World Foundry captures. A static view shows the scene used to 
 The [snow generator](../howto/cuckoo-clock-village/smoke-and-translucency/translucency.py) makes 70 flakes per mesh from crossed triangles. The [Gompa director](../../wflevels/monastery_village/timeline.py) moves eight meshes. For the new Particle effects card, the desktop player ran at 20:15:30 with Snowfall set to On. Keep a single condo walkthrough and the seven language examples.
 
 The frame rate sparkline uses the [Walden Pond measurements](../diagnostics/walden-smoke-2026-12-24/README.md) from the `full1` series in one-second intervals. The live HUD shows the current number.
+
+## Automatic TV resolution alternatives
+
+| One scene, two displays | Matched Færy Garden frames |
+|---|---|
+| <img src="2026-12-31-world-foundry-2-card-artwork/auto-displays.svg" width="392" alt="Auto renders at 800 × 450 for both 1080p and 4K displays"> | <img src="../diagnostics/faery-garden-gpu-2026-12-22/800x450.png" width="196" alt="800 × 450 scene"><img src="../diagnostics/faery-garden-gpu-2026-12-22/1280x720.png" width="196" alt="1280 × 720 scene"> |
+| **Recommended.** The same scene resolution feeds both displays on Chromecast. Keep the 4K badge on the separate display support card. | **Capture comparison.** Compare 800 × 450 and 1280 × 720 at the same output size. Enlarge the clock face to make the difference visible. [Interactive comparison](../diagnostics/faery-garden-gpu-2026-12-22/index.html) |
+
+A third option is a capture of the Auto control over gameplay. Verify the selected mode against the [Chromecast scene resolution measurements](2026-12-22-chromecast-auto-resolution.md). Keep the current card until an alternative is selected.
 
 ## Editor artwork alternatives
 
@@ -75,8 +84,7 @@ Only visible cards appear below. To restore a hidden card, change its `enabled` 
 | <img src="2026-10-06-runtime-colour-picker/evidence/colour-palette-phone.png" width="138" alt="Color picker · Phone palette with the custom colour view available for comparison."> | **Color picker** · Capture<br>Phone palette with the [custom colour view](2026-10-06-runtime-colour-picker/evidence/colour-custom-phone.png) available for comparison.<br>**Brief** · Show a picker selection beside the same object before and after the change. Keep the selected swatch visible. |
 | <img src="../release-2/media/frame-rate.svg" width="352" alt="One minute of measured FPS on Chromecast 1 with full smoke detail in Walden Pond. Each dip marks a train crossing."> | **Frame rate** · Measured data<br>One minute of measured FPS on Chromecast 1 with full smoke detail in Walden Pond. Each dip marks a train crossing. |
 | <img src="../diagnostics/about-pages-2026-12-21/monastery_village-landscape.png" width="352" alt="About sheets · Cloudgate Gompa’s information page with the scene name, artwork and description."> | **About sheets** · Capture<br>Cloudgate Gompa’s information page with the scene name, artwork and description.<br>**Brief** · Pair an Aquarium subject with its own open information sheet. Crop to its heading and first readable fact. |
-| <img src="2026-12-31-world-foundry-2-card-artwork/short-menu-presses.svg" width="352" alt="A brief tap between two frame boundaries reaches the menu."> | **Short menu presses** · Diagram<br>A brief tap between two frame boundaries reaches the menu.<br>**Brief** · Place a narrow input pulse between two frame ticks and mark the next menu response. |
-| <img src="2026-12-31-world-foundry-2-card-artwork/readable-menus.svg" width="352" alt="Atkinson Hyperlegible Next distinguishes capital I, lowercase l, one, O and zero"> | **Readable menus** · Type study<br>Outlined glyphs from the project’s Atkinson Hyperlegible Next SemiBold font, followed by a sample menu row.<br>**Brief** · Typeset similar glyphs such as I, l and 1 in the actual menu face at large scale above one real menu row. |
+| <img src="2026-12-31-world-foundry-2-card-artwork/readable-menus.svg" width="352" alt="Atkinson Hyperlegible Next distinguishes capital I, lowercase l, one, O and zero"> | **Atkinson Hyperlegible Next** · Type study<br>Outlined glyphs from the project’s Atkinson Hyperlegible Next SemiBold font, followed by a sample menu row.<br>**Brief** · Typeset similar glyphs such as I, l and 1 in the actual menu face at large scale above one real menu row. |
 | <img src="2026-12-02-icelandic-cuckoo-village/loading-lava-p050-panel.png" width="352" alt="Loading progress · The loading bar from Yule Lads’ Cove. Compare early and late stages."> | **Loading progress** · Capture<br>The loading bar from Yule Lads’ Cove. Compare [early](2026-12-02-icelandic-cuckoo-village/loading-lava-p012-panel.png) and [late](2026-12-02-icelandic-cuckoo-village/loading-lava-p090-panel.png) stages.<br>**Brief** · Sample two points from one Clocks load. Keep the progress indicator and scene identity aligned. |
 | <img src="2026-12-31-world-foundry-2-card-artwork/property-catalog.svg" width="352" alt="Two objects receive one field definition and maintain independent values."> | **Property catalog** · Diagram<br>Two objects receive one field definition and maintain independent values.<br>**Brief** · Connect one property definition to two objects with independent sliders set to different positions. |
 

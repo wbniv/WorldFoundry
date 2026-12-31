@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" width="780" height="400" font-family="DejaVu Sans,sans-serif" text-anchor="middle" font-weight="bold">
+ <title>Auto renders the scene at 800 × 450 for either display</title>
+ <rect width="780" height="400" fill="#10202a"/>
+ <rect x="175" y="29" width="430" height="80" rx="15" fill="#173f50" stroke="#83edc4" stroke-width="4"/>
+ <text x="390" y="82" fill="#83edc4" font-size="38">Auto · 800 × 450</text>
+ <path d="M390 110V140H215V176M390 140H565V176M202 161L215 176 228 161M552 161L565 176 578 161" stroke-width="5" fill="none" stroke="#83edc4"/>
+ <defs><g id="tv">
+  <rect x="-132" width="264" height="148" rx="8" fill="#173f50" stroke="#f2ede6" stroke-width="6"/>
+  <path d="M-128 108L-55 42 18 112 76 65 128 116V144H-128Z" fill="#101e31"/>
+  <circle cx="62" cy="36" r="17" fill="#ffd598"/>
+  <path d="M-100 168L-82 151M100 168L82 151" stroke="#f2ede6" stroke-width="7"/>
+ </g></defs>
+ <use href="#tv" x="215" y="195"/><use href="#tv" x="565" y="195"/>
+ <g font-size="38" fill="#f2ede6"><text x="215" y="307">1080p</text><text x="565" y="307">4K</text></g>
+</svg>

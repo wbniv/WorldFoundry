@@ -828,6 +828,7 @@
     "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/shared-documents.svg"
   },
   "short-menu-presses": {
+    "enabled": false,
     "inputs": [
       "docs/plans/2026-12-31-world-foundry-2-card-artwork/draw.mjs"
     ],
