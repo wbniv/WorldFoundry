@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>World Foundry 2.0 preview palette</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body {padding:2rem}
+main {display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+div {display:flex;align-items:center;gap:12px}
+i {outline:1px solid var(--muted);background:repeating-conic-gradient(gray 0 25%, white 0 50%) 0/16px 16px}
+b {display:block;width:64px;height:42px}
+</style>
+<h2>Preview palette</h2>
+<p>sRGB values from style.css · Alpha shown over a checkerboard</p>
+<main></main>
+<script>
+const colors = [
+  "#1a1714",
+  "#241f1b",
+  "#f2ede6",
+  "#b8aea3",
+  "#463e37",
+  "#f80000",
+  "#ff6152",
+  "#110f0e",
+  "rgba(17,15,14,.88)",
+  "transparent",
+  "#110f0ed9",
+  "#110f0e55",
+  "white",
+  "black",
+  "#110f0ecc",
+  "#ffffff80",
+  "#62574d",
+  "#584e44",
+  "#d0c7bd",
+  "#000c"
+];
+for (const color of colors) {
+  if (!CSS.supports('color', color)) continue;
+  const row = document.createElement('div');
+  const tile = document.createElement('i');
+  const preview = document.createElement('b');
+  preview.style.background = color;
+  tile.append(preview);
+  row.append(tile, color);
+  document.querySelector('main').append(row);
+}
+</script>
+</html>

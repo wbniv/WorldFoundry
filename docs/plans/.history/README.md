@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/1a2417467) | Index the maple trunk study and illustrated camera tour |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/5144a23f8) | Illustrate the maple view, controls, branching and leaf growth |
 | [2026-12-30](https://github.com/wbniv/WorldFoundry/commit/66e1d9267) | Lamps: one lamp's ring shadows hold 30 fps on cast1 |
 | [2026-12-30](https://github.com/wbniv/WorldFoundry/commit/8a4b1a073) | Engine limits: all five checks pass on the desktop |
@@ -222,6 +223,10 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+1a2417467	author	Will Norris
+1a2417467	added	2
+1a2417467	deleted	1
+1a2417467	files	1
 5144a23f8	author	Will Norris
 5144a23f8	added	1
 5144a23f8	deleted	0
