@@ -109,9 +109,9 @@ PALETTE = {
 }
 
 
-def crab(kind, size):
+def crab(kind, size, *, mesh_factory=Mesh):
     body, leg, trim, claw = PALETTE[kind]
-    m = Mesh()
+    m = mesh_factory()
     m.joint("root", (0, 0, 0), None)
     spider = kind == "Spider"
     blue = kind == "Blue"

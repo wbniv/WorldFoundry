@@ -441,10 +441,10 @@
   },
   "crab_tanks": {
     "input_hashes": {
-      "wflevels/crab_choir/level.py": "39d737a20b8be510b3885b4a46c4c61a8a2dd31c3472d599b74174bb8af6e59e",
-      "wflevels/crab_tanks/director.fth": "deea6441f7d229686726c9a8889106baaecb071a8e2e123814aae1fa434cddb4",
-      "wflevels/crab_tanks/tanks.py": "e9add4d33d598f60c4fe3dc72ba64100a043289e137721d02860d1ed1dd8aec3",
-      "wflevels/crabs/model.py": "9033f83a3ee8dbbcc11955123a01f1e540633849580696cb881f7ffd2c60d918"
+      "wflevels/crab_choir/level.py": "9e0f2b9c3d35f443501118540c4f06d1d94dbc0ba95e97cb96f3dcb1e6042e57",
+      "wflevels/crab_tanks/director.fth": "c09c281042695f0a3af4b71fe3319cc79559b8c5b2a04a1144523603e511db29",
+      "wflevels/crab_tanks/tanks.py": "e09be79cc16a93584dc2de9aa161b7c3e9c9f256706f0a9d420b26728e2b3f35",
+      "wflevels/crabs/model.py": "a7799cfeedb5a8238c2960cf5effb0238e3f9fb40967908c279464d3dc303ed6"
     },
     "inputs": [
       "wflevels/crab_tanks/tanks.py",
@@ -452,10 +452,10 @@
       "wflevels/crab_choir/level.py",
       "wflevels/crabs/model.py"
     ],
-    "output_hash": "08e5866fbbaff1472174bdc43ca5b623a1e9cbb0cc28dd2f8f2ea230dd265eaf",
+    "output_hash": "14eb668662d0dd100e1ee1646e7bf91e3f68f205c21bba33b58df336236d5602",
     "quality": 86,
-    "source": "docs/diagnostics/2026-12-31-crab-tanks/mix.png",
-    "source_hash": "8d5f0fd0f5306db38049af85daaec53300ff1ad99c2da684b1c99ca79d2a1891",
+    "source": "docs/diagnostics/2027-01-01-crab-tanks/mix.png",
+    "source_hash": "149f3d8afe91c45d1945fa086a020c16489eb471e5bd3481723e0a01341aaa7f",
     "width": 860
   },
   "crabs": {

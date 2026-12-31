@@ -18,6 +18,25 @@ HUES = ('ff3256','ff842b','ffda32','31eda1','18e7e5','269eff','885aff','ff51bd')
 QUIET, TRAVEL = 1.2, 2.7
 
 
+class TankMesh(Mesh):
+    """Keep the joints and silhouette while simplifying details only a few pixels wide."""
+
+    def ball(self, p, r, c, n=9, m=5):
+        # Keep the broad shell and the two eye highlights legible at TV distance.
+        if n >= 16:
+            n, m = 10, 5
+        elif max(r) >= .15:
+            n, m = 7, 4
+        elif self.current.endswith("eye") and max(r) > .06:
+            n, m = 7, 4
+        else:
+            n, m = 4, 2
+        super().ball(p, r, c, n, m)
+
+    def rod(self, a, b, r, t, c, n=6):
+        super().rod(a, b, r, t, c, 4)
+
+
 def panel(m, points, colours):
     m.faces.append(tuple(m.vertex(p, col) for p, col in zip(points, colours)))
 
@@ -125,10 +144,16 @@ def tower(i, kind, x, frames, feet):
     # Scale each full rig independently. Legs cross the surface, eyes clear it.
     raw=singer(kind,1.)
     size=.46/max(abs(v[0]) for v in raw.points)
-    m=singer(kind,size)
+    m=singer(kind,size,mesh_factory=TankMesh)
     offset=-(.48 if kind=='Spider' else .18)*size
-    obj=place('Crab'+kind,m,(x,-.1,QUIET+offset))
+    pos=(x,-.1,QUIET+offset)
+    obj=place('Crab'+kind,m,pos,**{'Visibility Mailbox':260})
     bones=bind(obj,m)
+    original=singer(kind,size)
+    detail=place('Detail'+kind,original,pos,**{'Visibility Mailbox':261})
+    detail_bones=bind(detail,original)
+    assert bones==detail_bones and m.joints==original.joints
+    detail.hide_render=True
     return pose(kind,bones),10+3*len(bones)+2*(kind=='Decorator'),offset
 
 
@@ -169,7 +194,7 @@ def build(out):
     settings=field_ids('CrabTanksSettings')
     lighting=field_ids('LevelRenderSettings')
     words=[]
-    for field in ('Response','Crab motion','Water surface','Bubbles','Camera drift','Test pattern',
+    for field in ('Response','Crab motion','Full crab detail','Water surface','Bubbles','Camera drift','Test pattern',
                   'Sills','Point lights','Surface light','Rising pulse','Reflection'):
         source='LevelRenderSettings' if field=='Reflection' else 'CrabTanksSettings'
         index=(lighting if field=='Reflection' else settings)[field]
@@ -184,12 +209,13 @@ def build(out):
         for prefix,fn in [('Fill','fill-water'),('Edge','edge-light'),('Cap','cap-water'),('Air','bubbles-up'),
                           ('Pulse','accent'),('Point','spill'),('Sill','sill-light')]:
             cues.append(f'{ids[prefix+kind]} {fn}')
-        crab=ids['Crab'+kind]
-        cues.append(f'{offset:.6f} {crab} ride pose-{kind} 700 {count} 8 {crab} deform-block {800+i} !c')
+        crab,detail=ids['Crab'+kind],ids['Detail'+kind]
+        cues.append(f'261 @c if {detail} else {crab} then >r '
+                    f'{offset:.6f} r@ ride pose-{kind} 700 {count} 8 r> deform-block {800+i} !c')
     words.append(': tanks setup\n'+'\n'.join(cues)+'\nchoose ;\ntanks\n')
     script='\n'.join(words)
     director['wf_Script']=script
-    assert ids['Director']==3 and len(ids)==78,ids
+    assert ids['Director']==3 and len(ids)==86,ids
     (out/'director.fth').write_text(script)
     ok,msg=export_scene_to_lev(bpy.context,str(out/'crab_tanks.lev'))
     if not ok:

@@ -1,0 +1,125 @@
+{
+  "workflow": "profile",
+  "app": "crab-tanks",
+  "runs": 1,
+  "duration": 535,
+  "panel": "require-hidden",
+  "input_script": [
+    {
+      "at": 6,
+      "capture": "initial"
+    },
+    {
+      "at": 10,
+      "key": "DPAD_RIGHT",
+      "action": "hold",
+      "ms": 75
+    },
+    {
+      "at": 40,
+      "key": "DPAD_RIGHT",
+      "action": "hold",
+      "ms": 75
+    },
+    {
+      "at": 70,
+      "key": "DPAD_RIGHT",
+      "action": "hold",
+      "ms": 75
+    },
+    {
+      "at": 100,
+      "key": "DPAD_RIGHT",
+      "action": "hold",
+      "ms": 75
+    },
+    {
+      "at": 130,
+      "key": "DPAD_RIGHT",
+      "action": "hold",
+      "ms": 75
+    },
+    {
+      "at": 160,
+      "key": "DPAD_RIGHT",
+      "action": "hold",
+      "ms": 75
+    },
+    {
+      "at": 190,
+      "key": "DPAD_RIGHT",
+      "action": "hold",
+      "ms": 75
+    },
+    {
+      "at": 220,
+      "key": "DPAD_RIGHT",
+      "action": "hold",
+      "ms": 75
+    },
+    {
+      "at": 250,
+      "key": "DPAD_RIGHT",
+      "action": "hold",
+      "ms": 75
+    },
+    {
+      "at": 280,
+      "key": "DPAD_RIGHT",
+      "action": "hold",
+      "ms": 75
+    },
+    {
+      "at": 310,
+      "key": "DPAD_RIGHT",
+      "action": "hold",
+      "ms": 75
+    },
+    {
+      "at": 340,
+      "key": "DPAD_RIGHT",
+      "action": "hold",
+      "ms": 75
+    },
+    {
+      "at": 370,
+      "key": "DPAD_RIGHT",
+      "action": "hold",
+      "ms": 75
+    },
+    {
+      "at": 400,
+      "key": "DPAD_RIGHT",
+      "action": "hold",
+      "ms": 75
+    },
+    {
+      "at": 430,
+      "key": "DPAD_RIGHT",
+      "action": "hold",
+      "ms": 75
+    },
+    {
+      "at": 460,
+      "key": "DPAD_RIGHT",
+      "action": "hold",
+      "ms": 75
+    },
+    {
+      "at": 490,
+      "key": "DPAD_RIGHT",
+      "action": "hold",
+      "ms": 75
+    },
+    {
+      "at": 520,
+      "key": "DPAD_RIGHT",
+      "action": "hold",
+      "ms": 75
+    },
+    {
+      "at": 524,
+      "capture": "end"
+    }
+  ]
+}

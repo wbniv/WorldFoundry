@@ -2,6 +2,8 @@
 
 Use Crab Choir’s receiver when eight frequency bands and a reduced-motion flag
 are enough to drive your level. Signal Cathedral and [Crab Tanks](../../wflevels/crab_tanks/README.md) share the receiver. Crab Tanks moves each water surface and its crab together and uses a separate Point light for each band.
+[Compare full and light crab detail on both Chromecasts](../diagnostics/2027-01-01-crab-tanks/README.md).
+
 [Android verification](../diagnostics/2026-12-31-crab-tanks/README.md) covers both Chromecast displays and the quiet scene’s frame rate.
 
 You can give it a separate Android package, art and Director without changing

@@ -5,13 +5,13 @@ import bpy
 
 here = Path(__file__).resolve().parent
 sys.path.insert(0, str(here.parent / "crabs"))
-from generate import actor, bind, crab, export_scene_to_lev, place, wf_blender
+from generate import Mesh, actor, bind, crab, export_scene_to_lev, place, wf_blender
 
 cast = ("Red", "Spider", "Fiddler", "Ghost", "Decorator", "Female", "Blue", "Bubbler")
 
 
-def singer(kind, size):
-    m = crab(kind, size)
+def singer(kind, size, *, mesh_factory=Mesh):
+    m = crab(kind, size, mesh_factory=mesh_factory)
     # The first four rings are a baked patch of ground under the land animals.
     if kind != "Blue":
         m.faces = [face for face in m.faces if min(face) >= 64]

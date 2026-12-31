@@ -1,0 +1,570 @@
+frame-window: start-ns=36765824950862 end-ns=36770845916490
+frame-profile: director frames=137 mean=2.1110 p50=1.9923 p95=2.1593 max=6.9284 cpu-ms
+frame-profile: total frames=137 mean=26.7524 p50=25.2823 p95=29.1793 max=116.4766 cpu-ms
+frame-count: triangles frames=137 mean=23188.000 max=23188
+frame-count: upload-bytes frames=137 mean=4663512.000 max=4663512
+frame-window: start-ns=36770845916490 end-ns=36775873890784
+frame-profile: director frames=148 mean=2.2749 p50=2.0102 p95=3.6750 max=7.0320 cpu-ms
+frame-profile: total frames=148 mean=26.4147 p50=25.4601 p95=30.7759 max=37.6417 cpu-ms
+frame-count: triangles frames=148 mean=23188.000 max=23188
+frame-count: upload-bytes frames=148 mean=4663512.000 max=4663512
+frame-window: start-ns=36775873890784 end-ns=36780905635036
+frame-profile: director frames=145 mean=2.4637 p50=1.9971 p95=5.7769 max=7.2767 cpu-ms
+frame-profile: total frames=145 mean=26.6428 p50=25.4473 p95=32.6241 max=37.6354 cpu-ms
+frame-count: triangles frames=145 mean=23188.000 max=23188
+frame-count: upload-bytes frames=145 mean=4663512.000 max=4663512
+frame-window: start-ns=36780905635036 end-ns=36785927955955
+frame-profile: director frames=149 mean=2.1719 p50=1.9956 p95=3.2760 max=6.9235 cpu-ms
+frame-profile: total frames=149 mean=26.0182 p50=25.2953 p95=29.2710 max=34.8710 cpu-ms
+frame-count: triangles frames=149 mean=23188.000 max=23188
+frame-count: upload-bytes frames=149 mean=4663512.000 max=4663512
+frame-window: start-ns=36785927955955 end-ns=36790949726166
+frame-profile: director frames=150 mean=2.1053 p50=1.9946 p95=2.1556 max=5.9795 cpu-ms
+frame-profile: total frames=150 mean=25.9507 p50=25.3697 p95=27.9671 max=31.5039 cpu-ms
+frame-count: triangles frames=150 mean=23188.000 max=23188
+frame-count: upload-bytes frames=150 mean=4663512.000 max=4663512
+frame-window: start-ns=36790949726166 end-ns=36795985955502
+frame-profile: director frames=149 mean=2.1301 p50=2.0122 p95=2.1836 max=7.3376 cpu-ms
+frame-profile: total frames=149 mean=26.5215 p50=26.4426 p95=29.4750 max=32.6943 cpu-ms
+frame-count: triangles frames=149 mean=23188.000 max=23188
+frame-count: upload-bytes frames=149 mean=4663512.000 max=4663512
+frame-window: start-ns=36795985955502 end-ns=36801009746379
+frame-profile: director frames=147 mean=2.2162 p50=1.9990 p95=3.6498 max=7.1222 cpu-ms
+frame-profile: total frames=147 mean=26.4137 p50=25.5854 p95=28.8557 max=39.1980 cpu-ms
+frame-count: triangles frames=147 mean=23188.000 max=23188
+frame-count: upload-bytes frames=147 mean=4663512.000 max=4663512
+frame-window: start-ns=36801009746379 end-ns=36806024890423
+frame-profile: director frames=147 mean=2.2129 p50=2.0110 p95=2.2718 max=7.4303 cpu-ms
+frame-profile: total frames=147 mean=26.6080 p50=26.2689 p95=29.6090 max=36.3454 cpu-ms
+frame-count: triangles frames=147 mean=23188.000 max=23188
+frame-count: upload-bytes frames=147 mean=4663512.000 max=4663512
+frame-window: start-ns=36806024890423 end-ns=36811039006009
+frame-profile: director frames=147 mean=2.2260 p50=2.0194 p95=3.4883 max=6.9908 cpu-ms
+frame-profile: total frames=147 mean=26.4447 p50=25.6228 p95=31.0499 max=33.3870 cpu-ms
+frame-count: triangles frames=147 mean=23188.000 max=23188
+frame-count: upload-bytes frames=147 mean=4663512.000 max=4663512
+frame-window: start-ns=36811039006009 end-ns=36816042633845
+frame-profile: director frames=148 mean=2.1492 p50=2.0008 p95=2.6079 max=7.0397 cpu-ms
+frame-profile: total frames=148 mean=26.1148 p50=25.3869 p95=28.5493 max=34.0737 cpu-ms
+frame-count: triangles frames=148 mean=23188.000 max=23188
+frame-count: upload-bytes frames=148 mean=4663512.000 max=4663512
+frame-window: start-ns=36816042633845 end-ns=36821077322055
+frame-profile: director frames=134 mean=9.0474 p50=8.9789 p95=9.2436 max=16.4722 cpu-ms
+frame-profile: total frames=134 mean=33.1383 p50=32.8725 p95=34.6880 max=39.8447 cpu-ms
+frame-count: triangles frames=134 mean=23188.000 max=23188
+frame-count: upload-bytes frames=134 mean=4663512.000 max=4663512
+frame-window: start-ns=36821077322055 end-ns=36826081874641
+frame-profile: director frames=129 mean=9.2026 p50=8.9500 p95=9.4227 max=16.7637 cpu-ms
+frame-profile: total frames=129 mean=33.7010 p50=32.7986 p95=38.6123 max=45.1707 cpu-ms
+frame-count: triangles frames=129 mean=23188.000 max=23188
+frame-count: upload-bytes frames=129 mean=4663512.000 max=4663512
+frame-window: start-ns=36826081874641 end-ns=36831100222810
+frame-profile: director frames=131 mean=9.2357 p50=9.0610 p95=9.5360 max=16.8862 cpu-ms
+frame-profile: total frames=131 mean=33.4576 p50=33.0927 p95=35.3770 max=40.5473 cpu-ms
+frame-count: triangles frames=131 mean=23188.000 max=23188
+frame-count: upload-bytes frames=131 mean=4663512.000 max=4663512
+frame-window: start-ns=36831100222810 end-ns=36836126501146
+frame-profile: director frames=132 mean=9.2244 p50=9.0528 p95=9.4160 max=15.9990 cpu-ms
+frame-profile: total frames=132 mean=33.4353 p50=32.9877 p95=35.9449 max=40.7048 cpu-ms
+frame-count: triangles frames=132 mean=23188.000 max=23188
+frame-count: upload-bytes frames=132 mean=4663512.000 max=4663512
+frame-window: start-ns=36836126501146 end-ns=36841149080815
+frame-profile: director frames=132 mean=9.1333 p50=9.0670 p95=9.3347 max=13.2757 cpu-ms
+frame-profile: total frames=132 mean=33.3738 p50=33.0105 p95=35.3653 max=40.0228 cpu-ms
+frame-count: triangles frames=132 mean=23188.000 max=23188
+frame-count: upload-bytes frames=132 mean=4663512.000 max=4663512
+frame-window: start-ns=36841149080815 end-ns=36846161413484
+frame-profile: director frames=131 mean=9.3924 p50=9.1678 p95=9.5857 max=16.3598 cpu-ms
+frame-profile: total frames=131 mean=33.6038 p50=33.0206 p95=36.1063 max=39.8227 cpu-ms
+frame-count: triangles frames=131 mean=23188.000 max=23188
+frame-count: upload-bytes frames=131 mean=4663512.000 max=4663512
+frame-window: start-ns=36846161413484 end-ns=36851171094486
+frame-profile: director frames=130 mean=9.2643 p50=9.1838 p95=9.5387 max=13.7715 cpu-ms
+frame-profile: total frames=130 mean=33.6980 p50=33.3295 p95=36.1695 max=41.8148 cpu-ms
+frame-count: triangles frames=130 mean=23188.000 max=23188
+frame-count: upload-bytes frames=130 mean=4663512.000 max=4663512
+frame-window: start-ns=36851171094486 end-ns=36856199259905
+frame-profile: director frames=130 mean=9.3407 p50=9.1178 p95=9.5334 max=16.0180 cpu-ms
+frame-profile: total frames=130 mean=33.7238 p50=33.2145 p95=35.2944 max=46.7301 cpu-ms
+frame-count: triangles frames=130 mean=23188.000 max=23188
+frame-count: upload-bytes frames=130 mean=4663512.000 max=4663512
+frame-window: start-ns=36856199259905 end-ns=36861234048158
+frame-profile: director frames=129 mean=9.3109 p50=9.1383 p95=9.5855 max=15.7708 cpu-ms
+frame-profile: total frames=129 mean=33.9464 p50=33.2142 p95=37.5662 max=47.0548 cpu-ms
+frame-count: triangles frames=129 mean=23188.000 max=23188
+frame-count: upload-bytes frames=129 mean=4663512.000 max=4663512
+frame-window: start-ns=36861234048158 end-ns=36866253238160
+frame-profile: director frames=130 mean=9.3107 p50=9.1609 p95=9.5167 max=17.6508 cpu-ms
+frame-profile: total frames=130 mean=33.7149 p50=33.1492 p95=35.9843 max=44.5481 cpu-ms
+frame-count: triangles frames=130 mean=23188.000 max=23188
+frame-count: upload-bytes frames=130 mean=4663512.000 max=4663512
+frame-window: start-ns=36866253238160 end-ns=36871281921621
+frame-profile: director frames=131 mean=9.1813 p50=9.0794 p95=9.4411 max=13.5850 cpu-ms
+frame-profile: total frames=131 mean=33.4532 p50=32.9816 p95=36.1316 max=40.3881 cpu-ms
+frame-count: triangles frames=131 mean=23188.000 max=23188
+frame-count: upload-bytes frames=131 mean=4663512.000 max=4663512
+frame-window: start-ns=36871281921621 end-ns=36876309507623
+frame-profile: director frames=132 mean=9.0221 p50=9.0519 p95=9.4589 max=17.1476 cpu-ms
+frame-profile: total frames=132 mean=32.6947 p50=32.9660 p95=36.1535 max=42.7576 cpu-ms
+frame-count: triangles frames=132 mean=22469.091 max=23188
+frame-count: upload-bytes frames=132 mean=4499600.727 max=4663512
+frame-window: start-ns=36876309507623 end-ns=36881314700751
+frame-profile: director frames=150 mean=5.4763 p50=5.3870 p95=5.8276 max=10.5457 cpu-ms
+frame-profile: total frames=150 mean=19.4977 p50=19.0617 p95=22.2901 max=25.8695 cpu-ms
+frame-count: triangles frames=150 mean=11326.000 max=11326
+frame-count: upload-bytes frames=150 mean=1958976.000 max=1958976
+frame-window: start-ns=36881314700751 end-ns=36886319686503
+frame-profile: director frames=150 mean=5.4297 p50=5.3754 p95=5.8355 max=9.3252 cpu-ms
+frame-profile: total frames=150 mean=19.2849 p50=18.9516 p95=21.5878 max=23.0567 cpu-ms
+frame-count: triangles frames=150 mean=11326.000 max=11326
+frame-count: upload-bytes frames=150 mean=1958976.000 max=1958976
+frame-window: start-ns=36886319686503 end-ns=36891324688130
+frame-profile: director frames=150 mean=5.6622 p50=5.4848 p95=6.2660 max=10.9491 cpu-ms
+frame-profile: total frames=150 mean=19.5136 p50=19.0920 p95=22.1534 max=24.5522 cpu-ms
+frame-count: triangles frames=150 mean=11326.000 max=11326
+frame-count: upload-bytes frames=150 mean=1958976.000 max=1958976
+frame-window: start-ns=36891324688130 end-ns=36896330071299
+frame-profile: director frames=150 mean=5.5246 p50=5.4571 p95=5.9509 max=6.4508 cpu-ms
+frame-profile: total frames=150 mean=19.3493 p50=19.2224 p95=21.5488 max=22.7049 cpu-ms
+frame-count: triangles frames=150 mean=11326.000 max=11326
+frame-count: upload-bytes frames=150 mean=1958976.000 max=1958976
+frame-window: start-ns=36896330071299 end-ns=36901335293719
+frame-profile: director frames=150 mean=5.5205 p50=5.4959 p95=5.9685 max=7.9285 cpu-ms
+frame-profile: total frames=150 mean=19.3730 p50=19.1200 p95=21.6709 max=23.6586 cpu-ms
+frame-count: triangles frames=150 mean=11326.000 max=11326
+frame-count: upload-bytes frames=150 mean=1958976.000 max=1958976
+frame-window: start-ns=36901335293719 end-ns=36906341148471
+frame-profile: director frames=150 mean=5.6079 p50=5.5443 p95=6.0175 max=9.7536 cpu-ms
+frame-profile: total frames=150 mean=19.5342 p50=19.1938 p95=21.7737 max=23.2968 cpu-ms
+frame-count: triangles frames=150 mean=11326.000 max=11326
+frame-count: upload-bytes frames=150 mean=1958976.000 max=1958976
+frame-window: start-ns=36906341148471 end-ns=36911345186515
+frame-profile: director frames=150 mean=5.6330 p50=5.5615 p95=6.0587 max=11.7574 cpu-ms
+frame-profile: total frames=150 mean=19.5751 p50=19.2142 p95=21.9573 max=25.1352 cpu-ms
+frame-count: triangles frames=150 mean=11326.000 max=11326
+frame-count: upload-bytes frames=150 mean=1958976.000 max=1958976
+frame-window: start-ns=36911345186515 end-ns=36916350110809
+frame-profile: director frames=150 mean=5.6190 p50=5.5439 p95=6.0243 max=10.4138 cpu-ms
+frame-profile: total frames=150 mean=19.5014 p50=19.2261 p95=22.0618 max=25.1578 cpu-ms
+frame-count: triangles frames=150 mean=11326.000 max=11326
+frame-count: upload-bytes frames=150 mean=1958976.000 max=1958976
+frame-window: start-ns=36916350110809 end-ns=36921355088895
+frame-profile: director frames=150 mean=5.5967 p50=5.5775 p95=6.0364 max=6.3990 cpu-ms
+frame-profile: total frames=150 mean=19.5328 p50=19.1751 p95=21.9034 max=23.3550 cpu-ms
+frame-count: triangles frames=150 mean=11326.000 max=11326
+frame-count: upload-bytes frames=150 mean=1958976.000 max=1958976
+frame-window: start-ns=36921355088895 end-ns=36926359875147
+frame-profile: director frames=150 mean=5.6203 p50=5.5452 p95=6.0323 max=11.3930 cpu-ms
+frame-profile: total frames=150 mean=19.5393 p50=19.2092 p95=21.5667 max=25.8112 cpu-ms
+frame-count: triangles frames=150 mean=11326.000 max=11326
+frame-count: upload-bytes frames=150 mean=1958976.000 max=1958976
+frame-window: start-ns=36926359875147 end-ns=36931364637441
+frame-profile: director frames=150 mean=5.5163 p50=5.4645 p95=5.9476 max=6.7617 cpu-ms
+frame-profile: total frames=150 mean=19.4252 p50=19.1448 p95=21.7158 max=24.3647 cpu-ms
+frame-count: triangles frames=150 mean=11326.000 max=11326
+frame-count: upload-bytes frames=150 mean=1958976.000 max=1958976
+frame-window: start-ns=36931364637441 end-ns=36936370007194
+frame-profile: director frames=150 mean=5.5709 p50=5.5161 p95=5.9921 max=10.5373 cpu-ms
+frame-profile: total frames=150 mean=19.5501 p50=19.3530 p95=22.0046 max=23.6727 cpu-ms
+frame-count: triangles frames=150 mean=11326.000 max=11326
+frame-count: upload-bytes frames=150 mean=1958976.000 max=1958976
+frame-window: start-ns=36936370007194 end-ns=36941374906988
+frame-profile: director frames=150 mean=5.3967 p50=5.3488 p95=5.7893 max=8.3179 cpu-ms
+frame-profile: total frames=150 mean=19.3417 p50=19.1337 p95=21.3455 max=22.4854 cpu-ms
+frame-count: triangles frames=150 mean=11326.000 max=11326
+frame-count: upload-bytes frames=150 mean=1958976.000 max=1958976
+frame-window: start-ns=36941374906988 end-ns=36946380293282
+frame-profile: director frames=150 mean=5.4316 p50=5.3668 p95=5.9723 max=6.6390 cpu-ms
+frame-profile: total frames=150 mean=19.2695 p50=18.9941 p95=21.5261 max=23.5900 cpu-ms
+frame-count: triangles frames=150 mean=11326.000 max=11326
+frame-count: upload-bytes frames=150 mean=1958976.000 max=1958976
+frame-window: start-ns=36946380293282 end-ns=36951384724617
+frame-profile: director frames=150 mean=5.5994 p50=5.4687 p95=5.9320 max=11.5307 cpu-ms
+frame-profile: total frames=150 mean=19.4860 p50=19.2319 p95=21.6041 max=28.8820 cpu-ms
+frame-count: triangles frames=150 mean=11326.000 max=11326
+frame-count: upload-bytes frames=150 mean=1958976.000 max=1958976
+frame-window: start-ns=36951384724617 end-ns=36956390290120
+frame-profile: director frames=150 mean=5.5338 p50=5.4561 p95=5.9719 max=9.5835 cpu-ms
+frame-profile: total frames=150 mean=19.2469 p50=19.0989 p95=21.4255 max=23.1890 cpu-ms
+frame-count: triangles frames=150 mean=11326.000 max=11326
+frame-count: upload-bytes frames=150 mean=1958976.000 max=1958976
+frame-window: start-ns=36956390290120 end-ns=36961394980497
+frame-profile: director frames=150 mean=5.5052 p50=5.4585 p95=5.9236 max=6.3446 cpu-ms
+frame-profile: total frames=150 mean=19.2376 p50=18.9593 p95=21.4854 max=23.3454 cpu-ms
+frame-count: triangles frames=150 mean=11326.000 max=11326
+frame-count: upload-bytes frames=150 mean=1958976.000 max=1958976
+frame-window: start-ns=36961394980497 end-ns=36966400165125
+frame-profile: director frames=150 mean=5.6212 p50=5.5230 p95=6.0533 max=7.9414 cpu-ms
+frame-profile: total frames=150 mean=19.6208 p50=19.3341 p95=22.4729 max=26.3360 cpu-ms
+frame-count: triangles frames=150 mean=11326.000 max=11326
+frame-count: upload-bytes frames=150 mean=1958976.000 max=1958976
+frame-window: start-ns=36966400165125 end-ns=36971405080710
+frame-profile: director frames=150 mean=5.6475 p50=5.5036 p95=6.0925 max=11.4697 cpu-ms
+frame-profile: total frames=150 mean=19.4699 p50=19.0751 p95=22.0965 max=24.7142 cpu-ms
+frame-count: triangles frames=150 mean=11326.000 max=11326
+frame-count: upload-bytes frames=150 mean=1958976.000 max=1958976
+frame-window: start-ns=36971405080710 end-ns=36976410278254
+frame-profile: director frames=150 mean=5.6009 p50=5.5745 p95=6.0095 max=7.5868 cpu-ms
+frame-profile: total frames=150 mean=19.4906 p50=19.2170 p95=21.9788 max=23.9807 cpu-ms
+frame-count: triangles frames=150 mean=11326.000 max=11326
+frame-count: upload-bytes frames=150 mean=1958976.000 max=1958976
+frame-window: start-ns=36976410278254 end-ns=36981415322965
+frame-profile: director frames=150 mean=5.5921 p50=5.5088 p95=6.0608 max=6.4813 cpu-ms
+frame-profile: total frames=150 mean=19.5375 p50=19.4152 p95=21.8967 max=23.1966 cpu-ms
+frame-count: triangles frames=150 mean=11326.000 max=11326
+frame-count: upload-bytes frames=150 mean=1958976.000 max=1958976
+frame-window: start-ns=36981415322965 end-ns=36986420216509
+frame-profile: director frames=150 mean=5.6781 p50=5.5595 p95=6.3580 max=11.3736 cpu-ms
+frame-profile: total frames=150 mean=19.3686 p50=19.0783 p95=21.5175 max=26.3399 cpu-ms
+frame-count: triangles frames=150 mean=11326.000 max=11326
+frame-count: upload-bytes frames=150 mean=1958976.000 max=1958976
+frame-window: start-ns=36986420216509 end-ns=36991424741011
+frame-profile: director frames=150 mean=5.5151 p50=5.4212 p95=5.9379 max=8.4245 cpu-ms
+frame-profile: total frames=150 mean=19.3701 p50=18.9804 p95=21.7775 max=23.2071 cpu-ms
+frame-count: triangles frames=150 mean=11326.000 max=11326
+frame-count: upload-bytes frames=150 mean=1958976.000 max=1958976
+frame-window: start-ns=36991424741011 end-ns=36996454044931
+frame-profile: director frames=149 mean=5.6986 p50=5.4194 p95=8.8243 max=9.6810 cpu-ms
+frame-profile: total frames=149 mean=20.0560 p50=18.9271 p95=32.4897 max=38.4360 cpu-ms
+frame-count: triangles frames=149 mean=12122.107 max=23188
+frame-count: upload-bytes frames=149 mean=2140488.483 max=4663512
+frame-window: start-ns=36996454044931 end-ns=37001460548725
+frame-profile: director frames=131 mean=9.0977 p50=8.9823 p95=9.2980 max=16.9489 cpu-ms
+frame-profile: total frames=131 mean=33.4891 p50=32.8843 p95=36.6331 max=40.3390 cpu-ms
+frame-count: triangles frames=131 mean=23188.000 max=23188
+frame-count: upload-bytes frames=131 mean=4663512.000 max=4663512
+frame-window: start-ns=37001460548725 end-ns=37006466824019
+frame-profile: director frames=132 mean=9.0163 p50=8.9758 p95=9.2410 max=12.7066 cpu-ms
+frame-profile: total frames=132 mean=33.3246 p50=32.8632 p95=36.0272 max=39.9855 cpu-ms
+frame-count: triangles frames=132 mean=23188.000 max=23188
+frame-count: upload-bytes frames=132 mean=4663512.000 max=4663512
+frame-window: start-ns=37006466824019 end-ns=37011501456188
+frame-profile: director frames=132 mean=9.1815 p50=9.0680 p95=9.3977 max=14.9172 cpu-ms
+frame-profile: total frames=132 mean=33.4459 p50=33.0645 p95=35.6336 max=40.0394 cpu-ms
+frame-count: triangles frames=132 mean=23188.000 max=23188
+frame-count: upload-bytes frames=132 mean=4663512.000 max=4663512
+frame-window: start-ns=37011501456188 end-ns=37016537592065
+frame-profile: director frames=130 mean=9.2123 p50=9.0489 p95=9.4249 max=16.0548 cpu-ms
+frame-profile: total frames=130 mean=33.6212 p50=33.0338 p95=36.3701 max=41.5187 cpu-ms
+frame-count: triangles frames=130 mean=23188.000 max=23188
+frame-count: upload-bytes frames=130 mean=4663512.000 max=4663512
+frame-window: start-ns=37016537592065 end-ns=37021543194818
+frame-profile: director frames=131 mean=9.1439 p50=9.0554 p95=9.3388 max=16.0409 cpu-ms
+frame-profile: total frames=131 mean=33.5207 p50=33.0080 p95=36.9138 max=39.6442 cpu-ms
+frame-count: triangles frames=131 mean=23188.000 max=23188
+frame-count: upload-bytes frames=131 mean=4663512.000 max=4663512
+frame-window: start-ns=37021543194818 end-ns=37026573629612
+frame-profile: director frames=132 mean=9.2032 p50=9.1495 p95=9.4254 max=13.0555 cpu-ms
+frame-profile: total frames=132 mean=33.4760 p50=33.0638 p95=35.5602 max=39.5796 cpu-ms
+frame-count: triangles frames=132 mean=23188.000 max=23188
+frame-count: upload-bytes frames=132 mean=4663512.000 max=4663512
+frame-window: start-ns=37026573629612 end-ns=37031579907489
+frame-profile: director frames=131 mean=9.1914 p50=9.0970 p95=9.4153 max=13.4745 cpu-ms
+frame-profile: total frames=131 mean=33.4663 p50=33.1470 p95=35.2491 max=41.2424 cpu-ms
+frame-count: triangles frames=131 mean=23188.000 max=23188
+frame-count: upload-bytes frames=131 mean=4663512.000 max=4663512
+frame-window: start-ns=37031579907489 end-ns=37036590121325
+frame-profile: director frames=131 mean=9.2190 p50=9.1290 p95=9.4065 max=14.5094 cpu-ms
+frame-profile: total frames=131 mean=33.6100 p50=33.1628 p95=36.3799 max=40.0107 cpu-ms
+frame-count: triangles frames=131 mean=23188.000 max=23188
+frame-count: upload-bytes frames=131 mean=4663512.000 max=4663512
+frame-window: start-ns=37036590121325 end-ns=37041597657577
+frame-profile: director frames=131 mean=9.2039 p50=9.1228 p95=9.4047 max=15.8779 cpu-ms
+frame-profile: total frames=131 mean=33.4908 p50=33.2221 p95=35.0401 max=39.6047 cpu-ms
+frame-count: triangles frames=131 mean=23188.000 max=23188
+frame-count: upload-bytes frames=131 mean=4663512.000 max=4663512
+frame-window: start-ns=37041597657577 end-ns=37046631875996
+frame-profile: director frames=132 mean=9.1875 p50=9.1030 p95=9.3871 max=15.8270 cpu-ms
+frame-profile: total frames=132 mean=33.5077 p50=33.1336 p95=35.2382 max=41.2882 cpu-ms
+frame-count: triangles frames=132 mean=23188.000 max=23188
+frame-count: upload-bytes frames=132 mean=4663512.000 max=4663512
+frame-window: start-ns=37046631875996 end-ns=37051653947749
+frame-profile: director frames=132 mean=9.2310 p50=9.0687 p95=9.3937 max=16.6485 cpu-ms
+frame-profile: total frames=132 mean=33.4652 p50=32.8897 p95=36.0371 max=41.7631 cpu-ms
+frame-count: triangles frames=132 mean=23188.000 max=23188
+frame-count: upload-bytes frames=132 mean=4663512.000 max=4663512
+frame-window: start-ns=37051653947749 end-ns=37056681512959
+frame-profile: director frames=133 mean=9.1043 p50=9.0359 p95=9.4057 max=11.7295 cpu-ms
+frame-profile: total frames=133 mean=33.1894 p50=32.8723 p95=35.2720 max=37.8710 cpu-ms
+frame-count: triangles frames=133 mean=23188.000 max=23188
+frame-count: upload-bytes frames=133 mean=4663512.000 max=4663512
+frame-window: start-ns=37056681512959 end-ns=37061707667587
+frame-profile: director frames=131 mean=9.1981 p50=8.9584 p95=9.4069 max=16.9942 cpu-ms
+frame-profile: total frames=131 mean=33.5216 p50=32.8230 p95=36.0945 max=43.9492 cpu-ms
+frame-count: triangles frames=131 mean=23188.000 max=23188
+frame-count: upload-bytes frames=131 mean=4663512.000 max=4663512
+frame-window: start-ns=37061707667587 end-ns=37066723727214
+frame-profile: director frames=132 mean=9.2021 p50=8.9932 p95=9.3502 max=15.5442 cpu-ms
+frame-profile: total frames=132 mean=33.3740 p50=32.7762 p95=35.7270 max=44.3873 cpu-ms
+frame-count: triangles frames=132 mean=23188.000 max=23188
+frame-count: upload-bytes frames=132 mean=4663512.000 max=4663512
+frame-window: start-ns=37066723727214 end-ns=37071731721550
+frame-profile: director frames=131 mean=9.2705 p50=9.0840 p95=9.4995 max=15.8145 cpu-ms
+frame-profile: total frames=131 mean=33.5707 p50=32.9414 p95=36.5222 max=43.3859 cpu-ms
+frame-count: triangles frames=131 mean=23188.000 max=23188
+frame-count: upload-bytes frames=131 mean=4663512.000 max=4663512
+frame-window: start-ns=37071731721550 end-ns=37076747096760
+frame-profile: director frames=133 mean=9.1992 p50=9.0944 p95=9.3508 max=15.8041 cpu-ms
+frame-profile: total frames=133 mean=33.3271 p50=32.9314 p95=35.2960 max=39.4103 cpu-ms
+frame-count: triangles frames=133 mean=23188.000 max=23188
+frame-count: upload-bytes frames=133 mean=4663512.000 max=4663512
+frame-window: start-ns=37076747096760 end-ns=37081776727180
+frame-profile: director frames=131 mean=9.2580 p50=9.0589 p95=9.4301 max=17.1770 cpu-ms
+frame-profile: total frames=131 mean=33.6377 p50=32.9755 p95=37.4968 max=42.2156 cpu-ms
+frame-count: triangles frames=131 mean=23188.000 max=23188
+frame-count: upload-bytes frames=131 mean=4663512.000 max=4663512
+frame-window: start-ns=37081776727180 end-ns=37086778767807
+frame-profile: director frames=131 mean=9.3406 p50=9.1328 p95=9.5570 max=17.0848 cpu-ms
+frame-profile: total frames=131 mean=33.5885 p50=33.1737 p95=35.8105 max=41.1195 cpu-ms
+frame-count: triangles frames=131 mean=23188.000 max=23188
+frame-count: upload-bytes frames=131 mean=4663512.000 max=4663512
+frame-window: start-ns=37086778767807 end-ns=37091789419226
+frame-profile: director frames=131 mean=9.2438 p50=9.1775 p95=9.4796 max=13.1397 cpu-ms
+frame-profile: total frames=131 mean=33.5634 p50=33.2397 p95=35.3519 max=39.1678 cpu-ms
+frame-count: triangles frames=131 mean=23188.000 max=23188
+frame-count: upload-bytes frames=131 mean=4663512.000 max=4663512
+frame-window: start-ns=37091789419226 end-ns=37096818476312
+frame-profile: director frames=131 mean=9.3098 p50=9.1554 p95=9.4590 max=16.9133 cpu-ms
+frame-profile: total frames=131 mean=33.6763 p50=33.1727 p95=36.4214 max=42.5455 cpu-ms
+frame-count: triangles frames=131 mean=23188.000 max=23188
+frame-count: upload-bytes frames=131 mean=4663512.000 max=4663512
+frame-window: start-ns=37096818476312 end-ns=37101826135856
+frame-profile: director frames=131 mean=9.2786 p50=9.1518 p95=9.5270 max=15.9257 cpu-ms
+frame-profile: total frames=131 mean=33.6138 p50=33.0638 p95=36.1030 max=41.1027 cpu-ms
+frame-count: triangles frames=131 mean=23188.000 max=23188
+frame-count: upload-bytes frames=131 mean=4663512.000 max=4663512
+frame-window: start-ns=37101826135856 end-ns=37106833998733
+frame-profile: director frames=131 mean=9.2180 p50=9.1608 p95=9.4269 max=14.4345 cpu-ms
+frame-profile: total frames=131 mean=33.5119 p50=33.1526 p95=35.1301 max=46.0375 cpu-ms
+frame-count: triangles frames=131 mean=23188.000 max=23188
+frame-count: upload-bytes frames=131 mean=4663512.000 max=4663512
+frame-window: start-ns=37106833998733 end-ns=37111867512902
+frame-profile: director frames=132 mean=9.2462 p50=9.0702 p95=9.4380 max=16.2498 cpu-ms
+frame-profile: total frames=132 mean=33.4391 p50=32.9757 p95=35.3363 max=41.6485 cpu-ms
+frame-count: triangles frames=132 mean=23188.000 max=23188
+frame-count: upload-bytes frames=132 mean=4663512.000 max=4663512
+frame-window: start-ns=37111867512902 end-ns=37116883604238
+frame-profile: director frames=135 mean=8.4500 p50=9.0276 p95=9.3652 max=10.1363 cpu-ms
+frame-profile: total frames=135 mean=30.7788 p50=32.7815 p95=34.8667 max=36.6488 cpu-ms
+frame-count: triangles frames=135 mean=21079.200 max=23188
+frame-count: upload-bytes frames=135 mean=4182705.600 max=4663512
+frame-window: start-ns=37116883604238 end-ns=37121888585532
+frame-profile: director frames=150 mean=5.4145 p50=5.4039 p95=5.8360 max=7.7858 cpu-ms
+frame-profile: total frames=150 mean=19.1560 p50=18.8583 p95=21.4728 max=23.0610 cpu-ms
+frame-count: triangles frames=150 mean=11326.000 max=11326
+frame-count: upload-bytes frames=150 mean=1958976.000 max=1958976
+frame-window: start-ns=37121888585532 end-ns=37126893600951
+frame-profile: director frames=150 mean=5.5377 p50=5.4647 p95=6.0215 max=10.9645 cpu-ms
+frame-profile: total frames=150 mean=19.3256 p50=19.2868 p95=21.1517 max=24.7269 cpu-ms
+frame-count: triangles frames=150 mean=11326.000 max=11326
+frame-count: upload-bytes frames=150 mean=1958976.000 max=1958976
+frame-window: start-ns=37126893600951 end-ns=37131898955703
+frame-profile: director frames=150 mean=5.6349 p50=5.5259 p95=6.0630 max=12.2100 cpu-ms
+frame-profile: total frames=150 mean=19.5854 p50=19.4534 p95=21.8783 max=25.9773 cpu-ms
+frame-count: triangles frames=150 mean=11326.000 max=11326
+frame-count: upload-bytes frames=150 mean=1958976.000 max=1958976
+frame-window: start-ns=37131898955703 end-ns=37136904330956
+frame-profile: director frames=150 mean=5.5716 p50=5.4845 p95=5.9325 max=11.8779 cpu-ms
+frame-profile: total frames=150 mean=19.2960 p50=18.9043 p95=21.6753 max=25.1980 cpu-ms
+frame-count: triangles frames=150 mean=11326.000 max=11326
+frame-count: upload-bytes frames=150 mean=1958976.000 max=1958976
+frame-window: start-ns=37136904330956 end-ns=37141908858500
+frame-profile: director frames=150 mean=5.5043 p50=5.4461 p95=5.9164 max=9.4630 cpu-ms
+frame-profile: total frames=150 mean=19.1404 p50=18.8171 p95=21.6133 max=24.7404 cpu-ms
+frame-count: triangles frames=150 mean=11326.000 max=11326
+frame-count: upload-bytes frames=150 mean=1958976.000 max=1958976
+frame-window: start-ns=37141908858500 end-ns=37146914133377
+frame-profile: director frames=150 mean=5.6220 p50=5.5820 p95=6.1411 max=8.4165 cpu-ms
+frame-profile: total frames=150 mean=19.4825 p50=19.3950 p95=21.3803 max=23.6901 cpu-ms
+frame-count: triangles frames=150 mean=11326.000 max=11326
+frame-count: upload-bytes frames=150 mean=1958976.000 max=1958976
+frame-window: start-ns=37146914133377 end-ns=37151919203005
+frame-profile: director frames=150 mean=5.5756 p50=5.5396 p95=6.0073 max=6.4325 cpu-ms
+frame-profile: total frames=150 mean=19.4293 p50=19.1618 p95=21.5757 max=22.7880 cpu-ms
+frame-count: triangles frames=150 mean=11326.000 max=11326
+frame-count: upload-bytes frames=150 mean=1958976.000 max=1958976
+frame-window: start-ns=37151919203005 end-ns=37156924173465
+frame-profile: director frames=150 mean=5.6702 p50=5.5376 p95=6.1320 max=11.3726 cpu-ms
+frame-profile: total frames=150 mean=19.4628 p50=19.3199 p95=21.6301 max=25.1056 cpu-ms
+frame-count: triangles frames=150 mean=11326.000 max=11326
+frame-count: upload-bytes frames=150 mean=1958976.000 max=1958976
+frame-window: start-ns=37156924173465 end-ns=37161929789634
+frame-profile: director frames=150 mean=5.6962 p50=5.5366 p95=6.0435 max=13.7041 cpu-ms
+frame-profile: total frames=150 mean=19.5331 p50=19.2348 p95=21.9685 max=26.5780 cpu-ms
+frame-count: triangles frames=150 mean=11326.000 max=11326
+frame-count: upload-bytes frames=150 mean=1958976.000 max=1958976
+frame-window: start-ns=37161929789634 end-ns=37166933963679
+frame-profile: director frames=150 mean=5.6158 p50=5.5462 p95=6.0634 max=8.9255 cpu-ms
+frame-profile: total frames=150 mean=19.6777 p50=19.5114 p95=21.8766 max=25.4965 cpu-ms
+frame-count: triangles frames=150 mean=11326.000 max=11326
+frame-count: upload-bytes frames=150 mean=1958976.000 max=1958976
+frame-window: start-ns=37166933963679 end-ns=37171938572139
+frame-profile: director frames=150 mean=5.5685 p50=5.4759 p95=6.0875 max=11.3385 cpu-ms
+frame-profile: total frames=150 mean=19.4205 p50=19.1797 p95=21.8499 max=25.7702 cpu-ms
+frame-count: triangles frames=150 mean=11326.000 max=11326
+frame-count: upload-bytes frames=150 mean=1958976.000 max=1958976
+frame-window: start-ns=37171938572139 end-ns=37176943882058
+frame-profile: director frames=150 mean=5.5552 p50=5.4455 p95=5.9618 max=10.5762 cpu-ms
+frame-profile: total frames=150 mean=19.3794 p50=19.0015 p95=21.6802 max=24.6787 cpu-ms
+frame-count: triangles frames=150 mean=11326.000 max=11326
+frame-count: upload-bytes frames=150 mean=1958976.000 max=1958976
+frame-window: start-ns=37176943882058 end-ns=37181948659269
+frame-profile: director frames=150 mean=5.4318 p50=5.3862 p95=5.8132 max=10.1230 cpu-ms
+frame-profile: total frames=150 mean=19.1131 p50=18.7425 p95=21.5013 max=24.2243 cpu-ms
+frame-count: triangles frames=150 mean=11326.000 max=11326
+frame-count: upload-bytes frames=150 mean=1958976.000 max=1958976
+frame-window: start-ns=37181948659269 end-ns=37186953644980
+frame-profile: director frames=150 mean=5.4858 p50=5.4146 p95=6.0323 max=11.2043 cpu-ms
+frame-profile: total frames=150 mean=19.3490 p50=19.1203 p95=21.3640 max=27.6518 cpu-ms
+frame-count: triangles frames=150 mean=11326.000 max=11326
+frame-count: upload-bytes frames=150 mean=1958976.000 max=1958976
+frame-window: start-ns=37186953644980 end-ns=37191958769440
+frame-profile: director frames=150 mean=5.5078 p50=5.4592 p95=5.9506 max=6.3536 cpu-ms
+frame-profile: total frames=150 mean=19.2883 p50=19.0495 p95=21.8729 max=22.8424 cpu-ms
+frame-count: triangles frames=150 mean=11326.000 max=11326
+frame-count: upload-bytes frames=150 mean=1958976.000 max=1958976
+frame-window: start-ns=37191958769440 end-ns=37196964810193
+frame-profile: director frames=150 mean=5.5300 p50=5.5115 p95=5.9076 max=6.3973 cpu-ms
+frame-profile: total frames=150 mean=19.3863 p50=19.1940 p95=21.4660 max=22.7901 cpu-ms
+frame-count: triangles frames=150 mean=11326.000 max=11326
+frame-count: upload-bytes frames=150 mean=1958976.000 max=1958976
+frame-window: start-ns=37196964810193 end-ns=37201968706570
+frame-profile: director frames=150 mean=5.6067 p50=5.5509 p95=5.9906 max=11.2476 cpu-ms
+frame-profile: total frames=150 mean=19.4308 p50=19.1698 p95=21.7080 max=24.5978 cpu-ms
+frame-count: triangles frames=150 mean=11326.000 max=11326
+frame-count: upload-bytes frames=150 mean=1958976.000 max=1958976
+frame-window: start-ns=37201968706570 end-ns=37206974607114
+frame-profile: director frames=150 mean=5.6137 p50=5.5274 p95=6.0302 max=8.1557 cpu-ms
+frame-profile: total frames=150 mean=19.4344 p50=19.1092 p95=21.6131 max=25.6682 cpu-ms
+frame-count: triangles frames=150 mean=11326.000 max=11326
+frame-count: upload-bytes frames=150 mean=1958976.000 max=1958976
+frame-window: start-ns=37206974607114 end-ns=37211979311700
+frame-profile: director frames=150 mean=5.6544 p50=5.5360 p95=6.0775 max=10.9342 cpu-ms
+frame-profile: total frames=150 mean=19.4570 p50=19.0631 p95=22.1142 max=25.4308 cpu-ms
+frame-count: triangles frames=150 mean=11326.000 max=11326
+frame-count: upload-bytes frames=150 mean=1958976.000 max=1958976
+frame-window: start-ns=37211979311700 end-ns=37216984269036
+frame-profile: director frames=150 mean=5.5902 p50=5.5550 p95=6.0007 max=9.7410 cpu-ms
+frame-profile: total frames=150 mean=19.3612 p50=18.9167 p95=22.0285 max=23.8918 cpu-ms
+frame-count: triangles frames=150 mean=11326.000 max=11326
+frame-count: upload-bytes frames=150 mean=1958976.000 max=1958976
+frame-window: start-ns=37216984269036 end-ns=37221989856955
+frame-profile: director frames=150 mean=5.5857 p50=5.4714 p95=6.0143 max=11.2350 cpu-ms
+frame-profile: total frames=150 mean=19.4460 p50=19.0914 p95=22.0077 max=24.8377 cpu-ms
+frame-count: triangles frames=150 mean=11326.000 max=11326
+frame-count: upload-bytes frames=150 mean=1958976.000 max=1958976
+frame-window: start-ns=37221989856955 end-ns=37226994806874
+frame-profile: director frames=150 mean=5.5749 p50=5.4565 p95=5.9807 max=10.4351 cpu-ms
+frame-profile: total frames=150 mean=19.3096 p50=18.9421 p95=21.3923 max=23.7237 cpu-ms
+frame-count: triangles frames=150 mean=11326.000 max=11326
+frame-count: upload-bytes frames=150 mean=1958976.000 max=1958976
+frame-window: start-ns=37226994806874 end-ns=37232001566668
+frame-profile: director frames=150 mean=5.5315 p50=5.4658 p95=5.9193 max=10.4162 cpu-ms
+frame-profile: total frames=150 mean=19.4784 p50=19.1920 p95=21.7632 max=26.6465 cpu-ms
+frame-count: triangles frames=150 mean=11326.000 max=11326
+frame-count: upload-bytes frames=150 mean=1958976.000 max=1958976
+frame-window: start-ns=37232001566668 end-ns=37237033805087
+frame-profile: director frames=148 mean=6.1426 p50=5.5111 p95=9.0675 max=11.9279 cpu-ms
+frame-profile: total frames=148 mean=21.7099 p50=19.6795 p95=33.4217 max=35.6195 cpu-ms
+frame-count: triangles frames=148 mean=13249.568 max=23188
+frame-count: upload-bytes frames=148 mean=2397549.405 max=4663512
+frame-window: start-ns=37237033805087 end-ns=37242055905673
+frame-profile: director frames=132 mean=9.0970 p50=8.9280 p95=9.3402 max=16.3240 cpu-ms
+frame-profile: total frames=132 mean=33.3406 p50=32.7591 p95=35.8131 max=45.2223 cpu-ms
+frame-count: triangles frames=132 mean=23188.000 max=23188
+frame-count: upload-bytes frames=132 mean=4663512.000 max=4663512
+frame-window: start-ns=37242055905673 end-ns=37247069080425
+frame-profile: director frames=132 mean=9.1258 p50=8.9877 p95=9.2839 max=15.9653 cpu-ms
+frame-profile: total frames=132 mean=33.2803 p50=32.8142 p95=35.5723 max=40.0555 cpu-ms
+frame-count: triangles frames=132 mean=23188.000 max=23188
+frame-count: upload-bytes frames=132 mean=4663512.000 max=4663512
+frame-window: start-ns=37247069080425 end-ns=37252094630344
+frame-profile: director frames=131 mean=9.3610 p50=9.0906 p95=9.5168 max=16.0866 cpu-ms
+frame-profile: total frames=131 mean=33.6889 p50=32.8486 p95=38.0395 max=45.6313 cpu-ms
+frame-count: triangles frames=131 mean=23188.000 max=23188
+frame-count: upload-bytes frames=131 mean=4663512.000 max=4663512
+frame-window: start-ns=37252094630344 end-ns=37257127739097
+frame-profile: director frames=131 mean=9.2324 p50=9.0929 p95=9.3790 max=16.3763 cpu-ms
+frame-profile: total frames=131 mean=33.6585 p50=33.0058 p95=36.1075 max=47.0928 cpu-ms
+frame-count: triangles frames=131 mean=23188.000 max=23188
+frame-count: upload-bytes frames=131 mean=4663512.000 max=4663512
+frame-window: start-ns=37257127739097 end-ns=37262157754307
+frame-profile: director frames=130 mean=9.2848 p50=9.0762 p95=9.4138 max=16.6814 cpu-ms
+frame-profile: total frames=130 mean=33.6975 p50=33.1080 p95=36.9215 max=43.0408 cpu-ms
+frame-count: triangles frames=130 mean=23188.000 max=23188
+frame-count: upload-bytes frames=130 mean=4663512.000 max=4663512
+frame-window: start-ns=37262157754307 end-ns=37267158207393
+frame-profile: director frames=130 mean=9.3056 p50=9.1210 p95=9.5027 max=16.5440 cpu-ms
+frame-profile: total frames=130 mean=33.6704 p50=33.1734 p95=36.5678 max=41.6345 cpu-ms
+frame-count: triangles frames=130 mean=23188.000 max=23188
+frame-count: upload-bytes frames=130 mean=4663512.000 max=4663512
+frame-window: start-ns=37267158207393 end-ns=37272176764020
+frame-profile: director frames=132 mean=9.1689 p50=9.1479 p95=9.4551 max=9.5109 cpu-ms
+frame-profile: total frames=132 mean=33.4481 p50=33.1570 p95=35.2404 max=39.7244 cpu-ms
+frame-count: triangles frames=132 mean=23188.000 max=23188
+frame-count: upload-bytes frames=132 mean=4663512.000 max=4663512
+frame-window: start-ns=37272176764020 end-ns=37277185957981
+frame-profile: director frames=132 mean=9.3608 p50=9.1562 p95=9.5407 max=17.4300 cpu-ms
+frame-profile: total frames=132 mean=33.5572 p50=32.9992 p95=36.0423 max=42.5659 cpu-ms
+frame-count: triangles frames=132 mean=23188.000 max=23188
+frame-count: upload-bytes frames=132 mean=4663512.000 max=4663512
+frame-window: start-ns=37277185957981 end-ns=37282196384275
+frame-profile: director frames=131 mean=9.1549 p50=9.1066 p95=9.4365 max=9.8358 cpu-ms
+frame-profile: total frames=131 mean=33.5092 p50=33.1325 p95=35.5798 max=39.0517 cpu-ms
+frame-count: triangles frames=131 mean=23188.000 max=23188
+frame-count: upload-bytes frames=131 mean=4663512.000 max=4663512
+frame-window: start-ns=37282196384275 end-ns=37287204443778
+frame-profile: director frames=129 mean=9.3589 p50=9.1333 p95=9.4446 max=17.3929 cpu-ms
+frame-profile: total frames=129 mean=33.8660 p50=33.3215 p95=37.1969 max=47.1502 cpu-ms
+frame-count: triangles frames=129 mean=23188.000 max=23188
+frame-count: upload-bytes frames=129 mean=4663512.000 max=4663512
+frame-window: start-ns=37287204443778 end-ns=37292224270363
+frame-profile: director frames=132 mean=9.1288 p50=9.0757 p95=9.4178 max=13.5042 cpu-ms
+frame-profile: total frames=132 mean=33.4008 p50=32.9944 p95=35.5043 max=39.8834 cpu-ms
+frame-count: triangles frames=132 mean=23188.000 max=23188
+frame-count: upload-bytes frames=132 mean=4663512.000 max=4663512
+frame-window: start-ns=37292224270363 end-ns=37297230441991
+frame-profile: director frames=131 mean=9.1080 p50=9.0293 p95=9.3223 max=14.6365 cpu-ms
+frame-profile: total frames=131 mean=33.3504 p50=32.9269 p95=35.8862 max=40.4306 cpu-ms
+frame-count: triangles frames=131 mean=23188.000 max=23188
+frame-count: upload-bytes frames=131 mean=4663512.000 max=4663512
+frame-window: start-ns=37297230441991 end-ns=37302265631118
+frame-profile: director frames=133 mean=9.0671 p50=8.9414 p95=9.3189 max=14.6509 cpu-ms
+frame-profile: total frames=133 mean=33.2708 p50=32.8471 p95=35.6438 max=41.0309 cpu-ms
+frame-count: triangles frames=133 mean=23188.000 max=23188
+frame-count: upload-bytes frames=133 mean=4663512.000 max=4663512
+frame-window: start-ns=37302265631118 end-ns=37307282265120
+frame-profile: director frames=131 mean=9.0534 p50=9.0017 p95=9.3773 max=11.7128 cpu-ms
+frame-profile: total frames=131 mean=33.4171 p50=32.8796 p95=35.6026 max=40.8063 cpu-ms
+frame-count: triangles frames=131 mean=23188.000 max=23188
+frame-count: upload-bytes frames=131 mean=4663512.000 max=4663512
+frame-window: start-ns=37307282265120 end-ns=37312307663373
+frame-profile: director frames=133 mean=9.1609 p50=9.0630 p95=9.3602 max=15.8888 cpu-ms
+frame-profile: total frames=133 mean=33.2798 p50=32.8906 p95=35.1584 max=41.1501 cpu-ms
+frame-count: triangles frames=133 mean=23188.000 max=23188
+frame-count: upload-bytes frames=133 mean=4663512.000 max=4663512
+frame-window: start-ns=37312307663373 end-ns=37317317406250
+frame-profile: director frames=131 mean=9.1963 p50=9.0732 p95=9.5062 max=16.2576 cpu-ms
+frame-profile: total frames=131 mean=33.4909 p50=33.0182 p95=36.1274 max=41.7193 cpu-ms
+frame-count: triangles frames=131 mean=23188.000 max=23188
+frame-count: upload-bytes frames=131 mean=4663512.000 max=4663512
+frame-window: start-ns=37317317406250 end-ns=37322320841794
+frame-profile: director frames=128 mean=9.3362 p50=9.1207 p95=9.5142 max=17.5245 cpu-ms
+frame-profile: total frames=128 mean=33.8725 p50=33.4899 p95=36.3213 max=46.4756 cpu-ms
+frame-count: triangles frames=128 mean=23188.000 max=23188
+frame-count: upload-bytes frames=128 mean=4663512.000 max=4663512
+frame-window: start-ns=37322320841794 end-ns=37327353121672
+frame-profile: director frames=131 mean=9.2868 p50=9.1434 p95=9.5295 max=15.8993 cpu-ms
+frame-profile: total frames=131 mean=33.6979 p50=33.0804 p95=37.1984 max=43.2115 cpu-ms
+frame-count: triangles frames=131 mean=23188.000 max=23188
+frame-count: upload-bytes frames=131 mean=4663512.000 max=4663512
+frame-window: start-ns=37327353121672 end-ns=37332374359341
+frame-profile: director frames=129 mean=9.3357 p50=9.2040 p95=9.4546 max=17.5495 cpu-ms
+frame-profile: total frames=129 mean=33.7708 p50=33.4480 p95=36.0648 max=41.2908 cpu-ms
+frame-count: triangles frames=129 mean=23188.000 max=23188
+frame-count: upload-bytes frames=129 mean=4663512.000 max=4663512
+frame-window: start-ns=37332374359341 end-ns=37337405549676
+frame-profile: director frames=130 mean=9.2035 p50=9.1763 p95=9.4662 max=9.7425 cpu-ms
+frame-profile: total frames=130 mean=33.7319 p50=33.4028 p95=35.8142 max=40.3591 cpu-ms
+frame-count: triangles frames=130 mean=23188.000 max=23188
+frame-count: upload-bytes frames=130 mean=4663512.000 max=4663512

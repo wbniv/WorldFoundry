@@ -1,10 +1,14 @@
 # WF Crab Tanks
 
-[![Eight different crabs riding a mixed signal](../../docs/diagnostics/2026-12-31-crab-tanks/mix.png)](../../docs/diagnostics/2026-12-31-crab-tanks/mix.png)
+[![Eight different crabs riding a mixed signal](../../docs/diagnostics/2027-01-01-crab-tanks/mix.png)](../../docs/diagnostics/2027-01-01-crab-tanks/mix.png)
 
 Start local playback in Homeboard and choose **Home settings → Screensaver → WF Crab Tanks → Preview**. Each waterline and its crab follow one of Sound Check’s eight bands. From left to right the residents are Red, Spider, Fiddler, Ghost, Decorator, the female fiddler, Blue and Bubbler. A quiet band leaves its crab afloat at 1.20 m. A full band lifts it to 3.90 m.
 
 An ordinary Android Dream or a direct launch has no audio session. For a silent demonstration, open the level settings and switch **Test pattern** from Homeboard to Sweep or Ensemble. Restore Homeboard to follow playback again. The [audio companion guide](../../docs/howto/audio-reactive-screensavers.md) covers the explicit session and its 300 ms expiry. No microphone is needed.
+
+## Crab detail
+
+The default meshes use fewer faces on the joints, eyes, shells and claws. Both mesh sets share the same skeleton and waterline offset. Only the visible set receives the pose each frame. Switch **Tanks → Full crab detail** on for the original close-up models. The setting takes effect during playback and leaves all eight bands, lights, bubbles and camera motion unchanged.
 
 ## What to look for
 
@@ -20,6 +24,8 @@ The **Tanks** section adjusts response, claw and leg motion, surface tilt, bubbl
 
 The [design study](../../docs/plans/2026-12-31-crab-tanks.md) shows the intended square footprints. The level uses shallow glass sides to keep the outside columns clear of one another at the engine’s fixed 60-degree vertical field of view. The bubbles move as a group in each column. The lighting comparison in the study is simulated. The images here are native desktop captures.
 
+[Compare full and light crab detail on both Chromecasts](../../docs/diagnostics/2027-01-01-crab-tanks/README.md).
+
 [See the Android screenshots, install receipts and Cast1 FPS over time](../../docs/diagnostics/2026-12-31-crab-tanks/README.md).
 
 ## Reproduce the checks
@@ -33,6 +39,6 @@ scripts/in-linux-container.sh env WF_GAME=/build/tanks/src/engine/wf_game xvfb-r
 task build-crabtanks-apk
 ```
 
-Run the check without `--effects` for the default lights. The check drives the eight input slots, waits for each envelope, checks the surface, edge, shell offset, Point power and pose status, and captures frames in `build/crab_tanks/`. With effects enabled it also checks leadership on each solo band and reset during reduced motion and silence. The optional pulse is short and may have faded before the settled screenshot.
+Run the check without `--effects` for the default lights. Use `--full-detail` to check the original rigs and their visibility switch. The check drives the eight input slots, waits for each envelope, checks the surface, edge, shell offset, Point power and pose status, and captures frames in `build/crab_tanks/`. With effects enabled it also checks leadership on each solo band and reset during reduced motion and silence. The optional pulse is short and may have faded before the settled screenshot.
 
-To refresh Android art, copy a reviewed 1280 × 720 mix capture without an FPS counter to `docs/diagnostics/2026-12-31-crab-tanks/mix.png` and run `python3 scripts/gen-screensaver-android-icons.py crabtanks`. Regenerate the [gallery preview](../../docs/release-2/README.md) from the same source.
+To refresh Android art, copy a reviewed 1280 × 720 mix capture without an FPS counter to `docs/diagnostics/2027-01-01-crab-tanks/mix.png` and run `python3 scripts/gen-screensaver-android-icons.py crabtanks`. The [gallery preview](../../docs/release-2/README.md) uses the default detail capture listed in `docs/release-2/sources.json`.

@@ -292,7 +292,7 @@
   },
   "crab_tanks": {
     "quality": 86,
-    "source": "docs/diagnostics/2026-12-31-crab-tanks/mix.png",
+    "source": "docs/diagnostics/2027-01-01-crab-tanks/mix.png",
     "inputs": [
       "wflevels/crab_tanks/tanks.py",
       "wflevels/crab_tanks/director.fth",

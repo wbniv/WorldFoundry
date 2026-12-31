@@ -23,6 +23,7 @@
 : lead-off 0 340 !c 0 342 !c 0 343 !c ;
 : setup
   wide INDEXOF_CAMSHOT !c
+  full-crab-detail 1 & dup 261 !c 0 = 1 & 260 !c
   1 706 !c 1 707 !c 1 708 !c 1 709 !c
   clock-t dt + dup 120 >= if 120 - then 320 !c
   0 341 !c

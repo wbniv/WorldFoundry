@@ -2,6 +2,8 @@
 
 **Design proposal · 31 December 2026 · WF Crab Tanks**
 
+[Compare full and light crab detail on both Chromecasts](../diagnostics/2027-01-01-crab-tanks/README.md).
+
 [Android deployment, screenshots and Cast1 baseline](../diagnostics/2026-12-31-crab-tanks/README.md)
 
 [Play the silent mockup, sweep the bands and adjust the water by hand](2026-12-31-crab-tanks/index.html)

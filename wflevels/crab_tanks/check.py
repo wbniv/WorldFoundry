@@ -16,7 +16,11 @@ game = os.environ['WF_GAME']
 kinds=[name[4:] for name in actors if name.startswith('Crab') and name!='CrabTanksSettings']
 assert len(kinds)==8
 effects='--effects' in sys.argv
-args=[a for a in sys.argv[1:] if a!='--effects']
+full='--full-detail' in sys.argv
+rig='Detail' if full else 'Crab'
+args=[a for a in sys.argv[1:] if a not in ('--effects','--full-detail')]
+if full:
+    args.append('--property=CrabTanksSettings.Full crab detail=1')
 if effects:
     args+=['--property=LevelRenderSettings.Reflection=1','--property=CrabTanksSettings.Rising pulse=1']
 inputs=[('quiet',[0]*8), ('mix',[.72,.26,.87,.34,.67,.14,.54,.79]), ('full',[1]*8)]
@@ -35,10 +39,11 @@ with (out/'run.log').open('w') as log:
             for base in (330,800):
                 client.watch(3,base+i)
         for kind in kinds:
-            for part in ('Crab','Edge','Cap'):
+            for part in (rig,'Edge','Cap'):
                 client.watch(actors[part+kind],3011)
             client.watch(actors['Point'+kind],3057)
-        client.watch(3,340)
+        for slot in (260,261,340):
+            client.watch(3,slot)
         for label,levels in inputs:
             client.set_mailbox(608,int(label=='reduced'),idx=3)
             for i,x in enumerate(levels):
@@ -55,11 +60,12 @@ with (out/'run.log').open('w') as log:
             time.sleep(.55)
             with client._lock:
                 vals=client.mailbox_values.copy()
+            assert (vals[3,260],vals[3,261])==(int(not full),int(full))
             for i,kind in enumerate(kinds):
                 z=vals[actors['Cap'+kind],3011]
                 assert abs(z-(1.20+2.70*levels[i]))<.02,(label,kind,z)
                 assert abs(z-vals[actors['Edge'+kind],3011])<.01
-                offset=vals[actors['Crab'+kind],3011]-z
+                offset=vals[actors[rig+kind],3011]-z
                 assert abs(offset-offsets.setdefault(kind,offset))<.01,(label,kind,offset)
                 power=vals[actors['Point'+kind],3057]
                 goal=.35 if label=='reduced' else levels[i]
@@ -68,7 +74,7 @@ with (out/'run.log').open('w') as log:
                 assert vals[3,340]==levels.index(1.)+1,(label,vals[3,340])
             if label in ('quiet','rest','reduced'):
                 assert vals[3,340]==0
-            filename=('fx-' if effects else '')+label+'.png'
+            filename=('detail-' if full else '')+('fx-' if effects else '')+label+'.png'
             client.send({'op':'screenshot','filename':str(out/filename)})
             assert client.wait_for(lambda m:m.get('op')=='screenshot_done',timeout=15),label
             print('Captured',label,flush=True)
