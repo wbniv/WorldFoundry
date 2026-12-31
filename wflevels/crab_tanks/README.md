@@ -1,0 +1,36 @@
+# WF Crab Tanks
+
+[![Eight different crabs riding a mixed signal](../../docs/diagnostics/2026-12-31-crab-tanks/mix.png)](../../docs/diagnostics/2026-12-31-crab-tanks/mix.png)
+
+Start local playback in Homeboard and choose **Home settings → Screensaver → WF Crab Tanks → Preview**. Each waterline and its crab follow one of Sound Check’s eight bands. From left to right the residents are Red, Spider, Fiddler, Ghost, Decorator, the female fiddler, Blue and Bubbler. A quiet band leaves its crab afloat at 1.20 m. A full band lifts it to 3.90 m.
+
+An ordinary Android Dream or a direct launch has no audio session. For a silent demonstration, open the level settings and switch **Test pattern** from Homeboard to Sweep or Ensemble. Restore Homeboard to follow playback again. The [audio companion guide](../../docs/howto/audio-reactive-screensavers.md) covers the explicit session and its 300 ms expiry. No microphone is needed.
+
+## What to look for
+
+| Quiet | All bands high |
+|---|---|
+| ![All eight crabs at rest](../../docs/diagnostics/2026-12-31-crab-tanks/quiet.png) | ![All eight crabs near the rims](../../docs/diagnostics/2026-12-31-crab-tanks/full.png) |
+| Fiddler only, with reflection enabled | Reduced motion |
+| ![Raised golden tank](../../docs/diagnostics/2026-12-31-crab-tanks/fx-solo-Fiddler.png) | ![Water heights still follow the input](../../docs/diagnostics/2026-12-31-crab-tanks/fx-reduced.png) |
+
+The **Tanks** section adjusts response, claw and leg motion, surface tilt, bubbles, camera drift and test input. Turning off crab motion leaves the crab on the moving surface. Reduced motion overrides the extra animation, holds light levels steady and slows the water.
+
+**Tank lights** switches the emitting sills, eight Point lights, surface highlights and rising pulses independently. **Lighting** has the shared bloom and reflection controls. A single primary Point follows a band after it leads for 180 ms. A challenger needs a margin of 12 percentage points. Below 20% the leader releases. The primary and all eight secondary lights fit together.
+
+The [design study](../../docs/plans/2026-12-31-crab-tanks.md) shows the intended square footprints. The level uses shallow glass sides to keep the outside columns clear of one another at the engine’s fixed 60-degree vertical field of view. The bubbles move as a group in each column. The lighting comparison in the study is simulated. The images here are native desktop captures.
+
+## Reproduce the checks
+
+Build the level tools first. The builder imports the Crabs mesh factory, Crab Choir’s cast, eye treatment and bone poses, the Blender exporter and the live property catalog. It always regenerates the standalone and Android bundle together. The Android app uses the shared Choir receiver with a separate package and Dream.
+
+```sh
+WF_CONTAINER_IMAGE=blender scripts/in-linux-container.sh bash wflevels/crab_tanks/build.sh
+scripts/in-linux-container.sh scripts/build-wf-game-container.sh --out /build/tanks -- -DWF_DEBUG_BRIDGE=ON
+scripts/in-linux-container.sh env WF_GAME=/build/tanks/src/engine/wf_game xvfb-run -a python3 wflevels/crab_tanks/check.py --effects
+task build-crabtanks-apk
+```
+
+Run the check without `--effects` for the default lights. The check drives the eight input slots, waits for each envelope, checks the surface, edge, shell offset, Point power and pose status, and captures frames in `build/crab_tanks/`. With effects enabled it also checks leadership on each solo band and reset during reduced motion and silence. The optional pulse is short and may have faded before the settled screenshot.
+
+To refresh Android art, copy a reviewed 1280 × 720 mix capture without an FPS counter to `docs/diagnostics/2026-12-31-crab-tanks/mix.png` and run `python3 scripts/gen-screensaver-android-icons.py crabtanks`. Regenerate the [gallery preview](../../docs/release-2/README.md) from the same source.

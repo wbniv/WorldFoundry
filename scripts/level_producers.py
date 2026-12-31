@@ -173,6 +173,7 @@ BLENDER_SCRIPT_LEVELS = {
 # its own APK task or is an experiment, so nothing downstream of the committed levels reads them.
 # (The census runs them only when a level of theirs is tracked.)
 NOT_BUILT = {
+    "wflevels/crab_tanks/build.sh": "standalone Crab Tanks audio companion",
     "wflevels/crab_choir/build.sh": "separate Crab Choir app build",
     "wflevels/signal_cathedral/build.sh": "separate Signal Cathedral app build",
     "wflevels/beech_bench/build.py": "standalone benchmark",

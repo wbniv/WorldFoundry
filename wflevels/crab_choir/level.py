@@ -98,4 +98,5 @@ def build(out):
         raise RuntimeError(msg)
 
 
-build(Path(sys.argv[-1]))
+if __name__ == "__main__":
+    build(Path(sys.argv[-1]))
