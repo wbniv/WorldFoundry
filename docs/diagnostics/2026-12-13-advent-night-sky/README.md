@@ -49,7 +49,7 @@ Those review builds had a packaging mismatch: the single room's texture atlas wa
 
 ## Rebuilding the startup controls
 
-The `diagnostic`, `control` and `nolod` levels were never committed. On 2026‑12‑31 all three were rebuilt from `fdf4f0e97`: 72 files in each matched the originals byte for byte. The level text differed only in two edits made before that commit, the Night choice for Candles and the veil following the Camera actor.
+The `diagnostic`, `control` and `nolod` levels were never committed. On 2026‑12‑31 all three were rebuilt from `fdf4f0e97`: 72 files in each matched the originals byte for byte. The level text differed only in two edits made before that commit, the Night choice for Candles and the veil following the Camera actor. The Blender scenes were opened and compared too: every object, mesh, material and image entry matched, and only the Candles setting and the Director script differed, from the same two edits.
 
 1. Check out `fdf4f0e97` in a worktree, and build the level tools (`wf_level_build_tools` in `scripts/level-build.sh`) and `wftools/wf_attr_edit`'s `catalog` in the Blender container.
 2. Run [make_control_generators.py](make_control_generators.py) there. It writes `control_generator.py` and `nolod_generator.py` to `build-docker/advent-night-sky/`.

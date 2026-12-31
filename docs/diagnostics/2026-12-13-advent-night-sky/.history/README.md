@@ -1,9 +1,15 @@
 | Date | Change |
 |------|--------|
+| [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/f07b7fac6) | Prove the leftover Advent, reef and flag test levels can be rebuilt |
 | [2026-12-16](https://github.com/wbniv/WorldFoundry/commit/04d119d71) | Advent 24 Buildings: a night sky that can be seen, with a proven moon phase |
 | [2026-12-13](https://github.com/wbniv/WorldFoundry/commit/fdf4f0e97) | Add Advent night sky and live scene controls |
 
 <!--history-meta v1
+f07b7fac6	author	Will Norris
+f07b7fac6	added	9
+f07b7fac6	deleted	0
+f07b7fac6	files	1
+f07b7fac6	body	Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPvBDrRFhhj8ZVgcfm
 04d119d71	author	Will Norris
 04d119d71	added	19
 04d119d71	deleted	0
