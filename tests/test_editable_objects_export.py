@@ -169,8 +169,7 @@ def test_descriptors_are_trimmed_to_the_types_own_sheets(editable_level):
     (type_id, first, payload_offset, oad), = editable_level.types()
     assert type_id == SETTINGS
     full = (OAS / "plantedtanksettings.oad").read_bytes()
-    actor_entries = (len((OAS / "actor.oad").read_bytes()) - HEADER) // ENTRY
-    assert first == actor_entries == 128
+    assert first == len(oad_entries((OAS / "actor.oad").read_bytes()))
     assert oad[:HEADER] == full[:HEADER]
     assert oad[HEADER:] == full[HEADER + first * ENTRY:], "descriptor indices must stay global"
     entries = oad_entries(oad)
@@ -215,4 +214,5 @@ def test_a_level_without_live_types_lists_only_the_default_holder(tmp_path):
     assert -1 not in level.editing_offsets()
     assert level.labels() == ["Level Settings"]
     (_, first, _, oad), = level.types()
-    assert first == 128 and [n for _, n, show in oad_entries(oad) if show & SHOW_AS_LIVE] == ["Show framerate", "Mipmapping"]
+    assert first == len(oad_entries((OAS / "actor.oad").read_bytes()))
+    assert [n for _, n, show in oad_entries(oad) if show & SHOW_AS_LIVE] == ["Show framerate", "Mipmapping"]
