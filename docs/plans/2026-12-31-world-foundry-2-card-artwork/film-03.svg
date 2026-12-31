@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="400" viewBox="0 0 780 400" font-family="DejaVu Sans,sans-serif" font-weight="bold"><title>03 · Camera pan</title>
+<rect x="0" y="0" width="780" height="400" rx="0" fill="#225556"/>
+<circle cx="55" cy="46" r="12" fill="#ff765c"/>
+<text x="81" y="56" fill="#f2ede6" font-size="30">REC</text>
+<text x="595" y="366" fill="#f2ede6" font-size="32">MPEG-4</text>
+<g transform="rotate(0 390 200)">
+<rect x="-48" y="84" width="880" height="232" rx="4" fill="#10202a"/>
+<rect x="-32" y="94" width="20" height="15" rx="3" fill="#f2ede6"/>
+<rect x="-32" y="291" width="20" height="15" rx="3" fill="#f2ede6"/>
+<rect x="0" y="94" width="20" height="15" rx="3" fill="#f2ede6"/>
+<rect x="0" y="291" width="20" height="15" rx="3" fill="#f2ede6"/>
+<rect x="32" y="94" width="20" height="15" rx="3" fill="#f2ede6"/>
+<rect x="32" y="291" width="20" height="15" rx="3" fill="#f2ede6"/>
+<rect x="64" y="94" width="20" height="15" rx="3" fill="#f2ede6"/>
+<rect x="64" y="291" width="20" height="15" rx="3" fill="#f2ede6"/>
+<rect x="96" y="94" width="20" height="15" rx="3" fill="#f2ede6"/>
+<rect x="96" y="291" width="20" height="15" rx="3" fill="#f2ede6"/>
+<rect x="128" y="94" width="20" height="15" rx="3" fill="#f2ede6"/>
+<rect x="128" y="291" width="20" height="15" rx="3" fill="#f2ede6"/>
+<rect x="160" y="94" width="20" height="15" rx="3" fill="#f2ede6"/>
+<rect x="160" y="291" width="20" height="15" rx="3" fill="#f2ede6"/>
+<rect x="192" y="94" width="20" height="15" rx="3" fill="#f2ede6"/>
+<rect x="192" y="291" width="20" height="15" rx="3" fill="#f2ede6"/>
+<rect x="224" y="94" width="20" height="15" rx="3" fill="#f2ede6"/>
+<rect x="224" y="291" width="20" height="15" rx="3" fill="#f2ede6"/>
+<rect x="256" y="94" width="20" height="15" rx="3" fill="#f2ede6"/>
+<rect x="256" y="291" width="20" height="15" rx="3" fill="#f2ede6"/>
+<rect x="288" y="94" width="20" height="15" rx="3" fill="#f2ede6"/>
+<rect x="288" y="291" width="20" height="15" rx="3" fill="#f2ede6"/>
+<rect x="320" y="94" width="20" height="15" rx="3" fill="#f2ede6"/>
+<rect x="320" y="291" width="20" height="15" rx="3" fill="#f2ede6"/>
+<rect x="352" y="94" width="20" height="15" rx="3" fill="#f2ede6"/>
+<rect x="352" y="291" width="20" height="15" rx="3" fill="#f2ede6"/>
+<rect x="384" y="94" width="20" height="15" rx="3" fill="#f2ede6"/>
+<rect x="384" y="291" width="20" height="15" rx="3" fill="#f2ede6"/>
+<rect x="416" y="94" width="20" height="15" rx="3" fill="#f2ede6"/>
+<rect x="416" y="291" width="20" height="15" rx="3" fill="#f2ede6"/>
+<rect x="448" y="94" width="20" height="15" rx="3" fill="#f2ede6"/>
+<rect x="448" y="291" width="20" height="15" rx="3" fill="#f2ede6"/>
+<rect x="480" y="94" width="20" height="15" rx="3" fill="#f2ede6"/>
+<rect x="480" y="291" width="20" height="15" rx="3" fill="#f2ede6"/>
+<rect x="512" y="94" width="20" height="15" rx="3" fill="#f2ede6"/>
+<rect x="512" y="291" width="20" height="15" rx="3" fill="#f2ede6"/>
+<rect x="544" y="94" width="20" height="15" rx="3" fill="#f2ede6"/>
+<rect x="544" y="291" width="20" height="15" rx="3" fill="#f2ede6"/>
+<rect x="576" y="94" width="20" height="15" rx="3" fill="#f2ede6"/>
+<rect x="576" y="291" width="20" height="15" rx="3" fill="#f2ede6"/>
+<rect x="608" y="94" width="20" height="15" rx="3" fill="#f2ede6"/>
+<rect x="608" y="291" width="20" height="15" rx="3" fill="#f2ede6"/>
+<rect x="640" y="94" width="20" height="15" rx="3" fill="#f2ede6"/>
+<rect x="640" y="291" width="20" height="15" rx="3" fill="#f2ede6"/>
+<rect x="672" y="94" width="20" height="15" rx="3" fill="#f2ede6"/>
+<rect x="672" y="291" width="20" height="15" rx="3" fill="#f2ede6"/>
+<rect x="704" y="94" width="20" height="15" rx="3" fill="#f2ede6"/>
+<rect x="704" y="291" width="20" height="15" rx="3" fill="#f2ede6"/>
+<rect x="736" y="94" width="20" height="15" rx="3" fill="#f2ede6"/>
+<rect x="736" y="291" width="20" height="15" rx="3" fill="#f2ede6"/>
+<rect x="768" y="94" width="20" height="15" rx="3" fill="#f2ede6"/>
+<rect x="768" y="291" width="20" height="15" rx="3" fill="#f2ede6"/>
+<rect x="800" y="94" width="20" height="15" rx="3" fill="#f2ede6"/>
+<rect x="800" y="291" width="20" height="15" rx="3" fill="#f2ede6"/>
+<rect x="25" y="120" width="141.2" height="160" rx="4" fill="#1c526d"/>
+<clipPath id="p0"><rect x="25" y="120" width="141.2" height="160"/></clipPath><g clip-path="url(#p0)">
+<circle cx="142.6" cy="164" r="18" fill="#ffd598"/>
+<path d="M-4.400000000000006 282l103 -113 90 93 62 -66 93 86Z" fill="#83edc4" stroke="#83edc4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-10.400000000000006 281l132 -64 80 45 85 -30 45 49Z" fill="#10202a" stroke="#10202a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<rect x="172.2" y="120" width="141.2" height="160" rx="4" fill="#1c526d"/>
+<clipPath id="p1"><rect x="172.2" y="120" width="141.2" height="160"/></clipPath><g clip-path="url(#p1)">
+<circle cx="269.79999999999995" cy="164" r="18" fill="#ffd598"/>
+<path d="M121.54999999999998 282l103 -113 90 93 62 -66 93 86Z" fill="#83edc4" stroke="#83edc4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M104.79999999999998 281l132 -64 80 45 85 -30 45 49Z" fill="#10202a" stroke="#10202a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<rect x="319.4" y="120" width="141.2" height="160" rx="4" fill="#1c526d"/>
+<clipPath id="p2"><rect x="319.4" y="120" width="141.2" height="160"/></clipPath><g clip-path="url(#p2)">
+<circle cx="397" cy="164" r="18" fill="#ffd598"/>
+<path d="M247.5 282l103 -113 90 93 62 -66 93 86Z" fill="#83edc4" stroke="#83edc4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M220 281l132 -64 80 45 85 -30 45 49Z" fill="#10202a" stroke="#10202a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<rect x="466.5999999999999" y="120" width="141.2" height="160" rx="4" fill="#1c526d"/>
+<clipPath id="p3"><rect x="466.5999999999999" y="120" width="141.2" height="160"/></clipPath><g clip-path="url(#p3)">
+<circle cx="524.1999999999999" cy="164" r="18" fill="#ffd598"/>
+<path d="M373.44999999999993 282l103 -113 90 93 62 -66 93 86Z" fill="#83edc4" stroke="#83edc4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M335.19999999999993 281l132 -64 80 45 85 -30 45 49Z" fill="#10202a" stroke="#10202a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<rect x="613.8" y="120" width="141.2" height="160" rx="4" fill="#1c526d"/>
+<clipPath id="p4"><rect x="613.8" y="120" width="141.2" height="160"/></clipPath><g clip-path="url(#p4)">
+<circle cx="651.4" cy="164" r="18" fill="#ffd598"/>
+<path d="M499.4 282l103 -113 90 93 62 -66 93 86Z" fill="#83edc4" stroke="#83edc4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M450.4 281l132 -64 80 45 85 -30 45 49Z" fill="#10202a" stroke="#10202a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g></svg>

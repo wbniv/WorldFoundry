@@ -20,6 +20,7 @@ const disabledCards = new Set([
   "short-menu-presses",
   "show-framerate",
   "smoke-detail",
+  "sound-banks",
   "soundfont-subsets",
   "style_flat_anime",
   "style_flat_realistic"

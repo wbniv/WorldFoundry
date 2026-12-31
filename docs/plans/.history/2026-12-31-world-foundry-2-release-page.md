@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/d433d92c1) | Illustrate six platforms, Google TV screensavers and the Android, Blender and Debian tools |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/203ad790f) | Lead with collaborative editing, cover all six platforms and consolidate level selection |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/805a58de1) | Show runtime captures alongside geometry diagrams and feature Gompa snowfall |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/dc9da0644) | Accept visible FPS counters in release artwork and keep 34 more demo captures |
@@ -12,6 +13,10 @@
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/95d80db8c) | Plan the World Foundry 2.0 feature page and release review |
 
 <!--history-meta v1
+d433d92c1	author	Will Norris
+d433d92c1	added	1
+d433d92c1	deleted	1
+d433d92c1	files	1
 203ad790f	author	Will Norris
 203ad790f	added	10
 203ad790f	deleted	0

@@ -1,6 +1,6 @@
 # World Foundry 2.0 card artwork
 
-**90 feature proofs and 71 demo previews** for the [release page](../release-2/index.html). Review each image at card size, then compare it with the brief. Use actual engine frames for runtime visuals. Keep diagrams for code, data flow and technical explanations.
+**89 feature proofs and 71 demo previews** for the [release page](../release-2/index.html). Review each image at card size, then compare it with the brief. Use actual engine frames for runtime visuals. Keep diagrams for code, data flow and technical explanations.
 
 [Graphics](#graphics) · [Settings](#settings) · [Platforms](#platforms) · [Editor](#editor) · [Engine](#engine) · [Tools](#tools) · [Scripting](#scripting) · [Languages](#languages) · [Demos](#demo-review)
 
@@ -27,6 +27,18 @@ Runtime cards use World Foundry captures. A static view shows the scene used to 
 The [snow generator](../howto/cuckoo-clock-village/smoke-and-translucency/translucency.py) makes 70 flakes per mesh from crossed triangles. The [Gompa director](../../wflevels/monastery_village/timeline.py) moves eight meshes. For the new Particle effects card, the desktop player ran at 20:15:30 with Snowfall set to On. Keep a single condo walkthrough and the seven language examples.
 
 The frame rate sparkline uses the [Walden Pond measurements](../diagnostics/walden-smoke-2026-12-24/README.md) from the `full1` series in one-second intervals. The live HUD shows the current number.
+
+## Video capture alternatives
+
+Compare these ten stills at card size. Each strip reads left to right. [Regenerate the artwork](2026-12-31-world-foundry-2-card-artwork/filmstrips.mjs) with Node. Keep the current card until a strip is selected.
+
+| Filmstrip | Filmstrip |
+|---|---|
+| **01 · Bounce test**<br><img src="2026-12-31-world-foundry-2-card-artwork/film-01.svg" width="352" alt="01 · Bounce test"> | **02 · Rolling wheel**<br><img src="2026-12-31-world-foundry-2-card-artwork/film-02.svg" width="352" alt="02 · Rolling wheel"> |
+| **03 · Camera pan**<br><img src="2026-12-31-world-foundry-2-card-artwork/film-03.svg" width="352" alt="03 · Camera pan"> | **04 · Takeoff**<br><img src="2026-12-31-world-foundry-2-card-artwork/film-04.svg" width="352" alt="04 · Takeoff"> |
+| **05 · Follow the arc**<br><img src="2026-12-31-world-foundry-2-card-artwork/film-05.svg" width="352" alt="05 · Follow the arc"> | **06 · Pendulum**<br><img src="2026-12-31-world-foundry-2-card-artwork/film-06.svg" width="352" alt="06 · Pendulum"> |
+| **07 · Downhill**<br><img src="2026-12-31-world-foundry-2-card-artwork/film-07.svg" width="352" alt="07 · Downhill"> | **08 · Wave**<br><img src="2026-12-31-world-foundry-2-card-artwork/film-08.svg" width="352" alt="08 · Wave"> |
+| **09 · Motion trails**<br><img src="2026-12-31-world-foundry-2-card-artwork/film-09.svg" width="352" alt="09 · Motion trails"> | **10 · Loop the loop**<br><img src="2026-12-31-world-foundry-2-card-artwork/film-10.svg" width="352" alt="10 · Loop the loop"> |
 
 ## Automatic TV resolution alternatives
 
@@ -92,7 +104,7 @@ Only visible cards appear below. To restore a hidden card, change its `enabled` 
 
 | <a id="platforms"></a>Proof | Card and art direction |
 |---|---|
-| <img src="../release-2/media/browser_player.svg" width="352" alt="Browser player with a joystick, play button and fullscreen control."> | **Browser player** · Icon<br>Browser player with a joystick, play button and fullscreen control. |
+| <img src="../release-2/media/browser_player.webp" width="352" alt="Moon · Site 01 running in WebGL with the joystick, fullscreen, menu, camera and action controls."> | **Browser player** · Engine capture<br>Moon · Site 01 running in WebGL with the joystick, fullscreen, menu, camera and action controls. |
 | <img src="../release-2/media/4k-support.svg" width="352" alt="4K Ultra HD"> | **4K support** · Icon<br>The [Chromecast capture](../diagnostics/android-4k-baseline-2026-11-25/cast2-bamboo/input-frame-003.png) shows a 1920 × 1080 preview of the 3840 × 2160 output surface. See the [display log](../diagnostics/android-4k-baseline-2026-11-25/cast2-bamboo/logcat.txt) and [scene resolution](2026-12-22-chromecast-auto-resolution.md). |
 | <img src="2026-12-31-world-foundry-2-card-artwork/automatic-tv-resolution.svg" width="352" alt="Initial grid of 800 by 450 pixels inside a television."> | **Automatic TV resolution** · Diagram<br>Initial grid of 800 by 450 pixels inside a television.<br>**Brief** · Nest an 800 × 450 sample grid in a TV outline beside the Auto selection. Mark it as the starting resolution. |
 | <img src="../release-2/media/linux.svg" width="352" alt="A penguin on a Linux desktop monitor."> | **Linux** · Icon<br>A penguin on a Linux desktop monitor. |
@@ -134,7 +146,6 @@ Only visible cards appear below. To restore a hidden card, change its `enabled` 
 | <img src="2026-12-31-world-foundry-2-card-artwork/resource-diagnostics.svg" width="352" alt="Three illustrative resource lifetimes. The third remains open."> | **Resource diagnostics** · Diagram<br>Three illustrative resource lifetimes. The third remains open.<br>**Brief** · Plot lifetimes for three allocations from a trace. Highlight the resource still open at the end of the interval. |
 | <img src="2026-12-31-world-foundry-2-card-artwork/memory-checks.svg" width="352" alt="The first overrun crosses a buffer boundary into its guard."> | **Memory checks** · Diagram<br>The first overrun crosses a buffer boundary into its guard.<br>**Brief** · Draw a write crossing the end of a buffer into a patterned guard region. Flag the first invalid byte. |
 | <img src="2026-12-31-world-foundry-2-card-artwork/level-memory-budgets.svg" width="352" alt="An override changes the video allocation without changing the other pool."> | **Level memory budgets** · Diagram<br>An override changes the video allocation without changing the other pool.<br>**Brief** · Compare the same level’s allocation bars before and after a video memory override. Label only verified sizes. |
-| <img src="2026-12-31-world-foundry-2-card-artwork/sound-banks.svg" width="352" alt="Two different triggers select two different sound effects."> | **Sound banks** · Diagram<br>Two different triggers select two different sound effects.<br>**Brief** · Connect two scene triggers to distinct waveform strips in the same bank. Highlight the playing strip. |
 
 ### Tools
 
@@ -257,7 +268,7 @@ All **71 demos** have a selected picture in the [demo gallery](../release-2/demo
 
 ## Source tracking and delivery
 
-Use device illustrations for the six runtime platforms. Show both iPhone and iPad on the iOS card. Use the same open shipping container for the Android and Blender builds. The [Blender icon](2026-12-31-world-foundry-2-card-artwork/blender.svg) and [Debian swirl](2026-12-31-world-foundry-2-card-artwork/debian-logo.png) come from the installed Blender application and Debian desktop artwork. The Android robot is drawn in the project palette.
+Use device illustrations for the five native platform cards. Keep the browser player capture with its controls visible. The [browser icon](2026-12-31-world-foundry-2-card-artwork/browser_player.svg) remains an alternative. Show both iPhone and iPad on the iOS card. Use the same open shipping container for the Android and Blender builds. The [Blender icon](2026-12-31-world-foundry-2-card-artwork/blender.svg) and [Debian swirl](2026-12-31-world-foundry-2-card-artwork/debian-logo.png) come from the installed Blender application and Debian desktop artwork. The Android robot is drawn in the project palette.
 
 For an enlarged view, run `python3 docs/plans/2026-12-31-world-foundry-2-card-artwork/preview.py` with Python Markdown installed. Open the printed HTML file and select any picture. Escape closes it.
 

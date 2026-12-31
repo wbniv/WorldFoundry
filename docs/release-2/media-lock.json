@@ -273,15 +273,11 @@
     "width": 860
   },
   "browser_player": {
-    "input_hashes": {
-      "docs/plans/2026-12-31-world-foundry-2-card-artwork/draw.mjs": "23e3ea4f84847e556e2274bcee0b15834238eda9531efadd3210365012519908"
-    },
-    "inputs": [
-      "docs/plans/2026-12-31-world-foundry-2-card-artwork/draw.mjs"
-    ],
-    "output_hash": "fef31dedab4da1bfb4f28566970950e13015f713bb46bd74383aa494ef6d4acf",
-    "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/browser_player.svg",
-    "source_hash": "fef31dedab4da1bfb4f28566970950e13015f713bb46bd74383aa494ef6d4acf"
+    "output_hash": "978f8073787affd514788b10535b58a9110fdfa52c67d810756c3a396ec2b3ea",
+    "quality": 95,
+    "source": "docs/release-2/captures/browser-player.png",
+    "source_hash": "834ed79d86ec61855e971378d054e0dd3e5408434525d954ea76ab5e784f08f3",
+    "width": 910
   },
   "bruegel_winter": {
     "output_hash": "4f5f5a7139e36c99b103e2effa9a734f60c603554405aa033d6cf14f7d9b5cdb",

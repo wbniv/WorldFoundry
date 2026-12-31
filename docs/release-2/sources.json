@@ -182,10 +182,9 @@
     "width": 860
   },
   "browser_player": {
-    "inputs": [
-      "docs/plans/2026-12-31-world-foundry-2-card-artwork/draw.mjs"
-    ],
-    "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/browser_player.svg"
+    "source": "docs/release-2/captures/browser-player.png",
+    "width": 910,
+    "quality": 95
   },
   "bruegel_winter": {
     "source": "android/screensaver/src/clocks/assets/previews/bruegel_winter.webp"
@@ -894,6 +893,7 @@
     "width": 860
   },
   "sound-banks": {
+    "enabled": false,
     "inputs": [
       "docs/plans/2026-12-31-world-foundry-2-card-artwork/draw.mjs"
     ],

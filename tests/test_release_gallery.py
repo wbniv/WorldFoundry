@@ -62,7 +62,7 @@ def test_gallery_art_and_languages():
             'mm_practice', 'mm_practice_blender', 'mm_practice_blender_rt',
             'style_flat_anime', 'style_flat_realistic'} <= images & disabled
     assert {'level-picker', 'desktop-builds', 'packed-audio', 'level-menu',
-            'short-menu-presses', 'local-ci', 'blender-test-matrix', 'individual-game-apps',
+            'sound-banks', 'short-menu-presses', 'local-ci', 'blender-test-matrix', 'individual-game-apps',
             'frame-rate-mailbox', 'show-framerate', 'soundfont-subsets',
             'desktop-navigation', 'hold-to-repeat', 'smoke-detail',
             'device-performance-tiers'} <= disabled
@@ -88,7 +88,7 @@ def test_gallery_art_and_languages():
         if Path(filename).stem in disabled:
             titles.remove(title)
             continue
-        if title in {'Linux', 'macOS', 'iOS · iPhone and iPad', 'Android', 'Chromecast with Google TV', 'Browser player'}:
+        if title in {'Linux', 'macOS', 'iOS · iPhone and iPad', 'Android', 'Chromecast with Google TV'}:
             assert kind == 'Icon' and filename.endswith('.svg')
         if category == 'Graphics':
             assert kind == 'Engine capture', title
@@ -102,7 +102,7 @@ def test_gallery_art_and_languages():
     assert '4k-support.svg' in artwork
     assert titles.isdisjoint({'Frame rate mailbox', 'Show framerate', 'SoundFont subsets',
                               'Desktop navigation', 'Hold to repeat', 'Smoke detail presets'})
-    assert {'asset-browser.webp', 'browser_player.svg', 'per-object-scale.webp'} <= artwork
+    assert {'asset-browser.webp', 'browser_player.webp', 'per-object-scale.webp'} <= artwork
     assert {'backface-culling.webp', 'deformed-surfaces.webp', 'static-mesh-culling.webp',
             'static-mesh-batching.webp', 'calculated-shadows.webp', 'key-lighting.webp',
             'ambient-light-from-blender.webp', 'frame-stepping.webp', 'chat.webp', 'video-capture.webp'} <= data['diagrams'].keys()
