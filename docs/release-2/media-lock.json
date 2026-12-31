@@ -225,10 +225,18 @@
     "width": 860
   },
   "bamboo_tipper_pond": {
-    "output_hash": "bce1a09df9c4dc9bdee48ac56d35706cde67a8cea42d8f9e451085a711714f4f",
+    "input_hashes": {
+      "wflevels/bamboo_tipper_pond-standalone.iff": "de3e582f40a33c49be1ab739578456dff3c61a12cb1e1c5259881f986cf1ae1a",
+      "wflevels/bamboo_tipper_pond/capture_pc.py": "4860930b0150b26d6acc3cdd1c0d680f6e548347582f7a780724380741351576"
+    },
+    "inputs": [
+      "wflevels/bamboo_tipper_pond-standalone.iff",
+      "wflevels/bamboo_tipper_pond/capture_pc.py"
+    ],
+    "output_hash": "35e5e9421c088271b20e97193c8755aa4aaff654bcc635d79e9232284f0e32b2",
     "quality": 86,
-    "source": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/bamboo_tipper_pond-120000.png",
-    "source_hash": "9388f5723086734454d51e19965aa9ccb1546617ce863dfd99eb96f74cef68b6",
+    "source": "docs/release-2/captures/bamboo_tipper_pond.png",
+    "source_hash": "54fd64c0e3622f0c31ed2b3902819a6d1ddd0d5d35a12223f71fac5699df4134",
     "width": 860
   },
   "baseline": {

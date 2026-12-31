@@ -20,7 +20,7 @@ const demos = {
   "train_loops": ["Clocks", "Train Loops", "Follow miniature trains around a circular dial."],
   "globe_sun_ring": ["Clocks", "Globe in a 24-hour Sun Ring", "Track the hours on a 24-hour ring surrounding the globe."],
   "lava_lamp": ["Clocks", "Lava lamp", "Read the time in the base beneath the floating wax."],
-  "bamboo_tipper_pond": ["Clocks", "Bamboo Tipper and Pond", "Watch a bamboo water feature beside a growing garden maple."],
+  "bamboo_tipper_pond": ["Clocks", "Bamboo Tipper and Pond", "The floating lantern marks the hour and the koi marks the minute. Watch the bamboo tipper empty beneath the maple."],
   "metronome_forest": ["Clocks", "Metronome Forest", "See rows of pendulums swing across a field of metronomes."],
   "moon_lantern": ["Clocks", "Moon Lantern", "Look through the frame of a lantern to a moonlit dial."],
   "hour_tree": ["Clocks", "Hour Tree", "Read the hour among the branches of a living clock."],

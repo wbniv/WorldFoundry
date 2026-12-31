@@ -151,7 +151,11 @@
   },
   "bamboo_tipper_pond": {
     "quality": 86,
-    "source": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/bamboo_tipper_pond-120000.png",
+    "source": "docs/release-2/captures/bamboo_tipper_pond.png",
+    "inputs": [
+      "wflevels/bamboo_tipper_pond-standalone.iff",
+      "wflevels/bamboo_tipper_pond/capture_pc.py"
+    ],
     "width": 860
   },
   "baseline": {

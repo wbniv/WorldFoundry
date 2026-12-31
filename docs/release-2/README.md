@@ -11,7 +11,7 @@ Set `"enabled": false` on the main image key in [sources.json](sources.json) and
 1. Find the key in [sources.json](sources.json). Demo keys match the level IDs in [demos.js](demos.js). Each [feature](features.js) specifies the output filename, artwork type and accessible description after its copy. The filename stem is the source key. The hero uses three of these keys in [gallery.js](gallery.js).
 2. Refresh the referenced capture or change its repository-relative source. A width and quality request a WebP thumbnail from ImageMagick’s `convert`. SVG and WebP originals without those options are copied directly. A `crop` uses ImageMagick geometry before resizing. A `time` selects a video frame in seconds with FFmpeg.
 3. Run `python3 docs/release-2/media.py` from the repository root. It checks the source bytes, conversion settings and thumbnail bytes against [media-lock.json](media-lock.json). It rebuilds only changed or missing files. Commit the source, recipe, generated media and lock changes together.
-4. Run `python3 docs/release-2/media.py --check` for a read-only check. Run `python3 -m pytest -q tests/test_release_gallery.py` to check the cards and dependencies too. Review the crop in both the card and expanded views. A visible FPS counter is acceptable.
+4. Run `python3 docs/release-2/media.py --check` for a read-only check. Run `python3 -m pytest -q tests/test_release_gallery.py` to check the cards and dependencies too. Review the crop in both the card and expanded views. Hide the FPS counter in captures for publication.
 
 ## Regeneration
 
@@ -20,3 +20,13 @@ The [illustrated plan](../plans/2026-12-31-world-foundry-2-card-artwork.md#sourc
 ## Language examples
 
 The Languages filter compares snippets that copy one mailbox to another. The WebAssembly excerpt assumes the host function imports in the [language guide](../scripting-languages.md#reference-scripts-snowgoons-player--director).
+
+## Bamboo Tipper and Pond
+
+[The clock](../../wflevels/bamboo_tipper_pond/README.md) uses a level setting for its FPS counter. After rebuilding the standalone clock, run this from the repository root with a debug-enabled desktop build. Check the capture at full size before replacing the gallery original and refreshing the media lock.
+
+```sh
+scripts/in-linux-container.sh xvfb-run -a python3 wflevels/bamboo_tipper_pond/capture_pc.py 10:08:11 gallery.png --no-fps '--property=BambooPondSettings.Show framerate=0'
+cp build-docker/bamboo-pond-captures/gallery.png docs/release-2/captures/bamboo_tipper_pond.png
+python3 docs/release-2/media.py
+```
