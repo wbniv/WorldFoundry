@@ -123,3 +123,5 @@ with (out/"run.log").open("w") as log:
         if client: client.close()
         proc.terminate()
         proc.wait(timeout=6)
+# A 4K Chromecast holds 30 FPS only because the level asks for 1080 rows.
+assert "VIEW maximum surface height 1080" in (out/"run.log").read_text(errors="ignore")

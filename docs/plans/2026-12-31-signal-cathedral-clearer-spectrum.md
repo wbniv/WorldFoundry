@@ -75,7 +75,7 @@ stateDiagram-v2
 - World Foundry: `ChoirActivity.java` and `dream_host.cc` pass them to the level. `level.py` replaces the wall panes with 20 bars, 20 peak lines and fixed leading. `director.fth` sets each bar's height through its Z scale (mailbox 3042).
 - With an older Homeboard, the eight levels are spread over the ten bays and both walls match.
 
-**Cost.** 40 small moving objects replace the 16 wall-pane objects. The Cast2 captures with music read 20.6–30.2 FPS, already below the 30 FPS floor at times, so the new build must not be slower than the current one in the same passage.
+**Cost.** 40 small moving objects replace the 16 wall-pane objects. The Cast2 captures with music read 20.6–30.2 FPS, already below the 30 FPS floor at times, so the new build must not be slower than the current one in the same passage. It was about 2 FPS slower; see [Speed](#speed-at-least-30-fps-on-both-chromecasts) for the cause and the fix.
 
 The earlier version of this plan kept rows of diamonds and made them brighter. This replaces it.
 
@@ -109,6 +109,57 @@ The [Alan Cooper design filter](../../../docs/howtos/alan-cooper-design-filter.m
 ## Out of scope
 
 Nothing.
+
+## Speed: at least 30 FPS on both Chromecasts
+
+Will, 2026‑12‑31: "figure out why it's slower compared to before (if you can) and see what you can optimize for >= 30 fps (ideally)".
+
+Each version below played the same built-in tune for 60 seconds with the engine's `--frame-profile`. Homeboard was not involved. Each figure is the median of 12 to 14 five-second windows (cast1's first two rows have 10), with the slowest window in brackets.
+
+| Version | Triangles | Cast2 FPS | Cast1 FPS |
+|---|---:|---:|---:|
+| Old walls | 40,300 | 28.5 (25.8) | 40.6 (40.2) |
+| New walls | 39,500 | 26.3 (25.3) | 40.1 (39.8) |
+| New walls, arches and windows left out | 19,500 | 38.5 (37.5) | 59.4 (56.8) |
+| New walls, lamps and wires left out | 26,200 | 29.9 (28.1) | 45.1 (41.2) |
+| New walls, unseen faces removed | 25,400 | 29.5 (25.7) | 44.2 (40.0) |
+| New walls, 1080 rows | 39,500 | 54.1 (49.4) | not run: already 1080 |
+| **Both changes (shipped)** | 25,400 | **59.2 (53.4)** | **44.5 (40.0)** |
+
+A second run of the unchanged new walls on Cast2 again gave 26.3 (25.2).
+
+**Cause.** The new walls cost about 2 FPS on Cast2: 40 more draws, and 0.5 ms more script a frame. The hall was already below 30 there. Cast2 drew it at 3840 × 2160, four times the pixels of 1080. This level does not use the scene lighting pass, so the automatic 800 × 450 scene size does not apply to it.
+
+**Changes, all in `level.py`.**
+
+- The level asks for at most 1080 rows (`Maximum surface height`, as the lava lamp does). The TV scales the picture up.
+- `Solid` leaves out faces of columns, ribs, lamps and the rose window's bars that cannot be seen from anywhere on the camera's path.
+- Near surfaces come before the ones they cover, so hidden pixels are skipped.
+
+**With real audio.** The finished app (`027995d5`) on Cast2, with the test tune played through Homeboard 0.1.501 (`J‑b14787d31b79`). The counter read:
+
+```
+quiet lead-in  59.1
+music          63.0 38.3 60.0 55.5 60.5 64.5 58.2 60.6 60.1 59.8 61.3
+before, app 1138e714 (J-ac2ea9b158ff)
+quiet lead-in  21.0
+music          20.4 26.8 20.1 20.1 20.6 38.4 20.7 38.0 35.5 24.0 30.4
+```
+
+**PASS:** every reading is above 30. The coordinator marked the job failed because the log still held a Homeboard crash from 20:53, before this run, in its computer-metrics card (`ComputerLink.pause`). It has nothing to do with this level.
+
+The desktop check passes on the same level bytes as the app, and now also fails if the 1080-row limit is missing:
+
+```
+$ xvfb-run python3 -u wflevels/signal_cathedral/check.py
+walls: each of 20 levels raises only its own bar
+peak held 1.00 s, then fell .40 in 1.20 s
+exit 0
+```
+
+**PASS.** Cast1 has the same app. Its music run was not repeated.
+
+At six points on the camera's path, the picture before and after removing faces differs in at most 223 of 921,600 pixels at 1280 × 720, frame counter included. The 1080-row limit was not part of that comparison: fine lines may look slightly softer on a 4K TV.
 
 ## Verification
 
@@ -204,8 +255,8 @@ Nothing.
 - [x] **Tests.** Homeboard's unit tests and `check.py`, each run in its container. All pass.
 - [x] **Regression guard.** The checks in steps 1 to 3 stay with each project's tests. Done.
 - [x] **Baseline failures.** Named, if any. None in these tests.
-- [x] **Generated files fresh.** The level is rebuilt from a clean tree. Built at `aa50da00f`; the level in the app matches the build.
-- [x] **Real target.** Installed on Cast1 (`J‑32f4f31657cf`) and Cast2 (`J‑e96ad06fdb06`), app `1138e714`. On Cast2 the same tune fills the walls (`J‑ac2ea9b158ff`, Homeboard 0.1.498); its counter read 20.1–38.4 FPS during the music in one run. The old walls read 20.6–30.2 FPS there on 22 December with a different capture set.
+- [x] **Generated files fresh.** The level is rebuilt from a clean tree. The level in app `027995d5` matches the build byte for byte.
+- [x] **Real target.** Installed on Cast1 (`J‑64f29f79ce88`; the file was verified, though the job ended `install-foreground-changed`) and Cast2 (`J‑fe414e285011`), app `027995d5`. With the test tune through Homeboard, Cast2 reads 38.3–64.5 FPS.
 - [x] **Before and after evidence.** Engine pictures and TV captures. Both above.
 - [ ] **Shared state restored.** Both Chromecasts keep their screensaver choice.
 - [x] **Docs.** The level README, the audio-reactive HOWTO, and the poster, whose “Eight rows of glass” note will be wrong. All three updated; the poster picture shows the new walls.

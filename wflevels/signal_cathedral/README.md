@@ -33,6 +33,14 @@ Override with `-e WF_GAME=/src/…` on the test container. Inspect
 `flight-near.png`, `miss.png` and the `walls-*.png` files in the output directory. The test writes levels directly to the
 desktop bridge. It exercises the renderer and director independently of Android.
 
+## Keep it above 30 FPS
+
+With a built-in test tune the hall runs at about 59 FPS on Chromecast 4K and 44 on Chromecast HD
+([measurements](../../docs/plans/2026-12-31-signal-cathedral-clearer-spectrum.md#speed-at-least-30-fps-on-both-chromecasts)).
+It draws at most 1080 rows: at 2160 a Chromecast 4K fell to 26. Build round shapes with `Solid`, which
+leaves out faces the camera never sees. If you change the camera's path in `lens`, update `Solid.eyes`
+to cover it, or shapes will show holes. Put near surfaces before the ones they cover.
+
 ## Read the prediction
 
 On actor 3 watch 301 (slot), 302 (phase), 303 (scored), 304 (forecast),

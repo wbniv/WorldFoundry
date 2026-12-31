@@ -20,6 +20,41 @@ ranges = ["4f8dff","3fb9ff","45dff0","62efc4","a5b8ff","c393ff","f08fd0","ff8f8f
 sill, height, half = 1.6, 13.8, 2.3
 
 
+class Solid(Mesh):
+    """Round shapes without the faces no viewer can see. The camera only looks down the hall, from these places."""
+    eyes = [(x,y,z) for x in (-1.6,0,1.6) for y in (-15,-8,-2,4,10,16,23) for z in (8.8,11.6)]
+
+    def seen(self, first, centre):
+        """Keep the faces added since `first` that turn towards some eye. `centre` gives a point inside the solid."""
+        kept=[]
+        for f in self.faces[first:]:
+            p=[self.points[i] for i in f]
+            normal=[sum((p[i][(k+1)%3]-p[i-1][(k+1)%3])*(p[i][(k+2)%3]+p[i-1][(k+2)%3]) for i in range(len(p))) for k in range(3)]
+            mid=[sum(v[k] for v in p)/len(p) for k in range(3)]
+            inside=centre(mid)
+            out=1 if sum(n*(a-b) for n,a,b in zip(normal,mid,inside))>=0 else -1
+            if any(out*sum(n*(e-a) for n,e,a in zip(normal,eye,mid))>0 for eye in self.eyes):
+                kept.append(f)
+        self.faces[first:]=kept
+
+    def rod(self, a, b, r, t, c, n=6, caps=True):
+        first=len(self.faces)
+        super().rod(a,b,r,t,c,n)
+        if not caps:
+            del self.faces[-2:]
+        axis=[v-u for u,v in zip(a,b)]
+        size=sum(v*v for v in axis)
+        def centre(mid):
+            f=min(.9,max(.1,sum((m-u)*v for m,u,v in zip(mid,a,axis))/size))
+            return [u+f*v for u,v in zip(a,axis)]
+        self.seen(first,centre)
+
+    def ball(self, p, r, c, n=9, m=5):
+        first=len(self.faces)
+        super().ball(p,r,c,n,m)
+        self.seen(first,lambda mid:p)
+
+
 def face(m, points, color):
     m.faces.append(tuple(m.vertex(p, rgb(color)) for p in points))
 
@@ -37,7 +72,7 @@ def ring(m, p, radius, width, color, steps=64, dash=False):
 
 
 def rose():
-    m = Mesh()
+    m = Solid()
     p = (0,57,10)
     for r in (1.7,2.1,5.2,6.5,7.4,7.8):
         ring(m,p,r,.085,brass,96)
@@ -47,14 +82,13 @@ def rose():
             pts=[radial(p,r,a),radial(p,(r+R)/2,a+.12),radial(p,R,a),radial(p,(r+R)/2,a-.12)]
             face(m,pts,col)
             for q,u in zip(pts,pts[1:]+pts[:1]):
-                m.rod(q,u,.035,.035,brass,4)
+                m.rod(q,u,.035,.035,brass,4,caps=False)
         m.ball(radial(p,7.58,a),(.1,)*3,gold,6,3)
     place("Rose",m)
 
 
 def window(m, side, y):
     """Dark glass level with the columns' inner faces, and the leading that stays in front of the light."""
-    face(m,[(side*11.1,y+a,z) for a,z in ((-half,sill),(half,sill),(half,sill+height),(-half,sill+height))],"0d1630")
     slope,width=1.5,.17
     for k in range(-6,11):
         for d in (-1,1):
@@ -65,6 +99,8 @@ def window(m, side, y):
             if b-a>.05:
                 pts=[(a,0),(b,0),(b,width),(a,width)]
                 face(m,[(side*10.98,y-half+u,sill+z+d*slope*u+v) for u,v in pts],"070b1a")
+    # Nearest first here and in hall(): what is already covered costs the TV nothing.
+    face(m,[(side*11.1,y+a,z) for a,z in ((-half,sill),(half,sill),(half,sill+height),(-half,sill+height))],"0d1630")
 
 
 def meters():
@@ -86,6 +122,24 @@ def meters():
 
 
 def hall():
+    for n,y in enumerate(range(-12,61,6)):
+        m=Solid()
+        for side in (-1,1):
+            x=side*11.45
+            m.rod((x,y,0),(x,y,12),.48,.38,"3b3658",10)
+            for z in (.4,.77,11.5,12):
+                m.rod((x,y,z),(x,y,z+.15),.65,.66,brass,10)
+            m.ball((side*10.95,y,2.7),(.18,.24,.41),gold)
+            for i in range(14):
+                def rib(j,d):
+                    a=j*pi/28
+                    return side*(11.45+d)*cos(a),y,12+11.3*sin(a)
+                m.rod(rib(i,0),rib(i+1,0),.27,.27,"504567",6,caps=False)
+                m.rod(rib(i,-.35),rib(i+1,-.35),.043,.043,gold,4,caps=False)
+            window(m,side,y-3)
+            x=12*side
+            face(m,[(x,y-6,0),(x,y,0),(x,y,25),(x,y-6,25)],ink)
+        place("Arch%02d"%n,m)
     m=Mesh()
     for i in range(-6,6):
         for j in range(-3,10):
@@ -99,24 +153,6 @@ def hall():
     face(m,[(-13,60,0),(13,60,0),(13,60,26),(-13,60,26)],"1a1b40")
     face(m,[(-13,-18,25),(13,-18,25),(13,60,25),(-13,60,25)],"0a1026")
     place("Marble",m)
-    for n,y in enumerate(range(-12,61,6)):
-        m=Mesh()
-        for side in (-1,1):
-            x=12*side
-            face(m,[(x,y-6,0),(x,y,0),(x,y,25),(x,y-6,25)],ink)
-            window(m,side,y-3)
-            x=side*11.45
-            m.rod((x,y,0),(x,y,12),.48,.38,"3b3658",10)
-            for z in (.4,.77,11.5,12):
-                m.rod((x,y,z),(x,y,z+.15),.65,.66,brass,10)
-            m.ball((side*10.95,y,2.7),(.18,.24,.41),gold)
-            for i in range(14):
-                def rib(j,d):
-                    a=j*pi/28
-                    return side*(11.45+d)*cos(a),y,12+11.3*sin(a)
-                m.rod(rib(i,0),rib(i+1,0),.27,.27,"504567",6)
-                m.rod(rib(i,-.35),rib(i+1,-.35),.043,.043,gold,4)
-        place("Arch%02d"%n,m)
 
 
 def glazing():
@@ -156,7 +192,7 @@ def network():
                     face(m,[a,b,(b[0],b[1],b[2]+.034),(a[0],a[1],a[2]+.034)],"5982a7")
     place("Wires",m)
     for j,p in enumerate(inputs+hidden+outputs):
-        m=Mesh()
+        m=Solid()
         radius=.52 if j<6 else .72 if j<14 else 1.05
         for d in (1.2,1.47):
             ring(m,p,radius*d,.039,sky if j<6 else gold,36)
@@ -168,7 +204,7 @@ def network():
         for color,box in ([(sky,258+j)] if j<6 else
                          [(mint,265+j-6),(coral,273+j-6)] if j<14 else
                          [(sky,281)] if j==14 else [(gold,264)] if j==15 else [(coral,282)]):
-            m=Mesh()
+            m=Mesh() if j<6 else Solid()    # the first six move
             m.ball(p,(radius,)*3,color,12,7)
             m.ball((p[0],p[1]-radius*.92,p[2]),(.24*radius,)*3,ivory)
             if j<6:
@@ -211,10 +247,13 @@ def build(out):
           "Position Y":"Absolute","Position Z":"Absolute","Pan Time In Seconds":0.})
     actor("Ambient","light",lightType="Ambient",lightRed=1.,lightGreen=1.,lightBlue=1.)
     actor("Background","matte",**{"Matte Type":"Color","Background Color":0x070b1a})
+    motion=meters()
     hall()
     rose()
     glazing()
-    motion=network()+meters()
+    motion+=network()
+    # A 4K TV draws the hall at 1080 rows and scales it up: at 2160 it could not hold 30 frames a second.
+    actor("HallSettings","levelsettings",**{"Editor Label":"Signal Cathedral","Maximum surface height":1080})
     seed=701
     init=[]
     for k in range(56):
