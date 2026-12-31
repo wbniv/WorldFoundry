@@ -1338,6 +1338,12 @@ elseif(EMSCRIPTEN)
         smb_w1_1-standalone     smb_w1_2-standalone        smb_w1_3-standalone
         smb_w1_4-standalone     marble-madness-standalone  pilot_demo-standalone
     )
+    # A page that embeds one level carries only that one (docs/howto/embed-a-level-in-a-web-page.md):
+    # -DWF_WEB_ONLY_LEVELS="tm30_betta-standalone" replaces the list above.
+    set(WF_WEB_ONLY_LEVELS "" CACHE STRING "Preload only these -standalone levels instead of the demo levels")
+    if(WF_WEB_ONLY_LEVELS)
+        set(WF_WEB_LEVELS ${WF_WEB_ONLY_LEVELS})
+    endif()
     # Extra levels for a test build only, never the published bundle: for example
     # -DWF_WEB_EXTRA_LEVELS="aquarium_blue_shrimp-standalone;aquarium_jellyfish-standalone"
     # for the WebGL translucency check (docs/plans/2026-10-02-condo-translucency.md).

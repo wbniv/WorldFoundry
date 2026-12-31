@@ -41,6 +41,8 @@ TANKS = {
                              ': sh-dt@ INDEXOF_DELTA_TIME sh@ dup .2 > if drop 0 else 0 max .05 min then ;', 23),
     'aquarium_betta': ('BettaSettings',
                        ': tk-dt@ INDEXOF_DELTA_TIME tk@ dup .2 > if drop 0 else 0 max .05 min then ;', None),
+    'tm30_betta': ('BettaSettings',
+                   ': tk-dt@ INDEXOF_DELTA_TIME tk@ dup .2 > if drop 0 else 0 max .05 min then ;', None),
     'aquarium_lionfish': ('LionfishSettings',
                           ': tk-dt@ INDEXOF_DELTA_TIME tk@ dup .2 > if drop 0 else 0 max .05 min then ;', None),
     'aquarium_arowana': ('ArowanaSettings', ': fish-dt INDEXOF_DELTA_TIME read-mailbox .05 min ;', None),

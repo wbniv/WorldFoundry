@@ -24,7 +24,7 @@ import seahorse
 from planting import COLORS as PLANT_COLORS, planting
 from temple import COLORS as TEMPLE_COLORS, pavilion
 LEVEL=sys.argv[sys.argv.index('--')+1]
-assert LEVEL in ('aquarium_betta','aquarium_jellyfish','aquarium_lionfish','aquarium_plants','aquarium_arowana','planted_tank_screensaver')
+assert LEVEL in ('aquarium_betta','tm30_betta','aquarium_jellyfish','aquarium_lionfish','aquarium_plants','aquarium_arowana','planted_tank_screensaver')
 HERE=REPO/'wflevels'/LEVEL
 OUT=Path(os.environ.get('TANK_OUT_DIR',str(HERE)))
 OUT.mkdir(parents=True,exist_ok=True)
@@ -394,7 +394,7 @@ bpy.context.scene.collection.objects.link(close_look)
 close=wide.copy();close.name='cs_close';close.location=C.CLOSE_CAMERA
 for key in ('Follow','Target','Track Object'):close['wf_'+key]='LookClose'
 bpy.context.scene.collection.objects.link(close)
-cam=bpy.data.objects['Camera'];cam.location=wide.location;cam['wf_Mass']=1
+cam=bpy.data.objects['Camera'];cam.location=(close if getattr(C,'CLOSE_ONLY',False) else wide).location;cam['wf_Mass']=1
 fog_start,fog_complete=getattr(C,'FOG',(9,45))
 cam['wf_FoggingColor']=0x102b40;cam['wf_FoggingStartDistance']=fog_start;cam['wf_FoggingCompleteDistance']=fog_complete
 bpy.data.objects['Matte']['wf_Matte Type']='Color';bpy.data.objects['Matte']['wf_Background Color']=0x09141e
@@ -446,6 +446,11 @@ if C.KIND=='jellyfish':
     for name,key in [('tempo-field','Pulse tempo'),('strength-field','Stroke strength'),('companions-field','Companions'),('size-field','Jellyfish size')]:
         header+=f': j-{name} {settings_fields[key]} ;\n'
 core=(COMMON/'controller.fth').read_text().replace('\\ SPECIES_CONTROLLER',species.controller(C.KIND))
+if getattr(C,'CLOSE_ONLY',False):
+    # A level shown as a small picture (tm30_betta) keeps the close shot wherever the animal is.
+    shot='tk-camera tk@ if tk-cam-close else tk-cam-wide then'
+    assert core.count(shot)==1
+    core=core.replace(shot,'tk-cam-close')
 if BETTA_FINS:
     header+=': bf-drive 660 ; : bf-turn 661 ; : bf-last-yaw 662 ; : bf-swim-phase 663 ; : bf-pect-phase 664 ; : bf-sweep 665 ; : bf-spread 666 ;\n'
     core=core.replace('1.9 *','1.15 *')
