@@ -1,6 +1,6 @@
 # Declare settings actions in OAS
 
-31 December 2026 · Proposed follow-up to [retiring RP01](../investigations/2026-12-31-rp01-cleanup.md) · Engine implementation requires Will’s approval.
+31 December 2026 · Parked at Will’s request · Follow-up to [retiring RP01](../investigations/2026-12-31-rp01-cleanup.md) · Engine implementation requires Will’s approval.
 
 **Let an author declare a button beside the settings it acts on.** OAS supplies its key, label, help and where it appears. The selected object supplies the behavior. Start by moving the Planted Tank selector’s two buttons out of C++. Prove that a second object can use the same mechanism before adding script support.
 

@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/5837f4adb) | Plan OAS settings actions after RP01 cleanup |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/a5dc48b94) | Document verified per-object settings and group mailbox writes with scene debugging |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/ffa51f8c0) | Plan Max’s eight-band Crab Tanks screensaver with interactive water and lighting study |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/abbab785a) | Record cast1 pond frame traces, verified device time and camera sweeps |
@@ -244,6 +245,10 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+5837f4adb	author	Will Norris
+5837f4adb	added	1
+5837f4adb	deleted	0
+5837f4adb	files	1
 a5dc48b94	author	Will Norris
 a5dc48b94	added	1
 a5dc48b94	deleted	1
