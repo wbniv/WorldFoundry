@@ -47,7 +47,8 @@
   - [x] 2026‑12‑31: committed the [layout](wflevels/cuckoo_village_layout/README.md) and [asset](wflevels/cuckoo_village_assets/README.md) village prototypes’ scripts, artwork and reviews, and ignored their outputs. Both rebuild byte for byte from `eb2ced9ec`. Discus was settled in `fc60bd899`.
   - [x] 2026‑12‑31: deleted the village prototypes’ 47 generated files (11 MB) with Will’s approval. Kept `village_assets.blend1`, an earlier tower draft that cannot be rebuilt.
   - [x] 2026‑12‑31: rebuilt the ignored [Discus outputs](wflevels/discus_asset/README.md) (96 MB); every texture and level file matched byte for byte.
-  - [ ] Clear those Discus outputs once Will approves. Remove stale bytecode elsewhere.
+  - [x] 2026‑12‑31: deleted those 73 Discus outputs with Will’s approval.
+  - [ ] Remove stale bytecode elsewhere.
   - [x] Matched all three December 13 Clocks APKs against the SHA-256 values in the [checklist sweep](docs/investigations/2026-12-13-clocks-checklist-sweep.md).
   - [x] Removed 17 redundant local files and 95 expired records from 15 successful Chromecast sessions. Checked the coordinator's one-day retention window and hold list. Preserved captures and failure evidence.
   - [ ] Archive the three APKs and update links before retiring local copies.
