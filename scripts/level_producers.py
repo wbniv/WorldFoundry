@@ -167,10 +167,6 @@ BLENDER_SCRIPT_LEVELS = {
     "aquarium_idle": ("aquarium-idle-level", "wflevels/aquarium_idle/blender_create_aquarium_idle.py", "", ""),
     # The condo's source .blend lives outside the repository (~/docs/aircon), as in its tasks.
     "condo_639_640": ("condo-level", "wflevels/condo_639_640/blender_create_condo.py", "{condo_blend}", ""),
-    "condo_639_640_touch": ("condo-touch", "wflevels/condo_639_640/blender_create_condo.py", "{condo_blend}",
-                            "CONDO_CAMERA_PROFILE=touch CONDO_LEVEL=condo_639_640_touch"),
-    "condo_639_640_tour": ("tour-condo-639", "wflevels/condo_639_640/blender_create_condo.py", "{condo_blend}",
-                           "CONDO_TOUR=wflevels/condo_639_640/tour-639.path.json CONDO_LEVEL=condo_639_640_tour"),
 }
 
 # Producers levels-build does not run, and why. Their levels were never tracked: each is built by
@@ -271,7 +267,8 @@ def producers(root: Path, per_level_rosters: bool = True) -> list[dict]:
             continue
         args = args.format(condo_blend=condo_blend)
         # task condo-textures, a dependency of the condo tasks
-        pre = ("python3 wflevels/condo_639_640/make_site_textures.py render\n"
+        pre = ("cargo build --release --manifest-path wftools/wf_attr_edit/Cargo.toml --bin catalog\n"
+               "python3 wflevels/condo_639_640/make_site_textures.py render\n"
                if name.startswith("condo_") and (root / "wflevels/condo_639_640/make_site_textures.py").is_file() else "")
         add(f"blender:{name}", [name], in_blender(
             f"{pre}{env + ' ' if env else ''}blender --background --python-exit-code 1 --python {script}"

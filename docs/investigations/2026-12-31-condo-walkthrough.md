@@ -1,8 +1,12 @@
 # One condo walkthrough
 
-**Recommendation, 31 December 2026.** Ship one interactive walkthrough. Retire the separate touch and tour builds after their controls and tests work in the main level. Preserve the balcony design source and its inspection tools. The [release gallery](../release-2/index.html#demos) already shows one condo. No level has been removed.
+**Original review, 31 December 2026.** Ship one interactive walkthrough. Retire the separate touch and tour builds after their controls and tests work in the main level. Preserve the balcony design source and its inspection tools. The [release gallery](../release-2/index.html#demos) already shows one condo. The review below describes the starting point.
 
-## What ships today
+## Follow-up
+
+The [walkthrough settings](../../wflevels/condo_639_640/condo_639_640.md#walkthrough-settings) now select the controls, guided tour and balcony fitting in one bundle. The old touch and tour builds are retired. The full-size inspection workflow remains available separately for design work. The walkthrough uses an architectural representation without moving retainers or electrical diagrams.
+
+## Packaging before consolidation
 
 The [Android bundle test](../../tests/test_condo_android.py) checks that the condo app packs the ordinary `condo_639_640` level byte for byte. Removing the other three builds would save **no space in that app**. Their tracked directories and root level files total about 28.4 MB of checkout data before deduplication. Removing generated copies would save less if we retain the design sources.
 
@@ -46,3 +50,7 @@ The current shade cassette occupies the full 100 mm depth at the head and the gu
 | `python3 wflevels/balcony_window/verify.py` | Geometry checks and exported control script passed. |
 
 These checks used the existing desktop executable and level files. Physical phone and TV input, a clean regeneration, and the proposed combined level remain untested.
+
+## Integrated checks
+
+The combined desktop level passed two-button input, desktop camera inspection, shade and door checks, all eleven tour holds, and the [live switching test](../../tests/verify_condo_walkthrough.py). That test changes fittings, switches input with a button held, cancels as the door opens, walks away, restarts, waits for completion and switches units. The culling comparison now switches off the live framerate property so counter digits cannot change the result. The Android release build passed its nine gate checks, APK alignment and the bundle contents test. Physical touch and remote input have not been rechecked on this build.

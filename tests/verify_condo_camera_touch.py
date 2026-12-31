@@ -1,12 +1,10 @@
 #!/usr/bin/env python3
 """Two-button touch profile checked through the engine's existing input bridge."""
-import os
 import time
 import verify_condo_camera_controls as c
 h=c.h
 h.PORT=7799
-os.environ['CONDO_TEST_LEVEL']='condo_639_640_touch'
-with h.game('touch') as (cli,player):
+with h.game('touch', '--property=CondoSettings.Controls=1') as (cli,player):
     for mb in (*range(110,138),140,141,142):cli.watch(1,mb)
     assert h.wait(lambda:h.value(cli,1,110)==1)
     read=lambda mb:h.value(cli,1,mb)

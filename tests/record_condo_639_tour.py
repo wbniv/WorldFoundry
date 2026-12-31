@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """record_condo_639_tour.py — record the guided tour of every 639-owned room.
 
-The tour build (wflevels/condo_639_640_tour, made by `task tour-condo-639` from
+The condo walkthrough (built by `task condo-level` with
 wflevels/condo_639_640/tour-639.path.json) walks itself: the player's Forth script
 is a waypoint state machine whose leg counter is global mailbox 500 and whose
 "done" flag is mailbox 502. This script only launches the engine with
@@ -27,7 +27,7 @@ from debug_bridge_client import BridgeClient   # noqa: E402
 REPO   = Path(__file__).resolve().parent.parent
 WF     = REPO / "engine" / "wf_game"
 LIB    = REPO / "engine" / "libs"
-LEVEL  = "condo_639_640_tour"
+LEVEL  = "condo_639_640"
 LEVDIR = REPO / "wflevels" / LEVEL
 IFF    = REPO / "wflevels" / f"{LEVEL}-standalone.iff"
 FONT   = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
@@ -75,7 +75,7 @@ env.setdefault("DISPLAY", ":0")
 for stale in ("output.mp4",):
     (WORK / stale).unlink(missing_ok=True)
 log_fp = open(LOG, "w")
-game_args = [str(WF), f"-L{IFF}", f"-width={VW}", f"-height={VH}"]
+game_args = [str(WF), "--property=CondoSettings.Show framerate=0", "--property=CondoSettings.Guided tour=1", f"-L{IFF}", f"-width={VW}", f"-height={VH}"]
 if not args.verify_only:
     game_args.append("-record_video")
 game_args += ["--debug-port", str(PORT),
@@ -187,7 +187,7 @@ rw, rh = (int(v) for v in subprocess.run(["ffprobe", "-v", "error", "-select_str
 k = rh / 480.0
 subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", f"color=c=black:s={rw}x{rh}:r=30:d={TITLE}",
                 "-vf", f"drawtext=fontfile={FONT}:text='205/639 room tour':fontcolor=white:fontsize={round(34*k)}:x=(w-text_w)/2:y=(h-text_h)/2-{round(20*k)},"
-                       f"drawtext=fontfile={FONT}:text='WorldFoundry condo_639_640  2026-09-20':fontcolor=#bbbbbb:fontsize={round(16*k)}:x=(w-text_w)/2:y=(h-text_h)/2+{round(30*k)}",
+                       f"drawtext=fontfile={FONT}:text='World Foundry   Condo walkthrough':fontcolor=#bbbbbb:fontsize={round(16*k)}:x=(w-text_w)/2:y=(h-text_h)/2+{round(30*k)}",
                 "-pix_fmt", "yuv420p", str(title)], check=True)
 body = WORK / "body.mp4"
 vf = (f"setpts=PTS/{speed:.6f}," if speed != 1.0 else "") + "fps=30"

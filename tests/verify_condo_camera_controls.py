@@ -78,10 +78,11 @@ def run():
         hold(cli,D|RIGHT,7.0)
         h.check('sustained orbit remains bounded',0<=read(114)<1 and 4<=read(116)<=12)
         for yaw in (0,.25,.5,.75):
-            cli.set_mailbox(114,yaw,idx=1);time.sleep(.15)
-            dx,dy=read(130),read(131)
+            cli.set_mailbox(114, yaw, idx=1)
+            # Wait for the requested yaw and its derived pose to reach the bridge.
+            axis = 130 if yaw in (0, .5) else 131
             h.check(f'cardinal orbit {yaw}',
-                    abs(dx)<.01 if yaw in (0,.5) else abs(dy)<.01)
+                    h.wait(lambda: read(114) == yaw and abs(read(axis)) < .01))
         h.check('camera stays within room height',h.value(cli,camera,3011)<27.9)
     with h.game('camera-reload') as (cli,player):
         for mb in (110,113,112):cli.watch(1,mb)

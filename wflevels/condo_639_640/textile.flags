@@ -1,6 +1,4 @@
-# Per-level textile-rs page-size overrides for condo_639_640 (and the _tour build, which
-# shares this dir's textures). Sourced by wftools/wf_blender/build_level_binary.sh.
-#
+# Per-level textile-rs page-size overrides for the unified condo walkthrough.
 # The site skybox routes condo_sky.tga (1024×512) + condo_ground.tga (512×512) to the PERM
 # atlas (Moves Between Rooms, like moon_site01's skydome): 786 432 texels need one 1024²
 # page instead of the 256² default. Needs the matching runtime flags (Taskfile run-condo,

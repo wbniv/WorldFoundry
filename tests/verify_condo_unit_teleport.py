@@ -87,7 +87,7 @@ def screenshot(cli, name):
 
 
 @contextmanager
-def game(label):
+def game(label, *options):
     WORK.mkdir(exist_ok=True)
     SHOTS.mkdir(exist_ok=True)
     env = os.environ.copy()
@@ -101,7 +101,7 @@ def game(label):
     with log.open('w') as out:
         proc = subprocess.Popen([
             str(REPO/'engine/wf_game'),
-            f'-L{REPO}/wflevels/{os.environ.get("CONDO_TEST_LEVEL", "condo_639_640")}-standalone.iff',
+            f'-L{REPO}/wflevels/condo_639_640-standalone.iff', *options,
             '--vram-width=4096', '--vram-height=2048',
             '--vram-slot-width=1024', '--vram-slot-height=1024',
             '--vram-perm-width=1024', '--vram-perm-height=1024',

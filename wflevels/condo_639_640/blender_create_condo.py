@@ -19,6 +19,8 @@ Plan: docs/plans/2026-09-19-condo-639-640-level.md
 """
 
 import math
+import json
+import subprocess
 import os
 import re
 import sys
@@ -33,13 +35,11 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 REPO       = os.path.normpath(os.path.join(SCRIPT_DIR, '..', '..'))
 SNOWGOONS  = os.path.join(REPO, 'wflevels', 'snowgoons-blender', 'snowgoons-blender.lev')
 OAD_DIR    = os.path.join(REPO, 'wftools', 'wf_oad', 'tests', 'fixtures')
-LEVEL_NAME = os.environ.get('CONDO_LEVEL', 'condo_639_640')   # e.g. condo_639_640_tour for the tour build
+LEVEL_NAME = 'condo_639_640'
 OUT_DIR    = os.path.join(REPO, 'wflevels', LEVEL_NAME)
 OUT_LEV    = os.path.join(OUT_DIR, LEVEL_NAME + '.lev')
 OUT_BLEND  = os.path.join(OUT_DIR, LEVEL_NAME + '.blend')      # the assembled WF scene, for inspection in Blender
-CAMERA_PROFILE = os.environ.get('CONDO_CAMERA_PROFILE', 'desktop')
-assert CAMERA_PROFILE in ('desktop', 'touch'), CAMERA_PROFILE
-TOUR_PATH  = os.environ.get('CONDO_TOUR', '')                  # path .json → player walks it (see tour_forth below)
+TOUR_PATH = os.path.join(SCRIPT_DIR, 'tour-639.path.json')
 
 _argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 SRC_BLEND = os.path.abspath(os.path.expanduser(
@@ -71,14 +71,8 @@ UNIT_ENTRIES = {639: (74.5 / 16.0, -14.5, 0.30),
 PLAYER_SPAWN  = tuple(float(v) for v in os.environ['CONDO_SPAWN'].split(',')) if os.environ.get('CONDO_SPAWN') \
                 else UNIT_ENTRIES[639]       # just inside 639's front door — the unit is on the 6th floor, so
                                              # the level starts in the condo, not on the street (CONDO_SPAWN=x,y,z overrides)
-TOUR = None
-if TOUR_PATH:
-    import json
-    with open(TOUR_PATH) as _f:
-        TOUR = json.load(_f)
-    PLAYER_SPAWN = tuple(TOUR.get('spawn', PLAYER_SPAWN))
-    os.environ.setdefault('CONDO_ACCEL', str(TOUR.get('accel', 105)))
-    os.environ.setdefault('CONDO_DECEL', str(TOUR.get('decel', 0.85)))
+with open(TOUR_PATH) as route:
+    TOUR = json.load(route)
 CAM_OFFSET    = tuple(float(v) for v in os.environ['CONDO_CAM'].split(',')) if os.environ.get('CONDO_CAM') \
                 else (0.0, -3.5, 9.0)        # doll-house view: 69° elevation from the east (CONDO_CAM=x,y,z
                                              # overrides, e.g. 0,-1.5,1.2 for a low shot that sees the sky dome)
@@ -124,6 +118,7 @@ def wf_light_aim(alt_deg: float, az_deg: float):
 
 # ── 1. Clean scene, enable add-on, import the snowgoons scaffold ─────────────
 bpy.ops.wm.read_factory_settings(use_empty=True)
+sys.path.insert(0, os.path.join(REPO, "wftools"))
 addon_utils.enable("wf_blender", default_set=False, persistent=False)
 if not hasattr(bpy.ops.wf, 'import_level'):
     raise SystemExit("[condo] wf_blender add-on not available — install it "
@@ -828,9 +823,9 @@ player['wf_Visibility Mailbox']    = 1
 # the terminal velocity of `Running Acceleration` against `Running Deceleration`
 # 0.85 — accel 8 → 0.31 m/s, 40 → 1.55 m/s, 80 → 3.0 m/s (≈ accel/26) — and
 # `Max Ground Speed` never binds at these values. 40 = indoor walking pace.
-# CONDO_ACCEL / CONDO_SPEED override for tour recordings (4 m/s ≈ accel 105).
+# Movement tuning applies to both manual and guided navigation.
 player['wf_Running Acceleration']  = float(os.environ.get('CONDO_ACCEL', 40.0))
-player['wf_Running Deceleration']  = float(os.environ.get('CONDO_DECEL', 0.85))   # 0.85 = long glide; tour uses more
+player['wf_Running Deceleration']  = float(os.environ.get('CONDO_DECEL', 0.85))   # 0.85 = long glide
 player['wf_Max Ground Speed']      = float(os.environ.get('CONDO_SPEED', 4.0))
 player['wf_Jumping Acceleration']  = 5.0          # a small hop, not a platformer jump
 player['wf_Falling Acceleration']  = 9.81
@@ -844,7 +839,6 @@ JOY_UP, JOY_DOWN, JOY_RIGHT, JOY_LEFT = 1 << 11, 1 << 12, 1 << 13, 1 << 14   # h
 MB_LEG, MB_HOLD_UNTIL, MB_DONE = 500, 501, 502   # global user mailboxes (2–999, shared)
 MB_UNIT_INIT, MB_CURRENT_UNIT, MB_UNIT_PRESS_LATCH = 80, 81, 82
 MB_UNIT_POS = {639: (83, 84, 85), 640: (86, 87, 88)}
-MB_DOOR_TOUR_INIT   = 90                    # tour-only: initialise the door closed once
 MB_DOOR_PRESS_LATCH = 91                    # one toggle per physical button press
 MB_DOOR_REACH = 92                    # Forth proximity to the current glass panel positions
 MB_DOOR_TARGET      = 93                    # 0 = open, 1 = closed
@@ -922,21 +916,12 @@ def unit_teleport_forth(camera_idx, dollhouse_idx):
 def tour_forth(tour):
     """Compile the waypoint list into a per-tick zForth state machine.
 
-    Global mailbox 500 holds the current leg. A move leg is a *servo*: it pushes
-    the player toward the waypoint coordinate from either side (joystick bits by
-    sign of the error) and advances only when the error is within `tol_m` AND the
-    player's speed along that axis (X/YSPEED mailboxes) is below `stop_speed` —
-    so momentum can never carry him past a doorway into a jamb (which "complete
-    once past the target" did, run-dependently). A labelled waypoint adds a hold
-    leg (bits 0) timed on INDEXOF_TIME via mailbox 501. The last leg sets mailbox
-    502 = 1 so a recorder knows the tour is over. A waypoint may also carry
-    `"action": "open-project-door"`; that emits a stationary action leg which
-    commands the same target mailbox as manual door interaction and waits until the
-    panels are fully open. Position-based → replays the same at any frame rate.
+    Each move steers on one axis until the waypoint is within tolerance.
+    Timed holds preserve the room captions. Door actions wait for the panels.
+    The recording bridge observes the leg, deadline and completion in 500..502.
     """
     hold = float(tour.get('hold_seconds', 0.5))
     tol = float(tour.get('tol_m', 0.12))
-    stop_speed = float(tour.get('stop_speed', 0.4))
     legs = []                                   # (bits, axis, target, label)  bits = "+" direction bits
     px, py = tour['spawn'][0], tour['spawn'][1]
     for wp in tour['waypoints']:
@@ -951,53 +936,33 @@ def tour_forth(tour):
         if wp.get('room'):
             legs.append(('HOLD', float(wp.get('hold', hold)), wp['room']))   # per-waypoint `hold` overrides hold_seconds
         px, py = x, y
-    lines = ["\\ wf", f"{MB_LEG} read-mailbox"]          # ( leg )
-    for k, (kind, val, label) in enumerate(legs):
-        nxt = k + 1
-        if kind in ('X', 'Y'):
-            pos_mb, spd_mb = (f'INDEXOF_{kind}_POS', f'INDEXOF_{kind}SPEED')
-            plus, minus = (JOY_RIGHT, JOY_LEFT) if kind == 'X' else (JOY_UP, JOY_DOWN)
-            # ( leg ) → err = pos − target; err > tol → push minus; err < −tol → push plus;
-            # else stop, and advance once |speed| < stop_speed.
-            lines.append(
-                f"dup {k} = if {pos_mb} read-mailbox {val} - "
-                f"dup {tol} > if drop {minus} INDEXOF_INPUT write-mailbox else "
-                f"dup {-tol} < if drop {plus} INDEXOF_INPUT write-mailbox else "
-                f"drop 0 INDEXOF_INPUT write-mailbox "
-                f"{spd_mb} read-mailbox abs {stop_speed} < if drop {nxt} dup {MB_LEG} write-mailbox then "
-                f"then then then")
-        elif kind == 'HOLD':   # hold `val` seconds at the labelled room
-            lines.append(
-                f"dup {k} = if 0 INDEXOF_INPUT write-mailbox "
-                f"{MB_HOLD_UNTIL} read-mailbox 0 = if INDEXOF_TIME read-mailbox {val} + {MB_HOLD_UNTIL} write-mailbox then "
-                f"INDEXOF_TIME read-mailbox {MB_HOLD_UNTIL} read-mailbox >= if "
-                f"0 {MB_HOLD_UNTIL} write-mailbox drop {nxt} dup {MB_LEG} write-mailbox then then")
-        else:   # open-project-door: stop, command open, wait for the two-second slide
-            assert kind == 'DOOR_OPEN'
-            lines.append(
-                f"dup {k} = if 0 INDEXOF_INPUT write-mailbox "
-                f"0 {MB_DOOR_TARGET} write-mailbox "
-                f"{MB_DOOR_CLOSEDNESS} read-mailbox 0.001 <= if "
-                f"drop {nxt} dup {MB_LEG} write-mailbox then then")
-    lines.append(f"dup {len(legs)} = if 0 INDEXOF_INPUT write-mailbox 1 {MB_DONE} write-mailbox then")
-    lines.append("drop")
+    # Shared movement constants preserve normal walking. Brake at the target
+    # instead of relying on the high deceleration of the old recording build.
+    lines = [
+        ': next-leg 500 read-mailbox 1 + 500 write-mailbox ;',
+        f': move-axis dup {tol} > if drop swap drop INDEXOF_INPUT write-mailbox else '
+        f'{-tol} < if drop INDEXOF_INPUT write-mailbox else '
+        'drop drop cc-stop next-leg then then ;',
+        f': move-x INDEXOF_X_POS read-mailbox swap - {JOY_RIGHT} {JOY_LEFT} rot move-axis ;',
+        f': move-y INDEXOF_Y_POS read-mailbox swap - {JOY_UP} {JOY_DOWN} rot move-axis ;',
+        ': room-hold cc-stop 501 read-mailbox 0 = if INDEXOF_TIME read-mailbox + '
+        '501 write-mailbox else drop then INDEXOF_TIME read-mailbox 501 read-mailbox >= '
+        'if 0 501 write-mailbox next-leg then ;',
+        ': open-door cc-stop 0 93 write-mailbox 94 read-mailbox 0.001 <= if next-leg then ;',
+        ': tour-step 500 read-mailbox',
+    ]
+    for k, (kind, val, _) in enumerate(legs):
+        action = {'X': f'{val} move-x', 'Y': f'{val} move-y',
+                  'HOLD': f'{val} room-hold', 'DOOR_OPEN': 'open-door'}[kind]
+        lines.append(f'dup {k} = if {action} then')
+    lines.append(f'{len(legs)} = if 1 502 write-mailbox then ;')
     return "\n".join(lines) + "\n", legs
 
 
-if TOUR:
-    _script, _legs = tour_forth(TOUR)
-    player['wf_Script'] = _script
-    player['wf_Falling Acceleration'] = 9.81
-    print(f"[condo] tour: {len(_legs)} legs, {sum(1 for l in _legs if l[2])} room holds, "
-          f"{len(_script)} bytes of Forth")
-    os.makedirs(OUT_DIR, exist_ok=True)
-    with open(os.path.join(OUT_DIR, LEVEL_NAME + '.legs.json'), 'w') as _f:
-        json.dump([{'leg': i, 'kind': kind, 'target': val, 'room': lab} for i, (kind, val, lab) in enumerate(_legs)], _f, indent=1)
-else:
-    player['wf_Script'] = (
-        "\\ wf\n"
-        "INDEXOF_HARDWARE_JOYSTICK1_RAW read-mailbox INDEXOF_INPUT write-mailbox\n"
-    )
+tour_script, legs = tour_forth(TOUR)
+with open(os.path.join(OUT_DIR, LEVEL_NAME + '.legs.json'), 'w') as f:
+    json.dump([{'leg': i, 'kind': kind, 'target': val, 'room': lab}
+               for i, (kind, val, lab) in enumerate(legs)], f, indent=1)
 
 # ── 7. Camera rig: relative doll-house shot ──────────────────────────────────
 # BungeeCam: position = (camshot − Follow) + TrackObject; look-at = (Target − Follow)
@@ -1461,12 +1426,6 @@ if CONDO_DOORS:
     # Mailboxes initialise to zero, so the interactive level loads open. The tour
     # variant initialises once to closed, allowing its door stop to visibly open it.
     def _door_forth_fn(idx0, player_idx):
-        _tour_init = (
-            f"{MB_DOOR_TOUR_INIT} read-mailbox 0 = if "
-            f"1 {MB_DOOR_TARGET} write-mailbox 1 {MB_DOOR_CLOSEDNESS} write-mailbox "
-            f"1 {MB_DOOR_TOUR_INIT} write-mailbox then "
-            if TOUR else ""
-        )
         # Meshes are baked in world space; X_POS is their sliding offset.
         # Recompute reach each tick so an empty open bay is not an interaction zone.
         reach = "0 "
@@ -1482,11 +1441,7 @@ if CONDO_DOORS:
                   f"INDEXOF_Z_POS {player_idx} read-actor-mailbox {UNIT_Z + WALL_H} <= & "
                   f"{MB_DOOR_REACH} write-mailbox ")
         return (
-            _tour_init + reach
-            +
-            (f"INDEXOF_HARDWARE_JOYSTICK1_RAW_JUSTPRESSED read-mailbox JOYSTICK_BUTTON_B & 0 <> if "
-             if TOUR else "119 read-mailbox 0 <> if ")
-            +
+            reach + "119 read-mailbox 0 <> if "
             f"{MB_DOOR_REACH} read-mailbox 0 <> if "
             f"{MB_DOOR_PRESS_LATCH} read-mailbox 0 = if "
             f"1 {MB_DOOR_TARGET} read-mailbox - {MB_DOOR_TARGET} write-mailbox "
@@ -2021,8 +1976,12 @@ if CONDO_SHADE:
     shade_switch['wf_Mass'] = 0.0          # a cue, not an obstacle (as the door's switch was)
     assert PONY_Y0 - SHADE_REACH <= SWITCH_Y <= PONY_Y0, "the switch must sit inside the reach band"
 
-    # Park offsets (open, c = 0): slat i rises (i + 1)·SLAT_H + BAR_H + eps; the bar rides slat
-    # N − 1, so it ends with its bottom eps inside the cassette (stowed, nothing in the opening).
+    from window import build_window
+    build_window(OPEN_X0, OUTER_Y, CAP_Z, (SHADE_W, OPEN_H, PONY_T),
+                 make_flat_material, set_sheet_opacity, as_statplat, clean_mesh)
+    for part in [_cass, *_guides, *shade_slats, shade_switch]:
+        part['wf_Visibility Mailbox'] = 150
+    # The slats park inside the cassette when the shade is raised.
     shade_park = [(_i + 1) * SLAT_H + BAR_H + SLAT_PARK_EPS for _i in range(SLAT_N)]
     shade_park.append(shade_park[-1])
     assert abs(BAR_BOT + shade_park[-1] - (CASS_BOT + SLAT_PARK_EPS)) < 1e-9
@@ -2048,8 +2007,7 @@ if CONDO_SHADE:
                  f"INDEXOF_Z_POS {p}{UNIT_Z + FLOOR_Z - 0.1:.4f} >= & "
                  f"INDEXOF_Z_POS {p}{UNIT_Z + WALL_H:.4f} <= & "
                  f"{MB_SHADE_REACH} write-mailbox ")
-        press = ("INDEXOF_HARDWARE_JOYSTICK1_RAW_JUSTPRESSED read-mailbox JOYSTICK_BUTTON_B & 0 <> if "
-                 if TOUR else "119 read-mailbox 0 <> if ")
+        press = "150 read-mailbox 119 read-mailbox 0 <> & if "
         toggle = (f"{MB_SHADE_REACH} read-mailbox 0 <> if "
                   f"{MB_SHADE_PRESS_LATCH} read-mailbox 0 = if "
                   f"{MB_SHADE_TARGET} read-mailbox 0.5 < if 1 else 0 then {MB_SHADE_TARGET} write-mailbox "
@@ -2225,31 +2183,37 @@ for o in scene.objects:
 # Touch mode indicators are ordinary level meshes, controlled entirely by Forth.
 # Horizontal text plates remain readable from the elevated inspection camera.
 camera_labels = []
-if not TOUR and CAMERA_PROFILE == 'touch':
-    for mode, text in enumerate(('WALK  |  A: LOOK', 'LOOK  |  A: ZOOM', 'ZOOM  |  A: WALK')):
-        curve = bpy.data.curves.new(f'camera-mode-{mode}', 'FONT')
-        curve.body = text; curve.size = 0.16; curve.align_x = 'CENTER'
-        curve.align_y = 'CENTER'; curve.resolution_u = 2
-        label = bpy.data.objects.new(f'camera-mode-{mode}', curve)
-        scene.collection.objects.link(label)
-        bpy.ops.object.select_all(action='DESELECT')
-        label.select_set(True); bpy.context.view_layer.objects.active = label
-        bpy.ops.object.convert(target='MESH'); label = bpy.context.object
-        label.data.materials.append(make_flat_material(f'camera-mode-ink-{mode}', (0.95, 0.95, 0.75)))
-        # Backing plate and raised letters share a mesh (no engine UI dependency).
-        for v in label.data.vertices: v.co.z += .012
-        bm = bmesh.new(); bm.from_mesh(label.data)
-        verts = bmesh.ops.create_cube(bm, size=1)['verts']
-        for v in verts: v.co.x *= 1.95; v.co.y *= .32; v.co.z *= .016
-        for face in bm.faces:
-            if all(v in verts for v in face.verts): face.material_index = 1
-        bm.to_mesh(label.data); bm.free()
-        label.data.materials.append(make_flat_material(f'camera-mode-bg-{mode}', (0.04, 0.12, 0.10)))
-        clean_mesh(label.data)
-        as_statplat(label); label['wf_Mass'] = 0.0
-        label['wf_Visibility Mailbox'] = 140 + mode
-        label.location = (PLAYER_SPAWN[0], PLAYER_SPAWN[1], 3.5)
-        camera_labels.append(label)
+for mode, text in enumerate(('WALK  |  A: LOOK', 'LOOK  |  A: ZOOM', 'ZOOM  |  A: WALK')):
+    curve = bpy.data.curves.new(f'camera-mode-{mode}', 'FONT')
+    curve.body = text; curve.size = 0.16; curve.align_x = 'CENTER'
+    curve.align_y = 'CENTER'; curve.resolution_u = 2
+    label = bpy.data.objects.new(f'camera-mode-{mode}', curve)
+    scene.collection.objects.link(label)
+    bpy.ops.object.select_all(action='DESELECT')
+    label.select_set(True); bpy.context.view_layer.objects.active = label
+    bpy.ops.object.convert(target='MESH'); label = bpy.context.object
+    label.data.materials.append(make_flat_material(f'camera-mode-ink-{mode}', (0.95, 0.95, 0.75)))
+    # Backing plate and raised letters share a mesh (no engine UI dependency).
+    for v in label.data.vertices: v.co.z += .012
+    bm = bmesh.new(); bm.from_mesh(label.data)
+    verts = bmesh.ops.create_cube(bm, size=1)['verts']
+    for v in verts: v.co.x *= 1.95; v.co.y *= .32; v.co.z *= .016
+    for face in bm.faces:
+        if all(v in verts for v in face.verts): face.material_index = 1
+    bm.to_mesh(label.data); bm.free()
+    label.data.materials.append(make_flat_material(f'camera-mode-bg-{mode}', (0.04, 0.12, 0.10)))
+    clean_mesh(label.data)
+    as_statplat(label); label['wf_Mass'] = 0.0
+    label['wf_Visibility Mailbox'] = 140 + mode
+    label.location = (PLAYER_SPAWN[0], PLAYER_SPAWN[1], 3.5)
+    label.hide_render = True
+    label.hide_set(True)
+    camera_labels.append(label)
+
+settings = bpy.data.objects.new('CondoSettings', None)
+scene.collection.objects.link(settings)
+settings['wf_schema_path'] = os.path.join(REPO, 'wfsource/source/oas/condosettings.oad')
+settings['wf_Editor Label'] = 'Condo walkthrough'
 
 # ── 9b. Lift to the 6th floor ────────────────────────────────────────────────
 # Everything above was authored with the unit floor at z = 0 (slab_outline, darken_floors
@@ -2277,30 +2241,40 @@ assert not outside, f"actors outside room bbox {lo}..{hi}: {outside}"
 # anywhere in this file re-derives the indices instead of silently aiming the
 # door script at the wrong actor.
 wf_objects = [o for o in scene.objects if o.get('wf_schema_path')]
-if not TOUR:
-    _shot_idx = wf_objects.index(camshot) + DOOR_ACTOR_IDX_BIAS
-    _camera_idx = wf_objects.index(camera) + DOOR_ACTOR_IDX_BIAS
-    _dx, _dy, _dz = (CAM_OFFSET[i] - LOOK_OFFSET[i] for i in range(3))
-    _constants = {
-        'shot': _shot_idx, 'camera': _camera_idx, 'touch': int(CAMERA_PROFILE == 'touch'),
-        'default-yaw': math.atan2(_dx, -_dy) / math.tau % 1,
-        'default-elevation': math.atan2(_dz, math.hypot(_dx, _dy)) / math.tau,
-        'default-range': math.sqrt(_dx*_dx + _dy*_dy + _dz*_dz),
-        'unit-z': UNIT_Z,
-        **{f'label-{i}': 0 for i in range(3)},
-        **{f'label-{i}': wf_objects.index(label) + DOOR_ACTOR_IDX_BIAS
-           for i, label in enumerate(camera_labels)},
-        **{f'look-{a}': v for a, v in zip('xyz', LOOK_OFFSET)},
-        **{f'default-{a}': v for a, v in zip('xyz', CAM_OFFSET)},
-    }
-    _header = '\\ wf\n' + ''.join(f': cc-{k} {v} ;\n' for k, v in _constants.items())
-    with open(os.path.join(SCRIPT_DIR, 'camera_controls.fth')) as _f:
-        _controls = _f.read()
-    player['wf_Script'] = (_header + _controls + '\ncc-input\n'
-                           + unit_teleport_forth(_camera_idx, _shot_idx) + '\ncc-labels\n')
-    director['wf_Script'] += f'113 read-mailbox 0 <> if {_shot_idx} INDEXOF_CAMSHOT write-mailbox then\n'
-    print(f'[condo] Forth camera profile: {CAMERA_PROFILE}')
-    print('[condo] C / keyboard 3: switch apartments, remembering each indoor position')
+_shot_idx = wf_objects.index(camshot) + DOOR_ACTOR_IDX_BIAS
+_camera_idx = wf_objects.index(camera) + DOOR_ACTOR_IDX_BIAS
+_dx, _dy, _dz = (CAM_OFFSET[i] - LOOK_OFFSET[i] for i in range(3))
+_constants = {
+    'shot': _shot_idx, 'camera': _camera_idx,
+    'default-yaw': math.atan2(_dx, -_dy) / math.tau % 1,
+    'default-elevation': math.atan2(_dz, math.hypot(_dx, _dy)) / math.tau,
+    'default-range': math.sqrt(_dx*_dx + _dy*_dy + _dz*_dz),
+    'unit-z': UNIT_Z,
+    **{f'label-{i}': wf_objects.index(label) + DOOR_ACTOR_IDX_BIAS
+       for i, label in enumerate(camera_labels)},
+    **{f'look-{a}': v for a, v in zip('xyz', LOOK_OFFSET)},
+    **{f'default-{a}': v for a, v in zip('xyz', CAM_OFFSET)},
+}
+_header = '\\ wf\n' + ''.join(f': cc-{k} {v} ;\n' for k, v in _constants.items())
+with open(os.path.join(SCRIPT_DIR, 'camera_controls.fth')) as _f:
+    _controls = _f.read()
+owner = wf_objects.index(settings) + DOOR_ACTOR_IDX_BIAS
+catalog = json.loads(subprocess.check_output([
+    os.path.join(REPO, 'wftools/wf_attr_edit/target/release/catalog'), settings['wf_schema_path']]))
+fields = {f['key']: f['index'] for f in catalog['fields']}
+_header += ': cc-touch 143 read-mailbox ;\n'
+for word, key in [('controls', 'Controls'), ('tour-enabled', 'Guided tour'), ('fitting', 'Balcony')]:
+    _header += f': {word} {owner} {fields[key]} property@ drop ;\n'
+_header += f": tour-off 0 {owner} {fields['Guided tour']} property! drop ;\n"
+sx, sy, sz = TOUR['spawn']
+_header += (f': tour-spawn {sx} INDEXOF_X_POS write-mailbox {sy} INDEXOF_Y_POS write-mailbox '
+            f'{UNIT_Z + sz} INDEXOF_Z_POS write-mailbox 0 INDEXOF_ZSPEED write-mailbox '
+            '639 81 write-mailbox ;\n')
+with open(os.path.join(SCRIPT_DIR, 'walkthrough.fth')) as f:
+    player['wf_Script'] = (_header + _controls + '\n: apartment-switch\n'
+                           + unit_teleport_forth(_camera_idx, _shot_idx) + ';\n'
+                           + tour_script + f.read())
+director['wf_Script'] += f'113 read-mailbox 0 <> if {_shot_idx} INDEXOF_CAMSHOT write-mailbox then\n'
 if _door_forth_fn is not None:
     _panel_pos = [wf_objects.index(p) for p in door_panels]
     assert _panel_pos == list(range(_panel_pos[0], _panel_pos[0] + DOOR_PANELS)), \
@@ -2327,16 +2301,6 @@ if _shade_forth_fn is not None:
 
 # ── 10. Export ───────────────────────────────────────────────────────────────
 os.makedirs(OUT_DIR, exist_ok=True)
-_wrapper = os.path.join(OUT_DIR, LEVEL_NAME + '-standalone.iff.txt')
-if LEVEL_NAME != 'condo_639_640':
-    if not os.path.exists(_wrapper):
-        with open(os.path.join(SCRIPT_DIR, 'condo_639_640-standalone.iff.txt')) as _src, open(_wrapper, 'w') as _dst:
-            _dst.write(_src.read().replace('condo_639_640', LEVEL_NAME))
-    # textile-rs reads textures and textile.flags from the level dir, so a derived build
-    # (the tour) gets fresh copies of the site textures every run.
-    import shutil
-    for _f in ('condo_ground.tga', 'condo_sky.tga', 'textile.flags'):
-        shutil.copyfile(os.path.join(SCRIPT_DIR, _f), os.path.join(OUT_DIR, _f))
 from wf_blender.export_level import style_level_volumes
 style_level_volumes(bpy.context.scene.objects)
 bpy.ops.wm.save_as_mainfile(filepath=OUT_BLEND)

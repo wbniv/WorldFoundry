@@ -15,6 +15,7 @@ Static only (no device, no display):
 
 from __future__ import annotations
 
+import json
 import re
 import subprocess
 import zipfile
@@ -111,10 +112,12 @@ def test_built_condo_apk_contents():
     with zipfile.ZipFile(p) as z:
         names = set(z.namelist())
         assert z.read("assets/cd.iff") == CONDO_CD.read_bytes()
+        assert json.loads(z.read("assets/wf-build-stamp.json"))["container"] is True
         assert {"lib/arm64-v8a/libwf_game.so", "lib/armeabi-v7a/libwf_game.so"} <= names
         main = {f"assets/{a.name}" for a in (SRC / "main" / "assets").iterdir()}   # runtime-property-ui.json (d77eb1c76)
         assert {n for n in names if n.startswith("assets/")} == {"assets/cd.iff", "assets/wf_args.txt",
-                                                                 "assets/controller.html", "assets/layout.json"} | main
+                                                                 "assets/controller.html", "assets/layout.json",
+                                                                 "assets/wf-build-stamp.json"} | main
 
 
 def test_suspended_until_the_window_returns():

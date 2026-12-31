@@ -62,7 +62,6 @@ CAPTURE_FRAME = 20
 # S2 produced the same counts on those four fixtures.
 ACCEPTED = {
     "condo_639_640": 148,
-    "condo_639_640_tour": 167,
     "dome": 0,
     "filelight": 0,
     "filesys": 0,
@@ -98,11 +97,7 @@ FLAKY = {"snowgoons", "snowgoons-blender"}
 # run-condo / run-moon).
 VRAM_FLAGS = {
     "condo_639_640": [
-        "--vram-width=4096", "--vram-height=2048",
-        "--vram-slot-width=1024", "--vram-slot-height=1024",
-        "--vram-perm-width=1024", "--vram-perm-height=1024",
-    ],
-    "condo_639_640_tour": [
+        "--property=CondoSettings.Show framerate=0",  # Live setting overrides --no-fps.
         "--vram-width=4096", "--vram-height=2048",
         "--vram-slot-width=1024", "--vram-slot-height=1024",
         "--vram-perm-width=1024", "--vram-perm-height=1024",
