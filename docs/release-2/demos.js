@@ -66,10 +66,18 @@ const demos = {
   "pilot_demo": ["Studies", "PILOT demo", "A PILOT script increases the player’s gold in a minimal test scene."],
   "mexican_cuckoo_village": ["Studies", "Marigold Plaza", "Explore an early block model of a Mexican clock village beside Lake Pátzcuaro."],
   "yak_gait_study": ["Studies", "Yak gait", "Check a yak’s four-leg walking sequence against striped ground."],
+  "spawn_study": ["Studies", "Robot lineup", "Look through the wireframe shell to see the shared parts, then compare three solid finishes."],
   "impasto_study": ["Studies", "Impasto study", "Watch light sweep over 600 brushstrokes. Turn Surface relief down to zero to see the underlying pigment."],
   "aquarium_idle": ["Studies", "Idle aquarium", "Observe how the clownfish moves without player input."],
   "style_flat_anime": ["Studies", "Flat shading · anime", "Compare the colour blocks under the anime shading model."],
   "style_flat_realistic": ["Studies", "Flat shading · realistic", "See how realistic shading changes the same untextured blocks."],
   "style_geom_anime": ["Studies", "Modeled reef · anime", "See illustrated textures on reef geometry."],
   "style_geom_realistic": ["Studies", "Modeled reef · realistic", "Compare realistic textures on the modeled reef."],
+  // Archived rows remain available through sources.json.
+  "mm_practice": ["Studies", "Marble practice", "Roll down a simple ramp to test movement."],
+  "mm_practice_blender": ["Studies", "Blender ramp", "Compare a ramp authored in Blender with the practice course."],
+  "mm_practice_blender_rt": ["Studies", "Ramp round trip", "Check the ramp after importing and exporting it again."],
+  "condo_639_640_touch": ["Scenes", "Condo touch controls", "Navigate the same apartments using touch input."],
+  "condo_639_640_tour": ["Scenes", "Guided condo tour", "Follow a camera route through the apartments."],
+  "balcony_window": ["Scenes", "Balcony window", "Inspect an editable window assembly in six positions."],
 };

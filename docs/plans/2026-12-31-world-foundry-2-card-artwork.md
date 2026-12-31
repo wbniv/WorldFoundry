@@ -1,12 +1,12 @@
 # World Foundry 2.0 card artwork
 
-**95 feature proofs and 72 demo previews** for the [release page](../release-2/index.html). Review each image at card size, then compare it with the brief. Use actual engine frames for runtime visuals. Keep diagrams for code, data flow and technical explanations.
+**92 feature proofs and 71 demo previews** for the [release page](../release-2/index.html). Review each image at card size, then compare it with the brief. Use actual engine frames for runtime visuals. Keep diagrams for code, data flow and technical explanations.
 
 [Graphics](#graphics) · [Settings](#settings) · [Platforms](#platforms) · [Editor](#editor) · [Engine](#engine) · [Tools](#tools) · [Scripting](#scripting) · [Languages](#languages) · [Demos](#demo-review)
 
 ## First proof sheet
 
-Seven cards open with diagrams. Choose **Engine view** to compare the geometry, batching or lighting explanation with a runtime capture.
+Eight cards open with diagrams. Choose **Engine view** to compare the debugging, geometry, batching or lighting explanation with a runtime capture.
 
 | Backface culling | Deformed surfaces |
 |---|---|
@@ -29,6 +29,8 @@ The [snow generator](../howto/cuckoo-clock-village/smoke-and-translucency/transl
 The frame rate sparkline uses the [Walden Pond measurements](../diagnostics/walden-smoke-2026-12-24/README.md) from the `full1` series in one-second intervals. The live HUD shows the current number.
 
 ## Feature art list
+
+Only visible cards appear below. To restore a hidden card, change its `enabled` flag in [sources.json](../release-2/sources.json) and [regenerate the gallery](../release-2/README.md#hiding-a-card).
 
 ### Graphics
 
@@ -60,7 +62,7 @@ The frame rate sparkline uses the [Walden Pond measurements](../diagnostics/wald
 | <img src="../release-2/media/tv_picker.webp" width="352" alt="Shared TV scene picker · Clocks navigation beside the selected clock preview."> | **Shared TV scene picker** · Capture<br>Clocks navigation beside the selected clock preview.<br>**Brief** · Crop to the focused tile, its immediate neighbours and the transition between Clocks and Aquarium. |
 | <img src="../release-2/media/object_picker.webp" width="352" alt="Object picker · The on-device object list with a highlighted selection."> | **Object picker** · Capture<br>The on-device object list with a highlighted selection.<br>**Brief** · Keep the selected object, highlight and corresponding property row together in one crop. |
 | <img src="2026-10-06-runtime-colour-picker/evidence/colour-palette-phone.png" width="138" alt="Color picker · Phone palette with the custom colour view available for comparison."> | **Color picker** · Capture<br>Phone palette with the [custom colour view](2026-10-06-runtime-colour-picker/evidence/colour-custom-phone.png) available for comparison.<br>**Brief** · Show a picker selection beside the same object before and after the change. Keep the selected swatch visible. |
-| <img src="../release-2/media/frame-rate-mailbox.svg" width="352" alt="One minute of measured FPS on Chromecast 1 with full smoke detail in Walden Pond. Each dip marks a train crossing."> | **Frame rate** · Measured data<br>One minute of measured FPS on Chromecast 1 with full smoke detail in Walden Pond. Each dip marks a train crossing. |
+| <img src="../release-2/media/frame-rate.svg" width="352" alt="One minute of measured FPS on Chromecast 1 with full smoke detail in Walden Pond. Each dip marks a train crossing."> | **Frame rate** · Measured data<br>One minute of measured FPS on Chromecast 1 with full smoke detail in Walden Pond. Each dip marks a train crossing. |
 | <img src="../diagnostics/about-pages-2026-12-21/monastery_village-landscape.png" width="352" alt="About sheets · Cloudgate Gompa’s information page with the scene name, artwork and description."> | **About sheets** · Capture<br>Cloudgate Gompa’s information page with the scene name, artwork and description.<br>**Brief** · Pair an Aquarium subject with its own open information sheet. Crop to its heading and first readable fact. |
 | <img src="2026-12-31-world-foundry-2-card-artwork/short-menu-presses.svg" width="352" alt="A brief tap between two frame boundaries reaches the menu."> | **Short menu presses** · Diagram<br>A brief tap between two frame boundaries reaches the menu.<br>**Brief** · Place a narrow input pulse between two frame ticks and mark the next menu response. |
 | <img src="2026-12-31-world-foundry-2-card-artwork/readable-menus.svg" width="352" alt="Atkinson Hyperlegible Next distinguishes capital I, lowercase l, one, O and zero"> | **Readable menus** · Type study<br>Outlined glyphs from the project’s Atkinson Hyperlegible Next SemiBold font, followed by a sample menu row.<br>**Brief** · Typeset similar glyphs such as I, l and 1 in the actual menu face at large scale above one real menu row. |
@@ -94,7 +96,6 @@ The frame rate sparkline uses the [Walden Pond measurements](../diagnostics/wald
 | <img src="2026-12-31-world-foundry-2-card-artwork/transform-gizmos.svg" width="352" alt="Three translation axes and a rotation about the upright axis."> | **Transform gizmos** · Diagram<br>Axis handles meet at the pivot. The arc shows a rotation around Z. Compare the [editor capture](../../tests/screenshots/wfedit_gizmo.png).<br>**Brief** · Wrap a selected mesh in labelled axis handles and a rotation arc. Ghost the starting pose and mark the pivot. |
 | <img src="2026-12-31-world-foundry-2-card-artwork/undo-and-redo.svg" width="352" alt="Reverse and replay a change to the orientation of one object."> | **Undo and redo** · Diagram<br>Reverse and replay a change to the orientation of one object.<br>**Brief** · Draw three object poses along an edit history. Trace one undo and a forward redo with separate arrows. |
 | <img src="screenshots/add_actor_result.png" width="352" alt="Actor editing · An actor added in the Snowgoons editor session."> | **Actor editing** · Capture<br>An actor added in the Snowgoons editor session.<br>**Brief** · Compare the actor tree before and after an addition. Show the preserved property after reopening the saved level. |
-| <img src="../../tests/screenshots/wfedit_open_browser.png" width="352" alt="Level picker · The level selection dialog inside wf-edit."> | **Level picker** · Capture<br>The level selection dialog inside wf-edit.<br>**Brief** · Place the selected compiled level in the editor picker beside its newly opened scene. |
 | <img src="2026-12-31-world-foundry-2-card-artwork/scene-debugging.svg" width="352" alt="A live bridge links a watched position to one selected actor."> | **Scene debugging** · Diagram<br>A live bridge links a watched position to one selected actor.<br>**Brief** · Pair a bridge connection indicator and a watched field with the corresponding highlighted scene object. |
 
 ### Engine
@@ -106,9 +107,9 @@ The frame rate sparkline uses the [Walden Pond measurements](../diagnostics/wald
 | <img src="../release-2/media/static-mesh-batching-diagram.svg" width="352" alt="Three compatible meshes share a draw call. A fourth uses a separate call."> | **Static mesh batching** · Diagram<br>Three compatible meshes share a draw call. A fourth uses a separate call.<br>[Engine view](../release-2/media/static-mesh-batching.webp) · Repeated houses and flower beds line the river in Færy Garden. |
 | <img src="2026-12-31-world-foundry-2-card-artwork/explicit-engine-limits.svg" width="352" alt="An extra actor crosses the end of an occupied row of slots."> | **Explicit engine limits** · Diagram<br>An extra actor crosses the end of an occupied row of slots.<br>**Brief** · Fill a row of actor slots. Connect the next attempted insertion to a real limit name from a diagnostic. |
 | <img src="../release-2/media/per-object-scale.webp" width="352" alt="Three instances of one pine mesh at 0.6×, 1× and 1.5× scale on identical bases."> | **Per-object scale** · Engine capture<br>Three instances of one pine mesh at 0.6×, 1× and 1.5× scale on identical bases. |
-| <img src="../release-2/media/frame-stepping.webp" width="352" alt="A single frame of the player landing on an enemy above the treetops."> | **Frame stepping** · Engine capture<br>A single frame of the player landing on an enemy above the treetops. |
-| <img src="../release-2/media/embedded-rendering.webp" width="352" alt="Snowgoons running in the viewport between the editor panels."> | **Embedded rendering** · Engine capture<br>Snowgoons running in the viewport between the editor panels. |
-| <img src="../release-2/media/live-object-changes.webp" width="352" alt="A new pickup appears above a block during play."> | **Live object changes** · Engine capture<br>A new pickup appears above a block during play. |
+| <img src="../release-2/media/frame-stepping-diagram.svg" width="352" alt="Debug playback controls paused at frame 42"> | **Frame stepping** · Diagram<br>Pause, advance one frame and resume playback. [Engine view](../release-2/media/frame-stepping.webp) |
+| <img src="../release-2/media/embedded-rendering.webp" width="352" alt="Moon Site 01 with its overview map during the countdown."> | **Embedded rendering** · Engine capture<br>Moon Site 01 with its overview map during the countdown. |
+| <img src="../release-2/media/live-object-changes.webp" width="352" alt="The selected platform and its position fields in wf-edit alongside the running level."> | **Live object changes** · Engine capture<br>The selected platform and its position fields in wf-edit alongside the running level. |
 | <img src="2026-12-31-world-foundry-2-card-artwork/texture-memory.svg" width="352" alt="After upload the source slot clears and the GPU retains the texture."> | **Texture memory** · Diagram<br>After upload the source slot clears and the GPU retains the texture.<br>**Brief** · Follow a checker texture from CPU to GPU. Empty the source slot after upload while the textured cube stays visible. |
 | <img src="2026-12-31-world-foundry-2-card-artwork/resource-diagnostics.svg" width="352" alt="Three illustrative resource lifetimes. The third remains open."> | **Resource diagnostics** · Diagram<br>Three illustrative resource lifetimes. The third remains open.<br>**Brief** · Plot lifetimes for three allocations from a trace. Highlight the resource still open at the end of the interval. |
 | <img src="2026-12-31-world-foundry-2-card-artwork/memory-checks.svg" width="352" alt="The first overrun crosses a buffer boundary into its guard."> | **Memory checks** · Diagram<br>The first overrun crosses a buffer boundary into its guard.<br>**Brief** · Draw a write crossing the end of a buffer into a patterned guard region. Flag the first invalid byte. |
@@ -131,11 +132,9 @@ The frame rate sparkline uses the [Walden Pond measurements](../diagnostics/wald
 | <img src="../release-2/media/asset-browser.webp" width="352" alt="A chair search in the WF Asset Browser with a Poly Haven model selected and its CC0 licence visible."> | **Asset browser** · Screenshot<br>A chair search in the WF Asset Browser with a Poly Haven model selected and its CC0 licence visible. |
 | <img src="../release-2/media/video-capture.webp" width="352" alt="A recorded frame from the condo walkthrough."> | **Video capture** · Engine capture<br>A recorded frame from the condo walkthrough. |
 | <img src="2026-12-31-world-foundry-2-card-artwork/debian-packages.svg" width="352" alt="APT delivers the command line tools and Blender add-on."> | **Debian packages** · Diagram<br>APT delivers the command line tools and Blender add-on.<br>**Brief** · Draw one repository branching into the authoring tools and Blender add-on packages. Use actual package names. |
-| <img src="2026-12-31-world-foundry-2-card-artwork/desktop-builds.svg" width="352" alt="One CMake source list feeds both development and release builds."> | **Unified CMake build** · Diagram<br>One CMake source list feeds both development and release builds.<br>The [desktop build change](2026-11-14-single-desktop-build.md) retired a separate script that maintained its own list. |
 | <img src="2026-12-31-world-foundry-2-card-artwork/local-ci.svg" width="352" alt="The local workstation runs its build and tests together."> | **Local CI** · Diagram<br>The local workstation runs its build and tests together.<br>**Brief** · Branch a local change into the actual integration checks before they converge on a result at the workstation. |
 | <img src="2026-12-31-world-foundry-2-card-artwork/blender-test-matrix.svg" width="352" alt="Each version is tested against the same set of example shapes."> | **Blender test matrix** · Diagram<br>Each version is tested against the same set of example shapes.<br>**Brief** · Build a small grid of tested Blender versions and exporter fixtures. Use results from a dated run. |
 | <img src="2026-12-31-world-foundry-2-card-artwork/level-recreation.svg" width="352" alt="The mesh, texture and script combine into a scene."> | **Level recreation** · Diagram<br>The mesh, texture and script combine into a scene.<br>**Brief** · Trace a mesh, texture and script from their authoring files into one rebuilt scene. Match each source to a visible detail. |
-| <img src="2026-12-31-world-foundry-2-card-artwork/incremental-screensaver-builds.svg" width="352" alt="Rebuild the changed clock and keep the cached clocks."> | **Incremental screensaver builds** · Diagram<br>Rebuild the changed clock and keep the cached clocks.<br>**Brief** · Highlight the changed clock in a bundle. Reuse muted cached outputs for the other clocks and show the final package. |
 
 ### Scripting
 
@@ -150,7 +149,7 @@ The frame rate sparkline uses the [Walden Pond measurements](../diagnostics/wald
 | <img src="2026-12-31-world-foundry-2-card-artwork/mailbox-writes.svg" width="352" alt="A mailbox write changes the state of a door."> | **Mailbox writes** · Diagram<br>A mailbox write changes the state of a door.<br>**Brief** · Show a debug tool writing one mailbox value and the corresponding door changing position. |
 | <img src="2026-12-31-world-foundry-2-card-artwork/actor-mailboxes.svg" width="352" alt="An actor requests a mailbox from another actor, which returns a value."> | **Actor mailboxes** · Diagram<br>An actor requests a mailbox from another actor, which returns a value.<br>**Brief** · Trace a read from actor A to a highlighted slot on actor B. Point the value arrow back to A. |
 | <img src="2026-12-31-world-foundry-2-card-artwork/collision-reports.svg" width="352" alt="Two actors touch at a shared contact point."> | **Collision reports** · Diagram<br>Two actors touch at a shared contact point.<br>**Brief** · Freeze two touching shapes. Mark the contact point and connect each actor to its recorded collision fields. |
-| <img src="../release-2/media/spawn-templates.webp" width="352" alt="Each coloured tile in Treemap starts as an instance of one box template."> | **Spawn templates** · Engine capture<br>Each coloured tile in Treemap starts as an instance of one box template. |
+| <img src="../release-2/media/spawn-templates.webp" width="352" alt="Four robots share a chassis template and use different shells."> | **Spawn templates** · Engine capture<br>Four robots share a chassis template and use different shells. |
 | <img src="2026-12-31-world-foundry-2-card-artwork/display-dimensions.svg" width="352" alt="One control stays pinned to the bottom right as screen dimensions change."> | **Display dimensions** · Diagram<br>One control stays pinned to the bottom right as screen dimensions change.<br>**Brief** · Draw the same anchored control inside portrait and landscape frames. Indicate the queried width and height. |
 
 ### Languages
@@ -169,7 +168,7 @@ The frame rate sparkline uses the [Walden Pond measurements](../diagnostics/wald
 
 ## Demo review
 
-All **72 demos** have a selected picture in the [demo gallery](../release-2/demos.js). The review kept 53 original selections and addressed 18 flags with fresh frames, alternate views, tighter crops or corrected descriptions. A visible FPS counter alone is fine.
+All **71 demos** have a selected picture in the [demo gallery](../release-2/demos.js). A visible FPS counter alone is fine.
 
 ### Clocks · 27
 
@@ -202,7 +201,7 @@ All **72 demos** have a selected picture in the [demo gallery](../release-2/demo
 | **Sea Stars**<br><img src="../release-2/media/aquarium_sea_stars.webp" width="394" alt="Sea Stars"><br>**Keep** · The tank floor and rock shelters are in view. | **Discus**<br><img src="../release-2/media/aquarium_discus.webp" width="394" alt="Discus"><br>**Keep** · The school fills the centre of the tank. |
 | **Crabs**<br><img src="../release-2/media/crabs.webp" width="394" alt="Crabs"><br>**Keep** · The underwater view shows the crab among the plants. | **Seahorse Grid**<br><img src="../release-2/media/seahorse_grid.webp" width="394" alt="Seahorse Grid"><br>**Keep** · A detail of the grid makes each silhouette larger. |
 
-### Studies · 12
+### Studies · 11
 
 | Preview | Preview |
 |---|---|
@@ -210,7 +209,7 @@ All **72 demos** have a selected picture in the [demo gallery](../release-2/demo
 | **World Foundry baseline**<br><img src="../release-2/media/baseline.webp" width="394" alt="World Foundry baseline"><br>**Keep** · The player and grid establish the scale of the scene. | **PILOT demo**<br><img src="../release-2/media/pilot_demo.webp" width="394" alt="PILOT demo"><br>**Keep** · The player stands on the test platform. The script changes gold internally. |
 | **Marigold Plaza**<br><img src="../release-2/media/mexican_cuckoo_village.webp" width="394" alt="Marigold Plaza"><br>**Keep** · Explore an early block model of a Mexican clock village beside Lake Pátzcuaro. | **Yak gait**<br><img src="../release-2/media/yak_gait_study.webp" width="394" alt="Yak gait"><br>**Keep** · Check a yak’s four-leg walking sequence against striped ground. |
 | **Idle aquarium**<br><img src="../release-2/media/aquarium_idle.webp" width="394" alt="Idle aquarium"><br>**Keep** · Observe how the clownfish moves without player input. | **Impasto study**<br><img src="../release-2/media/impasto_study.webp" width="394" alt="Golden sun above blue waves"><br>**New** · [Recreate the study](../../wflevels/impasto_study/README.md) with a moving light and adjustable relief. |
-| **Flat shading · anime**<br><img src="../release-2/media/style_flat_anime.webp" width="394" alt="Flat shading · anime"><br>**Keep** · The untextured blocks isolate anime shading. | **Flat shading · realistic**<br><img src="../release-2/media/style_flat_realistic.webp" width="394" alt="Flat shading · realistic"><br>**Keep** · The same blocks provide a direct comparison with anime shading. |
+| **Robot lineup**<br><img src="../release-2/media/spawn_study.webp" width="394" alt="Four robots on illuminated plinths"><br>Compare the [World Foundry study](../../wflevels/spawn_study/README.md) with the [original render](2026-12-31-world-foundry-2-card-artwork/spawn-templates.webp). | |
 | **Modeled reef · anime**<br><img src="../release-2/media/style_geom_anime.webp" width="394" alt="Modeled reef · anime"><br>**Keep** · See illustrated textures on reef geometry. | **Modeled reef · realistic**<br><img src="../release-2/media/style_geom_realistic.webp" width="394" alt="Modeled reef · realistic"><br>**Keep** · Compare realistic textures on the modeled reef. |
 
 ### Scenes · 5

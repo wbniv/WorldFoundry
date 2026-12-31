@@ -25,7 +25,8 @@ function element(parent, tag, text) {
 
 function gallery(section, entries, noun) {
   const find = selector => section.querySelector(selector);
-  const cards = entries.map(([category, title, copy, image, kind, description]) => {
+  const visible = entries.filter(([, , , image]) => !disabledCards.has(image.split(".")[0]));
+  const cards = visible.map(([category, title, copy, image, kind, description]) => {
     const card = element(find('.cards'), 'article');
     card.dataset.category = category;
     const button = element(card, 'button');

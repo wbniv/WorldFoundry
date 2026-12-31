@@ -2,6 +2,10 @@
 
 Open [index.html](index.html) directly. The preview has no server or build dependency at viewing time. [Palette](palette.html) shows the CSS swatches.
 
+## Hiding a card
+
+Set `"enabled": false` on the main image key in [sources.json](sources.json) and run `python3 docs/release-2/media.py`. Commit the JSON and generated [visibility.js](visibility.js). The gallery excludes hidden cards before building the filters, counts and search results. The catalog, sources and thumbnails remain available. Remove the flag or set it to `true` and rerun the command to restore the card.
+
 ## Replacing artwork
 
 1. Find the key in [sources.json](sources.json). Demo keys match the level IDs in [demos.js](demos.js). Each [feature](features.js) specifies the output filename, artwork type and accessible description after its copy. The filename stem is the source key. The hero uses three of these keys in [gallery.js](gallery.js).

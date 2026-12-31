@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" width="780" height="400" role="img">
+  <title>Hold the key through the first delay to repeat the action.</title>
+  <defs>
+    <linearGradient id="sky" x2=".85" y2="1"><stop stop-color="#3a3153"/><stop offset="1" stop-color="#191929"/></linearGradient>
+    <pattern id="graph" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#c7afff" opacity=".14"/></pattern>
+  </defs>
+  <rect width="780" height="400" fill="url(#sky)"/>
+  <rect width="780" height="400" fill="url(#graph)"/>
+  <g stroke-linejoin="round" stroke-linecap="round" font-family="Space Grotesk,DejaVu Sans,sans-serif" font-weight="bold">
+  <rect x="48" y="92" width="156" height="48" rx="9" fill="#10202a" stroke="#ffd598" stroke-width="2"/>
+  <text x="126" y="124" font-size="25" text-anchor="middle" fill="#ffd598">Hold →</text>
+  <path d="M232 154H268V85H657V154H715" stroke="#ffd598" stroke-width="5" fill="none" stroke-dasharray="none"/>
+  <path d="M268 162L268 267" stroke="#77909d" stroke-width="2" fill="none" stroke-dasharray="4 9"/>
+  <circle cx="268" cy="213" r="9" fill="#83edc4" stroke="none" stroke-width="3"/>
+  <path d="M478 162L478 267" stroke="#77909d" stroke-width="2" fill="none" stroke-dasharray="4 9"/>
+  <circle cx="478" cy="213" r="9" fill="#83edc4" stroke="none" stroke-width="3"/>
+  <path d="M538 162L538 267" stroke="#77909d" stroke-width="2" fill="none" stroke-dasharray="4 9"/>
+  <circle cx="538" cy="213" r="9" fill="#83edc4" stroke="none" stroke-width="3"/>
+  <path d="M598 162L598 267" stroke="#77909d" stroke-width="2" fill="none" stroke-dasharray="4 9"/>
+  <circle cx="598" cy="213" r="9" fill="#83edc4" stroke="none" stroke-width="3"/>
+  <path d="M658 162L658 267" stroke="#77909d" stroke-width="2" fill="none" stroke-dasharray="4 9"/>
+  <circle cx="658" cy="213" r="9" fill="#83edc4" stroke="none" stroke-width="3"/>
+  <text x="373" y="193" font-size="21" text-anchor="middle" fill="#f2ede6">Delay</text>
+  <path d="M83 292L698 292" stroke="#77909d" stroke-width="9" fill="none" stroke-dasharray="none"/>
+  <path d="M83 292L657.4100000000001 292" stroke="#83edc4" stroke-width="9" fill="none" stroke-dasharray="none"/>
+  <circle cx="657.4100000000001" cy="292" r="16" fill="#10202a" stroke="#83edc4" stroke-width="6"/>
+  </g>
+</svg>

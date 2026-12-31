@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" width="780" height="400" role="img">
+  <title>The debugger pauses playback and advances the scene by one frame.</title>
+  <defs>
+    <linearGradient id="sky" x2=".85" y2="1"><stop stop-color="#173f50"/><stop offset="1" stop-color="#101e31"/></linearGradient>
+    <pattern id="graph" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#8edcff" opacity=".14"/></pattern>
+  </defs>
+  <rect width="780" height="400" fill="url(#sky)"/>
+  <rect width="780" height="400" fill="url(#graph)"/>
+  <g stroke-linejoin="round" stroke-linecap="round" font-family="Space Grotesk,DejaVu Sans,sans-serif" font-weight="bold">
+  <rect x="54" y="54" width="672" height="292" rx="16" fill="#10202a" stroke="#8edcff" stroke-width="3"/>
+  <text x="96" y="115" font-size="28" text-anchor="start" fill="#ffd598">PAUSED</text>
+  <text x="681" y="115" font-size="28" text-anchor="end" fill="#8edcff">FRAME 042</text>
+  <path d="M98 171L682 171" stroke="#77909d" stroke-width="4" fill="none" stroke-dasharray="none"/>
+  <path d="M102 160L102 190" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <path d="M126 160L126 180" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <path d="M150 160L150 180" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <path d="M174 160L174 180" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <path d="M198 160L198 190" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <path d="M222 160L222 180" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <path d="M246 160L246 180" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <path d="M270 160L270 180" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <path d="M294 160L294 190" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <path d="M318 160L318 180" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <path d="M342 160L342 180" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <path d="M366 160L366 180" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <path d="M390 160L390 190" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <path d="M414 160L414 180" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <path d="M438 160L438 180" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <path d="M462 160L462 180" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <path d="M486 160L486 190" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <path d="M510 160L510 180" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <path d="M534 160L534 180" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <path d="M558 160L558 180" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <path d="M582 160L582 190" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <path d="M606 160L606 180" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <path d="M630 160L630 180" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <path d="M654 160L654 180" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <path d="M678 160L678 190" stroke="#77909d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+  <path d="M390 146L390 202" stroke="#ffd598" stroke-width="5" fill="none" stroke-dasharray="none"/>
+  <path d="M379 141H401L390 156Z" stroke="#ffd598" stroke-width="3" fill="#ffd598" stroke-dasharray="none"/>
+  <rect x="86" y="224" width="168" height="87" rx="10" fill="#10202a" stroke="#77909d" stroke-width="3"/>
+  <rect x="306" y="224" width="168" height="87" rx="10" fill="#10202a" stroke="#77909d" stroke-width="3"/>
+  <rect x="526" y="224" width="168" height="87" rx="10" fill="#83edc4" stroke="#83edc4" stroke-width="3"/>
+  <path d="M155 244L192 267L155 290Z" stroke="#f2ede6" stroke-width="3" fill="#f2ede6" stroke-dasharray="none"/>
+  <rect x="372" y="245" width="12" height="44" rx="2" fill="#ffd598" stroke="none" stroke-width="2"/>
+  <rect x="397" y="245" width="12" height="44" rx="2" fill="#ffd598" stroke="none" stroke-width="2"/>
+  <path d="M584 245L618 267L584 289Z" stroke="#10202a" stroke-width="3" fill="#10202a" stroke-dasharray="none"/>
+  <path d="M630 245L630 289" stroke="#10202a" stroke-width="7" fill="none" stroke-dasharray="none"/>
+  </g>
+</svg>

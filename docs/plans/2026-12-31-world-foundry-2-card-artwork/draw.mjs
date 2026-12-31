@@ -1,4 +1,6 @@
 // Editable vector plates for the release artwork plan. Run with Node.
+import {execFileSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
 import {readFileSync,writeFileSync} from 'node:fs';
 const ink='#f2ede6', gold='#ffd598', mint='#83edc4', ice='#8edcff', red='#ff765c',
   purple='#c7afff', dim='#77909d', dark='#10202a', none='none';
@@ -182,15 +184,22 @@ card('calculated-shadows','A sphere blocks rays from a point light before they r
   text(508,198,'Blocker',mint,27,'start');
   text(540,367,'Shadow',ink,29);
 });
-card('frame-stepping','One bouncing ball before contact, at contact and after contact.',()=>{
-  for(let [i,y] of [169,267,188].entries()){
-    const x=153+237*i;
-    rect(x-104,59,208,262,dark,i===1?gold:dim,9,3);
-    line(x-89,303,x+89,303,mint,4);
-    circle(x,y,36,i===1?gold:ice);
-    if(i!==1)arrow(x+51,y+(i===0?-25:42),x+51,y+(i===0?42:-25),ink);
-    text(x,364,['Previous','Contact','Next'][i],i===1?gold:ink);
+card('frame-stepping','The debugger pauses playback and advances the scene by one frame.',()=>{
+  rect(54,54,672,292,dark,ice,16,3);
+  text(96,115,'PAUSED',gold,28,'start');
+  text(681,115,'FRAME 042',ice,28,'end');
+  line(98,171,682,171,dim,4);
+  for(let i=0;i<25;i++){
+    const x=102+i*24;
+    line(x,160,x,i%4?180:190,dim,3);
   }
+  line(390,146,390,202,gold,5);
+  path('M379 141H401L390 156Z',gold,3,gold);
+  for(const x of [170,390,610])rect(x-84,224,168,87,x===610?mint:dark,x===610?mint:dim,10,3);
+  path('M155 244L192 267L155 290Z',ink,3,ink);
+  for(const x of [372,397])rect(x,245,12,44,gold,none,2);
+  path('M584 245L618 267L584 289Z',dark,3,dark);
+  line(630,245,630,289,dark,7);
 });
 card('live-object-changes','An empty base gains a cube and its size changes.',()=>{
   for(let i=0;i<3;i++){
@@ -218,6 +227,23 @@ card('room-bounds-warnings','A single actor sits beyond the edge of its assigned
 });
 
 group='controls';
+card('desktop-navigation','Select a row with a pointer and return using Backspace.',()=>{
+  for(let i=0;i<3;i++){
+    rect(69,78+i*80,303,63,i===1?mint:dark,dim);
+    text(96,118+i*80,['Level','Display','Sound'][i],i===1?dark:ice,25,'start');
+  }
+  cursor(268,185);tag(551,189,'⌫   Backspace',gold,262,27);
+  path('M650 239V300H420',gold,5);head(420,300,180,gold);
+});
+card('hold-to-repeat','Hold the key through the first delay to repeat the action.',()=>{
+  tag(126,116,'Hold →',gold,156,25);
+  path('M232 154H268V85H657V154H715',gold,5);
+  for(const x of [268,478,538,598,658]){
+    line(x,162,x,267,dim,2,'4 9');circle(x,213,9,mint);
+  }
+  text(373,193,'Delay',ink,21);
+  slider(83,292,615,.934,mint);
+});
 function slider(x,y,w,k,c){
   line(x,y,x+w,y,dim,9);line(x,y,x+w*k,y,c,9);circle(x+w*k,y,16,dark,c,6);
 }
@@ -273,6 +299,15 @@ card('google-tv-screensavers','The same landscape scene composed for wide and ta
 });
 
 group='engines';
+card('smoke-detail','Light, Balanced and Full smoke detail on the same train at Walden Pond.',()=>{
+  for(const [i,name] of ['Light','Balanced','Full'].entries()){
+    const file=new URL('plume-'+name.toLowerCase()+'.png',smokeDir);
+    const crop=execFileSync('convert',[fileURLToPath(file),'-crop','182x280+564+32','+repage','png:-']);
+    write(`<image x="${i*260}" width="260" height="400" href="data:image/png;base64,${crop.toString('base64')}"/>`);
+    tag(130+i*260,343,name,ink,194,29);
+  }
+  for(const x of [260,520]) line(x,0,x,400,ink,5);
+});
 
 
 card('static-mesh-culling','Buildings outside the camera view are excluded.',()=>{
@@ -364,6 +399,17 @@ card('embedded-rendering','The game is drawn inside the viewport of a host appli
 });
 
 group='tools';
+card('soundfont-subsets','Extract only the instrument rows used in the score.',()=>{
+  for(const [i,l] of ['Organ','Flute','Harp','Brass','Cello'].entries()){
+    const y=62+i*69,c=i%2?mint:dim;
+    tag(184,y,l,c,217,24);
+    if(i%2){
+      const z=i===1?153:249;
+      arrow(313,y,493,z,gold);tag(610,z,l,mint,192,24);
+    }
+  }
+  text(610,78,'Subset',gold,24);
+});
 function file(x,y,label,c=gold,s=1){
   layer(x,y,()=>{
     path('M-66 -85H20L66 -39V85H-66ZM20 -85V-39H66',c,4,dark);
@@ -482,6 +528,14 @@ card('blender-add-ons','An object in the outliner corresponds to the selected wi
 });
 
 group='scripts';
+card('frame-rate-mailbox','Frame ticks feed a mailbox that a level script reads.',()=>{
+  for(const [i,x] of [80,139,201,252,311,383,454,532,587,644,701].entries()){
+    line(x,80,x,155,i%2?mint:ice,8);
+  }
+  line(71,155,711,155,dim,3);arrow(390,169,390,229,gold);
+  tag(390,273,'Frame rate',gold,188,25);
+  arrow(500,273,555,273,mint);tag(641,273,'Script',mint,130);
+});
 card('live-script-changes','A live script edit changes the next segment of an actor’s path.',()=>{
   robot(108,263,mint,.81);
   path('M177 258H379L692 258',dim,4,none,'8 12');
@@ -567,7 +621,7 @@ card('display-dimensions','One control stays pinned to the bottom right as scree
     circle(x+w-44,y+h-44,22,red);text(x+w-44,y+h-36,'A',dark);
   }
 });
-card('frame-rate-mailbox','Measured FPS on Cast 1 during one minute at Walden Pond, full smoke detail.',()=>{
+card('frame-rate','Measured FPS on Cast 1 during one minute at Walden Pond, full smoke detail.',()=>{
   const samples=readFileSync(new URL('fps.csv',smokeDir),'utf8').trim().split('\n').slice(1).map(row=>Number(row.split(',')[1]));
   text(58,75,'FPS',mint,41,'start');
   text(718,72,'Walden Pond  /  Cast 1',ink,25,'end');

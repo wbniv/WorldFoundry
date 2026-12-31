@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/6f051cfce) | Clarify lighting, face orientation and CMake changes and show 4K support |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/8bc4448ee) | Pair lighting and mesh diagrams with runtime views and refresh release card captures |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/c8778e195) | Compile the level tools once per machine and share them between checkouts |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/c3bbb2fb9) | Show the desktop impasto study in the release gallery and artwork plan |
@@ -231,6 +232,10 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+6f051cfce	author	Will Norris
+6f051cfce	added	1
+6f051cfce	deleted	1
+6f051cfce	files	1
 8bc4448ee	author	Will Norris
 8bc4448ee	added	1
 8bc4448ee	deleted	1

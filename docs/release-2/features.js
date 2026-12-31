@@ -36,9 +36,9 @@ const features = [
   ['Graphics','Backface culling','Skip back-facing triangles on single-sided meshes. The arrows show which way each face points.', "backface-culling.webp", "Engine capture", "The practice pyramid with backface culling enabled."],
   ['Graphics','Deformed surfaces','Update face normals as geometry changes so lighting follows the new shape.', "deformed-surfaces.webp", "Engine capture", "Jellyfish bells flex as they swim. The engine updates the face normals with each deformation."],
   ["Engine", "Per-object scale", "Set a different size for each instance in Blender. The exported actors share one mesh.", "per-object-scale.webp", "Engine capture", "Three instances of one pine mesh at 0.6×, 1× and 1.5× scale on identical bases."],
-  ['Engine','Frame stepping','Advance the game one frame at a time to inspect a particular instant.', "frame-stepping.webp", "Engine capture", "A single frame of the player landing on an enemy above the treetops."],
-  ['Engine','Embedded rendering','Draw the live game directly inside another application’s window.', "embedded-rendering.webp", "Engine capture", "Snowgoons running in the viewport between the editor panels."],
-  ['Engine','Live object changes','Create, change or remove objects in a running level.', "live-object-changes.webp", "Engine capture", "A new pickup appears above a block during play."],
+  ['Engine','Frame stepping','Pause the game and step forward one frame at a time to inspect a collision or animation.', "frame-stepping.webp", "Engine capture", "A single frame of the player landing on an enemy above the treetops."],
+  ['Engine','Embedded rendering','Combine a live 3D view with a host interface. The Moon demo pairs the lunar surface with an overview map.', "embedded-rendering.webp", "Engine capture", "Moon Site 01 with the landing site and overview map visible during the countdown."],
+  ['Engine','Live object changes','Move a platform in wf-edit and see the change in the running level. Add or remove actors without restarting.', "live-object-changes.webp", "Engine capture", "The live Snowgoons view in wf-edit with the selected platform and its editable position fields."],
   ['Engine','Texture memory','Release the CPU copy once a texture reaches graphics memory.', "texture-memory.svg", "Diagram", "After upload the source slot clears and the GPU retains the texture."],
   ['Engine','Resource diagnostics','Track object lifetimes, allocations and resources when investigating leaks.', "resource-diagnostics.svg", "Diagram", "Three illustrative resource lifetimes. The third remains open."],
   ['Engine','Memory checks','Catch memory overruns in debug builds.', "memory-checks.svg", "Diagram", "The first overrun crosses a buffer boundary into its guard."],
@@ -61,7 +61,7 @@ const features = [
   ['Scripting','Mailbox writes','Change a live value from a connected debugging tool.', "mailbox-writes.svg", "Diagram", "A mailbox write changes the state of a door."],
   ['Scripting','Actor mailboxes','Read another actor’s values directly with read-actor-mailbox.', "actor-mailboxes.svg", "Diagram", "An actor requests a mailbox from another actor, which returns a value."],
   ['Scripting','Collision reports','Respond to contacts using collision values recorded for each actor.', "collision-reports.svg", "Diagram", "Two actors touch at a shared contact point."],
-  ['Scripting','Spawn templates','Create actors from a reusable definition with spawn-template.', "spawn-templates.webp", "Engine capture", "Each coloured tile in Treemap starts as an instance of one box template."],
+  ['Scripting','Spawn templates','Use spawn-template to build actors at runtime. Each robot pairs the same chassis with a different shell.', "spawn-templates.webp", "Engine capture", "One shared chassis appears four times with wireframe, porcelain, vermilion and brass shells."],
   ['Scripting','Display dimensions','Read the screen shape from a script and adapt the layout.', "display-dimensions.svg", "Diagram", "One control stays pinned to the bottom right as screen dimensions change."],
   // Platforms, settings, tools and wf-edit
   ['Platforms','Android player','Play on 64-bit Android devices with GLES 3 graphics, touch input and gamepad support.', "android-player.webp", "Capture", "Tide Harbour running on a phone with the touch controls visible."],
@@ -71,7 +71,7 @@ const features = [
   ['Platforms','Touch controls','Use on-screen controls on phones and tablets, including touch access to settings.', "touch-controls.webp", "Engine capture", "On-screen controls flank the harbour on an Android phone."],
   ['Settings','Object picker','Select an object on the device or desktop to inspect and edit its properties live.', "object_picker.webp", "Capture", "The on-device object list with a highlighted selection."],
   ['Settings','Color picker','Preview color changes directly in the running scene.', "color-picker.webp", "Capture", "Phone palette with selectable colour swatches."],
-  ["Settings", "Frame rate", "Enable Show framerate in Graphics for a live FPS counter. Scripts can read the frame rate mailbox.", "frame-rate-mailbox.svg", "Measured data", "One minute of measured FPS on Chromecast 1 with full smoke detail in Walden Pond. Each dip marks a train crossing."],
+  ["Settings", "Frame rate", "Enable Show framerate in Graphics for a live FPS counter. Scripts can read the frame rate mailbox.", "frame-rate.svg", "Measured data", "One minute of measured FPS on Chromecast 1 with full smoke detail in Walden Pond. Each dip marks a train crossing."],
   ['Settings','About sheets','Read about the scene from inside the app, including individual Aquarium tanks.', "about-sheets.webp", "Capture", "Cloudgate Gompa’s information page with the scene name, artwork and description."],
   ['Settings','Short menu presses','Quick taps on the menu key register between frames.', "short-menu-presses.svg", "Diagram", "A brief tap between two frame boundaries reaches the menu."],
   ['Settings','Readable menus','Atkinson Hyperlegible Next gives interface text more distinct letter shapes.', "readable-menus.svg", "Type study", "Atkinson Hyperlegible Next distinguishes capital I, lowercase l, one, O and zero"],
@@ -100,7 +100,15 @@ const features = [
   ['Editor','Actor editing','Add and delete actors while preserving schema data through save and reload.', "actor-editing.webp", "Capture", "An actor added in the Snowgoons editor session."],
   ['Editor','Level picker','Choose a level inside wf-edit and open compiled binary IFF data.', "level-picker.webp", "Capture", "The level selection dialog inside wf-edit."],
   ['Editor','Scene debugging','Connect the editor bridge to inspect a running scene remotely.', "scene-debugging.svg", "Diagram", "A live bridge links a watched position to one selected actor."],
-  ['Settings','Level menu','Choose a level from a bundle without leaving the app.', "level-menu.webp", "Capture", "The Aquarium bundle menu with a highlighted tank."]
+  ['Settings','Level menu','Choose a level from a bundle without leaving the app.', "level-menu.webp", "Capture", "The Aquarium bundle menu with a highlighted tank."],
+  // Archived rows remain available through sources.json.
+  ['Scripting','Frame rate mailbox','Read the current frame rate from level code.', "frame-rate-mailbox.svg", "Diagram", "Frame ticks feed a mailbox that a level script reads."],
+  ['Settings','Show framerate','Switch on a live FPS counter from the graphics page in any level.', "show-framerate.webp", "Capture", "The graphics page with the framerate counter switched off."],
+  ['Tools','SoundFont subsets','Rebuild the same reduced instrument bank from the source SoundFont.', "soundfont-subsets.svg", "Diagram", "Extract only the instrument rows used in the score."],
+  ['Engine','Device performance tiers','Select effects such as smoke by default according to the device’s capabilities.', "device-performance-tiers.webp", "Capture", "A full chimney plume above Walden Pond."],
+  ['Settings','Hold to repeat','Keep a direction pressed to step through a slider range.', "hold-to-repeat.svg", "Diagram", "Hold the key through the first delay to repeat the action."],
+  ['Settings','Desktop navigation','Use the mouse to select controls and Backspace to go back.', "desktop-navigation.svg", "Diagram", "Select a row with a pointer and return using Backspace."],
+  ["Engine", "Smoke detail presets", "Tune Walden Pond’s train smoke to suit the device. Compare Light, Balanced and Full here, or try Soft for a more diffuse plume.", "smoke-detail.svg", "Engine capture", "Three views of the same locomotive with Light, Balanced and Full smoke detail."],
 ];
 
 // Small equivalent examples, displayed beneath the artwork.
@@ -115,6 +123,7 @@ const examples = {
 };
 
 const diagrams = {
+  'frame-stepping.webp': ['frame-stepping-diagram.svg', 'The debugger is paused at frame 42. Step advances the game by one frame.'],
   'key-lighting.webp': ['key-lighting-diagram.svg', 'Parallel rays brighten the faces turned toward the key light.'],
   'ambient-light-from-blender.webp': ['ambient-light-from-blender-diagram.svg', 'The same sphere under one key light, first without ambient light and then with blue ambient fill.'],
   'calculated-shadows.webp': ['calculated-shadows-diagram.svg', 'A sphere blocks light from a point lamp, casting a shadow on the floor.'],

@@ -34,6 +34,14 @@ def test_source_and_output_changes(tmp_path):
     assert subprocess.run(tool + ['--check']).returncode != 0
     subprocess.run(tool, check=True)
     subprocess.run(tool + ['--check'], check=True)
+    for enabled in (False, True):
+        recipe = {'scene': {'source': 'capture.webp', 'enabled': enabled}}
+        (site / 'sources.json').write_text(json.dumps(recipe))
+        assert subprocess.run(tool + ['--check']).returncode != 0
+        subprocess.run(tool, check=True)
+        assert ('"scene"' in (site / 'visibility.js').read_text()) == (not enabled)
+        assert output.read_bytes() == b'second'
+        subprocess.run(tool + ['--check'], check=True)
     source.unlink()
     assert subprocess.run(tool + ['--check']).returncode != 0
 
@@ -41,14 +49,22 @@ def test_source_and_output_changes(tmp_path):
 def test_gallery_art_and_languages():
     if not shutil.which('node'):
         pytest.skip('Node is required to read the static JS catalog')
-    code = '\n'.join((SITE / name).read_text() for name in ['features.js', 'demos.js'])
+    code = '\n'.join((SITE / name).read_text() for name in ['features.js', 'demos.js', 'visibility.js'])
     data = json.loads(subprocess.check_output(['node', '-'], text=True, input=code + '''
-        console.log(JSON.stringify({features, demos, examples, diagrams}));
+        console.log(JSON.stringify({features, demos, examples, diagrams, disabled: [...disabledCards]}));
     '''))
     images = set(data['demos'])
-    assert 'condo_639_640' in images
-    assert images.isdisjoint({'condo_639_640_touch', 'condo_639_640_tour', 'balcony_window'})
-    assert images.isdisjoint({'mm_practice', 'mm_practice_blender', 'mm_practice_blender_rt'})
+    sources = json.loads((SITE / 'sources.json').read_text())
+    disabled = {k for k, v in sources.items() if not v.get('enabled', True)}
+    assert disabled == set(data['disabled'])
+    assert {'condo_639_640', 'spawn_study'} <= images - disabled
+    assert {'condo_639_640_touch', 'condo_639_640_tour', 'balcony_window',
+            'mm_practice', 'mm_practice_blender', 'mm_practice_blender_rt',
+            'style_flat_anime', 'style_flat_realistic'} <= images & disabled
+    assert {'level-picker', 'desktop-builds', 'incremental-screensaver-builds',
+            'frame-rate-mailbox', 'show-framerate', 'soundfont-subsets',
+            'desktop-navigation', 'hold-to-repeat', 'smoke-detail',
+            'device-performance-tiers'} <= disabled
     for menu in ('clocks-menu', 'aquarium-menu', 'advent-menu', 'main-cd', 'smb-menu'):
         for line in (ROOT / 'wflevels' / (menu + '.manifest')).read_text().splitlines():
             if line.startswith('level '):
@@ -64,6 +80,9 @@ def test_gallery_art_and_languages():
         artwork.add(filename)
         assert (SITE / 'media' / filename).is_file(), title
         images.add(Path(filename).stem)
+        if Path(filename).stem in disabled:
+            titles.remove(title)
+            continue
         if category == 'Graphics':
             assert kind == 'Engine capture', title
         if category == 'Languages':
@@ -78,11 +97,11 @@ def test_gallery_art_and_languages():
     assert {'asset-browser.webp', 'browser_player.webp', 'per-object-scale.webp'} <= artwork
     assert {'backface-culling.webp', 'deformed-surfaces.webp', 'static-mesh-culling.webp',
             'static-mesh-batching.webp', 'calculated-shadows.webp', 'key-lighting.webp',
-            'ambient-light-from-blender.webp'} <= data['diagrams'].keys()
+            'ambient-light-from-blender.webp', 'frame-stepping.webp'} <= data['diagrams'].keys()
     for capture, (diagram, alt) in data['diagrams'].items():
         assert capture in artwork and alt and (SITE / 'media' / diagram).is_file()
         images.add(Path(diagram).stem)
-    assert images == set(json.loads((SITE / 'sources.json').read_text()))
+    assert images == set(sources)
 
 
 def test_shared_art_inputs(tmp_path):
