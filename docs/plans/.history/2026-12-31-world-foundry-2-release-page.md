@@ -1,11 +1,16 @@
 | Date | Change |
 |------|--------|
+| [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/42ff4e107) | Plan individual language cards and maintainable artwork for the v2 page |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/ada1a3afa) | Show one condo walkthrough in the release gallery |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/dff4cc1b8) | Give 77 World Foundry demos their own searchable release gallery |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/a1b542cc2) | Count capabilities independently of the levels that illustrate them |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/95d80db8c) | Plan the World Foundry 2.0 feature page and release review |
 
 <!--history-meta v1
+42ff4e107	author	Will Norris
+42ff4e107	added	22
+42ff4e107	deleted	0
+42ff4e107	files	1
 ada1a3afa	author	Will Norris
 ada1a3afa	added	1
 ada1a3afa	deleted	1

@@ -1,6 +1,6 @@
 const get = selector => document.querySelector(selector);
-const imagePath = id => 'media/' + String(id).padStart(2, '0') + '.webp';
-const scenes = [[2, 'Cloudgate Gompa'], [32, 'Walden Pond'], [31, 'The Midnight Painters']];
+const imagePath = id => 'media/' + id + '.webp';
+const scenes = [['monastery_village', 'Cloudgate Gompa'], ['walden_pond', 'Walden Pond'], ['midnight_painters', 'The Midnight Painters']];
 let scene = 0;
 function move(step) {
   scene = (scene + step + scenes.length) % scenes.length;
@@ -27,6 +27,7 @@ function gallery(section, entries, noun) {
   const find = selector => section.querySelector(selector);
   const cards = entries.map(([category, title, copy, image]) => {
     const card = element(find('.cards'), 'article');
+    card.dataset.category = category;
     if (image !== undefined) {
       const button = element(card, 'button');
       button.className = 'photo';
@@ -42,11 +43,24 @@ function gallery(section, entries, noun) {
         dialog.showModal();
       };
     }
+    if (examples[title]) {
+      const sample = element(card, 'div');
+      sample.className = 'sample';
+      element(sample, 'span', 'Mailbox 100 → 101');
+      element(sample, 'pre', examples[title]);
+    } else if (!image) {
+      drawSymbol(card, title);
+    }
     const body = element(card, 'div');
     body.className = 'copy';
     element(body, 'div', category).className = 'tag';
     element(body, 'h3', title);
     element(body, 'p', copy);
+    if (title === 'PILOT') {
+      const link = element(body, 'a', 'See PILOT demo ↓');
+      link.href = '#demos';
+      link.onclick = () => demosGallery.show('PILOT demo');
+    }
     return {card, category, keywords: [category, title, copy].join(' ').toLowerCase()};
   });
 
@@ -77,7 +91,13 @@ function gallery(section, entries, noun) {
     search.focus();
   };
   filter('All');
+  return {
+    show(text) {
+      search.value = text;
+      filter('All');
+    }
+  };
 }
 
 gallery(get('#features'), features, 'feature');
-gallery(get('#demos'), Object.values(demos), 'demo');
+const demosGallery = gallery(get('#demos'), Object.entries(demos).map(([id, row]) => [...row, id]), 'demo');

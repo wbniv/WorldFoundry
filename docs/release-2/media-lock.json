@@ -1,0 +1,574 @@
+{
+  "advent_24_buildings": {
+    "output_hash": "714f08d2e1523d213a16c0afddc786589c55b71aee49e627c30b56ad1cd971e7",
+    "quality": 86,
+    "source": "docs/diagnostics/advent-winter-sky-2026-12-02/app-dec24-wide.png",
+    "source_hash": "e1b626244abc837eff31066a187366543fd7b2f0528e0b19a0ba355273317701",
+    "width": 860
+  },
+  "anamorphic_shards": {
+    "output_hash": "9de397a3b3263301aa925c2ccab7640c531aae16dbccb7bc8d593658c12d0709",
+    "quality": 86,
+    "source": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/anamorphic_shards-120000.png",
+    "source_hash": "33ad1ecaa79a17c3ba10ebc15ebeef480b41640d6917037182dd232b1d9c92cc",
+    "width": 860
+  },
+  "aquarium": {
+    "output_hash": "907b9d392cf94d0ea1a99e5480132736e787c08d53d2f2462b5fd9b36e928484",
+    "quality": 86,
+    "source": "docs/diagnostics/2026-12-06-aquarium-first-level/clownfish-profile/screenshot.png",
+    "source_hash": "bfd6f262b1d0448d985c69f7dee603ae910af34ca5180f41fa572288dc7e29fe",
+    "width": 860
+  },
+  "aquarium_arowana": {
+    "output_hash": "ef6dff92ca5888f71a58388f814902ef8d6c72c082ac8b8358be3997507806e4",
+    "quality": 86,
+    "source": "docs/diagnostics/2026-12-07-arowana-level/one-slot-device-fixed/screenshot.png",
+    "source_hash": "bbdc8d54e231df4d7e21789d1f7ba2ef44360f517452c127faa01ec34b9b2944",
+    "width": 860
+  },
+  "aquarium_betta": {
+    "output_hash": "0f244c0c6338d1f97cc1c9d7b4df5d8028d0ea2034cca4cb9bc7f0dfcf82254d",
+    "quality": 86,
+    "source": "docs/plans/2026-10-02-betta-poster-and-flowing-fins/engine/upgraded.png",
+    "source_hash": "bb21ca155a971ca179524d46e23e7e4168c415f57f7c4980ec3e3a8885418856",
+    "width": 860
+  },
+  "aquarium_blue_shrimp": {
+    "output_hash": "afc64339fe8b2bbf385f0b22eca3c1d7d6374fcb0894c6225cf5a22a8a6f8c00",
+    "quality": 86,
+    "source": "docs/diagnostics/2026-12-06-blue-shrimp-level/baseline/screenshot.png",
+    "source_hash": "ca40ccd7aa2903dcbda0f9784c556b98c899b65bbd8c5e412e12d662555164dd",
+    "width": 860
+  },
+  "aquarium_discus": {
+    "output_hash": "6424f49b49a9191e207fc10f105d5646392596e50971a87dcf50facbdef57790",
+    "quality": 86,
+    "source": "docs/diagnostics/aquarium-discus-2026-11-22/macos-discus-0.png",
+    "source_hash": "d8e8aacefee09fcd229afcdb9a77d6b850ba245221b4fe1f5baab0d2b22706e8",
+    "width": 860
+  },
+  "aquarium_idle": {
+    "output_hash": "19a86597a638c0890717cff0b70965bb6feadde9a8c1acd84b1a2c743462745f",
+    "quality": 86,
+    "source": "docs/diagnostics/2026-11-27-unreachable-levels/aquarium_idle.png",
+    "source_hash": "09426334c82d59f0062f56190e9881b5d3b122318b5a4d3919dbf5ae1c1576a6",
+    "width": 860
+  },
+  "aquarium_jellyfish": {
+    "output_hash": "8045888ef672bf0f32b0d093167f1317e0269cc43c753d4a3deb2824a839fa35",
+    "quality": 86,
+    "source": "docs/diagnostics/2026-12-07-jellyfish-level/baseline/screenshot.png",
+    "source_hash": "6db2f27a09ded6edcf176e7f64f9eddf23506ab40d528efe46de4e9f817289ac",
+    "width": 860
+  },
+  "aquarium_lionfish": {
+    "output_hash": "e7ba452a44ef1d9511e5dfc387b9659a58de4b2da9cce951f3675d4d10a7feae",
+    "quality": 86,
+    "source": "docs/plans/2026-10-05-lionfish-realism/runtime/chromecast2-final.png",
+    "source_hash": "8c6d9d8c9ca0254887b19f9300e8734658c8c741e857d5a553cef5ec1b07f76e",
+    "width": 860
+  },
+  "aquarium_plants": {
+    "output_hash": "7baa006148b80c4f8c594c6a4dc4a0b4eb1c450d6772d4b84ba32d2e9ae21eb8",
+    "quality": 86,
+    "source": "docs/plans/2026-10-03-aquarium-dense-planted-tank/engine/plants/rest-after-crawl.png",
+    "source_hash": "7eed09c84f55ce5b064fa9fecf211238bf829ff2c21419616d502b63159a2cef",
+    "width": 860
+  },
+  "aquarium_sea_stars": {
+    "output_hash": "c97dac7989939da0a08e1572de8f0918137ef179443edf17b31adaab7feee24f",
+    "quality": 86,
+    "source": "docs/diagnostics/2026-12-07-sea-stars-level/device-retry/screenshot.png",
+    "source_hash": "6969466a10ec127dd4814ac0052bbd72521db3ba91b2d96edb6104f2db950127",
+    "width": 860
+  },
+  "aquarium_thai_reef": {
+    "output_hash": "14a17e8f24cceea330bc8f0bf736f3fba92eecf98d85d24a17d43abc2f873a8f",
+    "quality": 86,
+    "source": "docs/diagnostics/2026-12-07-thai-reef-level/device/screenshot.png",
+    "source_hash": "c24eb153ca524b8d96056455fcbca23b559dc449447a705c5839c61ab40d7481",
+    "width": 860
+  },
+  "aquarium_thai_reef_anime": {
+    "output_hash": "56ad4e9a27562d4f6f01313adc32c7a902f7383f47f82e1905eec67ffd640d1f",
+    "quality": 86,
+    "source": "docs/diagnostics/2026-12-07-thai-reef-anime-level/device/screenshot.png",
+    "source_hash": "417d404d85ccbbf8a90fc26026aacb2f49ade52742732a9fdcdfbebbfbe8b939",
+    "width": 860
+  },
+  "aquarium_tiger_barbs": {
+    "output_hash": "21f7179a26d6a46c13885c60a9fc81e49bb754f7f7fa3fa5ffc5ee73a1a42dc2",
+    "quality": 86,
+    "source": "docs/diagnostics/2026-12-07-tiger-barbs-level/device-fixed/screenshot.png",
+    "source_hash": "8f9c3d483dfae218c3e9e2bc825f38e78799816ae28dbc12c8b19106a07f1fbe",
+    "width": 860
+  },
+  "bamboo_tipper_pond": {
+    "output_hash": "bce1a09df9c4dc9bdee48ac56d35706cde67a8cea42d8f9e451085a711714f4f",
+    "quality": 86,
+    "source": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/bamboo_tipper_pond-120000.png",
+    "source_hash": "9388f5723086734454d51e19965aa9ccb1546617ce863dfd99eb96f74cef68b6",
+    "width": 860
+  },
+  "baseline": {
+    "output_hash": "bfc6030a06842404b70ef3723b5f51a2976b267b82b1a85930c39d67431e3c51",
+    "quality": 86,
+    "source": "docs/diagnostics/baseline/default/spawn.png",
+    "source_hash": "8ad7a71ba2dae441bec2185b89ebcb050232e350e6b7ba21970433bcdde17b91",
+    "width": 860
+  },
+  "browser_editor": {
+    "output_hash": "7b58afb49aedba4adcb15f574694e44a56c69b6e74e089b5d56ebe1358564984",
+    "quality": 86,
+    "source": "docs/plans/screenshots/2026-06-13-wf-edit-web-renders.png",
+    "source_hash": "de760251ee815d3e58a65114a72ed3e6f0b365a6963bef7c66572d28e724c99a",
+    "width": 860
+  },
+  "browser_player": {
+    "output_hash": "f9c5fe3bb24449c59d236ad14d3965989bdd952429d7261b69276c09cd44d58b",
+    "quality": 86,
+    "source": "docs/plans/screenshots/2026-06-12-web-moon-site01-render.png",
+    "source_hash": "a859d72f3810dce4bfc81c7c93626246b8fbb207f6300202ff8ce1fa8b45892e",
+    "width": 860
+  },
+  "bruegel_winter": {
+    "output_hash": "4f5f5a7139e36c99b103e2effa9a734f60c603554405aa033d6cf14f7d9b5cdb",
+    "source": "android/screensaver/src/clocks/assets/previews/bruegel_winter.webp",
+    "source_hash": "4f5f5a7139e36c99b103e2effa9a734f60c603554405aa033d6cf14f7d9b5cdb"
+  },
+  "chat": {
+    "output_hash": "d18b3ab152a9dfc6685e740620d7a53ad440742a3be35370fba66b28b6165772",
+    "quality": 86,
+    "source": "docs/plans/screenshots/2026-06-13-web-presence-chat-joiner.png",
+    "source_hash": "b1b672f299605cf07b07ef66c60979369ae3b5349a658e1f6eee9e90029c0217",
+    "width": 860
+  },
+  "coedit": {
+    "output_hash": "62d9ec76ae6d95e9a9c61488655a14c969ce91a34ebdcf992e4a5aef78ad7ffc",
+    "quality": 86,
+    "source": "docs/plans/screenshots/2026-06-12-coedit-joiner-adopts-36.png",
+    "source_hash": "a219b327ab5ccc6744911d33d57c45bc0837ac51f89d1696bc7dbf110ecb012b",
+    "width": 860
+  },
+  "condo_639_640": {
+    "output_hash": "6e405eab5d7421a89d11f229d507a53490d3af8e41ec95b221fd14fd1e31c5dc",
+    "quality": 86,
+    "source": "docs/release-2/captures/condo_639_640.png",
+    "source_hash": "976ab6d860d4b82f98bb12247d823e2176ef3b2d390b2b5a4f8bd1d446190165",
+    "width": 860
+  },
+  "corolla_gauge": {
+    "output_hash": "f76ae5ff209c450f88b3fd74c728d25c81af16d51f0790de7c54cb397b05712b",
+    "quality": 86,
+    "source": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/corolla_gauge-120000.png",
+    "source_hash": "41338bc516d5b8dfac0aba818463f16e0cca37dff086385baa0ffb0ef73e0a3a",
+    "width": 860
+  },
+  "crab_choir": {
+    "output_hash": "66f232017c062952632fa66f8e5b61b4a59431ff0b42e2b363e0f6c1dc468e00",
+    "quality": 86,
+    "source": "docs/release-2/captures/crab_choir.png",
+    "source_hash": "60be30f855702ec009e1b61ea62383c1a1f65064efa4e02faed881071d14cf0e",
+    "width": 860
+  },
+  "crabs": {
+    "output_hash": "74f785979ff724a1475013c92d36210cf1c66d26479983badb72f4bce419da51",
+    "source": "android/screensaver/src/aquarium/assets/previews/crabs.webp",
+    "source_hash": "74f785979ff724a1475013c92d36210cf1c66d26479983badb72f4bce419da51"
+  },
+  "cuckoo_village": {
+    "output_hash": "2bd621ab2799c1ee59502674baae2690247fd820a3f7f932c8c92de6e213ae6a",
+    "quality": 86,
+    "source": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/cuckoo_village-120000.png",
+    "source_hash": "9a9e5d5c75811a2bd485f9c9ef0f42bd0917d3a67e259cc1492e2c7bb4e26299",
+    "width": 860
+  },
+  "dome": {
+    "output_hash": "87192206ae2aee8b573c0fb6db0e33d7c61fbabc87892cbff58acf03e6f82259",
+    "quality": 86,
+    "source": "wflevels/dome/screenshots/2026-06-13-planetarium-dome.png",
+    "source_hash": "1644c35e2d7800a0a6c7c026dcbb851693d3c1c339cfd8d0874b68c5c6df57d3",
+    "width": 860
+  },
+  "dutch_cuckoo_village": {
+    "output_hash": "9524457aeaae2648b825bf06f4cb29a87a943c08e0ccab725ce0b3bf0d4558d9",
+    "quality": 86,
+    "source": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/dutch_cuckoo_village-120000.png",
+    "source_hash": "22635752b6709c35d94d6d7ecf7123265824cad12c1f391320d3466881b4c45e",
+    "width": 860
+  },
+  "editor": {
+    "output_hash": "5ca5c5f8661af018f998548878a2377a6e90584b50df398c85d6250ab390759c",
+    "quality": 86,
+    "source": "docs/diagnostics/engine-feature-shots-2026-12-19/editor-live-snowgoons.png",
+    "source_hash": "dd06f8f0e01ff038e0576b76f226c0d22828cad8689b0c27c8c2feea3518dd4b",
+    "width": 860
+  },
+  "faery_garden": {
+    "output_hash": "2c55894d9c296d749c5c500e1514217c8892064c6de72a673f80b746e17a08ad",
+    "quality": 86,
+    "source": "docs/plans/2026-12-21-faery-garden/flight.png",
+    "source_hash": "71217b7bda31d42fd378de4dafb5c34357c7a7d9748ff4f9393bd07895e67810",
+    "width": 860
+  },
+  "filelight": {
+    "output_hash": "5510d0f1c136f59ff734bdb8db4daa1cbb0f7d7158dc89ff347869505a4f05a6",
+    "quality": 86,
+    "source": "wflevels/filelight/screenshots/2026-06-13-m2-perbranch-hue.png",
+    "source_hash": "f89aedce9692f36576cd665b437759e8e278ac5402ec7cb82aa719c8a790345c",
+    "width": 860
+  },
+  "filesys": {
+    "output_hash": "af16f3eeca7d9a4548e57bd85e9da70c72f2221f0f87590de8fb529602d72c90",
+    "quality": 86,
+    "source": "wflevels/filesys/screenshots/2026-06-13-p2-retrofit-parity.png",
+    "source_hash": "5b88281a29fca1b5bc531b8ff63e10449d2e152e87e055ca3e0d1e2ed2b9be7e",
+    "width": 860
+  },
+  "globe_sun_ring": {
+    "output_hash": "3cfac66dee278cb24505f2930464877ffc0f49e36097fff4073f96860200e67c",
+    "quality": 86,
+    "source": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/globe_sun_ring-120000.png",
+    "source_hash": "c919d98bb5e39be3baa941a3995779c275a3f3e49ed60f84a9cfcf4722cf535d",
+    "width": 860
+  },
+  "gnome_cuckoo_village": {
+    "output_hash": "1926feab5fabe5ff3558003cec36fa9ea2cc50b0457260e41719decd52966b2d",
+    "source": "android/screensaver/src/clocks/assets/previews/gnome_cuckoo_village.webp",
+    "source_hash": "1926feab5fabe5ff3558003cec36fa9ea2cc50b0457260e41719decd52966b2d"
+  },
+  "hour_tree": {
+    "output_hash": "813ee13464e14886172e201dbd553640e594e2983a4a86b097e851263aa4b0cf",
+    "quality": 86,
+    "source": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/hour_tree-120000.png",
+    "source_hash": "9852deadefc7f7e2230c3ca1a618e66a983eba63ec924ed00c8f2d44e44b0792",
+    "width": 860
+  },
+  "iceland_cuckoo_village": {
+    "output_hash": "cb8bb88c583588ef803c0584f0391e9ca21e05f4bd51df092d435f143ed3f7f9",
+    "source": "android/screensaver/src/clocks/assets/previews/iceland_cuckoo_village.webp",
+    "source_hash": "cb8bb88c583588ef803c0584f0391e9ca21e05f4bd51df092d435f143ed3f7f9"
+  },
+  "japanese_maple": {
+    "output_hash": "f97d8a2272cf683748e3fe25ff71a0d2c01b77149b858177a1873d818f1fdd5d",
+    "quality": 86,
+    "source": "docs/plans/2026-12-31-japanese-maple/autumn.png",
+    "source_hash": "9c14308220c27fa4cea3d191ccb76646ef2ba6764d4143c6db95535ef94456ec",
+    "width": 860
+  },
+  "lantern_bridge": {
+    "output_hash": "49878b942212715e32e50d2431018cbb1b28d01e66c54ae0dd0e8a400d002dcf",
+    "quality": 86,
+    "source": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/lantern_bridge-120000.png",
+    "source_hash": "56f46823cc92fde4a906e72e567a6e2d951fe684e73c26a8e0a0aa0d18661016",
+    "width": 860
+  },
+  "lava_lamp": {
+    "output_hash": "9a6daa9c6948bafd12e9bc21ab92d3bc6f7378b67928e21a79af29740a581ebc",
+    "quality": 86,
+    "source": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/lava_lamp-120000.png",
+    "source_hash": "2682e274e0026acf99a9a201a5685694432d4801cbcf7866f28b7c8966d73c25",
+    "width": 860
+  },
+  "lighthouse": {
+    "output_hash": "eacaa1cce7b95469760d5c0af26ea506d337893f2136150728afc8dbd29a810e",
+    "quality": 86,
+    "source": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/lighthouse-120000.png",
+    "source_hash": "f85c2456746ab95a0f1bc4fa27415452dddb087c824a542571163c1bddbe79f7",
+    "width": 860
+  },
+  "marble-madness": {
+    "output_hash": "878b26e4a35d85df9210116e0a1b0733fd6d7e7e217da4ac76c4364806bb99f1",
+    "quality": 86,
+    "source": "docs/diagnostics/2026-11-27-unreachable-levels/marble-madness.png",
+    "source_hash": "8aa6acf06d38364a88419296715d6017f9cec957f8ab98344ce2601f1c8bcf66",
+    "width": 860
+  },
+  "marble-madness-2": {
+    "output_hash": "564f336424c9e6502c40ccaec1a6150f93eaa45acfcaf5c416ee46277b1ecd86",
+    "quality": 86,
+    "source": "docs/diagnostics/2026-11-27-unreachable-levels/marble-madness-2.png",
+    "source_hash": "3fff091674616cec7557e92a922c7674149c94d1265251c13c8ff6555a5a75f0",
+    "width": 860
+  },
+  "marble-madness-3d-astra": {
+    "output_hash": "365754b124cd9decb9e9ff284fa0b567e65ff2b6b784f20fd5fd17c00842de41",
+    "quality": 86,
+    "source": "docs/plans/2026-09-21-add-marble-astra-to-cd-iff/astra-finish.png",
+    "source_hash": "e15b14d8c6ad527532cf33420f833f8a5dba4d4075fce218af6d4e92af54148e",
+    "width": 860
+  },
+  "metronome_forest": {
+    "output_hash": "fbf627fea789318244b49d255bf8831e7a4e0ae63802c7dd1991493c5ad90673",
+    "quality": 86,
+    "source": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/metronome_forest-120000.png",
+    "source_hash": "5599cb8587d7a341bce08b7c99894b8671b46f7c459356c3c5985f33ea051c06",
+    "width": 860
+  },
+  "mexican_cuckoo_village": {
+    "output_hash": "511f8f6245e7ba1a68edc7d883bb7721bb4dcf8703b73cdc924f303460c0b817",
+    "quality": 86,
+    "source": "docs/plans/2026-12-12-mexican-cuckoo-village/greybox-hillside.png",
+    "source_hash": "e2df3e1a01347c090868120b98ec8b6d2f512799c42356569c40cb46ba9ad24b",
+    "width": 860
+  },
+  "midnight_painters": {
+    "output_hash": "443d771b7b6d4a81e4be85c244ecb95f87af9461d162c5435c5479fbe577cad4",
+    "quality": 86,
+    "source": "docs/plans/2026-12-19-midnight-painters/engine/dusk.png",
+    "source_hash": "dd75c486b58756e4296d4d7e1854ed2d1b5ab0c1a043d34ed60b317309562935",
+    "width": 1800
+  },
+  "minute_machine": {
+    "output_hash": "ef18f466bf1d08e490b8f1848c4b9ce0d20cd1bb85696e7eb337b4a6ddf94c5f",
+    "quality": 86,
+    "source": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/minute_machine-120000.png",
+    "source_hash": "bee1e607a10863ad75f5745d4c96fd68f65746c9beae65f09c901256823f0240",
+    "width": 860
+  },
+  "mirror_haze": {
+    "output_hash": "8b25b892dc71c5a851575974b7cfd065a8c9ca2ded370756a889689d081fcd0c",
+    "quality": 86,
+    "source": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/mirror_haze-120000.png",
+    "source_hash": "64c3a7ed468e80bd3353c70a3c0dc7c34a2957878b7310a085b443adccaf9698",
+    "width": 860
+  },
+  "mm_practice": {
+    "output_hash": "b3f7f236d5b737d737a5a7c1a2a47628a65b240489584800e947bdb1937acf93",
+    "quality": 86,
+    "source": "docs/diagnostics/2026-11-27-unreachable-levels/mm_practice.png",
+    "source_hash": "8fb3a57cf2286c97cb7ced8f9e84873b288243915c0fa06bddfd47ec7cba7ee7",
+    "width": 860
+  },
+  "mm_practice_blender": {
+    "output_hash": "365a92a486622ff784ec22911f5a40c61db1f09459f72e5c2d9db57dd3f17c36",
+    "quality": 86,
+    "source": "docs/diagnostics/2026-11-27-unreachable-levels/mm_practice_blender.png",
+    "source_hash": "4a7853385f14c48eee09d1e60485cc14c11f302ec1310f5089be3395242ee8f3",
+    "width": 860
+  },
+  "mm_practice_blender_rt": {
+    "output_hash": "365a92a486622ff784ec22911f5a40c61db1f09459f72e5c2d9db57dd3f17c36",
+    "quality": 86,
+    "source": "docs/diagnostics/2026-11-27-unreachable-levels/mm_practice_blender_rt.png",
+    "source_hash": "4a7853385f14c48eee09d1e60485cc14c11f302ec1310f5089be3395242ee8f3",
+    "width": 860
+  },
+  "monastery_village": {
+    "output_hash": "a2de983e94d1d2d81fed2706d422cd3fe171f0a788363ceab7da0ec74bf77c84",
+    "quality": 86,
+    "source": "docs/plans/2026-12-15-gompa-village-climb/engine/still.png",
+    "source_hash": "d793e4418a82094fd14387a5d350c8b64c93f01835c2bb6689f5997d4417f251",
+    "width": 1800
+  },
+  "mondriaan_cuckoo_village": {
+    "output_hash": "5bd0eb4772acb3307ae2696ff60354b16ad59f2ee69c5a488ad0127dded37695",
+    "source": "android/screensaver/src/clocks/assets/previews/mondriaan_cuckoo_village.webp",
+    "source_hash": "5bd0eb4772acb3307ae2696ff60354b16ad59f2ee69c5a488ad0127dded37695"
+  },
+  "moon_lantern": {
+    "output_hash": "118dca30e375af7ad6c7acaefcbf66321f99680d83095e00055685a366f26b89",
+    "quality": 86,
+    "source": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/moon_lantern-120000.png",
+    "source_hash": "93c0fc4c68fb0156a809ae49c007be5bdc8ca22550a93060393d5f196e4dae6e",
+    "width": 860
+  },
+  "moon_site01": {
+    "output_hash": "72710ebf3b0b50fff9c9f38ee6abfcbd54be96d991e0061f817fea012fa30d0a",
+    "quality": 86,
+    "source": "docs/diagnostics/2026-11-27-unreachable-levels/moon_site01.png",
+    "source_hash": "90f0c8b6173ced6ead700f88b1807ee50d6ef70ff6729d02973b3dd6ae931530",
+    "width": 860
+  },
+  "object_picker": {
+    "output_hash": "a480041d980f89a000edc1d7fb361023b87521a5fdf875493ea19bb307f7300d",
+    "quality": 86,
+    "source": "docs/diagnostics/baseline/generic-settings/acceptance/default-chromecast-test-02/tv-picker-screenshot.png",
+    "source_hash": "88f6d402ff6b8413a4fef581c37f6b56f9f720ba69ea2ca1dcab5bce27c10a05",
+    "width": 860
+  },
+  "outliner": {
+    "output_hash": "76fc01eff50996ae162f4f7fb5f3996a29064a6ec28211f3ecbfb60fa69827a9",
+    "quality": 86,
+    "source": "docs/plans/screenshots/2026-05-31-outliner-grouped.png",
+    "source_hash": "86faa23b8dd38048f0d86a26af05855101650ef0f133ae1504988e2dba4a6db1",
+    "width": 860
+  },
+  "pilot_demo": {
+    "output_hash": "a0ef4b63de49f7fa1efff7c504202a9aab82583cb48b124326d04d001e71fad4",
+    "quality": 86,
+    "source": "docs/diagnostics/2026-11-27-unreachable-levels/pilot_demo.png",
+    "source_hash": "e31810088cf77c5e39c2d8b761ce73944eebcb2bcb615b630cfec1aff703abee",
+    "width": 860
+  },
+  "qbert_practice": {
+    "output_hash": "a5bdc091e605c94ac66a7a09a995ac7772b04a2da3dc7776d326d2f84e1ea1b2",
+    "quality": 86,
+    "source": "docs/diagnostics/qbert-remote-hop-2026-11-14/J-a6d314ffb843/screenshot.png",
+    "source_hash": "2b223a8bf3b6f0cea13d46db6ec6a5902f89b1739b32b3de102de513affe3cf6",
+    "width": 860
+  },
+  "seahorse_grid": {
+    "output_hash": "7f54a893250fe5f29a906316f1e39de081577a128065c37c06871d1429bfd797",
+    "source": "android/screensaver/src/aquarium/assets/previews/seahorse_grid.webp",
+    "source_hash": "7f54a893250fe5f29a906316f1e39de081577a128065c37c06871d1429bfd797"
+  },
+  "settings_form": {
+    "output_hash": "df08ac64e0f6044f2c52a8964a71c13c9a6918d13f325d9fc416fdd56f604092",
+    "quality": 86,
+    "source": "docs/diagnostics/shared-tv-picker/cast2-aquarium/settings.png",
+    "source_hash": "6a82d3c3b2b40a77a71e100c8c6b1fab3d7d779635f70f80e4cabb5a61d83775",
+    "width": 860
+  },
+  "shackleton_shift_cuckoo_village": {
+    "output_hash": "5eda54d6e23228fd82a9e7e358289148794b8254df43e86d2a9d89fa73c36b4c",
+    "source": "android/screensaver/src/clocks/assets/previews/shackleton_shift_cuckoo_village.webp",
+    "source_hash": "5eda54d6e23228fd82a9e7e358289148794b8254df43e86d2a9d89fa73c36b4c"
+  },
+  "signal_cathedral": {
+    "output_hash": "6a084125e396738e82df585b90560894e333f5f08f00f56cdc00ba69167ab711",
+    "quality": 86,
+    "source": "docs/howto/audio-reactive-screensavers/all.png",
+    "source_hash": "8b61127c3bbb9ae17c2f7e2fae9d6e7deae10f855702c1e46e1faa6453e79740",
+    "width": 860
+  },
+  "smb_w1_1": {
+    "output_hash": "c9b770f76383ad7eb820cf9966cff5a1eec4bcc190a671b1d6c88a86ae689d10",
+    "quality": 86,
+    "source": "docs/plans/2026-09-19-exporter-face-hand/smb_w1_1-after-cull.png",
+    "source_hash": "f5c5449a3aca24fa96a9aaad8fb18594c764edcfdb298a5c1176c56fe262df49",
+    "width": 860
+  },
+  "smb_w1_2": {
+    "output_hash": "34bb466a66f097c7dc6a8aec0596b12f6a228f3eaefb35af8bef49ea30d0b394",
+    "quality": 86,
+    "source": "docs/plans/2026-09-19-exporter-face-hand/smb_w1_2-after-cull.png",
+    "source_hash": "987e8742f454568d084c8649d1de596f157a15fab58b8b51e49b90b0a9986d68",
+    "width": 860
+  },
+  "smb_w1_3": {
+    "output_hash": "74d4c3389392d7f87afe8e93234257c9d656be315331c246ac7fd4d5326923ab",
+    "quality": 86,
+    "source": "docs/plans/2026-09-19-exporter-face-hand/smb_w1_3-after-cull.png",
+    "source_hash": "3001cc1a2d402cfb378732dd0315480e5ba8855cfcc5c77edbbcad4a2588636f",
+    "width": 860
+  },
+  "smb_w1_4": {
+    "output_hash": "7da5ab3897bb9bba300c304a2671414cd01794f0983c8c301e6049f0b82c8727",
+    "quality": 86,
+    "source": "docs/plans/2026-09-19-exporter-face-hand/smb_w1_4-after-cull.png",
+    "source_hash": "820dc630df24ac5aad9271629c87f09ffd2512108df85fc35c58c424d06b8e61",
+    "width": 860
+  },
+  "snowgoons": {
+    "output_hash": "4877be9ea1bfa0216fde862318ce57a6426e65584746e167758378c517f8a3ae",
+    "quality": 86,
+    "source": "docs/diagnostics/snowgoons-one-acre-2026-11-13/after-opening.png",
+    "source_hash": "2b93c74582d230d081661c6ce32d566bbfade74aacf365401bf9a723fcb60349",
+    "width": 860
+  },
+  "snowgoons-blender": {
+    "output_hash": "2817514c7c838641772ac6c9a29eb3194a89883b8619f035c8fa272b597df2ab",
+    "quality": 86,
+    "source": "docs/diagnostics/2026-11-27-unreachable-levels/snowgoons-blender.png",
+    "source_hash": "6d48d1c9bc9e1045f504095fe63cc608bf23d9bd595343dc18e989238136955c",
+    "width": 860
+  },
+  "style_flat_anime": {
+    "output_hash": "b5d898d01318002c8040445698b4f781a6ee3c0eda254081729b2468292e213e",
+    "quality": 86,
+    "source": "docs/diagnostics/2026-11-27-unreachable-levels/style_flat_anime.png",
+    "source_hash": "cf8e56323693f14e81c784bf2665219cbbc59b7d4b5c989b4d28a4c444e98e8c",
+    "width": 860
+  },
+  "style_flat_realistic": {
+    "output_hash": "3e5e456f2b0e52fcd04de8842d19bf0c50eca60e70fd4bdb1cf6539e933af4ba",
+    "quality": 86,
+    "source": "docs/diagnostics/2026-11-27-unreachable-levels/style_flat_realistic.png",
+    "source_hash": "db3c79e831c2a143dae8c28221963708118464a6f4c36583b0f14377952eea29",
+    "width": 860
+  },
+  "style_geom_anime": {
+    "output_hash": "de043f689e5cf496d5d26ff1f22a48a438e1994c7833163efc598b043328322d",
+    "quality": 86,
+    "source": "docs/diagnostics/2026-11-27-unreachable-levels/style_geom_anime.png",
+    "source_hash": "3c58f15c8e2985f019ca2aabb923dcabb728283f62f0390ae0986e16ac4d2879",
+    "width": 860
+  },
+  "style_geom_realistic": {
+    "output_hash": "0359d2947a22840091de8bb3e09769a39fd4d8e0017b0789e3e07aedf4932738",
+    "quality": 86,
+    "source": "docs/diagnostics/2026-11-27-unreachable-levels/style_geom_realistic.png",
+    "source_hash": "e1fe754e8b9ec42bb944e857488bec65d19ac2a097b5cf87a90731ad18cc3210",
+    "width": 860
+  },
+  "tide_harbour": {
+    "output_hash": "28fc387c1d09e2d630fc13802316d74e50d06e6bc9a7a8c9fa1d979c33052839",
+    "quality": 86,
+    "source": "docs/diagnostics/tide-scenery-fidelity-2026-12-15/day-1080p.png",
+    "source_hash": "a15d6a6fcb0981b92977d6247a9876dce73bbd253bde49c225ef5304a7c35d23",
+    "width": 860
+  },
+  "train_loops": {
+    "output_hash": "9e5b0c7dd5181543bd6151b5eadb93488af0427ba3f699d94480c0e95c2fa806",
+    "quality": 86,
+    "source": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/train_loops-120000.png",
+    "source_hash": "7c29a82fe5cd0ef308470c8097b2fd8961c635c300986572e2bcc30361efd4eb",
+    "width": 860
+  },
+  "treemap": {
+    "output_hash": "c59cebc23db5d20c812fab246494269d793f555ab7b2f10c6c066d70cbbcd40e",
+    "quality": 86,
+    "source": "wflevels/treemap/screenshots/2026-06-13-squarified-treemap-dense.png",
+    "source_hash": "e38ba4299099a78b2f6e10ab8968cd99107b0138009df308769049cc459be0d7",
+    "width": 860
+  },
+  "triple_axis_tourbillon": {
+    "output_hash": "662e241e9de7a8621b76ad470fe572b3d95225970d4d3997088f4f2d8d1af021",
+    "quality": 86,
+    "source": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/triple_axis_tourbillon-120000.png",
+    "source_hash": "fbbb57a3d3d324afc386975d9faa218be6855f06062b6b44e94a908897523c0f",
+    "width": 860
+  },
+  "tv_picker": {
+    "output_hash": "f06bc1d8cd7b7cae9a706bc7f4a6249daf76f54ba40f856a67e74c7779b84c9a",
+    "quality": 86,
+    "source": "docs/diagnostics/shared-tv-picker/cast1-clocks/settled.png",
+    "source_hash": "d01cc17d36cdc60a1f265a52b21172f45a09f3b25de8eb7e828a3cf3f3d8575d",
+    "width": 860
+  },
+  "video_call": {
+    "output_hash": "85acdf08b1bf7a799078aa1a9637888b4ce0c7e086486a33b005c532ac394227",
+    "quality": 86,
+    "source": "docs/plans/screenshots/2026-06-13-web-av-video-overlay.png",
+    "source_hash": "4895080ea2fba9959c2cb762f1008f4ee39140f1afe04a19b33763acb2e652ad",
+    "width": 860
+  },
+  "walden_ducks": {
+    "output_hash": "5738ea62fd96de10d6a307c5be3cd1b64266f82ab6fa0a8a789987ec0c1731b4",
+    "source": "android/screensaver/src/clocks/assets/previews/walden_ducks.webp",
+    "source_hash": "5738ea62fd96de10d6a307c5be3cd1b64266f82ab6fa0a8a789987ec0c1731b4"
+  },
+  "walden_pond": {
+    "output_hash": "f405cf944a27bd506a9a4a511e55e6bdaa25d050bfcbecd5ab4e713ae35d88ca",
+    "quality": 86,
+    "source": "docs/plans/2026-12-22-walden-pond/desktop/autumn.png",
+    "source_hash": "7a599d8c8cf60adfbc98cdcc288811bf1bf2b12f14793ac9a38249f0d56e00bf",
+    "width": 1800
+  },
+  "wind_orchard": {
+    "output_hash": "30c1c0f8cfcbd04c640b71334f67d6c3c251d5b24fa864244675fa1056e37d70",
+    "quality": 86,
+    "source": "docs/investigations/2026-12-20-wind-orchard/day.png",
+    "source_hash": "b9d06bc2f9fb020b7abd4967a31f796a1250eb23c1374b49952f634a042e300f",
+    "width": 860
+  },
+  "yak_gait_study": {
+    "output_hash": "6cda2322b2cc60109f4a7b0b942bb75b7040cc5330ba38628de1e9826aa3f624",
+    "quality": 86,
+    "source": "docs/plans/2026-12-02-himalayan-monastery-cuckoo-village/yaks/gait-study-three-quarter.png",
+    "source_hash": "0e0ab3316b44432fb407e8baa747538d5fa5b8595227fc620a481d6ebd28dccb",
+    "width": 860
+  }
+}

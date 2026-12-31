@@ -90,3 +90,47 @@ header{position:sticky;top:0;z-index:2}
 #demos{border-top:3px solid var(--red)}
 .intro{color:var(--muted);margin:12px 0 0}
 body:has(dialog[open]){overflow:hidden}
+
+/* Each category has a surface, a darker shade and a high-contrast label. */
+article {
+  --surface:#693025; --shade:#3d211d; --label:#ffb09e;
+  background:linear-gradient(125deg,var(--surface),var(--shade));
+  border-color:transparent;
+  background-origin:border-box;
+  overflow:hidden;
+}
+[data-category="Clocks"],[data-category="Settings"] {
+  --surface:#674221; --shade:#38251a; --label:#ffd598;
+}
+[data-category="Platforms"],[data-category="Aquarium"],[data-category="Languages"] {
+  --surface:#174b55; --shade:#172c37; --label:#90e6e1;
+}
+[data-category="Tools"],[data-category="Data views"] {
+  --surface:#264e43; --shade:#192f29; --label:#a3eecc;
+}
+[data-category="Editor"],[data-category="Studies"] {
+  --surface:#474068; --shade:#29243d; --label:#dfceff;
+}
+[data-category="Engine"],[data-category="Scenes"] {
+  --surface:#304969; --shade:#1e293e; --label:#b1d9ff;
+}
+[data-category="Scripting"],[data-category="Games"] {
+  --surface:#65263f; --shade:#391928; --label:#ffbed0;
+}
+.tag,.copy a,.sample span {color:var(--label)}
+.tag:before {background:currentColor}
+.copy a {display:inline-block;margin-top:14px;text-decoration:underline;text-underline-offset:4px}
+article p {color:var(--ink)}
+article>svg {
+  width:60px; height:60px; margin:24px 24px 0; padding:5px;
+  display:block; color:var(--label); stroke:currentColor;
+  fill:none; stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round;
+  background:radial-gradient(var(--surface),transparent);
+}
+.sample {
+  padding:22px 24px; background:#110f0e66;
+  border-bottom:1px solid #ffffff26;
+}
+.sample span {font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.sample pre {margin:12px 0 0;line-height:1.6;font-size:clamp(13px,1.06vw,16px);white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:400px){.sample{padding:18px 14px}}

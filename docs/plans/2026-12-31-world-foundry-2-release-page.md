@@ -14,15 +14,17 @@ Give **each scripting language its own card** in a Languages filter on the [v2 r
 
 | Card | What to show |
 |---|---|
-| Forth | zForth for shipped levels on desktop, mobile and web. Name the optional Forth interpreters on the same card. |
-| Lua 5.4 | Per-actor environments in the desktop development build. |
-| PILOT | Built-in desktop interpreter and a link to the PILOT demo. |
-| Fennel | Optional Lisp syntax compiled to Lua. |
-| JavaScript | Optional QuickJS and JerryScript choices with their different language capabilities. |
-| Wren | Optional actor scripting with Wren. |
-| WebAssembly | Optional WAMR module target. Distinguish loading a script module from running the browser player. |
+| Forth | zForth and the other Forth interpreters on one card. |
+| Lua 5.4 | Per-actor environments. |
+| PILOT | Line-oriented instructions and a link to the PILOT demo. |
+| Fennel | Lisp syntax compiled to Lua. |
+| JavaScript | QuickJS and JerryScript on one card. |
+| Wren | Classes and fibers for actor behaviour. |
+| WebAssembly | WAMR module target. Distinguish loading a script module from running the browser player. |
 
-Keep one card per language even if several interpreters implement it. Give each a short code example or a distinctive visual. Confirm that searching by interpreter name finds the language and that the cards state build availability.
+Give all languages equal treatment. Leave build configuration in the technical docs. Show the same mailbox operation in each language and make each interpreter name searchable.
+
+Give [neural-forth](../../engine/neural-forth/) a separate Scripting card. Illustrate the package’s fuzzy rules and trainable decisions without implying a shipped level uses them.
 
 ## Artwork and maintenance
 

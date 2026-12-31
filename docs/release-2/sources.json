@@ -1,0 +1,406 @@
+{
+  "advent_24_buildings": {
+    "source": "docs/diagnostics/advent-winter-sky-2026-12-02/app-dec24-wide.png",
+    "width": 860,
+    "quality": 86
+  },
+  "anamorphic_shards": {
+    "source": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/anamorphic_shards-120000.png",
+    "width": 860,
+    "quality": 86
+  },
+  "aquarium": {
+    "source": "docs/diagnostics/2026-12-06-aquarium-first-level/clownfish-profile/screenshot.png",
+    "width": 860,
+    "quality": 86
+  },
+  "aquarium_arowana": {
+    "source": "docs/diagnostics/2026-12-07-arowana-level/one-slot-device-fixed/screenshot.png",
+    "width": 860,
+    "quality": 86
+  },
+  "aquarium_betta": {
+    "source": "docs/plans/2026-10-02-betta-poster-and-flowing-fins/engine/upgraded.png",
+    "width": 860,
+    "quality": 86
+  },
+  "aquarium_blue_shrimp": {
+    "source": "docs/diagnostics/2026-12-06-blue-shrimp-level/baseline/screenshot.png",
+    "width": 860,
+    "quality": 86
+  },
+  "aquarium_discus": {
+    "source": "docs/diagnostics/aquarium-discus-2026-11-22/macos-discus-0.png",
+    "width": 860,
+    "quality": 86
+  },
+  "aquarium_idle": {
+    "source": "docs/diagnostics/2026-11-27-unreachable-levels/aquarium_idle.png",
+    "width": 860,
+    "quality": 86
+  },
+  "aquarium_jellyfish": {
+    "source": "docs/diagnostics/2026-12-07-jellyfish-level/baseline/screenshot.png",
+    "width": 860,
+    "quality": 86
+  },
+  "aquarium_lionfish": {
+    "source": "docs/plans/2026-10-05-lionfish-realism/runtime/chromecast2-final.png",
+    "width": 860,
+    "quality": 86
+  },
+  "aquarium_plants": {
+    "source": "docs/plans/2026-10-03-aquarium-dense-planted-tank/engine/plants/rest-after-crawl.png",
+    "width": 860,
+    "quality": 86
+  },
+  "aquarium_sea_stars": {
+    "source": "docs/diagnostics/2026-12-07-sea-stars-level/device-retry/screenshot.png",
+    "width": 860,
+    "quality": 86
+  },
+  "aquarium_thai_reef": {
+    "source": "docs/diagnostics/2026-12-07-thai-reef-level/device/screenshot.png",
+    "width": 860,
+    "quality": 86
+  },
+  "aquarium_thai_reef_anime": {
+    "source": "docs/diagnostics/2026-12-07-thai-reef-anime-level/device/screenshot.png",
+    "width": 860,
+    "quality": 86
+  },
+  "aquarium_tiger_barbs": {
+    "source": "docs/diagnostics/2026-12-07-tiger-barbs-level/device-fixed/screenshot.png",
+    "width": 860,
+    "quality": 86
+  },
+  "bamboo_tipper_pond": {
+    "source": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/bamboo_tipper_pond-120000.png",
+    "width": 860,
+    "quality": 86
+  },
+  "baseline": {
+    "source": "docs/diagnostics/baseline/default/spawn.png",
+    "width": 860,
+    "quality": 86
+  },
+  "browser_editor": {
+    "source": "docs/plans/screenshots/2026-06-13-wf-edit-web-renders.png",
+    "width": 860,
+    "quality": 86
+  },
+  "browser_player": {
+    "source": "docs/plans/screenshots/2026-06-12-web-moon-site01-render.png",
+    "width": 860,
+    "quality": 86
+  },
+  "bruegel_winter": {
+    "source": "android/screensaver/src/clocks/assets/previews/bruegel_winter.webp"
+  },
+  "chat": {
+    "source": "docs/plans/screenshots/2026-06-13-web-presence-chat-joiner.png",
+    "width": 860,
+    "quality": 86
+  },
+  "coedit": {
+    "source": "docs/plans/screenshots/2026-06-12-coedit-joiner-adopts-36.png",
+    "width": 860,
+    "quality": 86
+  },
+  "condo_639_640": {
+    "source": "docs/release-2/captures/condo_639_640.png",
+    "width": 860,
+    "quality": 86
+  },
+  "corolla_gauge": {
+    "source": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/corolla_gauge-120000.png",
+    "width": 860,
+    "quality": 86
+  },
+  "crab_choir": {
+    "source": "docs/release-2/captures/crab_choir.png",
+    "width": 860,
+    "quality": 86
+  },
+  "crabs": {
+    "source": "android/screensaver/src/aquarium/assets/previews/crabs.webp"
+  },
+  "cuckoo_village": {
+    "source": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/cuckoo_village-120000.png",
+    "width": 860,
+    "quality": 86
+  },
+  "dome": {
+    "source": "wflevels/dome/screenshots/2026-06-13-planetarium-dome.png",
+    "width": 860,
+    "quality": 86
+  },
+  "dutch_cuckoo_village": {
+    "source": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/dutch_cuckoo_village-120000.png",
+    "width": 860,
+    "quality": 86
+  },
+  "editor": {
+    "source": "docs/diagnostics/engine-feature-shots-2026-12-19/editor-live-snowgoons.png",
+    "width": 860,
+    "quality": 86
+  },
+  "faery_garden": {
+    "source": "docs/plans/2026-12-21-faery-garden/flight.png",
+    "width": 860,
+    "quality": 86
+  },
+  "filelight": {
+    "source": "wflevels/filelight/screenshots/2026-06-13-m2-perbranch-hue.png",
+    "width": 860,
+    "quality": 86
+  },
+  "filesys": {
+    "source": "wflevels/filesys/screenshots/2026-06-13-p2-retrofit-parity.png",
+    "width": 860,
+    "quality": 86
+  },
+  "globe_sun_ring": {
+    "source": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/globe_sun_ring-120000.png",
+    "width": 860,
+    "quality": 86
+  },
+  "gnome_cuckoo_village": {
+    "source": "android/screensaver/src/clocks/assets/previews/gnome_cuckoo_village.webp"
+  },
+  "hour_tree": {
+    "source": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/hour_tree-120000.png",
+    "width": 860,
+    "quality": 86
+  },
+  "iceland_cuckoo_village": {
+    "source": "android/screensaver/src/clocks/assets/previews/iceland_cuckoo_village.webp"
+  },
+  "japanese_maple": {
+    "source": "docs/plans/2026-12-31-japanese-maple/autumn.png",
+    "width": 860,
+    "quality": 86
+  },
+  "lantern_bridge": {
+    "source": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/lantern_bridge-120000.png",
+    "width": 860,
+    "quality": 86
+  },
+  "lava_lamp": {
+    "source": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/lava_lamp-120000.png",
+    "width": 860,
+    "quality": 86
+  },
+  "lighthouse": {
+    "source": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/lighthouse-120000.png",
+    "width": 860,
+    "quality": 86
+  },
+  "marble-madness": {
+    "source": "docs/diagnostics/2026-11-27-unreachable-levels/marble-madness.png",
+    "width": 860,
+    "quality": 86
+  },
+  "marble-madness-2": {
+    "source": "docs/diagnostics/2026-11-27-unreachable-levels/marble-madness-2.png",
+    "width": 860,
+    "quality": 86
+  },
+  "marble-madness-3d-astra": {
+    "source": "docs/plans/2026-09-21-add-marble-astra-to-cd-iff/astra-finish.png",
+    "width": 860,
+    "quality": 86
+  },
+  "metronome_forest": {
+    "source": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/metronome_forest-120000.png",
+    "width": 860,
+    "quality": 86
+  },
+  "mexican_cuckoo_village": {
+    "source": "docs/plans/2026-12-12-mexican-cuckoo-village/greybox-hillside.png",
+    "width": 860,
+    "quality": 86
+  },
+  "midnight_painters": {
+    "source": "docs/plans/2026-12-19-midnight-painters/engine/dusk.png",
+    "width": 1800,
+    "quality": 86
+  },
+  "minute_machine": {
+    "source": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/minute_machine-120000.png",
+    "width": 860,
+    "quality": 86
+  },
+  "mirror_haze": {
+    "source": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/mirror_haze-120000.png",
+    "width": 860,
+    "quality": 86
+  },
+  "mm_practice": {
+    "source": "docs/diagnostics/2026-11-27-unreachable-levels/mm_practice.png",
+    "width": 860,
+    "quality": 86
+  },
+  "mm_practice_blender": {
+    "source": "docs/diagnostics/2026-11-27-unreachable-levels/mm_practice_blender.png",
+    "width": 860,
+    "quality": 86
+  },
+  "mm_practice_blender_rt": {
+    "source": "docs/diagnostics/2026-11-27-unreachable-levels/mm_practice_blender_rt.png",
+    "width": 860,
+    "quality": 86
+  },
+  "monastery_village": {
+    "source": "docs/plans/2026-12-15-gompa-village-climb/engine/still.png",
+    "width": 1800,
+    "quality": 86
+  },
+  "mondriaan_cuckoo_village": {
+    "source": "android/screensaver/src/clocks/assets/previews/mondriaan_cuckoo_village.webp"
+  },
+  "moon_lantern": {
+    "source": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/moon_lantern-120000.png",
+    "width": 860,
+    "quality": 86
+  },
+  "moon_site01": {
+    "source": "docs/diagnostics/2026-11-27-unreachable-levels/moon_site01.png",
+    "width": 860,
+    "quality": 86
+  },
+  "object_picker": {
+    "source": "docs/diagnostics/baseline/generic-settings/acceptance/default-chromecast-test-02/tv-picker-screenshot.png",
+    "width": 860,
+    "quality": 86
+  },
+  "outliner": {
+    "source": "docs/plans/screenshots/2026-05-31-outliner-grouped.png",
+    "width": 860,
+    "quality": 86
+  },
+  "pilot_demo": {
+    "source": "docs/diagnostics/2026-11-27-unreachable-levels/pilot_demo.png",
+    "width": 860,
+    "quality": 86
+  },
+  "qbert_practice": {
+    "source": "docs/diagnostics/qbert-remote-hop-2026-11-14/J-a6d314ffb843/screenshot.png",
+    "width": 860,
+    "quality": 86
+  },
+  "seahorse_grid": {
+    "source": "android/screensaver/src/aquarium/assets/previews/seahorse_grid.webp"
+  },
+  "settings_form": {
+    "source": "docs/diagnostics/shared-tv-picker/cast2-aquarium/settings.png",
+    "width": 860,
+    "quality": 86
+  },
+  "shackleton_shift_cuckoo_village": {
+    "source": "android/screensaver/src/clocks/assets/previews/shackleton_shift_cuckoo_village.webp"
+  },
+  "signal_cathedral": {
+    "source": "docs/howto/audio-reactive-screensavers/all.png",
+    "width": 860,
+    "quality": 86
+  },
+  "smb_w1_1": {
+    "source": "docs/plans/2026-09-19-exporter-face-hand/smb_w1_1-after-cull.png",
+    "width": 860,
+    "quality": 86
+  },
+  "smb_w1_2": {
+    "source": "docs/plans/2026-09-19-exporter-face-hand/smb_w1_2-after-cull.png",
+    "width": 860,
+    "quality": 86
+  },
+  "smb_w1_3": {
+    "source": "docs/plans/2026-09-19-exporter-face-hand/smb_w1_3-after-cull.png",
+    "width": 860,
+    "quality": 86
+  },
+  "smb_w1_4": {
+    "source": "docs/plans/2026-09-19-exporter-face-hand/smb_w1_4-after-cull.png",
+    "width": 860,
+    "quality": 86
+  },
+  "snowgoons": {
+    "source": "docs/diagnostics/snowgoons-one-acre-2026-11-13/after-opening.png",
+    "width": 860,
+    "quality": 86
+  },
+  "snowgoons-blender": {
+    "source": "docs/diagnostics/2026-11-27-unreachable-levels/snowgoons-blender.png",
+    "width": 860,
+    "quality": 86
+  },
+  "style_flat_anime": {
+    "source": "docs/diagnostics/2026-11-27-unreachable-levels/style_flat_anime.png",
+    "width": 860,
+    "quality": 86
+  },
+  "style_flat_realistic": {
+    "source": "docs/diagnostics/2026-11-27-unreachable-levels/style_flat_realistic.png",
+    "width": 860,
+    "quality": 86
+  },
+  "style_geom_anime": {
+    "source": "docs/diagnostics/2026-11-27-unreachable-levels/style_geom_anime.png",
+    "width": 860,
+    "quality": 86
+  },
+  "style_geom_realistic": {
+    "source": "docs/diagnostics/2026-11-27-unreachable-levels/style_geom_realistic.png",
+    "width": 860,
+    "quality": 86
+  },
+  "tide_harbour": {
+    "source": "docs/diagnostics/tide-scenery-fidelity-2026-12-15/day-1080p.png",
+    "width": 860,
+    "quality": 86
+  },
+  "train_loops": {
+    "source": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/train_loops-120000.png",
+    "width": 860,
+    "quality": 86
+  },
+  "treemap": {
+    "source": "wflevels/treemap/screenshots/2026-06-13-squarified-treemap-dense.png",
+    "width": 860,
+    "quality": 86
+  },
+  "triple_axis_tourbillon": {
+    "source": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/triple_axis_tourbillon-120000.png",
+    "width": 860,
+    "quality": 86
+  },
+  "tv_picker": {
+    "source": "docs/diagnostics/shared-tv-picker/cast1-clocks/settled.png",
+    "width": 860,
+    "quality": 86
+  },
+  "video_call": {
+    "source": "docs/plans/screenshots/2026-06-13-web-av-video-overlay.png",
+    "width": 860,
+    "quality": 86
+  },
+  "walden_ducks": {
+    "source": "android/screensaver/src/clocks/assets/previews/walden_ducks.webp"
+  },
+  "walden_pond": {
+    "source": "docs/plans/2026-12-22-walden-pond/desktop/autumn.png",
+    "width": 1800,
+    "quality": 86
+  },
+  "wind_orchard": {
+    "source": "docs/investigations/2026-12-20-wind-orchard/day.png",
+    "width": 860,
+    "quality": 86
+  },
+  "yak_gait_study": {
+    "source": "docs/plans/2026-12-02-himalayan-monastery-cuckoo-village/yaks/gait-study-three-quarter.png",
+    "width": 860,
+    "quality": 86
+  }
+}
