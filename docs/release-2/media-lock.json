@@ -1284,14 +1284,14 @@
   },
   "scene-debugging": {
     "input_hashes": {
-      "docs/plans/2026-12-31-world-foundry-2-card-artwork/draw.mjs": "ca08b6c0a1493d280923caf8d2f6b63e3aa65b1018901baacd241a39c2a6795c"
+      "docs/plans/2026-12-31-world-foundry-2-card-artwork/options.mjs": "927d78e5da3bfcfe60015865f5af81e243537fc8e3ebf7616fe7b418e09701d3"
     },
     "inputs": [
-      "docs/plans/2026-12-31-world-foundry-2-card-artwork/draw.mjs"
+      "docs/plans/2026-12-31-world-foundry-2-card-artwork/options.mjs"
     ],
-    "output_hash": "bc9bf5845460d6d4af39dccfbe6735bee224997613cc848d839d8884534f229e",
-    "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/scene-debugging.svg",
-    "source_hash": "bc9bf5845460d6d4af39dccfbe6735bee224997613cc848d839d8884534f229e"
+    "output_hash": "afb9d8383d2c9b8eb21d967a971e9f28f268a020150f70cd581a5fef69d992c0",
+    "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/debug-18.svg",
+    "source_hash": "afb9d8383d2c9b8eb21d967a971e9f28f268a020150f70cd581a5fef69d992c0"
   },
   "seahorse_grid": {
     "crop": "420x220+110+135",

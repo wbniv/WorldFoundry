@@ -10,7 +10,7 @@ Build a local, standalone [preview](../release-2/index.html) in this checkout. K
 
 ## Editorial decisions
 
-Use [10 · Scene to screen](2026-12-31-world-foundry-2-card-artwork.md#automatic-tv-resolution-alternatives) for Automatic TV resolution. Review the [other artwork options](2026-12-31-world-foundry-2-card-artwork.md#artwork-choices) before changing those cards. Show Ember selected in the browser editor for Actor editing. Lead Live object changes with a position diagram and keep the editor capture available. Use the Blender logo with a plus badge for Blender add-ons. Describe static mesh batching as a runtime OpenGL optimization.
+Use [10 · Scene to screen](2026-12-31-world-foundry-2-card-artwork.md#automatic-tv-resolution-alternatives) for Automatic TV resolution and [18 · Watch the landing](2026-12-31-world-foundry-2-card-artwork.md#scene-debugging-alternatives-1120) for Scene debugging. Review the [other artwork options](2026-12-31-world-foundry-2-card-artwork.md#artwork-choices) before changing those cards. Show Ember selected in the browser editor for Actor editing. Lead Live object changes with a position diagram and keep the editor capture available. Use the Blender logo with a plus badge for Blender add-ons. Describe static mesh batching as a runtime OpenGL optimization.
 
 Lead with **Real-time collaboration** in the introduction and first card. Show two people changing the same level at once. Give shared selections, voice and video, and Markdown chat distinct examples. Show Markdown source alongside the formatted result. Compare [actor editing and scene debugging artwork](2026-12-31-world-foundry-2-card-artwork.md#editor-artwork-alternatives) before replacing either card.
 

@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/41415b9aa) | Use Scene to screen artwork for Automatic TV resolution |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/2f9ae86c8) | Show Blender add-ons and selected Ember in the release gallery and add 40 artwork options |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/4e8580e85) | Combine the continuous gold arc from 05 with filmstrip 06 for Video capture |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/4516369c5) | Compare ten filmstrip designs, restore the browser capture and hide Sound banks |
@@ -16,6 +17,10 @@
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/95d80db8c) | Plan the World Foundry 2.0 feature page and release review |
 
 <!--history-meta v1
+41415b9aa	author	Will Norris
+41415b9aa	added	1
+41415b9aa	deleted	1
+41415b9aa	files	1
 2f9ae86c8	author	Will Norris
 2f9ae86c8	added	2
 2f9ae86c8	deleted	0

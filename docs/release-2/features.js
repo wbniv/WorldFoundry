@@ -102,7 +102,7 @@ const features = [
   ['Editor','Undo and redo','Step back through changes and restore edits from the native editor.', "undo-and-redo.svg", "Diagram", "Reverse and replay a change to the orientation of one object."],
   ['Editor','Actor editing','Add and delete actors while preserving schema data through save and reload.', "actor-editing.webp", "Capture", "Ember selected in wf-edit, with the transform gizmo and actor properties visible."],
   ['Editor','Editor level picker','Choose a level inside wf-edit and open compiled binary IFF data.', "level-picker.webp", "Capture", "The level selection dialog inside wf-edit."],
-  ['Editor','Scene debugging','Connect the editor bridge to inspect a running scene remotely.', "scene-debugging.svg", "Diagram", "A live bridge links a watched position to one selected actor."],
+  ['Editor','Scene debugging','Connect the editor bridge to inspect a running scene remotely.', "scene-debugging.svg", "Diagram", "Ember pauses at landing with Z at zero, a dotted bounce path and playback controls."],
   ['Settings','Level menu','Choose a level from a bundle without leaving the app.', "level-menu.webp", "Capture", "The Aquarium bundle menu with a highlighted tank."],
   // Archived rows remain available through sources.json.
   ['Scripting','Frame rate mailbox','Read the current frame rate from level code.', "frame-rate-mailbox.svg", "Diagram", "Frame ticks feed a mailbox that a level script reads."],

@@ -1,36 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" width="780" height="400" role="img">
-  <title>A live bridge links a watched position to one selected actor.</title>
-  <defs>
-    <linearGradient id="sky" x2=".85" y2="1"><stop stop-color="#343359"/><stop offset="1" stop-color="#121e32"/></linearGradient>
-    <pattern id="graph" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#c7afff" opacity=".14"/></pattern>
-  </defs>
-  <rect width="780" height="400" fill="url(#sky)"/>
-  <rect width="780" height="400" fill="url(#graph)"/>
-  <g stroke-linejoin="round" stroke-linecap="round" font-family="Space Grotesk,DejaVu Sans,sans-serif" font-weight="bold">
-  <rect x="59.5" y="87" width="297" height="216" rx="12" fill="#10202a" stroke="#8edcff" stroke-width="4"/>
-  <path d="M208 303L208 325" stroke="#8edcff" stroke-width="6" fill="none" stroke-dasharray="none"/>
-  <path d="M139.69 326L276.31 326" stroke="#8edcff" stroke-width="5" fill="none" stroke-dasharray="none"/>
-  <g transform="translate(208 198) scale(1.1) rotate(0)" opacity="1">
-  <path d="M0 -38L0 -59" stroke="#83edc4" stroke-width="6" fill="none" stroke-dasharray="none"/>
-  <circle cx="0" cy="-60" r="7" fill="#83edc4" stroke="none" stroke-width="3"/>
-  <rect x="-52" y="-41" width="104" height="74" rx="19" fill="#83edc4" stroke="none" stroke-width="2"/>
-  <rect x="-41" y="-27" width="82" height="42" rx="14" fill="#10202a" stroke="none" stroke-width="2"/>
-  <rect x="-25" y="-17" width="10" height="21" rx="10" fill="#83edc4" stroke="none" stroke-width="2"/>
-  <rect x="-38" y="37" width="26" height="12" rx="10" fill="#83edc4" stroke="none" stroke-width="2"/>
-  <rect x="15" y="-17" width="10" height="21" rx="10" fill="#83edc4" stroke="none" stroke-width="2"/>
-  <rect x="12" y="37" width="26" height="12" rx="10" fill="#83edc4" stroke="none" stroke-width="2"/>
-  </g>
-  <path d="M120 158V132H150M266 132H296V158M296 229V255H266M150 255H120V229" stroke="#ffd598" stroke-width="4" fill="none" stroke-dasharray="none"/>
-  <path d="M379 169L489 169" stroke="#ffd598" stroke-width="4" fill="none" stroke-dasharray="none"/>
-  <g transform="translate(489 169) scale(1) rotate(0)" opacity="1">
-  <path d="M0 0L-17 -8L-14 0L-17 8Z" stroke="#ffd598" stroke-width="2" fill="#ffd598" stroke-dasharray="none"/>
-  </g>
-  <path d="M489 226L379 226" stroke="#8edcff" stroke-width="4" fill="none" stroke-dasharray="none"/>
-  <g transform="translate(379 226) scale(1) rotate(180)" opacity="1">
-  <path d="M0 0L-17 -8L-14 0L-17 8Z" stroke="#8edcff" stroke-width="2" fill="#8edcff" stroke-dasharray="none"/>
-  </g>
-  <rect x="521.5" y="173" width="199" height="48" rx="9" fill="#10202a" stroke="#83edc4" stroke-width="2"/>
-  <text x="621" y="205" font-size="25" text-anchor="middle" fill="#83edc4">Position</text>
-  <text x="470" y="339" font-size="22" text-anchor="middle" fill="#f2ede6">Debug bridge</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="400" viewBox="0 0 780 400" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" stroke-linejoin="round" stroke-linecap="round"><title>Watch the landing</title>
+<rect x="0" y="0" width="780" height="400" rx="0" fill="#225556" stroke="none" stroke-width="4"/>
+<path d="M60 76Q180 76 290 245Q414 84 538 245Q606 165 704 245" stroke="#83edc4" stroke-width="6" fill="none" stroke-dasharray="8 10"/>
+<path d="M54 247L725 247" stroke="#77909d" stroke-width="5" fill="none" stroke-dasharray="none"/>
+<g transform="translate(290 175) rotate(0) scale(0.84)">
+<path d="M0 -65L0 -100" stroke="#ffd598" stroke-width="8" fill="none" stroke-dasharray="none"/>
+<circle cx="0" cy="-101" r="10" fill="#8edcff" stroke="none" stroke-width="4"/>
+<rect x="-47" y="55" width="38" height="29" rx="7" fill="#10202a" stroke="#77909d" stroke-width="4"/>
+<rect x="-71" y="1" width="24" height="45" rx="12" fill="#ffd598" stroke="none" stroke-width="4"/>
+<rect x="9" y="55" width="38" height="29" rx="7" fill="#10202a" stroke="#77909d" stroke-width="4"/>
+<rect x="47" y="1" width="24" height="45" rx="12" fill="#ffd598" stroke="none" stroke-width="4"/>
+<rect x="-48" y="-8" width="96" height="73" rx="16" fill="#ff765c" stroke="#10202a" stroke-width="4"/>
+<rect x="-65" y="-78" width="130" height="79" rx="18" fill="#ff765c" stroke="#10202a" stroke-width="4"/>
+<rect x="-53" y="-62" width="106" height="48" rx="10" fill="#10202a" stroke="none" stroke-width="4"/>
+<rect x="-31" y="-52" width="14" height="28" rx="7" fill="#8edcff" stroke="none" stroke-width="4"/>
+<rect x="17" y="-52" width="14" height="28" rx="7" fill="#8edcff" stroke="none" stroke-width="4"/>
+</g>
+<rect x="466.5" y="51" width="213" height="62" rx="14" fill="#10202a" stroke="#ffd598" stroke-width="3"/>
+<text x="573" y="93" font-size="30" fill="#ffd598">Z = 0.00</text>
+<path d="M463 82H418L327 244" stroke="#ffd598" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<circle cx="327" cy="244" r="8" fill="#ffd598" stroke="none" stroke-width="4"/>
+<g transform="translate(390 330) rotate(0) scale(1.23)">
+<rect x="-164" y="-36" width="100" height="72" rx="13" fill="#10202a" stroke="#77909d" stroke-width="3"/>
+<path d="M-126 -18l28 18 -28 18Z" stroke="#f2ede6" stroke-width="3" fill="#f2ede6" stroke-dasharray="none"/>
+<rect x="-50" y="-36" width="100" height="72" rx="13" fill="#83edc4" stroke="#83edc4" stroke-width="3"/>
+<rect x="-15" y="-17" width="10" height="34" rx="2" fill="#10202a" stroke="none" stroke-width="4"/>
+<rect x="5" y="-17" width="10" height="34" rx="2" fill="#10202a" stroke="none" stroke-width="4"/>
+<rect x="64" y="-36" width="100" height="72" rx="13" fill="#10202a" stroke="#77909d" stroke-width="3"/>
+<path d="M93 -18l28 18 -28 18Z" stroke="#f2ede6" stroke-width="3" fill="#f2ede6" stroke-dasharray="none"/>
+<path d="M131 -18L131 18" stroke="#f2ede6" stroke-width="7" fill="none" stroke-dasharray="none"/>
+</g>
 </svg>

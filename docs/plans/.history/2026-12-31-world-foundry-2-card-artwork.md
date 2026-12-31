@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/35ef092a6) | Illustrate position watches and playback controls in ten scene debugging options |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/41415b9aa) | Use Scene to screen artwork for Automatic TV resolution |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/2f9ae86c8) | Show Blender add-ons and selected Ember in the release gallery and add 40 artwork options |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/4e8580e85) | Combine the continuous gold arc from 05 with filmstrip 06 for Video capture |
@@ -22,6 +23,10 @@
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/1e3e9f92e) | Plan dedicated artwork for every World Foundry 2.0 card |
 
 <!--history-meta v1
+35ef092a6	author	Will Norris
+35ef092a6	added	15
+35ef092a6	deleted	3
+35ef092a6	files	1
 41415b9aa	author	Will Norris
 41415b9aa	added	3
 41415b9aa	deleted	3
