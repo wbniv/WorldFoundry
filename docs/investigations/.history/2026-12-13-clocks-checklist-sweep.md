@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-14](https://github.com/wbniv/WorldFoundry/commit/d96d57fda) | Update Clocks release checklist with measured loading and lighting status |
 | [2026-12-14](https://github.com/wbniv/WorldFoundry/commit/01a07eec2) | Close Tide Harbour lantern motion gate by visual sign-off |
 | [2026-12-14](https://github.com/wbniv/WorldFoundry/commit/282e6d62d) | Refresh Clocks release sweep and related evidence docs |
 | [2026-12-14](https://github.com/wbniv/WorldFoundry/commit/f322af967) | Verify Clocks loading transition and refresh title art |
@@ -12,6 +13,10 @@
 | [2026-12-13](https://github.com/wbniv/WorldFoundry/commit/8fb5a4087) | Sweep Clocks checklist and fix saved FPS setting |
 
 <!--history-meta v1
+d96d57fda	author	Will Norris
+d96d57fda	added	5
+d96d57fda	deleted	2
+d96d57fda	files	1
 01a07eec2	author	Will Norris
 01a07eec2	added	3
 01a07eec2	deleted	4

@@ -53,8 +53,8 @@
   - [x] 2026‑12‑31: deleted the crown benchmark levels (rebuilt identically from `49f031ef4`), `TODO.md.orig`, a saved Wikipedia page, a map query result, a PDF of old lighting diffs, an unused diagram, and Python caches. Committed the two coordinator recipes.
   - [x] Matched all three December 13 Clocks APKs against the SHA-256 values in the [checklist sweep](docs/investigations/2026-12-13-clocks-checklist-sweep.md).
   - [x] Removed 17 redundant local files and 95 expired records from 15 successful Chromecast sessions. Checked the coordinator's one-day retention window and hold list. Preserved captures and failure evidence.
-  - [ ] Archive the three APKs and update links before retiring local copies.
-  - [ ] Recheck Git status and documentation links. Account for any remaining untracked files.
+  - [x] 2026‑12‑31: deleted the three December 13 APKs with Will’s approval and removed the links to them.
+  - [ ] Settle the last 24 untracked files: 20 session transcripts, the cast2 storage report (2 files), the Roku price note, and `advent_24_buildings-standalone.iff`, which the Advent menu needs. Check the transcripts for private details before publishing any.
 
 - [ ] **Explore smoother circles and curves with fewer polygons.** Keep the [baseline Utah teapot ladder](docs/plans/2026-10-31-baseline-utah-teapots.md) as the reference. Add one row per shader with the same eight input face counts aligned by column.
   - [x] **[Build the grounded Baseline comparison](docs/plans/2026-12-22-phong.html#phase1).** Flat, Phong and Cel each have eight pots on the ground. The shaded rows use analytic normals from the same 32 Bézier patches.
