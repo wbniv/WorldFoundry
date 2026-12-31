@@ -14,13 +14,25 @@ Use [02 · Virtual gamepad](2026-12-31-world-foundry-2-card-artwork.md#touch-con
 
 Use [10 · Scene to screen](2026-12-31-world-foundry-2-card-artwork.md#automatic-tv-resolution-alternatives) for Automatic TV resolution and [18 · Watch the landing](2026-12-31-world-foundry-2-card-artwork.md#scene-debugging-alternatives-1120) for Scene debugging. Use [17 · Unpin the source](2026-12-31-world-foundry-2-card-artwork.md#texture-memory-alternatives-1130) for Texture memory and [22 · Texture outlives its owner](2026-12-31-world-foundry-2-card-artwork.md#resource-diagnostics-alternatives-1130) for Resource diagnostics. Show Ember selected in the browser editor for Actor editing. Lead Live object changes with a position diagram and keep the editor capture available. Use the Blender logo with a plus badge for Blender add-ons. Describe static mesh batching as a runtime OpenGL optimization.
 
-Lead with **Real-time collaboration** in the introduction and first card. Show two people changing the same level at once. Give shared selections, voice and video, and Markdown chat distinct examples. Show Markdown source alongside the formatted result. Compare [actor editing and scene debugging artwork](2026-12-31-world-foundry-2-card-artwork.md#editor-artwork-alternatives) before replacing either card.
+Lead with **Real-time collaboration** in the introduction and first card. Show two people changing the same level at once. Give shared selections, voice and video, and Markdown chat distinct examples. Show Markdown source alongside the formatted result. Keep the approved [editor artwork](2026-12-31-world-foundry-2-card-artwork.md#editor-artwork).
 
 Use one **Level picker** for choosing levels within a bundle on TV. Keep the separate menu and editor picker disabled. Retain hidden entries and artwork using `"enabled": false` in [sources.json](../release-2/sources.json). Keep Packed audio, Local CI and Blender test matrix off the release page.
 
 Give Linux, macOS, iOS, Android, Chromecast with Google TV and the browser player a card each. Use icons for the native platforms. Show the browser player in context with its controls visible. Name and show both iPhone and iPad on the iOS card and label it as Simulator-tested. Cover individual apps in Android, including launcher icons and TV banners. Use the 4K Ultra HD badge for display support and distinguish output resolution from scene resolution.
 
 Show Video capture with filmstrip 06 and the continuous arc from 05. Keep a recorded frame as the alternate view. Show Incremental builds with one changed level and two reused levels feeding a complete `cd.iff`.
+
+## Settings and debugging audit
+
+**Per-object settings** replaces the Property catalog heading. The [RP02 proposal](2026-10-11-rp02-property-catalog.md) was superseded before implementation. [Runtime object editing](2026-10-16-runtime-object-editing.md) uses the existing object definitions. The [level compiler](../../wftools/levcomp-rs/src/editable.rs) writes one editable descriptor per type. The [runtime](../../wfsource/source/game/level.cc#L1043) looks it up by type and reads and writes the selected actor’s data. The Runtime object picker card explains how to choose the object.
+
+The [export test](../../tests/test_editable_objects_export.py#L148) compiled three settings actors with a single descriptor. The first two objects stored hold times of 600 and 120 seconds. The [native adapter test](../../tests/runtime_oad_adapter_test.cc#L152) verified that changing a shared Seed value from 11 to 42 and then 73 left the other actor at 11. Both tests passed on December 31. The diagram uses the two hold times as an example.
+
+**Scene debugging** includes [mailbox writes](../../engine/stubs/debug_server.cc#L420). Keep the separate Mailbox writes card disabled. Actor mailboxes covers the scripting API.
+
+## Inventory review
+
+The December 18 inventory lists the 32-bit ARM build and field presentations separately. The Chromecast and Live level settings cards already cover them. [Advent distance detail](2026-12-03-advent-building-detail.md) belongs to its level script. Keep [material animation mailboxes](2026-12-12-material-animation-mailboxes.md), [persistent settings](2026-11-27-persist-level-settings.md) and [glTF import and export](2026-07-05-gltf-import-export.md) off the page while they remain proposals.
 
 ## Language cards
 

@@ -2,8 +2,6 @@
 
 ## Open
 
-- [ ] **Investigate the Property catalog implementation.** Verify whether objects can share a field definition while retaining independent values, as described on the [World Foundry 2.0 release card](docs/release-2/features.js).
-
 - [ ] **Upgrade articulated performers with [POSE](docs/howto/pose-rigging.md).** See the [illustrated candidate catalog](docs/investigations/2026-12-21-pose-candidates.html). Verify bind axes, isolated joint pulses and contacts before converting each group.
   - [ ] **First · Shackleton Shift** — Two EVA walkers. Replace six independently placed parts with two posed suits. Test the knee plane, planted boots and turns first.
   - [ ] **First · Yak gait study** — Yak gait test animal. Use the ground stripes to measure hoof slip and check the four-beat sequence before changing the caravan.
@@ -388,6 +386,7 @@
 
 ## Done
 
+- ✅ 2026-12-31 — [Property catalog investigation](docs/plans/2026-12-31-world-foundry-2-release-page.md#settings-and-debugging-audit) confirmed separate values per actor through OAS/OAD. RP02 was superseded before implementation. The release card now says Per-object settings. <!-- fp:75232c4f2ff09e54 -->
 - ✅ 2026-12-31 — [level-tools] Level tools compile once per machine; a new checkout is ready in 0.5 s, not 150. See [plan](docs/plans/2026-12-31-shared-level-tools.md).
 - ✅ 2026-12-31 — [pier-boogie] Solid look measured on cast1: +0.7 FPS, half the graphics memory. See [report](docs/diagnostics/mondriaan-2026-12-20/textures/README.md).
 - ✅ 2026-12-31 — [tourbillon-gears] The gears turn, close behind the balance wheel; lamps dim at Night; 30 fps on cast1. See [plan](docs/plans/2026-12-31-tourbillon-moving-gears.md).
@@ -814,7 +813,6 @@ _Auto-added from plan "Out of scope"/"Deferred" sections at commit time. Triage 
 - [ ] **(triage)** Exposing the Blender actor name in any build. — _from [2026-10-11-rp02-property-catalog.md](docs/plans/2026-10-11-rp02-property-catalog.md)_  <!-- fp:704681e095971b75 -->
 - [ ] **(triage)** Changing the settings form, validation, apply/cancel or the planted-tank behaviour. — _from [2026-10-11-rp02-property-catalog.md](docs/plans/2026-10-11-rp02-property-catalog.md)_  <!-- fp:58c55a3b35b6f01a -->
 - [ ] **(triage)** Making the web player and the Android build share one source for the baseline's `--vram-*` flags (separate defect, tracked with the browser-floor investigation). — _from [2026-10-11-rp02-property-catalog.md](docs/plans/2026-10-11-rp02-property-catalog.md)_  <!-- fp:e26276106b071701 -->
-- [verify] **2026-10-11-rp02-property-catalog** — Verification section present but no PASS recorded — run + record the steps. _from [2026-10-11-rp02-property-catalog.md](docs/plans/2026-10-11-rp02-property-catalog.md)_  <!-- fp:75232c4f2ff09e54 -->
 - [verify] **2026-10-12-parmenides-nine-room-walkthrough-video** — Verification section present but no PASS recorded — run + record the steps. _from [2026-10-12-parmenides-nine-room-walkthrough-video.md](docs/plans/2026-10-12-parmenides-nine-room-walkthrough-video.md)_  <!-- fp:026ec073f51924ff -->
 - [verify] **2026-11-25-android-4k-rendering** — Verification section present but no PASS recorded — run + record the steps. _from [2026-11-25-android-4k-rendering.md](docs/plans/2026-11-25-android-4k-rendering.md)_  <!-- fp:542f9b558b021795 -->
 - [verify] **2026-11-25-android-4k-verification-and-fallback** — Verification section present but no PASS recorded — run + record the steps. _from [2026-11-25-android-4k-verification-and-fallback.md](docs/plans/2026-11-25-android-4k-verification-and-fallback.md)_  <!-- fp:de0bd9762f10b8ae -->

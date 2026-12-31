@@ -65,7 +65,7 @@ def test_gallery_art_and_languages():
             'sound-banks', 'short-menu-presses', 'local-ci', 'blender-test-matrix', 'individual-game-apps',
             'frame-rate-mailbox', 'show-framerate', 'soundfont-subsets',
             'desktop-navigation', 'hold-to-repeat', 'smoke-detail',
-            'device-performance-tiers'} <= disabled
+            'device-performance-tiers', 'mailbox-writes'} <= disabled
     for menu in ('clocks-menu', 'aquarium-menu', 'advent-menu', 'main-cd', 'smb-menu'):
         for line in (ROOT / 'wflevels' / (menu + '.manifest')).read_text().splitlines():
             if line.startswith('level '):
@@ -97,7 +97,8 @@ def test_gallery_art_and_languages():
     assert languages == set(data['examples']) == {
         'Lua 5.4', 'Forth', 'Fennel', 'JavaScript', 'Wren', 'PILOT', 'WebAssembly'}
     assert 'neural-forth' in titles
-    assert 'Particle effects' in titles
+    assert {'Particle effects', 'Per-object settings', 'Scene debugging'} <= titles
+    assert titles.isdisjoint({'Property catalog', 'Mailbox writes'})
     assert {'Frame rate', '4K support', 'Incremental builds', 'Level picker', 'Runtime object picker'} <= titles
     assert '4k-support.svg' in artwork
     assert titles.isdisjoint({'Frame rate mailbox', 'Show framerate', 'SoundFont subsets',

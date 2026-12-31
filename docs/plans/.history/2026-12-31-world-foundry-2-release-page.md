@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/8ac301d82) | Show Virtual gamepad first on the Touch controls card |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/0f405312e) | Use texture option 17 and resource lifetime option 22 on the release page |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/3a27891a5) | Use Watch the landing for Scene debugging |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/41415b9aa) | Use Scene to screen artwork for Automatic TV resolution |
@@ -19,6 +20,10 @@
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/95d80db8c) | Plan the World Foundry 2.0 feature page and release review |
 
 <!--history-meta v1
+8ac301d82	author	Will Norris
+8ac301d82	added	2
+8ac301d82	deleted	0
+8ac301d82	files	1
 0f405312e	author	Will Norris
 0f405312e	added	1
 0f405312e	deleted	1

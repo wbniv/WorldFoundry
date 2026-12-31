@@ -100,7 +100,7 @@ Where a plan has no status line and the feature is in use in the repository, it 
 |---|---|---|
 | 2026‑12‑15 | [Shared settings pages](../level-building.md#standard-level-settings) put Show framerate and Mipmapping under [Display](../plans/2026-12-15-aquarium-about/display-sheets.png). About shows the level name, version and artwork. [All 19 clocks](2026-12-14-clocks-common-settings.md) also include camera movement and a time-of-day preview. | ✅ |
 | 2026‑11‑01 | [Field presentations](../plans/2026-11-01-field-presentations.md): a distinct control for every field type | ✅ |
-| 2026‑10‑11 | [Property catalog](../plans/2026-10-11-rp02-property-catalog.md): one schema, per-owner values | ✅ |
+| 2026‑10‑16 | [Per-object settings](../plans/2026-10-16-runtime-object-editing.md) share a type definition and store values per actor. The [RP02 catalog proposal](../plans/2026-10-11-rp02-property-catalog.md) was superseded. | ✅ |
 | 2026‑12‑15 | [Time of day on every Clocks level](../plans/2026-12-15-clocks-time-of-day-all-levels.md) | ✅ |
 | 2026‑11‑22 | [Global level settings](../plans/2026-11-22-global-level-settings.md): Show framerate in every level | ✅ |
 | 2026‑12‑12 | About sheets: [Cloudgate Gompa](../plans/2026-12-12-gompa-about-sheet.md), [every Aquarium tank](../plans/2026-12-15-aquarium-about.md), [full-screen artwork](../plans/2026-12-15-about-artwork-viewer.md) | ✅ |

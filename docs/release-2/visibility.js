@@ -13,6 +13,7 @@ const disabledCards = new Set([
   "level-menu",
   "level-picker",
   "local-ci",
+  "mailbox-writes",
   "mm_practice",
   "mm_practice_blender",
   "mm_practice_blender_rt",

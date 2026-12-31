@@ -260,12 +260,15 @@ card('short-menu-presses','A brief tap between two frame boundaries reaches the 
   for(let i=0;i<3;i++)rect(575,133+i*49,124,33,i?dim:gold);
   text(637,345,'Menu',gold,24);
 });
-card('property-catalog','Two objects receive one field definition and maintain independent values.',()=>{
-  tag(390,79,'Light intensity',gold,252,26);
-  path('M390 103V144H199V191M390 144H581V191',gold,3);
-  for(let [x,k,c,t] of [[199,.22,ice,'Lamp A'],[581,.85,mint,'Lamp B']]){
-    for(let i=3;i>0;i--)layer(x,199,()=>circle(0,0,24+i*k*25,c),1,0,.13);
-    circle(x,199,21,c);slider(x-125,285,250,k,c);text(x,349,t,ink,24);
+card('property-catalog','Two tanks share the Hold seconds field. Tank A holds for 600 seconds and Tank B for 120.',()=>{
+  rect(227,38,326,68,dark,gold,14,4);
+  text(390,83,'Hold seconds',gold,35);
+  path('M390 106V145H205V185M390 145H575V185',gold,5);
+  for(const [x,c,label,value] of [[205,ice,'Tank A',600],[575,mint,'Tank B',120]]){
+    rect(x-143,185,286,169,dark,c,17,4);
+    text(x,233,label,c,32);
+    line(x-113,253,x+113,253,dim,3);
+    text(x,326,value,ink,65);
   }
 });
 card('automatic-tv-resolution','Initial grid of 800 by 450 pixels inside a television.',()=>{

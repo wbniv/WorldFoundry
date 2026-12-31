@@ -80,7 +80,7 @@ const features = [
   ['Settings','Short menu presses','Quick taps on the menu key register between frames.', "short-menu-presses.svg", "Diagram", "A brief tap between two frame boundaries reaches the menu."],
   ['Settings','Atkinson Hyperlegible Next','The menu font makes it easier to tell a capital I, a lowercase l and the number 1 apart.', "readable-menus.svg", "Type study", "Atkinson Hyperlegible Next distinguishes capital I, lowercase l, one, O and zero"],
   ['Settings','Loading progress','Follow measured loading progress as Clocks prepares a scene.', "loading-progress.webp", "Capture", "The loading bar from Yule Lads’ Cove."],
-  ['Settings','Property catalog','Share a field definition across objects while keeping separate values for each owner.', "property-catalog.svg", "Diagram", "Two objects receive one field definition and maintain independent values."],
+  ['Settings','Per-object settings','Define a setting once for an object type. Change its value on one object while the others keep their own values.', "property-catalog.svg", "Diagram", "Two tanks share the Hold seconds field. Tank A holds for 600 seconds and Tank B for 120."],
   ['Tools','Rust compilers','Build data with the Rust versions of iffcomp and levcomp.', "rust-compilers.svg", "Diagram", "Two Rust compilers handle text chunks and level data."],
   ['Tools','Room bounds warnings','Find actors outside their room when compiling a level.', "room-bounds-warnings.svg", "Diagram", "A single actor sits beyond the edge of its assigned room."],
   ['Tools','Blender add-ons','Install the packaged add-ons and follow the authoring manual.', "blender-add-ons.svg", "Icon", "Blender logo with a plus badge for add-ons."],
@@ -102,7 +102,7 @@ const features = [
   ['Editor','Undo and redo','Step back through changes and restore edits from the native editor.', "undo-and-redo.svg", "Diagram", "Reverse and replay a change to the orientation of one object."],
   ['Editor','Actor editing','Add and delete actors while preserving schema data through save and reload.', "actor-editing.webp", "Capture", "Ember selected in wf-edit, with the transform gizmo and actor properties visible."],
   ['Editor','Editor level picker','Choose a level inside wf-edit and open compiled binary IFF data.', "level-picker.webp", "Capture", "The level selection dialog inside wf-edit."],
-  ['Editor','Scene debugging','Connect the editor bridge to inspect a running scene remotely.', "scene-debugging.svg", "Diagram", "Ember pauses at landing with Z at zero, a dotted bounce path and playback controls."],
+  ['Editor','Scene debugging','Use the debug bridge to watch an actor’s position, step through frames or write a mailbox value while the scene runs.', "scene-debugging.svg", "Diagram", "Ember pauses at landing with Z at zero, a dotted bounce path and playback controls."],
   ['Settings','Level menu','Choose a level from a bundle without leaving the app.', "level-menu.webp", "Capture", "The Aquarium bundle menu with a highlighted tank."],
   // Archived rows remain available through sources.json.
   ['Scripting','Frame rate mailbox','Read the current frame rate from level code.', "frame-rate-mailbox.svg", "Diagram", "Frame ticks feed a mailbox that a level script reads."],
