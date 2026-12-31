@@ -456,12 +456,12 @@
       "wflevels/impasto_study-standalone.iff"
     ]
   },
-  "incremental-screensaver-builds": {
-    "enabled": false,
+  "incremental-builds": {
+    "enabled": true,
     "inputs": [
       "docs/plans/2026-12-31-world-foundry-2-card-artwork/draw.mjs"
     ],
-    "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/incremental-screensaver-builds.svg"
+    "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/incremental-builds.svg"
   },
   "individual-game-apps": {
     "quality": 90,

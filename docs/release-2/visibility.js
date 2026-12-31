@@ -8,7 +8,6 @@ const disabledCards = new Set([
   "device-performance-tiers",
   "frame-rate-mailbox",
   "hold-to-repeat",
-  "incremental-screensaver-builds",
   "level-picker",
   "mm_practice",
   "mm_practice_blender",

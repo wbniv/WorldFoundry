@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/f7c91781d) | Keep hidden release cards in JSON and refresh debugger, Moon, editor and robot artwork |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/6f051cfce) | Clarify lighting, face orientation and CMake changes and show 4K support |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/8bc4448ee) | Pair lighting and mesh diagrams with runtime views and refresh release card captures |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/c3bbb2fb9) | Show the desktop impasto study in the release gallery and artwork plan |
@@ -11,6 +12,10 @@
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/1e3e9f92e) | Plan dedicated artwork for every World Foundry 2.0 card |
 
 <!--history-meta v1
+f7c91781d	author	Will Norris
+f7c91781d	added	12
+f7c91781d	deleted	13
+f7c91781d	files	1
 6f051cfce	author	Will Norris
 6f051cfce	added	7
 6f051cfce	deleted	9

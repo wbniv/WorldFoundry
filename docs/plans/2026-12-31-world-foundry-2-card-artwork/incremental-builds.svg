@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" width="780" height="400" role="img">
+  <title>Rebuild Level 2, reuse Levels 1 and 3, then repack cd.iff with all three levels.</title>
+  <defs>
+    <linearGradient id="sky" x2=".85" y2="1"><stop stop-color="#4c3021"/><stop offset="1" stop-color="#211b20"/></linearGradient>
+    <pattern id="graph" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#ffd598" opacity=".14"/></pattern>
+  </defs>
+  <rect width="780" height="400" fill="url(#sky)"/>
+  <rect width="780" height="400" fill="url(#graph)"/>
+  <g stroke-linejoin="round" stroke-linecap="round" font-family="Space Grotesk,DejaVu Sans,sans-serif" font-weight="bold">
+  <path d="M150 193V242H630V193" stroke="#83edc4" stroke-width="4" fill="none" stroke-dasharray="none"/>
+  <path d="M390 193L390 282" stroke="#83edc4" stroke-width="5" fill="none" stroke-dasharray="none"/>
+  <g transform="translate(390 282) scale(1) rotate(90)" opacity="1">
+  <path d="M0 0L-17 -8L-14 0L-17 8Z" stroke="#83edc4" stroke-width="2" fill="#83edc4" stroke-dasharray="none"/>
+  </g>
+  <rect x="50" y="43" width="200" height="150" rx="15" fill="#10202a" stroke="#83edc4" stroke-width="4"/>
+  <text x="150" y="99" font-size="34" text-anchor="middle" fill="#f2ede6">Level 1</text>
+  <path d="M76 118L224 118" stroke="#77909d" stroke-width="2" fill="none" stroke-dasharray="none"/>
+  <text x="150" y="165" font-size="33" text-anchor="middle" fill="#83edc4">Reuse</text>
+  <rect x="290" y="43" width="200" height="150" rx="15" fill="#10202a" stroke="#ffd598" stroke-width="4"/>
+  <text x="390" y="99" font-size="34" text-anchor="middle" fill="#f2ede6">Level 2</text>
+  <path d="M316 118L464 118" stroke="#77909d" stroke-width="2" fill="none" stroke-dasharray="none"/>
+  <text x="390" y="165" font-size="33" text-anchor="middle" fill="#ffd598">Rebuild</text>
+  <rect x="530" y="43" width="200" height="150" rx="15" fill="#10202a" stroke="#83edc4" stroke-width="4"/>
+  <text x="630" y="99" font-size="34" text-anchor="middle" fill="#f2ede6">Level 3</text>
+  <path d="M556 118L704 118" stroke="#77909d" stroke-width="2" fill="none" stroke-dasharray="none"/>
+  <text x="630" y="165" font-size="33" text-anchor="middle" fill="#83edc4">Reuse</text>
+  <rect x="203" y="286" width="374" height="76" rx="14" fill="#10202a" stroke="#83edc4" stroke-width="4"/>
+  <rect x="236" y="305" width="20" height="38" rx="4" fill="#83edc4" stroke="none" stroke-width="2"/>
+  <rect x="264" y="305" width="20" height="38" rx="4" fill="#ffd598" stroke="none" stroke-width="2"/>
+  <rect x="292" y="305" width="20" height="38" rx="4" fill="#83edc4" stroke="none" stroke-width="2"/>
+  <text x="434" y="336" font-size="33" text-anchor="middle" fill="#f2ede6">Repack cd.iff</text>
+  </g>
+</svg>

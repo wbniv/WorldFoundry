@@ -1,6 +1,6 @@
 # World Foundry 2.0 card artwork
 
-**92 feature proofs and 71 demo previews** for the [release page](../release-2/index.html). Review each image at card size, then compare it with the brief. Use actual engine frames for runtime visuals. Keep diagrams for code, data flow and technical explanations.
+**93 feature proofs and 71 demo previews** for the [release page](../release-2/index.html). Review each image at card size, then compare it with the brief. Use actual engine frames for runtime visuals. Keep diagrams for code, data flow and technical explanations.
 
 [Graphics](#graphics) · [Settings](#settings) · [Platforms](#platforms) · [Editor](#editor) · [Engine](#engine) · [Tools](#tools) · [Scripting](#scripting) · [Languages](#languages) · [Demos](#demo-review)
 
@@ -135,6 +135,7 @@ Only visible cards appear below. To restore a hidden card, change its `enabled` 
 | <img src="2026-12-31-world-foundry-2-card-artwork/local-ci.svg" width="352" alt="The local workstation runs its build and tests together."> | **Local CI** · Diagram<br>The local workstation runs its build and tests together.<br>**Brief** · Branch a local change into the actual integration checks before they converge on a result at the workstation. |
 | <img src="2026-12-31-world-foundry-2-card-artwork/blender-test-matrix.svg" width="352" alt="Each version is tested against the same set of example shapes."> | **Blender test matrix** · Diagram<br>Each version is tested against the same set of example shapes.<br>**Brief** · Build a small grid of tested Blender versions and exporter fixtures. Use results from a dated run. |
 | <img src="2026-12-31-world-foundry-2-card-artwork/level-recreation.svg" width="352" alt="The mesh, texture and script combine into a scene."> | **Level recreation** · Diagram<br>The mesh, texture and script combine into a scene.<br>**Brief** · Trace a mesh, texture and script from their authoring files into one rebuilt scene. Match each source to a visible detail. |
+| <img src="../release-2/media/incremental-builds.svg" width="352" alt="Rebuild Level 2, reuse Levels 1 and 3, then repack cd.iff with all three levels."> | **Incremental builds** · Diagram<br>Only Level 2 changed. [Reuse unchanged levels](../../scripts/levels-build.py) and [repack the full bundle](../../scripts/build-main-cd.py) when its inputs change. |
 
 ### Scripting
 

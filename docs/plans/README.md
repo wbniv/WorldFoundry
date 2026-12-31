@@ -640,5 +640,5 @@ rows on commit.*
 | [Japanese maple trunk and growth controls](2026-12-31-japanese-maple-trunk.md) | Compare the low fork and flared roots from matched angles and plan live growth controls and tree forms. | [`74933c305`](https://github.com/wbniv/WorldFoundry/commit/74933c305) | Feature |
 | [World Foundry 2.0 release page](2026-12-31-world-foundry-2-release-page.md) | Build a local, searchable card gallery and check feature coverage before publication. | 95d80db8c | Docs |
 | [Japanese maple performance and variation](2026-12-31-maple-performance-and-variation.md) | Test mature wood and canopy motion on cast1, then vary branching, growth timing and seasons in the pond and maple study. | — | Investigation |
-| [World Foundry 2.0 card artwork](2026-12-31-world-foundry-2-card-artwork.md) | Plan diagrams, fresh renders and captures for 92 features and review the 71 demo images. | 1e3e9f92e | Docs |
+| [World Foundry 2.0 card artwork](2026-12-31-world-foundry-2-card-artwork.md) | Plan diagrams, fresh renders and captures for 93 features and review the 71 demo images. | 1e3e9f92e | Docs |
 | [Compile the level tools once and share them](2026-12-31-shared-level-tools.md) | Keep one compiled copy of each level tool version per machine, so a new checkout no longer compiles its own. | — | Tooling |

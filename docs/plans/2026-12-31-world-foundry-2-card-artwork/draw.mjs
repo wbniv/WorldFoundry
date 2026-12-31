@@ -505,15 +505,19 @@ card('level-recreation','The mesh, texture and script combine into a scene.',()=
   }
   cube(582,197,1.48,mint);robot(582,241,gold,.68);
 });
-card('incremental-screensaver-builds','Rebuild the changed clock and keep the cached clocks.',()=>{
-  for(const [i,c] of [dim,gold,dim].entries()){
-    let x=147+i*241;
-    circle(x,143,87,dark,c,5);
-    for(let j=0;j<12;j++)layer(x,143,()=>line(0,-68,0,-76,c,3),1,j*30);
-    layer(x,143,()=>line(0,0,0,-40,c,8),1,30+90*i);line(x,143,x+45,115,c,5);
-    text(x,288,i===1?'Rebuild':'Reuse',i===1?gold:ink,26);
+card('incremental-builds','Rebuild Level 2, reuse Levels 1 and 3, then repack cd.iff with all three levels.',()=>{
+  path('M150 193V242H630V193',mint,4);
+  arrow(390,193,390,282,mint,5);
+  for(const [i,x] of [150,390,630].entries()){
+    const changed=i===1, c=changed?gold:mint;
+    rect(x-100,43,200,150,dark,c,15,4);
+    text(x,99,'Level '+(i+1),ink,34);
+    line(x-74,118,x+74,118,dim,2);
+    text(x,165,changed?'Rebuild':'Reuse',c,33);
   }
-  path('M147 313V341H629V313M388 313V341',mint,4);
+  rect(203,286,374,76,dark,mint,14,4);
+  for(const [i,c] of [mint,gold,mint].entries())rect(236+i*28,305,20,38,c,none,4);
+  text(434,336,'Repack cd.iff',ink,33);
 });
 
 card('blender-add-ons','An object in the outliner corresponds to the selected wireframe mesh.',()=>{

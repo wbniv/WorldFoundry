@@ -89,7 +89,7 @@ const features = [
   ['Tools','Local CI','Run integration checks locally before sharing a build.', "local-ci.svg", "Diagram", "The local workstation runs its build and tests together."],
   ['Tools','Blender test matrix','Check the exporter against multiple Blender versions.', "blender-test-matrix.svg", "Diagram", "Each version is tested against the same set of example shapes."],
   ['Tools','Level recreation','Rebuild level assets from their authoring sources.', "level-recreation.svg", "Diagram", "The mesh, texture and script combine into a scene."],
-  ['Tools','Incremental screensaver builds','Reuse unchanged build products when updating a screensaver.', "incremental-screensaver-builds.svg", "Diagram", "Rebuild the changed clock and keep the cached clocks."],
+  ['Tools','Incremental builds','Edit one level and reuse the others. World Foundry skips repacking cd.iff when its inputs are unchanged.', "incremental-builds.svg", "Diagram", "Rebuild Level 2, reuse Levels 1 and 3, then repack cd.iff with all three levels."],
   ['Editor','Browser editing','Open wf-edit in a web browser to work on a shared level.', "browser_editor.webp", "Capture", "The scene tree and inspector frame the web editor’s viewport."],
   ['Editor','Shared documents','Merge simultaneous edits into one level document.', "shared-documents.svg", "Diagram", "A moved block and a new light from two edits appear together."],
   ['Editor','Play in the editor','Run the game between the editor panels and inspect the live scene.', "editor.webp", "Capture", "The game running between the editor panels in Snowgoons."],
