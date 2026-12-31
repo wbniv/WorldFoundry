@@ -21,10 +21,9 @@
     "width": 860
   },
   "ambient-light-from-blender": {
-    "inputs": [
-      "docs/plans/2026-12-31-world-foundry-2-card-artwork/draw.mjs"
-    ],
-    "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/ambient-light-from-blender.svg"
+    "quality": 86,
+    "source": "docs/diagnostics/2026-11-27-unreachable-levels/aquarium_idle.png",
+    "width": 860
   },
   "anamorphic_shards": {
     "quality": 86,
@@ -116,10 +115,9 @@
     "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/automatic-tv-resolution.svg"
   },
   "backface-culling": {
-    "inputs": [
-      "docs/plans/2026-12-31-world-foundry-2-card-artwork/draw.mjs"
-    ],
-    "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/backface-culling.svg"
+    "quality": 92,
+    "source": "docs/plans/2026-06-13-planetarium-dome-view-engine-wide-backface-culling/qbert-cull-on.png",
+    "width": 1200
   },
   "bamboo_tipper_pond": {
     "quality": 86,
@@ -168,22 +166,22 @@
     "source": "android/screensaver/src/clocks/assets/previews/bruegel_winter.webp"
   },
   "brushed-metal": {
-    "inputs": [
-      "docs/plans/2026-12-31-world-foundry-2-card-artwork/render.py"
-    ],
-    "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/brushed-metal.webp"
+    "crop": "620x350+90+75",
+    "quality": 92,
+    "source": "docs/plans/2026-12-25-engine-lighting/engine.png",
+    "width": 1200
   },
   "calculated-shadows": {
-    "inputs": [
-      "docs/plans/2026-12-31-world-foundry-2-card-artwork/render.py"
-    ],
-    "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/calculated-shadows.webp"
+    "crop": "1606x450+0+990",
+    "quality": 92,
+    "source": "docs/plans/2026-12-25-engine-lighting/engine.png",
+    "width": 1200
   },
   "cel-shading": {
-    "inputs": [
-      "docs/plans/2026-12-31-world-foundry-2-card-artwork/render.py"
-    ],
-    "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/cel-shading.webp"
+    "quality": 92,
+    "source": "docs/plans/2026-12-22-cel-and-watercolor/boxfish-cel.png",
+    "width": 1200,
+    "crop": "450x238+305+83"
   },
   "chat": {
     "quality": 86,
@@ -249,10 +247,9 @@
     "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/debian-packages.svg"
   },
   "deformed-surfaces": {
-    "inputs": [
-      "docs/plans/2026-12-31-world-foundry-2-card-artwork/draw.mjs"
-    ],
-    "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/deformed-surfaces.svg"
+    "quality": 86,
+    "source": "docs/diagnostics/2026-12-07-jellyfish-level/baseline/screenshot.png",
+    "width": 860
   },
   "desktop-builds": {
     "inputs": [
@@ -293,10 +290,9 @@
     "width": 860
   },
   "embedded-rendering": {
-    "inputs": [
-      "docs/plans/2026-12-31-world-foundry-2-card-artwork/draw.mjs"
-    ],
-    "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/embedded-rendering.svg"
+    "quality": 92,
+    "source": "tests/screenshots/wfedit_binload_panels.png",
+    "width": 1200
   },
   "explicit-engine-limits": {
     "inputs": [
@@ -339,10 +335,9 @@
     "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/frame-rate-mailbox.svg"
   },
   "frame-stepping": {
-    "inputs": [
-      "docs/plans/2026-12-31-world-foundry-2-card-artwork/draw.mjs"
-    ],
-    "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/frame-stepping.svg"
+    "quality": 92,
+    "source": "tests/screenshots/smb_w13_enemy_1_goomba_stomp.png",
+    "width": 1200
   },
   "globe_sun_ring": {
     "quality": 86,
@@ -353,10 +348,9 @@
     "source": "android/screensaver/src/clocks/assets/previews/gnome_cuckoo_village.webp"
   },
   "google-tv-screensavers": {
-    "inputs": [
-      "docs/plans/2026-12-31-world-foundry-2-card-artwork/draw.mjs"
-    ],
-    "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/google-tv-screensavers.svg"
+    "quality": 86,
+    "source": "docs/diagnostics/tide-scenery-fidelity-2026-12-15/day-1080p.png",
+    "width": 860
   },
   "hold-to-repeat": {
     "inputs": [
@@ -375,10 +369,9 @@
     "width": 860
   },
   "impasto-shading": {
-    "inputs": [
-      "docs/plans/2026-12-31-world-foundry-2-card-artwork/render.py"
-    ],
-    "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/impasto-shading.webp"
+    "quality": 92,
+    "source": "docs/investigations/impasto/Cafe-150-85.png",
+    "width": 1200
   },
   "incremental-screensaver-builds": {
     "inputs": [
@@ -403,16 +396,14 @@
     "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/javascript.svg"
   },
   "jolt-physics": {
-    "inputs": [
-      "docs/plans/2026-12-31-world-foundry-2-card-artwork/render.py"
-    ],
-    "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/jolt-physics.webp"
+    "quality": 86,
+    "source": "docs/plans/2026-09-21-add-marble-astra-to-cd-iff/astra-finish.png",
+    "width": 860
   },
   "key-lighting": {
-    "inputs": [
-      "docs/plans/2026-12-31-world-foundry-2-card-artwork/draw.mjs"
-    ],
-    "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/key-lighting.svg"
+    "quality": 92,
+    "source": "docs/plans/2026-09-20-relight-swept-levels/snowgoons-after.png",
+    "width": 1200
   },
   "lantern_bridge": {
     "quality": 86,
@@ -447,10 +438,9 @@
     "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/level-recreation.svg"
   },
   "light-filtering": {
-    "inputs": [
-      "docs/plans/2026-12-31-world-foundry-2-card-artwork/draw.mjs"
-    ],
-    "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/light-filtering.svg"
+    "quality": 92,
+    "source": "docs/diagnostics/faery-garden-lap-2026-12-22/revised.png",
+    "width": 1200
   },
   "lighthouse": {
     "quality": 86,
@@ -463,10 +453,9 @@
     "width": 1120
   },
   "live-object-changes": {
-    "inputs": [
-      "docs/plans/2026-12-31-world-foundry-2-card-artwork/draw.mjs"
-    ],
-    "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/live-object-changes.svg"
+    "quality": 92,
+    "source": "tests/screenshots/smb_mushroom_04_spawned.png",
+    "width": 1200
   },
   "live-script-changes": {
     "inputs": [
@@ -486,10 +475,10 @@
     "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/local-ci.svg"
   },
   "local-lamps": {
-    "inputs": [
-      "docs/plans/2026-12-31-world-foundry-2-card-artwork/render.py"
-    ],
-    "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/local-lamps.webp"
+    "crop": "800x450+0+510",
+    "quality": 92,
+    "source": "docs/plans/2026-12-25-engine-lighting/engine.png",
+    "width": 1200
   },
   "lua-5-4": {
     "inputs": [
@@ -559,10 +548,9 @@
     "width": 860
   },
   "mipmapping": {
-    "inputs": [
-      "docs/plans/2026-12-31-world-foundry-2-card-artwork/draw.mjs"
-    ],
-    "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/mipmapping.svg"
+    "quality": 92,
+    "source": "docs/diagnostics/2026-12-06-gompa-production-mip/matched-evidence/on/run-1/idle.png",
+    "width": 1200
   },
   "mirror_haze": {
     "quality": 86,
@@ -606,11 +594,15 @@
     ],
     "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/packed-audio.svg"
   },
+  "particle-effects": {
+    "quality": 92,
+    "source": "docs/release-2/captures/gompa-snow.png",
+    "width": 1200
+  },
   "per-object-scale": {
-    "inputs": [
-      "docs/plans/2026-12-31-world-foundry-2-card-artwork/render.py"
-    ],
-    "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/per-object-scale.webp"
+    "quality": 86,
+    "source": "wflevels/filesys/screenshots/2026-06-13-p2-retrofit-parity.png",
+    "width": 860
   },
   "per-script-language": {
     "inputs": [
@@ -619,10 +611,10 @@
     "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/per-script-language.svg"
   },
   "phong-highlights": {
-    "inputs": [
-      "docs/plans/2026-12-31-world-foundry-2-card-artwork/render.py"
-    ],
-    "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/phong-highlights.webp"
+    "crop": "640x210+480+138",
+    "quality": 92,
+    "source": "docs/plans/2026-12-22-phong/phong.png",
+    "width": 1200
   },
   "pilot": {
     "inputs": [
@@ -764,28 +756,25 @@
     "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/soundfont-subsets.svg"
   },
   "spawn-templates": {
-    "inputs": [
-      "docs/plans/2026-12-31-world-foundry-2-card-artwork/render.py"
-    ],
-    "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/spawn-templates.webp"
+    "quality": 86,
+    "source": "wflevels/treemap/screenshots/2026-06-13-squarified-treemap-dense.png",
+    "width": 860
   },
   "static-mesh-batching": {
-    "inputs": [
-      "docs/plans/2026-12-31-world-foundry-2-card-artwork/draw.mjs"
-    ],
-    "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/static-mesh-batching.svg"
+    "quality": 86,
+    "source": "docs/plans/2026-12-21-faery-garden/flight.png",
+    "width": 860
   },
   "static-mesh-culling": {
-    "inputs": [
-      "docs/plans/2026-12-31-world-foundry-2-card-artwork/draw.mjs"
-    ],
-    "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/static-mesh-culling.svg"
+    "quality": 92,
+    "source": "docs/howto/lighting/garden.png",
+    "width": 1200
   },
   "strip-lights": {
-    "inputs": [
-      "docs/plans/2026-12-31-world-foundry-2-card-artwork/render.py"
-    ],
-    "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/strip-lights.webp"
+    "crop": "800x450+806+510",
+    "quality": 92,
+    "source": "docs/plans/2026-12-25-engine-lighting/engine.png",
+    "width": 1200
   },
   "style_flat_anime": {
     "quality": 86,
@@ -824,10 +813,9 @@
     "width": 1120
   },
   "touch-controls": {
-    "inputs": [
-      "docs/plans/2026-12-31-world-foundry-2-card-artwork/draw.mjs"
-    ],
-    "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/touch-controls.svg"
+    "quality": 92,
+    "source": "docs/diagnostics/tide-pixel-panel-final-2026-11-24/touch-frame-001.png",
+    "width": 1200
   },
   "train_loops": {
     "quality": 86,
@@ -862,10 +850,10 @@
     "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/undo-and-redo.svg"
   },
   "video-capture": {
-    "inputs": [
-      "docs/plans/2026-12-31-world-foundry-2-card-artwork/draw.mjs"
-    ],
-    "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/video-capture.svg"
+    "source": "wflevels/condo_639_640/tour-639.mp4",
+    "time": 8,
+    "width": 860,
+    "quality": 90
   },
   "video_call": {
     "quality": 86,
@@ -881,9 +869,9 @@
     "width": 1800
   },
   "watercolor-wash": {
-    "quality": 90,
-    "source": "docs/plans/2026-12-22-walden-pond/desktop/wash100.png",
-    "width": 1120
+    "quality": 92,
+    "source": "docs/howto/shaders/watercolor/tree-wash.png",
+    "width": 1200
   },
   "webassembly": {
     "inputs": [
@@ -906,5 +894,17 @@
     "quality": 86,
     "source": "docs/plans/2026-12-02-himalayan-monastery-cuckoo-village/yaks/gait-study-three-quarter.png",
     "width": 860
+  },
+  "backface-culling-diagram": {
+    "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/backface-culling.svg",
+    "inputs": [
+      "docs/plans/2026-12-31-world-foundry-2-card-artwork/draw.mjs"
+    ]
+  },
+  "deformed-surfaces-diagram": {
+    "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/deformed-surfaces.svg",
+    "inputs": [
+      "docs/plans/2026-12-31-world-foundry-2-card-artwork/draw.mjs"
+    ]
   }
 }

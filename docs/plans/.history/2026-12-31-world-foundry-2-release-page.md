@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/dc9da0644) | Accept visible FPS counters in release artwork and keep 34 more demo captures |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/1e3e9f92e) | Plan dedicated artwork for every World Foundry 2.0 card |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/5d964ecc1) | Give each scripting language a release card and track artwork by source |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/42ff4e107) | Plan individual language cards and maintainable artwork for the v2 page |
@@ -9,6 +10,10 @@
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/95d80db8c) | Plan the World Foundry 2.0 feature page and release review |
 
 <!--history-meta v1
+dc9da0644	author	Will Norris
+dc9da0644	added	1
+dc9da0644	deleted	1
+dc9da0644	files	1
 1e3e9f92e	author	Will Norris
 1e3e9f92e	added	1
 1e3e9f92e	deleted	1

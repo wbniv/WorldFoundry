@@ -52,7 +52,22 @@ function gallery(section, entries, noun) {
     }
     const body = element(card, 'div');
     body.className = 'copy';
-    element(body, 'div', category).className = 'tag';
+    const tag = element(body, 'div', category);
+    tag.className = 'tag';
+    if (diagrams[image]) {
+      const toggle = element(tag, 'button');
+      const capture = [image, description, kind];
+      const diagram = [...diagrams[image], 'Diagram'];
+      function show(view) {
+        const [file, alt, type] = view;
+        img.src = imagePath(file);
+        img.alt = description = alt;
+        kind = type;
+        toggle.textContent = view === diagram ? 'Engine view' : 'Diagram';
+        toggle.onclick = () => show(view === diagram ? capture : diagram);
+      }
+      show(diagram);
+    }
     element(body, 'h3', title);
     element(body, 'p', copy);
     if (title === 'PILOT') {

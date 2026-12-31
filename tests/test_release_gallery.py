@@ -43,7 +43,7 @@ def test_gallery_art_and_languages():
         pytest.skip('Node is required to read the static JS catalog')
     code = '\n'.join((SITE / name).read_text() for name in ['features.js', 'demos.js'])
     data = json.loads(subprocess.check_output(['node', '-'], text=True, input=code + '''
-        console.log(JSON.stringify({features, demos, examples}));
+        console.log(JSON.stringify({features, demos, examples, diagrams}));
     '''))
     images = set(data['demos'])
     assert 'condo_639_640' in images
@@ -64,11 +64,18 @@ def test_gallery_art_and_languages():
         artwork.add(filename)
         assert (SITE / 'media' / filename).is_file(), title
         images.add(Path(filename).stem)
+        if category == 'Graphics':
+            assert kind == 'Engine capture', title
         if category == 'Languages':
             languages.add(title)
     assert languages == set(data['examples']) == {
         'Lua 5.4', 'Forth', 'Fennel', 'JavaScript', 'Wren', 'PILOT', 'WebAssembly'}
     assert 'neural-forth' in titles
+    assert 'Particle effects' in titles
+    assert 'backface-culling.webp' in data['diagrams']
+    for capture, (diagram, alt) in data['diagrams'].items():
+        assert capture in artwork and alt and (SITE / 'media' / diagram).is_file()
+        images.add(Path(diagram).stem)
     assert images == set(json.loads((SITE / 'sources.json').read_text()))
 
 

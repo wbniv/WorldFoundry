@@ -133,3 +133,4 @@ article p {color:var(--ink)}
 .sample span {font-size:12px;letter-spacing:.12em;text-transform:uppercase}
 .sample pre {margin:12px 0 0;line-height:1.6;font-size:clamp(13px,1.06vw,16px);white-space:pre-wrap;overflow-wrap:anywhere}
 @media(max-width:400px){.sample{padding:18px 14px}}
+.tag button{margin-left:auto;text-decoration:underline;text-underline-offset:3px}

@@ -22,7 +22,7 @@ A cuckoo clock monastery above the clouds: a village strung along one climbing l
 
 **The prayer flags** use one indexed texture and palette banks (`flags.py`, `flagtex.py`, which call the shared [cloth module](../../docs/howto/cuckoo-clock-village/cloth/README.md) for the strings, tatters, index encoding and palette tables), packed into the permanent texture page with the yak and village textures. Flag spacing is built with a deterministic 30% variation, and the live speed slider controls an accumulated wind phase. Prayer flags and village pennants use printed cloth; the bridge strings are supported separately from the swaying deck. The dancer costumes share the brocade map and use per-actor palettes.
 
-**Snowfall** uses small randomly oriented, double-sided cards with a transparent Codex-generated flake sprite in the existing permanent texture page. The level retains its snowfall setting; the reduced smoke and snow geometry limits per-frame draw work when both effects overlap.
+**Snowfall** uses eight moving meshes of 70 flakes each. Each flake consists of two crossed triangles. The director staggers the groups as they fall 40 metres, sway and drift downwind. The live Snowfall setting selects winter months, always on or off. The [snow study](../../docs/investigations/2026-12-12-gompa-30-fps-and-snow-summary.md) describes the textured card experiment.
 
 **Textures with mip levels** are the ones named in `textile.flags` (`MIPMAP_TEXTURES`): drystone, earth, flagstones, both granites, the house and hall walls, the roofs and the dial. They share one 4096 × 4096 page. Add any new image that covers a large surface, or the Chromecast pays for it.
 

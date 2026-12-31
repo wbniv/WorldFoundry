@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/03954469f) | Remove three ramp studies from the 2.0 demo gallery and artwork plan |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/4efe3db59) | Index the World Foundry card artwork plan |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/22b322118) | Plan Japanese maple performance tests and seeded variation for both gardens |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/06a81c093) | Build searchable World Foundry 2.0 release preview with 140 feature cards |
@@ -226,6 +227,10 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+03954469f	author	Will Norris
+03954469f	added	1
+03954469f	deleted	1
+03954469f	files	1
 4efe3db59	author	Will Norris
 4efe3db59	added	1
 4efe3db59	deleted	0
