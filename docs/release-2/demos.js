@@ -45,6 +45,7 @@ const demos = {
   "wind_orchard": ["Studies", "Wind Orchard", "Fly over a field of independently turning paper pinwheels."],
   "advent_24_buildings": ["Scenes", "Advent 24 Buildings", "Open a 3D Advent calendar and inspect individual houses up close."],
   "signal_cathedral": ["Scenes", "Signal Cathedral", "Watch windows and suspended lights respond to the beat of local audio from Homeboard."],
+  "crab_tanks": ["Scenes", "Crab Tanks", "Eight crabs ride glowing water columns that rise and fall with local Homeboard playback, from bass to treble."],
   "crab_choir": ["Scenes", "Crab Choir", "See a group of crabs respond to sound in a standalone screensaver."],
   "moon_site01": ["Scenes", "Lunar South Pole", "Explore a landing site with vehicles, a launch sequence and a minimap."],
   "condo_639_640": ["Scenes", "Condo walkthrough", "Walk through two apartments or take the guided tour. Try touch controls and compare a motorised shade with mesh, rain and solar inserts."],

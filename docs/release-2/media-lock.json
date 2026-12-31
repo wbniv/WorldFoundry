@@ -439,6 +439,25 @@
     "source_hash": "60be30f855702ec009e1b61ea62383c1a1f65064efa4e02faed881071d14cf0e",
     "width": 860
   },
+  "crab_tanks": {
+    "input_hashes": {
+      "wflevels/crab_choir/level.py": "39d737a20b8be510b3885b4a46c4c61a8a2dd31c3472d599b74174bb8af6e59e",
+      "wflevels/crab_tanks/director.fth": "deea6441f7d229686726c9a8889106baaecb071a8e2e123814aae1fa434cddb4",
+      "wflevels/crab_tanks/tanks.py": "e9add4d33d598f60c4fe3dc72ba64100a043289e137721d02860d1ed1dd8aec3",
+      "wflevels/crabs/model.py": "9033f83a3ee8dbbcc11955123a01f1e540633849580696cb881f7ffd2c60d918"
+    },
+    "inputs": [
+      "wflevels/crab_tanks/tanks.py",
+      "wflevels/crab_tanks/director.fth",
+      "wflevels/crab_choir/level.py",
+      "wflevels/crabs/model.py"
+    ],
+    "output_hash": "08e5866fbbaff1472174bdc43ca5b623a1e9cbb0cc28dd2f8f2ea230dd265eaf",
+    "quality": 86,
+    "source": "docs/diagnostics/2026-12-31-crab-tanks/mix.png",
+    "source_hash": "8d5f0fd0f5306db38049af85daaec53300ff1ad99c2da684b1c99ca79d2a1891",
+    "width": 860
+  },
   "crabs": {
     "output_hash": "74f785979ff724a1475013c92d36210cf1c66d26479983badb72f4bce419da51",
     "source": "android/screensaver/src/aquarium/assets/previews/crabs.webp",

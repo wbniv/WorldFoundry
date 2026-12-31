@@ -1,7 +1,7 @@
 # Make a World Foundry screensaver react to Homeboard audio
 
 Use Crab Choir’s receiver when eight frequency bands and a reduced-motion flag
-are enough to drive your level. Signal Cathedral is the second example.
+are enough to drive your level. Signal Cathedral and [Crab Tanks](../../wflevels/crab_tanks/README.md) share the receiver. Crab Tanks moves each water surface and its crab together and uses a separate Point light for each band.
 You can give it a separate Android package, art and Director without changing
 the engine. The existing receiver has a specific class name because JNI binds
 to it. Keep that class name even when you change the app ID.

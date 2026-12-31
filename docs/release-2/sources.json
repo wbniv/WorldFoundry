@@ -290,6 +290,17 @@
     "source": "docs/release-2/captures/crab_choir.png",
     "width": 860
   },
+  "crab_tanks": {
+    "quality": 86,
+    "source": "docs/diagnostics/2026-12-31-crab-tanks/mix.png",
+    "inputs": [
+      "wflevels/crab_tanks/tanks.py",
+      "wflevels/crab_tanks/director.fth",
+      "wflevels/crab_choir/level.py",
+      "wflevels/crabs/model.py"
+    ],
+    "width": 860
+  },
   "crabs": {
     "source": "android/screensaver/src/aquarium/assets/previews/crabs.webp"
   },
