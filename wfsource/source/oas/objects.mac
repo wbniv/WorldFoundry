@@ -106,6 +106,7 @@ OBJECTSHEADER
         OBJECTENTRY(WaldenSettings,0)
         OBJECTENTRY(MapleSettings,0)
         OBJECTENTRY(CondoSettings,0)
+        OBJECTENTRY(CrabTanksSettings,0)
 OBJECTSFOOTER
 
 @*============================================================================

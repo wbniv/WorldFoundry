@@ -98,6 +98,7 @@ enum EActorKind {
         WaldenSettings_KIND,
         MapleSettings_KIND,
         CondoSettings_KIND,
+        CrabTanksSettings_KIND,
 	};
 
 

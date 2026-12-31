@@ -1,0 +1,15 @@
+#ifndef _CrabTanksSettings_HP
+#define _CrabTanksSettings_HP
+#include "actor.hp"
+class CrabTanksSettings : public Actor {
+public:
+    CrabTanksSettings(const SObjectStartupData* startupData);
+    virtual ~CrabTanksSettings() {}
+    virtual EActorKind kind() const;
+    virtual void update();
+    virtual bool CanRender() const;
+    virtual bool CanUpdate() const;
+    virtual void OnPropertiesChanged(const std::uint32_t*, size_t) override {}
+};
+Actor* OadCrabTanksSettings(const SObjectStartupData* startupData);
+#endif

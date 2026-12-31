@@ -1,0 +1,17 @@
+TYPEHEADER(Crab Tanks Settings,CrabTanksSettings)
+    @include settings.inc
+    PROPERTY_SHEET_HEADER(Tanks,1)
+    TYPEENTRYINT32(Response,,0,2,1,"Slow|Normal|Fast",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"How quickly the water responds")
+    TYPEENTRYBOOLEAN(Crab motion,,1,SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Animate claws and legs on the moving waterline")
+    TYPEENTRYBOOLEAN(Water surface,,1,SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Ripple the edge of the water")
+    TYPEENTRYBOOLEAN(Bubbles,,1,SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Raise bubbles through the water")
+    TYPEENTRYBOOLEAN(Camera drift,,0,SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Move gently across the row")
+    TYPEENTRYINT32(Test pattern,,0,5,0,"Homeboard|Quiet|Sweep|Alternating|Full|Ensemble",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Use local playback or a silent demonstration")
+    PROPERTY_SHEET_FOOTER
+    PROPERTY_SHEET_HEADER(Tank lights,1)
+    TYPEENTRYBOOLEAN(Sills,,1,SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Illuminate the base strips")
+    TYPEENTRYBOOLEAN(Point lights,,1,SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Cast light on the floor and rails")
+    TYPEENTRYBOOLEAN(Surface light,,1,SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Illuminate the moving water edge")
+    TYPEENTRYBOOLEAN(Rising pulse,,0,SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Send an accent up the column on a strong rise")
+    PROPERTY_SHEET_FOOTER
+TYPEFOOTER

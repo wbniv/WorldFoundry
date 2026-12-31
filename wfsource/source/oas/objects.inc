@@ -168,6 +168,8 @@
 #include "maplesettings.hp"
         	
 #include "condosettings.hp"
+        	
+#include "crabtankssettings.hp"
 
 
 
