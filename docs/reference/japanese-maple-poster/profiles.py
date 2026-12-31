@@ -26,6 +26,7 @@ def profile(groups, age):
 groups = tree.generate()
 out = Path(sys.argv[sys.argv.index('--')+1])
 out.write_text(json.dumps({
+    'ages': tree.AGES,
     'fork': trunk.STATIONS[trunk.SOCKETS[3]][2],
     'roots': len(trunk.ROOTS),
     'profiles': [profile(groups,t) for t in (*tree.AGES[1:4],tree.AGES[-1])],

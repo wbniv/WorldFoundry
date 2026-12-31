@@ -2,7 +2,9 @@
 
 [Open the landscape A3 field guide](japanese-maple-a3.pdf). Print at actual size and check the width between the dimension marks with a ruler. The central autumn illustration shows the low fork and root flare. The smaller profiles below come from the [Japanese maple level](../../../wflevels/japanese_maple/README.md) and share a scale. Each shows the bottom two metres of the stem, roots and first two boughs. Width is the horizontal span of the lowest trunk ring, excluding the projecting roots.
 
-See the [trunk comparison and proposed settings](../../plans/2026-12-31-japanese-maple-trunk.md) for the complete measurements. The shape presets on the poster are proposals. The current level uses one branching structure. The camera tour, speed, starting age, seed, visibility, sway and seasonal palette are live controls.
+The [cast1 screenshot](cast1.png) shows the running level with autumn leaves and the rulers. The poster frames the capture above the FPS counter. The coordinator captured the current display without launching or changing the app in job J‑f6517017a212.
+
+**Stage timing is a proposed control.** The level currently uses one branching structure and fixed pose times. Its live controls include the camera tour, speed, starting age, seed, visibility, sway and season. The generator uses a fixed seed of 42. Changing the level seed rotates that tree and shifts the wind phase. See the [trunk comparison and proposed tree forms](../../plans/2026-12-31-japanese-maple-trunk.md) for measurements and options for generating other shapes.
 
 See [how a Japanese maple leaf grows](../../investigations/2026-12-31-japanese-maple-growth.md) for the evidence, animation targets and folding model behind the seven stages. The main anatomy drawing prints at actual size. The growth sequence uses a smaller common scale with a magnified view of the emerging leaf.
 
@@ -10,9 +12,9 @@ See [how a Japanese maple leaf grows](../../investigations/2026-12-31-japanese-m
 
 The [director](../../../wflevels/japanese_maple/director.py) reads simulation age in seconds from `TREE_AGE`. Its `m-ramp` word takes a duration followed by a starting age and returns progress from 0 to 1. The poster adds `stage-ramp` so the reader can supply two named times in chronological order. It subtracts the start from the end and puts the duration and start in the order `m-ramp` expects.
 
-The three names refer to poses in the [growth schedule](../../../wflevels/japanese_maple/tree.py). `T_SHOOTS` is 10 seconds, `T_BRANCHES` is 30 seconds and `T_CROWN` is 60 seconds. The first interval lasts 20 seconds and the second lasts 30 seconds.
+The three sliders show the [growth schedule](../../../wflevels/japanese_maple/tree.py) as editable parameters. The `@` word fetches a time in seconds from a named cell. The defaults for `T_SHOOTS`, `T_BRANCHES` and `T_CROWN` are 10, 30 and 60 seconds. Each time must follow the previous one and precede the fixed pose at 90 seconds. These values retime existing poses. An in-level implementation would also have to keep the camera tour and all other pose weights in sync.
 
-At 45 seconds the first ramp has finished and the second is halfway through. Subtraction leaves 0.5 in `BRANCH_WEIGHT`. The crown pose receives the other half. The same calculation drives the trunk, branches and leaves.
+At 45 seconds with the defaults, the first ramp has finished and the second is halfway through. Subtraction leaves 0.5 in `BRANCH_WEIGHT`. The crown pose receives the other half. The same calculation drives the trunk, branches and leaves.
 
 ## Rebuild and check
 
@@ -23,7 +25,7 @@ python3 generate.py
 python3 check.py
 ```
 
-The generator runs [profiles.py](profiles.py) in Blender, merges the projected faces into vector silhouettes and checks the named intervals against the director in [the standalone level](../../../wflevels/japanese_maple-standalone.iff). The test defines the [mailbox names](mailboxes.py) in zForth and runs the text extracted from the final PDF with the [swarming poster’s zForth host](../swarming-poster/zfhost.py). The large tree is the original transparent illustration from `autumn-maple.png`.
+The generator runs [profiles.py](profiles.py) in Blender, merges the projected faces into vector silhouettes and checks the named intervals against the director in [the standalone level](../../../wflevels/japanese_maple-standalone.iff). The test defines the [mailbox names](mailboxes.py) and allocates three adjustable timing cells. It runs the Forth extracted from the PDF at every whole second on three schedules using the [swarming poster’s zForth host](../swarming-poster/zfhost.py). The large tree is the original transparent illustration from `autumn-maple.png`.
 
 ## Other ways to generate the crown
 

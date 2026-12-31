@@ -41,15 +41,15 @@ weights = word('m-weights').split()
 end = weights.index(str(BRANCH_WEIGHT))
 start = max(i for i in range(end) if weights[i]=='write-mailbox')+1
 # Stage times are endpoints. The director stores each gap followed by its start.
-stages = ['T_SHOOTS','T_BRANCHES','T_CROWN']
+parameters = ['T_SHOOTS','T_BRANCHES','T_CROWN']
 times = [pose['age'] for pose in wood['profiles'][:3]]
-stage_lines = [f': {name:<10} {age} ;' for name,age in zip(stages,times,strict=True)]
+next_age = wood['ages'][4]
 expected = [token for a,b in zip(times,times[1:]) for token in (str(b-a),str(a),'m-ramp')]
 assert weights[start:end] == expected+['-']
 # With (start end) on the stack, over - swap leaves (duration start).
 ramp_lines.append(': stage-ramp over - swap m-ramp ;')
-weight_lines = [f'{stages[0]} {stages[1]} stage-ramp',
-                f'{stages[1]} {stages[2]} stage-ramp -',
+weight_lines = [f'{parameters[0]} @ {parameters[1]} @ stage-ramp',
+                f'{parameters[1]} @ {parameters[2]} @ stage-ramp -',
                 ' '.join(named(weights[end:end+2]))]
 assert weight_lines[-1]=='BRANCH_WEIGHT write-mailbox'
 
@@ -266,8 +266,7 @@ pdf.restoreState()
 # Orthographic front views of the lower two metres at one common scale.
 box(0,668,W,139,sand)
 label(22,691,'TRUNK GROWTH',17,'Black')
-label(431,690,'Lower 2 m   •   Seed 42',13,'Bold',red,'right')
-line((449,683),(449,794),'#C5C4A8',.8)
+label(349,690,'Lower 2 m   •   Seed 42',13,'Bold',red,'right')
 label(22,709,'Base width',12.5,'Bold')
 label(22,723,'at each age',12.5)
 
@@ -284,38 +283,50 @@ def profile(x,ground,item):
             continue
         for ring in [part.exterior,*part.interiors]:
             for i,(u,v) in enumerate(ring.coords):
-                (path.lineTo if i else path.moveTo)(x+30*u,H-ground+30*v)
+                (path.lineTo if i else path.moveTo)(x+27*u,H-ground+27*v)
             path.close()
     pdf.setFillColor(HexColor(ink))
     pdf.drawPath(path,fill=1,stroke=0)
-    line((x-42,ground),(x+42,ground),ink,.65)
+    line((x-38,ground),(x+38,ground),ink,.65)
     label(x,ground+17,f"{item['age']} s",13,'Black',red,'center')
     label(x,ground+32,f"{100*item['width']:.1f} cm",12.5,'Bold',ink,'center')
 
 
 for i,item in enumerate(wood['profiles']):
-    profile(65+108*i,766,item)
+    profile(59+84*i,766,item)
 
-label(469,691,'TREE SETTINGS',17,'Black')
-label(469,714,'Live in the level',13,'Black',red)
-label(469,731,'Adjust age, speed, seed and sway.',13.5)
-label(469,753,'Proposed tree forms',13,'Black',red)
-label(469,770,'Upright   /   Gnarled   /   Spreading',13.5,'Bold')
-label(469,787,'Vary bend, fork height and root flare.',13)
+# Cast1 at full growth. Frame the original capture just above the FPS overlay.
+pdf.saveState()
+frame = pdf.beginPath()
+frame.rect(366,H-807,248,139)
+pdf.clipPath(frame,stroke=0)
+pdf.drawImage(str(HERE/'cast1.png'),355,H-820,270,270*9/16)
+pdf.restoreState()
+label(374,686,'CAST1',11,'Black',cream)
 
-# Keep notes outside the code column, as on the lamp poster.
-box(724,668,W-724,139,'#102F2A')
-label(743,691,'POSE BLENDING IN zFORTH',17,'Black',cream)
-label(W-22,690,'Stage times in seconds',12.5,'Bold',lime,'right')
-for i,s in enumerate(stage_lines):
-    label(1004,711+14*i,s,12,'Mono',lime)
+# A print mockup of the timing controls. All tracks share a scale and the
+# three stages must arrive before the next fixed pose at 90 s.
+label(630,691,'STAGE TIMING',17,'Black')
+label(862,690,'PROPOSED',11.5,'Black',red,'right')
+for i,(name,t) in enumerate(zip(parameters,times,strict=True)):
+    y = 714+22*i
+    label(630,y,name,12,'Mono')
+    x = 719 + 103*t/next_age
+    line((719,y-4),(822,y-4),'#C5C4A8',2)
+    line((719,y-4),(x,y-4),ink,2)
+    dot(x,y-4,4.6,red)
+    label(862,y,f'{t} s',13,'Black',ink,'right')
+label(630,779,'At 45 s, the branch and crown poses',12.5)
+label(630,795,'each carry half the weight.',12.5)
+
+# The mockup uses @ to read adjustable times from named zForth cells.
+box(877,668,W-877,139,'#102F2A')
+label(892,691,'zFORTH',17,'Black',cream)
+label(W-22,690,'@ reads a stage time',12.5,'Bold',lime,'right')
 for i,s in enumerate(ramp_lines):
-    label(743,711+13*i,s,11.75,'Mono',cream)
+    label(892,711+13*i,s,11.75,'Mono',cream)
 for i,s in enumerate(weight_lines):
-    label(743,768+13*i,s,11.75,'Mono',cream)
-line((990,702),(990,795),'#5B8070',.7)
-for i,s in enumerate(['Pass start and end times.','At 45 s, the branch and','crown poses each carry','half the weight.']):
-    label(1004,752+i*14,s,12.5,'Regular',lime)
+    label(892,768+13*i,s,11.75,'Mono',lime)
 
 sources = [
     ('[1] HortFlora • Acer palmatum','https://hortflora.rbg.vic.gov.au/taxon/ad9c508e-5340-11e7-b82b-005056b0018f'),

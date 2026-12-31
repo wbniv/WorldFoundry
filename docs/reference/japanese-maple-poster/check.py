@@ -16,21 +16,32 @@ import zfhost
 
 def check_forth(text, directory):
     assert not re.search(r'\b\d+\s+(?:read|write)-mailbox|\bCell \d+',text)
-    code = re.search(r': T_SHOOTS\s+.*?BRANCH_WEIGHT write-mailbox',text,re.S).group()
+    code = re.search(r': m-ramp\s+.*?BRANCH_WEIGHT write-mailbox',text,re.S).group()
     assert 'TREE_AGE read-mailbox' in code
     definitions,fragment = code.rsplit(';',1)
-    assert 'T_SHOOTS T_BRANCHES stage-ramp' in fragment
-    assert 'T_BRANCHES T_CROWN stage-ramp -' in fragment
+    assert 'T_SHOOTS @ T_BRANCHES @ stage-ramp' in fragment
+    assert 'T_BRANCHES @ T_CROWN @ stage-ramp -' in fragment
+    controls = dict(re.findall(r'(T_SHOOTS|T_BRANCHES|T_CROWN)\s+(\d+) s',text))
+    assert list(controls)==['T_SHOOTS','T_BRANCHES','T_CROWN']
     zfhost.BIN = directory/'zf_host'
     host = zfhost.Host()
     try:
         for cell,name in NAMES.items():
             assert host.eval(f': {name} {cell} ;')=='ok'
         assert host.eval(' '.join(definitions.split())+' ;')=='ok'
-        for age,expected in [(0,0),(10,0),(20,.5),(30,1),(45,.5),(60,0),(120,0)]:
-            host.write(TREE_AGE,age)
-            assert host.eval(' '.join(fragment.split()))=='ok'
-            assert host.read(BRANCH_WEIGHT)==expected, age
+        # Reserve a full cell for each setting, then change the inputs
+        # without recompiling the extracted Forth.
+        for name in controls:
+            assert host.eval(f'here 0 ,j constant {name}')=='ok'
+        for times in [tuple(map(int,controls.values())),(5,20,80),(12,35,36)]:
+            for name,t in zip(controls,times,strict=True):
+                assert host.eval(f'{t} {name} !')=='ok'
+            start,peak,end = times
+            for age in range(121):
+                host.write(TREE_AGE,age)
+                assert host.eval(' '.join(fragment.split()))=='ok'
+                expected = max(0,min((age-start)/(peak-start),(end-age)/(end-peak)))
+                assert abs(host.read(BRANCH_WEIGHT)-expected)<1e-5, (times,age)
     finally:
         host.close()
 
@@ -60,4 +71,4 @@ if __name__=='__main__':
     with TemporaryDirectory() as tmp:
         check_forth(text,Path(tmp))
         check_print(pdf,text,Path(tmp))
-    print('One A3 page, 12 sRGB swatches, leaf dimensions and seven zForth ages verified.')
+    print('One A3 page, 12 sRGB swatches, leaf dimensions and three zForth timing schedules verified.')
