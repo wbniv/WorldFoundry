@@ -21,6 +21,7 @@
 	int32 Ripples;               /* Minumum: 0 Maximum: 1 Default: 1 */
 	int32 Koisize;               /* Minumum: 0 Maximum: 2 Default: 1 */
 	int32 Japanesemaple;        /* Default: 1 */
+	int32 Lanternlight;        /* Default: 1 */
     int32 Growthspeed;               /* Minumum: 0 Maximum: 6 Default: 3 */
     int32 Initialage;               /* Minumum: 0 Maximum: 120 Default: 120 */
     int32 Seed;               /* Minumum: 0 Maximum: 65535 Default: 42 */

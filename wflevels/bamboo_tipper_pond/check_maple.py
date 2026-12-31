@@ -99,9 +99,29 @@ def exercise(client,idx,path):
     change('Wood',0)
     wait(lambda:layers()==(0,1,1),'wood hidden')
     change('Wood',1)
+    lamp = idx['LanternLamp']
+    for mb in (3048,3055,3057):
+        client.watch(lamp,mb)
+    def light(power):
+        target = (1,3.2,power) if power else (0,0,0)
+        wait(lambda:all(abs(client.mailbox_values.get((lamp,m),-1)-expected)<.002
+                        for m,expected in zip((3048,3055,3057),target)), 'lamp '+str(target))
+
+    change('Time of day',2)
+    light(0)
+    change('Time of day',3)
+    light(.45)
+    snapshot('dusk')
     change('Time of day',4)
     wait(lambda:abs(read(119)-.48)<.001,'moonlit maple')
+    light(1)
     snapshot('night')
+    change('Lantern light',0)
+    light(0)
+    assert abs(read(119)-.48)<.001
+    snapshot('night-off')
+    change('Lantern light',1)
+    light(1)
     angle = read(127)
     change('Seed',43)
     wait(lambda:read(127)!=angle,'new orientation')

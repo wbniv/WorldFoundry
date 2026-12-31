@@ -35,7 +35,9 @@ COLORS = {
     'white': (.90,.93,.88), 'express': (.72,.80,.78), 'express_trim': (.13,.42,.62),
 }
 COLORS.update({'water':(.65,.85,.75), 'bamboo':(.90,.86,.44), 'fishwhite':(1.,.98,.90), 'fishred':(1.,.23,.12), 'koi_skin':(1.,1.,1.), 'moss':(.43,.66,.29), 'stone':(.72,.72,.62), 'dialstone':(.82,.80,.70), 'lantern':(1.,.84,.43), 'dark':(.32,.23,.12), 'stream':(.85,1.,1.), 'ripple':(.40,.61,.54), 'tree_light':(.18,.43,.14),'sky':(.55,.72,.63),'scene':(1.,1.,1.)})
-COLORS['night_glow']=(1.,.55,.08)
+COLORS['night_glow']=(1.,.91,.62)
+LAMP_COLOUR = (1., .30, .055)
+LAMP_Z, LAMP_POWER, LAMP_REACH = .35, 6., 3.2
 materials = {}
 for key, rgb in COLORS.items():
     mat = bpy.data.materials.new(key)
@@ -43,6 +45,10 @@ for key, rgb in COLORS.items():
     mat.diffuse_color = (*rgb, 1)
     mat.node_tree.nodes.get('Principled BSDF').inputs['Base Color'].default_value = (*rgb, 1)
     mat['wf_prelit'] = key in ('lantern', 'night_glow')       # the lantern shines; the lights do the rest
+    if key in ('lantern', 'night_glow'):
+        paper = mat.node_tree.nodes.get('Principled BSDF')
+        paper.inputs['Emission Color'].default_value = (*rgb, 1)
+        paper.inputs['Emission Strength'].default_value = 1
     mat['wf_double_sided'] = True
     materials[key] = mat
 
@@ -121,10 +127,13 @@ def ellipse(mesh,centre,scale,colour):
         mesh.vertices[i]=(cx+(x-cx)*scale[0]*irregular,cy+(y-cy)*scale[1]*irregular,cz+(z-cz)*scale[2]*irregular)
 
 
-def ring(mesh,inside,outside,z,colour):
+def ring(mesh,inside,outside,z,colour,crest=0.):
     for i in range(96):
         a,b=math.tau*i/96,math.tau*(i+1)/96
-        mesh.face([(r*math.sin(t),r*math.cos(t),z) for r,t in ((inside,a),(outside,a),(outside,b),(inside,b))],colour)
+        # A small raised outer edge faces the lantern. Wind the face upward
+        # so light from above the pond reaches the crest.
+        mesh.face([(r*math.sin(t),r*math.cos(t),h) for r,t,h in
+                   ((inside,a,z),(inside,b,z),(outside,b,z+crest),(outside,a,z+crest))],colour)
 
 
 def hollow_tube(mesh,length,radius,colour):
@@ -229,10 +238,16 @@ lantern.box((-.24,-.24,.13),(.24,.24,.56),'lantern')
 for x in (-.25,.21):
     for y in (-.25,.21): lantern.box((x,y,.12),(x+.04,y+.04,.63),'dark')
 lantern.box((-.33,-.33,.57),(.33,.33,.64),'dark')
-actor('FloatingLantern','platform',lantern,pos=(0,3.55,0))
+for z in (.18,.49):
+    lantern.box((-.248,-.248,z),(.248,.248,z+.018),'dark')
+float_obj=actor('FloatingLantern','platform',lantern,pos=(0,3.55,0))
 night_lantern=Mesh('night_lantern')
-night_lantern.sphere((0,0,.36),.31,'night_glow',segments=16,rings=8)
+# The lit paper sits just inside the posts, clear of the roof and raft.
+night_lantern.box((-.244,-.244,.145),(.244,.244,.555),'night_glow')
 actor('NightLantern','platform',night_lantern,pos=(0,3.55,0),fields={'Visibility Mailbox':780})
+actor('LanternLamp','light',pos=(0,3.55,LAMP_Z),fields={
+    'lightType':'Lamp', 'Light parent':'FloatingLantern', 'lightZ':LAMP_Z,
+    'Lamp power':LAMP_POWER, 'Lamp limit':6.5, 'Lamp shadows':'False'})
 
 koi=Mesh('koi');ellipse(koi,(0,0,.13),(.30,.72,.20),'koi_skin')
 koi.face([(-.08,-.52,.13),(-.44,-1,.08),(0,-.82,.13),(.44,-1,.08),(.08,-.52,.13)],'fishwhite')
@@ -245,7 +260,8 @@ texture_uv(actor('Koi','platform',koi,pos=(0,2.85,0)))
 
 for name in ('KoiRipples','LanternRipples'):
     ripple=Mesh(name)
-    for r in (.50,.75,1.0): ring(ripple,r,r+.015,.025,'ripple')
+    for r in (.50,.75,1.0):
+        ring(ripple,r,r+.015,.025,'ripple',.006 if name=='LanternRipples' else 0.)
     actor(name,'platform',ripple,fields={'Visibility Mailbox':870})
 
 support=Mesh('tipper-support')
@@ -288,12 +304,27 @@ def spline_word(component):
     branches=' '.join(f'dup {i+1} < if {polynomial(i)} else' for i in range(5))
     return f': bp-c{component} INDEXOF_WALL_SECOND read-mailbox 10 / {branches} {polynomial(5)} '+'then '*5+';'
 lines.extend(spline_word(i) for i in range(6))
-lines += tod.choice_word('bp',settings,fields[tod.FIELD]['index'])+tod.dark_word('bp')
-lines += tod.light_words('bp',dict(zip((idx['Ambient'],idx['Sun']),tod.bright_night())))
-lines.append(': bp-maple-light bp-tod dup 4 = if drop .48 else 3 = if .72 else 1 then then ;')
+lines += tod.choice_word('bp',settings,fields[tod.FIELD]['index'])
+# Local keeps the original daylight and uses the Night look from 18:00 until 06:00.
+lines.append(': bp-look-tod bp-tod dup 0 = if INDEXOF_WALL_HOUR read-mailbox dup 6 < swap 18 >= | if drop 4 then then ;')
+lines += tod.light_words('bp-look',{idx['Ambient']:tod.AMBIENT,idx['Sun']:tod.SUN})
+lamp = idx['LanternLamp']
+lines += [
+    f": bp-lit bp-look-tod 3 >= {settings} {fields['Lantern light']['index']} property@ drop * if 1 else 0 then ;",
+    # A Lamp at zero range is a directional light. Clear its colour as well
+    # so daylight uses the ordinary shader without adding another sun.
+    ': bp-lantern bp-lit dup 780 write-mailbox if',
+    f'  {" ".join(map(tod.n, LAMP_COLOUR))} {lamp} bp-look-light',
+    f'  {LAMP_REACH} bp-look-tod 3 = if .45 else 1 then',
+    f' else 0 0 0 {lamp} bp-look-light 0 0 then',
+    f' INDEXOF_POINT_POWER_SCALE {lamp} write-actor-mailbox',
+    f' INDEXOF_POINT_RANGE {lamp} write-actor-mailbox ;',
+    ': bp-lights bp-look-lights bp-lantern ;',
+]
+lines.append(': bp-maple-light bp-look-tod dup 4 = if drop .48 else 3 = if .72 else 1 then then ;')
 lines += maple_director.growth_words(idx,settings,{key:f['index'] for key,f in fields.items()},
                                      layers,light='bp-maple-light')
-lines.append(': bp-tick bp-lights bp-dark 780 write-mailbox m-clock m-tree')
+lines.append(': bp-tick bp-lights m-clock m-tree')
 for name,phase,radius in (('FloatingLantern','bp-hour',3.55),('NightLantern','bp-hour',3.55),('LanternRipples','bp-hour',3.55),('Koi','bp-minute',2.85),('KoiRipples','bp-minute',2.85)):
     lines += [f' {phase} sin-rev {radius} * INDEXOF_X_POS {idx[name]} write-actor-mailbox',
               f' {phase} cos-rev {radius} * INDEXOF_Y_POS {idx[name]} write-actor-mailbox']
@@ -320,6 +351,19 @@ for i in range(6):
 lines += [' then',';','bp-tick']
 director['wf_Script']='\n'.join(lines)
 (HERE/'actor-map.json').write_text(json.dumps({'indices':idx},indent=2)+'\n')
+# Native preview only. A Blender Point would export as the older Point type
+# if given a schema, so the Lamp actor above owns the runtime light.
+preview = bpy.data.lights.new('Lantern preview', 'POINT')
+preview.color = LAMP_COLOUR
+preview.energy = 4*math.pi*LAMP_POWER
+preview.use_custom_distance = True
+preview.cutoff_distance = LAMP_REACH
+preview.shadow_soft_size = .22
+preview.use_shadow = False
+bulb = bpy.data.objects.new(preview.name, preview)
+scene.collection.objects.link(bulb)
+bulb.parent = float_obj
+bulb.location = (0,0,LAMP_Z)
 bpy.ops.wm.save_as_mainfile(filepath=str(HERE/'bamboo_tipper_pond.blend'))
 maple_mesh.prepare_export()
 bpy.ops.wf.export_level(filepath=str(HERE/'bamboo_tipper_pond.lev'))

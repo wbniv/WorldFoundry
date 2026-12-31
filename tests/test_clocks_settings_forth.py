@@ -45,7 +45,13 @@ class Generator:
         return json.loads((ROOT / "wflevels" / self.level / "actor-map.json").read_text())["indices"]
 
     def definitions(self, _indices):
-        return ": fish-deform 171 sys ;\n" + director(self.level)
+        words = ": fish-deform 171 sys ;\n"
+        if self.level == "bamboo_tipper_pond":
+            # The maple reads its unsigned 16-bit seed as four little-endian
+            # bytes plus status. Pose application belongs to the desktop check.
+            words += (": property-int-bytes@ property@ >r dup 255 & swap 256 / floor 255 & 0 0 r> ;\n"
+                      ": random 42 ; : deform-block drop drop drop drop 0 ;\n")
+        return words + director(self.level)
 
 
 def host_source(tick):
@@ -136,6 +142,21 @@ def test_live_clock_settings_change_the_director_output(level, tmp_path):
             large = frame(clock, ids, owner, field_ids["Koi size"], 2)
             key = actors["Koi"], ids["X_SCALE"]
             assert small[key] == pytest.approx(0.75) and large[key] == pytest.approx(1.35)
+            lamp = actors["LanternLamp"]
+            clock.clear()
+            for hour, look, enabled, power in [
+                    (17, 0, 1, 0), (18, 0, 1, 1), (5, 0, 1, 1), (6, 0, 1, 0),
+                    (12, 3, 1, .45), (12, 4, 1, 1), (12, 4, 0, 0),
+                    (23, 1, 1, 0), (23, 2, 1, 0)]:
+                clock.setting(owner, field_ids["Time of day"], look)
+                clock.setting(owner, field_ids["Lantern light"], enabled)
+                status, dsp, rsp, writes = clock.frame(hour*3600+15)
+                assert (status, dsp, rsp) == (0, 0, 0)
+                assert writes[lamp, ids["POINT_POWER_SCALE"]] == pytest.approx(power)
+                assert writes[lamp, ids["POINT_RANGE"]] == pytest.approx(3.2 if power else 0)
+                assert writes[lamp, 3048] == writes[-1, 780] == int(power > 0)
+                assert writes[-1, 119] == pytest.approx(.48 if look == 4 or
+                    (look == 0 and hour in (18, 5)) else .72 if look == 3 else 1)
         elif level == "lighthouse":
             water_on = frame(clock, ids, owner, field_ids["Water motion"], 1)
             water_off = frame(clock, ids, owner, field_ids["Water motion"], 0)
