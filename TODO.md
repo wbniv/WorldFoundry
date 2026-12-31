@@ -2,6 +2,7 @@
 
 ## Open
 
+- [ ] **Investigate the Property catalog implementation.** Verify whether objects can share a field definition while retaining independent values, as described on the [World Foundry 2.0 release card](docs/release-2/features.js).
 
 - [ ] **Upgrade articulated performers with [POSE](docs/howto/pose-rigging.md).** See the [illustrated candidate catalog](docs/investigations/2026-12-21-pose-candidates.html). Verify bind axes, isolated joint pulses and contacts before converting each group.
   - [ ] **First · Shackleton Shift** — Two EVA walkers. Replace six independently placed parts with two posed suits. Test the knee plane, planted boots and turns first.
