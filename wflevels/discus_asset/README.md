@@ -46,6 +46,11 @@ the review level, the compiler generates the inner IFF description and INI,
 and textile builds the pages and mapping files. The desktop checker writes
 `engine.log`. These local outputs can be replaced by the next run.
 
+On 2026‑12‑31 every texture was rebuilt from the tracked photographs and
+palettes, and matched byte for byte. The review level matched too, built
+from `d5d87530c` with `DISCUS_PALETTE=turquoise-pattern`. Today's tools
+give the same model with newer default settings in the level text.
+
 ## Earlier colour studies
 
 The twelve [archived palettes](archive/) correspond to earlier desktop
