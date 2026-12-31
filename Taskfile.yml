@@ -1875,6 +1875,14 @@ tasks:
     cmds:
       - python3 scripts/check-bundle-reproducibility.py {{.CLI_ARGS}}
 
+  build-crabtanks-apk:
+    desc: "Export WF Crab Tanks and build its standalone audio-reactive Android screensaver"
+    deps: [vendor-unpack-archives]
+    cmds:
+      - WF_CONTAINER_IMAGE=blender scripts/in-linux-container.sh bash wflevels/crab_tanks/build.sh
+      - scripts/android-gradle.sh :screensaver:assembleCrabtanksRelease ${WF_GRADLE_OFFLINE:-}
+      - WF_CONTAINER_IMAGE=android-build scripts/in-linux-container.sh python3 scripts/check-screensaver-apk-assets.py crabtanks android/screensaver/build/outputs/apk/crabtanks/release/screensaver-crabtanks-release.apk
+
   build-clocks-apk:
     desc: "WF Clocks release APK (org.worldfoundry.game.clocks, arm64-v8a + armeabi-v7a). Updates changed clocks and the bundle before packaging. Output: android/screensaver/build/outputs/apk/clocks/release/screensaver-clocks-release.apk."
     deps: [clocks-update, vendor-unpack-archives]

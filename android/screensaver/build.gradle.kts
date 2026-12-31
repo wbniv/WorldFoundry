@@ -132,6 +132,12 @@ android {
             versionCode = 4
             versionName = "0.4"
         }
+        create("crabtanks") {
+            dimension = "dream"
+            applicationId = "org.worldfoundry.game.crabtanks"
+            versionCode = 1
+            versionName = "0.1"
+        }
         create("cathedral") {
             dimension = "dream"
             applicationId = "org.worldfoundry.game.signalcathedral"
@@ -232,6 +238,10 @@ android {
     sourceSets.getByName("aquarium").assets.srcDir(aquariumLoadingAssets)
     sourceSets.getByName("clocks").assets.setSrcDirs(listOf(clocksBundleAssets, clocksCatalogAssets, clocksLoadingAssets))
     // Same activity, JNI receiver and eight-band contract, separate package and level.
+    sourceSets.getByName("crabtanks") {
+        java.srcDir("src/choir/java")
+        assets.srcDir(layout.buildDirectory.dir("crabtanks-assets"))
+    }
     sourceSets.getByName("cathedral") {
         java.srcDir("src/choir/java")
         assets.srcDir(layout.buildDirectory.dir("cathedral-assets"))
