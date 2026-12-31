@@ -30,6 +30,14 @@ The fixed planting seed is 42. [Planting](planting.py) uses the shared scatter h
 
 Blender saves the daylight preview with optional actors hidden. Enabling them and updating the view layer before export refreshes their world matrices. Keeping them disabled during export can leave their translations at the origin. The export test checks the glass against the pedestal and verifies all 48 roots.
 
+## Embankment
+
+The original bank followed the square moss tiles. The revised bank samples 80 evenly spaced angles, with separate curves for the foot and crest. The crest varies from 11.5 to 14.4 m from the pond centre. All 48 bamboo positions stay on flat ground. The earlier FPS traces above cover the original bank.
+
+![Original bank on the left and revised bank on the right, from overhead and beside the tipper](../../docs/diagnostics/2026-12-31-pond-sky/bank.jpg)
+
+Left to right, the original and revised levels at 10:08:11. The top row uses a diagnostic camera 29 m above the pond. The bottom row uses the Slow camera’s 30-second pose.
+
 ## Floating lantern
 
 Choose **Time → Time of day → Night** and toggle **Pond → Lantern light**. The lantern keeps its place on the clock. Its paper remains readable with the switch off. With the switch on, the [Lamp](../../docs/howto/lighting.md#lamps-in-a-place) travels with the hour marker and lights the ripple crests, nearby stones and water.
