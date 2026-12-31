@@ -188,6 +188,23 @@
     "source_hash": "1ec63e3139c94ca0b2542b1686cb391a44f51dbb4a2b9fc64a9cf927dfe70aab",
     "width": 897
   },
+  "audio-reactive": {
+    "input_hashes": {
+      "wflevels/crab_tanks/director.fth": "c09c281042695f0a3af4b71fe3319cc79559b8c5b2a04a1144523603e511db29",
+      "wflevels/crab_tanks/tanks.py": "e09be79cc16a93584dc2de9aa161b7c3e9c9f256706f0a9d420b26728e2b3f35",
+      "wflevels/crabs/model.py": "a7799cfeedb5a8238c2960cf5effb0238e3f9fb40967908c279464d3dc303ed6"
+    },
+    "inputs": [
+      "wflevels/crab_tanks/director.fth",
+      "wflevels/crab_tanks/tanks.py",
+      "wflevels/crabs/model.py"
+    ],
+    "output_hash": "dde0eee5d54b5585c942a67aaa4913a49e244dd567b11a73955ea73cd86ad710",
+    "quality": 86,
+    "source": "docs/diagnostics/2026-12-31-crab-tanks/playback-music.png",
+    "source_hash": "cb2e20b9fcd77781244bda5b35e7b78d805dc8753a6732d70a9afcaa86deba6b",
+    "width": 860
+  },
   "automatic-tv-resolution": {
     "input_hashes": {
       "docs/plans/2026-12-31-world-foundry-2-card-artwork/options.mjs": "46e83d35eba81ac416f1f375dcd003c0b46fa2bbe41b2144b0225fad797060a5"
@@ -1363,10 +1380,36 @@
     "width": 1120
   },
   "signal_cathedral": {
-    "output_hash": "6a084125e396738e82df585b90560894e333f5f08f00f56cdc00ba69167ab711",
+    "crop": "634x354+644+370",
+    "input_hashes": {
+      "wflevels/signal_cathedral/director.fth": "e8f521b0e9d685eb2984ad7f4735dc0a907e5642dd54f30c0403ee612153a342",
+      "wflevels/signal_cathedral/level.py": "5354c68454268b1c2090534d232c8116d5ff57585922be2dfccbc7702dd3428b"
+    },
+    "inputs": [
+      "wflevels/signal_cathedral/level.py",
+      "wflevels/signal_cathedral/director.fth"
+    ],
+    "output_hash": "245e9317bac8b66272632d77c7c24f861c6cca7f6f70484af1d62e7252414222",
     "quality": 86,
-    "source": "docs/howto/audio-reactive-screensavers/all.png",
-    "source_hash": "8b61127c3bbb9ae17c2f7e2fae9d6e7deae10f855702c1e46e1faa6453e79740",
+    "source": "docs/plans/2026-12-31-signal-cathedral-clearer-spectrum/tv.png",
+    "source_hash": "5af9de4a0db4269bab838dcdd610909eee880cd64a513558cac8a3261ae52ebe",
+    "width": 860
+  },
+  "skeletal-rigging": {
+    "input_hashes": {
+      "tests/fixtures/pose_ray/generate.py": "1fadbff6e54ee515f12f236225e99c405943e3a59831dc0882510a3d121a60af",
+      "wfsource/source/renderassets/pose_deform.cc": "a24fe77a2752afe809da972f3db258847ec04a58d17ff2e2bb9bd5557afee9de",
+      "wftools/wf_blender/pose_chunk.py": "f3e79525ba9a4ef4b1fa3de425d33bbe1016314006868fddf31ef176c0869684"
+    },
+    "inputs": [
+      "tests/fixtures/pose_ray/generate.py",
+      "wftools/wf_blender/pose_chunk.py",
+      "wfsource/source/renderassets/pose_deform.cc"
+    ],
+    "output_hash": "968a86f317f32a6498272cb068f5d13f38f424b8f86655a0037c9bcfbe51b7ee",
+    "quality": 86,
+    "source": "docs/plans/2026-12-21-unified-animation/ray.png",
+    "source_hash": "d4407c2ead011e33cd1e02d157cddd9fc91624e4ed9c729c93aaea14414a8000",
     "width": 860
   },
   "smb_w1_1": {

@@ -32,6 +32,13 @@ The [export test](../../tests/test_editable_objects_export.py#L148) compiled thr
 
 ## Inventory review
 
+**1 January 2027 · 90 visible features and 72 visible demos.** Reviewed changes from the December 31 settings audit (`a5dc48b94`) through `467a18309`. The review also caught two capabilities implemented before the audit.
+
+* **Skeletal rigging** arrived on December 21 in `ec7ce6d44`. [POSE](2026-12-21-unified-animation.md) combines Blender shape keys, weighted joints and procedural displacement on the CPU. [Earlier deformers](../investigations/2026-10-16-mesh-deformers-vs-joint-rigs.md) handled specialized motion. The card shows the desktop ray fixture. [Walden Ducks](../../wflevels/walden_ducks/README.md) and [Crabs](../../wflevels/crabs/) show rigs in playable scenes. Deformed surfaces still covers the distinct lighting update.
+* **Audio-reactive screensavers** share a [Homeboard receiver](../howto/audio-reactive-screensavers.md) documented on December 22 in `591304ba4`. The card uses [actual playback on cast1](../diagnostics/2026-12-31-crab-tanks/README.md). Crab Choir, Signal Cathedral and Crab Tanks remain separate demos.
+* **Demo changes** include [Crab Tanks](../../wflevels/crab_tanks/README.md), already listed by `b287c0d8c`. Its Android Dream and lighter distance geometry belong to that entry. [Signal Cathedral](2026-12-31-signal-cathedral-clearer-spectrum.md) now shows the stereo wall meters. The [RP01 cleanup](../investigations/2026-12-31-rp01-cleanup.md) preserves existing settings behavior.
+* **Coverage** includes all five menu manifests checked by the [gallery tests](../../tests/test_release_gallery.py). Of 72 primary [build entries](../../wflevels/build-levels.json), 70 have gallery records and two are Cuckoo Village asset and layout helpers. The 22 optional entries include three gallery records and 19 package variants, probes and benchmarks. Keep disabled records in the inventory. The ray stays a test fixture.
+
 The December 18 inventory lists the 32-bit ARM build and field presentations separately. The Chromecast and Live level settings cards already cover them. [Advent distance detail](2026-12-03-advent-building-detail.md) belongs to its level script. Keep [material animation mailboxes](2026-12-12-material-animation-mailboxes.md), [persistent settings](2026-11-27-persist-level-settings.md) and [glTF import and export](2026-07-05-gltf-import-export.md) off the page while they remain proposals.
 
 ## Language cards

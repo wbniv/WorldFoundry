@@ -132,6 +132,16 @@
     ],
     "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/resolution-10.svg"
   },
+  "audio-reactive": {
+    "quality": 86,
+    "source": "docs/diagnostics/2026-12-31-crab-tanks/playback-music.png",
+    "inputs": [
+      "wflevels/crab_tanks/director.fth",
+      "wflevels/crab_tanks/tanks.py",
+      "wflevels/crabs/model.py"
+    ],
+    "width": 860
+  },
   "backface-culling": {
     "quality": 92,
     "source": "docs/plans/2026-06-13-planetarium-dome-view-engine-wide-backface-culling/qbert-cull-on.png",
@@ -880,7 +890,22 @@
   },
   "signal_cathedral": {
     "quality": 86,
-    "source": "docs/howto/audio-reactive-screensavers/all.png",
+    "source": "docs/plans/2026-12-31-signal-cathedral-clearer-spectrum/tv.png",
+    "crop": "634x354+644+370",
+    "inputs": [
+      "wflevels/signal_cathedral/level.py",
+      "wflevels/signal_cathedral/director.fth"
+    ],
+    "width": 860
+  },
+  "skeletal-rigging": {
+    "quality": 86,
+    "source": "docs/plans/2026-12-21-unified-animation/ray.png",
+    "inputs": [
+      "tests/fixtures/pose_ray/generate.py",
+      "wftools/wf_blender/pose_chunk.py",
+      "wfsource/source/renderassets/pose_deform.cc"
+    ],
     "width": 860
   },
   "smb_w1_1": {

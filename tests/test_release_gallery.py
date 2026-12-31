@@ -70,6 +70,10 @@ def test_gallery_art_and_languages():
         for line in (ROOT / 'wflevels' / (menu + '.manifest')).read_text().splitlines():
             if line.startswith('level '):
                 assert line.split()[1].removesuffix('-standalone.iff') in images
+    registry = json.loads((ROOT / 'wflevels/build-levels.json').read_text())
+    helpers = {'cuckoo_village_assets', 'cuckoo_village_layout'}
+    assert set(registry['levels']) - helpers <= images
+    assert {'walden_ducks', 'crab_tanks', 'signal_cathedral', 'crab_choir'} <= images - disabled
     assert data['features'][0][1] == 'Real-time collaboration'
     platforms = {title for category, title, _, file, *_ in data['features']
                  if category == 'Platforms' and Path(file).stem not in disabled}
@@ -96,7 +100,7 @@ def test_gallery_art_and_languages():
             languages.add(title)
     assert languages == set(data['examples']) == {
         'Lua 5.4', 'Forth', 'Fennel', 'JavaScript', 'Wren', 'PILOT', 'WebAssembly'}
-    assert 'neural-forth' in titles
+    assert {'neural-forth', 'Skeletal rigging', 'Audio-reactive screensavers'} <= titles
     assert {'Particle effects', 'Per-object settings', 'Scene debugging'} <= titles
     assert titles.isdisjoint({'Property catalog', 'Mailbox writes'})
     assert {'Frame rate', '4K support', 'Incremental builds', 'Level picker', 'Runtime object picker'} <= titles
