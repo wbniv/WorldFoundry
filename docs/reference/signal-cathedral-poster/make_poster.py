@@ -95,11 +95,14 @@ def callouts(a):
     ins, hid, _ = a["at"]
     X, Y, R = a["X"], a["Y"], a["R"]
     lit = [i for i, v in enumerate(a["input"]) if v]
-    s = tag(56, 470, "SIX LANTERNS", SKY) + lines(56, 496, ["remember the last six", "beats. Bright was a", "drum, dim a rest."])
+    s = tag(56, 470, "SIX LANTERNS", SKY) + lines(56, 496, ["light with the music,", "from deep bass to", "bright treble."])
     s += leader([(56, 562), (56, 590), (ins[lit[0]][0] - 34, ins[lit[0]][1] - 14)], SKY)
     r = W - 56
-    s += tag(r, 470, "EIGHT GLASS CELLS", MINT, "end") + lines(r, 496, ["weigh that memory", "and agree on one", "guess: drum or rest?"], anchor="end")
+    s += tag(r, 470, "EIGHT GLASS CELLS", MINT, "end") + lines(r, 496, ["weigh the last six", "beats and agree on a", "guess: drum or rest?"], anchor="end")
     s += leader([(r, 562), (r, 610), (hid[5][0] + 24, hid[5][1] - 6)], MINT)
+    # what the walls do on the TV: wflevels/signal_cathedral/level.py glazing() and director.fth listen
+    s += tag(56, 988, "EIGHT ROWS OF GLASS", GOLD) + lines(56, 1014, ["one for each pitch range,", "bass at the bottom. Louder", "sound lights more panes."])
+    s += leader([(56, 968), (56, 944), (104, 890)], GOLD)
     return s
 
 
@@ -134,8 +137,8 @@ def lesson(a, y):
             else:
                 s += f'<circle cx="{cx}" cy="{cy}" r="{5.6 if hit else 1.8}" fill="{GOLD if hit else SLATE}"/>'
     s += text(x + bar, y + 88, "silence", 15, CORAL, 600, "end")
-    return s + lines(56, y + 120, ["How sure it was of the sixth beat, before hearing it. Bar 1 is a coin toss.",
-                                   f"By bar 5 it is certain, and wrong. The whole mind is {a['parameters']} numbers."], 17, 25, fill=SLATE)
+    return s + lines(56, y + 113, ["How sure it was of the sixth beat, before hearing it. Bar 1 is a coin toss.",
+                                   f"By bar 5 it is certain, and wrong. The whole mind is {a['parameters']} numbers."], 17, 23, fill=SLATE)
 
 
 def visit(y, x):
@@ -157,10 +160,11 @@ def page(a):
     # soft dark plates keep the side notes readable over the stained glass
     shade += ('<defs><radialGradient id="plate"><stop offset="0" stop-color="#050a1b" stop-opacity=".94"/><stop offset=".62" stop-color="#050a1b" stop-opacity=".86"/>'
               '<stop offset="1" stop-color="#050a1b" stop-opacity="0"/></radialGradient></defs>'
-              + "".join(f'<ellipse cx="{x}" cy="505" rx="215" ry="105" fill="url(#plate)"/>' for x in (118, W - 118)))
+              + "".join(f'<ellipse cx="{x}" cy="505" rx="215" ry="105" fill="url(#plate)"/>' for x in (118, W - 118))
+              + '<ellipse cx="140" cy="1022" rx="235" ry="92" fill="url(#plate)"/>')
     body = title() + callouts(a) + windows(a, 1126) + lesson(a, 1470) + visit(1470, 822)
-    foot = "No microphone. Eight sound levels from the player are all the hall ever hears."
-    body += text(56, 1642, foot, 15, SLATE)
+    body += lines(56, 1629, ["No microphone. Eight sound levels from the player are all the hall ever hears.",
+                             "The picture shows a drum lesson, where the six lanterns are the last six beats."], 15, 19, fill=SLATE)
     return f"""<!doctype html><html lang="en"><meta charset="utf-8"><title>Signal Cathedral · World Foundry</title>
 <style>@page{{size:297mm 420mm;margin:0}}body{{margin:0;background:#050817;print-color-adjust:exact}}svg{{display:block;width:296.9mm;height:419.9mm}}</style>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}"><image width="{W}" height="{H}" preserveAspectRatio="none" href="{a['hall']}"/>{shade}<g id="words">{body}</g></svg></html>"""
