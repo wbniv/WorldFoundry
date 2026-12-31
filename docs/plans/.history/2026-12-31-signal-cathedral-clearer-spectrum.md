@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/a97556f10) | Signal Cathedral: 26 to 59 FPS on Chromecast 4K |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/b50ce5647) | Signal Cathedral walls: installed and checked on cast2 |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/1c055f83f) | Signal Cathedral walls: Crab Choir still follows its eight levels |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/92b2886c9) | Signal Cathedral walls on cast1: before and after pictures and frame rates |
@@ -9,6 +10,11 @@
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/e7c8f2397) | Plan a clearer wall spectrum for Signal Cathedral, with a before-and-after mockup |
 
 <!--history-meta v1
+a97556f10	author	Will Norris
+a97556f10	added	54
+a97556f10	deleted	3
+a97556f10	files	1
+a97556f10	body	Draw at most 1080 rows, leave out faces the camera can never see, and draw\nnear surfaces first. The check now fails if the 1080-row limit goes missing.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPvBDrRFhhj8ZVgcfm
 b50ce5647	author	Will Norris
 b50ce5647	added	1
 b50ce5647	deleted	1

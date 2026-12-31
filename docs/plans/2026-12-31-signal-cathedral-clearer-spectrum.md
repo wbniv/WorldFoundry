@@ -214,7 +214,7 @@ At six points on the camera's path, the picture before and after removing faces 
 
 5. Play three different songs through Homeboard on a Chromecast and record each bar's range. Set the height scale so that loud passages reach near the top and bars rarely stay full. Start from −65 dB empty and −5 dB full.
 
-   **Not run yet.** The runs in step 6 used a generated test tune, not songs. With it the bars peaked at roughly half to three quarters of the wall.
+   **Not run as written.** No bar ranges were recorded for three songs. Will watched the walls on the TV on 2026‑12‑31 and said they "seem fine", so the starting scale of −65 to −5 dB stays. The runs in step 6 used a generated test tune, not songs. With it the bars peaked at roughly half to three quarters of the wall.
 
 6. Measure frame rate on cast1 in the same musical passage, three launches of the current build and three of the new one. The new median is not lower.
 
@@ -249,19 +249,23 @@ At six points on the camera's path, the picture before and after removing faces 
 
 8. Will watches a song on the TV and can see the walls follow it.
 
+   Will, 2026‑12‑31, asked about bar height and sharpness after watching: "seems fine".
+
+   **PASS.**
+
 ### Checklist
 
-- [ ] **Steps recorded.** Every numbered step above has its raw output and a PASS/FAIL.
+- [x] **Steps recorded.** Every numbered step above has its raw output and a PASS/FAIL. Step 5 was replaced by Will’s viewing.
 - [x] **Tests.** Homeboard's unit tests and `check.py`, each run in its container. All pass.
 - [x] **Regression guard.** The checks in steps 1 to 3 stay with each project's tests. Done.
 - [x] **Baseline failures.** Named, if any. None in these tests.
 - [x] **Generated files fresh.** The level is rebuilt from a clean tree. The level in app `027995d5` matches the build byte for byte.
 - [x] **Real target.** Installed on Cast1 (`J‑64f29f79ce88`; the file was verified, though the job ended `install-foreground-changed`) and Cast2 (`J‑fe414e285011`), app `027995d5`. With the test tune through Homeboard, Cast2 reads 38.3–64.5 FPS.
 - [x] **Before and after evidence.** Engine pictures and TV captures. Both above.
-- [ ] **Shared state restored.** Both Chromecasts keep their screensaver choice.
+- [ ] **Shared state restored.** Both Chromecasts keep their screensaver choice. No job changed it; the setting was not read back.
 - [x] **Docs.** The level README, the audio-reactive HOWTO, and the poster, whose “Eight rows of glass” note will be wrong. All three updated; the poster picture shows the new walls.
-- [ ] **TODO.** Item moved to Done.
-- [ ] **Commits.** Only this work's files.
-- [ ] **Cleanup.** Test builds and scratch removed.
+- [x] **TODO.** Item moved to Done.
+- [x] **Commits.** Only this work's files.
+- [x] **Cleanup.** Test builds and scratch removed.
 
-**Not verified:** real songs (step 5) and Will's viewing (step 8).
+**Not verified:** recorded bar ranges for three songs (step 5), and the frame rate with music on Cast1 after the speed change.
