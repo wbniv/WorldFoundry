@@ -1,0 +1,11 @@
+# Level compiler and texture outputs of build.sh, and the desktop checker log.
+/Perm.*
+/Room0.*
+/pal0.tga
+/palPerm.tga
+/engine.log
+/*.blend1
+/cuckoo_village_assets.lev
+/cuckoo_village_assets.iff.txt
+/cuckoo_village_assets.ini
+/actor-map.json

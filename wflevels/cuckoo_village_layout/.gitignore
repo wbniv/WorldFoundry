@@ -1,0 +1,14 @@
+# Level compiler and texture outputs of build.sh, and the desktop checker log.
+/Perm.*
+/Room0.*
+/pal0.tga
+/palPerm.tga
+/engine.log
+/*.blend1
+/cuckoo_village_layout.lev
+/cuckoo_village_layout.iff.txt
+/cuckoo_village_layout.ini
+
+# Written by generate.py: the assembled scene and its copy of the asset atlas.
+/village_layout.blend
+/village_atlas.tga
