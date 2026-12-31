@@ -33,6 +33,21 @@ PORTRAIT = [
     ("p(12,25),p(0,25)", "p(12,60),p(0,60)"),  # close the vault above each arch: a tall page sees over the old wall
     ("halo(800,2,650,", "halo(W/2,2,650,"),
     ("halo(800,894,530,", "halo(W/2,H-6,530,"),
+    # The walls as the TV draws them: one pitch range a bay, bass by the rose window, a bar and its peak line.
+    # wflevels/signal_cathedral/level.py holds the colours. The heights are one invented moment of music.
+    ("polygon(win(2,3,17.8),grad(...A(0,3),...A(0,18),'#121b3b','#4584b4','#4c559d','#b17ac1'))", """
+    polygon(win(2,3,17.8),'#0d1630')
+    const bay=(60-Y)/6,tint=['#4f8dff','#3fb9ff','#45dff0','#62efc4','#a5b8ff','#c393ff','#f08fd0','#ff8f8f','#ffb35c','#ffe9a8'][min(9,bay)]
+    const fill=[[.92,.8,.58,.66,.47,.6,.72,.5,.64,.46],[.9,.84,.5,.56,.63,.74,.55,.68,.42,.6]][s<0?0:1][min(9,bay)],top=3+12.6*fill,peak=min(16.4,top+1.1)
+    g.save();g.beginPath();for(const q of win(2,3,17.8))g.lineTo(...q);g.clip()
+    polygon([A(-2,3),A(-2,top),A(2,top),A(2,3)],grad(...A(0,3),...A(0,top),tint+'99',tint))
+    halo(...A(0,top),sf*2.4,tint,.35)
+    g.restore()"""),
+    ("polygon([A(oy,z-.72),A(oy+.32,z),A(oy,z+.72),A(oy-.32,z)],c+'c0')",
+     "polygon([A(oy,z-.72),A(oy+.32,z),A(oy,z+.72),A(oy-.32,z)],'#0b1226',max(1,sf*.05))"),
+    ("halo(...A(0,10),sf*2.2,'#3c8bea',.22,3)",
+     "g.save();g.beginPath();for(const q of win(2,3,17.8))g.lineTo(...q);g.clip();"
+     "polygon([A(-2,peak),A(-2,peak+.22),A(2,peak+.22),A(2,peak)],'#fff6df');g.restore()"),
     ("g.createRadialGradient(800,444,327,800,444,925)", "g.createRadialGradient(W/2,760,430,W/2,760,1250)"),
 ]
 DRIVER = """([scale]) => {
@@ -100,8 +115,8 @@ def callouts(a):
     r = W - 56
     s += tag(r, 470, "EIGHT GLASS CELLS", MINT, "end") + lines(r, 496, ["weigh the last six", "beats and agree on a", "guess: drum or rest?"], anchor="end")
     s += leader([(r, 562), (r, 610), (hid[5][0] + 24, hid[5][1] - 6)], MINT)
-    # what the walls do on the TV: wflevels/signal_cathedral/level.py glazing() and director.fth listen
-    s += tag(56, 988, "EIGHT ROWS OF GLASS", GOLD) + lines(56, 1014, ["one for each pitch range,", "bass at the bottom. Louder", "sound lights more panes."])
+    # what the walls do on the TV: wflevels/signal_cathedral/level.py meters() and director.fth meter
+    s += tag(56, 988, "WALLS THAT RISE", GOLD) + lines(56, 1014, ["Each bay is one pitch range.", "Its glass fills as the sound", "grows and falls with it."])
     s += leader([(56, 968), (56, 944), (104, 890)], GOLD)
     return s
 
@@ -163,8 +178,8 @@ def page(a):
               + "".join(f'<ellipse cx="{x}" cy="505" rx="215" ry="105" fill="url(#plate)"/>' for x in (118, W - 118))
               + '<ellipse cx="140" cy="1022" rx="235" ry="92" fill="url(#plate)"/>')
     body = title() + callouts(a) + windows(a, 1126) + lesson(a, 1470) + visit(1470, 822)
-    body += lines(56, 1629, ["No microphone. Eight sound levels from the player are all the hall ever hears.",
-                             "The picture shows a drum lesson, where the six lanterns are the last six beats."], 15, 19, fill=SLATE)
+    body += lines(56, 1629, ["No microphone. Sound levels from the player are all the hall ever hears.",
+                             "The picture shows a drum lesson: the six lanterns are the last six beats. The walls are drawn as music fills them."], 15, 19, fill=SLATE)
     return f"""<!doctype html><html lang="en"><meta charset="utf-8"><title>Signal Cathedral · World Foundry</title>
 <style>@page{{size:297mm 420mm;margin:0}}body{{margin:0;background:#050817;print-color-adjust:exact}}svg{{display:block;width:296.9mm;height:419.9mm}}</style>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}"><image width="{W}" height="{H}" preserveAspectRatio="none" href="{a['hall']}"/>{shade}<g id="words">{body}</g></svg></html>"""
