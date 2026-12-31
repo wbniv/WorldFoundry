@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/4516369c5) | Compare ten filmstrip designs, restore the browser capture and hide Sound banks |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/cb2a2f5f9) | Name the menu typeface, hide short presses and compare TV resolution illustrations |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/203ad790f) | Lead with collaborative editing, cover all six platforms and consolidate level selection |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/5955ac822) | Use a 4K badge, label the TV Level picker and hide Packed audio |
@@ -237,6 +238,10 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+4516369c5	author	Will Norris
+4516369c5	added	1
+4516369c5	deleted	1
+4516369c5	files	1
 cb2a2f5f9	author	Will Norris
 cb2a2f5f9	added	1
 cb2a2f5f9	deleted	1

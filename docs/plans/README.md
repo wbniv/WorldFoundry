@@ -642,3 +642,4 @@ rows on commit.*
 | [Japanese maple performance and variation](2026-12-31-maple-performance-and-variation.md) | Test mature wood and canopy motion on cast1, then vary branching, growth timing and seasons in the pond and maple study. | — | Investigation |
 | [World Foundry 2.0 card artwork](2026-12-31-world-foundry-2-card-artwork.md) | Plan diagrams, fresh renders and captures for 89 features and review the 71 demo images. | 1e3e9f92e | Docs |
 | [Compile the level tools once and share them](2026-12-31-shared-level-tools.md) | Keep one compiled copy of each level tool version per machine, so a new checkout no longer compiles its own. | — | Tooling |
+| [Make Signal Cathedral's wall spectrum easy to see](2026-12-31-signal-cathedral-clearer-spectrum.md) | Darken unlit glass, brighten lit glass and add a third loudness step so the walls visibly follow the music. | — | Feature |
