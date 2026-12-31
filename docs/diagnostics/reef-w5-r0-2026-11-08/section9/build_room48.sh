@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Historical reproduction only. Requires the retired property cooker from the original revision.
 # R0 section 9: realistic P3 with the level's ROOM slot raised 32,000,000 -> 48,000,000 (confirmation probe).
 set -euo pipefail
 case "${1:-}" in -h|--help) echo "Usage: bash build-docker/r0/build_room36.sh  (re-execs in the Blender container)"; exit 0;; esac

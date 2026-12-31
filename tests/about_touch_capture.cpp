@@ -1,11 +1,11 @@
 // The touch settings form on its About sheet, drawn by the engine's own touch layout (runtime_property_touch.cc)
-// from a level's real settings catalog and About card, for docs/plans/2026-12-12-gompa-about-sheet.md.
+// from a level's real settings actor and About card, for docs/plans/2026-12-12-gompa-about-sheet.md.
 // The desktop engine never enables the touch form (only the Android hosts call touchConfigure), so this harness
 // builds the same draw list the phone draws and dumps it; tests/capture_gompa_about_touch.py turns it into a PNG.
-// Usage: about_touch_capture <catalog.rprp> <ui-font.wfga> <ABUT chunk> <width> <height> <density> <out.bin>
+// Usage: about_touch_capture <actor directory> <ui-font.wfga> <ABUT chunk> <width> <height> <density> <out.bin>
 // Output (little endian): u32 width, height, rect count, then x0 y0 x1 y1 (f32) rgba (u32) per rect; u32 quad count,
 // then x0 y0 x1 y1 u0 v0 u1 v1 (f32) rgba (u32) per glyph quad; u32 atlas width, height, then its coverage bytes.
-#include "fixture_registry.hpp"
+#include "oad_fixture.hpp"
 #include "../engine/about_card.h"
 #include <game/runtime_property_touch.h>
 #include <game/runtime_property_controls.h>
@@ -24,9 +24,9 @@ int main(int argc,char** argv){
  assert(argc==8);
  static std::vector<uint8_t> atlas=slurp(argv[2]);
  {const char* fontError=nullptr;assert(wfui::Load(atlas.data(),atlas.size(),fontError));}
- const auto catalog=slurp(argv[1]);
+ fixture::Actor monastery(argv[1]);
  wfprops::Registry registry;std::string error;
- if(!testfixture::load(registry,catalog.data(),catalog.size(),error)){std::fprintf(stderr,"catalog: %s\n",error.c_str());return 1;}
+ assert(registry.add(monastery.make(1,"MonasterySettings","Cloudgate Gompa"),error));
  const auto chunk=slurp(argv[3]);
  assert(chunk.size()>=8&&chunk[0]=='A'&&chunk[1]=='B'&&chunk[2]=='U'&&chunk[3]=='T');
  const uint32_t size=chunk[4]|chunk[5]<<8|chunk[6]<<16|uint32_t(chunk[7])<<24;
@@ -37,7 +37,6 @@ int main(int argc,char** argv){
  auto owners=registry.editableObjects();assert(owners.size()==1);
  auto* object=registry.object(owners.front());assert(object);
  auto& host=wfprops::host();host.bind(&registry);
- host.consumer(object->schema,wfprops::Consumer{{},{},[](const wfprops::Object&,const std::string&){}});
  propertyui::touchConfigure(true,density);
  auto entry=propertyui::touchEntryRect(w,h);const float ex=(entry.x0+entry.x1)/2,ey=(entry.y0+entry.y1)/2;
  assert(propertyui::touchEvent(propertyui::TouchPhase::Down,7,ex,ey,w,h));

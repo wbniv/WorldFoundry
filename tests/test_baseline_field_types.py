@@ -1,10 +1,6 @@
-"""The baseline's two settings owners: Field types (one field per touch-settings example)
-and Runtime settings (the runtime and load-time sheets), standing on one spot.
-
-docs/plans/2026-10-31-baseline-settings-cleanup.md. The checks run on the source
-(field_types.py), on the generated bindings, on the catalog cooked into the committed
-level, and through a synthetic fixture for the engine registry and host.
-"""
+"""Compare the full presentation matrix with the scalar examples on the real actor."""
+from oad_fixture import compile_actor, diagnostics_sources
+import test_editable_objects_export as export
 import importlib.util
 import json
 from pathlib import Path
@@ -28,22 +24,11 @@ def load(name, path):
     return module
 
 
-VERIFY = load('baseline_verify', BASE / 'verify.py')
-COOKER = load('baseline_cooker', ROOT / 'tests/fixtures/build_property_fixture.py')
 TOUCH = load('touch_examples_test', ROOT / 'tests/test_touch_settings_plan_examples.py')
 CASES = json.loads(field_types.EXAMPLES_PATH.read_text())
 IDS = json.loads((BASE / 'actor-map.json').read_text())['indices']
-RUNTIME_SHEETS = ['Runtime Options', 'Level Memory', 'Level Behavior']
-
-
-def fixture_payload():
-    types = COOKER.catalog(BASE / 'field-types.oad', json.loads((BASE / 'field-types-bindings.json').read_text()), IDS['FieldTypes'])
-    runtime = COOKER.catalog(BASE / 'runtime-settings.oad', json.loads((BASE / 'runtime-settings-bindings.json').read_text()), IDS['RuntimeSettings'])
-    return b'RP01' + struct.pack('<I', 2) + types[8:] + runtime[8:]
-
-
-def level_owners():
-    return VERIFY.catalog_rows(fixture_payload())
+FORM_ONLY = {'str-plain','str-uint32','str-multiline','str-filename','ref-readonly','action','spacer'}
+ACTOR = ROOT / 'wfsource/source/oas/fieldtypes.oad'
 
 
 def check_source(rows):
@@ -55,51 +40,38 @@ def check_source(rows):
     assert len(ids) == len(set(ids)) and all(1 <= i < 1000 for i in ids)  # clear of runtime/memory ids
 
 
-def check_bindings(bindings):
-    keys = list(bindings['fields']) + [a['action'] for a in bindings['actions']]
-    assert sorted(keys) == sorted(c['id'] for c in CASES)
-    assert bindings['owner'] == 'FieldTypes' and bindings['title'] == 'Field types'
-
-
-def check_catalog(owners):
-    """The cooked catalog: owners, sheets and rows."""
-    assert [(o['owner'], o['schema'], o['title']) for o in owners] == [
-        (IDS['FieldTypes'], 'FieldTypes', 'Field types'), (IDS['RuntimeSettings'], 'Settings', 'Runtime settings')]
-    types, runtime = owners
-    assert sorted(r['key'] for r in types['rows']) == sorted(c['id'] for c in CASES)
-    assert types['sheets'] == field_types.SECTIONS
-    assert not any(r['key'].startswith(('runtime_', 'memory_')) for r in types['rows'])
-    assert not set(types['sheets']) & set(RUNTIME_SHEETS)
-    assert runtime['sheets'] == RUNTIME_SHEETS and len(runtime['rows']) == 85
-
-
 def test_field_ids_are_the_28_examples():
     assert len(CASES) == 28  # the 27 touch examples and int-slider-stepped (slider steps)
     check_source(field_types.rows())
-    check_bindings(json.loads((BASE / 'field-types-bindings.json').read_text()))
-    check_catalog(level_owners())
 
 
-def test_generated_sources_match_field_types_py():
-    """field-types.oas/-bindings.json are generated output, not hand edits."""
+def test_clean_gallery_generation(tmp_path):
     import settings_fixture
-    assert (BASE / 'field-types.oas').read_text() == field_types.oas(settings_fixture.TYPES, settings_fixture.SHOW)
-    assert json.loads((BASE / 'field-types-bindings.json').read_text()) == field_types.bindings()
+    settings_fixture.create(output=tmp_path)
+    assert {p.name for p in tmp_path.iterdir()} == {
+        'settings-gallery.oas', 'settings-coverage.json', 'runtime-options.json'}
+    for output in tmp_path.iterdir():
+        assert output.read_bytes() == (BASE / output.name).read_bytes()
 
 
-def test_every_required_type_showas_pair_is_in_the_level():
-    """Every pair the touch plan requires has a row, compiled with that showAs code."""
+def test_generated_actor_matches_field_types_py():
+    import settings_fixture
+    assert ACTOR.with_suffix('.oas').read_text() == field_types.actor_oas(settings_fixture.TYPES, settings_fixture.SHOW)
+
+
+def test_every_required_type_showas_pair_has_an_example():
+    """Check the matrix and compare the 21 stored examples with the actor."""
     covered = {(EXAMPLE['type'], EXAMPLE['showAs']) for EXAMPLE in (r['case'] for r in field_types.rows())}
     assert TOUCH.REQUIRED_PAIRS <= covered
     assert covered == {(c['type'], c['showAs']) for c in CASES}
     schema = json.loads(subprocess.check_output(
-        [ROOT / 'wftools/wf_attr_edit/target/release/catalog', BASE / 'field-types.oad'], text=True))
+        [ROOT / 'wftools/wf_attr_edit/target/release/catalog', ACTOR], text=True))
     compiled = {f['key']: f for f in schema['fields']}
     # Normalizer kind per JSON type (its first word, or the whole type when it names two).
     kinds = {'Int': {'Int'}, 'Float': {'Float'}, 'Enum': {'Enum'}, 'Bool': {'Bool'}, 'Str': {'Str'},
              'Str / Annotation': {'Annotation'}, 'FileRef / ObjRef': {'ObjRef'}}
     for row in field_types.rows():
-        if row['kind'] == 'action':
+        if row['key'] in FORM_ONLY:
             continue
         f = compiled[row['key']]
         show = int(re.search(r'\((\d+)\)', row['case']['showAs']).group(1))
@@ -132,36 +104,29 @@ def test_labels_and_values_come_from_the_examples_json():
             assert row['display'] == value, row['key']
 
 
-def test_runtime_settings_carries_exactly_the_three_sheets():
-    source = (BASE / 'runtime-settings.oas').read_text()
-    assert re.findall(r'PROPERTY_SHEET_HEADER\(([^,]+),', source) == RUNTIME_SHEETS
-    assert 'TYPEHEADER(Settings)' in source  # the schema the runtime-options consumer serves
-    bindings = json.loads((BASE / 'runtime-settings-bindings.json').read_text())
-    assert bindings['owner'] == 'RuntimeSettings' and len(bindings['fields']) == 85
-    assert not (BASE / 'settings.oas').exists() and not (BASE / 'settings-bindings.json').exists()
-
-
 def test_the_two_owners_share_one_spot():
-    """Same spot, so Pick in 3D shows one bracket and the "Objects here" list."""
-    inventory = BASE / 'build/scene-inventory.json'  # written by every export (task baseline:build)
-    if not inventory.exists():
-        pytest.skip('no build/scene-inventory.json; run task baseline:build')
-    config = [o for o in json.loads(inventory.read_text()) if o['collection'] == 'CONFIG' and o['schema'] in ('fieldtypes.oad', 'runtimediagnostics.oad')]
-    if not config:
-        pytest.skip('scene inventory predates settings actor migration; rebuild baseline')
-    assert [o['name'] for o in config] == ['FieldTypes', 'RuntimeSettings']
-    assert config[0]['position'] == config[1]['position'] == list(map(float, field_types.POSITION))
+    """Check compiled positions directly, independent of stale Blender inventories."""
+    sys.path.insert(0,str(ROOT/'scripts'))
+    from plant_settings_actor import level_data
+    data = (ROOT/'wflevels/baseline-standalone.iff').read_bytes()
+    start, end = level_data(data)
+    raw = data[start:end]
+    level = export.Level(raw)
+    table, = struct.unpack_from('<i', raw, 8)
+    for name, schema in [('FieldTypes','fieldtypes'), ('RuntimeSettings','runtimediagnostics')]:
+        index = IDS[name]
+        assert index in level.editable() and level.objects[index][0] == export.kinds().index(schema)
+        offset, = struct.unpack_from('<i',raw,table+4*index)
+        assert tuple(v/65536 for v in struct.unpack_from('<iii',raw,offset+4)) == field_types.POSITION
 
 
 def test_engine_registry_loads_both_owners_syncs_runtime_and_ignores_the_action(tmp_path):
-    """The real registry/host/runtime-options code on a synthetic settings fixture."""
-    payload = tmp_path / 'fixture.rprp'
-    payload.write_bytes(fixture_payload())
+    actor = compile_actor(tmp_path, 'fieldtypes')
     exe = tmp_path / 'baseline-owners'
-    subprocess.run(['c++', '-std=c++17', '-O1', '-I' + str(ROOT / 'engine'), str(ROOT / 'tests/baseline_owners_test.cpp'),
-                    *[str(ROOT / 'engine' / n) for n in ['runtime_properties.cpp', 'runtime_property_form.cpp', 'runtime_property_host.cpp']],
+    subprocess.run(['c++', '-std=c++17', '-O1', *diagnostics_sources(tmp_path), '-I' + str(ROOT / 'engine'), str(ROOT / 'tests/baseline_owners_test.cpp'),
+                    *[str(ROOT / 'engine' / n) for n in ['runtime_oad_adapter.cpp','runtime_properties.cpp', 'runtime_property_form.cpp', 'runtime_property_host.cpp']],
                     str(ROOT / 'wftools/wf_attr_edit/target/release/libwf_attr_edit.a'), '-ldl', '-lpthread', '-lm', '-o', str(exe)], check=True)
-    out = subprocess.run([exe, payload, str(IDS['FieldTypes']), str(IDS['RuntimeSettings'])],
+    out = subprocess.run([exe, actor, str(IDS['FieldTypes']), str(IDS['RuntimeSettings'])],
                          capture_output=True, text=True)
     assert out.returncode == 0, out.stdout + out.stderr
     values, controls = {}, {}
@@ -170,11 +135,15 @@ def test_engine_registry_loads_both_owners_syncs_runtime_and_ignores_the_action(
             key = re.search(r' key=(\S+) ', line).group(1)
             values[key] = json.loads(line.split(' value=', 1)[1])
             controls[key] = re.search(r' control=(\S+) ', line).group(1)
-    # Each of the 28 cases resolves, in the engine, to the control the examples JSON names.
-    assert {k: v for k, v in controls.items() if k in field_types.EXAMPLES} == {c['id']: c['control'] for c in CASES}
+    expected = {c['id']: c['control'] for c in CASES if c['id'] not in FORM_ONLY}
+    assert len(expected) == 21
+    assert {key: controls[key] for key in expected} == expected
     for row in field_types.rows():
-        if row['kind'] != 'action':
-            assert values[row['key']] == row['initial'], row['key']
+        if row['key'] in expected:
+            if row['kind']=='Float':
+                assert float(values[row['key']]) == pytest.approx(float(row['initial']), abs=1/65536)
+            else:
+                assert values[row['key']] == row['initial'], row['key']
     assert 'editable %d %d' % (IDS['FieldTypes'], IDS['RuntimeSettings']) in out.stdout
     assert 'action-inert key=action' in out.stdout
 
@@ -186,22 +155,6 @@ def test_source_check_fails_when_a_field_is_dropped(monkeypatch):
         monkeypatch.setattr(field_types, 'ROWS', [r for r in field_types.ROWS if r is not dropped])
         with pytest.raises(AssertionError):
             check_source(field_types.rows())
-        with pytest.raises(AssertionError):
-            check_bindings(field_types.bindings())
-
-
-def test_catalog_check_fails_when_a_field_is_dropped():
-    owners = level_owners()
-    check_catalog(owners)
-    bindings = json.loads((BASE / 'field-types-bindings.json').read_text())
-    del bindings['fields']['enum-many']
-    cooked = COOKER.catalog(BASE / 'field-types.oad', bindings, IDS['FieldTypes'])
-    runtime = COOKER.catalog(BASE / 'runtime-settings.oad',
-                             json.loads((BASE / 'runtime-settings-bindings.json').read_text()), IDS['RuntimeSettings'])
-    with pytest.raises(AssertionError):
-        check_catalog(VERIFY.catalog_rows(b'RP01' + struct.pack('<I', 2) + cooked[8:] + runtime[8:]))
-
-
 # --- Slider steps in the capabilities asset (docs/plans/2026-12-03-slider-up-down-steps.md). ---
 
 def _capability_commands():
@@ -250,7 +203,7 @@ def test_capabilities_carry_the_stepped_slider(tmp_path):
 
 def test_catalog_reports_the_stepped_slider():
     schema = json.loads(subprocess.check_output(
-        [ROOT / 'wftools/wf_attr_edit/target/release/catalog', BASE / 'field-types.oad'], text=True))
+        [ROOT / 'wftools/wf_attr_edit/target/release/catalog', ACTOR], text=True))
     steps = {f['key']: (f['step_up'], f['step_down']) for f in schema['fields']}
     assert steps['int-slider-stepped'] == (5, 2)
     assert all(v == (1, 1) for k, v in steps.items() if k != 'int-slider-stepped')

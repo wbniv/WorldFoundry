@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Historical reproduction only. Requires the retired property cooker from the original revision.
 # R0 probes K0 and P4 (plan W5b): compile the copied kit levels with the wflevels cook tools, attach
 # the ReefSettings catalog, and pack one Aquarium menu cd.iff per probe. Runs in the Blender container.
 set -euo pipefail

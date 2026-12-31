@@ -1,4 +1,4 @@
-"""Capabilities preserve Settings owners and OAD presentation from RP01."""
+"""Capabilities preserve Settings owners and OAD presentation from the compiled descriptors."""
 import importlib.util
 import json
 from pathlib import Path

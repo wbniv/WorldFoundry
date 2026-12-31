@@ -1,29 +1,20 @@
 """Each Field types case draws its own control on the TV settings form, the new choice lists,
-segments and switch keep focus escapable, and path validation refuses no committed catalog.
+segments and switch keep focus escapable, and paths must be relative.
 
 docs/plans/2026-11-01-field-presentations.md. Runs the real form, host and TV renderer on the
-synthetic Field types fixture (tests/runtime_property_presentation_test.cpp).
+compiled actor and explicit form rows (tests/runtime_property_presentation_test.cpp).
 """
 import json
 from pathlib import Path
-import struct
 import subprocess
 
 import pytest
-from test_baseline_field_types import fixture_payload
+from oad_fixture import compile_actor
 
 ROOT = Path(__file__).resolve().parents[1]
 CASES = {c["id"]: c for c in json.loads((ROOT / "docs/plans/2026-10-29-touch-settings-examples.json").read_text())}
-IDS = json.loads((ROOT / "wflevels/baseline/actor-map.json").read_text())["indices"]
 NEW = ["int-mailbox", "enum-default", "enum-number", "enum-dropdown", "enum-toggle", "enum-combo",
        "bool-toggle", "str-filename", "enum-long"]
-
-
-def payload(level_bytes):
-    """The RP01 payload of a level's RPRP chunk."""
-    offset = level_bytes.rfind(b"RPRP")
-    size, = struct.unpack_from("<I", level_bytes, offset + 4)
-    return level_bytes[offset + 8:offset + 8 + size]
 
 
 @pytest.fixture(scope="module")
@@ -35,22 +26,23 @@ def harness(tmp_path_factory):
         str(ROOT / "tests/runtime_property_presentation_test.cpp"),
         *[str(game / n) for n in ("runtime_property_ui.cc", "runtime_settings_ui.cc", "runtime_property_touch.cc",
                                   "ui_font.cc", "bitmap_text.cc")],
-        *[str(ROOT / "engine" / n) for n in ("runtime_properties.cpp", "runtime_property_form.cpp", "runtime_property_host.cpp")],
+        *[str(ROOT / "engine" / n) for n in ("runtime_oad_adapter.cpp","runtime_properties.cpp", "runtime_property_form.cpp", "runtime_property_host.cpp")],
         str(ROOT / "wftools/wf_attr_edit/target/release/libwf_attr_edit.a"), "-ldl", "-lpthread", "-lm", "-o", str(out)], check=True)
     return out
 
 
 @pytest.fixture(scope="module")
 def tv(harness, tmp_path_factory):
-    rprp = tmp_path_factory.mktemp("catalog") / "baseline.rprp"
-    rprp.write_bytes(fixture_payload())
-    result = subprocess.run([str(harness), "form", str(rprp), str(IDS["FieldTypes"]),
+    actor = compile_actor(tmp_path_factory.mktemp("actor"), "fieldtypes")
+    result = subprocess.run([str(harness), actor,
                              str(ROOT / "wfsource/source/game/ui-font.wfga")], capture_output=True, text=True)
     assert result.returncode == 0 and result.stdout.rstrip().endswith("done"), result.stdout + result.stderr
     rows, facts = {}, {}
     for line in result.stdout.splitlines():
         words = line.split()
         if words[0] == "tv":
+            words = line.rsplit(None, 7)
+            words[:1] = words[0].split(None, 1)
             rows[words[1]] = dict(control=words[2], lines=int(words[3]), box=[float(w) for w in words[4:8]], section=int(words[8]))
         elif words[0] in ("keys", "count"):
             facts.setdefault("_" + words[0], []).append(" ".join(words[1:]))
@@ -61,7 +53,7 @@ def tv(harness, tmp_path_factory):
 
 def test_every_case_draws_its_own_control(tv):
     rows, _ = tv
-    assert sorted(rows) == sorted(CASES)
+    assert set(CASES) <= set(rows)
     for case_id, case in CASES.items():
         assert rows[case_id]["control"] == case["control"], case_id
 
@@ -178,13 +170,6 @@ def test_mailbox_editor_and_path_validation(tv):
     assert facts["mailbox-editor"] == "Trigger mailbox (0 – 159)"
     assert facts["path-refused"] == "1 Asset path: Enter a relative path: names separated by /"
     assert facts["path-accepted"] == "1"
-
-
-def test_path_validation_accepts_fixture(harness, tmp_path):
-    path = tmp_path / "field-types.rp01"
-    path.write_bytes(fixture_payload())
-    result = subprocess.run([str(harness), "load", str(path)], capture_output=True, text=True)
-    assert result.returncode == 0, result.stdout + result.stderr
 
 
 def test_the_about_row_draws_the_levels_card(tv):

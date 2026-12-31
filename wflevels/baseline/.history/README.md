@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-29](https://github.com/wbniv/WorldFoundry/commit/5b071626d) | Android APKs are built in a container, and the release gate requires it |
 | [2026-12-23](https://github.com/wbniv/WorldFoundry/commit/b61f19085) | Document grounded shader and Sea Stars Cast1 results across renderer and level guides |
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/3f8326f66) | Add per-material Cel shading, ground all three Baseline rows and highlight Sea Stars caustics |
 | [2026-12-22](https://github.com/wbniv/WorldFoundry/commit/c7abffd02) | Measure Phong CPU and GPU cost on Cast1 and fix 32-bit mailbox conversion |
@@ -18,6 +19,11 @@
 | [2026-10-06](https://github.com/wbniv/WorldFoundry/commit/ef6806c23) | Implement reusable World Foundry baseline level and verification toolkit |
 
 <!--history-meta v1
+5b071626d	author	Will Norris
+5b071626d	added	1
+5b071626d	deleted	1
+5b071626d	files	1
+5b071626d	body	docker/Dockerfile.android-build (wf-android-build:local) holds the pinned SDK,\nNDK 26.2.11394342, JDK 21 and the Android Rust targets. scripts/android-gradle.sh\nruns Gradle in it, with the Gradle cache in the volume wf-gradle-cache and the\nhost's debug keystore read-only, and every caller goes through it. Each release\nAPK carries assets/wf-build-stamp.json; the gate's container-build check fails an\nAPK that host Gradle built.\n\nRemoved: the Taskfile's JAVA_HOME search and ANDROID_HOME entries, and\nandroid-sdk-install as a build dependency. TODO.md: the three lines the deferral\nhook added with the plan are taken out again.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQagEPKbpXVLuM9GAx
 b61f19085	author	Will Norris
 b61f19085	added	6
 b61f19085	deleted	0

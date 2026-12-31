@@ -16,6 +16,7 @@ import subprocess
 import sys
 
 from level_asset_links import link_source_assets
+from level_ram import check_no_property_catalog
 import level_manifest
 import rotation_timer
 import build_node
@@ -86,8 +87,7 @@ def player_script(level_text: str, tank: str, driver: str) -> str:
 
 def check_actor_settings(level: bytes, tank: str) -> None:
     """Check that the compiled variant uses actor descriptors and no catalog."""
-    if b"RPRP" in level:
-        raise ValueError(f"{tank}: unexpected RPRP catalog")
+    check_no_property_catalog(level)
     expected = {"aquarium_plants": b"Hold seconds", "aquarium_jellyfish": b"Pulse tempo",
                 "aquarium_thai_reef": b"Colonies", "aquarium_thai_reef_anime": b"Colonies"}.get(tank)
     if expected is not None and expected not in level:
@@ -235,8 +235,7 @@ def build_planted(pack_bundle: bool = True) -> Path:
     check_planted(lev.read_text(), json.loads((source / "actor-map.json").read_text()),
                   (source / "asset.inc").read_text() if (source / "asset.inc").is_file() else "")
     standalone = LEVELS / (PLANTED + "-standalone.iff")
-    if b"RPRP" in standalone.read_bytes():
-        raise ValueError(f"{PLANTED}: unexpected RPRP catalog")
+    check_no_property_catalog(standalone.read_bytes())
     # The provider advertises the same OAD fields as the runtime actor.
     subprocess.run(["python3", "scripts/gen-settings-capabilities.py",
                     "--oad", str(ROOT / "wfsource/source/oas/plantedtanksettings.oad"),

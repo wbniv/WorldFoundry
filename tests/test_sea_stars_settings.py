@@ -3,6 +3,7 @@
 docs/plans/2026-11-20-sea-stars-settings.md. The director tests (edit-and-check per field,
 parking) are added in the later phases; this file holds the type-shape checks.
 """
+import sys
 import json
 from pathlib import Path
 import re
@@ -11,6 +12,8 @@ import subprocess
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+from level_ram import check_no_property_catalog
 OAS = ROOT / "wfsource/source/oas"
 CATALOG = ROOT / "wftools/wf_attr_edit/target/release/catalog"
 
@@ -94,7 +97,6 @@ def test_the_type_is_registered_once_and_after_every_existing_type():
 
 
 # --- phase 1-2: the generator and the director script ----------------------------------------
-import sys
 sys.path.insert(0, str(ROOT / "wflevels/aquarium_sea_stars"))
 import config as cfg  # noqa: E402
 import controller  # noqa: E402
@@ -345,7 +347,7 @@ def test_the_dream_variant_keeps_the_settings_object_and_has_no_rprp_chunk():
     # Only the Player's copy of the controller runs the autopilot; the director's copy stays 0.
     assert text.count(": st-dream 1 ;") == 1 and text.count(": st-dream 0 ;") == 1
     for iff in (ROOT / "wflevels/aquarium_sea_stars-standalone.iff", standalone):
-        assert b"RPRP" not in iff.read_bytes(), iff.name
+        check_no_property_catalog(iff.read_bytes())
 
 
 # --- phase 5: the phone's Dream form (generic, OAD-driven; no Planted bridge) ---------------------

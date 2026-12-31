@@ -147,8 +147,7 @@ def main() -> int:
         with ThreadPoolExecutor(max_workers=os.cpu_count() or 4) as pool:
             results = list(pool.map(one, rels))
 
-        # A stem matches without its hyphens and underscores, so "fieldtypes" names both the actor
-        # schema (fieldtypes.oas) and the baseline's catalog fixture (field-types.oas).
+        # Match stems without hyphens and underscores.
         squash = lambda stem: stem.replace("-", "").replace("_", "")
         expected = {squash(stem) for stem in args.expect_changed}
         failures = 0

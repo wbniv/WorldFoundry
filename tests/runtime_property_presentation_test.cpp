@@ -1,8 +1,5 @@
-#include "fixture_registry.hpp"
-// The TV settings form on the baseline's real Field types catalog: what each row draws, the
-// open choice lists, and the keys of the new controls (docs/plans/2026-11-01-field-presentations.md).
-// Usage: presentation form <payload> <field-types actor> <ui-font.wfga>
-//        presentation load <payload>      (exit 0 when the registry accepts the catalog)
+// TV controls on a compiled actor plus the seven form-only examples.
+#include "oad_fixture.hpp"
 #include <game/runtime_property_ui.h>
 #include <game/runtime_property_controls.h>
 #include "../engine/about_card.h"
@@ -17,12 +14,31 @@
 static std::vector<uint8_t> slurp(const char* path){std::ifstream f(path,std::ios::binary);return {std::istreambuf_iterator<char>(f),{}};}
 static constexpr uint32_t A=1,Up=1u<<11,Down=1u<<12,Right=1u<<13,Left=1u<<14;
 int main(int argc,char** argv){
- assert(argc>=3);const std::string mode=argv[1];auto bytes=slurp(argv[2]);
+ assert(argc==3);
+ fixture::Actor types(argv[1]);
+ auto model=types.make(1,"FieldTypes","Field types");
+ // This harness exercises drafts only. The extra rows have no actor storage.
+ model.read={};model.apply={};
+ wfprops::Field section;section.kind=5;section.label="Form controls";
+ model.fields.push_back(section);
+ uint32_t next=model.values.rbegin()->first;
+ auto row=[&](const char* key,const char* label,int kind,int show,int rule,const char* value){
+     wfprops::Field f;f.id=++next;f.key=key;f.label=label;f.kind=kind;f.show=show;
+     f.rule=rule;f.readonly=kind==8;f.maxLength=rule==1?10:80;f.initial=value;
+     model.fields.push_back(f);
+     if(f.stored()){assert(!wfprops::validate(f,value));model.values[f.id]=value;}
+ };
+ row("str-plain","Caption",3,0,0,"Garden");
+ row("str-uint32","Seed",3,1,1,"4294967295");
+ row("str-multiline","Notes",3,11,2,"Two-line description\nSecond line");
+ row("str-filename","Asset path",3,12,0,"plants/leaf.png");
+ row("ref-readonly","Target",8,0,0,"Player01");
+ row("action","Regenerate tank",9,0,0,"");
+ row("spacer","",10,0,0,"");
  wfprops::Registry registry;std::string error;
- if(mode=="load"){if(!testfixture::load(registry,bytes.data(),bytes.size(),error)){std::printf("load-failed %s\n",error.c_str());return 1;}std::printf("loaded %zu\n",registry.editableObjects().size());return 0;}
- assert(argc==5&&testfixture::load(registry,bytes.data(),bytes.size(),error));
- static std::vector<uint8_t> atlas=slurp(argv[4]);{const char* fontError=nullptr;assert(wfui::Load(atlas.data(),atlas.size(),fontError));}
- const uint32_t actor=uint32_t(std::atoi(argv[3]));
+ assert(registry.add(std::move(model),error));
+ static std::vector<uint8_t> atlas=slurp(argv[2]);{const char* fontError=nullptr;assert(wfui::Load(atlas.data(),atlas.size(),fontError));}
+ const uint32_t actor=1;
  auto& host=wfprops::host();host.bind(&registry);assert(host.openOwner(actor));auto& f=host.form;
  auto press=[&](uint32_t key){propertyui::input(f,key);propertyui::input(f,0);};
  auto draw=[&](){std::vector<PhonepadRect> rects;propertyui::build(f,false,1920,1080,rects,nullptr);return rects;};

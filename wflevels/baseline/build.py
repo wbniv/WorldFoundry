@@ -14,8 +14,6 @@ ROOT=HERE.parents[1]
 OUT=HERE/'build'
 ICON_ART=ROOT/'android/app/art-src/baseline-icon-2026-10-11'  # scripts/gen-baseline-icon.py; the logo is stamped per docs/reference/android-brand-badge.md
 
-OWNER_SHEETS=['field-types','runtime-settings']  # settings_fixture.py; owners in actor-map order
-
 def digest(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def run(*args, **kwargs):
     OUT.mkdir(exist_ok=True)
@@ -41,10 +39,9 @@ def build(preset,blend=None):
             run('blender','--background','--python-exit-code','1','--python',HERE/'generate.py','--','--output',blend,'--preset',preset,'--overwrite')
     export(blend)
     run('bash',ROOT/'wftools/wf_blender/build_level_binary.sh','baseline',cwd=ROOT)
-    # settings-gallery is the descriptor coverage fixture: compiled for verify.py and the
-    # host tests, never attached to the level.
-    for name in OWNER_SHEETS+['settings-gallery']:
-        run(ROOT/'wftools/oas2oad-rs/target/release/oas2oad','--types='+str(ROOT/'wfsource/source/oas/types3ds.s'),'--prep='+str(ROOT/'wftools/prep/prep'),'-o',HERE/(name+'.oad'),HERE/(name+'.oas'))
+    # The gallery exercises descriptor coverage separately from the level actors.
+    run(ROOT/'wftools/oas2oad-rs/target/release/oas2oad','--types='+str(ROOT/'wfsource/source/oas/types3ds.s'),
+        '--prep='+str(ROOT/'wftools/prep/prep'),'-o',HERE/'settings-gallery.oad',HERE/'settings-gallery.oas')
     level=ROOT/'wflevels/baseline-standalone.iff'
     level.write_bytes(project_legacy(level.read_bytes(),memory))
     snapshot=OUT/(preset+'-standalone.iff');shutil.copyfile(level,snapshot)

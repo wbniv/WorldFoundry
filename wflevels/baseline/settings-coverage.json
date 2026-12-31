@@ -1215,7 +1215,7 @@
       "width": 32,
       "initial": "4294967295",
       "rule": "uint32-decimal",
-      "provenance": "matches planted-tank Seed storage/hint",
+      "provenance": "unsigned decimal text validator",
       "expected": "verify actual TV/phone presentation and typed readback; not yet accepted"
     },
     {
@@ -2088,7 +2088,7 @@
       "scale": 65536,
       "enable_expression": "EnableDependent_INT32_CHECKBOX_117==1",
       "provenance": "synthetic compatibility fixture",
-      "expected": "conditional evaluation unsupported; keep out of runtime catalog"
+      "expected": "conditional evaluation unsupported; descriptor coverage only"
     }
   ],
   "structural_types": [
@@ -2136,13 +2136,11 @@
   ],
   "source_vs_binary_audit": "Compare compiled OAD, not macro names: TYPEENTRYSTRING is XData; Notes macro currently compiles N_A despite its TEXTEDITOR argument.",
   "implementation_gaps": [
-    "Generic in-game opening/selection of non-plant property objects requires a reviewed engine API; catalog is attached but not interactively reachable yet.",
-    "Enable expressions, asset filters, typed-reference tags and vector grouping are not fully retained by current catalog cooker.",
+    "Strings and references are tested as form rows outside actor storage.",
     "String combo/dropdown hints and grouped vectors are not implemented runtime controls.",
-    "Field types action row \"action\" has no consumer: Host::apply returns false for an unregistered action (engine/runtime_property_host.cpp), so it is inert by design here.",
-    "str-multiline is an XDATA TEXTEDITOR descriptor (kind Annotation, cooked as Str rule 2)."
+    "The four text examples, reference, action and spacer are form-only test rows."
   ],
-  "status": "Sources and compiled/cooked coverage are verifiable separately; interactive acceptance remains pending",
+  "status": "Descriptor coverage and interactive acceptance are verified separately",
   "field_types": {
     "owner": "FieldTypes",
     "examples": "docs/plans/2026-10-29-touch-settings-examples.json",

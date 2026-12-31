@@ -1,4 +1,4 @@
-#include "fixture_registry.hpp"
+#include "../engine/runtime_properties.hpp"
 #include <game/runtime_property_touch.h>
 #include <game/runtime_property_controls.h>
 #include <cassert>
@@ -8,21 +8,19 @@
 #include <iterator>
 #include <string>
 
-// Usage: touch <catalog> <id> <type> <show> <expected drawn control> <ui-font.wfga>
+// Usage: touch <id> <type> <show> <expected drawn control> <ui-font.wfga>
 static const propertyui::DrawnRow* drawnRow(uint32_t id){for(const auto& row:propertyui::drawnRows())if(row.field==id)return &row;return nullptr;}
 static int drawnCount(const std::string& control,int lines=0){int n=0;for(const auto& row:propertyui::drawnRows())if(row.control==control&&(!lines||row.lines==lines))++n;return n;}
 int main(int argc,char** argv){
- assert(argc==7);
- const std::string id=argv[2],type=argv[3],expected=argv[5];const int show=std::atoi(argv[4]);
+ assert(argc==6);
+ const std::string id=argv[1],type=argv[2],expected=argv[4];const int show=std::atoi(argv[3]);
  // wfui::Load keeps a pointer into the atlas bytes: they must outlive every measurement.
- static std::vector<uint8_t> atlas;{std::ifstream font(argv[6],std::ios::binary);atlas.assign(std::istreambuf_iterator<char>(font),{});}
+ static std::vector<uint8_t> atlas;{std::ifstream font(argv[5],std::ios::binary);atlas.assign(std::istreambuf_iterator<char>(font),{});}
  {const char* fontError=nullptr;assert(wfui::Load(atlas.data(),atlas.size(),fontError));}
- std::ifstream file(argv[1],std::ios::binary);
- std::vector<uint8_t> bytes((std::istreambuf_iterator<char>(file)),{});
- wfprops::Registry registry;std::string error;assert(testfixture::load(registry,bytes.data(),bytes.size(),error));
- auto owners=registry.editableObjects();assert(!owners.empty());
- auto* object=registry.object(owners.front());assert(object);
- object->fields.clear();object->values.clear();
+ wfprops::Registry registry;std::string error;
+ wfprops::Object model;model.actor=1;model.schema="Touch";model.title="Touch";
+ assert(registry.add(std::move(model),error));
+ auto* object=registry.object(1);assert(object);
  wfprops::Field field;field.id=301;field.key=field.label=id;field.show=uint8_t(show);
  field.kind=type.find("Float")==0?1:type.find("Enum")==0?2:type.find("Bool")==0?4:
             type.find("Str")==0?3:type.find("FileRef")==0?8:id=="action"?9:id=="spacer"?10:0;

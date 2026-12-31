@@ -1,7 +1,7 @@
 // The touch settings form on a short landscape phone, and its sliders. Will, 2026-11-22: the form "is too big and
 // unusable" (one field fitted on a Pixel held sideways) and "range sliders don't have any sort of ticks".
-// Usage: touch_layout <catalog> <ui-font.wfga>. Built by tests/test_touch_settings_layout.py.
-#include "fixture_registry.hpp"
+// Usage: touch_layout <ui-font.wfga>. Built by tests/test_touch_settings_layout.py.
+#include "../engine/runtime_properties.hpp"
 #include <game/runtime_property_touch.h>
 #include <game/runtime_property_controls.h>
 #include <cassert>
@@ -13,15 +13,13 @@
 
 static const propertyui::DrawnRow* drawnRow(uint32_t id){for(const auto& row:propertyui::drawnRows())if(row.field==id)return &row;return nullptr;}
 int main(int argc,char** argv){
- assert(argc==3);
- static std::vector<uint8_t> atlas;{std::ifstream font(argv[2],std::ios::binary);atlas.assign(std::istreambuf_iterator<char>(font),{});}
+ assert(argc==2);
+ static std::vector<uint8_t> atlas;{std::ifstream font(argv[1],std::ios::binary);atlas.assign(std::istreambuf_iterator<char>(font),{});}
  {const char* fontError=nullptr;assert(wfui::Load(atlas.data(),atlas.size(),fontError));}
- std::ifstream file(argv[1],std::ios::binary);
- std::vector<uint8_t> bytes((std::istreambuf_iterator<char>(file)),{});
- wfprops::Registry registry;std::string error;assert(testfixture::load(registry,bytes.data(),bytes.size(),error));
- auto owners=registry.editableObjects();assert(!owners.empty());
- auto* object=registry.object(owners.front());assert(object);
- object->fields.clear();object->values.clear();
+ wfprops::Registry registry;std::string error;
+ wfprops::Object model;model.actor=1;model.schema="Touch";model.title="Touch";
+ assert(registry.add(std::move(model),error));
+ auto* object=registry.object(1);assert(object);
  // Eight integer sliders 0..4 (five steps each), so there is more to show than a short screen can hold.
  for(uint32_t i=0;i<8;++i){
   wfprops::Field field;field.id=301+i;field.key=field.label="Slider "+std::to_string(i+1);field.show=2;field.kind=0;

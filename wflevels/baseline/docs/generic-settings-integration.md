@@ -6,7 +6,9 @@ Engine changes explicitly authorized by Will on 6 October 2026 under
 [AGENTS.md](../../../AGENTS.md). The shared host and plant consumer migration are implemented. Baseline device acceptance and the main-CD addition are complete. Plant
 device acceptance is also complete on both Chromecasts.
 
-> **Current baseline owners (2026‑10‑31).** The level exports two owners, both at
+> **Historical record.** See the [current baseline actors](../README.md) for the replacement of supplemental catalogs with OADs and Runtime Diagnostics.
+
+> **Baseline owners (2026‑10‑31).** The level exports two owners, both at
 > (2, −4, 1): **Field types** (schema `FieldTypes`, one field per touch-settings
 > example, from `field_types.py`) and **Runtime settings** (schema `Settings`: Runtime
 > Options, Level Memory, Level Behavior). The five-field sample sheet, the empty

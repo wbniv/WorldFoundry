@@ -12,8 +12,11 @@ import subprocess
 from pathlib import Path
 
 import pytest
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+from level_ram import check_no_property_catalog
 LEVELS = ('aquarium_thai_reef', 'aquarium_thai_reef_anime')
 FIELDS = {'Layout': 1, 'Rocks': 2, 'Colonies': 3, 'Seed': 4}
 
@@ -34,7 +37,7 @@ def test_settings_object_declares_the_four_fields():
 def test_each_style_carries_one_reef_settings_actor(level):
     folder = ROOT / 'wflevels' / level
     standalone = (ROOT / 'wflevels' / f'{level}-standalone.iff').read_bytes()
-    assert b'RPRP' not in standalone
+    check_no_property_catalog(standalone)
     for key in (*FIELDS, 'Water quality', 'Absorption', 'Web strength', 'Test caustics'):
         assert key.encode() in standalone, key
     actor_map = json.loads((folder / 'actor-map.json').read_text())

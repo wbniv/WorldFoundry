@@ -1,7 +1,7 @@
-"""Planted Tank screensaver level: plants only, its catalog, and the Director's grow/hold cycle.
+"""Planted Tank screensaver level: plants only, its settings actor, and the Director's grow/hold cycle.
 
 Plan: docs/plans/2026-10-21-planted-tank-screensaver.md (Phase 1, verification steps 3 and 14).
-The source checks read the tracked .lev and actor map; the catalog and bundle checks need
+The source checks read the tracked .lev and actor map; the actor and bundle checks need
 `bash wflevels/planted_tank_screensaver/build.sh` and skip without it. The cycle runs the
 generated Director script in the standalone zForth host (docs/reference/swarming-poster),
 compiled with `cc` like tests/test_urchin_motion.py, with mock engine words.
@@ -18,6 +18,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
+from level_ram import check_no_property_catalog
 LEVEL = ROOT / "wflevels/planted_tank_screensaver"
 LEV = LEVEL / "planted_tank_screensaver.lev"
 STANDALONE = ROOT / "wflevels/planted_tank_screensaver-standalone.iff"
@@ -136,7 +137,8 @@ def _skip_if_stale(output):
 def test_standalone_level_carries_the_actor_descriptor():
     _skip_if_stale(STANDALONE)
     level = STANDALONE.read_bytes()
-    assert b"RPRP" not in level and b"Hold seconds" in level
+    check_no_property_catalog(level)
+    assert b"Hold seconds" in level
 
 
 def _toc(bundle: bytes):
@@ -149,7 +151,10 @@ def test_bundle_holds_exactly_one_level():
     _skip_if_stale(BUNDLE)
     bundle = BUNDLE.read_bytes()
     assert _toc(bundle) == [b"SHEL", b"L4\0\0", b"UIFT"]
-    assert b"RPRP" not in bundle and b"Hold seconds" in bundle
+    offset, size = struct.unpack_from("<II", bundle, 32)
+    level = bundle[offset:offset+size]
+    check_no_property_catalog(level)
+    assert b"Hold seconds" in level
 
 
 # --- The Director cycle in zForth --------------------------------------------------------

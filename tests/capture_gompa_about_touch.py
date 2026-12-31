@@ -2,7 +2,7 @@
 """Draw Cloudgate Gompa's touch settings form on its About sheet (plan 2026-12-12-gompa-about-sheet.md).
 
 The desktop engine never turns the touch form on (only the Android hosts call touchConfigure), so this builds the
-level's real settings catalog (monasterysettings.oad, with the field ids and read-only flags of the phone asset),
+Monastery settings actor with levcomp,
 cuts the About card out of the built level, runs the engine's own touch layout over them in
 tests/about_touch_capture.cpp, and paints the resulting rectangles and glyph quads (the same lists the Android
 renderer draws, rectangles first, then text, alpha blended) into a PNG. It is the layout's draw list, not a GL frame.
@@ -13,8 +13,7 @@ renderer draws, rectangles first, then text, alpha blended) into a PNG. It is th
 Default screen: a Pixel 8 Pro held sideways, 2244 x 1008 px at density 2.25, as tests/runtime_property_touch_layout_test.cpp.
 """
 import argparse
-import importlib.util
-import json
+from oad_fixture import compile_actor
 from pathlib import Path
 import struct
 import subprocess
@@ -28,22 +27,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 import about_art  # noqa: E402
 
-spec = importlib.util.spec_from_file_location('property_fixture', ROOT / 'tests/fixtures/build_property_fixture.py')
-fixture = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(fixture)
-
-OAD = ROOT / 'wfsource/source/oas/monasterysettings.oad'
-ASSET = ROOT / 'wflevels/monastery_village/settings-capabilities.json'
 BACKDROP = (0x06, 0x0c, 0x14)                # what shows round the form: the scene is behind it on a phone
-
-
-def rprp(oad=OAD, asset=ASSET):
-    """Build the runtime settings catalog from the OAD and the phone asset's ids."""
-    owner = json.loads(asset.read_text())['objects'][0]
-    bindings = {'title': owner['title'],
-                'fields': {s['key']: {'id': int(s['id']), 'readonly': s['readonly']} for s in owner['settings']}}
-    catalog = fixture.catalog(oad, bindings, owner['owner'])
-    return b'RP01' + struct.pack('<I', 1) + catalog[8:]
 
 
 def about_chunk(level):
@@ -63,7 +47,7 @@ def harness(out):
         *[str(game / n) for n in ('runtime_property_ui.cc', 'runtime_settings_ui.cc', 'runtime_property_touch.cc',
                                   'ui_font.cc', 'bitmap_text.cc')],
         *[str(ROOT / 'engine' / n) for n in ('runtime_properties.cpp', 'runtime_property_form.cpp',
-                                             'runtime_property_host.cpp')],
+                                             'runtime_property_host.cpp', 'runtime_oad_adapter.cpp')],
         str(ROOT / 'wftools/wf_attr_edit/target/release/libwf_attr_edit.a'), '-ldl', '-lpthread', '-lm', '-o', str(out)],
         check=True)
 
@@ -113,18 +97,16 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--level', required=True, type=Path)
     ap.add_argument('--out', required=True, type=Path)
-    ap.add_argument('--oad', type=Path, default=OAD, help='settings object OAD')
-    ap.add_argument('--asset', type=Path, default=ASSET, help='phone settings capabilities JSON')
     ap.add_argument('--size', default='2244x1008', help='screen in pixels, WxH')
     ap.add_argument('--density', default='2.25')
     args = ap.parse_args()
     w, h = (int(v) for v in args.size.split('x'))
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
-        (tmp / 'gompa.rprp').write_bytes(rprp(args.oad, args.asset))
+        compile_actor(tmp, 'monasterysettings')
         (tmp / 'about.abut').write_bytes(about_chunk(args.level))
         harness(tmp / 'about_touch_capture')
-        run = subprocess.run([str(tmp / 'about_touch_capture'), str(tmp / 'gompa.rprp'),
+        run = subprocess.run([str(tmp / 'about_touch_capture'), str(tmp),
                               str(ROOT / 'wfsource/source/game/ui-font.wfga'), str(tmp / 'about.abut'),
                               str(w), str(h), args.density, str(tmp / 'draw.bin')],
                              check=True, capture_output=True, text=True)

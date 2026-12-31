@@ -30,7 +30,7 @@ def layout_harness(tmp_path_factory):
 
 def test_a_short_landscape_phone_shows_several_fields_with_ticks_and_bar_relative_taps(layout_harness):
     result = subprocess.run(
-        [str(layout_harness), str(ROOT / "tests/fixtures/touch_settings.rprp"),
+        [str(layout_harness),
          str(ROOT / "wfsource/source/game/ui-font.wfga")], check=True, capture_output=True, text=True)
     print(result.stdout)
     assert "touch_layout: ok" in result.stdout

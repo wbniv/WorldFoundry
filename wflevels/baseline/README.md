@@ -23,7 +23,7 @@ task baseline:check
 ```
 
 Build exports the reviewed Blender file, compiles the level and its OAS sources,
-attaches the Field types and Runtime settings owners' property catalogs and creates an isolated
+packs the editable actor descriptors and creates an isolated
 `build/cd.iff`. Logs, receipts and native screenshots are under `build/`.
 `baseline:check` starts and closes its own desktop runtime, uses port 7785,
 and verifies native movement, release, grounding, collision, camera switching,
@@ -57,7 +57,7 @@ The build validates it, generates read-only **Level Memory** and **Level
 Behavior** settings, and writes the same values into the legacy RAM chunk.
 Edit the source and rebuild to change the next level load; the running form
 cannot resize allocators. The RAM chunk remains authoritative: a launch override
-can change a read-only catalog value shown in the form without changing RAM.
+can change a read-only diagnostic value shown in the form without changing RAM.
 Other levels can reuse [level_memory_settings.py](../../scripts/level_memory_settings.py)
 and opt in through their own build pipeline.
 
@@ -245,10 +245,7 @@ then `~/android-sdk-local`. No signing keys or machine paths are portable config
 Chromecast sessions use the shared coordinator with `APP=baseline` and the
 reviewed `baseline-settings` validator. The three-owner level passed all 20 checks
 on both cast1 and cast2, including TV/phone ownership, Apply/Cancel, reconnect,
-Home/resume and held/released directional input. The two-owner level needs the
-validator change in
-[validator-patch.diff](../../docs/plans/2026-10-31-baseline-settings-cleanup/validator-patch.diff)
-deployed first. Baseline is now appended to the
+Home/resume and held/released directional input. Those historical runs predate the current actor schemas. Baseline is now appended to the
 main `cd.iff` at index 7; existing indices and boot level 0 are preserved.
 The level list is [wflevels/main-cd.manifest](../main-cd.manifest) (see
 [Adding a level to the main cd.iff](../../docs/level-building.md)); `task build-cd-iff` rebuilds it. Verify bundle loading and gameplay with:
@@ -261,12 +258,12 @@ The rebuilt bundle passed all 167 checks on 2026‑10‑31; the previous shell a
 entries and bodies also match byte-for-byte. See the
 [final acceptance evidence](../../docs/diagnostics/baseline/generic-settings/README.md).
 
-The level has three settings owners in `CONFIG` at (2, −4, 1), the first two `target` actors:
+Three settings actors share the same position in `CONFIG` at (2, −4, 1).
 
 | Owner | Source | Carries |
 |---|---|---|
-| **Field types** (`FieldTypes`, schema `FieldTypes`) | [field_types.py](field_types.py) → `field-types.oas` | One field per case in the [touch settings examples](../../docs/plans/2026-10-29-touch-settings-examples.json): 27 rows in six sections (Numbers 9, Choices 9, Switches 2, Text 4, References 1, Actions 2). Labels and values come from that JSON. The action row has no consumer and does nothing |
-| **Runtime settings** (`RuntimeSettings`, schema `Settings`) | [settings_fixture.py](settings_fixture.py) → `runtime-settings.oas` | Runtime Options (79 rows in 8 groups), Level Memory (4), Level Behavior (2): 85 rows |
+| **Field types** (`FieldTypes`) | [field_types.py](field_types.py) → [fieldtypes.oas](../../wfsource/source/oas/fieldtypes.oas) | 21 stored examples across Numbers, Choices and Switches, plus the global Display sheet. The TV and touch tests exercise all [28 presentations](../../docs/plans/2026-10-29-touch-settings-examples.json), including four text rows, a reference, an action and a spacer supplied by the tests. |
+| **Runtime settings** (`RuntimeSettings`, schema `RuntimeDiagnostics`) | [Diagnostics form](../../engine/runtime_diagnostics_form.cpp) | Runtime Options, Level Memory and Level Behavior. The backend supplies effective process values and controls editability. |
 | **Time of day** (`SkySettings`, schema `BaselineSettings`) | [baselinesettings.oas](../../wfsource/source/oas/baselinesettings.oas) | The clocks' shared **Time** page ([`clocktime.inc`](../../wfsource/source/oas/clocktime.inc)), which picks [the sky](#the-sky), and the global **Display** page |
 
 **Every level offers Show framerate.** It is the one *global* setting
@@ -284,11 +281,10 @@ the backend decides which runtime rows are editable. See the
 [cleanup plan](../../docs/plans/2026-10-31-baseline-settings-cleanup.md).
 
 The 118-field descriptor gallery (`settings-gallery.oas`) is a build-time test fixture,
-not an owner in any level. `verify.py` checks its compiled OAD, and the host tests cook it
-into same-schema owners. [settings-coverage.json](settings-coverage.json) accounts for every declared
+checked by `verify.py`. Host tests compile FieldTypes with levcomp and edit separate actor payloads. [settings-coverage.json](settings-coverage.json) accounts for every declared
 descriptor type and presentation code, preserves original metadata, and records
 unsupported and excluded cases. Hidden cases are omission tests. Narrow fields
-are supplemental catalog examples, not changes to native actor packing.
+exercise descriptor parsing in the gallery.
 Source/compiled coverage is distinct from interactive acceptance.
 [Saved verification receipts and captures](../../docs/diagnostics/baseline/README.md)
 record the tested build hashes.

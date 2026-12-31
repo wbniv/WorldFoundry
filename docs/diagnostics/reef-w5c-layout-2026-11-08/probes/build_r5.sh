@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Historical reproduction only. Requires the retired property cooker from the original revision.
 # W5c device probe R5: the W5c levels with ReefSettings defaults flipped to Layout Random, Rocks 5,
 # Colonies Dense (Seed 0: a new reef each entry), catalog re-attached, packed with the HEAD tanks.
 set -euo pipefail

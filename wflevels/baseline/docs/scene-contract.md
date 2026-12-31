@@ -20,9 +20,10 @@ Only UnitCube is a StatPlat obstacle. Other references use anchored Platform
 actors and do not become static world collision geometry. Text labels use
 one 512 × 256 atlas and one mesh. Labels are exported, not viewport annotations.
 
-`CONFIG` contains `SkySettings` (below) and two Target actors, `FieldTypes` and `RuntimeSettings`, each carrying
-its own supplemental property catalog: one field per touch-settings example, and the
-Runtime Options, Level Memory and Level Behavior sheets. All three stand at (2, −4, 1), so
+`CONFIG` contains `SkySettings` (below), `FieldTypes` and `RuntimeSettings`.
+The FieldTypes actor carries 21 scalar examples and the global Display sheet.
+The RuntimeDiagnostics actor provides Runtime Options, Level Memory and Level Behavior.
+All three stand at (2, −4, 1), so
 Pick in 3D shows them as one bracket with an "Objects here" list. Director is unique by
 engine contract; these owners do not introduce extra Directors. The 118-field
 descriptor gallery is a build-time test fixture, not an owner.

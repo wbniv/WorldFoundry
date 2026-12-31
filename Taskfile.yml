@@ -1125,9 +1125,9 @@ tasks:
       - python3 scripts/baseline-fresh.py
 
   build-test-tools:
-    desc: "Build the Rust tools the baseline and settings tests link against or run (wf_attr_edit library and catalog, oas2oad, cdpack); a no-op when up to date. tests/conftest.py skips a suite with this command in its reason when one is missing"
+    desc: "Build the Rust tools the baseline and settings tests link against or run (wf_attr_edit library and catalog, oas2oad, iffcomp, levcomp, cdpack); a no-op when up to date. tests/conftest.py skips a suite with this command in its reason when one is missing"
     cmds:
-      - python3 scripts/level_tools.py wf_attr_edit oas2oad-rs cdpack-rs
+      - python3 scripts/level_tools.py wf_attr_edit oas2oad-rs iffcomp-rs levcomp-rs cdpack-rs
 
   test-baseline:
     desc: "Baseline and settings suites (teapots, field types, main cd.iff manifest, runtime options, host, touch examples, level memory, capabilities), with the build outputs they need declared as deps"
@@ -1656,10 +1656,11 @@ tasks:
         docker run --rm --ulimit core=0 -v "$PWD":/src:ro wf-linux-test:local bash -c 'set -euo pipefail; g++ -std=c++17 -O2 -Wall -I/src/wfsource/source /src/tests/plant_maturity_sweep.cpp -o /tmp/sweep && /tmp/sweep'
 
   test-launch-overrides:
+    deps: [build-test-tools]
     desc: "Generic launch-override table (wfprops::launchOverrides, Phase 2c of docs/plans/2026-10-21-planted-tank-screensaver.md): apply, reject, read-only, reload, erase/clear, counter, thread smoke. Runs in wf-linux-test:local, repo mounted read-only."
     cmds:
       - |
-        docker run --rm --ulimit core=0 -v "$PWD":/src:ro wf-linux-test:local bash -c 'set -euo pipefail; g++ -std=c++17 -O1 -Wall -pthread -I/src/engine /src/tests/launch_overrides_test.cpp /src/engine/runtime_properties.cpp /src/wftools/wf_attr_edit/target/release/libwf_attr_edit.a -ldl -lpthread -lm -o /tmp/launch_overrides && /tmp/launch_overrides'
+        docker run --rm --ulimit core=0 -v "$PWD":/src:ro wf-linux-test:local bash -c 'set -euo pipefail; cd /src; python3 tests/oad_fixture.py /tmp/plant plantedtanksettings; g++ -std=c++17 -O1 -Wall -pthread -I/src/engine /src/tests/launch_overrides_test.cpp /src/engine/runtime_oad_adapter.cpp /src/engine/runtime_properties.cpp /src/wftools/wf_attr_edit/target/release/libwf_attr_edit.a -ldl -lpthread -lm -o /tmp/launch_overrides && /tmp/launch_overrides /tmp/plant'
 
   test-planted-bridge:
     desc: "Planted Tank host bridge pure logic (android/screensaver/src/main/cpp/planted_bridge.*, Phase 2b of docs/plans/2026-10-21-planted-tank-screensaver.md): line parsing, defaults, seed mix vectors, per-tank sequencing, inert when unconfigured. Runs in wf-linux-test:local, repo mounted read-only."

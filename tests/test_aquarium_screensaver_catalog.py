@@ -40,9 +40,23 @@ def test_canonical_actor_map_matches_level():
 @pytest.mark.parametrize('tank,field', [('aquarium_plants',b'Hold seconds'),('aquarium_jellyfish',b'Pulse tempo'),
                                        ('aquarium_thai_reef',b'Colonies'),('aquarium_thai_reef_anime',b'Colonies')])
 def test_actor_descriptor_check(tank,field):
-    builder.check_actor_settings(field,tank)
-    with pytest.raises(ValueError):builder.check_actor_settings(b'RPRP '+field,tank)
-    with pytest.raises(ValueError):builder.check_actor_settings(b'missing',tank)
+    level = bytearray(6144)
+    struct.pack_into('<4sI', level, 2048, b'RAM\0', 36)
+    level[4096:4100] = b'RPRP'
+    with pytest.raises(ValueError, match="missing settings"):
+        builder.check_actor_settings(level,tank)
+    level.extend(field)
+    builder.check_actor_settings(level,tank)  # unrelated asset bytes
+    struct.pack_into('<I', level, 2052, 56)
+    struct.pack_into('<4sI4sII', level, 2092, b'SLOT', 1, b'RPRP', 2048, 2048)
+    with pytest.raises(ValueError, match="Unexpected RPRP catalog"):
+        builder.check_actor_settings(level,tank)
+    struct.pack_into('<I', level, 4100, 2041)
+    with pytest.raises(ValueError, match="Invalid RPRP chunk"):
+        builder.check_actor_settings(level,tank)
+    struct.pack_into('<I', level, 2104, len(level))
+    with pytest.raises(ValueError, match="Invalid RPRP pointer"):
+        builder.check_actor_settings(level,tank)
 
 @pytest.mark.skipif(not (LEVELS/'aquarium_plants_screensaver-standalone.iff').is_file(),reason='build the Dream variants first')
 def test_built_planted_dream_is_saltwater():

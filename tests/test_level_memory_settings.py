@@ -1,9 +1,10 @@
-import importlib.util
 from pathlib import Path
 import struct
 import pytest
 import sys
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+from level_ram import check_no_property_catalog
 sys.path.insert(0, str(ROOT/'wflevels/baseline'))
 from memory_settings_fixture import FIELDS, load, sheet, project_legacy, validate
 ENGINE = ROOT
@@ -44,9 +45,9 @@ def test_sheet_stable_readonly_controls():
     assert lines.count('PROPERTY_SHEET_HEADER(Level Behavior,0)') == 1
 
 
-def test_built_level_ram_matches_the_runtime_settings_catalog():
+def test_built_level_ram_matches_memory_settings():
     data = (ENGINE/'wflevels/baseline-standalone.iff').read_bytes()
-    assert b'RPRP' not in data
+    check_no_property_catalog(data)
     config = load()
     ram = [struct.unpack_from('<I', data, offset)[0] for offset in (2060, 2068, 2076, 2096, 2084, 2088)]
     assert data[2092:2096] == b'SLOT'
@@ -82,20 +83,10 @@ def test_invalid_level_rejected(offset,value):
     with pytest.raises(ValueError):project_legacy(original)
 
 
-def test_compiled_oad_and_cooked_catalog():
+def test_gallery_oad_memory_defaults():
     import json, subprocess
-    spec=importlib.util.spec_from_file_location('cooker',ENGINE/'tests/fixtures/build_property_fixture.py')
-    cooker=importlib.util.module_from_spec(spec);spec.loader.exec_module(cooker)
-    for name in ['runtime-settings','settings-gallery']:
-        schema=json.loads(subprocess.check_output([ENGINE/'wftools/wf_attr_edit/target/release/catalog',ROOT/'wflevels/baseline'/f'{name}.oad'],text=True))
-        fields={f['key']:f for f in schema['fields']}
-        bindings=json.loads((ROOT/'wflevels/baseline'/f'{name}-bindings.json').read_text())
-        for key,initial in load().items():
-            if key=='version':continue
-            field=fields['memory_'+key]
-            assert field['default']==initial
-            assert bindings['fields']['memory_'+key]['initial']==str(initial)
-            assert bindings['fields']['memory_'+key]['readonly']
-        catalog=cooker.catalog(ROOT/'wflevels/baseline'/f'{name}.oad',bindings,19)
-        assert catalog.startswith(b'RP01')
-        assert b'memory_active_room_slots' in catalog
+    schema = json.loads(subprocess.check_output([
+        ROOT/'wftools/wf_attr_edit/target/release/catalog', ROOT/'wflevels/baseline/settings-gallery.oad'], text=True))
+    fields = {f['key']: f for f in schema['fields']}
+    for _, key, _, _, _ in FIELDS:
+        assert fields['memory_'+key]['default'] == load()[key]

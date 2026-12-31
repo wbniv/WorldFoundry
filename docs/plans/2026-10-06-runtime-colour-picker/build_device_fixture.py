@@ -1,3 +1,4 @@
+# Historical reproduction only. Requires the retired property cooker from the original revision.
 """Build an isolated authored RGB UI fixture APK; never edit shipped level assets."""
 from pathlib import Path
 import argparse

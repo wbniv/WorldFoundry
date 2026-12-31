@@ -88,30 +88,12 @@ def structural():
         e=entries[f['key']]
         check('compiled descriptor '+f['key'],e[0]==f['button_type'] and e[591]==f['show_code'] and struct.unpack_from('<iii',e,65)==(f['min'],f['max'],f['default']))
     data=(ROOT/'wflevels/baseline-standalone.iff').read_bytes()
-    check('level has no legacy settings catalog',b'RPRP' not in data)
+    from level_ram import check_no_property_catalog
+    check_no_property_catalog(data)
     for name in ('fieldtypes','runtimediagnostics'):
         schema=(ROOT/'wfsource/source/oas'/f'{name}.oad').read_bytes()
         check('compiled actor descriptor '+name,len(schema)>=80 and (len(schema)-80)%1491==0)
     check('standalone L4 and sector-aligned asset', (ROOT/'wflevels/baseline-standalone.iff').read_bytes()[:2]==b'L4' and (ROOT/'wflevels/baseline-standalone.iff').stat().st_size%2048==0)
-
-def catalog_rows(payload):
-    """Each RP01 object: owner, schema, title, its sheet names, and every row the form
-    draws (stored fields, actions and spacers; sheet and group markers left out)."""
-    pos=8;objects=[]
-    def take(fmt):
-        nonlocal pos;v=struct.unpack_from(fmt,payload,pos);pos+=struct.calcsize(fmt);return v
-    def text():
-        nonlocal pos;n,=take('<I');v=payload[pos:pos+n].decode();pos+=n;return v
-    assert payload[:4]==b'RP01'
-    for _ in range(struct.unpack_from('<I',payload,4)[0]):
-        owner,=take('<I');o=dict(owner=owner,schema=text(),title=text(),sheets=[],rows=[])
-        for _ in range(take('<I')[0]):
-            fid,kind=take('<IBBBBiiIII')[:2];key,label=text(),text();[text() for _ in range(4)]
-            if kind==5:o['sheets'].append(label)
-            elif kind not in (6,7):o['rows'].append(dict(id=fid,kind=kind,key=key,label=label))
-        objects.append(o)
-    assert pos==len(payload)
-    return objects
 
 def main_cd_levels():
     """The main cd.iff's levels in TOC order: wflevels/main-cd.manifest is the one list."""
@@ -179,7 +161,6 @@ def desktop(bundle=None):
             bridge.send(dict(op='screenshot',filename=str(capture/(name+'.png'))));settle(.3)
         settle(2)
         check('native script compilation succeeds','zforth compile error' not in (capture/'engine.log').read_text())
-        # The engine validates every authored initial value when it loads the catalog.
         text=(capture/'engine.log').read_text()
         check('engine loads the settings actors','PROPERTIES load failed' not in text)
         rejected=[line for line in text.splitlines() if line.startswith('PROPERTIES launch-override rejected: ')]

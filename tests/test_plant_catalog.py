@@ -5,7 +5,8 @@ import sys
 import pytest
 
 ROOT=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(ROOT/'scripts'))
+sys.path.insert(0, str(ROOT / "scripts"))
+from level_ram import check_no_property_catalog
 from plant_settings_actor import NoPlantActor,actor_layout,configure_level,configure_cd,validate
 
 @pytest.mark.parametrize('seed,water,age,flags',[(0,'freshwater',0,False),(2147483647,'saltwater',240,True),(713,'saltwater',150,False)])
@@ -13,7 +14,8 @@ def test_actor_fixture_changes_only_settings_fields(seed,water,age,flags):
     before=(ROOT/'wflevels/aquarium_plants-standalone.iff').read_bytes()
     after,receipt=configure_level(before,dict(seed=seed,water=water,age=age,speed=0,textures=flags,sway=flags))
     assert receipt['source']=='OAD' and not receipt['settings']['random_entry']
-    assert len(after)==len(before) and b'RPRP' not in after
+    assert len(after)==len(before)
+    check_no_property_catalog(after)
     restored=bytearray(after)
     for offset in receipt['field_offsets']:restored[offset:offset+4]=before[offset:offset+4]
     assert bytes(restored)==before
