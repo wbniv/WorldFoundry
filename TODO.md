@@ -55,7 +55,8 @@
   - [x] Removed 17 redundant local files and 95 expired records from 15 successful Chromecast sessions. Checked the coordinator's one-day retention window and hold list. Preserved captures and failure evidence.
   - [x] 2026‑12‑31: deleted the three December 13 APKs with Will’s approval and removed the links to them.
   - [x] 2026‑12‑31: checked the 20 untracked transcripts for private details, published the 19 finished ones, and blanked an expired Codemagic Mac login in the 21 September transcript (it stays in Git history).
-  - [ ] Settle the last untracked files: the cast2 storage report (2 files), the Roku price note (has order details; do not publish), the 2026‑12‑31 transcript once its session ends, and `advent_24_buildings-standalone.iff`, which the Advent menu needs.
+  - [x] 2026‑12‑31: deleted the 23 December cast2 storage report and the Roku price note, with Will’s approval. `task chromecast:app-inventory` in `~/chromecast-coordinator` makes a fresh report; [app sizes are requested](https://github.com/wbniv/chromecast-coordinator/blob/main/docs/handoffs/2026-12-31-app-inventory-sizes-request.md).
+  - [ ] Publish the 2026‑12‑31 transcript once its session ends, after checking it for private details. Keep `advent_24_buildings-standalone.iff`: the Advent menu needs it.
 
 - [ ] **Explore smoother circles and curves with fewer polygons.** Keep the [baseline Utah teapot ladder](docs/plans/2026-10-31-baseline-utah-teapots.md) as the reference. Add one row per shader with the same eight input face counts aligned by column.
   - [x] **[Build the grounded Baseline comparison](docs/plans/2026-12-22-phong.html#phase1).** Flat, Phong and Cel each have eight pots on the ground. The shaded rows use analytic normals from the same 32 Bézier patches.
