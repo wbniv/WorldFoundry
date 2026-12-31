@@ -1,0 +1,55 @@
+"""Check the printed zForth, physical dimensions and colour samples of the A3 guide."""
+from pathlib import Path
+import re
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+
+from PIL import Image
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0,str(HERE.parent/'swarming-poster'))
+import zfhost
+
+
+def check_forth(text, directory):
+    code = re.search(r': m-ramp\s+.*?112 write-mailbox',text,re.S).group()
+    ramp,fragment = code.split(';')
+    zfhost.BIN = directory/'zf_host'
+    host = zfhost.Host()
+    try:
+        assert host.eval(' '.join(ramp.split())+' ;')=='ok'
+        for age,expected in [(0,0),(10,0),(20,.5),(30,1),(45,.5),(60,0),(120,0)]:
+            host.write(121,age)
+            assert host.eval(' '.join(fragment.split()))=='ok'
+            assert host.read(112)==expected, age
+    finally:
+        host.close()
+
+
+def check_print(pdf, text, directory):
+    # At 144 dpi one PDF point is two pixels. Use the actual rendered fills.
+    subprocess.run(['pdftoppm','-r','144','-singlefile','-png',pdf,directory/'page'],check=True)
+    page = Image.open(directory/'page.png').convert('RGB')
+    assert page.size==(2382,1684), page.size
+    colours = re.findall(r'#[A-F0-9]{6}',text)
+    assert len(colours)==12
+    for i,code in enumerate(colours):
+        row,col = divmod(i,3)
+        pixel = page.getpixel((2*(940+90*col),2*(125+91*row+52)))
+        assert all(abs(a-b)<=1 for a,b in zip(pixel,bytes.fromhex(code[1:]))), code
+    # Measure between the two blade marks, then the two petiole marks.
+    for start,end in [((38,167),(236,167)),((172,306),(172,405))]:
+        for x,y in (start,end):
+            assert min(page.getpixel((2*x+u,2*y+v))[0] for u in (-1,0,1)
+                       for v in (-1,0,1))<150, (x,y)
+
+
+if __name__=='__main__':
+    pdf = HERE/'japanese-maple-a3.pdf'
+    text = subprocess.check_output(['pdftotext','-raw',pdf,'-'],text=True)
+    assert text.count('\f')==1
+    with TemporaryDirectory() as tmp:
+        check_forth(text,Path(tmp))
+        check_print(pdf,text,Path(tmp))
+    print('One A3 page, 12 sRGB swatches, leaf dimensions and seven zForth ages verified.')

@@ -1,7 +1,13 @@
-"""Generate the A3 field guide with Python 3, ReportLab and Lato."""
+"""Generate the A3 field guide with ReportLab, Shapely and the level’s Blender generator."""
 from math import sin, cos, radians
 from pathlib import Path
-from random import Random
+import json
+import re
+import subprocess
+from tempfile import TemporaryDirectory
+
+from shapely import Polygon, box as clip_box, union_all
+from reportlab import rl_config
 from reportlab.lib.colors import HexColor
 from reportlab.lib.pagesizes import A3, landscape
 from reportlab.lib.units import mm
@@ -9,11 +15,40 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen.canvas import Canvas
 
+HERE = Path(__file__).resolve().parent
+with TemporaryDirectory() as directory:
+    data = Path(directory)/'wood.json'
+    subprocess.run(['blender','--background','--factory-startup','--python-exit-code','1',
+                    '--python',str(HERE/'profiles.py'),'--',str(data)],check=True)
+    wood = json.loads(data.read_text())
+
+# Print the actual words from the standalone level. Only line breaks change.
+level = (HERE.parents[2]/'wflevels/japanese_maple-standalone.iff').read_bytes()
+
+
+def word(name):
+    definitions = re.findall(rb': '+name.encode()+rb' [^;\x00]+;',level)
+    assert len(definitions)==1, name
+    return definitions[0].decode('ascii')
+
+
+ramp = word('m-ramp').split()
+ramp_lines = [' '.join(ramp[:2]),'  '+' '.join(ramp[2:8]),'  '+' '.join(ramp[8:])]
+weights = word('m-weights').split()
+end = weights.index('112')
+start = max(i for i in range(end) if weights[i]=='write-mailbox')+1
+weight_lines = [' '.join(weights[start:end]),' '.join(weights[end:end+2])]
+assert ramp[2:4]==['121','read-mailbox']
+assert weight_lines[1]=='112 write-mailbox'
+
 W, H = landscape(A3)
 for style in ['Regular', 'Bold', 'Black', 'Italic']:
     pdfmetrics.registerFont(TTFont(style, '/usr/share/fonts/truetype/lato/Lato-'+style+'.ttf'))
-pdf = Canvas(str(Path(__file__).with_name('japanese-maple-a3.pdf')), pagesize=(W,H), invariant=1)
-pdf.setTitle('Japanese maple | Leaf anatomy, seasonal colour and procedural growth')
+pdfmetrics.registerFont(TTFont('Mono','/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf'))
+rl_config.useA85 = False  # Keep binary PDF streams compact.
+pdf = Canvas(str(HERE/'japanese-maple-a3.pdf'), pagesize=(W,H), invariant=1)
+pdf.setTitle('Japanese maple | Leaf anatomy, trunk growth and zForth')
+pdf.setAuthor('World Foundry')
 ink, cream, lime, red = '#173C36', '#FFF8E3', '#CCE19D', '#A43829'
 sand = '#F6EFDE'
 
@@ -94,18 +129,34 @@ def leaf(x,y,width,fill,vein,n=7,angle=0,stalk=0,opening=1,stem=red):
 
 
 box(0,0,W,H,ink)
-label(22,43,'JAPANESE MAPLE',34,'Black',cream)
-label(417,43,'Acer palmatum',27,'Italic',lime)
-label(W-22,41,'A field guide for procedural modelling',20,'Bold',cream,'right')
-box(0,63,W,487,'#FFFFFF')
-pdf.drawImage(str(Path(__file__).with_name('autumn-maple.png')),
-              290,H-603,525,525,mask='auto')
+label(22,41,'JAPANESE MAPLE',33,'Black',cream)
+label(390,40,'Acer palmatum',26,'Italic',lime)
+label(W-22,39,'A field guide to procedural growth',19,'Bold',cream,'right')
+box(0,58,W,443,'#FFFFFF')
+pdf.drawImage(str(HERE/'autumn-maple.png'),304,H-547,482,482,mask='auto')
+
+# Feature names refer to the illustration. Dimensions below refer to the model.
+def leader(x,y,tx,ty,end,text):
+    label(x,y,text,13,'Black',red)
+    start=x if tx>x else x+pdfmetrics.stringWidth(text,'Black',13)
+    line((start,y+6),(end,y+6),red,.85)
+    line((end,y+6),(tx,ty),red,.85)
+    dot(tx,ty,3.4,cream)
+    dot(tx,ty,2.1,red)
+
+
+leader(363,416,605,305,473,'LOW FORK  [3]')
+label(363,439,f"{wood['fork']:.2f} m above the grid",13,'Bold')
+leader(681,433,588,451,673,'ROOT FLARE  [4]')
+label(681,456,f"{wood['roots']} modelled roots",13,'Bold')
 
 # All dimensions in the left panel are in physical points.
-label(22,100,'LEAF ANATOMY',22,'Black')
-label(22,124,'Typical dimensions from HortFlora [1]',14)
-label(22,153,'Seven-lobed leaf',16,'Bold')
-label(284,153,'Print at 100%',14,'Bold',red,'right')
+label(22,91,'LEAF ANATOMY',22,'Black')
+label(22,113,'Garden leaf measurements [1]',14)
+label(22,139,'Seven-lobed leaf',16,'Bold')
+label(284,139,'Print at 100%',14,'Bold',red,'right')
+pdf.saveState()
+pdf.translate(0,23)
 cx,cy = 137,329
 half = 35*mm
 leaf(cx,cy,2*half,'#478044','#D7E397',stalk=half)
@@ -123,43 +174,49 @@ label(242,215,'Toothed',13,'Bold',red)
 label(242,231,'edge',13,'Bold',red)
 line((100,314),(43,365),red)
 label(23,383,'Main vein',14,'Bold',red)
-label(23,456,'Blade width 50–100 mm',15,'Bold')
-label(23,477,'Petiole length 30–40 mm',15,'Bold')
-for x,n in [(233,5),(296,7)]:
-    leaf(x,476,47,'#548348','#D9E697',n,stalk=12)
-    label(x,505,str(n)+' lobes',13,'Bold',ink,'center')
-label(23,528,'The middle lobe is usually the longest. [1]',13)
+pdf.restoreState()
+label(22,427,'Blade width 50–100 mm',15,'Bold')
+label(22,448,'Petiole length 30–40 mm',15,'Bold')
+for x,n in [(227,5),(288,7)]:
+    leaf(x,439,47,'#548348','#D9E697',n,stalk=12)
+    label(x,467,str(n)+' lobes',13,'Bold',ink,'center')
+label(22,483,'Leaves grow in opposite pairs on young shoots. [2]',12.5)
 
-label(820,100,'SEASONAL PALETTE',22,'Black')
-label(820,124,'One green-leaved form • artist-selected sRGB',15)
+label(807,91,'SEASONAL PALETTE',22,'Black')
+label(807,113,'A green-leaved form   •   Artist’s sRGB swatches',14)
 seasons = [
     ('Spring','New leaves unfold.',['#72873D','#AAC854','#DCEB88']),
     ('Summer','The canopy fills out.',['#204E35','#407D41','#8DB953']),
     ('Autumn','Leaves change at different rates.',['#F4B533','#E35F21','#B31C2C']),
     ('Winter','Bare shoots carry next year’s buds.',['#49362F','#926044','#AF3640'])]
 for i,(name,caption,colours) in enumerate(seasons):
-    y = 138+101*i
-    box(815,y,357,94,sand,9)
-    label(826,y+21,name,16,'Black',red if i==2 else ink)
-    label(919,y+21,caption,13.5)
+    y = 125+91*i
+    box(804,y,365,86,sand,7)
+    label(816,y+19,name,16,'Black',red if i==2 else ink)
+    label(906,y+19,caption,13.5)
     if i<3:
-        leaf(862,y+70,60,colours[1],colours[2] if i!=2 else colours[0],angle=12,stalk=17)
+        leaf(851,y+63,55,colours[1],colours[2] if i!=2 else colours[0],angle=12,stalk=16)
     else:
+        pdf.saveState()
+        pdf.translate(-11,6)
         line((853,y+85),(872,y+38),colours[0],5)
         for u,v in [(860,y+69),(867,y+52)]:
             for sign in [-1,1]:
                 line((u,v),(u+sign*16,v-13),colours[1],3)
                 line((u+sign*16,v-13),(u+sign*19,v-20),colours[2],6)
         line((872,y+38),(875,y+32),colours[2],7)
+        pdf.restoreState()
     names = [['Shade','Midtone','Sunlit']]*2+[['Gold','Orange','Scarlet'],['Old bark','Twig','Bud']]
     for j,c in enumerate(colours):
-        x = 946+j*89
-        label(x,y+42,names[i][j],13,'Bold',ink,'center')
-        box(x-36,y+48,72,21,c,4)
-        label(x,y+85,c,13,'Bold',ink,'center')
+        x = 940+j*90
+        label(x,y+37,names[i][j],13,'Bold',ink,'center')
+        box(x-36,y+42,72,21,c,4)
+        label(x,y+78,c,13,'Bold',ink,'center')
 
-label(22,587,'ONE LEAF THROUGH THE YEAR',18,'Black',cream)
-label(W-22,587,'Model targets • flat blade width',15,'Bold',lime,'right')
+label(22,531,'ONE LEAF THROUGH THE YEAR',17,'Black',cream)
+label(W-22,531,'Model targets   •   Flat blade width',14,'Bold',lime,'right')
+pdf.saveState()
+pdf.translate(0,61)
 # Flat blade width and petiole length in mm, then projected opening and pose.
 stages = [
     ('Winter bud',0,0,0,0,'#AF3640','Outline already formed [5]'),
@@ -192,62 +249,70 @@ for j,(name,width,petiole,opening,angle,fill,caption) in enumerate(stages):
     label(x,700,title,15,'Bold',cream,'center')
     label(x,718,caption,12.5,'Regular',lime,'center')
 
-line((22,731),(W-22,731),lime,.6)
-steps = [
-    ('Shape the crown',['Grow towards nearby targets.','Remove those reached. [3]']),
-    ('Choose shoots',['Favour well-lit buds and slow','shaded shoots. [4]']),
-    ('Build the blade',['Keep the same lobes as the','blade opens and grows.']),
-    ('Place opposite pairs',['Attach two leaves at each','node on the young twig. [2]'])]
-for j,(title,lines) in enumerate(steps):
-    x = 100+290*j
-    label(x,754,title,16,'Bold',lime)
-    for k,s in enumerate(lines):
-        label(x,773+16*k,s,13.5,'Regular',cream)
+pdf.restoreState()
 
-# Place each diagram in a common strip beside its description.
-def icon_frame(x,cx,cy):
-    pdf.saveState()
-    pdf.translate(x,H-766)
-    pdf.scale(.7,.7)
-    pdf.translate(-cx,cy-H)
+# Orthographic front views of the lower two metres at one common scale.
+box(0,668,W,139,sand)
+label(22,691,'TRUNK GROWTH',17,'Black')
+label(431,690,'Lower 2 m   •   Seed 42',13,'Bold',red,'right')
+line((449,683),(449,794),'#C5C4A8',.8)
+label(22,709,'Base width',12.5,'Bold')
+label(22,723,'at each age',12.5)
 
 
-icon_frame(57,475,540)
-rng = Random(4)
-for _ in range(82):
-    x,y = rng.uniform(-51,51),rng.uniform(-22,22)
-    if (x/51)**2+(y/22)**2<1:
-        dot(475+x,529+y,1.5,lime)
-for a,b in [((475,573),(474,542)),((474,542),(447,532)),((474,542),(495,526)),
-            ((447,532),(440,518)),((447,532),(431,536)),((495,526),(511,531))]:
-    line(a,b,cream,2)
-pdf.restoreState()
-icon_frame(347,475,630)
-dot(508,604,9,'#F4B533')
-for a,b in [((465,661),(466,634)),((466,634),(487,604)),((466,634),(441,620)),
-            ((476,620),(470,604))]:
-    line(a,b,cream,3)
-    dot(*b,4,lime)
-pdf.restoreState()
-icon_frame(637,727,640)
-leaf(727,660,78,'#DF6324',cream,stalk=17)
-pdf.restoreState()
-icon_frame(927,1024,643)
-line((1024,674),(1024,611),'#DFAF74',4)
-for y in [624,661]:
-    for sign in [-1,1]:
-        leaf(1024+sign*27,y,32,'#9FCA73',cream,5,sign*90,27)
-    dot(1024,y,3,cream)
-pdf.restoreState()
-line((22,803),(W-22,803),lime,.6)
+def profile(x,ground,item):
+    # Merge projected faces so the PDF contains a single vector silhouette
+    # without the seams of thousands of separate triangles.
+    faces = [Polygon(points).convex_hull for points in item['faces']]
+    solid = union_all([p for p in faces if p.area > 1e-11],grid_size=.0001)
+    solid = solid.intersection(clip_box(-1.4,0,1.4,2)).simplify(.001)
+    path = pdf.beginPath()
+    for part in getattr(solid,'geoms',[solid]):
+        if part.geom_type!='Polygon':
+            continue
+        for ring in [part.exterior,*part.interiors]:
+            for i,(u,v) in enumerate(ring.coords):
+                (path.lineTo if i else path.moveTo)(x+30*u,H-ground+30*v)
+            path.close()
+    pdf.setFillColor(HexColor(ink))
+    pdf.drawPath(path,fill=1,stroke=0)
+    line((x-42,ground),(x+42,ground),ink,.65)
+    label(x,ground+17,f"{item['age']} s",13,'Black',red,'center')
+    label(x,ground+32,f"{100*item['width']:.1f} cm",12.5,'Bold',ink,'center')
+
+
+for i,item in enumerate(wood['profiles']):
+    profile(65+108*i,766,item)
+
+label(469,691,'TREE SETTINGS',17,'Black')
+label(469,714,'Live in the level',13,'Black',red)
+label(469,731,'Adjust age, speed, seed and sway.',13.5)
+label(469,753,'Proposed tree forms',13,'Black',red)
+label(469,770,'Upright   /   Gnarled   /   Spreading',13.5,'Bold')
+label(469,787,'Vary bend, fork height and root flare.',13)
+
+# Two verbatim fragments, with notes outside the code as on the lamp poster.
+box(724,668,W-724,139,'#102F2A')
+label(743,691,'POSE BLENDING IN zFORTH',17,'Black',cream)
+label(W-22,690,'Cell 121 holds age in seconds',12.5,'Bold',lime,'right')
+for i,s in enumerate(ramp_lines):
+    label(743,714+15*i,s,12,'Mono',cream)
+for i,s in enumerate(weight_lines):
+    label(743,771+15*i,s,12,'Mono',cream)
+line((990,705),(990,793),'#5B8070',.7)
+for i,s in enumerate(['Enter duration, then start.','The result runs from 0 to 1.']):
+    label(1004,717+i*16,s,12.5,'Regular',lime)
+for i,s in enumerate(['At 45 s, the 30 s and 60 s','poses blend equally. Cell 112','holds the 30 s weight, 0.5.']):
+    label(1004,756+i*16,s,12.5,'Regular',lime)
+
 sources = [
     ('[1] HortFlora • Acer palmatum','https://hortflora.rbg.vic.gov.au/taxon/ad9c508e-5340-11e7-b82b-005056b0018f'),
     ('[2] Oregon State • Leaf form','https://landscapeplants.oregonstate.edu/plants/acer-palmatum'),
-    ('[3] Runions • Space colonization','https://algorithmicbotany.org/papers/runionsa.th2008.html'),
-    ('[4] Palubicki et al. • Tree models','https://algorithmicbotany.org/papers/selforg.sig2009.html'),
+    ('[3] Arnold Arboretum • Twisted trees','https://arboretum.harvard.edu/stories/twisted-trees-in-the-arboretum/'),
+    ('[4] Bonsai Tonight • Surface roots','https://bonsaitonight.com/2016/08/09/what-to-look-for-in-surface-roots/'),
     ('[5] Critchfield • Maple buds, p. 264','https://research.fs.usda.gov/download/treesearch/32750.pdf#page=26')]
-for i,(title,url) in enumerate(sources):
-    x,y = 22+230*i,827
+for x,(title,url) in zip([22,235,448,704,947],sources):
+    y = 829
     label(x,y,title,12,'Regular',cream)
-    pdf.linkURL(url,(x,H-y-3,x+225,H-y+12))
+    pdf.linkURL(url,(x,H-y-3,x+pdfmetrics.stringWidth(title,'Regular',12),H-y+12))
 pdf.save()

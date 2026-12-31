@@ -1,10 +1,29 @@
 # Generating a Japanese maple
 
-[Open the landscape A3 field guide](japanese-maple-a3.pdf). Print at actual size and check the width between the dimension marks with a ruler. Run `python3 generate.py` with ReportLab and the Debian Lato font package to rebuild the poster. The script draws the leaves and diagrams and embeds the transparent tree illustration from `autumn-maple.png`. The tree growth steps below are a proposal for a 3D generator.
+[Open the landscape A3 field guide](japanese-maple-a3.pdf). Print at actual size and check the width between the dimension marks with a ruler. The central autumn illustration shows the low fork and root flare. The smaller profiles below come from the [Japanese maple level](../../../wflevels/japanese_maple/README.md) and share a scale. Each shows the bottom two metres of the stem, roots and first two boughs. Width is the horizontal span of the lowest trunk ring, excluding the projecting roots.
+
+See the [trunk comparison and proposed settings](../../plans/2026-12-31-japanese-maple-trunk.md) for the complete measurements. The shape presets on the poster are proposals. The current level uses one branching structure. The camera tour, speed, starting age, seed, visibility, sway and seasonal palette are live controls.
 
 See [how a Japanese maple leaf grows](../../investigations/2026-12-31-japanese-maple-growth.md) for the evidence, animation targets and folding model behind the seven stages. The main anatomy drawing prints at actual size. The growth sequence uses a smaller common scale with a magnified view of the emerging leaf.
 
-## Start with the silhouette
+## How the level blends two poses
+
+The poster reproduces `m-ramp` and an excerpt of `m-weights` from the shipped level. The [director](../../../wflevels/japanese_maple/director.py) reads simulation age in seconds from mailbox 121. A call to `m-ramp` takes the duration followed by the starting age and returns progress clamped to the interval from 0 to 1.
+
+At 45 seconds the ramp from 10 to 30 seconds has finished. The ramp from 30 to 60 seconds is halfway through. Subtracting the second value from the first leaves 0.5 for the 30-second shape in mailbox 112. The 60-second shape receives the other half. The same calculation drives the trunk, branches and leaves.
+
+## Rebuild and check
+
+Run these commands from this directory with Blender, Python 3, ReportLab, Shapely 2, Lato and DejaVu Sans Mono installed. The check also uses Poppler, Pillow and a C compiler.
+
+```sh
+python3 generate.py
+python3 check.py
+```
+
+The generator runs [profiles.py](profiles.py) in Blender, merges the projected faces into vector silhouettes and checks the printed tokens against the director in [the standalone level](../../../wflevels/japanese_maple-standalone.iff). The test runs the text extracted from the final PDF with the [swarming poster’s zForth host](../swarming-poster/zfhost.py). The large tree is the original transparent illustration from `autumn-maple.png`.
+
+## Other ways to generate the crown
 
 For a still tree, I would use [Runions’ space colonization algorithm](https://algorithmicbotany.org/papers/runionsa.th2008.html). An artist can change the outline by moving target points. For a tree that grows over several seasons, [Palubicki and colleagues’ self-organizing model](https://algorithmicbotany.org/papers/selforg.sig2009.html) adds competition for light and redistribution of growth among shoots. This makes sense when the tree must react to pruning or shade.
 
