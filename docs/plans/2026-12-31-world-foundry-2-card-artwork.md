@@ -1,188 +1,269 @@
 # World Foundry 2.0 card artwork
 
-Give every card in the [release preview](../release-2/index.html) a picture that explains what the reader can do or see. The first test is whether someone can tell **which way a face points, what rotated, or what changed** at phone size.
+**98 feature proofs and 74 demo previews** for the [release page](../release-2/index.html). Review each image at card size, then compare it with the brief. The diagrams explain behaviour. The Blender studies illustrate form, materials and light. Only captures show the software running.
 
-**172 cards** at the December 31 inventory comprise 98 [features](../release-2/features.js) and 74 [demos](../release-2/demos.js). The features currently use 23 images, 68 shared symbol treatments and seven code samples. All demos have images. This plan supersedes the symbol and code fallback in the [release page plan](2026-12-31-world-foundry-2-release-page.md#artwork-and-maintenance).
-
-![Blender round trip pairs the same lighthouse in wireframe and shaded views with export and import arrows.](../release-2/media/blender_round_trip.webp)
-
-*Blender round trip sets the scale. The silhouette stays fixed while the rendering changes. Both arrows carry meaning.*
+[Graphics](#graphics) · [Settings](#settings) · [Platforms](#platforms) · [Editor](#editor) · [Engine](#engine) · [Tools](#tools) · [Scripting](#scripting) · [Languages](#languages) · [Demos](#demo-review)
 
 ## First proof sheet
 
-Start with six real cards in a working gallery. Review them together at desktop and phone widths before making the rest.
+| Backface culling | Deformed surfaces |
+|---|---|
+| <img src="2026-12-31-world-foundry-2-card-artwork/backface-culling.svg" width="402" alt="The camera sees the front face. The other face points away."> | <img src="2026-12-31-world-foundry-2-card-artwork/deformed-surfaces.svg" width="402" alt="The normal turns with a tilted face."> |
 
-1. **Backface culling** establishes the camera, face winding, outward normals and the distinction between visible and discarded geometry. Check facing against the actual camera and winding convention.
-2. **Deformed surfaces** reuses that visual language for changing face normals. Construct each normal from the triangle edges after deformation. Keep the two poses registered.
-3. **Transform gizmos** uses the editor’s axis directions and colours. Draw the rotation arc in the plane perpendicular to the active axis. Leave the pivot fixed.
-4. **Phong highlights** tests a fresh 3D render with a vector overlay. Check the highlight against the World Foundry shader with matched lighting.
-5. **Forth** tests a diagram above selectable code. All seven language cards keep their comparable mailbox 100 → 101 examples and equal prominence.
-6. **Touch controls** tests a real interface capture on the single condo walkthrough. Check the controls remain recognizable at the smallest width.
+| Transform gizmos | Phong highlights |
+|---|---|
+| <img src="2026-12-31-world-foundry-2-card-artwork/transform-gizmos.svg" width="402" alt="Three translation axes and a rotation about the upright axis."> | <img src="2026-12-31-world-foundry-2-card-artwork/phong-highlights.webp" width="402" alt="Two spheres share the same low-poly mesh. Flat normals break the highlight into facets. Smooth normals carry it across face boundaries."> |
 
-## How to make the pictures
+| Forth | Touch controls |
+|---|---|
+| <img src="2026-12-31-world-foundry-2-card-artwork/forth.svg" width="402" alt="The value is below the destination index on the Forth stack."> | <img src="2026-12-31-world-foundry-2-card-artwork/touch-controls.svg" width="402" alt="A thumb drag moves the viewpoint while a second touch steers the camera."> |
 
-- **50 diagrams.** Draw editable SVGs with the established [World Foundry palette](../release-2/palette.html). Use line weight, dashes, arrowheads and silhouettes alongside colour. Put labels next to their targets. Reuse drawing primitives and vary the composition to fit each subject.
-- **11 renders.** Build new scenes, poses and camera angles in Blender or World Foundry. Save camera, lighting and material settings with each reproducible scene. Use Blender for explanatory geometry and World Foundry for claims about shader output. Match the views and describe any approximation in the enlarged caption.
-- **36 captures.** Review the existing source first. Reframe or recapture whenever the subject is too small or the comparison needs another state. Keep exposure, pose, camera and scale fixed across comparisons. Use actual UI, remove private information and disable FPS overlays at capture time.
-- **One retained illustration.** Keep the [editable lighthouse](../release-2/blender_round_trip.svg) as a reference. A generic icon, a logo, or code alone leaves a card unfinished.
+The first pair tests whether the camera, face and normal are readable together. The middle pair compares a wireframe rotation with a shaded surface. The last pair tests small labels and gestures. For the seven languages, keep the selectable mailbox examples below the new drawings.
+
+## What is in this proof
+
+- **63 diagrams and one type study** cover geometry, interfaces, data flow and language behaviour. Some replace planned captures where a still frame would hide the behaviour. The original brief remains alongside each picture.
+- **Ten new Blender renders** show physical forms and material studies. Compare against World Foundry before using a study to document exact shader or physics behaviour.
+- **23 captures and one existing illustration** come from the editor, engine, device tests and the Blender round trip artwork.
+- **71 demo captures and three ramp drawings** cover the current [demo inventory](../release-2/demos.js). Keep one condo walkthrough. Treat HUDs, FPS counters and debug labels in archived proofs as publication blockers.
 
 ## Feature art list
 
 ### Graphics
 
-| Card | Artwork | Composition |
-|---|---|---|
-| Impasto shading | Render | Rake a narrow light across the café wall. Enlarge a patch of raised paint so the ridges cast visible shadows. |
-| Light filtering | Diagram | Draw two lamps beside a mushroom house. Only one radius reaches the roof. Dim the excluded lamp. |
-| Translucent materials | Capture | Frame overlapping Blue Jelly shrimp against a striped leaf so the leaf remains visible through both shells. |
-| Mipmapping | Capture | Compare distant Gompa roof tiles with mipmapping off and on at identical scale. Preserve a native pixel crop in the enlarged view. |
-| Cel shading | Render | Light a faceted teapot with three discrete shade bands. Leave a smoothly shaded sphere beside it for comparison. |
-| Watercolor wash | Capture | Frame the beech canopy against the sky. Crop in on the wash around leaf edges. |
-| Phong highlights | Render | Sweep a tight highlight across a low-poly sphere. Overlay two vertex normals and the interpolated direction inside one face. |
-| Brushed metal | Render | Compare circular and elongated reflections on the same tourbillon ring under one lamp. |
-| Local lamps | Render | Place two lamps at opposite ends of a dark corridor. Outline one lamp’s reach on the floor. |
-| Strip lights | Render | Reflect a long luminous strip in a curved metal rail alongside a point reflection. |
-| Calculated shadows | Render | Put a ring and a capsule between a lamp and a plane. Show each projected shadow and one boundary ray. |
-| Ambient light from Blender | Capture | Match a Blender camera to the runtime camera. Compare the same shaded alcove with identical ambient settings. |
-| Key lighting | Capture | Split a Snowgoons character down the centre with directional light off and on. Keep the silhouette fixed. |
-| Backface culling | Diagram | Show a camera facing a folded pair of triangles. Put a normal on each face and dash the face rejected in the camera view. |
-| Deformed surfaces | Diagram | Bend a triangular strip. Show an old dashed normal and a new perpendicular normal rooted at the same face centre. |
+| <a id="graphics"></a>Proof | Card and art direction |
+|---|---|
+| <img src="2026-12-31-world-foundry-2-card-artwork/impasto-shading.webp" width="352" alt="Raised strokes form a sun over a ridge. Side lighting reveals the thickness of each stroke."> | **Impasto shading** · Blender render<br>Raised strokes form a sun over a ridge. Side lighting reveals the thickness of each stroke.<br>**Brief** · Rake a narrow light across the café wall. Enlarge a patch of raised paint so the ridges cast visible shadows. |
+| <img src="2026-12-31-world-foundry-2-card-artwork/light-filtering.svg" width="352" alt="One light reaches the cottage and the other falls short."> | **Light filtering** · Diagram<br>One light reaches the cottage and the other falls short.<br>**Brief** · Draw two lamps beside a mushroom house. Only one radius reaches the roof. Dim the excluded lamp. |
+| <img src="../release-2/media/aquarium_blue_shrimp.webp" width="352" alt="Translucent materials · Blue shrimp against a planted tank. Bring the overlapping shells closer for the final crop."> | **Translucent materials** · Capture<br>Blue shrimp against a planted tank. Bring the overlapping shells closer for the final crop.<br>**Brief** · Frame overlapping Blue Jelly shrimp against a striped leaf so the leaf remains visible through both shells. |
+| <img src="2026-12-31-world-foundry-2-card-artwork/mipmapping.svg" width="352" alt="A checkerboard texture sampled from successively smaller levels."> | **Mipmapping** · Diagram<br>Four progressively smaller texture levels. Check the [Gompa view with mipmaps](../diagnostics/2026-12-06-gompa-production-mip/matched-evidence/on/run-1/idle.png) against [the same view without](../diagnostics/2026-12-06-gompa-production-mip/matched-evidence/off1/run-1/idle.png).<br>**Brief** · Compare distant Gompa roof tiles with mipmapping off and on at identical scale. Preserve a native pixel crop in the enlarged view. |
+| <img src="2026-12-31-world-foundry-2-card-artwork/cel-shading.webp" width="352" alt="Three face-colour bands on the Blender monkey beside a smooth sphere."> | **Cel shading** · Blender render<br>Three face-colour bands on the Blender monkey beside a smooth sphere.<br>**Brief** · Light a faceted teapot with three discrete shade bands. Leave a smoothly shaded sphere beside it for comparison. |
+| <img src="2026-12-22-walden-pond/desktop/wash100.png" width="352" alt="Watercolor wash · Walden Pond with the wash at full strength. Compare the lighter wash."> | **Watercolor wash** · Capture<br>Walden Pond with the wash at full strength. Compare the [lighter wash](2026-12-22-walden-pond/desktop/wash25.png).<br>**Brief** · Frame the beech canopy against the sky. Crop in on the wash around leaf edges. |
+| <img src="2026-12-31-world-foundry-2-card-artwork/phong-highlights.webp" width="352" alt="Two spheres share the same low-poly mesh. Flat normals break the highlight into facets. Smooth normals carry it across face boundaries."> | **Phong highlights** · Blender render<br>Two spheres share the same low-poly mesh. Flat normals break the highlight into facets. Smooth normals carry it across face boundaries.<br>**Brief** · Sweep a tight highlight across a low-poly sphere. Overlay two vertex normals and the interpolated direction inside one face. |
+| <img src="2026-12-31-world-foundry-2-card-artwork/brushed-metal.webp" width="352" alt="Two matching gold watch rings under the same lights. The right ring uses anisotropic reflections."> | **Brushed metal** · Blender render<br>Two matching gold watch rings under the same lights. The right ring uses anisotropic reflections.<br>**Brief** · Compare circular and elongated reflections on the same tourbillon ring under one lamp. |
+| <img src="2026-12-31-world-foundry-2-card-artwork/local-lamps.webp" width="352" alt="A warm lamp and a cool lamp illuminate separate pools on the tiled floor."> | **Local lamps** · Blender render<br>A warm lamp and a cool lamp illuminate separate pools on the tiled floor.<br>**Brief** · Place two lamps at opposite ends of a dark corridor. Outline one lamp’s reach on the floor. |
+| <img src="2026-12-31-world-foundry-2-card-artwork/strip-lights.webp" width="352" alt="A luminous strip draws long reflections on the rails. A small warm source adds a compact highlight."> | **Strip lights** · Blender render<br>A luminous strip draws long reflections on the rails. A small warm source adds a compact highlight.<br>**Brief** · Reflect a long luminous strip in a curved metal rail alongside a point reflection. |
+| <img src="2026-12-31-world-foundry-2-card-artwork/calculated-shadows.webp" width="352" alt="Compare a ring, capsule and ball under a single key light. The projected silhouettes explain the occluder shapes."> | **Calculated shadows** · Blender render<br>Compare a ring, capsule and ball under a single key light. The projected silhouettes explain the occluder shapes.<br>**Brief** · Put a ring and a capsule between a lamp and a plane. Show each projected shadow and one boundary ray. |
+| <img src="2026-12-31-world-foundry-2-card-artwork/ambient-light-from-blender.svg" width="352" alt="Matched ambient illumination in an authoring viewport and a player."> | **Ambient light from Blender** · Diagram<br>Matched ambient illumination in an authoring viewport and a player.<br>**Brief** · Match a Blender camera to the runtime camera. Compare the same shaded alcove with identical ambient settings. |
+| <img src="2026-12-31-world-foundry-2-card-artwork/key-lighting.svg" width="352" alt="Directional rays illuminate one side of a solid and project a shadow."> | **Key lighting** · Diagram<br>Parallel rays and the projected shadow show the light direction. Compare Snowgoons [before](2026-09-20-relight-swept-levels/snowgoons-before.png) and [after](2026-09-20-relight-swept-levels/snowgoons-after.png) relighting.<br>**Brief** · Split a Snowgoons character down the centre with directional light off and on. Keep the silhouette fixed. |
+| <img src="2026-12-31-world-foundry-2-card-artwork/backface-culling.svg" width="352" alt="The camera sees the front face. The other face points away."> | **Backface culling** · Diagram<br>The camera sees the front face. The other face points away.<br>**Brief** · Show a camera facing a folded pair of triangles. Put a normal on each face and dash the face rejected in the camera view. |
+| <img src="2026-12-31-world-foundry-2-card-artwork/deformed-surfaces.svg" width="352" alt="The normal turns with a tilted face."> | **Deformed surfaces** · Diagram<br>The normal turns with a tilted face.<br>**Brief** · Bend a triangular strip. Show an old dashed normal and a new perpendicular normal rooted at the same face centre. |
 
 ### Settings
 
-| Card | Artwork | Composition |
-|---|---|---|
-| Time of day | Capture | Lock the Walden camera and split the pond between noon and sunset along the clock hand. |
-| Live level settings | Capture | Show the Japanese Maple age control between two growth stages from one camera. |
-| Shared TV scene picker | Capture | Crop to the focused tile, its immediate neighbours and the transition between Clocks and Aquarium. |
-| Object picker | Capture | Keep the selected object, highlight and corresponding property row together in one crop. |
-| Color picker | Capture | Show a picker selection beside the same object before and after the change. Keep the selected swatch visible. |
-| Show framerate | Capture | Crop to the graphics setting and its switch. Keep the gameplay counter outside the picture. |
-| About sheets | Capture | Pair an Aquarium subject with its own open information sheet. Crop to its heading and first readable fact. |
-| Hold to repeat | Diagram | Draw one sustained key press over a slider. Space the first step, initial delay and repeating steps along the track. |
-| Desktop navigation | Diagram | Connect a pointer selecting a menu row with the Backspace key returning to the parent screen. |
-| Short menu presses | Diagram | Place a narrow input pulse between two frame ticks and mark the next menu response. |
-| Readable menus | Render | Typeset similar glyphs such as I, l and 1 in the actual menu face at large scale above one real menu row. |
-| Loading progress | Capture | Sample two points from one Clocks load. Keep the progress indicator and scene identity aligned. |
-| Property catalog | Diagram | Connect one property definition to two objects with independent sliders set to different positions. |
-| Level menu | Capture | Frame a bundle menu over gameplay with a highlighted destination and a small inset of that level. |
+| <a id="settings"></a>Proof | Card and art direction |
+|---|---|
+| <img src="2026-12-22-walden-pond/desktop/1200.png" width="352" alt="Time of day · Walden’s clock at noon. Compare the morning position using the same camera."> | **Time of day** · Capture<br>Walden’s clock at noon. Compare the [morning position](2026-12-22-walden-pond/desktop/0735.png) using the same camera.<br>**Brief** · Lock the Walden camera and split the pond between noon and sunset along the clock hand. |
+| <img src="2026-12-31-japanese-maple/settings.png" width="352" alt="Live level settings · The Japanese Maple growth control and its five growth stages."> | **Live level settings** · Capture<br>The Japanese Maple growth control and its [five growth stages](2026-12-31-japanese-maple/growth.png).<br>**Brief** · Show the Japanese Maple age control between two growth stages from one camera. |
+| <img src="../release-2/media/tv_picker.webp" width="352" alt="Shared TV scene picker · Clocks navigation beside the selected clock preview."> | **Shared TV scene picker** · Capture<br>Clocks navigation beside the selected clock preview.<br>**Brief** · Crop to the focused tile, its immediate neighbours and the transition between Clocks and Aquarium. |
+| <img src="../release-2/media/object_picker.webp" width="352" alt="Object picker · The on-device object list with a highlighted selection."> | **Object picker** · Capture<br>The on-device object list with a highlighted selection.<br>**Brief** · Keep the selected object, highlight and corresponding property row together in one crop. |
+| <img src="2026-10-06-runtime-colour-picker/evidence/colour-palette-phone.png" width="138" alt="Color picker · Phone palette with the custom colour view available for comparison."> | **Color picker** · Capture<br>Phone palette with the [custom colour view](2026-10-06-runtime-colour-picker/evidence/colour-custom-phone.png) available for comparison.<br>**Brief** · Show a picker selection beside the same object before and after the change. Keep the selected swatch visible. |
+| <img src="../diagnostics/2026-12-07-arowana-level/device-settings-frames/fps-off-form.jpg" width="352" alt="Show framerate · The graphics page with the framerate counter switched off."> | **Show framerate** · Capture<br>The graphics page with the framerate counter switched off.<br>**Brief** · Crop to the graphics setting and its switch. Keep the gameplay counter outside the picture. |
+| <img src="../diagnostics/about-pages-2026-12-21/monastery_village-landscape.png" width="352" alt="About sheets · Cloudgate Gompa’s information page with the scene name, artwork and description."> | **About sheets** · Capture<br>Cloudgate Gompa’s information page with the scene name, artwork and description.<br>**Brief** · Pair an Aquarium subject with its own open information sheet. Crop to its heading and first readable fact. |
+| <img src="2026-12-31-world-foundry-2-card-artwork/hold-to-repeat.svg" width="352" alt="Hold the key through the first delay to repeat the action."> | **Hold to repeat** · Diagram<br>Hold the key through the first delay to repeat the action.<br>**Brief** · Draw one sustained key press over a slider. Space the first step, initial delay and repeating steps along the track. |
+| <img src="2026-12-31-world-foundry-2-card-artwork/desktop-navigation.svg" width="352" alt="Select a row with a pointer and return using Backspace."> | **Desktop navigation** · Diagram<br>Select a row with a pointer and return using Backspace.<br>**Brief** · Connect a pointer selecting a menu row with the Backspace key returning to the parent screen. |
+| <img src="2026-12-31-world-foundry-2-card-artwork/short-menu-presses.svg" width="352" alt="A brief tap between two frame boundaries reaches the menu."> | **Short menu presses** · Diagram<br>A brief tap between two frame boundaries reaches the menu.<br>**Brief** · Place a narrow input pulse between two frame ticks and mark the next menu response. |
+| <img src="2026-12-31-world-foundry-2-card-artwork/readable-menus.svg" width="352" alt="Atkinson Hyperlegible Next distinguishes capital I, lowercase l, one, O and zero"> | **Readable menus** · Type study<br>Outlined glyphs from the project’s Atkinson Hyperlegible Next SemiBold font, followed by a sample menu row.<br>**Brief** · Typeset similar glyphs such as I, l and 1 in the actual menu face at large scale above one real menu row. |
+| <img src="2026-12-02-icelandic-cuckoo-village/loading-lava-p050-panel.png" width="352" alt="Loading progress · The loading bar from Yule Lads’ Cove. Compare early and late stages."> | **Loading progress** · Capture<br>The loading bar from Yule Lads’ Cove. Compare [early](2026-12-02-icelandic-cuckoo-village/loading-lava-p012-panel.png) and [late](2026-12-02-icelandic-cuckoo-village/loading-lava-p090-panel.png) stages.<br>**Brief** · Sample two points from one Clocks load. Keep the progress indicator and scene identity aligned. |
+| <img src="2026-12-31-world-foundry-2-card-artwork/property-catalog.svg" width="352" alt="Two objects receive one field definition and maintain independent values."> | **Property catalog** · Diagram<br>Two objects receive one field definition and maintain independent values.<br>**Brief** · Connect one property definition to two objects with independent sliders set to different positions. |
+| <img src="../diagnostics/aquarium-cast1-menu-latch-2026-11-22/menu-2-after-20ms-tap.png" width="352" alt="Level menu · The Aquarium bundle menu with a highlighted tank."> | **Level menu** · Capture<br>The Aquarium bundle menu with a highlighted tank.<br>**Brief** · Frame a bundle menu over gameplay with a highlighted destination and a small inset of that level. |
 
 ### Platforms
 
-| Card | Artwork | Composition |
-|---|---|---|
-| Browser player | Capture | Keep enough browser chrome around the running player to identify the host. Crop empty margins. |
-| Automatic TV resolution | Diagram | Nest an 800 × 450 sample grid in a TV outline beside the Auto selection. Mark it as the starting resolution. |
-| Android player | Capture | Place a real Android gameplay capture inside a simple landscape phone outline with a paired controller. |
-| Chromecast with Google TV | Diagram | Connect the remote’s OK button to button A and show a selected scene opening on TV. |
-| Google TV screensavers | Capture | Pair the same approved scene in portrait and landscape screensaver layouts. Preserve both compositions. |
-| Individual game apps | Capture | Show a game’s launcher icon and matching TV banner using actual packaged artwork. |
-| Touch controls | Capture | Frame the condo walkthrough with its touch controls visible. Mark the active thumb area without covering the door. |
+| <a id="platforms"></a>Proof | Card and art direction |
+|---|---|
+| <img src="../release-2/media/browser_player.webp" width="352" alt="Browser player · The lunar lander scene rendered by the browser player."> | **Browser player** · Capture<br>The lunar lander scene rendered by the browser player.<br>**Brief** · Keep enough browser chrome around the running player to identify the host. Crop empty margins. |
+| <img src="2026-12-31-world-foundry-2-card-artwork/automatic-tv-resolution.svg" width="352" alt="Initial grid of 800 by 450 pixels inside a television."> | **Automatic TV resolution** · Diagram<br>Initial grid of 800 by 450 pixels inside a television.<br>**Brief** · Nest an 800 × 450 sample grid in a TV outline beside the Auto selection. Mark it as the starting resolution. |
+| <img src="../diagnostics/tide-pixel-panel-final-2026-11-24/touch-frame-001.png" width="352" alt="Android player · Tide Harbour running on a phone with the touch controls visible."> | **Android player** · Capture<br>Tide Harbour running on a phone with the touch controls visible.<br>**Brief** · Place a real Android gameplay capture inside a simple landscape phone outline with a paired controller. |
+| <img src="2026-12-31-world-foundry-2-card-artwork/chromecast-with-google-tv.svg" width="352" alt="OK on the remote maps to button A to open a scene."> | **Chromecast with Google TV** · Diagram<br>OK on the remote maps to button A to open a scene.<br>**Brief** · Connect the remote’s OK button to button A and show a selected scene opening on TV. |
+| <img src="2026-12-31-world-foundry-2-card-artwork/google-tv-screensavers.svg" width="352" alt="The same landscape scene composed for wide and tall screens."> | **Google TV screensavers** · Diagram<br>The same landscape scene composed for wide and tall screens.<br>**Brief** · Pair the same approved scene in portrait and landscape screensaver layouts. Preserve both compositions. |
+| <img src="2026-10-02-android-wflogo-badge/set-c/condo/res/drawable/tv_banner.png" width="352" alt="Individual game apps · The condo TV banner with its matching launcher icon."> | **Individual game apps** · Capture<br>The condo TV banner with its [matching launcher icon](2026-10-02-android-wflogo-badge/set-c/condo/res/mipmap-hdpi/ic_launcher.png).<br>**Brief** · Show a game’s launcher icon and matching TV banner using actual packaged artwork. |
+| <img src="2026-12-31-world-foundry-2-card-artwork/touch-controls.svg" width="352" alt="A thumb drag moves the viewpoint while a second touch steers the camera."> | **Touch controls** · Diagram<br>Move with the left thumb and turn with the right. See the [touch interface on Android](../diagnostics/tide-pixel-panel-final-2026-11-24/touch-frame-001.png).<br>**Brief** · Frame the condo walkthrough with its touch controls visible. Mark the active thumb area without covering the door. |
 
 ### Editor
 
-| Card | Artwork | Composition |
-|---|---|---|
-| Edit together | Capture | Frame two collaborators selecting different objects in the same viewport. Use test identities. |
-| Browser editing | Capture | Keep the address bar, scene tree and selected actor visible. Use a clean local test session. |
-| Shared documents | Diagram | Split one room into two parallel edits, a moved chair and a new light. Reunite both in the merged room. |
-| Play in the editor | Capture | Frame gameplay between the editor panels. Show a selected live actor alongside its inspector. |
-| Voice and video | Capture | Keep the call controls beside a shared scene. Use consented test footage or avatars and remove private details. |
-| Markdown chat | Capture | Show a short formatted test message with emphasis and inline code next to its scene reference. |
-| Transform gizmos | Diagram | Wrap a selected mesh in labelled axis handles and a rotation arc. Ghost the starting pose and mark the pivot. |
-| Undo and redo | Diagram | Draw three object poses along an edit history. Trace one undo and a forward redo with separate arrows. |
-| Actor editing | Capture | Compare the actor tree before and after an addition. Show the preserved property after reopening the saved level. |
-| Level picker | Capture | Place the selected compiled level in the editor picker beside its newly opened scene. |
-| Scene debugging | Capture | Pair a bridge connection indicator and a watched field with the corresponding highlighted scene object. |
+| <a id="editor"></a>Proof | Card and art direction |
+|---|---|
+| <img src="../release-2/media/coedit.webp" width="352" alt="Edit together · A second session in the same Snowgoons world. A clearer shared selection would help."> | **Edit together** · Capture<br>A second session in the same Snowgoons world. A clearer shared selection would help.<br>**Brief** · Frame two collaborators selecting different objects in the same viewport. Use test identities. |
+| <img src="../release-2/media/browser_editor.webp" width="352" alt="Browser editing · The scene tree and inspector frame the web editor’s viewport. Move closer to the scene for the final capture."> | **Browser editing** · Capture<br>The scene tree and inspector frame the web editor’s viewport. Move closer to the scene for the final capture.<br>**Brief** · Keep the address bar, scene tree and selected actor visible. Use a clean local test session. |
+| <img src="2026-12-31-world-foundry-2-card-artwork/shared-documents.svg" width="352" alt="A moved block and a new light from two edits appear together."> | **Shared documents** · Diagram<br>A moved block and a new light from two edits appear together.<br>**Brief** · Split one room into two parallel edits, a moved chair and a new light. Reunite both in the merged room. |
+| <img src="../release-2/media/editor.webp" width="352" alt="Play in the editor · The game running between the editor panels in Snowgoons."> | **Play in the editor** · Capture<br>The game running between the editor panels in Snowgoons.<br>**Brief** · Frame gameplay between the editor panels. Show a selected live actor alongside its inspector. |
+| <img src="../release-2/media/video_call.webp" width="352" alt="Voice and video · Test video overlays in a shared scene."> | **Voice and video** · Capture<br>Test video overlays in a shared scene.<br>**Brief** · Keep the call controls beside a shared scene. Use consented test footage or avatars and remove private details. |
+| <img src="../release-2/media/chat.webp" width="352" alt="Markdown chat · The web editor with a chat panel over Snowgoons. Make the text larger for publication."> | **Markdown chat** · Capture<br>The web editor with a chat panel over Snowgoons. Make the text larger for publication.<br>**Brief** · Show a short formatted test message with emphasis and inline code next to its scene reference. |
+| <img src="2026-12-31-world-foundry-2-card-artwork/transform-gizmos.svg" width="352" alt="Three translation axes and a rotation about the upright axis."> | **Transform gizmos** · Diagram<br>Axis handles meet at the pivot. The arc shows a rotation around Z. Compare the [editor capture](../../tests/screenshots/wfedit_gizmo.png).<br>**Brief** · Wrap a selected mesh in labelled axis handles and a rotation arc. Ghost the starting pose and mark the pivot. |
+| <img src="2026-12-31-world-foundry-2-card-artwork/undo-and-redo.svg" width="352" alt="Reverse and replay a change to the orientation of one object."> | **Undo and redo** · Diagram<br>Reverse and replay a change to the orientation of one object.<br>**Brief** · Draw three object poses along an edit history. Trace one undo and a forward redo with separate arrows. |
+| <img src="screenshots/add_actor_result.png" width="352" alt="Actor editing · An actor added in the Snowgoons editor session."> | **Actor editing** · Capture<br>An actor added in the Snowgoons editor session.<br>**Brief** · Compare the actor tree before and after an addition. Show the preserved property after reopening the saved level. |
+| <img src="../../tests/screenshots/wfedit_open_browser.png" width="352" alt="Level picker · The level selection dialog inside wf-edit."> | **Level picker** · Capture<br>The level selection dialog inside wf-edit.<br>**Brief** · Place the selected compiled level in the editor picker beside its newly opened scene. |
+| <img src="2026-12-31-world-foundry-2-card-artwork/scene-debugging.svg" width="352" alt="A live bridge links a watched position to one selected actor."> | **Scene debugging** · Diagram<br>A live bridge links a watched position to one selected actor.<br>**Brief** · Pair a bridge connection indicator and a watched field with the corresponding highlighted scene object. |
 
 ### Engine
 
-| Card | Artwork | Composition |
-|---|---|---|
-| Jolt Physics | Render | Show three successive positions of a rolling marble striking stacked blocks. Use poses sampled from a physics run. |
-| Static mesh culling | Diagram | Look down on a camera frustum cutting through grouped buildings. Fade groups fully outside the view. |
-| Static mesh batching | Diagram | Colour-code compatible roof meshes and route them into a shared draw command. Leave a different material separate. |
-| Explicit engine limits | Diagram | Fill a row of actor slots. Connect the next attempted insertion to a real limit name from a diagnostic. |
-| Per-object scale | Render | Instance one wireframe chair at three sizes on a shared measuring grid. Keep the mesh topology visible. |
-| Frame stepping | Capture | Freeze three consecutive frames around a bouncing ball’s first contact. Mark the middle frame with a playhead. |
-| Embedded rendering | Capture | Frame a running level inside its host window. Preserve the boundary and one host control. |
-| Live object changes | Capture | Use the same camera for an empty plinth, a new prop and the prop after a live edit. |
-| Texture memory | Diagram | Follow a checker texture from CPU to GPU. Empty the source slot after upload while the textured cube stays visible. |
-| Device performance tiers | Capture | Use matched views of a chimney with smoke defaults from two verified device tiers. |
-| Resource diagnostics | Diagram | Plot lifetimes for three allocations from a trace. Highlight the resource still open at the end of the interval. |
-| Memory checks | Diagram | Draw a write crossing the end of a buffer into a patterned guard region. Flag the first invalid byte. |
-| Level memory budgets | Diagram | Compare the same level’s allocation bars before and after a video memory override. Label only verified sizes. |
-| Packed audio | Diagram | Show a waveform travelling with a level into the player. Use a package illustration without inventing binary fields. |
-| Sound banks | Diagram | Connect two scene triggers to distinct waveform strips in the same bank. Highlight the playing strip. |
+| <a id="engine"></a>Proof | Card and art direction |
+|---|---|
+| <img src="2026-12-31-world-foundry-2-card-artwork/jolt-physics.webp" width="352" alt="A moving ball topples a stack of rigid bodies. This impact was simulated in Blender. The [Astra course](../release-2/media/marble-madness-3d-astra.webp) is the runtime example."> | **Jolt Physics** · Blender render<br>A moving ball topples a stack of rigid bodies. This impact was simulated in Blender. The [Astra course](../release-2/media/marble-madness-3d-astra.webp) is the runtime example.<br>**Brief** · Show three successive positions of a rolling marble striking stacked blocks. Use poses sampled from a physics run. |
+| <img src="2026-12-31-world-foundry-2-card-artwork/static-mesh-culling.svg" width="352" alt="Buildings outside the camera view are excluded."> | **Static mesh culling** · Diagram<br>The camera sees the solid buildings. The dashed groups lie outside the viewing volume.<br>**Brief** · Look down on a camera frustum cutting through grouped buildings. Fade groups fully outside the view. |
+| <img src="2026-12-31-world-foundry-2-card-artwork/static-mesh-batching.svg" width="352" alt="Three compatible objects feed one draw while another stays separate."> | **Static mesh batching** · Diagram<br>Three compatible objects feed one draw while another stays separate.<br>**Brief** · Colour-code compatible roof meshes and route them into a shared draw command. Leave a different material separate. |
+| <img src="2026-12-31-world-foundry-2-card-artwork/explicit-engine-limits.svg" width="352" alt="An extra actor crosses the end of an occupied row of slots."> | **Explicit engine limits** · Diagram<br>An extra actor crosses the end of an occupied row of slots.<br>**Brief** · Fill a row of actor slots. Connect the next attempted insertion to a real limit name from a diagnostic. |
+| <img src="2026-12-31-world-foundry-2-card-artwork/per-object-scale.webp" width="352" alt="Three copies of one chair design at different scales on the same grid."> | **Per-object scale** · Blender render<br>Three copies of one chair design at different scales on the same grid.<br>**Brief** · Instance one wireframe chair at three sizes on a shared measuring grid. Keep the mesh topology visible. |
+| <img src="2026-12-31-world-foundry-2-card-artwork/frame-stepping.svg" width="352" alt="One bouncing ball before contact, at contact and after contact."> | **Frame stepping** · Diagram<br>One bouncing ball before contact, at contact and after contact.<br>**Brief** · Freeze three consecutive frames around a bouncing ball’s first contact. Mark the middle frame with a playhead. |
+| <img src="2026-12-31-world-foundry-2-card-artwork/embedded-rendering.svg" width="352" alt="The game is drawn inside the viewport of a host application."> | **Embedded rendering** · Diagram<br>The game is drawn inside the viewport of a host application.<br>**Brief** · Frame a running level inside its host window. Preserve the boundary and one host control. |
+| <img src="2026-12-31-world-foundry-2-card-artwork/live-object-changes.svg" width="352" alt="An empty base gains a cube and its size changes."> | **Live object changes** · Diagram<br>An empty base gains a cube and its size changes.<br>**Brief** · Use the same camera for an empty plinth, a new prop and the prop after a live edit. |
+| <img src="2026-12-31-world-foundry-2-card-artwork/texture-memory.svg" width="352" alt="After upload the source slot clears and the GPU retains the texture."> | **Texture memory** · Diagram<br>After upload the source slot clears and the GPU retains the texture.<br>**Brief** · Follow a checker texture from CPU to GPU. Empty the source slot after upload while the textured cube stays visible. |
+| <img src="../diagnostics/walden-smoke-2026-12-24/plume-full.png" width="352" alt="Device performance tiers · A full chimney plume above Walden Pond. Compare the lighter smoke treatment. These are visual samples, not performance measurements."> | **Device performance tiers** · Capture<br>A full chimney plume above Walden Pond. Compare the [lighter smoke treatment](../diagnostics/walden-smoke-2026-12-24/plume-light.png). These are visual samples, not performance measurements.<br>**Brief** · Use matched views of a chimney with smoke defaults from two verified device tiers. |
+| <img src="2026-12-31-world-foundry-2-card-artwork/resource-diagnostics.svg" width="352" alt="Three illustrative resource lifetimes. The third remains open."> | **Resource diagnostics** · Diagram<br>Three illustrative resource lifetimes. The third remains open.<br>**Brief** · Plot lifetimes for three allocations from a trace. Highlight the resource still open at the end of the interval. |
+| <img src="2026-12-31-world-foundry-2-card-artwork/memory-checks.svg" width="352" alt="The first overrun crosses a buffer boundary into its guard."> | **Memory checks** · Diagram<br>The first overrun crosses a buffer boundary into its guard.<br>**Brief** · Draw a write crossing the end of a buffer into a patterned guard region. Flag the first invalid byte. |
+| <img src="2026-12-31-world-foundry-2-card-artwork/level-memory-budgets.svg" width="352" alt="An override changes the video allocation without changing the other pool."> | **Level memory budgets** · Diagram<br>An override changes the video allocation without changing the other pool.<br>**Brief** · Compare the same level’s allocation bars before and after a video memory override. Label only verified sizes. |
+| <img src="2026-12-31-world-foundry-2-card-artwork/packed-audio.svg" width="352" alt="A sound waveform and a scene travel together in one level file."> | **Packed audio** · Diagram<br>A sound waveform and a scene travel together in one level file.<br>**Brief** · Show a waveform travelling with a level into the player. Use a package illustration without inventing binary fields. |
+| <img src="2026-12-31-world-foundry-2-card-artwork/sound-banks.svg" width="352" alt="Two different triggers select two different sound effects."> | **Sound banks** · Diagram<br>Two different triggers select two different sound effects.<br>**Brief** · Connect two scene triggers to distinct waveform strips in the same bank. Highlight the playing strip. |
 
 ### Tools
 
-| Card | Artwork | Composition |
-|---|---|---|
-| Blender round trip | Keep | Keep the paired wireframe and shaded lighthouse. Preserve both arrows and labels. |
-| Release checks | Diagram | Route a release APK through named checks from the build log. Mark the first failed check on an example branch. |
-| Containerized Android builds | Diagram | Cut away a build container to show the Android tools inside and a signed or unsigned APK leaving as appropriate. |
-| SoundFont subsets | Diagram | Extract the used instrument rows from a full bank. Preserve their identities and order in the smaller bank. |
-| Rust compilers | Diagram | Show iffcomp and levcomp on separate paths from real source file types to their respective outputs. |
-| Room bounds warnings | Diagram | Draw adjacent wireframe rooms in plan view. Flag one misplaced actor beyond its assigned boundary. |
-| Blender add-ons | Capture | Zoom in on the installed World Foundry controls and the selected Blender object they apply to. |
-| Blender in a container | Diagram | Send a Blender scene through the pinned container and show the exported level alongside its build record. |
-| Baseline level | Capture | Frame the player on the measuring grid from a low angle that makes the grid spacing obvious. |
-| Asset browser | Capture | Follow a selected licensed asset from a browser tile into the viewport. Verify redistribution rights for the chosen model. |
-| Video capture | Capture | Arrange three adjacent frames from a real capture into a filmstrip ending in an MPEG-4 file. |
-| Debian packages | Diagram | Draw one repository branching into the authoring tools and Blender add-on packages. Use actual package names. |
-| Desktop builds | Diagram | Show a CMake configuration generating a build tree and a desktop executable opening its first scene. |
-| Local CI | Diagram | Branch a local change into the actual integration checks before they converge on a result at the workstation. |
-| Blender test matrix | Diagram | Build a small grid of tested Blender versions and exporter fixtures. Use results from a dated run. |
-| Level recreation | Diagram | Trace a mesh, texture and script from their authoring files into one rebuilt scene. Match each source to a visible detail. |
-| Incremental screensaver builds | Diagram | Highlight the changed clock in a bundle. Reuse muted cached outputs for the other clocks and show the final package. |
+| <a id="tools"></a>Proof | Card and art direction |
+|---|---|
+| <img src="../release-2/media/blender_round_trip.webp" width="352" alt="Blender round trip · The same lighthouse moves from wireframe to shaded form and back. Editable drawing."> | **Blender round trip** · Illustration<br>The same lighthouse moves from wireframe to shaded form and back. [Editable drawing](../release-2/blender_round_trip.svg).<br>**Brief** · Keep the paired wireframe and shaded lighthouse. Preserve both arrows and labels. |
+| <img src="2026-12-31-world-foundry-2-card-artwork/release-checks.svg" width="352" alt="A release package is checked for a signature, alignment and required assets."> | **Release checks** · Diagram<br>A release package is checked for a signature, alignment and required assets.<br>**Brief** · Route a release APK through named checks from the build log. Mark the first failed check on an example branch. |
+| <img src="2026-12-31-world-foundry-2-card-artwork/containerized-android-builds.svg" width="352" alt="Android tools inside a build container produce an APK."> | **Containerized Android builds** · Diagram<br>Android tools inside a build container produce an APK.<br>**Brief** · Cut away a build container to show the Android tools inside and a signed or unsigned APK leaving as appropriate. |
+| <img src="2026-12-31-world-foundry-2-card-artwork/soundfont-subsets.svg" width="352" alt="Extract only the instrument rows used in the score."> | **SoundFont subsets** · Diagram<br>Extract only the instrument rows used in the score.<br>**Brief** · Extract the used instrument rows from a full bank. Preserve their identities and order in the smaller bank. |
+| <img src="2026-12-31-world-foundry-2-card-artwork/rust-compilers.svg" width="352" alt="Two Rust compilers handle text chunks and level data."> | **Rust compilers** · Diagram<br>Two Rust compilers handle text chunks and level data.<br>**Brief** · Show iffcomp and levcomp on separate paths from real source file types to their respective outputs. |
+| <img src="2026-12-31-world-foundry-2-card-artwork/room-bounds-warnings.svg" width="352" alt="A single actor sits beyond the edge of its assigned room."> | **Room bounds warnings** · Diagram<br>A single actor sits beyond the edge of its assigned room.<br>**Brief** · Draw adjacent wireframe rooms in plan view. Flag one misplaced actor beyond its assigned boundary. |
+| <img src="2026-12-31-world-foundry-2-card-artwork/blender-add-ons.svg" width="352" alt="An object in the outliner corresponds to the selected wireframe mesh."> | **Blender add-ons** · Diagram<br>Match the selected mesh to its [Blender outliner entry](../release-2/media/outliner.webp).<br>**Brief** · Zoom in on the installed World Foundry controls and the selected Blender object they apply to. |
+| <img src="2026-12-31-world-foundry-2-card-artwork/blender-in-a-container.svg" width="352" alt="A Blender container exports a scene into a level."> | **Blender in a container** · Diagram<br>A Blender container exports a scene into a level.<br>**Brief** · Send a Blender scene through the pinned container and show the exported level alongside its build record. |
+| <img src="../release-2/media/baseline.webp" width="352" alt="Baseline level · The controllable player and measuring grid. Retake with the FPS counter off."> | **Baseline level** · Capture<br>The controllable player and measuring grid. Retake with the FPS counter off.<br>**Brief** · Frame the player on the measuring grid from a low angle that makes the grid spacing obvious. |
+| <img src="2026-12-31-world-foundry-2-card-artwork/asset-browser.svg" width="352" alt="Choose a chair from an asset shelf and place it on a grid."> | **Asset browser** · Diagram<br>Choose a chair from an asset shelf and place it on a grid.<br>**Brief** · Follow a selected licensed asset from a browser tile into the viewport. Verify redistribution rights for the chosen model. |
+| <img src="2026-12-31-world-foundry-2-card-artwork/video-capture.svg" width="352" alt="A sequence of rendered frames enters an MPEG-4 file."> | **Video capture** · Diagram<br>A sequence of rendered frames enters an MPEG-4 file.<br>**Brief** · Arrange three adjacent frames from a real capture into a filmstrip ending in an MPEG-4 file. |
+| <img src="2026-12-31-world-foundry-2-card-artwork/debian-packages.svg" width="352" alt="APT delivers the command line tools and Blender add-on."> | **Debian packages** · Diagram<br>APT delivers the command line tools and Blender add-on.<br>**Brief** · Draw one repository branching into the authoring tools and Blender add-on packages. Use actual package names. |
+| <img src="2026-12-31-world-foundry-2-card-artwork/desktop-builds.svg" width="352" alt="CMake generates a build tree and the desktop game starts."> | **Desktop builds** · Diagram<br>CMake generates a build tree and the desktop game starts.<br>**Brief** · Show a CMake configuration generating a build tree and a desktop executable opening its first scene. |
+| <img src="2026-12-31-world-foundry-2-card-artwork/local-ci.svg" width="352" alt="The local workstation runs its build and tests together."> | **Local CI** · Diagram<br>The local workstation runs its build and tests together.<br>**Brief** · Branch a local change into the actual integration checks before they converge on a result at the workstation. |
+| <img src="2026-12-31-world-foundry-2-card-artwork/blender-test-matrix.svg" width="352" alt="Each version is tested against the same set of example shapes."> | **Blender test matrix** · Diagram<br>Each version is tested against the same set of example shapes.<br>**Brief** · Build a small grid of tested Blender versions and exporter fixtures. Use results from a dated run. |
+| <img src="2026-12-31-world-foundry-2-card-artwork/level-recreation.svg" width="352" alt="The mesh, texture and script combine into a scene."> | **Level recreation** · Diagram<br>The mesh, texture and script combine into a scene.<br>**Brief** · Trace a mesh, texture and script from their authoring files into one rebuilt scene. Match each source to a visible detail. |
+| <img src="2026-12-31-world-foundry-2-card-artwork/incremental-screensaver-builds.svg" width="352" alt="Rebuild the changed clock and keep the cached clocks."> | **Incremental screensaver builds** · Diagram<br>Rebuild the changed clock and keep the cached clocks.<br>**Brief** · Highlight the changed clock in a bundle. Reuse muted cached outputs for the other clocks and show the final package. |
 
 ### Scripting
 
-| Card | Artwork | Composition |
-|---|---|---|
-| Live script changes | Diagram | Trace one moving actor before and after a live script swap. Put the edit at the bend in its path. |
-| neural-forth | Diagram | Plot overlapping near and far distance curves. Feed distance and health into a flee decision from the fuzzy NPC example. |
-| Math words | Diagram | Project a rotating unit vector onto a sine wave. Align its height with the marked sample. |
-| Per-script language | Diagram | Fan three actual script declarations into their selected interpreters. Keep the language name readable on each route. |
-| Lua debugger | Capture | Pair the current Lua line and one watched value with the affected actor in the running scene. |
-| Remote input | Diagram | Translate a short press, hold and release sequence into a path through a top-down room. |
-| Mailbox writes | Diagram | Show a debug tool writing one mailbox value and the corresponding door changing position. |
-| Actor mailboxes | Diagram | Trace a read from actor A to a highlighted slot on actor B. Point the value arrow back to A. |
-| Collision reports | Diagram | Freeze two touching shapes. Mark the contact point and connect each actor to its recorded collision fields. |
-| Spawn templates | Render | Show a transparent wireframe template and three solid instances placed at separate spawn points. |
-| Display dimensions | Diagram | Draw the same anchored control inside portrait and landscape frames. Indicate the queried width and height. |
-| Frame rate mailbox | Diagram | Feed a row of frame ticks into a mailbox and a script read. Keep performance numbers off the artwork. |
+| <a id="scripting"></a>Proof | Card and art direction |
+|---|---|
+| <img src="2026-12-31-world-foundry-2-card-artwork/live-script-changes.svg" width="352" alt="A live script edit changes the next segment of an actor’s path."> | **Live script changes** · Diagram<br>A live script edit changes the next segment of an actor’s path.<br>**Brief** · Trace one moving actor before and after a live script swap. Put the edit at the bend in its path. |
+| <img src="2026-12-31-world-foundry-2-card-artwork/neural-forth.svg" width="352" alt="Overlapping fuzzy distance sets feed the low-health flee rule."> | **neural-forth** · Diagram<br>The curves use the distance thresholds from the [fuzzy NPC example](../../engine/neural-forth/examples/mamdani-npc.fth). Close range plus low health gives a strong impulse to flee.<br>**Brief** · Plot overlapping near and far distance curves. Feed distance and health into a flee decision from the fuzzy NPC example. |
+| <img src="2026-12-31-world-foundry-2-card-artwork/math-words.svg" width="352" alt="A rotating unit vector projects to the matching sample of a sine wave."> | **Math words** · Diagram<br>A rotating unit vector projects to the matching sample of a sine wave.<br>**Brief** · Project a rotating unit vector onto a sine wave. Align its height with the marked sample. |
+| <img src="2026-12-31-world-foundry-2-card-artwork/per-script-language.svg" width="352" alt="Each script selects its own language handler."> | **Per-script language** · Diagram<br>Each script selects its own language handler.<br>**Brief** · Fan three actual script declarations into their selected interpreters. Keep the language name readable on each route. |
+| <img src="2026-12-31-world-foundry-2-card-artwork/lua-debugger.svg" width="352" alt="A breakpoint pauses execution while the current value is inspected."> | **Lua debugger** · Diagram<br>A breakpoint pauses execution while the current value is inspected.<br>**Brief** · Pair the current Lua line and one watched value with the affected actor in the running scene. |
+| <img src="2026-12-31-world-foundry-2-card-artwork/remote-input.svg" width="352" alt="Holding right and pressing up produces a right-angle path."> | **Remote input** · Diagram<br>Holding right and pressing up produces a right-angle path.<br>**Brief** · Translate a short press, hold and release sequence into a path through a top-down room. |
+| <img src="2026-12-31-world-foundry-2-card-artwork/mailbox-writes.svg" width="352" alt="A mailbox write changes the state of a door."> | **Mailbox writes** · Diagram<br>A mailbox write changes the state of a door.<br>**Brief** · Show a debug tool writing one mailbox value and the corresponding door changing position. |
+| <img src="2026-12-31-world-foundry-2-card-artwork/actor-mailboxes.svg" width="352" alt="An actor requests a mailbox from another actor, which returns a value."> | **Actor mailboxes** · Diagram<br>An actor requests a mailbox from another actor, which returns a value.<br>**Brief** · Trace a read from actor A to a highlighted slot on actor B. Point the value arrow back to A. |
+| <img src="2026-12-31-world-foundry-2-card-artwork/collision-reports.svg" width="352" alt="Two actors touch at a shared contact point."> | **Collision reports** · Diagram<br>Two actors touch at a shared contact point.<br>**Brief** · Freeze two touching shapes. Mark the contact point and connect each actor to its recorded collision fields. |
+| <img src="2026-12-31-world-foundry-2-card-artwork/spawn-templates.webp" width="352" alt="One wireframe robot template and three solid variations on matching bases."> | **Spawn templates** · Blender render<br>One wireframe robot template and three solid variations on matching bases.<br>**Brief** · Show a transparent wireframe template and three solid instances placed at separate spawn points. |
+| <img src="2026-12-31-world-foundry-2-card-artwork/display-dimensions.svg" width="352" alt="One control stays pinned to the bottom right as screen dimensions change."> | **Display dimensions** · Diagram<br>One control stays pinned to the bottom right as screen dimensions change.<br>**Brief** · Draw the same anchored control inside portrait and landscape frames. Indicate the queried width and height. |
+| <img src="2026-12-31-world-foundry-2-card-artwork/frame-rate-mailbox.svg" width="352" alt="Frame ticks feed a mailbox that a level script reads."> | **Frame rate mailbox** · Diagram<br>Frame ticks feed a mailbox that a level script reads.<br>**Brief** · Feed a row of frame ticks into a mailbox and a script read. Keep performance numbers off the artwork. |
 
 ### Languages
 
-| Card | Artwork | Composition |
-|---|---|---|
-| Forth | Diagram | Illustrate the data stack just before the mailbox store. Match the operand order to the sample. |
-| Lua 5.4 | Diagram | Put two actors beside their own variable slots. Show the same local name holding two different values. |
-| PILOT | Diagram | Draw a prompt with a matching response following one branch and a retry looping to the prompt. Keep the demo link. |
-| Fennel | Diagram | Unfold a nested expression tree into the generated Lua mailbox call. |
-| JavaScript | Diagram | Trace a generator pausing at a yield and resuming on a later actor update. Label the QuickJS example. |
-| Wren | Diagram | Draw two fibre timelines with a handoff and return. Tie each lane to its actor. |
-| WebAssembly | Diagram | Route the two imported mailbox calls across the module boundary into the host. Keep the WebAssembly excerpt labelled. |
+| <a id="languages"></a>Proof | Card and art direction |
+|---|---|
+| <img src="2026-12-31-world-foundry-2-card-artwork/forth.svg" width="352" alt="The value is below the destination index on the Forth stack."> | **Forth** · Diagram<br>The value is below the destination index on the Forth stack.<br>**Brief** · Illustrate the data stack just before the mailbox store. Match the operand order to the sample. |
+| <img src="2026-12-31-world-foundry-2-card-artwork/lua-5-4.svg" width="352" alt="The same local name in two different actor environments."> | **Lua 5.4** · Diagram<br>The same local name in two different actor environments.<br>**Brief** · Put two actors beside their own variable slots. Show the same local name holding two different values. |
+| <img src="2026-12-31-world-foundry-2-card-artwork/pilot.svg" width="352" alt="Matching a response follows the success branch. A miss returns to the prompt."> | **PILOT** · Diagram<br>Matching a response follows the success branch. A miss returns to the prompt.<br>**Brief** · Draw a prompt with a matching response following one branch and a retry looping to the prompt. Keep the demo link. |
+| <img src="2026-12-31-world-foundry-2-card-artwork/fennel.svg" width="352" alt="A nested expression compiles into a Lua call."> | **Fennel** · Diagram<br>A nested expression compiles into a Lua call.<br>**Brief** · Unfold a nested expression tree into the generated Lua mailbox call. |
+| <img src="2026-12-31-world-foundry-2-card-artwork/javascript.svg" width="352" alt="A QuickJS generator yields and resumes on another update."> | **JavaScript** · Diagram<br>A QuickJS generator yields and resumes on another update.<br>**Brief** · Trace a generator pausing at a yield and resuming on a later actor update. Label the QuickJS example. |
+| <img src="2026-12-31-world-foundry-2-card-artwork/wren.svg" width="352" alt="The active fiber passes control to a second fiber and later resumes."> | **Wren** · Diagram<br>The active fiber passes control to a second fiber and later resumes.<br>**Brief** · Draw two fibre timelines with a handoff and return. Tie each lane to its actor. |
+| <img src="2026-12-31-world-foundry-2-card-artwork/webassembly.svg" width="352" alt="A module reaches the host through imported read and write functions."> | **WebAssembly** · Diagram<br>A module reaches the host through imported read and write functions.<br>**Brief** · Route the two imported mailbox calls across the module boundary into the host. Keep the WebAssembly excerpt labelled. |
+
+<a id="demo-review"></a>
 
 ## Demo review
 
-Make a labelled contact sheet from every key in [demos.js](../release-2/demos.js), grouped by menu. Record keep, recapture or illustrate for each ID, with the selected source and reason. Reconcile the inventory again whenever a level is added or removed.
+The current review marks **19 to keep, 52 to recapture and three to illustrate**. These are the working selections for every [demo](../release-2/demos.js). **Keep** identifies a useful composition, subject to the final full-resolution check. **Recapture** marks a specific change. **Illustrate** uses a diagram of the [authored ramp](../../wflevels/mm_practice/blender_create_mm_practice.py) with the original frame linked for reference. The ball is a movement marker.
 
-- Start with **Marble practice, Blender ramp and Ramp round trip**. Inspect the dark thumbnails at actual card size. Reframe the ball and slope under legible lighting. Where the important difference is topology, render a matching wireframe inset from the actual mesh.
-- Keep **Condo walkthrough** as one demo. Choose a wide view through a doorway with the balcony visible. Reserve the touch overlay for its feature card.
-- For similar subjects, vary the moment and framing. Choose the distinctive mechanism of each clock and a clear species silhouette for each tank. Check that the hero, feature and demo crops serve their separate purposes.
-- Use a real gameplay view wherever the image represents what the player will see. Identify explanatory renders and diagrams in their captions. Reject frames with FPS counters, debug text, accidental loading states or unreadable subjects.
+### Clocks · 27
+
+| Preview | Preview |
+|---|---|
+| **The Midnight Painters**<br><img src="../release-2/media/midnight_painters.webp" width="394" alt="The Midnight Painters"><br>**Recapture** · Retake with the frame counter disabled. | **Walden Pond**<br><img src="../release-2/media/walden_pond.webp" width="394" alt="Walden Pond"><br>**Keep** · Watch the seasons turn around a clock on the water. A squirrel, kingfisher and doe mark the quarter hours. |
+| **Færy Garden**<br><img src="../release-2/media/faery_garden.webp" width="394" alt="Færy Garden"><br>**Keep** · Follow a fairy down the river past flower beds and mushroom houses to a clock set in a tree. | **Cloudgate Gompa**<br><img src="../release-2/media/monastery_village.webp" width="394" alt="Cloudgate Gompa"><br>**Recapture** · Retake with the frame counter disabled. |
+| **Pier Boogie**<br><img src="../release-2/media/mondriaan_cuckoo_village.webp" width="394" alt="Pier Boogie"><br>**Recapture** · Retake with the frame counter disabled. | **Winter on the Ice**<br><img src="../release-2/media/bruegel_winter.webp" width="394" alt="Winter on the Ice"><br>**Keep** · Watch skaters cross a frozen village pond beneath the clock tower. |
+| **Shackleton Shift**<br><img src="../release-2/media/shackleton_shift_cuckoo_village.webp" width="394" alt="Shackleton Shift"><br>**Recapture** · Retake with the frame counter disabled. | **Under the Beech**<br><img src="../release-2/media/gnome_cuckoo_village.webp" width="394" alt="Under the Beech"><br>**Recapture** · Retake with the frame counter disabled. |
+| **Walden Ducks**<br><img src="../release-2/media/walden_ducks.webp" width="394" alt="Walden Ducks"><br>**Keep** · Follow a brood of ducklings across the water. | **Yule Lads' Cove**<br><img src="../release-2/media/iceland_cuckoo_village.webp" width="394" alt="Yule Lads&#x27; Cove"><br>**Recapture** · Choose a brighter hour so the village is readable. Retake with the frame counter disabled. |
+| **Tide Harbour**<br><img src="../release-2/media/tide_harbour.webp" width="394" alt="Tide Harbour"><br>**Recapture** · Retake with the frame counter disabled. | **Cuckoo Village**<br><img src="../release-2/media/cuckoo_village.webp" width="394" alt="Cuckoo Village"><br>**Recapture** · Retake with the frame counter disabled. |
+| **Dutch Cuckoo Village**<br><img src="../release-2/media/dutch_cuckoo_village.webp" width="394" alt="Dutch Cuckoo Village"><br>**Recapture** · Retake with the frame counter disabled. | **Lantern Bridge**<br><img src="../release-2/media/lantern_bridge.webp" width="394" alt="Lantern Bridge"><br>**Recapture** · Retake with the frame counter disabled. |
+| **Minute Machine**<br><img src="../release-2/media/minute_machine.webp" width="394" alt="Minute Machine"><br>**Recapture** · Retake with the frame counter disabled. | **Triple-axis Tourbillon**<br><img src="../release-2/media/triple_axis_tourbillon.webp" width="394" alt="Triple-axis Tourbillon"><br>**Recapture** · Retake with the frame counter disabled. |
+| **Lighthouse**<br><img src="../release-2/media/lighthouse.webp" width="394" alt="Lighthouse"><br>**Recapture** · Retake with the frame counter disabled. | **Train Loops**<br><img src="../release-2/media/train_loops.webp" width="394" alt="Train Loops"><br>**Recapture** · Retake with the frame counter disabled. |
+| **Globe in a 24-hour Sun Ring**<br><img src="../release-2/media/globe_sun_ring.webp" width="394" alt="Globe in a 24-hour Sun Ring"><br>**Recapture** · Retake with the frame counter disabled. | **Lava lamp**<br><img src="../release-2/media/lava_lamp.webp" width="394" alt="Lava lamp"><br>**Recapture** · Retake with the frame counter disabled. |
+| **Bamboo Tipper and Pond**<br><img src="../release-2/media/bamboo_tipper_pond.webp" width="394" alt="Bamboo Tipper and Pond"><br>**Recapture** · Retake with the frame counter disabled. | **Metronome Forest**<br><img src="../release-2/media/metronome_forest.webp" width="394" alt="Metronome Forest"><br>**Recapture** · Retake with the frame counter disabled. |
+| **Moon Lantern**<br><img src="../release-2/media/moon_lantern.webp" width="394" alt="Moon Lantern"><br>**Recapture** · Retake with the frame counter disabled. | **Hour Tree**<br><img src="../release-2/media/hour_tree.webp" width="394" alt="Hour Tree"><br>**Recapture** · Retake with the frame counter disabled. |
+| **Anamorphic Shards**<br><img src="../release-2/media/anamorphic_shards.webp" width="394" alt="Anamorphic Shards"><br>**Recapture** · Retake with the frame counter disabled. | **Mirror and Haze**<br><img src="../release-2/media/mirror_haze.webp" width="394" alt="Mirror and Haze"><br>**Recapture** · Retake with the frame counter disabled. |
+| **The Corolla Gauge**<br><img src="../release-2/media/corolla_gauge.webp" width="394" alt="The Corolla Gauge"><br>**Recapture** · Retake with the frame counter disabled. |   |
+
+### Aquarium · 14
+
+| Preview | Preview |
+|---|---|
+| **Clownfish & Sea Anemone**<br><img src="../release-2/media/aquarium.webp" width="394" alt="Clownfish &amp; Sea Anemone"><br>**Keep** · Watch a clownfish circle its host among the tentacles. | **Blue Shrimp**<br><img src="../release-2/media/aquarium_blue_shrimp.webp" width="394" alt="Blue Shrimp"><br>**Keep** · Look for tiny shrimp among submerged branches and plants. |
+| **Calm Betta**<br><img src="../release-2/media/aquarium_betta.webp" width="394" alt="Calm Betta"><br>**Keep** · Long fins flow behind a betta as it swims through the tank. | **Jellyfish**<br><img src="../release-2/media/aquarium_jellyfish.webp" width="394" alt="Jellyfish"><br>**Keep** · Watch translucent bells pulse against deep water. |
+| **Lionfish**<br><img src="../release-2/media/aquarium_lionfish.webp" width="394" alt="Lionfish"><br>**Recapture** · Retake with the frame counter disabled. | **Planted Tank**<br><img src="../release-2/media/aquarium_plants.webp" width="394" alt="Planted Tank"><br>**Recapture** · Include the tank floor and a distinct plant silhouette. |
+| **Asian Arowana**<br><img src="../release-2/media/aquarium_arowana.webp" width="394" alt="Asian Arowana"><br>**Recapture** · Move closer to the fish and lift the tank lighting. Retake with the frame counter disabled. | **Tiger Barbs**<br><img src="../release-2/media/aquarium_tiger_barbs.webp" width="394" alt="Tiger Barbs"><br>**Recapture** · Retake with the frame counter disabled. |
+| **Gulf of Thailand Reef**<br><img src="../release-2/media/aquarium_thai_reef.webp" width="394" alt="Gulf of Thailand Reef"><br>**Recapture** · Retake with the frame counter disabled. | **Gulf of Thailand Reef - Anime**<br><img src="../release-2/media/aquarium_thai_reef_anime.webp" width="394" alt="Gulf of Thailand Reef - Anime"><br>**Recapture** · Retake with the frame counter disabled. |
+| **Sea Stars**<br><img src="../release-2/media/aquarium_sea_stars.webp" width="394" alt="Sea Stars"><br>**Recapture** · Retake with the frame counter disabled. | **Discus**<br><img src="../release-2/media/aquarium_discus.webp" width="394" alt="Discus"><br>**Recapture** · Bring the school closer to the camera. |
+| **Crabs**<br><img src="../release-2/media/crabs.webp" width="394" alt="Crabs"><br>**Recapture** · Retake with the frame counter disabled. | **Seahorse Grid**<br><img src="../release-2/media/seahorse_grid.webp" width="394" alt="Seahorse Grid"><br>**Recapture** · Move closer so that the seahorse profiles read at phone size. |
+
+### Studies · 14
+
+| Preview | Preview |
+|---|---|
+| **Japanese Maple**<br><img src="../release-2/media/japanese_maple.webp" width="394" alt="Japanese Maple"><br>**Recapture** · Retake with the frame counter disabled. | **Wind Orchard**<br><img src="../release-2/media/wind_orchard.webp" width="394" alt="Wind Orchard"><br>**Keep** · Fly over a field of independently turning paper pinwheels. |
+| **World Foundry baseline**<br><img src="../release-2/media/baseline.webp" width="394" alt="World Foundry baseline"><br>**Recapture** · Retake with the frame counter disabled. | **PILOT demo**<br><img src="../release-2/media/pilot_demo.webp" width="394" alt="PILOT demo"><br>**Recapture** · Capture the prompt and a response in a running script. |
+| **Marigold Plaza**<br><img src="../release-2/media/mexican_cuckoo_village.webp" width="394" alt="Marigold Plaza"><br>**Keep** · Explore an early block model of a Mexican clock village beside Lake Pátzcuaro. | **Yak gait**<br><img src="../release-2/media/yak_gait_study.webp" width="394" alt="Yak gait"><br>**Keep** · Check a yak’s four-leg walking sequence against striped ground. |
+| **Marble practice**<br><img src="2026-12-31-world-foundry-2-card-artwork/mm_practice.svg" width="394" alt="Marble practice"><br>**Illustrate** · [Original frame](../release-2/media/mm_practice.webp) lacks a readable slope. | **Blender ramp**<br><img src="2026-12-31-world-foundry-2-card-artwork/mm_practice_blender.svg" width="394" alt="Blender ramp"><br>**Illustrate** · [Original frame](../release-2/media/mm_practice_blender.webp) lacks a readable slope. |
+| **Ramp round trip**<br><img src="2026-12-31-world-foundry-2-card-artwork/mm_practice_blender_rt.svg" width="394" alt="Ramp round trip"><br>**Illustrate** · [Original frame](../release-2/media/mm_practice_blender_rt.webp) lacks a readable slope. | **Idle aquarium**<br><img src="../release-2/media/aquarium_idle.webp" width="394" alt="Idle aquarium"><br>**Keep** · Observe how the clownfish moves without player input. |
+| **Flat reef · anime**<br><img src="../release-2/media/style_flat_anime.webp" width="394" alt="Flat reef · anime"><br>**Recapture** · Capture a representative reef view. This frame shows only colour blocks. | **Flat reef · realistic**<br><img src="../release-2/media/style_flat_realistic.webp" width="394" alt="Flat reef · realistic"><br>**Recapture** · Replace the colour blocks with a matched reef view. |
+| **Modeled reef · anime**<br><img src="../release-2/media/style_geom_anime.webp" width="394" alt="Modeled reef · anime"><br>**Keep** · See illustrated textures on reef geometry. | **Modeled reef · realistic**<br><img src="../release-2/media/style_geom_realistic.webp" width="394" alt="Modeled reef · realistic"><br>**Keep** · Compare realistic textures on the modeled reef. |
+
+### Scenes · 5
+
+| Preview | Preview |
+|---|---|
+| **Advent 24 Buildings**<br><img src="../release-2/media/advent_24_buildings.webp" width="394" alt="Advent 24 Buildings"><br>**Keep** · Open a 3D Advent calendar and inspect individual houses up close. | **Signal Cathedral**<br><img src="../release-2/media/signal_cathedral.webp" width="394" alt="Signal Cathedral"><br>**Recapture** · Retake with the frame counter disabled. |
+| **Crab Choir**<br><img src="../release-2/media/crab_choir.webp" width="394" alt="Crab Choir"><br>**Recapture** · Retake with the frame counter disabled. | **Lunar South Pole**<br><img src="../release-2/media/moon_site01.webp" width="394" alt="Lunar South Pole"><br>**Recapture** · Capture the landing without diagnostic text. |
+| **Condo walkthrough**<br><img src="../release-2/media/condo_639_640.webp" width="394" alt="Condo walkthrough"><br>**Recapture** · Use a room view with the balcony visible instead of this overhead inspection view. Retake with the frame counter disabled. |   |
+
+### Games · 10
+
+| Preview | Preview |
+|---|---|
+| **Snowgoons**<br><img src="../release-2/media/snowgoons.webp" width="394" alt="Snowgoons"><br>**Recapture** · Retake with the frame counter disabled. | **Snowgoons in Blender**<br><img src="../release-2/media/snowgoons-blender.webp" width="394" alt="Snowgoons in Blender"><br>**Recapture** · Move away from the tree so branches do not cut across the player. |
+| **Q\*bert practice**<br><img src="../release-2/media/qbert_practice.webp" width="394" alt="Q*bert practice"><br>**Recapture** · Retake with the frame counter disabled. | **Marble Madness**<br><img src="../release-2/media/marble-madness.webp" width="394" alt="Marble Madness"><br>**Recapture** · Show more of the course and centre the marble. |
+| **Marble Madness 2**<br><img src="../release-2/media/marble-madness-2.webp" width="394" alt="Marble Madness 2"><br>**Recapture** · Move closer to the platforms and include the player. | **Marble Madness 3D (Astra)**<br><img src="../release-2/media/marble-madness-3d-astra.webp" width="394" alt="Marble Madness 3D (Astra)"><br>**Keep** · Test Jolt physics on the Astra terrain. |
+| **World 1-1**<br><img src="../release-2/media/smb_w1_1.webp" width="394" alt="World 1-1"><br>**Recapture** · Pick an action frame with the character clear of the edges. | **World 1-2**<br><img src="../release-2/media/smb_w1_2.webp" width="394" alt="World 1-2"><br>**Recapture** · Pick an action frame with the character clear of the edges. |
+| **World 1-3**<br><img src="../release-2/media/smb_w1_3.webp" width="394" alt="World 1-3"><br>**Recapture** · Pick an action frame with the character clear of the edges. | **World 1-4**<br><img src="../release-2/media/smb_w1_4.webp" width="394" alt="World 1-4"><br>**Recapture** · Pick an action frame with the character clear of the edges. |
+
+### Data views · 4
+
+| Preview | Preview |
+|---|---|
+| **Spatial file browser**<br><img src="../release-2/media/filesys.webp" width="394" alt="Spatial file browser"><br>**Keep** · Walk through a directory tree laid out as a landscape. | **Sunburst**<br><img src="../release-2/media/filelight.webp" width="394" alt="Sunburst"><br>**Recapture** · Isolate the sunburst from the surrounding panels. |
+| **Treemap**<br><img src="../release-2/media/treemap.webp" width="394" alt="Treemap"><br>**Keep** · Compare file sizes by the area each file takes up in a rectangle. | **Planetarium dome**<br><img src="../release-2/media/dome.webp" width="394" alt="Planetarium dome"><br>**Keep** · Explore the filesystem projected onto a dome. |
 
 ## Source tracking and delivery
+
+For an enlarged view, run `python3 docs/plans/2026-12-31-world-foundry-2-card-artwork/preview.py` with Python Markdown installed. Open the printed HTML file and select any picture. Escape closes it.
+
+The proof uses local files. The [SVG generator](2026-12-31-world-foundry-2-card-artwork/draw.mjs), [Blender scenes](2026-12-31-world-foundry-2-card-artwork/render.py) and [font outline script](2026-12-31-world-foundry-2-card-artwork/type_sample.py) sit beside the outputs. Regenerate from the repository root with Node, Blender 5.0 and Python with fontTools. The optional name after `--` limits Blender to one study. Omit the separator and name for all ten.
+
+```sh
+art=docs/plans/2026-12-31-world-foundry-2-card-artwork
+node "$art/draw.mjs"
+python3 "$art/type_sample.py"
+blender -b --factory-startup -t 4 --python-exit-code 1 -P "$art/render.py" -- phong-highlights
+```
+
+![sRGB swatches for the drawings and type study](2026-12-31-world-foundry-2-card-artwork/swatches.svg)
+
+### Release page integration
 
 1. Give every feature a stable artwork key in [features.js](../release-2/features.js). Keep the level IDs for demos. Reuse an approved source when useful and give different crops or overlays their own recipes. Keep one editable source per drawing, plus any generator, scene, camera preset and referenced assets needed to regenerate it.
 2. Extend [sources.json](../release-2/sources.json) and [media.py](../release-2/media.py) to track those inputs, the recipe, renderer version and output digest in the [lock file](../release-2/media-lock.json). A changed shared mesh should flag every dependent view. Rebuild deterministic diagrams and renders selectively. Mark affected manual captures for review until a replacement or an explicit visual recheck is recorded. Keep full render tools out of the static preview.
 3. Update the gallery to show an enlargeable graphic on every card. Keep language code below the image. Supply concise alternative text and a useful expanded caption per use. Replace the universal lower-edge crop in the dialog with full artwork after cleaning source images. Reserve space for zoom and close buttons.
-4. Deliver the first proof sheet, then remaining graphics and engine cards, languages and scripting, platforms and settings, tools and editor, and finally the demo review. Verify and commit each batch. Retire unused symbols and update the [maintenance guide](../release-2/README.md) when the last placeholder goes.
+4. Replace the current gallery placeholders in reviewed groups. Keep the existing artwork pipeline for captures. Verify and commit each batch, then remove unused symbols and update the [maintenance guide](../release-2/README.md).
 
-## Acceptance checks
+## Release page acceptance checks
 
 - Compare the live catalog with the art list. Extend [gallery tests](../../tests/test_release_gallery.py) to require an image and description for every card, preserve all seven samples and check that changing a shared input flags only its dependents.
 - Run `python3 docs/release-2/media.py --check` and `python3 -m pytest -q tests/test_release_gallery.py`. Open the local page offline and verify image decoding, search, filters, keyboard activation and enlarged views.
