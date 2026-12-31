@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crab Tanks · Max’s listening room</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#060d18;color:#efffff;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1260px;margin:auto;padding:22px 3vw}header,nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px}header{justify-content:space-between}h1{font-weight:550;font-size:clamp(25px,3vw,42px);margin:0;letter-spacing:-.04em}
+small,label,button{font:600 12px/1.4 system-ui,sans-serif}small{color:#78decf;letter-spacing:.16em}
+button{background:#112136;border:1px solid #29405a;color:#cee4f4;padding:9px 15px;border-radius:20px;cursor:pointer}
+button[aria-pressed=true]{color:#061a1d;background:#8eecdb}button:hover{border-color:white}
+canvas{display:block;width:100%;border-radius:14px;margin:16px 0 0}#mix{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));padding:14px 5%;gap:1%}
+label{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}input{width:90%;cursor:pointer}
+output{font:13px monospace}p{color:#a3bacf;font-size:14px;margin:8px 0}footer{border-top:1px solid #20354b;padding-top:9px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+@media(max-width:760px){#mix{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:16px 0}main{padding:12px}button{padding:7px 10px}}
+</style>
+<main>
+<header><div><small>WORLD FOUNDRY　 /　 MOTION STUDY</small><h1>Crab Tanks</h1></div>
+<nav aria-label="Test pattern"><button id="mixing" aria-pressed="true">Ensemble</button><button id="sweep">Solo sweep</button><button id="quiet">Quiet</button><button id="loud">All high</button><button id="freeze">Pause</button></nav></header>
+<canvas width="1600" height="900" aria-label="Eight illuminated square water columns, one crab in each, from bass at left to treble at right"></canvas>
+<section id="mix" aria-label="Manual band levels"></section>
+<footer><button id="glow" aria-pressed="true">Base lights</button><button id="motion">Reduce motion</button><p>Silent simulation · Drag a slider to hold the mix and set individual waterlines. Controls sit outside the TV picture.</p></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id), c=document.querySelector('canvas').getContext('2d');
+const names=['Red','Spider','Fiddler','Ghost','Decorator','Female','Blue','Bubbler'];
+const hue=[355,24,49,147,178,205,254,318], shell=['#e9392d','#e97632','#ba4936','#fff3da','#68a24c','#d98350','#3276b2','#fdc586'];
+const H=(h,l,a=1)=>'hsla('+h+',92%,'+l+'%,'+a+')';
+const box=(x,y,w,h,f)=>{c.fillStyle=f;c.fillRect(x,y,w,h)};
+function path(points,f,w=0){c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));if(w){c.lineWidth=w;c.strokeStyle=f;c.stroke()}else{c.fillStyle=f;c.fill()}}
+function oval(x,y,a,b,f,r=0){c.beginPath();c.ellipse(x,y,a,b,r,0,Math.PI*2);c.fillStyle=f;c.fill()}
+function grad(x,y,u,v,...colors){let g=c.createLinearGradient(x,y,u,v);colors.forEach((s,i)=>g.addColorStop(i/(colors.length-1),s));return g}
+function halo(x,y,w,h,color){c.save();c.translate(x,y);c.scale(w,h);let g=c.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,color);g.addColorStop(1,'transparent');box(-1,-1,2,2,g);c.restore()}
+c.lineCap=c.lineJoin='round';
+function crab(i,a,t){
+ c.save();c.translate(0,687);c.scale(.79,.85);const ink='#190f21',body=shell[i],spider=i===1;
+ const sx=[35,22,26,31,34,29,38,24][i],sy=[25,20,19,18,24,23,18,22][i];
+ oval(0,39,60,7,'#02061da8');
+ for(let s of [-1,1]){
+  c.save();c.scale(s,1);
+  for(let j=0;j<4;j++){
+   let x=38+j*9,y=(spider?-30:-5)+j*6+Math.sin(t*1.8+j+i)*2;
+   let limb=[[sx*.55,7],[x,y],[x+8,24],[x+11,37-j*2]];
+   path(limb,ink,9);path(limb,body,5);path(limb.slice(0,2),'#fff8cb99',1.7);
+   if(i===6&&j===3)oval(x+6,27,8,14,'#5eb7e6',-.5);
+  }
+  c.restore();
+ }
+ c.save();c.translate(0,-a*4);
+ oval(0,2,sx+3,sy+3,ink);
+ oval(0,0,sx,sy,grad(0,-sy,0,sy,'#fff0cb',body,body,ink));
+ oval(0,sy*.55,sx*.63,sy*.29,'#ffd7a387');
+ if(i===4)for(let j=0;j<13;j++)oval(Math.sin(j*5)*27,-17-j%4*4,6,9,j%2?'#547b2d':'#a6c452',j);
+ if(i===7)for(let j=0;j<9;j++)oval(Math.sin(j*5)*18,j%3*5,2,2,'#a35541');
+ for(let s of [-1,1]){
+  c.save();c.scale(s,1);
+  const eye=i===3?39:i===2||i===5?32:sy+3;
+  path([[11,-6],[13,-eye]],ink,7);path([[11,-6],[13,-eye]],body,4);
+  oval(13,-eye,7,9,ink);oval(11,-eye-3,2.7,3,'white');
+  c.translate(sx-7,7);c.rotate(-.12-a*.4);
+  let big=i===2&&s===1;
+  path([[0,0],[18,8],[29,-11]],ink,12);path([[0,0],[18,8],[29,-11]],body,8);
+  c.translate(29,-13);c.rotate(.32);let size=big?1.72:i===5?.68:1;c.scale(size,size);
+  let claw=big?'#ffc358':i===6?'#5cc8f3':body;
+  oval(0,0,13,11,ink);oval(0,-1,11,9,claw);
+  path([[-10,-3],[-11,-15],[-3,-22],[-5,-12],[1,-6]],claw);
+  c.rotate(.12+a*.34);path([[0,-5],[5,-13],[4,-19],[12,-12],[10,0]],claw);
+  oval(-4,-4,4,1.8,'#fff9ddd0');c.restore();
+ }
+ c.restore();c.restore()
+}
+function tank(i,v,t){
+ const h=hue[i],x=170+i*180,y=560-425*v,a=reduced?0:v,g=lit?.53+.37*v:0;
+ c.save();c.translate(x,0);
+ if(lit){halo(0,751,168,66,H(h,65,g));halo(0,765,75,176,H(h,57,.19*g))}
+ box(-77,732,154,26,grad(0,732,0,758,'#69859c','#253347','#081323'));
+ box(-72,738,144,5,lit?H(h,76):'#596573');
+ box(-72,88,144,644,grad(-72,0,72,0,'#aacaff21','#679bb108','#b5d4f01b'));
+ path([[-72,88],[-62,99],[62,99],[72,88],[-72,88]],'#81adca77',2);
+ path([[-72,732],[-62,718],[62,718],[72,732]],'#9ed7ee99',2);
+ for(let s of [-1,1])box(62*s,99,1,618,'#b0c9df38');
+ box(-70,y,140,731-y,grad(0,y,0,731,H(h,63,.83),H(h,40,.45),H(h,35,.67)));
+ box(-70,y,140,731-y,grad(-70,0,70,0,H(h,82,.31),H(h,56,.04),H(h,56,.03),H(h,78,.26)));
+ if(lit){halo(0,710,102,232,H(h,72,.89*g));halo(0,732,102,96,H(h,88,g))}
+ for(let j=0;j<20;j++){
+  let z=(j*97+i*37+t*(29+(j%4)*9))%600,b=694-z;
+  if(b<=y+10)continue;
+  let q=53*Math.sin(i*20+j*7)+4*Math.sin(t+j+z*.03),r=1+j%5*.78;
+  oval(q,b,r,r,'#e5ffff38');oval(q-r*.3,b-r*.4,r*.44,r*.34,'#ffffffaf');
+ }
+ crab(i,a,t);
+ let wave=Array.from({length:36},(_,j)=>[j*4-70,y+2.6*a*Math.sin(j*.4+t*6)]);
+ path([[-62,y-7],[62,y-7],...wave.slice().reverse()],H(h,78,.8));
+ path(wave,H(h,92),3.6);path([[-61,y-7],[61,y-7]],H(h,85),1.6);
+ box(-72,88,144,644,grad(-72,0,72,0,'#f0ffff38','#eaffff08','#bffaff00','#bffaff00','#ffffff13'));
+ box(-66,105,3,605,'#dffaff44');box(-59,112,7,522,'#dffaff0f');
+ for(let j=0;j<=20;j++)box(68-(j%5?5:12),135+j*21.25,j%5?5:12,1.5,'#e0faff94');
+ for(let s of [-1,1])box(71*s-1,88,2,644,'#d6f2ff94');
+ box(-73,85,146,4,'#a8caddaa');box(-71,90,142,2,'#e7fbffb0');
+ if(lit){halo(0,731,108,22,H(h,72,g));box(-67,728,134,5,H(h,90))}
+ c.restore()
+}
+let vals=[.81,.38,.66,.19,.89,.48,.25,.58],goals=vals.slice(),pattern='mixing',paused=false,lit=true,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let time=0,last=0;
+function setPattern(p){
+ pattern=p;for(let key of ['mixing','sweep','quiet','loud'])$(key).setAttribute('aria-pressed',key===p);
+ if(p==='sweep')time=0;
+}
+names.forEach((name,i)=>{
+ let l=document.createElement('label');$('mix').appendChild(l);
+ l.innerHTML=name+'<input type="range" min="0" max="100" aria-label="'+name+'"><output></output>';
+ l.style.color=H(hue[i],76);l.children[0].style.accentColor=H(hue[i],64);
+ l.children[0].oninput=e=>{if(pattern!=='manual'){goals=vals.slice();setPattern('manual')}goals[i]=+e.target.value/100;if(paused)vals[i]=goals[i];draw()};
+});
+function draw(){
+ box(0,0,1600,900,grad(0,0,0,900,'#040916','#102136','#050b16'));
+ box(0,699,1600,201,grad(0,699,0,900,'#162a3f','#0a1220','#030712'));
+ vals.forEach((v,i)=>{
+  tank(i,v,reduced?0:time);
+  let nodes=$('mix').children[i].children;
+  nodes[0].value=Math.round((pattern==='manual'?goals[i]:v)*100);
+  nodes[1].value=Math.round(v*100)+'%';
+ })
+}
+function step(now){
+ let dt=Math.min(.055,(now-last)/1000);last=now;
+ if(!paused){
+  time+=dt;
+  vals.forEach((v,i)=>{
+   let w=time*(1.7+i*.18)+i*2.31;
+   if(pattern!=='manual')goals[i]=pattern==='quiet'?0:pattern==='loud'?1:pattern==='sweep'?Number(Math.floor(time/1.35)%8===i):.42+.29*Math.cos(w)+.20*Math.sin(time*5+i);
+   let d=Math.max(0,goals[i])-v;
+   vals[i]+=d*Math.min(1,dt*(reduced?3:d>0?12:4));
+  });draw()
+ }requestAnimationFrame(step)
+}
+for(let key of ['mixing','sweep','quiet','loud'])$(key).onclick=()=>{setPattern(key);paused=false;$('freeze').textContent='Pause'};
+$('freeze').onclick=()=>{paused=!paused;$('freeze').textContent=paused?'Resume':'Pause'};
+$('glow').onclick=()=>{lit=!lit;$('glow').setAttribute('aria-pressed',lit);draw()};
+$('motion').setAttribute('aria-pressed',reduced);
+$('motion').onclick=()=>{reduced=!reduced;$('motion').setAttribute('aria-pressed',reduced);draw()};
+draw();requestAnimationFrame(step)
+</script>
+</html>

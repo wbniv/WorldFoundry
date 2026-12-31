@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="560" viewBox="0 0 1120 560" font-family="system-ui,sans-serif" fill="#e8f6ff" font-size="18">
+<title>Square footprint, front elevation and response of one tank</title>
+<defs>
+ <linearGradient id="fill" x2="0" y2="1"><stop stop-color="#4de9db" stop-opacity=".47"/><stop offset="1" stop-color="#225280"/></linearGradient>
+ <radialGradient id="lit"><stop stop-color="#bdfff7"/><stop offset="1" stop-color="#52e9ce" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1120" height="560" rx="20" fill="#091727"/>
+<g fill="#8ee9db" letter-spacing="3" font-weight="bold" font-size="15"><text x="40" y="48">01 / FRONT</text><text x="617" y="48">02 / TOP</text><text x="617" y="301">03 / ONE HIT</text></g>
+<g stroke="#7697b6" fill="none" stroke-width="1.7">
+ <path d="M106 77h100v450H106z M95 77H73m11 0v450m11 0H73"/>
+ <path d="M106 109h182M106 407h182" stroke-dasharray="5 5"/>
+ <path d="M206 77h82M205 527h83M206 468h82"/>
+ <path d="M630 90h126v126H630zM787 90h126v126H787zM630 231v17m126-17v17m31-17v17m126-17v17M630 240h283"/>
+ <path d="M638 344v145h425M639 370h411" stroke-dasharray="4 5"/>
+</g>
+<path d="M107 269h98v257h-98z" fill="url(#fill)"/>
+<path d="M107 269h181" stroke="#92fff5" stroke-width="3"/>
+<ellipse cx="156" cy="525" rx="101" ry="25" fill="url(#lit)"/>
+<path d="M109 522h94M634 211h118M791 211h118" stroke="#b2fff9" stroke-width="6"/>
+<g fill="#ffac7e" stroke="#ffac7e" stroke-width="4" stroke-linecap="round">
+ <ellipse cx="156" cy="486" rx="21" ry="13"/>
+ <path d="M138 481l-15 -12l-4 -11M174 481l15 -12l4 -11M138 489l-12 5l-7 12M174 489l12 5l7 12M138 493l-6 16M174 493l6 16"/>
+ <ellipse cx="693" cy="156" rx="36" ry="21"/><ellipse cx="850" cy="156" rx="36" ry="21"/>
+</g>
+<text transform="translate(59 339) rotate(-90)">4.50 m</text>
+<text x="302" y="83">4.50   Glass rim</text><text x="302" y="115">4.18   Full signal</text>
+<text x="302" y="248" fill="#99fff0">2.69   Half signal</text><text x="302" y="276">Surface follows the fill</text>
+<text x="302" y="413">1.20   Quiet waterline</text><text x="302" y="474">0.59   Shell centre</text><text x="302" y="533">0.00   Luminous sill</text>
+<text x="670" y="270">1 m</text><text x="819" y="270">1 m</text><text x="928" y="154">0.25 m gap</text>
+<path d="M771 137V73h213v58" fill="none" stroke="#7697b6"/>
+<path d="M639 489h60V370h117v119h235" fill="none" stroke="#ffbb7d" stroke-width="3" stroke-dasharray="7 5"/>
+<path d="M639 489h60Q706 371 761 371H816Q848 489 1048 489" fill="none" stroke="#83f4e0" stroke-width="4"/>
+<text x="661" y="344" fill="#ffbb7d">Input</text><text x="886" y="404" fill="#83f4e0">Waterline</text>
+<text x="640" y="524">Quick rise</text><text x="865" y="524">Slower fall</text>
+</svg>

@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/abbab785a) | Record cast1 pond frame traces, verified device time and camera sweeps |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/377decad9) | Plan a seamless pond sky, stone lantern at twelve and adjustable bamboo clusters |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/bf836d828) | Signal Cathedral plan: one rising and falling meter per bay, like Homeboard's analyser |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/e7c8f2397) | Plan a clearer wall spectrum for Signal Cathedral, with a before-and-after mockup |
@@ -241,6 +242,10 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+abbab785a	author	Will Norris
+abbab785a	added	1
+abbab785a	deleted	1
+abbab785a	files	1
 377decad9	author	Will Norris
 377decad9	added	1
 377decad9	deleted	0
