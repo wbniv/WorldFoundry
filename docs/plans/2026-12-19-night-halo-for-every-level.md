@@ -143,6 +143,41 @@ Run for the preview path only: the same level started through `ScreensaverPrevie
 
 The real system screensaver: `screensaver-trigger` (J‑a4f488c6a9f8) started it on cast1, and its evidence names the Dream: `observed_component` is `org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksDreamService`, and the foreground dump shows `DreamActivity` in process `org.worldfoundry.game.clocks:dream`. The job keeps no logcat, so **the Dream's loading path is not read from a log**: that the loading screen is skipped there rests on `view.getContext() instanceof DreamService` (the service itself is the context its view is built with) and on the preview's identical result. The job's own cleanup could not return to the Home screen at first (`foreground-restore-failure.json`: its `am start` of the launcher exceeded 30 s); a later screenshot shows the Google TV Home, so cast1 was left in a good state. **NOT RUN** for the Dream: a rotation over several levels, and any log of the skip. Nothing here needed a key press except the menu OK in step 4.
 
+**The Dream itself, 2027‑01‑01, PASS.** An observing `check` job (`"foreground": "observe"`, pictures only, no key presses) opens the Clocks menu and waits. The menu does not hold the screen on, so cast1 goes idle and starts its own screensaver, and the job keeps the log of the whole app, the `:dream` process included. J‑aebb8b4a6ad4, Random with a change every minute: eight starts of six levels, each presented in under a second, and no `WFLoading` line ([evidence](2026-12-19-night-halo-for-every-level/evidence-dream-rotation.txt)).
+
+```
+# cast1, Clocks 8af23968…, system Dream (ClocksDreamService), J-aebb8b4a6ad4, 2027-01-01; app-UID logcat
+01-01 11:26:39.083 16195 16218 I wf_dream: loading: start level=15 generation=1
+01-01 11:26:39.226 16195 16218 I DreamRotation: loaded=lava_lamp position=23 count=27 intervalSeconds=60
+01-01 11:26:39.403 16195 16218 I wf_dream: loading: presented generation=1
+01-01 11:27:39.350 16195 16218 I wf_dream: loading: start level=2 generation=2
+01-01 11:27:39.440 16195 16218 I DreamRotation: loaded=train_loops position=24 count=27 intervalSeconds=60
+01-01 11:27:39.483 16195 16218 I wf_dream: loading: presented generation=2
+01-01 11:28:39.495 16195 16218 I wf_dream: loading: start level=7 generation=3
+01-01 11:28:39.585 16195 16218 I DreamRotation: loaded=metronome_forest position=25 count=27 intervalSeconds=60
+01-01 11:28:39.674 16195 16218 I wf_dream: loading: presented generation=3
+01-01 11:29:39.709 16195 16218 I wf_dream: loading: start level=26 generation=4
+01-01 11:29:40.480 16195 16218 I DreamRotation: loaded=walden_pond position=26 count=27 intervalSeconds=60
+01-01 11:29:40.628 16195 16218 I wf_dream: loading: presented generation=4
+01-01 11:30:40.631 16195 16218 I wf_dream: loading: start level=7 generation=5
+01-01 11:30:40.678 16195 16218 I DreamRotation: loaded=metronome_forest position=0 count=27 intervalSeconds=60
+01-01 11:30:40.752 16195 16218 I wf_dream: loading: presented generation=5
+01-01 11:31:40.785 16195 16218 I wf_dream: loading: start level=2 generation=6
+01-01 11:31:40.829 16195 16218 I DreamRotation: loaded=train_loops position=1 count=27 intervalSeconds=60
+01-01 11:31:40.864 16195 16218 I wf_dream: loading: presented generation=6
+01-01 11:32:40.895 16195 16218 I wf_dream: loading: start level=19 generation=7
+01-01 11:32:41.030 16195 16218 I DreamRotation: loaded=mondriaan_cuckoo_village position=2 count=27 intervalSeconds=60
+01-01 11:32:41.103 16195 16218 I wf_dream: loading: presented generation=7
+01-01 11:33:41.121 16195 16218 I wf_dream: loading: start level=25 generation=8
+01-01 11:33:41.310 16195 16218 I DreamRotation: loaded=walden_ducks position=3 count=27 intervalSeconds=60
+01-01 11:33:41.463 16195 16218 I wf_dream: loading: presented generation=8
+# lines containing 'WFLoading': 0
+```
+
+![Frames from that run: the menu, then Lava Lamp, Train Loops, Metronome Forest, Walden Pond, Metronome Forest, Train Loops and Mondriaan, with no loading screen](2026-12-19-night-halo-for-every-level/device-dream-rotation-cast1.png)
+
+Two shorter runs the same morning agree: J‑b9810613dc56 (one level, until Will closed the screensaver) and J‑fc571ecc31ea (two levels; the Dream began 221 s into the run instead of about 60 s, cause not known).
+
 6. **The Pixel.** Repeat 4 and 5 (Dream through **Start now**).
 
 The Pixel 8 Pro (Android 17) was reachable after a routine `readd` (it had dropped off the network twice, `device-not-found-on-network` and `transport-unavailable`). The `check` job (J‑ffbd09a018c3) installed `78c087b5…` itself (`apk-installations.json`: before `c9180891…`, `different-hash`, verified) and started Minute Machine by id:
@@ -164,6 +199,20 @@ The preview activity through a `record` job (J‑e5fd5fda625d, exact build `78c0
 
 **PASS on the Pixel for the app (loading screen drawn) and the preview (none drawn; started and presented 37 ms apart).** A phone refuses scripted captures and timed input, so no picture of the halo, and **NOT RUN**: the system Dream (**Start now**) on the Pixel, and the tablet (its coordinator control was unavailable).
 
+**The tablet, 2027‑01‑01, PASS for the app.** Lenovo Tab P11 Pro, Clocks `8af23968…` already installed, Tide Harbour started by id (J‑1afe8d5f7245):
+
+```
+# Lenovo Tab P11 Pro (Android 11), Clocks 8af23968…, Tide Harbour started by id, J-1afe8d5f7245, 2027-01-01
+12-31 23:07:43.090 29718 29747 I wf_dream: loading: start level=1 generation=1
+12-31 23:07:43.126 29718 29718 I WFLoading: artwork drawn uptime-ms=754485246
+12-31 23:07:43.318 29718 29747 I wf_dream: loading: presented generation=1
+12-31 23:07:43.338 29718 29718 I WFLoading: completed indicator drawn; draws=4 draw-fps=18.867924
+```
+
+Its preview run (J‑cb89ab341b74) ended before starting, `recording-log-scope-unavailable`: Android 11's `logcat` has no `--uid`, so neither the preview nor the Dream can be logged there through the coordinator.
+
+**Still NOT RUN: the system Dream on the Pixel.** It was on battery on 2027‑01‑01, and a phone starts its Dream only while charging. Once it is on a charger: trigger the Dream, then run an observing `check`, whose log reaches back to the Dream's lines.
+
 ### Checklist
 
 - [x] **Steps recorded.** Steps 1 to 6 have output: 3 Clocks and Aquarium; 4 two Clocks levels and one tank on cast1; 5 the preview path on cast1 and the Dream starting; 6 the Pixel's app and preview paths.
@@ -171,7 +220,7 @@ The preview activity through a `record` job (J‑e5fd5fda625d, exact build `78c0
 - [x] **Regression guard.** n/a — this is a feature change, but `shownIn` and the `TankPlayer` call are pinned by the tests above, so the screensaver rule cannot be dropped silently.
 - [x] **Baseline failures.** None seen in the three test sets run.
 - [x] **Generated files fresh.** n/a — no generated files; the mock-up is built by `build_halo_mock.py` and its PNG by headless Chrome.
-- [x] **Real target.** cast1 (Chromecast HD): the app (J‑9c1807bf1842, J‑97b7ff2f734b, J‑13d6701eac88, J‑e67c97198e8e), the preview (J‑833c743f2c7a) and the system Dream starting (J‑a4f488c6a9f8). The Pixel 8 Pro: the app (J‑ffbd09a018c3) and the preview (J‑e5fd5fda625d). Not the tablet; the Dream's loading path is not logged.
+- [x] **Real target.** cast1 (Chromecast HD): the app (J‑9c1807bf1842, J‑97b7ff2f734b, J‑13d6701eac88, J‑e67c97198e8e), the preview (J‑833c743f2c7a) and the system Dream starting (J‑a4f488c6a9f8). The Pixel 8 Pro: the app (J‑ffbd09a018c3) and the preview (J‑e5fd5fda625d). 2027‑01‑01: the Dream's loading path on cast1 (J‑aebb8b4a6ad4) and the app on the tablet (J‑1afe8d5f7245).
 - [x] **Before and after evidence.** Device stills and frame sequences of the halo on two levels, and logcat excerpts of the app launch (drawn) and the preview launch (none drawn), all beside this plan.
 - [x] **Shared state restored.** cast1's Clocks APK `c9180891…` (J‑6974a6b0ea72, J‑2edad46f1824) and its Aquarium APK `944b99a3…` (J‑36cd86cfa1de) came back and read back by installed hash; the Pixel's Clocks APK `c9180891…` (J‑645ce2225a11) likewise. Settings were unchanged (Clocks Dream selected, idle 600 000 ms, stay-on 0 on cast1); after the system Dream was triggered cast1 showed the Google TV Home. Separately, at Will's request, cast1's saved Clocks level was changed from Yule Lads' Cove to Lantern Bridge and read back (`clock` = `lantern_bridge`).
 - [x] **Docs.** [Loading screen and load time](../howto/cuckoo-clock-village/loading-and-load-time.md), the [pack HOWTO](../howto/combine-levels-chooser-and-screensaver-launch.md) and `loading_art.py`'s header say the Night halo is the default and a screensaver shows none.
@@ -183,4 +232,4 @@ The preview activity through a `record` job (J‑e5fd5fda625d, exact build `78c0
 
 After the testing, the finished builds went onto the devices (Will: "why is that a question?"). **cast1** has the Clocks APK `672a17de…` (J‑bf1c08363d23; built after repacking the bundle from the committed levels, and it passes the fresh-levels check that the first build failed) and the Aquarium APK `dcb1f82a…` (J‑9ff2eb9e4373), both read back by installed hash. The **Pixel** has the Clocks APK `672a17de…` too (J‑b376ff824d31 reads back that hash). I first wrote that the Pixel was still on the old build and needed an unlock; that was wrong. Its first install (J‑0c9f520f02d3) and the one after it (J‑ee4474e6bdf8) did install and verify the APK (`apk-installations.json` of the second shows before and after `672a17de…`); each then failed `device-locked` in the launch check, which woke the phone and found the lock screen up (`isKeyguardShowing=true` in `foreground-after-wake.txt`). Will said the phone was not locked, so that check can fail on a phone that is in use; worth a coordinator look, not a reason to doubt the install. The jobs carry the coordinator's requester name `claude-code:WorldFoundry-wbniv:ecad7bcf`. cast1's saved Clocks level is Lantern Bridge (set the same day).
 
-**Not verified:** a log line from the system Dream showing the loading screen skipped (the coordinator's `screensaver-trigger` keeps no logcat; requested in the [coordinator handoff](/home/will/chromecast-coordinator/docs/handoffs/2026-12-19-job-owner-names-request.md)); a Dream rotation over several levels; the Dream on the Pixel (**Start now**); the tablet; a picture of the halo on the Pixel; the Clocks APK as a deployable build (its bundle was stale, see step 3).
+**Not verified:** the Dream on the Pixel (needs a charger); the preview and the Dream on the tablet (Android 11 gives no app log); a picture of the halo on the Pixel.
