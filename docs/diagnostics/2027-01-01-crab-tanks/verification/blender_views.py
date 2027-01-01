@@ -8,6 +8,8 @@ from mathutils import Vector
 
 sys.path.insert(0,str(Path('wflevels/crab_tanks').resolve()))
 import tanks
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from floor_light import floor_preview
 
 out = Path('build/ctperf/proof/preview').resolve()
 out.mkdir(exist_ok=True,parents=True)
@@ -34,14 +36,13 @@ for obj in list(objects):
     if obj.name.startswith(('Detail','Pulse','Air')):
         obj.hide_render = True
         continue
+    if obj.name=='Floor':
+        continue
     mat = obj.data.materials[0]
     tree = mat.node_tree
     paint = tree.nodes.new('ShaderNodeVertexColor')
     paint.layer_name = 'shade'
-    if obj.name=='Floor':
-        shader = tree.nodes.new('ShaderNodeBsdfDiffuse')
-    else:
-        shader = tree.nodes.new('ShaderNodeEmission')
+    shader = tree.nodes.new('ShaderNodeEmission')
     tree.links.new(paint.outputs[0],shader.inputs[0])
     tree.links.new(shader.outputs[0],tree.nodes['Material Output'].inputs[0])
 
@@ -57,6 +58,8 @@ for kind in tanks.cast:
     scene.collection.objects.link(lamp)
     lamp.location = ob.location
     lights[kind] = light
+
+floor_preview(objects['Floor'], objects['Ambient'], [objects['Spill'+k] for k in tanks.cast])
 
 def pose(kind, level, phase=0):
     sway = math.sin(math.tau*phase)
@@ -105,14 +108,29 @@ for view,x in [('front',0),('side',1.55)]:
             if label=='off':
                 lights[kind].energy = 0
         bpy.context.view_layer.update()
+        tree = objects['Floor'].data.materials[0].node_tree
+        assert all(f.driver.is_valid for f in tree.animation_data.drivers)
         if view == 'front' and label != 'off':
             obj = objects['CrabFiddler'].evaluated_get(bpy.context.evaluated_depsgraph_get())
             top = max((obj.matrix_world @ v.co).z for v in obj.data.vertices)
             print('Fiddler', label, 'surface', objects['CapFiddler'].location.z,
                   'highest vertex', round(top,5), 'rim margin', round(4.50-top,5), flush=True)
+        name = 'spill-off' if label=='off' else f'fiddler-{label}-{view}'
+        if '--save' in sys.argv and name=='fiddler-full-front':
+            # Give artists a camera view free of export helpers and a portable output path.
+            for area in bpy.context.screen.areas:
+                if area.type == 'VIEW_3D':
+                    space = area.spaces.active
+                    space.region_3d.view_perspective = 'CAMERA'
+                    space.overlay.show_overlays = False
+                    space.shading.type = 'RENDERED'
+            for ob in objects:
+                if ob.hide_render:
+                    ob.hide_set(True)
+            scene.render.filepath = '//fiddler-full-front.png'
+            bpy.ops.wm.save_as_mainfile(filepath=str(out/'CrabTanks.blend'))
         if '--measure' in sys.argv:
             continue
-        name = 'spill-off' if label=='off' else f'fiddler-{label}-{view}'
         scene.render.filepath = str(out/(name+'.png'))
         bpy.ops.render.render(write_still=True)
 

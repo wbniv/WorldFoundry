@@ -13,5 +13,7 @@ scripts/in-linux-container.sh env WF_GAME="${WF_GAME:-/build/tanks/src/engine/wf
     xvfb-run -a python3 "$here/native.py" | tee "$base/native.log"
 for option in --measure --render; do
     WF_CONTAINER_IMAGE=blender scripts/in-linux-container.sh blender -b -t 3 --python-exit-code 1 \
-        --python "$here/blender_views.py" -- "$option"
+        --python "$here/blender_views.py" -- "$option" --save
 done
+WF_CONTAINER_IMAGE=blender scripts/in-linux-container.sh blender -b "$base/preview/CrabTanks.blend" \
+    -t 3 --python-exit-code 1 --python "$here/check_lamps.py"

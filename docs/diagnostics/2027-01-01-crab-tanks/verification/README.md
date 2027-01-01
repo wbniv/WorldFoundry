@@ -1,6 +1,6 @@
 # Crab Tanks · Blender and runtime comparison
 
-The Fiddler is the third crab from the left. Its raised claw clears the rim even at full volume. The paired captures agree on the waterline, claw pose and base position. The largest visible difference is the pool of light on the floor.
+The Fiddler is the third crab from the left. Its raised claw clears the rim even at full volume. The paired captures agree on the waterline, claw pose and base position. The [editable Blender scene](CrabTanks.blend) opens at full height. The updated floor now matches the game to within one channel step on average across every measured view.
 
 | Ordinary native scene at rest | Ordinary native scene at full volume |
 |---|---|
@@ -37,7 +37,17 @@ All dimensions are in scene units. Sampling 32 evenly spaced phases at full volu
 
 Compare these with the full front pair above. All eight pools brighten when the Points are enabled. Disabling the floor’s **Receive local light** flag leaves the emissive strips visible. The bottom 115 rows then match the native Points-off frame pixel for pixel.
 
-The comparison builds a Blender camera and lights from the generator’s actor data, applies the Forth pose equations to the armatures and feeds the baked vertex paint to emission shaders for prelit surfaces. Point intensity is 1.15 with a 0.70 cutoff. The [export conversion](../../../howto/lighting.md) gives a Blender power of 4π × 1.15 W before scaling by 0.20, 0.60 or 1.00. The renderer previews and exports use the same geometry. Cycles gives a darker floor and concentrates more light next to each strip, with visible sampling noise. The game uses a softened cutoff and bloom. The previews support geometry and placement checks, with the native images serving as the reference for brightness.
+### Updated floor preview · 2 January 2027
+
+| Before | Updated Blender | Native target |
+|---|---|---|
+| [![Diffuse floor](../../../plans/2027-01-02-crab-tanks-floor-lighting/before.png)](../../../plans/2027-01-02-crab-tanks-floor-lighting/before.png) | [![Updated floor](blender/fiddler-full-front.png)](blender/fiddler-full-front.png) | [![Native floor](native/fiddler-full-front.png)](native/fiddler-full-front.png) |
+
+The [original plan and results](../../../plans/2027-01-02-crab-tanks-floor-lighting.md) compare absolute differences per 8-bit channel. The full front floor error dropped from 18.55 to 0.60. The eight patches directly below the sills dropped from 34.96 to 0.76. The [image checks](check.py) require both the aggregate patch score and every floor view to stay below two steps.
+
+Open [CrabTanks.blend](CrabTanks.blend) in Blender 5.0.1 and use Rendered view. Select a Point such as `SpillFiddler` in the Outliner. Move it or edit Power, Color or Custom Distance to adjust the pool. Set Power to zero to remove a pool. Keep Custom Distance enabled and the lights unparented. The scene is a full-height snapshot. Regenerating it replaces local edits in the build directory.
+
+The earlier diffuse material used the vertex paint and collected indirect light from the bright panels. The Floor actor exports its material base colour. The new [node builder](floor_light.py) uses that colour, the authored Ambient actor and eight native Point lights. It follows the [game’s secondary light calculation](../../../../wfsource/source/gfx/glpipeline/backend_modern.cc) with incidence, a soft denominator and a finite cutoff. Power in watts follows the [4π conversion](../../../howto/lighting.md). The material reproduces the game’s square-root display response for this floor under Blender Standard. It does not simulate screen-space bloom, blockers or the highlight shoulder at extreme lamp powers. Only the preview scene changes, after the game assets have been exported.
 
 ## Reproduce
 
@@ -49,4 +59,4 @@ bash "$d/reproduce.sh"
 python3 "$d/check.py"
 ```
 
-The diagnostic bundle and new renders stay in `build/ctperf/proof`. The second command checks the archived images and readings with Pillow. It samples the same patch below each sill, checks the receiver control and verifies the waterline tolerances. The ordinary row images come from the level’s original native check.
+The diagnostic bundle, editable scene and new renders stay in `build/ctperf/proof`. The second command checks the archived images and readings with Pillow. It samples the same patch below each sill, checks the receiver control and verifies the waterline tolerances. The ordinary row images come from the level’s original native check.

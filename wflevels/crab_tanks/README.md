@@ -26,6 +26,8 @@ The [design study](../../docs/plans/2026-12-31-crab-tanks.md) shows the intended
 
 [Walk through Homeboard Preview on both TVs](../../docs/diagnostics/2027-01-01-crab-tanks/verification/picker.md) · [Compare Blender with the native renderer](../../docs/diagnostics/2027-01-01-crab-tanks/verification/README.md)
 
+[Open the Blender lighting preview](../../docs/diagnostics/2027-01-01-crab-tanks/verification/CrabTanks.blend) to adjust the eight spill lights in Rendered view. The [floor comparison](../../docs/plans/2027-01-02-crab-tanks-floor-lighting.md) shows the original and updated previews against the game.
+
 ## Android performance
 
 With the camera moving, the lighter meshes raised [Cast1 from 26.14 to 29.96 FPS](../../docs/diagnostics/2027-01-01-crab-tanks/README.md). Cast2 held about 30 FPS at either setting. Light remains the default across devices.

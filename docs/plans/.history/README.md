@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/e7e9709e3) | Plan the Crab Tanks Blender floor lighting comparison |
 | [2027-01-01](https://github.com/wbniv/WorldFoundry/commit/d005ad657) | Document the separate playable gallery, scene coverage and deployment checks |
 | [2027-01-01](https://github.com/wbniv/WorldFoundry/commit/5a15dbbb1) | Index the release card playback plan |
 | [2027-01-01](https://github.com/wbniv/WorldFoundry/commit/c9abff181) | Plan TV phone controller reconnect and validation fixes |
@@ -251,6 +252,10 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+e7e9709e3	author	Will Norris
+e7e9709e3	added	1
+e7e9709e3	deleted	0
+e7e9709e3	files	1
 d005ad657	author	Will Norris
 d005ad657	added	1
 d005ad657	deleted	1

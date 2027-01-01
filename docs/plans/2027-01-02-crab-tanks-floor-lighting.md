@@ -4,6 +4,27 @@
 
 Make the Blender preview useful for placing lights under the eight tanks. Preserve the shipped level, its Point settings, the camera, and the native reference captures.
 
+## Implemented · 2 January 2027
+
+[Open the editable Blender scene](../diagnostics/2027-01-01-crab-tanks/verification/CrabTanks.blend) · [Inspect all matched views and controls](../diagnostics/2027-01-01-crab-tanks/verification/README.md)
+
+| Updated Blender | Native target |
+|---|---|
+| ![Matched preview](../diagnostics/2027-01-01-crab-tanks/verification/blender/fiddler-full-front.png) | ![Runtime](../diagnostics/2027-01-01-crab-tanks/verification/native/fiddler-full-front.png) |
+
+| Region | Original | Updated |
+|---|---:|---:|
+| Points off | 20.00 | 0.57 |
+| Front · quiet | 19.31 | 0.58 |
+| Front · half | 17.73 | 0.59 |
+| Front · full | 18.55 | 0.60 |
+| Side · quiet | 20.47 | 0.59 |
+| Side · half | 18.59 | 0.59 |
+| Side · full | 18.56 | 0.59 |
+| Eight pools · front, full | 34.96 | 0.76 |
+
+The preview now uses the exported floor material and the game’s secondary light falloff. All eight Points respond to changes in position, power, cutoff and colour after reopening the file. The game remains the reference for bloom and extreme highlights.
+
 ## Start with the floor
 
 | Blender before adjustment | Native target |

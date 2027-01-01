@@ -34,3 +34,28 @@ for folder in ('native','blender'):
         diff = ImageChops.difference(off, read(folder,'receiver-off'))
         assert diff.crop((0,605,1280,720)).getbbox() is None
     print(folder, 'six matched views and eight lit bases verified')
+
+
+def mean_error(a, b, boxes):
+    """Average absolute 8-bit channel difference over equal-sized image patches."""
+    diff = ImageChops.difference(a, b)
+    return sum(sum(ImageStat.Stat(diff.crop(box)).mean) for box in boxes)/(3*len(boxes))
+
+
+# Original Cycles preview at 6c419a73d, measured against the same native PNGs.
+baseline = {
+    'spill-off': 20.00,
+    'fiddler-quiet-front': 19.31, 'fiddler-half-front': 17.73, 'fiddler-full-front': 18.55,
+    'fiddler-quiet-side': 20.47, 'fiddler-half-side': 18.59, 'fiddler-full-side': 18.56,
+}
+for name, before in baseline.items():
+    y = 670 if name.endswith('side') else 605
+    pair = read('blender', name), read('native', name)
+    error = mean_error(*pair, [(0,y,1280,720)])
+    print(f'{name}: {error:.2f} (previously {before:.2f})')
+    assert error < 2, (name,error)
+    if name == 'fiddler-full-front':
+        patches = [(x-18,603,x+18,640) for x in range(185,1100,130)]
+        pools = mean_error(*pair, patches)
+        print(f'Full spill: {pools:.2f} (previously 34.96)')
+        assert pools < 2, pools
