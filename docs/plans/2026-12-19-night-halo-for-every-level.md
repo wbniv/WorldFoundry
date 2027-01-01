@@ -1,6 +1,6 @@
 # The Night halo for every level, and no loading screen in a screensaver
 
-**Status: done 2027‑01‑01.** Every level without its own style shows the Night halo in the app (seen on cast1 and logged on the Pixel and the tablet), and a screensaver shows no loading screen (cast1: eight starts logged; the Pixel: seen by Will). The tablet's screensaver could not be checked. Built and deployed 2026‑12‑19.
+**Status: done 2027‑01‑01.** Every level without its own style shows the Night halo in the app (seen on cast1 and logged on the Pixel and the tablet), and a screensaver shows no loading screen (cast1: eight starts logged; the Pixel: seen by Will). The tablet's screensaver could not be checked. Built and deployed 2026‑12‑19. Will, 2026‑12‑19: "yes, but don't show the progress indicator when it's loading a screensaver; screen should stay how it was until the frame that screensaver is ready to show the world."
 
 ## Context
 
