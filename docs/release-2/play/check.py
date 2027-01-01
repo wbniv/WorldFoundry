@@ -24,10 +24,12 @@ def exercise(page, ids):
     page.locator('#demos .playable').first.wait_for()
     assert page.locator('#demos article').count() == 72
     assert page.locator('#features article:not(.playable)').count() == 0
-    assert page.locator('#features article').count() == 34
+    studies = page.evaluate('Object.keys(featureStudies)')
+    assert set(page.locator('#features article').evaluate_all('cards=>cards.map(c=>c.dataset.level)')) == set(studies)
     assert not page.locator('iframe').count()
     routes = page.evaluate('Object.keys(launchTitles)')
     targets = page.locator('article.playable').evaluate_all('cards=>cards.map(c=>c.dataset.level)')
+    assert len(targets) == len(set(targets))
     assert set(targets) == set(routes)
     assert page.locator('#demos article:not(.playable)').count() == 0
     print(f'{len(targets)} playable cards, {len(routes)} levels')
@@ -55,6 +57,18 @@ def exercise(page, ids):
         y = click(page.locator(f'article[data-level="{level}"] .photo').last)
         frame = running()
         assert frame.locator('#game-title').text_content() == page.locator('#level-name').text_content()
+        if level == 'study_scales':
+            counts = frame.locator('.draw-meter')
+            before = counts.inner_text()
+            page.keyboard.down('Space')
+            try:
+                frame.get_by_text(before,exact=True).wait_for(state='hidden',timeout=8000)
+                page.wait_for_timeout(600)
+            finally:
+                page.keyboard.up('Space')
+            after = counts.inner_text()
+            assert int(before.split()[0]) < int(after.split()[0]), (before,after)
+            assert before.split('·')[1] == after.split('·')[1], (before,after)
         if level == 'snowgoons':
             for event, pressed in [(page.keyboard.down, 'true'), (page.keyboard.up, 'false')]:
                 event('ArrowRight')
@@ -96,5 +110,5 @@ if __name__ == '__main__':
     with sync_playwright() as api:
         browser = api.chromium.launch(channel='chrome', args=['--enable-unsafe-swiftshader'])
         tab = browser.new_page(viewport={'width': 940, 'height': 620})
-        exercise(tab, [] if args.all else ['snowgoons', 'moon_site01', 'pose_ray', 'crab_tanks'])
+        exercise(tab, [] if args.all else ['snowgoons', 'moon_site01', 'pose_ray', 'crab_tanks', 'study_scales', 'study_fan', 'study_saturn', 'scalecard'])
         browser.close()

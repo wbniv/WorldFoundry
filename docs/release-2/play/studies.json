@@ -1,0 +1,149 @@
+{
+  "study_tide": {
+    "title": "Painted tide",
+    "enabled": false
+  },
+  "study_dragon": {
+    "title": "Paper dragon",
+    "enabled": false
+  },
+  "study_rain": {
+    "title": "Rain on rice paper",
+    "enabled": false
+  },
+  "study_pearl": {
+    "title": "Black pearl",
+    "enabled": false
+  },
+  "study_cymbals": {
+    "title": "Twin cymbals",
+    "enabled": false
+  },
+  "study_glasswing": {
+    "title": "Glasswing",
+    "enabled": false
+  },
+  "study_drum": {
+    "title": "Silver drum",
+    "enabled": false
+  },
+  "study_loom": {
+    "title": "Endless loom",
+    "enabled": false
+  },
+  "study_saturn": {
+    "title": "Pocket Saturn",
+    "enabled": true,
+    "description": "Four brass shapes project a ringed planet onto a workshop wall.",
+    "hint": "Move the lamp with ← →. ↑ reveals the trick. Space switches shadows. ↓ aligns the planet."
+  },
+  "study_firefly": {
+    "title": "Firefly searchlight",
+    "enabled": false
+  },
+  "study_garage": {
+    "title": "Midnight garage",
+    "enabled": false
+  },
+  "study_hollow": {
+    "title": "Porcelain hollow",
+    "enabled": false
+  },
+  "study_basalt": {
+    "title": "Basalt giant",
+    "enabled": false
+  },
+  "study_ferry": {
+    "title": "The last ferry",
+    "enabled": false
+  },
+  "study_fan": {
+    "title": "Vanishing fan",
+    "enabled": true,
+    "description": "The copper fan has one-sided petals. The second fan has blue reverse faces.",
+    "hint": "Turn both fans with ← →. Watch the backs disappear on the left. Space hides the arrows."
+  },
+  "study_canyon": {
+    "title": "Lantern canyon",
+    "enabled": false
+  },
+  "study_scales": {
+    "title": "A thousand scales",
+    "enabled": true,
+    "description": "Hundreds of overlapping glazed tiles make a mosaic fish.",
+    "hint": "Press Space to switch batching. Watch the draw count change while the triangle count stays steady.",
+    "meter": true
+  },
+  "study_avenue": {
+    "title": "Stained glass avenue",
+    "enabled": false
+  },
+  "pose_ray": {
+    "title": "Spotted ray",
+    "enabled": true,
+    "description": "A spotted ray bends its fins and ripples its tail above the seabed.",
+    "hint": "Scrub the stroke with ← →. Space switches the bones. ↑ isolates the joints from the camber and wave."
+  },
+  "scalecard": {
+    "title": "Three pines",
+    "enabled": true,
+    "description": "Three trees share a single mesh at 0.6×, 1× and 1.5× scale.",
+    "hint": "Press Space to bring all three pines to the same height. ↑ hides the measuring rules."
+  },
+  "study_flurry": {
+    "title": "Snow globe",
+    "enabled": false
+  },
+  "study_striker": {
+    "title": "The bell striker",
+    "enabled": false
+  },
+  "study_hatchery": {
+    "title": "Clockwork hatchery",
+    "enabled": false
+  },
+  "study_bloom": {
+    "title": "Kinetic bloom",
+    "enabled": false
+  },
+  "study_courier": {
+    "title": "Sky courier",
+    "enabled": false
+  },
+  "study_tug": {
+    "title": "Thumb harbor",
+    "enabled": false
+  },
+  "study_beacon": {
+    "title": "Remote lighthouse",
+    "enabled": false
+  },
+  "study_reeds": {
+    "title": "Spectrum garden",
+    "enabled": false
+  },
+  "study_impact": {
+    "title": "The instant of impact",
+    "enabled": false
+  },
+  "study_depth": {
+    "title": "Bathysphere",
+    "enabled": false
+  },
+  "study_cabinet": {
+    "title": "Cabinet of wonders",
+    "enabled": false
+  },
+  "study_circus": {
+    "title": "Unpacking the circus",
+    "enabled": false
+  },
+  "study_footprint": {
+    "title": "First footprint",
+    "enabled": false
+  },
+  "study_flipbook": {
+    "title": "The flipbook",
+    "enabled": false
+  }
+}

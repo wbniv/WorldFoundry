@@ -1,0 +1,103 @@
+"""Capture the opening engine frame locally. Requires the web build and Playwright."""
+
+import argparse
+import base64
+import json
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parents[2]
+SITE = ROOT / "docs/release-2"
+WEB = ROOT / "build-docker/gallery-web"
+LEVELS = ROOT / "build/feature-studies"
+POSTERS = SITE / "captures/studies"
+PAGE = """
+<canvas width="960" height="540" id="canvas"></canvas>
+<script type="module">
+import {drawMeter} from './meter.js';
+const canvas=document.querySelector('canvas');
+const meter=drawMeter(canvas);
+const name=location.hash.substring(1)+'-standalone.iff';
+const bytes=new Uint8Array(await (await fetch(name)).arrayBuffer());
+window.framesDrawn=0;
+window.Module={canvas,noInitialRun:true,
+  onRuntimeInitialized(){
+    Module.FS_createDataFile('/'+name,null,bytes,true,true,true);
+    Module.callMain(['-L/'+name,'-width=960','-height=540','--no-fps']);
+  },
+  postMainLoop(){
+    window.stats=meter();
+    if(++window.framesDrawn===2) window.poster=canvas.toDataURL('image/webp',.94);
+  }
+};
+const game=document.createElement('script');
+game.src='wf_game.js';
+document.body.append(game);
+</script>"""
+
+
+def run(browser, name):
+    tab = browser.new_page(viewport={"width": 960, "height": 540})
+    errors = []
+    tab.on("pageerror", lambda e: errors.append(str(e)))
+    routes = {
+        "wf_game.js": WEB / "wf_game.js",
+        "wf_game.wasm": WEB / "wf_game.wasm",
+        "wf_game.data": WEB / "wf_game.data",
+        "meter.js": SITE / "play/meter.js",
+        name + "-standalone.iff": LEVELS / (name + "-standalone.iff"),
+    }
+
+    def serve(route):
+        file = route.request.url.split("/")[-1]
+        if not file:
+            route.fulfill(body=PAGE, content_type="text/html")
+        elif file in routes:
+            route.fulfill(path=routes[file])
+        else:
+            route.abort()
+
+    tab.route("**/*", serve)
+    try:
+        tab.goto("http://localhost/#" + name)
+        tab.wait_for_function("window.poster || false", timeout=60000)
+        poster = tab.evaluate("poster")
+        if errors or not poster.startswith("data:image/webp;base64,"):
+            raise RuntimeError((name, errors))
+        if name in ("study_scales", "study_canyon"):
+            before = tab.evaluate("stats")
+            tab.keyboard.down("Space")
+            tab.evaluate("window.startFrame=framesDrawn")
+            tab.wait_for_function("framesDrawn > startFrame+3")
+            tab.keyboard.up("Space")
+            after = tab.evaluate("stats")
+            print(name, before, after, flush=True)
+            if before["calls"] >= after["calls"] or (
+                name == "study_scales" and before["triangles"] != after["triangles"]
+            ):
+                raise RuntimeError("No measured improvement for " + name)
+        print(name, tab.evaluate("stats"), flush=True)
+        (POSTERS / (name + ".webp")).write_bytes(base64.b64decode(poster.split(",")[1]))
+    finally:
+        tab.close()
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("ids", nargs="*")
+    args = parser.parse_args()
+    POSTERS.mkdir(parents=True, exist_ok=True)
+    with sync_playwright() as api:
+        browser = api.chromium.launch(
+            channel="chrome", args=["--enable-unsafe-swiftshader"]
+        )
+        for name in args.ids or [
+            key
+            for key, entry in json.loads(
+                (SITE / "play/studies.json").read_text()
+            ).items()
+            if entry["enabled"]
+        ]:
+            run(browser, name)
+        browser.close()

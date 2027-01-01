@@ -71,7 +71,8 @@ def test_gallery_art_and_languages():
             if line.startswith('level '):
                 assert line.split()[1].removesuffix('-standalone.iff') in images
     registry = json.loads((ROOT / 'wflevels/build-levels.json').read_text())
-    helpers = {'cuckoo_village_assets', 'cuckoo_village_layout'}
+    # TM.30 Betta is a menu-less background for the assistant unlock page.
+    helpers = {'cuckoo_village_assets', 'cuckoo_village_layout', 'tm30_betta'}
     assert set(registry['levels']) - helpers <= images
     assert {'walden_ducks', 'crab_tanks', 'signal_cathedral', 'crab_choir'} <= images - disabled
     assert data['features'][0][1] == 'Real-time collaboration'
@@ -81,7 +82,10 @@ def test_gallery_art_and_languages():
     languages = set()
     titles = set()
     artwork = set()
-    for category, title, _, filename, kind, description in data['features']:
+    studies = json.loads((SITE / 'play/studies.json').read_text())
+    for category, title, _, filename, kind, description, *study in data['features']:
+        if study and studies[study[0]]['enabled']:
+            images.add(study[0])
         assert title not in titles
         titles.add(title)
         assert kind and description.strip(), title
@@ -148,22 +152,25 @@ def test_playable_cards():
                      ['features.js', 'demos.js', 'visibility.js', 'play/launch.js'])
     subprocess.run(['node', '-'], text=True, check=True, input=code + '''
         const assert = require('node:assert/strict');
-        const targets = new Set(Object.keys(demos).filter(id => !disabledCards.has(id)));
-        for(const id of ['pose_ray','scalecard']) {
-            assert(require('fs').existsSync('docs/release-2/play/'+id+'-standalone.iff'));
-            targets.add(id);
+        const fs = require('node:fs');
+        const studies = JSON.parse(fs.readFileSync('docs/release-2/play/studies.json'));
+        const recipes = JSON.parse(fs.readFileSync('wflevels/build-levels.json')).optional;
+        const assigned = new Set();
+        for (const [,title,,,,,id] of features) {
+            if (!id) continue;
+            assert(studies[id],title);
+            assert(!Object.hasOwn(demos,id),title);
+            assert(!assigned.has(id),title);
+            assigned.add(id);
+            if (!studies[id].enabled) continue;
+            assert(studies[id].hint && studies[id].description,title);
+            assert(recipes[id].inputs.includes('wflevels/feature_studies/'+id+'.py'),id);
+            assert(fs.existsSync('docs/release-2/media/'+id+'.webp'),id);
         }
-        const seen = new Set();
-        for(const [,title,,file,kind] of features){
-            const key=file.split('.')[0];
-            if(disabledCards.has(key)) continue;
-            if(kind==='Engine capture') assert(featureLevels[key],title);
-            if(!featureLevels[key]) continue;
-            assert(targets.has(featureLevels[key]),title);
-            seen.add(key);
-        }
-        assert.deepEqual(seen,new Set(Object.keys(featureLevels)));
-        assert.equal(featureLevels['backface-culling'],'qbert_practice');
-        assert.equal(featureLevels['browser_player'],'moon_site01');
-        assert.equal(featureLevels['spawn-templates'],'spawn_study');
+        assert.equal(assigned.size,34);
+        assert.deepEqual(assigned,new Set(Object.keys(studies)));
+        const studyId = title => features.find(row=>row[1]===title)[6];
+        assert.equal(studyId('Backface culling'),'study_fan');
+        assert.equal(studyId('Browser player'),'study_courier');
+        assert.equal(studyId('Spawn templates'),'study_hatchery');
     ''', cwd=ROOT)

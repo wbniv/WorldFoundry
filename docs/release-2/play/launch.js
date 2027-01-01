@@ -1,27 +1,5 @@
 // Loaded only by the protected web build. Static file previews keep their lightbox.
-const featureLevels = {
-  'impasto-shading':'impasto_study', 'particle-effects':'monastery_village',
-  'time-of-day':'walden_pond', 'light-filtering':'faery_garden',
-  aquarium_blue_shrimp:'aquarium_blue_shrimp', 'live-level-settings':'japanese_maple',
-  mipmapping:'monastery_village', browser_player:'moon_site01',
-  'jolt-physics':'marble-madness-3d-astra', 'cel-shading':'aquarium_thai_reef_anime',
-  'watercolor-wash':'gnome_cuckoo_village', 'phong-highlights':'baseline',
-  'brushed-metal':'triple_axis_tourbillon', 'local-lamps':'triple_axis_tourbillon',
-  'strip-lights':'triple_axis_tourbillon', 'calculated-shadows':'triple_axis_tourbillon',
-  'static-mesh-culling':'faery_garden', 'static-mesh-batching':'faery_garden',
-  'ambient-light-from-blender':'aquarium_idle', 'key-lighting':'snowgoons',
-  'backface-culling':'qbert_practice', 'skeletal-rigging':'pose_ray',
-  'audio-reactive':'crab_tanks', 'deformed-surfaces':'aquarium_jellyfish',
-  'per-object-scale':'scalecard', 'frame-stepping':'smb_w1_3',
-  'embedded-rendering':'moon_site01', 'spawn-templates':'spawn_study',
-  'touch-controls':'tide_harbour', baseline:'baseline', 'video-capture':'condo_639_640',
-  'about-sheets':'monastery_village', 'loading-progress':'iceland_cuckoo_village',
-  'phone-controller':'baseline'
-};
-
-function enableLevel({card,title,image,img,button,demo}){
-  const key=image.split('.')[0];
-  const id=demo ? key : featureLevels[key];
+function enableLevel({card,id,image,img,button}){
   if(!id || !Object.hasOwn(launchTitles,id)) return;
   card.classList.add('playable');
   card.dataset.level=id;

@@ -19,8 +19,8 @@ const stamp = JSON.parse(read(join(runtime, 'wf-build-stamp.json')));
 if (!stamp.container || stamp.wasm_sha256 !== hash(readFileSync(join(runtime,'wf_game.wasm'))))
   throw Error('Rebuild with task build-web -- --out /build/gallery-web');
 const {config} = JSON.parse(read(join(site,'browser-player.json')));
-const {demos, disabledCards} = runInNewContext(
-  ['demos.js','visibility.js'].map(f=>read(join(here,'..',f))).join('\n')+'\n;({demos,disabledCards})'
+const {features, demos, disabledCards} = runInNewContext(
+  ['features.js','demos.js','visibility.js'].map(f=>read(join(here,'..',f))).join('\n')+'\n;({features,demos,disabledCards})'
 );
 const levels = {}, files = {};
 const gallery = join(out, 'play');
@@ -31,9 +31,25 @@ const packed = new Set(Array.from(loader.matchAll(/\b([\w-]+)-standalone\.iff/g)
 if (!loader.includes('Module["postMainLoop"]') || !loader.includes('Module["FS_createDataFile"]'))
   throw Error('Web build lacks frame or virtual filesystem hooks');
 if (!packed.has('moon_site01')) throw Error('Unrecognized web preload list');
-const fixtures = {pose_ray:'Spotted ray', scalecard:'Per-object scale'};
+const catalog = JSON.parse(read(join(here,'studies.json')));
+const studies = {};
+const assigned = new Set();
+for (const [,title,,image,,,id] of features) {
+  if (!id) continue;
+  if (assigned.has(id) || Object.hasOwn(demos,id) || !Object.hasOwn(catalog,id))
+    throw Error('Invalid study for '+title);
+  assigned.add(id);
+  const row = catalog[id];
+  if (!row.enabled || disabledCards.has(image.split('.')[0])) continue;
+  if (!row.hint || !row.description || !row.title) throw Error('Incomplete study '+id);
+  readFileSync(join(here,'../media',id+'.webp'));
+  studies[id] = row;
+}
+if (assigned.size !== Object.keys(catalog).length) throw Error('Unassigned study');
+const payloads = new Set();
+const examples = Object.entries(studies).map(([id,row])=>[id,row.title]);
 const names = Object.entries(demos).filter(([id])=>!disabledCards.has(id)).map(([id,row])=>[id,row[1]]);
-for (const [id,title] of [...names,...Object.entries(fixtures)]) {
+for (const [id,title] of [...names,...examples]) {
   if (!/^[\w-]+$/.test(id)) throw Error('Invalid level ID');
   const slug = id+'-standalone';
   const filename = slug+'.iff';
@@ -47,10 +63,13 @@ for (const [id,title] of [...names,...Object.entries(fixtures)]) {
   if (!args.includes('-L/'+filename)) throw Error('Wrong target for '+id);
   levels[id] = {title,arguments:args};
   if (packed.has(id)) continue;
-  const base = Object.hasOwn(fixtures,id) ? here :
+  const base = Object.hasOwn(studies,id) ? join(root,'build/feature-studies') :
     ['crab_tanks','crab_choir','signal_cathedral'].includes(id) ? join(root,'build',id) : join(root,'wflevels');
   const input = readFileSync(join(base,filename));
   if (input[0]!==76 || input.readUInt32LE(4)+8 !== input.length) throw Error('Invalid standalone '+id);
+  const digest = hash(input);
+  if (studies[id] && payloads.has(digest)) throw Error('Duplicate study payload '+id);
+  payloads.add(digest);
   const compressed = gzipSync(input, {level: 3});
   if (compressed.length > 24*1024*1024) throw Error('Too large for preview '+id);
   files[id] = id+'-'+hash(compressed).slice(0,16)+'.bin';
@@ -66,14 +85,16 @@ for(const f of ['player.css','player.js','adapters/snes.js','adapters/snes-loade
   copyFileSync(join(player,'shell',f),join(dir,f));
 for(const f of ['LICENSE','NOTICE']) copyFileSync(join(player,f),join(dir,f));
 copyFileSync(join(player,'src/embed.mjs'),join(dir,'embed.js'));
+copyFileSync(join(here,'meter.js'),join(dir,'adapters/meter.js'));
+writeFileSync(join(dir,'adapters/studies.js'),'export const studies = '+JSON.stringify(studies)+';\n');
 copyFileSync(join(here,'adapter.js'),join(dir,'adapters/worldfoundry.js'));
 copyFileSync(join(here,'frame.css'),join(dir,'frame.css'));
 const titles = Object.fromEntries(Object.entries(levels).map(([id,value])=>[id,value.title]));
-writeFileSync(join(gallery,'launch.js'),'const launchTitles = '+JSON.stringify(titles)+';\n'+read(join(here,'launch.js')));
+writeFileSync(join(gallery,'launch.js'),'const launchTitles = '+JSON.stringify(titles)+';\nconst featureStudies = '+JSON.stringify(studies)+';\n'+read(join(here,'launch.js')));
 copyFileSync(join(here,'index.html'),join(gallery,'index.html'));
 // Keep the public player link in file previews, which have no local server.
 const index = read(join(here,'../index.html'))
   .replace('href="play/index.html"', 'href="play/"')
   .replace('https://worldfoundry.org/v2/play/', 'play/');
 writeFileSync(join(out,'index.html'),index);
-console.log('Gallery player:',names.length,'demos and',Object.keys(fixtures).length,'feature studies');
+console.log('Gallery player:',names.length,'demos and',examples.length,'feature studies');

@@ -1076,10 +1076,10 @@
     "width": 860
   },
   "mexican_cuckoo_village": {
-    "output_hash": "511f8f6245e7ba1a68edc7d883bb7721bb4dcf8703b73cdc924f303460c0b817",
+    "output_hash": "280339013ab9f00d6a0be8d6fd08745e713eec6df350485e9cd45098694d5284",
     "quality": 86,
     "source": "docs/plans/2026-12-12-mexican-cuckoo-village/greybox-hillside.png",
-    "source_hash": "e2df3e1a01347c090868120b98ec8b6d2f512799c42356569c40cb46ba9ad24b",
+    "source_hash": "432407ad473b5c7d83f67b131aa4406d9ad1e3f6118a0f03c6bb7f557c94a1a9",
     "width": 860
   },
   "midnight_painters": {
@@ -1268,6 +1268,29 @@
     "source_hash": "1ba87aadf595efed12961f57c4da66c4b9ddaea86910667c4defa741a3f011ef",
     "width": 860
   },
+  "pose_ray": {
+    "input_hashes": {
+      "tests/fixtures/pose_ray/generate.py": "1fadbff6e54ee515f12f236225e99c405943e3a59831dc0882510a3d121a60af",
+      "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt": "8672998fe5e34e713af2e3a324cbc263ab18510aa8634b0e0f88963abbebe5f0",
+      "wflevels/build-study.py": "3618fb4767e27d53e34921b901690c83f2d249f59687f138e8b03b3861aaeee2",
+      "wflevels/feature_studies/capture.py": "72287c27f75e6e92a3af79a954954a3c66b2d740fdff799fe8432fd36f950822",
+      "wflevels/feature_studies/generate.py": "7a3f77c807ece2005045c84ee5a121e62df2c47a9911b07f739e5a197d5613bf",
+      "wflevels/feature_studies/pose_ray.py": "bf20800557b70f8929ba2f92728b6d038af4efb327508bff0d523c6b3be63c8c",
+      "wflevels/feature_studies/scene.py": "9156ef2705304ce532954ecba51cf5c410d16d59e13987d9270a5b94630343d9"
+    },
+    "inputs": [
+      "wflevels/feature_studies/scene.py",
+      "wflevels/feature_studies/generate.py",
+      "wflevels/build-study.py",
+      "wflevels/feature_studies/pose_ray.py",
+      "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt",
+      "tests/fixtures/pose_ray/generate.py",
+      "wflevels/feature_studies/capture.py"
+    ],
+    "output_hash": "5ad3f05d878f79f77d0c835f6be49958d497c0540edbdfc455bddfef1d4f8e21",
+    "source": "docs/release-2/captures/studies/pose_ray.webp",
+    "source_hash": "5ad3f05d878f79f77d0c835f6be49958d497c0540edbdfc455bddfef1d4f8e21"
+  },
   "property-catalog": {
     "input_hashes": {
       "docs/plans/2026-12-31-world-foundry-2-card-artwork/draw.mjs": "cef6502772befa9d0e9ddf8951652c578cc36959b113fd8cfcbccac88d115c90"
@@ -1353,6 +1376,27 @@
     "output_hash": "beef5c8403134f95640332ebd9c6b1c03eff7b7c528b2f3564b64c01909edb9e",
     "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/rust-compilers.svg",
     "source_hash": "beef5c8403134f95640332ebd9c6b1c03eff7b7c528b2f3564b64c01909edb9e"
+  },
+  "scalecard": {
+    "input_hashes": {
+      "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt": "8672998fe5e34e713af2e3a324cbc263ab18510aa8634b0e0f88963abbebe5f0",
+      "wflevels/build-study.py": "3618fb4767e27d53e34921b901690c83f2d249f59687f138e8b03b3861aaeee2",
+      "wflevels/feature_studies/capture.py": "72287c27f75e6e92a3af79a954954a3c66b2d740fdff799fe8432fd36f950822",
+      "wflevels/feature_studies/generate.py": "7a3f77c807ece2005045c84ee5a121e62df2c47a9911b07f739e5a197d5613bf",
+      "wflevels/feature_studies/scalecard.py": "f3fc55ca073e8e00311264fa273de319658a02f977ebc02f4cc6e9479f769374",
+      "wflevels/feature_studies/scene.py": "9156ef2705304ce532954ecba51cf5c410d16d59e13987d9270a5b94630343d9"
+    },
+    "inputs": [
+      "wflevels/feature_studies/scene.py",
+      "wflevels/feature_studies/generate.py",
+      "wflevels/build-study.py",
+      "wflevels/feature_studies/scalecard.py",
+      "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt",
+      "wflevels/feature_studies/capture.py"
+    ],
+    "output_hash": "1ec6c95125f7c5bcdb56a61b45a1479cdee404192d0e6c394d475a18a9d7fdbb",
+    "source": "docs/release-2/captures/studies/scalecard.webp",
+    "source_hash": "1ec6c95125f7c5bcdb56a61b45a1479cdee404192d0e6c394d475a18a9d7fdbb"
   },
   "scene-debugging": {
     "input_hashes": {
@@ -1596,6 +1640,69 @@
     "source": "docs/plans/2026-12-25-engine-lighting/engine.png",
     "source_hash": "50c390d4b655cc91e9cf9b1fb23873224d8ec44b9bfc080b83ea1efaa8ded0cf",
     "width": 1200
+  },
+  "study_fan": {
+    "input_hashes": {
+      "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt": "8672998fe5e34e713af2e3a324cbc263ab18510aa8634b0e0f88963abbebe5f0",
+      "wflevels/build-study.py": "3618fb4767e27d53e34921b901690c83f2d249f59687f138e8b03b3861aaeee2",
+      "wflevels/feature_studies/capture.py": "72287c27f75e6e92a3af79a954954a3c66b2d740fdff799fe8432fd36f950822",
+      "wflevels/feature_studies/generate.py": "7a3f77c807ece2005045c84ee5a121e62df2c47a9911b07f739e5a197d5613bf",
+      "wflevels/feature_studies/scene.py": "9156ef2705304ce532954ecba51cf5c410d16d59e13987d9270a5b94630343d9",
+      "wflevels/feature_studies/study_fan.py": "fb3379e2269098f195726877bb3f44fbda9bb171aa989b0a12774de5beb91c4e"
+    },
+    "inputs": [
+      "wflevels/feature_studies/scene.py",
+      "wflevels/feature_studies/generate.py",
+      "wflevels/build-study.py",
+      "wflevels/feature_studies/study_fan.py",
+      "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt",
+      "wflevels/feature_studies/capture.py"
+    ],
+    "output_hash": "7f00e14dc4f76a07af3bf72afd14ad458fd2c8fbf7a57a002e820b00b5154f73",
+    "source": "docs/release-2/captures/studies/study_fan.webp",
+    "source_hash": "7f00e14dc4f76a07af3bf72afd14ad458fd2c8fbf7a57a002e820b00b5154f73"
+  },
+  "study_saturn": {
+    "input_hashes": {
+      "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt": "8672998fe5e34e713af2e3a324cbc263ab18510aa8634b0e0f88963abbebe5f0",
+      "wflevels/build-study.py": "3618fb4767e27d53e34921b901690c83f2d249f59687f138e8b03b3861aaeee2",
+      "wflevels/feature_studies/capture.py": "72287c27f75e6e92a3af79a954954a3c66b2d740fdff799fe8432fd36f950822",
+      "wflevels/feature_studies/generate.py": "7a3f77c807ece2005045c84ee5a121e62df2c47a9911b07f739e5a197d5613bf",
+      "wflevels/feature_studies/scene.py": "9156ef2705304ce532954ecba51cf5c410d16d59e13987d9270a5b94630343d9",
+      "wflevels/feature_studies/study_saturn.py": "92a83dd9126b1b35ad1015b7771a08a6786a9d80d0ad1983b17615bd3232d05e"
+    },
+    "inputs": [
+      "wflevels/feature_studies/scene.py",
+      "wflevels/feature_studies/generate.py",
+      "wflevels/build-study.py",
+      "wflevels/feature_studies/study_saturn.py",
+      "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt",
+      "wflevels/feature_studies/capture.py"
+    ],
+    "output_hash": "a4c7509e4a5dd53ce793abcfb3b738856fc6934d9ffbe014e9ec48903c462316",
+    "source": "docs/release-2/captures/studies/study_saturn.webp",
+    "source_hash": "a4c7509e4a5dd53ce793abcfb3b738856fc6934d9ffbe014e9ec48903c462316"
+  },
+  "study_scales": {
+    "input_hashes": {
+      "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt": "8672998fe5e34e713af2e3a324cbc263ab18510aa8634b0e0f88963abbebe5f0",
+      "wflevels/build-study.py": "3618fb4767e27d53e34921b901690c83f2d249f59687f138e8b03b3861aaeee2",
+      "wflevels/feature_studies/capture.py": "72287c27f75e6e92a3af79a954954a3c66b2d740fdff799fe8432fd36f950822",
+      "wflevels/feature_studies/generate.py": "7a3f77c807ece2005045c84ee5a121e62df2c47a9911b07f739e5a197d5613bf",
+      "wflevels/feature_studies/scene.py": "9156ef2705304ce532954ecba51cf5c410d16d59e13987d9270a5b94630343d9",
+      "wflevels/feature_studies/study_scales.py": "95afdac7c9de453e6b98d53de98358ea3bc02bc0d9a894030dc922ab5d8b5642"
+    },
+    "inputs": [
+      "wflevels/feature_studies/scene.py",
+      "wflevels/feature_studies/generate.py",
+      "wflevels/build-study.py",
+      "wflevels/feature_studies/study_scales.py",
+      "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt",
+      "wflevels/feature_studies/capture.py"
+    ],
+    "output_hash": "1c786bfad68284337ac2f9e57592171c1d43a6185a9cb03ddf4e1af27bb540ac",
+    "source": "docs/release-2/captures/studies/study_scales.webp",
+    "source_hash": "1c786bfad68284337ac2f9e57592171c1d43a6185a9cb03ddf4e1af27bb540ac"
   },
   "style_flat_anime": {
     "output_hash": "b5d898d01318002c8040445698b4f781a6ee3c0eda254081729b2468292e213e",

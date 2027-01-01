@@ -30,7 +30,15 @@ function element(parent, tag, text) {
 function gallery(section, entries, noun) {
   const find = selector => section.querySelector(selector);
   const visible = entries.filter(([, , , image]) => !disabledCards.has(image.split(".")[0]));
-  const cards = visible.map(([category, title, copy, image, kind, description]) => {
+  const cards = visible.map(([category, title, copy, image, kind, description, studyId]) => {
+    const diagramArt = diagrams[image];
+    const study = playable && studyId && featureStudies[studyId];
+    if (study) {
+      image = studyId + '.webp';
+      description = study.description;
+      kind = 'Engine capture';
+      copy = study.hint;
+    }
     const card = element(find('.cards'), 'article');
     card.dataset.category = category;
     const button = element(card, 'button');
@@ -59,10 +67,10 @@ function gallery(section, entries, noun) {
     body.className = 'copy';
     const tag = element(body, 'div', category);
     tag.className = 'tag';
-    if (diagrams[image]) {
+    if (diagramArt) {
       const toggle = element(tag, 'button');
       const capture = [image, description, kind];
-      const diagram = [...diagrams[image], 'Diagram'];
+      const diagram = [...diagramArt, 'Diagram'];
       function show(view) {
         const [file, alt, type] = view;
         img.src = imagePath(file);
@@ -74,6 +82,7 @@ function gallery(section, entries, noun) {
       show(diagram);
     }
     element(body, 'h3', title);
+    if (study) element(body, 'strong', study.title);
     element(body, 'p', copy);
     if (title === 'PILOT') {
       const link = element(body, 'a', 'See PILOT demo →');
@@ -82,7 +91,8 @@ function gallery(section, entries, noun) {
       link.href = target.href;
     }
     if (playable) {
-      enableLevel({card, title, image, img, button, demo: noun === 'demo'});
+      const id = noun === 'demo' ? image.split('.')[0] : studyId;
+      enableLevel({card, id, image, img, button});
     }
     return {card, category, keywords: [category, title, copy].join(' ').toLowerCase()};
   });
@@ -141,7 +151,7 @@ if (demoSection) {
 }
 if (!demoSection || playable) {
   const featureCards = playable
-    ? features.filter(([, , , image]) => Object.hasOwn(launchTitles, featureLevels[image.split('.')[0]]))
+    ? features.filter(row => Object.hasOwn(featureStudies, row[6]))
     : features;
   gallery(get('#features'), featureCards, 'feature');
 }

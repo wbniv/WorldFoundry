@@ -76,6 +76,11 @@
     "yak_gait_study": {"producer": "wflevels/yak_gait_study/build.sh"}
   },
   "optional": {
+    "scalecard": {"command": ["python3", "wflevels/build-study.py", "scalecard"], "container": true, "output_dir": "build/feature-studies", "inputs": ["wflevels/feature_studies/scene.py", "wflevels/feature_studies/generate.py", "wflevels/build-study.py", "wflevels/feature_studies/scalecard.py", "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt"]},
+    "pose_ray": {"command": ["python3", "wflevels/build-study.py", "pose_ray"], "container": true, "output_dir": "build/feature-studies", "inputs": ["wflevels/feature_studies/scene.py", "wflevels/feature_studies/generate.py", "wflevels/build-study.py", "wflevels/feature_studies/pose_ray.py", "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt", "tests/fixtures/pose_ray/generate.py"]},
+    "study_scales": {"command": ["python3", "wflevels/build-study.py", "study_scales"], "container": true, "output_dir": "build/feature-studies", "inputs": ["wflevels/feature_studies/scene.py", "wflevels/feature_studies/generate.py", "wflevels/build-study.py", "wflevels/feature_studies/study_scales.py", "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt"]},
+    "study_fan": {"command": ["python3", "wflevels/build-study.py", "study_fan"], "container": true, "output_dir": "build/feature-studies", "inputs": ["wflevels/feature_studies/scene.py", "wflevels/feature_studies/generate.py", "wflevels/build-study.py", "wflevels/feature_studies/study_fan.py", "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt"]},
+    "study_saturn": {"command": ["python3", "wflevels/build-study.py", "study_saturn"], "container": true, "output_dir": "build/feature-studies", "inputs": ["wflevels/feature_studies/scene.py", "wflevels/feature_studies/generate.py", "wflevels/build-study.py", "wflevels/feature_studies/study_saturn.py", "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt"]},
     "advent_24_buildings": {"command": ["bash", "scripts/advent-levels.sh", "update", "app"], "incremental": true},
     "advent_24_buildings_fps": {"command": ["bash", "wflevels/advent_24_buildings/fps_app_build.sh"]},
     "advent_24_buildings_screensaver": {"command": ["bash", "scripts/advent-levels.sh", "update", "dream"], "incremental": true},

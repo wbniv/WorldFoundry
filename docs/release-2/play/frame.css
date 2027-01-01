@@ -2,3 +2,5 @@
 #stage:not(:fullscreen) canvas{aspect-ratio:16/9}
 #touch{background:#201b18;border-color:#574238}
 #touch .primary{background:#c72318;color:white;border-color:#ff6858}
+#stage{position:relative}
+.draw-meter{position:absolute;top:8px;right:8px;padding:4px 9px;border-radius:5px;background:#201b18;color:white;font:14px/1.4 monospace;pointer-events:none}

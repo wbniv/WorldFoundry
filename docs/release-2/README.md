@@ -46,9 +46,22 @@ The [release page](https://preview.worldfoundry.org/v2/) shows 92 feature cards 
 
 The private deploy task stages [the player](play/stage.mjs) using the sibling site's installed browser-game-player package. Build the current web runtime with `task build-web -- --out /build/gallery-web` from the repository root. Refresh that build after engine changes or edits to the nine [preloaded levels](../../CMakeLists.txt#L1333). Run `task deploy-preview DRY_RUN=true` to check the package. When opening the original HTML from disk, **Demos** opens a separate offline screenshot gallery. **Play in browser** links to the public player.
 
-Visible demo IDs select their own standalone IFFs. [Feature targets](play/launch.js) use the original media key, including when a diagram is showing. The release build preloads nine levels and its UI font. The other levels use one gzip file per scene, expanded into the engine's virtual filesystem in the selected player. Use an up-to-date browser with WebGL 2, WebAssembly and DecompressionStream. Settings and platform cards launch the illustrated scene. Android services such as Homeboard audio are separate from browser playback.
+Visible demo IDs select their own standalone IFFs. Each interactive feature has a separate ID on its row in [features.js](features.js). [The study catalog](play/studies.json) holds its title, instructions and availability. An unfinished study stays off the playable page. The release page still shows its feature. Keep diagrams as the default where present. The Engine view and the animation use the study’s own web capture.
 
-Keep compiled levels current before packaging. The staging script reads `wflevels/` plus the outputs of the [Crab Tanks](../../wflevels/crab_tanks/build.sh), [Crab Choir](../../wflevels/crab_choir/build.sh) and [Signal Cathedral](../../wflevels/signal_cathedral/build.sh) builders under `build/`. Two feature-only fixtures live alongside the adapter. Refresh the ray from `build/pose-example/pose_ray-standalone.iff` after rebuilding the [POSE example](../plans/2026-12-21-unified-animation.md). Rebuild the [three pines](../plans/2026-12-31-world-foundry-2-card-artwork.md) using the scale capture instructions. Review both in the player when refreshing them.
+### Build the studies
+
+Build the [dedicated levels](../../wflevels/feature_studies/) before staging. Run `python3 wflevels/build-study.py` with the host Blender and level tools installed to build all enabled studies. Pass one or more study IDs to build just those. For an incremental build with the project toolchain use `task levels-build -- --only study_saturn,study_fan`. Each optional producer writes its standalone IFF to `build/feature-studies/`.
+
+After changing a study, recapture it from the web runtime and check the opening composition and controls. For example, run the following from the repository root.
+
+```sh
+python3 wflevels/build-study.py study_saturn
+python3 wflevels/feature_studies/capture.py study_saturn
+python3 docs/release-2/media.py
+python3 docs/release-2/media.py --check
+```
+
+For a new study, declare its dependencies in [the build manifest](../../wflevels/build-levels.json) and [the image inventory](sources.json). Include the capture script with the image inputs. The browser downloads a compressed level on selection unless it is one of the nine regular demos packed with the web runtime. Stage from current demo builds in `wflevels/` and the Crab Tanks, Crab Choir and Signal Cathedral build directories. Use a browser with WebGL 2, WebAssembly and DecompressionStream.
 
 To test from the repository root before deployment, run the local check below. Its staging directory is temporary. Use loopback only.
 

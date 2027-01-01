@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2027-01-01](https://github.com/wbniv/WorldFoundry/commit/f337d2771) | Move the entire Demos catalog off the release page and link to the separate gallery |
 | [2027-01-01](https://github.com/wbniv/WorldFoundry/commit/1d55c01fb) | Give playable demos and feature examples a dedicated page in the private preview |
 | [2027-01-01](https://github.com/wbniv/WorldFoundry/commit/d850754ba) | Open WF release cards into the live browser engine and restore the grid on close |
 | [2027-01-01](https://github.com/wbniv/WorldFoundry/commit/8351c17fa) | Expose task deploy-preview from the World Foundry checkout |
@@ -10,6 +11,10 @@
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/5d964ecc1) | Give each scripting language a release card and track artwork by source |
 
 <!--history-meta v1
+f337d2771	author	Will Norris
+f337d2771	added	2
+f337d2771	deleted	2
+f337d2771	files	1
 1d55c01fb	author	Will Norris
 1d55c01fb	added	2
 1d55c01fb	deleted	0

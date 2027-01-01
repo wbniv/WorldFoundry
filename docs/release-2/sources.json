@@ -1161,5 +1161,61 @@
     "quality": 86,
     "source": "docs/plans/2026-12-02-himalayan-monastery-cuckoo-village/yaks/gait-study-three-quarter.png",
     "width": 860
+  },
+  "pose_ray": {
+    "inputs": [
+      "wflevels/feature_studies/scene.py",
+      "wflevels/feature_studies/generate.py",
+      "wflevels/build-study.py",
+      "wflevels/feature_studies/pose_ray.py",
+      "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt",
+      "tests/fixtures/pose_ray/generate.py",
+      "wflevels/feature_studies/capture.py"
+    ],
+    "source": "docs/release-2/captures/studies/pose_ray.webp"
+  },
+  "scalecard": {
+    "inputs": [
+      "wflevels/feature_studies/scene.py",
+      "wflevels/feature_studies/generate.py",
+      "wflevels/build-study.py",
+      "wflevels/feature_studies/scalecard.py",
+      "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt",
+      "wflevels/feature_studies/capture.py"
+    ],
+    "source": "docs/release-2/captures/studies/scalecard.webp"
+  },
+  "study_fan": {
+    "inputs": [
+      "wflevels/feature_studies/scene.py",
+      "wflevels/feature_studies/generate.py",
+      "wflevels/build-study.py",
+      "wflevels/feature_studies/study_fan.py",
+      "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt",
+      "wflevels/feature_studies/capture.py"
+    ],
+    "source": "docs/release-2/captures/studies/study_fan.webp"
+  },
+  "study_saturn": {
+    "inputs": [
+      "wflevels/feature_studies/scene.py",
+      "wflevels/feature_studies/generate.py",
+      "wflevels/build-study.py",
+      "wflevels/feature_studies/study_saturn.py",
+      "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt",
+      "wflevels/feature_studies/capture.py"
+    ],
+    "source": "docs/release-2/captures/studies/study_saturn.webp"
+  },
+  "study_scales": {
+    "inputs": [
+      "wflevels/feature_studies/scene.py",
+      "wflevels/feature_studies/generate.py",
+      "wflevels/build-study.py",
+      "wflevels/feature_studies/study_scales.py",
+      "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt",
+      "wflevels/feature_studies/capture.py"
+    ],
+    "source": "docs/release-2/captures/studies/study_scales.webp"
   }
 }

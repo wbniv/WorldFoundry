@@ -1,4 +1,6 @@
 // Preview adapter for the shared player. Keep the engine and its preload files intact.
+import {studies} from './studies.js';
+import {drawMeter} from './meter.js';
 const query = new URLSearchParams(location.search);
 const id = query.get('level');
 const send = event => parent.postMessage({type:'wf-gallery', event, instance:query.get('instance')},location.origin);
@@ -27,6 +29,13 @@ export function createAdapter(){
         error('Could not download the level.',e);
         return null;
       }) : null;
+      const measure = studies[id]?.meter && drawMeter(canvas);
+      let counts;
+      if (measure) {
+        counts = document.createElement('span');
+        counts.className = 'draw-meter';
+        document.querySelector('#stage').append(counts);
+      }
       let presented=false;
       canvas.addEventListener('webglcontextlost',()=>error('Graphics context lost.'));
       window.Module = {
@@ -36,6 +45,11 @@ export function createAdapter(){
         // RunLevelWeb loads the level before registering WebTick. Its first
         // postMainLoop follows StepFrame(true), before browser composition.
         postMainLoop(){
+          if (measure) {
+            const {calls,triangles} = measure();
+            const label = calls+' draws · '+triangles+' triangles';
+            if (counts.textContent !== label) counts.textContent = label;
+          }
           if(presented) return;
           presented=true;
           send('frame');
