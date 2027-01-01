@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/c00b1135a) | Park declarative settings actions at user request |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/5837f4adb) | Plan OAS settings actions after RP01 cleanup |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/a5dc48b94) | Document verified per-object settings and group mailbox writes with scene debugging |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/ffa51f8c0) | Plan Max’s eight-band Crab Tanks screensaver with interactive water and lighting study |
@@ -245,6 +246,10 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+c00b1135a	author	Will Norris
+c00b1135a	added	1
+c00b1135a	deleted	1
+c00b1135a	files	1
 5837f4adb	author	Will Norris
 5837f4adb	added	1
 5837f4adb	deleted	0
