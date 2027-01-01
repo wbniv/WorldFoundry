@@ -13,6 +13,7 @@ WEB = ROOT / "build-docker/gallery-web"
 LEVELS = ROOT / "build/feature-studies"
 POSTERS = SITE / "captures/studies"
 PAGE = """
+<style>body{margin:0}canvas{width:960px;height:540px}</style>
 <canvas width="960" height="540" id="canvas"></canvas>
 <script type="module">
 import {drawMeter} from './meter.js';
@@ -28,6 +29,14 @@ window.Module={canvas,noInitialRun:true,
   },
   postMainLoop(){
     window.stats=meter();
+    if(window.wantReference){
+      window.reference=canvas.toDataURL();
+      window.wantReference=false;
+    }
+    if(window.wantComparison){
+      window.matches=window.reference===canvas.toDataURL();
+      window.wantComparison=false;
+    }
     if(++window.framesDrawn===2) window.poster=canvas.toDataURL('image/webp',.94);
   }
 };
@@ -65,16 +74,26 @@ def run(browser, name):
         poster = tab.evaluate("poster")
         if errors or not poster.startswith("data:image/webp;base64,"):
             raise RuntimeError((name, errors))
-        if name in ("study_scales", "study_canyon"):
+        if name in ("study_scales", "study_canyon", "study_avenue"):
+            # Compare the default, fixed camera. A direction key starts travel.
+            tab.evaluate("window.wantReference=true")
+            tab.wait_for_function("window.reference || false", timeout=60000)
             before = tab.evaluate("stats")
             tab.keyboard.down("Space")
             tab.evaluate("window.startFrame=framesDrawn")
             tab.wait_for_function("framesDrawn > startFrame+3")
             tab.keyboard.up("Space")
             after = tab.evaluate("stats")
+            tab.evaluate("window.wantComparison=true")
+            tab.wait_for_function("!window.wantComparison", timeout=60000)
+            if not tab.evaluate("window.matches"):
+                raise RuntimeError(
+                    "Visible change during optimization comparison for " + name
+                )
             print(name, before, after, flush=True)
-            if before["calls"] >= after["calls"] or (
-                name == "study_scales" and before["triangles"] != after["triangles"]
+            key = "assignments" if name == "study_avenue" else "calls"
+            if before[key] >= after[key] or (
+                name != "study_canyon" and before["triangles"] != after["triangles"]
             ):
                 raise RuntimeError("No measured improvement for " + name)
         print(name, tab.evaluate("stats"), flush=True)

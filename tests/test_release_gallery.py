@@ -174,3 +174,51 @@ def test_playable_cards():
         assert.equal(studyId('Browser player'),'study_courier');
         assert.equal(studyId('Spawn templates'),'study_hatchery');
     ''', cwd=ROOT)
+
+
+def test_study_posters_and_recipes():
+    """A poster depends on its own level source, and it matches the player canvas."""
+    from PIL import Image
+
+    studies = json.loads((SITE / 'play/studies.json').read_text())
+    images = json.loads((SITE / 'sources.json').read_text())
+    recipes = json.loads((ROOT / 'wflevels/build-levels.json').read_text())['optional']
+    for name, row in studies.items():
+        if not row['enabled']:
+            continue
+        recipe = recipes[name]
+        assert recipe['command'] == ['python3', 'wflevels/build-study.py', name]
+        assert recipe['output_dir'] == 'build/feature-studies'
+        assert set(recipe['inputs']) <= set(images[name]['inputs'])
+        assert 'wflevels/feature_studies/capture.py' in images[name]['inputs']
+        assert all((ROOT / item).is_file() for item in recipe['inputs'])
+        with Image.open(SITE / 'media' / (name + '.webp')) as poster:
+            assert poster.format == 'WEBP' and poster.size == (960, 540), name
+
+
+def test_study_meter():
+    if not shutil.which('node'):
+        pytest.skip('Node is required to exercise the WebGL call counter')
+    source = (SITE / 'play/meter.js').read_text()
+    subprocess.run(['node', '--input-type=module', '-'], check=True, text=True, input=source + """
+        import assert from 'node:assert/strict';
+        const gl = {
+            TRIANGLES:4, getUniformLocation(){return {}}, useProgram(){}, uniform1i(){},
+            drawElements(){}, drawArrays(){}, drawArraysInstanced(){}, drawElementsInstanced(){}
+        };
+        const canvas = {getContext(){return gl}};
+        const read = drawMeter(canvas);
+        canvas.getContext('webgl2');
+        const lit = {}, sky = {};
+        gl.useProgram(lit);
+        gl.uniform1i(gl.getUniformLocation(lit,'u_count'), 3);
+        gl.drawElements(4,6,0,0);
+        gl.useProgram(sky);
+        gl.drawArrays(4,0,3);
+        gl.useProgram(lit);
+        gl.drawElementsInstanced(4,3,0,0,2);
+        assert.deepEqual(read(),{calls:3,triangles:5,assignments:6});
+        gl.drawArraysInstanced(4,0,6,4);
+        assert.deepEqual(read(),{calls:1,triangles:8,assignments:3});
+        assert.deepEqual(read(),{calls:0,triangles:0,assignments:0});
+    """)

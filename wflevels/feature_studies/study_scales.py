@@ -63,5 +63,5 @@ def build():
     eye.place("Detail")
     return (
         toggle("Static batching")
-        + "wave 1.1 * INDEXOF_X_POS {Main} write-actor-mailbox"
+        + "714 read-mailbox if wave else 0 then 1.1 * INDEXOF_X_POS {Main} write-actor-mailbox"
     )

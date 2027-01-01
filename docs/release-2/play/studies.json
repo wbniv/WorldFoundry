@@ -1,35 +1,51 @@
 {
   "study_tide": {
     "title": "Painted tide",
-    "enabled": false
+    "enabled": true,
+    "description": "Painted ridges curl over a wave beneath a copper sun.",
+    "hint": "Rake the light across the paint with ← →. Space switches relief off and on."
   },
   "study_dragon": {
     "title": "Paper dragon",
-    "enabled": false
+    "enabled": true,
+    "description": "A horned red paper dragon guards a blue pearl beneath a moving light.",
+    "hint": "Turn the mask with ← →. Space switches the colored fins between cel bands and smooth shading."
   },
   "study_rain": {
     "title": "Rain on rice paper",
-    "enabled": false
+    "enabled": true,
+    "description": "A watercolor branch carries four ripe persimmons against warm paper.",
+    "hint": "Press Space to remove the wash. Use ← → to turn the branch and inspect the edges."
   },
   "study_pearl": {
     "title": "Black pearl",
-    "enabled": false
+    "enabled": true,
+    "description": "A blue-black pearl catches a bright point of light in a fluted pink shell.",
+    "hint": "Move the light with ← →. Space removes the highlight without moving the pearl."
   },
   "study_cymbals": {
     "title": "Twin cymbals",
-    "enabled": false
+    "enabled": true,
+    "description": "Two brass cymbals under one traveling lamp show the effect of a brushed grain.",
+    "hint": "Tilt the cymbals with ← →. Space changes the left cymbal between brushed and smooth metal."
   },
   "study_glasswing": {
     "title": "Glasswing",
-    "enabled": false
+    "enabled": true,
+    "description": "Four tinted wings overlap the dark and light squares of a tiled wall.",
+    "hint": "Fold the wings with ← →. Press Space to compare opaque and translucent glass."
   },
   "study_drum": {
     "title": "Silver drum",
-    "enabled": false
+    "enabled": true,
+    "description": "Ripples of light travel over the changing slopes of a drum skin.",
+    "hint": "Scrub the wave with ← →. Space flattens the drum. Watch the highlight follow the changing surface."
   },
   "study_loom": {
     "title": "Endless loom",
-    "enabled": false
+    "enabled": true,
+    "description": "A patterned runner recedes toward the horizon in a wooden loom.",
+    "hint": "Move sideways with ← →. Switch mipmapping with Space and watch the far diamonds as you move."
   },
   "study_saturn": {
     "title": "Pocket Saturn",
@@ -39,23 +55,33 @@
   },
   "study_firefly": {
     "title": "Firefly searchlight",
-    "enabled": false
+    "enabled": true,
+    "description": "A glowing firefly lights spotted mushrooms in three rows.",
+    "hint": "Steer with ← →. Space narrows the beam. ↑ cuts its range to the nearest row."
   },
   "study_garage": {
     "title": "Midnight garage",
-    "enabled": false
+    "enabled": true,
+    "description": "A strip of light stretches across a curved red hood.",
+    "hint": "Sweep the lamp with ← →. Space changes it from a strip to a point."
   },
   "study_hollow": {
     "title": "Porcelain hollow",
-    "enabled": false
+    "enabled": true,
+    "description": "A sleeping ceramic fox curls up on a plinth under cool ambient fill.",
+    "hint": "Turn the fox with ← →. Press Space to remove the ambient light and check the inside of each ear."
   },
   "study_basalt": {
     "title": "Basalt giant",
-    "enabled": false
+    "enabled": true,
+    "description": "Three carved stone heads catch a directional light from the same angle.",
+    "hint": "Swing the key light with ← →. Space switches it off while the ambient light stays on."
   },
   "study_ferry": {
     "title": "The last ferry",
-    "enabled": false
+    "enabled": true,
+    "description": "A miniature passenger ferry crosses in front of lit windows at sunset.",
+    "hint": "Press Space to cycle the Clocks preview through night, dawn, day and dusk. ↑ returns to local time."
   },
   "study_fan": {
     "title": "Vanishing fan",
@@ -65,7 +91,10 @@
   },
   "study_canyon": {
     "title": "Lantern canyon",
-    "enabled": false
+    "enabled": true,
+    "description": "Rows of hanging red lanterns extend beyond both edges of the view.",
+    "hint": "Move with ← → and release to hold the view. Press Space to compare submitted triangles and draws.",
+    "meter": true
   },
   "study_scales": {
     "title": "A thousand scales",
@@ -76,7 +105,10 @@
   },
   "study_avenue": {
     "title": "Stained glass avenue",
-    "enabled": false
+    "enabled": true,
+    "description": "Colored lamps pick out doorways on a dark avenue.",
+    "hint": "Use ← → and release to stop. Press Space to see how many lamp assignments the same street needs.",
+    "meter": "lights"
   },
   "pose_ray": {
     "title": "Spotted ray",
@@ -92,19 +124,27 @@
   },
   "study_flurry": {
     "title": "Snow globe",
-    "enabled": false
+    "enabled": true,
+    "description": "Snow falls in front of a little red cable car above a spruce forest.",
+    "hint": "Space reverses the drift. ↑ isolates one group of 70 flakes. Press it again to see all eight."
   },
   "study_striker": {
     "title": "The bell striker",
-    "enabled": false
+    "enabled": true,
+    "description": "A striped ball drops toward a pair of sloping rails above two bells.",
+    "hint": "Press Space to drop the ball on the other side. Follow its path as it makes contact with the sloped mesh."
   },
   "study_hatchery": {
     "title": "Clockwork hatchery",
-    "enabled": false
+    "enabled": true,
+    "description": "A tin chick stands in the first of four egg cups.",
+    "hint": "Hatch a chick with Space. ↑ selects the other shell for the next hatch. Watch the earlier chicks keep moving."
   },
   "study_bloom": {
     "title": "Kinetic bloom",
-    "enabled": false
+    "enabled": true,
+    "description": "A mechanical flower spins around a golden seed head.",
+    "hint": "Press Space to change its live palette setting. ↑ reverses the spin. Use ← → to position the petals."
   },
   "study_courier": {
     "title": "Sky courier",

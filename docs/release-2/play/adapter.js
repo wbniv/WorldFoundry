@@ -46,8 +46,8 @@ export function createAdapter(){
         // postMainLoop follows StepFrame(true), before browser composition.
         postMainLoop(){
           if (measure) {
-            const {calls,triangles} = measure();
-            const label = calls+' draws · '+triangles+' triangles';
+            const {calls,triangles,assignments} = measure();
+            const label = studies[id].meter === 'lights' ? assignments+' lamp assignments · '+calls+' draws' : calls+' draws · '+triangles+' triangles';
             if (counts.textContent !== label) counts.textContent = label;
           }
           if(presented) return;
