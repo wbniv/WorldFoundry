@@ -21,7 +21,7 @@ The pond uses the Garden maple and shares the study’s Growth and Tree controls
 
 - **Keep the wood joined.** In the [cast1 wind comparison](../investigations/2026-12-31-mature-maple.html), the lowest five seconds measured 29.9 FPS with sway and 29.8 FPS without it. The split below remains a design sketch.
 - **Keep Square cards and all three foliage layers.** The [foliage comparison](../investigations/2026-12-31-maple-foliage.html) found the same 29.9 FPS low with Square and Trimmed. Both levels now expose **Early leaves**, **Tip leaves**, **Leaf sprays** and **Leaf cards**.
-- **Next experiment.** Compare fewer shoots at the same crown size on the moving pond route. Check for gaps against the sky. Branching variants and adjustable stage times remain proposals.
+- **Implemented.** Both levels expose [three shoot densities](../diagnostics/2027-01-02-maple-density/README.md), two seeded forms and three live stage endpoints. The default remains seed 42 at 100% density.
 
 ## Baseline measurements
 
@@ -68,17 +68,15 @@ Use camera data already available to the level for automatic detail. If the acti
 
 ## 3 · Grow genuinely different trees
 
-Today **Seed** chooses one of 256 orientations and wind phases, then restarts at Initial age. [The generator](../../wflevels/japanese_maple/tree.py) always uses 42. To tell a new tree from a rotated copy, compare bare forks from the same angle with wind off.
+**Seed** selects one of two prepared forms and sets orientation and wind phase. Compare [seeds 42 and 43 with sway off](../diagnostics/2027-01-02-maple-density/forks.jpg). The [generator](../../wflevels/japanese_maple/tree.py) changes the trunk path before placing the forks. The same sockets feed both detail levels.
 
-1. **Build two specimens first.** Keep 42 as the reference. Generate a second branching pattern offline from a recorded seed. Use reproducible random sequences for structure, foliage and shading so changing a leaf tint cannot move a fork. Compare two builds of each seed and check the geometry and attachment points.
-2. **Offer a live Specimen selector.** Pack only the prepared choices that fit the memory budget. Keep the existing Seed behaviour explicit. Changing Specimen keeps age, season and camera position. Each specimen needs matching vertex order across its own six poses, plus corresponding branch anchors across detail levels. Different specimens can have different forks.
-3. **Expose form before fine adjustments.** Start with Gnarled and Spreading, then try Upright and Weeping. Give the generator controls for bend, taper, flare, first fork height, crown spread, asymmetry, density and leaf size. Preview them in Blender and check the entire pond drift for roots in water or branches covering clock markers. Avoid packing every combination.
+The [geometry check](../../wflevels/japanese_maple/check_garden.py) compares repeated generations and verifies that distances from the base differ between specimens. An independent form selector and more shapes remain possible extensions.
 
 This first version selects prepared trees. Arbitrary new branching at runtime would require a separate design and memory measurements. See the [trunk studies and dimensions](2026-12-31-japanese-maple-trunk.md) and the [interactive timing and form sketch](../reference/japanese-maple-poster/timing.html). The sketch reshapes one set of forks.
 
 ## 4 · Let the player set the pace
 
-Keep the six authored poses. Expose the first three stage endpoints as live seconds and derive the durations between them. Require `0 < T_SHOOTS < T_BRANCHES < T_CROWN < 90 < 120` and constrain each slider to leave at least one second for its neighbours.
+The six authored poses share one clock. Sapling end, Branching end and Canopy end set the first three endpoints in seconds. Require `0 < T_SHOOTS < T_BRANCHES < T_CROWN < 90 < 120` and constrain each slider to leave at least one second for its neighbours.
 
 | Stage | Start | Shoots | Branches | Crown | Thickening | Mature |
 |---|---:|---:|---:|---:|---:|---:|
@@ -106,4 +104,4 @@ Keep manual **Leaf colour** and instant Winter. Later, test an optional **Season
 4. **Report FPS over time.** Show the full mean, lowest rolling five seconds, individual laps and paired windows. Revisit pond seconds **10–15** and **37–42**, and tour ages **50–55** and **76–81**. Find any new slow stretches. Report the location and frequency of spikes as well as the worst frame. Both earlier matched runs peaked at **3,375 scanlines**, normalized from presentation intervals at 59.94 Hz with 1,125 scanlines per refresh. Physical scanout was not measured.
 5. **Decide on repeatable results.** Protect the pond's roughly 30 FPS floor and improve the tour's 20 FPS stretches toward 30. Require gains larger than repeat-to-repeat variation in the affected windows or fewer spikes, with no new recurring slowdown or visible defect. If results are tied, prefer fewer actors and less memory. Recheck the winner with ordinary scripts and the real minute rollover.
 
-Use the joined tree with all layers enabled as the reference for the next density comparison. New engine work needs a separate proposal and explicit approval.
+The density comparison uses the joined tree with all layers enabled as its reference. New engine work needs a separate proposal and explicit approval.

@@ -89,7 +89,7 @@ em{display:none}header a{font-size:14px}.note{flex-wrap:wrap;gap:10px}.note a:la
 </section>
 <section class="note">
 <a href="cast1.png" aria-label="Open the full cast1 screenshot"><img src="cast1.png" alt="Japanese maple on cast1 with both rulers and the player"></a>
-<div><p class="tag">Cast1 · Current level</p><p>The level uses one tree. The seed changes its orientation and sway.
+<div><p class="tag">Cast1 · Current level</p><p>Seeds 42 and 43 select different trunks and branches. The preview uses seed 42.
 This preview uses the level’s wood poses with simplified foliage. Changes stay in this page.</p></div>
 <a href="cast1.png">Full screenshot ↗</a>
 </section>
@@ -189,7 +189,7 @@ function draw(){
 }
 function update(){
     sliders.forEach((s,j)=>{
-        s.min=times[j]+1;s.max=times[j+2]-1;s.value=times[j+1];
+        s.min=[1,20,45][j];s.max=[19,44,89][j];s.value=times[j+1];
         s.parentElement.querySelector('output').textContent=s.value+' s';
     });
     forms.forEach((b,j)=>b.setAttribute('aria-pressed',String(form===j)));

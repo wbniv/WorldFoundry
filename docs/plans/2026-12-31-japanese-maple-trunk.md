@@ -47,7 +47,7 @@ These are measurements of this authored tree. Age is simulation time. Width is t
 
 ![Settings mockup separating playback from generated tree form](2026-12-31-japanese-maple-trunk/settings.png)
 
-*Design mockup. The settings below are proposals. The level already exposes growth speed, starting age, seed, seasonal foliage, visibility, sway and camera mode. Seed changes orientation and wind phase. It keeps the same branching pattern.*
+*Design mockup. The settings below are proposals. The level already exposes growth speed, starting age, seed, seasonal foliage, visibility, sway and camera mode. The [live growth controls](../../wflevels/japanese_maple/README.md#retiming-the-tour) now include three stage endpoints. Try seeds 42 and 43 for different trunks and branches.*
 
 ### First choices for the player
 

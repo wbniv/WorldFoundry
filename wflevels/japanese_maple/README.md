@@ -6,9 +6,27 @@ The level starts with autumn foliage, seed 42 and a 120-second growth tour. The 
 
 Walk with the directional controls. B returns to spawn. Hold Space to open the desktop settings. Under **View → Camera view**, **Growth tour** follows the first fork and outer branches, rises above the canopy and finishes at the measuring view. **Full tree** holds that view at any age. **Orbit** circles the tree even when growth is paused. **Follow player** tracks the walker. Returning to the tour picks up at the current age. The camera can take a moment to settle after a large seek. Switch off the player and rulers independently. Hiding the floor leaves its collision active. Tree and ruler meshes are visual guides.
 
-**Growth** changes playback from paused through 8×. Changing Initial age seeks to that time. A seed change restarts at the selected initial age. The seed maps to one of 256 orientations and wind phases of the same branching structure. Random seed on entry is an authored option. **Tree** switches wood, leaves, extra textured leaf sprays and sway. **Tree → Leaf colour** starts on **Autumn** and previews each season at the current age. Winter hides foliage. Leaves do not fall individually.
+**Growth** changes playback from paused through 8×. Changing Initial age seeks to that time. A seed change restarts at the selected initial age. Try **Seed 42** and **43** in Winter. The seed selects one of two prepared trunks and branching patterns. It also sets orientation and wind phase. The director mixes the two seed bytes into 256 possible phases and uses the low bit to choose the specimen. Different seeds can repeat a tree. Random seed on entry is an authored option. **Tree** switches wood, leaves, extra textured leaf sprays and sway. **Tree → Leaf colour** starts on **Autumn** and previews each season at the current age. Winter hides foliage. Leaves do not fall individually.
 
 **View → Tree detail** switches between Garden (default) and Full at the current age and camera position. Garden is the same tree used by [Bamboo Tipper and Pond](../bamboo_tipper_pond/). It keeps the sweeping trunk, eight roots, main forks and early leaf pairs. At the ends of the branches it uses tapered faces and textured shoots. Full shows the individual leaf blades, stalks and cylindrical twigs. Switch off Leaf sprays to remove the extra fill between shoots. The inactive set stays hidden and receives no morph calls.
+
+### Retiming the tour
+
+Both levels share these **Growth** settings. They specify ages in seconds. Changes preserve the playback age and immediately update the pose. The growth tour follows the same timeline. The pond camera and clock remain independent.
+
+| Stage | Default | Range |
+|---|---:|---:|
+| Sapling end | 10 | 1–19 |
+| Branching end | 30 | 20–44 |
+| Canopy end | 60 | 45–89 |
+
+Try **Canopy end** at 75 and pause at age 45. The tree has covered one third of the interval from the branching pose to the canopy pose. Thickening and maturity stay at 90 and 120 seconds.
+
+![Growth tour with stage endpoints set to 19, 44 and 89 seconds](../../docs/diagnostics/2027-01-02-maple-density/stages.jpg)
+
+![Winter views of seed 42 on the left and seed 43 on the right](../../docs/diagnostics/2027-01-02-maple-density/forks.jpg)
+
+The camera turns with each tree. Compare the bend above the low fork and the lengths of the lower limbs. Both Garden trees have 7,001 vertices at full density. To fit both in the measuring scene, Full detail uses 55,370 vertices for seed 42 and 29,850 for seed 43. The second specimen has one leaf pair per terminal twig and a single cylindrical segment per twig. These changes preserve the attachment points at all six poses.
 
 ### Isolate the foliage
 
@@ -19,13 +37,14 @@ On **Garden**, change these live **Tree** controls without restarting the growth
 | Early leaves | On | Show the 14 pairs of individual blades. These stay on the tree as it matures. |
 | Tip leaves | On | Show the 440 textured shoots at the ends of the twigs. |
 | Leaf sprays | On | Fill gaps with another 440 shoots. |
+| Shoot density | 100% | Keep 440, 330 or 220 shoots per card layer at 100%, 75% or 50%. [Compare the bank views](../../docs/diagnostics/2027-01-02-maple-density/README.md). |
 | Leaf cards | Square | Choose Trimmed to remove transparent corners from both sets of textured shoots. |
 
 Try turning **Tip leaves** and **Leaf sprays** off together to inspect the early pairs. Turn one back on to see its contribution to the crown. Switching to Full uses its own blades and twigs. Only Leaves and Leaf sprays change its foliage visibility.
 
 [Compare six views of the crown](../../docs/diagnostics/2026-12-31-maple-foliage/index.html) or [read the cast1 measurements](../../docs/investigations/2026-12-31-maple-foliage.md). The performance runs use the moving pond camera.
 
-The Trimmed option uses a trapezoid with the same attachment, texture scale and vertex count. It removes 18.62% of the card area before wind and perspective. The alternative meshes add about 512 KiB to each level. Only the visible set receives pose updates. The saved Blender scene previews Square. Hide GardenTips and GardenSprays and reveal TrimTips and TrimSprays to preview the other shape. The material flips the texture vertically for Blender so that both views read it from the same edge.
+The Trimmed option uses a trapezoid with the same attachment, texture scale and vertex count. It removes 18.62% of the card area before wind and perspective. The two specimens and density variants together increase the standalone file by 8.32 MiB and the pond by 4.00 MiB. Only the visible set receives pose updates. The saved Blender scene previews Square. The suffixes 75 and 50 select reduced sets. The prefix S43 identifies the second specimen. Hide GardenTips and GardenSprays and reveal TrimTips and TrimSprays to preview the other shape. The material flips the texture vertically for Blender so that both views read it from the same edge.
 
 **Display → Mipmapping** filters the grid at a distance. The leaf cutouts keep their original texture. [Compare the two views and cast1 frame rates](../../docs/diagnostics/2026-12-31-maple/index.html).
 

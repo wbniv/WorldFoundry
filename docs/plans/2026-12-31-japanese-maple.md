@@ -28,7 +28,7 @@ Choose **Full tree** for a fixed measuring view, **Orbit** to circle a paused tr
 
 *Engine capture, seed 42. The player stands 1.8 metres tall. The upright ruler is four metres high, and the floor scale runs four metres each way from the centre. The numbers in the mockup below are annotations.*
 
-The fixed comparison below uses summer foliage until the winter preview. The [standalone level](../../wflevels/japanese_maple/README.md) uses one branch structure. Seed changes the viewing side of the tree and the phase of its sway. Switch **Leaf sprays** off to see the individually modelled leaves. Winter hides both kinds. The season is a manual preview, independent of the growth clock.
+The fixed comparison below uses summer foliage until the winter preview. The [standalone level](../../wflevels/japanese_maple/README.md) uses two branching structures. Seed selects a specimen, viewing angle and sway phase. Switch **Leaf sprays** off to see the individually modelled leaves. Winter hides both kinds. The season is a manual preview, independent of the growth clock.
 
 | Entry | 30 seconds |
 |---|---|
@@ -80,7 +80,9 @@ The [pond](../../wflevels/bamboo_tipper_pond/README.md) shares Growth and Tree b
 |---|---|---|
 | Growth speed | 1× | Paused, ¼×, ½×, 1×, 2×, 4× and 8×. Changing rate preserves age. |
 | Initial age | 0 seconds | Set the starting point through 120 seconds for repeatable checks. |
-| Seed | 42 | Replay a variation. A new seed restarts growth at the selected age and changes orientation and wind phase. |
+| Seed | 42 | Try 43 for a different trunk and branching pattern. Each change restarts growth at the selected age. |
+| Sapling end, Branching end, Canopy end | 10, 30, 60 seconds | [Retime the growth tour](../../wflevels/japanese_maple/README.md#retiming-the-tour) while preserving playback age. |
+| Shoot density | 100% | Select 75% or 50% to reduce the number of textured Garden shoots. |
 | Random seed on entry | Off | Opt into a different variation on entry like Planted Tank. |
 | Grid, player, rulers, wood, leaves | On | Switch each layer independently without disturbing the clock. |
 | Tree detail | Garden | The pond uses Garden too. The measuring scene also offers Full for inspecting individual leaves and twigs. |

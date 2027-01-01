@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # Run at the repository root after rebuilding the pond and running profile_pond.py.
 set -euo pipefail
-d=build-docker/pond-sky
+profile=${POND_PROFILE:-pond-sky}
+d=build-docker/$profile
 mkdir -p "$d"
-sed "s/'pondfilter','maplefilter'/'pondmaple','pondfoliage'/;s/maple-filter/pond-sky/g" docs/diagnostics/2026-12-31-maple/filter.gradle > "$d/pond.gradle"
+sed "s/'pondfilter','maplefilter'/'pondmaple','pondfoliage'/;s/maple-filter/$profile/g" docs/diagnostics/2026-12-31-maple/filter.gradle > "$d/pond.gradle"
 pack() {
     local variant=$1 label=$2 level=$3
     mkdir -p "$d/$variant/assets" "$d/$variant/res/values"
@@ -12,7 +13,7 @@ pack() {
 }
 pack pondmaple 'Bamboo Tipper and Pond' wflevels/bamboo_tipper_pond-standalone.iff
 pack pondfoliage 'Pond landscape benchmark' "$d/bamboo_tipper_pond-standalone.iff"
-scripts/android-gradle.sh -PmapleLevel --init-script /src/build-docker/pond-sky/pond.gradle \
+scripts/android-gradle.sh -PmapleLevel --init-script "/src/$d/pond.gradle" \
     :app:assemblePondfoliageRelease :app:assemblePondmapleRelease --offline --max-workers=3
 for variant in pondfoliage pondmaple; do
     apk="android/app/build/outputs/apk/$variant/release/worldfoundry-$variant-release.apk"

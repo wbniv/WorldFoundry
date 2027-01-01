@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/de4dd4046) | Refresh pond and maple plans with verified controls and cast1 findings |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/2bb256be1) | Plan a dedicated World Foundry study for every playable feature card |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/ce3cbe8f2) | Plan automatic crab detail selection from measured frame cadence |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/0e54adcda) | Match Blender floor and Point light falloff to Crab Tanks runtime |
@@ -255,6 +256,10 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+de4dd4046	author	Will Norris
+de4dd4046	added	1
+de4dd4046	deleted	1
+de4dd4046	files	1
 2bb256be1	author	Will Norris
 2bb256be1	added	1
 2bb256be1	deleted	0

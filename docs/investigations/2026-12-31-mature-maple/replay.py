@@ -63,19 +63,20 @@ def director(script, keys=KEYS, modes=MODES):
         'm-clock m-tree', 'm-clock bench-tree')
 
 
-def prepare(out=OUT, keys=KEYS, modes=MODES):
+def prepare(out=OUT, keys=KEYS, modes=MODES, compile_director=director):
     dest = out/LEVEL
     dest.mkdir(parents=True, exist_ok=True)
     for pattern in ('*.iff', '*.tga', '*-standalone.iff.txt', 'textile.flags'):
         for f in SOURCE.glob(pattern):
             shutil.copy(f, dest/f.name)
     lev = LEVEL+'.lev'
-    (dest/lev).write_text(director((SOURCE/lev).read_text(), keys, modes))
+    (dest/lev).write_text(compile_director((SOURCE/lev).read_text(), keys, modes))
     subprocess.run(['bash', 'wftools/wf_blender/build_level_binary.sh', LEVEL], cwd=ROOT,
                    env=dict(os.environ, WF_LEVEL_DIR=str(dest), WF_LEVEL_OUT_DIR=str(out),
                             WF_ROTATION_TIMER='1'), check=True)
     data = (dest/'Perm.ruv').read_bytes()
-    assert sum(struct.unpack_from('<H', data, i+46)[0] & 1 for i in range(12, len(data), 48)) == 7
+    assert data == (SOURCE/'Perm.ruv').read_bytes()
+    assert any(struct.unpack_from('<H', data, i+46)[0] & 1 for i in range(12, len(data), 48))
     assert (dest/'Perm.tga').read_bytes() == (SOURCE/'Perm.tga').read_bytes()
 
 

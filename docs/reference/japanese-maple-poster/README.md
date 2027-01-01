@@ -6,7 +6,7 @@
 
 The [cast1 screenshot](cast1.png) shows the running level with autumn leaves and the rulers. The poster frames the capture above the FPS counter. The coordinator captured the current display without launching or changing the app in job J‑f6517017a212.
 
-**Stage timing is a proposed control.** The level currently uses one branching structure and fixed pose times. Its live controls include the camera tour, speed, starting age, seed, visibility, sway and season. The generator uses a fixed seed of 42. Changing the level seed rotates that tree and shifts the wind phase. See the [trunk comparison and proposed tree forms](../../plans/2026-12-31-japanese-maple-trunk.md) for measurements and options for generating other shapes.
+**Stage timing is live in both levels.** [Compare seeds 42 and 43](../../../wflevels/japanese_maple/README.md#retiming-the-tour) for two different trunks and branching patterns. This browser sketch uses the first specimen. See the [trunk comparison and proposed tree forms](../../plans/2026-12-31-japanese-maple-trunk.md) for measurements and options for generating other shapes.
 
 See [how a Japanese maple leaf grows](../../investigations/2026-12-31-japanese-maple-growth.md) for the evidence, animation targets and folding model behind the seven stages. The main anatomy drawing prints at actual size. The growth sequence uses a smaller common scale with a magnified view of the emerging leaf.
 
@@ -14,7 +14,7 @@ See [how a Japanese maple leaf grows](../../investigations/2026-12-31-japanese-m
 
 The [director](../../../wflevels/japanese_maple/director.py) reads simulation age in seconds from `TREE_AGE`. Its `m-ramp` word takes a duration followed by a starting age and returns progress from 0 to 1. The poster adds `stage-ramp` so the reader can supply two named times in chronological order. It subtracts the start from the end and puts the duration and start in the order `m-ramp` expects.
 
-The three sliders show the [growth schedule](../../../wflevels/japanese_maple/tree.py) as editable parameters. The `@` word fetches a time in seconds from a named cell. The defaults for `T_SHOOTS`, `T_BRANCHES` and `T_CROWN` are 10, 30 and 60 seconds. Each time must follow the previous one and precede the fixed pose at 90 seconds. These values retime existing poses. An in-level implementation would also have to keep the camera tour and all other pose weights in sync.
+The three sliders show the [growth schedule](../../../wflevels/japanese_maple/tree.py) as editable parameters. The `@` word fetches a time in seconds from a named cell. The defaults for `T_SHOOTS`, `T_BRANCHES` and `T_CROWN` are 10, 30 and 60 seconds. Each time must follow the previous one and precede the fixed pose at 90 seconds. These values retime existing poses. The level maps playback age to the authored timeline for both the camera and the pose weights.
 
 At 45 seconds with the defaults, the first ramp has finished and the second is halfway through. Subtraction leaves 0.5 in `BRANCH_WEIGHT`. The crown pose receives the other half. Move `T_CROWN` from 60 to 75 seconds in the preview. At the same age the branch pose now contributes two thirds of the shape and the crown contributes one third.
 
