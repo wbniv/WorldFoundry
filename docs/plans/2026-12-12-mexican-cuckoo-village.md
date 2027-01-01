@@ -1,6 +1,6 @@
 # Marigold Plaza: a Mexican cuckoo clock village
 
-**Status (2027‑01‑02):** Phases 0, 1, S and 2 done for version A, and Phase 3's cast is modelled, rigged and standing in the level ([pictures](#phase-3-part-1-the-cast-modelled-and-rigged-2027-01-02)). Next: cultural review 1, then their movement ([Next step](#next-step)). The clock is in [Phase 2 results](#phase-2-results-2027-01-02). Phase 1 built 2026‑12‑12: the grey-box level in `wflevels/mexican_cuckoo_village/` (`6c3c31df1`, gates in [Phase 1 results](#phase-1-results-2026-12-12)); not in the WF Clocks pack. Phase 0 (every open question decided, desktop risk spikes, cast1 runs) is in [Phase 0 results](#phase-0-results-2026-12-12) · **Proposed level id:** `mexican_cuckoo_village` (a proposal: ids are permanent, so Will decides) · **Display name:** Marigold Plaza · **Two versions** (Will, 2026‑12‑13): A, this shore plaza with an island landmark in its lake, and B, the whole village on an island (proposed `mexican_island_cuckoo_village`, Marigold Island), one kit for both, B awaiting Will's answers to questions 19 to 28 ([Two versions, one kit](#two-versions-one-kit)) · **Concept art:** [concept page](2026-12-12-mexican-cuckoo-village/concept.html)
+**Status (2027‑01‑02):** Phases 0, 1, S and 2 done for version A, and Phase 3's troupe plays its show: the promenade on the hour and the three solos ([pictures and clip](#phase-3-part-2-the-show-2027-01-02); [the cast](#phase-3-part-1-the-cast-modelled-and-rigged-2027-01-02)). Next: the village and its textures, Phase 4 ([Next step](#next-step)). The clock is in [Phase 2 results](#phase-2-results-2027-01-02). Phase 1 built 2026‑12‑12: the grey-box level in `wflevels/mexican_cuckoo_village/` (`6c3c31df1`, gates in [Phase 1 results](#phase-1-results-2026-12-12)); not in the WF Clocks pack. Phase 0 (every open question decided, desktop risk spikes, cast1 runs) is in [Phase 0 results](#phase-0-results-2026-12-12) · **Proposed level id:** `mexican_cuckoo_village` (a proposal: ids are permanent, so Will decides) · **Display name:** Marigold Plaza · **Two versions** (Will, 2026‑12‑13): A, this shore plaza with an island landmark in its lake, and B, the whole village on an island (proposed `mexican_island_cuckoo_village`, Marigold Island), one kit for both, B awaiting Will's answers to questions 19 to 28 ([Two versions, one kit](#two-versions-one-kit)) · **Concept art:** [concept page](2026-12-12-mexican-cuckoo-village/concept.html)
 
 Idea 35 in the [village ideas](../investigations/2026-12-01-cuckoo-village-ideas.md), started from the [village HOWTO](../howto/cuckoo-clock-village.md), its [attached files](../howto/cuckoo-clock-village/) and its [plan template](../howto/cuckoo-clock-village/plan-template.md), not from an older village's plan. The numbers are in [layout_data.py](2026-12-12-mexican-cuckoo-village/layout_data.py) (version B's in [layout_data_island.py](2026-12-12-mexican-cuckoo-village/layout_data_island.py), which imports them), which runs the HOWTO's [layout checks](../howto/cuckoo-clock-village/village_layout_checks.py) and prints "layout holds together"; every drawing and 3D view reads its `layout.json`. TODO entry: "Mexican cuckoo village (Marigold Plaza)" in [TODO.md](../../TODO.md).
 
@@ -229,8 +229,8 @@ Will, 2026‑12‑12: prefer a bird, because it is a cuckoo clock, unless there 
 
 | Local time | Action |
 |---|---|
-| `:15`, `:30`, `:45` | Performer 1, 2 or 3 steps from its arch to its mark, plays an 8 s solo, returns. |
-| `:00` | The catrina steps out; all four take their marks by `:03`, walk one lap of the promenade loop in single file from `:03` to `:17` (27.9 m, about 2.0 m/s for figures at 1.5× scale; half a lap if that reads as hurried), and are back at their marks and arches by `:22`; doors settle by `:24`. |
+| `:15`, `:30`, `:45` | Performer 1, 2 or 3 steps from its arch straight out to its mark, plays an 8 s solo, steps straight back: 14 s in all. |
+| `:00` | The catrina steps out, the others just behind; each walks straight to its place on the promenade loop by `:03.6`. One lap in single file behind her, `:03.7` to `:18.4` (27 m, about 2.0 m/s for figures at 1.5× scale), she turning with her skirt flaring; then each steps straight back, she last, in by `:23.6`. |
 | `:00` | The hatch opens; the hour animal calls 1 to 12 times (12 at noon and midnight), first at `:01` then every 1.4 s, bobbing on each call, muted or not. After the last call (`:16.4` for twelve) it goes back in; the hatch closes by `:24`. |
 
 ```mermaid
@@ -243,10 +243,10 @@ sequenceDiagram
     W->>D: second of the hour
     D->>Cam: glide to the front view before :00, :15, :30, :45
     D->>X: hatch opens at :00
-    D->>T: catrina out, all four to their marks (:00 to :03)
+    D->>T: catrina out, all four to the loop (:00 to :03)
     D->>X: call and bob from :01, every 1.4 s, 1 to 12 times
-    D->>T: promenade lap, papel picado wave follows the catrina (:03 to :17)
-    D->>T: back to the marks and arches (:17 to :22)
+    D->>T: promenade lap, papel picado wave follows the catrina (:03 to :18)
+    D->>T: straight back to the arches (:18 to :23)
     D->>X: back in after the last call, hatch shut by :24
     D->>Cam: rejoin the Journey
 ```
@@ -257,7 +257,7 @@ stateDiagram-v2
     Between --> Hold: camera reaches the front view
     Hold --> Solo: 15, 30, 45 past
     Hold --> Hour: on the hour
-    Solo --> Between: 8 s
+    Solo --> Between: 14 s
     Hour --> Between: 24 s
     Between --> Between: any settings change, Journey or Still
 ```
@@ -939,7 +939,45 @@ The four performers and the Xoloitzcuintli replace the grey-box stand-ins, textu
 | The clock and the director after the change | **PASS**: 3 444 frames, 0 mismatches |
 | Desktop captures | **PASS**: every shot matches `timeline.py` within 0.3 mm |
 
-**Not verified:** the cost on cast1, still or moving; the figures moving in the engine (their moves above are Blender renders posed with the engine's own arithmetic). Nobody has reviewed the designs yet.
+**Not verified:** the cost on cast1, still or moving; the figures moving in the engine (their moves above are Blender renders posed with the engine's own arithmetic). Will saw these pictures the same day and said "start" on the movement, with no changes asked.
+
+### Phase 3, part 2: the show (2027‑01‑02)
+
+The performers move: the promenade on the hour and a solo each at `:15`, `:30` and `:45`, all worked out from the clock alone ([`marigold_troupe.py`](../../wflevels/marigold_common/marigold_troupe.py)). **[Clip of the whole show](2026-12-12-mexican-cuckoo-village/phase3/show.mp4)** (66 s, silent: the hour, then the three solos).
+
+[![The promenade in eight moments, cut from the held view](2026-12-12-mexican-cuckoo-village/phase3/promenade.png)](2026-12-12-mexican-cuckoo-village/phase3/promenade.png)
+
+[![The three solos, and the trumpeter stepping back](2026-12-12-mexican-cuckoo-village/phase3/solos.png)](2026-12-12-mexican-cuckoo-village/phase3/solos.png)
+
+```mermaid
+flowchart LR
+    F["Formulas<br/>marigold_troupe.py"] --> M["Python model"]
+    F --> Z["zForth words"]
+    Z --> V["Real VM"]
+    M --> C{"Same place,<br/>same bones?"}
+    V --> C
+    M --> T["Posed figures: feet, piers,<br/>picture edges, bow"]
+    Z --> E["Engine: one pose a frame<br/>for whoever is moving"]
+```
+
+- **The walk follows the distance covered,** so a foot on the ground stays put: within 4 mm walking straight, and within 40 mm of an 840 mm step at the loop's tight ends.
+- **Each has its own move:** the guitarist strums and sways, the violinist draws long bows and rises on the toes, the trumpeter leans back with the bell up for two long notes, and the catrina makes four turns round the loop and one more before going in.
+- **Between shows nothing is posed:** each performer gets one resting pose, then costs no skeleton work.
+- **The loop moved (a layout change):** its near side ran off the bottom of the held view, and the catrina lost her hem. Centre from y −2.2 to −0.6, depth from 2.6 to 2.2 m, for both versions; the camera did not move. The drawings are redrawn, and a test keeps everybody in the picture, hat to hem.
+- **A solo takes 14 s, not 8:** 8 s of playing plus the steps out and back, and the camera now waits for all of it.
+- **The performers stand midway between their piers,** up to 0.15 m from the bay's centre, and the guitar's neck and the catrina's arms are held a little closer, so that nothing passes through a pier.
+
+| Check | Result |
+|---|---|
+| [`verify_marigold_forth.py`](../../tests/verify_marigold_forth.py), now with every bone | **PASS**: 4 725 frames, 0 mismatches, at most 0.1 mm and 0.02° off; starts mid-show and clock jumps included |
+| [`test_marigold_troupe.py`](../../tests/test_marigold_troupe.py) | **PASS** (23): feet, no jumps, piers, at least 1.9 m apart, single file, facing the way they walk, the bow on the strings, all in the picture, only the soloist moving at a quarter |
+| A wrong director fails | **PASS**: six deliberate mistakes, each caught |
+| Desktop captures | **PASS**: 12 moments, every performer where the model puts it |
+| cast1 | **PASS**, 58 to 60 fps through two full promenades (floor 30): 10.7 ms of main-thread work a frame, against 4.9 between shows; the director 1.8 ms, against 0.15 (`J‑ffb99d03a358`; between shows `J‑f51dbd60f5fa`) |
+
+The cast1 run used a test build whose director plays the hour's show over and over (`probe.sh BASE.apk OUT.apk 0`), so it did not have to wait for the clock.
+
+**Not verified:** a solo's cost on cast1 (one performer moves, so it should cost less than four); the real `:00` on the TV. **Watch in Phase 4:** the show already uses 10.7 of the 16.7 ms a 60 fps frame has, before the village's textures and effects.
 
 ## Acceptance
 
@@ -1037,6 +1075,6 @@ Decisions are recorded here as they are made: `Decisions (Will, YYYY-MM-DD: "...
 
 ## Next step
 
-Next is **cultural review 1**: [the cast's designs](#phase-3-part-1-the-cast-modelled-and-rigged-2027-01-02), the texture maps and the [clock's pictures](#phase-2-results-2027-01-02). Then **Phase 3, part 2**: the hourly promenade, the three quarter-hour solos and the way back to the arches, tested in the real VM, and the show measured on cast1. Version B's phases wait until A works, and for Will's answers to questions 19 to 28.
+Next is **Phase 4**, the village and its texture pack on the grey-box houses, portales and square. Of **cultural review 1**, Will has seen the cast and said "start"; the village's texture maps are still to look at, best in place as Phase 4 puts them up. Version B's phases wait until A works, and for Will's answers to questions 19 to 28.
 
 **Waiting for Will, none of it blocking Phase 3:** what stands behind the clock house (the ridge is recommended; the slope barely shows); whether to move the back-lane camera stop, which passes 0.8 m from the clock house's back wall; and question 20, the island not being visible from the held view.

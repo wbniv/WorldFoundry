@@ -111,7 +111,7 @@ class Camera:
 
     def camera(self, minute, second, still):
         """Journey: four eased laps a quarter, each from and back to the front view, which holds for the show (24 s on the
-        hour, 8 s at the quarters), so the camera is always at the front before an event (HOWTO D2). Still: the front."""
+        hour, 14 s at the quarters), so the camera is always at the front before an event (HOWTO D2). Still: the front."""
         if still:
             return self.L.FRONT
         tq = fmod(minute, 15) * 60 + second
@@ -140,7 +140,7 @@ class Camera:
         for view in range(2 + len(self.review)):
             self.assert_in_room(frame(10, 0, 0, view=view)[0], ('view', view))
         # the hold: the front view before and through each event
-        for m, s in ((0, 0.0), (0, 23.9), (15, 0.0), (15, 7.9), (30, 4.0), (45, 7.9), (59, 59.99), (14, 59.99)):
+        for m, s in ((0, 0.0), (0, 23.9), (15, 0.0), (15, 13.9), (30, 4.0), (45, 13.9), (59, 59.99), (14, 59.99)):
             pose = self.camera(m, s, 0)
             assert math.dist(pose[:3], self.L.FRONT[:3]) < 0.05, (m, s, pose)
         # continuity along the Journey and across the quarters and the hour

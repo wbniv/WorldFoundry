@@ -16,6 +16,9 @@ from marigold_clock import DN
 from marigold_mesh import Mesh, box, disc, gable_roof, prism, turn
 
 
+PIERS, PIER = (-6.2, -3.9, -1.3, 1.3, 3.9, 6.2), 0.5      # the clock house's portal: each pier's x, and its side
+
+
 def low_ground(ground_z, cx, cy, w, d, rot):
     """The lowest ground under a turned w x d footprint (its corners)."""
     P = turn(cx, cy, rot)
@@ -41,8 +44,8 @@ def clock_house(D):
         prism(m, sx, C['face_y'] + 1.0, C['h'] + 2.2, 1.05, 0.8, 8, 'roof')
     pd = C['face_y'] - C['portal_y0']
     box(m, C['x'], C['portal_y0'] + pd / 2, C['portal_h'] - 0.4, C['w'] - 0.6, pd, 0.4, 0, 'roof')
-    for px in (-6.2, -3.9, -1.3, 1.3, 3.9, 6.2):
-        box(m, px, C['portal_y0'] + 0.3, 0, 0.5, 0.5, C['portal_h'] - 0.4, 0, 'stone')
+    for px in PIERS:
+        box(m, px, C['portal_y0'] + 0.3, 0, PIER, PIER, C['portal_h'] - 0.4, 0, 'stone')
     return m
 
 
@@ -214,8 +217,11 @@ def bays(D):
 
 
 def performer_pivot(b):
-    """Where a performer stands in its arch between shows: its feet, and the centre of its turns."""
-    return b['x'], b['y'] - 0.1, 0.0
+    """Where a performer stands in its arch between shows, midway between the piers it walks out through: its feet,
+    and the centre of its turns."""
+    left = max(x for x in PIERS if x < b['x'])
+    right = min(x for x in PIERS if x > b['x'])
+    return (left + right) / 2, b['y'] - 0.1, 0.0
 
 
 def performer(b):

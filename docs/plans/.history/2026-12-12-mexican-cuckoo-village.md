@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/053ee4683) | Marigold Plaza phase 3, part 1: the four performers and the Xoloitzcuintli, modelled, textured and rigged |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/075d4fa3b) | Marigold Plaza phase 2: a working clock in the shared kit, with the Xoloitzcuintli calling the hours |
 | [2027-01-01](https://github.com/wbniv/WorldFoundry/commit/d730cd8fe) | Marigold kit: split the parts both villages share out of Marigold Plaza (Phase S) |
 | [2027-01-01](https://github.com/wbniv/WorldFoundry/commit/951fb09b1) | Marigold Plaza: finish Phase 0 on cast1 and rebuild the grey-box with today's code |
@@ -39,6 +40,11 @@
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/010815004) | Plan: Marigold Plaza, a Mexican cuckoo clock village (awaiting Will's review) |
 
 <!--history-meta v1
+053ee4683	author	Will Norris
+053ee4683	added	25
+053ee4683	deleted	2
+053ee4683	files	1
+053ee4683	body	Each musician is modelled in its playing position, so a zero pose holds the instrument; the catrina's skirt flares on eight hinges. Tests cover joint directions, the bow's stroke, the skirt and flickering faces. They stand in their arches; the movement follows cultural review 1.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPvBDrRFhhj8ZVgcfm
 075d4fa3b	author	Will Norris
 075d4fa3b	added	52
 075d4fa3b	deleted	17

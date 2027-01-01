@@ -143,6 +143,8 @@ def export(here, title, L, tl, director, scene):
     indices = {obj.name: i for i, obj in enumerate((o for o in bpy.context.scene.objects if o.type != 'ARMATURE'), 1)}
     missing = [nm for nm in director.ACTORS if nm not in indices]
     assert not missing, f'actors the director writes are missing: {missing}'
+    for p in tl.TROUPE.performers:
+        assert bones[p.actor] == p.bones, f'{p.actor}: the exporter orders the bones {bones[p.actor]}'
     direct['wf_Script'] = director.script(indices)
     (here / 'actor-map.json').write_text(json.dumps({'indices': indices, 'bones': bones}, indent=2) + '\n')
     bpy.ops.wf.export_level(filepath=str(here / f'{L.LEVEL}.lev'))

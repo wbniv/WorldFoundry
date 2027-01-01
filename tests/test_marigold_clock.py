@@ -18,13 +18,15 @@ def test_the_director_matches_the_timeline_in_the_real_vm():
     assert count > 3000 and not bad, bad[:10]
 
 
-@pytest.mark.parametrize('was, now', [('1.4 * 1.8 +', '1.5 * 1.8 +'), ('18 <', '19 <'), ('12 mc-mod dup 0 =', '12 mc-mod dup 1 =')])
+@pytest.mark.parametrize('was, now', [('1.4 * 1.8 +', '1.5 * 1.8 +'), ('18 <', '19 <'), ('12 mc-mod dup 0 =', '12 mc-mod dup 1 ='),
+                                      ('sqrt', 'sqrt 1.01 *'), ('mc-solo2 else', 'mc-rest2 else'), ('800 54 8', '801 54 8')])
 def test_a_wrong_director_fails(was, now):
-    """The gate can fail: a late last call, a sun that stays out past 18:00, a wrong count."""
+    """The gate can fail: a late last call, a sun that stays out past 18:00, a wrong count, a wrong
+    pace round the loop, a trumpeter who never plays, a skeleton read one cell late."""
     def spoil(script):
         assert was in script, was
         return script.replace(was, now)
-    assert V.run(spoil=spoil)[2]
+    assert V.run(spoil=spoil, first=True)[2]
 
 
 def test_the_model_itself():

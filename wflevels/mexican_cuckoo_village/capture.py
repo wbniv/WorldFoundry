@@ -9,6 +9,7 @@ and every part of the clock equal timeline.frame's for that time and overrides, 
     journey-<stop>                                  the Journey itself, frozen where it passes a plan stop
     backdrop-<trial>-<view>                         the Phase 1 backdrop trial (ridge, slope) in the held and oblique views
     one-*, twelve-*                                 a one-call and a twelve-call hour (Phase 2), at 1920 x 1080
+    hour-*, solo-*                                  the promenade and the three solos (Phase 3), at 1920 x 1080
     dial-*                                          the dial by both halves of the day, in both numeral styles
 
 Then it measures the dial's height in the held view (the dial face is prelit in an exact colour, materials.EXACT),
@@ -45,6 +46,8 @@ CLOSE = (1920, 1080)                          # the clock's shots, at the TV's s
 # the hour: (name, second, what it shows). One o'clock calls once; noon twelve times.
 HOURS = {'one': (1, [(0.25, 'the doors open'), (1.4, 'the only call'), (2.05, 'after the call'), (2.7, 'going in'), (4.1, 'the doors close'), (6.0, 'shut')]),
          'twelve': (12, [(0.25, 'the doors open'), (1.4, 'call 1'), (9.8, 'call 7'), (16.8, 'call 12'), (18.1, 'going in'), (21.0, 'shut')])}
+SHOW = {'hour': [(2.0, 'out of the arches'), (4.3, 'the lap begins'), (7.2, ''), (9.2, 'she turns'), (12.6, ''), (16.0, ''), (19.0, 'a last turn'), (21.4, 'straight back')],
+        'solo': [(15, 5.1, 'guitarist'), (30, 6.3, 'violinist'), (45, 5.2, 'trumpeter'), (45, 11.9, 'stepping back')]}
 DIALS = [('10:08', 0), ('22:08', 0), ('10:08', 1), ('22:08', 1)]
 
 
@@ -62,6 +65,10 @@ def shots():
     for name, (hour, moments) in HOURS.items():
         for k, (second, _) in enumerate(moments):
             out[f'{name}-{k}'] = {'view': 1, 'clock': (hour, 0, second), 'size': CLOSE}
+    for k, (second, _) in enumerate(SHOW['hour']):
+        out[f'hour-{k}'] = {'view': 1, 'clock': (10, 0, second), 'size': CLOSE}
+    for k, (minute, second, _) in enumerate(SHOW['solo']):
+        out[f'solo-{k}'] = {'view': 1, 'clock': (10, minute, second), 'size': CLOSE}
     for stamp, numerals in DIALS:
         hour, minute = map(int, stamp.split(':'))
         out[f'dial-{hour}{minute:02}-{tl.CK.NUMERALS[numerals]}'] = {'view': 1, 'clock': (hour, minute, 0.0), 'size': CLOSE, 'numerals': numerals}
@@ -218,6 +225,22 @@ def clock_sheet(out):
         sheet.save(out / f'clock-{name}.png')
 
 
+def show_sheets(out):
+    """The promenade and the solos: the square cut from each capture."""
+    w, h, top = 900, 450, 30
+    font = ImageFont.load_default(size=17)
+    hours = [(f'hour-{k}', f'10:00:{s:04.1f}  {what}') for k, (s, what) in enumerate(SHOW['hour'])]
+    solos = [(f'solo-{k}', f'10:{m}:{s:04.1f}  {what}') for k, (m, s, what) in enumerate(SHOW['solo'])]
+    for name, group in (('hour', hours), ('solos', solos)):
+        sheet = Image.new('RGB', (2 * (w + 10) + 10, len(group) // 2 * (h + top + 6) + 6), (250, 250, 248))
+        d = ImageDraw.Draw(sheet)
+        for i, (shot, text) in enumerate(group):
+            at = (10 + i % 2 * (w + 10), 6 + i // 2 * (h + top + 6))
+            d.text((at[0], at[1] + 6), text, fill=(40, 40, 48), font=font)
+            sheet.paste(Image.open(out / f'{shot}.png').convert('RGB').crop((510, 600, 1410, 1050)), (at[0], at[1] + top))
+        sheet.save(out / f'show-{name}.png')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     parser.add_argument('out', type=Path)
@@ -250,6 +273,8 @@ def main():
         backdrop_sheet(out)
     if all((out / f'{n}.png').exists() for n in table if n.startswith((*HOURS, 'dial-'))):
         clock_sheet(out)
+    if all((out / f'{n}.png').exists() for n in table if n.startswith(('hour-', 'solo-'))):
+        show_sheets(out)
     summary_path.write_text(json.dumps(summary, indent=1) + '\n')
 
 

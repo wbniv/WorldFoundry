@@ -9,11 +9,13 @@ The parts two Mexican cuckoo clock villages share: Marigold Plaza ([`mexican_cuc
 | [marigold_mesh.py](marigold_mesh.py) | The plain-data mesh and scene, and the block shapes |
 | [marigold_clock.py](marigold_clock.py) | The clock as a function of the time: hands, numeral rings, sun and moon, hatch and the hour calls, and whether everything fits on the dial |
 | [marigold_cast.py](marigold_cast.py) | The four performers and the Xoloitzcuintli: meshes, texture atlas, skeletons, and the same posing arithmetic as the engine |
+| [marigold_troupe.py](marigold_troupe.py) | The show: the promenade and the three solos as a function of the time, every performer's place and bones |
+| [marigold_expr.py](marigold_expr.py) | Formulas written once, turned into both the Python model and zForth |
 | [render_cast.py](render_cast.py), [cast_sheet.py](cast_sheet.py) | The design sheets of the cast (Blender, then one page) |
 | [marigold_kit.py](marigold_kit.py) | The parts: clock house, dial, hands, numerals, aperture, hatch, the Xoloitzcuintli, bays, performers, houses, portales, fountain, stairs, lookouts, docks |
 | [marigold_materials.py](marigold_materials.py) | The grey-box palette, and which material a model gets |
 | [marigold_camera.py](marigold_camera.py) | The Journey and Still as a function of the clock, and the self-test |
-| [marigold_forth.py](marigold_forth.py), [marigold_director.py](marigold_director.py) | The zForth director, compiled from the camera and the clock one for one; [`tests/verify_marigold_forth.py`](../../tests/verify_marigold_forth.py) checks it in the real VM |
+| [marigold_forth.py](marigold_forth.py), [marigold_director.py](marigold_director.py) | The zForth director, compiled from the camera, the clock and the troupe one for one; [`tests/verify_marigold_forth.py`](../../tests/verify_marigold_forth.py) checks it in the real VM |
 | [marigold_clearance.py](marigold_clearance.py) | The build gate: the camera route clears the scenery, and the front view sees the show |
 | [marigold_export.py](marigold_export.py) | The gates and the Blender export a village's `generate.py` calls |
 | [textures/](textures/) | The Codex texture maps, prompts, provenance and catalogue (the cast uses its four now, the village the rest from Phase 4) |

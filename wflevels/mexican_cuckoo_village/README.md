@@ -2,7 +2,7 @@
 
 A Mexican cuckoo clock village on Lake Pátzcuaro: a civic clock house with four performers in its portal and a Xoloitzcuintli at the hatch. The plan is the contract: [2026-12-12-mexican-cuckoo-village.md](../../docs/plans/2026-12-12-mexican-cuckoo-village.md).
 
-**State: a working clock and the finished cast on the grey-box** (Phase 3, part 1), its shared parts in the [Marigold kit](../marigold_common/README.md). Flat-coloured blocks on the layout of record (the hillside east of the square), every house site at the maximum (35), the Journey and Still cameras, and the clock: hands, Roman or Arabic numerals, the sun and moon aperture, and the Xoloitzcuintli calling the hours from its hatch. The performers stand in their arches. No village textures, no performers' animation, no day and night, no settings holder; those are Phases 3 to 6.
+**State: a working clock and the whole show on the grey-box** (Phase 3), its shared parts in the [Marigold kit](../marigold_common/README.md). Flat-coloured blocks on the layout of record (the hillside east of the square), every house site at the maximum (35), the Journey and Still cameras, and the clock: hands, Roman or Arabic numerals, the sun and moon aperture, and the Xoloitzcuintli calling the hours from its hatch. On the hour the four performers walk once round the square behind the catrina; at `:15`, `:30` and `:45` the guitarist, the violinist and the trumpeter each step out for a solo. No village textures, no day and night, no settings holder; those are Phases 4 to 6.
 
 ## Files
 
@@ -11,11 +11,12 @@ A Mexican cuckoo clock village on Lake Pátzcuaro: a civic clock house with four
 | [build.sh](build.sh) | Builds the level in the Blender container: `generate.py`, then `build_level_binary.sh` into `wflevels/mexican_cuckoo_village{,-standalone}.iff` |
 | [layout.py](layout.py) | The level's layout: imports the plan's numbers of record ([layout_data.py](../../docs/plans/2026-12-12-mexican-cuckoo-village/layout_data.py)) and adds the room, the Journey's look points and in-between points, the camera timing, the desktop overrides and the backdrop trial |
 | [scene.py](scene.py) | This village's ground and backdrop trial, and which kit parts stand where (no `bpy`), each mesh resting on local z = 0 |
-| [timeline.py](timeline.py) | The reference model: the kit's camera on this village's route and its clock, plus the backdrop trial; `python3 timeline.py` runs the self-test |
+| [timeline.py](timeline.py) | The reference model: the kit's camera on this village's route, its clock and the troupe, plus the backdrop trial; `python3 timeline.py` runs the self-test |
 | [director.py](director.py) | The zForth director: the kit's, plus the backdrop trial's words |
 | [generate.py](generate.py) | Hands the layout and scene to the kit's exporter, which runs the gates first and stops on a failure |
-| [capture.py](capture.py) | Desktop engine captures with the camera and clock checked against `timeline.py`, the dial's measured height, comparison sheets, the backdrop sheet, and a one-call and a twelve-call hour |
-| [probe.sh](probe.sh) | Packs the built level into a one-level app for a cast1 measurement |
+| [capture.py](capture.py) | Desktop engine captures with the camera and clock checked against `timeline.py`, the dial's measured height, comparison sheets, the backdrop sheet, a one-call and a twelve-call hour, the promenade and the solos |
+| [record_show.py](record_show.py), [encode_show.sh](encode_show.sh) | A clip of the promenade and the solos from the desktop engine |
+| [probe.sh](probe.sh) | Packs the built level into a one-level app for a cast1 measurement; with a minute, it plays that show over and over |
 | [spikes/](spikes/) | Phase 0 spike levels (build into `build-docker/mcv-spike/`) |
 
 ## Build and check
@@ -31,7 +32,7 @@ scripts/in-linux-container.sh python3 tests/verify_marigold_forth.py    # the di
 
 ## Cameras
 
-- **Journey** (the default): the plan's 14 stops plus 5 in-between points the clearance gate needed (`layout.VIA`), a Hermite spline, four eased laps a quarter (219 to 223 s a lap), each from and back to the front view, which holds through the show: 24 s on the hour, 8 s at the quarters.
+- **Journey** (the default): the plan's 14 stops plus 5 in-between points the clearance gate needed (`layout.VIA`), a Hermite spline, four eased laps a quarter (219 to 222 s a lap), each from and back to the front view, which holds through the show: 24 s on the hour, 14 s at the quarters.
 - **Still**: the front view. With no settings holder yet, Still is reached through the desktop override.
 
 **Desktop overrides** (debug bridge `set_mailbox`, zero on a device): mailbox 690 picks the camera (0 Journey, 1 Still, 2 to 5 the plan's review views: performance, market street, oblique, hillside); mailbox 691 picks the backdrop trial (0 none, 1 ridge, 2 slope); mailbox 692 picks the numerals (0 Roman, 1 Arabic).

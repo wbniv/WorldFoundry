@@ -42,7 +42,7 @@ DOOR_X = 0.0
 # Marks in front of the bays (solos and the start of the hour), then the hour's promenade: an oval loop in front of
 # the portal that every performer walks once, in order, before returning to the marks and the bays.
 MARKS = [(-4.8, 0.6), (-1.7, -0.4), (1.7, -0.4), (4.8, 0.6)]
-LOOP_C, LOOP_RX, LOOP_RY = (0.0, -2.2), 6.0, 2.6
+LOOP_C, LOOP_RX, LOOP_RY = (0.0, -0.6), 6.0, 2.2
 LOOP = [(round(LOOP_C[0] + LOOP_RX * math.sin(2 * math.pi * k / 16), 2),
          round(LOOP_C[1] + LOOP_RY * math.cos(2 * math.pi * k / 16), 2)) for k in range(16)]   # starts at the back, clockwise from above
 PLAZA = (-12.5, -7.5, 12.5, 3.3)                 # paved square: the parade and nothing else

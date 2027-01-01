@@ -9,7 +9,7 @@ import layout as L
 import timeline as tl
 from marigold_director import ACTORS, Director  # noqa: F401  ACTORS is read by the exporter
 
-D = Director(L, tl.CAMERA, tl.CLOCK, cells=['b'], words=['backdrop'], overrides=[L.BACKDROP_MAILBOX])
+D = Director(L, tl.CAMERA, tl.CLOCK, tl.TROUPE, cells=['b'], words=['backdrop'], overrides=[L.BACKDROP_MAILBOX])
 
 
 def backdrop_words():

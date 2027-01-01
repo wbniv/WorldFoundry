@@ -243,13 +243,18 @@ def ring(cx, cy, z, rx, ry, n=10):
 
 
 # ---- posing: the engine's own arithmetic (wfsource/source/renderassets/pose_deform.cc, ComputeJoint) -----------------
-def transforms(f, pose):
-    """pose: (bone, 'x' | 'y' | 'z') -> turns. Returns bone -> (3x3, translation) in mesh space."""
+def transforms(f, pose, only=None):
+    """pose: (bone, 'x' | 'y' | 'z') -> turns. Returns bone -> (3x3, translation) in mesh space (of the
+    bones in `only`, which holds every one's parents)."""
     out = {}
     for name, (pivot, parent) in f.joints.items():
+        if only is not None and name not in only:
+            continue
         R = np.eye(3)
         for axis, k in zip('xyz', range(3)):
             t = 2 * math.pi * pose.get((name, axis), 0.0)
+            if not t:
+                continue
             c, s = math.cos(t), math.sin(t)
             i, j = (k + 1) % 3, (k + 2) % 3
             A = np.eye(3)
@@ -280,14 +285,21 @@ def reach(f, channels, bone, points, goals, start=(), steps=60):
     used when authoring (the director gets the numbers). Returns (pose, the worst distance left)."""
     x = np.array([dict(start).get(c, 0.0) for c in channels])
     P, G = np.array(points, float), np.array(goals, float)
+    chain, up = set(), bone
+    while up:
+        chain.add(up)
+        up = f.joints[up][1]
 
     def miss(q):
-        R, T = transforms(f, {**dict(start), **dict(zip(channels, q))})[bone]
+        R, T = transforms(f, {**dict(start), **dict(zip(channels, q))}, chain)[bone]
         return ((P @ R.T + T) - G).ravel()
     for _ in range(steps):
         e = miss(x)
         J = np.array([(miss(x + 1e-5 * np.eye(len(x))[i]) - e) / 1e-5 for i in range(len(x))]).T
-        x = x - np.linalg.solve(J.T @ J + 1e-5 * np.eye(len(x)), J.T @ e)
+        step = np.linalg.solve(J.T @ J + 1e-5 * np.eye(len(x)), J.T @ e)
+        x = x - step
+        if np.abs(step).max() < 1e-10:
+            break
     return {**dict(start), **dict(zip(channels, x))}, float(np.abs(miss(x)).max())
 
 
@@ -437,7 +449,7 @@ def soundbox(f, cell, outline, top, along, face, length, width, depth, side):
 
 
 def guitar(f):
-    along, face = unit(V(.93, -.06, .36)), V(0, -1, .10)
+    along, face = unit(V(.85, -.10, .50)), V(0, -1, .10)
     top = V(-.06, -.31, 1.22) + along * .30
     a, n, r = soundbox(f, 'guitar', GUITAR, top, along, face, .62, .60, .11, 'honey')
     L = .58
@@ -567,9 +579,9 @@ def catrina():
         f.block((s * .205, -.05, CHIN + .125), (1, 0, 0), (0, 0, 1), (.036, .085, .036), flat_uv('gold'))
     hat(f)
     # the left arm offered to the square, the right one with the fan
-    arm(f, 'L', V(.70, -.22, 1.86), V(.3, -.1, -1), sleeve=None, grip=V(.85, -.28, 1.94), r=(.05, .04, .034))
-    wrist = V(-.55, -.32, 1.50)
-    arm(f, 'R', wrist, V(-.5, .2, -1), sleeve=None, grip=V(-.58, -.37, 1.62), r=(.05, .04, .034))
+    arm(f, 'L', V(.60, -.38, 1.84), V(.4, .1, -1), sleeve=None, grip=V(.70, -.50, 1.93), r=(.05, .04, .034))
+    wrist = V(-.47, -.36, 1.50)
+    arm(f, 'R', wrist, V(-.5, .2, -1), sleeve=None, grip=V(-.50, -.41, 1.62), r=(.05, .04, .034))
     for s, side in ((1, 'L'), (-1, 'R')):        # a violet puff at each shoulder
         f.own('UpperArm' + side)
         p, e = (np.array(f.joints[b + side][0]) for b in ('UpperArm', 'Forearm'))

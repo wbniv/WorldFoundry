@@ -76,9 +76,9 @@ for _after, _name, _eye, _look in VIA:
     JOURNEY.insert(_i, (*_eye, *_look))
 STOPS = [name for name, _ in D.JOURNEY]          # the plan's 14 stops, in JOURNEY_NAMES among the in-between points
 assert JOURNEY[0] == FRONT
-LAPS_PER_QUARTER = 4             # about four minutes a lap (HOWTO D4): (900 - hold) / 4 is 219 to 223 s
+LAPS_PER_QUARTER = 4             # about four minutes a lap (HOWTO D4): (900 - hold) / 4 is 219 to 222 s
 LAP_EASE = 0.08                  # the first and last 8 % of each lap slow to a stop at the front view
-HOLD_HOUR, HOLD_QUARTER = 24.0, 8.0   # the show's lengths (plan "The show"): the camera holds the front view through them
+HOLD_HOUR, HOLD_QUARTER = 24.0, 14.0  # the show's lengths (marigold_troupe.py): the camera holds the front view through them
 
 # The plan's four grey-box review views (layout_data.REVIEW_VIEWS), as poses. The oblique is a review camera outside
 # the footprint, never used by the level's own cameras.

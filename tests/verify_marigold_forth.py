@@ -33,19 +33,26 @@ HOST = (mm.HOST
         .replace('for (auto& w : writes) printf("W %d %d %.9g\\n", w.actor, w.idx, w.val);',
                  'for (auto& w : writes) printf("W %d %d %.9g\\n", w.actor, w.idx, w.val);\n'
                  f'      for (auto& kv : mbx) if (kv.first >= {CELLS[0]} && kv.first < {CELLS[1]}) '
-                 'printf("V %d %.9g\\n", kv.first, kv.second);')
+                 'printf("V %d %.9g\\n", kv.first, kv.second);\n'
+                 '      for (auto& p : poses) { printf("D %d", p.actor); for (float v : p.c) printf(" %.9g", v); printf("\\n"); } poses.clear();')
+        .replace('static std::vector<W> writes;', 'static std::vector<W> writes;\n'
+                 'struct Pose { int actor; std::vector<float> c; };\nstatic std::vector<Pose> poses;   // deform-block calls, with the block as it stood')
+        .replace('  else if ((int)id >= 128 && wf::forthmath::HandleSyscall(c, (int)id - 128)) {}',
+                 """  else if ((int)id == 182) { int a = (int)zf_pop(c), k = (int)zf_pop(c), n = (int)zf_pop(c), b = (int)zf_pop(c);
+    Pose p{a, {}}; for (int i = 0; i < n; i++) p.c.push_back(mbx[b + i]); poses.push_back(p); zf_push(c, k == 8 ? 0.0f : 5.0f); }
+  else if ((int)id >= 128 && wf::forthmath::HandleSyscall(c, (int)id - 128)) {}""")
         .replace("else if (line[0] == 'T') {",
                  '''else if (line[0] == 'H') { zf_cell h = 0; zf_uservar_get(&ctx, ZF_USERVAR_HERE, &h); printf("HERE %d\\n", (int)h); fflush(stdout); }
     else if (line[0] == 'T') {''')
         .replace('eval("mm-tick")', 'eval("mc-tick")'))
-assert HOST.count('mc-tick') == 1 and '"V %d' in HOST and 'HERE %d' in HOST, 'the Minute Machine host changed'
+assert HOST.count('mc-tick') == 1 and '"V %d' in HOST and 'HERE %d' in HOST and 'id == 182' in HOST and 'std::vector<Pose> poses' in HOST, 'the Minute Machine host changed'
 CONSTANTS = ['X_POS', 'Y_POS', 'Z_POS', 'ROTATION_A', 'ROTATION_B', 'ROTATION_C', 'WALL_HOUR', 'WALL_MINUTE', 'WALL_SECOND']
 AXES = dict(x='X_POS', y='Y_POS', z='Z_POS', a='ROTATION_A', b='ROTATION_B', c='ROTATION_C')
 
 
 class Host:
     def __init__(self, tmp, ids):
-        self.ids = ids
+        self.ids, self.poses, self.sent = ids, {}, 0
         self.proc = subprocess.Popen([str(tmp / 'host'), str(tmp / 'bootstrap.fth'), str(tmp / 'director.fth')],
                                      stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
 
@@ -71,6 +78,9 @@ class Host:
         while (line := self.line())[0] != 'END':
             if line[0] == 'W':
                 writes[int(line[1]), int(line[2])] = float(line[3])
+            elif line[0] == 'D':
+                self.poses[int(line[1])] = [float(v) for v in line[2:]]       # a mesh keeps its last pose
+                self.sent += 1
             else:
                 cells[int(line[1])] = float(line[2])
         return (int(head[1]), int(head[3]), int(head[5])), writes, cells
@@ -93,6 +103,11 @@ def cases(CK):
     for numerals in (0, 1):
         for hour in range(24):
             out += [(hour, m, s, {'numerals': numerals}) for m, s in ((0, 0.0), (0, 1.4), (0, 16.8), (8, 30.0), (59, 59.99))]
+    # the troupe: each solo frame by frame, the joins of both shows, and jumps into and out of them
+    from_to = [x + d for x in (0, .3, 2.7, 3.2, 3.6, 3.7, 4.2, 10.9, 13.6, 14, 17.7, 18.4, 18.7, 19.4, 22.9, 23.6, 24) for d in (-.002, .002)]
+    for m in (0, 15, 30, 45):
+        out += [(9, m, .017 + .05 * i, {}) for i in range(285)] + [(9, m, s, {}) for s in from_to if s >= 0]
+    out += [(9, m, s, {}) for m, s in ((0, 9.0), (7, 9.0), (15, 9.0), (30, 9.0), (45, 9.0), (46, 9.0), (0, 20.0), (44, 59.9), (1, 0.0))]
     jumps = ((9, 59, 59.0), (10, 0, 10.0), (10, 30, 4.0), (23, 59, 59.0), (12, 0, 0.0), (0, 0, 0.0), (11, 59, 59.999),
              (10, 0, 12.0), (10, 0, 3.0), (10, 0, 20.0), (9, 59, 59.5), (10, 0, 4.0), (6, 0, 0.0), (17, 59, 59.0),
              (18, 0, 0.0), (5, 59, 59.0))
@@ -102,21 +117,23 @@ def cases(CK):
     return out
 
 
-def run(level='mexican_cuckoo_village', spoil=lambda script: script):
+def run(level='mexican_cuckoo_village', spoil=lambda script: script, first=False):
     """(frames, worst, mismatches, dictionary bytes). `spoil` edits the script first: a test uses it to show that a
-    wrong director fails."""
+    wrong director fails, and `first` stops at the first mismatch."""
     L, tl, D, CK = load(level)
     boxes = {'view': L.VIEW_MAILBOX, 'backdrop': L.BACKDROP_MAILBOX, 'numerals': L.NUMERALS_MAILBOX}
     worst, bad, count = {'metres': 0.0, 'revolutions': 0.0}, [], 0
     with tempfile.TemporaryDirectory() as name:
         tmp = Path(name)
         actors = {a: 100 + i for i, a in enumerate(D.ACTORS)}
-        shim = types.SimpleNamespace(definitions=lambda ix: spoil(D.script(ix)), default_indices=lambda: actors)
+        shim = types.SimpleNamespace(definitions=lambda ix: ': deform-block 182 sys ;\n' + spoil(D.script(ix)), default_indices=lambda: actors)
         ids, ix = mm.build_with(tmp, HOST, CONSTANTS, shim)
         host = Host(tmp, ids)
         try:
             here = host.here()
             for hour, minute, second, options in cases(CK):
+                if first and bad:
+                    break
                 count += 1
                 tag = f'{hour:02}:{minute:02}:{second:06.3f} {options or ""}'
                 state, writes, cells = host.frame(hour, minute, second, {m: options.get(k, 0) for k, m in boxes.items()})
@@ -135,6 +152,18 @@ def run(level='mexican_cuckoo_village', spoil=lambda script: script):
                     worst[kind] = max(worst[kind], d)
                     if d > (2e-4 if turn else 2e-3):
                         bad.append(f'{tag} {keys[key]}: forth {have:.6f}, reference {value:.6f}')
+                for name, channels in tl.poses(minute, second).items():
+                    have = host.poses.get(ix[name], [0.0] * len(channels))         # never posed: the mesh as modelled
+                    if len(have) != len(channels):
+                        bad.append(f'{tag} {name}: {len(have)} channels, reference {len(channels)}')
+                        continue
+                    d = max(abs((a - b + .5) % 1 - .5) for a, b in zip(have, channels))
+                    worst['revolutions'] = max(worst['revolutions'], d)
+                    if d > 2e-4:
+                        bad.append(f'{tag} {name}: a bone is {d:.6f} turns off')
+                if not minute % 15 == 0 and host.sent > 4:
+                    bad.append(f'{tag}: {host.sent} poses sent between shows')
+                host.sent = 0
                 if cells != want_cells:
                     bad.append(f'{tag} cells: forth {cells}, reference {want_cells}')
         finally:
