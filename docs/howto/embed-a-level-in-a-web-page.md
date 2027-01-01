@@ -39,7 +39,14 @@ scripts/in-linux-container.sh scripts/build-web-container.sh \
 
 Take three files from `build-web-mine/`: `wf_game.js`, `wf_game.wasm` and `wf_game.data`. The fourth, `wf_game.html`, is the demo page's shell and is not needed.
 
-For the betta the three are 5.5 MB, about 1.4 MB when your server compresses them. Half of that is the font for on-screen text, 2.8 MB before compression.
+**Leave the font out when the level shows no text.** The font is 2.8 MB, about half of the three files for a small level. Add `-DWF_WEB_UI_FONT=OFF`:
+
+```bash
+scripts/in-linux-container.sh scripts/build-web-container.sh \
+    --out /src/build-web-mine -- -DWF_WEB_ONLY_LEVELS=<level>-standalone -DWF_WEB_UI_FONT=OFF
+```
+
+The build then packs an empty font file, which means "no font on purpose". Text in the level has no width and draws nothing, and the engine logs the first one. Menus, touch controls and the frame counter are text too. Without the switch the font is packed as before. A font that is missing without the empty file still stops the engine.
 
 ## 3. Write the frame page
 
@@ -100,6 +107,22 @@ say(able() ? 'waiting' : 'failed');
 ```
 
 `-L` needs the slash: it is a path in the engine's own small file system.
+
+### Read and write the level's mailboxes
+
+The web engine gives out two functions, `_wf_read_mailbox(number)` and `_wf_write_mailbox(number, value)`. This makes them work like a variable:
+
+```js
+const BOX = {FRAMERATE: 1903, SETUP: 763};   // names of your choice, numbers from the level
+const mailbox = new Proxy(BOX, {
+  get: (_, name) => Module._wf_read_mailbox(BOX[name]),
+  set: (_, name, value) => { Module._wf_write_mailbox(BOX[name], value); return true; },
+});
+```
+
+- **To hand the level a value before its first picture**, write it straight after `Module.callMain`. The level is loaded then and has not run yet.
+- **Before a level is loaded**, and for a number that does not exist, a read gives `NaN` and a write does nothing.
+- **For a frame counter in your own letters**, show `Math.round(mailbox.FRAMERATE)` about twice a second, and turn **Show framerate** off in the level. `--no-fps` alone is not enough, because the level's setting turns the counter on again.
 
 ## 4. Put it on your page
 
@@ -179,7 +202,7 @@ Content-Security-Policy: sandbox allow-scripts; default-src 'none';
 - [ ] With WebGL off, or `wf_game.wasm` missing, the picture stays and the page works.
 - [ ] With less motion asked for in the system settings, nothing starts.
 - [ ] In a hidden tab the level stops. On a page that stays open for hours, stop it after some minutes without a key or the mouse.
-- [ ] The frame counter is wanted. It is a setting of the level, **Show framerate**.
+- [ ] The frame counter is wanted. It is a setting of the level, **Show framerate**, and needs the font. [Your page can draw it instead](#read-and-write-the-levels-mailboxes).
 - [ ] No sound is wanted. Put `self.AudioContext = self.webkitAudioContext = undefined;` at the top of `frame.js`.
 
 **Expect in the browser's console:** `save mount syncfs: SecurityError`. The sealed frame has no storage, so the engine cannot keep high scores there. Nothing else depends on it.
