@@ -1,6 +1,6 @@
 # The Night halo for every level, and no loading screen in a screensaver
 
-**Status (2026‑12‑19): built, tested, and seen on cast1 and the Pixel: the Night halo on two Clocks levels and an Aquarium tank, the loading screen held 2 s in the app, none in the preview on either device. The real system screensaver (`DreamService`) started on cast1 but its loading path is not logged.** Will, 2026‑12‑19: "yes, but don't show the progress indicator when it's loading a screensaver; screen should stay how it was until the frame that screensaver is ready to show the world." Code in `50a359937` and the preview-activity change after it. The TODO item stays `[verify T3]` for the one thing left: a log from the system Dream.
+**Status: done 2027‑01‑01.** Every level without its own style shows the Night halo in the app (seen on cast1 and logged on the Pixel and the tablet), and a screensaver shows no loading screen (cast1: eight starts logged; the Pixel: seen by Will). The tablet's screensaver could not be checked. Built and deployed 2026‑12‑19.
 
 ## Context
 
