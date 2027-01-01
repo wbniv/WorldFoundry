@@ -23,3 +23,22 @@ task chromecast:evidence BATCH="$BATCH" OUT="$OUT"
 ```
 
 Expect the saved values 8 and 0.5 after cancel, the invalid 90000 draft preserved through socket reconnect, the unsaved 7 discarded on Home, and the same process with released input and working reset shortcut. Compare listener ports, heartbeat timing and error types against the earlier jobs. Exclude unrelated phone UI, device configuration and timeout changes.
+
+## Implementation and acceptance · 1 January
+
+[Device evidence](../diagnostics/2027-01-01-rp01-cast/resume-fix.json) · World Foundry `410b6b1d1` · chromecast-coordinator `0fb33916`
+
+Android remembers the previous listener port across Home. It tries that port first within 8765–8774, then tries each other candidate in order. The controller still releases held input after one second of silence. If another process has taken the old port, an open browser page may require rescanning the TV code.
+
+| TV | Baseline settings | Listener before and after Home | Cleanup |
+|---|---|---|---|
+| cast1 J‑99138af31a8a | 22 of 22 | 8765 → 8765 | Ready |
+| cast2 J‑968af353817d | 22 of 22 | 8765 → 8765 | Ready |
+
+The new APK ran with the previously installed coordinator. Both runs preserved the invalid draft on reconnect and discarded the unsaved edit after Home. Both devices reported ready again in the queue. Neither run encountered a busy port. On loopback, Chrome reconnected after the preferred port became free. A separate test took the previously used port and verified the listener fell back to the original base port.
+
+The host fixture now loads the font before reporting readiness. The native controller suite passed 55 tests after that correction and the Android wiring suite passed 16. The browser check ran separately in installed Chrome because Playwright's bundled browser was absent.
+
+The coordinator's `operation.check` validator now captures the draft picture before Apply, leaves heavy transfers until disconnect, and obtains a fresh listener from the same process after Home. It reports changed ports even when reconnect succeeds. All 131 selected container tests passed. Offline replay of the new listener check on both final process logs found the correct ports. No catalogue outcome was added or closed.
+
+**Pending installed verification.** The coordinator source is merged into its local main branch. The shared service still needs a reviewed release containing that change. After installation, repeat the command above and inspect `phone_transport`, the draft screenshot, and cleanup. An uninterrupted pass alone cannot prove what caused the original broken pipes.

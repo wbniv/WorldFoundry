@@ -1,0 +1,74 @@
+{
+  "apk_sha256": "39f3c3975befbee2277d22104e0225f1855996340ac9c956f5dea16239c903c1",
+  "engine": "410b6b1d1",
+  "runs": {
+    "cast1": {
+      "job": "J-99138af31a8a",
+      "device": "chromecast-test-01",
+      "status": "succeeded",
+      "health": "ready",
+      "listener_ports": [
+        8765,
+        8765
+      ],
+      "assertions": {
+        "baseline_catalog_attached": true,
+        "grounded_spawn": true,
+        "hardware_up_moves_positive_y": true,
+        "hardware_press_release_received": true,
+        "released_input_settles": true,
+        "released_direction_20": true,
+        "released_direction_22": true,
+        "released_direction_21": true,
+        "picker_pauses_simulation": true,
+        "tv_selects_second_owner": true,
+        "stable_two_owner_picker": true,
+        "chooser_offers_pick_in_3d": true,
+        "field_types_rows_present": true,
+        "stale_picker_session_ignored": true,
+        "other_owner_separate": true,
+        "reconnect_preserves_invalid_draft": true,
+        "apply_readback": true,
+        "home_resume_same_process": true,
+        "home_resume_releases_input": true,
+        "home_cancels_uncommitted_draft": true,
+        "reset_chord_without_settings_or_jump": true,
+        "reset_chord_keeps_gameplay": true
+      }
+    },
+    "cast2": {
+      "job": "J-968af353817d",
+      "device": "chromecast-test-02",
+      "status": "succeeded",
+      "health": "ready",
+      "listener_ports": [
+        8765,
+        8765
+      ],
+      "assertions": {
+        "baseline_catalog_attached": true,
+        "grounded_spawn": true,
+        "hardware_up_moves_positive_y": true,
+        "hardware_press_release_received": true,
+        "released_input_settles": true,
+        "released_direction_20": true,
+        "released_direction_22": true,
+        "released_direction_21": true,
+        "picker_pauses_simulation": true,
+        "tv_selects_second_owner": true,
+        "stable_two_owner_picker": true,
+        "chooser_offers_pick_in_3d": true,
+        "field_types_rows_present": true,
+        "stale_picker_session_ignored": true,
+        "other_owner_separate": true,
+        "reconnect_preserves_invalid_draft": true,
+        "apply_readback": true,
+        "home_resume_same_process": true,
+        "home_resume_releases_input": true,
+        "home_cancels_uncommitted_draft": true,
+        "reset_chord_without_settings_or_jump": true,
+        "reset_chord_keeps_gameplay": true
+      }
+    }
+  }
+}
