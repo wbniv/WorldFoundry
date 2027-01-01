@@ -1,11 +1,16 @@
 | Date | Change |
 |------|--------|
+| [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/d7963586b) | Refresh the pond gallery capture and track its level and capture dependencies |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/f7c91781d) | Keep hidden release cards in JSON and refresh debugger, Moon, editor and robot artwork |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/6649ebb37) | Illustrate all 169 release cards and track their reviewed artwork sources |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/dc9da0644) | Accept visible FPS counters in release artwork and keep 34 more demo captures |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/5d964ecc1) | Give each scripting language a release card and track artwork by source |
 
 <!--history-meta v1
+d7963586b	author	Will Norris
+d7963586b	added	11
+d7963586b	deleted	1
+d7963586b	files	1
 f7c91781d	author	Will Norris
 f7c91781d	added	4
 f7c91781d	deleted	0

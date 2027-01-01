@@ -11,6 +11,17 @@ includes:
 
 tasks:
 
+  deploy-preview:
+    desc: "Deploy the password-protected WF 2.0 gallery (DRY_RUN=true or ROTATE=true)"
+    interactive: true
+    silent: true
+    env:
+      WF_PREVIEW_SOURCE: '{{.ROOT_DIR}}/docs/release-2'
+      DRY_RUN: '{{.DRY_RUN | default "false"}}'
+      ROTATE: '{{.ROTATE | default "false"}}'
+    cmds:
+      - task --dir ../worldfoundry.org deploy-preview DRY_RUN="$DRY_RUN" ROTATE="$ROTATE"
+
   beech-bench:build:
     desc: "Build the standalone gnome benchmark (pass -- --cycle for the minimal baseline)"
     cmds:

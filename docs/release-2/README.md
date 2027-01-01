@@ -2,6 +2,15 @@
 
 Open [index.html](index.html) directly. The preview has no server or build dependency at viewing time. [Palette](palette.html) shows the CSS swatches.
 
+## Private review
+
+Run `task deploy-preview DRY_RUN=true` from the repository root to verify and package this gallery locally.
+Run `task deploy-preview` to publish it at [preview.worldfoundry.org/v2/](https://preview.worldfoundry.org/v2/).
+The command uses the sibling `../worldfoundry.org` checkout and its Cloudflare setup.
+The first upload prompts for a shared password. Reviewers sign in as `preview`.
+Later uploads reuse that password. Change it with `task deploy-preview ROTATE=true`.
+The deployed gallery includes the disabled card data and images, so only share it with people who can see those too.
+
 ## Hiding a card
 
 Set `"enabled": false` on the main image key in [sources.json](sources.json) and run `python3 docs/release-2/media.py`. Commit the JSON and generated [visibility.js](visibility.js). The gallery excludes hidden cards before building the filters, counts and search results. The catalog, sources and thumbnails remain available. Remove the flag or set it to `true` and rerun the command to restore the card.
