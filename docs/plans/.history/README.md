@@ -1,5 +1,7 @@
 | Date | Change |
 |------|--------|
+| [2027-01-01](https://github.com/wbniv/WorldFoundry/commit/d2228bb40) | Record the verified Crab Tanks rollout and physical Lenovo layout, and close the verification TODO |
+| [2027-01-01](https://github.com/wbniv/WorldFoundry/commit/ff57f3993) | List the tourbillon gears plan in the plan index |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/c00b1135a) | Park declarative settings actions at user request |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/5837f4adb) | Plan OAS settings actions after RP01 cleanup |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/a5dc48b94) | Document verified per-object settings and group mailbox writes with scene debugging |
@@ -246,6 +248,15 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+d2228bb40	author	Will Norris
+d2228bb40	added	1
+d2228bb40	deleted	0
+d2228bb40	files	1
+ff57f3993	author	Will Norris
+ff57f3993	added	1
+ff57f3993	deleted	0
+ff57f3993	files	1
+ff57f3993	body	Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPvBDrRFhhj8ZVgcfm
 c00b1135a	author	Will Norris
 c00b1135a	added	1
 c00b1135a	deleted	1

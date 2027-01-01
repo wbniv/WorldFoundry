@@ -363,6 +363,7 @@
 
 ## Done
 
+- ✅ 2027-01-01 — [Crab Tanks verification](docs/plans/2026-12-31-crab-tanks.md#verification-results) passed. Both TVs, the Pixel and the Lenovo have the optimized release. All eight tanks fit on the physical tablet.
 - ✅ 2027-01-01 — [workspace-cleanup] Untracked files down from 737 to 1: `advent_24_buildings-standalone.iff`, kept for the Advent menu (`467a18309`).
 - ✅ 2026-12-31 — [signal-cathedral] Walls rise and fall by pitch range; 59 FPS on cast2, 44 on cast1. See [plan](docs/plans/2026-12-31-signal-cathedral-clearer-spectrum.md).
 - ✅ 2026-12-31 — [Property catalog investigation](docs/plans/2026-12-31-world-foundry-2-release-page.md#settings-and-debugging-audit) confirmed separate values per actor through OAS/OAD. RP02 was superseded before implementation. The release card now says Per-object settings. <!-- fp:75232c4f2ff09e54 -->
@@ -853,7 +854,6 @@ _Auto-added from plan "Out of scope"/"Deferred" sections at commit time. Triage 
 - [ ] **(triage)** **Turn and Raise grey out** while the time aims the lamp. — _from [2026-12-25-tourbillon-runtime-lighting.md](docs/plans/2026-12-25-tourbillon-runtime-lighting.md)_  <!-- fp:69f7fd710d70af15 -->
 - [verify] **2026-12-25-engine-lighting** — Verification section present but no PASS recorded — run + record the steps. _from [2026-12-25-engine-lighting.md](docs/plans/2026-12-25-engine-lighting.md)_  <!-- fp:5aac28409065bd7d -->
 - [x] **2026-12-31-pond-skydome** — [Desktop captures and cast1 FPS traces](docs/diagnostics/2026-12-31-pond-sky/index.html).
-- [verify] **2026-12-31-crab-tanks** — Verification section present but no PASS recorded — run + record the steps. _from [2026-12-31-crab-tanks.md](docs/plans/2026-12-31-crab-tanks.md)_  <!-- fp:566b112a3c95bd32 -->
 <!-- END auto-captured-deferrals -->
 - [ ] **(triage)** A second machine, and the rule that picks one for each minute (D10). — _from [2026-11-21-sixty-second-chain-reaction.md](docs/plans/2026-11-21-sixty-second-chain-reaction.md)_  <!-- fp:9ef908da50e937e2 -->
 - [ ] **(triage)** Sound (D8). — _from [2026-11-21-sixty-second-chain-reaction.md](docs/plans/2026-11-21-sixty-second-chain-reaction.md)_  <!-- fp:208c993d9c8f6dc6 -->
