@@ -8,6 +8,14 @@ The lantern shows the hour and the koi shows the minute. The bamboo tube tips on
 - **Tree** starts in Autumn with all layers visible and sway on. **Early leaves** controls the individual pairs, **Tip leaves** controls shoots at twig ends and **Leaf sprays** controls the extra fill. **Leaves** hides all three, as does Winter. **Leaf cards** switches between Square and Trimmed on the same moving tree. [Compare the layers and their geometry](../japanese_maple/README.md#isolate-the-foliage) or [compare six foliage settings by camera position on cast1](../../docs/diagnostics/2026-12-31-maple-foliage/index.html).
 - **Time** changes the lighting preview. Dusk and Night also dim the prelit maple. **Display** includes the FPS counter and mipmapping. Mipmapping filters the surface textures, including moss, stones and water. The renderer leaves the cutout foliage alone. [Compare the two views and cast1 frame rates](../../docs/diagnostics/2026-12-31-maple/index.html).
 
+## Compare seasons at the pond
+
+Pause **Growth speed** and set **Initial age** to 120. Switch **Tree → Leaf colour** to compare the same crown in each season. Winter exposes the branching above the lantern.
+
+![Spring and summer above autumn and winter, with the maple on the left bank](../../docs/diagnostics/2027-01-02-pond-maple/seasons.jpg)
+
+These desktop captures use seed 42 and a clock frozen at 10:08:10. The FPS counters reflect the desktop test environment. The live check also advances the hidden tree, pauses it and shows it again at the same age. It checks that the lantern and koi still mark the same time.
+
 ## Garden controls
 
 [Compare the garden views, noon alignment and moving-camera FPS traces](../../docs/diagnostics/2026-12-31-pond-sky/index.html).

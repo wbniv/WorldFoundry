@@ -26,6 +26,17 @@ def exercise(client,idx,path):
     def layers():
         return tuple(read(m) for m in (103,104,105))
 
+    def hidden():
+        return all(read(m)==0 for m in (103,104,105,109,131,132))
+
+    # capture_pc has already checked these positions against the frozen clock.
+    clock = {(idx[name],m):client.mailbox_values[idx[name],m]
+             for name in ('FloatingLantern','Koi') for m in (3009,3010)}
+
+    def check_clock():
+        for key,expected in clock.items():
+            assert abs(client.mailbox_values[key]-expected)<.001,(key,expected,client.mailbox_values[key])
+
     def snapshot(name):
         filename = str(path.with_name(path.stem+'-'+name+'.png'))
         client.send(dict(op='screenshot',filename=filename))
@@ -47,8 +58,21 @@ def exercise(client,idx,path):
         '135 write-mailbox 0 133 write-mailbox then bp-tick')))
     change('Growth speed',0)
     change('Japanese maple',0)
-    wait(lambda:layers()==(0,0,0),'tree hidden')
+    wait(hidden,'tree hidden')
     snapshot('off')
+    change('Initial age',60)
+    wait(lambda:read(121)==60,'seek while hidden')
+    change('Growth speed',3)
+    wait(lambda:read(121)>60.25,'growth while hidden')
+    change('Growth speed',0)
+    assert hidden()
+    paused_age = read(121)
+    change('Japanese maple',1)
+    wait(lambda:layers()==(1,1,1),'restore growing maple')
+    assert read(121)==paused_age
+    check_clock()
+    change('Japanese maple',0)
+    wait(hidden,'hide before seeking')
     change('Initial age',45)
     change('Japanese maple',1)
     wait(lambda:layers()==(1,1,1) and read(121)==45,'seek while hidden')
@@ -90,7 +114,7 @@ def exercise(client,idx,path):
         change('Leaf colour',season)
         wait(lambda:read(129)==season,name)
         assert layers()==((1,0,0) if season==3 else (1,1,1))
-        if season in (0,3):
+        if season!=2:
             snapshot(name)
     change('Leaf colour',2)
     change('Leaves',0)
@@ -133,4 +157,5 @@ def exercise(client,idx,path):
     change('Sway',1)
     wait(lambda:abs(read(115))>.001,'wind resumed')
     assert read(130)==0
+    check_clock()
     print('Maple live settings passed',flush=True)
