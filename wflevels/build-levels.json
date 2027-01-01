@@ -66,6 +66,7 @@
     "style_geom_anime": {"producer": "style:style_geom_anime", "requires": ["aquarium_thai_reef_anime"]},
     "style_geom_realistic": {"producer": "style:style_geom_realistic", "requires": ["aquarium_thai_reef"]},
     "tide_harbour": {"producer": "clocks"},
+    "tm30_betta": {"producer": "wflevels/tm30_betta/build.sh"},
     "train_loops": {"producer": "clocks"},
     "treemap": {"producer": "blender:treemap"},
     "triple_axis_tourbillon": {"producer": "clocks"},

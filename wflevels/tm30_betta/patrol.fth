@@ -43,9 +43,10 @@
   tb-here tk@ 7 tb-stop * tb-show tk!
   tk-forward tb-caps
   tk-drive tk@ .002 < if 0 tk-drive tk! then
-  tk-drive tk@ tk-fx tk@ * dup tk-vx tk! INDEXOF_XSPEED tk!
-  tk-drive tk@ tk-fy tk@ * dup tk-vy tk! INDEXOF_YSPEED tk!
-  tk-drive tk@ tk-fz tk@ * dup tk-vz tk! INDEXOF_ZSPEED tk!
+  \ ts-speedf: the setting Speed (tank_settings.py), 1 at Normal.
+  tk-drive tk@ tk-fx tk@ * dup tk-vx tk! ts-speedf * INDEXOF_XSPEED tk!
+  tk-drive tk@ tk-fy tk@ * dup tk-vy tk! ts-speedf * INDEXOF_YSPEED tk!
+  tk-drive tk@ tk-fz tk@ * dup tk-vz tk! ts-speedf * INDEXOF_ZSPEED tk!
   \ There yet? Stay a while, or go on to the next stop.
   tb-here tk@ if
     tb-stay tk@ tk-dt@ - 0 max dup tb-stay tk! 0 = if tb-next then
