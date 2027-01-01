@@ -1,22 +1,25 @@
-"""Desktop engine captures of Marigold Plaza's grey-box (Phase 1 gate), with the engine's camera checked against timeline.py.
+"""Desktop engine captures of Marigold Plaza, with the engine's camera and clock checked against timeline.py.
 
 Each shot starts the engine with the wall clock frozen (WF_WALL_CLOCK=...THH:MM:SS@0), sets the desktop overrides
 through the debug bridge (layout.VIEW_MAILBOX, layout.BACKDROP_MAILBOX), waits until the Camera actor's position
-equals timeline.frame's for that clock and overrides, then takes the screenshot. Shots:
+and every part of the clock equal timeline.frame's for that time and overrides, then takes the screenshot. Shots:
 
     performance, market-street, oblique, hillside   the plan's four grey-box review views (layout.REVIEW)
     still                                           Still (the front view)
     journey-<stop>                                  the Journey itself, frozen where it passes a plan stop
     backdrop-<trial>-<view>                         the Phase 1 backdrop trial (ridge, slope) in the held and oblique views
+    one-*, twelve-*                                 a one-call and a twelve-call hour (Phase 2), at 1920 x 1080
+    dial-*                                          the dial by both halves of the day, in both numeral styles
 
 Then it measures the dial's height in the held view (the dial face is prelit in an exact colour, materials.EXACT),
 and writes compare-<view>.png sheets, the plan's scene3d grey-box PNG beside the engine capture, and summary.json.
 Run in the linux-test container under Xvfb with the container-built engine (see README.md):
 
-    scripts/in-linux-container.sh xvfb-run -a -s "-screen 0 1280x720x24" \\
+    scripts/in-linux-container.sh xvfb-run -a -s "-screen 0 1920x1080x24" \\
         python3 wflevels/mexican_cuckoo_village/capture.py OUT [SHOT ...]
 """
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import json
 import math
 import os
@@ -24,7 +27,7 @@ from pathlib import Path
 import subprocess
 import sys
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFont
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -34,16 +37,21 @@ import layout as L  # noqa: E402
 import marigold_materials as M  # noqa: E402
 import timeline as tl  # noqa: E402
 
-AXES = {'x': 3009, 'y': 3010, 'z': 3011}
+AXES = {'x': 3009, 'y': 3010, 'z': 3011, 'a': 3012, 'b': 3013, 'c': 3014}
 TIME = 1906
 REVIEW = list(L.REVIEW)                       # performance, market-street, oblique, hillside
 WIDTH, HEIGHT = 1280, 720
+CLOSE = (1920, 1080)                          # the clock's shots, at the TV's size
+# the hour: (name, second, what it shows). One o'clock calls once; noon twelve times.
+HOURS = {'one': (1, [(0.25, 'the doors open'), (1.4, 'the only call'), (2.05, 'after the call'), (2.7, 'going in'), (4.1, 'the doors close'), (6.0, 'shut')]),
+         'twelve': (12, [(0.25, 'the doors open'), (1.4, 'call 1'), (9.8, 'call 7'), (16.8, 'call 12'), (18.1, 'going in'), (21.0, 'shut')])}
+DIALS = [('10:08', 0), ('22:08', 0), ('10:08', 1), ('22:08', 1)]
 
 
 def shots():
     out = {key: {'view': 2 + k} for k, key in enumerate(REVIEW)}
     out['still'] = {'view': 1}
-    for stop in ('market street', 'lookout'):
+    for stop in ('market street', 'lookout', 'fountain corner'):
         k = L.JOURNEY_NAMES.index(stop)
         t = tl.keyframe_time(k, 0)                 # first lap after the hour's hold
         out['journey-' + stop.replace(' ', '-')] = {'view': 0, 'clock': (10, int(t // 60), t % 60)}
@@ -51,21 +59,28 @@ def shots():
         if trial != 'none':
             for view in ('performance', 'oblique'):
                 out[f'backdrop-{trial}-{view}'] = {'view': 2 + REVIEW.index(view), 'backdrop': b}
+    for name, (hour, moments) in HOURS.items():
+        for k, (second, _) in enumerate(moments):
+            out[f'{name}-{k}'] = {'view': 1, 'clock': (hour, 0, second), 'size': CLOSE}
+    for stamp, numerals in DIALS:
+        hour, minute = map(int, stamp.split(':'))
+        out[f'dial-{hour}{minute:02}-{tl.CK.NUMERALS[numerals]}'] = {'view': 1, 'clock': (hour, minute, 0.0), 'size': CLOSE, 'numerals': numerals}
     return out
 
 
 def run(engine, name, spec, out, port, indices):
     hour, minute, second = spec.get('clock', (10, 5, 0.0))     # 10:05:00: between shows, no hold
-    view, backdrop = spec['view'], spec.get('backdrop', 0)
-    want, _ = tl.frame(hour, minute, second, view=view, backdrop=backdrop)
+    view, backdrop, numerals = spec['view'], spec.get('backdrop', 0), spec.get('numerals', 0)
+    width, height = spec.get('size', (WIDTH, HEIGHT))
+    want, _ = tl.frame(hour, minute, second, view=view, backdrop=backdrop, numerals=numerals)
     path = out / f'{name}.png'
     stamp = f'{hour:02}:{minute:02}:{second:06.3f}'
     env = dict(os.environ, WF_WALL_CLOCK=f'2026-12-12T{stamp}@0', WF_REST_PORT='0')
-    cmd = [str(engine), '-L' + str(ROOT / f'wflevels/{L.LEVEL}-standalone.iff'), '-rate20', f'-width={WIDTH}',
-           f'-height={HEIGHT}', '--no-fps', '--vram-width=4096', '--vram-height=2048', '--vram-slot-width=1024',
+    cmd = [str(engine), '-L' + str(ROOT / f'wflevels/{L.LEVEL}-standalone.iff'), '-rate20', f'-width={width}',
+           f'-height={height}', '--no-fps', '--vram-width=4096', '--vram-height=2048', '--vram-slot-width=1024',
            '--vram-slot-height=1024', '--vram-perm-width=1024', '--vram-perm-height=1024',
            '--debug-bind', '127.0.0.1', '--debug-port', str(port)]
-    cam = indices['Camera']
+    poses = {(indices[a], AXES[axis]): v for (a, axis), v in want.items() if a not in ('cs_main', 'LookAt')}
     with path.with_suffix('.log').open('w') as log:
         proc = subprocess.Popen(cmd, cwd=ROOT / 'wfsource/source/game', env=env, stdout=log, stderr=subprocess.STDOUT)
         try:
@@ -73,7 +88,8 @@ def run(engine, name, spec, out, port, indices):
             try:
                 client.set_mailbox(L.VIEW_MAILBOX, view)
                 client.set_mailbox(L.BACKDROP_MAILBOX, backdrop)
-                watches = [(cam, AXES[a]) for a in 'xyz'] + [(indices['Player'], TIME)]
+                client.set_mailbox(L.NUMERALS_MAILBOX, numerals)
+                watches = [*poses] + [(indices['Player'], TIME)]
                 for idx, mbx in watches:
                     client.watch(idx, mbx)
 
@@ -81,13 +97,15 @@ def run(engine, name, spec, out, port, indices):
                     v = client.mailbox_values
                     if not all(w in v for w in watches):
                         return math.inf
-                    return max(abs(v[cam, AXES[a]] - want['Camera', a]) for a in 'xyz')
+                    return max(abs(v[k] - value) if k[1] < AXES['a'] else abs((v[k] - value + .5) % 1 - .5)
+                               for k, value in poses.items())          # metres, or revolutions for a turn
 
                 if not client.wait_for(lambda _: client.mailbox_values.get((indices['Player'], TIME), 0) > .5
                                        and error() < 0.01, timeout=40):
-                    raise RuntimeError(f'{name}: the engine camera never matched timeline.py (worst {error():.3f} m); '
+                    raise RuntimeError(f'{name}: the engine never matched timeline.py (worst {error():.3f}); '
                                        f'see {path.with_suffix(".log")}')
-                for target in (out / '_settle.png', path):       # one drawn frame at the pose, then the shot
+                settle = out / f'_settle-{name}.png'
+                for target in (settle, path):       # one drawn frame at the pose, then the shot
                     client.send({'op': 'screenshot', 'filename': str(target)})
                     if not client.wait_for(lambda m: m.get('op') in ('screenshot_done', 'error'), timeout=30):
                         raise RuntimeError(f'{name}: capture timed out')
@@ -98,13 +116,13 @@ def run(engine, name, spec, out, port, indices):
             if proc.poll() is None:
                 proc.terminate()
             proc.wait(timeout=15)
-    (out / '_settle.png').unlink(missing_ok=True)
+    settle.unlink(missing_ok=True)
     extrema = Image.open(path).convert('RGB').getextrema()
     if max(high - low for low, high in extrema) < 30:
         raise RuntimeError(f'{name}: no visible scene: {extrema}')
-    print(f'{path}  camera vs timeline.py: {worst * 1000:.1f} mm', flush=True)
+    print(f'{path}  engine vs timeline.py: {worst * 1000:.1f} mm or thousandths of a turn', flush=True)
     return {'png': path.name, 'clock': stamp, 'view': view, 'backdrop': L.BACKDROPS[backdrop],
-            'camera_error_mm': round(worst * 1000, 2)}
+            'numerals': tl.CK.NUMERALS[numerals], 'error_mm_or_mrev': round(worst * 1000, 2)}
 
 
 def project(eye, look, point):
@@ -178,23 +196,47 @@ def backdrop_sheet(out):
     sheet.save(out / 'backdrop-trial.png')
 
 
+def clock_sheet(out):
+    """The two hours for Will's review: the clock house cut from each 1920 x 1080 capture, a row an hour, then the dials."""
+    w, h, top = 620, 620, 34
+    font = ImageFont.load_default(size=17)
+    rows = [[(f'{name}-{k}', f'{hour:02}:00:{second:05.2f}  {what}') for k, (second, what) in enumerate(moments)]
+            for name, (hour, moments) in HOURS.items()]
+    for name, row in zip([*HOURS, 'dials'], [*rows, [(f'dial-{t.replace(":", "")}-{tl.CK.NUMERALS[n]}', f'{t}, {tl.CK.NUMERALS[n].title()}') for t, n in DIALS]]):
+        cols = 3 if name != 'dials' else 4
+        lines = -(-len(row) // cols)
+        sheet = Image.new('RGB', (cols * (w + 10) + 10, lines * (h + top + 6) + 6), (250, 250, 248))
+        d = ImageDraw.Draw(sheet)
+        for i, (shot, text) in enumerate(row):
+            im = Image.open(out / f'{shot}.png').convert('RGB')
+            x, y = project(L.FRONT[:3], L.FRONT[3:], (0, L.D.CLOCK['face_y'], L.D.CLOCK['dial_z']))
+            x, y = x * im.width / WIDTH, y * im.height / HEIGHT
+            box = (x - 250, y - 165, x + 250, y + 335) if name != 'dials' else (x - 85, y - 85, x + 85, y + 85)
+            at = (10 + i % cols * (w + 10), 6 + i // cols * (h + top + 6))
+            d.text((at[0], at[1] + 6), text, fill=(40, 40, 48), font=font)
+            sheet.paste(im.crop(tuple(map(round, box))).resize((w, h), Image.LANCZOS), (at[0], at[1] + top))
+        sheet.save(out / f'clock-{name}.png')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     parser.add_argument('out', type=Path)
-    parser.add_argument('shots', nargs='*', help='shot names (default: all)')
+    parser.add_argument('shots', nargs='*', help='shot names, or starts of names such as one- (default: all)')
     parser.add_argument('--engine', type=Path, default=Path('/build/wf-game/src/engine/wf_game'))
     parser.add_argument('--port', type=int, default=17960)
+    parser.add_argument('--jobs', type=int, default=4, help='engines at once (default 4)')
     args = parser.parse_args()
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
     indices = json.loads((HERE / 'actor-map.json').read_text())['indices']
     table = shots()
-    names = args.shots or list(table)
+    names = [n for n in table if not args.shots or any(n == a or a.endswith('-') and n.startswith(a) for a in args.shots)]
+    assert names, f'no such shot: {args.shots}'
     summary_path = out / 'summary.json'
     summary = json.loads(summary_path.read_text()) if summary_path.exists() else {}
-    for i, name in enumerate(names):
-        summary.setdefault('shots', {})[name] = run(args.engine, name, table[name], out, args.port + i, indices)
-        summary_path.write_text(json.dumps(summary, indent=1) + '\n')
+    with ThreadPoolExecutor(args.jobs) as pool:
+        done = pool.map(lambda job: run(args.engine, job[1], table[job[1]], out, args.port + job[0], indices), enumerate(names))
+        summary.setdefault('shots', {}).update(zip(names, done))
     if 'performance' in names:
         summary['dial'] = dial_height(out / 'performance.png', L.REVIEW['performance'])
         print(f"dial: {summary['dial']['height_px']} px of {HEIGHT} = {summary['dial']['fraction'] * 100:.1f} % of frame "
@@ -206,6 +248,8 @@ def main():
             compare(out, key)
     if all((out / f'{n}.png').exists() for n in [*table, *REVIEW]):
         backdrop_sheet(out)
+    if all((out / f'{n}.png').exists() for n in table if n.startswith((*HOURS, 'dial-'))):
+        clock_sheet(out)
     summary_path.write_text(json.dumps(summary, indent=1) + '\n')
 
 

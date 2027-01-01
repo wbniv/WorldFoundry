@@ -40,9 +40,13 @@ def test_the_kit_imports_no_village():
 
 def test_the_parts_build_from_both_layouts(modules):
     K, a, b = modules('marigold_kit'), modules('layout_data'), modules('layout_data_island')
-    for part in (K.clock_house, K.dial, K.hatch, K.bays, K.portals, K.fountain):
+    for part in (K.clock_house, K.dial, K.bays, K.portals, K.fountain):
         one, two = part(a), part(b)
         assert one.triangles() and one == two, part.__name__      # shared parts are the same to the last digit
+    clocks = [modules('marigold_mesh').Scene() for _ in range(2)]
+    for s, D in zip(clocks, (a, b)):
+        K.add_clock(s, D)
+    assert len(clocks[0].models) == 13 and clocks[0] == clocks[1]  # the dial, rings, hands, aperture, hatch and dog too
     for D, lookouts in ((a, [a.MIRADOR]), (b, b.MIRADORS)):
         for site in D.HOUSES:
             assert K.house(site, D.ground_z).triangles() == 14, site     # 4 walls, 2 slopes, 2 gable ends

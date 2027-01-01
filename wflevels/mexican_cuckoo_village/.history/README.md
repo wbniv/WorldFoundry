@@ -1,8 +1,14 @@
 | Date | Change |
 |------|--------|
+| [2027-01-01](https://github.com/wbniv/WorldFoundry/commit/d730cd8fe) | Marigold kit: split the parts both villages share out of Marigold Plaza (Phase S) |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/6c3c31df1) | Marigold Plaza Phase 1: grey-box level (layout of record, Journey and Still, 35 houses, clearance gate, engine captures) |
 
 <!--history-meta v1
+d730cd8fe	author	Will Norris
+d730cd8fe	added	5
+d730cd8fe	deleted	8
+d730cd8fe	files	1
+d730cd8fe	body	wflevels/marigold_common holds the mesh shapes, parts, palette, camera, director, clearance gate,\nexporter and texture maps. Marigold Plaza rebuilds byte-identical.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPvBDrRFhhj8ZVgcfm
 6c3c31df1	author	Will Norris
 6c3c31df1	added	42
 6c3c31df1	deleted	0

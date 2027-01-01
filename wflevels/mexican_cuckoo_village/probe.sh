@@ -2,7 +2,7 @@
 # Pack Marigold Plaza's built level into a one-level cast1 probe APK: BASE (a Clocks pack) with its cd.iff,
 # levels.manifest and wf_args.txt (+ --frame-profile) swapped (the one-level probe method of the measuring HOWTO).
 #   bash wflevels/mexican_cuckoo_village/probe.sh BASE.apk OUT.apk
-# Build the level first (build.sh). The bundle and roster land in build-docker/mcv-p1/probe/. Launch the probe with
+# Build the level first (build.sh); its copy here gets the rotation timer the Clocks packer requires. The bundle and roster land in build-docker/mcv-p1/probe/. Launch the probe with
 # the intent extra org.worldfoundry.screensaver.LEVEL=mexican_cuckoo_village. The APK replaces the Clocks app
 # (same package): restore the device's own Clocks build afterwards. Plan: docs/plans/2026-12-12-mexican-cuckoo-village.md.
 set -euo pipefail
@@ -12,8 +12,9 @@ esac
 BASE="$(realpath "$1")"; OUTAPK="$(realpath -m "$2")"
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 P="$ROOT/build-docker/mcv-p1/probe"
+rm -rf "$P/level"
 mkdir -p "$P"
-cp "$ROOT/wflevels/mexican_cuckoo_village-standalone.iff" "$P/"
+cp -r "$ROOT/wflevels/mexican_cuckoo_village" "$P/level"
 cat > "$P/mcv.manifest" <<'EOF'
 # Marigold Plaza Phase 1 cast1 probe (wflevels/mexican_cuckoo_village/probe.sh); never shipped.
 title Marigold Plaza probe
@@ -21,6 +22,9 @@ prompt Choose a level
 level mexican_cuckoo_village-standalone.iff | Marigold Plaza | Marigold Plaza
 EOF
 "$ROOT/scripts/in-linux-container.sh" bash -c 'set -euo pipefail; cd /src
+    python3 scripts/level_tools.py >/dev/null
+    WF_ROTATION_TIMER=1 WF_LEVEL_DIR=/build/mcv-p1/probe/level WF_LEVEL_OUT_DIR=/build/mcv-p1/probe \
+        bash wftools/wf_blender/build_level_binary.sh mexican_cuckoo_village >/dev/null
     cargo build -q --release --locked --manifest-path wftools/cdpack-rs/Cargo.toml --target-dir /build/cdpack-target
     WF_CDPACK=/build/cdpack-target/release/cdpack python3 scripts/pack-clocks-bundle.py \
         --manifest /build/mcv-p1/probe/mcv.manifest --output /build/mcv-p1/probe/mcv-cd.iff --no-link'

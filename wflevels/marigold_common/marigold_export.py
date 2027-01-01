@@ -17,6 +17,7 @@ import wf_blender
 import wf_core
 from wf_blender.export_level import _seed_defaults
 from marigold_clearance import check
+from marigold_clock import dial_problems
 from marigold_materials import SIZE, material_for, pixels, uv_material
 
 OAS = Path(__file__).resolve().parents[2] / 'wfsource/source/oas'
@@ -42,7 +43,7 @@ def actor(name, cls, at=(0, 0, 0), data=None, bounds=None, **fields):
 
 
 def export(here, title, L, tl, director, scene):
-    problems = L.D.checks()
+    problems = L.D.checks() + dial_problems(L.D)
     assert not problems, f'{L.D.__name__}.py: {problems}'
     tl.selftest()
 

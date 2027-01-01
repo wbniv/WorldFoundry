@@ -23,7 +23,7 @@ import numpy as np
 
 EYE_CLEAR = 0.6                   # the plan's CAM_PAD
 NEAR_DEPTH = 0.6                  # how far ahead the frustum must be empty (see the module doc)
-MOVERS = ('Performer',)           # not obstacles: they leave their bays from Phase 3
+MOVERS = ('Performer', 'Xolo')   # not obstacles: the figures leave their bays and the niche
 
 
 def triangles(models):

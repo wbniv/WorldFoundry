@@ -10,8 +10,9 @@ ROOT = Path(__file__).resolve().parents[1]
 LEVEL = ROOT / "wflevels/dutch_cuckoo_village"
 
 
-def test_preserved_sources_reproduce_the_shipped_atlas(tmp_path):
+def test_preserved_sources_reproduce_the_shipped_atlas(tmp_path, monkeypatch):
     image = pytest.importorskip("PIL.Image")
+    monkeypatch.syspath_prepend(str(LEVEL))               # build_atlas imports fry_signage when it runs
     module = runpy.run_path(str(LEVEL / "house_textures.py"))
     source = LEVEL / "textures"
     assert all((source / (name + ".png")).is_file() for _, name in module["TEXTURES"])

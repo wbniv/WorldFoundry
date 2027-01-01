@@ -87,7 +87,8 @@ REVIEW = {key: (*v['eye'], *v['look']) for key, v in D.REVIEW_VIEWS.items()}
 # Desktop overrides, written through the debug bridge (set_mailbox), zero on the device. VIEW_MAILBOX: 0 the level's
 # own camera (the Journey), 1 Still (the front view), 2 + k the k-th review view in REVIEW's order. BACKDROP_MAILBOX:
 # the index into BACKDROPS (below). Scratch cells sit at 600 and up (marigold_forth.CELL0), below these.
-VIEW_MAILBOX, BACKDROP_MAILBOX = 690, 691
+# NUMERALS_MAILBOX: 0 Roman (the default), 1 Arabic 24-hour, as the Numerals setting will have them (Phase 6).
+VIEW_MAILBOX, BACKDROP_MAILBOX, NUMERALS_MAILBOX = 690, 691, 692
 
 # ---- the Phase 1 backdrop trial (a note for Will, not a decision) -----------------------------------------------------
 # The held view lost the painting's hillside behind the clock house when the hillside moved east (question 13). Two

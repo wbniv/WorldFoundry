@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2027-01-01](https://github.com/wbniv/WorldFoundry/commit/d730cd8fe) | Marigold kit: split the parts both villages share out of Marigold Plaza (Phase S) |
 | [2027-01-01](https://github.com/wbniv/WorldFoundry/commit/951fb09b1) | Marigold Plaza: finish Phase 0 on cast1 and rebuild the grey-box with today's code |
 | [2026-12-18](https://github.com/wbniv/WorldFoundry/commit/ff67335ec) | Season calendar: the German village and Tide Harbour call it; Marigold Plaza's events in its form |
 | [2026-12-18](https://github.com/wbniv/WorldFoundry/commit/22ca51d7b) | Day-night module: five villages call it, and it is the standard for every village |
@@ -37,6 +38,11 @@
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/010815004) | Plan: Marigold Plaza, a Mexican cuckoo clock village (awaiting Will's review) |
 
 <!--history-meta v1
+d730cd8fe	author	Will Norris
+d730cd8fe	added	46
+d730cd8fe	deleted	35
+d730cd8fe	files	1
+d730cd8fe	body	wflevels/marigold_common holds the mesh shapes, parts, palette, camera, director, clearance gate,\nexporter and texture maps. Marigold Plaza rebuilds byte-identical.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPvBDrRFhhj8ZVgcfm
 951fb09b1	author	Will Norris
 951fb09b1	added	41
 951fb09b1	deleted	8

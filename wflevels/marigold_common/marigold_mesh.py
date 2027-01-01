@@ -38,10 +38,11 @@ class Mesh:
 class Scene:
     models: dict = field(default_factory=dict)      # name -> (Mesh, origin, visibility mailbox)
 
-    def add(self, name, mesh, cell=1):
-        """Store mesh with its origin at its footprint's centre and lowest point (base at local z = 0)."""
+    def add(self, name, mesh, cell=1, pivot=None):
+        """Store mesh with its origin at its footprint's centre and lowest point (base at local z = 0), or at `pivot`
+        for a part the director turns or moves (a hand, a door, the dog)."""
         xs, ys, zs = zip(*mesh.vertices)
-        origin = ((min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2, min(zs))
+        origin = pivot or ((min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2, min(zs))
         mesh.vertices = [(x - origin[0], y - origin[1], z - origin[2]) for x, y, z in mesh.vertices]
         assert name not in self.models, name
         self.models[name] = (mesh, origin, cell)
@@ -54,11 +55,13 @@ def turn(cx, cy, rot):
     return lambda lx, ly, z: (cx + lx * c - ly * s, cy + lx * s + ly * c, z)
 
 
-def box(m, cx, cy, z0, w, d, h, rot, key, top=True):
+def box(m, cx, cy, z0, w, d, h, rot, key, top=True, front=True, back=True):
     P = turn(cx, cy, rot)
     x0, x1, y0, y1, z1 = -w / 2, w / 2, -d / 2, d / 2, z0 + h
-    m.poly([P(x0, y0, z0), P(x1, y0, z0), P(x1, y0, z1), P(x0, y0, z1)], key)
-    m.poly([P(x1, y1, z0), P(x0, y1, z0), P(x0, y1, z1), P(x1, y1, z1)], key)
+    if front:
+        m.poly([P(x0, y0, z0), P(x1, y0, z0), P(x1, y0, z1), P(x0, y0, z1)], key)
+    if back:
+        m.poly([P(x1, y1, z0), P(x0, y1, z0), P(x0, y1, z1), P(x1, y1, z1)], key)
     m.poly([P(x0, y1, z0), P(x0, y0, z0), P(x0, y0, z1), P(x0, y1, z1)], key)
     m.poly([P(x1, y0, z0), P(x1, y1, z0), P(x1, y1, z1), P(x1, y0, z1)], key)
     if top:

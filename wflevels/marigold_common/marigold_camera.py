@@ -125,6 +125,8 @@ class Camera:
     def assert_in_room(self, w, tag):
         x0, y0, z0, x1, y1, z1 = self.L.ROOM
         for (name, axis), v in w.items():
+            if axis not in ('x', 'y', 'z'):              # a turn, not a place
+                continue
             lo, hi = {'x': (x0, x1), 'y': (y0, y1), 'z': (z0, z1)}[axis]
             assert lo + 0.5 < v < hi - 0.5, (tag, name, axis, v)
 

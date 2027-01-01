@@ -12,6 +12,9 @@ COLORS = {
     'stone': (170, 166, 160), 'dial': (246, 242, 228), 'gold': (214, 182, 96), 'aperture': (120, 160, 200),
     'hatch': (130, 110, 92), 'bay': (92, 82, 80), 'figure': (60, 58, 66), 'bone': (240, 234, 220),
     'timber': (140, 112, 84), 'ridge': (150, 156, 132), 'slope': (164, 162, 138),
+    # Phase 2, the clock. Ink is never pure black: the cook turns (0, 0, 0) into the transparent key.
+    'ink': (29, 26, 34), 'niche': (48, 34, 36), 'day': (126, 190, 226), 'sun': (242, 168, 44), 'night': (38, 44, 84),
+    'moon': (238, 234, 214), 'xolo': (118, 122, 138), 'marigold': (244, 150, 28),
 }
 EXACT = ('dial',)                # no noise: the capture's colour key
 TILE = 64

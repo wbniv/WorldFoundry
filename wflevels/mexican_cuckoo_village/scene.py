@@ -4,10 +4,11 @@
     s = scene.build()            # s.models: name -> (Mesh, origin, visibility mailbox)
 
 What Phase 1 builds (plan, "Implementation phases", row 1): the ground with the square, the lake and the east
-hillside; the clock house with its portal, lantern cupolas, dial, day-night aperture and hatch; the four performer
+hillside; the clock house with its portal and lantern cupolas, and its clock (Phase 2: dial, numeral rings, hands,
+day-night aperture, hatch and the block Xoloitzcuintli, all marigold_kit.add_clock's); the four performer
 bays as boxes, each with a stand-in figure; every house site at the maximum (35) as a block with a gable roof; the two
 portal frontages; the fountain, the candle stair, the lookout and the dock as blocks; and the Phase 1 backdrop trial
-(layout.BACKDROPS), hidden by default. No textures, no animation. The shapes follow the plan's grey-box views
+(layout.BACKDROPS), hidden by default. No textures. The shapes follow the plan's grey-box views
 (docs/plans/2026-12-12-mexican-cuckoo-village/scene3d.js) so engine captures read beside them, with two changes:
 houses and the lookout on the hillside stand on a plinth down to the lowest ground under them (scene3d floats their
 downhill side), and the stair is built as steps.
@@ -89,9 +90,7 @@ def backdrop_slope():
 def build(houses=L.MAX_HOUSES):
     s = Scene()
     s.add('Ground', ground())
-    s.add('ClockHouse', K.clock_house(D))
-    s.add('Dial', K.dial(D))
-    s.add('Hatch', K.hatch(D))
+    K.add_clock(s, D)
     s.add('Bays', K.bays(D))
     for b in D.BAYS:
         s.add(f'Performer{b["n"]}', K.performer(b))

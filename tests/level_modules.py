@@ -19,12 +19,14 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def _forget(directory: str, names) -> None:
     """Drop the named modules and every module that came from the level's directory (a module imported by one of them,
-    like Tide Harbour's panel and turns, would otherwise stay behind for the next level to find)."""
+    like Tide Harbour's panel and turns, would otherwise stay behind for the next level to find). Modules from docs/plans/
+    go too: several villages' layouts import a layout_data from their own plan's folder, and the first one loaded used to
+    answer for the next village (found 2027-01-02: Yule Lads' Cove got Marigold Plaza's)."""
     for name in names:
         sys.modules.pop(name, None)
     for name, module in list(sys.modules.items()):
         file = getattr(module, "__file__", None)
-        if file and Path(file).parent == Path(directory):
+        if file and (Path(file).parent == Path(directory) or ROOT / "docs/plans" in Path(file).parents):
             sys.modules.pop(name, None)
 
 
