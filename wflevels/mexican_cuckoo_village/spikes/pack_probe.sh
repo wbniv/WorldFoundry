@@ -4,7 +4,7 @@
 #   bash wflevels/mexican_cuckoo_village/spikes/pack_probe.sh BASE.apk OUT.apk
 # The bundle is build-docker/mcv-spike/mcvs-cd.iff (cdpack in the Linux container, shell-menu.fth), its roster
 # mcvs.manifest: TOC 0 mcvs_mip0, 1 mcvs_mip1, 2 mcvs_mip0b, 3 mcvs_fx. Launch with the intent extra
-# org.worldfoundry.screensaver.LEVEL=<id>. Plan: docs/plans/2026-12-12-mexican-cuckoo-village.md (Phase 0).
+# org.worldfoundry.screensaver.LEVEL=<id>, one job for each level. Plan: docs/plans/2026-12-12-mexican-cuckoo-village.md (Phase 0).
 set -euo pipefail
 case "${1:-}" in
     -h|--help|"") sed -n '2,7p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;

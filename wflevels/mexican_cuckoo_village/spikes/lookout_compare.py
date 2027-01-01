@@ -7,7 +7,7 @@ For each lookout eye it casts a segment to every point of a 0.5 m grid over the 
 at 1.5x scale) and to the dial's centre, and reports the share that no solid blocks: each house as a box up to its
 ridge (h + 0.45 d), the clock house up to its ridge, the portal roofs as slabs at 3.2 m, the lookout box, and the
 ground (the hillside). It also reports whether the dial faces the eye (the dial is on the clock house's south face).
-The engine captures from the same eyes are capture.py's (`lookout` with MCV_LAYOUT=alt built as mcvs_alt).
+The engine captures from the same eyes are capture.py's (`lookout` with the first proposal built as mcvs_proposed).
 """
 from __future__ import annotations
 

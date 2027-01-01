@@ -10,7 +10,7 @@ fx       the effects level: every phase of its schedule forced through the debug
 strings  the papel picado close up (mailbox 630: down PapelW1's length, and from above its side), two frames
          0.55 s apart (half a flutter cycle at 0.9 Hz), and the portal string in the front view
 mip      the three mip levels' views (front, lakeshore, lookout) with Mipmapping 0 and 1
-lookout  open question 13: the front view and the lookout in the proposed layout and in the alternative (mcvs_alt)
+lookout  open question 13: the front view and the lookout in the proposed layout (mcvs_proposed) and in the alternative, now the layout of record
 
 Writes PNGs and summary.json under build-docker/mcv-spike/captures/. The engine is the container build
 (scripts/build-wf-game-container.sh), the levels are build.sh's.
@@ -155,8 +155,8 @@ def mip(summary):
 
 
 def lookout(summary):
-    """Open question 13: the front view and the lookout, the proposed layout (mcvs_mip1) and the alternative (mcvs_alt)."""
-    for n, level in enumerate(('mcvs_mip1', 'mcvs_alt')):
+    """Open question 13: the front view and the lookout, the proposed layout (mcvs_proposed) and the alternative, now of record (mcvs_mip1)."""
+    for n, level in enumerate(('mcvs_proposed', 'mcvs_mip1')):
         run = Run(level, 17930 + n)
         try:
             run.settle(10)

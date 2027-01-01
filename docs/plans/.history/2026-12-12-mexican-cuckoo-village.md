@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-18](https://github.com/wbniv/WorldFoundry/commit/ff67335ec) | Season calendar: the German village and Tide Harbour call it; Marigold Plaza's events in its form |
 | [2026-12-18](https://github.com/wbniv/WorldFoundry/commit/22ca51d7b) | Day-night module: five villages call it, and it is the standard for every village |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/bd5b0b458) | Docs: check plan statuses, TODO.md and long guides against the code |
 | [2026-12-13](https://github.com/wbniv/WorldFoundry/commit/38dca2875) | Marigold Plaza plan: two versions, one kit (Will, 2026-12-13) |
@@ -35,6 +36,11 @@
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/010815004) | Plan: Marigold Plaza, a Mexican cuckoo clock village (awaiting Will's review) |
 
 <!--history-meta v1
+ff67335ec	author	Will Norris
+ff67335ec	added	33
+ff67335ec	deleted	8
+ff67335ec	files	1
+ff67335ec	body	TODO item "Move the German village and Tide Harbour onto the shared season calendar, and write\nMarigold Plaza's events in its form". Plan docs/plans/2026-12-18-season-calendar-adoption.md.\n\n- German timeline.py: SEASONAL_EVENTS, the village's table in season_calendar's form (the\n  Christmas candles, a design choice on cell 214); christmas_season is its Annual window\n- German forth.py: season_words() is doy_window_forth("cv", ...) of that window, so cv-season\n  and the Python read one pair of dates\n- Tide Harbour krathong_calendar.py: EVENTS (2026 source read, 2027-2029 forecast), NIGHTS,\n  FESTIVAL_DATES/DAYS from it, festival_night via evening_day\n- test_season_calendar.py pins forth.season_words() to the module and to the four literal lines\n- Marigold Plaza's plan: its seasonal table with Status and Cells, half-open windows, and the\n  Event rows its timeline.py will hold; every row stays candidate, unverified\n- HOWTO, sub-HOWTO, its README and the German README say who calls the module\n\nProof: the German village, Tide Harbour and the Dutch village rebuilt in the Blender container\nbefore and after; all nine .lev/.iff/standalone SHA-256 identical. Tests: 33 passed (module,\nkrathong calendar, German forth incl. real-VM, candles, day-night).\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQVYey3ZE9Gs2g3nNQ
 22ca51d7b	author	Will Norris
 22ca51d7b	added	4
 22ca51d7b	deleted	3

@@ -38,32 +38,30 @@ TILING = ('cobbles', 'earth', 'hill-grass', 'water', 'roof-tiles', 'stone-canter
 CELL = {**{k: (TILE, TILE) for k in TILING}, 'papel-picado-strip': (1024, 128), 'candles': (512, 512)}
 STRINGS_ALL_YEAR = ('PapelW1', 'PapelE1', 'PapelW2', 'PapelE2', 'PapelPortal')
 
-# Open question 13: the proposed layout (the hillside behind the clock house, rising from y = 12) or the alternative
-# with the hillside moved to one side of the square: here the east side, rising from x = 18 at 1.2 m a metre, with the
-# stair climbing from the fountain corner to a lookout above the east frontage. MCV_LAYOUT=alt selects it.
-LAYOUT = os.environ.get('MCV_LAYOUT', 'proposed')
-ALT_HILL_X0, ALT_SLOPE = 18.0, 1.2
-ALT_STAIR = [(16.6, -11.4), (18.6, -10.6), (20.4, -9.8), (21.9, -9.0)]
-ALT_MIRADOR = {'x': 23.2, 'y': -6.9, 'r': 1.4}
-LOOKOUT = {'proposed': (tuple(D.REVIEW_VIEWS['hillside']['eye']), tuple(D.REVIEW_VIEWS['hillside']['look'])),
-           'alt': ((21.4, -8.6, (21.4 - ALT_HILL_X0) * ALT_SLOPE + 5.0), (-1.0, -2.0, 2.0))}   # 5 m over the ground, as proposed
+# Two layouts. 'alt' is the layout of record since Will's answer to open question 13 (the hillside east of the square):
+# its numbers are layout_data's own. 'proposed' is the first proposal (the hillside behind the clock house), kept in
+# layout_data.BEHIND for the lookout comparison only. MCV_LAYOUT=proposed selects it.
+LAYOUT = os.environ.get('MCV_LAYOUT', 'alt')
+assert LAYOUT in ('alt', 'proposed'), LAYOUT
+LOOKOUT = {'proposed': (tuple(D.BEHIND['lookout_eye']), (-1.0, -2.0, 2.0)),
+           'alt': (tuple(D.REVIEW_VIEWS['hillside']['eye']), tuple(D.REVIEW_VIEWS['hillside']['look']))}
 
 
 def ground_z(x, y):
-    return max(0.0, (x - ALT_HILL_X0) * ALT_SLOPE) if LAYOUT == 'alt' else D.ground_z(x, y)
+    return D.ground_z(x, y) if LAYOUT == 'alt' else D.ground_z_behind(x, y)
 
 
 def stair():
-    return ALT_STAIR if LAYOUT == 'alt' else D.STAIR
+    return D.STAIR if LAYOUT == 'alt' else D.BEHIND['stair']
 
 
 def mirador():
-    return ALT_MIRADOR if LAYOUT == 'alt' else D.MIRADOR
+    return D.MIRADOR if LAYOUT == 'alt' else D.BEHIND['mirador']
 
 
 def hill_rect():
     fx0, fy0, fx1, fy1 = D.FOOTPRINT
-    return (ALT_HILL_X0, fy0, fx1, fy1) if LAYOUT == 'alt' else (fx0, D.HILL_Y0, fx1, fy1)
+    return (D.HILL_X0, fy0, fx1, fy1) if LAYOUT == 'alt' else (fx0, D.BEHIND['hill_y0'], fx1, fy1)
 
 
 # Visibility groups: each is one live switch in the spike's director (a visibility mailbox).
@@ -266,14 +264,15 @@ def candles(eye=D.FRONT_EYE):
     return out
 
 
-MOUNDS = [(-11.6, -6.6), (-9.0, -6.6), (8.4, -6.6), (13.0, -7.2), (-6.4, 3.6), (6.4, 3.6), (-12.0, 2.6), (12.0, 3.0),
-          (7.4, 12.6), (10.6, 15.6), (9.0, 19.0), (-2.0, -7.2)]        # scene3d.js's eight, and four up the stair
+MOUNDS = [(-11.6, -6.6), (-9.0, -6.6), (8.4, -6.6), (11.6, -7.0), (-6.4, 3.0), (6.4, 3.0), (-12.0, 2.6), (12.0, 3.0),
+          (-2.0, -7.2)]                                                # round the square, clear of the portal and stair
+STAIR_MOUNDS = {'alt': [(17.0, -12.6), (19.0, -11.9), (20.9, -11.1)], 'proposed': [(7.4, 12.6), (10.6, 15.6), (9.0, 19.0)]}
 
 
 def marigolds():
     """Twelve opaque mounds (the plan: about 12, 40 triangles each): an eight-sided dome, tiled with marigold-mass."""
     part = Part('Marigolds', 'marigold-mass', 'marigolds')
-    for (x, y) in MOUNDS:
+    for (x, y) in MOUNDS + STAIR_MOUNDS[LAYOUT]:
         z = ground_z(x, y) + .02
         ring = [(x + .7 * math.cos(k * math.pi / 4), y + .5 * math.sin(k * math.pi / 4)) for k in range(8)]
         mid = [(x + .4 * math.cos(k * math.pi / 4), y + .28 * math.sin(k * math.pi / 4)) for k in range(8)]

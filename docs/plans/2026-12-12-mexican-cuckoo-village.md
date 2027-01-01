@@ -1,6 +1,6 @@
 # Marigold Plaza: a Mexican cuckoo clock village
 
-**Status (2026‑12‑17):** Phase 1 built 2026‑12‑12: the grey-box level in `wflevels/mexican_cuckoo_village/` (`6c3c31df1`, gates in [Phase 1 results](#phase-1-results-2026-12-12)); not in the WF Clocks pack. Phase 0 (every open question decided, desktop risk spikes, cast1 runs) is in [Phase 0 results](#phase-0-results-2026-12-12) · **Proposed level id:** `mexican_cuckoo_village` (a proposal: ids are permanent, so Will decides) · **Display name:** Marigold Plaza · **Two versions** (Will, 2026‑12‑13): A, this shore plaza with an island landmark in its lake, and B, the whole village on an island (proposed `mexican_island_cuckoo_village`, Marigold Island), one kit for both, B awaiting Will's answers to questions 19 to 28 ([Two versions, one kit](#two-versions-one-kit)) · **Concept art:** [concept page](2026-12-12-mexican-cuckoo-village/concept.html)
+**Status (2027‑01‑01):** Phases 0 and 1 done for version A: the cast1 measurements skipped in December are in [the cast1 runs](#cast1-runs), and the grey-box rebuilds with today's code. Next: Phase S ([Next step](#next-step)). Phase 1 built 2026‑12‑12: the grey-box level in `wflevels/mexican_cuckoo_village/` (`6c3c31df1`, gates in [Phase 1 results](#phase-1-results-2026-12-12)); not in the WF Clocks pack. Phase 0 (every open question decided, desktop risk spikes, cast1 runs) is in [Phase 0 results](#phase-0-results-2026-12-12) · **Proposed level id:** `mexican_cuckoo_village` (a proposal: ids are permanent, so Will decides) · **Display name:** Marigold Plaza · **Two versions** (Will, 2026‑12‑13): A, this shore plaza with an island landmark in its lake, and B, the whole village on an island (proposed `mexican_island_cuckoo_village`, Marigold Island), one kit for both, B awaiting Will's answers to questions 19 to 28 ([Two versions, one kit](#two-versions-one-kit)) · **Concept art:** [concept page](2026-12-12-mexican-cuckoo-village/concept.html)
 
 Idea 35 in the [village ideas](../investigations/2026-12-01-cuckoo-village-ideas.md), started from the [village HOWTO](../howto/cuckoo-clock-village.md), its [attached files](../howto/cuckoo-clock-village/) and its [plan template](../howto/cuckoo-clock-village/plan-template.md), not from an older village's plan. The numbers are in [layout_data.py](2026-12-12-mexican-cuckoo-village/layout_data.py) (version B's in [layout_data_island.py](2026-12-12-mexican-cuckoo-village/layout_data_island.py), which imports them), which runs the HOWTO's [layout checks](../howto/cuckoo-clock-village/village_layout_checks.py) and prints "layout holds together"; every drawing and 3D view reads its `layout.json`. TODO entry: "Mexican cuckoo village (Marigold Plaza)" in [TODO.md](../../TODO.md).
 
@@ -788,7 +788,36 @@ The alternative moves the hillside to the **east side of the square** (rising fr
 
 #### cast1 runs
 
-(Filled in as the runs land.)
+Run 2027‑01‑01 on `chromecast-test-01` at 1920 × 1080, through the coordinator, from one probe app (`bab49c90…`: the Clocks pack `8af23968…` with the four spike levels swapped in and `--frame-profile`). The spike scene was first moved to the layout of record (the hillside east of the square); it had still been building the first proposal. Each figure is the median of the 5 s engine windows inside a phase, the first window of each phase dropped ([cast1_report.py](../../wflevels/mexican_cuckoo_village/spikes/cast1_report.py)). The idle time was raised from 1 to 30 minutes for the runs, because the screensaver ended the first attempt after 67 s.
+
+**Mipmapping: needed.** Same camera, 49 draws and the same triangles in every row.
+
+| View | Off (job J‑1337cad9e1c5) | On (job J‑e3a2a2f4a610) |
+|---|--:|--:|
+| Front (held) | 20.0 fps (four laps, each 20.0) | **58.7 fps** (worst window 57.7) |
+| Lakeshore | 30.0 fps (three laps) | **58.3 fps** (57.9) |
+| Lookout | 20.0 fps (three laps) | **58.5 fps** (58.4) |
+
+GPU memory (`GL mtrack`) was 79.6 MB off and 77.3 MB on, single readings, so no extra cost shows. The engine's Mipmapping default is on, and it stays on.
+
+[![The held view on cast1: Mipmapping off at 20 fps, on at 58 fps](2026-12-12-mexican-cuckoo-village/phase0/cast1-smoothing.png)](2026-12-12-mexican-cuckoo-village/phase0/cast1-smoothing.png)
+
+**The effects: all fit.** One run (job J‑6044d697247e), Mipmapping on, the held view, each effect switched off between all-on windows.
+
+| Window | fps | CPU ms a frame (p50) | Draws | Triangles |
+|---|--:|--:|--:|--:|
+| A: every effect on (six windows) | 58.8 to 59.5 | 5.00 to 5.07 | 49 | 3 720 |
+| B: papel picado off | 59.9 | 4.20 | 44 | 3 216 |
+| B: candle clusters off | 59.9 | 3.23 | 18 | 3 330 |
+| B: halos off | 59.3 | 4.81 | 48 | 3 690 |
+| B: marigolds off | 58.8 | 4.95 | 48 | 3 538 |
+| B: all four off | 59.9 | 2.25 | 12 | 2 644 |
+
+**Reading:** the four effects together cost 2.8 ms of CPU and about 1 fps. The candles are the dearest at 1.8 ms, almost all of it their 31 draws, so merging the clusters (item 2 above) is the first saving to take if the dressed village needs one. The papel picado costs 0.8 ms; the halos and marigolds cost next to nothing. No effect needs a design change.
+
+**Found:** by day the halo cards draw as dark brown ovals instead of light (both pictures above). Phase 5 must fix it, by making the halo add light or by hiding it by day.
+
+**Limits:** engine frames, not presented frames; no sky dome, dial, figures or fountain in the scene. Mipmapping off and on were separate jobs of the same app, not one on/off/on run: the second off run (`mcvs_mip0b`, job J‑c4665a8babc0) ended when the app's process exited 6 s after its start, for a reason not found; repeated (J‑ca1569eec802) it ran for a minute, with the overlay at 29.8 fps at the lakeshore, matching the other off laps, until the process went away at about the 1-minute idle time, so it gave no window data. The off figures repeat to 0.1 fps over four laps, so drift cannot explain a difference of 28 to 39 fps.
 
 #### Not measured in Phase 0
 
@@ -801,15 +830,19 @@ The alternative moves the hillside to the **east side of the square** (rising fr
 
 - [x] Will's answers recorded under Decisions (all sixteen questions, 2026‑12‑12).
 - [x] Spike 1: the turned string flutters across its cord (Python pose and engine capture).
-- [ ] Spike 1: its cost on cast1, A/B/A.
+- [x] Spike 1: its cost on cast1, A/B/A (0.8 ms, 2027‑01‑01).
 - [x] Spike 2: desktop counters for each switch.
-- [ ] Spike 2: candles, halos and marigolds A/B/A on cast1.
+- [x] Spike 2: candles, halos and marigolds A/B/A on cast1 (1.8, 0.2 and about 0 ms, 2027‑01‑01).
 - [x] Spike 3: the 26 packed maps re-cooked at all three page plans, names and UVs unchanged; nothing to resize.
 - [x] Spike 3: the page plan recommended against the landed measurement (4096 × 4096, `GL_RGB5_A1`, about 47 MB of 64 MiB); Will accepts the budget.
 - [x] Spike 4: cutout holes and the mip-safe page verified; mips switch on the desktop.
-- [ ] Spike 4: Mipmapping off, on, off on cast1 at the held view, lakeshore and lookout, with GPU memory.
+- [x] Spike 4: Mipmapping off and on, on cast1 at the held view, lakeshore and lookout, with GPU memory (2027‑01‑01: 20 to 59 fps at the held view).
 - [x] Spike 5: the alternative lookout rendered and compared, with a recommendation.
-- [ ] Will's call on the lookout (question 13) and the spike results.
+- [x] Will's call on the lookout (question 13): the hillside east of the square, 2026‑12‑12. The spike results were reported to Will on 2027‑01‑01.
+
+### Rebuilt against today's code (2027‑01‑01)
+
+Will said to go ahead with bringing the grey-box up to date and the skipped cast1 measurements. `build.sh` passes every gate unchanged: "layout holds together", the timeline self-test, and the clearance gate at 0.61 m. The engine captures (today's desktop engine, built in the Linux test container) match `timeline.py` within 0.3 mm, with the dial at 93 px of 720, 12.9 %, as in December. Two things changed in the pictures, both engine fixes since: the sky shows the matte colour instead of black, and the dark gaps along the plaza's edge are gone. In the `.lev`, every object gained the Mesh page's three light fields at their defaults.
 
 ### Phase 1 results (2026‑12‑12)
 
@@ -935,6 +968,6 @@ Decisions are recorded here as they are made: `Decisions (Will, YYYY-MM-DD: "...
 
 ## Next step
 
-Phase 0: Will's answers to the open questions, the cultural review arranged, and the risk spikes on cast1.
+Phases 0 and 1 are done for version A (2027‑01‑01). Next is **Phase S**, the shared kit module with A's rebuild byte-identical, while everything is still blocks; then **Phase 2**, the clock, and Will's first cultural review before the performers are modelled. Version B's phases wait until A works, and for Will's answers to questions 19 to 28.
 
-**Two versions (2026‑12‑13):** Will's answers to questions 19 to 28 (B's id and name first, and one level or two), then Phase S, the shared kit module with A's byte-identical rebuild, then A-I, A's island landmark; B's phases start after B0.
+**Waiting for Will, none of it blocking Phase S:** what stands behind the clock house (the ridge is recommended; the slope barely shows); whether to move the back-lane camera stop, which passes 0.8 m from the clock house's back wall; and question 20, the island not being visible from the held view.

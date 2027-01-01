@@ -26,6 +26,7 @@ for v in "${variants[@]}"; do
     MCV_SPIKE="$v" MCV_OUT="$OUT" blender --background --python-exit-code 1 \
         --python wflevels/mexican_cuckoo_village/spikes/generate.py 2>&1 | grep -E "^mcvs_|Error|error" || true
     [ -f "$OUT/mcvs_$v/mcvs_$v.lev" ] || { echo "no .lev for $v" >&2; exit 1; }
-    WF_LEVEL_DIR="$OUT/mcvs_$v" WF_LEVEL_OUT_DIR="$OUT" \
+    # the Clocks packer refuses a level without the rotation timer (idle unless a rotating Dream sets its mailbox)
+    WF_ROTATION_TIMER=1 WF_LEVEL_DIR="$OUT/mcvs_$v" WF_LEVEL_OUT_DIR="$OUT" \
         bash wftools/wf_blender/build_level_binary.sh "mcvs_$v" | grep -E "✓|textile|error" | tail -3
 done

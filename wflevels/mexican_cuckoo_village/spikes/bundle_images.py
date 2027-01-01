@@ -62,9 +62,9 @@ def main():
                    (im('mcvs_mip1-lake').crop(lk), 'lakeshore, Mipmapping 1')], 2,
                   'Minified surfaces, desktop: the square and the lake without and with mip levels (512-texel cells)',
                   480, 200), 'mip-desktop.png')
-    save(labelled([(im('q13-mcvs_mip1-front'), 'proposed: held view'), (im('q13-mcvs_alt-front'), 'alternative: held view'),
-                   (im('q13-mcvs_mip1-lookout'), 'proposed: lookout (hillside behind)'),
-                   (im('q13-mcvs_alt-lookout'), 'alternative: lookout (hillside east)')], 2,
+    save(labelled([(im('q13-mcvs_proposed-front'), 'proposed: held view'), (im('q13-mcvs_mip1-front'), 'alternative: held view'),
+                   (im('q13-mcvs_proposed-lookout'), 'proposed: lookout (hillside behind)'),
+                   (im('q13-mcvs_mip1-lookout'), 'alternative: lookout (hillside east)')], 2,
                   'Open question 13: the proposed lookout and the alternative (desktop engine, grey-box)', 480, 270),
          'lookout-compare.png')
 

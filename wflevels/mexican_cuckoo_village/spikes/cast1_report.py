@@ -1,10 +1,10 @@
 """Phase 0 cast1 runs: split a probe job's logcat into the spike levels' phases and summarise each.
 
-    python3 cast1_report.py mip LOGCAT        the mip chain (mcvs_mip0, mip1, mip0b): front, lakeshore, lookout each
+    python3 cast1_report.py mip LOGCAT        one mip level (mcvs_mip0, mip1 or mip0b): front, lakeshore, lookout, by lap
     python3 cast1_report.py fx LOGCAT         the effects level: its twelve 25 s windows (A, B, A, ...)
 
-The director prints `7700N` (stderr, so a logcat line) when phase N starts; each level starts again at 77000, so in
-the mip chain the k-th 77000 is the k-th level. A frame-profile window (about 5 s) belongs to a phase when it starts
+The director prints `7700N` (stderr, so a logcat line) when phase N starts; a mip level starts again at 77000
+every lap of its three views. A frame-profile window (about 5 s) belongs to a phase when it starts
 after the phase's marker and ends before the next one; windows that straddle a marker are dropped, and so is the first
 window of every phase (the camera's glide and the switch settling). Uses the HOWTO's frame_profile.py reader.
 """
@@ -22,7 +22,6 @@ STAMP = re.compile(r'^(\d\d-\d\d \d\d:\d\d:\d\d\.\d{3})\s')
 MARK = re.compile(r'\b770(\d\d)\b')
 FX_NAMES = ['warm-up', 'A all on', 'B papel picado off', 'A', 'B candle clusters off', 'A', 'B halos off', 'A',
             'B marigolds off', 'A', 'B all four off', 'A']
-MIP_LEVELS = ['Mipmapping 0', 'Mipmapping 1', 'Mipmapping 0 again']
 VIEWS = ['front (held)', 'lakeshore', 'lookout']
 
 
@@ -49,7 +48,7 @@ def phases(text, kind):
     for when, n in marks:
         if n == 0:
             level += 1
-        labels.append((when, f'{MIP_LEVELS[level] if kind == "mip" and level < 3 else "?"} · {VIEWS[n] if n < 3 else n}'
+        labels.append((when, f'lap {level + 1} · {VIEWS[n] if n < 3 else n}'
                        if kind == 'mip' else f'{n:2d} {FX_NAMES[n] if n < len(FX_NAMES) else "all on"}'))
     wins = FP.windows(text)
     rows = []

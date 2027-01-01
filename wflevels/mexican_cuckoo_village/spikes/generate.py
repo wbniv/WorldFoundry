@@ -1,8 +1,8 @@
 """Marigold Plaza Phase 0 spike levels (Blender, in the level-build container). One generator, four levels:
 
-    mcvs_mip0   Mipmapping 0, every effect on; the front view, then the lakeshore, then the lookout; then mcvs_mip1
-    mcvs_mip1   Mipmapping 1, the same; then mcvs_mip0b
-    mcvs_mip0b  Mipmapping 0 again (the second A of the A/B/A), the same views, then holds
+    mcvs_mip0   Mipmapping 0, every effect on; the front view, then the lakeshore, then the lookout, and round again
+    mcvs_mip1   Mipmapping 1, the same
+    mcvs_mip0b  Mipmapping 0 again (the second A of the A/B/A), the same views
     mcvs_fx     Mipmapping 1, the front (held) view, each effect switched off in turn between all-on windows (A/B/A):
                 papel picado strings, candle clusters (bodies, flames and halos), halos alone, marigolds, all four
 
@@ -10,8 +10,9 @@
 
 The scene is scene.py's (the plan's layout, the real Codex maps). Each switch is a visibility mailbox written by the
 director, so the B windows also stop the strings' fin-deform calls; the director prints `7700N` on stderr when phase
-N starts and the frame profile's triangle and draw counts show the switch. The level order is the bundle order, so a
-level chains to the next by LEVEL_TO_RUN (5000) and END_OF_LEVEL (1905), as the prayer-flag spike did.
+N starts and the frame profile's triangle and draw counts show the switch. Launch each level
+by its id, one job each: an app started on a named level returns to that level when it ends (game.cc,
+_overrideLevelNum), so levels cannot chain; the chain this file first had measured mcvs_mip0 four times over.
 Plan: docs/plans/2026-12-12-mexican-cuckoo-village.md, "Implementation phases", Phase 0 results.
 """
 import math
@@ -29,11 +30,11 @@ import wf_core  # noqa: E402
 from wf_blender.export_level import _seed_defaults  # noqa: E402
 ORDER = ('mcvs_mip0', 'mcvs_mip1', 'mcvs_mip0b', 'mcvs_fx')     # the device bundle, in TOC order
 NAME = 'mcvs_' + os.environ.get('MCV_SPIKE', 'fx')
-assert NAME in ORDER + ('mcvs_alt', 'mcvs_page'), NAME          # mcvs_alt: desktop only, the question-13 alternative
+assert NAME in ORDER + ('mcvs_proposed', 'mcvs_page'), NAME          # mcvs_proposed: desktop only, question 13's first proposal
 # mcvs_page: no level to run, only the cook: every map of the plan's catalogue at the cells of one perm-page plan
 # (MCV_PAGE=2048x2048, 2048x4096 or 4096x4096, the plan's table), to see what textile builds from them (spike 3)
-if NAME == 'mcvs_alt':
-    os.environ['MCV_LAYOUT'] = 'alt'
+if NAME == 'mcvs_proposed':
+    os.environ['MCV_LAYOUT'] = 'proposed'
 import scene as S  # noqa: E402
 D = S.D
 OUT = Path(os.environ.get('MCV_OUT', ROOT / 'build-docker/mcv-spike')) / NAME
@@ -227,14 +228,12 @@ if NAME == 'mcvs_fx':
 else:
     ends = [sum(v[3] for v in VIEWS[:k + 1]) for k in range(len(VIEWS))]
     run = ['1 620 write-mailbox 1 621 write-mailbox 1 622 write-mailbox 1 623 write-mailbox',
-           # view by elapsed time; mip0b and fx loop back to the front after the lookout
+           # view by elapsed time; after the lookout, back to the front
            f'sp-e {ends[-1]} mod dup {ends[0]} < if drop 0 else {ends[1]} < if 1 else 2 then then',
            'dup sp-on',
            f'dup 0 = if {{{{actor:cs_front}}}} INDEXOF_CAMSHOT write-mailbox then',
            f'dup 1 = if {{{{actor:cs_lake}}}} INDEXOF_CAMSHOT write-mailbox then',
            f'2 = if {{{{actor:cs_lookout}}}} INDEXOF_CAMSHOT write-mailbox then']
-    if NAME in ('mcvs_mip0', 'mcvs_mip1'):
-        run.append(f'sp-e {ends[-1]} > if {here + 1} INDEXOF_LEVEL_TO_RUN write-mailbox 1 INDEXOF_END_OF_LEVEL write-mailbox then')
 lines += [
     # load time: mark the start once (610 holds this level's number + 1 after the first frame)
     f'610 read-mailbox {here + 1} = if else sp-t 611 write-mailbox {here + 1} 610 write-mailbox -1 613 write-mailbox then',
