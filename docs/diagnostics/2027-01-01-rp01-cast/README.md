@@ -1,5 +1,7 @@
 # RP01 cleanup on Chromecast
 
+[Follow-up investigation](reconnect.md) · Cast1 passed 22 of 22 twice on the same APK. The table below records the original attempts.
+
 1 January 2027 · Engine change `672a4ffe1` · Test checkout `ac2fd16a9`
 
 | Device | Planted Tank selector | Live readback | Baseline settings and reconnect | Runtime Diagnostics |
@@ -28,7 +30,7 @@ Cast1 settings J‑24e1c286df43 and cast2 diagnostics J‑0b4349acb789 stopped b
 
 On cast1, J‑ac3444d8fe39 and J‑c0f348387867 each passed 19 checks including draft reconnect, saved-value readback and retained process identity after Home. A separate phone connection attempt after resume returned connection refused. The validator stopped before checking cancellation of the pending edit and the reset shortcut.
 
-Two other cast1 runs, J‑ab0add311b59 and J‑d6e07da2752a, read the edited values before hitting a broken pipe on Apply. No complete settings pass on cast1. The Android activity restarts its listener on resume and the validator caches its first URL. The evidence lacks a post-resume endpoint, so a port change remains unconfirmed. Next, record the listener port before and after Home and compare with the validator’s destination. Keep the failed runs separate from the successful draft reconnect.
+Two other cast1 runs, J‑ab0add311b59 and J‑d6e07da2752a, read the edited values before hitting a broken pipe on Apply. None of the initial cast1 settings attempts completed. The Android activity restarts its listener on resume and the validator caches its first URL. The evidence lacks a post-resume endpoint, so a port change remains unconfirmed. Next, record the listener port before and after Home and compare with the validator’s destination. Keep the failed runs separate from the successful draft reconnect.
 
 ## Frozen APK SHA-256 digests
 
