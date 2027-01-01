@@ -29,6 +29,9 @@
 	int32 Bamboorow;        /* Default: 0 */
     int32 Growthspeed;               /* Minumum: 0 Maximum: 6 Default: 3 */
     int32 Initialage;               /* Minumum: 0 Maximum: 120 Default: 120 */
+    int32 Saplingend;               /* Minumum: 1 Maximum: 19 Default: 10 */
+    int32 Branchingend;               /* Minumum: 20 Maximum: 44 Default: 30 */
+    int32 Canopyend;               /* Minumum: 45 Maximum: 89 Default: 60 */
     int32 Seed;               /* Minumum: 0 Maximum: 65535 Default: 42 */
     int32 Randomseedonentry;        /* Default: 0 */
     int32 Wood;        /* Default: 1 */
@@ -36,6 +39,7 @@
     int32 Earlyleaves;        /* Default: 1 */
     int32 Tipleaves;        /* Default: 1 */
     int32 Leafsprays;        /* Default: 1 */
+    int32 Shootdensity;               /* Minumum: 0 Maximum: 2 Default: 0 */
     int32 Leafcards;               /* Minumum: 0 Maximum: 1 Default: 0 */
     int32 Leafcolour;               /* Minumum: 0 Maximum: 3 Default: 2 */
     int32 Sway;        /* Default: 1 */
