@@ -35,30 +35,6 @@
   - [ ] Measure peak dictionary use after bootstrap, level loads, switches and repeated reloads. Break down bytes by constants, shared words and actor scripts. Include Seahorse Grid and the largest converted levels.
   - [ ] Compare sharing word definitions, moving repeated script data into tables, emitting only referenced constants and reclaiming level-specific words on unload. Report whether all levels fit in 64 KiB with measured headroom and unchanged behaviour. See the [earlier audit](docs/investigations/2026-04-29-forth-compile-run-audit.md).
 
-- [ ] **Finish the untracked workspace cleanup.** The 2026-12-20 audit found 737 files (598.1 MiB). Refresh the inventory with `git ls-files --others --exclude-standard` before acting. Leave active work such as the engine comparison with its author.
-  - [x] Committed the Clocks director tests (16 passed), WebAssembly-free HOWTO, village concepts and linked Gompa mockups.
-  - [x] Reconciled `TODO.md.orig` against `3cce19bee`. The backup adds a duplicate Gompa verification item and the Advent depth haze checkbox completed in `2de07dbd0`. No outstanding tasks were missing.
-  - [x] 2026‑12‑31: removed three merged worktrees with their branches and 26 superseded Clocks APKs (27 GB). Committed the neural network, Gompa ridge, krathong, train loop, tank form and tourbillon studies, and the coordinator patch.
-  - [x] 2027‑01‑01: deleted the November runtime patch with Will’s approval. The coordinator [said not to apply it](https://github.com/wbniv/chromecast-coordinator/blob/main/docs/handoffs/2026-12-31-runtime-settings-validators-request.md) and shipped its own version of both parts in 0.1.490. It stays in Git history (`6a9be2dc7`).
-  - [x] 2027‑01‑01: refreshed the inventory: 2 untracked files (11.1 MiB), down from 737. One is this session’s transcript, the other the Advent menu’s level. `.git/info/exclude` also hides six generated `.ht` files in `wfsource/source/oas`, which `task` regenerates. No unique material is left uncommitted.
-  - [x] 2027‑01‑01: checked the two coordinator recipes. `qbert-hold-release.json` is valid on Cast1.
-  - [x] 2027‑01‑01: deleted `dev/coordinator-recipes/aquarium-menu-back.json` (its check was retired in coordinator commit `a20cc4ce`), 20 empty folders and the Python caches, with Will’s approval.
-  - [x] 2026‑12‑31: proved the ten Advent, reef and flag test levels (86 MB) can be rebuilt. Reef: `build-reef-caustic-variants.py` on `52e3b25d7`, level text identical. Flags: `flag_spike/build.sh` on `6cfbb64dd`, every file identical. Advent: [steps and result](docs/diagnostics/2026-12-13-advent-night-sky/README.md#rebuilding-the-startup-controls).
-  - [x] 2026‑12‑31: deleted those ten test levels, with Will’s approval.
-  - [x] 2026‑12‑31: committed the [layout](wflevels/cuckoo_village_layout/README.md) and [asset](wflevels/cuckoo_village_assets/README.md) village prototypes’ scripts, artwork and reviews, and ignored their outputs. Both rebuild byte for byte from `eb2ced9ec`. Discus was settled in `fc60bd899`.
-  - [x] 2026‑12‑31: deleted the village prototypes’ 47 generated files (11 MB) with Will’s approval. Kept `village_assets.blend1`, an earlier tower draft that cannot be rebuilt.
-  - [x] 2026‑12‑31: rebuilt the ignored [Discus outputs](wflevels/discus_asset/README.md) (96 MB); every texture and level file matched byte for byte.
-  - [x] 2026‑12‑31: deleted those 73 Discus outputs with Will’s approval.
-  - [x] 2026‑12‑31: sorted 42 stray device-job folders. All 38 Clocks screensaver jobs succeeded; kept the three pictures the [Midnight Painters report](docs/diagnostics/midnight-painters-2026-12-20/deployment.md) cites and the [Bomberman install outcomes](docs/diagnostics/bomberman-chromecast/installs-2026-12-28.md).
-  - [x] 2026‑12‑31: deleted those 42 folders with Will’s approval, and removed two October phone logs from the repo (they stay in Git history). Never commit a phone’s foreground dumps: they list personal apps and links, and this repo is public.
-  - [x] 2026‑12‑31: deleted the crown benchmark levels (rebuilt identically from `49f031ef4`), `TODO.md.orig`, a saved Wikipedia page, a map query result, a PDF of old lighting diffs, an unused diagram, and Python caches. Committed the two coordinator recipes.
-  - [x] Matched all three December 13 Clocks APKs against the SHA-256 values in the [checklist sweep](docs/investigations/2026-12-13-clocks-checklist-sweep.md).
-  - [x] Removed 17 redundant local files and 95 expired records from 15 successful Chromecast sessions. Checked the coordinator's one-day retention window and hold list. Preserved captures and failure evidence.
-  - [x] 2026‑12‑31: deleted the three December 13 APKs with Will’s approval and removed the links to them.
-  - [x] 2026‑12‑31: checked the 20 untracked transcripts for private details, published the 19 finished ones, and blanked an expired Codemagic Mac login in the 21 September transcript (it stays in Git history).
-  - [x] 2026‑12‑31: deleted the 23 December cast2 storage report and the Roku price note, with Will’s approval. `task chromecast:app-inventory` in `~/chromecast-coordinator` makes a fresh report; [app sizes are requested](https://github.com/wbniv/chromecast-coordinator/blob/main/docs/handoffs/2026-12-31-app-inventory-sizes-request.md).
-  - [ ] Publish the 2026‑12‑31 transcript once its session ends, after checking it for private details. Keep `advent_24_buildings-standalone.iff`: the Advent menu needs it.
-
 - [ ] **Explore smoother circles and curves with fewer polygons.** Keep the [baseline Utah teapot ladder](docs/plans/2026-10-31-baseline-utah-teapots.md) as the reference. Add one row per shader with the same eight input face counts aligned by column.
   - [x] **[Build the grounded Baseline comparison](docs/plans/2026-12-22-phong.html#phase1).** Flat, Phong and Cel each have eight pots on the ground. The shaded rows use analytic normals from the same 32 Bézier patches.
   - [x] **[Measure grounded teapots on Cast1](docs/plans/2026-12-22-phong.html#cast1).** Static meshes held 29.96–29.97 FPS. Streaming measured 28.82 → 28.54 → 28.80 → 28.73 → 28.87 FPS for Flat → Phong → Flat → Cel → Flat. Streaming raised main-thread CPU time by 5.42% for Phong and 5.10% for Cel relative to adjacent Flat controls.
@@ -387,6 +363,7 @@
 
 ## Done
 
+- ✅ 2027-01-01 — [workspace-cleanup] Untracked files down from 737 to 1: `advent_24_buildings-standalone.iff`, kept for the Advent menu (`467a18309`).
 - ✅ 2026-12-31 — [signal-cathedral] Walls rise and fall by pitch range; 59 FPS on cast2, 44 on cast1. See [plan](docs/plans/2026-12-31-signal-cathedral-clearer-spectrum.md).
 - ✅ 2026-12-31 — [Property catalog investigation](docs/plans/2026-12-31-world-foundry-2-release-page.md#settings-and-debugging-audit) confirmed separate values per actor through OAS/OAD. RP02 was superseded before implementation. The release card now says Per-object settings. <!-- fp:75232c4f2ff09e54 -->
 - ✅ 2026-12-31 — [level-tools] Level tools compile once per machine; a new checkout is ready in 0.5 s, not 150. See [plan](docs/plans/2026-12-31-shared-level-tools.md).
