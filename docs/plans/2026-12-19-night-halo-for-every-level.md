@@ -215,7 +215,7 @@ Its preview run (J‑cb89ab341b74) ended before starting, `recording-log-scope-u
 
 ![The Clocks screensaver on the Pixel, started by the phone itself](2026-12-19-night-halo-for-every-level/device-dream-pixel.png)
 
-Left: someone watches the Pixel's screensaver start and change clocks, and sees no loading screen.
+**PASS by eye, 2027‑01‑01.** Will started the screensaver preview from the Pixel's settings and watched it change clocks: "changed without loading screen".
 
 ### Checklist
 
@@ -228,7 +228,7 @@ Left: someone watches the Pixel's screensaver start and change clocks, and sees 
 - [x] **Before and after evidence.** Device stills and frame sequences of the halo on two levels, and logcat excerpts of the app launch (drawn) and the preview launch (none drawn), all beside this plan.
 - [x] **Shared state restored.** cast1's Clocks APK `c9180891…` (J‑6974a6b0ea72, J‑2edad46f1824) and its Aquarium APK `944b99a3…` (J‑36cd86cfa1de) came back and read back by installed hash; the Pixel's Clocks APK `c9180891…` (J‑645ce2225a11) likewise. Settings were unchanged (Clocks Dream selected, idle 600 000 ms, stay-on 0 on cast1); after the system Dream was triggered cast1 showed the Google TV Home. Separately, at Will's request, cast1's saved Clocks level was changed from Yule Lads' Cove to Lantern Bridge and read back (`clock` = `lantern_bridge`).
 - [x] **Docs.** [Loading screen and load time](../howto/cuckoo-clock-village/loading-and-load-time.md), the [pack HOWTO](../howto/combine-levels-chooser-and-screensaver-launch.md) and `loading_art.py`'s header say the Night halo is the default and a screensaver shows none.
-- [x] **TODO.** The item is `[verify T3]` and links the HOWTO; it now links this plan.
+- [x] **TODO.** Moved to Done 2027‑01‑01.
 - [x] **Commits.** `50a359937`, pushed to `2026-new-level`.
 - [x] **Cleanup.** n/a — no worktrees or scratch left.
 
@@ -236,4 +236,4 @@ Left: someone watches the Pixel's screensaver start and change clocks, and sees 
 
 After the testing, the finished builds went onto the devices (Will: "why is that a question?"). **cast1** has the Clocks APK `672a17de…` (J‑bf1c08363d23; built after repacking the bundle from the committed levels, and it passes the fresh-levels check that the first build failed) and the Aquarium APK `dcb1f82a…` (J‑9ff2eb9e4373), both read back by installed hash. The **Pixel** has the Clocks APK `672a17de…` too (J‑b376ff824d31 reads back that hash). I first wrote that the Pixel was still on the old build and needed an unlock; that was wrong. Its first install (J‑0c9f520f02d3) and the one after it (J‑ee4474e6bdf8) did install and verify the APK (`apk-installations.json` of the second shows before and after `672a17de…`); each then failed `device-locked` in the launch check, which woke the phone and found the lock screen up (`isKeyguardShowing=true` in `foreground-after-wake.txt`). Will said the phone was not locked, so that check can fail on a phone that is in use; worth a coordinator look, not a reason to doubt the install. The jobs carry the coordinator's requester name `claude-code:WorldFoundry-wbniv:ecad7bcf`. cast1's saved Clocks level is Lantern Bridge (set the same day).
 
-**Not verified:** that the Pixel's Dream skips the loading screen (it starts and draws, but its log was not kept); the preview and the Dream on the tablet (Android 11 gives no app log); a picture of the halo on the Pixel.
+**Not verified:** a log of the skip on the Pixel (seen by eye instead); the preview and the Dream on the tablet (Android 11 gives no app log); a picture of the halo on the Pixel.
