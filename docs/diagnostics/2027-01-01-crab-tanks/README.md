@@ -2,6 +2,8 @@
 
 **Cast1 rose from 26.14 to 29.96 FPS with the camera moving.** The slowest matched five seconds averaged 25.8 FPS at full detail and 29.9 FPS with the lighter meshes. Cast2 held about 30 FPS at either setting and showed fewer long gaps with the lighter meshes. We kept the lighter version as the default.
 
+[Walk through Homeboard Preview on both TVs](verification/picker.md) · [Compare Blender with the native renderer](verification/README.md)
+
 ## FPS over time
 
 Cast1 moving camera, two runs averaged at each setting. Each column covers five seconds. The strongest test alternated all eight bands from second 26 to second 50.

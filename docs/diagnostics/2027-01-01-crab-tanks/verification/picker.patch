@@ -1,0 +1,91 @@
+--- a/launcher/app/src/main/java/com/gathin/tvhome/MainActivity.java
++++ b/launcher/app/src/main/java/com/gathin/tvhome/MainActivity.java
+@@ -447,4 +447,5 @@
+     @Override protected void onResume() {
+         super.onResume();
++        if(tankWalk){tankWalk=false;handler.postDelayed(this::tankStart,3000);}
+         keepHomeAwake = homePower().getBoolean("keepHomeAwake", false);
+         applyHomePower(keepHomeAwake);
+@@ -3498,4 +3499,63 @@
+      * screensaver (D1) it stands alone, so Back returns to Home with the button focused.
+      */
++    private TextView tankAction;
++    static boolean tankWalk;
++    private androidx.media3.exoplayer.ExoPlayer tankPlayer;
++    private java.io.File tankFixture;
++    private String tankBefore;
++    private void tankLog(String phase) {
++        android.util.Log.i("TankWalk",getPackageName()+" "+phase+" saved="+ScreensaverActivity.savedLayout(this).screensaver.choice
++                +" same="+java.util.Objects.equals(tankBefore,ScreensaverActivity.savedLayout(this).screensaver.choice)
++                +" picker="+screensaverChooserShowing()+" attached="+(choirSession!=null)
++                +" playing="+(tankPlayer!=null && tankPlayer.isPlaying()));
++    }
++    private void tankStart() {
++        if (AudioSignalHub.INSTANCE.isPlaying() || !active || layout==null) { tankLog("busy"); return; }
++        tankBefore=ScreensaverActivity.savedLayout(this).screensaver.choice;
++        screensaverSettings();
++        tankLog("before");
++        handler.postDelayed(()->{
++            for (int i=0;i<screensaverEntries.size();i++) {
++                var e=screensaverEntries.get(i);
++                if (e.screen!=null && e.screen.component.startsWith(CrabChoirSession.TANKS+"/")) {
++                    focusScreensaverRow(i);
++                    int row=i;
++                    handler.postDelayed(()->focusScreensaverRow(row),1200);
++                    break;
++                }
++            }
++        },3500);
++        handler.postDelayed(()->{ if(tankAction!=null) tankAction.requestFocus(); tankLog("browse"); },7000);
++        handler.postDelayed(()->{
++            if(tankAction==null || !tankAction.isShown() || !screensaverChooserShowing()) { tankLog("missing"); return; }
++            try { tankFixture=CathedralScore.write(getCacheDir()); } catch(java.io.IOException ex) {return;}
++            tankPlayer=HomeboardAudio.music(this);
++            tankPlayer.setVolume(0);
++            tankPlayer.setMediaItem(androidx.media3.common.MediaItem.fromUri(android.net.Uri.fromFile(tankFixture)));
++            tankPlayer.prepare();
++            tankPlayer.seekTo(13000);
++            tankPlayer.play();
++            tankAction.performClick();
++            tankLog("preview");
++            handler.postDelayed(()->{tankLog("bass"); tankPlayer.pause();},13500);
++            handler.postDelayed(()->{tankLog("paused"); tankPlayer.play();},24500);
++            handler.postDelayed(()->{tankLog("resumed");closeChoir();},35500);
++            handler.postDelayed(()->{tankLog("disconnected");finishActivity(REQUEST_SCREENSAVER_PREVIEW);},46000);
++            handler.postDelayed(()->{
++                tankLog("return");
++                if(tankAction==null || !tankAction.isShown() || !screensaverChooserShowing())return;
++                boolean old=layout.reducedMotion;
++                layout.reducedMotion=true;
++                try {
++                    tankPlayer.seekTo(13000);
++                    tankPlayer.play();
++                    tankAction.performClick();
++                    tankLog("reduced-reconnect");
++                } finally {layout.reducedMotion=old;}
++            },56500);
++            handler.postDelayed(()->{tankLog("reduced");finishActivity(REQUEST_SCREENSAVER_PREVIEW);},74000);
++            handler.postDelayed(()->{tankLog("after");HomeboardAudio.release(tankPlayer);tankPlayer=null;tankFixture.delete();},81000);
++        },15500);
++    }
+     private void screensaverSettings() {
+         refreshScreensaverEntries(); screensaverFailure = null; screensaverRetry = null;
+@@ -4164,4 +4224,5 @@
+                     TextView preview = addScreensaverAction(actions, getString(R.string.hb_ss_preview), action.tag,
+                             () -> previewScreensaver(entry, false));
++                    if(entry.screen!=null && entry.screen.component.startsWith(CrabChoirSession.TANKS+"/"))tankAction=preview;
+                     sample.setOnClickListener(v -> preview.performClick());
+                     sample.setFocusable(false); // One remote and accessibility target for both touch areas.
+--- a/launcher/app/src/debug/java/com/gathin/tvhome/MusicDecodeProbeActivity.java
++++ b/launcher/app/src/debug/java/com/gathin/tvhome/MusicDecodeProbeActivity.java
+@@ -26,4 +26,10 @@
+     @Override protected void onCreate(Bundle state) {
+         super.onCreate(state);
++        if (state==null) {
++            MainActivity.tankWalk=true;
++            startActivity(new android.content.Intent(this,MainActivity.class));
++            finish();
++            return;
++        }
+         report = new TextView(this);
+         report.setGravity(Gravity.CENTER);

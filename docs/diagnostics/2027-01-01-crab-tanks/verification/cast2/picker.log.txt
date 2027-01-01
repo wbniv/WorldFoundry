@@ -1,0 +1,15 @@
+01-01 14:39:17.543  3028  3028 I TankWalk: net.biohack.homeboard.debug before saved=clock same=true picker=true attached=false playing=false
+01-01 14:39:24.591  3028  3028 I TankWalk: net.biohack.homeboard.debug browse saved=clock same=true picker=true attached=false playing=false
+01-01 14:39:36.681  3028  3028 I HomeboardScreensaver: screensaver started mode=preview entry=org.worldfoundry.game.crabtanks/org.worldfoundry.screensaver.ChoirDreamService player=app
+01-01 14:39:36.730  3028  3028 I TankWalk: net.biohack.homeboard.debug preview saved=clock same=true picker=true attached=true playing=false
+01-01 14:39:50.277  3028  3028 I TankWalk: net.biohack.homeboard.debug bass saved=clock same=true picker=false attached=true playing=true
+01-01 14:40:01.280  3028  3028 I TankWalk: net.biohack.homeboard.debug paused saved=clock same=true picker=false attached=true playing=false
+01-01 14:40:12.268  3028  3028 I TankWalk: net.biohack.homeboard.debug resumed saved=clock same=true picker=false attached=true playing=true
+01-01 14:40:22.781  3028  3028 I TankWalk: net.biohack.homeboard.debug disconnected saved=clock same=true picker=false attached=false playing=true
+01-01 14:40:22.830  3028  3028 I HomeboardScreensaver: screensaver stopped mode=preview entry=org.worldfoundry.game.crabtanks/org.worldfoundry.screensaver.ChoirDreamService player=app reason=left
+01-01 14:40:33.252  3028  3028 I TankWalk: net.biohack.homeboard.debug return saved=clock same=true picker=true attached=false playing=false
+01-01 14:40:33.333  3028  3028 I HomeboardScreensaver: screensaver started mode=preview entry=org.worldfoundry.game.crabtanks/org.worldfoundry.screensaver.ChoirDreamService player=app
+01-01 14:40:33.356  3028  3028 I TankWalk: net.biohack.homeboard.debug reduced-reconnect saved=clock same=true picker=true attached=true playing=false
+01-01 14:40:50.774  3028  3028 I TankWalk: net.biohack.homeboard.debug reduced saved=clock same=true picker=false attached=true playing=true
+01-01 14:40:50.818  3028  3028 I HomeboardScreensaver: screensaver stopped mode=preview entry=org.worldfoundry.game.crabtanks/org.worldfoundry.screensaver.ChoirDreamService player=app reason=left
+01-01 14:40:57.775  3028  3028 I TankWalk: net.biohack.homeboard.debug after saved=clock same=true picker=true attached=false playing=true

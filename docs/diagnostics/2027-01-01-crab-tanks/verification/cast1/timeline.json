@@ -1,0 +1,72 @@
+{
+  "transitions": [
+    {
+      "seconds_since_start": 0.464,
+      "top_component": "net.biohack.homeboard.debug/com.gathin.tvhome.MainActivity",
+      "target_pid": "10629"
+    },
+    {
+      "seconds_since_start": 16.451,
+      "top_component": "org.worldfoundry.game.crabtanks/org.worldfoundry.screensaver.ChoirActivity",
+      "target_pid": "10629"
+    },
+    {
+      "seconds_since_start": 62.318,
+      "top_component": "net.biohack.homeboard.debug/com.gathin.tvhome.MainActivity",
+      "target_pid": "10629"
+    },
+    {
+      "seconds_since_start": 74.379,
+      "top_component": "org.worldfoundry.game.crabtanks/org.worldfoundry.screensaver.ChoirActivity",
+      "target_pid": "10629"
+    },
+    {
+      "seconds_since_start": 90.492,
+      "top_component": "net.biohack.homeboard.debug/com.gathin.tvhome.MainActivity",
+      "target_pid": "10629"
+    }
+  ],
+  "captures": [
+    {
+      "label": "picker",
+      "seconds_after_first_observation": 11.26,
+      "source": "input-frame-001.png"
+    },
+    {
+      "label": "playing",
+      "seconds_after_first_observation": 23.79,
+      "source": "input-frame-003.png"
+    },
+    {
+      "label": "paused",
+      "seconds_after_first_observation": 37.73,
+      "source": "input-frame-005.png"
+    },
+    {
+      "label": "resumed",
+      "seconds_after_first_observation": 48.77,
+      "source": "input-frame-006.png"
+    },
+    {
+      "label": "disconnected",
+      "seconds_after_first_observation": 59.83,
+      "source": "input-frame-007.png"
+    },
+    {
+      "label": "return",
+      "seconds_after_first_observation": 69.67,
+      "source": "input-frame-008.png"
+    },
+    {
+      "label": "reduced",
+      "seconds_after_first_observation": 87.68,
+      "source": "input-frame-010.png"
+    },
+    {
+      "label": "after",
+      "seconds_after_first_observation": 101.82,
+      "source": "input-frame-011.png"
+    }
+  ],
+  "last_prior_fatal": "01-01 11:23:03.371 14843 14843 E AndroidRuntime: FATAL EXCEPTION: main"
+}

@@ -1,0 +1,15 @@
+01-01 14:34:51.674 10629 10629 I TankWalk: net.biohack.homeboard.debug before saved=org.worldfoundry.game.crabchoir/org.worldfoundry.screensaver.ChoirDreamService same=true picker=true attached=false playing=false
+01-01 14:34:58.725 10629 10629 I TankWalk: net.biohack.homeboard.debug browse saved=org.worldfoundry.game.crabchoir/org.worldfoundry.screensaver.ChoirDreamService same=true picker=true attached=false playing=false
+01-01 14:35:12.307 10629 10629 I HomeboardScreensaver: screensaver started mode=preview entry=org.worldfoundry.game.crabtanks/org.worldfoundry.screensaver.ChoirDreamService player=app
+01-01 14:35:12.358 10629 10629 I TankWalk: net.biohack.homeboard.debug preview saved=org.worldfoundry.game.crabchoir/org.worldfoundry.screensaver.ChoirDreamService same=true picker=true attached=true playing=false
+01-01 14:35:25.933 10629 10629 I TankWalk: net.biohack.homeboard.debug bass saved=org.worldfoundry.game.crabchoir/org.worldfoundry.screensaver.ChoirDreamService same=true picker=false attached=true playing=true
+01-01 14:35:36.928 10629 10629 I TankWalk: net.biohack.homeboard.debug paused saved=org.worldfoundry.game.crabchoir/org.worldfoundry.screensaver.ChoirDreamService same=true picker=false attached=true playing=false
+01-01 14:35:47.939 10629 10629 I TankWalk: net.biohack.homeboard.debug resumed saved=org.worldfoundry.game.crabchoir/org.worldfoundry.screensaver.ChoirDreamService same=true picker=false attached=true playing=true
+01-01 14:35:58.426 10629 10629 I TankWalk: net.biohack.homeboard.debug disconnected saved=org.worldfoundry.game.crabchoir/org.worldfoundry.screensaver.ChoirDreamService same=true picker=false attached=false playing=true
+01-01 14:35:58.469 10629 10629 I HomeboardScreensaver: screensaver stopped mode=preview entry=org.worldfoundry.game.crabtanks/org.worldfoundry.screensaver.ChoirDreamService player=app reason=left
+01-01 14:36:08.900 10629 10629 I TankWalk: net.biohack.homeboard.debug return saved=org.worldfoundry.game.crabchoir/org.worldfoundry.screensaver.ChoirDreamService same=true picker=true attached=false playing=false
+01-01 14:36:08.965 10629 10629 I HomeboardScreensaver: screensaver started mode=preview entry=org.worldfoundry.game.crabtanks/org.worldfoundry.screensaver.ChoirDreamService player=app
+01-01 14:36:09.006 10629 10629 I TankWalk: net.biohack.homeboard.debug reduced-reconnect saved=org.worldfoundry.game.crabchoir/org.worldfoundry.screensaver.ChoirDreamService same=true picker=true attached=true playing=false
+01-01 14:36:26.427 10629 10629 I TankWalk: net.biohack.homeboard.debug reduced saved=org.worldfoundry.game.crabchoir/org.worldfoundry.screensaver.ChoirDreamService same=true picker=false attached=true playing=true
+01-01 14:36:26.465 10629 10629 I HomeboardScreensaver: screensaver stopped mode=preview entry=org.worldfoundry.game.crabtanks/org.worldfoundry.screensaver.ChoirDreamService player=app reason=left
+01-01 14:36:33.394 10629 10629 I TankWalk: net.biohack.homeboard.debug after saved=org.worldfoundry.game.crabchoir/org.worldfoundry.screensaver.ChoirDreamService same=true picker=true attached=false playing=true

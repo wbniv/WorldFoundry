@@ -1,0 +1,72 @@
+{
+  "transitions": [
+    {
+      "seconds_since_start": 0.412,
+      "top_component": "net.biohack.homeboard.debug/com.gathin.tvhome.MainActivity",
+      "target_pid": "3028"
+    },
+    {
+      "seconds_since_start": 18.182,
+      "top_component": "org.worldfoundry.game.crabtanks/org.worldfoundry.screensaver.ChoirActivity",
+      "target_pid": "3028"
+    },
+    {
+      "seconds_since_start": 63.243,
+      "top_component": "net.biohack.homeboard.debug/com.gathin.tvhome.MainActivity",
+      "target_pid": "3028"
+    },
+    {
+      "seconds_since_start": 72.752,
+      "top_component": "org.worldfoundry.game.crabtanks/org.worldfoundry.screensaver.ChoirActivity",
+      "target_pid": "3028"
+    },
+    {
+      "seconds_since_start": 91.22,
+      "top_component": "net.biohack.homeboard.debug/com.gathin.tvhome.MainActivity",
+      "target_pid": "3028"
+    }
+  ],
+  "captures": [
+    {
+      "label": "picker",
+      "seconds_after_first_observation": 9.63,
+      "source": "input-frame-001.png"
+    },
+    {
+      "label": "playing",
+      "seconds_after_first_observation": 22.64,
+      "source": "input-frame-003.png"
+    },
+    {
+      "label": "paused",
+      "seconds_after_first_observation": 36.73,
+      "source": "input-frame-005.png"
+    },
+    {
+      "label": "resumed",
+      "seconds_after_first_observation": 47.93,
+      "source": "input-frame-006.png"
+    },
+    {
+      "label": "disconnected",
+      "seconds_after_first_observation": 58.79,
+      "source": "input-frame-007.png"
+    },
+    {
+      "label": "return",
+      "seconds_after_first_observation": 68.65,
+      "source": "input-frame-008.png"
+    },
+    {
+      "label": "reduced",
+      "seconds_after_first_observation": 86.64,
+      "source": "input-frame-010.png"
+    },
+    {
+      "label": "after",
+      "seconds_after_first_observation": 100.87,
+      "source": "input-frame-011.png"
+    }
+  ],
+  "last_prior_fatal": "12-31 22:51:53.754  1131  1131 E AndroidRuntime: FATAL EXCEPTION: main"
+}

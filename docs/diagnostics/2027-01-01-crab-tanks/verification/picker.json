@@ -1,0 +1,21 @@
+{
+  "workflow": "check",
+  "app": "homeboard-tv",
+  "activity": "com.gathin.tvhome.MusicDecodeProbeActivity",
+  "duration": 110,
+  "foreground": "observe",
+  "panel": "require-hidden",
+  "input_script": [
+    {"at": 7, "capture": "browse"},
+    {"at": 11, "capture": "picker"},
+    {"at": 20, "capture": "playing"},
+    {"at": 25, "capture": "playing-late"},
+    {"at": 34, "capture": "paused"},
+    {"at": 45, "capture": "resumed"},
+    {"at": 56, "capture": "disconnect"},
+    {"at": 66, "capture": "return"},
+    {"at": 78, "capture": "reconnect"},
+    {"at": 84, "capture": "reduced"},
+    {"at": 98, "capture": "after"}
+  ]
+}
