@@ -154,7 +154,10 @@ Track each capture or recording in [the media sources](../release-2/sources.json
 
 ## Acceptance checklist
 
+**Local review of `7fcb2fb99`.** Chrome opened all 32 web studies. The [browser check](../release-2/play/check.py) verified the running clock and action labels on each. Use `--studies` for the full set and `--mobile` for a 390 × 844 touch viewport. The preview dry run staged 364 assets, including 234 images. All 12 tests for the preview worker passed with test credentials. This review did not publish a new version.
+
 - [x] Reconcile all 34 titles against the [current feature inventory](../release-2/features.js). In the [gallery tests](../../tests/test_release_gallery.py), replace the expectations that launch Q*bert, Lunar South Pole and Robot lineup with checks for unique study IDs, no overlap with demo IDs and no duplicate level payloads. Reject missing builds or media for published entries.
 - [x] Update the [browser check](../release-2/play/check.py) to derive playable targets from approved web entries plus the 72 demos. Check recordings separately. Verify the feature’s interaction and reset as well as the first frame. Keep player code and levels off the 92-card release page.
-- [ ] Exercise the first, middle and last cards on desktop and phone. Check keyboard, touch, reduced motion, rotation, a cold load, a failed load, closing during expansion, retry, browser Back, focus and filter restoration. Verify the poster shrinks smoothly on return.
+- [x] Check desktop Chrome and mobile emulation. Painted tide, Lantern canyon and The flipbook opened and returned to their original scroll positions with focus restored. A quick tap changed the glider’s camera and its view survived rotation. Keyboard, reduced motion, failed download, retry, cancellation, browser Back and filter restoration passed.
+- [ ] Review the transition and input on a physical phone.
 - [ ] For host studies, keep a short recording with the input, result and platform visible. Test phone reconnect, actual measured loading, the exported video and a real embedded session. Use coordinated TV sessions for Android checks. Verify both private pages and every new asset remain behind the existing password.

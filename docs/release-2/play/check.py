@@ -189,14 +189,50 @@ def exercise(page, ids):
     print('PASS Back, retry, cancellation and filter restoration')
 
 
+def mobile_studies(browser):
+    """Exercise the animated handoff and real touch events at both ends and mid-grid."""
+    tab = browser.new_page(viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True)
+    tab.set_default_timeout(45000)
+    tab.goto('http://127.0.0.1:17828/v2/play/#features')
+    cards = tab.locator('#features article.playable')
+    cards.first.wait_for()
+    size = cards.count()
+    for index in [0, size // 2, size-1]:
+        card = cards.nth(index)
+        name = card.get_attribute('data-level')
+        button = card.locator('.photo')
+        button.evaluate('el=>el.scrollIntoView({block:"center",behavior:"instant"})')
+        y = tab.evaluate('scrollY')
+        button.tap()
+        tab.wait_for_selector('#level-view.live')
+        game = tab.locator('iframe').element_handle().content_frame()
+        assert game.evaluate('document.querySelector("#touch").scrollWidth<=innerWidth')
+        if name == 'study_flipbook':
+            game.get_by_text('Watch desktop capture').tap()
+            game.wait_for_function('document.querySelector("video").currentTime>0')
+        elif game.locator('.actions [data-code=Space]').count():
+            game.locator('.actions [data-code=Space]').tap()
+            game.wait_for_function('Module._wf_read_mailbox(712)===1 && Module._wf_read_mailbox(716)===0')
+        tab.locator('.return').tap()
+        tab.wait_for_selector('#level-view', state='detached')
+        assert abs(y-tab.evaluate('scrollY')) < 2 and button.evaluate('el=>el===document.activeElement')
+        print('PASS mobile', index+1, name, flush=True)
+    tab.close()
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument('--all', action='store_true', help='Check every distinct launch target')
     modes.add_argument('--studies', action='store_true', help='Check every enabled study')
+    modes.add_argument('--mobile', action='store_true', help='Check touch input and return at three grid positions')
     args = parser.parse_args()
     with sync_playwright() as api:
         browser = api.chromium.launch(channel='chrome', args=['--enable-unsafe-swiftshader'])
+        if args.mobile:
+            mobile_studies(browser)
+            browser.close()
+            raise SystemExit(0)
         tab = browser.new_page(viewport={'width': 940, 'height': 620}, has_touch=True)
         exercise(tab, [] if args.all else 'studies' if args.studies else [
             'study_impact', 'study_depth', 'study_circus', 'study_flipbook', 'study_cabinet',

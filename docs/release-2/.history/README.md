@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/7fcb2fb99) | Add ten host studies, wire live player controls and gate the two Android sessions |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/cb9cd538c) | Replace shared demo launches with a dedicated study catalog and five interactive levels |
 | [2027-01-01](https://github.com/wbniv/WorldFoundry/commit/f337d2771) | Move the entire Demos catalog off the release page and link to the separate gallery |
 | [2027-01-01](https://github.com/wbniv/WorldFoundry/commit/1d55c01fb) | Give playable demos and feature examples a dedicated page in the private preview |
@@ -12,6 +13,10 @@
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/5d964ecc1) | Give each scripting language a release card and track artwork by source |
 
 <!--history-meta v1
+7fcb2fb99	author	Will Norris
+7fcb2fb99	added	4
+7fcb2fb99	deleted	2
+7fcb2fb99	files	1
 cb9cd538c	author	Will Norris
 cb9cd538c	added	15
 cb9cd538c	deleted	2

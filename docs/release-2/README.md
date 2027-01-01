@@ -75,4 +75,4 @@ node docs/release-2/play/stage.mjs "$out/v2"
 python3 -m http.server 17828 --bind 127.0.0.1 --directory "$out"
 ```
 
-Open [the local gallery](http://localhost:17828/v2/). Run `python3 docs/release-2/play/check.py` with Playwright and Chrome installed for a browser check. Add `--studies` to exercise every enabled study or `--all` for every route. The checks also cover the video file, touch input, loading measurements, pause and step controls, the depth gauge and the About sheet.
+Open [the local gallery](http://localhost:17828/v2/). Run `python3 docs/release-2/play/check.py` with Playwright and Chrome installed for a browser check. Add `--studies` to exercise every enabled study, `--mobile` for three touch launches in phone emulation, or `--all` for every route. The checks also cover the video file, touch input, loading measurements, pause and step controls, the depth gauge and the About sheet.
