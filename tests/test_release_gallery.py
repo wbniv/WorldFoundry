@@ -101,6 +101,8 @@ def test_gallery_art_and_languages():
     assert languages == set(data['examples']) == {
         'Lua 5.4', 'Forth', 'Fennel', 'JavaScript', 'Wren', 'PILOT', 'WebAssembly'}
     assert {'neural-forth', 'Skeletal rigging', 'Audio-reactive screensavers'} <= titles
+    assert {'Phone controller', 'Blender scenes on demand'} <= titles
+    assert data['diagrams']['phone-controller.webp'][0] == 'phone-choices.webp'
     assert {'Particle effects', 'Per-object settings', 'Scene debugging'} <= titles
     assert titles.isdisjoint({'Property catalog', 'Mailbox writes'})
     assert {'Frame rate', '4K support', 'Incremental builds', 'Level picker', 'Runtime object picker'} <= titles

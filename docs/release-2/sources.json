@@ -173,6 +173,11 @@
     "source": "docs/diagnostics/baseline/default/spawn.png",
     "width": 860
   },
+  "blend-on-demand": {
+    "quality": 92,
+    "source": "docs/plans/2027-01-01-blend-on-demand/hour-tree-in-blender.png",
+    "width": 1280
+  },
   "blender-add-ons": {
     "inputs": [
       "docs/plans/2026-12-31-world-foundry-2-card-artwork/draw.mjs",
@@ -805,6 +810,20 @@
     "quality": 90,
     "source": "docs/release-2/captures/pilot_demo.png",
     "width": 860
+  },
+  "phone-choices": {
+    "inputs": [
+      "docs/plans/2026-11-01-field-presentations/build_mockups.py"
+    ],
+    "quality": 92,
+    "source": "docs/plans/2026-11-01-field-presentations/phone-choices.png",
+    "width": 1280,
+    "crop": "1440x853+0+0"
+  },
+  "phone-controller": {
+    "quality": 92,
+    "source": "docs/release-2/captures/phone-controller.png",
+    "width": 1280
   },
   "property-catalog": {
     "inputs": [

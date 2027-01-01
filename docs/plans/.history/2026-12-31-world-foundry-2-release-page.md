@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2027-01-01](https://github.com/wbniv/WorldFoundry/commit/02c0c4b6c) | Refresh the 2.0 inventory with skeletal rigging and audio-reactive screensavers |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/a5dc48b94) | Document verified per-object settings and group mailbox writes with scene debugging |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/8ac301d82) | Show Virtual gamepad first on the Touch controls card |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/0f405312e) | Use texture option 17 and resource lifetime option 22 on the release page |
@@ -21,6 +22,10 @@
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/95d80db8c) | Plan the World Foundry 2.0 feature page and release review |
 
 <!--history-meta v1
+02c0c4b6c	author	Will Norris
+02c0c4b6c	added	7
+02c0c4b6c	deleted	0
+02c0c4b6c	files	1
 a5dc48b94	author	Will Norris
 a5dc48b94	added	13
 a5dc48b94	deleted	1

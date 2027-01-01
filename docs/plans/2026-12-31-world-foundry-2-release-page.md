@@ -32,6 +32,12 @@ The [export test](../../tests/test_editable_objects_export.py#L148) compiled thr
 
 ## Inventory review
 
+**1 January 2027 · 92 visible features and 72 visible demos.** Reviewed changes from `467a18309` through `aba0e0759`. All five menus and the build registry are unchanged.
+
+* **Blender scenes on demand** shows [Hour Tree in Blender](2027-01-01-blend-on-demand.md). The new command generates the working scene from a level script. The round trip card covers importing an exported level.
+* **Phone controller** covers [local browser controls](../../wfsource/source/hal/phonepad/phonepad.h) missing from the earlier inventory. Pair the [field choices diagram](2026-11-01-field-presentations.md) with the cast1 connected screen from [the Home and resume tests](2027-01-01-phone-resume.md), job J‑d8d052b058e4. Port reuse improves reconnect reliability without guaranteeing that a previous session survives Home.
+* The Crab Tanks tablet and phone benchmarks and loading indicator checks exercise existing cards. Keep them out of the feature count.
+
 **1 January 2027 · 90 visible features and 72 visible demos.** Reviewed changes from the December 31 settings audit (`a5dc48b94`) through `467a18309`. The review also caught two capabilities implemented before the audit.
 
 * **Skeletal rigging** arrived on December 21 in `ec7ce6d44`. [POSE](2026-12-21-unified-animation.md) combines Blender shape keys, weighted joints and procedural displacement on the CPU. [Earlier deformers](../investigations/2026-10-16-mesh-deformers-vs-joint-rigs.md) handled specialized motion. The card shows the desktop ray fixture. [Walden Ducks](../../wflevels/walden_ducks/README.md) and [Crabs](../../wflevels/crabs/) show rigs in playable scenes. Deformed surfaces still covers the distinct lighting update.

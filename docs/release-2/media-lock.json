@@ -263,6 +263,13 @@
     "source_hash": "8ad7a71ba2dae441bec2185b89ebcb050232e350e6b7ba21970433bcdde17b91",
     "width": 860
   },
+  "blend-on-demand": {
+    "output_hash": "8198b7438be50f30db6dcbe96f956b123ead44f1eda309ae6594aa7f635f27e4",
+    "quality": 92,
+    "source": "docs/plans/2027-01-01-blend-on-demand/hour-tree-in-blender.png",
+    "source_hash": "8fde17b5d1c3cefe267ee76d8282b739d2351815d16c7549024f451e95ff79b9",
+    "width": 1280
+  },
   "blender-add-ons": {
     "input_hashes": {
       "docs/plans/2026-12-31-world-foundry-2-card-artwork/blender.svg": "3d2c63ab279380802b1258f54908ebc565f3609a41abd4ec9198e5c20dc526d2",
@@ -1212,6 +1219,27 @@
     "output_hash": "a6eb96d22abdff15b9c83adf0e78b9dcb48198d261cb3d29f82a94fc735fec8e",
     "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/per-script-language.svg",
     "source_hash": "a6eb96d22abdff15b9c83adf0e78b9dcb48198d261cb3d29f82a94fc735fec8e"
+  },
+  "phone-choices": {
+    "crop": "1440x853+0+0",
+    "input_hashes": {
+      "docs/plans/2026-11-01-field-presentations/build_mockups.py": "7685359a958e8bb316a1629a9d057546cd750497820a0133e6c1791b30d27637"
+    },
+    "inputs": [
+      "docs/plans/2026-11-01-field-presentations/build_mockups.py"
+    ],
+    "output_hash": "32f8aab7a6cab2e5f5bd138c8921e953a3a2222a4af28030401f61cbf9933dad",
+    "quality": 92,
+    "source": "docs/plans/2026-11-01-field-presentations/phone-choices.png",
+    "source_hash": "bc38ebf4ab9e507bec1f83d8ec8f55c92ce36a90b98c3ede6873ac5880193477",
+    "width": 1280
+  },
+  "phone-controller": {
+    "output_hash": "d7b7b42e81d0600a564bdf9e5eff86c7e5258084d2df1fdda6b88d4ca0149b87",
+    "quality": 92,
+    "source": "docs/release-2/captures/phone-controller.png",
+    "source_hash": "69efb59434d077c5292ed414c868c9c1b9b726e1d30f4481535b6c26be13cd96",
+    "width": 1280
   },
   "phong-highlights": {
     "crop": "640x210+480+138",
