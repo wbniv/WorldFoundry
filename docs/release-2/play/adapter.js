@@ -1,9 +1,10 @@
 // Preview adapter for the shared player. Keep the engine and its preload files intact.
 import {studies} from './studies.js';
 import {drawMeter} from './meter.js';
+import {bindActions,studyControls} from './study-controls.js';
 const query = new URLSearchParams(location.search);
 const id = query.get('level');
-const send = event => parent.postMessage({type:'wf-gallery', event, instance:query.get('instance')},location.origin);
+const send = (event, message) => parent.postMessage({type:'wf-gallery', event, message, instance:query.get('instance')},location.origin);
 window.addEventListener('keydown', e=>{
   if(e.key==='Escape' && !document.fullscreenElement && !document.webkitFullscreenElement &&
      document.querySelector('#menu').hidden){
@@ -13,19 +14,38 @@ window.addEventListener('keydown', e=>{
   }
 },true);
 
-async function fetchLevel(path){
+async function fetchLevel(path,load){
   const response = await fetch(path);
   if(!response.ok) throw Error('Level download failed');
-  const data = response.body.pipeThrough(new DecompressionStream('gzip'));
+  let body = response.body;
+  if (id==='study_circus') {
+    const total = Number(response.headers.get('Content-Length'));
+    body = body.pipeThrough(new TransformStream({
+      transform(chunk,controller) {
+        load.bytes += chunk.byteLength;
+        send('progress','Carousel · '+load.bytes.toLocaleString()+
+          (total ? ' / '+total.toLocaleString() : '')+' bytes');
+        controller.enqueue(chunk);
+      },
+      flush() {
+        load.download = performance.now()-load.start;
+        send('progress','Carousel · Preparing first frame…');
+      }
+    }));
+  }
+  const data = body.pipeThrough(new DecompressionStream('gzip'));
   return new Uint8Array(await new Response(data).arrayBuffer());
 }
 
 export function createAdapter(){
+  let controls, actions;
   return {
     async start({canvas,config,ready,error,progress}){
       if(!Object.hasOwn(config.levels,id)) throw Error('Unlisted level');
+      if (studies[id]) actions=bindActions(studies[id]);
       const file = config.files[id];
-      const bytes = file ? fetchLevel(file).catch(e=>{
+      const load = {bytes:0,start:performance.now()};
+      const bytes = file ? fetchLevel(file,load).catch(e=>{
         error('Could not download the level.',e);
         return null;
       }) : null;
@@ -45,6 +65,8 @@ export function createAdapter(){
         // RunLevelWeb loads the level before registering WebTick. Its first
         // postMainLoop follows StepFrame(true), before browser composition.
         postMainLoop(){
+          actions?.tick();
+          controls?.tick();
           if (measure) {
             const {calls,triangles,assignments} = measure();
             const label = studies[id].meter === 'lights' ? assignments+' lamp assignments · '+calls+' draws' : calls+' draws · '+triangles+' triangles';
@@ -59,6 +81,7 @@ export function createAdapter(){
             if(bytes){
               const data=await bytes;
               if(!data) return;
+              controls=studyControls(id,data,load);
               window.Module.FS_createDataFile('/'+id+'-standalone.iff',null,data,true,true,true);
             }
             window.Module.callMain(config.arguments);
@@ -71,9 +94,9 @@ export function createAdapter(){
       script.onerror=()=>error('Could not download the engine.');
       document.body.append(script);
     },
-    pause(){window.Module?.pauseMainLoop?.()},
-    resume(){window.Module?.resumeMainLoop?.()},
-    release(){},
+    pause(){if (controls?.pause) controls.pause(true); else window.Module?.pauseMainLoop?.()},
+    resume(){if (controls?.pause) controls.pause(false); else window.Module?.resumeMainLoop?.()},
+    release(){actions?.clear()},
     capabilities:{webgl2:true,fidelity:false}
   };
 }

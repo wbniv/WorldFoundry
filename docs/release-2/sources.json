@@ -1434,5 +1434,121 @@
       "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt",
       "wflevels/feature_studies/capture.py"
     ]
+  },
+  "study_courier": {
+    "source": "docs/release-2/captures/studies/study_courier.webp",
+    "inputs": [
+      "wflevels/feature_studies/scene.py",
+      "wflevels/feature_studies/generate.py",
+      "wflevels/feature_studies/study_courier.py",
+      "wflevels/build-study.py",
+      "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt",
+      "wflevels/feature_studies/capture.py"
+    ]
+  },
+  "study_tug": {
+    "source": "docs/release-2/captures/studies/study_tug.webp",
+    "inputs": [
+      "wflevels/feature_studies/scene.py",
+      "wflevels/feature_studies/generate.py",
+      "wflevels/feature_studies/study_tug.py",
+      "wflevels/build-study.py",
+      "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt",
+      "wflevels/feature_studies/capture.py"
+    ]
+  },
+  "study_beacon": {
+    "source": "docs/release-2/captures/studies/study_beacon.webp",
+    "inputs": [
+      "wflevels/feature_studies/scene.py",
+      "wflevels/feature_studies/generate.py",
+      "wflevels/feature_studies/study_beacon.py",
+      "wflevels/build-study.py",
+      "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt",
+      "wflevels/feature_studies/capture.py"
+    ]
+  },
+  "study_reeds": {
+    "source": "docs/release-2/captures/studies/study_reeds.webp",
+    "inputs": [
+      "wflevels/feature_studies/scene.py",
+      "wflevels/feature_studies/generate.py",
+      "wflevels/feature_studies/study_reeds.py",
+      "wflevels/build-study.py",
+      "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt",
+      "wflevels/feature_studies/capture.py"
+    ]
+  },
+  "study_impact": {
+    "source": "docs/release-2/captures/studies/study_impact.webp",
+    "inputs": [
+      "wflevels/feature_studies/scene.py",
+      "wflevels/feature_studies/generate.py",
+      "wflevels/feature_studies/study_impact.py",
+      "wflevels/build-study.py",
+      "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt",
+      "wflevels/feature_studies/capture.py"
+    ]
+  },
+  "study_depth": {
+    "source": "docs/release-2/captures/studies/study_depth.webp",
+    "inputs": [
+      "wflevels/feature_studies/scene.py",
+      "wflevels/feature_studies/generate.py",
+      "wflevels/feature_studies/study_depth.py",
+      "wflevels/build-study.py",
+      "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt",
+      "wflevels/feature_studies/capture.py"
+    ]
+  },
+  "study_cabinet": {
+    "source": "docs/release-2/captures/studies/study_cabinet.webp",
+    "inputs": [
+      "wflevels/feature_studies/scene.py",
+      "wflevels/feature_studies/generate.py",
+      "wflevels/feature_studies/study_cabinet.py",
+      "wflevels/build-study.py",
+      "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt",
+      "wflevels/feature_studies/ammonite.webp",
+      "scripts/about_art.py",
+      "wflevels/feature_studies/capture.py"
+    ]
+  },
+  "study_circus": {
+    "source": "docs/release-2/captures/studies/study_circus.webp",
+    "inputs": [
+      "wflevels/feature_studies/scene.py",
+      "wflevels/feature_studies/generate.py",
+      "wflevels/feature_studies/study_circus.py",
+      "wflevels/build-study.py",
+      "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt",
+      "wflevels/feature_studies/capture.py"
+    ]
+  },
+  "study_footprint": {
+    "source": "docs/release-2/captures/studies/study_footprint.webp",
+    "inputs": [
+      "wflevels/feature_studies/scene.py",
+      "wflevels/feature_studies/generate.py",
+      "wflevels/feature_studies/study_footprint.py",
+      "wflevels/build-study.py",
+      "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt",
+      "wflevels/baseline/generate.py",
+      "wflevels/baseline/prepare_assets.py",
+      "wflevels/baseline/baseline.json",
+      "wflevels/feature_studies/capture.py"
+    ]
+  },
+  "study_flipbook": {
+    "source": "docs/release-2/captures/studies/study_flipbook.webp",
+    "inputs": [
+      "wflevels/feature_studies/scene.py",
+      "wflevels/feature_studies/generate.py",
+      "wflevels/feature_studies/study_flipbook.py",
+      "wflevels/build-study.py",
+      "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt",
+      "wflevels/feature_studies/capture.py",
+      "docs/release-2/play/study_flipbook.mp4"
+    ]
   }
 }

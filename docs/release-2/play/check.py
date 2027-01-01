@@ -3,9 +3,70 @@ import argparse
 from playwright.sync_api import sync_playwright
 
 
+def host_controls(page, frame, level):
+    engine = page.locator('iframe').element_handle().content_frame()
+    bar = frame.locator('.study-controls')
+    if page.evaluate('id=>Object.hasOwn(featureStudies,id)', level):
+        start = engine.evaluate('Module._wf_read_mailbox(710)')
+        engine.wait_for_function('t=>Module._wf_read_mailbox(710)>t', arg=start, timeout=15000)
+        expected = page.evaluate('id=>featureStudies[id].buttons', level)
+        buttons = frame.locator('.actions [data-code]')
+        assert buttons.evaluate_all('''items=>Object.fromEntries(
+            items.map(b=>[b.dataset.code,b.getAttribute('aria-label')]))''') == expected
+    if level == 'study_impact':
+        bar.get_by_text('Pause').click()
+        before = int(bar.locator('span').inner_text().split()[1])
+        for increment in (1, 2):
+            bar.get_by_text('Step +1').click()
+            bar.get_by_text(f'Frame {before+increment}', exact=True).wait_for()
+            page.wait_for_timeout(250)
+            assert int(bar.locator('span').inner_text().split()[1]) == before+increment
+        bar.get_by_text('Resume').click()
+        bar.get_by_text(f'Frame {before+2}', exact=True).wait_for(state='hidden')
+    if level == 'study_cabinet':
+        bar.get_by_text('About').click()
+        assert bar.locator('strong').inner_text() == 'Cabinet of wonders · v2.0'
+        assert bar.locator('canvas').evaluate('el=>el.width===256 && el.height===144')
+        bar.get_by_text('Close').click()
+    if level == 'study_circus':
+        expected = engine.evaluate("performance.getEntriesByType('resource').find(e=>e.name.endsWith('.bin')).decodedBodySize.toLocaleString()")
+        assert expected != '0' and bar.inner_text().startswith(expected+' bytes')
+    if level == 'study_flipbook':
+        bar.get_by_text('Watch desktop capture').click()
+        engine.wait_for_function("document.querySelector('video').currentTime>0")
+        assert bar.locator('video').evaluate('el=>el.videoWidth===960 && el.videoHeight===540')
+        bar.get_by_text('Close capture').click()
+        assert bar.locator('video').evaluate('el=>el.paused && el.hidden')
+    if level == 'study_depth':
+        bar.locator('input').evaluate("""el=>{
+            el.value = 5;
+            el.dispatchEvent(new Event('input'));
+        }""")
+        bar.get_by_text('Depth 5.0 m').wait_for()
+        page.keyboard.down('ArrowLeft')
+        engine.wait_for_function('Module._wf_read_mailbox(730)<4.9')
+        page.keyboard.up('ArrowLeft')
+        assert float(bar.locator('input').input_value()) < 5
+    if level in ('study_courier', 'study_tug', 'study_footprint'):
+        pad = frame.locator('#joystick').bounding_box()
+        page.mouse.move(pad['x']+.83*pad['width'], pad['y']+.5*pad['height'])
+        page.mouse.down()
+        engine.wait_for_function('Module._wf_read_mailbox(730)>0.05')
+        page.mouse.up()
+        engine.wait_for_function('Module._wf_read_mailbox(716)===0')
+        x = engine.evaluate('Module._wf_read_mailbox(730)')
+        page.wait_for_timeout(300)
+        assert engine.evaluate('Module._wf_read_mailbox(730)') == x
+        page.keyboard.down('ArrowDown' if level == 'study_footprint' else 'Space')
+        engine.wait_for_function('Module._wf_read_mailbox(730)===0')
+        page.keyboard.up('ArrowDown' if level == 'study_footprint' else 'Space')
+
+
 def exercise(page, ids):
     errors = []
     page.on('pageerror', lambda e: errors.append(str(e)))
+    page.on('console', lambda m: errors.append(m.text[:160]) if
+            m.text.lower().startswith(('zforth error', 'zforth compile error')) else None)
     page.set_default_timeout(45000)
     page.goto('http://127.0.0.1:17828/v2/')
     assert page.locator('#features article').count() == 92
@@ -25,6 +86,8 @@ def exercise(page, ids):
     assert page.locator('#demos article').count() == 72
     assert page.locator('#features article:not(.playable)').count() == 0
     studies = page.evaluate('Object.keys(featureStudies)')
+    if ids == 'studies':
+        ids = studies
     assert set(page.locator('#features article').evaluate_all('cards=>cards.map(c=>c.dataset.level)')) == set(studies)
     assert not page.locator('iframe').count()
     routes = page.evaluate('Object.keys(launchTitles)')
@@ -57,6 +120,7 @@ def exercise(page, ids):
         y = click(page.locator(f'article[data-level="{level}"] .photo').last)
         frame = running()
         assert frame.locator('#game-title').text_content() == page.locator('#level-name').text_content()
+        host_controls(page, frame, level)
         if level == 'study_scales':
             counts = frame.locator('.draw-meter')
             before = counts.inner_text()
@@ -78,6 +142,28 @@ def exercise(page, ids):
         print('PASS', level, flush=True)
 
     page.set_viewport_size({'width': 390, 'height': 844})
+    page.emulate_media(reduced_motion='reduce')
+    search = page.locator('#features input')
+    search.fill('sky courier')
+    target = page.locator('article[data-level=study_courier] .photo')
+    y = click(target)
+    frame = running()
+    engine = page.locator('iframe').element_handle().content_frame()
+    assert engine.evaluate("document.querySelector('#touch').scrollWidth<=innerWidth")
+    view = frame.get_by_role('button', name='View', exact=True)
+    view.tap()
+    engine.wait_for_function('Module._wf_read_mailbox(713)===1')
+    page.set_viewport_size({'width': 844, 'height': 390})
+    frame.locator('#menu-toggle').tap()
+    frame.locator('#focus').tap()
+    assert engine.evaluate('Module._wf_read_mailbox(713)') == 1
+    page.set_viewport_size({'width': 390, 'height': 844})
+    page.locator('.return').tap()
+    closed(y)
+    assert target.evaluate('el=>el===document.activeElement')
+    search.fill('')
+    page.emulate_media(reduced_motion='no-preference')
+    print('PASS touch, reduced motion, rotation, focus and study search', flush=True)
     page.locator('#demos input').fill('crab tanks')
     tank = page.locator('#demos article[data-level=crab_tanks]')
     y = click(tank.locator('h3'))
@@ -105,10 +191,15 @@ def exercise(page, ids):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--all', action='store_true', help='Check every distinct launch target')
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument('--all', action='store_true', help='Check every distinct launch target')
+    modes.add_argument('--studies', action='store_true', help='Check every enabled study')
     args = parser.parse_args()
     with sync_playwright() as api:
         browser = api.chromium.launch(channel='chrome', args=['--enable-unsafe-swiftshader'])
-        tab = browser.new_page(viewport={'width': 940, 'height': 620})
-        exercise(tab, [] if args.all else ['snowgoons', 'moon_site01', 'pose_ray', 'crab_tanks', 'study_scales', 'study_fan', 'study_saturn', 'scalecard'])
+        tab = browser.new_page(viewport={'width': 940, 'height': 620}, has_touch=True)
+        exercise(tab, [] if args.all else 'studies' if args.studies else [
+            'study_impact', 'study_depth', 'study_circus', 'study_flipbook', 'study_cabinet',
+            'study_footprint', 'study_tug', 'study_courier', 'snowgoons', 'moon_site01',
+            'pose_ray', 'crab_tanks', 'study_scales', 'study_fan', 'study_saturn', 'scalecard'])
         browser.close()

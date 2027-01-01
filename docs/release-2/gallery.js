@@ -94,7 +94,7 @@ function gallery(section, entries, noun) {
       const id = noun === 'demo' ? image.split('.')[0] : studyId;
       enableLevel({card, id, image, img, button});
     }
-    return {card, category, keywords: [category, title, copy].join(' ').toLowerCase()};
+    return {card, category, keywords: [category, title, study ? study.title : '', copy].join(' ').toLowerCase()};
   });
 
   const search = find('input');

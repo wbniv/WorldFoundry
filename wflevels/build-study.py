@@ -41,11 +41,27 @@ def build(name):
         check=True,
         env=dict(os.environ, WF_LEVEL_DIR=str(directory), WF_LEVEL_OUT_DIR=str(OUT)),
     )
+    if name == "study_cabinet":
+        level = OUT / (name + "-standalone.iff")
+        subprocess.run(
+            [
+                sys.executable,
+                ROOT / "scripts/about_art.py",
+                level,
+                HERE / "ammonite.webp",
+                level,
+                "--name",
+                "Cabinet of wonders",
+                "--version",
+                "2.0",
+            ],
+            check=True,
+        )
 
 
 if __name__ == "__main__":
     catalog = json.loads((ROOT / "docs/release-2/play/studies.json").read_text())
-    names = sys.argv[1:] or [key for key, study in catalog.items() if study["enabled"]]
+    names = sys.argv[1:] or list(catalog)
     for name in names:
         if name not in catalog or not (HERE / (name + ".py")).is_file():
             raise SystemExit(f"Unknown study {name}")

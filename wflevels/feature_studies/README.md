@@ -30,6 +30,37 @@ python3 wflevels/feature_studies/capture.py study_canyon study_scales study_aven
 
 The camera starts at rest in these three levels. Press Space to compare first, then use left and right to explore. The [WebGL meter](../../docs/release-2/play/meter.js) counts calls and triangles on the level’s own context. For the avenue, it adds the current scene shader’s point-light count for each draw, including draws that reuse an earlier uniform upload. Each total describes one frame. The capture check compares the pixels from the two states and requires the relevant count to fall. These are workload measurements. A frame rate comparison would require replaying the full motion on the same device.
 
+## Browser and desktop
+
+Keep each director’s zForth definitions at the start of the script. The engine compiles through the last definition once and calls the remaining body every frame. The generator inserts the shared clock and view selection at that boundary. The capture tool checks for script errors and verifies that the clock advances before saving.
+
+- **The instant of impact** uses the WebAssembly main loop. After Pause, Step resumes until the next completed frame. The player can still suspend the level when it loses focus.
+- **Bathysphere** connects a depth slider to mailbox 730 in both directions. The level moves the wreck relative to the sub. **Unpacking the circus** counts bytes from the real compressed response and measures elapsed time from the request to the first engine frame. It keeps those figures visible even on a warm load.
+- **Cabinet of wonders** carries its own versioned artwork from [the specimen capture](ammonite.webp). The build adds it with [about_art.py](../../scripts/about_art.py). The browser reads the label and thumbnail from the downloaded IFF. To update the art, review the cabinet’s new engine poster, copy it over the specimen capture, rebuild and verify the sheet.
+- **First footprint** shares the [baseline generator](../baseline/generate.py) and its grid spacing. [The one-unit plinth](study_footprint.py) gives the little walker a jump target. The study keeps its own character and director.
+- **The flipbook** plays a [desktop recording](../../docs/release-2/play/study_flipbook.mp4) beside the live wheel on request. The video uses a separate timeline so the visitor can pause or scrub it. Record into a fresh directory to keep other recordings intact.
+
+```sh
+root=$PWD
+take=$(mktemp -d)
+(cd "$take" && WF_REST_PORT=0 "$root/engine/wf_game" \
+  -L"$root/build/feature-studies/study_flipbook-standalone.iff" \
+  -width=960 -height=540 -rate30 --no-fps -record_video --frame-step-smoke=150)
+ffprobe -v error -count_frames -show_entries stream=codec_name,width,height,duration,nb_read_frames "$take/output.mp4"
+```
+
+Wait for the encoder to finish before inspecting the file. Check the index at several points, then replace the reviewed clip and refresh the media inventory.
+
+## Android TV
+
+Build `study_beacon` and `study_reeds`, then run `python3 wflevels/feature_studies/check_signals.py`. It compares three WebGL renders with different Turn and Spread values and writes them to `build/feature-studies/lamp-*.webp`. It also pulses each Homeboard input from 600 through 607 separately and checks the corresponding envelope from 730 through 737. This local check covers the scene side of both interfaces.
+
+Run `bash wflevels/feature_studies/pack-tv.sh` with the [Impasto game](../impasto_study/README.md) and [Crab Tanks companion](../crab_tanks/README.md) release APKs built. It creates signed test copies under `build/feature-studies/<id>-tv/probe.apk`, verifies the bundles and leaves the source APKs in place. **The probes retain their hosts’ application IDs. Installing them replaces the host apps.** Keep the originals for restoration. Use the [device coordinator](../../docs/device-coordinator.md) for the entire TV session.
+
+1. **Remote lighthouse** needs an owned phone-controller session that can edit the Tourbillon **Lighting** sheet. Set Turn from 40 to 0 and back, then widen Spread from 48 to 100. Apply, return from Home and verify the values on reconnect. Keep the session address, PIN and QR code out of published footage.
+2. **Spectrum garden** needs the [Homeboard Preview session](../../docs/howto/audio-reactive-screensavers.md) in the companion. Check band isolation, pause, resume, reduced motion and disconnect. The reeds stay at rest when a direct launch has no sender.
+3. Record the input and visible result on Android and review the footage before enabling a labeled recording on the gallery. Leave the ordinary release cards visible throughout.
+
 ## Add a study
 
 1. Choose a unique ID in [studies.json](../../docs/release-2/play/studies.json) and put that ID in the seventh field of its [feature row](../../docs/release-2/features.js). Keep it disabled during development.

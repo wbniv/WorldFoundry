@@ -46,6 +46,8 @@ for (const [,title,,image,,,id] of features) {
   studies[id] = row;
 }
 if (assigned.size !== Object.keys(catalog).length) throw Error('Unassigned study');
+if (studies.study_depth && (!loader.includes('_wf_read_mailbox') || !loader.includes('_wf_write_mailbox')))
+  throw Error('Rebuild the web player with the level mailbox API for Bathysphere');
 const payloads = new Set();
 const examples = Object.entries(studies).map(([id,row])=>[id,row.title]);
 const names = Object.entries(demos).filter(([id])=>!disabledCards.has(id)).map(([id,row])=>[id,row[1]]);
@@ -86,6 +88,8 @@ for(const f of ['player.css','player.js','adapters/snes.js','adapters/snes-loade
 for(const f of ['LICENSE','NOTICE']) copyFileSync(join(player,f),join(dir,f));
 copyFileSync(join(player,'src/embed.mjs'),join(dir,'embed.js'));
 copyFileSync(join(here,'meter.js'),join(dir,'adapters/meter.js'));
+copyFileSync(join(here,'study-controls.js'),join(dir,'adapters/study-controls.js'));
+if (studies.study_flipbook) copyFileSync(join(here,'study_flipbook.mp4'),join(dir,'study_flipbook.mp4'));
 writeFileSync(join(dir,'adapters/studies.js'),'export const studies = '+JSON.stringify(studies)+';\n');
 copyFileSync(join(here,'adapter.js'),join(dir,'adapters/worldfoundry.js'));
 copyFileSync(join(here,'frame.css'),join(dir,'frame.css'));

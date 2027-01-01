@@ -50,7 +50,9 @@ Visible demo IDs select their own standalone IFFs. Each interactive feature has 
 
 ### Build the studies
 
-Build the [dedicated levels](../../wflevels/feature_studies/) before staging. Run `python3 wflevels/build-study.py` with the host Blender and level tools installed to build all enabled studies. Pass one or more study IDs to build just those. For an incremental build with the project toolchain use `task levels-build -- --only study_saturn,study_fan`. Each optional producer writes its standalone IFF to `build/feature-studies/`.
+Build the [dedicated levels](../../wflevels/feature_studies/) before staging. Run `python3 wflevels/build-study.py` with Blender and the level tools installed to build all 34 studies, including the two Android studies. Pass one or more IDs to build just those. For an incremental build use `task levels-build -- --only study_saturn,study_fan`. Each optional producer writes its standalone IFF to `build/feature-studies/`.
+
+The local gallery has 72 demos and 32 browser studies. The catalog's `buttons` entries bind the shared player's on-screen controls to each study's actual inputs. **Remote lighthouse** and **Spectrum garden** need paired Android sessions. Their levels and covers are available for testing. Leave their web entries disabled until the [TV checks](../../wflevels/feature_studies/README.md#android-tv) are complete.
 
 After changing a study, recapture it from the web runtime and check the opening composition and controls. For example, run the following from the repository root.
 
@@ -73,4 +75,4 @@ node docs/release-2/play/stage.mjs "$out/v2"
 python3 -m http.server 17828 --bind 127.0.0.1 --directory "$out"
 ```
 
-Open [the local gallery](http://localhost:17828/v2/). Run `python3 docs/release-2/play/check.py` with Playwright and Chrome installed for a browser check. Add `--all` to open every route.
+Open [the local gallery](http://localhost:17828/v2/). Run `python3 docs/release-2/play/check.py` with Playwright and Chrome installed for a browser check. Add `--studies` to exercise every enabled study or `--all` for every route. The checks also cover the video file, touch input, loading measurements, pause and step controls, the depth gauge and the About sheet.

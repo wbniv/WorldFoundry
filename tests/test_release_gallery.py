@@ -84,7 +84,8 @@ def test_gallery_art_and_languages():
     artwork = set()
     studies = json.loads((SITE / 'play/studies.json').read_text())
     for category, title, _, filename, kind, description, *study in data['features']:
-        if study and studies[study[0]]['enabled']:
+        if study:
+            assert study[0] in studies
             images.add(study[0])
         assert title not in titles
         titles.add(title)
@@ -162,7 +163,6 @@ def test_playable_cards():
             assert(!Object.hasOwn(demos,id),title);
             assert(!assigned.has(id),title);
             assigned.add(id);
-            if (!studies[id].enabled) continue;
             assert(studies[id].hint && studies[id].description,title);
             assert(recipes[id].inputs.includes('wflevels/feature_studies/'+id+'.py'),id);
             assert(fs.existsSync('docs/release-2/media/'+id+'.webp'),id);
@@ -185,7 +185,9 @@ def test_study_posters_and_recipes():
     recipes = json.loads((ROOT / 'wflevels/build-levels.json').read_text())['optional']
     for name, row in studies.items():
         if not row['enabled']:
-            continue
+            assert row['host'] == 'Android TV'
+        else:
+            assert row['buttons'] and set(row['buttons']) <= {'ArrowUp', 'ArrowDown', 'Space'}
         recipe = recipes[name]
         assert recipe['command'] == ['python3', 'wflevels/build-study.py', name]
         assert recipe['output_dir'] == 'build/feature-studies'
@@ -194,6 +196,7 @@ def test_study_posters_and_recipes():
         assert all((ROOT / item).is_file() for item in recipe['inputs'])
         with Image.open(SITE / 'media' / (name + '.webp')) as poster:
             assert poster.format == 'WEBP' and poster.size == (960, 540), name
+    assert 'docs/release-2/play/study_flipbook.mp4' in images['study_flipbook']['inputs']
 
 
 def test_study_meter():
@@ -221,4 +224,69 @@ def test_study_meter():
         gl.drawArraysInstanced(4,0,6,4);
         assert.deepEqual(read(),{calls:1,triangles:8,assignments:3});
         assert.deepEqual(read(),{calls:0,triangles:0,assignments:0});
+    """)
+
+
+def test_study_tap_and_single_frame():
+    """An action survives a tap between ticks. Blur still releases it immediately."""
+    if not shutil.which('node'):
+        pytest.skip('Node is required to exercise the player controls')
+    source = (SITE / 'play/study-controls.js').read_text()
+    subprocess.run(['node', '--input-type=module', '-'], check=True, text=True, input=source + """
+        import assert from 'node:assert/strict';
+        const listeners = {}, releases = [], buttons = [];
+        const parent = {append(el){buttons.push(el)}};
+        globalThis.document = {
+          body:{classList:{add(){}}}, activeElement:{id:'canvas'},
+          getElementById(){return {}}, querySelectorAll(){return []},
+          createElement(){return {append:parent.append}}, querySelector(){return {append(){}}}
+        };
+        globalThis.KeyboardEvent = class {
+          constructor(type, args){Object.assign(this,args,{type})}
+          stopImmediatePropagation(){this.cancel = true}
+        };
+        let flags = 0, stopped = false;
+        globalThis.window = {
+          addEventListener(type,fn){listeners[type] = fn},
+          dispatchEvent(e) {
+            listeners[e.type](e);
+            if (e.type==='keyup' && !e.cancel) releases.push(e.code);
+          },
+          Module:{
+            _wf_read_mailbox(box){assert.equal(box,716);return flags},
+            pauseMainLoop(){stopped = true},
+            resumeMainLoop(){stopped = false}
+          }
+        };
+        const actions = bindActions({buttons:{ArrowUp:'View'},hint:'Change view'});
+        function tap(code) {
+          for (const type of ['keydown','keyup'])
+            window.dispatchEvent(new KeyboardEvent(type,{code,bgpSynthetic:true}));
+        }
+        tap('ArrowUp');
+        actions.tick();
+        assert.deepEqual(releases,[]);
+        flags = 2048;
+        actions.tick();
+        actions.tick();
+        assert.deepEqual(releases,['ArrowUp']);
+        tap('ArrowLeft');
+        tap('ArrowUp');
+        actions.clear();
+        assert.deepEqual(releases,['ArrowUp','ArrowLeft','ArrowUp']);
+        const player = transport();
+        const [counter,pause,step] = buttons;
+        player.tick();
+        pause.onclick();
+        assert(stopped);
+        player.pause(true);
+        player.pause(false);
+        assert(stopped);
+        step.onclick();
+        assert(!stopped);
+        player.tick();
+        assert(stopped);
+        assert.equal(counter.textContent,'Frame 2');
+        pause.onclick();
+        assert(!stopped);
     """)

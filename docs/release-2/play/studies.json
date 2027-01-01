@@ -3,187 +3,338 @@
     "title": "Painted tide",
     "enabled": true,
     "description": "Painted ridges curl over a wave beneath a copper sun.",
-    "hint": "Rake the light across the paint with ← →. Space switches relief off and on."
+    "hint": "Rake the light across the paint with ← →. Space switches relief off and on.",
+    "buttons": {
+      "ArrowDown": "Reset",
+      "Space": "Relief"
+    }
   },
   "study_dragon": {
     "title": "Paper dragon",
     "enabled": true,
     "description": "A horned red paper dragon guards a blue pearl beneath a moving light.",
-    "hint": "Turn the mask with ← →. Space switches the colored fins between cel bands and smooth shading."
+    "hint": "Turn the mask with ← →. Space switches the colored fins between cel bands and smooth shading.",
+    "buttons": {
+      "ArrowDown": "Reset",
+      "Space": "Shading"
+    }
   },
   "study_rain": {
     "title": "Rain on rice paper",
     "enabled": true,
     "description": "A watercolor branch carries four ripe persimmons against warm paper.",
-    "hint": "Press Space to remove the wash. Use ← → to turn the branch and inspect the edges."
+    "hint": "Press Space to remove the wash. Use ← → to turn the branch and inspect the edges.",
+    "buttons": {
+      "ArrowDown": "Reset",
+      "Space": "Wash"
+    }
   },
   "study_pearl": {
     "title": "Black pearl",
     "enabled": true,
     "description": "A blue-black pearl catches a bright point of light in a fluted pink shell.",
-    "hint": "Move the light with ← →. Space removes the highlight without moving the pearl."
+    "hint": "Move the light with ← →. Space removes the highlight without moving the pearl.",
+    "buttons": {
+      "ArrowDown": "Reset",
+      "Space": "Shine"
+    }
   },
   "study_cymbals": {
     "title": "Twin cymbals",
     "enabled": true,
     "description": "Two brass cymbals under one traveling lamp show the effect of a brushed grain.",
-    "hint": "Tilt the cymbals with ← →. Space changes the left cymbal between brushed and smooth metal."
+    "hint": "Tilt the cymbals with ← →. Space changes the left cymbal between brushed and smooth metal.",
+    "buttons": {
+      "ArrowDown": "Reset",
+      "Space": "Brush"
+    }
   },
   "study_glasswing": {
     "title": "Glasswing",
     "enabled": true,
     "description": "Four tinted wings overlap the dark and light squares of a tiled wall.",
-    "hint": "Fold the wings with ← →. Press Space to compare opaque and translucent glass."
+    "hint": "Fold the wings with ← →. Press Space to compare opaque and translucent glass.",
+    "buttons": {
+      "ArrowDown": "Reset",
+      "Space": "Glass"
+    }
   },
   "study_drum": {
     "title": "Silver drum",
     "enabled": true,
     "description": "Ripples of light travel over the changing slopes of a drum skin.",
-    "hint": "Scrub the wave with ← →. Space flattens the drum. Watch the highlight follow the changing surface."
+    "hint": "Scrub the wave with ← →. Space flattens the drum. Watch the highlight follow the changing surface.",
+    "buttons": {
+      "ArrowDown": "Reset",
+      "Space": "Flatten"
+    }
   },
   "study_loom": {
     "title": "Endless loom",
     "enabled": true,
     "description": "A patterned runner recedes toward the horizon in a wooden loom.",
-    "hint": "Move sideways with ← →. Switch mipmapping with Space and watch the far diamonds as you move."
+    "hint": "Move sideways with ← →. Switch mipmapping with Space and watch the far diamonds as you move.",
+    "buttons": {
+      "ArrowDown": "Reset",
+      "Space": "Mipmaps"
+    }
   },
   "study_saturn": {
     "title": "Pocket Saturn",
     "enabled": true,
     "description": "Four brass shapes project a ringed planet onto a workshop wall.",
-    "hint": "Move the lamp with ← →. ↑ reveals the trick. Space switches shadows. ↓ aligns the planet."
+    "hint": "Move the lamp with ← →. ↑ reveals the trick. Space switches shadows. ↓ aligns the planet.",
+    "buttons": {
+      "ArrowUp": "View",
+      "ArrowDown": "Align",
+      "Space": "Shadow"
+    }
   },
   "study_firefly": {
     "title": "Firefly searchlight",
     "enabled": true,
     "description": "A glowing firefly lights spotted mushrooms in three rows.",
-    "hint": "Steer with ← →. Space narrows the beam. ↑ cuts its range to the nearest row."
+    "hint": "Steer with ← →. Space narrows the beam. ↑ cuts its range to the nearest row.",
+    "buttons": {
+      "ArrowUp": "Range",
+      "ArrowDown": "Reset",
+      "Space": "Beam"
+    }
   },
   "study_garage": {
     "title": "Midnight garage",
     "enabled": true,
     "description": "A strip of light stretches across a curved red hood.",
-    "hint": "Sweep the lamp with ← →. Space changes it from a strip to a point."
+    "hint": "Sweep the lamp with ← →. Space changes it from a strip to a point.",
+    "buttons": {
+      "ArrowDown": "Reset",
+      "Space": "Strip"
+    }
   },
   "study_hollow": {
     "title": "Porcelain hollow",
     "enabled": true,
     "description": "A sleeping ceramic fox curls up on a plinth under cool ambient fill.",
-    "hint": "Turn the fox with ← →. Press Space to remove the ambient light and check the inside of each ear."
+    "hint": "Turn the fox with ← →. Press Space to remove the ambient light and check the inside of each ear.",
+    "buttons": {
+      "ArrowDown": "Reset",
+      "Space": "Fill"
+    }
   },
   "study_basalt": {
     "title": "Basalt giant",
     "enabled": true,
     "description": "Three carved stone heads catch a directional light from the same angle.",
-    "hint": "Swing the key light with ← →. Space switches it off while the ambient light stays on."
+    "hint": "Swing the key light with ← →. Space switches it off while the ambient light stays on.",
+    "buttons": {
+      "ArrowDown": "Reset",
+      "Space": "Key"
+    }
   },
   "study_ferry": {
     "title": "The last ferry",
     "enabled": true,
     "description": "A miniature passenger ferry crosses in front of lit windows at sunset.",
-    "hint": "Press Space to cycle the Clocks preview through night, dawn, day and dusk. ↑ returns to local time."
+    "hint": "Press Space to cycle the Clocks preview through night, dawn, day and dusk. ↑ returns to local time.",
+    "buttons": {
+      "ArrowUp": "Local",
+      "ArrowDown": "Dusk",
+      "Space": "Hour"
+    }
   },
   "study_fan": {
     "title": "Vanishing fan",
     "enabled": true,
     "description": "The copper fan has one-sided petals. The second fan has blue reverse faces.",
-    "hint": "Turn both fans with ← →. Watch the backs disappear on the left. Space hides the arrows."
+    "hint": "Turn both fans with ← →. Watch the backs disappear on the left. Space hides the arrows.",
+    "buttons": {
+      "ArrowDown": "Reset",
+      "Space": "Arrows"
+    }
   },
   "study_canyon": {
     "title": "Lantern canyon",
     "enabled": true,
     "description": "Rows of hanging red lanterns extend beyond both edges of the view.",
     "hint": "Move with ← → and release to hold the view. Press Space to compare submitted triangles and draws.",
-    "meter": true
+    "meter": true,
+    "buttons": {
+      "ArrowDown": "Reset",
+      "Space": "Culling"
+    }
   },
   "study_scales": {
     "title": "A thousand scales",
     "enabled": true,
     "description": "Hundreds of overlapping glazed tiles make a mosaic fish.",
     "hint": "Press Space to switch batching. Watch the draw count change while the triangle count stays steady.",
-    "meter": true
+    "meter": true,
+    "buttons": {
+      "ArrowDown": "Reset",
+      "Space": "Batch"
+    }
   },
   "study_avenue": {
     "title": "Stained glass avenue",
     "enabled": true,
     "description": "Colored lamps pick out doorways on a dark avenue.",
     "hint": "Use ← → and release to stop. Press Space to see how many lamp assignments the same street needs.",
-    "meter": "lights"
+    "meter": "lights",
+    "buttons": {
+      "ArrowDown": "Reset",
+      "Space": "Filter"
+    }
   },
   "pose_ray": {
     "title": "Spotted ray",
     "enabled": true,
     "description": "A spotted ray bends its fins and ripples its tail above the seabed.",
-    "hint": "Scrub the stroke with ← →. Space switches the bones. ↑ isolates the joints from the camber and wave."
+    "hint": "Scrub the stroke with ← →. Space switches the bones. ↑ isolates the joints from the camber and wave.",
+    "buttons": {
+      "ArrowUp": "Joints",
+      "ArrowDown": "Reset",
+      "Space": "Bones"
+    }
   },
   "scalecard": {
     "title": "Three pines",
     "enabled": true,
     "description": "Three trees share a single mesh at 0.6×, 1× and 1.5× scale.",
-    "hint": "Press Space to bring all three pines to the same height. ↑ hides the measuring rules."
+    "hint": "Press Space to bring all three pines to the same height. ↑ hides the measuring rules.",
+    "buttons": {
+      "ArrowUp": "Rulers",
+      "ArrowDown": "Reset",
+      "Space": "Scale"
+    }
   },
   "study_flurry": {
     "title": "Snow globe",
     "enabled": true,
     "description": "Snow falls in front of a little red cable car above a spruce forest.",
-    "hint": "Space reverses the drift. ↑ isolates one group of 70 flakes. Press it again to see all eight."
+    "hint": "Space reverses the drift. ↑ isolates one group of 70 flakes. Press it again to see all eight.",
+    "buttons": {
+      "ArrowUp": "Group",
+      "ArrowDown": "Reset",
+      "Space": "Wind"
+    }
   },
   "study_striker": {
     "title": "The bell striker",
     "enabled": true,
     "description": "A striped ball drops toward a pair of sloping rails above two bells.",
-    "hint": "Press Space to drop the ball on the other side. Follow its path as it makes contact with the sloped mesh."
+    "hint": "Press Space to drop the ball on the other side. Follow its path as it makes contact with the sloped mesh.",
+    "buttons": {
+      "Space": "Drop"
+    }
   },
   "study_hatchery": {
     "title": "Clockwork hatchery",
     "enabled": true,
     "description": "A tin chick stands in the first of four egg cups.",
-    "hint": "Hatch a chick with Space. ↑ selects the other shell for the next hatch. Watch the earlier chicks keep moving."
+    "hint": "Hatch a chick with Space. ↑ selects the other shell for the next hatch. Watch the earlier chicks keep moving.",
+    "buttons": {
+      "ArrowUp": "Shell",
+      "Space": "Hatch"
+    }
   },
   "study_bloom": {
     "title": "Kinetic bloom",
     "enabled": true,
     "description": "A mechanical flower spins around a golden seed head.",
-    "hint": "Press Space to change its live palette setting. ↑ reverses the spin. Use ← → to position the petals."
+    "hint": "Press Space to change its live palette setting. ↑ reverses the spin. Use ← → to position the petals.",
+    "buttons": {
+      "ArrowUp": "Spin",
+      "Space": "Palette"
+    }
   },
   "study_courier": {
     "title": "Sky courier",
-    "enabled": false
+    "enabled": true,
+    "description": "A cream paper glider approaches three golden hoops above snowy peaks.",
+    "hint": "Steer with ← → or the joystick. Line up with each hoop to fly through it. ↑ changes view. Space restarts.",
+    "buttons": {
+      "ArrowUp": "View",
+      "Space": "Restart"
+    }
   },
   "study_tug": {
     "title": "Thumb harbor",
-    "enabled": false
+    "enabled": true,
+    "description": "A red tug approaches a striped berth between wooden piers.",
+    "hint": "Drag the joystick to dock in the striped berth. Lift your thumb to stop. Tap Restart to try again.",
+    "buttons": {
+      "Space": "Restart"
+    }
   },
   "study_beacon": {
     "title": "Remote lighthouse",
-    "enabled": false
+    "enabled": false,
+    "description": "A red and white lighthouse shines on the rocks behind it.",
+    "hint": "Connect a phone to the TV. Adjust Turn to aim the lighthouse and Spread to widen its beam.",
+    "host": "Android TV"
   },
   "study_reeds": {
     "title": "Spectrum garden",
-    "enabled": false
+    "enabled": false,
+    "description": "Eight colored reeds grow above still water.",
+    "hint": "Play audio in Homeboard. Follow the eight bands from bass to treble. Pause playback to let the reeds settle.",
+    "host": "Android TV"
   },
   "study_impact": {
     "title": "The instant of impact",
-    "enabled": false
+    "enabled": true,
+    "description": "A brass pendulum swings toward a line of ivory and red dominoes.",
+    "hint": "Pause at the first domino. Step one frame at a time through the impact, then resume. ↓ rewinds.",
+    "buttons": {
+      "ArrowDown": "Rewind"
+    }
   },
   "study_depth": {
     "title": "Bathysphere",
-    "enabled": false
+    "enabled": true,
+    "description": "A yellow submarine floats above a sunken ship.",
+    "hint": "Drag the depth gauge to dive, or use ← → and watch the gauge follow. ↑ changes the view. ↓ surfaces.",
+    "buttons": {
+      "ArrowUp": "View",
+      "ArrowDown": "Surface"
+    }
   },
   "study_cabinet": {
     "title": "Cabinet of wonders",
-    "enabled": false
+    "enabled": true,
+    "description": "An enamel ammonite turns on a brass spindle in a wooden display stand.",
+    "hint": "Turn the fossil with ← →. Open About to see the label and artwork packed inside this level.",
+    "buttons": {
+      "ArrowDown": "Reset"
+    }
   },
   "study_circus": {
     "title": "Unpacking the circus",
-    "enabled": false
+    "enabled": true,
+    "description": "A striped carousel carries a ring of bright yellow ducks.",
+    "hint": "Watch the browser load the carousel. Compare bytes and time to first frame on another visit. ← → turns the ride.",
+    "buttons": {
+      "ArrowDown": "Reset"
+    }
   },
   "study_footprint": {
     "title": "First footprint",
-    "enabled": false
+    "enabled": true,
+    "description": "A robot stands on a measuring grid beside a single orange block.",
+    "hint": "Walk with ← →. Jump onto the block with Space. ↑ shows a side view. ↓ returns to the start.",
+    "buttons": {
+      "ArrowUp": "View",
+      "ArrowDown": "Reset",
+      "Space": "Jump"
+    }
   },
   "study_flipbook": {
     "title": "The flipbook",
-    "enabled": false
+    "enabled": true,
+    "description": "A turquoise and scarlet ribbon spins inside a numbered wheel.",
+    "hint": "Watch the desktop engine’s MPEG-4 beside the live wheel. Scrub the recording to compare the marks. ← → turns the live wheel.",
+    "buttons": {
+      "ArrowDown": "Reset"
+    }
   }
 }

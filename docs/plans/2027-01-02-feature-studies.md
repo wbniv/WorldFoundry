@@ -6,6 +6,23 @@ Give each of the **34 cards in Features in action** its own small World Foundry 
 
 The [72 regular demos](../release-2/demos.js) keep their own section and their own levels. The [release page](2026-12-31-world-foundry-2-release-page.md) keeps all 92 feature cards and its image viewer. The other 58 cards stay there. If another feature becomes playable later, give it a study of its own.
 
+## Local implementation · 2 January
+
+All 34 studies have [source](../../wflevels/feature_studies/README.md), an independent standalone build and an engine capture. The [playable page](../release-2/README.md#playable-preview) stages **72 demos and 32 browser studies**. It downloads the selected study while enlarging the card. The [catalog](../release-2/play/studies.json) records the working controls and availability. The tables below preserve the original design ideas.
+
+| Study | What runs now |
+|---|---|
+| [Pocket Saturn](../release-2/captures/studies/study_saturn.webp) | Slide the light, align the shadow, switch it off, then change camera to inspect the four blockers. |
+| [A thousand scales](../release-2/captures/studies/study_scales.webp) | Batching cuts 359 WebGL draws to 46 at 10,872 triangles. |
+| [Lantern canyon](../release-2/captures/studies/study_canyon.webp) | Frustum culling cuts 312 draws to 104. |
+| [Stained glass avenue](../release-2/captures/studies/study_avenue.webp) | Filtering cuts 128 lamp assignments to 44. All three fixed-view comparisons matched pixel for pixel at 960 × 540. These counts describe rendering work in that view. |
+| The bell striker and Kinetic bloom | Jolt handles a virtual character falling onto sloped collision meshes. The flower changes its live palette and reverses spin. The original swinging paddle and petal count are design alternatives. |
+| The instant of impact and Bathysphere | The web player pauses and advances a single engine frame. The dive panel reads and writes the level’s depth mailbox. |
+| Cabinet of wonders and Unpacking the circus | The web host reads a real About record from the level and measures compressed bytes, download duration and time to first frame. The loading figures belong to this browser session. |
+| [The flipbook](../release-2/play/study_flipbook.mp4) | The desktop engine recorded 381 H.264 frames at 960 × 540. Watch the 12.7-second recording alongside the web level. |
+
+**Two Android studies await paired sessions.** [Remote lighthouse](../release-2/captures/studies/study_beacon.webp) responds to Turn and Spread. [Spectrum garden](../release-2/captures/studies/study_reeds.webp) responds to each of the eight input bands and settles on release. [Local checks and test packages](../../wflevels/feature_studies/README.md#android-tv) cover the level inputs and packaging. Keep their launches disabled until the phone reconnect and Homeboard playback sessions have been recorded and reviewed. Neither feature needs a substitute demo.
+
 ## First build · Pocket Saturn
 
 **Calculated shadows.** A little ringed planet hangs on the wall of a dark workshop. Slide a lamp sideways and the ring slips off. Line the two up again, then swing the camera around to see the trick. Four pieces of brass hang at different depths between a single lamp and the wall.
@@ -137,7 +154,7 @@ Track each capture or recording in [the media sources](../release-2/sources.json
 
 ## Acceptance checklist
 
-- [ ] Reconcile all 34 titles against the [current feature inventory](../release-2/features.js). In the [gallery tests](../../tests/test_release_gallery.py), replace the expectations that launch Q*bert, Lunar South Pole and Robot lineup with checks for unique study IDs, no overlap with demo IDs and no duplicate level payloads. Reject missing builds or media for published entries.
-- [ ] Update the [browser check](../release-2/play/check.py) to derive playable targets from approved web entries plus the 72 demos. Check recordings separately. Verify the feature’s interaction and reset as well as the first frame. Keep player code and levels off the 92-card release page.
+- [x] Reconcile all 34 titles against the [current feature inventory](../release-2/features.js). In the [gallery tests](../../tests/test_release_gallery.py), replace the expectations that launch Q*bert, Lunar South Pole and Robot lineup with checks for unique study IDs, no overlap with demo IDs and no duplicate level payloads. Reject missing builds or media for published entries.
+- [x] Update the [browser check](../release-2/play/check.py) to derive playable targets from approved web entries plus the 72 demos. Check recordings separately. Verify the feature’s interaction and reset as well as the first frame. Keep player code and levels off the 92-card release page.
 - [ ] Exercise the first, middle and last cards on desktop and phone. Check keyboard, touch, reduced motion, rotation, a cold load, a failed load, closing during expansion, retry, browser Back, focus and filter restoration. Verify the poster shrinks smoothly on return.
 - [ ] For host studies, keep a short recording with the input, result and platform visible. Test phone reconnect, actual measured loading, the exported video and a real embedded session. Use coordinated TV sessions for Android checks. Verify both private pages and every new asset remain behind the existing password.

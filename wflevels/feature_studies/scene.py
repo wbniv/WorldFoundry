@@ -248,7 +248,6 @@ CONTROLS = """
     2048 pressed if 1 alternate - 713 write-mailbox then
   then ;
 : wave phase sin-rev ;
-advance
 """
 
 
@@ -264,11 +263,17 @@ def finish(path, script):
         if path.stem == "pose_ray"
         else CONTROLS
     )
+    # RunScript compiles through the final definition once, then runs the
+    # remaining body every frame. Keep advance and camera selection in the body.
+    definitions, terminator, body = script.rpartition(";")
     code = (
         controls
+        + definitions
+        + terminator
+        + "\nadvance\n"
         + view
         + " INDEXOF_CAMSHOT write-mailbox\n"
-        + script
+        + body
         + "\nINDEXOF_HARDWARE_JOYSTICK1_RAW read-mailbox 716 write-mailbox\n"
     )
     scene.objects["Director"]["wf_Script"] = code.format_map(ids)

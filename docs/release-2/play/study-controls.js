@@ -1,0 +1,208 @@
+// Controls live inside the player frame so they also work in fullscreen.
+export function bindActions({buttons,hint}) {
+  document.body.classList.add('study');
+  document.getElementById('help').textContent = hint;
+  // The shared player's pointer handlers read data-code on each press.
+  const actions = Object.entries(buttons);
+  document.querySelectorAll('.actions [data-code]').forEach((element,i) => {
+    if (i>=actions.length) {
+      element.remove();
+      return;
+    }
+    const [code,label] = actions[i];
+    element.dataset.code = code;
+    element.title = label;
+    element.setAttribute('aria-label',label);
+    element.querySelector('.caption').textContent = label;
+    element.classList.toggle('primary',i===actions.length-1);
+  });
+
+  // A quick tap can start and end between engine ticks. Hold only these
+  // synthetic actions until the director records the press in mailbox 716.
+  const masks = {Space:1,ArrowUp:2048,ArrowDown:4096};
+  const waiting = new Set(), pending = new Set();
+  window.addEventListener('keydown', e => {
+    pending.delete(e.code);
+    if (e.bgpSynthetic && buttons[e.code]) waiting.add(e.code);
+  },true);
+  window.addEventListener('keyup', e => {
+    if (e.bgpSynthetic && waiting.has(e.code)) {
+      pending.add(e.code);
+      e.stopImmediatePropagation();
+    }
+  },true);
+  function release(code) {
+    waiting.delete(code);
+    if (!pending.delete(code)) return;
+    const event = new KeyboardEvent('keyup',{code,key:code,bubbles:true,cancelable:true});
+    event.bgpSynthetic = true;
+    window.dispatchEvent(event);
+  }
+  return {
+    tick() {
+      if (!waiting.size) return;
+      const held = window.Module._wf_read_mailbox(716);
+      for (const code of waiting) if (held & masks[code]) release(code);
+    },
+    clear() { waiting.forEach(release); }
+  };
+}
+
+function strip() {
+  const bar = document.createElement('div');
+  bar.className = 'study-controls';
+  document.querySelector('#stage').append(bar);
+  return bar;
+}
+
+function button(parent, label, action) {
+  const el = document.createElement('button');
+  el.textContent = label;
+  el.onpointerdown = event => event.preventDefault();
+  el.onclick = () => {
+    if (document.activeElement.id!=='canvas') document.getElementById('focus').click();
+    action();
+  };
+  parent.append(el);
+  return el;
+}
+
+// The player can suspend the canvas on blur independently of the visitor
+// holding a frame. Only the next completed engine tick may consume a step.
+export function transport() {
+  const bar = strip();
+  const counter = document.createElement('span');
+  bar.append(counter);
+  let held = false, stepping = false, suspended = false, stopped = false, frame = 0;
+  function sync() {
+    const stop = suspended || (held && !stepping);
+    if (stopped === stop) return;
+    stopped = stop;
+    if (stop) window.Module.pauseMainLoop();
+    else window.Module.resumeMainLoop();
+  }
+  const play = button(bar, 'Pause', () => {
+    held = !held;
+    stepping = false;
+    play.textContent = held ? 'Resume' : 'Pause';
+    next.disabled = !held;
+    sync();
+  });
+  const next = button(bar, 'Step +1', () => {
+    next.disabled = stepping = true;
+    sync();
+  });
+  next.disabled = true;
+  return {
+    pause(value) {
+      suspended = value;
+      sync();
+    },
+    tick() {
+      counter.textContent = 'Frame ' + ++frame;
+      if (stepping) {
+        stepping = next.disabled = false;
+        sync();
+      }
+    }
+  };
+}
+
+// The wreck's height and the host gauge share the level's depth mailbox.
+// A slider movement writes back to the same running simulation.
+function diveConsole() {
+  const bar = strip();
+  const label = document.createElement('span');
+  const gauge = document.createElement('input');
+  Object.assign(gauge, {type:'range', min:'0', max:'8', step:'0.01'});
+  gauge.setAttribute('aria-label','Depth in metres');
+  // The shared player pauses on canvas blur. Keep focus while dragging.
+  gauge.onmousedown = event => event.preventDefault();
+  gauge.oninput = () => window.Module._wf_write_mailbox(730, gauge.valueAsNumber);
+  bar.append(label, gauge);
+  return () => {
+    const depth = window.Module._wf_read_mailbox(730);
+    label.textContent = 'Depth ' + depth.toFixed(1) + ' m';
+    gauge.value = depth;
+  };
+}
+
+// Read only the thumbnail from the level's own About record. The locator
+// and the RGB layout are defined in scripts/about_art.py.
+function cabinet(data) {
+  const view = new DataView(data.buffer,data.byteOffset,data.length);
+  const sector = 2048;
+  const u32 = at => view.getUint32(at,true);
+  const u16 = at => view.getUint16(at,true);
+  const end = sector + 8 + u32(sector+4);
+  const text = (at,n) => new TextDecoder().decode(data.subarray(at,at+n));
+  for (let at=sector+44; at+12<=end; at+=4) {
+    if (text(at,4)!=='ABUT') continue;
+    const chunk = sector + u32(at+4);
+    const p = chunk + 8, size = u32(chunk+4);
+    const w = u16(p+4), h = u16(p+6);
+    const n = data[p+8], v = data[p+9];
+    const start = (10+n+v+3) & ~3;
+    if (text(chunk,4)!=='ABUT' || ![1,2].includes(u16(p)) || u16(p+2)!==1 ||
+        !w || !h || w*h>2048*2048 || start+w*h*3>size || p+size>data.length) break;
+    const bar = strip();
+    const card = document.createElement('div');
+    const title = document.createElement('strong');
+    title.textContent = text(p+10,n)+' · v'+text(p+10+n,v);
+    const thumb = document.createElement('canvas');
+    thumb.width = w;
+    thumb.height = h;
+    const ctx = thumb.getContext('2d'), image = ctx.createImageData(w,h);
+    for (let i=0, j=p+start; i<image.data.length; i+=4) {
+      image.data[i] = data[j++];
+      image.data[i+1] = data[j++];
+      image.data[i+2] = data[j++];
+      image.data[i+3] = 255;
+    }
+    ctx.putImageData(image,0,0);
+    card.hidden = true;
+    card.append(thumb,title);
+    bar.append(card);
+    const open = button(bar, 'About', () => {
+      card.hidden = !card.hidden;
+      open.textContent = card.hidden ? 'About' : 'Close';
+      open.setAttribute('aria-expanded',String(!card.hidden));
+    });
+    return;
+  }
+  throw Error('Missing or invalid level artwork');
+}
+
+function recording() {
+  const bar = strip();
+  bar.classList.add('comparison');
+  const movie = document.createElement('video');
+  movie.controls = movie.playsInline = movie.hidden = true;
+  movie.setAttribute('aria-label','Desktop engine recording of The flipbook');
+  bar.append(movie);
+  const toggle = button(bar, 'Watch desktop capture', () => {
+    movie.hidden = !movie.hidden;
+    bar.parentElement.classList.toggle('comparing',!movie.hidden);
+    toggle.textContent = movie.hidden ? 'Watch desktop capture' : 'Close capture';
+    if (movie.hidden) movie.pause();
+    else {
+      if (!movie.src) movie.src = 'study_flipbook.mp4';
+      movie.play().catch(() => {}); // Native playback controls remain available.
+    }
+  });
+}
+
+export function studyControls(id, data, load) {
+  if (id==='study_impact') return transport();
+  if (id==='study_depth') return {tick:diveConsole()};
+  if (id==='study_cabinet') cabinet(data);
+  if (id==='study_flipbook') recording();
+  if (id==='study_circus') {
+    const bar = strip();
+    return {tick() {
+      if (bar.textContent) return;
+      bar.textContent = load.bytes.toLocaleString()+' bytes · '+Math.round(load.download)+
+        ' ms download · '+Math.round(performance.now()-load.start)+' ms to first frame';
+    }};
+  }
+}

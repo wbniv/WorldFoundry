@@ -1272,11 +1272,11 @@
     "input_hashes": {
       "tests/fixtures/pose_ray/generate.py": "1fadbff6e54ee515f12f236225e99c405943e3a59831dc0882510a3d121a60af",
       "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt": "8672998fe5e34e713af2e3a324cbc263ab18510aa8634b0e0f88963abbebe5f0",
-      "wflevels/build-study.py": "3618fb4767e27d53e34921b901690c83f2d249f59687f138e8b03b3861aaeee2",
-      "wflevels/feature_studies/capture.py": "172196fdddfeeeceff4b3cb90c39922a3b4cd9d5272c7f1f05c841e9119916f6",
+      "wflevels/build-study.py": "0d34cf3060de38671980fb5d1fa6c5c03fe7f5c5f3fe5463ebd79da4bc33e85e",
+      "wflevels/feature_studies/capture.py": "70d27791939ccc598738b14e6dcf66ecbe44e2157d758716b20fd58c5b48f15d",
       "wflevels/feature_studies/generate.py": "7a3f77c807ece2005045c84ee5a121e62df2c47a9911b07f739e5a197d5613bf",
       "wflevels/feature_studies/pose_ray.py": "bf20800557b70f8929ba2f92728b6d038af4efb327508bff0d523c6b3be63c8c",
-      "wflevels/feature_studies/scene.py": "9156ef2705304ce532954ecba51cf5c410d16d59e13987d9270a5b94630343d9"
+      "wflevels/feature_studies/scene.py": "28d4b27b06fe4aafa7ddfc1e5f0f40ab4eb11107de58d449e7be757c2b7a461d"
     },
     "inputs": [
       "wflevels/feature_studies/scene.py",
@@ -1380,11 +1380,11 @@
   "scalecard": {
     "input_hashes": {
       "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt": "8672998fe5e34e713af2e3a324cbc263ab18510aa8634b0e0f88963abbebe5f0",
-      "wflevels/build-study.py": "3618fb4767e27d53e34921b901690c83f2d249f59687f138e8b03b3861aaeee2",
-      "wflevels/feature_studies/capture.py": "172196fdddfeeeceff4b3cb90c39922a3b4cd9d5272c7f1f05c841e9119916f6",
+      "wflevels/build-study.py": "0d34cf3060de38671980fb5d1fa6c5c03fe7f5c5f3fe5463ebd79da4bc33e85e",
+      "wflevels/feature_studies/capture.py": "70d27791939ccc598738b14e6dcf66ecbe44e2157d758716b20fd58c5b48f15d",
       "wflevels/feature_studies/generate.py": "7a3f77c807ece2005045c84ee5a121e62df2c47a9911b07f739e5a197d5613bf",
       "wflevels/feature_studies/scalecard.py": "f3fc55ca073e8e00311264fa273de319658a02f977ebc02f4cc6e9479f769374",
-      "wflevels/feature_studies/scene.py": "9156ef2705304ce532954ecba51cf5c410d16d59e13987d9270a5b94630343d9"
+      "wflevels/feature_studies/scene.py": "28d4b27b06fe4aafa7ddfc1e5f0f40ab4eb11107de58d449e7be757c2b7a461d"
     },
     "inputs": [
       "wflevels/feature_studies/scene.py",
@@ -1644,10 +1644,10 @@
   "study_avenue": {
     "input_hashes": {
       "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt": "8672998fe5e34e713af2e3a324cbc263ab18510aa8634b0e0f88963abbebe5f0",
-      "wflevels/build-study.py": "3618fb4767e27d53e34921b901690c83f2d249f59687f138e8b03b3861aaeee2",
-      "wflevels/feature_studies/capture.py": "172196fdddfeeeceff4b3cb90c39922a3b4cd9d5272c7f1f05c841e9119916f6",
+      "wflevels/build-study.py": "0d34cf3060de38671980fb5d1fa6c5c03fe7f5c5f3fe5463ebd79da4bc33e85e",
+      "wflevels/feature_studies/capture.py": "70d27791939ccc598738b14e6dcf66ecbe44e2157d758716b20fd58c5b48f15d",
       "wflevels/feature_studies/generate.py": "7a3f77c807ece2005045c84ee5a121e62df2c47a9911b07f739e5a197d5613bf",
-      "wflevels/feature_studies/scene.py": "9156ef2705304ce532954ecba51cf5c410d16d59e13987d9270a5b94630343d9",
+      "wflevels/feature_studies/scene.py": "28d4b27b06fe4aafa7ddfc1e5f0f40ab4eb11107de58d449e7be757c2b7a461d",
       "wflevels/feature_studies/study_avenue.py": "99de99c99fd4ee3e7aacc3260fcf7015772b4fd771aa9dd1b07b61bfcc373141"
     },
     "inputs": [
@@ -1665,10 +1665,10 @@
   "study_basalt": {
     "input_hashes": {
       "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt": "8672998fe5e34e713af2e3a324cbc263ab18510aa8634b0e0f88963abbebe5f0",
-      "wflevels/build-study.py": "3618fb4767e27d53e34921b901690c83f2d249f59687f138e8b03b3861aaeee2",
-      "wflevels/feature_studies/capture.py": "172196fdddfeeeceff4b3cb90c39922a3b4cd9d5272c7f1f05c841e9119916f6",
+      "wflevels/build-study.py": "0d34cf3060de38671980fb5d1fa6c5c03fe7f5c5f3fe5463ebd79da4bc33e85e",
+      "wflevels/feature_studies/capture.py": "70d27791939ccc598738b14e6dcf66ecbe44e2157d758716b20fd58c5b48f15d",
       "wflevels/feature_studies/generate.py": "7a3f77c807ece2005045c84ee5a121e62df2c47a9911b07f739e5a197d5613bf",
-      "wflevels/feature_studies/scene.py": "9156ef2705304ce532954ecba51cf5c410d16d59e13987d9270a5b94630343d9",
+      "wflevels/feature_studies/scene.py": "28d4b27b06fe4aafa7ddfc1e5f0f40ab4eb11107de58d449e7be757c2b7a461d",
       "wflevels/feature_studies/study_basalt.py": "c8a3b41dc2094972b49f669270321684e820da7baeddec8d009f1b14a6574f2e"
     },
     "inputs": [
@@ -1683,13 +1683,34 @@
     "source": "docs/release-2/captures/studies/study_basalt.webp",
     "source_hash": "b02ac680089604af1d76bd076721255b1f5760153da98afa01cc3a784c21370e"
   },
+  "study_beacon": {
+    "input_hashes": {
+      "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt": "8672998fe5e34e713af2e3a324cbc263ab18510aa8634b0e0f88963abbebe5f0",
+      "wflevels/build-study.py": "0d34cf3060de38671980fb5d1fa6c5c03fe7f5c5f3fe5463ebd79da4bc33e85e",
+      "wflevels/feature_studies/capture.py": "70d27791939ccc598738b14e6dcf66ecbe44e2157d758716b20fd58c5b48f15d",
+      "wflevels/feature_studies/generate.py": "7a3f77c807ece2005045c84ee5a121e62df2c47a9911b07f739e5a197d5613bf",
+      "wflevels/feature_studies/scene.py": "28d4b27b06fe4aafa7ddfc1e5f0f40ab4eb11107de58d449e7be757c2b7a461d",
+      "wflevels/feature_studies/study_beacon.py": "341ebcd664f77803682a5c410b77c7c0b18f857c81566ff93c4dcc8a9e7501fe"
+    },
+    "inputs": [
+      "wflevels/feature_studies/scene.py",
+      "wflevels/feature_studies/generate.py",
+      "wflevels/feature_studies/study_beacon.py",
+      "wflevels/build-study.py",
+      "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt",
+      "wflevels/feature_studies/capture.py"
+    ],
+    "output_hash": "3b7c144129a120bd1615de21f6bc445408736824c788141ac33a9dc248fae993",
+    "source": "docs/release-2/captures/studies/study_beacon.webp",
+    "source_hash": "3b7c144129a120bd1615de21f6bc445408736824c788141ac33a9dc248fae993"
+  },
   "study_bloom": {
     "input_hashes": {
       "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt": "8672998fe5e34e713af2e3a324cbc263ab18510aa8634b0e0f88963abbebe5f0",
-      "wflevels/build-study.py": "3618fb4767e27d53e34921b901690c83f2d249f59687f138e8b03b3861aaeee2",
-      "wflevels/feature_studies/capture.py": "172196fdddfeeeceff4b3cb90c39922a3b4cd9d5272c7f1f05c841e9119916f6",
+      "wflevels/build-study.py": "0d34cf3060de38671980fb5d1fa6c5c03fe7f5c5f3fe5463ebd79da4bc33e85e",
+      "wflevels/feature_studies/capture.py": "70d27791939ccc598738b14e6dcf66ecbe44e2157d758716b20fd58c5b48f15d",
       "wflevels/feature_studies/generate.py": "7a3f77c807ece2005045c84ee5a121e62df2c47a9911b07f739e5a197d5613bf",
-      "wflevels/feature_studies/scene.py": "9156ef2705304ce532954ecba51cf5c410d16d59e13987d9270a5b94630343d9",
+      "wflevels/feature_studies/scene.py": "28d4b27b06fe4aafa7ddfc1e5f0f40ab4eb11107de58d449e7be757c2b7a461d",
       "wflevels/feature_studies/study_bloom.py": "7ef99ac1da284fa3afa9d8078c3a1747d2750c5f58420b35701f15485049660e"
     },
     "inputs": [
@@ -1700,17 +1721,42 @@
       "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt",
       "wflevels/feature_studies/capture.py"
     ],
-    "output_hash": "bfba887997ff454f4f99394adb49d8cfcb1a939593d5273b0ccdfe6a978db96e",
+    "output_hash": "7ebe2de1c9f8cc78a136ca053a2110ee63d69a65566509b49538beb24f49af1e",
     "source": "docs/release-2/captures/studies/study_bloom.webp",
-    "source_hash": "bfba887997ff454f4f99394adb49d8cfcb1a939593d5273b0ccdfe6a978db96e"
+    "source_hash": "7ebe2de1c9f8cc78a136ca053a2110ee63d69a65566509b49538beb24f49af1e"
+  },
+  "study_cabinet": {
+    "input_hashes": {
+      "scripts/about_art.py": "d4a72d9366215e206d40da4660b8e4011783e2d3f295da40db060b3e806f3216",
+      "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt": "8672998fe5e34e713af2e3a324cbc263ab18510aa8634b0e0f88963abbebe5f0",
+      "wflevels/build-study.py": "0d34cf3060de38671980fb5d1fa6c5c03fe7f5c5f3fe5463ebd79da4bc33e85e",
+      "wflevels/feature_studies/ammonite.webp": "1d788ea11b49375781a88974305bf44ce986831e33b4a8b5942c94074810e2e8",
+      "wflevels/feature_studies/capture.py": "70d27791939ccc598738b14e6dcf66ecbe44e2157d758716b20fd58c5b48f15d",
+      "wflevels/feature_studies/generate.py": "7a3f77c807ece2005045c84ee5a121e62df2c47a9911b07f739e5a197d5613bf",
+      "wflevels/feature_studies/scene.py": "28d4b27b06fe4aafa7ddfc1e5f0f40ab4eb11107de58d449e7be757c2b7a461d",
+      "wflevels/feature_studies/study_cabinet.py": "34f3c5b836d8fc0ad7d786ae89767cb962a4d06c118622750bf9afae13ccc2c8"
+    },
+    "inputs": [
+      "wflevels/feature_studies/scene.py",
+      "wflevels/feature_studies/generate.py",
+      "wflevels/feature_studies/study_cabinet.py",
+      "wflevels/build-study.py",
+      "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt",
+      "wflevels/feature_studies/ammonite.webp",
+      "scripts/about_art.py",
+      "wflevels/feature_studies/capture.py"
+    ],
+    "output_hash": "1d788ea11b49375781a88974305bf44ce986831e33b4a8b5942c94074810e2e8",
+    "source": "docs/release-2/captures/studies/study_cabinet.webp",
+    "source_hash": "1d788ea11b49375781a88974305bf44ce986831e33b4a8b5942c94074810e2e8"
   },
   "study_canyon": {
     "input_hashes": {
       "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt": "8672998fe5e34e713af2e3a324cbc263ab18510aa8634b0e0f88963abbebe5f0",
-      "wflevels/build-study.py": "3618fb4767e27d53e34921b901690c83f2d249f59687f138e8b03b3861aaeee2",
-      "wflevels/feature_studies/capture.py": "172196fdddfeeeceff4b3cb90c39922a3b4cd9d5272c7f1f05c841e9119916f6",
+      "wflevels/build-study.py": "0d34cf3060de38671980fb5d1fa6c5c03fe7f5c5f3fe5463ebd79da4bc33e85e",
+      "wflevels/feature_studies/capture.py": "70d27791939ccc598738b14e6dcf66ecbe44e2157d758716b20fd58c5b48f15d",
       "wflevels/feature_studies/generate.py": "7a3f77c807ece2005045c84ee5a121e62df2c47a9911b07f739e5a197d5613bf",
-      "wflevels/feature_studies/scene.py": "9156ef2705304ce532954ecba51cf5c410d16d59e13987d9270a5b94630343d9",
+      "wflevels/feature_studies/scene.py": "28d4b27b06fe4aafa7ddfc1e5f0f40ab4eb11107de58d449e7be757c2b7a461d",
       "wflevels/feature_studies/study_canyon.py": "bb799e95d07b85ecd94b0482a120cca73eef49caabb823b8b5a67d94ea34b57e"
     },
     "inputs": [
@@ -1725,13 +1771,55 @@
     "source": "docs/release-2/captures/studies/study_canyon.webp",
     "source_hash": "6158130cb363362b164e92bc1afd6d42983eadd3c83330b0ac66ec31952869ed"
   },
+  "study_circus": {
+    "input_hashes": {
+      "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt": "8672998fe5e34e713af2e3a324cbc263ab18510aa8634b0e0f88963abbebe5f0",
+      "wflevels/build-study.py": "0d34cf3060de38671980fb5d1fa6c5c03fe7f5c5f3fe5463ebd79da4bc33e85e",
+      "wflevels/feature_studies/capture.py": "70d27791939ccc598738b14e6dcf66ecbe44e2157d758716b20fd58c5b48f15d",
+      "wflevels/feature_studies/generate.py": "7a3f77c807ece2005045c84ee5a121e62df2c47a9911b07f739e5a197d5613bf",
+      "wflevels/feature_studies/scene.py": "28d4b27b06fe4aafa7ddfc1e5f0f40ab4eb11107de58d449e7be757c2b7a461d",
+      "wflevels/feature_studies/study_circus.py": "d09ffde566144e7507341b7e4c699a15d21b0a56938b2e382dad193a02471623"
+    },
+    "inputs": [
+      "wflevels/feature_studies/scene.py",
+      "wflevels/feature_studies/generate.py",
+      "wflevels/feature_studies/study_circus.py",
+      "wflevels/build-study.py",
+      "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt",
+      "wflevels/feature_studies/capture.py"
+    ],
+    "output_hash": "abbfe8bd1786e7da888f53e4e4a7b31148fdf3a07b706417884c95cd8ed021ff",
+    "source": "docs/release-2/captures/studies/study_circus.webp",
+    "source_hash": "abbfe8bd1786e7da888f53e4e4a7b31148fdf3a07b706417884c95cd8ed021ff"
+  },
+  "study_courier": {
+    "input_hashes": {
+      "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt": "8672998fe5e34e713af2e3a324cbc263ab18510aa8634b0e0f88963abbebe5f0",
+      "wflevels/build-study.py": "0d34cf3060de38671980fb5d1fa6c5c03fe7f5c5f3fe5463ebd79da4bc33e85e",
+      "wflevels/feature_studies/capture.py": "70d27791939ccc598738b14e6dcf66ecbe44e2157d758716b20fd58c5b48f15d",
+      "wflevels/feature_studies/generate.py": "7a3f77c807ece2005045c84ee5a121e62df2c47a9911b07f739e5a197d5613bf",
+      "wflevels/feature_studies/scene.py": "28d4b27b06fe4aafa7ddfc1e5f0f40ab4eb11107de58d449e7be757c2b7a461d",
+      "wflevels/feature_studies/study_courier.py": "773709a897b5fb4aa7694f15e886adf198ece1f3a814659f65ca8a07d4d3b1d8"
+    },
+    "inputs": [
+      "wflevels/feature_studies/scene.py",
+      "wflevels/feature_studies/generate.py",
+      "wflevels/feature_studies/study_courier.py",
+      "wflevels/build-study.py",
+      "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt",
+      "wflevels/feature_studies/capture.py"
+    ],
+    "output_hash": "97dc80e66ba7de0b5c9db537cf24149a955a6bef84dd4ff6d9ac241d69fde660",
+    "source": "docs/release-2/captures/studies/study_courier.webp",
+    "source_hash": "97dc80e66ba7de0b5c9db537cf24149a955a6bef84dd4ff6d9ac241d69fde660"
+  },
   "study_cymbals": {
     "input_hashes": {
       "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt": "8672998fe5e34e713af2e3a324cbc263ab18510aa8634b0e0f88963abbebe5f0",
-      "wflevels/build-study.py": "3618fb4767e27d53e34921b901690c83f2d249f59687f138e8b03b3861aaeee2",
-      "wflevels/feature_studies/capture.py": "172196fdddfeeeceff4b3cb90c39922a3b4cd9d5272c7f1f05c841e9119916f6",
+      "wflevels/build-study.py": "0d34cf3060de38671980fb5d1fa6c5c03fe7f5c5f3fe5463ebd79da4bc33e85e",
+      "wflevels/feature_studies/capture.py": "70d27791939ccc598738b14e6dcf66ecbe44e2157d758716b20fd58c5b48f15d",
       "wflevels/feature_studies/generate.py": "7a3f77c807ece2005045c84ee5a121e62df2c47a9911b07f739e5a197d5613bf",
-      "wflevels/feature_studies/scene.py": "9156ef2705304ce532954ecba51cf5c410d16d59e13987d9270a5b94630343d9",
+      "wflevels/feature_studies/scene.py": "28d4b27b06fe4aafa7ddfc1e5f0f40ab4eb11107de58d449e7be757c2b7a461d",
       "wflevels/feature_studies/study_cymbals.py": "9eca41c733906509cf8402bf5058b97f2cd8994ddba4a9104a235b99530f47bb",
       "wflevels/feature_studies/surface.py": "fa5f7746ec379b644c54c88ac2a8a753926360e56c736d9e77cbdfb4ed1ab672"
     },
@@ -1748,13 +1836,34 @@
     "source": "docs/release-2/captures/studies/study_cymbals.webp",
     "source_hash": "abc4d6894962209de3fc0f40bb61436c926b62dfcec2a5d62a0ca6dd52480dfb"
   },
+  "study_depth": {
+    "input_hashes": {
+      "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt": "8672998fe5e34e713af2e3a324cbc263ab18510aa8634b0e0f88963abbebe5f0",
+      "wflevels/build-study.py": "0d34cf3060de38671980fb5d1fa6c5c03fe7f5c5f3fe5463ebd79da4bc33e85e",
+      "wflevels/feature_studies/capture.py": "70d27791939ccc598738b14e6dcf66ecbe44e2157d758716b20fd58c5b48f15d",
+      "wflevels/feature_studies/generate.py": "7a3f77c807ece2005045c84ee5a121e62df2c47a9911b07f739e5a197d5613bf",
+      "wflevels/feature_studies/scene.py": "28d4b27b06fe4aafa7ddfc1e5f0f40ab4eb11107de58d449e7be757c2b7a461d",
+      "wflevels/feature_studies/study_depth.py": "47ee5cd714dbd687552fcec527d491cbd4dd71b0c6bb084d8ff8472780f0b760"
+    },
+    "inputs": [
+      "wflevels/feature_studies/scene.py",
+      "wflevels/feature_studies/generate.py",
+      "wflevels/feature_studies/study_depth.py",
+      "wflevels/build-study.py",
+      "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt",
+      "wflevels/feature_studies/capture.py"
+    ],
+    "output_hash": "47a643ae7130d9ffde6bcea17172088df13fd2368bb2cda9c31d249d322efb11",
+    "source": "docs/release-2/captures/studies/study_depth.webp",
+    "source_hash": "47a643ae7130d9ffde6bcea17172088df13fd2368bb2cda9c31d249d322efb11"
+  },
   "study_dragon": {
     "input_hashes": {
       "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt": "8672998fe5e34e713af2e3a324cbc263ab18510aa8634b0e0f88963abbebe5f0",
-      "wflevels/build-study.py": "3618fb4767e27d53e34921b901690c83f2d249f59687f138e8b03b3861aaeee2",
-      "wflevels/feature_studies/capture.py": "172196fdddfeeeceff4b3cb90c39922a3b4cd9d5272c7f1f05c841e9119916f6",
+      "wflevels/build-study.py": "0d34cf3060de38671980fb5d1fa6c5c03fe7f5c5f3fe5463ebd79da4bc33e85e",
+      "wflevels/feature_studies/capture.py": "70d27791939ccc598738b14e6dcf66ecbe44e2157d758716b20fd58c5b48f15d",
       "wflevels/feature_studies/generate.py": "7a3f77c807ece2005045c84ee5a121e62df2c47a9911b07f739e5a197d5613bf",
-      "wflevels/feature_studies/scene.py": "9156ef2705304ce532954ecba51cf5c410d16d59e13987d9270a5b94630343d9",
+      "wflevels/feature_studies/scene.py": "28d4b27b06fe4aafa7ddfc1e5f0f40ab4eb11107de58d449e7be757c2b7a461d",
       "wflevels/feature_studies/study_dragon.py": "2a1756333cd960cb0728f97326bb7b4368dbcc99c31369989120f1405718d7c0",
       "wflevels/feature_studies/surface.py": "fa5f7746ec379b644c54c88ac2a8a753926360e56c736d9e77cbdfb4ed1ab672"
     },
@@ -1774,10 +1883,10 @@
   "study_drum": {
     "input_hashes": {
       "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt": "8672998fe5e34e713af2e3a324cbc263ab18510aa8634b0e0f88963abbebe5f0",
-      "wflevels/build-study.py": "3618fb4767e27d53e34921b901690c83f2d249f59687f138e8b03b3861aaeee2",
-      "wflevels/feature_studies/capture.py": "172196fdddfeeeceff4b3cb90c39922a3b4cd9d5272c7f1f05c841e9119916f6",
+      "wflevels/build-study.py": "0d34cf3060de38671980fb5d1fa6c5c03fe7f5c5f3fe5463ebd79da4bc33e85e",
+      "wflevels/feature_studies/capture.py": "70d27791939ccc598738b14e6dcf66ecbe44e2157d758716b20fd58c5b48f15d",
       "wflevels/feature_studies/generate.py": "7a3f77c807ece2005045c84ee5a121e62df2c47a9911b07f739e5a197d5613bf",
-      "wflevels/feature_studies/scene.py": "9156ef2705304ce532954ecba51cf5c410d16d59e13987d9270a5b94630343d9",
+      "wflevels/feature_studies/scene.py": "28d4b27b06fe4aafa7ddfc1e5f0f40ab4eb11107de58d449e7be757c2b7a461d",
       "wflevels/feature_studies/study_drum.py": "7a8c48a43e9755695b9cdc1aead39b1cf47d2ee7a5a230b9c65a533489707c35"
     },
     "inputs": [
@@ -1795,10 +1904,10 @@
   "study_fan": {
     "input_hashes": {
       "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt": "8672998fe5e34e713af2e3a324cbc263ab18510aa8634b0e0f88963abbebe5f0",
-      "wflevels/build-study.py": "3618fb4767e27d53e34921b901690c83f2d249f59687f138e8b03b3861aaeee2",
-      "wflevels/feature_studies/capture.py": "172196fdddfeeeceff4b3cb90c39922a3b4cd9d5272c7f1f05c841e9119916f6",
+      "wflevels/build-study.py": "0d34cf3060de38671980fb5d1fa6c5c03fe7f5c5f3fe5463ebd79da4bc33e85e",
+      "wflevels/feature_studies/capture.py": "70d27791939ccc598738b14e6dcf66ecbe44e2157d758716b20fd58c5b48f15d",
       "wflevels/feature_studies/generate.py": "7a3f77c807ece2005045c84ee5a121e62df2c47a9911b07f739e5a197d5613bf",
-      "wflevels/feature_studies/scene.py": "9156ef2705304ce532954ecba51cf5c410d16d59e13987d9270a5b94630343d9",
+      "wflevels/feature_studies/scene.py": "28d4b27b06fe4aafa7ddfc1e5f0f40ab4eb11107de58d449e7be757c2b7a461d",
       "wflevels/feature_studies/study_fan.py": "fb3379e2269098f195726877bb3f44fbda9bb171aa989b0a12774de5beb91c4e"
     },
     "inputs": [
@@ -1816,10 +1925,10 @@
   "study_ferry": {
     "input_hashes": {
       "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt": "8672998fe5e34e713af2e3a324cbc263ab18510aa8634b0e0f88963abbebe5f0",
-      "wflevels/build-study.py": "3618fb4767e27d53e34921b901690c83f2d249f59687f138e8b03b3861aaeee2",
-      "wflevels/feature_studies/capture.py": "172196fdddfeeeceff4b3cb90c39922a3b4cd9d5272c7f1f05c841e9119916f6",
+      "wflevels/build-study.py": "0d34cf3060de38671980fb5d1fa6c5c03fe7f5c5f3fe5463ebd79da4bc33e85e",
+      "wflevels/feature_studies/capture.py": "70d27791939ccc598738b14e6dcf66ecbe44e2157d758716b20fd58c5b48f15d",
       "wflevels/feature_studies/generate.py": "7a3f77c807ece2005045c84ee5a121e62df2c47a9911b07f739e5a197d5613bf",
-      "wflevels/feature_studies/scene.py": "9156ef2705304ce532954ecba51cf5c410d16d59e13987d9270a5b94630343d9",
+      "wflevels/feature_studies/scene.py": "28d4b27b06fe4aafa7ddfc1e5f0f40ab4eb11107de58d449e7be757c2b7a461d",
       "wflevels/feature_studies/study_ferry.py": "02ecd3598697b853340c16e84d3c6067c7ab75267399d61b7502e85bfaab068a"
     },
     "inputs": [
@@ -1830,17 +1939,17 @@
       "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt",
       "wflevels/feature_studies/capture.py"
     ],
-    "output_hash": "93a976d61228097514af522431eb4e44aaec8c27e61bbdc9a3e4032138fce197",
+    "output_hash": "5d88bb973e08c6ee6493b547e03159ffba2a03651a1acb575425e309b7535b4b",
     "source": "docs/release-2/captures/studies/study_ferry.webp",
-    "source_hash": "93a976d61228097514af522431eb4e44aaec8c27e61bbdc9a3e4032138fce197"
+    "source_hash": "5d88bb973e08c6ee6493b547e03159ffba2a03651a1acb575425e309b7535b4b"
   },
   "study_firefly": {
     "input_hashes": {
       "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt": "8672998fe5e34e713af2e3a324cbc263ab18510aa8634b0e0f88963abbebe5f0",
-      "wflevels/build-study.py": "3618fb4767e27d53e34921b901690c83f2d249f59687f138e8b03b3861aaeee2",
-      "wflevels/feature_studies/capture.py": "172196fdddfeeeceff4b3cb90c39922a3b4cd9d5272c7f1f05c841e9119916f6",
+      "wflevels/build-study.py": "0d34cf3060de38671980fb5d1fa6c5c03fe7f5c5f3fe5463ebd79da4bc33e85e",
+      "wflevels/feature_studies/capture.py": "70d27791939ccc598738b14e6dcf66ecbe44e2157d758716b20fd58c5b48f15d",
       "wflevels/feature_studies/generate.py": "7a3f77c807ece2005045c84ee5a121e62df2c47a9911b07f739e5a197d5613bf",
-      "wflevels/feature_studies/scene.py": "9156ef2705304ce532954ecba51cf5c410d16d59e13987d9270a5b94630343d9",
+      "wflevels/feature_studies/scene.py": "28d4b27b06fe4aafa7ddfc1e5f0f40ab4eb11107de58d449e7be757c2b7a461d",
       "wflevels/feature_studies/study_firefly.py": "237cf386ed9fdc78e871cc53b417c7de94d5d1c2e879a9e43074eb27438695ca"
     },
     "inputs": [
@@ -1855,13 +1964,36 @@
     "source": "docs/release-2/captures/studies/study_firefly.webp",
     "source_hash": "d6a9378c441a6237c8174bbf5c2ce4f6b96085ab020e92a80bdd459823b7e86c"
   },
+  "study_flipbook": {
+    "input_hashes": {
+      "docs/release-2/play/study_flipbook.mp4": "ff67cfe8ad7c5385a231044d59c1a0b1b66e02b22543084e2fced2d047daa88c",
+      "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt": "8672998fe5e34e713af2e3a324cbc263ab18510aa8634b0e0f88963abbebe5f0",
+      "wflevels/build-study.py": "0d34cf3060de38671980fb5d1fa6c5c03fe7f5c5f3fe5463ebd79da4bc33e85e",
+      "wflevels/feature_studies/capture.py": "70d27791939ccc598738b14e6dcf66ecbe44e2157d758716b20fd58c5b48f15d",
+      "wflevels/feature_studies/generate.py": "7a3f77c807ece2005045c84ee5a121e62df2c47a9911b07f739e5a197d5613bf",
+      "wflevels/feature_studies/scene.py": "28d4b27b06fe4aafa7ddfc1e5f0f40ab4eb11107de58d449e7be757c2b7a461d",
+      "wflevels/feature_studies/study_flipbook.py": "4b17506fb0d962e0794b5998356239130ab2d07322978ed4f18896a0564d5fd0"
+    },
+    "inputs": [
+      "wflevels/feature_studies/scene.py",
+      "wflevels/feature_studies/generate.py",
+      "wflevels/feature_studies/study_flipbook.py",
+      "wflevels/build-study.py",
+      "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt",
+      "wflevels/feature_studies/capture.py",
+      "docs/release-2/play/study_flipbook.mp4"
+    ],
+    "output_hash": "a82f579554908657015f45430508f080d45b7e77e7b5a84e939f741c5085aae1",
+    "source": "docs/release-2/captures/studies/study_flipbook.webp",
+    "source_hash": "a82f579554908657015f45430508f080d45b7e77e7b5a84e939f741c5085aae1"
+  },
   "study_flurry": {
     "input_hashes": {
       "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt": "8672998fe5e34e713af2e3a324cbc263ab18510aa8634b0e0f88963abbebe5f0",
-      "wflevels/build-study.py": "3618fb4767e27d53e34921b901690c83f2d249f59687f138e8b03b3861aaeee2",
-      "wflevels/feature_studies/capture.py": "172196fdddfeeeceff4b3cb90c39922a3b4cd9d5272c7f1f05c841e9119916f6",
+      "wflevels/build-study.py": "0d34cf3060de38671980fb5d1fa6c5c03fe7f5c5f3fe5463ebd79da4bc33e85e",
+      "wflevels/feature_studies/capture.py": "70d27791939ccc598738b14e6dcf66ecbe44e2157d758716b20fd58c5b48f15d",
       "wflevels/feature_studies/generate.py": "7a3f77c807ece2005045c84ee5a121e62df2c47a9911b07f739e5a197d5613bf",
-      "wflevels/feature_studies/scene.py": "9156ef2705304ce532954ecba51cf5c410d16d59e13987d9270a5b94630343d9",
+      "wflevels/feature_studies/scene.py": "28d4b27b06fe4aafa7ddfc1e5f0f40ab4eb11107de58d449e7be757c2b7a461d",
       "wflevels/feature_studies/study_flurry.py": "7aba85e9236be6de5ec1d95ce7f18f936788e0a0b2d194189feeb4e23f3b5043"
     },
     "inputs": [
@@ -1876,13 +2008,40 @@
     "source": "docs/release-2/captures/studies/study_flurry.webp",
     "source_hash": "936b0c8badbb4064c2c281691790ae237a37d8e7cc5f2797f7b06eb513c18468"
   },
+  "study_footprint": {
+    "input_hashes": {
+      "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt": "8672998fe5e34e713af2e3a324cbc263ab18510aa8634b0e0f88963abbebe5f0",
+      "wflevels/baseline/baseline.json": "e5eee8b3275eed8fcca0f55bb5dd7691521d2a0f40ec7d313155c9768ddd0205",
+      "wflevels/baseline/generate.py": "24619228dc0defc81604c4c8c9f833d3a5eb4301ae7e2bcc8d4b0415892f307e",
+      "wflevels/baseline/prepare_assets.py": "73d4936c0ac5cdfcd6b2bad1adc7382756a748d8546728ec745a03225ba26c4d",
+      "wflevels/build-study.py": "0d34cf3060de38671980fb5d1fa6c5c03fe7f5c5f3fe5463ebd79da4bc33e85e",
+      "wflevels/feature_studies/capture.py": "70d27791939ccc598738b14e6dcf66ecbe44e2157d758716b20fd58c5b48f15d",
+      "wflevels/feature_studies/generate.py": "7a3f77c807ece2005045c84ee5a121e62df2c47a9911b07f739e5a197d5613bf",
+      "wflevels/feature_studies/scene.py": "28d4b27b06fe4aafa7ddfc1e5f0f40ab4eb11107de58d449e7be757c2b7a461d",
+      "wflevels/feature_studies/study_footprint.py": "07852a7634f5214d9ea637684f2fc0f92da0a44a242d4d1ec99a60b448839d22"
+    },
+    "inputs": [
+      "wflevels/feature_studies/scene.py",
+      "wflevels/feature_studies/generate.py",
+      "wflevels/feature_studies/study_footprint.py",
+      "wflevels/build-study.py",
+      "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt",
+      "wflevels/baseline/generate.py",
+      "wflevels/baseline/prepare_assets.py",
+      "wflevels/baseline/baseline.json",
+      "wflevels/feature_studies/capture.py"
+    ],
+    "output_hash": "b08ef97d6680f44c3428d85b087dfec53216560c1a555bd2c9b7f55fd71eae20",
+    "source": "docs/release-2/captures/studies/study_footprint.webp",
+    "source_hash": "b08ef97d6680f44c3428d85b087dfec53216560c1a555bd2c9b7f55fd71eae20"
+  },
   "study_garage": {
     "input_hashes": {
       "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt": "8672998fe5e34e713af2e3a324cbc263ab18510aa8634b0e0f88963abbebe5f0",
-      "wflevels/build-study.py": "3618fb4767e27d53e34921b901690c83f2d249f59687f138e8b03b3861aaeee2",
-      "wflevels/feature_studies/capture.py": "172196fdddfeeeceff4b3cb90c39922a3b4cd9d5272c7f1f05c841e9119916f6",
+      "wflevels/build-study.py": "0d34cf3060de38671980fb5d1fa6c5c03fe7f5c5f3fe5463ebd79da4bc33e85e",
+      "wflevels/feature_studies/capture.py": "70d27791939ccc598738b14e6dcf66ecbe44e2157d758716b20fd58c5b48f15d",
       "wflevels/feature_studies/generate.py": "7a3f77c807ece2005045c84ee5a121e62df2c47a9911b07f739e5a197d5613bf",
-      "wflevels/feature_studies/scene.py": "9156ef2705304ce532954ecba51cf5c410d16d59e13987d9270a5b94630343d9",
+      "wflevels/feature_studies/scene.py": "28d4b27b06fe4aafa7ddfc1e5f0f40ab4eb11107de58d449e7be757c2b7a461d",
       "wflevels/feature_studies/study_garage.py": "263bc488ac18c52dabe458ee5362e08a5346344afa01e3b5a566f1859b626dc1",
       "wflevels/feature_studies/surface.py": "fa5f7746ec379b644c54c88ac2a8a753926360e56c736d9e77cbdfb4ed1ab672"
     },
@@ -1902,10 +2061,10 @@
   "study_glasswing": {
     "input_hashes": {
       "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt": "8672998fe5e34e713af2e3a324cbc263ab18510aa8634b0e0f88963abbebe5f0",
-      "wflevels/build-study.py": "3618fb4767e27d53e34921b901690c83f2d249f59687f138e8b03b3861aaeee2",
-      "wflevels/feature_studies/capture.py": "172196fdddfeeeceff4b3cb90c39922a3b4cd9d5272c7f1f05c841e9119916f6",
+      "wflevels/build-study.py": "0d34cf3060de38671980fb5d1fa6c5c03fe7f5c5f3fe5463ebd79da4bc33e85e",
+      "wflevels/feature_studies/capture.py": "70d27791939ccc598738b14e6dcf66ecbe44e2157d758716b20fd58c5b48f15d",
       "wflevels/feature_studies/generate.py": "7a3f77c807ece2005045c84ee5a121e62df2c47a9911b07f739e5a197d5613bf",
-      "wflevels/feature_studies/scene.py": "9156ef2705304ce532954ecba51cf5c410d16d59e13987d9270a5b94630343d9",
+      "wflevels/feature_studies/scene.py": "28d4b27b06fe4aafa7ddfc1e5f0f40ab4eb11107de58d449e7be757c2b7a461d",
       "wflevels/feature_studies/study_glasswing.py": "9a5f328324beef6f152e765ac9fa2cd22a0f1eaa3b67038ebd101cefca633f28"
     },
     "inputs": [
@@ -1923,10 +2082,10 @@
   "study_hatchery": {
     "input_hashes": {
       "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt": "8672998fe5e34e713af2e3a324cbc263ab18510aa8634b0e0f88963abbebe5f0",
-      "wflevels/build-study.py": "3618fb4767e27d53e34921b901690c83f2d249f59687f138e8b03b3861aaeee2",
-      "wflevels/feature_studies/capture.py": "172196fdddfeeeceff4b3cb90c39922a3b4cd9d5272c7f1f05c841e9119916f6",
+      "wflevels/build-study.py": "0d34cf3060de38671980fb5d1fa6c5c03fe7f5c5f3fe5463ebd79da4bc33e85e",
+      "wflevels/feature_studies/capture.py": "70d27791939ccc598738b14e6dcf66ecbe44e2157d758716b20fd58c5b48f15d",
       "wflevels/feature_studies/generate.py": "7a3f77c807ece2005045c84ee5a121e62df2c47a9911b07f739e5a197d5613bf",
-      "wflevels/feature_studies/scene.py": "9156ef2705304ce532954ecba51cf5c410d16d59e13987d9270a5b94630343d9",
+      "wflevels/feature_studies/scene.py": "28d4b27b06fe4aafa7ddfc1e5f0f40ab4eb11107de58d449e7be757c2b7a461d",
       "wflevels/feature_studies/study_hatchery.py": "20d1c85d7f636a1ff19e3306181160d96d584916ef1f6fd4a1757e8d8529844d"
     },
     "inputs": [
@@ -1937,17 +2096,17 @@
       "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt",
       "wflevels/feature_studies/capture.py"
     ],
-    "output_hash": "694ff6088ffc9644a5419153c23d08ab70e7dd10823bd24149d73ff342be4ac6",
+    "output_hash": "be23261e5f2e1f202d538f20a4a8ca35a6c53300021807f79e0647d98af7b880",
     "source": "docs/release-2/captures/studies/study_hatchery.webp",
-    "source_hash": "694ff6088ffc9644a5419153c23d08ab70e7dd10823bd24149d73ff342be4ac6"
+    "source_hash": "be23261e5f2e1f202d538f20a4a8ca35a6c53300021807f79e0647d98af7b880"
   },
   "study_hollow": {
     "input_hashes": {
       "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt": "8672998fe5e34e713af2e3a324cbc263ab18510aa8634b0e0f88963abbebe5f0",
-      "wflevels/build-study.py": "3618fb4767e27d53e34921b901690c83f2d249f59687f138e8b03b3861aaeee2",
-      "wflevels/feature_studies/capture.py": "172196fdddfeeeceff4b3cb90c39922a3b4cd9d5272c7f1f05c841e9119916f6",
+      "wflevels/build-study.py": "0d34cf3060de38671980fb5d1fa6c5c03fe7f5c5f3fe5463ebd79da4bc33e85e",
+      "wflevels/feature_studies/capture.py": "70d27791939ccc598738b14e6dcf66ecbe44e2157d758716b20fd58c5b48f15d",
       "wflevels/feature_studies/generate.py": "7a3f77c807ece2005045c84ee5a121e62df2c47a9911b07f739e5a197d5613bf",
-      "wflevels/feature_studies/scene.py": "9156ef2705304ce532954ecba51cf5c410d16d59e13987d9270a5b94630343d9",
+      "wflevels/feature_studies/scene.py": "28d4b27b06fe4aafa7ddfc1e5f0f40ab4eb11107de58d449e7be757c2b7a461d",
       "wflevels/feature_studies/study_hollow.py": "8eaee1c764f3884ed662696d77c20ab86c896f05140e010428228536d732fc90"
     },
     "inputs": [
@@ -1962,14 +2121,35 @@
     "source": "docs/release-2/captures/studies/study_hollow.webp",
     "source_hash": "66b9a70e1620f4f751ae1ecd1d22c7583ce0009062d2019e5d44323de4392131"
   },
+  "study_impact": {
+    "input_hashes": {
+      "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt": "8672998fe5e34e713af2e3a324cbc263ab18510aa8634b0e0f88963abbebe5f0",
+      "wflevels/build-study.py": "0d34cf3060de38671980fb5d1fa6c5c03fe7f5c5f3fe5463ebd79da4bc33e85e",
+      "wflevels/feature_studies/capture.py": "70d27791939ccc598738b14e6dcf66ecbe44e2157d758716b20fd58c5b48f15d",
+      "wflevels/feature_studies/generate.py": "7a3f77c807ece2005045c84ee5a121e62df2c47a9911b07f739e5a197d5613bf",
+      "wflevels/feature_studies/scene.py": "28d4b27b06fe4aafa7ddfc1e5f0f40ab4eb11107de58d449e7be757c2b7a461d",
+      "wflevels/feature_studies/study_impact.py": "493cd19ab116f7b87a874af1ddc15f7b8d4240093e7e6a715fb0acea9ab0f5ad"
+    },
+    "inputs": [
+      "wflevels/feature_studies/scene.py",
+      "wflevels/feature_studies/generate.py",
+      "wflevels/feature_studies/study_impact.py",
+      "wflevels/build-study.py",
+      "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt",
+      "wflevels/feature_studies/capture.py"
+    ],
+    "output_hash": "f8445c6209c7f780c496180a12b1fd58fd5a624fae165ccd5795580ddd89c027",
+    "source": "docs/release-2/captures/studies/study_impact.webp",
+    "source_hash": "f8445c6209c7f780c496180a12b1fd58fd5a624fae165ccd5795580ddd89c027"
+  },
   "study_loom": {
     "input_hashes": {
       "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt": "8672998fe5e34e713af2e3a324cbc263ab18510aa8634b0e0f88963abbebe5f0",
-      "wflevels/build-study.py": "3618fb4767e27d53e34921b901690c83f2d249f59687f138e8b03b3861aaeee2",
-      "wflevels/feature_studies/capture.py": "172196fdddfeeeceff4b3cb90c39922a3b4cd9d5272c7f1f05c841e9119916f6",
+      "wflevels/build-study.py": "0d34cf3060de38671980fb5d1fa6c5c03fe7f5c5f3fe5463ebd79da4bc33e85e",
+      "wflevels/feature_studies/capture.py": "70d27791939ccc598738b14e6dcf66ecbe44e2157d758716b20fd58c5b48f15d",
       "wflevels/feature_studies/fabric.py": "21adc27afafcbf0df9707c043bd0842497942fa1ab5963d0d83d45d389844287",
       "wflevels/feature_studies/generate.py": "7a3f77c807ece2005045c84ee5a121e62df2c47a9911b07f739e5a197d5613bf",
-      "wflevels/feature_studies/scene.py": "9156ef2705304ce532954ecba51cf5c410d16d59e13987d9270a5b94630343d9",
+      "wflevels/feature_studies/scene.py": "28d4b27b06fe4aafa7ddfc1e5f0f40ab4eb11107de58d449e7be757c2b7a461d",
       "wflevels/feature_studies/study_loom.py": "43a752f870cb9491b3b93870f689c5200882767910d592aa81a4591c296a896f"
     },
     "inputs": [
@@ -1988,10 +2168,10 @@
   "study_pearl": {
     "input_hashes": {
       "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt": "8672998fe5e34e713af2e3a324cbc263ab18510aa8634b0e0f88963abbebe5f0",
-      "wflevels/build-study.py": "3618fb4767e27d53e34921b901690c83f2d249f59687f138e8b03b3861aaeee2",
-      "wflevels/feature_studies/capture.py": "172196fdddfeeeceff4b3cb90c39922a3b4cd9d5272c7f1f05c841e9119916f6",
+      "wflevels/build-study.py": "0d34cf3060de38671980fb5d1fa6c5c03fe7f5c5f3fe5463ebd79da4bc33e85e",
+      "wflevels/feature_studies/capture.py": "70d27791939ccc598738b14e6dcf66ecbe44e2157d758716b20fd58c5b48f15d",
       "wflevels/feature_studies/generate.py": "7a3f77c807ece2005045c84ee5a121e62df2c47a9911b07f739e5a197d5613bf",
-      "wflevels/feature_studies/scene.py": "9156ef2705304ce532954ecba51cf5c410d16d59e13987d9270a5b94630343d9",
+      "wflevels/feature_studies/scene.py": "28d4b27b06fe4aafa7ddfc1e5f0f40ab4eb11107de58d449e7be757c2b7a461d",
       "wflevels/feature_studies/study_pearl.py": "efada98722693fdf50c8aa3622ec27a38360046da2c295bb97208ee47e13b675",
       "wflevels/feature_studies/surface.py": "fa5f7746ec379b644c54c88ac2a8a753926360e56c736d9e77cbdfb4ed1ab672"
     },
@@ -2011,10 +2191,10 @@
   "study_rain": {
     "input_hashes": {
       "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt": "8672998fe5e34e713af2e3a324cbc263ab18510aa8634b0e0f88963abbebe5f0",
-      "wflevels/build-study.py": "3618fb4767e27d53e34921b901690c83f2d249f59687f138e8b03b3861aaeee2",
-      "wflevels/feature_studies/capture.py": "172196fdddfeeeceff4b3cb90c39922a3b4cd9d5272c7f1f05c841e9119916f6",
+      "wflevels/build-study.py": "0d34cf3060de38671980fb5d1fa6c5c03fe7f5c5f3fe5463ebd79da4bc33e85e",
+      "wflevels/feature_studies/capture.py": "70d27791939ccc598738b14e6dcf66ecbe44e2157d758716b20fd58c5b48f15d",
       "wflevels/feature_studies/generate.py": "7a3f77c807ece2005045c84ee5a121e62df2c47a9911b07f739e5a197d5613bf",
-      "wflevels/feature_studies/scene.py": "9156ef2705304ce532954ecba51cf5c410d16d59e13987d9270a5b94630343d9",
+      "wflevels/feature_studies/scene.py": "28d4b27b06fe4aafa7ddfc1e5f0f40ab4eb11107de58d449e7be757c2b7a461d",
       "wflevels/feature_studies/study_rain.py": "d30f97a2f2f06f7a7f93e8a2ac8665b3fa1da91544a0df9c8579e354eb2d87d1",
       "wflevels/feature_studies/surface.py": "fa5f7746ec379b644c54c88ac2a8a753926360e56c736d9e77cbdfb4ed1ab672"
     },
@@ -2031,13 +2211,34 @@
     "source": "docs/release-2/captures/studies/study_rain.webp",
     "source_hash": "69d59a4f20e6026a2c136e8cc59dcc3ea4575e13a83985f47150703db0ae7a44"
   },
+  "study_reeds": {
+    "input_hashes": {
+      "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt": "8672998fe5e34e713af2e3a324cbc263ab18510aa8634b0e0f88963abbebe5f0",
+      "wflevels/build-study.py": "0d34cf3060de38671980fb5d1fa6c5c03fe7f5c5f3fe5463ebd79da4bc33e85e",
+      "wflevels/feature_studies/capture.py": "70d27791939ccc598738b14e6dcf66ecbe44e2157d758716b20fd58c5b48f15d",
+      "wflevels/feature_studies/generate.py": "7a3f77c807ece2005045c84ee5a121e62df2c47a9911b07f739e5a197d5613bf",
+      "wflevels/feature_studies/scene.py": "28d4b27b06fe4aafa7ddfc1e5f0f40ab4eb11107de58d449e7be757c2b7a461d",
+      "wflevels/feature_studies/study_reeds.py": "cd97e7ca674c18a862b93b6e77ba20fb733da6913b012cb12ac2c1c352ff5a3b"
+    },
+    "inputs": [
+      "wflevels/feature_studies/scene.py",
+      "wflevels/feature_studies/generate.py",
+      "wflevels/feature_studies/study_reeds.py",
+      "wflevels/build-study.py",
+      "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt",
+      "wflevels/feature_studies/capture.py"
+    ],
+    "output_hash": "08b4c1818908c7caa2acc8be8c8b85e2fb7ced30b4949933194bc64393fb2b52",
+    "source": "docs/release-2/captures/studies/study_reeds.webp",
+    "source_hash": "08b4c1818908c7caa2acc8be8c8b85e2fb7ced30b4949933194bc64393fb2b52"
+  },
   "study_saturn": {
     "input_hashes": {
       "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt": "8672998fe5e34e713af2e3a324cbc263ab18510aa8634b0e0f88963abbebe5f0",
-      "wflevels/build-study.py": "3618fb4767e27d53e34921b901690c83f2d249f59687f138e8b03b3861aaeee2",
-      "wflevels/feature_studies/capture.py": "172196fdddfeeeceff4b3cb90c39922a3b4cd9d5272c7f1f05c841e9119916f6",
+      "wflevels/build-study.py": "0d34cf3060de38671980fb5d1fa6c5c03fe7f5c5f3fe5463ebd79da4bc33e85e",
+      "wflevels/feature_studies/capture.py": "70d27791939ccc598738b14e6dcf66ecbe44e2157d758716b20fd58c5b48f15d",
       "wflevels/feature_studies/generate.py": "7a3f77c807ece2005045c84ee5a121e62df2c47a9911b07f739e5a197d5613bf",
-      "wflevels/feature_studies/scene.py": "9156ef2705304ce532954ecba51cf5c410d16d59e13987d9270a5b94630343d9",
+      "wflevels/feature_studies/scene.py": "28d4b27b06fe4aafa7ddfc1e5f0f40ab4eb11107de58d449e7be757c2b7a461d",
       "wflevels/feature_studies/study_saturn.py": "92a83dd9126b1b35ad1015b7771a08a6786a9d80d0ad1983b17615bd3232d05e"
     },
     "inputs": [
@@ -2055,10 +2256,10 @@
   "study_scales": {
     "input_hashes": {
       "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt": "8672998fe5e34e713af2e3a324cbc263ab18510aa8634b0e0f88963abbebe5f0",
-      "wflevels/build-study.py": "3618fb4767e27d53e34921b901690c83f2d249f59687f138e8b03b3861aaeee2",
-      "wflevels/feature_studies/capture.py": "172196fdddfeeeceff4b3cb90c39922a3b4cd9d5272c7f1f05c841e9119916f6",
+      "wflevels/build-study.py": "0d34cf3060de38671980fb5d1fa6c5c03fe7f5c5f3fe5463ebd79da4bc33e85e",
+      "wflevels/feature_studies/capture.py": "70d27791939ccc598738b14e6dcf66ecbe44e2157d758716b20fd58c5b48f15d",
       "wflevels/feature_studies/generate.py": "7a3f77c807ece2005045c84ee5a121e62df2c47a9911b07f739e5a197d5613bf",
-      "wflevels/feature_studies/scene.py": "9156ef2705304ce532954ecba51cf5c410d16d59e13987d9270a5b94630343d9",
+      "wflevels/feature_studies/scene.py": "28d4b27b06fe4aafa7ddfc1e5f0f40ab4eb11107de58d449e7be757c2b7a461d",
       "wflevels/feature_studies/study_scales.py": "0165ef78b448c4f5324aff7ef92530cb0991ddbd19c281562277261ee9eaed69"
     },
     "inputs": [
@@ -2076,10 +2277,10 @@
   "study_striker": {
     "input_hashes": {
       "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt": "8672998fe5e34e713af2e3a324cbc263ab18510aa8634b0e0f88963abbebe5f0",
-      "wflevels/build-study.py": "3618fb4767e27d53e34921b901690c83f2d249f59687f138e8b03b3861aaeee2",
-      "wflevels/feature_studies/capture.py": "172196fdddfeeeceff4b3cb90c39922a3b4cd9d5272c7f1f05c841e9119916f6",
+      "wflevels/build-study.py": "0d34cf3060de38671980fb5d1fa6c5c03fe7f5c5f3fe5463ebd79da4bc33e85e",
+      "wflevels/feature_studies/capture.py": "70d27791939ccc598738b14e6dcf66ecbe44e2157d758716b20fd58c5b48f15d",
       "wflevels/feature_studies/generate.py": "7a3f77c807ece2005045c84ee5a121e62df2c47a9911b07f739e5a197d5613bf",
-      "wflevels/feature_studies/scene.py": "9156ef2705304ce532954ecba51cf5c410d16d59e13987d9270a5b94630343d9",
+      "wflevels/feature_studies/scene.py": "28d4b27b06fe4aafa7ddfc1e5f0f40ab4eb11107de58d449e7be757c2b7a461d",
       "wflevels/feature_studies/study_striker.py": "11be21013a6244d4be32791ef9fc9577057c1817d44392000cbc314abb2c1279"
     },
     "inputs": [
@@ -2097,11 +2298,11 @@
   "study_tide": {
     "input_hashes": {
       "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt": "8672998fe5e34e713af2e3a324cbc263ab18510aa8634b0e0f88963abbebe5f0",
-      "wflevels/build-study.py": "3618fb4767e27d53e34921b901690c83f2d249f59687f138e8b03b3861aaeee2",
-      "wflevels/feature_studies/capture.py": "172196fdddfeeeceff4b3cb90c39922a3b4cd9d5272c7f1f05c841e9119916f6",
+      "wflevels/build-study.py": "0d34cf3060de38671980fb5d1fa6c5c03fe7f5c5f3fe5463ebd79da4bc33e85e",
+      "wflevels/feature_studies/capture.py": "70d27791939ccc598738b14e6dcf66ecbe44e2157d758716b20fd58c5b48f15d",
       "wflevels/feature_studies/fabric.py": "21adc27afafcbf0df9707c043bd0842497942fa1ab5963d0d83d45d389844287",
       "wflevels/feature_studies/generate.py": "7a3f77c807ece2005045c84ee5a121e62df2c47a9911b07f739e5a197d5613bf",
-      "wflevels/feature_studies/scene.py": "9156ef2705304ce532954ecba51cf5c410d16d59e13987d9270a5b94630343d9",
+      "wflevels/feature_studies/scene.py": "28d4b27b06fe4aafa7ddfc1e5f0f40ab4eb11107de58d449e7be757c2b7a461d",
       "wflevels/feature_studies/study_tide.py": "ec420066e484a7775b5ac4bb6062397a3a42bea433355ea7288268b853f91122",
       "wflevels/feature_studies/surface.py": "fa5f7746ec379b644c54c88ac2a8a753926360e56c736d9e77cbdfb4ed1ab672"
     },
@@ -2118,6 +2319,27 @@
     "output_hash": "c002aa47408bf375ae491dcf610e0fffccb6ef0dd6b610836736ee5a3fb53992",
     "source": "docs/release-2/captures/studies/study_tide.webp",
     "source_hash": "c002aa47408bf375ae491dcf610e0fffccb6ef0dd6b610836736ee5a3fb53992"
+  },
+  "study_tug": {
+    "input_hashes": {
+      "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt": "8672998fe5e34e713af2e3a324cbc263ab18510aa8634b0e0f88963abbebe5f0",
+      "wflevels/build-study.py": "0d34cf3060de38671980fb5d1fa6c5c03fe7f5c5f3fe5463ebd79da4bc33e85e",
+      "wflevels/feature_studies/capture.py": "70d27791939ccc598738b14e6dcf66ecbe44e2157d758716b20fd58c5b48f15d",
+      "wflevels/feature_studies/generate.py": "7a3f77c807ece2005045c84ee5a121e62df2c47a9911b07f739e5a197d5613bf",
+      "wflevels/feature_studies/scene.py": "28d4b27b06fe4aafa7ddfc1e5f0f40ab4eb11107de58d449e7be757c2b7a461d",
+      "wflevels/feature_studies/study_tug.py": "472b7e5d3595c510f30a5be1e6600e43907b842dfc6ff82d46f82a161981240f"
+    },
+    "inputs": [
+      "wflevels/feature_studies/scene.py",
+      "wflevels/feature_studies/generate.py",
+      "wflevels/feature_studies/study_tug.py",
+      "wflevels/build-study.py",
+      "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt",
+      "wflevels/feature_studies/capture.py"
+    ],
+    "output_hash": "76d401458c9b1300b8a83f548357c9c96d3f2441f4fa2772f258cd584a0c88a1",
+    "source": "docs/release-2/captures/studies/study_tug.webp",
+    "source_hash": "76d401458c9b1300b8a83f548357c9c96d3f2441f4fa2772f258cd584a0c88a1"
   },
   "style_flat_anime": {
     "output_hash": "b5d898d01318002c8040445698b4f781a6ee3c0eda254081729b2468292e213e",

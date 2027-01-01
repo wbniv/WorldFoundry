@@ -5,7 +5,7 @@ function enableLevel({card,id,image,img,button}){
   card.dataset.level=id;
   const zoom=document.createElement('button');
   zoom.className='enlarge';
-  zoom.setAttribute('aria-label','Enlarge '+title);
+  zoom.setAttribute('aria-label','Enlarge '+launchTitles[id]);
   zoom.textContent='⤢';
   zoom.onclick=button.onclick;
   const label='Play '+launchTitles[id];
@@ -149,6 +149,7 @@ function launch({card,button,img,image,id,zoom}){
   window.addEventListener('message',e=>{
     if(!player || e.origin!==location.origin || e.source!==player.frame.contentWindow ||
        e.data?.type!=='wf-gallery' || e.data.instance!==player.instanceId) return;
+    if(e.data.event==='progress' && !drawn) status.textContent=e.data.message;
     if(e.data.event==='frame'){drawn=true;reveal()}
     if(e.data.event==='close') close();
   },{signal});

@@ -25,7 +25,7 @@ window.framesDrawn=0;
 window.Module={canvas,noInitialRun:true,
   onRuntimeInitialized(){
     Module.FS_createDataFile('/'+name,null,bytes,true,true,true);
-    Module.callMain(['-L/'+name,'-width=960','-height=540','--no-fps']);
+    Module.callMain(['-L/'+name,'-width=960','-height=540','--no-fps',...(window.overrides || [])]);
   },
   postMainLoop(){
     window.stats=meter();
@@ -46,10 +46,18 @@ document.body.append(game);
 </script>"""
 
 
-def run(browser, name):
+def run(browser, name, *, overrides=(), inspect=None, save=True):
     tab = browser.new_page(viewport={"width": 960, "height": 540})
     errors = []
     tab.on("pageerror", lambda e: errors.append(str(e)))
+    tab.on(
+        "console",
+        lambda m: (
+            errors.append(m.text[:160])
+            if m.text.lower().startswith(("zforth error", "zforth compile error"))
+            else None
+        ),
+    )
     routes = {
         "wf_game.js": WEB / "wf_game.js",
         "wf_game.wasm": WEB / "wf_game.wasm",
@@ -68,9 +76,14 @@ def run(browser, name):
             route.abort()
 
     tab.route("**/*", serve)
+    tab.add_init_script("window.overrides=" + json.dumps(overrides))
     try:
         tab.goto("http://localhost/#" + name)
-        tab.wait_for_function("window.poster || false", timeout=60000)
+        tab.wait_for_function("window.framesDrawn >= 4", timeout=60000)
+        start = tab.evaluate("Module._wf_read_mailbox(710)")
+        tab.wait_for_function(
+            "t => Module._wf_read_mailbox(710)>t", arg=start, timeout=12000
+        )
         poster = tab.evaluate("poster")
         if errors or not poster.startswith("data:image/webp;base64,"):
             raise RuntimeError((name, errors))
@@ -96,8 +109,15 @@ def run(browser, name):
                 name != "study_canyon" and before["triangles"] != after["triangles"]
             ):
                 raise RuntimeError("No measured improvement for " + name)
+        if inspect:
+            inspect(tab)
+        if errors:
+            raise RuntimeError((name, errors))
         print(name, tab.evaluate("stats"), flush=True)
-        (POSTERS / (name + ".webp")).write_bytes(base64.b64decode(poster.split(",")[1]))
+        image = base64.b64decode(poster.split(",")[1])
+        if save:
+            (POSTERS / (name + ".webp")).write_bytes(image)
+        return image
     finally:
         tab.close()
 

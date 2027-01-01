@@ -1,6 +1,20 @@
 .fallback{display:none}
-#stage:not(:fullscreen) canvas{aspect-ratio:16/9}
+#stage:not(:fullscreen) #canvas{aspect-ratio:16/9}
 #touch{background:#201b18;border-color:#574238}
 #touch .primary{background:#c72318;color:white;border-color:#ff6858}
 #stage{position:relative}
+.study .actions svg,.study .actions .symbol{display:none}
+.study .actions button{width:clamp(44px,11vw,64px);height:clamp(44px,11vw,64px);min-width:0;padding:0}
+.study .actions .caption{top:50%;transform:translate(-50%,-50%);color:white;font-weight:650;font-size:clamp(10px,2.6vw,13px)}
 .draw-meter{position:absolute;top:8px;right:8px;padding:4px 9px;border-radius:5px;background:#201b18;color:white;font:14px/1.4 monospace;pointer-events:none}
+.study-controls{position:absolute;top:6px;right:6px;max-width:calc(100% - 12px);display:flex;gap:6px;align-items:center;padding:4px 7px;background:rgba(22,17,15,.91);color:#fff3df;border:1px solid #775449;border-radius:9px;font:600 clamp(11px,1.6vw,14px)/1.4 system-ui;font-variant-numeric:tabular-nums}
+.study-controls button{padding:4px 10px;min-height:36px;border-radius:6px;background:#af2b1a;color:white}
+.study-controls button:disabled{opacity:.58}
+.study-controls input{accent-color:#ff683f;width:min(30vw,180px)}
+.comparing #canvas{transform:translateX(-25%) scale(.5)}
+.comparing .comparison{top:0;right:0;width:50%;height:calc(100% - var(--pad-size) - 16px - env(safe-area-inset-bottom,0px));border:none;border-radius:0;padding:0;background:transparent}
+.comparison video{width:100%;aspect-ratio:16/9}
+.comparing .comparison button{position:absolute;top:4px;right:4px;z-index:1}
+.study-controls div canvas{display:block;width:min(35vw,256px);height:auto}
+.study-controls strong{display:block;margin:4px 0}
+@media(max-width:540px){.study-controls{gap:4px}.study-controls button{padding:3px 7px}}
