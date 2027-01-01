@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2027-01-01](https://github.com/wbniv/WorldFoundry/commit/f337d2771) | Move the entire Demos catalog off the release page and link to the separate gallery |
 | [2027-01-01](https://github.com/wbniv/WorldFoundry/commit/d005ad657) | Document the separate playable gallery, scene coverage and deployment checks |
 | [2027-01-01](https://github.com/wbniv/WorldFoundry/commit/4ed4b1eac) | Show phone control and on-demand Blender scenes in the WF 2.0 gallery |
 | [2027-01-01](https://github.com/wbniv/WorldFoundry/commit/02c0c4b6c) | Refresh the 2.0 inventory with skeletal rigging and audio-reactive screensavers |
@@ -24,6 +25,10 @@
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/95d80db8c) | Plan the World Foundry 2.0 feature page and release review |
 
 <!--history-meta v1
+f337d2771	author	Will Norris
+f337d2771	added	2
+f337d2771	deleted	2
+f337d2771	files	1
 d005ad657	author	Will Norris
 d005ad657	added	3
 d005ad657	deleted	1

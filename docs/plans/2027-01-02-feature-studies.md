@@ -1,0 +1,143 @@
+# World Foundry 2.0 · One study per playable feature
+
+**Plan for the playable gallery · 2 January 2027**
+
+Give each of the **34 cards in Features in action** its own small World Foundry level. Build **32 new scenes** and develop the two existing studies, **Spotted ray** and **Three pines**. Each one should give a visitor something fun to try and a clear answer to “What just changed?”
+
+The [72 regular demos](../release-2/demos.js) keep their own section and their own levels. The [release page](2026-12-31-world-foundry-2-release-page.md) keeps all 92 feature cards and its image viewer. The other 58 cards stay there. If another feature becomes playable later, give it a study of its own.
+
+## First build · Pocket Saturn
+
+**Calculated shadows.** A little ringed planet hangs on the wall of a dark workshop. Slide a lamp sideways and the ring slips off. Line the two up again, then swing the camera around to see the trick. Four pieces of brass hang at different depths between a single lamp and the wall.
+
+[Try the interactive shadow sketch](2027-01-02-feature-studies/pocket-saturn.html)
+
+Drag the lamp slider, press **Align**, then switch **Shadows** off. This planning diagram projects the shapes from a point light. The final card will run the same experiment with [World Foundry lamps and blockers](../howto/lighting.md#lamps-in-a-place).
+
+1. Frame the lit wall with the camera on the receiver side of the props, looking toward the wall. Start aligned. Hold for a beat, sweep the lamp far enough to separate the silhouettes, then ease it home. Any movement input takes control immediately.
+2. Put a steeply tilted ring nearest the lamp, then a sphere, a capsule for the probe and a disc for the moon. That uses the room’s four blockers. Give each a matching visible prop. Keep the orbit lines on the wall separate from the shadows.
+3. Bind left and right to lamp travel, **Action** to align and **View** to the side camera. Expose lamp position, sweep and shadows as live settings. Keep the lamp within its room. With shadows off the planet must vanish while the light pool and brass pieces remain.
+4. Compare the authored setup in Blender and the running level at center and both extremes. Capture the aligned opening frame and the side view. Check the real blocker silhouettes and softness before choosing the final tilt and travel.
+
+## What to borrow from the ray
+
+[![The spotted ray lifting its wings above the seabed in World Foundry](2026-12-21-unified-animation/ray.png)](2026-12-21-unified-animation/ray.mp4)
+
+[Watch the three-second swim cycle](2026-12-21-unified-animation/ray.mp4). The inner wing lifts first, the tip follows and a ripple runs off the trailing edge. One animal fills the frame. You can see where to look before you know what a weighted joint is. The [rigging study](2026-12-21-unified-animation.md) already does that well.
+
+- **Show the effect on entry.** Compose a strong first frame at card size. Start a short repeatable action without making the visitor hunt through a scene. For an input study, show the target and the first instruction immediately.
+- **Give the visitor one good verb.** Slide the lamp, fold a wing, drop a weight. Put a short hint next to the player. Support keyboard and touch where applicable. Let the visitor pause, compare and reset to the same camera, seed and phase.
+- **Change one thing at a time.** Make each independent effect switchable through live level settings in the same build. Hold the other conditions steady. For optimizations the picture should stay the same, so show real work counts alongside it.
+- **Let the engine do the work.** Share proven scripts, materials, exporters and build helpers. Author the subject, action and composition for each study. A new ID or camera angle on a regular demo does not qualify.
+
+## The 34 studies
+
+The names below are working titles. The **feature name** remains the card heading. Each row describes the moment a visitor should be able to reproduce. The controls and measurements are proposed until verified on the target runtime.
+
+### Materials and surfaces · 8
+
+| Feature | Study and level ID | What to try and what to look for |
+|---|---|---|
+| Impasto shading | **Painted tide** · `study_tide` | Rake a light across a curling wave made of thick, curved strokes. Turn relief off at the crest. The same painted marks stay in place while their glints disappear. |
+| Cel shading | **Paper dragon** · `study_dragon` | Turn a folded dragon under a lamp. Step the shade bands across its cheeks while the pearl in its claws stays smoothly lit. Switch only the dragon’s material. |
+| Watercolor wash | **Rain on rice paper** · `study_rain` | Pull the wash from dry to saturated on a branch of persimmons. Watch the pigment at the fruit edges against the paper. Hold the branch and lighting still. |
+| Phong highlights | **Black pearl** · `study_pearl` | Steer a small light across a polished pearl in an open shell. Toggle its specular response and follow the bright spot across the curved surface. |
+| Brushed metal | **Twin cymbals** · `study_cymbals` | Tilt two matching cymbals under one point lamp. Switch one from round to stretched highlights. The other remains a reference. |
+| Translucent materials | **Glasswing** · `study_glasswing` | Fold tinted glass wings over a patterned tile. Vary opacity and inspect a single layer, the overlap and an uncovered stripe. Check both drawing orders as the wings cross. |
+| Deformed surfaces | **Silver drum** · `study_drum` | Strike a taut metal membrane. Follow the moving highlight over the ripples. Freeze a crest and inspect the new face normals against the tilted surface. |
+| Mipmapping | **Endless loom** · `study_loom` | Glide low along a receding woven runner. Toggle mipmapping and replay the glide. Watch the distant threads shimmer or settle while the nearest stitches stay legible. |
+
+### Light and time · 6
+
+| Feature | Study and level ID | What to try and what to look for |
+|---|---|---|
+| Calculated shadows | **Pocket Saturn** · `study_saturn` | Slide the lamp until the ring leaves the planet. Turn the shadows off, then look behind the illusion. |
+| Local lamps | **Firefly searchlight** · `study_firefly` | Aim a tiny lantern at rows of mushrooms. Narrow the cone to pick one out, then shorten its reach until the back row goes dark. |
+| Strip lights | **Midnight garage** · `study_garage` | Stretch a point lamp into a long bar above a lacquered fender. Its reflection draws a long ribbon while the matte floor still receives light from the center. Keep the material fixed. |
+| Ambient light from Blender | **Porcelain hollow** · `study_hollow` | Open the shaded folds of a curled porcelain fox with fill light. Toggle between zero and the exported Blender ambient value. Match the inner ear against the authored reference with the key fixed. |
+| Key lighting | **Basalt giant** · `study_basalt` | Swing a directional light across a chiseled face. Watch the nose and eye sockets exchange light and shade. Two distant carvings respond in parallel at fixed ambient light. |
+| Time of day | **The last ferry** · `study_ferry` | Scrub the Clocks preview hour on a miniature harbor through dusk and midnight. The sun falls and pier lights wake. Return to device time and confirm the system clock never changed. |
+
+### Visibility and rendering cost · 4
+
+| Feature | Study and level ID | What to try and what to look for |
+|---|---|---|
+| Backface culling | **Vanishing fan** · `study_fan` | Turn a fan of single-sided copper petals through half a turn. Each vanishes as its back faces you. A second fan with reverse faces stays visible. Pause and inspect the normal arrows. |
+| Static mesh culling | **Lantern canyon** · `study_canyon` | Ride a bend between banks of lanterns. Freeze near the bend and toggle frustum culling. Groups outside the camera drop out of the submission count while the visible street stays intact. |
+| Static mesh batching | **A thousand scales** · `study_scales` | Drift over a mosaic fish made of separate compatible opaque tiles. Toggle runtime OpenGL batching. The same visible triangles take fewer draw calls. Keep culling fixed. |
+| Light filtering | **Stained glass avenue** · `study_avenue` | Track a row of shop windows with small, separated pools of light. Switch per-draw filtering. Compare the number of lamp assignments at the same view and check that no window loses illumination. |
+
+### Motion and live objects · 6
+
+| Feature | Study and level ID | What to try and what to look for |
+|---|---|---|
+| Skeletal rigging | **Spotted ray** · `pose_ray` | Keep the existing swim. Isolate the inner joint and the delayed tip, then restore camber and the trailing wave independently. Scrub one stroke. |
+| Per-object scale | **Three pines** · `scalecard` | Keep the single shared pine mesh. Bring a height rule up behind the three trunks. Compare the authored 0.6×, 1× and 1.5× sizes with all three at 1×. |
+| Particle effects | **Snow globe** · `study_flurry` | Reverse the wind over a tiny red funicular. Isolate one of eight groups of 70 flakes, then bring back the other speeds and sway. Repeat with the same seed. |
+| Jolt Physics | **The bell striker** · `study_striker` | Release a ball onto a scripted swinging paddle. Change the release phase to hit a different bell. Verify the dynamic body rebounds from the moving collider in Jolt. |
+| Spawn templates | **Clockwork hatchery** · `study_hatchery` | Tap an empty egg cup to hatch a walking tin chick. Change the shell and hatch another. Each call to `spawn-template` creates a new actor while earlier chicks keep walking. |
+| Live level settings | **Kinetic bloom** · `study_bloom` | Open the real settings sheet beside a mechanical flower. Change petal count, opening speed and spin direction. Watch the same flower respond without restarting its cycle. |
+
+### Playing, authoring and host controls · 10
+
+These studies need the feature’s actual environment. Check each host before promising browser playback. For example, the phone study needs a TV session and a connected phone. A keyboard moving the same object would prove very little.
+
+| Feature | Study and level ID | What to try and what to look for |
+|---|---|---|
+| Browser player | **Sky courier** · `study_courier` | Fly a small glider through three mail hoops. Swap keyboard for the browser joystick, change camera and enter fullscreen without losing the current hoop. |
+| Touch controls | **Thumb harbor** · `study_tug` | Steer a tug into a striped berth with the actual touch pad. Lift a finger to stop turning. Open settings by touch, return and check that no input sticks. |
+| Phone controller | **Remote lighthouse** · `study_beacon` | Scan the TV’s QR code on a phone. Aim the beam and apply a flash pattern. Check the TV, then reconnect and read the same setting back. |
+| Audio-reactive screensavers | **Spectrum garden** · `study_reeds` | Each of eight luminous reeds bends to a separate Homeboard frequency band on Android. Feed isolated test tones, sweep the bands, then stop playback and watch the reeds settle. |
+| Frame stepping | **The instant of impact** · `study_impact` | Pause a pendulum just before it strikes a row of tiles. Step with the actual debugger transport to find first contact, then resume. Check exactly one simulation frame advances per step. |
+| Embedded rendering | **Bathysphere** · `study_depth` | Pilot a sub past a wreck in a host panel. Its depth and heading instruments follow the engine view. Resize the panel while diving and keep the live session. |
+| About sheets | **Cabinet of wonders** · `study_cabinet` | Rotate a little wind-up fossil. Open the app’s About sheet to read its specimen label and credits. Close it and return to the same specimen. |
+| Loading progress | **Unpacking the circus** · `study_circus` | Cold-load a detailed carousel in Clocks. Follow real loader events to the first spin. Repeat warm and allow quick loads to finish immediately. No added waits. |
+| Baseline level | **First footprint** · `study_footprint` | Build a new starter project from the baseline. Walk one grid square, jump onto a single added plinth and reset. Include the tiny source change that made the starter into this level. |
+| Video capture | **The flipbook** · `study_flipbook` | Record a ribbon looping through a numbered wheel with the native capture tool. Play the resulting MPEG-4 beside the same run and compare successive marks for skips. |
+
+## Build order
+
+| Phase | Work | Ready to move on when |
+|---|---|---|
+| 1 · Prove the idea | Build **Pocket Saturn** end to end, then **Vanishing fan** and **A thousand scales**. Bring the ray and pines into the same build process. | One light trick, one visible geometry rule and one invisible optimization each work on their intended renderer. All five have reproducible builds and matching covers. |
+| 2 · Complete the visual set | Build the remaining 19 studies from the first four tables in small groups. Start with **Snow globe**, **Clockwork hatchery** and **Painted tide**. | All 24 can be repeated from a known starting state. Review each at card size, in motion and in the comparison state. |
+| 3 · Demonstrate the host | During phase 1, check which hosts support the ten experiences in the last table. Build the levels with the required player, app or tool and package the verified experience for each. | Each of the ten shows the actual feature on a named host. Document any missing engine capability separately. |
+| 4 · Review the gallery | Test all enabled routes and recordings locally, then stage the private preview for review. | Every published study identifies its feature, opens its own scene or labeled recording and returns to the same card. |
+
+### How to judge the first three
+
+- **Pocket Saturn** must read as a ringed planet before anyone touches the controls. With the lamp off center the parts should look unrelated. The side view explains why. Use a real receiver and four analytic blockers throughout.
+- **Vanishing fan** uses offset petal angles so the pieces disappear in sequence. In the comparison fan, explicitly author the reverse triangles. Attach the arrows independently so they stay visible when a petal vanishes. Pause at front, edge and back. Both fans should go edge-on together. Only the single-sided one should stay invisible from behind.
+- **A thousand scales** needs separate static meshes, compatible materials and a repeatable camera move. Inspect the GL submissions before adding decoration. With the [runtime batching switch](2026-12-22-static-mesh-culling-and-batching.md) on, confirm fewer draws at equal visible triangle count and compare matched images. Report measured counts for the current view. Never animate an invented meter.
+
+For [light filtering](2026-12-24-faery-garden-light-filter-validation.md) and culling, collect the relevant work counts separately. If a browser lacks the renderer or counters, show a labeled comparison from the measured build. For performance claims, lead with FPS over time along the same moving route in both orders. Record the settings, seed, warm-up, resolution, sample windows, slowest repeatable stretch and spikes alongside the full run.
+
+## From a study to a card
+
+### Build each level independently
+
+1. Put the new scenes under `wflevels/` with their own Blender source or generator, director, level settings and short build and play instructions. Reuse the [ray generator](../../tests/fixtures/pose_ray/generate.py) and [scale generator](2026-12-31-world-foundry-2-card-artwork/scale.py) without changing the regression fixtures’ expected output. Generate separate interactive variants where needed.
+2. Give each study an optional producer in the [level build manifest](../../wflevels/build-levels.json). Track scripts, art, exported settings and tool inputs. Build its own `<id>-standalone.iff` in isolation. A second build with unchanged inputs should do no work. Changing one study should rebuild only its affected outputs and media. Keep these studies out of ordinary game menus and unrelated `cd.iff` packages.
+3. Use existing features such as [template spawning](2026-06-13-spawn-template-forth-primitive.md), [mipmapping](2026-12-06-production-mipmapping.md) and the [Homeboard receiver](../howto/audio-reactive-screensavers.md). Check renderer support, controls and diagnostics before final art. If an engine change is needed, describe the missing capability and obtain separate approval. Continue the other studies independently.
+
+### Keep demos and studies separate
+
+The [January 1 deployment](2027-01-01-release-card-to-live-level.md) points 32 feature cards at 22 ordinary demos. Two feature cards already open dedicated scenes. Replace the demo links as a group when switching to the new catalog. Keep unfinished studies out of the playable set until each passes review. The regular demos, including Robot lineup and Impasto study, remain independently playable.
+
+- Add a study manifest beside [the player](../release-2/play/launch.js) with one entry per feature. Record a stable feature key, unique study ID, title, short instruction, build target, required host, evidence, poster key and availability. Use an explicit feature key in [the catalog](../release-2/features.js) so changing an image filename cannot change the level. Give the shrimp and baseline cards feature identities independent of their demo IDs.
+- Generate the launch data in [staging](../release-2/play/stage.mjs) from this manifest and the build outputs. Remove the hand-maintained demo substitutions and the two special cases for fixture files. Keep each new web study in its own compressed, content-addressed file. Fetch only the selected study while the rows open.
+- Separate availability from [card visibility](../release-2/visibility.js). **Play** requires the complete interaction in the web build. **Watch on Android** or **Watch desktop capture** opens a recording from the real study on that host. Name the source platform explicitly. Pending studies offer no launch. A failed load offers retry, the screenshot and return to the grid. Never substitute a regular level.
+- Keep **Demos** and **Features in action** on the separate playable page with independent counts. Keep one condo walkthrough, preserve disabled entries in JSON and leave search, filters and the PILOT demo link intact. A study gets one feature card and no duplicate entry in Demos.
+
+### Match the picture to the experience
+
+Keep the approved explanatory diagrams, especially **Backface culling**. Give each study a separate opening capture from the actual engine. When a diagram card expands, fade to that capture during the [existing transition](2027-01-01-release-card-to-live-level.md#how-the-deployed-transition-works). Match camera, lighting, pose and aspect ratio at the handoff. Reveal the canvas after the first drawn frame and the end of the move.
+
+Track each capture or recording in [the media sources](../release-2/sources.json) against its level inputs, build recipe, renderer, settings and capture recipe. Use separate keys for the diagram, study poster and ordinary demo cover. Run [the media check](../release-2/media.py) after changing any input. Review the alternate Engine view, captions and instructions for stale references to the previous demo. Keep FPS in internal evidence and remove it from publication artwork.
+
+## Acceptance checklist
+
+- [ ] Reconcile all 34 titles against the [current feature inventory](../release-2/features.js). In the [gallery tests](../../tests/test_release_gallery.py), replace the expectations that launch Q*bert, Lunar South Pole and Robot lineup with checks for unique study IDs, no overlap with demo IDs and no duplicate level payloads. Reject missing builds or media for published entries.
+- [ ] Update the [browser check](../release-2/play/check.py) to derive playable targets from approved web entries plus the 72 demos. Check recordings separately. Verify the feature’s interaction and reset as well as the first frame. Keep player code and levels off the 92-card release page.
+- [ ] Exercise the first, middle and last cards on desktop and phone. Check keyboard, touch, reduced motion, rotation, a cold load, a failed load, closing during expansion, retry, browser Back, focus and filter restoration. Verify the poster shrinks smoothly on return.
+- [ ] For host studies, keep a short recording with the input, result and platform visible. Test phone reconnect, actual measured loading, the exported video and a real embedded session. Use coordinated TV sessions for Android checks. Verify both private pages and every new asset remain behind the existing password.

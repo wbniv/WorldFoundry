@@ -7,7 +7,7 @@
 | [What’s new in World Foundry 2.0](https://preview.worldfoundry.org/v2/) | 92 features only | A picture opens in the image viewer. **Demos** and **Play in browser** lead to the playable gallery. |
 | [Play World Foundry](https://preview.worldfoundry.org/v2/play/) | 72 demos, then 34 examples under **Features in action** | A card opens its level in place. The expand button still enlarges the artwork. **← What’s new** returns to the release page. |
 
-**106 playable cards open 74 distinct scenes.** All 72 demos have their own routes. The feature cards reuse 22 of those demos and add two studies, the spotted ray and the three pines. The other 58 features stay on the release page. Both pages share the existing password.
+**In the January 1 build, 106 playable cards opened 74 distinct scenes.** All 72 demos had their own routes. The feature cards reused 22 of those demos and added two studies, the spotted ray and the three pines. The other 58 features stay on the release page. Both pages share the existing password.
 
 ## Playback review · 1 January
 
@@ -42,38 +42,11 @@ The [player adapter](../release-2/play/adapter.js) uses Emscripten’s first `po
 
 Reduced motion skips the slide and zoom. On resize, the gallery finishes the opening and hides the old row copies. A failed load, lost graphics context or 45-second timeout leaves **Retry**, **View screenshot** and **Back to cards** available.
 
-## Feature cards and their levels
+## Dedicated feature studies
 
-The [launch mapping](../release-2/play/launch.js) uses the original artwork key from [features.js](../release-2/features.js), so switching between diagram and engine view preserves the target. [Demo IDs](../release-2/demos.js) point directly to their own levels. [Artwork dependencies and visibility](../release-2/sources.json) remain shared between both pages.
+**Next step · 2 January.** Follow [One study per playable feature](2027-01-02-feature-studies.md) for all 34 cards in **Features in action**. Keep the spotted ray and three pines. Author 32 new studies. Each feature gets its own subject, interaction and opening capture. Ordinary levels keep their own cards in Demos.
 
-A feature card opens the scene that illustrates it. For example, **Audio-reactive screensavers** opens Crab Tanks. The Android Homeboard audio feed and TV phone controller are separate platform services. Browser playback alone does not verify those services.
-
-| Scene | Feature cards | Level ID |
-|---|---|---|
-| Blue Shrimp | Translucent materials | `aquarium_blue_shrimp` |
-| Idle aquarium | Ambient light from Blender | `aquarium_idle` |
-| Jellyfish | Deformed surfaces | `aquarium_jellyfish` |
-| Gulf of Thailand Reef - Anime | Cel shading | `aquarium_thai_reef_anime` |
-| World Foundry baseline | Phone controller, Phong highlights, Baseline level | `baseline` |
-| Condo walkthrough | Video capture | `condo_639_640` |
-| Crab Tanks | Audio-reactive screensavers | `crab_tanks` |
-| Færy Garden | Light filtering, Static mesh culling, Static mesh batching | `faery_garden` |
-| Under the Beech | Watercolor wash | `gnome_cuckoo_village` |
-| Yule Lads' Cove | Loading progress | `iceland_cuckoo_village` |
-| Impasto study | Impasto shading | `impasto_study` |
-| Japanese Maple | Live level settings | `japanese_maple` |
-| Marble Madness 3D (Astra) | Jolt Physics | `marble-madness-3d-astra` |
-| Cloudgate Gompa | Particle effects, Mipmapping, About sheets | `monastery_village` |
-| Lunar South Pole | Browser player, Embedded rendering | `moon_site01` |
-| Spotted ray | Skeletal rigging | `pose_ray` |
-| Q*bert practice | Backface culling | `qbert_practice` |
-| Per-object scale | Per-object scale | `scalecard` |
-| World 1-3 | Frame stepping | `smb_w1_3` |
-| Snowgoons | Key lighting | `snowgoons` |
-| Robot lineup | Spawn templates | `spawn_study` |
-| Tide Harbour | Touch controls | `tide_harbour` |
-| Triple-axis Tourbillon | Brushed metal, Local lamps, Strip lights, Calculated shadows | `triple_axis_tourbillon` |
-| Walden Pond | Time of day | `walden_pond` |
+The [January 1 launch mapping](../release-2/play/launch.js) used artwork keys and shared demo routes. The new plan separates study identity from artwork and requires a real demonstration on the appropriate platform before enabling playback.
 
 ## Packaging and maintenance
 
@@ -81,7 +54,7 @@ The [staging script](../release-2/play/stage.mjs) builds the [playable page](../
 
 The [web build](../../CMakeLists.txt#L1333) packs nine levels, including PILOT, and the UI font. Each of the other 65 scenes has its own compressed file. The browser downloads the selected file and adds it to the engine’s virtual filesystem. Yak gait and both modeled reef studies need the larger texture slots configured in the staging script.
 
-Follow the [build and local test instructions](../release-2/README.md#playable-preview) when refreshing levels. Keep the single condo walkthrough and existing disabled entries. For a new feature example, add its target to the launch mapping and verify the original screenshot, the opening scene and the return to the filtered grid.
+Follow the [build and local test instructions](../release-2/README.md#playable-preview) when refreshing levels. Keep the single condo walkthrough and existing disabled entries. For each new feature, build and check its dedicated study before linking the card. Verify the opening capture, the interaction and the return to the filtered grid.
 
 ## Verification · 1 January
 

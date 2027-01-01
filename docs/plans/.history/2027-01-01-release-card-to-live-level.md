@@ -1,10 +1,15 @@
 | Date | Change |
 |------|--------|
+| [2027-01-01](https://github.com/wbniv/WorldFoundry/commit/f337d2771) | Move the entire Demos catalog off the release page and link to the separate gallery |
 | [2027-01-01](https://github.com/wbniv/WorldFoundry/commit/774c4341d) | Record the live card transition and document the return animation jump |
 | [2027-01-01](https://github.com/wbniv/WorldFoundry/commit/d005ad657) | Document the separate playable gallery, scene coverage and deployment checks |
 | [2027-01-01](https://github.com/wbniv/WorldFoundry/commit/172dfb2db) | Plan in-place level playback with an interactive release card motion study |
 
 <!--history-meta v1
+f337d2771	author	Will Norris
+f337d2771	added	3
+f337d2771	deleted	3
+f337d2771	files	1
 774c4341d	author	Will Norris
 774c4341d	added	13
 774c4341d	deleted	1

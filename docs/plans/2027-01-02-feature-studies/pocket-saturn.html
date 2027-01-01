@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pocket Saturn · Calculated shadows · Concept sketch</title>
+<style>
+:root {
+  --sky: #0d1722; --panel: #152535; --shadow: #1e2940; --line: #39546b;
+  --ice: #b0c8d8; --paper: #fcf3e2; --teal: #72dfcb; --gold: #ffc273;
+  --sun: #fff3bb; --copper: #e07c4d; --rim: #713f42;
+  color-scheme: dark;
+}
+* { box-sizing:border-box }
+body { margin:0; background:var(--sky); color:var(--paper); font: 21px/1.3 system-ui,sans-serif }
+main { max-width:1440px; margin:auto; padding:32px 44px }
+header,.row,footer { display:flex; align-items:center; justify-content:space-between; gap:20px }
+h1 { font:normal 60px/1 Georgia,serif; letter-spacing:-.035em; margin:4px 0 0 }
+.eyebrow, h2 { color:var(--teal); font:bold 17px/1.3 monospace; text-transform:uppercase; letter-spacing:.12em; margin:0 }
+header p { max-width:495px; margin:0; font-size:23px; color:var(--ice) }
+section { display:grid; grid-template-columns: 2fr 1fr; gap:18px; margin:24px 0 }
+figure { margin:0; border-radius:20px; overflow:hidden; background:var(--panel); border:1px solid var(--line); position:relative }
+svg { display:block; width:100%; height:auto }
+figcaption { color:var(--ice); display:flex; justify-content:space-between; padding:18px 24px 0; align-items:center; font-size:18px }
+h2 { color:var(--paper) }
+text { paint-order:stroke; stroke:var(--panel); stroke-width:7; fill:var(--paper); font:21px system-ui,sans-serif }
+#projection { cursor:ew-resize; touch-action:pan-y }
+fieldset { border:none; margin:0; padding:0; display:flex; align-items:center; gap:20px }
+label { font-weight:600 }
+input[type=range] { accent-color:var(--teal); flex:1; min-width:100px; height:40px; cursor:ew-resize }
+output { font:21px monospace; color:var(--teal); width:6em; text-align:center }
+button,summary { cursor:pointer }
+button { color:var(--paper); background:var(--panel); border:1px solid var(--line); padding:12px 20px; font:600 21px system-ui; border-radius:12px }
+button:hover { border-color:var(--teal) }
+#align { background:var(--teal); color:var(--sky) }
+#shadows { min-width:168px }
+[aria-pressed=false] { color:var(--gold) }
+footer { color:var(--ice); font-size:18px; margin-top:20px }
+details { position:relative }
+#swatches { position:absolute; z-index:1; bottom:32px; right:0; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:18px; display:grid; grid-template-columns:repeat(2,1fr); gap:12px }
+#swatches span { display:flex; align-items:center; gap:10px; font:17px monospace }
+i { border:1px solid var(--ice); width:28px; height:28px; border-radius:5px }
+@media (max-width:1050px) {
+ main { padding:22px } body,header p,button,output { font-size:17px } h1 { font-size:44px }
+ .eyebrow,h2,figcaption,footer { font-size:14px } figcaption {padding:12px 14px 0}
+ fieldset { gap:10px; flex-wrap:wrap } #shadows {min-width:142px}
+}
+@media (max-width:780px) {
+ main { padding:16px } header,footer { align-items:flex-start; flex-direction:column; gap:12px }
+ section {grid-template-columns:1fr; margin:16px 0} #diagram { max-height:390px }
+ input[type=range] {flex-basis:40%} button {padding:10px 14px} #swatches { left:0; right:auto }
+}
+</style>
+<main>
+<header>
+  <div><div class="eyebrow">Calculated shadows &nbsp; / &nbsp; Concept sketch</div>
+  <h1>Pocket Saturn</h1></div>
+  <p>Slide the lamp. The planet and its ring drift apart because they sit at different depths.</p>
+</header>
+<section>
+<figure>
+  <figcaption><h2>On the wall</h2><span id="state">In alignment</span></figcaption>
+  <svg id="projection" viewBox="-440 -244 880 490" role="img" aria-label="Shadows of a ring and a sphere align to form Saturn. A disc and a capsule cast smaller shadows.">
+    <defs>
+      <radialGradient id="light">
+        <stop stop-color="var(--sun)"/><stop offset=".65" stop-color="var(--gold)"/>
+        <stop offset=".88" stop-color="var(--copper)"/><stop offset="1" stop-color="var(--rim)"/>
+      </radialGradient>
+      <clipPath id="wall"><rect x="-416" y="-218" width="832" height="435" rx="12"/></clipPath>
+    </defs>
+    <g clip-path="url(#wall)">
+      <rect x="-416" y="-218" width="832" height="435" fill="url(#light)"/>
+      <g fill="none" stroke="var(--sun)" stroke-width="1.4" id="etching" opacity=".45">
+        <ellipse rx="346" ry="172" transform="rotate(-21)" stroke-dasharray="2 9"/>
+        <ellipse rx="376" ry="194" transform="rotate(-21)"/>
+        <ellipse rx="405" ry="220" transform="rotate(-21)" stroke-dasharray="23 7"/>
+      </g>
+      <g id="shapes" fill="var(--shadow)">
+        <path id="planet"/><path id="ring" fill-rule="evenodd"/>
+        <path id="disc"/><path id="probe"/>
+      </g>
+    </g>
+  </svg>
+</figure>
+<figure>
+  <figcaption><h2>From above</h2><span>Center rays</span></figcaption>
+  <svg id="diagram" viewBox="0 0 440 490" role="img" aria-label="The lamp shines past four objects at increasing distances from the light towards the wall.">
+    <g fill="none" stroke="var(--line)">
+      <path d="M30 58H410M220 58V424" stroke-dasharray="6 7"/>
+      <path d="M30 48V68M410 48V68M30 424H410" stroke-width="3"/>
+    </g>
+    <text x="220" y="29" text-anchor="middle">Lamp</text>
+    <text x="220" y="463" text-anchor="middle">Wall</text>
+    <g id="rays" stroke-width="2" stroke="var(--gold)" fill="var(--gold)"></g>
+    <circle id="lamp" cx="220" cy="58" r="11" fill="var(--sun)" stroke="var(--copper)" stroke-width="4"/>
+    <g fill="var(--teal)" stroke="var(--sky)" stroke-width="2">
+      <ellipse cx="220" cy="182.44" rx="31" ry="9" fill="none" stroke="var(--teal)" stroke-width="6"/>
+      <circle cx="220" cy="252.79" r="22"/>
+      <rect x="144" y="290" width="27" height="10" rx="5"/>
+      <rect x="301" y="340" width="20" height="6" rx="3"/>
+    </g>
+    <g stroke="var(--ice)" fill="none" stroke-dasharray="3 4">
+      <path d="M115 182H184M251 253H311M123 295H139M209 343H293"/>
+    </g>
+    <text x="40" y="189">Ring</text><text x="316" y="260">Sphere</text>
+    <text x="32" y="302">Capsule</text><text x="155" y="350">Disc</text>
+  </svg>
+</figure>
+</section>
+<fieldset aria-label="Explore the projection">
+  <label for="offset">Lamp position</label>
+  <input type="range" id="offset" min="-100" max="100" value="0" step="1">
+  <output for="offset" id="value">Center</output>
+  <button id="align">Align</button>
+  <button id="shadows" aria-pressed="true">Shadows on</button>
+</fieldset>
+<footer>
+  <span>Drag the picture or use the arrow keys on the slider. This diagram illustrates the proposed level.</span>
+  <details><summary>Palette</summary><div id="swatches"></div></details>
+</footer>
+</main>
+<script>
+const element = id => document.getElementById(id);
+const slider = element('offset');
+const lamp = element('lamp');
+const shadows = element('shadows');
+const wall = 900;
+const tilt = -21 * Math.PI / 180;
+const ct = Math.cos(tilt), st = Math.sin(tilt);
+const slant = .26, rise = Math.sqrt(1-slant*slant);
+const ringDepth = 306, radius = 80;
+const bias = slant * rise * radius * radius / ringDepth;
+const ringCenter = [-st*bias, ct*bias, ringDepth];
+const planet = [0,0,479], disc = [224,-80,700], capsule = [-154,103,583];
+let x = 0;
+
+// Project the edges of the shapes onto the wall from a point lamp.
+function project([a,b,z]) {
+  return [x+(a-x)*wall/z,b*wall/z];
+}
+function path(point) {
+  const points = [];
+  for(let i=0; i<180; ++i){
+    const t = i*Math.PI/90;
+    points.push(project(point(Math.cos(t),Math.sin(t))).map(v=>v.toFixed(2)).join(','));
+  }
+  return 'M'+points.join('L')+'Z';
+}
+function hoop(r) {
+  return path((c,s)=>{
+    const u = r*c, v = r*s*slant+bias;
+    return [ct*u-st*v,st*u+ct*v,ringDepth+r*s*rise];
+  });
+}
+// The limb of a sphere is the circle of tangent points viewed from the lamp.
+function globe() {
+  const z = planet[2], r = 54, d = Math.hypot(x,z);
+  const k = r*r/(d*d), limb = r*Math.sqrt(1-k);
+  return path((c,s)=>[x*k+limb*c*z/d,limb*s,z*(1-k)+limb*c*x/d]);
+}
+const centers = [ringCenter,planet,capsule,disc];
+const rays = centers.map(()=>{
+  const ray = document.createElementNS('http://www.w3.org/2000/svg','line');
+  ray.setAttribute('y1',58); ray.setAttribute('y2',424);
+  element('rays').appendChild(ray);
+  return ray;
+});
+function draw(){
+  const amount = Number(slider.value);
+  x = amount*1.14;
+  element('ring').setAttribute('d',hoop(radius)+hoop(64));
+  element('planet').setAttribute('d',globe());
+  element('disc').setAttribute('d',path((c,s)=>[disc[0]+24*c,disc[1]+24*s,disc[2]]));
+  element('probe').setAttribute('d',path((c,s)=>{
+    const u = Math.sign(c)*14+8*c, v = 8*s;
+    return [capsule[0]+ct*u-st*v,capsule[1]+st*u+ct*v,capsule[2]];
+  }));
+  const view = a => 220+a*366/wall;
+  lamp.setAttribute('cx',view(x));
+  centers.forEach((p,i)=>{
+    rays[i].setAttribute('x1',view(x));
+    rays[i].setAttribute('x2',view(project(p)[0]));
+  });
+  const on = shadows.getAttribute('aria-pressed') === 'true';
+  element('shapes').style.display = on ? '' : 'none';
+  element('rays').style.display = on ? '' : 'none';
+  element('state').textContent = !on ? 'Shadows off' : amount === 0 ? 'In alignment' : 'Off center';
+  shadows.textContent = on ? 'Shadows on' : 'Shadows off';
+  element('value').textContent = amount ? (amount<0?'← ':'→ ')+Math.abs(amount)+'%' : 'Center';
+}
+const screen = element('projection');
+function drag(e){
+  const b = screen.getBoundingClientRect();
+  slider.value = Math.round(200*(e.clientX-b.left)/b.width-100);
+  draw();
+}
+screen.onpointerdown = e=>{screen.setPointerCapture(e.pointerId);drag(e)};
+screen.onpointermove = e=>{if(screen.hasPointerCapture(e.pointerId)) drag(e)};
+slider.oninput = draw;
+element('align').onclick = ()=>{slider.value=0;draw()};
+shadows.onclick = ()=>{shadows.setAttribute('aria-pressed',String(shadows.getAttribute('aria-pressed')!=='true'));draw()};
+const style = getComputedStyle(document.documentElement);
+for(const name of ['sky','panel','shadow','line','ice','paper','teal','gold','sun','copper','rim']){
+  const color = style.getPropertyValue('--'+name).trim();
+  const label = document.createElement('span'), swatch = document.createElement('i');
+  swatch.style.backgroundColor=color;
+  label.append(swatch,color);
+  element('swatches').appendChild(label);
+}
+draw();
+</script>
+</html>

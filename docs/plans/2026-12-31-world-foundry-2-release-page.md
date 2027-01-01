@@ -1,6 +1,8 @@
 # World Foundry 2.0 release page
 
-**Private preview · 1 January 2027.** The [release page](https://preview.worldfoundry.org/v2/) shows 92 features. Select a screenshot to enlarge it. The **Demos** navigation link and **Play in browser** open the [separate playable gallery](https://preview.worldfoundry.org/v2/play/), with 72 demos followed by 34 playable feature examples. Both pages use the same shared password. The [playback plan](2027-01-01-release-card-to-live-level.md) records the scene mapping, transition and test results.
+**Private preview · 1 January 2027.** The [release page](https://preview.worldfoundry.org/v2/) shows 92 features. Select a screenshot to enlarge it. The **Demos** navigation link and **Play in browser** open the [separate playable gallery](https://preview.worldfoundry.org/v2/play/), with 72 demos followed by 34 playable feature examples. Both pages use the same shared password. The [playback plan](2027-01-01-release-card-to-live-level.md) records the deployed transition and test results.
+
+**Next step · 2 January.** [One study per playable feature](2027-01-02-feature-studies.md) gives each card in **Features in action** its own level. Keep the 72 regular demos separate.
 
 Keep the [standalone file preview](../release-2/index.html) available for offline review. The public site remains unchanged.
 
