@@ -1,6 +1,8 @@
 # World Foundry 2.0 release page
 
-Build a local, standalone [preview](../release-2/index.html) in this checkout. Keep the production site and engine untouched.
+**Private preview · 1 January 2027.** The [release page](https://preview.worldfoundry.org/v2/) shows 92 features and 72 demos. Select a screenshot to enlarge it. **Play in browser** and **Play the demos** open the [separate playable gallery](https://preview.worldfoundry.org/v2/play/), with 72 demos followed by 34 playable feature examples. Both pages use the same shared password. The [playback plan](2027-01-01-release-card-to-live-level.md) records the scene mapping, transition and test results.
+
+Keep the [standalone file preview](../release-2/index.html) available for offline review. The public site remains unchanged.
 
 1. Start with the [December 18 inventory](../investigations/2026-12-18-world-foundry-2026-new-features.md). Check later plans against implementation commits through December 31. Include working features, keep platform limits in the copy and omit proposals, retired experiments and unfinished claims. Give each independent capability or upgrade one card. Use levels, clocks and tanks only as illustrations of what changed. Exclude individual scenes from the feature count and category filters. Keep source references beside the copy for review.
 2. Follow [Homeboard](https://biohack.net/homeboard/) with a browsable collection of illustrated cards. Use the worldfoundry.org design system, logo, Anton and Space Grotesk. Lead with a scene from the project. Give readers a short path to the browser player and a way to find a particular change by category or keyword.

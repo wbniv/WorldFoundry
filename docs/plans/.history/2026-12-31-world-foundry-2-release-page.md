@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2027-01-01](https://github.com/wbniv/WorldFoundry/commit/4ed4b1eac) | Show phone control and on-demand Blender scenes in the WF 2.0 gallery |
 | [2027-01-01](https://github.com/wbniv/WorldFoundry/commit/02c0c4b6c) | Refresh the 2.0 inventory with skeletal rigging and audio-reactive screensavers |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/a5dc48b94) | Document verified per-object settings and group mailbox writes with scene debugging |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/8ac301d82) | Show Virtual gamepad first on the Touch controls card |
@@ -22,6 +23,10 @@
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/95d80db8c) | Plan the World Foundry 2.0 feature page and release review |
 
 <!--history-meta v1
+4ed4b1eac	author	Will Norris
+4ed4b1eac	added	6
+4ed4b1eac	deleted	0
+4ed4b1eac	files	1
 02c0c4b6c	author	Will Norris
 02c0c4b6c	added	7
 02c0c4b6c	deleted	0
