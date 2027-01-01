@@ -1383,7 +1383,7 @@
     "crop": "634x354+644+370",
     "input_hashes": {
       "wflevels/signal_cathedral/director.fth": "e8f521b0e9d685eb2984ad7f4735dc0a907e5642dd54f30c0403ee612153a342",
-      "wflevels/signal_cathedral/level.py": "5354c68454268b1c2090534d232c8116d5ff57585922be2dfccbc7702dd3428b"
+      "wflevels/signal_cathedral/level.py": "5be0da947a02438acf4f0becad0b1a2af4d02fd26aed21938016de2cef7a17bb"
     },
     "inputs": [
       "wflevels/signal_cathedral/level.py",
