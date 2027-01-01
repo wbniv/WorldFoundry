@@ -211,7 +211,11 @@ The preview activity through a `record` job (J‑e5fd5fda625d, exact build `78c0
 
 Its preview run (J‑cb89ab341b74) ended before starting, `recording-log-scope-unavailable`: Android 11's `logcat` has no `--uid`, so neither the preview nor the Dream can be logged there through the coordinator.
 
-**Still NOT RUN: the system Dream on the Pixel.** It was on battery on 2027‑01‑01, and a phone starts its Dream only while charging. Once it is on a charger: trigger the Dream, then run an observing `check`, whose log reaches back to the Dream's lines.
+**The system Dream on the Pixel, 2027‑01‑01: starts and draws its clock; the skip is not logged.** With the phone charging and its idle time set to 1 minute, `screensaver-trigger` saw `ClocksDreamService` running twice (J‑53e6d7307c67 and J‑f5b5f36cf4c0). Two observing `check` jobs afterwards (J‑58e73e7ed34f and J‑c8b92b2029d3, the second about 97 s after the Dream began) found the Dream process's lines in the system log buffer but none in the main buffer, where `wf_dream` and `WFLoading` write. So their lack of a `WFLoading` line proves nothing. The idle time is back at 30 minutes, read back.
+
+![The Clocks screensaver on the Pixel, started by the phone itself](2026-12-19-night-halo-for-every-level/device-dream-pixel.png)
+
+Left: someone watches the Pixel's screensaver start and change clocks, and sees no loading screen.
 
 ### Checklist
 
@@ -232,4 +236,4 @@ Its preview run (J‑cb89ab341b74) ended before starting, `recording-log-scope-u
 
 After the testing, the finished builds went onto the devices (Will: "why is that a question?"). **cast1** has the Clocks APK `672a17de…` (J‑bf1c08363d23; built after repacking the bundle from the committed levels, and it passes the fresh-levels check that the first build failed) and the Aquarium APK `dcb1f82a…` (J‑9ff2eb9e4373), both read back by installed hash. The **Pixel** has the Clocks APK `672a17de…` too (J‑b376ff824d31 reads back that hash). I first wrote that the Pixel was still on the old build and needed an unlock; that was wrong. Its first install (J‑0c9f520f02d3) and the one after it (J‑ee4474e6bdf8) did install and verify the APK (`apk-installations.json` of the second shows before and after `672a17de…`); each then failed `device-locked` in the launch check, which woke the phone and found the lock screen up (`isKeyguardShowing=true` in `foreground-after-wake.txt`). Will said the phone was not locked, so that check can fail on a phone that is in use; worth a coordinator look, not a reason to doubt the install. The jobs carry the coordinator's requester name `claude-code:WorldFoundry-wbniv:ecad7bcf`. cast1's saved Clocks level is Lantern Bridge (set the same day).
 
-**Not verified:** the Dream on the Pixel (needs a charger); the preview and the Dream on the tablet (Android 11 gives no app log); a picture of the halo on the Pixel.
+**Not verified:** that the Pixel's Dream skips the loading screen (it starts and draws, but its log was not kept); the preview and the Dream on the tablet (Android 11 gives no app log); a picture of the halo on the Pixel.

@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2027-01-01](https://github.com/wbniv/WorldFoundry/commit/4a92d1a11) | Loading halo: the system Dream on cast1 draws none over eight starts; the tablet's app draws it |
 | [2026-12-19](https://github.com/wbniv/WorldFoundry/commit/af7563121) | Night halo: the Pixel has the fresh Clocks build too; correct the note that said it was locked out |
 | [2026-12-19](https://github.com/wbniv/WorldFoundry/commit/48c836e7a) | Night halo: the fresh Clocks and Aquarium builds are on cast1; the Pixel needs an unlock |
 | [2026-12-19](https://github.com/wbniv/WorldFoundry/commit/9cae52e41) | Night halo plan: the Aquarium and the Pixel checked, the stale Clocks bundle noted |
@@ -9,6 +10,11 @@
 | [2026-12-19](https://github.com/wbniv/WorldFoundry/commit/f26219a5a) | Plan: the Night halo for every level, and no loading screen in a screensaver |
 
 <!--history-meta v1
+4a92d1a11	author	Will Norris
+4a92d1a11	added	51
+4a92d1a11	deleted	2
+4a92d1a11	files	1
+4a92d1a11	body	Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPvBDrRFhhj8ZVgcfm
 af7563121	author	Will Norris
 af7563121	added	1
 af7563121	deleted	1
