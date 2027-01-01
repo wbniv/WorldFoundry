@@ -37,6 +37,15 @@ Planted Tank is index 5 in the current twelve-tank selector, with one sea urchin
 
 `python3 wflevels/aquarium_tanks/check_menu.py --installed-bundle` checks the packaged tank payloads and the desktop sequence 5 → 2 → 3 → 4 → 0 → 1 → 5. The first aquarium standalone is preserved byte-for-byte during menu reconciliation. Tests: `python3 -m pytest tests/test_aquarium_menu.py tests/test_aquarium_plants.py -q`.
 
+## Varied plants in the betta tanks
+
+Calm Betta, its screensaver and [the tank of the TM.30 assistant](../tm30_betta/README.md) have six loose clumps of two to five stalks, each an actor of its own. At the start the script moves and turns them into one of twelve plantings, which [`scatter.py`](../scatter.py) set when the level was built. Every clump stands behind the lane the fish swims along (a turning fish can still brush a leaf) and keeps clear of the pavilion, the walls and the other clumps.
+
+- **On by default.** The setting **Plants** has **Varied** and **Fixed**. **Fixed** is the single row of five equal groups from before.
+- **Mailbox 763** names the planting, from 1 to 12. With 0 the level picks one from the clock.
+
+These are fixed shapes in new places. Planted Tank, below, grows its plants anew from a seed, which costs far more in each picture.
+
 ## Runtime planted colonies (2026-10-03)
 
 Planted Tank now generates a fresh seeded ecosystem on selection: 16 founder shoots grow into 384 rooted plants, rendered in eight mesh groups. Freshwater uses broad rosettes, ribbons and fine whorls; saltwater uses seagrass ribbons, paired paddles and forked brown algae. The six-form opaque texture atlas follows individual leaves through growth and gentle root-pinned sway. Native buffers own the graph, rest shapes, UVs and deformation; plants do not receive individual actors.

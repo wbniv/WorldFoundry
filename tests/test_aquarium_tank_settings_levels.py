@@ -18,8 +18,12 @@ import tank_settings as ts  # noqa: E402
 from test_aquarium_tank_settings import FIELDS, TANKS, NAME, TYPE, catalog  # noqa: E402
 
 
+# The betta tank of a web page (the TM.30 assistant's unlock page), not one of the Aquarium app's.
+WEB_TANKS = {"tm30_betta"}
+
+
 def test_the_helper_covers_exactly_the_seven_tanks():
-    assert set(ts.TANKS) == set(FIELDS)
+    assert set(ts.TANKS) == set(FIELDS) | WEB_TANKS
     assert {t: ts.type_name(t) for t in TANKS} == TYPE
 
 
@@ -39,11 +43,13 @@ def test_the_level_holds_one_holder_and_the_director_reads_it(tank):
     if "Population" in FIELDS[tank]:
         maximum = FIELDS[tank]["Population"][1]
         assert f": ts-pop@ {owner} {fields['Population']} property@ if else drop {maximum} then" in text
+    if "Plants" in FIELDS[tank]:               # read by the planting's own words (clumps.py)
+        assert f"{owner} {fields['Plants']} property@ if else drop 0 then" in text
     actor_map = ROOT / f"wflevels/{tank}/actor-map.json"
     if actor_map.exists():                     # the clownfish tank writes none
         entry = json.loads(actor_map.read_text())["settings"]
         assert entry["type"] == holder and entry["owner"] == owner
-        assert entry["fields"] == {k: fields[k] for k in FIELDS[tank] if k != "Palette"}
+        assert entry["fields"] == {k: fields[k] for k in FIELDS[tank] if k not in ("Palette", "Plants")}
 
 
 @pytest.mark.parametrize("tank", TANKS)

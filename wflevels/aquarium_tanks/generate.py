@@ -20,11 +20,12 @@ from models import COLORS as ANIMAL_COLORS, JELLY_OPACITY, jelly, models
 from urchin import COLORS as URCHIN_COLORS, TEXTURE as URCHIN_TEXTURE, urchin, tube_foot, spine_specs, spine_mesh, PIVOT_SPINES, write_texture as write_urchin_texture
 import goby
 import tank_settings
+import clumps
 import seahorse
 from planting import COLORS as PLANT_COLORS, planting
 from temple import COLORS as TEMPLE_COLORS, pavilion
 LEVEL=sys.argv[sys.argv.index('--')+1]
-assert LEVEL in ('aquarium_betta','aquarium_jellyfish','aquarium_lionfish','aquarium_plants','aquarium_arowana','planted_tank_screensaver')
+assert LEVEL in ('aquarium_betta','tm30_betta','aquarium_jellyfish','aquarium_lionfish','aquarium_plants','aquarium_arowana','planted_tank_screensaver')
 HERE=REPO/'wflevels'/LEVEL
 OUT=Path(os.environ.get('TANK_OUT_DIR',str(HERE)))
 OUT.mkdir(parents=True,exist_ok=True)
@@ -61,6 +62,7 @@ COLORS.update(URCHIN_COLORS)
 COLORS.update(goby.COLORS)
 COLORS.update(seahorse.COLORS)
 if BETTA_FINS:COLORS.update(BETTA_COLORS)
+COLORS.update(getattr(C,'COLORS',{}))   # a level's own colours, such as its sand
 if C.KIND=='arowana':
     import arowana
     COLORS.update(arowana.COLORS)
@@ -319,6 +321,7 @@ water=Mesh('water_back')
 for j in range(10):
     f=j/9
     COLORS[f'water{j}']=(.025+.035*f,.075+.14*f,.12+.19*f) if C.KIND=='jellyfish' else (.045+.05*f,.14+.16*f,.18+.17*f)
+    if hasattr(C,'WATER'):COLORS[f'water{j}']=tuple(a+(b-a)*f for a,b in zip(*C.WATER))
     cube(water,(-HX+WALL,HY-WALL,SAND+(WATER-SAND)*j/10),(HX-WALL,HY,SAND+(WATER-SAND)*(j+1)/10),f'water{j}')
 actor('water-back',water,kind='statplat')
 static_box('back-air',(-HX,HY-WALL,WATER),(HX,HY,HEIGHT),'backdrop')
@@ -341,6 +344,9 @@ if C.KIND=='plants':
         obj=actor(mesh.name,mesh)
         box_fields(obj,(-5.95,-1.45,SAND,5.95,1.45,WATER))
 elif C.KIND=='betta':
+    for mesh in clumps.meshes(Mesh,SAND):
+        obj=actor(mesh.name.replace('_','-'),mesh)
+        obj['wf_Visibility Mailbox']=clumps.FIRST+int(mesh.name[-1])
     plants=Mesh('broad_leaves')
     for k,x in enumerate([-5.25,-1.65,2.9,4.0,5.0]):
         for j in range(3):
@@ -356,8 +362,11 @@ elif C.KIND=='betta':
                 plants.face([base,left,tip,right],'leaf_hi' if j%2 else 'leaf')
                 plants.face([right,tip,left,base],'leaf')
                 plants.tube([base,tip],.016,'stem',4)
-    actor('broad-leaf-plants',plants)
-    actor('siam-pavilion',pavilion(),(-3.60,1.13,SAND))
+    # The row of before is the choice Fixed of the setting Plants.
+    if not hasattr(C,'SETUPS'):
+        actor('broad-leaf-plants',plants)['wf_Visibility Mailbox']=clumps.ROW
+    PAVILION=(-3.60,1.13)
+    actor('siam-pavilion',pavilion(),(*PAVILION,SAND))
 elif C.KIND=='jellyfish':
     # Rounded backdrop framing is visual; controls use conservative box bounds.
     curves=Mesh('curved_backdrop')
@@ -394,7 +403,7 @@ bpy.context.scene.collection.objects.link(close_look)
 close=wide.copy();close.name='cs_close';close.location=C.CLOSE_CAMERA
 for key in ('Follow','Target','Track Object'):close['wf_'+key]='LookClose'
 bpy.context.scene.collection.objects.link(close)
-cam=bpy.data.objects['Camera'];cam.location=wide.location;cam['wf_Mass']=1
+cam=bpy.data.objects['Camera'];cam.location=(close if getattr(C,'CLOSE_ONLY',False) else wide).location;cam['wf_Mass']=1
 fog_start,fog_complete=getattr(C,'FOG',(9,45))
 cam['wf_FoggingColor']=0x102b40;cam['wf_FoggingStartDistance']=fog_start;cam['wf_FoggingCompleteDistance']=fog_complete
 bpy.data.objects['Matte']['wf_Matte Type']='Color';bpy.data.objects['Matte']['wf_Background Color']=0x09141e
@@ -419,6 +428,7 @@ if C.KIND in ('plants','jellyfish'):
 TANK_SETTINGS=LEVEL in tank_settings.TANKS
 if TANK_SETTINGS:
     settings=tank_settings.place(bpy,REPO,LEVEL)
+    settings['wf_Show framerate']=getattr(C,'FRAMERATE',1)
     tank_settings.raise_speed_caps(player, LEVEL)
 elif C.KIND in ('betta','lionfish','arowana'):
     settings=bpy.data.objects.new('LevelSettings',None)
@@ -446,6 +456,11 @@ if C.KIND=='jellyfish':
     for name,key in [('tempo-field','Pulse tempo'),('strength-field','Stroke strength'),('companions-field','Companions'),('size-field','Jellyfish size')]:
         header+=f': j-{name} {settings_fields[key]} ;\n'
 core=(COMMON/'controller.fth').read_text().replace('\\ SPECIES_CONTROLLER',species.controller(C.KIND))
+if getattr(C,'CLOSE_ONLY',False):
+    # A level shown as a small picture (tm30_betta) keeps the close shot wherever the animal is.
+    shot='tk-camera tk@ if tk-cam-close else tk-cam-wide then'
+    assert core.count(shot)==1
+    core=core.replace(shot,'tk-cam-close')
 if BETTA_FINS:
     header+=': bf-drive 660 ; : bf-turn 661 ; : bf-last-yaw 662 ; : bf-swim-phase 663 ; : bf-pect-phase 664 ; : bf-sweep 665 ; : bf-spread 666 ;\n'
     core=core.replace('1.9 *','1.15 *')
@@ -615,6 +630,15 @@ if C.KIND=='plants':
         if not ANIMALS:tick+=' pt-cycle-tick\n'
     tick+=' ;\n'
 
+if C.KIND=='betta':
+    setups=getattr(C,'SETUPS',None)
+    plants_forth=clumps.forth(
+        setups['plants'] if setups else clumps.plantings(clumps.meshes(Mesh,SAND),PAVILION),
+        [indices[f'plant-clump-{k}'] for k in range(len(clumps.STALKS))],
+        [(indices['siam-pavilion'],*place) for place in setups['places']] if setups else (),
+        None if setups else (indices[tank_settings.type_name(LEVEL)],tank_settings.fields(REPO,LEVEL)['Plants']))
+    assert tick.startswith(': tk-director-tick\n')
+    tick=plants_forth+tick.replace(': tk-director-tick\n',': tk-director-tick\n pl-tick\n',1)
 player_core=plant_player_core if C.KIND=='plants' else core
 player['wf_Script']=header+player_core+'\ntk-player-tick\n'
 bpy.data.objects['Director']['wf_Script']=header+core+pose+setup+feeding+tick+'\ntk-director-tick\n'

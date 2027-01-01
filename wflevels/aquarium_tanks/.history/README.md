@@ -1,5 +1,7 @@
 | Date | Change |
 |------|--------|
+| [2027-01-01](https://github.com/wbniv/WorldFoundry/commit/97e0a9ce0) | Document mailboxes in JavaScript, a build without the font, and varied plants |
+| [2026-12-29](https://github.com/wbniv/WorldFoundry/commit/5b071626d) | Android APKs are built in a container, and the release gate requires it |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/bd5b0b458) | Docs: check plan statuses, TODO.md and long guides against the code |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/85370c3dd) | Docs: sweep TODO.md, HOWTOs and level READMEs against the current tree |
 | [2026-11-22](https://github.com/wbniv/WorldFoundry/commit/778008db4) | Retire the standalone Aquarium app: drop the android/app aquarium flavor and what hung off it |
@@ -10,6 +12,16 @@
 | [2026-10-02](https://github.com/wbniv/WorldFoundry/commit/9cef6dded) | Integrate aquarium tanks, feeding, and flowing betta fins |
 
 <!--history-meta v1
+97e0a9ce0	author	Will Norris
+97e0a9ce0	added	9
+97e0a9ce0	deleted	0
+97e0a9ce0	files	1
+97e0a9ce0	body	Written ahead of the code on this branch, for the tank on the unlock\npage of the TM.30 assistant and the two other betta tanks.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqRMVFiTqSLP43c4ZSn
+5b071626d	author	Will Norris
+5b071626d	added	1
+5b071626d	deleted	2
+5b071626d	files	1
+5b071626d	body	docker/Dockerfile.android-build (wf-android-build:local) holds the pinned SDK,\nNDK 26.2.11394342, JDK 21 and the Android Rust targets. scripts/android-gradle.sh\nruns Gradle in it, with the Gradle cache in the volume wf-gradle-cache and the\nhost's debug keystore read-only, and every caller goes through it. Each release\nAPK carries assets/wf-build-stamp.json; the gate's container-build check fails an\nAPK that host Gradle built.\n\nRemoved: the Taskfile's JAVA_HOME search and ANDROID_HOME entries, and\nandroid-sdk-install as a build dependency. TODO.md: the three lines the deferral\nhook added with the plan are taken out again.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQagEPKbpXVLuM9GAx
 bd5b0b458	author	Will Norris
 bd5b0b458	added	1
 bd5b0b458	deleted	1

@@ -122,6 +122,14 @@ void LoadOrDie(bool levelOverride)
         if (!levelOverride) Unavailable(error);
         if (first.empty()) first = error;
     }
+    if (!found && first.empty())
+        if (AssetHandle* marker = accessor.OpenForRead(kNoFontName))
+        {
+            accessor.Close(marker);
+            LoadNone();
+            std::fprintf(stderr, "UI_FONT none: this package leaves the font out, so text draws nothing\n");
+            return;
+        }
     if (!found) Unavailable(!first.empty() ? first : std::string("no cd.iff or ") + kFileName + " among the packaged assets");
     const char* invalid = nullptr;
     if (!Load(gBytes.data(), gBytes.size(), invalid)) Unavailable(std::string("invalid atlas: ") + invalid);

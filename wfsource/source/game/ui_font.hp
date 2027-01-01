@@ -50,11 +50,15 @@ struct Transform { float s = 1, ox = 0, oy = 0; };
 // The tag of the cd.iff chunk that carries ui-font.wfga (cdpack writes it last).
 constexpr uint32_t kChunkTag = uint32_t('U') | uint32_t('I') << 8 | uint32_t('F') << 16 | uint32_t('T') << 24;
 constexpr const char* kFileName = "ui-font.wfga";
+// A build that leaves the font out on purpose packs this small file in its place.
+constexpr const char* kNoFontName = "ui-font.none";
 
 // Validates a WFGA bundle as the UI font: Catalog::Load, seven variants with
 // the faces and sizes above, and '?' in every variant. The bytes must outlive
 // the process's use of the font (the engine keeps them for its lifetime).
 bool Load(const void* bytes, size_t size, const char*& error);
+// No font on purpose: from now on every text has no width and draws nothing.
+void LoadNone();
 bool Loaded();
 void Unload();   // tests only
 const bitmaptext::Catalog& Catalog();
@@ -95,7 +99,8 @@ std::string Fit(Variant v, const std::string& utf8, float maxWidth, const char* 
 // ui-font.wfga asset (the web build) and, on the Linux desktop, the source
 // tree's wfsource/source/game/ui-font.wfga. On any failure it prints exactly
 // one "UI_FONT unavailable: <reason>" line and exits non-zero (F6: there is
-// no fallback font). Idempotent.
+// no fallback font). Only a package with kNoFontName and no font runs without
+// one, and says so in one "UI_FONT none" line. Idempotent.
 void LoadOrDie(bool levelOverride);
 // Draws quads made by Text over a width x height surface with
 // RendererBackend::DrawGlyphs. Creates the atlas texture on first use and

@@ -47,6 +47,8 @@ The engine parses the switch as one joined token — `-L<path>`, never `-L <path
 
 ## Embedding in another page / iframe
 
+**Follow [Embed a level in a web page](../docs/howto/embed-a-level-in-a-web-page.md)** for a real page: a build with only your level, the frame, the headers and what shows when the engine cannot run. For a playable game use [browser-game-player](../../browser-game-player/README.md). The shortest form, for a page of your own with nothing else on it:
+
 ```html
 <canvas id="canvas" width="1280" height="720"></canvas>
 <script>Module = { canvas: document.getElementById('canvas'),

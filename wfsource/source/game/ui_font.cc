@@ -21,6 +21,7 @@ namespace
 {
 bitmaptext::Catalog gCatalog;
 bool gLoaded = false;
+bool gNone = false;         // LoadNone: loaded, and every text is empty
 bitmaptext::Variant gVariant[VariantCount];
 bitmaptext::Glyph gQuestion[VariantCount];
 int gCell[VariantCount];   // the Fixed pitch cell, 26.6
@@ -43,7 +44,7 @@ const bitmaptext::Glyph& Next(Variant v, const char* s, int bytes, int& offset, 
 
 bool Load(const void* bytes, size_t size, const char*& error)
 {
-    gLoaded = false;
+    gLoaded = gNone = false;
     error = nullptr;
     if (!gCatalog.Load(bytes, size, error))
         return false;
@@ -73,9 +74,23 @@ bool Load(const void* bytes, size_t size, const char*& error)
     return true;
 }
 
+void LoadNone()
+{
+    Unload();
+    for (int v = 0; v < VariantCount; ++v)
+    {
+        // The bake's own sizes, so that a layout which divides by a height still works.
+        gVariant[v] = bitmaptext::Variant();
+        gVariant[v].face = kFace[v];
+        gVariant[v].pixels = gVariant[v].ascent = gVariant[v].lineStep = kPixels[v];
+        gCell[v] = 64;
+    }
+    gLoaded = gNone = true;
+}
+
 bool Loaded() { return gLoaded; }
-void Unload() { gLoaded = false; gCatalog = bitmaptext::Catalog(); }
-const bitmaptext::Catalog& Catalog() { assert(gLoaded); return gCatalog; }
+void Unload() { gLoaded = gNone = false; gCatalog = bitmaptext::Catalog(); }
+const bitmaptext::Catalog& Catalog() { assert(gLoaded && !gNone); return gCatalog; }
 
 float Ascent(Variant v)     { assert(gLoaded && v >= 0 && v < VariantCount); return float(gVariant[v].ascent); }
 float Descent(Variant v)    { assert(gLoaded && v >= 0 && v < VariantCount); return float(gVariant[v].descent); }
@@ -85,6 +100,7 @@ float CellWidth(Variant v)  { assert(gLoaded && v >= 0 && v < VariantCount); ret
 float Width(Variant v, const char* s, size_t bytes, Pitch pitch)
 {
     assert(gLoaded && v >= 0 && v < VariantCount);
+    if (gNone) return 0.0f;
     int offset = 0, cp = 0, previous = 0, sum = 0;
     bitmaptext::Glyph scratch;
     while (offset < int(bytes))
@@ -102,6 +118,7 @@ float TextBytes(std::vector<bitmaptext::Quad>& out, float x, float y, Variant v,
                 const char* s, size_t bytes, Anchor anchor, Align align, const Transform& t, Pitch pitch)
 {
     assert(gLoaded && v >= 0 && v < VariantCount);
+    if (gNone) return 0.0f;
     const float width = Width(v, s, bytes, pitch);
     if (align == Centre) x -= width * 0.5f;
     else if (align == Right) x -= width;

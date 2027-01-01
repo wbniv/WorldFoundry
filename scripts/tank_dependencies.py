@@ -399,6 +399,8 @@ def _dependencies(tank: str, common: Path = COMMON) -> list[Path]:
                     # source is listed by local_dependencies for that tank.
                     if tank == "aquarium_betta" and not (common.parent / tank / "detailed_model.py").is_file():
                         raise FileNotFoundError(common.parent / tank / "detailed_model.py")
+                elif module == "scatter" and path == common / "clumps.py":
+                    pending.append(common.parent / "scatter.py")
                 elif module not in {"addon_utils", "bpy", "mathutils", "PIL", "wf_blender", "dfrm_chunk"} and module not in sys.stdlib_module_names:
                     raise ValueError(f"{path}: import of {module!r} is not audited")
             if (isinstance(item, ast.Call) and isinstance(item.func, ast.Attribute)

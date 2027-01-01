@@ -47,7 +47,7 @@ int main(int argc,char**argv){
  while(fgets(line,sizeof(line),stdin)){
   if(strncmp(line,"reset",5)==0){float x,y,z;sscanf(line,"reset %f %f %f",&x,&y,&z);memset(globals,0,sizeof(globals));memset(actors,0,sizeof(actors));actors[player][3009]=x;actors[player][3010]=y;actors[player][3011]=z;frame=0;}
   else if(strncmp(line,"prop",4)==0){int pa,pf;float v;sscanf(line,"prop %d %d %f",&pa,&pf,&v);if(pa>=0&&pa<1024&&pf>=0&&pf<NPROPF){props[pa][pf]=v;propset[pa][pf]=1;}}
-  else if(strncmp(line,"set",3)==0){int mb;float v;sscanf(line,"set %d %f",&mb,&v);globals[mb]=v;}
+  else if(strncmp(line,"set",3)==0){int mb;float v;sscanf(line,"set %d %f",&mb,&v);if(mb<1900)globals[mb]=v;else actors[player][mb]=actors[director][mb]=v;}
   else if(strncmp(line,"dumpa",5)==0){int lo,hi;sscanf(line,"dumpa %d %d",&lo,&hi);for(int k=lo;k<=hi&&k<1024;k++)printf("A %d %.6g %.6g %.6g %.6g %.6g %.6g\n",k,actors[k][3009],actors[k][3010],actors[k][3011],actors[k][3012],actors[k][3013],actors[k][3014]);}
   else if(strncmp(line,"dumpsc",6)==0){int lo,hi;sscanf(line,"dumpsc %d %d",&lo,&hi);for(int k=lo;k<=hi&&k<1024;k++)printf("S %d %.6g %.6g %.6g\n",k,actors[k][3040],actors[k][3041],actors[k][3042]);}
   else if(strncmp(line,"dumpg",5)==0){int lo,hi;sscanf(line,"dumpg %d %d",&lo,&hi);printf("G %d",lo);for(int k=lo;k<=hi&&k<7000;k++)printf(" %.6g",globals[k]);printf("\n");}

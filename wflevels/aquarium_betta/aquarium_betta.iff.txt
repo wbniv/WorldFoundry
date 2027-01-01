@@ -40,10 +40,16 @@
 		$300000el { 'STR' "front_collider.iff" }  // IFF RM0 000:00e
 		$300000fl { 'STR' "rim.iff" }  // IFF RM0 000:00f
 		$3000010l { 'STR' "floor.iff" }  // IFF RM0 000:010
-		$3000011l { 'STR' "broad_leaf_plants.iff" }  // IFF RM0 000:011
-		$3000012l { 'STR' "siam_pavilion.iff" }  // IFF RM0 000:012
-		$3000013l { 'STR' "stand.iff" }  // IFF RM0 000:013
-		$3000014l { 'STR' "room_backdrop.iff" }  // IFF RM0 000:014
+		$3000011l { 'STR' "plant_clump_0.iff" }  // IFF RM0 000:011
+		$3000012l { 'STR' "plant_clump_1.iff" }  // IFF RM0 000:012
+		$3000013l { 'STR' "plant_clump_2.iff" }  // IFF RM0 000:013
+		$3000014l { 'STR' "plant_clump_3.iff" }  // IFF RM0 000:014
+		$3000015l { 'STR' "plant_clump_4.iff" }  // IFF RM0 000:015
+		$3000016l { 'STR' "plant_clump_5.iff" }  // IFF RM0 000:016
+		$3000017l { 'STR' "broad_leaf_plants.iff" }  // IFF RM0 000:017
+		$3000018l { 'STR' "siam_pavilion.iff" }  // IFF RM0 000:018
+		$3000019l { 'STR' "stand.iff" }  // IFF RM0 000:019
+		$300001al { 'STR' "room_backdrop.iff" }  // IFF RM0 000:01a
 	}
 	{ 'ALGN' .align(2048) }
 	{ 'LVL' [ "aquarium_betta.lvl" ] }
@@ -77,10 +83,16 @@
 		{ 'ASS' $300000el [ "front_collider.iff" ] }  // IFF RM0 000:00e
 		{ 'ASS' $300000fl [ "rim.iff" ] }  // IFF RM0 000:00f
 		{ 'ASS' $3000010l [ "floor.iff" ] }  // IFF RM0 000:010
-		{ 'ASS' $3000011l [ "broad_leaf_plants.iff" ] }  // IFF RM0 000:011
-		{ 'ASS' $3000012l [ "siam_pavilion.iff" ] }  // IFF RM0 000:012
-		{ 'ASS' $3000013l [ "stand.iff" ] }  // IFF RM0 000:013
-		{ 'ASS' $3000014l [ "room_backdrop.iff" ] }  // IFF RM0 000:014
+		{ 'ASS' $3000011l [ "plant_clump_0.iff" ] }  // IFF RM0 000:011
+		{ 'ASS' $3000012l [ "plant_clump_1.iff" ] }  // IFF RM0 000:012
+		{ 'ASS' $3000013l [ "plant_clump_2.iff" ] }  // IFF RM0 000:013
+		{ 'ASS' $3000014l [ "plant_clump_3.iff" ] }  // IFF RM0 000:014
+		{ 'ASS' $3000015l [ "plant_clump_4.iff" ] }  // IFF RM0 000:015
+		{ 'ASS' $3000016l [ "plant_clump_5.iff" ] }  // IFF RM0 000:016
+		{ 'ASS' $3000017l [ "broad_leaf_plants.iff" ] }  // IFF RM0 000:017
+		{ 'ASS' $3000018l [ "siam_pavilion.iff" ] }  // IFF RM0 000:018
+		{ 'ASS' $3000019l [ "stand.iff" ] }  // IFF RM0 000:019
+		{ 'ASS' $300001al [ "room_backdrop.iff" ] }  // IFF RM0 000:01a
 	}
 	{ 'ALGN' .align(2048) }
 }

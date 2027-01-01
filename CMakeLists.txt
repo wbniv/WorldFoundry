@@ -1338,6 +1338,12 @@ elseif(EMSCRIPTEN)
         smb_w1_1-standalone     smb_w1_2-standalone        smb_w1_3-standalone
         smb_w1_4-standalone     marble-madness-standalone  pilot_demo-standalone
     )
+    # A page that embeds one level carries only that one (docs/howto/embed-a-level-in-a-web-page.md):
+    # -DWF_WEB_ONLY_LEVELS="tm30_betta-standalone" replaces the list above.
+    set(WF_WEB_ONLY_LEVELS "" CACHE STRING "Preload only these -standalone levels instead of the demo levels")
+    if(WF_WEB_ONLY_LEVELS)
+        set(WF_WEB_LEVELS ${WF_WEB_ONLY_LEVELS})
+    endif()
     # Extra levels for a test build only, never the published bundle: for example
     # -DWF_WEB_EXTRA_LEVELS="aquarium_blue_shrimp-standalone;aquarium_jellyfish-standalone"
     # for the WebGL translucency check (docs/plans/2026-10-02-condo-translucency.md).
@@ -1346,10 +1352,20 @@ elseif(EMSCRIPTEN)
     foreach(_lvl ${WF_WEB_LEVELS})
         target_link_options(wf_game PRIVATE
             "SHELL:--preload-file ${CMAKE_SOURCE_DIR}/wflevels/${_lvl}.iff@/${_lvl}.iff")
+        # --preload-file is no dependency by itself: without this a changed level stays unpacked.
+        set_property(TARGET wf_game APPEND PROPERTY
+            LINK_DEPENDS "${CMAKE_SOURCE_DIR}/wflevels/${_lvl}.iff")
     endforeach()
     # The UI font: the web build loads -L levels and no cd.iff, so it preloads the bare atlas.
+    # A level that shows no text can leave it out, 2.8 MB: -DWF_WEB_UI_FONT=OFF packs a marker
+    # instead, because a font that is merely missing must still stop the engine.
+    option(WF_WEB_UI_FONT "Preload the UI font into the web build" ON)
+    set(_font ui-font.none)
+    if(WF_WEB_UI_FONT)
+        set(_font ui-font.wfga)
+    endif()
     target_link_options(wf_game PRIVATE
-        "SHELL:--preload-file ${CMAKE_SOURCE_DIR}/wfsource/source/game/ui-font.wfga@/ui-font.wfga")
+        "SHELL:--preload-file ${CMAKE_SOURCE_DIR}/wfsource/source/game/${_font}@/${_font}")
     set_target_properties(wf_game PROPERTIES SUFFIX ".html")
 else()
     list(APPEND WF_LINK_LIBS GL GLU X11 m pthread dl)
