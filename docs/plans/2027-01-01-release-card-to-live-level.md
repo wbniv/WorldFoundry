@@ -9,6 +9,18 @@
 
 **106 playable cards open 74 distinct scenes.** All 72 demos have their own routes. The feature cards reuse 22 of those demos and add two studies, the spotted ray and the three pines. The other 58 features stay on the release page. Both pages share the existing password.
 
+## Playback review · 1 January
+
+[Watch two launches of Robot lineup](2027-01-01-release-card-to-live-level/playback.html) from the staged gallery in Chrome. The silent recording shows the actual WebAssembly player at a desktop viewport of 1152 × 720. Both launches returned to the original scroll position and removed the player frame.
+
+**Next fix · Smooth the return.** Select **First return · ¼ speed** under the recording. The poster briefly appears near its original size, expands again and then settles as the rows return. This is easiest to see around 8.6 seconds. The rows and poster should move back together in one continuous motion.
+
+1. Inspect the first paint after **Back to cards** in [the close handler](../release-2/play/launch.js). Record the poster bounds before and after replacing its keyframes and reversing playback. Check the short card fade separately from the longer poster movement.
+2. Keep the poster at the player bounds until the reverse animation starts. If the window changed size during play, use the current card rectangle as the destination.
+3. Replay a center card and a corner card, then close while opening. Check that the poster shrinks continuously, the caption reappears only as it lands and the grid returns without a jump. Repeat with reduced motion enabled.
+
+**Viewport check · PASS.** Crab Tanks stayed in the same player as Chrome changed from 390 × 844 to 844 × 390 and back. The canvas and controls fit inside the frame in both orientations. Closing removed the frame and preserved the search for Crab Tanks.
+
 ## Try the transition
 
 On the playable page, search for **Crab Tanks** and select the card. The screenshot grows into the center while the engine loads. Use **Back to cards**, Escape or browser Back to return to the same search and scroll position. Clear the search and try a card in the middle of a full grid to see the neighboring rows slide apart.
@@ -84,6 +96,6 @@ Follow the [build and local test instructions](../release-2/README.md#playable-p
 | Automated checks | Five [gallery tests](../../tests/test_release_gallery.py) and twelve preview Worker tests passed. |
 | Live access | Anonymous requests for both pages, the launch script, frame, WebAssembly and a level file returned HTTP 401. |
 
-**Remaining review.** Verify signed-in playback on the deployed site. Record the opening, handoff and return on desktop and a physical phone, including a cold load, repeat load, orientation change and sound. The phone-width tests above used desktop Chrome.
+**Remaining review.** Verify signed-in playback on the deployed site. On a physical phone, record the opening, handoff and return with a cold load and a repeat load. Check rotation, touch controls and sound. The viewport checks above used desktop Chrome, and the recording has no audio track.
 
 World Foundry commits `d850754ba` and `1d55c01fb` implemented playback and separated the pages. Website commits `49730a1` and `57fc4b9` added staging and updated access checks. The split deployed as Worker version `b05baebd-7d09-44e6-bc05-a4c92edeae46`.
