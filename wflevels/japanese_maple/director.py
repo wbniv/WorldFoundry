@@ -1,5 +1,5 @@
 """Compile actor ids and the settings catalog into a zForth growth director."""
-from tree import AGES, GARDEN
+from tree import AGES, GARDEN, STRIDE, card_layers
 import tour
 
 
@@ -9,7 +9,16 @@ def growth_words(ids, owner, fields, layers, on_entry='', light='1'):
     def prop(name):
         return f'{owner} {fields[name]} property@ drop'
 
+    # Map playback age to the original pose times once for both camera and tree.
+    # Slider ranges keep each interval positive even at opposing extremes.
+    endpoints = ['0',prop('Sapling end'),prop('Branching end'),prop('Canopy end'),'90','120']
+    timeline = []
+    for i,(a,b) in enumerate(zip(AGES,AGES[1:])):
+        timeline.append(f'{endpoints[i+1]} {endpoints[i]} - {endpoints[i]} '
+                        f'm-age-ramp {b-a} *'+(' +' if i else ''))
     words = [
+        ': m-age-ramp 121 read-mailbox swap - swap / 0 max 1 min ;',
+        ': m-time ' + ' '.join(timeline) + ' 136 write-mailbox ;',
         ': m-speed ' + prop('Growth speed') + ' '.join(
             f' dup {i} = if drop {rate} else' for i,rate in enumerate([0,.25,.5,1,2,4])) +
         ' drop 8 then then then then then then ;',
@@ -26,35 +35,37 @@ def growth_words(ids, owner, fields, layers, on_entry='', light='1'):
         '120 read-mailbox 0 = 126 read-mailbox | if m-start then '
         'INDEXOF_DELTA_TIME read-mailbox 0 max .1 min m-speed * '
         'dup 121 read-mailbox + 120 min 121 write-mailbox '
-        '.25 * 122 read-mailbox + dup floor - 122 write-mailbox ;',
+        '.25 * 122 read-mailbox + dup floor - 122 write-mailbox m-time ;',
 
         f': m-leaves {prop("Leaf colour")} dup 129 write-mailbox '
         f'3 = if 0 else {prop("Leaves")} then ;',
-        ': m-ramp 121 read-mailbox swap - swap / 0 max 1 min ;',
+        ': m-ramp 136 read-mailbox swap - swap / 0 max 1 min ;',
     ]
 
-    def clear(channels):
-        return ' '.join(f'0 {m} write-mailbox' for m in channels)
-
-    def cards(tips, sprays):
-        return (f'dup {prop("Tip leaves")} * {GARDEN[tips]} write-mailbox '
-                f'{prop("Leaf sprays")} * {GARDEN[sprays]} write-mailbox')
-
-    square = ('GardenTips', 'GardenSprays')
-    trimmed = ('TrimTips', 'TrimSprays')
-    # Consume the master leaf flag after applying the per-layer switches.
-    words.append(f': m-garden {prop("Wood")} {GARDEN["GardenWood"]} write-mailbox '
-                 f'm-leaves dup {prop("Early leaves")} * {GARDEN["GardenLeaves"]} write-mailbox '
-                 f'{prop("Leaf cards")} if {clear(GARDEN[k] for k in square)} {cards(*trimmed)} '
-                 f'else {clear(GARDEN[k] for k in trimmed)} {cards(*square)} then ;')
-    hide = clear(GARDEN.values())
+    # Seed 42 has phase 250/256. The low bit of the mixed seed selects the specimen.
+    # Random entry also selects a specimen through its randomized phase.
+    channels = sorted(set(layers.values()))
+    clear = ' '.join(f'0 {m} write-mailbox' for m in channels)
+    words += [
+        ': m-set 137 read-mailbox + write-mailbox ;',
+        f': m-clear {clear} ;',
+        f': m-garden {prop("Wood")} 103 m-set m-leaves '
+        f'dup {prop("Early leaves")} * 104 m-set '
+        f'{prop("Shoot density")} 2 * {prop("Leaf cards")} + 138 write-mailbox',
+    ]
+    cards = list(card_layers())
+    for i in range(0,len(cards),2):
+        words[-1] += (f' 138 read-mailbox {i//2} = if '
+                      f'dup {prop("Tip leaves")} * {cards[i][1]} m-set '
+                      f'dup {prop("Leaf sprays")} * {cards[i+1][1]} m-set then')
+    words[-1] += ' drop ;'
+    select = f': m-layers m-clear 127 read-mailbox 256 * 1 & {STRIDE} * 137 write-mailbox '
     if 'Tree detail' in fields:
-        words.append(f': m-layers {prop("Tree detail")} if {hide} '
-                     f'{prop("Wood")} 106 write-mailbox m-leaves dup 107 write-mailbox '
-                     f'{prop("Leaf sprays")} * 108 write-mailbox '
-                     f'else {clear((106,107,108))} m-garden then ;')
+        select += (f'{prop("Tree detail")} if {prop("Wood")} 106 m-set '
+                   f'm-leaves dup 107 m-set {prop("Leaf sprays")} * 108 m-set else m-garden then')
     else:
-        words.append(f': m-layers {prop("Japanese maple")} if m-garden else {hide} then ;')
+        select += f'{prop("Japanese maple")} if m-garden then'
+    words.append(select+' ;')
     # Coefficients are differences of successive ramps. The residual
     # weight belongs to the mature basis. All groups use the same clock.
     previous = '1'
@@ -66,7 +77,7 @@ def growth_words(ids, owner, fields, layers, on_entry='', light='1'):
     words += [
         ': m-weights ' + ' '.join(ramps) +
         f' {prop("Sway")} if 122 read-mailbox 127 read-mailbox + sin-rev '
-        '121 read-mailbox 120 / * else 0 then 115 write-mailbox ;',
+        '136 read-mailbox 120 / * else 0 then 115 write-mailbox ;',
         f': m-tint 118 write-mailbox 117 write-mailbox 116 write-mailbox {light} 119 write-mailbox ;',
         ': m-show dup 127 read-mailbox .9765625 - INDEXOF_ROTATION_C rot write-actor-mailbox '
         '>r 110 10 7 r> deform-block 130 read-mailbox max 130 write-mailbox ;',
@@ -79,7 +90,7 @@ def growth_words(ids, owner, fields, layers, on_entry='', light='1'):
                     '129 read-mailbox 1 = if .74 .94 .36 else '
                     '129 read-mailbox 2 = if 1 .28 .10 else .39 .82 .35 then then m-tint')
         for mailbox in sorted(set(layers.values())):
-            if (mailbox in (GARDEN['GardenWood'],106)) != wood:
+            if ((mailbox-100)%STRIDE+100 in (GARDEN['GardenWood'],106)) != wood:
                 continue
             calls = ' '.join(f'{ids[name]} m-show' for name,m in layers.items() if m==mailbox)
             tick.append(f'{mailbox} read-mailbox if {calls} then')

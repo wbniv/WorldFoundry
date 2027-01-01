@@ -39,7 +39,7 @@ def check(client):
                                timeout=30),name
         print(name, value(121), value(130), flush=True)
 
-    for m in [100,101,102,103,104,105,106,107,108,109,131,132,120,121,122,127,128,129,130,135]:
+    for m in [100,101,102,103,104,105,106,107,108,109,131,132,120,121,122,127,128,129,130,135,136,203,206,207,208,209,250,251]:
         client.watch(D,m)
     for m in [3009,3010,3011,3014]:
         client.watch(P,m)
@@ -88,6 +88,16 @@ def check(client):
     paused = (value(121),value(122))
     time.sleep(.4)
     assert paused == (value(121),value(122))
+    for field,age,pose in [('Sapling end',19,10),('Branching end',44,30),('Canopy end',89,60)]:
+        set_field('Initial age',age)
+        set_field(field,age)
+        wait(lambda:value(136)==pose and value(121)==age,field)
+        check_pose(pose)
+        shot(f"stage-{age}")
+    set_field('Initial age',52)
+    wait(lambda:abs(value(136)-(30+8*30/45))<.002,'retimed growth')
+    for field,end in [('Sapling end',10),('Branching end',30),('Canopy end',60)]:
+        set_field(field,end)
     for age in [10,18,30,43,52,60,65,78,90,105,120]:
         set_field('Initial age',age)
         wait(lambda:value(121)==age,'seek')
@@ -134,6 +144,15 @@ def check(client):
         wait(lambda:value(129)==season,'season')
         shot(['summer','spring','autumn','winter'][season])
     assert value(104)==0 and value(105)==0
+    # The growth tour turns with the seed. Compare forks in tree-local space.
+    set_field('Sway',0)
+    for seed in (43,42):
+        set_field('Seed',seed)
+        wait(lambda:value(203 if seed==43 else 103)==1,'winter specimen')
+        wait(lambda:all(abs(value(m,ids['Camera'])-value(m,ids['TreeView']))<.025
+                        for m in (3009,3010,3011)),'seed camera')
+        shot(f'winter-{seed}')
+    set_field('Sway',1)
     # Use repeatable close-ups to compare the bare trunk across builds.
     for name,eye in [('front',(0,-2.65,1.25)),('side',(2.65,0,1.25)),('rear',(-1.95,1.95,1.25))]:
         source = harness + ' 0 0 1.1 m-aim ' + ' '.join(map(str,eye)) + ' m-eye'
@@ -178,6 +197,13 @@ def check(client):
     angle = value(127)
     set_field('Seed',43)
     assert value(127)!=angle
+    wait(lambda:value(203)==value(209)==1 and value(103)==0,'second specimen')
+    set_field('Shoot density',1)
+    wait(lambda:value(250)==value(251)==1 and value(209)==0,'reduced crown')
+    set_field('Tree detail',1)
+    wait(lambda:value(206)==value(207)==value(208)==1 and value(250)==0,'second full mesh')
+    set_field('Tree detail',0)
+    set_field('Shoot density',0)
     set_field('Initial age',10)
     rotated_view = camera()
     set_field('Seed',42)

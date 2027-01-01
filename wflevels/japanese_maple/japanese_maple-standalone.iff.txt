@@ -3,7 +3,7 @@
     { 'RAM'
         'OBJD' 1000000l
         'PERM' 2000000l
-        'ROOM' 32000000l
+        'ROOM' 41000000l
         'FLAG' 1l 1l
         'SLOT' 1l
     }

@@ -1,5 +1,5 @@
 """Compare both meshes before export. Run with Blender --python."""
-from math import isfinite
+from math import isfinite, tau
 from pathlib import Path
 import sys
 
@@ -35,9 +35,8 @@ def check_cutout():
     print(f'Trim keeps all visible texels in {ratio:.2%} of the square area')
 
 
-def check():
-    check_cutout()
-    full,garden = tree.generate(),tree.generate(garden=True)
+def check(seed):
+    full,garden = tree.generate(seed=seed),tree.generate(garden=True,seed=seed)
     assert garden.keys() == tree.GARDEN.keys()
     for regular, clipped in [('GardenTips','TrimTips'), ('GardenSprays','TrimSprays')]:
         source, trim = garden[regular], garden.pop(clipped)
@@ -52,7 +51,7 @@ def check():
                     assert (expect-new[j]).length < 2e-6
     print('Vertices, triangles', 'Full',count(full),'Active Garden',count(garden))
     assert len(garden)==4
-    assert all(a*6<b for a,b in zip(count(garden),count(full)))
+    assert all(a*(6 if seed==42 else 3)<b for a,b in zip(count(garden),count(full)))
     for group in garden.values():
         assert all(len(pose)==len(group.shades) for pose in group.pose)
         assert all(isfinite(x) for pose in group.pose for v in pose for x in v)
@@ -75,4 +74,31 @@ def check():
 
 
 if __name__=='__main__':
-    check()
+    check_cutout()
+    crowns = []
+    for seed in tree.SPECIMENS:
+        check(seed)
+        meshes = tree.garden_meshes(seed)
+        again = tree.generate(garden=True,seed=seed)
+        for name in again:
+            assert meshes[name].pose == again[name].pose
+        crowns.append(meshes)
+        for name in ('GardenTips','GardenSprays','TrimTips','TrimSprays'):
+            prev = meshes[name]
+            for percent in tree.DENSITIES[1:]:
+                group = meshes[name+str(percent)]
+                assert len(group.faces)==440*percent//100
+                for pose,base in zip(group.pose,prev.pose,strict=True):
+                    assert set(map(tuple,pose)) <= set(map(tuple,base))
+                prev = group
+        for name in ('GardenTips','GardenSprays'):
+            for k in range(24):
+                for slope in (-2,-1,0,1,2):
+                    axis = tree.unit(k*tau/24)+tree.Z*slope
+                    assert max(p.dot(axis) for p in meshes[name].pose[-1]) == max(
+                        p.dot(axis) for p in meshes[name+'50'].pose[-1])
+    for name in ('GardenWood','GardenTips'):
+        a,b = (g[name].pose[-1] for g in crowns)
+        # Distances to the base are invariant under a rotation.
+        assert max(abs(u.length-v.length) for u,v in zip(a,b))>.25
+    print('PASS: matching sockets, nested shoots and distinct specimens')

@@ -1,5 +1,6 @@
 """Sweep a curved maple trunk and spreading surface roots at fixed vertex indices."""
 import math
+import random
 from mathutils import Vector
 
 # X, Y, height, nominal radius in metres. The main stem turns away from
@@ -50,8 +51,16 @@ def axes(points):
         yield across, tangent.cross(across)
 
 
-def sweep(group, ages, rng, garden=False):
+def sweep(group, ages, rng, garden=False, seed=42):
     path = [Vector(row) for row in STATIONS]
+    if seed!=42:
+        # Alter the leader before sampling sockets. The root flare stays fixed.
+        form = random.Random(seed)
+        lean, twist = form.uniform(-.35,.35), form.uniform(.6,1.15)
+        for point in path:
+            t = max(0,(point.z-.265)/(3.75-.265))
+            point.x += lean*t + .19*math.sin(math.tau*t)*twist
+            point.y += .28*(1-math.cos(math.tau*t))*twist - .22*t
     rings = []
     for i in range(len(path)-1):
         for j in range(STEPS):

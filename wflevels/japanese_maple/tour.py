@@ -61,7 +61,7 @@ def script():
         for m,terms in enumerate(coeffs,140):
             calls.append(' '.join(map(number,terms)) + f' m-cubic {m} write-mailbox')
         words.append(f': m-shot{start} ' + ' '.join(calls) + ' ;')
-        choices.append(f'121 read-mailbox {end} < if m-shot{start} else')
+        choices.append(f'136 read-mailbox {end} < if m-shot{start} else')
     choices[-1] = f'm-shot{start}'
     words.append(': m-track ' + ' '.join(choices) + ' then'*(len(choices)-1) + ' ;')
     return words

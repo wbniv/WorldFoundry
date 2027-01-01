@@ -56,9 +56,74 @@ def trimmed_cards(source):
     return result
 
 
-def generate(garden=False):
+# Each specimen gets its own visibility channels. Only the selected four
+# Garden groups (wood, early leaves, tips, fill) receive deformation calls.
+SPECIMENS = (42, 43)
+STRIDE = 100
+CARDS = (('GardenTips','GardenSprays'), ('TrimTips','TrimSprays'))
+DENSITIES = (100,75,50)
+
+
+def card_layers():
+    for density,percent in enumerate(DENSITIES):
+        for trimmed,names in enumerate(CARDS):
+            for layer,name in enumerate(names):
+                if density:
+                    yield name+str(percent), 150+4*(density-1)+2*trimmed+layer
+                else:
+                    yield name, GARDEN[name]
+
+
+def shoot_order(group):
+    """Keep support points of the crown, then fill its biggest spatial gaps."""
+    points = group.pose[-1]
+    centres = [sum((points[i] for i in face),Vector())/4 for face in group.faces]
+    selected = {}
+    for k in range(24):
+        horizontal = unit(math.tau*k/24)
+        for slope in (-2,-1,0,1,2):
+            axis = horizontal+Z*slope
+            vertex = max(range(len(points)),key=lambda i:points[i].dot(axis))
+            selected[vertex//4] = None
+    # Farthest-point sampling gives nested subsets when the setting changes.
+    distances = [math.inf]*len(centres)
+    queue = list(selected)
+    for n in range(len(centres)):
+        i = queue[n]
+        for j,p in enumerate(centres):
+            distances[j] = min(distances[j], (p-centres[i]).length_squared)
+        distances[i] = -1
+        if n+1==len(queue) and len(queue)<len(centres):
+            queue.append(max(range(len(centres)),key=distances.__getitem__))
+    return queue
+
+
+def subset(group, indices):
+    result = Group()
+    for i in sorted(indices):
+        start = len(result.uv)
+        for v in group.faces[i]:
+            result.vertex([pose[v] for pose in group.pose],group.shades[v])
+            result.uv.append(group.uv[v])
+        result.faces.append(tuple(range(start,start+4)))
+    return result
+
+
+def garden_meshes(seed):
+    groups = generate(garden=True,seed=seed)
+    for square,trim in zip(*CARDS):
+        order = shoot_order(groups[square])
+        for percent in DENSITIES[1:]:
+            keep = order[:len(order)*percent//100]
+            for name in (square,trim):
+                groups[name+str(percent)] = subset(groups[name],keep)
+    return groups
+
+
+def generate(garden=False,seed=42):
     """Sample the same tree at either detail level, including the same RNG draws."""
-    rng = random.Random(42)
+    rng = random.Random(seed)
+    structure = random.Random(seed)
     groups = {}
 
     def limb(group, parent, vector, radius, end_radius, born, duration, sides=5):
@@ -152,7 +217,7 @@ def generate(garden=False):
                     group.faces.append((hub,hub+7+k,hub+8+k))
 
     trunk_mesh = Group()
-    nodes = trunk.sweep(trunk_mesh, AGES, rng, garden)
+    nodes = trunk.sweep(trunk_mesh, AGES, rng, garden, seed)
     if garden:
         # Merge by material and visibility so the pond has four tree actors.
         wood = groups['GardenWood'] = trunk_mesh
@@ -172,6 +237,10 @@ def generate(garden=False):
             wood = groups[f'Wood{i}'] = Group()
             leaves = groups[f'Foliage{i}'] = Group()
             sprays = groups[f'FoliageSpray{i}'] = Group()
+        if seed!=42:
+            azimuth += structure.uniform(-.46,.46)
+            reach *= structure.uniform(.83,1.09)
+            lift *= structure.uniform(.75,1.25)
         born = i*4+2
         if i==0:
             for j in range(3):
@@ -198,15 +267,31 @@ def generate(garden=False):
                     direction = d+(k-2)*.71
                     v = unit(direction)*rng.uniform(.18,.39)+Z*rng.uniform(-.13,.24)
                     twig = fork
+                    # The second Full specimen keeps one leaf pair at each
+                    # tip and a single cylindrical twig inside the room budget.
+                    compact = seed!=42
                     for m in range(4):
-                        twig = limb(None if garden else wood,twig,v*.25,.0055,.003,t+m*2,14,3)
+                        twig = limb(None if garden or compact else wood,twig,v*.25,.0055,.003,t+m*2,14,3)
                         if m in (0,3) or (m==2 and not garden):
                             cards = tips if garden and m==3 else sprays
                             spray(cards,twig,direction+m*.85-.9,t+m*2,m+k)
                         if m in (1,3):
-                            pair(None if garden else leaves,twig,d+m*1.57+rng.uniform(-.4,.4),t+m*2)
+                            pair(None if garden or (compact and m==1) else leaves,twig,d+m*1.57+rng.uniform(-.4,.4),t+m*2)
                     if garden:
                         fine_twig(wood,fork,twig)
+                    elif compact:
+                        # Match the tip of the segmented growth path in every pose.
+                        tangent = v.orthogonal().normalized()
+                        normal = v.normalized().cross(tangent)
+                        start = len(wood.shades)
+                        for side in range(3):
+                            a = side*math.tau/3
+                            offset = tangent*math.cos(a)+normal*math.sin(a)
+                            for path,r in ((fork,.0055),(twig,.003)):
+                                wood.vertex([p+offset*r*ramp((age-t)/14)
+                                             for age,p in zip(AGES,path)],(.42,.28,.18))
+                            u,w = start+side*2,start+((side+1)%3)*2
+                            wood.faces.append((u,w,w+1,u+1))
     if garden:
         groups['TrimTips'] = trimmed_cards(tips)
         groups['TrimSprays'] = trimmed_cards(sprays)

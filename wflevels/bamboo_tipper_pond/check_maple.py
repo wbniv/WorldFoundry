@@ -10,7 +10,9 @@ def exercise(client,idx,path):
     fields = {item['key']:int(item['id']) for obj in catalog['objects'] if obj['owner']==owner
               for item in obj['settings']}
     director = idx['Director']
-    for m in (103,104,105,109,131,132,115,119,120,121,122,127,129,130,135):
+    channels = (103,104,105,109,131,132,*range(150,158))
+    channels += tuple(m+100 for m in channels)
+    for m in (*channels,115,119,120,121,122,127,129,130,135,136):
         client.watch(director,m)
 
     def read(m):
@@ -27,7 +29,7 @@ def exercise(client,idx,path):
         return tuple(read(m) for m in (103,104,105))
 
     def hidden():
-        return all(read(m)==0 for m in (103,104,105,109,131,132))
+        return all(read(m)==0 for m in channels)
 
     # capture_pc has already checked these positions against the frozen clock.
     clock = {(idx[name],m):client.mailbox_values[idx[name],m]
@@ -85,6 +87,31 @@ def exercise(client,idx,path):
         assert read(121)==120 and read(130)==0
 
     foliage((1,1,1,0,0))
+    def visible(*expected):
+        wait(lambda:all(read(m)==int(m in expected) for m in channels),str(expected))
+        assert read(130)==0
+
+    for density in (1,2):
+        first = 150+4*(density-1)
+        change('Shoot density',density)
+        visible(103,104,first,first+1)
+        snapshot('density-'+str(100-density*25))
+        change('Leaf cards',1)
+        visible(103,104,first+2,first+3)
+        change('Seed',43)
+        visible(203,204,first+102,first+103)
+        change('Japanese maple',0)
+        wait(hidden,'hide alternate specimen')
+        change('Japanese maple',1)
+        change('Seed',42)
+        change('Leaf cards',0)
+    change('Shoot density',0)
+    visible(103,104,109,105)
+    change('Seed',43)
+    visible(203,204,209,205)
+    snapshot('seed-43')
+    change('Seed',42)
+    visible(103,104,109,105)
     change('Early leaves',0)
     foliage((0,1,1,0,0))
     change('Tip leaves',0)

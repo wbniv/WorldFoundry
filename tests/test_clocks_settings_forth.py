@@ -81,6 +81,16 @@ def host_source(tick):
     else if (line[0] == 'T') {""",
     )
     host = host.replace('eval("mm-tick")', f'eval("{tick}")')
+    if tick == "bp-tick":
+        # The VM evaluates the initial tick at load, before the first P command.
+        # Keep the authored, strictly increasing stage boundaries on reset too.
+        obj, = json.loads((ROOT / "wflevels/bamboo_tipper_pond/settings-capabilities.json").read_text())["objects"]
+        times = [f"{{{{{obj['owner']}, {f['id']}}}, {f['value']}}}" for f in obj["settings"]
+                 if f["key"] in {"Sapling end", "Branching end", "Canopy end"}]
+        assert len(times) == 3
+        defaults = "{" + ", ".join(times) + "}"
+        host = host.replace("float> props;", f"float> props = {defaults};")
+        host = host.replace("props.clear();", f"props = {defaults};")
     return host
 
 

@@ -4,13 +4,18 @@ import tree
 
 
 def plant(texture, actor, pos=(0,0,0), include_full=False):
-    layers = tree.GARDEN.copy()
-    for name,group in tree.generate(garden=True).items():
-        make_group(name,group,layers[name],pos,texture,actor)
-    if include_full:
-        for name,group in tree.generate().items():
-            layers[name] = 106 if name.startswith('Wood') else 108 if group.uv else 107
-            make_group(name,group,layers[name],pos,texture,actor)
+    layers = {}
+    garden = {**tree.GARDEN, **dict(tree.card_layers())}
+    for index,seed in enumerate(tree.SPECIMENS):
+        def add(name,group,channel):
+            key = f'S{seed}{name}' if index else name
+            layers[key] = channel+index*tree.STRIDE
+            make_group(key,group,layers[key],pos,texture,actor)
+        for name,group in tree.garden_meshes(seed).items():
+            add(name,group,garden[name])
+        if include_full:
+            for name,group in tree.generate(seed=seed).items():
+                add(name,group,106 if name.startswith('Wood') else 108 if group.uv else 107)
     return layers
 
 
@@ -29,7 +34,7 @@ def surface(name, texture=None):
 
 
 def make_group(name,g,mailbox,pos,texture,actor):
-    leaves = mailbox not in (103,106)
+    leaves = (mailbox-100)%tree.STRIDE+100 not in (103,106)
     mesh = bpy.data.meshes.new(name)
     mesh.from_pydata(g.pose[-1],[],g.faces)
     mesh.update()
@@ -50,7 +55,7 @@ def make_group(name,g,mailbox,pos,texture,actor):
         layer.data[loop.index].color_srgb = (*g.shades[loop.vertex_index],1)
     obj = actor(name,'platform',mesh=mesh,pos=pos,bounds=(-4,-4,-.3,4,4,5),
                 fields={'Visibility Mailbox':mailbox})
-    if mailbox>=106:
+    if mailbox not in (103,104,105,109):
         obj.hide_render = True
         obj.hide_set(True)
     obj['wf_baked_vertex_color'] = 'shade'
