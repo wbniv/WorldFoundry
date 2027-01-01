@@ -67,6 +67,7 @@
 #include <cpplib/libstrm.hp>
 #if DESIGNER_CHEATS
 #include "hscore.h"
+#include <cmath>
 #include <cstring>
 #endif
 #include "level_menu.h"   // the level menu (docs/plans/2026-10-01-level-menu-selector.md)
@@ -1253,6 +1254,33 @@ WFGame::WebTick()
 		return;
 	}
 	StepFrame(true);                // browser composites the canvas when this returns
+}
+
+//-----------------------------------------------------------------------------
+// The running level's mailboxes for the page's JavaScript: Module._wf_read_mailbox(1903) is
+// the frame rate. docs/howto/embed-a-level-in-a-web-page.md shows them as a variable.
+// A number that is no game or level mailbox reads as NaN and writes nothing, as does any
+// number before a level is loaded: a page's typing error must not stop the engine.
+
+namespace {
+	bool WebMailbox(int box)
+	{
+		return s_webGame && s_webGame->CurrentLevel()
+			&& ((box >= EMAILBOX_GLOBAL_USER_START && box < EMAILBOX_GLOBAL_SYSTEM_MAX)
+			 || (box >= EMAILBOX_PERSISTENT_USER_START && box <= EMAILBOX_PERSISTENT_USER_MAX));
+	}
+}
+
+extern "C" EMSCRIPTEN_KEEPALIVE double wf_read_mailbox(int box)
+{
+	return WebMailbox(box) ? double(s_webGame->CurrentLevel()->GetMailboxes().ReadMailbox(box).AsFloat()) : NAN;
+}
+
+extern "C" EMSCRIPTEN_KEEPALIVE void wf_write_mailbox(int box, double value)
+{
+	// 0 and 1 are the constants zero and one.
+	if (WebMailbox(box) && box > 1)
+		s_webGame->CurrentLevel()->GetMailboxes().WriteMailbox(box, Scalar::FromFloat(float(value)));
 }
 #endif // __EMSCRIPTEN__
 

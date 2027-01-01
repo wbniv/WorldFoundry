@@ -1354,8 +1354,15 @@ elseif(EMSCRIPTEN)
             "SHELL:--preload-file ${CMAKE_SOURCE_DIR}/wflevels/${_lvl}.iff@/${_lvl}.iff")
     endforeach()
     # The UI font: the web build loads -L levels and no cd.iff, so it preloads the bare atlas.
+    # A level that shows no text can leave it out, 2.8 MB: -DWF_WEB_UI_FONT=OFF packs a marker
+    # instead, because a font that is merely missing must still stop the engine.
+    option(WF_WEB_UI_FONT "Preload the UI font into the web build" ON)
+    set(_font ui-font.none)
+    if(WF_WEB_UI_FONT)
+        set(_font ui-font.wfga)
+    endif()
     target_link_options(wf_game PRIVATE
-        "SHELL:--preload-file ${CMAKE_SOURCE_DIR}/wfsource/source/game/ui-font.wfga@/ui-font.wfga")
+        "SHELL:--preload-file ${CMAKE_SOURCE_DIR}/wfsource/source/game/${_font}@/${_font}")
     set_target_properties(wf_game PROPERTIES SUFFIX ".html")
 else()
     list(APPEND WF_LINK_LIBS GL GLU X11 m pthread dl)

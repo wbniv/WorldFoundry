@@ -46,7 +46,7 @@ scripts/in-linux-container.sh scripts/build-web-container.sh \
     --out /src/build-web-mine -- -DWF_WEB_ONLY_LEVELS=<level>-standalone -DWF_WEB_UI_FONT=OFF
 ```
 
-The build then packs an empty font file, which means "no font on purpose". Text in the level has no width and draws nothing, and the engine logs the first one. Menus, touch controls and the frame counter are text too. Without the switch the font is packed as before. A font that is missing without the empty file still stops the engine.
+The build then packs a small marker file, `ui-font.none`, which means "no font on purpose". Text in the level has no width and draws nothing, and the engine says so in one line when it starts. Menus, touch controls and the frame counter are text too. Without the switch the font is packed as before. A font that is missing without the marker still stops the engine.
 
 ## 3. Write the frame page
 

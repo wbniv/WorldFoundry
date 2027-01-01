@@ -205,6 +205,15 @@ int main(int argc, char** argv)
     Check(catalog.Kerning(wfui::Small, 'A', 'V') != 0 && wfui::Width(wfui::Small, "AV", wfui::Pitch::Fixed) == 2 * wfui::CellWidth(wfui::Small)
           && one.size() == 2 && !std::memcmp(&one[0], &two[0], sizeof(one[0])), "fixed pitch does not kern (\"AV\" is two cells)");
 
+    // No font on purpose (a web build with -DWF_WEB_UI_FONT=OFF): text is empty, and layouts still work.
+    wfui::LoadNone();
+    std::vector<bitmaptext::Quad> none;
+    Check(wfui::Loaded() && wfui::Width(wfui::Body, "FPS 60") == 0 && wfui::Text(none, 0, 0, wfui::Body, 0xFFFFFFFFu, "FPS 60") == 0 && none.empty(),
+          "without a font, text has no width and no glyphs");
+    Check(wfui::LineHeight(wfui::Body) > 0 && wfui::CellWidth(wfui::Body) > 0 && wfui::Fit(wfui::Body, "FPS 60", 10) == "FPS 60",
+          "without a font, a line keeps its height and nothing is cut");
+    Check(wfui::Load(bytes.data(), bytes.size(), error) && wfui::Width(wfui::Body, "FPS 60") > 0, "a font loaded after it is used again");
+
     std::printf("%s: %d failure(s)\n", failures ? "FAIL" : "PASS", failures);
     return failures ? 1 : 0;
 }
