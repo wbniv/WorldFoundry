@@ -111,26 +111,25 @@ int main(int argc, char** argv)
     phonepad::Server server;
     server.SetLog(LogLine);
     if (!server.Start(cfg)) { std::printf("START-FAILED\n"); return 1; }
-    // Resume rebinds the same port, as the app does with its fixed 8765, so an open page can reconnect.
-    cfg.port      = server.Port();
-    cfg.portTries = 1;
-    std::printf("LISTEN %u\n", unsigned(server.Port()));
-    std::fflush(stdout);
-
+    // For an ephemeral test listener the initial allocation defines the range.
+    if (cfg.port == 0) cfg.port = server.Port();
     uint16_t last = 0;
     std::string line;
     phonepad::Overlay overlay;
     std::vector<PhonepadRect> rects;
     std::vector<bitmaptext::Quad> glyphs;
     // The overlay's text needs the UI font: the source tree's bake (the engine reads it from cd.iff).
-    std::ifstream fontFile(WF_UI_FONT_SOURCE_PATH, std::ios::binary);
-    static const std::vector<char> font((std::istreambuf_iterator<char>(fontFile)), std::istreambuf_iterator<char>());
-    const char* fontError = nullptr;
-    if (!wfui::Load(font.data(), font.size(), fontError))
+    std::string font;
+    const char* fontError = "cannot read font";
+    if (!ReadFile(WF_UI_FONT_SOURCE_PATH, &font) || !wfui::Load(font.data(), font.size(), fontError))
     {
         std::printf("UI_FONT unavailable: %s: %s\n", WF_UI_FONT_SOURCE_PATH, fontError);
         return 1;
     }
+    // Report readiness only once the host can poll sockets and commands.
+    std::printf("LISTEN %u\n", unsigned(server.Port()));
+    std::fflush(stdout);
+
     for (;;)
     {
         pollfd p = { STDIN_FILENO, POLLIN, 0 };
@@ -150,6 +149,7 @@ int main(int argc, char** argv)
             if (cmd == "pause")  { server.Stop(); std::printf("PAUSED\n"); }
             else if (cmd == "resume")
             {
+                cfg.preferredPort = server.Port();
                 if (server.Start(cfg)) std::printf("LISTEN %u\n", unsigned(server.Port()));
                 else                   std::printf("START-FAILED\n");
             }

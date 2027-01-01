@@ -299,6 +299,36 @@ def test_pause_stops_listening_and_releases_resume_keeps_the_pin(host):
     hold(host, again, LEFT)
 
 
+def test_resume_prefers_the_page_port_and_falls_back_if_taken(host_exe):
+    with socket.socket() as busy:
+        busy.bind(("127.0.0.1", 0))
+        busy.listen()
+        base = busy.getsockname()[1]
+        game = Host(host_exe, port=base)
+        try:
+            original = game.port
+            assert base < original <= base + 9
+            game.command("pause")
+            game.expect("^PAUSED$")
+            busy.close()
+            game.command("resume")
+            assert int(game.expect(r"^LISTEN (\d+)$").group(1)) == original
+            ws = connect_phone(game)
+            game.command("pause")
+            game.expect("^PAUSED$")
+            ws.close()
+            with socket.socket() as taken:
+                taken.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+                taken.bind(("127.0.0.1", original))
+                taken.listen()
+                game.command("resume")
+                game.port = int(game.expect(r"^LISTEN (\d+)$").group(1))
+                assert game.port == base
+                connect_phone(game).close()
+        finally:
+            game.close()
+
+
 # ---- helpers --------------------------------------------------------------------------------------
 
 def test_pins_are_six_random_digits(host):

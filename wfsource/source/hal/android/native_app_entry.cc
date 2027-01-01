@@ -309,7 +309,9 @@ void PhoneStart()
     }
     phonepad::Config cfg;
     cfg.bindAddr   = addr;
-    cfg.port       = phonepad::kDefaultPort;
+    // An open controller page reconnects to its original host and port.
+    // Stop closes the socket but retains the last successful port.
+    cfg.preferredPort = gPhone.Port();
     cfg.pin        = gPhonePin;
     cfg.pageHtml   = gPhonePage;
     cfg.layoutJson = gPhoneLayout;

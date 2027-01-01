@@ -71,9 +71,10 @@ def build_host(out_dir: Path, extra: list[Path] | None = None) -> Path:
 class Host:
     """The running phonepad_host: its stdout lines arrive on a queue, commands go to stdin."""
 
-    def __init__(self, exe: Path, app: str = "condo", pin: str = PIN, timeout_ms: int = 1000):
+    def __init__(self, exe: Path, app: str = "condo", pin: str = PIN, timeout_ms: int = 1000, port: int = 0):
         self.proc = subprocess.Popen(
-            [str(exe), "--pin", pin, "--page", str(PAGE), "--layout", str(LAYOUTS[app]), "--timeout-ms", str(timeout_ms)],
+            [str(exe), "--pin", pin, "--page", str(PAGE), "--layout", str(LAYOUTS[app]), "--port", str(port),
+             "--timeout-ms", str(timeout_ms)],
             stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)
         self.lines: queue.Queue = queue.Queue()
         self.log: list[str] = []

@@ -73,6 +73,7 @@ struct Config
     uint32_t    bindAddr  = 0;          // IPv4, host byte order; 0x7f000001 = loopback
     uint16_t    port      = kDefaultPort; // 0 = any free port (tests)
     int         portTries = 10;         // port, port+1, ... if busy
+    uint16_t    preferredPort = 0;       // try first only within the configured range
     std::string pin;                    // six digits
     std::string pageHtml;               // the controller page (assets/controller.html)
     std::string layoutJson;             // the per-app layout (assets/layout.json)

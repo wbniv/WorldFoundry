@@ -95,6 +95,8 @@ def test_listens_only_while_resumed():
     src = ENTRY.read_text()
     assert "PhoneStop();" in _case(src, "APP_CMD_PAUSE")
     assert "PhoneStart();" in _case(src, "APP_CMD_RESUME")
+    start = src[src.index("void PhoneStart()"):src.index("void PhoneStop()")]
+    assert "cfg.preferredPort = gPhone.Port();" in start
     stop = src[src.index("void PhoneStop()"):src.index("void PhonePoll()")]
     assert "gPhoneButtons = 0;" in stop and "Emit();" in stop, "pause releases whatever the phone held"
 

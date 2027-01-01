@@ -314,8 +314,14 @@ bool Server::Start(const Config& cfg)
     }
     cfg_ = cfg;
     const int tries = cfg.port == 0 ? 1 : (cfg.portTries > 0 ? cfg.portTries : 1);
-    for (int i = 0; i < tries; ++i)
+    const int preferred = int(cfg.preferredPort) - cfg.port;
+    const bool prefer = cfg.port && preferred > 0 && preferred < tries;
+    for (int i = prefer ? -1 : 0; i < tries; ++i)
     {
+        if (prefer && i == preferred) continue;  // already tried on resume
+        const int offset = i < 0 ? preferred : i;
+        if (offset > 65535 - cfg.port) break;
+        const uint16_t candidate = uint16_t(cfg.port + offset);
         const int fd = socket(AF_INET, SOCK_STREAM, 0);
         if (fd < 0) { Log("socket: %s", std::strerror(errno)); return false; }
         const int one = 1;
@@ -323,7 +329,7 @@ bool Server::Start(const Config& cfg)
         sockaddr_in a;
         std::memset(&a, 0, sizeof(a));
         a.sin_family      = AF_INET;
-        a.sin_port        = htons(uint16_t(cfg.port == 0 ? 0 : cfg.port + i));
+        a.sin_port        = htons(candidate);
         a.sin_addr.s_addr = htonl(cfg.bindAddr);
         if (bind(fd, reinterpret_cast<sockaddr*>(&a), sizeof(a)) == 0 && listen(fd, kMaxConnections) == 0
             && SetNonBlocking(fd))
@@ -335,7 +341,7 @@ bool Server::Start(const Config& cfg)
             Log("listening on %s:%u", FormatIPv4(cfg.bindAddr).c_str(), unsigned(port_));
             return true;
         }
-        Log("bind %s:%u: %s", FormatIPv4(cfg.bindAddr).c_str(), unsigned(cfg.port + i), std::strerror(errno));
+        Log("bind %s:%u: %s", FormatIPv4(cfg.bindAddr).c_str(), unsigned(candidate), std::strerror(errno));
         close(fd);
     }
     return false;
