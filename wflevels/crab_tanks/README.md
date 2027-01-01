@@ -24,7 +24,11 @@ The **Tanks** section adjusts response, claw and leg motion, surface tilt, bubbl
 
 The [design study](../../docs/plans/2026-12-31-crab-tanks.md) shows the intended square footprints. The level uses shallow glass sides to keep the outside columns clear of one another at the engine’s fixed 60-degree vertical field of view. The bubbles move as a group in each column. The lighting comparison in the study is simulated. The images here are native desktop captures.
 
-[Compare full and light crab detail on both Chromecasts](../../docs/diagnostics/2027-01-01-crab-tanks/README.md).
+## Android performance
+
+With the camera moving, the lighter meshes raised [Cast1 from 26.14 to 29.96 FPS](../../docs/diagnostics/2027-01-01-crab-tanks/README.md). Cast2 held about 30 FPS at either setting. Light remains the default across devices.
+
+The [Lenovo Tab P11 Pro](../../docs/diagnostics/2027-01-01-crab-tanks/tablet/README.md) sustained about 61 FPS at either setting. For smoother claw contours on the tablet, enable **Tanks → Full crab detail**. The [replay](../../docs/diagnostics/2027-01-01-crab-tanks/reproduce.md) drove all eight bands without live audio decoding.
 
 [See the Android screenshots, install receipts and Cast1 FPS over time](../../docs/diagnostics/2026-12-31-crab-tanks/README.md).
 

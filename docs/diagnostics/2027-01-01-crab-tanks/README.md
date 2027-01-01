@@ -1,4 +1,4 @@
-# Crab Tanks · Chromecast performance · 1 January 2027
+# Crab Tanks · Chromecast and tablet performance · 1 January 2027
 
 **Cast1 rose from 26.14 to 29.96 FPS with the camera moving.** The slowest matched five seconds averaged 25.8 FPS at full detail and 29.9 FPS with the lighter meshes. Cast2 held about 30 FPS at either setting and showed fewer long gaps with the lighter meshes. We kept the lighter version as the default.
 

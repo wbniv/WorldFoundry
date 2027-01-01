@@ -16,7 +16,7 @@ sha256sum "$base" "$out/replay.apk"
 
 The [replay generator](../../../wflevels/crab_tanks/replay.py) turns on FPS, replaces the live inputs with a deterministic sequence and uses the same detail selector that the normal Director reads from **Tanks → Full crab detail**. It leaves the original bundle untouched. The two APKs share the same native libraries. A profiling APK always replays the test, so keep it out of regular installations.
 
-Use the coordinator's devices and queue checks. Register the exact frozen profiling APK temporarily for `crab-tanks`, then request one 535-second profile per available TV. Keep a separate evidence directory for each job. Use coordinator install-only jobs to return test devices to the normal build afterwards.
+Use the coordinator's devices and queue checks. Register the exact frozen profiling APK temporarily for `crab-tanks`, then request one 535-second profile per device. Use `DEVICE=tablet-lenovo-tab-p11-pro-19a57145` for the Lenovo with the same duration and run count as Cast2. Keep a separate evidence directory for each job. Use coordinator install-only jobs to return test devices to the normal build afterwards.
 
 ```sh
 task chromecast:devices
@@ -56,4 +56,4 @@ task chromecast:profile APP=crab-tanks DEVICE=chromecast-test-01 \
   RECIPE="$PWD/docs/diagnostics/2027-01-01-crab-tanks/cast1-recipe.json"
 ```
 
-To recheck the published numbers without a device, pass the archived `cast1` or `cast2` folder to the same analysis script. Each folder contains the original presentation timestamps, coordinator summary, extracted frame counters and the resulting per-pass measurements.
+To recheck the published numbers without a device, pass the archived `cast1`, `cast2` or `tablet` folder to the same analysis script. Each folder contains the original presentation timestamps, coordinator summary, extracted frame counters and the resulting per-pass measurements.
