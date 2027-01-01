@@ -70,6 +70,8 @@ Use [Planted Tank’s controls](../../wfsource/source/oas/plantedtanksettings.oa
 
 ## Controls
 
+The [pond](../../wflevels/bamboo_tipper_pond/README.md) shares Growth and Tree but starts at 120 seconds. The measuring scene starts at zero. [Compare the cast1 runs and current defaults](2026-12-31-maple-performance-and-variation.md).
+
 ![Mockup of the Growth page in the standard settings form](2026-12-31-japanese-maple/settings.png)
 
 *Form mockup. Growth controls time and variation. Tree controls wood, foliage, colour and sway. View controls the camera and measuring aids.*
@@ -80,7 +82,10 @@ Use [Planted Tank’s controls](../../wfsource/source/oas/plantedtanksettings.oa
 | Initial age | 0 seconds | Set the starting point through 120 seconds for repeatable checks. |
 | Seed | 42 | Replay a variation. A new seed restarts growth at the selected age and changes orientation and wind phase. |
 | Random seed on entry | Off | Opt into a different variation on entry like Planted Tank. |
-| Grid, player, rulers, wood, leaves, leaf sprays | On | Switch each layer independently without disturbing the clock. |
+| Grid, player, rulers, wood, leaves | On | Switch each layer independently without disturbing the clock. |
+| Tree detail | Garden | The pond uses Garden too. The measuring scene also offers Full for inspecting individual leaves and twigs. |
+| Early leaves, Tip leaves, Leaf sprays | On | Toggle individual pairs, tip shoots and extra fill independently on Garden. |
+| Leaf cards | Square | Choose Trimmed to cut transparent corners from Garden shoots. |
 | Sway | On | Keep the base anchored. Pause freezes motion too. |
 | Leaf colour | Autumn | Preview spring, summer and autumn on the same tree. Winter exposes the woody silhouette. |
 | Camera view | Growth tour | Choose Full tree for measurements, Follow player for walking or Orbit to keep circling. |

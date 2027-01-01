@@ -1,10 +1,15 @@
 | Date | Change |
 |------|--------|
+| [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/55d8f637f) | Illustrate the autumn camera path and explain the live maple views |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/49e5da3a9) | Compare Japanese maple design sketches with desktop growth and seasonal captures |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/5144a23f8) | Illustrate the maple view, controls, branching and leaf growth |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/09b8a4ae5) | Plan a growing Japanese maple with Baseline player, grid and rulers |
 
 <!--history-meta v1
+55d8f637f	author	Will Norris
+55d8f637f	added	26
+55d8f637f	deleted	8
+55d8f637f	files	1
 49e5da3a9	author	Will Norris
 49e5da3a9	added	29
 49e5da3a9	deleted	9

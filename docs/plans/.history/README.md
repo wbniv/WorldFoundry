@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/2bb256be1) | Plan a dedicated World Foundry study for every playable feature card |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/ce3cbe8f2) | Plan automatic crab detail selection from measured frame cadence |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/0e54adcda) | Match Blender floor and Point light falloff to Crab Tanks runtime |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/e7e9709e3) | Plan the Crab Tanks Blender floor lighting comparison |
@@ -254,6 +255,10 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+2bb256be1	author	Will Norris
+2bb256be1	added	1
+2bb256be1	deleted	0
+2bb256be1	files	1
 ce3cbe8f2	author	Will Norris
 ce3cbe8f2	added	1
 ce3cbe8f2	deleted	0

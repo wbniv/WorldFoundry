@@ -1,6 +1,6 @@
 # Bamboo Tipper and Pond
 
-**Updated 31 December 2026.** The stone lantern on the rim marks twelve. The floating paper lantern tells the hour. The garden now has a rounded bank, misty hills and adjustable bamboo groves. [Compare the garden views and cast1 frame rates](../diagnostics/2026-12-31-pond-sky/index.html) or [jump to the screenshot checks](#build-and-verification).
+**Updated 2 January 2027.** The stone lantern on the rim marks twelve. The floating paper lantern tells the hour. The garden now has a rounded bank, misty hills and adjustable bamboo groves. [Compare the garden views and cast1 frame rates](../diagnostics/2026-12-31-pond-sky/index.html) or [jump to the screenshot checks](#build-and-verification).
 
 ![The current garden with the stone lantern, maple, koi and floating hour marker](../release-2/captures/bamboo_tipper_pond.png)
 
@@ -21,7 +21,7 @@ A Japanese maple overhangs a circular garden pond. Twelve stones mark the hours.
 | Pond | **Lantern light**, **Water motion**, **Ripples** and **Japanese maple** start on. **Koi size** starts at Normal. |
 | Pond · Sky dome and Rim lantern | Both start on. Switch them off individually to compare the earlier backdrop and brass marker. |
 | Pond · Bamboo | Start with 5 clusters of 3 stalks. Try 0–8 clusters and 1–6 stalks per cluster. **Bamboo row** overrides both counts with the original 15 stalks. |
-| Growth and Tree | The [maple](../../wflevels/japanese_maple/README.md) starts mature at age 120, with autumn leaves and sway. |
+| Growth and Tree | The [Garden maple](../../wflevels/bamboo_tipper_pond/README.md) starts at 120 seconds with autumn leaves and sway. Set **Initial age** to zero to watch it grow. Change **Leaf colour** to [compare all four seasons](../diagnostics/2027-01-02-pond-maple/seasons.jpg). |
 | Display | Keep **Mipmapping** on. Enable **Show framerate** for performance checks. |
 
 ## Reading the time
