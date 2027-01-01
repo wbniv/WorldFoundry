@@ -43,7 +43,7 @@ The coordinator's `operation.check` validator now captures the draft picture bef
 
 ## Installed verification · 1 January
 
-Coordinator 0.1.491 (`f8dcdd21`) passed the reviewed in-place upgrade. The queue resumed with reservations and recovery state preserved. The pinned runtime build and 80 release and validator tests passed. The same frozen Baseline APK ran again with the installed validator.
+**PASS** for Baseline reconnect on cast1 and cast2. Coordinator 0.1.491 (`f8dcdd21`) passed the reviewed in-place upgrade. The queue resumed with reservations and recovery state preserved. The pinned runtime build and 80 release and validator tests passed. The same frozen Baseline APK ran again with the installed validator.
 
 | TV | Checks | Port before and after Home | Longest recorded heartbeat gap |
 |---|---|---|---|
