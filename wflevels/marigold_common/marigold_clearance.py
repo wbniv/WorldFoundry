@@ -1,8 +1,10 @@
-"""Build gate: the Journey and its near plane clear the scenery, and the front view sees the whole show.
+"""Marigold kit: the build gate that the Journey and its near plane clear the scenery, and the front view sees the whole show.
+
+Both villages run it on their own layout, camera and models.
 
 Plan "Shape and camera" (Clearance) and HOWTO D3 and D5. Samples every leg of the director's spline
-(timeline.coefficients, 161 samples a leg): the eye keeps EYE_CLEAR from every surface (all 35 houses standing, the
-maximum, and both backdrop trials standing), and rays through the corners, edge midpoints and centre of the view
+(Camera.coefficients, 161 samples a leg): the eye keeps EYE_CLEAR from every surface (every house standing, the
+maximum, and any backdrop trial standing), and rays through the corners, edge midpoints and centre of the view
 pyramid at the engine's 60 degree vertical field and 16:9 frame hit nothing within NEAR_DEPTH along the view axis.
 NEAR_DEPTH is the plan's pad (0.6 m), five times the 0.12 m hither, so the near plane never meets geometry and no
 wall comes nearer than that into the frame. Yule Lads' Cove tests the pyramid's first metre; here that is not
@@ -13,17 +15,12 @@ and the dial, the aperture, the hatch, each bay's figure and each mark. The figu
 move from Phase 3). NumPy only, so it runs inside the Blender export (generate.py) and in the test container alike;
 the ray and distance code is Yule Lads' Cove's (wflevels/iceland_cuckoo_village/clearance.py).
 
-    report = check(scene.build().models)      # raises ValueError on a failure
-    python3 clearance.py                      # the same, standalone
+    report = check(layout, camera, models)      # raises ValueError on a failure
 """
 import math
 
 import numpy as np
 
-import layout as L
-import timeline as tl
-
-D = L.D
 EYE_CLEAR = 0.6                   # the plan's CAM_PAD
 NEAR_DEPTH = 0.6                  # how far ahead the frustum must be empty (see the module doc)
 MOVERS = ('Performer',)           # not obstacles: they leave their bays from Phase 3
@@ -92,12 +89,13 @@ def frame_axes(eye, look):
     return f, r, np.cross(r, f)
 
 
-def check(models, verbose=True):
+def check(L, camera, models, verbose=True):
+    D = L.D
     world = World(models)
     nearest, samples, bad, within_1m = float('inf'), 0, {}, 0
     half = math.tan(math.radians(L.FOV_V / 2))
     for leg in range(len(L.JOURNEY)):
-        co = tl.coefficients(leg)
+        co = camera.coefficients(leg)
         for step in range(161):
             u = step / 160
             pose = [((a * u + b) * u + c) * u + d for a, b, c, d in co]
@@ -149,7 +147,3 @@ def check(models, verbose=True):
               f'targets (dial, aperture, hatch, 4 bays, 4 marks, 16 loop points); {len(world.a)} static triangles')
     return report
 
-
-if __name__ == '__main__':
-    import scene
-    check(scene.build().models)

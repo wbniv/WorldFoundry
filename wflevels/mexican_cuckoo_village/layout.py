@@ -14,7 +14,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 PLAN = ROOT / 'docs/plans/2026-12-12-mexican-cuckoo-village'
-sys.path.insert(0, str(PLAN))
+COMMON = ROOT / 'wflevels/marigold_common'        # the kit both Marigold villages share
+sys.path[:0] = [str(PLAN), str(COMMON)]
 import layout_data as D  # noqa: E402  the plan's numbers (one source with the drawings and the checks)
 
 LEVEL = 'mexican_cuckoo_village'
@@ -85,7 +86,7 @@ REVIEW = {key: (*v['eye'], *v['look']) for key, v in D.REVIEW_VIEWS.items()}
 
 # Desktop overrides, written through the debug bridge (set_mailbox), zero on the device. VIEW_MAILBOX: 0 the level's
 # own camera (the Journey), 1 Still (the front view), 2 + k the k-th review view in REVIEW's order. BACKDROP_MAILBOX:
-# the index into BACKDROPS (below). Scratch cells sit at 600 and up (forth.CELL0), below these.
+# the index into BACKDROPS (below). Scratch cells sit at 600 and up (marigold_forth.CELL0), below these.
 VIEW_MAILBOX, BACKDROP_MAILBOX = 690, 691
 
 # ---- the Phase 1 backdrop trial (a note for Will, not a decision) -----------------------------------------------------

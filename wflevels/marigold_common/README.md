@@ -1,0 +1,20 @@
+# The Marigold kit
+
+The parts two Mexican cuckoo clock villages share: Marigold Plaza ([`mexican_cuckoo_village`](../mexican_cuckoo_village/README.md)) and the planned island village. One kit, two layouts: Will, 2026‑12‑13, "2 versions using the same resources". The plan is [2026-12-12-mexican-cuckoo-village.md](../../docs/plans/2026-12-12-mexican-cuckoo-village.md#two-versions-one-kit).
+
+**The rule:** nothing here imports a village. Shared numbers come in through the layout module a function is given; whatever differs (a house site, a stair's points, `ground_z`) is an argument. [`tests/test_marigold_kit.py`](../../tests/test_marigold_kit.py) checks that, and that the parts build from both layouts.
+
+| File | What it holds |
+|---|---|
+| [marigold_mesh.py](marigold_mesh.py) | The plain-data mesh and scene, and the block shapes |
+| [marigold_kit.py](marigold_kit.py) | The parts: clock house, dial, hatch, bays, performers, houses, portales, fountain, stairs, lookouts, docks |
+| [marigold_materials.py](marigold_materials.py) | The grey-box palette, and which material a model gets |
+| [marigold_camera.py](marigold_camera.py) | The Journey and Still as a function of the clock, and the self-test |
+| [marigold_forth.py](marigold_forth.py), [marigold_director.py](marigold_director.py) | The zForth director, compiled from the camera one for one |
+| [marigold_clearance.py](marigold_clearance.py) | The build gate: the camera route clears the scenery, and the front view sees the show |
+| [marigold_export.py](marigold_export.py) | The gates and the Blender export a village's `generate.py` calls |
+| [textures/](textures/) | The Codex texture maps, prompts, provenance and catalogue (used from Phase 4) |
+
+A village keeps its `layout.py` (the numbers, the route and its timing), `scene.py` (its ground, and which parts stand where), `timeline.py`, `director.py`, `generate.py` and `build.sh`. The names start with `marigold_` because the build tools follow plain module names, not packages.
+
+**After any change here,** rebuild every village that uses the kit. A change meant to alter nothing must leave the level files byte-identical: `git diff --stat` is then empty for them.

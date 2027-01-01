@@ -2,7 +2,7 @@
 
 A Mexican cuckoo clock village on Lake Pátzcuaro: a civic clock house with four performers in its portal and a Xoloitzcuintli at the hatch. The plan is the contract: [2026-12-12-mexican-cuckoo-village.md](../../docs/plans/2026-12-12-mexican-cuckoo-village.md).
 
-**State: Phase 1, the grey-box.** Flat-coloured blocks on the layout of record (the hillside east of the square), every house site at the maximum (35), and the Journey and Still cameras. No textures, no clock hands, no performers' animation, no settings holder; those are Phases 2 to 6.
+**State: Phase 1, the grey-box, with its shared parts in the [Marigold kit](../marigold_common/README.md) (Phase S).** Flat-coloured blocks on the layout of record (the hillside east of the square), every house site at the maximum (35), and the Journey and Still cameras. No textures, no clock hands, no performers' animation, no settings holder; those are Phases 2 to 6.
 
 ## Files
 
@@ -10,14 +10,11 @@ A Mexican cuckoo clock village on Lake Pátzcuaro: a civic clock house with four
 |---|---|
 | [build.sh](build.sh) | Builds the level in the Blender container: `generate.py`, then `build_level_binary.sh` into `wflevels/mexican_cuckoo_village{,-standalone}.iff` |
 | [layout.py](layout.py) | The level's layout: imports the plan's numbers of record ([layout_data.py](../../docs/plans/2026-12-12-mexican-cuckoo-village/layout_data.py)) and adds the room, the Journey's look points and in-between points, the camera timing, the desktop overrides and the backdrop trial |
-| [scene.py](scene.py) | The grey-box geometry as plain data (no `bpy`), each mesh resting on local z = 0 |
-| [materials.py](materials.py) | The grey-box palette (the plan's grey-box tones); the dial's cream is exact and prelit, the capture's colour key |
-| [timeline.py](timeline.py) | The reference model: the camera as a pure function of the local clock; `python3 timeline.py` runs the self-test (every actor inside the room, the hold, continuity, lap length) |
-| [forth.py](forth.py), [director.py](director.py) | The zForth director, compiled from `timeline.py` one for one |
-| [clearance.py](clearance.py) | The build gate: the Journey spline's eye and view pyramid clear the scenery; the front view sees the dial, hatch, bays, marks and loop |
-| [generate.py](generate.py) | The Blender export; runs `layout_data.checks()`, the self-test and the clearance gate first and stops on a failure |
+| [scene.py](scene.py) | This village's ground and backdrop trial, and which kit parts stand where (no `bpy`), each mesh resting on local z = 0 |
+| [timeline.py](timeline.py) | The reference model: the kit's camera on this village's route, plus the backdrop trial; `python3 timeline.py` runs the self-test |
+| [director.py](director.py) | The zForth director: the kit's, plus the backdrop trial's words |
+| [generate.py](generate.py) | Hands the layout and scene to the kit's exporter, which runs the gates first and stops on a failure |
 | [capture.py](capture.py) | Desktop engine captures with the camera checked against `timeline.py`, the dial's measured height, comparison sheets and the backdrop sheet |
-| [textures/](textures/) | The Codex texture maps, prompts and catalogue (used from Phase 4) |
 | [spikes/](spikes/) | Phase 0 spike levels (build into `build-docker/mcv-spike/`) |
 
 ## Build and check

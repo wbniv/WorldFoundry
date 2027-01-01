@@ -215,7 +215,7 @@ def test_label_pixels_match_the_yule_lads_cove_table():
         assert all(abs(g - w) < 0.75 for g, w in zip(got, want)), (h, got)
 
 
-MARIGOLD = ROOT / 'wflevels/mexican_cuckoo_village/textures/src'
+MARIGOLD = ROOT / 'wflevels/marigold_common/textures/src'
 LIBERATION = Path('/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf')
 
 

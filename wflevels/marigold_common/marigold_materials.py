@@ -1,4 +1,4 @@
-"""Marigold Plaza grey-box palette: one 512 x 512 atlas of flat 64-pixel tiles, one tile per colour key.
+"""Marigold kit: the grey-box palette both villages use: one 512 x 512 atlas of flat 64-pixel tiles, one tile per colour key.
 
 The tones are the plan's grey-box views' (docs/plans/2026-12-12-mexican-cuckoo-village/scene3d.js, TONE), so engine
 captures read beside them. No texture maps: those are Phase 4. The dial's cream is exact (no noise) and prelit, so a

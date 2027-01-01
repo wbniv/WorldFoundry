@@ -23,7 +23,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 PLAN = ROOT / 'docs/plans/2026-12-12-mexican-cuckoo-village'
-SRC = HERE.parent / 'textures' / 'src'
+SRC = ROOT / 'wflevels/marigold_common/textures/src'
 sys.path[:0] = [str(PLAN), str(ROOT / 'docs/howto/cuckoo-clock-village/cloth'), str(ROOT / 'wflevels/monastery_village')]
 import layout_data as D            # noqa: E402  the plan's numbers (one source with the drawings and checks)
 import cloth_strings as CS         # noqa: E402  the HOWTO's string builder

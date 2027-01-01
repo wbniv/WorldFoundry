@@ -166,7 +166,7 @@ actor('Settings', 'levelsettings', fields={'Show framerate': 1, 'Mipmapping': MI
 if NAME == 'mcvs_page':
     PAGE = os.environ.get('MCV_PAGE', '2048x2048')
     big, huge = PAGE != '2048x2048', PAGE == '4096x4096'
-    sys.path.insert(0, str(HERE.parent / 'textures'))
+    sys.path.insert(0, str(ROOT / 'wflevels/marigold_common/textures'))
     import catalogue
     files = {'dial-face': 'dial-face-numerals'}             # the dial ships with its numerals composited
     for key, (cw, ch, tiles, *_r) in catalogue.PAGES.items():

@@ -6,7 +6,7 @@
 The text sent is prompts/<name>.txt and prompts/_pose.txt with art/pose-guide.png attached: art direction only. A
 body-<style> prompt is sent with that style's hero instead, to repaint it without legs for the animation frames. Each image
 is logged in art/PROVENANCE.md. Check every result's legs by eye (the plan, docs/plans/2026-12-15-yak-walk-poster.md, "Artwork").
-Modelled on wflevels/mexican_cuckoo_village/textures/run_codex.py.
+Modelled on wflevels/marigold_common/textures/run_codex.py.
 """
 import argparse
 import datetime

@@ -1,6 +1,6 @@
-"""zForth text helpers for Marigold Plaza's director: number literals, scratch cells and the common words.
+"""Marigold kit: zForth text helpers for the villages' directors: number literals, scratch cells and the common words.
 
-The director (director.py) poses everything from WALL_HOUR, WALL_MINUTE and WALL_SECOND each frame; scratch values
+The director (marigold_director.py) poses everything from WALL_HOUR, WALL_MINUTE and WALL_SECOND each frame; scratch values
 live in global user mailboxes CELL0 and up, rewritten every frame, so the director keeps no state (HOWTO T2).
 """
 from __future__ import annotations

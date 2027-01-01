@@ -31,7 +31,7 @@ ROOT = HERE.parents[1]
 sys.path[:0] = [str(ROOT / 'tests'), str(HERE)]
 from debug_bridge_client import BridgeClient  # noqa: E402
 import layout as L  # noqa: E402
-import materials as M  # noqa: E402
+import marigold_materials as M  # noqa: E402
 import timeline as tl  # noqa: E402
 
 AXES = {'x': 3009, 'y': 3010, 'z': 3011}

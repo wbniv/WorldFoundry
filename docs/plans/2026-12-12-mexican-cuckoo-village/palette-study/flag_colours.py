@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Reconsider the papel picado colours against the measured palette.
 
-Reads the shipped strip (wflevels/mexican_cuckoo_village/textures/src/papel-picado-strip.png: eight banners, one per
+Reads the shipped strip (wflevels/marigold_common/textures/src/papel-picado-strip.png: eight banners, one per
 design, 300 px each) and palette.json (palette_study.py), and writes in this directory:
 
   flag-colours.json   the strip's present colours, the proposed bank, contrast numbers against the sky and wall tones
@@ -25,7 +25,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[3] / 'docs/howto/cuckoo-clock-village/palette-study'))
 import palette_study as P  # noqa: E402
 
-STRIP = HERE.parents[3] / 'wflevels/mexican_cuckoo_village/textures/src/papel-picado-strip.png'
+STRIP = HERE.parents[3] / 'wflevels/marigold_common/textures/src/papel-picado-strip.png'
 N = 8
 # The proposed bank, in the strip's design order. Every colour is a measured swatch, or a measured swatch at a lighter
 # value where its own value would melt into the sky and walls it hangs in front of (violet, coral, mauve: contrast
@@ -110,7 +110,7 @@ def main():
     new_strip = Image.fromarray(out)
     pres = Image.fromarray(src)
     (HERE / 'flag-colours.json').write_text(json.dumps({
-        'strip': 'wflevels/mexican_cuckoo_village/textures/src/papel-picado-strip.png', 'banners': rows,
+        'strip': 'wflevels/marigold_common/textures/src/papel-picado-strip.png', 'banners': rows,
         'backdrops': {'sky': sky, 'walls': walls},
         'mean_contrast': {'present': round(float(np.mean([r['present_vs_sky_walls'][1] for r in rows])), 2),
                           'proposed': round(float(np.mean([r['proposed_vs_sky_walls'][1] for r in rows])), 2)},

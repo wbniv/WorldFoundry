@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2027-01-01](https://github.com/wbniv/WorldFoundry/commit/951fb09b1) | Marigold Plaza: finish Phase 0 on cast1 and rebuild the grey-box with today's code |
 | [2026-12-18](https://github.com/wbniv/WorldFoundry/commit/ff67335ec) | Season calendar: the German village and Tide Harbour call it; Marigold Plaza's events in its form |
 | [2026-12-18](https://github.com/wbniv/WorldFoundry/commit/22ca51d7b) | Day-night module: five villages call it, and it is the standard for every village |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/bd5b0b458) | Docs: check plan statuses, TODO.md and long guides against the code |
@@ -36,6 +37,11 @@
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/010815004) | Plan: Marigold Plaza, a Mexican cuckoo clock village (awaiting Will's review) |
 
 <!--history-meta v1
+951fb09b1	author	Will Norris
+951fb09b1	added	41
+951fb09b1	deleted	8
+951fb09b1	files	1
+951fb09b1	body	Mipmapping takes the held view from 20 to 59 fps; the four effects together cost about 1 fps.\nThe spike scene now follows the layout of record, and each spike level is launched by its own id.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPvBDrRFhhj8ZVgcfm
 ff67335ec	author	Will Norris
 ff67335ec	added	33
 ff67335ec	deleted	8
