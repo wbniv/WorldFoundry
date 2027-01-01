@@ -23,7 +23,8 @@ const {demos, disabledCards} = runInNewContext(
   ['demos.js','visibility.js'].map(f=>read(join(here,'..',f))).join('\n')+'\n;({demos,disabledCards})'
 );
 const levels = {}, files = {};
-const dir = join(out, 'play');
+const gallery = join(out, 'play');
+const dir = join(gallery, 'engine');
 mkdirSync(join(dir,'adapters'),{recursive:true});
 const loader = read(join(runtime,'wf_game.js'));
 const packed = new Set(Array.from(loader.matchAll(/\b([\w-]+)-standalone\.iff/g), m=>m[1]));
@@ -55,7 +56,7 @@ for (const [id,title] of [...names,...Object.entries(fixtures)]) {
   files[id] = id+'-'+hash(compressed).slice(0,16)+'.bin';
   writeFileSync(join(dir,files[id]),compressed);
 }
-Object.assign(config,{levels,defaultLevel:'snowgoons',files,arguments:[],fallbackUrl:'/v2/#demos',
+Object.assign(config,{levels,defaultLevel:'snowgoons',files,arguments:[],fallbackUrl:'/v2/play/',
   canvasLabel:'World Foundry level',keyboardHint:'Arrow keys move · Space for action',
   help:['Use the arrow keys or joystick to move. Space for action. Controls vary by level.']});
 const frame = renderFrame(config).replace('</head>','<link rel="stylesheet" href="frame.css"></head>');
@@ -68,9 +69,9 @@ copyFileSync(join(player,'src/embed.mjs'),join(dir,'embed.js'));
 copyFileSync(join(here,'adapter.js'),join(dir,'adapters/worldfoundry.js'));
 copyFileSync(join(here,'frame.css'),join(dir,'frame.css'));
 const titles = Object.fromEntries(Object.entries(levels).map(([id,value])=>[id,value.title]));
-writeFileSync(join(out,'launch.js'),'const launchTitles = '+JSON.stringify(titles)+';\n'+read(join(here,'launch.js')));
-const index = read(join(here,'../index.html')).replace('<script defer src="gallery.js">',
-  '<script defer src="launch.js"></script>\n<script defer src="gallery.js">')
-  .replace('Select a screenshot to enlarge it.', 'Select a card to play here, or use the expand button to see its screenshot.');
+writeFileSync(join(gallery,'launch.js'),'const launchTitles = '+JSON.stringify(titles)+';\n'+read(join(here,'launch.js')));
+copyFileSync(join(here,'index.html'),join(gallery,'index.html'));
+// Keep the public player link in file previews, which have no local server.
+const index = read(join(here,'../index.html')).replaceAll('https://worldfoundry.org/v2/play/', 'play/');
 writeFileSync(join(out,'index.html'),index);
 console.log('Gallery player:',names.length,'demos and',Object.keys(fixtures).length,'feature studies');

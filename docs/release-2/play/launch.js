@@ -159,9 +159,9 @@ function launch({card,button,img,image,id,zoom}){
     status.textContent='Loading '+launchTitles[id]+'…';
     timeout=setTimeout(fail,45000);
     try{
-      const {mountPlayer}=await import('./play/embed.js');
+      const {mountPlayer}=await import('./engine/embed.js');
       if(closing || token!==attempt || !retry.hidden) return;
-      player=mountPlayer(host,{src:'play/?level='+encodeURIComponent(id),
+      player=mountPlayer(host,{src:'engine/?level='+encodeURIComponent(id),
         title:launchTitles[id],autoHeight:false});
     }catch(e){console.error(e);fail()}
   }

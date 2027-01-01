@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2027-01-01](https://github.com/wbniv/WorldFoundry/commit/d850754ba) | Open WF release cards into the live browser engine and restore the grid on close |
 | [2027-01-01](https://github.com/wbniv/WorldFoundry/commit/8351c17fa) | Expose task deploy-preview from the World Foundry checkout |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/d7963586b) | Refresh the pond gallery capture and track its level and capture dependencies |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/f7c91781d) | Keep hidden release cards in JSON and refresh debugger, Moon, editor and robot artwork |
@@ -8,6 +9,10 @@
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/5d964ecc1) | Give each scripting language a release card and track artwork by source |
 
 <!--history-meta v1
+d850754ba	author	Will Norris
+d850754ba	added	20
+d850754ba	deleted	0
+d850754ba	files	1
 8351c17fa	author	Will Norris
 8351c17fa	added	9
 8351c17fa	deleted	0

@@ -8,6 +8,18 @@ def exercise(page, ids):
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.set_default_timeout(45000)
     page.goto('http://127.0.0.1:17828/v2/')
+    assert page.locator('#features article').count() == 92
+    assert page.locator('#demos article').count() == 72
+    assert not page.locator('.playable, iframe, script[src*="launch.js"]').count()
+    page.locator('#demos .photo').first.click()
+    page.locator('dialog[open] #close').click()
+    assert page.locator('#demos .play-link').get_attribute('href') == 'play/'
+    page.locator('a.play').click()
+    page.wait_for_url('**/v2/play/')
+    page.locator('#demos .playable').first.wait_for()
+    assert page.locator('#features article:not(.playable)').count() == 0
+    assert page.locator('#features article').count() == 34
+    assert not page.locator('iframe').count()
     routes = page.evaluate('Object.keys(launchTitles)')
     targets = page.locator('article.playable').evaluate_all('cards=>cards.map(c=>c.dataset.level)')
     assert set(targets) == set(routes)
@@ -64,6 +76,10 @@ def exercise(page, ids):
     y = click(tank.locator('.photo'))
     page.keyboard.press('Escape')
     closed(y)
+    page.locator('nav .play-link').click()
+    page.wait_for_url('**/v2/')
+    assert not page.locator('.playable').count()
+    assert not errors, errors
     print('PASS Back, retry, cancellation and filter restoration')
 
 

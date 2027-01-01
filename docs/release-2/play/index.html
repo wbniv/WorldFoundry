@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play World Foundry 2.0 in your browser</title>
+<link rel="icon" href="../logo.png">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../features.js"></script>
+<script defer src="../demos.js"></script>
+<script defer src="../visibility.js"></script>
+<script defer src="launch.js"></script>
+<script defer src="../gallery.js"></script>
+</head>
+<body id="top" class="arcade">
+<header><nav class="wrap">
+<a class="brand" href="../" aria-label="World Foundry 2.0 release"><img src="../logo.png" alt=""><span>WORLD FOUNDRY</span></a>
+<a href="#demos">Demos</a>
+<a href="#features">Features</a>
+<a class="play-link" href="../">← What’s new</a>
+</nav></header>
+<main>
+<section id="demos" class="wrap gallery">
+<div class="row"><h1>Play <em>World Foundry</em></h1><output class="total" aria-live="polite"></output>
+<label><input type="search" placeholder="Search demos" aria-label="Search demos"></label></div>
+<p class="intro">Choose a card to run the level in your browser. Press Esc or use Back to cards to return here.</p>
+<div class="filters" role="group" aria-label="Demo categories"></div>
+<div class="cards"></div>
+<p class="empty" hidden>No matching demos. <button>Clear filters</button></p>
+</section>
+<section id="features" class="wrap gallery">
+<div class="row"><h2>Features in action</h2><output class="total" aria-live="polite"></output>
+<label><input type="search" placeholder="Search features" aria-label="Search features"></label></div>
+<p class="intro">Play the level behind each feature. Use the expand button to inspect the artwork.</p>
+<div class="filters" role="group" aria-label="Feature categories"></div>
+<div class="cards"></div>
+<p class="empty" hidden>No matching features. <button>Clear filters</button></p>
+</section>
+</main>
+<footer class="wrap"><a href="../">← World Foundry 2.0</a><a href="#top">Back to top ↑</a></footer>
+<dialog aria-labelledby="title"><button id="close" aria-label="Close image">×</button><small id="kind"></small><img alt=""><h3 id="title"></h3><p></p></dialog>
+</body></html>

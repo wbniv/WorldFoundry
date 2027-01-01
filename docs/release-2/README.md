@@ -42,6 +42,8 @@ python3 docs/release-2/media.py
 
 ## Playable preview
 
+The [release page](https://preview.worldfoundry.org/v2/) opens screenshots. Both **Play in browser** and **Play the demos** lead to the [playable gallery](https://preview.worldfoundry.org/v2/play/), which lists demos first and then features with launch targets. **What’s new** returns to the full release page. The game frame loads from `play/engine/` only after a card is activated.
+
 The private deploy task stages [the player](play/stage.mjs) using the sibling site's installed browser-game-player package. Build the current web runtime with `task build-web -- --out /build/gallery-web` from the repository root. Refresh that build after engine changes or edits to the nine [preloaded levels](../../CMakeLists.txt#L1333). Run `task deploy-preview DRY_RUN=true` to check the package. Opening the original HTML from disk keeps the image viewer.
 
 Visible demo IDs select their own standalone IFFs. [Feature targets](play/launch.js) use the original media key, including when a diagram is showing. The release build preloads nine levels and its UI font. The other levels use one gzip file per scene, expanded into the engine's virtual filesystem in the selected player. Use an up-to-date browser with WebGL 2, WebAssembly and DecompressionStream. Settings and platform cards launch the illustrated scene. Android services such as Homeboard audio are separate from browser playback.

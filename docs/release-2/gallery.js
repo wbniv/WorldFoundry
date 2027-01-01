@@ -1,5 +1,6 @@
 const get = selector => document.querySelector(selector);
-const imagePath = filename => 'media/' + filename;
+const mediaRoot = new URL('media/', document.currentScript.src);
+const imagePath = filename => new URL(filename, mediaRoot).href;
 const scenes = [['monastery_village', 'Cloudgate Gompa'], ['walden_pond', 'Walden Pond'], ['midnight_painters', 'The Midnight Painters']];
 let scene = 0;
 function move(step) {
@@ -7,8 +8,10 @@ function move(step) {
   get('#scene').src = imagePath(scenes[scene][0] + '.webp');
   get('#caption').textContent = scenes[scene][1];
 }
-get('#prev').onclick = () => move(-1);
-get('#next').onclick = () => move(1);
+if (get('#scene')) {
+  get('#prev').onclick = () => move(-1);
+  get('#next').onclick = () => move(1);
+}
 
 const dialog = get('dialog');
 get('#close').onclick = () => dialog.close();
@@ -117,5 +120,8 @@ function gallery(section, entries, noun) {
   };
 }
 
-gallery(get('#features'), features, 'feature');
+const featureCards = typeof enableLevel === 'function'
+  ? features.filter(([, , , image]) => Object.hasOwn(launchTitles, featureLevels[image.split('.')[0]]))
+  : features;
+gallery(get('#features'), featureCards, 'feature');
 const demosGallery = gallery(get('#demos'), Object.entries(demos).map(([id, row]) => [...row, id + '.webp', 'Demo', row[2]]), 'demo');
