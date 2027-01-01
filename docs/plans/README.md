@@ -648,3 +648,4 @@ rows on commit.*
 | [Crab Tanks · Eight water meters for Max](2026-12-31-crab-tanks.md) | Turn Sound Check’s eight bands into tall illuminated water tanks, each with a different Crab Choir resident. | — | Feature |
 | [Declare settings actions in OAS](2026-12-31-declarative-settings-actions.md) | Parked 2026-12-31. After RP01 cleanup, declare selector and actor buttons in OAS and bind them to native handlers or scripts. | — | Feature |
 | [`task blend`: a level's Blender file on demand](2027-01-01-blend-on-demand.md) | One command makes a level's Blender scene when needed and opens it; ordinary builds stop saving it. | — | Tooling |
+| [Keep the TV phone controller connected across Home](2027-01-01-phone-resume.md) | Preserve listener selection and test resumed connections and draft capture on both TVs. | 2027-01-01 | Fix |
