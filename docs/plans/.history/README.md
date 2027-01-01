@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2027-01-01](https://github.com/wbniv/WorldFoundry/commit/c9abff181) | Plan TV phone controller reconnect and validation fixes |
 | [2027-01-01](https://github.com/wbniv/WorldFoundry/commit/d2228bb40) | Record the verified Crab Tanks rollout and physical Lenovo layout, and close the verification TODO |
 | [2027-01-01](https://github.com/wbniv/WorldFoundry/commit/ff57f3993) | List the tourbillon gears plan in the plan index |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/c00b1135a) | Park declarative settings actions at user request |
@@ -248,6 +249,10 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+c9abff181	author	Will Norris
+c9abff181	added	1
+c9abff181	deleted	0
+c9abff181	files	1
 d2228bb40	author	Will Norris
 d2228bb40	added	1
 d2228bb40	deleted	0

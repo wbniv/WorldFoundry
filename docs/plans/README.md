@@ -649,3 +649,4 @@ rows on commit.*
 | [Declare settings actions in OAS](2026-12-31-declarative-settings-actions.md) | Parked 2026-12-31. After RP01 cleanup, declare selector and actor buttons in OAS and bind them to native handlers or scripts. | — | Feature |
 | [`task blend`: a level's Blender file on demand](2027-01-01-blend-on-demand.md) | One command makes a level's Blender scene when needed and opens it; ordinary builds stop saving it. | — | Tooling |
 | [Keep the TV phone controller connected across Home](2027-01-01-phone-resume.md) | Preserve listener selection and test resumed connections and draft capture on both TVs. | 2027-01-01 | Fix |
+| [Play a level from its release card](2027-01-01-release-card-to-live-level.md) | Animate the gallery rows apart while the selected level loads, then reveal the first scene frame in place of its screenshot. | [`172dfb2d`](https://github.com/wbniv/WorldFoundry/commit/172dfb2dbdb367c025b5d80c3e8757de3de9821e) | Feature |
