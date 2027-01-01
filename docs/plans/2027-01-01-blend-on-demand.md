@@ -1,6 +1,6 @@
 # `task blend`: a level's Blender file when you want it
 
-**Status:** Built 2027‑01‑01. Waiting for Will to try it (step 6). · **Asked:** "i'd prefer to have the .blend files but you say it's not worth it to generate until needed. if we go down that route, i need an easy "task" command. what would you build then?"
+**Status:** Done 2027‑01‑01. · **Asked:** "i'd prefer to have the .blend files but you say it's not worth it to generate until needed. if we go down that route, i need an easy "task" command. what would you build then?"
 
 ## What you get
 
@@ -217,11 +217,11 @@ Made with the [Alan Cooper design filter](../../../docs/howtos/alan-cooper-desig
    **PASS.** Three levels were compared one by one (two ordinary, one that changes its scene for the export); `task clocks-check` covers the whole Clocks set.
 6. Will runs `task blend -- hour_tree`: Blender opens on the game's view in colour, and a selected object shows its World Foundry fields.
 
-   **Waiting for Will.** I opened it in Blender on this PC and took the picture above: the view, the colours and the field panel are there.
+   **PASS.** Will, with Lighthouse open from `task blend -- lighthouse`: "looks correct". I had checked Hour Tree's view, colours and field panel myself (picture above).
 
 ### Checklist
 
-- [x] **Steps recorded.** Steps 1 to 5 above; step 6 is Will's.
+- [x] **Steps recorded.** Steps 1 to 5 above; step 6 by Will.
 - [x] **Tests.** `tests/test_blend.py`, 17 passed. Advent, Clocks, producer and packed-picture tests: 77 passed, 1 older failure.
 - [x] **Regression guard.** `test_a_real_scene_stands_on_its_own` and `test_no_level_script_saves_a_blend_git_does_not_track`.
 - [x] **Baseline failures.** `test_script_help_and_syntax` in `tests/test_advent_dependencies.py` already failed: it expects `update|pack-release`, which the script's help no longer says.
@@ -230,8 +230,8 @@ Made with the [Alan Cooper design filter](../../../docs/howtos/alan-cooper-desig
 - [x] **Before and after evidence.** The two pictures of Hour Tree above.
 - [x] **Shared state restored.** Same file list before and after each run. `balconysettings.oad`, changed by the first full run, was restored from Git.
 - [x] **Docs.** `docs/level-building.md`, `docs/howto/rebuild-aquarium-and-clocks.md`, the Advent and Japanese Maple READMEs, the lava lamp poster's notes and `.gitignore`. The village HOWTO does not mention saved scenes.
-- [ ] **TODO.** Marked `[verify T3]` until step 6.
+- [x] **TODO.** Moved to Done 2027‑01‑01.
 - [x] **Commits.** Only this work's files.
 - [x] **Cleanup.** 23 old `.blend` and `.blend1` files (25 MB, untracked) deleted 2027‑01‑01 on Will's word, "if none, then delete". None held a hand edit: each was compared with the scene its script makes, or made when the file was saved, for shapes, materials, colours, fields, lights, animation and pictures. Only the face order of the lava lamp's blobs differed, and its script changes that on every run. `hour_tree_art.blend` is kept.
 
-**Not verified:** every scene was made, but only Hour Tree's was opened and looked at. The Advent app build was not run: its tracker no longer asks for a `.blend`, which its tests cover.
+**Not verified:** every scene was made, but only Hour Tree's and Lighthouse's were opened and looked at. The Advent app build was not run: its tracker no longer asks for a `.blend`, which its tests cover.
