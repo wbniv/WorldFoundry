@@ -1,4 +1,4 @@
-# Crab Tanks · Chromecast and tablet performance · 1 January 2027
+# Crab Tanks · Android performance · 1 January 2027
 
 **Cast1 rose from 26.14 to 29.96 FPS with the camera moving.** The slowest matched five seconds averaged 25.8 FPS at full detail and 29.9 FPS with the lighter meshes. Cast2 held about 30 FPS at either setting and showed fewer long gaps with the lighter meshes. We kept the lighter version as the default.
 
@@ -46,6 +46,8 @@ The coordinator captured 535 seconds per device with no sampling holes. Each [re
 The initial Cast1 profile J‑478cfe4a847c averaged 26.02 FPS. We excluded two interrupted attempts from the matched results. Cast1 returned to Homeboard in J‑8c65dc48fb8d and a video app took focus on Cast2 in J‑388b04251952. The successful Cast1 run used the same timed directional taps across both settings to prevent idle activation.
 
 The measurement APK had SHA-256 `51e7a04bde9f061735e315314f80fee9a03292b0e9344c645a6dc6c98fcc8f39`. The normal APK had SHA-256 `f61ea3d15e4f33e957ad4948cdbae8a23a8d4ae84df7fb9cc2095f584017dbf4`. Only the level bundle, profiling arguments and signature differ.
+
+[Pixel 8 Pro benchmark](pixel/README.md) · 119.95 rendered FPS across eight passes. Display sampling had gaps, so the report checks observed intervals separately.
 
 [Lenovo Tab P11 Pro benchmark](tablet/README.md) · 60.79 FPS over 535 seconds with the same replay.
 

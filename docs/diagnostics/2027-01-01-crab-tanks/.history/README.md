@@ -1,10 +1,15 @@
 | Date | Change |
 |------|--------|
+| [2027-01-01](https://github.com/wbniv/WorldFoundry/commit/05d4fc6c5) | Document Lenovo Crab Tanks performance and replay settings |
 | [2027-01-01](https://github.com/wbniv/WorldFoundry/commit/ee575ede6) | Benchmark eight Crab Tanks passes on the Lenovo Tab P11 Pro |
 | [2027-01-01](https://github.com/wbniv/WorldFoundry/commit/d2228bb40) | Record the verified Crab Tanks rollout and physical Lenovo layout, and close the verification TODO |
 | [2027-01-01](https://github.com/wbniv/WorldFoundry/commit/d19ea65d8) | Halve Crab Tanks geometry at TV distance and verify frame pacing on both Chromecasts |
 
 <!--history-meta v1
+05d4fc6c5	author	Will Norris
+05d4fc6c5	added	1
+05d4fc6c5	deleted	1
+05d4fc6c5	files	1
 ee575ede6	author	Will Norris
 ee575ede6	added	2
 ee575ede6	deleted	0
