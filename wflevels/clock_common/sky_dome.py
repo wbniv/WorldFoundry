@@ -12,6 +12,7 @@ import bmesh
 import numpy as np
 
 SEGMENTS, RINGS = 64, 24
+INSET = 2.5/1024                # texels of the widest layer
 SEAM = 48                       # columns cross-faded so the panorama's two edges meet
 
 
@@ -29,7 +30,8 @@ def _dome(name, radius, centre_z, height, horizon_v, segments=SEGMENTS, rings=RI
             theta = math.tau*j/segments
             verts.append((radius*math.cos(theta)*math.cos(phi), -radius*math.sin(theta)*math.cos(phi),
                           centre_z + height*math.sin(phi)))
-            uvs.append((j/segments, max(.02, min(.95, horizon_v - (horizon_v - .02)*phi/(math.pi/2)))))
+            # inset by a texel: a picture's outermost columns blend with what lies beside it in the texture page, a dark line in the sky
+            uvs.append((INSET + (1 - 2*INSET)*j/segments, max(.02, min(.95, horizon_v - (horizon_v - .02)*phi/(math.pi/2)))))
     cols = segments + 1
     for i in range(rings):
         for j in range(segments):

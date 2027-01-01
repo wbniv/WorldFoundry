@@ -99,6 +99,7 @@ enum EActorKind {
         MapleSettings_KIND,
         CondoSettings_KIND,
         CrabTanksSettings_KIND,
+        MexicanVillageSettings_KIND,
 	};
 
 

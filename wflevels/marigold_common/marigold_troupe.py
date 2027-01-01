@@ -241,11 +241,11 @@ class Troupe:
             return 'hour'
         return 'solo' if k < 3 and minute == 15 * (k + 1) and second < SOLO_LEN else 'rest'
 
-    def frame(self, minute, second):
+    def frame(self, minute, second, parade=1):
         """(actor, axis) -> value, and actor -> its bones' channels (all zero at rest)."""
         writes, poses = {}, {}
         for p in self.performers:
-            _, w, b = p.model[self.part(p.k, minute, second)]({'sc': second})
+            _, w, b = p.model[self.part(p.k, minute, second) if parade else 'rest']({'sc': second})
             writes.update(w)
             poses[p.actor] = [b.get(i, 0.0) for i in range(3 * len(p.bones))]
         return writes, poses
@@ -271,8 +271,8 @@ class Troupe:
                     word[-1:] = [f'  1 {put(f"sent{p.k}")}', send]
                 out += word
         out += [': mc-troupe',
-                f'  {get("mi")} 0 = {get("sc")} {X.n(HOUR_LEN)} < & {put("hour")}',
-                f'  {get("sc")} {X.n(SOLO_LEN)} < if {get("mi")} 15 / else 0 then {put("quarter")}']
+                f'  {get("mi")} 0 = {get("sc")} {X.n(HOUR_LEN)} < & {get("parade")} & {put("hour")}',
+                f'  {get("sc")} {X.n(SOLO_LEN)} < {get("parade")} & if {get("mi")} 15 / else 0 then {put("quarter")}']
         for p in self.performers:
             solo = f'{get("quarter")} {p.k + 1} = if mc-solo{p.k} else mc-rest{p.k} then' if 'solo' in p.programs else f'mc-rest{p.k}'
             out.append(f'  {get("hour")} if mc-hour{p.k} else {solo} then')

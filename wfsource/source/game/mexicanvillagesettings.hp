@@ -1,0 +1,15 @@
+#ifndef _MexicanVillageSettings_HP
+#define _MexicanVillageSettings_HP
+#include "actor.hp"
+class MexicanVillageSettings : public Actor {
+public:
+    MexicanVillageSettings(const SObjectStartupData* startupData);
+    virtual ~MexicanVillageSettings() {}
+    virtual EActorKind kind() const;
+    virtual void update();
+    virtual bool CanRender() const;
+    virtual bool CanUpdate() const;
+    virtual void OnPropertiesChanged(const std::uint32_t*, size_t) override {}
+};
+Actor* OadMexicanVillageSettings(const SObjectStartupData* startupData);
+#endif

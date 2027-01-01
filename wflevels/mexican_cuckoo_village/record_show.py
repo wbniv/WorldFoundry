@@ -27,8 +27,8 @@ def main():
     lead = 4.0                                 # clock seconds for the engine to load
     env = dict(os.environ, WF_REST_PORT='0', WF_WALL_CLOCK=f'2026-12-12T{9 if minute == 0 else 10:02}:{(minute - 1) % 60:02}:{60 - lead:06.3f}@{RATE}')
     cmd = ['/build/wf-game/src/engine/wf_game',
-           '-L' + str(C.ROOT / f'wflevels/{C.L.LEVEL}-standalone.iff'), '-rate30', '-width=1280', '-height=720', '--no-fps', '--vram-width=4096',
-           '--vram-height=2048', '--vram-slot-width=1024', '--vram-slot-height=1024', '--vram-perm-width=1024', '--vram-perm-height=1024']
+           '-L' + str(C.ROOT / f'wflevels/{C.L.LEVEL}-standalone.iff'), '-rate30', '-width=1280', '-height=720', '--no-fps', '--vram-width=8192',
+           '--vram-height=8192', '--vram-slot-width=1024', '--vram-slot-height=1024', '--vram-perm-width=8192', '--vram-perm-height=8192']
     with (out / f'show-{minute:02}.log').open('w') as log:
         proc = subprocess.Popen(cmd, cwd=C.ROOT / 'wfsource/source/game', env=env, stdout=log, stderr=subprocess.STDOUT)
         start = time.monotonic()

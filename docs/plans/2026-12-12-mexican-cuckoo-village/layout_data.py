@@ -30,7 +30,7 @@ def ground_z(x, y):
 CLOCK = {'x': 0.0, 'y': 8.5, 'w': 13.0, 'd': 5.0, 'h': 11.0, 'face_y': 6.0, 'dial_z': 7.6, 'dial_r': 1.6,
          'portal_y0': 3.8, 'portal_h': 4.2}
 HATCH = {'x': 0.0, 'z': 10.1, 'w': 1.6, 'h': 1.3}                  # the dog's doors, above the dial
-DAYNIGHT = {'x': 0.0, 'z': 7.0, 'r': 0.28}                        # sun and moon aperture inside the dial, above VI
+DAYNIGHT = {'x': 0.0, 'z': 7.05, 'r': 0.26}                       # sun and moon aperture inside the dial, above VI
 
 # Four resting bays: arches of the portal either side of the central door (the door, x = 0, is not a bay).
 PERFORMERS = ['guitarist', 'violinist', 'trumpeter', 'catrina dancer']

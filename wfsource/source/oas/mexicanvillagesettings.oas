@@ -1,0 +1,22 @@
+@* Runtime controls for Marigold Plaza, the Mexican cuckoo clock village, and its island twin (docs/plans/2026-12-12-mexican-cuckoo-village.md, "Settings").
+TYPEHEADER(Mexican Village Settings,MexicanVillageSettings)
+    @include settings.inc
+    @include clocktime.inc
+    PROPERTY_SHEET_HEADER(Village,1)
+    TYPEENTRYINT32(Camera motion,,0,1,0,"Journey|Still",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Journey tours the village and holds the front view for each show; Still stays on the front view")
+    TYPEENTRYINT32(Parade,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"The musicians and the dancer on the hour and the quarters; off leaves them resting while the dog still calls the hour")
+    TYPEENTRYINT32(Houses,,0,35,18,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Number of houses round the square; the clock house and the island never change")
+    TYPEENTRYINT32(Numerals,,0,1,0,"Roman|Arabic",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Hour labels: Roman I to XII or Arabic 00 to 23")
+    TYPEENTRYINT32(Seasonal events,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Show what the village puts out on some dates of the year")
+    PROPERTY_SHEET_FOOTER
+    PROPERTY_SHEET_HEADER(Scene effects,0)
+    TYPEENTRYINT32(Marigold density,,0,2,0,"Full|Reduced|Off",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"How many marigold beds stand round the square")
+    TYPEENTRYINT32(Candle glow,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Candle flames and their glow from dusk to dawn")
+    TYPEENTRYINT32(Window lights,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Windows glow from dusk to dawn in a fixed stagger")
+    TYPEENTRYINT32(Fountain,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Falling water in the fountain")
+    TYPEENTRYINT32(Papel picado,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Strings of cut paper over the square")
+    PROPERTY_SHEET_FOOTER
+    @include mesh_rendering.inc
+    @include global_settings.inc
+    @include about_settings.inc
+TYPEFOOTER

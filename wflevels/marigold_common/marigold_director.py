@@ -1,34 +1,34 @@
-"""Marigold kit: compile the camera (marigold_camera.py), the clock (marigold_clock.py) and the troupe (marigold_troupe.py) to a village's zForth
-director, one for one.
+"""Marigold kit: compile the camera (marigold_camera.py), the clock (marigold_clock.py), the troupe (marigold_troupe.py)
+and the village's life (marigold_life.py) to a village's zForth director, one for one.
 
-Journey (the default) and Still, from local WALL_MINUTE and WALL_SECOND; the desktop override (layout.VIEW_MAILBOX)
-picks Still or a review view. There is no settings holder yet: Camera motion arrives with the settings in Phase 6,
-until then Still is reached through the override. The camera words are Yule Lads' Cove's
-(wflevels/iceland_cuckoo_village/director.py, camera_words). A village adds its own cells and words:
+The settings holder's fields are read into cells first. Journey or Still follows Camera motion; the desktop override
+(layout.VIEW_MAILBOX) picks Still or a review view. The camera words are Yule Lads' Cove's
+(wflevels/iceland_cuckoo_village/director.py, camera_words).
 
-    d = Director(layout, camera, clock, troupe, cells=['b'], words=['backdrop'])
-    d.script(ix, title, extra=[lines], calls=['mc-backdrop'])     ix: actor name -> runtime index
+    d = Director(layout, camera, clock, troupe, life)
+    d.script(ix, title, fields)     ix: actor name -> runtime index; fields: a setting's name -> its field index
 """
 from __future__ import annotations
 
 import marigold_clock as CK
+import marigold_life as LIFE
 from marigold_forth import CELL0, Cells, common, n, window
 
-# The actors every director writes to (marigold_export.py asserts each exists).
+# The actors every director writes to, besides its Life's (marigold_export.py asserts each exists).
 ACTORS = ['Camera', 'cs_main', 'LookAt', *CK.ACTORS, *(f'Performer{k}' for k in (1, 2, 3, 4))]
 
 
 class Director:
-    def __init__(self, layout, camera, clock, troupe, cells=(), words=(), overrides=()):
-        """overrides: the village's own override mailboxes, which the scratch cells must stay below."""
-        self.L, self.camera, self.clock, self.troupe = layout, camera, clock, troupe
-        names = ['sc', 'mi', 'hr', 'nu', 'nc', 'end', 'door', 'out', 'k', 'bob', 'y', 'z', 'tq', 'hold', 'gg', 'uu', 'u2', 'v', *cells]
-        names += [c for c in troupe.cells if c not in names]          # scratch: each word fills what it reads
-        known = ['sm', 'frac', 'mod', 'wx', 'wy', 'wz', 'wa', 'wb', 'wc', 'front', 'cam', 'hands', 'dial', 'hatch', 'troupe', *words, 'tick'] + \
+    def __init__(self, layout, camera, clock, troupe, life):
+        self.L, self.camera, self.clock, self.troupe, self.life = layout, camera, clock, troupe, life
+        self.actors = [*ACTORS, LIFE.SETTINGS_TYPE, *life.actors, *(a for a, _ in life.strings)]
+        names = ['sc', 'mi', 'hr', 'nc', 'end', 'door', 'out', 'k', 'bob', 'y', 'z', 'tq', 'hold', 'gg', 'uu', 'u2', 'v']
+        names += [c for c in dict.fromkeys([*troupe.cells, *life.cells]) if c not in names]          # scratch: each word fills what it reads
+        known = ['sm', 'frac', 'mod', 'wx', 'wy', 'wz', 'wa', 'wb', 'wc', 'front', 'cam', 'hands', 'dial', 'hatch', 'troupe', 'settings', 'air', 'sky', 'lit', 'dates', 'houses-show', 'paper-wave', 'life', 'tick'] + \
             [f'leg{i}' for i in range(len(layout.JOURNEY))] + [f'view{k}' for k in range(len(layout.REVIEW))]
         self.cells = Cells(names, known)
         self.get, self.put = self.cells.get, self.cells.put
-        assert CELL0 + len(names) <= min(layout.VIEW_MAILBOX, layout.NUMERALS_MAILBOX, *overrides, 700), 'scratch cells run into the override mailboxes'
+        assert CELL0 + len(names) <= layout.VIEW_MAILBOX, 'scratch cells run into the override mailbox'
 
     def camera_words(self, ix):
         cam, shot, look = ix['Camera'], ix['cs_main'], ix['LookAt']
@@ -82,7 +82,6 @@ class Director:
             f'  {get("hr")} 12 mc-mod {get("mi")} 60 / + {sc} 3600 / + 12 / {ix["DialHourHand"]} mc-wb ;',
             ': mc-dial',
             f'  {get("hr")} 6 >= {get("hr")} 18 < & if 1 0 else 0 1 then {CK.MOON_CELL} mc! {CK.SUN_CELL} mc!',
-            f'  {self.L.NUMERALS_MAILBOX} mc@ {put("nu")}',
             f'  {get("nu")} 0 = {flag} {roman} mc!',
             f'  {get("nu")} 1 = {get("hr")} 12 < & {flag} {early} mc!',
             f'  {get("nu")} 1 = {get("hr")} 12 >= & {flag} {late} mc! ;',
@@ -108,17 +107,18 @@ class Director:
             f'  {get("bob")} {n(CK.XOLO_NOD)} * {ix["XoloHead"]} mc-wa ;',
         ]
 
-    def script(self, ix, title, extra=(), calls=()):
+    def script(self, ix, title, fields):
         get, put, L = self.get, self.put, self.L
-        out = common(title) + self.cells.definitions() + self.camera_words(ix) + self.clock_words(ix) + self.troupe.words(self.cells, ix) + list(extra)
+        out = common(title) + self.cells.definitions() + self.camera_words(ix) + self.clock_words(ix) + self.troupe.words(self.cells, ix) + self.life.words(get, put, ix, fields)
         views = ' '.join(f'{get("v")} {k + 2} = if mc-view{k} then' for k in range(len(L.REVIEW)))
         out += [
             ': mc-tick',
             f'  INDEXOF_WALL_SECOND mc@ {put("sc")} INDEXOF_WALL_MINUTE mc@ {put("mi")} '
             f'INDEXOF_WALL_HOUR mc@ {put("hr")}',
-            f'  {L.VIEW_MAILBOX} mc@ {put("v")}',
+            '  mc-settings',
+            f'  {L.VIEW_MAILBOX} mc@ {get("still")} max {put("v")}',
             f'  {get("v")} 0 = if mc-cam then {get("v")} 1 = if mc-front then {views}',
-            '  ' + ' '.join(['mc-hands mc-dial mc-hatch mc-troupe', *calls, ';']),
+            '  mc-hands mc-dial mc-hatch mc-troupe mc-life ;',
             'mc-tick',
         ]
         return '\n'.join(out) + '\n'

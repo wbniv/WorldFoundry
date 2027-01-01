@@ -2,3 +2,5 @@ PAGEX=1024
 PAGEY=1024
 PERMPAGEX=1024
 PERMPAGEY=1024
+COMPACT_BINARY_ALPHA=1
+MIPMAP_TEXTURES=mc-plaster-terracotta.tga,mc-plaster-ochre.tga,mc-plaster-cobalt.tga,mc-plaster-rose.tga,mc-plaster-turquoise.tga,mc-stone-cantera.tga,mc-roof-tiles.tga,mc-cobbles.tga,mc-earth.tga,mc-hill-grass.tga,mc-timber.tga,mc-marigold-mass.tga,mc-water.tga,mc-doors-windows.tga,mc-dial-face.tga

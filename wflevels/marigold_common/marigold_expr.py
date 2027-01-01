@@ -137,8 +137,11 @@ def forth(name, program, get, put, ix, block):
         if kind == 'let':
             out.append(f'  {v} {put(rest[0])}')
         elif kind == 'write':
-            assert rest[1] in AXES
-            out.append(f'  {v} {ix[rest[0]]} {PREFIX}-w{rest[1]}')
+            if isinstance(rest[1], int):             # an actor's own mailbox: a light's colour, a dome's opacity
+                out.append(f'  {v} {rest[1]} {ix[rest[0]]} write-actor-mailbox')
+            else:
+                assert rest[1] in AXES
+                out.append(f'  {v} {ix[rest[0]]} {PREFIX}-w{rest[1]}')
         else:
             out.append(f'  {v} {block + rest[0]} {PREFIX}!')
     return [*out, ' ;']

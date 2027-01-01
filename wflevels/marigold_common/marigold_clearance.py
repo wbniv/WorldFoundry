@@ -21,6 +21,8 @@ import math
 
 import numpy as np
 
+from marigold_mesh import turn
+
 EYE_CLEAR = 0.6                   # the plan's CAM_PAD
 NEAR_DEPTH = 0.6                  # how far ahead the frustum must be empty (see the module doc)
 MOVERS = ('Performer', 'Xolo')   # not obstacles: the figures leave their bays and the niche
@@ -28,10 +30,11 @@ MOVERS = ('Performer', 'Xolo')   # not obstacles: the figures leave their bays a
 
 def triangles(models):
     tris = []
-    for name, (mesh, origin, _) in models.items():
+    for name, (mesh, origin, _, *turned) in models.items():
         if name.startswith(MOVERS):
             continue
-        pts = [tuple(a + b for a, b in zip(p, origin)) for p in mesh.vertices]
+        P = turn(origin[0], origin[1], turned[0] if turned else 0)
+        pts = [P(x, y, z + origin[2]) for x, y, z in mesh.vertices]
         for face in mesh.faces:
             for i in range(1, len(face) - 1):
                 tris.append((pts[face[0]], pts[face[i]], pts[face[i + 1]]))
@@ -39,9 +42,24 @@ def triangles(models):
     return t[:, 0], t[:, 1], t[:, 2]
 
 
+REACH = 2.0                      # the longest view-pyramid ray is 1.55 m, so a leg needs only the triangles this near it
+
+
 class World:
     def __init__(self, models):
-        self.a, self.b, self.c = triangles(models)
+        self._set(*triangles(models))
+
+    def near(self, points, reach=REACH):
+        """The triangles whose boxes come within reach of the points' box, as a World of their own."""
+        lo, hi = np.min(points, axis=0) - reach, np.max(points, axis=0) + reach
+        t = np.stack([self.a, self.b, self.c])
+        keep = np.all((t.max(0) >= lo) & (t.min(0) <= hi), axis=1)
+        out = World.__new__(World)
+        out._set(self.a[keep], self.b[keep], self.c[keep])
+        return out
+
+    def _set(self, a, b, c):
+        self.a, self.b, self.c = a, b, c
         self.e1, self.e2 = self.b - self.a, self.c - self.a
         n = np.cross(self.e1, self.e2)
         self.n = n / np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-12)
@@ -78,7 +96,7 @@ class World:
             t = np.clip(np.einsum('ij,ij->i', p - a, ab) / np.maximum(np.einsum('ij,ij->i', ab, ab), 1e-18), 0, 1)
             return np.linalg.norm(p - (a + t[:, None] * ab), axis=1)
         best = np.minimum(best, np.minimum(seg(self.a, self.b), np.minimum(seg(self.b, self.c), seg(self.c, self.a))))
-        return float(best.min())
+        return float(best.min(initial=REACH))
 
 
 def frame_axes(eye, look):
@@ -96,12 +114,13 @@ def check(L, camera, models, verbose=True):
     half = math.tan(math.radians(L.FOV_V / 2))
     for leg in range(len(L.JOURNEY)):
         co = camera.coefficients(leg)
-        for step in range(161):
+        poses = [[((a * u + b) * u + c) * u + d for a, b, c, d in co] for u in (step / 160 for step in range(161))]
+        near = world.near([pose[:3] for pose in poses])
+        for step, pose in enumerate(poses):
             u = step / 160
-            pose = [((a * u + b) * u + c) * u + d for a, b, c, d in co]
             eye = np.array(pose[:3])
             f, r, up = frame_axes(eye, pose[3:])
-            distance = world.nearest(eye)
+            distance = near.nearest(eye)
             nearest = min(nearest, distance)
             if distance < EYE_CLEAR:
                 bad.setdefault(leg, []).append((round(u, 3), tuple(round(c, 2) for c in eye), f'eye {distance:.2f} m'))
@@ -111,9 +130,9 @@ def check(L, camera, models, verbose=True):
                     ray = f + r * (x * half * 16 / 9) + up * (y * half)
                     length = float(np.linalg.norm(ray))
                     samples += 1
-                    if world.hit(eye, ray / length, length * NEAR_DEPTH):
+                    if near.hit(eye, ray / length, length * NEAR_DEPTH):
                         bad.setdefault(leg, []).append((round(u, 3), tuple(round(c, 2) for c in eye), f'near plane {x},{y}'))
-                    elif world.hit(eye, ray / length, length):
+                    elif near.hit(eye, ray / length, length):
                         within_1m += 1
     for leg, hits in bad.items():
         print(f'Journey leg {leg} ({L.JOURNEY_NAMES[leg]} to {L.JOURNEY_NAMES[(leg + 1) % len(L.JOURNEY)]}): '

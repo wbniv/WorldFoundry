@@ -5,7 +5,7 @@ from pathlib import Path
 
 spec = importlib.util.spec_from_file_location(
     'gompa_texture_geometry', Path(__file__).resolve().parents[1]
-    / 'wflevels/monastery_village/texture_geometry.py')
+    / 'wflevels/clock_common/texture_geometry.py')
 geometry = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(geometry)
 

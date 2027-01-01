@@ -333,6 +333,10 @@ ConstructOadObject(int32 type, const SObjectStartupData* startData)
 			if(!(startData->objectData->oadFlags & (1<<OADFLAG_TEMPLATE_OBJECT))) 
 				object = OadCrabTanksSettings(startData); 
 			break;
+        	case Actor::MexicanVillageSettings_KIND:
+			if(!(startData->objectData->oadFlags & (1<<OADFLAG_TEMPLATE_OBJECT))) 
+				object = OadMexicanVillageSettings(startData); 
+			break;
 
 
 
@@ -639,6 +643,9 @@ ConstructTemplateObject(int32 type, const SObjectStartupData* startData)
 			break;
         	case Actor::CrabTanksSettings_KIND:
 			object = OadCrabTanksSettings(startData); 
+			break;
+        	case Actor::MexicanVillageSettings_KIND:
+			object = OadMexicanVillageSettings(startData); 
 			break;
 
 

@@ -1,19 +1,21 @@
-"""Desktop engine captures of Marigold Plaza, with the engine's camera and clock checked against timeline.py.
+"""Desktop engine captures of Marigold Plaza, with the engine's camera, clock and lights checked against timeline.py.
 
-Each shot starts the engine with the wall clock frozen (WF_WALL_CLOCK=...THH:MM:SS@0), sets the desktop overrides
-through the debug bridge (layout.VIEW_MAILBOX, layout.BACKDROP_MAILBOX), waits until the Camera actor's position
-and every part of the clock equal timeline.frame's for that time and overrides, then takes the screenshot. Shots:
+Each shot starts the engine with the wall clock frozen (WF_WALL_CLOCK=...THH:MM:SS@0) and the settings it needs
+(--property), picks the camera through the debug bridge (layout.VIEW_MAILBOX), waits until the Camera actor's position
+and everything else that moves equal timeline.frame's for that time, then takes the screenshot. Shots:
 
-    performance, market-street, oblique, hillside   the plan's four grey-box review views (layout.REVIEW)
-    still                                           Still (the front view)
+    performance, market-street, oblique, hillside, island   the plan's review views (layout.REVIEW), every house standing
+    still                                           Still (the front view), the default 18 houses
     journey-<stop>                                  the Journey itself, frozen where it passes a plan stop
-    backdrop-<trial>-<view>                         the Phase 1 backdrop trial (ridge, slope) in the held and oblique views
+    day-<hour>                                      the front view through the day: dawn, day, dusk, night
+    houses-<count>                                  the Houses setting at 0, 18 and 35, from above
+    season-*                                        each seasonal set inside its window, and the day after
+    off-*                                           one effect switched off
     one-*, twelve-*                                 a one-call and a twelve-call hour (Phase 2), at 1920 x 1080
     hour-*, solo-*                                  the promenade and the three solos (Phase 3), at 1920 x 1080
     dial-*                                          the dial by both halves of the day, in both numeral styles
 
-Then it measures the dial's height in the held view (the dial face is prelit in an exact colour, materials.EXACT),
-and writes compare-<view>.png sheets, the plan's scene3d grey-box PNG beside the engine capture, and summary.json.
+Then it measures the dial's height in the held view and writes the review sheets and summary.json.
 Run in the linux-test container under Xvfb with the container-built engine (see README.md):
 
     scripts/in-linux-container.sh xvfb-run -a -s "-screen 0 1920x1080x24" \\
@@ -21,6 +23,7 @@ Run in the linux-test container under Xvfb with the container-built engine (see 
 """
 import argparse
 from concurrent.futures import ThreadPoolExecutor
+import datetime as dt
 import json
 import math
 import os
@@ -35,7 +38,7 @@ ROOT = HERE.parents[1]
 sys.path[:0] = [str(ROOT / 'tests'), str(HERE)]
 from debug_bridge_client import BridgeClient  # noqa: E402
 import layout as L  # noqa: E402
-import marigold_materials as M  # noqa: E402
+import marigold_life as LIFE  # noqa: E402
 import timeline as tl  # noqa: E402
 
 AXES = {'x': 3009, 'y': 3010, 'z': 3011, 'a': 3012, 'b': 3013, 'c': 3014}
@@ -51,17 +54,29 @@ SHOW = {'hour': [(2.0, 'out of the arches'), (4.3, 'the lap begins'), (7.2, ''),
 DIALS = [('10:08', 0), ('22:08', 0), ('10:08', 1), ('22:08', 1)]
 
 
+LABELS = {name: label for name, label, _ in LIFE.SETTINGS}
+DATES = {'muertos': ('2026-11-01', 'performance'), 'muertos-after': ('2026-11-03', 'performance'), 'independence': ('2026-09-16', 'still'),
+         'posadas': ('2026-12-20', 'still')}
+
+
 def shots():
-    out = {key: {'view': 2 + k} for k, key in enumerate(REVIEW)}
-    out['still'] = {'view': 1}
-    for stop in ('market street', 'lookout', 'fountain corner'):
-        k = L.JOURNEY_NAMES.index(stop)
-        t = tl.keyframe_time(k, 0)                 # first lap after the hour's hold
+    out = {key: {'view': 2 + k, 'size': CLOSE, 'set': {'houses': 35}} for k, key in enumerate(REVIEW)}
+    out['still'] = {'view': 1, 'size': CLOSE}
+    for k, stop in enumerate(L.STOPS):
+        t = tl.keyframe_time(L.JOURNEY_NAMES.index(stop), 0)                 # first lap after the hour's hold
         out['journey-' + stop.replace(' ', '-')] = {'view': 0, 'clock': (10, int(t // 60), t % 60)}
-    for b, trial in enumerate(L.BACKDROPS):
-        if trial != 'none':
-            for view in ('performance', 'oblique'):
-                out[f'backdrop-{trial}-{view}'] = {'view': 2 + REVIEW.index(view), 'backdrop': b}
+    for hour, minute in ((6, 5), (12, 5), (18, 5), (18, 40), (23, 5)):
+        out[f'day-{hour:02}{minute:02}'] = {'view': 1, 'clock': (hour, minute, 0.0), 'size': CLOSE}
+    for name in ('hillside', 'market-street', 'island'):
+        out['night-' + name] = {'view': 2 + REVIEW.index(name), 'clock': (20, 5, 0.0), 'size': CLOSE}
+    for count in (0, 18, 35):
+        out[f'houses-{count}'] = {'view': 2 + REVIEW.index('oblique'), 'set': {'houses': count}}
+    for name, (date, view) in DATES.items():
+        for hour in (12, 19):
+            out[f'season-{name}-{hour}'] = {'view': 1 if view == 'still' else 2 + REVIEW.index('hillside'), 'date': date, 'clock': (hour, 5, 0.0), 'size': CLOSE}
+    for name in ('paper', 'glow', 'windows', 'falls', 'parade'):
+        out['off-' + name] = {'view': 1, 'clock': (19, 0 if name == 'parade' else 5, 12.0), 'set': {name: 0}}
+    out['off-marigolds'] = {'view': 1, 'set': {'density': 2}}
     for name, (hour, moments) in HOURS.items():
         for k, (second, _) in enumerate(moments):
             out[f'{name}-{k}'] = {'view': 1, 'clock': (hour, 0, second), 'size': CLOSE}
@@ -71,31 +86,32 @@ def shots():
         out[f'solo-{k}'] = {'view': 1, 'clock': (10, minute, second), 'size': CLOSE}
     for stamp, numerals in DIALS:
         hour, minute = map(int, stamp.split(':'))
-        out[f'dial-{hour}{minute:02}-{tl.CK.NUMERALS[numerals]}'] = {'view': 1, 'clock': (hour, minute, 0.0), 'size': CLOSE, 'numerals': numerals}
+        out[f'dial-{hour}{minute:02}-{tl.CK.NUMERALS[numerals]}'] = {'view': 1, 'clock': (hour, minute, 0.0), 'size': CLOSE, 'set': {'nu': numerals}}
     return out
 
 
 def run(engine, name, spec, out, port, indices):
     hour, minute, second = spec.get('clock', (10, 5, 0.0))     # 10:05:00: between shows, no hold
-    view, backdrop, numerals = spec['view'], spec.get('backdrop', 0), spec.get('numerals', 0)
+    view, settings, date = spec['view'], spec.get('set', {}), spec.get('date', '2026-06-10')
     width, height = spec.get('size', (WIDTH, HEIGHT))
-    want, _ = tl.frame(hour, minute, second, view=view, backdrop=backdrop, numerals=numerals)
+    day = LIFE.SC.wall_day(dt.date.fromisoformat(date))
+    want, _ = tl.frame(hour, minute, second, view=view, day=day, **settings)
     path = out / f'{name}.png'
     stamp = f'{hour:02}:{minute:02}:{second:06.3f}'
-    env = dict(os.environ, WF_WALL_CLOCK=f'2026-12-12T{stamp}@0', WF_REST_PORT='0')
+    env = dict(os.environ, WF_WALL_CLOCK=f'{date}T{stamp}@0', WF_REST_PORT='0')
     cmd = [str(engine), '-L' + str(ROOT / f'wflevels/{L.LEVEL}-standalone.iff'), '-rate20', f'-width={width}',
-           f'-height={height}', '--no-fps', '--vram-width=4096', '--vram-height=2048', '--vram-slot-width=1024',
-           '--vram-slot-height=1024', '--vram-perm-width=1024', '--vram-perm-height=1024',
-           '--debug-bind', '127.0.0.1', '--debug-port', str(port)]
-    poses = {(indices[a], AXES[axis]): v for (a, axis), v in want.items() if a not in ('cs_main', 'LookAt')}
+           f'-height={height}', '--no-fps', '--vram-width=8192', '--vram-height=8192', '--vram-slot-width=1024',
+           '--vram-slot-height=1024', '--vram-perm-width=8192', '--vram-perm-height=8192',
+           '--debug-bind', '127.0.0.1', '--debug-port', str(port),
+           *(f'--property={LIFE.SETTINGS_TYPE}.{LABELS[k]}={v}' for k, v in settings.items())]
+    poses = {(indices[a], AXES.get(axis, axis)): v for (a, axis), v in want.items()
+             if a not in ('cs_main', 'LookAt') and axis != LIFE.DNS.OPACITY}      # an opacity does not read back
     with path.with_suffix('.log').open('w') as log:
         proc = subprocess.Popen(cmd, cwd=ROOT / 'wfsource/source/game', env=env, stdout=log, stderr=subprocess.STDOUT)
         try:
-            client = BridgeClient(port=port, timeout=45)
+            client = BridgeClient(port=port, timeout=60)
             try:
                 client.set_mailbox(L.VIEW_MAILBOX, view)
-                client.set_mailbox(L.BACKDROP_MAILBOX, backdrop)
-                client.set_mailbox(L.NUMERALS_MAILBOX, numerals)
                 watches = [*poses] + [(indices['Player'], TIME)]
                 for idx, mbx in watches:
                     client.watch(idx, mbx)
@@ -104,12 +120,13 @@ def run(engine, name, spec, out, port, indices):
                     v = client.mailbox_values
                     if not all(w in v for w in watches):
                         return math.inf
-                    return max(abs(v[k] - value) if k[1] < AXES['a'] else abs((v[k] - value + .5) % 1 - .5)
-                               for k, value in poses.items())          # metres, or revolutions for a turn
+                    return max(abs((v[k] - value + .5) % 1 - .5) if AXES['a'] <= k[1] <= AXES['c'] else abs(v[k] - value)
+                               for k, value in poses.items())          # metres, a light's strength, or revolutions for a turn
 
                 if not client.wait_for(lambda _: client.mailbox_values.get((indices['Player'], TIME), 0) > .5
-                                       and error() < 0.01, timeout=40):
-                    raise RuntimeError(f'{name}: the engine never matched timeline.py (worst {error():.3f}); '
+                                       and error() < 0.01, timeout=60):
+                    bad = [k for k, value in poses.items() if k not in client.mailbox_values or abs(client.mailbox_values[k] - value) > .01]
+                    raise RuntimeError(f'{name}: the engine never matched timeline.py (worst {error():.3f}, {bad[:6]}); '
                                        f'see {path.with_suffix(".log")}')
                 settle = out / f'_settle-{name}.png'
                 for target in (settle, path):       # one drawn frame at the pose, then the shot
@@ -127,13 +144,12 @@ def run(engine, name, spec, out, port, indices):
     extrema = Image.open(path).convert('RGB').getextrema()
     if max(high - low for low, high in extrema) < 30:
         raise RuntimeError(f'{name}: no visible scene: {extrema}')
-    print(f'{path}  engine vs timeline.py: {worst * 1000:.1f} mm or thousandths of a turn', flush=True)
-    return {'png': path.name, 'clock': stamp, 'view': view, 'backdrop': L.BACKDROPS[backdrop],
-            'numerals': tl.CK.NUMERALS[numerals], 'error_mm_or_mrev': round(worst * 1000, 2)}
+    print(f'{path}  engine vs timeline.py: {worst * 1000:.1f} thousandths', flush=True)
+    return {'png': path.name, 'date': date, 'clock': stamp, 'view': view, 'settings': settings, 'error_thousandths': round(worst * 1000, 2)}
 
 
-def project(eye, look, point):
-    """Pixel (x, y) of point in a WIDTH x HEIGHT frame at the engine's vertical field of view."""
+def project(eye, look, point, size=(WIDTH, HEIGHT)):
+    """Pixel (x, y) of point in a frame of this size at the engine's vertical field of view."""
     f = [b - a for a, b in zip(eye, look)]
     fl = math.sqrt(sum(c * c for c in f))
     f = [c / fl for c in f]
@@ -143,32 +159,31 @@ def project(eye, look, point):
     up = [r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]]
     d = [b - a for a, b in zip(eye, point)]
     depth = sum(a * b for a, b in zip(d, f))
-    focal = HEIGHT / 2 / math.tan(math.radians(L.FOV_V / 2))
-    return (WIDTH / 2 + focal * sum(a * b for a, b in zip(d, r)) / depth,
-            HEIGHT / 2 - focal * sum(a * b for a, b in zip(d, up)) / depth)
+    width, height = size
+    focal = height / 2 / math.tan(math.radians(L.FOV_V / 2))
+    return (width / 2 + focal * sum(a * b for a, b in zip(d, r)) / depth,
+            height / 2 - focal * sum(a * b for a, b in zip(d, up)) / depth)
 
 
-def dial_height(path, pose, tolerance=10):
-    """The dial face's height in the frame: the bounding box of pixels within tolerance of the dial's exact colour,
-    inside a window round where the dial projects (twice its radius each way)."""
+CREAM = (253, 212, 166)                       # the painted dial's field: glowing, so the same by day and night
+
+
+def dial_height(path, pose, tolerance=26):
+    """The dial's cream field's height in the frame: the bounding box of its colour round where the dial projects."""
     C = L.D.CLOCK
     im = Image.open(path).convert('RGB')
-    cx, cy = project(pose[:3], pose[3:], (C['x'], C['face_y'], C['dial_z']))
-    _, top = project(pose[:3], pose[3:], (C['x'], C['face_y'], C['dial_z'] + C['dial_r']))
-    reach = 2 * (cy - top)
-    key = M.COLORS['dial']
-    rows, cols = [], []
-    px = im.load()
-    for y in range(max(0, int(cy - reach)), min(HEIGHT, int(cy + reach))):
-        for x in range(max(0, int(cx - reach)), min(WIDTH, int(cx + reach))):
-            if all(abs(a - b) <= tolerance for a, b in zip(px[x, y], key)):
+    field = tl.CK.FIELD * C['dial_r']
+    cx, cy = project(pose[:3], pose[3:], (C['x'], C['face_y'], C['dial_z']), im.size)
+    _, top = project(pose[:3], pose[3:], (C['x'], C['face_y'], C['dial_z'] + field), im.size)
+    reach, px, rows = 1.15 * (cy - top), im.load(), []
+    for y in range(int(cy - reach), int(cy + reach)):
+        for x in range(int(cx - reach), int(cx + reach)):
+            if all(abs(a - b) <= tolerance for a, b in zip(px[x, y], CREAM)):
                 rows.append(y)
-                cols.append(x)
     assert rows, f'no dial-coloured pixels round ({cx:.0f}, {cy:.0f}) in {path}'
     h = max(rows) - min(rows) + 1
-    return {'pixels': len(rows), 'height_px': h, 'width_px': max(cols) - min(cols) + 1, 'frame_px': HEIGHT,
-            'fraction': round(h / HEIGHT, 4), 'expected_fraction': round(L.dial_fraction(), 4),
-            'projected_centre': (round(cx), round(cy))}
+    return {'pixels': len(rows), 'field_px': h, 'frame_px': im.height, 'field_fraction': round(h / im.height, 4),
+            'dial_fraction': round(h / im.height * tl.CK.EDGE / field, 4)}
 
 
 def compare(out, key):
@@ -183,24 +198,9 @@ def compare(out, key):
     sheet.paste(eng, (plan.width + 20, 30))
     d = ImageDraw.Draw(sheet)
     d.text((10, 8), f'plan grey-box (scene3d.js, every effect at its fullest): greybox-{key}.png', fill=(40, 40, 48))
-    d.text((plan.width + 20, 8), f'engine capture, Phase 1 grey-box (no effects yet), desktop Mesa: {key}.png',
+    d.text((plan.width + 20, 8), f'engine capture, desktop Mesa: {key}.png',
            fill=(40, 40, 48))
     sheet.save(out / f'compare-{key}.png')
-
-
-def backdrop_sheet(out):
-    """The Phase 1 backdrop trial for Will: the held and oblique views with none, the ridge and the slope."""
-    w, h = 640, 360
-    sheet = Image.new('RGB', (3 * w + 40, 2 * h + 70), (250, 250, 248))
-    d = ImageDraw.Draw(sheet)
-    for col, trial in enumerate(L.BACKDROPS):
-        d.text((10 + col * (w + 10), 8), {'none': 'none (the layout of record, the default)', 'ridge': 'ridge (a low far ridge)',
-                                          'slope': 'slope (a gentle slope behind the north lanes)'}[trial], fill=(40, 40, 48))
-        for row, view in enumerate(('performance', 'oblique')):
-            name = view if trial == 'none' else f'backdrop-{trial}-{view}'
-            im = Image.open(out / f'{name}.png').convert('RGB').resize((w, h), Image.LANCZOS)
-            sheet.paste(im, (10 + col * (w + 10), 30 + row * (h + 10)))
-    sheet.save(out / 'backdrop-trial.png')
 
 
 def clock_sheet(out):
@@ -262,15 +262,12 @@ def main():
         summary.setdefault('shots', {}).update(zip(names, done))
     if 'performance' in names:
         summary['dial'] = dial_height(out / 'performance.png', L.REVIEW['performance'])
-        print(f"dial: {summary['dial']['height_px']} px of {HEIGHT} = {summary['dial']['fraction'] * 100:.1f} % of frame "
-              f"height (plan {summary['dial']['expected_fraction'] * 100:.1f} %)")
+        print(f"dial: {summary['dial']['dial_fraction'] * 100:.1f} % of the frame's height, its cream field {summary['dial']['field_fraction'] * 100:.1f} %")
     if 'still' in names:
         summary['dial_still'] = dial_height(out / 'still.png', L.FRONT)
     for key in REVIEW:
-        if key in names:
+        if key in names and (L.PLAN / f'greybox-{key}.png').exists():
             compare(out, key)
-    if all((out / f'{n}.png').exists() for n in [*table, *REVIEW]):
-        backdrop_sheet(out)
     if all((out / f'{n}.png').exists() for n in table if n.startswith((*HOURS, 'dial-'))):
         clock_sheet(out)
     if all((out / f'{n}.png').exists() for n in table if n.startswith(('hour-', 'solo-'))):

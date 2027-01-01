@@ -170,6 +170,8 @@
 #include "condosettings.hp"
         	
 #include "crabtankssettings.hp"
+        	
+#include "mexicanvillagesettings.hp"
 
 
 

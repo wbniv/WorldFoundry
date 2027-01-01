@@ -29,10 +29,11 @@ SUN_CELL, MOON_CELL = 730, 731
 RING_CELLS = {'roman': (732,), 'arabic': (733, 734)}         # arabic: 00-11, 12-23
 
 # The dial's drawing, metres, on the 1.6 m dial: minute ticks outside TICK_R, labels centred LABEL_R out.
-TICK_R0, TICK_R1 = 0.90, 0.97                                # fractions of the dial's radius
+TICK_R0, TICK_R1 = 0.845, 0.90                               # fractions of the dial's radius
+FIELD, EDGE = 0.92, 1.85                                     # the painted face: where its cream field ends (fraction), its gold edge (m)
 BOSS_R = 0.10
-SIZES = {'roman': dict(h=0.34, t=0.16, gap=0.10, r=1.10), 'arabic': dict(h=0.315, r=1.11)}
-HOUR_HAND, MINUTE_HAND = 0.57, 0.84                          # lengths, fractions of the radius
+SIZES = {'roman': dict(h=0.31, t=0.16, gap=0.10, r=1.05), 'arabic': dict(h=0.28, r=1.055)}
+HOUR_HAND, MINUTE_HAND = 0.55, 0.82                          # lengths, fractions of the radius
 
 # The hour: seconds after it. The dog's first call is at :01 and the next ones 1.4 s apart, each bob 0.8 s (twelve
 # calls end at :17.2); it goes back in after the last one and the doors shut behind it, by :20.1 at the latest.

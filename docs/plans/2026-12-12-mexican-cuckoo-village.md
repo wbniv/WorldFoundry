@@ -1,6 +1,6 @@
 # Marigold Plaza: a Mexican cuckoo clock village
 
-**Status (2027‑01‑02):** Phases 0, 1, S and 2 done for version A, and Phase 3's troupe plays its show: the promenade on the hour and the three solos ([pictures and clip](#phase-3-part-2-the-show-2027-01-02); [the cast](#phase-3-part-1-the-cast-modelled-and-rigged-2027-01-02)). Next: the village and its textures, Phase 4 ([Next step](#next-step)). The clock is in [Phase 2 results](#phase-2-results-2027-01-02). Phase 1 built 2026‑12‑12: the grey-box level in `wflevels/mexican_cuckoo_village/` (`6c3c31df1`, gates in [Phase 1 results](#phase-1-results-2026-12-12)); not in the WF Clocks pack. Phase 0 (every open question decided, desktop risk spikes, cast1 runs) is in [Phase 0 results](#phase-0-results-2026-12-12) · **Proposed level id:** `mexican_cuckoo_village` (a proposal: ids are permanent, so Will decides) · **Display name:** Marigold Plaza · **Two versions** (Will, 2026‑12‑13): A, this shore plaza with an island landmark in its lake, and B, the whole village on an island (proposed `mexican_island_cuckoo_village`, Marigold Island), one kit for both, B awaiting Will's answers to questions 19 to 28 ([Two versions, one kit](#two-versions-one-kit)) · **Concept art:** [concept page](2026-12-12-mexican-cuckoo-village/concept.html)
+**Status (2027‑01‑02):** version A is built: Phases 0 to 6 are done ([pictures and results](#phases-a-i-4-5-and-6-results-2027-01-02)). Next is Phase 7, which waits for Will’s second cultural review, the release gate ([Next step](#next-step)). The clock is in [Phase 2 results](#phase-2-results-2027-01-02), the show in [Phase 3](#phase-3-part-2-the-show-2027-01-02). Phase 1 built 2026‑12‑12: the grey-box level in `wflevels/mexican_cuckoo_village/` (`6c3c31df1`, gates in [Phase 1 results](#phase-1-results-2026-12-12)); not in the WF Clocks pack. Phase 0 (every open question decided, desktop risk spikes, cast1 runs) is in [Phase 0 results](#phase-0-results-2026-12-12) · **Proposed level id:** `mexican_cuckoo_village` (a proposal: ids are permanent, so Will decides) · **Display name:** Marigold Plaza · **Two versions** (Will, 2026‑12‑13): A, this shore plaza with an island landmark in its lake, and B, the whole village on an island (proposed `mexican_island_cuckoo_village`, Marigold Island), one kit for both, B awaiting Will's answers to questions 19 to 28 ([Two versions, one kit](#two-versions-one-kit)) · **Concept art:** [concept page](2026-12-12-mexican-cuckoo-village/concept.html)
 
 Idea 35 in the [village ideas](../investigations/2026-12-01-cuckoo-village-ideas.md), started from the [village HOWTO](../howto/cuckoo-clock-village.md), its [attached files](../howto/cuckoo-clock-village/) and its [plan template](../howto/cuckoo-clock-village/plan-template.md), not from an older village's plan. The numbers are in [layout_data.py](2026-12-12-mexican-cuckoo-village/layout_data.py) (version B's in [layout_data_island.py](2026-12-12-mexican-cuckoo-village/layout_data_island.py), which imports them), which runs the HOWTO's [layout checks](../howto/cuckoo-clock-village/village_layout_checks.py) and prints "layout holds together"; every drawing and 3D view reads its `layout.json`. TODO entry: "Mexican cuckoo village (Marigold Plaza)" in [TODO.md](../../TODO.md).
 
@@ -339,40 +339,19 @@ One `MexicanVillageSettings` holder on the [settings recipe](../level-building.m
 
 **The About artwork.** The thumbnail above is cut from the [dusk concept painting](2026-12-12-mexican-cuckoo-village/concept.html), the only art that exists. That painting shows things this village must not (crosses on the towers, the hillside chapel, the crowd), so it is a stand-in: when Codex paints the settled-layout dusk image (open question 11, decided), that image replaces it and the mockup is rebuilt. Like Gompa's card, the rows are plain read-only rows with no padlock (the HOWTO now says so too). Open question 17, decided.
 
-**Seasonal events, candidates, unverified**, each a pure function of the local date and clock. The table is in the shared season calendar's form ([Seasonal events](../howto/cuckoo-clock-village/seasonal-events.md#the-event-table), module [`season_calendar.py`](../howto/cuckoo-clock-village/seasonal-events/season_calendar.py), 2026‑12‑18): each window is half-open in local time, from its start up to, not including, its end, so "2 Nov 23:59" is written as up to 3 Nov 00:00. **Status** stays `candidate, unverified` until someone reads the source and records what it says; none has been read for this plan. **Cells** are the visibility mailboxes each event shows (and, for a swap, hides); the level has none for seasonal sets yet, so they are assigned when Phase 5 builds the sets.
+**Seasonal events** (the three that are built: sources read 2027‑01‑02; the other two candidates, unverified), each a pure function of the local date and clock. The table is in the shared season calendar's form ([Seasonal events](../howto/cuckoo-clock-village/seasonal-events.md#the-event-table), module [`season_calendar.py`](../howto/cuckoo-clock-village/seasonal-events/season_calendar.py), 2026‑12‑18): each window is half-open in local time, from its start up to, not including, its end, so "2 Nov 23:59" is written as up to 3 Nov 00:00. **Status** stays `candidate, unverified` until someone reads the source and records what it says. Read 2027‑01‑02: UNESCO puts Día de Muertos at the end of October to the beginning of November, and México Desconocido puts Pátzcuaro’s on 1 and 2 November; México Desconocido has the 16 September parade following the ceremony of the Grito; Mexico News Daily gives the posadas as 16 to 24 December, with seven-pointed star piñatas. Expansión’s two pages did not load and are not used. **Cells** are the visibility mailboxes each event shows (and, for a swap, hides); the level has none for seasonal sets yet, so they are assigned when Phase 5 builds the sets.
 
 | Event | Window, local date (half-open) | What the village shows | Source | Status | Cells | Region |
 |---|---|---|---|---|---|---|
-| Día de Muertos | `Annual((10, 31), (11, 3))`: 31 Oct 00:00 up to 3 Nov 00:00 | Ofrenda tables beside the square (patterned frames, no faces, no religious images), a marigold-petal path from the stair to the square, more candles, lake candles at night | [UNESCO](https://ich.unesco.org/en/RL/indigenous-festivity-dedicated-to-the-dead-00054); Michoacán 1 and 2 Nov ([México Desconocido](https://www.mexicodesconocido.com.mx/dia-de-muertos-patzcuaro.html)); Oaxaca's 2026 programme 26 Oct to 3 Nov ([México Desconocido](https://www.mexicodesconocido.com.mx/oaxaca-fiesta-dia-de-muertos.html)) | candidate, unverified | shows the ofrendas, the petal path, the extra candles; to assign | both |
-| Independence (the Grito) | `Annual((9, 15, 18, 0), (9, 17))`: 15 Sep 18:00 up to 17 Sep 00:00 | Green, white and red bunting and lanterns; no flag or coat of arms | [Expansión](https://politica.expansion.mx/sociedad/2026/09/14/que-se-celebra-15-y-16-de-septiembre-mexico) | candidate, unverified | shows the bunting; hides the outer papel picado strings if the bunting replaces them (a swap); to assign | both |
-| The posadas season | `Annual((12, 16), (12, 25))`: 16 Dec 00:00 up to 25 Dec 00:00 | Paper lanterns and one piñata over the square; no procession, no nativity figures (a religious observance) | [Mexico News Daily](https://mexiconewsdaily.com/culture/primer-why-do-mexicans-celebrate-posadas), [Expansión](https://expansion.mx/tendencias/2024/12/06/cuando-inician-las-posadas-navidenas-en-mexico) | candidate, unverified | shows the lanterns and the piñata; to assign | both |
+| Día de Muertos | `Annual((10, 31), (11, 3))`: 31 Oct 00:00 up to 3 Nov 00:00 | Ofrenda tables beside the square (patterned frames, no faces, no religious images), a marigold-petal path from the stair to the square, more candles, lake candles at night | [UNESCO](https://ich.unesco.org/en/RL/indigenous-festivity-dedicated-to-the-dead-00054); Michoacán 1 and 2 Nov ([México Desconocido](https://www.mexicodesconocido.com.mx/dia-de-muertos-patzcuaro.html)); Oaxaca's 2026 programme 26 Oct to 3 Nov ([México Desconocido](https://www.mexicodesconocido.com.mx/oaxaca-fiesta-dia-de-muertos.html)) | source read | 754 shows the ofrendas and the petal path | both |
+| Independence (the Grito) | `Annual((9, 15, 18, 0), (9, 17))`: 15 Sep 18:00 up to 17 Sep 00:00 | Green, white and red bunting and lanterns; no flag or coat of arms | [México Desconocido](https://www.mexicodesconocido.com.mx/desfile-del-16-de-septiembre-2025.html) | source read | 750 shows the bunting, 749 hides the outer strings | both |
+| The posadas season | `Annual((12, 16), (12, 25))`: 16 Dec 00:00 up to 25 Dec 00:00 | Paper lanterns and one piñata over the square; no procession, no nativity figures (a religious observance) | [Mexico News Daily](https://mexiconewsdaily.com/culture/primer-why-do-mexicans-celebrate-posadas), [Expansión](https://expansion.mx/tendencias/2024/12/06/cuando-inician-las-posadas-navidenas-en-mexico) | source read | 755 shows the lanterns and the piñata | both |
 | Noche de Rábanos | `Annual((12, 23), (12, 24))`: 23 Dec | Carved-radish stalls on the square | [México Desconocido](https://www.mexicodesconocido.com.mx/noche-de-rabanos-oaxaca-tradicion-diciembre.html), [Visit Mexico](https://visitmexico.com/en/actividad/832/-) | candidate, unverified; not built (Oaxaca only, question 9) | none | B only |
 | Guelaguetza | `Movable(guelaguetza)`: the two Mondays after 16 July (a week later when the first falls on 18 July), each a whole day | Banners and garlands; no dancers copied without the review's advice | [Mexican embassy to the Holy See](https://embamex.sre.gob.mx/vaticano/index.php/noticias/771-la-guelaguetza) | candidate, unverified; not built (Oaxaca only, question 9) | none | B only |
 
-The same rows as the level's `timeline.py` will hold them, in the module's `Event` form (the cell numbers are the template's placeholders until Phase 5 assigns real ones; `problems()` must report nothing, and the VM test checks the director against `active` at every `boundary_instants` edge and the second before it):
+The level's own table is `SEASONAL_EVENTS` in [marigold_life.py](../../wflevels/marigold_common/marigold_life.py), in the module's `Event` form. The VM test runs the director on every day of a common and of a leap year and round each window's edges.
 
-```python
-import sys; sys.path.insert(0, str(ROOT / 'docs/howto/cuckoo-clock-village/seasonal-events'))
-import season_calendar as SC
-from season_calendar import Annual, Event
-
-SEASONAL_EVENTS = (
-    Event('Día de Muertos', Annual((10, 31), (11, 3)), 'candidate, unverified',
-          ('UNESCO', 'México Desconocido (Pátzcuaro, 1 and 2 Nov)'),
-          'Ofrenda tables, a marigold-petal path, more candles, lake candles at night', (921,),
-          region='both', window_text='31 Oct 00:00 up to 3 Nov 00:00'),
-    Event('Independence (the Grito)', Annual((9, 15, 18, 0), (9, 17)), 'candidate, unverified', ('Expansión',),
-          'Green, white and red bunting and lanterns; no flag or coat of arms', (922,), hides=(931,),
-          region='both', window_text='15 Sep 18:00 up to 17 Sep 00:00'),
-    Event('The posadas season', Annual((12, 16), (12, 25)), 'candidate, unverified',
-          ('Mexico News Daily', 'Expansión'),
-          'Paper lanterns and one piñata over the square', (923,), region='both',
-          window_text='16 Dec 00:00 up to 25 Dec 00:00'),
-)
-# the director: SC.cells(SEASONAL_EVENTS, day, sod, enabled=<Seasonal events>) gives every cell's 0 or 1
-```
-
-`hides=(931,)` makes the bunting a swap for the outer papel picado strings, as the [module's example](../howto/cuckoo-clock-village/seasonal-events/event_tables.py) has it; if the bunting is hung beside the strings instead, drop `hides`. Noche de Rábanos and the Guelaguetza are not in the level's table: they belong to region B, which was set aside.
+`hides=` makes the bunting a swap for the outer papel picado strings, as the [module's example](../howto/cuckoo-clock-village/seasonal-events/event_tables.py) has it; if the bunting is hung beside the strings instead, drop `hides`. Noche de Rábanos and the Guelaguetza are not in the level's table: they belong to region B, which was set aside.
 
 **The year-round question.** The concept makes the village a Día de Muertos scene every day. My proposal: the troupe, the hour animal, marigold planters, papel picado and candles are the look all year (clockwork figures in a folk-art tradition), but the **ofrendas appear only in the Día de Muertos window**, because an ofrenda commemorates real people at a particular time. With Seasonal events Off they never appear. Open question 3.
 
@@ -979,23 +958,81 @@ The cast1 run used a test build whose director plays the hour's show over and ov
 
 **Not verified:** a solo's cost on cast1 (one performer moves, so it should cost less than four); the real `:00` on the TV. **Watch in Phase 4:** the show already uses 10.7 of the 16.7 ms a 60 fps frame has, before the village's textures and effects.
 
+### Phases A‑I, 4, 5 and 6 results (2027‑01‑02)
+
+The island, the dressed village, its day and night, and the settings were built in one pass (Will, 2027‑01‑02: "finish marigold plaza"), because the houses, the candles and the switches all hang on the same scene. What is left is Phase 7, and it starts with Will.
+
+[![The held view by day, as the engine draws it](2026-12-12-mexican-cuckoo-village/phase4/held-view.png)](2026-12-12-mexican-cuckoo-village/phase4/held-view.png)
+
+[![Six views of the dressed village: hillside, market street, island, fountain corner, east lane, stair and lookout](2026-12-12-mexican-cuckoo-village/phase4/village.png)](2026-12-12-mexican-cuckoo-village/phase4/village.png)
+
+[![Six times of day, from 06:05 to 20:05](2026-12-12-mexican-cuckoo-village/phase4/day-night.png)](2026-12-12-mexican-cuckoo-village/phase4/day-night.png)
+
+```mermaid
+flowchart LR
+    T["Wall clock<br/>and date"] --> L["marigold_life.py"]
+    S["MexicanVillageSettings"] --> L
+    L --> Sky["Three sky domes<br/>and two lights"]
+    L --> W["Lit windows,<br/>one by one from 17:30"]
+    L --> C["Candle flames<br/>and glow"]
+    L --> E["Papel picado, fountain,<br/>glints, a drifting canoe"]
+    L --> H["Houses 0 to 35,<br/>in one order"]
+    L --> Ev["Three seasonal sets"]
+```
+
+- **The island (A‑I):** a stone-banked mound with three small houses, a landing, steps, candles and three canoes, one of them drifting. The lakeshore stop looks straight at it; the held view still does not show it (question 20).
+- **Behind the clock house: a ridge with pines,** my choice from the two Phase 1 stand-ins, joined to the east hillside. The volcano in the painted sky stands to the right of the clock house.
+- **Every face has its picture:** 22 of the texture maps are on the village and 4 more on its cast, tiling ones laid at real size. The lake's map was sunset purple against the blue lake in the sky's picture, so the build takes it most of the way to that blue.
+- **Day and night** follow the shared recipe: dawn from 05:30, dusk from 17:30, the dial lit all night. Candles burn from dusk to dawn in 18 clusters, never in a ring (question 26).
+- **The seasonal sets follow the date alone.** Día de Muertos brings two ofrendas with patterned frames (no portraits, no religious images) and a path of petals from the stair; Independence swaps the outer strings for green, white and red bunting; the posadas bring star lanterns and a piñata with seven points. **Not built:** the extra candles and lake candles the table lists for Día de Muertos, and lanterns for Independence; the village already has its candles all year.
+- **Eleven settings, all live.** The type also includes the shared Rendering page (Frustum culling, Static batching), which the plan did not list: on cast1 it draws 104 batches instead of 126 in the fullest view. The night tour’s main-thread work fell from a median 11.1 to 8.3 ms a frame, but the two launches’ frame rates do not show a gain (medians 41 and 31 fps), and frame rate on this TV varies from one launch to the next.
+
+[![Día de Muertos, the day after, Independence and the posadas](2026-12-12-mexican-cuckoo-village/phase4/seasons.png)](2026-12-12-mexican-cuckoo-village/phase4/seasons.png)
+
+[![Houses at 0, 18 and 35](2026-12-12-mexican-cuckoo-village/phase4/houses.png)](2026-12-12-mexican-cuckoo-village/phase4/houses.png)
+
+[![Each effect switched off in turn](2026-12-12-mexican-cuckoo-village/phase4/switches.png)](2026-12-12-mexican-cuckoo-village/phase4/switches.png)
+
+[![The dial at 10:08 and 22:08, Roman and Arabic](2026-12-12-mexican-cuckoo-village/phase4/dials.png)](2026-12-12-mexican-cuckoo-village/phase4/dials.png)
+
+| Gate | Result |
+|---|---|
+| The director against its model in the real VM: every setting at each value, no holder at all, the whole day, every date of a common and a leap year | **PASS**: 6 018 frames, 0 mismatches, at most 0.13 mm off; a wrong leap year, a wrong default and a sky hidden too early are each caught |
+| Journey clearance with everything standing, seasonal sets included | **PASS**: 0.61 m from the nearest surface (floor 0.6), all 35 things the held view must show are in sight |
+| Houses 0, 18 and 35 | **PASS**: whole houses, always in the same order |
+| Every map on the right faces, the right way up | **PASS** in engine captures |
+| Dial at least 10 % of the frame | **PASS**: 17.1 % |
+| Engine captures against the model | **PASS**: 73 shots, positions and lights within 0.002 |
+| Settings: ranges, help, registration, phone page | **PASS** ([tests](../../tests/test_mexican_cuckoo_village_settings.py)) |
+| Model size | 20 866 triangles in all, seasonal sets and both numeral styles included |
+| cast1, night tour at the defaults | **PASS**: never under 30 fps in any 5 s window of 8 minutes, up to 58; 8.3 ms of main-thread work a frame (`J‑eb64d76aebff`; without culling `J‑e2aa70233270`) |
+| cast1, everything at maximum, the hour's show played over and over | **PASS, on the floor**: a steady 30 fps; 18.5 ms of main-thread work in the 33 a frame has (`J‑4a81a2f5a5eb`). The four posed figures are sent to the graphics chip again every frame, 0.9 MB of it |
+| Each effect off and on again, night, 35 houses, held view | **PASS**, nothing needs a lower default: papel picado costs 1.9 ms a frame, window lights 1.1, candle glow 0.6, the fountain 0.6, marigolds 0.3. With everything on it holds 30 fps; with papel picado off, 40 (`J‑3ebae0a258be`) |
+
+**Found on the way:**
+
+- A thin dark line stood in the eastern sky: the sky picture's outermost columns blended with the black beside it in the texture page. Fixed in the shared [sky_dome.py](../../wflevels/clock_common/sky_dome.py), so every village loses it when it is next rebuilt; none was rebuilt now.
+- cast1's own screensaver started over a test and ended it (`J‑14d398e9000a`): the idle time has to be raised before a long run and put back after.
+
+**Not verified:** a phone driving the settings, the settings form on the TV, and the seasonal sets on a device.
+
 ## Acceptance
 
 From the [HOWTO](../howto/cuckoo-clock-village.md#acceptance-checklist), with this village's specifics. Each version is accepted on its own (2026‑12‑13): A's list below, then B's.
 
 ### Version A
 
-- [ ] 10:08 reads correctly by day and at dusk; the dial is at least 10 % of frame height in the performance view.
-- [ ] Each quarter solo, a one-call hour and a twelve-call hour are captured.
-- [ ] Entry at `09:59:59`, `10:00:10`, `10:30:04` and `23:59:59`, and clock jumps both ways, give correct poses and no call burst.
+- [x] 10:08 reads correctly by day and at dusk; the dial is at least 10 % of frame height in the performance view.
+- [x] Each quarter solo, a one-call hour and a twelve-call hour are captured.
+- [x] Entry at `09:59:59`, `10:00:10`, `10:30:04` and `23:59:59`, and clock jumps both ways, give correct poses and no call burst.
 - [ ] A full camera loop shows no clipping or blocked performance; Still holds the same front view.
-- [ ] Numerals: Roman and Arabic each read at 10:08 and 22:08 from the held view (the dial still at least 10 % of frame height), midnight and noon are right in Arabic, and switching live shows exactly one ring.
+- [x] Numerals: Roman and Arabic each read at 10:08 and 22:08 from the held view (the dial still at least 10 % of frame height), midnight and noon are right in Arabic, and switching live shows exactly one ring.
 - [ ] Every setting visibly changes the running level; with every effect off, the clock and the hour count stay readable.
-- [ ] Chromecast: readability, frame rate and a sustained run are recorded, at the defaults and at maximum settings.
-- [ ] The sun shows at 06:00 and 17:59, the moon at 18:00 and 05:59.
-- [ ] Houses 0, 18 and 35 add and remove whole houses in order, and nothing else moves.
-- [ ] Each chosen seasonal event shows from a start inside its window and after a date jump into and out of it; Seasonal events Off hides it.
-- [ ] Every texture map shows on the right faces, the right way up, in a cooked engine capture.
+- [x] Chromecast: readability, frame rate and a sustained run are recorded, at the defaults and at maximum settings.
+- [x] The sun shows at 06:00 and 17:59, the moon at 18:00 and 05:59.
+- [x] Houses 0, 18 and 35 add and remove whole houses in order, and nothing else moves.
+- [x] Each chosen seasonal event shows from a start inside its window and after a date jump into and out of it; Seasonal events Off hides it.
+- [x] Every texture map shows on the right faces, the right way up, in a cooked engine capture.
 - [ ] Both cultural reviews are recorded, with each requested change resolved.
 - [ ] The About sheet shows Name `Marigold Plaza`, Version equal to `VERSION`, and the 256 × 144 artwork, on the TV form and the phone, all read-only; the artwork is the approved dusk image, not the stand-in painting; load time and level size are unchanged within noise.
 - [ ] Every independently measured effect has a live setting, and the cast1 comparisons followed the pack HOWTO's procedure (same APK and view, FPS visible, several windows, transitions excluded).
@@ -1075,6 +1112,10 @@ Decisions are recorded here as they are made: `Decisions (Will, YYYY-MM-DD: "...
 
 ## Next step
 
-Next is **Phase 4**, the village and its texture pack on the grey-box houses, portales and square. Of **cultural review 1**, Will has seen the cast and said "start"; the village's texture maps are still to look at, best in place as Phase 4 puts them up. Version B's phases wait until A works, and for Will's answers to questions 19 to 28.
+Next is **Phase 7**, and it waits for Will: **cultural review 2, the release gate**. Joining the Clocks pack is the release, since every later pack build would carry the level to the TVs, so it is not in the pack yet.
 
-**Waiting for Will, none of it blocking Phase 3:** what stands behind the clock house (the ridge is recommended; the slope barely shows); whether to move the back-lane camera stop, which passes 0.8 m from the clock house's back wall; and question 20, the island not being visible from the held view.
+**For the review:** the village's texture maps in place (the part of review 1 that was left), the ofrendas, the bunting and the piñata, and the island's candles (question 26).
+
+**Needed before release:** the About sheet's picture. It still shows the concept painting, with its crosses and crowd, as a stand-in; Codex's dusk picture of the settled layout (question 11) replaces it, and a loading picture comes from the same art.
+
+**Also open, not blocking:** whether to move the back-lane camera stop, which passes 0.8 m from the clock house's back wall; the dog's colour, dark against its dark hatch; and question 20, the island not being visible from the held view. Version B waits for answers to questions 19 to 28.

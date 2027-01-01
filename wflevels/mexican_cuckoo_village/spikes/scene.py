@@ -8,7 +8,7 @@ the actor turned to the string's heading), candle clusters with two flame shapes
     import scene as S
     parts = S.parts()          # [Part]: name, vertices, faces, uvs (one per vertex of each face), material key, group, ...
 
-Tiled surfaces are cut at every 2 m repeat boundary (Gompa's texture_geometry.fragments), because the atlas cannot
+Tiled surfaces are cut at every 2 m repeat boundary (texture_geometry.fragments), because the atlas cannot
 wrap one image: each fragment maps onto one copy of its map. The plan: docs/plans/2026-12-12-mexican-cuckoo-village.md,
 "Implementation phases" (Phase 0 results). Axes are WF's: X right, Y away from the front camera, Z up. Metres.
 """
@@ -24,10 +24,10 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 PLAN = ROOT / 'docs/plans/2026-12-12-mexican-cuckoo-village'
 SRC = ROOT / 'wflevels/marigold_common/textures/src'
-sys.path[:0] = [str(PLAN), str(ROOT / 'docs/howto/cuckoo-clock-village/cloth'), str(ROOT / 'wflevels/monastery_village')]
+sys.path[:0] = [str(PLAN), str(ROOT / 'docs/howto/cuckoo-clock-village/cloth'), str(ROOT / 'wflevels/clock_common')]
 import layout_data as D            # noqa: E402  the plan's numbers (one source with the drawings and checks)
 import cloth_strings as CS         # noqa: E402  the HOWTO's string builder
-from texture_geometry import fragments   # noqa: E402  Gompa's repeat-boundary splitter (imported, not copied)
+from texture_geometry import fragments   # noqa: E402  the shared repeat-boundary splitter
 
 REPEAT = 2.0                       # one copy of a tiling map every 2 m (the plan's texel-density estimate)
 PLASTERS = ('plaster-terracotta', 'plaster-ochre', 'plaster-cobalt', 'plaster-rose', 'plaster-turquoise')

@@ -19,10 +19,12 @@ def test_the_director_matches_the_timeline_in_the_real_vm():
 
 
 @pytest.mark.parametrize('was, now', [('1.4 * 1.8 +', '1.5 * 1.8 +'), ('18 <', '19 <'), ('12 mc-mod dup 0 =', '12 mc-mod dup 1 ='),
-                                      ('sqrt', 'sqrt 1.01 *'), ('mc-solo2 else', 'mc-rest2 else'), ('800 54 8', '801 54 8')])
+                                      ('sqrt', 'sqrt 1.01 *'), ('mc-solo2 else', 'mc-rest2 else'), ('800 54 8', '801 54 8'),
+                                      ('1461 mc-mod', '1460 mc-mod'), ('property@ if else drop 18', 'property@ if else drop 17'), ('.999 <', '.9 <')])
 def test_a_wrong_director_fails(was, now):
     """The gate can fail: a late last call, a sun that stays out past 18:00, a wrong count, a wrong
-    pace round the loop, a trumpeter who never plays, a skeleton read one cell late."""
+    pace round the loop, a trumpeter who never plays, a skeleton read one cell late,
+    a wrong leap year, a wrong default number of houses, a night sky hidden too early."""
     def spoil(script):
         assert was in script, was
         return script.replace(was, now)
@@ -43,7 +45,7 @@ def test_sun_and_moon():
 def test_exactly_one_ring_shows():
     for hour in range(24):
         for numerals in (0, 1):
-            cells = tl.frame(hour, 0, 0, numerals=numerals)[1]
+            cells = tl.frame(hour, 0, 0, nu=numerals)[1]
             assert sum(cells[c] for ring in CK.RING_CELLS.values() for c in ring) == 1, (hour, numerals)
 
 
@@ -70,7 +72,7 @@ def test_no_two_faces_of_the_clock_share_a_plane():
         s = Scene()
         K.add_clock(s, L.D)
         pose, models = tl.frame(1, 0, second)[0], []
-        for name, (mesh, at, _) in s.models.items():
+        for name, (mesh, at, *_) in s.models.items():
             if name.startswith(('DialRoman', 'DialArabic', 'DialMoon')):
                 continue
             c = math.tau * pose.get((name, 'c'), 0.0)

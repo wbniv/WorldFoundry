@@ -101,6 +101,7 @@ int collisionTable[] =
         	0,	// MapleSettings
         	0,	// CondoSettings
         	0,	// CrabTanksSettings
+        	0,	// MexicanVillageSettings
 	
 };
 
