@@ -1352,6 +1352,9 @@ elseif(EMSCRIPTEN)
     foreach(_lvl ${WF_WEB_LEVELS})
         target_link_options(wf_game PRIVATE
             "SHELL:--preload-file ${CMAKE_SOURCE_DIR}/wflevels/${_lvl}.iff@/${_lvl}.iff")
+        # --preload-file is no dependency by itself: without this a changed level stays unpacked.
+        set_property(TARGET wf_game APPEND PROPERTY
+            LINK_DEPENDS "${CMAKE_SOURCE_DIR}/wflevels/${_lvl}.iff")
     endforeach()
     # The UI font: the web build loads -L levels and no cd.iff, so it preloads the bare atlas.
     # A level that shows no text can leave it out, 2.8 MB: -DWF_WEB_UI_FONT=OFF packs a marker
