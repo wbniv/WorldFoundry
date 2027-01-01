@@ -650,3 +650,4 @@ rows on commit.*
 | [`task blend`: a level's Blender file on demand](2027-01-01-blend-on-demand.md) | One command makes a level's Blender scene when needed and opens it; ordinary builds stop saving it. | — | Tooling |
 | [Keep the TV phone controller connected across Home](2027-01-01-phone-resume.md) | Preserve listener selection and test resumed connections and draft capture on both TVs. | 2027-01-01 | Fix |
 | [Play World Foundry levels from a separate gallery](2027-01-01-release-card-to-live-level.md) | Keep screenshots on the release page and open 74 scenes from 106 cards on the playable page. | [`172dfb2d`](https://github.com/wbniv/WorldFoundry/commit/172dfb2dbdb367c025b5d80c3e8757de3de9821e) | Feature |
+| [Crab Tanks · Match Blender floor lighting to the game](2027-01-02-crab-tanks-floor-lighting.md) | Match ambient light and eight pools against paired native captures and verify both cameras. | Initial plan | Tooling |
