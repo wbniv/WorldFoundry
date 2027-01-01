@@ -1,0 +1,34 @@
+{
+  "workflow": "check",
+  "app": "homeboard-tv",
+  "activity": "com.gathin.tvhome.MusicDecodeProbeActivity",
+  "duration": 142,
+  "foreground": "observe",
+  "panel": "require-hidden",
+  "input_script": [
+    {
+      "at": 5,
+      "capture": "decoder"
+    },
+    {
+      "at": 16,
+      "capture": "quiet"
+    },
+    {
+      "at": 30,
+      "capture": "music"
+    },
+    {
+      "at": 45,
+      "capture": "pulse"
+    },
+    {
+      "at": 73,
+      "capture": "mp3"
+    },
+    {
+      "at": 137,
+      "capture": "return"
+    }
+  ]
+}

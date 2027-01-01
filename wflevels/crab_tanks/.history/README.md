@@ -1,10 +1,15 @@
 | Date | Change |
 |------|--------|
+| [2027-01-01](https://github.com/wbniv/WorldFoundry/commit/05d4fc6c5) | Document Lenovo Crab Tanks performance and replay settings |
 | [2027-01-01](https://github.com/wbniv/WorldFoundry/commit/d19ea65d8) | Halve Crab Tanks geometry at TV distance and verify frame pacing on both Chromecasts |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/6a960cec8) | Record Crab Tanks installation receipts, TV captures and Cast1 presentation times |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/a2d0e4bcf) | Float the eight Crab Choir rigs on independent sound meters with illuminated bases |
 
 <!--history-meta v1
+05d4fc6c5	author	Will Norris
+05d4fc6c5	added	5
+05d4fc6c5	deleted	1
+05d4fc6c5	files	1
 d19ea65d8	author	Will Norris
 d19ea65d8	added	9
 d19ea65d8	deleted	3

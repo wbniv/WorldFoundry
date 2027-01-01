@@ -32,6 +32,8 @@ The [Lenovo Tab P11 Pro](../../docs/diagnostics/2027-01-01-crab-tanks/tablet/REA
 
 [See the Android screenshots, install receipts and Cast1 FPS over time](../../docs/diagnostics/2026-12-31-crab-tanks/README.md).
 
+The [Pixel 8 Pro](../../docs/diagnostics/2027-01-01-crab-tanks/pixel/README.md) averaged 119.95 rendered FPS in the replay. In a separate [live Homeboard test on the Lenovo](../../docs/diagnostics/2027-01-01-crab-tanks/tablet/live/README.md), the scene rendered at 60.75 FPS during MP3 decoding and 60.83 FPS at rest.
+
 ## Reproduce the checks
 
 Build the level tools first. The builder imports the Crabs mesh factory, Crab Choir’s cast, eye treatment and bone poses, the Blender exporter and the live property catalog. It always regenerates the standalone and Android bundle together. The Android app uses the shared Choir receiver with a separate package and Dream.

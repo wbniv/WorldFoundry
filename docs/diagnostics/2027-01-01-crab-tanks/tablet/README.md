@@ -2,6 +2,8 @@
 
 **60.79 FPS over 535 seconds**, with 32,538 presentations and no sampling holes. Both meshes sustained about 61 FPS during the busiest part of the replay. There was no repeatable FPS benefit from simplifying the crabs on this tablet.
 
+The separate [live Homeboard test](live/README.md) measured 60.75 rendered FPS during MP3 decoding and 60.83 FPS at rest.
+
 ## FPS over time
 
 Moving camera, mean of two passes per setting. Each column covers five seconds. The replay swept individual bands from 10 to 26 seconds and alternated all eight from 26 to 50 seconds.

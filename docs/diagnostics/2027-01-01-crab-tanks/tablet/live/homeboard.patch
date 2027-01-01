@@ -1,0 +1,44 @@
+--- a/launcher/app/src/debug/java/com/gathin/tvhome/MusicDecodeProbeActivity.java
++++ b/launcher/app/src/debug/java/com/gathin/tvhome/MusicDecodeProbeActivity.java
+@@ -112,3 +112,7 @@
+     private void next() {
+-        if (index == 2) return;
++        if (index == 2) {
++            report.append("Starting tablet benchmark");
++            handler.postDelayed(() -> startTanks(), 5000);
++            return;
++        }
+         sampled = ready = false;
+@@ -142,2 +146,9 @@
+         boolean tanks=key==android.view.KeyEvent.KEYCODE_DPAD_LEFT;
++        if (tanks) return startTanks();
++        return handleKey(key,event,false);
++    }
++    private boolean startTanks() {
++        return handleKey(android.view.KeyEvent.KEYCODE_DPAD_LEFT,null,true);
++    }
++    private boolean handleKey(int key, android.view.KeyEvent event, boolean tanks) {
+         if ((tanks || key==android.view.KeyEvent.KEYCODE_DPAD_RIGHT) && index==2 && player!=null) {
+@@ -173,2 +184,12 @@
+
++    private void sampleTanks() {
++        if (closed || companion==null) return;
++        long now=System.nanoTime();
++        boolean live=hub.read(frame,100,now) && frame.live;
++        android.util.Log.i("TanksBench","ns="+now+" item="+player.getCurrentMediaItemIndex()
++            +" pos="+player.getCurrentPosition()+" playing="+player.isPlaying()+" live="+live
++            +" rate="+frame.rate+" stalls="+stalls+" underruns="+underruns);
++        handler.postDelayed(this::sampleTanks,1000);
++    }
++
+     private void openCompanion(java.io.File file, boolean tanks) {
+@@ -187,2 +208,9 @@
+                     player.setMediaItem(MediaItem.fromUri(android.net.Uri.fromFile(file)));
++                    if (tanks) {
++                        transitions = stalls = underruns = 0;
++                        ready = false;
++                        for (int i=0;i<100;i++) player.addMediaItem(tones[0]);
++                        handler.postDelayed(this::sampleTanks,1000);
++                        handler.postDelayed(() -> finishActivity(72),120000);
++                    }
+                     player.prepare();
