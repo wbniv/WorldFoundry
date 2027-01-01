@@ -42,7 +42,7 @@ scripts/in-linux-container.sh xvfb-run -a -s '-screen 0 1600x900x24' python3 wfl
 
 The local alternative is `WF_LEVEL_BUILD_HOST=1 bash wflevels/japanese_maple/build.sh` with Blender, Pillow, the Rust tools and the matching Blender extension installed. Run the generated `wflevels/japanese_maple-standalone.iff` with the engine’s `-L` option. The desktop test writes to `build-docker/maple-evidence/`. It exercises live settings through the existing property setter and debug bridge, plus native player input. It does not navigate the on-screen form.
 
-The generator appends selected actors from Baseline, then writes an editable `japanese_maple.blend` and exports it. Scrub frames 1–3601 at 30 fps. The Blender Review camera samples the [growth tour](tour.py) every half second and previews the autumn tint for seed 42. The director uses piecewise linear weights, live tints and an additive wind pose. Blender interpolates between samples and approximates the tint of the textured sprays. The wind pose is available as a shape key. The source generator owns the scene and replaces the generated file on rebuild.
+The generator appends selected actors from Baseline, then exports the scene. `task blend -- japanese_maple` opens it in Blender. Scrub frames 1–3601 at 30 fps. The Blender Review camera samples the [growth tour](tour.py) every half second and previews the autumn tint for seed 42. The director uses piecewise linear weights, live tints and an additive wind pose. Blender interpolates between samples and approximates the tint of the textured sprays. The wind pose is available as a shape key. The source generator owns the scene. `task blend` keeps a copy of a scene you edited when it makes a new one.
 
 ## Cast1 build
 

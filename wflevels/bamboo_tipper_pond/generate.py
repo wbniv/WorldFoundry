@@ -15,6 +15,7 @@ sys.path[:0] = [str(ROOT/'wftools'), str(ROOT/'wflevels/clock_common'), str(HERE
 import wf_blender
 import wf_core
 from wf_blender.export_level import _seed_defaults
+from wf_blender.scene_file import save_if_asked
 from clock_mesh import Mesh
 import model
 import time_of_day as tod
@@ -425,7 +426,7 @@ bulb = bpy.data.objects.new(preview.name, preview)
 scene.collection.objects.link(bulb)
 bulb.parent = float_obj
 bulb.location = (0,0,LAMP_Z)
-bpy.ops.wm.save_as_mainfile(filepath=str(HERE/'bamboo_tipper_pond.blend'))
+save_if_asked()   # task blend: the scene as a person should see it, before the export's changes
 # Hidden preview objects need an evaluated world matrix before export.
 for obj in objects:
     obj.hide_viewport = False

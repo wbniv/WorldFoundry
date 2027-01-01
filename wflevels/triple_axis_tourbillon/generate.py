@@ -419,6 +419,5 @@ for i in range(6):
 lines += [' then',' tb-visual-lights',' sk-tick',';','tb-tick']
 director['wf_Script']='\n'.join(lines)
 (HERE/'actor-map.json').write_text(json.dumps({'indices':idx},indent=2)+'\n')
-bpy.ops.wm.save_as_mainfile(filepath=str(HERE/'triple_axis_tourbillon.blend'))
 bpy.ops.wf.export_level(filepath=str(HERE/'triple_axis_tourbillon.lev'))
 

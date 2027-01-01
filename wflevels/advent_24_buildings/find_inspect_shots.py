@@ -3,8 +3,9 @@
 Reads the built scene, casts rays from each candidate eye to points on the part of the house that the view is about, and keeps
 the place that sees the most of it. Writes inspect_shots.py, which layout.py reads. Run it after a house changes shape:
 
+    task blend -- advent_24_buildings --no-open
     WF_CONTAINER_IMAGE=blender scripts/in-linux-container.sh bash -c 'cd /src && blender --background \\
-        wflevels/advent_24_buildings/advent_24_buildings.blend --python-exit-code 1 --python wflevels/advent_24_buildings/find_inspect_shots.py'
+        build-docker/blend/advent_24_buildings.blend --python-exit-code 1 --python wflevels/advent_24_buildings/find_inspect_shots.py'
 """
 import math
 import random

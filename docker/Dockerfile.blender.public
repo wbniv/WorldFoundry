@@ -105,3 +105,10 @@ RUN apt-get update --snapshot "${UBUNTU_SNAPSHOT}" \
 RUN apt-get update --snapshot "${UBUNTU_SNAPSHOT}" \
  && apt-get install -y --no-install-recommends --snapshot "${UBUNTU_SNAPSHOT}" libsm6 libice6 libgl1 \
  && rm -rf /var/lib/apt/lists/*
+
+# The condo level's script merges the two units' floor outlines with Shapely 2.1 (constrained
+# triangulation). Same version as the host's package, from the same snapshot.
+ARG SHAPELY_DEB=2.1.2-1ubuntu2
+RUN apt-get update --snapshot "${UBUNTU_SNAPSHOT}" \
+ && apt-get install -y --no-install-recommends --snapshot "${UBUNTU_SNAPSHOT}" "python3-shapely=${SHAPELY_DEB}" \
+ && rm -rf /var/lib/apt/lists/*

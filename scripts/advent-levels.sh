@@ -10,7 +10,7 @@
 #            command, environment and outputs are unchanged is skipped (scripts/build_node.py).
 #   pack-release  update all asset bundles without rebuilding levels
 #
-# There is no `check` mode: Advent commits its generator outputs (.lev, .blend, actor-map.json) but not
+# There is no `check` mode: Advent commits its generator outputs (.lev, actor-map.json) but not
 # its engine files, so there is no committed bundle to compare. The FPS review and probe builds
 # (fps_build.sh, fps_app_build.sh, probe_build.sh, atlas_probe_build.sh, texture_probe_build.sh) are
 # separate and unchanged; they set ADVENT_* knobs, which this script refuses (see below).

@@ -169,7 +169,7 @@ def outputs(mode: str, root: Path = ROOT) -> list[Path]:
     name = LEVELS[mode]
     directory = root / "wflevels" / name
     return [root / "wflevels" / f"{name}.iff", root / "wflevels" / f"{name}-standalone.iff",
-            directory / f"{name}.lev", directory / f"{name}.blend", directory / "actor-map.json"]
+            directory / f"{name}.lev", directory / "actor-map.json"]
 
 
 def main(argv: list[str]) -> int:

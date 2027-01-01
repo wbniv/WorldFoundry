@@ -136,7 +136,7 @@ dependency fails the build instead of going unnoticed; add a Blender or
 container module to `EXTERNAL` in that script when it is deliberate. The
 `ADVENT_*` knobs (FPS counter, texture and atlas probes) build separately named
 review levels through `fps_build.sh`, `fps_app_build.sh` and the probe scripts;
-`task advent-update` stops while one is set. Advent commits its `.lev`, `.blend`
+`task advent-update` stops while one is set. Advent commits its `.lev`
 and `actor-map.json` but not its engine files, so it has no `check` task.
 
 `task clocks-regenerate` and `task aquarium-regenerate` explicitly rebuild the

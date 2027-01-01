@@ -1872,6 +1872,12 @@ tasks:
     cmds:
       - python3 scripts/level-census.py {{.CLI_ARGS}}
 
+  blend:
+    desc: "Open a level's Blender scene, making it first if it is missing or out of date: task blend -- hour_tree (part of a name is enough; no name lists them; --no-open, --fresh, --all). Scenes are kept in build-docker/blend/; plan docs/plans/2027-01-01-blend-on-demand.md"
+    cmds:
+      - python3 scripts/blend.py {{.CLI_ARGS}}
+    silent: true
+
   levels-build:
     desc: "Build every level that can be rebuilt into this tree, in the Blender image, from the census's producer map (scripts/level_producers.py); skips a level whose inputs are unchanged (build nodes in build-docker/build-nodes/), always rebuilds a missing one, and names each level it does not build (wflevels/tracked-levels.txt, D2). task levels-build [-- --only NAME,... --list]; plan docs/plans/2026-12-18-stop-tracking-built-levels.md, Phase 2"
     cmds:
@@ -2166,9 +2172,10 @@ tasks:
         sh: "grep -q '^Poster visual review: approved' docs/reference/lava-lamp-research.md && echo yes || true"
 
   poster-lava-lamp-hero:
-    desc: "Re-render the lava lamp poster's hero image (CPU Cycles in the Blender container) from wflevels/lava_lamp/lava_lamp.blend"
+    desc: "Re-render the lava lamp poster's hero image (CPU Cycles in the Blender container) from build-docker/blend/lava_lamp.blend"
     cmds:
-      - WF_CONTAINER_IMAGE=blender WF_CONTAINER_MEMORY=6g scripts/in-linux-container.sh blender --background wflevels/lava_lamp/lava_lamp.blend --python-exit-code 1 --python docs/reference/lava-lamp-poster/render_hero.py
+      - python3 scripts/blend.py lava_lamp --no-open
+      - WF_CONTAINER_IMAGE=blender WF_CONTAINER_MEMORY=6g scripts/in-linux-container.sh blender --background build-docker/blend/lava_lamp.blend --python-exit-code 1 --python docs/reference/lava-lamp-poster/render_hero.py
 
   test-poster-lava-lamp:
     desc: "Regression guard for the lava lamp poster: claims traceable to the research file, the review gate, committed HTML reproduces, the model's numbers and the shipped Forth, type >= 8 pt, one A3 page"

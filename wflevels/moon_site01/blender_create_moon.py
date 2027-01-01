@@ -1316,6 +1316,10 @@ if levelobj:
     # updates (jolt_backend.cc:744-745), so the backend default doesn't
     # leak through. No engine change needed for Tier 2.
 
+# task blend: save the scene here, before the preview render, which needs libEGL.
+from wf_blender.scene_file import save_if_asked
+save_if_asked()
+
 # ── 9. Render preview (Phase 6 verification) ─────────────────────────────────
 # Render a still from the camshot POV so we can eyeball what the engine should
 # display — Blender's Eevee approximates the WF GL renderer closely enough for

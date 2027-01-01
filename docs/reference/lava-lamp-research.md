@@ -83,7 +83,7 @@ All **verified**, from the page named in each line.
 
 ## The hero image
 
-**Ours.** `lava-lamp-poster/render_hero.py` renders the shipped scene, `wflevels/lava_lamp/lava_lamp.blend`, in CPU Cycles in the Blender container: each prelit surface becomes an emission of its baked shade times the tint the director writes, the wax is posed as on the engine's first frame (`model.warmed()` through `model.pose()`), Orange lava in Violet water, 16:40 in the base (Will, 2026‑11‑27), the level's own camera and 60° view.
+**Ours.** `lava-lamp-poster/render_hero.py` renders the shipped scene, `build-docker/blend/lava_lamp.blend`, in CPU Cycles in the Blender container: each prelit surface becomes an emission of its baked shade times the tint the director writes, the wax is posed as on the engine's first frame (`model.warmed()` through `model.pose()`), Orange lava in Violet water, 16:40 in the base (Will, 2026‑11‑27), the level's own camera and 60° view.
 
 ## What was not found, or was corrected
 

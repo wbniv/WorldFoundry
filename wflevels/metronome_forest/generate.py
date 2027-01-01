@@ -186,5 +186,4 @@ for j in range(6):
 lines+=[' then',';','mf-tick']
 director['wf_Script']='\n'.join(lines)
 (HERE/'actor-map.json').write_text(json.dumps({'indices':idx},indent=2)+'\n')
-bpy.ops.wm.save_as_mainfile(filepath=str(HERE/'metronome_forest.blend'))
 bpy.ops.wf.export_level(filepath=str(HERE/'metronome_forest.lev'))

@@ -264,7 +264,6 @@ def build(out):
     director["wf_Script"]=script
     bpy.context.view_layer.update()
     (out/"director.fth").write_text(script)
-    bpy.ops.wm.save_as_mainfile(filepath=str(out/"signal_cathedral.blend"))
     ok,msg=export_scene_to_lev(bpy.context,str(out/"signal_cathedral.lev"))
     if not ok:
         raise RuntimeError(msg)

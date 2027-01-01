@@ -1,10 +1,16 @@
 | Date | Change |
 |------|--------|
+| [2026-11-27](https://github.com/wbniv/WorldFoundry/commit/19349bfb6) | Lava lamp poster approved (Will, 2026-11-27: "poster ok"): the final A3 PDF |
 | [2026-11-27](https://github.com/wbniv/WorldFoundry/commit/680bd2ea4) | Lava lamp poster: mailbox names in the Forth, 16:40 in the base, footer note gone |
 | [2026-11-27](https://github.com/wbniv/WorldFoundry/commit/fe58bb056) | Lava lamp poster, second layout after Will's review: no tags, Forth column |
 | [2026-11-27](https://github.com/wbniv/WorldFoundry/commit/f787848b6) | Lava lamp A3 poster (Phase P): research first, a review draft for Will |
 
 <!--history-meta v1
+19349bfb6	author	Will Norris
+19349bfb6	added	1
+19349bfb6	deleted	1
+19349bfb6	files	1
+19349bfb6	body	The research records the approval; make_poster.py builds without --draft and\nexport_poster.py writes lava-lamp-a3.pdf (one A3 page). Verification 10 PASS.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPBXQwjNMi8EXwe2or
 680bd2ea4	author	Will Norris
 680bd2ea4	added	3
 680bd2ea4	deleted	3

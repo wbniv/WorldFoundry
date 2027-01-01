@@ -279,5 +279,4 @@ for axis,expr in zip('XYZ',('sin-rev 4 *','0.25 + sin-rev 2 * -13 +','0.25 + sin
 lines += [';', 'wo-tick']
 director['wf_Script'] = '\n'.join(lines)
 (HERE/'actor-map.json').write_text(json.dumps({'indices':idx},indent=2)+'\n')
-bpy.ops.wm.save_as_mainfile(filepath=str(HERE/'wind_orchard.blend'))
 assert 'FINISHED' in bpy.ops.wf.export_level(filepath=str(HERE/'wind_orchard.lev'))

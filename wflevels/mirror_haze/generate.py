@@ -144,5 +144,4 @@ lines += [f' {idx["MirrorHazeSettings"]} {drift} property@ if 0 <> else drop 0 t
           ';','mh-tick']
 director['wf_Script']='\n'.join(lines)
 (HERE/'actor-map.json').write_text(json.dumps({'indices':idx},indent=2)+'\n')
-bpy.ops.wm.save_as_mainfile(filepath=str(HERE/'mirror_haze.blend'))
 bpy.ops.wf.export_level(filepath=str(HERE/'mirror_haze.lev'))

@@ -393,5 +393,4 @@ for obj in objects:
         obj['wf_Hither'] = 2.
         obj['wf_Yon'] = 400.
 (HERE/'actor-map.json').write_text(json.dumps({'indices':idx},indent=2)+'\n')
-bpy.ops.wm.save_as_mainfile(filepath=str(HERE/'lighthouse.blend'))
 bpy.ops.wf.export_level(filepath=str(HERE/'lighthouse.lev'))

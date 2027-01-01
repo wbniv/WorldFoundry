@@ -527,5 +527,4 @@ for o in objects:
         o['wf_had_authored_bbox'] = True
 
 (HERE / 'actor-map.json').write_text(json.dumps({'indices': idx, 'fields': fields}, indent=2) + '\n')
-bpy.ops.wm.save_as_mainfile(filepath=str(HERE / 'lava_lamp.blend'))
 bpy.ops.wf.export_level(filepath=str(HERE / 'lava_lamp.lev'))

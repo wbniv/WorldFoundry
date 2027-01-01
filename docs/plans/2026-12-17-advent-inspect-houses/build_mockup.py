@@ -1,7 +1,8 @@
 """Build inspect-houses.html: the planned camera and keys on the level's own models. Runs in the Blender container:
 
+    task blend -- advent_24_buildings --no-open
     WF_CONTAINER_IMAGE=blender scripts/in-linux-container.sh bash -c 'cd /src && blender --background \\
-        wflevels/advent_24_buildings/advent_24_buildings.blend --python docs/plans/2026-12-17-advent-inspect-houses/build_mockup.py'
+        build-docker/blend/advent_24_buildings.blend --python docs/plans/2026-12-17-advent-inspect-houses/build_mockup.py'
 """
 import base64
 import gzip

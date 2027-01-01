@@ -318,5 +318,4 @@ for j in range(15):
 lines += [';','ht-tick']
 director['wf_Script']='\n'.join(lines)
 (HERE/'actor-map.json').write_text(json.dumps({'indices':idx},indent=2)+'\n')
-bpy.ops.wm.save_as_mainfile(filepath=str(HERE/'hour_tree.blend'))
 bpy.ops.wf.export_level(filepath=str(HERE/'hour_tree.lev'))

@@ -200,5 +200,4 @@ lines += [f' {idx["MoonLanternSettings"]} {drift} property@ if 0 <> else drop 0 
           ';','ml-tick']
 director['wf_Script']='\n'.join(lines)
 (HERE/'actor-map.json').write_text(json.dumps({'indices':idx},indent=2)+'\n')
-bpy.ops.wm.save_as_mainfile(filepath=str(HERE/'moon_lantern.blend'))
 bpy.ops.wf.export_level(filepath=str(HERE/'moon_lantern.lev'))

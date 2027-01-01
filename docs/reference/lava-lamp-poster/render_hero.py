@@ -1,8 +1,9 @@
-"""Render the lava lamp poster's hero image: the shipped scene (wflevels/lava_lamp/lava_lamp.blend) in CPU Cycles.
+"""Render the lava lamp poster's hero image: the shipped scene (build-docker/blend/lava_lamp.blend) in CPU Cycles.
 
+    task blend -- lava_lamp --no-open
     df -h /                                   # stop below 5 GB free
     WF_CONTAINER_IMAGE=blender scripts/in-linux-container.sh \
-        blender --background wflevels/lava_lamp/lava_lamp.blend --python docs/reference/lava-lamp-poster/render_hero.py
+        blender --background build-docker/blend/lava_lamp.blend --python docs/reference/lava-lamp-poster/render_hero.py
 
 Writes docs/reference/lava-lamp-poster/hero-cycles.png (portrait, 720 x 1080). Plan: docs/plans/2026-11-26-lava-lamp.md
 (Phase P, "the hero image is a Cycles render of the shipped scene").

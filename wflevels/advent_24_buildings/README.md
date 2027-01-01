@@ -11,7 +11,7 @@ There are two levels, both made by one generator: `advent_24_buildings` is the a
 | `layout.py` | The set's numbers: terraces, footprints, plaque hinges, the camera rig, timings and mailbox cells |
 | `timeline.py` | The reference model: civil date from `WALL_DAY`, the December gate, the Dream cycle as a pure function of the clock, the app state machine, and the framing check. `--selftest` |
 | `forth.py` | Generates the zForth director (`--mode` app or dream) that mirrors `timeline.py` |
-| `blender_create_advent_24_buildings.py` | Blender, run in the container: the grey-box scene with shading baked into vertex colours. Writes the `.lev`, the `.blend` and `actor-map.json` |
+| `blender_create_advent_24_buildings.py` | Blender, run in the container: the grey-box scene with shading baked into vertex colours. Writes the `.lev` and `actor-map.json`; `task blend -- advent_24_buildings` opens the scene in Blender |
 | `find_inspect_shots.py`, `inspect_shots.py` | Inspect houses: the search for a clear camera place for every view of every house, and its result. **Run it again when a house changes shape** (the command is at its top) |
 | `night_sky.py` | The places and shapes of the stars, the moon and its halo, without Blender, so the tests can check them against the camera |
 | `copper.py` | Day 17’s roof: the seams and weathering of its copper, painted into one texture |

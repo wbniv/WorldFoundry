@@ -1159,6 +1159,5 @@ print(f'{TAG} {len(objects)} actors, {meshes} meshes, {tris} triangles')
 # The cap keeps 3 200 triangles of margin below the largest level that ran.
 assert TRI_PROBE or tris <= 38000, f'triangle budget: {tris} > 38000'
 (OUT / 'actor-map.json').write_text(json.dumps({'indices': idx, 'mode': MODE, 'triangles': tris, 'meshes': meshes}, indent=1) + '\n')
-bpy.ops.wm.save_as_mainfile(filepath=str(OUT / f'{NAME}.blend'))
 bpy.ops.wf.export_level(filepath=str(OUT / f'{NAME}.lev'))
 print(f'{TAG} done')

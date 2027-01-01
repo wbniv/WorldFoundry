@@ -43,6 +43,12 @@ from bpy_extras.io_utils import ExportHelper, ImportHelper
 
 import wf_core
 
+if os.environ.get("WF_SCENE_FILE"):
+    try:
+        from . import scene_file  # noqa: F401  (notes the files a level script reads)
+    except ImportError:
+        pass
+
 # ── helpers shared with operators.py ─────────────────────────────────────────
 
 SCHEMA_PATH_KEY = "wf_schema_path"
@@ -509,6 +515,14 @@ def _actor_refs_module():
     except ImportError:          # loaded outside the add-on package (tests, scripts)
         import actor_refs
     return actor_refs
+
+
+def _scene_file_module():
+    try:
+        from . import scene_file
+    except ImportError:          # loaded outside the add-on package
+        import scene_file
+    return scene_file
 
 
 def _shader_module():
@@ -1629,6 +1643,8 @@ def export_scene_to_lev(context, filepath: str, mesh_dir: str = "") -> tuple[boo
     Blank Mesh Name selects automatic naming and byte-exact reuse. Explicit
     filenames are reserved before automatic names, independent of scene order.
     """
+    if os.environ.get("WF_SCENE_FILE"):      # task blend: save the scene instead, and end Blender
+        _scene_file_module().save_if_asked(context, style_level_volumes)
     objects = [o for o in context.scene.objects if o.get(SCHEMA_PATH_KEY)]
     if not objects:
         return False, "No WF objects in scene (attach schemas first)"

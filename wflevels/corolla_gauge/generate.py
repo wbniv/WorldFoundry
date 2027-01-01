@@ -268,5 +268,4 @@ lines += [f' {idx["CorollaGaugeSettings"]} {drift} property@ if 0 <> else drop 0
           ';','cg-tick']
 director['wf_Script']='\n'.join(lines)
 (HERE/'actor-map.json').write_text(json.dumps({'indices':idx},indent=2)+'\n')
-bpy.ops.wm.save_as_mainfile(filepath=str(HERE/'corolla_gauge.blend'))
 bpy.ops.wf.export_level(filepath=str(HERE/'corolla_gauge.lev'))

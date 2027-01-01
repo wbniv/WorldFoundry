@@ -14,6 +14,7 @@ ROOT = HERE.parents[1]
 OAS = ROOT/'wfsource/source/oas'
 sys.path[:0] = [str(HERE), str(HERE.parent)]
 from baseline import generate as base
+from wf_blender.scene_file import save_if_asked
 import maple_mesh
 import director
 import tour
@@ -96,7 +97,7 @@ catalog = json.loads(subprocess.check_output([ROOT/'wftools/wf_attr_edit/target/
 fields = {f['key']:f['index'] for f in catalog['fields']}
 by_name['Director']['wf_Script'] = director.script(ids,fields,layers,spawn)
 (HERE/'actor-map.json').write_text(json.dumps({'indices':ids},indent=2)+'\n')
-bpy.ops.wm.save_as_mainfile(filepath=str(HERE/'japanese_maple.blend'))
+save_if_asked()   # task blend: the scene as a person should see it, before the export's changes
 maple_mesh.prepare_export()
 ok,message = base.export_scene_to_lev(bpy.context,str(HERE/'japanese_maple.lev'))
 if not ok:

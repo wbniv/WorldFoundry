@@ -365,6 +365,24 @@ runs the old host route. `task level-build-compare` builds each tank both ways a
 every output by sha256. See [the plan](plans/2026-10-16-blender-in-container.md). New level
 build scripts should use the same two-line preamble.
 
+### Opening a level's scene in Blender
+
+`task blend -- hour_tree` makes the level's Blender scene if it is missing or out of date, then opens it.
+Part of a name is enough, and `task blend` alone lists every level. `--no-open` only makes it, `--fresh`
+makes it again, and `--all` makes every one. Scenes are kept in `build-docker/blend/`.
+
+- Level scripts do not save a `.blend`. Every script ends in `export_scene_to_lev`; for `task blend` that
+  function saves the scene and stops ([`scene_file.py`](../wftools/wf_blender/scene_file.py)). A new level
+  needs no code for it.
+- A script that changes its scene for the export, such as removing a preview tint, calls
+  `save_if_asked()` from that module just before the change. It does nothing in an ordinary build.
+- The saved scene has its pictures packed and opens in colour from the level's own camera. It finds its field
+  definitions relative to `build-docker/blend/`, so keep it there.
+- Editing the scene does not change the level: the script is its source. A scene you saved over is kept under
+  a dated name when a new one is made.
+
+[Plan and checks](plans/2027-01-01-blend-on-demand.md).
+
 ### Rotation in WF Clocks builds
 
 For a new clock in `wflevels/clocks-menu.manifest`, make the direct build include
@@ -1026,7 +1044,7 @@ display settings leave runtime visibility, activation bounds and mailboxes uncha
 
 **The `room` bbox mesh is hidden by default.** It is a bounding-box visualisation the
 size of the whole level, so even as a wireframe it clutters every view and, in solid
-display, occludes everything. Authoring scripts hide it in the saved `.blend`
+display, occludes everything. `task blend` hides it in the scene it saves, and authoring scripts can too
 (`room.display_type = 'WIRE'; room.hide_render = True; room.hide_set(True)`); the
 exporter walks `scene.objects` regardless of visibility, so the hidden room still
 exports. Un-hide it in the outliner (eye icon) only when you need to see or resize the
@@ -1057,7 +1075,7 @@ colour clears the frame whatever its Model Type is. Only a Mesh or Image matte, 
 draws something itself, takes `'Matte'`.
 
 Authoring scripts (`blender_create_*.py`) should apply the snippet above as a
-last step before saving the .blend, so the `wf_Model Type` settings stay in
+last step before the export, so the `wf_Model Type` settings stay in
 sync with viewport display.
 
 ### Keep every actor inside its room, even when hidden

@@ -58,7 +58,6 @@ def test_outputs_cover_engine_files_and_committed_generator_outputs():
         "wflevels/advent_24_buildings_screensaver.iff",
         "wflevels/advent_24_buildings_screensaver-standalone.iff",
         "wflevels/advent_24_buildings_screensaver/advent_24_buildings_screensaver.lev",
-        "wflevels/advent_24_buildings_screensaver/advent_24_buildings_screensaver.blend",
         "wflevels/advent_24_buildings_screensaver/actor-map.json",
     ]
 
