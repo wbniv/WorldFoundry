@@ -41,4 +41,15 @@ The host fixture now loads the font before reporting readiness. The native contr
 
 The coordinator's `operation.check` validator now captures the draft picture before Apply, leaves heavy transfers until disconnect, and obtains a fresh listener from the same process after Home. It reports changed ports even when reconnect succeeds. All 131 selected container tests passed. Offline replay of the new listener check on both final process logs found the correct ports. No catalogue outcome was added or closed.
 
-**Pending installed verification.** The coordinator source is merged into its local main branch. The shared service still needs a reviewed release containing that change. After installation, repeat the command above and inspect `phone_transport`, the draft screenshot, and cleanup. An uninterrupted pass alone cannot prove what caused the original broken pipes.
+## Installed verification · 1 January
+
+Coordinator 0.1.491 (`f8dcdd21`) passed the reviewed in-place upgrade. The queue resumed with reservations and recovery state preserved. The pinned runtime build and 80 release and validator tests passed. The same frozen Baseline APK ran again with the installed validator.
+
+| TV | Checks | Port before and after Home | Longest recorded heartbeat gap |
+|---|---|---|---|
+| cast1 J‑d8d052b058e4 | 22 of 22 | 8765 → 8765 | 311 ms |
+| cast2 J‑c448e971316f | 22 of 22 | 8765 → 8765 | 302 ms |
+
+Both draft screenshots show the connected phone. Only the screenshot was collected before Apply. The full logs were present after disconnect. Both validators observed pause, resume and a ready listener in the original process. Both devices returned to ready after cleanup. The original broken pipes remain unexplained.
+
+The separate two-shard candidate suite started as coordinator run `20270101-122121-2907676`. These hardware results cover the Baseline validator only.

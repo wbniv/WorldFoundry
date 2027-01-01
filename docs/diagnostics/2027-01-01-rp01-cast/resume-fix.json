@@ -70,5 +70,88 @@
         "reset_chord_keeps_gameplay": true
       }
     }
+  },
+  "installed_coordinator": {
+    "version": "0.1.491",
+    "revision": "f8dcdd21ad6e51b13425e8e62662d2bf3fb65231",
+    "batch": "B-e90154a59849",
+    "runs": {
+      "cast1": {
+        "job": "J-d8d052b058e4",
+        "device": "chromecast-test-01",
+        "status": "succeeded",
+        "health": "ready",
+        "same_assertions_passed": 22,
+        "draft_screenshot_only": true,
+        "phone_transport": {
+          "sessions": [
+            {
+              "port": 8765,
+              "beats": 18,
+              "max_gap_ms": 311,
+              "since_last_beat_ms": 126
+            },
+            {
+              "port": 8765,
+              "beats": 2,
+              "max_gap_ms": 269,
+              "since_last_beat_ms": 227
+            },
+            {
+              "port": 8765,
+              "beats": 7,
+              "max_gap_ms": 278,
+              "since_last_beat_ms": 39
+            }
+          ],
+          "resume": {
+            "previous_port": 8765,
+            "listener_ready": true,
+            "pause_seen": true,
+            "resume_seen": true,
+            "resumed_port": 8765,
+            "port_changed": false
+          }
+        }
+      },
+      "cast2": {
+        "job": "J-c448e971316f",
+        "device": "chromecast-test-02",
+        "status": "succeeded",
+        "health": "ready",
+        "same_assertions_passed": 22,
+        "draft_screenshot_only": true,
+        "phone_transport": {
+          "sessions": [
+            {
+              "port": 8765,
+              "beats": 15,
+              "max_gap_ms": 302,
+              "since_last_beat_ms": 70
+            },
+            {
+              "port": 8765,
+              "beats": 2,
+              "max_gap_ms": 291,
+              "since_last_beat_ms": 234
+            },
+            {
+              "port": 8765,
+              "beats": 6,
+              "max_gap_ms": 293,
+              "since_last_beat_ms": 14
+            }
+          ],
+          "resume": {
+            "previous_port": 8765,
+            "listener_ready": true,
+            "pause_seen": true,
+            "resume_seen": true,
+            "resumed_port": 8765,
+            "port_changed": false
+          }
+        }
+      }
+    }
   }
 }
