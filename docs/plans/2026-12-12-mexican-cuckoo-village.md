@@ -1,6 +1,6 @@
 # Marigold Plaza: a Mexican cuckoo clock village
 
-**Status (2027‑01‑02):** Phases 0, 1, S and 2 done for version A: the clock runs, with its pictures in [Phase 2 results](#phase-2-results-2027-01-02), ready for the first cultural review. Next: that review, then Phase 3, the troupe ([Next step](#next-step)). Phase 1 built 2026‑12‑12: the grey-box level in `wflevels/mexican_cuckoo_village/` (`6c3c31df1`, gates in [Phase 1 results](#phase-1-results-2026-12-12)); not in the WF Clocks pack. Phase 0 (every open question decided, desktop risk spikes, cast1 runs) is in [Phase 0 results](#phase-0-results-2026-12-12) · **Proposed level id:** `mexican_cuckoo_village` (a proposal: ids are permanent, so Will decides) · **Display name:** Marigold Plaza · **Two versions** (Will, 2026‑12‑13): A, this shore plaza with an island landmark in its lake, and B, the whole village on an island (proposed `mexican_island_cuckoo_village`, Marigold Island), one kit for both, B awaiting Will's answers to questions 19 to 28 ([Two versions, one kit](#two-versions-one-kit)) · **Concept art:** [concept page](2026-12-12-mexican-cuckoo-village/concept.html)
+**Status (2027‑01‑02):** Phases 0, 1, S and 2 done for version A, and Phase 3's cast is modelled, rigged and standing in the level ([pictures](#phase-3-part-1-the-cast-modelled-and-rigged-2027-01-02)). Next: cultural review 1, then their movement ([Next step](#next-step)). The clock is in [Phase 2 results](#phase-2-results-2027-01-02). Phase 1 built 2026‑12‑12: the grey-box level in `wflevels/mexican_cuckoo_village/` (`6c3c31df1`, gates in [Phase 1 results](#phase-1-results-2026-12-12)); not in the WF Clocks pack. Phase 0 (every open question decided, desktop risk spikes, cast1 runs) is in [Phase 0 results](#phase-0-results-2026-12-12) · **Proposed level id:** `mexican_cuckoo_village` (a proposal: ids are permanent, so Will decides) · **Display name:** Marigold Plaza · **Two versions** (Will, 2026‑12‑13): A, this shore plaza with an island landmark in its lake, and B, the whole village on an island (proposed `mexican_island_cuckoo_village`, Marigold Island), one kit for both, B awaiting Will's answers to questions 19 to 28 ([Two versions, one kit](#two-versions-one-kit)) · **Concept art:** [concept page](2026-12-12-mexican-cuckoo-village/concept.html)
 
 Idea 35 in the [village ideas](../investigations/2026-12-01-cuckoo-village-ideas.md), started from the [village HOWTO](../howto/cuckoo-clock-village.md), its [attached files](../howto/cuckoo-clock-village/) and its [plan template](../howto/cuckoo-clock-village/plan-template.md), not from an older village's plan. The numbers are in [layout_data.py](2026-12-12-mexican-cuckoo-village/layout_data.py) (version B's in [layout_data_island.py](2026-12-12-mexican-cuckoo-village/layout_data_island.py), which imports them), which runs the HOWTO's [layout checks](../howto/cuckoo-clock-village/village_layout_checks.py) and prints "layout holds together"; every drawing and 3D view reads its `layout.json`. TODO entry: "Mexican cuckoo village (Marigold Plaza)" in [TODO.md](../../TODO.md).
 
@@ -918,6 +918,29 @@ The clock is in the shared kit ([`marigold_clock.py`](../../wflevels/marigold_co
 
 **Not verified:** the cast1 run used the build before the doors moved (two triangles and 5 cm different), and did not cover an hour's show; whether the dial reads from the sofa; night lighting, since the sky and the light do not change before Phase 5, so midnight is drawn in daylight. Nobody has reviewed the pictures yet.
 
+### Phase 3, part 1: the cast, modelled and rigged (2027‑01‑02)
+
+The four performers and the Xoloitzcuintli replace the grey-box stand-ins, textured from the plan's own maps ([`marigold_cast.py`](../../wflevels/marigold_common/marigold_cast.py)). They stand still in their arches; the walk, the solos and the promenade are part 2, after **cultural review 1**.
+
+[![The four performers side by side](2026-12-12-mexican-cuckoo-village/phase3/cast-lineup.png)](2026-12-12-mexican-cuckoo-village/phase3/cast-lineup.png)
+
+[![Design sheet: each performer from the front, the side and behind, and in its own move; the dog below](2026-12-12-mexican-cuckoo-village/phase3/cast-designs.png)](2026-12-12-mexican-cuckoo-village/phase3/cast-designs.png)
+
+[![In the engine at noon, during the first call, cut from the held view](2026-12-12-mexican-cuckoo-village/phase3/in-the-level.png)](2026-12-12-mexican-cuckoo-village/phase3/in-the-level.png)
+
+- **Each is modelled in its playing position,** hands on the instrument, so at rest it holds and plays; the walk needs only the legs, and each solo is small turns of the joints. One mesh and one skeleton each ([POSE](../howto/pose-rigging.md)), 16 to 18 bones.
+- **The catrina's skirt is hinged, not swapped:** eight hinges round her waist flare it smoothly. The plan had two skirt shapes to swap between.
+- **Differences between the musicians:** a red, a turquoise and an orange tie, sash and hatband.
+- **Larger than planned:** 1 480 to 1 675 triangles each (planned about 700 and 900), 844 for the dog (planned 400). The scene goes from 2 638 to 9 383.
+
+| Check | Result |
+|---|---|
+| [`test_marigold_cast.py`](../../tests/test_marigold_cast.py) | **PASS**: legs swing forward on their own side only; the bow stays across the strings through its stroke; trumpet, hands and mouth rise together; the skirt flares evenly and the waist stays; no two faces share a plane (flicker), no sliver the engine would refuse |
+| The clock and the director after the change | **PASS**: 3 444 frames, 0 mismatches |
+| Desktop captures | **PASS**: every shot matches `timeline.py` within 0.3 mm |
+
+**Not verified:** the cost on cast1, still or moving; the figures moving in the engine (their moves above are Blender renders posed with the engine's own arithmetic). Nobody has reviewed the designs yet.
+
 ## Acceptance
 
 From the [HOWTO](../howto/cuckoo-clock-village.md#acceptance-checklist), with this village's specifics. Each version is accepted on its own (2026‑12‑13): A's list below, then B's.
@@ -1014,6 +1037,6 @@ Decisions are recorded here as they are made: `Decisions (Will, YYYY-MM-DD: "...
 
 ## Next step
 
-Phases 0, 1, S and 2 are done (2027‑01‑02). Next is **cultural review 1** (the figure designs, the texture maps and the [Phase 2 pictures](#phase-2-results-2027-01-02)), then **Phase 3**, the four performers and the dressed dog. Version B's phases wait until A works, and for Will's answers to questions 19 to 28.
+Next is **cultural review 1**: [the cast's designs](#phase-3-part-1-the-cast-modelled-and-rigged-2027-01-02), the texture maps and the [clock's pictures](#phase-2-results-2027-01-02). Then **Phase 3, part 2**: the hourly promenade, the three quarter-hour solos and the way back to the arches, tested in the real VM, and the show measured on cast1. Version B's phases wait until A works, and for Will's answers to questions 19 to 28.
 
 **Waiting for Will, none of it blocking Phase 3:** what stands behind the clock house (the ridge is recommended; the slope barely shows); whether to move the back-lane camera stop, which passes 0.8 m from the clock house's back wall; and question 20, the island not being visible from the held view.

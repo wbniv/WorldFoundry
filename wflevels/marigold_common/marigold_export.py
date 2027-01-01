@@ -16,11 +16,15 @@ import bpy
 import wf_blender
 import wf_core
 from wf_blender.export_level import _seed_defaults
+from wf_blender.pose_chunk import joint_order
+from marigold_cast import atlas_image, problems as cast_problems
 from marigold_clearance import check
 from marigold_clock import dial_problems
 from marigold_materials import SIZE, material_for, pixels, uv_material
 
-OAS = Path(__file__).resolve().parents[2] / 'wfsource/source/oas'
+HERE = Path(__file__).resolve().parent
+OAS = HERE.parents[1] / 'wfsource/source/oas'
+REACH = (-1.3, -1.3, -0.1, 1.3, 1.3, 3.0)        # a performer's box at any pose and any turn
 
 
 def actor(name, cls, at=(0, 0, 0), data=None, bounds=None, **fields):
@@ -42,8 +46,33 @@ def actor(name, cls, at=(0, 0, 0), data=None, bounds=None, **fields):
     return obj
 
 
+def rig(obj, figure):
+    """Bind a marigold_cast figure's mesh to its bones, each aligned with the mesh (docs/howto/pose-rigging.md).
+    Returns the bones in the engine's channel order."""
+    arm = bpy.data.objects.new(obj.name + 'Rig', bpy.data.armatures.new(obj.name + 'Rig'))
+    bpy.context.scene.collection.objects.link(arm)
+    arm.location = obj.location
+    bpy.context.view_layer.objects.active = arm
+    bpy.ops.object.mode_set(mode='EDIT')
+    for name, (pivot, parent) in figure.joints.items():
+        bone = arm.data.edit_bones.new(name)
+        bone.head, bone.tail = pivot, (pivot[0], pivot[1] + .15, pivot[2])
+        if parent:
+            bone.parent = arm.data.edit_bones[parent]
+    bpy.ops.object.mode_set(mode='OBJECT')
+    groups = {name: obj.vertex_groups.new(name=name) for name in figure.joints}
+    for i, owners in enumerate(figure.weights):
+        for name, w in owners:
+            groups[name].add([i], w, 'ADD')
+    obj.modifiers.new('Rig', 'ARMATURE').object = arm
+    obj['wf_pose'] = True
+    obj['wf_original_bbox'], obj['wf_had_authored_bbox'] = REACH, True
+    return [b.name for b in joint_order(arm)]
+
+
 def export(here, title, L, tl, director, scene):
     problems = L.D.checks() + dial_problems(L.D)
+    problems += [p for name, (m, _, _) in scene.models.items() if material_for(name) == 'cast' for p in cast_problems(m)]
     assert not problems, f'{L.D.__name__}.py: {problems}'
     tl.selftest()
 
@@ -68,6 +97,15 @@ def export(here, title, L, tl, director, scene):
     flat.name = 'MarigoldGrey-flat'
     flat['wf_double_sided'] = True                  # the backdrop sheets
 
+    atlas_image(HERE / 'textures/src', 512).save(here / 'marigold_cast.tga', compression=None)
+    cast = bpy.data.materials.new('MarigoldCast')
+    cast.use_nodes = True
+    tex = cast.node_tree.nodes.new('ShaderNodeTexImage')
+    tex.image = bpy.data.images.load(str(here / 'marigold_cast.tga'))
+    bsdf = next(nd for nd in cast.node_tree.nodes if nd.type == 'BSDF_PRINCIPLED')
+    cast.node_tree.links.new(tex.outputs['Color'], bsdf.inputs['Base Color'])
+    cast['wf_double_sided'] = False
+
     actor('Level', 'levelobj')
     actor('Room', 'room', bounds=L.ROOM)
     direct = actor('Director', 'director')
@@ -85,23 +123,28 @@ def export(here, title, L, tl, director, scene):
     actor('Sky', 'matte', **{'Matte Type': 'Color', 'Background Color': 0xc8d4e0})   # grey-box sky; the dome is Phase 5
 
     report = check(L, tl.CAMERA, scene.models)
+    bones = {}
     for name, (m, at, cell) in scene.models.items():
         mesh = bpy.data.meshes.new(name)
         mesh.from_pydata(m.vertices, [], m.faces)
         mesh.update()
-        mesh.materials.append({'glow': glow, 'flat': flat, 'plain': material}[material_for(name)])
+        mesh.materials.append({'glow': glow, 'flat': flat, 'plain': material, 'cast': cast}[material_for(name)])
         uv = mesh.uv_layers.new(name='UVMap')
-        for poly, color in zip(mesh.polygons, m.colors):
-            for i in poly.loop_indices:
-                atlas_u, atlas_v = uv_material(color, 0.5, 0.5)     # flat colour: every corner at its tile's centre
-                uv.data[i].uv = (atlas_u, 1 - atlas_v)              # textile writes rows in image order (row 0 at the top)
-        actor(name, 'platform', at, mesh, **{'Visibility Mailbox': cell})
+        # textile writes rows in image order, so a picture's top row is v = 0 here. The cast's corners count down from the
+        # top already; the grey-box atlas is drawn from the bottom up, every corner at its flat tile's centre.
+        corners = m.uvs if hasattr(m, 'uvs') else [((u, 1 - v),) * 3 for u, v in (uv_material(c, 0.5, 0.5) for c in m.colors)]
+        for poly, face in zip(mesh.polygons, corners):
+            for i, at_uv in zip(poly.loop_indices, face):
+                uv.data[i].uv = at_uv
+        obj = actor(name, 'platform', at, mesh, **{'Visibility Mailbox': cell})
+        if len(getattr(m, 'joints', ())) > 1:
+            bones[name] = rig(obj, m)
 
-    indices = {obj.name: i for i, obj in enumerate(bpy.context.scene.objects, 1)}
+    indices = {obj.name: i for i, obj in enumerate((o for o in bpy.context.scene.objects if o.type != 'ARMATURE'), 1)}
     missing = [nm for nm in director.ACTORS if nm not in indices]
     assert not missing, f'actors the director writes are missing: {missing}'
     direct['wf_Script'] = director.script(indices)
-    (here / 'actor-map.json').write_text(json.dumps({'indices': indices}, indent=2) + '\n')
+    (here / 'actor-map.json').write_text(json.dumps({'indices': indices, 'bones': bones}, indent=2) + '\n')
     bpy.ops.wf.export_level(filepath=str(here / f'{L.LEVEL}.lev'))
     tris = {nm: m.triangles() for nm, (m, _, _) in scene.models.items()}
     back = sum(t for nm, t in tris.items() if nm.startswith('Backdrop'))

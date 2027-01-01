@@ -45,7 +45,8 @@ def uv_material(key, u, v):
 # capture's key), double-sided for models of loose flat faces (the backdrop sheets), the plain lit atlas otherwise.
 GLOW = ('Dial',)
 FLAT = ('Backdrop',)
+CAST = ('Performer', 'Xolo')    # the modelled figures, with their own texture coordinates on the cast's atlas
 
 
 def material_for(name):
-    return 'glow' if name.startswith(GLOW) else 'flat' if name.startswith(FLAT) else 'plain'
+    return 'cast' if name.startswith(CAST) else 'glow' if name.startswith(GLOW) else 'flat' if name.startswith(FLAT) else 'plain'

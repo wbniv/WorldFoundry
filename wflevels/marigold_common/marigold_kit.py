@@ -1,5 +1,5 @@
-"""Marigold kit: the parts both villages are built from, as plain data (no bpy). Grey-box blocks today; Phases 2 to 5
-of docs/plans/2026-12-12-mexican-cuckoo-village.md dress them here, once for both.
+"""Marigold kit: the parts both villages are built from, as plain data (no bpy). Grey-box blocks, except the cast
+(marigold_cast.py); Phases 4 and 5 of docs/plans/2026-12-12-mexican-cuckoo-village.md dress them here, once for both.
 
 Nothing here knows which village it is building. What both share comes from the layout module passed as D
 (layout_data.py, or layout_data_island.py, which imports the same numbers); what differs comes as an argument: a house
@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import math
 
+import marigold_cast as cast
 import marigold_clock as CK
 from marigold_clock import DN
 from marigold_mesh import Mesh, box, disc, gable_roof, prism, turn
@@ -176,31 +177,8 @@ def hatch_hinge(D, side):
 
 
 def xolo(D, part):
-    """The Xoloitzcuintli as blocks, 1.2 m to its ear tips, facing the square: the body with its marigold garland, or the
-    head, which nods about the neck. Phase 3 models it. Built where it stands when called (`xolo_pivot`)."""
-    x, y, z = xolo_pivot(D, 'body')
-    m = Mesh()
-
-    def b(cx, cy, z0, w, d, h, key='xolo'):
-        box(m, x + cx, y + cy, z + z0, w, d, h, 0, key)
-    if part == 'body':
-        for sx in (-0.17, 0.17):
-            b(sx, -0.08, 0, 0.14, 0.16, 0.30)
-            b(sx, 0.30, 0, 0.14, 0.16, 0.30)
-        b(0, 0.10, 0.30, 0.52, 0.66, 0.32)
-        b(0, -0.05, 0.62, 0.24, 0.24, 0.16)
-        prism(m, x, y - 0.05, z + 0.60, 0.29, 0.10, 10, 'marigold')
-        return m
-    b(0, -0.06, 0.76, 0.40, 0.34, 0.27)
-    b(0, -0.34, 0.78, 0.19, 0.24, 0.14)
-    b(0, -0.47, 0.85, 0.09, 0.04, 0.06, 'ink')
-    for sx in (-1, 1):
-        b(sx * 0.11, -0.235, 0.92, 0.07, 0.02, 0.06, 'moon')                     # eyes
-        ear = [(sx * 0.06, -0.10), (sx * 0.21, -0.10), (sx * 0.21, 0.0), (sx * 0.06, 0.0)][::sx]
-        tip = (x + sx * 0.17, y - 0.06, z + 1.24)
-        for (ax, ay), (bx, by) in zip(ear, ear[1:] + ear[:1]):
-            m.poly([(x + ax, y + ay, z + 1.02), (x + bx, y + by, z + 1.02), tip], 'xolo')
-    return m
+    """The Xoloitzcuintli (marigold_cast.xolo) where it stands when called: the body, or the head, which nods."""
+    return cast.placed(cast.xolo(part, CK.XOLO_NECK), xolo_pivot(D, 'body'))
 
 
 def xolo_pivot(D, part):
@@ -235,16 +213,20 @@ def bays(D):
     return m
 
 
+def performer_pivot(b):
+    """Where a performer stands in its arch between shows: its feet, and the centre of its turns."""
+    return b['x'], b['y'] - 0.1, 0.0
+
+
 def performer(b):
-    """A stand-in at 1.5x scale (about 2.6 m to the hat): body, skull, hat brim or the catrina's skirt."""
-    m = Mesh()
-    box(m, b['x'], b['y'] - 0.1, 0, 0.55, 0.4, 1.95, 0, 'figure')
-    box(m, b['x'], b['y'] - 0.1, 1.95, 0.42, 0.42, 0.42, 0, 'bone')
-    if b['who'] == 'catrina dancer':
-        prism(m, b['x'], b['y'] - 0.1, 0, 0.8, 1.2, 10, 'figure')
-    else:
-        box(m, b['x'], b['y'] - 0.1, 2.37, 1.1, 1.1, 0.08, 0, 'figure')
-    return m
+    """The bay's performer (marigold_cast.PERFORMERS), rigged, at rest in its arch."""
+    return cast.placed(cast.PERFORMERS[b['who']](), performer_pivot(b))
+
+
+def add_performers(s, D):
+    """The four performers, each on its feet in its bay, so the director can walk and turn it."""
+    for b in D.BAYS:
+        s.add(f'Performer{b["n"]}', performer(b), pivot=performer_pivot(b))
 
 
 def house(site, ground_z):

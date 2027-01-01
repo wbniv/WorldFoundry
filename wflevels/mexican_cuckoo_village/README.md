@@ -2,7 +2,7 @@
 
 A Mexican cuckoo clock village on Lake Pátzcuaro: a civic clock house with four performers in its portal and a Xoloitzcuintli at the hatch. The plan is the contract: [2026-12-12-mexican-cuckoo-village.md](../../docs/plans/2026-12-12-mexican-cuckoo-village.md).
 
-**State: Phase 2, a working clock on the grey-box**, its shared parts in the [Marigold kit](../marigold_common/README.md). Flat-coloured blocks on the layout of record (the hillside east of the square), every house site at the maximum (35), the Journey and Still cameras, and the clock: hands, Roman or Arabic numerals, the sun and moon aperture, and the Xoloitzcuintli calling the hours from its hatch. No textures, no performers' animation, no day and night, no settings holder; those are Phases 3 to 6.
+**State: a working clock and the finished cast on the grey-box** (Phase 3, part 1), its shared parts in the [Marigold kit](../marigold_common/README.md). Flat-coloured blocks on the layout of record (the hillside east of the square), every house site at the maximum (35), the Journey and Still cameras, and the clock: hands, Roman or Arabic numerals, the sun and moon aperture, and the Xoloitzcuintli calling the hours from its hatch. The performers stand in their arches. No village textures, no performers' animation, no day and night, no settings holder; those are Phases 3 to 6.
 
 ## Files
 
