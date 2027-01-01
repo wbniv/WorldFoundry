@@ -9,14 +9,20 @@ def exercise(page, ids):
     page.set_default_timeout(45000)
     page.goto('http://127.0.0.1:17828/v2/')
     assert page.locator('#features article').count() == 92
-    assert page.locator('#demos article').count() == 72
-    assert not page.locator('.playable, iframe, script[src*="launch.js"]').count()
-    page.locator('#demos .photo').first.click()
+    assert not page.locator('#demos, script[src*="demos.js"], .playable, iframe, script[src*="launch.js"]').count()
+    page.locator('#features .photo').first.click()
     page.locator('dialog[open] #close').click()
-    assert page.locator('#demos .play-link').get_attribute('href') == 'play/'
+    page.locator('#features a[href*="demo=pilot_demo"]').click()
+    page.wait_for_url('**/v2/play/?demo=pilot_demo')
+    assert page.locator('#demos article:visible').count() == 1
+    assert page.locator('#demos article:visible').get_attribute('data-level') == 'pilot_demo'
+    page.locator('nav .play-link').click()
+    page.wait_for_url('**/v2/')
+    assert page.locator('#demo-link').get_attribute('href') == 'play/'
     page.locator('a.play').click()
     page.wait_for_url('**/v2/play/')
     page.locator('#demos .playable').first.wait_for()
+    assert page.locator('#demos article').count() == 72
     assert page.locator('#features article:not(.playable)').count() == 0
     assert page.locator('#features article').count() == 34
     assert not page.locator('iframe').count()

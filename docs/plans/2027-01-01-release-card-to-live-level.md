@@ -4,7 +4,7 @@
 
 | Page | What visitors see | What happens on click |
 |---|---|---|
-| [What’s new in World Foundry 2.0](https://preview.worldfoundry.org/v2/) | 92 features, then 72 demos | A picture opens in the image viewer. **Play in browser** and **Play the demos** lead to the playable gallery. |
+| [What’s new in World Foundry 2.0](https://preview.worldfoundry.org/v2/) | 92 features only | A picture opens in the image viewer. **Demos** and **Play in browser** lead to the playable gallery. |
 | [Play World Foundry](https://preview.worldfoundry.org/v2/play/) | 72 demos, then 34 examples under **Features in action** | A card opens its level in place. The expand button still enlarges the artwork. **← What’s new** returns to the release page. |
 
 **106 playable cards open 74 distinct scenes.** All 72 demos have their own routes. The feature cards reuse 22 of those demos and add two studies, the spotted ray and the three pines. The other 58 features stay on the release page. Both pages share the existing password.
@@ -77,7 +77,7 @@ A feature card opens the scene that illustrates it. For example, **Audio-reactiv
 
 ## Packaging and maintenance
 
-The [staging script](../release-2/play/stage.mjs) builds the [playable page](../release-2/play/index.html) under `/v2/play/` and puts the player frame and assets under `/v2/play/engine/`. The release page loads no player script. The playable page mounts a frame only after a card is selected.
+The [staging script](../release-2/play/stage.mjs) builds the [playable page](../release-2/play/index.html) under `/v2/play/` and puts the player frame and assets under `/v2/play/engine/`. The release page omits the entire demo section, including the search box, filters, count and catalog script. Its [PILOT link](https://preview.worldfoundry.org/v2/play/?demo=pilot_demo) opens the Demos page filtered to that example. The playable page mounts a frame only after a card is selected.
 
 The [web build](../../CMakeLists.txt#L1333) packs nine levels, including PILOT, and the UI font. Each of the other 65 scenes has its own compressed file. The browser downloads the selected file and adds it to the engine’s virtual filesystem. Yak gait and both modeled reef studies need the larger texture slots configured in the staging script.
 
@@ -98,4 +98,4 @@ Follow the [build and local test instructions](../release-2/README.md#playable-p
 
 **Remaining review.** Verify signed-in playback on the deployed site. On a physical phone, record the opening, handoff and return with a cold load and a repeat load. Check rotation, touch controls and sound. The viewport checks above used desktop Chrome, and the recording has no audio track.
 
-World Foundry commits `d850754ba` and `1d55c01fb` implemented playback and separated the pages. Website commits `49730a1` and `57fc4b9` added staging and updated access checks. The split deployed as Worker version `b05baebd-7d09-44e6-bc05-a4c92edeae46`.
+World Foundry commits `d850754ba` and `1d55c01fb` implemented playback and separated the pages. Website commits `49730a1` and `57fc4b9` added staging and updated access checks. The initial split, which still included a duplicate demo grid on the release page, deployed as Worker version `b05baebd-7d09-44e6-bc05-a4c92edeae46`.

@@ -1,4 +1,5 @@
 const get = selector => document.querySelector(selector);
+const playable = typeof launchTitles !== 'undefined';
 const mediaRoot = new URL('media/', document.currentScript.src);
 const imagePath = filename => new URL(filename, mediaRoot).href;
 const scenes = [['monastery_village', 'Cloudgate Gompa'], ['walden_pond', 'Walden Pond'], ['midnight_painters', 'The Midnight Painters']];
@@ -75,11 +76,12 @@ function gallery(section, entries, noun) {
     element(body, 'h3', title);
     element(body, 'p', copy);
     if (title === 'PILOT') {
-      const link = element(body, 'a', 'See PILOT demo ↓');
-      link.href = '#demos';
-      link.onclick = () => demosGallery.show('PILOT demo');
+      const link = element(body, 'a', 'See PILOT demo →');
+      const target = new URL(get('#demo-link').href);
+      target.searchParams.set('demo', 'pilot_demo');
+      link.href = target.href;
     }
-    if (typeof enableLevel === 'function') {
+    if (playable) {
       enableLevel({card, title, image, img, button, demo: noun === 'demo'});
     }
     return {card, category, keywords: [category, title, copy].join(' ').toLowerCase()};
@@ -120,8 +122,26 @@ function gallery(section, entries, noun) {
   };
 }
 
-const featureCards = typeof enableLevel === 'function'
-  ? features.filter(([, , , image]) => Object.hasOwn(launchTitles, featureLevels[image.split('.')[0]]))
-  : features;
-gallery(get('#features'), featureCards, 'feature');
-const demosGallery = gallery(get('#demos'), Object.entries(demos).map(([id, row]) => [...row, id + '.webp', 'Demo', row[2]]), 'demo');
+const demoSection = get('#demos');
+if (demoSection) {
+  const rows = Object.entries(demos).map(([id, row]) => [...row, id + '.webp', 'Demo', row[2]]);
+  const demosGallery = gallery(demoSection, rows, 'demo');
+  const requested = new URLSearchParams(location.search).get('demo');
+  if (Object.hasOwn(demos, requested) && !disabledCards.has(requested)) {
+    demosGallery.show(demos[requested][1]);
+  }
+  if (!playable) {
+    // The standalone file preview has screenshots but no staged WebAssembly build.
+    get('#features').hidden = true;
+    get('nav a[href="#features"]').hidden = true;
+    get('#demos h1').textContent = 'Demos';
+    get('#demos .intro').textContent = 'Select a screenshot to enlarge it.';
+    document.querySelectorAll('a[href="../"]').forEach(link => link.href = '../index.html');
+  }
+}
+if (!demoSection || playable) {
+  const featureCards = playable
+    ? features.filter(([, , , image]) => Object.hasOwn(launchTitles, featureLevels[image.split('.')[0]]))
+    : features;
+  gallery(get('#features'), featureCards, 'feature');
+}

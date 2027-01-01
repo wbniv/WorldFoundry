@@ -72,6 +72,8 @@ const titles = Object.fromEntries(Object.entries(levels).map(([id,value])=>[id,v
 writeFileSync(join(gallery,'launch.js'),'const launchTitles = '+JSON.stringify(titles)+';\n'+read(join(here,'launch.js')));
 copyFileSync(join(here,'index.html'),join(gallery,'index.html'));
 // Keep the public player link in file previews, which have no local server.
-const index = read(join(here,'../index.html')).replaceAll('https://worldfoundry.org/v2/play/', 'play/');
+const index = read(join(here,'../index.html'))
+  .replace('href="play/index.html"', 'href="play/"')
+  .replace('https://worldfoundry.org/v2/play/', 'play/');
 writeFileSync(join(out,'index.html'),index);
 console.log('Gallery player:',names.length,'demos and',Object.keys(fixtures).length,'feature studies');
