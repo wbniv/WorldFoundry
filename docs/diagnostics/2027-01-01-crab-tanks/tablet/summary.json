@@ -1,0 +1,22 @@
+{
+  "run": 1,
+  "frames": 32538,
+  "interval_count": 32538,
+  "fps": 60.79108709074345,
+  "refresh_ms": 16.666666,
+  "p50_ms": 16.435312,
+  "p90_ms": 16.513177,
+  "p95_ms": 16.605365,
+  "p99_ms": 16.857031,
+  "worst_ms": 33.064791,
+  "missed_refresh_percent": 0.08912655971479501,
+  "duration_seconds": 535.0,
+  "layer": "SurfaceView - org.worldfoundry.game.crabtanks/org.worldfoundry.screensaver.ChoirActivity#0",
+  "measurement_anchor_ns": 750501952228183,
+  "measurement_start_wall_time": 1798772481.787562,
+  "settling_reads": 2,
+  "sampling_holes": [],
+  "empty_sample_indices": [],
+  "latency_statistics_may_include_unobserved_bridges": false,
+  "observed_span_seconds": 535.242937035
+}

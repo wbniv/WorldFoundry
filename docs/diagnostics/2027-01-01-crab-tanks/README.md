@@ -47,6 +47,8 @@ The initial Cast1 profile J‑478cfe4a847c averaged 26.02 FPS. We excluded two i
 
 The measurement APK had SHA-256 `51e7a04bde9f061735e315314f80fee9a03292b0e9344c645a6dc6c98fcc8f39`. The normal APK had SHA-256 `f61ea3d15e4f33e957ad4948cdbae8a23a8d4ae84df7fb9cc2095f584017dbf4`. Only the level bundle, profiling arguments and signature differ.
 
+[Lenovo Tab P11 Pro benchmark](tablet/README.md) · 60.79 FPS over 535 seconds with the same replay.
+
 ## Verified Android installations
 
 On 1 January 2027, all four installation receipts matched the normal APK SHA-256 above. The Lenovo reconnected through the coordinator in J‑0465478796e7. Its optimized release superseded the older queued build.
