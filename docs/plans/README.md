@@ -647,3 +647,4 @@ rows on commit.*
 | [Turn Signal Cathedral's walls into rising and falling meters](2026-12-31-signal-cathedral-clearer-spectrum.md) | Make each bay between columns one pitch range that fills and falls like Homeboard's stereo spectrum analyser. | — | Feature |
 | [Crab Tanks · Eight water meters for Max](2026-12-31-crab-tanks.md) | Turn Sound Check’s eight bands into tall illuminated water tanks, each with a different Crab Choir resident. | — | Feature |
 | [Declare settings actions in OAS](2026-12-31-declarative-settings-actions.md) | Parked 2026-12-31. After RP01 cleanup, declare selector and actor buttons in OAS and bind them to native handlers or scripts. | — | Feature |
+| [`task blend`: a level's Blender file on demand](2027-01-01-blend-on-demand.md) | One command makes a level's Blender scene when needed and opens it; ordinary builds stop saving it. | — | Tooling |

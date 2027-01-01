@@ -46,3 +46,18 @@ The coordinator captured 535 seconds per device with no sampling holes. Each [re
 The initial Cast1 profile J‑478cfe4a847c averaged 26.02 FPS. We excluded two interrupted attempts from the matched results. Cast1 returned to Homeboard in J‑8c65dc48fb8d and a video app took focus on Cast2 in J‑388b04251952. The successful Cast1 run used the same timed directional taps across both settings to prevent idle activation.
 
 The measurement APK had SHA-256 `51e7a04bde9f061735e315314f80fee9a03292b0e9344c645a6dc6c98fcc8f39`. The normal APK had SHA-256 `f61ea3d15e4f33e957ad4948cdbae8a23a8d4ae84df7fb9cc2095f584017dbf4`. Only the level bundle, profiling arguments and signature differ.
+
+## Verified Android installations
+
+On 1 January 2027, all four installation receipts matched the normal APK SHA-256 above. The Lenovo reconnected through the coordinator in J‑0465478796e7. Its optimized release superseded the older queued build.
+
+| Device | Install job | Result |
+|---|---|---|
+| Cast1 | J‑a536b9520c0a | Verified |
+| Cast2 | J‑e2dc969eec21 | Verified |
+| Pixel 8 Pro | J‑3c841c9d36b2 | Verified |
+| Lenovo Tab P11 Pro | J‑95349172a249 | Verified |
+
+[![Physical Lenovo in landscape with all eight crabs at rest](lenovo.png)](lenovo.png)
+
+The physical tablet check J‑ab0c53c15879 reused the verified APK. At 2560 × 1600, all eight rims, crabs, waterlines and illuminated bases fit between the system controls. The right edge handle and bottom gesture bar stay outside the tanks. The renderer used a 1763 × 1080 surface after the height cap took effect. This was a quiet standalone layout check. The coordinator restored and read back the tablet’s previous charging and screen timeout settings.

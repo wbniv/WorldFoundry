@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Mockup: task blend</title><style>
+*{box-sizing:border-box}body{margin:0;width:1440px;height:900px;background:#10141a;color:#d8dee6;font:15px/1.5 ui-monospace,Menlo,"DejaVu Sans Mono",monospace;padding:22px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto;gap:16px;align-content:start}
+section{background:#161c24;border:1px solid #2c3541;border-radius:8px;padding:12px 16px}h2{font:600 15px system-ui,sans-serif;margin:0 0 8px;color:#9fb0c3}pre{margin:0;font:inherit;white-space:pre}
+b{color:#fff}.g{color:#6fd08c}.y{color:#e8c268}.r{color:#f08a7a}.d{color:#8593a3}</style></head><body>
+<section><h2>1. First time: make it, then open it</h2><pre><b>$ task blend -- hour_tree</b>
+<span class="d">Making the Blender scene for Hour Tree…</span>
+<span class="g">✓</span> build-docker/blend/hour_tree.blend  9.7 MB, 36 s
+<span class="g">✓</span> Opening in Blender</pre></section>
+<section><h2>2. Next time: nothing changed, opens at once</h2><pre><b>$ task blend -- hour_tree</b>
+<span class="g">✓</span> Up to date (made 2027-01-01 10:12)
+<span class="g">✓</span> Opening in Blender
+</pre></section>
+<section><h2>3. Part of a name is enough</h2><pre><b>$ task blend -- orchard</b>
+<span class="g">✓</span> wind_orchard is up to date
+<span class="g">✓</span> Opening in Blender
+
+<b>$ task blend -- maple_tree</b>
+<span class="r">✗</span> No level matches "maple_tree".
+  Did you mean <b>japanese_maple</b>?</pre></section>
+<section><h2>4. You saved changes in Blender, then the level changed</h2><pre><b>$ task blend -- hour_tree</b>
+<span class="y">!</span> You edited this scene. Your copy is kept as
+  build-docker/blend/hour_tree-edited-2027-01-01-1040.blend
+<span class="d">Making the Blender scene for Hour Tree…</span>
+<span class="g">✓</span> build-docker/blend/hour_tree.blend  9.7 MB, 36 s
+<span class="g">✓</span> Opening in Blender</pre></section>
+<section><h2>5. No name: what there is</h2><pre><b>$ task blend</b>
+  <span class="g">●</span> hour_tree          ready        2027-01-01 10:12
+  <span class="y">●</span> lava_lamp          out of date  2026-12-30 18:02
+  <span class="d">○</span> lighthouse         not made yet
+  <span class="d">◆</span> baseline           made by hand, opens as it is
+  <span class="d">… the other levels</span>
+
+  task blend -- NAME     make if needed, then open
+  task blend -- --all    make every one, open none</pre></section>
+<section><h2>6. When it can't</h2><pre><b>$ task blend -- hour_tree</b>
+<span class="r">✗</span> Hour Tree's script failed. The old scene is untouched.
+  KeyError: 'bark' (generate.py:181)
+  Full log: build-docker/blend/logs/hour_tree.log
+
+<b>$ task blend -- cyber</b>
+<span class="r">✗</span> cyber has no Blender script: it exists only as
+  a text level, wflevels/cyber/cyber.lev.</pre></section>
+</body></html>
