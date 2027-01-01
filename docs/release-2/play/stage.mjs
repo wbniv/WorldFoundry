@@ -1,0 +1,76 @@
+// Stage only published cards, the shared player shell and the web release build.
+import {readFileSync, writeFileSync, mkdirSync, copyFileSync} from 'node:fs';
+import {join, resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {gzipSync} from 'node:zlib';
+import {createHash} from 'node:crypto';
+import {runInNewContext} from 'node:vm';
+
+const here = fileURLToPath(new URL('.', import.meta.url));
+const root = resolve(here, '../../..');
+const out = resolve(process.argv[2]);
+const site = resolve(process.argv[3] || join(root, '../worldfoundry.org'));
+const player = join(site, 'node_modules/@wbniv/browser-game-player');
+const {renderFrame} = await import(join(player, 'src/bundle.mjs'));
+const runtime = join(root, 'build-docker/gallery-web');
+const read = path => readFileSync(path, 'utf8');
+const hash = bytes => createHash('sha256').update(bytes).digest('hex');
+const stamp = JSON.parse(read(join(runtime, 'wf-build-stamp.json')));
+if (!stamp.container || stamp.wasm_sha256 !== hash(readFileSync(join(runtime,'wf_game.wasm'))))
+  throw Error('Rebuild with task build-web -- --out /build/gallery-web');
+const {config} = JSON.parse(read(join(site,'browser-player.json')));
+const {demos, disabledCards} = runInNewContext(
+  ['demos.js','visibility.js'].map(f=>read(join(here,'..',f))).join('\n')+'\n;({demos,disabledCards})'
+);
+const levels = {}, files = {};
+const dir = join(out, 'play');
+mkdirSync(join(dir,'adapters'),{recursive:true});
+const loader = read(join(runtime,'wf_game.js'));
+const packed = new Set(Array.from(loader.matchAll(/\b([\w-]+)-standalone\.iff/g), m=>m[1]));
+if (!loader.includes('Module["postMainLoop"]') || !loader.includes('Module["FS_createDataFile"]'))
+  throw Error('Web build lacks frame or virtual filesystem hooks');
+if (!packed.has('moon_site01')) throw Error('Unrecognized web preload list');
+const fixtures = {pose_ray:'Spotted ray', scalecard:'Per-object scale'};
+const names = Object.entries(demos).filter(([id])=>!disabledCards.has(id)).map(([id,row])=>[id,row[1]]);
+for (const [id,title] of [...names,...Object.entries(fixtures)]) {
+  if (!/^[\w-]+$/.test(id)) throw Error('Invalid level ID');
+  const slug = id+'-standalone';
+  const filename = slug+'.iff';
+  const args = config.levels[slug]?.arguments || ['-L/'+filename];
+  // These older studies predate the per-level VRAM dimensions.
+  if (['yak_gait_study','style_geom_anime','style_geom_realistic'].includes(id)) {
+    args.unshift('--vram-width=4096','--vram-height=2048',
+      '--vram-slot-width=1024','--vram-slot-height=1024',
+      '--vram-perm-width=1024','--vram-perm-height=1024');
+  }
+  if (!args.includes('-L/'+filename)) throw Error('Wrong target for '+id);
+  levels[id] = {title,arguments:args};
+  if (packed.has(id)) continue;
+  const base = Object.hasOwn(fixtures,id) ? here :
+    ['crab_tanks','crab_choir','signal_cathedral'].includes(id) ? join(root,'build',id) : join(root,'wflevels');
+  const input = readFileSync(join(base,filename));
+  if (input[0]!==76 || input.readUInt32LE(4)+8 !== input.length) throw Error('Invalid standalone '+id);
+  const compressed = gzipSync(input, {level: 3});
+  if (compressed.length > 24*1024*1024) throw Error('Too large for preview '+id);
+  files[id] = id+'-'+hash(compressed).slice(0,16)+'.bin';
+  writeFileSync(join(dir,files[id]),compressed);
+}
+Object.assign(config,{levels,defaultLevel:'snowgoons',files,arguments:[],fallbackUrl:'/v2/#demos',
+  canvasLabel:'World Foundry level',keyboardHint:'Arrow keys move · Space for action',
+  help:['Use the arrow keys or joystick to move. Space for action. Controls vary by level.']});
+const frame = renderFrame(config).replace('</head>','<link rel="stylesheet" href="frame.css"></head>');
+writeFileSync(join(dir,'index.html'),frame);
+for(const f of ['wf_game.js','wf_game.data','wf_game.wasm']) copyFileSync(join(runtime,f),join(dir,f));
+for(const f of ['player.css','player.js','adapters/snes.js','adapters/snes-loader.js'])
+  copyFileSync(join(player,'shell',f),join(dir,f));
+for(const f of ['LICENSE','NOTICE']) copyFileSync(join(player,f),join(dir,f));
+copyFileSync(join(player,'src/embed.mjs'),join(dir,'embed.js'));
+copyFileSync(join(here,'adapter.js'),join(dir,'adapters/worldfoundry.js'));
+copyFileSync(join(here,'frame.css'),join(dir,'frame.css'));
+const titles = Object.fromEntries(Object.entries(levels).map(([id,value])=>[id,value.title]));
+writeFileSync(join(out,'launch.js'),'const launchTitles = '+JSON.stringify(titles)+';\n'+read(join(here,'launch.js')));
+const index = read(join(here,'../index.html')).replace('<script defer src="gallery.js">',
+  '<script defer src="launch.js"></script>\n<script defer src="gallery.js">')
+  .replace('Select a screenshot to enlarge it.', 'Select a card to play here, or use the expand button to see its screenshot.');
+writeFileSync(join(out,'index.html'),index);
+console.log('Gallery player:',names.length,'demos and',Object.keys(fixtures).length,'feature studies');

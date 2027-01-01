@@ -76,6 +76,9 @@ function gallery(section, entries, noun) {
       link.href = '#demos';
       link.onclick = () => demosGallery.show('PILOT demo');
     }
+    if (typeof enableLevel === 'function') {
+      enableLevel({card, title, image, img, button, demo: noun === 'demo'});
+    }
     return {card, category, keywords: [category, title, copy].join(' ').toLowerCase()};
   });
 

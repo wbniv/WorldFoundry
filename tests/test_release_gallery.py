@@ -138,3 +138,32 @@ def test_shared_art_inputs(tmp_path):
     result = subprocess.run(tool + ['--check'], text=True, capture_output=True)
     assert result.returncode != 0
     assert {line.split(':')[0] for line in result.stderr.splitlines()} == {'face', 'rotation'}
+
+
+def test_playable_cards():
+    """All visible demos and runtime feature cards need explicit, valid destinations."""
+    if not shutil.which('node'):
+        pytest.skip('Node is required to read the static JS catalog')
+    code = '\n'.join((SITE / name).read_text() for name in
+                     ['features.js', 'demos.js', 'visibility.js', 'play/launch.js'])
+    subprocess.run(['node', '-'], text=True, check=True, input=code + '''
+        const assert = require('node:assert/strict');
+        const targets = new Set(Object.keys(demos).filter(id => !disabledCards.has(id)));
+        for(const id of ['pose_ray','scalecard']) {
+            assert(require('fs').existsSync('docs/release-2/play/'+id+'-standalone.iff'));
+            targets.add(id);
+        }
+        const seen = new Set();
+        for(const [,title,,file,kind] of features){
+            const key=file.split('.')[0];
+            if(disabledCards.has(key)) continue;
+            if(kind==='Engine capture') assert(featureLevels[key],title);
+            if(!featureLevels[key]) continue;
+            assert(targets.has(featureLevels[key]),title);
+            seen.add(key);
+        }
+        assert.deepEqual(seen,new Set(Object.keys(featureLevels)));
+        assert.equal(featureLevels['backface-culling'],'qbert_practice');
+        assert.equal(featureLevels['browser_player'],'moon_site01');
+        assert.equal(featureLevels['spawn-templates'],'spawn_study');
+    ''', cwd=ROOT)

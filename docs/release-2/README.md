@@ -39,3 +39,23 @@ scripts/in-linux-container.sh xvfb-run -a python3 wflevels/bamboo_tipper_pond/ca
 cp build-docker/bamboo-pond-captures/gallery.png docs/release-2/captures/bamboo_tipper_pond.png
 python3 docs/release-2/media.py
 ```
+
+## Playable preview
+
+The private deploy task stages [the player](play/stage.mjs) using the sibling site's installed browser-game-player package. Build the current web runtime with `task build-web -- --out /build/gallery-web` from the repository root. Refresh that build after engine changes or edits to the nine [preloaded levels](../../CMakeLists.txt#L1333). Run `task deploy-preview DRY_RUN=true` to check the package. Opening the original HTML from disk keeps the image viewer.
+
+Visible demo IDs select their own standalone IFFs. [Feature targets](play/launch.js) use the original media key, including when a diagram is showing. The release build preloads nine levels and its UI font. The other levels use one gzip file per scene, expanded into the engine's virtual filesystem in the selected player. Use an up-to-date browser with WebGL 2, WebAssembly and DecompressionStream. Settings and platform cards launch the illustrated scene. Android services such as Homeboard audio are separate from browser playback.
+
+Keep compiled levels current before packaging. The staging script reads `wflevels/` plus the outputs of the [Crab Tanks](../../wflevels/crab_tanks/build.sh), [Crab Choir](../../wflevels/crab_choir/build.sh) and [Signal Cathedral](../../wflevels/signal_cathedral/build.sh) builders under `build/`. Two feature-only fixtures live alongside the adapter. Refresh the ray from `build/pose-example/pose_ray-standalone.iff` after rebuilding the [POSE example](../plans/2026-12-21-unified-animation.md). Rebuild the [three pines](../plans/2026-12-31-world-foundry-2-card-artwork.md) using the scale capture instructions. Review both in the player when refreshing them.
+
+To test from the repository root before deployment, run the local check below. Its staging directory is temporary. Use loopback only.
+
+```sh
+out=$(mktemp -d)
+mkdir "$out/v2"
+cp -r docs/release-2/{media,*.js,*.css,*.woff2,logo.png} "$out/v2/"
+node docs/release-2/play/stage.mjs "$out/v2"
+python3 -m http.server 17828 --bind 127.0.0.1 --directory "$out"
+```
+
+Open [the local gallery](http://localhost:17828/v2/). Run `python3 docs/release-2/play/check.py` with Playwright and Chrome installed for a browser check. Add `--all` to open every route.

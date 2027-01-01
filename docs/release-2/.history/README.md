@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2027-01-01](https://github.com/wbniv/WorldFoundry/commit/8351c17fa) | Expose task deploy-preview from the World Foundry checkout |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/d7963586b) | Refresh the pond gallery capture and track its level and capture dependencies |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/f7c91781d) | Keep hidden release cards in JSON and refresh debugger, Moon, editor and robot artwork |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/6649ebb37) | Illustrate all 169 release cards and track their reviewed artwork sources |
@@ -7,6 +8,10 @@
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/5d964ecc1) | Give each scripting language a release card and track artwork by source |
 
 <!--history-meta v1
+8351c17fa	author	Will Norris
+8351c17fa	added	9
+8351c17fa	deleted	0
+8351c17fa	files	1
 d7963586b	author	Will Norris
 d7963586b	added	11
 d7963586b	deleted	1
