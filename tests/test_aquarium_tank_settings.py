@@ -28,7 +28,7 @@ SPEED = (0, 2, 1)
 FIELDS = {
     "aquarium": {"Speed": SPEED},
     "aquarium_blue_shrimp": {"Speed": SPEED, "Population": (0, 23, 23)},
-    "aquarium_betta": {"Speed": SPEED},
+    "aquarium_betta": {"Speed": SPEED, "Plants": (0, 1, 0)},
     "aquarium_lionfish": {"Speed": SPEED},
     "aquarium_arowana": {"Speed": SPEED},
     "aquarium_tiger_barbs": {"Speed": SPEED, "Population": (0, 49, 49)},

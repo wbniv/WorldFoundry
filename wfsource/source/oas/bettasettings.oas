@@ -13,6 +13,7 @@ TYPEHEADER(Betta Settings,BettaSettings)
     @include settings.inc
     PROPERTY_SHEET_HEADER(Betta,1)
     TYPEENTRYINT32(Speed,,0,2,1,"Slow|Normal|Fast",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"How fast the betta swims and beats its fins: half or normal or double speed")
+    TYPEENTRYINT32(Plants,,0,1,0,"Varied|Fixed",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Varied stands the plants differently each time the tank opens. Fixed keeps one even row")
     PROPERTY_SHEET_FOOTER
     @include global_settings.inc
     @include about_settings.inc

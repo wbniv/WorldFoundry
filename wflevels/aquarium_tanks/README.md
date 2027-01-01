@@ -39,7 +39,7 @@ Planted Tank is index 5 in the current twelve-tank selector, with one sea urchin
 
 ## Varied plants in the betta tanks
 
-Calm Betta, its screensaver and [the tank of the TM.30 assistant](../tm30_betta/README.md) have six loose clumps of two to five stalks, each an actor of its own. At the start the script moves and turns them into one of twelve plantings, which [`scatter.py`](../scatter.py) set when the level was built. Every clump keeps clear of the fish's range, the pavilion, the walls and the other clumps.
+Calm Betta, its screensaver and [the tank of the TM.30 assistant](../tm30_betta/README.md) have six loose clumps of two to five stalks, each an actor of its own. At the start the script moves and turns them into one of twelve plantings, which [`scatter.py`](../scatter.py) set when the level was built. Every clump stands behind the lane the fish swims along (a turning fish can still brush a leaf) and keeps clear of the pavilion, the walls and the other clumps.
 
 - **On by default.** The setting **Plants** has **Varied** and **Fixed**. **Fixed** is the single row of five equal groups from before.
 - **Mailbox 763** names the planting, from 1 to 12. With 0 the level picks one from the clock.

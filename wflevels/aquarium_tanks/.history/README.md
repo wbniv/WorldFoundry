@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2027-01-01](https://github.com/wbniv/WorldFoundry/commit/97e0a9ce0) | Document mailboxes in JavaScript, a build without the font, and varied plants |
 | [2026-12-29](https://github.com/wbniv/WorldFoundry/commit/5b071626d) | Android APKs are built in a container, and the release gate requires it |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/bd5b0b458) | Docs: check plan statuses, TODO.md and long guides against the code |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/85370c3dd) | Docs: sweep TODO.md, HOWTOs and level READMEs against the current tree |
@@ -11,6 +12,11 @@
 | [2026-10-02](https://github.com/wbniv/WorldFoundry/commit/9cef6dded) | Integrate aquarium tanks, feeding, and flowing betta fins |
 
 <!--history-meta v1
+97e0a9ce0	author	Will Norris
+97e0a9ce0	added	9
+97e0a9ce0	deleted	0
+97e0a9ce0	files	1
+97e0a9ce0	body	Written ahead of the code on this branch, for the tank on the unlock\npage of the TM.30 assistant and the two other betta tanks.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqRMVFiTqSLP43c4ZSn
 5b071626d	author	Will Norris
 5b071626d	added	1
 5b071626d	deleted	2

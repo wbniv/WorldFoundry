@@ -2,7 +2,7 @@
   "level": "tm30_betta",
   "settings": {
     "type": "BettaSettings",
-    "owner": 33,
+    "owner": 38,
     "fields": {
       "Speed": 132
     },
@@ -38,14 +38,19 @@
     "front-collider": 23,
     "rim": 24,
     "floor": 25,
-    "broad-leaf-plants": 26,
-    "siam-pavilion": 27,
-    "stand": 28,
-    "room-backdrop": 29,
-    "AmbientLight": 30,
-    "LookClose": 31,
-    "cs_close": 32,
-    "BettaSettings": 33
+    "plant-clump-0": 26,
+    "plant-clump-1": 27,
+    "plant-clump-2": 28,
+    "plant-clump-3": 29,
+    "plant-clump-4": 30,
+    "plant-clump-5": 31,
+    "siam-pavilion": 32,
+    "stand": 33,
+    "room-backdrop": 34,
+    "AmbientLight": 35,
+    "LookClose": 36,
+    "cs_close": 37,
+    "BettaSettings": 38
   },
   "mailboxes": {
     "init": 600,
@@ -169,9 +174,9 @@
   "seahorses": null,
   "animal": "betta",
   "spawn": [
-    0,
-    -0.2,
-    2.5
+    -1.35,
+    -0.98,
+    2.05
   ],
   "bottom": 1.56,
   "top": 3.9,

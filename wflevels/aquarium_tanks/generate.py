@@ -20,6 +20,7 @@ from models import COLORS as ANIMAL_COLORS, JELLY_OPACITY, jelly, models
 from urchin import COLORS as URCHIN_COLORS, TEXTURE as URCHIN_TEXTURE, urchin, tube_foot, spine_specs, spine_mesh, PIVOT_SPINES, write_texture as write_urchin_texture
 import goby
 import tank_settings
+import clumps
 import seahorse
 from planting import COLORS as PLANT_COLORS, planting
 from temple import COLORS as TEMPLE_COLORS, pavilion
@@ -343,6 +344,9 @@ if C.KIND=='plants':
         obj=actor(mesh.name,mesh)
         box_fields(obj,(-5.95,-1.45,SAND,5.95,1.45,WATER))
 elif C.KIND=='betta':
+    for mesh in clumps.meshes(Mesh,SAND):
+        obj=actor(mesh.name.replace('_','-'),mesh)
+        obj['wf_Visibility Mailbox']=clumps.FIRST+int(mesh.name[-1])
     plants=Mesh('broad_leaves')
     for k,x in enumerate([-5.25,-1.65,2.9,4.0,5.0]):
         for j in range(3):
@@ -358,8 +362,11 @@ elif C.KIND=='betta':
                 plants.face([base,left,tip,right],'leaf_hi' if j%2 else 'leaf')
                 plants.face([right,tip,left,base],'leaf')
                 plants.tube([base,tip],.016,'stem',4)
-    actor('broad-leaf-plants',plants)
-    actor('siam-pavilion',pavilion(),(-3.60,1.13,SAND))
+    # The row of before is the choice Fixed of the setting Plants.
+    if not hasattr(C,'SETUPS'):
+        actor('broad-leaf-plants',plants)['wf_Visibility Mailbox']=clumps.ROW
+    PAVILION=(-3.60,1.13)
+    actor('siam-pavilion',pavilion(),(*PAVILION,SAND))
 elif C.KIND=='jellyfish':
     # Rounded backdrop framing is visual; controls use conservative box bounds.
     curves=Mesh('curved_backdrop')
@@ -421,6 +428,7 @@ if C.KIND in ('plants','jellyfish'):
 TANK_SETTINGS=LEVEL in tank_settings.TANKS
 if TANK_SETTINGS:
     settings=tank_settings.place(bpy,REPO,LEVEL)
+    settings['wf_Show framerate']=getattr(C,'FRAMERATE',1)
     tank_settings.raise_speed_caps(player, LEVEL)
 elif C.KIND in ('betta','lionfish','arowana'):
     settings=bpy.data.objects.new('LevelSettings',None)
@@ -622,6 +630,15 @@ if C.KIND=='plants':
         if not ANIMALS:tick+=' pt-cycle-tick\n'
     tick+=' ;\n'
 
+if C.KIND=='betta':
+    setups=getattr(C,'SETUPS',None)
+    plants_forth=clumps.forth(
+        setups['plants'] if setups else clumps.plantings(clumps.meshes(Mesh,SAND),PAVILION),
+        [indices[f'plant-clump-{k}'] for k in range(len(clumps.STALKS))],
+        [(indices['siam-pavilion'],*place) for place in setups['places']] if setups else (),
+        None if setups else (indices[tank_settings.type_name(LEVEL)],tank_settings.fields(REPO,LEVEL)['Plants']))
+    assert tick.startswith(': tk-director-tick\n')
+    tick=plants_forth+tick.replace(': tk-director-tick\n',': tk-director-tick\n pl-tick\n',1)
 player_core=plant_player_core if C.KIND=='plants' else core
 player['wf_Script']=header+player_core+'\ntk-player-tick\n'
 bpy.data.objects['Director']['wf_Script']=header+core+pose+setup+feeding+tick+'\ntk-director-tick\n'

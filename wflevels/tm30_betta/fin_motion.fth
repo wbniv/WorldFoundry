@@ -1,5 +1,6 @@
 \ Fin roots use UV weight zero; native motion bends free edges from cached rest poses.
 \ Game tuning, not measured biological frequencies. Independent bounded clocks.
+: tb-show 1031 ;   \ also in patrol.fth
 : bf-motion
   5 profile-begin
   tk-vx tk@ abs tk-vy tk@ abs + tk-vz tk@ abs + tk-speed / 1 min
@@ -13,6 +14,7 @@
   bf-spread tk@ 0 <= if .72 bf-spread tk! then
   .72 bf-drive tk@ .12 * - bf-turn tk@ abs .30 * +
   tk-dart tk@ 0 > if drop 1.03 then
+  tb-show read-mailbox if drop 1.05 then      \ patrol.fth: it stays before you and shows its fins
   bf-spread tk@ - tk-dt@ 4 * 1 min * bf-spread tk@ + bf-spread tk!
   5 profile-end ;
 : bf-fins
