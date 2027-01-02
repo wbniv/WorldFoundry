@@ -1009,7 +1009,9 @@
     "source": "docs/release-2/captures/spawn-study.png",
     "inputs": [
       "wflevels/spawn_study/generate.py",
-      "wflevels/spawn_study-standalone.iff"
+      "wflevels/spawn_study-standalone.iff",
+      "wflevels/spawn_study/capture.py",
+      "wflevels/spawn_study/spawn_study-standalone.iff.txt"
     ],
     "width": 1600,
     "quality": 95,
@@ -1019,7 +1021,9 @@
     "source": "docs/release-2/captures/spawn-study.png",
     "inputs": [
       "wflevels/spawn_study/generate.py",
-      "wflevels/spawn_study-standalone.iff"
+      "wflevels/spawn_study-standalone.iff",
+      "wflevels/spawn_study/capture.py",
+      "wflevels/spawn_study/spawn_study-standalone.iff.txt"
     ],
     "width": 1280,
     "quality": 93,

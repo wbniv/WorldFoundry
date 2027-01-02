@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/a5dc48b94) | Document verified per-object settings and group mailbox writes with scene debugging |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/8ac301d82) | Show Virtual gamepad first on the Touch controls card |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/0f405312e) | Use texture option 17 and resource lifetime option 22 on the release page |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/6adaa2385) | Compare 50 more release card designs for textures, resource lifetimes and touch controls |
@@ -27,6 +28,10 @@
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/1e3e9f92e) | Plan dedicated artwork for every World Foundry 2.0 card |
 
 <!--history-meta v1
+a5dc48b94	author	Will Norris
+a5dc48b94	added	3
+a5dc48b94	deleted	4
+a5dc48b94	files	1
 8ac301d82	author	Will Norris
 8ac301d82	added	5
 8ac301d82	deleted	5

@@ -34,6 +34,53 @@ function sun(x,y,s){
     path('M-160 90V69L-7 -13 160 80V90Z',N,0,K);
   });
 }
+// Compact silhouettes of the three studio actors used in the feature diagrams.
+function ringtail(x,y,s){
+  at(x,y,s,()=>{
+    const tail='M22 49 C140 36 116 -142 -23 -104';
+    path(tail,K,31);path(tail,I,29);path(tail,K,29,N,'16 32');
+    dot(0,35,44,D);dot(0,40,30,I);
+    for(const side of [-1,1]){
+      dot(side*50,-44,20,I);dot(side*50,-44,13,K);
+      box(side*26-21,63,42,20,D,K,10,3);
+    }
+    dot(0,-19,57,I);
+    for(const side of [-1,1]){
+      dot(side*25,-23,25,K);dot(side*25,-23,15,G);
+      dot(side*25,-23,10,K);dot(side*25-4,-27,4,I);
+      line(side*7,-39,side*39,-53,I,8);
+    }
+    dot(0,3,17,I);dot(0,2,9,K);
+    path('M-11 14 Q0 25 11 14',K,4);
+  });
+}
+function chameleon(x,y,s){
+  at(x,y,s,()=>{
+    path('M15 44 C110 94 117 -13 76 5 C50 17 71 48 80 28',M,16);
+    dot(0,32,40,M);dot(0,43,28,G);
+    path('M-49 -32 Q-12 -60 17 -92 L38 -25Z',M,5,M);
+    box(-62,-52,117,76,M,N,37);
+    for(const side of [-1,1]){
+      dot(side*30-4,-38,29,M);dot(side*30-4,-38,21,G);
+      dot(side*30,-38,14,K);dot(side*30+3,-43,5,I);
+      box(side*23-18,62,36,18,M,N,8);
+    }
+    path('M-36 -9 Q-8 15 22 -6',K,5);
+  });
+}
+function gnome(x,y,s){
+  at(x,y,s,()=>{
+    for(const side of [-1,1]){
+      box(side*27-22,57,44,24,K,I,11);
+      dot(side*52,28,17,M);
+    }
+    box(-49,-12,98,73,B,N,22);
+    path('M-54 -25 Q-55 24 0 55 Q55 24 54 -25Z',I,5,I);
+    path('M-59 -22 Q-51 -91 38 -103 Q24 -74 60 -22Z',R,6,R);
+    line(-57,-22,57,-22,R,15);dot(38,-103,12,G);
+    dot(0,-11,21,G);path('M-19 13 Q0 3 19 13',K,4);
+  });
+}
 function robot(x,y,s=1,c=R){
   at(x,y,s,()=>{
     line(0,-65,0,-100,G,8);dot(0,-101,10,B);
@@ -262,7 +309,7 @@ card('Track two axes',()=>{
 });
 card('Watch the landing',()=>{
   path('M60 76Q180 76 290 245Q414 84 538 245Q606 165 704 245',M,6,N,'8 10');
-  line(54,247,725,247,D,5);robot(290,175,.84);
+  line(54,247,725,247,D,5);ringtail(290,175,.84);
   tag(573,82,'Z = 0.00',G,213);
   path('M463 82H418L327 244',G,3);dot(327,244,8,G);
   transport(390,330,1,1.23);
@@ -287,11 +334,11 @@ card('Transport and playhead',()=>{
   tag(170,231,'Z = 2.50',G,189);
 });
 group='live-object-changes';number=0;
-card('Ember moves as its X position changes in the editor',()=>{
+card('A chameleon moves as its X position changes in the editor',()=>{
   for(const [i,x] of [186,594].entries()){
     box(x-142,44,284,223,K,i?M:D);
     line(x-113,232,x+113,232,D,4);
-    robot(x+(i?51:-51),161,.84);
+    chameleon(x+(i?51:-51),161,.84);
     tag(x,323,i?'X = 2':'X = 0',i?M:I,166);
   }
   arrow(352,156,428,156,G);
@@ -706,7 +753,7 @@ card('Resource lanes',()=>{
   timeAxis();
 });
 card('Texture outlives its owner',()=>{
-  robot(134,133,.8);tex(134,297,.43);
+  gnome(134,133,.8);tex(134,297,.43);
   lifetime(249,132,504);lifetime(249,295,707,true);
   txt(381,85,'Actor',M);txt(407,248,'Texture',G);
   line(504,165,504,350,D,3,'6 8');

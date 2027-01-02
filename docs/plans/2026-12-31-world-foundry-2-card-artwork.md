@@ -174,15 +174,23 @@ The current phone capture shows the directional stick, four action buttons and S
 | **07 · Direction and tap**<br><img src="2026-12-31-world-foundry-2-card-artwork/touch-07.svg" width="352" alt="Direction and tap"> | **08 · Reach zones**<br><img src="2026-12-31-world-foundry-2-card-artwork/touch-08.svg" width="352" alt="Reach zones"> |
 | **09 · Controller overlay**<br><img src="2026-12-31-world-foundry-2-card-artwork/touch-09.svg" width="352" alt="Controller overlay"> | **10 · Move and press together**<br><img src="2026-12-31-world-foundry-2-card-artwork/touch-10.svg" width="352" alt="Move and press together"> |
 
+## Character lineup
+
+Use **←**, **→** or **Space** to cycle through portraits in [the study](../../wflevels/spawn_study/README.md). Press **↓** for the whole cast. Each portrait uses the same template as its counterpart in the lineup.
+
+| Gnome | Ember | Pepe | Chameleon | Lemur |
+|---|---|---|---|---|
+| ![Gnome](2026-12-31-world-foundry-2-card-artwork/characters/Gnome.webp) | ![Ember](2026-12-31-world-foundry-2-card-artwork/characters/Ember.webp) | ![Pepe](2026-12-31-world-foundry-2-card-artwork/characters/Pepe.webp) | ![Chameleon](2026-12-31-world-foundry-2-card-artwork/characters/Chameleon.webp) | ![Lemur](2026-12-31-world-foundry-2-card-artwork/characters/Lemur.webp) |
+
 ## Editor artwork
 
 Approved for the gallery. Keep the selected actor close-up and the position diagram with its editor view.
 
-Ember is a single editable actor built from the Robot lineup meshes. The close-up uses a scratch level in the browser editor. Select Ember in the outliner to see its properties. Keep the study out of the demo list.
+Ember is the dragon from Character lineup. Its horns, wings and body form one editable actor. The close-up uses a scratch level in the browser editor. Select Ember in the outliner to see its properties. Keep the editor scratch level out of the demo list.
 
 | Actor editing | Live object changes |
 |---|---|
-| <img src="../release-2/media/actor-editing.webp" width="352" alt="Ember selected in wf-edit"> | <img src="../release-2/media/live-object-changes-diagram.svg" width="352" alt="Moving Ember along X"> |
+| <img src="../release-2/media/actor-editing.webp" width="352" alt="Ember selected in wf-edit"> | <img src="../release-2/media/live-object-changes-diagram.svg" width="352" alt="Moving the chameleon along X"> |
 
 To recapture, build the web editor and levtree, then run these commands from the repository root with Playwright and Chrome installed. Pass `--editor` and `--levtree` for alternate build locations. Check the selection, properties and framing before refreshing the media lock.
 
@@ -262,7 +270,7 @@ Only visible cards appear below. To restore a hidden card, change its `enabled` 
 | <img src="2026-12-31-world-foundry-2-card-artwork/transform-gizmos.svg" width="352" alt="Three translation axes and a rotation about the upright axis."> | **Transform gizmos** · Diagram<br>Axis handles meet at the pivot. The arc shows a rotation around Z. Compare the [editor capture](../../tests/screenshots/wfedit_gizmo.png).<br>**Brief** · Wrap a selected mesh in labelled axis handles and a rotation arc. Ghost the starting pose and mark the pivot. |
 | <img src="2026-12-31-world-foundry-2-card-artwork/undo-and-redo.svg" width="352" alt="Reverse and replay a change to the orientation of one object."> | **Undo and redo** · Diagram<br>Reverse and replay a change to the orientation of one object.<br>**Brief** · Draw three object poses along an edit history. Trace one undo and a forward redo with separate arrows. |
 | <img src="../release-2/media/actor-editing.webp" width="352" alt="Ember selected in wf-edit with the transform gizmo and properties visible."> | **Actor editing** · Capture<br>Ember selected in wf-edit with the transform gizmo and properties visible. |
-| <img src="../release-2/media/scene-debugging.svg" width="352" alt="Ember pauses at landing with Z at zero, a dotted bounce path and playback controls."> | **Scene debugging** · Diagram<br>[18 · Watch the landing](#scene-debugging-alternatives-1120)<br>The debug bridge also supports mailbox writes.<br>Ember pauses at landing with Z at zero, a dotted bounce path and playback controls. |
+| <img src="../release-2/media/scene-debugging.svg" width="352" alt="A ring-tailed lemur pauses at landing with Z at zero, a dotted bounce path and playback controls."> | **Scene debugging** · Diagram<br>[18 · Watch the landing](#scene-debugging-alternatives-1120)<br>The debug bridge also supports mailbox writes.<br>A ring-tailed lemur pauses at landing with Z at zero, a dotted bounce path and playback controls. |
 
 ### Engine
 
@@ -275,9 +283,9 @@ Only visible cards appear below. To restore a hidden card, change its `enabled` 
 | <img src="../release-2/media/per-object-scale.webp" width="352" alt="Three instances of one pine mesh at 0.6×, 1× and 1.5× scale on identical bases."> | **Per-object scale** · Engine capture<br>Three instances of one pine mesh at 0.6×, 1× and 1.5× scale on identical bases. |
 | <img src="../release-2/media/frame-stepping-diagram.svg" width="352" alt="Debug playback controls paused at frame 42"> | **Frame stepping** · Diagram<br>Pause, advance one frame and resume playback. [Engine view](../release-2/media/frame-stepping.webp) |
 | <img src="../release-2/media/embedded-rendering.webp" width="352" alt="Moon Site 01 with its overview map during the countdown."> | **Embedded rendering** · Engine capture<br>Moon Site 01 with its overview map during the countdown. |
-| <img src="../release-2/media/live-object-changes-diagram.svg" width="352" alt="Changing X moves Ember to the right. Editor view shows a platform being edited."> | **Live object changes** · Diagram<br>Changing X moves Ember to the right. Editor view shows a platform being edited. |
+| <img src="../release-2/media/live-object-changes-diagram.svg" width="352" alt="Changing X moves the chameleon to the right. Editor view shows a platform being edited."> | **Live object changes** · Diagram<br>Changing X moves the chameleon to the right. Editor view shows a platform being edited. |
 | <img src="../release-2/media/texture-memory.svg" width="352" alt="After upload, the CPU slot is empty and the GPU keeps the patterned texture."> | **Texture memory** · Diagram<br>[17 · Unpin the source](#texture-memory-alternatives-1130)<br>After upload, the CPU slot is empty and the GPU keeps the patterned texture. |
-| <img src="../release-2/media/resource-diagnostics.svg" width="352" alt="The actor’s lifetime ends while its texture remains live beyond the dotted line."> | **Resource diagnostics** · Diagram<br>[22 · Texture outlives its owner](#resource-diagnostics-alternatives-1130)<br>The actor’s lifetime ends while its texture remains live beyond the dotted line. |
+| <img src="../release-2/media/resource-diagnostics.svg" width="352" alt="The gnome’s lifetime ends while its texture remains live beyond the dotted line."> | **Resource diagnostics** · Diagram<br>[22 · Texture outlives its owner](#resource-diagnostics-alternatives-1130)<br>The gnome’s lifetime ends while its texture remains live beyond the dotted line. |
 | <img src="2026-12-31-world-foundry-2-card-artwork/memory-checks.svg" width="352" alt="The first overrun crosses a buffer boundary into its guard."> | **Memory checks** · Diagram<br>The first overrun crosses a buffer boundary into its guard.<br>**Brief** · Draw a write crossing the end of a buffer into a patterned guard region. Flag the first invalid byte. |
 | <img src="2026-12-31-world-foundry-2-card-artwork/level-memory-budgets.svg" width="352" alt="An override changes the video allocation without changing the other pool."> | **Level memory budgets** · Diagram<br>An override changes the video allocation without changing the other pool.<br>**Brief** · Compare the same level’s allocation bars before and after a video memory override. Label only verified sizes. |
 
@@ -311,7 +319,7 @@ Only visible cards appear below. To restore a hidden card, change its `enabled` 
 | <img src="2026-12-31-world-foundry-2-card-artwork/remote-input.svg" width="352" alt="Holding right and pressing up produces a right-angle path."> | **Remote input** · Diagram<br>Holding right and pressing up produces a right-angle path.<br>**Brief** · Translate a short press, hold and release sequence into a path through a top-down room. |
 | <img src="2026-12-31-world-foundry-2-card-artwork/actor-mailboxes.svg" width="352" alt="An actor requests a mailbox from another actor, which returns a value."> | **Actor mailboxes** · Diagram<br>An actor requests a mailbox from another actor, which returns a value.<br>**Brief** · Trace a read from actor A to a highlighted slot on actor B. Point the value arrow back to A. |
 | <img src="2026-12-31-world-foundry-2-card-artwork/collision-reports.svg" width="352" alt="Two actors touch at a shared contact point."> | **Collision reports** · Diagram<br>Two actors touch at a shared contact point.<br>**Brief** · Freeze two touching shapes. Mark the contact point and connect each actor to its recorded collision fields. |
-| <img src="../release-2/media/spawn-templates.webp" width="352" alt="Four robots share a chassis template and use different shells."> | **Spawn templates** · Engine capture<br>Four robots share a chassis template and use different shells. |
+| <img src="../release-2/media/spawn-templates.webp" width="352" alt="A gnome, a dragon, Pepe, a chameleon and a lemur share a glowing badge template."> | **Spawn templates** · Engine capture<br>A gnome, a dragon, Pepe, a chameleon and a lemur share a glowing badge template. |
 | <img src="2026-12-31-world-foundry-2-card-artwork/display-dimensions.svg" width="352" alt="One control stays pinned to the bottom right as screen dimensions change."> | **Display dimensions** · Diagram<br>One control stays pinned to the bottom right as screen dimensions change.<br>**Brief** · Draw the same anchored control inside portrait and landscape frames. Indicate the queried width and height. |
 
 ### Languages
@@ -371,7 +379,7 @@ All **71 demos** have a selected picture in the [demo gallery](../release-2/demo
 | **World Foundry baseline**<br><img src="../release-2/media/baseline.webp" width="394" alt="World Foundry baseline"><br>**Keep** · The player and grid establish the scale of the scene. | **PILOT demo**<br><img src="../release-2/media/pilot_demo.webp" width="394" alt="PILOT demo"><br>**Keep** · The player stands on the test platform. The script changes gold internally. |
 | **Marigold Plaza**<br><img src="../release-2/media/mexican_cuckoo_village.webp" width="394" alt="Marigold Plaza"><br>**Keep** · Explore an early block model of a Mexican clock village beside Lake Pátzcuaro. | **Yak gait**<br><img src="../release-2/media/yak_gait_study.webp" width="394" alt="Yak gait"><br>**Keep** · Check a yak’s four-leg walking sequence against striped ground. |
 | **Idle aquarium**<br><img src="../release-2/media/aquarium_idle.webp" width="394" alt="Idle aquarium"><br>**Keep** · Observe how the clownfish moves without player input. | **Impasto study**<br><img src="../release-2/media/impasto_study.webp" width="394" alt="Golden sun above blue waves"><br>**New** · [Recreate the study](../../wflevels/impasto_study/README.md) with a moving light and adjustable relief. |
-| **Robot lineup**<br><img src="../release-2/media/spawn_study.webp" width="394" alt="Four robots on illuminated plinths"><br>Compare the [World Foundry study](../../wflevels/spawn_study/README.md) with the [original render](2026-12-31-world-foundry-2-card-artwork/spawn-templates.webp). | |
+| **Character lineup**<br><img src="../release-2/media/spawn_study.webp" width="394" alt="Five characters on illuminated plinths"><br>Use the [World Foundry study](../../wflevels/spawn_study/README.md) to switch between the full cast and five individual portraits. | |
 | **Modeled reef · anime**<br><img src="../release-2/media/style_geom_anime.webp" width="394" alt="Modeled reef · anime"><br>**Keep** · See illustrated textures on reef geometry. | **Modeled reef · realistic**<br><img src="../release-2/media/style_geom_realistic.webp" width="394" alt="Modeled reef · realistic"><br>**Keep** · Compare realistic textures on the modeled reef. |
 
 ### Scenes · 5

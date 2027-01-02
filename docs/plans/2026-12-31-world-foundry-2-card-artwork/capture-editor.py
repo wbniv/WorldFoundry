@@ -1,4 +1,4 @@
-"""Capture the selected robot in a local wf-edit web build."""
+"""Capture the selected dragon in a local wf-edit web build."""
 
 import argparse
 import base64
@@ -14,7 +14,9 @@ from playwright.sync_api import sync_playwright
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--editor", type=Path, default=Path("build-web-edit"))
-parser.add_argument("--levtree", default="wftools/levtree-rs/target/release/levtree")
+parser.add_argument(
+    "--levtree", default="build-docker/web-edit-levtree/release/levtree"
+)
 args = parser.parse_args()
 folder = args.editor.resolve()
 out = Path("build-docker/editor_actor")
@@ -45,13 +47,25 @@ with sync_playwright() as p:
     t = b.new_page(viewport={"width": 1480, "height": 810})
     t.on("pageerror", lambda e: print("error:", str(e)[:260]))
 
+    t.set_default_timeout(180000)
+    t.on(
+        "console", lambda msg: print(msg.text[:170]) if "[bridge]" in msg.text else None
+    )
+
     def boot(route):
-        html = (
-            (folder / "wf-edit.html")
-            .read_text()
-            .replace("args=[", 'args=["--select=11",')
-            .replace("onRuntimeInitialized:()=>{", "onRuntimeInitialized:()=>{" + js)
+        html = (folder / "wf-edit.html").read_text()
+        # The Emscripten build may minify whitespace in the browser shell.
+        html, select = re.subn(
+            r"\bargs\s*=\s*\[", 'args=["--select=11",', html, count=1
         )
+        html, inject = re.subn(
+            r"onRuntimeInitialized:\s*\(\)\s*=>\s*\{",
+            lambda m: m.group(0) + js + "window.loadedEmber=true;",
+            html,
+            count=1,
+        )
+        if not select or not inject:
+            raise RuntimeError("Unexpected wf-edit shell")
         route.fulfill(body=html, content_type="text/html")
 
     t.route(re.compile(r"/wf-edit[.]html"), boot)
@@ -60,6 +74,7 @@ with sync_playwright() as p:
         + str(server.server_port)
         + "/wf-edit.html?leveltree=/level/Ember.lev&level=/Ember.iff&wfenv=WF_EDIT_AUTO_SELECT=11"
     )
+    t.wait_for_function("window.loadedEmber")
     t.wait_for_timeout(8000)
     # Move the floating frame counter to the bottom edge for publication.
     t.mouse.move(330, 76)

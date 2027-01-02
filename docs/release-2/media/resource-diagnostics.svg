@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="780" height="400" viewBox="0 0 780 400" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" stroke-linejoin="round" stroke-linecap="round"><title>Texture outlives its owner</title>
 <rect x="0" y="0" width="780" height="400" rx="0" fill="#343359" stroke="none" stroke-width="4"/>
 <g transform="translate(134 133) rotate(0) scale(0.8)">
-<path d="M0 -65L0 -100" stroke="#ffd598" stroke-width="8" fill="none" stroke-dasharray="none"/>
-<circle cx="0" cy="-101" r="10" fill="#8edcff" stroke="none" stroke-width="4"/>
-<rect x="-47" y="55" width="38" height="29" rx="7" fill="#10202a" stroke="#77909d" stroke-width="4"/>
-<rect x="-71" y="1" width="24" height="45" rx="12" fill="#ffd598" stroke="none" stroke-width="4"/>
-<rect x="9" y="55" width="38" height="29" rx="7" fill="#10202a" stroke="#77909d" stroke-width="4"/>
-<rect x="47" y="1" width="24" height="45" rx="12" fill="#ffd598" stroke="none" stroke-width="4"/>
-<rect x="-48" y="-8" width="96" height="73" rx="16" fill="#ff765c" stroke="#10202a" stroke-width="4"/>
-<rect x="-65" y="-78" width="130" height="79" rx="18" fill="#ff765c" stroke="#10202a" stroke-width="4"/>
-<rect x="-53" y="-62" width="106" height="48" rx="10" fill="#10202a" stroke="none" stroke-width="4"/>
-<rect x="-31" y="-52" width="14" height="28" rx="7" fill="#8edcff" stroke="none" stroke-width="4"/>
-<rect x="17" y="-52" width="14" height="28" rx="7" fill="#8edcff" stroke="none" stroke-width="4"/>
+<rect x="-49" y="57" width="44" height="24" rx="11" fill="#10202a" stroke="#f2ede6" stroke-width="4"/>
+<circle cx="-52" cy="28" r="17" fill="#83edc4" stroke="none" stroke-width="4"/>
+<rect x="5" y="57" width="44" height="24" rx="11" fill="#10202a" stroke="#f2ede6" stroke-width="4"/>
+<circle cx="52" cy="28" r="17" fill="#83edc4" stroke="none" stroke-width="4"/>
+<rect x="-49" y="-12" width="98" height="73" rx="22" fill="#8edcff" stroke="none" stroke-width="4"/>
+<path d="M-54 -25 Q-55 24 0 55 Q55 24 54 -25Z" stroke="#f2ede6" stroke-width="5" fill="#f2ede6" stroke-dasharray="none"/>
+<path d="M-59 -22 Q-51 -91 38 -103 Q24 -74 60 -22Z" stroke="#ff765c" stroke-width="6" fill="#ff765c" stroke-dasharray="none"/>
+<path d="M-57 -22L57 -22" stroke="#ff765c" stroke-width="15" fill="none" stroke-dasharray="none"/>
+<circle cx="38" cy="-103" r="12" fill="#ffd598" stroke="none" stroke-width="4"/>
+<circle cx="0" cy="-11" r="21" fill="#ffd598" stroke="none" stroke-width="4"/>
+<path d="M-19 13 Q0 3 19 13" stroke="#10202a" stroke-width="4" fill="none" stroke-dasharray="none"/>
 </g>
 <g transform="translate(134 297) rotate(0) scale(0.43)">
 <rect x="-82" y="-82" width="164" height="164" rx="9" fill="#10202a" stroke="#f2ede6" stroke-width="4"/>

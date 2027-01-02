@@ -14,10 +14,10 @@
   "actor-editing": {
     "crop": "1480x784+0+0",
     "input_hashes": {
-      "docs/plans/2026-12-31-world-foundry-2-card-artwork/capture-editor.py": "c237088f6b8775927aca26572f980be27e47d7fcf3f750673eead5ba2ea3a5ce",
-      "docs/plans/2026-12-31-world-foundry-2-card-artwork/editor-actor.py": "303086cbd097cea8d86e16670c96e0cd1991de028b08dde1f69d1a9d3d8d9bc1",
+      "docs/plans/2026-12-31-world-foundry-2-card-artwork/capture-editor.py": "98a3bb34096d80bc643e8f5837f1b99fda90677b7489c7675ddc99ef227363f0",
+      "docs/plans/2026-12-31-world-foundry-2-card-artwork/editor-actor.py": "b18eb5d9570dde556eec4000355d92750a23b733ffb5f03281b43162dfcb2067",
       "engine/wf_edit/main.cc": "0b17c8bed9a1efc77f41a1cafe703eb7aa6eb4ffb4ad42635bdae91d734a6a15",
-      "wflevels/spawn_study/generate.py": "a5ff5844fa9c3a9fdfba9cfb7415908d3c846a6560f25b9bd7236b5750debb44",
+      "wflevels/spawn_study/generate.py": "47782d269f74a9f627b074ca277bee9581e8bd928a9ae121c46505635ca8d1ae",
       "wflevels/spawn_study/spawn_study-standalone.iff.txt": "9a62e2dfad62cad561bb5fe58f1d4f48db5c7d04934e33bec10e4d1b7863a16e"
     },
     "inputs": [
@@ -27,10 +27,10 @@
       "wflevels/spawn_study/spawn_study-standalone.iff.txt",
       "engine/wf_edit/main.cc"
     ],
-    "output_hash": "2da4b5f97211a3d1cdc654804832bc419991f7795cb20ed8a30faac2b257d435",
+    "output_hash": "79dfc019da89bbbe78288c2a7ad4550ad8ba20a96cddf0c2286369ef2d8b89b4",
     "quality": 94,
     "source": "docs/release-2/captures/editor-ember.png",
-    "source_hash": "d5b98cc8a9fa8daa08d5c173f95e403769e573945e3edcdddc50af6f3b306789",
+    "source_hash": "33fe73da27e81ec0104917a1fb462e1550916d162b06b4e02aac586f59567467",
     "width": 1480
   },
   "actor-mailboxes": {
@@ -207,7 +207,7 @@
   },
   "automatic-tv-resolution": {
     "input_hashes": {
-      "docs/plans/2026-12-31-world-foundry-2-card-artwork/options.mjs": "46e83d35eba81ac416f1f375dcd003c0b46fa2bbe41b2144b0225fad797060a5"
+      "docs/plans/2026-12-31-world-foundry-2-card-artwork/options.mjs": "96c191a1eef156608ed51cab8097b6421ae493ed061bb663c778a71fa4284d6b"
     },
     "inputs": [
       "docs/plans/2026-12-31-world-foundry-2-card-artwork/options.mjs"
@@ -980,14 +980,14 @@
   },
   "live-object-changes-diagram": {
     "input_hashes": {
-      "docs/plans/2026-12-31-world-foundry-2-card-artwork/options.mjs": "46e83d35eba81ac416f1f375dcd003c0b46fa2bbe41b2144b0225fad797060a5"
+      "docs/plans/2026-12-31-world-foundry-2-card-artwork/options.mjs": "96c191a1eef156608ed51cab8097b6421ae493ed061bb663c778a71fa4284d6b"
     },
     "inputs": [
       "docs/plans/2026-12-31-world-foundry-2-card-artwork/options.mjs"
     ],
-    "output_hash": "6b3dfda1d023ef7ab5fad64483cb1a890a988c272e1ae5da80dee5a14eed1fc8",
+    "output_hash": "87ac82be3583ef547acdfe433daeec2498b38d375b31754d8bbcd778b049f1e0",
     "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/live-object-changes-01.svg",
-    "source_hash": "6b3dfda1d023ef7ab5fad64483cb1a890a988c272e1ae5da80dee5a14eed1fc8"
+    "source_hash": "87ac82be3583ef547acdfe433daeec2498b38d375b31754d8bbcd778b049f1e0"
   },
   "live-script-changes": {
     "input_hashes": {
@@ -1424,14 +1424,14 @@
   },
   "resource-diagnostics": {
     "input_hashes": {
-      "docs/plans/2026-12-31-world-foundry-2-card-artwork/options.mjs": "46e83d35eba81ac416f1f375dcd003c0b46fa2bbe41b2144b0225fad797060a5"
+      "docs/plans/2026-12-31-world-foundry-2-card-artwork/options.mjs": "96c191a1eef156608ed51cab8097b6421ae493ed061bb663c778a71fa4284d6b"
     },
     "inputs": [
       "docs/plans/2026-12-31-world-foundry-2-card-artwork/options.mjs"
     ],
-    "output_hash": "11b23b5959b711c1d212ff29d6e1f787fc860b019572b70c81bae724549aed53",
+    "output_hash": "194840886ef83cfd87472249f0a1d89cd49bda93e26c25c30e9d543690b32f02",
     "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/resources-22.svg",
-    "source_hash": "11b23b5959b711c1d212ff29d6e1f787fc860b019572b70c81bae724549aed53"
+    "source_hash": "194840886ef83cfd87472249f0a1d89cd49bda93e26c25c30e9d543690b32f02"
   },
   "room-bounds-warnings": {
     "input_hashes": {
@@ -1478,14 +1478,14 @@
   },
   "scene-debugging": {
     "input_hashes": {
-      "docs/plans/2026-12-31-world-foundry-2-card-artwork/options.mjs": "46e83d35eba81ac416f1f375dcd003c0b46fa2bbe41b2144b0225fad797060a5"
+      "docs/plans/2026-12-31-world-foundry-2-card-artwork/options.mjs": "96c191a1eef156608ed51cab8097b6421ae493ed061bb663c778a71fa4284d6b"
     },
     "inputs": [
       "docs/plans/2026-12-31-world-foundry-2-card-artwork/options.mjs"
     ],
-    "output_hash": "afb9d8383d2c9b8eb21d967a971e9f28f268a020150f70cd581a5fef69d992c0",
+    "output_hash": "42abfcdf326668d0fa62375046689dd59321ffae9e37f11f7fed196c129c2c8a",
     "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/debug-18.svg",
-    "source_hash": "afb9d8383d2c9b8eb21d967a971e9f28f268a020150f70cd581a5fef69d992c0"
+    "source_hash": "42abfcdf326668d0fa62375046689dd59321ffae9e37f11f7fed196c129c2c8a"
   },
   "seahorse_grid": {
     "crop": "420x220+110+135",
@@ -1646,33 +1646,41 @@
   "spawn-templates": {
     "crop": "1600x820+0+12",
     "input_hashes": {
-      "wflevels/spawn_study-standalone.iff": "b4e44fb2811d7a99c8cdf6f15e9b14af02fd69ec4afb37b368f345d0a4306715",
-      "wflevels/spawn_study/generate.py": "a5ff5844fa9c3a9fdfba9cfb7415908d3c846a6560f25b9bd7236b5750debb44"
+      "wflevels/spawn_study-standalone.iff": "70ef097c64e4a7e30aa77d52d655ede0e2700a58b57a5e44f1aa8a4a3acb4f88",
+      "wflevels/spawn_study/capture.py": "528cb0a542ad6fdf0b8145cb03f6f19c55a65749a2151765b1997a0640ff3111",
+      "wflevels/spawn_study/generate.py": "47782d269f74a9f627b074ca277bee9581e8bd928a9ae121c46505635ca8d1ae",
+      "wflevels/spawn_study/spawn_study-standalone.iff.txt": "9a62e2dfad62cad561bb5fe58f1d4f48db5c7d04934e33bec10e4d1b7863a16e"
     },
     "inputs": [
       "wflevels/spawn_study/generate.py",
-      "wflevels/spawn_study-standalone.iff"
+      "wflevels/spawn_study-standalone.iff",
+      "wflevels/spawn_study/capture.py",
+      "wflevels/spawn_study/spawn_study-standalone.iff.txt"
     ],
-    "output_hash": "eb819305fbafd7e11a790fb6f288bfb699c93e9aaba99779891ffd4ce030e8e6",
+    "output_hash": "9ae0788e3cf48c5de33481e1d3bde38acb7fa7a187b00cee434f3bbe51257d12",
     "quality": 95,
     "source": "docs/release-2/captures/spawn-study.png",
-    "source_hash": "5ff5d8161c5995590a995f502bf5459a3fbac463c7bec03f4045438b505d376f",
+    "source_hash": "d834a0187d1162839057bd533a619d94b59545ad89484b4d7ae4688c06379f1b",
     "width": 1600
   },
   "spawn_study": {
     "crop": "1600x820+0+12",
     "input_hashes": {
-      "wflevels/spawn_study-standalone.iff": "b4e44fb2811d7a99c8cdf6f15e9b14af02fd69ec4afb37b368f345d0a4306715",
-      "wflevels/spawn_study/generate.py": "a5ff5844fa9c3a9fdfba9cfb7415908d3c846a6560f25b9bd7236b5750debb44"
+      "wflevels/spawn_study-standalone.iff": "70ef097c64e4a7e30aa77d52d655ede0e2700a58b57a5e44f1aa8a4a3acb4f88",
+      "wflevels/spawn_study/capture.py": "528cb0a542ad6fdf0b8145cb03f6f19c55a65749a2151765b1997a0640ff3111",
+      "wflevels/spawn_study/generate.py": "47782d269f74a9f627b074ca277bee9581e8bd928a9ae121c46505635ca8d1ae",
+      "wflevels/spawn_study/spawn_study-standalone.iff.txt": "9a62e2dfad62cad561bb5fe58f1d4f48db5c7d04934e33bec10e4d1b7863a16e"
     },
     "inputs": [
       "wflevels/spawn_study/generate.py",
-      "wflevels/spawn_study-standalone.iff"
+      "wflevels/spawn_study-standalone.iff",
+      "wflevels/spawn_study/capture.py",
+      "wflevels/spawn_study/spawn_study-standalone.iff.txt"
     ],
-    "output_hash": "b7c1e60aae0f9ed58a55f7ef43c44b8c6dd976305e741a537051ae84c32cc1cb",
+    "output_hash": "975c6cc0f30d4b17a91188adaec53bff4da5747d36d4c213ef76fc0d0fe0e08d",
     "quality": 93,
     "source": "docs/release-2/captures/spawn-study.png",
-    "source_hash": "5ff5d8161c5995590a995f502bf5459a3fbac463c7bec03f4045438b505d376f",
+    "source_hash": "d834a0187d1162839057bd533a619d94b59545ad89484b4d7ae4688c06379f1b",
     "width": 1280
   },
   "static-mesh-batching": {
@@ -2455,7 +2463,7 @@
   },
   "texture-memory": {
     "input_hashes": {
-      "docs/plans/2026-12-31-world-foundry-2-card-artwork/options.mjs": "46e83d35eba81ac416f1f375dcd003c0b46fa2bbe41b2144b0225fad797060a5"
+      "docs/plans/2026-12-31-world-foundry-2-card-artwork/options.mjs": "96c191a1eef156608ed51cab8097b6421ae493ed061bb663c778a71fa4284d6b"
     },
     "inputs": [
       "docs/plans/2026-12-31-world-foundry-2-card-artwork/options.mjs"
@@ -2487,7 +2495,7 @@
   },
   "touch-controls-diagram": {
     "input_hashes": {
-      "docs/plans/2026-12-31-world-foundry-2-card-artwork/options.mjs": "46e83d35eba81ac416f1f375dcd003c0b46fa2bbe41b2144b0225fad797060a5"
+      "docs/plans/2026-12-31-world-foundry-2-card-artwork/options.mjs": "96c191a1eef156608ed51cab8097b6421ae493ed061bb663c778a71fa4284d6b"
     },
     "inputs": [
       "docs/plans/2026-12-31-world-foundry-2-card-artwork/options.mjs"
