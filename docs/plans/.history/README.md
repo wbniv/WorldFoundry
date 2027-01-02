@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/52fec5b8d) | Plan music for the sound-reactive demos in the WF 2.0 gallery, with a working browser prototype |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/26c726a0f) | Park the audio-reactive demo plan |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/57371ce13) | Plan a one-press demo of the audio-reactive screensavers with public domain music; close the Gompa horns |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/5c78eb67e) | Index the reusable Jolt physics proposal |
@@ -262,6 +263,11 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+52fec5b8d	author	Will Norris
+52fec5b8d	added	1
+52fec5b8d	deleted	0
+52fec5b8d	files	1
+52fec5b8d	body	Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPvBDrRFhhj8ZVgcfm
 26c726a0f	author	Will Norris
 26c726a0f	added	1
 26c726a0f	deleted	1

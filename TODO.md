@@ -8,6 +8,8 @@
 
 - [ ] Seed the data views with sample data so each view opens with something interesting to explore.
 
+- [ ] **Walden Ducks** · Animate the feet paddling and make swimming and turns more realistic. Match foot strokes to forward motion, gliding and changes of direction. [Level plan](docs/plans/2026-12-23-walden-ducks-level.md)
+
 - [ ] Decide whether to keep the **About sheets** card on the World Foundry 2.0 release page. Review [Cabinet of wonders](docs/plans/2027-01-02-feature-studies.md) alongside the card.
 
 - [ ] **Upgrade articulated performers with [POSE](docs/howto/pose-rigging.md).** See the [illustrated candidate catalog](docs/investigations/2026-12-21-pose-candidates.html). Verify bind axes, isolated joint pulses and contacts before converting each group.

@@ -63,7 +63,7 @@ export function music(pieces, first) {
     const piece = pieces[index];
     document.body.dataset.music = state;
     big.hidden = state!=='silent' && state!=='ended';
-    big.textContent = state==='ended' ? '▶ Play again' : '▶ Play with music';
+    big.textContent = state==='ended' ? '▶ Play again' : '▶ Play with music ♫';
     toggle.hidden = !big.hidden;
     toggle.disabled = state==='loading';
     toggle.textContent = {loading:'Loading…',playing:'❚❚ Pause',failed:'Try again'}[state] || '▶ Play';
