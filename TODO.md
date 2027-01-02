@@ -2,7 +2,7 @@
 
 ## Open
 
-- [T3] **Stop a release engine that spawns too many actors.** Past **Number Of Temporary Objects** a debug build stops with a message. A release build leaves an actor that the level does not own (`Level::AddObject` in `wfsource/source/game/level.cc`).
+- [T3] **Consider: should a release engine stop when a level spawns too many actors?** Will, 2027‑01‑03: not now; maybe, depending on how it fits the World Foundry philosophy. Past **Number Of Temporary Objects** a debug build stops with a message; a release build carries on with an actor the level does not own (`Level::AddObject`). First find out whether any released level can reach its limit. No engine change without Will’s go-ahead. [The case for and against](docs/plans/2026-12-30-loud-engine-limits.md#under-consideration-the-spawn-limit)
 
 - [ ] Revise the **Browser player** card on the World Foundry 2.0 release page. [Card definition](docs/release-2/features.js) · [Current artwork](docs/release-2/media/browser_player.webp)
 

@@ -41,6 +41,30 @@ Two faults in the containers came up on the way. `Array::end()` returned the beg
 
 - **Other arbitrary limits.** The order table, mailbox and render-object checks still use 10,000.
 
+## Under consideration: the spawn limit
+
+**Not approved.** Will, 2027‑01‑03: consider it, and explain how it fits the World Foundry philosophy.
+
+A level says how many extra actors it may have at once in **Number Of Temporary Objects**. When a script, generator or tool spawns one more, `Level::AddObject` finds no free slot. A debug build stops with “Too many temporary objects”. In a release build that check is compiled out, so the engine carries on with an actor that has no index and belongs to no room.
+
+**What the philosophy says** ([coding conventions, section 7](../coding-conventions.md)):
+
+| Principle | What it means here |
+|---|---|
+| Never hide a fault behind a fallback | Rules out dropping the spawn quietly, or logging it and going on. A release build does something close to that today, by accident |
+| Mistakes in level data are found during development, and the data is debugged by the time it ships | Points to **no change**: the debug build already names the fault, and a release build should not pay for checks on finished data |
+| The designer owns the numbers in the level | The stop must name the field to raise, and the engine must not grow the list by itself |
+
+**Why this limit may be an exception.** The second principle works when testing a level once shows its faults. A camera target is either there or missing. A spawn count depends on play: how often someone presses a button, or how long a screensaver has run. A level can pass every debug test and go past its limit a week later on a TV. The limits above became always-on for a similar reason, and a full actor list already stops every build with advice to raise this same field.
+
+**The case against.** Stopping means the app closes. On a TV that is worse to look at than an actor that misbehaves, if it misbehaves visibly at all. Nobody has yet seen a released level reach the limit.
+
+**What decides it:**
+
+1. Find the released levels that spawn actors, and the most each can have at once. Scripts can keep their own cap, as Loose cargo does with its six extra crates.
+2. If none can reach its limit, leave the engine alone: the debug check is enough, and the philosophy is satisfied as it stands.
+3. If one can, fix that level first. Then make the stop always-on, because play and not only data can reach the limit. It would be one `FatalError` in place of the assertion, run once for each spawn.
+
 ## How close the levels come
 
 Checked on 2026‑12‑30. Each level's see-through faces were counted from its `.lev` and mesh files, leaving out Mesh mattes, which never enter the queue. No setting can draw more than that. A temporary counter in the engine then measured the peak with every slider at its maximum, for the 33 levels with sliders. Where everything see-through was on screen, the two agree exactly: Blue Shrimp, Crabs, Tide Harbour, Bruegel, Faery Garden and Iceland.

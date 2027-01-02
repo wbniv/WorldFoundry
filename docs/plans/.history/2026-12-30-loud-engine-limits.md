@@ -1,10 +1,16 @@
 | Date | Change |
 |------|--------|
+| [2026-12-30](https://github.com/wbniv/WorldFoundry/commit/63d283054) | Walden Ducks: twelve ducklings hold 30 fps; engine limits run on cast1 |
 | [2026-12-30](https://github.com/wbniv/WorldFoundry/commit/b56dd8f0e) | Lamp costs on cast1, headroom under the engine limits, 10,000 actors |
 | [2026-12-30](https://github.com/wbniv/WorldFoundry/commit/8a4b1a073) | Engine limits: all five checks pass on the desktop |
 | [2026-12-30](https://github.com/wbniv/WorldFoundry/commit/41dde7e48) | Engine limits stop loudly in every build |
 
 <!--history-meta v1
+63d283054	author	Will Norris
+63d283054	added	22
+63d283054	deleted	4
+63d283054	files	1
+63d283054	body	Six launches with twelve ducklings, Paddle on and off, including two full\nfour-minute loops and the whistle. The new engine ran five Clocks levels on\ncast1; its own pack was put back and checked by hash.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPvBDrRFhhj8ZVgcfm
 b56dd8f0e	author	Will Norris
 b56dd8f0e	added	42
 b56dd8f0e	deleted	4
