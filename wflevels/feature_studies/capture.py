@@ -21,7 +21,9 @@ import {drawMeter} from './meter.js';
 const stack = location.hash==='#study_striker';
 // The pile poster shows 160 figures with the last ones still falling.
 const pile = location.hash==="#study_ragdoll_pile";
-const posterFrame = stack ? 92 : pile ? 300 : 2;
+// The cargo poster shows the load sliding off after a hard run to the top.
+const cargo = location.hash==="#study_cargo";
+const posterFrame = stack ? 92 : pile ? 300 : cargo ? 164 : 2;
 const canvas=document.querySelector('canvas');
 const meter=drawMeter(canvas);
 const name=location.hash.substring(1)+'-standalone.iff';
@@ -32,10 +34,14 @@ window.Module={canvas,noInitialRun:true,
   onRuntimeInitialized(){
     if(pair) window.views=pair.pairedView(canvas,'study_pair',bytes,['-L/'+name,'--no-fps'],msg=>{throw Error(msg)});
     Module.FS_createDataFile('/'+name,null,bytes,true,true,true);
-    Module.callMain(['-L/'+name,'-width=960','-height=540','--no-fps',...(stack || pile ? ['-rate60'] : []),...(pile ? ['--property=RagdollPileSettings.Figures=160'] : []),...(window.overrides || [])]);
+    Module.callMain(['-L/'+name,'-width=960','-height=540','--no-fps',...(stack || pile || cargo ? ['-rate60'] : []),...(pile ? ['--property=RagdollPileSettings.Figures=160'] : []),...(window.overrides || [])]);
   },
   postMainLoop(){
     if(stack && window.framesDrawn===60) Module._wf_write_mailbox(741,.74);
+    if(cargo && window.framesDrawn>=40 && window.framesDrawn<115) {
+      Module._wf_write_mailbox(714,1);
+      Module._wf_write_mailbox(741,5.5);
+    }
     window.stats=meter();
     if(window.wantReference){
       window.reference=canvas.toDataURL();

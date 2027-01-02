@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/2af4da17d) | Smooth the return to cards across viewport changes and verify mobile gallery navigation |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/9ece29187) | Ready the gallery with Ragdoll pile for publishing |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/827314f62) | Show Ember and Pepe in two live views of the same embedded study |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/9f5431c1b) | Park the PILOT language card and show the built Marigold Plaza |
@@ -22,6 +23,10 @@
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/5d964ecc1) | Give each scripting language a release card and track artwork by source |
 
 <!--history-meta v1
+2af4da17d	author	Will Norris
+2af4da17d	added	6
+2af4da17d	deleted	2
+2af4da17d	files	1
 9ece29187	author	Will Norris
 9ece29187	added	4
 9ece29187	deleted	4

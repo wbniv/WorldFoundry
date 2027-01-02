@@ -3,7 +3,7 @@
 ## Open
 
 - [T2] **Full Clocks pack on cast1.** It holds a temporary pack of 19 of the 28 clocks since 2027‑01‑02 (`J‑276be7e17639`): the full one (390 MB) needs about 1,400 MB free and 776 MB was left. About 600 MB went to something other than app files between 11:54 and 21:41 that day. Find what, free it with Will's word, then install. The Pixel and the tablet were disconnected and have the previous pack. [Plan](docs/plans/2026-12-12-mexican-cuckoo-village.md#next-step)
-- [T3] **Reusable Jolt physics: what is left.** Prove reuse with a moving platform that carries loose crates. Steps A to C and the remote test on cast2 are done. [Interface](docs/plans/2027-01-02-jolt-interface.md#later)
+- [T2] **Try Loose cargo on cast1.** The platform fix of 2027‑01‑02 is checked on desktop and in the browser only. Build it into a TV app, ride the tray, and measure the speed. Apps installed before then still have the old platform code. [Interface](docs/plans/2027-01-02-jolt-interface.md#later)
 - [T3] **Stop a release engine that spawns too many actors.** Past **Number Of Temporary Objects** a debug build stops with a message. A release build leaves an actor that the level does not own (`Level::AddObject` in `wfsource/source/game/level.cc`).
 
 - [ ] Revise the **Browser player** card on the World Foundry 2.0 release page. [Card definition](docs/release-2/features.js) · [Current artwork](docs/release-2/media/browser_player.webp)
@@ -123,6 +123,7 @@
 - [T4] **Redesign the shared Forth script loader** around parser/compiler boundaries, including arbitrary defining/immediate-word layouts; separate from the focused comment fix. [plan](docs/plans/2026-09-25-forth-comments-and-script-loading.md)
 - [T4] **Investigate transactional Forth hot-reload dictionary rollback and reclamation**; preserving an actor entry alone does not undo changed definitions. [plan](docs/plans/2026-09-25-forth-comments-and-script-loading.md)
 - [T3] **Forth diagnostics with source positions and token context** across initial loading and hot reload. [plan](docs/plans/2026-09-25-forth-comments-and-script-loading.md)
+- [T2] **Define the standard Forth words our zForth still lacks.** `r@`, `over`, `nip`, `tuck`, `2dup`, `min` and `max` are already there. Missing and useful in level scripts: `while`/`repeat`, `+loop`, `?do`, `leave`, `and`/`or`/`xor`/`invert` (today `&`, `|`, `^`), `true`/`false`, `within`, `/mod`, `2over`, `2>r`/`2r>`/`2r@`, `variable`, `char`/`[char]`, and `.`, `cr`, `emit`, `space` for the log. Add them in [scripting_zforth.cc](engine/stubs/scripting_zforth.cc) beside `r@`, test each one, check that no level already uses the name for something else, measure the dictionary space, and list them all in [the vocabulary](docs/level-building.md#available-forth-words-zforth-vocabulary). (Will, 2027‑01‑02)
 
 ### Camera & Rendering
 
@@ -373,6 +374,7 @@
 
 ## Done
 
+- ✅ 2027‑01‑02 — [jolt-reuse] Loose cargo study; platforms now carry loads at any frame rate. See [plan](docs/plans/2027-01-02-jolt-interface.md#later).
 - ✅ 2027‑01‑02 — [gallery-ragdoll] Ragdoll pile published in the gallery; Marigold Plaza moved from Studies to Clocks. See [how](docs/release-2/README.md#playable-preview).
 - ✅ 2027‑01‑02 — [ragdoll-pile] Up to 160 ragdolls in one level; 10 run live on cast1. See [plan](docs/plans/2027-01-02-jolt-interface.md#step-c--ragdoll-pile).
 - ✅ 2027‑01‑02 — [gallery-music] Music in the four sound-reactive demos, confirmed by Will on a real phone. See [plan](docs/plans/2027-01-02-gallery-music.md).

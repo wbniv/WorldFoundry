@@ -238,6 +238,16 @@
       "Space": "Go limp"
     }
   },
+  "study_cargo": {
+    "title": "Loose cargo",
+    "enabled": true,
+    "description": "A tray carries six loose crates up and down a sloping track.",
+    "hint": "The tray runs by itself. Take over with ← →: drive gently or the crates slide off. Space drops another crate. ↓ loads the tray again.",
+    "buttons": {
+      "ArrowDown": "Reload",
+      "Space": "Drop a crate"
+    }
+  },
   "study_hatchery": {
     "title": "Clockwork hatchery",
     "enabled": true,

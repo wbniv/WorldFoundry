@@ -163,6 +163,15 @@ Differences from the plan:
 ### Later
 
 8. **Prove reuse.** Build a second small scene with a moving platform carrying loose crates. Require no new backend code. Add ray queries, deferred contact events, hinges and explicit collider fields when a level needs them.
+    **Result, 2 January 2027.** [Loose cargo](../../wflevels/feature_studies/README.md#loose-cargo) needed no new engine feature: a script moves an ordinary platform, and six **Rigid box** crates ride on it. It did expose a fault in the platform code. At real frame times the crates crept along the tray and fell off within seconds, although a run at a fixed 60 FPS held them. There were three causes, all fixed:
+
+    | Cause | Fix |
+    |---|---|
+    | A frame’s travel was squeezed into whole physics steps, so the tray’s speed jumped from frame to frame | Each step takes the tray to where it was at that moment of physics time |
+    | Scripts move actors after the physics step, so each step paired one frame’s travel with the next frame’s length | The step uses the length of the frame the travel belongs to |
+    | A position written by a script reached the platform’s body a frame late. A rotation did not | Both go to the body at once |
+
+    After a stall longer than five steps, physics also drops the lost time instead of rushing through it. `-rateN` runs still take every step. The [rigid-body tests](../../tests/test_rigid_bodies.py) now include a lift at 61, 73 and 100 FPS, and the gallery check rides the tray up and back at the browser’s own frame rate. A fixed-rate test cannot show the second cause, because all its frames are the same length.
 9. **TV.** Confirm Block stack on cast2 with held and released remote input.
 
     **Result, 2 January 2027: PASS** (`J‑f66f5fb82505`, then `J‑01f8bc0b0670` with the corrected blocks). Each scripted remote key was held for 120 ms and released. Two presses of Right raised the ball two steps, one OK fired one shot, Down rebuilt the stack, and a second shot hit the fallen blocks. Every hold acted once. A hold of several seconds was not tried. Over the two runs physics averaged 0.3 to 1.4 ms of processor time per frame, and the log has no fatal lines. It drew 150 frames every 5 s, or 30 FPS, with the screen being recorded at the same time. The speed without recording was not measured. The test copy ran inside the Clocks app, and the full Clocks pack was put back afterwards (`J‑3e687a3a74d9`, `fd54f0d74d38…`).

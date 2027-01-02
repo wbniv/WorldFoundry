@@ -47,6 +47,12 @@ Mailbox 730 counts the shots and 740 holds the launch height. Write a height to 
 
 `capture.py study_striker` takes the poster 31 frames after a low shot, on a fixed clock. The original [studio render](../../docs/plans/2026-12-31-world-foundry-2-card-artwork/jolt-physics.webp) uses reflective materials. The WF version uses a shaded floor and an enamel mark to show the ball spinning.
 
+## Loose cargo
+
+A tray runs up and down a sloping track with six loose crates. Left and right take over the tray, Space drops another crate and Down loads it again. Driven gently, the load stays on. A hard start or stop slides it off.
+
+[The level](study_cargo.py) needs no engine code of its own. The tray is an ordinary platform that the director moves through its position mailboxes, and the crates are **Rigid box** actors held by friction. Mailbox 730 counts the dropped crates, 731 the crates that left the tray, and 740 holds the tray's position. The seventh dropped crate reuses the oldest one.
+
 ## Ragdoll pile
 
 Jointed human figures fall in one column onto a ruined yard, after Jolt's sample [160 Ragdolls in a Pile](https://www.youtube.com/watch?v=pwyCW0yNKMA). Left and right circle the pile, Space lets the muscles go limp or hold again, and Down drops a new pile. The page's slider picks 1 to 160 figures.

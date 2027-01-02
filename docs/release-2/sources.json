@@ -588,6 +588,17 @@
       "wflevels/feature_studies/capture.py"
     ]
   },
+  "cargo": {
+    "source": "docs/release-2/captures/studies/study_cargo.webp",
+    "inputs": [
+      "wflevels/feature_studies/scene.py",
+      "wflevels/feature_studies/generate.py",
+      "wflevels/feature_studies/study_cargo.py",
+      "wflevels/build-study.py",
+      "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt",
+      "wflevels/feature_studies/capture.py"
+    ]
+  },
   "key-lighting": {
     "quality": 92,
     "source": "docs/plans/2026-09-20-relight-swept-levels/snowgoons-after.png",
@@ -1534,6 +1545,17 @@
       "wflevels/feature_studies/human.json",
       "wflevels/feature_studies/pile_ground.json",
       "wfsource/source/oas/ragdollpilesettings.oad",
+      "wflevels/build-study.py",
+      "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt",
+      "wflevels/feature_studies/capture.py"
+    ]
+  },
+  "study_cargo": {
+    "source": "docs/release-2/captures/studies/study_cargo.webp",
+    "inputs": [
+      "wflevels/feature_studies/scene.py",
+      "wflevels/feature_studies/generate.py",
+      "wflevels/feature_studies/study_cargo.py",
       "wflevels/build-study.py",
       "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt",
       "wflevels/feature_studies/capture.py"

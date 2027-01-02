@@ -49,6 +49,16 @@ Write once, when something happens. A script that writes the position every fram
 
 Physics steps 60 times a second whatever the frame rate. Keep that in mind if you place something where it "would be by now", as the pile does.
 
+### Carry things on a moving platform
+
+Move an ordinary `platform` by writing its position mailboxes every frame. It carries and pushes the crates it touches, held by friction:
+
+```forth
+t 7 / sin-rev 3 * INDEXOF_X_POS {Tray} write-actor-mailbox
+```
+
+A load slides when the platform speeds up or brakes harder than friction can hold: about 9.8 times the `Surface Friction`, so 4.9 units per second squared at 0.5. [Loose cargo](../../wflevels/feature_studies/study_cargo.py) is a complete example.
+
 ## 4. Spawn more
 
 Mark the actor as a template, and give the level room for the copies:

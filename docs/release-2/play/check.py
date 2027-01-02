@@ -101,6 +101,20 @@ def host_controls(page, frame, level):
         for shots in (1,2):
             frame.get_by_role('button', name='Fire', exact=True).click()
             engine.wait_for_function('n=>Module._wf_read_mailbox(730)===n && !Module._wf_read_mailbox(716)',arg=shots)
+    if level == 'study_cargo':
+        # One gentle trip up and back at the browser's own frame rate keeps the load.
+        # It once shook loose whenever frames and physics steps did not line up.
+        engine.wait_for_function('Module._wf_read_mailbox(710)>7.2', timeout=60000)
+        assert engine.evaluate('Module._wf_read_mailbox(731)') == 0
+        # At the end of the track a hard stop throws crates off.
+        page.keyboard.down('ArrowRight')
+        engine.wait_for_function('Module._wf_read_mailbox(731)>0')
+        page.keyboard.up('ArrowRight')
+        for crates in range(1, 9):    # six spawned, then the oldest again
+            frame.get_by_role('button', name='Drop a crate', exact=True).click()
+            engine.wait_for_function('n=>Module._wf_read_mailbox(730)===n && !Module._wf_read_mailbox(716)', arg=crates)
+        frame.get_by_role('button', name='Reload', exact=True).click()
+        engine.wait_for_function('[730,731,714,716,750,755].every(i=>!Module._wf_read_mailbox(i))')
     if level == 'study_ragdoll_pile':
         engine.wait_for_function('Module._wf_read_mailbox(730)===10')
         frame.get_by_role('button', name='Go limp', exact=True).click()
@@ -207,7 +221,7 @@ def exercise(page, ids):
             m.text.lower().startswith(('zforth error', 'zforth compile error')) else None)
     page.set_default_timeout(45000)
     page.goto(SITE+'/v2/')
-    assert page.locator('#features article').count() == 91
+    assert page.locator('#features article').count() == 92
     assert not page.locator('#demos, script[src*="demos.js"], .playable, iframe, script[src*="launch.js"]').count()
     page.locator('#features .photo').first.click()
     page.locator('dialog[open] #close').click()
@@ -562,7 +576,7 @@ if __name__ == '__main__':
             raise SystemExit(0)
         tab = browser.new_page(**LOGIN, viewport={'width': 940, 'height': 620}, has_touch=True)
         exercise(tab, [] if args.all else 'studies' if args.studies else [
-            'study_impact', 'study_bloom', 'study_depth', 'study_pair', 'impasto_study', 'study_hatchery', 'study_striker', 'study_circus', 'study_flipbook',
+            'study_impact', 'study_bloom', 'study_depth', 'study_pair', 'impasto_study', 'study_hatchery', 'study_striker', 'study_cargo', 'study_circus', 'study_flipbook',
             'baseline', 'study_tug', 'study_courier', 'snowgoons', 'moon_site01',
             'aquarium_arowana', 'filesys', 'filelight', 'dome', 'treemap',
             'pose_ray', 'crab_tanks', 'study_scales', 'study_fan', 'study_saturn', 'scalecard'])

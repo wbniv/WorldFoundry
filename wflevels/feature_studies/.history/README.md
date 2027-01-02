@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/827314f62) | Show Ember and Pepe in two live views of the same embedded study |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/0cc25134c) | Add Ragdoll pile: up to 160 figures, with physics sized by the level |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/339bc71a7) | Try Soda fizz for calculated shadows and hide About sheets from both galleries |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/16cc57417) | Let Jolt move actors: Rigid box and Rigid ball, with Block stack running from its level alone |
@@ -11,6 +12,10 @@
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/ded16bc53) | Build 19 feature studies and measure culling, batching and lighting against identical WebGL frames |
 
 <!--history-meta v1
+827314f62	author	Will Norris
+827314f62	added	8
+827314f62	deleted	0
+827314f62	files	1
 0cc25134c	author	Will Norris
 0cc25134c	added	23
 0cc25134c	deleted	0
