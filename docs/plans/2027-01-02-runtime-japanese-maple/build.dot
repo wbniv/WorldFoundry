@@ -1,0 +1,15 @@
+digraph maple {
+ graph [bgcolor="transparent",rankdir=LR,pad=0.18,nodesep=.32,ranksep=.38]
+ node [shape=box,style="filled,rounded",fontname="DejaVu Sans",fontsize=14,fillcolor="#eff5e9",color="#6c896b",fontcolor="#1e3e2c",margin=".16,.12"]
+ edge [color="#6c896b",arrowsize=.7]
+ seed [label="Seed + form\nOne recipe"]
+ graph1 [label="Local skeleton\nRoot → socket → twig"]
+ poses [label="Six poses\nShared anchors"]
+ wood [label="Wood\nStem + limbs"]
+ leaves [label="Leaves\nPairs + cards"]
+ clock [label="Playback age\nStage endpoints",fillcolor="#fcecd5"]
+ blend [label="Pose blend\nWind + light",fillcolor="#fcecd5"]
+ view [label="Active tree\nCamera bounds",fillcolor="#ffdcc8",color="#b55a2f"]
+ seed -> graph1 -> poses -> {wood leaves} -> view
+ clock -> blend -> view
+}

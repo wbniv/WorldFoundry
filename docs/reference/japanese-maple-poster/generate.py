@@ -34,7 +34,10 @@ def word(name):
     return definitions[0].decode('ascii')
 
 
-ramp = named(word('m-ramp').split())
+pose_ramp = named(word('m-ramp').split())
+assert pose_ramp[2:4]==['POSE_AGE','read-mailbox']
+ramp = named(word('m-age-ramp').split())
+assert pose_ramp[3:]==ramp[3:]
 assert ramp[2:4]==['TREE_AGE','read-mailbox']
 ramp_lines = [' '.join(ramp[:2]),'  '+' '.join(ramp[2:4]),'  '+' '.join(ramp[4:])]
 weights = word('m-weights').split()
@@ -47,7 +50,7 @@ next_age = wood['ages'][4]
 expected = [token for a,b in zip(times,times[1:]) for token in (str(b-a),str(a),'m-ramp')]
 assert weights[start:end] == expected+['-']
 # With (start end) on the stack, over - swap leaves (duration start).
-ramp_lines.append(': stage-ramp over - swap m-ramp ;')
+ramp_lines.append(': stage-ramp over - swap m-age-ramp ;')
 weight_lines = [f'{parameters[0]} @ {parameters[1]} @ stage-ramp',
                 f'{parameters[1]} @ {parameters[2]} @ stage-ramp -',
                 ' '.join(named(weights[end:end+2]))]
@@ -313,10 +316,10 @@ pdf.drawImage(str(HERE/'cast1.png'),355,H-820,270,270*9/16)
 pdf.restoreState()
 label(374,686,'CAST1',11,'Black',cream)
 
-# A print mockup of the timing controls. All tracks share a scale and the
+# A print view of the timing controls. All tracks share a scale and the
 # three stages must arrive before the next fixed pose at 90 s.
 label(630,691,'STAGE TIMING',17,'Black')
-label(862,690,'PROPOSED',11.5,'Black',red,'right')
+label(862,690,'LIVE',11.5,'Black',red,'right')
 for i,(name,t) in enumerate(zip(parameters,times,strict=True)):
     y = 714+22*i
     label(630,y,name,12,'Mono')

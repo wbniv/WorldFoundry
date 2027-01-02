@@ -83,6 +83,8 @@ Keep the pond at 120 seconds in Autumn. Keep the study at zero with its player, 
 
 ## Build a tree once
 
+![A single skeleton feeds both materials. Playback drives the pose independently of generation.](2027-01-02-runtime-japanese-maple/build.svg)
+
 ```text
  seed + form settings
          │
@@ -121,6 +123,8 @@ Keep the pond at 120 seconds in Autumn. Keep the study at zero with its player, 
 | [Blender mesh authoring](../../wflevels/japanese_maple/maple_mesh.py) | Keep exportable material carriers, bounds and the settings owner. Give artists a rebuild action using the same seed and controls. Preview the selected specimen with native shape keys, unlit colours, cutout texture and retimed camera. Label any difference in preview lighting. |
 
 The first prototype generates Garden only. Test generation, upload, publication and teardown separately. Build into bounded staging storage, validate every chunk, then swap all layers at one frame boundary. Discard stale requests. Keep the previous complete tree on failure and return a visible diagnostic. On first-load failure use a small known-good reference tree. Release staging memory and all scene-owned buffers on exit. Verify repeated entry, rapid edits and cancellation.
+
+![Old and new arrays overlap during validation. Only a complete replacement takes ownership at the next frame boundary.](2027-01-02-runtime-japanese-maple/swap.svg)
 
 Measure peak memory **while old and new meshes coexist**, including the level read buffer, vertex arrays, pose deltas and renderer primitives. The study already needed simpler Full twigs on seed 43 to fit the room budget. Compare both packed and resident sizes against the current builds before promising savings. Prefer generating only the requested detail. Limit work per frame if regeneration stalls the pond.
 

@@ -12,7 +12,7 @@ See [how a Japanese maple leaf grows](../../investigations/2026-12-31-japanese-m
 
 ## How the level blends two poses
 
-The [director](../../../wflevels/japanese_maple/director.py) reads simulation age in seconds from `TREE_AGE`. Its `m-ramp` word takes a duration followed by a starting age and returns progress from 0 to 1. The poster adds `stage-ramp` so the reader can supply two named times in chronological order. It subtracts the start from the end and puts the duration and start in the order `m-ramp` expects.
+The [director](../../../wflevels/japanese_maple/director.py) reads simulation age in seconds from `TREE_AGE`. Its `m-age-ramp` word takes a duration followed by a starting age and returns progress from 0 to 1. The poster adds `stage-ramp` so the reader can supply two named times in chronological order. It subtracts the start from the end and puts the duration and start in the order `m-age-ramp` expects. The printed example computes the branch weight directly from playback time. In the level, `m-time` first maps playback to `POSE_AGE`. Then `m-ramp` uses the fixed pose endpoints. [Compare both zForth calculations](../../plans/2027-01-02-runtime-japanese-maple.md#the-extra-forth).
 
 The three sliders show the [growth schedule](../../../wflevels/japanese_maple/tree.py) as editable parameters. The `@` word fetches a time in seconds from a named cell. The defaults for `T_SHOOTS`, `T_BRANCHES` and `T_CROWN` are 10, 30 and 60 seconds. Each time must follow the previous one and precede the fixed pose at 90 seconds. These values retime existing poses. The level maps playback age to the authored timeline for both the camera and the pose weights.
 

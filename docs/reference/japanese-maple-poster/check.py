@@ -16,7 +16,7 @@ import zfhost
 
 def check_forth(text, directory):
     assert not re.search(r'\b\d+\s+(?:read|write)-mailbox|\bCell \d+',text)
-    code = re.search(r': m-ramp\s+.*?BRANCH_WEIGHT write-mailbox',text,re.S).group()
+    code = re.search(r': m-age-ramp\s+.*?BRANCH_WEIGHT write-mailbox',text,re.S).group()
     assert 'TREE_AGE read-mailbox' in code
     definitions,fragment = code.rsplit(';',1)
     assert 'T_SHOOTS @ T_BRANCHES @ stage-ramp' in fragment
@@ -33,7 +33,7 @@ def check_forth(text, directory):
         # without recompiling the extracted Forth.
         for name in controls:
             assert host.eval(f'here 0 ,j constant {name}')=='ok'
-        for times in [tuple(map(int,controls.values())),(5,20,80),(12,35,36)]:
+        for times in [tuple(map(int,controls.values())),(1,20,45),(19,44,89),(19,20,45),(10,30,75)]:
             for name,t in zip(controls,times,strict=True):
                 assert host.eval(f'{t} {name} !')=='ok'
             start,peak,end = times
@@ -87,4 +87,4 @@ if __name__=='__main__':
     with TemporaryDirectory() as tmp:
         check_forth(text,Path(tmp))
         check_print(pdf,text,Path(tmp))
-    print('One A3 page, 12 sRGB swatches, leaf dimensions and three zForth timing schedules verified.')
+    print('One A3 page, 12 sRGB swatches, leaf dimensions and five zForth timing schedules verified.')

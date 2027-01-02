@@ -1,0 +1,17 @@
+digraph swap {
+ graph [bgcolor="transparent",rankdir=LR,pad=0.18,nodesep=.35,ranksep=.35]
+ node [shape=box,style="filled,rounded",fontname="DejaVu Sans",fontsize=14,fillcolor="#eff5e9",color="#6c896b",fontcolor="#1e3e2c",margin=".15,.12"]
+ edge [color="#6c896b",arrowsize=.7]
+ current [label="Active buffers A\nKeep animating"]
+ change [label="Settings edit\nLatest recipe"]
+ next [label="Staging buffers B\nBuild and validate",fillcolor="#fcecd5"]
+ check [label="All layers ready?\nRecipe current?",shape=diamond,fontsize=12]
+ swap [label="Frame boundary\nPublish B together"]
+ release [label="Retire A after\nlast reader"]
+ retry [label="Discard B\nKeep A",fillcolor="#ffdcc8",color="#b55a2f"]
+ change -> next -> check
+ current -> swap
+ check -> swap [label=" Yes",fontname="DejaVu Sans"]
+ check -> retry [label=" No",fontname="DejaVu Sans"]
+ swap -> release
+}
