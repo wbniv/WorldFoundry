@@ -34,7 +34,7 @@ uint32_t JoltBodyCreateRigid(const Vector3& pos, const Euler& rot,
                              const JoltRigidConfig& config);
 
 // Create a body that WF moves and that pushes or carries rigid bodies.
-// JoltBodySetPosition gives its next position; JoltWorldStep travels there.
+// JoltBodySetPosition gives its position this frame; JoltWorldStep follows it in physics time.
 uint32_t JoltBodyCreateKinematic(const Vector3& pos, const Euler& rot,
                                  const Vector3& minPt, const Vector3& maxPt);
 

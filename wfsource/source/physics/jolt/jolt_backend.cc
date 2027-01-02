@@ -127,7 +127,9 @@ struct BodyEntry
     Vector3     velCache = Vector3::zero;
     Euler       rotCache = Euler::zero;
     void*       actor    = nullptr;         // Owning WF Actor; opaque to this layer
-    bool        kinematic = false;          // posCache is where WF wants it after the next step
+    bool        kinematic = false;          // posCache is where WF has it at the end of this frame
+    Vector3     posBefore = Vector3::zero;  // Kinematic only: where WF had it a frame ago
+    Euler       rotBefore = Euler::zero;
     bool        occupied = false;
     std::unique_ptr<RagdollEntry> ragdoll;  // joltID is then its root part
 };
@@ -144,6 +146,8 @@ static JPH::PhysicsSystem*       gPhysicsSystem = nullptr;
 static JPH::BodyInterface*       gBodyInterface = nullptr;
 
 static float gAccumulator = 0.0f;
+static float gLastDelta   = 0.0f;           // the previous frame's length
+static int   gFramesStepped = 0;            // in this level
 static constexpr float kFixedStep   = 1.0f / 60.0f;
 static constexpr int   kMaxSubsteps = 4;
 
@@ -281,6 +285,8 @@ uint32_t JoltBodyCreateKinematic(const Vector3& pos, const Euler& rot,
     if (id.IsInvalid()) return kJoltInvalidBodyID;
     const uint32_t handle = Register(id, pos, rot);
     gBodies[handle].kinematic = true;
+    gBodies[handle].posBefore = pos;
+    gBodies[handle].rotBefore = rot;
     return handle;
 }
 
@@ -594,26 +600,47 @@ static void ReportShortage(JPH::EPhysicsUpdateError error)
                  gBodyPool, uint32_t(fresh));
 }
 
-void JoltWorldStep(float dt, bool slowMotion)
+void JoltWorldStep(float delta, bool slowMotion)
 {
     if (!gPhysicsSystem) return;
 
+    // Scripts and paths move actors after this call, so the travel seen here is the
+    // previous frame's. Advance by that frame's length, or a platform's speed would be
+    // one frame's distance over another frame's time. The first frame includes loading
+    // the level, so it counts once and pairing starts after it.
+    const float dt = gFramesStepped < 2 ? delta : gLastDelta;
+    gLastDelta = delta;
+    ++gFramesStepped;
     gAccumulator += dt;
+    // After a stall, drop the time the steps below cannot cover instead of rushing through it.
+    if (slowMotion && gAccumulator >= (kMaxSubsteps + 1) * kFixedStep)
+        gAccumulator = kMaxSubsteps * kFixedStep + std::fmod(gAccumulator, kFixedStep);
     int nSteps = 0;
     const int due = std::min(kMaxSubsteps, int(gAccumulator / kFixedStep));
+    // Physics time ends between the previous frame and this one. Each platform goes
+    // where WF had it at that moment. Squeezing a whole frame's travel into whole steps
+    // would make its speed jump from frame to frame and shake loose what stands on it.
+    const float behind = dt > 0.0f ? std::clamp((gAccumulator - due * kFixedStep) / dt, 0.0f, 1.0f) : 0.0f;
+    constexpr float kWarpSpeed = 60.0f;         // a path that jumps back must not bat crates away
     for (BodyEntry& e : gBodies)
     {
-        if (!due || !e.occupied || !e.kinematic) continue;
-        // Arrive at WF's position by the last of this frame's steps, so a
-        // platform has a real velocity and carries what stands on it.
-        const JPH::RVec3 from = gBodyInterface->GetPosition(e.joltID), to(ToJph(e.posCache));
+        if (!e.occupied || !e.kinematic) continue;
+        const JPH::Vec3 now = ToJph(e.posCache), travel = ToJph(e.posBefore) - now;
+        const JPH::Quat turned = ToJph(e.rotCache).Normalized();
+        const bool warped = travel.LengthSq() > JPH::Square(kWarpSpeed * dt);
+        const JPH::RVec3 to(warped ? now : now + travel * behind);
+        const JPH::Quat turn = warped || e.rotBefore == e.rotCache ? turned
+            : turned.SLERP(ToJph(e.rotBefore).Normalized(), behind).Normalized();
+        e.posBefore = e.posCache;
+        e.rotBefore = e.rotCache;
+        if (!due) continue;
+        const JPH::RVec3 from = gBodyInterface->GetPosition(e.joltID);
         const float time = due * kFixedStep;
-        constexpr float kWarpSpeed = 60.0f;     // a path that jumps back must not bat crates away
         if (JPH::Vec3(to - from).LengthSq() > JPH::Square(kWarpSpeed * time))
-            gBodyInterface->SetPositionAndRotation(e.joltID, to, ToJph(e.rotCache).Normalized(), JPH::EActivation::Activate);
+            gBodyInterface->SetPositionAndRotation(e.joltID, to, turn, JPH::EActivation::Activate);
         else if (gBodyInterface->IsActive(e.joltID) || to != from
-                 || !gBodyInterface->GetRotation(e.joltID).IsClose(ToJph(e.rotCache).Normalized(), 1.0e-10f))
-            gBodyInterface->MoveKinematic(e.joltID, to, ToJph(e.rotCache).Normalized(), time);
+                 || !gBodyInterface->GetRotation(e.joltID).IsClose(turn, 1.0e-10f))
+            gBodyInterface->MoveKinematic(e.joltID, to, turn, time);
     }
     while (gAccumulator >= kFixedStep && nSteps < kMaxSubsteps)
     {
@@ -1202,6 +1229,7 @@ void JoltStartLevel()
 {
     if (!gPhysicsSystem) return;
     gAccumulator = 0.0f;        // the previous level may have left part of a step
+    gFramesStepped = 0;
     gPhysicsSystem->OptimizeBroadPhase();
     DBSTREAM1(
         size_t n = 0;
@@ -1245,6 +1273,7 @@ static void MakeWorld(unsigned bodies, bool threaded)
     gPhysicsSystem->SetGravity(JPH::Vec3(0.0f, 0.0f, -9.81f));
     gBodyInterface = &gPhysicsSystem->GetBodyInterface();
     gAccumulator   = 0.0f;
+    gFramesStepped = 0;
     gBodyPool      = bodies;
     gThreaded      = threaded;
 }

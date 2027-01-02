@@ -43,12 +43,24 @@ def watched():
     return module.WATCH
 
 
-def play(level, cycles=1):
+def play(level, cycles=1, rate=60):
     return subprocess.run(
         ["xvfb-run", "-a", "-s", "-screen 0 640x480x24", str(GAME), f"--frame-step-smoke={FRAMES}",
-         f"--cycles={cycles}", "-rate60", "--no-fps", f"-L{level.resolve()}"],
+         f"--cycles={cycles}", f"-rate{rate}", "--no-fps", f"-L{level.resolve()}"],
         cwd=ROOT / "wfsource/source/game", stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors="replace", timeout=240,
         env=dict(os.environ, LD_LIBRARY_PATH=str(GAME.parent / "libs"), LIBGL_ALWAYS_SOFTWARE="1", vblank_mode="0"))
+
+
+NUMBER = r"-?[\d.]+(?:e[-+]?\d+)?"
+
+
+def poses(log):
+    names, frames = watched(), []
+    for block in re.findall(r"-777(?:\.0+)? (.*?)-778", log, re.S):
+        values = [float(v) for v in re.findall(NUMBER, block)]
+        if len(values) == 1 + 6 * len(names):
+            frames.append({n: values[1 + 6 * i:7 + 6 * i] for i, n in enumerate(names)} | {"tick": int(values[0])})
+    return frames
 
 
 @pytest.fixture(scope="module")
@@ -56,15 +68,8 @@ def run(tmp_path_factory):
     result = play(LEVEL, cycles=2)
     (tmp_path_factory.getbasetemp() / "engine.log").write_text(result.stdout)
     assert result.returncode == 0, result.stdout[-3000:]
-    names = watched()
-    frames, crates = [], []
-    number = r"-?[\d.]+(?:e[-+]?\d+)?"
-    for block in re.findall(r"-777(?:\.0+)? (.*?)-778", result.stdout, re.S):
-        values = [float(v) for v in re.findall(number, block)]
-        if len(values) != 1 + 6 * len(names):
-            continue
-        frames.append({n: values[1 + 6 * i:7 + 6 * i] for i, n in enumerate(names)} | {"tick": int(values[0])})
-    crates = [float(v) for v in re.findall(rf"-999(?:\.0+)? ({number})|({number}) -999", result.stdout) for v in v if v]
+    frames, crates = poses(result.stdout), []
+    crates = [float(v) for v in re.findall(rf"-999(?:\.0+)? ({NUMBER})|({NUMBER}) -999", result.stdout) for v in v if v]
     assert len(frames) == 2 * FRAMES, f"{len(frames)} complete frames printed"
     return frames, crates
 
@@ -125,6 +130,16 @@ def test_lift_raises_and_carries_its_rider(run):
         assert rider[2] - lift[2] == pytest.approx(0.6, abs=0.08), tick
         assert rider[0] == pytest.approx(lift[0], abs=0.15), tick
     assert at(run[0], FRAMES, "Lift")[0] == pytest.approx(8, abs=0.05)
+
+
+@pytest.mark.parametrize("rate", (61, 73, 100))
+def test_lift_carries_its_rider_when_frames_and_steps_do_not_line_up(rate):
+    """Physics steps 60 times a second. At other frame rates the lift once shook its rider loose."""
+    frames = poses(play(LEVEL, rate=rate).stdout)
+    assert len(frames) == FRAMES
+    # The lift starts sideways at tick 241 and stops at 420. Starting and stopping may slip a little.
+    slip = [frames[t]["Rider"][0] - frames[t]["Lift"][0] for t in range(260, 420)]
+    assert max(slip) - min(slip) < 0.06, slip[::20]
 
 
 def test_authored_tilt_is_kept_until_it_lands_flat(run):

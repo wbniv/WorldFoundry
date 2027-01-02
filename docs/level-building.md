@@ -1904,7 +1904,7 @@ Set `Mobility` to `Rigid box` or `Rigid ball` and give the actor a `Mass` above 
 
 - **Friction and elasticity.** Two touching bodies use the geometric mean of their `Surface Friction` values. `Vertical Elasticity` is read from the rigid body only: 0 lands dead and 1 returns to its drop height.
 - **Move, turn or throw it from a script.** Write the position, rotation or speed mailboxes, in any language. A position write teleports the body and keeps its speed. A rotation write also stops its spin.
-- **The ground.** A rigid body rests on `statplat` meshes and on `platform` actors that are `Anchored` or on a `Path`. A platform that moves carries or pushes what it touches. Its collider is its box, so give a visible floor with raised decoration an explicit box whose top is the real surface.
+- **The ground.** A rigid body rests on `statplat` meshes and on `platform` actors that are `Anchored` or on a `Path`. A platform that moves, on a path or by its position and rotation mailboxes, carries or pushes what it touches. Its collider is its box, so give a visible floor with raised decoration an explicit box whose top is the real surface.
 - **Templates.** Mark the actor `Template Object` and spawn it with `spawn-template`. Writing 0 to `INDEXOF_ALIVE` removes the actor and its body.
 - **The player walks through them.** `Physics` characters collide only with static ground for now.
 - **Inactive rooms.** Jolt keeps simulating a body in an inactive room, but its actor is not updated until the room is active again.

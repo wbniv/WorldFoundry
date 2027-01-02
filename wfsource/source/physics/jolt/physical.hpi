@@ -64,6 +64,7 @@ PhysicalAttributes::JoltTeleport()
 {
     JoltCharacterSetPosition(_joltCharID, _position);
     JoltBodySetPosition(_joltRigidID, _position);
+    JoltBodySetPosition(_joltBodyID, _position);      // a platform: this frame's travel, for the next step
 }
 
 INLINE void
