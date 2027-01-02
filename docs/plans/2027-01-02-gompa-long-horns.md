@@ -1,6 +1,6 @@
 # Cloudgate Gompa: long horns beside the prayer wheels, swelling as they sound
 
-**Status:** built 2027‑01‑02, Will agreed to all three suggestions. Not yet in the Clocks app on a TV. · **Asked:** "move them out so they also show beside the prayer wheels", then "do slight mesh deformations when the speakers would be producing sound (every 15 minutes?)"
+**Status:** built 2027‑01‑02, Will agreed to all three suggestions. In the Clocks app on cast1 and cast2. · **Asked:** "move them out so they also show beside the prayer wheels", then "do slight mesh deformations when the speakers would be producing sound (every 15 minutes?)"
 
 I read "the speakers" as the two long horns.
 
@@ -172,12 +172,12 @@ The risk did not come true: the morph keeps the horn's own colours by day and by
 - [x] **Regression guard.** The horn test fails on the old position (seen 2027‑01‑02: 1 failed, with the prayer wheels) and passes on the new.
 - [x] **Baseline failures.** `test_clock_dependencies.py` failed from 2027‑01‑02’s move of `texture_geometry.py`; fixed here.
 - [x] **Generated files fresh.** `task build-clocks-apk` rebuilt every clock. Thirteen others changed, only in their sky domes’ texture positions (the seam fix in `8b14978a6`).
-- [ ] **Real target.** cast2: new Clocks pack installed and the level opened, hash `74a00fcf…` confirmed (`J‑90c2e8a698a9`). cast1: refused, `INSTALL_FAILED_INSUFFICIENT_STORAGE` (`J‑caf058832010`); it keeps the previous pack.
+- [x] **Real target.** The new Clocks pack, hash `74a00fcf…`, is confirmed on cast2 (`J‑90c2e8a698a9`) and cast1 (`J‑38eab0c49807`). cast1 first refused it twice for lack of storage, until a smaller test build was put in its place. Its check then ended early because the screensaver, already the new version, started over the test.
 - [x] **Before and after evidence.** The wireframes and `engine-frames.png`.
 - [x] **Shared state restored.** cast1 has the Clocks pack it had before the runs, and its screensaver wait is back to 1 minute.
 - [x] **Docs.** The level’s README and this plan.
-- [ ] **TODO.**
-- [ ] **Commits.**
+- [x] **TODO.** Moved to Done.
+- [x] **Commits.** `3c4e4c170`, `2cab93746` and this one.
 - [ ] **Cleanup.**
 
 **Not verified:** the horns’ look on a TV by eye (the swell is about 2 pixels across the bell at 720p). The dial at :00, :30 and :45 was tested but not photographed.

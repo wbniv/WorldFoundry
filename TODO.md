@@ -2,9 +2,9 @@
 
 ## Open
 
+- [T3] **Demonstrate the audio-reactive screensavers with free classical music.** Proposed: a **Preview with music** button in Homeboard, then clips with sound. Waits for Will’s three choices. [Plan](docs/plans/2027-01-02-audio-reactive-demo.md)
 - [ ] Build [Ragdoll Pile](docs/plans/2027-01-02-feature-studies.md#ragdoll-pile) as a separate Jolt stress test. Reuse the verified rig and pose converter. Target the original 160 figures and check replay cleanup. The WF 2.0 feature card uses the twelve-block stack.
 
-- [verify T3] **Cloudgate Gompa: long horns beside the prayer wheels, swelling as they sound.** All five verification steps pass. The new Clocks pack is on cast2; cast1 refused it for lack of storage (2027‑01‑02). Left: free space on cast1 and install it there. [Plan](docs/plans/2027-01-02-gompa-long-horns.md)
 - [ ] Decide whether to keep the **About sheets** card on the World Foundry 2.0 release page. Review [Cabinet of wonders](docs/plans/2027-01-02-feature-studies.md) alongside the card.
 
 - [ ] **Upgrade articulated performers with [POSE](docs/howto/pose-rigging.md).** See the [illustrated candidate catalog](docs/investigations/2026-12-21-pose-candidates.html). Verify bind axes, isolated joint pulses and contacts before converting each group.
@@ -367,6 +367,7 @@
 
 ## Done
 
+- ✅ 2027-01-02 — [gompa-horns] Long horns beside either clockface, swelling every quarter; on cast1 and cast2. See [plan](docs/plans/2027-01-02-gompa-long-horns.md).
 - ✅ 2027-01-02 — [gompa-show-sight] Level was right, test was stale: it drew both clockfaces at once. Now checks each. See [plan](docs/plans/2026-12-03-gompa-layout-and-paths.md).
 - ✅ 2027-01-01 — [night-halo] Every level shows a loading halo; screensavers show none (cast1, Pixel). See [plan](docs/plans/2026-12-19-night-halo-for-every-level.md).
 - ✅ 2027-01-01 — [blend-on-demand] `task blend -- NAME` opens a level's Blender scene; builds no longer save one. See [plan](docs/plans/2027-01-01-blend-on-demand.md).
@@ -863,6 +864,7 @@ _Auto-added from plan "Out of scope"/"Deferred" sections at commit time. Triage 
 - [x] **2026-12-31-pond-skydome** — [Desktop captures and cast1 FPS traces](docs/diagnostics/2026-12-31-pond-sky/index.html).
 - [verify] **2027-01-02-crab-tanks-auto-detail** — Verification section present but no PASS recorded — run + record the steps. _from [2027-01-02-crab-tanks-auto-detail.md](docs/plans/2027-01-02-crab-tanks-auto-detail.md)_  <!-- fp:43a34a56407b6195 -->
 - [verify] **2027-01-02-gompa-long-horns** — Verification section present but no PASS recorded — run + record the steps. _from [2027-01-02-gompa-long-horns.md](docs/plans/2027-01-02-gompa-long-horns.md)_  <!-- fp:77154b6734cebe89 -->
+- [verify] **2027-01-02-audio-reactive-demo** — Verification section present but no PASS recorded — run + record the steps. _from [2027-01-02-audio-reactive-demo.md](docs/plans/2027-01-02-audio-reactive-demo.md)_  <!-- fp:d823a62712620aaf -->
 <!-- END auto-captured-deferrals -->
 - [ ] **(triage)** A second machine, and the rule that picks one for each minute (D10). — _from [2026-11-21-sixty-second-chain-reaction.md](docs/plans/2026-11-21-sixty-second-chain-reaction.md)_  <!-- fp:9ef908da50e937e2 -->
 - [ ] **(triage)** Sound (D8). — _from [2026-11-21-sixty-second-chain-reaction.md](docs/plans/2026-11-21-sixty-second-chain-reaction.md)_  <!-- fp:208c993d9c8f6dc6 -->

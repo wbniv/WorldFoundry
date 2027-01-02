@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/5c78eb67e) | Index the reusable Jolt physics proposal |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/4b003ca34) | Plan: Gompa's long horns beside the prayer wheels, swelling as they sound |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/69d5fcdac) | Plan runtime Japanese maple generation and illustrate the A3 zForth revision |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/fe609706a) | Document cast1 maple density measurements, live growth timing and seeded tree comparisons |
@@ -259,6 +260,10 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+5c78eb67e	author	Will Norris
+5c78eb67e	added	1
+5c78eb67e	deleted	0
+5c78eb67e	files	1
 4b003ca34	author	Will Norris
 4b003ca34	added	1
 4b003ca34	deleted	0
