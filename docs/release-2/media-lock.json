@@ -1515,7 +1515,7 @@
   "skeletal-rigging": {
     "input_hashes": {
       "tests/fixtures/pose_ray/generate.py": "1fadbff6e54ee515f12f236225e99c405943e3a59831dc0882510a3d121a60af",
-      "wfsource/source/renderassets/pose_deform.cc": "a24fe77a2752afe809da972f3db258847ec04a58d17ff2e2bb9bd5557afee9de",
+      "wfsource/source/renderassets/pose_deform.cc": "34ecd5dcf7a6d3eded588bd350c884fe4d2ec1b84e4f7ec98bca527df4fc402c",
       "wftools/wf_blender/pose_chunk.py": "f3e79525ba9a4ef4b1fa3de425d33bbe1016314006868fddf31ef176c0869684"
     },
     "inputs": [
