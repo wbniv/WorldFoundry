@@ -1,88 +1,75 @@
-"""Twelve lacquered blocks and a striped shot, driven by the gallery's live Jolt study."""
+"""The December 31 studio stack. See stack/stack.cpp for matching colliders."""
 
-from scene import Shape, actor, start, material, pi
+import bmesh
+import bpy
+from scene import Shape, actor, start, material
 
 
-def cube(name, paint, edge, spot):
-    # Chamfer the twelve edges so adjacent faces stay distinct after settling.
-    mesh = Shape()
-    for axis in range(3):
-        for sign in (-1, 1):
-            faces = []
-            for radius, dist in ((0.69, 0.63), (0.63, 0.69)):
-                for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
-                    point = [x * radius, y * sign * radius, sign * dist]
-                    faces.append(point[axis:] + point[:axis])
-            mesh.add(paint, faces[4:], [(0, 1, 2, 3)])
-            if axis == 0:
-                mesh.add(
-                    edge,
-                    faces,
-                    [(i, (i + 1) % 4, (i + 1) % 4 + 4, i + 4) for i in range(4)],
-                )
-    # The four vertical bevels meet the end caps.
-    for i in range(4):
-        mesh.add(
-            edge,
-            [
-                (0.63, 0.69, -0.63),
-                (0.69, 0.63, -0.63),
-                (0.69, 0.63, 0.63),
-                (0.63, 0.69, 0.63),
-                (0.63, 0.63, 0.69),
-                (0.63, 0.63, -0.69),
-            ],
-            [(0, 3, 2, 1), (3, 4, 2), (0, 1, 5)],
-            rot=(0, 0, i * pi / 2),
-        )
-    mesh.disc(spot, (0, -0.692, 0), 0.39, 0.006, (pi / 2, 0, 0), 32, 0.32)
-    mesh.disc(spot, (0, -0.692, 0), 0.105, 0.006, (pi / 2, 0, 0))
-    return mesh.mesh(name)
+def cube(name, paint):
+    mesh = bpy.data.meshes.new(name)
+    mesh.materials.append(paint)
+    bm = bmesh.new()
+    bmesh.ops.create_cube(bm, size=0.87)
+    bmesh.ops.bevel(bm, geom=list(bm.edges), offset=0.075, segments=4)
+    bm.to_mesh(mesh)
+    bm.free()
+    return mesh
 
 
 def build():
     start(
-        eye=(0, -6.6, 3.5),
-        target=(0, 0, 1.95),
-        ambient=(0.53, 0.61, 0.70),
+        eye=(0, -5.6, 3.0),
+        target=(-0.82, 0, 1.32),
+        ambient=(0.56, 0.64, 0.78),
         sky=0x0B1B30,
     )
-    cream = material("Ivory", (0.99, 0.88, 0.65))
-    edge = material("Rim", (0.08, 0.14, 0.22))
     tiles = [
-        cube("Tile" + str(i), material("Glaze" + str(i), color), edge, cream)
-        for i, color in enumerate(
-            [
-                (0.025, 0.52, 0.58),
-                (0.96, 0.26, 0.08),
-                (0.085, 0.28, 0.66),
-                (0.84, 0.52, 0.055),
-            ]
-        )
+        cube(name, material(name, color))
+        for name, color in [
+            ("Ivory", (0.98, 0.84, 0.68)),
+            ("Jade", (0.035, 0.65, 0.58)),
+            ("Brass", (0.97, 0.43, 0.105)),
+        ]
     ]
-    for i in range(12):
+    for i in range(9):
         actor(
             "Block" + str(i),
             "platform",
-            ((i % 4 - 1.5) * 1.41, 0, 0.70 + 1.39 * (i // 4)),
-            tiles[(i + i // 4) % 4],
+            ((i % 3) * 0.88 - 0.6, 0, 0.443 + 0.884 * (i // 3)),
+            tiles[(i + i // 3) % 3],
         )
-    shot = Shape().ball(material("Cherry", (0.96, 0.035, 0.02)), (0, 0, 0), 0.45, 32)
-    shot.disc(cream, (0, 0, 0), 0.453, 0.11, (0, 0.43, 0), 32)
-    shot.ball(edge, (0.12, -0.41, 0.13), 0.075, 12)
-    shot.place("Shot", (0, -1.55, 0.45))
+    shot = Shape().ball(material("Cherry", (0.96, 0.055, 0.025)), (0, 0, 0), 0.73, 40)
+    # A small enamel marking makes rotation visible as the ball rolls away.
+    shot.disc(
+        material("Glint", (1, 0.84, 0.68), flat=True),
+        (-0.26, -0.53, 0.43),
+        0.085,
+        0.01,
+        (0.89, -0.36, 0),
+    )
+    shot.place("Shot", (-4.6, 0, 0.74))
     floor = Shape().box(
         material("Slate", (0.045, 0.085, 0.15)), (0, 0, -0.2), (60, 60, 0.4)
     )
-    grid = material("Lines", (0.135, 0.24, 0.34))
-    for i in range(-10, 11):
-        floor.box(grid, (i * 1.41, 0, 0.002), (0.019, 28, 0.004))
-        floor.box(grid, (0, i * 1.41, 0.002), (28, 0.019, 0.004))
+    # Concentric bands of light around the impact area on the studio floor.
+    for i in range(32):
+        strength = (1 - i / 32) ** 2
+        wash = material(
+            "Pool" + str(i),
+            (0.045 + 0.075 * strength, 0.085 + 0.19 * strength, 0.15 + 0.23 * strength),
+        )
+        floor.disc(
+            wash, (0, 0, 0.002), (i + 1) * 0.26, 0.002, n=40, hole=max(0.001, i * 0.26)
+        )
+    light = material("Glow", (0.53, 1, 1), flat=True)
+    halo = material("Halo", (0.055, 0.31, 0.40), flat=True)
+    for x in (-4.6, -3.25, -1.9):
+        floor.disc(halo, (x, 0, 0.009), 0.53, 0.005, n=48, hole=0.41)
+        floor.disc(light, (x, 0, 0.015), 0.49, 0.005, n=48, hole=0.45)
     floor.place("Floor")
-    # The web host publishes positions and Euler angles in revolutions.
     code = ["799 read-mailbox if"]
-    for i in range(13):
-        name = "Block" + str(i) if i < 12 else "Shot"
+    for i in range(10):
+        name = "Block" + str(i) if i < 9 else "Shot"
         for j, field in enumerate(
             ("X_POS", "Y_POS", "Z_POS", "ROTATION_A", "ROTATION_B", "ROTATION_C")
         ):

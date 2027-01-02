@@ -1,11 +1,16 @@
 | Date | Change |
 |------|--------|
+| [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/88fe38690) | Fire a striped ball at a twelve-block stack with live Jolt physics in the gallery |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/afc89c17e) | Let visitors hatch and remove chicks by cup and replay a full hatchery |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/b9071ccee) | Resize the center pine live and show the zForth scale mailbox writes on the release card |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/7fcb2fb99) | Add ten host studies, wire live player controls and gate the two Android sessions |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/ded16bc53) | Build 19 feature studies and measure culling, batching and lighting against identical WebGL frames |
 
 <!--history-meta v1
+88fe38690	author	Will Norris
+88fe38690	added	10
+88fe38690	deleted	1
+88fe38690	files	1
 afc89c17e	author	Will Norris
 afc89c17e	added	1
 afc89c17e	deleted	1

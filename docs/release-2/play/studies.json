@@ -221,8 +221,8 @@
   "study_striker": {
     "title": "Block stack",
     "enabled": true,
-    "description": "A striped ball faces twelve target blocks stacked four across and three high.",
-    "hint": "Tap any block to shoot. Use ← → to aim and Space to fire. ↓ resets the stack.",
+    "description": "A red ball strikes a stack of nine rounded cubes from the left.",
+    "hint": "Tap a row to fire from the left. Use ← to aim lower or → to aim higher, then Space to fire. ↓ resets the stack.",
     "buttons": {
       "ArrowDown": "Reset",
       "Space": "Fire"

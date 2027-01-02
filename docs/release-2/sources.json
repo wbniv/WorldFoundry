@@ -534,6 +534,8 @@
       "wflevels/feature_studies/scene.py",
       "wflevels/feature_studies/generate.py",
       "wflevels/feature_studies/study_striker.py",
+      "wflevels/feature_studies/stack/stack.cpp",
+      "wflevels/feature_studies/stack/build.sh",
       "wflevels/build-study.py",
       "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt",
       "wflevels/feature_studies/capture.py"
@@ -1439,6 +1441,8 @@
       "wflevels/feature_studies/scene.py",
       "wflevels/feature_studies/generate.py",
       "wflevels/feature_studies/study_striker.py",
+      "wflevels/feature_studies/stack/stack.cpp",
+      "wflevels/feature_studies/stack/build.sh",
       "wflevels/build-study.py",
       "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt",
       "wflevels/feature_studies/capture.py"

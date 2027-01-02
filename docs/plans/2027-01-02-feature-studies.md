@@ -16,7 +16,7 @@ All 34 studies have [source](../../wflevels/feature_studies/README.md), an indep
 | [A thousand scales](../release-2/captures/studies/study_scales.webp) | Batching cuts 359 WebGL draws to 46 at 10,872 triangles. |
 | [Lantern canyon](../release-2/captures/studies/study_canyon.webp) | Frustum culling cuts 312 draws to 104. |
 | [Stained glass avenue](../release-2/captures/studies/study_avenue.webp) | Filtering cuts 128 lamp assignments to 44. All three fixed-view comparisons matched pixel for pixel at 960 × 540. These counts describe rendering work in that view. |
-| The bell striker and Kinetic bloom | Jolt handles a virtual character falling onto sloped collision meshes. The flower changes its live palette and reverses spin. The selected Jolt replacement is **Block stack**. |
+| Block stack and Kinetic bloom | Jolt simulates a ball knocking nine rounded cubes apart. The flower changes its live palette and reverses spin. |
 | The instant of impact and Bathysphere | The web player pauses and advances a single engine frame. The dive panel reads and writes the level’s depth mailbox. |
 | Cabinet of wonders and Unpacking the circus | The web host reads a real About record from the level and measures compressed bytes, download duration and time to first frame. The loading figures belong to this browser session. |
 | [The flipbook](../release-2/play/study_flipbook.mp4) | The desktop engine recorded 381 H.264 frames at 960 × 540. Watch the 12.7-second recording alongside the web level. |
@@ -27,11 +27,11 @@ All 34 studies have [source](../../wflevels/feature_studies/README.md), an indep
 
 See the [reusable physics proposal](2027-01-02-jolt-interface.md) for moving simulation into the standalone level.
 
-**Selected for the feature card.** Take inspiration from Jolt’s [Stable Box Stacking](https://www.youtube.com/watch?v=fTtjBLYBxco). Use a WF arrangement of four blocks across and three high. Frame the whole stack above a gridded floor. Give the projectile an asymmetric marking so its spin is visible.
+**Selected for the feature card.** Follow the [December 31 Blender concept](2026-12-31-world-foundry-2-card-artwork/jolt-physics.webp). Send the red ball from the left past three glowing rings into a three-by-three stack of rounded ivory, jade and brass cubes. Use a live WF capture of the impact for both cards.
 
-1. Let the twelve boxes settle against each other under gravity. Aim at the stack and fire a sphere by clicking or tapping. Support directional aim, fire and reset without a pointer.
+1. Let the nine cubes settle against each other under gravity. Aim at the stack and fire a sphere by clicking or tapping. Support directional aim, fire and reset without a pointer.
 2. Use Jolt to resolve contact, rotation, sliding and sleep. The [browser host](../../wflevels/feature_studies/README.md#block-stack) supplies the shapes, mass and solved transforms. The level script applies them to WF actors. The standalone IFF alone shows the initial layout. Keep the body budget and default character behavior of existing levels intact.
-3. Verify a centered hit, an off-center hit, a miss, repeated shots, reset and reopening the card. Capture the playable WF level without FPS. The updated level reuses the study_striker build target.
+3. Verify a low hit, a high hit, a miss, repeated shots, reset and reopening the card. Capture the playable WF level without FPS. The updated level reuses the study_striker build target.
 
 ## Ragdoll Pile
 
@@ -143,7 +143,7 @@ The names below are working titles. The **feature name** remains the card headin
 | Skeletal rigging | **Spotted ray** · `pose_ray` | Keep the existing swim. Isolate the inner joint and the delayed tip, then restore camber and the trailing wave independently. Scrub one stroke. |
 | Per-object scale | **Three pines** · `scalecard` | Resize the center pine from 0.5× to 1.5× in real time. Compare it with fixed 0.6× and 1.5× instances of the same mesh. Show the zForth mailbox writes and update the argument as the tree grows. |
 | Particle effects | **Snow globe** · `study_flurry` | Reverse the wind over a tiny red funicular. Isolate one of eight groups of 70 flakes, then bring back the other speeds and sway. Repeat with the same seed. |
-| Jolt Physics | **Block stack** | Aim and fire a ball at twelve blocks arranged in three rows. Reset the stack to try a different impact. |
+| Jolt Physics | **Block stack** | Aim and fire a ball at nine cubes arranged in three rows. Reset the stack to try a different impact. |
 | Spawn templates | **Clockwork hatchery** · `study_hatchery` | Tap an empty egg cup to hatch a walking tin chick. Change the shell and hatch another. Each call to `spawn-template` creates a new actor while earlier chicks keep walking. |
 | Live level settings | **Kinetic bloom** · `study_bloom` | Open the real settings sheet beside a mechanical flower. Change petal count, opening speed and spin direction. Watch the same flower respond without restarting its cycle. |
 

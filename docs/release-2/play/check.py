@@ -39,20 +39,22 @@ def host_controls(page, frame, level):
     if level == 'study_striker':
         box = frame.locator('#canvas').bounding_box()
         reset = frame.get_by_role('button', name='Reset', exact=True)
-        for fire, x, hit, far in [(page.mouse.click,.32,4,7), (page.touchscreen.tap,.68,7,4)]:
-            fire(box['x']+x*box['width'], box['y']+.465*box['height'])
-            engine.wait_for_function('''i=>{
+        for fire, y, hit in [(page.mouse.click,.645,0), (page.touchscreen.tap,.37,6)]:
+            fire(box['x']+.6*box['width'], box['y']+y*box['height'])
+            engine.wait_for_function("""i=>{
                 const read=Module._wf_read_mailbox;
-                return read(801+6*i)>1 && [803,804,805].some(b=>Math.abs(read(b+6*i))>.02);
-            }''', arg=hit)
-            assert abs(engine.evaluate('i=>Module._wf_read_mailbox(801+6*i)',arg=far))<.1
+                return read(800+6*i)>-.35 && [803,804,805].some(b=>Math.abs(read(b+6*i))>.01);
+            }""", arg=hit)
             reset.tap()
-            engine.wait_for_function('''()=>{
+            engine.wait_for_function("""()=>{
                 const read=Module._wf_read_mailbox;
-                return !read(730) && !read(716) && Array.from({length:12},(_,i)=>Math.abs(read(801+6*i))<.01).every(Boolean);
-            }''')
+                return !read(730) && !read(716) && Array.from({length:9},(_,i)=>
+                    Math.abs(read(800+6*i)-(i%3*.88-.6))<.01 &&
+                    Math.abs(read(802+6*i)-(.435+.87*Math.floor(i/3)))<.06
+                ).every(Boolean);
+            }""")
         page.keyboard.down('ArrowRight')
-        engine.wait_for_function('Module._wf_read_mailbox(872)>.6')
+        engine.wait_for_function('Module._wf_read_mailbox(856)>1')
         page.keyboard.up('ArrowRight')
         for shots in (1,2):
             frame.get_by_role('button', name='Fire', exact=True).click()
