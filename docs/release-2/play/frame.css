@@ -63,3 +63,16 @@
   .bloom-settings button{flex-direction:column;gap:1px;padding:.18em 0;min-height:32px}
   .bloom-settings strong,.bloom-settings legend{margin-bottom:.25em}
 }
+
+.paired-view{position:relative;isolation:isolate;aspect-ratio:16/9;width:100%;overflow:hidden}
+#stage:fullscreen .paired-view{flex:1;min-height:0;aspect-ratio:auto}
+#stage .paired-view #canvas,.paired-view iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+.paired-view iframe{pointer-events:none}
+.paint-view iframe{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+.paired-view::after{content:"";position:absolute;top:0;bottom:0;left:var(--split,50%);width:2px;background:#fff8ea;box-shadow:0 0 6px #131c2c;pointer-events:none}
+.paint-options,.paint-divider{position:absolute;z-index:1;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:.7em;color:#fff5e2;background:#141c2cef;border:1px solid #cadce870;border-radius:24px;padding:.2em 1em;font:600 clamp(11px,1.65vw,16px) system-ui}
+.paint-divider input{width:clamp(86px,24vw,280px);min-height:32px;accent-color:#ff9240;touch-action:none;cursor:ew-resize}
+.paint-divider{bottom:4%}
+.paint-options{top:3%;gap:0;padding:2px}
+.paint-options button{font:inherit;min-height:32px;padding:.2em .7em;border:none;border-radius:24px;background:transparent;color:#cfd3da}
+.paint-options button[aria-pressed=true]{background:#ff9240;color:#241a14}

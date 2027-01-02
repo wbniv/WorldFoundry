@@ -1,4 +1,5 @@
 // Preview adapter for the shared player. Keep the engine and its preload files intact.
+import {pairedView} from './paired-view.js';
 import {studies} from './studies.js';
 import {drawMeter} from './meter.js';
 import {bindActions,studyControls} from './study-controls.js';
@@ -76,7 +77,7 @@ export function createAdapter(){
             const label = studies[id].meter === 'lights' ? assignments+' lamp assignments · '+calls+' draws' : calls+' draws · '+triangles+' triangles';
             if (counts.textContent !== label) counts.textContent = label;
           }
-          if(presented) return;
+          if(presented || controls?.waiting) return;
           presented=true;
           send('frame');
         },
@@ -85,7 +86,10 @@ export function createAdapter(){
             if(bytes){
               const data=await bytes;
               if(!data) return;
-              controls=studyControls(id,data,load,studies[id]);
+              // Emscripten callMain prepends the program name to its argument array.
+              controls=id==='impasto_study'
+                ? pairedView(canvas,id,data,config.arguments.slice(),error)
+                : studyControls(id,data,load,studies[id]);
               window.Module.FS_createDataFile('/'+id+'-standalone.iff',null,data,true,true,true);
             }
             window.Module.callMain(config.arguments);

@@ -8,6 +8,12 @@ Let the eye follow a wave into the sun. In the first few seconds the camera glid
 
 The mockup draws 600 overlapping strokes with a depth buffer. It approximates the arrangement and highlights. The stills below come from that sketch. Keep the release card on an engine capture until the level has the motion.
 
+## Implementation
+
+The [playable study](../../wflevels/impasto_study/README.md) uses the moving pieces described below. The web player runs two copies of the same IFF and clips the ordinary view at a draggable divider. Both copies follow the same phase. Camera, flow, light and relief can be switched independently in the player. The native settings sheet is still shared with Midnight Painters. A dedicated sheet and device performance comparisons remain open.
+
+![Opening frame from the World Foundry engine](../release-2/captures/impasto_study.png)
+
 ## See the three kinds of movement
 
 In the mockup, pause and scrub. Leave only **Paint flow** selected to watch the water and ring change shape. Leave only **Light sweep** on and the glints travel across still strokes. With just **Camera**, follow the changing frame against the edges of the sun.

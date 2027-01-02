@@ -65,6 +65,7 @@ def paint():
     y, x = np.ogrid[-2.3:2.3:512j, -4.6:4.6:1024j]
     depth = np.zeros((height, width))
     color = np.full((height, width, 3), (9, 23, 44), dtype=float)
+    strokes = []
     for row in range(25):
         for col in range(24):
             cx = col * 0.4 - 4.6 + rng.uniform(-0.12, 0.12)
@@ -82,6 +83,8 @@ def paint():
             z = rng.uniform(0.03, 0.14)
             length = rng.uniform(0.25, 0.53)
             a += rng.uniform(-0.23, 0.23)
+            if cy < -0.9 + 0.42 * math.cos(cx * 1.3) and r > 1.55:
+                strokes.append((cx, cy, a, length, z))
             ix = np.flatnonzero(abs(x.ravel() - cx) < length)
             iy = np.flatnonzero(abs(y.ravel() - cy) < length)
             region = np.ix_(iy, ix)
@@ -103,7 +106,7 @@ def paint():
     color *= np.exp(-1.8 * above[..., None])
     dy, dx = np.gradient(depth, 9.2 / width)
     relief = np.stack((132 - 97 * dx, 132 + 97 * dy, 220 * (depth > 0)), axis=-1)
-    return color / 255, np.clip(relief, 0, 255) / 255
+    return color / 255, np.clip(relief, 0, 255) / 255, strokes
 
 
 def texture(name, data):
@@ -119,7 +122,7 @@ def texture(name, data):
     return image
 
 
-pigment, relief = paint()
+pigment, relief, water = paint()
 material = bpy.data.materials.new("Impasto")
 material.use_nodes = True
 nodes = material.node_tree.nodes
@@ -137,7 +140,7 @@ actor("Level", "levelobj")
 actor("Room", "room", bounds=(-20, -20, -12, 20, 20, 20))
 direct = actor("Director", "director")
 actor("Player", "player", (0, 6, 2), **{"Visibility Mailbox": 0})
-eye = (0, -0.05, 3.86)
+eye = (0, -0.05, 2.10 * math.sqrt(3))
 actor(
     "Camera",
     "camera",
@@ -195,10 +198,57 @@ for i, pair in enumerate([(0, 0), (1, 0), (1, 1), (0, 1)]):
     uv.data[i].uv = (pair[0], 1 - pair[1])
 mesh.update()
 actor("Canvas", "platform", data=mesh)
+
+
+# Cut moving pieces from the same pigment/relief pair. The full canvas stays
+# behind them so a moving edge never exposes an empty texel.
+def patch(name, pivot, height, ellipses):
+    verts, faces, coords = [], [], []
+    for x, y, radius, width, angle, layers, count in ellipses:
+        c, s = math.cos(angle), math.sin(angle)
+        first = len(verts)
+        for i in range(count + 1):
+            a = i * math.tau / count
+            u = radius * math.cos(a) if i < count else 0
+            v = width * math.sin(a) if i < count else 0
+            px, py = x + u * c - v * s, y + u * s + v * c
+            verts.append((px - pivot[0], py - pivot[1], layers))
+            coords.append((0.5 + px / 9.2, 0.5 - py / 4.6))
+            if i < count:
+                faces.append((first + count, first + i, first + (i + 1) % count))
+    part = bpy.data.meshes.new(name)
+    part.from_pydata(verts, [], faces)
+    part.materials.append(material)
+    mapping = part.uv_layers.new(name="UVMap")
+    for loop in part.loops:
+        mapping.data[loop.index].uv = coords[loop.vertex_index]
+    part.update()
+    actor(name, "platform", (*pivot, height), data=part)
+
+
+patch("Halo", (1.2, 0.56), 0.006, [(1.2, 0.56, 1.07, 1.07, 0, 0, 96)])
+patch("Heart", (1.2, 0.56), 0.012, [(1.2, 0.56, 0.56, 0.56, 0, 0, 64)])
+# Group individual daubs by position along the travelling wave.
+groups = [[] for _ in range(12)]
+for x, y, angle, length, h in water:
+    if abs(x) + length >= 4.56 or abs(y) + 0.32 >= 2.26:
+        continue
+    groups[int((x + 4.6) * 12 / 9.2)].append(
+        (x, y, length * 0.93, 0.136, angle, h * 0.055, 16)
+    )
+for i, group in enumerate(groups):
+    if group:
+        patch(f"Wave{i}", (0, 0), 0.019 + i * 0.0005, group)
+
 holder = actor(
     "MidnightPaintersSettings",
     "midnightpainterssettings",
-    **{"Editor Label": "Impasto study", "Sun bearing": 155, "Sweep light": 1},
+    **{
+        "Editor Label": "Impasto study",
+        "Sun bearing": 155,
+        "Sweep light": 1,
+        "Show framerate": 0,
+    },
 )
 catalog = json.loads(
     subprocess.check_output(
@@ -217,11 +267,51 @@ def setting(key, default):
     return f"{indices['MidnightPaintersSettings']} {fields[key]} property@ if else drop {default} then"
 
 
+# The second browser view follows the primary's phase and switch states.
+# 720 selects that view, 721 holds turns, 722–725 hold live overrides.
+shots = [(0, 0, 2.10), (0.73, 0.32, 1.65), (1.13, 0.53, 1.04), (0.18, -0.53, 1.53)]
+moves = []
+for index, (a, b) in enumerate(zip(shots, shots[1:] + shots[:1])):
+    moves.append(f"beat floor {index} = if")
+    for slot, (left, right) in enumerate(zip(a, b), 730):
+        moves.append(f"ease {right - left:.4f} * {left:.4f} + {slot} write-mailbox")
+    moves.append("then")
+waves = [
+    f"phase 2 * {i / 6:.5f} - sin-rev .137 * flow * dup INDEXOF_Y_POS {indices[f'Wave{i}']} write-actor-mailbox .31 * INDEXOF_X_POS {indices[f'Wave{i}']} write-actor-mailbox"
+    for i, group in enumerate(groups)
+    if group
+]
 direct["wf_Script"] = f"""
+: phase 721 read-mailbox ;
+: beat phase 4 * ;
+: ease beat dup floor - dup dup * swap 2 * 3 swap - * ;
+: flow 723 read-mailbox 0 = if 1 else 0 then ;
+: keys INDEXOF_HARDWARE_JOYSTICK1_RAW read-mailbox ;
+: toggle swap dup keys & swap 716 read-mailbox & 0 = if
+    if dup read-mailbox 1 swap - swap write-mailbox else drop then
+  else drop drop then ;
 {indices["cs_wide"]} INDEXOF_CAMSHOT write-mailbox
-{setting("Surface relief", 100)} 100 / 578 write-mailbox
+720 read-mailbox 0 = if
+  phase INDEXOF_DELTA_TIME read-mailbox .1 min 20 / + dup floor - 721 write-mailbox
+  16384 722 toggle 8192 723 toggle 2048 724 toggle 1 725 toggle
+  keys 4096 & if 0 721 write-mailbox 0 722 write-mailbox 0 723 write-mailbox 0 724 write-mailbox 0 725 write-mailbox then
+  keys 716 write-mailbox
+then
+{setting("Camera motion", 0)} 722 read-mailbox + if
+  0 730 write-mailbox 0 731 write-mailbox 2.1 732 write-mailbox
+else
+  {chr(10).join(moves)}
+then
+730 read-mailbox dup INDEXOF_X_POS {indices["LookAt"]} write-actor-mailbox dup INDEXOF_X_POS {indices["Camera"]} write-actor-mailbox INDEXOF_X_POS {indices["cs_wide"]} write-actor-mailbox
+731 read-mailbox dup INDEXOF_Y_POS {indices["LookAt"]} write-actor-mailbox .05 - dup INDEXOF_Y_POS {indices["Camera"]} write-actor-mailbox INDEXOF_Y_POS {indices["cs_wide"]} write-actor-mailbox
+732 read-mailbox 4.49 730 read-mailbox - INDEXOF_DISPLAY_ASPECT read-mailbox 1 max / min
+1.73205 * dup INDEXOF_Z_POS {indices["Camera"]} write-actor-mailbox INDEXOF_Z_POS {indices["cs_wide"]} write-actor-mailbox
+phase sin-rev .061 * flow * dup INDEXOF_ROTATION_C {indices["Halo"]} write-actor-mailbox
+-.68 * INDEXOF_ROTATION_C {indices["Heart"]} write-actor-mailbox
+{chr(10).join(waves)}
+720 read-mailbox 725 read-mailbox + if 0 else {setting("Surface relief", 100)} 100 / then 578 write-mailbox
 {setting("Sun bearing", 155)} {setting("Sweep light", 1)} if
-  INDEXOF_WALL_SECOND read-mailbox 20 / sin-rev 65 * + then
+  724 read-mailbox 0 = if phase sin-rev 65 * + then then
 360 + 360 / dup floor - INDEXOF_ROTATION_C {indices["Sun"]} write-actor-mailbox
 """
 bpy.ops.wf.export_level(filepath=str(HERE / f"{NAME}.lev"))

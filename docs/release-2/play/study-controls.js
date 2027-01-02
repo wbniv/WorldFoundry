@@ -55,7 +55,7 @@ function strip() {
   return bar;
 }
 
-function button(parent, label, action) {
+export function button(parent, label, action) {
   const el = document.createElement('button');
   el.textContent = label;
   el.onpointerdown = event => event.preventDefault();
@@ -108,7 +108,7 @@ export function transport() {
   };
 }
 
-function slider(label, min, max) {
+export function slider(label, min, max) {
   const gauge = document.createElement('input');
   Object.assign(gauge,{type:'range',min,max,step:'0.01'});
   gauge.setAttribute('aria-label',label);

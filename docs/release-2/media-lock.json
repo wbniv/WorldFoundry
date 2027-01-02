@@ -755,32 +755,32 @@
   "impasto-shading": {
     "crop": "756x426+455+46",
     "input_hashes": {
-      "wflevels/impasto_study-standalone.iff": "acc6f154243ef0c49b26870ea453a83c8561cf5c61957e0b756b79b589711fcd",
-      "wflevels/impasto_study/generate.py": "abd230b624896ff6a86d09476d798cc31750a7bd12ae18121c3b6ffc182f8130"
+      "wflevels/impasto_study-standalone.iff": "c63d9a904801673d053091c57b90d36e7d88234b1e12dc799207d3d3ce0102e6",
+      "wflevels/impasto_study/generate.py": "a4178359378c9db1ffa77f9bfa245a3ce545f570dfc0cb7e6489e70f45315d93"
     },
     "inputs": [
       "wflevels/impasto_study/generate.py",
       "wflevels/impasto_study-standalone.iff"
     ],
-    "output_hash": "ee20ad8034b18d8b100a9ec5a692370bf41c2019352cebc1672b1355810f1ee7",
+    "output_hash": "676d8b7ece26e84f8108df159d3a8e1c5d1ef0d92709f534fe35adfb04a6a743",
     "quality": 92,
     "source": "docs/release-2/captures/impasto_study.png",
-    "source_hash": "a8f7c0546b1428b0b7c067d540c588fd98f7c8823410e1dd75542ac617a78665",
+    "source_hash": "0842e624e4654e9021dd2e1ea6e45a44b55f70d1d8a9ef02e4f145762bc0b7aa",
     "width": 756
   },
   "impasto_study": {
     "input_hashes": {
-      "wflevels/impasto_study-standalone.iff": "acc6f154243ef0c49b26870ea453a83c8561cf5c61957e0b756b79b589711fcd",
-      "wflevels/impasto_study/generate.py": "abd230b624896ff6a86d09476d798cc31750a7bd12ae18121c3b6ffc182f8130"
+      "wflevels/impasto_study-standalone.iff": "c63d9a904801673d053091c57b90d36e7d88234b1e12dc799207d3d3ce0102e6",
+      "wflevels/impasto_study/generate.py": "a4178359378c9db1ffa77f9bfa245a3ce545f570dfc0cb7e6489e70f45315d93"
     },
     "inputs": [
       "wflevels/impasto_study/generate.py",
       "wflevels/impasto_study-standalone.iff"
     ],
-    "output_hash": "d6e1d37525ef902cd74375159795d6bb8e9fb5d011cb03e122fd5d8a32a5ee3f",
+    "output_hash": "6161d8cff9fb59611cd3d8f6117e033776ee01c4c4243b35b9fa8650adc79210",
     "quality": 92,
     "source": "docs/release-2/captures/impasto_study.png",
-    "source_hash": "a8f7c0546b1428b0b7c067d540c588fd98f7c8823410e1dd75542ac617a78665",
+    "source_hash": "0842e624e4654e9021dd2e1ea6e45a44b55f70d1d8a9ef02e4f145762bc0b7aa",
     "width": 1280
   },
   "incremental-builds": {
@@ -946,8 +946,8 @@
   },
   "live-level-settings": {
     "input_hashes": {
-      "docs/release-2/play/frame.css": "1bbbbc154693a843b43ed1f5cc143e426776e1fe9f9994d595410c949baa6809",
-      "docs/release-2/play/study-controls.js": "d07878aeb7186f37218efc1efcb77c357250d734101f7dcd5397f0f6fe860928",
+      "docs/release-2/play/frame.css": "7052cf4df38b76acc1fdbdd72f80071199c649de941b25a162a4cc59dcfcb039",
+      "docs/release-2/play/study-controls.js": "24ed4ba9d96fdbe1ba82ccf68323744d467a943253a895e9e30b6f27417a396d",
       "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt": "8672998fe5e34e713af2e3a324cbc263ab18510aa8634b0e0f88963abbebe5f0",
       "wflevels/build-study.py": "0d34cf3060de38671980fb5d1fa6c5c03fe7f5c5f3fe5463ebd79da4bc33e85e",
       "wflevels/feature_studies/capture.py": "2e1a213578cb5a2af54ea68383d940afbf469891519b2bbeb813499d2e3a71ae",
@@ -1806,8 +1806,8 @@
   },
   "study_bloom": {
     "input_hashes": {
-      "docs/release-2/play/frame.css": "1bbbbc154693a843b43ed1f5cc143e426776e1fe9f9994d595410c949baa6809",
-      "docs/release-2/play/study-controls.js": "d07878aeb7186f37218efc1efcb77c357250d734101f7dcd5397f0f6fe860928",
+      "docs/release-2/play/frame.css": "7052cf4df38b76acc1fdbdd72f80071199c649de941b25a162a4cc59dcfcb039",
+      "docs/release-2/play/study-controls.js": "24ed4ba9d96fdbe1ba82ccf68323744d467a943253a895e9e30b6f27417a396d",
       "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt": "8672998fe5e34e713af2e3a324cbc263ab18510aa8634b0e0f88963abbebe5f0",
       "wflevels/build-study.py": "0d34cf3060de38671980fb5d1fa6c5c03fe7f5c5f3fe5463ebd79da4bc33e85e",
       "wflevels/feature_studies/capture.py": "2e1a213578cb5a2af54ea68383d940afbf469891519b2bbeb813499d2e3a71ae",
