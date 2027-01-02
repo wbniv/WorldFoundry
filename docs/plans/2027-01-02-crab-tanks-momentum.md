@@ -1,0 +1,24 @@
+# Crab Tanks · Riding the beat
+
+**Plan · 2 January 2027** · [Level and controls](../../wflevels/crab_tanks/README.md) · [Eight-band design](2026-12-31-crab-tanks.md)
+
+**A sharp rise throws the crab upward.** When the water slows, the crab keeps going. On a short beat the water can fall away while the crab is still climbing. A gentle swell carries it along without a jump.
+
+![Predicted crab and water heights on a sustained note and on a short beat](2027-01-02-crab-tanks-momentum/flight.svg)
+
+The dashed line follows the point where the crab normally floats. Each species keeps its own leg depth. At 30 Hz a full sustained note should give about 19 cm of clearance. After a 100 ms beat the water falls quickly enough to leave about 2 m of daylight. Both start with the same push. The different gaps come from the water movement.
+
+## Model
+
+The [Director](../../wflevels/crab_tanks/director.fth) already smooths each band and converts it to a waterline between 1.20 and 3.90 m. Keep those readings and the light, bubble and pulse timing unchanged. Track a gap above the water and an upward velocity for each of the eight residents.
+
+1. **On the water**, measure the rise Δz since the previous band sample. Only motion faster than 1.5 m/s builds speed. Use the existing clamped simulation step Δt. For a supported crab, update speed to `min(3.1, (v + 3.8 × max(0, Δz − 1.5 × Δt)) / (1 + 2.6 × Δt))`. This limits the push from a one-frame spike.
+2. **At takeoff**, compare free travel `s = v × Δt − 6 × Δt^2` with the upward water travel. Leave the surface when speed is at least 0.4 m/s and free travel wins. A falling surface alone cannot launch a resting crab.
+3. **In the air**, update the gap by `s − Δz` and subtract `12 × Δt` from speed. These are animation settings in scene units. The velocity cap limits free rise to 40.1 cm, leaving the float point below the 4.50 m rim. Ignore further impulses until contact.
+4. **On landing**, clamp the gap and velocity to zero, even if another wave catches the crab early. Apply the gap only to the active rig. Both mesh detail levels share the same flight.
+
+## Controls and verification
+
+- Add **Tanks → Crab momentum**, on by default. Turning it off, disabling **Crab motion** or enabling reduced motion immediately clears all eight flights. Re-enabling on still water must leave the crabs at rest.
+- Compare a two-second ramp, a held high note, a short hit, repeated hits and a single active column. Check the actual Director at several frame rates, including 30 and 60 Hz. Verify dry landings, no sink-through and no rejected poses. Capture the fast rise, upward coast and landing in World Foundry.
+- Rebuild the standalone and Android screensaver. Freeze one verified release APK. Submit it through the coordinator to Cast1 and Cast2 and verify installation and launch separately. Use a live audio session or the silent Sweep pattern to check motion. Leave the regular build listening to Homeboard and keep the saved screensaver choice.
