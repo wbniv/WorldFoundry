@@ -241,8 +241,8 @@
   "study_bloom": {
     "title": "Kinetic bloom",
     "enabled": true,
-    "description": "A mechanical flower spins around a golden seed head.",
-    "hint": "Press Space to change its live palette setting. ↑ reverses the spin. Use ← → to position the petals.",
+    "description": "The live Palette setting sits beside a spinning mechanical flower.",
+    "hint": "Pick a petal color in Level settings or cycle with Space. ↑ reverses spin. ↓ resets.",
     "buttons": {
       "ArrowUp": "Spin",
       "Space": "Palette"

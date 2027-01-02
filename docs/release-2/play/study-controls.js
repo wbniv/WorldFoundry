@@ -289,7 +289,33 @@ function recording() {
   });
 }
 
+// Only the level writes the Palette property. Reflect the value it reads back,
+// so Space, Reset and a direct choice always agree with the visible petals.
+function bloomSettings() {
+  const panel = strip();
+  panel.classList.add('bloom-settings');
+  const canvas = document.getElementById('canvas');
+  new ResizeObserver(()=>{
+    panel.style.top = (canvas.offsetTop + canvas.offsetHeight/2)+'px';
+  }).observe(canvas);
+  panel.innerHTML = '<strong>Level settings</strong><fieldset><legend>Palette</legend></fieldset>';
+  const field = panel.querySelector('fieldset');
+  const choices = ['Scarlet','Rose','Apricot','Golden','Violet','Ivory'].map((name,i)=>{
+    const option = button(field,name,()=>window.Module._wf_write_mailbox(730,i+1));
+    option.style.setProperty('--petal',['#ef4128','#ff7f9e','#ffab65','#ffc82e','#bf8cff','#faf1da'][i]);
+    return option;
+  });
+  let selected = -1;
+  return {tick() {
+    const current = window.Module._wf_read_mailbox(731);
+    if (selected===current) return;
+    selected=current;
+    choices.forEach((choice,i)=>choice.setAttribute('aria-pressed',String(i===current)));
+  }};
+}
+
 export function studyControls(id, data, load, study) {
+  if (id==='study_bloom') return bloomSettings();
   if (id==='scalecard') return pineConsole(study.code);
   if (id==='study_impact') return transport();
   if (id==='study_depth') return {tick:diveConsole()};

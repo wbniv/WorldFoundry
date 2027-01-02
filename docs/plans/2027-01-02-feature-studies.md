@@ -16,7 +16,7 @@ All 34 studies have [source](../../wflevels/feature_studies/README.md), an indep
 | [A thousand scales](../release-2/captures/studies/study_scales.webp) | Batching cuts 359 WebGL draws to 46 at 10,872 triangles. |
 | [Lantern canyon](../release-2/captures/studies/study_canyon.webp) | Frustum culling cuts 312 draws to 104. |
 | [Stained glass avenue](../release-2/captures/studies/study_avenue.webp) | Filtering cuts 128 lamp assignments to 44. All three fixed-view comparisons matched pixel for pixel at 960 × 540. These counts describe rendering work in that view. |
-| Block stack and Kinetic bloom | Jolt simulates a ball knocking nine rounded cubes apart. The flower changes its live palette and reverses spin. |
+| Block stack and Kinetic bloom | Jolt simulates a ball knocking nine rounded cubes apart. The player shows six Palette choices beside the flower and follows changes made with Space. |
 | The instant of impact and Bathysphere | The web player pauses and advances a single engine frame. The dive panel reads and writes the level’s depth mailbox. |
 | Cabinet of wonders and Unpacking the circus | The web host reads a real About record from the level and measures compressed bytes, download duration and time to first frame. The loading figures belong to this browser session. |
 | [The flipbook](../release-2/play/study_flipbook.mp4) | The desktop engine recorded 381 H.264 frames at 960 × 540. Watch the 12.7-second recording alongside the web level. |
@@ -145,7 +145,7 @@ The names below are working titles. The **feature name** remains the card headin
 | Particle effects | **Snow globe** · `study_flurry` | Reverse the wind over a tiny red funicular. Isolate one of eight groups of 70 flakes, then bring back the other speeds and sway. Repeat with the same seed. |
 | Jolt Physics | **Block stack** | Aim and fire a ball at nine cubes arranged in three rows. Reset the stack to try a different impact. |
 | Spawn templates | **Clockwork hatchery** · `study_hatchery` | Tap an empty egg cup to hatch a walking tin chick. Change the shell and hatch another. Each call to `spawn-template` creates a new actor while earlier chicks keep walking. |
-| Live level settings | **Kinetic bloom** · `study_bloom` | Open the real settings sheet beside a mechanical flower. Change petal count, opening speed and spin direction. Watch the same flower respond without restarting its cycle. |
+| Live level settings | **Kinetic bloom** · `study_bloom` | Use the browser’s Level settings panel to set the real Palette property. The director consumes a one-based request in mailbox 730 and reports the current value in 731. Space cycles the palette and Down resets it. This study exposes one field from the Tulip sheet. |
 
 ### Playing, authoring and host controls · 10
 

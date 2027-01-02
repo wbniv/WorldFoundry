@@ -601,9 +601,18 @@
     "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/linux.svg"
   },
   "live-level-settings": {
-    "quality": 90,
-    "source": "docs/plans/2026-12-31-japanese-maple/settings.png",
-    "width": 1120
+    "source": "docs/release-2/captures/studies/study_bloom.webp",
+    "inputs": [
+      "wflevels/feature_studies/scene.py",
+      "wflevels/feature_studies/generate.py",
+      "wflevels/feature_studies/study_bloom.py",
+      "wflevels/build-study.py",
+      "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt",
+      "wflevels/feature_studies/capture.py",
+      "wfsource/source/oas/corollagaugesettings.oas",
+      "docs/release-2/play/study-controls.js",
+      "docs/release-2/play/frame.css"
+    ]
   },
   "live-object-changes": {
     "source": "tests/screenshots/wfedit_statplat_move_fixed.png",
@@ -1430,7 +1439,10 @@
       "wflevels/feature_studies/study_bloom.py",
       "wflevels/build-study.py",
       "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt",
-      "wflevels/feature_studies/capture.py"
+      "wflevels/feature_studies/capture.py",
+      "wfsource/source/oas/corollagaugesettings.oas",
+      "docs/release-2/play/study-controls.js",
+      "docs/release-2/play/frame.css"
     ]
   },
   "study_striker": {

@@ -37,6 +37,20 @@ def host_controls(page, frame, level):
         engine.wait_for_function('Module._wf_read_mailbox(732)===1')
         page.keyboard.up('ArrowDown')
         engine.wait_for_function('Module._wf_read_mailbox(732)>1.02')
+    if level == 'study_bloom':
+        panel = bar.locator('fieldset')
+        assert panel.locator('legend').inner_text() == 'Palette'
+        assert panel.get_by_role('button').count() == 6
+        start = engine.evaluate('Module._wf_read_mailbox(710)')
+        for index, label in [(4, 'Violet'), (0, 'Scarlet')]:
+            panel.get_by_role('button', name=label).tap()
+            engine.wait_for_function('i=>Module._wf_read_mailbox(731)===i', arg=index)
+            assert panel.get_by_role('button', pressed=True).inner_text() == label
+        page.keyboard.down('Space')
+        engine.wait_for_function('Module._wf_read_mailbox(731)===1')
+        page.keyboard.up('Space')
+        assert panel.get_by_role('button', pressed=True).inner_text() == 'Rose'
+        assert engine.evaluate('Module._wf_read_mailbox(710)') > start
     if level == 'study_striker':
         box = frame.locator('#canvas').bounding_box()
         reset = frame.get_by_role('button', name='Reset', exact=True)
@@ -455,7 +469,7 @@ if __name__ == '__main__':
             raise SystemExit(0)
         tab = browser.new_page(**LOGIN, viewport={'width': 940, 'height': 620}, has_touch=True)
         exercise(tab, [] if args.all else 'studies' if args.studies else [
-            'study_impact', 'study_depth', 'study_hatchery', 'study_striker', 'study_circus', 'study_flipbook', 'study_cabinet',
+            'study_impact', 'study_bloom', 'study_depth', 'study_hatchery', 'study_striker', 'study_circus', 'study_flipbook', 'study_cabinet',
             'baseline', 'study_tug', 'study_courier', 'snowgoons', 'moon_site01',
             'pose_ray', 'crab_tanks', 'study_scales', 'study_fan', 'study_saturn', 'scalecard'])
         browser.close()
