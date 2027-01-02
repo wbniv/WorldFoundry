@@ -84,8 +84,13 @@ export function music(pieces, first) {
     if (!context) return;
     const wanted = !held && (state==='playing' || state==='loading');
     gain.gain.value = wanted ? volume.valueAsNumber : 0;
-    if (wanted && context.state==='suspended') context.resume();
-    if (!wanted && context.state==='running') context.suspend();
+    if (wanted && context.state==='suspended') context.resume().catch(leaving);
+    if (!wanted && context.state==='running') context.suspend().catch(leaving);
+  }
+
+  // Closing the card also closes the sound, which rejects a resume still waiting.
+  function leaving(error) {
+    if (context.state!=='closed') throw error;
   }
 
   function open() {
@@ -119,7 +124,7 @@ export function music(pieces, first) {
       if (!context) {
         open();
         // Resumed inside the press: browsers refuse sound otherwise.
-        if (!unlocked) context.resume();
+        if (!unlocked) context.resume().catch(leaving);
       }
       sync();
       const reply = await fetch('music/'+pieces[index].file);
