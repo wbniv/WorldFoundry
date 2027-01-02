@@ -4,6 +4,8 @@
 
 - [wip T5] **Reusable Jolt physics, then Ragdoll Pile on top of it.** Rigid box and ball actors, then ragdoll actors, then 160 figures as `study_ragdoll_pile`. Will approved the engine changes on 2 January. Steps A (rigid bodies, Block stack) and B (ragdoll actors) are done; step C (level-sized limits, three cores, the study) is next, in worktree `reusable-jolt`. [Interface](docs/plans/2027-01-02-jolt-interface.md) · [study](docs/plans/2027-01-02-feature-studies.md#ragdoll-pile)
 
+- [ ] Revise the **Browser player** card on the World Foundry 2.0 release page. [Card definition](docs/release-2/features.js) · [Current artwork](docs/release-2/media/browser_player.webp)
+
 - [ ] Decide whether to keep the **About sheets** card on the World Foundry 2.0 release page. Review [Cabinet of wonders](docs/plans/2027-01-02-feature-studies.md) alongside the card.
 
 - [ ] **Upgrade articulated performers with [POSE](docs/howto/pose-rigging.md).** See the [illustrated candidate catalog](docs/investigations/2026-12-21-pose-candidates.html). Verify bind axes, isolated joint pulses and contacts before converting each group.
