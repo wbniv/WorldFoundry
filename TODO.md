@@ -4,7 +4,7 @@
 
 - [ ] Build [Ragdoll Pile](docs/plans/2027-01-02-feature-studies.md#ragdoll-pile) as a separate Jolt stress test. Reuse the verified rig and pose converter. Target the original 160 figures and check replay cleanup. The WF 2.0 feature card uses the twelve-block stack.
 
-- [verify T3] **Cloudgate Gompa: long horns beside the prayer wheels, swelling as they sound.** Built 2027‑01‑02 with Will’s three choices; steps 1 to 4 pass. Left: step 5, cast1’s frame rate with the lighter horns (the first build cost 1.2 ms a frame). Not in the Clocks app on a TV yet. [Plan](docs/plans/2027-01-02-gompa-long-horns.md)
+- [verify T3] **Cloudgate Gompa: long horns beside the prayer wheels, swelling as they sound.** All five verification steps pass. The new Clocks pack is on cast2; cast1 refused it for lack of storage (2027‑01‑02). Left: free space on cast1 and install it there. [Plan](docs/plans/2027-01-02-gompa-long-horns.md)
 - [ ] Decide whether to keep the **About sheets** card on the World Foundry 2.0 release page. Review [Cabinet of wonders](docs/plans/2027-01-02-feature-studies.md) alongside the card.
 
 - [ ] **Upgrade articulated performers with [POSE](docs/howto/pose-rigging.md).** See the [illustrated candidate catalog](docs/investigations/2026-12-21-pose-candidates.html). Verify bind axes, isolated joint pulses and contacts before converting each group.

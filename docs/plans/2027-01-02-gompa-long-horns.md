@@ -154,21 +154,30 @@ The risk did not come true: the morph keeps the horn's own colours by day and by
     old  J-345c7616c326  median 26.2 fps  33.02 ms CPU
     ```
 
-    **FAIL on the first build:** about 1.2 ms a frame slower, from reshaping and redrawing 13 rings of 10 sides. The horns now have 7 rings of 8 sides. That build's runs are still going.
+    **FAIL on the first build:** about 1.2 ms a frame slower, from reshaping and redrawing 13 rings of 10 sides. The horns now have 7 rings of 8 sides:
+
+    ```
+    new  J-60a296239d5e  median 27.3 fps  31.85 ms CPU
+    old  J-dfc59664c260  median 27.3 fps  31.80 ms CPU
+    new  J-25da3106b33d  median 27.0 fps  32.46 ms CPU
+    new  J-f493870c9a83  median 25.8 fps  33.45 ms CPU
+    ```
+
+    **PASS with the lighter horns:** 32.6 ms on average over three launches, against 32.7 ms over the old level's four. The hour show is under 30 fps on cast1 with either. Clocks pack restored, hash `8af23968…` confirmed (`J‑8cdf15dc5166`).
 
 ### Checklist
 
-- [ ] **Steps recorded.**
-- [ ] **Tests.**
-- [ ] **Regression guard.** The horn test fails on the old position (seen 2027‑01‑02: 1 failed, with the prayer wheels) and passes on the new.
-- [ ] **Baseline failures.**
-- [ ] **Generated files fresh.**
-- [ ] **Real target.**
-- [ ] **Before and after evidence.**
-- [ ] **Shared state restored.**
-- [ ] **Docs.**
+- [x] **Steps recorded.** Steps 1 to 5 above.
+- [x] **Tests.** Layout 35, other Gompa and Clocks files 180 passed; VM 0 mismatches over 5,970 frames.
+- [x] **Regression guard.** The horn test fails on the old position (seen 2027‑01‑02: 1 failed, with the prayer wheels) and passes on the new.
+- [x] **Baseline failures.** `test_clock_dependencies.py` failed from 2027‑01‑02’s move of `texture_geometry.py`; fixed here.
+- [x] **Generated files fresh.** `task build-clocks-apk` rebuilt every clock. Thirteen others changed, only in their sky domes’ texture positions (the seam fix in `8b14978a6`).
+- [ ] **Real target.** cast2: new Clocks pack installed and the level opened, hash `74a00fcf…` confirmed (`J‑90c2e8a698a9`). cast1: refused, `INSTALL_FAILED_INSUFFICIENT_STORAGE` (`J‑caf058832010`); it keeps the previous pack.
+- [x] **Before and after evidence.** The wireframes and `engine-frames.png`.
+- [x] **Shared state restored.** cast1 has the Clocks pack it had before the runs, and its screensaver wait is back to 1 minute.
+- [x] **Docs.** The level’s README and this plan.
 - [ ] **TODO.**
 - [ ] **Commits.**
 - [ ] **Cleanup.**
 
-**Not verified:** nothing has been built yet. Installing the result on the TVs waits for Will.
+**Not verified:** the horns’ look on a TV by eye (the swell is about 2 pixels across the bell at 720p). The dial at :00, :30 and :45 was tested but not photographed.
