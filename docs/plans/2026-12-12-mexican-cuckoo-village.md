@@ -1118,4 +1118,12 @@ Decisions are recorded here as they are made: `Decisions (Will, YYYY-MM-DD: "...
 - **The picture:** [dusk.png](2026-12-12-mexican-cuckoo-village/art/dusk.png), painted by Codex from the built layout ([provenance](2026-12-12-mexican-cuckoo-village/art/PROVENANCE.md)). It replaces the concept painting, with its crosses, chapel, portraits and crowd, on the About card.
 - **The gallery:** the card is under **Clocks**, no longer under Studies.
 
+- **On the devices (2027‑01‑02, evening):**
+
+| Device | Installed | Marigold Plaza |
+|---|---|---|
+| cast2 | the full pack, 28 clocks, `fd54f0d74d38…` (`J‑0eab18f73b4f`) | 21.8 and 22.0 FPS over 60 s at night (`J‑c1760f17e70a`, `J‑a17a31c26bd1`); Cloudgate Gompa 18.4 (`J‑56fdcda3737d`). Below the usual floor of 30 |
+| cast1 | a temporary pack, 19 clocks, `dcad15c69abf…` (`J‑276be7e17639`); the full one was refused for lack of space | 30.3 on the counter, one reading at night |
+| Pixel, tablet | not reached: disconnected | |
+
 **For Will, when looking at it on the TV:** the ofrendas, the bunting and the piñata, and the island's candles (question 26).

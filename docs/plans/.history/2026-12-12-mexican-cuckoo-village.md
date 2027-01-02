@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/82d03b7cd) | Move Marigold Plaza into the Clocks pack and the gallery's Clocks |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/8b14978a6) | Marigold Plaza: the island, the dressed village, its day and night, and its settings |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/637e95e4d) | Marigold Plaza phase 3, part 2: the promenade on the hour and the three solos |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/053ee4683) | Marigold Plaza phase 3, part 1: the four performers and the Xoloitzcuintli, modelled, textured and rigged |
@@ -42,6 +43,11 @@
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/010815004) | Plan: Marigold Plaza, a Mexican cuckoo clock village (awaiting Will's review) |
 
 <!--history-meta v1
+82d03b7cd	author	Will Norris
+82d03b7cd	added	6
+82d03b7cd	deleted	6
+82d03b7cd	files	1
+82d03b7cd	body	It is a 3D clock, not a study. It is the last row of the Clocks menu, with a\npicker preview, a loading picture, the phone settings page and the rotation\ntimer. A dusk picture painted from the built layout replaces the concept\npainting, whose crosses, chapel, portraits and crowd the level leaves out.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPvBDrRFhhj8ZVgcfm
 8b14978a6	author	Will Norris
 8b14978a6	added	80
 8b14978a6	deleted	39
