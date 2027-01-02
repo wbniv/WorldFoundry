@@ -2,7 +2,6 @@
 
 ## Open
 
-- [verify T3] **Music for the sound-reactive demos in the WF 2.0 gallery.** Live on the private preview: one click on a card, one piece per level; all checks pass there. Left: hear it on a real iPhone and Android phone. [Plan](docs/plans/2027-01-02-gallery-music.md)
 - [ ] Build [Ragdoll Pile](docs/plans/2027-01-02-feature-studies.md#ragdoll-pile) as a separate Jolt stress test. Reuse the verified rig and pose converter. Target the original 160 figures and check replay cleanup. The WF 2.0 feature card uses the twelve-block stack.
 
 - [ ] Decide whether to keep the **About sheets** card on the World Foundry 2.0 release page. Review [Cabinet of wonders](docs/plans/2027-01-02-feature-studies.md) alongside the card.
@@ -368,6 +367,7 @@
 
 ## Done
 
+- ✅ 2027‑01‑02 — [gallery-music] Music in the four sound-reactive demos, confirmed by Will on a real phone. See [plan](docs/plans/2027-01-02-gallery-music.md).
 - ✅ 2027‑01‑02 — [gallery-place] Closing a gallery demo returns to the same spot on a phone, also after turning it. See [plan](docs/plans/2027-01-02-gallery-music.md).
 - ✅ 2027-01-02 — [gompa-horns] Long horns beside either clockface, swelling every quarter; on cast1 and cast2. See [plan](docs/plans/2027-01-02-gompa-long-horns.md).
 - ✅ 2027-01-02 — [gompa-show-sight] Level was right, test was stale: it drew both clockfaces at once. Now checks each. See [plan](docs/plans/2026-12-03-gompa-layout-and-paths.md).

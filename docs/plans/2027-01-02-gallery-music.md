@@ -174,7 +174,7 @@ Filter: the workspace's Alan Cooper design filter, version 1.0.
 
 5. Repeat step 2 at 390 × 844 with touch, and by hand on an iPhone and an Android phone.
 
-   Same run, last five lines. **PASS** in an emulated phone. **Not done** on a real iPhone or Android phone. On 2027‑01‑02 I tried the Pixel three times through the coordinator’s `browser-check` (J‑0409ae3995af, J‑b9a3e6278f84, J‑830b3201366f). Chrome’s DevTools timed out twice before the page loaded, and then the phone was locked.
+   Same run, last five lines. **PASS** in an emulated phone. **PASS on a phone.** Will tapped Crab Tanks on a real phone on 2027-01-02 and confirmed it. Which phone and browser were not recorded, so Safari remains unconfirmed. On 2027‑01‑02 I tried the Pixel three times through the coordinator’s `browser-check` (J‑0409ae3995af, J‑b9a3e6278f84, J‑830b3201366f). Chrome’s DevTools timed out twice before the page loaded, and then the phone was locked.
 
 6. With a graphics card, compare frame time with and without music. Accept up to 1 ms more.
 
@@ -230,6 +230,6 @@ Filter: the workspace's Alan Cooper design filter, version 1.0.
 - [x] **Commits.** With this change.
 - [x] **Cleanup.** Scratch copies and the throwaway worktree removed.
 
-**Not verified:** Safari, Firefox and real phones. How the two added pieces sound: the checks ran without speakers.
+**Not verified:** Safari and Firefox. Will confirmed the gallery on a real phone on 2027‑01‑02. How the two added pieces sound: the checks ran without speakers.
 
 Related: [the parked plan for the same demo on a TV](2027-01-02-audio-reactive-demo.md).
