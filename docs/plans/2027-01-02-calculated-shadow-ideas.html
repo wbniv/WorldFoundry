@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>After Pocket Saturn · World Foundry</title>
+<style>
+*{box-sizing:border-box}body{background:#191615;color:#fff0da;font:16px/1.5 system-ui;margin:0}
+header,main,nav,footer{max-width:1250px;margin:auto;padding:24px 4%}
+header{padding-top:50px}small,b,a{color:#ffad6d}small{font-weight:750;letter-spacing:.14em;text-transform:uppercase}
+h1,h2,p{margin:0}h1{font:clamp(38px,6vw,84px)/1.15 Georgia;margin:12px 0 18px}header p{max-width:75ch}
+nav{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:12px;background:#241e1bf7;flex-wrap:wrap;padding-block:12px;border-block:1px solid #544338}
+input{accent-color:#ff8754;width:clamp(100px,26vw,340px);cursor:ew-resize}button{border:1px solid #ae8160;border-radius:8px;background:#443128;color:inherit;font:inherit;padding:6px 12px;cursor:pointer}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:22px}
+article{border:1px solid #56453b;border-radius:16px;overflow:hidden;background:#302722;scroll-margin-top:132px}
+article:target{outline:3px solid #ffb672}section{padding:18px}h2{font-size:21px;margin-bottom:8px}b{margin-right:10px}p{color:#ecddce}
+svg{display:block;width:100%;background:#181e26}footer{padding-bottom:56px}
+</style>
+<header><small>World Foundry 2.0 &nbsp; / &nbsp; Calculated shadows</small>
+<h1>After Pocket Saturn</h1>
+<p>Twenty playable study ideas. Move the lamp to pull the shadow shapes apart. Center it to see how they fit together. These interactive sketches approximate parallax using flat shapes. Each finished level would use the engine’s lamp and blockers, with a shadow switch and a side view.</p>
+<p style="margin-top:16px">Start with <a href="#01">01 Rabbit out of nowhere</a> for a character, <a href="#04">04 Safecracker</a> for a puzzle or <a href="#13">13 High noon</a> for an everyday example.</p></header>
+<nav><label for="lamp">Lamp</label><input id="lamp" type="range" min="-1" max="1" step=".01" value="0"><button id="center">Center</button><button id="toggle" aria-pressed="true">Shadows on</button></nav>
+<main></main>
+<footer>Use a sphere for a round shadow, a disc for a thin plate, a capsule for a rod and a ring for a hollow circle. Test the smallest details at card size before building the full scene.</footer>
+<script>
+const circle=(x,y,r,w=0)=>w?'<circle fill="none" stroke="currentColor" stroke-width="'+w+'" cx="'+x+'" cy="'+y+'" r="'+r+'"/>':'<circle cx="'+x+'" cy="'+y+'" r="'+r+'"/>';
+const rod=(x,y,u,v,w=8)=>'<path d="M'+x+' '+y+'L'+u+' '+v+'" stroke="currentColor" stroke-width="'+w+'" stroke-linecap="round"/>';
+const repeat=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const orbit=(n,r,f)=>repeat(n,i=>f(180+r*Math.cos(i*2*Math.PI/n),110+r*Math.sin(i*2*Math.PI/n),i));
+const spin=(n,f)=>repeat(n,i=>'<g transform="rotate('+i*360/n+' 180 110)">'+f(i)+'</g>');
+const C=circle,L=rod,R=repeat;
+let count=0;
+function idea(title,text,...layers){
+ const id=String(++count).padStart(2,'0');
+ const light=['#ffc378','#97decc','#fea98c','#accbff','#ffdd8b'][(count-1)%5];
+ const art=layers.map((shape,i)=>'<g data-depth="'+(.12+.88*i/(layers.length-1))+'">'+shape+'</g>').join('');
+ document.querySelector('main').insertAdjacentHTML('beforeend','<article id="'+id+'"><svg aria-hidden="true" viewBox="0 0 360 214"><defs><radialGradient id="g'+id+'"><stop stop-color="#fff7d0"/><stop offset="1" stop-color="'+light+'"/></radialGradient></defs><rect x="8" y="8" width="344" height="198" rx="10" fill="url(#g'+id+')"/><g class="shadow" color="#222232" fill="#222232">'+art+'</g><g class="bulb"><circle cx="180" cy="9" r="9" fill="#493328"/><circle cx="180" cy="10" r="5" fill="#fff6cf"/></g></svg><section><h2><b>'+id+'</b>'+title+'</h2><p>'+text+'</p></section></article>');
+}
+idea('Rabbit out of nowhere','Slide a desk lamp until a brass ball and two handles cast a rabbit. Tap to make one ear flop, then turn the camera to reveal the pieces.',C(170,136,44)+C(116,151,17),C(209,96,32)+C(239,99,8),L(198,79,175,40,18),L(213,76,228,36,17)+L(177,172,207,172,15));
+idea('Bicycle thief','Two loose hoops hang behind a handful of rods. Roll the lamp along a rail to rebuild a bicycle, then pedal to turn a single spoke.',C(113,137,42,8)+C(248,137,42,8),L(113,137,175,137)+L(175,137,146,77)+L(146,77,113,137),L(146,77,221,77)+L(221,77,175,137),L(248,137,210,50)+L(202,50,230,50)+L(131,72,154,72));
+idea('The night watch','Two ring shadows make an owl’s eyes. Move the light until both pupils look straight at you. Pull it closer to make the owl go cross-eyed.',C(136,103,43,11)+C(224,103,43,11),C(136,103,17)+C(224,103,17),L(96,54,125,68,13)+L(264,54,235,68,13),L(174,142,180,154)+L(186,142,180,154));
+idea('Safecracker','A safe has three concentric dials, each at a different depth. Line up the shadows to open the vault. A slight nudge reveals which dial sits nearest the bulb.',C(180,110,78,8),C(180,110,56,10),C(180,110,34,7),C(180,103,12)+L(180,106,180,128,11));
+idea('Under the pier','Make a giant octopus crawl across the boards by swinging a mobile of loose rods. Move the lamp closer until the tentacles reach both edges.',C(180,87,49),R(4,i=>L(146+i*22,119,106+i*48,161,14)),R(4,i=>L(157+i*16,119,136+i*31,177,10)));
+idea('Last train home','Roll a toy locomotive past a station light. Match the wheel shadows to the two brass circles on the platform and release a puff of smoke.',C(131,153,26,10)+C(228,153,26,10),L(90,122,270,122,19)+L(123,101,238,101,31),L(225,99,225,63,42)+L(114,98,114,64,18)+L(99,62,129,62,10),C(107,42,9)+C(135,33,12)+C(171,37,14));
+idea('The cymbalist','A wind-up drummer strikes two cymbals. Tap when their shadows touch. A side view shows how far apart the plates really are.',C(180,65,27)+L(180,98,180,169,33),L(179,117,122,139,12)+L(180,117,238,139,12),L(115,67,128,144,17)+L(245,67,232,144,17));
+idea('Soda fizz','Raise the light under a cluster of glass hoops. A rising ball casts a dark bubble. Guide it through the hollow center of each ring.',C(119,64,27,6)+C(244,146,33,6),C(187,107,39,7)+C(92,146,16,5)+C(262,61,16,5),C(187,107,15)+C(122,171,7));
+idea('Landing lights','Bring a tiny lunar lander down until its feet meet the ground shadow. Use the widening gap between the craft and its shadow to judge the final approach.',L(70,173,290,173,6),C(180,89,40)+L(130,119,230,119,15),L(146,120,114,157)+L(214,120,246,157)+L(101,157,127,157)+L(233,157,259,157),L(180,51,180,30,5)+C(180,29,6));
+idea('The keymaker','Turn a hanging ring and three pins until their shadow forms a key. Slide the result into a painted keyhole to open the next room.',C(113,105,42,16),L(156,105,275,105,17),L(263,106,263,145,16)+L(230,106,230,130,14));
+idea('Cat burglar','Sweep a flashlight along an empty hallway. A trail of paw prints appears when the shadows of five scattered pebbles meet. Follow the trail to the cat.',C(180,139,34)+C(153,150,21)+C(207,150,21),C(116,102,17)+C(244,102,17),C(155,68,19)+C(205,68,19));
+idea('Windmill window','A turning rotor throws four sweeping shadows onto a mill wall. Adjust the lamp until each blade brushes the same small bell at the top of its arc.',L(180,105,180,184,16),spin(4,()=>L(180,110,226,64,10)),spin(4,()=>L(211,79,231,59,22)),C(180,110,19));
+idea('High noon','Drag the sun from morning to evening across a stone dial. Stop when the shadow points to a requested hour. Raise the sun to shorten it.',C(180,110,79,5)+spin(12,()=>L(180,41,180,50,5)),C(180,110,10),L(180,110,219,65,10));
+idea('Butterfly cabinet','Tilt two pairs of wire loops on a specimen stand. Their shadows close like wings as the lamp moves past the edge of each loop.',L(180,75,180,150,15)+L(180,79,161,49,5)+L(180,79,199,49,5),C(138,83,39,9)+C(222,83,39,9),C(151,144,26,9)+C(209,144,26,9));
+idea('The long putt','A golf ball rolls along a transparent shelf. Place the light so the shadow drops into a painted cup even though the ball sails overhead.',L(105,39,105,166,5)+L(108,48,144,48,17),C(105,166,15,6)+L(78,181,282,181,4),C(233,136,21));
+idea('Signal lost','Swing a lamp behind a radio antenna. Center three displaced wave shadows on the transmitter to light a tiny receiver across the room.',C(180,110,15)+L(180,110,180,183,9),C(180,110,32,6),C(180,110,52,6),C(180,110,73,6));
+idea('Pinball blackout','A ball rolls behind a frosted playfield. Track it only by its shadow and flip two paddles to send it back up between the bumpers.',C(119,72,26,10)+C(241,72,26,10)+C(180,106,19,7),L(91,136,147,170,15)+L(269,136,213,170,15),C(211,140,11));
+idea('Chandelier','A cluster of pendants hangs over a banquet table. Swing the lamp and watch each shadow travel a different distance. Catch all five on the place settings.',L(71,46,289,46,7),R(5,i=>L(90+i*45,46,90+i*45,79+18*(2-Math.abs(i-2)),4)),R(5,i=>C(90+i*45,99+21*(2-Math.abs(i-2)),18,i%2?6:0)));
+idea('The darkroom','A camera made from floating parts casts a silhouette onto photographic paper. Focus the lens by matching two rings, then press the shutter to hold the shadow.',L(101,72,259,72,13)+L(101,155,259,155,13)+L(101,72,101,155,13)+L(259,72,259,155,13),C(180,113,33,8)+C(234,92,7),C(180,113,19,5)+L(118,55,144,55,12));
+idea('A whale overhead','Move a diving light beneath a school of small spheres. At one angle their shadows merge into a whale. Scatter them with a tap and find it again.',C(148,112,52)+C(113,118,41),C(184,119,39)+C(215,123,25)+C(238,120,14),L(248,119,276,91,16)+L(248,119,275,137,16),L(128,52,113,34,6)+L(137,51,150,32,6));
+const lamp=document.querySelector('#lamp'),toggle=document.querySelector('#toggle');
+function project(){
+ document.querySelectorAll('[data-depth]').forEach(g=>g.setAttribute('transform','translate('+(-lamp.value*g.dataset.depth*98)+' 0)'));
+ document.querySelectorAll('.bulb').forEach(g=>g.setAttribute('transform','translate('+(lamp.value*133)+' 0)'));
+}
+lamp.oninput=project;
+document.querySelector('#center').onclick=()=>{lamp.value=0;project()};
+toggle.onclick=()=>{
+ const on=toggle.getAttribute('aria-pressed')!=='true';
+ toggle.setAttribute('aria-pressed',String(on));
+ toggle.textContent=on?'Shadows on':'Shadows off';
+ document.querySelectorAll('.shadow').forEach(g=>g.style.opacity=on?1:0);
+};
+</script></html>

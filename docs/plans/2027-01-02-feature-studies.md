@@ -77,6 +77,8 @@ The [vendored Jolt 5.5.0 archive](../../engine/vendor/jolt-physics-5.5.0.tar.gz)
 
 ## First build · Pocket Saturn
 
+[Compare 20 replacement ideas](2027-01-02-calculated-shadow-ideas.html) · Move the lamp to preview the shadow arrangements. Pocket Saturn stays playable while we choose.
+
 **Calculated shadows.** A little ringed planet hangs on the wall of a dark workshop. Slide a lamp sideways and the ring slips off. Line the two up again, then swing the camera around to see the trick. Four pieces of brass hang at different depths between a single lamp and the wall.
 
 [Try the interactive shadow sketch](2027-01-02-feature-studies/pocket-saturn.html)

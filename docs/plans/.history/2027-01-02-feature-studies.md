@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/9c8ab4767) | Show live palette settings in Kinetic bloom and capture the panel for both cards |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/855a5337b) | Add ragdoll actors: a rigged mesh whose joints Jolt moves |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/16cc57417) | Let Jolt move actors: Rigid box and Rigid ball, with Block stack running from its level alone |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/8310ebbbf) | Time Jolt on cast1 and size the ragdoll pile from the results |
@@ -19,6 +20,10 @@
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/2bb256be1) | Plan a dedicated World Foundry study for every playable feature card |
 
 <!--history-meta v1
+9c8ab4767	author	Will Norris
+9c8ab4767	added	2
+9c8ab4767	deleted	2
+9c8ab4767	files	1
 855a5337b	author	Will Norris
 855a5337b	added	2
 855a5337b	deleted	2
