@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/339bc71a7) | Try Soda fizz for calculated shadows and hide About sheets from both galleries |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/16cc57417) | Let Jolt move actors: Rigid box and Rigid ball, with Block stack running from its level alone |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/cab87e631) | Bring the December studio stack to life with nine rounded cubes and a side-fired Jolt ball |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/88fe38690) | Fire a striped ball at a twelve-block stack with live Jolt physics in the gallery |
@@ -9,6 +10,10 @@
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/ded16bc53) | Build 19 feature studies and measure culling, batching and lighting against identical WebGL frames |
 
 <!--history-meta v1
+339bc71a7	author	Will Norris
+339bc71a7	added	1
+339bc71a7	deleted	1
+339bc71a7	files	1
 16cc57417	author	Will Norris
 16cc57417	added	4
 16cc57417	deleted	4

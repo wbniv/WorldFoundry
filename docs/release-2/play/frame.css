@@ -76,3 +76,5 @@
 .paint-options{top:3%;gap:0;padding:2px}
 .paint-options button{font:inherit;min-height:32px;padding:.2em .7em;border:none;border-radius:24px;background:transparent;color:#cfd3da}
 .paint-options button[aria-pressed=true]{background:#ff9240;color:#241a14}
+#stage .reverse-view #canvas,.reverse-view iframe{width:50%}
+.reverse-view iframe{left:50%}

@@ -337,5 +337,16 @@
     "buttons": {
       "ArrowDown": "Reset"
     }
+  },
+  "study_pair": {
+    "title": "Face to face",
+    "enabled": true,
+    "description": "Ember and Pepe watch a small star pass between them, each through the other’s eyes.",
+    "hint": "Watch the same star from opposite sides. Hold ← or → to move it, Space to pause or resume, ↑ to swap views and ↓ to reset.",
+    "buttons": {
+      "ArrowUp": "Swap",
+      "ArrowDown": "Reset",
+      "Space": "Pause"
+    }
   }
 }

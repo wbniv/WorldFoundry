@@ -221,7 +221,7 @@ if (demoSection) {
 }
 if (!demoSection || playable) {
   const featureCards = playable
-    ? features.filter(row => Object.hasOwn(launchTitles, row[6]))
+    ? studyCards.filter(row => Object.hasOwn(launchTitles, row[6]))
     : features;
   gallery(get('#features'), featureCards, 'feature');
 }

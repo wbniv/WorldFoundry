@@ -87,7 +87,7 @@ export function createAdapter(){
               const data=await bytes;
               if(!data) return;
               // Emscripten callMain prepends the program name to its argument array.
-              controls=id==='impasto_study'
+              controls=id==='impasto_study' || id==='study_pair'
                 ? pairedView(canvas,id,data,config.arguments.slice(),error)
                 : studyControls(id,data,load,studies[id]);
               window.Module.FS_createDataFile('/'+id+'-standalone.iff',null,data,true,true,true);

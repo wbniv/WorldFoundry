@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/339bc71a7) | Try Soda fizz for calculated shadows and hide About sheets from both galleries |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/325b1bd29) | Illustrate twenty interactive alternatives to Pocket Saturn |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/9c8ab4767) | Show live palette settings in Kinetic bloom and capture the panel for both cards |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/855a5337b) | Add ragdoll actors: a rigged mesh whose joints Jolt moves |
@@ -21,6 +22,10 @@
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/2bb256be1) | Plan a dedicated World Foundry study for every playable feature card |
 
 <!--history-meta v1
+339bc71a7	author	Will Norris
+339bc71a7	added	15
+339bc71a7	deleted	11
+339bc71a7	files	1
 325b1bd29	author	Will Norris
 325b1bd29	added	2
 325b1bd29	deleted	0
