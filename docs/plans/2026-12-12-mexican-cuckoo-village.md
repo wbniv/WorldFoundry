@@ -1125,6 +1125,6 @@ Decisions are recorded here as they are made: `Decisions (Will, YYYY-MM-DD: "...
 | cast2 | the full pack, 28 clocks, `fd54f0d74d38…` (`J‑0eab18f73b4f`) | 21.8 and 22.0 FPS over 60 s at night (`J‑c1760f17e70a`, `J‑a17a31c26bd1`); Cloudgate Gompa 18.4 (`J‑56fdcda3737d`). Below the usual floor of 30 |
 | cast1 | the full pack, 28 clocks, `fd54f0d74d38…` (`J‑b21b717b81db`, installed after midnight on 3 January). It was refused the evening before with 776 MB free; 1,266 MB was free by 23:48, and a 22 MB test build installed first made more room | 38.9 FPS over 60 s at night, measured in the temporary 19-clock pack (`J‑bb513e0c8eff`) |
 | tablet | the full pack, 28 clocks, `fd54f0d74d38…` (`J‑37a583cd33cc`, 3 January). The job is marked failed because the tablet was locked: the install is verified, the app was not opened | not checked |
-| Pixel | the previous pack; it needs pairing again | |
+| Pixel | the full pack, 28 clocks, `fd54f0d74d38…` (`J‑ab9c4edc148e`, 3 January, after pairing again) | not checked |
 
 **For Will, when looking at it on the TV:** the ofrendas, the bunting and the piñata, and the island's candles (question 26).
