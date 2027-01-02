@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jolt Physics · 20 card and level ideas · World Foundry 2.0</title>
+<style>
+@font-face{font-family:Anton;src:url(../release-2/anton.woff2)}
+@font-face{font-family:Space;src:url(../release-2/space-grotesk.woff2)}
+:root{--night:#131416;--panel:#232428;--paper:#fff2d9;--warm:#ff7048;--sand:#ffcf63;--ice:#79dfd4;--dust:#c1c3c7;--blue:#172b41;--pine:#103738;--plum:#352542;--earth:#462621;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--night);color:var(--paper);font:17px/1.45 Space,system-ui;margin:auto;max-width:1480px;padding:clamp(16px,4vw,64px)}
+header{display:grid;grid-template-columns:1.6fr 1fr;gap:5%;align-items:center}
+h1,h2{font:normal clamp(46px,6vw,88px)/1.1 Anton,sans-serif;margin:14px 0}
+h2{font-size:32px;margin:8px 0}
+p{margin:8px 0 12px}b,a,summary{color:var(--ice)}
+aside,article{background:var(--panel);border-radius:12px;overflow:hidden}
+aside{padding:18px}aside img{width:42%;float:left;margin:0 14px 8px 0;border-radius:6px}
+small{font:bold 14px/1.3 Space,system-ui;letter-spacing:.09em;text-transform:uppercase;color:var(--sand)}
+nav{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 18px;align-items:center}
+button{cursor:pointer;font:inherit;color:var(--paper);border:1px solid var(--dust);background:var(--night);padding:8px 14px;border-radius:30px}
+button[aria-pressed=true]{background:var(--sand);border-color:var(--sand);color:var(--night)}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px}
+svg{width:100%;display:block}
+article section{padding:18px 21px 12px}
+article p{color:var(--dust)}
+article p:first-of-type{color:var(--paper)}
+footer{margin-top:32px}summary{cursor:pointer}
+#palette span{display:inline-block;padding:8px;font:14px monospace}
+i{display:inline-block;width:20px;height:20px;vertical-align:middle;margin-right:6px;border:1px solid var(--dust)}
+@media(max-width:850px){header{display:block}aside{margin-top:20px;display:flow-root}}
+</style>
+<header>
+<div>
+<small>World Foundry 2.0 &nbsp; / &nbsp; Feature studies</small>
+<h1>Jolt Physics</h1>
+<p>20 card sketches, each paired with an original level idea. Pick a scene where you can tell what collided, what changed and what to try next.</p>
+<p><b>Start with 01</b> for a character study, <b>09</b> for suspension, or <b>13</b> for a genuine rolling ball. These are proposals. The finished card should use an engine capture from the playable level.</p>
+</div>
+<aside>
+<img src="../release-2/captures/studies/study_striker.webp" alt="The current Bell striker study">
+<small>Current demo · The bell striker</small>
+<p>The <a href="../../wflevels/feature_studies/study_striker.py">ball script</a> resets position and speed. Its <a href="../../wfsource/source/game/actor.cc#L822">virtual character</a> can meet the slope, but nothing rotates the stripe. A sphere-shaped collision volume alone cannot make it roll.</p>
+</aside>
+</header>
+<nav aria-label="Filter by implementation"></nav>
+<p id="note"></p>
+<main></main>
+<footer>
+<p><b>What would count as a roll?</b> Follow a single painted dot through one turn. On a flat, grippy surface, a no-slip revolution should travel one circumference. On a slick patch, compare spin with distance. At a jump, the ball should keep spinning in flight. Show orientation from the simulated body. A timer can hide a sliding contact.</p>
+<p>See the <a href="../level-building.md#physics-mobility-actor-authoring-rules">level authoring guide</a>, the <a href="../../wfsource/source/movement/movevehicle.cc">six-wheel vehicle handler</a> and the <a href="../../wfsource/source/physics/jolt/jolt_backend.cc">Jolt backend</a>. The first two groups use existing engine paths as starting points. Each proposal needs a prototype. The last group requires checking how to expose rigid bodies, torque or constraints to levels before committing to a build.</p>
+<details><summary>Sketch palette · sRGB</summary><div id="palette"></div></details>
+</footer>
+<script>
+const colors=['night','panel','paper','warm','sand','ice','dust','blue','pine','plum','earth'];
+for(const color of colors){
+ const hex=getComputedStyle(document.documentElement).getPropertyValue('--'+color).trim();
+ document.querySelector('#palette').insertAdjacentHTML('beforeend','<span><i style="background:'+hex+'"></i>'+hex+'</span>');
+}
+const groups=['All 20','Character','Vehicle','Rigid bodies','Top picks'];
+const notes=[
+ 'Choose a physics path to narrow the list. Each demo fits into one short run.',
+ 'Use the existing character controller against authored geometry. The level can supply launch speed, feedback and scoring.',
+ 'Use the existing six-wheel layout and lunar gravity. Verify steering, chassis motion and visible wheel alignment in the web build.',
+ 'Investigate engine support first. The current study’s character path cannot supply these rigid-body interactions.',
+ 'Three different ways to make contact visible, from a precise landing to a free-spinning ball.'
+];
+const topPicks=[1,9,13];
+const ink='night',w='paper',r='warm',y='sand',a='ice',d='dust';
+const fill=c=>'var(--'+c+')';
+const circle=(x,z,n,c)=>'<circle cx="'+x+'" cy="'+z+'" r="'+n+'" fill="'+fill(c)+'"/>';
+const rect=(x,z,l,h,c,k=2)=>'<rect x="'+x+'" y="'+z+'" width="'+l+'" height="'+h+'" rx="'+k+'" fill="'+fill(c)+'"/>';
+const line=(path,c=a,n=5,dash='')=>'<path d="'+path+'" fill="none" stroke="'+fill(c)+'" stroke-width="'+n+'" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="'+dash+'"/>';
+const at=(x,z,angle,art)=>'<g transform="translate('+x+' '+z+') rotate('+angle+')">'+art+'</g>';
+const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+const arc=path=>line(path,w,2,'2 8');
+const bot=(x,z,t=0)=>at(x,z,t,rect(-14,-43,28,23,r,6)+rect(-18,-72,36,31,w,10)+rect(-10,-65,30,14,ink,6)+circle(11,-59,3,a)+line('M-7 -21L-12 -4H-6 M7 -21L14 -9H20',w,7)+line('M-12 -37L-22 -24 M10 -36L24 -43',y,6));
+const wheel=(x,z)=>circle(x,z,16,ink)+circle(x,z,10,w)+circle(x,z,6,ink)+rect(x-2,z-14,4,9,r);
+const rover=(x,z,t=0)=>at(x,z,t,rect(-60,-39,120,24,y,7)+rect(-16,-63,56,27,w,9)+rect(5,-58,31,16,ink)+rect(-51,-58,28,20,r)+line('M-43 -57V-78',w,2)+circle(-43,-78,4,r)+repeat(3,i=>wheel(i*41-41,-12)));
+const ball=(x,z,t=0,n=23,c=r)=>at(x,z,t,circle(0,0,n,c)+line('M0 '+(3-n)+'V'+(n-3),w,n*.27)+circle(n*.48,-n*.27,n*.17,ink));
+const ledge=(x,z,l,c=a)=>rect(x,z,l,200,ink)+rect(x,z,l,8,c);
+const flag=(x,z)=>at(x,z,0,line('M0 0V-57',w,3)+rect(0,-57,29,16,y));
+const ideas=[
+['Rooftop courier','A parcel bot hangs above a gap. The bright awning offers a second landing just below the roof.',
+ 'Release Jump early to land on the awning. Hold it longer to reach the roof. Mark the first contact on the wall so a near miss explains itself.',
+ ledge(0,126,106)+ledge(253,100,127,y)+rect(253,141,5,33,r)+rect(211,135,55,8,r)+flag(316,100)+arc('M76 121Q170 -26 278 94')+bot(174,76,16)],
+['The last snow shelf','A tiny rescue suit stands above three snow shelves on a cutaway glacier.',
+ 'Step off the ice and steer during the fall. Catch the narrow shelf to wake a beacon, or miss it and land one tier lower.',
+ ledge(0,65,80)+ledge(113,123,67,w)+ledge(230,164,150)+bot(113,90,12)+arc('M74 60Q135 68 145 119')+flag(290,164)],
+['Glass slipper','A mirrored staircase sits beside an apparently identical smooth incline. Toggle the collision outlines.',
+ 'Walk the same route twice. One lane uses the visible stair mesh, the other a simple ramp. Follow the boot height across each edge.',
+ line('M22 167H88V137H143V107H198V77H253V47H337',a,8)+line('M87 166L256 47H340',y,3,'7 6')+bot(162,105)],
+['Cave radio','An antenna just grazes the ceiling inside a mineral cave. A receiver glows beyond a crack.',
+ 'Choose a low hop or a long jump to cross the fissure. A ceiling hit lights the exact rock that cut the jump short.',
+ ledge(0,163,142)+ledge(228,150,145)+line('M0 15H130L182 41L230 15H360',a,23)+bot(183,126)+arc('M80 153Q150 21 260 143')+flag(294,150)],
+['Porcelain halfpipe','A skater is halfway up the wall of a giant porcelain bowl. A trail of contact marks bends beneath the boots.',
+ 'Steer across a succession of shallow and steep faces. Color the triangle underfoot while supported and clear the marker at takeoff.',
+ line('M14 33Q178 286 346 33',w,14)+line('M91 117L134 140L178 151',y,5)+bot(259,116,27)],
+['Fire escape','A courier drops through a stack of alternating balconies with striped safety edges.',
+ 'Choose where to step off each balcony. Use the fall to thread the next gap, then land in the rescue zone without hitting the underside.',
+ repeat(4,i=>rect(i%2?167:0,30+i*45,193,9,i===3?y:a))+bot(135,111,14)+rect(268,145,34,19,w)],
+['Slalom in the stacks','An overhead view shows a helmet weaving between enormous staggered library shelves.',
+ 'Guide the courier through at speed. Hold a diagonal against a shelf and watch the path slide along it. Leave a short chalk trace behind.',
+ repeat(5,i=>rect(i*66+33,i%2?93:0,19,105,i%2?a:y))+arc('M8 55L24 125H62L87 62H126L157 131H204L218 62H255L287 131H350')+circle(204,126,16,w)+circle(208,120,8,r)],
+['The bell tower','A brass clapper hangs above a spring-boot mechanic. Three bells sit at different heights.',
+ 'Jump to strike a bell from below. The collision identifies which bell flashes. Vary the jump impulse to hit the highest one without clipping the middle arch.',
+ repeat(3,i=>at(65+i*115,97-i*26,0,rect(-27,-36,54,31,y,14)+rect(-35,-8,70,8,y)+circle(0,5,6,r)))+bot(176,162)+ledge(0,163,360)],
+['Six wheels, one ridge','A six-wheel survey rover crests a sawtooth ridge with daylight under the nose. The horizon stays level.',
+ 'Feather the throttle over the crest, then try it flat out. A fixed side camera and a pitch trace reveal the difference between following the ground and launching.',
+ line('M5 162L92 142L195 97L280 154L355 153',a,9)+rover(161,107,-23)+arc('M223 86Q279 68 322 130')+flag(319,151)],
+['The crater brake','A rover streaks toward a narrow landing apron at the bottom of a crater. A hazard stripe marks the far lip.',
+ 'Choose when to brake on the descent. Stop on the apron, then beat your previous stopping mark from the same start.',
+ line('M5 43L188 156H334',w,8)+rover(136,119,31)+rect(229,149,66,8,y)+repeat(4,i=>rect(296+i*12,145,6,12,r))],
+['Two tracks on Europa','One side of a rover climbs a seam in the ice. The horizon line cuts across its tilted windscreen.',
+ 'Straddle the seam or drive straight up it. Compare the sideways lean against the same level horizon. Use a low rear camera.',
+ line('M0 82H360',d,2,'6 7')+line('M0 126H128L206 161H360',a,9)+at(172,131,14,rect(-78,-48,156,33,y)+rect(-57,-89,114,42,w,9)+rect(-50,-82,100,27,ink)+rect(-78,-28,25,38,ink)+rect(53,-28,25,38,ink))],
+['The freight jump','A cargo rover sails between two striped ramps. A row of painted rings measures the landing.',
+ 'Choose a run-up distance and launch under lunar gravity. Mark first contact and final stopping position separately. Try to land close to the flag.',
+ line('M0 160L96 116 M235 144H360',a,10)+arc('M92 109Q182 27 287 138')+rover(177,87,-4)+flag(315,138)+repeat(5,i=>rect(240+i*17,139,6,10,y))],
+['The witness mark','A striped lacquer ball crosses evenly spaced brass marks. A single dark dot lets the eye follow one revolution.',
+ 'Release onto rough and polished lanes from the same height. Freeze after one turn and compare distance traveled. A short strip of air separates the ramp and the measuring bed.',
+ line('M6 31L113 126 M147 151H357',a,10)+repeat(10,i=>rect(150+i*22,145,3,i%3?14:28,y))+ball(193,109,48,36)+arc('M114 92Q133 91 151 105')],
+['Corkscrew post','A stamped parcel capsule rolls down a cutaway spiral chute toward two sorting gates.',
+ 'Open the inner gate just before the bend. Change release height to see whether the capsule hugs the inner rail or rides up the outside wall.',
+ repeat(3,i=>line('M75 '+(30+i*46)+'C355 '+(i*46-9)+' 350 '+(i*46+61)+' 75 '+(i*46+62),a,7))+ball(248,69,65,24)+rect(54,10,9,174,y)],
+['The last domino','A crooked row of porcelain tiles rounds a bend. One tile stands noticeably farther from its neighbor.',
+ 'Push the first tile. Slide one gap wider until the chain fails, then close it just enough to pass the impulse around the bend.',
+ line('M16 166H345',a,6)+repeat(10,i=>at(25+i*33,161,Math.min(0,i*13-73),rect(-7,-71,14,71,i===6?r:w)+circle(0,-58,4,ink)))],
+['Pendulum ferry','A heavy brass bob hangs between two docks. Its arc ends just above a tiny delivery basket.',
+ 'Pull the bob back and release it. Time the latch to drop a package into the basket. Compare a release at the bottom with one near the turning point.',
+ arc('M59 62Q180 262 301 62')+line('M186 8L108 115',w,4)+circle(108,115,23,y)+rect(98,140,20,16,r)+ledge(260,149,100)+rect(277,131,55,18,y)],
+['Cargo shift','Three wooden crates balance on the tipping deck of a little harbor barge.',
+ 'Tilt the deck slowly, then snap it back. Stack the crates wide or tall and see which arrangement slides first and which topples.',
+ repeat(3,i=>line('M0 '+(161+i*11)+'q20 -10 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0',a,3))+at(172,129,12,rect(-130,-7,260,16,w)+rect(-43,-53,46,46,y)+rect(6,-53,46,46,y)+at(25,-54,13,rect(-22,-45,44,45,r)))],
+['Pinboard observatory','A brass sphere threads a field of star-shaped pins. Long and short trails record previous drops.',
+ 'Move the release slot by one pin width and drop a handful. Compare the pile in each bin and watch the balls deflect one another.',
+ repeat(4,j=>repeat(7,i=>circle(48+i*42+j%2*21,41+j*32,5,y)))+repeat(6,i=>rect(48+i*54,158,5,38,w))+arc('M155 8L135 41L151 72L126 99L151 134L128 178')+ball(153,82,37,15)],
+['Gong alley','A pair of suspended gongs flank a tilted paddle. A striped ball has just left the moving face.',
+ 'Bring the original bell idea back with a driven hinge. Release early or late to reverse the impact direction. Let the struck gong swing freely.',
+ repeat(2,i=>at(59+i*242,87,0,line('M0 -80V-34',w,4)+circle(0,0,42,y)+circle(0,0,20,r)))+at(183,149,-17,rect(-70,-5,140,12,a)+circle(0,0,12,w))+ball(204,106,45)+arc('M208 85Q220 45 249 58')],
+['Split-second seesaw','A small steel ball waits at the end of a beam. A much larger ball hangs over the other end.',
+ 'Choose a drop height. Move the pivot to trade launch speed for travel, then try to put the small ball through a hoop.',
+ line('M28 144H275',a,12)+line('M143 183L163 151L183 183Z',y,6)+ball(79,63,-15,37)+ball(256,123,45,15,w)+arc('M252 100Q285 4 320 55')+rect(298,58,53,7,r)]
+];
+function group(id){return id<=8 ? 1 : id<=12 ? 2 : 3}
+const main=document.querySelector('main');
+ideas.forEach(([title,shot,play,art],i)=>{
+ const id=i+1;
+ const bg=fill(['blue','pine','plum','earth'][i%4]);
+ main.insertAdjacentHTML('beforeend','<article id="idea-'+id+'">'+
+  '<svg aria-hidden="true" viewBox="0 0 360 192" style="background:'+bg+'">'+art+'</svg>'+
+  '<section><small>'+String(id).padStart(2,'0')+' · '+groups[group(id)]+(topPicks.includes(id)?' · ★ Pick':'')+'</small>'+
+  '<h2>'+title+'</h2><p>'+shot+'</p><p><b>Try it</b> &nbsp;'+play+'</p></section></article>');
+});
+const nav=document.querySelector('nav');
+groups.forEach((label,index)=>{
+ const button=document.createElement('button');
+ button.textContent=label;
+ button.onclick=()=>{
+  Array.from(nav.children).forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+  Array.from(main.children).forEach((card,i)=>{
+   card.hidden=index===4 ? !topPicks.includes(i+1) : index!==0 && index!==group(i+1);
+  });
+  document.querySelector('#note').textContent=notes[index];
+ };
+ nav.append(button);
+});
+nav.firstChild.click();
+</script>
+</html>

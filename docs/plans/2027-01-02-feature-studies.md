@@ -16,7 +16,7 @@ All 34 studies have [source](../../wflevels/feature_studies/README.md), an indep
 | [A thousand scales](../release-2/captures/studies/study_scales.webp) | Batching cuts 359 WebGL draws to 46 at 10,872 triangles. |
 | [Lantern canyon](../release-2/captures/studies/study_canyon.webp) | Frustum culling cuts 312 draws to 104. |
 | [Stained glass avenue](../release-2/captures/studies/study_avenue.webp) | Filtering cuts 128 lamp assignments to 44. All three fixed-view comparisons matched pixel for pixel at 960 × 540. These counts describe rendering work in that view. |
-| The bell striker and Kinetic bloom | Jolt handles a virtual character falling onto sloped collision meshes. The flower changes its live palette and reverses spin. The original swinging paddle and petal count are design alternatives. |
+| The bell striker and Kinetic bloom | Jolt handles a virtual character falling onto sloped collision meshes. The flower changes its live palette and reverses spin. Review [20 illustrated Jolt card and demo ideas](2027-01-02-jolt-card-ideas.html) before replacing the sliding ball. |
 | The instant of impact and Bathysphere | The web player pauses and advances a single engine frame. The dive panel reads and writes the level’s depth mailbox. |
 | Cabinet of wonders and Unpacking the circus | The web host reads a real About record from the level and measures compressed bytes, download duration and time to first frame. The loading figures belong to this browser session. |
 | [The flipbook](../release-2/play/study_flipbook.mp4) | The desktop engine recorded 381 H.264 frames at 960 × 540. Watch the 12.7-second recording alongside the web level. |
