@@ -656,4 +656,4 @@ rows on commit.*
 | [Reusable physics for World Foundry levels](2027-01-02-jolt-interface.md) | Give actors explicit motion ownership and move Block stack into the engine using shared rigid body commands. | Proposed | Feature |
 | [Japanese maple · Runtime trunk and branch generation](2027-01-02-runtime-japanese-maple.md) | Generate a tree per seed, verify it in both levels and revise the A3 poster with named zForth timing examples. | — | Feature |
 | [Cloudgate Gompa: long horns beside the prayer wheels](2027-01-02-gompa-long-horns.md) | Move the long horns to stands outside the prayer-wheel rack, sound them every quarter and swell them as they sound. | — | Feature |
-| [Show off the audio-reactive screensavers with free classical music](2027-01-02-audio-reactive-demo.md) | Where to get public domain recordings, and a one-press demo in Homeboard. | Proposed | Feature |
+| [Show off the audio-reactive screensavers with free classical music](2027-01-02-audio-reactive-demo.md) | Where to get public domain recordings, and a one-press demo in Homeboard. | Parked | Feature |

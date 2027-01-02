@@ -1,6 +1,6 @@
 # Show off the audio-reactive screensavers with free classical music
 
-**Status:** proposed. Nothing is built. · **Asked:** "we need some way to demonstrate the audio reactive screensavers / where can we stream royalty-free music from? (classical)"
+**Status:** parked by Will 2027‑01‑02. Nothing is built. · **Asked:** "we need some way to demonstrate the audio reactive screensavers / where can we stream royalty-free music from? (classical)"
 
 ## Short answer
 

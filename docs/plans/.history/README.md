@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/57371ce13) | Plan a one-press demo of the audio-reactive screensavers with public domain music; close the Gompa horns |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/5c78eb67e) | Index the reusable Jolt physics proposal |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/4b003ca34) | Plan: Gompa's long horns beside the prayer wheels, swelling as they sound |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/69d5fcdac) | Plan runtime Japanese maple generation and illustrate the A3 zForth revision |
@@ -260,6 +261,11 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+57371ce13	author	Will Norris
+57371ce13	added	1
+57371ce13	deleted	0
+57371ce13	files	1
+57371ce13	body	Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPvBDrRFhhj8ZVgcfm
 5c78eb67e	author	Will Norris
 5c78eb67e	added	1
 5c78eb67e	deleted	0

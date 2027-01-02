@@ -2,7 +2,6 @@
 
 ## Open
 
-- [T3] **Demonstrate the audio-reactive screensavers with free classical music.** Proposed: a **Preview with music** button in Homeboard, then clips with sound. Waits for Will’s three choices. [Plan](docs/plans/2027-01-02-audio-reactive-demo.md)
 - [ ] Build [Ragdoll Pile](docs/plans/2027-01-02-feature-studies.md#ragdoll-pile) as a separate Jolt stress test. Reuse the verified rig and pose converter. Target the original 160 figures and check replay cleanup. The WF 2.0 feature card uses the twelve-block stack.
 
 - [ ] Decide whether to keep the **About sheets** card on the World Foundry 2.0 release page. Review [Cabinet of wonders](docs/plans/2027-01-02-feature-studies.md) alongside the card.
@@ -295,6 +294,7 @@
 
 ## Parked
 
+- [T3] **Demonstrate the audio-reactive screensavers with free classical music.** Parked by Will 2027‑01‑02, before any work. Resume with the plan’s three questions: the piece, built in or streamed, and how far to go. [Plan](docs/plans/2027-01-02-audio-reactive-demo.md)
 - [T4] **Advent: yaw switch for the buildings (camera plan Phase Y).** Parked 2026‑12‑12 (Will). Will 2026‑12‑03: the buildings' tilt of up to 0.8° should be switchable ("why not?"). Needs per-building actor origins so a mesh actor turns about its own origin, plus the heading write; the all-off review level must be exactly square and a cast1 profile recorded. See [plan](docs/plans/2026-12-03-advent-camera.md).
 - [T4] **Cloudgate Gompa, realistic version.** Added 2026‑12‑02 (Will): after the handcrafted level ships, a realistic-materials variant of the same village. Decisions in the [plan](docs/plans/2026-12-02-himalayan-monastery-cuckoo-village.md).
 
