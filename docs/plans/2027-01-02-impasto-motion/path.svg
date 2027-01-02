@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="392" viewBox="0 0 1000 392" font-family="system-ui,sans-serif" font-size="20" fill="#e8eeee">
+<rect width="1000" height="392" rx="17" fill="#0b202b"/>
+<g transform="translate(33 40)">
+<rect width="625" height="312" fill="#164153" stroke="#6b93a3"/>
+<path d="M0 228Q120 158 228 236T461 241T625 209V312H0" fill="#216e7c"/>
+<circle cx="394" cy="118" r="80" fill="#ffaa3d" fill-opacity=".5"/><circle cx="394" cy="118" r="42" fill="#e65e35"/>
+<g fill="none" stroke-width="2.5">
+<rect x="59" y="13" width="507" height="286" stroke="#fff"/>
+<rect x="163" y="22" width="398" height="225" stroke="#f2c24c"/>
+<rect x="264" y="49" width="251" height="141" stroke="#ff9b8d"/>
+<rect x="140" y="88" width="370" height="208" stroke="#7defe4"/>
+<path d="M312 156L362 134L389 120L325 192Z" stroke="#fff" stroke-dasharray="4 4"/>
+</g>
+<g fill="#fff"><circle cx="312" cy="156" r="5"/><circle cx="362" cy="134" r="5"/><circle cx="389" cy="120" r="5"/><circle cx="325" cy="192" r="5"/></g></g>
+<g transform="translate(690 75)"><text font-weight="700" letter-spacing="2" fill="#92b7c3">CAMERA WINDOWS</text>
+<text y="56">00 s  ·  Full composition</text><text y="102" fill="#f2c24c">05 s  ·  Approach</text>
+<text y="148" fill="#ff9b8d">10 s  ·  Sun detail</text><text y="194" fill="#7defe4">15 s  ·  Wave crest</text>
+<text y="240">20 s  ·  Back to start</text></g></svg>

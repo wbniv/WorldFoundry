@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang=en>
+<meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<title>Turning tide · Impasto motion study</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1070px;padding:3vh 20px 32px;background:#091a24;color:#f5f3e9;font:16px/1.45 system-ui,sans-serif}
+header,section,footer,label{display:flex;align-items:center;gap:15px;flex-wrap:wrap}header{justify-content:space-between}h1{font:500 clamp(32px,5vw,60px)/1.1 Georgia,serif;margin:14px 0}small{color:#72e1db;letter-spacing:.16em;font-weight:700}canvas{display:block;width:100%;border-radius:13px}section{margin:14px 0}button,label{cursor:pointer;border-radius:22px;padding:9px 16px;background:#173744;color:inherit;border:0;font:inherit}button{background:#ffc66a;color:#152534;font-weight:700;min-width:94px}label{gap:7px}input{accent-color:#7bebe2}input[type=range]{flex:1;min-width:94px}output{font-variant-numeric:tabular-nums}footer{justify-content:space-between;color:#bad1d2}p{margin:12px 0}#frames{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}#frames button{border-radius:9px;background:#112e3d;color:#d9ecec;padding:0 0 7px;font-size:14px;min-width:0}#frames canvas{border-radius:9px 9px 0 0;margin-bottom:7px}
+@media(max-width:650px){#frames{grid-template-columns:repeat(2,1fr)}body{padding:12px}section{gap:8px}label{padding:6px 10px}}
+</style>
+<header><h1>Turning tide</h1><small>IMPASTO &nbsp; / &nbsp; MOTION MOCKUP</small></header>
+<canvas id="view" width="1152" height="648" aria-label="Raised brushstrokes curl around a bright sun above blue waves"></canvas>
+<section><button id="play">Pause</button><input type="range" id="time" min="0" max="20" step=".01" value="0" aria-label="Seconds"><output id="clock">0.0 / 20 s</output></section>
+<footer><section><label><input type="checkbox" id="cam" checked>Camera</label><label><input type="checkbox" id="paint" checked>Paint flow</label><label><input type="checkbox" id="sun" checked>Light sweep</label></section><span>Scrub or select a shot</span></footer>
+<section><span>Ordinary texture</span><input id="split" type="range" min="0" max="100" value="45" aria-label="Ordinary texture share"><span>Impasto</span></section>
+<div id="frames"></div>
+<p>Try paint flow on its own. Watch the lower edge rise, and follow the red strokes around the sun. This WebGL sketch previews the idea outside World Foundry.</p>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), surface=$('view'), gl=surface.getContext('webgl2',{antialias:true});
+if(!gl) throw Error('This motion mockup needs WebGL 2');
+const program=gl.createProgram();
+function shader(kind,source){
+  const s=gl.createShader(kind);
+  gl.shaderSource(s,'#version 300 es\nprecision highp float;\n'+source);
+  gl.compileShader(s);
+  if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(s));
+  gl.attachShader(program,s);
+}
+shader(gl.VERTEX_SHADER,`
+layout(location=2) in vec2 corner;
+layout(location=0) in vec4 stroke;
+layout(location=1) in vec4 pigment;
+uniform vec3 eye;
+uniform float flow;
+out vec2 q;
+out vec3 color;
+out vec2 axis;
+out float depth;
+void main(){
+  q=corner;
+  vec2 center=stroke.xy;
+  float a=stroke.w;
+  vec2 d=center-vec2(1.2,.56);
+  float r=length(d);
+  float water=1.-smoothstep(-1.25,-.58,center.y-.34*cos(1.3*center.x));
+  float wave=1.5*center.x-2.*flow;
+  center.y+=water*.19*(sin(wave)-sin(1.5*center.x));
+  a+=water*.27*(cos(wave)-cos(1.5*center.x));
+  float swirl=(1.-water)*(1.-smoothstep(.85,1.92,r))*.38*sin(flow);
+  float c=cos(swirl),s=sin(swirl);
+  center+=mat2(c,s,-s,c)*d-d;
+  a+=swirl;
+  axis=vec2(cos(a),sin(a));
+  vec2 p=center+mat2(axis,vec2(-axis.y,axis.x))*(q*vec2(stroke.z,.16));
+  color=pigment.rgb;
+  depth=pigment.w;
+  gl_Position=vec4((p-eye.xy)/vec2(1.77777778,1.)/eye.z,0.,1.);
+}`);
+shader(gl.FRAGMENT_SHADER,`
+in vec2 q;
+in vec3 color;
+in vec2 axis;
+in float depth;
+uniform float light;
+uniform float split;
+out vec4 frag;
+void main(){
+  float cap=1.-dot(q,q);
+  if(cap<=0.) discard;
+  float h=sqrt(cap);
+  gl_FragDepth=.9-depth-.38*h;
+  vec2 slope=axis*q.x*.42+vec2(-axis.y,axis.x)*q.y;
+  vec3 n=normalize(vec3(slope,h));
+  vec3 l=normalize(vec3(-.51+.85*sin(light),.7,.8));
+  float glint=pow(max(dot(n,normalize(l+vec3(0,0,1))),0.),38.);
+  if(gl_FragCoord.x<split) {
+    frag=vec4(color*(.58+.32*smoothstep(0.,.65,h)),1.);
+    return;
+  }
+  if(split>0. && gl_FragCoord.x<split+2.) {frag=vec4(1.);return;}
+  frag=vec4(color*(.42+.72*max(dot(l,n),0.))*(.63+.37*smoothstep(0.,.65,h))
+             +vec3(.9,.97,1)*glint*.55,1.);
+}`);
+gl.linkProgram(program);
+if(!gl.getProgramParameter(program,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
+gl.useProgram(program);
+let seed=23;
+const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+const inks=['30b3ac','3a7ccb','4b90ae','123956','ffb640','ee4827','fff1c7'];
+const data=[];
+for(let i=0;i<25;i++)for(let j=0;j<24;j++){
+  const x=.4*j-4.6+.24*(rand()-.5),y=.23*i-2.7+.18*(rand()-.5);
+  const r=Math.hypot(x-1.2,y-.56);
+  let a=Math.atan2(y-.56,x-1.2)+Math.PI/2;
+  let k=[0,1,1,2][Math.floor(rand()*4)];
+  if(r<1.2)k=r>.91?4:[4,4,5,6][Math.floor(rand()*4)];
+  else if(y<-.9+.42*Math.cos(x*1.3)){k=[0,0,2,3][Math.floor(rand()*4)];a=-.54*Math.sin(1.3*x)}
+  data.push(x,y,.25+.28*rand(),a+.46*(rand()-.5),...inks[k].match(/../g).map(v=>parseInt(v,16)/255),.22*rand());
+}
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);
+for(let i=0;i<2;i++){
+ gl.enableVertexAttribArray(i);
+ gl.vertexAttribPointer(i,4,gl.FLOAT,false,32,i*16);
+ gl.vertexAttribDivisor(i,1);
+}
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+gl.enableVertexAttribArray(2);
+gl.vertexAttribPointer(2,2,gl.FLOAT,false,0,0);
+gl.clearColor(.025,.08,.145,1);
+gl.enable(gl.DEPTH_TEST);
+const uniform=n=>gl.getUniformLocation(program,n);
+const eye=uniform('eye'),flow=uniform('flow'),light=uniform('light'),divider=uniform('split');
+const shots=[[0,0,2.1,'Establish'],[.73,.32,1.65,'Approach'],[1.13,.53,1.04,'Sun detail'],[.18,-.53,1.53,'Follow the tide']];
+function draw(seconds){
+  const displayed=seconds;
+  if(seconds===20) seconds=0;
+  const beat=$('cam').checked?seconds/5:0, i=Math.floor(beat),u=beat-i;
+  const ease=u*u*(3-2*u), a=shots[i%4],b=shots[(i+1)%4];
+  const sample=j=>a[j]*(1-ease)+b[j]*ease;
+  gl.uniform3f(eye,sample(0),sample(1),sample(2));
+  gl.uniform1f(flow,$('paint').checked?seconds*Math.PI/10:0);
+  gl.uniform1f(divider,$('split').valueAsNumber*surface.width/100);
+  gl.uniform1f(light,$('sun').checked?seconds*Math.PI/10:0);
+  gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,600);
+  $('time').value=displayed;
+  $('clock').value=displayed.toFixed(1)+' / 20 s';
+}
+let playing=!matchMedia('(prefers-reduced-motion:reduce)').matches,position=0,last=performance.now();
+function playback(state){playing=state;$('play').textContent=state?'Pause':'Play'}
+function seek(seconds){playback(false);position=seconds;draw(seconds)}
+$('split').value=0;
+shots.forEach((shot,i)=>{
+ draw(i*5);
+ const mini=document.createElement('canvas');
+ mini.width=384;mini.height=216;
+ mini.getContext('2d').drawImage(surface,0,0,384,216);
+ const button=document.createElement('button');
+ button.append(mini,i*5+'s · '+shot[3]);
+ button.onclick=()=>seek(i*5);
+ $('frames').append(button);
+});
+$('split').value=45;
+$('split').oninput=()=>draw(position);
+$('play').onclick=()=>playback(!playing);
+$('time').oninput=e=>seek(e.target.valueAsNumber);
+for(const box of document.querySelectorAll('[type=checkbox]')) box.onchange=()=>draw(position);
+function loop(now){
+ if(playing){position=(position+(now-last)/1000)%20;draw(position)}
+ last=now;
+ requestAnimationFrame(loop);
+}
+playback(playing);draw(0);requestAnimationFrame(loop);
+</script>
+</html>

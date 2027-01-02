@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/0cc25134c) | Add Ragdoll pile: up to 160 figures, with physics sized by the level |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/16cc57417) | Let Jolt move actors: Rigid box and Rigid ball, with Block stack running from its level alone |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/cab87e631) | Bring the December studio stack to life with nine rounded cubes and a side-fired Jolt ball |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/88fe38690) | Fire a striped ball at a twelve-block stack with live Jolt physics in the gallery |
@@ -9,6 +10,11 @@
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/ded16bc53) | Build 19 feature studies and measure culling, batching and lighting against identical WebGL frames |
 
 <!--history-meta v1
+0cc25134c	author	Will Norris
+0cc25134c	added	23
+0cc25134c	deleted	0
+0cc25134c	files	1
+0cc25134c	body	The engine counts a level's rigid bodies and ragdolls and sizes the physics\nworld before loading. From 100 moving bodies it uses three threads on desktop\nand Android. Levels without rigid bodies keep the standard world.\n\n- Steps that run longer than they simulate turn into slow motion. Fixed-rate\n  runs never do this, so they repeat exactly.\n- --frame-profile lists physics on its own line.\n- The web engine gets an 8 MB stack, which ragdolls need, and SIMD.\n- study_ragdoll_pile drops 1 to 160 figures into a yard. On cast1, 10 figures\n  run at about 25 FPS in the fall and 44 at rest.\n- docs/howto/physics-actors.md explains how to add physics to a level.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPvBDrRFhhj8ZVgcfm
 16cc57417	author	Will Norris
 16cc57417	added	4
 16cc57417	deleted	4

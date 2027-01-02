@@ -51,13 +51,17 @@ def test_gallery_art_and_languages():
         pytest.skip('Node is required to read the static JS catalog')
     code = '\n'.join((SITE / name).read_text() for name in ['features.js', 'demos.js', 'visibility.js'])
     data = json.loads(subprocess.check_output(['node', '-'], text=True, input=code + '''
-        console.log(JSON.stringify({features, demos, examples, diagrams, disabled: [...disabledCards]}));
+        console.log(JSON.stringify({features, demos, examples, diagrams, disabled: [...disabledCards], parked: [...parkedCards], hidden: [...hiddenCards]}));
     '''))
     images = set(data['demos'])
     images.add('pine-steps')
     sources = json.loads((SITE / 'sources.json').read_text())
     disabled = {k for k, v in sources.items() if not v.get('enabled', True)}
     assert disabled == set(data['disabled'])
+    parked = {k for k, v in sources.items() if v.get('parked')}
+    assert parked == set(data['parked']) == {'pilot'}
+    assert set(data['hidden']) == disabled | parked
+    assert not parked & disabled and 'pilot_demo' in images - set(data['hidden'])
     assert {'condo_639_640', 'spawn_study'} <= images - disabled
     assert {'condo_639_640_touch', 'condo_639_640_tour', 'balcony_window',
             'mm_practice', 'mm_practice_blender', 'mm_practice_blender_rt',
@@ -66,7 +70,7 @@ def test_gallery_art_and_languages():
             'sound-banks', 'short-menu-presses', 'local-ci', 'blender-test-matrix', 'individual-game-apps',
             'frame-rate-mailbox', 'show-framerate', 'soundfont-subsets',
             'desktop-navigation', 'hold-to-repeat', 'smoke-detail',
-            'device-performance-tiers', 'mailbox-writes'} <= disabled
+            'device-performance-tiers', 'mailbox-writes', 'about-sheets'} <= disabled
     for menu in ('clocks-menu', 'aquarium-menu', 'advent-menu', 'main-cd', 'smb-menu'):
         for line in (ROOT / 'wflevels' / (menu + '.manifest')).read_text().splitlines():
             if line.startswith('level '):
@@ -95,6 +99,9 @@ def test_gallery_art_and_languages():
         artwork.add(filename)
         assert (SITE / 'media' / filename).is_file(), title
         images.add(Path(filename).stem)
+        if Path(filename).stem in parked:
+            titles.remove(title)
+            continue
         if Path(filename).stem in disabled:
             titles.remove(title)
             continue
@@ -104,8 +111,9 @@ def test_gallery_art_and_languages():
             assert kind == 'Engine capture', title
         if category == 'Languages':
             languages.add(title)
-    assert languages == set(data['examples']) == {
-        'Lua 5.4', 'Forth', 'Fennel', 'JavaScript', 'Wren', 'PILOT', 'WebAssembly'}
+    assert languages == set(data['examples']) - {'PILOT'} == {
+        'Lua 5.4', 'Forth', 'Fennel', 'JavaScript', 'Wren', 'WebAssembly'}
+    assert 'PILOT' in data['examples'] and 'PILOT' not in titles
     assert {'neural-forth', 'Skeletal rigging', 'Audio-reactive screensavers'} <= titles
     assert {'Phone controller', 'Blender scenes on demand'} <= titles
     assert data['diagrams']['phone-controller.webp'][0] == 'phone-choices.webp'

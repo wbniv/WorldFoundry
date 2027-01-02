@@ -21,8 +21,11 @@ def build():
     get, put = setting("Palette", 0)
     lines = [
         f": palette {get} ;",
+        # A one-based request leaves zero available for keyboard control.
+        f"730 read-mailbox dup if 1 - {put} 0 730 write-mailbox else drop then",
         f"action if palette 1 + dup 5 > if drop 0 then {put} then",
         f"4096 pressed if 0 {put} then",
+        "palette 731 write-mailbox",
     ]
     for i, c in enumerate(colors):
         paint = material("Petal" + str(i), c)
@@ -36,7 +39,7 @@ def build():
                 12,
                 (0, a + 0.165, 0),
             )
-        flower.place("Bloom" + str(i))
+        flower.place("Bloom" + str(i), (-1.85, 0, 0))
         lines += [
             f"palette {i} = if 0 else -22 then INDEXOF_Z_POS {{Bloom{i}}} write-actor-mailbox",
             f"phase alternate if negate then INDEXOF_ROTATION_B {{Bloom{i}}} write-actor-mailbox",
@@ -49,5 +52,5 @@ def build():
         center.ball(
             ink, (r * math.sin(k * 2.4), -0.51, r * math.cos(k * 2.4)), 0.078, 8
         )
-    center.place("Seeds")
+    center.place("Seeds", (-1.85, 0, 0))
     return "\n".join(lines)

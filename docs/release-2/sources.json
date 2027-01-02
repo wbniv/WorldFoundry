@@ -3,6 +3,7 @@
     "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/4k-support.svg"
   },
   "about-sheets": {
+    "enabled": false,
     "quality": 90,
     "source": "docs/diagnostics/about-pages-2026-12-21/monastery_village-landscape.png",
     "width": 1120
@@ -224,10 +225,15 @@
     "width": 1200
   },
   "calculated-shadows": {
-    "crop": "1606x450+0+990",
-    "quality": 92,
-    "source": "docs/plans/2026-12-25-engine-lighting/engine.png",
-    "width": 1200
+    "inputs": [
+      "wflevels/feature_studies/scene.py",
+      "wflevels/feature_studies/generate.py",
+      "wflevels/build-study.py",
+      "wflevels/feature_studies/study_saturn.py",
+      "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt",
+      "wflevels/feature_studies/capture.py"
+    ],
+    "source": "docs/release-2/captures/studies/study_saturn.webp"
   },
   "calculated-shadows-diagram": {
     "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/calculated-shadows.svg",
@@ -615,9 +621,18 @@
     "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/linux.svg"
   },
   "live-level-settings": {
-    "quality": 90,
-    "source": "docs/plans/2026-12-31-japanese-maple/settings.png",
-    "width": 1120
+    "source": "docs/release-2/captures/studies/study_bloom.webp",
+    "inputs": [
+      "wflevels/feature_studies/scene.py",
+      "wflevels/feature_studies/generate.py",
+      "wflevels/feature_studies/study_bloom.py",
+      "wflevels/build-study.py",
+      "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt",
+      "wflevels/feature_studies/capture.py",
+      "wfsource/source/oas/corollagaugesettings.oas",
+      "docs/release-2/play/study-controls.js",
+      "docs/release-2/play/frame.css"
+    ]
   },
   "live-object-changes": {
     "source": "tests/screenshots/wfedit_statplat_move_fixed.png",
@@ -714,9 +729,11 @@
     "width": 860
   },
   "mexican_cuckoo_village": {
-    "quality": 86,
-    "source": "docs/plans/2026-12-12-mexican-cuckoo-village/greybox-hillside.png",
-    "width": 860
+    "crop": "1920x968+0+22",
+    "inputs": ["wflevels/mexican_cuckoo_village-standalone.iff"],
+    "quality": 93,
+    "source": "docs/plans/2026-12-12-mexican-cuckoo-village/phase4/held-view.png",
+    "width": 1600
   },
   "midnight_painters": {
     "quality": 86,
@@ -823,6 +840,7 @@
     "width": 1200
   },
   "pilot": {
+    "parked": true,
     "inputs": [
       "docs/plans/2026-12-31-world-foundry-2-card-artwork/draw.mjs"
     ],
@@ -981,9 +999,11 @@
     ]
   },
   "snowgoons": {
-    "quality": 86,
-    "source": "docs/diagnostics/snowgoons-one-acre-2026-11-13/after-opening.png",
-    "width": 860
+    "crop": "748x388+406+54",
+    "inputs": ["wflevels/snowgoons-standalone.iff"],
+    "quality": 94,
+    "source": "docs/diagnostics/snowgoon-2026-11-14/opening.png",
+    "width": 748
   },
   "snowgoons-blender": {
     "quality": 90,
@@ -1008,7 +1028,9 @@
     "source": "docs/release-2/captures/spawn-study.png",
     "inputs": [
       "wflevels/spawn_study/generate.py",
-      "wflevels/spawn_study-standalone.iff"
+      "wflevels/spawn_study-standalone.iff",
+      "wflevels/spawn_study/capture.py",
+      "wflevels/spawn_study/spawn_study-standalone.iff.txt"
     ],
     "width": 1600,
     "quality": 95,
@@ -1018,7 +1040,9 @@
     "source": "docs/release-2/captures/spawn-study.png",
     "inputs": [
       "wflevels/spawn_study/generate.py",
-      "wflevels/spawn_study-standalone.iff"
+      "wflevels/spawn_study-standalone.iff",
+      "wflevels/spawn_study/capture.py",
+      "wflevels/spawn_study/spawn_study-standalone.iff.txt"
     ],
     "width": 1280,
     "quality": 93,
@@ -1444,7 +1468,10 @@
       "wflevels/feature_studies/study_bloom.py",
       "wflevels/build-study.py",
       "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt",
-      "wflevels/feature_studies/capture.py"
+      "wflevels/feature_studies/capture.py",
+      "wfsource/source/oas/corollagaugesettings.oas",
+      "docs/release-2/play/study-controls.js",
+      "docs/release-2/play/frame.css"
     ]
   },
   "study_striker": {

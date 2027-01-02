@@ -69,6 +69,8 @@ def run(browser, name, *, overrides=(), inspect=None, save=True):
         "wf_game.wasm": WEB / "wf_game.wasm",
         "wf_game.data": WEB / "wf_game.data",
         "meter.js": SITE / "play/meter.js",
+        "study-controls.js": SITE / "play/study-controls.js",
+        "frame.css": SITE / "play/frame.css",
         name + "-standalone.iff": LEVELS / (name + "-standalone.iff"),
     }
 
@@ -121,6 +123,22 @@ def run(browser, name, *, overrides=(), inspect=None, save=True):
             raise RuntimeError((name, errors))
         print(name, tab.evaluate("stats"), flush=True)
         image = base64.b64decode(poster.split(",")[1])
+        if name == "study_bloom":
+            # The settings belong to the player frame, outside the WebGL canvas.
+            import subprocess
+
+            tab.add_style_tag(url="/frame.css")
+            tab.evaluate("""async ()=>{
+                const stage=document.createElement('div');
+                stage.id='stage';
+                document.body.prepend(stage);
+                stage.append(document.querySelector('canvas'));
+                const {studyControls}=await import('/study-controls.js');
+                studyControls('study_bloom').tick();
+            }""")
+            image = subprocess.check_output(
+                ["convert", "png:-", "-quality", "94", "webp:-"], input=tab.screenshot()
+            )
         if save:
             (POSTERS / (name + ".webp")).write_bytes(image)
         return image

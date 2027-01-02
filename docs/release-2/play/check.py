@@ -37,6 +37,35 @@ def host_controls(page, frame, level):
         engine.wait_for_function('Module._wf_read_mailbox(732)===1')
         page.keyboard.up('ArrowDown')
         engine.wait_for_function('Module._wf_read_mailbox(732)>1.02')
+    if level == 'study_saturn':
+        # A full sweep crosses both outer hoops before manual takeover.
+        for direction in (1, -1):
+            engine.wait_for_function('s=>s*Module._wf_read_mailbox(730)>1.25', arg=direction)
+        for key, sign in [('ArrowRight',1), ('ArrowLeft',-1)]:
+            page.keyboard.down(key)
+            engine.wait_for_function('s=>Module._wf_read_mailbox(714) && s*Module._wf_read_mailbox(730)>1', arg=sign)
+            page.keyboard.up(key)
+            engine.wait_for_function('!Module._wf_read_mailbox(716)')
+        for button, field in [('Shadow',712), ('View',713), ('Shadow',712)]:
+            before = engine.evaluate('i=>Module._wf_read_mailbox(i)',field)
+            frame.get_by_role('button', name=button, exact=True).tap()
+            engine.wait_for_function('([i,b])=>Module._wf_read_mailbox(i)!==b && !Module._wf_read_mailbox(716)', arg=[field,before])
+        frame.get_by_role('button', name='Auto', exact=True).tap()
+        engine.wait_for_function('[712,713,714,716].every(i=>!Module._wf_read_mailbox(i))')
+    if level == 'study_bloom':
+        panel = bar.locator('fieldset')
+        assert panel.locator('legend').inner_text() == 'Palette'
+        assert panel.get_by_role('button').count() == 6
+        start = engine.evaluate('Module._wf_read_mailbox(710)')
+        for index, label in [(4, 'Violet'), (0, 'Scarlet')]:
+            panel.get_by_role('button', name=label).tap()
+            engine.wait_for_function('i=>Module._wf_read_mailbox(731)===i', arg=index)
+            assert panel.get_by_role('button', pressed=True).inner_text() == label
+        page.keyboard.down('Space')
+        engine.wait_for_function('Module._wf_read_mailbox(731)===1')
+        page.keyboard.up('Space')
+        assert panel.get_by_role('button', pressed=True).inner_text() == 'Rose'
+        assert engine.evaluate('Module._wf_read_mailbox(710)') > start
     if level == 'study_striker':
         box = frame.locator('#canvas').bounding_box()
         reset = frame.get_by_role('button', name='Reset', exact=True)
@@ -137,7 +166,7 @@ def exercise(page, ids):
             m.text.lower().startswith(('zforth error', 'zforth compile error')) else None)
     page.set_default_timeout(45000)
     page.goto(SITE+'/v2/')
-    assert page.locator('#features article').count() == 93
+    assert page.locator('#features article').count() == 91
     assert not page.locator('#demos, script[src*="demos.js"], .playable, iframe, script[src*="launch.js"]').count()
     page.locator('#features .photo').first.click()
     page.locator('dialog[open] #close').click()
@@ -151,7 +180,8 @@ def exercise(page, ids):
     assert not page.locator('iframe').count()
     page.locator('nav .play-link').click()
     page.wait_for_url('**/v2/')
-    page.locator('#features a[href*="demo=pilot_demo"]').click()
+    assert not page.locator('#features a[href*="demo=pilot_demo"]').count()
+    page.goto(SITE+'/v2/play/?demo=pilot_demo')
     page.wait_for_url('**/v2/play/?demo=pilot_demo')
     assert page.locator('#demos article:visible').count() == 1
     assert page.locator('#demos article:visible').get_attribute('data-level') == 'pilot_demo'
@@ -164,6 +194,7 @@ def exercise(page, ids):
     assert page.locator('#demos article').count() == 73
     assert page.locator('#features article:not(.playable)').count() == 0
     studies = page.evaluate('Object.keys(featureStudies)') + ['baseline']
+    assert 'study_cabinet' not in studies
     if ids == 'studies':
         ids = studies
     assert set(page.locator('#features article').evaluate_all('cards=>cards.map(c=>c.dataset.level)')) == set(studies)
@@ -465,7 +496,7 @@ if __name__ == '__main__':
             raise SystemExit(0)
         tab = browser.new_page(**LOGIN, viewport={'width': 940, 'height': 620}, has_touch=True)
         exercise(tab, [] if args.all else 'studies' if args.studies else [
-            'study_impact', 'study_depth', 'study_hatchery', 'study_striker', 'study_circus', 'study_flipbook', 'study_cabinet',
+            'study_impact', 'study_bloom', 'study_depth', 'study_hatchery', 'study_striker', 'study_circus', 'study_flipbook',
             'baseline', 'study_tug', 'study_courier', 'snowgoons', 'moon_site01',
             'pose_ray', 'crab_tanks', 'study_scales', 'study_fan', 'study_saturn', 'scalecard'])
         browser.close()

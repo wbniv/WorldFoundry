@@ -11,7 +11,7 @@ python3 wflevels/build-study.py study_saturn
 engine/wf_game -Lbuild/feature-studies/study_saturn-standalone.iff -width=960 -height=540 --no-fps
 ```
 
-In Pocket Saturn, hold left or right to slide the lamp and release to freeze its position. Up shows the lamp, brass pieces and wall from the side. Space switches the calculated shadows. Down restores the opening alignment and restarts the sweep. The [catalog](../../docs/release-2/play/studies.json) lists the controls for every available study.
+In **Soda fizz**, hold left or right to take over from the automatic run. The lamp moves opposite the requested direction, so the bubble shadow moves faster than the ring shadows. Aim for the opening in each hoop. Up shows the lamp, hoops, sphere and screen from the side. Space switches calculated shadows. Down restarts the automatic run. The level keeps the original study_saturn build target. The [catalog](../../docs/release-2/play/studies.json) lists the controls for every available study.
 
 ## Three pines
 

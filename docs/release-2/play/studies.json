@@ -80,13 +80,13 @@
     }
   },
   "study_saturn": {
-    "title": "Pocket Saturn",
+    "title": "Soda fizz",
     "enabled": true,
-    "description": "Four brass shapes project a ringed planet onto a workshop wall.",
-    "hint": "Move the lamp with ← →. ↑ reveals the trick. Space switches shadows. ↓ aligns the planet.",
+    "description": "A bubble shadow rises through three dark hoops on a citrus soda sign.",
+    "hint": "Steer the rising shadow with ← →. Pass through the rings. ↑ shows the lamp. Space switches shadows. ↓ restarts the automatic run.",
     "buttons": {
       "ArrowUp": "View",
-      "ArrowDown": "Align",
+      "ArrowDown": "Auto",
       "Space": "Shadow"
     }
   },
@@ -251,8 +251,8 @@
   "study_bloom": {
     "title": "Kinetic bloom",
     "enabled": true,
-    "description": "A mechanical flower spins around a golden seed head.",
-    "hint": "Press Space to change its live palette setting. ↑ reverses the spin. Use ← → to position the petals.",
+    "description": "The live Palette setting sits beside a spinning mechanical flower.",
+    "hint": "Pick a petal color in Level settings or cycle with Space. ↑ reverses spin. ↓ resets.",
     "buttons": {
       "ArrowUp": "Spin",
       "Space": "Palette"

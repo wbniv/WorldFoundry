@@ -2,26 +2,26 @@
 
 **Plan for the playable gallery · 2 January 2027**
 
-Give each of the **34 cards in Features in action** a small World Foundry level. The **Baseline level** card uses the actual starter level. The other 33 have dedicated studies, including **Spotted ray** and **Three pines**. Each one should give a visitor something fun to try and a clear answer to “What just changed?”
+Give each of the **32 visible cards in Features in action** a small World Foundry level. The **Baseline level** card uses the actual starter level. The other 31 have dedicated studies, including **Spotted ray** and **Three pines**. Each one should give a visitor something fun to try and a clear answer to “What just changed?”
 
-The [72 regular demos](../release-2/demos.js) keep their own section and their own levels. The [release page](2026-12-31-world-foundry-2-release-page.md) keeps all 92 feature cards and its image viewer. The other 58 cards stay there. If another feature becomes playable later, give it a study of its own.
+The [73 regular demos](../release-2/demos.js) keep their own section and their own levels. The [release page](2026-12-31-world-foundry-2-release-page.md) shows 91 feature cards. The 59 without a playable study still open in the image viewer. If another feature becomes playable later, give it a study of its own.
 
 ## Local implementation · 2 January
 
-All 34 studies have [source](../../wflevels/feature_studies/README.md), an independent standalone build and an engine capture. The [playable page](../release-2/README.md#playable-preview) stages **72 demos and 32 playable features** across 103 distinct levels. It downloads the selected study while enlarging the card. The [catalog](../release-2/play/studies.json) records the working controls and availability. The tables below preserve the original design ideas.
+All 34 studies have [source](../../wflevels/feature_studies/README.md), an independent standalone build and an engine capture. The [playable page](../release-2/README.md#playable-preview) stages **73 demos and 32 playable features** across 103 distinct levels. It downloads the selected study while enlarging the card. The [catalog](../release-2/play/studies.json) records the working controls and availability. The tables below preserve the original design ideas.
 
 | Study | What runs now |
 |---|---|
-| [Pocket Saturn](../release-2/captures/studies/study_saturn.webp) | Slide the light, align the shadow, switch it off, then change camera to inspect the four blockers. |
+| [Soda fizz](../release-2/captures/studies/study_saturn.webp) | Steer the bubble shadow through three hoops, switch shadows off and inspect the lamp from the side. |
 | [A thousand scales](../release-2/captures/studies/study_scales.webp) | Batching cuts 359 WebGL draws to 46 at 10,872 triangles. |
 | [Lantern canyon](../release-2/captures/studies/study_canyon.webp) | Frustum culling cuts 312 draws to 104. |
 | [Stained glass avenue](../release-2/captures/studies/study_avenue.webp) | Filtering cuts 128 lamp assignments to 44. All three fixed-view comparisons matched pixel for pixel at 960 × 540. These counts describe rendering work in that view. |
-| Block stack and Kinetic bloom | Jolt simulates a ball knocking nine rounded cubes apart. The flower changes its live palette and reverses spin. |
+| Block stack and Kinetic bloom | Jolt simulates a ball knocking nine rounded cubes apart. The player shows six Palette choices beside the flower and follows changes made with Space. |
 | The instant of impact and Bathysphere | The web player pauses and advances a single engine frame. The dive panel reads and writes the level’s depth mailbox. |
-| Cabinet of wonders and Unpacking the circus | The web host reads a real About record from the level and measures compressed bytes, download duration and time to first frame. The loading figures belong to this browser session. |
+| Cabinet of wonders (disabled) and Unpacking the circus | The web host reads a real About record from the level and measures compressed bytes, download duration and time to first frame. The loading figures belong to this browser session. |
 | [The flipbook](../release-2/play/study_flipbook.mp4) | The desktop engine recorded 381 H.264 frames at 960 × 540. Watch the 12.7-second recording alongside the web level. |
 
-**Two Android studies await paired sessions.** [Remote lighthouse](../release-2/captures/studies/study_beacon.webp) responds to Turn and Spread. [Spectrum garden](../release-2/captures/studies/study_reeds.webp) responds to each of the eight input bands and settles on release. [Local checks and test packages](../../wflevels/feature_studies/README.md#android-tv) cover the level inputs and packaging. Keep their launches disabled until the phone reconnect and Homeboard playback sessions have been recorded and reviewed. Neither feature needs a substitute demo.
+**Availability.** Remote lighthouse awaits a paired Android session. Spectrum garden appears in both sections. About sheets is disabled through the [release inventory](../release-2/sources.json), which also omits Cabinet of wonders from the staged player. The study source, artwork and catalog entry remain available.
 
 ## Jolt Physics · Block stack
 
@@ -75,7 +75,13 @@ The [vendored Jolt 5.5.0 archive](../../engine/vendor/jolt-physics-5.5.0.tar.gz)
 5. **Verify the stress test.** Exercise 1, 10, 40 and 160 figures on desktop and in the staged browser player. Compare matched views at release, impact and rest. Check body and constraint counts, visible separation at joints, pile height and footprint, time to settle and ten replay cycles without leaks. Compare the overall motion and distribution because individual impacts diverge. Record FPS over the moving camera route and the slowest repeatable collision interval with settings and measurement windows. [Timings on cast1](2027-01-02-jolt-interface.md#what-cast1-can-carry) rule out 160 figures at full speed. Accept 10 figures live on cast1 and 160 in labeled slow motion on the web.
 6. **Record the test results.** Keep the captures and performance evidence with the test. Leave the block stack on the release page.
 
-## First build · Pocket Saturn
+## Calculated shadows · Soda fizz
+
+[Compare 20 replacement ideas](2027-01-02-calculated-shadow-ideas.html) · Move the lamp to preview the shadow arrangements. **08 Soda fizz** replaces Pocket Saturn in the gallery. The build target remains `study_saturn`.
+
+A lamp shines through three brass hoops and a rising sphere. The sphere sits halfway between the light and the hoops, so its shadow travels twice as far relative to the lamp. Start with the bubble inside the middle ring. Let the automatic run show the path. Steering takes over horizontally while the bubble keeps rising. Turn shadows off to leave just the printed sign. Use the side camera to see how the projection works.
+
+### Original prototype · Pocket Saturn
 
 **Calculated shadows.** A little ringed planet hangs on the wall of a dark workshop. Slide a lamp sideways and the ring slips off. Line the two up again, then swing the camera around to see the trick. Four pieces of brass hang at different depths between a single lamp and the wall.
 
@@ -120,7 +126,7 @@ The names below are working titles. The **feature name** remains the card headin
 
 | Feature | Study and level ID | What to try and what to look for |
 |---|---|---|
-| Calculated shadows | **Pocket Saturn** · `study_saturn` | Slide the lamp until the ring leaves the planet. Turn the shadows off, then look behind the illusion. |
+| Calculated shadows | **Soda fizz** · `study_saturn` | Steer the bubble through the hoops. Turn the shadows off and look behind the sign. |
 | Local lamps | **Firefly searchlight** · `study_firefly` | Aim a tiny lantern at rows of mushrooms. Narrow the cone to pick one out, then shorten its reach until the back row goes dark. |
 | Strip lights | **Midnight garage** · `study_garage` | Stretch a point lamp into a long bar above a lacquered fender. Its reflection draws a long ribbon while the matte floor still receives light from the center. Keep the material fixed. |
 | Ambient light from Blender | **Porcelain hollow** · `study_hollow` | Open the shaded folds of a curled porcelain fox with fill light. Toggle between zero and the exported Blender ambient value. Match the inner ear against the authored reference with the key fixed. |
@@ -145,7 +151,7 @@ The names below are working titles. The **feature name** remains the card headin
 | Particle effects | **Snow globe** · `study_flurry` | Reverse the wind over a tiny red funicular. Isolate one of eight groups of 70 flakes, then bring back the other speeds and sway. Repeat with the same seed. |
 | Jolt Physics | **Block stack** | Aim and fire a ball at nine cubes arranged in three rows. Reset the stack to try a different impact. |
 | Spawn templates | **Clockwork hatchery** · `study_hatchery` | Tap an empty egg cup to hatch a walking tin chick. Change the shell and hatch another. Each call to `spawn-template` creates a new actor while earlier chicks keep walking. |
-| Live level settings | **Kinetic bloom** · `study_bloom` | Open the real settings sheet beside a mechanical flower. Change petal count, opening speed and spin direction. Watch the same flower respond without restarting its cycle. |
+| Live level settings | **Kinetic bloom** · `study_bloom` | Use the browser’s Level settings panel to set the real Palette property. The director consumes a one-based request in mailbox 730 and reports the current value in 731. Space cycles the palette and Down resets it. This study exposes one field from the Tulip sheet. |
 
 ### Playing, authoring and host controls · 10
 
@@ -159,7 +165,7 @@ These studies need the feature’s actual environment. Check each host before pr
 | Audio-reactive screensavers | **Spectrum garden** · `study_reeds` | Each of eight luminous reeds bends to a separate Homeboard frequency band on Android. Feed isolated test tones, sweep the bands, then stop playback and watch the reeds settle. |
 | Frame stepping | **The instant of impact** · `study_impact` | Pause a pendulum just before it strikes a row of tiles. Step with the actual debugger transport to find first contact, then resume. Check exactly one simulation frame advances per step. |
 | Embedded rendering | **Bathysphere** · `study_depth` | Pilot a sub past a wreck in a host panel. Its depth and heading instruments follow the engine view. Resize the panel while diving and keep the live session. |
-| About sheets | **Cabinet of wonders** · `study_cabinet` | Rotate a little wind-up fossil. Open the app’s About sheet to read its specimen label and credits. Close it and return to the same specimen. |
+| About sheets (disabled) | **Cabinet of wonders** · `study_cabinet` | Rotate a little wind-up fossil. Open the app’s About sheet to read its specimen label and credits. Close it and return to the same specimen. |
 | Loading progress | **Unpacking the circus** · `study_circus` | Cold-load a detailed carousel in Clocks. Follow real loader events to the first spin. Repeat warm and allow quick loads to finish immediately. No added waits. |
 | Baseline level | **World Foundry baseline** · `baseline` | Open the [starter level](../../wflevels/baseline/README.md) itself. Move around its labeled grid and compare the player with the unit cube and ruler. First footprint is disabled in the catalog. |
 | Video capture | **The flipbook** · `study_flipbook` | Record a ribbon looping through a numbered wheel with the native capture tool. Play the resulting MPEG-4 beside the same run and compare successive marks for skips. |
@@ -175,7 +181,7 @@ These studies need the feature’s actual environment. Check each host before pr
 
 ### How to judge the first three
 
-- **Pocket Saturn** must read as a ringed planet before anyone touches the controls. With the lamp off center the parts should look unrelated. The side view explains why. Use a real receiver and four analytic blockers throughout.
+- **Soda fizz** must show three hollow rings and one solid bubble. Check automatic alignment, manual steering in both directions, the side view and shadow switching. The printed soda artwork stays visible throughout.
 - **Vanishing fan** uses offset petal angles so the pieces disappear in sequence. In the comparison fan, explicitly author the reverse triangles. Attach the arrows independently so they stay visible when a petal vanishes. Pause at front, edge and back. Both fans should go edge-on together. Only the single-sided one should stay invisible from behind.
 - **A thousand scales** needs separate static meshes, compatible materials and a repeatable camera move. Inspect the GL submissions before adding decoration. With the [runtime batching switch](2026-12-22-static-mesh-culling-and-batching.md) on, confirm fewer draws at equal visible triangle count and compare matched images. Report measured counts for the current view. Never animate an invented meter.
 
