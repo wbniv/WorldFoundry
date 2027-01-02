@@ -555,6 +555,7 @@
       "wflevels/feature_studies/figure.py",
       "wflevels/feature_studies/human.json",
       "wflevels/feature_studies/pile_ground.json",
+      "wfsource/source/oas/ragdollpilesettings.oad",
       "wflevels/build-study.py",
       "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt",
       "wflevels/feature_studies/capture.py"
@@ -1497,6 +1498,7 @@
       "wflevels/feature_studies/figure.py",
       "wflevels/feature_studies/human.json",
       "wflevels/feature_studies/pile_ground.json",
+      "wfsource/source/oas/ragdollpilesettings.oad",
       "wflevels/build-study.py",
       "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt",
       "wflevels/feature_studies/capture.py"

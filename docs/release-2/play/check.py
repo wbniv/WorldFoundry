@@ -205,7 +205,7 @@ def exercise(page, ids):
             m.text.lower().startswith(('zforth error', 'zforth compile error')) else None)
     page.set_default_timeout(45000)
     page.goto(SITE+'/v2/')
-    assert page.locator('#features article').count() == 91
+    assert page.locator('#features article').count() == 92
     assert not page.locator('#demos, script[src*="demos.js"], .playable, iframe, script[src*="launch.js"]').count()
     page.locator('#features .photo').first.click()
     page.locator('dialog[open] #close').click()

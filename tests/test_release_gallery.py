@@ -182,7 +182,7 @@ def test_playable_cards():
             assert(recipes[id].inputs.includes('wflevels/feature_studies/'+id+'.py'),id);
             assert(fs.existsSync('docs/release-2/media/'+id+'.webp'),id);
         }
-        assert.equal(assigned.size,34);
+        assert.equal(assigned.size,35);
         assert.deepEqual(studyCards.filter(row=>row[1]==='Embedded rendering').map(row=>row[6]),
             ['study_pair','study_depth']);
         assert.equal(studies.study_footprint.enabled,false);
