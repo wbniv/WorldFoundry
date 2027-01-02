@@ -26,6 +26,21 @@ def host_controls(page, frame, level):
         engine.wait_for_function('Module._wf_read_mailbox(732)===1')
         page.keyboard.up('ArrowDown')
         engine.wait_for_function('Module._wf_read_mailbox(732)>1.02')
+    if level == 'study_hatchery':
+        bar.get_by_text('1 / 4 · Next shell blue').wait_for()
+        frame.get_by_role('button', name='Shell', exact=True).tap()
+        bar.get_by_text('1 / 4 · Next shell orange').wait_for()
+        canvas = frame.locator('#canvas').bounding_box()
+        for event, x, count in [(page.touchscreen.tap,.82,2), (page.mouse.click,.18,1)]:
+            event(canvas['x']+canvas['width']*x, canvas['y']+canvas['height']*.6)
+            engine.wait_for_function('n=>Module._wf_read_mailbox(730)===n', arg=count)
+        assert engine.evaluate('Module._wf_read_mailbox(731)===0 && Module._wf_read_mailbox(734)>0')
+        for count in (2,3,4,0,1):
+            name = 'Clear' if count==0 else 'Hatch'
+            frame.get_by_role('button', name=name, exact=True).click()
+            engine.wait_for_function('n=>Module._wf_read_mailbox(730)===n && Module._wf_read_mailbox(716)===0', arg=count)
+            ids = engine.evaluate('[731,732,733,734].map(i=>Module._wf_read_mailbox(i))')
+            assert len(set(ids)-{0}) == count
     if level == 'study_impact':
         bar.get_by_text('Pause').click()
         before = int(bar.locator('span').inner_text().split()[1])
@@ -270,7 +285,7 @@ if __name__ == '__main__':
             raise SystemExit(0)
         tab = browser.new_page(viewport={'width': 940, 'height': 620}, has_touch=True)
         exercise(tab, [] if args.all else 'studies' if args.studies else [
-            'study_impact', 'study_depth', 'study_circus', 'study_flipbook', 'study_cabinet',
+            'study_impact', 'study_depth', 'study_hatchery', 'study_circus', 'study_flipbook', 'study_cabinet',
             'study_footprint', 'study_tug', 'study_courier', 'snowgoons', 'moon_site01',
             'pose_ray', 'crab_tanks', 'study_scales', 'study_fan', 'study_saturn', 'scalecard'])
         browser.close()

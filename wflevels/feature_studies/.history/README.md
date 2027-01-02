@@ -1,9 +1,14 @@
 | Date | Change |
 |------|--------|
+| [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/b9071ccee) | Resize the center pine live and show the zForth scale mailbox writes on the release card |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/7fcb2fb99) | Add ten host studies, wire live player controls and gate the two Android sessions |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/ded16bc53) | Build 19 feature studies and measure culling, batching and lighting against identical WebGL frames |
 
 <!--history-meta v1
+b9071ccee	author	Will Norris
+b9071ccee	added	16
+b9071ccee	deleted	0
+b9071ccee	files	1
 7fcb2fb99	author	Will Norris
 7fcb2fb99	added	31
 7fcb2fb99	deleted	0

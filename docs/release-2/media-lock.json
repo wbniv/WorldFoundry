@@ -2117,7 +2117,7 @@
       "wflevels/feature_studies/capture.py": "70d27791939ccc598738b14e6dcf66ecbe44e2157d758716b20fd58c5b48f15d",
       "wflevels/feature_studies/generate.py": "7a3f77c807ece2005045c84ee5a121e62df2c47a9911b07f739e5a197d5613bf",
       "wflevels/feature_studies/scene.py": "28d4b27b06fe4aafa7ddfc1e5f0f40ab4eb11107de58d449e7be757c2b7a461d",
-      "wflevels/feature_studies/study_hatchery.py": "20d1c85d7f636a1ff19e3306181160d96d584916ef1f6fd4a1757e8d8529844d"
+      "wflevels/feature_studies/study_hatchery.py": "2caa60c88bda8c60c9883ad9bca4e43d71a94162fe76f342d03665972831a34f"
     },
     "inputs": [
       "wflevels/feature_studies/scene.py",

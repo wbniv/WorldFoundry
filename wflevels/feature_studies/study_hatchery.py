@@ -39,14 +39,31 @@ def build():
         chick.disc(gold, (0, 0, 1.89), 0.063, 0.51)
         chick.ball(gold, (0, 0, 2.18), 0.215)
         chick.place(f"Chick{i}", (0, -80, 0), **{"Template Object": "True"})
+    # 731–734 hold live actor IDs, 735 is the one-based cup requested by
+    # the browser. Keyboard and controller input use the first empty cup.
     script = [
         ": count-hatched 730 read-mailbox ;",
-        "action count-hatched 0 = | count-hatched 4 < & if",
-        "count-hatched 3.1 * 4.65 - 0 0 alternate if {Chick1} else {Chick0} then spawn-template",
-        "count-hatched 731 + write-mailbox count-hatched 1 + 730 write-mailbox then",
+        ": cup 735 read-mailbox ;",
+        ": chick 730 + read-mailbox ;",
+        ": empty-cup dup chick if dup chick 0 swap INDEXOF_ALIVE swap write-actor-mailbox",
+        "  0 swap 730 + write-mailbox count-hatched 1 - 730 write-mailbox else drop then ;",
+        "736 read-mailbox 0 = if 1 736 write-mailbox 1 735 write-mailbox then",
+        "4096 pressed action count-hatched 4 = & | if",
+        "  1 empty-cup 2 empty-cup 3 empty-cup 4 empty-cup 0 735 write-mailbox",
+        "else",
+        "  action cup 0 = & if",
+        "    1 chick 0 = if 1 else 2 chick 0 = if 2 else 3 chick 0 = if 3 else 4 then then then",
+        "    735 write-mailbox",
+        "  then",
+        "  cup if cup chick if cup empty-cup else",
+        "    cup 3.1 * 7.75 - 0 0 alternate if {Chick1} else {Chick0} then spawn-template",
+        "    dup 0 > if cup 730 + write-mailbox count-hatched 1 + 730 write-mailbox else drop then",
+        "  then 0 735 write-mailbox then",
+        "then",
     ]
     for i in range(4):
-        script += [
-            f"count-hatched {i} > if t .7 * {i * 0.27:.3f} + sin-rev .16 * .21 + INDEXOF_Z_POS {731 + i} read-mailbox write-actor-mailbox then"
-        ]
+        script.append(
+            f"{i + 1} chick if t .7 * {i * 0.27:.3f} + sin-rev .16 * .21 + "
+            f"INDEXOF_Z_POS {i + 1} chick write-actor-mailbox then"
+        )
     return "\n".join(script)

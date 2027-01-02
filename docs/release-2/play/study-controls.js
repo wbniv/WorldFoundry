@@ -180,6 +180,32 @@ function diveConsole() {
   };
 }
 
+function hatchery() {
+  const bar = strip();
+  const canvas = document.getElementById('canvas');
+  const hatch = document.querySelector('.actions [data-code="Space"]');
+  // The four cup centers project to 18%, 39%, 61% and 82% of the fixed view.
+  canvas.addEventListener('click',event=>{
+    const rect = canvas.getBoundingClientRect();
+    const x = (event.clientX-rect.left)/rect.width;
+    const y = (event.clientY-rect.top)/rect.height;
+    if (x<.07 || x>=.93 || y<.14 || y>.80) return;
+    const cup = 1+Math.floor((x-.07)/.215);
+    if (y<.48 && !window.Module._wf_read_mailbox(730+cup)) return;
+    window.Module._wf_write_mailbox(735,cup);
+  });
+  return {tick() {
+    const count = window.Module._wf_read_mailbox(730);
+    const next = window.Module._wf_read_mailbox(713) ? 'orange' : 'blue';
+    const text = count+' / 4 · Next shell '+next;
+    if (text===bar.textContent) return;
+    bar.textContent = text;
+    hatch.title = count===4 ? 'Clear' : 'Hatch';
+    hatch.setAttribute('aria-label',hatch.title);
+    hatch.querySelector('.caption').textContent = hatch.title;
+  }};
+}
+
 // Read only the thumbnail from the level's own About record. The locator
 // and the RGB layout are defined in scripts/about_art.py.
 function cabinet(data) {
@@ -249,6 +275,7 @@ export function studyControls(id, data, load, study) {
   if (id==='scalecard') return pineConsole(study.code);
   if (id==='study_impact') return transport();
   if (id==='study_depth') return {tick:diveConsole()};
+  if (id==='study_hatchery') return hatchery();
   if (id==='study_cabinet') cabinet(data);
   if (id==='study_flipbook') recording();
   if (id==='study_circus') {

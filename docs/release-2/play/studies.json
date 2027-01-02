@@ -231,7 +231,7 @@
     "title": "Clockwork hatchery",
     "enabled": true,
     "description": "A tin chick stands in the first of four egg cups.",
-    "hint": "Hatch a chick with Space. ↑ selects the other shell for the next hatch. Watch the earlier chicks keep moving.",
+    "hint": "Tap a cup to hatch or remove a chick. ↑ changes the next shell. Space fills the next empty cup or clears a full set. ↓ clears all.",
     "buttons": {
       "ArrowUp": "Shell",
       "Space": "Hatch"
