@@ -41,20 +41,11 @@ def host_controls(page, frame, level):
         reset = frame.get_by_role('button', name='Reset', exact=True)
         for fire, y, hit in [(page.mouse.click,.645,0), (page.touchscreen.tap,.37,6)]:
             fire(box['x']+.6*box['width'], box['y']+y*box['height'])
-            engine.wait_for_function("""i=>{
-                const read=Module._wf_read_mailbox;
-                return read(800+6*i)>-.35 && [803,804,805].some(b=>Math.abs(read(b+6*i))>.01);
-            }""", arg=hit)
+            engine.wait_for_function('i=>Module._wf_read_mailbox(737) & 1<<i', arg=hit)
             reset.tap()
-            engine.wait_for_function("""()=>{
-                const read=Module._wf_read_mailbox;
-                return !read(730) && !read(716) && Array.from({length:9},(_,i)=>
-                    Math.abs(read(800+6*i)-(i%3*.88-.6))<.01 &&
-                    Math.abs(read(802+6*i)-(.435+.87*Math.floor(i/3)))<.06
-                ).every(Boolean);
-            }""")
+            engine.wait_for_function('[730,716,737].every(i=>!Module._wf_read_mailbox(i))')
         page.keyboard.down('ArrowRight')
-        engine.wait_for_function('Module._wf_read_mailbox(856)>1')
+        engine.wait_for_function('Module._wf_read_mailbox(740)>1')
         page.keyboard.up('ArrowRight')
         for shots in (1,2):
             frame.get_by_role('button', name='Fire', exact=True).click()

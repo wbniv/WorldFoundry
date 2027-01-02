@@ -1,6 +1,6 @@
 # Reusable physics for World Foundry levels
 
-**Revised 2 January 2027 to include Ragdoll Pile · Engine changes require approval**
+**Revised 2 January 2027 to include Ragdoll Pile · Engine changes for steps A, B and C approved by Will on 2 January 2027**
 
 A designer should be able to place a crate, choose a dynamic box collider, then shoot it with a ball spawned from a template. The same compiled level should work on desktop, in the browser and on TV. Use [Block stack](2027-01-02-feature-studies.md#jolt-physics--block-stack) to prove this first. Ragdoll Pile then stress-tests it; see [the recommended scope](#recommended-scope--ragdoll-pile-as-the-second-user).
 
@@ -18,7 +18,7 @@ flowchart LR
 
 | Step | What changes in the engine | Proof before moving on |
 |---|---|---|
-| **A. Rigid bodies** | New Mobility choices **Rigid box** and **Rigid ball**. Jolt moves the actor and WF copies the result. One script command gives an actor a velocity or a push. | The block stack runs from its IFF alone on desktop and web. Its separate module is deleted. |
+| **A. Rigid bodies** | New Mobility choices **Rigid box** and **Rigid ball**. Jolt moves the actor and WF copies the result. Scripts act on it through the position, rotation and speed mailboxes that already exist, so no new command is needed. | The block stack runs from its IFF alone on desktop and web. Its separate module is deleted. |
 | **B. Ragdoll actors** | New Mobility choice **Ragdoll**. The mesh file carries the joints, limits and colliders. The existing POSE skinning draws the solved joints directly, without mailboxes. | One figure falls on a slope. A second is spawned, the first removed, and body counts return to where they started. |
 | **C. The pile** | Body and contact limits come from the level instead of a fixed 1,024. Physics may use three cores on TV and desktop. Other levels keep today’s limits. | 10 figures at full speed on cast1. 160 in slow motion on the web. Ten replays without a leak. |
 
@@ -95,6 +95,19 @@ For Block stack, place nine instances of one box definition, give the visible fl
 2. **Artist and script interface.** Round-trip a placed body and a spawned template through Blender and IFF. Verify matching scale, orientation and placement. Exercise repeated impulses, teleport, destruction and slot reuse. Provide an actionable load error on a build lacking the required physics support.
 3. **Move Block stack into its level.** Match the current 1 kg cubes, 4 kg ball and 0.55 friction. Verify a low hit, high hit, miss, repeated shots and ten resets on desktop and web with the same IFF. Check that body counts return to baseline. Then remove the browser simulation.
 
+**Step A results, 2 January 2027: done on desktop and web.**
+
+| Check | Result |
+|---|---|
+| [Rigid-body tests](../../tests/test_rigid_bodies.py) (`task test-rigid-bodies`): rest, offset pivot, bounce, friction, off-center spin, moving lift, authored tilt, turned ramp, teleport and wake, static mesh, template spawn and removal, a second load, a full physics world | 12 of 12 pass in Release. The first 11 also pass with assertions and the address sanitizer |
+| Crate without mass | The exporter refuses it by name. The engine also stops if one reaches it |
+| Existing levels, old engine against new at frame 200: SMB 1-1 and 1-2, Snowgoons, Moon Site 01, Baseline, and Thai Reef at frame 60 with a fixed seed | Same pixels, except for the frame-rate digits in Baseline and Thai Reef, which also differ between two runs of the old engine |
+| Block stack from its IFF alone on desktop | Low hit, high hit, miss and ten resets pass |
+| Block stack in the gallery | Taps on two rows, Fire, aim and Reset pass. The separate simulation module is deleted |
+| Web engine | 12 KB larger, all four release checks pass |
+
+What changed from the plan: no script command was needed, because the position, rotation and speed mailboxes already say everything. The physics clock now starts from zero on each level load, so a level runs alike every time. Not done: pause and single-step were not tested separately, and the player still walks through rigid bodies. Block stack has not run on a TV yet (item 9).
+
 ### Step B · Ragdoll actors
 
 4. **Carry the rig in the mesh file.** Store joints, limits, collider shapes, masses and motor settings in a new mesh chunk beside the existing POSE skeleton, written by the [asset converter](../../wftools/jolt_assets/README.md) and the exporter. Share it between every actor that uses the mesh. Name the poses in the same chunk. Check that an engine without this support skips the chunk cleanly.
@@ -110,4 +123,4 @@ For Block stack, place nine instances of one box definition, give the visible fl
 8. **Prove reuse.** Build a second small scene with a moving platform carrying loose crates. Require no new backend code. Add ray queries, deferred contact events, hinges and explicit collider fields when a level needs them.
 9. **TV.** Confirm Block stack on cast2 with held and released remote input. Measure the 10-figure pile with drawing on cast1, three launches, before calling it finished.
 
-The approval covers the engine changes in steps A, B and C. Each step is tested and committed before the next one starts.
+Will approved the engine changes in steps A, B and C on 2 January 2027. Each step is tested and committed before the next one starts.

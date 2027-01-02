@@ -45,6 +45,8 @@
 #include <movement/movefoll.hp>
 #ifdef PHYSICS_ENGINE_JOLT
 #include <movement/movevehicle.hp>
+#include <movement/moverigid.hp>
+#include <cstdio>
 #endif
 #include <movement/movepath.hp>
 
@@ -116,6 +118,8 @@ MovementHandlerEntry MovementHandlerArray[] =
    { MOBILITY_FOLLOW,  &theFollowHandler},
 #ifdef PHYSICS_ENGINE_JOLT
    { MOBILITY_VEHICLE, &theVehicleHandler},
+   { MOBILITY_RIGID_BOX, &theRigidHandler},
+   { MOBILITY_RIGID_BALL, &theRigidHandler},
 #endif
    { -1,NULL}
 };
@@ -611,9 +615,47 @@ Actor::BindAssets(Memory& memory)
 			}
 		}
 	}
+	if (theLevel->HasRigidBodies())
+		SupportRigidBodies(kind());	// the new body needs its surface again
 #endif
 
 }
+
+#ifdef PHYSICS_ENGINE_JOLT
+//============================================================================
+// Bad level data, not a programming error, so it stops every build: assert()
+// is compiled out of Release. movecam.cc does the same for camera targets.
+
+static void
+RequireBody(bool ok, const Actor& actor, const char* problem)
+{
+	if ( ok )
+		return;
+	char message[160];
+	snprintf( message, sizeof(message), "Actor %d: %s", int(actor.GetActorIndex()), problem );
+	std::fprintf( stderr, "%s\n", message );
+	_sys_assert( 0, message, __FILE__, __LINE__ );
+}
+
+//============================================================================
+// Once a level holds a rigid body, its platforms need bodies of their own to
+// push and carry it. Levels without one keep their Jolt world as it was.
+
+void
+Actor::SupportRigidBodies(int type)
+{
+	const int mobility = GetMovementBlockPtr()->Mobility;
+	if ( _physicalAttributes.JoltBodyID() == kJoltInvalidBodyID && type == Actor::Platform_KIND &&
+	     ( mobility == MOBILITY_ANCHORED || mobility == MOBILITY_PATH ) )
+	{
+		_physicalAttributes.JoltMakeKinematic();
+		RequireBody( _physicalAttributes.JoltBodyID() != kJoltInvalidBodyID, *this, "no room left in the physics world" );
+		JoltBodySetActor( _physicalAttributes.JoltBodyID(), this );
+	}
+	// Elasticity comes from the rigid body alone; Jolt uses the larger of the two.
+	JoltBodySetSurface( _physicalAttributes.JoltBodyID(), GetMovementBlockPtr()->GetSurfaceFriction().AsFloat(), 0.0f );
+}
+#endif
 
 //============================================================================
 
@@ -720,9 +762,9 @@ Actor::Actor( const SObjectStartupData* startupData ) :
 		extern int gDebugPrintActors;
 		if (gDebugPrintActors)
 		{
-			static const char* kMobilityNames[] = {"Anchored","Physics","Path","Camera","Follow"};
+			static const char* kMobilityNames[] = {"Anchored","Physics","Path","Camera","Follow","Vehicle","Rigid box","Rigid ball"};
 			int mob = GetMovementBlockPtr()->Mobility;
-			const char* mobStr = (mob >= 0 && mob < 5) ? kMobilityNames[mob] : "?";
+			const char* mobStr = (mob >= 0 && mob < MOBILITY_MAX) ? kMobilityNames[mob] : "?";
 			const char* meshStr = "(none)";
 			int32 meshID = GetMeshName();
 			if (meshID != 0) {
@@ -825,6 +867,24 @@ Actor::Actor( const SObjectStartupData* startupData ) :
 #endif
       }
 
+#ifdef PHYSICS_ENGINE_JOLT
+		const int mobility = GetMovementBlockPtr()->Mobility;
+		if ( mobility == MOBILITY_RIGID_BOX || mobility == MOBILITY_RIGID_BALL )
+		{
+			RequireBody( GetMovementBlockPtr()->GetMass() > Scalar::zero, *this, "a rigid body needs a Mass above zero" );
+			const Vector3 size = _physicalAttributes.GetColSpace().UnExpMax() - _physicalAttributes.GetColSpace().UnExpMin();
+			RequireBody( size.X() > Scalar::zero && size.Y() > Scalar::zero && size.Z() > Scalar::zero, *this, "a rigid body needs a box with a size" );
+			_physicalAttributes.JoltMakeRigid( {
+				mobility == MOBILITY_RIGID_BALL ? JoltShape::Ball : JoltShape::Box,
+				GetMovementBlockPtr()->GetMass().AsFloat(),
+				GetMovementBlockPtr()->GetSurfaceFriction().AsFloat(),
+				GetMovementBlockPtr()->GetVerticalElasticity().AsFloat() } );
+			RequireBody( _physicalAttributes.JoltRigidID() != kJoltInvalidBodyID, *this, "no room left in the physics world" );
+			JoltBodySetActor( _physicalAttributes.JoltRigidID(), this );
+			theLevel->StartRigidBodies();
+		}
+#endif
+
 		// setup the tools
 		const _Toolset* pToolset = GetToolsetBlockPtr();
 		assert( ValidPtr( pToolset ) );
@@ -854,6 +914,11 @@ Actor::Actor( const SObjectStartupData* startupData ) :
 	}
 
 	AssertMsg( _nonStatPlat->_hitPoints > Scalar::zero, *this << " has an invalid hit point setting of " << _nonStatPlat->_hitPoints );
+
+#ifdef PHYSICS_ENGINE_JOLT
+	if ( theLevel->HasRigidBodies() )
+		SupportRigidBodies( objdata->type );	// kind() is not callable in a constructor
+#endif
 
    assert( ValidPtr( GetMeshBlockPtr() ) );
    if(
@@ -1507,15 +1572,7 @@ Actor::WriteSystemMailbox( int boxnum, Scalar value )
             _physicalAttributes.SetPosition(tVect);
             _physicalAttributes.SetPredictedPosition(tVect);
 #ifdef PHYSICS_ENGINE_JOLT
-            // For Jolt character actors, the per-tick movement sync at
-            // movement.cc overwrites _position with the character body's
-            // pose unless we also push the teleport into Jolt. See plan
-            // docs/plans/2026-05-11-mailbox-pos-write-bypasses-jolt.md.
-            {
-                uint32_t charID = _physicalAttributes.JoltCharacterID();
-                if (charID != kJoltInvalidBodyID)
-                    JoltCharacterSetPosition(charID, tVect);
-            }
+            _physicalAttributes.JoltTeleport();
 #endif
             theLevel->NotifyPositionWrite(*this);
             break;
@@ -1528,11 +1585,7 @@ Actor::WriteSystemMailbox( int boxnum, Scalar value )
             _physicalAttributes.SetPosition(tVect);
             _physicalAttributes.SetPredictedPosition(tVect);
 #ifdef PHYSICS_ENGINE_JOLT
-            {
-                uint32_t charID = _physicalAttributes.JoltCharacterID();
-                if (charID != kJoltInvalidBodyID)
-                    JoltCharacterSetPosition(charID, tVect);
-            }
+            _physicalAttributes.JoltTeleport();
 #endif
             theLevel->NotifyPositionWrite(*this);
             break;
@@ -1545,11 +1598,7 @@ Actor::WriteSystemMailbox( int boxnum, Scalar value )
             _physicalAttributes.SetPosition(tVect);
             _physicalAttributes.SetPredictedPosition(tVect);
 #ifdef PHYSICS_ENGINE_JOLT
-            {
-                uint32_t charID = _physicalAttributes.JoltCharacterID();
-                if (charID != kJoltInvalidBodyID)
-                    JoltCharacterSetPosition(charID, tVect);
-            }
+            _physicalAttributes.JoltTeleport();
 #endif
             theLevel->NotifyPositionWrite(*this);
             break;
@@ -1565,6 +1614,9 @@ Actor::WriteSystemMailbox( int boxnum, Scalar value )
             Euler rotation = _physicalAttributes.Rotation();
             rotation.SetA(rot);
             _physicalAttributes.SetRotation( rotation );
+#ifdef PHYSICS_ENGINE_JOLT
+            _physicalAttributes.JoltPushRotation();
+#endif
             break;
         }
 
@@ -1575,6 +1627,9 @@ Actor::WriteSystemMailbox( int boxnum, Scalar value )
             Euler rotation = _physicalAttributes.Rotation();
             rotation.SetB(rot);
             _physicalAttributes.SetRotation( rotation );
+#ifdef PHYSICS_ENGINE_JOLT
+            _physicalAttributes.JoltPushRotation();
+#endif
             break;
         }
 
@@ -1585,6 +1640,9 @@ Actor::WriteSystemMailbox( int boxnum, Scalar value )
             Euler rotation = _physicalAttributes.Rotation();
             rotation.SetC(rot);
             _physicalAttributes.SetRotation( rotation );
+#ifdef PHYSICS_ENGINE_JOLT
+            _physicalAttributes.JoltPushRotation();
+#endif
             break;
         }
 
@@ -1593,6 +1651,9 @@ Actor::WriteSystemMailbox( int boxnum, Scalar value )
             Matrix34 localMatrix(_physicalAttributes.Rotation(), Vector3::zero);
             Vector3 lookUp( Vector3::unitZ * localMatrix );
             _physicalAttributes.RotateAboutAxis( lookUp, Angle::Revolution(value) );
+#ifdef PHYSICS_ENGINE_JOLT
+            _physicalAttributes.JoltPushRotation();
+#endif
             break;
         }
 
@@ -1601,6 +1662,9 @@ Actor::WriteSystemMailbox( int boxnum, Scalar value )
             Matrix34 localMatrix(_physicalAttributes.Rotation(), Vector3::zero);
             Vector3 lookLeft( Vector3::unitY * localMatrix );
             _physicalAttributes.RotateAboutAxis( lookLeft, Angle::Revolution(value) );
+#ifdef PHYSICS_ENGINE_JOLT
+            _physicalAttributes.JoltPushRotation();
+#endif
             break;
         }
 
@@ -1609,6 +1673,9 @@ Actor::WriteSystemMailbox( int boxnum, Scalar value )
             Matrix34 localMatrix(_physicalAttributes.Rotation(), Vector3::zero);
             Vector3 lookAt( Vector3::unitX * localMatrix );
             _physicalAttributes.RotateAboutAxis( lookAt, Angle::Revolution(value) );
+#ifdef PHYSICS_ENGINE_JOLT
+            _physicalAttributes.JoltPushRotation();
+#endif
             break;
         }
 
@@ -1630,6 +1697,9 @@ Actor::WriteSystemMailbox( int boxnum, Scalar value )
           Vector3 linVelocity = _physicalAttributes.LinVelocity();
           linVelocity.SetX(value);
           _physicalAttributes.SetLinVelocity( linVelocity );
+#ifdef PHYSICS_ENGINE_JOLT
+          _physicalAttributes.JoltPushVelocity();
+#endif
        }
             break;
 
@@ -1638,6 +1708,9 @@ Actor::WriteSystemMailbox( int boxnum, Scalar value )
           Vector3 linVelocity = _physicalAttributes.LinVelocity();
           linVelocity.SetY(value);
           _physicalAttributes.SetLinVelocity( linVelocity );
+#ifdef PHYSICS_ENGINE_JOLT
+          _physicalAttributes.JoltPushVelocity();
+#endif
 
        }
             break;
@@ -1647,6 +1720,9 @@ Actor::WriteSystemMailbox( int boxnum, Scalar value )
           Vector3 linVelocity = _physicalAttributes.LinVelocity();
           linVelocity.SetZ(value);
           _physicalAttributes.SetLinVelocity( linVelocity );
+#ifdef PHYSICS_ENGINE_JOLT
+          _physicalAttributes.JoltPushVelocity();
+#endif
        }
             break;
 

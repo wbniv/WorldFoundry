@@ -511,11 +511,13 @@ CollideObjectWithList(PhysicalObject& checkObject, BaseObjectIteratorWrapper poI
                     if ( ((ci>>16) == CI_PHYSICS) || ((ci & 0xFFFF) == CI_PHYSICS) )
                     {
 #ifdef PHYSICS_ENGINE_JOLT
-                        // CharacterVirtual actors resolve physics collisions through Jolt;
+                        // Characters and rigid bodies resolve physics collisions through Jolt;
                         // skip WF's AABB-based physics resolution to avoid double-handling.
                         bool joltManaged =
                             (checkObject.GetPhysicalAttributes().JoltCharacterID() != kJoltInvalidBodyID) ||
-                            (pObject->GetPhysicalAttributes().JoltCharacterID() != kJoltInvalidBodyID);
+                            (pObject->GetPhysicalAttributes().JoltCharacterID() != kJoltInvalidBodyID) ||
+                            (checkObject.GetPhysicalAttributes().JoltRigidID() != kJoltInvalidBodyID) ||
+                            (pObject->GetPhysicalAttributes().JoltRigidID() != kJoltInvalidBodyID);
                         if (!joltManaged)
 #endif
                         {

@@ -2459,6 +2459,13 @@ tasks:
       - cmake --build cmake-build-linux -j --target wf_game
       - cd cmake-build-linux && ctest --output-on-failure -R "wfmut"
 
+  test-rigid-bodies:
+    desc: "Rigid bodies in the real engine: builds the test level in the Blender container and the engine in the Linux container, then runs tests/test_rigid_bodies.py"
+    cmds:
+      - WF_CONTAINER_IMAGE=blender scripts/in-linux-container.sh tests/fixtures/rigid_bodies/build.sh
+      - scripts/in-linux-container.sh scripts/build-wf-game-container.sh
+      - scripts/in-linux-container.sh python3 -m pytest -q -p no:cacheprovider tests/test_rigid_bodies.py
+
   gen-oas-headers:
     desc: "Regenerate wfsource/source/oas/*.ht + objects.{c,e,h} from .oas sources (builds prep if absent)"
     cmds:

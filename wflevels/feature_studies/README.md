@@ -31,13 +31,13 @@ The [capture script](scale_frames.py) checks all three axes for every size befor
 
 ## Block stack
 
-In the playable gallery, tap a row to fire from the left. Left and right lower and raise the launch height and Space fires. Down or Reset rebuilds the entire stack. Each shot replaces the previous projectile while keeping the blocks in motion.
+Left and right lower and raise the launch height and Space fires. Down rebuilds the entire stack. In the playable gallery you can also tap a row to fire at it. Each shot reuses the ball and keeps the blocks in motion.
 
-[The level](study_striker.py) owns the geometry, materials and camera. The [web host](../../docs/release-2/play/stack.js) runs [a small Jolt simulation](stack/stack.cpp) linked from the same Jolt archive as the browser player. The director applies the positions and rotations to ten actors. Opening the IFF by itself shows the starting arrangement. The live simulation requires the gallery host.
+[The level](study_striker.py) is complete on its own. The nine blocks use Mobility **Rigid box** and the ball uses **Rigid ball**, so the engine's Jolt world moves them. The director aims, fires and resets them by writing the ordinary position, rotation and speed mailboxes. It behaves the same on desktop, in the browser and on TV.
 
-The host reads input from 716 and reports the number of shots in 730. Once 799 is set, mailboxes 800 through 859 contain six values per actor, the three position coordinates followed by the three Euler angles in revolutions. The blocks are ordered from left to right, bottom row first. The projectile comes last. Keep the camera and pointer projection in sync when changing the framing.
+Mailbox 730 counts the shots and 740 holds the launch height. Write a height to 741 to fire there; the gallery does this after a tap. In 737, bit *i* is set while block *i* is away from its starting place, counted from left to right with the bottom row first. Keep the camera and the pointer projection in [the page controls](../../docs/release-2/play/study-controls.js) in sync when changing the framing.
 
-Run the normal web build before staging. The gallery builds the module in the Linux test container when the Jolt archive, C++ source or build script changes. Only opening this study loads the additional WebAssembly. Build the module before running `capture.py study_striker`. The poster uses a fixed number of Jolt steps after a low shot. The original [studio render](../../docs/plans/2026-12-31-world-foundry-2-card-artwork/jolt-physics.webp) uses reflective materials. The WF version uses a shaded floor and an enamel mark to show the ball spinning.
+`capture.py study_striker` takes the poster 31 frames after a low shot, on a fixed clock. The original [studio render](../../docs/plans/2026-12-31-world-foundry-2-card-artwork/jolt-physics.webp) uses reflective materials. The WF version uses a shaded floor and an enamel mark to show the ball spinning.
 
 ## How a level works
 

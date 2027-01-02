@@ -1674,6 +1674,10 @@ def export_scene_to_lev(context, filepath: str, mesh_dir: str = "") -> tuple[boo
     if meshless:
         return False, ("Export refused: a Mesh matte draws its mesh round the camera, but these have no faces: "
                        + ", ".join(meshless))
+    massless = [o.name for o in objects if str(o.get(_prop_key("Mobility"), "")).startswith("Rigid")
+                and not float(o.get(_prop_key("Mass"), 0)) > 0]
+    if massless:
+        return False, "Export refused: a rigid body needs a Mass above zero: " + ", ".join(massless)
 
     level_dir = os.path.dirname(filepath)
     mesh_out_dir = mesh_dir or level_dir          # where per-mesh .iff files land

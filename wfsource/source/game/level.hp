@@ -126,6 +126,9 @@ extern Level* theLevel;
 class Level
 {
   public:
+	// The first rigid body, placed or spawned, gives the level's platforms bodies to push it with.
+	void StartRigidBodies();
+	bool HasRigidBodies() const { return _hasRigidBodies; }
 	// construction/deletion
 	Level
 	(
@@ -282,6 +285,7 @@ private:
 	LevelRooms*				    	_theLevelRooms;
 	ActiveRooms*					_theActiveRooms;  // needs to be after _numRooms
    BaseObjectList             _actors;
+   bool                       _hasRigidBodies = false;
 	AssetManager* _theAssetManager;
 	_DiskFile* _levelFile;
 	QInputDigital*		_hardwareInput1;		// actually attached to the joystick

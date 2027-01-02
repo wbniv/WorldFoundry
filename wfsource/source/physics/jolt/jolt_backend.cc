@@ -112,6 +112,7 @@ struct BodyEntry
     Vector3     velCache = Vector3::zero;
     Euler       rotCache = Euler::zero;
     void*       actor    = nullptr;         // Owning WF Actor; opaque to this layer
+    bool        kinematic = false;          // posCache is where WF wants it after the next step
     bool        occupied = false;
 };
 
@@ -161,10 +162,8 @@ static bool ValidHandle(uint32_t handle)
     return handle < (uint32_t)gBodies.size() && gBodies[handle].occupied;
 }
 
-static JPH::BodyID CreateJoltBodyImpl(const Vector3& pos, const Euler& rot,
-                                       const Vector3& minPt, const Vector3& maxPt,
-                                       JPH::EMotionType motionType,
-                                       JPH::ObjectLayer layer)
+static JPH::BodyID CreateJoltStaticBox(const Vector3& pos, const Euler& rot,
+                                       const Vector3& minPt, const Vector3& maxPt)
 {
     // Half-extents from AABB min/max in local space.
     Vector3 half = (maxPt - minPt) * Scalar(0.5f);
@@ -187,101 +186,103 @@ static JPH::BodyID CreateJoltBodyImpl(const Vector3& pos, const Euler& rot,
 
     JPH::BodyCreationSettings cfg(
         new JPH::BoxShape(halfExt),
-        bodyPos, bodyRot, motionType, layer
+        bodyPos, bodyRot, JPH::EMotionType::Static, WFPhysLayers::STATIC
     );
 
-    JPH::EActivation act = (motionType == JPH::EMotionType::Static)
-                         ? JPH::EActivation::DontActivate
-                         : JPH::EActivation::Activate;
-    JPH::BodyID id = gBodyInterface->CreateAndAddBody(cfg, act);
-    DBSTREAM3( ccollision << "jolt: body "
-        << ((motionType == JPH::EMotionType::Static)    ? "STATIC"
-          : (motionType == JPH::EMotionType::Kinematic) ? "KINEMATIC"
-          : "DYNAMIC")
-        << " pos=(" << bodyPos.GetX() << "," << bodyPos.GetY() << "," << bodyPos.GetZ()
+    JPH::BodyID id = gBodyInterface->CreateAndAddBody(cfg, JPH::EActivation::DontActivate);
+    DBSTREAM3( ccollision << "jolt: body STATIC pos=("
+        << bodyPos.GetX() << "," << bodyPos.GetY() << "," << bodyPos.GetZ()
         << ") half=(" << halfExt.GetX() << "," << halfExt.GetY() << "," << halfExt.GetZ()
         << ") id=" << id.GetIndexAndSequenceNumber() << std::endl; )
     return id;
 }
 
-static JPH::BodyID CreateJoltBody(const Vector3& pos, const Euler& rot,
-                                   const Vector3& minPt, const Vector3& maxPt,
-                                   bool isStatic)
+// The one place that fills a registry entry.
+static uint32_t Register(JPH::BodyID id, const Vector3& pos, const Euler& rot)
 {
-    JPH::EMotionType mt = isStatic ? JPH::EMotionType::Static : JPH::EMotionType::Dynamic;
-    JPH::ObjectLayer  ol = isStatic ? WFPhysLayers::STATIC : WFPhysLayers::DYNAMIC;
-    return CreateJoltBodyImpl(pos, rot, minPt, maxPt, mt, ol);
-}
-
-static JPH::BodyID CreateJoltBodyKinematic(const Vector3& pos, const Euler& rot,
-                                            const Vector3& minPt, const Vector3& maxPt)
-{
-    // Kinematic bodies are moved by explicit SetPosition calls (WF drives them).
-    // They don't receive gravity or impulses, but they collide with dynamic bodies.
-    // Using DYNAMIC layer so they appear in the MOVING broadphase and collide
-    // with static geometry for future ray cast / query use.
-    return CreateJoltBodyImpl(pos, rot, minPt, maxPt,
-                               JPH::EMotionType::Kinematic, WFPhysLayers::DYNAMIC);
-}
-
-// ---------------------------------------------------------------------------
-// Public API
-
-uint32_t JoltBodyCreate(const Vector3& pos, const Euler& rot,
-                        const Vector3& minPt, const Vector3& maxPt)
-{
-    if (!gPhysicsSystem) return kJoltInvalidBodyID;
-    // All actor bodies start as KINEMATIC — Jolt maintains the collision
-    // structure but WF drives position/velocity via Update() each frame.
-    // When CharacterVirtual is wired (Phase 3), PHYSICS actors will be
-    // upgraded to DYNAMIC.
-    JPH::BodyID id = CreateJoltBodyKinematic(pos, rot, minPt, maxPt);
-    if (id.IsInvalid()) {
-        DBSTREAM1( cerror << "jolt: body pool exhausted (max=" << kJoltBodyPoolMax
-            << "); returning kJoltInvalidBodyID for JoltBodyCreate" << std::endl; )
-        return kJoltInvalidBodyID;
-    }
     uint32_t handle = AllocEntry();
     BodyEntry& e = gBodies[handle];
-    e.joltID  = id;
+    e = BodyEntry{};
+    e.joltID   = id;
     e.posCache = pos;
-    e.velCache = Vector3::zero;
     e.rotCache = rot;
     e.occupied = true;
     wflifetime::acquire(wflifetime::Kind::Object,&gBodies,std::uintptr_t(handle)+1,0,"JoltBody",__FILE__,__LINE__);
     return handle;
 }
 
-void JoltBodySetDynamic(uint32_t handle)
+// A moving body whose Jolt pose is the actor's own origin and rotation.
+// The shape carries the offset to the middle of the authored box.
+static JPH::BodyID CreateMovingBody(const Vector3& pos, const Euler& rot,
+                                    const Vector3& minPt, const Vector3& maxPt,
+                                    const JoltRigidConfig* rigid)
+{
+    const JPH::Vec3 half = JPH::Vec3::sMax(ToJph(maxPt - minPt) * 0.5f, JPH::Vec3::sReplicate(0.01f));
+    const JPH::Vec3 centre = (ToJph(minPt) + ToJph(maxPt)) * 0.5f;
+    JPH::RefConst<JPH::Shape> shape;
+    if (rigid && rigid->shape == JoltShape::Ball)
+        shape = new JPH::SphereShape(half.ReduceMax());
+    else
+        shape = new JPH::BoxShape(half, std::min(JPH::cDefaultConvexRadius, half.ReduceMin()));
+    if (!centre.IsNearZero(1.0e-8f))
+        shape = new JPH::RotatedTranslatedShape(centre, JPH::Quat::sIdentity(), shape);
+
+    JPH::BodyCreationSettings cfg(shape, JPH::RVec3(ToJph(pos)), ToJph(rot).Normalized(),
+        rigid ? JPH::EMotionType::Dynamic : JPH::EMotionType::Kinematic, WFPhysLayers::DYNAMIC);
+    if (rigid)
+    {
+        cfg.mOverrideMassProperties = JPH::EOverrideMassProperties::CalculateInertia;
+        cfg.mMassPropertiesOverride.mMass = rigid->mass;
+        cfg.mFriction    = rigid->friction;
+        cfg.mRestitution = rigid->elasticity;
+        // A thrown ball can cross a thin wall within one step.
+        if (rigid->shape == JoltShape::Ball)
+            cfg.mMotionQuality = JPH::EMotionQuality::LinearCast;
+    }
+    return gBodyInterface->CreateAndAddBody(cfg, JPH::EActivation::Activate);
+}
+
+// ---------------------------------------------------------------------------
+// Public API
+
+uint32_t JoltBodyCreateRigid(const Vector3& pos, const Euler& rot,
+                             const Vector3& minPt, const Vector3& maxPt,
+                             const JoltRigidConfig& config)
+{
+    if (!gPhysicsSystem) return kJoltInvalidBodyID;
+    const JPH::BodyID id = CreateMovingBody(pos, rot, minPt, maxPt, &config);
+    return id.IsInvalid() ? kJoltInvalidBodyID : Register(id, pos, rot);
+}
+
+uint32_t JoltBodyCreateKinematic(const Vector3& pos, const Euler& rot,
+                                 const Vector3& minPt, const Vector3& maxPt)
+{
+    if (!gPhysicsSystem) return kJoltInvalidBodyID;
+    const JPH::BodyID id = CreateMovingBody(pos, rot, minPt, maxPt, nullptr);
+    if (id.IsInvalid()) return kJoltInvalidBodyID;
+    const uint32_t handle = Register(id, pos, rot);
+    gBodies[handle].kinematic = true;
+    return handle;
+}
+
+void JoltBodySetSurface(uint32_t handle, float friction, float elasticity)
 {
     if (!ValidHandle(handle)) return;
-    BodyEntry& e = gBodies[handle];
-    gBodyInterface->SetMotionType(e.joltID, JPH::EMotionType::Dynamic,
-                                   JPH::EActivation::Activate);
-    // Move to the MOVING broadphase layer so it collides with STATIC bodies.
-    gBodyInterface->SetObjectLayer(e.joltID, WFPhysLayers::DYNAMIC);
-    DBSTREAM3( ccollision << "jolt: body " << handle << " → dynamic" << std::endl; )
+    gBodyInterface->SetFriction(gBodies[handle].joltID, friction);
+    gBodyInterface->SetRestitution(gBodies[handle].joltID, elasticity);
 }
 
 uint32_t JoltBodyCreateStatic(const Vector3& pos, const Euler& rot,
                                const Vector3& minPt, const Vector3& maxPt)
 {
     if (!gPhysicsSystem) return kJoltInvalidBodyID;
-    JPH::BodyID id = CreateJoltBody(pos, rot, minPt, maxPt, /*isStatic=*/true);
+    JPH::BodyID id = CreateJoltStaticBox(pos, rot, minPt, maxPt);
     if (id.IsInvalid()) {
         DBSTREAM1( cerror << "jolt: body pool exhausted (max=" << kJoltBodyPoolMax
             << "); returning kJoltInvalidBodyID for JoltBodyCreateStatic" << std::endl; )
         return kJoltInvalidBodyID;
     }
-    uint32_t handle = AllocEntry();
-    BodyEntry& e = gBodies[handle];
-    e.joltID  = id;
-    e.posCache = pos;
-    e.velCache = Vector3::zero;
-    e.rotCache = rot;
-    e.occupied = true;
-    wflifetime::acquire(wflifetime::Kind::Object,&gBodies,std::uintptr_t(handle)+1,0,"JoltBody",__FILE__,__LINE__);
-    return handle;
+    return Register(id, pos, rot);
 }
 
 uint32_t JoltBodyCreateStaticMesh(const Vector3& pos,
@@ -346,15 +347,7 @@ uint32_t JoltBodyCreateStaticMesh(const Vector3& pos,
     DBSTREAM3( ccollision << "jolt: body MESH_STATIC verts=" << vertCount
         << " faces=" << faceCount << " id=" << id.GetIndexAndSequenceNumber() << std::endl; )
 
-    uint32_t handle = AllocEntry();
-    BodyEntry& e = gBodies[handle];
-    e.joltID   = id;
-    e.posCache = pos;
-    e.velCache = Vector3::zero;
-    e.rotCache = Euler(Angle::zero, Angle::zero, Angle::zero);
-    e.occupied = true;
-    wflifetime::acquire(wflifetime::Kind::Object,&gBodies,std::uintptr_t(handle)+1,0,"JoltBody",__FILE__,__LINE__);
-    return handle;
+    return Register(id, pos, Euler(Angle::zero, Angle::zero, Angle::zero));
 }
 
 void JoltBodyDestroy(uint32_t handle)
@@ -397,6 +390,7 @@ void JoltBodySetPosition(uint32_t handle, const Vector3& pos)
 {
     if (!ValidHandle(handle)) return;
     gBodies[handle].posCache = pos;
+    if (gBodies[handle].kinematic) return;      // JoltWorldStep moves it
     gBodyInterface->SetPosition(gBodies[handle].joltID,
                                 ToJph(pos), JPH::EActivation::Activate);
 }
@@ -404,23 +398,20 @@ void JoltBodySetPosition(uint32_t handle, const Vector3& pos)
 void JoltBodySetRotation(uint32_t handle, const Euler& rot)
 {
     if (!ValidHandle(handle)) return;
+    const bool kinematic = gBodies[handle].kinematic;
+    if (!kinematic && gBodyInterface->GetMotionType(gBodies[handle].joltID) == JPH::EMotionType::Static) return;
     gBodies[handle].rotCache = rot;
+    if (kinematic) return;
     gBodyInterface->SetRotation(gBodies[handle].joltID,
-                                ToJph(rot), JPH::EActivation::Activate);
+                                ToJph(rot).Normalized(), JPH::EActivation::Activate);
+    gBodyInterface->SetAngularVelocity(gBodies[handle].joltID, JPH::Vec3::sZero());
 }
 
 void JoltBodySetLinVelocity(uint32_t handle, const Vector3& vel)
 {
-    if (!ValidHandle(handle)) return;
+    if (!ValidHandle(handle) || gBodies[handle].kinematic) return;
     gBodies[handle].velCache = vel;
     gBodyInterface->SetLinearVelocity(gBodies[handle].joltID, ToJph(vel));
-}
-
-void JoltBodyAddLinVelocity(uint32_t handle, const Vector3& delta)
-{
-    if (!ValidHandle(handle)) return;
-    gBodies[handle].velCache = gBodies[handle].velCache + delta;
-    gBodyInterface->AddLinearVelocity(gBodies[handle].joltID, ToJph(delta));
 }
 
 static void UpdateVehicleCaches();   // forward decl — defined after character section
@@ -431,6 +422,21 @@ void JoltWorldStep(float dt)
 
     gAccumulator += dt;
     int nSteps = 0;
+    const int due = std::min(kMaxSubsteps, int(gAccumulator / kFixedStep));
+    for (BodyEntry& e : gBodies)
+    {
+        if (!due || !e.occupied || !e.kinematic) continue;
+        // Arrive at WF's position by the last of this frame's steps, so a
+        // platform has a real velocity and carries what stands on it.
+        const JPH::RVec3 from = gBodyInterface->GetPosition(e.joltID), to(ToJph(e.posCache));
+        const float time = due * kFixedStep;
+        constexpr float kWarpSpeed = 60.0f;     // a path that jumps back must not bat crates away
+        if (JPH::Vec3(to - from).LengthSq() > JPH::Square(kWarpSpeed * time))
+            gBodyInterface->SetPositionAndRotation(e.joltID, to, ToJph(e.rotCache).Normalized(), JPH::EActivation::Activate);
+        else if (gBodyInterface->IsActive(e.joltID) || to != from
+                 || !gBodyInterface->GetRotation(e.joltID).IsClose(ToJph(e.rotCache).Normalized(), 1.0e-10f))
+            gBodyInterface->MoveKinematic(e.joltID, to, ToJph(e.rotCache).Normalized(), time);
+    }
     while (gAccumulator >= kFixedStep && nSteps < kMaxSubsteps)
     {
         gPhysicsSystem->Update(kFixedStep, 1, gTempAllocator, gJobSystem);
@@ -443,7 +449,7 @@ void JoltWorldStep(float dt)
     {
         if (!e.occupied) continue;
         JPH::EMotionType mt = gBodyInterface->GetMotionType(e.joltID);
-        if (mt == JPH::EMotionType::Static) continue;
+        if (mt == JPH::EMotionType::Static || e.kinematic) continue;
 
         JPH::RVec3 p = gBodyInterface->GetPosition(e.joltID);
         e.posCache = FromJph(JPH::Vec3(p));
@@ -1009,15 +1015,16 @@ static void JoltTraceToStream(const char* inFMT, ...)
 }
 #endif
 
-void JoltOptimizeBroadPhase()
+void JoltStartLevel()
 {
     if (!gPhysicsSystem) return;
+    gAccumulator = 0.0f;        // the previous level may have left part of a step
     gPhysicsSystem->OptimizeBroadPhase();
     DBSTREAM1(
         size_t n = 0;
         for (const BodyEntry& e : gBodies)
             if (e.occupied) ++n;
-        ccollision << "jolt: OptimizeBroadPhase done (" << n << " static bodies)" << std::endl;
+        ccollision << "jolt: level start with " << n << " bodies" << std::endl;
     )
 }
 

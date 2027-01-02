@@ -1,4 +1,8 @@
-"""The December 31 studio stack. See stack/stack.cpp for matching colliders."""
+"""The December 31 studio stack. Every block and the ball are rigid bodies.
+
+Mailbox 730 counts the shots and 740 holds the launch height. A page may write a
+height to 741 to fire there. Bit i of 737 is set while block i is off its place.
+"""
 
 import bmesh
 import bpy
@@ -31,12 +35,16 @@ def build():
             ("Brass", (0.97, 0.43, 0.105)),
         ]
     ]
+    surface = {"Surface Friction": 0.55, "Vertical Elasticity": 0.0}
     for i in range(9):
         actor(
             "Block" + str(i),
             "platform",
             ((i % 3) * 0.88 - 0.6, 0, 0.443 + 0.884 * (i // 3)),
             tiles[(i + i // 3) % 3],
+            Mobility="Rigid box",
+            Mass=1.0,
+            **surface,
         )
     shot = Shape().ball(material("Cherry", (0.96, 0.055, 0.025)), (0, 0, 0), 0.73, 40)
     # A small enamel marking makes rotation visible as the ball rolls away.
@@ -47,7 +55,7 @@ def build():
         0.01,
         (0.89, -0.36, 0),
     )
-    shot.place("Shot", (-4.6, 0, 0.74))
+    shot.place("Shot", (-4.6, 0, 0.74), Mobility="Rigid ball", Mass=4.0, **surface)
     floor = Shape().box(
         material("Slate", (0.045, 0.085, 0.15)), (0, 0, -0.2), (60, 60, 0.4)
     )
@@ -66,14 +74,32 @@ def build():
     for x in (-4.6, -3.25, -1.9):
         floor.disc(halo, (x, 0, 0.009), 0.53, 0.005, n=48, hole=0.41)
         floor.disc(light, (x, 0, 0.015), 0.49, 0.005, n=48, hole=0.45)
-    floor.place("Floor")
-    code = ["799 read-mailbox if"]
-    for i in range(10):
-        name = "Block" + str(i) if i < 9 else "Shot"
-        for j, field in enumerate(
-            ("X_POS", "Y_POS", "Z_POS", "ROTATION_A", "ROTATION_B", "ROTATION_C")
-        ):
-            code.append(
-                f"{800 + 6 * i + j} read-mailbox INDEXOF_{field} {{{name}}} write-actor-mailbox"
-            )
-    return "\n".join(code + ["then"])
+    # The light discs stand proud of the slab, which stays the surface to rest on.
+    floor.place("Floor", bounds=(-30, -30, -0.4, 30, 30, 0), **surface)
+    return """
+: aim 740 read-mailbox ;
+: shot! {Shot} write-actor-mailbox ;
+: speed! INDEXOF_ZSPEED shot! INDEXOF_YSPEED shot! INDEXOF_XSPEED shot! ;
+: carry INDEXOF_Z_POS shot! -4.6 INDEXOF_X_POS shot! 0 INDEXOF_Y_POS shot!
+  0 INDEXOF_ROTATION_A shot! 0 INDEXOF_ROTATION_B shot! 0 INDEXOF_ROTATION_C shot! 0 0 0 speed! ;
+: fire carry 14.175 .9 .981 speed! 730 read-mailbox 1 + 730 write-mailbox ;
+: home-x 3 mod .88 * .6 - ;
+: home-z 3 / floor .884 * .443 + ;
+: block! {Block0} + write-actor-mailbox ;
+: block@ {Block0} + read-actor-mailbox ;
+: rack 9 0 do
+    i home-x INDEXOF_X_POS i block! 0 INDEXOF_Y_POS i block! i home-z INDEXOF_Z_POS i block!
+    0 INDEXOF_ROTATION_A i block! 0 INDEXOF_ROTATION_B i block! 0 INDEXOF_ROTATION_C i block!
+    0 INDEXOF_XSPEED i block! 0 INDEXOF_YSPEED i block! 0 INDEXOF_ZSPEED i block!
+  loop 0 730 write-mailbox .74 740 write-mailbox ;
+: off-place dup home-x over INDEXOF_X_POS swap block@ - abs .1 > if drop 1 else
+    dup home-z swap INDEXOF_Z_POS swap block@ - abs .1 > if 1 else 0 then then ;
+: displaced 0 1 9 0 do i off-place if swap over + swap then 2 * loop drop ;
+4096 pressed 742 read-mailbox 0 = | if 1 742 write-mailbox rack then
+8192 pressed if aim .4 + 2.34 min 740 write-mailbox then
+16384 pressed if aim .4 - .74 max 740 write-mailbox then
+action if aim fire then
+741 read-mailbox if 741 read-mailbox .74 max fire 0 741 write-mailbox then
+730 read-mailbox 0 = if aim carry then
+displaced 737 write-mailbox
+"""

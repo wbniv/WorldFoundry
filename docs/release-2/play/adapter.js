@@ -85,9 +85,7 @@ export function createAdapter(){
             if(bytes){
               const data=await bytes;
               if(!data) return;
-              controls=id==='study_striker'
-                ? await (await import('./stack.js')).blockStack()
-                : studyControls(id,data,load,studies[id]);
+              controls=studyControls(id,data,load,studies[id]);
               window.Module.FS_createDataFile('/'+id+'-standalone.iff',null,data,true,true,true);
             }
             window.Module.callMain(config.arguments);

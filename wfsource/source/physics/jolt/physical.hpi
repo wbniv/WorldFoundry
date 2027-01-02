@@ -26,6 +26,7 @@ PhysicalAttributes::Update()
         // WF fully controls kinematic positions; Jolt only maintains the
         // broadphase collision structure.
         JoltBodySetLinVelocity(_joltBodyID, Vector3::zero);
+        JoltBodySetRotation(_joltBodyID, Rotation());
     }
     else if (_joltCharID != kJoltInvalidBodyID)
     {
@@ -45,4 +46,35 @@ PhysicalAttributes::JoltSyncFromCharacter(const Vector3& newPos)
     SetPosition(newPos);
     _predictedPosition = newPos;
     _colSpace.Expand(Vector3::zero);   // reset _coarseExpandedColBox = _coarseColBox
+}
+
+INLINE void
+PhysicalAttributes::JoltSyncFromRigid()
+{
+    SetOldLinVelocity(LinVelocity());
+    SetPosition(JoltBodyGetPosition(_joltRigidID));
+    SetRotation(JoltBodyGetRotation(_joltRigidID));
+    SetLinVelocity(JoltBodyGetLinVelocity(_joltRigidID));
+    _predictedPosition = _position;
+    _colSpace.Expand(Vector3::zero);
+}
+
+INLINE void
+PhysicalAttributes::JoltTeleport()
+{
+    JoltCharacterSetPosition(_joltCharID, _position);
+    JoltBodySetPosition(_joltRigidID, _position);
+}
+
+INLINE void
+PhysicalAttributes::JoltPushRotation()
+{
+    JoltBodySetRotation(_joltBodyID, Rotation());     // a kinematic platform
+    JoltBodySetRotation(_joltRigidID, Rotation());
+}
+
+INLINE void
+PhysicalAttributes::JoltPushVelocity()
+{
+    JoltBodySetLinVelocity(_joltRigidID, LinVelocity());
 }

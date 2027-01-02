@@ -25,12 +25,12 @@ All 34 studies have [source](../../wflevels/feature_studies/README.md), an indep
 
 ## Jolt Physics · Block stack
 
-See the [reusable physics proposal](2027-01-02-jolt-interface.md) for moving simulation into the standalone level.
+The simulation runs inside the level since 2 January 2027. See [reusable physics](2027-01-02-jolt-interface.md), step A.
 
 **Selected for the feature card.** Follow the [December 31 Blender concept](2026-12-31-world-foundry-2-card-artwork/jolt-physics.webp). Send the red ball from the left past three glowing rings into a three-by-three stack of rounded ivory, jade and brass cubes. Use a live WF capture of the impact for both cards.
 
 1. Let the nine cubes settle against each other under gravity. Aim at the stack and fire a sphere by clicking or tapping. Support directional aim, fire and reset without a pointer.
-2. Use Jolt to resolve contact, rotation, sliding and sleep. The [browser host](../../wflevels/feature_studies/README.md#block-stack) supplies the shapes, mass and solved transforms. The level script applies them to WF actors. The standalone IFF alone shows the initial layout. Keep the body budget and default character behavior of existing levels intact.
+2. Use Jolt to resolve contact, rotation, sliding and sleep. The blocks and the ball are [rigid actors](../../wflevels/feature_studies/README.md#block-stack), so the same IFF plays on desktop, web and TV. Keep the default character behavior of existing levels intact.
 3. Verify a low hit, a high hit, a miss, repeated shots, reset and reopening the card. Capture the playable WF level without FPS. The updated level reuses the study_striker build target.
 
 ## Ragdoll Pile

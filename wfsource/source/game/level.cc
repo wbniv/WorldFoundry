@@ -229,6 +229,23 @@ Level::initLevelOad()
 //==============================================================================
 
 void
+Level::StartRigidBodies()
+{
+	if ( _hasRigidBodies )
+		return;
+	_hasRigidBodies = true;
+#ifdef PHYSICS_ENGINE_JOLT
+	// Actors built later call SupportRigidBodies themselves.
+	for ( int index = 0; index < _actors.Size(); ++index )
+		if ( BaseObject* object = _actors[index] )
+			if ( IsActor(object) )
+				static_cast<Actor*>(object)->SupportRigidBodies(object->kind());
+#endif
+}
+
+//==============================================================================
+
+void
 Level::SetBackgroundColor(const Color& color)
 {
 	AssertMsg( !_hasBackgroundColor, "a level holds at most one Color matte" );
@@ -1264,7 +1281,7 @@ Level::Level
 #ifdef PHYSICS_ENGINE_JOLT
 	// All StatPlat static bodies are now registered. Build the broadphase tree
 	// so CharacterVirtual queries can find them.
-	JoltOptimizeBroadPhase();
+	JoltStartLevel();
 #endif
 	ReportLevelLoadStats(*_theLevelRooms);
 	wfloading::progress(WFLoadingStage::Finalize, 3, 3);

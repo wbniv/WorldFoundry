@@ -134,6 +134,16 @@ public:
     void JoltMakeCharacter();
     // Returns kJoltInvalidBodyID if this PA has no CharacterVirtual.
     uint32_t JoltCharacterID() const { return _joltCharID; }
+    // A rigid body: Jolt owns the pose and JoltSyncFromRigid copies it back.
+    void JoltMakeRigid(const JoltRigidConfig& config);
+    uint32_t JoltRigidID() const { return _joltRigidID; }
+    void JoltSyncFromRigid();
+    // A body that follows this actor and pushes or carries rigid bodies.
+    void JoltMakeKinematic();
+    // Pass a pose or speed set from outside the physics step on to Jolt.
+    void JoltTeleport();
+    void JoltPushRotation();
+    void JoltPushVelocity();
     // Returns kJoltInvalidBodyID if this PA has no Jolt body (e.g. character actors
     // that swapped the kinematic body for a CharacterVirtual, or pre-Jolt actors).
     uint32_t JoltBodyID() const { return _joltBodyID; }
@@ -168,6 +178,7 @@ private:
 #ifdef PHYSICS_ENGINE_JOLT
     uint32_t _joltBodyID;  // kinematic/static body handle; kJoltInvalidBodyID for CharacterVirtual actors
     uint32_t _joltCharID;  // CharacterVirtual handle; kJoltInvalidBodyID unless JoltMakeCharacter() called
+    uint32_t _joltRigidID; // rigid body handle; kJoltInvalidBodyID unless JoltMakeRigid() called
 #endif
 
 	Vector3	_predictedPosition;

@@ -17,10 +17,26 @@ static constexpr uint32_t kJoltInvalidBodyID = 0xffffffff;
 
 // ---------------------------------------------------------------------------
 // Body lifecycle
-// Create a dynamic (gravity-affected) body with box shape [minPt, maxPt].
-// Returns a handle usable in all other functions.  kJoltInvalidBodyID on error.
-uint32_t JoltBodyCreate(const Vector3& pos, const Euler& rot,
-                        const Vector3& minPt, const Vector3& maxPt);
+enum class JoltShape { Box, Ball };
+struct JoltRigidConfig
+{
+    JoltShape shape;
+    float mass;         // level units, more than zero
+    float friction;     // 0 slides, 1 grips
+    float elasticity;   // 0 lands dead, 1 bounces back to its drop height
+};
+
+// Create a body that Jolt moves: gravity, collisions and spin. The shape fills
+// the box [minPt, maxPt] in the actor's own axes (a ball takes the widest
+// side), so its centre of mass can differ from the actor's origin.
+uint32_t JoltBodyCreateRigid(const Vector3& pos, const Euler& rot,
+                             const Vector3& minPt, const Vector3& maxPt,
+                             const JoltRigidConfig& config);
+
+// Create a body that WF moves and that pushes or carries rigid bodies.
+// JoltBodySetPosition gives its next position; JoltWorldStep travels there.
+uint32_t JoltBodyCreateKinematic(const Vector3& pos, const Euler& rot,
+                                 const Vector3& minPt, const Vector3& maxPt);
 
 // Create an immovable body (world geometry, platforms).
 uint32_t JoltBodyCreateStatic(const Vector3& pos, const Euler& rot,
@@ -39,9 +55,9 @@ uint32_t JoltBodyCreateStaticMesh(const Vector3& pos,
 // Release body; safe to call with kJoltInvalidBodyID (no-op).
 void JoltBodyDestroy(uint32_t handle);
 
-// Upgrade a (default STATIC) body to DYNAMIC so Jolt applies gravity to it.
-// Call from GroundHandler::init for MOBILITY_PHYSICS actors.
-void JoltBodySetDynamic(uint32_t handle);
+// Friction and elasticity of an existing body. Touching bodies use the
+// geometric mean of their frictions and the larger elasticity.
+void JoltBodySetSurface(uint32_t handle, float friction, float elasticity);
 
 // ---------------------------------------------------------------------------
 // Cached-read accessors (updated once per JoltWorldStep; no Jolt lock taken).
@@ -54,12 +70,13 @@ const Vector3& JoltBodyGetLinVelocity(uint32_t handle);
 void JoltBodySetPosition(uint32_t handle, const Vector3& pos);
 void JoltBodySetRotation(uint32_t handle, const Euler& rot);
 void JoltBodySetLinVelocity(uint32_t handle, const Vector3& vel);
-void JoltBodyAddLinVelocity(uint32_t handle, const Vector3& delta);
+// A rotation write also stops a rigid body's spin. Static bodies ignore it.
 
 // ---------------------------------------------------------------------------
 // Call once after all level actors have been constructed (end of Level::Level).
-// Builds Jolt's static broadphase tree so CharacterVirtual queries can find static bodies.
-void JoltOptimizeBroadPhase();
+// Builds Jolt's static broadphase tree so CharacterVirtual queries can find static bodies,
+// and starts the fixed-step clock from zero so every load of a level runs alike.
+void JoltStartLevel();
 
 // ---------------------------------------------------------------------------
 // Per-frame step.  Call once per game frame BEFORE movement prediction.

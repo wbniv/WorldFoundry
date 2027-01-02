@@ -17,9 +17,8 @@ PAGE = """
 <canvas width="960" height="540" id="canvas"></canvas>
 <script type="module">
 import {drawMeter} from './meter.js';
-// Freeze a reproducible impact for the stack poster, using the gallery physics.
-const stack = location.hash==='#study_striker'
-  ? await (await import('./blocks.js')).default() : null;
+// The stack poster shows a low shot 31 frames after launch, on a fixed clock.
+const stack = location.hash==='#study_striker';
 const canvas=document.querySelector('canvas');
 const meter=drawMeter(canvas);
 const name=location.hash.substring(1)+'-standalone.iff';
@@ -28,18 +27,10 @@ window.framesDrawn=0;
 window.Module={canvas,noInitialRun:true,
   onRuntimeInitialized(){
     Module.FS_createDataFile('/'+name,null,bytes,true,true,true);
-    Module.callMain(['-L/'+name,'-width=960','-height=540','--no-fps',...(window.overrides || [])]);
+    Module.callMain(['-L/'+name,'-width=960','-height=540','--no-fps',...(stack ? ['-rate60'] : []),...(window.overrides || [])]);
   },
   postMainLoop(){
-    if(stack && !window.framesDrawn){
-      stack._reset_stack();
-      stack._step_stack(60);
-      stack._shoot(.74);
-      const poses=stack._step_stack(31);
-      if(!poses) throw Error('Jolt capture failed');
-      for(let i=0;i<60;i++) Module._wf_write_mailbox(800+i,stack.HEAPF32[poses/4+i]);
-      Module._wf_write_mailbox(799,1);
-    }
+    if(stack && window.framesDrawn===60) Module._wf_write_mailbox(741,.74);
     window.stats=meter();
     if(window.wantReference){
       window.reference=canvas.toDataURL();
@@ -49,7 +40,7 @@ window.Module={canvas,noInitialRun:true,
       window.matches=window.reference===canvas.toDataURL();
       window.wantComparison=false;
     }
-    if(++window.framesDrawn===(stack?4:2)) window.poster=canvas.toDataURL('image/webp',.94);
+    if(++window.framesDrawn===(stack?92:2)) window.poster=canvas.toDataURL('image/webp',.94);
   }
 };
 const game=document.createElement('script');
@@ -74,8 +65,6 @@ def run(browser, name, *, overrides=(), inspect=None, save=True):
         "wf_game.js": WEB / "wf_game.js",
         "wf_game.wasm": WEB / "wf_game.wasm",
         "wf_game.data": WEB / "wf_game.data",
-        "blocks.js": ROOT / "build-docker/stack/blocks.js",
-        "blocks.wasm": ROOT / "build-docker/stack/blocks.wasm",
         "meter.js": SITE / "play/meter.js",
         name + "-standalone.iff": LEVELS / (name + "-standalone.iff"),
     }
@@ -93,7 +82,7 @@ def run(browser, name, *, overrides=(), inspect=None, save=True):
     tab.add_init_script("window.overrides=" + json.dumps(overrides))
     try:
         tab.goto("http://localhost/#" + name)
-        tab.wait_for_function("window.framesDrawn >= 4", timeout=60000)
+        tab.wait_for_function("window.poster && window.framesDrawn >= 4", timeout=60000)
         start = tab.evaluate("Module._wf_read_mailbox(710)")
         tab.wait_for_function(
             "t => Module._wf_read_mailbox(710)>t", arg=start, timeout=12000

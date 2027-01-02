@@ -107,6 +107,7 @@ PhysicalAttributes::PhysicalAttributes()
 #ifdef PHYSICS_ENGINE_JOLT
 	_joltBodyID = kJoltInvalidBodyID;
 	_joltCharID = kJoltInvalidBodyID;
+	_joltRigidID = kJoltInvalidBodyID;
 #endif
 }
 
@@ -158,6 +159,7 @@ PhysicalAttributes::PhysicalAttributes(const Vector3& position,
    // handles this; the parameterized path has to do it explicitly.)
    _joltBodyID = kJoltInvalidBodyID;
    _joltCharID = kJoltInvalidBodyID;
+   _joltRigidID = kJoltInvalidBodyID;
 #endif
 	// Actor::Actor builds its attributes through this constructor, not the default one. The two
 	// per-frame flags used to be cleared in Actor::Actor; when they moved here (CVS physical.hpi 1.18,
@@ -191,9 +193,8 @@ PhysicalAttributes::Construct(const Vector3& position, const Euler& rotation, co
 	_predictedPosition = Position();
 
 #ifdef PHYSICS_ENGINE_JOLT
-	// Construct() creates NO Jolt body. JoltMakeStatic() (for StatPlats)
-	// and JoltMakeCharacter() (for MOBILITY_PHYSICS actors) are the only
-	// entry points that create Jolt objects. Non-participating actors
+	// Construct() creates NO Jolt body. The JoltMake...() functions are the
+	// only entry points that create Jolt objects. Non-participating actors
 	// (lights, cameras, markers, triggers, tools, shadows) carry no Jolt
 	// body at all — they existed pre-Jolt too, and WF's gameplay code
 	// doesn't touch Jolt for them.
@@ -218,6 +219,24 @@ PhysicalAttributes::JoltMakeStatic()
     _joltBodyID = JoltBodyCreateStatic(
         _position, _orientation,
         _colSpace.UnExpMin(), _colSpace.UnExpMax());
+}
+
+INLINE void
+PhysicalAttributes::JoltMakeKinematic()
+{
+    JoltBodyDestroy(_joltBodyID);
+    _joltBodyID = JoltBodyCreateKinematic(
+        _position, _orientation,
+        _colSpace.UnExpMin(), _colSpace.UnExpMax());
+}
+
+INLINE void
+PhysicalAttributes::JoltMakeRigid(const JoltRigidConfig& config)
+{
+    JoltBodyDestroy(_joltRigidID);
+    _joltRigidID = JoltBodyCreateRigid(
+        _position, _orientation,
+        _colSpace.UnExpMin(), _colSpace.UnExpMax(), config);
 }
 
 INLINE void
@@ -269,6 +288,8 @@ PhysicalAttributes::~PhysicalAttributes()
 		JoltCharacterDestroy(_joltCharID);
 		_joltCharID = kJoltInvalidBodyID;
 	}
+	JoltBodyDestroy(_joltRigidID);
+	_joltRigidID = kJoltInvalidBodyID;
 #endif
 }
 

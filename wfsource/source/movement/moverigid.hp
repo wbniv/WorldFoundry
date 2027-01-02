@@ -1,0 +1,20 @@
+//============================================================================
+// moverigid.hp — MovementHandler for MOBILITY_RIGID_BOX and MOBILITY_RIGID_BALL.
+// Jolt moves the actor. This handler copies the solved pose and speed back.
+//============================================================================
+
+#ifndef _MOVERIGID_HP
+#define _MOVERIGID_HP
+
+#include <movement/movement.hp>
+
+class RigidHandler : public NullHandler
+{
+public:
+    virtual void predictPosition(MovementManager& movementManager, MovementObject& movementObject,
+                                 const Clock& clock, const BaseObjectList& baseObjectList);
+};
+
+extern RigidHandler theRigidHandler;
+
+#endif  // _MOVERIGID_HP

@@ -99,9 +99,7 @@ Actor::setCurrentPos( const Vector3& pos )
 	// and never teleported to the spawn position. See
 	// docs/plans/2026-05-19-template-object-jolt-body-sync.md.
 	{
-		uint32_t charID = _physicalAttributes.JoltCharacterID();
-		if (charID != kJoltInvalidBodyID)
-			JoltCharacterSetPosition(charID, pos);
+		_physicalAttributes.JoltTeleport();
 		uint32_t bodyID = _physicalAttributes.JoltBodyID();
 		if (bodyID != kJoltInvalidBodyID)
 			JoltBodySetPosition(bodyID, pos);
@@ -116,6 +114,9 @@ Actor::setSpeed( const Vector3& speed )
 {
 	// Actors don't move, so ignore
 	_physicalAttributes.SetLinVelocity(speed);
+#ifdef PHYSICS_ENGINE_JOLT
+	_physicalAttributes.JoltPushVelocity();
+#endif
 }
 
 //==============================================================================

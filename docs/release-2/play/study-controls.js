@@ -180,6 +180,24 @@ function diveConsole() {
   };
 }
 
+function blockStack() {
+  const canvas = document.getElementById('canvas');
+  canvas.style.cursor = 'crosshair';
+  canvas.addEventListener('click', event=>{
+    // Intersect the viewing ray with the front of the stack in study_striker.py.
+    const box = canvas.getBoundingClientRect();
+    const right = (event.clientX-box.left-box.width/2)/box.height;
+    const up = .5-(event.clientY-box.top)/box.height;
+    const pan = Math.atan2(.82,5.6);
+    const tilt = Math.atan2(3-1.32,Math.hypot(.82,5.6));
+    const focal = Math.sqrt(3)/2;
+    const forward = focal*Math.cos(tilt)+up*Math.sin(tilt);
+    const distance = (5.6-.435)/(forward*Math.cos(pan)+right*Math.sin(pan));
+    const height = 3 + distance*(up*Math.cos(tilt)-focal*Math.sin(tilt));
+    window.Module._wf_write_mailbox(741,Math.max(.74,height));
+  });
+}
+
 function hatchery() {
   const bar = strip();
   const canvas = document.getElementById('canvas');
@@ -276,6 +294,7 @@ export function studyControls(id, data, load, study) {
   if (id==='study_impact') return transport();
   if (id==='study_depth') return {tick:diveConsole()};
   if (id==='study_hatchery') return hatchery();
+  if (id==='study_striker') blockStack();
   if (id==='study_cabinet') cabinet(data);
   if (id==='study_flipbook') recording();
   if (id==='study_circus') {
