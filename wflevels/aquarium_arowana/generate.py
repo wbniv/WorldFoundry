@@ -7,15 +7,19 @@ from pathlib import Path
 import random
 import re
 import sys
-import addon_utils
+
 import bpy
 
 COMMON=Path(__file__).resolve().parent.parent/'aquarium_tanks'
 HERE=Path(__file__).resolve().parent
 REPO=HERE.parent.parent
 sys.path.insert(0,str(COMMON))
+sys.path.insert(0,str(REPO/'wftools'))
+import wf_blender
 from mesh import Mesh
 import arowana
+sys.path.insert(0,str(HERE))
+import pigment
 import tank_settings
 LEVEL='aquarium_arowana'
 spec=importlib.util.spec_from_file_location('tank_config',HERE/'config.py')
@@ -31,7 +35,7 @@ WALL=.127
 SAND=.20
 LIMIT_X,LIMIT_Y=HX-3.61,HY-1.35
 OAD=REPO/'wftools/wf_oad/tests/fixtures'
-COLORS=dict(arowana.COLORS,frame=(.30,.55,.63),rim=(.53,.74,.79),
+COLORS=dict(arowana.COLORS,water=(1,1,1),frame=(.30,.55,.63),rim=(.53,.74,.79),
             stand=(.06,.09,.11),backdrop=(.018,.04,.065))
 MATERIALS={}
 def material(key):
@@ -41,6 +45,20 @@ def material(key):
         rgb = (*COLORS[key], 1)
         mt.node_tree.nodes.get('Principled BSDF').inputs['Base Color'].default_value = rgb
         mt.diffuse_color = rgb
+        if key in pigment.MAPS:
+            tex=mt.node_tree.nodes.new('ShaderNodeTexImage')
+            tex.image=bpy.data.images.load(str(HERE/pigment.MAPS[key]),check_existing=True)
+            # World Foundry reads V down the atlas. Reflect it for Blender's
+            # bottom-left image sampler without changing the exported UVs.
+            uv=mt.node_tree.nodes.new('ShaderNodeTexCoord')
+            flip=mt.node_tree.nodes.new('ShaderNodeMapping')
+            flip.inputs['Scale'].default_value[1]=-1
+            flip.inputs['Location'].default_value[1]=1
+            mt.node_tree.links.new(uv.outputs['UV'],flip.inputs['Vector'])
+            mt.node_tree.links.new(flip.outputs['Vector'],tex.inputs['Vector'])
+            mt.node_tree.links.new(tex.outputs['Color'],mt.node_tree.nodes.get('Principled BSDF').inputs['Base Color'])
+        if key=='ar_fin': mt['wf_double_sided']=True
+        if key in ('water','ar_fin','ar_glint','ar_iris'): mt['wf_prelit']=True
         MATERIALS[key] = mt
     return MATERIALS[key]
 
@@ -55,9 +73,11 @@ def blender_mesh(mesh):
         poly.material_index = keys.index(key)
     data.update()
     if hasattr(mesh,'uvs'):
-        uv=data.uv_layers.new(name='FinWeights')
+        uv=data.uv_layers.new(name='Pigment')
         for poly in data.polygons:
-            for li in poly.loop_indices:uv.data[li].uv=mesh.uvs[data.loops[li].vertex_index]
+            for li in poly.loop_indices:
+                u,v=mesh.uvs[data.loops[li].vertex_index]
+                uv.data[li].uv=(u,1-v)
     return data
 
 
@@ -101,7 +121,8 @@ def static_box(name, lo, hi, key, visible=True):
 
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
-assert addon_utils.enable('wf_blender', default_set=False, persistent=False), 'wf_blender unavailable'
+pigment.bake(HERE)
+wf_blender.register()
 bpy.ops.wf.import_level(filepath=str(REPO/'wflevels/snowgoons-blender/snowgoons-blender.lev'))
 classes = {'director':'Director','camera':'Camera','levelobj':'LevelObj','matte':'Matte',
            'light':'SunLight','room':'Room','camshot':'cs_wide','target':'LookAt','player':'Player'}
@@ -122,11 +143,74 @@ for obj in list(bpy.context.scene.objects):
     box_fields(obj, (-.1,-.1,-.1,.1,.1,.1))
 assert seen == set(classes), seen
 
-# Player uses one small invisible neutral hull; visual pieces are anchored/no bodies.
-meshes,offsets=arowana.models()
-data=[blender_mesh(m) for m in meshes]
+def bind(parts):
+    from wf_blender.pose_chunk import joint_order
+    from mathutils import Vector
+
+    whole = arowana.Skin("ar_body")
+    influences=[]
+    for part in parts:
+        start=len(whole.vertices)
+        whole.vertices.extend(part.vertices)
+        whole.faces.extend(tuple(start+i for i in face) for face in part.faces)
+        whole.colors.extend(part.colors)
+        whole.uvs.extend(part.uvs)
+        for p,uv,owner in zip(part.vertices,part.uvs,part.owners):
+            influences.append(arowana.weights(part.name,owner,p,uv))
+    obj=actor("animal-00-ar_body",whole,C.SPAWN,mesh_name="ar_body")
+    box_fields(obj,(-3.7,-1.5,-1.19,3.7,1.5,1.19))
+    obj['wf_pose']=True
+    arm=bpy.data.objects.new("Arowana",bpy.data.armatures.new("Arowana"))
+    arm.location=C.SPAWN
+    arm.show_in_front=True
+    bpy.context.scene.collection.objects.link(arm)
+    bpy.context.view_layer.objects.active=arm
+    bpy.ops.object.mode_set(mode='EDIT')
+    bones=arm.data.edit_bones
+    for name,(parent,pivot) in arowana.JOINTS.items():
+        bone=bones.new(name)
+        bone.head=Vector(pivot)*arowana.MODEL_SCALE
+        bone.tail=bone.head+Vector((0,.19,0))
+        if parent: bone.parent=bones[parent]
+        obj.vertex_groups.new(name=name)
+    bpy.ops.object.mode_set(mode='OBJECT')
+    obj.modifiers.new('Arowana','ARMATURE').object=arm
+    for i,group in enumerate(influences):
+        for name,w in group.items():
+            if w>0: obj.vertex_groups[name].add([i],w,'REPLACE')
+    bpy.context.view_layer.update()
+    names=[b.name for b in joint_order(arm)]
+    assert names==list(arowana.joint_order())
+    return arm, names
+
+
+def preview(arm):
+    # Export the neutral bind pose first. The editable loop is for Blender.
+    scene=bpy.context.scene
+    scene.frame_start,scene.frame_end,scene.render.fps=1,48,30
+    for name,(axis,delay,_,amp,_) in arowana.STROKE.items():
+        bone=arm.pose.bones[name]
+        bone.rotation_mode='XYZ'
+        for frame in range(1,50,3):
+            phase=(frame-1)/48
+            bone.rotation_euler[axis]=math.tau*amp*math.sin(math.tau*(phase-delay))
+            bone.keyframe_insert(data_path="rotation_euler",index=axis,frame=frame)
+    scene.frame_set(1)
+    for obj in scene.objects:
+        if obj.type=='MESH' and obj.get('wf_Visibility Mailbox')==0:
+            obj.hide_render=True
+            obj.display_type='WIRE'
+    for tex in pigment.MAPS.values():
+        bpy.data.images[tex].pack()
+    bpy.context.preferences.filepaths.save_version=0
+    bpy.ops.wm.save_as_mainfile(filepath=str(HERE/'arowana.blend'),compress=True)
+
+
+meshes,_=arowana.models()
 player=bpy.data.objects['Player']
-player.data=data[0].copy()
+hull=Mesh('player_hull')
+cube(hull,(-.20,-.15,-.15),(.20,.15,.15),'backdrop')
+player.data=blender_mesh(hull)
 player.location=C.SPAWN
 player['wf_Model Type']='Mesh'
 player['wf_Mesh Name']='player_hull.iff'
@@ -140,24 +224,15 @@ for key,value in {'Mass':1,'Falling Acceleration':0,'Running Acceleration':0,
                   'Air Acceleration':0,'Horiz Air Drag':0,'Vert Air Drag':0,
                   'Max Air Speed':4,'Max Ground Speed':4,'Turn Rate':0,'Elasticity':0}.items():
     player['wf_'+key]=float(value)
-parts=[]
-for k in range(COUNT):
-    pos=C.SPAWN if not k else ROWS[k-1][:3]
-    scale=1 if not k else ROWS[k-1][8]
-    group=[]
-    for m,d,offset in zip(meshes,data,offsets):
-        obj=actor(f'animal-{k:02d}-{m.name}',d,tuple(pos[i]+offset[i]*scale for i in range(3)),mesh_name=m.name)
-        obj.scale=(scale,)*3
-        group.append(obj)
-    parts.append(group)
+arm,names=bind(meshes)
+parts=['ar_body']
+offsets=[(0,0,0)]
 
 # The shell has no front pane; opaque inner walls suggest water.
 static_box('tank-base',(-HX,-HY,0),(HX,HY,WALL),'frame')
-water=Mesh('water_back')
-for j in range(10):
-    f=j/9
-    COLORS[f'water{j}']=(.025+.035*f,.075+.14*f,.12+.19*f) if C.KIND=='jellyfish' else (.045+.05*f,.14+.16*f,.18+.17*f)
-    cube(water,(-HX+WALL,HY-WALL,SAND+(WATER-SAND)*j/10),(HX-WALL,HY,SAND+(WATER-SAND)*(j+1)/10),f'water{j}')
+water=arowana.Skin('water_back')
+water.face([(-HX,HY,SAND),(HX,HY,SAND),(HX,HY,HEIGHT),(-HX,HY,HEIGHT)],
+           'water',[(.005,.01),(.995,.01),(.995,.99),(.005,.99)])
 actor('water-back',water,kind='statplat')
 static_box('back-air',(-HX,HY-WALL,WATER),(HX,HY,HEIGHT),'backdrop')
 for side in [-1,1]:
@@ -174,12 +249,12 @@ static_box('stand',(-HX-.15,-HY-.15,-2.5),(HX+.15,HY+.15,-.025),'stand')
 back_y=HY+1 if C.KIND=='arowana' else 3
 static_box('room-backdrop',(-30,back_y,-5),(30,back_y+.1,20),'backdrop')
 sun=bpy.data.objects['SunLight']
-sun.rotation_euler=(0,math.radians(40),math.radians(90))
+sun.rotation_euler=(0,math.radians(31),math.radians(100))
 sun['wf_lightType']='Directional'
-for ch,v in zip(('Red','Green','Blue'),(.65,.69,.74)):sun['wf_light'+ch]=v
+for ch,v in zip(('Red','Green','Blue'),(.54,.51,.40)):sun['wf_light'+ch]=v
 amb=sun.copy();amb.name='AmbientLight';bpy.context.scene.collection.objects.link(amb)
 amb['wf_lightType']='Ambient'
-for ch,v in zip(('Red','Green','Blue'),(.43,.48,.56)):amb['wf_light'+ch]=v
+for ch,v in zip(('Red','Green','Blue'),(.64,.65,.68)):amb['wf_light'+ch]=v
 look=bpy.data.objects['LookAt'];look.location=C.CLOSE_LOOK if C.KIND=='arowana' else (0,0,2.5)
 wide=bpy.data.objects['cs_wide'];wide.location=C.WIDE_CAMERA if C.KIND=='arowana' else (0,-12,2.5)
 for axis in 'XYZ':wide['wf_Position '+axis]='Absolute'
@@ -190,8 +265,8 @@ bpy.context.scene.collection.objects.link(close_look)
 close=wide.copy();close.name='cs_close';close.location=C.CLOSE_CAMERA
 for key in ('Follow','Target','Track Object'):close['wf_'+key]='LookClose'
 bpy.context.scene.collection.objects.link(close)
-cam=bpy.data.objects['Camera'];cam.location=wide.location;cam['wf_Mass']=1
-cam['wf_FoggingColor']=0x102b40;cam['wf_FoggingStartDistance']=9;cam['wf_FoggingCompleteDistance']=45
+cam=bpy.data.objects['Camera'];cam.location=close.location;cam['wf_Mass']=1
+cam['wf_FoggingColor']=0x102b40;cam['wf_FoggingStartDistance']=14;cam['wf_FoggingCompleteDistance']=45
 bpy.data.objects['Matte']['wf_Matte Type']='Color';bpy.data.objects['Matte']['wf_Background Color']=0x09141e
 room=bpy.data.objects['Room'];room.location=(0,0,0);box_fields(room,(-60,-70,-6,60,30,40) if C.KIND=='arowana' else (-25,-30,-6,25,10,18))
 
@@ -202,12 +277,15 @@ tank_settings.raise_speed_caps(player, LEVEL)
 objects=[o for o in bpy.context.scene.objects if o.get('wf_schema_path')]
 indices={o.name:i+1 for i,o in enumerate(objects)}
 player['wf_Script'],bpy.data.objects['Director']['wf_Script'],ar_values=arowana.scripts(
-    indices,[m.name for m in meshes],offsets,PROFILE,C)
+    indices,parts,offsets,PROFILE,C)
 mailboxes={n:v for n,v in ar_values.items() if 700<=v<800}
 settings_read=tank_settings.apply(REPO,LEVEL,indices[tank_settings.type_name(LEVEL)],player,bpy.data.objects['Director'])
 (HERE/'actor-map.json').write_text(json.dumps(dict(level=LEVEL,**tank_settings.actor_map(LEVEL,indices,settings_read),title=C.TITLE,kind=C.KIND,count=COUNT,
-    profile=PROFILE,indices=indices,mailboxes=mailboxes,parts=[m.name for m in meshes],offsets=offsets,
+    profile=PROFILE,indices=indices,mailboxes=mailboxes,parts=parts,offsets=offsets,
+    rig=dict(joints=names,first_cell=800,status=799),
     animal=C.KIND,spawn=C.SPAWN,bottom=C.BOTTOM,top=C.TOP,limits=[LIMIT_X,LIMIT_Y],rows=ROWS,
     betta_fins=None,feeding=None),indent=2)+'\n')
 print(f'[{LEVEL}] {COUNT} animals; {len(objects)} actors; profile={PROFILE}')
 bpy.ops.wf.export_level(filepath=str(HERE/(LEVEL+'.lev')))
+if os.environ.get('TANK_SAVE_RIG'):
+    preview(arm)

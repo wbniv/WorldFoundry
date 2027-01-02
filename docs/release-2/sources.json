@@ -61,10 +61,19 @@
     "width": 860
   },
   "aquarium_arowana": {
-    "crop": "1140x580+344+240",
-    "quality": 86,
-    "source": "docs/diagnostics/2026-12-07-arowana-level/one-slot-device-fixed/screenshot.png",
-    "width": 860
+    "crop": "1088x540+270+204",
+    "quality": 95,
+    "source": "docs/release-2/captures/aquarium_arowana.png",
+    "width": 1088,
+    "inputs": [
+      "wflevels/aquarium_arowana-standalone.iff",
+      "wflevels/aquarium_arowana/config.py",
+      "wflevels/aquarium_arowana/generate.py",
+      "wflevels/aquarium_arowana/pigment.py",
+      "wflevels/aquarium_arowana/textile.flags",
+      "wflevels/aquarium_tanks/arowana.py",
+      "wflevels/aquarium_tanks/arowana_motion.fth"
+    ]
   },
   "aquarium_betta": {
     "quality": 86,

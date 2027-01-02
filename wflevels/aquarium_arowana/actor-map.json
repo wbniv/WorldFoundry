@@ -2,7 +2,7 @@
   "level": "aquarium_arowana",
   "settings": {
     "type": "ArowanaSettings",
-    "owner": 33,
+    "owner": 24,
     "fields": {
       "Speed": 132
     },
@@ -23,29 +23,20 @@
     "LookAt": 8,
     "Player": 9,
     "animal-00-ar_body": 10,
-    "animal-00-ar_tail": 11,
-    "animal-00-ar_dorsal": 12,
-    "animal-00-ar_anal": 13,
-    "animal-00-ar_pec_near": 14,
-    "animal-00-ar_pec_far": 15,
-    "animal-00-ar_pelvic_near": 16,
-    "animal-00-ar_pelvic_far": 17,
-    "animal-00-ar_barbel_near": 18,
-    "animal-00-ar_barbel_far": 19,
-    "tank-base": 20,
-    "water-back": 21,
-    "back-air": 22,
-    "tank-end--1": 23,
-    "tank-end-1": 24,
-    "front-collider": 25,
-    "rim": 26,
-    "floor": 27,
-    "stand": 28,
-    "room-backdrop": 29,
-    "AmbientLight": 30,
-    "LookClose": 31,
-    "cs_close": 32,
-    "ArowanaSettings": 33
+    "tank-base": 11,
+    "water-back": 12,
+    "back-air": 13,
+    "tank-end--1": 14,
+    "tank-end-1": 15,
+    "front-collider": 16,
+    "rim": 17,
+    "floor": 18,
+    "stand": 19,
+    "room-backdrop": 20,
+    "AmbientLight": 21,
+    "LookClose": 22,
+    "cs_close": 23,
+    "ArowanaSettings": 24
   },
   "mailboxes": {
     "aq-prev": 700,
@@ -103,69 +94,33 @@
     "ar-yaw-old": 775
   },
   "parts": [
-    "ar_body",
-    "ar_tail",
-    "ar_dorsal",
-    "ar_anal",
-    "ar_pec_near",
-    "ar_pec_far",
-    "ar_pelvic_near",
-    "ar_pelvic_far",
-    "ar_barbel_near",
-    "ar_barbel_far"
+    "ar_body"
   ],
   "offsets": [
     [
       0,
       0,
       0
-    ],
-    [
-      0,
-      0,
-      0
-    ],
-    [
-      0,
-      0,
-      0
-    ],
-    [
-      0,
-      0,
-      0
-    ],
-    [
-      0,
-      0,
-      0
-    ],
-    [
-      0,
-      0,
-      0
-    ],
-    [
-      0,
-      0,
-      0
-    ],
-    [
-      0,
-      0,
-      0
-    ],
-    [
-      0,
-      0,
-      0
-    ],
-    [
-      0,
-      0,
-      0
     ]
   ],
+  "rig": {
+    "joints": [
+      "head",
+      "jaw",
+      "barbel_far",
+      "barbel_near",
+      "pec_far",
+      "pec_near",
+      "spine",
+      "pelvic_far",
+      "pelvic_near",
+      "waist",
+      "peduncle",
+      "tail"
+    ],
+    "first_cell": 800,
+    "status": 799
+  },
   "animal": "arowana",
   "spawn": [
     0,

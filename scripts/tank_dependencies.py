@@ -92,6 +92,8 @@ def local_python_dependencies(directory: Path, entrypoints: tuple[str, ...], gen
                 candidate = directory / (module + ".py")
                 if candidate.is_file():
                     pending.append(candidate)
+                elif module == "numpy" and path.name == "pigment.py" and directory.name == "aquarium_arowana":
+                    pass  # Bundled with Blender.
                 elif module in {"mesh", "arowana"} and directory.name == "aquarium_arowana":
                     pass  # Explicit shared source inputs in dependencies().
                 elif module == "mesh" and directory.name == "aquarium_betta":
@@ -321,9 +323,9 @@ def _dependencies(tank: str, common: Path = COMMON) -> list[Path]:
         return shrimp_dependencies(common.parent / tank)
     if tank == "aquarium_arowana":
         directory = common.parent / tank
-        return sorted(set(local_python_dependencies(directory, ("generate.py",), set())) |
+        return sorted(set(local_python_dependencies(directory, ("generate.py",), {"dragon.tga", "rays.tga", "depth.tga"})) |
                       arowana_shared_dependencies(common.parent) |
-                      {directory / "config.py", common / "mesh.py", common / "models.py", common / "arowana.py",
+                      {directory / "config.py", common / "mesh.py", common / "arowana.py",
                        common / "arowana_motion.fth", common.parent / "aquarium/clownfish_idle.fth",
                        common.parent / "aquarium/clownfish.py", common.parent / "aquarium/aquarium_constants.py",
                        common.parent / "aquarium/aquarium_swim.fth"})

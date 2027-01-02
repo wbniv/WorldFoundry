@@ -27,10 +27,12 @@ def test_species_geometry_and_animated_envelope():
 def test_export_has_one_animal_and_bare_tank():
     mapping=json.loads((HERE/'actor-map.json').read_text())
     assert mapping['count']==1 and mapping['rows']==[] and mapping['feeding'] is None
-    assert len([n for n in mapping['indices'] if n.startswith('animal-')])==10
+    assert [n for n in mapping['indices'] if n.startswith('animal-')]==['animal-00-ar_body']
+    assert mapping['rig']['joints']==list(arowana.joint_order())
+    assert mapping['rig']['first_cell']==800 and mapping['rig']['status']==799
     assert not any(any(word in n for word in ['plant','rock','goldfish','bubble','sand','pavilion']) for n in mapping['indices'])
     text=(HERE/'aquarium_arowana.lev').read_text()
-    assert 'ar-rig-tick' in text and 'ar-player-tick' in text and 'swim-deform' in text
+    assert 'ar-rig-tick' in text and 'ar-player-tick' in text and '800 36 8 10 deform-block 799 write-mailbox' in text
     assert (ROOT/'wflevels/aquarium_arowana-standalone.iff').read_bytes()[:4]==b'L4\x00\x00'
 
 
@@ -46,17 +48,38 @@ def test_broad_tank_configuration_and_remote_profile():
     assert 'ar-rig-tick ar-camera-tick' in director
 
 
-def test_entire_deformed_envelope_fits_the_continuous_turn_reserve():
+def test_weights_and_moving_envelope():
+    # Bound all bend, scull and braking angles independently. Yaw pivots
+    # displace a point by at most radius times the angle (radians).
     import math
     meshes,_=arowana.models()
-    # Bound every phase, bend sign and local fin phase independently, including
-    # root idle bob/pitch. A sphere bounds arbitrary yaw; pitch/bank have limits.
-    theta=math.tau*(1/12+.002)
-    bank=math.tau*8/360
     for mesh in meshes:
-        for (x,y,z),(across,tip) in zip(mesh.vertices,mesh.uvs):
-            t=max(0,min(1,(arowana.NOSE_X-x)/arowana.TOTAL_LENGTH))
-            weight=max(0,(t-.35)/.65)**2
-            y_bound=abs(y)+(.192+.35)*weight+.15*tip*tip
-            assert math.sqrt(x*x+y_bound*y_bound+z*z)+.03<4.25
-            assert abs(x)*math.sin(theta)+y_bound*math.sin(bank)+abs(z)+.018<3.30
+        for p,uv,owner in zip(mesh.vertices,mesh.uvs,mesh.owners):
+            assert all(0<=c<=1 for c in uv)
+            weights=arowana.weights(mesh.name,owner,p,uv)
+            assert 1<=len(weights)<=4 and min(weights.values())>=0
+            assert abs(sum(weights.values())-1)<1e-8
+            for bone,w in weights.items():
+                if not w: continue
+                x,y,z=map(abs,p)
+                yaw=tilt=0
+                while bone!='head':
+                    parent,pivot=arowana.JOINTS[bone]
+                    axis,_,lo,hi,bias=arowana.STROKE[bone]
+                    extent=max(abs(lo),abs(hi))+.35*bias+(.023 if bone.startswith('pec_') else 0)
+                    radius=math.dist(p,[c*arowana.MODEL_SCALE for c in pivot])
+                    if axis==2: yaw+=radius*extent*math.tau
+                    else: tilt+=radius*extent*math.tau
+                    bone=parent
+                assert math.hypot(x,y+yaw+tilt,z+tilt)+.03<4.25
+                assert x*math.sin(math.tau*(1/12+.002))+(y+yaw+tilt)*math.sin(math.radians(8))+z+tilt+.018<3.30
+
+
+def test_skeleton_and_maps_reach_the_standalone():
+    data=(ROOT/'wflevels/aquarium_arowana-standalone.iff').read_bytes()
+    assert b'POSE' in data
+    for name in (b'dragon.tga', b'rays.tga', b'depth.tga'):
+        assert name in data and name in (HERE/'Room0.ruv').read_bytes()
+    assert arowana.JOINTS['barbel_far'][0]==arowana.JOINTS['barbel_near'][0]=='jaw'
+    assert arowana.JOINTS['tail'][0]=='peduncle'
+    assert 'tail' in arowana.weights('ar_tail','spine',(arowana.TAIL_X,0,0),(0,1))

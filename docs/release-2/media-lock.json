@@ -97,12 +97,30 @@
     "width": 860
   },
   "aquarium_arowana": {
-    "crop": "1140x580+344+240",
-    "output_hash": "2c4c0d8610923f7700fcaff2dfc0a0a581720b9c0ae750437447c75f3194451d",
-    "quality": 86,
-    "source": "docs/diagnostics/2026-12-07-arowana-level/one-slot-device-fixed/screenshot.png",
-    "source_hash": "bbdc8d54e231df4d7e21789d1f7ba2ef44360f517452c127faa01ec34b9b2944",
-    "width": 860
+    "crop": "1088x540+270+204",
+    "input_hashes": {
+      "wflevels/aquarium_arowana-standalone.iff": "638bb1c1d4c39fcd61dacdade25c357649d554412db94b3ccb465588abfa4550",
+      "wflevels/aquarium_arowana/config.py": "ef8b540ef20a3299d24c67bd8fec6ce7710ed8e19b9c92f204c5f526daa153bc",
+      "wflevels/aquarium_arowana/generate.py": "073dad9306b0cdd2d9a5752e26162089418e5b319f4e2301af5e5b7e1303b8be",
+      "wflevels/aquarium_arowana/pigment.py": "4c7da34ecce772b3d539bab9e1f3ab32d6932c7d13a468f4fb9893ffad28f4c1",
+      "wflevels/aquarium_arowana/textile.flags": "90f459fbc3eda80e0fe29b7c6a0c76d0088ca0027be7027bf95a84a45c4ec693",
+      "wflevels/aquarium_tanks/arowana.py": "dd1415873dadba073466503f103472f3f7768bac96a4e322d3658055d96d0841",
+      "wflevels/aquarium_tanks/arowana_motion.fth": "e4183a801de8a9151960dda16769807a2392c3cb9e7d1ddb4a83d497ef0bb955"
+    },
+    "inputs": [
+      "wflevels/aquarium_arowana-standalone.iff",
+      "wflevels/aquarium_arowana/config.py",
+      "wflevels/aquarium_arowana/generate.py",
+      "wflevels/aquarium_arowana/pigment.py",
+      "wflevels/aquarium_arowana/textile.flags",
+      "wflevels/aquarium_tanks/arowana.py",
+      "wflevels/aquarium_tanks/arowana_motion.fth"
+    ],
+    "output_hash": "77382596d59d2e3be5f775fdfcacca6b725d9adb5b5f538cf5733589017a49f7",
+    "quality": 95,
+    "source": "docs/release-2/captures/aquarium_arowana.png",
+    "source_hash": "7caf369562b5836b6c4b141d08ece8863acf3e7b8b3eeb6455ae1aa311bc26dc",
+    "width": 1088
   },
   "aquarium_betta": {
     "output_hash": "0f244c0c6338d1f97cc1c9d7b4df5d8028d0ea2034cca4cb9bc7f0dfcf82254d",

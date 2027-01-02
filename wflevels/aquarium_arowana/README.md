@@ -1,13 +1,28 @@
 # Asian Arowana
 
-One opaque green/gold Asian arowana, ten anatomical rig groups and roughly 6,200 triangles, in a bare 4 × 3 × 1.2 m tank at ×10 world scale. Nose-to-tail length is 65 cm; barbels extend the clearance envelope. Dimensions, spawn and cameras are in `config.py`; geometry and rig generation are in `../aquarium_tanks/arowana.py`, with the species controller in `../aquarium_tanks/arowana_motion.fth`.
+Steer a 65 cm Asian arowana through an open 4 × 3 × 1.2 m tank. The world scale is ×10. The jade back, gold scales and copper fin rays are visible in the [engine capture and wireframe study](../../docs/plans/2027-01-02-asian-arowana.md).
 
-Build: `bash wflevels/aquarium_arowana/build.sh`. Run: `bash wflevels/aquarium_arowana/run.sh`. The default remote profile uses directions to steer, OK for a brief burst, and Up+OK to switch Side/Depth mode (direction-first or simultaneous). Switching requires neutral/repress. Holding OK cannot stack bursts. `TANK_PROFILE=touch` uses A=Mode/B=burst; `TANK_PROFILE=keyboard` is also available. Desktop depth keys remain usable in the remote profile.
+## Controls
 
-Motion stays along current facing. Cruise is 2.8 world units/s, with a length-dependent turn radius. Large direction changes immediately enter a braking turn with gentle forward creep, rather than waiting to stop. The turn rate ramps from the cruise rate toward 0.18 revolutions/s as speed drops. Small inward direction changes at a wall retain steering authority even at zero forward speed. Predictive braking reserves room for the complete animated silhouette. Pitch and bank are bounded. Every appendage shares the body's rest frame and posterior wave; fin edges add independent root-weighted flex through the generic `swim-deform` renderer operation. Existing fish and Betta deformation operations remain available.
+Use the directions to steer. Press OK for a short burst. Hold Up and press OK to switch between Side and Depth, then release before steering again. Holding OK cannot stack bursts. Desktop depth keys also work in this default remote profile. Build with `TANK_PROFILE=touch` for A to switch mode and B to burst, or `TANK_PROFILE=keyboard` for keyboard input.
 
-Verification: `python3 -m pytest tests/test_arowana_motion.py tests/test_swim_deform.py tests/test_aquarium_arowana.py -q` (14 passed). The shared workspace also passed existing fish/Betta deformation regressions (22 tests including Arowana). `python3 scripts/check-arowana.py --video` captures the real desktop engine: six directions, reversal, release, corners, burst recovery and mode switching. The revised desktop capture measured reverse motion at 2.35 s and near alignment at 3.30 s. All 255 sampled poses passed with minimum full-envelope clearance 0.366 world units. Its video samples each 20 Hz simulation step. Analytical mesh tests bound all permitted wave/fin phases and orientations. The capture is a sampled motion review, not a hardware performance measurement.
+## Inspect the fish
 
-The shared seven-tank selector places Asian Arowana at index 6 and retains indices 0–5. The canonical bundle is rebuilt from the existing standalones; this standalone also rebuilds independently using its own generator. A rebuilt engine is required for the additive deformation primitive.
+Open [arowana.blend](arowana.blend), select **Arowana** in Pose Mode and play frames 1–48. The preview loops a steady cruise at 30 fps. In the game, the controller varies the stroke with speed, bends the spine into turns and opens the pectorals under braking. The jaw and both barbels move as the fish breathes.
 
-The response update is installed on Chromecast HD. Timed Android D-pad events moved the fish to the right wall and back into open water; all other tanks and non-bundle APK entries are byte-identical to the previous installed release. [Device checks](../../docs/plans/2026-10-02-asian-arowana/device/2026-10-03-response/checks.json). Physical remote repeat/chord behavior, lifecycle acceptance and profiling remain pending. [Implementation and evidence](../../docs/plans/2026-10-02-asian-arowana.md) · [Shared controls plan](../../docs/plans/2026-10-02-aquarium-movement-and-controls.md).
+- [Geometry and rig](../aquarium_tanks/arowana.py) join ten anatomical regions into one weighted mesh with 9,436 source triangles and 12 joints. The invisible Player handles travel and collision. The [actor map](actor-map.json) gives the joint order. Each tick sends the rotations in mailboxes 800–835 as one POSE block and stores the result in mailbox 799.
+- [Pigment](pigment.py) generates three images for the flank, fins and water. Blender packs the originals and reflects the vertical texture coordinate in the material to match the runtime atlas. World Foundry lights the body with Standard shading and uses prelit fins and water. The Blender preview uses its own material lighting.
+- [Tank settings](config.py) define the spawn, dimensions and cameras. The [movement controller](../aquarium_tanks/arowana_motion.fth) keeps forward motion aligned with the fish. It slows for tight turns and reserves room for the animated tail and barbels at the walls.
+
+## Build and verify
+
+Run these from the repository root. The first command also regenerates the editable Blender file. Omit `TANK_SAVE_RIG=1` for a routine level build.
+
+```sh
+WF_LEVEL_BUILD_HOST=1 TANK_SAVE_RIG=1 bash wflevels/aquarium_arowana/build.sh
+python3 scripts/build-aquarium-screensaver-levels.py aquarium_arowana
+python3 -m pytest -q tests/test_arowana_motion.py tests/test_aquarium_arowana.py tests/test_tank_dependencies.py
+bash wflevels/aquarium_arowana/run.sh
+```
+
+The screensaver uses the same model and substitutes an automatic input driver. The [original motion study](../../docs/plans/2026-10-02-asian-arowana.md) documents the earlier device tests. The new rig still needs a separate TV run.

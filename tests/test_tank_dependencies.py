@@ -161,7 +161,8 @@ def test_reef_missing_import_fails_closed(tmp_path):
 
 def test_arowana_tracks_cross_directory_python_imports():
     found = set(deps.dependencies("aquarium_arowana"))
-    assert ROOT / "wflevels/aquarium_tanks/models.py" in found
+    assert ROOT / "wflevels/aquarium_arowana/pigment.py" in found
+    assert ROOT / "wflevels/aquarium_arowana/textile.flags" in found
     assert ROOT / "wflevels/aquarium/clownfish.py" in found
     assert ROOT / "wflevels/aquarium/aquarium_constants.py" in found
 

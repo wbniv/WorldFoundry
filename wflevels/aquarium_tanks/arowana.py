@@ -1,84 +1,246 @@
-"""Opaque Asian arowana hero, metres at the Aquarium x10 world scale.
+"""Asian arowana in the Aquarium's 10:1 world. The mouth faces +X."""
 
-Dedicated geometry; shared clownfish motion is a game approximation, not
-measured arowana kinematics. +X points toward the mouth.
-"""
 import math
 import re
 from pathlib import Path
 import sys
 from mesh import Mesh
-from models import membrane
 
-TOTAL_LENGTH=6.5
-MODEL_SCALE=TOTAL_LENGTH/5.94
-TAIL_X=-3.25*MODEL_SCALE
-NOSE_X=2.69*MODEL_SCALE
+TOTAL_LENGTH = 6.5
+MODEL_SCALE = TOTAL_LENGTH / 5.94
+TAIL_X = -3.25 * MODEL_SCALE
+NOSE_X = 2.69 * MODEL_SCALE
+COLORS = dict(ar_body=(1,1,1), ar_fin=(1,1,1), ar_gold=(.99,.68,.27),
+              ar_lip=(.91,.51,.21), ar_edge=(.18,.09,.045), ar_cheek=(.67,.40,.13),
+              ar_eye=(.014,.027,.035), ar_iris=(1,.63,.13), ar_glint=(1,1,.93))
 
-COLORS = dict(ar_body=(.39,.48,.25), ar_gold=(.69,.67,.36),
-              ar_scale=(.55,.59,.33), ar_edge=(.27,.34,.18),
-              ar_fin=(.72,.70,.46), ar_ray=(.42,.46,.26),
-              ar_eye=(.025,.03,.018), ar_iris=(.83,.73,.39), ar_glint=(.94,.94,.78))
+# x, half-width, low and high contour. The caudal peduncle is shallow,
+# the belly hangs below the shoulder and the lower jaw projects forward.
+SECTIONS = [
+    (-2.48,.025,.024,.115),(-2.37,.09,-.105,.22),(-2.14,.135,-.165,.272),
+    (-1.83,.19,-.236,.32),(-1.49,.255,-.358,.40),(-1.02,.316,-.472,.47),
+    (-.45,.36,-.567,.525),(.20,.394,-.62,.57),(.75,.408,-.632,.59),
+    (1.23,.409,-.604,.587),(1.58,.381,-.537,.549),(1.86,.341,-.409,.479),
+    (2.10,.295,-.271,.413),(2.34,.218,-.119,.354),(2.53,.131,.055,.327),
+    (2.635,.056,.179,.298),(2.654,.019,.221,.274)
+]
+
+
+def section(x):
+    i = next(i for i,p in enumerate(SECTIONS[1:]) if x <= p[0]+1e-8)
+    a,b = SECTIONS[i:i+2]
+    l,r = SECTIONS[max(0,i-1)],SECTIONS[min(len(SECTIONS)-1,i+2)]
+    dx=b[0]-a[0]
+    t=(x-a[0])/dx
+    # Cubic Hermite in X, with common derivatives at each station.
+    return tuple(a[k]+(b[k]-a[k])*t*t*(3-2*t)
+                 +dx*t*(1-t)*((1-t)*(b[k]-l[k])/(b[0]-l[0])-t*(r[k]-a[k])/(r[0]-a[0]))
+                 for k in (1,2,3))
+
+
+def flank(x, z):
+    w,b,t = section(x)
+    return w*math.sqrt(max(0,1-((2*z-b-t)/(t-b))**2))
+
+
+class Skin(Mesh):
+    def __init__(self,name):
+        super().__init__(name)
+        self.uvs=[]
+        self.owners=[]
+
+    def face(self, points, color, uv=None, owner='head'):
+        super().face(points,color)
+        self.uvs.extend(uv or [(0,0)]*len(points))
+        self.owners.extend([owner]*len(points))
+
+
+def trunk():
+    m=Skin('ar_body')
+    stations=[a[0]+(b[0]-a[0])*j/3 for a,b in zip(SECTIONS,SECTIONS[1:]) for j in range(3)]
+    stations.append(SECTIONS[-1][0])
+    for side in (-1,1):
+        rings=[]
+        for x in stations:
+            w,low,high=section(x)
+            ring=[]
+            for j in range(21):
+                theta=math.pi*(j/20-.5)
+                ring.append(((x,side*w*math.cos(theta),(low+high+(high-low)*math.sin(theta))*.5),
+                             ((x+2.57)/5.32,.012+.976*j/20)))
+            rings.append(ring)
+        for a,b in zip(rings,rings[1:]):
+            for j in range(20):
+                row=[a[j],b[j],b[j+1],a[j+1]]
+                if side>0: row.reverse()
+                points,uv=zip(*row)
+                m.face(points,'ar_body',uv,'spine')
+        for i in (0,-1):
+            ring=rings[i]
+            if (i==0)==(side<0): ring=ring[::-1]
+            points,uv=zip(*ring)
+            m.face(points,'ar_body',uv,'spine')
+        def line(xz,r,c,offset=.006,owner='head'):
+            start=len(m.vertices)
+            m.swept_tube([(x,side*(flank(x,z)+offset),z) for x,z in xz],r,c,6)
+            m.owners[start:]=[owner]*(len(m.vertices)-start)
+        # The free edge of the operculum sweeps back behind the eye.
+        for dx,r,c in [(0,.019,'ar_cheek'),(.026,.012,'ar_gold')]:
+            line([(1.51+dx-.19*math.sin(j*math.pi/11), .405-j*.078) for j in range(12)],r,c)
+        line([(1.56,-.35),(1.72,-.30),(1.91,-.19),(2.04,-.10)],.015,'ar_gold')
+        # Lower jaw and the dark line above the jaw remain connected at the hinge.
+        lip=[(1.98,-.066),(2.12,-.018),(2.30,.052),(2.45,.119),(2.55,.166),(2.63,.223)]
+        line(lip,.021,'ar_edge',.013)
+        line([(x,z-.038) for x,z in lip],.031,'ar_lip',.021,'jaw')
+        line([(x,z+.023) for x,z in lip],.012,'ar_gold',.012)
+        # A dark limbus, amber iris, pupil and two catchlights per eye.
+        y=flank(2.075,.191)
+        for dx,dy,dz,rx,ry,rz,key,n in [
+            (0,.004,0,.166,.055,.153,'ar_gold',18),
+            (0,.026,0,.148,.046,.142,'ar_edge',18),
+            (0,.048,0,.126,.037,.122,'ar_iris',20),
+            (.012,.072,.005,.087,.024,.091,'ar_eye',18),
+            (.045,.095,.052,.028,.010,.028,'ar_glint',10),
+            (-.018,.094,-.041,.011,.007,.011,'ar_glint',8)]:
+            m.ellipsoid((2.075+dx,side*(y+dy),.191+dz),(rx,ry,rz),key,n,8 if n>10 else 4)
+        m.ellipsoid((2.425,side*(flank(2.425,.236)+.003),.236),(.036,.016,.021),'ar_edge',10,6)
+    start=len(m.vertices)
+    m.ellipsoid((2.592,0,.182),(.098,.144,.062),'ar_lip',16,8)
+    m.owners[start:]=['jaw']*(len(m.vertices)-start)
+    return m
+
+
+def fan(name, count, edge):
+    # Each strip follows one ray. Bind the inner row inside the skin.
+    m=Skin(name)
+    grid=[]
+    for i in range(count+1):
+        u=i/count
+        start,end=edge(u)
+        row=[]
+        for j in range(6):
+            v=j/5
+            point=[a+v*(b-a) for a,b in zip(start,end)]
+            point[1]+=.009*math.sin(math.pi*v)*math.cos(i*math.pi)
+            row.append((tuple(point),(.005+.99*u,.009+.982*v)))
+        grid.append(row)
+    for a,b in zip(grid,grid[1:]):
+        for j in range(5):
+            points,uv=zip(a[j],b[j],b[j+1],a[j+1])
+            m.face(points,'ar_fin',uv,'spine')
+    return m
 
 
 def models():
-    body=Mesh('ar_body')
-    body.ellipsoid((.05,0,0),(2.48,.39,.61),'ar_body',32,32)
-    body.ellipsoid((2.02,0,.04),(.67,.35,.48),'ar_gold',24,16)
-    # Shallow overlapping scales follow both curved flanks and the silhouette.
-    for side in (-1,1):
-        for row in range(7):
-            z=(row-3)*.155
-            for col in range(17):
-                x=-2.02+col*.245+(row%2)*.12
-                if x>1.65: continue
-                q=1-((x-.05)/2.48)**2-(z/.61)**2
-                if q<.06: continue
-                y=side*(.39*math.sqrt(q)+.016)
-                points=[]
-                for j in range(8):
-                    a=math.tau*j/8
-                    px=x+.17*math.cos(a); pz=z+.105*math.sin(a)
-                    qq=max(.015,1-((px-.05)/2.48)**2-(pz/.61)**2)
-                    points.append((px,side*(.39*math.sqrt(qq)+.018),pz))
-                center=(x,y+side*.024,z)
-                for j in range(8):
-                    face=[center,points[j],points[(j+1)%8]]
-                    body.face(face if side<0 else list(reversed(face)), 'ar_gold' if j<2 else 'ar_scale')
-    # Both eyes, upturned mouth seam and curved opercula.
-    for side in (-1,1):
-        body.ellipsoid((2.24,side*.295,.20),(.135,.065,.135),'ar_iris',12,8)
-        body.ellipsoid((2.26,side*.349,.21),(.077,.018,.077),'ar_eye',10,6)
-        body.ellipsoid((2.28,side*.368,.24),(.025,.009,.025),'ar_glint',6,4)
-        body.swept_tube([(1.60,side*.31,.35),(1.45,side*.37,.12),(1.52,side*.34,-.23)],.021,'ar_edge',5)
-        body.swept_tube([(2.24,side*.30,-.11),(2.53,side*.22,.04),(2.66,side*.10,.16)],.018,'ar_edge',5)
-    tail=membrane('ar_tail',[(0,.16),(-.55,.55),(-.90,.48),(-.99,.18),(-.99,-.18),(-.90,-.48),(-.55,-.55),(0,-.16)],'ar_fin',.04)
-    for j in range(13):
-        z=-.47+j*.078
-        tail.swept_tube([(0,0,0),(-.48,-.028,z*.7),(-.94,-.028,z)],.014,'ar_ray',4)
-    meshes=[body,tail]; offsets=[(0,0,0),(-2.26,0,0)]
-    for name,sign in [('ar_dorsal',1),('ar_anal',-1)]:
-        f=membrane(name,[(.72,0),(.50,sign*.32),(-.90,sign*.40),(-1.20,sign*.17),(-1.17,0)],'ar_fin',.035)
-        for j in range(17):
-            x=-1.12+j*.103
-            f.swept_tube([(x,0,0),(x-.06,-.026,sign*.30)],.012,'ar_ray',4)
-        meshes.append(f); offsets.append((-1.02,0,sign*.43))
-    for label,x,z,width,length in [('pec',1.45,-.19,.64,.72),('pelvic',-.10,-.48,.32,.44)]:
-        for side,side_name in [(-1,'near'),(1,'far')]:
-            f=Mesh(f'ar_{label}_{side_name}')
-            outline=[(0,0,0),(-length*.7,side*width,-.10),(-length,side*width*.6,-.19),(-length*.62,side*.10,-.12)]
-            f.face(outline,'ar_fin'); f.face(list(reversed(outline)),'ar_fin')
-            for j in range(7):
-                f.swept_tube([(0,0,0),(-length*(.5+j*.075),side*width*(1-j*.12),-.10-j*.012)],.012,'ar_ray',4)
-            meshes.append(f); offsets.append((x,side*.30,z))
-    for side,side_name in [(-1,'near'),(1,'far')]:
-        f=Mesh('ar_barbel_'+side_name)
-        f.swept_tube([(0,0,0),(.22,side*.055,.02),(.49,side*.09,.08),(.59,side*.10,.12)],.026,'ar_gold',7)
-        meshes.append(f);offsets.append((2.66,side*.105,.10))
-    for mesh,off in zip(meshes,offsets):
-        mesh.vertices=[tuple((p[i]+off[i])*MODEL_SCALE for i in range(3)) for p in mesh.vertices]
-        mesh.uvs=[fin_uv(mesh.name,p) for p in mesh.vertices]
-    return meshes, [(0,0,0)]*len(meshes)
+    def tail(u):
+        angle=(2*u-1)*.795
+        r=.99-.16*(2*u-1)**4-.011*(1-math.cos(math.tau*u*16))
+        return (-2.235,0,.055+.286*(u-.5)),(-2.26-r*math.cos(angle),0,.054+r*math.sin(angle))
+    parts=[trunk(),fan('ar_tail',32,tail)]
+    for name,sign,stop in [('ar_dorsal',1,-.46),('ar_anal',-1,.19)]:
+        def median(u):
+            x=-2.245+(stop+2.245)*u
+            base=section(x)[2 if sign>0 else 1]
+            h=.06+.285*math.sin(math.pi*u)**.47+.11*(1-u)
+            return (x,0,base-sign*.074),(x-.39*(1-u)-.075*math.sin(math.pi*u),0,
+                   base+sign*(h-.017*math.cos(32*math.pi*u)))
+        parts.append(fan(name,32,median))
+    for label,x,z,w,length in [('pec',1.48,-.235,.68,1.38),('pelvic',.23,-.505,.34,.66)]:
+        for side,tag in [(-1,'near'),(1,'far')]:
+            def paired(u):
+                bow=math.sin(math.pi*u)
+                return ((x-.105*u,side*(flank(x,z)-.033),z-.025*u),
+                        (x-length*(.48+.49*bow+.18*(1-u)),side*(.34+w*(.94-.8*u+.25*bow)),
+                         z-.17-.27*u-.08*bow))
+            parts.append(fan(f'ar_{label}_{tag}',16,paired))
+    for side,tag in [(-1,'near'),(1,'far')]:
+        m=Skin('ar_barbel_'+tag)
+        m.swept_tube([(2.605,side*.082,.202),(2.73,side*.114,.249),
+                      (2.91,side*.139,.275),(3.10,side*.17,.291),(3.245,side*.221,.349)],.019,'ar_gold',8)
+        parts.append(m)
+    for m in parts:
+        m.vertices=[tuple(v*MODEL_SCALE for v in p) for p in m.vertices]
+    return parts, [(0,0,0)]*len(parts)
+
+
+# Aligned bind frames keep every hinge in the same local XYZ basis.
+JOINTS = {
+    'head':(None,(1.35,0,0)),
+    'spine':('head',(.63,0,0)),
+    'waist':('spine',(-.46,0,0)),
+    'peduncle':('waist',(-1.52,0,.05)),
+    'tail':('peduncle',(-2.26,0,.055)),
+    'jaw':('head',(1.98,0,-.066)),
+}
+for tag,side in [('near',-1),('far',1)]:
+    JOINTS['pec_'+tag]=('head',(1.48,side*.32,-.235))
+    JOINTS['pelvic_'+tag]=('spine',(.23,side*.24,-.505))
+    JOINTS['barbel_'+tag]=('jaw',(2.605,side*.082,.202))
+
+
+def joint_order(parent=None):
+    for name in sorted(k for k,(p,_) in JOINTS.items() if p==parent):
+        yield name
+        yield from joint_order(name)
+
+
+def weights(part, owner, pos, uv):
+    if part.startswith('ar_barbel'):
+        return {part[3:]:1.}
+    if part.startswith(('ar_pec','ar_pelvic')):
+        name=part[3:]
+        w=min(1.,(uv[1]-.009)*1.85)
+        return {JOINTS[name][0]:1-w,name:w}
+    if owner!='spine':
+        return {owner:1.}
+    x=pos[0]/MODEL_SCALE
+    for name,span in [('spine',.49),('waist',.48),('peduncle',.39),('tail',.28)]:
+        parent,(pivot,_,_)=JOINTS[name]
+        f=(pivot+span-x)/(2*span)
+        if f<=1:
+            t=max(0,f)
+            return {parent:1-t,name:t}
+    return {'tail':1.}
+
+
+# Rotation channel, delay in turns, stroke at rest and at cruise, and turn bias.
+# The Blender action uses the same parameters at cruise.
+STROKE = {
+    'spine':(2,0,.0019,.004,.016),
+    'waist':(2,.145,.003,.009,.030),
+    'peduncle':(2,.285,.005,.016,.039),
+    'tail':(2,.435,.009,.029,.043),
+    'jaw':(1,.05,.003,.003,0),
+}
+for tag,sign in [('near',1),('far',-1)]:
+    STROKE['barbel_'+tag]=(2,.3,.004*sign,.006*sign,0)
+    STROKE['pec_'+tag]=(0,.25*sign,.017*sign,.036*sign,0)
+    STROKE['pelvic_'+tag]=(0,.12*sign,.011*sign,.018*sign,0)
+
+
+def pose_script(actor):
+    words=[': ar-drive fish-speed@ aq-v / fish-clamp01 ;',
+           ': ar-stroke fish-ph-swim fish@ swap - fish-sin ;',
+           ': ar-rig-tick fish-phases .25 fish-ph-swim fish-advance fish-channels',
+           f'0 0 0 fish-place {actor} fish-put',
+           f'fish-a@ fish-body-b fish@ fish-body-c fish@ {actor} fish-orient']
+    names=list(joint_order())
+    for i,name in enumerate(names):
+        channels=['0']*3
+        if name in STROKE:
+            axis,delay,lo,hi,bias=STROKE[name]
+            phase=f'{delay} ar-stroke'
+            if name.startswith(('pec_', 'pelvic_', 'jaw')):
+                phase=f'fish-ph-pec fish@ {delay} - fish-sin'
+            value=f'{phase} ar-drive {hi-lo:.6f} * {lo} + *'
+            if bias: value+=f' ar-bend fish@ {bias} * +'
+            if name.startswith('pec_'):
+                value+=f' fish-brake fish@ {0.023 if name.endswith("near") else -0.023} * +'
+            channels[axis]=value
+        for axis,value in enumerate(channels):
+            words.append(f'{value} {800+3*i+axis} write-mailbox')
+    words.append(f'800 {len(names)*3} 8 {actor} deform-block 799 write-mailbox ;')
+    return '\n'.join(words)+'\n'
 
 
 def scripts(indices, parts, offsets, profile, config):
@@ -97,10 +259,6 @@ def scripts(indices, parts, offsets, profile, config):
             'fish-sway-yaw':.003,'fish-sway-pitch':.002}
     for name,value,_,_ in cf.TUNABLES:header+=word(name,tuning.get(name,value))
     for name,_ in cf.MAILBOXES:header+=word(name,cf.MB[name])
-    roles={'body':0,'tail':1,'dorsal':2,'pec-near':4,'pec-far':5}
-    for role,j in roles.items():
-        header+=word('fish-actor-'+role,indices['animal-00-'+parts[j]])
-        for axis,v in zip('xyz',offsets[j]):header+=word('fish-off-'+role+'-'+axis,v)
     header+=word('fish-actor-player',indices['Player'])
     state=['prev','mode','dart-t','dart-req','in-b','dx','dy','dz','vx','vy','vz','t1','cap','brake','flat','was-moving']
     steer=['yaw','yaw-w','yaw-t','pitch','pitch-w','pitch-t','roll','speed','cyc','burst','fx','fy','fz','pushed','lox','hix','loy','hiy','loz','hiz']
@@ -130,21 +288,7 @@ def scripts(indices, parts, offsets, profile, config):
     # Species controller extends shared input/trig/physics primitives only.
     motion=(Path(__file__).resolve().parent/'arowana_motion.fth').read_text()
     lib=re.sub(r': fish-dt\b.*?;', ': fish-dt INDEXOF_DELTA_TIME read-mailbox .05 min ;',lib,flags=re.S)
-    pose=': ar-rig-tick fish-phases .25 fish-ph-swim fish-advance fish-channels\n'
-    for j,name in enumerate(parts):
-        a=indices['animal-00-'+name]
-        pose+=f' 0 0 0 fish-place {a} fish-put\n'
-        pose+=f' fish-a@ fish-body-b fish@ fish-body-c fish@ {a} fish-orient\n'
-        fin_phase='fish-ph-swim fish@'
-        fin_amp='.025 fish-speed@ aq-v / fish-clamp01 .04 * +'
-        if j==0:fin_amp='0'
-        if j in (4,5):
-            fin_phase='fish-ph-pec fish@'+(' fish-pec-lag +' if j==5 else '')
-            fin_amp='.025 fish-brake fish@ .09 * + fish-yaw-rate fish@ '+('.35' if j==4 else '-.35')+' * + 0 max .15 min'
-        if j in (6,7):fin_amp='.012'
-        if j in (8,9):fin_amp='.005'
-        pose+=f' fish-ph-swim fish@ .012 fish-speed@ aq-v / fish-clamp01 .18 * + ar-bend fish@ {fin_phase} {fin_amp} {TAIL_X:.7f} {NOSE_X:.7f} {a} swim-deform\n'
-    pose+=';\n'
+    pose=pose_script(indices['animal-00-ar_body'])
     camera="""
 : ar-camera-tick
  aq-zone-d2 aq-in-b fish@
@@ -175,14 +319,3 @@ def scripts(indices, parts, offsets, profile, config):
         return '\n'.join(': '+name+' '+' '.join(body.split())+' ;'
                          for name,body in definitions if name in needed)+'\n'+entry+'\n'
     return compact(base,'ar-player-tick'),compact(base+pose+camera,'ar-rig-tick ar-camera-tick'),values
-
-
-def fin_uv(name, point):
-    x,y,z=(v/MODEL_SCALE for v in point)
-    if name=='ar_body':return 0,0
-    if name=='ar_tail':tip=(-2.26-x)/.99
-    elif name in ('ar_dorsal','ar_anal'):tip=(abs(z)-.43)/.40
-    elif name.startswith('ar_pec_'):tip=(abs(y)-.30)/.64
-    elif name.startswith('ar_pelvic_'):tip=(abs(y)-.30)/.32
-    else:tip=(x-2.66)/.59
-    return max(0,min(1,(x+3.25)/5.94)),max(0,min(1,tip))

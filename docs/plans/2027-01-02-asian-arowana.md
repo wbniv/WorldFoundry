@@ -4,11 +4,23 @@
 
 Make the fish recognizable from across the room. In close-up, show individual scale rims, the hinge of the gill cover and fine branching rays. Keep the open tank and give the fish a quiet, deeper background.
 
-![Before · the current release card shows the blunt head, tiled scales and separated fins](2027-01-02-asian-arowana/before.webp)
+![World Foundry engine frame with the jade and gold skin, ray fins and overhead light](../release-2/media/aquarium_arowana.webp)
+
+The new model uses one armature, 12 joints and three procedural textures. The engine returned zero for each sampled pose and the tail angle changed during the turn. The card above comes from the running WebGL level. The old card below used only flat material colours.
+
+![Before · the previous release card shows the blunt head, tiled scales and separated fins](2027-01-02-asian-arowana/before.webp)
+
+## Wireframes and joint placement
+
+![Side and overhead projections of the actual mesh, plus the skeleton coloured by dominant bone](2027-01-02-asian-arowana/wireframe.svg)
+
+The [wireframe generator](2027-01-02-asian-arowana/draw.py) reads the same sections, fins and pivots as Blender. The first view shows the skin and fin grids. The second separates the paired joints. In the third, each colour follows the dominant bone weight. The white links connect pivots, including the two barbels that coincide in profile.
+
+Open the [editable Blender file](../../wflevels/aquarium_arowana/arowana.blend). Select **Arowana** in Pose Mode to inspect the hierarchy. Play frames 1–48 to preview the cruise stroke. The runtime adjusts its cadence with speed, banks through turns and spreads the pectorals while braking.
 
 ## Shape first
 
-The [original model](../../wflevels/aquarium_tanks/arowana.py) overlaps two ellipsoids, then lays little polygon fans over the flanks. Its room texture directory is empty. In the side view the dorsal and anal fins appear to float above and below the tail.
+The original model used overlapping ellipsoids and polygon fans. The [replacement](../../wflevels/aquarium_tanks/arowana.py) has 9,436 triangles before export and one skinned actor.
 
 1. Loft one continuous skin through the narrow tail stalk, broad shoulder and tapered jaw. Lift the lower lip past the mouth slit and anchor both barbels there. Sculpt a cheek plate, nostrils and inset amber eyes with dark pupils and small highlights on both sides.
 2. Start each fin inside the body. Fan the caudal rays from a narrow base into a rounded, lightly scalloped trailing edge. Sweep the long pectorals back and out. Keep the dorsal behind the midpoint and the anal fin longer.
@@ -20,17 +32,17 @@ Combine the ten regions into a single skinned actor. Keep the invisible player i
 
 | Bone chain | Pivot and weights | Motion |
 |---|---|---|
-| Head → spine → peduncle → tail | Blend adjacent joints through the flank and median fins. The head carries the eye, cheek and upper lip. | Send a delayed sweep down the body. Increase amplitude with speed and bias it into the turn. |
+| Head → spine → waist → peduncle → tail | Blend adjacent joints through the flank and median fins. The head carries the eye, cheek and upper lip. | Send a delayed sweep down the body. Increase amplitude with speed and bias it into the turn. |
 | Left and right pectoral and pelvic fins | Put each hinge inside its socket and blend out from the root. | Scull out of phase. Spread the pectorals under braking. |
 | Jaw → paired barbels | Pivot the lower lip at the mouth corner. Parent the barbels to the jaw. | A small breathing cycle lifts the jaw and carries both barbels with it. |
 
-Derive channel order from the armature and record the mapping. Send one complete kind-8 pose block per tick. Check normalized weights, joint limits, envelope clearance through the stroke, a moving channel and a zero return status in the actual engine. Keep pure rotation in the bones and world travel on the actor.
+The [actor map](../../wflevels/aquarium_arowana/actor-map.json) records the parent-first joint order. Mailboxes 800–835 hold the 36 rotation channels. Mailbox 799 reports the result. Send one complete kind-8 pose block per tick. Check normalized weights, joint limits, envelope clearance through the stroke, a moving channel and a zero return status in the actual engine. Keep pure rotation in the bones and world travel on the actor.
 
 ## Use the texture page
 
-The [Aquarium player](../../wflevels/aquarium-wf_args.txt) has 1,024 × 1,024 room slots. Pack the following maps together, leaving space for alignment and adjusting after checking the packed rectangles. Give the invisible player a plain collision hull so permanent memory does not duplicate the skin.
+The [Aquarium player](../../wflevels/aquarium-wf_args.txt) has 1,024 × 1,024 room slots. The three maps pack into one 1,024 × 768 atlas. The single-room packer puts it in permanent memory and shares its coordinates with the room. The invisible player uses a separate plain hull.
 
-| Map | Target pixels | Paint |
+| Map | Packed source pixels | Paint |
 |---|---|---|
 | Body | 1,024 × 512 | Stagger large overlapping scales along the curved flank. Vary each centre slightly, with a jade back, blue-green pockets, warm gold rims, a lateral line and a pearl belly. Fade into the cheek. |
 | Fins | 512 × 256 | Copper and vermilion membranes, radiating ribs, thin branches, a darker edge and a pale rim. Follow the moving mesh from root to tip. |

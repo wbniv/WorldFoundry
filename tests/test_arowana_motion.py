@@ -29,7 +29,7 @@ def vm(tmp_path_factory):
     constants.update({f'JOYSTICK_BUTTON_{k}':1<<i for i,k in enumerate('ABCDEFGHIJK')})
     constants.update({f'JOYSTICK_BUTTON_{k}':1<<i for i,k in enumerate(('UP','DOWN','RIGHT','LEFT'),11)})
     definitions=bootstrap+'\n'+''.join(f': {k} {v} ;\n' for k,v in constants.items())
-    definitions+=": read-mailbox 128 sys ; : write-mailbox 129 sys ; : write-actor-mailbox 130 sys ; : read-actor-mailbox 152 sys ; : swim-deform 173 sys ; : r@ ' lit , 0 , ' pickr , ; immediate\n"
+    definitions+=": read-mailbox 128 sys ; : write-mailbox 129 sys ; : write-actor-mailbox 130 sys ; : read-actor-mailbox 152 sys ; : deform-block 182 sys ; : r@ ' lit , 0 , ' pickr , ; immediate\n"
     mapping=json.loads((ROOT/'wflevels/aquarium_arowana/actor-map.json').read_text())
     spec=importlib.util.spec_from_file_location('ar_config',ROOT/'wflevels/aquarium_arowana/config.py')
     c=importlib.util.module_from_spec(spec);spec.loader.exec_module(c)
@@ -43,7 +43,7 @@ def vm(tmp_path_factory):
         dp.write_text(definitions+director.rsplit('\n',2)[0]+'\n')
         result=subprocess.run([str(binary),str(pp),str(dp),str(mapping['indices']['Player']),str(mapping['indices']['Director'])],input=trace,text=True,capture_output=True)
         assert result.returncode==0,result.stderr
-        names=['scenario','frame','x','y','z','vx','vy','vz','yaw','yaw_rate','yaw_target','pitch','pitch_rate','pitch_target','roll','speed','cool','turn','radius','yaw_cap','error','state','room','bend','dart','mode','neutral','push','phase','pec_phase','dy','wave_phase','wave_amp','wave_bend','fin_amp','dt']
+        names=['scenario','frame','x','y','z','vx','vy','vz','yaw','yaw_rate','yaw_target','pitch','pitch_rate','pitch_target','roll','speed','cool','turn','radius','yaw_cap','error','state','room','bend','dart','mode','neutral','push','phase','pec_phase','dy','tail_z','waist_z','peduncle_z','pectoral_x','dt']
         return [dict(zip(names,map(float,row))) for row in csv.reader(io.StringIO(result.stdout))]
     return run
 
@@ -152,3 +152,11 @@ def test_small_inward_heading_change_cannot_freeze_at_a_wall(vm):
     assert_safe(rows)
     assert rows[79]['x']<14 and rows[79]['y']<9
     assert rows[79]['speed']>1
+
+
+def test_skin_receives_a_travelling_stroke_and_braking_fin(vm):
+    rows = vm('reset 1 0 0 6 0\nstep 50 0 .025\nstep 75 8192 .025\nstep 80 16384 .025\n')
+    for key in ('tail_z','waist_z','peduncle_z','pectoral_x'):
+        assert max(r[key] for r in rows) - min(r[key] for r in rows) > .01
+    assert max(abs(r['tail_z']) for r in rows[65:125]) > 2*max(abs(r['tail_z']) for r in rows[:50])
+    assert any(r['waist_z'] * r['tail_z'] < 0 for r in rows)

@@ -7,14 +7,19 @@
 static zf_ctx player_vm, director_vm;
 static float global[7000], actors[64][7000];
 static int current_actor, player, director;
-static float deform[64][7];
+static int posed;
 zf_input_state zf_host_sys(zf_ctx*c,zf_syscall_id id,const char*w) {
  int index,a;
  if(id==128){index=zf_pop(c);zf_push(c,index<1900?global[index]:actors[current_actor][index]);}
  else if(id==129){index=zf_pop(c);float v=zf_pop(c);if(index<1900)global[index]=v;else actors[current_actor][index]=v;}
  else if(id==130){a=zf_pop(c);index=zf_pop(c);float value=zf_pop(c);if(a<0||a>=64||index<0||index>=7000){fprintf(stderr,"Invalid write actor=%d mb=%d value=%g\n",a,index,value);exit(1);}actors[a][index]=value;}
  else if(id==152){a=zf_pop(c);index=zf_pop(c);zf_push(c,index<1900?global[index]:actors[a][index]);}
- else if(id==173){a=zf_pop(c);for(int i=6;i>=0;i--)deform[a][i]=zf_pop(c);}
+ else if(id==182){
+  a=zf_pop(c);int kind=zf_pop(c), count=zf_pop(c), first=zf_pop(c);
+  if(a!=10 || kind!=8 || count!=36 || first!=800 || posed++){fprintf(stderr,"Bad POSE block\n");exit(1);}
+  for(int i=0;i<count;i++)if(!isfinite(global[first+i]) || fabs(global[first+i])>.1){fprintf(stderr,"Invalid joint\n");exit(1);}
+  zf_push(c,0);
+ }
  else {fprintf(stderr,"Unexpected syscall %d\n",id);exit(1);}
  return ZF_INPUT_INTERPRET;
 }
@@ -38,16 +43,15 @@ int main(int argc,char**argv){
    for(int i=0;i<frames;i++){
     current_actor=player;actors[player][1907]=dt;actors[player][1909]=bits;eval(&player_vm,"ar-player-tick");
     for(int j=0;j<3;j++)actors[player][3009+j]+=actors[player][3018+j]*dt;
-    current_actor=director;actors[director][1907]=dt;actors[director][1909]=bits;eval(&director_vm,"ar-rig-tick ar-camera-tick");
+    posed=0;current_actor=director;actors[director][1907]=dt;actors[director][1909]=bits;eval(&director_vm,"ar-rig-tick ar-camera-tick");
     printf("%d,%d",scenario,frame++);
     for(int j=0;j<3;j++)printf(",%.9g",actors[player][3009+j]);
     for(int j=0;j<3;j++)printf(",%.9g",actors[player][3018+j]);
     for(int j=740;j<=747;j++)printf(",%.9g",global[j]);
     for(int j=762;j<=769;j++)printf(",%.9g",global[j]);
     printf(",%.9g,%.9g,%.9g,%.9g,%.9g,%.9g,%.9g",global[702],global[701],global[761],global[753],global[635],global[608],global[706]);
-    for(int a=1;a<64;a++)if(deform[a][6]!=0){
-     printf(",%.9g,%.9g,%.9g,%.9g",deform[a][0],deform[a][1],deform[a][2],deform[a][4]);break;
-    }
+    if(posed!=1){fprintf(stderr,"Missing pose\n");return 1;}
+    printf(",%.9g,%.9g,%.9g,%.9g",global[835],global[829],global[832],global[815]);
     printf(",%.9g\n",dt);
    }
   }

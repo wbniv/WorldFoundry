@@ -7,7 +7,7 @@ source scripts/level-build.sh
 wf_level_build "$0" "$@"
 # One-button remote plus desktop depth keys; touch can still be selected explicitly.
 export TANK_PROFILE="${TANK_PROFILE:-remote}"
-blender --background --python-exit-code 1 --python wflevels/aquarium_arowana/generate.py
+blender --background --factory-startup -t 3 --python-exit-code 1 --python wflevels/aquarium_arowana/generate.py
 bash wftools/wf_blender/build_level_binary.sh aquarium_arowana
 # The About card (name, version, picture), after the level's other payloads
 python3 scripts/aquarium_about.py aquarium_arowana wflevels/aquarium_arowana-standalone.iff wflevels/aquarium_arowana-standalone.iff
