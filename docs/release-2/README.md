@@ -42,7 +42,7 @@ python3 docs/release-2/media.py
 
 ## Playable preview
 
-The [release page](https://preview.worldfoundry.org/v2/) shows 92 feature cards and opens screenshots. **Demos** in the navigation and **Play in browser** lead to the [playable gallery](https://preview.worldfoundry.org/v2/play/), which lists demos first and then features with launch targets. **What’s new** returns to the full release page. The game frame loads from `play/engine/` only after a card is activated.
+The [release page](https://preview.worldfoundry.org/v2/) shows 91 feature cards and opens screenshots. **Demos** in the navigation and **Play in browser** lead to the [playable gallery](https://preview.worldfoundry.org/v2/play/), which lists demos first and then features with launch targets. **What’s new** returns to the full release page. The game frame loads from `play/engine/` only after a card is activated.
 
 The private deploy task stages [the player](play/stage.mjs) using the sibling site's installed browser-game-player package. Build the current web runtime with `task build-web -- --out /build/gallery-web` from the repository root. Refresh that build after engine changes or edits to the nine [preloaded levels](../../CMakeLists.txt#L1333). Run `task deploy-preview DRY_RUN=true` to check the package. When opening the original HTML from disk, **Demos** opens a separate offline screenshot gallery. **Play in browser** links to the public player.
 
@@ -52,7 +52,7 @@ Visible demo IDs select their own standalone IFFs. Each interactive feature has 
 
 Build the [dedicated levels](../../wflevels/feature_studies/) before staging. Run `python3 wflevels/build-study.py` with Blender and the level tools installed to build all 34 studies, including the two Android studies. Pass one or more IDs to build just those. For an incremental build use `task levels-build -- --only study_saturn,study_fan`. Each optional producer writes its standalone IFF to `build/feature-studies/`.
 
-The local gallery has 73 demos and 33 playable features. Baseline level opens the [actual starter level](../../wflevels/baseline/README.md) shared with the Baseline demo. First footprint remains disabled in the catalog. The other 32 features have dedicated browser studies. The catalog's `buttons` entries bind the shared player's on-screen controls to each study's actual inputs. **Remote lighthouse** needs a paired Android session. Its level and cover are available for testing. Leave its web entry disabled until the [TV checks](../../wflevels/feature_studies/README.md#android-tv) are complete.
+The local gallery has 73 demos and 32 playable features. Baseline level opens the [actual starter level](../../wflevels/baseline/README.md) shared with the Baseline demo. First footprint remains disabled in the catalog. The other 32 features have dedicated browser studies. The catalog's `buttons` entries bind the shared player's on-screen controls to each study's actual inputs. **Remote lighthouse** needs a paired Android session. Its level and cover are available for testing. Leave its web entry disabled until the [TV checks](../../wflevels/feature_studies/README.md#android-tv) are complete.
 
 ### Music
 

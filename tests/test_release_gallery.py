@@ -66,7 +66,7 @@ def test_gallery_art_and_languages():
             'sound-banks', 'short-menu-presses', 'local-ci', 'blender-test-matrix', 'individual-game-apps',
             'frame-rate-mailbox', 'show-framerate', 'soundfont-subsets',
             'desktop-navigation', 'hold-to-repeat', 'smoke-detail',
-            'device-performance-tiers', 'mailbox-writes'} <= disabled
+            'device-performance-tiers', 'mailbox-writes', 'about-sheets'} <= disabled
     for menu in ('clocks-menu', 'aquarium-menu', 'advent-menu', 'main-cd', 'smb-menu'):
         for line in (ROOT / 'wflevels' / (menu + '.manifest')).read_text().splitlines():
             if line.startswith('level '):

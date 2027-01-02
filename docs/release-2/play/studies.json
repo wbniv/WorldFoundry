@@ -80,13 +80,13 @@
     }
   },
   "study_saturn": {
-    "title": "Pocket Saturn",
+    "title": "Soda fizz",
     "enabled": true,
-    "description": "Four brass shapes project a ringed planet onto a workshop wall.",
-    "hint": "Move the lamp with ← →. ↑ reveals the trick. Space switches shadows. ↓ aligns the planet.",
+    "description": "A bubble shadow rises through three dark hoops on a citrus soda sign.",
+    "hint": "Steer the rising shadow with ← →. Pass through the rings. ↑ shows the lamp. Space switches shadows. ↓ restarts the automatic run.",
     "buttons": {
       "ArrowUp": "View",
-      "ArrowDown": "Align",
+      "ArrowDown": "Auto",
       "Space": "Shadow"
     }
   },

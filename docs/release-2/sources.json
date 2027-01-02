@@ -3,6 +3,7 @@
     "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/4k-support.svg"
   },
   "about-sheets": {
+    "enabled": false,
     "quality": 90,
     "source": "docs/diagnostics/about-pages-2026-12-21/monastery_village-landscape.png",
     "width": 1120
@@ -224,10 +225,15 @@
     "width": 1200
   },
   "calculated-shadows": {
-    "crop": "1606x450+0+990",
-    "quality": 92,
-    "source": "docs/plans/2026-12-25-engine-lighting/engine.png",
-    "width": 1200
+    "inputs": [
+      "wflevels/feature_studies/scene.py",
+      "wflevels/feature_studies/generate.py",
+      "wflevels/build-study.py",
+      "wflevels/feature_studies/study_saturn.py",
+      "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt",
+      "wflevels/feature_studies/capture.py"
+    ],
+    "source": "docs/release-2/captures/studies/study_saturn.webp"
   },
   "calculated-shadows-diagram": {
     "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/calculated-shadows.svg",
