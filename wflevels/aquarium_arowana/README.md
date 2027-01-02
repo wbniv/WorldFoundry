@@ -27,4 +27,4 @@ python3 -m pytest -q tests/test_arowana_motion.py tests/test_aquarium_arowana.py
 bash wflevels/aquarium_arowana/run.sh
 ```
 
-The screensaver uses the same model and substitutes an automatic input driver. The [original motion study](../../docs/plans/2026-10-02-asian-arowana.md) documents the earlier device tests. The new rig still needs a separate TV run.
+The screensaver uses the same model and substitutes an automatic input driver. The [original motion study](../../docs/plans/2026-10-02-asian-arowana.md) documents the earlier device tests. See the [matched TV runs](../../docs/plans/2027-01-02-arowana-swimming.md#tv-steering-check--2-january-2027) for the new rig.

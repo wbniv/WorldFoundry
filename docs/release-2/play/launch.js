@@ -52,7 +52,9 @@ function launch({card,button,img,image,id,zoom}){
   const status=find('[role=status]'), retry=find('.retry'), still=find('.still');
   find('strong').textContent=launchTitles[id];
   const origin=img.getBoundingClientRect();
-  const slot=card.getBoundingClientRect();
+  const place={top:scrollY,width:innerWidth,restoration:history.scrollRestoration};
+  const cover=find('.cover'), surround=find('.surround');
+  const rows=[];
   const animations=[];
   let player, timeout, arrived=false, drawn=false, closing=false, attempt=0, flight;
   const duration=reduced ? 0 : 680;
@@ -61,7 +63,11 @@ function launch({card,button,img,image,id,zoom}){
     animations.push(a);
     return a;
   }
-  if(!reduced){
+  function layoutRows(opening){
+    if(reduced) return;
+    const slot=card.getBoundingClientRect();
+    rows.length=0;
+    surround.replaceChildren();
     const edge=innerWidth<700 ? 10 : 22;
     const gap=parseFloat(getComputedStyle(card.parentNode).gap);
     for(const neighbor of card.parentNode.children){
@@ -71,29 +77,30 @@ function launch({card,button,img,image,id,zoom}){
       const copy=neighbor.cloneNode(true);
       copy.querySelector('img').loading='eager';
       Object.assign(copy.style,{position:'absolute',left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
-      find('.surround').append(copy);
-      if(neighbor===card){
-        animate(copy,[{opacity:1},{opacity:0}],170);
-        continue;
-      }
+      surround.append(copy);
+      const selected=neighbor===card;
       let x=0,y=0;
-      if(r.top<slot.top-1) y=Math.min(0,edge-slot.top+gap);
+      if(selected) x=0;
+      else if(r.top<slot.top-1) y=Math.min(0,edge-slot.top+gap);
       else if(r.top>slot.top+1) y=Math.max(0,innerHeight-edge-slot.bottom-gap);
       else if(r.left<slot.left) x=edge-slot.left+gap;
       else x=innerWidth-edge-slot.right-gap;
-      animate(copy,[{transform:'none',opacity:1},{transform:'translate('+x+'px,'+y+'px)',opacity:.48}],600);
+      const away={transform:'translate('+x+'px,'+y+'px)',opacity:selected?0:.48};
+      rows.push({copy,selected,away});
+      if(opening) animate(copy,[{transform:'none',opacity:1},away],selected?170:600);
+      else Object.assign(copy.style,away);
     }
   }
+  layoutRows(true);
   poster.src=currentPhoto(card,img);
   poster.alt=img.alt;
   document.body.append(layer);
   layer.showModal();
   // Put the page back ourselves. The browser's own restoring can land over a hundred pixels off.
-  const place={top:scrollY,width:innerWidth};
   history.scrollRestoration='manual';
   history.pushState({galleryLevel:id},'');
   function position(){
-    const rect=find('.cover').getBoundingClientRect();
+    const rect=cover.getBoundingClientRect();
     const ratio=(img.naturalWidth || 16)/(img.naturalHeight || 9);
     const fitted=r=>Math.min(r.width,r.height*ratio);
     const source=closing ? img.getBoundingClientRect() : origin;
@@ -170,34 +177,58 @@ function launch({card,button,img,image,id,zoom}){
   function close(fromHistory=false,showStill=false){
     if(closing) return;
     closing=true;
-    if(innerWidth===place.width) window.scrollTo({top:place.top,behavior:'instant'});
-    else card.scrollIntoView({block:'center',behavior:'instant'});
     session.abort();
+    clearTimeout(timeout);
+    player?.pause();
     galleryAudio?.close();
     window.galleryAudio=null;
-    layer.classList.remove('live','landed');
-    layer.classList.add('leaving');
-    dispose();
-    const remember=()=>setTimeout(()=>{if(!currentLevel || currentLevel===session) history.scrollRestoration='auto'});
-    if(!fromHistory && history.state?.galleryLevel===id){
-      window.addEventListener('popstate',remember,{once:true});
-      history.back();
-    }else remember();
-    const finish=()=>{
+    if(!fromHistory && history.state?.galleryLevel===id) history.back();
+
+    function finish(){
       layer.close();
       layer.remove();
       currentLevel=null;
+      history.scrollRestoration=place.restoration;
       button.focus({preventScroll:true});
       if(showStill) zoom.click();
-    };
-    if(reduced) return finish();
-    flight.effect.setKeyframes([{transform:position()},{transform:'none'}]);
-    for(const a of animations){
-      a.onfinish=null;
-      a.playbackRate=-680/440;
-      a.play();
+      // Let the browser paint the gallery before tearing down WebGL.
+      requestAnimationFrame(dispose);
     }
-    Promise.all(animations.map(a=>a.finished)).then(finish);
+    if(innerWidth===place.width) window.scrollTo({top:place.top,behavior:'instant'});
+    else card.scrollIntoView({block:'center',behavior:'instant'});
+    if(reduced) return finish();
+
+    // Freeze an interrupted opening before measuring the untransformed screen.
+    const style=node=>{
+      const {transform,opacity}=getComputedStyle(node);
+      return {transform,opacity};
+    };
+    const start=style(cover), bar=find('.level-bar'), barStart=style(bar);
+    const live=layer.classList.contains('live');
+    for(const row of rows) row.start=style(row.copy);
+    for(const a of animations){a.onfinish=null;a.cancel()}
+    layer.classList.add('leaving');
+    layer.classList.remove('landed');
+    // A rotation or a changed browser toolbar can move the destination.
+    if(innerWidth!==place.width || scrollY!==place.top) layoutRows(false);
+    const delay=live?100:0;
+    const timing={delay,duration:420,fill:'both',easing:'cubic-bezier(.42,0,.2,1)'};
+    const destination=position();
+    if(live){
+      cover.animate([{opacity:start.opacity},{opacity:1}],{duration:delay,fill:'both'});
+      host.animate([{opacity:1},{opacity:0}],{duration:delay,fill:'both'});
+    }
+    bar.animate([{opacity:barStart.opacity},{opacity:0}],{duration:110,fill:'both'});
+    for(const {copy,selected,start,away} of rows){
+      const frames=[start||away,{transform:'none',opacity:1}];
+      if(selected) frames.splice(1,0,{...frames[0],offset:.76});
+      copy.animate(frames,timing);
+    }
+    cover.animate([{transform:start.transform},{transform:destination}],timing);
+    // Blend into the actual cards, including the original badges and canvas.
+    const fade=layer.animate([{opacity:1},{opacity:0}],
+      {delay:delay+310,duration:110,fill:'both',easing:'ease-in-out'});
+    fade.onfinish=finish;
   }
   find('.return').onclick=()=>close();
   retry.onclick=start;
@@ -206,8 +237,7 @@ function launch({card,button,img,image,id,zoom}){
   window.addEventListener('popstate',()=>close(true),{signal});
   window.addEventListener('resize',()=>{
     if(!arrived) animations.forEach(a=>a.finish());
-    // Cloned rows were measured in the previous orientation.
-    find('.surround').hidden=true;
+    layoutRows(false);
   },{signal});
   start();
 }

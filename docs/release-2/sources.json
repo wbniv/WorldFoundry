@@ -388,8 +388,13 @@
   },
   "dome": {
     "quality": 86,
-    "source": "wflevels/dome/screenshots/2026-06-13-planetarium-dome.png",
-    "width": 860
+    "source": "docs/release-2/captures/dome.png",
+    "width": 860,
+    "inputs": [
+      "wflevels/dome-standalone.iff",
+      "docs/release-2/play/studio.mjs",
+      "docs/release-2/play/mount-studio.mjs"
+    ]
   },
   "dutch_cuckoo_village": {
     "quality": 86,
@@ -425,15 +430,26 @@
     "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/fennel.svg"
   },
   "filelight": {
-    "crop": "590x330+109+78",
+    "crop": "1180x650+209+134",
     "quality": 86,
-    "source": "wflevels/filelight/screenshots/2026-06-13-m2-perbranch-hue.png",
-    "width": 860
+    "source": "docs/release-2/captures/filelight.png",
+    "width": 860,
+    "inputs": [
+      "wflevels/filelight-standalone.iff",
+      "docs/release-2/play/studio.mjs",
+      "docs/release-2/play/mount-studio.mjs"
+    ]
   },
   "filesys": {
     "quality": 86,
-    "source": "wflevels/filesys/screenshots/2026-06-13-p2-retrofit-parity.png",
-    "width": 860
+    "source": "docs/release-2/captures/filesys.png",
+    "width": 860,
+    "inputs": [
+      "wflevels/filesys-standalone.iff",
+      "docs/release-2/play/studio.mjs",
+      "docs/release-2/play/mount-studio.mjs"
+    ],
+    "crop": "900x460+347+196"
   },
   "forth": {
     "inputs": [
@@ -1156,8 +1172,13 @@
   },
   "treemap": {
     "quality": 86,
-    "source": "wflevels/treemap/screenshots/2026-06-13-squarified-treemap-dense.png",
-    "width": 860
+    "source": "docs/release-2/captures/treemap.png",
+    "width": 860,
+    "inputs": [
+      "wflevels/treemap-standalone.iff",
+      "docs/release-2/play/studio.mjs",
+      "docs/release-2/play/mount-studio.mjs"
+    ]
   },
   "triple_axis_tourbillon": {
     "quality": 86,

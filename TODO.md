@@ -8,8 +8,6 @@
 
 - [ ] Revise the **Browser player** card on the World Foundry 2.0 release page. [Card definition](docs/release-2/features.js) · [Current artwork](docs/release-2/media/browser_player.webp)
 
-- [ ] Seed the data views with sample data so each view opens with something interesting to explore.
-
 - [ ] **Walden Ducks** · Animate the feet paddling and make swimming and turns more realistic. Match foot strokes to forward motion, gliding and changes of direction. [Level plan](docs/plans/2026-12-23-walden-ducks-level.md)
 
 - [ ] Decide whether to keep the **About sheets** card on the World Foundry 2.0 release page. Review [Cabinet of wonders](docs/plans/2027-01-02-feature-studies.md) alongside the card.

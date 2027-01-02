@@ -1,4 +1,5 @@
 // Preview adapter for the shared player. Keep the engine and its preload files intact.
+import {mountStudio} from './mount-studio.js';
 import {pairedView} from './paired-view.js';
 import {studies} from './studies.js';
 import {drawMeter} from './meter.js';
@@ -84,8 +85,9 @@ export function createAdapter(){
         async onRuntimeInitialized(){
           try{
             if(bytes){
-              const data=await bytes;
-              if(!data) return;
+              const level=await bytes;
+              if(!level) return;
+              const data=mountStudio(level,window.FS);
               // Emscripten callMain prepends the program name to its argument array.
               controls=id==='impasto_study' || id==='study_pair'
                 ? pairedView(canvas,id,data,config.arguments.slice(),error)
