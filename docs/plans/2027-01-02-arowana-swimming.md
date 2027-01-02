@@ -10,7 +10,16 @@ Keep one fish, the bare tank and the freedom to do very little. There is no scor
 
 ## Result
 
-At 30 Hz the [recorded turn](2027-01-02-arowana-swimming/turn-path.tsv) separates the passes by **48.7 cm** after four seconds, up from 19.7 cm. Leftward speed exceeded 5 cm/s after 2.10 s and the fish aligned after 3.50 s. The controller tests cover 20, 30 and 60 Hz. The browser replay included a reversal, dive and recovery without a rejected pose or a corrective push at the sampled frames. The desktop engine passed 165 samples across six directions, reversals, corner recovery and button sequences. Matched TV runs and hands-on feedback are still pending.
+At 30 Hz the [recorded turn](2027-01-02-arowana-swimming/turn-path.tsv) separates the passes by **48.7 cm** after four seconds, up from 19.7 cm. Leftward speed exceeded 5 cm/s after 2.10 s and the fish aligned after 3.50 s. The controller tests cover 20, 30 and 60 Hz. The browser replay included a reversal, dive and recovery without a rejected pose or a corrective push at the sampled frames. The desktop engine passed 165 samples across six directions, reversals, corner recovery and button sequences. Both TV runs completed. Hands-on feedback is still pending.
+
+### TV steering check · 2 January 2027
+
+| On-screen FPS | Start · 16 s | Turning · 22.9 s | Coasting · 27 s | After dive · 33 s |
+|---|---:|---:|---:|---:|
+| Cast1 · J‑86053922683a | 57.8 | 59.6 | 58.3 | 64.6 |
+| Cast2 · J‑fbeb222bab7b | 38.7 | 30.1 | 29.9 | 30.1 |
+
+These are four counter readings per device, insufficient to identify frame spikes or the slowest repeatable stretch. Both devices ran the same Aquarium release APK (digest prefix `262ace708e4f`) with the default steering settings and automatic camera. The coordinator selected Asian Arowana, held Right from 18 to 21 s, Left from 21.1 to 26.1 s and Down from 29 to 30.8 s. Both captures show the fish facing right at the start, turning in the wider camera, coasting left after release and settling lower in the tank.
 
 ## Original baseline
 
