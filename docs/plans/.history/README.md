@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/b9f4c31f9) | Mark music playback with notes and track Walden Ducks movement |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/52fec5b8d) | Plan music for the sound-reactive demos in the WF 2.0 gallery, with a working browser prototype |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/26c726a0f) | Park the audio-reactive demo plan |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/57371ce13) | Plan a one-press demo of the audio-reactive screensavers with public domain music; close the Gompa horns |
@@ -263,6 +264,10 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+b9f4c31f9	author	Will Norris
+b9f4c31f9	added	1
+b9f4c31f9	deleted	0
+b9f4c31f9	files	1
 52fec5b8d	author	Will Norris
 52fec5b8d	added	1
 52fec5b8d	deleted	0
