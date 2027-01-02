@@ -55,6 +55,12 @@ Keep the [existing controls](../../wflevels/aquarium_arowana/README.md#controls)
 
 Use the existing `ArowanaSettings` mechanism for independent live comparisons of turn width, trailing bend and elevated start on reset. Keep Speed at Normal for the reference runs and preserve current defaults until review. Test a framing change on its own switch if needed. No new engine or renderer work is planned.
 
+## Update the A3 poster
+
+Keep the two credited photographs, anatomy plate, historical range map and research references. Replace the speculative motion strip with a World Foundry capture of the new fish and an overhead track from the same 30 Hz reversal as the table. Label the simulation, identify the 65 cm model and explain the turn in plain language. Use the measured path from the rebuilt controller. Reserve the 48 cm sketch for this plan.
+
+Regenerate the [offline poster](../reference/asian-arowana-poster/poster.html), [print PDF](../reference/asian-arowana-poster/asian-arowana-a3.pdf) and [preview](../reference/asian-arowana-poster/poster.png). Check image loading, panel fit, photo credits and the single 297 × 420 mm page. Keep the poster separate from the playable web gallery.
+
 ## Acceptance
 
 - Repeat the reversal at 20, 30 and 60 Hz. Aim for 40–55 cm of separation at four seconds in clear water. Retain the current response limits of under three seconds to exceed 5 cm/s leftward and under 4.5 seconds to align. Reverse in both directions and interrupt at a quarter, half and three quarters of the turn.

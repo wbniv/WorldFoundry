@@ -1,0 +1,10 @@
+| Date | Change |
+|------|--------|
+| [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/5b2dc3de9) | Plan player-guided arowana turns using measured swim paths |
+
+<!--history-meta v1
+5b2dc3de9	author	Will Norris
+5b2dc3de9	added	67
+5b2dc3de9	deleted	0
+5b2dc3de9	files	1
+-->
