@@ -1,0 +1,14 @@
+CPU only, normalized scanlines at 59.94 Hz / 1125 scanlines per refresh
+first=416.89 scanlines vertices=6737 storage=1018240 bytes
+seed=0 forks=80 twigs=316 signature=b39b0eab
+seed=42 forks=88 twigs=440 signature=62d5dfde
+seed=43 forks=78 twigs=303 signature=2b655926
+seed=298 forks=81 twigs=325 signature=a6112699
+seed=65535 forks=80 twigs=326 signature=85f04e4b
+seed=371 forks=79 twigs=317 signature=cdea5438
+seed=49152 forks=82 twigs=327 signature=c7df8bc1
+build100 n=60 median=190.10 p95=209.95 max=254.70 scanlines
+build75 n=60 median=882.62 p95=938.37 max=1018.52 scanlines
+build50 n=60 median=741.18 p95=769.55 max=783.86 scanlines
+reseed n=60 median=153.98 p95=163.93 max=177.88 scanlines
+blend n=600 median=16.65 p95=20.96 max=43.93 scanlines
