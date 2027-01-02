@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tests"))
 import level_modules  # noqa: E402
 
-L, climb, PA, tl, town = level_modules.load("monastery_village", "layout", "climb", "paths", "timeline", "town")
+L, climb, PA, tl, town, mani = level_modules.load("monastery_village", "layout", "climb", "paths", "timeline", "town", "mani")
 WALKERS = ("CaravanYak0", "CaravanYak1", "CaravanYak2", "Herder", "PackYak", "Villager0", "Villager1")
 CELL = {"CaravanYak0": L.CARAVAN_CELLS[0], "CaravanYak1": L.CARAVAN_CELLS[1], "CaravanYak2": L.CARAVAN_CELLS[2],
         "Herder": L.CARAVAN_CELLS[3], "PackYak": L.PACK_CELL, "Villager0": L.VILLAGER_CELL0, "Villager1": L.VILLAGER_CELL0 + 1}
@@ -29,8 +29,9 @@ class World:
               "Lit", "Lamps", "WheelTurn", "WheelPart", "String", "Line", "TerracesOptimized", "TerraceSidesSmall", "MillWheel")
 
     def __init__(self, extra=()):
-        a, b, c, self.names = [], [], [], []
-        for name, (mesh, at, _) in town.build().models.items():
+        a, b, c, self.names, self.cells = [], [], [], [], {}
+        for name, (mesh, at, cell) in town.build().models.items():
+            self.cells[name] = cell
             if name.startswith(self.MOVERS) and not name.startswith("Snowcaps") or name.startswith("House") and "Block" not in name:
                 continue
             t = math.tau * HEADINGS.get(name, 0.0)
@@ -45,6 +46,17 @@ class World:
         self.e1, self.e2 = b - self.a, c - self.a
         self.lo = np.minimum(np.minimum(self.a, b), c) - 1e-6
         self.hi = np.maximum(np.maximum(self.a, b), c) + 1e-6
+
+    def showing(self, cells):
+        """This world with only the clockface these cells show: the dial and the four prayer wheels share one place on the
+        tower and the Clockface setting draws one of them (mani.py)."""
+        off = {n for n, c in self.cells.items() if c in CLOCKFACE_CELLS and not cells[c]}
+        keep = np.array([n not in off for n in self.names])
+        w = object.__new__(World)
+        w.names, w.cells = [n for n in self.names if n not in off], self.cells
+        for k in ("a", "e1", "e2", "lo", "hi"):
+            setattr(w, k, getattr(self, k)[keep])
+        return w
 
     def hit(self, p, q):
         """(distance, mesh name, its outer side?) of the first surface on the straight line from p to q, or None."""
@@ -74,6 +86,8 @@ class World:
 
 
 HEADINGS = town.build().headings
+CLOCKFACE_CELLS = {L.DIAL_CELL, L.DIALLIT_CELL, L.RACK_CELL} | {mani.FIRST_CELL + 10 * s + n for s, (count, _) in enumerate(mani.SLOTS) for n in range(count)}
+DIAL, WHEELS = 0, 1                                             # the Clockface setting
 
 
 @pytest.fixture(scope="module")
@@ -207,22 +221,38 @@ def test_no_two_walkers_meet(houses):
 
 # ---- the show -------------------------------------------------------------------------------------------------------
 DANCER_H, DANCER_HEAD, DANCER_CHEST = 2.05, 1.62, 1.25          # town.py dancer(): the hat's tip, the mask's centre, the sleeves
-SHOW_MIN = {"dial": .20, "Drummer": .075, "Cymbalist": .075}    # of picture height, at the farthest; every dancer .08
+SHOW_MIN = {"dial": .20, "wheel": .18, "Drummer": .075, "Cymbalist": .075}    # of picture height, at the farthest; every dancer .08
+CLOCK_FROM = {"the hour show at 10:00": 20.0, "the hour show at 12:00": 20.0}      # the pull-back from the yak; 0 elsewhere
 SOLO = ("the solo dance at :45", 10, 45, 0.0, 12.0)
 SHOW = (("the hour show at 10:00", 10, 0, 0.0, 30.0), ("the hour show at 12:00", 12, 0, 0.0, 30.0), ("the drummers at :30", 10, 30, 0.0, 12.0), SOLO)
 
 
-def show_sight(world, segments=SHOW, back=0.0):
+def framed(cam, look, p):
+    """Is the point inside the 16:9 picture of a camera at cam looking at look?"""
+    f, d = np.subtract(look, cam), np.subtract(p, cam)
+    right = np.cross(f, (0, 0, 1))
+    up = np.cross(right, f)
+    ahead = d @ f / np.linalg.norm(f)
+    half = ahead * math.tan(math.radians(30))
+    return ahead > 0 and abs(d @ right) / np.linalg.norm(right) < half * 16 / 9 and abs(d @ up) / np.linalg.norm(up) < half
+
+
+def show_sight(world, segments=SHOW, back=0.0, face=DIAL):
     """(blocked sightlines, sizes too small) from timeline.py's own camera every half second of the shows; `back` moves
-    the camera that many metres back along its view."""
+    the camera that many metres back along its view. The clock counts while it is in the picture: the hour show opens on
+    the calling yak with the clock behind the camera (layout.py YAK_CLOSE), and must show it from CLOCK_FROM on."""
     tan = math.tan(math.radians(30))
-    blocked, sizes = [], {}
+    blocked, sizes, drawn = [], {}, {}
     for seg, hr, mi, s0, s1 in segments:
         for i in range(int((s1 - s0) * 2) + 1):
             s = s0 + i / 2
-            w, cells = tl.frame(hr, mi, s, wheels=L.PRAYER_WHEELS_MAX, houses=L.HOUSES_MAX)
+            w, cells = tl.frame(hr, mi, s, wheels=L.PRAYER_WHEELS_MAX, houses=L.HOUSES_MAX, effects={"Clockface": face})
+            on = frozenset(c for c in CLOCKFACE_CELLS if cells[c])
+            if on not in drawn:
+                drawn[on] = world.showing(cells)
             cam, look = ([w[n, a] for a in "xyz"] for n in ("Camera", "LookAt"))
             n = math.dist(cam, look)
+            look = [k - (k - c) / n * back for c, k in zip(cam, look)]
             cam = [c - (k - c) / n * back for c, k in zip(cam, look)]
             targets = []
             for k in range(L.DANCERS):
@@ -231,23 +261,31 @@ def show_sight(world, segments=SHOW, back=0.0):
                     if y < L.HALL[1] - .2:                              # out of the doorway
                         targets += [(f"Dancer{k}", (x, y, z + DANCER_HEAD), DANCER_H, .25), (f"Dancer{k}", (x, y, z + DANCER_CHEST), DANCER_H, .3)]
             if targets or cells[L.DRUM_CELL]:
-                targets.append(("dial", (L.DIAL["x"], L.DIAL["y"], L.DIAL["z"]), 2 * L.DIAL["r"], .15))
+                if L.DIAL_CELL in on:
+                    targets.append(("dial", (L.DIAL["x"], L.DIAL["y"], L.DIAL["z"]), 2 * L.DIAL["r"], .15))
+                if L.RACK_CELL in on:                                   # each wheel's digit, on the front of its drum
+                    targets += [("wheel", (L.DIAL["x"] + x, L.DIAL["y"] - 1.65 - 1.5, L.DIAL["z"]), 5.28, .1) for _, x in mani.SLOTS]
             for who in ("Drummer", "Cymbalist"):
                 if cells[L.DRUM_CELL] and w[who, "y"] < L.HALL[1] - .2:
                     targets.append((who, (w[who, "x"], w[who, "y"], w[who, "z"] + 1.55), 1.7, .25))
             for who, p, h, stop in targets:
+                if who in ("dial", "wheel") and not framed(cam, look, p):
+                    if s >= CLOCK_FROM.get(seg, 0):
+                        blocked.append((seg, s, who, "outside the picture"))
+                    continue
                 d = math.dist(cam, p)
                 sizes.setdefault(who, []).append(h / (2 * d * tan))
-                k = world.hit(cam, [c + (q - c) * (1 - stop / d) for c, q in zip(cam, p)])
+                k = drawn[on].hit(cam, [c + (q - c) * (1 - stop / d) for c, q in zip(cam, p)])
                 if k:
                     blocked.append((seg, s, who, k[1]))
     return blocked, {w: min(v) for w, v in sizes.items() if min(v) < SHOW_MIN.get(w, .08)}
 
 
-def test_the_show_keeps_the_dial_and_dancers_in_clear_sight(world):
+@pytest.mark.parametrize("face", (DIAL, WHEELS), ids=("dial", "wheels"))
+def test_the_show_keeps_the_dial_and_dancers_in_clear_sight(world, face):
     """Will, 2026-12-03: "have we verified that the clock and dancers are visible (mostly closely)? last time the view was
     too far away AND obstructed by the prayer wheels"."""
-    blocked, small = show_sight(world)
+    blocked, small = show_sight(world, face=face)
     assert not blocked, (len(blocked), blocked[:8])
     assert not small, small
 
@@ -256,11 +294,15 @@ def test_the_show_check_can_fail(world):
     w, _ = tl.frame(10, 45, 6.0, wheels=L.PRAYER_WHEELS_MAX, houses=L.HOUSES_MAX)
     cam = [w["Camera", a] for a in "xyz"]
     m = [(a + b) / 2 for a, b in zip(cam, (L.DIAL["x"], L.DIAL["y"], L.DIAL["z"]))]
-    fake = ("a board in the way", ((m[0] - 2, m[1], m[2] - 2), (m[0] + 2, m[1], m[2] - 2), (m[0], m[1], m[2] + 3)))
+    fake = ("a board in the way", ((m[0] - 9, m[1], m[2] - 2), (m[0] + 9, m[1], m[2] - 2), (m[0], m[1], m[2] + 9)))
     at6 = ((SOLO[0], 10, 45, 6.0, 6.0),)
     assert not show_sight(world, at6)[0]
     assert any(b[2:] == ("dial", "a board in the way") for b in show_sight(World([fake]), at6)[0])
+    assert any(b[2:] == ("wheel", "a board in the way") for b in show_sight(World([fake]), at6, face=WHEELS)[0])
+    yak = (("the yak's close shot", 10, 0, 6.0, 6.0),)                  # no CLOCK_FROM of its own, so the clock is missed
+    assert {b[2:] for b in show_sight(world, yak)[0]} >= {("dial", "outside the picture")}
     assert {"dial", "Dancer0"} <= set(show_sight(world, (SOLO,), back=40.0)[1])
+    assert "wheel" in show_sight(world, (SOLO,), back=40.0, face=WHEELS)[1]
 
 
 def test_the_still_view_shows_the_dial_large_enough():
