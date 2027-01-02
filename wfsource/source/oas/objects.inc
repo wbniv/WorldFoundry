@@ -172,6 +172,8 @@
 #include "crabtankssettings.hp"
         	
 #include "mexicanvillagesettings.hp"
+        	
+#include "ragdollpilesettings.hp"
 
 
 

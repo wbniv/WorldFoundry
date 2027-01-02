@@ -39,6 +39,29 @@ Mailbox 730 counts the shots and 740 holds the launch height. Write a height to 
 
 `capture.py study_striker` takes the poster 31 frames after a low shot, on a fixed clock. The original [studio render](../../docs/plans/2026-12-31-world-foundry-2-card-artwork/jolt-physics.webp) uses reflective materials. The WF version uses a shaded floor and an enamel mark to show the ball spinning.
 
+## Ragdoll pile
+
+Jointed human figures fall in one column onto a ruined yard, after Jolt's sample [160 Ragdolls in a Pile](https://www.youtube.com/watch?v=pwyCW0yNKMA). Left and right circle the pile, Space lets the muscles go limp or hold again, and Down drops a new pile. The page's slider picks 1 to 160 figures.
+
+To use ragdolls or rigid bodies in another level, follow [Add physics to a level](../../docs/howto/physics-actors.md).
+
+[The level](study_ragdoll_pile.py) spawns one figure per frame from five templates with different clothes. Each starts where it would be after falling since the start of the drop, so the column arrives as if it had been released at once. The number of figures and **Hold pose** are live settings (`RagdollPileSettings`); changing the number starts a new drop. Mailbox 730 counts the figures. Write a number to 736 to ask for that many.
+
+When a physics step takes longer than the 1/60 s it simulates, the engine runs one step per frame and the pile falls in slow motion. The page then shows the speed.
+
+The figure and the yard come from Jolt's sample data. They were made for Horizon Zero Dawn, and Guerrilla Games released them under [Jolt's MIT license](JOLT-ASSETS-LICENSE.txt). To make them again after building the [converter](../../wftools/jolt_assets/README.md):
+
+```sh
+assets=engine/vendor/jolt-physics-5.5.0/Assets
+"$tool" figure "$assets/Human.tof" wflevels/feature_studies/human.json "$assets"/Human/dead_pose{1,2,3,4}.tof
+"$tool" ground "$assets/terrain2.bof" build/ground.json 30
+blender -b --factory-startup --python wflevels/feature_studies/pile_ground.py -- build/ground.json wflevels/feature_studies/pile_ground.json
+```
+
+[pile_ground.py](pile_ground.py) reduces the yard from 187,000 triangles to 35,000. It flattens flat sides and drops pieces that are too small to see at their distance. The yard is a `statplat`, because a `platform` collides as its bounding box.
+
+`capture.py --gpu study_ragdoll_pile` takes the poster with 160 figures on a fixed clock.
+
 ## How a level works
 
 - [generate.py](generate.py) runs in a fresh Blender scene. A module named after the target builds the actors and returns zForth source. [scene.py](scene.py) resolves actor names only after construction and exports the scene through the regular Blender add-on. The ray shares the tested rig and mesh from [the POSE example](../../tests/fixtures/pose_ray/generate.py).

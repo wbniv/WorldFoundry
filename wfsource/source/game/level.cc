@@ -1045,6 +1045,28 @@ Level::Level
 		}
 	}
 
+#ifdef PHYSICS_ENGINE_JOLT
+	// Make the physics world big enough for everything this level can have moving
+	// at once. Any spawned actor may be a copy of any rigid template.
+	{
+		unsigned moving = 0, largestTemplate = 0;
+		for ( index = 1; index < _levelData->objectCount; ++index )
+		{
+			_ObjectOnDisk* objdata = ( _ObjectOnDisk* )( (( char * )_levelData ) + objArray[index] );
+			const _Actor* oad = (const _Actor*)( objdata + 1 );
+			const _Movement* movement = (const _Movement*)_commonBlock->GetBlockPtr( oad->moveblocPageOffset );
+			const unsigned parts = movement->Mobility == MOBILITY_RAGDOLL ? kJoltRagdollMaxParts
+				: movement->Mobility == MOBILITY_RIGID_BOX || movement->Mobility == MOBILITY_RIGID_BALL ? 1 : 0;
+			if ( oad->TemplateObject )
+				largestTemplate = std::max( largestTemplate, parts );
+			else
+				moving += parts;
+		}
+		moving += largestTemplate * unsigned( numTempObjects );
+		JoltSizeWorld( moving, unsigned( _levelData->objectCount + numTempObjects ) );
+	}
+#endif
+
 	for ( index = 1; index < _levelData->objectCount; ++index )
 	{
 		DBSTREAM1( cflow <<"Level::Level: reading object #" << index << std::endl; )
@@ -1641,7 +1663,8 @@ Level::update(Scalar deltaTime)
 #ifdef PHYSICS_ENGINE_JOLT
 	// Advance the Jolt simulation before WF movement prediction so that Jolt
 	// gravity and collision response are folded into the starting pose each frame.
-	JoltWorldStep(LevelClock().Delta().AsFloat());
+	{ wf_profile::Scope physicsProfile(wf_profile::Physics);
+	JoltWorldStep(LevelClock().Delta().AsFloat(), !FakeFrameRate.AsBool()); }
 #endif
     PredictPosition(GetActiveRooms().GetObjectIter(ROOM_OBJECT_LIST_UPDATE), LevelClock());
 	DBSTREAM2( cflow << "Level::update: detecting collisions" << std::endl; )

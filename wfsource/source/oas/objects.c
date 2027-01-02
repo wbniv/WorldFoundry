@@ -337,6 +337,10 @@ ConstructOadObject(int32 type, const SObjectStartupData* startData)
 			if(!(startData->objectData->oadFlags & (1<<OADFLAG_TEMPLATE_OBJECT))) 
 				object = OadMexicanVillageSettings(startData); 
 			break;
+        	case Actor::RagdollPileSettings_KIND:
+			if(!(startData->objectData->oadFlags & (1<<OADFLAG_TEMPLATE_OBJECT))) 
+				object = OadRagdollPileSettings(startData); 
+			break;
 
 
 
@@ -646,6 +650,9 @@ ConstructTemplateObject(int32 type, const SObjectStartupData* startData)
 			break;
         	case Actor::MexicanVillageSettings_KIND:
 			object = OadMexicanVillageSettings(startData); 
+			break;
+        	case Actor::RagdollPileSettings_KIND:
+			object = OadRagdollPileSettings(startData); 
 			break;
 
 

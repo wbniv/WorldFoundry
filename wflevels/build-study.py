@@ -35,6 +35,8 @@ def build(name):
         .read_text()
         .replace("pose_ray", name)
     )
+    if name == "study_ragdoll_pile":
+        wrapper = wrapper.replace("'OBJD' 1000000l", "'OBJD' 8000000l")
     (directory / (name + "-standalone.iff.txt")).write_text(wrapper)
     subprocess.run(
         ["bash", ROOT / "wftools/wf_blender/build_level_binary.sh", name],

@@ -72,7 +72,7 @@ def build():
         "tick 300 = if 3 -5 3 {Extra} spawn-template 791 write-mailbox 2 INDEXOF_KEYFRAME 791 read-mailbox write-actor-mailbox",
         "  6 -5 6 {Extra} spawn-template 792 write-mailbox then",
         "tick 320 = if 0 INDEXOF_ALIVE 791 read-mailbox write-actor-mailbox 0 791 write-mailbox then",
-        # 120 more, one at a time: the world holds 44 humans, so none may be left behind.
+        # 120 more, one at a time: the world holds fewer than 90 humans, so none may be left behind.
         "tick 450 > tick 5 mod 0 = & if 0 -14 2 {Extra} spawn-template 793 write-mailbox then",
         "tick 450 > tick 5 mod 4 = & 793 read-mailbox 0 > & if 0 INDEXOF_ALIVE 793 read-mailbox write-actor-mailbox 0 793 write-mailbox then",
         "-777 . tick .",

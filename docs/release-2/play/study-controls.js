@@ -180,6 +180,31 @@ function diveConsole() {
   };
 }
 
+// The slider asks for a number of figures in mailbox 736. The level stores it in
+// its settings and drops a new pile. Physics never skips a step: when a step takes
+// longer than 1/60 s the engine runs one per frame, so the pile falls more slowly.
+function ragdollPile() {
+  const bar = strip();
+  const label = document.createElement('span');
+  const gauge = slider('Number of figures',1,160);
+  gauge.step = '1';
+  gauge.value = '10';
+  gauge.onchange = () => window.Module._wf_write_mailbox(736,gauge.valueAsNumber);
+  bar.append(label,gauge);
+  let frames = 0, since = performance.now(), slow = '';
+  return () => {
+    const now = performance.now();
+    if (++frames && now-since>1000) {
+      const speed = frames*1000/(now-since)/60;
+      slow = gauge.valueAsNumber>10 && speed<.9 ? ' · slow motion, about '+speed.toFixed(speed<.1 ? 2 : 1)+'× speed' : '';
+      frames = 0;
+      since = now;
+    }
+    const text = gauge.value+(gauge.value==='1' ? ' figure' : ' figures')+slow;
+    if (label.textContent!==text) label.textContent = text;
+  };
+}
+
 function blockStack() {
   const canvas = document.getElementById('canvas');
   canvas.style.cursor = 'crosshair';
@@ -294,6 +319,7 @@ export function studyControls(id, data, load, study) {
   if (id==='study_impact') return transport();
   if (id==='study_depth') return {tick:diveConsole()};
   if (id==='study_hatchery') return hatchery();
+  if (id==='study_ragdoll_pile') return {tick:ragdollPile()};
   if (id==='study_striker') blockStack();
   if (id==='study_cabinet') cabinet(data);
   if (id==='study_flipbook') recording();

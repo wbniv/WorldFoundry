@@ -97,6 +97,15 @@ void JoltBodySetLinVelocity(uint32_t handle, const Vector3& vel);
 // A rotation write also stops a rigid body's spin. Static bodies ignore it.
 
 // ---------------------------------------------------------------------------
+// Call while a level loads, before its first actor. `moving` counts the rigid
+// bodies and ragdoll parts the level can hold at once, `others` its remaining
+// actors. With none moving the level gets the standard world: 1024 bodies, one
+// thread. Crowds get a larger world and, from kJoltThreadedBodies moving bodies,
+// two more threads where the platform has them. Results do not depend on threads.
+inline constexpr unsigned kJoltThreadedBodies = 100;
+void JoltSizeWorld(unsigned moving, unsigned others);
+
+// ---------------------------------------------------------------------------
 // Call once after all level actors have been constructed (end of Level::Level).
 // Builds Jolt's static broadphase tree so CharacterVirtual queries can find static bodies,
 // and starts the fixed-step clock from zero so every load of a level runs alike.
@@ -106,7 +115,9 @@ void JoltStartLevel();
 // Per-frame step.  Call once per game frame BEFORE movement prediction.
 // dt is the game's variable delta time in seconds; internally subdivides
 // into fixed 1/60 s substeps (max 4) to protect against spiral-of-death.
-void JoltWorldStep(float dt);
+// With slowMotion, a step that takes longer than it simulates drops the rest of the
+// backlog. That depends on the machine's speed, so a fixed-rate run must not use it.
+void JoltWorldStep(float dt, bool slowMotion);
 
 // ---------------------------------------------------------------------------
 // CharacterVirtual — one per MOBILITY_PHYSICS actor (player, physics NPCs).

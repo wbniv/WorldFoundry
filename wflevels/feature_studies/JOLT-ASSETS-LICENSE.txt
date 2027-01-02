@@ -1,0 +1,20 @@
+human.json and pile_ground.json are converted from the Jolt Physics 5.5.0 sample assets
+Human.tof, Human/dead_pose*.tof and terrain2.bof. Jolt's notice for them, then its license:
+
+The following assets were taken from Horizon Zero Dawn:
+
+terrain1.bof and terrain2.bof contain the 'Mothers Heart' scene
+convex_hulls.bin contains point clouds used as the source for convex hulls
+heightfield1.bin contains a single 'tile' of terrain data
+Human.tof and Human/*.tof contain the Aloy ragdoll setup and a couple of sample animations mapped onto the ragdoll
+
+Permission was granted by Guerrilla Games to release this under the same MIT license as the rest of the project.
+----
+
+Copyright 2021 Jorrit Rouwe
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

@@ -19,6 +19,9 @@ PAGE = """
 import {drawMeter} from './meter.js';
 // The stack poster shows a low shot 31 frames after launch, on a fixed clock.
 const stack = location.hash==='#study_striker';
+// The pile poster shows 160 figures with the last ones still falling.
+const pile = location.hash==="#study_ragdoll_pile";
+const posterFrame = stack ? 92 : pile ? 300 : 2;
 const canvas=document.querySelector('canvas');
 const meter=drawMeter(canvas);
 const name=location.hash.substring(1)+'-standalone.iff';
@@ -27,7 +30,7 @@ window.framesDrawn=0;
 window.Module={canvas,noInitialRun:true,
   onRuntimeInitialized(){
     Module.FS_createDataFile('/'+name,null,bytes,true,true,true);
-    Module.callMain(['-L/'+name,'-width=960','-height=540','--no-fps',...(stack ? ['-rate60'] : []),...(window.overrides || [])]);
+    Module.callMain(['-L/'+name,'-width=960','-height=540','--no-fps',...(stack || pile ? ['-rate60'] : []),...(pile ? ['--property=RagdollPileSettings.Figures=160'] : []),...(window.overrides || [])]);
   },
   postMainLoop(){
     if(stack && window.framesDrawn===60) Module._wf_write_mailbox(741,.74);
@@ -40,7 +43,7 @@ window.Module={canvas,noInitialRun:true,
       window.matches=window.reference===canvas.toDataURL();
       window.wantComparison=false;
     }
-    if(++window.framesDrawn===(stack?92:2)) window.poster=canvas.toDataURL('image/webp',.94);
+    if(++window.framesDrawn===posterFrame) window.poster=canvas.toDataURL('image/webp',.94);
   }
 };
 const game=document.createElement('script');
@@ -82,7 +85,7 @@ def run(browser, name, *, overrides=(), inspect=None, save=True):
     tab.add_init_script("window.overrides=" + json.dumps(overrides))
     try:
         tab.goto("http://localhost/#" + name)
-        tab.wait_for_function("window.poster && window.framesDrawn >= 4", timeout=60000)
+        tab.wait_for_function("window.poster && window.framesDrawn >= 4", timeout=300000)
         start = tab.evaluate("Module._wf_read_mailbox(710)")
         tab.wait_for_function(
             "t => Module._wf_read_mailbox(710)>t", arg=start, timeout=12000
@@ -128,11 +131,17 @@ def run(browser, name, *, overrides=(), inspect=None, save=True):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("ids", nargs="*")
+    parser.add_argument(
+        "--gpu", action="store_true", help="draw with the graphics card"
+    )
     args = parser.parse_args()
     POSTERS.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as api:
         browser = api.chromium.launch(
-            channel="chrome", args=["--enable-unsafe-swiftshader"]
+            channel="chrome",
+            args=["--enable-gpu", "--ignore-gpu-blocklist", "--use-angle=gl-egl"]
+            if args.gpu
+            else ["--enable-unsafe-swiftshader"],
         )
         for name in args.ids or [
             key

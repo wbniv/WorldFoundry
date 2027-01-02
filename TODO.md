@@ -2,7 +2,8 @@
 
 ## Open
 
-- [wip T5] **Reusable Jolt physics, then Ragdoll Pile on top of it.** Rigid box and ball actors, then ragdoll actors, then 160 figures as `study_ragdoll_pile`. Will approved the engine changes on 2 January. Steps A (rigid bodies, Block stack) and B (ragdoll actors) are done; step C (level-sized limits, three cores, the study) is next, in worktree `reusable-jolt`. [Interface](docs/plans/2027-01-02-jolt-interface.md) · [study](docs/plans/2027-01-02-feature-studies.md#ragdoll-pile)
+- [T3] **Reusable Jolt physics: what is left.** Try Block stack on cast2 with the remote, then prove reuse with a moving platform that carries loose crates. Steps A to C are done. [Interface](docs/plans/2027-01-02-jolt-interface.md#later)
+- [T3] **Stop a release engine that spawns too many actors.** Past **Number Of Temporary Objects** a debug build stops with a message. A release build leaves an actor that the level does not own (`Level::AddObject` in `wfsource/source/game/level.cc`).
 
 - [ ] Decide whether to keep the **About sheets** card on the World Foundry 2.0 release page. Review [Cabinet of wonders](docs/plans/2027-01-02-feature-studies.md) alongside the card.
 
@@ -367,6 +368,7 @@
 
 ## Done
 
+- ✅ 2027‑01‑02 — [ragdoll-pile] Up to 160 ragdolls in one level; 10 run live on cast1. See [plan](docs/plans/2027-01-02-jolt-interface.md#step-c--ragdoll-pile).
 - ✅ 2027‑01‑02 — [gallery-music] Music in the four sound-reactive demos, confirmed by Will on a real phone. See [plan](docs/plans/2027-01-02-gallery-music.md).
 - ✅ 2027‑01‑02 — [gallery-place] Closing a gallery demo returns to the same spot on a phone, also after turning it. See [plan](docs/plans/2027-01-02-gallery-music.md).
 - ✅ 2027-01-02 — [gompa-horns] Long horns beside either clockface, swelling every quarter; on cast1 and cast2. See [plan](docs/plans/2027-01-02-gompa-long-horns.md).

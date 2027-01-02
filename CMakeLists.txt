@@ -42,6 +42,12 @@ set(WF_REL_OPT      "-O3;-flto=thin" CACHE STRING "Release optimisation + LTO fl
 set(WF_JOLT_OPT     "-O2"            CACHE STRING "Optimisation (+ LTO) flags for Jolt TUs")
 set(WF_WEB_LINK_OPT "-O3;-flto=thin" CACHE STRING "Release link-time optimisation flags for the web build")
 set(WF_WEB_EXTRA_LINK ""             CACHE STRING "Extra emcc link options for the web build (list)")
+# Jolt's web code is SSE that Emscripten translates to WebAssembly SIMD. Every file that sees
+# Jolt's headers must agree, so the flags are global. Browsers: Chrome 91, Firefox 89, Safari 16.4.
+option(WF_WEB_SIMD "Web build: WebAssembly SIMD" ON)
+if(EMSCRIPTEN AND WF_WEB_SIMD)
+    add_compile_options(-msimd128 -msse4.2)
+endif()
 option(WF_REST_API        "REST API box PoC (HTTP runtime-mutation debug)" ON)
 option(WF_DEBUG_BRIDGE    "TCP/JSON debug bridge — level-design + AI-agent debugging (Blender live edit, etc.). Independent of WF_ENABLE_EDITOR." ON)
 option(WF_TELEPORT_UBSAN "Instrument room transitions for teleport regression diagnostics" OFF)
@@ -1316,6 +1322,8 @@ elseif(EMSCRIPTEN)
         -sMIN_WEBGL_VERSION=2
         -sMAX_WEBGL_VERSION=2
         -sALLOW_MEMORY_GROWTH=1
+        # Jolt's ragdoll solver needs more than Emscripten's 64 KB default.
+        -sSTACK_SIZE=8388608
         -sEXIT_RUNTIME=0
         # callMain: the shell gates engine start on a click (Module.noInitialRun);
         # requestFullscreen: the shell's fullscreen button. Both must be exported.
@@ -2333,8 +2341,7 @@ if(WF_ENABLE_WEB_EDITOR AND EMSCRIPTEN)
         -sALLOW_MEMORY_GROWTH=1
         -sEXIT_RUNTIME=0
         # ImGui's recursive draw + the engine StepFrame run on one stack; the 64 KB
-        # emscripten default overflows on the first editor frame. wf_game (shallower
-        # per-frame depth) doesn't need this; the editor does. 8 MB ~ a desktop stack.
+        # emscripten default overflows on the first editor frame. 8 MB ~ a desktop stack.
         -sSTACK_SIZE=8388608
         -fexceptions
         # stringToNewUTF8/UTF8ToString are used by webrtc_web.cc's EM_JS bridge

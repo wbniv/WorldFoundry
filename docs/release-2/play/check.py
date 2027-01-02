@@ -51,6 +51,16 @@ def host_controls(page, frame, level):
         for shots in (1,2):
             frame.get_by_role('button', name='Fire', exact=True).click()
             engine.wait_for_function('n=>Module._wf_read_mailbox(730)===n && !Module._wf_read_mailbox(716)',arg=shots)
+    if level == 'study_ragdoll_pile':
+        engine.wait_for_function('Module._wf_read_mailbox(730)===10')
+        frame.get_by_role('button', name='Go limp', exact=True).click()
+        engine.wait_for_function('Module._wf_read_mailbox(734)===0 && !Module._wf_read_mailbox(716)')
+        gauge = bar.locator('input')
+        gauge.evaluate("el=>{el.value=3; el.dispatchEvent(new Event('change'))}")
+        engine.wait_for_function('Module._wf_read_mailbox(733)===3 && Module._wf_read_mailbox(730)===3')
+        bar.get_by_text('3 figures').wait_for()
+        frame.get_by_role('button', name='Drop again', exact=True).click()
+        engine.wait_for_function('Module._wf_read_mailbox(730)===3 && !Module._wf_read_mailbox(716)')
     if level == 'study_hatchery':
         bar.get_by_text('1 / 4 · Next shell blue').wait_for()
         frame.get_by_role('button', name='Shell', exact=True).tap()
@@ -127,7 +137,7 @@ def exercise(page, ids):
             m.text.lower().startswith(('zforth error', 'zforth compile error')) else None)
     page.set_default_timeout(45000)
     page.goto(SITE+'/v2/')
-    assert page.locator('#features article').count() == 92
+    assert page.locator('#features article').count() == 93
     assert not page.locator('#demos, script[src*="demos.js"], .playable, iframe, script[src*="launch.js"]').count()
     page.locator('#features .photo').first.click()
     page.locator('dialog[open] #close').click()

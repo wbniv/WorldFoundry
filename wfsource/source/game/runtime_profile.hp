@@ -11,7 +11,7 @@
 #include <ctime>
 #include <vector>
 namespace wf_profile {
-enum Section { Update, Actors, Director, Render, School, Pose, Animation, Total, Count };
+enum Section { Update, Actors, Director, Render, School, Pose, Animation, Physics, Total, Count };
 // Per-frame counters, indexed by wf_profile::count(k,n). The first six keep
 // their numeric values (existing callers pass literals; existing log parsers
 // read the names in this order), so new counters are only ever appended.
@@ -138,7 +138,7 @@ inline void fold_frame() {
     fprintf(stderr,"frame-window: start-ns=%lld end-ns=%lld\n",
         (long long)std::chrono::duration_cast<std::chrono::nanoseconds>(s.last.time_since_epoch()).count(),
         (long long)std::chrono::duration_cast<std::chrono::nanoseconds>(now.time_since_epoch()).count());
-    const char* names[]={"update","actors","director","render","school","pose","animation","total"};
+    const char* names[]={"update","actors","director","render","school","pose","animation","physics","total"};
     for(int k=0;k<Count;k++) {
         std::vector<double> values; double sum=0;
         for(const auto& f:s.frames){ values.push_back(f[k]); sum+=f[k]; }

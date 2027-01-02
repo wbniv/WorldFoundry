@@ -228,6 +228,16 @@
       "Space": "Fire"
     }
   },
+  "study_ragdoll_pile": {
+    "title": "Ragdoll pile",
+    "enabled": true,
+    "description": "Jointed figures fall into a heap in a ruined yard. Figure and yard from Horizon Zero Dawn, released with Jolt by Guerrilla Games.",
+    "hint": "Move the slider to choose how many figures fall. ← → circle the pile. Space lets the muscles go. ↓ drops the pile again.",
+    "buttons": {
+      "ArrowDown": "Drop again",
+      "Space": "Go limp"
+    }
+  },
   "study_hatchery": {
     "title": "Clockwork hatchery",
     "enabled": true,

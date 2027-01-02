@@ -31,6 +31,11 @@
 #include <Jolt/Core/Factory.h>
 #include <Jolt/Core/TempAllocator.h>
 #include <Jolt/Core/JobSystemSingleThreaded.h>
+#ifndef __EMSCRIPTEN__
+#include <Jolt/Core/JobSystemThreadPool.h>
+#include <thread>
+#endif
+#include <chrono>
 #include <Jolt/Physics/PhysicsSettings.h>
 #include <Jolt/Physics/PhysicsSystem.h>
 #include <Jolt/Physics/Collision/Shape/BoxShape.h>
@@ -134,7 +139,7 @@ static WFBPLayerInterface        gBPLayerInterface;
 static WFObjVsBPFilter           gObjVsBPFilter;
 static WFObjPairFilter           gObjPairFilter;
 static JPH::TempAllocatorImpl*   gTempAllocator = nullptr;
-static JPH::JobSystemSingleThreaded* gJobSystem = nullptr;
+static JPH::JobSystem*          gJobSystem = nullptr;
 static JPH::PhysicsSystem*       gPhysicsSystem = nullptr;
 static JPH::BodyInterface*       gBodyInterface = nullptr;
 
@@ -151,6 +156,9 @@ static const Vector3 kZeroVec = Vector3::zero;
 // file-scope constant so the pool-exhaustion log message can reference it
 // without re-querying the PhysicsSystem.
 static constexpr unsigned int kJoltBodyPoolMax = 1024;
+static unsigned int gBodyPool = 0;          // what the current world was made for
+static bool gThreaded = false;
+static JPH::EPhysicsUpdateError gShortage = JPH::EPhysicsUpdateError::None;    // already reported in this level
 
 // ---------------------------------------------------------------------------
 // Internal helpers
@@ -289,7 +297,7 @@ uint32_t JoltBodyCreateStatic(const Vector3& pos, const Euler& rot,
     if (!gPhysicsSystem) return kJoltInvalidBodyID;
     JPH::BodyID id = CreateJoltStaticBox(pos, rot, minPt, maxPt);
     if (id.IsInvalid()) {
-        DBSTREAM1( cerror << "jolt: body pool exhausted (max=" << kJoltBodyPoolMax
+        DBSTREAM1( cerror << "jolt: body pool exhausted (max=" << gBodyPool
             << "); returning kJoltInvalidBodyID for JoltBodyCreateStatic" << std::endl; )
         return kJoltInvalidBodyID;
     }
@@ -351,7 +359,7 @@ uint32_t JoltBodyCreateStaticMesh(const Vector3& pos,
 
     JPH::BodyID id = gBodyInterface->CreateAndAddBody(cfg, JPH::EActivation::DontActivate);
     if (id.IsInvalid()) {
-        DBSTREAM1( cerror << "jolt: body pool exhausted (max=" << kJoltBodyPoolMax
+        DBSTREAM1( cerror << "jolt: body pool exhausted (max=" << gBodyPool
             << "); returning kJoltInvalidBodyID for JoltBodyCreateStaticMesh" << std::endl; )
         return kJoltInvalidBodyID;
     }
@@ -576,7 +584,17 @@ void JoltBodySetLinVelocity(uint32_t handle, const Vector3& vel)
 
 static void UpdateVehicleCaches();   // forward decl — defined after character section
 
-void JoltWorldStep(float dt)
+// Jolt drops contacts when a limit is full, so things sink into each other.
+static void ReportShortage(JPH::EPhysicsUpdateError error)
+{
+    const auto fresh = JPH::EPhysicsUpdateError(uint32_t(error) & ~uint32_t(gShortage));
+    if (fresh == JPH::EPhysicsUpdateError::None) return;
+    gShortage = JPH::EPhysicsUpdateError(uint32_t(gShortage) | uint32_t(error));
+    std::fprintf(stderr, "jolt: the physics world (%u bodies) is out of room for contacts (error %u); some are ignored\n",
+                 gBodyPool, uint32_t(fresh));
+}
+
+void JoltWorldStep(float dt, bool slowMotion)
 {
     if (!gPhysicsSystem) return;
 
@@ -599,9 +617,14 @@ void JoltWorldStep(float dt)
     }
     while (gAccumulator >= kFixedStep && nSteps < kMaxSubsteps)
     {
-        gPhysicsSystem->Update(kFixedStep, 1, gTempAllocator, gJobSystem);
+        const auto start = std::chrono::steady_clock::now();
+        ReportShortage(gPhysicsSystem->Update(kFixedStep, 1, gTempAllocator, gJobSystem));
         gAccumulator -= kFixedStep;
         ++nSteps;
+        // When one step takes longer than the time it simulates, catching up only
+        // makes the next frame later. Drop the backlog: the crowd moves in slow motion.
+        if (slowMotion && std::chrono::duration<float>(std::chrono::steady_clock::now() - start).count() > kFixedStep)
+            gAccumulator = std::fmod(gAccumulator, kFixedStep);
     }
 
     // Refresh caches for all registered dynamic bodies.
@@ -1188,21 +1211,68 @@ void JoltStartLevel()
     )
 }
 
-void JoltBackendInit()
+static void DeleteWorld()
 {
+    delete gPhysicsSystem; gPhysicsSystem = nullptr;
+    delete gJobSystem;     gJobSystem     = nullptr;
+    delete gTempAllocator; gTempAllocator = nullptr;
+    gBodyInterface = nullptr;
+}
+
+static void MakeWorld(unsigned bodies, bool threaded)
+{
+    wflifetime::Scope worldOwner(wflifetime::Persistent);
     // 10 MB temp allocator (Jolt's recommended default); 1024 physics bodies;
     // large-enough body pairs / constraints. ContactConstraintManager grows
     // with body count + step substeps; 2 MB was not enough for snowgoons.
     // Bumped to 4096 on 2026-05-10 for qbert 1344-cube fan-out; reverted to
     // 1024 same day after Phase 1 cube consolidation dropped to 28 bodies.
-    gTempAllocator = new JPH::TempAllocatorImpl(10 * 1024 * 1024);
-    gJobSystem     = new JPH::JobSystemSingleThreaded(JPH::cMaxPhysicsJobs);
+    // A crowd touches itself everywhere. 160 piled figures (3,680 bodies) overran
+    // Jolt's own benchmark setting of 16 pairs and 4 contacts per body.
+    const unsigned scale = (bodies + kJoltBodyPoolMax - 1) / kJoltBodyPoolMax;
+    const bool crowd = scale > 1;
+    gTempAllocator = new JPH::TempAllocatorImpl(scale * 10 * 1024 * 1024);
+#ifndef __EMSCRIPTEN__
+    if (threaded)
+        gJobSystem = new JPH::JobSystemThreadPool(JPH::cMaxPhysicsJobs, JPH::cMaxPhysicsBarriers,
+                                                  int(std::min(2u, std::max(2u, std::thread::hardware_concurrency()) - 1)));
+    else
+#endif
+        gJobSystem = new JPH::JobSystemSingleThreaded(JPH::cMaxPhysicsJobs);
     gPhysicsSystem = new JPH::PhysicsSystem();
-    gPhysicsSystem->Init(kJoltBodyPoolMax, 0, 4096, 4096,
+    gPhysicsSystem->Init(bodies, 0, crowd ? bodies * 32 : 4096, crowd ? bodies * 8 : 4096,
                          gBPLayerInterface, gObjVsBPFilter, gObjPairFilter);
     gPhysicsSystem->SetGravity(JPH::Vec3(0.0f, 0.0f, -9.81f));
     gBodyInterface = &gPhysicsSystem->GetBodyInterface();
     gAccumulator   = 0.0f;
+    gBodyPool      = bodies;
+    gThreaded      = threaded;
+}
+
+void JoltSizeWorld(unsigned moving, unsigned others)
+{
+    gShortage = JPH::EPhysicsUpdateError::None;
+    const unsigned bodies = moving ? std::max(kJoltBodyPoolMax, moving + others) : kJoltBodyPoolMax;
+#ifdef __EMSCRIPTEN__
+    const bool threaded = false;
+#else
+    const bool threaded = moving >= kJoltThreadedBodies;
+#endif
+    if (!gPhysicsSystem) return;
+    if (gPhysicsSystem->GetNumBodies())
+    {
+        std::fprintf(stderr, "jolt: the previous level left %u bodies behind\n", gPhysicsSystem->GetNumBodies());
+        std::abort();
+    }
+    if (bodies == gBodyPool && threaded == gThreaded) return;
+    DeleteWorld();
+    MakeWorld(bodies, threaded);
+    std::fprintf(stderr, "jolt: world for %u bodies, %s\n", bodies, threaded ? "three threads" : "one thread");
+}
+
+void JoltBackendInit()
+{
+    MakeWorld(kJoltBodyPoolMax, false);
     gBodies.clear();
 #if SW_DBSTREAM
     // Route Jolt's own trace output onto the collision stream (debug only;
@@ -1220,10 +1290,7 @@ void JoltBackendShutdown()
     gBodies.clear();
     gCharacters.clear();
     gVehicles.clear();
-    delete gPhysicsSystem; gPhysicsSystem = nullptr;
-    delete gJobSystem;     gJobSystem     = nullptr;
-    delete gTempAllocator; gTempAllocator = nullptr;
-    gBodyInterface = nullptr;
+    DeleteWorld();
 }
 
 #endif // PHYSICS_ENGINE_JOLT

@@ -32,6 +32,10 @@ Rig preparation follows Jolt's sample loader for parent indices, stabilization a
 
 The file also lists the turn that each pose gives the root, in `roots`. A level applies it by turning the actor.
 
+## Make a ground mesh
+
+`ground scene destination.json reach` writes every collision triangle within `reach` metres of the origin, Z-up, with shared corners merged and the first triangle of each body listed in `bodies`. Simplify it before use; [pile_ground.py](../../wflevels/feature_studies/pile_ground.py) does that for the ragdoll pile.
+
 ## Time Jolt on a Chromecast
 
 [device_bench/build.sh](device_bench/build.sh) packs the rig, one pose and Terrain2 into a small app that times boxes and figures on one and three cores. Run it through the device coordinator and capture a frame once it says DONE. It is temporary: uninstall it afterwards. [Results from cast1](../../docs/plans/2027-01-02-jolt-interface.md#what-cast1-can-carry).

@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/16cc57417) | Let Jolt move actors: Rigid box and Rigid ball, with Block stack running from its level alone |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/cab87e631) | Bring the December studio stack to life with nine rounded cubes and a side-fired Jolt ball |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/88fe38690) | Fire a striped ball at a twelve-block stack with live Jolt physics in the gallery |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/afc89c17e) | Let visitors hatch and remove chicks by cup and replay a full hatchery |
@@ -8,6 +9,11 @@
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/ded16bc53) | Build 19 feature studies and measure culling, batching and lighting against identical WebGL frames |
 
 <!--history-meta v1
+16cc57417	author	Will Norris
+16cc57417	added	4
+16cc57417	deleted	4
+16cc57417	files	1
+16cc57417	body	Two new Mobility choices give any actor gravity, collisions and spin. Mass,\nfriction and elasticity reuse existing fields, and scripts act through the\nposition, rotation and speed mailboxes. Platforms carry and push rigid bodies.\nBlock stack no longer needs its separate browser simulation.\n\nThe physics clock starts from zero on each level load. Bad data (no mass, no\nsize, a full world) stops every build and names the actor.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPvBDrRFhhj8ZVgcfm
 cab87e631	author	Will Norris
 cab87e631	added	4
 cab87e631	deleted	4

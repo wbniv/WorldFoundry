@@ -108,6 +108,7 @@ OBJECTSHEADER
         OBJECTENTRY(CondoSettings,0)
         OBJECTENTRY(CrabTanksSettings,0)
         OBJECTENTRY(MexicanVillageSettings,0)
+        OBJECTENTRY(RagdollPileSettings,0)
 OBJECTSFOOTER
 
 @*============================================================================

@@ -102,6 +102,7 @@
         CondoSettings_KIND,
         CrabTanksSettings_KIND,
         MexicanVillageSettings_KIND,
+        RagdollPileSettings_KIND,
 
 
 

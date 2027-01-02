@@ -56,6 +56,7 @@ def run(tmp_path_factory):
     result = play(LEVEL, cycles=2)
     (tmp_path_factory.getbasetemp() / "engine.log").write_text(result.stdout)
     assert result.returncode == 0, result.stdout[-3000:]
+    assert "out of room" not in result.stdout
     level, frames = source(), []
     names, width = level.WATCH + level.SPAWNED, len(level.POSE)
     for block in re.findall(r"-777(?:\.0+)? (.*?)-778", result.stdout, re.S):

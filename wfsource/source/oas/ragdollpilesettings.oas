@@ -1,0 +1,13 @@
+@*============================================================================
+@* ragdollpilesettings.oas: how many figures fall in the Ragdoll Pile study and how.
+@* A change takes effect with the next drop. Plan: docs/plans/2027-01-02-feature-studies.md
+@*============================================================================
+
+TYPEHEADER(Ragdoll Pile Settings,RagdollPileSettings)
+    @include settings.inc
+    PROPERTY_SHEET_HEADER(Pile,1)
+    TYPEENTRYINT32(Figures,,1,160,10,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"How many figures fall. Large piles play in slow motion")
+    TYPEENTRYBOOLEAN(Hold pose,,1,SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Muscles hold the starting pose. Off lets every joint go limp")
+    PROPERTY_SHEET_FOOTER
+    @include global_settings.inc
+TYPEFOOTER

@@ -1,0 +1,15 @@
+#ifndef _RagdollPileSettings_HP
+#define _RagdollPileSettings_HP
+#include "actor.hp"
+class RagdollPileSettings : public Actor {
+public:
+    RagdollPileSettings(const SObjectStartupData* startupData);
+    virtual ~RagdollPileSettings() {}
+    virtual EActorKind kind() const;
+    virtual void update();
+    virtual bool CanRender() const;
+    virtual bool CanUpdate() const;
+    virtual void OnPropertiesChanged(const std::uint32_t*, size_t) override {}
+};
+Actor* OadRagdollPileSettings(const SObjectStartupData* startupData);
+#endif

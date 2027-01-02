@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/855a5337b) | Add ragdoll actors: a rigged mesh whose joints Jolt moves |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/16cc57417) | Let Jolt move actors: Rigid box and Rigid ball, with Block stack running from its level alone |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/8310ebbbf) | Time Jolt on cast1 and size the ragdoll pile from the results |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/64c4f049c) | Plan reusable Jolt bodies and ragdoll actors with Ragdoll Pile as their second user |
@@ -7,6 +8,11 @@
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/19b6af81e) | Plan reusable actor physics and standalone Jolt studies |
 
 <!--history-meta v1
+855a5337b	author	Will Norris
+855a5337b	added	21
+855a5337b	deleted	1
+855a5337b	files	1
+855a5337b	body	Mobility "Ragdoll" gives an actor one jointed figure. The mesh carries the rig\nin a RAGD chunk (parts, joints, shapes, masses, poses) written by the Blender\nexporter. Solved joints feed the existing POSE skinning. The KEYFRAME mailbox\npicks a pose to hold, or -1 for limp.\n\nA ragdoll owns its mesh memory, so figures can be spawned and removed without\nfilling room memory. The container build now notices a source saved while the\nprevious build was compiling.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPvBDrRFhhj8ZVgcfm
 16cc57417	author	Will Norris
 16cc57417	added	16
 16cc57417	deleted	3

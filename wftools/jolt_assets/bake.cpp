@@ -18,8 +18,10 @@
 #include <Jolt/Skeleton/SkeletonPose.h>
 #include <fstream>
 #include <iostream>
+#include <map>
 #include <sstream>
 #include <string_view>
+#include <tuple>
 #include <vector>
 
 using namespace JPH;
@@ -194,12 +196,66 @@ static bool figure(const char *source, const char *destination, int poses, char 
     return bool(file);
 }
 
+// --- Ground JSON: every collision triangle inside a square column around the
+// origin, in World Foundry's axes, with shared corners merged. `bodies` holds
+// the first triangle of each body.
+static bool ground(const char *source, const char *destination, float reach)
+{
+    Ref<PhysicsScene> scene;
+    if (!ObjectStreamIn::sReadObject(source, scene) || !scene || !scene->FixInvalidScales())
+        return false;
+    std::map<std::tuple<float, float, float>, int> seen;
+    std::vector<Vec3> corners;
+    std::vector<int> faces, starts;
+    const Quat up = Quat::sRotation(Vec3::sAxisX(), 0.5f * JPH_PI);
+    for (const BodyCreationSettings &body : scene->GetBodies()) {
+        const int start = int(faces.size() / 3);
+        AllHitCollisionCollector<TransformedShapeCollector> leaves;
+        const Shape *shape = body.GetShape();
+        shape->CollectTransformedShapes(AABox::sBiggest(), Vec3(body.mPosition) + body.mRotation * shape->GetCenterOfMass(),
+            body.mRotation, Vec3::sOne(), SubShapeIDCreator(), leaves, ShapeFilter());
+        for (const TransformedShape &leaf : leaves.mHits) {
+            TransformedShape::GetTrianglesContext context;
+            leaf.GetTrianglesStart(context, AABox::sBiggest(), RVec3::sZero());
+            Float3 batch[3 * 64];
+            while (const int count = leaf.GetTrianglesNext(context, 64, batch))
+                for (int i = 0; i < count; ++i) {
+                    const Vec3 a(batch[3 * i]), b(batch[3 * i + 1]), c(batch[3 * i + 2]);
+                    const Vec3 middle = (a + b + c) / 3.0f;
+                    if (std::abs(middle.GetX()) > reach || std::abs(middle.GetZ()) > reach)
+                        continue;
+                    for (const Vec3 &corner : {a, b, c}) {
+                        const Vec3 at = up * corner;
+                        const auto found = seen.emplace(std::make_tuple(at.GetX(), at.GetY(), at.GetZ()), int(corners.size()));
+                        if (found.second) corners.push_back(at);
+                        faces.push_back(found.first->second);
+                    }
+                }
+        }
+        if (int(faces.size() / 3) > start) starts.push_back(start);
+    }
+    std::ofstream file(destination);
+    Json json{file};
+    json << "{\"corners\": [";
+    for (size_t i = 0; i < corners.size(); ++i) json << (i ? "," : "") << corners[i];
+    json << "],\n\"triangles\": [";
+    for (size_t i = 0; i < faces.size(); ++i) { json << (i ? "," : ""); file << faces[i]; }
+    json << "],\n\"bodies\": [";
+    for (size_t i = 0; i < starts.size(); ++i) { json << (i ? "," : ""); file << starts[i]; }
+    json << "]}\n";
+    file.close();
+    std::cout << source << "  " << faces.size() / 3 << " triangles, " << corners.size() << " corners\n";
+    return file && !faces.empty();
+}
+
 int main(int argc, char **argv)
 {
     const bool is_figure = argc >= 4 && std::string_view(argv[1]) == "figure";
-    if (argc != 4 && !is_figure) {
+    const bool is_ground = argc == 5 && std::string_view(argv[1]) == "ground";
+    if (argc != 4 && !is_figure && !is_ground) {
         std::cerr << "usage: wf_jolt_assets rig|animation|scene source destination\n"
-                     "       wf_jolt_assets figure rig.tof destination.json [pose.tof ...]\n";
+                     "       wf_jolt_assets figure rig.tof destination.json [pose.tof ...]\n"
+                     "       wf_jolt_assets ground scene.bof destination.json reach\n";
         return 2;
     }
     RegisterDefaultAllocator();
@@ -209,6 +265,7 @@ int main(int argc, char **argv)
     const bool ok = (kind == "rig" && convert<RagdollSettings>(argv[2], argv[3]))
                  || (kind == "animation" && convert<SkeletalAnimation>(argv[2], argv[3]))
                  || (is_figure && figure(argv[2], argv[3], argc - 4, argv + 4))
+                 || (is_ground && ground(argv[2], argv[3], std::stof(argv[4])))
                  || (kind == "scene" && convert<PhysicsScene>(argv[2], argv[3]));
     UnregisterTypes();
     delete Factory::sInstance;

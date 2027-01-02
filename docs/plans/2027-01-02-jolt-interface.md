@@ -56,8 +56,8 @@ For comparison, one core of the development PC, which was busy with other work d
 
 - **Rigid bodies fit everywhere.** Block stack costs under 1 ms on cast1.
 - **160 figures at full speed is out of reach** on one core of any machine measured here. WebAssembly is not the cause.
-- **Three cores make physics about 2.5 times faster on cast1.** The engine uses one today.
-- **SIMD makes the browser build about 1.6 times faster.** The web engine is built without it today.
+- **Three cores make physics about 2.5 times faster on cast1.** The engine used one before step C.
+- **SIMD makes the browser build about 1.6 times faster.** The web engine was built without it before step C.
 
 ## What we can reuse
 
@@ -138,9 +138,31 @@ Differences from the plan:
 6. **Let the level size the physics world.** Size the body, pair, contact and temporary memory limits from what the level declares. Levels that declare nothing keep 1,024 bodies and 10 MB. Report a shortage with the actor’s name. Run Jolt on three cores where threads exist, and check that existing levels behave the same. Try SIMD in the web build and record its effect on size and browser support.
 7. **Build the pile.** Follow [the study’s build steps](2027-01-02-feature-studies.md#build-the-study) with the number of figures as a live setting. Start at 10. At 160 the physics runs slower than real time, so the level shows it in slow motion instead of skipping steps.
 
+**Step C results, 2 January 2027: done on desktop, web and cast1.**
+
+[The pile](../../wflevels/feature_studies/README.md#ragdoll-pile) drops 1 to 160 figures onto the yard from Jolt’s Terrain2. cast1, with drawing at 1080p, 10 figures, three launches of 30 s:
+
+| cast1, 10 figures | Launch 1 | Launch 2 | Launch 3 |
+|---|---:|---:|---:|
+| Physics per frame, first 5 s (the fall) | 11.4 ms | 10.7 ms | 11.1 ms |
+| Same, slowest 5% of frames | 18.1 ms | 15.5 ms | 16.2 ms |
+| All CPU work per frame, first 5 s | 27.1 ms | 26.2 ms | 26.7 ms |
+| All CPU work per frame, at rest | 13.8 ms | 13.8 ms | 13.8 ms |
+| Frames in the first 5 s | 122 | 127 | 126 |
+| FPS over 30 s | 44.0 | 43.8 | 44.1 |
+| Memory | 80 MB | 80 MB | 80 MB |
+
+- **The fall runs at full speed at about 25 FPS,** with two physics steps per frame. Jolt’s step takes about 5.5 ms, within the 16.7 ms it has. At rest the level runs at about 44 FPS. The GPU takes 4 ms per frame, so drawing the yard on the CPU (13 ms) is what keeps it below 60.
+- **160 figures need more contact room than Jolt’s own benchmark setting.** With 16 pairs and 4 contacts per body, contacts were dropped. A crowd now gets 32 and 8, and the full drop on desktop reported no shortage. The report names the world’s size, not an actor, because Jolt does not say which pair it dropped.
+- **The web engine needed a bigger stack.** With Emscripten’s 64 KB, the pile crashed about 20 to 40 frames into the drop. It now has 8 MB, like the web editor. The gallery check drops the pile, so it would catch this again.
+- **Slow motion follows the wall clock, so fixed-rate runs skip it.** At first a slow debug build changed the result of a `-rate60` run, and the repeat-load test caught it. With `-rateN` the engine now always takes every step.
+- **SIMD is on in the web build.** The engine grows from 2.45 to 2.70 MB but downloads smaller, 0.91 instead of 0.98 MB with gzip. It needs Chrome 91, Firefox 89 or Safari 16.4.
+- **Ten replays leave nothing behind.** In the browser, memory (220 MB), draw calls and triangles stayed level across ten drops.
+- **Not measured:** browser timings in the engine with and without SIMD, because the PC was busy with other work. Jolt alone ran about 1.6 times faster, as above.
+
 ### Later
 
 8. **Prove reuse.** Build a second small scene with a moving platform carrying loose crates. Require no new backend code. Add ray queries, deferred contact events, hinges and explicit collider fields when a level needs them.
-9. **TV.** Confirm Block stack on cast2 with held and released remote input. Measure the 10-figure pile with drawing on cast1, three launches, before calling it finished.
+9. **TV.** Confirm Block stack on cast2 with held and released remote input.
 
 Will approved the engine changes in steps A, B and C on 2 January 2027. Each step is tested and committed before the next one starts.

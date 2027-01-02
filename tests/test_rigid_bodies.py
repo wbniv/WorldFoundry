@@ -70,11 +70,16 @@ def run(tmp_path_factory):
 
 
 def test_too_many_bodies_stops_with_the_reason():
-    """WF_RIGID_CASE=crowd spawns more crates than the 1,024 bodies the world holds."""
+    """WF_RIGID_CASE=crowd spawns more crates than its Number Of Temporary Objects.
+
+    The world is sized from that number, so a debug engine stops at it. A release
+    engine has no such check and stops when the physics world is full.
+    """
     crowd = LEVEL.with_name("crowd-standalone.iff")
     assert crowd.is_file(), "task test-rigid-bodies builds it"
     result = play(crowd)
-    assert result.returncode == 255 and re.search(r"Actor \d+: no room left in the physics world", result.stdout)
+    assert result.returncode == 255 and re.search(
+        r"Too many temporary objects|Actor \d+: no room left in the physics world", result.stdout)
 
 
 def at(frames, tick, name):

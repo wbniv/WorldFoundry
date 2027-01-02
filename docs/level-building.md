@@ -1898,6 +1898,8 @@ Actors with `wf_Mobility = 'Physics'` are driven by [Jolt's `CharacterVirtual`](
 
 #### Rigid bodies (2027-01-02)
 
+To build a scene step by step, start with [Add physics to a level](howto/physics-actors.md). This section and the next are the reference.
+
 Set `Mobility` to `Rigid box` or `Rigid ball` and give the actor a `Mass` above zero. Jolt then owns its position and rotation, and the level needs no other setup. [Block stack](../wflevels/feature_studies/study_striker.py) is a complete example and the [rigid-body test level](../tests/fixtures/rigid_bodies/rigid_bodies.py) shows one actor per rule.
 
 - **Friction and elasticity.** Two touching bodies use the geometric mean of their `Surface Friction` values. `Vertical Elasticity` is read from the rigid body only: 0 lands dead and 1 returns to its drop height.
@@ -1914,9 +1916,15 @@ One actor is one whole figure. Set `Mobility` to `Ragdoll` and give the mesh a `
 - **The actor is the pelvis.** Its position, rotation and speed are those of the root bone. Put the mesh origin there. Writing these mailboxes moves, turns or throws the whole figure at once.
 - **Poses.** A rig can hold numbered poses. Write a number to `INDEXOF_KEYFRAME` and the figure takes that pose at once and its joint motors hold it, like a stiff toy. Write -1 and it goes limp, which is how every figure starts. A pose turns the limbs only. Turn the actor to lay it down.
 - **Mass, friction and elasticity.** Masses come from the rig, so `Mass` on the actor is ignored. `Surface Friction` and `Vertical Elasticity` apply to every part, as for a rigid box.
-- **Sharing.** Figures with the same mesh share one rig. Each one still has its own bodies: a human takes 23 of the world's 1,024, so about 40 fit.
+- **Sharing.** Figures with the same mesh share one rig. Each one still has its own bodies, 23 for the human.
 - **Templates and the ground** work as for rigid bodies.
 - **The mesh bends by its joints only.** Shape keys and the wave stage cannot be combined with a ragdoll, and a script must not also call `deform-block` on it.
+
+**How many fit.** The engine counts the rigid bodies and ragdolls that a level can hold at once and sizes the physics world before the first actor loads. A spawned actor counts as the largest rigid template, so **Number Of Temporary Objects** on the level object decides the size of a level that spawns figures. Each ragdoll reserves 30 bodies. Levels without rigid bodies keep the standard world of 1,024 bodies. From 100 moving bodies, physics runs on three threads on desktop and Android; the browser has one. The result is the same either way. If the world runs out of room for contacts, the engine prints `jolt: the physics world … is out of room for contacts` once per level and bodies sink into each other.
+
+**When physics is too slow.** If one step takes longer than the 1/60 s it simulates, the engine drops the backlog and the scene moves in slow motion. A run with `-rateN` never does this, so it stays repeatable. `--frame-profile` lists the time per frame as `physics`. Measure on cast1 first ([timings](plans/2027-01-02-jolt-interface.md#what-cast1-can-carry)).
+
+**Ground.** A ragdoll or rigid body collides with the mesh of a `statplat` and with the bounding box of a `platform`.
 
 #### A gravity-free swimmer or flyer on `CharacterVirtual` (aquarium, 2026‑09‑30)
 
