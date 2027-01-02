@@ -196,3 +196,32 @@ def test_settings_change_path_pose_and_initial_height(vm):
     assert any(abs(a['tail_z']-b['tail_z'])>.004 for a,b in zip(normal,together))
     height = vm(start + 'set 778 1\nstep 1 0 .05\nstep 25 4096 .05\nstep 80 0 .05\n')
     assert height[0]['z'] == 6 and height[-1]['z'] < 5
+
+
+@pytest.mark.parametrize('rate', [20, 30, 60])
+def test_demo_repeated_crossings(vm, rate):
+    rows = vm(f'reset 1 0 0 7.5 0\nset 787 1\nstep {120*rate} 0 {1/rate}\n', 'remote')
+    assert_safe(rows)
+    assert rows[rate]['vx'] > 2
+    assert rows[8*rate]['vx'] < -2
+    assert .4 < abs(rows[8*rate]['y'] - rows[rate]['y']) / 10 < .55
+    assert min(r['speed'] for r in rows[rate:]) > .5
+    for start in range(0, 120, 24):
+        leg = rows[start*rate:(start+24)*rate]
+        assert min(r['x'] for r in leg) < -8 and max(r['x'] for r in leg) > 8
+
+
+@pytest.mark.parametrize('profile,button', [('keyboard', 1), ('remote', 1), ('touch', 2)])
+def test_demo_takeover_and_restart(vm, profile, button):
+    rows = vm(f'reset 1 0 0 7.5 0\nset 787 1\nstep 90 0 .05\nstep 1 {button} .05\n'
+              'step 150 0 .05\nset 787 1\nstep 100 0 .05\nstep 1 8192 .05\nstep 140 0 .05\n', profile)
+    assert_safe(rows)
+    assert rows[89]['turn'] and rows[90]['dart'] > 0
+    assert rows[240]['speed'] == 0 and rows[340]['speed'] > 1
+    assert rows[-1]['speed'] == 0
+
+
+def test_demo_restart_from_corner(vm):
+    rows = vm('reset 1 15.45 10.45 8.25 .125\nset 787 1\nstep 200 0 .05\n', 'remote')
+    assert_safe(rows)
+    assert rows[-1]['x'] < 1 and abs(rows[-1]['y']) < 5

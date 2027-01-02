@@ -257,6 +257,13 @@ def apply(repo, tank: str, owner: int, player, director) -> dict:
         for cell, name in enumerate(('Turn width', 'Body bend', 'Start height'), 776):
             read[name] = found[name]
             d_defs += f' {owner} {found[name]} property@ if else drop 0 then {cell} write-mailbox\n'
+        # 787 is the live switch, 788 the last synchronized value. Only a
+        # browser toggle or player takeover writes back to the settings holder.
+        read['Demo'] = found['Demo']
+        demo = f"{owner} {found['Demo']}"
+        d_defs += f' 787 read-mailbox 788 read-mailbox <> if 787 read-mailbox {demo} property! drop\n'
+        d_defs += f' else {demo} property@ if 787 write-mailbox else drop then then\n'
+        d_defs += ' 787 read-mailbox 788 write-mailbox\n'
         d_defs += ';\n'
         polls += 'ar-settings-poll\n'
     maximum = TANKS[tank][2]

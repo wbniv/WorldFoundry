@@ -6,7 +6,13 @@ Steer a 65 cm Asian arowana through an open 4 × 3 × 1.2 m tank. The world scal
 
 Use the directions to steer. Press OK for a short burst. Hold Up and press OK to switch between Side and Depth, then release before steering again. Holding OK cannot stack bursts. Desktop depth keys also work in this default remote profile. Build with `TANK_PROFILE=touch` for A to switch mode and B to burst, or `TANK_PROFILE=keyboard` for keyboard input.
 
-In live settings, compare **Turn width** in open water and **Body bend** as the tail follows through. **Start height** sets the initial depth below the surface. The playable fish waits for your input.
+In live settings, compare **Turn width** in open water and **Body bend** as the tail follows through. **Start height** sets the initial depth below the surface. Standalone play starts in **Manual**.
+
+## Demo mode
+
+The [gallery tank](https://preview.worldfoundry.org/v2/play/?demo=aquarium_arowana) starts swimming automatically. The camera follows the fish and widens at each end. Steer, change depth mode or burst to take over. Release the controls to coast to a stop. Choose **Demo** to resume from that position. In standalone play, select **Demo → Automatic** in live settings.
+
+The [demo controller](../aquarium_tanks/arowana_motion.fth) requests a reversal 80 cm either side of centre. It uses the same steering, braking and tail motion as manual play. Mailbox 787 carries the live switch, 788 holds the last synchronized value and 789 records the direction of the current pass. The separate screensaver driver keeps its pauses at the ends.
 
 ## Inspect the fish
 

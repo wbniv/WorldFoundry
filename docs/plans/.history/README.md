@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/f743048ef) | Index the Asian Arowana demo plan |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/5a132055a) | Record airborne Fiddler captures and verified Crab Tanks releases on both TVs |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/ae4d8d084) | Model water-driven crab takeoff and landing in the Crab Tanks plan |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/5b2dc3de9) | Plan player-guided arowana turns using measured swim paths |
@@ -268,6 +269,10 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+f743048ef	author	Will Norris
+f743048ef	added	1
+f743048ef	deleted	0
+f743048ef	files	1
 5a132055a	author	Will Norris
 5a132055a	added	1
 5a132055a	deleted	1

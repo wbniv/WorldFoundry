@@ -7,7 +7,8 @@
       "Speed": 132,
       "Turn width": 133,
       "Body bend": 134,
-      "Start height": 135
+      "Start height": 135,
+      "Demo": 136
     },
     "speed_cell": 1890
   },
@@ -102,7 +103,9 @@
     "ar-wide": 783,
     "ar-waist": 784,
     "ar-stalk": 785,
-    "ar-tip": 786
+    "ar-tip": 786,
+    "ar-demo": 787,
+    "ar-leg": 789
   },
   "parts": [
     "ar_body"

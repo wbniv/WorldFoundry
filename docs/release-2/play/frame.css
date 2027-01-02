@@ -9,6 +9,7 @@
 .draw-meter{position:absolute;top:8px;right:8px;padding:4px 9px;border-radius:5px;background:#201b18;color:white;font:14px/1.4 monospace;pointer-events:none}
 .study-controls{position:absolute;top:6px;right:6px;max-width:calc(100% - 12px);display:flex;gap:6px;align-items:center;padding:4px 7px;background:rgba(22,17,15,.91);color:#fff3df;border:1px solid #775449;border-radius:9px;font:600 clamp(11px,1.6vw,14px)/1.4 system-ui;font-variant-numeric:tabular-nums}
 .study-controls button{padding:4px 10px;min-height:36px;border-radius:6px;background:#af2b1a;color:white}
+.study-controls button[aria-pressed="true"]::before{content:"✓ "}
 .study-controls button:disabled{opacity:.58}
 .study-controls input{accent-color:#ff683f;width:min(30vw,180px)}
 .comparing #canvas{transform:translateX(-25%) scale(.5)}

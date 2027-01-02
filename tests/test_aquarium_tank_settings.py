@@ -31,7 +31,7 @@ FIELDS = {
     "aquarium_betta": {"Speed": SPEED, "Plants": (0, 1, 0)},
     "aquarium_lionfish": {"Speed": SPEED},
     "aquarium_arowana": {"Speed": SPEED, "Turn width": (0, 1, 0), "Body bend": (0, 1, 0),
-                         "Start height": (0, 1, 0)},
+                         "Start height": (0, 1, 0), "Demo": (0, 1, 0)},
     "aquarium_tiger_barbs": {"Speed": SPEED, "Population": (0, 49, 49)},
     "aquarium_discus": {"Palette": (0, 11, 0), "Speed": SPEED},
 }

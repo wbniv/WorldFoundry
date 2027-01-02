@@ -31,6 +31,21 @@
   0 aq-dx fish! 0 aq-dy fish! 0 aq-dz fish! 0 aq-dart-req fish!
   aq-joy ar-control-mask & 0 = if 0 ar-neutral fish! then
  then ;
+\ Drive the same targets as the player, without synthesizing button edges.
+\ Latch a destination across the turn. In the outer lanes steer back in.
+: ar-pass
+ INDEXOF_X_POS read-mailbox
+ ar-leg fish@ 0 = if dup 0 > if -1 else 1 then ar-leg fish! then
+ ar-leg fish@ * 8 >= if ar-leg fish@ negate ar-leg fish! then
+ ar-leg fish@ aq-dx fish!
+ INDEXOF_Y_POS read-mailbox dup abs 6 > if
+  0 > if -1 else 1 then aq-dy fish!
+ else drop then ;
+: ar-demo-input
+ aq-joy ar-control-mask & if 0 ar-demo fish! then
+ ar-demo fish@ if
+  ar-neutral fish@ 0 = if ar-pass then
+ else 0 ar-leg fish! then ;
 : ar-dart
  ar-cool fish@ fish-dt - 0 max ar-cool fish!
  aq-dart-t fish@ fish-dt - 0 max aq-dart-t fish!
@@ -135,7 +150,7 @@
  aq-speed fish@ aq-v / fish-clamp01 aq-burst fish!
  ar-state fish@ 2 = if 1 aq-brake fish! then ;
 : ar-player-tick
- 0 INDEXOF_INPUT write-mailbox aq-no-kicks ar-input ar-height-tick ar-dart
+ 0 INDEXOF_INPUT write-mailbox aq-no-kicks ar-input ar-demo-input ar-height-tick ar-dart
  aq-trig ar-limits
  0 aq-pushed fish! aq-keeps
  ar-targets ar-gait

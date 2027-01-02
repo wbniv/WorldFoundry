@@ -339,7 +339,33 @@ function bloomSettings() {
   }};
 }
 
+// The level owns the swim and cancels Demo on real input. Only write on
+// opening or an explicit toggle, so release and resume stay in manual mode.
+function arowanaDemo() {
+  const mode = 787;
+  let restart = false;
+  const active = () => window.Module._wf_read_mailbox(mode) !== 0;
+  const toggle = button(strip(), 'Demo', () => {
+    if (active()) window.Module._wf_write_mailbox(mode, 0);
+    else restart = !restart;
+  });
+  return {
+    init() { window.Module._wf_write_mailbox(mode, 1); },
+    tick() {
+      // 700 holds the last physical buttons. Wait out a held direction.
+      if (restart && !window.Module._wf_read_mailbox(700)) {
+        window.Module._wf_write_mailbox(mode, 1);
+        restart = false;
+      }
+      const pressed = String(active());
+      if (toggle.getAttribute('aria-pressed') !== pressed)
+        toggle.setAttribute('aria-pressed', pressed);
+    }
+  };
+}
+
 export function studyControls(id, data, load, study) {
+  if (id==='aquarium_arowana') return arowanaDemo();
   if (id==='study_bloom') return bloomSettings();
   if (id==='scalecard') return pineConsole(study.code);
   if (id==='study_impact') return transport();
