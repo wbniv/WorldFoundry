@@ -6,6 +6,10 @@ import wave
 from playwright.sync_api import sync_playwright
 
 
+# Point WF_GALLERY at the deployed site, with its password in WF_GALLERY_PASSWORD, to check that instead.
+SITE = os.environ.get('WF_GALLERY', 'http://127.0.0.1:17828')
+LOGIN = {'http_credentials': {'username': 'preview', 'password': os.environ['WF_GALLERY_PASSWORD']}} if os.environ.get('WF_GALLERY_PASSWORD') else {}
+
 def host_controls(page, frame, level):
     engine = page.locator('iframe').element_handle().content_frame()
     bar = frame.locator('.study-controls')
@@ -128,7 +132,7 @@ def exercise(page, ids):
     page.on('console', lambda m: errors.append(m.text[:160]) if
             m.text.lower().startswith(('zforth error', 'zforth compile error')) else None)
     page.set_default_timeout(45000)
-    page.goto('http://127.0.0.1:17828/v2/')
+    page.goto(SITE+'/v2/')
     assert page.locator('#features article').count() == 92
     assert not page.locator('#demos, script[src*="demos.js"], .playable, iframe, script[src*="launch.js"]').count()
     page.locator('#features .photo').first.click()
@@ -153,7 +157,7 @@ def exercise(page, ids):
     page.locator('a.play').click()
     page.wait_for_url('**/v2/play/')
     page.locator('#demos .playable').first.wait_for()
-    assert page.locator('#demos article').count() == 72
+    assert page.locator('#demos article').count() == 73
     assert page.locator('#features article:not(.playable)').count() == 0
     studies = page.evaluate('Object.keys(featureStudies)') + ['baseline']
     if ids == 'studies':
@@ -163,7 +167,8 @@ def exercise(page, ids):
     routes = page.evaluate('Object.keys(launchTitles)')
     targets = page.locator('article.playable').evaluate_all('cards=>cards.map(c=>c.dataset.level)')
     assert targets.count('baseline') == 2
-    assert len(targets) == len(set(targets)) + 1
+    assert targets.count('study_reeds') == 2   # Its own card, and the audio-reactive feature.
+    assert len(targets) == len(set(targets)) + 2
     assert 'study_footprint' not in targets
     assert set(targets) == set(routes)
     assert page.locator('#demos article:not(.playable)').count() == 0
@@ -270,9 +275,9 @@ def exercise(page, ids):
 
 def mobile_studies(browser):
     """Exercise the animated handoff and real touch events at both ends and mid-grid."""
-    tab = browser.new_page(viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True)
+    tab = browser.new_page(**LOGIN, viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True)
     tab.set_default_timeout(45000)
-    tab.goto('http://127.0.0.1:17828/v2/play/#features')
+    tab.goto(SITE+'/v2/play/#features')
     cards = tab.locator('#features article.playable')
     cards.first.wait_for()
     size = cards.count()
@@ -324,7 +329,7 @@ TONES = """async () => {
 def music_demos(browser, mobile=False):
     """Play, pause, end, fail and leave the music on every sound-reactive demo."""
     size = {'width': 390, 'height': 844} if mobile else {'width': 1280, 'height': 800}
-    context = browser.new_context(viewport=size, is_mobile=mobile, has_touch=mobile)
+    context = browser.new_context(**LOGIN, viewport=size, is_mobile=mobile, has_touch=mobile)
     context.add_init_script('''window.heard = [];
         window.AudioContext = class extends AudioContext {constructor() {super();heard.push(this)}};''')
     page = context.new_page()
@@ -332,7 +337,7 @@ def music_demos(browser, mobile=False):
     errors, fetched = [], []
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.on('request', lambda r: fetched.append(r.url) if r.url.endswith('.mp3') else None)
-    page.goto('http://127.0.0.1:17828/v2/play/')
+    page.goto(SITE+'/v2/play/')
     for i, bands in enumerate(page.evaluate(TONES)):
         # A sine of amplitude 0.1 has a power of 0.005, 23 dB below full scale.
         wanted = (-23.01 + 58 + 1.25*i)/50
@@ -344,8 +349,9 @@ def music_demos(browser, mobile=False):
     loud = '''(window.peaks ||= Array(8).fill(0)) && [...Array(8).keys()].every(i=>
         (peaks[i]=Math.max(peaks[i],Module._wf_read_mailbox(600+i)))>.3)'''
     calm = '[...Array(8).keys(),...Array(20).keys()].every((n,i)=>Module._wf_read_mailbox((i<8?600:620)+n)===0)'
+    titles = set()
     for level in page.evaluate('musicLevels'):
-        card = page.locator(f'article[data-level={level}]')
+        card = page.locator(f'#demos article[data-level={level}]')
         assert 'Music' in card.locator('.photo').evaluate('el=>getComputedStyle(el,"::after").content')
         fetched.clear()
         card.locator('.photo').click()
@@ -387,10 +393,13 @@ def music_demos(browser, mobile=False):
             assert abs(frame.locator('.music-volume').evaluate('el=>el.valueAsNumber')-.5) < .11
             assert frame.evaluate('document.activeElement.id') == 'canvas'
         title = frame.locator('.music-about strong').inner_text()
+        assert title not in titles, 'Two levels open with '+title
+        titles.add(title)
+        opening = fetched[0]
         frame.locator('.music-next').click()
         frame.wait_for_function('Module._wf_read_mailbox(603)>.15')
         assert frame.locator('.music-about strong').inner_text() != title
-        assert len([url for url in fetched if url.endswith('king.mp3')]) == 2, fetched
+        assert len([url for url in fetched if url == opening]) == 2, fetched
         frame.locator('#menu-toggle').click()
         frame.locator('#focus').click()
         frame.wait_for_function('Module._wf_read_mailbox(603)>.15')
@@ -413,7 +422,7 @@ def music_demos(browser, mobile=False):
         page.locator('.return').click()
         page.wait_for_selector('#level-view', state='detached')
         assert not page.locator('iframe').count() and not errors, errors
-        print('PASS music', level, flush=True)
+        print('PASS music', level, '-', title, flush=True)
     context.close()
 
 
@@ -438,7 +447,7 @@ if __name__ == '__main__':
             mobile_studies(browser)
             browser.close()
             raise SystemExit(0)
-        tab = browser.new_page(viewport={'width': 940, 'height': 620}, has_touch=True)
+        tab = browser.new_page(**LOGIN, viewport={'width': 940, 'height': 620}, has_touch=True)
         exercise(tab, [] if args.all else 'studies' if args.studies else [
             'study_impact', 'study_depth', 'study_hatchery', 'study_striker', 'study_circus', 'study_flipbook', 'study_cabinet',
             'baseline', 'study_tug', 'study_courier', 'snowgoons', 'moon_site01',

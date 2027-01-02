@@ -2,7 +2,7 @@
 
 ## Open
 
-- [verify T3] **Music for the sound-reactive demos in the WF 2.0 gallery.** Built and deployed to the private preview: Crab Tanks, Crab Choir, Signal Cathedral and Spectrum garden. Left: open it there and listen, once on a computer and once on a phone; read Musopen’s terms before the gallery goes public. [Plan](docs/plans/2027-01-02-gallery-music.md)
+- [verify T3] **Music for the sound-reactive demos in the WF 2.0 gallery.** Live on the private preview, one piece per level, and checked there. Left: try it on a real iPhone and Android phone; read Musopen’s terms before the gallery goes public. [Plan](docs/plans/2027-01-02-gallery-music.md)
 - [T2] **The WF 2.0 gallery loses its place on a phone.** Coming back from Painted tide, the page sits 110 pixels higher than before, so `python3 docs/release-2/play/check.py --mobile` fails. It did so before the music was added. [Plan, step 7](docs/plans/2027-01-02-gallery-music.md#verification)
 - [ ] Build [Ragdoll Pile](docs/plans/2027-01-02-feature-studies.md#ragdoll-pile) as a separate Jolt stress test. Reuse the verified rig and pose converter. Target the original 160 figures and check replay cleanup. The WF 2.0 feature card uses the twelve-block stack.
 

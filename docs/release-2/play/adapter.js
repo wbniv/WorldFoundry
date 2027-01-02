@@ -3,7 +3,7 @@ import {studies} from './studies.js';
 import {drawMeter} from './meter.js';
 import {bindActions,studyControls} from './study-controls.js';
 import {music} from './music.js';
-import {musicLevels,pieces} from './music-list.js';
+import {firstPiece,pieces} from './music-list.js';
 const query = new URLSearchParams(location.search);
 const id = query.get('level');
 const send = (event, message) => parent.postMessage({type:'wf-gallery', event, message, instance:query.get('instance')},location.origin);
@@ -44,7 +44,7 @@ export function createAdapter(){
   return {
     async start({canvas,config,ready,error,progress}){
       if(!Object.hasOwn(config.levels,id)) throw Error('Unlisted level');
-      if (musicLevels.includes(id)) band=music(pieces);
+      if (firstPiece[id]) band=music(pieces,firstPiece[id]);
       else if (studies[id]) actions=bindActions(studies[id]);
       const file = config.files[id];
       const load = {bytes:0,start:performance.now()};

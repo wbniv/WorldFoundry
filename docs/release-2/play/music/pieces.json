@@ -1,10 +1,10 @@
 {
-  "levels": [
-    "crab_tanks",
-    "crab_choir",
-    "signal_cathedral",
-    "study_reeds"
-  ],
+  "levels": {
+    "crab_tanks": "king.mp3",
+    "crab_choir": "figaro.mp3",
+    "signal_cathedral": "flute.mp3",
+    "study_reeds": "vltava.mp3"
+  },
   "pieces": [
     {
       "file": "king.mp3",
@@ -30,6 +30,33 @@
       "seconds": 90,
       "fade": 3,
       "sha256": "4782ca7f278ded284ce8f8ad7c11328e9b1878a518c5a740c2f9c60dee47198b"
+    },
+    {
+      "file": "flute.mp3",
+      "title": "The Magic Flute, Overture",
+      "credit": "Wolfgang Amadeus Mozart · Czech National Symphony Orchestra",
+      "source": "Musopen",
+      "page": "https://archive.org/details/MusopenCollectionAsFlac",
+      "licence": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "original": "https://archive.org/download/MusopenCollectionAsFlac/Mozart_MagicFluteOverture/WolfgangAmadeusMozart-MagicFluteOverture.mp3",
+      "start": 0,
+      "seconds": 90,
+      "fade": 3,
+      "sha256": "9d61417b39b4d8c567a73da55be96774d232cfdbcc77201a881252e9261408f5"
+    },
+    {
+      "file": "vltava.mp3",
+      "title": "Vltava (The Moldau)",
+      "credit": "Bedřich Smetana · Czech National Symphony Orchestra",
+      "source": "Musopen",
+      "page": "https://archive.org/details/MusopenCollectionAsFlac",
+      "licence": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "original": "https://archive.org/download/MusopenCollectionAsFlac/Smetana_Vltava/BedichSmetana-MVlast-Vltava.mp3",
+      "start": 68,
+      "seconds": 90,
+      "rise": 1,
+      "fade": 3,
+      "sha256": "63ed86817ceaad097fdb0d3aaaeb714b095898c8af88a15c53d9f8b8f88cebec"
     },
     {
       "file": "goldberg.mp3",

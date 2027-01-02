@@ -34,7 +34,8 @@ if (!loader.includes('Module["postMainLoop"]') || !loader.includes('Module["FS_c
 if (!packed.has('moon_site01')) throw Error('Unrecognized web preload list');
 const catalog = JSON.parse(read(join(here,'studies.json')));
 const studies = {};
-const {levels:musicLevels, pieces} = JSON.parse(read(join(here,'music/pieces.json')));
+const {levels:firstPiece, pieces} = JSON.parse(read(join(here,'music/pieces.json')));
+const musicLevels = Object.keys(firstPiece);
 for (const id of musicLevels) if (!Object.hasOwn(demos,id) && !catalog[id]?.enabled) throw Error('Music for an unknown demo '+id);
 const assigned = new Set();
 for (const [,title,,image,,,id] of features) {
@@ -44,7 +45,8 @@ for (const [,title,,image,,,id] of features) {
     if (!demos[id] || disabledCards.has(id)) throw Error('Missing Baseline demo');
     continue;
   }
-  if (assigned.has(id) || Object.hasOwn(demos,id) || !Object.hasOwn(catalog,id))
+  // A study with music also has a card of its own among the demos.
+  if (assigned.has(id) || (Object.hasOwn(demos,id) && !firstPiece[id]) || !Object.hasOwn(catalog,id))
     throw Error('Invalid study for '+title);
   assigned.add(id);
   const row = catalog[id];
@@ -61,7 +63,7 @@ if ((studies.study_depth || musicLevels.length) && (!loader.includes('_wf_read_m
   throw Error('Rebuild the web player with the level mailbox API for Bathysphere and the music');
 const payloads = new Set();
 const examples = Object.entries(studies).map(([id,row])=>[id,row.title]);
-const names = Object.entries(demos).filter(([id])=>!disabledCards.has(id)).map(([id,row])=>[id,row[1]]);
+const names = Object.entries(demos).filter(([id])=>!disabledCards.has(id) && !studies[id]).map(([id,row])=>[id,row[1]]);
 for (const [id,title] of [...names,...examples]) {
   if (!/^[\w-]+$/.test(id)) throw Error('Invalid level ID');
   const slug = id+'-standalone';
@@ -108,7 +110,7 @@ copyFileSync(join(here,'music.js'),join(dir,'adapters/music.js'));
 mkdirSync(join(dir,'music'),{recursive:true});
 for (const {file} of pieces) copyFileSync(join(here,'music',file),join(dir,'music',file));
 const shown = pieces.map(({file,title,credit,source,page})=>({file,title,credit,source,page}));
-writeFileSync(join(dir,'adapters/music-list.js'),'export const musicLevels = '+JSON.stringify(musicLevels)+';\nexport const pieces = '+JSON.stringify(shown)+';\n');
+writeFileSync(join(dir,'adapters/music-list.js'),'export const firstPiece = '+JSON.stringify(firstPiece)+';\nexport const pieces = '+JSON.stringify(shown)+';\n');
 copyFileSync(join(here,'study-controls.js'),join(dir,'adapters/study-controls.js'));
 if (studies.study_striker) {
   const src = 'wflevels/feature_studies/stack';

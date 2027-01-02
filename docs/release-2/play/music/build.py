@@ -5,6 +5,7 @@ Each original is checked against its recorded SHA-256. Pass --pin after changing
 to record the new hash.
 """
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 from pathlib import Path
@@ -21,17 +22,22 @@ def main():
     args = parser.parse_args()
     path = HERE / 'pieces.json'
     data = json.loads(path.read_text())
-    for piece in data['pieces']:
+
+    def download(piece):
         request = urllib.request.Request(piece['original'], headers={'User-Agent': 'Mozilla/5.0'})
         with urllib.request.urlopen(request, timeout=120) as reply:
-            original = reply.read()
+            return reply.read()
+
+    with ThreadPoolExecutor(2) as pool:
+        originals = list(pool.map(download, data['pieces']))
+    for piece, original in zip(data['pieces'], originals):
         digest = hashlib.sha256(original).hexdigest()
         if args.pin:
             piece['sha256'] = digest
         elif piece['sha256'] != digest:
             raise SystemExit(f"{piece['file']}: the original has changed ({digest})")
         fade = piece.get('fade')
-        edges = ['afade=t=in:d=0.03'] if piece['start'] else []
+        edges = [f"afade=t=in:d={piece.get('rise', 0.03)}"] if piece['start'] else []
         if fade:
             edges.append(f"afade=t=out:st={piece['seconds'] - fade}:d={fade}")
         filters = ['-af', ','.join(edges)] if edges else []

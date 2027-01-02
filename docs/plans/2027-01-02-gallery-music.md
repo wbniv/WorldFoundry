@@ -6,10 +6,11 @@
 
 ![The four levels playing, on a desktop and a phone](2027-01-02-gallery-music/built.png)
 
-Three things differ from the proposal below:
+The picture is from the deployed site. Four things differ from the proposal below:
 
+- **Each level opens with its own piece** (Will: “use different songs for different visualizations”). Crab Tanks has *Mountain King*, Crab Choir *The Marriage of Figaro*, Signal Cathedral *The Magic Flute*, whose opening chords suit its beat ring, and Spectrum garden *Vltava*, a river theme that reaches the top band. Bach is under **Next piece**. Two pieces are new: [all five and their credits](../release-2/play/music/README.md).
 - ***Mountain King* starts later, at 1:32.** It plays for 62 seconds. The full orchestra comes in after ten seconds instead of thirty-two, so a visitor who gives the demo a few seconds sees it.
-- **Spectrum garden is in.** It was hidden because it needed Homeboard.
+- **Spectrum garden has its own card among the demos.** At first only the “Audio-reactive screensavers” feature card opened it, and Will could not find it.
 - **The level never wakes paused music.** The shared player resumes every sound when the visitor clicks the scene. Ours goes straight back to silence unless it is meant to be playing.
 
 ## What visitors get
@@ -194,7 +195,21 @@ Filter: the workspace's Alan Cooper design filter, version 1.0.
    Uploaded 109 files (260 already uploaded)
    Current Version ID: dd68631c-e122-42f2-98f3-fc67431b8959
    ```
-   **PASS** for the main check; the deploy succeeded. **FAIL** for the phone check, and it was failing before: the last committed gallery moves by the same 110 pixels when a visitor comes back to the cards. With that one test relaxed, all three phone launches pass. **Not done:** step 2 on the deployed site, which needs the shared password.
+   **PASS** for the main check; the deploy succeeded. **FAIL** for the phone check, and it was failing before: the last committed gallery moves by the same 110 pixels when a visitor comes back to the cards. With that one test relaxed, all three phone launches pass. 
+
+   Then on the deployed site, version `a07636d5-9ee9-44c2-a195-6f0d282c7bed`, with `WF_GALLERY=https://preview.worldfoundry.org` and its password in `WF_GALLERY_PASSWORD`:
+
+   ```
+   $ python3 docs/release-2/play/check.py --gpu      -> exit 0, 106 playable cards, 104 levels
+   $ python3 docs/release-2/play/check.py --music --gpu
+   PASS each test tone raises its own band
+   PASS music crab_tanks - In the Hall of the Mountain King
+   PASS music crab_choir - The Marriage of Figaro, Overture
+   PASS music signal_cathedral - The Magic Flute, Overture
+   PASS music study_reeds - Vltava (The Moldau)
+   (the same five again at 390 × 844 with touch)
+   ```
+   **PASS.** Will also tried the first deployed version live.
 
 
 ### Checklist
@@ -204,7 +219,7 @@ Filter: the workspace's Alan Cooper design filter, version 1.0.
 - [x] **Regression guard.** `test_music` and `check.py --music`.
 - [x] **Baseline failures.** The 110-pixel scroll shift, now a TODO item.
 - [x] **Generated files fresh.** `media.py --check` passes; one stale image entry from the Clocks rebuild refreshed.
-- [ ] **Real target.** Deployed, but not yet opened there.
+- [x] **Real target.** Both checks pass on the deployed site.
 - [x] **Before and after evidence.** The prototype picture and the one under “As built”.
 - [x] **Shared state restored.** n/a: no device was used.
 - [x] **Docs.** The gallery README and the [audio-reactive HOWTO](../howto/audio-reactive-screensavers.md).
@@ -212,6 +227,6 @@ Filter: the workspace's Alan Cooper design filter, version 1.0.
 - [x] **Commits.** With this change.
 - [x] **Cleanup.** Scratch copies and the throwaway worktree removed.
 
-**Not verified:** the deployed page behind its password. Safari, Firefox and real phones. How it sounds: the checks ran without speakers.
+**Not verified:** Safari, Firefox and real phones. How the two added pieces sound: the checks ran without speakers.
 
 Related: [the parked plan for the same demo on a TV](2027-01-02-audio-reactive-demo.md).

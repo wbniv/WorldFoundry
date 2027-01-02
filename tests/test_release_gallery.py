@@ -157,6 +157,8 @@ def test_playable_cards():
         const fs = require('node:fs');
         const studies = JSON.parse(fs.readFileSync('docs/release-2/play/studies.json'));
         const recipes = JSON.parse(fs.readFileSync('wflevels/build-levels.json')).optional;
+        const music = JSON.parse(fs.readFileSync('docs/release-2/play/music/pieces.json')).levels;
+        for (const id of Object.keys(music)) assert(demos[id],'No demo card for '+id);
         const assigned = new Set();
         for (const [,title,,,,,id] of features) {
             if (!id) continue;
@@ -166,7 +168,7 @@ def test_playable_cards():
                 continue;
             }
             assert(studies[id],title);
-            assert(!Object.hasOwn(demos,id),title);
+            assert(!Object.hasOwn(demos,id) || music[id],title);
             assert(!assigned.has(id),title);
             assigned.add(id);
             assert(studies[id].hint && studies[id].description,title);
@@ -324,6 +326,9 @@ def test_study_tap_and_single_frame():
 def test_music():
     """Each piece is small, credited and pinned, and a tone lands in Homeboard's band."""
     data = json.loads((SITE / 'play/music/pieces.json').read_text())
+    files = [piece['file'] for piece in data['pieces']]
+    opening = list(data['levels'].values())
+    assert set(opening) <= set(files) and len(set(opening)) == len(opening)   # Each level has its own piece.
     for piece in data['pieces']:
         assert 500_000 < (SITE / 'play/music' / piece['file']).stat().st_size < 2_000_000
         assert piece['title'] and piece['credit'] and piece['page'].startswith('https://archive.org/')

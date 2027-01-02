@@ -31,7 +31,7 @@ function node(parent, tag, className, text='') {
   return el;
 }
 
-export function music(pieces) {
+export function music(pieces, first) {
   document.body.classList.add('music');
   const canvas = document.getElementById('canvas');
   const big = node(document.getElementById('stage'),'button','music-start');
@@ -53,7 +53,7 @@ export function music(pieces) {
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const spectra = [new Float32Array(FFT/2),new Float32Array(FFT/2)];
-  let state = 'silent', index = 0, turn = 0, held = false;
+  let state = 'silent', index = pieces.findIndex(piece=>piece.file===first), turn = 0, held = false;
   let context, gain, splitter, analysers, source;
 
   function show(value, text='') {

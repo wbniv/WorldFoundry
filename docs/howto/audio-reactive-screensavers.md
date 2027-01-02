@@ -14,7 +14,7 @@ to it. Keep that class name even when you change the app ID.
 
 **No TV at hand?** The [WF 2.0 gallery](../release-2/README.md#music) plays music
 into these levels in a browser. It writes the same inputs, 600 to 608 and 620 to
-639, from the same formulas. Add your level’s ID to
+639, from the same formulas. Add your level’s ID and a piece to
 [pieces.json](../release-2/play/music/pieces.json) to try it there.
 
 ## See the difference first

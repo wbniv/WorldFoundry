@@ -47,6 +47,7 @@ const demos = {
   "signal_cathedral": ["Scenes", "Signal Cathedral", "Watch the glass fill from bass to treble. Each wall follows one stereo channel of the music, with a bright line marking recent peaks. Press Play with music here, or play your own in Homeboard on a TV."],
   "crab_tanks": ["Scenes", "Crab Tanks", "Eight crabs ride glowing water columns that rise and fall with the music, from bass to treble. Press Play with music here, or play your own in Homeboard on a TV."],
   "crab_choir": ["Scenes", "Crab Choir", "Eight crabs dance, each to its own part of the sound, and smaller crabs join in when the music gets loud. Press Play with music here, or play your own in Homeboard on a TV."],
+  "study_reeds": ["Scenes", "Spectrum garden", "Eight colored reeds over still water, one for each part of the sound from bass to treble. Press Play with music and watch them sway and glow."],
   "moon_site01": ["Scenes", "Lunar South Pole", "Explore a landing site with vehicles, a launch sequence and a minimap."],
   "condo_639_640": ["Scenes", "Condo walkthrough", "Walk through two apartments or take the guided tour. Try touch controls and compare a motorised shade with mesh, rain and solar inserts."],
   "snowgoons": ["Games", "Snowgoons", "Meet a rigged snowgoon in a one-acre backyard."],
