@@ -108,6 +108,58 @@ export function transport() {
   };
 }
 
+// Mailbox 730 requests a size. The director copies the actor's three scale
+// values back to 732–734, after writing the render scale on each axis.
+function pineConsole(code) {
+  const bar = strip();
+  bar.classList.add('pine-console');
+  const row = document.createElement('div');
+  const gauge = document.createElement('input');
+  Object.assign(gauge,{type:'range',min:'0.5',max:'1.5',step:'0.01'});
+  gauge.setAttribute('aria-label','Center pine scale');
+  gauge.oninput = () => {
+    window.Module._wf_write_mailbox(712,1);
+    window.Module._wf_write_mailbox(730,gauge.valueAsNumber);
+  };
+  // Native ranges need the default mousedown action. Return focus after
+  // that action so the shared player continues ticking throughout a drag.
+  gauge.onfocus = () => requestAnimationFrame(()=>{
+    if (document.activeElement===gauge) document.getElementById('focus').click();
+  });
+  const value = document.createElement('span');
+  const source = document.createElement('pre');
+  source.textContent = code+'\n';
+  const call = document.createElement('b');
+  source.append(call);
+  const toggle = button(row,'zForth',()=>{
+    source.hidden = !source.hidden;
+    toggle.setAttribute('aria-expanded',String(!source.hidden));
+  });
+  function layout() {
+    source.hidden = innerWidth<500 && innerHeight<innerWidth*9/16+220;
+    toggle.setAttribute('aria-expanded',String(!source.hidden));
+  }
+  layout();
+  window.addEventListener('resize',layout);
+  row.append(gauge,value);
+  bar.append(row,source);
+  return {
+    init() {
+      const params = new URLSearchParams(location.search);
+      const scale = Number(params.get('scale'));
+      if (scale>=.5 && scale<=1.5) window.Module._wf_write_mailbox(730,scale);
+      if (params.get('auto')==='false') window.Module._wf_write_mailbox(712,1);
+    },
+    tick() {
+      const scale = window.Module._wf_read_mailbox(732).toFixed(2);
+      if (value.textContent===scale+'×') return;
+      value.textContent = scale+'×';
+      call.textContent = scale+' resize';
+      gauge.value = scale;
+    }
+  };
+}
+
 // The wreck's height and the host gauge share the level's depth mailbox.
 // A slider movement writes back to the same running simulation.
 function diveConsole() {
@@ -192,7 +244,8 @@ function recording() {
   });
 }
 
-export function studyControls(id, data, load) {
+export function studyControls(id, data, load, study) {
+  if (id==='scalecard') return pineConsole(study.code);
   if (id==='study_impact') return transport();
   if (id==='study_depth') return {tick:diveConsole()};
   if (id==='study_cabinet') cabinet(data);

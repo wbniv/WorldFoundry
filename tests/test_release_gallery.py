@@ -54,6 +54,7 @@ def test_gallery_art_and_languages():
         console.log(JSON.stringify({features, demos, examples, diagrams, disabled: [...disabledCards]}));
     '''))
     images = set(data['demos'])
+    images.add('pine-steps')
     sources = json.loads((SITE / 'sources.json').read_text())
     disabled = {k for k, v in sources.items() if not v.get('enabled', True)}
     assert disabled == set(data['disabled'])
@@ -197,6 +198,24 @@ def test_study_posters_and_recipes():
         with Image.open(SITE / 'media' / (name + '.webp')) as poster:
             assert poster.format == 'WEBP' and poster.size == (960, 540), name
     assert 'docs/release-2/play/study_flipbook.mp4' in images['study_flipbook']['inputs']
+
+
+def test_pine_frames():
+    """The slider covers both extremes and the authored size of the center tree."""
+    from PIL import Image, ImageChops
+
+    images = json.loads((SITE / 'sources.json').read_text())
+    assert images['per-object-scale'] == images['scalecard']
+    assert set(images['pine-steps']['inputs']) == set(images['scalecard']['inputs']) | {
+        'wflevels/feature_studies/scale_frames.py'}
+    with Image.open(SITE / 'media/pine-steps.webp') as sheet:
+        assert sheet.size == (4096, 2016)
+        centers = []
+        for i in (0, 25, 50):
+            x, y = (i % 8)*512, (i // 8)*288
+            centers.append(sheet.crop((x+180, y+32, x+302, y+218)).convert('RGB'))
+        for a, b in zip(centers, centers[1:]):
+            assert ImageChops.difference(a, b).convert('L').getextrema()[1] > 60
 
 
 def test_study_meter():

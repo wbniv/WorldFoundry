@@ -89,7 +89,7 @@ The names below are working titles. The **feature name** remains the card headin
 | Feature | Study and level ID | What to try and what to look for |
 |---|---|---|
 | Skeletal rigging | **Spotted ray** · `pose_ray` | Keep the existing swim. Isolate the inner joint and the delayed tip, then restore camber and the trailing wave independently. Scrub one stroke. |
-| Per-object scale | **Three pines** · `scalecard` | Keep the single shared pine mesh. Bring a height rule up behind the three trunks. Compare the authored 0.6×, 1× and 1.5× sizes with all three at 1×. |
+| Per-object scale | **Three pines** · `scalecard` | Resize the center pine from 0.5× to 1.5× in real time. Compare it with fixed 0.6× and 1.5× instances of the same mesh. Show the zForth mailbox writes and update the argument as the tree grows. |
 | Particle effects | **Snow globe** · `study_flurry` | Reverse the wind over a tiny red funicular. Isolate one of eight groups of 70 flakes, then bring back the other speeds and sway. Repeat with the same seed. |
 | Jolt Physics | **The bell striker** · `study_striker` | Release a ball onto a scripted swinging paddle. Change the release phase to hit a different bell. Verify the dynamic body rebounds from the moving collider in Jolt. |
 | Spawn templates | **Clockwork hatchery** · `study_hatchery` | Tap an empty egg cup to hatch a walking tin chick. Change the shell and hatch another. Each call to `spawn-template` creates a new actor while earlier chicks keep walking. |

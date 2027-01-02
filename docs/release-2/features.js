@@ -1,3 +1,10 @@
+// Verified against the compiled Three pines director when staging the player.
+const pineCode = `: pine! 13 write-actor-mailbox ;
+: resize
+  dup INDEXOF_X_SCALE pine!
+  dup INDEXOF_Y_SCALE pine!
+      INDEXOF_Z_SCALE pine! ;`;
+
 // Category, title, copy, media filename, artwork type, description and optional study ID. See the Dec 18 inventory
 // under docs/investigations and the December plans named below.
 const features = [
@@ -41,7 +48,7 @@ const features = [
   // docs/howto/audio-reactive-screensavers.md
   ['Engine','Audio-reactive screensavers','Drive motion and lighting with frequency bands from local Homeboard playback on Android. In Crab Tanks, each band lifts a different crab.', "audio-reactive.webp", "Engine capture", "Eight crabs float on illuminated columns of water at different heights during playback.", "study_reeds"],
   ['Graphics','Deformed surfaces','Update face normals as geometry changes so lighting follows the new shape.', "deformed-surfaces.webp", "Engine capture", "Jellyfish bells flex as they swim. The engine updates the face normals with each deformation.", "study_drum"],
-  ["Engine", "Per-object scale", "Set a different size for each instance in Blender. The exported actors share one mesh.", "per-object-scale.webp", "Engine capture", "Three instances of one pine mesh at 0.6×, 1× and 1.5× scale on identical bases.", "scalecard"],
+  ["Engine", "Per-object scale", "Drag the slider to resize the center pine. All three share one mesh. Only actor 13 receives the scale writes.", "per-object-scale.webp", "Engine capture", "The center pine changes size between two fixed copies of the same mesh.", "scalecard"],
   ['Engine','Frame stepping','Pause the game and step forward one frame at a time to inspect a collision or animation.', "frame-stepping.webp", "Engine capture", "A single frame of the player landing on an enemy above the treetops.", "study_impact"],
   ['Engine','Embedded rendering','Combine a live 3D view with a host interface. The Moon demo pairs the lunar surface with an overview map.', "embedded-rendering.webp", "Engine capture", "Moon Site 01 with the landing site and overview map visible during the countdown.", "study_depth"],
   ['Engine','Live object changes','Move an actor in wf-edit and see the change in the running level. Add or remove actors without restarting.', "live-object-changes.webp", "Capture", "The live Snowgoons view in wf-edit with the selected platform and its editable position fields."],

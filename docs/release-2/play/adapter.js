@@ -81,10 +81,11 @@ export function createAdapter(){
             if(bytes){
               const data=await bytes;
               if(!data) return;
-              controls=studyControls(id,data,load);
+              controls=studyControls(id,data,load,studies[id]);
               window.Module.FS_createDataFile('/'+id+'-standalone.iff',null,data,true,true,true);
             }
             window.Module.callMain(config.arguments);
+            controls?.init?.();
             ready();
           }catch(e){error('Could not load the level.',e)}
         }

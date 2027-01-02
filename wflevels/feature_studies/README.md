@@ -13,6 +13,22 @@ engine/wf_game -Lbuild/feature-studies/study_saturn-standalone.iff -width=960 -h
 
 In Pocket Saturn, hold left or right to slide the lamp and release to freeze its position. Up shows the lamp, brass pieces and wall from the side. Space switches the calculated shadows. Down restores the opening alignment and restarts the sweep. The [catalog](../../docs/release-2/play/studies.json) lists the controls for every available study.
 
+## Three pines
+
+Drag the slider or hold Left or Right to resize the center pine. Space pauses or resumes automatic growth, Up toggles the rulers and Down resets the size to 1×. The outside pines keep their authored sizes. All three use the same mesh.
+
+The [director](scalecard.py) takes the requested size from mailbox 730 and writes it to the center actor's X, Y and Z scale mailboxes. It reads the results back into 732, 733 and 734. The live display uses the X readback. The gallery build verifies the displayed zForth definitions against the standalone IFF, including the resolved actor number.
+
+The release card scrubs through 51 engine captures. The playable card carries the selected size into the running level. To refresh both posters and the slider frames, run these commands with a current gallery web build.
+
+```sh
+python3 wflevels/build-study.py scalecard
+python3 wflevels/feature_studies/scale_frames.py
+python3 docs/release-2/media.py
+```
+
+The [capture script](scale_frames.py) checks all three axes for every size before saving the sheet.
+
 ## How a level works
 
 - [generate.py](generate.py) runs in a fresh Blender scene. A module named after the target builds the actors and returns zForth source. [scene.py](scene.py) resolves actor names only after construction and exports the scene through the regular Blender add-on. The ray shares the tested rig and mesh from [the POSE example](../../tests/fixtures/pose_ray/generate.py).

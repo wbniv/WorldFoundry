@@ -17,4 +17,17 @@
 .comparing .comparison button{position:absolute;top:4px;right:4px;z-index:1}
 .study-controls div canvas{display:block;width:min(35vw,256px);height:auto}
 .study-controls strong{display:block;margin:4px 0}
+.pine-console{left:6px;right:auto;display:block;width:fit-content}
+.pine-console div{display:flex;align-items:center;gap:7px}
+.pine-console span{min-width:4em;text-align:right}
+.pine-console input{width:clamp(84px,15vw,164px);cursor:ew-resize}
+.pine-console pre{font:clamp(10px,1.8vw,16px)/1.32 monospace;color:#b1d9ff;margin:6px 3px}
+.pine-console b{color:#ffba7a}
+@media(max-width:700px) and (min-aspect-ratio:1/2){
+  #stage:not(:fullscreen):has(.pine-console) #canvas{margin-top:clamp(0px,100vh - 56.25vw - 96px,172px)}
+}
+@media(max-width:700px) and (max-aspect-ratio:6/5){
+  .pine-console{left:50%;transform:translateX(-50%);width:max-content}
+  .pine-console pre{font-size:12px}
+}
 @media(max-width:540px){.study-controls{gap:4px}.study-controls button{padding:3px 7px}}

@@ -1198,16 +1198,24 @@
   },
   "per-object-scale": {
     "input_hashes": {
-      "docs/plans/2026-12-31-world-foundry-2-card-artwork/scale.py": "1e484f33add1d4d6f20fb4b2218c85f0e996aafbee6cb667e8964eea6a5bbeff"
+      "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt": "8672998fe5e34e713af2e3a324cbc263ab18510aa8634b0e0f88963abbebe5f0",
+      "wflevels/build-study.py": "0d34cf3060de38671980fb5d1fa6c5c03fe7f5c5f3fe5463ebd79da4bc33e85e",
+      "wflevels/feature_studies/capture.py": "70d27791939ccc598738b14e6dcf66ecbe44e2157d758716b20fd58c5b48f15d",
+      "wflevels/feature_studies/generate.py": "7a3f77c807ece2005045c84ee5a121e62df2c47a9911b07f739e5a197d5613bf",
+      "wflevels/feature_studies/scalecard.py": "5c35925303634be221dddfd7244f1448906c42cd779d52bafa0a6a8909d1e3f4",
+      "wflevels/feature_studies/scene.py": "28d4b27b06fe4aafa7ddfc1e5f0f40ab4eb11107de58d449e7be757c2b7a461d"
     },
     "inputs": [
-      "docs/plans/2026-12-31-world-foundry-2-card-artwork/scale.py"
+      "wflevels/feature_studies/scene.py",
+      "wflevels/feature_studies/generate.py",
+      "wflevels/build-study.py",
+      "wflevels/feature_studies/scalecard.py",
+      "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt",
+      "wflevels/feature_studies/capture.py"
     ],
-    "output_hash": "ed344d11f355638eb07e16a8d99a45660f55d9e136afd4f056bc3c32952b8579",
-    "quality": 92,
-    "source": "docs/release-2/captures/per-object-scale.png",
-    "source_hash": "7d33c4195921dd3ffd3af7f4782f9e15b719ad776c4edcd3e8c63b8e00ef1da7",
-    "width": 1280
+    "output_hash": "e43be66c187351dbe1a495d53dc0fb2d93e577eb9f9bc52a0bb3acf63c6a5526",
+    "source": "docs/release-2/captures/studies/scalecard.webp",
+    "source_hash": "e43be66c187351dbe1a495d53dc0fb2d93e577eb9f9bc52a0bb3acf63c6a5526"
   },
   "per-script-language": {
     "input_hashes": {
@@ -1267,6 +1275,29 @@
     "source": "docs/release-2/captures/pilot_demo.png",
     "source_hash": "1ba87aadf595efed12961f57c4da66c4b9ddaea86910667c4defa741a3f011ef",
     "width": 860
+  },
+  "pine-steps": {
+    "input_hashes": {
+      "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt": "8672998fe5e34e713af2e3a324cbc263ab18510aa8634b0e0f88963abbebe5f0",
+      "wflevels/build-study.py": "0d34cf3060de38671980fb5d1fa6c5c03fe7f5c5f3fe5463ebd79da4bc33e85e",
+      "wflevels/feature_studies/capture.py": "70d27791939ccc598738b14e6dcf66ecbe44e2157d758716b20fd58c5b48f15d",
+      "wflevels/feature_studies/generate.py": "7a3f77c807ece2005045c84ee5a121e62df2c47a9911b07f739e5a197d5613bf",
+      "wflevels/feature_studies/scale_frames.py": "af204eb0ed235a6cd5baed7ccf109347d11d8b76bcb8080a7449ec12afb597f6",
+      "wflevels/feature_studies/scalecard.py": "5c35925303634be221dddfd7244f1448906c42cd779d52bafa0a6a8909d1e3f4",
+      "wflevels/feature_studies/scene.py": "28d4b27b06fe4aafa7ddfc1e5f0f40ab4eb11107de58d449e7be757c2b7a461d"
+    },
+    "inputs": [
+      "wflevels/feature_studies/scene.py",
+      "wflevels/feature_studies/generate.py",
+      "wflevels/build-study.py",
+      "wflevels/feature_studies/scalecard.py",
+      "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt",
+      "wflevels/feature_studies/capture.py",
+      "wflevels/feature_studies/scale_frames.py"
+    ],
+    "output_hash": "332902793830d0b701a2de13e5e7d00fb6a1bc9a2d9c42310c35b4d2b91567ad",
+    "source": "docs/release-2/captures/studies/pine-steps.webp",
+    "source_hash": "332902793830d0b701a2de13e5e7d00fb6a1bc9a2d9c42310c35b4d2b91567ad"
   },
   "pose_ray": {
     "input_hashes": {
@@ -1383,7 +1414,7 @@
       "wflevels/build-study.py": "0d34cf3060de38671980fb5d1fa6c5c03fe7f5c5f3fe5463ebd79da4bc33e85e",
       "wflevels/feature_studies/capture.py": "70d27791939ccc598738b14e6dcf66ecbe44e2157d758716b20fd58c5b48f15d",
       "wflevels/feature_studies/generate.py": "7a3f77c807ece2005045c84ee5a121e62df2c47a9911b07f739e5a197d5613bf",
-      "wflevels/feature_studies/scalecard.py": "f3fc55ca073e8e00311264fa273de319658a02f977ebc02f4cc6e9479f769374",
+      "wflevels/feature_studies/scalecard.py": "5c35925303634be221dddfd7244f1448906c42cd779d52bafa0a6a8909d1e3f4",
       "wflevels/feature_studies/scene.py": "28d4b27b06fe4aafa7ddfc1e5f0f40ab4eb11107de58d449e7be757c2b7a461d"
     },
     "inputs": [
@@ -1394,9 +1425,9 @@
       "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt",
       "wflevels/feature_studies/capture.py"
     ],
-    "output_hash": "ccb27b79699515dc6f160326b30590e640421cabaad451c8b190d02124b78984",
+    "output_hash": "e43be66c187351dbe1a495d53dc0fb2d93e577eb9f9bc52a0bb3acf63c6a5526",
     "source": "docs/release-2/captures/studies/scalecard.webp",
-    "source_hash": "ccb27b79699515dc6f160326b30590e640421cabaad451c8b190d02124b78984"
+    "source_hash": "e43be66c187351dbe1a495d53dc0fb2d93e577eb9f9bc52a0bb3acf63c6a5526"
   },
   "scene-debugging": {
     "input_hashes": {

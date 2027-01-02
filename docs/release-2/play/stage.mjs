@@ -19,8 +19,8 @@ const stamp = JSON.parse(read(join(runtime, 'wf-build-stamp.json')));
 if (!stamp.container || stamp.wasm_sha256 !== hash(readFileSync(join(runtime,'wf_game.wasm'))))
   throw Error('Rebuild with task build-web -- --out /build/gallery-web');
 const {config} = JSON.parse(read(join(site,'browser-player.json')));
-const {features, demos, disabledCards} = runInNewContext(
-  ['features.js','demos.js','visibility.js'].map(f=>read(join(here,'..',f))).join('\n')+'\n;({features,demos,disabledCards})'
+const {features, demos, disabledCards, pineCode} = runInNewContext(
+  ['features.js','demos.js','visibility.js'].map(f=>read(join(here,'..',f))).join('\n')+'\n;({features,demos,disabledCards,pineCode})'
 );
 const levels = {}, files = {};
 const gallery = join(out, 'play');
@@ -68,6 +68,10 @@ for (const [id,title] of [...names,...examples]) {
   const base = Object.hasOwn(studies,id) ? join(root,'build/feature-studies') :
     ['crab_tanks','crab_choir','signal_cathedral'].includes(id) ? join(root,'build',id) : join(root,'wflevels');
   const input = readFileSync(join(base,filename));
+  if (id==='scalecard') {
+    if (!input.includes(pineCode)) throw Error('Scale sample differs from the compiled director');
+    studies[id].code = pineCode;
+  }
   if (input[0]!==76 || input.readUInt32LE(4)+8 !== input.length) throw Error('Invalid standalone '+id);
   const digest = hash(input);
   if (studies[id] && payloads.has(digest)) throw Error('Duplicate study payload '+id);

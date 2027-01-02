@@ -13,6 +13,19 @@ def host_controls(page, frame, level):
         buttons = frame.locator('.actions [data-code]')
         assert buttons.evaluate_all('''items=>Object.fromEntries(
             items.map(b=>[b.dataset.code,b.getAttribute('aria-label')]))''') == expected
+    if level == 'scalecard':
+        engine.wait_for_function('[732,733,734].every(i=>Math.abs(Module._wf_read_mailbox(i)-.78)<.001)')
+        assert bar.locator('b').text_content() == '0.78 resize'
+        slider = bar.locator('input').bounding_box()
+        page.mouse.click(slider['x']+.9*slider['width'], slider['y']+.5*slider['height'])
+        engine.wait_for_function('[732,733,734].every(i=>Module._wf_read_mailbox(i)>1.3)')
+        page.keyboard.down('ArrowLeft')
+        engine.wait_for_function('Module._wf_read_mailbox(732)<.75')
+        page.keyboard.up('ArrowLeft')
+        page.keyboard.down('ArrowDown')
+        engine.wait_for_function('Module._wf_read_mailbox(732)===1')
+        page.keyboard.up('ArrowDown')
+        engine.wait_for_function('Module._wf_read_mailbox(732)>1.02')
     if level == 'study_impact':
         bar.get_by_text('Pause').click()
         before = int(bar.locator('span').inner_text().split()[1])
@@ -73,6 +86,16 @@ def exercise(page, ids):
     assert not page.locator('#demos, script[src*="demos.js"], .playable, iframe, script[src*="launch.js"]').count()
     page.locator('#features .photo').first.click()
     page.locator('dialog[open] #close').click()
+    pine = page.locator('#features #three-pines')
+    pine.locator('input').press('End')
+    pine.locator('canvas').wait_for()
+    assert pine.locator('b').text_content() == '1.50 resize'
+    pine.locator('a').click()
+    page.wait_for_url('**/v2/play/?scale=1.5#three-pines')
+    assert pine.locator('input').input_value() == '1.5'
+    assert not page.locator('iframe').count()
+    page.locator('nav .play-link').click()
+    page.wait_for_url('**/v2/')
     page.locator('#features a[href*="demo=pilot_demo"]').click()
     page.wait_for_url('**/v2/play/?demo=pilot_demo')
     assert page.locator('#demos article:visible').count() == 1
@@ -117,6 +140,13 @@ def exercise(page, ids):
         return frame
 
     for level in ids or routes:
+        if level == 'scalecard':
+            pine.locator('input').evaluate("""el=>{
+                el.value=.78;
+                el.dispatchEvent(new Event('input'));
+            }""")
+            assert pine.locator('b').text_content() == '0.78 resize'
+            assert not page.locator('#level-view').count()
         y = click(page.locator(f'article[data-level="{level}"] .photo').last)
         frame = running()
         assert frame.locator('#game-title').text_content() == page.locator('#level-name').text_content()
@@ -143,7 +173,7 @@ def exercise(page, ids):
 
     page.set_viewport_size({'width': 390, 'height': 844})
     page.emulate_media(reduced_motion='reduce')
-    search = page.locator('#features input')
+    search = page.locator('#features input[type=search]')
     search.fill('sky courier')
     target = page.locator('article[data-level=study_courier] .photo')
     y = click(target)

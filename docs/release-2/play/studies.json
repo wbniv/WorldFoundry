@@ -199,12 +199,12 @@
   "scalecard": {
     "title": "Three pines",
     "enabled": true,
-    "description": "Three trees share a single mesh at 0.6×, 1× and 1.5× scale.",
-    "hint": "Press Space to bring all three pines to the same height. ↑ hides the measuring rules.",
+    "description": "The center pine grows and shrinks between two fixed pines at 0.6× and 1.5×.",
+    "hint": "Slide to resize actor 13. Play to try it with ← → or the joystick. Space pauses or resumes the sweep. ↑ toggles rulers.",
     "buttons": {
       "ArrowUp": "Rulers",
       "ArrowDown": "Reset",
-      "Space": "Scale"
+      "Space": "Auto"
     }
   },
   "study_flurry": {

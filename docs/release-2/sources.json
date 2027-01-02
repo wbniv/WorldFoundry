@@ -780,12 +780,15 @@
     "width": 1200
   },
   "per-object-scale": {
-    "source": "docs/release-2/captures/per-object-scale.png",
-    "width": 1280,
-    "quality": 92,
     "inputs": [
-      "docs/plans/2026-12-31-world-foundry-2-card-artwork/scale.py"
-    ]
+      "wflevels/feature_studies/scene.py",
+      "wflevels/feature_studies/generate.py",
+      "wflevels/build-study.py",
+      "wflevels/feature_studies/scalecard.py",
+      "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt",
+      "wflevels/feature_studies/capture.py"
+    ],
+    "source": "docs/release-2/captures/studies/scalecard.webp"
   },
   "per-script-language": {
     "inputs": [
@@ -1549,6 +1552,18 @@
       "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt",
       "wflevels/feature_studies/capture.py",
       "docs/release-2/play/study_flipbook.mp4"
+    ]
+  },
+  "pine-steps": {
+    "source": "docs/release-2/captures/studies/pine-steps.webp",
+    "inputs": [
+      "wflevels/feature_studies/scene.py",
+      "wflevels/feature_studies/generate.py",
+      "wflevels/build-study.py",
+      "wflevels/feature_studies/scalecard.py",
+      "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt",
+      "wflevels/feature_studies/capture.py",
+      "wflevels/feature_studies/scale_frames.py"
     ]
   }
 }

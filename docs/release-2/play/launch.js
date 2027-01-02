@@ -14,7 +14,7 @@ function enableLevel({card,id,image,img,button}){
   card.append(zoom);
   button.onclick=()=>launch({card,button,img,image,id,zoom});
   card.addEventListener('click',e=>{
-    if(!e.target.closest('button,a') && !window.getSelection().toString()) button.click();
+    if(!e.target.closest('button,a,input,pre') && !window.getSelection().toString()) button.click();
   });
 }
 
@@ -27,6 +27,7 @@ function launch({card,button,img,image,id,zoom}){
   const {signal}=session;
   const layer=document.createElement('dialog');
   layer.id='level-view';
+  if(id==='scalecard') layer.classList.add('pines');
   layer.setAttribute('aria-labelledby','level-name');
   layer.innerHTML=`
     <div class="surround" inert aria-hidden="true"></div>
@@ -78,7 +79,7 @@ function launch({card,button,img,image,id,zoom}){
       animate(copy,[{transform:'none',opacity:1},{transform:'translate('+x+'px,'+y+'px)',opacity:.48}],600);
     }
   }
-  poster.src=img.src;
+  poster.src=currentPhoto(card,img);
   poster.alt=img.alt;
   document.body.append(layer);
   layer.showModal();
@@ -139,7 +140,12 @@ function launch({card,button,img,image,id,zoom}){
     try{
       const {mountPlayer}=await import('./engine/embed.js');
       if(closing || token!==attempt || !retry.hidden) return;
-      player=mountPlayer(host,{src:'engine/?level='+encodeURIComponent(id),
+      const params=new URLSearchParams({level:id});
+      if(id==='scalecard'){
+        params.set('scale',card.querySelector('input').value);
+        params.set('auto',card.querySelector('.pine-sample button').getAttribute('aria-pressed'));
+      }
+      player=mountPlayer(host,{src:'engine/?'+params,
         title:launchTitles[id],autoHeight:false});
     }catch(e){console.error(e);fail()}
   }
