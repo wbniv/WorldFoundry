@@ -2,7 +2,6 @@
 
 ## Open
 
-- [T2] **Ship the moving-platform fix in the TV apps.** Loose cargo passed on cast1 in a test build, but every installed app still has the old platform code. Include it in the next build of each. [Interface](docs/plans/2027-01-02-jolt-interface.md#later)
 - [T3] **Stop a release engine that spawns too many actors.** Past **Number Of Temporary Objects** a debug build stops with a message. A release build leaves an actor that the level does not own (`Level::AddObject` in `wfsource/source/game/level.cc`).
 
 - [ ] Revise the **Browser player** card on the World Foundry 2.0 release page. [Card definition](docs/release-2/features.js) · [Current artwork](docs/release-2/media/browser_player.webp)
