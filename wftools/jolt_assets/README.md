@@ -21,3 +21,7 @@ tool=build/jolt-pile/tools/wf_jolt_assets
 ```
 
 Rig preparation follows Jolt's sample loader for parent indices, stabilization and constraint priorities. Placement, collision layers, instance groups and playback belong to the consuming level and runtime. These outputs are intermediate assets. Cross-target loading and IFF integration still need verification. Preserve the vendored LICENSE and Assets/LICENSE when distributing the sample data.
+
+## Time Jolt on a Chromecast
+
+[device_bench/build.sh](device_bench/build.sh) packs the rig, one pose and Terrain2 into a small app that times boxes and figures on one and three cores. Run it through the device coordinator and capture a frame once it says DONE. It is temporary: uninstall it afterwards. [Results from cast1](../../docs/plans/2027-01-02-jolt-interface.md#what-cast1-can-carry).

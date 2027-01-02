@@ -13,18 +13,51 @@ flowchart LR
   A["Step A: rigid bodies<br/>box and ball actors"] --> B["Block stack moves<br/>into its level"]
   A --> C["Step B: ragdoll actors<br/>rig stored with the mesh"]
   C --> D["One figure, spawn and remove"]
-  D --> E["Step C: Ragdoll Pile<br/>1, 10, 40, 160 figures"]
+  D --> E["Step C: Ragdoll Pile<br/>10 live, 160 in slow motion"]
 ```
 
 | Step | What changes in the engine | Proof before moving on |
 |---|---|---|
 | **A. Rigid bodies** | New Mobility choices **Rigid box** and **Rigid ball**. Jolt moves the actor and WF copies the result. One script command gives an actor a velocity or a push. | The block stack runs from its IFF alone on desktop and web. Its separate module is deleted. |
 | **B. Ragdoll actors** | New Mobility choice **Ragdoll**. The mesh file carries the joints, limits and colliders. The existing POSE skinning draws the solved joints directly, without mailboxes. | One figure falls on a slope. A second is spawned, the first removed, and body counts return to where they started. |
-| **C. The pile** | Body and contact limits come from the level instead of a fixed 1,024. Other levels keep today’s limits. | 160 figures, ten replays without a leak, frame rate recorded. |
+| **C. The pile** | Body and contact limits come from the level instead of a fixed 1,024. Physics may use three cores on TV and desktop. Other levels keep today’s limits. | 10 figures at full speed on cast1. 160 in slow motion on the web. Ten replays without a leak. |
 
 **No level format change.** Movable actors already carry Mobility, Mass, Surface Friction and Vertical Elasticity. New Mobility values reuse them, so existing levels stay valid and need no rebuild. A rigid box takes its size from the actor’s box and a ball takes its radius from it. Add explicit collider fields only when a level needs a collider that differs from its visible shape.
 
 **The alternative** is a browser-only module for the pile, like the one behind Block stack. It needs no engine change but runs only on the gallery page. The engine exposes about 1,900 shared mailboxes, and 160 figures need 11,520 values per update, so limbs would refresh only every few frames.
+
+## What cast1 can carry
+
+cast1 is the baseline for every profiling decision (Will, 2 January). [The timing app](../../wftools/jolt_assets/device_bench/build.sh) ran Jolt alone, without drawing, in three launches that agreed within about a millisecond, except for 100 boxes. It drops the human figures onto the Terrain2 ground with their motors on. The engine runs 60 physics steps per second, so each step has 16.7 ms, shared with everything else in the frame.
+
+Average step during the busiest second, median of three launches:
+
+| Falling together | cast1, one core (today’s engine) | cast1, three cores |
+|---|---:|---:|
+| 10 boxes | 0.7 ms | |
+| 100 boxes | 7.7 ms | |
+| 300 boxes | 16.9 ms | |
+| 1 figure | 1.8 ms | |
+| 3 figures | 5.3 ms | |
+| 5 figures | 9.2 ms | 4.0 ms |
+| 10 figures | 19.9 ms | 8.0 ms |
+| 20 figures | 50.0 ms | 18.7 ms |
+| 40 figures | | 43.2 ms |
+
+The 20-figure run on one core and the 40-figure run stopped at the nine-second limit, after 205 to 274 of 480 steps. Blank cells were not tested.
+
+For comparison, one core of the development PC, which was busy with other work during these runs:
+
+| Figures | Browser build with SIMD | Desktop |
+|---|---:|---:|
+| 20 | 18 ms | |
+| 40 | 47 ms | 41 ms |
+| 160 | 236 ms | 290 ms |
+
+- **Rigid bodies fit everywhere.** Block stack costs under 1 ms on cast1.
+- **160 figures at full speed is out of reach** on one core of any machine measured here. WebAssembly is not the cause.
+- **Three cores make physics about 2.5 times faster on cast1.** The engine uses one today.
+- **SIMD makes the browser build about 1.6 times faster.** The web engine is built without it today.
 
 ## What we can reuse
 
@@ -69,12 +102,12 @@ For Block stack, place nine instances of one box definition, give the visible fl
 
 ### Step C · Ragdoll Pile
 
-6. **Let the level size the physics world.** Size the body, pair, contact and temporary memory limits from what the level declares. Levels that declare nothing keep 1,024 bodies and 10 MB. Report a shortage with the actor’s name.
-7. **Build the pile.** Follow [the study’s build steps](2027-01-02-feature-studies.md#build-the-study) at 1, 10, 40 and 160 figures.
+6. **Let the level size the physics world.** Size the body, pair, contact and temporary memory limits from what the level declares. Levels that declare nothing keep 1,024 bodies and 10 MB. Report a shortage with the actor’s name. Run Jolt on three cores where threads exist, and check that existing levels behave the same. Try SIMD in the web build and record its effect on size and browser support.
+7. **Build the pile.** Follow [the study’s build steps](2027-01-02-feature-studies.md#build-the-study) with the number of figures as a live setting. Start at 10. At 160 the physics runs slower than real time, so the level shows it in slow motion instead of skipping steps.
 
 ### Later
 
 8. **Prove reuse.** Build a second small scene with a moving platform carrying loose crates. Require no new backend code. Add ray queries, deferred contact events, hinges and explicit collider fields when a level needs them.
-9. **TV.** Confirm Block stack on cast2 with held and released remote input. The full pile is a desktop and web test. Measure a smaller labeled pile on TV before promising one.
+9. **TV.** Confirm Block stack on cast2 with held and released remote input. Measure the 10-figure pile with drawing on cast1, three launches, before calling it finished.
 
 The approval covers the engine changes in steps A, B and C. Each step is tested and committed before the next one starts.
