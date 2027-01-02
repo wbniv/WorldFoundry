@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="614" viewBox="0 0 1160 614">
+<title>Reversing direction in open water</title>
+<desc>Overhead paths of the fish origin at a common scale. The current trace turns through 19.7 centimetres of depth. The proposed arc spans 48 centimetres.</desc>
+<defs>
+  <pattern id="grid" width="54" height="54" patternUnits="userSpaceOnUse">
+    <path d="M54 0H0V54" fill="none" stroke="#28516a" stroke-width="1.2"/>
+  </pattern>
+  <path id="fish" d="M-35 -3.8Q-31 -3 -27 -0.5Q-10 -2 3 -4L-2 -8Q4 -7 13 -4Q28 -4 30 0Q28 4 13 4Q4 7 -2 8L3 4Q-10 2 -27 0.5Q-31 3 -35 3.8Q-36 0 -35 -3.8Z"/>
+</defs>
+<rect width="1160" height="614" rx="20" fill="#081b29"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#f1f7ff">
+<text x="38" y="47" font-weight="bold" font-size="25">Reversing in open water</text>
+<text x="1124" y="47" text-anchor="end" fill="#a2ccdc" font-size="18">OVERHEAD   /   10 cm per square</text>
+<g transform="translate(340 185)"><rect x="-313" y="-55" width="536" height="377" rx="12" fill="#0d283b"/><rect x="-313" y="-55" width="536" height="377" rx="12" fill="url(#grid)"/></g>
+<text x="35" y="103" text-anchor="start" fill="#ffc573" font-size="22">Current controller  /  30 Hz</text>
+<path d="M59 185H340" stroke="#ffc573" stroke-width="2.5" stroke-dasharray="7 6" opacity=".85"/>
+<use href="#fish" transform="translate(159 185) scale(2.6 2.6)" fill="#ffc573"/>
+<circle cx="224.0" cy="182" r="2.6" fill="#081b29"/>
+<path d="M59 291.26120000000003H303.3502" stroke="#ffc573" stroke-width="2.5" stroke-dasharray="7 6" opacity=".85"/>
+<use href="#fish" transform="translate(159 291.26120000000003) scale(-2.6 2.6)" fill="#ffc573"/>
+<circle cx="94.0" cy="288.26120000000003" r="2.6" fill="#081b29"/>
+<text x="160" y="155" text-anchor="middle" fill="#ffc573" font-size="17">Right</text>
+<text x="160" y="334.26120000000003" text-anchor="middle" fill="#ffc573" font-size="17">Left</text>
+<path d="M263 185h12m-6 0V291.26120000000003m-6 0h12" stroke="#e9faff" stroke-width="2" fill="none"/>
+<text x="258" y="244.13060000000002" text-anchor="end" fill="#f1f7ff" font-size="19">19.7 cm</text>
+<polyline points="340.00,185.00 344.41,185.10 348.29,185.28 351.76,185.52 354.87,185.82 357.70,186.18 360.28,186.58 362.68,187.01 364.92,187.49 367.01,188.01 369.00,188.56 370.89,189.15 372.70,189.77 374.44,190.43 376.11,191.12 377.73,191.85 379.30,192.62 380.82,193.43 382.30,194.27 383.75,195.15 385.14,196.07 386.50,197.03 387.83,198.02 389.12,199.05 390.37,200.12 391.58,201.22 392.75,202.36 393.89,203.53 394.98,204.74 396.04,205.97 397.05,207.24 398.02,208.54 398.95,209.87 399.84,211.23 400.69,212.61 401.48,214.03 402.24,215.46 402.95,216.91 403.61,218.39 404.23,219.89 404.79,221.41 405.31,222.95 405.78,224.50 406.20,226.06 406.58,227.64 406.90,229.23 407.17,230.82 407.39,232.43 407.56,234.04 407.68,235.66 407.74,237.28 407.75,238.90 407.72,240.52 407.62,242.13 407.48,243.75 407.28,245.36 407.04,246.95 406.74,248.55 406.39,250.13 405.99,251.70 405.55,253.26 405.05,254.80 404.51,256.33 403.91,257.84 403.28,259.32 402.59,260.79 401.86,262.23 401.08,263.65 400.26,265.04 399.39,266.42 398.49,267.75 397.54,269.06 396.55,270.34 395.52,271.59 394.45,272.80 393.34,273.98 392.20,275.13 391.02,276.23 389.80,277.30 388.56,278.33 387.28,279.32 385.96,280.27 384.63,281.17 383.26,282.04 381.87,282.86 380.45,283.64 379.00,284.37 377.53,285.05 376.05,285.69 374.54,286.28 373.01,286.82 371.47,287.32 369.91,287.77 368.34,288.17 366.76,288.52 365.17,288.84 363.58,289.11 361.97,289.36 360.37,289.58 358.76,289.77 357.15,289.93 355.54,290.08 353.92,290.20 352.30,290.32 350.69,290.41 349.07,290.49 347.45,290.57 345.83,290.63 344.21,290.69 342.59,290.74 340.46,290.80 337.90,290.86 334.96,290.92 331.72,290.97 328.20,291.02 324.45,291.08 320.52,291.12 316.41,291.16 312.17,291.20 307.82,291.23 303.35,291.26" fill="none" stroke="#ffc573" stroke-width="5" stroke-linecap="round"/>
+<circle cx="340.00" cy="185.00" r="6" stroke="#ffc573" stroke-width="3" fill="#081b29"/>
+<text x="340.0" y="171.0" text-anchor="middle" fill="#f1f7ff" font-size="16">0 s</text>
+<circle cx="397.05" cy="207.24" r="6" stroke="#ffc573" stroke-width="3" fill="#081b29"/>
+<text x="407.051" y="213.2426" text-anchor="start" fill="#f1f7ff" font-size="16">1 s</text>
+<circle cx="405.55" cy="253.26" r="6" stroke="#ffc573" stroke-width="3" fill="#081b29"/>
+<text x="415.55060000000003" y="259.2614" text-anchor="start" fill="#f1f7ff" font-size="16">2 s</text>
+<circle cx="373.01" cy="286.82" r="6" stroke="#ffc573" stroke-width="3" fill="#081b29"/>
+<text x="383.0102" y="292.8224" text-anchor="start" fill="#f1f7ff" font-size="16">3 s</text>
+<circle cx="303.35" cy="291.26" r="6" stroke="#ffc573" stroke-width="3" fill="#081b29"/>
+<text x="303.3502" y="318.26120000000003" text-anchor="middle" fill="#f1f7ff" font-size="16">4 s</text>
+<text x="35" y="544" text-anchor="start" fill="#ffc573" font-size="21">Brakes to 9 cm/s through the turn</text>
+<g transform="translate(907 185)"><rect x="-313" y="-55" width="536" height="377" rx="12" fill="#0d283b"/><rect x="-313" y="-55" width="536" height="377" rx="12" fill="url(#grid)"/></g>
+<text x="602" y="103" text-anchor="start" fill="#53e9c7" font-size="22">Proposed arc  /  sketch</text>
+<path d="M626 185H907" stroke="#53e9c7" stroke-width="2.5" stroke-dasharray="7 6" opacity=".85"/>
+<use href="#fish" transform="translate(726 185) scale(2.6 2.6)" fill="#53e9c7"/>
+<circle cx="791.0" cy="182" r="2.6" fill="#081b29"/>
+<path d="M626 444.2H861.761065788307" stroke="#53e9c7" stroke-width="2.5" stroke-dasharray="7 6" opacity=".85"/>
+<use href="#fish" transform="translate(726 444.2) scale(-2.6 2.6)" fill="#53e9c7"/>
+<circle cx="661.0" cy="441.2" r="2.6" fill="#081b29"/>
+<text x="727" y="155" text-anchor="middle" fill="#53e9c7" font-size="17">Right</text>
+<text x="727" y="487.2" text-anchor="middle" fill="#53e9c7" font-size="17">Left</text>
+<path d="M830 185h12m-6 0V444.2m-6 0h12" stroke="#e9faff" stroke-width="2" fill="none"/>
+<text x="825" y="320.6" text-anchor="end" fill="#f1f7ff" font-size="19">48 cm</text>
+<polyline points="907.00,185.00 910.77,185.05 914.54,185.22 918.30,185.49 922.05,185.88 925.78,186.37 929.50,186.97 933.21,187.68 936.89,188.49 940.54,189.42 944.17,190.44 947.77,191.58 951.33,192.82 954.85,194.16 958.33,195.60 961.77,197.14 965.16,198.79 968.51,200.53 971.80,202.36 975.04,204.30 978.22,206.32 981.34,208.44 984.39,210.64 987.38,212.94 990.31,215.32 993.16,217.79 995.94,220.33 998.64,222.96 1001.27,225.66 1003.81,228.44 1006.28,231.29 1008.66,234.22 1010.96,237.21 1013.16,240.26 1015.28,243.38 1017.30,246.56 1019.24,249.80 1021.07,253.09 1022.81,256.44 1024.46,259.83 1026.00,263.27 1027.44,266.75 1028.78,270.27 1030.02,273.83 1031.16,277.43 1032.18,281.06 1033.11,284.71 1033.92,288.39 1034.63,292.10 1035.23,295.82 1035.72,299.55 1036.11,303.30 1036.38,307.06 1036.55,310.83 1036.60,314.60 1036.55,318.37 1036.38,322.14 1036.11,325.90 1035.72,329.65 1035.23,333.38 1034.63,337.10 1033.92,340.81 1033.11,344.49 1032.18,348.14 1031.16,351.77 1030.02,355.37 1028.78,358.93 1027.44,362.45 1026.00,365.93 1024.46,369.37 1022.81,372.76 1021.07,376.11 1019.24,379.40 1017.30,382.64 1015.28,385.82 1013.16,388.94 1010.96,391.99 1008.66,394.98 1006.28,397.91 1003.81,400.76 1001.27,403.54 998.64,406.24 995.94,408.87 993.16,411.41 990.31,413.88 987.38,416.26 984.39,418.56 981.34,420.76 978.22,422.88 975.04,424.90 971.80,426.84 968.51,428.67 965.16,430.41 961.77,432.06 958.33,433.60 954.85,435.04 951.33,436.38 947.77,437.62 944.17,438.76 940.54,439.78 936.89,440.71 933.21,441.52 929.50,442.23 925.78,442.83 922.05,443.32 918.30,443.71 914.54,443.98 910.77,444.15 907.00,444.20 903.23,444.20 899.46,444.20 895.69,444.20 891.92,444.20 888.15,444.20 884.38,444.20 880.61,444.20 876.84,444.20 873.07,444.20 869.30,444.20 865.53,444.20 861.76,444.20" fill="none" stroke="#53e9c7" stroke-width="5" stroke-linecap="round"/>
+<circle cx="907.00" cy="185.00" r="6" stroke="#53e9c7" stroke-width="3" fill="#081b29"/>
+<text x="907.0" y="171.0" text-anchor="middle" fill="#f1f7ff" font-size="16">0 s</text>
+<circle cx="1006.28" cy="231.29" r="6" stroke="#53e9c7" stroke-width="3" fill="#081b29"/>
+<text x="1016.2793598282195" y="237.2947257846245" text-anchor="start" fill="#f1f7ff" font-size="16">1 s</text>
+<circle cx="1034.63" cy="337.10" r="6" stroke="#53e9c7" stroke-width="3" fill="#081b29"/>
+<text x="1044.6310847903821" y="343.1048038256341" text-anchor="start" fill="#f1f7ff" font-size="16">2 s</text>
+<circle cx="971.80" cy="426.84" r="6" stroke="#53e9c7" stroke-width="3" fill="#081b29"/>
+<text x="981.8" y="432.83689233046323" text-anchor="start" fill="#f1f7ff" font-size="16">3 s</text>
+<circle cx="861.76" cy="444.20" r="6" stroke="#53e9c7" stroke-width="3" fill="#081b29"/>
+<text x="861.761065788307" y="471.2" text-anchor="middle" fill="#f1f7ff" font-size="16">4 s</text>
+<text x="602" y="544" text-anchor="start" fill="#53e9c7" font-size="21">Try about 21 cm/s through the turn</text>
+<text x="36" y="589" text-anchor="start" fill="#b5d8ea" font-size="18">Dots track the body origin each second. Dashed guides and small fish show direction only.</text>
+</g></svg>

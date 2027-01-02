@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/5ef5ad898) | Plan a textured Asian arowana with a continuous silhouette and attached fins |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/b9f4c31f9) | Mark music playback with notes and track Walden Ducks movement |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/52fec5b8d) | Plan music for the sound-reactive demos in the WF 2.0 gallery, with a working browser prototype |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/26c726a0f) | Park the audio-reactive demo plan |
@@ -264,6 +265,10 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+5ef5ad898	author	Will Norris
+5ef5ad898	added	1
+5ef5ad898	deleted	0
+5ef5ad898	files	1
 b9f4c31f9	author	Will Norris
 b9f4c31f9	added	1
 b9f4c31f9	deleted	0
