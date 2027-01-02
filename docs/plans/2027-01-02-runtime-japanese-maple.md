@@ -8,22 +8,70 @@
 
 *Current desktop captures. The tour turns with the tree. Today the seed selects one of two baked forms and one of 256 orientation and wind phases. For the new comparison, lock the camera and heading so only the shape changes.*
 
+## What happens to frame rate?
+
+**Aim to keep the pond near 30 FPS along the banks and 36–39 FPS near the tipper.** That is what the prepared tree did on cast1. With the same geometry, materials, draw count and screen coverage, I expect similar performance once generation finishes. The main new risk is a visible pause on entry or a seed change. A wider or denser crown can also slow every frame. **Runtime generation has no device measurements yet.**
+
+![Cast1 frame rates for the prepared maple across the moving pond route, followed by the entire run](../diagnostics/2027-01-02-maple-density/fps.png)
+
+*Measured with prepared meshes. The traces overlap along both banks. The brief rise is the tipper approach. [See the six-lap run, camera settings and screenshots](../diagnostics/2027-01-02-maple-density/README.md).*
+
+| Workload | Measured reference | Prediction and what to verify |
+|---|---|---|
+| Mature pond, 100% shoots | 30.80 FPS matched mean, 29.9 FPS lowest paired five seconds | Reuse the skeleton, indices and pose buffers. Confirm zero generation calls and zero mesh allocations during an unedited lap. Wind still displaces vertices. |
+| Same pond, 75% shoots | 30.76 FPS, same low. Long frames fell from 42 to 24 over two matched laps. | Keep 100% by default. Offer 75% for fewer spikes. Check generated crowns for gaps and repeat the measurement across seeds. |
+| Standalone Garden tour | [Earlier 145-second run](../diagnostics/2026-12-31-maple/README.md) averaged 25.61 FPS, falling to 19.8 over five seconds. | Expect close canopy views to remain expensive. Compare overlapping leaf coverage, visible triangles and draw calls at the same camera poses. |
+| Entry, reseed or form edit | Prepared trees already exist when selected. | Skeleton construction, pose generation and first upload move onto the device. Record time to the first complete tree, peak allocation and the worst frame through the swap. Smaller bundles could offset some load time. |
+| Repeated slider changes | No equivalent structural edits today. | Keep a single pending recipe. Build only the latest value after input settles. Continue drawing the old tree, advance its clock and publish at the current age. Cancel obsolete work before upload. |
+
+### Bound the cost before tuning
+
+- **Start at Garden scale.** Seed 42 currently has 11 main boughs × 4 segments × 2 lateral forks × 5 terminal twigs = 440 twigs. Each carries one tip and one fill card. At 100% that gives 880 cards, 7,001 active vertices and four visible tree actors. Use these counts as the first comparison budget. For other seeds, distribute the same maximum among uneven branches. Log requested and actual counts when a limit applies.
+- **Skip unnecessary sorting.** The [offline shoot selection](../../wflevels/japanese_maple/tree.py) checks 120 directions and then compares each card centre with every other centre. Two layers of 440 cards take 387,200 distance checks in the second step alone. At 100% keep all cards and skip ordering. Compute the order once on demand for a reduced density, reuse it across card shapes and discard it when the skeleton changes. Doubling the count would quadruple this step.
+- **Size the peak.** A straightforward cache of six XYZ poses and a wind vector at 32 bits per component takes 84 bytes per vertex. At 7,001 vertices that is about 0.56 MiB for Garden, or 1.12 MiB during a two-tree swap. The 55,370-vertex reference Full tree would take 4.44 MiB for these arrays alone. Add active vertices, material data, indices, staging and render primitives separately. The [pond](../../wflevels/bamboo_tipper_pond/bamboo_tipper_pond-standalone.iff.txt) and [study](../../wflevels/japanese_maple/japanese_maple-standalone.iff.txt) reserve 24,000,000 and 41,000,000 room bytes respectively. These pools already serve the scene. Measure actual free space and the separate heap used by generation.
+- **Protect frame delivery.** At 59.94 Hz and 1,125 scanlines per refresh, a two-refresh frame costs 2,250 normalized scanlines. A third refresh takes it to 3,375 and a sustained run at that cadence delivers about 20 FPS. These are normalized equivalents, not measured physical scanout. FPS alone cannot tell us how much work fits before the next presentation. Measure construction, upload and swap separately. If a rebuild misses a refresh, first spread construction across frames and retest the final upload independently.
+
+## Which controls belong in level settings?
+
+Add **Tree form** to the [shared maple settings](../../wfsource/source/oas/maple.inc) so a recipe transfers between scenes. Start with three sliders. These give a visible change even in Winter while keeping the number of branches constant. The [trunk study](2026-12-31-japanese-maple-trunk.md) supplies the first trial ranges. Validate the extremes against the bank, player, rulers and camera before shipping them.
+
+| First release | Default | Proposed range and step | What changes |
+|---|---:|---|---|
+| First fork height | 99 cm | 75–150 cm, 1 cm | Move the first large junction and both low limbs along the stem. Keep the root fixed. |
+| Trunk bend | 100% | 0–125%, 5% | Scale the side-to-side and depth offsets above the flare. Zero gives a straight leader. |
+| Crown spread | 100% | 80–120%, 5% | Change lateral reach while holding leaf size constant. A bigger screen footprint can increase rendering cost even at the same vertex count. |
+
+Use integer fields with units in the labels. Values in percent scale the seed’s recipe. **Reset form** restores the defaults for the current seed. Preserve age, camera mode and season during edits. Show the effective seed and allow a player to reuse it. Keep **Random seed on entry** as an entry option. In the comparison build, make the new controls available when **Tree source → Generated** is selected.
+
+| Second pass, each tested independently | Default | Proposed choices | Cost and reason |
+|---|---:|---|---|
+| Root flare | 100% | 75–125%, 5% | Broaden the stem base without lengthening roots. Rebuild the lower rings. |
+| Root spread | 100% | 75–125%, 5% | Change root reach independently. Check dry support and intersections. |
+| Branch angle | 0° | −20° to +20°, 5° | Tilt boughs down or up relative to the seeded angle. Check clearance and overlap. |
+| Crown asymmetry | 100% | 0–150%, 10% | Scale the seeded difference between the long and short sides while retaining the same maximum reach. |
+| Twigs per fork | Auto | Auto, 3, 4, 5 | Auto follows the seed. With 88 forks the fixed choices produce 264, 352 or 440 twigs. This changes wood and foliage together. |
+| Sway strength | 100% | 25–150%, 25% | Scale the existing wind weight without rebuilding the tree. The existing Sway switch turns motion off. Check maximum displacement at joints. |
+
+**Keep the existing Growth and Tree controls.** Sapling end, Branching end and Canopy end already retime growth. Shoot density selects a fraction of the cards on existing twigs. For example, four twigs per fork on 88 forks gives 704 cards across both layers. Selecting 75% leaves 528 cards and all 352 twigs. Keep branch count, taper, internode length, bud survival and recursion limits in the generator until there is a distinct, useful visual effect for each.
+
+**Comparison build only.** Add live **Tree source** (Prepared / Generated) and **Heading** (From seed / Fixed) controls. Show a read-only overlay with the effective seed, node count, active vertices, card count, draw calls, generation count, peak bytes and FPS. Use the existing visibility, leaf, sway and detail switches. If testing alternative update strategies, give each an independent live switch. Keep pool sizes and work scheduling out of the player’s form.
+
 ## What the player sees
 
 Keep the pond at 120 seconds in Autumn. Keep the study at zero with its player, rulers and Growth tour. Start with the existing seed 42 and use its low fork as the reference. Bake no extra tree for each new seed.
 
 ```text
  GROWTH                     TREE FORM                     TREE
- Seed             42        First fork       0.99 m       Wood             On
+ Seed             42        First fork        99 cm       Wood             On
  Random on entry  Off       Trunk bend        100 %       Leaves           On
  Initial age      0 s       Root flare        100 %       Shoot density   100 %
  Growth speed      1×       Branch angle      +0°         Leaf cards    Square
- Sapling end     10 s       Branch count      Auto        Leaf colour   Autumn
+ Sapling end     10 s       Twigs per fork    Auto        Leaf colour   Autumn
  Branching end   30 s       Crown spread      100 %       Sway             On
- Canopy end      60 s       Asymmetry          Auto
+ Canopy end      60 s       Asymmetry         100 %
 ```
 
-*Settings sketch. Growth and Tree already exist. Tree form is proposed. Start with fork height, bend and spread. Add the other controls individually after checking the extremes. Auto uses the seeded value.*
+*Settings sketch. Growth and Tree already exist. Tree form is proposed. The sketch includes the second-pass controls. Start with fork height, bend and spread. Auto uses the seeded value.*
 
 | Change | Work to do | State to keep |
 |---|---|---|
@@ -148,5 +196,12 @@ Show the actual seed-to-skeleton call in the companion once its interface exists
 Use the [coordinator](../device-coordinator.md) and one frozen diagnostic APK. Show FPS, keep mipmapping on and change one live setting per comparison. Match seed 42, age 120, 1×, Autumn, Square cards, all layers, 100% density, sway and the same four-second wind phase. Replay the same 60-second pond drift twice per source in reversed order. Separately replay the full 120-second growth tour from age zero and a scripted sequence of seed changes during motion.
 
 The [latest pond baseline](../diagnostics/2027-01-02-maple-density/README.md) averaged **30.80 FPS** at full density with a **29.9 FPS** paired five-second low. Re-measure the prepared tree in the comparison build. Report FPS over time, full runs including switches, worst rolling five seconds, spikes and their camera positions. Revisit pond seconds 10–15 and 37–42 and tour ages 50–55 and 76–81. Report frame costs as normalized scanlines with the measured refresh and reference scanline count.
+
+### Isolate the expensive cases
+
+1. **Separate the renderer from the generator.** With heading fixed, send the same seed 42 reference geometry through both sources first. Match the vertex counts, cutouts and material flags. Then change only the seed. Include a compact tree, a spreading tree and the highest-overlap seed found in the offline sweep.
+2. **Test geometry and coverage independently.** At 100% shoot density, compare 3, 4 and 5 twigs per fork on the same branch graph. Return to 5 and test the three shoot densities. Restore 100% and vary only spread through 80%, 100% and 120%. Record the projected crown area and the slowest camera position for every run.
+3. **Measure edits during motion.** Start a seed change at pond second 10, drag Trunk bend through its range at second 37, then restore seed 42 and defaults on the next lap. Replay the same inputs with the prepared source for the seed switch and a no-edit lap for the sliders. Log input, build start, ready, upload and first complete frame. Report each edit window plus the untrimmed run, including failed or discarded builds. Repeat until memory stabilizes and check that no stale tree appears.
+4. **Check the release package separately.** Compare cold entry and peak memory with the comparison build and a generated-only build that retains the small fallback. An APK carrying both full sources cannot establish the final savings. Repeat the moving route after removing the comparison assets.
 
 **Ship when** distinct seeds produce repeatable structures, camera and clock behaviour survive changes, the memory peak fits both levels, and the slowest repeatable windows and spike counts stay within measured run-to-run variation. If they regress, keep the prepared source selected and report the failing window. Consider a second species only after the maple passes.
