@@ -37,9 +37,9 @@ i{display:inline-block;width:20px;height:20px;vertical-align:middle;margin-right
 <p><b>Other options</b> include 01 for a character study, <b>09</b> for suspension, or <b>13</b> for a genuine rolling ball. These are proposals. The finished card should use an engine capture from the playable level.</p>
 </div>
 <aside>
-<img src="../release-2/captures/studies/study_striker.webp" alt="The current Bell striker study">
-<small>Current demo · The bell striker</small>
-<p>The <a href="../../wflevels/feature_studies/study_striker.py">ball script</a> resets position and speed. Its <a href="../../wfsource/source/game/actor.cc#L822">virtual character</a> can meet the slope, but nothing rotates the stripe. A sphere-shaped collision volume alone cannot make it roll.</p>
+<img src="../release-2/captures/studies/study_striker.webp" alt="Twelve target blocks and a striped ball">
+<small>Current demo · Block stack</small>
+<p>Tap a block to shoot. The <a href="../../wflevels/feature_studies/stack/stack.cpp">Jolt simulation</a> handles collisions and spin. The <a href="../../wflevels/feature_studies/study_striker.py">WF level</a> draws each moving part.</p>
 </aside>
 </header>
 <nav aria-label="Filter by implementation"></nav>

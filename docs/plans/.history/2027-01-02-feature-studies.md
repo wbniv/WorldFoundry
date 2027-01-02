@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/0f94b8634) | Choose the twelve-block Jolt study and defer the ragdoll stress test |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/751942e1c) | Convert Jolt rigs, poses and scenes offline and verify the reference pile inputs |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/d0f17e43d) | Define ragdoll reuse through shared assets and the existing actor lifecycle |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/49a52266d) | Select Jolt’s 160-ragdoll showcase and plan the World Foundry reproduction |
@@ -11,6 +12,10 @@
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/2bb256be1) | Plan a dedicated World Foundry study for every playable feature card |
 
 <!--history-meta v1
+0f94b8634	author	Will Norris
+0f94b8634	added	14
+0f94b8634	deleted	6
+0f94b8634	files	1
 751942e1c	author	Will Norris
 751942e1c	added	3
 751942e1c	deleted	1

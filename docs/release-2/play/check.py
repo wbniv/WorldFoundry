@@ -29,6 +29,27 @@ def host_controls(page, frame, level):
         engine.wait_for_function('Module._wf_read_mailbox(732)===1')
         page.keyboard.up('ArrowDown')
         engine.wait_for_function('Module._wf_read_mailbox(732)>1.02')
+    if level == 'study_striker':
+        box = frame.locator('#canvas').bounding_box()
+        reset = frame.get_by_role('button', name='Reset', exact=True)
+        for fire, x, hit, far in [(page.mouse.click,.32,4,7), (page.touchscreen.tap,.68,7,4)]:
+            fire(box['x']+x*box['width'], box['y']+.465*box['height'])
+            engine.wait_for_function('''i=>{
+                const read=Module._wf_read_mailbox;
+                return read(801+6*i)>1 && [803,804,805].some(b=>Math.abs(read(b+6*i))>.02);
+            }''', arg=hit)
+            assert abs(engine.evaluate('i=>Module._wf_read_mailbox(801+6*i)',arg=far))<.1
+            reset.tap()
+            engine.wait_for_function('''()=>{
+                const read=Module._wf_read_mailbox;
+                return !read(730) && !read(716) && Array.from({length:12},(_,i)=>Math.abs(read(801+6*i))<.01).every(Boolean);
+            }''')
+        page.keyboard.down('ArrowRight')
+        engine.wait_for_function('Module._wf_read_mailbox(872)>.6')
+        page.keyboard.up('ArrowRight')
+        for shots in (1,2):
+            frame.get_by_role('button', name='Fire', exact=True).click()
+            engine.wait_for_function('n=>Module._wf_read_mailbox(730)===n && !Module._wf_read_mailbox(716)',arg=shots)
     if level == 'study_hatchery':
         bar.get_by_text('1 / 4 · Next shell blue').wait_for()
         frame.get_by_role('button', name='Shell', exact=True).tap()
@@ -290,7 +311,7 @@ if __name__ == '__main__':
             raise SystemExit(0)
         tab = browser.new_page(viewport={'width': 940, 'height': 620}, has_touch=True)
         exercise(tab, [] if args.all else 'studies' if args.studies else [
-            'study_impact', 'study_depth', 'study_hatchery', 'study_circus', 'study_flipbook', 'study_cabinet',
+            'study_impact', 'study_depth', 'study_hatchery', 'study_striker', 'study_circus', 'study_flipbook', 'study_cabinet',
             'baseline', 'study_tug', 'study_courier', 'snowgoons', 'moon_site01',
             'pose_ray', 'crab_tanks', 'study_scales', 'study_fan', 'study_saturn', 'scalecard'])
         browser.close()

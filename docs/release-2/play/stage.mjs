@@ -1,5 +1,6 @@
 // Stage only published cards, the shared player shell and the web release build.
-import {readFileSync, writeFileSync, mkdirSync, copyFileSync} from 'node:fs';
+import {readFileSync, writeFileSync, mkdirSync, copyFileSync, statSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
 import {join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {gzipSync} from 'node:zlib';
@@ -101,6 +102,19 @@ for(const f of ['LICENSE','NOTICE']) copyFileSync(join(player,f),join(dir,f));
 copyFileSync(join(player,'src/embed.mjs'),join(dir,'embed.js'));
 copyFileSync(join(here,'meter.js'),join(dir,'adapters/meter.js'));
 copyFileSync(join(here,'study-controls.js'),join(dir,'adapters/study-controls.js'));
+if (studies.study_striker) {
+  const src = 'wflevels/feature_studies/stack';
+  const files = ['blocks.js','blocks.wasm'];
+  const built = name=>join(root,'build-docker/stack',name);
+  const inputs = [src+'/stack.cpp',src+'/build.sh','build-docker/web-tree/libJolt.a'];
+  const newest = Math.max(...inputs.map(f=>statSync(join(root,f)).mtimeMs));
+  if (files.some(f=>!(statSync(built(f),{throwIfNoEntry:false})?.mtimeMs >= newest))) {
+    execFileSync('scripts/in-linux-container.sh',['bash',src+'/build.sh'],{cwd:root,stdio:'inherit'});
+  }
+  for (const file of files) copyFileSync(built(file),join(dir,'adapters',file));
+  copyFileSync(join(here,'stack.js'),join(dir,'adapters/stack.js'));
+  copyFileSync(join(root,'engine/vendor/jolt-physics-5.5.0/LICENSE'),join(dir,'Jolt-LICENSE.txt'));
+}
 if (studies.study_flipbook) copyFileSync(join(here,'study_flipbook.mp4'),join(dir,'study_flipbook.mp4'));
 writeFileSync(join(dir,'adapters/studies.js'),'export const studies = '+JSON.stringify(studies)+';\n');
 copyFileSync(join(here,'adapter.js'),join(dir,'adapters/worldfoundry.js'));

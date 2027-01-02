@@ -29,12 +29,21 @@ python3 docs/release-2/media.py
 
 The [capture script](scale_frames.py) checks all three axes for every size before saving the sheet.
 
+## Block stack
+
+In the playable gallery, tap a target to fire. Arrow keys aim across the stack and Space fires. Down or Reset rebuilds the entire stack. Each shot replaces the previous projectile while keeping the blocks in motion.
+
+[The level](study_striker.py) owns the geometry, materials and camera. The [web host](../../docs/release-2/play/stack.js) runs [a small Jolt simulation](stack/stack.cpp) linked from the same Jolt archive as the browser player. The director applies the positions and rotations to thirteen actors. Opening the IFF by itself shows the starting arrangement. The live simulation requires the gallery host.
+
+The host reads input from 716 and reports the number of shots in 730. Once 799 is set, mailboxes 800 through 877 contain six values per actor, the three position coordinates followed by the three Euler angles in revolutions. The blocks are ordered from left to right, bottom row first. The projectile comes last. Keep the camera and pointer projection in sync when changing the framing.
+
+Run the normal web build before staging. The gallery builds the module in the Linux test container when the Jolt archive, C++ source or build script changes. Only opening this study loads the additional WebAssembly. The opening capture uses the authored actor positions with no host controls.
+
 ## How a level works
 
 - [generate.py](generate.py) runs in a fresh Blender scene. A module named after the target builds the actors and returns zForth source. [scene.py](scene.py) resolves actor names only after construction and exports the scene through the regular Blender add-on. The ray shares the tested rig and mesh from [the POSE example](../../tests/fixtures/pose_ray/generate.py).
 - Mailboxes 710 through 716 hold the clock, phase, switches and input history. Reserve 730 and above for the individual experiment. Direction keys drive the phase, Space switches the comparison, Up selects an alternate view or mode, and Down resets shared motion. In Clockwork hatchery, tap a cup to add or remove a chick. Space fills the next empty cup and clears a full set.
 - Use native settings for features the renderer selects by property. Resolve field indices through the OAD catalog. For example, the mosaic switches **Static batching** on the existing rendering sheet. Kinetic bloom reads and writes the live **Palette** field. In the browser the action button edits the property directly.
-- The physics experiment drops an actor onto the sloping static mesh used by Jolt. The [Physics mobility path](../../wfsource/source/game/actor.cc#L816) creates a virtual character. The director changes only the starting side and resets the fall. The engine handles gravity and contact.
 
 ## Check a comparison
 

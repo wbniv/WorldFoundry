@@ -818,11 +818,25 @@
     "source_hash": "60785c34a8e68e5b5f423fbb82f0865ff5c1ebda74d076316db4cc042d176bf7"
   },
   "jolt-physics": {
-    "output_hash": "365754b124cd9decb9e9ff284fa0b567e65ff2b6b784f20fd5fd17c00842de41",
-    "quality": 86,
-    "source": "docs/plans/2026-09-21-add-marble-astra-to-cd-iff/astra-finish.png",
-    "source_hash": "e15b14d8c6ad527532cf33420f833f8a5dba4d4075fce218af6d4e92af54148e",
-    "width": 860
+    "input_hashes": {
+      "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt": "8672998fe5e34e713af2e3a324cbc263ab18510aa8634b0e0f88963abbebe5f0",
+      "wflevels/build-study.py": "0d34cf3060de38671980fb5d1fa6c5c03fe7f5c5f3fe5463ebd79da4bc33e85e",
+      "wflevels/feature_studies/capture.py": "70d27791939ccc598738b14e6dcf66ecbe44e2157d758716b20fd58c5b48f15d",
+      "wflevels/feature_studies/generate.py": "7a3f77c807ece2005045c84ee5a121e62df2c47a9911b07f739e5a197d5613bf",
+      "wflevels/feature_studies/scene.py": "28d4b27b06fe4aafa7ddfc1e5f0f40ab4eb11107de58d449e7be757c2b7a461d",
+      "wflevels/feature_studies/study_striker.py": "623966602bfdbf711174e22956d7e4decbd5ff035fca0a939ec9989bdc978a6f"
+    },
+    "inputs": [
+      "wflevels/feature_studies/scene.py",
+      "wflevels/feature_studies/generate.py",
+      "wflevels/feature_studies/study_striker.py",
+      "wflevels/build-study.py",
+      "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt",
+      "wflevels/feature_studies/capture.py"
+    ],
+    "output_hash": "34a1e82ec59395dba69012e452c4db7c3e96893b502635c71df575f3ae810d31",
+    "source": "docs/release-2/captures/studies/study_striker.webp",
+    "source_hash": "34a1e82ec59395dba69012e452c4db7c3e96893b502635c71df575f3ae810d31"
   },
   "key-lighting": {
     "output_hash": "b609c2f863dce514b4496948233487099437cc941bc5768e585f468090bb08f9",
@@ -2312,7 +2326,7 @@
       "wflevels/feature_studies/capture.py": "70d27791939ccc598738b14e6dcf66ecbe44e2157d758716b20fd58c5b48f15d",
       "wflevels/feature_studies/generate.py": "7a3f77c807ece2005045c84ee5a121e62df2c47a9911b07f739e5a197d5613bf",
       "wflevels/feature_studies/scene.py": "28d4b27b06fe4aafa7ddfc1e5f0f40ab4eb11107de58d449e7be757c2b7a461d",
-      "wflevels/feature_studies/study_striker.py": "11be21013a6244d4be32791ef9fc9577057c1817d44392000cbc314abb2c1279"
+      "wflevels/feature_studies/study_striker.py": "623966602bfdbf711174e22956d7e4decbd5ff035fca0a939ec9989bdc978a6f"
     },
     "inputs": [
       "wflevels/feature_studies/scene.py",
@@ -2322,9 +2336,9 @@
       "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt",
       "wflevels/feature_studies/capture.py"
     ],
-    "output_hash": "2b971002e8afd2d4c05350480a0362b06234f372578c51cc2d25222e827305ae",
+    "output_hash": "34a1e82ec59395dba69012e452c4db7c3e96893b502635c71df575f3ae810d31",
     "source": "docs/release-2/captures/studies/study_striker.webp",
-    "source_hash": "2b971002e8afd2d4c05350480a0362b06234f372578c51cc2d25222e827305ae"
+    "source_hash": "34a1e82ec59395dba69012e452c4db7c3e96893b502635c71df575f3ae810d31"
   },
   "study_tide": {
     "input_hashes": {

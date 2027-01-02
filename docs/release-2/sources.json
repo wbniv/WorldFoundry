@@ -529,9 +529,15 @@
     "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/javascript.svg"
   },
   "jolt-physics": {
-    "quality": 86,
-    "source": "docs/plans/2026-09-21-add-marble-astra-to-cd-iff/astra-finish.png",
-    "width": 860
+    "source": "docs/release-2/captures/studies/study_striker.webp",
+    "inputs": [
+      "wflevels/feature_studies/scene.py",
+      "wflevels/feature_studies/generate.py",
+      "wflevels/feature_studies/study_striker.py",
+      "wflevels/build-study.py",
+      "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt",
+      "wflevels/feature_studies/capture.py"
+    ]
   },
   "key-lighting": {
     "quality": 92,

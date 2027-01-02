@@ -28,8 +28,8 @@ All 34 studies have [source](../../wflevels/feature_studies/README.md), an indep
 **Selected for the feature card.** Take inspiration from Jolt’s [Stable Box Stacking](https://www.youtube.com/watch?v=fTtjBLYBxco). Use a WF arrangement of four blocks across and three high. Frame the whole stack above a gridded floor. Give the projectile an asymmetric marking so its spin is visible.
 
 1. Let the twelve boxes settle against each other under gravity. Aim at the stack and fire a sphere by clicking or tapping. Support directional aim, fire and reset without a pointer.
-2. Use Jolt to resolve contact, rotation, sliding and sleep. Use ordinary actor data for shape and mass, and the level script for the arrangement and input. Keep the body budget and default character behavior of existing levels intact.
-3. Verify a centered hit, an off-center hit, a miss, repeated shots, reset and reopening the card. Capture the playable WF level without FPS. Replace the bell study only after verification.
+2. Use Jolt to resolve contact, rotation, sliding and sleep. The [browser host](../../wflevels/feature_studies/README.md#block-stack) supplies the shapes, mass and solved transforms. The level script applies them to WF actors. The standalone IFF alone shows the initial layout. Keep the body budget and default character behavior of existing levels intact.
+3. Verify a centered hit, an off-center hit, a miss, repeated shots, reset and reopening the card. Capture the playable WF level without FPS. The updated level reuses the study_striker build target.
 
 ## Ragdoll Pile
 

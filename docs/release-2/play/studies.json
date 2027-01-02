@@ -219,12 +219,13 @@
     }
   },
   "study_striker": {
-    "title": "The bell striker",
+    "title": "Block stack",
     "enabled": true,
-    "description": "A striped ball drops toward a pair of sloping rails above two bells.",
-    "hint": "Press Space to drop the ball on the other side. Follow its path as it makes contact with the sloped mesh.",
+    "description": "A striped ball faces twelve target blocks stacked four across and three high.",
+    "hint": "Tap any block to shoot. Use ← → to aim and Space to fire. ↓ resets the stack.",
     "buttons": {
-      "Space": "Drop"
+      "ArrowDown": "Reset",
+      "Space": "Fire"
     }
   },
   "study_hatchery": {
