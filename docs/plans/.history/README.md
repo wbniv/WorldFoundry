@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/4b003ca34) | Plan: Gompa's long horns beside the prayer wheels, swelling as they sound |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/69d5fcdac) | Plan runtime Japanese maple generation and illustrate the A3 zForth revision |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/fe609706a) | Document cast1 maple density measurements, live growth timing and seeded tree comparisons |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/de4dd4046) | Refresh pond and maple plans with verified controls and cast1 findings |
@@ -258,6 +259,11 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+4b003ca34	author	Will Norris
+4b003ca34	added	1
+4b003ca34	deleted	0
+4b003ca34	files	1
+4b003ca34	body	Wireframes are drawn from the level's own meshes and cameras.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPvBDrRFhhj8ZVgcfm
 69d5fcdac	author	Will Norris
 69d5fcdac	added	1
 69d5fcdac	deleted	0
