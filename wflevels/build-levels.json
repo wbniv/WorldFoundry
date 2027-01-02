@@ -40,7 +40,7 @@
     "marble-madness": {"producer": "build-level:marble-madness"},
     "marble-madness-2": {"producer": "build-level:marble-madness-2"},
     "metronome_forest": {"producer": "clocks"},
-    "mexican_cuckoo_village": {"producer": "wflevels/mexican_cuckoo_village/build.sh"},
+    "mexican_cuckoo_village": {"producer": "clocks"},
     "midnight_painters": {"producer": "clocks"},
     "minute_machine": {"producer": "clocks"},
     "mirror_haze": {"producer": "clocks"},
