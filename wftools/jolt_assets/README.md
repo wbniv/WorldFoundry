@@ -1,0 +1,23 @@
+# Jolt asset converter
+
+Convert a Jolt ObjectStream rig, animation or physics scene to Jolt binary state on the build host. The tool checks that Jolt can restore the result and consume the entire stream before writing the output. It accepts trusted build inputs. Keep the Jolt version and serialization settings aligned with the target reader.
+
+From the repository root with the vendored Jolt 5.5.0 archive extracted, run
+
+```sh
+cmake -S wftools/jolt_assets -B build/jolt-pile/tools -DCMAKE_BUILD_TYPE=Release
+cmake --build build/jolt-pile/tools --parallel 4
+ctest --test-dir build/jolt-pile/tools --output-on-failure
+```
+
+The seven tests use the bundled rig, four poses and two terrain scenes. The tool takes a kind, source and destination. For another rig, use the same command with its own source and output paths.
+
+```sh
+assets=engine/vendor/jolt-physics-5.5.0/Assets
+tool=build/jolt-pile/tools/wf_jolt_assets
+"$tool" rig "$assets/Human.tof" build/jolt-pile/figure.bin
+"$tool" animation "$assets/Human/dead_pose1.tof" build/jolt-pile/pose.bin
+"$tool" scene "$assets/terrain2.bof" build/jolt-pile/scene.bin
+```
+
+Rig preparation follows Jolt's sample loader for parent indices, stabilization and constraint priorities. Placement, collision layers, instance groups and playback belong to the consuming level and runtime. These outputs are intermediate assets. Cross-target loading and IFF integration still need verification. Preserve the vendored LICENSE and Assets/LICENSE when distributing the sample data.

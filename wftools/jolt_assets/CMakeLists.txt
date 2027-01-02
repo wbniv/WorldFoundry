@@ -1,0 +1,23 @@
+cmake_minimum_required(VERSION 3.18)
+project(wf_jolt_assets LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(PHYSICS_REPO_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/../../engine/vendor/jolt-physics-5.5.0" CACHE PATH "Jolt source tree")
+# Keep ObjectStream and its authoring metadata on the build host.
+set(ENABLE_OBJECT_STREAM ON)
+include("${PHYSICS_REPO_ROOT}/Jolt/Jolt.cmake")
+add_executable(wf_jolt_assets bake.cpp)
+target_link_libraries(wf_jolt_assets PRIVATE Jolt)
+
+enable_testing()
+function(check_asset kind source)
+    get_filename_component(name "${source}" NAME_WE)
+    add_test(NAME "bake_${name}" COMMAND wf_jolt_assets "${kind}"
+        "${PHYSICS_REPO_ROOT}/Assets/${source}" "${CMAKE_CURRENT_BINARY_DIR}/${name}.bin")
+endfunction()
+check_asset(rig Human.tof)
+foreach(i RANGE 1 4)
+    check_asset(animation "Human/dead_pose${i}.tof")
+endforeach()
+foreach(i RANGE 1 2)
+    check_asset(scene "terrain${i}.bof")
+endforeach()
