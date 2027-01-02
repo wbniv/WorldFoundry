@@ -2,7 +2,7 @@
 
 ## Open
 
-- [ ] Build [Ragdoll Pile](docs/plans/2027-01-02-feature-studies.md#ragdoll-pile) as a separate Jolt stress test. Reuse the verified rig and pose converter. Target the original 160 figures and check replay cleanup. The WF 2.0 feature card uses the twelve-block stack.
+- [T5] **Reusable Jolt physics, then Ragdoll Pile on top of it.** Rigid box and ball actors, then ragdoll actors, then 160 figures as `study_ragdoll_pile`. Waits for Will’s approval of the engine changes. [Interface](docs/plans/2027-01-02-jolt-interface.md) · [study](docs/plans/2027-01-02-feature-studies.md#ragdoll-pile)
 
 - [ ] Decide whether to keep the **About sheets** card on the World Foundry 2.0 release page. Review [Cabinet of wonders](docs/plans/2027-01-02-feature-studies.md) alongside the card.
 

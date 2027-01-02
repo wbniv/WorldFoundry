@@ -1,8 +1,30 @@
 # Reusable physics for World Foundry levels
 
-**Proposal · 2 January 2027 · Engine changes require approval**
+**Revised 2 January 2027 to include Ragdoll Pile · Engine changes require approval**
 
-A designer should be able to place a crate, choose a dynamic box collider, then shoot it with a ball spawned from a template. The same compiled level should work on desktop, in the browser and on TV. Use [Block stack](2027-01-02-feature-studies.md#jolt-physics--block-stack) to prove this first. Keep Ragdoll Pile as a later stress test.
+A designer should be able to place a crate, choose a dynamic box collider, then shoot it with a ball spawned from a template. The same compiled level should work on desktop, in the browser and on TV. Use [Block stack](2027-01-02-feature-studies.md#jolt-physics--block-stack) to prove this first. Ragdoll Pile then stress-tests it; see [the recommended scope](#recommended-scope--ragdoll-pile-as-the-second-user).
+
+## Recommended scope · Ragdoll Pile as the second user
+
+Will asked on 2 January to consider building this interface first, or as part of [Ragdoll Pile](2027-01-02-feature-studies.md#ragdoll-pile). **The plan is to build it as part of the pile, in three steps that each leave something working.** The pile then needs no second physics world and no browser-only module, and the same IFF runs on desktop, web and TV.
+
+```mermaid
+flowchart LR
+  A["Step A: rigid bodies<br/>box and ball actors"] --> B["Block stack moves<br/>into its level"]
+  A --> C["Step B: ragdoll actors<br/>rig stored with the mesh"]
+  C --> D["One figure, spawn and remove"]
+  D --> E["Step C: Ragdoll Pile<br/>1, 10, 40, 160 figures"]
+```
+
+| Step | What changes in the engine | Proof before moving on |
+|---|---|---|
+| **A. Rigid bodies** | New Mobility choices **Rigid box** and **Rigid ball**. Jolt moves the actor and WF copies the result. One script command gives an actor a velocity or a push. | The block stack runs from its IFF alone on desktop and web. Its separate module is deleted. |
+| **B. Ragdoll actors** | New Mobility choice **Ragdoll**. The mesh file carries the joints, limits and colliders. The existing POSE skinning draws the solved joints directly, without mailboxes. | One figure falls on a slope. A second is spawned, the first removed, and body counts return to where they started. |
+| **C. The pile** | Body and contact limits come from the level instead of a fixed 1,024. Other levels keep today’s limits. | 160 figures, ten replays without a leak, frame rate recorded. |
+
+**No level format change.** Movable actors already carry Mobility, Mass, Surface Friction and Vertical Elasticity. New Mobility values reuse them, so existing levels stay valid and need no rebuild. A rigid box takes its size from the actor’s box and a ball takes its radius from it. Add explicit collider fields only when a level needs a collider that differs from its visible shape.
+
+**The alternative** is a browser-only module for the pile, like the one behind Block stack. It needs no engine change but runs only on the gallery page. The engine exposes about 1,900 shared mailboxes, and 160 figures need 11,520 values per update, so limbs would refresh only every few frames.
 
 ## What we can reuse
 
@@ -10,7 +32,7 @@ The [level tick](../../wfsource/source/game/level.cc) already calls JoltWorldSte
 
 The [header](../../wfsource/source/physics/jolt/jolt_backend.hp) describes JoltBodyCreate as dynamic. Its implementation creates a kinematic box. [Actor synchronization](../../wfsource/source/physics/jolt/physical.hpi) writes the actor pose and clears body velocity. Simply switching the body to dynamic would leave two systems controlling it. Correct the header when implementing the ownership rules.
 
-Today the [study](../../wflevels/feature_studies/stack/stack.cpp) creates a second physics world. The [browser adapter](../release-2/play/stack.js) drives it and transfers thirteen poses. Opening the standalone IFF gives the starting layout. Keep this as a comparison until the standalone test passes, then remove the extra module, build step and pose transport.
+Today the [study](../../wflevels/feature_studies/stack/stack.cpp) creates a second physics world. The [browser adapter](../release-2/play/stack.js) drives it and transfers ten poses. Opening the standalone IFF gives the starting layout. Keep this as a comparison until the standalone test passes, then remove the extra module, build step and pose transport.
 
 ## Who moves each actor?
 
@@ -25,7 +47,7 @@ Keep existing actor defaults. Give dynamic actors one body and skip WF movement 
 
 ## What a level author uses
 
-1. **Author a body.** Add motion, collider, local offset, mass, friction and restitution to the actor definition through OAS, Blender and level compilation. Start with boxes and spheres and reuse static mesh support. Use full box dimensions or sphere radius in level units. Bake scale once, reject nonuniform sphere scale and diagnose invalid dimensions or dynamic mass during export. Keep the visual pivot distinct from the center of mass.
+1. **Author a body.** Choose **Rigid box**, **Rigid ball** or **Ragdoll** under Mobility. The existing Mass, Surface Friction and Vertical Elasticity fields set the rest. A box uses the actor’s box and a ball takes its radius from it, in level units. Ground uses the existing static mesh support. Bake scale once, reject nonuniform ball scale and diagnose a zero size or zero mass during export. Keep the visual pivot distinct from the center of mass.
 2. **Place or spawn it.** Use the same definition for placed actors and templates. Resolve the actor reference to a private body handle on creation. Remove its body on despawn, reset or unload. Reject stale commands after actor slot reuse. Report capacity failures with the actor name and roll back partial creation.
 3. **Act on it.** Expose operations through the shared WF script interface so every language can use actor references. Start with setting velocity, applying an impulse at the center or a world point, and teleporting with explicit velocity preservation or clearing. Read position, orientation, linear and angular velocity and sleep state from the last completed step. Keep Jolt IDs and types private.
 4. **Observe it.** Use existing mailboxes for state. Treat direct pose writes on dynamic actors as explicit teleports, coalescing component writes before stepping. Use queued commands for impulses so two equal hits both count. Retain commands across frames with zero steps and consume each exactly once across multiple substeps. Wake on impact. Follow [WF conventions](../../wfsource/source/physics/jolt/jolt_math.hp) for Z-up and turns, converting at the backend boundary.
@@ -34,10 +56,25 @@ For Block stack, place nine instances of one box definition, give the visible fl
 
 ## Implementation and acceptance order
 
-1. **Body lifecycle and ownership.** Extend the backend body creation descriptor and actor movement dispatch. Add pre-step command handling and post-step pose synchronization around the existing fixed step. Test falling, resting, spin from an off-center hit, offset pivots, a moving platform, pause, single-step, pool exhaustion and unload. Recheck existing character, vehicle and moving-platform levels.
-2. **Artist and script interface.** Round-trip a placed body and a spawned template through Blender and IFF. Verify matching scale, orientation and placement. Exercise repeated impulses, teleport, destruction and slot reuse. Provide an actionable load error on a build lacking the required physics support.
-3. **Move the study into the level.** Match the current 1 kg boxes, 4 kg ball and 0.55 friction. Verify a low hit, high hit, miss, repeated shots and ten resets on desktop and web with the same IFF. Check that body counts return to baseline. Confirm held and released TV input on cast2. Remove the browser simulation once these pass.
-4. **Prove reuse.** Build a second small scene with a moving platform carrying loose crates. Require no new backend code. Add ray queries and deferred contact events when a level needs them. Deliver events after stepping with validated actor references.
-5. **Add joints when needed.** Start with a hinged door or pendulum. Define two body references, local joint frames and limits. Release constraints before bodies. Later let one actor own a reusable articulated asset with internal parts, collision groups, optional motors and pose bindings. Evaluate Jolt's native rig facilities behind that boundary. Keep rig conversion, pile layout and benchmark settings outside the public scripting interface. Measure capacity separately for the [deferred test](2027-01-02-feature-studies.md#ragdoll-pile).
+### Step A · Rigid bodies
 
-The first approval would cover rigid bodies, actor synchronization, authoring fields and script commands for steps 1–3. Joint and rig work can be reviewed separately.
+1. **Body lifecycle and ownership.** Add the two rigid Mobility values. Extend the backend’s body creation with motion type, shape, mass, friction, elasticity and the authored rotation, which the current box path ignores. Keep an actor’s WF movement and character code away from a rigid body. Queue script commands before the fixed step and copy poses back after it. Test falling, resting, spin from an off-center hit, offset pivots, a moving platform, pause, single-step, pool exhaustion and unload. Recheck existing character, vehicle and moving-platform levels.
+2. **Artist and script interface.** Round-trip a placed body and a spawned template through Blender and IFF. Verify matching scale, orientation and placement. Exercise repeated impulses, teleport, destruction and slot reuse. Provide an actionable load error on a build lacking the required physics support.
+3. **Move Block stack into its level.** Match the current 1 kg cubes, 4 kg ball and 0.55 friction. Verify a low hit, high hit, miss, repeated shots and ten resets on desktop and web with the same IFF. Check that body counts return to baseline. Then remove the browser simulation.
+
+### Step B · Ragdoll actors
+
+4. **Carry the rig in the mesh file.** Store joints, limits, collider shapes, masses and motor settings in a new mesh chunk beside the existing POSE skeleton, written by the [asset converter](../../wftools/jolt_assets/README.md) and the exporter. Share it between every actor that uses the mesh. Name the poses in the same chunk. Check that an engine without this support skips the chunk cleanly.
+5. **One actor owns one figure.** Create its bodies, joints and collision group together, and release joints before bodies. The actor’s position follows the pelvis. Feed solved joint rotations straight into the POSE evaluator. Teleporting moves the whole figure. Run the [reuse test](2027-01-02-feature-studies.md#reusing-a-ragdoll-in-another-level) with the human rig and a smaller one.
+
+### Step C · Ragdoll Pile
+
+6. **Let the level size the physics world.** Size the body, pair, contact and temporary memory limits from what the level declares. Levels that declare nothing keep 1,024 bodies and 10 MB. Report a shortage with the actor’s name.
+7. **Build the pile.** Follow [the study’s build steps](2027-01-02-feature-studies.md#build-the-study) at 1, 10, 40 and 160 figures.
+
+### Later
+
+8. **Prove reuse.** Build a second small scene with a moving platform carrying loose crates. Require no new backend code. Add ray queries, deferred contact events, hinges and explicit collider fields when a level needs them.
+9. **TV.** Confirm Block stack on cast2 with held and released remote input. The full pile is a desktop and web test. Measure a smaller labeled pile on TV before promising one.
+
+The approval covers the engine changes in steps A, B and C. Each step is tested and committed before the next one starts.
