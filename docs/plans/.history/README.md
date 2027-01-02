@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/fe609706a) | Document cast1 maple density measurements, live growth timing and seeded tree comparisons |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/de4dd4046) | Refresh pond and maple plans with verified controls and cast1 findings |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/2bb256be1) | Plan a dedicated World Foundry study for every playable feature card |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/ce3cbe8f2) | Plan automatic crab detail selection from measured frame cadence |
@@ -256,6 +257,10 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+fe609706a	author	Will Norris
+fe609706a	added	1
+fe609706a	deleted	1
+fe609706a	files	1
 de4dd4046	author	Will Norris
 de4dd4046	added	1
 de4dd4046	deleted	1

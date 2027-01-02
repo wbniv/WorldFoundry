@@ -653,3 +653,4 @@ rows on commit.*
 | [Crab Tanks · Match Blender floor lighting to the game](2027-01-02-crab-tanks-floor-lighting.md) | Match ambient light and eight pools against paired native captures and verify both cameras. | [`e7e9709e`](https://github.com/wbniv/WorldFoundry/commit/e7e9709e3357b9e40af64ee8609067f6ecab88f9) | Tooling |
 | [Crab Tanks · Automatic crab detail](2027-01-02-crab-tanks-auto-detail.md) | Measure the running scene, trial full detail once and fall back when frame delivery worsens. | Proposed | Feature |
 | [World Foundry 2.0 · One study per playable feature](2027-01-02-feature-studies.md) | Build 32 new studies alongside the spotted ray and three pines. Keep all 72 regular demos separate. | — | Feature |
+| [Japanese maple · Runtime trunk and branch generation](2027-01-02-runtime-japanese-maple.md) | Generate a tree per seed, verify it in both levels and revise the A3 poster with named zForth timing examples. | — | Feature |

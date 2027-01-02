@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 792" width="1120" height="792" role="img" aria-labelledby="title desc">
+<title id="title">A3 composition study for a Japanese maple grown from seed</title>
+<desc id="desc">An autumn maple separates leaf anatomy on the left from seed comparisons and the seasonal palette on the right. Roots separate the illustrated growth sequence from two examples of Forth.</desc>
+<defs>
+ <path id="leaf" d="M0 0L-36 5 -25 -5 -55 -22 -33 -20 -40 -30 -21 -23 -35 -56 -10 -35 -12 -45 0 -82 12 -45 10 -35 35 -56 21 -23 40 -30 33 -20 55 -22 25 -5 36 5Z"/>
+ <g id="fork" fill="none" stroke="currentColor" stroke-linecap="round">
+  <path d="M0 0Q-20 -20 -3 -40T-12 -81M-6 -38Q12 -55 39 -55M-7 -30Q-34 -37 -42 -47M-4 -48L17 -75" stroke-width="4"/>
+  <path d="M-29 -37L-30 -56M-20 -33L-51 -32M17 -51L28 -69M7 -61L30 -71M-7 -70L-23 -77M35 -55L49 -64" stroke-width="2"/>
+ </g>
+ <g id="sprig"><use href="#leaf" transform="translate(5 2) rotate(-43) scale(.43)"/><use href="#leaf" transform="translate(9 6) rotate(54) scale(.48)"/><use href="#leaf" transform="translate(29 5) rotate(82) scale(.38)"/></g>
+ <g id="fan"><use href="#sprig"/><use href="#sprig" transform="translate(55 -12) rotate(9)"/><use href="#sprig" transform="translate(92 3) rotate(24)"/><use href="#sprig" transform="translate(29 20) rotate(-8)"/></g>
+ <style>text{font-family:'DejaVu Sans',sans-serif;fill:#18372e} .h{font-size:17px;font-weight:bold;letter-spacing:1.4px} .sm{font-size:16px} .code{font-family:'DejaVu Sans Mono',monospace;fill:#fffbef;font-size:16px}.light{fill:#e9ecac}</style>
+</defs>
+<rect width="1120" height="792" fill="#fffdf5"/>
+<text x="30" y="61" font-size="42" font-weight="bold">Japanese maple</text>
+<text x="455" y="60" font-size="24" font-style="italic">Acer palmatum</text>
+<text class="h" x="1090" y="57" text-anchor="end">FROM SEED TO CROWN</text>
+<path d="M30 82H1090" stroke="#18372e" stroke-width="2"/>
+<text class="h" x="30" y="122">01   THE LEAF</text>
+<use href="#leaf" transform="translate(134 355) scale(1.81)" fill="#bf3923"/>
+<path d="M134 441V230 M134 355L80 264M134 355L188 264M134 355L46 322M134 355L222 322M134 355L83 361M134 355L185 361" stroke="#f1ac52" stroke-width="3" fill="none"/>
+<path d="M34 190H234M34 183V197M234 183V197M160 356V441M154 356H166M154 441H166" stroke="#18372e"/>
+<g class="sm"><text x="134" y="177" text-anchor="middle">70 mm blade</text><text x="173" y="410">35 mm</text><text x="30" y="475">Seven lobes</text><text x="30" y="501">Opposite leaf pairs</text></g>
+<g fill="none" stroke="#604334" stroke-linecap="round">
+ <path d="M476 542C425 493 555 473 475 423S468 352 475 323Q500 290 444 240" stroke-width="26"/>
+ <path d="M473 422Q387 382 313 384M498 453Q541 390 619 368M463 371Q391 323 332 307M475 329Q528 277 591 270" stroke-width="12"/>
+ <path d="M399 397L374 354M524 417L550 357M396 333L390 286M454 289L393 250M520 292L536 237M468 264Q494 222 464 183" stroke-width="7"/>
+ <path d="M476 527Q451 553 353 554L261 570M472 538Q514 562 594 544L726 566M472 531Q466 557 410 572M470 542Q518 545 548 570" stroke-width="12"/>
+ <path d="M35 572Q322 570 389 551M584 546Q699 582 1082 567" stroke-width="3"/>
+</g>
+<g fill="#c52e16"><use href="#fan" x="313" y="290"/><use href="#fan" x="495" y="262"/><use href="#fan" x="336" y="360"/><use href="#fan" x="536" y="342"/></g>
+<g fill="#e4671e"><use href="#fan" x="376" y="235"/><use href="#fan" x="485" y="220"/><use href="#fan" x="406" y="177"/><use href="#fan" x="305" y="375"/></g>
+<g fill="#922518"><use href="#fan" x="496" y="369"/><use href="#fan" x="388" y="310"/><use href="#fan" x="547" y="280"/></g>
+<text class="h" x="716" y="122">02   READ THE FORKS</text>
+<g color="#604334"><use href="#fork" transform="translate(794 271) scale(1.47)"/><use href="#fork" transform="translate(1003 271) skewX(14) scale(-1.35 1.3)"/></g>
+<g class="sm"><text x="764" y="300">Seed 42</text><text x="953" y="300">Seed 43</text></g>
+<text class="h" x="716" y="348">03   SEASONAL PALETTE</text>
+<g class="sm"><text x="716" y="393">Spring</text><text x="716" y="433">Summer</text><text x="716" y="473">Autumn</text><text x="716" y="513">Winter</text></g>
+<path fill="#8abe45" d="M810 366h92v34h-92z"/><path fill="#a8cc57" d="M902 366h92v34h-92z"/><path fill="#c9de79" d="M994 366h92v34h-92z"/>
+<path fill="#204e35" d="M810 406h92v34h-92z"/><path fill="#407d41" d="M902 406h92v34h-92z"/><path fill="#8db953" d="M994 406h92v34h-92z"/>
+<path fill="#922518" d="M810 446h92v34h-92z"/><path fill="#c52e16" d="M902 446h92v34h-92z"/><path fill="#e4671e" d="M994 446h92v34h-92z"/>
+<path fill="#503631" d="M810 486h92v34h-92z"/><path fill="#886458" d="M902 486h92v34h-92z"/><path fill="#c09575" d="M994 486h92v34h-92z"/>
+<text x="30" y="610" class="h">04   LEAF OPENING</text>
+<g fill="#b53e23"><use href="#leaf" transform="translate(48 688) scale(.10 .27)"/><use href="#leaf" transform="translate(81 688) scale(.18 .38)"/><use href="#leaf" transform="translate(116 688) scale(.27 .45)"/><use href="#leaf" transform="translate(157 688) scale(.36 .52)"/><use href="#leaf" transform="translate(207 688) scale(.45 .61)"/><use href="#leaf" transform="translate(268 688) scale(.57 .69)"/><use href="#leaf" transform="translate(342 688) scale(.68 .77)"/></g>
+<text class="sm" x="30" y="731">Bud → unfolding blade → mature leaf</text>
+<rect x="410" y="587" width="680" height="166" rx="4" fill="#153a32"/>
+<text x="428" y="613" class="h light">05   zFORTH   /   TWO RAMPS, ONE BRANCH WEIGHT</text>
+<path d="M744 628V737" stroke="#91a09b"/>
+<g class="code"><text class="code" x="428" y="644">: stage-ramp</text><text class="code" x="428" y="667">  over - swap</text><text class="code" x="428" y="690">  m-age-ramp ;</text><text class="code light" x="428" y="730">10 s → 30 s → 60 s</text>
+<text class="code" x="759" y="644">T_SHOOTS @ T_BRANCHES @</text><text class="code" x="759" y="667">stage-ramp</text><text class="code" x="759" y="690">T_BRANCHES @ T_CROWN @</text><text class="code" x="759" y="713">stage-ramp -</text><text class="code light" x="759" y="736">BRANCH_WEIGHT write-mailbox</text></g>
+<text x="30" y="780" font-size="14">A3 LAYOUT STUDY     /     Illustrative shapes and colours     /     Print dimensions apply to the final PDF</text>
+</svg>
