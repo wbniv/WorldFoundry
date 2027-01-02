@@ -55,7 +55,7 @@ const demos = {
   "qbert_practice": ["Games", "Q*bert practice", "Practice hopping from cube to cube on a stepped pyramid."],
   "marble-madness": ["Games", "Marble Madness", "Roll a marble down a course of slopes and ledges."],
   "marble-madness-2": ["Games", "Marble Madness 2", "Try the second marble course."],
-  "marble-madness-3d-astra": ["Games", "Marble Madness 3D (Astra)", "Test Jolt physics on the Astra terrain."],
+  "marble-madness-3d-astra": ["Games", "Marble Madness 3D (Astra)", "Roll through the Practice course. Astra build 13c96e2e, September 2026."],
   "smb_w1_1": ["Games", "World 1-1", "Start the four-stage platforming demo above ground."],
   "smb_w1_2": ["Games", "World 1-2", "Take the platforming route underground."],
   "smb_w1_3": ["Games", "World 1-3", "Cross gaps between raised platforms."],

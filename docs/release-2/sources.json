@@ -706,12 +706,14 @@
     "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/mailbox-writes.svg"
   },
   "marble-madness": {
+    "enabled": false,
     "crop": "570x333+31+62",
     "quality": 90,
     "source": "docs/release-2/captures/marble-madness.png",
     "width": 860
   },
   "marble-madness-2": {
+    "enabled": false,
     "crop": "448x236+81+139",
     "quality": 90,
     "source": "docs/release-2/captures/marble-madness-2.png",
@@ -858,6 +860,7 @@
     "source": "docs/plans/2026-12-31-world-foundry-2-card-artwork/pilot.svg"
   },
   "pilot_demo": {
+    "parked": true,
     "crop": "338x180+158+251",
     "quality": 90,
     "source": "docs/release-2/captures/pilot_demo.png",

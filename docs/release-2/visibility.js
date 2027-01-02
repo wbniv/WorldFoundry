@@ -15,6 +15,8 @@ const disabledCards = new Set([
   "level-picker",
   "local-ci",
   "mailbox-writes",
+  "marble-madness",
+  "marble-madness-2",
   "mm_practice",
   "mm_practice_blender",
   "mm_practice_blender_rt",
@@ -28,6 +30,7 @@ const disabledCards = new Set([
   "style_flat_realistic"
 ]);
 const parkedCards = new Set([
-  "pilot"
+  "pilot",
+  "pilot_demo"
 ]);
 const hiddenCards = new Set([...disabledCards, ...parkedCards]);

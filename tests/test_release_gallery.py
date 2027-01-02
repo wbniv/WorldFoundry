@@ -59,9 +59,11 @@ def test_gallery_art_and_languages():
     disabled = {k for k, v in sources.items() if not v.get('enabled', True)}
     assert disabled == set(data['disabled'])
     parked = {k for k, v in sources.items() if v.get('parked')}
-    assert parked == set(data['parked']) == {'pilot'}
+    assert parked == set(data['parked']) == {'pilot', 'pilot_demo'}
     assert set(data['hidden']) == disabled | parked
-    assert not parked & disabled and 'pilot_demo' in images - set(data['hidden'])
+    assert not parked & disabled and 'pilot_demo' in images
+    assert 'marble-madness-3d-astra' in images - set(data['hidden'])
+    assert {'marble-madness', 'marble-madness-2'} <= images & disabled
     assert {'condo_639_640', 'spawn_study'} <= images - disabled
     assert {'condo_639_640_touch', 'condo_639_640_tour', 'balcony_window',
             'mm_practice', 'mm_practice_blender', 'mm_practice_blender_rt',

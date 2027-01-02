@@ -154,7 +154,7 @@ function gallery(section, entries, noun) {
     if (study) element(body, 'strong', study.title);
     element(body, 'p', copy);
     if (studyId==='scalecard') scalePreview(card, button, body);
-    if (title === 'PILOT') {
+    if (title === 'PILOT' && !hiddenCards.has('pilot_demo')) {
       const link = element(body, 'a', 'See PILOT demo →');
       const target = new URL(get('#demo-link').href);
       target.searchParams.set('demo', 'pilot_demo');
