@@ -2,6 +2,7 @@
 
 ## Open
 
+- [T3] **Cloudgate Gompa: long horns beside the prayer wheels, swelling as they sound.** Will 2027‑01‑02. Plan and wireframes written; waiting on three choices (all four quarters, swell size, hour timing). The new position is drafted in the working tree, unbuilt. [Plan](docs/plans/2027-01-02-gompa-long-horns.md)
 - [ ] Decide whether to keep the **About sheets** card on the World Foundry 2.0 release page. Review [Cabinet of wonders](docs/plans/2027-01-02-feature-studies.md) alongside the card.
 
 - [ ] **Upgrade articulated performers with [POSE](docs/howto/pose-rigging.md).** See the [illustrated candidate catalog](docs/investigations/2026-12-21-pose-candidates.html). Verify bind axes, isolated joint pulses and contacts before converting each group.
@@ -859,6 +860,7 @@ _Auto-added from plan "Out of scope"/"Deferred" sections at commit time. Triage 
 - [verify] **2026-12-25-engine-lighting** — Verification section present but no PASS recorded — run + record the steps. _from [2026-12-25-engine-lighting.md](docs/plans/2026-12-25-engine-lighting.md)_  <!-- fp:5aac28409065bd7d -->
 - [x] **2026-12-31-pond-skydome** — [Desktop captures and cast1 FPS traces](docs/diagnostics/2026-12-31-pond-sky/index.html).
 - [verify] **2027-01-02-crab-tanks-auto-detail** — Verification section present but no PASS recorded — run + record the steps. _from [2027-01-02-crab-tanks-auto-detail.md](docs/plans/2027-01-02-crab-tanks-auto-detail.md)_  <!-- fp:43a34a56407b6195 -->
+- [verify] **2027-01-02-gompa-long-horns** — Verification section present but no PASS recorded — run + record the steps. _from [2027-01-02-gompa-long-horns.md](docs/plans/2027-01-02-gompa-long-horns.md)_  <!-- fp:77154b6734cebe89 -->
 <!-- END auto-captured-deferrals -->
 - [ ] **(triage)** A second machine, and the rule that picks one for each minute (D10). — _from [2026-11-21-sixty-second-chain-reaction.md](docs/plans/2026-11-21-sixty-second-chain-reaction.md)_  <!-- fp:9ef908da50e937e2 -->
 - [ ] **(triage)** Sound (D8). — _from [2026-11-21-sixty-second-chain-reaction.md](docs/plans/2026-11-21-sixty-second-chain-reaction.md)_  <!-- fp:208c993d9c8f6dc6 -->

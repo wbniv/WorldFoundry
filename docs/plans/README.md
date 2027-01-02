@@ -654,3 +654,4 @@ rows on commit.*
 | [Crab Tanks · Automatic crab detail](2027-01-02-crab-tanks-auto-detail.md) | Measure the running scene, trial full detail once and fall back when frame delivery worsens. | Proposed | Feature |
 | [World Foundry 2.0 · One study per playable feature](2027-01-02-feature-studies.md) | Build 32 new studies alongside the spotted ray and three pines. Keep all 72 regular demos separate. | — | Feature |
 | [Japanese maple · Runtime trunk and branch generation](2027-01-02-runtime-japanese-maple.md) | Generate a tree per seed, verify it in both levels and revise the A3 poster with named zForth timing examples. | — | Feature |
+| [Cloudgate Gompa: long horns beside the prayer wheels](2027-01-02-gompa-long-horns.md) | Move the long horns to stands outside the prayer-wheel rack, sound them every quarter and swell them as they sound. | — | Feature |
