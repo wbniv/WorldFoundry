@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2027-01-03](https://github.com/wbniv/WorldFoundry/commit/5d2e4a69b) | Record Loose cargo and the full Clocks pack on cast1 |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/9bd036f53) | Record Marigold Plaza at 39 FPS on cast1 |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/86ad69b4d) | Record the Marigold Plaza release on the devices and the gallery |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/82d03b7cd) | Move Marigold Plaza into the Clocks pack and the gallery's Clocks |
@@ -45,6 +46,11 @@
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/010815004) | Plan: Marigold Plaza, a Mexican cuckoo clock village (awaiting Will's review) |
 
 <!--history-meta v1
+5d2e4a69b	author	Will Norris
+5d2e4a69b	added	1
+5d2e4a69b	deleted	1
+5d2e4a69b	files	1
+5d2e4a69b	body	Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPvBDrRFhhj8ZVgcfm
 9bd036f53	author	Will Norris
 9bd036f53	added	1
 9bd036f53	deleted	1

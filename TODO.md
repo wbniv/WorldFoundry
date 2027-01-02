@@ -2,7 +2,7 @@
 
 ## Open
 
-- [T2] **Full Clocks pack on the Pixel and the tablet.** Both were disconnected on 2027‑01‑02 and have the previous pack; both Chromecasts have the full one. Install it when they are connected. [Plan](docs/plans/2026-12-12-mexican-cuckoo-village.md#next-step)
+- [T2] **Full Clocks pack on the Pixel.** It has the previous pack, and needs pairing again before anything can be installed. The Chromecasts and the tablet have the full one; on the tablet it has not been opened yet (locked during the install, 2027‑01‑03). [Plan](docs/plans/2026-12-12-mexican-cuckoo-village.md#next-step)
 - [T2] **Ship the moving-platform fix in the TV apps.** Loose cargo passed on cast1 in a test build, but every installed app still has the old platform code. Include it in the next build of each. [Interface](docs/plans/2027-01-02-jolt-interface.md#later)
 - [T3] **Stop a release engine that spawns too many actors.** Past **Number Of Temporary Objects** a debug build stops with a message. A release build leaves an actor that the level does not own (`Level::AddObject` in `wfsource/source/game/level.cc`).
 
