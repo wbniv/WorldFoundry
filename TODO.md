@@ -2,6 +2,8 @@
 
 ## Open
 
+- [ ] Build [Ragdoll Pile](docs/plans/2027-01-02-feature-studies.md#ragdoll-pile) as a separate Jolt stress test. Reuse the verified rig and pose converter. Target the original 160 figures and check replay cleanup. The WF 2.0 feature card uses the twelve-block stack.
+
 - [T3] **Cloudgate Gompa: long horns beside the prayer wheels, swelling as they sound.** Will 2027‑01‑02. Plan and wireframes written; waiting on three choices (all four quarters, swell size, hour timing). The new position is drafted in the working tree, unbuilt. [Plan](docs/plans/2027-01-02-gompa-long-horns.md)
 - [ ] Decide whether to keep the **About sheets** card on the World Foundry 2.0 release page. Review [Cabinet of wonders](docs/plans/2027-01-02-feature-studies.md) alongside the card.
 

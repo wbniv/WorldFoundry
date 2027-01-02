@@ -16,16 +16,24 @@ All 34 studies have [source](../../wflevels/feature_studies/README.md), an indep
 | [A thousand scales](../release-2/captures/studies/study_scales.webp) | Batching cuts 359 WebGL draws to 46 at 10,872 triangles. |
 | [Lantern canyon](../release-2/captures/studies/study_canyon.webp) | Frustum culling cuts 312 draws to 104. |
 | [Stained glass avenue](../release-2/captures/studies/study_avenue.webp) | Filtering cuts 128 lamp assignments to 44. All three fixed-view comparisons matched pixel for pixel at 960 × 540. These counts describe rendering work in that view. |
-| The bell striker and Kinetic bloom | Jolt handles a virtual character falling onto sloped collision meshes. The flower changes its live palette and reverses spin. The selected Jolt replacement is **Ragdoll Pile**. See the reproduction plan below. |
+| The bell striker and Kinetic bloom | Jolt handles a virtual character falling onto sloped collision meshes. The flower changes its live palette and reverses spin. The selected Jolt replacement is **Block stack**. |
 | The instant of impact and Bathysphere | The web player pauses and advances a single engine frame. The dive panel reads and writes the level’s depth mailbox. |
 | Cabinet of wonders and Unpacking the circus | The web host reads a real About record from the level and measures compressed bytes, download duration and time to first frame. The loading figures belong to this browser session. |
 | [The flipbook](../release-2/play/study_flipbook.mp4) | The desktop engine recorded 381 H.264 frames at 960 × 540. Watch the 12.7-second recording alongside the web level. |
 
 **Two Android studies await paired sessions.** [Remote lighthouse](../release-2/captures/studies/study_beacon.webp) responds to Turn and Spread. [Spectrum garden](../release-2/captures/studies/study_reeds.webp) responds to each of the eight input bands and settles on release. [Local checks and test packages](../../wflevels/feature_studies/README.md#android-tv) cover the level inputs and packaging. Keep their launches disabled until the phone reconnect and Homeboard playback sessions have been recorded and reviewed. Neither feature needs a substitute demo.
 
-## Jolt Physics · Ragdoll Pile
+## Jolt Physics · Block stack
 
-**Decision · 2 January.** Replace The bell striker with a playable World Foundry reproduction of Jolt’s [160 Ragdolls in a Pile](https://www.youtube.com/watch?v=pwyCW0yNKMA). The reference is the single pile featured in the [upstream gallery](https://github.com/jrouwe/JoltPhysics/blob/v5.5.0/Docs/Samples.md). Keep the [20 alternative concepts](2027-01-02-jolt-card-ideas.html) for future studies. Leave the current card working until its replacement passes review.
+**Selected for the feature card.** Take inspiration from Jolt’s [Stable Box Stacking](https://www.youtube.com/watch?v=fTtjBLYBxco). Use a WF arrangement of four blocks across and three high. Frame the whole stack above a gridded floor. Give the projectile an asymmetric marking so its spin is visible.
+
+1. Let the twelve boxes settle against each other under gravity. Aim at the stack and fire a sphere by clicking or tapping. Support directional aim, fire and reset without a pointer.
+2. Use Jolt to resolve contact, rotation, sliding and sleep. Use ordinary actor data for shape and mass, and the level script for the arrangement and input. Keep the body budget and default character behavior of existing levels intact.
+3. Verify a centered hit, an off-center hit, a miss, repeated shots, reset and reopening the card. Capture the playable WF level without FPS. Replace the bell study only after verification.
+
+## Ragdoll Pile
+
+**Deferred · 2 January.** Build an independent test reproducing Jolt’s [160 Ragdolls in a Pile](https://www.youtube.com/watch?v=pwyCW0yNKMA). The reference is the single pile featured in the [upstream gallery](https://github.com/jrouwe/JoltPhysics/blob/v5.5.0/Docs/Samples.md). Keep the [20 alternative concepts](2027-01-02-jolt-card-ideas.html) for future studies.
 
 **What visitors see.** The cover catches the pile mid-collapse. Individual articulated figures are still falling above a dense layer of interlocked limbs. Opening the card starts a fresh drop in the engine. Match the reference camera, terrain silhouette, body shapes, shading and pacing. Let the pile settle. Give visitors Replay and Pause, with an optional free camera after the first run. Keep controls outside the recorded scene. Capture the final cover in WF with FPS off.
 
@@ -62,8 +70,8 @@ The [vendored Jolt 5.5.0 archive](../../engine/vendor/jolt-physics-5.5.0.tar.gz)
 2. **Propose engine changes for approval.** Add a level-owned Jolt ragdoll collection that creates the articulated bodies and constraints, assigns collision groups, activates them together and releases them on reset or unload. Use the existing physics system and fixed step. Feed solved body transforms into shared WF meshes each frame. Check object-stream availability in desktop and WebAssembly builds. If necessary, convert the source data at build time. Obtain explicit approval before editing engine code.
 3. **Budget the full pile.** The [upstream count](https://github.com/jrouwe/JoltPhysics/blob/v5.5.0/Docs/PerformanceTest.md) is 160 × 23 = **3,680 moving bodies**. WF’s [current limit](../../wfsource/source/physics/jolt/jolt_backend.cc#L141) is **1,024 bodies total**. Account for the chosen terrain and leave room for other actors. Measure peak pairs, contact constraints and temporary memory during impact before sizing the level’s pools. Check browser memory and reset behavior. Keep unrelated levels at their current defaults.
 4. **Package separately.** Register `study_ragdoll_pile` in the level manifest with the source archive, conversion tools, settings and artwork dependencies. Build a standalone IFF. Use the existing gallery player. Keep diagnostic settings for count, spacing, motors, sleep visualization and camera replay live in the same build. Recreate the pile when an initial condition changes. Identify any option that needs a world restart.
-5. **Verify before switching cards.** Exercise 1, 10, 40 and 160 figures on desktop and in the staged browser player. Compare matched views at release, impact and rest. Check body and constraint counts, visible separation at joints, pile height and footprint, time to settle and ten replay cycles without leaks. Compare the overall motion and distribution because individual impacts diverge. Record FPS over the moving camera route and the slowest repeatable collision interval with settings and measurement windows. A reduced count is a labeled diagnostic run. Keep 160 as the acceptance target.
-6. **Publish the verified result.** Update both the release copy and playable hint, use fresh WF captures and refresh the media dependency lock. Disable `study_striker` in the catalog once the new launch works. Check that closing the player frees the simulation and returns to the selected card.
+5. **Verify the stress test.** Exercise 1, 10, 40 and 160 figures on desktop and in the staged browser player. Compare matched views at release, impact and rest. Check body and constraint counts, visible separation at joints, pile height and footprint, time to settle and ten replay cycles without leaks. Compare the overall motion and distribution because individual impacts diverge. Record FPS over the moving camera route and the slowest repeatable collision interval with settings and measurement windows. A reduced count is a labeled diagnostic run. Keep 160 as the acceptance target.
+6. **Record the test results.** Keep the captures and performance evidence with the test. Leave the block stack on the release page.
 
 ## First build · Pocket Saturn
 
@@ -133,7 +141,7 @@ The names below are working titles. The **feature name** remains the card headin
 | Skeletal rigging | **Spotted ray** · `pose_ray` | Keep the existing swim. Isolate the inner joint and the delayed tip, then restore camber and the trailing wave independently. Scrub one stroke. |
 | Per-object scale | **Three pines** · `scalecard` | Resize the center pine from 0.5× to 1.5× in real time. Compare it with fixed 0.6× and 1.5× instances of the same mesh. Show the zForth mailbox writes and update the argument as the tree grows. |
 | Particle effects | **Snow globe** · `study_flurry` | Reverse the wind over a tiny red funicular. Isolate one of eight groups of 70 flakes, then bring back the other speeds and sway. Repeat with the same seed. |
-| Jolt Physics | **Ragdoll Pile** · `study_ragdoll_pile` | Reproduce Jolt’s featured 160-figure pile in WF. Watch the bodies collide and settle, then replay the drop. The bell striker remains live during development. |
+| Jolt Physics | **Block stack** | Aim and fire a ball at twelve blocks arranged in three rows. Reset the stack to try a different impact. |
 | Spawn templates | **Clockwork hatchery** · `study_hatchery` | Tap an empty egg cup to hatch a walking tin chick. Change the shell and hatch another. Each call to `spawn-template` creates a new actor while earlier chicks keep walking. |
 | Live level settings | **Kinetic bloom** · `study_bloom` | Open the real settings sheet beside a mechanical flower. Change petal count, opening speed and spin direction. Watch the same flower respond without restarting its cycle. |
 
