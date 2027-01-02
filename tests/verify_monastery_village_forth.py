@@ -115,7 +115,7 @@ def build(tmp: Path):
     shim = types.SimpleNamespace(definitions=lambda ix: D.script(ix, FIELDS), default_indices=lambda: ix)
     ids, ix = mm.build_with(tmp, HOST, CONSTANTS, shim)
     with (tmp / "bootstrap.fth").open("a") as f:
-        f.write(": property@ 178 sys ; : deform-block drop drop drop drop 0 ; : lion-pose drop drop drop drop drop drop drop ;\n")                     # as scripting_zforth.cc registers it
+        f.write(f": property@ 178 sys ; : deform-block {ix['HornL']} = if 1598 else 1599 then >r drop drop r> write-mailbox 0 ; : lion-pose drop drop drop drop drop drop drop ;\n")                     # as scripting_zforth.cc registers it
     return ids, ix
 
 
@@ -123,6 +123,7 @@ def cases():
     out = []
     for hour in (0, 12, 1, 10):                                      # the hour show, frame by frame (25 fps)
         out += [(hour, 0, 0.013 + 0.04 * i) for i in range(626)]
+    out += [(10, 0, 25.0 + 0.1 * i) for i in range(50)]               # the long horns sound on to 26 s and are home at 28 s
     for hour in (11, 23):                                            # the stable yak's walk-out, in the 8 s before the hour
         out += [(hour, 59, 51.013 + 0.04 * i) for i in range(225)]
     for minute, hours in ((15, (10,)), (30, (10, 11)), (45, (10,))):  # the solos; both lions
@@ -165,6 +166,10 @@ def compare(tag, got, want, ids, ix, bad, worst):
             if d > 2e-3:
                 bad.append(f"{tag} {name}.{axis}: forth {have:.6f} reference {value:.6f}")
             continue
+        if axis == "morph":                                       # the cells' block the host's deform-block was given
+            if cells.get({"HornL": 1598, "HornR": 1599}[name]) != value:
+                bad.append(f"{tag} {name}: no morph call on block {value}")
+            continue
         key = (ix[name], ids[AXES[axis]] if isinstance(axis, str) else axis)
         if key not in writes:
             bad.append(f"{tag} {name}.{axis}: not written")
@@ -184,7 +189,8 @@ def compare(tag, got, want, ids, ix, bad, worst):
         if d > lim:
             bad.append(f"{tag} {name}.{axis}: forth {have:.6f} reference {value:.6f}")
     for c, value in want_cells.items():
-        if abs(cells.get(c, -1) - value) > 1e-6:
+        smooth = L.HORN_MORPH_CELL0 <= c < L.HORN_MORPH_CELL0 + 6       # the swell's weights, not on/off cells
+        if abs(cells.get(c, -1) - value) > (1e-3 if smooth else 1e-6):
             bad.append(f"{tag} cell {c}: forth {cells.get(c)} reference {value}")
 
 

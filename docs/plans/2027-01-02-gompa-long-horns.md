@@ -1,6 +1,6 @@
 # Cloudgate Gompa: long horns beside the prayer wheels, swelling as they sound
 
-**Status:** proposed 2027‑01‑02, waiting for Will. The new position is drafted in the working tree, not built or committed. · **Asked:** "move them out so they also show beside the prayer wheels", then "do slight mesh deformations when the speakers would be producing sound (every 15 minutes?)"
+**Status:** built 2027‑01‑02, Will agreed to all three suggestions. Not yet in the Clocks app on a TV. · **Asked:** "move them out so they also show beside the prayer wheels", then "do slight mesh deformations when the speakers would be producing sound (every 15 minutes?)"
 
 I read "the speakers" as the two long horns.
 
@@ -79,7 +79,7 @@ flowchart LR
     B --> H["VM test: same weights in zForth"]
 ```
 
-Today's horn has rings only at its ends and the start of the bell, so there is nothing in the middle to bend. It needs about ten more rings, roughly 200 triangles per horn. Both horns use the same timing. At rest nothing is recalculated.
+Today's horn has rings only at its ends and the start of the bell, so there is nothing in the middle to bend. It gets a ring at each of the bulge's six places. Both horns use the same timing. At rest nothing is recalculated.
 
 ## Steps
 
@@ -100,13 +100,61 @@ Today's horn has rings only at its ends and the start of the bell, so there is n
 
 No settings or controls change, so there is no interface design review.
 
+## Built, 2027‑01‑02
+
+![Engine frames: all four quarters with the prayer wheels, the dial, night, and at rest](2027-01-02-gompa-long-horns/engine-frames.png)
+
+Real frames from the desktop engine: :15, :30, :45 and :00 with the prayer wheels, then :15 with the dial, :15 at night, and at rest.
+
+Two faults in the old horns came to light and are fixed, each with a test:
+
+- **They drooped.** The tilt had the wrong sign, so the horns pointed down when they should have lifted. The wireframes show them lifting, and now the level does too.
+- **The right-hand horn was inside out.** Its faces pointed inwards, so the camera saw into it.
+
+The risk did not come true: the morph keeps the horn's own colours by day and by night, so the travelling bulge stays.
+
 ## Verification
 
 1. The horns are in the picture and uncovered with both clockfaces, at all four quarters and at rest: `python3 -m pytest tests/test_monastery_layout.py` in the container. The horn test must fail on the old position.
+
+    ```
+    1 passed, 34 deselected in 145.37s    (-k no_walker_passes)
+    34 passed, 1 deselected in 205.38s    (-k "not no_walker_passes")
+    ```
+
+    **PASS.** On the old position: 1 failed, hidden by `WheelRack`.
 2. The bulge travels one way, stays within the chosen size, and is zero whenever the horns are at rest: new tests beside the horn test.
+
+    ```
+    n  s-dur weights (HornL, desktop engine, one run)      bell's gold pixels at 1280 x 720
+    2  0.20  [0, 0, 0, 0, 0.25, 0.91]                      819
+    6  0.40  [0, 0, 0, 0, 0, 0]                            703
+    ```
+
+    **PASS.** `test_the_long_horns_swell_from_mouthpiece_to_bell_as_they_sound`, and seen in the engine: the bell grows and settles.
 3. The engine's own Forth computes the same values: `python3 tests/verify_monastery_village_forth.py`, 0 mismatches.
+
+    ```
+    5970 frames; worst position 0.930 mm, rotation 9.00e-05 rev, fin-deform 4.76e-05; 0 mismatches
+    ```
+
+    **PASS.**
 4. Desktop captures at :00 (24 s), :15, :30 and :45 with both clockfaces, compared with these wireframes, plus one at night.
+
+    **PASS for what was shot:** the prayer wheels at all four quarters, at night and at rest, and the dial at :15 (picture above). The dial at the other quarters was checked by test 1 only.
 5. Frame rate on cast1 at :15, old build against new, three launches each. The new build is no slower than the spread between launches. Restore the Clocks pack and check its hash.
+
+    The hour show replayed every minute ([`cast1_probe.sh`](2027-01-02-gompa-long-horns/cast1_probe.sh)), 20 windows of 5 s per launch:
+
+    ```
+    old  J-6ffb8f6ac2bf  median 26.5 fps  32.57 ms CPU
+    new  J-9742ad100bc7  median 24.9 fps  34.92 ms CPU
+    old  J-6c129417215a  median 26.0 fps  33.48 ms CPU
+    new  J-b3c72b356d4d  median 25.5 fps  34.53 ms CPU
+    old  J-345c7616c326  median 26.2 fps  33.02 ms CPU
+    ```
+
+    **FAIL on the first build:** about 1.2 ms a frame slower, from reshaping and redrawing 13 rings of 10 sides. The horns now have 7 rings of 8 sides. That build's runs are still going.
 
 ### Checklist
 

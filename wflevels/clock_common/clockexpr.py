@@ -228,6 +228,10 @@ class Program:
         """The engine's fin deformer: phase amplitude sweep spread actor fin-deform (sweep .03, spread 1)."""
         self.stmts.append(('fin', actor, _x(phase), _x(amplitude)))
 
+    def morph(self, actor, block):
+        """The engine's morph deformer on ten cells from block: six weights, tint R G B, glow (morph_deform.h)."""
+        self.stmts.append(('morph', actor, block))
+
     def cell(self, cell, expr):
         self.stmts.append(('cell', cell, _x(expr)))
 
@@ -284,6 +288,8 @@ class Program:
                 elif st[0] == 'fin':
                     lines.append(f'{ind}W[({st[1]!r}, "fin_phase")] = {self._py(st[2])}')
                     lines.append(f'{ind}W[({st[1]!r}, "fin_amp")] = {self._py(st[3])}')
+                elif st[0] == 'morph':
+                    lines.append(f'{ind}W[({st[1]!r}, "morph")] = {float(st[2])}')
                 elif st[0] == 'cells_below':
                     lines.append(f'{ind}_n = {self._py(st[3])}')
                     lines.append(f'{ind}for _k in range({st[2]}): C[{st[1]} + _k] = 1.0 if _n > _k else 0.0')
@@ -337,6 +343,8 @@ class Program:
                 elif st[0] == 'fin':
                     writes[(st[1], 'fin_phase')] = self._ev(st[2], env, settings)
                     writes[(st[1], 'fin_amp')] = self._ev(st[3], env, settings)
+                elif st[0] == 'morph':
+                    writes[(st[1], 'morph')] = float(st[2])
                 elif st[0] == 'cells_below':
                     n_ = self._ev(st[3], env, settings)
                     for k in range(st[2]):
@@ -452,6 +460,8 @@ class Program:
                         lines.append(f'{self._f(st[3], ix)} {axis} {ix[actor]} write-actor-mailbox')
                 elif st[0] == 'fin':
                     lines.append(f'{self._f(st[2], ix)} {self._f(st[3], ix)} .03 1 {ix[st[1]]} fin-deform')
+                elif st[0] == 'morph':
+                    lines.append(f'{st[2]} 10 7 {ix[st[1]]} deform-block drop')
                 elif st[0] == 'cells_below':
                     lines.append(f'{self._f(st[3], ix)} {st[2]} 0 do dup i > if 1 else 0 then i {st[1]} + {p}! loop drop')
                 elif st[0] == 'cells_range':

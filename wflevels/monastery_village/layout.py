@@ -27,7 +27,15 @@ DOOR_W, DOOR_H = 1.05, 2.6
 YAK_STABLE = (17.0, 5.5)
 YAK_HEAD_DX, YAK_HEAD_DZ = -1.105, 1.495      # the stable yak's head pivot from its body (heading 0.75, scale 1.3)
 
-HORNS = {'HornL': (3.0, 10.2, 26.3, -1), 'HornR': (11.0, 10.2, 26.3, 1)}   # base x, y, z, which way it points
+# Base x, y, z, which way it points. On stands at the hall roof's corners, outside the prayer-wheel rack and above the line
+# of its lower rail from the cameras below, so the horns show beside either clockface (Will, 2027-01-02).
+HORNS = {'HornL': (.05, 11.7, 27.5, -1), 'HornR': (13.95, 11.7, 27.5, 1)}     # the pivot, on the stand
+HORN_BEHIND, HORN_ROOF_Z = .45, 25.6           # the length from the mouthpiece to the pivot; the hall roof the stands are on
+# While a horn sounds a slight bulge runs from the mouthpiece to the bell (docs/plans/2027-01-02-gompa-long-horns.md): six
+# morph targets, each the horn swollen about one place along it, and the director cells with their weights.
+HORN_SWELL, HORN_SWELL_WIDTH = .12, .2         # how much the radius grows; the bulge's width as a part of the length
+HORN_SWELL_AT = (0, .2, .4, .6, .8, 1.0)       # the targets' places: 0 the mouthpiece, 1 the bell's rim
+HORN_SWELL_SECONDS = 1.2
 HORN_LEN, HORN_REST, HORN_OUT = 5.2, .55, 1.0
 YAK_CALL_FIRST, YAK_CALL_GAP, YAK_CALL_LEN = 1.0, 1.4, .8
 DANCERS = 6
@@ -512,6 +520,7 @@ SKY_CELLS = (284, 285, 286)
 CARAVAN_CELLS = (204, 217, 218, 219)          # caravan yaks 1 to 3, the herder
 PACK_CELL, VILLAGER_CELL0, VULTURE_CELL, DIALLIT_CELL, LAMP_CELL0 = 205, 206, 208, 210, 211
 DIAL_CELL, RACK_CELL = 1140, 1141
+HORN_MORPH_CELL0 = 1142                                   # 10 cells: six weights, tint R G B, glow (both horns)
 SMOKE_CELLS = (209, 221, 222)
 PERFORMANCE_VISIBILITY = {
     'Cliffs and court': (223, ('Rock',)),

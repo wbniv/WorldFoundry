@@ -21,7 +21,7 @@ sys.path[:0] = [str(ROOT / 'wftools'), str(HERE), str(HERE.parent / 'clock_commo
 import layout as L  # noqa: E402
 import timeline as tl  # noqa: E402
 import director  # noqa: E402
-from town import build, split_dancers  # noqa: E402
+from town import build, horn_swell, split_dancers  # noqa: E402
 from materials import COLORS, SIZE, pixels, uv_material  # noqa: E402
 import flags  # noqa: E402
 import flagtex  # noqa: E402
@@ -306,6 +306,13 @@ for name, (m, at, cell) in town.models.items():
     obj = actor(name, 'platform', pos, mesh, **{'Visibility Mailbox': cell})
     if name.startswith(('Dancer', 'Drummer', 'Cymbalist')):
         costume_rig(obj, mesh)
+    if name in L.HORNS:
+        obj['wf_morph'] = mesh['wf_morph'] = True
+        obj.shape_key_add(name='Basis')
+        for k, place in enumerate(L.HORN_SWELL_AT):
+            key = obj.shape_key_add(name=f'morph_swell{k}', from_mix=False)
+            for v, point in zip(key.data, mesh.vertices):
+                v.co = horn_swell(point.co, L.HORNS[name][3], place)
     obj.rotation_euler = (0, 0, rotc * math.tau)
     if name.startswith(('Dancer', 'Drummer')):
         obj.location = (L.DOOR[0], L.DOOR[1], L.COURT_Z + .04)

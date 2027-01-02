@@ -588,6 +588,13 @@ def monastery(t):
     for sx in (x0 - .5, x1 + .5):
         for sy in (y0 - .4, y1 + .4):
             ellipsoid(m, (sx, sy, z + 6.2), (.3, .3, .5), 'gold', 8, 4)
+    for hx, hy, hz, _ in L.HORNS.values():                # a carved stand under each long horn
+        sx, roof = hx, L.HORN_ROOF_Z
+        box(m, sx - .22, hy - .28, roof, sx + .22, hy + .28, roof + .14, 'darkwood')
+        box(m, sx - .1, hy - .12, roof + .14, sx + .1, hy + .12, hz - .28, 'red')
+        box(m, sx - .16, hy - .3, hz - .28, sx + .16, hy + .3, hz - .15, 'gold')
+        for side in (-1, 1):                                # the cradle's two cheeks
+            box(m, sx - .1, hy + side * .18, hz - .15, sx + .1, hy + side * .28, hz + .08, 'gold')
     mani.build(t, L.DIAL, L.RACK_CELL)
     # the dial: a face on the tower; numerals and minute marks are painted in clock-face.png
     d = L.DIAL
@@ -694,11 +701,36 @@ def drummer(t):
     box(m, .4, -.9, 0, .5, -.6, .5, 'darkwood')
 
 
+# A ring at each of the swell's places and at the bell's neck, no more: the engine reshapes and redraws every vertex while
+# the horns sound (13 rings of 10 sides cost cast1 about 1.2 ms a frame, 2027-01-02).
+HORN_RINGS, HORN_SIDES = (0, .2, .4, .6, .8, .92, 1), 8
+
+
+def horn_radius(u):
+    return .13 + .07 * u / .92 if u <= .92 else .2 + .32 * (u - .92) / .08
+
+
+def horn_swell(point, way, centre):
+    """A point of the horn's mesh in the morph target whose bulge is at centre (0 the mouthpiece, 1 the bell's rim)."""
+    x, y, z = point
+    u = (way * x + L.HORN_BEHIND) / L.HORN_LEN
+    k = 1 + L.HORN_SWELL * math.exp(-((u - centre) / L.HORN_SWELL_WIDTH) ** 2)
+    return x, y * k, z * k
+
+
 def horn(t, name):
     base_x, base_y, base_z, d = L.HORNS[name]
     m = t.mesh(name, (base_x, base_y, base_z))
-    along_x(m, 0, d * L.HORN_LEN * .92, 0, 0, .13, .2, 'brass')
-    along_x(m, d * L.HORN_LEN * .92, d * L.HORN_LEN, 0, 0, .2, .52, 'gold')
+    rows = []
+    for u in HORN_RINGS:
+        x, r = d * (u * L.HORN_LEN - L.HORN_BEHIND), horn_radius(u)
+        rows.append([(x, d * r * math.cos(TAU * i / HORN_SIDES), r * math.sin(TAU * i / HORN_SIDES)) for i in range(HORN_SIDES)])
+    m.face(list(reversed(rows[0])), 'brass')
+    m.face(rows[-1], 'gold')
+    for u, lo, hi in zip(HORN_RINGS, rows, rows[1:]):
+        for i in range(HORN_SIDES):
+            j = (i + 1) % HORN_SIDES
+            m.face([lo[i], lo[j], hi[j], hi[i]], 'gold' if u >= .92 else 'brass')
 
 
 def yak(t, name, scale=1.0, visibility=1, legs=True, detail=2, head_detail=None):

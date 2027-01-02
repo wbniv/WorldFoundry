@@ -38,6 +38,8 @@ SETTINGS = (('Camera motion', 0), ('Window lights', 1), ('Snowfall', 0), ('House
             ('Prayer wheels', L.PRAYER_WHEELS_DEFAULT), ('Cloud sea', 0))      # label, default (the director reads these)
 SHOW = 24.0
 SOLO = 8.0
+HORN_HOUR_END = 28.0                                    # the long horns are back on their stands
+HORN_HOUR_SWELLS, HORN_SOLO_SWELLS = (2.0, 20), (1.2, 4)   # the first swell's second, how many follow
 
 
 def knots():
@@ -891,11 +893,24 @@ def program():
     w('minute_hand', 'b', (real_mi + real_sc / 60) / 60)
     w('hour_hand', 'b', (fmod(real_hr, 12) + real_mi / 60 + real_sc / 3600) / 12)
 
-    # the long horns slide out and lift on the hour and at a quarter past
-    set_('hornf', ite(show, sm(t / 2) * (1 - sm((t - 20) / 2)), ite(in15, solo(sc), 0)))
+    # the long horns slide out and lift every quarter; on the hour they stay out until the camera has come back from the yak
+    horn_hour = event_active & (t < HORN_HOUR_END)
+    horn_solo = in15 | in30 | in45
+    set_('hornf', ite(horn_hour, sm(t / 2) * (1 - sm((t - HORN_HOUR_END + 2) / 2)), ite(horn_solo, solo(sc), 0)))
+    # the swell: one bulge after another from beyond the mouthpiece to beyond the bell, a whole number of them per call
+    for what, call, now, (start, count) in (('hour', horn_hour, t, HORN_HOUR_SWELLS), ('solo', horn_solo, sc, HORN_SOLO_SWELLS)):
+        beat = (now - start) / L.HORN_SWELL_SECONDS
+        set_('swell_' + what, ite(call & (beat >= 0) & (beat < count), -.2 + 1.4 * fmod(beat, 1), -1))
+    set_('swell', mx(P.var('swell_hour'), P.var('swell_solo')))
+    for k, place in enumerate(L.HORN_SWELL_AT):
+        near = mx(0, 1 - absx(P.var('swell') - place) / .2)
+        P.cell(L.HORN_MORPH_CELL0 + k, near * (1 + .568 * (1 - near)))     # between two places the bulge keeps its height
+    for k in range(6, 10):
+        P.cell(L.HORN_MORPH_CELL0 + k, 1)                                  # no tint: the mesh's own colours
     for name, (_, _, _, d) in L.HORNS.items():
         w(name, 3040, L.HORN_REST + (1 - L.HORN_REST) * P.var('hornf'))
-        w(name, 'b', d * 0.06 * P.var('hornf'))
+        w(name, 'b', -d * 0.06 * P.var('hornf'))             # the bell rises (a positive roll turns +x down)
+        P.morph(name, L.HORN_MORPH_CELL0)
 
     # the temple doors swing open before anyone steps out, and close behind them
     set_('dsolo', ite(in30 | in45, sm(sc) * (1 - sm(sc - 7)), 0))

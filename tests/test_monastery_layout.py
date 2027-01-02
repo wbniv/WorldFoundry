@@ -290,6 +290,77 @@ def test_the_show_keeps_the_dial_and_dancers_in_clear_sight(world, face):
     assert not small, small
 
 
+@pytest.mark.parametrize("face", (DIAL, WHEELS), ids=("dial", "wheels"))
+def test_the_long_horns_show_beside_either_clockface(world, face):
+    """Will, 2027-01-02: "move them out so they also show beside the prayer wheels". Played out in
+    every quarter's show (on the hour once the camera is back from the yak) and at rest, from halfway along to the bell."""
+    hidden = []
+    for hr, mi, s in ((10, 15, 4.0), (10, 30, 4.0), (10, 45, 4.0), (10, 0, 24.0), (10, 15, 9.5), (10, 30, 9.5), (10, 45, 9.5)):
+        w, cells = tl.frame(hr, mi, s, effects={"Clockface": face})
+        cam, look = ([w[n, a] for a in "xyz"] for n in ("Camera", "LookAt"))
+        shown = world.showing(cells)
+        for name, (x, y, z, way) in L.HORNS.items():
+            for part in (.5, .75, .97):
+                along = (part * L.HORN_LEN - L.HORN_BEHIND) * w[name, 3040]
+                roll = math.tau * w[name, "b"]                          # about +y, which turns +x down
+                tip = (x + way * along * math.cos(roll), y, z - way * along * math.sin(roll))
+                assert tip[2] >= z, (name, "droops")
+                hit = shown.hit(cam, tip)
+                if hit or not framed(cam, look, tip):
+                    hidden.append((f"{hr}:{mi:02}:{s:02.0f}", name, part, hit[1] if hit else "outside the picture"))
+    assert not hidden, hidden
+
+
+def test_the_long_horns_are_solid_from_outside():
+    """Every face of each horn turns outward: seen in the engine, 2027-01-02, as half horns with their insides showing."""
+    for name, (*_, way) in L.HORNS.items():
+        mesh = town.build().models[name][0]
+        for f in mesh.faces:
+            p = np.array([mesh.vertices[i] for i in f])
+            n, c = np.cross(p[1] - p[0], p[2] - p[0]), p.mean(0)
+            if len(f) == town.HORN_SIDES:                                        # the two ends
+                assert n[0] * (way if way * c[0] > 0 else -way) > 0, (name, c)
+            else:
+                assert n[1] * c[1] + n[2] * c[2] > 0, (name, c)
+
+
+def _horn_growth():
+    """{place along the horn: how much each of the six morph targets grows the radius there}, from HornL's mesh."""
+    way, mesh = L.HORNS["HornL"][3], town.build().models["HornL"][0]
+    growth = {}
+    for v in mesh.vertices:
+        targets = [town.horn_swell(v, way, place) for place in L.HORN_SWELL_AT]
+        assert all(t[0] == v[0] for t in targets)
+        growth[round((way * v[0] + L.HORN_BEHIND) / L.HORN_LEN, 4)] = [math.hypot(*t[1:]) / math.hypot(*v[1:]) - 1 for t in targets]
+    return growth
+
+
+@pytest.mark.parametrize("minute, first, count", ((0, 2.0, 20), (15, 1.2, 4), (30, 1.2, 4), (45, 1.2, 4)))
+def test_the_long_horns_swell_from_mouthpiece_to_bell_as_they_sound(minute, first, count):
+    """docs/plans/2027-01-02-gompa-long-horns.md: one way along, never more than the chosen size, and only while played out."""
+    growth, top, last = _horn_growth(), 0, None
+    for i in range(1, 30 * 20):
+        s = i / 20
+        w, cells = tl.frame(10, minute, s)
+        weights = [cells[L.HORN_MORPH_CELL0 + k] for k in range(10)]
+        assert weights[6:] == [1, 1, 1, 1]
+        if not first <= s < first + count * L.HORN_SWELL_SECONDS:
+            assert not any(weights[:6]), s
+            continue
+        assert w["HornL", 3040] > .9, s
+        grown = {u: 1 + sum(k * g for k, g in zip(weights, gs)) for u, gs in growth.items()}
+        u, size = max(grown.items(), key=lambda g: g[1])
+        assert 1 <= size < 1 + 1.03 * L.HORN_SWELL, (s, size)
+        top = max(top, size)
+        beat = int((s - first) / L.HORN_SWELL_SECONDS + 1e-6)
+        if size > 1.05:
+            assert last is None or last[0] != beat or u >= last[1], (s, u, last)
+            last = (beat, u)
+    assert top > 1 + .95 * L.HORN_SWELL and last[0] == count - 1
+    w, cells = tl.frame(10, 7, 0)
+    assert w["HornL", 3040] == L.HORN_REST and not any(cells[L.HORN_MORPH_CELL0 + k] for k in range(6))
+
+
 def test_the_show_check_can_fail(world):
     w, _ = tl.frame(10, 45, 6.0, wheels=L.PRAYER_WHEELS_MAX, houses=L.HOUSES_MAX)
     cam = [w["Camera", a] for a in "xyz"]
