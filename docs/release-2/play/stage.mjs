@@ -75,6 +75,7 @@ for (const [id,title] of [...names,...examples]) {
       '--vram-perm-width=1024','--vram-perm-height=1024');
   }
   if (!args.includes('-L/'+filename)) throw Error('Wrong target for '+id);
+  if (id==='aquarium_arowana') args.push('--property=ArowanaSettings.Show framerate=0');
   if (musicLevels.includes(id)) args.push('--property=LevelSettings.Show framerate=0');
   levels[id] = {title,arguments:args};
   const studio = demos[id]?.[0] === 'Data views';

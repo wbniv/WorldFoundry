@@ -99,15 +99,15 @@
   "aquarium_arowana": {
     "crop": "1088x540+270+204",
     "input_hashes": {
-      "wflevels/aquarium_arowana-standalone.iff": "b210191eecf2257d5fa6a604fe95e50341264e2f19931b853b90103a97875908",
+      "wflevels/aquarium_arowana-standalone.iff": "9d7691fe4651da190116e29ec623119f21ea3a85e5a6374844dd8500b96a6aac",
       "wflevels/aquarium_arowana/config.py": "44d3a6754663bbffa941741f33c5e0fde7697626e656ddeca027fede44792d0d",
       "wflevels/aquarium_arowana/generate.py": "7b55ad6eb24f410c41baf81655806979f0c93ae48c9d66a2c26cba27007096dc",
       "wflevels/aquarium_arowana/pigment.py": "4c7da34ecce772b3d539bab9e1f3ab32d6932c7d13a468f4fb9893ffad28f4c1",
       "wflevels/aquarium_arowana/textile.flags": "90f459fbc3eda80e0fe29b7c6a0c76d0088ca0027be7027bf95a84a45c4ec693",
-      "wflevels/aquarium_tanks/arowana.py": "184c632313795ca0847749e05bfe4079beab03209a0f86d268df9be48cb53381",
-      "wflevels/aquarium_tanks/arowana_motion.fth": "246afbe5be6c6d1ac316c13d2560833f8bc9ceee6d6a39562cd7df583f10aafd",
-      "wflevels/aquarium_tanks/tank_settings.py": "4a22f7686e9df21caa7c608b77b8337118482bd69281764ef90680ac9e5d18ee",
-      "wfsource/source/oas/arowanasettings.oas": "ba30d4ab79f77600d41fe22a930530a15a22cdd4dae7c9d55c1dbaf6daefa8fd"
+      "wflevels/aquarium_tanks/arowana.py": "c63c25c93f80905cc26855ee771d0092c01ed062a43f2b21e928625b938686fc",
+      "wflevels/aquarium_tanks/arowana_motion.fth": "9e77888a62a56e96dceb823289d6f1b2aaba099e88a272a33494cedf0c00b1d7",
+      "wflevels/aquarium_tanks/tank_settings.py": "863bd26cc05ad1754de6dd517b3f6df6aa8df1fe52c586b9b8da72344740d01e",
+      "wfsource/source/oas/arowanasettings.oas": "f1d1f8c4ff630f6dff9cdeb15bcf373dca1d346e515a8b4553dd6b6c29dc780d"
     },
     "inputs": [
       "wflevels/aquarium_arowana-standalone.iff",
@@ -1022,8 +1022,8 @@
   },
   "live-level-settings": {
     "input_hashes": {
-      "docs/release-2/play/frame.css": "27da3423dc967d03e73e3100c85f635b0b8d4f472b618b38a38699755b961411",
-      "docs/release-2/play/study-controls.js": "b38aee57e43abaa07a44c14ea1b8811b2c74b0eb9ff93209c5df828ae8f72c9e",
+      "docs/release-2/play/frame.css": "fce07f09fa0ecb5efc04f6183ea0b02d94000f3f545d912058f944f2f4088b9a",
+      "docs/release-2/play/study-controls.js": "3fa10bc461c899d0884edd32e3e334d87355654e764ef0f0f087f942cb0d4388",
       "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt": "8672998fe5e34e713af2e3a324cbc263ab18510aa8634b0e0f88963abbebe5f0",
       "wflevels/build-study.py": "df0337cdb5294fc93996f0896c05b71926dfb50f8bebfad68821059ac8986ae5",
       "wflevels/feature_studies/capture.py": "bd50d2bd1d7d96454e4651602041e3e35d96dd199607e281ef85d53eb249f7b5",
@@ -1915,8 +1915,8 @@
   },
   "study_bloom": {
     "input_hashes": {
-      "docs/release-2/play/frame.css": "27da3423dc967d03e73e3100c85f635b0b8d4f472b618b38a38699755b961411",
-      "docs/release-2/play/study-controls.js": "b38aee57e43abaa07a44c14ea1b8811b2c74b0eb9ff93209c5df828ae8f72c9e",
+      "docs/release-2/play/frame.css": "fce07f09fa0ecb5efc04f6183ea0b02d94000f3f545d912058f944f2f4088b9a",
+      "docs/release-2/play/study-controls.js": "3fa10bc461c899d0884edd32e3e334d87355654e764ef0f0f087f942cb0d4388",
       "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt": "8672998fe5e34e713af2e3a324cbc263ab18510aa8634b0e0f88963abbebe5f0",
       "wflevels/build-study.py": "df0337cdb5294fc93996f0896c05b71926dfb50f8bebfad68821059ac8986ae5",
       "wflevels/feature_studies/capture.py": "bd50d2bd1d7d96454e4651602041e3e35d96dd199607e281ef85d53eb249f7b5",
@@ -2403,9 +2403,9 @@
   },
   "study_pair": {
     "input_hashes": {
-      "docs/release-2/play/frame.css": "27da3423dc967d03e73e3100c85f635b0b8d4f472b618b38a38699755b961411",
+      "docs/release-2/play/frame.css": "fce07f09fa0ecb5efc04f6183ea0b02d94000f3f545d912058f944f2f4088b9a",
       "docs/release-2/play/paired-view.js": "0c9edaa6214ce77a8425e97a1eac8d74e6d279cdf37e0fa0b05e2bd81af1b918",
-      "docs/release-2/play/study-controls.js": "b38aee57e43abaa07a44c14ea1b8811b2c74b0eb9ff93209c5df828ae8f72c9e",
+      "docs/release-2/play/study-controls.js": "3fa10bc461c899d0884edd32e3e334d87355654e764ef0f0f087f942cb0d4388",
       "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt": "8672998fe5e34e713af2e3a324cbc263ab18510aa8634b0e0f88963abbebe5f0",
       "wflevels/build-study.py": "df0337cdb5294fc93996f0896c05b71926dfb50f8bebfad68821059ac8986ae5",
       "wflevels/feature_studies/capture.py": "bd50d2bd1d7d96454e4651602041e3e35d96dd199607e281ef85d53eb249f7b5",

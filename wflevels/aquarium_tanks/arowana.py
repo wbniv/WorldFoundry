@@ -289,6 +289,7 @@ def scripts(indices, parts, offsets, profile, config):
     # screensaver input driver owns 780..782.
     values.update({'ar-tight':776, 'ar-uniform':777, 'ar-middle':778, 'ar-height-last':779,
                    'ar-wide':783, 'ar-waist':784, 'ar-stalk':785, 'ar-tip':786,
+                   'ar-demo':787, 'ar-leg':789,
                    'ar-start-z':config.SPAWN[2], 'ar-arc-radius':2.4, 'ar-arc-speed':2.1})
     values.update({'ar-length':6.5,'ar-radius-cruise':6.5*.75,'ar-radius-wall':6.5*1.25,
         'ar-recovery':1.2,'ar-pivot-rate':.18,'ar-turn-speed':.9,
@@ -301,8 +302,31 @@ def scripts(indices, parts, offsets, profile, config):
     motion=(Path(__file__).resolve().parent/'arowana_motion.fth').read_text()
     lib=re.sub(r': fish-dt\b.*?;', ': fish-dt INDEXOF_DELTA_TIME read-mailbox .05 min ;',lib,flags=re.S)
     pose=pose_script(indices['animal-00-ar_body'])
+    # The close shot travels with the demo. Pull back gradually at each
+    # end so the whole arc reads, then restore the authored shot on takeover.
+    for axis,value in zip('xyz',config.CLOSE_CAMERA):
+        header+=word('ar-close-'+axis,value)
     camera="""
+: ar-track-axis
+ >r dup r> aq-look-b write-actor-mailbox ;
+: ar-track
+ aq-shot-b INDEXOF_CAMSHOT write-mailbox
+ INDEXOF_X_POS aq-player@ INDEXOF_X_POS ar-track-axis
+ .85 * INDEXOF_X_POS aq-shot-b write-actor-mailbox
+ INDEXOF_Y_POS aq-player@ INDEXOF_Y_POS ar-track-axis
+ 7.8 - INDEXOF_X_POS aq-player@ aq-sq .023 * - INDEXOF_Y_POS aq-shot-b write-actor-mailbox
+ INDEXOF_Z_POS aq-player@ INDEXOF_Z_POS ar-track-axis
+ .6 + INDEXOF_Z_POS aq-shot-b write-actor-mailbox
+ 2 ar-cam-init fish! ;
+: ar-restore
+ ar-close-x INDEXOF_X_POS aq-shot-b write-actor-mailbox
+ ar-close-y INDEXOF_Y_POS aq-shot-b write-actor-mailbox
+ ar-close-z INDEXOF_Z_POS aq-shot-b write-actor-mailbox
+ aq-zone-y INDEXOF_Y_POS aq-look-b write-actor-mailbox
+ 0 ar-cam-init fish! ;
 : ar-camera-tick
+ ar-demo fish@ if ar-track else
+ ar-cam-init fish@ 2 = if ar-restore then
  aq-zone-d2 aq-in-b fish@
  if aq-zone-out aq-sq > if 0 aq-in-b fish! then
  else aq-zone-in aq-sq < if 1 aq-in-b fish! then then
@@ -315,7 +339,7 @@ def scripts(indices, parts, offsets, profile, config):
  INDEXOF_X_POS aq-look-b write-actor-mailbox
  aq-look-b-z INDEXOF_Z_POS aq-player@ aq-look-b-z - aq-look-follow * +
  ar-cam-z fish@ - fish-dt .6 / fish-clamp01 * ar-cam-z fish@ + dup ar-cam-z fish!
- INDEXOF_Z_POS aq-look-b write-actor-mailbox ;
+ INDEXOF_Z_POS aq-look-b write-actor-mailbox then ;
 """
     base=header+lib+swim+motion
     # The embedded zForth dictionary is bounded. Compile just the definitions

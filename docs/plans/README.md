@@ -661,4 +661,5 @@ rows on commit.*
 | [Music for the sound-reactive demos in the WF 2.0 gallery](2027-01-02-gallery-music.md) | A Play with music button that drives the three live levels from public domain recordings. | Proposed | Feature |
 | [Impasto study · Turning tide](2027-01-02-impasto-motion.md) | Move through the painting and compare ordinary texture with raised paint using a live divider. | `188b9fc1c` | Feature |
 | [Asian Arowana · jade and gold](2027-01-02-asian-arowana.md) | Rebuild the silhouette, texture the scales and fins and check the moving fish in the engine. | `35829d775` | Feature |
+| [Asian Arowana · Demo mode](2027-01-02-arowana-demo.md) | Start the gallery fish swimming automatically and hand control to the player on first input. | Implemented | Feature |
 | [Asian Arowana · Steering a long fish](2027-01-02-arowana-swimming.md) | Compare the current reversal with a wider swimming turn while keeping the player in control. | Proposed | Feature |

@@ -21,6 +21,19 @@ def host_controls(page, frame, level):
         # Spectrum garden has no actions of its own.
         assert not expected or buttons.evaluate_all('''items=>Object.fromEntries(
             items.map(b=>[b.dataset.code,b.getAttribute('aria-label')]))''') == expected
+    if level == 'aquarium_arowana':
+        demo = bar.get_by_role('button', name='Demo')
+        engine.wait_for_function('Module._wf_read_mailbox(787) && Module._wf_read_mailbox(747)>1')
+        frame.locator('#canvas').click()
+        page.keyboard.down('ArrowLeft')
+        try:
+            engine.wait_for_function('!Module._wf_read_mailbox(787)')
+        finally:
+            page.keyboard.up('ArrowLeft')
+        engine.wait_for_function('Module._wf_read_mailbox(747)===0')
+        assert demo.get_attribute('aria-pressed') == 'false'
+        demo.click()
+        engine.wait_for_function('Module._wf_read_mailbox(787) && Module._wf_read_mailbox(747)>1')
     if level in ('filesys','filelight','dome','treemap'):
         assert engine.evaluate("FS.cwd()==='/Studio' && FS.stat('Characters/Pepe/Pepe.png').size===38*1024")
     if level == 'impasto_study':
