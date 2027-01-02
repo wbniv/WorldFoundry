@@ -12,7 +12,19 @@ The [original model](../../wflevels/aquarium_tanks/arowana.py) overlaps two elli
 
 1. Loft one continuous skin through the narrow tail stalk, broad shoulder and tapered jaw. Lift the lower lip past the mouth slit and anchor both barbels there. Sculpt a cheek plate, nostrils and inset amber eyes with dark pupils and small highlights on both sides.
 2. Start each fin inside the body. Fan the caudal rays from a narrow base into a rounded, lightly scalloped trailing edge. Sweep the long pectorals back and out. Keep the dorsal behind the midpoint and the anal fin longer.
-3. Preserve the 65 cm snout-to-tail length, ten rig parts, common pivot, burst, steering, screensaver route and turn clearance. Preserve the V coordinate as the flex weight on fins. Give the body its own UV layout since it has zero local fin amplitude.
+3. Preserve the 65 cm snout-to-tail length, ten anatomical regions, common pivot, burst, steering, screensaver route and turn clearance. Use V to follow each fin from its root to its tip. Give the body its own UV layout.
+
+## Build a skeletal rig
+
+Combine the ten regions into a single skinned actor. Keep the invisible player in charge of travel and collision. Follow the [POSE authoring guide](../howto/pose-rigging.md). Save the editable Blender armature and a loop of the swim cycle so the shoulder, tail stroke and paired fins can be checked from any angle.
+
+| Bone chain | Pivot and weights | Motion |
+|---|---|---|
+| Head → spine → peduncle → tail | Blend adjacent joints through the flank and median fins. The head carries the eye, cheek and upper lip. | Send a delayed sweep down the body. Increase amplitude with speed and bias it into the turn. |
+| Left and right pectoral and pelvic fins | Put each hinge inside its socket and blend out from the root. | Scull out of phase. Spread the pectorals under braking. |
+| Jaw → paired barbels | Pivot the lower lip at the mouth corner. Parent the barbels to the jaw. | A small breathing cycle lifts the jaw and carries both barbels with it. |
+
+Derive channel order from the armature and record the mapping. Send one complete kind-8 pose block per tick. Check normalized weights, joint limits, envelope clearance through the stroke, a moving channel and a zero return status in the actual engine. Keep pure rotation in the bones and world travel on the actor.
 
 ## Use the texture page
 
@@ -28,7 +40,7 @@ Generate the pigment deterministically from the same section coordinates as the 
 
 ## Lighting and renderers
 
-Try the shipping lit Standard material with smooth corner normals and diffuse Phong on the body. Check it while the tail bends and the animal turns. Compare it with face lighting on the same mesh. Keep colour variation and the shape of each scale in the base map so they survive on the simpler path. Use a soft overhead key and an underwater fill. Aim the close camera to include the full tail and barbels.
+Use the shipping lit Standard path with a smoothly sampled profile and baked scale highlights. The [mesh exporter](../../wftools/wf_blender/export_level.py) restricts custom Phong normals to rigid meshes. The skinned body needs its own test while the tail bends and the animal turns. Keep colour variation and the shape of each scale in the base map so they survive on the simpler path. Use a soft overhead key and an underwater fill. Aim the close camera to include the full tail and barbels.
 
 **Optional renderer proposal.** If moving highlights need more depth, test the existing [METL relief and GGX path](../howto/shaders.md#metal) with a small scale mask before adding a shader. A dedicated iridescent scale material would need pigment, tangent-space slope, a gloss mask and a grazing-angle tint. Reconstruct the tangent frame after deformation, attenuate highlights at distance and fall back to the base map. Compare moving close-ups and turns on desktop, WebGL and both TV targets. Any new engine work needs separate approval.
 
