@@ -18,7 +18,8 @@ def host_controls(page, frame, level):
         engine.wait_for_function('t=>Module._wf_read_mailbox(710)>t', arg=start, timeout=15000)
         expected = page.evaluate('id=>featureStudies[id].buttons', level)
         buttons = frame.locator('.actions [data-code]')
-        assert buttons.evaluate_all('''items=>Object.fromEntries(
+        # Spectrum garden has no actions of its own.
+        assert not expected or buttons.evaluate_all('''items=>Object.fromEntries(
             items.map(b=>[b.dataset.code,b.getAttribute('aria-label')]))''') == expected
     if level == 'baseline':
         assert engine.evaluate("Module.arguments.includes('-L/baseline-standalone.iff')")
