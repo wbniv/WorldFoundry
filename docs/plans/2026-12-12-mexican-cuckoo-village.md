@@ -1123,7 +1123,7 @@ Decisions are recorded here as they are made: `Decisions (Will, YYYY-MM-DD: "...
 | Device | Installed | Marigold Plaza |
 |---|---|---|
 | cast2 | the full pack, 28 clocks, `fd54f0d74d38…` (`J‑0eab18f73b4f`) | 21.8 and 22.0 FPS over 60 s at night (`J‑c1760f17e70a`, `J‑a17a31c26bd1`); Cloudgate Gompa 18.4 (`J‑56fdcda3737d`). Below the usual floor of 30 |
-| cast1 | a temporary pack, 19 clocks, `dcad15c69abf…` (`J‑276be7e17639`); the full one was refused for lack of space | 38.9 FPS over 60 s at night (`J‑bb513e0c8eff`) |
+| cast1 | the full pack, 28 clocks, `fd54f0d74d38…` (`J‑b21b717b81db`, installed after midnight on 3 January). It was refused the evening before with 776 MB free; 1,266 MB was free by 23:48, and a 22 MB test build installed first made more room | 38.9 FPS over 60 s at night, measured in the temporary 19-clock pack (`J‑bb513e0c8eff`) |
 | Pixel, tablet | not reached: disconnected | |
 
 **For Will, when looking at it on the TV:** the ofrendas, the bunting and the piñata, and the island's candles (question 26).

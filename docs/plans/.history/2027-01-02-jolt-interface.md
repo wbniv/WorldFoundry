@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/192e0473d) | Add Loose cargo: crates held on a moving tray by friction alone |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/eaff64b2a) | Round the Block stack edges and record the remote test on cast2 |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/0cc25134c) | Add Ragdoll pile: up to 160 figures, with physics sized by the level |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/855a5337b) | Add ragdoll actors: a rigged mesh whose joints Jolt moves |
@@ -10,6 +11,11 @@
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/19b6af81e) | Plan reusable actor physics and standalone Jolt studies |
 
 <!--history-meta v1
+192e0473d	author	Will Norris
+192e0473d	added	9
+192e0473d	deleted	0
+192e0473d	files	1
+192e0473d	body	Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPvBDrRFhhj8ZVgcfm
 eaff64b2a	author	Will Norris
 eaff64b2a	added	4
 eaff64b2a	deleted	0

@@ -172,6 +172,10 @@ Differences from the plan:
     | A position written by a script reached the platform’s body a frame late. A rotation did not | Both go to the body at once |
 
     After a stall longer than five steps, physics also drops the lost time instead of rushing through it. `-rateN` runs still take every step. The [rigid-body tests](../../tests/test_rigid_bodies.py) now include a lift at 61, 73 and 100 FPS, and the gallery check rides the tray up and back at the browser’s own frame rate. A fixed-rate test cannot show the second cause, because all its frames are the same length.
+
+    Eight existing levels drew the same picture at frame 200 with the old and the new engine: `baseline`, `moon_site01`, `qbert_practice`, `snowgoons` and `smb_w1_1` to `smb_w1_4`. Only the frame-rate digits in `baseline` differed.
+
+    **On cast1:** 59.2 FPS over 60 s (`J‑2a97c7c39ef9`), with physics at about 0.4 ms per frame. In a 50-second recording with scripted remote keys (`J‑a618d856cf78`), the tray rode, was driven up the track and took two extra crates, and no crate fell off. This was a test build; the installed TV apps still have the old platform code.
 9. **TV.** Confirm Block stack on cast2 with held and released remote input.
 
     **Result, 2 January 2027: PASS** (`J‑f66f5fb82505`, then `J‑01f8bc0b0670` with the corrected blocks). Each scripted remote key was held for 120 ms and released. Two presses of Right raised the ball two steps, one OK fired one shot, Down rebuilt the stack, and a second shot hit the fallen blocks. Every hold acted once. A hold of several seconds was not tried. Over the two runs physics averaged 0.3 to 1.4 ms of processor time per frame, and the log has no fatal lines. It drew 150 frames every 5 s, or 30 FPS, with the screen being recorded at the same time. The speed without recording was not measured. The test copy ran inside the Clocks app, and the full Clocks pack was put back afterwards (`J‑3e687a3a74d9`, `fd54f0d74d38…`).
