@@ -29,6 +29,7 @@
 #include <string>
 #include <thread>
 
+int wf_nt_maple();
 int wf_nt_cpuinfo();                                  // cpuinfo.cc
 int wf_nt_fmaf_probe();                               // fmaf_probe.cc
 int wf_nt_gl_vram_probe();                            // gl_vram_probe.cc
@@ -91,12 +92,16 @@ struct Test {
     int (*run)();
 };
 const Test kTests[] = {
+#ifdef WF_NATIVE_MAPLE
+    {"maple", wf_nt_maple},
+#else
     {"cpuinfo", run_cpuinfo},
     {"forth-math-dump", run_forth_math_dump},
     {"forth-math-vm-cost", run_forth_math_vm_cost},
     {"fmaf-probe", run_fmaf_probe},
     // Last: it fills texture memory on purpose, so if the device kills the app the others have finished.
     {"gl-vram-probe", run_gl_vram_probe},
+#endif
 };
 constexpr int kCount = sizeof kTests / sizeof kTests[0];
 

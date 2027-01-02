@@ -188,6 +188,10 @@ for abi in {abis}; do
     # engine's Release -O3. Every file keeps the NDK's default FPU for the ABI, as the engine build does.
     vm=("${{flags[@]/-O3/-O2}}")
     $cc "${{vm[@]}}" "${{inc[@]}}" -c /src/engine/vendor/zforth-41db72d1/src/zforth/zforth.c -o "$obj/zforth.o"
+    if [[ "{suite}" == maple ]]; then
+        flags+=(-DWF_NATIVE_MAPLE)
+        $cxx -std=c++17 -Wall "${{flags[@]}}" -c /src/tests/maple_runtime_probe.cc -o "$obj/maple.o"
+    fi
     $cxx -std=c++17 -Wall "${{flags[@]}}" "${{inc[@]}}" -c /src/android/native-tests/main.cc -o "$obj/main.o"
     $cxx -std=c++17 -Wall "${{flags[@]}}" "${{inc[@]}}" -c /src/android/native-tests/cpuinfo.cc -o "$obj/cpuinfo.o"
     $cxx -std=c++17 -Wall "${{flags[@]}}" "${{inc[@]}}" -c /src/android/native-tests/fmaf_probe.cc -o "$obj/fmaf_probe.o"
@@ -219,7 +223,7 @@ def label(device: str, arm32: str = "armv7") -> str:
     return device if arm32 == "armv7" else f"{device}-{arm32}"
 
 
-def build(arm32: str = "armv7") -> Path:
+def build(arm32: str = "armv7", maple: bool = False) -> Path:
     if free_bytes() < MIN_FREE_BYTES:
         sys.exit(f"build: only {free_bytes() / 1024**3:.1f} GB free on the disk; stopping below 6 GB")
     for need in (SDK / "ndk" / NDK_VERSION, SDK / "build-tools" / BUILD_TOOLS, SDK / "platforms" / PLATFORM):
@@ -229,7 +233,7 @@ def build(arm32: str = "armv7") -> Path:
     KEY.parent.mkdir(parents=True, exist_ok=True)
     generate(WORK)
     script = CONTAINER_SCRIPT.format(ndk=NDK_VERSION, build_tools=BUILD_TOOLS, platform=PLATFORM, api=API,
-                                     abis=" ".join(ABIS), arm32=ARM32_FLAGS[arm32])
+                                     suite="maple" if maple else "regular", abis=" ".join(ABIS), arm32=ARM32_FLAGS[arm32])
     env = dict(os.environ, WF_CONTAINER_MOUNTS=f"{SDK}:/opt/android-sdk:ro {KEY.parent}:/keys",
                WF_CONTAINER_MEMORY=os.environ.get("WF_CONTAINER_MEMORY", "4g"))
     if subprocess.run([str(ROOT / "scripts/in-linux-container.sh"), "bash", "-c", script], env=env).returncode:
@@ -245,6 +249,9 @@ def build(arm32: str = "armv7") -> Path:
                          ROOT / "tests/data/forth_math_vectors.inc", ROOT / "engine/stubs/forth_math.hpp",
                          ROOT / "engine/stubs/forth_math_zforth.hpp", ROOT / "engine/stubs/scripting_zforth.cc"]
                if p.is_file()}
+    if maple:
+        for file in ("tests/maple_runtime_probe.cc", "wflevels/japanese_maple/runtime_tree.h"):
+            sources[file] = hashlib.sha256((ROOT / file).read_bytes()).hexdigest()
     receipt = {"apk": str(frozen), "sha256": digest, "package": PACKAGE, "activity": ACTIVITY, "app": APP,
                "abis": list(ABIS), "ndk": NDK_VERSION, "arm32": arm32, "armeabi_v7a_flags": ARM32_FLAGS[arm32],
                "sources": sources}
@@ -307,6 +314,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     sub = ap.add_subparsers(dest="command", required=True)
     b = sub.add_parser("build", help="build the WF Native Tests APK in the container")
+    b.add_argument("--maple", action="store_true", help="run only the Japanese maple CPU benchmark")
     b.add_argument("--arm32", choices=list(ARM32_FLAGS), default="armv7", help="armeabi-v7a code generation (default the NDK's ARMv7)")
     c = sub.add_parser("collect", help="check and split a WF Native Tests wf.log")
     c.add_argument("--device", required=True)
@@ -320,7 +328,7 @@ def main() -> int:
     r.add_argument("--approved", help="the recorded go-ahead for a refused device, e.g. \"Will, 2026-11-26: run pixel\"")
     args = ap.parse_args()
     if args.command == "build":
-        build(args.arm32)
+        build(args.arm32, args.maple)
         return 0
     if args.command == "collect":
         try:

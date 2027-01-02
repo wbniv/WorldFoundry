@@ -56,9 +56,9 @@ def test_run_refuses_the_daily_phone():
         dnt.run("phone-pixel-8-pro", 90, None)
 
 
-def script_for(arm32):
+def script_for(arm32, suite="regular"):
     return dnt.CONTAINER_SCRIPT.format(ndk=dnt.NDK_VERSION, build_tools=dnt.BUILD_TOOLS, platform=dnt.PLATFORM,
-                                       api=dnt.API, abis=" ".join(dnt.ABIS), arm32=dnt.ARM32_FLAGS[arm32])
+                                       api=dnt.API, suite=suite, abis=" ".join(dnt.ABIS), arm32=dnt.ARM32_FLAGS[arm32])
 
 
 def test_arm32_armv8_changes_only_the_armeabi_v7a_flags():
@@ -74,3 +74,10 @@ def test_arm32_armv8_changes_only_the_armeabi_v7a_flags():
 def test_arm32_results_have_their_own_directory():
     assert dnt.label("chromecast-test-02") == "chromecast-test-02"
     assert dnt.label("chromecast-test-02", "armv8") == "chromecast-test-02-armv8"
+
+
+def test_standalone_maple_probe_is_opt_in():
+    maple = script_for("armv7", "maple")
+    assert 'if [[ "maple" == maple ]]' in maple
+    assert '-DWF_NATIVE_MAPLE' in maple and 'tests/maple_runtime_probe.cc' in maple
+    assert 'if [[ "regular" == maple ]]' in script_for("armv7")
