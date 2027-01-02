@@ -14,7 +14,7 @@ LEVELS = ROOT / "build/feature-studies"
 POSTERS = SITE / "captures/studies"
 PAGE = """
 <style>body{margin:0}canvas{width:960px;height:540px}</style>
-<canvas width="960" height="540" id="canvas"></canvas>
+<div id="stage"><canvas width="960" height="540" id="canvas"></canvas></div>
 <script type="module">
 import {drawMeter} from './meter.js';
 // The stack poster shows a low shot 31 frames after launch, on a fixed clock.
@@ -26,9 +26,11 @@ const canvas=document.querySelector('canvas');
 const meter=drawMeter(canvas);
 const name=location.hash.substring(1)+'-standalone.iff';
 const bytes=new Uint8Array(await (await fetch(name)).arrayBuffer());
+const pair=location.hash==='#study_pair' && await import('./paired-view.js');
 window.framesDrawn=0;
 window.Module={canvas,noInitialRun:true,
   onRuntimeInitialized(){
+    if(pair) window.views=pair.pairedView(canvas,'study_pair',bytes,['-L/'+name,'--no-fps'],msg=>{throw Error(msg)});
     Module.FS_createDataFile('/'+name,null,bytes,true,true,true);
     Module.callMain(['-L/'+name,'-width=960','-height=540','--no-fps',...(stack || pile ? ['-rate60'] : []),...(pile ? ['--property=RagdollPileSettings.Figures=160'] : []),...(window.overrides || [])]);
   },
@@ -69,6 +71,7 @@ def run(browser, name, *, overrides=(), inspect=None, save=True):
         "wf_game.wasm": WEB / "wf_game.wasm",
         "wf_game.data": WEB / "wf_game.data",
         "meter.js": SITE / "play/meter.js",
+        "paired-view.js": SITE / "play/paired-view.js",
         "study-controls.js": SITE / "play/study-controls.js",
         "frame.css": SITE / "play/frame.css",
         name + "-standalone.iff": LEVELS / (name + "-standalone.iff"),
@@ -77,7 +80,12 @@ def run(browser, name, *, overrides=(), inspect=None, save=True):
     def serve(route):
         file = route.request.url.split("/")[-1]
         if not file:
-            route.fulfill(body=PAGE, content_type="text/html")
+            page = PAGE
+            if name == "study_pair":
+                page = page.replace(
+                    "<style>", '<link rel="stylesheet" href="/frame.css"><style>'
+                )
+            route.fulfill(body=page, content_type="text/html")
         elif file in routes:
             route.fulfill(path=routes[file])
         else:
@@ -123,22 +131,31 @@ def run(browser, name, *, overrides=(), inspect=None, save=True):
             raise RuntimeError((name, errors))
         print(name, tab.evaluate("stats"), flush=True)
         image = base64.b64decode(poster.split(",")[1])
-        if name == "study_bloom":
-            # The settings belong to the player frame, outside the WebGL canvas.
+        if name in ("study_bloom", "study_pair"):
+            # Include the other camera or settings outside the primary canvas.
             import subprocess
 
-            tab.add_style_tag(url="/frame.css")
-            tab.evaluate("""async ()=>{
-                const stage=document.createElement('div');
-                stage.id='stage';
-                document.body.prepend(stage);
-                stage.append(document.querySelector('canvas'));
-                const {studyControls}=await import('/study-controls.js');
-                studyControls('study_bloom').tick();
-            }""")
+            if name == "study_pair":
+                tab.evaluate(
+                    "Module._wf_write_mailbox(712,1); Module._wf_write_mailbox(721,0)"
+                )
+                tab.wait_for_function(
+                    """!views.waiting && Module._wf_read_mailbox(730)<0 &&
+                    document.querySelector('iframe').contentWindow.Module._wf_read_mailbox(730)>0 &&
+                    Module._wf_read_mailbox(731)===0""",
+                    timeout=90000,
+                )
+            else:
+                tab.add_style_tag(url="/frame.css")
+                tab.evaluate("""async ()=>{
+                    const {studyControls}=await import('/study-controls.js');
+                    studyControls('study_bloom').tick();
+                }""")
             image = subprocess.check_output(
                 ["convert", "png:-", "-quality", "94", "webp:-"], input=tab.screenshot()
             )
+        if errors:
+            raise RuntimeError((name, errors))
         if save:
             (POSTERS / (name + ".webp")).write_bytes(image)
         return image

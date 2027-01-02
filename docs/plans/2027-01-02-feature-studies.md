@@ -1,14 +1,14 @@
-# World Foundry 2.0 · One study per playable feature
+# World Foundry 2.0 · Studies for playable features
 
 **Plan for the playable gallery · 2 January 2027**
 
-Give each of the **32 visible cards in Features in action** a small World Foundry level. The **Baseline level** card uses the actual starter level. The other 31 have dedicated studies, including **Spotted ray** and **Three pines**. Each one should give a visitor something fun to try and a clear answer to “What just changed?”
+Give each of the **32 features in Features in action** a small World Foundry level. The **Baseline level** card uses the actual starter level. The other 31 have dedicated studies, including **Spotted ray** and **Three pines**. Each one should give a visitor something fun to try and a clear answer to “What just changed?”
 
-The [73 regular demos](../release-2/demos.js) keep their own section and their own levels. The [release page](2026-12-31-world-foundry-2-release-page.md) shows 91 feature cards. The 59 without a playable study still open in the image viewer. If another feature becomes playable later, give it a study of its own.
+The [73 regular demos](../release-2/demos.js) keep their own section and their own levels. The [release page](2026-12-31-world-foundry-2-release-page.md) shows 90 feature cards. The 58 without a playable study still open in the image viewer. If another feature becomes playable later, give it a study of its own.
 
 ## Local implementation · 2 January
 
-All 34 studies have [source](../../wflevels/feature_studies/README.md), an independent standalone build and an engine capture. The [playable page](../release-2/README.md#playable-preview) stages **73 demos and 32 playable features** across 103 distinct levels. It downloads the selected study while enlarging the card. The [catalog](../release-2/play/studies.json) records the working controls and availability. The tables below preserve the original design ideas.
+All 35 studies have [source](../../wflevels/feature_studies/README.md), an independent standalone build and an engine capture. The [playable page](../release-2/README.md#playable-preview) stages **73 demos and 33 study cards** across 104 distinct levels. Embedded rendering has two examples. It downloads the selected study while enlarging the card. The [catalog](../release-2/play/studies.json) records the working controls and availability. The tables below preserve the original design ideas.
 
 | Study | What runs now |
 |---|---|
@@ -105,7 +105,7 @@ Drag the lamp slider, press **Align**, then switch **Shadows** off. This plannin
 - **Change one thing at a time.** Make each independent effect switchable through live level settings in the same build. Hold the other conditions steady. For optimizations the picture should stay the same, so show real work counts alongside it.
 - **Let the engine do the work.** Share proven scripts, materials, exporters and build helpers. Author the subject, action and composition for each study. A new ID or camera angle on a regular demo does not qualify.
 
-## The 34 studies
+## The 35 studies
 
 The names below are working titles. The **feature name** remains the card heading. Each row describes the moment a visitor should be able to reproduce. The controls and measurements are proposed until verified on the target runtime.
 
@@ -164,6 +164,7 @@ These studies need the feature’s actual environment. Check each host before pr
 | Phone controller | **Remote lighthouse** · `study_beacon` | Scan the TV’s QR code on a phone. Aim the beam and apply a flash pattern. Check the TV, then reconnect and read the same setting back. |
 | Audio-reactive screensavers | **Spectrum garden** · `study_reeds` | Each of eight luminous reeds bends to a separate Homeboard frequency band on Android. Feed isolated test tones, sweep the bands, then stop playback and watch the reeds settle. |
 | Frame stepping | **The instant of impact** · `study_impact` | Pause a pendulum just before it strikes a row of tiles. Step with the actual debugger transport to find first contact, then resume. Check exactly one simulation frame advances per step. |
+| Embedded rendering | [**Face to face**](../release-2/captures/studies/study_pair.webp) · `study_pair` | Watch one star from opposite sides of a room. Swap Pepe’s and Ember’s views, pause the star or move it by hand. |
 | Embedded rendering | **Bathysphere** · `study_depth` | Pilot a sub past a wreck in a host panel. Its depth and heading instruments follow the engine view. Resize the panel while diving and keep the live session. |
 | About sheets (disabled) | **Cabinet of wonders** · `study_cabinet` | Rotate a little wind-up fossil. Open the app’s About sheet to read its specimen label and credits. Close it and return to the same specimen. |
 | Loading progress | **Unpacking the circus** · `study_circus` | Cold-load a detailed carousel in Clocks. Follow real loader events to the first spin. Repeat warm and allow quick loads to finish immediately. No added waits. |

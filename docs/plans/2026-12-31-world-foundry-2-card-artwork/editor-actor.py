@@ -37,7 +37,7 @@ for name in ("Camera", "cs_wide"):
 objects["LookAt"].location = (0, 0, 1.52)
 objects["Director"]["wf_Script"] = "7 INDEXOF_CAMSHOT write-mailbox\n"
 # Export the same character as one editable mesh, including wings and horns.
-actor = study["dragon"]().export("Ember")
+actor = study["CAST"]["Ember"]().export("Ember")
 actor.rotation_euler.z = -0.17
 bpy.ops.wf.export_level(filepath=str(folder / "editor_actor.lev"))
 wrapper = (source / "spawn_study-standalone.iff.txt").read_text()

@@ -19,8 +19,8 @@ const stamp = JSON.parse(read(join(runtime, 'wf-build-stamp.json')));
 if (!stamp.container || stamp.wasm_sha256 !== hash(readFileSync(join(runtime,'wf_game.wasm'))))
   throw Error('Rebuild with task build-web -- --out /build/gallery-web');
 const {config} = JSON.parse(read(join(site,'browser-player.json')));
-const {features, demos, hiddenCards, pineCode} = runInNewContext(
-  ['features.js','demos.js','visibility.js'].map(f=>read(join(here,'..',f))).join('\n')+'\n;({features,demos,hiddenCards,pineCode})'
+const {studyCards, demos, hiddenCards, pineCode} = runInNewContext(
+  ['features.js','demos.js','visibility.js'].map(f=>read(join(here,'..',f))).join('\n')+'\n;({studyCards,demos,hiddenCards,pineCode})'
 );
 const levels = {}, files = {};
 const gallery = join(out, 'play');
@@ -28,7 +28,7 @@ const dir = join(gallery, 'engine');
 mkdirSync(join(dir,'adapters'),{recursive:true});
 const loader = read(join(runtime,'wf_game.js'));
 const packed = new Set(Array.from(loader.matchAll(/\b([\w-]+)-standalone\.iff/g), m=>m[1]));
-if (!loader.includes('Module["postMainLoop"]') || !loader.includes('Module["FS_createDataFile"]'))
+if (!loader.includes('Module["preMainLoop"]') || !loader.includes('Module["postMainLoop"]') || !loader.includes('Module["FS_createDataFile"]'))
   throw Error('Web build lacks frame or virtual filesystem hooks');
 if (!packed.has('moon_site01')) throw Error('Unrecognized web preload list');
 const catalog = JSON.parse(read(join(here,'studies.json')));
@@ -37,8 +37,7 @@ const {levels:firstPiece, pieces} = JSON.parse(read(join(here,'music/pieces.json
 const musicLevels = Object.keys(firstPiece);
 for (const id of musicLevels) if (!Object.hasOwn(demos,id) && !catalog[id]?.enabled) throw Error('Music for an unknown demo '+id);
 const assigned = new Set();
-for (const [,title,,image,,,id] of features) {
-  if (!id) continue;
+for (const [,title,,image,,,id] of studyCards) {
   // The starter level is itself the feature. Package it once under Demos.
   if (id==='baseline' && image==='baseline.webp') {
     if (!demos[id] || hiddenCards.has(id)) throw Error('Missing Baseline demo');

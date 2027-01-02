@@ -13,6 +13,14 @@ engine/wf_game -Lbuild/feature-studies/study_saturn-standalone.iff -width=960 -h
 
 In **Soda fizz**, hold left or right to take over from the automatic run. The lamp moves opposite the requested direction, so the bubble shadow moves faster than the ring shadows. Aim for the opening in each hoop. Up shows the lamp, hoops, sphere and screen from the side. Space switches calculated shadows. Down restarts the automatic run. The level keeps the original study_saturn build target. The [catalog](../../docs/release-2/play/studies.json) lists the controls for every available study.
 
+## Face to face
+
+![The same star from Pepe’s and Ember’s sides of the observatory](../../docs/release-2/captures/studies/study_pair.webp)
+
+Build `study_pair` and open **Face to face** under **Embedded rendering** on the playable page. Pepe looks at Ember on the left. Ember looks back on the right. Press ↑ to swap the cameras, Space to pause or resume, ← or → to guide the star and ↓ to reset. On desktop the standalone shows one view at a time. Use ↑ to switch sides.
+
+The [browser player](../../docs/release-2/play/paired-view.js) downloads one IFF and runs it in two separate World Foundry instances. The first handles input and advances the phase. The second reads that phase and the camera switch from mailboxes 721 and 722 before each step. Its mailbox 720 selects the opposing view. The [director](study_pair.py) uses the same phase for the star and both characters. Mailbox 730 reports camera Y and 731 reports star Y. The player test checks for opposite camera positions and matching star positions. Each view draws the full scene independently.
+
 ## Three pines
 
 Drag the slider or hold Left or Right to resize the center pine. Space pauses or resumes automatic growth, Up toggles the rulers and Down resets the size to 1×. The outside pines keep their authored sizes. All three use the same mesh.

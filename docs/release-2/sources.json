@@ -15,7 +15,8 @@
       "docs/plans/2026-12-31-world-foundry-2-card-artwork/capture-editor.py",
       "wflevels/spawn_study/generate.py",
       "wflevels/spawn_study/spawn_study-standalone.iff.txt",
-      "engine/wf_edit/main.cc"
+      "engine/wf_edit/main.cc",
+      "wflevels/spawn_study/characters.py"
     ],
     "quality": 94,
     "source": "docs/release-2/captures/editor-ember.png",
@@ -1030,7 +1031,8 @@
       "wflevels/spawn_study/generate.py",
       "wflevels/spawn_study-standalone.iff",
       "wflevels/spawn_study/capture.py",
-      "wflevels/spawn_study/spawn_study-standalone.iff.txt"
+      "wflevels/spawn_study/spawn_study-standalone.iff.txt",
+      "wflevels/spawn_study/characters.py"
     ],
     "width": 1600,
     "quality": 95,
@@ -1042,7 +1044,8 @@
       "wflevels/spawn_study/generate.py",
       "wflevels/spawn_study-standalone.iff",
       "wflevels/spawn_study/capture.py",
-      "wflevels/spawn_study/spawn_study-standalone.iff.txt"
+      "wflevels/spawn_study/spawn_study-standalone.iff.txt",
+      "wflevels/spawn_study/characters.py"
     ],
     "width": 1280,
     "quality": 93,
@@ -1625,6 +1628,21 @@
       "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt",
       "wflevels/feature_studies/capture.py",
       "wflevels/feature_studies/scale_frames.py"
+    ]
+  },
+  "study_pair": {
+    "source": "docs/release-2/captures/studies/study_pair.webp",
+    "inputs": [
+      "wflevels/feature_studies/scene.py",
+      "wflevels/feature_studies/generate.py",
+      "wflevels/feature_studies/study_pair.py",
+      "wflevels/spawn_study/characters.py",
+      "wflevels/build-study.py",
+      "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt",
+      "wflevels/feature_studies/capture.py",
+      "docs/release-2/play/paired-view.js",
+      "docs/release-2/play/study-controls.js",
+      "docs/release-2/play/frame.css"
     ]
   }
 }

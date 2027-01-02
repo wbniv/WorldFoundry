@@ -148,6 +148,26 @@ def host_controls(page, frame, level):
         assert bar.locator('video').evaluate('el=>el.videoWidth===960 && el.videoHeight===540')
         bar.get_by_text('Close capture').click()
         assert bar.locator('video').evaluate('el=>el.paused && el.hidden')
+    if level == 'study_pair':
+        cameras = """sign=>{
+            const other = document.querySelector('.reverse-view iframe').contentWindow.Module;
+            return sign*Module._wf_read_mailbox(730)<0 && sign*other._wf_read_mailbox(730)>0 &&
+                Module._wf_read_mailbox(731)===other._wf_read_mailbox(731);
+        }"""
+        engine.wait_for_function(cameras,arg=1)
+        frame.get_by_role('button',name='Pause',exact=True).tap()
+        engine.wait_for_function('Module._wf_read_mailbox(712)===1 && !Module._wf_read_mailbox(716)')
+        held = engine.evaluate('Module._wf_read_mailbox(721)')
+        frame.get_by_role('button',name='Swap',exact=True).tap()
+        engine.wait_for_function(cameras,arg=-1)
+        assert engine.evaluate('Module._wf_read_mailbox(721)') == held
+        page.keyboard.down('ArrowRight')
+        engine.wait_for_function("v=>Module._wf_read_mailbox(721)!==v",arg=held)
+        page.keyboard.up('ArrowRight')
+        engine.wait_for_function('!Module._wf_read_mailbox(716)')
+        frame.get_by_role('button',name='Reset',exact=True).tap()
+        engine.wait_for_function(cameras,arg=1)
+        engine.wait_for_function('!Module._wf_read_mailbox(712) && Module._wf_read_mailbox(721)>0')
     if level == 'study_depth':
         gauge = bar.locator('input')
         box = gauge.bounding_box()
@@ -515,7 +535,7 @@ if __name__ == '__main__':
             raise SystemExit(0)
         tab = browser.new_page(**LOGIN, viewport={'width': 940, 'height': 620}, has_touch=True)
         exercise(tab, [] if args.all else 'studies' if args.studies else [
-            'study_impact', 'study_bloom', 'study_depth', 'impasto_study', 'study_hatchery', 'study_striker', 'study_circus', 'study_flipbook',
+            'study_impact', 'study_bloom', 'study_depth', 'study_pair', 'impasto_study', 'study_hatchery', 'study_striker', 'study_circus', 'study_flipbook',
             'baseline', 'study_tug', 'study_courier', 'snowgoons', 'moon_site01',
             'pose_ray', 'crab_tanks', 'study_scales', 'study_fan', 'study_saturn', 'scalecard'])
         browser.close()

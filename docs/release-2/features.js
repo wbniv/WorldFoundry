@@ -5,7 +5,7 @@ const pineCode = `: pine! 13 write-actor-mailbox ;
   dup INDEXOF_Y_SCALE pine!
       INDEXOF_Z_SCALE pine! ;`;
 
-// Category, title, copy, media filename, artwork type, description and optional study ID. See the Dec 18 inventory
+// Category, title, copy, media filename, artwork type, description and optional study IDs. See the Dec 18 inventory
 // under docs/investigations and the December plans named below.
 const features = [
   ['Editor','Real-time collaboration','Build the same level together. Move a platform while a teammate adds a light and see both changes in the scene.', "shared-documents.svg", "Diagram", "A moved block and a new light from two edits appear together."],
@@ -51,7 +51,7 @@ const features = [
   ['Graphics','Deformed surfaces','Update face normals as geometry changes so lighting follows the new shape.', "deformed-surfaces.webp", "Engine capture", "Jellyfish bells flex as they swim. The engine updates the face normals with each deformation.", "study_drum"],
   ["Engine", "Per-object scale", "Drag the slider to resize the center pine. All three share one mesh. Only actor 13 receives the scale writes.", "per-object-scale.webp", "Engine capture", "The center pine changes size between two fixed copies of the same mesh.", "scalecard"],
   ['Engine','Frame stepping','Pause the game and step forward one frame at a time to inspect a collision or animation.', "frame-stepping.webp", "Engine capture", "A single frame of the player landing on an enemy above the treetops.", "study_impact"],
-  ['Engine','Embedded rendering','Combine a live 3D view with a host interface. The Moon demo pairs the lunar surface with an overview map.', "embedded-rendering.webp", "Engine capture", "Moon Site 01 with the landing site and overview map visible during the countdown.", "study_depth"],
+  ['Engine','Embedded rendering','Combine a live 3D view with a host interface. Moon pairs the lunar surface with a map. Face to face shows two characters looking at each other.', "embedded-rendering.webp", "Engine capture", "Moon Site 01 with the landing site and overview map visible during the countdown.", "study_pair", "study_depth"],
   ['Engine','Live object changes','Move an actor in wf-edit and see the change in the running level. Add or remove actors without restarting.', "live-object-changes.webp", "Capture", "The live Snowgoons view in wf-edit with the selected platform and its editable position fields."],
   ['Engine','Texture memory','Release the CPU copy once a texture reaches graphics memory.', "texture-memory.svg", "Diagram", "After upload, the CPU slot is empty and the GPU keeps the patterned texture."],
   ['Engine','Resource diagnostics','Track object lifetimes, allocations and resources when investigating leaks.', "resource-diagnostics.svg", "Diagram", "The gnome’s lifetime ends while its texture remains live beyond the dotted line."],
@@ -127,6 +127,9 @@ const features = [
   ['Settings','Desktop navigation','Use the mouse to select controls and Backspace to go back.', "desktop-navigation.svg", "Diagram", "Select a row with a pointer and return using Backspace."],
   ["Engine", "Smoke detail presets", "Tune Walden Pond’s train smoke to suit the device. Compare Light, Balanced and Full here, or try Soft for a more diffuse plume.", "smoke-detail.svg", "Engine capture", "Three views of the same locomotive with Light, Balanced and Full smoke detail."],
 ];
+
+// Each study gets a playable card. Count its feature once on the release page.
+const studyCards = features.flatMap(row => row.slice(6).map(id => [...row.slice(0,6), id]));
 
 // Small equivalent examples, displayed beneath the artwork.
 const examples = {

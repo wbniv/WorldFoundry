@@ -91,7 +91,7 @@ def test_gallery_art_and_languages():
     images.update(studies)
     for category, title, _, filename, kind, description, *study in data['features']:
         if study:
-            assert study[0] in studies or (title == 'Baseline level' and study == ['baseline'])
+            assert all(key in studies for key in study) or (title == 'Baseline level' and study == ['baseline'])
         assert title not in titles
         titles.add(title)
         assert kind and description.strip(), title
@@ -168,8 +168,7 @@ def test_playable_cards():
         const music = JSON.parse(fs.readFileSync('docs/release-2/play/music/pieces.json')).levels;
         for (const id of Object.keys(music)) assert(demos[id],'No demo card for '+id);
         const assigned = new Set();
-        for (const [,title,,,,,id] of features) {
-            if (!id) continue;
+        for (const [,title,,,,,id] of studyCards) {
             if (title==='Baseline level') {
                 assert.equal(id,'baseline');
                 assert(demos[id]);
@@ -183,7 +182,9 @@ def test_playable_cards():
             assert(recipes[id].inputs.includes('wflevels/feature_studies/'+id+'.py'),id);
             assert(fs.existsSync('docs/release-2/media/'+id+'.webp'),id);
         }
-        assert.equal(assigned.size,33);
+        assert.equal(assigned.size,34);
+        assert.deepEqual(studyCards.filter(row=>row[1]==='Embedded rendering').map(row=>row[6]),
+            ['study_pair','study_depth']);
         assert.equal(studies.study_footprint.enabled,false);
         assert.equal(studies.study_footprint.replacedBy,'baseline');
         assert.deepEqual(assigned,new Set(Object.keys(studies).filter(id=>!studies[id].replacedBy)));
