@@ -9,7 +9,7 @@ function enableLevel({card,id,image,img,button}){
   zoom.setAttribute('aria-label','Enlarge '+launchTitles[id]);
   zoom.textContent='⤢';
   zoom.onclick=button.onclick;
-  const label='Play '+launchTitles[id];
+  const label='Play '+launchTitles[id]+(musicLevels.includes(id) ? ' with music' : '');
   button.setAttribute('aria-label',label);
   button.title=label;
   card.append(zoom);
@@ -22,6 +22,9 @@ function enableLevel({card,id,image,img,button}){
 let currentLevel;
 function launch({card,button,img,image,id,zoom}){
   if(currentLevel) return;
+  // The click on the card is what lets the page make sound. The level's player picks this up.
+  window.galleryAudio=musicLevels.includes(id) && window.AudioContext ? new AudioContext() : null;
+  galleryAudio?.resume();
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const session=new AbortController();
   currentLevel=session;
@@ -85,6 +88,9 @@ function launch({card,button,img,image,id,zoom}){
   poster.alt=img.alt;
   document.body.append(layer);
   layer.showModal();
+  // Put the page back ourselves. The browser's own restoring can land over a hundred pixels off.
+  const place={top:scrollY,width:innerWidth};
+  history.scrollRestoration='manual';
   history.pushState({galleryLevel:id},'');
   function position(){
     const rect=find('.cover').getBoundingClientRect();
@@ -164,11 +170,19 @@ function launch({card,button,img,image,id,zoom}){
   function close(fromHistory=false,showStill=false){
     if(closing) return;
     closing=true;
+    if(innerWidth===place.width) window.scrollTo({top:place.top,behavior:'instant'});
+    else card.scrollIntoView({block:'center',behavior:'instant'});
     session.abort();
+    galleryAudio?.close();
+    window.galleryAudio=null;
     layer.classList.remove('live','landed');
     layer.classList.add('leaving');
     dispose();
-    if(!fromHistory && history.state?.galleryLevel===id) history.back();
+    const remember=()=>setTimeout(()=>{if(!currentLevel || currentLevel===session) history.scrollRestoration='auto'});
+    if(!fromHistory && history.state?.galleryLevel===id){
+      window.addEventListener('popstate',remember,{once:true});
+      history.back();
+    }else remember();
     const finish=()=>{
       layer.close();
       layer.remove();

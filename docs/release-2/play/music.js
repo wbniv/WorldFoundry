@@ -53,18 +53,20 @@ export function music(pieces, first) {
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const spectra = [new Float32Array(FFT/2),new Float32Array(FFT/2)];
-  let state = 'silent', index = pieces.findIndex(piece=>piece.file===first), turn = 0, held = false;
+  // The gallery unlocks the sound with the click on the card. Opened on its own, this page needs a press.
+  const unlocked = window.parent!==window && window.parent.galleryAudio;
+  let state = 'silent', index = pieces.findIndex(piece=>piece.file===first), turn = 0, held = Boolean(unlocked);
   let context, gain, splitter, analysers, source;
 
   function show(value, text='') {
     state = value;
     const piece = pieces[index];
     document.body.dataset.music = state;
-    big.hidden = !['silent','loading','ended'].includes(state);
-    big.disabled = state==='loading';
-    big.textContent = {loading:'Loading music…',ended:'▶ Play again'}[state] || '▶ Play with music';
-    toggle.hidden = !big.hidden && state!=='failed';
-    toggle.textContent = {playing:'❚❚ Pause',failed:'Try again'}[state] || '▶ Play';
+    big.hidden = state!=='silent' && state!=='ended';
+    big.textContent = state==='ended' ? '▶ Play again' : '▶ Play with music';
+    toggle.hidden = !big.hidden;
+    toggle.disabled = state==='loading';
+    toggle.textContent = {loading:'Loading…',playing:'❚❚ Pause',failed:'Try again'}[state] || '▶ Play';
     title.textContent = piece.title;
     credit.replaceChildren(piece.credit+' · ');
     const link = document.createElement('a');
@@ -87,7 +89,7 @@ export function music(pieces, first) {
   }
 
   function open() {
-    context = new AudioContext();
+    context = unlocked || new AudioContext();
     context.onstatechange = sync;
     splitter = context.createChannelSplitter(2);
     gain = context.createGain();
@@ -114,9 +116,11 @@ export function music(pieces, first) {
     silence();
     show('loading');
     try {
-      // Created and resumed inside the press: browsers refuse sound otherwise.
-      if (!context) open();
-      context.resume();
+      if (!context) {
+        open();
+        // Resumed inside the press: browsers refuse sound otherwise.
+        if (!unlocked) context.resume();
+      }
       sync();
       const reply = await fetch('music/'+pieces[index].file);
       if (!reply.ok) throw Error('HTTP '+reply.status);
@@ -169,6 +173,8 @@ export function music(pieces, first) {
   };
   volume.onpointerup = volume.onpointercancel = () => {volume.onpointermove = null};
   show('silent');
+  window.addEventListener('pagehide',silence);
+  if (unlocked) start();
 
   return {
     tick() {

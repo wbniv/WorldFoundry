@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/613d0f34b) | Give each sound-reactive demo its own piece, and Spectrum garden its own card |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/ef3fc78b7) | Play public domain music into the four sound-reactive demos of the WF 2.0 gallery |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/d4c381514) | Launch the actual Baseline starter level from both gallery cards |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/d136b967b) | Verify touch launches and card restoration at three study positions |
@@ -16,6 +17,11 @@
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/5d964ecc1) | Give each scripting language a release card and track artwork by source |
 
 <!--history-meta v1
+613d0f34b	author	Will Norris
+613d0f34b	added	3
+613d0f34b	deleted	3
+613d0f34b	files	1
+613d0f34b	body	Crab Tanks opens with Mountain King, Crab Choir with the Figaro overture,\nSignal Cathedral with The Magic Flute and Spectrum garden with Vltava. Spectrum\ngarden was only reachable from a feature card that never named it.\n\ncheck.py can now run against the deployed gallery; both checks pass there.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPvBDrRFhhj8ZVgcfm
 ef3fc78b7	author	Will Norris
 ef3fc78b7	added	6
 ef3fc78b7	deleted	2

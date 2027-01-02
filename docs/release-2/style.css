@@ -160,7 +160,7 @@ article p {color:var(--ink)}
 .playable{position:relative;cursor:pointer}
 .playable .photo{cursor:pointer}
 .playable .photo:after{content:"▶ Play";opacity:1;left:12px;bottom:12px;right:auto;width:auto;padding:0 12px;border-radius:18px;font:700 14px/34px Space,sans-serif;background:#110f0ee6}
-.with-music .photo:after{content:"▶ Play · ♪ Music"}
+.with-music .photo:after{content:"▶ Play with music"}
 .playable:hover .photo:after,.playable:focus-within .photo:after{background:#be231a}
 .playable .photo:focus-visible{outline:3px solid var(--bright);outline-offset:-3px}
 .enlarge{position:absolute;right:10px;top:10px;background:#110f0ecc;font:22px/38px Arial;width:38px;border-radius:50%}

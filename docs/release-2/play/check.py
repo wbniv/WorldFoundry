@@ -301,6 +301,7 @@ def mobile_studies(browser):
             game.wait_for_function('Module._wf_read_mailbox(712)===1 && Module._wf_read_mailbox(716)===0')
         tab.locator('.return').tap()
         tab.wait_for_selector('#level-view', state='detached')
+        tab.wait_for_function('history.scrollRestoration==="auto"')
         assert abs(y-tab.evaluate('scrollY')) < 2 and button.evaluate('el=>el===document.activeElement')
         print('PASS mobile', index+1, name, flush=True)
     tab.close()
@@ -332,8 +333,6 @@ def music_demos(browser, mobile=False):
     """Play, pause, end, fail and leave the music on every sound-reactive demo."""
     size = {'width': 390, 'height': 844} if mobile else {'width': 1280, 'height': 800}
     context = browser.new_context(**LOGIN, viewport=size, is_mobile=mobile, has_touch=mobile)
-    context.add_init_script('''window.heard = [];
-        window.AudioContext = class extends AudioContext {constructor() {super();heard.push(this)}};''')
     page = context.new_page()
     page.set_default_timeout(45000)
     errors, fetched = [], []
@@ -354,26 +353,37 @@ def music_demos(browser, mobile=False):
     titles = set()
     for level in page.evaluate('musicLevels'):
         card = page.locator(f'#demos article[data-level={level}]')
-        assert 'Music' in card.locator('.photo').evaluate('el=>getComputedStyle(el,"::after").content')
+        assert 'with music' in card.locator('.photo').evaluate('el=>getComputedStyle(el,"::after").content')
+        assert not fetched, 'Music came down before anyone asked'
+        page.route('**/*.mp3', lambda route: route.abort())
+        card.locator('.photo').click()
+        page.wait_for_selector('#level-view.live')
+        frame = page.locator('iframe').element_handle().content_frame()
+        big = frame.locator('.music-start')
+        toggle = frame.locator('.music-toggle')
+        frame.get_by_text('The music did not load').wait_for()
+        assert big.is_hidden() and frame.evaluate(calm)
+        assert frame.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        assert not frame.locator('#joystick, .actions').first.is_visible()
+        assert frame.evaluate('document.getElementById("touch").getBoundingClientRect().bottom<=innerHeight+1')
+        assert frame.evaluate('Module.arguments.includes("--property=LevelSettings.Show framerate=0")')
+        page.unroute('**/*.mp3')
+        toggle.click()
+        frame.wait_for_function('Module._wf_read_mailbox(603)>.15')
+        page.locator('.return').click()
+        page.wait_for_selector('#level-view', state='detached')
+        # One click on the card is enough, and the piece waits for the level to appear.
         fetched.clear()
         card.locator('.photo').click()
         page.wait_for_selector('#level-view.live')
         frame = page.locator('iframe').element_handle().content_frame()
         big = frame.locator('.music-start')
         toggle = frame.locator('.music-toggle')
-        assert big.inner_text() == '▶ Play with music' and frame.evaluate(calm) and not fetched
-        assert frame.evaluate('document.documentElement.scrollWidth<=innerWidth')
-        assert not frame.locator('#joystick, .actions').first.is_visible()
-        assert frame.evaluate('document.getElementById("touch").getBoundingClientRect().bottom<=innerHeight+1')
-        assert frame.evaluate('Module.arguments.includes("--property=LevelSettings.Show framerate=0")')
-        page.route('**/*.mp3', lambda route: route.abort())
+        frame.wait_for_function('Module._wf_read_mailbox(603)>.05')
+        assert page.evaluate('galleryAudio.currentTime') < 3
         if mobile:
             link = frame.locator('.music-about a').bounding_box()
             assert link['x']+link['width'] <= size['width']
-        big.click()
-        frame.get_by_text('The music did not load').wait_for()
-        page.unroute('**/*.mp3')
-        toggle.click()
         frame.wait_for_function(loud)
         assert big.is_hidden() and frame.evaluate('document.activeElement.id') == 'canvas'
         if os.environ.get('WF_MUSIC_SHOTS'):
@@ -383,7 +393,7 @@ def music_demos(browser, mobile=False):
         assert toggle.inner_text() == '▶ Play'
         # A click on the level wakes the engine's audio, never music that is paused.
         frame.locator('#canvas').click()
-        frame.wait_for_function('heard.at(-1).state==="suspended"')
+        page.wait_for_function('galleryAudio.state==="suspended"')
         assert frame.evaluate(calm)
         toggle.click()
         frame.wait_for_function('Module._wf_read_mailbox(603)>.15')
@@ -401,15 +411,15 @@ def music_demos(browser, mobile=False):
         frame.locator('.music-next').click()
         frame.wait_for_function('Module._wf_read_mailbox(603)>.15')
         assert frame.locator('.music-about strong').inner_text() != title
-        assert len([url for url in fetched if url == opening]) == 2, fetched
+        assert len([url for url in fetched if url == opening]) == 1, fetched
         frame.locator('#menu-toggle').click()
         frame.locator('#focus').click()
         frame.wait_for_function('Module._wf_read_mailbox(603)>.15')
         # Leaving the page stops the sound as well as the level.
         frame.evaluate('window.dispatchEvent(new Event("blur"))')
-        frame.wait_for_function('heard.at(-1).state==="suspended"')
+        page.wait_for_function('galleryAudio.state==="suspended"')
         frame.locator('#canvas').click()
-        frame.wait_for_function('heard.at(-1).state==="running"')
+        page.wait_for_function('galleryAudio.state==="running"')
         second = io.BytesIO()
         with wave.open(second, 'wb') as clip:
             clip.setnchannels(2)
@@ -423,7 +433,9 @@ def music_demos(browser, mobile=False):
         page.unroute('**/*.mp3')
         page.locator('.return').click()
         page.wait_for_selector('#level-view', state='detached')
+        assert not page.evaluate('galleryAudio')
         assert not page.locator('iframe').count() and not errors, errors
+        fetched.clear()
         print('PASS music', level, '-', title, flush=True)
     context.close()
 

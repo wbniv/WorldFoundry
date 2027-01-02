@@ -44,6 +44,7 @@
 .music-about .music-message{white-space:normal}
 .music-volume{flex:none;width:96px;accent-color:#ff683f;touch-action:none}
 .music-start{position:absolute;z-index:1;left:50%;top:calc((100% - var(--pad-size) - 16px)/2);transform:translate(-50%,-50%);padding:14px 28px;border:0;border-radius:8px;background:#be1a10;color:white;font-size:clamp(18px,3vw,26px);font-weight:700;white-space:nowrap;box-shadow:0 4px 24px #000a}
-.music-start:disabled{opacity:.85}
+.music-toggle{min-width:104px}
+.music-toggle:disabled{opacity:.7}
 .music [hidden]{display:none}
 @media(max-width:700px){.music-volume{display:none}.music #touch{flex-wrap:wrap;height:auto}.music-bar{display:contents}.music-about{order:-1;flex:0 0 100%}.music-about span{white-space:normal}.music-next{margin-left:6px}.music .utilities{margin-left:auto}}

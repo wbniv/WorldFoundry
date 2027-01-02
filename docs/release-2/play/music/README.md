@@ -1,6 +1,6 @@
 # Music for the sound-reactive demos
 
-Visitors hear these when they press **Play with music** in the [WF 2.0 gallery](../../README.md). **Next piece** steps through all five. [pieces.json](pieces.json) gives each level its opening piece, and lists each piece's source, cut and SHA-256.
+Visitors hear these when they click a **Play with music** card in the [WF 2.0 gallery](../../README.md). **Next piece** steps through all five. [pieces.json](pieces.json) gives each level its opening piece, and lists each piece's source, cut and SHA-256.
 
 | File | Opens | Piece | Recording | License |
 |---|---|---|---|---|
@@ -11,3 +11,5 @@ Visitors hear these when they press **Play with music** in the [WF 2.0 gallery](
 | `goldberg.mp3` | | Johann Sebastian Bach, *Goldberg Variations*, Variation 1 | [Kimiko Ishizaka, Open Goldberg Variations](https://archive.org/details/The_Open_Goldberg_Variations-11823) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 
 Run `python3 docs/release-2/play/music/build.py` to rebuild the files from their sources. Add `--pin` after changing a source.
+
+Take Musopen’s recordings from the Internet Archive, not from musopen.org, whose website terms forbid reuse. [Why](../../../plans/2027-01-02-gallery-music.md#the-music)

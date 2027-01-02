@@ -6,9 +6,10 @@
 
 ![The four levels playing, on a desktop and a phone](2027-01-02-gallery-music/built.png)
 
-The picture is from the deployed site. Four things differ from the proposal below:
+The picture is from the deployed site. Five things differ from the proposal below:
 
 - **Each level opens with its own piece** (Will: “use different songs for different visualizations”). Crab Tanks has *Mountain King*, Crab Choir *The Marriage of Figaro*, Signal Cathedral *The Magic Flute*, whose opening chords suit its beat ring, and Spectrum garden *Vltava*, a river theme that reaches the top band. Bach is under **Next piece**. Two pieces are new: [all five and their credits](../release-2/play/music/README.md).
+- **One click, not two** (Will: “make the 'play with music' part of the card”). The card says **▶ Play with music**, and the piece starts when the level appears. That click is what allows the sound, so the gallery page opens the audio and hands it to the level. A press inside the level is only needed to replay a finished piece, or when the player is opened without the gallery.
 - ***Mountain King* starts later, at 1:32.** It plays for 62 seconds. The full orchestra comes in after ten seconds instead of thirty-two, so a visitor who gives the demo a few seconds sees it.
 - **Spectrum garden has its own card among the demos.** At first only the “Audio-reactive screensavers” feature card opened it, and Will could not find it.
 - **The level never wakes paused music.** The shared player resumes every sound when the visitor clicks the scene. Ours goes straight back to silence unless it is meant to be playing.
@@ -64,7 +65,7 @@ stateDiagram-v2
 
 **Host the files with the gallery; do not stream from the Internet Archive.** The Archive does allow other sites to play its files, so streaming would work. But our demo would then depend on their servers, and send each visitor's address to them. Three pieces come to about 5 MB, and the files work at whatever address the gallery has.
 
-**Before the gallery is public,** someone should read [Musopen's terms](https://musopen.org/) in a browser. Its site blocks automated readers. The collection's page says the recordings were paid for in order to release them to the public domain.
+**Musopen’s terms, read in a browser on 2027‑01‑02.** [The terms of its website](https://musopen.org/tos/), dated 2008, allow only personal, non-commercial downloads from that site, and forbid public display and copying to another server. They also say Musopen “does not warrant that all content is in the public domain”. Its [about page](https://musopen.org/about/) says the opposite of the first part: recordings are given “for free, without copyright restrictions”. **Our files do not come from that site.** They come from [the Internet Archive’s copy](https://archive.org/details/MusopenCollectionAsFlac) of the 2012 project, which was funded “to purchase and release music to the public domain” and is marked that way. So keep taking them from the Archive, never from musopen.org. This is a reading of the pages, not legal advice.
 
 ## How it works
 
@@ -173,7 +174,7 @@ Filter: the workspace's Alan Cooper design filter, version 1.0.
 
 5. Repeat step 2 at 390 × 844 with touch, and by hand on an iPhone and an Android phone.
 
-   Same run, last five lines. **PASS** in an emulated phone. **Not done** on a real iPhone or Android phone.
+   Same run, last five lines. **PASS** in an emulated phone. **Not done** on a real iPhone or Android phone. On 2027‑01‑02 I tried the Pixel three times through the coordinator’s `browser-check` (J‑0409ae3995af, J‑b9a3e6278f84, J‑830b3201366f). Chrome’s DevTools timed out twice before the page loaded, and then the phone was locked.
 
 6. With a graphics card, compare frame time with and without music. Accept up to 1 ms more.
 
@@ -211,13 +212,15 @@ Filter: the workspace's Alan Cooper design filter, version 1.0.
    ```
    **PASS.** Will also tried the first deployed version live.
 
+   **One-click version,** `f08da1ef-5042-4ae9-a935-f51d8ea006b2`, on the deployed site: the main check, `--music` and `--mobile` all exit 0. The phone check’s 110-pixel shift is fixed: closing a level steps back in the browser’s history, and the browser then restored a wrong position. The page now restores its own, also after the phone is turned.
+
 
 ### Checklist
 
 - [x] **Steps recorded.** Above.
 - [x] **Tests.** 10 offline tests and the browser checks above.
 - [x] **Regression guard.** `test_music` and `check.py --music`.
-- [x] **Baseline failures.** The 110-pixel scroll shift, now a TODO item.
+- [x] **Baseline failures.** The 110-pixel scroll shift, since fixed.
 - [x] **Generated files fresh.** `media.py --check` passes; one stale image entry from the Clocks rebuild refreshed.
 - [x] **Real target.** Both checks pass on the deployed site.
 - [x] **Before and after evidence.** The prototype picture and the one under “As built”.

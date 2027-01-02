@@ -56,7 +56,7 @@ The local gallery has 73 demos and 33 playable features. Baseline level opens th
 
 ### Music
 
-Crab Tanks, Crab Choir, Signal Cathedral and Spectrum garden show **Play with music** instead of the joystick. [music.js](play/music.js) downloads the piece on that press, plays it, and writes its loudness to the inputs Homeboard uses on a TV. [The music folder](play/music/README.md) holds the pieces, their credits and the list of levels. To give another sound-reactive level music, add its ID and its opening piece to `levels` in [pieces.json](play/music/pieces.json).
+Crab Tanks, Crab Choir, Signal Cathedral and Spectrum garden have **Play with music** on their cards, and music controls instead of the joystick. Clicking the card downloads the piece and starts it when the level appears. [music.js](play/music.js) plays it and writes its loudness to the inputs Homeboard uses on a TV. [The music folder](play/music/README.md) holds the pieces, their credits and the list of levels. To give another sound-reactive level music, add its ID and its opening piece to `levels` in [pieces.json](play/music/pieces.json).
 
 After changing a study, recapture it from the web runtime and check the opening composition and controls. For example, run the following from the repository root.
 
