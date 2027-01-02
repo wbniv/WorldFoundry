@@ -17,7 +17,7 @@
       "docs/plans/2026-12-31-world-foundry-2-card-artwork/capture-editor.py": "98a3bb34096d80bc643e8f5837f1b99fda90677b7489c7675ddc99ef227363f0",
       "docs/plans/2026-12-31-world-foundry-2-card-artwork/editor-actor.py": "b18eb5d9570dde556eec4000355d92750a23b733ffb5f03281b43162dfcb2067",
       "engine/wf_edit/main.cc": "0b17c8bed9a1efc77f41a1cafe703eb7aa6eb4ffb4ad42635bdae91d734a6a15",
-      "wflevels/spawn_study/generate.py": "47782d269f74a9f627b074ca277bee9581e8bd928a9ae121c46505635ca8d1ae",
+      "wflevels/spawn_study/generate.py": "58aec299814a75d5d37b1f1ee0d1131b09a5ff2605199ad91b376f6a937baff2",
       "wflevels/spawn_study/spawn_study-standalone.iff.txt": "9a62e2dfad62cad561bb5fe58f1d4f48db5c7d04934e33bec10e4d1b7863a16e"
     },
     "inputs": [
@@ -27,10 +27,10 @@
       "wflevels/spawn_study/spawn_study-standalone.iff.txt",
       "engine/wf_edit/main.cc"
     ],
-    "output_hash": "79dfc019da89bbbe78288c2a7ad4550ad8ba20a96cddf0c2286369ef2d8b89b4",
+    "output_hash": "eeadd4f417935cd72bb680512de090b09e9b662aab4dfb5055e38049304c208b",
     "quality": 94,
     "source": "docs/release-2/captures/editor-ember.png",
-    "source_hash": "33fe73da27e81ec0104917a1fb462e1550916d162b06b4e02aac586f59567467",
+    "source_hash": "0ec2eac24465c5de87f806e22d92e605b6aa50fde703ff49a96a8f66d9ad9458",
     "width": 1480
   },
   "actor-mailboxes": {
@@ -1646,9 +1646,9 @@
   "spawn-templates": {
     "crop": "1600x820+0+12",
     "input_hashes": {
-      "wflevels/spawn_study-standalone.iff": "70ef097c64e4a7e30aa77d52d655ede0e2700a58b57a5e44f1aa8a4a3acb4f88",
+      "wflevels/spawn_study-standalone.iff": "92606dcea73c6a7b16e787d91eb2c328db78691e8c3bb2bbadc9afdb8203c17c",
       "wflevels/spawn_study/capture.py": "528cb0a542ad6fdf0b8145cb03f6f19c55a65749a2151765b1997a0640ff3111",
-      "wflevels/spawn_study/generate.py": "47782d269f74a9f627b074ca277bee9581e8bd928a9ae121c46505635ca8d1ae",
+      "wflevels/spawn_study/generate.py": "58aec299814a75d5d37b1f1ee0d1131b09a5ff2605199ad91b376f6a937baff2",
       "wflevels/spawn_study/spawn_study-standalone.iff.txt": "9a62e2dfad62cad561bb5fe58f1d4f48db5c7d04934e33bec10e4d1b7863a16e"
     },
     "inputs": [
@@ -1657,18 +1657,18 @@
       "wflevels/spawn_study/capture.py",
       "wflevels/spawn_study/spawn_study-standalone.iff.txt"
     ],
-    "output_hash": "9ae0788e3cf48c5de33481e1d3bde38acb7fa7a187b00cee434f3bbe51257d12",
+    "output_hash": "5f665a1d4d7f09c34dae12e73fad13fd9d6660a164ae3149053ecb68c0d5d4ea",
     "quality": 95,
     "source": "docs/release-2/captures/spawn-study.png",
-    "source_hash": "d834a0187d1162839057bd533a619d94b59545ad89484b4d7ae4688c06379f1b",
+    "source_hash": "5a7f220792892bc4ceb1ea78baf590984554a99f067548d61c6151e7a16c6e76",
     "width": 1600
   },
   "spawn_study": {
     "crop": "1600x820+0+12",
     "input_hashes": {
-      "wflevels/spawn_study-standalone.iff": "70ef097c64e4a7e30aa77d52d655ede0e2700a58b57a5e44f1aa8a4a3acb4f88",
+      "wflevels/spawn_study-standalone.iff": "92606dcea73c6a7b16e787d91eb2c328db78691e8c3bb2bbadc9afdb8203c17c",
       "wflevels/spawn_study/capture.py": "528cb0a542ad6fdf0b8145cb03f6f19c55a65749a2151765b1997a0640ff3111",
-      "wflevels/spawn_study/generate.py": "47782d269f74a9f627b074ca277bee9581e8bd928a9ae121c46505635ca8d1ae",
+      "wflevels/spawn_study/generate.py": "58aec299814a75d5d37b1f1ee0d1131b09a5ff2605199ad91b376f6a937baff2",
       "wflevels/spawn_study/spawn_study-standalone.iff.txt": "9a62e2dfad62cad561bb5fe58f1d4f48db5c7d04934e33bec10e4d1b7863a16e"
     },
     "inputs": [
@@ -1677,10 +1677,10 @@
       "wflevels/spawn_study/capture.py",
       "wflevels/spawn_study/spawn_study-standalone.iff.txt"
     ],
-    "output_hash": "975c6cc0f30d4b17a91188adaec53bff4da5747d36d4c213ef76fc0d0fe0e08d",
+    "output_hash": "c486ba19df8f6f7725e3611d8b0edae35360984e8a7bb8294b2f091b6d4e351c",
     "quality": 93,
     "source": "docs/release-2/captures/spawn-study.png",
-    "source_hash": "d834a0187d1162839057bd533a619d94b59545ad89484b4d7ae4688c06379f1b",
+    "source_hash": "5a7f220792892bc4ceb1ea78baf590984554a99f067548d61c6151e7a16c6e76",
     "width": 1280
   },
   "static-mesh-batching": {

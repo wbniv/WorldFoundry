@@ -149,6 +149,7 @@ JADE = (0.08, 0.5, 0.38)
 GREY = (0.47, 0.45, 0.48)
 COAL = (0.115, 0.10, 0.145)
 SCARLET = (0.91, 0.16, 0.12)
+VIOLET = (0.59, 0.26, 0.97)
 WATER = (0.11, 0.44, 0.74)
 FUR = (0.945, 0.688, 0.41)
 BUFF = (1, 0.872, 0.677)
@@ -274,10 +275,10 @@ def gnome():
 
 def dragon():
     m = Figure()
-    m.seated(SCARLET, HONEY)
+    m.seated(VIOLET, HONEY)
     for s in SIGNS:
         m.lathe(
-            (0.6, 0.075, 0.13),
+            (0.34, 0.105, 0.62),
             [
                 (s * 0.44, 0.24, 0.67, 0.02, 0.01),
                 (s * 0.62, 0.27, 0.98, 0.24, 0.06),
@@ -292,7 +293,7 @@ def dragon():
                 (s * 0.72, 0.16, 1.34, 0.067),
                 (s * 0.96, 0.16, 1.75, 0.013),
             ],
-            [SCARLET],
+            [VIOLET],
         )
         m.lathe(
             MILK,
@@ -303,9 +304,9 @@ def dragon():
                 (s * 0.49, 0.19, 2.72, 0.005, 0.005),
             ],
         )
-        m.ball(SCARLET, s * 0.65, 0.055, 1.94, 0.13, 0.135, 0.31, s * 0.95)
-    m.ball(SCARLET, 0, 0, 1.73, 0.694, 0.535, 0.651, n=24)
-    m.ball((1, 0.41, 0.12), 0, -0.459, 1.505, 0.47, 0.32, 0.29, n=20)
+        m.ball(VIOLET, s * 0.65, 0.055, 1.94, 0.13, 0.135, 0.31, s * 0.95)
+    m.ball(VIOLET, 0, 0, 1.73, 0.694, 0.535, 0.651, n=24)
+    m.ball((0.815, 0.54, 1), 0, -0.459, 1.505, 0.47, 0.32, 0.29, n=20)
     for s in SIGNS:
         m.eye(s * 0.326, -0.464, 1.87, 0.156, (0.46, 0.94, 0.77))
         m.ball(INK, s * 0.167, -0.749, 1.59, 0.049, 0.027, 0.066)
@@ -520,7 +521,7 @@ def stage():
             wash = math.exp(-(((y - 2) / 6) ** 2) - (x / 7) ** 2)
             wash += 0.72 * math.exp(-(((y - 2) / 5) ** 2) - ((x - 10) / 3) ** 2)
             c = Vector((0.079, 0.103, 0.124)) + Vector((0.13, 0.27, 0.38)) * wash
-            for cx, col in zip(PLACES, (SCARLET, RED, FUR, MOSS, GREY)):
+            for cx, col in zip(PLACES, (SCARLET, VIOLET, FUR, MOSS, GREY)):
                 r = math.hypot(x - cx - (cx - 0.255) * y / 6.35, y / 0.76)
                 c += Vector(col) * (
                     0.38
