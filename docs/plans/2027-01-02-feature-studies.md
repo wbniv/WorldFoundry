@@ -29,6 +29,20 @@ All 34 studies have [source](../../wflevels/feature_studies/README.md), an indep
 
 **What visitors see.** The cover catches the pile mid-collapse. Individual articulated figures are still falling above a dense layer of interlocked limbs. Opening the card starts a fresh drop in the engine. Match the reference camera, terrain silhouette, body shapes, shading and pacing. Let the pile settle. Give visitors Replay and Pause, with an optional free camera after the first run. Keep controls outside the recorded scene. Capture the final cover in WF with FPS off.
 
+### Reusing a ragdoll in another level
+
+**Proposed design, pending engine approval.** An artist picks a rig and an initial pose for an actor. A level designer can place that actor once or use it as a spawn template. The existing actor is the unit of ownership. Its 23 body parts in this example are internal to Jolt. A different rig can have a different number of parts.
+
+| Where it belongs | Responsibility |
+|---|---|
+| Shared rig asset | Store the skeleton, collision shapes, mass distribution, joint limits, collision filters and mapping to visible parts once. Keep pose clips separately selectable. Compile the source assets offline with the pinned Jolt version. |
+| Actor definition | Use the existing OAS/OAD authoring flow to reference an asset and pose. Start with authored placement, rotation and activation. Confirm how the root follows the solved pelvis and how a teleport moves the entire assembly. |
+| Engine internals | Each instance gets its own bodies, constraints and collision group in the running level’s physics world. Share immutable assets. Read solved transforms after each physics step. Release all associated resources on actor removal, failed creation, replay and level exit. |
+| Level script | Use ordinary actor placement, `spawn-template` and the existing `ALIVE` mailbox for removal. Keep the pile count, spacing, pose selection, release, camera and replay here. No new public scripting API is proposed. Document a concrete missing operation before considering one. |
+| Level build | Declare rig, pose, terrain, converter and source dependencies in the manifest. Pack the selected data in the standalone IFF. Verify that changing a shared rig rebuilds its consumers and leaves unrelated levels untouched. |
+
+**Reuse test.** Before scaling up, place a single figure in an independent room with a sloped floor. Spawn a second copy from the same template, remove only the first and verify that the second keeps moving. Remove the second, spawn again and unload. Check that body and constraint counts return to baseline. Repeat with a smaller rig to expose any hidden assumption about the human skeleton. Neither room needs a special engine path keyed to its level name.
+
 ### Establish the reference
 
 The [vendored Jolt 5.5.0 archive](../../engine/vendor/jolt-physics-5.5.0.tar.gz) contains the code, terrain, ragdoll and pose files. Start from this pinned version. The gallery identifies the subject and count. The precise recording settings and camera still need visual comparison.
