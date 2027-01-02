@@ -69,7 +69,7 @@ const demos = {
   "mexican_cuckoo_village": ["Studies", "Marigold Plaza", "Watch four skeleton performers parade through a lakeside plaza as the clock strikes the hour."],
   "yak_gait_study": ["Studies", "Yak gait", "Check a yak’s four-leg walking sequence against striped ground."],
   "spawn_study": ["Studies", "Character lineup", "Meet a gnome, Ember the dragon, Pepe the cat, a chameleon and a ring-tailed lemur. Use ← → or Space for portraits and ↓ for the lineup."],
-  "impasto_study": ["Studies", "Impasto study", "Watch light sweep over 600 brushstrokes. Turn Surface relief down to zero to see the underlying pigment."],
+  "impasto_study": ["Studies", "Impasto study", "Follow the wave into the turning sun. Drag the divider to compare the same moving brushstrokes with and without relief."],
   "aquarium_idle": ["Studies", "Idle aquarium", "Observe how the clownfish moves without player input."],
   "style_flat_anime": ["Studies", "Flat shading · anime", "Compare the colour blocks under the anime shading model."],
   "style_flat_realistic": ["Studies", "Flat shading · realistic", "See how realistic shading changes the same untextured blocks."],

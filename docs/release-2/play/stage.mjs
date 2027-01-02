@@ -111,6 +111,7 @@ for (const {file} of pieces) copyFileSync(join(here,'music',file),join(dir,'musi
 const shown = pieces.map(({file,title,credit,source,page})=>({file,title,credit,source,page}));
 writeFileSync(join(dir,'adapters/music-list.js'),'export const firstPiece = '+JSON.stringify(firstPiece)+';\nexport const pieces = '+JSON.stringify(shown)+';\n');
 copyFileSync(join(here,'study-controls.js'),join(dir,'adapters/study-controls.js'));
+copyFileSync(join(here,'paired-view.js'),join(dir,'adapters/paired-view.js'));
 if (studies.study_flipbook) copyFileSync(join(here,'study_flipbook.mp4'),join(dir,'study_flipbook.mp4'));
 writeFileSync(join(dir,'adapters/studies.js'),'export const studies = '+JSON.stringify(studies)+';\n');
 copyFileSync(join(here,'adapter.js'),join(dir,'adapters/worldfoundry.js'));

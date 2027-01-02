@@ -21,6 +21,25 @@ def host_controls(page, frame, level):
         # Spectrum garden has no actions of its own.
         assert not expected or buttons.evaluate_all('''items=>Object.fromEntries(
             items.map(b=>[b.dataset.code,b.getAttribute('aria-label')]))''') == expected
+    if level == 'impasto_study':
+        divider = frame.locator('.paint-divider input')
+        assert divider.input_value() == '50'
+        engine.wait_for_function("""() => {
+            const other = document.querySelector('.paired-view iframe').contentWindow.Module;
+            return Module._wf_read_mailbox(578)===1 && other._wf_read_mailbox(578)===0 &&
+                Module._wf_read_mailbox(721)>0 &&
+                [721,730,731,732].every(i=>Module._wf_read_mailbox(i)===other._wf_read_mailbox(i));
+        }""")
+        box = divider.bounding_box()
+        page.mouse.click(box['x']+.8*box['width'], box['y']+.5*box['height'])
+        assert int(divider.input_value()) > 70
+        engine.wait_for_function("document.activeElement.id==='canvas'")
+        for i,label in enumerate(['Camera','Flow','Light'],722):
+            frame.locator('.paint-options').get_by_role('button', name=label).tap()
+            engine.wait_for_function("i=>document.querySelector('.paired-view iframe').contentWindow.Module._wf_read_mailbox(i)===1",arg=i)
+        page.keyboard.down('ArrowDown')
+        engine.wait_for_function('[722,723,724].every(i=>!Module._wf_read_mailbox(i))')
+        page.keyboard.up('ArrowDown')
     if level == 'baseline':
         assert engine.evaluate("Module.arguments.includes('-L/baseline-standalone.iff')")
         assert not bar.count()
@@ -486,7 +505,7 @@ if __name__ == '__main__':
             raise SystemExit(0)
         tab = browser.new_page(**LOGIN, viewport={'width': 940, 'height': 620}, has_touch=True)
         exercise(tab, [] if args.all else 'studies' if args.studies else [
-            'study_impact', 'study_bloom', 'study_depth', 'study_hatchery', 'study_striker', 'study_circus', 'study_flipbook',
+            'study_impact', 'study_bloom', 'study_depth', 'impasto_study', 'study_hatchery', 'study_striker', 'study_circus', 'study_flipbook',
             'baseline', 'study_tug', 'study_courier', 'snowgoons', 'moon_site01',
             'pose_ray', 'crab_tanks', 'study_scales', 'study_fan', 'study_saturn', 'scalecard'])
         browser.close()
