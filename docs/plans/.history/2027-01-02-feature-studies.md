@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/88fe38690) | Fire a striped ball at a twelve-block stack with live Jolt physics in the gallery |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/0f94b8634) | Choose the twelve-block Jolt study and defer the ragdoll stress test |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/751942e1c) | Convert Jolt rigs, poses and scenes offline and verify the reference pile inputs |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/d0f17e43d) | Define ragdoll reuse through shared assets and the existing actor lifecycle |
@@ -12,6 +13,10 @@
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/2bb256be1) | Plan a dedicated World Foundry study for every playable feature card |
 
 <!--history-meta v1
+88fe38690	author	Will Norris
+88fe38690	added	2
+88fe38690	deleted	2
+88fe38690	files	1
 0f94b8634	author	Will Norris
 0f94b8634	added	14
 0f94b8634	deleted	6

@@ -25,6 +25,8 @@ All 34 studies have [source](../../wflevels/feature_studies/README.md), an indep
 
 ## Jolt Physics · Block stack
 
+See the [reusable physics proposal](2027-01-02-jolt-interface.md) for moving simulation into the standalone level.
+
 **Selected for the feature card.** Take inspiration from Jolt’s [Stable Box Stacking](https://www.youtube.com/watch?v=fTtjBLYBxco). Use a WF arrangement of four blocks across and three high. Frame the whole stack above a gridded floor. Give the projectile an asymmetric marking so its spin is visible.
 
 1. Let the twelve boxes settle against each other under gravity. Aim at the stack and fire a sphere by clicking or tapping. Support directional aim, fire and reset without a pointer.
