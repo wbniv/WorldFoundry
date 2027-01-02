@@ -2,13 +2,13 @@
 
 **Plan for the playable gallery · 2 January 2027**
 
-Give each of the **32 features in Features in action** a small World Foundry level. The **Baseline level** card uses the actual starter level. The other 31 have dedicated studies, including **Spotted ray** and **Three pines**. Each one should give a visitor something fun to try and a clear answer to “What just changed?”
+Give each of the **33 features in Features in action** a small World Foundry level. The **Baseline level** card uses the actual starter level. The other 32 have dedicated studies, including **Spotted ray** and **Three pines**. Each one should give a visitor something fun to try and a clear answer to “What just changed?”
 
-The [73 regular demos](../release-2/demos.js) keep their own section and their own levels. The [release page](2026-12-31-world-foundry-2-release-page.md) shows 90 feature cards. The 58 without a playable study still open in the image viewer. If another feature becomes playable later, give it a study of its own.
+The [73 regular demos](../release-2/demos.js) keep their own section and their own levels. The [release page](2026-12-31-world-foundry-2-release-page.md) shows 91 feature cards. The 58 without a playable study still open in the image viewer. If another feature becomes playable later, give it a study of its own.
 
 ## Local implementation · 2 January
 
-All 35 studies have [source](../../wflevels/feature_studies/README.md), an independent standalone build and an engine capture. The [playable page](../release-2/README.md#playable-preview) stages **73 demos and 33 study cards** across 104 distinct levels. Embedded rendering has two examples. It downloads the selected study while enlarging the card. The [catalog](../release-2/play/studies.json) records the working controls and availability. The tables below preserve the original design ideas.
+All 36 studies have [source](../../wflevels/feature_studies/README.md), an independent standalone build and an engine capture. The [playable page](../release-2/README.md#playable-preview) stages **73 demos and 34 study cards** across 105 distinct levels. Embedded rendering has two examples. It downloads the selected study while enlarging the card. The [catalog](../release-2/play/studies.json) records the working controls and availability. The tables below preserve the original design ideas.
 
 | Study | What runs now |
 |---|---|
@@ -17,6 +17,7 @@ All 35 studies have [source](../../wflevels/feature_studies/README.md), an indep
 | [Lantern canyon](../release-2/captures/studies/study_canyon.webp) | Frustum culling cuts 312 draws to 104. |
 | [Stained glass avenue](../release-2/captures/studies/study_avenue.webp) | Filtering cuts 128 lamp assignments to 44. All three fixed-view comparisons matched pixel for pixel at 960 × 540. These counts describe rendering work in that view. |
 | Block stack and Kinetic bloom | Jolt simulates a ball knocking nine rounded cubes apart. The player shows six Palette choices beside the flower and follows changes made with Space. |
+| [Ragdoll pile](../release-2/captures/studies/study_ragdoll_pile.webp) | Drop 1 to 160 jointed figures, let their muscles go, circle the pile. Ten run live on cast1. |
 | The instant of impact and Bathysphere | The web player pauses and advances a single engine frame. The dive panel reads and writes the level’s depth mailbox. |
 | Cabinet of wonders (disabled) and Unpacking the circus | The web host reads a real About record from the level and measures compressed bytes, download duration and time to first frame. The loading figures belong to this browser session. |
 | [The flipbook](../release-2/play/study_flipbook.mp4) | The desktop engine recorded 381 H.264 frames at 960 × 540. Watch the 12.7-second recording alongside the web level. |

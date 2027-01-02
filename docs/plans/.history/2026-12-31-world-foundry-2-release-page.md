@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/2bb256be1) | Plan a dedicated World Foundry study for every playable feature card |
 | [2027-01-01](https://github.com/wbniv/WorldFoundry/commit/f337d2771) | Move the entire Demos catalog off the release page and link to the separate gallery |
 | [2027-01-01](https://github.com/wbniv/WorldFoundry/commit/d005ad657) | Document the separate playable gallery, scene coverage and deployment checks |
 | [2027-01-01](https://github.com/wbniv/WorldFoundry/commit/4ed4b1eac) | Show phone control and on-demand Blender scenes in the WF 2.0 gallery |
@@ -25,6 +26,10 @@
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/95d80db8c) | Plan the World Foundry 2.0 feature page and release review |
 
 <!--history-meta v1
+2bb256be1	author	Will Norris
+2bb256be1	added	3
+2bb256be1	deleted	1
+2bb256be1	files	1
 f337d2771	author	Will Norris
 f337d2771	added	2
 f337d2771	deleted	2

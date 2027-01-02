@@ -2,6 +2,7 @@
 
 ## Open
 
+- [T1] **Publish the gallery with Ragdoll pile.** For the agent that publishes it (Will, 2 January). The main checkout holds the new web engine and every level. Run `task deploy-preview` in `~/worldfoundry.org`, then open Ragdoll pile on the live page. [How](docs/release-2/README.md#playable-preview)
 - [T3] **Reusable Jolt physics: what is left.** Try Block stack on cast2 with the remote, then prove reuse with a moving platform that carries loose crates. Steps A to C are done. [Interface](docs/plans/2027-01-02-jolt-interface.md#later)
 - [T3] **Stop a release engine that spawns too many actors.** Past **Number Of Temporary Objects** a debug build stops with a message. A release build leaves an actor that the level does not own (`Level::AddObject` in `wfsource/source/game/level.cc`).
 

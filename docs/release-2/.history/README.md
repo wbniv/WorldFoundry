@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/827314f62) | Show Ember and Pepe in two live views of the same embedded study |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/9f5431c1b) | Park the PILOT language card and show the built Marigold Plaza |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/339bc71a7) | Try Soda fizz for calculated shadows and hide About sheets from both galleries |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/382fd1254) | Start the gallery's music with one click on the card, and keep the page's place |
@@ -20,6 +21,10 @@
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/5d964ecc1) | Give each scripting language a release card and track artwork by source |
 
 <!--history-meta v1
+827314f62	author	Will Norris
+827314f62	added	3
+827314f62	deleted	3
+827314f62	files	1
 9f5431c1b	author	Will Norris
 9f5431c1b	added	5
 9f5431c1b	deleted	1
