@@ -1,6 +1,13 @@
 # Asian Arowana — A3 poster
 
-Actual poster: [HTML](poster.html), [PDF](asian-arowana-a3.pdf), [PNG preview](poster.png). A3 portrait: 297 × 420 mm. The poster is a finished research/design artifact; its swimming panel explicitly describes proposed game motion, not measured species kinematics.
+Actual poster: [HTML](poster.html), [PDF](asian-arowana-a3.pdf), [PNG preview](poster.png). A3 portrait: 297 × 420 mm. The swim panel pairs the [browser capture](../../release-2/media/aquarium_arowana.webp) with a four-second turn measured in the simulation. It describes the 65 cm World Foundry model. The live fish in the photographs supplied no motion data.
+
+After rebuilding the [rig and turn preview](../../../wflevels/aquarium_arowana/README.md), refresh the track and poster from the project root.
+
+```sh
+blender -b wflevels/aquarium_arowana/arowana.blend --python docs/plans/2027-01-02-arowana-swimming/track.py
+python3 docs/reference/asian-arowana-poster/make_poster.py
+```
 
 ## Photos and permission
 
