@@ -657,3 +657,4 @@ rows on commit.*
 | [Japanese maple · Runtime trunk and branch generation](2027-01-02-runtime-japanese-maple.md) | Generate a tree per seed, verify it in both levels and revise the A3 poster with named zForth timing examples. | — | Feature |
 | [Cloudgate Gompa: long horns beside the prayer wheels](2027-01-02-gompa-long-horns.md) | Move the long horns to stands outside the prayer-wheel rack, sound them every quarter and swell them as they sound. | — | Feature |
 | [Show off the audio-reactive screensavers with free classical music](2027-01-02-audio-reactive-demo.md) | Where to get public domain recordings, and a one-press demo in Homeboard. | Parked | Feature |
+| [Music for the sound-reactive demos in the WF 2.0 gallery](2027-01-02-gallery-music.md) | A Play with music button that drives the three live levels from public domain recordings. | Proposed | Feature |
