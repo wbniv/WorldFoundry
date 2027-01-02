@@ -19,8 +19,8 @@ const stamp = JSON.parse(read(join(runtime, 'wf-build-stamp.json')));
 if (!stamp.container || stamp.wasm_sha256 !== hash(readFileSync(join(runtime,'wf_game.wasm'))))
   throw Error('Rebuild with task build-web -- --out /build/gallery-web');
 const {config} = JSON.parse(read(join(site,'browser-player.json')));
-const {features, demos, disabledCards, pineCode} = runInNewContext(
-  ['features.js','demos.js','visibility.js'].map(f=>read(join(here,'..',f))).join('\n')+'\n;({features,demos,disabledCards,pineCode})'
+const {features, demos, hiddenCards, pineCode} = runInNewContext(
+  ['features.js','demos.js','visibility.js'].map(f=>read(join(here,'..',f))).join('\n')+'\n;({features,demos,hiddenCards,pineCode})'
 );
 const levels = {}, files = {};
 const gallery = join(out, 'play');
@@ -41,7 +41,7 @@ for (const [,title,,image,,,id] of features) {
   if (!id) continue;
   // The starter level is itself the feature. Package it once under Demos.
   if (id==='baseline' && image==='baseline.webp') {
-    if (!demos[id] || disabledCards.has(id)) throw Error('Missing Baseline demo');
+    if (!demos[id] || hiddenCards.has(id)) throw Error('Missing Baseline demo');
     continue;
   }
   // A study with music also has a card of its own among the demos.
@@ -49,7 +49,7 @@ for (const [,title,,image,,,id] of features) {
     throw Error('Invalid study for '+title);
   assigned.add(id);
   const row = catalog[id];
-  if (!row.enabled || disabledCards.has(image.split('.')[0])) continue;
+  if (!row.enabled || hiddenCards.has(image.split('.')[0])) continue;
   if (!row.hint || !row.description || !row.title) throw Error('Incomplete study '+id);
   readFileSync(join(here,'../media',id+'.webp'));
   studies[id] = row;
@@ -62,7 +62,7 @@ if ((studies.study_depth || musicLevels.length) && (!loader.includes('_wf_read_m
   throw Error('Rebuild the web player with the level mailbox API for Bathysphere and the music');
 const payloads = new Set();
 const examples = Object.entries(studies).map(([id,row])=>[id,row.title]);
-const names = Object.entries(demos).filter(([id])=>!disabledCards.has(id) && !studies[id]).map(([id,row])=>[id,row[1]]);
+const names = Object.entries(demos).filter(([id])=>!hiddenCards.has(id) && !studies[id]).map(([id,row])=>[id,row[1]]);
 for (const [id,title] of [...names,...examples]) {
   if (!/^[\w-]+$/.test(id)) throw Error('Invalid level ID');
   const slug = id+'-standalone';

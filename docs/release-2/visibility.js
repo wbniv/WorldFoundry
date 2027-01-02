@@ -27,3 +27,7 @@ const disabledCards = new Set([
   "style_flat_anime",
   "style_flat_realistic"
 ]);
+const parkedCards = new Set([
+  "pilot"
+]);
+const hiddenCards = new Set([...disabledCards, ...parkedCards]);

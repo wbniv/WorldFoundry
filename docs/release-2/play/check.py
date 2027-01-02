@@ -156,7 +156,7 @@ def exercise(page, ids):
             m.text.lower().startswith(('zforth error', 'zforth compile error')) else None)
     page.set_default_timeout(45000)
     page.goto(SITE+'/v2/')
-    assert page.locator('#features article').count() == 91
+    assert page.locator('#features article').count() == 90
     assert not page.locator('#demos, script[src*="demos.js"], .playable, iframe, script[src*="launch.js"]').count()
     page.locator('#features .photo').first.click()
     page.locator('dialog[open] #close').click()
@@ -170,7 +170,8 @@ def exercise(page, ids):
     assert not page.locator('iframe').count()
     page.locator('nav .play-link').click()
     page.wait_for_url('**/v2/')
-    page.locator('#features a[href*="demo=pilot_demo"]').click()
+    assert not page.locator('#features a[href*="demo=pilot_demo"]').count()
+    page.goto(SITE+'/v2/play/?demo=pilot_demo')
     page.wait_for_url('**/v2/play/?demo=pilot_demo')
     assert page.locator('#demos article:visible').count() == 1
     assert page.locator('#demos article:visible').get_attribute('data-level') == 'pilot_demo'

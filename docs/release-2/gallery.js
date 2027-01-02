@@ -98,7 +98,7 @@ function currentPhoto(card,img) {
 
 function gallery(section, entries, noun) {
   const find = selector => section.querySelector(selector);
-  const visible = entries.filter(([, , , image]) => !disabledCards.has(image.split(".")[0]));
+  const visible = entries.filter(([, , , image]) => !hiddenCards.has(image.split(".")[0]));
   const cards = visible.map(([category, title, copy, image, kind, description, studyId]) => {
     const diagramArt = diagrams[image];
     const study = playable && studyId && featureStudies[studyId];
@@ -207,7 +207,7 @@ if (demoSection) {
   const rows = Object.entries(demos).map(([id, row]) => [...row, id + '.webp', 'Demo', row[2]]);
   const demosGallery = gallery(demoSection, rows, 'demo');
   const requested = new URLSearchParams(location.search).get('demo');
-  if (Object.hasOwn(demos, requested) && !disabledCards.has(requested)) {
+  if (Object.hasOwn(demos, requested) && !hiddenCards.has(requested)) {
     demosGallery.show(demos[requested][1]);
   }
   if (!playable) {

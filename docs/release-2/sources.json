@@ -715,9 +715,11 @@
     "width": 860
   },
   "mexican_cuckoo_village": {
-    "quality": 86,
-    "source": "docs/plans/2026-12-12-mexican-cuckoo-village/greybox-hillside.png",
-    "width": 860
+    "crop": "1920x968+0+22",
+    "inputs": ["wflevels/mexican_cuckoo_village-standalone.iff"],
+    "quality": 93,
+    "source": "docs/plans/2026-12-12-mexican-cuckoo-village/phase4/held-view.png",
+    "width": 1600
   },
   "midnight_painters": {
     "quality": 86,
@@ -824,6 +826,7 @@
     "width": 1200
   },
   "pilot": {
+    "parked": true,
     "inputs": [
       "docs/plans/2026-12-31-world-foundry-2-card-artwork/draw.mjs"
     ],

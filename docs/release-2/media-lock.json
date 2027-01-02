@@ -1123,11 +1123,18 @@
     "width": 860
   },
   "mexican_cuckoo_village": {
-    "output_hash": "280339013ab9f00d6a0be8d6fd08745e713eec6df350485e9cd45098694d5284",
-    "quality": 86,
-    "source": "docs/plans/2026-12-12-mexican-cuckoo-village/greybox-hillside.png",
-    "source_hash": "432407ad473b5c7d83f67b131aa4406d9ad1e3f6118a0f03c6bb7f557c94a1a9",
-    "width": 860
+    "crop": "1920x968+0+22",
+    "input_hashes": {
+      "wflevels/mexican_cuckoo_village-standalone.iff": "d6206f27c6d41c84dd84f4a0d5a001d3f497539358f84e13dae23a417e0a5e86"
+    },
+    "inputs": [
+      "wflevels/mexican_cuckoo_village-standalone.iff"
+    ],
+    "output_hash": "d806f1f5fcf85853350b5ce5035ec25c0a66583d480425f54528e4598ffcf32c",
+    "quality": 93,
+    "source": "docs/plans/2026-12-12-mexican-cuckoo-village/phase4/held-view.png",
+    "source_hash": "cd56e4c312b2ff996ec8afceebf0832eeec6df0bc0f1d1cbe47df1f6ed881490",
+    "width": 1600
   },
   "midnight_painters": {
     "output_hash": "443d771b7b6d4a81e4be85c244ecb95f87af9461d162c5435c5479fbe577cad4",

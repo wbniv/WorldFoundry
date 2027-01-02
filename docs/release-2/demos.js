@@ -66,7 +66,7 @@ const demos = {
   "dome": ["Data views", "Planetarium dome", "Explore the filesystem projected onto a dome."],
   "baseline": ["Studies", "World Foundry baseline", "Start on a measuring grid with a controllable player."],
   "pilot_demo": ["Studies", "PILOT demo", "A PILOT script increases the player’s gold in a minimal test scene."],
-  "mexican_cuckoo_village": ["Studies", "Marigold Plaza", "Explore an early block model of a Mexican clock village beside Lake Pátzcuaro."],
+  "mexican_cuckoo_village": ["Studies", "Marigold Plaza", "Watch four skeleton performers parade through a lakeside plaza as the clock strikes the hour."],
   "yak_gait_study": ["Studies", "Yak gait", "Check a yak’s four-leg walking sequence against striped ground."],
   "spawn_study": ["Studies", "Character lineup", "Meet a gnome, Ember the dragon, Pepe the cat, a chameleon and a ring-tailed lemur. Use ← → or Space for portraits and ↓ for the lineup."],
   "impasto_study": ["Studies", "Impasto study", "Watch light sweep over 600 brushstrokes. Turn Surface relief down to zero to see the underlying pigment."],

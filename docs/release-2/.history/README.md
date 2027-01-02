@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/339bc71a7) | Try Soda fizz for calculated shadows and hide About sheets from both galleries |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/382fd1254) | Start the gallery's music with one click on the card, and keep the page's place |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/613d0f34b) | Give each sound-reactive demo its own piece, and Spectrum garden its own card |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/ef3fc78b7) | Play public domain music into the four sound-reactive demos of the WF 2.0 gallery |
@@ -18,6 +19,10 @@
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/5d964ecc1) | Give each scripting language a release card and track artwork by source |
 
 <!--history-meta v1
+339bc71a7	author	Will Norris
+339bc71a7	added	2
+339bc71a7	deleted	2
+339bc71a7	files	1
 382fd1254	author	Will Norris
 382fd1254	added	1
 382fd1254	deleted	1

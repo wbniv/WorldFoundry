@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/c3d6fd77b) | Replace the robot lineup with five characters and a moving camera |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/a5dc48b94) | Document verified per-object settings and group mailbox writes with scene debugging |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/8ac301d82) | Show Virtual gamepad first on the Touch controls card |
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/0f405312e) | Use texture option 17 and resource lifetime option 22 on the release page |
@@ -28,6 +29,10 @@
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/1e3e9f92e) | Plan dedicated artwork for every World Foundry 2.0 card |
 
 <!--history-meta v1
+c3d6fd77b	author	Will Norris
+c3d6fd77b	added	15
+c3d6fd77b	deleted	7
+c3d6fd77b	files	1
 a5dc48b94	author	Will Norris
 a5dc48b94	added	3
 a5dc48b94	deleted	4
