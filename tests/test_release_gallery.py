@@ -63,6 +63,7 @@ def test_gallery_art_and_languages():
     assert set(data['hidden']) == disabled | parked
     assert not parked & disabled and 'pilot_demo' in images
     assert 'marble-madness-3d-astra' in images - set(data['hidden'])
+    assert 'GPT-6 Astra' in data['demos']['marble-madness-3d-astra'][2]
     assert {'marble-madness', 'marble-madness-2'} <= images & disabled
     assert {'condo_639_640', 'spawn_study'} <= images - disabled
     assert {'condo_639_640_touch', 'condo_639_640_tour', 'balcony_window',
