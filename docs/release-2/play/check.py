@@ -51,15 +51,20 @@ def host_controls(page, frame, level):
         bar.get_by_text('Close capture').click()
         assert bar.locator('video').evaluate('el=>el.paused && el.hidden')
     if level == 'study_depth':
-        bar.locator('input').evaluate("""el=>{
-            el.value = 5;
-            el.dispatchEvent(new Event('input'));
-        }""")
-        bar.get_by_text('Depth 5.0 m').wait_for()
+        gauge = bar.locator('input')
+        box = gauge.bounding_box()
+        y = box['y'] + box['height']/2
+        page.mouse.move(box['x'] + .8*box['width'], y)
+        page.mouse.down()
+        engine.wait_for_function('Module._wf_read_mailbox(730)>6')
+        page.mouse.move(box['x'] + box['width']/2, y, steps=5)
+        bar.get_by_text('Depth 4.0 m').wait_for()
+        page.mouse.up()
+        assert float(gauge.input_value()) == 4
         page.keyboard.down('ArrowLeft')
-        engine.wait_for_function('Module._wf_read_mailbox(730)<4.9')
+        engine.wait_for_function('Module._wf_read_mailbox(730)<3.9')
         page.keyboard.up('ArrowLeft')
-        assert float(bar.locator('input').input_value()) < 5
+        assert float(gauge.input_value()) < 4
     if level in ('study_courier', 'study_tug', 'study_footprint'):
         pad = frame.locator('#joystick').bounding_box()
         page.mouse.move(pad['x']+.83*pad['width'], pad['y']+.5*pad['height'])

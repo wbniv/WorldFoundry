@@ -108,24 +108,29 @@ export function transport() {
   };
 }
 
+function slider(label, min, max) {
+  const gauge = document.createElement('input');
+  Object.assign(gauge,{type:'range',min,max,step:'0.01'});
+  gauge.setAttribute('aria-label',label);
+  // Native ranges need the default mousedown action. Return focus after
+  // that action so the shared player continues ticking throughout a drag.
+  gauge.onfocus = () => requestAnimationFrame(()=>{
+    if (document.activeElement===gauge) document.getElementById('focus').click();
+  });
+  return gauge;
+}
+
 // Mailbox 730 requests a size. The director copies the actor's three scale
 // values back to 732–734, after writing the render scale on each axis.
 function pineConsole(code) {
   const bar = strip();
   bar.classList.add('pine-console');
   const row = document.createElement('div');
-  const gauge = document.createElement('input');
-  Object.assign(gauge,{type:'range',min:'0.5',max:'1.5',step:'0.01'});
-  gauge.setAttribute('aria-label','Center pine scale');
+  const gauge = slider('Center pine scale',.5,1.5);
   gauge.oninput = () => {
     window.Module._wf_write_mailbox(712,1);
     window.Module._wf_write_mailbox(730,gauge.valueAsNumber);
   };
-  // Native ranges need the default mousedown action. Return focus after
-  // that action so the shared player continues ticking throughout a drag.
-  gauge.onfocus = () => requestAnimationFrame(()=>{
-    if (document.activeElement===gauge) document.getElementById('focus').click();
-  });
   const value = document.createElement('span');
   const source = document.createElement('pre');
   source.textContent = code+'\n';
@@ -165,11 +170,7 @@ function pineConsole(code) {
 function diveConsole() {
   const bar = strip();
   const label = document.createElement('span');
-  const gauge = document.createElement('input');
-  Object.assign(gauge, {type:'range', min:'0', max:'8', step:'0.01'});
-  gauge.setAttribute('aria-label','Depth in metres');
-  // The shared player pauses on canvas blur. Keep focus while dragging.
-  gauge.onmousedown = event => event.preventDefault();
+  const gauge = slider('Depth in metres',0,8);
   gauge.oninput = () => window.Module._wf_write_mailbox(730, gauge.valueAsNumber);
   bar.append(label, gauge);
   return () => {
