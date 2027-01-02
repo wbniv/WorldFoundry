@@ -892,7 +892,7 @@
       "wflevels/feature_studies/capture.py": "09a2336d680105219281ace443f0aab0c6d31f6090f4effdc91bea82318c526d",
       "wflevels/feature_studies/generate.py": "7a3f77c807ece2005045c84ee5a121e62df2c47a9911b07f739e5a197d5613bf",
       "wflevels/feature_studies/scene.py": "28d4b27b06fe4aafa7ddfc1e5f0f40ab4eb11107de58d449e7be757c2b7a461d",
-      "wflevels/feature_studies/study_striker.py": "27cd6b57d9084bad99342a4e0d62c1070a1d06b34987e91fc1311ab827315308"
+      "wflevels/feature_studies/study_striker.py": "5a7c8338a1118bd9c220c16ae7521685edd351a804a5da7be8fbbf887217062c"
     },
     "inputs": [
       "wflevels/feature_studies/scene.py",
@@ -902,9 +902,9 @@
       "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt",
       "wflevels/feature_studies/capture.py"
     ],
-    "output_hash": "d7f157c526b3e82f7ae9f95d9fc7f9f5f862a3a4081b28c8834deaab1536e620",
+    "output_hash": "77f18d66c314ff1a85964d83b2e1b3211eeb38b86ac037dbc8e428a131a92a24",
     "source": "docs/release-2/captures/studies/study_striker.webp",
-    "source_hash": "d7f157c526b3e82f7ae9f95d9fc7f9f5f862a3a4081b28c8834deaab1536e620"
+    "source_hash": "77f18d66c314ff1a85964d83b2e1b3211eeb38b86ac037dbc8e428a131a92a24"
   },
   "key-lighting": {
     "output_hash": "b609c2f863dce514b4496948233487099437cc941bc5768e585f468090bb08f9",
@@ -2533,7 +2533,7 @@
       "wflevels/feature_studies/capture.py": "09a2336d680105219281ace443f0aab0c6d31f6090f4effdc91bea82318c526d",
       "wflevels/feature_studies/generate.py": "7a3f77c807ece2005045c84ee5a121e62df2c47a9911b07f739e5a197d5613bf",
       "wflevels/feature_studies/scene.py": "28d4b27b06fe4aafa7ddfc1e5f0f40ab4eb11107de58d449e7be757c2b7a461d",
-      "wflevels/feature_studies/study_striker.py": "27cd6b57d9084bad99342a4e0d62c1070a1d06b34987e91fc1311ab827315308"
+      "wflevels/feature_studies/study_striker.py": "5a7c8338a1118bd9c220c16ae7521685edd351a804a5da7be8fbbf887217062c"
     },
     "inputs": [
       "wflevels/feature_studies/scene.py",
@@ -2543,9 +2543,9 @@
       "tests/fixtures/pose_ray/pose_ray-standalone.iff.txt",
       "wflevels/feature_studies/capture.py"
     ],
-    "output_hash": "d7f157c526b3e82f7ae9f95d9fc7f9f5f862a3a4081b28c8834deaab1536e620",
+    "output_hash": "77f18d66c314ff1a85964d83b2e1b3211eeb38b86ac037dbc8e428a131a92a24",
     "source": "docs/release-2/captures/studies/study_striker.webp",
-    "source_hash": "d7f157c526b3e82f7ae9f95d9fc7f9f5f862a3a4081b28c8834deaab1536e620"
+    "source_hash": "77f18d66c314ff1a85964d83b2e1b3211eeb38b86ac037dbc8e428a131a92a24"
   },
   "study_tide": {
     "input_hashes": {

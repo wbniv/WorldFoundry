@@ -14,7 +14,10 @@ def cube(name, paint):
     mesh.materials.append(paint)
     bm = bmesh.new()
     bmesh.ops.create_cube(bm, size=0.87)
-    bmesh.ops.bevel(bm, geom=list(bm.edges), offset=0.075, segments=4)
+    # Without `affect` bmesh bevels the corners alone, and its default profile dents them.
+    bmesh.ops.bevel(
+        bm, geom=list(bm.edges), offset=0.075, segments=4, affect="EDGES", profile=0.5
+    )
     bm.to_mesh(mesh)
     bm.free()
     return mesh

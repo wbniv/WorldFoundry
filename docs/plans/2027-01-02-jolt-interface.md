@@ -165,4 +165,8 @@ Differences from the plan:
 8. **Prove reuse.** Build a second small scene with a moving platform carrying loose crates. Require no new backend code. Add ray queries, deferred contact events, hinges and explicit collider fields when a level needs them.
 9. **TV.** Confirm Block stack on cast2 with held and released remote input.
 
+    **Result, 2 January 2027: PASS** (`J‑f66f5fb82505`, then `J‑01f8bc0b0670` with the corrected blocks). Each scripted remote key was held for 120 ms and released. Two presses of Right raised the ball two steps, one OK fired one shot, Down rebuilt the stack, and a second shot hit the fallen blocks. Every hold acted once. A hold of several seconds was not tried. Over the two runs physics averaged 0.3 to 1.4 ms of processor time per frame, and the log has no fatal lines. It drew 150 frames every 5 s, or 30 FPS, with the screen being recorded at the same time. The speed without recording was not measured. The test copy ran inside the Clocks app, and the full Clocks pack was put back afterwards (`J‑3e687a3a74d9`, `fd54f0d74d38…`).
+
+    The 4K screen showed dents in the corners of every block. The script left out bmesh’s `affect` option, which bevels the corners only. The edges are now rounded, and the gallery picture was retaken.
+
 Will approved the engine changes in steps A, B and C on 2 January 2027. Each step is tested and committed before the next one starts.

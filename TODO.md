@@ -3,7 +3,7 @@
 ## Open
 
 - [T2] **Full Clocks pack on cast1.** It holds a temporary pack of 19 of the 28 clocks since 2027‑01‑02 (`J‑276be7e17639`): the full one (390 MB) needs about 1,400 MB free and 776 MB was left. About 600 MB went to something other than app files between 11:54 and 21:41 that day. Find what, free it with Will's word, then install. The Pixel and the tablet were disconnected and have the previous pack. [Plan](docs/plans/2026-12-12-mexican-cuckoo-village.md#next-step)
-- [T3] **Reusable Jolt physics: what is left.** Try Block stack on cast2 with the remote, then prove reuse with a moving platform that carries loose crates. Steps A to C are done. [Interface](docs/plans/2027-01-02-jolt-interface.md#later)
+- [T3] **Reusable Jolt physics: what is left.** Prove reuse with a moving platform that carries loose crates. Steps A to C and the remote test on cast2 are done. [Interface](docs/plans/2027-01-02-jolt-interface.md#later)
 - [T3] **Stop a release engine that spawns too many actors.** Past **Number Of Temporary Objects** a debug build stops with a message. A release build leaves an actor that the level does not own (`Level::AddObject` in `wfsource/source/game/level.cc`).
 
 - [ ] Revise the **Browser player** card on the World Foundry 2.0 release page. [Card definition](docs/release-2/features.js) · [Current artwork](docs/release-2/media/browser_player.webp)
