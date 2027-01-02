@@ -603,10 +603,20 @@
     "source_hash": "84e832b9d47e1b5bb5903679647079d3ca43ea9857d4135c5ae46882b7582c5d"
   },
   "dome": {
-    "output_hash": "87192206ae2aee8b573c0fb6db0e33d7c61fbabc87892cbff58acf03e6f82259",
+    "input_hashes": {
+      "docs/release-2/play/mount-studio.mjs": "2f516f93f99e3dbb90045e9355a17b78e7e23c5dc7ce58725269bafe56793e70",
+      "docs/release-2/play/studio.mjs": "145c21c3e8111a7dbd8864575409215865ff5513491bc484d9a39063bc705088",
+      "wflevels/dome-standalone.iff": "a7f87ba9a704524eef8ea2e2b2ae2db6a143c1861401ff1dcb99aac24d7c220f"
+    },
+    "inputs": [
+      "wflevels/dome-standalone.iff",
+      "docs/release-2/play/studio.mjs",
+      "docs/release-2/play/mount-studio.mjs"
+    ],
+    "output_hash": "6f57629bd9b31b37b59adfc9e688c4aa7796316c1470b672cb3230b5671663d7",
     "quality": 86,
-    "source": "wflevels/dome/screenshots/2026-06-13-planetarium-dome.png",
-    "source_hash": "1644c35e2d7800a0a6c7c026dcbb851693d3c1c339cfd8d0874b68c5c6df57d3",
+    "source": "docs/release-2/captures/dome.png",
+    "source_hash": "669a3dc5a05a13a3a3a0d6e04b96025b27898c0d7bff2084cf2533f41232fa40",
     "width": 860
   },
   "dutch_cuckoo_village": {
@@ -661,18 +671,39 @@
     "source_hash": "1626a40758feb64b77e79c5819dcf6e8a43f8c64aebb07c9f34ba1b67235f477"
   },
   "filelight": {
-    "crop": "590x330+109+78",
-    "output_hash": "9261ff1e9ab55bc21fde9f38bd54f958a747626fef2745d5359cf836fb1884c3",
+    "crop": "1180x650+209+134",
+    "input_hashes": {
+      "docs/release-2/play/mount-studio.mjs": "2f516f93f99e3dbb90045e9355a17b78e7e23c5dc7ce58725269bafe56793e70",
+      "docs/release-2/play/studio.mjs": "145c21c3e8111a7dbd8864575409215865ff5513491bc484d9a39063bc705088",
+      "wflevels/filelight-standalone.iff": "84877cb779ce770be42b14b968c7d0b5369122ca7084e0c1b461e7308f8e94b8"
+    },
+    "inputs": [
+      "wflevels/filelight-standalone.iff",
+      "docs/release-2/play/studio.mjs",
+      "docs/release-2/play/mount-studio.mjs"
+    ],
+    "output_hash": "270faea61e07a5a8c3798e15c5e2a77095236d4b2354f1e0021074ac99f5b96e",
     "quality": 86,
-    "source": "wflevels/filelight/screenshots/2026-06-13-m2-perbranch-hue.png",
-    "source_hash": "f89aedce9692f36576cd665b437759e8e278ac5402ec7cb82aa719c8a790345c",
+    "source": "docs/release-2/captures/filelight.png",
+    "source_hash": "fa78a0b6d2a564cdc2f55373141c87534b5076cecb42ccd7c4431d704ce984dc",
     "width": 860
   },
   "filesys": {
-    "output_hash": "af16f3eeca7d9a4548e57bd85e9da70c72f2221f0f87590de8fb529602d72c90",
+    "crop": "900x460+347+196",
+    "input_hashes": {
+      "docs/release-2/play/mount-studio.mjs": "2f516f93f99e3dbb90045e9355a17b78e7e23c5dc7ce58725269bafe56793e70",
+      "docs/release-2/play/studio.mjs": "145c21c3e8111a7dbd8864575409215865ff5513491bc484d9a39063bc705088",
+      "wflevels/filesys-standalone.iff": "ae24bbe56ec093370a2c1f7327e3a3dc095caaac5a6c6eb70e47ec1617dcce27"
+    },
+    "inputs": [
+      "wflevels/filesys-standalone.iff",
+      "docs/release-2/play/studio.mjs",
+      "docs/release-2/play/mount-studio.mjs"
+    ],
+    "output_hash": "ff5df4243c18f31c3df7434cb58ecbdd5edf35db96b79969d8a58ccb16ead355",
     "quality": 86,
-    "source": "wflevels/filesys/screenshots/2026-06-13-p2-retrofit-parity.png",
-    "source_hash": "5b88281a29fca1b5bc531b8ff63e10449d2e152e87e055ca3e0d1e2ed2b9be7e",
+    "source": "docs/release-2/captures/filesys.png",
+    "source_hash": "b69bfbdaf00b7e407fd1febc45f8795127879d82bc10d9716e7956ed797517ea",
     "width": 860
   },
   "forth": {
@@ -2652,10 +2683,20 @@
     "source_hash": "7ed6ae08c3ff51f1913fcff4dabfb5f6663f8355c7f0b5d16953d52c64c82046"
   },
   "treemap": {
-    "output_hash": "c59cebc23db5d20c812fab246494269d793f555ab7b2f10c6c066d70cbbcd40e",
+    "input_hashes": {
+      "docs/release-2/play/mount-studio.mjs": "2f516f93f99e3dbb90045e9355a17b78e7e23c5dc7ce58725269bafe56793e70",
+      "docs/release-2/play/studio.mjs": "145c21c3e8111a7dbd8864575409215865ff5513491bc484d9a39063bc705088",
+      "wflevels/treemap-standalone.iff": "0a218cf0f4d5becfa6f1760ecf1e06856263490f5c8cb48d69a93870e609f7f1"
+    },
+    "inputs": [
+      "wflevels/treemap-standalone.iff",
+      "docs/release-2/play/studio.mjs",
+      "docs/release-2/play/mount-studio.mjs"
+    ],
+    "output_hash": "d8307884a349dab55bcd071a861e9244c5f6d7c636aacd14f03ddf5769c703ca",
     "quality": 86,
-    "source": "wflevels/treemap/screenshots/2026-06-13-squarified-treemap-dense.png",
-    "source_hash": "e38ba4299099a78b2f6e10ab8968cd99107b0138009df308769049cc459be0d7",
+    "source": "docs/release-2/captures/treemap.png",
+    "source_hash": "8017f5ca4c44739053de199f6702d686898261e85798d5b1de666df863b00e6a",
     "width": 860
   },
   "triple_axis_tourbillon": {

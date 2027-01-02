@@ -1,4 +1,5 @@
 // Stage only published cards, the shared player shell and the web release build.
+import {withStudio} from './studio.mjs';
 import {readFileSync, writeFileSync, mkdirSync, copyFileSync} from 'node:fs';
 import {join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -76,15 +77,20 @@ for (const [id,title] of [...names,...examples]) {
   if (!args.includes('-L/'+filename)) throw Error('Wrong target for '+id);
   if (musicLevels.includes(id)) args.push('--property=LevelSettings.Show framerate=0');
   levels[id] = {title,arguments:args};
+  const studio = demos[id]?.[0] === 'Data views';
+  if (studio && packed.has(id)) throw Error('Sample tree requires a separate download for '+id);
   if (packed.has(id)) continue;
   const base = Object.hasOwn(studies,id) ? join(root,'build/feature-studies') :
     ['crab_tanks','crab_choir','signal_cathedral'].includes(id) ? join(root,'build',id) : join(root,'wflevels');
-  const input = readFileSync(join(base,filename));
+  let input = readFileSync(join(base,filename));
   if (id==='scalecard') {
     if (!input.includes(pineCode)) throw Error('Scale sample differs from the compiled director');
     studies[id].code = pineCode;
   }
   if (input[0]!==76 || input.readUInt32LE(4)+8 !== input.length) throw Error('Invalid standalone '+id);
+  if (studio) {
+    input = withStudio(input);
+  }
   const digest = hash(input);
   if (studies[id] && payloads.has(digest)) throw Error('Duplicate study payload '+id);
   payloads.add(digest);
@@ -103,6 +109,7 @@ for(const f of ['player.css','player.js','adapters/snes.js','adapters/snes-loade
   copyFileSync(join(player,'shell',f),join(dir,f));
 for(const f of ['LICENSE','NOTICE']) copyFileSync(join(player,f),join(dir,f));
 copyFileSync(join(player,'src/embed.mjs'),join(dir,'embed.js'));
+copyFileSync(join(here,'mount-studio.mjs'),join(dir,'adapters/mount-studio.js'));
 copyFileSync(join(here,'meter.js'),join(dir,'adapters/meter.js'));
 copyFileSync(join(here,'music.js'),join(dir,'adapters/music.js'));
 mkdirSync(join(dir,'music'),{recursive:true});

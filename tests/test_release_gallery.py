@@ -363,3 +363,38 @@ def test_music():
         assert(Math.abs(walls[15]-(db+65)/60)<1e-6);
         assert(walls.every((x,i)=>i===15 || x===0));
     ''')
+
+
+@pytest.mark.skipif(not shutil.which('node'), reason='Node is required for the gallery packer')
+def test_data_view_payloads():
+    subprocess.run(['node', '--input-type=module'], text=True, check=True, cwd=ROOT, input="""
+        import assert from 'node:assert/strict';
+        import {readFileSync} from 'node:fs';
+        import {withStudio} from './docs/release-2/play/studio.mjs';
+        import {mountStudio} from './docs/release-2/play/mount-studio.mjs';
+        let reference;
+        for (const id of ['filesys','treemap','filelight','dome']) {
+          const original = readFileSync('wflevels/'+id+'-standalone.iff');
+          assert.equal(mountStudio(original),original);
+          const packed = withStudio(original);
+          assert.equal(packed.readUInt32LE(4)+8,packed.length);
+          assert.equal(packed.length%2048,0);
+          const files = new Map();
+          let cwd;
+          const raw = mountStudio(packed,{
+            mkdirTree(){}, utime(){},
+            symlink(src,dst){assert.equal(dst,'/Studio'+src)},
+            chdir(path){cwd=path},
+            writeFile(path,bytes){files.set(path,bytes.length)}
+          });
+          assert.deepEqual(raw,original);
+          assert.equal(cwd,'/Studio');
+          assert(files.size>150);
+          assert(new Set(files.values()).size>15);
+          if(reference) assert.deepEqual(files,reference);
+          reference=files;
+          const bad=withStudio(original);
+          bad.write('../',bad.indexOf('readme.md'));
+          assert.throws(()=>mountStudio(bad,{}),/Invalid studio file/);
+        }
+    """)
