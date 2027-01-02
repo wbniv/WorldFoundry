@@ -44,3 +44,14 @@ Look at the yellow tank, third from the left. In both captures the fiddler has l
 | [![Fiddler airborne on Cast1](2027-01-02-crab-tanks-momentum/cast1-sweep.png)](2027-01-02-crab-tanks-momentum/cast1-sweep.png) | [![Fiddler airborne on Cast2](2027-01-02-crab-tanks-momentum/cast2-sweep.png)](2027-01-02-crab-tanks-momentum/cast2-sweep.png) |
 
 After the sweep, the coordinator registered the regular release, installed it on both devices and verified the installed bytes against SHA-256 `1fe323126ea7b599a1aed06604a6cb602720728cd8e3bede802564224616ee55`. Cast1 job J‑f20b0302b076 and Cast2 job J‑26dd9412da25 both launched the release with all eight crabs floating at rest. The final build expects Homeboard audio. These runs did not test a live decoder session.
+
+### Release reinstall · 2 January 2027
+
+The coordinator reinstalled the regular Homeboard release on both TVs and verified the installed APKs against the checksum above. Both launch captures showed all eight tanks at rest.
+
+| Device | Reinstall | Launch check |
+|---|---|---|
+| Cast1 | J‑e7c6af7923eb | Passed the 12-second check. |
+| Cast2 | J‑7f4e8ace87f5 | Homeboard’s music screen took focus during the 12-second check. A separate 3-second check (J‑03dad1e3fbb6) passed with the same APK. |
+
+The shorter check confirms startup on Cast2. Sustained foreground playback with live Homeboard audio remains unverified. To see the jump after a direct launch, select **Test pattern → Sweep**, then restore **Homeboard** for playback.

@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/7b84cb973) | Carry each crab above a fast-rising waterline until gravity or the next wave brings it back |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/0e54adcda) | Match Blender floor and Point light falloff to Crab Tanks runtime |
 | [2027-01-01](https://github.com/wbniv/WorldFoundry/commit/80af001f3) | Document both Homeboard picker walkthroughs and link Crab Tanks verification evidence |
 | [2027-01-01](https://github.com/wbniv/WorldFoundry/commit/6959f7084) | Measure Crab Tanks on Lenovo during live Homeboard MP3 decoding |
@@ -9,6 +10,10 @@
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/a2d0e4bcf) | Float the eight Crab Choir rigs on independent sound meters with illuminated bases |
 
 <!--history-meta v1
+7b84cb973	author	Will Norris
+7b84cb973	added	13
+7b84cb973	deleted	1
+7b84cb973	files	1
 0e54adcda	author	Will Norris
 0e54adcda	added	2
 0e54adcda	deleted	0

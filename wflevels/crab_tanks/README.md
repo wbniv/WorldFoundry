@@ -12,7 +12,7 @@ Watch a sharp beat. The water throws the crab up, then the crab keeps climbing a
 
 **Tanks → Crab momentum** is on by default. Turn it off to keep the claws and legs moving while the crab stays on the waterline. Turning off **Crab motion** or enabling reduced motion also cancels the flight. Switching **Full crab detail** preserves the flight.
 
-[See the two predicted paths and the engine captures](../../docs/plans/2027-01-02-crab-tanks-momentum.md).
+[See the predicted paths, engine captures and TV deployment checks](../../docs/plans/2027-01-02-crab-tanks-momentum.md).
 
 ## Crab detail
 
