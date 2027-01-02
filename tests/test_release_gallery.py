@@ -188,12 +188,15 @@ def test_study_posters_and_recipes():
     """A poster depends on its own level source, and it matches the player canvas."""
     from PIL import Image
 
+    music = json.loads((SITE / 'play/music/pieces.json').read_text())['levels']
     studies = json.loads((SITE / 'play/studies.json').read_text())
     images = json.loads((SITE / 'sources.json').read_text())
     recipes = json.loads((ROOT / 'wflevels/build-levels.json').read_text())['optional']
     for name, row in studies.items():
         if not row['enabled']:
             assert row.get('host') == 'Android TV' or row.get('replacedBy') == 'baseline'
+        elif name in music:
+            assert 'buttons' not in row   # The music controls replace them.
         else:
             assert row['buttons'] and set(row['buttons']) <= {'ArrowUp', 'ArrowDown', 'Space'}
         recipe = recipes[name]
@@ -316,3 +319,30 @@ def test_study_tap_and_single_frame():
         pause.onclick();
         assert(!stopped);
     """)
+
+
+def test_music():
+    """Each piece is small, credited and pinned, and a tone lands in Homeboard's band."""
+    data = json.loads((SITE / 'play/music/pieces.json').read_text())
+    for piece in data['pieces']:
+        assert 500_000 < (SITE / 'play/music' / piece['file']).stat().st_size < 2_000_000
+        assert piece['title'] and piece['credit'] and piece['page'].startswith('https://archive.org/')
+        assert piece['licence'].startswith('https://creativecommons.org/publicdomain/')
+        assert len(piece['sha256']) == 64
+    if not shutil.which('node'):
+        pytest.skip('Node is required to run the band formula')
+    subprocess.run(['node', '--input-type=module', '-'], text=True, check=True, cwd=ROOT, input='''
+        import assert from 'node:assert/strict';
+        import {readFileSync} from 'node:fs';
+        const code = readFileSync('docs/release-2/play/music.js','utf8');
+        const {levels} = await import('data:text/javascript,'+encodeURIComponent(code));
+        const silent = new Float32Array(2048).fill(-Infinity), tone = silent.slice();
+        // 1 kHz on the right only, at -40 dB in one bin.
+        tone[Math.round(1000*4096/48000)] = -40;
+        const {bands,walls} = levels(silent,tone,48000);
+        const db = 10*Math.log10(2*.0001/.3046);
+        assert(Math.abs(bands[4]-(db+58+5)/50)<1e-6);
+        assert(bands.every((x,i)=>i===4 || x===0));
+        assert(Math.abs(walls[15]-(db+65)/60)<1e-6);
+        assert(walls.every((x,i)=>i===15 || x===0));
+    ''')

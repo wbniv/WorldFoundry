@@ -52,7 +52,11 @@ Visible demo IDs select their own standalone IFFs. Each interactive feature has 
 
 Build the [dedicated levels](../../wflevels/feature_studies/) before staging. Run `python3 wflevels/build-study.py` with Blender and the level tools installed to build all 34 studies, including the two Android studies. Pass one or more IDs to build just those. For an incremental build use `task levels-build -- --only study_saturn,study_fan`. Each optional producer writes its standalone IFF to `build/feature-studies/`.
 
-The local gallery has 72 demos and 32 playable features. Baseline level opens the [actual starter level](../../wflevels/baseline/README.md) shared with the Baseline demo. First footprint remains disabled in the catalog. The other 31 features have dedicated browser studies. The catalog's `buttons` entries bind the shared player's on-screen controls to each study's actual inputs. **Remote lighthouse** and **Spectrum garden** need paired Android sessions. Their levels and covers are available for testing. Leave their web entries disabled until the [TV checks](../../wflevels/feature_studies/README.md#android-tv) are complete.
+The local gallery has 72 demos and 33 playable features. Baseline level opens the [actual starter level](../../wflevels/baseline/README.md) shared with the Baseline demo. First footprint remains disabled in the catalog. The other 32 features have dedicated browser studies. The catalog's `buttons` entries bind the shared player's on-screen controls to each study's actual inputs. **Remote lighthouse** needs a paired Android session. Its level and cover are available for testing. Leave its web entry disabled until the [TV checks](../../wflevels/feature_studies/README.md#android-tv) are complete.
+
+### Music
+
+Crab Tanks, Crab Choir, Signal Cathedral and Spectrum garden show **Play with music** instead of the joystick. [music.js](play/music.js) downloads the piece on that press, plays it, and writes its loudness to the inputs Homeboard uses on a TV. [The music folder](play/music/README.md) holds the pieces, their credits and the list of levels. To give another sound-reactive level music, add its ID to `levels` in [pieces.json](play/music/pieces.json).
 
 After changing a study, recapture it from the web runtime and check the opening composition and controls. For example, run the following from the repository root.
 
@@ -75,4 +79,4 @@ node docs/release-2/play/stage.mjs "$out/v2"
 python3 -m http.server 17828 --bind 127.0.0.1 --directory "$out"
 ```
 
-Open [the local gallery](http://localhost:17828/v2/). Run `python3 docs/release-2/play/check.py` with Playwright and Chrome installed for a browser check. Add `--studies` to exercise every enabled study, `--mobile` for three touch launches in phone emulation, or `--all` for every route. The checks also cover the video file, touch input, loading measurements, pause and step controls, the depth gauge and the About sheet.
+Open [the local gallery](http://localhost:17828/v2/). Run `python3 docs/release-2/play/check.py` with Playwright and Chrome installed for a browser check. Add `--studies` to exercise every enabled study, `--mobile` for three touch launches in phone emulation, `--music` for the music controls, or `--all` for every route. Add `--gpu` to draw with the graphics card, which is several times faster. The checks also cover the video file, touch input, loading measurements, pause and step controls, the depth gauge and the About sheet.

@@ -34,6 +34,8 @@ if (!loader.includes('Module["postMainLoop"]') || !loader.includes('Module["FS_c
 if (!packed.has('moon_site01')) throw Error('Unrecognized web preload list');
 const catalog = JSON.parse(read(join(here,'studies.json')));
 const studies = {};
+const {levels:musicLevels, pieces} = JSON.parse(read(join(here,'music/pieces.json')));
+for (const id of musicLevels) if (!Object.hasOwn(demos,id) && !catalog[id]?.enabled) throw Error('Music for an unknown demo '+id);
 const assigned = new Set();
 for (const [,title,,image,,,id] of features) {
   if (!id) continue;
@@ -55,8 +57,8 @@ for (const [id,row] of Object.entries(catalog)) {
   if (row.replacedBy && !row.enabled && demos[row.replacedBy]) continue;
   if (!assigned.has(id)) throw Error('Unassigned study '+id);
 }
-if (studies.study_depth && (!loader.includes('_wf_read_mailbox') || !loader.includes('_wf_write_mailbox')))
-  throw Error('Rebuild the web player with the level mailbox API for Bathysphere');
+if ((studies.study_depth || musicLevels.length) && (!loader.includes('_wf_read_mailbox') || !loader.includes('_wf_write_mailbox')))
+  throw Error('Rebuild the web player with the level mailbox API for Bathysphere and the music');
 const payloads = new Set();
 const examples = Object.entries(studies).map(([id,row])=>[id,row.title]);
 const names = Object.entries(demos).filter(([id])=>!disabledCards.has(id)).map(([id,row])=>[id,row[1]]);
@@ -72,6 +74,7 @@ for (const [id,title] of [...names,...examples]) {
       '--vram-perm-width=1024','--vram-perm-height=1024');
   }
   if (!args.includes('-L/'+filename)) throw Error('Wrong target for '+id);
+  if (musicLevels.includes(id)) args.push('--property=LevelSettings.Show framerate=0');
   levels[id] = {title,arguments:args};
   if (packed.has(id)) continue;
   const base = Object.hasOwn(studies,id) ? join(root,'build/feature-studies') :
@@ -101,6 +104,11 @@ for(const f of ['player.css','player.js','adapters/snes.js','adapters/snes-loade
 for(const f of ['LICENSE','NOTICE']) copyFileSync(join(player,f),join(dir,f));
 copyFileSync(join(player,'src/embed.mjs'),join(dir,'embed.js'));
 copyFileSync(join(here,'meter.js'),join(dir,'adapters/meter.js'));
+copyFileSync(join(here,'music.js'),join(dir,'adapters/music.js'));
+mkdirSync(join(dir,'music'),{recursive:true});
+for (const {file} of pieces) copyFileSync(join(here,'music',file),join(dir,'music',file));
+const shown = pieces.map(({file,title,credit,source,page})=>({file,title,credit,source,page}));
+writeFileSync(join(dir,'adapters/music-list.js'),'export const musicLevels = '+JSON.stringify(musicLevels)+';\nexport const pieces = '+JSON.stringify(shown)+';\n');
 copyFileSync(join(here,'study-controls.js'),join(dir,'adapters/study-controls.js'));
 if (studies.study_striker) {
   const src = 'wflevels/feature_studies/stack';
@@ -120,7 +128,7 @@ writeFileSync(join(dir,'adapters/studies.js'),'export const studies = '+JSON.str
 copyFileSync(join(here,'adapter.js'),join(dir,'adapters/worldfoundry.js'));
 copyFileSync(join(here,'frame.css'),join(dir,'frame.css'));
 const titles = Object.fromEntries(Object.entries(levels).map(([id,value])=>[id,value.title]));
-writeFileSync(join(gallery,'launch.js'),'const launchTitles = '+JSON.stringify(titles)+';\nconst featureStudies = '+JSON.stringify(studies)+';\n'+read(join(here,'launch.js')));
+writeFileSync(join(gallery,'launch.js'),'const launchTitles = '+JSON.stringify(titles)+';\nconst musicLevels = '+JSON.stringify(musicLevels)+';\nconst featureStudies = '+JSON.stringify(studies)+';\n'+read(join(here,'launch.js')));
 copyFileSync(join(here,'index.html'),join(gallery,'index.html'));
 // Keep the public player link in file previews, which have no local server.
 const index = read(join(here,'../index.html'))

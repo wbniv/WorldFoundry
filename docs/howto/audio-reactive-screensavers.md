@@ -12,6 +12,11 @@ You can give it a separate Android package, art and Director without changing
 the engine. The existing receiver has a specific class name because JNI binds
 to it. Keep that class name even when you change the app ID.
 
+**No TV at hand?** The [WF 2.0 gallery](../release-2/README.md#music) plays music
+into these levels in a browser. It writes the same inputs, 600 to 608 and 620 to
+639, from the same formulas. Add your level’s ID to
+[pieces.json](../release-2/play/music/pieces.json) to try it there.
+
 ## See the difference first
 
 Install Homeboard with the companion allowlist change and **WF Signal Cathedral**

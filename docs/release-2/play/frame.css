@@ -31,3 +31,19 @@
   .pine-console pre{font-size:12px}
 }
 @media(max-width:540px){.study-controls{gap:4px}.study-controls button{padding:3px 7px}}
+.music #joystick,.music .actions,.music .keyboard-hint{display:none}
+.music-bar{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+.music-bar button{flex:none;padding:0 14px;background:#3a2f29;color:#fff3df;border:1px solid #775449;border-radius:8px;font-weight:600;white-space:nowrap}
+.music-about{flex:1;min-width:0;font-size:14px;line-height:1.35}
+.music-about strong,.music-about span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.music-about strong{font-size:16px}
+.music-about span{color:#cfc3b2}
+.music-about a{color:inherit;text-decoration:none}
+.music-about svg{vertical-align:-2px}
+.music-message:empty,[data-music=failed] .music-about span:not(.music-message){display:none}
+.music-about .music-message{white-space:normal}
+.music-volume{flex:none;width:96px;accent-color:#ff683f;touch-action:none}
+.music-start{position:absolute;z-index:1;left:50%;top:calc((100% - var(--pad-size) - 16px)/2);transform:translate(-50%,-50%);padding:14px 28px;border:0;border-radius:8px;background:#be1a10;color:white;font-size:clamp(18px,3vw,26px);font-weight:700;white-space:nowrap;box-shadow:0 4px 24px #000a}
+.music-start:disabled{opacity:.85}
+.music [hidden]{display:none}
+@media(max-width:700px){.music-volume{display:none}.music #touch{flex-wrap:wrap;height:auto}.music-bar{display:contents}.music-about{order:-1;flex:0 0 100%}.music-about span{white-space:normal}.music-next{margin-left:6px}.music .utilities{margin-left:auto}}

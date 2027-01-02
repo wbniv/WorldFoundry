@@ -276,10 +276,9 @@
   },
   "study_reeds": {
     "title": "Spectrum garden",
-    "enabled": false,
+    "enabled": true,
     "description": "Eight colored reeds grow above still water.",
-    "hint": "Play audio in Homeboard. Follow the eight bands from bass to treble. Pause playback to let the reeds settle.",
-    "host": "Android TV"
+    "hint": "Press Play with music. Follow the eight bands from bass to treble. Pause to let the reeds settle."
   },
   "study_impact": {
     "title": "The instant of impact",

@@ -1,0 +1,47 @@
+{
+  "levels": [
+    "crab_tanks",
+    "crab_choir",
+    "signal_cathedral",
+    "study_reeds"
+  ],
+  "pieces": [
+    {
+      "file": "king.mp3",
+      "title": "In the Hall of the Mountain King",
+      "credit": "Edvard Grieg · Czech National Symphony Orchestra",
+      "source": "Musopen",
+      "page": "https://archive.org/details/MusopenCollectionAsFlac",
+      "licence": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "original": "https://archive.org/download/MusopenCollectionAsFlac/Greig_PeerGynt/EdvardGrieg-PeerGyntSuiteNo.1Op.46-04-InTheHallOfTheMountainKing.mp3",
+      "start": 92.18,
+      "seconds": 62,
+      "sha256": "4f9b31aa9b7699847127711af927a20cf89a2049e43a3361dc756255b5f66266"
+    },
+    {
+      "file": "figaro.mp3",
+      "title": "The Marriage of Figaro, Overture",
+      "credit": "Wolfgang Amadeus Mozart · Czech National Symphony Orchestra",
+      "source": "Musopen",
+      "page": "https://archive.org/details/MusopenCollectionAsFlac",
+      "licence": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "original": "https://archive.org/download/MusopenCollectionAsFlac/Mozart_MarriageOfFigaro/WolfgangAmadeusMozart-MarriageOfFigaro.mp3",
+      "start": 0,
+      "seconds": 90,
+      "fade": 3,
+      "sha256": "4782ca7f278ded284ce8f8ad7c11328e9b1878a518c5a740c2f9c60dee47198b"
+    },
+    {
+      "file": "goldberg.mp3",
+      "title": "Goldberg Variations, Variation 1",
+      "credit": "Johann Sebastian Bach · Kimiko Ishizaka",
+      "source": "Open Goldberg",
+      "page": "https://archive.org/details/The_Open_Goldberg_Variations-11823",
+      "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "original": "https://archive.org/download/The_Open_Goldberg_Variations-11823/Kimiko_Ishizaka_-_02_-_Variatio_1_a_1_Clav.mp3",
+      "start": 0,
+      "seconds": 116,
+      "sha256": "3dacdccbb2f40e82a60131b487f7da1e0fda20ef6791871e051e22dea4aa9e99"
+    }
+  ]
+}

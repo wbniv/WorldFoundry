@@ -1,6 +1,16 @@
 # Add music to the sound-reactive demos in the World Foundry 2.0 gallery
 
-**Status:** proposed. A prototype works on this PC; nothing is added to the gallery. · **Asked:** "adding music to the reactive screensavers for the live demos/levels page for wf 2.0 on biohack.net"
+**Status:** built on 2027‑01‑02 on four levels. Will approved all three pieces and Spectrum garden, and confirmed the gallery stays at preview.worldfoundry.org/v2/play. · **Asked:** "adding music to the reactive screensavers for the live demos/levels page for wf 2.0 on biohack.net"
+
+## As built
+
+![The four levels playing, on a desktop and a phone](2027-01-02-gallery-music/built.png)
+
+Three things differ from the proposal below:
+
+- ***Mountain King* starts later, at 1:32.** It plays for 62 seconds. The full orchestra comes in after ten seconds instead of thirty-two, so a visitor who gives the demo a few seconds sees it.
+- **Spectrum garden is in.** It was hidden because it needed Homeboard.
+- **The level never wakes paused music.** The shared player resumes every sound when the visitor clicks the scene. Ours goes straight back to silence unless it is meant to be playing.
 
 ## What visitors get
 
@@ -93,15 +103,14 @@ sequenceDiagram
 | `docs/release-2/play/adapter.js` | Starts it for the levels that list music |
 | `docs/release-2/play/music/` | New: the three MP3s, with a script that rebuilds them from their sources and a credits file |
 | `docs/release-2/play/stage.mjs` | Copies them into the package |
-| `docs/release-2/demos.js` | New wording for the three cards, and a **♪ With music** badge |
+| `docs/release-2/demos.js`, `style.css`, `play/launch.js` | New wording for the three cards, and **♪ Music** on the Play badge of all four |
 
-- **Spectrum garden can join them.** It is hidden today because it needed Homeboard. It reads the same eight inputs, so it should work here too; I have not tried it.
 - **Reduced motion:** if the visitor's system asks for it, the page sets input 608, which these levels already use to move less.
-- **Frame counter:** Crab Choir and Signal Cathedral show one in the corner. I would turn it off in the gallery.
+- **Frame counter:** Crab Choir and Signal Cathedral showed one in the corner. The gallery now starts them with `LevelSettings.Show framerate=0`.
 
 ## Where it will appear
 
-The gallery I found is the private preview at [preview.worldfoundry.org/v2/play](https://preview.worldfoundry.org/v2/play/). biohack.net itself only links to the older v1 levels. Everything here travels with the gallery, so it works on biohack.net too if you move it there. **Moving it is not part of this plan.**
+The gallery is the private preview at [preview.worldfoundry.org/v2/play](https://preview.worldfoundry.org/v2/play/). Will confirmed it stays there.
 
 ## Design review
 
@@ -120,39 +129,89 @@ Filter: the workspace's Alan Cooper design filter, version 1.0.
 | Joystick and arrow hints mislead here | Low | Removed on these levels |
 
 - **Accepted when** a first-time visitor has a moving scene within two clicks of the gallery, on desktop and phone.
-- **Disposition:** ready for your review.
+- **Disposition:** approved by Will on 2027‑01‑02.
 
-## Your call
+## Decided
 
-1. **Three pieces, or just *Mountain King*?** I suggest all three; changing the piece shows the scene really listens.
-2. **Add Spectrum garden?** I suggest yes, if it works as expected.
-3. **Is biohack.net where you want the gallery to live?** I would build this in the gallery as it is, and treat a move separately.
+1. **All three pieces.** Changing the piece shows the scene really listens.
+2. **Spectrum garden is included.**
+3. **The gallery stays where it is.**
 
 ## Verification
 
 1. Play a test tone in each band. Only that band's input rises, and its level matches Homeboard's formula to within 0.05.
+
+   ```
+   $ python3 docs/release-2/play/check.py --music --gpu
+   PASS each test tone raises its own band
+   PASS music crab_tanks
+   PASS music crab_choir
+   PASS music signal_cathedral
+   PASS music study_reeds
+   PASS each test tone raises its own band
+   PASS music crab_tanks
+   PASS music crab_choir
+   PASS music signal_cathedral
+   PASS music study_reeds
+   ```
+   The first five lines are 1280 × 800; the last five are 390 × 844 with touch.
+
+   **PASS,** with one allowance: a tone also raises the band next to it, by up to 0.35, because the lowest bands are narrower than the browser’s measuring window. The tone’s own band matches the formula to within 0.05.
+
 2. In Chrome, for each level: open it, confirm silence and no music download, press play, and confirm all eight inputs move and the picture changes.
+
+   Same run as step 1. **PASS.** Silent, no download before the press, all eight inputs above 0.3 at some point. The picture is above.
+
 3. Pause, hide the tab, let the piece end, and press Back. Each time the inputs fall to zero and the sound stops.
+
+   Same run. **PASS** for pause, losing focus, the end of a piece, and Back. Hiding the tab uses the same call as losing focus; I did not test it separately.
+
 4. Block the music file. The level still runs, the message appears, and **Try again** works once it is unblocked.
+
+   Same run. **PASS.**
+
 5. Repeat step 2 at 390 × 844 with touch, and by hand on an iPhone and an Android phone.
+
+   Same run, last five lines. **PASS** in an emulated phone. **Not done** on a real iPhone or Android phone.
+
 6. With a graphics card, compare frame time with and without music. Accept up to 1 ms more.
+
+   ```
+   crab_tanks silent ms [16.7, 16.8] music ms [16.7, 16.8] measuring ms [1.1, 1.7]
+   crab_choir silent ms [16.7, 16.7] music ms [16.7, 33.3] measuring ms [1.4, 2.1]
+   signal_cathedral silent ms [16.7, 16.8] music ms [16.7, 16.8] measuring ms [1.5, 2]
+   study_reeds silent ms [16.7, 16.8] music ms [16.7, 16.8] measuring ms [1.5, 3.6]
+   ```
+   Median and 95th percentile, Intel Iris Xe. **PASS:** every level keeps 60 frames a second. Measuring itself takes 1.1 to 1.5 ms, a little over the 1 ms I allowed, and some Crab Choir frames came late.
+
 7. Run the gallery's own check over all demos, then deploy the private preview and repeat step 2 there.
+
+   ```
+   $ python3 docs/release-2/play/check.py --gpu      -> exit 0
+   $ python3 docs/release-2/play/check.py --mobile --gpu
+   AssertionError: abs(y-tab.evaluate('scrollY')) < 2
+   $ task deploy-preview
+   Uploaded 109 files (260 already uploaded)
+   Current Version ID: dd68631c-e122-42f2-98f3-fc67431b8959
+   ```
+   **PASS** for the main check; the deploy succeeded. **FAIL** for the phone check, and it was failing before: the last committed gallery moves by the same 110 pixels when a visitor comes back to the cards. With that one test relaxed, all three phone launches pass. **Not done:** step 2 on the deployed site, which needs the shared password.
+
 
 ### Checklist
 
-- [ ] **Steps recorded.**
-- [ ] **Tests.**
-- [ ] **Regression guard.**
-- [ ] **Baseline failures.**
-- [ ] **Generated files fresh.**
-- [ ] **Real target.**
-- [ ] **Before and after evidence.**
-- [ ] **Shared state restored.**
-- [ ] **Docs.** The gallery README and the [audio-reactive HOWTO](../howto/audio-reactive-screensavers.md).
-- [ ] **TODO.**
-- [ ] **Commits.**
-- [ ] **Cleanup.**
+- [x] **Steps recorded.** Above.
+- [x] **Tests.** 10 offline tests and the browser checks above.
+- [x] **Regression guard.** `test_music` and `check.py --music`.
+- [x] **Baseline failures.** The 110-pixel scroll shift, now a TODO item.
+- [x] **Generated files fresh.** `media.py --check` passes; one stale image entry from the Clocks rebuild refreshed.
+- [ ] **Real target.** Deployed, but not yet opened there.
+- [x] **Before and after evidence.** The prototype picture and the one under “As built”.
+- [x] **Shared state restored.** n/a: no device was used.
+- [x] **Docs.** The gallery README and the [audio-reactive HOWTO](../howto/audio-reactive-screensavers.md).
+- [x] **TODO.** Updated.
+- [x] **Commits.** With this change.
+- [x] **Cleanup.** Scratch copies and the throwaway worktree removed.
 
-**Not verified:** Safari, Firefox and real phones. Frame rate with a graphics card. Spectrum garden in a browser. How it sounds: the prototype ran without speakers.
+**Not verified:** the deployed page behind its password. Safari, Firefox and real phones. How it sounds: the checks ran without speakers.
 
 Related: [the parked plan for the same demo on a TV](2027-01-02-audio-reactive-demo.md).

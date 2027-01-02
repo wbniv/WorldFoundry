@@ -2,6 +2,8 @@
 import {studies} from './studies.js';
 import {drawMeter} from './meter.js';
 import {bindActions,studyControls} from './study-controls.js';
+import {music} from './music.js';
+import {musicLevels,pieces} from './music-list.js';
 const query = new URLSearchParams(location.search);
 const id = query.get('level');
 const send = (event, message) => parent.postMessage({type:'wf-gallery', event, message, instance:query.get('instance')},location.origin);
@@ -38,11 +40,12 @@ async function fetchLevel(path,load){
 }
 
 export function createAdapter(){
-  let controls, actions;
+  let controls, actions, band;
   return {
     async start({canvas,config,ready,error,progress}){
       if(!Object.hasOwn(config.levels,id)) throw Error('Unlisted level');
-      if (studies[id]) actions=bindActions(studies[id]);
+      if (musicLevels.includes(id)) band=music(pieces);
+      else if (studies[id]) actions=bindActions(studies[id]);
       const file = config.files[id];
       const load = {bytes:0,start:performance.now()};
       const bytes = file ? fetchLevel(file,load).catch(e=>{
@@ -67,6 +70,7 @@ export function createAdapter(){
         postMainLoop(){
           actions?.tick();
           controls?.tick();
+          band?.tick();
           if (measure) {
             const {calls,triangles,assignments} = measure();
             const label = studies[id].meter === 'lights' ? assignments+' lamp assignments · '+calls+' draws' : calls+' draws · '+triangles+' triangles';
@@ -97,8 +101,8 @@ export function createAdapter(){
       script.onerror=()=>error('Could not download the engine.');
       document.body.append(script);
     },
-    pause(){if (controls?.pause) controls.pause(true); else window.Module?.pauseMainLoop?.()},
-    resume(){if (controls?.pause) controls.pause(false); else window.Module?.resumeMainLoop?.()},
+    pause(){band?.hold(true);if (controls?.pause) controls.pause(true); else window.Module?.pauseMainLoop?.()},
+    resume(){band?.hold(false);if (controls?.pause) controls.pause(false); else window.Module?.resumeMainLoop?.()},
     release(){actions?.clear()},
     capabilities:{webgl2:true,fidelity:false}
   };

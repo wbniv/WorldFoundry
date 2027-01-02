@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/d4c381514) | Launch the actual Baseline starter level from both gallery cards |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/d136b967b) | Verify touch launches and card restoration at three study positions |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/7fcb2fb99) | Add ten host studies, wire live player controls and gate the two Android sessions |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/cb9cd538c) | Replace shared demo launches with a dedicated study catalog and five interactive levels |
@@ -14,6 +15,10 @@
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/5d964ecc1) | Give each scripting language a release card and track artwork by source |
 
 <!--history-meta v1
+d4c381514	author	Will Norris
+d4c381514	added	1
+d4c381514	deleted	1
+d4c381514	files	1
 d136b967b	author	Will Norris
 d136b967b	added	1
 d136b967b	deleted	1

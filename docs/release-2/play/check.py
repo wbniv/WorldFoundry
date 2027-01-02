@@ -1,5 +1,8 @@
 """Check the locally staged private gallery in Chrome. See ../README.md."""
 import argparse
+import io
+import os
+import wave
 from playwright.sync_api import sync_playwright
 
 
@@ -296,15 +299,141 @@ def mobile_studies(browser):
     tab.close()
 
 
+TONES = """async () => {
+    const {levels} = await import('/v2/play/engine/adapters/music.js');
+    const context = new AudioContext(), result = [];
+    await context.resume();
+    for (const hz of [47,102,222,484,1049,2280,4945,10800]) {
+        const tone = context.createOscillator(), quiet = context.createGain(), analyser = context.createAnalyser();
+        Object.assign(analyser,{fftSize:4096,smoothingTimeConstant:0});
+        tone.frequency.value = hz;
+        quiet.gain.value = .1;
+        tone.connect(quiet).connect(analyser);
+        tone.start();
+        const end = context.currentTime+.2;
+        while (context.currentTime<end) await new Promise(requestAnimationFrame);
+        const data = new Float32Array(2048);
+        analyser.getFloatFrequencyData(data);
+        result.push(levels(data,data,context.sampleRate).bands);
+        tone.stop();
+    }
+    return result;
+}"""
+
+
+def music_demos(browser, mobile=False):
+    """Play, pause, end, fail and leave the music on every sound-reactive demo."""
+    size = {'width': 390, 'height': 844} if mobile else {'width': 1280, 'height': 800}
+    context = browser.new_context(viewport=size, is_mobile=mobile, has_touch=mobile)
+    context.add_init_script('''window.heard = [];
+        window.AudioContext = class extends AudioContext {constructor() {super();heard.push(this)}};''')
+    page = context.new_page()
+    page.set_default_timeout(45000)
+    errors, fetched = [], []
+    page.on('pageerror', lambda e: errors.append(str(e)))
+    page.on('request', lambda r: fetched.append(r.url) if r.url.endswith('.mp3') else None)
+    page.goto('http://127.0.0.1:17828/v2/play/')
+    for i, bands in enumerate(page.evaluate(TONES)):
+        # A sine of amplitude 0.1 has a power of 0.005, 23 dB below full scale.
+        wanted = (-23.01 + 58 + 1.25*i)/50
+        assert abs(bands[i]-wanted) < .05, (i, bands[i], wanted)
+        # A window spreads a tone over nearby bins, so a narrow bass band spills into its neighbor.
+        assert all(x < (.35 if abs(i-j) == 1 else .05) for j, x in enumerate(bands) if j != i), (i, bands)
+    print('PASS each test tone raises its own band')
+    # Every band has sounded at some point since the piece began.
+    loud = '''(window.peaks ||= Array(8).fill(0)) && [...Array(8).keys()].every(i=>
+        (peaks[i]=Math.max(peaks[i],Module._wf_read_mailbox(600+i)))>.3)'''
+    calm = '[...Array(8).keys(),...Array(20).keys()].every((n,i)=>Module._wf_read_mailbox((i<8?600:620)+n)===0)'
+    for level in page.evaluate('musicLevels'):
+        card = page.locator(f'article[data-level={level}]')
+        assert 'Music' in card.locator('.photo').evaluate('el=>getComputedStyle(el,"::after").content')
+        fetched.clear()
+        card.locator('.photo').click()
+        page.wait_for_selector('#level-view.live')
+        frame = page.locator('iframe').element_handle().content_frame()
+        big = frame.locator('.music-start')
+        toggle = frame.locator('.music-toggle')
+        assert big.inner_text() == '▶ Play with music' and frame.evaluate(calm) and not fetched
+        assert frame.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        assert not frame.locator('#joystick, .actions').first.is_visible()
+        assert frame.evaluate('document.getElementById("touch").getBoundingClientRect().bottom<=innerHeight+1')
+        assert frame.evaluate('Module.arguments.includes("--property=LevelSettings.Show framerate=0")')
+        page.route('**/*.mp3', lambda route: route.abort())
+        if mobile:
+            link = frame.locator('.music-about a').bounding_box()
+            assert link['x']+link['width'] <= size['width']
+        big.click()
+        frame.get_by_text('The music did not load').wait_for()
+        page.unroute('**/*.mp3')
+        toggle.click()
+        frame.wait_for_function(loud)
+        assert big.is_hidden() and frame.evaluate('document.activeElement.id') == 'canvas'
+        if os.environ.get('WF_MUSIC_SHOTS'):
+            page.screenshot(path=f"{os.environ['WF_MUSIC_SHOTS']}/{level}{'-phone' if mobile else ''}.png")
+        toggle.click()
+        frame.wait_for_function(calm)
+        assert toggle.inner_text() == '▶ Play'
+        # A click on the level wakes the engine's audio, never music that is paused.
+        frame.locator('#canvas').click()
+        frame.wait_for_function('heard.at(-1).state==="suspended"')
+        assert frame.evaluate(calm)
+        toggle.click()
+        frame.wait_for_function('Module._wf_read_mailbox(603)>.15')
+        if not mobile:
+            frame.locator('.music-volume').fill('0')
+            frame.wait_for_function('Module._wf_read_mailbox(603)>.15')
+            box = frame.locator('.music-volume').bounding_box()
+            page.mouse.click(box['x']+box['width']*.5, box['y']+box['height']/2)
+            assert abs(frame.locator('.music-volume').evaluate('el=>el.valueAsNumber')-.5) < .11
+            assert frame.evaluate('document.activeElement.id') == 'canvas'
+        title = frame.locator('.music-about strong').inner_text()
+        frame.locator('.music-next').click()
+        frame.wait_for_function('Module._wf_read_mailbox(603)>.15')
+        assert frame.locator('.music-about strong').inner_text() != title
+        assert len([url for url in fetched if url.endswith('king.mp3')]) == 2, fetched
+        frame.locator('#menu-toggle').click()
+        frame.locator('#focus').click()
+        frame.wait_for_function('Module._wf_read_mailbox(603)>.15')
+        # Leaving the page stops the sound as well as the level.
+        frame.evaluate('window.dispatchEvent(new Event("blur"))')
+        frame.wait_for_function('heard.at(-1).state==="suspended"')
+        frame.locator('#canvas').click()
+        frame.wait_for_function('heard.at(-1).state==="running"')
+        second = io.BytesIO()
+        with wave.open(second, 'wb') as clip:
+            clip.setnchannels(2)
+            clip.setsampwidth(2)
+            clip.setframerate(48000)
+            clip.writeframes(bytes(4*48000))
+        page.route('**/*.mp3', lambda route: route.fulfill(body=second.getvalue(), content_type='audio/wav'))
+        frame.locator('.music-next').click()
+        frame.get_by_text('▶ Play again').wait_for()
+        frame.wait_for_function(calm)
+        page.unroute('**/*.mp3')
+        page.locator('.return').click()
+        page.wait_for_selector('#level-view', state='detached')
+        assert not page.locator('iframe').count() and not errors, errors
+        print('PASS music', level, flush=True)
+    context.close()
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument('--all', action='store_true', help='Check every distinct launch target')
     modes.add_argument('--studies', action='store_true', help='Check every enabled study')
     modes.add_argument('--mobile', action='store_true', help='Check touch input and return at three grid positions')
+    modes.add_argument('--music', action='store_true', help='Check the music on the sound-reactive demos')
+    parser.add_argument('--gpu', action='store_true', help='Draw with the graphics card instead of in software')
     args = parser.parse_args()
     with sync_playwright() as api:
-        browser = api.chromium.launch(channel='chrome', args=['--enable-unsafe-swiftshader'])
+        browser = api.chromium.launch(channel='chrome', args=[
+            '--enable-gpu', '--ignore-gpu-blocklist', '--use-angle=gl-egl', '--disable-accelerated-video-decode'] if args.gpu else ['--enable-unsafe-swiftshader'])
+        if args.music:
+            music_demos(browser)
+            music_demos(browser, mobile=True)
+            browser.close()
+            raise SystemExit(0)
         if args.mobile:
             mobile_studies(browser)
             browser.close()

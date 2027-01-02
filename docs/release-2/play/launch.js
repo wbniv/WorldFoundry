@@ -2,6 +2,7 @@
 function enableLevel({card,id,image,img,button}){
   if(!id || !Object.hasOwn(launchTitles,id)) return;
   card.classList.add('playable');
+  if(musicLevels.includes(id)) card.classList.add('with-music');
   card.dataset.level=id;
   const zoom=document.createElement('button');
   zoom.className='enlarge';
@@ -28,6 +29,7 @@ function launch({card,button,img,image,id,zoom}){
   const layer=document.createElement('dialog');
   layer.id='level-view';
   if(id==='scalecard') layer.classList.add('pines');
+  if(musicLevels.includes(id)) layer.classList.add('music-level');
   layer.setAttribute('aria-labelledby','level-name');
   layer.innerHTML=`
     <div class="surround" inert aria-hidden="true"></div>
