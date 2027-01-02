@@ -1,0 +1,14 @@
+digraph maple {
+ graph [bgcolor="transparent",rankdir=LR,pad=0.18,nodesep=.32,ranksep=.38]
+ node [shape=box,style="filled,rounded",fontname="DejaVu Sans",fontsize=14,fillcolor="#eff5e9",color="#6c896b",fontcolor="#1e3e2c",margin=".16,.12"]
+ edge [color="#6c896b",arrowsize=.7]
+ maple [label="Maple study + pond\nForks, poses, wind"]
+ tank [label="Planted Tank\nColonies, birth, sway"]
+ mesh [label="Generated parts\nCheck limits and bounds",fillcolor="#fcecd5"]
+ publish [label="Bind or update\nRetain until released"]
+ fixed [label="Lava Lamp + Crab Tanks\nAuthored shapes"]
+ pose [label="Existing deform-block\nMorph or pose"]
+ scene [label="Scene actors\nMaterials + transform"]
+ {maple tank} -> mesh -> publish -> scene
+ fixed -> pose -> scene
+}

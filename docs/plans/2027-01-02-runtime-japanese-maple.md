@@ -1,6 +1,6 @@
 # Japanese maple · Grow the trunk and branches at runtime
 
-**Proposal · 2 January 2027** · [Japanese Maple](../../wflevels/japanese_maple/README.md) · [Bamboo Tipper and Pond](../../wflevels/bamboo_tipper_pond/README.md) · [Current A3 poster](../reference/japanese-maple-poster/japanese-maple-a3.pdf)
+**Shared mesh proposal · 2 January 2027** · [Japanese Maple](../../wflevels/japanese_maple/README.md) · [Bamboo Tipper and Pond](../../wflevels/bamboo_tipper_pond/README.md) · [Current A3 poster](../reference/japanese-maple-poster/japanese-maple-a3.pdf)
 
 **Generate one tree when the player chooses a seed.** Grow it from the same rooted skeleton at every age. A player who finds a good tree in the measuring scene should be able to take its seed and settings to the pond and recognise the low fork, the sweep of the leader and the gaps in the crown.
 
@@ -110,19 +110,43 @@ Keep the pond at 120 seconds in Autumn. Keep the study at zero with its player, 
 5. **Attach foliage last.** Retain individual early pairs and separate tip and fill layers. Reuse the [current silhouette selection](../../wflevels/japanese_maple/tree.py) at 100%, 75% and 50% of each generated set. Round consistently for odd counts. Keep the same shoot IDs for Square and Trimmed. Full and Garden share the same skeleton.
 6. **Fit both scenes.** Generate in tree-local metres. Check the common allowed envelope across the growth poses and maximum wind. Apply the pond placement only after generation. If a candidate exceeds the safe envelope, shorten or reject that branch deterministically in both scenes. Keep roots on the bank and the clock markers, lamp, koi and tipper readable. Track actual bounds for the study’s close-ups.
 
-## Engine decision
+## One interface for generated meshes
 
-**Engine work requires explicit approval.** First deliver a generator prototype, reference fixtures, Blender renders and the poster correction outside the engine. Before editing engine files, present the measured memory budget and the following proposed changes for approval.
+**Recommendation · start with two producers.** Use the maple and Planted Tank to define the smallest shared operation. A level supplies indexed triangles to a group of material-bearing actors. The engine validates and publishes the group, keeps its storage alive and releases it when the scene ends. Each level decides how to grow or animate its vertices.
 
-| Existing path | Proposed change and proof |
+![Maple and Planted Tank share mesh publication. Authored animation reaches the same actors through the existing deformer.](2027-01-02-runtime-japanese-maple/shared.svg)
+
+### What changes if the engine stays as it is?
+
+Blender can bake either generator’s output into the level. Players can switch among packaged specimens and retime the poses. Every additional stored form costs package and room space. The [portable maple generator](../../wflevels/japanese_maple/runtime_tree.h) can also run in the isolated [native probe](../../tests/maple_runtime_probe.cc). Neither route currently connects a new maple seed to a live render actor. A generated version trades stored variants for construction time, temporary storage and a publication step. Compare identical baked and live meshes before attributing an FPS difference to the interface.
+
+### The proposed boundary
+
+| Owner | Responsibility |
 |---|---|
-| [Planted Tank generation](../../wfsource/source/game/plant_growth.h) and [runtime tests](../../tests/plant_runtime_harness.cc) | Follow its seeded generation and bounded geometry pattern. Put tree growth in a separate portable module. Verify the same parent graph, node order and quantized positions against Blender fixtures. |
-| [zForth bindings](../../engine/stubs/scripting_zforth.cc) | Add a tree registration and update interface with explicit status, scoped to a level instance. Forth owns seed changes, settings and clocks. Native code owns the arrays. Leave the aquatic plant words intact. |
-| [RenderActor3D](../../wfsource/source/renderassets/rendacto.cc) and [runtime geometry](../../wfsource/source/gfx/rendobj3.cc) | Prototype one bark carrier and one cutout carrier. The existing utility requires fewer than 32,000 vertices and faces per object, valid indices and material slot zero. It stores pointers. Keep buffers alive while bound and split at branch boundaries before either limit. Check normals, double-sided leaves, cutout alpha, tint and mipmapping on desktop GL and Android GLES. |
-| [Mesh deformer](../../wfsource/source/renderassets/mesh_deformer.h) and [maple director](../../wflevels/japanese_maple/director.py) | Keep the existing six weights and tint inputs. Establish whether a generated pose source can feed the existing morph path. Otherwise blend the arrays in the tree actor. Replacing vertices alone does not supply authored morph targets. Never bind two deformers to one actor. |
-| [Blender mesh authoring](../../wflevels/japanese_maple/maple_mesh.py) | Keep exportable material carriers, bounds and the settings owner. Give artists a rebuild action using the same seed and controls. Preview the selected specimen with native shape keys, unlit colours, cutout texture and retimed camera. Label any difference in preview lighting. |
+| Level code | Own the recipe, seed, simulation, clocks and per-instance cache. Implement a provider in level code. Register only providers packaged for the build through a generated list of factories. No level names, botanical settings or growth policies in the renderer. |
+| [Forth bindings](../../engine/stubs/scripting_zforth.cc) | Offer generic group creation, actor binding, update and status. A level-local handle selects a provider instance. Bind stable part slots to authored actors. Pass an explicit table of named settings and mailbox inputs. Return ready, pending or error. Reject unknown providers, stale handles and duplicate actor ownership. |
+| [Render actor](../../wfsource/source/renderassets/rendacto.cc) | Accept a group of local-space parts. Each active part supplies position, UV, colour, triangle indices, conservative bounds and an authored material carrier. Keep transforms, visibility and lighting on the actor. Keep native pointers out of scripts. |
+| [Geometry binding](../../wfsource/source/gfx/rendobj3.cc) | Reuse SetRuntimeGeometry for changed connectivity. Preflight all parts before binding. Require 1–31,999 vertices and faces per active part, finite attributes, indices in range and material slot zero. Reject partial empties. A completely empty slot explicitly clears the previous binding. Check cutout, double-sidedness, tint and mipmapping on GL and GLES. |
 
-The first prototype generates Garden only. Test generation, upload, publication and teardown separately. Build into bounded staging storage, validate every chunk, then swap all layers at one frame boundary. Discard stale requests. Keep the previous complete tree on failure and return a visible diagnostic. On first-load failure use a small known-good reference tree. Release staging memory and all scene-owned buffers on exit. Verify repeated entry, rapid edits and cancellation.
+**Update rules.** A new connectivity revision replaces affected parts together. A vertex revision updates positions, bounds and changed attributes without rebuilding indices. An unchanged revision does no mesh work. Appearance and visibility changes alone stay on the actor. Providers decide which inputs invalidate which revisions. The engine never needs to interpret a seed, a growth stage or a species. A hidden part must catch up before it reappears.
+
+**Lifetime.** Keep one owner per scene instance. The provider fills bounded staging storage and hands ownership of complete buffers to the group. Keep the previous set until all readers release it. A failed or superseded replacement leaves the active group intact. On first-load failure the level chooses a fallback. Invalidate pending work and handles on teardown. Exercise two instances, cancellation, reverse seeks, repeated scene entry and rejected edits. Check that an error in the final part cannot publish the first part.
+
+### Which levels should change?
+
+| Level | Migration and acceptance test |
+|---|---|
+| Japanese Maple and Bamboo Tipper and Pond | Share one Garden provider and the existing maple settings. Keep six poses, anchored wind, stage remapping and density selection in the provider. A seed change replaces four parts together. A time scrub changes vertices only. Compare forks, sockets, colours and camera framing against a Blender preview using the same recipe. |
+| Planted Tank in Aquarium Tanks | Adapt [plant growth](../../wfsource/source/game/plant_growth.h) to the same group API. Keep the eight spatial slots, birth filtering, staggered updates and sway. Compare freshwater and marine runs with the [existing harness](../../tests/plant_runtime_harness.cc). Replay seed changes, reset and reverse time. Ensure an empty cell removes prior geometry. After parity, migrate the Forth callers and remove plant-specific registration and actor binding in the same change. |
+| Lava Lamp, Crab Tanks and Crab Choir | Keep authored morphs and poses on [the existing deformer](../../wfsource/source/renderassets/mesh_deformer.h). Their connectivity stays fixed. Regression-test the same weights, water heights and crab positions. Share settings conventions and diagnostics where useful. Avoid an extra mesh upload or a second deformer. |
+| Bamboo clusters and other scattered props | Keep placement and instance counts in level scripts when only transforms vary. Revisit mesh publication if a level starts changing actual triangles. |
+
+**Offline check completed.** [The shared test](../../tests/generated_mesh_contract.cc) checks four seeds across six maple poses and four aquarium ages in both water types. Freshwater seed 65535 exposed a genuinely empty spatial cell. The test accepts that case and rejects invalid indices, nonfinite UVs and oversized face lists. It exercises data from both generators in their own layouts. Publication, material fidelity and lifetime still need engine tests.
+
+### Approval and rollout
+
+Engine edits require explicit approval. Start with group ownership, validation, generic bindings and the two providers above. Keep the current renderer backends, file format and authored deformation path. Stop for review if those need extensions. Test each producer against its current path with an independent live source setting in one diagnostic build. Hold camera route, seed, heading, time and materials fixed. Measure the unchanged-frame cost before migrating production levels. Remove comparison-only paths after parity. Defer Full until Garden fits the memory budget.
 
 ![Old and new arrays overlap during validation. Only a complete replacement takes ownership at the next frame boundary.](2027-01-02-runtime-japanese-maple/swap.svg)
 
@@ -142,7 +166,7 @@ At maturity, reuse identical pose inputs. Leave the joined wood and sway enabled
 
 ### The extra Forth
 
-The current [poster generator](../reference/japanese-maple-poster/generate.py) looks for TREE_AGE in m-ramp. The director now reads **TREE_AGE** in m-age-ramp and **POSE_AGE** in m-ramp. The first is playback time. The second is the equivalent age on the original six-pose timeline. Add the missing symbolic name to [mailboxes.py](../reference/japanese-maple-poster/mailboxes.py) and extract both definitions from the newly built level. Avoid applying the custom schedule twice.
+The [poster generator](../reference/japanese-maple-poster/generate.py) now distinguishes **TREE_AGE** in m-age-ramp from **POSE_AGE** in m-ramp. The first is playback time. The second is the equivalent age on the original six-pose timeline. Apply the custom schedule once.
 
 Use this equivalent direct calculation on paper. The three named cells contain slider endpoints in seconds. The first word consumes duration and start. The second accepts start and end in reading order.
 
@@ -177,7 +201,7 @@ BRANCH_POSE CROWN_POSE pose-ramp -
 BRANCH_WEIGHT write-mailbox
 ```
 
-Show the actual seed-to-skeleton call in the companion once its interface exists. Both examples above passed the standalone zForth host at ages 0 through 120 for five schedules, including both slider extremes. Keep the printed Forth executable. Update [check.py](../reference/japanese-maple-poster/check.py) to run the extracted PDF code in the zForth host at every integer age, including the legal slider extremes. Check the page count, physical dimensions, type fit, source links, visible colour swatches and contrast on a rasterized proof. Print at 100% and measure both dimension marks.
+Show the actual seed-to-skeleton call in the companion once its interface exists. Both examples above passed the standalone zForth host at ages 0 through 120 for five schedules, including both slider extremes. Keep the printed Forth executable. [check.py](../reference/japanese-maple-poster/check.py) runs the extracted PDF code in the zForth host at every integer age, including the legal slider extremes. Check the page count, physical dimensions, type fit, source links, visible colour swatches and contrast on a rasterized proof. Print at 100% and measure both dimension marks.
 
 ## Delivery and evidence
 
