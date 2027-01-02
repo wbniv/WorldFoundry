@@ -36,6 +36,11 @@ const studies = {};
 const assigned = new Set();
 for (const [,title,,image,,,id] of features) {
   if (!id) continue;
+  // The starter level is itself the feature. Package it once under Demos.
+  if (id==='baseline' && image==='baseline.webp') {
+    if (!demos[id] || disabledCards.has(id)) throw Error('Missing Baseline demo');
+    continue;
+  }
   if (assigned.has(id) || Object.hasOwn(demos,id) || !Object.hasOwn(catalog,id))
     throw Error('Invalid study for '+title);
   assigned.add(id);
@@ -45,7 +50,10 @@ for (const [,title,,image,,,id] of features) {
   readFileSync(join(here,'../media',id+'.webp'));
   studies[id] = row;
 }
-if (assigned.size !== Object.keys(catalog).length) throw Error('Unassigned study');
+for (const [id,row] of Object.entries(catalog)) {
+  if (row.replacedBy && !row.enabled && demos[row.replacedBy]) continue;
+  if (!assigned.has(id)) throw Error('Unassigned study '+id);
+}
 if (studies.study_depth && (!loader.includes('_wf_read_mailbox') || !loader.includes('_wf_write_mailbox')))
   throw Error('Rebuild the web player with the level mailbox API for Bathysphere');
 const payloads = new Set();

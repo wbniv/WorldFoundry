@@ -13,6 +13,9 @@ def host_controls(page, frame, level):
         buttons = frame.locator('.actions [data-code]')
         assert buttons.evaluate_all('''items=>Object.fromEntries(
             items.map(b=>[b.dataset.code,b.getAttribute('aria-label')]))''') == expected
+    if level == 'baseline':
+        assert engine.evaluate("Module.arguments.includes('-L/baseline-standalone.iff')")
+        assert not bar.count()
     if level == 'scalecard':
         engine.wait_for_function('[732,733,734].every(i=>Math.abs(Module._wf_read_mailbox(i)-.78)<.001)')
         assert bar.locator('b').text_content() == '0.78 resize'
@@ -80,7 +83,7 @@ def host_controls(page, frame, level):
         engine.wait_for_function('Module._wf_read_mailbox(730)<3.9')
         page.keyboard.up('ArrowLeft')
         assert float(gauge.input_value()) < 4
-    if level in ('study_courier', 'study_tug', 'study_footprint'):
+    if level in ('study_courier', 'study_tug'):
         pad = frame.locator('#joystick').bounding_box()
         page.mouse.move(pad['x']+.83*pad['width'], pad['y']+.5*pad['height'])
         page.mouse.down()
@@ -90,9 +93,9 @@ def host_controls(page, frame, level):
         x = engine.evaluate('Module._wf_read_mailbox(730)')
         page.wait_for_timeout(300)
         assert engine.evaluate('Module._wf_read_mailbox(730)') == x
-        page.keyboard.down('ArrowDown' if level == 'study_footprint' else 'Space')
+        page.keyboard.down('Space')
         engine.wait_for_function('Module._wf_read_mailbox(730)===0')
-        page.keyboard.up('ArrowDown' if level == 'study_footprint' else 'Space')
+        page.keyboard.up('Space')
 
 
 def exercise(page, ids):
@@ -128,14 +131,16 @@ def exercise(page, ids):
     page.locator('#demos .playable').first.wait_for()
     assert page.locator('#demos article').count() == 72
     assert page.locator('#features article:not(.playable)').count() == 0
-    studies = page.evaluate('Object.keys(featureStudies)')
+    studies = page.evaluate('Object.keys(featureStudies)') + ['baseline']
     if ids == 'studies':
         ids = studies
     assert set(page.locator('#features article').evaluate_all('cards=>cards.map(c=>c.dataset.level)')) == set(studies)
     assert not page.locator('iframe').count()
     routes = page.evaluate('Object.keys(launchTitles)')
     targets = page.locator('article.playable').evaluate_all('cards=>cards.map(c=>c.dataset.level)')
-    assert len(targets) == len(set(targets))
+    assert targets.count('baseline') == 2
+    assert len(targets) == len(set(targets)) + 1
+    assert 'study_footprint' not in targets
     assert set(targets) == set(routes)
     assert page.locator('#demos article:not(.playable)').count() == 0
     print(f'{len(targets)} playable cards, {len(routes)} levels')
@@ -286,6 +291,6 @@ if __name__ == '__main__':
         tab = browser.new_page(viewport={'width': 940, 'height': 620}, has_touch=True)
         exercise(tab, [] if args.all else 'studies' if args.studies else [
             'study_impact', 'study_depth', 'study_hatchery', 'study_circus', 'study_flipbook', 'study_cabinet',
-            'study_footprint', 'study_tug', 'study_courier', 'snowgoons', 'moon_site01',
+            'baseline', 'study_tug', 'study_courier', 'snowgoons', 'moon_site01',
             'pose_ray', 'crab_tanks', 'study_scales', 'study_fan', 'study_saturn', 'scalecard'])
         browser.close()

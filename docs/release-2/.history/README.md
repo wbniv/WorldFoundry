@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/d136b967b) | Verify touch launches and card restoration at three study positions |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/7fcb2fb99) | Add ten host studies, wire live player controls and gate the two Android sessions |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/cb9cd538c) | Replace shared demo launches with a dedicated study catalog and five interactive levels |
 | [2027-01-01](https://github.com/wbniv/WorldFoundry/commit/f337d2771) | Move the entire Demos catalog off the release page and link to the separate gallery |
@@ -13,6 +14,10 @@
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/5d964ecc1) | Give each scripting language a release card and track artwork by source |
 
 <!--history-meta v1
+d136b967b	author	Will Norris
+d136b967b	added	1
+d136b967b	deleted	1
+d136b967b	files	1
 7fcb2fb99	author	Will Norris
 7fcb2fb99	added	4
 7fcb2fb99	deleted	2

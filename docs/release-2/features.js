@@ -98,7 +98,7 @@ const features = [
   ['Tools','Blender scenes on demand','Run task blend -- hour_tree to build and open the Hour Tree in Blender with its textures packed. If you’ve edited the scene, your copy is kept safe.', "blend-on-demand.webp", "Screenshot", "The Hour Tree in Blender with its branches, leaves and scene hierarchy visible."],
   ['Tools','Blender add-ons','Install the packaged add-ons and follow the authoring manual.', "blender-add-ons.svg", "Icon", "Blender logo with a plus badge for add-ons."],
   ['Tools','Blender in a container','Run Blender exports in a repeatable environment.', "blender-in-a-container.svg", "Diagram", "The Blender icon inside an open container with a level output."],
-  ['Tools','Baseline level','Start a new world on a measuring grid with a controllable player.', "baseline.webp", "Capture", "The controllable player and measuring grid.", "study_footprint"],
+  ['Tools','Baseline level','Start a new world on a measuring grid with a controllable player.', "baseline.webp", "Capture", "The controllable player and measuring grid.", "baseline"],
   ["Tools", "Asset browser", "Search across providers in Blender. Preview a model and check its source and licence before importing it.", "asset-browser.webp", "Screenshot", "A chair search in the WF Asset Browser with a Poly Haven model selected and its CC0 licence visible."],
   ['Tools','Video capture','Record engine frames directly to MPEG-4 video.', "video-capture.webp", "Engine capture", "A recorded frame from the condo walkthrough.", "study_flipbook"],
   ['Tools','Debian packages','Install authoring tools and the Blender add-on from apt.worldfoundry.org.', "debian-packages.svg", "Diagram", "The Debian swirl beside packages for the command line tools and Blender add-on."],

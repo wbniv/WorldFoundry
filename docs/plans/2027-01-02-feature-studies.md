@@ -2,13 +2,13 @@
 
 **Plan for the playable gallery · 2 January 2027**
 
-Give each of the **34 cards in Features in action** its own small World Foundry level. Build **32 new scenes** and develop the two existing studies, **Spotted ray** and **Three pines**. Each one should give a visitor something fun to try and a clear answer to “What just changed?”
+Give each of the **34 cards in Features in action** a small World Foundry level. The **Baseline level** card uses the actual starter level. The other 33 have dedicated studies, including **Spotted ray** and **Three pines**. Each one should give a visitor something fun to try and a clear answer to “What just changed?”
 
 The [72 regular demos](../release-2/demos.js) keep their own section and their own levels. The [release page](2026-12-31-world-foundry-2-release-page.md) keeps all 92 feature cards and its image viewer. The other 58 cards stay there. If another feature becomes playable later, give it a study of its own.
 
 ## Local implementation · 2 January
 
-All 34 studies have [source](../../wflevels/feature_studies/README.md), an independent standalone build and an engine capture. The [playable page](../release-2/README.md#playable-preview) stages **72 demos and 32 browser studies**. It downloads the selected study while enlarging the card. The [catalog](../release-2/play/studies.json) records the working controls and availability. The tables below preserve the original design ideas.
+All 34 studies have [source](../../wflevels/feature_studies/README.md), an independent standalone build and an engine capture. The [playable page](../release-2/README.md#playable-preview) stages **72 demos and 32 playable features** across 103 distinct levels. It downloads the selected study while enlarging the card. The [catalog](../release-2/play/studies.json) records the working controls and availability. The tables below preserve the original design ideas.
 
 | Study | What runs now |
 |---|---|
@@ -109,7 +109,7 @@ These studies need the feature’s actual environment. Check each host before pr
 | Embedded rendering | **Bathysphere** · `study_depth` | Pilot a sub past a wreck in a host panel. Its depth and heading instruments follow the engine view. Resize the panel while diving and keep the live session. |
 | About sheets | **Cabinet of wonders** · `study_cabinet` | Rotate a little wind-up fossil. Open the app’s About sheet to read its specimen label and credits. Close it and return to the same specimen. |
 | Loading progress | **Unpacking the circus** · `study_circus` | Cold-load a detailed carousel in Clocks. Follow real loader events to the first spin. Repeat warm and allow quick loads to finish immediately. No added waits. |
-| Baseline level | **First footprint** · `study_footprint` | Build a new starter project from the baseline. Walk one grid square, jump onto a single added plinth and reset. Include the tiny source change that made the starter into this level. |
+| Baseline level | **World Foundry baseline** · `baseline` | Open the [starter level](../../wflevels/baseline/README.md) itself. Move around its labeled grid and compare the player with the unit cube and ruler. First footprint is disabled in the catalog. |
 | Video capture | **The flipbook** · `study_flipbook` | Record a ribbon looping through a numbered wheel with the native capture tool. Play the resulting MPEG-4 beside the same run and compare successive marks for skips. |
 
 ## Build order
@@ -141,7 +141,7 @@ For [light filtering](2026-12-24-faery-garden-light-filter-validation.md) and cu
 
 The [January 1 deployment](2027-01-01-release-card-to-live-level.md) points 32 feature cards at 22 ordinary demos. Two feature cards already open dedicated scenes. Replace the demo links as a group when switching to the new catalog. Keep unfinished studies out of the playable set until each passes review. The regular demos, including Robot lineup and Impasto study, remain independently playable.
 
-- Add a study manifest beside [the player](../release-2/play/launch.js) with one entry per feature. Record a stable feature key, unique study ID, title, short instruction, build target, required host, evidence, poster key and availability. Use an explicit feature key in [the catalog](../release-2/features.js) so changing an image filename cannot change the level. Give the shrimp and baseline cards feature identities independent of their demo IDs.
+- Add a study manifest beside [the player](../release-2/play/launch.js) with one entry per feature. Record a stable feature key, unique study ID, title, short instruction, build target, required host, evidence, poster key and availability. Use an explicit feature key in [the catalog](../release-2/features.js) so changing an image filename cannot change the level. Keep the shrimp study separate. Baseline alone shares its demo ID and standalone IFF.
 - Generate the launch data in [staging](../release-2/play/stage.mjs) from this manifest and the build outputs. Remove the hand-maintained demo substitutions and the two special cases for fixture files. Keep each new web study in its own compressed, content-addressed file. Fetch only the selected study while the rows open.
 - Separate availability from [card visibility](../release-2/visibility.js). **Play** requires the complete interaction in the web build. **Watch on Android** or **Watch desktop capture** opens a recording from the real study on that host. Name the source platform explicitly. Pending studies offer no launch. A failed load offers retry, the screenshot and return to the grid. Never substitute a regular level.
 - Keep **Demos** and **Features in action** on the separate playable page with independent counts. Keep one condo walkthrough, preserve disabled entries in JSON and leave search, filters and the PILOT demo link intact. A study gets one feature card and no duplicate entry in Demos.

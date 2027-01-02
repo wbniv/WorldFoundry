@@ -1,10 +1,15 @@
 | Date | Change |
 |------|--------|
+| [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/b9071ccee) | Resize the center pine live and show the zForth scale mailbox writes on the release card |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/d136b967b) | Verify touch launches and card restoration at three study positions |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/7fcb2fb99) | Add ten host studies, wire live player controls and gate the two Android sessions |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/2bb256be1) | Plan a dedicated World Foundry study for every playable feature card |
 
 <!--history-meta v1
+b9071ccee	author	Will Norris
+b9071ccee	added	1
+b9071ccee	deleted	1
+b9071ccee	files	1
 d136b967b	author	Will Norris
 d136b967b	added	4
 d136b967b	deleted	1

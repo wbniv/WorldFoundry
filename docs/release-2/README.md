@@ -52,7 +52,7 @@ Visible demo IDs select their own standalone IFFs. Each interactive feature has 
 
 Build the [dedicated levels](../../wflevels/feature_studies/) before staging. Run `python3 wflevels/build-study.py` with Blender and the level tools installed to build all 34 studies, including the two Android studies. Pass one or more IDs to build just those. For an incremental build use `task levels-build -- --only study_saturn,study_fan`. Each optional producer writes its standalone IFF to `build/feature-studies/`.
 
-The local gallery has 72 demos and 32 browser studies. The catalog's `buttons` entries bind the shared player's on-screen controls to each study's actual inputs. **Remote lighthouse** and **Spectrum garden** need paired Android sessions. Their levels and covers are available for testing. Leave their web entries disabled until the [TV checks](../../wflevels/feature_studies/README.md#android-tv) are complete.
+The local gallery has 72 demos and 32 playable features. Baseline level opens the [actual starter level](../../wflevels/baseline/README.md) shared with the Baseline demo. First footprint remains disabled in the catalog. The other 31 features have dedicated browser studies. The catalog's `buttons` entries bind the shared player's on-screen controls to each study's actual inputs. **Remote lighthouse** and **Spectrum garden** need paired Android sessions. Their levels and covers are available for testing. Leave their web entries disabled until the [TV checks](../../wflevels/feature_studies/README.md#android-tv) are complete.
 
 After changing a study, recapture it from the web runtime and check the opening composition and controls. For example, run the following from the repository root.
 

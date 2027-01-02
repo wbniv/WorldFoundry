@@ -84,10 +84,10 @@ def test_gallery_art_and_languages():
     titles = set()
     artwork = set()
     studies = json.loads((SITE / 'play/studies.json').read_text())
+    images.update(studies)
     for category, title, _, filename, kind, description, *study in data['features']:
         if study:
-            assert study[0] in studies
-            images.add(study[0])
+            assert study[0] in studies or (title == 'Baseline level' and study == ['baseline'])
         assert title not in titles
         titles.add(title)
         assert kind and description.strip(), title
@@ -160,6 +160,11 @@ def test_playable_cards():
         const assigned = new Set();
         for (const [,title,,,,,id] of features) {
             if (!id) continue;
+            if (title==='Baseline level') {
+                assert.equal(id,'baseline');
+                assert(demos[id]);
+                continue;
+            }
             assert(studies[id],title);
             assert(!Object.hasOwn(demos,id),title);
             assert(!assigned.has(id),title);
@@ -168,8 +173,10 @@ def test_playable_cards():
             assert(recipes[id].inputs.includes('wflevels/feature_studies/'+id+'.py'),id);
             assert(fs.existsSync('docs/release-2/media/'+id+'.webp'),id);
         }
-        assert.equal(assigned.size,34);
-        assert.deepEqual(assigned,new Set(Object.keys(studies)));
+        assert.equal(assigned.size,33);
+        assert.equal(studies.study_footprint.enabled,false);
+        assert.equal(studies.study_footprint.replacedBy,'baseline');
+        assert.deepEqual(assigned,new Set(Object.keys(studies).filter(id=>!studies[id].replacedBy)));
         const studyId = title => features.find(row=>row[1]===title)[6];
         assert.equal(studyId('Backface culling'),'study_fan');
         assert.equal(studyId('Browser player'),'study_courier');
@@ -186,7 +193,7 @@ def test_study_posters_and_recipes():
     recipes = json.loads((ROOT / 'wflevels/build-levels.json').read_text())['optional']
     for name, row in studies.items():
         if not row['enabled']:
-            assert row['host'] == 'Android TV'
+            assert row.get('host') == 'Android TV' or row.get('replacedBy') == 'baseline'
         else:
             assert row['buttons'] and set(row['buttons']) <= {'ArrowUp', 'ArrowDown', 'Space'}
         recipe = recipes[name]

@@ -319,7 +319,8 @@
   },
   "study_footprint": {
     "title": "First footprint",
-    "enabled": true,
+    "enabled": false,
+    "replacedBy": "baseline",
     "description": "A robot stands on a measuring grid beside a single orange block.",
     "hint": "Walk with ← →. Jump onto the block with Space. ↑ shows a side view. ↓ returns to the start.",
     "buttons": {
