@@ -1615,11 +1615,18 @@
     "source_hash": "3095e7cdd9d635a424b7187fa05c1d3b5aee909c4e54ebf0d86e1ef7cbbcde1f"
   },
   "snowgoons": {
-    "output_hash": "4877be9ea1bfa0216fde862318ce57a6426e65584746e167758378c517f8a3ae",
-    "quality": 86,
-    "source": "docs/diagnostics/snowgoons-one-acre-2026-11-13/after-opening.png",
-    "source_hash": "2b93c74582d230d081661c6ce32d566bbfade74aacf365401bf9a723fcb60349",
-    "width": 860
+    "crop": "748x388+406+54",
+    "input_hashes": {
+      "wflevels/snowgoons-standalone.iff": "7929108da03238efe547e995586442e8e4700865d4561268bd9b0a3543990673"
+    },
+    "inputs": [
+      "wflevels/snowgoons-standalone.iff"
+    ],
+    "output_hash": "6532a606de62f66ba2d065f0fdf972e7784066984709416b92d8303b94534d1b",
+    "quality": 94,
+    "source": "docs/diagnostics/snowgoon-2026-11-14/opening.png",
+    "source_hash": "786a2fde26417daf7c687059da21926a48aeb54054bd04b15f9575a6d9a28724",
+    "width": 748
   },
   "snowgoons-blender": {
     "output_hash": "81c9562a2aac2042a16b176315027d9a7440e77b3197bf3b9d33625f5129e088",

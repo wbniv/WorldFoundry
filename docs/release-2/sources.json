@@ -985,9 +985,11 @@
     ]
   },
   "snowgoons": {
-    "quality": 86,
-    "source": "docs/diagnostics/snowgoons-one-acre-2026-11-13/after-opening.png",
-    "width": 860
+    "crop": "748x388+406+54",
+    "inputs": ["wflevels/snowgoons-standalone.iff"],
+    "quality": 94,
+    "source": "docs/diagnostics/snowgoon-2026-11-14/opening.png",
+    "width": 748
   },
   "snowgoons-blender": {
     "quality": 90,

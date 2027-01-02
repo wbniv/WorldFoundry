@@ -50,7 +50,7 @@ const demos = {
   "study_reeds": ["Scenes", "Spectrum garden", "Eight colored reeds over still water, one for each part of the sound from bass to treble. Watch them sway and glow."],
   "moon_site01": ["Scenes", "Lunar South Pole", "Explore a landing site with vehicles, a launch sequence and a minimap."],
   "condo_639_640": ["Scenes", "Condo walkthrough", "Walk through two apartments or take the guided tour. Try touch controls and compare a motorised shade with mesh, rain and solar inserts."],
-  "snowgoons": ["Games", "Snowgoons", "Meet a rigged snowgoon in a one-acre backyard."],
+  "snowgoons": ["Games", "Snowgoons", "Find the two-headed snowgoon in a snowy one-acre backyard."],
   "snowgoons-blender": ["Games", "Snowgoons in Blender", "Compare the Blender export with the original backyard."],
   "qbert_practice": ["Games", "Q*bert practice", "Practice hopping from cube to cube on a stepped pyramid."],
   "marble-madness": ["Games", "Marble Madness", "Roll a marble down a course of slopes and ledges."],
