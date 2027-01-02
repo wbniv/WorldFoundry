@@ -2466,6 +2466,13 @@ tasks:
       - scripts/in-linux-container.sh scripts/build-wf-game-container.sh
       - scripts/in-linux-container.sh python3 -m pytest -q -p no:cacheprovider tests/test_rigid_bodies.py
 
+  test-ragdoll:
+    desc: "Ragdoll actors in the real engine: builds the test levels in the Blender container and the engine in the Linux container, then runs tests/test_ragdoll.py"
+    cmds:
+      - WF_CONTAINER_IMAGE=blender scripts/in-linux-container.sh tests/fixtures/ragdoll/build.sh
+      - scripts/in-linux-container.sh scripts/build-wf-game-container.sh
+      - scripts/in-linux-container.sh python3 -m pytest -q -p no:cacheprovider tests/test_ragdoll.py
+
   gen-oas-headers:
     desc: "Regenerate wfsource/source/oas/*.ht + objects.{c,e,h} from .oas sources (builds prep if absent)"
     cmds:

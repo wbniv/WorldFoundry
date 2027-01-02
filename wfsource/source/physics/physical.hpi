@@ -239,6 +239,15 @@ PhysicalAttributes::JoltMakeRigid(const JoltRigidConfig& config)
         _colSpace.UnExpMin(), _colSpace.UnExpMax(), config);
 }
 
+INLINE const char*
+PhysicalAttributes::JoltMakeRagdoll(uint32_t mesh, const uint8_t* rig, size_t rigBytes, float friction, float elasticity)
+{
+    JoltBodyDestroy(_joltRigidID);
+    const char* problem = nullptr;
+    _joltRigidID = JoltBodyCreateRagdoll(mesh, rig, rigBytes, _position, Rotation(), LinVelocity(), friction, elasticity, problem);
+    return _joltRigidID == kJoltInvalidBodyID ? problem : nullptr;
+}
+
 INLINE void
 PhysicalAttributes::JoltMakeStaticMesh(const JoltMeshVertex* verts, int vertCount,
                                         const JoltMeshFace*   faces, int faceCount)

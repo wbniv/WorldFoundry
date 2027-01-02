@@ -138,6 +138,9 @@ public:
     void JoltMakeRigid(const JoltRigidConfig& config);
     uint32_t JoltRigidID() const { return _joltRigidID; }
     void JoltSyncFromRigid();
+    // A figure of jointed rigid bodies; JoltRigidID() is then its root part.
+    // Returns why it failed, or null.
+    const char* JoltMakeRagdoll(uint32_t mesh, const uint8_t* rig, size_t rigBytes, float friction, float elasticity);
     // A body that follows this actor and pushes or carries rigid bodies.
     void JoltMakeKinematic();
     // Pass a pose or speed set from outside the physics step on to Jolt.

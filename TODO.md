@@ -2,7 +2,7 @@
 
 ## Open
 
-- [wip T5] **Reusable Jolt physics, then Ragdoll Pile on top of it.** Rigid box and ball actors, then ragdoll actors, then 160 figures as `study_ragdoll_pile`. Will approved the engine changes on 2 January. Step A (rigid bodies, Block stack) is done; step B (ragdoll actors) is next, in worktree `reusable-jolt`. [Interface](docs/plans/2027-01-02-jolt-interface.md) · [study](docs/plans/2027-01-02-feature-studies.md#ragdoll-pile)
+- [wip T5] **Reusable Jolt physics, then Ragdoll Pile on top of it.** Rigid box and ball actors, then ragdoll actors, then 160 figures as `study_ragdoll_pile`. Will approved the engine changes on 2 January. Steps A (rigid bodies, Block stack) and B (ragdoll actors) are done; step C (level-sized limits, three cores, the study) is next, in worktree `reusable-jolt`. [Interface](docs/plans/2027-01-02-jolt-interface.md) · [study](docs/plans/2027-01-02-feature-studies.md#ragdoll-pile)
 
 - [ ] Decide whether to keep the **About sheets** card on the World Foundry 2.0 release page. Review [Cabinet of wonders](docs/plans/2027-01-02-feature-studies.md) alongside the card.
 

@@ -1894,6 +1894,7 @@ Actors with `wf_Mobility = 'Physics'` are driven by [Jolt's `CharacterVirtual`](
 | `Follow` | Follows another actor | Trailing camera, second-player |
 | `Rigid box` | Jolt: gravity, collisions and spin. The shape is the actor's box | Crates, blocks, debris |
 | `Rigid ball` | The same, with a ball as wide as the longest side of the box | Thrown or rolling balls |
+| `Ragdoll` | Jolt: a jointed figure of rigid bodies. The mesh carries the rig | Limp or falling people, animals and machines |
 
 #### Rigid bodies (2027-01-02)
 
@@ -1905,6 +1906,17 @@ Set `Mobility` to `Rigid box` or `Rigid ball` and give the actor a `Mass` above 
 - **Templates.** Mark the actor `Template Object` and spawn it with `spawn-template`. Writing 0 to `INDEXOF_ALIVE` removes the actor and its body.
 - **The player walks through them.** `Physics` characters collide only with static ground for now.
 - **Inactive rooms.** Jolt keeps simulating a body in an inactive room, but its actor is not updated until the room is active again.
+
+#### Ragdolls (2027-01-02)
+
+One actor is one whole figure. Set `Mobility` to `Ragdoll` and give the mesh a `wf_pose` armature and a `wf_ragdoll` rig. The rig lists each bone's mass, its boxes and capsules, and the limits and motor of its joint. The format is at the top of [`ragdoll_chunk.py`](../wftools/wf_blender/ragdoll_chunk.py), and [`figure.py`](../wflevels/feature_studies/figure.py) draws a figure's mesh and armature from its rig. The [ragdoll test level](../tests/fixtures/ragdoll/ragdoll.py) uses Jolt's 23-part human and a four-part doll. The [asset converter](../wftools/jolt_assets/README.md) makes a rig from a Jolt sample file.
+
+- **The actor is the pelvis.** Its position, rotation and speed are those of the root bone. Put the mesh origin there. Writing these mailboxes moves, turns or throws the whole figure at once.
+- **Poses.** A rig can hold numbered poses. Write a number to `INDEXOF_KEYFRAME` and the figure takes that pose at once and its joint motors hold it, like a stiff toy. Write -1 and it goes limp, which is how every figure starts. A pose turns the limbs only. Turn the actor to lay it down.
+- **Mass, friction and elasticity.** Masses come from the rig, so `Mass` on the actor is ignored. `Surface Friction` and `Vertical Elasticity` apply to every part, as for a rigid box.
+- **Sharing.** Figures with the same mesh share one rig. Each one still has its own bodies: a human takes 23 of the world's 1,024, so about 40 fit.
+- **Templates and the ground** work as for rigid bodies.
+- **The mesh bends by its joints only.** Shape keys and the wave stage cannot be combined with a ragdoll, and a script must not also call `deform-block` on it.
 
 #### A gravity-free swimmer or flyer on `CharacterVirtual` (aquarium, 2026‑09‑30)
 

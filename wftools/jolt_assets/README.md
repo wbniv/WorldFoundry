@@ -22,6 +22,16 @@ tool=build/jolt-pile/tools/wf_jolt_assets
 
 Rig preparation follows Jolt's sample loader for parent indices, stabilization and constraint priorities. Placement, collision layers, instance groups and playback belong to the consuming level and runtime. These outputs are intermediate assets. Cross-target loading and IFF integration still need verification. Preserve the vendored LICENSE and Assets/LICENSE when distributing the sample data.
 
+## Make a ragdoll for a level
+
+`figure` writes the JSON rig that a Blender level gives to a [Ragdoll actor](../../docs/level-building.md#ragdolls-2027-01-02): shapes, masses, joint limits, motors and poses. It turns Jolt's Y-up data to World Foundry's Z-up and puts the origin at the root bone. It fails if a pose stretches a bone by more than 1 cm. This made [human.json](../../wflevels/feature_studies/human.json):
+
+```sh
+"$tool" figure "$assets/Human.tof" wflevels/feature_studies/human.json "$assets"/Human/dead_pose{1,2,3,4}.tof
+```
+
+The file also lists the turn that each pose gives the root, in `roots`. A level applies it by turning the actor.
+
 ## Time Jolt on a Chromecast
 
 [device_bench/build.sh](device_bench/build.sh) packs the rig, one pose and Terrain2 into a small app that times boxes and figures on one and three cores. Run it through the device coordinator and capture a frame once it says DONE. It is temporary: uninstall it afterwards. [Results from cast1](../../docs/plans/2027-01-02-jolt-interface.md#what-cast1-can-carry).

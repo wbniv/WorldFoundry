@@ -40,6 +40,7 @@ enum
 	MOBILITY_VEHICLE,   // Jolt VehicleConstraint + WheeledVehicleController
 	MOBILITY_RIGID_BOX, // Jolt moves the actor; its collision box is the shape
 	MOBILITY_RIGID_BALL,// the same with a ball as wide as the box
+	MOBILITY_RAGDOLL,   // Jolt moves a jointed figure; its mesh carries the rig (RAGD)
 	MOBILITY_MAX
 };
 

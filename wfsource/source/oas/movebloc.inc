@@ -25,7 +25,7 @@ PROPERTY_SHEET_HEADER(Movement,DEFAULT_MOVEMENT_PROPSHEET)
 
 	TYPEENTRYINT32(MovementClass,Movement Class, 0, 100, @e0(OASNAME@+_KIND)@-, , SHOW_AS_NUMBER,,1)
         @* kts note: the Mobility type list must be kept in sync with enumeration in oas/movement.h
-	TYPEENTRYINT32(Mobility,, 0, 7, DEFAULT_MOBILITY, "Anchored|Physics|Path|Camera|Follow|Vehicle|Rigid box|Rigid ball", SHOW_AS_DROPMENU,,DEFAULT_MOBILITY_ENABLE_EXPR)
+	TYPEENTRYINT32(Mobility,, 0, 8, DEFAULT_MOBILITY, "Anchored|Physics|Path|Camera|Follow|Vehicle|Rigid box|Rigid ball|Ragdoll", SHOW_AS_DROPMENU,,DEFAULT_MOBILITY_ENABLE_EXPR)
   	TYPEENTRYFIXED32(Mass,,FIXED32(0),FIXED32(100),FIXED32( DEFAULT_MASS ))
 	TYPEENTRYBOOLEAN(Moves Between Rooms,,DEFAULT_MOVESBETWEENROOMS,,,"Mobility!=0")
 	TYPEENTRYINT32(Movement Mailbox,, 0, 3999, 1, "", SHOW_AS_NUMBER,,"Mobility!=0")

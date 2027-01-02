@@ -202,6 +202,11 @@ public:
 
 	// room transitions
 	virtual void BindAssets(Memory& memory);					// bind into current room
+#ifdef PHYSICS_ENGINE_JOLT
+	void MakeRagdoll();						// once, when the mesh is loaded
+	void ShowRagdoll();						// skin the mesh to the solved figure
+	bool IsRagdoll() const;
+#endif
 	virtual void UnBindAssets();				// unbind, get rid of all transient assets
 	virtual bool AssetsBound() const { return _renderActor != NULL; }
 
@@ -300,6 +305,7 @@ protected:
 
 	PhysicalAttributes			_physicalAttributes;
 	RenderActor*				_renderActor;
+	Memory*						_meshMemory = nullptr;	// a ragdoll's own mesh, freed when it unbinds
 
 	// Per-actor non-uniform render scale. Default (1,1,1). Initialised from
 	// the OAS x_scale/y_scale/z_scale fields at level load (if non-zero) and

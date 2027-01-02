@@ -45,7 +45,9 @@ fi
 [ -d /src/engine ] || { echo "run inside the container (repo at /src)" >&2; exit 2; }
 
 mkdir -p "$out/src" "$out/build"
-rsync -a -m --delete \
+# A copied file gets the time of the copy, not of the edit. Otherwise a source saved
+# while the previous build was compiling looks older than its object and stays stale.
+rsync -a --no-times --checksum -m --delete \
     --exclude '/.git' --exclude '/.worktrees' --exclude '/.claude' --exclude '/build*' \
     --exclude '/cmake-build-*' --exclude '/android' \
     --include '/docs/' --include '/docs/**/' --include '/wflevels/' --include '/wflevels/**/' \

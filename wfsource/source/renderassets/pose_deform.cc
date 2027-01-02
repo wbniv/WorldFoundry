@@ -18,9 +18,7 @@ constexpr float Tau = 6.28318530718f;
 
 // Rotations expressed in mesh space about each joint's bind pivot. Composing
 // parent * local yields the pose times inverse bind without a per-vertex inverse.
-struct Transform {
-    Point columns[3] = {{1,0,0}, {0,1,0}, {0,0,1}};
-    Point translation = {};
+struct Transform : JointTransform {
     Point Rotate(Point p) const {
         return Add(Add(Scale(columns[0], p[0]), Scale(columns[1], p[1])), Scale(columns[2], p[2]));
     }
@@ -145,6 +143,31 @@ bool PoseEvaluator::Bind(const PoseData& data, const MorphData* morph)
     return true;
 }
 
+static Point Skin(const PoseBinding& b, const Transform* joints, Point p)
+{
+    Point v = p;
+    // Blend displacements so the zero pose preserves rest bits.
+    for (int k = 0; k < 4; ++k) {
+        if (!b.weights[k]) continue;
+        const Point posed = joints[b.joints[k]].Apply(p);
+        v = Add(v, Scale(Add(posed, Scale(p, -1)), b.weights[k]/255.f));
+    }
+    return v;
+}
+
+bool PoseEvaluator::EvaluateJoints(const JointTransform* joints, int count)
+{
+    if (!_data || !joints || !count || count != int(_data->joints.size()) || _data->morph || !_data->wave.empty())
+        return false;
+    Transform transforms[PoseMaxJoints];
+    for (int j = 0; j < count; ++j) static_cast<JointTransform&>(transforms[j]) = joints[j];
+    for (size_t i = 0; i < _positions.size(); ++i) {
+        const float* p = &_data->rest[3*i];
+        _positions[i] = Skin(_data->skin[i], transforms, {p[0], p[1], p[2]});
+    }
+    return true;
+}
+
 bool PoseEvaluator::Evaluate(const float* c, int count)
 {
     if (!_data || !_data->Accepts(c, count)) return false;
@@ -169,15 +192,7 @@ bool PoseEvaluator::Evaluate(const float* c, int count)
     for (size_t i = 0; i < _positions.size(); ++i) {
         const Point p = {(*source)[3*i], (*source)[3*i+1], (*source)[3*i+2]};
         Point v = p;
-        if (!d.skin.empty()) {
-            const auto& b = d.skin[i];
-            // Blend displacements so the zero pose preserves rest bits.
-            for (int k = 0; k < 4; ++k) {
-                if (!b.weights[k]) continue;
-                const Point posed = transforms[b.joints[k]].Apply(p);
-                v = Add(v, Scale(Add(posed, Scale(p, -1)), b.weights[k]/255.f));
-            }
-        }
+        if (!d.skin.empty()) v = Skin(d.skin[i], transforms, p);
         if (!d.wave.empty()) {
             const auto& w = d.wave[i];
             v = Add(v, Scale(w.displacement, sine*w.cosine - cosine*w.sine));

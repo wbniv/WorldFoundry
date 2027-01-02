@@ -22,6 +22,8 @@
 enum class DeformKind : uint8_t { Fish = 1, Fin, Swim, Jelly, Lion, Dfrm, Morph, Pose };
 enum class DeformStatus : uint8_t { Ok = 0, NoMetadata = 1, OtherKindBound = 2, Clamped = 3, NotFinite = 4, BadInput = 5 };
 
+namespace wf_render { struct JointTransform; }
+
 struct DeformTarget {                   // everything a deformer may touch
     Vertex3D* vertices; int count;      // writable list: the actor streams, as before
     RenderObject3D& object;             // metadata (LRIG, DFRM, MRPH), faces and side effects (lion palette, primitives)
@@ -44,6 +46,8 @@ public:
     // depend on its span (min-x, max-x), which is model metadata.
     virtual DeformStatus Bind(const DeformTarget&, const float* channels, int n) = 0;
     virtual DeformStatus Pose(const DeformTarget&, const float* channels, int n) = 0;
+    // Skin from solved joints instead of channels (Pose only).
+    virtual DeformStatus PoseJoints(const DeformTarget&, const wf_render::JointTransform*, int /*n*/) { return DeformStatus::BadInput; }
     // Values for the caller to publish (DFRM: wrap centre, tail tip). Returns the count.
     virtual int Outputs(float* /*out*/, int /*max*/) const { return 0; }
 };

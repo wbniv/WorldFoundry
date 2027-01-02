@@ -608,3 +608,14 @@ DeformStatus RenderActor3D::Deform(DeformKind kind, const float* channels, int n
     }
     return _deformer->Pose(target, channels, n);
 }
+DeformStatus RenderActor3D::DeformJoints(const wf_render::JointTransform* joints, int n)
+{
+    const auto* pose = _object.GetPose();
+    if (!pose || pose->morph || !pose->wave.empty() || n != int(pose->joints.size())) return DeformStatus::NoMetadata;
+    if (!_deformer) {       // bind through the channel path once
+        const float rest[wf_render::PoseMaxChannels] = {};
+        const DeformStatus status = Deform(DeformKind::Pose, rest, pose->Channels());
+        if (status != DeformStatus::Ok) return status;
+    }
+    return _deformer->PoseJoints({_object.GetWrittableVertexList(), _object.GetVertexCount(), _object, 0, nullptr}, joints, n);
+}

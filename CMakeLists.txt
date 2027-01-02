@@ -811,6 +811,7 @@ if(WF_PHYSICS_ENGINE STREQUAL "jolt")
     list(APPEND WF_SOURCES
         ${STUB_SRC}/physics_jolt.cc
         ${SRC}/physics/jolt/jolt_backend.cc
+        ${SRC}/physics/jolt/jolt_ragdoll.cc
     )
     list(APPEND WF_INCLUDES ${JOLT_DIR})
     list(APPEND WF_DEFS PHYSICS_ENGINE_JOLT NDEBUG)

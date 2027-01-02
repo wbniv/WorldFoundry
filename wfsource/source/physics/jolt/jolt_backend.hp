@@ -38,6 +38,30 @@ uint32_t JoltBodyCreateRigid(const Vector3& pos, const Euler& rot,
 uint32_t JoltBodyCreateKinematic(const Vector3& pos, const Euler& rot,
                                  const Vector3& minPt, const Vector3& maxPt);
 
+// ---------------------------------------------------------------------------
+// Ragdolls: one handle for a whole jointed figure. The handle's position,
+// rotation and speed are those of the root part (the pelvis). Writing them
+// moves, turns or throws the entire figure; JoltBodyDestroy releases it all.
+struct JoltJoint { float columns[3][3], translation[3]; };
+static constexpr int kJoltRagdollMaxParts = 30;
+
+// `mesh` identifies the rig: living figures with the same mesh share it, and
+// then `bytes` (the mesh's RAGD chunk) may be null. On failure returns
+// kJoltInvalidBodyID and sets `problem`. The figure starts limp, at bind.
+bool JoltRagdollHasRig(uint32_t mesh);
+uint32_t JoltBodyCreateRagdoll(uint32_t mesh, const uint8_t* bytes, size_t size,
+                               const Vector3& pos, const Euler& rot, const Vector3& velocity,
+                               float friction, float elasticity, const char*& problem);
+
+// Take pose `pose` at once and hold it with the joint motors, without moving
+// the root. Pose -1 lets go. False when the rig has no such pose.
+bool JoltRagdollSetPose(uint32_t handle, int pose);
+int  JoltRagdollGetPose(uint32_t handle);       // -1 when limp
+
+// Fill one skinning transform per part, relative to the root, in POSE joint
+// order. Returns the number of parts.
+int JoltRagdollGetJoints(uint32_t handle, JoltJoint (&joints)[kJoltRagdollMaxParts]);
+
 // Create an immovable body (world geometry, platforms).
 uint32_t JoltBodyCreateStatic(const Vector3& pos, const Euler& rot,
                                const Vector3& minPt, const Vector3& maxPt);

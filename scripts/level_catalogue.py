@@ -35,7 +35,7 @@ def inspect(data):
     shaders = parts.get(b'MSHD', b'')
     codes = {tag.decode() for tag, *_ in chunks(shaders, 0, len(shaders))}
     extras = sorted(tag.decode().strip() for tag in parts if tag in
-                    (b'NORM', b'POSE', b'DFRM', b'MRPH', b'LRIG', b'UV2 ', b'OPAC'))
+                    (b'NORM', b'POSE', b'RAGD', b'DFRM', b'MRPH', b'LRIG', b'UV2 ', b'OPAC'))
     return dict(vertices=len(verts), triangles=lit+prelit, lit=lit, prelit=prelit,
                 bends=bends, slots=len(materials), textured_slots=sum(bool(f & 2) for f in materials),
                 features=extras, shaders=sorted(codes or {'STND'}))

@@ -814,6 +814,17 @@ def _encode_mesh_iff(blobj, filepath: str) -> bytes:
         except ImportError:
             import pose_chunk
         pose = pose_chunk.collect(blobj)
+    ragdoll = b''
+    if blobj.get('wf_ragdoll'):
+        try:
+            from . import ragdoll_chunk
+        except ImportError:
+            import ragdoll_chunk
+        arms = [m.object for m in blobj.modifiers if m.type == 'ARMATURE']
+        names = [b.name for b in pose_chunk.joint_order(arms[0])] if pose is not None and arms else []
+        if pose is not None and (pose[1] or blobj.data.shape_keys):
+            raise ValueError(f"{blobj.name}: a ragdoll mesh bends by its joints only, without a wave or shape keys")
+        ragdoll = _write_iff_chunk('RAGD', ragdoll_chunk.collect(blobj, pose[0] if pose is not None else [], names))
 
     # DFRM: per-vertex binding is part of the vertex identity,
     # like LRIG; offsets are computed from the final positions after the merge.
@@ -1080,7 +1091,7 @@ def _encode_mesh_iff(blobj, filepath: str) -> bytes:
     inner = (
         _write_iff_chunk('VRTX', bytes(vrtx)) + norm_chunk + uv2_chunk + lrig +
         _write_iff_chunk('MATL', matl) + opac + mshd +
-        _write_iff_chunk('FACE', bytes(face_data)) + dfrm_chunk_bytes + mrph_chunk_bytes + pose_bytes
+        _write_iff_chunk('FACE', bytes(face_data)) + dfrm_chunk_bytes + mrph_chunk_bytes + pose_bytes + ragdoll
     )
     return _write_iff_chunk('MODL', inner)
 
@@ -1678,6 +1689,9 @@ def export_scene_to_lev(context, filepath: str, mesh_dir: str = "") -> tuple[boo
                 and not float(o.get(_prop_key("Mass"), 0)) > 0]
     if massless:
         return False, "Export refused: a rigid body needs a Mass above zero: " + ", ".join(massless)
+    boneless = [o.name for o in objects if o.get(_prop_key("Mobility")) == "Ragdoll" and not o.get("wf_ragdoll")]
+    if boneless:
+        return False, "Export refused: a Ragdoll needs a mesh with a rig (wf_ragdoll): " + ", ".join(boneless)
 
     level_dir = os.path.dirname(filepath)
     mesh_out_dir = mesh_dir or level_dir          # where per-mesh .iff files land

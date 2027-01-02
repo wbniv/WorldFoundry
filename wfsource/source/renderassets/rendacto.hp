@@ -88,6 +88,8 @@ public:
 	// have nothing to deform.
 	virtual DeformStatus Deform(DeformKind /*kind*/, const float* /*channels*/, int /*n*/, double /*time*/ = 0, const float* /*worldRotation*/ = nullptr) { return DeformStatus::NoMetadata; }
 	// Values the bound deformer publishes (DFRM: wrap centre, tail tip); returns the count.
+	// Skin a POSE mesh from joints that physics has solved.
+	virtual DeformStatus DeformJoints(const wf_render::JointTransform* /*joints*/, int /*n*/) { return DeformStatus::NoMetadata; }
 	virtual int DeformOutputs(float* /*out*/, int /*max*/) const { return 0; }
 	// The per-species entry points: adapters that pack their arguments as channels.
 	void SetJellyDeformation(float contraction, float phase, float pitchLag, float rollLag)
@@ -152,6 +154,7 @@ public:
 	virtual void SetActorScale(const Vector3& scale) { _scale = scale; }
 	virtual void SetPlantGeometry(const plantgrowth::Chunk& chunk, float age, float phase, unsigned generation, bool sway, bool publish, bool textured);
 	virtual DeformStatus Deform(DeformKind kind, const float* channels, int n, double time = 0, const float* worldRotation = nullptr);
+	virtual DeformStatus DeformJoints(const wf_render::JointTransform* joints, int n);
 	virtual int DeformOutputs(float* out, int max) const { return _deformer ? _deformer->Outputs(out, max) : 0; }
 #if DO_VALIDATION
 	virtual void _Validate() const;

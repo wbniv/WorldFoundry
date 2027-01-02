@@ -1,0 +1,42 @@
+// jolt_ragdoll.hp — the RAGD mesh chunk turned into Jolt ragdoll settings.
+// Internal to the Jolt backend: it exposes Jolt types.
+//
+// Everything in RAGD v1 is little-endian and in mesh coordinates at bind, the
+// same space as VRTX and POSE. Written by wftools/wf_blender/ragdoll_chunk.py:
+//   u32 version 1, parts, poses, 0
+//   per part, in POSE joint order:
+//     i32 parent; f32 pivot[3], mass; u32 mask of parts it never touches; u32 shapes
+//     f32 parent twist[3], plane[3], own twist[3], plane[3]
+//     f32 swing normal, swing plane, twist min, twist max (radians), friction torque
+//     f32 motor frequency, damping, torque
+//     per shape: u32 kind (0 box, 1 capsule); f32 at[3], turn[4] xyzw, size[3]
+//       (box: half extents; capsule along its Y: half length, top and bottom radius)
+//   per pose: f32 turn[4] per part, away from bind; the root's is identity
+#pragma once
+#ifdef PHYSICS_ENGINE_JOLT
+
+#include <cstddef>
+#include <cstdint>
+#include <memory>
+#include <vector>
+
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wunused-parameter"
+#pragma GCC diagnostic ignored "-Wmissing-field-initializers"
+#include <Jolt/Jolt.h>
+#include <Jolt/Physics/Ragdoll/Ragdoll.h>
+#pragma GCC diagnostic pop
+
+struct RagdollRig
+{
+    // Each part's own frame is the mesh frame at bind, so a part's world
+    // transform is also its skinning transform.
+    JPH::Ref<JPH::RagdollSettings> settings;
+    std::vector<std::vector<JPH::Mat44>> poses;     // per pose: part to root part
+};
+
+// Null, with the reason, when the chunk is invalid.
+std::shared_ptr<const RagdollRig> ParseRagdoll(const uint8_t* bytes, size_t size, JPH::ObjectLayer layer,
+                                               const char*& reason);
+
+#endif // PHYSICS_ENGINE_JOLT

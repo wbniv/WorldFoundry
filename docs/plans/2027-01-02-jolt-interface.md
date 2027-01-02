@@ -104,7 +104,7 @@ For Block stack, place nine instances of one box definition, give the visible fl
 | Existing levels, old engine against new at frame 200: SMB 1-1 and 1-2, Snowgoons, Moon Site 01, Baseline, and Thai Reef at frame 60 with a fixed seed | Same pixels, except for the frame-rate digits in Baseline and Thai Reef, which also differ between two runs of the old engine |
 | Block stack from its IFF alone on desktop | Low hit, high hit, miss and ten resets pass |
 | Block stack in the gallery | Taps on two rows, Fire, aim and Reset pass. The separate simulation module is deleted |
-| Web engine | 12 KB larger, all four release checks pass |
+| Web engine | 12 KB larger, all four release checks pass |
 
 What changed from the plan: no script command was needed, because the position, rotation and speed mailboxes already say everything. The physics clock now starts from zero on each level load, so a level runs alike every time. Not done: pause and single-step were not tested separately, and the player still walks through rigid bodies. Block stack has not run on a TV yet (item 9).
 
@@ -112,6 +112,26 @@ What changed from the plan: no script command was needed, because the position, 
 
 4. **Carry the rig in the mesh file.** Store joints, limits, collider shapes, masses and motor settings in a new mesh chunk beside the existing POSE skeleton, written by the [asset converter](../../wftools/jolt_assets/README.md) and the exporter. Share it between every actor that uses the mesh. Name the poses in the same chunk. Check that an engine without this support skips the chunk cleanly.
 5. **One actor owns one figure.** Create its bodies, joints and collision group together, and release joints before bodies. The actor’s position follows the pelvis. Feed solved joint rotations straight into the POSE evaluator. Teleporting moves the whole figure. Run the [reuse test](2027-01-02-feature-studies.md#reusing-a-ragdoll-in-another-level) with the human rig and a smaller one.
+
+**Step B results, 2 January 2027: done on desktop.**
+
+| Check | Result |
+|---|---|
+| [Ragdoll tests](../../tests/test_ragdoll.py) (`task test-ragdoll`), with Jolt's 23-part human and a four-part doll: falling, a held pose and letting go, throwing, sliding down a ramp, moving and turning as one piece, two figures from one template with the first removed, a second load, a pose that does not exist | All pass, also with assertions and the address sanitizer |
+| 120 figures spawned and removed one after another, twice. The world holds 44 | Nothing is left behind |
+| Bad rigs, and a Ragdoll without a rig | The exporter refuses them. The engine stops and names the actor |
+| The same bend from joint turns and from solved joints ([unit test](../../tests/pose_deform.cc)) | Same vertices |
+| Jolt's four sample poses after conversion | Every bone within 0.003 mm of the source |
+| Existing levels with bending characters, old engine against new, one frame with the clock frozen | Walden Ducks: 13 to 47 pixels differ, and 39 or 47 between two runs of the same engine. Gnome Cuckoo Village: 43 pixels when both runs drew the same random view |
+| Existing mesh tests, `static_model_sharing` and `deformer_golden` | Pass, run against the main checkout’s level meshes |
+| Web engine | Builds and passes its four release checks. Not yet run in a browser with a ragdoll |
+| A reader without this support | The mesh loader has no code for the new chunk and skips it, as every ragdoll mesh shows |
+
+Differences from the plan:
+
+- **Poses have numbers, not names.** The level script picks one through the existing `KEYFRAME` mailbox, which did nothing before. Nothing read the names.
+- **Joint and shape data are stored in our own layout,** not Jolt's binary format, so a Jolt update cannot break shipped levels and an artist can write a rig by hand.
+- **A ragdoll owns its mesh memory.** Room memory is freed only as a whole, so the fifth spawned figure stopped the test level. Other spawned actors still leave their mesh behind.
 
 ### Step C · Ragdoll Pile
 

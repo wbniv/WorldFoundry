@@ -20,6 +20,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <cstring>
 #include <map>
 #include <vector>
 
@@ -384,6 +385,24 @@ public:
         if (_lastCount == n && std::equal(c, c + n, _last)) return DeformStatus::Ok;
         if (!_evaluator.Evaluate(c, n) || int(_evaluator.Positions().size()) != t.count)
             return DeformStatus::BadInput;
+        Write(t);
+        std::copy(c, c + n, _last);
+        _lastCount = n;
+        return DeformStatus::Ok;
+    }
+    DeformStatus PoseJoints(const DeformTarget& t, const wf_render::JointTransform* joints, int n) override {
+        // A figure at rest costs nothing.
+        if (_lastCount == JointsPosed && n == int(_lastJoints.size()) &&
+            !std::memcmp(joints, _lastJoints.data(), n * sizeof(*joints))) return DeformStatus::Ok;
+        if (!_evaluator.EvaluateJoints(joints, n) || int(_evaluator.Positions().size()) != t.count)
+            return DeformStatus::BadInput;
+        Write(t);
+        _lastJoints.assign(joints, joints + n);
+        _lastCount = JointsPosed;
+        return DeformStatus::Ok;
+    }
+private:
+    void Write(const DeformTarget& t) {
         const auto& rgb = _evaluator.Colours();
         bool refresh = false;
         for (int i = 0; i < t.count; ++i) {
@@ -397,12 +416,10 @@ public:
         }
         RecomputeFaceNormals(t);
         if (refresh) t.object.RefreshPrimitives();
-        std::copy(c, c + n, _last);
-        _lastCount = n;
-        return DeformStatus::Ok;
     }
-private:
+    enum { JointsPosed = -2 };
     wf_render::PoseEvaluator _evaluator;
+    std::vector<wf_render::JointTransform> _lastJoints;
     float _last[wf_render::PoseMaxChannels];
     int _lastCount = -1;
 };

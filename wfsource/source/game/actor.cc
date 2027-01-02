@@ -30,6 +30,10 @@
 #include <iff/iffread.hp>
 #include <gfx/rendobj3.hp>
 #include <gfx/face.hp>
+#include <renderassets/pose_deform.h>
+#include <algorithm>
+#include <cmath>
+#include <cstdlib>
 #include <vector>
 #ifdef PHYSICS_ENGINE_JOLT
 #include <physics/jolt/jolt_backend.hp>
@@ -120,6 +124,7 @@ MovementHandlerEntry MovementHandlerArray[] =
    { MOBILITY_VEHICLE, &theVehicleHandler},
    { MOBILITY_RIGID_BOX, &theRigidHandler},
    { MOBILITY_RIGID_BALL, &theRigidHandler},
+   { MOBILITY_RAGDOLL, &theRigidHandler},
 #endif
    { -1,NULL}
 };
@@ -399,9 +404,51 @@ Actor::_InitTools()
 
 //============================================================================
 
-void
-Actor::BindAssets(Memory& memory)
+// Room memory is only ever freed as a whole, so a spawned actor's mesh stays in
+// it after the actor has gone. A bending mesh is private to its actor and large,
+// and ragdolls are made to be spawned again and again, so each owns its mesh.
+class MeshMemory : public Memory
 {
+public:
+	MeshMemory() : Memory( MEMORY_NAMED( "Ragdoll mesh" ) ) {}
+	virtual ~MeshMemory() { Clear(); }
+	virtual void* Allocate(size_t size ASSERTIONS( COMMA const char* /*file*/ COMMA int /*line*/) )
+	{
+		_blocks.push_back( std::malloc( size ) );
+		AssertMsg( _blocks.back(), "no memory left for a ragdoll's mesh" );
+		return _blocks.back();
+	}
+	virtual void Free(const void* mem)
+	{
+		const auto block = std::find( _blocks.begin(), _blocks.end(), mem );
+		assert( block != _blocks.end() );
+		std::free( *block );
+		_blocks.erase( block );
+	}
+	virtual void Clear()
+	{
+		for ( void* block : _blocks )
+			std::free( block );
+		_blocks.clear();
+	}
+	virtual bool ValidAllocation(void* memory) { return std::find( _blocks.begin(), _blocks.end(), memory ) != _blocks.end(); }
+	virtual bool Empty() const { return _blocks.empty(); }
+protected:
+	IOSTREAMS( virtual std::ostream& _Print(std::ostream& out) const { return out << "MeshMemory: " << _blocks.size() << " blocks"; } )
+private:
+	std::vector<void*> _blocks;
+};
+
+//==============================================================================
+
+void
+Actor::BindAssets(Memory& roomMemory)
+{
+#ifdef PHYSICS_ENGINE_JOLT
+	if ( IsRagdoll() && !_meshMemory )
+		_meshMemory = new MeshMemory;
+#endif
+	Memory& memory = _meshMemory ? *_meshMemory : roomMemory;
 	assert( ValidPtr( GetMeshBlockPtr() ) );
 	switch( GetMeshBlockPtr()->ModelType )
 	{
@@ -615,6 +662,11 @@ Actor::BindAssets(Memory& memory)
 			}
 		}
 	}
+	if (IsRagdoll())
+	{
+		MakeRagdoll();
+		ShowRagdoll();
+	}
 	if (theLevel->HasRigidBodies())
 		SupportRigidBodies(kind());	// the new body needs its surface again
 #endif
@@ -635,6 +687,66 @@ RequireBody(bool ok, const Actor& actor, const char* problem)
 	snprintf( message, sizeof(message), "Actor %d: %s", int(actor.GetActorIndex()), problem );
 	std::fprintf( stderr, "%s\n", message );
 	_sys_assert( 0, message, __FILE__, __LINE__ );
+}
+
+//============================================================================
+// A ragdoll's rig is a RAGD chunk in its mesh, so its bodies wait for the mesh.
+// They then live as long as the actor, also while its room is not loaded.
+
+bool
+Actor::IsRagdoll() const
+{
+	return _nonStatPlat != &_statPlatData && GetMovementBlockPtr()->Mobility == MOBILITY_RAGDOLL;
+}
+
+void
+Actor::MakeRagdoll()
+{
+	if ( _physicalAttributes.JoltRigidID() != kJoltInvalidBodyID )
+		return;
+	RequireBody( GetMeshBlockPtr()->ModelType == MODEL_TYPE_MESH && GetMeshName() != 0, *this, "a ragdoll needs a mesh" );
+	std::vector<uint8_t> rig;
+	if ( !JoltRagdollHasRig( GetMeshName() ) )
+	{
+		packedAssetID meshID( GetMeshName() );
+		binistream mesh = theLevel->GetAssetManager().GetAssetStream( meshID );
+		RequireBody( mesh.good(), *this, "a ragdoll needs a mesh" );
+		IFFChunkIter model( mesh );
+		while ( rig.empty() && model.BytesLeft() > 0 )
+		{
+			IFFChunkIter* chunk = model.GetChunkIter( HALScratchLmalloc );
+			if ( chunk->GetChunkID().ID() == IFFTAG('R','A','G','D') )
+			{
+				rig.resize( chunk->BytesLeft() );
+				if ( !rig.empty() ) chunk->ReadBytes( rig.data(), int(rig.size()) );
+			}
+			MEMORY_DELETE( HALScratchLmalloc, chunk, IFFChunkIter );
+		}
+		RequireBody( !rig.empty(), *this, "a ragdoll's mesh needs a rig (RAGD)" );
+	}
+	const char* problem = _physicalAttributes.JoltMakeRagdoll( GetMeshName(), rig.data(), rig.size(),
+		GetMovementBlockPtr()->GetSurfaceFriction().AsFloat(), GetMovementBlockPtr()->GetVerticalElasticity().AsFloat() );
+	RequireBody( !problem, *this, problem );
+	JoltBodySetActor( _physicalAttributes.JoltRigidID(), this );
+	theLevel->StartRigidBodies();
+}
+
+void
+Actor::ShowRagdoll()
+{
+	JoltJoint solved[kJoltRagdollMaxParts];
+	const int count = JoltRagdollGetJoints( _physicalAttributes.JoltRigidID(), solved );
+	if ( !count || !AssetsBound() )
+		return;
+	wf_render::JointTransform joints[kJoltRagdollMaxParts];
+	for ( int i = 0; i < count; ++i )
+		for ( int k = 0; k < 3; ++k )
+		{
+			for ( int axis = 0; axis < 3; ++axis )
+				joints[i].columns[axis][k] = solved[i].columns[axis][k];
+			joints[i].translation[k] = solved[i].translation[k];
+		}
+	RequireBody( _renderActor->DeformJoints( joints, count ) == DeformStatus::Ok, *this, "a ragdoll's mesh needs one POSE joint for each rig part" );
 }
 
 //============================================================================
@@ -666,6 +778,8 @@ Actor::UnBindAssets()
 	if(_renderActor && _renderActor != &NULLRenderActor)
 		_renderActor->~RenderActor();
 	_renderActor = NULL;
+	delete _meshMemory;
+	_meshMemory = nullptr;
 	DBSTREAM3(casset << " UnBindAssets: done" << std::endl; )
 }
 
@@ -762,7 +876,7 @@ Actor::Actor( const SObjectStartupData* startupData ) :
 		extern int gDebugPrintActors;
 		if (gDebugPrintActors)
 		{
-			static const char* kMobilityNames[] = {"Anchored","Physics","Path","Camera","Follow","Vehicle","Rigid box","Rigid ball"};
+			static const char* kMobilityNames[] = {"Anchored","Physics","Path","Camera","Follow","Vehicle","Rigid box","Rigid ball","Ragdoll"};
 			int mob = GetMovementBlockPtr()->Mobility;
 			const char* mobStr = (mob >= 0 && mob < MOBILITY_MAX) ? kMobilityNames[mob] : "?";
 			const char* meshStr = "(none)";
@@ -1009,6 +1123,10 @@ void
 Actor::update()
 {
 	DBSTREAM1( cactor << "Actor::update" << std::endl; )
+#ifdef PHYSICS_ENGINE_JOLT
+	if ( IsRagdoll() )
+		ShowRagdoll();
+#endif
 
    assert(GetPhysicalAttributes().HasRunPredictPosition());
 
@@ -1423,6 +1541,10 @@ Actor::ReadSystemMailbox( int boxnum ) const
 
         case EMAILBOX_KEYFRAME:
         {
+#ifdef PHYSICS_ENGINE_JOLT
+            if ( IsRagdoll() )
+                return Scalar( int32( JoltRagdollGetPose( _physicalAttributes.JoltRigidID() ) ) );
+#endif
             UNIMPLEMENTED( "read keyframe mailbox" );
             return Scalar::zero;
         }
@@ -1680,6 +1802,14 @@ Actor::WriteSystemMailbox( int boxnum, Scalar value )
         }
 
         case EMAILBOX_KEYFRAME:
+#ifdef PHYSICS_ENGINE_JOLT
+            if ( IsRagdoll() )
+            {
+                RequireBody( JoltRagdollSetPose( _physicalAttributes.JoltRigidID(), int(std::lround(value.AsFloat())) ), *this, "its rig has no pose with that number" );
+                ShowRagdoll();
+                break;
+            }
+#endif
             UNIMPLEMENTED( "set keyframe" );
             break;
 

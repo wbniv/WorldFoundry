@@ -41,7 +41,7 @@ The simulation runs inside the level since 2 January 2027. See [reusable physics
 
 ### Reusing a ragdoll in another level
 
-**Step B of the [interface plan](2027-01-02-jolt-interface.md#step-b--ragdoll-actors), pending engine approval.** An artist picks a rig and an initial pose for an actor. A level designer can place that actor once or use it as a spawn template. The existing actor is the unit of ownership. Its 23 body parts in this example are internal to Jolt. A different rig can have a different number of parts.
+**Step B of the [interface plan](2027-01-02-jolt-interface.md#step-b--ragdoll-actors), done on 2 January.** An artist picks a rig and an initial pose for an actor. A level designer can place that actor once or use it as a spawn template. The existing actor is the unit of ownership. Its 23 body parts in this example are internal to Jolt. A different rig can have a different number of parts.
 
 | Where it belongs | Responsibility |
 |---|---|
@@ -64,7 +64,7 @@ The [vendored Jolt 5.5.0 archive](../../engine/vendor/jolt-physics-5.5.0.tar.gz)
 | [RagdollSinglePile](https://github.com/jrouwe/JoltPhysics/blob/v5.5.0/PerformanceTest/RagdollScene.h) | Also run the [single-pile benchmark](https://github.com/jrouwe/JoltPhysics/blob/v5.5.0/PerformanceTest/PerformanceTest.cpp) with Terrain2, pose 1, 0.4 m spacing, evenly stepped headings over one turn and motors enabled. Use it for repeatable measurements. |
 | Chosen configuration | Compare both against the footage. Verify motor behavior separately because the gallery presents a distinct driven-pose example. Save the closest settings, initial transforms, timestep, camera path and reference frames. Record remaining differences, including any version drift. |
 
-**Reference run · 2 January.** The upstream single-pile benchmark completed 600 discrete simulation steps with two threads. Its profiler reported dropped samples, so this run checks functionality only. The [offline converter](../../wftools/jolt_assets/README.md) restored the rig, all four poses and both terrain scenes in seven host tests. The rig contains 23 parts. Terrain2 has 457 bodies, giving 4,137 with the full pile. Terrain1 has 5,135, giving 8,815. Both totals exclude additional WF actors and headroom. Loading these assets in WF still needs engine work.
+**Reference run · 2 January.** The upstream single-pile benchmark completed 600 discrete simulation steps with two threads. Its profiler reported dropped samples, so this run checks functionality only. The [offline converter](../../wftools/jolt_assets/README.md) restored the rig, all four poses and both terrain scenes in seven host tests. The rig contains 23 parts. Terrain2 has 457 bodies, giving 4,137 with the full pile. Terrain1 has 5,135, giving 8,815. Both totals exclude additional WF actors and headroom. WF loads the rig and poses since step B of the [physics plan](2027-01-02-jolt-interface.md); the terrain is not converted to a WF level yet.
 
 ### Build the study
 

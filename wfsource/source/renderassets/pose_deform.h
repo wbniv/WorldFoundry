@@ -16,6 +16,12 @@ constexpr int PoseMaxBytes = 16 + 52 * PoseMaxJoints + 24 * MorphMaxVertices;
 constexpr int PoseMaxChannels = MorphChannels + 3 * PoseMaxJoints + 2;
 using PosePoint = std::array<float, 3>;
 
+// Where a joint has carried the mesh: rotation columns, then translation, in
+// mesh space. Identity leaves a vertex at bind.
+struct JointTransform {
+    PosePoint columns[3] = {{1,0,0}, {0,1,0}, {0,0,1}};
+    PosePoint translation = {};
+};
 struct PoseJoint {
     int parent; // -1 or an earlier joint
     PosePoint pivot;
@@ -51,6 +57,9 @@ public:
     // Channels, in order when present: MRPH, local XYZ turns per joint,
     // then wave phase in turns and amplitude. No allocation after Bind.
     bool Evaluate(const float* channels, int count);
+    // The same skinning from solved joints (a ragdoll). Needs a mesh that has
+    // joints and no other stage.
+    bool EvaluateJoints(const JointTransform* joints, int count);
     const std::vector<PosePoint>& Positions() const { return _positions; }
     const std::vector<uint8_t>& Colours() const { return _morph.Colours(); }
 private:

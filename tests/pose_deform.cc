@@ -90,6 +90,25 @@ void Exercise(RenderActor3D& actor, Memory& memory, bool ray, bool morph, bool s
     CHECK(CheckNormals(actor, error) > 0 && error <= NormalTolerance);
     CHECK(submit(rest) == Status::Ok && State(actor) == bind);
     CHECK(submit(channels) == Status::Ok && State(actor) == posed);
+    // A ragdoll hands over solved joints instead: the same two quarter turns.
+    const wf_render::JointTransform solved[2] = {{{{0,0,-1}, {0,1,0}, {1,0,0}}, {0,0,0}},
+                                                 {{{0,1,0}, {0,0,1}, {1,0,0}}, {0,-1,-1}}};
+    if (ray || morph || wave || !skin) {
+        CHECK(actor.DeformJoints(solved, 2) == Status::NoMetadata);
+        return;
+    }
+    const auto check = [&] {
+        const auto* vertices = const_cast<RenderObject3D&>(object).GetWrittableVertexList();
+        CheckPosition(vertices[0], 0, 1, -1);
+        CheckPosition(vertices[1], 0, 1, -4.f/3.f);
+    };
+    CHECK(submit(rest) == Status::Ok && actor.DeformJoints(solved, 1) == Status::NoMetadata);
+    CHECK(State(actor) == bind && actor.DeformJoints(solved, 2) == Status::Ok);
+    check();
+    CHECK(actor.DeformJoints(solved, 2) == Status::Ok);
+    check();
+    CHECK(CheckNormals(actor, error) > 0 && error <= NormalTolerance);
+    CHECK(submit(rest) == Status::Ok && State(actor) == bind);      // either way back to rest
 }
 } // namespace
 

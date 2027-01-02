@@ -8,6 +8,7 @@
 
 #include <physics/jolt/jolt_backend.hp>
 #include <physics/jolt/jolt_math.hp>
+#include <physics/jolt/jolt_ragdoll.hp>
 #include <streams/dbstrm.hp>
 #include <cpplib/libstrm.hp>
 
@@ -43,6 +44,7 @@
 #include <Jolt/Physics/Character/CharacterBase.h>
 #include <Jolt/Physics/Character/CharacterVirtual.h>
 #include <Jolt/Physics/Collision/BroadPhase/BroadPhaseQuery.h>
+#include <Jolt/Physics/Constraints/SwingTwistConstraint.h>
 #include <Jolt/Physics/Vehicle/VehicleConstraint.h>
 #include <Jolt/Physics/Vehicle/VehicleCollisionTester.h>
 #include <Jolt/Physics/Vehicle/WheeledVehicleController.h>
@@ -105,6 +107,14 @@ public:
 // Per-body registry entry — stores the Jolt body ID and cached pose/velocity
 // so that accessors don't take Jolt locks on every read.
 
+struct RagdollEntry
+{
+    uint32_t mesh;
+    std::shared_ptr<const RagdollRig> rig;
+    JPH::Ref<JPH::Ragdoll> figure;
+    int pose = -1;
+};
+
 struct BodyEntry
 {
     JPH::BodyID joltID;                     // The Jolt-assigned body identifier
@@ -114,6 +124,7 @@ struct BodyEntry
     void*       actor    = nullptr;         // Owning WF Actor; opaque to this layer
     bool        kinematic = false;          // posCache is where WF wants it after the next step
     bool        occupied = false;
+    std::unique_ptr<RagdollEntry> ragdoll;  // joltID is then its root part
 };
 
 // ---------------------------------------------------------------------------
@@ -363,9 +374,144 @@ void JoltBodyDestroy(uint32_t handle)
         e.occupied = false;
         return;
     }
-    gBodyInterface->RemoveBody(e.joltID);
-    gBodyInterface->DestroyBody(e.joltID);
+    if (e.ragdoll) {
+        e.ragdoll->figure->RemoveFromPhysicsSystem();   // joints first, then bodies
+        e.ragdoll.reset();
+    } else {
+        gBodyInterface->RemoveBody(e.joltID);
+        gBodyInterface->DestroyBody(e.joltID);
+    }
     e.occupied = false;
+}
+
+// ---------------------------------------------------------------------------
+// Ragdolls
+
+static JPH::RMat44 RootTransform(const BodyEntry& e)
+{
+    return gBodyInterface->GetWorldTransform(e.joltID);
+}
+
+// Put the figure's root at `root`, keeping the shape given by `shape(part)`.
+template<class Shape>
+static void PlaceFigure(BodyEntry& e, JPH::RMat44Arg root, JPH::Vec3Arg velocity, Shape shape)
+{
+    const auto& parts = e.ragdoll->figure->GetBodyIDs();
+    for (size_t i = 0; i < parts.size(); ++i)
+    {
+        const JPH::RMat44 at = root * shape(i);
+        gBodyInterface->SetPositionAndRotation(parts[i], at.GetTranslation(), at.GetQuaternion().Normalized(),
+                                               JPH::EActivation::Activate);
+        gBodyInterface->SetLinearAndAngularVelocity(parts[i], velocity, JPH::Vec3::sZero());
+    }
+    e.ragdoll->figure->ResetWarmStart();
+}
+
+static void TurnFigure(BodyEntry& e, const Euler& rot)
+{
+    const auto& parts = e.ragdoll->figure->GetBodyIDs();
+    const JPH::RMat44 inverse = RootTransform(e).InversedRotationTranslation();
+    JPH::RMat44 shape[kJoltRagdollMaxParts];
+    for (size_t i = 0; i < parts.size(); ++i)
+        shape[i] = inverse * gBodyInterface->GetWorldTransform(parts[i]);
+    PlaceFigure(e, JPH::RMat44::sRotationTranslation(ToJph(rot).Normalized(), gBodyInterface->GetPosition(e.joltID)),
+                gBodyInterface->GetLinearVelocity(e.joltID), [&](size_t i) { return shape[i]; });
+}
+
+static BodyEntry* FindRagdoll(uint32_t handle)
+{
+    return ValidHandle(handle) && gBodies[handle].ragdoll ? &gBodies[handle] : nullptr;
+}
+
+static std::shared_ptr<const RagdollRig> FindRig(uint32_t mesh)
+{
+    for (const BodyEntry& e : gBodies)
+        if (e.occupied && e.ragdoll && e.ragdoll->mesh == mesh) return e.ragdoll->rig;
+    return nullptr;
+}
+
+bool JoltRagdollHasRig(uint32_t mesh) { return FindRig(mesh) != nullptr; }
+
+uint32_t JoltBodyCreateRagdoll(uint32_t mesh, const uint8_t* bytes, size_t size,
+                               const Vector3& pos, const Euler& rot, const Vector3& velocity,
+                               float friction, float elasticity, const char*& problem)
+{
+    problem = "no physics world";
+    if (!gPhysicsSystem) return kJoltInvalidBodyID;
+    auto entry = std::make_unique<RagdollEntry>();
+    entry->mesh = mesh;
+    entry->rig = FindRig(mesh);
+    if (!entry->rig) entry->rig = ParseRagdoll(bytes, size, WFPhysLayers::DYNAMIC, problem);
+    if (!entry->rig) return kJoltInvalidBodyID;
+    // Parts of one figure share a collision group; no two figures do.
+    static JPH::CollisionGroup::GroupID sGroup = 0;
+    entry->figure = entry->rig->settings->CreateRagdoll(++sGroup, 0, gPhysicsSystem);
+    problem = "no room left in the physics world";
+    if (!entry->figure) return kJoltInvalidBodyID;
+    entry->figure->AddToPhysicsSystem(JPH::EActivation::Activate);
+    for (JPH::BodyID part : entry->figure->GetBodyIDs())
+    {
+        gBodyInterface->SetFriction(part, friction);
+        gBodyInterface->SetRestitution(part, elasticity);
+    }
+    const uint32_t handle = Register(entry->figure->GetBodyID(0), pos, rot);
+    BodyEntry& e = gBodies[handle];
+    e.ragdoll = std::move(entry);
+    e.velCache = velocity;
+    PlaceFigure(e, JPH::RMat44::sRotationTranslation(ToJph(rot).Normalized(), JPH::RVec3(ToJph(pos))), ToJph(velocity),
+                [](size_t) { return JPH::Mat44::sIdentity(); });
+    return handle;
+}
+
+bool JoltRagdollSetPose(uint32_t handle, int pose)
+{
+    BodyEntry* e = FindRagdoll(handle);
+    if (!e || pose < -1 || pose >= int(e->ragdoll->rig->poses.size())) return false;
+    RagdollEntry& doll = *e->ragdoll;
+    doll.pose = pose;
+    const auto state = pose < 0 ? JPH::EMotorState::Off : JPH::EMotorState::Position;
+    const std::vector<JPH::Mat44>* target = pose < 0 ? nullptr : &doll.rig->poses[size_t(pose)];
+    const auto& pairs = doll.rig->settings->GetConstraintIndexToBodyIdxPair();
+    for (size_t c = 0; c < doll.figure->GetConstraintCount(); ++c)
+    {
+        auto* joint = static_cast<JPH::SwingTwistConstraint*>(doll.figure->GetConstraint(int(c)));
+        joint->SetSwingMotorState(state);
+        joint->SetTwistMotorState(state);
+        if (target)
+            joint->SetTargetOrientationBS(((*target)[size_t(pairs[c].first)].GetQuaternion().Conjugated()
+                                           * (*target)[size_t(pairs[c].second)].GetQuaternion()).Normalized());
+    }
+    if (target)
+        PlaceFigure(*e, RootTransform(*e), gBodyInterface->GetLinearVelocity(e->joltID),
+                    [&](size_t i) { return (*target)[i]; });
+    else
+        doll.figure->Activate();
+    return true;
+}
+
+int JoltRagdollGetPose(uint32_t handle)
+{
+    const BodyEntry* e = FindRagdoll(handle);
+    return e ? e->ragdoll->pose : -1;
+}
+
+int JoltRagdollGetJoints(uint32_t handle, JoltJoint (&joints)[kJoltRagdollMaxParts])
+{
+    const BodyEntry* e = FindRagdoll(handle);
+    if (!e) return 0;
+    const auto& parts = e->ragdoll->figure->GetBodyIDs();
+    const JPH::RMat44 inverse = RootTransform(*e).InversedRotationTranslation();
+    for (size_t i = 0; i < parts.size(); ++i)
+    {
+        const JPH::RMat44 at = inverse * gBodyInterface->GetWorldTransform(parts[i]);
+        for (int axis = 0; axis < 4; ++axis)
+        {
+            const JPH::Vec3 column = axis < 3 ? at.GetColumn3(axis) : JPH::Vec3(at.GetTranslation());
+            float* out = axis < 3 ? joints[i].columns[axis] : joints[i].translation;
+            for (int k = 0; k < 3; ++k) out[k] = column[k];
+        }
+    }
+    return int(parts.size());
 }
 
 const Vector3& JoltBodyGetPosition(uint32_t handle)
@@ -391,6 +537,13 @@ void JoltBodySetPosition(uint32_t handle, const Vector3& pos)
     if (!ValidHandle(handle)) return;
     gBodies[handle].posCache = pos;
     if (gBodies[handle].kinematic) return;      // JoltWorldStep moves it
+    if (gBodies[handle].ragdoll)
+    {
+        const JPH::RVec3 move = JPH::RVec3(ToJph(pos)) - gBodyInterface->GetPosition(gBodies[handle].joltID);
+        for (JPH::BodyID part : gBodies[handle].ragdoll->figure->GetBodyIDs())
+            gBodyInterface->SetPosition(part, gBodyInterface->GetPosition(part) + move, JPH::EActivation::Activate);
+        return;
+    }
     gBodyInterface->SetPosition(gBodies[handle].joltID,
                                 ToJph(pos), JPH::EActivation::Activate);
 }
@@ -402,6 +555,7 @@ void JoltBodySetRotation(uint32_t handle, const Euler& rot)
     if (!kinematic && gBodyInterface->GetMotionType(gBodies[handle].joltID) == JPH::EMotionType::Static) return;
     gBodies[handle].rotCache = rot;
     if (kinematic) return;
+    if (gBodies[handle].ragdoll) { TurnFigure(gBodies[handle], rot); return; }
     gBodyInterface->SetRotation(gBodies[handle].joltID,
                                 ToJph(rot).Normalized(), JPH::EActivation::Activate);
     gBodyInterface->SetAngularVelocity(gBodies[handle].joltID, JPH::Vec3::sZero());
@@ -411,6 +565,12 @@ void JoltBodySetLinVelocity(uint32_t handle, const Vector3& vel)
 {
     if (!ValidHandle(handle) || gBodies[handle].kinematic) return;
     gBodies[handle].velCache = vel;
+    if (gBodies[handle].ragdoll)
+    {
+        for (JPH::BodyID part : gBodies[handle].ragdoll->figure->GetBodyIDs())
+            gBodyInterface->SetLinearVelocity(part, ToJph(vel));
+        return;
+    }
     gBodyInterface->SetLinearVelocity(gBodies[handle].joltID, ToJph(vel));
 }
 
@@ -1055,17 +1215,8 @@ void JoltBackendInit()
 void JoltBackendShutdown()
 {
     // Destroy all registered bodies.
-    for (BodyEntry& e : gBodies)
-    {
-        if (e.occupied)
-        {
-            if (!e.joltID.IsInvalid()) {
-                gBodyInterface->RemoveBody(e.joltID);
-                gBodyInterface->DestroyBody(e.joltID);
-            }
-            e.occupied = false;
-        }
-    }
+    for (uint32_t handle = 0; handle < (uint32_t)gBodies.size(); ++handle)
+        JoltBodyDestroy(handle);
     gBodies.clear();
     gCharacters.clear();
     gVehicles.clear();
