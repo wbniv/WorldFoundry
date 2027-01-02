@@ -72,7 +72,7 @@ def test_the_type_is_registered_once():
 
 
 def test_the_phone_page_describes_the_holder():
-    doc = json.loads((LEVEL / 'settings-capabilities.json').read_text())
+    doc = json.loads((ROOT / 'android/screensaver/src/clocks/assets/mexican-cuckoo-village-settings.json').read_text())
     owner = doc['objects'][0]
     assert doc['schema'] == 2 and owner['type'] == TYPE
     assert owner['owner'] == json.loads((LEVEL / 'actor-map.json').read_text())['indices'][TYPE]

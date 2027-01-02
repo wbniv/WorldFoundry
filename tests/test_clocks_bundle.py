@@ -43,6 +43,7 @@ def test_roster_has_the_intended_browsing_order():
         'gnome_cuckoo_village',
         'walden_ducks',
         'walden_pond',
+        'mexican_cuckoo_village',
     ]
 
 

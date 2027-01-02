@@ -1,0 +1,2 @@
+# Written by the build (marigold_export.py) before the sky dome reads it.
+marigold-sky.png

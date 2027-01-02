@@ -2,7 +2,7 @@
 
 A Mexican cuckoo clock village on Lake Pátzcuaro: a civic clock house with four performers in its portal and a Xoloitzcuintli at the hatch. The plan is the contract: [2026-12-12-mexican-cuckoo-village.md](../../docs/plans/2026-12-12-mexican-cuckoo-village.md).
 
-**State: built, waiting for the release review** (Phases 0 to 6; not in the Clocks pack). The textured village with its day and night, lit windows and candles, papel picado, fountain and lake; the clock with the Xoloitzcuintli calling the hours; four performers who walk round the square on the hour and play a solo each at `:15`, `:30` and `:45`; the island off the lakeshore; three seasonal sets by the date; and eleven live settings. Its shared parts are the [Marigold kit](../marigold_common/README.md).
+**State: in the Clocks pack** since 2027‑01‑02. The textured village with its day and night, lit windows and candles, papel picado, fountain and lake; the clock with the Xoloitzcuintli calling the hours; four performers who walk round the square on the hour and play a solo each at `:15`, `:30` and `:45`; the island off the lakeshore; three seasonal sets by the date; and eleven live settings. Its shared parts are the [Marigold kit](../marigold_common/README.md).
 
 ## Files
 
@@ -15,7 +15,7 @@ A Mexican cuckoo clock village on Lake Pátzcuaro: a civic clock house with four
 | [director.py](director.py) | The zForth director: the kit's, for this village |
 | [generate.py](generate.py) | Hands the layout and scene to the kit's exporter, which runs the gates first and stops on a failure |
 | [capture.py](capture.py) | Desktop engine captures with the camera and clock checked against `timeline.py`, the dial's measured height, comparison sheets, the day, the seasonal sets, each setting, a one-call and a twelve-call hour, the promenade and the solos |
-| [about.py](about.py) | The About card: name, version and picture (a stand-in until the dusk picture exists) |
+| [about.py](about.py) | The About card: name, version and [dusk picture](../../docs/plans/2026-12-12-mexican-cuckoo-village/art/dusk.png) |
 | [record_show.py](record_show.py), [encode_show.sh](encode_show.sh) | A clip of the promenade and the solos from the desktop engine |
 | [probe.sh](probe.sh) | Packs the built level into a one-level app for a cast1 measurement; with a minute, it plays that show over and over, and it can fix settings or switch each effect off and on in turn |
 | [spikes/](spikes/) | Phase 0 spike levels (build into `build-docker/mcv-spike/`) |

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Attach the About card to the standalone level: name, version, thumbnail and the concept painting it opens to (Codex's,
-docs/plans/2026-12-12-mexican-cuckoo-village/concept-painting.png; never an engine capture)."""
+"""Attach the About card to the standalone level: name, version, thumbnail and the dusk picture it opens to (Codex's,
+painted from the built layout; never an engine capture)."""
 
 from pathlib import Path
 import sys
@@ -11,7 +11,7 @@ import about_art  # noqa: E402
 
 NAME = "Marigold Plaza"
 VERSION = "1.0.0"
-ART = ROOT / "docs/plans/2026-12-12-mexican-cuckoo-village/concept-painting.png"
+ART = ROOT / "docs/plans/2026-12-12-mexican-cuckoo-village/art/dusk.png"
 THUMBNAIL = ART
 
 

@@ -93,7 +93,8 @@ final class LevelSettingsRegistry {
             new Entry("faery_garden", "faery-garden", "Færy Garden"),
             new Entry("walden_pond", "walden-pond", "Walden Pond"),
             new Entry("gnome_cuckoo_village", "gnome-cuckoo-village", "Under the Beech"),
-            new Entry("walden_ducks", "walden-ducks", "Walden Ducks"))); // clocks flavor
+            new Entry("walden_ducks", "walden-ducks", "Walden Ducks"),
+            new Entry("mexican_cuckoo_village", "mexican-cuckoo-village", "Marigold Plaza"))); // clocks flavor
 
     private LevelSettingsRegistry() { }
 

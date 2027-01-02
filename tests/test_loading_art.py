@@ -39,6 +39,7 @@ EXPECTED_SIZE = {
     "gnome_cuckoo_village": (1672, 941),
     "walden_ducks": (1280, 720),
     "walden_pond": (1672, 941),
+    "mexican_cuckoo_village": (1672, 941),
     "midnight_painters": (1672, 941),
 }
 GOMPA = ("assets/gompa-loading.jpg", "docs/plans/2026-12-02-himalayan-monastery-cuckoo-village/bridge-view.png")

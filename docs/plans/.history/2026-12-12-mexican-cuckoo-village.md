@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/8b14978a6) | Marigold Plaza: the island, the dressed village, its day and night, and its settings |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/637e95e4d) | Marigold Plaza phase 3, part 2: the promenade on the hour and the three solos |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/053ee4683) | Marigold Plaza phase 3, part 1: the four performers and the Xoloitzcuintli, modelled, textured and rigged |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/075d4fa3b) | Marigold Plaza phase 2: a working clock in the shared kit, with the Xoloitzcuintli calling the hours |
@@ -41,6 +42,11 @@
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/010815004) | Plan: Marigold Plaza, a Mexican cuckoo clock village (awaiting Will's review) |
 
 <!--history-meta v1
+8b14978a6	author	Will Norris
+8b14978a6	added	80
+8b14978a6	deleted	39
+8b14978a6	files	1
+8b14978a6	body	Phases A-I, 4, 5 and 6 of version A, in one pass. The village wears its\ntexture maps; the sky, lights, windows, candles, papel picado, fountain,\nhouses and three seasonal sets follow the clock, the date and eleven live\nsettings (new type MexicanVillageSettings), from one set of formulas in\nmarigold_life.py that gives both the Python model and the zForth director.\n\nThe real-VM test now covers every setting, a holder-less level and every\ndate of two years: 6,018 frames, 0 mismatches. On cast1 no 5 s window\nfalls under 30 fps, at the defaults or with everything on during the show.\n\nsky_dome.py insets the sky picture by 2.5 texels: its outer columns\nblended with the black beside them and drew a thin line in the sky.\ntexture_geometry.py moves from Gompa to clock_common, for both.\n\nNot in the Clocks pack: that waits for the release review.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPvBDrRFhhj8ZVgcfm
 637e95e4d	author	Will Norris
 637e95e4d	added	47
 637e95e4d	deleted	9

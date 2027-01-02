@@ -26,6 +26,7 @@ ENTRYPOINTS = {
     "faery_garden": ("generate.py", "about.py", "materials.py"),
     "gnome_cuckoo_village": ("generate.py", "about.py"),
     "walden_ducks": ("generate.py", "about.py"),
+    "mexican_cuckoo_village": ("generate.py", "about.py"),
     "walden_pond": ("generate.py", "maps.py", "railway.py", "performance.py", "atmosphere.py"),
     "midnight_painters": ("generate.py", "about.py"),
     "mondriaan_cuckoo_village": ("generate.py", "about.py"),
@@ -79,6 +80,16 @@ CROSS_LEVEL["bruegel_winter"] = {
     "dial_numerals": "docs/howto/cuckoo-clock-village/numerals-and-dial/dial_numerals.py"}
 CROSS_LEVEL["gnome_cuckoo_village"] = CROSS_LEVEL["bruegel_winter"]
 CROSS_LEVEL["walden_pond"] = {"walden_ducks": "wflevels/walden_ducks/generate.py"}
+CROSS_LEVEL["mexican_cuckoo_village"] = {
+    **{f"marigold_{part}": f"wflevels/marigold_common/marigold_{part}.py" for part in (
+        "camera", "cast", "clearance", "clock", "director", "dressing", "export", "expr", "forth", "kit",
+        "life", "materials", "mesh", "troupe")},
+    "about_art": "scripts/about_art.py",
+    "layout_data": "docs/plans/2026-12-12-mexican-cuckoo-village/layout_data.py",
+    "village_layout_checks": "docs/howto/cuckoo-clock-village/village_layout_checks.py",
+    "dial_numerals": "docs/howto/cuckoo-clock-village/numerals-and-dial/dial_numerals.py",
+    "cloth_strings": "docs/howto/cuckoo-clock-village/cloth/cloth_strings.py",
+    "water": "docs/howto/cuckoo-clock-village/water/water.py"}
 CROSS_LEVEL["walden_ducks"] = {"about_art": "scripts/about_art.py"}
 CROSS_LEVEL["faery_garden"] = {**CROSS_LEVEL["bruegel_winter"],
                               "scatter": "wflevels/scatter.py",
@@ -121,6 +132,8 @@ def dependencies(clock: str, root: Path = ROOT) -> list[Path]:
         result.add(directory / "thicket.py")
     if clock == "shackleton_shift_cuckoo_village":
         result.add(root / "wflevels/moon_site01/earth.tga")
+    if clock == "mexican_cuckoo_village":      # the kit names its texture maps by key
+        result.update((root / "wflevels/marigold_common/textures/src").glob("*.png"))
     if clock == "gnome_cuckoo_village":
         result.add(directory / "woodland.json.gz")
         result.update(root / "docs/plans/2026-12-22-gnome-cuckoo-village" / name for name in
@@ -200,6 +213,8 @@ def dependencies(clock: str, root: Path = ROOT) -> list[Path]:
         # generate.py puts the names together (key + "-source.png"), so the scan above finds only the ending.
         result.discard(directory / "-source.png")
         result.update(directory.glob("*-source.png"))
+    if clock == "mexican_cuckoo_village":      # the kit's path, which the scan reads as the level's own
+        result.discard(directory / "textures/src/sky-panorama.png")
     return sorted(result)
 
 

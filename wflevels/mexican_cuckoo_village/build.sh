@@ -17,10 +17,10 @@ cd "$ROOT"
 source scripts/level-build.sh
 wf_level_build "$0" "$@"
 blender --background --python-exit-code 1 --python wflevels/mexican_cuckoo_village/generate.py
-bash wftools/wf_blender/build_level_binary.sh mexican_cuckoo_village
+WF_ROTATION_TIMER="${WF_ROTATION_TIMER:-1}" bash wftools/wf_blender/build_level_binary.sh mexican_cuckoo_village
 python3 wflevels/mexican_cuckoo_village/about.py wflevels/mexican_cuckoo_village-standalone.iff
-# What the phone's settings page shows, kept beside the level until it joins the Clocks pack (Phase 7).
+# What the phone's settings page shows.
 python3 scripts/gen-settings-capabilities.py --oad wfsource/source/oas/mexicanvillagesettings.oad \
     --inherited-oad wfsource/source/oas/actor.oad --actor-map wflevels/mexican_cuckoo_village/actor-map.json \
     --actor-name MexicanVillageSettings --type MexicanVillageSettings --title "Marigold Plaza" \
-    --out wflevels/mexican_cuckoo_village/settings-capabilities.json
+    --out android/screensaver/src/clocks/assets/mexican-cuckoo-village-settings.json
