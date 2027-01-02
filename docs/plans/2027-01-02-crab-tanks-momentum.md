@@ -1,6 +1,6 @@
 # Crab Tanks · Riding the beat
 
-**Plan · 2 January 2027** · [Level and controls](../../wflevels/crab_tanks/README.md) · [Eight-band design](2026-12-31-crab-tanks.md)
+**Implemented and deployed · 2 January 2027** · [Level and controls](../../wflevels/crab_tanks/README.md) · [Eight-band design](2026-12-31-crab-tanks.md)
 
 **A sharp rise throws the crab upward.** When the water slows, the crab keeps going. On a short beat the water can fall away while the crab is still climbing. A gentle swell carries it along without a jump.
 
@@ -34,3 +34,13 @@ The three frames below come from the desktop engine. Watch Red on the far left. 
 The [desktop check](../../wflevels/crab_tanks/check.py) sampled Red still climbing at 0.70 m/s with 1.73 m of clearance. All eight pose results succeeded. Landing cleared both height above the water and velocity. Full detail with lighting effects and the comparison with momentum disabled both passed the settled-height checks on every band.
 
 All eight [Director tests](../../tests/test_crab_tanks.py) passed. They cover 20, 30, 60 and 120 Hz, three response settings, a two-second swell, release after a sustained note, a short hit, an early catch and disabling motion in midair. The timing plot above models an exact 100 ms input. The desktop bridge captures verify direction and landing independently of the plot.
+
+## Cast1 and Cast2 · PASS
+
+Look at the yellow tank, third from the left. In both captures the fiddler has lifted clear of the surface. The temporary test used **Sweep**, **Camera drift** and the FPS counter. Only the level bundle differed from the release. The test used silent input so the saved screensaver and Homeboard playback settings could stay untouched.
+
+| Cast1 · J‑294fa1fbd54a | Cast2 · J‑766aa3177cc6 |
+|---|---|
+| [![Fiddler airborne on Cast1](2027-01-02-crab-tanks-momentum/cast1-sweep.png)](2027-01-02-crab-tanks-momentum/cast1-sweep.png) | [![Fiddler airborne on Cast2](2027-01-02-crab-tanks-momentum/cast2-sweep.png)](2027-01-02-crab-tanks-momentum/cast2-sweep.png) |
+
+After the sweep, the coordinator registered the regular release, installed it on both devices and verified the installed bytes against SHA-256 `1fe323126ea7b599a1aed06604a6cb602720728cd8e3bede802564224616ee55`. Cast1 job J‑f20b0302b076 and Cast2 job J‑26dd9412da25 both launched the release with all eight crabs floating at rest. The final build expects Homeboard audio. These runs did not test a live decoder session.
