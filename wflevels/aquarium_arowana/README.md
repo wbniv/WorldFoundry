@@ -6,9 +6,11 @@ Steer a 65 cm Asian arowana through an open 4 × 3 × 1.2 m tank. The world scal
 
 Use the directions to steer. Press OK for a short burst. Hold Up and press OK to switch between Side and Depth, then release before steering again. Holding OK cannot stack bursts. Desktop depth keys also work in this default remote profile. Build with `TANK_PROFILE=touch` for A to switch mode and B to burst, or `TANK_PROFILE=keyboard` for keyboard input.
 
+In live settings, compare **Turn width** in open water and **Body bend** as the tail follows through. **Start height** sets the initial depth below the surface. The playable fish waits for your input.
+
 ## Inspect the fish
 
-Open [arowana.blend](arowana.blend), select **Arowana** in Pose Mode and play frames 1–48. The preview loops a steady cruise at 30 fps. In the game, the controller varies the stroke with speed, bends the spine into turns and opens the pectorals under braking. The jaw and both barbels move as the fish breathes.
+Open [arowana.blend](arowana.blend), select **Arowana** in Pose Mode and play frames 1–48. The preview loops a steady cruise at 30 fps. Clear the preview range (Alt+P in the timeline) and play frames 60–180 to inspect a reversal sampled from the zForth controller. Rebuild with `TANK_SAVE_RIG=1` to refresh both clips. In the game, the controller varies the stroke with speed, bends the spine into turns and opens the pectorals under braking. The jaw and both barbels move as the fish breathes.
 
 - [Geometry and rig](../aquarium_tanks/arowana.py) join ten anatomical regions into one weighted mesh with 9,436 source triangles and 12 joints. The invisible Player handles travel and collision. The [actor map](actor-map.json) gives the joint order. Each tick sends the rotations in mailboxes 800–835 as one POSE block and stores the result in mailbox 799.
 - [Pigment](pigment.py) generates three images for the flank, fins and water. Blender packs the originals and reflects the vertical texture coordinate in the material to match the runtime atlas. World Foundry lights the body with Standard shading and uses prelit fins and water. The Blender preview uses its own material lighting.

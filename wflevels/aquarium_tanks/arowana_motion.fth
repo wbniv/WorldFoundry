@@ -50,17 +50,34 @@
  aq-lox fish@ aq-hix fish@ INDEXOF_X_POS read-mailbox ar-room-axis
  aq-loy fish@ aq-hiy fish@ INDEXOF_Y_POS read-mailbox ar-room-axis min
  0 max ar-room-mb fish! ;
+: ar-arc-space ( side -- clearance )
+ \ Bound the whole circle in the safe rectangle for the body origin.
+ \ The centre is one radius along the normal to the current heading.
+ ar-arc-radius * >r
+ aq-lox fish@ aq-hix fish@ INDEXOF_X_POS read-mailbox aq-sy@ r@ * - ar-room-axis
+ aq-loy fish@ aq-hiy fish@ INDEXOF_Y_POS read-mailbox aq-cy@ r> * + ar-room-axis
+ min ar-arc-radius - ;
 : ar-present-side
- \ Prefer the front-facing arc when it has room for the full long-body sweep.
- INDEXOF_Y_POS read-mailbox aq-loy fish@ - ar-length > if
-  aq-yaw fish@ fish-cos 0 >= if -1 else 1 then
- else aq-centre-side then ;
+ 1 ar-arc-space -1 ar-arc-space - dup abs .05 > if
+  0 > if 1 else -1 then
+ else drop aq-cy@ 0 >= if -1 else 1 then then ;
+: ar-arc-weight
+ ar-tight fish@ ar-turn fish@ 0 = | if 0 else
+  ar-error fish@ 0 < if -1 else 1 then ar-arc-space
+  .4 - 1.6 / fish-clamp01
+ then ar-wide fish! ;
+: ar-height-tick
+ \ Only an explicit change can move a resting fish. Never pull it back after a dive.
+ ar-middle fish@ ar-height-last fish@ <> aq-speed fish@ 0 = & aq-any? 0 = & if
+  ar-middle fish@ dup ar-height-last fish!
+  if 6 else ar-start-z then INDEXOF_Z_POS write-mailbox
+ then ;
 : ar-targets
  aq-targets
  aq-yaw-t fish@ ar-target-last fish@ - aq-wrap-h abs .001 > if 0 ar-turn-side fish! then
  aq-yaw-t fish@ ar-target-last fish!
  aq-yaw-t fish@ aq-yaw fish@ - aq-wrap-h ar-error fish!
- ar-error fish@ abs .40 > ar-turn-side fish@ 0 = & if ar-present-side ar-turn-side fish! then
+ ar-error fish@ abs .499 > ar-turn-side fish@ 0 = & if ar-present-side ar-turn-side fish! then
  ar-turn-side fish@ 0 <> if
   ar-error fish@ ar-turn-side fish@ * 0 < if ar-error fish@ ar-turn-side fish@ + ar-error fish! then
   ar-error fish@ abs .35 < if 0 ar-turn-side fish! then
@@ -68,7 +85,7 @@
  aq-any? ar-error fish@ abs .18 >
  aq-blocked? ar-error fish@ abs .005 > & | & if 1 ar-turn fish! then
  ar-error fish@ abs .005 < aq-any? 0 = | if 0 ar-turn fish! then
- ar-room
+ ar-room ar-arc-weight
  ar-room-mb fish@ ar-length < aq-dart-t fish@ 0 > | if ar-radius-wall else ar-radius-cruise then ar-radius fish! ;
 : ar-gait
  0 aq-brake fish! 0 aq-burst fish! 0 ar-state fish!
@@ -76,7 +93,7 @@
   aq-dart-v aq-tau-dart aq-ease 3 ar-state fish!
  else aq-drive? if
   ar-turn fish@ if
-   ar-turn-speed .18 aq-ease 1 aq-brake fish! 2 ar-state fish!
+   ar-turn-speed ar-arc-speed ar-wide fish@ fish-lerp .18 aq-ease 1 aq-brake fish! 2 ar-state fish!
   else
    aq-v 1 ar-error fish@ abs .18 / fish-clamp01 .35 * - *
    aq-tau-a aq-ease 1 ar-state fish!
@@ -91,6 +108,7 @@
  ar-turn fish@ if
   ar-pivot-rate aq-speed fish@ aq-v / fish-clamp01
   ar-pivot-rate aq-v ar-radius-cruise / 6.2831853 / - * -
+  ar-arc-speed ar-arc-radius / 6.2831853 / ar-wide fish@ fish-lerp
  else
   aq-speed fish@ ar-radius fish@ / 6.2831853 / aq-yaw-wmax min
  then ar-yaw-cap fish!
@@ -101,9 +119,15 @@
 : ar-bank
  aq-yaw-w fish@ aq-bank * negate aq-bank-max fish-clampabs
  aq-roll fish@ - fish-dt .35 / fish-clamp01 * aq-roll fish@ + aq-roll fish! ;
+\ First-order lags pass the turn from shoulder to tail without restarting the stroke.
+: ar-follow ( target cell -- )
+ >r r@ fish@ - fish-dt .135 / fish-clamp01 * r@ fish@ + r> fish! ;
 : ar-bend-tick
  aq-yaw-w fish@ -1.8 *
- .35 fish-clampabs ar-bend fish@ - fish-dt .25 / fish-clamp01 * ar-bend fish@ + ar-bend fish! ;
+ .35 fish-clampabs ar-bend fish@ - fish-dt .25 / fish-clamp01 * ar-bend fish@ + ar-bend fish!
+ ar-stalk fish@ ar-tip ar-follow
+ ar-waist fish@ ar-stalk ar-follow
+ ar-bend fish@ ar-waist ar-follow ;
 : ar-caps
  \ Ray distance / (lookahead + glide time) anticipates stopping before the swept envelope.
  aq-caps
@@ -111,7 +135,7 @@
  aq-speed fish@ aq-v / fish-clamp01 aq-burst fish!
  ar-state fish@ 2 = if 1 aq-brake fish! then ;
 : ar-player-tick
- 0 INDEXOF_INPUT write-mailbox aq-no-kicks ar-input ar-dart
+ 0 INDEXOF_INPUT write-mailbox aq-no-kicks ar-input ar-height-tick ar-dart
  aq-trig ar-limits
  0 aq-pushed fish! aq-keeps
  ar-targets ar-gait

@@ -99,13 +99,15 @@
   "aquarium_arowana": {
     "crop": "1088x540+270+204",
     "input_hashes": {
-      "wflevels/aquarium_arowana-standalone.iff": "638bb1c1d4c39fcd61dacdade25c357649d554412db94b3ccb465588abfa4550",
-      "wflevels/aquarium_arowana/config.py": "ef8b540ef20a3299d24c67bd8fec6ce7710ed8e19b9c92f204c5f526daa153bc",
-      "wflevels/aquarium_arowana/generate.py": "073dad9306b0cdd2d9a5752e26162089418e5b319f4e2301af5e5b7e1303b8be",
+      "wflevels/aquarium_arowana-standalone.iff": "b210191eecf2257d5fa6a604fe95e50341264e2f19931b853b90103a97875908",
+      "wflevels/aquarium_arowana/config.py": "44d3a6754663bbffa941741f33c5e0fde7697626e656ddeca027fede44792d0d",
+      "wflevels/aquarium_arowana/generate.py": "7b55ad6eb24f410c41baf81655806979f0c93ae48c9d66a2c26cba27007096dc",
       "wflevels/aquarium_arowana/pigment.py": "4c7da34ecce772b3d539bab9e1f3ab32d6932c7d13a468f4fb9893ffad28f4c1",
       "wflevels/aquarium_arowana/textile.flags": "90f459fbc3eda80e0fe29b7c6a0c76d0088ca0027be7027bf95a84a45c4ec693",
-      "wflevels/aquarium_tanks/arowana.py": "dd1415873dadba073466503f103472f3f7768bac96a4e322d3658055d96d0841",
-      "wflevels/aquarium_tanks/arowana_motion.fth": "e4183a801de8a9151960dda16769807a2392c3cb9e7d1ddb4a83d497ef0bb955"
+      "wflevels/aquarium_tanks/arowana.py": "184c632313795ca0847749e05bfe4079beab03209a0f86d268df9be48cb53381",
+      "wflevels/aquarium_tanks/arowana_motion.fth": "246afbe5be6c6d1ac316c13d2560833f8bc9ceee6d6a39562cd7df583f10aafd",
+      "wflevels/aquarium_tanks/tank_settings.py": "4a22f7686e9df21caa7c608b77b8337118482bd69281764ef90680ac9e5d18ee",
+      "wfsource/source/oas/arowanasettings.oas": "ba30d4ab79f77600d41fe22a930530a15a22cdd4dae7c9d55c1dbaf6daefa8fd"
     },
     "inputs": [
       "wflevels/aquarium_arowana-standalone.iff",
@@ -114,12 +116,14 @@
       "wflevels/aquarium_arowana/pigment.py",
       "wflevels/aquarium_arowana/textile.flags",
       "wflevels/aquarium_tanks/arowana.py",
-      "wflevels/aquarium_tanks/arowana_motion.fth"
+      "wflevels/aquarium_tanks/arowana_motion.fth",
+      "wflevels/aquarium_tanks/tank_settings.py",
+      "wfsource/source/oas/arowanasettings.oas"
     ],
-    "output_hash": "77382596d59d2e3be5f775fdfcacca6b725d9adb5b5f538cf5733589017a49f7",
+    "output_hash": "1cdd4e6b830d166c928680e28b13d6cbffc4d340273a945c0f2fbfa5f7a24f2b",
     "quality": 95,
     "source": "docs/release-2/captures/aquarium_arowana.png",
-    "source_hash": "7caf369562b5836b6c4b141d08ece8863acf3e7b8b3eeb6455ae1aa311bc26dc",
+    "source_hash": "e62e9bde725bac5c63a23aff1c20b73bc0b4a25dce55839031aa32e07ab46003",
     "width": 1088
   },
   "aquarium_betta": {

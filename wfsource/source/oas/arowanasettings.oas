@@ -13,6 +13,9 @@ TYPEHEADER(Arowana Settings,ArowanaSettings)
     @include settings.inc
     PROPERTY_SHEET_HEADER(Arowana,1)
     TYPEENTRYINT32(Speed,,0,2,1,"Slow|Normal|Fast",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"How fast the arowana swims: half or normal or double speed")
+    TYPEENTRYINT32(Turn width,,0,1,0,"Wide|Tight",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Carry speed through open water or make a tight turn")
+    TYPEENTRYINT32(Body bend,,0,1,0,"Trailing|Together",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Let the bend travel down the spine or bend all joints together")
+    TYPEENTRYINT32(Start height,,0,1,0,"Upper|Middle",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Set the initial height. Changing this moves the fish once when it stops")
     PROPERTY_SHEET_FOOTER
     @include global_settings.inc
     @include about_settings.inc

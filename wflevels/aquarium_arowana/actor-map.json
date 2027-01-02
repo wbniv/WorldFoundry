@@ -4,7 +4,10 @@
     "type": "ArowanaSettings",
     "owner": 24,
     "fields": {
-      "Speed": 132
+      "Speed": 132,
+      "Turn width": 133,
+      "Body bend": 134,
+      "Start height": 135
     },
     "speed_cell": 1890
   },
@@ -91,7 +94,15 @@
     "ar-cam-init": 772,
     "ar-target-last": 773,
     "ar-turn-side": 774,
-    "ar-yaw-old": 775
+    "ar-yaw-old": 775,
+    "ar-tight": 776,
+    "ar-uniform": 777,
+    "ar-middle": 778,
+    "ar-height-last": 779,
+    "ar-wide": 783,
+    "ar-waist": 784,
+    "ar-stalk": 785,
+    "ar-tip": 786
   },
   "parts": [
     "ar_body"
@@ -125,7 +136,7 @@
   "spawn": [
     0,
     0,
-    6
+    7.5
   ],
   "bottom": 0.35,
   "top": 11.65,

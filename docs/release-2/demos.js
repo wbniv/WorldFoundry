@@ -33,7 +33,7 @@ const demos = {
   "aquarium_jellyfish": ["Aquarium", "Jellyfish", "Watch translucent bells pulse against deep water."],
   "aquarium_lionfish": ["Aquarium", "Lionfish", "Trace the striped fins and spines of a lionfish in profile."],
   "aquarium_plants": ["Aquarium", "Planted Tank", "Look for the urchin beneath a dense wall of greenery."],
-  "aquarium_arowana": ["Aquarium", "Asian Arowana", "Steer a jade and gold arowana. Watch the stroke travel down its spine and the copper fins spread as it turns."],
+  "aquarium_arowana": ["Aquarium", "Asian Arowana", "Steer an Asian arowana around the tank. Feel its long body sweep through a turn, then let go and watch it glide to a stop."],
   "aquarium_tiger_barbs": ["Aquarium", "Tiger Barbs", "A school of striped fish turns together above the sand."],
   "aquarium_thai_reef": ["Aquarium", "Gulf of Thailand Reef", "Explore a coral outcrop in shallow tropical water."],
   "aquarium_thai_reef_anime": ["Aquarium", "Gulf of Thailand Reef - Anime", "See the Gulf of Thailand reef in a second, illustrated style."],

@@ -233,9 +233,16 @@ def pose_script(actor):
             if name.startswith(('pec_', 'pelvic_', 'jaw')):
                 phase=f'fish-ph-pec fish@ {delay} - fish-sin'
             value=f'{phase} ar-drive {hi-lo:.6f} * {lo} + *'
-            if bias: value+=f' ar-bend fish@ {bias} * +'
+            if bias:
+                lag={'waist':'ar-waist','peduncle':'ar-stalk','tail':'ar-tip'}.get(name)
+                bend='ar-bend fish@'
+                if lag:
+                    bend=f'ar-uniform fish@ if ar-bend fish@ else {lag} fish@ then'
+                value+=f' {bend} {bias} * +'
             if name.startswith('pec_'):
-                value+=f' fish-brake fish@ {0.023 if name.endswith("near") else -0.023} * +'
+                sign=1 if name.endswith('near') else -1
+                # The inside fin opens more. Stay inside the original brake envelope.
+                value+=f' fish-brake fish@ {sign*.019} ar-bend fish@ .011 * + * +'
             channels[axis]=value
         for axis,value in enumerate(channels):
             words.append(f'{value} {800+3*i+axis} write-mailbox')
@@ -278,6 +285,11 @@ def scripts(indices, parts, offsets, profile, config):
     ar_state=['init','neutral','cool','turn','radius','yaw-cap','error','state','room-mb','bend',
               'cam-x','cam-z','cam-init','target-last','turn-side','yaw-old']
     values.update({'ar-'+n:760+j for j,n in enumerate(ar_state)})
+    # Settings cells 776..778 are filled by tank_settings.apply. The separate
+    # screensaver input driver owns 780..782.
+    values.update({'ar-tight':776, 'ar-uniform':777, 'ar-middle':778, 'ar-height-last':779,
+                   'ar-wide':783, 'ar-waist':784, 'ar-stalk':785, 'ar-tip':786,
+                   'ar-start-z':config.SPAWN[2], 'ar-arc-radius':2.4, 'ar-arc-speed':2.1})
     values.update({'ar-length':6.5,'ar-radius-cruise':6.5*.75,'ar-radius-wall':6.5*1.25,
         'ar-recovery':1.2,'ar-pivot-rate':.18,'ar-turn-speed':.9,
         'ar-inner-x':values['aq-ix'],'ar-inner-y':values['aq-iy'],

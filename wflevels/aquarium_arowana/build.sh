@@ -7,6 +7,11 @@ source scripts/level-build.sh
 wf_level_build "$0" "$@"
 # One-button remote plus desktop depth keys; touch can still be selected explicitly.
 export TANK_PROFILE="${TANK_PROFILE:-remote}"
+if [[ -n "${TANK_SAVE_RIG:-}" ]]; then
+  export AROWANA_TURN="$(mktemp)"
+  trap 'rm -f -- "$AROWANA_TURN"' EXIT
+  python3 scripts/arowana-turn.py "$AROWANA_TURN"
+fi
 blender --background --factory-startup -t 3 --python-exit-code 1 --python wflevels/aquarium_arowana/generate.py
 bash wftools/wf_blender/build_level_binary.sh aquarium_arowana
 # The About card (name, version, picture), after the level's other payloads

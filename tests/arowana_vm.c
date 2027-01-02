@@ -52,7 +52,9 @@ int main(int argc,char**argv){
     printf(",%.9g,%.9g,%.9g,%.9g,%.9g,%.9g,%.9g",global[702],global[701],global[761],global[753],global[635],global[608],global[706]);
     if(posed!=1){fprintf(stderr,"Missing pose\n");return 1;}
     printf(",%.9g,%.9g,%.9g,%.9g",global[835],global[829],global[832],global[815]);
-    printf(",%.9g\n",dt);
+    printf(",%.9g",dt);
+    for(int j=800;j<836;j++)printf(",%.9g",global[j]);
+    putchar('\n');
    }
   }
  }

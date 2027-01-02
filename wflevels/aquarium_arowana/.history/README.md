@@ -1,9 +1,14 @@
 | Date | Change |
 |------|--------|
+| [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/35829d775) | Rig and texture the Asian arowana and refresh its playable release card |
 | [2026-10-03](https://github.com/wbniv/WorldFoundry/commit/698007249) | Make Arowana swimming responsive and recover from walls on TV |
 | [2026-10-02](https://github.com/wbniv/WorldFoundry/commit/eb3c72dec) | Add Asian Arowana level with length-aware swimming and attached fins |
 
 <!--history-meta v1
+35829d775	author	Will Norris
+35829d775	added	21
+35829d775	deleted	6
+35829d775	files	1
 698007249	author	Will Norris
 698007249	added	5
 698007249	deleted	5

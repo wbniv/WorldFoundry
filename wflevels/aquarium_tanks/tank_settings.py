@@ -252,6 +252,13 @@ def apply(repo, tank: str, owner: int, player, director) -> dict:
     d_defs = scale_time_and_velocity(common + poll + d_defs, tank, director=True)
     read = {'Speed': found['Speed']}
     polls = 'ts-speed-poll\n'
+    if tank == 'aquarium_arowana':
+        d_defs += ': ar-settings-poll\n'
+        for cell, name in enumerate(('Turn width', 'Body bend', 'Start height'), 776):
+            read[name] = found[name]
+            d_defs += f' {owner} {found[name]} property@ if else drop 0 then {cell} write-mailbox\n'
+        d_defs += ';\n'
+        polls += 'ar-settings-poll\n'
     maximum = TANKS[tank][2]
     if maximum is not None:
         read['Population'] = found['Population']

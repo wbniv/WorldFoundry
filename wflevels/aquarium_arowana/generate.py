@@ -4,8 +4,6 @@ import json
 import math
 import os
 from pathlib import Path
-import random
-import re
 import sys
 
 import bpy
@@ -195,6 +193,31 @@ def preview(arm):
             phase=(frame-1)/48
             bone.rotation_euler[axis]=math.tau*amp*math.sin(math.tau*(phase-delay))
             bone.keyframe_insert(data_path="rotation_euler",index=axis,frame=frame)
+    scene.timeline_markers.new("Cruise loop · 1–48", frame=1)
+    scene.timeline_markers.new("Reverse · 60–180", frame=60)
+    # Retain the looping playback range. Scrub the second take to see the
+    # exact simulated translation, heading and local joint rotations.
+    fish=bpy.data.objects['animal-00-ar_body']
+    for obj in (arm,fish):
+        obj.keyframe_insert(data_path="location",frame=49)
+        obj.keyframe_insert(data_path="rotation_euler",frame=49)
+    samples=json.loads(Path(os.environ['AROWANA_TURN']).read_text())
+    for frame,sample in enumerate(samples,60):
+        for obj in (arm,fish):
+            obj.location=sample['location']
+            obj.rotation_euler=[math.tau*v for v in sample['rotation']]
+            obj.keyframe_insert(data_path="location",frame=frame)
+            obj.keyframe_insert(data_path="rotation_euler",frame=frame)
+        for i,name in enumerate(arowana.joint_order()):
+            if name not in arowana.STROKE:
+                continue
+            axis=arowana.STROKE[name][0]
+            bone=arm.pose.bones[name]
+            bone.rotation_euler[axis]=math.tau*sample['pose'][3*i+axis]
+            bone.keyframe_insert(data_path="rotation_euler",index=axis,frame=frame)
+    scene.frame_end=180
+    scene.use_preview_range=True
+    scene.frame_preview_start,scene.frame_preview_end=1,48
     scene.frame_set(1)
     for obj in scene.objects:
         if obj.type=='MESH' and obj.get('wf_Visibility Mailbox')==0:

@@ -15,21 +15,23 @@ sys.path.insert(0,str(ROOT/'tests'))
 from debug_bridge_client import BridgeClient
 ap=argparse.ArgumentParser(description=__doc__)
 ap.add_argument('--video',action='store_true')
+ap.add_argument('--out',type=Path,default=ROOT/'build/arowana-check')
 a=ap.parse_args()
 HERE=ROOT/'wflevels/aquarium_arowana'
-OUT=ROOT/'docs/plans/2026-10-02-asian-arowana/engine'
-OUT.mkdir(exist_ok=True)
+OUT=a.out.resolve()
+OUT.mkdir(parents=True,exist_ok=True)
 mapping=json.loads((HERE/'actor-map.json').read_text());idx=mapping['indices'];mb=mapping['mailboxes']
 player=idx['Player'];director=idx['Director'];body=idx['animal-00-ar_body']
 env=dict(os.environ,LD_LIBRARY_PATH=str(ROOT/'engine/libs'),WF_REST_HOST='127.0.0.1',WF_REST_PORT='18927')
 log=(OUT/'runtime.log').open('w')
-proc=subprocess.Popen([str(ROOT/'engine/wf_game'),'-L'+str(ROOT/'wflevels/aquarium_arowana-standalone.iff'),'-rate20','--debug-port','17927','--debug-bind','127.0.0.1'],cwd=HERE,env=env,stdout=log,stderr=subprocess.STDOUT,
+proc=subprocess.Popen([str(ROOT/'engine/wf_game'),'-L'+str(ROOT/'wflevels/aquarium_arowana-standalone.iff'),'-width=640','-height=360','-rate20','--debug-port','17927','--debug-bind','127.0.0.1'],cwd=HERE,env=env,stdout=log,stderr=subprocess.STDOUT,
  preexec_fn=lambda:resource.setrlimit(resource.RLIMIT_CORE,(0,0)))
 client=None
 try:
  client=BridgeClient(port=17927,timeout=20);client.send({'op':'pause'});client.inject_input('joystick1_raw',0,-1)
  for box in [1906,3009,3010,3011,3018,3019,3020]:client.watch(player,box)
  for box in sorted(set(mb.values())):client.watch(director,box)
+ client.watch(director,799)
  for part in mapping['parts']:
   for box in range(3009,3015):client.watch(idx['animal-00-'+part],box)
  def value(actor,box):
@@ -47,7 +49,7 @@ try:
   message=client.wait_for(lambda m:m.get('op') in ('screenshot_done','error'),15)
   assert message and message['op']=='screenshot_done',message
  def pos():return [value(player,m) for m in (3009,3010,3011)]
- def reset(position=(0,0,6),yaw=0):
+ def reset(position=mapping['spawn'],yaw=0):
   client.inject_input('joystick1_raw',0,-1)
   for box,v in zip((3009,3010,3011),position):client.set_mailbox(box,v,player)
   for box in (3018,3019,3020):client.set_mailbox(box,0,player)
@@ -58,6 +60,7 @@ try:
  def audit(label):
   p=pos();speed=state('aq-speed');turn=state('ar-turn');yaw_rate=state('aq-yaw-w');radius=state('ar-radius')
   assert abs(p[0])<=15.53 and abs(p[1])<=10.53 and 3.64<=p[2]<=8.36,(label,p)
+  assert value(director,799)==0,(label,'pose rejected')
   assert state('aq-pushed')==0,(label,'position correction')
   if not turn:assert abs(yaw_rate)<=speed/radius/math.tau+.0001,(label,speed,yaw_rate,radius)
   facing=[state(n) for n in ('aq-fx','aq-fy','aq-fz')]
@@ -85,12 +88,13 @@ try:
  reset();trace('build-drive',8192,60)
  reverse_start=value(player,1906);first_reverse=None;aligned_reverse=None
  client.inject_input('joystick1_raw',16384,-1)
- for frame in range(100 if a.video else 40):
+ for frame in range(100 if a.video else 10):
   step(1 if a.video else 10);audit('reverse-turn')
   if first_reverse is None and value(player,3018)<-.5:first_reverse=value(player,1906)-reverse_start
   if aligned_reverse is None and abs(abs(state('aq-yaw'))-.5)<.02:aligned_reverse=value(player,1906)-reverse_start
   if a.video:shot(f'reverse-{frame:03d}')
-  if frame in ((10,40,70) if a.video else (5,20,35)):shot(f'reverse-turn-{frame:02d}')
+  if frame in ((10,40,70) if a.video else (1,4,7)):shot(f'reverse-turn-{frame:02d}')
+ assert first_reverse is not None and first_reverse<3 and aligned_reverse is not None and aligned_reverse<4.5,(first_reverse,aligned_reverse)
  assert state('aq-fx')<-.9 and state('aq-speed')>1,'reversal never recovered forward swimming'
  trace('release',0,120);assert state('aq-speed')<.02
  reset((15.4,10.4,6),.125);trace('corner-recovery',16386,500);shot('corner-recovery')

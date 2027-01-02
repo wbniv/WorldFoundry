@@ -19,7 +19,10 @@ import arowana
 
 @pytest.fixture(scope='module')
 def vm(tmp_path_factory):
-    tmp=tmp_path_factory.mktemp('arowana-vm')
+    return make_vm(tmp_path_factory.mktemp('arowana-vm'))
+
+
+def make_vm(tmp):
     src=(ROOT/'engine/stubs/scripting_zforth.cc').read_text()
     core=src[src.index('static const char* kCoreBootstrap ='):src.index('void Init(')]
     core=re.sub(r'//[^\n]*','',core)
@@ -44,6 +47,7 @@ def vm(tmp_path_factory):
         result=subprocess.run([str(binary),str(pp),str(dp),str(mapping['indices']['Player']),str(mapping['indices']['Director'])],input=trace,text=True,capture_output=True)
         assert result.returncode==0,result.stderr
         names=['scenario','frame','x','y','z','vx','vy','vz','yaw','yaw_rate','yaw_target','pitch','pitch_rate','pitch_target','roll','speed','cool','turn','radius','yaw_cap','error','state','room','bend','dart','mode','neutral','push','phase','pec_phase','dy','tail_z','waist_z','peduncle_z','pectoral_x','dt']
+        names += [f'pose{i}' for i in range(36)]
         return [dict(zip(names,map(float,row))) for row in csv.reader(io.StringIO(result.stdout))]
     return run
 
@@ -160,3 +164,35 @@ def test_skin_receives_a_travelling_stroke_and_braking_fin(vm):
         assert max(r[key] for r in rows) - min(r[key] for r in rows) > .01
     assert max(abs(r['tail_z']) for r in rows[65:125]) > 2*max(abs(r['tail_z']) for r in rows[:50])
     assert any(r['waist_z'] * r['tail_z'] < 0 for r in rows)
+
+
+def test_open_water_width_interruptions_and_wall_choice(vm):
+    for hz in (20, 30, 60):
+        for start, back, yaw in ((8192, 16384, 0), (16384, 8192, .5)):
+            prefix = f'reset 1 0 0 7.5 {yaw}\nstep {3*hz} {start} {1/hz}\n'
+            rows = vm(prefix + f'step {4*hz} {back} {1/hz}\n', 'remote')
+            assert_safe(rows)
+            assert -5.5 <= rows[-1]['y'] <= -4
+            for seconds in (1, 2, 3):
+                coast = vm(prefix + f'step {seconds*hz} {back} {1/hz}\nstep {3*hz} 0 {1/hz}\n', 'remote')
+                assert_safe(coast)
+                assert not coast[-1]['turn'] and coast[-1]['speed'] < .01
+                assert abs(coast[-1]['yaw'] - coast[-3*hz]['yaw']) < .05
+    # A reversal near the front pane must take the arc away from the viewer.
+    edge = vm('reset 1 0 -9 6 0\nstep 80 16384 .05\n')
+    assert_safe(edge)
+    previous_y = -9
+    assert 2 < edge[-1]['y'] - previous_y < 4  # narrow the arc near this pane
+
+
+def test_settings_change_path_pose_and_initial_height(vm):
+    route = 'step 60 8192 .05\nstep 80 16384 .05\n'
+    start = 'reset 1 0 0 7.5 0\n'
+    normal = vm(start + route)
+    tight = vm(start + 'set 776 1\n' + route)
+    together = vm(start + 'set 777 1\n' + route)
+    assert -2.2 < tight[-1]['y'] < -1.7
+    assert normal[-1]['y'] == together[-1]['y']
+    assert any(abs(a['tail_z']-b['tail_z'])>.004 for a,b in zip(normal,together))
+    height = vm(start + 'set 778 1\nstep 1 0 .05\nstep 25 4096 .05\nstep 80 0 .05\n')
+    assert height[0]['z'] == 6 and height[-1]['z'] < 5

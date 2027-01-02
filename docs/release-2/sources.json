@@ -72,7 +72,9 @@
       "wflevels/aquarium_arowana/pigment.py",
       "wflevels/aquarium_arowana/textile.flags",
       "wflevels/aquarium_tanks/arowana.py",
-      "wflevels/aquarium_tanks/arowana_motion.fth"
+      "wflevels/aquarium_tanks/arowana_motion.fth",
+      "wflevels/aquarium_tanks/tank_settings.py",
+      "wfsource/source/oas/arowanasettings.oas"
     ]
   },
   "aquarium_betta": {

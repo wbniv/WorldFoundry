@@ -1,6 +1,6 @@
 # Asian Arowana · Steering a long fish
 
-**Proposed · 2 January 2027** · [Try the current tank](https://preview.worldfoundry.org/v2/play/?demo=aquarium_arowana) · [Model and rig](2027-01-02-asian-arowana.md) · [Original tank](2026-10-02-asian-arowana.md)
+**Implemented · 2 January 2027** · [Try the current tank](https://preview.worldfoundry.org/v2/play/?demo=aquarium_arowana) · [Model and rig](2027-01-02-asian-arowana.md) · [Original tank](2026-10-02-asian-arowana.md)
 
 **You decide where to swim and when to stop. The fish decides how to get there.** Hold Right to cruise across the tank. Press Left and watch the head lead a broad turn, the body bend and the tail sweep through last. Let go halfway through and the fish should coast along its new heading.
 
@@ -8,9 +8,13 @@
 
 Keep one fish, the bare tank and the freedom to do very little. There is no score, food to chase, prescribed route or time limit. The point is to feel the size and rhythm of the animal through the controls.
 
-## Start with the turn
+## Result
 
-The current fish is **65 cm long**. On a reversal in open water it slows from 28 to 9 cm/s and shifts only **19.7 cm** across the tank in four seconds. The head and tail can swing a long way while the middle barely travels. Try carrying more speed through the turn before changing the controls or adding animation.
+At 30 Hz the [recorded turn](2027-01-02-arowana-swimming/turn-path.tsv) separates the passes by **48.7 cm** after four seconds, up from 19.7 cm. Leftward speed exceeded 5 cm/s after 2.10 s and the fish aligned after 3.50 s. The controller tests cover 20, 30 and 60 Hz. The browser replay included a reversal, dive and recovery without a rejected pose or a corrective push at the sampled frames. The desktop engine passed 165 samples across six directions, reversals, corner recovery and button sequences. Matched TV runs and hands-on feedback are still pending.
+
+## Original baseline
+
+The original model was **65 cm long**. On a reversal in open water it slowed from 28 to 9 cm/s and shifted only **19.7 cm** across the tank in four seconds. The head and tail can swing a long way while the middle barely travels. Try carrying more speed through the turn before changing the controls or adding animation.
 
 ![Overhead comparison of the measured 19.7 cm reversal and a proposed 48 cm turn at the same scale](2027-01-02-arowana-swimming/turn.svg)
 
