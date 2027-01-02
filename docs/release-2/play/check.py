@@ -21,6 +21,8 @@ def host_controls(page, frame, level):
         # Spectrum garden has no actions of its own.
         assert not expected or buttons.evaluate_all('''items=>Object.fromEntries(
             items.map(b=>[b.dataset.code,b.getAttribute('aria-label')]))''') == expected
+    if level in ('filesys','filelight','dome','treemap'):
+        assert engine.evaluate("FS.cwd()==='/Studio' && FS.stat('Characters/Pepe/Pepe.png').size===38*1024")
     if level == 'impasto_study':
         divider = frame.locator('.paint-divider input')
         assert divider.input_value() == '50'
@@ -222,15 +224,18 @@ def exercise(page, ids):
     assert not page.locator('#features a[href*="demo=pilot_demo"]').count()
     page.goto(SITE+'/v2/play/?demo=pilot_demo')
     page.wait_for_url('**/v2/play/?demo=pilot_demo')
-    assert page.locator('#demos article:visible').count() == 1
-    assert page.locator('#demos article:visible').get_attribute('data-level') == 'pilot_demo'
+    assert page.locator('#demos article:visible').count() == 70
+    for hidden in ('pilot_demo', 'marble-madness', 'marble-madness-2'):
+        assert not page.locator(f'[data-level="{hidden}"]').count()
+        assert page.evaluate('id=>!Object.hasOwn(launchTitles,id)', hidden)
+    assert 'GPT-6 Astra' in page.locator('[data-level="marble-madness-3d-astra"]').inner_text()
     page.locator('nav .play-link').click()
     page.wait_for_url('**/v2/')
     assert page.locator('#demo-link').get_attribute('href') == 'play/'
     page.locator('a.play').click()
     page.wait_for_url('**/v2/play/')
     page.locator('#demos .playable').first.wait_for()
-    assert page.locator('#demos article').count() == 73
+    assert page.locator('#demos article').count() == 70
     assert page.locator('#features article:not(.playable)').count() == 0
     studies = page.evaluate('Object.keys(featureStudies)') + ['baseline']
     assert 'study_cabinet' not in studies
@@ -371,8 +376,30 @@ def mobile_studies(browser):
         elif game.locator('.actions [data-code=Space]').count():
             game.locator('.actions [data-code=Space]').tap()
             game.wait_for_function('Module._wf_read_mailbox(712)===1 && Module._wf_read_mailbox(716)===0')
-        tab.locator('.return').tap()
+        # Changing browser chrome adjusts viewport height without rotating.
+        tab.set_viewport_size({'width': 390, 'height': 780})
+        tab.wait_for_function("document.querySelector('.surround article') !== null")
+        tab.evaluate('''()=>{
+          window.returns=[];
+          const modal=document.querySelector('#level-view');
+          requestAnimationFrame(function sample(){
+            if (!modal.open) return;
+            if (modal.classList.contains('leaving')) {
+              const rows=modal.querySelector('.surround');
+              returns.push([scrollY,!!modal.querySelector('iframe'),!rows.hidden,Number(getComputedStyle(modal).opacity)]);
+            }
+            requestAnimationFrame(sample);
+          });
+        }''')
+        if index==size // 2:
+            tab.go_back()
+        else:
+            tab.locator('.return').tap()
         tab.wait_for_selector('#level-view', state='detached')
+        samples=tab.evaluate('returns')
+        assert samples and all(abs(top-y)<2 and frame and rows for top,frame,rows,_ in samples), samples
+        assert not tab.locator('iframe').count()
+        tab.set_viewport_size({'width': 390, 'height': 844})
         tab.wait_for_function('history.scrollRestoration==="auto"')
         assert abs(y-tab.evaluate('scrollY')) < 2 and button.evaluate('el=>el===document.activeElement')
         print('PASS mobile', index+1, name, flush=True)
@@ -537,5 +564,6 @@ if __name__ == '__main__':
         exercise(tab, [] if args.all else 'studies' if args.studies else [
             'study_impact', 'study_bloom', 'study_depth', 'study_pair', 'impasto_study', 'study_hatchery', 'study_striker', 'study_circus', 'study_flipbook',
             'baseline', 'study_tug', 'study_courier', 'snowgoons', 'moon_site01',
+            'aquarium_arowana', 'filesys', 'filelight', 'dome', 'treemap',
             'pose_ray', 'crab_tanks', 'study_scales', 'study_fan', 'study_saturn', 'scalecard'])
         browser.close()

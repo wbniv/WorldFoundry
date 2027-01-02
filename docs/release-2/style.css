@@ -166,9 +166,12 @@ article p {color:var(--ink)}
 .enlarge{position:absolute;right:10px;top:10px;background:#110f0ecc;font:22px/38px Arial;width:38px;border-radius:50%}
 .enlarge:hover,.return:hover,.load button:hover{background:var(--red)}
 #level-view{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;padding:0;margin:0;overflow:hidden;background:var(--bg);border:none;isolation:isolate}
-#level-view::backdrop{background:var(--bg)}
+#level-view::backdrop{background:transparent}
 .surround{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .surround article{margin:0}
+.surround article h3,.surround article p{padding:0}
+.surround article h3{margin-top:0}
+.surround .photo img{max-height:none}
 .screen{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100% - 64px,(100dvh - 210px)*16/9);--controls:104px}
 .level-bar{display:flex;align-items:center;justify-content:space-between;height:54px;gap:8px;background:var(--panel);padding:0 8px 0 16px;position:relative;z-index:3}
 .level-bar strong{font:21px Anton;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -181,6 +184,7 @@ article p {color:var(--ink)}
 .live .game{opacity:1;pointer-events:auto}
 .live .cover{opacity:0}
 .leaving .cover{transition:none}
+.leaving .game{pointer-events:none}
 .load{position:absolute;top:100%;transform:translateY(-100%);min-height:var(--controls);width:100%;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:8px;background:var(--panel);visibility:hidden}
 .landed:not(.live) .load{visibility:visible}
 .load span{color:var(--ink)}

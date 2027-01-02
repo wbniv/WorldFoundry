@@ -13,7 +13,7 @@ The deployed gallery includes the disabled card data and images, so only share i
 
 ## Parking a card
 
-Set `"parked": true` in [sources.json](sources.json) for a card to revisit later. Run `python3 docs/release-2/media.py` and commit both the recipe and the generated visibility list. Remove the flag and regenerate to restore the card. Parked cards retain their artwork, copy and dependencies and have a separate list from disabled cards. Parking the PILOT language card leaves its separate demo playable.
+Set `"parked": true` in [sources.json](sources.json) for a card to revisit later. Run `python3 docs/release-2/media.py` and commit both the recipe and the generated visibility list. Remove the flag and regenerate to restore the card. Parked cards retain their artwork, copy and dependencies and have a separate list from disabled cards. The PILOT language card and demo are both parked.
 
 ## Hiding a card
 
@@ -56,7 +56,11 @@ Visible demo IDs select their own standalone IFFs. List the study IDs at the end
 
 Build the [dedicated levels](../../wflevels/feature_studies/) before staging. Run `python3 wflevels/build-study.py` with Blender and the level tools installed to build all 36 studies, including the two Android studies. Pass one or more IDs to build just those. For an incremental build use `task levels-build -- --only study_saturn,study_fan`. Each optional producer writes its standalone IFF to `build/feature-studies/`.
 
-The local gallery has 73 demos and 34 playable cards for 33 features. Baseline level opens the [actual starter level](../../wflevels/baseline/README.md) shared with the Baseline demo. First footprint remains disabled in the catalog. The other 32 features have dedicated browser studies. The catalog's `buttons` entries bind the shared player's on-screen controls to each study's actual inputs. **Remote lighthouse** needs a paired Android session. Its level and cover are available for testing. Leave its web entry disabled until the [TV checks](../../wflevels/feature_studies/README.md#android-tv) are complete.
+The gallery has 70 demo cards and 34 playable feature cards. Baseline and Spectrum garden appear in both sections, giving 102 distinct levels. Baseline level opens the [actual starter level](../../wflevels/baseline/README.md) shared with the Baseline demo. First footprint remains disabled in the catalog. The other 33 features have dedicated browser studies. The catalog's `buttons` entries bind the shared player's on-screen controls to each study's actual inputs. **Remote lighthouse** needs a paired Android session. Its level and cover are available for testing. Leave its web entry disabled until the [TV checks](../../wflevels/feature_studies/README.md#android-tv) are complete.
+
+### Sample projects in the four data views
+
+The web build adds the same [fictional studio](play/studio.mjs) to each Data views download. The [adapter](play/mount-studio.mjs) reads paths, sizes and ages from the final TREE chunk, creates 176 empty files of the specified sizes in the player’s in-memory filesystem, then passes the original standalone bytes to World Foundry. The engine reads this directory through its usual file APIs. Desktop builds still scan the working directory. No phone files are read or uploaded.
 
 ### Music
 

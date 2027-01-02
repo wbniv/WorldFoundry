@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/9ece29187) | Ready the gallery with Ragdoll pile for publishing |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/827314f62) | Show Ember and Pepe in two live views of the same embedded study |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/9f5431c1b) | Park the PILOT language card and show the built Marigold Plaza |
 | [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/339bc71a7) | Try Soda fizz for calculated shadows and hide About sheets from both galleries |
@@ -21,6 +22,11 @@
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/5d964ecc1) | Give each scripting language a release card and track artwork by source |
 
 <!--history-meta v1
+9ece29187	author	Will Norris
+9ece29187	added	4
+9ece29187	deleted	4
+9ece29187	files	1
+9ece29187	body	The release page shows 91 cards, not 92. Update the counts in the docs and\nhand publishing to the agent that runs the preview deploy.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPvBDrRFhhj8ZVgcfm
 827314f62	author	Will Norris
 827314f62	added	3
 827314f62	deleted	3
