@@ -43,10 +43,32 @@
   reduced if 3 exit then
   requested volume > if 12 else 4 then
   response 0 = if .6 * then response 2 = if 1.5 * then ;
+\ 370..377 store clearance above the water. 380..387 store world speed.
+\ The two rigs of a species share one flight. Only water contact adds speed.
+: gap-cell col 370 + ;
+: velocity-cell col 380 + ;
+: gap gap-cell @c ;
+: velocity velocity-cell @c ;
+: land 0 gap-cell !c 0 velocity-cell !c ;
+: rise volume 311 @c - 2.70 * ;
+: travel velocity dt 6 * - dt * ;
+: buoyant-push
+  rise dt 1.5 * - 0 max 3.8 * velocity +
+  dt 2.6 * 1 + / 3.1 min velocity-cell !c ;
+: flight
+  reduced crab-motion 0 = | crab-momentum 0 = | if land exit then
+  dt 0 = if exit then
+  gap 0 = if
+    velocity .4 < travel rise 0 max <= | if buoyant-push exit then
+  then
+  gap travel + rise - dup 0 <= if drop land exit then
+  gap-cell !c
+  velocity dt 12 * - velocity-cell !c ;
 : band ( column -- )
   310 !c
   volume 311 !c
   requested volume - dt speed * 1 min * volume + col level-cell !c
+  flight
   highest 0 = if 1 341 !c else volume best-level > if col 1 + 341 !c then then
   rising-pulse reduced 0 = & if
     pulse-cell @c 0 > if pulse-cell @c dt - 0 max pulse-cell !c
@@ -77,7 +99,7 @@
 : spill >r point-lights if shine .8 * .2 + else 0 then INDEXOF_POINT_POWER_SCALE r> write-actor-mailbox ;
 : sill-light >r sills if shine .6 * .4 + else 0 then INDEXOF_EMISSION_SCALE r> write-actor-mailbox ;
 : ride ( offset actor -- ) >r
-  wave-z + INDEXOF_Z_POS r@ write-actor-mailbox
+  wave-z + gap + INDEXOF_Z_POS r@ write-actor-mailbox
   -.04 INDEXOF_ROTATION_A r> write-actor-mailbox ;
 : choose
   reduced reflection 0 = | if lead-off exit then

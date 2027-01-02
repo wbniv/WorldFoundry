@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2027-01-02](https://github.com/wbniv/WorldFoundry/commit/0e54adcda) | Match Blender floor and Point light falloff to Crab Tanks runtime |
 | [2027-01-01](https://github.com/wbniv/WorldFoundry/commit/80af001f3) | Document both Homeboard picker walkthroughs and link Crab Tanks verification evidence |
 | [2027-01-01](https://github.com/wbniv/WorldFoundry/commit/6959f7084) | Measure Crab Tanks on Lenovo during live Homeboard MP3 decoding |
 | [2027-01-01](https://github.com/wbniv/WorldFoundry/commit/05d4fc6c5) | Document Lenovo Crab Tanks performance and replay settings |
@@ -8,6 +9,10 @@
 | [2026-12-31](https://github.com/wbniv/WorldFoundry/commit/a2d0e4bcf) | Float the eight Crab Choir rigs on independent sound meters with illuminated bases |
 
 <!--history-meta v1
+0e54adcda	author	Will Norris
+0e54adcda	added	2
+0e54adcda	deleted	0
+0e54adcda	files	1
 80af001f3	author	Will Norris
 80af001f3	added	2
 80af001f3	deleted	0

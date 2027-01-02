@@ -214,8 +214,8 @@
   },
   "audio-reactive": {
     "input_hashes": {
-      "wflevels/crab_tanks/director.fth": "c09c281042695f0a3af4b71fe3319cc79559b8c5b2a04a1144523603e511db29",
-      "wflevels/crab_tanks/tanks.py": "e09be79cc16a93584dc2de9aa161b7c3e9c9f256706f0a9d420b26728e2b3f35",
+      "wflevels/crab_tanks/director.fth": "0a030560a8bc0303ad88ba613bc978e9f00c5eab9af76a51401bf4ae5eba87f9",
+      "wflevels/crab_tanks/tanks.py": "7908f49db809cd27aaa7f2c1898a8834a3c17f913e564a4b044a977991f30a9a",
       "wflevels/crabs/model.py": "a7799cfeedb5a8238c2960cf5effb0238e3f9fb40967908c279464d3dc303ed6"
     },
     "inputs": [
@@ -503,8 +503,8 @@
   "crab_tanks": {
     "input_hashes": {
       "wflevels/crab_choir/level.py": "9e0f2b9c3d35f443501118540c4f06d1d94dbc0ba95e97cb96f3dcb1e6042e57",
-      "wflevels/crab_tanks/director.fth": "c09c281042695f0a3af4b71fe3319cc79559b8c5b2a04a1144523603e511db29",
-      "wflevels/crab_tanks/tanks.py": "e09be79cc16a93584dc2de9aa161b7c3e9c9f256706f0a9d420b26728e2b3f35",
+      "wflevels/crab_tanks/director.fth": "0a030560a8bc0303ad88ba613bc978e9f00c5eab9af76a51401bf4ae5eba87f9",
+      "wflevels/crab_tanks/tanks.py": "7908f49db809cd27aaa7f2c1898a8834a3c17f913e564a4b044a977991f30a9a",
       "wflevels/crabs/model.py": "a7799cfeedb5a8238c2960cf5effb0238e3f9fb40967908c279464d3dc303ed6"
     },
     "inputs": [

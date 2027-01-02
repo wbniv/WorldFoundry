@@ -8,6 +8,7 @@ TYPEHEADER(Crab Tanks Settings,CrabTanksSettings)
     TYPEENTRYBOOLEAN(Bubbles,,1,SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Raise bubbles through the water")
     TYPEENTRYBOOLEAN(Camera drift,,0,SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Move gently across the row")
     TYPEENTRYINT32(Test pattern,,0,5,0,"Homeboard|Quiet|Sweep|Alternating|Full|Ensemble",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Use local playback or a silent demonstration")
+    TYPEENTRYBOOLEAN(Crab momentum,,1,SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Let a fast rise toss the crab above the water until it lands")
     PROPERTY_SHEET_FOOTER
     PROPERTY_SHEET_HEADER(Tank lights,1)
     TYPEENTRYBOOLEAN(Sills,,1,SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Illuminate the base strips")

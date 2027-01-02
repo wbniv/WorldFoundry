@@ -873,7 +873,6 @@ _Auto-added from plan "Out of scope"/"Deferred" sections at commit time. Triage 
 - [x] **2026-12-31-pond-skydome** — [Desktop captures and cast1 FPS traces](docs/diagnostics/2026-12-31-pond-sky/index.html).
 - [verify] **2027-01-02-crab-tanks-auto-detail** — Verification section present but no PASS recorded — run + record the steps. _from [2027-01-02-crab-tanks-auto-detail.md](docs/plans/2027-01-02-crab-tanks-auto-detail.md)_  <!-- fp:43a34a56407b6195 -->
 - [verify] **2027-01-02-gompa-long-horns** — Verification section present but no PASS recorded — run + record the steps. _from [2027-01-02-gompa-long-horns.md](docs/plans/2027-01-02-gompa-long-horns.md)_  <!-- fp:77154b6734cebe89 -->
-- [verify] **2027-01-02-crab-tanks-momentum** — Verification section present but no PASS recorded — run + record the steps. _from [2027-01-02-crab-tanks-momentum.md](docs/plans/2027-01-02-crab-tanks-momentum.md)_  <!-- fp:f7cb7676a42d2496 -->
 <!-- END auto-captured-deferrals -->
 - [ ] **(triage)** A second machine, and the rule that picks one for each minute (D10). — _from [2026-11-21-sixty-second-chain-reaction.md](docs/plans/2026-11-21-sixty-second-chain-reaction.md)_  <!-- fp:9ef908da50e937e2 -->
 - [ ] **(triage)** Sound (D8). — _from [2026-11-21-sixty-second-chain-reaction.md](docs/plans/2026-11-21-sixty-second-chain-reaction.md)_  <!-- fp:208c993d9c8f6dc6 -->

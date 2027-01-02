@@ -2,9 +2,17 @@
 
 [![Eight different crabs riding a mixed signal](../../docs/diagnostics/2027-01-01-crab-tanks/mix.png)](../../docs/diagnostics/2027-01-01-crab-tanks/mix.png)
 
-Start local playback in Homeboard and choose **Home settings → Screensaver → WF Crab Tanks → Preview**. Each waterline and its crab follow one of Sound Check’s eight bands. From left to right the residents are Red, Spider, Fiddler, Ghost, Decorator, the female fiddler, Blue and Bubbler. A quiet band leaves its crab afloat at 1.20 m. A full band lifts it to 3.90 m.
+Start local playback in Homeboard and choose **Home settings → Screensaver → WF Crab Tanks → Preview**. Each waterline and its crab follow one of Sound Check’s eight bands. From left to right the residents are Red, Spider, Fiddler, Ghost, Decorator, the female fiddler, Blue and Bubbler. A quiet band leaves its crab afloat at 1.20 m. A full band raises the surface to 3.90 m.
 
 An ordinary Android Dream or a direct launch has no audio session. For a silent demonstration, open the level settings and switch **Test pattern** from Homeboard to Sweep or Ensemble. Restore Homeboard to follow playback again. The [audio companion guide](../../docs/howto/audio-reactive-screensavers.md) covers the explicit session and its 300 ms expiry. No microphone is needed.
+
+## Crab momentum
+
+Watch a sharp beat. The water throws the crab up, then the crab keeps climbing as the water recedes. The crab lands on the moving surface, even if the next wave reaches it early. A slow swell carries it the whole way. Each crab responds to its own tank.
+
+**Tanks → Crab momentum** is on by default. Turn it off to keep the claws and legs moving while the crab stays on the waterline. Turning off **Crab motion** or enabling reduced motion also cancels the flight. Switching **Full crab detail** preserves the flight.
+
+[See the two predicted paths and the engine captures](../../docs/plans/2027-01-02-crab-tanks-momentum.md).
 
 ## Crab detail
 
@@ -46,8 +54,12 @@ Build the level tools first. The builder imports the Crabs mesh factory, Crab Ch
 WF_CONTAINER_IMAGE=blender scripts/in-linux-container.sh bash wflevels/crab_tanks/build.sh
 scripts/in-linux-container.sh scripts/build-wf-game-container.sh --out /build/tanks -- -DWF_DEBUG_BRIDGE=ON
 scripts/in-linux-container.sh env WF_GAME=/build/tanks/src/engine/wf_game xvfb-run -a python3 wflevels/crab_tanks/check.py --effects
+scripts/in-linux-container.sh env WF_GAME=/build/tanks/src/engine/wf_game xvfb-run -a python3 wflevels/crab_tanks/check.py --flight
+python3 -m pytest -q tests/test_crab_tanks.py
 task build-crabtanks-apk
 ```
+
+Use `--flight` to capture the push, upward coast and landing with a 30 Hz simulation. The VM tests run the same motion words at 20, 30, 60 and 120 Hz.
 
 Run the check without `--effects` for the default lights. Use `--full-detail` to check the original rigs and their visibility switch. The check drives the eight input slots, waits for each envelope, checks the surface, edge, shell offset, Point power and pose status, and captures frames in `build/crab_tanks/`. With effects enabled it also checks leadership on each solo band and reset during reduced motion and silence. The optional pulse is short and may have faded before the settled screenshot.
 

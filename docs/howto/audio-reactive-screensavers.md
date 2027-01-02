@@ -1,7 +1,7 @@
 # Make a World Foundry screensaver react to Homeboard audio
 
 Use Crab Choir’s receiver when eight frequency bands and a reduced-motion flag
-are enough to drive your level. Signal Cathedral and [Crab Tanks](../../wflevels/crab_tanks/README.md) share the receiver. Crab Tanks moves each water surface and its crab together and uses a separate Point light for each band.
+are enough to drive your level. Signal Cathedral and [Crab Tanks](../../wflevels/crab_tanks/README.md) share the receiver. Crab Tanks drives one water surface and one Point light per band. A fast rise can toss its crab into the air.
 [Walk through Homeboard Preview on both TVs](../diagnostics/2027-01-01-crab-tanks/verification/picker.md) · [Compare Blender with the native renderer](../diagnostics/2027-01-01-crab-tanks/verification/README.md)
 
 [Compare full and light crab detail on both Chromecasts](../diagnostics/2027-01-01-crab-tanks/README.md).

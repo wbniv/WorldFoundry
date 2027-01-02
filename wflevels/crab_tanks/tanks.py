@@ -1,4 +1,4 @@
-"""Eight square towers. The fill, glass lip and crab share one waterline per band."""
+"""Eight square towers. Each crab can launch from its own moving waterline."""
 import json
 import math
 from pathlib import Path
@@ -194,7 +194,7 @@ def build(out):
     settings=field_ids('CrabTanksSettings')
     lighting=field_ids('LevelRenderSettings')
     words=[]
-    for field in ('Response','Crab motion','Full crab detail','Water surface','Bubbles','Camera drift','Test pattern',
+    for field in ('Response','Crab motion','Full crab detail','Water surface','Bubbles','Camera drift','Test pattern','Crab momentum',
                   'Sills','Point lights','Surface light','Rising pulse','Reflection'):
         source='LevelRenderSettings' if field=='Reflection' else 'CrabTanksSettings'
         index=(lighting if field=='Reflection' else settings)[field]

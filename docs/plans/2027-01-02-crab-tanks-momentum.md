@@ -22,3 +22,15 @@ The [Director](../../wflevels/crab_tanks/director.fth) already smooths each band
 - Add **Tanks → Crab momentum**, on by default. Turning it off, disabling **Crab motion** or enabling reduced motion immediately clears all eight flights. Re-enabling on still water must leave the crabs at rest.
 - Compare a two-second ramp, a held high note, a short hit, repeated hits and a single active column. Check the actual Director at several frame rates, including 30 and 60 Hz. Verify dry landings, no sink-through and no rejected poses. Capture the fast rise, upward coast and landing in World Foundry.
 - Rebuild the standalone and Android screensaver. Freeze one verified release APK. Submit it through the coordinator to Cast1 and Cast2 and verify installation and launch separately. Use a live audio session or the silent Sweep pattern to check motion. Leave the regular build listening to Homeboard and keep the saved screensaver choice.
+
+## Desktop verification · PASS
+
+The three frames below come from the desktop engine. Watch Red on the far left. The second frame catches the crab above the first frame’s waterline while the water is already falling. The other seven bands hold steady.
+
+| Water pushes up | Red coasts upward | Red lands |
+|---|---|---|
+| ![First tank rising](2027-01-02-crab-tanks-momentum/flight-push.png) | ![Red above the falling surface](2027-01-02-crab-tanks-momentum/flight-coast.png) | ![Red back on the surface](2027-01-02-crab-tanks-momentum/flight-landed.png) |
+
+The [desktop check](../../wflevels/crab_tanks/check.py) sampled Red still climbing at 0.70 m/s with 1.73 m of clearance. All eight pose results succeeded. Landing cleared both height above the water and velocity. Full detail with lighting effects and the comparison with momentum disabled both passed the settled-height checks on every band.
+
+All eight [Director tests](../../tests/test_crab_tanks.py) passed. They cover 20, 30, 60 and 120 Hz, three response settings, a two-second swell, release after a sustained note, a short hit, an early catch and disabling motion in midair. The timing plot above models an exact 100 ms input. The desktop bridge captures verify direction and landing independently of the plot.
