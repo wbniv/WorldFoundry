@@ -57,7 +57,9 @@ A deliberate restart keeps the fish still for anyone inspecting the model. Openi
 - Open the actual card on desktop and phone without touching a control. Capture the first crossing, the head-on turn and the return pass. Confirm the whole fish stays visible. Test pause, backgrounding, closing and reopening.
 - Verify the published asset matches the tested build. Watch the first two turns on the password-protected gallery and confirm that manual steering still works.
 
-## Verification · 2 January 2027
+## Verification · PASS · 2 January 2027
+
+**PASS** for all 107 aquarium tests and 11 gallery tests. The regular tank and screensaver variant both built successfully.
 
 The generated controller completed two minutes at each of 20, 30 and 60 Hz. Every 24-second window included both ends. The return lane was 40–55 cm closer to the viewer than the outbound lane. The harness checked the full tank envelope, pose updates and wall corrections on every tick. Burst takeover and restart passed for keyboard, remote and touch profiles.
 
